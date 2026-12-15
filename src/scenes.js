@@ -179,9 +179,13 @@ const SCENES = {
 const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation', 'library', 'forest', 'shop', 'fu', 'zhen'];
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
-import { SAVE_KEY, SETTINGS_KEY, SLOTS_KEY, SESSION_KEY, SAVE_VERSION, migrateSave } from './save-keys.js';
+import {
+  SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
+  backupCurrentSave, listBackups, removeBackup, recoverSaveIfNeeded, readCorrupt, clearCorrupt,
+  parseSaveJSON, exportSaveText, tryWriteSave, readSlotStore, writeSlotStore,
+} from './save-keys.js';
 import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
-const SLOT_COUNT = 9;
+const SLOT_COUNT = SLOT_MAX;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
   difficulty: 'normal', quality: 'auto', ...AUDIO_DEFAULTS,
@@ -210,17 +214,11 @@ function applyQuality(v) {
   body.classList.toggle('q-low', v === 'low');
   body.classList.toggle('q-mid', v === 'medium');
 }
-function readSlots() {
-  try {
-    const a = JSON.parse(localStorage.getItem(SLOTS_KEY) || '[]');
-    const arr = Array.isArray(a) ? a.slice(0, SLOT_COUNT) : [];
-    while (arr.length < SLOT_COUNT) arr.push(null);
-    return arr;
-  } catch { return Array(SLOT_COUNT).fill(null); }
-}
+function readSlots() { return readSlotStore(SLOT_COUNT); }
 function writeSlots(a) {
-  try { localStorage.setItem(SLOTS_KEY, JSON.stringify(a)); return true; }
-  catch (e) { console.warn('槽位写不进去。', e); return false; }
+  const ok = writeSlotStore(a, SLOT_COUNT);
+  if (!ok) console.warn('槽位写不进去，可能是空间不足。');
+  return ok;
 }
 
 /* 存档链接：整份存档压进 URL，换设备打开即恢复；零后端、零账号 */
@@ -260,6 +258,15 @@ function loadSave() {
   }
 }
 restoreFromLink();
+/* K-05：开场先验主档。坏 JSON / 缺结构时，依次试自动备份、槽位；
+   救回来会写回主档，救不回来把原文留底并移走主键，让这一世能正常重开。 */
+const SAVE_RECOVERY = recoverSaveIfNeeded();
+if (SAVE_RECOVERY.status === 'recovered') {
+  const where = SAVE_RECOVERY.from === 'slot' ? `槽位 ${Number(SAVE_RECOVERY.slot) + 1}` : '自动备份';
+  setTimeout(() => toast(`命簿读不出来，已从${where}恢复。`), 900);
+} else if (SAVE_RECOVERY.status === 'corrupt') {
+  setTimeout(() => toast('命簿损坏，原文已留底；这一世从头开始。'), 900);
+}
 const NEW_LIFE = !localStorage.getItem(SAVE_KEY);
 /* 首局直达：标题页「启航」带 ?first=1 进来。
    只有真正的新档才走漏斗；带旧档误入时按正常续玩，不清任何东西。 */
@@ -290,19 +297,25 @@ if (NEW_LIFE) {
 }
 // 老存档里 selected 的剑，同步进袋子（袋子的剑占一格）
 if (state.sword && !state.life.bag.sword) state.life.bag.sword = state.sword;
+let lastAutoBackup = 0;
 const save = () => {
-  try {
-    state.saveVersion = SAVE_VERSION;
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch (err) {
+  // 自动备份最多每 60 秒一次；只留 3 份，配额紧时先丢备份保主档。
+  const now = Date.now();
+  if (now - lastAutoBackup >= 60000) {
+    lastAutoBackup = now;
+    try { backupCurrentSave('auto'); } catch { /* 备份失败不挡存档 */ }
+  }
+  state.saveVersion = SAVE_VERSION;
+  let r = tryWriteSave(state);
+  if (!r.ok) {
     // 配额满了：账本是唯一无限增长的东西，丢掉前面几行再试一次
     const c = state.life && state.life.chronicle;
     if (Array.isArray(c) && c.length > 60) {
       state.life.chronicle = c.slice(-60);
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); return; } catch (err2) { /* 还是不行就算了 */ }
+      r = tryWriteSave(state);
     }
-    console.warn('存档写不进去。', err);
   }
+  if (!r.ok) console.warn('存档写不进去。', r.error);
 };
 
 /* 刷新续玩：state 只存数值，这一页看到哪儿另存一条。
@@ -6748,18 +6761,21 @@ function slotLabel(data) {
   const realm = (life.REALMS[life.realmIndex(data)] || {}).name || '练气';
   return `第 ${l.year || 16} 年 · ${realm} · ${l.gender || '未定'}`;
 }
-function saveText() { return JSON.stringify(state, null, 2); }
+function saveText() { return exportSaveText(state); }
 
 function importSaveText(text) {
-  let data;
-  try { data = JSON.parse(text); } catch { return '不是有效的 JSON。'; }
-  if (!data || typeof data !== 'object' || !data.life || typeof data.life !== 'object') {
-    return '这不像灵墟的存档：缺少 life。';
-  }
+  const parsed = parseSaveJSON(text);
+  if (parsed.error) return parsed.error;
+  const data = parsed.data;
   try {
     life.ensure(data); // 老存档补全新字段，别把不完整的一世写回去
-    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-  } catch { return '写不进浏览器存储。可能是隐私模式或空间不足。'; }
+  } catch {
+    return '这份存档的结构补不全，没有覆盖当前这一世。';
+  }
+  // 覆盖前先给当前这一世留一份自动备份；写失败就原样退回，不动主档。
+  try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
+  const w = tryWriteSave(data);
+  if (!w.ok) return '写不进浏览器存储。可能是隐私模式或空间不足。';
   return null;
 }
 
@@ -6817,13 +6833,17 @@ function panelArchive(tab) {
   const jz = life.jiaziInfo(state);
   const st = readSettings();
   const slots = readSlots();
+  const backups = listBackups();
+  const corrupt = readCorrupt();
   const dao = life.folkOf(state, l.daoLv);
   const msg = ARCHIVE_VIEW ? `<div class="panel-text" style="color:#f2dfb2">${ARCHIVE_VIEW}</div>` : '';
   const confirmHtml = ARCHIVE_CONFIRM
     ? `<div class="panel-text" style="color:#f2dfb2;border:1px solid rgba(232,201,138,.4);padding:12px;margin:10px 0">
         ${ARCHIVE_CONFIRM === 'wipe'
           ? '确定清空这一世？账本、同行者、性别都会重来。槽位和上一世的残念会留下。'
-          : `确定读取槽位 ${Number(ARCHIVE_CONFIRM.split(':')[1]) + 1}？当前这一世会被覆盖。`}
+          : ARCHIVE_CONFIRM.startsWith('bak:')
+            ? `确定用自动备份 ${Number(ARCHIVE_CONFIRM.split(':')[1]) + 1} 覆盖当前这一世？当前这一世会先留一份自动备份。`
+            : `确定读取槽位 ${Number(ARCHIVE_CONFIRM.split(':')[1]) + 1}？当前这一世会被覆盖。`}
       </div>
       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
         <button class="btn gold" id="ar-confirm-yes">确定</button>
@@ -6931,9 +6951,15 @@ function panelArchive(tab) {
         <em class="thr-yr">${t.years > 0 ? `等了 ${t.years} 年` : '今年'}</em>
       </div>`).join('')
     : `<div class="panel-text" style="opacity:.5">这一世还没有挂心的事。你在山门里还只是个无名的人。</div>`;
-  const usedKb = Math.round((JSON.stringify(readSlots()).length + saveText().length) / 1024);
+  const backupBytes = backups.reduce((n, b) => n + b.bytes, 0);
+  const usedKb = Math.round((JSON.stringify(readSlots()).length + saveText().length + backupBytes) / 1024);
+  /* 不到 1 KB 的备份别写成「0 KB」，看着像没存上 */
+  const sizeText = (n) => {
+    const v = Math.max(0, Number(n) || 0);
+    return v < 1024 ? `${v} B` : `${Math.round(v / 1024)} KB`;
+  };
   const people = `<div class="panel-text">本世难度 ${w.diffName} · 同行者 ${w.folk} 人 · 道侣 ${dao ? dao.name : '无'} · 坐骑 ${w.mount ? w.mount.name : '无'} · 账本 ${l.chronicle.length} 行</div>
-    <div class="panel-text" style="opacity:.45">存档与 ${SLOT_COUNT} 个槽位约占 ${usedKb} KB（浏览器一般给 5 MB）。存满了就删旧槽位或改用文件导出。</div>`;
+    <div class="panel-text" style="opacity:.45">存档、${SLOT_COUNT} 个槽位与自动备份约占 ${usedKb} KB（浏览器一般给 5 MB）。存满了就删旧槽位/备份或改用文件导出。</div>`;
   const slotHtml = slots.map((s, i) => `<div class="craft-row"><div>
       <b>槽位 ${i + 1} · ${s ? s.label : '空'}</b>
       <span>${s ? new Date(s.at).toLocaleString('zh-CN') : '还没存过'}</span>
@@ -6941,6 +6967,24 @@ function panelArchive(tab) {
       <button class="btn ghost" data-slot-save="${i}">${s ? '覆盖' : '存入'}</button>
       ${s ? `<button class="btn ghost" data-slot-load="${i}">读取</button><button class="btn ghost" data-slot-del="${i}">删除</button>` : ''}
     </div></div>`).join('');
+  const backupHtml = backups.length
+    ? backups.map((b, i) => `<div class="craft-row"><div>
+        <b>备份 ${i + 1} · ${b.label}</b>
+        <span>${new Date(b.at).toLocaleString('zh-CN')} · ${b.reason === 'auto' ? '自动' : b.reason} · ${sizeText(b.bytes)}</span>
+      </div><div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn ghost" data-bak-load="${i}">恢复</button>
+        <button class="btn ghost" data-bak-del="${i}">删除</button>
+      </div></div>`).join('')
+    : '<div class="panel-text" style="opacity:.45">还没有自动备份。落笔后最多每 60 秒留一份，最多 3 份。</div>';
+  const corruptHtml = corrupt
+    ? `<div class="craft-row"><div>
+        <b>损坏留底 · ${new Date(corrupt.at).toLocaleString('zh-CN')}</b>
+        <span>${sizeText(Number(corrupt.bytes) || corrupt.raw.length)} · 打不开的原文，留给你导出排查</span>
+      </div><div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn ghost" data-corrupt-download="1">下载</button>
+        <button class="btn ghost" data-corrupt-del="1">丢弃</button>
+      </div></div>`
+    : '';
   const settingsHtml = [
     { k: 'skipIntro', name: '跳过入场视频', note: '性别仍会在进门时选；只省掉两段视频' },
     { k: 'sound', name: '音效', note: '面板、结算、穿雾的合成音，不加载外部素材' },
@@ -7030,6 +7074,10 @@ function panelArchive(tab) {
     <div class="bio-sec">存档槽位</div>
     <div class="panel-text">一世一份存档，但你可以把某一世留在槽位里，随时回来。导出的是纯 JSON，换台机器也能接着走。</div>
     ${slotHtml}
+    <div class="bio-sec">自动备份 · 最近 ${backups.length}/${BACKUP_MAX}</div>
+    <div class="panel-text">主档读不出来时，开场会先试自动备份，再试槽位。备份上限 3 份，不会无限长。</div>
+    ${backupHtml}
+    ${corruptHtml}
     <div class="bio-sec">导出与导入</div>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn ghost" id="ar-download">下载 .json</button>
@@ -7181,6 +7229,33 @@ function bindArchive() {
     writeSlots(slots);
     refresh(`槽位 ${i + 1} 已清空。`);
   }));
+  panelRoot.querySelectorAll('[data-bak-load]').forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.bakLoad);
+    if (!listBackups()[i]) return;
+    ARCHIVE_CONFIRM = 'bak:' + i;
+    ARCHIVE_VIEW = '';
+    openPanel('archive');
+  }));
+  panelRoot.querySelectorAll('[data-bak-del]').forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.bakDel);
+    if (!removeBackup(i)) { refresh('这份备份已经不在了。'); return; }
+    refresh(`自动备份 ${i + 1} 已删除。`);
+  }));
+  panelRoot.querySelectorAll('[data-corrupt-download]').forEach((b) => b.addEventListener('click', () => {
+    const c = readCorrupt();
+    if (!c) { refresh('没有损坏留底。'); return; }
+    const url = URL.createObjectURL(new Blob([c.raw], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lingxu-corrupt-${Date.now()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    refresh('损坏原文已导出。');
+  }));
+  panelRoot.querySelectorAll('[data-corrupt-del]').forEach((b) => b.addEventListener('click', () => {
+    clearCorrupt();
+    refresh('损坏留底已丢弃。');
+  }));
   document.getElementById('ar-codex')?.addEventListener('click', () => {
     const ll = life.ensure(state);
     const pool = life.EVENTS || [];
@@ -7323,6 +7398,7 @@ function bindArchive() {
     ARCHIVE_CONFIRM = '';
     if (c === 'wipe') {
       try { life.writeRelic(state); } catch (e) { console.warn('上一世残念没写成，不影响重来。', e); }
+      try { backupCurrentSave('before-wipe'); } catch { /* 留一份再清 */ }
       localStorage.removeItem(SAVE_KEY);
       clearSession();
       // 清档后直接开新的一世（年份、场景、未结算的卡都不再沿用）
@@ -7332,7 +7408,24 @@ function bindArchive() {
     if (c && c.startsWith('load:')) {
       const s = readSlots()[Number(c.split(':')[1])];
       if (!s) { refresh('槽位是空的。'); return; }
-      localStorage.setItem(SAVE_KEY, JSON.stringify(s.data));
+      const parsed = parseSaveJSON(JSON.stringify(s.data));
+      if (parsed.error) { refresh('槽位存档读不出来：' + parsed.error); return; }
+      try { life.ensure(parsed.data); } catch { refresh('槽位存档补不全，没有覆盖当前这一世。'); return; }
+      try { backupCurrentSave('before-slot-load'); } catch { /* 备份失败不挡读取 */ }
+      const w = tryWriteSave(parsed.data);
+      if (!w.ok) { refresh('槽位写不进主档，当前这一世没有动。'); return; }
+      location.href = './scenes.html?scene=map';
+      return;
+    }
+    if (c && c.startsWith('bak:')) {
+      const b = listBackups()[Number(c.split(':')[1])];
+      if (!b) { refresh('这份备份已经不在了。'); return; }
+      const parsed = parseSaveJSON(b.raw);
+      if (parsed.error) { refresh('这份备份读不出来：' + parsed.error); return; }
+      try { life.ensure(parsed.data); } catch { refresh('这份备份补不全，没有覆盖当前这一世。'); return; }
+      try { backupCurrentSave('before-backup-restore'); } catch { /* 备份失败不挡恢复 */ }
+      const w = tryWriteSave(parsed.data);
+      if (!w.ok) { refresh('备份写不进主档，当前这一世没有动。'); return; }
       location.href = './scenes.html?scene=map';
     }
   });

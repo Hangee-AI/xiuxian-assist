@@ -8,7 +8,10 @@ ensureSerifFont();
  *  进入游戏先交给 panorama.html（山门全景与开场），叩门入宗后再进 2D 主体。
  * ------------------------------------------------------------------ */
 
-import { SAVE_KEY as KEY, SETTINGS_KEY, migrateSave, flushSaveFromDisk } from './save-keys.js';
+import {
+  SAVE_KEY as KEY, SETTINGS_KEY, migrateSave, flushSaveFromDisk,
+  recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave,
+} from './save-keys.js';
 import { AUDIO_DEFAULTS, saveAudioSettings } from './audio-bus.js';
 const DEFAULT_SETTINGS = { ...AUDIO_DEFAULTS, textScale: 'normal', quality: 'auto' };
 const SCALE_NAMES = { small: '小', normal: '常', large: '大' };
@@ -156,7 +159,7 @@ function esc(s) {
 function openTransfer(mode) {
   const isExport = mode !== 'import';
   const saved = isExport ? readSaveRaw() : null;
-  const raw = saved ? JSON.stringify(saved) : '';
+  const raw = saved ? exportSaveText(saved) : '';
   if (isExport && !raw) {
     toast('此簿尚白，没有可带走的东西');
     return;
@@ -178,15 +181,16 @@ function openTransfer(mode) {
     mount(body) {
       const box = body.querySelector('#transfer-box');
       const take = (text) => {
-        try {
-          const data = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
-          if (!data || typeof data !== 'object' || (!data.life && !data.spirit)) throw new Error('empty');
-          localStorage.setItem(KEY, JSON.stringify(migrateSave(data) || data));
-          toast('命簿接上了');
-          setTimeout(() => location.reload(), 420);
-        } catch {
-          toast('这段读不出来，确认是完整的命簿 JSON');
+        const parsed = parseSaveJSON(String(text || ''));
+        if (parsed.error) {
+          toast(parsed.error === '不是有效的 JSON。' ? '这段读不出来，确认是完整的命簿 JSON' : parsed.error);
+          return;
         }
+        try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
+        const w = tryWriteSave(parsed.data);
+        if (!w.ok) { toast('写不进浏览器存储，可能是隐私模式或空间不足'); return; }
+        toast('命簿接上了');
+        setTimeout(() => location.reload(), 420);
       };
       if (isExport) {
         body.querySelector('#transfer-copy')?.addEventListener('click', async () => {
@@ -592,7 +596,15 @@ function boot() {
   applyTextScale(bootSettings.textScale);
   applyQuality(bootSettings.quality);
 
-  const saveInfo = saveSummary(readSaveRaw());
+  const RECOVERY = recoverSaveIfNeeded();
+  if (RECOVERY.status === 'recovered') {
+    setTimeout(() => toast('命簿读不出来，已从自动备份恢复。'), 700);
+  } else if (RECOVERY.status === 'corrupt') {
+    setTimeout(() => toast('命簿损坏，原文已留底；可新开一世，或从命簿导入。'), 900);
+  }
+  const saveInfo = saveSummary(
+    RECOVERY.status === 'ok' || RECOVERY.status === 'recovered' ? RECOVERY.data : readSaveRaw(),
+  );
   const continueBtn = document.getElementById('menu-continue');
   const newBtn = document.getElementById('menu-new');
   const saveText = document.getElementById('title-save-text');
