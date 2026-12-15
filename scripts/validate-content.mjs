@@ -26,8 +26,14 @@ import * as life from '../src/life.js';
 import { EVENTS_EXT } from '../src/data_events_ext.js';
 import { EVENTS_EXT2 } from '../src/data_events_ext2.js';
 import { EVENTS_EXT3 } from '../src/data_events_ext3.js';
+import { EVENTS_EXT4 } from '../src/data_events_ext4.js';
+import { EVENTS_EXT5 } from '../src/data_events_ext5.js';
+import { EVENTS_EXT6 } from '../src/data_events_ext6.js';
+import { EVENTS_EXT7 } from '../src/data_events_ext7.js';
 import { MINDS_EXT } from '../src/data_mind_ext.js';
 import { MINDS_EXT2 } from '../src/data_mind_ext2.js';
+import { MINDS_EXT3 } from '../src/data_mind_ext3.js';
+import { MINDS_EXT4 } from '../src/data_mind_ext4.js';
 import * as LX1 from '../src/data_ledger_ext.js';
 import * as LX2 from '../src/data_ledger_ext2.js';
 import * as LX3 from '../src/data_ledger_ext3.js';
@@ -37,6 +43,12 @@ import * as LX6 from '../src/data_ledger_ext6.js';
 import * as LX7 from '../src/data_ledger_ext7.js';
 import * as LX8 from '../src/data_ledger_ext8.js';
 import * as LX9 from '../src/data_ledger_ext9.js';
+import * as LX10 from '../src/data_ledger_ext10.js';
+import * as LX11 from '../src/data_ledger_ext11.js';
+import * as LX12 from '../src/data_ledger_ext12.js';
+import * as LX13 from '../src/data_ledger_ext13.js';
+import * as LX14 from '../src/data_ledger_ext14.js';
+import * as LX15 from '../src/data_ledger_ext15.js';
 
 const JSON_OUT = process.argv.includes('--json');
 const VERBOSE = process.argv.includes('--verbose');
@@ -563,8 +575,14 @@ section('扩展包接线 / id 前缀', () => {
     { file: 'src/data_events_ext.js', prefix: /^a2e_/, loose: /^a2e1_/, list: EVENTS_EXT, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext2.js', prefix: /^a2e2_/, list: EVENTS_EXT2, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext3.js', prefix: /^a2e3_/, list: EVENTS_EXT3, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext4.js', prefix: /^a2e4_/, list: EVENTS_EXT4, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext5.js', prefix: /^a2e5_/, list: EVENTS_EXT5, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext6.js', prefix: /^a2e6_/, list: EVENTS_EXT6, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext7.js', prefix: /^a2e7_/, list: EVENTS_EXT7, wired: eventSet, kind: '事件' },
     { file: 'src/data_mind_ext.js', prefix: /^mx_/, list: MINDS_EXT, wired: mindSet, kind: '心事' },
     { file: 'src/data_mind_ext2.js', prefix: /^mx2_/, list: MINDS_EXT2, wired: mindSet, kind: '心事' },
+    { file: 'src/data_mind_ext3.js', prefix: /^mx3_/, list: MINDS_EXT3, wired: mindSet, kind: '心事' },
+    { file: 'src/data_mind_ext4.js', prefix: /^mx4_/, list: MINDS_EXT4, wired: mindSet, kind: '心事' },
   ];
   for (const f of families) {
     if (!Array.isArray(f.list)) { err(f.file, '没有导出数组'); continue; }
@@ -582,6 +600,12 @@ section('扩展包接线 / id 前缀', () => {
     ['src/data_ledger_ext.js', LX1], ['src/data_ledger_ext2.js', LX2], ['src/data_ledger_ext3.js', LX3],
     ['src/data_ledger_ext4.js', LX4], ['src/data_ledger_ext5.js', LX5], ['src/data_ledger_ext6.js', LX6],
     ['src/data_ledger_ext7.js', LX7], ['src/data_ledger_ext8.js', LX8], ['src/data_ledger_ext9.js', LX9],
+    ['src/data_ledger_ext10.js', LX10],
+    ['src/data_ledger_ext11.js', LX11],
+    ['src/data_ledger_ext12.js', LX12],
+    ['src/data_ledger_ext13.js', LX13],
+    ['src/data_ledger_ext14.js', LX14],
+    ['src/data_ledger_ext15.js', LX15],
   ];
   let extOpeners = 0;
   let extChains = 0;
@@ -609,8 +633,8 @@ section('数值阈值 / log 类型', () => {
   const markExt = (cards) => {
     for (const c of cards || []) for (const o of c.opts || []) if (typeof o.fx === 'function') extFx.add(o.fx);
   };
-  markExt(EVENTS_EXT); markExt(EVENTS_EXT2); markExt(EVENTS_EXT3);
-  markExt(MINDS_EXT); markExt(MINDS_EXT2);
+  markExt(EVENTS_EXT); markExt(EVENTS_EXT2); markExt(EVENTS_EXT3); markExt(EVENTS_EXT4); markExt(EVENTS_EXT5); markExt(EVENTS_EXT6); markExt(EVENTS_EXT7);
+  markExt(MINDS_EXT); markExt(MINDS_EXT2); markExt(MINDS_EXT3); markExt(MINDS_EXT4);
 
   const items = [];
   const push = (where, fn) => { if (typeof fn === 'function') items.push([where, fn]); };

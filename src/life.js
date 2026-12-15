@@ -11,6 +11,8 @@ import { RELIC_KEY } from './save-keys.js';
 import { MINDS as MINDS_BASE, MIND_MAX } from './data_mind.js';
 import { MINDS_EXT } from './data_mind_ext.js';
 import { MINDS_EXT2 } from './data_mind_ext2.js';
+import { MINDS_EXT3 } from './data_mind_ext3.js';
+import { MINDS_EXT4 } from './data_mind_ext4.js';
 import { PEOPLE, PEOPLE_ORDER, FAVOR_TIERS, personDef, favorTier, folkProfile, PAIR_BONDS, pairDef, pairKey } from './data_people.js';
 import * as codex from './codex.js';
 import { EARLY } from './data_early.js';
@@ -28,6 +30,12 @@ import { LEDGER_OPENERS_EXT6, LEDGER_RETURNS_EXT6 } from './data_ledger_ext6.js'
 import { LEDGER_OPENERS_EXT7, LEDGER_RETURNS_EXT7 } from './data_ledger_ext7.js';
 import { LEDGER_OPENERS_EXT8, LEDGER_RETURNS_EXT8 } from './data_ledger_ext8.js';
 import { LEDGER_OPENERS_EXT9, LEDGER_RETURNS_EXT9 } from './data_ledger_ext9.js';
+import { LEDGER_OPENERS_EXT10, LEDGER_RETURNS_EXT10 } from './data_ledger_ext10.js';
+import { LEDGER_OPENERS_EXT11, LEDGER_RETURNS_EXT11 } from './data_ledger_ext11.js';
+import { LEDGER_OPENERS_EXT12, LEDGER_RETURNS_EXT12 } from './data_ledger_ext12.js';
+import { LEDGER_OPENERS_EXT13, LEDGER_RETURNS_EXT13 } from './data_ledger_ext13.js';
+import { LEDGER_OPENERS_EXT14, LEDGER_RETURNS_EXT14 } from './data_ledger_ext14.js';
+import { LEDGER_OPENERS_EXT15, LEDGER_RETURNS_EXT15 } from './data_ledger_ext15.js';
 
 /* 协作者扩展包并入总表：lead 只接线，新链写进对应 ext 文件即可生效（多助手并行版：每个 C 卡一个 ext 文件）
  *   ext  → C-01 守剑人 nvzi / 守台老人 laozu     ext2 → C-02 沈三 shen / 白棠 baitang
@@ -36,8 +44,8 @@ import { LEDGER_OPENERS_EXT9, LEDGER_RETURNS_EXT9 } from './data_ledger_ext9.js'
  *   ext7 → C-07 哑剑客 w_08 / 山脚阿婆 w_03      ext8 → C-08 说书人 w_06 / 盲厨子 w_09
  *   ext9 → C-09 陈执事 chen 第二链 / 青梧 qingwu 第二链
  */
-const _LEDGER_EXT_OPENERS = [LEDGER_OPENERS_EXT, LEDGER_OPENERS_EXT2, LEDGER_OPENERS_EXT3, LEDGER_OPENERS_EXT4, LEDGER_OPENERS_EXT5, LEDGER_OPENERS_EXT6, LEDGER_OPENERS_EXT7, LEDGER_OPENERS_EXT8, LEDGER_OPENERS_EXT9];
-const _LEDGER_EXT_RETURNS = [LEDGER_RETURNS_EXT, LEDGER_RETURNS_EXT2, LEDGER_RETURNS_EXT3, LEDGER_RETURNS_EXT4, LEDGER_RETURNS_EXT5, LEDGER_RETURNS_EXT6, LEDGER_RETURNS_EXT7, LEDGER_RETURNS_EXT8, LEDGER_RETURNS_EXT9];
+const _LEDGER_EXT_OPENERS = [LEDGER_OPENERS_EXT, LEDGER_OPENERS_EXT2, LEDGER_OPENERS_EXT3, LEDGER_OPENERS_EXT4, LEDGER_OPENERS_EXT5, LEDGER_OPENERS_EXT6, LEDGER_OPENERS_EXT7, LEDGER_OPENERS_EXT8, LEDGER_OPENERS_EXT9, LEDGER_OPENERS_EXT10, LEDGER_OPENERS_EXT11, LEDGER_OPENERS_EXT12, LEDGER_OPENERS_EXT13, LEDGER_OPENERS_EXT14, LEDGER_OPENERS_EXT15];
+const _LEDGER_EXT_RETURNS = [LEDGER_RETURNS_EXT, LEDGER_RETURNS_EXT2, LEDGER_RETURNS_EXT3, LEDGER_RETURNS_EXT4, LEDGER_RETURNS_EXT5, LEDGER_RETURNS_EXT6, LEDGER_RETURNS_EXT7, LEDGER_RETURNS_EXT8, LEDGER_RETURNS_EXT9, LEDGER_RETURNS_EXT10, LEDGER_RETURNS_EXT11, LEDGER_RETURNS_EXT12, LEDGER_RETURNS_EXT13, LEDGER_RETURNS_EXT14, LEDGER_RETURNS_EXT15];
 const LEDGER_OPENERS = [...LEDGER_OPENERS_BASE, ..._LEDGER_EXT_OPENERS.flat()];
 const LEDGER_RETURNS = { ...LEDGER_RETURNS_BASE };
 for (const _extMap of _LEDGER_EXT_RETURNS) {
@@ -51,6 +59,10 @@ import { ACT2 } from './data_act2.js';
 import { EVENTS_EXT } from './data_events_ext.js';
 import { EVENTS_EXT2 } from './data_events_ext2.js';
 import { EVENTS_EXT3 } from './data_events_ext3.js';
+import { EVENTS_EXT4 } from './data_events_ext4.js';
+import { EVENTS_EXT5 } from './data_events_ext5.js';
+import { EVENTS_EXT6 } from './data_events_ext6.js';
+import { EVENTS_EXT7 } from './data_events_ext7.js';
 import { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK, wayPassive, bindWayHelpers } from './data_way.js';
 import { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS } from './data_origin.js';
 import { SPIRIT_CARDS } from './data_spirit.js';
@@ -89,7 +101,7 @@ export { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK };
 export { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS, SPIRIT_CARDS };
 
 // 心事总表 = 基础池 + 扩展池（M-02/M-03）；追加进各自 ext 文件即生效
-const MINDS = [...MINDS_BASE, ...MINDS_EXT, ...MINDS_EXT2];
+const MINDS = [...MINDS_BASE, ...MINDS_EXT, ...MINDS_EXT2, ...MINDS_EXT3, ...MINDS_EXT4];
 
 export const START_YEAR = 16;
 export const START_SPAN = 80;
@@ -4578,7 +4590,7 @@ EVENTS.push(...RIVAL_CARDS);
 EVENTS.push(...TRIAL);
 EVENTS.push(...ACT2);
 // 事件扩展池（E-02/E-03/E-04）：多助手并行写入各自 ext 文件
-EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3);
+EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3, ...EVENTS_EXT4, ...EVENTS_EXT5, ...EVENTS_EXT6, ...EVENTS_EXT7);
 // 出身与灵根：进门时定下的两件事，往后几十年会自己找上来。
 EVENTS.push(...ORIGIN_CARDS);
 EVENTS.push(...SPIRIT_CARDS);

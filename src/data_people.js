@@ -1142,3 +1142,9 @@ export function folkProfile(f) {
     ...P,
   });
 }
+
+/* ---------------- W3 新人物扩展包（N-06 / N-07）：写入 src/data_people_ext*.js 后由本段并入 PEOPLE / PEOPLE_ORDER（lead 接线） ---------------- */
+import { PEOPLE_EXT, PEOPLE_ORDER_EXT } from './data_people_ext.js';
+import { PEOPLE_EXT2, PEOPLE_ORDER_EXT2 } from './data_people_ext2.js';
+Object.assign(PEOPLE, PEOPLE_EXT, PEOPLE_EXT2);
+PEOPLE_ORDER.push(...PEOPLE_ORDER_EXT, ...PEOPLE_ORDER_EXT2);
