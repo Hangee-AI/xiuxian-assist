@@ -17,6 +17,8 @@ import * as items from './items.js';
 import * as observe from './observe.js';
 import * as sect from './sect.js';
 import * as bgm from './bgm.js';
+import { installDiag, diagSummary, diagEntries, diagExport, diagClear } from './diag.js';
+installDiag();
 import * as codex from './codex.js';
 import * as shop from './data_shop.js';
 import * as dsl from './dsl.js';
@@ -2119,6 +2121,7 @@ function openPanel(id, arg) {
     mount: typeof panelMount === 'function' ? panelMount : null,
     archive: typeof panelArchive === 'function' ? panelArchive : null,
     codex: panelCodex,
+    diag: panelDiag,
     shop: panelShop,
     fu: panelFu,
     zhen: panelZhen,
@@ -2135,7 +2138,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -2344,6 +2347,7 @@ function bindPanel(id, arg) {
   if (id === 'ledger') bindLedger();
   if (id === 'person') bindPerson(arg);
   if (id === 'codex') bindCodex();
+  if (id === 'diag') bindDiag();
   if (id === 'shop') bindShop();
   if (id === 'fu') bindTiming(FU, FU_CFG);
   if (id === 'zhen') bindTiming(ZHEN, ZHEN_CFG);
@@ -7575,6 +7579,13 @@ function panelArchive(tab) {
     ${qualityHtml}
     ${keymapHtml}
     ${keysHtml}
+    <div class="bio-sec">诊断与日志</div>
+    <div class="panel-text" style="opacity:.6">本机内存里记着最近 ${diagSummary().max} 条错误（错误 ${diagSummary().counts.error} · Promise ${diagSummary().counts.rejection} · console ${diagSummary().counts.console} · 资源 ${diagSummary().counts.resource}），不写存档、不上传。</div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+      <button class="btn ghost" data-diag-open>打开诊断</button>
+      <button class="btn ghost" data-diag-export>导出日志</button>
+      <button class="btn ghost" data-diag-clear>清空</button>
+    </div>
     <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
@@ -7596,6 +7607,36 @@ function panelArchive(tab) {
 }
 
 function panelCodex() { return codex.panelHtml(state); }
+
+/* 诊断面板（K-15）：只读本机内存里的错误缓冲，不写存档。 */
+function panelDiag() {
+  const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const s = diagSummary();
+  const rows = diagEntries().slice(-24).reverse();
+  const list = rows.length
+    ? rows.map((r) => `<div class="diag-row"><span class="diag-kind ${r.kind}">${r.kind}</span><span class="diag-time">${r.t}</span><span class="diag-msg">${esc(r.msg)}${r.src ? `<br><span class="diag-src">${esc(r.src)}</span>` : ''}</span></div>`).join('')
+    : '<div class="panel-text" style="opacity:.45">这一场还没记到错误。</div>';
+  return `<div class="panel-title">诊断<span>本机错误缓冲 · 不写存档 · 最多 ${s.max} 条</span></div>
+    <div class="panel-text">错误 ${s.counts.error} · Promise 拒绝 ${s.counts.rejection} · console.error ${s.counts.console} · 资源失败 ${s.counts.resource}（当前 ${s.total} / ${s.max}）</div>
+    <div class="diag-list">${list}</div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn gold" data-diag-export>导出日志（.txt）</button>
+      <button class="btn ghost" data-diag-clear>清空缓冲</button>
+    </div>
+    <div class="panel-text" style="opacity:.4;margin-top:10px">导出的是纯文本：时间、页面、UA、计数与最近 ${s.max} 条。不会带上存档内容，也不会自动上传。</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function bindDiag() {
+  panelRoot.querySelector('[data-diag-export]')?.addEventListener('click', () => {
+    const n = diagExport();
+    toast(n ? `已导出诊断日志 · ${n} 字节` : '没有可导出的日志');
+  });
+  panelRoot.querySelector('[data-diag-clear]')?.addEventListener('click', () => {
+    diagClear();
+    openPanel('diag');
+  });
+}
 
 function bindCodex() {
   document.getElementById('cx-claim')?.addEventListener('click', () => {
@@ -7711,6 +7752,16 @@ function bindGuide() {
 
 function bindArchive() {
   const refresh = (msg) => { ARCHIVE_VIEW = msg || ''; save(); openPanel('archive'); };
+  panelRoot.querySelector('[data-diag-open]')?.addEventListener('click', () => openPanel('diag'));
+  panelRoot.querySelector('[data-diag-export]')?.addEventListener('click', () => {
+    const n = diagExport();
+    toast(n ? `已导出诊断日志 · ${n} 字节` : '没有可导出的日志');
+  });
+  panelRoot.querySelector('[data-diag-clear]')?.addEventListener('click', () => {
+    diagClear();
+    openPanel('archive');
+    toast('诊断缓冲已清空');
+  });
   panelRoot.querySelectorAll('[data-atab]').forEach((b) => b.addEventListener('click', () => {
     ARCHIVE_TAB = b.dataset.atab === 'settings' ? 'settings' : 'save';
     ARCHIVE_VIEW = '';

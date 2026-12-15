@@ -1,6 +1,8 @@
 import './style.css';
 import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
+import { installDiag } from './diag.js';
+installDiag();
 
 /* ------------------------------------------------------------------ *
  *  灵墟 · 标题页
