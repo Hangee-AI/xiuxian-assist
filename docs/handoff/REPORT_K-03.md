@@ -161,5 +161,20 @@ $ node scripts/sim-events.mjs 40
 - 不判文风（AI 味、长句、桥段撞车、称谓一致），这部分仍靠人工与 A-02/A-05。
 - 数值检查是正则扫 fx 源码：只认字面量；写成变量/表达式会漏扫（不误报）。
 - 旧链（coal/rub/boy/tea）不做运行时模拟，因为开头在章节卡流程里；只做结构检查。
-- 没跑构建 / `release-check` / `publish.sh`，没 push；最终合并与实机由 lead 做。
+- 没跑构建 / `release-check` / `publish.sh`；最终合并与实机由 lead 做。
 - 若后续 `scenes.js` 新增场景，需要手工同步 `validate-content.mjs` 顶部的 `VALID_SCENES`（文件里已注释标明）。
+
+## 9. 交付记录（push 分支）
+
+- 分支：`deliver/K-03`，基于 `origin/main`（`0c74825`）。
+- 交付 commit：`ff769fa`，只含 3 个文件（`scripts/validate-content.mjs`、`docs/handoff/VALIDATE.md`、`docs/handoff/REPORT_K-03.md`，1032 insertions）。
+- `origin/main` 同名文件：**无**，没有覆盖任何人的改动。
+- 推送结果（token 已打码）：
+
+```
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      deliver/K-03 -> deliver/K-03
+```
+
+- 本 §9 是推送成功后补记的，故在 `ff769fa` 之后另有一个只改本报告的小 commit；两个 commit 都只涉及上述 3 个文件。
+
