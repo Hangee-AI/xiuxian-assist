@@ -9,13 +9,17 @@
  * 已由 src/life.js 合并进 LEDGER_OPENERS / LEDGER_RETURNS，写入即生效。
  * 自检：node --check src/data_ledger_ext16.js；node scripts/validate-content.mjs；node scripts/sim-events.mjs 40。
  * 规范见 docs/handoff/TASKS_WAVE4.md 与 docs/COLLAB_BRIEF_FOR_ASSISTANT.md；新增链前先 grep chain 名/id。
+ * 占位说明：裸 main 尚无 PEOPLE.zongzhu，本版 who / 好感 / 日志暂用宗主称谓「掌门」；
+ *   正文与账本 name 也始终是「掌门」。N-06 的 zongzhu 合入后，把人物标识统一替换为 zongzhu；
+ *   账 id 里的 zongzhu 是稳定内部键，不随这次占位替换改变。
  */
 import { ensure, ledgerAdd, ledgerSettle, addLingshi, spendLingshi, addItem, gainMerit, log, addFavor, spend, addSpanYears, addTribBoost, addIntent } from './life.js';
 
 const y = (s) => ensure(s).year;
 const nm = (e) => (e && (e.name || (e.who ? e.who : '那个人'))) || '那个人';
 const next = (s, e, patch) => ledgerAdd(s, {
-  id: `lg_${e.chain}_${e.who || 'x'}_${(patch.stage || 1) + 1}`,
+  // 称谓占位不进内部 id；N-06 后 e.who 变为 zongzhu，生成结果仍相同。
+  id: `lg_${e.chain}_${e.who === '掌门' ? 'zongzhu' : (e.who || 'x')}_${(patch.stage || 1) + 1}`,
   chain: e.chain, kind: patch.kind || 'favor', who: e.who, name: e.name,
   amount: patch.amount || 1, due: y(s) + (patch.years || 8), scene: e.scene || 'any',
   note: patch.note, stage: patch.stage || 1,
@@ -39,10 +43,10 @@ export const LEDGER_OPENERS_EXT16 = [
         res: '你跪下把茶递过去。他接了，却没应那声师父，只让你起来研墨。那一年你抄完三本旧名册，手上的墨洗了半个月才淡。有个杂役的名字被水糊住，你照着他教的去斋堂、值房一处处问，才把人找回来。他没夸你，只把那一页晾在最通风的地方。',
         fx: (s) => {
           spend(s, 1);
-          addFavor(s, 'zongzhu', 12);
-          log(s, 'deed', '你在主殿给掌门敬了拜师茶，替他抄了一年旧名册。', 'zongzhu');
+          addFavor(s, '掌门', 12);
+          log(s, 'deed', '你在主殿给掌门敬了拜师茶，替他抄了一年旧名册。', '掌门');
           ledgerAdd(s, {
-            id: 'lg_baishi_zongzhu', chain: 'baishi', kind: 'pact', who: 'zongzhu', name: '掌门',
+            id: 'lg_baishi_zongzhu', chain: 'baishi', kind: 'pact', who: '掌门', name: '掌门',
             amount: 1, due: y(s) + 7, scene: 'plaza',
             note: '你在主殿敬了拜师茶，接下掌门门下抄名、送信的差事',
           });
@@ -54,10 +58,10 @@ export const LEDGER_OPENERS_EXT16 = [
         res: '殿里静了一会儿。他把湿名册从盆里捞出来，放在布上吸水：「能。说不之前，先把理由写清楚。」他没让你在帖上署名，也没传任何功法，只把主殿后门的钥匙给了你，又派你去送三封催领冬衣的信。你走完三趟，才知道拜不拜师，差事都一样重。',
         fx: (s) => {
           ensure(s).wu += 1;
-          addFavor(s, 'zongzhu', 9);
-          log(s, 'bond', '你没跪拜师，只问掌门能不能说不。他给了你主殿后门的钥匙。', 'zongzhu');
+          addFavor(s, '掌门', 9);
+          log(s, 'bond', '你没跪拜师，只问掌门能不能说不。他给了你主殿后门的钥匙。', '掌门');
           ledgerAdd(s, {
-            id: 'lg_baishi_zongzhu', chain: 'baishi', kind: 'pact', who: 'zongzhu', name: '掌门',
+            id: 'lg_baishi_zongzhu', chain: 'baishi', kind: 'pact', who: '掌门', name: '掌门',
             amount: 1, due: y(s) + 7, scene: 'plaza',
             note: '你没有行拜师礼，却接下了主殿后门的钥匙和那份差事',
           });
@@ -67,8 +71,8 @@ export const LEDGER_OPENERS_EXT16 = [
         t: '把拜师帖推回去，说只想修行',
         res: '他把帖收回案上，没有劝。第二天，你本该去的内门听讲换成了外门抄经，执事说主殿的差事不养闲人。那一页讲的是门中旧例，你后来再没补上。年底核名时，与你同去的人都领到了冬衣和新的腰牌，只有你的名字还留在外门那一册。',
         fx: (s) => {
-          addFavor(s, 'zongzhu', -7);
-          log(s, 'omen', '掌门把拜师帖递给你，你推了回去。内门听讲换成了外门抄经。', 'zongzhu');
+          addFavor(s, '掌门', -7);
+          log(s, 'omen', '掌门把拜师帖递给你，你推了回去。内门听讲换成了外门抄经。', '掌门');
         },
       },
     ],
@@ -89,9 +93,9 @@ export const LEDGER_RETURNS_EXT16 = {
           res: '你接了玉牌。头一年，你天不亮就起，核对执事房送来的每一页名册，把两笔错账追回库房，也把罚得过重的药童放回了丹房。他闭关前只看了一眼，说：「守山门不是守住这块牌子。是人走的时候，你还知道他去了哪里。」',
           fx: (s, e) => {
             spend(s, 1);
-            addFavor(s, 'zongzhu', 15);
+            addFavor(s, '掌门', 15);
             gainMerit(s, 8);
-            log(s, 'deed', '掌门把玉牌交给你，你替他打理了一年主殿事务。', 'zongzhu');
+            log(s, 'deed', '掌门把玉牌交给你，你替他打理了一年主殿事务。', '掌门');
             ledgerSettle(s, e.id);
             next(s, e, { kind: 'pact', amount: 2, years: 8, note: '你接下掌门玉牌，替他守着主殿和一册人名', stage: 1 });
           },
@@ -101,8 +105,8 @@ export const LEDGER_RETURNS_EXT16 = {
           res: '他没有否认，把传位令翻过去，背面是空的。「位子可以明天再传。」他说，「今晚先回答我，若有一个名字必须从册上划掉，你提笔之前会先问什么。」你答了几句，他都不置可否，只让你把案上那几张请示先带回去，第二天逐条回话。',
           fx: (s, e) => {
             ensure(s).wu += 1;
-            addFavor(s, 'zongzhu', 11);
-            log(s, 'bond', '你问掌门传位是不是又一场考试。他把空白的传位令翻了过去。', 'zongzhu');
+            addFavor(s, '掌门', 11);
+            log(s, 'bond', '你问掌门传位是不是又一场考试。他把空白的传位令翻了过去。', '掌门');
             ledgerSettle(s, e.id);
             next(s, e, { kind: 'pact', amount: 2, years: 8, note: '掌门没有立刻传位，他要先看你怎样划掉一个名字', stage: 1 });
           },
@@ -111,10 +115,10 @@ export const LEDGER_RETURNS_EXT16 = {
           t: '把玉牌推回去，说自己接不住',
           res: '他看了你许久，把玉牌收回袖中。主殿的门从此关了半扇，寻常事务由几位长老分着管。你仍旧抄你的经，只是每次路过，都有人停下话头看你。那天夜里，他自己把玉牌收回木盒，盒盖合上的声音很轻。你在殿外站到雨停，也没等到他再开门。',
           fx: (s, e) => {
-            addFavor(s, 'zongzhu', -5);
+            addFavor(s, '掌门', -5);
             e.due = y(s) + 4;
             e.shown = -99;
-            log(s, 'omen', '掌门把玉牌递给你，你说接不住。主殿的门从此关了半扇。', 'zongzhu');
+            log(s, 'omen', '掌门把玉牌递给你，你说接不住。主殿的门从此关了半扇。', '掌门');
           },
         },
       ],
@@ -127,8 +131,8 @@ export const LEDGER_RETURNS_EXT16 = {
           t: '按旧例，划掉那个名字',
           res: '墨把名字盖住了。那人被带下去时没有喊冤，只回头看了一眼案上的名册。掌门没有夸你，只把玉牌慢慢收回袖中：「你学会划名字了。」他停了一下，「还没学会问，这一笔下去，那个人往后去哪儿。」传位令当晚被压回了柜底。',
           fx: (s, e) => {
-            addFavor(s, 'zongzhu', -6);
-            log(s, 'evil', '你在掌门递来的名册上划掉了那个管库弟子的名字。', 'zongzhu');
+            addFavor(s, '掌门', -6);
+            log(s, 'evil', '你在掌门递来的名册上划掉了那个管库弟子的名字。', '掌门');
             ledgerSettle(s, e.id, 'done');
           },
         },
@@ -138,8 +142,8 @@ export const LEDGER_RETURNS_EXT16 = {
           fx: (s, e) => {
             spend(s, 1);
             gainMerit(s, 10);
-            addFavor(s, 'zongzhu', 16);
-            log(s, 'deed', '你查清三枚灵石的去向，没有让管库弟子替人顶罪。', 'zongzhu');
+            addFavor(s, '掌门', 16);
+            log(s, 'deed', '你查清三枚灵石的去向，没有让管库弟子替人顶罪。', '掌门');
             ledgerSettle(s, e.id);
           },
         },
@@ -147,9 +151,9 @@ export const LEDGER_RETURNS_EXT16 = {
           t: '把玉牌放回案上，说这个位子不接了',
           res: '你没有划名，也没有接传位令。掌门没有留你，只让你把那页名册抄一份留底。你走出主殿时，天已经黑了，身后的灯亮到很晚。后来那位子传给了别人，你不必再替任何人决定去留，只是每次听见执事念到谁的名字，都会想起那支磨亮的笔。',
           fx: (s, e) => {
-            addFavor(s, 'zongzhu', -5);
+            addFavor(s, '掌门', -5);
             gainMerit(s, 6);
-            log(s, 'omen', '你放下掌门玉牌，没有接传位，也没有划掉那个名字。', 'zongzhu');
+            log(s, 'omen', '你放下掌门玉牌，没有接传位，也没有划掉那个名字。', '掌门');
             ledgerSettle(s, e.id, 'refused');
           },
         },
