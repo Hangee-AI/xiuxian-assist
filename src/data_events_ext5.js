@@ -1,4 +1,4 @@
-/* 灵墟 · 事件卡扩展包 5（协作者内容区：E-07 转折事件 · 24–36 岁 · 首批 8/15 张，library/sword/alchemy/forest 为主；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
+/* 灵墟 · 事件卡扩展包 5（协作者内容区：E-07 转折事件 · 24–36 岁 · 15 张，library/sword/alchemy/forest；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
  *
  * 写法完全照搬 src/data_events_ext3.js 与 src/data_act2.js：在数组里写卡，字段只用既有字段：
  *   { id: 'a2e5_<slug>', once: true, scenes: ['gate'|'plaza'|'map'|'library'|'alchemy'|'sword'|'realm'|'forest'|'tribulation'], ageMin, ageMax, kicker: '第X幕 · 小标题', title, body, opts: [{ t, res, fx }] }
@@ -347,6 +347,296 @@ export const EVENTS_EXT5 = [
           ensure(s).karma += 1;
           mark(s, 'a2e5_forest_rain_shedc');
           log(s, 'evil', '你把猎棚梁上的半袋干粮带走了。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_lib_wrong_shelf',
+    once: true,
+    scenes: ['library'],
+    kicker: '第二幕 · 归架',
+    ageMin: 24,
+    ageMax: 33,
+    title: '放错的一格',
+    body: '还书的时候，你把《山河补注》插进了右边第三格。第二天有人在书目上找它，管书的人从第一格翻到最后一格，手指在木板上敲。你记得自己放错了，也记得当时旁边没人。那本书的书脊比同排的高一线，露在外面。',
+    opts: [
+      {
+        t: '马上去取回来',
+        res: '你抽出来的时候，书脊上蹭了一道灰。管书的人接过去，翻了两页，放回左边第一格。',
+        fx: (s) => {
+          gainMerit(s, 4);
+          mark(s, 'a2e5_lib_wrong_shelf');
+          log(s, 'deed', '你把自己放错格的书取回来，交还管书的人。');
+        },
+      },
+      {
+        t: '装作不知道',
+        res: '他找了半炷香，最后在右边第三格找到。他没问是谁放的，只在书目上画了一个圈。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e5_lib_wrong_shelfb');
+          log(s, 'evil', '书放错了格，你没说，看着管书的人找了半炷香。');
+        },
+      },
+      {
+        t: '留一张字条，写自己放错了',
+        res: '字条压在书目下。第二天字条不见了，那本书回到了左边第一格。',
+        fx: (s) => {
+          gainMerit(s, 3);
+          mark(s, 'a2e5_lib_wrong_shelfc');
+          log(s, 'deed', '你在书目下留了一张字条，写书是自己放错的。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_lib_margin_note',
+    once: true,
+    scenes: ['library'],
+    kicker: '第二幕 · 页边',
+    ageMin: 25,
+    ageMax: 35,
+    title: '页边一行',
+    body: '你借的《引气浅解》里，有人在页边用指甲划了一道，正划在“气沉丹田”四个字下面。那道痕很深，翻页时能摸到。你还书前，在痕下面补了三个小字：试过，疼。写得很轻，不细看看不出来。下一本书已经有人预约了。',
+    opts: [
+      {
+        t: '擦掉那三个字',
+        res: '你用指腹蹭了几下，纸面起了毛。那三个字淡了，指甲痕还在。',
+        fx: (s) => {
+          gainMerit(s, 2);
+          mark(s, 'a2e5_lib_margin_note');
+          log(s, 'omen', '你把页边那三个小字擦淡了，指甲痕还在。');
+        },
+      },
+      {
+        t: '留着，看他能不能看见',
+        res: '书还回去，预约的人第二天来取。后来那本书又借出去三次，页边多了两道新痕。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_lib_margin_noteb');
+          log(s, 'deed', '你在书页边留下三个小字，后来页边多了两道新痕。');
+        },
+      },
+      {
+        t: '把那一页折个角',
+        res: '折角压平了又翘起来。管书的人看见，说书页不能折，罚了你两块灵石。',
+        fx: (s) => {
+          spendLingshi(s, 2);
+          gainMerit(s, 2);
+          mark(s, 'a2e5_lib_margin_notec');
+          log(s, 'deed', '你折了书页一角，被罚两块灵石。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_sword_night_door',
+    once: true,
+    scenes: ['sword'],
+    kicker: '第二幕 · 守夜',
+    ageMin: 26,
+    ageMax: 36,
+    title: '半夜敲门',
+    body: '轮到你守剑冢。半夜有人敲门，说白天试剑把剑忘在架上了，明天一早要下山，想现在取走。门缝里只看见一双湿鞋，雨还在下。规矩是守夜不开门，剑要等天亮登记。他在门外又说了一遍，声音比刚才低。',
+    opts: [
+      {
+        t: '不开门，让他天亮来',
+        res: '脚步声在雨里走远。天亮后他来登记，剑还在架上，剑鞘上多了一层水汽。',
+        fx: (s) => {
+          gainMerit(s, 4);
+          mark(s, 'a2e5_sword_night_door');
+          log(s, 'deed', '守夜时你没开门，让取剑的人天亮再来。');
+        },
+      },
+      {
+        t: '开门，让他取走（−1 年）',
+        res: '他进来时带进一股雨水味。剑取走了，你在簿子上补了一行，字写得比平时大。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).karma += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_sword_night_doorb');
+          log(s, 'evil', '守夜时你开了门，让那人把剑取走了。');
+        },
+      },
+      {
+        t: '隔着门问清剑的样式，替他找',
+        res: '你说出剑鞘上的三道缠绳，他答对了。你把剑从门缝递出去，没开门。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_sword_night_doorc');
+          log(s, 'deed', '你隔着门问清剑的样式，把剑从门缝递了出去。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_sword_hilt_carve',
+    once: true,
+    scenes: ['sword'],
+    kicker: '第二幕 · 刻字',
+    ageMin: 24,
+    ageMax: 34,
+    title: '柄内侧',
+    body: '你在自己剑柄的内侧刻了一个字，刻得很浅，握住时拇指正好盖住。守冢人收剑保养时看见了，用指甲刮了刮，问是谁刻的。剑冢的规矩，剑身剑柄不许留私记，怕换了主人认不出来。他手里拿着细砂纸，等你答。',
+    opts: [
+      {
+        t: '认，让他磨掉',
+        res: '砂纸走了十几下，那个字没了，木柄上留一块浅白。他把剑递回来，说下次别刻。',
+        fx: (s) => {
+          gainMerit(s, 4);
+          mark(s, 'a2e5_sword_hilt_carve');
+          log(s, 'deed', '你在剑柄内侧刻的字，让守冢人磨掉了。');
+        },
+      },
+      {
+        t: '说买来就有',
+        res: '他看了你一眼，把砂纸放下。那个字后来一直在，握剑时拇指盖着。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_sword_hilt_carveb');
+          log(s, 'evil', '剑柄内侧的字被守冢人看见，你说买来就有。');
+        },
+      },
+      {
+        t: '求他留着，说这剑不换主人（−1 年）',
+        res: '他把砂纸收起来，让你在簿子上写了一句“此剑不换主”。写完他按了个手印。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_sword_hilt_carvec');
+          log(s, 'deed', '你求守冢人留下剑柄内侧的字，在簿子上写了“此剑不换主”。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_alc_borrow_fire',
+    once: true,
+    scenes: ['alchemy'],
+    kicker: '第二幕 · 借火',
+    ageMin: 24,
+    ageMax: 34,
+    title: '炉口那点火',
+    body: '邻炉的人掀帘进来，手里夹着一块引火炭，说他的炉灭了，借一点火。你的炉正到收汁的时候，火一开盖就散。他站在门口，炭上的火一点点往下走。丹房婆婆教过，收汁时不许离人，也不许开盖。',
+    opts: [
+      {
+        t: '让他等半炷香',
+        res: '他蹲在门槛上等，炭火灭了，又去自己炉里引。半炷香后你来叫他，他的丹已经废了一炉。',
+        fx: (s) => {
+          gainMerit(s, 3);
+          mark(s, 'a2e5_alc_borrow_fire');
+          log(s, 'deed', '邻炉来借火，你让他等到自己收完汁。');
+        },
+      },
+      {
+        t: '开盖分火',
+        res: '火分出去了，你的炉温落了一截。那炉丹后来颜色发暗，婆婆没说什么，只把炉记在你名下。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e5_alc_borrow_fireb');
+          log(s, 'omen', '你开盖给邻炉分火，自己那炉丹颜色发暗。');
+        },
+      },
+      {
+        t: '让他从炉底夹一块红炭（−1 年）',
+        res: '你侧开炉门，让他从底下夹。火保住了，他的丹也成了。他走时把半块引火炭留在你案上。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e5_alc_borrow_firec');
+          log(s, 'deed', '你侧开炉门，让邻炉的人从炉底夹走一块红炭。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_alc_label',
+    once: true,
+    scenes: ['alchemy'],
+    kicker: '第二幕 · 药签',
+    ageMin: 26,
+    ageMax: 36,
+    title: '瓶上的字',
+    body: '你写的第一批药签干了，婆婆让你自己贴。签上写“止血散”，三个字你写了四遍，最后一遍还是歪的。贴到第七瓶，婆婆从里间出来，看了一眼，说字丑不怕，怕的是贴错瓶。她手里拿着一瓶没贴签的，瓶底有一点红。',
+    opts: [
+      {
+        t: '撕下来重写',
+        res: '重写的三个字还是歪，但比刚才正。婆婆把撕下来的旧签收进匣里，说留着，认得出是你写的。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_alc_label');
+          log(s, 'deed', '药签写歪了，你撕下来重写了一遍。');
+        },
+      },
+      {
+        t: '就这么贴，反正认得清',
+        res: '药瓶摆上柜，来抓药的人拿起又放下，换了旁边一瓶。那批签贴了半年。',
+        fx: (s) => {
+          gainMerit(s, 1);
+          mark(s, 'a2e5_alc_labelb');
+          log(s, 'omen', '写歪的药签你照样贴上了柜，来抓药的人拿起来又放下。');
+        },
+      },
+      {
+        t: '请婆婆写（−1 年）',
+        res: '她提笔写了三个字，笔画很慢。你在旁边看，看完把自己写的那些全撕了。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_alc_labelc');
+          log(s, 'deed', '你请婆婆写了药签，把自己写的那些全撕了。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_forest_bell',
+    once: true,
+    scenes: ['forest'],
+    kicker: '第二幕 · 林口',
+    ageMin: 24,
+    ageMax: 33,
+    title: '林口的铃',
+    body: '林口的老树上挂着一只铜铃，守林人说进林摇一下，出林再摇一下，让人知道林子里有人。你第一次独自进林，走到树下，铃绳垂在手边。风从林子里出来，铃自己响了一声。你回头看，山道上没有人。',
+    opts: [
+      {
+        t: '摇一下，进去',
+        res: '铃声很短，被树叶吸掉了。你走出十几步，听见身后又响了一声，回头还是没人。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_forest_bell');
+          log(s, 'deed', '你进林前摇了铃，走出十几步又听见一声。');
+        },
+      },
+      {
+        t: '不摇，直接进',
+        res: '你从铃下走过去，脚步放轻。林子里比外面暗，走了半里，才听见铃在身后响。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e5_forest_bellb');
+          log(s, 'evil', '你进林没有摇铃，走了半里才听见铃在身后响。');
+        },
+      },
+      {
+        t: '把铃摘下来，带进林（−1 年）',
+        res: '铃比看着沉，绳结解了半天。你提着它走进林子，一路没响。出林时，守林人站在树下等你。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).karma += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_forest_bellc');
+          log(s, 'omen', '你把林口的铜铃摘下来带进林子，出林时守林人在树下等你。');
         },
       },
     ],
