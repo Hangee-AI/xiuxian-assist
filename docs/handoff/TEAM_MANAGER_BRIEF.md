@@ -118,3 +118,7 @@
 - 内容现状：`EVENTS` 474、`MINDS` 135、`PEOPLE` 28、账本 openers 26、`STORY` 18、结局 7；W3 目标见 `TASKS_WAVE3.md` §9。
 - 校验：`node scripts/validate-content.mjs` → `ERROR 0 · WARN 2`（WARN 2 为旧账，不修）。
 - W3 已建好并接线的文件：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`。**写入即生效**。
+
+---
+
+> 2026-12-15 晚：W3 之后路线见 `docs/handoff/ROADMAP_W4_RELEASE.md`（W4–W8）。W4 正式卡由 lead 在 W3 收尾后发布；现在只派 W3。

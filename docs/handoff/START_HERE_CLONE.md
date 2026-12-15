@@ -56,6 +56,7 @@ cd lingxu
 3. `docs/handoff/CLOUD_OPS.md`（云端长跑：每天开工、选卡、交付 `out/<ID>/`、不等回执）
 4. 全量任务池 `docs/handoff/BACKLOG.md`（第 1 波 + 第 2 波 + 代码线 + P2）；第 1 波卡详情 `docs/handoff/TASKS_MULTI_AGENT.md`
 5. 参考：`docs/release-grade-deep-dive.md`（目标/差距/路线）、`GAME_RELEASE_OPTIMIZATION.md`（已做/约束）、`docs/13-game-design.md`（2D 设计原则）、`docs/naming-consistency.md`（命名坑）、`docs/ART_DIRECTION.md`（视觉）、`docs/34-asset-inventory.md`（素材台账）
+6. **后续路线**：`docs/handoff/ROADMAP_W4_RELEASE.md`（2026-12-15 晚更新：W4→发售 W4–W8 阶段、差距矩阵、W4 任务池、Go/No-Go、待拍板）
 
 ## 6. 项目速览（一句话背景）
 
@@ -82,6 +83,8 @@ cd lingxu
 - **首轮已交但未到 lead 手上的 53 张卡**：拿到 token 后请**优先把 K-01 推成 `deliver/K-01`**（其余按 `deliver/<ID>` 或 `deliver/batch-w2`），内容不用重写。
 
 ## 9. W3 派单已发布（2026-12-15 16:20 起；当前唯一派单表 = TASKS_WAVE3.md）
+
+- **W3 之后的路线**：`docs/handoff/ROADMAP_W4_RELEASE.md`（W4–W8；W4 正式任务卡 `TASKS_WAVE4.md` 在 W3 收尾后由 lead 发布，先不要派 W4）。
 
 - 基线：`4523452`（公开镜像 `main`/`assist` 已同步）；W1/W2 的 53 张卡已合并（`be83722`）；K-01 已上线 `7947bab`（标题页 `0.1.0`）。
 - **W3 = 45 张卡**：C-10~C-15、E-06~E-09、M-04~M-05、N-06~N-08、S-06~S-10、A-11~A-15、P-15~P-19、K-01R + K-04~K-17。**加锁/解锁、依赖、数量、验收全部以 `TASKS_WAVE3.md` 为准**；`TASKS_MULTI_AGENT.md` 只作旧卡参考。
