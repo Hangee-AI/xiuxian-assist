@@ -6783,7 +6783,7 @@ function panelArchive(tab) {
       <b>已录 · ${l.chronicle.length} 行</b><span>走过、选过、带回过什么，按年落在这里</span>
     </div></div>
     <div class="craft-row"><div>
-      <b>因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心会变</span>
+      <b>因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心 ${ledgerMoodPct >= 0 ? '+' : ''}${ledgerMoodPct}%（计入渡劫）</span>
     </div><button class="btn ghost" data-ledger-jump="ledger">展开因果</button></div>
     <div class="craft-row"><div>
       <b>心事 · ${mindOpenN} 件</b><span>答应过、没来得及做、放不下的事</span>
@@ -8055,7 +8055,10 @@ function ledgerRow(e) {
 function panelLedger() {
   const l = life.ensure(state);
   const sum = life.ledgerSummary(state);
+  // 「从命簿总览展开」只是进门那一下的路标：画过一次就清掉，
+  // 不然点「了结 / 缓几年」重画之后，这行会一直挂在账本顶上。
   const viewHtml = LEDGER_VIEW ? `<div class="panel-text" style="color:#f2dfb2">${LEDGER_VIEW}</div>` : '';
+  LEDGER_VIEW = null;
   const doneN = Object.keys(l.ledgerDone || {}).length;
   const mood = life.ledgerMood(state);
   const moodPct = Math.round(mood.delta * 100);
