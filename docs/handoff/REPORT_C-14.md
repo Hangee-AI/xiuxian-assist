@@ -172,6 +172,6 @@ exit=0
 
 ## 8. 交付信息
 - 分支：`deliver/C-14`（从 `origin/main` 开）
-- 内容提交（`src/data_ledger_ext14.js` + 本报告）：见下一条回填
+- 内容提交（`src/data_ledger_ext14.js` + 本报告）：`d7efead`
 - 回填提交：本分支 HEAD（只改本节 §8；提交 hash 无法写进自身，验收时 `git log deliver/C-14 -2` 可见）
 - 未做的事：没碰 `src/life.js` / `src/scenes.js` / `data_ledger.js` / `data_ledger_ext8.js`；没跑构建/发布/实机；没开 C-15（等通知）。
