@@ -39,6 +39,38 @@
         color: rgba(217, 211, 198, .5); }
       @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
       @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
+      /* K-11：标题页面板正文抬到 16px 起（style.css 里是 14px×系数，这里用更高特异性覆盖） */
+      #panel-root .panel-body { font-size: calc(16px * var(--panel-fs, 1)); line-height: 1.85; }
+      /* 键位重绑：两列小格子，窄屏一行一项 */
+      .set-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+      .set-key { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 6px 10px; border: 1px solid rgba(232, 201, 138, .18); border-radius: 3px;
+        font-size: 13px; color: rgba(233, 220, 194, .82); }
+      .set-key .btn { min-width: 64px; min-height: 40px; }
+      #set-kreset { grid-column: 1 / -1; min-height: 40px; }
+      @media (max-width: 560px) { .set-keys { grid-template-columns: minmax(0, 1fr); } }
+      /* K-11：减少动效——真的停，不只存一个值 */
+      html[data-motion="reduce"] *,
+      html[data-motion="reduce"] *::before,
+      html[data-motion="reduce"] *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+      }
+      html[data-motion="reduce"] .leaf,
+      html[data-motion="reduce"] .title-bg-motion { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 1ms !important;
+          animation-delay: 0ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 1ms !important;
+          transition-delay: 0ms !important;
+        }
+        .leaf, .title-bg-motion { display: none !important; }
+      }
     </style>
     </head>
   <body class="title-mode">
@@ -114,7 +146,7 @@
 
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
 
-        <div class="title-confirm" id="title-confirm" hidden>
+        <div class="title-confirm" id="title-confirm" hidden role="dialog" aria-modal="true" aria-label="要另起一世吗？">
           <div class="confirm-card">
             <p class="confirm-kicker">旧 命 簿</p>
             <h2 class="confirm-title">要另起一世吗？</h2>

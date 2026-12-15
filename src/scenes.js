@@ -188,9 +188,35 @@ import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
 const SLOT_COUNT = SLOT_MAX;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
-  difficulty: 'normal', quality: 'auto', ...AUDIO_DEFAULTS,
+  difficulty: 'normal', quality: 'auto', textScale: 'normal', reduceMotion: false,
+  ...AUDIO_DEFAULTS,
 };
 const QUALITY_NAMES = { auto: '自动', high: '高', medium: '中', low: '低' };
+// K-11：可重绑的六个主要操作。默认键沿用原来的习惯，code 用 KeyboardEvent.code。
+const KEY_ACTIONS = [
+  { id: 'confirm', name: '确认 / 继续', def: 'Enter' },
+  { id: 'cancel', name: '取消 / 返回', def: 'Escape' },
+  { id: 'map', name: '舆图', def: 'KeyM' },
+  { id: 'bio', name: '人物', def: 'KeyC' },
+  { id: 'bag', name: '背包', def: 'KeyB' },
+  { id: 'break', name: '破境', def: 'KeyK' },
+];
+const KEY_DEFAULTS = Object.fromEntries(KEY_ACTIONS.map((a) => [a.id, a.def]));
+// 这些键被系统/玩法占着（数字选卡、N 静修、方向键、Tab 焦点），重绑时直接拒绝
+const KEY_RESERVED = new Set([
+  'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9',
+  'KeyN', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'Space',
+]);
+const KEY_NAMES = {
+  Enter: 'Enter', NumpadEnter: '小键盘 Enter', Escape: 'Esc', Space: '空格', Tab: 'Tab',
+  KeyM: 'M', KeyC: 'C', KeyB: 'B', KeyK: 'K', KeyJ: 'J', KeyQ: 'Q', KeyE: 'E', KeyR: 'R',
+  KeyF: 'F', KeyG: 'G', KeyH: 'H', KeyL: 'L', KeyP: 'P', KeyT: 'T', KeyU: 'U', KeyV: 'V',
+  KeyW: 'W', KeyX: 'X', KeyY: 'Y', KeyZ: 'Z', KeyA: 'A', KeyD: 'D', KeyI: 'I', KeyO: 'O',
+  KeyS: 'S',
+  F1: 'F1', F2: 'F2', F3: 'F3', F4: 'F4', F5: 'F5', F6: 'F6', F7: 'F7', F8: 'F8', F9: 'F9',
+  F10: 'F10', F11: 'F11', F12: 'F12',
+};
+const keyName = (code) => KEY_NAMES[code] || String(code || '').replace(/^(Key|Digit|Numpad)/, '');
 function readSettings() {
   try {
     const o = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
@@ -203,8 +229,39 @@ function writeSettings(o) {
 /* 标题页的字号档位：只放大/缩小正文与选项，布局不动 */
 function applyTextScale(v) {
   const root = document.documentElement;
-  if (v === 'small' || v === 'large') root.dataset.fs = v;
+  if (v === 'small' || v === 'normal' || v === 'large') root.dataset.fs = v;
   else delete root.dataset.fs;
+}
+/* 减少动效：写 html[data-motion]，CSS 与系统 prefers-reduced-motion 同一套效果 */
+function applyReduceMotion(on) {
+  const root = document.documentElement;
+  if (on) root.dataset.motion = 'reduce';
+  else delete root.dataset.motion;
+}
+function motionReduced() {
+  const root = document.documentElement;
+  if (root.dataset.motion === 'reduce') return true;
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+/* 当前键位：默认值 + 存档里改过的；非法值（小数点、被占用的键）退回默认 */
+function readKeymap() {
+  const saved = readSettings().keymap;
+  const out = Object.assign({}, KEY_DEFAULTS);
+  if (saved && typeof saved === 'object') {
+    for (const a of KEY_ACTIONS) {
+      const v = saved[a.id];
+      if (typeof v === 'string' && v && !KEY_RESERVED.has(v)) out[a.id] = v;
+    }
+  }
+  return out;
+}
+function keyActionOf(e) {
+  if (!e || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return null;
+  const map = readKeymap();
+  for (const a of KEY_ACTIONS) if (map[a.id] === e.code) return a.id;
+  // Esc 永远是取消（无障碍兜底）：重绑了也留着，免得有人把自己关在面板里
+  if (e.key === 'Escape') return 'cancel';
+  return null;
 }
 function applyQuality(v) {
   const root = document.documentElement;
@@ -287,6 +344,7 @@ if (FIRST_RUN_QS && !FIRST_RUN) {
   if (untouched) FIRST_RUN = true;
 }
 applyTextScale(readSettings().textScale);
+applyReduceMotion(readSettings().reduceMotion);
 applyQuality(readSettings().quality);
 // 难度只在一世开头定死；中途在命簿改的是「下一世」的难度，不能临渡劫前换
 if (NEW_LIFE) {
@@ -514,6 +572,68 @@ const promptEl = document.getElementById('prompt');
 const toastEl = document.getElementById('toast');
 const panelRoot = document.getElementById('panel-root');
 if (EMBED) panelRoot.addEventListener('click', (e) => { if (e.target === panelRoot) notifyEmbedClose(); });
+
+/* ---------------- K-11 读屏：面板就是对话框，焦点有来有回 ----------------
+   面板的 HTML 由十几处各自 innerHTML 拼出来，逐个改容易漏；这里用一个
+   MutationObserver 统一补 role / aria-modal / aria-label，并在打开时把焦点
+   送进面板、关闭时还给刚才那个按钮。Tab 在面板内循环，跑不出去。 */
+let panelOpener = null;
+let a11yQueued = false;
+function panelFocusables() {
+  return [...panelRoot.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter((el) => el.getClientRects().length > 0);
+}
+function panelLabelText() {
+  const h = panelRoot.querySelector('.panel-title, .ev-title, .lx-sheet-title, .fr-title');
+  return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 48) : '';
+}
+function syncPanelA11y() {
+  a11yQueued = false;
+  if (!panelRoot.classList.contains('open')) {
+    const back = panelOpener;
+    panelOpener = null;
+    if (back && back.isConnected && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch { /* 原按钮没了就算了 */ }
+    }
+    return;
+  }
+  if (!panelOpener) {
+    const a = document.activeElement;
+    if (a && a !== document.body && !panelRoot.contains(a)) panelOpener = a;
+  }
+  const label = panelLabelText();
+  panelRoot.setAttribute('role', 'dialog');
+  panelRoot.setAttribute('aria-modal', 'true');
+  if (label) panelRoot.setAttribute('aria-label', label);
+  if (!panelRoot.contains(document.activeElement)) {
+    const first = panelFocusables()[0];
+    if (first) {
+      requestAnimationFrame(() => {
+        if (!panelRoot.classList.contains('open') || panelRoot.contains(document.activeElement)) return;
+        try { first.focus({ preventScroll: true }); } catch { /* ignore */ }
+      });
+    }
+  }
+}
+new MutationObserver(() => {
+  if (a11yQueued) return;
+  a11yQueued = true;
+  requestAnimationFrame(syncPanelA11y);
+}).observe(panelRoot, { attributes: true, attributeFilter: ['class'], childList: true });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || !panelRoot.classList.contains('open')) return;
+  const list = panelFocusables();
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey) {
+    if (i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+  } else if (i === -1 || i === list.length - 1) {
+    e.preventDefault();
+    list[0].focus();
+  }
+});
+
 const fogEl = document.getElementById('fog');
 const ageEl = document.getElementById('r-age');
 const leftEl = document.getElementById('r-left');
@@ -548,7 +668,38 @@ hudMore?.querySelectorAll('button').forEach((b) => b.addEventListener('click', (
 document.addEventListener('click', (e) => {
   if (hudMore && !hudMore.hidden && !e.target.closest('#hud-right')) setHudMore(false);
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setHudMore(false); });
+document.addEventListener('keydown', (e) => { if (keyActionOf(e) === 'cancel') setHudMore(false); });
+
+/* K-11：主要操作的键盘入口（可在 命簿 → 设置 里重绑）。
+   M 回舆图、C 人物、B 背包、K 破境；面板开着 / 斗法 / 转场 / 首局问名时让位。 */
+const KEY_PANEL = { bio: ['bio', 'self'], bag: ['bio', 'bag'], break: ['breakthrough', undefined] };
+const KEY_BTN = { bio: 'btn-bio', bag: 'btn-bag', break: 'btn-break', map: 'back-map' };
+document.addEventListener('keydown', (e) => {
+  if (EMBED) return;
+  const act = keyActionOf(e);
+  if (!act || (act !== 'map' && !KEY_PANEL[act])) return;
+  const t = e.target;
+  if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  if (panelRoot.classList.contains('open') || battleActive() || fogBusy) return;
+  if (document.querySelector('.moment')) return;
+  const intro = document.getElementById('intro');
+  if (intro && intro.style.display !== 'none') return;
+  const fr = document.getElementById('first-run');
+  if (fr && !fr.hidden) return;
+  if (act === 'map') {
+    if (cur === 'map') return;
+    e.preventDefault();
+    fogTo('map', '宗门 · 舆图');
+    return;
+  }
+  const target = KEY_PANEL[act];
+  if (!target) return;
+  const btn = document.getElementById(KEY_BTN[act]);
+  if (btn) panelOpener = btn; // 关了面板，焦点回到这颗按钮
+  e.preventDefault();
+  setHudMore(false);
+  openPanel(target[0], target[1]);
+});
 
 /* 出门：一趟下来得有收获，也得有麻烦。
  * 卡上的事结完，回山路上还可能摊上事——那就是从前那一层「人心」：
@@ -1006,6 +1157,7 @@ function dslNudge() {
 /* 用掉的那一刻：丹入口、符燃尽、护身的碎掉——都该有半秒钟的停顿 */
 function showMoment(kind, title, line, done) {
   if (typeof document === 'undefined' || !document.body) return done && done();
+  if (motionReduced()) { done && done(); return; } // 减少动效：不留这一停顿
   const el = document.createElement('div');
   el.className = `moment m-${kind}`;
   el.innerHTML = `<div class="m-inner"><div class="m-title">${title}</div>${
@@ -1725,10 +1877,10 @@ document.addEventListener('click', async (e) => {
   if (cur !== 'map') fogTo('map', '宗门 · 舆图');
 });
 
-/* 非舆图场景里 Esc 回舆图：面板 / 事件卡 / 转场 / 开场动画开着时先让它们自己收，别抢 */
+/* 非舆图场景里「取消/返回」回舆图：面板 / 事件卡 / 转场 / 开场动画开着时先让它们自己收，别抢 */
 document.addEventListener('keydown', (e) => {
-  if (EMBED) return; // 嵌在全景里的账本：Esc 由面板自己收，或交给父页收覆盖层
-  if (e.key !== 'Escape' || battleActive() || fogBusy) return;
+  if (EMBED) return; // 嵌在全景里的账本：取消键由面板自己收，或交给父页收覆盖层
+  if (keyActionOf(e) !== 'cancel' || battleActive() || fogBusy) return;
   if (panelRoot.classList.contains('open')) return;
   if (document.querySelector('.moment')) return;
   const intro = document.getElementById('intro');
@@ -1816,13 +1968,16 @@ function fogTo(targetId, tip, skipEvent) {
   fogBusy = true;
   fogEl.classList.add('in');
   if (tip) toastText(tip);
+  // 减少动效：过场不演，换图这一步本身照走（不然会卡在原地）
+  const hold = motionReduced() ? 40 : 900;
+  const fade = motionReduced() ? 20 : 420;
   setTimeout(() => {
     renderScene(targetId);
     setTimeout(() => {
       fogEl.classList.remove('in');
       fogBusy = false;
-    }, 420);
-  }, 900);
+    }, fade);
+  }, hold);
 }
 function toastText(msg) {
   promptEl.textContent = msg;
@@ -1906,7 +2061,7 @@ function closePanel() {
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
 const onEsc = (e) => {
-  if (e.key !== 'Escape' || battleActive()) return;
+  if (keyActionOf(e) !== 'cancel' || battleActive()) return;
   closePanel();
 };
 
@@ -5813,7 +5968,8 @@ function showEventCard(card, done, onCancel) {
       };
       document.getElementById('ev-next').addEventListener('click', go);
       onKey = (e) => {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        const act = keyActionOf(e);
+        if (act === 'confirm' || act === 'cancel' || e.key === ' ') {
           e.preventDefault();
           document.removeEventListener('keydown', onKey);
           go();
@@ -5831,9 +5987,18 @@ function showEventCard(card, done, onCancel) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const tag = (e.target && e.target.tagName) || '';
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
-      if (e.key === 'Escape') {
+      const act = keyActionOf(e);
+      if (act === 'cancel') {
         e.preventDefault();
         closePanel();
+        return;
+      }
+      if (act === 'confirm') {
+        e.preventDefault();
+        const focused = document.activeElement && document.activeElement.closest
+          ? document.activeElement.closest('[data-ev]')
+          : null;
+        (focused || btns[0]).click();
         return;
       }
       if (opts.length < 2) return;
@@ -6645,7 +6810,10 @@ function _firstRunNext() {
   layer.hidden = false;
   requestAnimationFrame(() => layer.classList.add('on'));
   const go = document.getElementById('first-run-next-go');
-  if (go) go.onclick = _firstRunToPlaza;
+  if (go) {
+    go.onclick = _firstRunToPlaza;
+    setTimeout(() => go.focus({ preventScroll: true }), 220); // 键盘接着走：Tab 落在「去广场」
+  }
 }
 
 function _firstRunToPlaza() {
@@ -6685,6 +6853,24 @@ function _firstRunToPlaza() {
 function _firstRunRelease() {
   document.body.classList.remove('first-run');
 }
+// 首局两张卡都是「一次只问一件事」：Tab 也只在卡里走，别让焦点漏到被盖住的舆图上
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const layer = ['first-run', 'first-run-next']
+    .map((id) => document.getElementById(id))
+    .find((el) => el && !el.hidden);
+  if (!layer) return;
+  const list = [...layer.querySelectorAll('button:not([disabled]), input:not([disabled])')]
+    .filter((el) => el.getClientRects().length > 0);
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey) {
+    if (i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+  } else if (i === -1 || i === list.length - 1) {
+    e.preventDefault();
+    list[0].focus();
+  }
+});
 window._openFirstRun = _openFirstRun;
 window.__firstRun = { open: _openFirstRun, start: _firstRunStart, next: _firstRunNext, release: _firstRunRelease };
 
@@ -7256,8 +7442,26 @@ function panelArchive(tab) {
       .map((k) => `<button class="btn ${(st.quality || 'auto') === k ? 'gold' : 'ghost'}" data-quality="${k}">${QUALITY_NAMES[k]}</button>`)
       .join('')}</div></div>`;
   const keysHtml = `<div class="craft-row"><div>
-      <b>按键</b><span>Esc 关闭/跳过 · 1–9 选项 · Enter/空格 确认 · N 跳过旁白 · 斗法：1–技能 / 空格 剑击 / Esc 退走</span>
+      <b>按键</b><span>1–9 选项 · ↑↓ 移动 · N 静修一年 · 空格 确认 · 斗法：1–技能 / 空格 剑击 · Esc 一定收面板</span>
     </div></div>`;
+  // K-11：字号三档 + 减少动效（真的停）+ 六个主要操作可重绑
+  const TS = [['small', '小'], ['normal', '常'], ['large', '大']];
+  const tsName = (TS.find((x) => x[0] === (st.textScale || 'normal')) || TS[1])[1];
+  const textScaleHtml = `<div class="craft-row"><div>
+      <b>字号 · ${tsName}</b><span>正文 17px 起，三档都压在 16px 以上；只换字，不动布局</span>
+    </div><div style="display:flex;gap:6px;flex-wrap:wrap">${TS
+      .map(([k, n]) => `<button class="btn ${(st.textScale || 'normal') === k ? 'gold' : 'ghost'}" data-tscale="${k}">${n}</button>`)
+      .join('')}</div></div>`;
+  const motionHtml = `<div class="craft-row"><div>
+      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
+    </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
+  const km = readKeymap();
+  const keymapHtml = `<div class="bio-sec">键位 · 六个主要操作</div>
+    <div class="panel-text" style="opacity:.6">点右边那枚键，再按一个新键。数字键选卡、N 静修、方向键与 Tab 留给系统；Esc 始终能收面板。</div>
+    ${KEY_ACTIONS.map((a) => `<div class="craft-row"><div>
+      <b>${a.name}</b><span>默认 ${keyName(a.def)}</span>
+    </div><button class="btn ghost" data-kbind="${a.id}">${keyName(km[a.id])}</button></div>`).join('')}
+    <button class="btn ghost" data-kreset="1">恢复默认键位</button>`;
   const diffHtml = `<div class="bio-sec">难度 · 下一世生效</div>
     <div class="panel-text" style="opacity:.5">本世是「${w.diffName}」。改了不会立刻改寿元，免得临渡劫前换简单。</div>
     ${life.DIFFICULTIES.map((d) => `<div class="craft-row"><div>
@@ -7336,12 +7540,15 @@ function panelArchive(tab) {
     <div class="panel-text" style="opacity:.5">清掉这一世，重新测灵根、重新遇人。槽位和上一世的残念会留下。</div>
     <button class="btn ghost" id="ar-wipe">重入轮回（清空存档）</button>`;
   const settingsBody = `
+    ${textScaleHtml}
+    ${motionHtml}
     ${settingsHtml}
     ${bgmPickHtml}
     ${soundHtml}
     ${qualityHtml}
+    ${keymapHtml}
     ${keysHtml}
-    <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完下一次进场生效。</div>
+    <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
     <div class="panel-text" style="opacity:.55">网页版 v1.0。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。含打斗与生死情节，建议十二岁以上。</div>`;
@@ -7482,6 +7689,8 @@ function bindArchive() {
     ARCHIVE_VIEW = '';
     ARCHIVE_CONFIRM = '';
     openPanel('archive');
+    // 键盘用户点完标签页，焦点留在同一枚标签上（重绘后原按钮已换新）
+    panelRoot.querySelector(`[data-atab="${ARCHIVE_TAB}"]`)?.focus({ preventScroll: true });
   }));
   panelRoot.querySelectorAll('[data-ledger-jump]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.ledgerJump === 'mind') {
@@ -7635,6 +7844,57 @@ function bindArchive() {
     applyQuality(st.quality);
     refresh(`画质调到「${QUALITY_NAMES[st.quality]}」。`);
   }));
+  // K-11：字号 / 减少动效 / 键位重绑
+  const TS_NAME = { small: '小', normal: '常', large: '大' };
+  panelRoot.querySelectorAll('[data-tscale]').forEach((b) => b.addEventListener('click', () => {
+    const st = readSettings();
+    st.textScale = b.dataset.tscale;
+    writeSettings(st);
+    applyTextScale(st.textScale);
+    refresh(`字号调到「${TS_NAME[st.textScale] || '常'}」，正文约 ${Math.round(17 * (st.textScale === 'small' ? 0.96 : st.textScale === 'large' ? 1.15 : 1))}px。`);
+    panelRoot.querySelector(`[data-tscale="${st.textScale}"]`)?.focus({ preventScroll: true });
+  }));
+  panelRoot.querySelector('[data-motion-toggle]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.reduceMotion = !st.reduceMotion;
+    writeSettings(st);
+    applyReduceMotion(st.reduceMotion);
+    refresh(st.reduceMotion ? '已关掉非必要动效。' : '动效已恢复。');
+    panelRoot.querySelector('[data-motion-toggle]')?.focus({ preventScroll: true });
+  });
+  panelRoot.querySelectorAll('[data-kbind]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.kbind;
+    const act = KEY_ACTIONS.find((a) => a.id === id);
+    b.textContent = '按键…';
+    b.classList.add('gold');
+    const onKey = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      document.removeEventListener('keydown', onKey, true);
+      if (e.key === 'Escape') { refresh('没有改键。'); return; }
+      const code = e.code;
+      if (!code || KEY_RESERVED.has(code)) {
+        refresh(`「${keyName(code) || '这个键'}」留给系统（数字选卡 / N / 方向键 / Tab），换一个。`);
+        return;
+      }
+      const cur = readKeymap();
+      const other = KEY_ACTIONS.find((a) => a.id !== id && cur[a.id] === code);
+      if (other) { refresh(`「${keyName(code)}」已经给了「${other.name}」，换一个。`); return; }
+      const st = readSettings();
+      st.keymap = Object.assign({}, st.keymap || {}, { [id]: code });
+      writeSettings(st);
+      refresh(`「${act.name}」改成 ${keyName(code)}。`);
+      panelRoot.querySelector(`[data-kbind="${id}"]`)?.focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', onKey, true);
+  }));
+  panelRoot.querySelector('[data-kreset]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.keymap = {};
+    writeSettings(st);
+    refresh('键位已恢复默认。');
+    panelRoot.querySelector('[data-kreset]')?.focus({ preventScroll: true });
+  });
   panelRoot.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('click', () => {
     const st = readSettings();
     st.difficulty = b.dataset.diff;

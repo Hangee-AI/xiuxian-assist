@@ -7,10 +7,13 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
     <style>
       /* 整站走暗色系：Chromium 新版一旦启用标准滚动条属性，默认浅色轨道会露出一条白边 */
-      /* 字号档位：标题页写进 lingxu.settings.v1.textScale，这里只缩放正文与选项 */
+      /* 字号档位：标题页写进 lingxu.settings.v1.textScale，这里只缩放正文与选项。
+         K-11：三档下限都压在 16px 以上（正文基准 17px × 0.96 = 16.3px），
+         窗口宽度不变、只换字，K-10 的 40px 触控高度由 min-height 兜住。 */
       html { --fs-k: 1; }
-      html[data-fs="small"] { --fs-k: 0.92; }
-      html[data-fs="large"] { --fs-k: 1.09; }
+      html[data-fs="small"] { --fs-k: 0.96; }
+      html[data-fs="normal"] { --fs-k: 1; }
+      html[data-fs="large"] { --fs-k: 1.15; }
       html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden;
         color-scheme: dark; scrollbar-width: thin;
         scrollbar-color: rgba(232,201,138,.42) rgba(9,13,20,.72);
@@ -2563,6 +2566,55 @@
         #people-rail { top: 340px; }
         #people-toggle { top: 340px; }
       }
+
+      /* ---------------- K-11 无障碍：字号档真正落到正文 ----------------
+         以前 .panel-text 的 17px 会被 .bf-body div 这类容器规则（特异性更高）
+         压回 11–12px，字号档看着存了却没变。这里按「正文级元素」统一抬一口，
+         默认档 17px（选项 16px），小档 0.96 仍有 16.3px，大档 1.15。 */
+      .panel .panel-text { font-size: calc(17px * var(--fs-k, 1)) !important; line-height: 1.8; }
+      .panel .ev-body { font-size: calc(18px * var(--fs-k, 1)) !important; }
+      .ev-panel .ev-opts .btn, .ev-panel .lx-opt { font-size: calc(16px * var(--fs-k, 1)) !important; }
+      .panel .btn { font-size: calc(14px * var(--fs-k, 1)); }
+      .panel .ev-tail { font-size: calc(14px * var(--fs-k, 1)); }
+      /* 次级说明跟着档位一起走：默认仍是 13px 密排，但大档能真的看见变化 */
+      .panel .craft-row span { font-size: calc(13px * var(--fs-k, 1)); }
+      .panel .craft-row em { font-size: calc(12.5px * var(--fs-k, 1)); }
+      .panel .bio-sec { font-size: calc(13px * var(--fs-k, 1)); }
+
+      /* ---------------- K-11 无障碍：减少动效 ----------------
+         开关写成 html[data-motion="reduce"]，和系统的 prefers-reduced-motion 同一套效果：
+         所有装饰动画/过渡压到 1ms 跑完一帧（保留 forwards 的终态，不会停在 opacity:0），
+         呼吸光、涟漪、抖动这类无限循环动画等于立即定住。 */
+      html[data-motion="reduce"] *,
+      html[data-motion="reduce"] *::before,
+      html[data-motion="reduce"] *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 1ms !important;
+          animation-delay: 0ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 1ms !important;
+          transition-delay: 0ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      /* 关掉动效后，靠动画淡入的元素必须直接可见（热点、卡片、结算逐条） */
+      html[data-motion="reduce"] .spot,
+      html[data-motion="reduce"] .ev-panel.ev-enter > *,
+      html[data-motion="reduce"] .lx-entry-in,
+      html[data-motion="reduce"] .end-sec { opacity: 1 !important; }
+      html[data-motion="reduce"] #atmos,
+      html[data-motion="reduce"] #stage::after { display: none !important; }
+
+      /* 读屏焦点：面板本身是对话框，别让浏览器把整页读一遍 */
+      #panel-root[role="dialog"] { outline: none; }
 </style>
   </head>
   <body>
@@ -2581,9 +2633,9 @@
       <button id="walk-out" hidden>出门走走 · 一年</button>
     </div>
 
-    <div id="stage"><div id="bg" class="empty"></div><div id="atmos"><i></i><i class="b"></i></div><div id="spots"></div></div>
-    <div id="you-layer"></div>
-    <div id="grade"></div>
+    <div id="stage"><div id="bg" class="empty" aria-hidden="true"></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>
+    <div id="you-layer" aria-hidden="true"></div>
+    <div id="grade" aria-hidden="true"></div>
     <div id="hud">
       <div>
         <div class="cn">灵墟</div>
@@ -2633,14 +2685,14 @@
       <div class="vc-hp"><i id="vc-hpbar"></i></div>
       <div class="vc-bot"><span id="vc-hp">— / —</span><em id="vc-year">年 16</em></div>
     </div>
-    <div id="prompt"></div>
+    <div id="prompt" role="status" aria-live="polite"></div>
     <!-- 第一次进山：只有这一句，不要面板 -->
-    <div id="opening"><p id="opening-line"></p><i></i>
+    <div id="opening" role="status" aria-live="polite"><p id="opening-line"></p><i aria-hidden="true"></i>
       <div id="opening-goal"></div>
       <div id="opening-steps"></div>
     </div>
     <!-- 首局 · 启航：一次只问一件事，只给一枚主按钮 -->
-    <div id="first-run" hidden>
+    <div id="first-run" hidden role="dialog" aria-modal="true" aria-label="第一世 · 启航">
       <div class="fr-card">
         <div class="fr-kicker">第 一 世 · 启 航</div>
         <h2 class="fr-title">灵墟</h2>
@@ -2657,7 +2709,7 @@
         <p class="fr-note">名字与来处写进这一世的命簿，一世不改 · 存档只留本机</p>
       </div>
     </div>
-    <div id="first-run-next" hidden>
+    <div id="first-run-next" hidden role="dialog" aria-modal="true" aria-label="第一笔 · 已落">
       <div class="fr-card">
         <div class="fr-kicker">第 一 笔 · 已 落</div>
         <p class="fr-goal">你从哪儿来，已经写进命簿了。</p>
@@ -2667,15 +2719,15 @@
       </div>
     </div>
     <div id="nav"></div>
-    <div id="panel-root"></div>
-    <div id="fog"></div>
+    <div id="panel-root" role="dialog" aria-modal="true"></div>
+    <div id="fog" aria-hidden="true"></div>
 
 
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <!-- 年结：这一格换来了什么 -->
-    <div id="year-result"></div>
+    <div id="year-result" role="status" aria-live="polite"></div>
     <!-- 场景里被人叫住：不打断探索，也不弹大面板 -->
-    <div id="mind-call">
+    <div id="mind-call" role="group" aria-live="polite" aria-label="有人叫住你">
       <div class="mc-who" id="mc-who"></div>
       <div class="mc-line" id="mc-line"></div>
       <div class="mc-acts" id="mc-acts"></div>
@@ -2683,7 +2735,7 @@
 
     <!-- 左边这一栏：有关系、有托付的人排在前头 -->
     <button id="people-toggle" type="button" aria-expanded="true" aria-controls="people-rail">人物 ‹</button>
-    <aside id="people-rail">
+    <aside id="people-rail" role="complementary" aria-label="人物栏">
       <div class="pr-head">人物 <em id="pr-party"></em></div>
       <div class="pr-stat" id="pr-stat"></div>
       <div class="pr-events" id="pr-events"></div>
