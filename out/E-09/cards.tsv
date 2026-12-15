@@ -1,0 +1,523 @@
+id	src	scene	ageMin	ageMax	once	kicker	title	bodyLen	opts	minOptLen	optLens	emptyOpt	hasCost	meritMax	wuMax	karmaMax	lingshiMax	spendLingshiMax	spanMax	tribMax	cliches	secondPerson	dialogue	action	cond
+e_letter	main	gate|map			1		一封退信	25	2	37	39,37	0	0	0	2	0	0	0	0	0		1	0	1	0
+e_door	main	forest			0		雾里的敲门声	21	3	14	18,14,36	0	1	0	1	0	0	0	0	0		1	0	1	0
+e_charm	main	any			0		山道上的符	31	2	13	17,13	0	0	0	0	0	0	0	0	0		0	0	1	1
+e_crane	main	any			0		白鹤	15	3	25	25,27,35	0	1	0	1	0	0	0	0	0		1	0	1	0
+e_cliff	main	forest|any			0		崖边的药	14	2	15	16,15	0	1	0	0	0	0	0	0	0		0	0	0	0
+e_wine	main	plaza|gate			0		一碗酒	14	2	17	17,17	0	1	0	0	0	0	0	0	0		0	1	1	0
+e_chen	main	alchemy			0		陈执事	24	2	18	18,22	0	1	0	0	0	0	0	0	0		1	1	1	0
+e_half_pill	main	alchemy			0		半颗丹	17	2	13	13,16	0	0	0	0	0	0	0	0	0		0	1	1	1
+e_zhao	main	map|plaza			0		赵阈	22	2	15	15,33	0	1	0	0	0	0	0	0	0		1	1	1	0
+e_nvzi	main	sword			0		剑冢里的人	21	2	11	11,31	0	0	0	1	0	0	0	0	0		1	1	1	0
+e_oldman	main	tribulation			1		守台的人	22	2	24	39,24	0	0	0	2	0	0	0	0	0		0	1	1	0
+e_mirror	main	realm			0		镜	14	2	13	31,13	0	0	0	1	0	0	0	0	0		1	0	0	0
+e_borrow	main	any			0		借年	19	2	8	16,8	0	1	0	0	0	0	0	0	0		1	1	0	0
+e_rain	main	any			0		山雨	15	3	19	39,19,35	0	1	4	1	0	0	0	0	0		1	0	1	0
+e_offer	main	library			0		抄经的人	22	2	14	14,14	0	0	0	1	0	0	0	0	0		1	1	1	0
+m_stone	main	any			1		洞府的第一块碑	30	2	14	23,14	0	0	3	1	0	0	0	0	0		1	0	0	1
+m_guest	main	gate|plaza|map	40		1		旧友	47	2	26	33,26	0	1	5	0	0	0	20	0	0		1	0	1	1
+m_disciple	main	plaza|gate|realm	45		1		记名弟子	26	2	27	27,28	0	1	6	0	0	10	0	0	0		1	0	1	1
+m_root1	main	any	28		1		后山坐着个老人	40	2	24	37,24	0	1	0	1	0	0	0	0	0		1	0	1	1
+m_root2	main	any			1		他留了一张纸	44	2	21	21,26	0	1	3	1	0	0	0	0	0		0	0	1	1
+m_root3	main	any			1		石头空了	36	2	23	24,23	0	0	4	0	0	0	0	0	0		0	0	1	1
+m_gold_double	main	alchemy|realm			1		一炉两颗	31	2	21	21,34	0	0	4	0	0	0	0	0	0		0	0	1	1
+m_gold_rain	main	gate|map	55		1		雨里求丹的人	33	2	19	33,19	0	0	6	0	0	0	0	0	0		0	0	1	1
+m_creditor	main	any			1		来收账的	33	2	24	27,24	0	1	3	0	0	0	30	0	0		1	0	1	1
+m_winter	main	realm|map	35		1		旧伤逢冬	31	2	20	20,24	0	1	2	0	0	0	12	3	0		1	0	1	1
+m_stall	main	plaza|gate			1		旧货摊	40	2	17	24,17	0	1	0	0	0	0	18	0	0		0	0	0	1
+m_home	main	gate|map	35		1		一封家书	38	2	23	30,23	0	1	4	1	0	0	0	0	0		0	0	1	0
+m_gold_seal	main	plaza|gate|realm|map	58		1		紫绶	33	2	22	25,22	0	0	3	1	0	0	0	0	0		0	0	1	1
+m_gold_fire	main	alchemy|plaza|map	50		1		丹房起火	28	2	31	32,31	0	1	8	0	0	0	0	0	0		0	0	0	1
+m_gold_gift	main	plaza|gate|realm	60		1		师父的旧剑	35	2	32	38,32	0	0	4	1	0	0	0	0	0		1	1	1	1
+m_guest_back	main	gate|plaza|map			1		年底是这一年	54	2	30	37,30	0	0	5	1	0	25	0	0	0		0	0	1	1
+m_fire_thanks	main	alchemy|gate|plaza			1		一只匣子	45	2	23	23,36	0	0	5	1	0	0	0	0	0		0	0	1	1
+m_seal_duty	main	plaza|gate|realm			1		紫绶的差事	32	2	31	31,37	0	1	6	0	0	40	0	0	0		1	0	1	1
+m_sect_credit	main	alchemy|plaza|gate	40		1		署名	32	2	32	32,34	0	1	4	0	0	20	0	0	0		1	0	1	1
+m_sect_absent	main	plaza|gate	38		1		名录上少了个人	32	2	39	43,39	0	1	5	0	0	10	20	0	0		1	0	1	1
+m_mount_hurt	main	map|forest|gate			1		它不肯走了	26	2	31	34,31	0	1	3	0	0	60	0	0	0		1	0	1	1
+m_mount_claim	main	map|gate|forest			1		这头我见过	39	2	30	33,30	0	0	6	0	0	20	0	0	0		0	0	1	1
+e_purse	main	any			0		钱袋	25	3	20	22,20,41	0	1	3	0	0	4	0	0	0		0	0	0	0
+e_theft	main	any			0		袋空了	27	3	23	23,36,45	0	1	0	0	0	0	0	0	0		0	0	1	1
+e_wager	main	plaza|map			0		一枚灵石的赌局	27	2	27	45,27	0	1	0	0	0	2	1	0	0		1	1	1	1
+e_well	main	plaza|gate			0		井里的东西	23	3	15	21,15,45	0	1	0	0	0	3	0	0	0		1	0	1	0
+e_teach	main	plaza|library|gate		26	0		师兄肯教	30	2	16	24,16	0	1	0	1	0	0	0	0	0		1	0	1	0
+e_garden	main	forest|alchemy			0		雨后	17	2	13	13,19	0	0	0	0	0	0	0	0	0		0	0	0	0
+e_luck	main	realm|forest|map			0		无主的袋子	18	3	13	21,13,37	0	1	4	0	0	0	0	0	0		0	0	0	0
+e_beggar	main	any			0		讨饭的散修	23	2	21	21,21	0	0	0	0	0	0	0	0	0		1	1	1	1
+e_fox	main	forest|realm			0		你看我像人吗	24	2	22	23,22	0	0	8	0	0	0	0	0	0		1	1	1	0
+e_grave	main	any			0		替人守一夜	22	3	13	21,13,38	0	1	2	0	0	0	3	0	0		1	0	1	0
+e_flood	main	forest|map			0		山洪	21	2	14	14,21	0	1	0	0	0	0	0	0	0		1	0	0	1
+e_rob	main	any			0		劫道	18	2	22	25,22	0	1	0	0	0	0	0	0	0		0	1	1	1
+e_poison	main	forest			0		认错的草	18	2	21	21,24	0	1	0	0	0	0	0	0	0		1	0	0	0
+e_accuse	main	alchemy|library			0		丢了丹	19	2	18	18,38	0	0	0	1	0	0	0	0	0		1	0	0	0
+e_fire	main	alchemy			0		丹房起火	17	2	17	17,19	0	1	0	0	0	0	0	0	0		0	0	0	0
+e_tax	main	plaza|gate			0		门规	14	2	17	17,19	0	1	0	0	0	0	0	0	0		1	1	1	0
+e_betray	main	any			0		同门来借	16	2	15	15,20	0	1	0	0	0	0	0	0	0	眼神	1	0	1	1
+e_whisper	main	library			0		墙里的声音	26	2	21	25,21	0	0	0	1	0	0	0	0	0		1	0	1	0
+e_bell	main	any			1		半夜钟响	20	2	39	41,39	0	0	0	2	0	0	0	0	0		0	0	1	0
+e_pursuit	main	any	22	33	0		山路上的话	0	2	26	46,26	0	0	0	0	0	0	0	0	0		0	0	0	1
+e_peer	main	any	30	52	0		同龄人	40	2	21	39,21	0	0	0	0	0	0	0	0	0		1	0	1	1
+e_junior	main	any	40	64	0		叫你师兄	35	3	23	32,23,36	0	1	3	1	0	0	0	0	0		1	0	1	0
+e_loan	main	any	24	50	0		借十枚	0	2	17	22,17	0	1	0	0	0	0	10	0	0		0	0	0	1
+e_funeral	main	any	40	66	0		白事	26	3	17	20,17,39	0	1	3	1	0	0	6	0	0		0	0	1	0
+e_ache	main	any	44	64	0		旧伤	29	3	24	24,27,31	0	1	3	0	0	4	0	0	0		0	0	0	0
+e_book	main	any	28	56	0		内门功法	29	2	21	38,21	0	1	6	0	0	0	20	0	0		1	0	1	1
+y_rain	main	gate|plaza|map|library		24	1		檐下躲雨	40	2	18	32,18	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_porridge	main	plaza|map		23	1		伙房的粥	38	2	21	32,21	0	0	0	0	0	0	0	0	0		0	1	1	0
+y_sweep	main	plaza|map|library		24	1		扫到一块碑	36	2	22	32,22	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_chicken	main	forest|map|gate|plaza		23	1		一只走地鸡	34	2	22	25,22	0	0	0	0	0	0	0	0	0		0	0	0	0
+y_frost	main	forest|realm		24	1		霜降那夜	31	2	20	31,20	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_wine	main	map|plaza		24	1		酒后的话	32	2	22	23,22	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_seed	main	alchemy|forest		22	1		药圃里的野草	30	2	21	28,21	0	0	0	0	0	0	0	0	0		0	1	1	0
+y_letter_home	main	gate|map|plaza|library		23	1		家里的信	29	2	20	28,20	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_shoe	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation		24	1		换一双鞋	31	2	19	32,19	0	0	0	0	0	0	0	0	0		1	1	1	0
+y_stone	main	forest|gate|map|plaza		22	1		山道上的石头	28	2	18	27,18	0	0	0	0	0	0	0	0	0		0	0	0	0
+y_water	main	plaza|map		23	1		挑满这一缸	26	2	23	32,23	0	0	0	0	0	0	0	0	0		1	0	0	0
+y_whittle	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation		22	1		削一把木剑	31	2	16	25,16	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_incense	main	gate|plaza		24	1		上一炷香	23	2	29	34,29	0	0	1	0	0	0	0	0	0		1	0	1	0
+y_dog	main	gate|map|plaza		24	1		山门的狗	24	2	23	25,23	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_ledger	main	library		23	1		抄错一个名字	31	2	26	27,26	0	0	0	0	0	0	0	0	0		1	0	0	0
+y_wash	main	library		23	1		洗砚	23	2	25	31,25	0	0	0	0	0	0	0	0	0		1	0	0	0
+y_fire	main	gate|map|library		24	1		冬夜的火盆	24	2	27	33,27	0	0	0	0	0	0	0	0	0		0	0	1	0
+y_moon	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation		22	1		看月亮	22	2	25	27,25	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_river	main	forest|realm		23	1		河里捞东西	22	2	15	23,15	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_noodle	main	map		22	1		山下的一碗面	22	2	21	28,21	0	0	3	0	0	0	0	0	0		1	0	0	0
+y_cat	main	sword|realm		24	1		剑冢里的猫	28	2	28	30,28	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_thunder	main	tribulation|realm|plaza	18	26	1		台上看雷	30	2	27	27,28	0	0	0	0	0	0	0	0	0		0	0	0	0
+y_borrow	main	map|plaza		24	1		同门来借药	24	2	21	21,29	0	0	3	0	0	0	0	0	0		1	0	1	0
+y_oldman	main	gate|map|forest		24	1		问路的老人	31	2	23	31,23	0	0	0	0	0	0	0	0	0		1	0	1	0
+y_snow	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	19	24	1		初雪	26	2	19	19,20	0	0	0	0	0	0	0	0	0		0	0	1	0
+c_herb_return	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他还了一株	45	2	18	18,21	0	0	2	0	0	0	0	0	0		1	1	1	1
+c_herb_debt	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他没还	49	2	15	19,15	0	0	3	0	0	0	0	0	0		1	0	1	1
+c_refuse_later	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他也学会说不	30	2	20	23,20	0	0	0	0	0	0	0	0	0		1	1	1	1
+c_dog_box	main	gate|plaza|map|forest			1		它往墙根刨	29	2	26	26,27	0	0	2	0	0	0	0	0	0		1	0	1	1
+c_dog_old	main	gate|plaza|map			1		它趴在门口	23	2	16	22,16	0	0	5	0	0	0	0	0	0		0	0	1	1
+c_oldman_son	main	gate|plaza|map			1		他的儿子来拜师	61	2	22	26,22	0	0	5	0	0	0	0	0	0		1	1	1	1
+c_noodle_back	main	gate|plaza|map			1		面还是那碗面	33	2	30	30,33	0	0	3	0	0	0	0	0	0		1	0	1	1
+c_cat_again	main	sword|realm|map			1		猫又蹲在那块断碑上	33	2	25	31,25	0	0	0	0	0	0	0	0	0		0	1	1	1
+c_cat_dig	main	sword|realm			1		碑下的土是新翻过的	27	2	19	30,19	0	0	4	0	0	0	0	0	0		1	0	1	1
+c_herb_leave	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他要去山外	57	2	18	18,26	0	0	0	0	0	0	0	0	0		1	1	1	1
+c_herb_orphan	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他没有回来	51	2	27	35,27	0	0	10	0	0	0	0	0	0		1	1	1	1
+c_dog_grass	main	gate|plaza|map			1		照壁下长出一丛草	41	2	22	22,26	0	0	3	0	0	0	0	0	0		0	0	1	1
+c_cat_back	main	sword|realm|map			1		碑背面还有字	39	2	24	24,27	0	0	6	0	0	0	0	0	0		1	1	1	1
+c_boy_stand	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		他站在你前面	57	2	23	23,25	0	0	5	0	0	0	0	0	0		1	1	1	1
+c_village_thanks	main	gate|map			1		一篮鸡蛋	53	2	28	28,30	0	0	6	0	0	0	0	0	0		0	1	1	1
+c_wine_open	main	plaza|library|alchemy			1		封口的泥裂了	35	2	24	37,24	0	0	2	0	0	0	0	0	0		0	0	1	1
+c_mount_after	main	map|gate			1		马棚拆了	36	2	24	24,31	0	0	4	0	0	0	0	0	0		1	0	1	1
+c_dsl_after	main	plaza|gate			1		赢过之后	47	2	19	34,19	0	0	4	0	0	0	0	0	0		1	1	1	1
+c_dsl_plain	main	plaza			1		一场没赢	39	2	31	33,31	0	0	2	0	0	0	0	0	0		1	0	1	1
+c_mount_old_after	main	map|gate			1		缰绳还挂在墙上	37	2	28	28,29	0	0	5	0	0	0	0	0	0		0	0	1	1
+c_chen_furnace	main	alchemy|map			1		后山那炉封了	48	2	38	50,38	0	0	5	0	0	0	0	0	0		1	0	1	1
+c_zhao_bar	main	plaza|gate			1		石栏边又坐满了人	43	2	24	31,24	0	0	4	0	0	0	0	0	0		0	0	1	1
+c_laozu_ash	main	tribulation|map			1		石头边那圈黑印	39	2	34	35,34	0	0	8	0	0	0	0	0	0		0	0	1	1
+c_oldman_answer	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		你问晚了	47	2	24	37,24	0	0	4	0	0	0	0	0	0		1	1	1	1
+c_dongfu_bound	main	map|realm			1		界石该换了	41	2	38	38,44	0	0	8	0	0	0	0	0	0		1	0	1	1
+c_seed_harvest	main	alchemy|forest|map			1		两粒种子	29	2	29	29,33	0	0	2	0	0	0	0	0	0		0	0	1	1
+c_swapped_thing	main	map|forest|gate			1		箱底那样东西	35	2	31	31,32	0	0	4	0	0	0	0	0	0		1	0	1	1
+c_grave_line	main	gate|tribulation			1		石灰线淡了	40	2	24	31,24	0	0	3	0	0	0	0	0	0		1	0	0	1
+c_named_slip	main	gate|plaza|library			1		有人念错你的号	36	2	26	29,26	0	0	4	0	0	0	0	0	0		0	0	0	1
+c_leyard_after	main	map|plaza|tribulation			1		灵脉上的人	0	2	27	30,27	0	0	3	0	0	0	0	0	0		0	0	0	1
+c_tablet_incense	main	library			1		牌位前有香灰	41	2	32	37,32	0	0	5	0	0	0	0	0	0		1	0	1	1
+c_shadow_half	main	map|realm|tribulation			1		影子还差半步	28	2	29	29,40	0	0	2	0	0	0	0	0	0		1	0	1	1
+c_sit_cross_back	main	library|realm|gate			1		出关以后	38	2	32	32,37	0	0	4	0	0	0	0	0	0		1	0	1	1
+d_guard	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		这回换你守灯	0	2	40	40,51	0	0	0	0	0	0	0	0	0		0	0	0	1
+d_years	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		TA问你还剩几年	0	2	39	39,39	0	0	0	0	0	0	0	0	0		0	0	0	1
+d_teach	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1		TA教了你一手	0	2	35	43,35	0	0	0	0	0	0	0	0	0		0	0	0	1
+d_mount_old	main	map|gate|plaza			1		它走得慢了	0	2	44	61,44	0	0	6	0	0	0	0	0	0		0	0	0	1
+d_mount_rain	main	map|gate|plaza			1		雨夜的马棚	0	2	39	48,39	0	0	2	0	0	0	0	0	0		0	0	0	1
+d_village	main	gate|plaza|map			1		山下有人上来	51	3	46	46,47,50	0	0	8	0	0	0	0	0	0		1	0	1	1
+d_wine	main	plaza|map|library|alchemy			1		捎回来的酒	38	2	40	58,40	0	0	2	0	0	0	0	0	0		1	1	1	1
+d_chen_letter	main	alchemy|plaza|map			1		后山捎回来的半页纸	73	2	33	33,36	0	0	3	0	0	0	0	0	0		1	1	1	1
+d_zhao_sash	main	gate|plaza|sword			1		石阶上的剑穗	50	2	32	38,32	0	0	2	0	0	0	0	0	0		1	1	1	1
+d_laozu_paper	main	tribulation|map|gate			1		孤峰下的纸	51	2	35	35,36	0	0	6	0	0	0	0	0	0		1	0	1	1
+lg_lend_open	main	gate|plaza|map|library	20	55	1		六块灵石	45	3	25	25,29,36	0	1	0	0	0	0	0	0	0		1	0	1	0
+lg_med_open	main	alchemy|map|gate	18	60	1		炉边那碗药	72	3	34	38,34,39	0	1	6	0	0	0	3	0	0		1	0	1	0
+lg_night_open	main	forest|map|gate	20	60	1		替他守一夜	60	3	32	45,45,32	0	1	8	0	0	0	0	0	0		1	0	1	0
+lg_save_open	main	forest|map	22	60	1		雾林里有人喊	55	3	24	32,35,24	0	1	6	0	0	0	0	0	0		1	0	1	0
+lg_grudge_open	main	sword|plaza|map	24	65	1		剑冢外的裴七	43	3	25	38,28,25	0	1	8	0	0	0	0	0	0		1	1	1	0
+lg_swordlend_open	main	sword|plaza|map|gate	21	60	1		剑借我三天	52	3	25	26,25,28	0	1	0	0	0	0	0	0	0		1	1	1	0
+lg_herbhelp_open	main	map|forest|gate|alchemy	20	55	1		溪边那只空篮子	46	3	19	32,29,19	0	0	6	0	0	0	0	0	0		1	1	1	0
+lg_jiangdan_open	main	realm|map|forest|tribulation	24	65	1		门边那颗丹	51	3	23	30,23,28	0	1	0	1	0	0	0	4	0.03		1	1	1	0
+lg_swordkeep_open	main	sword|map	20	60	1		风口那一柄	85	3	45	56,49,45	0	1	0	1	0	0	0	0	0		1	0	1	0
+lg_taikeep_open	main	tribulation|map	20	60	1		台上那盏灯	73	3	40	52,47,40	0	1	6	0	0	0	3	0	0		0	0	1	0
+lg_shenquit_open	main	plaza|map|gate	20	60	1		名册上那行	79	3	36	37,47,36	0	1	6	1	0	0	0	0	0		1	0	1	0
+lg_duelstand_open	main	sword|map|plaza	20	60	1		坪下那张字据	72	3	36	43,36,37	0	1	6	0	0	0	10	0	0		1	0	1	0
+lg_parcel_open	main	map|forest|gate	20	60	1		油纸包	64	3	34	36,45,34	0	1	0	1	0	0	0	0	0		0	0	1	0
+lg_sweep_open	main	gate|plaza|map	20	60	1		阶边那堆叶子	69	3	36	40,42,36	0	1	6	1	0	0	0	0	0		0	0	1	0
+lg_shicheng_open	main	plaza|library|map	22	55	1		让出来的名额	68	3	35	35,48,42	0	1	8	0	0	0	0	0	0		1	1	1	0
+lg_daihua_open	main	gate|map|plaza	20	55	1		捎一句话	61	3	32	32,48,39	0	1	0	0	0	0	0	0	0		1	1	1	0
+lg_qizhi_open	main	tribulation|realm|map	24	62	1		没署名的契	66	3	28	37,38,28	0	1	0	1	0	0	0	0	0		1	1	1	0
+lg_fuzhang_open	main	library|map|gate	20	55	1		一叠赊条	64	3	33	33,36,33	0	1	4	0	0	0	0	0	0		1	1	1	0
+lg_baoshu_open	main	plaza|gate|tribulation	24	60	1		一纸保书	60	3	31	31,39,39	0	0	10	0	0	0	0	0	0		1	1	1	0
+lg_jiuan_open	main	plaza|library|gate	22	55	1		旧案翻出来	58	3	27	27,37,45	0	1	10	0	0	0	0	0	0		1	1	1	0
+lg_yajian_open	main	sword|map|forest	22	58	1		押在你这儿的剑	53	3	30	30,46,33	0	1	6	1	0	0	0	0	0		1	1	1	0
+lg_liudeng_open	main	gate|map	20	60	1		路口那盏灯	54	3	33	37,35,33	0	1	0	0	0	0	0	0	0		1	1	1	0
+lg_huaben_open	main	plaza|gate|map	22	58	1		照你的样子讲	62	3	19	35,29,19	0	1	0	1	0	0	0	0	0		1	1	1	0
+lg_yifan_open	main	plaza|gate|map	20	58	1		记你账上的一顿	50	3	22	22,41,32	0	1	8	0	0	0	2	0	0		1	1	1	0
+lg_fuxu_open	main	alchemy|map|gate	26	62	1		每年一趟	58	3	28	33,28,29	0	1	0	1	0	0	0	0	0		1	1	1	0
+lg_dongshou_open	main	map|forest|gate	20	55	1		冬天的手	57	3	30	32,30,32	0	1	4	0	0	0	2	0	0		0	1	1	0
+rv_meet	main	any	16	30	1		同一年进山的人	55	2	24	24,24	0	0	4	1	0	0	0	0	0		1	0	1	1
+rv_meet_2	main	any	26	44	1		他先开了口	34	3	21	29,21,28	0	0	8	0	0	0	0	0	0		1	1	1	1
+rv_meet_3	main	any	44	64	1		他伤了	53	3	21	33,26,21	0	1	12	0	0	0	0	0	0		1	1	1	1
+rv_meet_4	main	any	62	999	1		最后一回	54	3	21	21,26,27	0	0	18	0	0	0	0	0	0		1	1	1	1
+ts_echo	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 剑狱	剑狱的回声	27	3	19	30,31,19	0	1	6	1	0	0	0	0	0		1	0	1	1
+ts_break	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 剑狱	守关者的破绽	21	3	26	26,30,27	0	1	10	1	1	0	0	0	0		1	0	0	1
+ts_abyss	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 剑狱	剑渊的规矩	32	3	28	33,30,28	0	1	12	1	0	0	0	0	0		1	0	1	1
+ta_reflect	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 心渊	照心	22	3	21	26,21,23	0	1	6	2	1	0	0	0	0		1	0	0	1
+ta_calm	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 心渊	定念	23	3	22	23,29,22	0	1	5	2	0	0	0	0	0		1	0	1	1
+ta_void	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 心渊	无相	21	3	18	26,28,18	0	1	8	1	0	0	0	0	0		1	0	0	1
+tt_quick	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 试剑坪	快剑	22	3	18	28,33,18	0	1	6	1	0	0	0	0	0		1	0	1	1
+tt_wind	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 试剑坪	听风	15	3	22	25,24,22	0	1	4	2	0	0	0	0	0		1	0	0	1
+tt_self	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	后山 · 试剑坪	无我	20	3	27	31,29,27	0	1	12	1	0	0	0	0	0		1	0	1	1
+dg_keeper_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱 · 守剑人 · 一	门里出来的人	0	3	30	32,30,31	0	1	8	1	0	0	0	0	0		0	0	0	1
+dg_keeper_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱 · 守剑人 · 二	第三层的那盏灯	0	3	20	38,20,29	0	1	8	1	0	6	0	0	0		0	0	0	1
+dg_keeper_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱 · 守剑人 · 三	剑狱没有门	0	3	17	31,38,17	0	1	15	2	0	12	0	0	0		0	0	0	1
+dg_back_0	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱 · 回山	没走到第一层	0	3	28	31,32,28	0	1	4	1	0	0	0	0	0		0	0	0	1
+dc_sword_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 剑 · 新口	剑上的新口	58	3	27	27,30,27	0	1	4	1	0	0	8	0	0		1	0	1	1
+dc_sword_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 剑 · 夜响	夜里响的剑	27	3	27	27,27,30	0	1	6	1	0	6	0	0	0		1	0	0	1
+dc_wound_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 伤 · 阴天	阴天的旧伤	0	3	24	29,24,25	0	1	4	1	0	0	6	0	0		0	0	0	1
+dc_wound_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 伤 · 剑形	伤处浮出的剑形	46	3	24	26,24,26	0	1	6	1	0	0	0	0	0		1	0	1	1
+dc_mark_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 印记 · 发烫	印记发烫	38	3	16	28,25,16	0	1	6	1	0	0	0	0	0		1	0	0	1
+dc_mark_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	剑狱因果 · 印记 · 旧碑	旧碑上的名字	46	3	26	28,26,27	0	1	10	1	0	8	0	0	0		1	0	1	1
+a2_night_watch	main	map	26	43	1	第二幕 · 夜巡	柴房后头	39	3	23	26,23,30	0	1	8	0	1	4	0	0	0		1	0	1	0
+a2_medicine_debt	main	alchemy	30	46	1	第二幕 · 丹峰	账上多了一笔	39	3	24	24,24,34	0	1	6	1	0	0	6	0	0		1	0	1	0
+a2_old_letter	main	library	28	45	1	第二幕 · 旧档	册子缝里的信	35	3	22	25,22,34	0	1	6	1	0	3	0	0	0		1	0	1	0
+a2_whetstone	main	sword	29	48	1	第二幕 · 剑冢	缺了一角的磨石	30	3	21	23,21,21	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2_market_price	main	plaza	31	47	1	第二幕 · 剑市	今天的价	40	3	26	31,26,32	0	1	4	0	0	3	6	0	0		0	0	1	0
+a2_kid_test	main	gate	32	50	1	第二幕 · 山门	背着木剑的孩子	38	3	18	33,31,18	0	1	8	0	0	0	4	0	0		0	0	1	0
+a2_grave_grass	main	forest	30	45	1	第二幕 · 碑前	草长到膝盖	29	3	25	25,30,33	0	1	6	0	0	0	0	0	0		1	0	1	0
+a2_trib_prep	main	tribulation	36	52	1	第二幕 · 台下	站着还是跪着	38	3	14	14,28,37	0	1	6	1	0	0	0	0	0		1	0	1	0
+a2_old_rival	main	realm	32	49	1	第二幕 · 旧人	先筑基的人	35	3	25	28,28,25	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2_winter_coal	main	map	26	40	1	第二幕 · 分炭	半筐碎炭	25	3	24	24,28,30	0	1	8	1	0	3	0	0	0		1	0	1	0
+a2_ext_snow_steps	main	gate	26	48	1	第二幕 · 扫雪	值日牌	61	3	32	35,33,32	0	1	6	1	1	0	0	0	0		1	0	1	0
+a2_ext_thin_porridge	main	gate	28	50	1	第二幕 · 施粥	越熬越稀	61	3	30	39,35,30	0	1	6	1	0	0	3	0	0		1	0	1	0
+a2_ext_one_shoe	main	gate	26	44	1	第二幕 · 门房	一只鞋	63	3	31	33,36,31	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2_ext_third_watch	main	plaza	30	52	1	第二幕 · 更鼓	三更那一响	62	3	28	31,28,30	0	1	6	0	1	0	3	0	0		1	0	1	0
+a2_ext_dried_fish	main	plaza	27	46	1	第二幕 · 晒场	晒场上的鸟	61	3	28	28,29,32	0	1	5	0	1	3	0	0	0		0	0	1	0
+a2_ext_well_rope	main	map	26	45	1	第二幕 · 打水	井绳	62	3	33	35,33,33	0	1	6	1	0	0	3	0	0		1	0	1	0
+a2_ext_roof_leak	main	map	26	52	1	第二幕 · 漏雨	接水的盆	59	3	28	29,31,28	0	1	6	0	0	0	0	0	0		1	0	1	0
+a2_ext_lion_mouth	main	gate	30	50	1	第二幕 · 许愿	狮口里的纸	59	3	25	36,25,31	0	1	5	0	0	0	2	0	0		0	0	1	0
+a2_ext_clothesline	main	map	28	48	1	第二幕 · 晾衣	竹竿上剩一个夹子	60	3	29	31,31,29	0	1	3	1	0	0	0	0	0		1	0	1	0
+a2_ext_broken_step	main	gate	32	52	1	第二幕 · 石阶	第七级	68	3	26	35,32,26	0	1	6	1	0	0	4	0	0		0	0	1	0
+a2_ext_ferry_wait	main	map	27	50	1	第二幕 · 渡口	等潮	66	3	30	30,34,33	0	1	6	1	0	0	3	0	0		1	0	1	0
+a2_ext_overturned_cart	main	map	26	48	1	第二幕 · 山道	翻了的板车	63	3	32	36,33,32	0	1	6	0	0	2	0	0	0		0	0	1	0
+a2_ext_roadside_grave	main	map	28	50	1	第二幕 · 官道	路边的凉饭	62	3	30	33,30,33	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2_ext_river_fog	main	map	30	52	1	第二幕 · 江雾	雾里的缆绳	68	3	26	31,26,32	0	1	6	1	1	0	0	0	0		0	0	1	0
+a2_ext_hunter_snare	main	forest	26	46	1	第二幕 · 林子里	铁套子	65	3	27	28,32,27	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2_ext_temple_night	main	forest	27	48	1	第二幕 · 破庙	半张脸的像	65	3	30	32,32,30	0	1	3	1	0	0	0	0	0		0	0	1	0
+a2_ext_wrong_person	main	plaza	28	50	1	第二幕 · 认错	他喊了个名字	56	3	29	31,29,33	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2_ext_stone_marker	main	map	30	52	1	第二幕 · 界碑	挪了半尺	61	3	31	32,33,31	0	1	5	0	0	0	0	0	0		0	0	1	0
+a2_ext_street_ring	main	plaza	26	45	1	第二幕 · 擂台	彩头是一袋米	65	3	28	29,34,28	0	1	4	1	0	3	0	0	0		0	0	1	0
+a2_ext_buried_wine	main	forest	30	52	1	第二幕 · 槐树下	两坛酒	61	3	32	32,33,32	0	1	4	1	1	3	0	0	0		0	0	1	0
+a2_ext_thirsty_child	main	map	26	44	1	第二幕 · 官道	讨水的小孩	64	3	28	28,34,28	0	1	6	0	0	0	0	0	0		1	0	1	0
+a2_ext_mule_bridge	main	map	30	52	1	第二幕 · 窄桥	头骡不肯走	63	3	29	30,33,29	0	1	6	1	0	0	0	0	0		0	0	1	0
+a2_ext_library_dust	main	library	28	50	1	第二幕 · 藏经阁	擦过的书脊	68	3	31	35,31,35	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2_ext_library_lamp	main	library	30	52	1	第二幕 · 守灯	门口一盏灯	59	3	30	36,30,31	0	1	5	0	1	0	0	0	0		0	0	1	0
+a2_ext_alchemy_queue	main	alchemy	26	48	1	第二幕 · 领药	折成方块的方子	59	3	31	32,33,31	0	1	6	0	0	0	0	0	0		0	0	1	0
+a2_ext_alchemy_ash	main	alchemy	30	52	1	第二幕 · 清炉	灰里滚出的丹	56	3	28	33,33,28	0	1	4	1	1	0	0	0	0		0	0	1	0
+a2_ext_sword_rack	main	sword	28	50	1	第二幕 · 剑架	空出来的木托	58	3	29	34,34,29	0	1	3	1	0	0	0	0	0		0	0	1	0
+a2_ext_sword_cloth	main	sword	30	52	1	第二幕 · 剑冢	鞘里一条布	62	3	28	33,31,28	0	1	5	1	1	0	0	0	0		0	1	1	0
+a2_ext_realm_roll	main	realm	28	46	1	第二幕 · 点名	第四十个	61	3	24	34,30,24	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2_ext_realm_transfer	main	realm	32	52	1	第二幕 · 调令	守偏殿	65	3	27	27,30,34	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2_ext_plaza_notice	main	plaza	26	50	1	第二幕 · 告示榜	撕掉的一角	60	3	28	36,34,28	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2_ext_gate_key	main	gate	30	52	1	第二幕 · 侧门	钥匙不见了	64	3	28	28,32,33	0	1	5	1	0	0	2	0	0		1	0	1	0
+a2_ext_fav_chen	main	alchemy	30	52	1	第二幕 · 丹房	裂了的泥封	66	3	29	29,33,31	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2_ext_fav_shen	main	map	26	44	1	第二幕 · 门槛	磨穿的鞋底	56	3	29	35,34,29	0	1	4	0	0	0	0	0	0		0	0	1	0
+a2_ext_fav_xiao	main	alchemy	26	45	1	第二幕 · 药筐	撒了半筐	59	3	28	33,33,28	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2_ext_fav_fu	main	plaza	28	48	1	第二幕 · 符摊	一张没卖出去	66	3	30	30,31,31	0	1	4	0	0	0	2	0	0		0	0	1	0
+a2_ext_fav_baitang	main	sword	28	48	1	第二幕 · 剑穗	断了的那截	65	3	25	33,32,25	0	1	3	0	0	0	0	0	0		0	0	1	0
+a2_ext_fav_zhao	main	realm	30	52	1	第二幕 · 廊下	站两个时辰	62	3	28	28,29,30	0	1	2	1	0	0	0	0	0		1	0	1	0
+a2_ext_fav_qingwu	main	forest	26	46	1	第二幕 · 溪边	泡过的书	62	3	26	32,33,26	0	1	3	1	0	0	2	0	0		0	0	1	0
+a2_ext_fav_apo	main	gate	30	52	1	第二幕 · 茶摊	少一条腿	62	3	23	33,29,23	0	1	5	0	0	0	2	0	0		0	0	1	0
+a2_ext_dark_borrow_life	main	gate	28	50	1	第二幕 · 借寿	贴在门上的符	65	3	32	32,36,32	0	1	4	1	0	0	3	0	0		0	0	1	0
+a2_ext_dark_paper_doll	main	forest	30	52	1	第二幕 · 纸人	烧了七个	61	3	28	33,32,28	0	1	3	1	0	0	0	0	0		1	0	1	0
+a2_ext_dark_name_lend	main	plaza	30	52	1	第二幕 · 借名	末尾空着一行	71	3	29	29,30,32	0	1	2	1	1	3	0	0	0		1	0	1	0
+a2_ext_dark_rust	main	sword	30	52	1	第二幕 · 刮锈	小布袋里的锈	69	3	27	29,27,29	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2_ext_dark_pill	main	alchemy	32	52	1	第二幕 · 无名丹	瓶塞上的红线	64	3	25	34,32,25	0	1	4	0	1	2	0	0	0		0	0	1	0
+a2_ext_dark_blood	main	map	32	52	1	第二幕 · 岔路	一只倒字的碗	65	3	30	32,30,31	0	1	2	1	1	3	0	0	0		1	0	1	0
+a2_ext_dan_fire	main	alchemy	28	50	1	第二幕 · 丹火	火差三分	64	3	26	33,30,26	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2_ext_dan_three	main	alchemy	30	52	1	第二幕 · 开炉	一炉三颗	61	3	29	31,29,29	0	1	6	1	1	2	0	0	0		1	0	1	0
+a2_ext_dan_dregs	main	alchemy	26	48	1	第二幕 · 药渣	坡上的药渣	60	3	26	28,32,26	0	1	4	0	0	2	0	0	0		0	0	1	0
+a2_ext_fu_damp	main	library	26	48	1	第二幕 · 受潮	一叠卷边的纸	60	3	28	31,28,28	0	1	3	1	0	2	0	0	0		1	0	1	0
+a2_ext_fu_miss	main	plaza	28	50	1	第二幕 · 画符	最后一笔抖了	63	3	30	30,31,30	0	1	3	1	0	0	0	0	0		0	0	1	0
+a2_ext_fu_lend	main	gate	30	52	1	第二幕 · 借符	你只剩两张	59	3	26	34,28,26	0	1	5	0	0	0	0	0	0		1	0	1	0
+a2_ext_zhen_eye	main	tribulation	32	52	1	第二幕 · 台基	雷打歪的铜钉	62	3	28	32,28,28	0	1	4	1	1	0	0	0	0		0	0	1	0
+a2_ext_zhen_flag	main	sword	30	52	1	第二幕 · 阵旗	少一面旗	61	3	30	32,34,30	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2e_fire_seed	main	gate	16	24	1	第一幕 · 火房	火种	59	3	27	32,27,39	0	1	5	0	1	0	0	0	0		1	0	1	0
+a2e_herb_turn	main	alchemy	16	23	1	第一幕 · 晒药	翻席	48	3	31	31,33,35	0	1	4	1	0	0	3	0	0		1	0	1	0
+a2e_charm_edge	main	library	16	26	1	第一幕 · 符纸	裁歪的那叠	39	3	29	30,29,30	0	1	3	1	0	2	0	0	0		1	0	1	0
+a2e_moss_step	main	gate	17	27	1	第一幕 · 石阶	阶上青苔	48	3	28	28,35,35	0	1	5	0	1	0	0	0	0		0	0	1	0
+a2e_draw_lots	main	plaza	18	28	1	第一幕 · 名额	签筒	43	3	28	28,28,35	0	1	6	1	0	0	0	0	0		0	0	1	0
+a2e_sword_dust	main	sword	17	28	1	第一幕 · 剑架	架上的灰	44	3	26	30,37,26	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2e_lost_junior	main	forest	16	24	1	第一幕 · 雾林	雾里喊人	43	3	26	26,28,29	0	1	6	0	0	0	0	0	0		1	0	1	0
+a2e_horse_straw	main	map	17	27	1	第一幕 · 马棚	草料	40	3	28	28,31,30	0	1	5	0	0	0	3	0	0		1	0	1	0
+a2e_book_return	main	library	16	25	1	第一幕 · 还书	末页两行字	39	3	29	29,33,37	0	1	3	1	0	0	4	0	0		1	0	1	0
+a2e_watch_furnace	main	alchemy	18	30	1	第一幕 · 看炉	三个时辰	43	3	25	31,25,30	0	1	6	1	0	0	0	0	0		1	0	1	0
+a2e_borrowed_name	main	plaza	18	30	1	第一幕 · 记功	名字在后头	49	3	22	36,22,37	0	1	4	1	0	0	2	0	0		1	0	1	0
+a2e_night_lamps	main	map	16	26	1	第一幕 · 值夜	第五盏灯	43	3	28	32,32,28	0	1	4	0	1	0	3	0	0		0	0	0	0
+a2e_chilblain	main	gate	16	22	1	第一幕 · 洗衣	指节肿了	36	3	27	27,28,34	0	1	3	1	0	0	2	0	0		0	0	1	0
+a2e_patch_robe	main	map	16	25	1	第一幕 · 补衣	肘上的洞	37	3	27	31,34,27	0	1	3	0	0	0	4	0	0		0	0	1	0
+a2e_well_rope	main	plaza	17	27	1	第一幕 · 井	绳断在水面	38	3	27	35,32,27	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2e_ash_taro	main	map	16	24	1	第一幕 · 炭盆	埋两个芋头	41	3	26	26,28,29	0	1	4	0	0	0	0	0	0		1	0	1	0
+a2e_gate_register	main	gate	18	28	1	第一幕 · 山门	不肯报名的人	38	3	30	31,31,30	0	1	4	0	1	0	0	0	0		0	0	1	0
+a2e_stone_lock	main	plaza	18	30	1	第一幕 · 练力	缺柄的石锁	38	3	28	28,29,30	0	1	3	1	0	0	3	0	0		1	0	1	0
+a2e_hilt_cord	main	sword	18	32	1	第一幕 · 比试前	缠绳松了	38	3	27	27,37,27	0	1	3	1	1	0	0	0	0		1	0	0	0
+a2e_duel_lost	main	sword	18	32	1	第一幕 · 输招	输在第三步	35	3	26	26,30,35	0	1	4	2	1	0	0	0	0		1	0	0	0
+a2e_copy_rules	main	library	16	26	1	第一幕 · 罚抄	抄到第七遍	32	3	25	25,27,38	0	1	4	1	1	0	0	0	0		0	0	1	0
+a2e_firewood_count	main	forest	16	24	1	第一幕 · 交柴	少一捆	36	3	30	33,34,30	0	1	3	1	0	0	2	0	0		1	0	1	0
+a2e_roof_leak	main	map	18	28	1	第一幕 · 漏雨	滴在枕边	36	3	26	28,26,39	0	1	4	0	0	0	4	0	0		0	0	1	0
+a2e_dregs	main	alchemy	17	27	1	第一幕 · 药渣	渣里半片丹	39	3	25	34,30,25	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e_field_worms	main	forest	16	26	1	第一幕 · 灵田	叶背的虫	40	3	25	25,30,25	0	1	4	1	0	0	2	0	0		0	0	1	0
+a2e_stall_half	main	plaza	18	30	1	第一幕 · 看摊	半个时辰	36	3	31	31,37,41	0	1	5	1	0	3	3	0	0		0	0	1	0
+a2e_exam_eve	main	plaza	20	32	1	第一幕 · 考核	三样都会一点	38	3	25	25,28,30	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e_snore_room	main	map	16	24	1	第一幕 · 同屋	磨石头的声音	40	3	29	36,29,33	0	1	2	1	0	0	0	0	0		1	0	1	0
+a2e_first_cave	main	realm	20	32	1	第一幕 · 洞府	第一间洞府	41	3	30	31,30,30	0	1	3	1	0	0	0	0	0		1	0	1	0
+a2e_mirror_dust	main	realm	22	34	1	第一幕 · 铜镜	镜上一层灰	36	3	30	32,30,37	0	1	2	1	0	3	0	0	0		1	0	1	0
+a2e_cave_water	main	realm	19	30	1	第一幕 · 渗水	墙角的水	38	3	25	28,28,25	0	1	3	1	0	0	0	0	0		1	0	1	0
+a2e_next_door	main	realm	24	35	1	第一幕 · 隔壁	隔壁的脚步	37	3	33	33,33,36	0	1	2	2	0	0	0	0	0		1	0	1	0
+a2e_carry_stones	main	tribulation	18	30	1	第一幕 · 台下	抬石头上台	37	3	27	29,27,31	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2e_count_steps	main	tribulation	20	34	1	第一幕 · 上台	三百六十级	40	3	29	31,31,29	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e_test_wind	main	tribulation	22	35	1	第一幕 · 试风	台上没有风	33	3	32	34,32,32	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e_salt_cart	main	gate	17	28	1	第一幕 · 送盐	称少了两斤	38	3	30	30,34,30	0	1	4	0	1	0	3	0	0		1	0	1	0
+a2e_old_drum	main	gate	18	28	1	第一幕 · 门房	门房的老鼓	39	3	28	35,28,37	0	1	4	1	0	0	0	0	0		0	0	1	0
+a2e_three_herbs	main	alchemy	17	28	1	第一幕 · 分药	三味长得像	38	3	27	30,27,35	0	1	4	1	1	0	2	0	0		1	0	0	0
+a2e_sift_ash	main	alchemy	20	32	1	第一幕 · 筛灰	灰里还有炭	37	3	25	25,25,34	0	1	3	1	0	2	0	0	0		1	0	1	0
+a2e_sword_marks	main	sword	18	30	1	第一幕 · 剑痕	墙上的痕	37	3	30	30,46,30	0	1	2	2	0	0	0	0	0		0	0	1	0
+a2e_cloth_under_rack	main	sword	20	33	1	第一幕 · 架下	架下那块布	39	3	29	34,29,32	0	1	2	1	0	0	0	0	0		1	0	1	0
+a2e_lib_ladder	main	library	16	26	1	第一幕 · 高架	够不着的那排	37	3	34	35,34,36	0	1	4	1	0	0	2	0	0		0	0	1	0
+a2e_seed_in_book	main	library	18	30	1	第一幕 · 书里	书页里的草籽	36	3	25	33,25,33	0	1	2	1	0	0	0	0	0		0	0	1	0
+a2e_animal_trap	main	forest	17	28	1	第一幕 · 兽夹	夹住的东西	35	3	27	32,32,27	0	1	6	0	1	2	0	0	0		0	0	0	0
+a2e_fallen_tree	main	forest	16	26	1	第一幕 · 倒木	横在山道上	36	3	28	30,28,37	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2e2_leave_register	main	gate	20	40	1	游历 · 下山	去处写什么	46	3	31	31,35,39	0	1	3	1	0	0	0	0	0		1	1	1	0
+a2e2_cart_wait	main	gate	20	38	1	游历 · 等车	车要两块灵石	45	3	34	34,36,34	0	1	3	1	0	0	2	0	0		0	0	1	0
+a2e2_water_ask	main	gate	20	42	1	游历 · 讨水	一碗水	47	3	29	33,32,29	0	1	4	0	0	0	0	0	0		0	0	1	0
+a2e2_wounded_back	main	gate	22	45	1	游历 · 抬回来	邻门的伤者	43	3	31	35,32,31	0	1	8	0	1	0	0	0	0		0	0	1	0
+a2e2_farewell	main	gate	22	45	1	游历 · 送人	他下山了	45	3	31	32,31,33	0	1	4	1	0	0	2	0	0		1	0	1	0
+a2e2_wager	main	plaza	22	50	1	江湖 · 押一场	押哪一边	52	3	25	25,29,30	0	1	0	1	1	0	3	0	0		0	0	0	0
+a2e2_credit_slip	main	plaza	24	50	1	江湖 · 赊符	签个押	46	3	29	40,29,45	0	1	3	1	0	3	3	0	0		0	0	1	0
+a2e2_letter_write	main	plaza	22	48	1	江湖 · 代笔	写一封信	43	3	32	36,38,32	0	1	5	0	0	2	0	0	0		1	0	1	0
+a2e2_street_show	main	plaza	22	46	1	江湖 · 卖艺	耍刀的人	43	3	32	32,34,33	0	1	3	0	1	0	1	0	0		0	0	1	0
+a2e2_old_note	main	plaza	26	55	1	江湖 · 旧账	一张旧欠条	47	3	31	38,34,31	0	1	6	1	0	0	4	0	0		1	0	1	0
+a2e2_road_inn	main	map	22	55	1	游历 · 驿站	只剩一间	47	3	30	30,33,32	0	1	3	1	0	0	3	0	0		1	0	1	0
+a2e2_river_cross	main	map	22	52	1	游历 · 渡口	船家涨价	42	3	31	31,34,34	0	1	3	1	0	0	3	0	0		0	0	1	0
+a2e2_rain_shelter	main	map	20	45	1	游历 · 借宿	主人不在	37	3	30	41,30,30	0	1	5	0	1	2	2	0	0		1	0	0	0
+a2e2_two_roads	main	map	22	50	1	游历 · 岔路	近的那条	41	3	30	30,36,33	0	1	3	1	1	0	0	0	0		0	1	1	0
+a2e2_escort	main	map	24	52	1	江湖 · 搭伴	镖队缺人	47	3	31	41,34,31	0	1	3	1	0	4	0	0	0		1	0	1	0
+a2e2_copy_for_money	main	library	20	45	1	三途 · 抄书	千字两块	42	3	31	33,36,31	0	1	4	1	1	4	0	0	0		0	0	1	0
+a2e2_old_map	main	library	22	50	1	游历 · 旧图	改过的地名	48	3	34	36,34,34	0	1	4	2	0	0	0	0	0		1	0	1	0
+a2e2_page_torn	main	library	20	46	1	三途 · 缺页	少了一页	46	3	28	28,30,34	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e2_fu_warranty	main	library	22	50	1	三途 · 符	符保三年	44	3	28	28,36,55	0	1	3	1	0	2	0	0	0		1	0	1	0
+a2e2_wall_formula	main	library	20	44	1	三途 · 口诀	墙上写的	41	3	30	37,37,30	0	1	4	2	1	0	0	0	0		0	0	1	0
+a2e2_brew_for_other	main	alchemy	24	55	1	三途 · 代炼	代炼一炉	45	3	29	29,34,31	0	1	6	0	0	4	2	0	0		1	0	1	0
+a2e2_test_pill	main	alchemy	24	52	1	三途 · 验丹	谁来试	43	3	29	30,29,35	0	1	2	1	0	3	3	0	0		1	0	1	0
+a2e2_dan_market	main	alchemy	22	50	1	三途 · 丹市	隔壁便宜两块	49	3	27	27,34,34	0	1	3	1	1	2	0	0	0		1	0	1	0
+a2e2_borrow_furnace	main	alchemy	24	55	1	三途 · 借炉	炉子排到明年	45	3	29	29,29,34	0	1	5	1	1	0	3	0	0		1	0	1	0
+a2e2_bad_pill	main	alchemy	24	52	1	三途 · 吃坏了	门口躺着的人	43	3	28	33,34,28	0	1	7	0	1	0	0	0	0		0	0	1	0
+a2e2_sell_sword	main	sword	24	55	1	江湖 · 卖剑	祖传的剑	41	3	29	29,32,34	0	1	3	1	0	0	4	0	0		1	0	1	0
+a2e2_repair_chip	main	sword	22	52	1	江湖 · 修口	磨掉一指	47	3	23	23,30,34	0	1	3	1	0	0	3	0	0		1	0	1	0
+a2e2_challenge	main	sword	24	55	1	江湖 · 帖子	一张帖子	50	3	25	27,25,37	0	1	4	2	0	0	0	0	0		1	0	1	0
+a2e2_tassel	main	sword	26	58	1	江湖 · 剑穗	来讨剑穗	43	3	29	29,31,37	0	1	6	0	0	0	0	0	0		0	0	1	0
+a2e2_two_swords	main	sword	26	56	1	江湖 · 双剑	一模一样的剑	44	3	28	28,32,28	0	1	3	1	0	0	4	0	0		1	0	1	0
+a2e2_dark_gift	main	realm	26	58	1	魔道 · 递物	她给你一样东西	43	3	23	36,23,41	0	1	0	2	1	0	0	0	0		1	0	1	0
+a2e2_blood_price	main	realm	28	60	1	魔道 · 换气	一口真气	43	3	22	30,22,26	0	1	3	2	1	0	0	0	0		1	0	1	0
+a2e2_old_magic	main	realm	26	58	1	魔道 · 残卷	残卷后半	46	3	29	32,29,31	0	1	5	2	1	0	0	0	0		0	0	1	0
+a2e2_door_bolt	main	realm	28	60	1	魔道 · 门栓	门栓压着	43	3	34	35,34,35	0	1	6	1	1	0	0	0	0		1	0	1	0
+a2e2_array_lend	main	realm	26	58	1	三途 · 阵盘	借个阵盘	45	3	27	30,37,27	0	1	3	1	0	0	3	0	0		0	0	1	0
+a2e2_yao_name	main	forest	20	50	1	江湖 · 妖	他问你叫什么	43	3	22	22,30,36	0	1	2	1	1	0	0	0	0		1	0	1	0
+a2e2_hunter_trap	main	forest	20	48	1	江湖 · 猎户	套住的东西	44	3	25	33,25,34	0	1	6	1	1	0	4	0	0		1	0	1	0
+a2e2_fog_lamp	main	forest	22	50	1	江湖 · 雾灯	雾里的灯	43	3	26	32,26,26	0	1	3	2	0	0	0	0	0		1	0	1	0
+a2e2_caravan_lost	main	forest	24	52	1	江湖 · 商队	走错了路	48	3	27	27,36,35	0	1	6	0	0	0	2	0	0		0	0	0	0
+a2e2_herb_buyer	main	forest	22	50	1	江湖 · 收药	今年的药不值钱	42	3	26	26,38,37	0	1	2	1	0	4	0	0	0		1	0	1	0
+a2e2_watch_trib	main	tribulation	28	60	1	生死 · 看雷	台上有人	49	3	24	31,24,35	0	1	6	2	0	0	0	0	0		0	0	1	0
+a2e2_thunder_wood	main	tribulation	28	60	1	生死 · 雷木	烧黑的一截	40	3	29	29,34,31	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2e2_wait_list	main	tribulation	30	62	1	生死 · 排期	往前挪一名	41	3	27	30,27,37	0	1	5	1	1	0	0	0	0		0	0	1	0
+a2e2_last_words	main	tribulation	30	64	1	生死 · 带话	替我带一句	49	3	28	38,36,28	0	1	7	1	0	0	0	0	0		1	0	1	0
+a2e2_sweep_stage	main	tribulation	26	58	1	生死 · 扫台	扫出台上的东西	41	3	27	30,27,36	0	1	5	1	1	0	0	0	0		0	0	1	0
+a2e3_name_on_wall	main	tribulation	50	80	1	第三幕 · 排期	你的名字在第三块	46	3	35	35,38,38	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e3_strike_name	main	tribulation	52	80	1	第三幕 · 划名	簿上划掉	45	3	24	26,24,38	0	1	4	1	1	0	0	0	0		0	0	1	0
+a2e3_child_watch	main	tribulation	48	72	1	第三幕 · 台下	来看雷的孩子	49	3	25	30,25,29	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e3_old_rope	main	tribulation	52	80	1	第三幕 · 那根绳	他手里的绳	48	3	31	31,41,32	0	1	6	1	0	0	0	0	0		0	0	1	0
+a2e3_boots	main	tribulation	50	80	1	第三幕 · 脱鞋	鞋留在台下	46	3	28	30,35,28	0	1	4	1	0	0	0	0	0		0	0	0	0
+a2e3_peer_ash	main	tribulation	48	76	1	第三幕 · 同辈	同辈没下来	47	3	31	31,35,36	0	1	5	1	0	0	0	0	0		0	0	1	0
+a2e3_cave_handover	main	realm	46	76	1	第三幕 · 交屋	把洞府交出去	54	3	32	35,32,40	0	1	5	1	1	0	0	0	0		1	0	1	0
+a2e3_old_bones	main	realm	45	75	1	第三幕 · 阴天	骨头里的天气	42	3	28	30,28,38	0	1	3	1	0	0	3	0	0		0	0	0	0
+a2e3_mirror_old	main	realm	50	80	1	第三幕 · 镜	镜里的人	48	3	28	33,28,33	0	1	3	1	0	0	0	0	0		1	0	1	0
+a2e3_burn_notes	main	realm	48	78	1	第三幕 · 手记	一箱手记	47	3	29	29,35,32	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e3_count_years	main	realm	52	80	1	第三幕 · 数	还剩几年	49	3	33	33,37,39	0	1	2	1	0	0	0	0	0		1	0	1	0
+a2e3_last_walk	main	map	46	74	1	第三幕 · 旧路	走一遍旧路	49	3	34	39,34,36	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e3_grave_same_year	main	map	46	76	1	第三幕 · 上坟	碑上七个名字	43	3	26	26,29,30	0	1	5	1	0	0	0	0	0		1	0	0	0
+a2e3_drawer_letter	main	map	48	76	1	第三幕 · 旧信	没寄出去的信	48	3	23	31,23,26	0	1	3	2	0	0	0	0	0		1	0	1	0
+a2e3_empty_stall	main	map	44	70	1	第三幕 · 马棚	马棚空了	47	3	28	28,34,33	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e3_road_boy	main	map	46	72	1	第三幕 · 少年	山道上的少年	47	3	25	35,34,25	0	1	5	1	1	0	0	0	0		1	0	1	0
+a2e3_old_debtor	main	map	48	74	1	第三幕 · 旧账	来还东西的人	52	3	25	25,28,38	0	1	5	2	0	0	0	0	0		1	0	1	0
+a2e3_register_keeper	main	gate	45	72	1	第三幕 · 登记	这回换你登记	45	3	32	32,38,35	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e3_return_thing	main	gate	46	74	1	第三幕 · 还物	还回去	47	3	27	31,34,27	0	1	6	0	1	0	0	0	0		1	0	1	0
+a2e3_wait_gate	main	gate	50	78	1	第三幕 · 等人	在门口等	45	3	30	33,35,30	0	1	3	1	0	0	2	0	0		1	0	1	0
+a2e3_market_changed	main	plaza	44	72	1	第三幕 · 集市	摊子换了人	47	3	26	32,26,29	0	1	2	1	0	0	1	0	0		1	0	0	0
+a2e3_teach_young	main	plaza	45	74	1	第三幕 · 教一手	他学得快	45	3	25	25,34,30	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e3_sell_tools	main	plaza	48	76	1	第三幕 · 卖旧物	铁匠收旧铁	46	3	25	34,28,25	0	1	1	1	1	3	0	0	0		1	0	1	0
+a2e3_own_page	main	library	50	78	1	第三幕 · 旧纸	自己写的那页	52	3	28	36,30,28	0	1	2	2	0	0	0	0	0		1	0	1	0
+a2e3_borrow_young	main	library	50	78	1	第三幕 · 管阁	后生来借书	50	3	30	30,34,33	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e3_old_tree	main	forest	44	72	1	第三幕 · 老树	刻的字高了	46	3	28	28,32,29	0	1	2	1	0	0	0	0	0		1	0	0	0
+a2e3_last_herb	main	forest	44	70	1	第三幕 · 最后一味	崖边那株	42	3	30	35,30,32	0	1	5	1	1	2	0	0	0		1	0	0	0
+a2e3_sword_on_wall	main	sword	46	75	1	第三幕 · 挂剑	剑挂上去了	41	3	28	32,28,30	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e3_give_sword	main	sword	48	76	1	第三幕 · 送剑	送给谁	44	3	26	30,26,27	0	1	5	0	0	0	0	0	0		1	0	1	0
+a2e3_last_furnace	main	alchemy	48	72	1	第三幕 · 最后一炉	手不稳了	46	3	28	31,28,37	0	1	6	1	0	2	2	0	0		1	0	1	0
+o_mtn_1	main	gate|map|plaza	20	38	1		山里捎来的东西	62	3	24	43,24,39	0	1	6	2	0	0	0	0	0		1	0	1	0
+o_mtn_2	main	gate|map|plaza	42	72	1		荒年	46	3	21	36,31,21	0	0	12	1	0	0	0	0	0		0	0	1	0
+o_mkt_1	main	gate|map|plaza|alchemy	22	42	1		家里的账	42	3	30	41,30,37	0	0	6	1	0	20	0	0	0		1	0	1	0
+o_mkt_2	main	gate|map|plaza	44	74	1		弟弟上山	48	3	31	44,39,31	0	0	8	2	0	0	0	0	0		1	0	1	0
+o_sch_1	main	gate|map|library	20	40	1		箱底那本书	46	3	29	35,37,29	0	0	6	3	0	18	0	0	0		1	1	1	0
+o_sch_2	main	gate|map|library	42	72	1		父亲的旧友	49	3	29	30,29,34	0	1	4	2	0	0	0	0	0		1	1	1	0
+o_orp_1	main	gate|plaza|library	18	32	1		册子上没有姓	31	3	25	35,25,36	0	0	2	1	0	0	0	0	0		1	1	1	0
+o_orp_2	main	gate|map|plaza	40	70	1		当年那个人	36	3	28	33,31,28	0	0	5	2	0	0	0	0	0		1	1	1	0
+sp_metal_1	main	sword|map|plaza	18	56	1		铁匠铺的废铁	59	3	27	37,37,27	0	0	2	1	0	0	0	0	0		1	1	1	0
+sp_metal_2	main	sword|tribulation|realm	42	78	1		金气入骨	47	4	22	35,25,22,38	0	1	0	1	0	0	0	2	0		1	0	1	0
+sp_wood_1	main	alchemy|forest|map	18	56	1		药圃自己长	55	3	18	35,29,18	0	0	2	2	0	0	0	0	0		1	1	1	0
+sp_wood_2	main	forest|gate|map	44	80	1		老树记得你	52	4	29	30,39,29,35	0	1	5	2	0	0	0	2	0		1	0	1	0
+sp_water_1	main	forest|realm|map	18	58	1		溪里的倒影	40	3	20	40,24,20	0	0	0	2	0	0	0	0	0.02		1	0	1	0
+sp_water_2	main	map|forest|tribulation	44	80	1		雾里的渡口	38	4	21	33,32,21,38	0	1	0	3	0	0	0	2	0.03		1	1	1	0
+sp_fire_1	main	alchemy|realm	18	56	1		炉边的火自己旺	39	4	27	27,28,34,36	0	0	0	1	0	0	0	2	0		1	0	1	0
+sp_fire_2	main	forest|map|tribulation	46	80	1		山火	28	4	21	22,21,29,33	0	0	14	1	0	0	0	2	0		0	0	1	0
+sp_earth_1	main	gate|plaza|map	18	56	1		脚下的石阶	46	3	27	33,27,30	0	1	2	1	0	0	0	3	0		1	0	1	0
+sp_earth_2	main	realm|map|gate	46	80	1		地脉	43	4	28	28,32,32,36	0	0	8	2	0	20	0	3	0		1	0	1	0
+g_jd_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	20	40	1	此生所求 · 结丹	丹房缺一味	55	3	26	31,29,26	0	1	8	1	0	0	0	0	0		1	1	1	1
+g_jd_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	32	50	1	此生所求 · 结丹	结丹前夜	50	3	18	31,18,32	0	1	10	2	0	0	0	0	0		1	0	1	1
+g_rev_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	20	38	1	此生所求 · 报仇	这个名字	0	3	25	31,25,28	0	1	8	2	0	0	0	0	0		0	0	0	1
+g_rev_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	30	55	1	此生所求 · 报仇	对质	0	3	24	29,29,24	0	1	12	2	0	0	0	0	0		0	0	0	1
+g_gu_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	24	42	1	此生所求 · 护山	山门外的火	37	3	28	33,34,28	0	1	10	0	0	0	0	0	0		1	0	1	1
+g_gu_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	36	54	1	此生所求 · 护山	断粮	35	3	27	30,29,27	0	1	10	1	0	0	0	0	0		1	0	1	1
+g_gu_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46	60	1	此生所求 · 护山	最后一夜	34	3	21	33,26,21	0	1	20	0	0	0	0	0	0		1	0	1	1
+g_fi_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	22	40	1	此生所求 · 寻人	半块饼	0	3	29	30,31,29	0	1	0	1	0	0	0	0	0		0	0	0	1
+g_fi_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	34	52	1	此生所求 · 寻人	渡口的名字	0	3	23	29,30,23	0	1	0	2	0	0	0	0	0		0	0	0	1
+g_fi_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46	60	1	此生所求 · 寻人	门开的时候	0	3	19	19,26,23	0	0	8	3	0	0	0	4	0		0	0	0	1
+w_sword_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修	剑要自己磨	52	3	24	27,33,24	0	1	6	0	0	0	0	0	0		1	1	1	1
+w_sword_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修	第三场	57	3	26	30,38,26	0	1	15	0	0	0	0	0	0		1	1	1	1
+w_sword_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修	剑鸣	53	3	27	33,36,27	0	1	18	2	0	0	0	0	0		1	0	1	1
+w_dan_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修	第一炉自己的丹	46	3	28	29,33,28	0	1	8	0	0	0	0	0	0		1	0	0	1
+w_dan_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修	替人守一炉	43	3	30	31,30,35	0	1	12	0	0	10	0	0	0		1	1	1	1
+w_dan_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修	续命的那一炉	61	3	26	26,35,34	0	1	20	0	0	0	0	4	0		1	0	0	1
+w_fu_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修	第一张画完的符	36	3	26	31,34,26	0	1	6	0	0	0	0	0	0		1	1	1	1
+w_fu_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修	替身符	48	3	29	33,29,32	0	1	12	0	0	16	0	0	0		0	1	1	1
+w_fu_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修	引雷符	48	3	20	23,28,20	0	1	12	0	0	0	0	0	0		1	0	1	1
+w_body_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 体修	青石上的脚印	45	3	23	23,29,30	0	1	10	0	0	0	0	2	0		1	1	1	1
+w_body_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 体修	九百级	38	3	26	26,30,34	0	1	14	0	0	0	0	0	0		1	0	1	1
+w_body_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 体修	骨头里的雷	35	3	26	31,34,26	0	1	18	0	0	0	0	2	0		1	0	1	1
+w_sig_sword	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修 · 最后一柄	剑冢最里面那柄	58	3	26	26,27,27	0	1	20	0	0	0	0	0	0		1	1	1	1
+w_sig_dan	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修 · 最后一炉	最后一炉	45	3	27	34,27,36	0	1	16	2	0	0	0	0	0		1	0	1	1
+w_sig_fu	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修 · 最后一笔	画到最后一笔	48	3	26	30,26,29	0	1	14	2	0	0	0	0	0		0	0	1	1
+w_sig_body	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 体修 · 拆骨	把骨头拆开	53	3	31	34,31,38	0	1	16	0	0	0	0	6	0		1	0	1	1
+wx_sword_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18		1	修行路线 · 剑修 · 卷刃	卷刃	63	3	33	36,33,35	0	1	6	1	0	6	0	0	0		1	0	1	1
+wx_sword_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修 · 鞘中沙	剑鞘里的沙	39	3	28	33,31,28	0	1	5	1	0	6	0	0	0		1	0	0	1
+wx_sword_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 剑修 · 门前	门在雾里	36	3	31	34,36,31	0	1	8	1	0	4	0	0	0		1	0	1	1
+wx_dan_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18		1	修行路线 · 丹修 · 炉灰	炉灰里的黑渣	43	3	24	31,24,36	0	1	5	1	0	6	0	0	0		1	0	1	1
+wx_dan_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修 · 咳声	丹房外的咳声	45	3	28	34,29,28	0	1	6	0	0	0	0	0	0		0	0	1	1
+wx_dan_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 丹修 · 炉底	炉底的剑形	46	3	25	33,30,25	0	1	10	0	0	8	0	0	0		0	0	1	1
+wx_fu_1	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18		1	修行路线 · 符修 · 缺口	符脚的缺口	38	3	23	31,23,30	0	1	4	1	0	0	8	0	0		1	0	1	1
+wx_fu_2	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修 · 自裂	符自己裂了	37	3	25	25,32,27	0	1	6	1	0	0	0	0	0		1	0	0	1
+wx_fu_3	main	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation			1	修行路线 · 符修 · 最后一张	最后一张符	41	3	27	32,27,27	0	1	10	0	0	0	0	0	0		1	0	1	1
+lineage_pick	main	any			1		上一世留下的三样	0	3	32	32,33,35	0	0	3	0	0	12	0	0	0		0	0	0	1
+lineage_enemy	main	any			1		前世那个人	43	3	25	25,30,25	0	1	16	0	0	0	0	0	0		1	1	1	1
+e_nameless	main	sword			0		石缝里的无名剑	37	2	25	34,25	0	1	0	1	1	0	0	0	0		1	0	1	0
+e_stele	main	sword			0		剑碑上的字	33	2	22	27,22	0	1	0	0	0	0	0	0	0		0	0	0	0
+e_summit	main	tribulation			0		孤峰上的背影	25	2	17	29,17	0	1	0	0	0	0	0	0	0		1	0	1	0
+e_storm	main	tribulation			0		雷云在聚	24	2	24	24,25	0	1	0	1	0	0	0	0	0		0	0	0	0
+e_page	main	library			0		自己翻开的书	32	2	22	29,22	0	1	0	1	1	0	0	0	0		1	0	1	0
+e_dust	main	library	46		0		尘埃里的批注	32	2	23	25,23	0	1	0	1	0	0	0	0	0		1	0	1	0
+e_notice	main	plaza		30	0		大比公告	34	2	22	28,22	0	1	0	1	0	0	0	0	0		0	0	1	0
+e_child	main	plaza|map			0		找孩子的女人	25	2	24	24,25	0	1	0	0	1	0	0	0	0		1	0	1	0
+e_dog	main	any			0		一条不会叫的狗	25	3	25	27,25,35	0	1	4	1	0	0	0	0	0		1	0	1	0
+e_dream	main	any			0		梦见自己在台上	37	3	26	26,28,34	0	1	0	1	0	0	0	0	0		1	0	1	0
+e_stone	main	any	44		0		路中间的石头	25	3	19	19,26,32	0	1	3	0	0	0	0	0	0		0	0	1	0
+e_knock	main	any	38		0		半夜的敲门声	32	2	24	32,24	0	1	0	0	0	0	0	0	0		1	0	1	0
+e_charm_2	main	any			0		卖符人回来了	32	2	24	29,24	0	0	0	0	0	0	0	0	0		1	1	0	1
+e_fox_2	main	forest|realm			0		它穿上人了	36	2	25	25,30	0	0	0	0	0	0	0	0	0		1	1	1	1
+e_beggar_2	main	any			0		那个散修	38	2	34	34,34	0	0	0	0	0	0	0	0	0		1	1	1	1
+e_lib_letter	main	library|library-in			0		夹在经里的一封信	31	2	23	23,25	0	0	2	1	0	0	0	0	0		1	1	1	0
+e_sword_night	main	sword			0		剑在夜里响	31	2	21	31,21	0	0	0	1	0	0	0	0	0		0	0	0	0
+e_burn	main	alchemy			0		炉子炸了	28	2	21	35,21	0	0	3	0	0	0	0	0	0		1	1	1	0
+e_star	main	tribulation|realm|map			0		今夜的星位	26	3	23	23,23,46	0	1	1	2	0	0	0	0	0		1	0	0	0
+e_child_road	main	plaza|forest|gate|map			0		谁家的孩子	22	3	22	30,22,38	0	1	5	0	0	0	0	0	0		0	0	1	0
+e_rival	main	sword|plaza|map			0		同门堵在道上	31	2	24	24,31	0	0	2	1	0	0	0	0	0		1	1	1	0
+e_ferry	main	gate|map			0		雨里的老修士	30	3	25	34,25,37	0	1	2	1	0	0	0	0	0		0	0	1	0
+e_mushroom	main	forest			0		伞下的东西	26	2	25	30,25	0	0	0	1	0	0	0	0	0		0	0	1	0
+e_bell_seven	main	tribulation|gate|map			0		钟响了几下	30	2	14	36,14	0	0	0	2	0	0	0	0	0		1	0	1	0
+e_dream_snow	main	any			0		梦见自己死了	30	2	13	20,13	0	0	0	1	0	0	0	0	0		1	0	1	0
+e_lib_letter_2	main	library|library-in			0		抽屉最底下	28	2	23	32,23	0	0	3	1	0	0	0	0	0		1	1	1	1
+e_sword_stone	main	sword			0		石中剑动了一下	19	2	27	27,29	0	0	1	2	0	0	0	0	0		0	0	0	0
+e_bt1	main	sword|forest	18		1		接我三剑	42	2	35	43,35	0	1	0	1	0	0	0	0	0		1	1	1	0
+e_bt2	main	map|sword|gate	24		1		空剑鞘	47	2	38	45,38	0	1	6	1	0	0	0	0	0		1	1	1	1
+e_bt3	main	sword|map	34		1		空鞘还剑	46	2	24	24,27	0	0	8	2	0	0	0	0	0		1	1	1	1
+e_jy1	main	forest|realm	20		1		雾里烧纸	38	2	28	36,28	0	1	0	1	0	0	0	0	0		1	1	1	0
+e_jy2	main	map|forest	26		1		半夜的门	38	2	35	46,35	0	1	0	1	0	0	0	0	0		1	1	1	1
+e_jy3	main	realm|map	33		1		她留下的东西	50	2	23	23,27	0	0	0	2	0	0	0	0	0		1	1	1	1
+e_pq1	main	plaza|map|gate	19		1		外门的裴七	44	2	25	25,27	0	0	2	0	0	0	0	0	0		1	1	1	0
+e_pq2	main	plaza|map	25		1		道比抽到裴七	53	2	41	41,43	0	1	5	1	0	0	0	0	0		1	1	1	1
+e_pq3	main	gate|map|plaza	35		1		山门口的执事	38	2	33	46,33	0	0	8	2	0	0	0	0	0		1	1	1	1
+e_wh_yak	main	forest			0		半篮药	45	2	30	31,30	0	1	2	0	0	0	0	0	0		1	1	1	0
+e_sis_sword	main	sword			0		磨剑的师姐	39	2	31	31,32	0	1	3	1	0	0	0	0	0		1	1	1	0
+e_mo_ke	main	map|gate			0		问路的人	41	3	22	34,22,39	0	1	3	2	0	0	0	0	0		1	1	1	0
+e_aunt_gate	main	gate|map			0		一碗热水	40	3	31	41,31,39	0	1	5	1	0	6	0	0	0		1	1	1	0
+e_mute_sword	main	map|sword			0		不说话的人	35	2	29	29,29	0	0	2	1	0	0	0	0	0		1	1	1	0
+e_qw	main	forest|realm			0		溪边的人	35	2	23	40,23	0	1	0	1	0	0	0	0	0		1	1	1	0
+e_daoke	main	map|gate			0		赌一把刀	32	2	28	29,28	0	1	0	1	0	0	0	0	0		1	1	0	0
+e_shuzhai	main	library|library-in			0		残卷	29	2	31	34,31	0	1	3	2	0	0	0	0	0		1	1	1	0
+e_zhenxiu	main	plaza|map			0		缺一块骨	34	2	32	32,38	0	0	0	1	0	0	0	0	0		1	1	1	0
+e_hc1	main	library|library-in|map	20		1		废纸堆的最底下	56	2	32	36,32	0	0	3	1	0	0	0	0	0		1	0	1	0
+e_hc2	main	any	24		1		字在梦里排成了句子	48	2	33	33,38	0	0	2	2	0	0	0	0	0		1	0	1	1
+e_hc3	main	forest|map	28		1		雾里那道门	49	2	38	50,38	0	1	10	2	0	8	0	0	0		1	0	1	1
+e_oldgate	main	forest|map	30		1		不属于宗门的旧山门	38	2	26	58,26	0	1	0	2	0	0	0	0	0		1	0	1	1
+e_dao1	main	any			1		结契后的第一场雪	0	2	25	25,31	0	1	0	1	0	0	0	1	0		0	0	0	1
+e_dao3	main	any			1		门外的灯	0	2	32	34,32	0	0	0	1	0	0	0	0	0		0	0	0	1
+e_dao4	main	any			1		洞府里的茶	0	2	33	37,33	0	0	0	1	0	0	0	0	0		0	0	0	1
+e_dao2	main	any	50		1		大限	0	2	48	48,52	0	0	6	1	0	0	0	6	0		0	0	0	1
+e_disc1	main	any			1		徒弟第一次顶了你的事	47	2	31	31,32	0	0	4	0	0	5	0	0	0		1	0	1	1
+e_disc2	main	any			1		出师	42	2	37	39,37	0	0	6	0	0	0	0	0	0		0	1	1	1
+a2e5_lib_scribe_name	E-07	library	24	32	1	第二幕 · 署名	抄本末页	101	3	31	33,35,31	0	0	4	1	0	2	0	0	0		1	0	1	0
+a2e5_lib_loan_tag	E-07	library	25	35	1	第二幕 · 借书牌	牌上的字	77	3	38	38,44,39	0	1	4	1	0	0	2	0	0		1	0	1	0
+a2e5_sword_first_pick	E-07	sword	24	30	1	第二幕 · 开门	三柄	85	3	36	38,36,41	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e5_sword_called_out	E-07	sword	26	36	1	第二幕 · 出列	叫到你的名字	77	3	36	36,36,38	0	1	5	1	1	0	0	0	0		1	0	1	0
+a2e5_alc_scale	E-07	alchemy	24	34	1	第二幕 · 掌秤	秤星	74	3	29	29,38,42	0	1	4	0	1	0	3	0	0		1	0	1	0
+a2e5_alc_receipt	E-07	alchemy	26	36	1	第二幕 · 签收	少一颗	83	3	32	37,38,32	0	1	5	0	1	0	0	0	0		1	0	1	0
+a2e5_lib_wrong_shelf	E-07	library	24	33	1	第二幕 · 归架	放错的一格	85	3	37	39,38,37	0	1	4	0	1	0	0	0	0		1	0	1	0
+a2e5_lib_margin_note	E-07	library	25	35	1	第二幕 · 页边	页边一行	82	3	30	30,41,35	0	1	3	1	0	0	2	0	0		1	1	1	0
+a2e5_sword_night_door	E-07	sword	26	36	1	第二幕 · 守夜	半夜敲门	80	3	37	37,38,39	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e5_sword_hilt_carve	E-07	sword	24	34	1	第二幕 · 刻字	柄内侧	83	3	31	36,31,42	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e5_alc_borrow_fire	E-07	alchemy	24	34	1	第二幕 · 借火	炉口那点火	76	3	40	41,40,46	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e5_alc_label	E-07	alchemy	26	36	1	第二幕 · 药签	瓶上的字	83	3	34	42,37,34	0	1	3	1	0	0	0	0	0		1	1	1	0
+a2e5_lib_overdue_slip	E-07	library	24	33	1	第二幕 · 逾期	逾期的那本	89	3	37	41,37,53	0	1	4	0	1	0	4	0	0		1	0	1	0
+a2e5_lib_copy_lent	E-07	library	25	35	1	第二幕 · 借抄	借出去的抄本	87	3	35	42,35,51	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e5_alc_failed_batch	E-07	alchemy	24	34	1	第二幕 · 废丹	一炉废丹	82	3	41	42,46,41	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e5_alc_burn_hand	E-07	alchemy	25	35	1	第二幕 · 烫手	先救哪一样	79	3	41	50,44,41	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e5_sword_spar_cheat	E-07	sword	26	36	1	第二幕 · 比试	他袖里的沙	83	3	30	45,30,44	0	1	3	0	1	0	0	0	0		1	0	1	0
+a2e5_sword_lend_name	E-07	sword	24	34	1	第二幕 · 挂名	借你的剑	85	3	44	46,44,48	0	1	4	1	1	4	0	0	0		1	0	1	0
+a2e5_trib_first_watch	E-07	tribulation	24	32	1	第二幕 · 守台	第一次守台	73	3	35	42,35,45	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e5_trib_three_days	E-07	tribulation	26	36	1	第二幕 · 排期	还有三日	77	3	32	41,32,44	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e5_trib_keep_box	E-07	tribulation	25	35	1	第二幕 · 寄放	寄放在你这里	77	3	32	32,44,40	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e5_trib_who_first	E-07	tribulation	26	36	1	第二幕 · 谁先	谁先上	75	3	39	40,39,43	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e5_trib_sweep_ash	E-07	tribulation	24	34	1	第二幕 · 扫台	扫台的人	76	3	29	29,35,44	0	1	4	0	1	2	0	0	0		1	0	1	0
+a2e5_trib_after_fail	E-07	tribulation	27	36	1	第二幕 · 没成	第一次没成	74	3	36	39,36,47	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e6_map_debt_paper	E-08	map	52	80	1	第五幕 · 驿路	那张借据	85	3	48	51,49,48	0	1	6	1	1	0	4	0	0		1	0	1	0
+a2e6_map_last_call	E-08	map	50	78	1	第五幕 · 旧村	图上那个村	79	3	41	41,42,45	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e6_map_teach_way	E-08	map	50	76	1	第五幕 · 指路	画给后人	78	3	37	48,37,46	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e6_map_unfinished_line	E-08	map	52	80	1	第五幕 · 旧图	没画完的那条	77	3	35	40,35,42	0	1	4	1	1	0	0	0	0		1	0	1	0
+a2e6_map_lamp_final	E-08	map	50	78	1	第五幕 · 交灯	最后一勺油	78	3	38	42,51,38	0	1	4	0	0	0	0	0	0		1	0	1	0
+a2e6_map_old_guide	E-08	map	50	80	1	第五幕 · 旧条	拿路条的人	85	3	47	48,47,50	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e6_realm_old_companion	E-08	realm	54	80	1	第五幕 · 石室	石室里的人	78	3	44	45,44,45	0	1	6	1	0	0	0	0	0		1	0	1	0
+a2e6_realm_cached_thing	E-08	realm	52	80	1	第五幕 · 石缝	寄在石缝里的	74	3	42	42,45,44	0	1	3	1	1	0	0	0	0		1	0	1	0
+a2e6_realm_spring_tell	E-08	realm	50	78	1	第五幕 · 那眼泉	那眼泉	77	3	41	47,41,45	0	1	5	1	0	0	0	0	0		1	0	1	0
+a2e6_realm_loose_brick	E-08	realm	50	80	1	第五幕 · 一块砖	松了的那块砖	70	3	37	44,47,37	0	1	4	0	0	0	0	0	0		1	0	1	0
+a2e6_realm_new_keeper	E-08	realm	52	80	1	第五幕 · 换人	换了人守门	75	3	44	44,59,45	0	1	5	0	0	0	3	0	0		1	0	1	0
+a2e6_realm_scratch_name	E-08	realm	50	78	1	第五幕 · 壁上名	刻在墙上的名	76	3	40	52,40,42	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e6_trib_debt_claim	E-08	tribulation	52	80	1	第五幕 · 台下的账	台下讨东西的人	84	3	41	45,41,47	0	1	6	1	1	0	0	0	0		1	0	1	0
+a2e6_trib_last_opponent	E-08	tribulation	54	80	1	第五幕 · 同台	最后一次同台	78	3	43	46,50,43	0	1	5	0	0	0	0	0	0		1	0	1	0
+a2e6_trib_words_plaque	E-08	tribulation	52	80	1	第五幕 · 木牌	托人带的木牌	77	3	31	38,31,41	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e6_trib_flat_stone	E-08	tribulation	50	78	1	第五幕 · 台角	台角那块石头	68	3	36	40,36,36	0	1	4	0	0	0	0	0	0		1	0	1	0
+a2e6_trib_heir_ask	E-08	tribulation	52	80	1	第五幕 · 一句话	他儿子来问一句	76	3	40	44,40,43	0	1	5	0	1	0	0	0	0		1	0	1	0
+a2e6_trib_last_water	E-08	tribulation	50	80	1	第五幕 · 一壶水	台上最后一壶水	74	3	36	44,36,41	0	1	4	0	0	0	0	0	0		1	0	1	0
+a2e6_forest_cut_tree	E-08	forest	50	80	1	第五幕 · 树桩	那棵被砍的树	85	3	39	39,43,40	0	1	5	1	1	0	3	0	0		1	0	1	0
+a2e6_forest_sick_hunter	E-08	forest	52	80	1	第五幕 · 猎棚	棚里的老猎户	68	3	37	47,37,37	0	1	5	0	0	0	0	0	0		1	0	1	0
+a2e6_forest_teach_marks	E-08	forest	50	78	1	第五幕 · 记号绳	记号交给谁	65	3	41	42,41,42	0	1	6	1	0	0	0	0	0		1	0	1	0
+a2e6_forest_last_knot	E-08	forest	52	80	1	第五幕 · 那个结	最后那个结	74	3	38	45,38,39	0	1	4	1	0	0	0	0	0		1	0	1	0
+a2e6_forest_buried_thing	E-08	forest	50	80	1	第五幕 · 油布包	树下挖出来的	81	3	41	43,41,41	0	1	5	0	1	0	0	0	0		1	0	1	0
+a2e6_forest_lamp_out	E-08	forest	50	78	1	第五幕 · 林口灯	林口那盏灯	83	3	29	41,29,39	0	1	4	1	0	0	0	0	0		1	0	1	0

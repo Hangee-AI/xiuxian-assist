@@ -1,0 +1,35 @@
+cards 522 | 高相似对(>=0.18, 同场景) 1 | 聚类 1 组
+
+=== 完全同名 ===
+丹房起火 | m_gold_fire(50-,main) | e_fire(-,main)
+
+=== 聚类（组内 id / 场景 / 年龄） ===
+[G1] n=2
+   a2e_gate_register | gate | 18-28 | main | 不肯报名的人
+   a2e3_register_keeper | gate | 45-72 | main | 这回换你登记
+
+=== 高相似对 Top 40 ===
+0.29 | a2e_gate_register「不肯报名的人」 <> a2e3_register_keeper「这回换你登记」
+
+=== 同场景 × 同人物（≥3 张） ===
+plaza::执事 | 18 | m_disciple m_gold_seal m_seal_duty m_sect_credit m_sect_absent e_tax c_oldman_son c_boy_stand c_dsl_plain d_village lg_grudge_open lg_shenquit_open lg_sweep_open lg_jiuan_open a2_ext_third_watch a2e_draw_lots o_orp_1 e_pq3
+gate::执事 | 17 | m_disciple m_gold_seal m_seal_duty m_sect_credit m_sect_absent e_tax c_oldman_son c_boy_stand d_village lg_med_open lg_shenquit_open lg_sweep_open lg_jiuan_open lg_fuxu_open a2e2_leave_register o_orp_1 e_pq3
+tribulation::守台老人 | 13 | lg_taikeep_open a2_ext_zhen_eye a2e_carry_stones a2e_count_steps a2e2_watch_trib a2e3_name_on_wall a2e3_strike_name a2e3_old_rope a2e3_peer_ash a2e5_trib_first_watch a2e6_trib_words_plaque a2e6_trib_flat_stone a2e6_trib_last_water
+map::执事 | 11 | m_gold_seal c_oldman_son c_boy_stand d_village lg_med_open lg_save_open lg_grudge_open lg_shenquit_open lg_sweep_open lg_fuxu_open e_pq3
+plaza::同门 | 10 | e_wine y_wine y_borrow c_herb_return c_herb_debt c_refuse_later c_herb_leave c_wine_open c_dsl_after d_wine
+alchemy::执事 | 7 | e_chen e_half_pill m_sect_credit c_boy_stand lg_med_open lg_fuxu_open a2_ext_fav_chen
+map::同门 | 7 | y_wine y_borrow c_herb_return c_herb_debt c_refuse_later c_herb_leave d_wine
+gate::同门 | 6 | e_wine c_herb_return c_herb_debt c_refuse_later c_herb_leave c_dsl_after
+realm::执事 | 6 | m_disciple m_gold_seal m_seal_duty c_boy_stand a2_ext_realm_roll a2_ext_realm_transfer
+library::同门 | 6 | c_herb_return c_herb_debt c_refuse_later c_herb_leave c_wine_open d_wine
+alchemy::同门 | 6 | c_herb_return c_herb_debt c_refuse_later c_herb_leave c_wine_open d_wine
+sword::同门 | 5 | c_herb_return c_herb_debt c_refuse_later c_herb_leave a2e3_give_sword
+gate::门房 | 5 | a2_ext_snow_steps a2_ext_one_shoe a2_ext_gate_key a2e_old_drum a2e3_register_keeper
+plaza::师兄 | 4 | e_teach y_porridge a2e_borrowed_name e_rival
+realm::同门 | 4 | c_herb_return c_herb_debt c_refuse_later c_herb_leave
+forest::同门 | 4 | c_herb_return c_herb_debt c_refuse_later c_herb_leave
+tribulation::同门 | 4 | c_herb_return c_herb_debt c_refuse_later c_herb_leave
+library::执事 | 4 | c_boy_stand lg_jiuan_open o_orp_1 e_lib_letter_2
+tribulation::执事 | 4 | c_boy_stand a2e5_trib_three_days a2e5_trib_who_first a2e5_trib_after_fail
+realm::师父 | 3 | m_gold_gift a2e2_array_lend a2e6_realm_new_keeper
+alchemy::丹房婆婆 | 3 | a2e5_alc_scale a2e5_alc_borrow_fire a2e5_alc_failed_batch

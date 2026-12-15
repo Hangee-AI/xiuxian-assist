@@ -1,0 +1,1370 @@
+[
+ {
+  "group": 1,
+  "collision": "同名同题",
+  "keep": "m_gold_fire",
+  "ids": [
+   "e_fire",
+   "m_gold_fire"
+  ],
+  "why": "两卡同名「丹房起火」，e_fire 只有 17 字、无代价；m_gold_fire 是 50+ 完整卡",
+  "action": "合并到",
+  "from": "e_fire",
+  "to": "m_gold_fire",
+  "detail": "e_fire 的开场并入 m_gold_fire 第一句；m_gold_fire 改题「丹房塌了一角」以去同名"
+ },
+ {
+  "group": 2,
+  "collision": "桥段同构",
+  "keep": "a2e2_sweep_stage",
+  "ids": [
+   "a2e2_sweep_stage",
+   "a2e5_trib_sweep_ash"
+  ],
+  "why": "同为「扫渡劫台 + 半枚铜钱 + 台角坑」，a2e2 年龄窗更宽（26–58）且有 bond",
+  "action": "合并到",
+  "from": "a2e5_trib_sweep_ash",
+  "to": "a2e2_sweep_stage",
+  "detail": "把 a2e5 第三选项「埋在坑边」并进 a2e2；a2e5 退出抽卡池（源码保留）"
+ },
+ {
+  "group": 3,
+  "collision": "意象 + 动作",
+  "keep": "a2e6_trib_debt_claim",
+  "ids": [
+   "a2e2_tassel",
+   "a2e6_trib_debt_claim"
+  ],
+  "why": "同为「讨剑穗 / 断穗 / 替死去的人问一句」；a2e6 是暮年专属 52–80",
+  "action": "降权",
+  "from": "a2e2_tassel",
+  "detail": "权重 0.4 + cond：未见过 a2e6_trib_debt_claim；剑冢场景仍需要它做早期来源"
+ },
+ {
+  "group": 4,
+  "collision": "桥段同构",
+  "keep": "a2e6_map_debt_paper",
+  "ids": [
+   "a2e2_old_note",
+   "a2e6_map_debt_paper"
+  ],
+  "why": "选项一一对应（替还 / 不认 / 问那个人去哪），只换了「欠条↔借据」和场景",
+  "action": "降权",
+  "from": "a2e2_old_note",
+  "detail": "权重 0.4 + cond：未见过 a2e6_map_debt_paper"
+ },
+ {
+  "group": 5,
+  "collision": "同一物（木牌）+ 托付",
+  "keep": "a2e6_trib_words_plaque",
+  "ids": [
+   "a2e2_last_words",
+   "a2e6_trib_words_plaque"
+  ],
+  "why": "同为上台前把话写在木牌上托人；a2e2 是「带下山」，a2e6 是「交代后事」",
+  "action": "降权",
+  "from": "a2e2_last_words",
+  "detail": "权重 0.5；两卡主题可共存，但同世都出会像重复"
+ },
+ {
+  "group": 6,
+  "collision": "排期 / 换先后",
+  "keep": "a2e2_wait_list",
+  "ids": [
+   "a2e2_wait_list",
+   "a2e3_name_on_wall",
+   "a2e5_trib_who_first"
+  ],
+  "why": "三卡都在「木牌名次」上做文章；a2e3 是暮年回望，允许共存",
+  "action": "降权",
+  "from": "a2e5_trib_who_first",
+  "detail": "权重 0.5；「让先」与 a2e2「挪牌」最近，且同景同 NPC"
+ },
+ {
+  "group": 7,
+  "collision": "同一意象（镜中更老的你）",
+  "keep": "a2e3_mirror_old",
+  "ids": [
+   "e_mirror",
+   "a2e3_mirror_old"
+  ],
+  "why": "e_mirror 14 字、2 选项、无代价；a2e3 是完整暮年卡",
+  "action": "降权",
+  "from": "e_mirror",
+  "detail": "权重 0.3；若 K 轨要清短卡，可直接不派 e_mirror"
+ },
+ {
+  "group": 8,
+  "collision": "同一动作（最后一次添油/交灯）",
+  "keep": "a2e6_map_lamp_final",
+  "ids": [
+   "a2e_night_lamps",
+   "lg_liudeng_open",
+   "lg_taikeep_open",
+   "a2e6_map_lamp_final",
+   "a2e6_forest_lamp_out"
+  ],
+  "why": "灯是高频意象：两张 lg_ 是链开头（保留），a2e6 两张同作者同桥段",
+  "action": "降权",
+  "from": "a2e6_forest_lamp_out",
+  "detail": "权重 0.4，改题「林口不再点灯」；a2e6_map_lamp_final 保留"
+ },
+ {
+  "group": 9,
+  "collision": "同一物（末页/页边字迹）",
+  "keep": "a2e5_lib_scribe_name",
+  "ids": [
+   "a2e_book_return",
+   "a2e5_lib_scribe_name",
+   "a2e5_lib_margin_note"
+  ],
+  "why": "三卡都在「书的空白处多了字」；a2e_book_return 16–25，scribe_name 24–32，margin_note 25–35",
+  "action": "降权",
+  "from": "a2e5_lib_margin_note",
+  "detail": "权重 0.5；保留 a2e_book_return（还书）与 scribe_name（抄书署名）"
+ },
+ {
+  "group": 10,
+  "collision": "母题（把自己的名字刻在物上）",
+  "keep": "a2e3_old_tree",
+  "ids": [
+   "dc_mark_2",
+   "a2e3_old_tree",
+   "a2e3_grave_same_year",
+   "a2e6_realm_scratch_name"
+  ],
+  "why": "四卡不同场景、不同动作（拓碑/看旧刻/看碑名/描或磨自己的名），只共享母题",
+  "action": "降权",
+  "from": "a2e6_realm_scratch_name",
+  "detail": "权重 0.7；低风险，仅防同世撞两次"
+ },
+ {
+  "group": 11,
+  "collision": "同一 NPC 同场景（丹房婆婆）",
+  "keep": "a2e5_alc_scale",
+  "ids": [
+   "a2e5_alc_scale",
+   "a2e5_alc_borrow_fire",
+   "a2e5_alc_failed_batch"
+  ],
+  "why": "E-07 六张 alchemy 里三张都是「丹房婆婆在门口/门后看着你」，同景同 NPC 密度过高",
+  "action": "降权",
+  "from": "a2e5_alc_borrow_fire",
+  "detail": "称谓改「看火的」；权重 0.6"
+ },
+ {
+  "group": 11.1,
+  "collision": "同一 NPC 同场景（丹房婆婆）",
+  "keep": "a2e5_alc_scale",
+  "ids": [
+   "a2e5_alc_scale",
+   "a2e5_alc_borrow_fire",
+   "a2e5_alc_failed_batch"
+  ],
+  "why": "同上，第 3 张",
+  "action": "降权",
+  "from": "a2e5_alc_failed_batch",
+  "detail": "称谓改「管炉的」；权重 0.6"
+ },
+ {
+  "group": 12,
+  "collision": "同一 NPC 同场景（守台老人 18 张）",
+  "keep": "a2e5_trib_first_watch",
+  "ids": [
+   "e_oldman",
+   "a2_trib_prep",
+   "a2e_carry_stones",
+   "a2e_count_steps",
+   "a2e2_watch_trib",
+   "a2e3_old_rope",
+   "a2e5_trib_first_watch",
+   "a2e6_trib_flat_stone"
+  ],
+  "why": "守台老人出现在 18 张 tribulation 卡里，结构多为「问一句→得半句→付一年」",
+  "action": "降权",
+  "from": "a2e_count_steps",
+  "detail": "称谓改「石匠」，权重 0.5；a2e_carry_stones 同步改「管事」"
+ },
+ {
+  "group": 12.1,
+  "collision": "同一 NPC 同场景（守台老人 18 张）",
+  "keep": "a2e5_trib_first_watch",
+  "ids": [
+   "e_oldman",
+   "a2_trib_prep",
+   "a2e_carry_stones",
+   "a2e_count_steps",
+   "a2e2_watch_trib",
+   "a2e3_old_rope",
+   "a2e5_trib_first_watch",
+   "a2e6_trib_flat_stone"
+  ],
+  "why": "同上，搬石头那张",
+  "action": "降权",
+  "from": "a2e_carry_stones",
+  "detail": "称谓改「管事」，权重 0.6"
+ },
+ {
+  "group": 13,
+  "collision": "同一拍（同辈上台没下来）",
+  "keep": "a2e3_peer_ash",
+  "ids": [
+   "a2e3_peer_ash",
+   "a2e6_trib_last_opponent"
+  ],
+  "why": "a2e6 第三选项「他先上…台上没动静了」与 a2e3 整卡同拍",
+  "action": "降权",
+  "from": "a2e6_trib_last_opponent",
+  "detail": "第三选项改为「台下等」，权重 0.7"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_mount_hurt",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 60,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 60 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_seal_duty",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 40,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 40 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_creditor",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 30,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 30 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_guest_back",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 25,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 25 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_body",
+  "opt": 0,
+  "field": "span",
+  "value": 6,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 6 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_dao2",
+  "opt": 0,
+  "field": "span",
+  "value": 6,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 6 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_guest",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_sect_credit",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_sect_absent",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_mount_claim",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_book",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "o_mkt_1",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_earth_2",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 20,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 20 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_stall",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 18,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 18 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "o_sch_1",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 18,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 18 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lg_jiangdan_open",
+  "opt": 0,
+  "field": "span",
+  "value": 4,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 4 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_fi_3",
+  "opt": 1,
+  "field": "span",
+  "value": 4,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 4 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_dan_3",
+  "opt": 0,
+  "field": "span",
+  "value": 4,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 4 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_fu_2",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 16,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 16 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_winter",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 12,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 12 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_winter",
+  "opt": 0,
+  "field": "span",
+  "value": 3,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 3 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dg_keeper_3",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 12,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 12 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_earth_1",
+  "opt": 0,
+  "field": "span",
+  "value": 3,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 3 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_earth_2",
+  "opt": 3,
+  "field": "span",
+  "value": 3,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 3 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lineage_pick",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 12,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 12 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_disciple",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "m_sect_absent",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_loan",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lg_duelstand_open",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_earth_2",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_gu_3",
+  "opt": 0,
+  "field": "merit",
+  "value": 20,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 20 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_dan_2",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 10,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 10 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_dan_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 20,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 20 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_sword",
+  "opt": 0,
+  "field": "merit",
+  "value": 20,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 20 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "rv_meet_4",
+  "opt": 0,
+  "field": "merit",
+  "value": 18,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 18 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sword_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 18,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 18 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_body_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 18,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 18 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dc_sword_1",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 8,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 8 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dc_mark_2",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 8,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 8 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_metal_2",
+  "opt": 1,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_wood_2",
+  "opt": 0,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_water_2",
+  "opt": 1,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_fire_1",
+  "opt": 1,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_fire_2",
+  "opt": 3,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_body_1",
+  "opt": 0,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_body_3",
+  "opt": 0,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_dan",
+  "opt": 2,
+  "field": "merit",
+  "value": 16,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 16 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_body",
+  "opt": 1,
+  "field": "span",
+  "value": 2,
+  "cap": 1,
+  "action": "改数值",
+  "detail": "span 2 → ≤1（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_body",
+  "opt": 2,
+  "field": "merit",
+  "value": 16,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 16 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_dan_3",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 8,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 8 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_fu_1",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 8,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 8 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lineage_enemy",
+  "opt": 0,
+  "field": "merit",
+  "value": 16,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 16 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_hc3",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 8,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 8 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dg_keeper_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 15,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 15 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sword_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 15,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 15 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_sword",
+  "opt": 2,
+  "field": "merit",
+  "value": 15,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 15 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_fire_2",
+  "opt": 3,
+  "field": "merit",
+  "value": 14,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 14 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_body_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 14,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 14 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_fu",
+  "opt": 0,
+  "field": "merit",
+  "value": 14,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 14 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_funeral",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "rv_meet_3",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "ts_abyss",
+  "opt": 1,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "tt_self",
+  "opt": 1,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dg_keeper_2",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dg_keeper_3",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dc_sword_2",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dc_wound_1",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "a2_medicine_debt",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "a2_market_price",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "o_mtn_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "o_sch_1",
+  "opt": 0,
+  "field": "wu",
+  "value": 3,
+  "cap": 2,
+  "action": "改数值",
+  "detail": "wu 3 → ≤2（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_water_2",
+  "opt": 0,
+  "field": "wu",
+  "value": 3,
+  "cap": 2,
+  "action": "改数值",
+  "detail": "wu 3 → ≤2（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_rev_2",
+  "opt": 1,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_gu_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_fi_3",
+  "opt": 0,
+  "field": "wu",
+  "value": 3,
+  "cap": 2,
+  "action": "改数值",
+  "detail": "wu 3 → ≤2（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_dan_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_fu_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_fu_3",
+  "opt": 2,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_fu",
+  "opt": 2,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_body",
+  "opt": 0,
+  "field": "merit",
+  "value": 12,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 12 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_sword_1",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_sword_2",
+  "opt": 1,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_dan_1",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_aunt_gate",
+  "opt": 2,
+  "field": "lingshi",
+  "value": 6,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 6 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "c_herb_orphan",
+  "opt": 0,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lg_baoshu_open",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "lg_jiuan_open",
+  "opt": 2,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "rv_meet_4",
+  "opt": 2,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "ts_break",
+  "opt": 2,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "dc_mark_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "sp_fire_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_jd_2",
+  "opt": 0,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_gu_1",
+  "opt": 0,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "g_gu_2",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_body_1",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_sword",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sig_dan",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_dan_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "wx_fu_3",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_hc3",
+  "opt": 1,
+  "field": "merit",
+  "value": 10,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 10 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "e_disc1",
+  "opt": 0,
+  "field": "lingshi",
+  "value": 5,
+  "cap": 4,
+  "action": "改数值",
+  "detail": "lingshi 5 → ≤4（E-05 口径）"
+ },
+ {
+  "group": "num",
+  "collision": "数值越界",
+  "from": "w_sword_2",
+  "opt": 1,
+  "field": "merit",
+  "value": 9,
+  "cap": 8,
+  "action": "改数值",
+  "detail": "merit 9 → ≤8（E-05 口径）"
+ },
+ {
+  "group": "low",
+  "collision": "低质短卡",
+  "from": "e_half_pill",
+  "action": "降权",
+  "detail": "正文 17 字、无代价：权重 0.3，或按 §2 补到 60 字后再放量"
+ },
+ {
+  "group": "low",
+  "collision": "低质短卡",
+  "from": "e_garden",
+  "action": "降权",
+  "detail": "正文 17 字、无代价：权重 0.3，或按 §2 补到 60 字后再放量"
+ },
+ {
+  "group": "low",
+  "collision": "低质短卡",
+  "from": "e_accuse",
+  "action": "降权",
+  "detail": "正文 19 字、无代价：权重 0.3，或按 §2 补到 60 字后再放量"
+ },
+ {
+  "group": "low",
+  "collision": "低质短卡",
+  "from": "e_sword_stone",
+  "action": "降权",
+  "detail": "正文 19 字、无代价：权重 0.3，或按 §2 补到 60 字后再放量"
+ }
+]

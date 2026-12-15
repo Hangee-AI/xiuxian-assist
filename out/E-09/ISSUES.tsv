@@ -1,0 +1,806 @@
+priority	category	id	scene	age	detail	fix
+P0	NUM_LINGSHI	dg_keeper_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 12 > 4	lingshi 12→≤4（E-05 口径）
+P0	NUM_LINGSHI	e_book	any	28-56	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	lineage_pick	any	-	lingshi 12 > 4	lingshi 12→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_creditor	any	-	lingshi 30 > 4	lingshi 30→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_guest	gate|plaza|map	40-	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_guest_back	gate|plaza|map	-	lingshi 25 > 4	lingshi 25→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_mount_claim	map|gate|forest	-	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_mount_hurt	map|forest|gate	-	lingshi 60 > 4	lingshi 60→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_seal_duty	plaza|gate|realm	-	lingshi 40 > 4	lingshi 40→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_sect_absent	plaza|gate	38-	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_sect_credit	alchemy|plaza|gate	40-	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_stall	plaza|gate	-	lingshi 18 > 4	lingshi 18→≤4（E-05 口径）
+P0	NUM_LINGSHI	m_winter	realm|map	35-	lingshi 12 > 4	lingshi 12→≤4（E-05 口径）
+P0	NUM_LINGSHI	o_mkt_1	gate|map|plaza|alchemy	22-42	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	o_sch_1	gate|map|library	20-40	lingshi 18 > 4	lingshi 18→≤4（E-05 口径）
+P0	NUM_LINGSHI	sp_earth_2	realm|map|gate	46-80	lingshi 20 > 4	lingshi 20→≤4（E-05 口径）
+P0	NUM_LINGSHI	w_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 16 > 4	lingshi 16→≤4（E-05 口径）
+P0	NUM_SPAN	e_dao2	any	50-	span 6 > 1	span 6→≤1（E-05 口径）
+P0	NUM_SPAN	g_fi_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46-60	span 4 > 1	span 4→≤1（E-05 口径）
+P0	NUM_SPAN	lg_jiangdan_open	realm|map|forest|tribulation	24-65	span 4 > 1	span 4→≤1（E-05 口径）
+P0	NUM_SPAN	m_winter	realm|map	35-	span 3 > 1	span 3→≤1（E-05 口径）
+P0	NUM_SPAN	sp_earth_1	gate|plaza|map	18-56	span 3 > 1	span 3→≤1（E-05 口径）
+P0	NUM_SPAN	sp_earth_2	realm|map|gate	46-80	span 3 > 1	span 3→≤1（E-05 口径）
+P0	NUM_SPAN	w_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	span 4 > 1	span 4→≤1（E-05 口径）
+P0	NUM_SPAN	w_sig_body	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	span 6 > 1	span 6→≤1（E-05 口径）
+P1	NO_COST	a2e5_lib_scribe_name	library	24-32	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	d_village	gate|plaza|map	-	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	g_fi_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46-60	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	lg_baoshu_open	plaza|gate|tribulation	24-60	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	lg_herbhelp_open	map|forest|gate|alchemy	20-55	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	lineage_pick	any	-	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_mkt_1	gate|map|plaza|alchemy	22-42	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_mkt_2	gate|map|plaza	44-74	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_mtn_2	gate|map|plaza	42-72	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_orp_1	gate|plaza|library	18-32	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_orp_2	gate|map|plaza	40-70	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	o_sch_1	gate|map|library	20-40	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	rv_meet_2	any	26-44	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	rv_meet_4	any	62-999	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_earth_2	realm|map|gate	46-80	4 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_fire_1	alchemy|realm	18-56	4 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_fire_2	forest|map|tribulation	46-80	4 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_metal_1	sword|map|plaza	18-56	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_water_1	forest|realm|map	18-58	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NO_COST	sp_wood_1	alchemy|forest|map	18-56	3 个选项均无代价	三选项都无代价：至少一项加 1 年 / 灵石 / 业力 +1
+P1	NUM_LINGSHI	a2_market_price	plaza	31-47	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	a2_medicine_debt	alchemy	30-46	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	dc_mark_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 8 > 4	lingshi 8→≤4（E-05 口径）
+P1	NUM_LINGSHI	dc_sword_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 8 > 4	lingshi 8→≤4（E-05 口径）
+P1	NUM_LINGSHI	dc_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	dc_wound_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	dg_keeper_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	e_aunt_gate	gate|map	-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	e_disc1	any	-	lingshi 5 > 4	lingshi 5→≤4（E-05 口径）
+P1	NUM_LINGSHI	e_funeral	any	40-66	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	e_hc3	forest|map	28-	lingshi 8 > 4	lingshi 8→≤4（E-05 口径）
+P1	NUM_LINGSHI	e_loan	any	24-50	lingshi 10 > 4	lingshi 10→≤4（E-05 口径）
+P1	NUM_LINGSHI	lg_duelstand_open	sword|map|plaza	20-60	lingshi 10 > 4	lingshi 10→≤4（E-05 口径）
+P1	NUM_LINGSHI	m_disciple	plaza|gate|realm	45-	lingshi 10 > 4	lingshi 10→≤4（E-05 口径）
+P1	NUM_LINGSHI	w_dan_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 10 > 4	lingshi 10→≤4（E-05 口径）
+P1	NUM_LINGSHI	wx_dan_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	wx_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 8 > 4	lingshi 8→≤4（E-05 口径）
+P1	NUM_LINGSHI	wx_fu_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18-	lingshi 8 > 4	lingshi 8→≤4（E-05 口径）
+P1	NUM_LINGSHI	wx_sword_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_LINGSHI	wx_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	lingshi 6 > 4	lingshi 6→≤4（E-05 口径）
+P1	NUM_MERIT	c_herb_orphan	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	dc_mark_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	dg_keeper_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 15 > 8	merit 15→≤8（E-05 口径）
+P1	NUM_MERIT	e_hc3	forest|map	28-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	g_gu_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	24-42	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	g_gu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	36-54	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	g_gu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46-60	merit 20 > 8	merit 20→≤8（E-05 口径）
+P1	NUM_MERIT	g_jd_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	32-50	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	g_rev_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	30-55	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	lg_baoshu_open	plaza|gate|tribulation	24-60	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	lg_jiuan_open	plaza|library|gate	22-55	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	lineage_enemy	any	-	merit 16 > 8	merit 16→≤8（E-05 口径）
+P1	NUM_MERIT	o_mtn_2	gate|map|plaza	42-72	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	rv_meet_3	any	44-64	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	rv_meet_4	any	62-999	merit 18 > 8	merit 18→≤8（E-05 口径）
+P1	NUM_MERIT	sp_fire_2	forest|map|tribulation	46-80	merit 14 > 8	merit 14→≤8（E-05 口径）
+P1	NUM_MERIT	ts_abyss	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	ts_break	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	tt_self	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	w_body_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	w_body_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 14 > 8	merit 14→≤8（E-05 口径）
+P1	NUM_MERIT	w_body_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 18 > 8	merit 18→≤8（E-05 口径）
+P1	NUM_MERIT	w_dan_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	w_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 20 > 8	merit 20→≤8（E-05 口径）
+P1	NUM_MERIT	w_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	w_fu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 12 > 8	merit 12→≤8（E-05 口径）
+P1	NUM_MERIT	w_sig_body	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 16 > 8	merit 16→≤8（E-05 口径）
+P1	NUM_MERIT	w_sig_dan	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 16 > 8	merit 16→≤8（E-05 口径）
+P1	NUM_MERIT	w_sig_fu	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 14 > 8	merit 14→≤8（E-05 口径）
+P1	NUM_MERIT	w_sig_sword	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 20 > 8	merit 20→≤8（E-05 口径）
+P1	NUM_MERIT	w_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 15 > 8	merit 15→≤8（E-05 口径）
+P1	NUM_MERIT	w_sword_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 18 > 8	merit 18→≤8（E-05 口径）
+P1	NUM_MERIT	wx_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_MERIT	wx_fu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	merit 10 > 8	merit 10→≤8（E-05 口径）
+P1	NUM_SPAN	sp_fire_1	alchemy|realm	18-56	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	sp_fire_2	forest|map|tribulation	46-80	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	sp_metal_2	sword|tribulation|realm	42-78	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	sp_water_2	map|forest|tribulation	44-80	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	sp_wood_2	forest|gate|map	44-80	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	w_body_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_SPAN	w_body_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	span 2 > 1	span 2→≤1（E-05 口径）
+P1	NUM_WU	g_fi_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46-60	wu 3 > 2	wu 3→≤2（E-05 口径）
+P1	NUM_WU	o_sch_1	gate|map|library	20-40	wu 3 > 2	wu 3→≤2（E-05 口径）
+P1	NUM_WU	sp_water_2	map|forest|tribulation	44-80	wu 3 > 2	wu 3→≤2（E-05 口径）
+P1	SHORT_BODY	e_accuse	alchemy|library	-	正文 19 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_betray	any	-	正文 16 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_borrow	any	-	正文 19 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_cliff	forest|any	-	正文 14 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_crane	any	-	正文 15 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_fire	alchemy	-	正文 17 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_garden	forest|alchemy	-	正文 17 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_half_pill	alchemy	-	正文 17 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_luck	realm|forest|map	-	正文 18 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_mirror	realm	-	正文 14 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_poison	forest	-	正文 18 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_rain	any	-	正文 15 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_rob	any	-	正文 18 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_sword_stone	sword	-	正文 19 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_tax	plaza|gate	-	正文 14 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	e_wine	plaza|gate	-	正文 14 字	补到 60 字：具体物 + 在场人 + 一句后果
+P1	SHORT_BODY	tt_wind	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 15 字	补到 60 字：具体物 + 在场人 + 一句后果
+P2	CLICHE	e_betray	any	-	套话：眼神	删掉套话，换成一个具体物或数字
+P2	NARRATION	a2e_animal_trap	forest	17-28	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e_duel_lost	sword	18-32	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e_hilt_cord	sword	18-32	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e_night_lamps	map	16-26	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e_three_herbs	alchemy	17-28	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e2_caravan_lost	forest	24-52	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e2_rain_shelter	map	20-45	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e2_wager	plaza	22-50	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_boots	tribulation	50-80	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_grave_same_year	map	46-76	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_last_herb	forest	44-70	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_market_changed	plaza	44-72	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_old_bones	realm	45-75	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	a2e3_old_tree	forest	44-72	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	c_grave_line	gate|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	c_named_slip	gate|plaza|library	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	dc_mark_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	dc_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_accuse	alchemy|library	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_ache	any	44-64	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_cliff	forest|any	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_fire	alchemy	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_flood	forest|map	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_garden	forest|alchemy	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_luck	realm|forest|map	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_mirror	realm	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_poison	forest	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_purse	any	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_star	tribulation|realm|map	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_stele	sword	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_storm	tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_sword_night	sword	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	e_sword_stone	sword	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	m_gold_fire	alchemy|plaza|map	50-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	m_stall	plaza|gate	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	m_stone	any	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	ta_reflect	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	ta_void	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	ts_break	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	tt_wind	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	w_dan_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	w_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	wx_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	wx_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_chicken	forest|map|gate|plaza	-23	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_ledger	library	-23	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_noodle	map	-22	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_stone	forest|gate|map|plaza	-22	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_thunder	tribulation|realm|plaza	18-26	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_wash	library	-23	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NARRATION	y_water	plaza|map	-23	无对白、无手上动作，纯说明	加一句在场人物的话，或一个具体动作（伸手/放下/递过去）
+P2	NO_COST	c_boy_stand	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_cat_again	sword|realm|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_cat_back	sword|realm|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_cat_dig	sword|realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_chen_furnace	alchemy|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dog_box	gate|plaza|map|forest	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dog_grass	gate|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dog_old	gate|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dongfu_bound	map|realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dsl_after	plaza|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_dsl_plain	plaza	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_grave_line	gate|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_herb_debt	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_herb_leave	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_herb_orphan	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_herb_return	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_laozu_ash	tribulation|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_leyard_after	map|plaza|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_mount_after	map|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_mount_old_after	map|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_named_slip	gate|plaza|library	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_noodle_back	gate|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_oldman_answer	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_oldman_son	gate|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_refuse_later	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_seed_harvest	alchemy|forest|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_shadow_half	map|realm|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_sit_cross_back	library|realm|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_swapped_thing	map|forest|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_tablet_incense	library	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_village_thanks	gate|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_wine_open	plaza|library|alchemy	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	c_zhao_bar	plaza|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_chen_letter	alchemy|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_guard	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_laozu_paper	tribulation|map|gate	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_mount_old	map|gate|plaza	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_mount_rain	map|gate|plaza	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_teach	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_wine	plaza|map|library|alchemy	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_years	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	d_zhao_sash	gate|plaza|sword	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_accuse	alchemy|library	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_beggar	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_beggar_2	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_bell	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_bell_seven	tribulation|gate|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_bt3	sword|map	34-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_burn	alchemy	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_charm	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_charm_2	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_dao2	any	50-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_dao3	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_dao4	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_disc1	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_disc2	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_dream_snow	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_fox	forest|realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_fox_2	forest|realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_garden	forest|alchemy	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_half_pill	alchemy	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_hc1	library|library-in|map	20-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_hc2	any	24-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_jy3	realm|map	33-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_letter	gate|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_lib_letter	library|library-in	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_lib_letter_2	library|library-in	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_mirror	realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_mushroom	forest	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_mute_sword	map|sword	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_nvzi	sword	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_offer	library	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_oldman	tribulation	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_peer	any	30-52	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_pq1	plaza|map|gate	19-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_pq3	gate|map|plaza	35-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_pursuit	any	22-33	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_rival	sword|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_sword_night	sword	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_sword_stone	sword	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_whisper	library	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	e_zhenxiu	plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_fire_thanks	alchemy|gate|plaza	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_gold_double	alchemy|realm	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_gold_gift	plaza|gate|realm	60-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_gold_rain	gate|map	55-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_gold_seal	plaza|gate|realm|map	58-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_guest_back	gate|plaza|map	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_mount_claim	map|gate|forest	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_root3	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	m_stone	any	-	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	rv_meet	any	16-30	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_borrow	map|plaza	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_cat	sword|realm	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_chicken	forest|map|gate|plaza	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_dog	gate|map|plaza	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_fire	gate|map|library	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_frost	forest|realm	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_incense	gate|plaza	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_ledger	library	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_letter_home	gate|map|plaza|library	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_moon	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-22	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_noodle	map	-22	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_oldman	gate|map|forest	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_porridge	plaza|map	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_rain	gate|plaza|map|library	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_river	forest|realm	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_seed	alchemy|forest	-22	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_shoe	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_snow	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	19-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_stone	forest|gate|map|plaza	-22	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_sweep	plaza|map|library	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_thunder	tribulation|realm|plaza	18-26	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_wash	library	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_water	plaza|map	-23	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_whittle	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-22	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_COST	y_wine	map|plaza	-24	2 个选项均无代价	两选项都是白拿：一项加 spend(s,1) 或 灵石 −2~4；纯氛围卡改 once:false 并降权
+P2	NO_YOU	a2_ext_alchemy_ash	alchemy	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_alchemy_queue	alchemy	26-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_broken_step	gate	32-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_buried_wine	forest	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_dan_dregs	alchemy	26-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_dark_borrow_life	gate	28-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_dark_pill	alchemy	32-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_dried_fish	plaza	27-46	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_apo	gate	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_baitang	sword	28-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_chen	alchemy	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_fu	plaza	28-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_qingwu	forest	26-46	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_shen	map	26-44	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fav_xiao	alchemy	26-45	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_fu_miss	plaza	28-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_library_dust	library	28-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_library_lamp	library	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_lion_mouth	gate	30-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_mule_bridge	map	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_overturned_cart	map	26-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_plaza_notice	plaza	26-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_realm_roll	realm	28-46	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_river_fog	map	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_roadside_grave	map	28-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_stone_marker	map	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_street_ring	plaza	26-45	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_sword_cloth	sword	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_sword_rack	sword	28-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_temple_night	forest	27-48	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_zhen_eye	tribulation	32-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_ext_zhen_flag	sword	30-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_kid_test	gate	32-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2_market_price	plaza	31-47	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_animal_trap	forest	17-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_carry_stones	tribulation	18-30	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_chilblain	gate	16-22	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_copy_rules	library	16-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_draw_lots	plaza	18-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_fallen_tree	forest	16-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_field_worms	forest	16-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_gate_register	gate	18-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_lib_ladder	library	16-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_moss_step	gate	17-27	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_night_lamps	map	16-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_old_drum	gate	18-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_patch_robe	map	16-25	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_roof_leak	map	18-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_seed_in_book	library	18-30	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_stall_half	plaza	18-30	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_sword_dust	sword	17-28	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_sword_marks	sword	18-30	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e_well_rope	plaza	17-27	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_array_lend	realm	26-58	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_bad_pill	alchemy	24-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_caravan_lost	forest	24-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_cart_wait	gate	20-38	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_copy_for_money	library	20-45	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_credit_slip	plaza	24-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_old_magic	realm	26-58	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_river_cross	map	22-52	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_street_show	plaza	22-46	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_sweep_stage	tribulation	26-58	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_tassel	sword	26-58	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_thunder_wood	tribulation	28-60	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_two_roads	map	22-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_wager	plaza	22-50	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_wait_list	tribulation	30-62	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_wall_formula	library	20-44	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_watch_trib	tribulation	28-60	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_water_ask	gate	20-42	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e2_wounded_back	gate	22-45	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e3_boots	tribulation	50-80	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e3_old_bones	realm	45-75	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e3_old_rope	tribulation	52-80	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e3_peer_ash	tribulation	48-76	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	a2e3_strike_name	tribulation	52-80	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_cat_again	sword|realm|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_dog_grass	gate|plaza|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_dog_old	gate|plaza|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_laozu_ash	tribulation|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_mount_old_after	map|gate	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_named_slip	gate|plaza|library	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_seed_harvest	alchemy|forest|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_village_thanks	gate|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_wine_open	plaza|library|alchemy	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	c_zhao_bar	plaza|gate	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_ache	any	44-64	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_bell	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_charm	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_child_road	plaza|forest|gate|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_cliff	forest|any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_disc2	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_ferry	gate|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_fire	alchemy	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_funeral	any	40-66	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_garden	forest|alchemy	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_half_pill	alchemy	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_luck	realm|forest|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_mushroom	forest	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_notice	plaza	-30	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_oldman	tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_purse	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_rob	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_stele	sword	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_stone	any	44-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_storm	tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_sword_night	sword	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_sword_stone	sword	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_theft	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	e_wine	plaza|gate	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	lg_dongshou_open	map|forest|gate	20-55	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	lg_parcel_open	map|forest|gate	20-60	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	lg_sweep_open	gate|plaza|map	20-60	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	lg_taikeep_open	tribulation|map	20-60	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_fire_thanks	alchemy|gate|plaza	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_gold_double	alchemy|realm	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_gold_fire	alchemy|plaza|map	50-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_gold_rain	gate|map	55-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_gold_seal	plaza|gate|realm|map	58-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_guest_back	gate|plaza|map	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_home	gate|map	35-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_mount_claim	map|gate|forest	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_root2	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_root3	any	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	m_stall	plaza|gate	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	o_mtn_2	gate|map|plaza	42-72	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	sp_fire_2	forest|map|tribulation	46-80	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	w_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	w_sig_fu	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	wx_dan_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	wx_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_chicken	forest|map|gate|plaza	-23	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_fire	gate|map|library	-24	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_porridge	plaza|map	-23	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_seed	alchemy|forest	-22	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_snow	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	19-24	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_stone	forest|gate|map|plaza	-22	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	NO_YOU	y_thunder	tribulation|realm|plaza	18-26	全篇无「你」	改第二人称；若是碑文/信文，用引号标成引文
+P2	SHORT_BODY	a2_ext_alchemy_ash	alchemy	30-52	正文 56 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_alchemy_queue	alchemy	26-48	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_fav_shen	map	26-44	正文 56 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_fav_xiao	alchemy	26-45	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_fu_lend	gate	30-52	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_library_lamp	library	30-52	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_lion_mouth	gate	30-50	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_roof_leak	map	26-52	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_sword_rack	sword	28-50	正文 58 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_ext_wrong_person	plaza	28-50	正文 56 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_grave_grass	forest	30-45	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_kid_test	gate	32-50	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_market_price	plaza	31-47	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2_medicine_debt	alchemy	30-46	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_night_watch	map	26-43	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_old_letter	library	28-45	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_old_rival	realm	32-49	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_trib_prep	tribulation	36-52	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_whetstone	sword	29-48	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2_winter_coal	map	26-40	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_animal_trap	forest	17-28	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_ash_taro	map	16-24	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_book_return	library	16-25	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_borrowed_name	plaza	18-30	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_carry_stones	tribulation	18-30	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_cave_water	realm	19-30	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_charm_edge	library	16-26	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_chilblain	gate	16-22	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_cloth_under_rack	sword	20-33	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_copy_rules	library	16-26	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_count_steps	tribulation	20-34	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_draw_lots	plaza	18-28	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_dregs	alchemy	17-27	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_duel_lost	sword	18-32	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_exam_eve	plaza	20-32	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_fallen_tree	forest	16-26	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_field_worms	forest	16-26	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_fire_seed	gate	16-24	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_firewood_count	forest	16-24	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_first_cave	realm	20-32	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_gate_register	gate	18-28	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_herb_turn	alchemy	16-23	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_hilt_cord	sword	18-32	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_horse_straw	map	17-27	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_lib_ladder	library	16-26	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_lost_junior	forest	16-24	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_mirror_dust	realm	22-34	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_moss_step	gate	17-27	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_next_door	realm	24-35	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_night_lamps	map	16-26	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_old_drum	gate	18-28	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_patch_robe	map	16-25	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_roof_leak	map	18-28	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_salt_cart	gate	17-28	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_seed_in_book	library	18-30	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_sift_ash	alchemy	20-32	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_snore_room	map	16-24	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_stall_half	plaza	18-30	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_stone_lock	plaza	18-30	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_sword_dust	sword	17-28	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_sword_marks	sword	18-30	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_test_wind	tribulation	22-35	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_three_herbs	alchemy	17-28	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e_watch_furnace	alchemy	18-30	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e_well_rope	plaza	17-27	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e2_array_lend	realm	26-58	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_bad_pill	alchemy	24-52	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_blood_price	realm	28-60	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_borrow_furnace	alchemy	24-55	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_brew_for_other	alchemy	24-55	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_caravan_lost	forest	24-52	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_cart_wait	gate	20-38	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_challenge	sword	24-55	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_copy_for_money	library	20-45	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_credit_slip	plaza	24-50	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_dan_market	alchemy	22-50	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_dark_gift	realm	26-58	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_door_bolt	realm	28-60	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_escort	map	24-52	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_farewell	gate	22-45	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_fog_lamp	forest	22-50	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_fu_warranty	library	22-50	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_herb_buyer	forest	22-50	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_hunter_trap	forest	20-48	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_last_words	tribulation	30-64	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_leave_register	gate	20-40	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_letter_write	plaza	22-48	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_old_magic	realm	26-58	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_old_map	library	22-50	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_old_note	plaza	26-55	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_page_torn	library	20-46	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_rain_shelter	map	20-45	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	a2e2_repair_chip	sword	22-52	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_river_cross	map	22-52	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_road_inn	map	22-55	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_sell_sword	sword	24-55	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_street_show	plaza	22-46	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_sweep_stage	tribulation	26-58	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_tassel	sword	26-58	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_test_pill	alchemy	24-52	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_thunder_wood	tribulation	28-60	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_two_roads	map	22-50	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_two_swords	sword	26-56	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_wager	plaza	22-50	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_wait_list	tribulation	30-62	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_wall_formula	library	20-44	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_watch_trib	tribulation	28-60	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_water_ask	gate	20-42	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_wounded_back	gate	22-45	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e2_yao_name	forest	20-50	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_boots	tribulation	50-80	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_borrow_young	library	50-78	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_burn_notes	realm	48-78	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_cave_handover	realm	46-76	正文 54 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_child_watch	tribulation	48-72	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_count_years	realm	52-80	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_drawer_letter	map	48-76	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_empty_stall	map	44-70	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_give_sword	sword	48-76	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_grave_same_year	map	46-76	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_last_furnace	alchemy	48-72	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_last_herb	forest	44-70	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_last_walk	map	46-74	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_market_changed	plaza	44-72	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_mirror_old	realm	50-80	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_name_on_wall	tribulation	50-80	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_old_bones	realm	45-75	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_old_debtor	map	48-74	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_old_rope	tribulation	52-80	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_old_tree	forest	44-72	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_own_page	library	50-78	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_peer_ash	tribulation	48-76	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_register_keeper	gate	45-72	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_return_thing	gate	46-74	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_road_boy	map	46-72	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_sell_tools	plaza	48-76	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_strike_name	tribulation	52-80	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_sword_on_wall	sword	46-75	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_teach_young	plaza	45-74	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	a2e3_wait_gate	gate	50-78	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_boy_stand	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 57 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_cat_again	sword|realm|map	-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_cat_back	sword|realm|map	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_cat_dig	sword|realm	-	正文 27 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_chen_furnace	alchemy|map	-	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_dog_box	gate|plaza|map|forest	-	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_dog_grass	gate|plaza|map	-	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_dog_old	gate|plaza|map	-	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_dongfu_bound	map|realm	-	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_dsl_after	plaza|gate	-	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_dsl_plain	plaza	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_grave_line	gate|tribulation	-	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_herb_debt	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_herb_leave	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 57 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_herb_orphan	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 51 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_herb_return	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_laozu_ash	tribulation|map	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_mount_after	map|gate	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_mount_old_after	map|gate	-	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_named_slip	gate|plaza|library	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_noodle_back	gate|plaza|map	-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_oldman_answer	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_refuse_later	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_seed_harvest	alchemy|forest|map	-	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_shadow_half	map|realm|tribulation	-	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_sit_cross_back	library|realm|gate	-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_swapped_thing	map|forest|gate	-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_tablet_incense	library	-	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_village_thanks	gate|map	-	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	c_wine_open	plaza|library|alchemy	-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	c_zhao_bar	plaza|gate	-	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	d_laozu_paper	tribulation|map|gate	-	正文 51 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	d_village	gate|plaza|map	-	正文 51 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	d_wine	plaza|map|library|alchemy	-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	d_zhao_sash	gate|plaza|sword	-	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	dc_mark_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	dc_mark_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	dc_sword_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 58 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	dc_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 27 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	dc_wound_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_ache	any	44-64	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_aunt_gate	gate|map	-	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_beggar	any	-	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_beggar_2	any	-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_bell	any	-	正文 20 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_bell_seven	tribulation|gate|map	-	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_book	any	28-56	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_bt1	sword|forest	18-	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_bt2	map|sword|gate	24-	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_bt3	sword|map	34-	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_burn	alchemy	-	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_charm	any	-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_charm_2	any	-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_chen	alchemy	-	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_child	plaza|map	-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_child_road	plaza|forest|gate|map	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_daoke	map|gate	-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_disc1	any	-	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_disc2	any	-	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_dog	any	-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_door	forest	-	正文 21 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_dream	any	-	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_dream_snow	any	-	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_dust	library	46-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_ferry	gate|map	-	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_flood	forest|map	-	正文 21 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_fox	forest|realm	-	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_fox_2	forest|realm	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_funeral	any	40-66	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_grave	any	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_hc1	library|library-in|map	20-	正文 56 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_hc2	any	24-	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_hc3	forest|map	28-	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_junior	any	40-64	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_jy1	forest|realm	20-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_jy2	map|forest	26-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_jy3	realm|map	33-	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_knock	any	38-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_letter	gate|map	-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_lib_letter	library|library-in	-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_lib_letter_2	library|library-in	-	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_mo_ke	map|gate	-	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_mushroom	forest	-	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_mute_sword	map|sword	-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_nameless	sword	-	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_notice	plaza	-30	正文 34 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_nvzi	sword	-	正文 21 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_offer	library	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_oldgate	forest|map	30-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_oldman	tribulation	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_page	library	-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_peer	any	30-52	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_pq1	plaza|map|gate	19-	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_pq2	plaza|map	25-	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_pq3	gate|map|plaza	35-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_purse	any	-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_qw	forest|realm	-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_rival	sword|plaza|map	-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_shuzhai	library|library-in	-	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_sis_sword	sword	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_star	tribulation|realm|map	-	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_stele	sword	-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_stone	any	44-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_storm	tribulation	-	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_summit	tribulation	-	正文 25 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_sword_night	sword	-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_teach	plaza|library|gate	-26	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_theft	any	-	正文 27 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_wager	plaza|map	-	正文 27 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_well	plaza|gate	-	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_wh_yak	forest	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	e_whisper	library	-	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_zhao	map|plaza	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	e_zhenxiu	plaza|map	-	正文 34 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	g_gu_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	24-42	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	g_gu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	36-54	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	g_gu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	46-60	正文 34 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	g_jd_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	20-40	正文 55 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	g_jd_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	32-50	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_dongshou_open	map|forest|gate	20-55	正文 57 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_fuxu_open	alchemy|map|gate	26-62	正文 58 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_grudge_open	sword|plaza|map	24-65	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_herbhelp_open	map|forest|gate|alchemy	20-55	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_jiangdan_open	realm|map|forest|tribulation	24-65	正文 51 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_jiuan_open	plaza|library|gate	22-55	正文 58 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_lend_open	gate|plaza|map|library	20-55	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_liudeng_open	gate|map	20-60	正文 54 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_save_open	forest|map	22-60	正文 55 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_swordlend_open	sword|plaza|map|gate	21-60	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_yajian_open	sword|map|forest	22-58	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lg_yifan_open	plaza|gate|map	20-58	正文 50 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	lineage_enemy	any	-	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_creditor	any	-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_disciple	plaza|gate|realm	45-	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_fire_thanks	alchemy|gate|plaza	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_gold_double	alchemy|realm	-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_gold_fire	alchemy|plaza|map	50-	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_gold_gift	plaza|gate|realm	60-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_gold_rain	gate|map	55-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_gold_seal	plaza|gate|realm|map	58-	正文 33 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_guest	gate|plaza|map	40-	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_guest_back	gate|plaza|map	-	正文 54 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_home	gate|map	35-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_mount_claim	map|gate|forest	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_mount_hurt	map|forest|gate	-	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_root1	any	28-	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_root2	any	-	正文 44 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_root3	any	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_seal_duty	plaza|gate|realm	-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_sect_absent	plaza|gate	38-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_sect_credit	alchemy|plaza|gate	40-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_stall	plaza|gate	-	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	m_stone	any	-	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	m_winter	realm|map	35-	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	o_mkt_1	gate|map|plaza|alchemy	22-42	正文 42 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	o_mkt_2	gate|map|plaza	44-74	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	o_mtn_2	gate|map|plaza	42-72	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	o_orp_1	gate|plaza|library	18-32	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	o_orp_2	gate|map|plaza	40-70	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	o_sch_1	gate|map|library	20-40	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	o_sch_2	gate|map|library	42-72	正文 49 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	rv_meet	any	16-30	正文 55 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	rv_meet_2	any	26-44	正文 34 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	rv_meet_3	any	44-64	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	rv_meet_4	any	62-999	正文 54 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_earth_1	gate|plaza|map	18-56	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_earth_2	realm|map|gate	46-80	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_fire_1	alchemy|realm	18-56	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	sp_fire_2	forest|map|tribulation	46-80	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	sp_metal_1	sword|map|plaza	18-56	正文 59 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_metal_2	sword|tribulation|realm	42-78	正文 47 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_water_1	forest|realm|map	18-58	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_water_2	map|forest|tribulation	44-80	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	sp_wood_1	alchemy|forest|map	18-56	正文 55 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	sp_wood_2	forest|gate|map	44-80	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	ta_calm	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	ta_reflect	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	ta_void	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 21 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	ts_abyss	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 32 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	ts_break	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 21 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	ts_echo	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 27 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	tt_quick	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	tt_self	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 20 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	w_body_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_body_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	w_body_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 35 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	w_dan_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_dan_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_fu_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	w_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_fu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sig_body	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sig_dan	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sig_fu	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 48 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sig_sword	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 58 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sword_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 52 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 57 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	w_sword_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 53 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	wx_dan_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18-	正文 43 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	wx_dan_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 45 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	wx_dan_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 46 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	wx_fu_1	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	18-	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	wx_fu_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 37 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	wx_fu_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 41 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	wx_sword_2	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 39 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	wx_sword_3	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_borrow	map|plaza	-24	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_cat	sword|realm	-24	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_chicken	forest|map|gate|plaza	-23	正文 34 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_dog	gate|map|plaza	-24	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_fire	gate|map|library	-24	正文 24 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_frost	forest|realm	-24	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_incense	gate|plaza	-24	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_ledger	library	-23	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_letter_home	gate|map|plaza|library	-23	正文 29 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_moon	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-22	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_noodle	map	-22	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_oldman	gate|map|forest	-24	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_porridge	plaza|map	-23	正文 38 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_rain	gate|plaza|map|library	-24	正文 40 字	补一句后果；若同景已有同题长卡，走 §5 合并
+P2	SHORT_BODY	y_river	forest|realm	-23	正文 22 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_seed	alchemy|forest	-22	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_shoe	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-24	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_snow	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	19-24	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_stone	forest|gate|map|plaza	-22	正文 28 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_sweep	plaza|map|library	-24	正文 36 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_thunder	tribulation|realm|plaza	18-26	正文 30 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_wash	library	-23	正文 23 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_water	plaza|map	-23	正文 26 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_whittle	gate|plaza|map|library|alchemy|sword|realm|forest|tribulation	-22	正文 31 字	补一句物件或动作，扩到 60–90 字
+P2	SHORT_BODY	y_wine	map|plaza	-24	正文 32 字	补一句物件或动作，扩到 60–90 字

@@ -1,0 +1,49 @@
+=== 场景 × 年龄带（ageMin/ageMax 覆盖即计） ===
+场景	16-25	26-35	36-45	46-55	56-65	66-80	81+	合计
+gate	140	142	147	140	123	109	100	175
+plaza	135	134	134	131	112	100	94	165
+map	162	168	174	178	156	132	112	215
+library	104	100	90	87	73	71	68	118
+alchemy	95	104	98	94	76	70	69	116
+sword	94	104	98	95	82	72	69	115
+realm	89	96	95	104	98	87	74	122
+forest	106	106	108	112	96	87	76	132
+tribulation	83	91	88	96	90	79	64	114
+any	32	36	40	40	39	35	34	44
+
+=== 每场景结构（覆盖 / 单场景专属 / 50+ 可用 / 单场景且 50+ / 一次性卡） ===
+场景	覆盖	单场景	50+	单场景50+	once
+gate	175	24	141	11	165
+plaza	165	25	128	12	154
+map	215	38	177	23	200
+library	118	29	85	11	109
+alchemy	116	30	91	15	110
+sword	115	30	93	17	107
+realm	122	25	104	19	116
+forest	132	28	108	18	120
+tribulation	114	31	96	22	110
+any	44	43	41	40	19
+
+=== 场景覆盖 vs 均摊目标（目标 = 522 张 × 平均 2.53 场景 ÷ 10 池 ≈ 132） ===
+场景	覆盖	目标	差值
+gate	175	132	+43
+plaza	165	132	+33
+map	215	132	+83
+library	118	132	-14
+alchemy	116	132	-16
+sword	115	132	-17
+realm	122	132	-10
+forest	132	132	+0
+tribulation	114	132	-18
+any	44	132	-88
+平均每卡挂场景 2.53 个；只挂 1 个场景的卡 303 张
+
+=== 只看 E-07/E-08 新增 48 张的场景×年龄 ===
+library | a2e5_lib_scribe_name(24-32,E-07) a2e5_lib_loan_tag(25-35,E-07) a2e5_lib_wrong_shelf(24-33,E-07) a2e5_lib_margin_note(25-35,E-07) a2e5_lib_overdue_slip(24-33,E-07) a2e5_lib_copy_lent(25-35,E-07)
+alchemy | a2e5_alc_scale(24-34,E-07) a2e5_alc_receipt(26-36,E-07) a2e5_alc_borrow_fire(24-34,E-07) a2e5_alc_label(26-36,E-07) a2e5_alc_failed_batch(24-34,E-07) a2e5_alc_burn_hand(25-35,E-07)
+sword | a2e5_sword_first_pick(24-30,E-07) a2e5_sword_called_out(26-36,E-07) a2e5_sword_night_door(26-36,E-07) a2e5_sword_hilt_carve(24-34,E-07) a2e5_sword_spar_cheat(26-36,E-07) a2e5_sword_lend_name(24-34,E-07)
+tribulation | a2e5_trib_first_watch(24-32,E-07) a2e5_trib_three_days(26-36,E-07) a2e5_trib_keep_box(25-35,E-07) a2e5_trib_who_first(26-36,E-07) a2e5_trib_sweep_ash(24-34,E-07) a2e5_trib_after_fail(27-36,E-07) a2e6_trib_debt_claim(52-80,E-08) a2e6_trib_last_opponent(54-80,E-08) a2e6_trib_words_plaque(52-80,E-08) a2e6_trib_flat_stone(50-78,E-08) a2e6_trib_heir_ask(52-80,E-08) a2e6_trib_last_water(50-80,E-08)
+map | a2e6_map_debt_paper(52-80,E-08) a2e6_map_last_call(50-78,E-08) a2e6_map_teach_way(50-76,E-08) a2e6_map_unfinished_line(52-80,E-08) a2e6_map_lamp_final(50-78,E-08) a2e6_map_old_guide(50-80,E-08)
+realm | a2e6_realm_old_companion(54-80,E-08) a2e6_realm_cached_thing(52-80,E-08) a2e6_realm_spring_tell(50-78,E-08) a2e6_realm_loose_brick(50-80,E-08) a2e6_realm_new_keeper(52-80,E-08) a2e6_realm_scratch_name(50-78,E-08)
+forest | a2e6_forest_cut_tree(50-80,E-08) a2e6_forest_sick_hunter(52-80,E-08) a2e6_forest_teach_marks(50-78,E-08) a2e6_forest_last_knot(52-80,E-08) a2e6_forest_buried_thing(50-80,E-08) a2e6_forest_lamp_out(50-78,E-08)
+

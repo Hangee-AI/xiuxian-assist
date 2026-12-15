@@ -1,0 +1,106 @@
+cards 522 | 越界条数 102 | 按类 {"lingshi":39,"span":16,"merit":44,"wu":3}
+按来源：
+{"main":102}
+
+m_mount_hurt#1 | lingshi 60 > 4 | map|forest|gate | main | 牵去市集卖了（+60 灵石）
+m_seal_duty#0 | lingshi 40 > 4 | plaza|gate|realm | main | 去（−3 年）
+m_creditor#0 | lingshi 30 > 4 | any | main | 把账还了（−30 灵石）
+m_guest_back#0 | lingshi 25 > 4 | gate|plaza|map | main | 收下（+25 灵石）
+w_sig_body#0 | span 6 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 拆开重接（−2 年）
+e_dao2#0 | span 6 > 1 | any | main | 问TA借几年
+m_guest#0 | lingshi 20 > 4 | gate|plaza|map | main | 借他二十枚
+m_sect_credit#1 | lingshi 20 > 4 | alchemy|plaza|gate | main | 自己也去抢一回
+m_sect_absent#0 | lingshi 20 > 4 | plaza|gate | main | 替他圆过去（−20 灵石）
+m_mount_claim#0 | lingshi 20 > 4 | map|gate|forest | main | 还给他（+20 灵石、+6 功德）
+e_book#0 | lingshi 20 > 4 | any | main | 买下（−20 灵石）
+o_mkt_1#0 | lingshi 20 > 4 | gate|map|plaza|alchemy | main | 用宗门的名头赊（灵石 +20，业 +1）
+sp_earth_2#1 | lingshi 20 > 4 | realm|map|gate | main | 自己占住
+m_stall#0 | lingshi 18 > 4 | plaza|gate | main | 买那枚玉（−18 灵石）
+o_sch_1#1 | lingshi 18 > 4 | gate|map|library | main | 卖给书铺（灵石 +18）
+lg_jiangdan_open#0 | span 4 > 1 | realm|map|forest|tribulation | main | 接过来，吃下去
+g_fi_3#1 | span 4 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 在门外站一夜（寿元 +4）
+w_dan_3#0 | span 4 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 炼（−2 年）
+w_fu_2#1 | lingshi 16 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 收双倍价钱（−1 年）
+m_winter#0 | lingshi 12 > 4 | realm|map | main | 买药敷（−12 灵石）
+m_winter#0 | span 3 > 1 | realm|map | main | 买药敷（−12 灵石）
+dg_keeper_3#1 | lingshi 12 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 替他把门关上（−2 年）
+sp_earth_1#0 | span 3 > 1 | gate|plaza|map | main | 站三年桩（花两年）
+sp_earth_2#3 | span 3 > 1 | realm|map|gate | main | 顺着地脉练
+lineage_pick#2 | lingshi 12 > 4 | any | main | 记下那个名字
+m_disciple#0 | lingshi 10 > 4 | plaza|gate|realm | main | 收下（−6 年）
+m_sect_absent#1 | lingshi 10 > 4 | plaza|gate | main | 照实说
+e_loan#0 | lingshi 10 > 4 | any | main | 借给他（−10 灵石）
+lg_duelstand_open#1 | lingshi 10 > 4 | sword|map|plaza | main | 撕掉字据（−10 灵石）
+sp_earth_2#0 | lingshi 10 > 4 | realm|map|gate | main | 告诉执事
+g_gu_3#0 | merit 20 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 站在山门前（寿元 −3）
+w_dan_2#1 | lingshi 10 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 收钱，交丹（−1 年）
+w_dan_3#1 | merit 20 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把材料分给丹房（−1 年）
+w_sig_sword#0 | merit 20 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 拔出来（−2 年）
+rv_meet_4#0 | merit 18 > 8 | any | main | 坐下陪他看雾
+w_sword_3#1 | merit 18 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把这一声教给一个人（−1 年）
+w_body_3#1 | merit 18 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把这份硬气教给同门（−1 年）
+dc_sword_1#1 | lingshi 8 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 找炼剑师傅（−1 年，−8 灵石）
+dc_mark_2#2 | lingshi 8 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 只拓一张碑文（−1 年）
+sp_metal_2#1 | span 2 > 1 | sword|tribulation|realm | main | 用药压住（灵石 −10）
+sp_wood_2#0 | span 2 > 1 | forest|gate|map | main | 每年浇一次（花一年）
+sp_water_2#1 | span 2 > 1 | map|forest|tribulation | main | 问它回来的人在哪
+sp_fire_1#1 | span 2 > 1 | alchemy|realm | main | 压住火
+sp_fire_2#3 | span 2 > 1 | forest|map|tribulation | main | 冲进火里救人
+w_body_1#0 | span 2 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 站满一年（−1 年）
+w_body_3#0 | span 2 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 再站一次（−2 年）
+w_sig_dan#2 | merit 16 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把方子留给后来人
+w_sig_body#1 | span 2 > 1 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 不拆了，守着这身骨头
+w_sig_body#2 | merit 16 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把药浴让给后山的孩子
+wx_dan_3#1 | lingshi 8 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把丹方烧了（−1 年）
+wx_fu_1#0 | lingshi 8 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 买下（−8 灵石）
+lineage_enemy#0 | merit 16 > 8 | any | main | 了断（−1 年）
+e_hc3#1 | lingshi 8 > 4 | forest|map | main | 把门指给宗门
+dg_keeper_3#1 | merit 15 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 替他把门关上（−2 年）
+w_sword_2#0 | merit 15 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 上台，不留手（−1 年）
+w_sig_sword#2 | merit 15 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把剑埋回去
+sp_fire_2#3 | merit 14 > 8 | forest|map|tribulation | main | 冲进火里救人
+w_body_2#0 | merit 14 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 一口气背上去（−1 年）
+w_sig_fu#0 | merit 14 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 画完（−2 年）
+e_funeral#0 | lingshi 6 > 4 | any | main | 随礼（−6 灵石）
+rv_meet_3#0 | merit 12 > 8 | any | main | 替他包扎（−1 年）
+ts_abyss#1 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 讲给渡劫台那边的老人（−1 年）
+tt_self#1 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把成绩刻在木牌上（−1 年）
+dg_keeper_2#1 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 只问他名字（−1 年）
+dg_keeper_3#0 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 接下这一声（−1 年）
+dc_sword_2#2 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 送去剑冢（−1 年）
+dc_wound_1#0 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 去丹房求药（−1 年，−6 灵石）
+a2_medicine_debt#0 | lingshi 6 > 4 | alchemy | main | 替他把账垫上（灵石 −6）
+a2_market_price#0 | lingshi 6 > 4 | plaza | main | 把手里的灵石换成火石（灵石 −6）
+o_mtn_2#0 | merit 12 > 8 | gate|map|plaza | main | 开仓，托人送粮（灵石 −20）
+o_sch_1#0 | wu 3 > 2 | gate|map|library | main | 抄一遍
+sp_water_2#0 | wu 3 > 2 | map|forest|tribulation | main | 上船（花两年）
+g_rev_2#1 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 让他活着（道行 +12）
+g_gu_3#1 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 用护山大阵（灵石 −30）
+g_fi_3#0 | wu 3 > 2 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 敲门
+w_dan_2#0 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 守满三天（−1 年）
+w_fu_2#0 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 画（−1 年）
+w_fu_3#2 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 不画
+w_sig_fu#2 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把最后一笔教给人
+w_sig_body#0 | merit 12 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 拆开重接（−2 年）
+wx_sword_1#2 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把剑还回去，只记下剑形
+wx_sword_2#1 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把沙送进丹房（−1 年）
+wx_dan_1#2 | lingshi 6 > 4 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 拿去给炼剑的人看（−1 年）
+e_aunt_gate#2 | lingshi 6 > 4 | gate|map | main | 帮她把炉子挑到集市（−1 年）
+c_herb_orphan#0 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把孩子留下
+lg_baoshu_open#1 | merit 10 > 8 | plaza|gate|tribulation | main | 不签，我自己担
+lg_jiuan_open#2 | merit 10 > 8 | plaza|library|gate | main | 说实话，那晚她一个人
+rv_meet_4#2 | merit 10 > 8 | any | main | 拿起他的剑，放回剑冢
+ts_break#2 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 刻在剑冢的石头上（−1 年）
+dc_mark_2#0 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 刻上自己的名字（−1 年）
+sp_fire_2#0 | merit 10 > 8 | forest|map|tribulation | main | 去救
+g_jd_2#0 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 今夜冲关（−2 年，寿元 −2）
+g_gu_1#0 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 带人下山救火（−1 年）
+g_gu_2#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 下山借粮（−2 年）
+w_body_1#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 找个人对打（−1 年）
+w_sig_sword#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 在剑前坐一夜（−1 年）
+w_sig_dan#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 熄炉，把方子收起来
+wx_dan_3#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把丹方烧了（−1 年）
+wx_fu_3#1 | merit 10 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 把符留给山门（−1 年）
+e_hc3#1 | merit 10 > 8 | forest|map | main | 把门指给宗门
+e_disc1#0 | lingshi 5 > 4 | any | main | 「下回还你去」
+w_sword_2#1 | merit 9 > 8 | gate|plaza|map|library|alchemy|sword|realm|forest|tribulation | main | 上台，让半式
