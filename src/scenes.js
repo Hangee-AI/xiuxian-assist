@@ -184,7 +184,7 @@ import {
   backupCurrentSave, listBackups, removeBackup, recoverSaveIfNeeded, readCorrupt, clearCorrupt,
   parseSaveJSON, exportSaveText, tryWriteSave, readSlotStore, writeSlotStore,
 } from './save-keys.js';
-import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
+import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings, subscribeAudioSettings } from './audio-bus.js';
 const SLOT_COUNT = SLOT_MAX;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
@@ -9479,6 +9479,13 @@ function kickBgm() {
 }
 window.addEventListener('pointerdown', kickBgm);
 window.addEventListener('keydown', kickBgm);
+/* 进场时是静音、后来在设置里把音乐音量调上来：同一次点击就是手势，
+   立刻把曲子接上，不用等下一次点屏幕。 */
+subscribeAudioSettings(() => {
+  if (audioLevels().music > 0 && !bgm.playing()) kickBgm();
+});
+/* 整页跳场景前把进度落一次盘，回来接着放而不是从头。 */
+window.addEventListener('pagehide', () => { try { bgm.savePosition(); } catch { /* ignore */ } });
 // 心渊在新标签页里，关掉/切回来时领一次；没有挂账就是空操作
 window.addEventListener('focus', () => claimAbyssReward());
 
