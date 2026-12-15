@@ -158,4 +158,4 @@ scenes {"library":6,"sword":6,"alchemy":6,"tribulation":6}
 
 - 分支：`deliver/E-07`（从 `origin/main` 的 `acc01e5` 切出，本轮在既有 tip 上补 commit）
 - 仅推 `deliver/E-07`，不推 `main`，不 force；token 未落盘。
-- 内容 commit：见 `git log -1 --format=%h`（本报告回填提交紧随其后）
+- 内容 commit：`58af013`（24 张；本报告回填提交紧随其后）
