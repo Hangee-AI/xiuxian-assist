@@ -4,7 +4,7 @@
 - 基线：`acc01e5`（origin/main）
 - 分支：`deliver/E-07`
 - 本版：**首批 8 / 15 张**（按“先交样板”要求，标第一版待反馈）
-- commit：`（提交后回填，见分支 HEAD）`
+- commit：`55fdeba`（本报告回填提交紧随其后）
 
 ## 1. 文件清单
 
@@ -125,4 +125,4 @@ cards 8 bad 0 EVENTS 482
 
 - 分支：`deliver/E-07`（从 `origin/main` 的 `acc01e5` 切出）
 - 只推 `deliver/E-07`，不推 `main`，不 force；token 未落盘。
-- commit：`（提交后回填）`
+- commit：`55fdeba`（源码 + 初始报告）；报告回填提交见 `git log -1 --format=%h`
