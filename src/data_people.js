@@ -1148,3 +1148,36 @@ import { PEOPLE_EXT, PEOPLE_ORDER_EXT } from './data_people_ext.js';
 import { PEOPLE_EXT2, PEOPLE_ORDER_EXT2 } from './data_people_ext2.js';
 Object.assign(PEOPLE, PEOPLE_EXT, PEOPLE_EXT2);
 PEOPLE_ORDER.push(...PEOPLE_ORDER_EXT, ...PEOPLE_ORDER_EXT2);
+
+/* ---------------- W4 扩展包（N-09..N-16）：新人物 ext3/ext4、深化覆盖 over..over5、双人关系 pair_ext（lead 接线） ---------------- */
+import { PEOPLE_EXT3, PEOPLE_ORDER_EXT3 } from './data_people_ext3.js';
+import { PEOPLE_EXT4, PEOPLE_ORDER_EXT4 } from './data_people_ext4.js';
+import { PEOPLE_OVER } from './data_people_over.js';
+import { PEOPLE_OVER2 } from './data_people_over2.js';
+import { PEOPLE_OVER3 } from './data_people_over3.js';
+import { PEOPLE_OVER4 } from './data_people_over4.js';
+import { PEOPLE_OVER5 } from './data_people_over5.js';
+import { PAIR_BONDS_EXT } from './data_people_pair_ext.js';
+Object.assign(PEOPLE, PEOPLE_EXT3, PEOPLE_EXT4);
+PEOPLE_ORDER.push(...PEOPLE_ORDER_EXT3, ...PEOPLE_ORDER_EXT4);
+const _w4mergeField = (base, over) => {
+  const r = { ...base };
+  for (const k of Object.keys(over || {})) {
+    const v = over[k];
+    if (k === 'bioExtra') {
+      r.bio = [...(base.bio || []), ...(v || [])].sort((a, b) => (a.at || 0) - (b.at || 0));
+    } else if (v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+      r[k] = { ...base[k], ...v };
+    } else {
+      r[k] = v;
+    }
+  }
+  return r;
+};
+for (const overMap of [PEOPLE_OVER, PEOPLE_OVER2, PEOPLE_OVER3, PEOPLE_OVER4, PEOPLE_OVER5]) {
+  for (const id of Object.keys(overMap || {})) {
+    if (!PEOPLE[id]) { console.warn('[people-over] skip unknown id:', id); continue; }
+    PEOPLE[id] = _w4mergeField(PEOPLE[id], overMap[id]);
+  }
+}
+Object.assign(PAIR_BONDS, PAIR_BONDS_EXT);
