@@ -50,7 +50,7 @@
 - 文案：note 与 toast 都写「亲疏 −8」；注释同步。
 - 不变：业 +1（仍由 `log(state, 'evil', ...)` 记）、问心 −2%（`ledgerMood` 读 `refused`，未改）、推掉仍写 `ledgerLost[id].why='refused'`。
 
-**回滚**：把 L4460 的 `-8` 改回 `-3`，L4375 与 L4462 的「−8」改回「−3」即可，无数据迁移。
+**回滚**：把 `refuse` 支的 `-8` 改回 `-3`，L4385（note）与 L4463（toast）的「−8」改回「−3」即可，无数据迁移。
 
 ---
 
@@ -369,7 +369,8 @@ PASS K15 Q7 第二笔链账不再锁 · got=true want=true
 ## 9. 交付 commit
 
 - 分支：`deliver/K-01R`（基于 `origin/main` @ `acc01e5`）
-- commit：**见分支头**（本报告与代码在同一次提交；push 后 lead `git fetch` 可见）
+- 代码 + 首版报告 commit：`60bb69c`（`fix(ledger): K-01R ...`）
+- 随后一次 docs 提交只修正本报告里的两处行号与这一行 commit 记录；分支头以 `git log -1 deliver/K-01R` 为准。
 - push 命令：
 
 ```bash
