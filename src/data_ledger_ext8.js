@@ -6,7 +6,8 @@
  *   - 第一次回响把账收一半，并用 next() 把下一笔挂上（stage:1）；
  *   - 第二次回响收束这条线（ledgerSettle 清账）。
  *   - 现成范例：src/data_ledger.js 的 night 链（开头 lg_night_open / 回响 night[0] night[1]）。
- *   - 说书人：故事真假/借你的事编书；盲厨子：看不见的人/听声辨菜/欠一顿饭。
+ *   - 说书人：故事真假 / 借你的事编书；盲厨子：看不见的人 / 听声辨菜 / 欠一顿饭。
+ *   - 本包链名：huaben / yifan。
  * 已由 src/life.js 合并进 LEDGER_OPENERS / LEDGER_RETURNS，写入即生效。
  * 写作规范、禁区、自检命令与报告格式见 docs/COLLAB_BRIEF_FOR_ASSISTANT.md 与 docs/handoff/TASKS_MULTI_AGENT.md。
  * 新增链前先 grep 一遍 id / chain 名，避免重名；写完跑 `node --check src/data_ledger_ext8.js`。
@@ -33,31 +34,256 @@ const next = (s, e, patch) => ledgerAdd(s, {
   branch: patch.branch !== undefined ? patch.branch : e.branch,
 });
 
-/* 开头卡。示例结构（不要直接照抄文本）：
- * {
- *   id: 'lg_<chain>_open', once: true, sig: true,
- *   scenes: ['forest', 'map', 'gate'], ageMin: 20, ageMax: 60,
- *   title: '……', body: '……（2~4 句，具体物 + 具体处境）',
- *   opts: [
- *     { t: '……（−1 年）', ledger: 1, res: '……',
- *       fx: (s) => { spend(s, 1); addFavor(s, 'who_id', 10); ledgerAdd(s, { id: 'lg_<chain>_<who>', chain: '<chain>', kind: 'favor', who: 'who_id', name: '……', amount: 1, due: y(s) + 6, scene: 'forest', note: '……' }); } },
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 有代价/有收益的另一种做法
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 拒绝/避开，也要有代价（好感−、失机会、留个记性）
- *   ],
- * }
- */
-export const LEDGER_OPENERS_EXT8 = [];
+/* =============================== 开头 =============================== */
 
-/* 回响。示例结构：
- * {
- *   '<chain>': [
- *     { title: '……', body: (s, e) => `……`, opts: [
- *       { t: '……', res: '……', fx: (s, e) => { addFavor(s, 'who_id', 16); gainMerit(s, 8); log(s, 'bond', '……', 'who_id'); ledgerSettle(s, e.id); next(s, e, { kind: 'favor', amount: 2, years: 10, note: '……', stage: 1 }); } },
- *       { t: '……', res: '……', fx: (s, e) => { ... } },
- *       { t: '……（让他再欠几年）', res: '……', fx: (s, e) => { e.due = y(s) + 5; e.shown = -99; log(s, 'omen', '……', 'who_id'); } },
- *     ] },
- *     { title: '……', body: (s, e) => `……`, opts: [ ...（第二幕收束：ledgerSettle；不再 next） ] },
- *   ],
- * }
- */
-export const LEDGER_RETURNS_EXT8 = {};
+export const LEDGER_OPENERS_EXT8 = [
+  /* ---------- 说书人：照你的样子讲 ---------- */
+  {
+    id: 'lg_huaben_open', once: true, sig: true,
+    scenes: ['plaza', 'gate', 'map'],
+    ageMin: 22, ageMax: 58,
+    title: '照你的样子讲',
+    body: '说书人在广场上摆了场子，讲一段新书：一个外门弟子，替人守了十年墓。散场后他找到你：「书里的人，我想照着你的样子讲。名字改一个字。」他捏着笔等你答。',
+    opts: [
+      {
+        t: '让他照着讲',
+        ledger: 1,
+        res: '他问一句写一句：哪年入门，使什么兵器，怕不怕黑。写完把纸吹干，折进袖子。',
+        fx: (s) => {
+          addFavor(s, 'w_06', 6);
+          ledgerAdd(s, {
+            id: 'lg_huaben_w_06', chain: 'huaben', kind: 'pact', who: 'w_06', name: '说书人',
+            amount: 1, due: y(s) + 7, scene: 'plaza',
+            note: '说书人照着你的样子编了一段书',
+          });
+        },
+      },
+      {
+        t: '讲，但把守墓改成守门',
+        ledger: 1,
+        res: '他说行。改完念了一遍，说：守门的人多，听着也像你。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          addFavor(s, 'w_06', 2);
+          ledgerAdd(s, {
+            id: 'lg_huaben_w_06', chain: 'huaben', kind: 'pact', who: 'w_06', name: '说书人',
+            amount: 1, due: y(s) + 7, scene: 'plaza',
+            note: '你让说书人把守墓改成了守门',
+          });
+        },
+      },
+      {
+        t: '不许提我',
+        res: '他把笔帽扣上，笑了一下：「那我自己编。」',
+        fx: (s) => {
+          addFavor(s, 'w_06', -6);
+          log(s, 'omen', '说书人要照你的样子编书，你不许。', 'w_06');
+        },
+      },
+    ],
+  },
+
+  /* ---------- 盲厨子：记你账上的一顿 ---------- */
+  {
+    id: 'lg_yifan_open', once: true, sig: true,
+    scenes: ['plaza', 'gate', 'map'],
+    ageMin: 20, ageMax: 58,
+    title: '记你账上的一顿',
+    body: '斋堂收摊了，盲厨子还在灶前。他听出是你，多舀一勺扣在你碗里：「记你账上。哪天你吃不上饭，来。」他用手背碰了碰碗沿，试温度。',
+    opts: [
+      {
+        t: '认下这一顿',
+        ledger: 1,
+        res: '他点头，把碗往你手边推了推：「凉了不好吃。」',
+        fx: (s) => {
+          addFavor(s, 'w_09', 6);
+          ledgerAdd(s, {
+            id: 'lg_yifan_w_09', chain: 'yifan', kind: 'debt', who: 'w_09', name: '盲厨子',
+            amount: 1, due: y(s) + 8, scene: 'plaza',
+            note: '你欠盲厨子一顿饭',
+          });
+        },
+      },
+      {
+        t: '把饭钱压在碗底（−2 灵石）',
+        res: '他摸到灵石，捏了捏，塞回你手里：「我这儿不收钱。要给，给柴房那个，他三天没吃了。」',
+        cond: (s) => (ensure(s).lingshi || 0) >= 2,
+        fx: (s) => {
+          spendLingshi(s, 2);
+          addFavor(s, 'w_09', 8);
+          gainMerit(s, 8);
+          log(s, 'deed', '那碗饭钱，你给了柴房那个三天没吃饭的。', 'w_09');
+        },
+      },
+      {
+        t: '说不用记',
+        res: '他没再说，把勺子放回锅里。你端着碗出去，听见他在后头添了一勺水。',
+        fx: (s) => {
+          addFavor(s, 'w_09', -6);
+          log(s, 'omen', '盲厨子说记你账上，你说不用记。', 'w_09');
+        },
+      },
+    ],
+  },
+];
+
+/* =============================== 回响 =============================== */
+
+export const LEDGER_RETURNS_EXT8 = {
+  /* ---------- 说书人：书里的那个人 ---------- */
+  huaben: [
+    {
+      title: '书里的那个人',
+      body: (s, e) => `书传开了。有人在茶楼拍桌子说你守的是自家祖坟，有人说是替仇人守的。说书人坐在角落里听，没辩。他见你来了，把茶推过来：「你听，他们比我编得好。」`,
+      opts: [
+        {
+          t: '由他们讲',
+          res: '你坐下把那碗茶喝了。散场时有人来问是不是你，你说不是。',
+          fx: (s, e) => {
+            addFavor(s, 'w_06', 12);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '说书人记着你说「由他们讲」', stage: 1 });
+          },
+        },
+        {
+          t: '上台自己讲一遍（−1 年）',
+          res: '你讲了半个时辰，讲得干巴巴。台下没人走。说书人在旁边一直没笑。',
+          fx: (s, e) => {
+            spend(s, 1);
+            ensure(s).wu += 1;
+            addFavor(s, 'w_06', 8);
+            gainMerit(s, 10);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '说书人听你自己讲完了那段', stage: 1 });
+          },
+        },
+        {
+          t: '让他改回来',
+          res: '他说改不了了，书已经传出去。他答应下一段替你圆一句。',
+          fx: (s, e) => {
+            addFavor(s, 'w_06', 4);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '书里的那个「你」传歪了，你让说书人改回来。', 'w_06');
+          },
+        },
+      ],
+    },
+    {
+      title: '撕下来的那页',
+      body: (s, e) => `说书人要北上了。他从箱底翻出一沓纸，是那段书的手稿。「这一页我撕了。」他把纸推过来，「讲的人太多，真的那版没人信了。」纸上是你当年答的那三个细节。`,
+      opts: [
+        {
+          t: '收下那页',
+          res: '纸上有他的字，也有你的话，中间隔了很多年。你折起来收进柜子。',
+          fx: (s, e) => {
+            const l = ensure(s);
+            if (!l.keepsakes.storyteller_page) {
+              l.keepsakes.storyteller_page = {
+                name: '说书人的手稿一页', desc: '半页他的字，半页你的话。纸很脆。',
+                year: l.year, from: '说书人',
+              };
+            }
+            addFavor(s, 'w_06', 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '让他带走，接着讲',
+          res: '他把那页塞回箱底，说：那我就不撕了。',
+          fx: (s, e) => {
+            gainMerit(s, 8);
+            addFavor(s, 'w_06', 12);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问他哪一版是真的',
+          res: '他说：你记得的那版。说完把箱子扣上，扣了两下才扣严。',
+          fx: (s, e) => {
+            ensure(s).wu += 2;
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+
+  /* ---------- 盲厨子：灶上的火小了 ---------- */
+  yifan: [
+    {
+      title: '灶上的火小了',
+      body: (s, e) => `斋堂换了人。盲厨子坐在灶边，手抖得舀不起一勺汤。新来的火工说，上头让他歇着，他不肯。「你还欠我一顿。」他说，「今天该还了。」`,
+      opts: [
+        {
+          t: '替他掌一天勺（−1 年）',
+          res: '你按他说的听声：水开了是细响，油热了是闷响。一天下来，手背上烫了两个泡。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addFavor(s, 'w_09', 16);
+            gainMerit(s, 12);
+            log(s, 'bond', '你替盲厨子掌了一天勺。', 'w_09');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '盲厨子记着你替他掌过一天勺', stage: 1 });
+          },
+        },
+        {
+          t: '背半袋米上山还他（−2 灵石）',
+          res: '他摸米的手停了一下，说：这不是我那顿。',
+          cond: (s) => (ensure(s).lingshi || 0) >= 2,
+          fx: (s, e) => {
+            spendLingshi(s, 2);
+            addFavor(s, 'w_09', 8);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你背了半袋米还给盲厨子', stage: 1 });
+          },
+        },
+        {
+          t: '说自己吃过了',
+          res: '他没再问，把手收回袖子里。那天他没吃饭。',
+          fx: (s, e) => {
+            addFavor(s, 'w_09', -5);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '盲厨子让你还那一顿，你说自己吃过了。', 'w_09');
+          },
+        },
+      ],
+    },
+    {
+      title: '火太大了',
+      body: (s, e) => `盲厨子让人把你叫到灶前，说他睡不着。「火太大了，你去压一压。」他躺在里屋，手还朝灶那边指着。`,
+      opts: [
+        {
+          t: '去把灶火压小',
+          res: '你压了两块炭下去，火低下来。他在里屋说了一句：这样就好。',
+          fx: (s, e) => {
+            addFavor(s, 'w_09', 14);
+            gainMerit(s, 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '把灶封了，让他睡',
+          res: '你把灶门压严。第二天早上，灶是冷的，他睡得比谁都沉。',
+          fx: (s, e) => {
+            gainMerit(s, 12);
+            addFavor(s, 'w_09', 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '坐在灶边听火',
+          res: '火在灶里响，一高一低。你听了一夜，才听出那不是风声。',
+          fx: (s, e) => {
+            ensure(s).wu += 2;
+            addFavor(s, 'w_09', 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+};

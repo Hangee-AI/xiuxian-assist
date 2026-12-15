@@ -179,7 +179,7 @@ export function fatePerson(state) {
 
 export const fateFor = (state, id) => !!(ensure(state).fate && ensure(state).fate.id === id);
 
-const ACT_NAMES = ['相识', '共难', '分岔', '收束'];
+const ACT_NAMES = ['相识', '共难', '岔口', '末了'];
 function actName(ft) {
   if (!ft) return '';
   if (ft.resolved) return '已了';
@@ -238,7 +238,7 @@ export const ENDINGS = {
       `你闭关出来，${P(f)}在门口坐着；你从外面回来，${P(f)}先看见你。你们不常说话。可山道上那盏灯，总有人替你留着。<br><br>` +
       `有一年冬天，${P(f)}说：「我这一辈子，没走成。也不后悔。」` +
       (l.daoLv === f.id ? '<br><br>你们后来结了契。那纸契书，谁也没当回事，可谁也没撕。' : ''),
-    verdict: (f) => `后来很多年，${P(f)}都在。`,
+    verdict: (f) => `后来很多年，${P(f)}都在山上。你出门，${P(f)}总先看见你。`,
     log: (f) => `后来很多年，${f.name}都和你走在一处。`,
     favor: 8, merit: 6, guard: 1, keep: true,
     bits: ['护身 +1', '道行 +6', '亲疏 +8'],
@@ -250,7 +250,7 @@ export const ENDINGS = {
     body: (f) =>
       `${f.name}还是下山了。临走前，${P(f)}把这些年攒下的东西分了一半，放在你门口，没留字。<br><br>` +
       `你后来听说${P(f)}在山下过得还行。你想过把那份人情还回去，可路太远，事太多。再后来，就只是偶尔想起来。`,
-    verdict: (f) => `你帮过${P(f)}，${P(f)}记着。那份人情，到死也没还。`,
+    verdict: (f) => `你帮过的那一份，${P(f)}记着，到死没还。`,
     log: (f) => `${f.name}下山了。你帮过${P(f)}的那一份，到死也没还。`,
     favor: 4, wu: 1, keep: true,
     bits: ['悟 +1', '亲疏 +4'],
@@ -262,12 +262,12 @@ export const ENDINGS = {
     body: (f) =>
       `你们没有吵，也没有正式告别。<br><br>` +
       `${f.name}还是按${P(f)}自己的方式过完了那些年。你在山上，${P(f)}在山下，偶尔有人捎来一句话，说${P(f)}问起你。你应一声，也就过去了。<br><br>` +
-      `有些人不是走散了。是各自都还站着，只是不再往同一个方向看。`,
-    verdict: (f) => `你们后来各走各的。没有谁对不起谁。`,
+      `有一年你下山，路过${P(f)}从前说过的那个镇子。你在路口站了一会儿，没进去。`,
+    verdict: (f) => `你们后来各走各的。山门口碰见，点个头就过去了。`,
     log: (f) => `你和${f.name}后来各走各的。没有谁对不起谁。`,
     wu: 1,
     bits: ['悟 +1'],
-    close: (f) => `你点点头，把这件事放下了。<br><br>${P(f)}的名字还在人物栏里。只是往后，不会再自己亮起来。`,
+    close: (f) => `你点点头，把这件事放下了。<br><br>${P(f)}的名字，后来你很少再念。`,
   },
   estranged: {
     name: '反目',
@@ -276,7 +276,7 @@ export const ENDINGS = {
       `从那年以后，${f.name}再没来找过你。<br><br>` +
       `山道上遇见，${P(f)}会先让开半步，点一下头，然后走过去。你起初想解释，后来觉得没什么可解释的。<br><br>` +
       `有一年，你听说${P(f)}在背后替你说过一句话。你没有去问。`,
-    verdict: (f) => `你们最后没有再说话。`,
+    verdict: (f) => `山道上遇见，${P(f)}先让半步，点一下头，走过去。`,
     log: (f) => `你和${f.name}最后没有再说话。`,
     favor: -10, karma: 1, intent: 2,
     bits: ['剑意 +2', '业 +1', '亲疏 −10'],
@@ -287,10 +287,10 @@ export const ENDINGS = {
     title: (f) => `${f.name}没等到`,
     body: (f, l, ft) =>
       `${f.name}走在你前头。<br><br>` +
-      `${P(f)}没留下什么话。你收拾${P(f)}的东西时，才发现有几样是替你留的——都旧了，像是放了很久。<br><br>` +
-      `你后来路过${placeFor(f, 9)}，会慢一步。不是难过。只是觉得，那里本该还有一个人。` +
+      `${P(f)}没留下什么话。你收拾${P(f)}的东西时，才发现有几样是替你留的，都旧了。<br><br>` +
+      `你后来路过${placeFor(f, 9)}，会慢一步。那里本该还有一个人。` +
       (!ft || !ft.act ? `<br><br>你们还没来得及走近。你只记得${P(f)}说过的那句话：「${f.tell}」` : ''),
-    verdict: (f) => `${P(f)}走在你前头。你后来每次路过那处，都慢一步。`,
+    verdict: (f) => `${P(f)}走在前头。你路过那处，脚下会慢半步。`,
     log: (f) => `${f.name}走在你前头。`,
     favor: 0, merit: 4, guard: 1, intent: 2, keep: true,
     bits: ['护身 +1', '剑意 +2', '道行 +4'],
@@ -347,7 +347,7 @@ function closeCard(state, f, ft, sceneId, forcedEnd) {
     scene: sceneFor(sceneId),
     art: f.file || '',
     who: f.name,
-    kicker: `命里人 · ${dead ? '死别' : '收束'}`,
+    kicker: `命里人 · ${dead ? '死别' : '末了'}`,
     title: e.title(f),
     body,
     opts: [{
@@ -406,7 +406,7 @@ function actCard(state, f, ft, sceneId) {
             addPath(l2.fate, 'warm');
             step(s, when(8));
             log(s, 'bond', `你陪${f.name}走了半日。${P(f)}把一直攥着的东西分了你一半。`, f.id);
-            return `你们走了半日。${P(f)}把那个一直攥着的东西分了你一半——不是值钱的东西，可${P(f)}给得很慢，像是想清楚了才松手。<br><br>` +
+            return `你们走了半日。${P(f)}把那个一直攥着的东西分了你一半——不值钱，可${P(f)}给得很慢，松手前停了一下。<br><br>` +
               `回来的路上，${P(f)}说：「下次有事，我还找你。」`;
           },
         },
@@ -583,7 +583,7 @@ export function fateVerdict(state) {
     const tail = (ft.act || 0) >= 3
       ? (hasPath(ft, 'send') ? '你们最后那几年，没有再见过。' : '你们最后那几年，话不多，但都还在。')
       : '有些话，没来得及说。';
-    return `${f.name} · 你先走。${P(f)}还在山上。${tail}`;
+    return `${f.name} · 你走在前头。${P(f)}还在山上。${tail}`;
   }
   return `${f.name} · ${actName(ft)}。还有 ${Math.max(0, (ft.nextAt || l.year) - l.year)} 年。`;
 }

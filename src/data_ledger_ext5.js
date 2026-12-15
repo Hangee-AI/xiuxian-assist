@@ -6,7 +6,8 @@
  *   - 第一次回响把账收一半，并用 next() 把下一笔挂上（stage:1）；
  *   - 第二次回响收束这条线（ledgerSettle 清账）。
  *   - 现成范例：src/data_ledger.js 的 night 链（开头 lg_night_open / 回响 night[0] night[1]）。
- *   - 已有 jiangdan（绛衣 还丹）——本包必须换新主题。建议链名 jiangyi2 / fupay。
+ *   - 已有 jiangdan（绛衣 还丹）——本包换新主题，不碰丹、玉、门、灯。
+ *   - 本包链名：qizhi（绛衣 一张没署名的契）/ fuzhang（卖符的人 一叠赊条）。
  * 已由 src/life.js 合并进 LEDGER_OPENERS / LEDGER_RETURNS，写入即生效。
  * 写作规范、禁区、自检命令与报告格式见 docs/COLLAB_BRIEF_FOR_ASSISTANT.md 与 docs/handoff/TASKS_MULTI_AGENT.md。
  * 新增链前先 grep 一遍 id / chain 名，避免重名；写完跑 `node --check src/data_ledger_ext5.js`。
@@ -33,31 +34,265 @@ const next = (s, e, patch) => ledgerAdd(s, {
   branch: patch.branch !== undefined ? patch.branch : e.branch,
 });
 
-/* 开头卡。示例结构（不要直接照抄文本）：
- * {
- *   id: 'lg_<chain>_open', once: true, sig: true,
- *   scenes: ['forest', 'map', 'gate'], ageMin: 20, ageMax: 60,
- *   title: '……', body: '……（2~4 句，具体物 + 具体处境）',
- *   opts: [
- *     { t: '……（−1 年）', ledger: 1, res: '……',
- *       fx: (s) => { spend(s, 1); addFavor(s, 'who_id', 10); ledgerAdd(s, { id: 'lg_<chain>_<who>', chain: '<chain>', kind: 'favor', who: 'who_id', name: '……', amount: 1, due: y(s) + 6, scene: 'forest', note: '……' }); } },
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 有代价/有收益的另一种做法
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 拒绝/避开，也要有代价（好感−、失机会、留个记性）
- *   ],
- * }
- */
-export const LEDGER_OPENERS_EXT5 = [];
+/* =============================== 开头 =============================== */
 
-/* 回响。示例结构：
- * {
- *   '<chain>': [
- *     { title: '……', body: (s, e) => `……`, opts: [
- *       { t: '……', res: '……', fx: (s, e) => { addFavor(s, 'who_id', 16); gainMerit(s, 8); log(s, 'bond', '……', 'who_id'); ledgerSettle(s, e.id); next(s, e, { kind: 'favor', amount: 2, years: 10, note: '……', stage: 1 }); } },
- *       { t: '……', res: '……', fx: (s, e) => { ... } },
- *       { t: '……（让他再欠几年）', res: '……', fx: (s, e) => { e.due = y(s) + 5; e.shown = -99; log(s, 'omen', '……', 'who_id'); } },
- *     ] },
- *     { title: '……', body: (s, e) => `……`, opts: [ ...（第二幕收束：ledgerSettle；不再 next） ] },
- *   ],
- * }
- */
-export const LEDGER_RETURNS_EXT5 = {};
+export const LEDGER_OPENERS_EXT5 = [
+  /* ---------- 绛衣：一张没署名的契 ---------- */
+  {
+    id: 'lg_qizhi_open', once: true, sig: true,
+    scenes: ['tribulation', 'realm', 'map'],
+    ageMin: 24, ageMax: 62,
+    title: '没署名的契',
+    body: '绛衣在渡劫台底下的石阶上坐着，膝上摊着一张契纸，纸角有火燎过的黑。她把纸折起来塞进你袖口：「我要是没回来，你替我烧了。别打开。」说完她站起身，往山下去了。',
+    opts: [
+      {
+        t: '收进袖子',
+        ledger: 1,
+        res: '契纸隔着衣服也是硬的，折角一直顶着手腕。走出一段，你才听见自己踩雪的声音。',
+        fx: (s) => {
+          addFavor(s, 'jiangyi', 6);
+          ledgerAdd(s, {
+            id: 'lg_qizhi_jiangyi', chain: 'qizhi', kind: 'pact', who: 'jiangyi', name: '绛衣',
+            amount: 1, due: y(s) + 8, scene: 'tribulation',
+            note: '你替绛衣收着一张没署名的契',
+          });
+        },
+      },
+      {
+        t: '当场打开看',
+        ledger: 1,
+        res: '契上只有一行字：以命抵命。画押处空着。她把纸抽回去，又塞回你袖子里：「看都看了。」',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          addFavor(s, 'jiangyi', -5);
+          ledgerAdd(s, {
+            id: 'lg_qizhi_jiangyi', chain: 'qizhi', kind: 'pact', who: 'jiangyi', name: '绛衣',
+            amount: 1, due: y(s) + 8, scene: 'tribulation',
+            note: '你看过绛衣那张契，还是替她收着',
+          });
+        },
+      },
+      {
+        t: '还给她',
+        res: '她把契收回袖子，点点头：「也是。」山道上风大，她走得很慢，没回头。',
+        fx: (s) => {
+          addFavor(s, 'jiangyi', -8);
+          log(s, 'omen', '绛衣把一张契交给你，你还了回去。', 'jiangyi');
+        },
+      },
+    ],
+  },
+
+  /* ---------- 卖符的人：一叠赊条 ---------- */
+  {
+    id: 'lg_fuzhang_open', once: true, sig: true,
+    scenes: ['library', 'map', 'gate'],
+    ageMin: 20, ageMax: 55,
+    title: '一叠赊条',
+    body: '卖符的人把摊子底下一叠纸条推到你面前，纸边都卷了。「赊的。」他说，「有的三年，有的十来年。」他指着最上头一张，「这个，人上山没下来。你替我认认，还有哪些活着的。」',
+    opts: [
+      {
+        t: '一张一张替他认',
+        ledger: 1,
+        res: '活着的十一个，死了的七个。剩下几张你不敢说，压在整叠最底下。',
+        fx: (s) => {
+          addFavor(s, 'fu', 8);
+          ledgerAdd(s, {
+            id: 'lg_fuzhang_fu', chain: 'fuzhang', kind: 'favor', who: 'fu', name: '卖符的人',
+            amount: 1, due: y(s) + 6, scene: 'library',
+            note: '你替卖符的人认了那叠赊条',
+          });
+        },
+      },
+      {
+        t: '下山替他问（−1 年）',
+        ledger: 1,
+        res: '你跑了半年，回来只认出五个。他把其余几行收回去，压上一块石头，说：也行。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'fu', 4);
+          gainMerit(s, 4);
+          ledgerAdd(s, {
+            id: 'lg_fuzhang_fu', chain: 'fuzhang', kind: 'favor', who: 'fu', name: '卖符的人',
+            amount: 1, due: y(s) + 6, scene: 'map',
+            note: '你下山替卖符的人问出五个赊符的人',
+          });
+        },
+      },
+      {
+        t: '说这账我不该认',
+        res: '他把赊条收进摊底，压上一块石头：「也对。认得人，就得替他们记着。」',
+        fx: (s) => {
+          addFavor(s, 'fu', -6);
+          log(s, 'omen', '卖符的人让你认那叠赊条，你说不该你认。', 'fu');
+        },
+      },
+    ],
+  },
+];
+
+/* =============================== 回响 =============================== */
+
+export const LEDGER_RETURNS_EXT5 = {
+  /* ---------- 绛衣：她回来了，袖子空了一截 ---------- */
+  qizhi: [
+    {
+      title: '她回来了',
+      body: (s, e) => `绛衣回来了，右肩低着，一只袖子空了一截。她在石阶坐下，先看你的袖口：「那张纸，还在么。」声音比从前轻。`,
+      opts: [
+        {
+          t: '烧了',
+          res: '你在她面前把契点着。纸烧得很快，火苗发绿。她一直看到灰落下来。',
+          fx: (s, e) => {
+            addFavor(s, 'jiangyi', 16);
+            gainMerit(s, 8);
+            log(s, 'bond', '你替绛衣烧了那张没署名的契。', 'jiangyi');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '绛衣记着你替她烧了那张契', stage: 1 });
+          },
+        },
+        {
+          t: '先问契上是谁的命',
+          res: '她想了一会儿：「我自己的。」又说，「也可能是别人的，字写得早。」',
+          fx: (s, e) => {
+            ensure(s).wu += 1;
+            addFavor(s, 'jiangyi', 8);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '绛衣那张契上的名字，你没问清', stage: 1 });
+          },
+        },
+        {
+          t: '留着，说没到时候',
+          res: '她笑了一下：「你倒比我还沉得住。」',
+          fx: (s, e) => {
+            addFavor(s, 'jiangyi', -4);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '绛衣回来要那张契，你说没到时候。', 'jiangyi');
+          },
+        },
+      ],
+    },
+    {
+      title: '火漆印',
+      body: (s, e) => `绛衣把手伸过来，掌心里是一枚火漆印，印面上一个不认得的字。「契烧了，印还在。」她说，「留着这东西，我睡不好。」`,
+      opts: [
+        {
+          t: '收下',
+          res: '印比看着重。你收进柜子最里层，再没拿出来过。',
+          fx: (s, e) => {
+            const l = ensure(s);
+            if (!l.keepsakes.jiangyi_seal) {
+              l.keepsakes.jiangyi_seal = {
+                name: '一枚火漆印', desc: '印面一个字，不认得。印身上有一道磕痕。',
+                year: l.year, from: '绛衣',
+              };
+            }
+            addFavor(s, 'jiangyi', 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '扔进台下的火盆',
+          res: '印落进炭里，化成一团红。她看着那团红冷下去，说：好了。',
+          fx: (s, e) => {
+            gainMerit(s, 12);
+            addFavor(s, 'jiangyi', 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问她印上是什么字',
+          res: '她说不认得。说这话时她看着你的眼睛，一点没躲。',
+          fx: (s, e) => {
+            ensure(s).wu += 2;
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+
+  /* ---------- 卖符的人：最底下一张，是你自己的字 ---------- */
+  fuzhang: [
+    {
+      title: '最底下一张',
+      body: (s, e) => `卖符的人从摊底抽出最底下一张，纸都软了：「这张是你写的。」上头是你的字：一张避水符，三块灵石，没写年份。他捏着纸，等你说话。`,
+      opts: [
+        {
+          t: '认了，把符钱还上（−3 灵石）',
+          res: '他把灵石推回来一半，说：符没救过你的命，不算全价。',
+          cond: (s) => (ensure(s).lingshi || 0) >= 3,
+          fx: (s, e) => {
+            spendLingshi(s, 3);
+            addFavor(s, 'fu', 16);
+            gainMerit(s, 10);
+            log(s, 'deed', '当年赊的那张符钱，你还给了卖符的人。', 'fu');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你把当年赊的那张符钱还了', stage: 1 });
+          },
+        },
+        {
+          t: '认了，另画一张还他（−1 符）',
+          res: '他把你画的符对着光看，说：这张比当年那张正。',
+          cond: (s) => (ensure(s).bag.charm || 0) >= 1,
+          fx: (s, e) => {
+            addItem(s, 'charm', -1);
+            addFavor(s, 'fu', 12);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你画了一张符，还了那笔赊账', stage: 1 });
+          },
+        },
+        {
+          t: '说不是我写的',
+          res: '他把赊条对着光又看了一遍，收进袖子：「那就是我记错了。」',
+          fx: (s, e) => {
+            addFavor(s, 'fu', -8);
+            log(s, 'omen', '卖符的拿着你写的赊条，你说不是你写的。', 'fu');
+            ledgerSettle(s, e.id, 'refused');
+          },
+        },
+      ],
+    },
+    {
+      title: '一叠灰',
+      body: (s, e) => `摊子收了。卖符的人蹲在石阶上烧那叠赊条，一张一张往里放。「人都没了，账留着做什么。」火里有一张烧得慢，是你那张。`,
+      opts: [
+        {
+          t: '把你那张抽出来',
+          res: '纸边已经焦了。你把它折好收进怀里，他没拦。',
+          fx: (s, e) => {
+            const l = ensure(s);
+            if (!l.keepsakes.fu_old_slip) {
+              l.keepsakes.fu_old_slip = {
+                name: '烧剩半张的赊条', desc: '你的字，三块灵石。右下角没了。',
+                year: l.year, from: '卖符的人',
+              };
+            }
+            addFavor(s, 'fu', 10);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '让他烧完',
+          res: '最后一张落下去，火小了一下。他站起来拍手上的灰，说：清了。',
+          fx: (s, e) => {
+            gainMerit(s, 14);
+            addFavor(s, 'fu', 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问他往后还赊不赊',
+          res: '他说赊。「不赊，我留着这摊子做什么。」',
+          fx: (s, e) => {
+            ensure(s).wu += 1;
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+};

@@ -31,31 +31,254 @@ const next = (s, e, patch) => ledgerAdd(s, {
   branch: patch.branch !== undefined ? patch.branch : e.branch,
 });
 
-/* 开头卡。示例结构（不要直接照抄文本）：
- * {
- *   id: 'lg_<chain>_open', once: true, sig: true,
- *   scenes: ['forest', 'map', 'gate'], ageMin: 20, ageMax: 60,
- *   title: '……', body: '……（2~4 句，具体物 + 具体处境）',
- *   opts: [
- *     { t: '……（−1 年）', ledger: 1, res: '……',
- *       fx: (s) => { spend(s, 1); addFavor(s, 'who_id', 10); ledgerAdd(s, { id: 'lg_<chain>_<who>', chain: '<chain>', kind: 'favor', who: 'who_id', name: '……', amount: 1, due: y(s) + 6, scene: 'forest', note: '……' }); } },
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 有代价/有收益的另一种做法
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 拒绝/避开，也要有代价（好感−、失机会、留个记性）
- *   ],
- * }
- */
-export const LEDGER_OPENERS_EXT = [];
+export const LEDGER_OPENERS_EXT = [
+  /* ---------- 剑：守剑人 · 风口那一柄 ---------- */
+  {
+    id: 'lg_swordkeep_open', once: true, sig: true,
+    scenes: ['sword', 'map'],
+    ageMin: 20, ageMax: 60,
+    title: '风口那一柄',
+    body: '剑冢风口插着一柄没有名字的剑，剑柄上缠的布黑透了。那个女子用手挡着风，说这柄不能拔：底下压着一个名字，拔了风就把名字吹散。她要去山门交一册名簿，日头落山前回不来，问你肯不肯在风口站到日落。',
+    opts: [
+      {
+        t: '站到日落（−1 年）',
+        ledger: 1,
+        res: '你在风口站了一日。风从剑冢那头过来，把袖子灌满。日头落尽她才回来，看见你还站着，没说话，先把手里的名簿换到另一只手。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'nvzi', 10);
+          ledgerAdd(s, {
+            id: 'lg_swordkeep_nvzi', chain: 'swordkeep', kind: 'favor', who: 'nvzi', name: '那个女子',
+            amount: 1, due: y(s) + 7, scene: 'sword',
+            note: '你替她在剑冢风口守了一柄无名的剑',
+          });
+        },
+      },
+      {
+        t: '把剑挪到背风的石缝',
+        res: '你拔了剑，插进背风的石缝，土拍实。她回来在风口站了很久，把剑拔出来，又插回原处。她说：下回别拔。',
+        fx: (s) => {
+          addFavor(s, 'nvzi', -5);
+          ensure(s).wu += 1;
+          log(s, 'omen', '剑冢风口那柄剑，你拔了又插回去。', 'nvzi');
+        },
+      },
+      {
+        t: '说风大，先走',
+        res: '你把袖口收紧，说改日。她点点头，眼睛没离开那柄剑。你走出剑冢回头，她还站在风口，一只手挡着风。',
+        fx: (s) => {
+          addFavor(s, 'nvzi', -5);
+          log(s, 'omen', '剑冢风口那柄剑，你没替她守。', 'nvzi');
+        },
+      },
+    ],
+  },
 
-/* 回响。示例结构：
- * {
- *   '<chain>': [
- *     { title: '……', body: (s, e) => `……`, opts: [
- *       { t: '……', res: '……', fx: (s, e) => { addFavor(s, 'who_id', 16); gainMerit(s, 8); log(s, 'bond', '……', 'who_id'); ledgerSettle(s, e.id); next(s, e, { kind: 'favor', amount: 2, years: 10, note: '……', stage: 1 }); } },
- *       { t: '……', res: '……', fx: (s, e) => { ... } },
- *       { t: '……（让他再欠几年）', res: '……', fx: (s, e) => { e.due = y(s) + 5; e.shown = -99; log(s, 'omen', '……', 'who_id'); } },
- *     ] },
- *     { title: '……', body: (s, e) => `……`, opts: [ ...（第二幕收束：ledgerSettle；不再 next） ] },
- *   ],
- * }
- */
-export const LEDGER_RETURNS_EXT = {};
+  /* ---------- 渡劫台：守台老人 · 台上那盏灯 ---------- */
+  {
+    id: 'lg_taikeep_open', once: true, sig: true,
+    scenes: ['tribulation', 'map'],
+    ageMin: 20, ageMax: 60,
+    title: '台上那盏灯',
+    body: '渡劫台顶上的灯只剩一指高的油。守台老人蹲在灯边，用一根细柴把灯芯往上挑，火苗抖了一下，还是照不到最后三级台阶。灯油要去山下买，一罐三块灵石。他没提，只把柴收进袖子。',
+    opts: [
+      {
+        t: '下山买一罐油（−3 灵石）',
+        ledger: 1,
+        cond: (s) => (ensure(s).lingshi || 0) >= 3,
+        res: '你把油罐提上来。他接过去，先闻了闻，才往灯里倒。灯芯吃饱了油，火立起来，最后三级台阶的石缝都照出来了。',
+        fx: (s) => {
+          spendLingshi(s, 3);
+          addFavor(s, 'laozu', 12);
+          ledgerAdd(s, {
+            id: 'lg_taikeep_laozu', chain: 'taikeep', kind: 'favor', who: 'laozu', name: '守台老人',
+            amount: 1, due: y(s) + 6, scene: 'tribulation',
+            note: '你替守台老人买了一罐灯油',
+          });
+        },
+      },
+      {
+        t: '陪他坐到天黑（−1 年）',
+        res: '你在他旁边坐下。他把灯往你这边挪了挪，光落在两个人中间。天黑了，谁也没起身，灯芯烧短了一截。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'laozu', 8);
+          gainMerit(s, 6);
+        },
+      },
+      {
+        t: '说该换个人守灯',
+        res: '他没抬头，说：换过。换来的人，记不住名字。火苗低下去，他伸手把灯芯又挑高了一点。',
+        fx: (s) => {
+          addFavor(s, 'laozu', -5);
+          log(s, 'omen', '渡劫台的灯，你说该换个人守。', 'laozu');
+        },
+      },
+    ],
+  },
+];
+
+/* 回响。第二幕一律只 ledgerSettle，不再 next。 */
+export const LEDGER_RETURNS_EXT = {
+  /* ---------- 守剑人：一柄没有名字的剑，最后归谁 ---------- */
+  swordkeep: [
+    {
+      title: '名簿上这一行',
+      body: (s, e) => `七年过去，剑冢口的车换了新的，来清点无主的剑。她把你叫到风口，脚边一排剑，剑柄朝上。名簿摊在石头上，那一柄的名字一栏空着。她问：这一柄，算谁的。`,
+      opts: [
+        {
+          t: '算我的（−1 年）',
+          res: '你报了名。她在那一栏写下你的姓，笔尖顿了一下，把墨吹干。往后的剑冢多了件差事：每年入秋，来把这柄剑擦一遍。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addFavor(s, 'nvzi', 14);
+            gainMerit(s, 8);
+            log(s, 'bond', '剑冢风口那柄无名的剑，名册上写的是你。', 'nvzi');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '那柄无名的剑，名册上写的是你', stage: 1 });
+          },
+        },
+        {
+          t: '记在她名下',
+          res: '你把名簿推回去。她看了你一会儿，提笔写了自己的名字，写得比别处慢。写完把笔搁下，说：我守了这么多年，总得有个名。',
+          fx: (s, e) => {
+            addFavor(s, 'nvzi', 12);
+            gainMerit(s, 10);
+            log(s, 'bond', '剑冢名册上，那一柄写了她的名字。', 'nvzi');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '剑冢名册上，那一柄写了她的名字', stage: 1 });
+          },
+        },
+        {
+          t: '让她再想几年',
+          res: '她说也好。名簿被风掀起一角，她伸手压住，压了很久，指节上有一道旧伤。',
+          fx: (s, e) => {
+            addFavor(s, 'nvzi', -5);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '剑冢名册上那一行，还空着。', 'nvzi');
+          },
+        },
+      ],
+    },
+    {
+      title: '剑还插在那儿',
+      body: (s, e) => `剑冢口停着一辆空车，来收无主的剑。她站在风口，没让开。名册摊在车辕上，收剑的人一页一页翻，翻到那一行，抬头看了你一眼。她没说话。`,
+      opts: [
+        {
+          t: '站到她旁边',
+          res: '你走过去，和她一起挡着风。收剑的人合上名册，说这柄有主，不收了。车走了。她把手从风里收回来，指节是白的。',
+          fx: (s, e) => {
+            addFavor(s, 'nvzi', 12);
+            gainMerit(s, 10);
+            log(s, 'bond', '剑冢那一柄剑，留在了风口。', 'nvzi');
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '把剑抱下来收进袖子',
+          res: '你把剑从土里拔出来。她看着你，没拦。剑很轻，鞘口磨得发白。她说：名字带走了，也算数。',
+          fx: (s, e) => {
+            addFavor(s, 'nvzi', -6);
+            gainMerit(s, 6);
+            log(s, 'omen', '剑冢那一柄剑，你抱走了。', 'nvzi');
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问她这剑本该归谁',
+          res: '她说了一个名字，很短的三个字，说完又改口：算了。她把名册上那一页折进袖子，没给你看。',
+          fx: (s, e) => {
+            addFavor(s, 'nvzi', 8);
+            ensure(s).wu += 1;
+            gainMerit(s, 6);
+            log(s, 'bond', '你问过剑冢那一柄剑归谁，她没说全。', 'nvzi');
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+
+  /* ---------- 守台老人：一盏照不到最后三级台阶的灯 ---------- */
+  taikeep: [
+    {
+      title: '灯油见底',
+      body: (s, e) => `灯还在老地方，油是别人添的，火比从前亮。老人坐在台阶上，说前些日子有人上来，最后三级踩空了，抬下去时还有气。他要下山一趟，去那人家送个信，托你替他看两夜灯。`,
+      opts: [
+        {
+          t: '替他看两夜（−1 年）',
+          res: '两夜都没人上来。灯芯结了一次花，你用柴把它挑掉。第二夜快亮时，山路上有脚步声，走到一半又回去了。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addFavor(s, 'laozu', 14);
+            gainMerit(s, 8);
+            log(s, 'bond', '你替守台老人看了两夜渡劫台的灯。', 'laozu');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你替守台老人看过两夜渡劫台的灯', stage: 1 });
+          },
+        },
+        {
+          t: '把灯挪到最后三级旁',
+          res: '你把灯座搬到最后三级旁边，用两块石头垫高。风被台沿挡住，光落在石面上。老人回来看了很久，说：这灯原该这么放。',
+          fx: (s, e) => {
+            addFavor(s, 'laozu', 10);
+            gainMerit(s, 6);
+            log(s, 'deed', '渡劫台那盏灯，你挪到了最后三级台阶边。', 'laozu');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '渡劫台那盏灯，挪到了最后三级台阶边', stage: 1 });
+          },
+        },
+        {
+          t: '说灯的事我不懂',
+          res: '他点点头，自己把灯提了下去。台阶空着，风从底下上来，比平时冷。',
+          fx: (s, e) => {
+            addFavor(s, 'laozu', -5);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '渡劫台那盏灯，你说自己不懂。', 'laozu');
+          },
+        },
+      ],
+    },
+    {
+      title: '灯还亮着',
+      body: (s, e) => `上台前一夜，台上只有那盏灯。老人在灯下摆了两块石头，把灯架高了一点。他说：上去的人，脚下能看清了。灯油是新添的，油罐放在石头旁边，罐口盖着一片瓦。`,
+      opts: [
+        {
+          t: '把油钱压在罐下（−2 灵石）',
+          cond: (s) => (ensure(s).lingshi || 0) >= 2,
+          res: '你把两块灵石压在罐底。他看见了，没推回来，只说：下回别买这么贵的油。',
+          fx: (s, e) => {
+            spendLingshi(s, 2);
+            addFavor(s, 'laozu', 12);
+            gainMerit(s, 8);
+            log(s, 'bond', '渡劫台那罐灯油，你把钱压在了底下。', 'laozu');
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '蹲下替他剪灯芯',
+          res: '你剪掉一截烧黑的灯芯，火苗缩了半寸，稳住了。他蹲在旁边看，说：剪得比我齐。',
+          fx: (s, e) => {
+            ensure(s).wu += 1;
+            addFavor(s, 'laozu', 10);
+            gainMerit(s, 6);
+            log(s, 'deed', '你替守台老人剪过一次灯芯。', 'laozu');
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '坐到天亮（−1 年）',
+          res: '你坐在台阶上，看那盏灯烧到天亮。老人中间起来添过一次油，没惊动你。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addFavor(s, 'laozu', 8);
+            gainMerit(s, 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+};

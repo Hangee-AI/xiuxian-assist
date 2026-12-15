@@ -6,7 +6,8 @@
  *   - 第一次回响把账收一半，并用 next() 把下一笔挂上（stage:1）；
  *   - 第二次回响收束这条线（ledgerSettle 清账）。
  *   - 现成范例：src/data_ledger.js 的 night 链（开头 lg_night_open / 回响 night[0] night[1]）。
- *   - 哑剑客不能说——用写字/动作/递东西推进；阿婆主题：一碗茶/等人/替人留灯。
+ *   - 哑剑客不能说——全部用写字/递物/动作推进；阿婆主题：一碗茶之外，替人留灯、等谁。
+ *   - 本包链名：yajian / liudeng。
  * 已由 src/life.js 合并进 LEDGER_OPENERS / LEDGER_RETURNS，写入即生效。
  * 写作规范、禁区、自检命令与报告格式见 docs/COLLAB_BRIEF_FOR_ASSISTANT.md 与 docs/handoff/TASKS_MULTI_AGENT.md。
  * 新增链前先 grep 一遍 id / chain 名，避免重名；写完跑 `node --check src/data_ledger_ext7.js`。
@@ -33,31 +34,265 @@ const next = (s, e, patch) => ledgerAdd(s, {
   branch: patch.branch !== undefined ? patch.branch : e.branch,
 });
 
-/* 开头卡。示例结构（不要直接照抄文本）：
- * {
- *   id: 'lg_<chain>_open', once: true, sig: true,
- *   scenes: ['forest', 'map', 'gate'], ageMin: 20, ageMax: 60,
- *   title: '……', body: '……（2~4 句，具体物 + 具体处境）',
- *   opts: [
- *     { t: '……（−1 年）', ledger: 1, res: '……',
- *       fx: (s) => { spend(s, 1); addFavor(s, 'who_id', 10); ledgerAdd(s, { id: 'lg_<chain>_<who>', chain: '<chain>', kind: 'favor', who: 'who_id', name: '……', amount: 1, due: y(s) + 6, scene: 'forest', note: '……' }); } },
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 有代价/有收益的另一种做法
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 拒绝/避开，也要有代价（好感−、失机会、留个记性）
- *   ],
- * }
- */
-export const LEDGER_OPENERS_EXT7 = [];
+/* =============================== 开头 =============================== */
 
-/* 回响。示例结构：
- * {
- *   '<chain>': [
- *     { title: '……', body: (s, e) => `……`, opts: [
- *       { t: '……', res: '……', fx: (s, e) => { addFavor(s, 'who_id', 16); gainMerit(s, 8); log(s, 'bond', '……', 'who_id'); ledgerSettle(s, e.id); next(s, e, { kind: 'favor', amount: 2, years: 10, note: '……', stage: 1 }); } },
- *       { t: '……', res: '……', fx: (s, e) => { ... } },
- *       { t: '……（让他再欠几年）', res: '……', fx: (s, e) => { e.due = y(s) + 5; e.shown = -99; log(s, 'omen', '……', 'who_id'); } },
- *     ] },
- *     { title: '……', body: (s, e) => `……`, opts: [ ...（第二幕收束：ledgerSettle；不再 next） ] },
- *   ],
- * }
- */
-export const LEDGER_RETURNS_EXT7 = {};
+export const LEDGER_OPENERS_EXT7 = [
+  /* ---------- 哑剑客：押在你这儿的剑 ---------- */
+  {
+    id: 'lg_yajian_open', once: true, sig: true,
+    scenes: ['sword', 'map', 'forest'],
+    ageMin: 22, ageMax: 58,
+    title: '押在你这儿的剑',
+    body: '哑剑客在试剑坪外等你。他把剑横在石上推到你面前，蹲下去在土里写：「三个月。回不来，归你。」写完他把那行字抹了，站起来，等你点头。',
+    opts: [
+      {
+        t: '把剑收下',
+        ledger: 1,
+        res: '剑比看着沉，鞘上一道旧裂，用铜丝缠过。他看你收好了，转身就走。',
+        fx: (s) => {
+          addFavor(s, 'w_08', 8);
+          ledgerAdd(s, {
+            id: 'lg_yajian_w_08', chain: 'yajian', kind: 'pact', who: 'w_08', name: '哑剑客',
+            amount: 1, due: y(s) + 6, scene: 'sword',
+            note: '哑剑客把剑押在你这儿，说三个月回来取',
+          });
+        },
+      },
+      {
+        t: '推回去，跟他走（−1 年）',
+        res: '你把剑推回去，指了指山道。他看了你一会儿，没拦。你们走了两个月，回来时他肩上多了一道口子。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'w_08', 14);
+          gainMerit(s, 6);
+          log(s, 'deed', '哑剑客押剑那天，你跟他走了一趟。', 'w_08');
+        },
+      },
+      {
+        t: '收下，问他去哪儿',
+        ledger: 1,
+        res: '他摇头。蹲下去在土里又写了两个字：「别等。」写完把字抹了，站起来。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          addFavor(s, 'w_08', 2);
+          ledgerAdd(s, {
+            id: 'lg_yajian_w_08', chain: 'yajian', kind: 'pact', who: 'w_08', name: '哑剑客',
+            amount: 1, due: y(s) + 6, scene: 'sword',
+            note: '哑剑客把剑押在你这儿，没说他去哪儿',
+          });
+        },
+      },
+    ],
+  },
+
+  /* ---------- 山脚阿婆：路口那盏灯 ---------- */
+  {
+    id: 'lg_liudeng_open', once: true, sig: true,
+    scenes: ['gate', 'map'],
+    ageMin: 20, ageMax: 60,
+    title: '路口那盏灯',
+    body: '山脚路口的灯不亮了。阿婆把一只油壶塞给你，说她明天下山看眼睛，三天回。「夜里有人下来，看见灯就知道路。」她顿了顿，「也就是个念想。」',
+    opts: [
+      {
+        t: '替她留三夜（−1 年）',
+        ledger: 1,
+        res: '第一夜没人。第二夜有野物。第三夜你添了两次油，天快亮时灯自己灭了一回。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'w_03', 12);
+          ledgerAdd(s, {
+            id: 'lg_liudeng_w_03', chain: 'liudeng', kind: 'pact', who: 'w_03', name: '山脚阿婆',
+            amount: 1, due: y(s) + 6, scene: 'gate',
+            note: '你替山脚阿婆在路口留了三夜灯',
+          });
+        },
+      },
+      {
+        t: '把灯挪到屋檐下',
+        res: '你说风大，挪进去省油。她想了想，说：也好。回来时灯还在原处，没人动过。',
+        fx: (s) => {
+          addFavor(s, 'w_03', -2);
+          log(s, 'omen', '路口那盏灯，你挪到了屋檐下。', 'w_03');
+        },
+      },
+      {
+        t: '说夜里没人走那条路',
+        res: '她把油壶收回去，说：是没人走。第二天她自己下山，走得很早。',
+        fx: (s) => {
+          addFavor(s, 'w_03', -6);
+          log(s, 'omen', '阿婆让你留灯，你说夜里没人走那条路。', 'w_03');
+        },
+      },
+    ],
+  },
+];
+
+/* =============================== 回响 =============================== */
+
+export const LEDGER_RETURNS_EXT7 = {
+  /* ---------- 哑剑客：来讨剑的人 ---------- */
+  yajian: [
+    {
+      title: '来讨剑的人',
+      body: (s, e) => `三年过去，剑还在你这里。这天两个人在山门口拦你，其中一个指着你背上：「那柄是他的。他死了，剑归我们。」`,
+      opts: [
+        {
+          t: '不给，跟他们动手（−1 年）',
+          res: '你们在溪边动了手。他们走的时候，一个人捂着肋下，说：你等着。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addIntent(s, 1);
+            addFavor(s, 'w_08', 4);
+            log(s, 'deed', '为了哑剑客那柄剑，你在溪边动了手。', 'w_08');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 6, note: '哑剑客的剑你留了三年，没给出去', stage: 1 });
+          },
+        },
+        {
+          t: '请执事房来断（−2 灵石）',
+          res: '执事看了剑上的铜丝，说这剑有主。那两个人走了，走时多看了你一眼。',
+          cond: (s) => (ensure(s).lingshi || 0) >= 2,
+          fx: (s, e) => {
+            spendLingshi(s, 2);
+            addFavor(s, 'w_08', 6);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 6, note: '你按规矩把哑剑客的剑留住了', stage: 1 });
+          },
+        },
+        {
+          t: '说这剑是我的',
+          res: '你说剑是你的。他们围着看了一会儿，走了。',
+          fx: (s, e) => {
+            addFavor(s, 'w_08', -2);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '有人来讨哑剑客的剑，你说剑是你的。', 'w_08');
+          },
+        },
+      ],
+    },
+    {
+      title: '两句话',
+      body: (s, e) => `哑剑客回来了，比走时瘦，右手少了两根指头。他看你背上的剑，伸手摸鞘上那圈铜丝，退后一步在土里写：「还在。」`,
+      opts: [
+        {
+          t: '解下来还他',
+          res: '他接过去，抽出一寸又合上，写：「谢。」走出几步，回头又写：「下回押你别的。」',
+          fx: (s, e) => {
+            addFavor(s, 'w_08', 18);
+            gainMerit(s, 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '说剑归我了',
+          res: '他看了你一会儿，点头，写：「说好的。」转身走了，没再回头。',
+          fx: (s, e) => {
+            addIntent(s, 2);
+            addFavor(s, 'w_08', -6);
+            const l = ensure(s);
+            if (!l.keepsakes.w08_sword) {
+              l.keepsakes.w08_sword = {
+                name: '哑剑客的剑', desc: '鞘上一道旧裂，铜丝缠了半边。剑很沉。',
+                year: l.year, from: '哑剑客',
+              };
+            }
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '让他留着，改押别的',
+          res: '他把剑推回来，写：「押过了。」三个字写得很正。',
+          fx: (s, e) => {
+            addFavor(s, 'w_08', 10);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+
+  /* ---------- 山脚阿婆：灯下有人 ---------- */
+  liudeng: [
+    {
+      title: '灯下有人',
+      body: (s, e) => `第二年冬天，路口那盏灯下坐着一个人，二十来岁，鞋上全是泥。他见你过来，先问：这灯是谁点的。他说他在找一个三十年前上山的人。`,
+      opts: [
+        {
+          t: '带他去见阿婆（−1 年）',
+          res: '阿婆开门看见他，手里的灯差点掉了。她没叫名字，只说：你长这么高了。',
+          fx: (s, e) => {
+            spend(s, 1);
+            addFavor(s, 'w_03', 16);
+            gainMerit(s, 12);
+            log(s, 'bond', '你把灯下那个人领到了阿婆门口。', 'w_03');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '阿婆记着你把那孩子领到她门口', stage: 1 });
+          },
+        },
+        {
+          t: '先上山叫阿婆，再扶她下来',
+          res: '你跑上山。阿婆走不动，你扶着。灯还亮着，人还在。',
+          fx: (s, e) => {
+            addFavor(s, 'w_03', 12);
+            gainMerit(s, 10);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你扶着阿婆下到灯下', stage: 1 });
+          },
+        },
+        {
+          t: '说这灯跟他无关',
+          res: '他站起来，把泥在石阶上蹭了蹭，往山上去了。灯下又空了。',
+          fx: (s, e) => {
+            addFavor(s, 'w_03', -6);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '灯下有人问路，你说这灯跟他要找的人无关。', 'w_03');
+          },
+        },
+      ],
+    },
+    {
+      title: '空出来的灯座',
+      body: (s, e) => `阿婆把灯座搬到你门前，说眼睛不行了，添不动油。「你替我收着。」灯座上有一圈一圈的烟熏，最深的那圈是新的。`,
+      opts: [
+        {
+          t: '收下，替你接着点',
+          res: '你把灯挂在门边，点起来。她抬头看了很久，说：亮。',
+          fx: (s, e) => {
+            const l = ensure(s);
+            if (!l.keepsakes.granny_lampstand) {
+              l.keepsakes.granny_lampstand = {
+                name: '阿婆的灯座', desc: '陶的，一圈一圈烟熏。最深那圈是她最后一年添的油。',
+                year: l.year, from: '山脚阿婆',
+              };
+            }
+            addFavor(s, 'w_03', 14);
+            gainMerit(s, 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '搬回路口，原样支好',
+          res: '你把灯座搬回路口，支好，添满油。她站在旁边看你弄，没说话。',
+          fx: (s, e) => {
+            gainMerit(s, 16);
+            addFavor(s, 'w_03', 12);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问她等的人回来没有',
+          res: '她说回来了。顿了顿又补一句：回来的是他儿子。',
+          fx: (s, e) => {
+            ensure(s).wu += 2;
+            addFavor(s, 'w_03', 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+};

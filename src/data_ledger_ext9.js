@@ -6,7 +6,9 @@
  *   - 第一次回响把账收一半，并用 next() 把下一笔挂上（stage:1）；
  *   - 第二次回响收束这条线（ledgerSettle 清账）。
  *   - 现成范例：src/data_ledger.js 的 night 链（开头 lg_night_open / 回响 night[0] night[1]）。
- *   - 陈执事已有 med（药账）；青梧已有 herbhelp（采药）与 C-03 新链——本包只写全新主题，不重复任何已有桥段。
+ *   - 陈执事已有 med（药账）；青梧已有 herbhelp（采药）与 C-03 新链——本包只写全新主题：
+ *     陈执事 → 每年下山送一趟钱（炸炉那年的吴家）；青梧 → 冬天在冰水里洗药的手。
+ *   - 本包链名：fuxu / dongshou。
  * 已由 src/life.js 合并进 LEDGER_OPENERS / LEDGER_RETURNS，写入即生效。
  * 写作规范、禁区、自检命令与报告格式见 docs/COLLAB_BRIEF_FOR_ASSISTANT.md 与 docs/handoff/TASKS_MULTI_AGENT.md。
  * 新增链前先 grep 一遍 id / chain 名，避免重名；写完跑 `node --check src/data_ledger_ext9.js`。
@@ -33,31 +35,263 @@ const next = (s, e, patch) => ledgerAdd(s, {
   branch: patch.branch !== undefined ? patch.branch : e.branch,
 });
 
-/* 开头卡。示例结构（不要直接照抄文本）：
- * {
- *   id: 'lg_<chain>_open', once: true, sig: true,
- *   scenes: ['forest', 'map', 'gate'], ageMin: 20, ageMax: 60,
- *   title: '……', body: '……（2~4 句，具体物 + 具体处境）',
- *   opts: [
- *     { t: '……（−1 年）', ledger: 1, res: '……',
- *       fx: (s) => { spend(s, 1); addFavor(s, 'who_id', 10); ledgerAdd(s, { id: 'lg_<chain>_<who>', chain: '<chain>', kind: 'favor', who: 'who_id', name: '……', amount: 1, due: y(s) + 6, scene: 'forest', note: '……' }); } },
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 有代价/有收益的另一种做法
- *     { t: '……', res: '……', fx: (s) => { ... } },   // 拒绝/避开，也要有代价（好感−、失机会、留个记性）
- *   ],
- * }
- */
-export const LEDGER_OPENERS_EXT9 = [];
+/* =============================== 开头 =============================== */
 
-/* 回响。示例结构：
- * {
- *   '<chain>': [
- *     { title: '……', body: (s, e) => `……`, opts: [
- *       { t: '……', res: '……', fx: (s, e) => { addFavor(s, 'who_id', 16); gainMerit(s, 8); log(s, 'bond', '……', 'who_id'); ledgerSettle(s, e.id); next(s, e, { kind: 'favor', amount: 2, years: 10, note: '……', stage: 1 }); } },
- *       { t: '……', res: '……', fx: (s, e) => { ... } },
- *       { t: '……（让他再欠几年）', res: '……', fx: (s, e) => { e.due = y(s) + 5; e.shown = -99; log(s, 'omen', '……', 'who_id'); } },
- *     ] },
- *     { title: '……', body: (s, e) => `……`, opts: [ ...（第二幕收束：ledgerSettle；不再 next） ] },
- *   ],
- * }
- */
-export const LEDGER_RETURNS_EXT9 = {};
+export const LEDGER_OPENERS_EXT9 = [
+  /* ---------- 陈执事：每年一趟 ---------- */
+  {
+    id: 'lg_fuxu_open', once: true, sig: true,
+    scenes: ['alchemy', 'map', 'gate'],
+    ageMin: 26, ageMax: 62,
+    title: '每年一趟',
+    body: '陈执事把一只布包放在炉边，里头是灵石和一张写了地址的纸。「每年这个时候我都下山一趟，今年腿不行了。」他推了推布包，「你去，别说是我给的。」',
+    opts: [
+      {
+        t: '替他跑一趟（−1 年）',
+        ledger: 1,
+        res: '地址在山下第三个镇子，一户姓吴的人家。院里有棵枣树，落了满地。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'chen', 10);
+          ledgerAdd(s, {
+            id: 'lg_fuxu_chen', chain: 'fuxu', kind: 'pact', who: 'chen', name: '陈执事',
+            amount: 1, due: y(s) + 8, scene: 'map',
+            note: '你替陈执事往山下吴家送了一趟钱',
+          });
+        },
+      },
+      {
+        t: '问他那是谁家',
+        res: '他把纸往回收了收：「一个旧人的家。」他没再说，你也没去。',
+        fx: (s) => {
+          addFavor(s, 'chen', -4);
+          log(s, 'omen', '陈执事让你下山送一趟钱，你问他那是谁家。', 'chen');
+        },
+      },
+      {
+        t: '接过来，记下那家的名字',
+        ledger: 1,
+        res: '你把地址和名字都记下了。他看了你一眼，没拦。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          addFavor(s, 'chen', 2);
+          ledgerAdd(s, {
+            id: 'lg_fuxu_chen', chain: 'fuxu', kind: 'pact', who: 'chen', name: '陈执事',
+            amount: 1, due: y(s) + 8, scene: 'map',
+            note: '你替陈执事下山送钱，也记住了那家的名字',
+          });
+        },
+      },
+    ],
+  },
+
+  /* ---------- 青梧：冬天的手 ---------- */
+  {
+    id: 'lg_dongshou_open', once: true, sig: true,
+    scenes: ['map', 'forest', 'gate'],
+    ageMin: 20, ageMax: 55,
+    title: '冬天的手',
+    body: '溪面结了一层薄冰，青梧还在洗药。她手背裂开几道口子，泡在水里发白。篮子里是别人订的三副药，今天要洗完。「快了。」她说，把袖子往下拉了拉。',
+    opts: [
+      {
+        t: '替她洗一半（−1 年）',
+        ledger: 1,
+        res: '水冷得手发麻。她蹲在旁边看了一会儿，才把另一只篮子推过来。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'qingwu', 12);
+          ledgerAdd(s, {
+            id: 'lg_dongshou_qingwu', chain: 'dongshou', kind: 'favor', who: 'qingwu', name: '青梧',
+            amount: 1, due: y(s) + 7, scene: 'map',
+            note: '你替青梧洗了那三副药',
+          });
+        },
+      },
+      {
+        t: '把手从水里拉出来',
+        res: '她愣了一下，把手缩进袖子：「洗完就好了。」药还是她洗的。',
+        fx: (s) => {
+          addFavor(s, 'qingwu', 4);
+          gainMerit(s, 4);
+          log(s, 'deed', '冬天溪边，你把青梧的手从水里拉出来。', 'qingwu');
+        },
+      },
+      {
+        t: '下山买一罐药膏（−2 灵石）',
+        ledger: 1,
+        res: '药膏是猪油调的，一股荤味。她收下，说了声谢，一直没打开。',
+        cond: (s) => (ensure(s).lingshi || 0) >= 2,
+        fx: (s) => {
+          spendLingshi(s, 2);
+          addFavor(s, 'qingwu', 10);
+          ledgerAdd(s, {
+            id: 'lg_dongshou_qingwu', chain: 'dongshou', kind: 'favor', who: 'qingwu', name: '青梧',
+            amount: 1, due: y(s) + 7, scene: 'map',
+            note: '你给青梧买了一罐药膏',
+          });
+        },
+      },
+    ],
+  },
+];
+
+/* =============================== 回响 =============================== */
+
+export const LEDGER_RETURNS_EXT9 = {
+  /* ---------- 陈执事：枣树底下 ---------- */
+  fuxu: [
+    {
+      title: '枣树底下',
+      body: (s, e) => `吴家的门虚掩着，院里没人。邻居说这家男人前年没了，剩一个老太太和一个半大小子。你把布包放下，老太太从屋里出来，没问是谁，只说：丹房那个老头，还活着么。`,
+      opts: [
+        {
+          t: '说还活着',
+          res: '她点点头，转身进屋端出一碗水。你喝完把碗放回桌上，碗底有一道旧裂。',
+          fx: (s, e) => {
+            addFavor(s, 'chen', 16);
+            gainMerit(s, 10);
+            log(s, 'bond', '吴家问起丹房那个老头，你说还活着。', 'chen');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '陈执事知道你没瞒着吴家', stage: 1 });
+          },
+        },
+        {
+          t: '说他早不在了',
+          res: '她愣了一下，把布包推回来一半。你没接，走了。',
+          fx: (s, e) => {
+            gainMerit(s, 4);
+            addFavor(s, 'chen', -4);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '吴家以为丹房那老头早不在了', stage: 1 });
+          },
+        },
+        {
+          t: '放下就走',
+          res: '你没进屋。走出镇子回头看，老太太还站在枣树下，布包抱在怀里。',
+          fx: (s, e) => {
+            addFavor(s, 'chen', 2);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '你把布包放在吴家院里就走了。', 'chen');
+          },
+        },
+      ],
+    },
+    {
+      title: '炸炉那年',
+      body: (s, e) => `陈执事坐在炉边，手里捏着那张写了地址的纸。「那年炸炉，死了一个人。」他说，「姓吴。他替我添的柴。」纸边被他捏出了折痕。`,
+      opts: [
+        {
+          t: '问他为什么每年只送钱',
+          res: '他说：他家里不要别的。说完把纸折起来，塞进炉膛，看着它烧完。',
+          fx: (s, e) => {
+            ensure(s).wu += 1;
+            addFavor(s, 'chen', 12);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '说往后我替你送',
+          res: '他没应，过了一会儿才说：「你送到我这年就行。」',
+          fx: (s, e) => {
+            gainMerit(s, 16);
+            addFavor(s, 'chen', 14);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '陪他坐一会儿',
+          res: '炉火从旺到弱，你们谁也没说话。最后他自己站起来，把炉门压好。',
+          fx: (s, e) => {
+            addFavor(s, 'chen', 10);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+
+  /* ---------- 青梧：取药的人 ---------- */
+  dongshou: [
+    {
+      title: '取药的人',
+      body: (s, e) => `订药的人来了，是个药铺伙计。他捏着药包对着光看，说洗得不干净，要扣一半钱。青梧站在溪边没说话，手在袖子里。`,
+      opts: [
+        {
+          t: '替她说一句',
+          res: '你说这药是冰水里洗的。伙计看了你一眼，把钱数全了。',
+          fx: (s, e) => {
+            addFavor(s, 'qingwu', 16);
+            gainMerit(s, 10);
+            log(s, 'bond', '药铺伙计要扣钱，你在溪边替青梧说了一句。', 'qingwu');
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '青梧记着你在溪边替她说过一句话', stage: 1 });
+          },
+        },
+        {
+          t: '把钱补给她（−2 灵石）',
+          res: '你把差的补上。她推了两次，最后收下，塞进袖子，没数。',
+          cond: (s) => (ensure(s).lingshi || 0) >= 2,
+          fx: (s, e) => {
+            spendLingshi(s, 2);
+            addFavor(s, 'qingwu', 12);
+            gainMerit(s, 6);
+            ledgerSettle(s, e.id);
+            next(s, e, { kind: 'favor', amount: 2, years: 10, note: '你把药铺扣下的钱补给了青梧', stage: 1 });
+          },
+        },
+        {
+          t: '站着没动',
+          res: '伙计走了，扣下的钱没留下。青梧蹲下去，把药包重新解开，一副一副摊在石头上。',
+          fx: (s, e) => {
+            addFavor(s, 'qingwu', -4);
+            e.due = y(s) + 5;
+            e.shown = -99;
+            log(s, 'omen', '药铺伙计扣了青梧的钱，你站着没动。', 'qingwu');
+          },
+        },
+      ],
+    },
+    {
+      title: '一副护手',
+      body: (s, e) => `青梧把手伸给你看，裂口长好了，留了几道白印。她从篮子里摸出一副护手，粗布缝的，针脚歪。「缝了三回，前两回太小。」`,
+      opts: [
+        {
+          t: '收下，当场戴上',
+          res: '布有点硬。她看着你的手，说：明年冬天还得戴。',
+          fx: (s, e) => {
+            const l = ensure(s);
+            if (!l.keepsakes.qingwu_gloves) {
+              l.keepsakes.qingwu_gloves = {
+                name: '一副护手', desc: '粗布缝的，针脚歪。里头垫了一层旧棉。',
+                year: l.year, from: '青梧',
+              };
+            }
+            addFavor(s, 'qingwu', 14);
+            gainMerit(s, 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '让她自己留着',
+          res: '她摇头：「我用不着，我今年不洗了。」说完把篮子往肩上挪了挪。',
+          fx: (s, e) => {
+            gainMerit(s, 12);
+            addFavor(s, 'qingwu', 10);
+            ledgerSettle(s, e.id);
+          },
+        },
+        {
+          t: '问她今年做什么',
+          res: '她说在屋里切药，坐着切，一天也能切三副。',
+          fx: (s, e) => {
+            ensure(s).wu += 1;
+            addFavor(s, 'qingwu', 8);
+            ledgerSettle(s, e.id);
+          },
+        },
+      ],
+    },
+  ],
+};

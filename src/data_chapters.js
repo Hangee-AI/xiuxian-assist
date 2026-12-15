@@ -21,7 +21,7 @@ export const CHAPTERS = [
     cost: '灵石 −4',
     enter: '你还在山门里。扫过的路、站过的台，都还算数。',
     missed: '你下山时，山门里没人记得你上过哪座台。',
-    done: '你在这道门里站住了脚。往下走，身后有东西垫着。',
+    done: '你在这道门里站住了脚。再往下走，脚下的石阶是实的。',
   },
   {
     id: 'ch2', name: '内门', scene: 'plaza', span: '筑基 → 金丹',
@@ -149,7 +149,7 @@ export const RIVAL_CARDS = [
         fx: (s) => { addFavor(s, RIVAL_ID, 16); gainMerit(s, 18); ensure(s).rival.stage = 3; log(s, 'bond', '你陪周砚在剑冢坐到雾散。', RIVAL_ID); } },
       { t: '告诉他：你走得不慢', res: '他笑了一下：「这话，你早十年说，我能多练十年。」',
         fx: (s) => { addFavor(s, RIVAL_ID, 10); ensure(s).rival.stage = 3; log(s, 'bond', '你告诉周砚，他走得不慢。', RIVAL_ID); } },
-      { t: '拿起他的剑，放回剑冢', res: '剑插回土里。他坐着没动，像是终于放下了什么。',
+      { t: '拿起他的剑，放回剑冢', res: '剑插回土里。他坐着没动，肩膀慢慢松了下去。',
         fx: (s) => { addFavor(s, RIVAL_ID, 22); gainMerit(s, 10); ensure(s).rival.stage = 3; log(s, 'deed', '你把周砚的剑放回了剑冢。', RIVAL_ID); } },
     ],
   },
