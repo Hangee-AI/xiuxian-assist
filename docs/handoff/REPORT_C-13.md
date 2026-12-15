@@ -165,6 +165,6 @@ PASS gaikou：开头记账 / 两幕回响 / 全部选项能收束
 
 ## 7. 交付信息
 - 分支：`deliver/C-13`（从 `origin/main` 开）
-- 内容提交（`src/data_ledger_ext13.js` + 本报告）：`__H1__`
-- 后续回填提交（只改本报告 §7）：`__H2__`
+- 内容提交（`src/data_ledger_ext13.js` + 本报告）：`c51d13c`
+- 回填提交：本分支 HEAD（只改本节 §7；提交 hash 无法写进自身，验收时 `git log deliver/C-13 -2` 可见）
 - 未做的事：没碰 `src/life.js` / `src/scenes.js` / `data_ledger.js`；没跑构建/发布/实机；没开 C-14（等通知）。
