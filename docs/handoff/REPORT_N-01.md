@@ -1,6 +1,6 @@
 # REPORT_N-01 · 人物文本补写 6 人（`src/data_people.js`）
 
-> 分支：`assistant/n-01` · 2026-12-15 · 只改 `src/data_people.js` 里 `nvzi / laozu / zhao / lv_02 / w_08 / w_03` 六个词条。
+> 交付分支：`deliver/w1-NS01`（基于 `origin/main` 0c74825）· 内容提交 `860a2bc` · 2026-12-15 · 只改 `src/data_people.js` 里 `nvzi / laozu / zhao / lv_02 / w_08 / w_03` 六个词条。
 
 ## 给用户的三行话（请转给 lead）
 
