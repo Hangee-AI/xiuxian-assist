@@ -1284,6 +1284,71 @@ function ageTint() {
   if (y >= 60) return { band: 'grown', filter: 'saturate(.95)', line: '' };
   return { band: 'young', filter: 'saturate(1.08) brightness(1.05)', line: '' };
 }
+/* 窄屏（390 宽实测）舆图木牌按百分比落点，靠左右边缘的牌子会被切到屏幕外。
+   渲染完量一次实际矩形，把越界的那块推回视口内——只挪位置，不动字号和落点。 */
+let clampTimer = 0;
+function clampSpotLabels() {
+  if (!spotsLayer) return;
+  const vw = document.documentElement.clientWidth || innerWidth;
+  const pad = 10;
+  const quiet = document.body.classList.contains('opening') || document.body.classList.contains('first-run');
+  // 顶部 HUD 按钮行和左上人物卡会盖住舆图上的木牌，被盖住的那块点不到
+  const blockers = [];
+  if (!quiet) {
+    for (const id of ['hud-btns', 'vitalcard', 'vc-res']) {
+      const b = document.getElementById(id);
+      if (!b) continue;
+      const r = b.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) blockers.push(r);
+    }
+  }
+  const dockEl = document.getElementById('map-dock');
+  const dockTop = dockEl && !dockEl.hidden ? dockEl.getBoundingClientRect().top : null;
+  const placed = [];
+  for (const el of spotsLayer.querySelectorAll('.spot')) {
+    if (el.style.display === 'none') continue;
+    const lab = el.querySelector('.lab');
+    if (!lab) continue;
+    el.style.marginLeft = '';
+    el.style.marginTop = '';
+    lab.style.marginLeft = '';
+    // 被 HUD / 人物卡压住的，整块下移到它们下面（只动窄屏会撞上的那几块）
+    for (const b of blockers) {
+      const r = el.getBoundingClientRect();
+      if (!(r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top)) continue;
+      const dy = Math.round(b.bottom + 6 - r.top);
+      if (dy > 0) el.style.marginTop = `${Math.round((parseFloat(el.style.marginTop) || 0) + dy)}px`;
+    }
+    // 被底栏压住的：往上让。让上去撞到已经摆好的木牌就继续往上，最多让三次。
+    if (dockTop != null) {
+      for (let i = 0; i < 3; i++) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom <= dockTop - 6) break;
+        let dy = dockTop - 6 - r.bottom;
+        const top = r.top + dy;
+        const hit = placed.find((p) => r.left < p.right && r.right > p.left && top < p.bottom && top + r.height > p.top);
+        if (hit) dy = hit.top - 6 - r.bottom;
+        if (dy >= 0) break;
+        el.style.marginTop = `${Math.round((parseFloat(el.style.marginTop) || 0) + dy)}px`;
+      }
+    }
+    placed.push(el.getBoundingClientRect());
+    const r = lab.getBoundingClientRect();
+    if (!r.width) continue;
+    let dx = 0;
+    if (r.left < pad) dx = pad - r.left;
+    else if (r.right > vw - pad) dx = vw - pad - r.right;
+    if (!dx) continue;
+    // 木牌本身就是整块按钮，挪按钮；圆点类只挪地名，别把圆点从落点上拽走
+    if (el.classList.contains('plaque')) el.style.marginLeft = `${Math.round(dx)}px`;
+    else lab.style.marginLeft = `${Math.round(dx)}px`;
+  }
+}
+addEventListener('resize', () => {
+  clearTimeout(clampTimer);
+  clampTimer = setTimeout(clampSpotLabels, 120);
+});
+
 /* quiet：只是给 ?panel= 铺一层背景（人是从全景页点案前过来的），
    不算「又去了一次」，别白送心事进度、别重复记机缘、也别弹一遍场景闲笔。 */
 function renderScene(id, quiet = false) {
@@ -1413,6 +1478,9 @@ function renderScene(id, quiet = false) {
     navEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
     stage.classList.remove('fading');
     syncHud();
+    // 牌子宽度要等字体和布局都落定；先排一帧，再跟着字体加载补一次
+    requestAnimationFrame(clampSpotLabels);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(clampSpotLabels).catch(() => {});
     // 第一眼那三秒里，人物栏和旁白都先让开：画面上只留那一句引子
     if (!quiet && !document.body.classList.contains('opening') && !document.body.classList.contains('first-run')) {
       showMindCall(id);

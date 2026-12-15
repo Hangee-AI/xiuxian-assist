@@ -636,14 +636,15 @@
       #btn-guide-step:hover { border-color: rgba(240, 214, 158, 0.85); color: #ffecc4; }
       #btn-guide-step[hidden] { display: none; }
       @media (max-width: 900px) { #btn-guide-step { font-size: 10px; letter-spacing: 0.06em; } }
-      /* 窄屏 HUD 放不下第 7 个按钮：入门挪到底栏，和「静修一年」并排，避免压住左上人物卡。 */
-      @media (max-width: 760px) { #btn-guide-step { display: none; } }
+      /* 窄屏 HUD 放不下第 7 个按钮：入门挪到底栏，和「静修一年」并排，避免压住左上人物卡。
+         760 改成 820：768 平板实测按钮仍要换行、压住下面的资源条，跟手机按同一套走。 */
+      @media (max-width: 820px) { #btn-guide-step { display: none; } }
       #dock-guide { cursor: pointer; padding: 9px 12px; border-radius: 2px; font: inherit; font-size: 11.5px;
         letter-spacing: .1em; white-space: nowrap; color: #f0d9a6;
         border: 1px solid rgba(232,201,138,.5); background: rgba(12,15,22,.82); }
       #dock-guide:hover { border-color: rgba(240,214,158,.85); color: #ffecc4; background: rgba(22,26,34,.92); }
       #dock-guide[hidden] { display: none; }
-      @media (min-width: 761px) { #dock-guide { display: none; } }
+      @media (min-width: 821px) { #dock-guide { display: none; } }
       #hud-btns button.more[aria-expanded="true"] {
         border-style: solid; border-color: rgba(232, 201, 138, 0.75); color: #ffe6a8; }
       #hud-more { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
@@ -1194,12 +1195,16 @@
       #dock-dungeon:hover { border-color: rgba(240,214,158,.85); color: #ffecc4; background: rgba(22,26,34,.92); }
       #dock-dungeon small { display: block; margin-top: 1px; font-size: 9.5px; letter-spacing: .1em; color: rgba(232,201,138,.6); }
       #dock-dungeon[hidden] { display: none; }
-      @media (max-width: 760px) {
+      @media (max-width: 820px) {
+        /* 820 而不是 760：768 平板实测底栏一行放不下（出门走走被切在屏幕外），一起折行 */
         #map-dock { flex-wrap: wrap; justify-content: center; width: 96vw; max-width: 96vw; gap: 6px; }
-        #map-dock .dock-card { flex: 1 1 100%; justify-content: center; padding: 6px 10px; gap: 8px; }
-        #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; }
+        #map-dock .dock-card { flex: 1 1 100%; justify-content: center; padding: 6px 10px; gap: 8px; min-width: 0; }
+        #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; padding-right: 50px; min-width: 0; }
         #btn-year, #dock-dungeon, #dock-guide { flex: 1 1 0; padding: 8px 10px; }
         #map-dock #walk-out { flex: 1 1 100%; }
+        /* 练气/寿元顶栏已经写过一遍：窄屏把这一格让给「下一步」，别被省略成「去丹…」 */
+        #map-dock .dock-card > :nth-child(1),
+        #map-dock .dock-card > :nth-child(2) { display: none; }
       }
 
       /* 非舆图的 2D 场景：顶部居中回舆图（放底部会被系统任务栏挡住） */
@@ -1210,7 +1215,7 @@
       #back-map:hover { color: #f6ecd2; border-color: rgba(232,201,138,.55); }
       #back-map[hidden] { display: none; }
       /* 窄屏顶部被行囊按钮占满：回舆图挪到底部居中，别压住年岁那一行 */
-      @media (max-width: 720px) {
+      @media (max-width: 820px) {
         #back-map { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
       }
 
@@ -1289,8 +1294,10 @@
       @media (prefers-reduced-motion: reduce) { .meritfx-num { animation: none; opacity: .9; } }
       @keyframes lifefxVig { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
       @media (max-width: 720px) { .lifefx-num { left: 20px; top: 172px; font-size: 24px; } }
-      @media (max-width: 720px) {
-        #vitalcard { top: 56px; padding: 8px 12px 9px; width: 216px; }
+      @media (max-width: 820px) {
+        /* 人物卡落到 HUD 下面：竖排 HUD 的高度固定（标题 25 + 年岁 16 + 按钮 40 + 内边距），
+           留 118px 刚好接上，不再被按钮压住名字和气血条 */
+        #vitalcard { top: 118px; padding: 8px 12px 9px; width: 216px; }
         .vc-name { font-size: 17px; }
         #vc-avatar { width: 42px; height: 50px; }
         .vc-main { min-width: 108px; }
@@ -1311,16 +1318,28 @@
       .npc-name span { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .12em; color: rgba(232,201,138,.45); }
       .npc-txt { flex: 1 1 auto; min-width: 0; }
       @keyframes npcIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-      @media (max-width: 720px) {
+      @media (max-width: 820px) {
         .panel.with-npc { flex-direction: column; gap: 10px; }
         .npc-col { flex: 0 0 auto; }
         .npc-art { max-height: 150px; }
-        /* 手机宽度：按钮不许把"灵墟"挤出去，宁可换行 */
-        #hud { gap: 10px; }
-        #hud-btns { flex-wrap: wrap; justify-content: flex-end; max-width: 62vw; }
-        #hud-btns button { padding: 3px 9px; font-size: 10.5px; letter-spacing: 0.1em; }
-        #hud-line { font-size: 11px; gap: 6px; }
+        /* 手机/平板竖屏：HUD 竖着排（标题 → 年岁 → 按钮），
+           按钮独占一行、等宽铺满；不够宽也要挤在一行里，绝不换行压到下面的人物卡。 */
+        #hud { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px 8px; }
+        #hud > div:first-child { display: flex; align-items: baseline; gap: 10px; }
+        #hud .en { display: none; }
+        #hud-right { align-items: stretch; gap: 6px; }
+        #hud-line { justify-content: flex-start; font-size: 11px; gap: 4px 12px; }
         #merit { font-size: 11px; }
+        #hud-btns { max-width: none; flex-wrap: nowrap; justify-content: space-between; gap: 5px; }
+        #hud-btns button { flex: 1 1 0; min-width: 0; padding: 0 4px;
+          font-size: 11px; letter-spacing: 0.04em; }
+        #hud-btns button .mind-n { min-width: 13px; margin-left: 3px; padding: 0 2px; }
+        /* 资源条在竖排里会多占一行，且人物面板里本来就能看全 */
+        #hud-right .vc-res { display: none; }
+      }
+      /* 平板竖屏：按钮不必铺满整行，给个上限，别长成一排「巨型胶囊」 */
+      @media (min-width: 561px) and (max-width: 820px) {
+        #hud-btns { max-width: 520px; }
       }
 
       /* 走到那儿，他叫住你 */
@@ -2513,6 +2532,37 @@
     .craft-row .lg-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .craft-row .lg-acts .btn { padding: 5px 11px; font-size: 11.5px; letter-spacing: 0.06em; line-height: 1.25; }
     .craft-row .lg-acts .btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+
+      /* ---------------- K-10 触控：可点目标一律 ≥40px ----------------
+         实测 390 宽时胶囊只有 23px、木牌 20px、侧边抽屉把手 22px，
+         手指点不准。这里只抬高度/命中区，不动字号、配色和间距。 */
+      #hud-btns button, #hud-more button, .btn, .tab, .bh-bag, .ar-test,
+      #btn-year, #dock-dungeon, #dock-guide, #walk-out, #back-map,
+      .pp-gift, .pr-item, .bio-fold > summary, .fr-go, .dir, .scroll,
+      #opening-steps button {
+        min-height: 40px; }
+      /* 底栏那排「渡劫四事」的点整块可点（触屏没 hover 看 title），给足高度 */
+      #map-dock .dock-dots { min-height: 40px; align-items: center; padding: 0 4px; cursor: pointer; }
+      #back-map { display: inline-flex; align-items: center; }
+      #dock-next-go { min-width: 40px; min-height: 40px; }
+      /* 左侧抽屉把手：22 → 40，仍贴在人物栏右缘 */
+      #people-toggle { width: 40px; }
+      /* HUD 右侧那一列只有按钮要接事件：整块透明区域不该吃掉舆图热点的点击 */
+      #hud-right { pointer-events: none; }
+      #hud-right button { pointer-events: auto; }
+      /* 场景热点：圆点本身 13px，外加一层 44×44 的命中区；点/牌子都靠中心对齐，
+         落点不变，只是手指更容易按中。 */
+      .spot { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+      .spot .lab { top: calc(50% + 12px); }
+      .spot.lab-right .lab { left: calc(50% + 13px); }
+      .spot.plaque .lab { display: flex; align-items: center; min-height: 44px; padding: 0 13px; }
+      /* 窄屏竖排 HUD 之后，人物栏和抽屉把手一起下移，别压住人物卡 */
+      @media (max-width: 820px) {
+        /* 放在最后：压过 2411 行那条基础 display:flex，768 平板也不再挂资源条 */
+        #hud-right .vc-res { display: none; }
+        #people-rail { top: 340px; }
+        #people-toggle { top: 340px; }
+      }
 </style>
   </head>
   <body>
