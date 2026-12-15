@@ -1,0 +1,1619 @@
+{
+  "meta": {
+    "runs": 1000,
+    "seed": 20261215,
+    "strategies": [
+      "seclude",
+      "event",
+      "mixed"
+    ],
+    "gate": 150,
+    "need": 4,
+    "events": 474,
+    "minds": 135,
+    "people": 28,
+    "realms": [
+      "练气:0/80",
+      "筑基:80/200",
+      "金丹:180/500",
+      "元婴:380/900",
+      "化神:560/1500"
+    ],
+    "node": "v22.23.4"
+  },
+  "inventory": {
+    "events": 474,
+    "eventsChars": 70298,
+    "eventsFnBody": 23,
+    "byFamily": [
+      [
+        "a",
+        184
+      ],
+      [
+        "e",
+        96
+      ],
+      [
+        "c",
+        33
+      ],
+      [
+        "lg",
+        26
+      ],
+      [
+        "y",
+        25
+      ],
+      [
+        "m",
+        22
+      ],
+      [
+        "w",
+        16
+      ],
+      [
+        "d",
+        10
+      ],
+      [
+        "sp",
+        10
+      ],
+      [
+        "g",
+        10
+      ],
+      [
+        "wx",
+        9
+      ],
+      [
+        "o",
+        8
+      ],
+      [
+        "dc",
+        6
+      ],
+      [
+        "rv",
+        4
+      ],
+      [
+        "dg",
+        4
+      ],
+      [
+        "ts",
+        3
+      ],
+      [
+        "ta",
+        3
+      ],
+      [
+        "tt",
+        3
+      ],
+      [
+        "lineage",
+        2
+      ]
+    ],
+    "ages": {
+      "<18": 49,
+      "18-24": 105,
+      "25-39": 97,
+      "40-59": 54,
+      "60+": 2,
+      "n/a": 167
+    },
+    "sceneCount": [
+      [
+        "map",
+        209
+      ],
+      [
+        "gate",
+        175
+      ],
+      [
+        "plaza",
+        165
+      ],
+      [
+        "forest",
+        126
+      ],
+      [
+        "realm",
+        116
+      ],
+      [
+        "library",
+        112
+      ],
+      [
+        "alchemy",
+        110
+      ],
+      [
+        "sword",
+        109
+      ],
+      [
+        "tribulation",
+        102
+      ],
+      [
+        "any",
+        44
+      ],
+      [
+        "library-in",
+        4
+      ]
+    ],
+    "minds": 135,
+    "mindsChars": 14659,
+    "mindScene": 130,
+    "mindNoScene": 5,
+    "people": 28,
+    "peopleInRoster": 11,
+    "peopleChars": 12191,
+    "peopleFull": 28,
+    "story": 18,
+    "chapters": 4,
+    "ledgerOpeners": 26,
+    "codexItems": 191,
+    "codexCats": {
+      "people": {
+        "label": "众生",
+        "n": 11
+      },
+      "close": {
+        "label": "知己",
+        "n": 11
+      },
+      "sworn": {
+        "label": "生死之交",
+        "n": 11
+      },
+      "beasts": {
+        "label": "百妖",
+        "n": 10
+      },
+      "recipes": {
+        "label": "方术",
+        "n": 36
+      },
+      "adv": {
+        "label": "残页",
+        "n": 5
+      },
+      "paths": {
+        "label": "道途",
+        "n": 4
+      },
+      "mounts": {
+        "label": "坐骑",
+        "n": 3
+      },
+      "endings": {
+        "label": "结局",
+        "n": 7
+      },
+      "minds": {
+        "label": "心事",
+        "n": 93
+      }
+    },
+    "totalNarrativeChars": 97148
+  },
+  "strategies": {
+    "seclude": {
+      "lives": 1000,
+      "ageCurve": [
+        {
+          "range": "16-20",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "21-30",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "31-40",
+          "n": 1,
+          "dao": 99,
+          "realm": 0,
+          "span": 77,
+          "karma": 1
+        },
+        {
+          "range": "41-50",
+          "n": 245,
+          "dao": 139.2,
+          "realm": 0.99,
+          "span": 191,
+          "karma": 0.49
+        },
+        {
+          "range": "51-60",
+          "n": 413,
+          "dao": 152.7,
+          "realm": 0.97,
+          "span": 188,
+          "karma": 0.77
+        },
+        {
+          "range": "61-80",
+          "n": 397,
+          "dao": 151.5,
+          "realm": 0.95,
+          "span": 186,
+          "karma": 1.14
+        },
+        {
+          "range": "81-120",
+          "n": 682,
+          "dao": 186.4,
+          "realm": 1.4,
+          "span": 296,
+          "karma": 1.2
+        },
+        {
+          "range": "121-∞",
+          "n": 661,
+          "dao": 277.1,
+          "realm": 1.85,
+          "span": 425,
+          "karma": 1.62
+        }
+      ],
+      "end": {
+        "yearMean": 614.9,
+        "yearMedian": 270,
+        "yearP10": 58,
+        "yearP90": 1460,
+        "spanMean": 611.9,
+        "spanMedian": 270,
+        "spanMax": 1486,
+        "spanUpMean": 618.5,
+        "spanDownMean": 86.6,
+        "spanOver100": 72.4,
+        "spanOver200": 50.8
+      },
+      "stat": {
+        "daoMean": 2599.5,
+        "daoMedian": 392,
+        "meritMean": 2488.8,
+        "wuMean": 36.2,
+        "karmaMean": 8.05,
+        "karmaHas": 78.9,
+        "realmDist": [
+          27.5,
+          21.7,
+          8.9,
+          5.2,
+          36.7
+        ],
+        "realmMean": 2.02,
+        "pogMean": 2.02
+      },
+      "gold": {
+        "lingshiMean": 225.6,
+        "lingshiMedian": 153,
+        "inMean": 511.2,
+        "outMean": 285.6,
+        "netMean": 225.6,
+        "hoard50": 59.4,
+        "hoard100": 54.7,
+        "max": 927
+      },
+      "trib": {
+        "reachRate": 72.5,
+        "successRate": 68,
+        "successOfReached": 93.8,
+        "reachAgeMedian": 58,
+        "successAgeMedian": 63,
+        "avgRate": 71.4,
+        "attemptsMean": 0.89
+      },
+      "cards": {
+        "perLifeMean": 102.9,
+        "perLifeMedian": 34,
+        "distinctMean": 90.4,
+        "distinctMedian": 34,
+        "distinctP10": 12,
+        "distinctP90": 221,
+        "distinctMin": 9,
+        "distinctMax": 244,
+        "charsMean": 15124,
+        "charsMedian": 5676,
+        "perYearMean": 0.21,
+        "ge45": 43.8,
+        "dailyCardsMean": 32.1,
+        "ledgerCardsMean": 19.6,
+        "storyCardsMean": 4.6,
+        "storyAll18": 0
+      },
+      "minds": {
+        "seenMean": 34.5,
+        "doneMean": 13.76,
+        "seenAll": 77,
+        "doneAll": 47,
+        "pool": 135
+      },
+      "ledger": {
+        "openedMean": 10.46,
+        "settledMean": 7.8,
+        "lostMean": 2.29
+      },
+      "time": {
+        "cardMean": 47.3,
+        "cardFastMean": 38.9,
+        "cardSlowMean": 64.1,
+        "fullMean": 62.6,
+        "fullMedian": 23.673333333333332,
+        "fullP10": 8.2,
+        "fullP90": 152.4,
+        "fullSlowMean": 79.4,
+        "turnsMean": 88.8,
+        "secludeTurnsMean": 88.8,
+        "eventTurnsMean": 0
+      },
+      "coverage": {
+        "totalEvents": 474,
+        "seen": 203,
+        "seenPct": 42.8,
+        "perLifeMean": 44.9,
+        "never": 271,
+        "neverFam": [
+          [
+            "a",
+            180
+          ],
+          [
+            "c",
+            14
+          ],
+          [
+            "e",
+            10
+          ],
+          [
+            "sp",
+            10
+          ],
+          [
+            "g",
+            10
+          ],
+          [
+            "o",
+            8
+          ],
+          [
+            "y",
+            7
+          ],
+          [
+            "m",
+            6
+          ],
+          [
+            "dc",
+            6
+          ],
+          [
+            "d",
+            5
+          ],
+          [
+            "dg",
+            4
+          ],
+          [
+            "ts",
+            3
+          ],
+          [
+            "ta",
+            3
+          ],
+          [
+            "tt",
+            3
+          ],
+          [
+            "lineage",
+            2
+          ]
+        ],
+        "neverFlags": {
+          "origin": 8,
+          "spirit": 10,
+          "goal": 10,
+          "way": 0,
+          "trial": 9,
+          "cond": 44,
+          "age": 188,
+          "none": 2
+        },
+        "curve": [
+          {
+            "lives": 10,
+            "seen": 150,
+            "pct": 31.6
+          },
+          {
+            "lives": 50,
+            "seen": 191,
+            "pct": 40.3
+          },
+          {
+            "lives": 100,
+            "seen": 195,
+            "pct": 41.1
+          },
+          {
+            "lives": 300,
+            "seen": 200,
+            "pct": 42.2
+          },
+          {
+            "lives": 1000,
+            "seen": 203,
+            "pct": 42.8
+          }
+        ],
+        "newPerLifeTail": 0.01,
+        "livesToAll": 54200,
+        "endingsSeen": 3,
+        "endingDist": {
+          "natural": 275,
+          "nameless": 680,
+          "thunder": 45
+        },
+        "inventory": {
+          "events": 474,
+          "eventsChars": 70298,
+          "eventsFnBody": 23,
+          "byFamily": [
+            [
+              "a",
+              184
+            ],
+            [
+              "e",
+              96
+            ],
+            [
+              "c",
+              33
+            ],
+            [
+              "lg",
+              26
+            ],
+            [
+              "y",
+              25
+            ],
+            [
+              "m",
+              22
+            ],
+            [
+              "w",
+              16
+            ],
+            [
+              "d",
+              10
+            ],
+            [
+              "sp",
+              10
+            ],
+            [
+              "g",
+              10
+            ],
+            [
+              "wx",
+              9
+            ],
+            [
+              "o",
+              8
+            ],
+            [
+              "dc",
+              6
+            ],
+            [
+              "rv",
+              4
+            ],
+            [
+              "dg",
+              4
+            ],
+            [
+              "ts",
+              3
+            ],
+            [
+              "ta",
+              3
+            ],
+            [
+              "tt",
+              3
+            ],
+            [
+              "lineage",
+              2
+            ]
+          ],
+          "ages": {
+            "<18": 49,
+            "18-24": 105,
+            "25-39": 97,
+            "40-59": 54,
+            "60+": 2,
+            "n/a": 167
+          },
+          "sceneCount": [
+            [
+              "map",
+              209
+            ],
+            [
+              "gate",
+              175
+            ],
+            [
+              "plaza",
+              165
+            ],
+            [
+              "forest",
+              126
+            ],
+            [
+              "realm",
+              116
+            ],
+            [
+              "library",
+              112
+            ],
+            [
+              "alchemy",
+              110
+            ],
+            [
+              "sword",
+              109
+            ],
+            [
+              "tribulation",
+              102
+            ],
+            [
+              "any",
+              44
+            ],
+            [
+              "library-in",
+              4
+            ]
+          ],
+          "minds": 135,
+          "mindsChars": 14659,
+          "mindScene": 130,
+          "mindNoScene": 5,
+          "people": 28,
+          "peopleInRoster": 11,
+          "peopleChars": 12191,
+          "peopleFull": 28,
+          "story": 18,
+          "chapters": 4,
+          "ledgerOpeners": 26,
+          "codexItems": 191,
+          "codexCats": {
+            "people": {
+              "label": "众生",
+              "n": 11
+            },
+            "close": {
+              "label": "知己",
+              "n": 11
+            },
+            "sworn": {
+              "label": "生死之交",
+              "n": 11
+            },
+            "beasts": {
+              "label": "百妖",
+              "n": 10
+            },
+            "recipes": {
+              "label": "方术",
+              "n": 36
+            },
+            "adv": {
+              "label": "残页",
+              "n": 5
+            },
+            "paths": {
+              "label": "道途",
+              "n": 4
+            },
+            "mounts": {
+              "label": "坐骑",
+              "n": 3
+            },
+            "endings": {
+              "label": "结局",
+              "n": 7
+            },
+            "minds": {
+              "label": "心事",
+              "n": 93
+            }
+          },
+          "totalNarrativeChars": 97148
+        }
+      }
+    },
+    "event": {
+      "lives": 1000,
+      "ageCurve": [
+        {
+          "range": "16-20",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "21-30",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "31-40",
+          "n": 3,
+          "dao": 102,
+          "realm": 0,
+          "span": 78,
+          "karma": 2
+        },
+        {
+          "range": "41-50",
+          "n": 207,
+          "dao": 142.8,
+          "realm": 0.99,
+          "span": 192,
+          "karma": 0.46
+        },
+        {
+          "range": "51-60",
+          "n": 416,
+          "dao": 151.4,
+          "realm": 0.95,
+          "span": 187,
+          "karma": 0.73
+        },
+        {
+          "range": "61-80",
+          "n": 573,
+          "dao": 156.1,
+          "realm": 0.93,
+          "span": 182,
+          "karma": 1.13
+        },
+        {
+          "range": "81-120",
+          "n": 667,
+          "dao": 176.6,
+          "realm": 1.42,
+          "span": 298,
+          "karma": 1.28
+        },
+        {
+          "range": "121-∞",
+          "n": 677,
+          "dao": 233.8,
+          "realm": 1.67,
+          "span": 369,
+          "karma": 1.59
+        }
+      ],
+      "end": {
+        "yearMean": 588.2,
+        "yearMedian": 188,
+        "yearP10": 59,
+        "yearP90": 1503,
+        "spanMean": 585.1,
+        "spanMedian": 179,
+        "spanMax": 1511,
+        "spanUpMean": 571.2,
+        "spanDownMean": 66.1,
+        "spanOver100": 73.2,
+        "spanOver200": 49.9
+      },
+      "stat": {
+        "daoMean": 1306.8,
+        "daoMedian": 299,
+        "meritMean": 733.7,
+        "wuMean": 148.3,
+        "karmaMean": 5.44,
+        "karmaHas": 80.5,
+        "realmDist": [
+          26.8,
+          23.3,
+          11.6,
+          6.3,
+          32
+        ],
+        "realmMean": 1.93,
+        "pogMean": 1.93
+      },
+      "gold": {
+        "lingshiMean": 713.6,
+        "lingshiMedian": 204,
+        "inMean": 1559.4,
+        "outMean": 845.8,
+        "netMean": 713.6,
+        "hoard50": 69.8,
+        "hoard100": 61,
+        "max": 7220
+      },
+      "trib": {
+        "reachRate": 73.2,
+        "successRate": 67.6,
+        "successOfReached": 92.3,
+        "reachAgeMedian": 59,
+        "successAgeMedian": 61,
+        "avgRate": 72.3,
+        "attemptsMean": 0.89
+      },
+      "cards": {
+        "perLifeMean": 76.3,
+        "perLifeMedian": 35,
+        "distinctMean": 70.1,
+        "distinctMedian": 34,
+        "distinctP10": 12,
+        "distinctP90": 186,
+        "distinctMin": 9,
+        "distinctMax": 223,
+        "charsMean": 11866,
+        "charsMedian": 5870,
+        "perYearMean": 0.2,
+        "ge45": 41.8,
+        "dailyCardsMean": 17.7,
+        "ledgerCardsMean": 17.8,
+        "storyCardsMean": 4.9,
+        "storyAll18": 0
+      },
+      "minds": {
+        "seenMean": 31.4,
+        "doneMean": 11.37,
+        "seenAll": 77,
+        "doneAll": 47,
+        "pool": 135
+      },
+      "ledger": {
+        "openedMean": 9.75,
+        "settledMean": 6.99,
+        "lostMean": 2.15
+      },
+      "time": {
+        "cardMean": 36.5,
+        "cardFastMean": 29.9,
+        "cardSlowMean": 49.7,
+        "fullMean": 48.2,
+        "fullMedian": 23.96,
+        "fullP10": 8.2,
+        "fullP90": 124.7,
+        "fullSlowMean": 61.4,
+        "turnsMean": 61.3,
+        "secludeTurnsMean": 0,
+        "eventTurnsMean": 61.9
+      },
+      "coverage": {
+        "totalEvents": 474,
+        "seen": 200,
+        "seenPct": 42.2,
+        "perLifeMean": 32.7,
+        "never": 274,
+        "neverFam": [
+          [
+            "a",
+            181
+          ],
+          [
+            "c",
+            15
+          ],
+          [
+            "e",
+            11
+          ],
+          [
+            "sp",
+            10
+          ],
+          [
+            "g",
+            10
+          ],
+          [
+            "o",
+            8
+          ],
+          [
+            "y",
+            7
+          ],
+          [
+            "m",
+            6
+          ],
+          [
+            "dc",
+            6
+          ],
+          [
+            "d",
+            5
+          ],
+          [
+            "dg",
+            4
+          ],
+          [
+            "ts",
+            3
+          ],
+          [
+            "ta",
+            3
+          ],
+          [
+            "tt",
+            3
+          ],
+          [
+            "lineage",
+            2
+          ]
+        ],
+        "neverFlags": {
+          "origin": 8,
+          "spirit": 10,
+          "goal": 10,
+          "way": 0,
+          "trial": 9,
+          "cond": 47,
+          "age": 189,
+          "none": 1
+        },
+        "curve": [
+          {
+            "lives": 10,
+            "seen": 129,
+            "pct": 27.2
+          },
+          {
+            "lives": 50,
+            "seen": 179,
+            "pct": 37.8
+          },
+          {
+            "lives": 100,
+            "seen": 190,
+            "pct": 40.1
+          },
+          {
+            "lives": 300,
+            "seen": 195,
+            "pct": 41.1
+          },
+          {
+            "lives": 1000,
+            "seen": 200,
+            "pct": 42.2
+          }
+        ],
+        "newPerLifeTail": 0,
+        "livesToAll": null,
+        "endingsSeen": 3,
+        "endingDist": {
+          "nameless": 676,
+          "natural": 268,
+          "thunder": 56
+        },
+        "inventory": {
+          "events": 474,
+          "eventsChars": 70298,
+          "eventsFnBody": 23,
+          "byFamily": [
+            [
+              "a",
+              184
+            ],
+            [
+              "e",
+              96
+            ],
+            [
+              "c",
+              33
+            ],
+            [
+              "lg",
+              26
+            ],
+            [
+              "y",
+              25
+            ],
+            [
+              "m",
+              22
+            ],
+            [
+              "w",
+              16
+            ],
+            [
+              "d",
+              10
+            ],
+            [
+              "sp",
+              10
+            ],
+            [
+              "g",
+              10
+            ],
+            [
+              "wx",
+              9
+            ],
+            [
+              "o",
+              8
+            ],
+            [
+              "dc",
+              6
+            ],
+            [
+              "rv",
+              4
+            ],
+            [
+              "dg",
+              4
+            ],
+            [
+              "ts",
+              3
+            ],
+            [
+              "ta",
+              3
+            ],
+            [
+              "tt",
+              3
+            ],
+            [
+              "lineage",
+              2
+            ]
+          ],
+          "ages": {
+            "<18": 49,
+            "18-24": 105,
+            "25-39": 97,
+            "40-59": 54,
+            "60+": 2,
+            "n/a": 167
+          },
+          "sceneCount": [
+            [
+              "map",
+              209
+            ],
+            [
+              "gate",
+              175
+            ],
+            [
+              "plaza",
+              165
+            ],
+            [
+              "forest",
+              126
+            ],
+            [
+              "realm",
+              116
+            ],
+            [
+              "library",
+              112
+            ],
+            [
+              "alchemy",
+              110
+            ],
+            [
+              "sword",
+              109
+            ],
+            [
+              "tribulation",
+              102
+            ],
+            [
+              "any",
+              44
+            ],
+            [
+              "library-in",
+              4
+            ]
+          ],
+          "minds": 135,
+          "mindsChars": 14659,
+          "mindScene": 130,
+          "mindNoScene": 5,
+          "people": 28,
+          "peopleInRoster": 11,
+          "peopleChars": 12191,
+          "peopleFull": 28,
+          "story": 18,
+          "chapters": 4,
+          "ledgerOpeners": 26,
+          "codexItems": 191,
+          "codexCats": {
+            "people": {
+              "label": "众生",
+              "n": 11
+            },
+            "close": {
+              "label": "知己",
+              "n": 11
+            },
+            "sworn": {
+              "label": "生死之交",
+              "n": 11
+            },
+            "beasts": {
+              "label": "百妖",
+              "n": 10
+            },
+            "recipes": {
+              "label": "方术",
+              "n": 36
+            },
+            "adv": {
+              "label": "残页",
+              "n": 5
+            },
+            "paths": {
+              "label": "道途",
+              "n": 4
+            },
+            "mounts": {
+              "label": "坐骑",
+              "n": 3
+            },
+            "endings": {
+              "label": "结局",
+              "n": 7
+            },
+            "minds": {
+              "label": "心事",
+              "n": 93
+            }
+          },
+          "totalNarrativeChars": 97148
+        }
+      }
+    },
+    "mixed": {
+      "lives": 1000,
+      "ageCurve": [
+        {
+          "range": "16-20",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "21-30",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "31-40",
+          "n": 0,
+          "dao": 0,
+          "realm": 0,
+          "span": 0,
+          "karma": 0
+        },
+        {
+          "range": "41-50",
+          "n": 244,
+          "dao": 137.6,
+          "realm": 1,
+          "span": 190,
+          "karma": 0.52
+        },
+        {
+          "range": "51-60",
+          "n": 388,
+          "dao": 150,
+          "realm": 0.98,
+          "span": 189,
+          "karma": 0.75
+        },
+        {
+          "range": "61-80",
+          "n": 533,
+          "dao": 154,
+          "realm": 0.94,
+          "span": 185,
+          "karma": 1.12
+        },
+        {
+          "range": "81-120",
+          "n": 678,
+          "dao": 175.5,
+          "realm": 1.37,
+          "span": 286,
+          "karma": 1.35
+        },
+        {
+          "range": "121-∞",
+          "n": 671,
+          "dao": 236.1,
+          "realm": 1.66,
+          "span": 363,
+          "karma": 1.68
+        }
+      ],
+      "end": {
+        "yearMean": 575.9,
+        "yearMedian": 177,
+        "yearP10": 58,
+        "yearP90": 1503,
+        "spanMean": 572.5,
+        "spanMedian": 177,
+        "spanMax": 1514,
+        "spanUpMean": 557.8,
+        "spanDownMean": 65.3,
+        "spanOver100": 73.2,
+        "spanOver200": 48.5
+      },
+      "stat": {
+        "daoMean": 1316.2,
+        "daoMedian": 277,
+        "meritMean": 748.7,
+        "wuMean": 147,
+        "karmaMean": 5.51,
+        "karmaHas": 77.4,
+        "realmDist": [
+          26.8,
+          24.7,
+          10.9,
+          5.8,
+          31.8
+        ],
+        "realmMean": 1.91,
+        "pogMean": 1.91
+      },
+      "gold": {
+        "lingshiMean": 741.5,
+        "lingshiMedian": 191,
+        "inMean": 1618.2,
+        "outMean": 876.7,
+        "netMean": 741.5,
+        "hoard50": 67.7,
+        "hoard100": 58.7,
+        "max": 7120
+      },
+      "trib": {
+        "reachRate": 73.2,
+        "successRate": 67.5,
+        "successOfReached": 92.2,
+        "reachAgeMedian": 59,
+        "successAgeMedian": 63,
+        "avgRate": 71.7,
+        "attemptsMean": 0.9
+      },
+      "cards": {
+        "perLifeMean": 75.9,
+        "perLifeMedian": 33,
+        "distinctMean": 69.7,
+        "distinctMedian": 33,
+        "distinctP10": 12,
+        "distinctP90": 184,
+        "distinctMin": 9,
+        "distinctMax": 218,
+        "charsMean": 11777,
+        "charsMedian": 5420,
+        "perYearMean": 0.19,
+        "ge45": 40.8,
+        "dailyCardsMean": 17.9,
+        "ledgerCardsMean": 17.4,
+        "storyCardsMean": 4.9,
+        "storyAll18": 0
+      },
+      "minds": {
+        "seenMean": 30.9,
+        "doneMean": 11.09,
+        "seenAll": 77,
+        "doneAll": 47,
+        "pool": 135
+      },
+      "ledger": {
+        "openedMean": 9.57,
+        "settledMean": 6.82,
+        "lostMean": 2.16
+      },
+      "time": {
+        "cardMean": 36.3,
+        "cardFastMean": 29.7,
+        "cardSlowMean": 49.4,
+        "fullMean": 47.9,
+        "fullMedian": 22.535555555555554,
+        "fullP10": 8.1,
+        "fullP90": 124.5,
+        "fullSlowMean": 61,
+        "turnsMean": 60.9,
+        "secludeTurnsMean": 1.6,
+        "eventTurnsMean": 59.8
+      },
+      "coverage": {
+        "totalEvents": 474,
+        "seen": 201,
+        "seenPct": 42.4,
+        "perLifeMean": 32.6,
+        "never": 273,
+        "neverFam": [
+          [
+            "a",
+            183
+          ],
+          [
+            "c",
+            13
+          ],
+          [
+            "e",
+            10
+          ],
+          [
+            "sp",
+            10
+          ],
+          [
+            "g",
+            10
+          ],
+          [
+            "o",
+            8
+          ],
+          [
+            "y",
+            7
+          ],
+          [
+            "m",
+            6
+          ],
+          [
+            "dc",
+            6
+          ],
+          [
+            "d",
+            5
+          ],
+          [
+            "dg",
+            4
+          ],
+          [
+            "ts",
+            3
+          ],
+          [
+            "ta",
+            3
+          ],
+          [
+            "tt",
+            3
+          ],
+          [
+            "lineage",
+            2
+          ]
+        ],
+        "neverFlags": {
+          "origin": 8,
+          "spirit": 10,
+          "goal": 10,
+          "way": 0,
+          "trial": 9,
+          "cond": 43,
+          "age": 191,
+          "none": 2
+        },
+        "curve": [
+          {
+            "lives": 10,
+            "seen": 127,
+            "pct": 26.8
+          },
+          {
+            "lives": 50,
+            "seen": 182,
+            "pct": 38.4
+          },
+          {
+            "lives": 100,
+            "seen": 188,
+            "pct": 39.7
+          },
+          {
+            "lives": 300,
+            "seen": 197,
+            "pct": 41.6
+          },
+          {
+            "lives": 1000,
+            "seen": 201,
+            "pct": 42.4
+          }
+        ],
+        "newPerLifeTail": 0.01,
+        "livesToAll": 27300,
+        "endingsSeen": 3,
+        "endingDist": {
+          "nameless": 675,
+          "natural": 268,
+          "thunder": 57
+        },
+        "inventory": {
+          "events": 474,
+          "eventsChars": 70298,
+          "eventsFnBody": 23,
+          "byFamily": [
+            [
+              "a",
+              184
+            ],
+            [
+              "e",
+              96
+            ],
+            [
+              "c",
+              33
+            ],
+            [
+              "lg",
+              26
+            ],
+            [
+              "y",
+              25
+            ],
+            [
+              "m",
+              22
+            ],
+            [
+              "w",
+              16
+            ],
+            [
+              "d",
+              10
+            ],
+            [
+              "sp",
+              10
+            ],
+            [
+              "g",
+              10
+            ],
+            [
+              "wx",
+              9
+            ],
+            [
+              "o",
+              8
+            ],
+            [
+              "dc",
+              6
+            ],
+            [
+              "rv",
+              4
+            ],
+            [
+              "dg",
+              4
+            ],
+            [
+              "ts",
+              3
+            ],
+            [
+              "ta",
+              3
+            ],
+            [
+              "tt",
+              3
+            ],
+            [
+              "lineage",
+              2
+            ]
+          ],
+          "ages": {
+            "<18": 49,
+            "18-24": 105,
+            "25-39": 97,
+            "40-59": 54,
+            "60+": 2,
+            "n/a": 167
+          },
+          "sceneCount": [
+            [
+              "map",
+              209
+            ],
+            [
+              "gate",
+              175
+            ],
+            [
+              "plaza",
+              165
+            ],
+            [
+              "forest",
+              126
+            ],
+            [
+              "realm",
+              116
+            ],
+            [
+              "library",
+              112
+            ],
+            [
+              "alchemy",
+              110
+            ],
+            [
+              "sword",
+              109
+            ],
+            [
+              "tribulation",
+              102
+            ],
+            [
+              "any",
+              44
+            ],
+            [
+              "library-in",
+              4
+            ]
+          ],
+          "minds": 135,
+          "mindsChars": 14659,
+          "mindScene": 130,
+          "mindNoScene": 5,
+          "people": 28,
+          "peopleInRoster": 11,
+          "peopleChars": 12191,
+          "peopleFull": 28,
+          "story": 18,
+          "chapters": 4,
+          "ledgerOpeners": 26,
+          "codexItems": 191,
+          "codexCats": {
+            "people": {
+              "label": "众生",
+              "n": 11
+            },
+            "close": {
+              "label": "知己",
+              "n": 11
+            },
+            "sworn": {
+              "label": "生死之交",
+              "n": 11
+            },
+            "beasts": {
+              "label": "百妖",
+              "n": 10
+            },
+            "recipes": {
+              "label": "方术",
+              "n": 36
+            },
+            "adv": {
+              "label": "残页",
+              "n": 5
+            },
+            "paths": {
+              "label": "道途",
+              "n": 4
+            },
+            "mounts": {
+              "label": "坐骑",
+              "n": 3
+            },
+            "endings": {
+              "label": "结局",
+              "n": 7
+            },
+            "minds": {
+              "label": "心事",
+              "n": 93
+            }
+          },
+          "totalNarrativeChars": 97148
+        }
+      }
+    }
+  }
+}
