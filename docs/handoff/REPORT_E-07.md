@@ -4,7 +4,7 @@
 - 基线：`acc01e5`（origin/main）
 - 分支：`deliver/E-07`
 - 本版：**15 / 15 张**（仍标第一版待反馈；样板 8 张首轮核对已通过）
-- commit：`（提交后回填，见分支 HEAD）`
+- commit：`e5045da`（15 张全量；报告回填提交紧随其后）
 
 ## 1. 文件清单
 
@@ -138,4 +138,4 @@ cards 15 bad 0 EVENTS 489
 
 - 分支：`deliver/E-07`（从 `origin/main` 的 `acc01e5` 切出）
 - 仅推 `deliver/E-07`，不推 `main`，不 force；token 未落盘。
-- commit：`（提交后回填）`
+- commit：`e5045da`（15 张全量）；报告回填提交见 `git log -1 --format=%h`
