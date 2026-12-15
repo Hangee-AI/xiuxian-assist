@@ -408,10 +408,11 @@
 ## 6. 按卡替换表
 
 > 原则：旧卡全部保留在源文件里，不删；K-08 只在接线层用新卡替换旧卡的触发/结算。旧档里已经看过的旧卡，不补看新卡；新档从新链走。两边都保留的那一段，由 lead 决定是停用旧链还是降权。
+> 旧回响卡在代码里没有 id，表里用 `LEDGER_RETURNS.<chain>[n]` 定位；旧开头卡有 id。
 
 ### 6.1 守剑人
 
-| 旧卡 | 位置 | 旧 id | 新 id | 动作 |
+| 旧卡 | 位置 | 旧卡 / 旧 id | 新 id | 动作 |
 |---|---|---|---|---|
 | 风口那一柄 | `src/data_ledger_ext.js:37` | `lg_swordkeep_open` | `mq_nvzi_1` | 改写标题/正文/选项；去掉 `ledgerAdd`，改落 `mq_nvzi_*` |
 | 名簿上这一行 | `src/data_ledger_ext.js:124` | `LEDGER_RETURNS.swordkeep[0]` | `mq_nvzi_2` | 改写；去掉 `ledgerSettle` / `next(...)`，改落旗标 |
@@ -419,7 +420,7 @@
 
 ### 6.2 陈执事
 
-| 旧卡 | 位置 | 旧 id | 新 id | 动作 |
+| 旧卡 | 位置 | 旧卡 / 旧 id | 新 id | 动作 |
 |---|---|---|---|---|
 | 炉边那碗药 | `src/data_ledger.js:92` | `lg_med_open` | `mq_chen_1` | 改写；去掉 `ledgerAdd`；保留"先记着"的口吻 |
 | 账本翻到那一页 | `src/data_ledger.js:429` | `LEDGER_RETURNS.med[0]` | `mq_chen_2` | 改写；去掉 `ledgerSettle` / `next(...)`；"递丹"改成"采一株药"，不依赖背包 |
@@ -427,7 +428,7 @@
 
 ### 6.3 裴七
 
-| 旧卡 | 位置 | 旧 id | 新 id | 动作 |
+| 旧卡 | 位置 | 旧卡 / 旧 id | 新 id | 动作 |
 |---|---|---|---|---|
 | 替他守一夜 | `src/data_ledger.js:133` | `lg_night_open` | `mq_pq_1` | 改写；去掉 `ledgerAdd` |
 | 裴七来还那一夜 | `src/data_ledger.js:496` | `LEDGER_RETURNS.night[0]` | `mq_pq_2` | 改写；去掉 `ledgerSettle` / `next(...)`；寿元 +1 保留 |
@@ -435,7 +436,7 @@
 
 ### 6.4 说书人
 
-| 旧卡 | 位置 | 旧 id | 新 id | 动作 |
+| 旧卡 | 位置 | 旧卡 / 旧 id | 新 id | 动作 |
 |---|---|---|---|---|
 | 照你的样子讲 | `src/data_ledger_ext8.js:42` | `lg_huaben_open` | `mq_w06_1` | 改写；去掉 `ledgerAdd` |
 | 书里的那个人 | `src/data_ledger_ext8.js:134` | `LEDGER_RETURNS.huaben[0]` | `mq_w06_2` | 改写；去掉 `ledgerSettle` / `next(...)` |

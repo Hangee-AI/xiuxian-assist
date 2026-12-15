@@ -51,9 +51,9 @@
 
 ## 3. 按卡替换表
 
-> 完整表在文档 §6；这里是 12 行压缩版。旧卡保留在源文件，K-08 只在接线层替换触发/结算。
+> 完整表在文档 §6；这里是 12 行压缩版。旧卡保留在源文件，K-08 只在接线层替换触发/结算。旧回响卡没有 id，表里用 `LEDGER_RETURNS.<chain>[n]` 定位。
 
-| # | 旧卡（位置） | 旧 id | 新 id |
+| # | 旧卡（位置） | 旧卡 / 旧 id | 新 id |
 |---|---|---|---|
 | 1 | 风口那一柄（`src/data_ledger_ext.js:37`） | `lg_swordkeep_open` | `mq_nvzi_1` |
 | 2 | 名簿上这一行（`src/data_ledger_ext.js:124`） | `LEDGER_RETURNS.swordkeep[0]` | `mq_nvzi_2` |
