@@ -5,6 +5,11 @@
 - 自检：`node --check` 通过；`node scripts/validate-content.mjs` ERROR 0 / WARN 2（均为旧账）；`node scripts/sim-events.mjs 40` 不崩、退出 0；另用临时脚本把 10 组「应下→做条件→交差→接下一件」逐条走通。
 - 想请 lead 定：N-06/N-07 的 8 位新人尚未进仓库，本包只用现有 28 人；其中 `elder_03 / lv_02 / lv_04 / w_09 / w_12` 不在 `life.NPCS`，界面可能回显 id（M-03 已报过的同一问题，按 RULINGS Q3 等 K 轨修）。
 
+## 0. 首轮核对修正（2026-12-15）
+- 首轮核对用 `mx3_` 前缀数到 24 个唯一 id，其中 **20 个是心事条目，4 个是 `keepsake.id`**（当票 / 旧缠绳 / 空罐 / 带槽碎石）。不是 12 组，也没有多写 2 组。
+- 已把这 4 个 `keepsake.id` 从 `mx3_keep_*` 改为 `mx3k_*`，现在 `grep "id: 'mx3_"` 得到 **20 个条目 / 10 组**，与卡面 +20 条一致；心事内容一条未删。
+- 本修正不动 `need / after / next / pay / due`，只改 keepsake 的内部 id；首轮存档里还没有这批 keepsake，改名不影响旧档。
+
 ## 1. 交付范围与「第一版待反馈」
 - **第一版待反馈 = 第 1–4 条**（沈三、守剑人各一组二段线）。这 4 条的手感、旧账写法、代价力度若需改，后 16 条按同一口径回改。
 - 第 5–20 条为同一手感的续写，已一并落盘，不等反馈。
@@ -50,7 +55,7 @@
 ```
 条数 20
 场景分布 {"map":8,"sword":2,"forest":3,"realm":2,"plaza":3,"library":1,"gate":1}
-id 唯一 20
+id 唯一 20（`mx3_` 条目 20；4 个 keepsake 已改用 `mx3k_`，不计入）
 need keys visit_map,visit_sword,battle,visit_forest,herb,visit_realm,visit_plaza,copy,visit_gate
 npc shen,nvzi,xiao,qingwu,jiangyi,elder_03,lv_04,lv_02,w_09,w_12
 链数 10 二段数 10
@@ -142,4 +147,6 @@ pairs 10 pass true
 - 未改：`src/data_mind.js`、`src/life.js`、`src/scenes.js`、其它 ext、`dist/assets/public/发布脚本`
 - 分支：`deliver/M-04`
 - 代码提交：`73610a45e101ab5c60fbbcb3a47860b7d6862744`（`feat(M-04): +20 条第二/三幕长线链式心事`）
-- 报告提交：本文件所在提交（在代码提交之后）
+- 首轮核对修正提交：`ad37f36575eac9025a23ad07b9b7a06f9c983de6`（keepsake id 改 `mx3k_`，`mx3_` 条目回到 20）
+- 最终条数：**20 条 / 10 组**；`mx3_` 唯一 id 20；4 个 keepsake 用 `mx3k_`
+- 报告提交：本文件所在提交（在首轮修正提交之后）
