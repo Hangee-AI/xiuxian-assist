@@ -8044,9 +8044,12 @@ function ledgerRow(e) {
   const off = life.ledgerOffers(state, e) || {};
   const actBtn = (o, cls = 'ghost') => (o ? `<button class="btn ${cls} lg-act" data-lg-act="${o.key}" data-lg-id="${e.id}"${o.ok ? '' : ' disabled'} title="${o.note || ''}">${o.label}</button>` : '');
   const rolled = e.rolled ? ` · 已缓 ${e.rolled} 回` : '';
+  // 链账保护：回响卡没露面、又没到期时，「了结 / 以物抵」是灰的。
+  // 只置灰不给原因，玩家会以为是坏档，所以行内明写一句。
+  const chainLock = off.chainLock ? '<br><span style="color:#d8a35a;opacity:.8">链上的旧事还没找上门：等回响卡来过，或到期之后再了。</span>' : '';
   return `<div class="craft-row ledger-row"><div class="lg-main">
     <div class="row-head"><b>${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
-    <span style="opacity:.66">${e.note || kd.hint || ''}</span><br>
+    <span style="opacity:.66">${e.note || kd.hint || ''}</span>${chainLock}<br>
     <span style="opacity:.38">第 ${e.opened} 年记下 · 说好第 ${e.due} 年${verb}${rolled}</span>
     <div class="lg-acts">${actBtn(off.settle, 'gold')}${actBtn(off.barter)}${actBtn(off.roll)}${actBtn(off.refuse)}</div>
   </div><div class="lg-side">${e.who ? `<button class="btn ghost" data-person-jump="${e.who}">看看这人</button>` : ''}</div></div>`;
@@ -8086,7 +8089,7 @@ function panelLedger() {
     </div>`;
   return `<div class="panel-title">因果<span>欠、恩、仇、约——到了日子，人和事自己会来</span></div>
     ${viewHtml}
-    ${sum.n ? summary + moodLine + '<div class="panel-text" style="opacity:.45">每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉。</div>' + body : (doneN ? summary + moodLine : empty)}
+    ${sum.n ? summary + moodLine + '<div class="panel-text" style="opacity:.45">每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉。链上的旧事要等它先找上门，那之前「了结 / 以物抵」是灰的。</div>' + body : (doneN ? summary + moodLine : empty)}
     ${lostRow}
     <div class="panel-text" style="opacity:.4">账不是任务：没有「接取」这一步。你做了什么，它就记什么；每一条都能亲手处置——了结得问心，推掉业 +1、问心 −2%，过期也损问心。到期后宽限十二年，过了就散：仇会留下业，钱会回不来，人情会淡。</div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;

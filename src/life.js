@@ -4308,9 +4308,11 @@ export function ledgerSummary(state) {
 /* --------------------------- 账本可操作（账本 2.0） ---------------------------
  * 欠、恩、仇、约不只是记录：每一条挂着的事，都能在「因果」里亲手处置——
  *   了（提前了结，按类给代价/收获） · 以物抵（药/符 顶账） ·
- *   缓几年（延期，落一点人情，最多两次） · 推掉（赖账：业 +1、亲疏 −3、问心 −2%）。
+ *   缓几年（延期，落一点人情，最多两次） · 推掉（赖账：业 +1、亲疏 −8、问心 −2%）。
  * 清账得问心加成（每条 +1%，上限 +5%）；推掉或拖过期损问心（推掉 −2%、过期 −1%，上限 −6%）。
- * 问心直接进渡劫率（tribScore），并写进大限判词。 */
+ * 问心直接进渡劫率（tribScore），并写进大限判词。
+ * 链账保护：有回响卡的链，第一次回响露面之前不给「提前了结 / 以物抵」，
+ * 免得三幕线还没开始就被账本按钮吃掉；缓/推照旧（推掉仍要付代价）。 */
 export function ledgerMood(state) {
   const l = ensure(state);
   const done = Object.keys(l.ledgerDone || {}).length;
@@ -4322,6 +4324,31 @@ export function ledgerMood(state) {
   return { done, refused, lapsed, up, down, delta: up - down };
 }
 
+/* 这条账是不是「有回响的链账」。普通欠/恩/仇/约的 chain 可能等于 id，
+ * 但 LEDGER_RETURNS 里没有它，按非链账处理，行为完全不变。 */
+function ledgerChainReturns(e) {
+  const list = e && e.chain ? LEDGER_RETURNS[e.chain] : null;
+  return Array.isArray(list) && list.length ? list : null;
+}
+
+/* 链账是否已经露过面：第一次回响弹过（shown / chainSeen 记过年份），
+ * 或者已经挂到第二笔（stage >= 1）。缓几年会把 shown 重置成 -99，
+ * 所以另记一个 chainSeen 年份，别让「缓过」把保护又打开。 */
+function ledgerChainSeen(e) {
+  if (!ledgerChainReturns(e)) return true;
+  const seen = Number(e.chainSeen);
+  if (Number.isFinite(seen) && seen >= 0) return true;
+  const shown = Number(e.shown);
+  if (Number.isFinite(shown) && shown >= 0) return true;
+  return Math.floor(Number(e.stage) || 0) >= 1;
+}
+
+/* 链账在到期之前、第一次回响露面之前，不允许「提前了结 / 以物抵」。
+ * 到期之后按常规可结（Q7：不跟「债主上门」抢那一面）。 */
+function ledgerChainLocked(l, e) {
+  return !!e && l.year < e.due && !ledgerChainSeen(e);
+}
+
 /** 这条账现在能怎么动：了结要给什么/收什么、以物抵有没有货、能不能缓/推。UI 与执行共用一份。 */
 export function ledgerOffers(state, e) {
   const l = ensure(state);
@@ -4331,6 +4358,7 @@ export function ledgerOffers(state, e) {
   const tools = l.lingshi || 0;
   const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0);
   const rolled = e.rolled || 0;
+  const chainLock = ledgerChainLocked(l, e);
   let settle;
   if (e.kind === 'debt') {
     settle = { key: 'settle', label: `催还（灵石 +${amount + (due ? 1 : 0)}）`, ok: true, note: due ? '到期了，本息一起收' : '提前催账，落一点人情' };
@@ -4343,11 +4371,19 @@ export function ledgerOffers(state, e) {
     const cost = 1 + amount;
     settle = { key: 'settle', label: `践约（灵石 −${cost}）`, ok: tools >= cost, note: '提前把说好的事办了' };
   }
+  if (chainLock) {
+    settle.ok = false;
+    settle.note = '链上的旧事还没找上门：等回响卡来过，或到期之后再了。';
+  }
   return {
     settle,
-    barter: { key: 'barter', label: '以物抵（药/符 −1）', ok: have >= 1, note: '拿一味药或一张符顶了这一笔' },
+    barter: {
+      key: 'barter', label: '以物抵（药/符 −1）', ok: have >= 1 && !chainLock,
+      note: chainLock ? '链上的旧事还没找上门：等回响卡来过，或到期之后再抵。' : '拿一味药或一张符顶了这一笔',
+    },
     roll: { key: 'roll', label: `缓几年（到第 ${e.due + 4} 年）`, ok: !due && rolled < 2, note: '往后推四年，落一点人情；最多缓两回' },
-    refuse: { key: 'refuse', label: '推掉（业 +1）', ok: true, note: '赖账：业 +1、亲疏 −3、问心 −2%' },
+    refuse: { key: 'refuse', label: '推掉（业 +1）', ok: true, note: '赖账：业 +1、亲疏 −8、问心 −2%' },
+    chainLock,
   };
 }
 
@@ -4359,6 +4395,11 @@ export function ledgerAct(state, id, act) {
   const who = e.name || '那个人';
   const amount = Math.max(1, e.amount || 1);
   const due = l.year >= e.due;
+  // 与 ledgerOffers 同一道闸：链账没露过面、又没到期，先在面板上置灰；
+  // 这里再拦一次，避免直接调用 / 老 UI 绕过按钮把链故事提前吃掉。
+  if ((act === 'settle' || act === 'barter') && ledgerChainLocked(l, e)) {
+    return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再了。' };
+  }
   if (act === 'settle') {
     if (e.kind === 'debt') {
       const gain = amount + (due ? 1 : 0);
@@ -4416,10 +4457,10 @@ export function ledgerAct(state, id, act) {
     return { ok: true, msg: `往后推了四年（第 ${e.due} 年到期）。` };
   }
   if (act === 'refuse') {
-    if (e.who) addFavor(state, e.who, -3);
+    if (e.who) addFavor(state, e.who, -8);
     ledgerSettle(state, e.id, 'refused');
     log(state, 'evil', `你推掉了${who}那笔账。红线松了一下，但没断。`, e.who);
-    return { ok: true, msg: '推掉了。业 +1，问心损了一分。' };
+    return { ok: true, msg: '推掉了。业 +1，亲疏 −8，问心损了一分。' };
   }
   return { ok: false, msg: '不认得这个动作。' };
 }
@@ -4446,6 +4487,9 @@ export function ledgerEventFor(state, sceneId) {
   const card = list[stage];
   if (!card) return null;
   e.shown = l.year;
+  // 链账第一次露面：留一个年份给 ledgerOffers 解锁「提前了结」。
+  // 缓几年会把 shown 重置成 -99，chainSeen 不清，免得一缓又锁回去。
+  e.chainSeen = l.year;
   const kd = LEDGER_KINDS[e.kind] || {};
   return {
     id: `lg_${e.id}_${stage}`,
