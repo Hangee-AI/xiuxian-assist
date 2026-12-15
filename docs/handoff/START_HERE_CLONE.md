@@ -4,21 +4,26 @@
 
 ## 0. 你拿到的是什么
 
-- 源码仓库（**私有**）：`Hangee-AI/xiuxian-src`
-- **协作分支：`assist`** —— 轻量快照（约 30 MB）：只含 `src/`、`scripts/`、`docs/`、入口 HTML 与配置文件；**不含**美术/视频/模型素材、`dist/` 构建产物、`public/`、`dist-share/`、Android 商店包、keystore、token。
+- **公开只读镜像（推荐，直接克隆）**：`https://github.com/Hangee-AI/xiuxian-assist` —— `main` 与 `assist` 两个分支同内容（约 10 MB 源码树，实际下载几 MB）。
+- 私有源码仓库（可写、给有权限的协作者/集成人）：`Hangee-AI/xiuxian-src`，同名 `assist` 分支内容相同。
+- **快照内容**：只含 `src/`、`scripts/`、`docs/`、入口 HTML 与配置文件；**不含**美术/视频/模型素材、`dist/` 构建产物、`public/`、`dist-share/`、Android 商店包、keystore、token。已扫描无密钥/账号信息。
 - 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ **尚未实机验收的账本 2.0 改动**（`src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`，由 K-01 收尾）＋ 本批多助手脚手架（`src/data_ledger_ext2.js / ext3.js` 已建好并接线）。
 - 完整工作区（素材、构建、发布脚本、截图）在 lead 本地。**你不需要它**：内容 / 文档 / 审计任务只读 clone 里的源码与文档就能做；构建、实机验证、发布由 lead（或用户指定的集成人）做。
 
 ## 1. 克隆
 
 ```bash
-git clone -b assist --depth 1 https://github.com/Hangee-AI/xiuxian-src.git lingxu
+# 公开镜像（无需 GitHub 登录/令牌；推荐）
+git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu
 cd lingxu
 ```
 
-- 仓库是私有的：你的 AgentTeam 需要绑定有权限的 GitHub 账号（Hangee-AI 或协作者）。
-- 如果 GitHub 443 连不上，改用 SSH-over-443：`git clone -b assist --depth 1 ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-src.git lingxu`
-- 两者都不行：把报错发给用户 → 由 lead 提供公开去敏镜像或文件包。
+- 公开镜像**只读**（你没有 push 权限）：交付走 §4 的第 2 种（把改好的完整文件 + 报告交给用户），或由用户把改动转给 lead。
+- 若你的环境能访问私有库且有写权限（Hangee-AI 或协作者账号）：`git clone -b assist --depth 1 https://github.com/Hangee-AI/xiuxian-src.git lingxu`，可 `git push origin assistant/<ID>` 交付分支。
+- 如果 HTTPS 连不上 GitHub，改用 SSH-over-443：
+  - 公开镜像：`git clone -b main --depth 1 ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-assist.git lingxu`（需 GitHub 账号）
+  - 私有库：`git clone -b assist --depth 1 ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-src.git lingxu`
+- 首次克隆可能较慢（从部分网络走 SSH 约 3~5 分钟；HTTPS 通常更快）；`--depth 1` 请保留。克隆失败把报错发给用户 → 由 lead 处理。
 - 克隆后开自己的分支：`git switch -c assistant/<你的任务编号>`（例：`assistant/c-01`）。
 
 ## 2. 只改你负责的文件

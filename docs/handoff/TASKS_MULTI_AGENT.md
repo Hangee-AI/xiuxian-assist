@@ -2,12 +2,12 @@
 
 > 2026-12-15 12:45 · lead
 > 开工前先读：`docs/handoff/START_HERE_CLONE.md`（克隆/分支/交付）→ `docs/COLLAB_BRIEF_FOR_ASSISTANT.md`（红线/文风/报告模板）→ 本页你的任务卡。
-> 所有任务都基于 `assist` 分支（轻量快照：src + scripts + docs + 入口 HTML）。
+> 所有任务都基于轻量快照（**公开只读镜像** `https://github.com/Hangee-AI/xiuxian-assist` 的 `main` 分支；私有库 `xiuxian-src` 的 `assist` 分支同内容）。
 > 每个任务 = 一个助手独立负责一组文件；**互不重叠、可同时开工**。构建、实机验证、合并、发布由 lead（或用户指定的集成人）做。
 
 ## 0. 总则
 
-- 分支与流程：`git clone -b assist …` → `git switch -c assistant/<ID>` → 只改你负责的文件 → 自检 → commit → push `assistant/<ID>`（或交完整文件 + 报告）→ 让用户转告 lead。
+- 分支与流程：`git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu`（或私有库 `-b assist`）→ `git switch -c assistant/<ID>` → 只改你负责的文件 → 自检 → commit → 有写权限就 push `assistant/<ID>`；公开镜像没有写权限，交完整文件 + 报告给用户 → 让用户转告 lead。详见 `START_HERE_CLONE.md`。
 - 报告统一写 `docs/handoff/REPORT_<ID>.md`（模板见 COLLAB_BRIEF §8）；完成后给用户 3 行话：已交什么 / 自检结果 / 需要 lead 定什么。
 - **不要动**别人的文件（尤其 `src/data_ledger.js`、`src/life.js`、`src/scenes.js`、`scenes.html`、`index.html`、`src/main.js`、`scripts/publish.sh`、`scripts/release-check.mjs`、`dist*/`、`public/`、`assets/`、`art-refs/`、`android-app/`、`.publish-token`）。
 - 不要跑 `publish.sh` / `build-*` / `vite` / `release-check`（clone 里没有 dist、素材、node_modules）；自检用 `node --check` + 各卡指定脚本。
