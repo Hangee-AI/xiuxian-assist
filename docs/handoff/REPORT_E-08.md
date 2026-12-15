@@ -169,4 +169,4 @@ scenes {"map":6,"realm":6,"tribulation":6,"forest":6}
 
 - 分支：`deliver/E-08`（从 `origin/main` 的 `acc01e5` 切出，本轮在既有 tip 上补 commit）
 - 仅推 `deliver/E-08`，不推 `main`，不 force；token 未落盘。
-- 内容 commit：见 `git log -1 --format=%h`（本报告回填提交紧随其后）
+- 内容 commit：`b27be49`（24 张；本报告回填提交紧随其后）
