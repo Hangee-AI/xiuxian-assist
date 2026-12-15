@@ -1,7 +1,7 @@
 # REPORT_P-15 · 全站措辞/口径一致性（只报不改）
 
 > 2026-12-15 · 发行包装助手 · 卡：P-15（W3）
-> 分支：`deliver/P-15` · commit：`9d38772`
+> 分支：`deliver/P-15` · 交付提交：`d46f3e0`（最终 HEAD 见推送记录）
 > 基线：`acc01e5`（公开镜像 `main`）
 > 交付文件：`docs/packaging/P-15-consistency.md`（完整核对与替换表）、本报告。
 > 未改：`src/`、`README.md`、`index.html`、`app-version.json`、`package.json`、发布脚本、`dist/assets/public`。
