@@ -1,6 +1,17 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
-> 2026-12-15 19:45 · lead
+> 2026-12-15 16:20 · lead
+
+## W3 已发布（16:20）· 45 张卡 · 基线 4523452
+
+- W1/W2 首轮 53 张卡已全部交付并合入（`be83722`）；K-01 已上线 `7947bab`（标题页 `0.1.0`）；`K-01R` 收尾两项返工（推掉好感 −8、链账保护、测试入库）。
+- **W3 派单：`docs/handoff/TASKS_WAVE3.md`（45 张）**：C-10~C-15、E-06~E-09、M-04~M-05、N-06~N-08、S-06~S-10、A-11~A-15、P-15~P-19、K-01R + K-04~K-17。W3 目标约占剩余 backlog 的 45–55%（+8 万字、+68 事件、+36 心事、+8 人物、+6 链、12 类结局、主线 2.0 接线、K 线 14 张）。
+- 已建好并接线（写入即生效）：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`；`scripts/validate-content.mjs` 已加全部 W3 前缀族；`node scripts/validate-content.mjs` → ERROR 0（WARN 2 旧账）。
+- 交付：`deliver/<ID>` 分支到公开镜像（或 zip → `inbox/`）；每卡 `docs/handoff/REPORT_<ID>.md`；先交样板（第一条链 / 前 10 张事件 / 前 4 条心事）；不推 `main`、不跑构建。
+- K 轨顺序：K-01R → K-04 → K-05 → K-13 → K-10 → K-11 → K-12 → K-07 → K-08 → K-09 → K-15 → K-17；K-06/K-14/K-16 可并行（K-06/K-16 与 lead 配对）。
+- 派单建议与覆盖核对：`TASKS_WAVE3.md` §7 / §9。
+
+## K-01 验收通过（15:45）· 已合入并发布
 
 ## K-01 验收通过（15:45）· 已合入并发布
 

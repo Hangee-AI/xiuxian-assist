@@ -133,3 +133,11 @@ node scripts/sim-events.mjs 40             # 事件池冒烟
 ```
 
 报告里贴 `validate-content` 的原始输出（至少贴汇总行与所有 ERROR/WARN）。
+
+## 9. W3 新增校验族（2026-12-15 16:20 已接线）
+
+- 事件：`src/data_events_ext4..7.js` → `EVENTS_EXT4..7`，id 前缀 `a2e4_`..`a2e7_`（`ext7` W3 备用）。
+- 心事：`src/data_mind_ext3.js`/`ext4.js` → `MINDS_EXT3/4`，id 前缀 `mx3_`/`mx4_`。
+- 账本：`src/data_ledger_ext10..15.js` → `LEDGER_OPENERS_EXT10..15` / `LEDGER_RETURNS_EXT10..15`（openers id `^lg_[a-z0-9]+_open$`；续链规则同前）。
+- 人物：`src/data_people_ext.js`（N-06，4 新人物）、`src/data_people_ext2.js`（N-07，4 新人物）→ 校验器尚不单独校验 PEOPLE_EXT（人物卡自检用 `node --input-type=module -e "import * as life from './src/life.js'; console.log(Object.keys(life.PEOPLE).length, life.PEOPLE_ORDER.length)"`，W3 完成后应为 36 / 15）。
+- 已跑过：`node scripts/validate-content.mjs` → ERROR 0 · WARN 2（旧账）；W3 卡写入后应保持 ERROR 0。

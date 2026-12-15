@@ -66,20 +66,17 @@ node scripts/audit-story.mjs             # 故事审计
 - K-03 交付后会有 `node scripts/validate-content.mjs`（事件/心事/链/人物统一校验）——届时每张内容卡都跑它。
 - 没有 Node / 跑不动：照常产出，报告写「未实际运行」+ 你人工核对了什么（字段/条数/id/数值/need key）。
 
-## 6. 当前任务池与解锁（摘要，详见 BACKLOG.md）
+## 6. 当前任务池与解锁（摘要，详见 `TASKS_WAVE3.md` 与 `BACKLOG.md`）
 
-- **已解锁（第 1 波 16 卡）**：C-01~C-03（ext1~3）、E-01、M-01、N-01、S-01、A-01、A-02、P-01~P-05、K-01、K-02。
-- **已解锁（第 2 波 · 内容/审计/设计/包装 · 新 stub 已建好）**：
-  - C-04~C-09 → `src/data_ledger_ext4.js`~`ext9.js`（已接线，写入即生效）
-  - E-02~E-04 → `src/data_events_ext.js` / `ext2.js` / `ext3.js`（已接线进 `EVENTS`）；E-05 审计
-  - M-02~M-03 → `src/data_mind_ext.js` / `ext2.js`（已接线进 `MINDS`）
-  - N-02~N-05 → `src/data_people.js`（**串行**：同时间只派一人；一人可一天连做）
-  - S-02~S-05（设计/大纲文档，新建 `docs/lore/`）
-  - A-03~A-10（审计报告）
-  - P-06~P-14（包装/发行文档）
-  - K-03 → `scripts/validate-content.mjs` + `docs/handoff/VALIDATE.md`（内容校验工具，独立可做）
-- **待 K-01 合并后解锁（代码线）**：K-04~K-15（见 BACKLOG；每张有依赖；K-06 与 lead 配对；K-14/K-15 依赖 K-02）。
-- **说明**：第 1 波里 K-01 由代码助手做；其合并前，**不要**改 `src/life.js`/`src/scenes.js`/`scenes.html`/`release-check.mjs`。账本 2.0 WIP 已在快照里（`wip(账本2.0)`），K-01 只需审查+测试+修 bug，别推倒重写。
+- **W1/W2（53 卡）已交付并合入**（`be83722`）；K-01 上线 `7947bab`（标题页 `0.1.0`）。
+- **W3 已发布（基线 `4523452`）· 45 张卡 · 当前唯一派单表 = `TASKS_WAVE3.md`**：
+  - 内容：C-10~C-15 → `data_ledger_ext10..15.js`；E-06~E-08 → `data_events_ext4..6.js`（`ext7` 备用）；E-09 审计；M-04/M-05 → `data_mind_ext3/4.js`；N-06/N-07 → `data_people_ext.js`/`ext2.js`（N-08 后做）。
+  - 设计：S-06~S-10（`docs/lore/*` 新建）。
+  - 审计：A-11~A-15（`docs/handoff/REPORT_A-*.md`）。
+  - 包装：P-15~P-19（`docs/packaging/P-15..19-*.md`）。
+  - 代码：**K-01R → K-04 → K-05 → K-13 → K-10 → K-11 → K-12 → K-07 → K-08 → K-09 → K-15 → K-17**（串行，一张合并后再开下一张）；K-06/K-14/K-16 可并行（K-06/K-16 与 lead 配对）。
+- 已建好并接线（**写入即生效**）：W3 的 ext 文件与校验前缀族；`node scripts/validate-content.mjs` → ERROR 0。不要改 `src/life.js`/`src/scenes.js` 去接线。
+- 说明：先交样板（第一条链/前 10 张事件/前 4 条心事）；内文/审计/包装可并行；K 轨不要与其他 K 抢同一文件。
 
 ## 7. lead 的每日检查（用户/lead 用；助手不用管）
 

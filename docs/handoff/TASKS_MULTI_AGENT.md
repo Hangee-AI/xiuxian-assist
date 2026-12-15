@@ -1,5 +1,7 @@
 # 《灵墟》多助手任务板（克隆协作版）
 
+> **2026-12-15 16:20 更新：W1/W2 共 53 张卡已交付并合并；当前派单请看 `TASKS_WAVE3.md`（45 张，基线 4523452）。本页仅保留作旧卡参考。**
+
 > 2026-12-15 12:45 · lead
 > 开工前先读：`docs/handoff/START_HERE_CLONE.md`（克隆/分支/交付）→ `docs/COLLAB_BRIEF_FOR_ASSISTANT.md`（红线/文风/报告模板）→ 本页你的任务卡。
 > 所有任务都基于轻量快照（**公开只读镜像** `https://github.com/Hangee-AI/xiuxian-assist` 的 `main` 分支；私有库 `xiuxian-src` 的 `assist` 分支同内容）。

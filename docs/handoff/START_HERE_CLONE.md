@@ -80,3 +80,11 @@ cd lingxu
 - lead 侧：`git fetch` → 看 `deliver/*` 分支 → 逐卡验收 → 合入 → 构建/实机/发布 → `docs/handoff/receipts/R-<ID>.md` → 推 `main`/`assist` 回镜像；次日你 `git fetch` 可见回执。
 - 备选（无 token / 网络受限）：仍可把 zip 放自己的产物空间 → 用户下载 → `lingxu/inbox/`（lead 会处理）。
 - **首轮已交但未到 lead 手上的 53 张卡**：拿到 token 后请**优先把 K-01 推成 `deliver/K-01`**（其余按 `deliver/<ID>` 或 `deliver/batch-w2`），内容不用重写。
+
+## 9. W3 派单已发布（2026-12-15 16:20 起；当前唯一派单表 = TASKS_WAVE3.md）
+
+- 基线：`4523452`（公开镜像 `main`/`assist` 已同步）；W1/W2 的 53 张卡已合并（`be83722`）；K-01 已上线 `7947bab`（标题页 `0.1.0`）。
+- **W3 = 45 张卡**：C-10~C-15、E-06~E-09、M-04~M-05、N-06~N-08、S-06~S-10、A-11~A-15、P-15~P-19、K-01R + K-04~K-17。**加锁/解锁、依赖、数量、验收全部以 `TASKS_WAVE3.md` 为准**；`TASKS_MULTI_AGENT.md` 只作旧卡参考。
+- 已建好并接线的 W3 文件（**写入即生效**，不要改 `src/life.js`/`src/scenes.js` 接线）：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`。校验工具已加 W3 前缀族。
+- 先读顺序：本页 → `TASKS_WAVE3.md` 里你那张卡 → `CLOUD_OPS.md` §3/§5 → `RULINGS_2026-12-15.md`（口径）→ 你的轨道参考文件（卡里写明）。
+- 交付仍是 `deliver/<ID>` 分支到公开镜像（或 zip → `inbox/`）；每卡 `docs/handoff/REPORT_<ID>.md`；**先交样板**；不推 `main`；不跑构建/发布。K 轨按 `TASKS_WAVE3.md` §6 顺序串行。
