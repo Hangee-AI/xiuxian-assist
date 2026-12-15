@@ -1,7 +1,7 @@
 # REPORT_M-01 · 心事 +36 条（MINDS 57 → 93）
 
 > 2026-12-15 · 助手 灵虚333 · 分支 `assistant/M-01`（基于公开镜像 `main` @ `c27b90c`）
-> 只改 `src/data_mind.js`；本报告为新增文档。未跑 build / vite / release-check / publish / 未 push。
+> 只改 `src/data_mind.js`；本报告为新增文档。未跑 build / vite / release-check / publish；交付走 `deliver/w1-M01` 分支（不推 main/assist、不 force）。
 
 ## 给用户的三行话
 
@@ -248,7 +248,7 @@ OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
 
 ## 8. 未做的事
 
-- 未跑 `build-*` / `vite` / `release-check` / `publish.sh`，未部署，未 `push`（公开镜像无写权限）。
+- 未跑 `build-*` / `vite` / `release-check` / `publish.sh`，未部署；只推了自己的 `deliver/w1-M01` 分支（未推 main/assist、未 force、未把 token 写进任何文件）。
 - 未实机抽卡：clone 无 `dist/`、素材、`node_modules`，无法起页面；「场景口被叫住」的观感请 lead 构建后抽 2–3 处（建议先抽 `mx_nvzi_row3`、`mx_xiao_thunder`、`mx_shen_letter`）。
 - 未做 300 世触达/密度统计（属 A-01）；未改 `MIND_MAX`、未调权重曲线。
 - 未给新增条目加 `chain` / `after` / `next` / `party` / `keepsake`（见 §6-④）。
