@@ -6336,9 +6336,11 @@ export const STORY = [
     ],
   },
   {
-    id: 's06_zhao', at: 28, act: 2, sig: true, scene: 'plaza', art: 'a_01.png', who: '赵阈',
+    id: 's06_zhao', at: 28, act: 2, sig: true, scene: 'plaza', art: 'a_01.png', who: '赵阈', goneOk: true,
     title: '赵阈不高兴',
-    body: '赵阈赢了大比，内门给他换了新剑。剑很亮，他却横在膝盖上，像嫌它沉。「他们把我的名字记在册子上了。」',
+    body: (s) => (isGone(ensure(s), 'zhao')
+      ? '赵阈赢大比那年，把新剑横在膝盖上，说他们把他的名字记在册子上了。后来他走了，这句话你还记得。'
+      : '赵阈赢了大比，内门给他换了新剑。剑很亮，他却横在膝盖上，像嫌它沉。「他们把我的名字记在册子上。」'),
     opts: [
       { t: '问他什么册子', res: '他抬头看你，忽然笑了一下：「你也会被记上的。你信不信。」',
         fx: (s) => { setFlag(s, 'book2'); bond(s, 'zhao', 1); log(s, 'omen', '赵阈说：他们把我的名字记在册子上了。', 'zhao'); } },
@@ -6347,7 +6349,7 @@ export const STORY = [
     ],
   },
   {
-    id: 's07_stele', at: 31, act: 2, sig: true, scene: 'sword',
+    id: 's07_stele', at: 31, act: 2, sig: true, noStale: true, scene: 'sword',
     title: '剑碑最上面那一行',
     body: '剑碑上刻满了名字，大多磨平了。最上面那一行也被磨过，可你伸手摸的时候，摸到笔画底下还有凹痕——那是个很长的名字。',
     opts: [
@@ -6395,7 +6397,7 @@ STORY.push(
     ],
   },
   {
-    id: 's11_book', at: 45, act: 3, sig: true, scene: 'library',
+    id: 's11_book', at: 45, act: 3, sig: true, noStale: true, scene: 'library',
     title: '批注是你自己的字',
     body: '藏经阁最里面那本册子，空白处写满了批注。字迹跟你自己一模一样，连写「道」字最后一捺的习惯都一样。落款是六十年前。',
     opts: [
@@ -6406,7 +6408,7 @@ STORY.push(
     ],
   },
   {
-    id: 's12_cave', at: 47, act: 3, sig: true, scene: 'realm',
+    id: 's12_cave', at: 47, act: 3, sig: true, noStale: true, scene: 'realm',
     title: '秘境里那个人',
     body: '进秘境第三层，阵里坐着一个人。他抬起头，是你的脸。「你也来了。」他说，「我当年也这样问。」',
     opts: [
@@ -6417,7 +6419,7 @@ STORY.push(
     ],
   },
   {
-    id: 's13_truth', at: 52, act: 3,
+    id: 's13_truth', at: 52, act: 3, goneOk: true, noStale: true,
     title: '山底下有东西',
     body: '掌门带你去后山。井口冒着白气，很暖。「山要枯了。」他说，「六十年填一个人。填进去的是道行，也是命。乙字第七，该你了。」',
     opts: [
@@ -6483,7 +6485,7 @@ STORY.push(
     ],
   },
   {
-    id: 's17_well', at: 69, act: 4,
+    id: 's17_well', at: 69, act: 4, noStale: true, goneOk: true,
     when: (s) => !!(s.tribulation && s.tribulation.ok) && (ensure(s).realm || 0) >= 1,
     title: '井口的风',
     body: '后山那口井又开始冒白气了。掌门老了，站在井边要人扶。他没有看你，只说：「今年的名单，还没定。」',
@@ -6495,10 +6497,25 @@ STORY.push(
         fx: (s) => { const l = ensure(s); setFlag(s, 'well_seal'); gainMerit(s, 30); l.karma = Math.max(0, (l.karma || 0) - 1); log(s, 'deed', '你把井口封了，没让山门再往下填人。'); } },
       { t: '走开', res: '你沿着来路往回走。风从井口追上来，掀了一下你的衣角，没再跟。',
         fx: (s) => { setFlag(s, 'well_walk'); log(s, 'omen', '井口的风从你身边过去，你没有停。'); } },
+      { t: '守下去', res: '你把行李搬到井边。白气从脚边往上冒，像有人在下面呼吸。',
+        fx: (s) => { setFlag(s, 'well_guard'); log(s, 'deed', '你没有再上台。你在井口坐了下来。'); } },
     ],
   },
   {
-    id: 's18_last', at: 75, act: 4,
+    id: 's19_heir', at: 73, act: 4, noStale: true,
+    title: '来问你怎么活的人',
+    body: '下一辈的孩子站在门口，问你：这一世怎么活的。他手里没有纸，也没有笔，就那么站着等。',
+    opts: [
+      { t: '说给他听', res: '你说了半个时辰。他记住的，只有你哪一年没吃饭。',
+        fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '有个孩子来问你这一世怎么活的。你说给他听。'); } },
+      { t: '写下来', res: '你写了三页。写到第四页，笔停了——那一页的事，还不到他能看的时候。',
+        fx: (s) => { setFlag(s, 'heir'); ensure(s).wu += 1; log(s, 'deed', '你把这一世写下来，留给了后来的人。'); } },
+      { t: '不说', res: '你说：没什么好说的。他站了一会儿，走了。',
+        fx: (s) => { log(s, 'omen', '有个孩子来问你这一世怎么活的。你没说。'); } },
+    ],
+  },
+  {
+    id: 's18_last', at: 75, act: 4, noStale: true, goneOk: true,
     title: '最后一夜',
     body: '山门安静，灯一盏一盏灭下去。你数了数，还剩三盏。',
     opts: [
@@ -6508,6 +6525,8 @@ STORY.push(
         fx: (s) => { setFlag(s, 'last_give'); gainMerit(s, 30); log(s, 'deed', '最后一夜，你把名字留给了别人。'); } },
       { t: '什么都不留', res: '你把灯一盏一盏吹灭，最后坐在黑暗里，听山里的风。',
         fx: (s) => { setFlag(s, 'last_none'); log(s, 'omen', '最后一夜，你什么也没有留下。'); } },
+      { t: '把最后一盏灯留给守台老人', res: '老人接过灯，没抬头。第二天他没来，火钳留在石头上。',
+        fx: (s) => { setFlag(s, 'lamp_keeper'); log(s, 'deed', '最后一夜，你把灯留给了守台老人。'); } },
     ],
   },
 );
@@ -6530,7 +6549,9 @@ export function nextBeat(state) {
     if (namesGone(l, b)) { st.seen[b.id] = 1; continue; }
     // 陈年旧幕：闭关、坐忘一跳几十年，开头的戏不该拖到临死才补给他。
     // 只留最后一幕做兜底（上台前那一夜），其余过期的一律不再补，免得临死涌一堆。
-    if (l.year - b.at > 12) {
+    // 标了 noStale 的骨架幕（真相、井口、最后一夜、传承）不在此列：
+    // 它们决定 resolve / 井 / 灯 / 传，过期也必须补上，否则结局只能落到「无名」。
+    if (l.year - b.at > 12 && !b.noStale) {
       if (b === STORY[STORY.length - 1]) stale = b;
       continue;
     }
@@ -6548,24 +6569,42 @@ export function nextBeat(state) {
 export const storyDone = (state) => Object.keys(ensure(state).story.seen).length >= STORY.length;
 
 /* ============================== 结局 ============================== */
-/* 六种结局：碑、还、推、回、无名、雷。由你做的事决定，不由运气。 */
+/* 十二种结局（S-04 / S-06 口径）：碑、还、推、回、无名、雷、出、账、井、灯、魔、传。
+   前十一类由 endingOf 返回，「传」走大限页（scenes.js showDeath），不进这里。
+   判定顺序就是设计：越靠前越重，先短路。 */
 export function endingOf(state, ok) {
   const r = endingOfBase(state, ok);
   // 第二次登台才站住的人：结局里得看得见这一次。
   if (ok && state.tribulation && state.tribulation.retried) {
     r.lines = [...r.lines, '这道雷，你站了两次才站住。第二次，没有人替你数。'];
   }
-  const lEnd = ensure(state);
-  const dueEnd = (lEnd.ledger || []).filter((e) => lEnd.year >= e.due).length;
-  const moodEnd = ledgerMood(state);
-  // 「出」是走出山门那一种，没有登台、没有雷；这两句只对渡劫的结局说。
-  if (r.key !== 'out') {
-    if (dueEnd) r.lines = [...r.lines, `账上还有 ${dueEnd} 笔账到了日子没清。你带着它们上的台。`];
-    if (moodEnd.refused) r.lines = [...r.lines, `你亲手推掉过 ${moodEnd.refused} 笔账。山不催，雷记得。`];
+  // 清账不额外给奖励，只在碑上留一句：他清掉的账，比刻上去的名字多。
+  if (r.key === 'stele' && ledgerMood(state).done > 0) {
+    r.lines = [...r.lines, '你清掉的账，比刻上去的名字多。'];
   }
   const extra = pathEpitaph(state);
   if (extra.length) r.lines = [...r.lines, ...extra.slice(0, 2)];
   return r;
+}
+
+/* 账没清：推掉过 1 笔、拖过期 1 笔，或到期 2 笔。只读现有字段，不再二次扣数值。 */
+function dirtyOf(state) {
+  const l = ensure(state);
+  const due = (l.ledger || []).filter((e) => l.year >= e.due).length;
+  const m = ledgerMood(state);
+  return {
+    due,
+    refused: m.refused,
+    lapsed: m.lapsed,
+    dirty: m.refused >= 1 || m.lapsed >= 1 || due >= 2,
+  };
+}
+
+/* 邪门路线：丹/符/阵任意一门走到 dark。只读 craft，不 import craft.js。 */
+function darkTrackOf(state) {
+  const c = ensure(state).craft;
+  if (!c || !c.paths) return false;
+  return ['dan', 'fu', 'zhen'].some((p) => c.paths[p] && c.paths[p].track === 'dark');
 }
 
 function endingOfBase(state, ok) {
@@ -6597,6 +6636,45 @@ function endingOfBase(state, ok) {
         '你想起山门口那句「今年满了」。',
         '你想起自己写名字的时候，写得小了一点。',
         tail,
+      ],
+    };
+  }
+
+  // 守井 / 接灯：不是「没上去」，是把上不上去这件事放下了。
+  if (f.well_guard) {
+    return {
+      key: 'well',
+      title: '井',
+      lines: [
+        '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
+        '山门后来换了三任掌门。名册上你的那一页，一直空着。',
+        '有人问你下面有什么。你说：有名字。',
+        '他等你往下说，你没有。',
+      ],
+    };
+  }
+  if (f.lamp_keeper) {
+    return {
+      key: 'lamp',
+      title: '灯',
+      lines: [
+        '守台老人走的那年，把火钳留给了你。柄被手磨细了一圈。',
+        '你开始数纸。数到第七个名字，你停下来，念了一遍。',
+        '后来上台的人不认识你，只知道台边有个烧纸的。',
+        '纸不够了，那个烧纸的会自己带。',
+      ],
+    };
+  }
+
+  if (res === 'up' && (Number(l.karma) || 0) >= 6 && darkTrackOf(state)) {
+    return {
+      key: 'demon',
+      title: '魔',
+      lines: [
+        '雷落下来，到你头顶三寸的地方，拐了个弯。',
+        '碑上刻了你的名字。刻字的人第二天病了，说不记得刻过。',
+        '山门没有赶你走。只是从那年起，丹房的炉子总在夜里自己响。',
+        '账还在。只是不再有人来收。',
       ],
     };
   }
@@ -6638,6 +6716,24 @@ function endingOfBase(state, ok) {
     };
   }
   if (res === 'up') {
+    const d = dirtyOf(state);
+    if (d.dirty) {
+      const last = d.refused
+        ? `你亲手推掉过 ${d.refused} 笔账。山不催，雷记得。`
+        : d.due >= 2
+        ? `${d.due} 笔账到了日子没清。你带着它们上的台。`
+        : '有几笔账，你没推，也没还，就那么过期了。';
+      return {
+        key: 'bound',
+        title: '账',
+        lines: [
+          '雷散了。你站在台上，听见山下有人在数你欠过谁。',
+          '碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。',
+          '后来很多年，你每年腊月都下山一趟。去了谁家，你不说。',
+          last,
+        ],
+      };
+    }
     return {
       key: 'stele',
       title: '碑',
@@ -6660,6 +6756,23 @@ function endingOfBase(state, ok) {
     ],
   };
 }
+
+/* 大限页的第十二类「传」：没上台、寿终，且有人接着活。scenes.js 的 showDeath 用它。 */
+export function heirEnding(state) {
+  const l = ensure(state);
+  const f = l.story.flags || {};
+  const alive = !!(l.disciple && l.disciple.alive);
+  if (!f.heir && !alive) return null;
+  const d = dirtyOf(state);
+  const lines = [
+    '你死在腊月。徒弟把你那半亩地翻了一遍，种上你去年留下的药种。',
+    '名册上你的那一页空着。徒弟在旁边写了一行：此人教过我握剑。',
+    '山门没有给你立碑。后来有人在剑冢的石头上，看见你教过的那一式。',
+    d.dirty ? '你没还完的账，徒弟不知道。知道了也还不上。' : '你这一世的账，到这一页就算翻过去了。',
+  ];
+  return { key: 'heir', title: '传', lines };
+}
+
 
 /* ============================== 门后 ============================== */
 /* 化神不是终点，是「门后」。条件齐了，后山那扇门会开一次：

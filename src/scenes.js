@@ -4043,7 +4043,9 @@ function panelTribulation() {
       <button class="btn ghost" data-close>收起（Esc）</button>`;
     }
     const end = life.endingOf(state, true);
-    return `${cgBanner('end_' + end.key, 210)}
+    // 新五类还没出 CG：按 S-04 §5.2 的兜底映射，别让结局页空图。
+    const CG_ALT = { bound: 'end_stele', well: 'end_return', lamp: 'end_stele', demon: 'end_thunder', heir: 'death' };
+    return `${cgBanner(CG_ALT[end.key] || 'end_' + end.key, 210)}
       <div class="panel-title">渡劫台 · ${end.title}</div>
       <div class="end-lines">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
       <div class="tb-rank" style="margin-top:18px">${r.name}</div>
@@ -6484,18 +6486,27 @@ function showDeath() {
     codex.record(state, 'endings', 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
     return showDeparture();
   }
+  // 第十二类「传」：没上台、寿终，且有人接着活（收徒出师或 q2_34 写下来）。
+  const heir = !l.tribulation && l.year >= (l.span || 0) ? life.heirEnding(state) : null;
+  if (heir) codex.record(state, 'endings', 'heir');
   const r = life.rankOf(state);
   const cheer = life.EPITAPH_POOL[Math.floor(Math.random() * life.EPITAPH_POOL.length)];
   panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final">
     ${cgBanner('death', 180)}
     <div class="lx-sheet-head">
       <div>
-        <h2 class="lx-sheet-title">${l.deathNote ? '身死' : '大限'}</h2>
+        <h2 class="lx-sheet-title">${heir ? '大限 · 传' : l.deathNote ? '身死' : '大限'}</h2>
         <span class="lx-sheet-sub">第 ${l.year} 年 · ${r.name} · 享年 ${l.year}</span>
       </div>
-      <div class="lx-seal">终</div>
+      <div class="lx-seal">${heir ? '传' : '终'}</div>
     </div>
     <div class="ev-body lx-card-body">${l.deathNote || `第 ${l.year} 年。腊月。你死在山上，没有渡劫。`}</div>
+    ${
+      heir
+        ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">传</div>
+            <div class="end-lines">${heir.lines.map((x) => `<p>${x}</p>`).join('')}</div></div>`
+        : ''
+    }
     ${life.actOf(state).n < 4 || !l.story.seen.s13_truth
       ? `<div class="panel-text" style="opacity:.66">故事停在第${
           '一二三四'[life.actOf(state).n - 1]
