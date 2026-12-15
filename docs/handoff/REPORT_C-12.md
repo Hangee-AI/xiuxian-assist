@@ -219,5 +219,6 @@ $ grep -rn "yazhang" src/                                   # 只在 ext12 注�
 ## 11. 交付信息
 
 - 分支：`deliver/C-12`（从 `origin/main` = `acc01e5` 切出）
-- 内容提交（`src/data_ledger_ext12.js` + 本报告初稿）：见下方 push 回传
+- 内容提交（`src/data_ledger_ext12.js` + 本报告初稿）：`c2c432e`
+- 报告补记提交（仅补本节 hash，分支 HEAD）：见 push 回传
 - 只推 `deliver/C-12`，未推 `main`，未 force push，token 未写入任何文件/提交/报告/日志。
