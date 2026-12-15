@@ -176,5 +176,6 @@ PASS 拖一次后好感=18：认账 cond=false，只剩推回丹房/让执事说
 
 ## 9. 交付信息
 - 分支：`deliver/C-11`（从 `origin/main` = `acc01e5` 切出）
-- 内容提交（`src/data_ledger_ext11.js` + 本报告初稿）：`（提交后补）`
+- 内容提交（`src/data_ledger_ext11.js` + 本报告初稿）：`610eae7`
+- 报告补记提交（仅补本节 hash，分支 HEAD）：见 push 回传
 - 只推 `deliver/C-11`，未推 `main`，未 force push，token 未写入任何文件/提交/报告/日志。
