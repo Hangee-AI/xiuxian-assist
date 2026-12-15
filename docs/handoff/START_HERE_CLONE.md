@@ -7,7 +7,7 @@
 - **公开只读镜像（推荐，直接克隆）**：`https://github.com/Hangee-AI/xiuxian-assist` —— `main` 与 `assist` 两个分支同内容（约 10 MB 源码树，实际下载几 MB）。
 - 私有源码仓库（可写、给有权限的协作者/集成人）：`Hangee-AI/xiuxian-src`，同名 `assist` 分支内容相同。
 - **快照内容**：只含 `src/`、`scripts/`、`docs/`、入口 HTML 与配置文件；**不含**美术/视频/模型素材、`dist/` 构建产物、`public/`、`dist-share/`、Android 商店包、keystore、token。已扫描无密钥/账号信息。
-- 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ **尚未实机验收的账本 2.0 改动**（`src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`，由 K-01 收尾）＋ 本批多助手脚手架（`src/data_ledger_ext2.js / ext3.js` 已建好并接线）。
+- 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ **尚未实机验收的账本 2.0 改动**（`src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`，由 K-01 收尾）＋ 多助手脚手架（`src/data_ledger_ext2.js / ext3.js` 已接线）；**第二波新 stub 已建好并接线（空数组，写入即生效）**：`src/data_ledger_ext4.js`~`ext9.js`（C-04~C-09）、`src/data_events_ext.js`/`ext2.js`/`ext3.js`（E-02~E-04）、`src/data_mind_ext.js`/`ext2.js`（M-02~M-03）。
 - 完整工作区（素材、构建、发布脚本、截图）在 lead 本地。**你不需要它**：内容 / 文档 / 审计任务只读 clone 里的源码与文档就能做；构建、实机验证、发布由 lead（或用户指定的集成人）做。
 
 ## 1. 克隆
@@ -28,7 +28,7 @@ cd lingxu
 
 ## 2. 只改你负责的文件
 
-- 你的任务卡（`docs/handoff/TASKS_MULTI_AGENT.md` 或用户发你的那段）写明「写哪里」。**不要改其它文件**。
+- 你的任务卡（`docs/handoff/BACKLOG.md` / `TASKS_MULTI_AGENT.md` 或用户发你的那段）写明「写哪里」。**不要改其它文件**。第二波内容卡各自只改自己那个 ext 文件（`data_ledger_ext4~9` / `data_events_ext*` / `data_mind_ext*`）；K-03 写 `scripts/validate-content.mjs` + `docs/handoff/VALIDATE.md`；其余见 BACKLOG 每卡。
 - 尤其是这些**不要动**（除非你的卡明确写你是 owner）：`src/data_ledger.js`、`src/life.js`、`src/scenes.js`、`scenes.html`、`index.html`、`src/main.js`、`scripts/publish.sh`、`scripts/release-check.mjs`。
 - 不要碰：`.publish-token`、任何 `*.jks`/密钥、`android-app/`、`dist*/`、`public/`、`assets/`、`art-refs/`。
 - 不要跑 `scripts/publish.sh`、不要 `git push` 到 `assist` / `main`、不要自己部署上线。
@@ -37,10 +37,12 @@ cd lingxu
 ## 3. 自检
 
 - `node --check <你改的文件>`（Node ≥ 18）。
-- 内容任务：按各卡要求跑自检（通常可用 `node scripts/sim-events.mjs 40`、`node scripts/check-chain.mjs` 等；**不要**跑 `release-check` / `build-*` / `vite`——本分支没有 `dist`、素材与 `node_modules`，跑必失败；构建与静态门禁由 lead 做）。
+- 内容任务：按各卡要求跑自检（通常可用 `node scripts/sim-events.mjs 40`、`node scripts/check-chain.mjs` 等；**不要**跑 `release-check` / `build-*` / `vite`——本分支没有 `dist`、素材与 `node_modules`，跑必失败；构建与静态门禁由 lead 做）。K-03 交付后统一跑 `node scripts/validate-content.mjs`（事件/心事/链/人物校验）。
 - 没有 Node / 跑不了：照常产出，报告里写「未实际运行」，并逐条说明你人工推演了什么。
 
 ## 4. 交付（二选一）
+
+> **云端长跑推荐**：所有卡都把产出放进 **`out/<ID>/`**（未跟踪、不进 git：完整文件 + `REPORT_<ID>.md` + 可选 `SELFTEST.txt`），每天收尾写 `out/DAILY_<YYYYMMDD>.md`。选卡/不等回执/每日流程见 `docs/handoff/CLOUD_OPS.md`。
 
 1. **能 push**：`git add <你的文件>` → `git commit -m "<type>(<ID>): ..."` → `git push origin assistant/<ID>`；用户转告 lead 分支名。报告 `docs/handoff/REPORT_<ID>.md` 一并提交。
 2. **不能 push**：把改好的**完整文件** + `REPORT_<ID>.md` 作为交付物发给用户 / 放进产物空间；lead 照报告落盘。
@@ -51,8 +53,9 @@ cd lingxu
 
 1. 本页
 2. `docs/COLLAB_BRIEF_FOR_ASSISTANT.md`（§3 红线、§7 文风、§8 报告模板；**§4 协作方式以本页为准**）
-3. 你的任务卡（`docs/handoff/TASKS_MULTI_AGENT.md`）
-4. 参考：`docs/release-grade-deep-dive.md`（目标/差距/路线）、`GAME_RELEASE_OPTIMIZATION.md`（已做/约束）、`docs/13-game-design.md`（2D 设计原则）、`docs/naming-consistency.md`（命名坑）、`docs/ART_DIRECTION.md`（视觉）、`docs/34-asset-inventory.md`（素材台账）
+3. `docs/handoff/CLOUD_OPS.md`（云端长跑：每天开工、选卡、交付 `out/<ID>/`、不等回执）
+4. 全量任务池 `docs/handoff/BACKLOG.md`（第 1 波 + 第 2 波 + 代码线 + P2）；第 1 波卡详情 `docs/handoff/TASKS_MULTI_AGENT.md`
+5. 参考：`docs/release-grade-deep-dive.md`（目标/差距/路线）、`GAME_RELEASE_OPTIMIZATION.md`（已做/约束）、`docs/13-game-design.md`（2D 设计原则）、`docs/naming-consistency.md`（命名坑）、`docs/ART_DIRECTION.md`（视觉）、`docs/34-asset-inventory.md`（素材台账）
 
 ## 6. 项目速览（一句话背景）
 

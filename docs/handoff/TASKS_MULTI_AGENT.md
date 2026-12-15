@@ -4,6 +4,7 @@
 > 开工前先读：`docs/handoff/START_HERE_CLONE.md`（克隆/分支/交付）→ `docs/COLLAB_BRIEF_FOR_ASSISTANT.md`（红线/文风/报告模板）→ 本页你的任务卡。
 > 所有任务都基于轻量快照（**公开只读镜像** `https://github.com/Hangee-AI/xiuxian-assist` 的 `main` 分支；私有库 `xiuxian-src` 的 `assist` 分支同内容）。
 > 每个任务 = 一个助手独立负责一组文件；**互不重叠、可同时开工**。构建、实机验证、合并、发布由 lead（或用户指定的集成人）做。
+> **云端长跑 / 后续全部任务**：见 `docs/handoff/BACKLOG.md`（第 2 波已解锁：C-04~C-09、E-02~E-05、M-02~M-03、N-02~N-05、S-02~S-05、A-03~A-10、P-06~P-14、K-03；K-04~K-15 待 K-01 合并后解锁）与 `docs/handoff/CLOUD_OPS.md`（每天拉最新 main → 看 `LEAD_NOTES.md` 回执 → 不等回执连做 → 交付放 `out/<ID>/`）。
 
 ## 0. 总则
 
@@ -40,7 +41,7 @@
 | **K-01** | 代码·助手 1 | 账本 2.0 收尾：审查 WIP + Node 状态机测试 + 修 bug | `src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`（仅这 4 个） | 分支 + `REPORT_K-01.md` | 快照已含 WIP；见卡 |
 | **K-02** | 代码·助手 2 | Electron 桌面壳 + 离线打包脚本（不动 src 核心） | 新 `desktop/`、`scripts/build-desktop.mjs`、`package.json`、`docs/DESKTOP.md` | 分支 + `REPORT_K-02.md` | 独立目录，零冲突 |
 
-### 第二波（等第一波合并后解锁；先不要发）
+### 第二波（**已解锁**；完整清单/验收/依赖见 `BACKLOG.md`，本表只是早期草案）
 
 | ID | 任务 | 写哪里 | 备注 |
 |---|---|---|---|

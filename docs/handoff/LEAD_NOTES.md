@@ -1,6 +1,6 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
-> 2026-12-15 12:50 · lead
+> 2026-12-15 13:35 · lead
 
 ## 当前状态（多助手版）
 
@@ -19,6 +19,15 @@
 - **私有源码库**：`Hangee-AI/xiuxian-src.git` 的 `assist` 分支同提交（有权限者可 push `assistant/<ID>` 分支）；`main` 仍是旧的 `34a5f5e`（含 keystore，**不要公开**）。
 - 公开镜像 = 只读：助手交付走「完整文件 + `docs/handoff/REPORT_<ID>.md`」交用户/lead。
 - 本机网络：HTTPS github 不通；SSH-over-443 `ssh://git@ssh.github.com:443/...` 可用但慢（首次 clone 约 4 分钟、首次 push 约 7 分钟），`--depth 1` 必须。
+
+## 云端长跑任务池（2026-12-15 13:35 更新）
+
+- 已写好：`docs/handoff/BACKLOG.md`（全量任务池：第 1 波 16 卡 + 第 2 波 30+ 卡 + 代码线 K-01~K-15 + P2）与 `docs/handoff/CLOUD_OPS.md`（每天 `git fetch` → `git switch -C work/<date> origin/main` → 读本页回执 → 不等回执连做 → 交付 `out/<ID>/` → 写 `out/DAILY_<date>.md`）。
+- 新 stub 已建好并接线（空数组，写入即生效）：`src/data_ledger_ext4.js`~`ext9.js`（C-04~C-09）、`src/data_events_ext.js`/`ext2.js`/`ext3.js`（E-02~E-04）、`src/data_mind_ext.js`/`ext2.js`（M-02~M-03）；`src/life.js`：`MINDS = base + ext + ext2`、`EVENTS` 追加 `EVENTS_EXT*`、账本 ext4~9 合并。已验证 `node --check` + import：minds 57 / openers 8 / EVENTS 282。
+- **当前解锁**：第 1 波 16 卡 + 第 2 波（C-04~C-09、E-02~E-05、M-02~M-03、N-02~N-05 串行、S-02~S-05、A-03~A-10、P-06~P-14、K-03）。K-04~K-15 等 K-01 合并后解锁。
+- **分发建议**：先发 8–10 个云端助手：C-04~C-09 六人 + E-02/E-03 两人 + M-02 一人 + A-05 一人 + P-07 一人 + K-03 一人；跑 1–2 天后按交付滚动加卡。
+- **每日检查（lead）**：看 `out/` 新交付与 `assistant/*` 分支 → 逐卡验收（`node --check`、`sim-*`、规范/撞车/数值）→ 合入工作区 → `node scripts/build-viewer-test.mjs` → `node scripts/clean-dist-hashes.mjs` → `node scripts/release-check.mjs` → 里程碑 `scripts/publish.sh` → 写本页回执 → 推公开镜像 `main`（助手次日 `git fetch` 可见）。
+- 助手交付后 lead 在下一节追加回执并同步公开镜像。
 
 ## 回执记录
 
