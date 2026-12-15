@@ -1,0 +1,101 @@
+== 1) 第一张卡 ==
+{
+  "year": "年 17",
+  "spirit": "尚未测灵根",
+  "dock": "去广场测灵根",
+  "dockSub": "灵根定了，路才有数",
+  "panelTitle": "",
+  "panelButtons": [
+    "1山里人家 · 种地出身寿元 +4 年 · 药 ×2 · 落籍山里人家",
+    "2镇上商户 · 铺子出身寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户",
+    "3没落的书香 · 读书出身寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香",
+    "4无姓孤儿 · 被捡回来的寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿"
+  ],
+  "hasCraftBtn": false
+}
+click origin#0: clicked
+== 2) 选完出身 ==
+{
+  "year": "年 17",
+  "spirit": "尚未测灵根",
+  "dock": "去广场测灵根",
+  "dockSub": "灵根定了，路才有数",
+  "panelTitle": "",
+  "panelButtons": [
+    "继续"
+  ],
+  "hasCraftBtn": false
+}
+click #dock-next-go: clicked
+== 3) 打开测灵根面板 ==
+{
+  "year": "年 17",
+  "spirit": "尚未测灵根",
+  "dock": "去广场测灵根",
+  "dockSub": "灵根定了，路才有数",
+  "panelPid": "gate",
+  "panelTitle": "宗门广场 · 测灵根",
+  "panelButtons": [
+    "按手于石上",
+    "收起（Esc）"
+  ],
+  "hasCraftBtn": false
+}
+click #roll: clicked
+== 4) 测完灵根 ==
+{
+  "year": "年 17",
+  "spirit": "土灵根 · 下品",
+  "dock": "去藏经阁学一门手艺",
+  "dockSub": "炼丹 / 制符 / 阵法 选一门",
+  "panelPid": "gate",
+  "panelTitle": "宗门广场 · 测灵根",
+  "panelButtons": [
+    "在山门前捡些东西（一年）",
+    "收起（Esc）"
+  ],
+  "hasCraftBtn": false
+}
+click close: clicked
+== 5) 回舆图 ==
+{
+  "year": "年 17",
+  "spirit": "土灵根 · 下品",
+  "dock": "去藏经阁学一门手艺",
+  "dockSub": "炼丹 / 制符 / 阵法 选一门",
+  "panelPid": "",
+  "panelTitle": "",
+  "panelButtons": [],
+  "hasCraftBtn": false
+}
+click #dock-next-go: clicked
+== 6) 藏经阁面板 ==
+{
+  "year": "年 17",
+  "spirit": "土灵根 · 下品",
+  "dock": "去藏经阁学一门手艺",
+  "dockSub": "炼丹 / 制符 / 阵法 选一门",
+  "panelPid": "library",
+  "panelTitle": "藏经阁 · 抄一卷经",
+  "panelButtons": [
+    "静心卷 心不静，火不匀。抄三年 · 得「悟」×1",
+    "因果卷 你做过的事，抄三年 · 得「悟」×1",
+    "生死卷 寿元不是一根绳，抄三年 · 得「悟」×1",
+    "只抄一页（一年，涨一点道行，不涨悟）",
+    "在旧册堆里翻找（一年）",
+    "收起（Esc）"
+  ],
+  "hasCraftBtn": false
+}
+== 7) 收起后底栏是否变化 ==
+click close: clicked
+{
+  "year": "年 17",
+  "spirit": "土灵根 · 下品",
+  "dock": "去藏经阁学一门手艺",
+  "dockSub": "炼丹 / 制符 / 阵法 选一门",
+  "panelPid": "",
+  "panelTitle": "",
+  "panelButtons": [],
+  "hasCraftBtn": false
+}

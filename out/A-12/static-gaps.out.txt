@@ -1,0 +1,162 @@
+
+## 开场/强制引导被 deepLink 跳过  (src/scenes.js:6303-6308)
+src/scenes.js:6303: const deepLink =
+src/scenes.js:6304:   !!startId || !!qsPanelEarly ||
+src/scenes.js:6305:   ['roll', 'cg', 'npc', 'intro'].some((k) => openQs.has(k));
+src/scenes.js:6306: let openSeen = false;
+src/scenes.js:6307: try { openSeen = localStorage.getItem(OPEN_KEY) === '1'; } catch { /* 隐私模式忽略 */ }
+src/scenes.js:6308: if (!openSeen && !deepLink) {
+
+## 强制引导只在 !deepLink 分支里  (src/scenes.js:6320-6329)
+src/scenes.js:6320:     // 首启强制引导：第一次进山看完开场后，自动把「入门」摊开一次。
+src/scenes.js:6321:     // 延后一点，免得和开场退场动画抢同一帧；之后不再强制，玩家可从「更多 → 入门」随时回看。
+src/scenes.js:6322:     let guideSeen = false;
+src/scenes.js:6323:     try { guideSeen = localStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch { /* 忽略 */ }
+src/scenes.js:6324:     if (!guideSeen) {
+src/scenes.js:6325:       setTimeout(() => {
+src/scenes.js:6326:         try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch { /* 忽略 */ }
+src/scenes.js:6327:         openPanel('guide');
+src/scenes.js:6328:       }, 800);
+src/scenes.js:6329:     }
+
+## 沙漏翻年才抽第一张卡  (src/scenes.js:6232-6236)
+src/scenes.js:6232:       // 挂机也要有奇遇：沙漏翻过的这一年，照老规矩掷一张卡（45%，隔 2 年必出）。
+src/scenes.js:6233:       // 有卡先看卡，卡收了再翻「这一年做什么」；没卡就直接开年牌。
+src/scenes.js:6234:       const ev = life.drawEvent(state, 'map');
+src/scenes.js:6235:       save();
+src/scenes.js:6236:       syncHud();
+
+## 一年 = 现实 60 秒  (src/scenes.js:6173-6173)
+src/scenes.js:6173: const MS_PER_YEAR = Number(new URLSearchParams(location.search).get('yearms')) || 60000; // 调试：?yearms=1500 加速沙漏
+
+## 叩门入宗跳转即 deepLink  (src/pano.js)
+src/pano.js:163: tip.innerHTML = `此处的全景还没生成<br><span>把 2:1 的等距圆柱图放到 assets/pano/${PANO}.jpg 即可</span><br><a href="./scenes.html?scene=map">‹ 回舆图</a>`;
+src/pano.js:1652: fogTo(() => { location.href = './scenes.html?scene=map'; });
+src/pano.js:2008: back.href = './scenes.html?scene=map';
+src/pano.js:2017: location.href = './scenes.html?scene=map';
+
+## 出身卡只在 drawEvent 里返回  (src/life.js:4691-4697)
+src/life.js:4691:   // 0) 出身：进门第一件事，先问你从哪儿来。写在主线之前——
+src/life.js:4692:   //    这不是奇遇，是这一世的开头一页。二十岁以后的老存档不追认。
+src/life.js:4693:   if (!l.origin && l.year <= 28) {
+src/life.js:4694:     l.evCount += 1;
+src/life.js:4695:     l.lastEv = l.year;
+src/life.js:4696:     return ORIGIN_PICK;
+src/life.js:4697:   }
+
+## 底栏第一步就是「去藏经阁学一门手艺」  (src/life.js:9589-9593)
+src/life.js:9589:   // （200 世模拟里 15274 次全是这一句）。这四件确实该做，但不该比眼下真正卡着的那道门优先。
+src/life.js:9590:   if (!Object.keys((l.craft || {}).paths || {}).length) return go('去藏经阁学一门手艺', '炼丹 / 制符 / 阵法 选一门', { panel: 'library' });
+src/life.js:9591:   if (!done.sword) return go('去剑冢拔一剑', '剑决定后面怎么走', { panel: 'sword' });
+src/life.js:9592:   if (!done.realm) return go('去后山秘境找信物', '门后九格，三年一次', { panel: 'realm' });
+src/life.js:9593:   if (!done.alchemy) return go('去丹房炼一炉', '两株药、三把火、三年', { panel: 'alchemy' });
+
+## 师承卡条件  (src/data_paths.js)
+src/data_paths.js:34: id: 'dan',
+src/data_paths.js:35: path: 'dan',
+src/data_paths.js:42: id: 'fu',
+src/data_paths.js:43: path: 'fu',
+src/data_paths.js:50: id: 'zhen',
+src/data_paths.js:51: path: 'zhen',
+src/data_paths.js:63: id: 'p_dan',
+src/data_paths.js:64: path: 'dan',
+src/data_paths.js:67: scenes: ['alchemy', 'map'],
+src/data_paths.js:70: req: {
+src/data_paths.js:104: id: 'p_fu',
+src/data_paths.js:105: path: 'fu',
+src/data_paths.js:108: scenes: ['library', 'plaza', 'map'],
+src/data_paths.js:110: req: {
+src/data_paths.js:140: id: 'p_zhen',
+src/data_paths.js:141: path: 'zhen',
+src/data_paths.js:144: scenes: ['sword', 'realm', 'map'],
+src/data_paths.js:146: req: {
+src/data_paths.js:197: id: 'p_yaonong',
+src/data_paths.js:198: path: 'shu',
+src/data_paths.js:200: scenes: ['forest', 'map'],
+src/data_paths.js:202: req: {
+src/data_paths.js:232: id: 'p_jiaye',
+src/data_paths.js:233: path: 'shu',
+src/data_paths.js:235: scenes: ['library', 'alchemy', 'map'],
+src/data_paths.js:237: req: {
+src/data_paths.js:266: id: 'p_zuihua',
+src/data_paths.js:267: path: 'shu',
+src/data_paths.js:269: scenes: ['map', 'plaza', 'library'],
+src/data_paths.js:271: req: {
+src/data_paths.js:300: id: 'p_beiyin',
+src/data_paths.js:301: path: 'shu',
+src/data_paths.js:303: scenes: ['sword', 'realm', 'library'],
+src/data_paths.js:304: req: {
+src/data_paths.js:335: id: 'p_leimu',
+src/data_paths.js:336: path: 'shu',
+src/data_paths.js:338: scenes: ['tribulation', 'sword', 'map'],
+src/data_paths.js:340: req: {
+src/data_paths.js:376: id: 'k_dan_1',
+src/data_paths.js:378: path: 'dan',
+src/data_paths.js:385: id: 'k_dan_2',
+src/data_paths.js:387: path: 'dan',
+src/data_paths.js:394: id: 'k_dan_3',
+src/data_paths.js:396: path: 'dan',
+src/data_paths.js:403: id: 'k_fu_1',
+src/data_paths.js:405: path: 'fu',
+src/data_paths.js:412: id: 'k_fu_2',
+src/data_paths.js:414: path: 'fu',
+src/data_paths.js:421: id: 'k_zhen_1',
+src/data_paths.js:423: path: 'zhen',
+src/data_paths.js:430: id: 'k_zhen_2',
+src/data_paths.js:432: path: 'zhen',
+src/data_paths.js:439: id: 'k_zhen_3',
+src/data_paths.js:441: path: 'zhen',
+
+## 师承卡只在转场时给，且条件全过才给  (src/craft.js:212-231)
+src/craft.js:212: export function drawPathCard(state, sceneId) {
+src/craft.js:213:   const c = ensureCraft(state);
+src/craft.js:214:   // 二十岁以前不谈手艺：这个年纪该在扫地、看雨，而不是被哪位高人收下
+src/craft.js:215:   if (life.ensure(state).year < 20) return null;
+src/craft.js:216:   for (const card of PATH_CARDS) {
+src/craft.js:217:     if (card.path !== ADV_KEY && hasPath(state, card.path)) continue;
+src/craft.js:218:     if (c.saw[card.id]) continue;
+src/craft.js:219:     if (card.scenes && !card.scenes.includes(sceneId)) continue;
+src/craft.js:220:     // 残页只往下说一半：手里没有那一门的人，听懂了也用不上
+src/craft.js:221:     if (card.path === ADV_KEY && !advOpen(state, card)) continue;
+src/craft.js:222:     // 手上沾过事的人，正道长老不会再看你一眼：邪门的门先开
+src/craft.js:223:     if (!card.dark && (life.ensure(state).karma || 0) >= 3) continue;
+src/craft.js:224:     if (!reqOk(state, card.req || {})) continue;
+src/craft.js:225:     return asEventCard(card);
+src/craft.js:226:   }
+src/craft.js:227:   return null;
+src/craft.js:228: }
+src/craft.js:229: 
+src/craft.js:230: /* ------------------------------ 材料 ------------------------------ */
+src/craft.js:231: 
+
+## 底栏写「三年一次」  (src/life.js:9592-9592)
+src/life.js:9592:   if (!done.realm) return go('去后山秘境找信物', '门后九格，三年一次', { panel: 'realm' });
+
+## 秘境按钮写「五年」  (src/scenes.js:3124-3124)
+src/scenes.js:3124:       <button class="btn gold" id="realm-go" ${weak ? 'disabled' : ''}>入秘境 · 推门（五年）</button>
+
+## 实际扣 5 年  (src/scenes.js:3517-3517)
+src/scenes.js:3517:       life.spend(state, 5);
+
+## HUD 入口数  (scenes.html:2458-2478)
+常驻 6 + 更多 9 = 15 个按钮；K-04 目标 ≤8 主入口
+
+## 事件扩展槽位
+data_events_ext4.js: EVENTS_EXT4 = 0 张
+data_events_ext5.js: EVENTS_EXT5 = 0 张
+data_events_ext6.js: EVENTS_EXT6 = 0 张
+data_events_ext7.js: EVENTS_EXT7 = 0 张
+life.EVENTS 合计 474 张
+
+## 引擎复算：师承卡在哪个地点出（年 21，三地都去过）
+中品fire：library=— alchemy=p_dan sword=— map=p_dan
+下品earth：library=— alchemy=— sword=p_zhen map=p_zhen
+中品metal：library=p_fu alchemy=— sword=— map=p_fu
+中品火 + 悟2：library=p_fu
+底栏 nextStep：去藏经阁学一门手艺 / 炼丹 / 制符 / 阵法 选一门
+
+## 标题页版本号  (index.html:104-104)
+index.html:104:               <span>v0.1.0 · 存档只留本机</span>
+
+## 旧截图版本
+ docs/assist-input/01-title.png 底部写 v1.0；线上（out/A-12/live-title.png）写 v0.1.0
