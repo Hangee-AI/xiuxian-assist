@@ -11,6 +11,12 @@ const check = (name, ok, note = '') => {
   if (!ok) bad += 1;
 };
 
+// clone 里没有 dist：不要在这里抛 ENOENT 的栈，直接把「缺构建产物」报成 FAIL。
+if (!exists('dist/index.html')) {
+  console.log('FAIL dist 首页缺失 · 先跑构建（vite build），本检查只读 dist');
+  console.log('\n1 项失败');
+  process.exit(1);
+}
 const index = read('dist/index.html');
 const js = index.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
 const css = index.match(/assets\/(index-[A-Za-z0-9_-]+\.css)/);
@@ -31,7 +37,7 @@ check('发布目录 gate-lite 与 public 同步', pubSize > 0 && pubSize === sha
 
 const hashLike = (f) => /^(index-[A-Za-z0-9_-]+\.(?:js|css)|gate-v2-[A-Za-z0-9_-]+\.jpg|gate-lite-[A-Za-z0-9_-]+\.webp)$/.test(f);
 const referencedAssets = new Set([...index.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map((m) => m[1]));
-const stale = fs.readdirSync(path.join(root, 'dist/assets'))
+const stale = (exists('dist/assets') ? fs.readdirSync(path.join(root, 'dist/assets')) : [])
   .filter((f) => hashLike(f) && !referencedAssets.has(f));
 check('dist 无历史 hash 产物', stale.length === 0, stale.join(', '));
 
@@ -43,7 +49,7 @@ check('publish.sh 不拷贝历史 hash 通配',
   !publish.includes('cp -f "$ROOT/dist/assets/index-"*.js'));
 
 // 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
-const scenes = `${read('dist/scenes.js')}\n${read('dist/scenes.html')}`;
+const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [
   ['命簿总览', '这一世的账'],
   ['命簿记忆点', 'memoryDebtHtml'],

@@ -398,6 +398,28 @@ export function ensure(state) {
   if (!Array.isArray(l.ledger)) l.ledger = [];
   if (!l.ledgerDone || typeof l.ledgerDone !== 'object') l.ledgerDone = {};
   if (!l.ledgerLost || typeof l.ledgerLost !== 'object') l.ledgerLost = {};
+  // 老档 / 手改过的档里，账本这一行可能缺 stage、amount、opened 这些后加的字段。
+  // stage 缺了会变成 NaN，ledgerEventFor 取不到回响卡，这一笔账就到期也弹不出来；
+  // 这里统一补一遍，只补坏掉的字段，合法的账一个字不动。
+  // null / '' 不当 0 读：due 收成 0 会让这一笔永远「到期」，当场被算成过期。
+  const lgn = (v) => (v === null || v === undefined || v === '' ? NaN : Number(v));
+  if (l.ledger.some((e) => !e || typeof e !== 'object' || !e.id)) {
+    l.ledger = l.ledger.filter((e) => e && typeof e === 'object' && e.id);
+  }
+  for (const e of l.ledger) {
+    if (!e.chain) e.chain = e.id;
+    if (!['debt', 'favor', 'grudge', 'pact'].includes(e.kind)) e.kind = 'favor';
+    if (!Number.isFinite(lgn(e.amount)) || lgn(e.amount) < 1) e.amount = 1;
+    else e.amount = Math.max(1, Math.round(lgn(e.amount)));
+    if (!Number.isFinite(lgn(e.due))) e.due = l.year;
+    else e.due = Math.round(lgn(e.due));
+    if (!Number.isFinite(lgn(e.opened))) e.opened = Math.min(l.year, e.due);
+    else e.opened = Math.round(lgn(e.opened));
+    if (!Number.isFinite(lgn(e.stage)) || lgn(e.stage) < 0) e.stage = 0;
+    else e.stage = Math.floor(lgn(e.stage));
+    if (!Number.isFinite(lgn(e.shown))) e.shown = -99;
+    if (e.scene === undefined || e.scene === null) e.scene = 'any';
+  }
   if (!l.battle || typeof l.battle !== 'object') l.battle = { wins: 0, losses: 0, bestLayer: 0, lastAt: 0, seen: {} };
   if (!l.battle.seen || typeof l.battle.seen !== 'object') l.battle.seen = {};
   for (const k of ['wins', 'losses', 'bestLayer', 'lastAt']) if (!Number.isFinite(+l.battle[k])) l.battle[k] = 0;
@@ -1183,7 +1205,10 @@ export function tribScore(state, base) {
   r += 0.03 * RANKS.indexOf(rankOf(state));
   r += ledgerMood(state).delta; // 账本问心：清账 +，赖账/过期 −
   r += diffOf(state).trib;
-  return Math.max(0.05, Math.min(0.75, r));
+  const out = Math.max(0.05, Math.min(0.75, r));
+  // 老档/导入档里有一个坏数（悟、业力、信物写成字符串），上面几项就会一起变 NaN，
+  // 渡劫面板会显示「NaN%」。这里兜住：算不出来就按最保守的那一档。
+  return Number.isFinite(out) ? out : 0.05;
 }
 
 /** 渡劫面板与掷骰共用的最后一步：上限下限只在这里钳一次。
@@ -4209,8 +4234,11 @@ export function ledgerAdd(state, e) {
   // 晚开的账，别把到期日排到寿元后面去。
   // 高境界一次跨几十年，七十岁才摆到面前的开头，再按「六年后再还」
   // 就永远等不到了；余寿不多时把期限收进还能看见的范围。
-  const left = Math.max(0, (l.span || 80) - l.year);
-  const horizon = l.year + Math.max(2, Math.floor(left * 0.6));
+  // 余寿只剩一两年时，上面那个「至少两年」会越过寿元：再拿 span 收一道，
+  // 让这笔账最晚在死的那一年到期，而不是死在它前面。
+  const span = l.span || 80;
+  const left = Math.max(0, span - l.year);
+  const horizon = Math.min(span, l.year + Math.max(2, Math.floor(left * 0.6)));
   const rawDue = Number.isFinite(e.due) ? e.due : l.year + 8;
   const row = {
     id: e.id,
@@ -4401,7 +4429,8 @@ export function ledgerEventFor(state, sceneId) {
   // 分岔账：只取这一支的回响。老链的回响没有 branch，filter 后仍是原表。
   const list = (LEDGER_RETURNS[e.chain] || []).filter((c) => !c.branch || c.branch === e.branch);
   if (!list.length) return null;
-  const stage = Math.min(e.stage, list.length - 1);
+  // stage 可能是老档里的字符串 / 空值：先收回 0..末幕，别拿 NaN 去下标
+  const stage = Math.min(Math.max(0, Math.floor(Number(e.stage)) || 0), list.length - 1);
   const card = list[stage];
   if (!card) return null;
   e.shown = l.year;
@@ -4421,7 +4450,8 @@ export function ledgerEventFor(state, sceneId) {
     who: e.name,
     art: (personDef(e.who) || {}).art || (NPCS[e.who] || {}).art || null,
     title: card.title,
-    body: (s) => card.body(s, e),
+    // 正文照旧按函数写；内容若写成字符串（scenes 那边本来就两种都收），这里别硬调
+    body: typeof card.body === 'function' ? (s) => card.body(s, e) : card.body || '',
     opts: card.opts.map((o) => ({
       t: o.t,
       res: typeof o.res === 'function' ? (s) => o.res(s, e) : o.res,
@@ -6472,8 +6502,11 @@ export function endingOf(state, ok) {
   const lEnd = ensure(state);
   const dueEnd = (lEnd.ledger || []).filter((e) => lEnd.year >= e.due).length;
   const moodEnd = ledgerMood(state);
-  if (dueEnd) r.lines = [...r.lines, `账上还有 ${dueEnd} 笔账到了日子没清。你带着它们上的台。`];
-  if (moodEnd.refused) r.lines = [...r.lines, `你亲手推掉过 ${moodEnd.refused} 笔账。山不催，雷记得。`];
+  // 「出」是走出山门那一种，没有登台、没有雷；这两句只对渡劫的结局说。
+  if (r.key !== 'out') {
+    if (dueEnd) r.lines = [...r.lines, `账上还有 ${dueEnd} 笔账到了日子没清。你带着它们上的台。`];
+    if (moodEnd.refused) r.lines = [...r.lines, `你亲手推掉过 ${moodEnd.refused} 笔账。山不催，雷记得。`];
+  }
   const extra = pathEpitaph(state);
   if (extra.length) r.lines = [...r.lines, ...extra.slice(0, 2)];
   return r;
