@@ -4070,6 +4070,9 @@ function panelTribulation() {
     <div class="panel-title">渡劫台 · 第${'一二三'[TRIB.step]}问</div>
       <div class="ask-from">${q.from}</div>
       <div class="ask-q">${q.q}</div>
+      ${TRIB.step === 0 && l.lineage && (l.lineage.ending || l.lineage.ledger)
+        ? `<div class="panel-text" style="opacity:.5;margin-top:10px">上一世${l.lineage.ending ? `以「${l.lineage.ending.title}」收场` : '没有留下收场'}${l.lineage.ledger ? `，带走 ${l.lineage.ledger.due || 0} 笔账` : ''}。它不计这一世的问心，只在你答第一问时响一声。</div>`
+        : ''}
       <div class="ask-opts">${q.opts
         .map((o, i) => `<button class="btn ${i === 0 ? 'gold' : 'ghost'}" data-ans="${i}">${o.t}${
           o.cost ? `<span style="opacity:.5;font-size:11px;margin-left:10px">${o.cost}</span>` : ''
@@ -7334,6 +7337,18 @@ function panelArchive(tab) {
         <div class="chron-row"><span class="cy">印记</span><span class="ct">剑狱 ${Math.min(6, Number(pm.sword) || 0)}/6（只作记认，不折战力）</span></div>
       </div>`
     : '';
+  // 前世账（K-09）：上一世的收场与没清完的账，随遗泽留在命簿首屏。
+  const lg = l.lineage || {};
+  const pe = lg.ending;
+  const pl = lg.ledger;
+  const prevLedger = pe || pl
+    ? `<div class="bio-sec">前世 · 收场与账</div>
+      <div class="chron">
+        ${pe ? `<div class="chron-row"><span class="cy">收场</span><span class="ct">${pe.title || pe.key}${lg.from && lg.from.year ? ` · ${life.numCn(lg.from.year)}岁` : ''}</span></div>` : ''}
+        ${pl ? `<div class="chron-row"><span class="cy">账</span><span class="ct">${pl.due ? `带走 ${pl.due} 笔${pl.names && pl.names.length ? `（${pl.names.join('、')}）` : ''}` : '没有带走没清的账'}${pl.done ? ` · 清过 ${pl.done} 笔` : ''}${pl.lost && (pl.lost.refused || pl.lost.lapsed) ? ` · 推掉 ${pl.lost.refused || 0}、过期 ${pl.lost.lapsed || 0}` : ''}</span></div>` : ''}
+        ${lg.karma ? `<div class="chron-row"><span class="cy">业</span><span class="ct">${lg.karma}</span></div>` : ''}
+      </div>`
+    : '';
   // 刚回山的那一行：结算年份就是今年时，把账页里对应的那句标出来。
   // 只认文本，不认位置——同一年里还可能又添了别的行。
   const settleLine = l.dungeon && l.dungeon.lastSettle && Number(l.dungeon.lastSettle.year) === Number(l.year)
@@ -7518,6 +7533,7 @@ function panelArchive(tab) {
     ${archiveHero}
     <div class="archive-quick">${stats}</div>
     ${prevDungeon}
+    ${prevLedger}
     <div class="bio-sec">剑狱 · 回山</div>
     ${dungeonHtml}
     ${ledgerOverview}
@@ -8875,8 +8891,15 @@ function panelLedger() {
       <b>账上还是空的。</b>
       <span>这一世还没欠下什么，也还没谁记着你。第一笔账，往往从别人先开口开始——借出去的钱、记着的人情、没了的仇、说好的事，做了就记上，到了日子自己会来。</span>
     </div>`;
+  // 前世账（K-09）：上一世带走的账，进因果账只作记认，不算进这一世的问心。
+  const plg = (l.lineage && l.lineage.ledger) || null;
+  const pEnd = l.lineage && l.lineage.ending;
+  const prevLine = plg || pEnd
+    ? `<div class="panel-text" style="opacity:.62;margin-top:10px">前世账：${pEnd ? `${pEnd.title || pEnd.key}收场` : '收场未记'}${plg ? ` · 带走 ${plg.due || 0} 笔${plg.names && plg.names.length ? `（${plg.names.join('、')}）` : ''}` : ''}${plg && plg.done ? ` · 清过 ${plg.done} 笔` : ''}。只作记认，不计这一世问心。</div>`
+    : '';
   return `<div class="panel-title">因果<span>欠、恩、仇、约——到了日子，人和事自己会来</span></div>
     ${viewHtml}
+    ${prevLine}
     ${sum.n ? summary + moodLine + '<div class="panel-text" style="opacity:.45">每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉。链上的旧事要等它先找上门，那之前「了结 / 以物抵」是灰的。</div>' + body : (doneN ? summary + moodLine : empty)}
     ${lostRow}
     <div class="panel-text" style="opacity:.4">账不是任务：没有「接取」这一步。你做了什么，它就记什么；每一条都能亲手处置——了结得问心，推掉业 +1、问心 −2%，过期也损问心。到期后宽限十二年，过了就散：仇会留下业，钱会回不来，人情会淡。</div>

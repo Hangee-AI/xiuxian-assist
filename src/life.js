@@ -5824,6 +5824,10 @@ export function lineageGain() {
     // 前世剑狱：readRelic 里没有这两项的老档自然为 null，命簿首屏就不硬编一块空账。
     dungeon: r.dungeon && typeof r.dungeon === 'object' ? r.dungeon : null,
     marks: r.marks && typeof r.marks === 'object' ? r.marks : null,
+    // 前世账：老遗泽没有这两项，按 null 返回，命簿就不硬编空块。
+    ending: r.ending && typeof r.ending === 'object' ? r.ending : null,
+    ledger: r.ledger && typeof r.ledger === 'object' ? r.ledger : null,
+    karma: Number.isFinite(+r.karma) ? +r.karma : 0,
   };
 }
 
@@ -5873,6 +5877,28 @@ export function relicOf(state) {
   const l = ensure(state);
   const r = rankOf(state);
   const w = initWorld(state);
+  /* 前世账（K-09）：收场与账本摘要随遗泽一起留下，下一世命簿/因果账/三问读得到。
+     只读这一世现成的字段，不新增顶层 state，也不改 lineageGain 的加点口径。 */
+  let ending = null;
+  if (l.story && l.story.flags && l.story.flags.departed) {
+    ending = { key: 'out', title: '出' };
+  } else if (state.tribulation) {
+    const e = endingOf(state, !!state.tribulation.ok);
+    ending = e ? { key: e.key, title: e.title } : null;
+  } else {
+    const h = heirEnding(state);
+    if (h) ending = { key: h.key, title: h.title };
+  }
+  const dueRows = Array.isArray(l.ledger) ? l.ledger : [];
+  const lostMap = l.ledgerLost && typeof l.ledgerLost === 'object' ? l.ledgerLost : {};
+  const lostList = Object.keys(lostMap);
+  const lost = { refused: 0, lapsed: 0, other: 0 };
+  lostList.forEach((k) => {
+    const why = (lostMap[k] || {}).why;
+    if (why === 'refused') lost.refused += 1;
+    else if (why === 'lapsed') lost.lapsed += 1;
+    else lost.other += 1;
+  });
   return {
     year: l.year, rank: r.name, merit: state.merit || 0, best: daoOf(state), at: Date.now(),
     realm: realmIndex(state),
@@ -5886,6 +5912,15 @@ export function relicOf(state) {
     keepsakes: keepsakeList(state).map((k) => ({ id: k.id, name: k.name, from: k.from, year: k.year })),
     minds: Object.keys(l.mindDone || {}).length,
     party: partyOf(state).map((id) => ({ id, name: personDefOf(state, id).name })),
+    /* 前世账：收场 key/title、因果账摘要、业力。字段可缺，老遗泽读不到就按 null 处理。 */
+    ending,
+    ledger: {
+      due: dueRows.length,
+      done: Object.keys(l.ledgerDone || {}).length,
+      lost,
+      names: dueRows.slice(0, 3).map((x) => x.name || x.who || x.id || '一笔账'),
+    },
+    karma: l.karma || 0,
     // 剑狱这一世的账：下一世命簿首屏要能看见前世走过几趟、到过多深、盖过几枚印记。
     // 印记只作记认，不折战力（trial_marks 仍按 bornAt 归零）。
     dungeon: {
