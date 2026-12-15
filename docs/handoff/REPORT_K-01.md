@@ -369,7 +369,7 @@ PASS 第二幕弹出 · lg_lg_night_peiqi_2_1
 
 ## 4. 改动文件清单
 
-交付分支：`deliver/K-01`（基于 `origin/main` @ `0c74825`）· 交付 commit：`__COMMIT__`（push 后见分支头）
+交付分支：`deliver/K-01`（基于 `origin/main` @ `0c74825`）· 交付 commit：`6fd9622`（分支头；其后的 docs 提交只补这行交付信息）
 `git diff --stat origin/main`：
 
 ```
