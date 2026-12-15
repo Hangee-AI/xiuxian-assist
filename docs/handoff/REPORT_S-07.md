@@ -1,137 +1,112 @@
-# REPORT_S-07 · 四条旧链补因果
+# REPORT_S-07 · 主线第二批节点卡（20 张）
 
 > 2026-12-15 · S 轨 · 分支 `deliver/S-07` · 基线 `acc01e5`
-> 只写 `docs/lore/main-quest-2-new-chains.md` + 本报告；`src/` 一个字节没动。
-> **第一版待反馈。样板链 = 守剑人；其余三条同批起稿，等样板口径过了再统一润色。**
+> 只写 `docs/lore/main-quest-2-cards-2.md` + 本报告；`src/` 一个字节没动。
+> 本报告按更正后的 S-07 口径写：**节点卡文本**，不是节点设计方案。
 
 ## 给用户的三行话（请转给 lead）
 
-- 交了：`docs/lore/main-quest-2-new-chains.md` —— 守剑人 / 陈执事 / 裴七 / 说书人 4 条旧链，各改成「开头 / 回响 / 收束」3 卡，共 12 卡、36 个旗标；只走 `story.flags` + `next`，不落账本；附按卡替换表（旧 id → 新 id）。
-- 自检：`node /tmp/s07-check.mjs` 全绿（4×3 卡、id 唯一、`next` 闭合、36 旗标不重名、卡内无 `ledgerAdd`/`ledgerSettle`/`addItem`/`chain:`、`who` 只用现有四人）；`node scripts/validate-content.mjs` → ERROR 0 · WARN 2。
-- 想请 lead 定：① `TASKS_WAVE3.md` 的 S-07 原卡写的是「第二批 20–25 节点」，本次按用户口径改成「四条旧链补因果」，哪份为准；② 旧四链在新链接线后停用还是降权；③ 陈执事 41 岁离山，收束卡用 `goneOk` 留盒版还是压到 40 岁前必到。
+- 交了：`docs/lore/main-quest-2-cards-2.md`，主线第二批 **20 张节点卡**，`q2_54`–`q2_73` 连续；每张含 id / 标题 / 正文 / 3 个选项 / 效果建议 / 触发条件。
+- 自检：`node /tmp/s07-main-check.mjs` 全绿（20 张、编号连续、id 唯一、章 4/5/4/7、60 旗标不重名、禁用词 0、引用文件 5 个全存在、`ledgerAdd` 只在约定的 3 张卡）；S-02 的 53 个节点位覆盖 53/53（18 旧 + 15 S-05 + 20 本批）。
+- 计数：本批 **+20 张**；按"53 + 新增"口径，卡文本总数 **73**。旧档缺 `q2_*` 旗标时按 `undefined`，不迁移、不补看。
 
 ## 1. 交付清单
 
-| 文件 | 状态 | 行数 | 说明 |
+| 文件 | 性质 | 状态 | 行数 |
 |---|---|---|---|
-| `docs/lore/main-quest-2-new-chains.md` | 新建 | 550 | 4 人 × 3 卡 + 替换表 + 旗标表 + K-08 接线 |
-| `docs/handoff/REPORT_S-07.md` | 新建 | 本文件 | 报告 |
+| `docs/lore/main-quest-2-cards-2.md` | S-07 主体：主线第二批 20 张节点卡 | 新增 | 703 |
+| `docs/lore/main-quest-2-new-chains.md` | 额外产出：四条旧链补因果（12 卡） | 保留，待 lead 决定是否收 | 551 |
+| `docs/handoff/REPORT_S-07.md` | 本报告 | 新增 | 本文件 |
 
-- 文档提交：`cf00b20`（`docs(S-07): 四条旧链补因果（守剑人样板 + 三条同批起稿）`）。
+- 正文提交：`8831f56`（`docs(S-07): 主线第二批节点卡 20 张（q2_54–q2_73）`）。
 - 本报告是同一分支上的后一个提交；分支 HEAD 见 `git log -1 deliver/S-07`。
-- 自检脚本 `/tmp/s07-check.mjs` 在仓库外，未提交（卡里只允许两个文件）。
+- 自检脚本在 `/tmp/s07-main-check.mjs`，仓库外，未提交（卡里只允许正文 + 报告）。
 
-## 2. 四条链的结构
+## 2. 节点数与编号
 
-| 人 | 旧链（旧机制） | 开头 | 回响 | 收束 | 旗标 | `next` |
-|---|---|---|---|---|---|---|
-| 守剑人 `nvzi` | `swordkeep`（`ledgerAdd`） | `mq_nvzi_1` 风口那一柄 | `mq_nvzi_2` 名簿上这一行 | `mq_nvzi_3` 剑还插在那儿 | 9 | 闭合 |
-| 陈执事 `chen` | `med`（`ledgerAdd`） | `mq_chen_1` 炉边那碗药 | `mq_chen_2` 账本翻到那一页 | `mq_chen_3` 旧药盒 | 9 | 闭合 |
-| 裴七 `peiqi` | `night`（`ledgerAdd`） | `mq_pq_1` 替他守一夜 | `mq_pq_2` 换我守 | `mq_pq_3` 一枚旧铜钱 | 9 | 闭合 |
-| 说书人 `w_06` | `huaben`（`ledgerAdd`） | `mq_w06_1` 照你的样子讲 | `mq_w06_2` 书里的那个人 | `mq_w06_3` 撕下来的那页 | 9 | 闭合 |
-
-- 每条链的三张卡都是"前一张落旗标 → 后一张读旗标"；第三张 `next` 为"无"。
-- 旧链的"到期回响"改成"下一张卡自己来"；旧链的"拒绝就断线"改成"拒绝也进下一张，但正文换一版"。
-- 旧卡一张不删；新卡一张对一张改写，替换表见 §3。
-
-### 2.1 与旧卡的关系
-
-| 旧链 | 旧开头 | 旧回响 1 | 旧回响 2 |
-|---|---|---|---|
-| `swordkeep` | `lg_swordkeep_open` | `LEDGER_RETURNS.swordkeep[0]` 名簿上这一行 | `[1]` 剑还插在那儿 |
-| `med` | `lg_med_open` | `LEDGER_RETURNS.med[0]` 账本翻到那一页 | `[1]` 旧药盒 |
-| `night` | `lg_night_open` | `LEDGER_RETURNS.night[0]` 来还那一夜 | `[1]` 一枚旧铜钱 |
-| `huaben` | `lg_huaben_open` | `LEDGER_RETURNS.huaben[0]` 书里的那个人 | `[1]` 撕下来的那页 |
-
-旧链的正文按原桥段改写；三处机制性改动：
-
-1. `ledgerAdd` / `ledgerSettle` / `next(...)` 全部拿掉，改 `setFlag`。
-2. 旧链里"递一炉丹 / 收下药盒 / 灵石 +2 / 手稿 keepsake"这些实物，新链不发；只留文本。
-3. 旧链里"再欠几年"会把 `due` 往后推；新链只落 `mq_*_owed`，下一张照样来，正文换成欠着的那版。
-
-## 3. 按卡替换表
-
-> 完整表在文档 §6；这里是 12 行压缩版。旧卡保留在源文件，K-08 只在接线层替换触发/结算。旧回响卡没有 id，表里用 `LEDGER_RETURNS.<chain>[n]` 定位。
-
-| # | 旧卡（位置） | 旧卡 / 旧 id | 新 id |
-|---|---|---|---|
-| 1 | 风口那一柄（`src/data_ledger_ext.js:37`） | `lg_swordkeep_open` | `mq_nvzi_1` |
-| 2 | 名簿上这一行（`src/data_ledger_ext.js:124`） | `LEDGER_RETURNS.swordkeep[0]` | `mq_nvzi_2` |
-| 3 | 剑还插在那儿（`src/data_ledger_ext.js:164`） | `LEDGER_RETURNS.swordkeep[1]` | `mq_nvzi_3` |
-| 4 | 炉边那碗药（`src/data_ledger.js:92`） | `lg_med_open` | `mq_chen_1` |
-| 5 | 账本翻到那一页（`src/data_ledger.js:429`） | `LEDGER_RETURNS.med[0]` | `mq_chen_2` |
-| 6 | 旧药盒（`src/data_ledger.js:470`） | `LEDGER_RETURNS.med[1]` | `mq_chen_3` |
-| 7 | 替他守一夜（`src/data_ledger.js:133`） | `lg_night_open` | `mq_pq_1` |
-| 8 | 裴七来还那一夜（`src/data_ledger.js:496`） | `LEDGER_RETURNS.night[0]` | `mq_pq_2` |
-| 9 | 一枚旧铜钱（`src/data_ledger.js:536`） | `LEDGER_RETURNS.night[1]` | `mq_pq_3` |
-| 10 | 照你的样子讲（`src/data_ledger_ext8.js:42`） | `lg_huaben_open` | `mq_w06_1` |
-| 11 | 书里的那个人（`src/data_ledger_ext8.js:134`） | `LEDGER_RETURNS.huaben[0]` | `mq_w06_2` |
-| 12 | 撕下来的那页（`src/data_ledger_ext8.js:173`） | `LEDGER_RETURNS.huaben[1]` | `mq_w06_3` |
-
-### 3.1 明确不动的旧卡
-
-| 内容 | 位置 | 原因 |
+| 项 | 数 | 说明 |
 |---|---|---|
-| `dg_keeper_1/2/3` 剑狱三阶段 | `src/data_trial.js:368` | 另一条守剑人线，走剑狱深度 |
-| `nvzi` 四步心事 | `src/data_mind.js:267` | 人物心事，不并入主线 |
-| `e_pq1/2/3` 名额/道比 | `src/life.js:8019` | 裴七另一条线，`pq_*` 旗标不动 |
-| `e_chen` / `n_chen` / `n_chen2` | `src/life.js:2076` / `:3661` / `:3749` | 丹房日常卡 |
-| `fuxu` 陈执事第二链 | `src/data_ledger_ext9.js:41` | 另一条账本链 |
-| `mx2_w06_book` 说书人心事 | `src/data_mind_ext2.js:141` | 人物心事 |
+| 本批新卡 | 20 | `q2_54`–`q2_73`，编号连续 |
+| S-02 设计节点位 | 53 | 18 个旧 `s*` + 35 个新 `q2_*` |
+| S-05 已写 | 15 | `q2_01`–`q2_28` 中的 15 张 |
+| 本批覆盖的剩余设计位 | 20 | 35 个新节点位里剩下的 20 个 |
+| 覆盖 | 53/53 | 18 旧 + 15 S-05 + 20 本批 |
+| 按“53 + 新增”计数 | 73 | 53 + 20 |
 
-## 4. 旗标清单（36 个）
+编号口径：S-02 的 53 个节点位是设计位；S-05 已写 15 张后，本批把剩余 20 个设计位按**总序号**顺延成 `q2_54`–`q2_73`。S-02 原来的 `q2_03` / `q2_05` 等旧设计 id 只保留在正文 §0.3 的映射表里，不再作为新卡 id，避免和 S-05 的 `q2_*` 撞车。
 
-| 卡 | 旗标 | 含义 |
-|---|---|---|
-| `mq_nvzi_1` | `mq_nvzi_watch` / `mq_nvzi_moved` / `mq_nvzi_left` | 站到日落 / 挪剑 / 先走 |
-| `mq_nvzi_2` | `mq_nvzi_own` / `mq_nvzi_hers` / `mq_nvzi_wait` | 算你的 / 记她名下 / 再想几年 |
-| `mq_nvzi_3` | `mq_nvzi_stand` / `mq_nvzi_take` / `mq_nvzi_ask` | 一起挡车 / 抱走剑 / 问归谁 |
-| `mq_chen_1` | `mq_chen_drank` / `mq_chen_paid` / `mq_chen_refused` | 喝药 / 付灵石 / 自己熬 |
-| `mq_chen_2` | `mq_chen_repaid` / `mq_chen_owed` / `mq_chen_denied` | 采药还 / 再欠 / 装不记得 |
-| `mq_chen_3` | `mq_chen_box` / `mq_chen_closed` / `mq_chen_asked` | 收药盒 / 放回 / 问调去哪 |
-| `mq_pq_1` | `mq_pq_night` / `mq_pq_walk` / `mq_pq_refused` | 守夜 / 陪走 / 说有事 |
-| `mq_pq_2` | `mq_pq_repaid` / `mq_pq_norepay` / `mq_pq_owed` | 让他守 / 不必 / 再欠 |
-| `mq_pq_3` | `mq_pq_coin` / `mq_pq_nocoin` / `mq_pq_asked` | 收铜钱 / 推回 / 问下山 |
-| `mq_w06_1` | `mq_w06_yes` / `mq_w06_changed` / `mq_w06_no` | 照讲 / 改守门 / 不许提 |
-| `mq_w06_2` | `mq_w06_let` / `mq_w06_self` / `mq_w06_fix` | 由他们讲 / 自己讲 / 改回来 |
-| `mq_w06_3` | `mq_w06_page` / `mq_w06_keep` / `mq_w06_truth` | 收下手稿 / 让他带走 / 问真假 |
+### 2.1 20 张的章分布
 
-- 全部只写 `l.story.flags`；旧档缺这些旗标按 `undefined`，不迁移。
-- 已 `grep` 全仓库：`src/` 里没有任何 `mq_` 标识符，无重名。
+| 章 | 本批 | 加 S-05 后 | 加 18 个旧节点后 |
+|---|---|---|---|
+| 山门 | 4 | 9 | 13 |
+| 内门 | 5 | 10 | 15 |
+| 山底 | 4 | 9 | 13 |
+| 井口 | 7 | 7 | 12 |
+| 合计 | 20 | 35 | 53 |
+
+## 3. 本批卡目
+
+| 新 id | 标题 | 章 | 年 | 地点 |
+|---|---|---|---|---|
+| `q2_54_water` | 挑水 | 山门 | 21 | gate |
+| `q2_55_dog` | 山门的狗 | 山门 | 24 | gate |
+| `q2_56_wound` | 旧伤 | 山门 | 27 | sword |
+| `q2_57_bigmeet2` | 第二次大比 | 山门 | 30 | plaza |
+| `q2_58_roster` | 第七行 | 内门 | 32 | library |
+| `q2_59_duel` | 月试 | 内门 | 34 | plaza |
+| `q2_60_pill` | 守一夜炉 | 内门 | 35 | alchemy |
+| `q2_61_tax` | 年例 | 内门 | 37 | plaza |
+| `q2_62_fire` | 丹房走火 | 内门 | 39 | alchemy |
+| `q2_63_shift` | 守井一夜 | 山底 | 47 | tribulation |
+| `q2_64_oldcase` | 旧案 | 山底 | 50 | plaza |
+| `q2_65_mirror` | 镜中人 | 山底 | 51 | realm |
+| `q2_66_name` | 旧册上的名字 | 山底 | 54 | library |
+| `q2_67_tribprep` | 先答一遍 | 井口 | 56 | tribulation |
+| `q2_68_shoes` | 台下的鞋 | 井口 | 57 | tribulation |
+| `q2_69_firstday` | 雷散后第一天 | 井口 | 59 | gate |
+| `q2_70_written` | 被写下的人来找你 | 井口 | 65 | plaza |
+| `q2_71_lastwatch` | 井口无人 | 井口 | 71 | tribulation |
+| `q2_72_heir` | 来问你怎么活的人 | 井口 | 73 | gate |
+| `q2_73_lastlight` | 最后一盏灯 | 井口 | 74 | gate |
+
+## 4. 与 S-02 / S-05 的叠加关系
+
+- S-02 底稿 `docs/lore/main-quest-2.md` 在 `main` 与 `deliver/w2-S0205` 内容一致（`git diff` 为空）。本批**没有覆盖** `main-quest-2.md`，也没有另存一份 S-02 底稿；只按卡指定的路径新建 `main-quest-2-cards-2.md`。
+- 合并顺序：S-02 底稿 → S-05 第一批（15 张）→ 本批 S-07（20 张）。三份文档的 id 不冲突；本批 20 张正好把 S-02 剩下的 20 个设计位补满。
+- 旧档：旧档已经 `seen` 的 `s*` / `q2_*` 不重复出；本批新增 `q2_*` 旗标缺失时按 `undefined`，不迁移、不补看。`q2_70_written` 依赖 `next_pick`，旧档没有这个旗标就不出。
 
 ## 5. 自检原始输出（逐字粘贴）
 
 ```text
-$ node /tmp/s07-check.mjs
-✓ 12 张卡
-✓ mq_nvzi 3 卡
-✓ mq_chen 3 卡
-✓ mq_pq 3 卡
-✓ mq_w06 3 卡
+$ node /tmp/s07-main-check.mjs
+✓ S-02 节点 53 行（已存在 18 / 需接线 35）
+✓ S-05 已写 15 张（q2_01_rice … q2_28_wellseal）
+✓ 映射表 20 行
+✓ S-02 35 个新节点位全部覆盖（S-05 15 + 本批 20）
+✓ 20 张卡
 ✓ id 唯一
-✓ mq_nvzi: next 闭合
-✓ mq_chen: next 闭合
-✓ mq_pq: next 闭合
-✓ mq_w06: next 闭合
-✓ 旗标唯一：36 个
-✓ 每张卡至少 3 个旗标
-✓ 卡片块内无 ledgerAdd / ledgerSettle / addItem / chain:
-✓ who 只用 nvzi / chen / peiqi / w_06
-✓ 12 张卡各 3 个选项
-✓ 12 张卡都有旧卡映射
+✓ 编号 q2_54–q2_73 连续
+✓ 章分布 4/5/4/7（{"山门":4,"内门":5,"山底":4,"井口":7}）
+✓ 每张卡有触发/地点/冲突/代价/分支/旗标/账/回响/接线
+✓ 每张卡 3 个选项
+✓ 选项文字 ≤12 字
+✓ 旗标唯一：60 个
+✓ 禁用词 0
+✓ 引用文件全部存在（5 个）
+✓ ledgerAdd 只在 q2_61_tax / q2_69_firstday / q2_71_lastwatch
+✓ ledgerAdd 未新增 chain 名
 
 === 汇总 ===
-卡片 12；旗标 36；分组 4
+本批新卡 20 张；旗标 60 个
+S-02 设计位覆盖：18 旧 + 15 S-05 + 20 本批 = 53/53
+卡文本总数字口径：53 + 20 = 73
 结果：全部通过
 ```
 
 ```text
 $ node scripts/validate-content.mjs
 （尾部）
-   yifan      新格式  回响 2 张
-   fuxu       新格式  回响 2 张
-   dongshou   新格式  回响 2 张
-
 ================================================================
 汇总：ERROR 0 · WARN 2
 全绿：内容校验通过（退出码 0）
@@ -142,49 +117,69 @@ $ node scripts/validate-content.mjs
 $ node scripts/sim-events.mjs 40
 一生 80 年平均 0.80 次/年，共 64.0 次
 样本（每世次数）: 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
-事件种类 63，最多：mt_calamity×760 o_pick×480 goal_pick×480 mt_strife×280 s07_stele×40 s09_seventh×40
+事件种类 62，最多：mt_calamity×760 o_pick×480 goal_pick×480 mt_strife×280 s07_stele×40 s09_seventh×40
 ```
 
 **说明**：
 
 - 本次没有改 `src/`，`validate-content` 与 `sim-events` 只是基线；`node --check` 不适用（无 JS 改动）。
-- `sim-events` 显示 63 种事件，S-05 报告里是 65 种；两边基线不是同一棵树，本卡未改事件池，未追这一项。
+- `sim-events` 显示 62 种事件，S-05 报告里是 65 种；两边基线不是同一棵树，本卡未改事件池，未追这一项。
 
 ## 6. 与 S-06 / K-07 / K-08 的接口
 
-### 6.1 与 S-06
+### 6.1 三个关键旗标
 
-- 12 类结局 key 一个不增、一个不减；`endingOf` 条件表不动。
-- 新链不写 `resolve`、`well_guard`、`lamp_keeper`、`heir`，不碰 `karma >= 6` 的魔线门槛。
-- 新链不落账，所以不影响 `ledgerMood()` 的 `dirty / refused / lapsed / due`。这四条是"人情因果"，不是"账本因果"；如果 lead 要让它们进「账」结局，需要另开卡给 S-06 加条件。
+| 卡 | 选项 | 旗标 | 对应结局 |
+|---|---|---|---|
+| `q2_71_lastwatch` | 守下去 | `well_guard` | 「井」`well`（`docs/lore/endings-2.md` §2.9） |
+| `q2_72_heir` | 写下来 | `heir` | 「传」`heir`（`endings-2.md` §2.12） |
+| `q2_73_lastlight` | 送到孤峰下 | `lamp_keeper` | 「灯」`lamp`（`endings-2.md` §2.10） |
 
-### 6.2 与 K-07
+- 这三个旗标是 S-02 原设计里就指定的，S-06 的 `endings-2.md` 已经写明来源；本批只是把卡文本补齐，不改 `endingOf`。
+- `endingOf(state, ok, moment)` 的签名与 12 类条件不动。K-07 不需要改；若要给判词追加行，可读 `q2_*`，读不到就照旧。
 
-- `endingOf(state, ok, moment)` 签名不变；K-07 不需要读任何 `mq_*` 旗标。
-- 可选：K-07 想在判词里多一句，可读 `mq_nvzi_* / mq_chen_* / mq_pq_* / mq_w06_*`；读不到就照旧，不改变 key。建议 K-07 先不读，等 K-08 接完再决定。
+### 6.2 三笔账
 
-### 6.3 与 K-08
+| id | 卡 | kind | who | due |
+|---|---|---|---|---|
+| `lg_tax_owed` | `q2_61_tax` C | pact | `null`（执事房） | `y(s)+6` |
+| `lg_after_thanks` | `q2_69_firstday` A | pact | `l.fate.id` | `y(s)+5` |
+| `lg_well_watch` | `q2_71_lastwatch` A | pact | `null`（山门） | `y(s)+8` |
 
-- 四条链的首卡进 `STORY`（或 `CHAPTER_CARDS` 的章末位），后两张只由 `next` 排队，不要同时塞随机池。
-- 现有 `STORY` 没有 `next`。K-08 二选一：① 在 `nextBeat` 里维护一个内存等待队列；② 三张都写进 `STORY`，用 `at` + `when` 旗标控制先后，`next` 只作文档索引。推荐 ②，旧档最稳，不新增 state 字段。
-- `mq_chen_3` 最迟 40 岁；41 岁后加 `goneOk: true`，正文用留盒版。`goneOk` 是现有字段。
-- 旧四链按替换表处理；旧 `LEDGER_OPENERS` / `LEDGER_RETURNS` 不删。若新链先接、旧链还活着，同一世可能两次"风口/药账"；建议替换完成前给旧四链降权（由 lead 定，本卡不改源码）。
-- `storyDone` 口径：四条链是条件节点，不计入必到 24；若算进 `storyDone`，主线完成口径会从 18 变 30，需 lead 确认。
+- 三笔都省略 `chain`，`ledgerAdd` 会用 id 兜底；按 S-02 §5.4 的“独立 id，不新增 chain 名”写。
+- K-07 不读这三笔；`ledgerMood()` 会照常算 `dirty / refused / lapsed / due`，不需要改判定。
 
-## 7. 待 lead 定
+### 6.3 K-08 接线
 
-1. **任务卡口径**：`TASKS_WAVE3.md` 的 S-07 原卡写的是「主线第二批 +20–25 节点，写 `main-quest-2-cards-2.md`」；本次按用户口径改成「四条旧链补因果，写 `main-quest-2-new-chains.md`」。两份口径哪份为准，请 lead 在 `LEAD_NOTES` 里确认。
-2. **旧四链的存废**：新链接线后，旧 `swordkeep` / `med` / `night` / `huaben` 是停用、降权，还是留给旧档？本稿只做替换表，不改源码。
-3. **`next` 字段**：现有 `STORY` 没有 `next`。K-08 是加 `next`，还是用 `at` + `when` 模拟？本稿两种都能落地，推荐后者。
-4. **陈执事 41 岁**：`mq_chen_3` 用 `goneOk` 留盒版，还是把整条链压到 40 岁前必到？后者会和 `q2_14`（守炉）抢年份。
-5. **说书人手稿**：旧链给 keepsake，新链不给。若 lead 要保留这件旧物，需要 K-08 单独写 `keepsakes`，但那就不是"不新增物品"了。
-6. **`storyDone` 口径**：四条链算不算主线进度？算，则 `storyDone` 从 18 变 30；不算，则只作条件节点。
-7. **编号前缀**：`mq_` 是否与后续主线第三批的命名冲突？若 K-08 要统一成 `q2_*`，替换表里的新 id 要整体改一遍。
+1. 20 张按 §3 的章与年龄接进 `STORY`；同章按年龄升序，`q2_67`–`q2_73` 按 56/57/59/65/71/73/74 排。
+2. `q2_67_tribprep` 的守台老人 49 岁已死，卡面写“他留下的三张纸”，并给 `goneOk: true`；`q2_73` 不点名他，只写“台上那盏灯”。
+3. `q2_69_firstday` 的 A 选项要求 `l.fate` 存在；`cond: (s) => !!(ensure(s).fate && ensure(s).fate.id)`，没有命里人的世只显示 B/C。
+4. `q2_71_lastwatch` 是 `s17_well` 之后的**第二次机会**：`when` 里加了 `!flagOf(s,'well_seal')`，在 `s17` 已经封井的世不会再出；没封井的世才出守/封/走。
+5. `q2_70_written` 依赖 `next_pick`；`s16_names` 选“挑一个”才有，旧档没有就不出。
+6. 旧档：只补未 `seen` 的 `q2_*`；`story.flags` 缺 `q2_*` 按 `undefined`，不迁移。
 
-## 8. 改动文件 / 没做的事 / commit
+## 7. 额外产出：四条旧链（保留，待 lead 决定是否收）
 
-- 改动：`docs/lore/main-quest-2-new-chains.md`（新建，550 行）、`docs/handoff/REPORT_S-07.md`（新建，本文件）。
+- 文件：`docs/lore/main-quest-2-new-chains.md`。
+- 内容：守剑人 / 陈执事 / 裴七 / 说书人 4 条旧链，各 3 卡（开头/回响/收束），共 12 卡、36 个 `mq_*` 旗标；守剑人为样板。
+- 性质：**额外产出，不属于本次 S-07 验收**；如果 lead 不收，可以直接不并。保留原因：已写、已自检、可给后续旧链改造当参考。
+- 提交：`cf00b20`（正文）、`ac55a25`（初版报告）、`8967b7d`（替换表标注）。
+- 自检（当时）：12 卡 / 4×3 / 36 旗标唯一 / `next` 闭合 / 卡内无 `ledgerAdd` / 无新增 NPC，全部通过；详细输出见该文件 §11 与初版报告。本次不再重跑，避免和主交付混在一起。
+
+## 8. 待 lead 定
+
+1. **编号口径**：本批用 `q2_54`–`q2_73` 接在 53 个设计位之后；若 lead 要沿用 S-02 的 `q2_03` 等旧设计 id，K-08 前要统一改回，并处理和 S-05 的 id 冲突。
+2. **计数口径**：报告同时给“20 张新卡”和“53+20=73 张卡文本”两个数；验收按哪个口径，请 lead 定。
+3. **三笔账的 `chain`**：`lg_tax_owed` / `lg_after_thanks` / `lg_well_watch` 省略了 `chain`；若账本面板需要链名，再补。
+4. **`q2_67` 的 `goneOk`**：守台老人 49 岁死，56 岁的“先答一遍”只能读他留下的纸；若 lead 认为这一拍该删，K-08 跳过即可。
+5. **`q2_69` 的命里人**：A 选项依赖 `l.fate`；没有命里人的世只显示 B/C，是否要补一个“谢同门”的替代选项。
+6. **`q2_71` 与 `s17`**：`q2_71` 是 `s17` 没封井时的第二次机会；若 lead 认为 `s17` 已经够了，可以整张跳过。
+7. **额外产出**：`main-quest-2-new-chains.md` 是否收，请 lead 一句话定。
+
+## 9. 改动文件 / 没做的事 / commit
+
+- 改动：`docs/lore/main-quest-2-cards-2.md`（新增，703 行）、`docs/handoff/REPORT_S-07.md`（本文件）；另保留 `docs/lore/main-quest-2-new-chains.md` 作为额外产出。
 - 没做：没改 `src/**`；没新增 NPC / 物品 / 系统字段；没跑构建 / 发布 / 实机；没推 `main`；没 force push。
-- 文档提交：`cf00b20`。
+- 正文提交：`8831f56`。
 - 分支：`deliver/S-07`。
-- 下一轮：等 lead 对样板（守剑人）的反馈，再统一润色其余三条；S-08 等通知。
+- 下一步：等 lead 对 20 张卡的反馈；S-08 等通知。
