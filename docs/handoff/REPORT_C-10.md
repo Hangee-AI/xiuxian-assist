@@ -138,6 +138,6 @@ PASS 开头0 第一幕选项2 → 延期 27 → 30，账仍在
 
 ## 7. 交付信息
 - 分支：`deliver/C-10`
-- 内容提交：`（commit 见下方补记）`
-- 报告提交：`（commit 见下方补记）`
+- 内容提交（`src/data_ledger_ext10.js` + 本报告初稿）：`f40c3db`
+- 报告补记提交（仅补本节 hash，分支 HEAD）：`（本次提交，见 push 回传）`
 - 只推 `deliver/C-10`，未推 `main`，未 force push，token 未写入任何文件/提交/报告/日志。
