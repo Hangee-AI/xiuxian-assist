@@ -1,0 +1,21 @@
+== A-13 SELFTEST · 2026-12-15T16:58:14+08:00 · v22.23.4 · acc01e5 ==
+node --check out/A-13/enum-endings.mjs → exit=0
+node --check out/A-13/sim.mjs → exit=0
+node --check out/A-13/probe-s13.mjs → exit=0
+node out/A-13/enum-endings.mjs → exit=0
+node out/A-13/probe-s13.mjs → exit=0
+node out/A-13/sim.mjs → exit=0
+node out/A-13/sim.mjs --fixs13=1 → exit=0
+enum 两次逐字一致 → exit=0
+sim 两次逐字一致（60 世 guide）→ exit=0
+文件行数：
+    262 out/A-13/enum-endings.mjs
+    101 out/A-13/probe-s13.mjs
+    503 out/A-13/sim.mjs
+    478 out/A-13/enum.out.txt
+     28 out/A-13/probe-s13.out.txt
+     11 out/A-13/SELFTEST.txt
+    556 out/A-13/sim.fixs13.txt
+    538 out/A-13/sim.out.txt
+     74 out/A-13/static.out.txt
+   2551 total

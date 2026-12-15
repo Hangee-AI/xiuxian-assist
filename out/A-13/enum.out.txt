@@ -1,0 +1,478 @@
+== A-13 · S-06 §5.5 用例（参考实现 vs src 现状） ==
+用例   构造                                          期望       S-06参考    src endingOf 判定
+1    departed=1                                  out      out       out          PASS
+2    tribulation={ok:false}                      thunder  thunder   thunder      PASS
+3    ok + well_guard=1                           well     well      nameless     PASS
+4    ok + lamp_keeper=1                          lamp     lamp      nameless     PASS
+5    ok + up + karma=6 + dark                    demon    demon     stele        PASS
+6    ok + resolve='cut'                          return   return    return       PASS
+7    ok + resolve='swap'                         push     push      push         PASS
+8    ok + resolve='flee'                         back     back      back         PASS
+9    ok + up + 2 笔 due 账                         bound    bound     stele        PASS
+10   ok + up + 干净账本                              stele    stele     stele        PASS
+11   ok + 无 resolve                              nameless nameless  nameless     PASS
+12   无 tribulation + disciple.alive + year>=span heir     heir      thunder      PASS
+C1   ok + cut + well_guard=1                     well     well      return       PASS
+C2   ok + up + karma=6 + 2 笔 due 账               demon    demon     stele        PASS
+C3   ok + up + dirty + lamp_keeper=1             lamp     lamp      stele        PASS
+C4   ok + up + karma=5 + dark                    stele    stele     stele        PASS
+C5   无 tribulation + 无徒弟 + 无 heir                null     null      thunder      PASS
+§5.5 用例：17/17 PASS
+
+== A-13 · 12 类最小构造：S-06 参考 vs src 现状 ==
+key       构造路径                                    S-06    src endingOf src 是否有这一类
+stele     渡劫成 + s13 选「我上去」 + 账干净                  stele   stele        有分支
+return    s13 选「地脉能不能不填」(resolve=cut)             return  return       有分支
+push      s13 选「换一个人上去」(resolve=swap)             push    push         有分支
+back      s13 选「我不去」(resolve=flee)                back    back         有分支
+nameless  没走过 s13 就登台（resolve 缺失）                 namelessnameless     有分支
+thunder   渡劫失败（tribulation.ok=false）              thunder thunder      有分支
+out       GATE_CARD「走出去」(departed=1)              out     out          有分支
+bound     resolve=up + 2 笔到期账                     bound   stele        无分支
+well      flag well_guard（S-02 q2_33 应有，未接线）      well    nameless     无分支
+lamp      flag lamp_keeper（S-02 q2_35 应有，未接线）     lamp    nameless     无分支
+demon     resolve=up + karma 6 + 丹门 dark          demon   stele        无分支
+heir      没登台 + 徒弟活着                              heir    thunder      无分支
+
+== A-13 · 全量枚举（9 维 23,040 组，S-06 参考实现） ==
+枚举总量 23040；无 key（大限页兜底）960；同时命中 ≥2 类（由 L57-L72 优先级裁决）13480（58.5%）
+key       自称条件命中        实际定局      被压掉       
+out              11520       11520         0
+heir              5760        2880      2880
+thunder           7680        3840      3840
+well              3840        1920      1920
+lamp              3840         960      2880
+demon              320          40       280
+return            1280         160      1120
+push              1280         160      1120
+back              1280         160      1120
+bound              768          72       696
+stele              512          48       464
+nameless          2560         320      2240
+
+== 优先级短路：「A 压过 B」的组数（仅列 >0，按组数降序） ==
+  out>thunder              3840 组
+  out>heir                 2880 组
+  out>lamp                 1920 组
+  out>well                 1920 组
+  out>nameless             1280 组
+  well>lamp                 960 组
+  well>nameless             640 组
+  out>return                640 组
+  out>push                  640 组
+  out>back                  640 组
+  out>bound                 384 组
+  lamp>nameless             320 组
+  well>return               320 组
+  well>push                 320 组
+  well>back                 320 组
+  out>stele                 256 组
+  well>bound                192 组
+  lamp>return               160 组
+  lamp>push                 160 组
+  lamp>back                 160 组
+  out>demon                 160 组
+  well>stele                128 组
+  lamp>bound                 96 组
+  well>demon                 80 组
+  lamp>stele                 64 组
+  lamp>demon                 40 组
+  demon>bound                24 组
+  demon>stele                16 组
+
+== A-13 · src 现状：endingOf 的 key 集合 ==
+src endingOf 在 12 个构造上返回的 key：back, nameless, out, push, return, stele, thunder（7 种）
+S-06 定稿 12 类：bound/demon/well/lamp/heir 五个 key 在 src/life.js:6508-6618 里没有分支。
+（行号对 src/life.js 当前 acc01e5；S-06 未合入 main，报告里统一标「按 deliver/S-06 复核」。）
+
+__JSON__
+{
+  "specCases": {
+    "total": 17,
+    "pass": 17
+  },
+  "witness": [
+    {
+      "key": "stele",
+      "label": "渡劫成 + s13 选「我上去」 + 账干净",
+      "spec": "stele",
+      "current": "stele",
+      "srcHas": true
+    },
+    {
+      "key": "return",
+      "label": "s13 选「地脉能不能不填」(resolve=cut)",
+      "spec": "return",
+      "current": "return",
+      "srcHas": true
+    },
+    {
+      "key": "push",
+      "label": "s13 选「换一个人上去」(resolve=swap)",
+      "spec": "push",
+      "current": "push",
+      "srcHas": true
+    },
+    {
+      "key": "back",
+      "label": "s13 选「我不去」(resolve=flee)",
+      "spec": "back",
+      "current": "back",
+      "srcHas": true
+    },
+    {
+      "key": "nameless",
+      "label": "没走过 s13 就登台（resolve 缺失）",
+      "spec": "nameless",
+      "current": "nameless",
+      "srcHas": true
+    },
+    {
+      "key": "thunder",
+      "label": "渡劫失败（tribulation.ok=false）",
+      "spec": "thunder",
+      "current": "thunder",
+      "srcHas": true
+    },
+    {
+      "key": "out",
+      "label": "GATE_CARD「走出去」(departed=1)",
+      "spec": "out",
+      "current": "out",
+      "srcHas": true
+    },
+    {
+      "key": "bound",
+      "label": "resolve=up + 2 笔到期账",
+      "spec": "bound",
+      "current": "stele",
+      "srcHas": false
+    },
+    {
+      "key": "well",
+      "label": "flag well_guard（S-02 q2_33 应有，未接线）",
+      "spec": "well",
+      "current": "nameless",
+      "srcHas": false
+    },
+    {
+      "key": "lamp",
+      "label": "flag lamp_keeper（S-02 q2_35 应有，未接线）",
+      "spec": "lamp",
+      "current": "nameless",
+      "srcHas": false
+    },
+    {
+      "key": "demon",
+      "label": "resolve=up + karma 6 + 丹门 dark",
+      "spec": "demon",
+      "current": "stele",
+      "srcHas": false
+    },
+    {
+      "key": "heir",
+      "label": "没登台 + 徒弟活着",
+      "spec": "heir",
+      "current": "thunder",
+      "srcHas": false
+    }
+  ],
+  "enum": {
+    "total": 23040,
+    "nullN": 960,
+    "ambiguous": 13480,
+    "claimN": {
+      "out": 11520,
+      "heir": 5760,
+      "thunder": 7680,
+      "well": 3840,
+      "lamp": 3840,
+      "demon": 320,
+      "return": 1280,
+      "push": 1280,
+      "back": 1280,
+      "bound": 768,
+      "stele": 512,
+      "nameless": 2560
+    },
+    "gotN": {
+      "out": 11520,
+      "heir": 2880,
+      "thunder": 3840,
+      "well": 1920,
+      "lamp": 960,
+      "demon": 40,
+      "return": 160,
+      "push": 160,
+      "back": 160,
+      "bound": 72,
+      "stele": 48,
+      "nameless": 320
+    },
+    "absorb": [
+      [
+        "out>thunder",
+        3840
+      ],
+      [
+        "out>heir",
+        2880
+      ],
+      [
+        "out>lamp",
+        1920
+      ],
+      [
+        "out>well",
+        1920
+      ],
+      [
+        "out>nameless",
+        1280
+      ],
+      [
+        "well>lamp",
+        960
+      ],
+      [
+        "well>nameless",
+        640
+      ],
+      [
+        "out>return",
+        640
+      ],
+      [
+        "out>push",
+        640
+      ],
+      [
+        "out>back",
+        640
+      ],
+      [
+        "out>bound",
+        384
+      ],
+      [
+        "lamp>nameless",
+        320
+      ],
+      [
+        "well>return",
+        320
+      ],
+      [
+        "well>push",
+        320
+      ],
+      [
+        "well>back",
+        320
+      ],
+      [
+        "out>stele",
+        256
+      ],
+      [
+        "well>bound",
+        192
+      ],
+      [
+        "lamp>return",
+        160
+      ],
+      [
+        "lamp>push",
+        160
+      ],
+      [
+        "lamp>back",
+        160
+      ],
+      [
+        "out>demon",
+        160
+      ],
+      [
+        "well>stele",
+        128
+      ],
+      [
+        "lamp>bound",
+        96
+      ],
+      [
+        "well>demon",
+        80
+      ],
+      [
+        "lamp>stele",
+        64
+      ],
+      [
+        "lamp>demon",
+        40
+      ],
+      [
+        "demon>bound",
+        24
+      ],
+      [
+        "demon>stele",
+        16
+      ]
+    ],
+    "pairs": [
+      {
+        "pair": "demon|stele",
+        "both": 128,
+        "winner": "demon"
+      },
+      {
+        "pair": "demon|bound",
+        "both": 192,
+        "winner": "demon"
+      },
+      {
+        "pair": "lamp|nameless",
+        "both": 1280,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|stele",
+        "both": 256,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|bound",
+        "both": 384,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|demon",
+        "both": 160,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|return",
+        "both": 640,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|push",
+        "both": 640,
+        "winner": "lamp"
+      },
+      {
+        "pair": "lamp|back",
+        "both": 640,
+        "winner": "lamp"
+      },
+      {
+        "pair": "well|nameless",
+        "both": 1280,
+        "winner": "well"
+      },
+      {
+        "pair": "well|stele",
+        "both": 256,
+        "winner": "well"
+      },
+      {
+        "pair": "well|bound",
+        "both": 384,
+        "winner": "well"
+      },
+      {
+        "pair": "well|demon",
+        "both": 160,
+        "winner": "well"
+      },
+      {
+        "pair": "well|return",
+        "both": 640,
+        "winner": "well"
+      },
+      {
+        "pair": "well|push",
+        "both": 640,
+        "winner": "well"
+      },
+      {
+        "pair": "well|back",
+        "both": 640,
+        "winner": "well"
+      },
+      {
+        "pair": "well|lamp",
+        "both": 1920,
+        "winner": "well"
+      },
+      {
+        "pair": "out|heir",
+        "both": 2880,
+        "winner": "out"
+      },
+      {
+        "pair": "out|thunder",
+        "both": 3840,
+        "winner": "out"
+      },
+      {
+        "pair": "out|nameless",
+        "both": 1280,
+        "winner": "out"
+      },
+      {
+        "pair": "out|stele",
+        "both": 256,
+        "winner": "out"
+      },
+      {
+        "pair": "out|bound",
+        "both": 384,
+        "winner": "out"
+      },
+      {
+        "pair": "out|demon",
+        "both": 160,
+        "winner": "out"
+      },
+      {
+        "pair": "out|return",
+        "both": 640,
+        "winner": "out"
+      },
+      {
+        "pair": "out|push",
+        "both": 640,
+        "winner": "out"
+      },
+      {
+        "pair": "out|back",
+        "both": 640,
+        "winner": "out"
+      },
+      {
+        "pair": "out|lamp",
+        "both": 1920,
+        "winner": "out"
+      },
+      {
+        "pair": "out|well",
+        "both": 1920,
+        "winner": "out"
+      }
+    ]
+  },
+  "srcKeys": [
+    "back",
+    "nameless",
+    "out",
+    "push",
+    "return",
+    "stele",
+    "thunder"
+  ]
+}

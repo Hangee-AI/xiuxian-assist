@@ -1,0 +1,74 @@
+== A-13 静态检查 · 基线 acc01e5 · v22.23.4 ==
+
+-- 1) S-06 三个新旗标在 src 里有没有人写（期望 0）--
+  well_guard = 0 处
+  lamp_keeper = 0 处
+  'heir'（带引号）= 0 处
+
+-- 2) S-06 依赖的新卡 id 在 src 里有没有（期望 0；s17/s18 是现有旧节点，旗标不同）--
+  q2_23 = 0 处
+  q2_26 = 0 处
+  q2_33 = 0 处
+  q2_34 = 0 处
+  q2_35 = 0 处
+  s17_well = 1 处
+  s18_last = 1 处
+
+-- 3) codex 结局名录 --
+80:  endings: { label: '结局', note: '一世收场的方式，据说有六种', items: ENDINGS },
+  12 类 key 命中数 = 7
+
+-- 4) endingOfBase 的分支（src/life.js:6527-6618）--
+  7:      key: 'out',
+  23:      key: 'thunder',
+  36:      key: 'return',
+  48:      key: 'push',
+  60:      key: 'back',
+  72:      key: 'stele',
+  83:    key: 'nameless',
+
+-- 5) 定局/记图鉴的调用点 --
+3583:    const end = life.endingOf(state, false);
+3633:    const end = life.endingOf(state, true);
+3804:      codex.record(state, 'endings', life.endingOf(state, true).key);
+3815:      codex.record(state, 'endings', life.endingOf(state, true).key);
+5874:  const e = life.endingOf(state, true);
+  showDeath 里调 endingOf 的次数：0
+
+-- 6) 三问状态是否落盘 --
+const TRIB = { step: 0, bonus: 0, answers: [] };
+  tribAnswers 命中：0 处
+
+-- 7) s17_well / s18_last 写的旗标 --
+  setFlag(s, 'last_give'
+  setFlag(s, 'last_name'
+  setFlag(s, 'last_none'
+  setFlag(s, 'well_down'
+  setFlag(s, 'well_seal'
+  setFlag(s, 'well_walk'
+
+-- 8) s13 的 swap 选项文案含「赵阈」--
+        { t: '「换一个人上去。」', cond: (s) => ensure(s).met.zhao, res: '他没说好，也没说不好。只是把册子翻到赵阈那一页，压平了。',
+
+-- 9) namesGone 调用点 --
+552:export function namesGone(l, card) {
+4637:  const clean = (e) => !namesGone(l, e);
+6486:    if (namesGone(l, b)) { st.seen[b.id] = 1; continue; }
+
+-- 10) 门槛/常量 --
+6625:export const GATE_DAO = 900; // 化神 560 之上再修 340：门只对把化神当起点的人开
+6627:export function gateInner(state) {
+6631:    && daoOf(state) >= GATE_DAO;
+9544:    if (d < GATE_DAO) {
+9545:      return go('把道行再往深里修', `门开要道行 ${GATE_DAO} · 现在 ${d}`, { panel: 'breakthrough' });
+3555:  const need = 4;
+3557:  const DAO_GATE = 150; // 距金丹（180）只差三十，才算"临门一脚"；早三十年能站上台，不用熬到八十岁
+
+-- 11) 徒弟 / 长老 --
+18:export const ELDER_MIN_INDEX = 2; // 金丹
+74:export function elderOpen(state) {
+75:  return rankIndex(state) >= ELDER_MIN_INDEX;
+81:    const need = life.RANKS[ELDER_MIN_INDEX];
+110:export function canTakeDisciple(state) {
+src/sect.js:129:  life.setDisciple(state, c, c.stages || []);
+src/life.js:7622:export function setDisciple(state, cand, stageNames) {

@@ -1,0 +1,556 @@
+== A-13 · 结局可达性模拟 · 300 世/档 · seed 20261215 · 门槛 need=4 dao=150 ==
+
+--- guide · 300 世 ---
+S-06 定局分布：stele 44(14.7%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 30(10.0%) · thunder 12(4.0%) · out 61(20.3%) · bound 81(27.0%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 72
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：stele 177 · out 61 · thunder 40 · nameless 39 · 一世记 ≥2 个 key 的 86 世
+resolve 分布：up:236 · null:64
+旗标/状态：departed 61 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 133 · gateInner 61
+渡劫：成 72%（成功中位 85 岁，上台均值 72.6%）
+数值：终年均值 501.4 / 寿元均值 498；道行均值 393.8 / 最大 912；境界最大 4 / 分布 72/83/54/27/64；业力均值 1.34 / 最大 9；心事清空 300 世
+
+--- cut · 300 世 ---
+S-06 定局分布：stele 55(18.3%) · return 4(1.3%) · push 0(0.0%) · back 0(0.0%) · nameless 28(9.3%) · thunder 19(6.3%) · out 52(17.3%) · bound 70(23.3%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 72
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：stele 168 · thunder 53 · out 52 · nameless 33 · return 8 · 一世记 ≥2 个 key 的 81 世
+resolve 分布：null:67 · up:225 · cut:8
+旗标/状态：departed 52 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 118 · gateInner 53
+渡劫：成 69.7%（成功中位 85 岁，上台均值 72.4%）
+数值：终年均值 447.4 / 寿元均值 443.3；道行均值 362.6 / 最大 911；境界最大 4 / 分布 72/97/57/21/53；业力均值 1.13 / 最大 6；心事清空 300 世
+
+--- swap · 300 世 ---
+S-06 定局分布：stele 56(18.7%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 27(9.0%) · thunder 14(4.7%) · out 56(18.7%) · bound 82(27.3%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 65
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：stele 187 · out 56 · thunder 52 · nameless 34 · 一世记 ≥2 个 key 的 92 世
+resolve 分布：up:241 · null:59
+旗标/状态：departed 56 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 127 · gateInner 56
+渡劫：成 73.7%（成功中位 85 岁，上台均值 72.8%）
+数值：终年均值 481.9 / 寿元均值 477.9；道行均值 385 / 最大 912；境界最大 4 / 分布 65/96/55/24/60；业力均值 1.33 / 最大 10；心事清空 300 世
+
+--- flee · 300 世 ---
+S-06 定局分布：stele 0(0.0%) · return 0(0.0%) · push 0(0.0%) · back 131(43.7%) · nameless 29(9.7%) · thunder 9(3.0%) · out 53(17.7%) · bound 0(0.0%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 78
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：back 177 · thunder 55 · out 53 · nameless 36 · 一世记 ≥2 个 key 的 94 世
+resolve 分布：flee:230 · null:70
+旗标/状态：departed 53 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 122 · gateInner 54
+渡劫：成 71%（成功中位 87 岁，上台均值 72.3%）
+数值：终年均值 435.3 / 寿元均值 431.6；道行均值 357.1 / 最大 913；境界最大 4 / 分布 78/104/43/18/57；业力均值 1.12 / 最大 9；心事清空 300 世
+
+--- demon · 300 世 ---
+S-06 定局分布：stele 56(18.7%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 25(8.3%) · thunder 13(4.3%) · out 55(18.3%) · bound 64(21.3%) · well 0(0.0%) · lamp 0(0.0%) · demon 5(1.7%) · heir 0(0.0%) · 无key 82
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：stele 177 · out 55 · thunder 54 · nameless 28 · 一世记 ≥2 个 key 的 91 世
+resolve 分布：up:246 · null:54
+旗标/状态：departed 55 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 193 · dirty 113 · gateInner 55
+渡劫：成 68.3%（成功中位 84 岁，上台均值 72.3%）
+数值：终年均值 442.3 / 寿元均值 438.5；道行均值 355.2 / 最大 915；境界最大 4 / 分布 82/95/49/18/56；业力均值 2.05 / 最大 10；心事清空 300 世
+
+--- three · 300 世 ---
+S-06 定局分布：stele 0(0.0%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 0(0.0%) · thunder 0(0.0%) · out 0(0.0%) · bound 0(0.0%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 300
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：（无） · 一世记 ≥2 个 key 的 0 世
+resolve 分布：up:278 · null:22
+旗标/状态：departed 0 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 131 · gateInner 0
+渡劫：成 0%（成功中位 null 岁，上台均值 0%）
+数值：终年均值 279.5 / 寿元均值 277；道行均值 293.3 / 最大 543；境界最大 2 / 分布 86/79/135/0/0；业力均值 1.36 / 最大 7；心事清空 300 世
+
+--- sect · 300 世 ---
+S-06 定局分布：stele 0(0.0%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 0(0.0%) · thunder 0(0.0%) · out 0(0.0%) · bound 0(0.0%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 148(49.3%) · 无key 152
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：（无） · 一世记 ≥2 个 key 的 0 世
+resolve 分布：up:227 · null:73
+旗标/状态：departed 0 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 148 · dark 0 · dirty 78 · gateInner 0
+渡劫：成 0%（成功中位 null 岁，上台均值 0%）
+数值：终年均值 299.7 / 寿元均值 296.9；道行均值 308.9 / 最大 527；境界最大 2 / 分布 82/70/148/0/0；业力均值 1.37 / 最大 6；心事清空 300 世
+
+--- casual · 300 世 ---
+S-06 定局分布：stele 0(0.0%) · return 0(0.0%) · push 0(0.0%) · back 0(0.0%) · nameless 0(0.0%) · thunder 0(0.0%) · out 0(0.0%) · bound 0(0.0%) · well 0(0.0%) · lamp 0(0.0%) · demon 0(0.0%) · heir 0(0.0%) · 无key 300
+现在图鉴会记的 key（scenes.js:3804/3827/6062）：（无） · 一世记 ≥2 个 key 的 0 世
+resolve 分布：up:98 · swap:69 · null:52 · flee:76 · cut:5
+旗标/状态：departed 0 · well_guard 0 · lamp_keeper 0 · heir 0 · 徒弟活 0 · dark 0 · dirty 263 · gateInner 0
+渡劫：成 0%（成功中位 null 岁，上台均值 0%）
+数值：终年均值 139.4 / 寿元均值 138.6；道行均值 182 / 最大 296；境界最大 1 / 分布 123/177/0/0/0；业力均值 3.14 / 最大 9；心事清空 300 世
+
+__JSON__
+{
+  "meta": {
+    "runs": 300,
+    "seed": 20261215,
+    "gate": 150,
+    "need": 4,
+    "fixs13": true
+  },
+  "profiles": {
+    "guide": {
+      "lives": 300,
+      "specDist": {
+        "stele": 44,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 30,
+        "thunder": 12,
+        "out": 61,
+        "bound": 81,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 72
+      },
+      "codexDist": {
+        "stele": 177,
+        "nameless": 39,
+        "out": 61,
+        "thunder": 40
+      },
+      "multiCodex": 86,
+      "resolveDist": {
+        "up": 236,
+        "null": 64
+      },
+      "flags": {
+        "departed": 61,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 133,
+        "gateInner": 61
+      },
+      "trib": {
+        "okRate": 72,
+        "okMedianAge": 85,
+        "avgRate": 72.6
+      },
+      "nums": {
+        "yearMean": 501.4,
+        "spanMean": 498,
+        "daoMax": 912,
+        "daoMean": 393.8,
+        "realmMax": 4,
+        "realmDist": [
+          72,
+          83,
+          54,
+          27,
+          64
+        ],
+        "karmaMax": 9,
+        "karmaMean": 1.34,
+        "mindZero": 300
+      }
+    },
+    "cut": {
+      "lives": 300,
+      "specDist": {
+        "stele": 55,
+        "return": 4,
+        "push": 0,
+        "back": 0,
+        "nameless": 28,
+        "thunder": 19,
+        "out": 52,
+        "bound": 70,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 72
+      },
+      "codexDist": {
+        "nameless": 33,
+        "stele": 168,
+        "return": 8,
+        "out": 52,
+        "thunder": 53
+      },
+      "multiCodex": 81,
+      "resolveDist": {
+        "null": 67,
+        "up": 225,
+        "cut": 8
+      },
+      "flags": {
+        "departed": 52,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 118,
+        "gateInner": 53
+      },
+      "trib": {
+        "okRate": 69.7,
+        "okMedianAge": 85,
+        "avgRate": 72.4
+      },
+      "nums": {
+        "yearMean": 447.4,
+        "spanMean": 443.3,
+        "daoMax": 911,
+        "daoMean": 362.6,
+        "realmMax": 4,
+        "realmDist": [
+          72,
+          97,
+          57,
+          21,
+          53
+        ],
+        "karmaMax": 6,
+        "karmaMean": 1.13,
+        "mindZero": 300
+      }
+    },
+    "swap": {
+      "lives": 300,
+      "specDist": {
+        "stele": 56,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 27,
+        "thunder": 14,
+        "out": 56,
+        "bound": 82,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 65
+      },
+      "codexDist": {
+        "thunder": 52,
+        "stele": 187,
+        "out": 56,
+        "nameless": 34
+      },
+      "multiCodex": 92,
+      "resolveDist": {
+        "up": 241,
+        "null": 59
+      },
+      "flags": {
+        "departed": 56,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 127,
+        "gateInner": 56
+      },
+      "trib": {
+        "okRate": 73.7,
+        "okMedianAge": 85,
+        "avgRate": 72.8
+      },
+      "nums": {
+        "yearMean": 481.9,
+        "spanMean": 477.9,
+        "daoMax": 912,
+        "daoMean": 385,
+        "realmMax": 4,
+        "realmDist": [
+          65,
+          96,
+          55,
+          24,
+          60
+        ],
+        "karmaMax": 10,
+        "karmaMean": 1.33,
+        "mindZero": 300
+      }
+    },
+    "flee": {
+      "lives": 300,
+      "specDist": {
+        "stele": 0,
+        "return": 0,
+        "push": 0,
+        "back": 131,
+        "nameless": 29,
+        "thunder": 9,
+        "out": 53,
+        "bound": 0,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 78
+      },
+      "codexDist": {
+        "back": 177,
+        "nameless": 36,
+        "thunder": 55,
+        "out": 53
+      },
+      "multiCodex": 94,
+      "resolveDist": {
+        "flee": 230,
+        "null": 70
+      },
+      "flags": {
+        "departed": 53,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 122,
+        "gateInner": 54
+      },
+      "trib": {
+        "okRate": 71,
+        "okMedianAge": 87,
+        "avgRate": 72.3
+      },
+      "nums": {
+        "yearMean": 435.3,
+        "spanMean": 431.6,
+        "daoMax": 913,
+        "daoMean": 357.1,
+        "realmMax": 4,
+        "realmDist": [
+          78,
+          104,
+          43,
+          18,
+          57
+        ],
+        "karmaMax": 9,
+        "karmaMean": 1.12,
+        "mindZero": 300
+      }
+    },
+    "demon": {
+      "lives": 300,
+      "specDist": {
+        "stele": 56,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 25,
+        "thunder": 13,
+        "out": 55,
+        "bound": 64,
+        "well": 0,
+        "lamp": 0,
+        "demon": 5,
+        "heir": 0,
+        "null": 82
+      },
+      "codexDist": {
+        "thunder": 54,
+        "nameless": 28,
+        "stele": 177,
+        "out": 55
+      },
+      "multiCodex": 91,
+      "resolveDist": {
+        "up": 246,
+        "null": 54
+      },
+      "flags": {
+        "departed": 55,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 193,
+        "dirty": 113,
+        "gateInner": 55
+      },
+      "trib": {
+        "okRate": 68.3,
+        "okMedianAge": 84,
+        "avgRate": 72.3
+      },
+      "nums": {
+        "yearMean": 442.3,
+        "spanMean": 438.5,
+        "daoMax": 915,
+        "daoMean": 355.2,
+        "realmMax": 4,
+        "realmDist": [
+          82,
+          95,
+          49,
+          18,
+          56
+        ],
+        "karmaMax": 10,
+        "karmaMean": 2.05,
+        "mindZero": 300
+      }
+    },
+    "three": {
+      "lives": 300,
+      "specDist": {
+        "stele": 0,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 0,
+        "thunder": 0,
+        "out": 0,
+        "bound": 0,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 300
+      },
+      "codexDist": {},
+      "multiCodex": 0,
+      "resolveDist": {
+        "up": 278,
+        "null": 22
+      },
+      "flags": {
+        "departed": 0,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 131,
+        "gateInner": 0
+      },
+      "trib": {
+        "okRate": 0,
+        "okMedianAge": null,
+        "avgRate": 0
+      },
+      "nums": {
+        "yearMean": 279.5,
+        "spanMean": 277,
+        "daoMax": 543,
+        "daoMean": 293.3,
+        "realmMax": 2,
+        "realmDist": [
+          86,
+          79,
+          135,
+          0,
+          0
+        ],
+        "karmaMax": 7,
+        "karmaMean": 1.36,
+        "mindZero": 300
+      }
+    },
+    "sect": {
+      "lives": 300,
+      "specDist": {
+        "stele": 0,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 0,
+        "thunder": 0,
+        "out": 0,
+        "bound": 0,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 148,
+        "null": 152
+      },
+      "codexDist": {},
+      "multiCodex": 0,
+      "resolveDist": {
+        "up": 227,
+        "null": 73
+      },
+      "flags": {
+        "departed": 0,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 148,
+        "dark": 0,
+        "dirty": 78,
+        "gateInner": 0
+      },
+      "trib": {
+        "okRate": 0,
+        "okMedianAge": null,
+        "avgRate": 0
+      },
+      "nums": {
+        "yearMean": 299.7,
+        "spanMean": 296.9,
+        "daoMax": 527,
+        "daoMean": 308.9,
+        "realmMax": 2,
+        "realmDist": [
+          82,
+          70,
+          148,
+          0,
+          0
+        ],
+        "karmaMax": 6,
+        "karmaMean": 1.37,
+        "mindZero": 300
+      }
+    },
+    "casual": {
+      "lives": 300,
+      "specDist": {
+        "stele": 0,
+        "return": 0,
+        "push": 0,
+        "back": 0,
+        "nameless": 0,
+        "thunder": 0,
+        "out": 0,
+        "bound": 0,
+        "well": 0,
+        "lamp": 0,
+        "demon": 0,
+        "heir": 0,
+        "null": 300
+      },
+      "codexDist": {},
+      "multiCodex": 0,
+      "resolveDist": {
+        "up": 98,
+        "swap": 69,
+        "null": 52,
+        "flee": 76,
+        "cut": 5
+      },
+      "flags": {
+        "departed": 0,
+        "well_guard": 0,
+        "lamp_keeper": 0,
+        "heir": 0,
+        "disciple": 0,
+        "dark": 0,
+        "dirty": 263,
+        "gateInner": 0
+      },
+      "trib": {
+        "okRate": 0,
+        "okMedianAge": null,
+        "avgRate": 0
+      },
+      "nums": {
+        "yearMean": 139.4,
+        "spanMean": 138.6,
+        "daoMax": 296,
+        "daoMean": 182,
+        "realmMax": 1,
+        "realmDist": [
+          123,
+          177,
+          0,
+          0,
+          0
+        ],
+        "karmaMax": 9,
+        "karmaMean": 3.14,
+        "mindZero": 300
+      }
+    }
+  }
+}

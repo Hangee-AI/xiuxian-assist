@@ -1,0 +1,28 @@
+== 1. 赵阈在 33 岁离场（WORLD_BEATS，src/life.js:504-539） ==
+  spend 到第 80 年；world.zhao_leave=1；isGone('zhao')=true
+
+== 2. namesGone() 为什么判 s13 有罪 ==
+  namesGone(s13_truth)=true
+  命中「赵阈」的选项：「换一个人上去。」（cond 是 met.zhao，namesGone 不看 cond）
+
+== 3. 52 岁调 nextBeat：s13 被跳过并记 seen ==
+  第 1 次 nextBeat → s11_book（year 52）
+  第 2 次 nextBeat → s12_cave（year 54）
+  第 3 次 nextBeat → null（year 54）
+  结束后 story.seen.s13_truth = 1
+  story.flags.resolve = undefined
+  endingOf(resolve 缺失, trib ok) = nameless
+
+== 4. 对照：只给 s13 加 goneOk（内存补丁，不动 src） ==
+  第 1 次 nextBeat → s11_book（year 52）
+  第 2 次 nextBeat → s12_cave（year 54）
+  第 3 次 nextBeat → s13_truth（year 54）
+  story.seen.s13_truth = 1；resolve = "up"
+  endingOf(up) = stele
+
+== 5. s06_zhao 同样被 namesGone 丢掉：met.zhao 的来路也断了 ==
+  namesGone(s06_zhao)=true（卡片 who='zhao'，正文点名赵阈）
+  35 岁起连抽 6 次主线，是否见到 s06：false；met.zhao false → false
+
+== 6. 全场清点：赵阈/陈执事/守台老人离场后，哪些主线节点会被 namesGone 丢掉 ==
+  s05_oldman(25)、s06_zhao(28)、s08_chen(33)、s10_paper(43)、s13_truth(52)
