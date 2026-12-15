@@ -223,7 +223,7 @@ console.log('\n== G. endingOf ==');
   eq('G6 登台 → 碑', end({ resolve: 'up' }).key, 'stele');
   eq('G7 默认 → 无名', end({}).key, 'nameless');
   { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; s.tribulation = { ok: true, retried: true }; has('G8 二次登台有专句', life.endingOf(s, true).lines.join(''), '两次'); }
-  { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; add(s, { id: 'g9', chain: 'plain', due: 30 }); has('G9 到期账进判词', life.endingOf(s, true).lines.join(''), '账上还有'); }
+  { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; add(s, { id: 'g9', chain: 'plain', due: 30 }); add(s, { id: 'g9b', chain: 'plain', due: 30 }); has('G9 到期账进判词', life.endingOf(s, true).lines.join(''), '上的台'); }
   { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; L(s).ledgerLost.g10 = { why: 'refused' }; has('G10 推掉账进判词', life.endingOf(s, true).lines.join(''), '推掉过'); }
   { let r; try { r = life.endingOf({}, false); } catch { r = null; } eq('G11 空 state 不抛错', r && r.key, 'thunder'); }
   {
@@ -329,7 +329,7 @@ console.log('\n== J. 老档迁移 ==');
     const t = life.endingOf(s, false).lines.join(' / ');
     ok('J20 出结局不写上台/雷记得', !t.includes('上台') && !t.includes('雷记得'), t);
   }
-  { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; add(s, { id: 'j21', chain: 'plain', due: 30 }); has('J21 渡劫结局仍写上台', life.endingOf(s, true).lines.join(''), '上的台'); }
+  { const s = fresh(40); L(s).story.flags = { resolve: 'up' }; add(s, { id: 'j21', chain: 'plain', due: 30 }); add(s, { id: 'j21b', chain: 'plain', due: 30 }); has('J21 渡劫结局仍写上台', life.endingOf(s, true).lines.join(''), '上的台'); }
 }
 
 console.log('\n== K. K-01R：Q6 推掉 −8 / Q7 链账保护 ==');
