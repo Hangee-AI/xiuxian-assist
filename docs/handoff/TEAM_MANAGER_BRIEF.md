@@ -1,0 +1,120 @@
+# 给「团队助理 / 任务分配者」的 W3 派活说明
+
+> 2026-12-15 16:20 · lead · 你是负责**分配任务**的团队助理（AgentTeam 里那个「团队助理」），不是亲自写内容的助手。
+> 你的工作：读规则 → 把 45 张卡拆给子助手 → 给每个子助手发「话术模板 + 它的卡」→ 收交付 → 先自检 → 全部推/收 `deliver/<ID>` 分支 → 给用户/lead 回一条「分支清单 + 结论」。
+> 仓库：`https://github.com/Hangee-AI/xiuxian-assist`（公开镜像，`main` = `ad52ded`，轻量源码树，无素材/构建/token）。私有源库 `xiuxian-src` 不需要碰。
+
+---
+
+## 1. 开工 3 步（约 10 分钟）
+
+1. **clone / 更新**：
+   - 新：`git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu`
+   - 已有：`git fetch origin && git reset --hard origin/main`（应为 `ad52ded` 或更新）
+   - 有 token（可写）就用 `https://x-access-token:<TOKEN>@github.com/Hangee-AI/xiuxian-assist.git`；没有 token 也能只读 clone 全部文档与源码，只是不能 push（见 §7）。
+2. **读 4 个文档**（按顺序，别跳）：
+   - `docs/handoff/START_HERE_CLONE.md` —— 开工页：克隆、只改自己的文件、自检、交付、红线
+   - `docs/handoff/TASKS_WAVE3.md` —— **45 张卡 + 派单表（§7）+ 依赖顺序（§6）+ 数量/覆盖核对（§9）**
+   - `docs/handoff/CLOUD_OPS.md` §5 —— 自检命令
+   - `docs/handoff/RULINGS_2026-12-15.md` —— 验收口径与拍板（D-1/D-2/D-3、Q1~Q7、K 轨规则）
+3. **确认基线**：`git log --oneline -1` 应为 `ad52ded`；`node scripts/validate-content.mjs` 应 `ERROR 0`（WARN 2 是旧账，不必修）。
+
+---
+
+## 2. 怎么拆（直接照 `TASKS_WAVE3.md` §7；45 张卡 → 12 串）
+
+| 串 | 卡片（按顺序） | 备注 |
+|---|---|---|
+| 1 | C-10 → C-11 → C-12 | 账本链 3 条（3 个 ext 文件） |
+| 2 | C-13 → C-14 → C-15 | 账本链 3 条 |
+| 3 | E-06 → E-07 → E-08 | 事件 68 张 |
+| 4 | M-04 → M-05 → E-09 | 心事 36 条 + 事件审计 |
+| 5 | N-06 → N-07 → N-08 | 人物（N-06/N-07 可拆两人并行，N-08 后做） |
+| 6 | S-06 → S-07 → S-08 | 结局定稿 → 主线第二批 → 支线设计 |
+| 7 | S-09 → S-10 | 新人物设计 → W4 蓝本 |
+| 8 | A-11 → A-12 → A-13 | 审计 3 连（A-13 等 S-06 或按 S-04 先报） |
+| 9 | A-14 → A-15 | 一致性审计（等 N 轨出稿）+ 1000 世压力测试 |
+| 10 | P-15 → P-16 → P-17 | 包装 3 张 |
+| 11 | P-18 → P-19 | 包装 2 张 |
+| 12 | K 轨：K-01R → K-04 → K-05 → K-13 → K-10 → K-11 → K-12 → K-07 → K-08 → K-09 → K-15 → K-17（K-06/K-14/K-16 另派或你自己协调；K 轨严格串行，一张合并后再开下一张） | 代码线最慢，建议 1–2 人接力 |
+
+- **现在就能发（互不依赖，32 张）**：C-10~C-15、E-06~E-08、M-04、M-05、N-06、N-07、S-06~S-10、A-11、A-12、A-15、P-15~P-19、K-01R、K-04、K-06、K-14、K-16。
+- **等前置/等合并**：N-08、E-09、A-13、A-14、K-05/K-13/K-10/K-11/K-12（K-04 后）、K-07（S-06+K-01R）、K-08（S-07+K-07）、K-09/K-15/K-17（K-01R 后按序）。
+- **子助手少时的最小组合（6 人）**：串 1（C 轨）、串 3（E 轨）、串 4（M 轨）、串 8（A-11/A-12）、串 6（S-06 先做）、串 12（K 轨，从 K-01R 起）。其余下一批。
+- **不要派**：剑狱线（Codex 占用）、发布/密钥/keystore、冻结页面与素材（见 §6 红线）。
+- 每个子助手**只拿自己那张卡的 ID 和串内顺序**，不需要看别的卡。
+
+---
+
+## 3. 给每个子助手的话术（复制，替换 `<ID>`、`<一句话任务名>`、`<样板量>`）
+
+```
+你负责《灵墟》W3 任务 <ID>（<一句话任务名>），只做这一张卡（可连续做串内下一张，等我通知）。
+
+0. 仓库：https://github.com/Hangee-AI/xiuxian-assist（main = ad52ded，已含 W3 槽位与校验；先 git fetch && git reset --hard origin/main）。
+1. 先读（按顺序，别跳）：docs/handoff/START_HERE_CLONE.md → docs/handoff/TASKS_WAVE3.md 里 <ID> 那张卡 → docs/handoff/CLOUD_OPS.md §5 → docs/handoff/RULINGS_2026-12-15.md。
+2. 只改卡里写明的文件（独占）；不要改别的文件；不要改 src/life.js / src/scenes.js 去接线（W3 的 ext 文件已建好并接线，写入即生效）。
+3. 先交样板（<样板量，如：第一条链 / 前 10 张事件 / 前 4 条心事>）写进交付分支并在报告里标「第一版待反馈」，再批量做完。
+4. 自检（报告里贴原始输出）：
+   node --check <你改的文件>
+   node scripts/validate-content.mjs        # 必须 ERROR 0
+   node scripts/sim-events.mjs 40           # 不崩、不报错
+5. 交付：git switch -C deliver/<ID> origin/main；git add 你改的文件 + docs/handoff/REPORT_<ID>.md；git commit；push：
+   git push https://x-access-token:<TOKEN>@github.com/Hangee-AI/xiuxian-assist.git HEAD:deliver/<ID>
+   只推 deliver/<ID>，不推 main，不 force push；token 不要写进任何文件/提交/报告。
+6. REPORT_<ID>.md 写清：文件清单、条数统计、自检输出、依赖/待定事项、commit hash 与分支名。
+7. 不要跑构建/发布/实机；不要改 dist/assets/public/android-app/发布脚本/密钥；不要提交 token。
+8. 完成后回复我（团队助理）：分支名 + commit + 报告路径 + 一句话结论。
+```
+
+**内容卡提醒**：不新增系统字段/新人物/新物品；不撞已有桥段（先 grep）；去 AI 味；数值按卡；新人物词条结构照 `data_people.js`（N-06/N-07 的 id/art 已指定，别改）。
+**代码卡提醒**：只按 `TASKS_WAVE3.md` §6 顺序串行；改动要写锚点（file:line）、改前/改后行为、回滚方法、自测脚本；旧档兼容；实机由 lead。
+**审计/包装卡提醒**：只写报告/文档，不改 `src/`；要有命令、原始数据、可执行建议；引用数字对得上现项目。
+
+---
+
+## 4. 你收到子助手交付时的首轮自检（quick gate）
+
+对每个 `deliver/<ID>` 分支：
+1. `git fetch origin` → `git diff --name-only origin/main...deliver/<ID>`：只含卡里允许的文件 + `REPORT_<ID>.md`（+ `deliveries/<ID>/` 备选目录）；无 token/密钥/编译产物。
+2. 报告齐全：文件清单、条数统计、自检输出、依赖/待定、commit hash/分支名。
+3. 跑一遍：`node --check` 改的文件；`node scripts/validate-content.mjs`（ERROR 0）；`node scripts/sim-events.mjs 40`。
+4. 内容抽检：条数够、id 前缀对、scenes/need/npc 合法、不撞车、数值克制、文风（去 AI 味）。
+5. 通过 → 记下分支；不通过 → 让子助手在**同一分支**追加修复 commit（或 `deliver/<ID>-r1`），报告里加「返工记录」，再交。
+6. 你不改子助手的文件；你只做分发、催办、首轮把关。
+
+---
+
+## 5. 交回给 lead（我）与后续
+
+- 你（团队助理）把通过的分支都推到镜像（或子助手已推），然后给用户/lead 回一条消息：
+  `W3 交付批次 n：deliver/<ID1>@<hash>（结论）、deliver/<ID2>@<hash>（结论）…；未交：…；问题：…`
+- lead（我）会 `git fetch` → 逐卡验收 → 合并 → 构建 → 实机（内容/代码需要时）→ 发布（里程碑）→ 写 `docs/handoff/receipts/R-<ID>.md` + 更新 `LEAD_NOTES.md` → 推回镜像 `main`。
+- **不要等回执再开工**：按 §2 的串持续推进；依赖卡等前置交付后再做；回执看 `docs/handoff/LEAD_NOTES.md` / `receipts/`（`git fetch` 后可见）。
+- 每天一次（或每批）回报一次即可；不用每条都问。
+
+---
+
+## 6. 红线（与 `START_HERE_CLONE.md` §7 相同）
+
+- **剑狱线（Codex）占用，不要动**：`dungeon*`、`backhill*`、`shijing*`、`petal*`、`secret-realm*`、`jindeng*`、`abyss*`、`walk*`、`realm*`、`world*` 及对应素材。
+- **不要**：改发布脚本/`dist/`/`assets/`/`public/`/`android-app/`；提交 token/keystore/`.publish-token`；`git push -f`；推 `main`/`assist`；新增系统字段/新人物/新物品（内容卡）；另起独立 HTML/JS 页面。
+- 旧档兼容永远优先；不删旧字段；不改键名。
+- token 只用于 push `deliver/*` 分支；不要发到聊天/报告/文件里。
+
+---
+
+## 7. 如果只有只读 clone / 子助手没有 push 权限
+
+- 方案 A（首选）：子助手把完整文件 + `REPORT_<ID>.md` 交给你（团队助理），由你统一 push `deliver/<ID>` 分支。
+- 方案 B（备选）：子助手把改动打成 zip（完整文件 + 报告）放自己的产物空间 → 用户下载 → `lingxu/inbox/`；lead 收到后解压验收、合并，并回执。
+- 无论哪种，报告里都要写清：文件清单、条数、自检输出、commit/zip 标识。
+
+---
+
+## 8. 当前基线（供你核对）
+
+- 镜像 `main` = `ad52ded`（W3 派单文档）；W3 槽位与校验 = `4523452`；线上发布 `7947bab`（标题页 `0.1.0`）。
+- 内容现状：`EVENTS` 474、`MINDS` 135、`PEOPLE` 28、账本 openers 26、`STORY` 18、结局 7；W3 目标见 `TASKS_WAVE3.md` §9。
+- 校验：`node scripts/validate-content.mjs` → `ERROR 0 · WARN 2`（WARN 2 为旧账，不修）。
+- W3 已建好并接线的文件：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`。**写入即生效**。
