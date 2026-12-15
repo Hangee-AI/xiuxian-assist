@@ -444,4 +444,436 @@ export const EVENTS_EXT4 = [
       },
     ],
   },
+  {
+    id: 'a2e4_gate_lost_tag',
+    once: true,
+    early: true,
+    scenes: ['gate'],
+    kicker: '第一幕 · 腰牌',
+    ageMin: 18,
+    ageMax: 24,
+    title: '石缝里的腰牌',
+    body: '山门口的石缝里卡着一块腰牌，漆掉了大半，只认得出一个“周”字。门房贴了告示：拾到交回，赏两块灵石；丢牌的人，罚一个月工钱。告示的角被风掀起，浆糊还没干透，按下去又翘起来。',
+    opts: [
+      {
+        t: '交回去（灵石 +2）',
+        res: '门房在册子上勾了一笔，数出两块灵石。丢牌的人站在旁边，看见牌子，没道谢，把手缩进袖子里。',
+        fx: (s) => {
+          addLingshi(s, 2);
+          gainMerit(s, 3);
+          mark(s, 'a2e4_gate_lost_tag');
+          log(s, 'deed', '你把石缝里的腰牌交回了门房，领了两块灵石。');
+        },
+      },
+      {
+        t: '收着，等失主来找',
+        res: '第三天有人来问，你说没见过。他走后，你把牌子压在枕下。此后一年，翻身时总听见它响。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e4_gate_lost_tagb');
+          log(s, 'omen', '捡到的腰牌你收在枕下，有人来问，你说没见过。');
+        },
+      },
+      {
+        t: '照着牌上的名字去找人（−1 年）',
+        res: '你在西厢找到他，他正卷铺盖。他说牌丢了就不打算留了。你把牌放在他床上，先走了，门没带上。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          bond(s, 'w_01', 1);
+          mark(s, 'a2e4_gate_lost_tagc');
+          log(s, 'bond', '你把捡到的腰牌送到西厢，人已经准备下山了。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_gate_late_knock',
+    once: true,
+    early: true,
+    scenes: ['gate'],
+    kicker: '第一幕 · 门闩',
+    ageMin: 18,
+    ageMax: 24,
+    title: '落了闩',
+    body: '你回山时，山门已经落了闩。门房里亮着灯，守门的老头在打盹。墙不高，翻过去没人看见；叫门要记一笔，月底扣工钱。风从领口灌进来，山道上还有半里地的霜，脚下的石子一踩一响。',
+    opts: [
+      {
+        t: '叫门（−1 年）',
+        res: '老头骂了两句，还是起来开了。册子上写了你的名字，字很小，压在最后一行，前面的名字都划了勾。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e4_gate_late_knock');
+          log(s, 'deed', '你回山晚了，老老实实叫门，名字被记在册子最后一行。');
+        },
+      },
+      {
+        t: '翻墙进去',
+        res: '落地时踩翻一只尿桶，声音在夜里传得很远。第二天全山门都知道你翻墙，管事的没罚，只让你把桶刷了。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e4_gate_late_knockb');
+          log(s, 'omen', '山门落了闩，你翻墙进去，踩翻了一只尿桶。');
+        },
+      },
+      {
+        t: '在门洞里坐到天亮（−1 年）',
+        res: '天快亮时腿麻得站不起来。老头开门看见你，什么也没问，把剩下的半块饼递过来，饼还是热的。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e4_gate_late_knockc');
+          log(s, 'deed', '山门落了闩，你在门洞里坐到天亮。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_gate_new_disciple',
+    once: true,
+    early: true,
+    scenes: ['gate'],
+    kicker: '第一幕 · 保状',
+    ageMin: 18,
+    ageMax: 24,
+    title: '他喊你师兄',
+    body: '山门口来了个新入门的，十四五岁，抱着一卷铺盖。他见了你就喊师兄，把一张保状递过来，说签了才能留下。保状上写着，若他中途下山，保人赔三个月的月钱。他手上有冻疮，纸角被攥得发软。',
+    opts: [
+      {
+        t: '签了（−1 年）',
+        res: '他磕了个头，抱着铺盖跑进去。半年后他还在，只是每次见你都绕开走，大概是怕你提那三个月的月钱。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e4_gate_new_disciple');
+          log(s, 'deed', '你给新入门的孩子在保状上签了名。');
+        },
+      },
+      {
+        t: '不签，让他去找别人',
+        res: '他站在门口，把保状折好，塞回怀里。后来听说他去了伙房，没拜成师，冬天还穿着那双破鞋。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e4_gate_new_discipleb');
+          log(s, 'omen', '新入门的孩子求你作保，你没签。');
+        },
+      },
+      {
+        t: '先问清他为什么来（−1 年）',
+        res: '他说家里只剩一个祖母，山下没田了。你签了，没提月钱的事。他后来每月给你送一次柴，堆在门口，不敲门。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          bond(s, 'w_01', 1);
+          mark(s, 'a2e4_gate_new_disciplec');
+          log(s, 'bond', '你问清新入门孩子的来处，给他作了保。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_map_milestone',
+    once: true,
+    early: true,
+    scenes: ['map'],
+    kicker: '第一幕 · 界石',
+    ageMin: 18,
+    ageMax: 24,
+    title: '倒了的界石',
+    body: '山道边的界石倒了，字朝下，一半埋在土里。石头不高，一个人抱不动。路过的挑夫说，别扶，界石一挪，两村的地就说不清是谁的。你蹲下摸了摸石面上的刻痕，凿口还很新，边上有青苔被蹭掉的一块。',
+    opts: [
+      {
+        t: '找人一起扶正（−1 年）',
+        res: '你们三个人把石头抬起来，垫了两块碎石。字重新朝上，是“南至溪口”。挑夫拍了拍手上的土，先走了。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e4_map_milestone');
+          log(s, 'deed', '你和路人把倒了的界石扶正，垫了两块碎石。');
+        },
+      },
+      {
+        t: '报给山下村里',
+        res: '村长来看了一眼，说这石头去年也倒过一回。他数出两个铜板给你，你没要，他就收回去掖进腰带。',
+        fx: (s) => {
+          gainMerit(s, 2);
+          mark(s, 'a2e4_map_milestoneb');
+          log(s, 'deed', '界石倒了，你下山报给了村里。');
+        },
+      },
+      {
+        t: '把字拓下来（−1 年）',
+        res: '你回山取了纸墨，拓完天已经黑了。纸上“南至溪口”四个字，最后一笔断了，像被石头自己咬掉。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e4_map_milestonec');
+          log(s, 'deed', '界石倒了，你把石头上的字拓了下来。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_map_broken_cart',
+    once: true,
+    early: true,
+    scenes: ['map'],
+    kicker: '第一幕 · 独轮车',
+    ageMin: 17,
+    ageMax: 24,
+    title: '替他看一会儿',
+    body: '山道上一辆独轮车歪在坡边，车轴上缠着麻绳，绳断了。车上是一筐炭，用草席盖着。车主说去前头借根绳，让你替他看一会儿。日头已经偏西，山门关之前你得赶回去。车把上挂着一只水囊，晃一下，是空的。',
+    opts: [
+      {
+        t: '守着，等到他回来（−1 年）',
+        res: '他借回一根旧绳，两人把车推上坡。你回山时门已落闩，在门洞里坐到天亮。第二天他挑了两个炭块来，放在你门口。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e4_map_broken_cart');
+          log(s, 'deed', '你替断轴的车主守着一筐炭，等到他借绳回来。');
+        },
+      },
+      {
+        t: '不等了，先回山',
+        res: '你走出半里地，回头看见有人蹲在车边翻草席。你没回去，脚步快了些，草席被掀起一角。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e4_map_broken_cartb');
+          log(s, 'omen', '车主去借绳，你等不及，先回了山。');
+        },
+      },
+      {
+        t: '帮他修车（−1 年）',
+        res: '你把麻绳拆开重编，接了三处。他掰了半块干饼给你，饼里有沙，你嚼得很慢，把水囊递还给他。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          ensure(s).wu += 1;
+          mark(s, 'a2e4_map_broken_cartc');
+          log(s, 'deed', '你替山道上的独轮车重编了麻绳。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_map_shortcut',
+    once: true,
+    early: true,
+    scenes: ['map'],
+    kicker: '第一幕 · 近道',
+    ageMin: 18,
+    ageMax: 24,
+    title: '三根断香',
+    body: '山道有条近道，从两棵歪松之间下去，能省半天。路口插着三根断香，香脚是新的。老樵夫说这条路去年丢过一个人，找了七天，只找回一只鞋。你怀里有一封信，今天必须送到山下。',
+    opts: [
+      {
+        t: '走近道（−1 年）',
+        res: '下去才知道坡是活的，脚一踩就滑。你拽着树根挪了半个时辰，信还在怀里，鞋底磨穿一只。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e4_map_shortcut');
+          log(s, 'deed', '你走了那条插着断香的近道，鞋底磨穿一只。');
+        },
+      },
+      {
+        t: '绕大路，信晚一天（−1 年）',
+        res: '你绕到天黑，在驿站歇了一夜。收信的人没说什么，把信放在烛边，没拆，先给你倒了碗热水。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          mark(s, 'a2e4_map_shortcutb');
+          log(s, 'deed', '近道危险，你绕大路走，信晚到了一天。');
+        },
+      },
+      {
+        t: '在路口添一根香（−1 年）',
+        res: '你把香插进土里，点了三次才着。走大路时，身后的烟一直没散，风也吹不直。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e4_map_shortcutc');
+          log(s, 'omen', '你在近道路口替走失的人添了一根香。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_map_road_guide',
+    once: true,
+    early: true,
+    scenes: ['map'],
+    kicker: '第一幕 · 路引',
+    ageMin: 18,
+    ageMax: 24,
+    title: '洇开的关防印',
+    body: '有人托你把一封路引送到山下的驿站，说凭这个才能过关卡。路引封在油纸里，外头缠了三道线。走到半路下起雨，油纸破了个角，里头的字洇开一块，正好压在关防印上。驿站还在五里外。',
+    opts: [
+      {
+        t: '照实送到（−1 年）',
+        res: '驿丞对着印看了半天，说补一道手批也行，让你等了两个时辰。托你的人后来被罚了半月工钱。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e4_map_road_guide');
+          log(s, 'deed', '路引被雨洇了印，你照实送到驿站，等了两个时辰。');
+        },
+      },
+      {
+        t: '找地方描一下（−1 年）',
+        res: '你在驿站借了笔，把洇开的笔画补上。印看着还是歪，驿丞收了。你出门时手心全是汗。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).karma += 1;
+          addLingshi(s, 2);
+          mark(s, 'a2e4_map_road_guideb');
+          log(s, 'omen', '路引的印洇了，你借笔描了一遍，驿丞收下了。');
+        },
+      },
+      {
+        t: '回去换一封',
+        res: '你走回山上，托你的人已经下山了。路引在你怀里放了一夜，第二天油纸全软了，字也淡了。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 1);
+          mark(s, 'a2e4_map_road_guidec');
+          log(s, 'omen', '路引洇了印，你回山想换一封，人已经走了。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_plaza_errand_board',
+    once: true,
+    early: true,
+    scenes: ['plaza'],
+    kicker: '第一幕 · 差事榜',
+    ageMin: 17,
+    ageMax: 24,
+    title: '两行字糊了',
+    body: '广场的差事榜被雨打湿，两行字糊在一起。你看不清自己报的是扫塔还是掏沟。管事把笔递过来，说你自己认一个，认完就照这个算。榜下站着几个人，都在等你先开口。',
+    opts: [
+      {
+        t: '认扫塔（−1 年）',
+        res: '扫塔要爬九层，扫到第五层时腿开始抖。管事在榜上添了你的名字，墨是新的，压住了糊掉的那一行。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e4_plaza_errand_board');
+          log(s, 'deed', '差事榜糊了，你自己认下扫塔。');
+        },
+      },
+      {
+        t: '认掏沟（−1 年）',
+        res: '沟里的水是黑的，掏到一半又下雨。第二天有人在你门口放了一双旧草鞋，鞋底纳得很密。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e4_plaza_errand_boardb');
+          log(s, 'deed', '差事榜糊了，你自己认下掏沟。');
+        },
+      },
+      {
+        t: '问是谁把榜淋湿的',
+        res: '没人应。管事把榜揭下来，说重写一张，你今天不用去了。你在广场站到天黑，看别人一个个领了差事走。',
+        fx: (s) => {
+          gainMerit(s, 1);
+          mark(s, 'a2e4_plaza_errand_boardc');
+          log(s, 'omen', '差事榜糊了，你问是谁淋湿的，没人应。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_plaza_talisman',
+    once: true,
+    early: true,
+    scenes: ['plaza'],
+    kicker: '第一幕 · 半张符',
+    ageMin: 18,
+    ageMax: 24,
+    title: '石板缝里的符',
+    body: '广场的石板缝里卡着半张符，符脚画到一半，朱砂还是鲜的。旁边就是卖符的摊子，摊主正低头理纸。符纸的断口很齐，不是扯的，是撕的。风一吹，半张符的一角翻起来，又落下。',
+    opts: [
+      {
+        t: '捡起来交给摊主（灵石 +2）',
+        res: '摊主看了一眼，说是废的，还是数了两块灵石给你。他把那半张符压在一摞纸底下，压得很靠里。',
+        fx: (s) => {
+          addLingshi(s, 2);
+          gainMerit(s, 3);
+          mark(s, 'a2e4_plaza_talisman');
+          log(s, 'deed', '你把石板缝里的半张符交给摊主，收了两块灵石。');
+        },
+      },
+      {
+        t: '自己收着',
+        res: '你把符夹进书里。夜里翻书，朱砂蹭在指头上，洗了两遍才掉。第二天书页上留了一个红印。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          mark(s, 'a2e4_plaza_talismanb');
+          log(s, 'omen', '半张画到一半的符，你夹进了书里。');
+        },
+      },
+      {
+        t: '问是谁撕的（−1 年）',
+        res: '摊主说，画坏了的符都撕。他顿了顿，又说，这一张不是他撕的。你没再问，他也没再说。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e4_plaza_talismanc');
+          log(s, 'deed', '你问摊主那半张符是谁撕的，他没答上来。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e4_plaza_seat',
+    once: true,
+    early: true,
+    scenes: ['plaza'],
+    kicker: '第一幕 · 青石',
+    ageMin: 17,
+    ageMax: 24,
+    title: '石上那件外袍',
+    body: '演武场东边有一块青石，坐上去能看清教习的每一式。你连坐了七天。第八天去时，石上放了别人的一件外袍。那人比你早到，正对着场子压腿，看见你，也没把袍子拿开。',
+    opts: [
+      {
+        t: '更早去（−1 年）',
+        res: '你天没亮就坐到石上，露水把裤子浸透。他来了，看了一眼，去西边站着，再没往这边看。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e4_plaza_seat');
+          log(s, 'deed', '为了看教练武，你天没亮就去了演武场。');
+        },
+      },
+      {
+        t: '换到西边去',
+        res: '西边看得见招式，看不清脚下。你跟着练了一个月，脚踝肿了一回，走路一瘸一拐。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          mark(s, 'a2e4_plaza_seatb');
+          log(s, 'omen', '青石被人占了，你换到演武场西边去练。');
+        },
+      },
+      {
+        t: '跟他一起看',
+        res: '你站在石边，他往里挪了半个身位。后来你们各看各的，散场时谁也没先走，石上的袍子被晾到了一边。',
+        fx: (s) => {
+          gainMerit(s, 1);
+          bond(s, 'w_01', 1);
+          mark(s, 'a2e4_plaza_seatc');
+          log(s, 'bond', '你和占了青石的人一起看了一下午的演武。');
+        },
+      },
+    ],
+  },
 ];
