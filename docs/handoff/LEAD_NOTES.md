@@ -13,6 +13,13 @@
 - **lead 现在做什么**：只做验收/合并/构建/实机/发布；不再自己写内容（除非任务无人接）。
 - **冻结/占用**：剑狱线（Codex）；后山秘境/风回原/心渊/烬灯页面与素材；发布/token/keystore。
 
+## 克隆与镜像（2026-12-15 13:05 更新）
+
+- **公开只读镜像**：`https://github.com/Hangee-AI/xiuxian-assist.git`（`main` / `assist` 同提交 `670323a`；轻量 9.5MB 源码树，无素材/构建/keystore/token；clone 用 `git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu`）。
+- **私有源码库**：`Hangee-AI/xiuxian-src.git` 的 `assist` 分支同提交（有权限者可 push `assistant/<ID>` 分支）；`main` 仍是旧的 `34a5f5e`（含 keystore，**不要公开**）。
+- 公开镜像 = 只读：助手交付走「完整文件 + `docs/handoff/REPORT_<ID>.md`」交用户/lead。
+- 本机网络：HTTPS github 不通；SSH-over-443 `ssh://git@ssh.github.com:443/...` 可用但慢（首次 clone 约 4 分钟、首次 push 约 7 分钟），`--depth 1` 必须。
+
 ## 回执记录
 
 （暂无；助手交付后 lead 在这里追加：验收结论 / 要改的点 / 下一轮解锁。每条回执带 `ID` 与分支名/报告名。）
