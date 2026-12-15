@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>烬灯 · 夜叩山门</title>
+<link rel="icon" href="data:," />
+<style>
+  :root {
+    --ink: #dae6ff;
+    --cold: #8fb2e6;
+    --gold: #e8c887;
+    --hp: #6fd0c0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #05080f; overflow: hidden; }
+  body {
+    font-family: "KaiTi", "Kaiti SC", "STKaiti", "Noto Serif SC", serif;
+    color: var(--ink); user-select: none;
+  }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  #err {
+    position: fixed; left: 12px; bottom: 12px; z-index: 90; display: none;
+    max-width: 70vw; padding: 8px 12px; font: 12px/1.5 ui-monospace, monospace;
+    color: #ffb4b4; background: rgba(40, 6, 10, .86); border: 1px solid #a33; white-space: pre-wrap;
+  }
+
+  /* 载入 · 月下墨岭 */
+  #load {
+    position: fixed; inset: 0; z-index: 60; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background:
+      radial-gradient(120% 90% at 50% 112%, #16272d 0%, #0a141a 38%, #050a10 72%, #03060a 100%);
+    transition: opacity .9s ease, filter .9s ease;
+  }
+  #load.off { opacity: 0; filter: blur(8px); pointer-events: none; }
+  #load::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(74% 64% at 50% 46%, transparent 38%, rgba(1, 3, 5, .52) 100%);
+  }
+  #load .l-sky {
+    position: absolute; inset: 0; opacity: .75;
+    background:
+      radial-gradient(1.2px 1.2px at 17% 21%, rgba(220, 235, 255, .55), transparent 60%),
+      radial-gradient(1px 1px at 72% 13%, rgba(210, 230, 255, .45), transparent 60%),
+      radial-gradient(1.4px 1.4px at 85% 33%, rgba(232, 242, 255, .5), transparent 60%),
+      radial-gradient(1px 1px at 32% 39%, rgba(200, 225, 255, .32), transparent 60%),
+      radial-gradient(1px 1px at 59% 28%, rgba(220, 235, 255, .28), transparent 60%),
+      radial-gradient(1px 1px at 9% 46%, rgba(210, 230, 255, .22), transparent 60%);
+  }
+  #load .l-moon {
+    position: absolute; left: 50%; top: 2%; width: min(29vw, 280px); aspect-ratio: 1;
+    transform: translateX(-50%);
+  }
+  #load .l-moon::before {
+    content: ""; position: absolute; inset: 35%; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #ffffff 0%, #edf6fc 34%, #cfe2ee 68%, #abc3d3 100%);
+    box-shadow:
+      0 0 22px 5px rgba(202, 228, 246, .26),
+      0 0 88px 36px rgba(140, 185, 220, .13),
+      0 0 200px 90px rgba(80, 140, 190, .05);
+    opacity: .84;
+  }
+  #load .l-moon::after {
+    content: ""; position: absolute; inset: 22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(180, 212, 236, .05), transparent 62%);
+  }
+  #load .l-ridges { position: absolute; left: 0; right: 0; bottom: 0; height: 54vh; }
+  #load .l-ridges svg { width: 100%; height: 100%; display: block; }
+  #load .l-mist {
+    position: absolute; left: -12%; right: -12%; bottom: 14%; height: 17vh; opacity: .38;
+    background: radial-gradient(44% 100% at 50% 100%, rgba(148, 190, 214, .18), rgba(120, 165, 195, .04) 48%, transparent 72%);
+    filter: blur(14px);
+    animation: mistDrift 16s ease-in-out infinite alternate;
+  }
+  @keyframes mistDrift { from { transform: translate3d(-2%, 0, 0) scaleY(1); } to { transform: translate3d(2.5%, -1.5%, 0) scaleY(1.08); } }
+  #load .l-embers { position: absolute; inset: 0; pointer-events: none; }
+  #load .l-embers i {
+    position: absolute; left: var(--x); bottom: -4vh; width: var(--s); height: var(--s);
+    border-radius: 50%; background: radial-gradient(circle, #ffe8bd 0 40%, rgba(255, 190, 120, .55) 62%, transparent 72%);
+    opacity: 0;
+    box-shadow: 0 0 8px 3px rgba(255, 190, 120, .38);
+    animation: emberRise var(--d) linear infinite; animation-delay: var(--dl);
+  }
+  @keyframes emberRise {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.65); }
+    14% { opacity: .8; }
+    62% { opacity: .42; }
+    100% { opacity: 0; transform: translate3d(var(--df), -82vh, 0) scale(1.12); }
+  }
+  #load .l-core {
+    position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 24px; animation: loadIn 1.8s cubic-bezier(.2, .72, .2, 1) both;
+  }
+  @keyframes loadIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  #load .l-seal {
+    width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 24px;
+    border: 1px solid rgba(190, 98, 82, .72); color: #c97a68; background: rgba(60, 20, 16, .16);
+    font: 23px/1 "STXingkai", "Xingkai SC", "KaiTi", serif; transform: rotate(-3deg);
+    box-shadow: 0 0 22px rgba(180, 80, 60, .16), inset 0 0 14px rgba(180, 80, 60, .1);
+  }
+  #load .l-kicker {
+    font: 9px/1 ui-monospace, monospace; letter-spacing: .56em; color: #7892a6;
+    margin-bottom: 20px; text-indent: .56em; opacity: .82;
+  }
+  #load .l-title {
+    font-family: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", serif;
+    font-size: clamp(64px, 10.5vw, 136px); line-height: .9; letter-spacing: .12em; text-indent: .12em;
+    color: #f1f7fc; transform: rotate(-1.6deg);
+    text-shadow:
+      0 0 4px rgba(255, 255, 255, .5),
+      0 0 30px rgba(150, 205, 235, .34),
+      0 0 90px rgba(90, 150, 200, .22),
+      0 16px 40px rgba(0, 0, 0, .85);
+  }
+  #load .l-sub {
+    margin-top: 16px; font-size: clamp(14px, 1.65vw, 21px);
+    letter-spacing: .7em; text-indent: .7em; color: #c4d7e6;
+    text-shadow: 0 2px 10px #000, 0 0 24px rgba(110, 170, 220, .3);
+  }
+  #load .l-rule {
+    display: flex; align-items: center; gap: 15px; margin-top: 26px;
+    font-size: 10px; letter-spacing: .42em; color: #86a1b4; text-indent: .42em;
+  }
+  #load .l-rule i {
+    display: block; width: 54px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(170, 205, 230, .5));
+  }
+  #load .l-rule i:last-child { transform: scaleX(-1); }
+  #load .l-prog {
+    position: relative; width: min(380px, 68vw); height: 1px; margin-top: 46px;
+    background: rgba(140, 175, 205, .16);
+  }
+  #load .l-prog > i {
+    position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+    background: linear-gradient(90deg, rgba(96, 140, 180, .35), #bcd9f2 68%, #eef7ff);
+    box-shadow: 0 0 10px rgba(170, 215, 255, .8);
+    transition: width .5s cubic-bezier(.25, .8, .3, 1);
+  }
+  #load .l-prog > b {
+    position: absolute; top: -.5px; left: 0; width: 3px; height: 2px; border-radius: 50%;
+    background: #f2f9ff; box-shadow: 0 0 12px 3px rgba(170, 215, 255, .75);
+    transform: translateX(-50%);
+    transition: left .5s cubic-bezier(.25, .8, .3, 1);
+  }
+  #load .l-prog::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(240, 250, 255, .4), transparent);
+    transform: translateX(-110%); animation: progGlint 2.8s ease-in-out infinite;
+  }
+  @keyframes progGlint { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(110%); } }
+  #load .l-meta {
+    width: min(380px, 68vw); display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; font: 10px/1 ui-monospace, monospace; letter-spacing: .2em; color: #7b96ab;
+  }
+  #load #lbl::before {
+    content: ""; display: inline-block; width: 4px; height: 4px; margin-right: 9px;
+    border-radius: 50%; background: #8fb7d6; box-shadow: 0 0 8px #8fb7d6;
+    vertical-align: middle; animation: dotPulse 1.7s ease-in-out infinite;
+  }
+  @keyframes dotPulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+  #load #pct { color: #d2e4f3; letter-spacing: .06em; }
+  #load .l-tip {
+    position: relative; width: 100%; height: 16px; margin-top: 42px;
+    font-size: 11px; letter-spacing: .26em; color: #7c96aa; opacity: .9;
+  }
+  #load .l-tip span {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    white-space: nowrap; opacity: 0; animation: tipCycle 15s linear infinite;
+  }
+  #load .l-tip span:nth-child(2) { animation-delay: 5s; }
+  #load .l-tip span:nth-child(3) { animation-delay: 10s; }
+  @keyframes tipCycle {
+    0% { opacity: 0; }
+    4%, 30% { opacity: .9; }
+    34%, 100% { opacity: 0; }
+  }
+  #load .l-foot {
+    position: absolute; left: 0; right: 0; bottom: 24px; z-index: 5; text-align: center;
+    font: 9px/1.7 ui-monospace, monospace; letter-spacing: .26em; color: #657f93;
+  }
+  @media (max-width: 640px) {
+    #load .l-ridges { height: 44vh; }
+    #load .l-tip { margin-top: 28px; font-size: 10px; letter-spacing: .16em; }
+    #load .l-foot { display: none; }
+  }
+
+  /* HUD */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+  #hud.hidden { opacity: 0; }
+  #objective {
+    position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+    padding: 5px 18px; border-radius: 999px;
+    background: radial-gradient(70% 130% at 50% 50%, rgba(3, 8, 16, .62), rgba(3, 8, 16, 0));
+    font-size: 15px; letter-spacing: .28em; color: #c6d8f2; opacity: .9;
+    text-shadow: 0 0 18px rgba(0, 0, 0, .85), 0 1px 3px #000, 0 0 22px rgba(110, 160, 255, .45);
+    transition: opacity .4s;
+  }
+  #objective::before, #objective::after {
+    content: ""; position: absolute; top: 50%; width: 46px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(180, 210, 255, .55));
+  }
+  #objective::before { right: 100%; margin-right: 14px; }
+  #objective::after { left: 100%; margin-left: 14px; transform: scaleX(-1); }
+
+  /* 探索引导：下一段路的方向感 */
+  #guide {
+    position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: .2em; color: #92b4d4;
+    opacity: 0; transition: opacity .5s;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .9);
+  }
+  #guide.on { opacity: .82; }
+  #guide .g-arrow {
+    width: 7px; height: 7px; margin-left: 2px;
+    border-top: 1px solid #b6dcff; border-left: 1px solid #b6dcff;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 8px rgba(120, 190, 255, .55);
+    animation: guidePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes guidePulse { 0%, 100% { opacity: .35; transform: rotate(45deg) translate(-1px, -1px); } 50% { opacity: 1; transform: rotate(45deg) translate(1px, 1px); } }
+  #guide b { font: 10px ui-monospace, monospace; font-weight: 400; color: #cfe0f8; letter-spacing: .05em; }
+
+  /* 神龛增益 */
+  #buffs {
+    position: absolute; left: 34px; bottom: 116px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .buff { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .14em; color: var(--bc); text-shadow: 0 2px 5px #000; }
+  .buff i { width: 6px; height: 6px; border-radius: 50%; background: var(--bc); box-shadow: 0 0 9px var(--bc); }
+  .buff b { font: 10px ui-monospace, monospace; font-weight: 400; color: #90a6c4; }
+
+  #hpbox {
+    position: absolute; left: 34px; bottom: 34px; width: 300px;
+  }
+  #hpbox .row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 6px; }
+  #hpbox .lab { font-size: 12px; letter-spacing: .24em; color: #8fb2e6; }
+  #hp-box.overtop { }
+  #hp-text { font: 11px ui-monospace, monospace; color: #86a6cd; letter-spacing: .06em; }
+  .meter {
+    position: relative; height: 9px; background: rgba(9, 16, 30, .82);
+    border: 1px solid rgba(120, 160, 220, .28);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+    overflow: hidden;
+  }
+  .meter > i {
+    display: block; height: 100%; width: 100%;
+    background: linear-gradient(90deg, #2a6f78, var(--hp));
+    box-shadow: 0 0 12px rgba(111, 208, 192, .5);
+    transition: width .22s cubic-bezier(.2, .8, .3, 1);
+  }
+  .meter > b {
+    position: absolute; right: 0; top: 0; height: 100%; width: 3px;
+    background: #d5f6f0; opacity: .8;
+  }
+  #ultbox { position: absolute; left: 34px; bottom: 74px; width: 300px; }
+  #ultbox .row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 5px; }
+  #ultbox .lab { font-size: 11px; letter-spacing: .24em; color: #b9a375; }
+  #ultbox .key { font: 10px ui-monospace, monospace; color: #8a7a58; }
+  .meter.ult { height: 5px; }
+  .meter.ult > i {
+    width: 0%; background: linear-gradient(90deg, #6a5230, var(--gold));
+    box-shadow: 0 0 12px rgba(232, 200, 135, .55);
+  }
+
+  /* v38：操作说明默认收起，右下角只留一行提示，按 H 展开 */
+  #hints {
+    position: absolute; right: 30px; bottom: 46px; text-align: right;
+    font-size: 11px; line-height: 1.9; color: #7d93b4; letter-spacing: .14em;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  #hints.on { opacity: 1; transform: none; }
+  #hints b { color: #b9cbe6; font-weight: 400; }
+  #hints-tip {
+    position: absolute; right: 30px; bottom: 24px;
+    font: 10px ui-monospace, monospace; color: #5e708a; letter-spacing: .22em;
+  }
+
+  /* 技能栏 */
+  #skills {
+    position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    display: flex; gap: 12px; align-items: flex-end;
+  }
+  .skill {
+    position: relative; width: 54px; height: 54px;
+    border: 1px solid rgba(150, 195, 220, .30);
+    background: linear-gradient(160deg, rgba(10, 22, 26, .78), rgba(4, 10, 12, .9));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .skill .k { font: 15px/1 "KaiTi", serif; color: #dceaf5; letter-spacing: .04em; }
+  .skill .n { font-size: 9px; color: #7e9fae; letter-spacing: .18em; margin-top: 5px; }
+  .skill .c {
+    position: absolute; top: 3px; right: 4px; z-index: 2;
+    font: 9px/1 ui-monospace, monospace; font-style: normal;
+    color: #8a7a58; opacity: .9;
+  }
+  .skill.ult .c { color: #b7a37a; }
+  .skill.poor { opacity: .46; border-color: rgba(150, 110, 90, .26); }
+  .skill.poor .c { color: #d08a6a; opacity: 1; }
+  .skill .cd {
+    position: absolute; left: 0; bottom: 0; width: 100%; height: 0%;
+    background: rgba(3, 10, 12, .72); transition: height .08s linear;
+  }
+  .skill.ready { border-color: rgba(160, 220, 255, .55); box-shadow: 0 0 16px rgba(110, 190, 255, .22) inset, 0 0 12px rgba(90, 160, 220, .18); }
+  .skill.ult { width: 62px; height: 62px; border-color: rgba(220, 190, 120, .34); }
+  .skill.ult.ready { border-color: rgba(255, 218, 140, .7); box-shadow: 0 0 20px rgba(255, 200, 110, .28); }
+  .skill.ult .n { color: #b7a37a; }
+
+  /* BOSS 血条 */
+  #bossbar {
+    position: absolute; left: 50%; top: 92px; transform: translateX(-50%);
+    width: min(520px, 56vw); display: none; text-align: center;
+  }
+  #bossbar.on { display: block; }
+  #bossbar .bn { font-size: 13px; letter-spacing: .34em; color: #e3d2ae; text-shadow: 0 0 16px rgba(255, 170, 80, .35), 0 2px 4px #000; margin-bottom: 7px; }
+  #bossbar .bt { position: relative; height: 7px; background: rgba(8, 8, 8, .78); border: 1px solid rgba(200, 160, 100, .34); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%); overflow: hidden; }
+  #bossbar .bt i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #7a2e22, #d8874d, #f2c38a); box-shadow: 0 0 14px rgba(240, 160, 90, .55); transition: width .2s ease-out; }
+
+  /* 连击计数 */
+  #combo {
+    position: absolute; right: 60px; top: 36%; text-align: right;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  #combo.on { opacity: 1; }
+  #combo b {
+    display: block; font: 62px/1 ui-monospace, monospace; font-weight: 400;
+    color: #ffe2ac; text-shadow: 0 0 24px rgba(255, 176, 74, .6), 0 3px 10px #000;
+  }
+  #combo span {
+    display: block; margin-top: 6px; font-size: 11px; letter-spacing: .46em;
+    color: #c9a767; text-shadow: 0 2px 6px #000;
+  }
+  #combo.pop { animation: comboPop .3s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes comboPop { 0% { transform: scale(1.42); } 100% { transform: scale(1); } }
+
+  /* 重击蓄力条 */
+  #charge {
+    position: absolute; left: 50%; bottom: 106px; transform: translateX(-50%);
+    width: 208px; height: 4px; background: rgba(8, 10, 12, .74);
+    border: 1px solid rgba(220, 190, 120, .26);
+    opacity: 0; transition: opacity .16s;
+  }
+  #charge.on { opacity: 1; }
+  #charge i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, #8a5a22, #ffd08a);
+    box-shadow: 0 0 12px rgba(255, 190, 100, .55);
+    transition: width .05s linear;
+  }
+  #charge span {
+    position: absolute; left: 50%; top: -15px; transform: translateX(-50%);
+    font-size: 9px; letter-spacing: .42em; color: #d6b47c;
+    text-shadow: 0 2px 6px #000; white-space: nowrap;
+  }
+  #charge.full { border-color: rgba(255, 224, 160, .9); box-shadow: 0 0 16px rgba(255, 190, 90, .4); }
+  #charge.full i { background: linear-gradient(90deg, #d08237, #fff3c8); }
+
+  /* 波次横幅 */
+  #banner {
+    position: fixed; left: 50%; top: 31%; transform: translate(-50%, -50%) scale(.96);
+    z-index: 25; text-align: center; pointer-events: none; opacity: 0;
+    transition: opacity .5s, transform .5s;
+  }
+  #banner.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  #banner .bt1 { font-size: clamp(24px, 3.2vw, 40px); letter-spacing: .3em; color: #e9f2ff; text-shadow: 0 0 26px rgba(120, 190, 255, .5), 0 3px 10px #000; }
+  #banner .bt2 { margin-top: 10px; font-size: 12px; letter-spacing: .36em; color: #8aa8b8; text-shadow: 0 2px 6px #000; }
+
+  /* 剧情提示 */
+  #toast {
+    position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%);
+    z-index: 25; padding: 10px 22px; max-width: 72vw;
+    background: linear-gradient(90deg, rgba(4, 10, 12, 0), rgba(4, 10, 12, .72) 18%, rgba(4, 10, 12, .72) 82%, rgba(4, 10, 12, 0));
+    font-size: 13px; letter-spacing: .18em; color: #b9cfd8; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .6s;
+    text-shadow: 0 2px 6px #000;
+  }
+  #toast.on { opacity: 1; }
+
+  /* 标题画面 */
+  #title {
+    position: fixed; inset: 0; z-index: 55; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background:
+      radial-gradient(70% 60% at 50% 48%, rgba(4, 10, 12, .02), rgba(2, 6, 8, .42) 62%, rgba(1, 3, 5, .86) 100%),
+      linear-gradient(to bottom, rgba(2, 6, 10, .58), rgba(2, 6, 10, .04) 34%, rgba(2, 6, 10, .74));
+    transition: opacity 1.2s ease, filter 1.2s ease;
+  }
+  #title.off { opacity: 0; filter: blur(6px); pointer-events: none; }
+  #title .t-kicker {
+    font: 10px/1 ui-monospace, monospace; letter-spacing: .56em; color: #7f9cae;
+    margin-bottom: 26px; opacity: .8;
+  }
+  #title .t-main {
+    font-family: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", serif;
+    font-size: clamp(108px, 17vw, 224px); line-height: .86; letter-spacing: .06em;
+    color: #eef5fb; transform: rotate(-2.2deg);
+    text-shadow:
+      0 0 4px rgba(255, 255, 255, .55),
+      0 0 30px rgba(150, 205, 235, .38),
+      0 0 80px rgba(90, 150, 200, .25),
+      0 14px 34px rgba(0, 0, 0, .85);
+  }
+  #title .t-sub {
+    margin-top: 20px; font-size: clamp(18px, 2.1vw, 28px);
+    letter-spacing: .72em; color: #c9dbe6; text-indent: .72em;
+    text-shadow: 0 2px 10px #000, 0 0 24px rgba(110, 170, 220, .35);
+  }
+  #title .t-line {
+    display: flex; align-items: center; gap: 16px; margin-top: 30px;
+    font-size: 11px; letter-spacing: .42em; color: #8aa4b4;
+  }
+  #title .t-line i { display: block; width: 62px; height: 1px; background: linear-gradient(90deg, transparent, rgba(180, 214, 230, .5), transparent); }
+  #title .t-enter {
+    margin-top: 54px; font-size: 12px; letter-spacing: .38em; color: #d8e8f2;
+    padding: 11px 30px; border: 1px solid rgba(170, 210, 230, .28);
+    background: rgba(5, 12, 14, .35); animation: breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+  #title .t-foot {
+    position: absolute; bottom: 30px; left: 0; right: 0; text-align: center;
+    font-size: 10px; letter-spacing: .24em; color: #6f8798;
+  }
+
+  /* 敌人头顶血条 */
+  #enemy-bars { position: fixed; inset: 0; pointer-events: none; z-index: 21; transition: opacity .32s ease; }
+  .ebar {
+    position: absolute; left: 0; top: 0; width: 44px; height: 8px; opacity: .88;
+    will-change: transform;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+  }
+  .ebar b {
+    position: absolute; inset: 2px 0 0 0; display: block;
+    background: rgba(3, 6, 11, .72);
+    border: 1px solid rgba(210, 170, 150, .38);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  }
+  .ebar i {
+    position: absolute; left: 1px; top: 3px; height: 4px; width: 100%;
+    background: linear-gradient(90deg, #b8434e, #ef7a7a);
+    box-shadow: 0 0 5px rgba(232, 110, 110, .35);
+    transition: width .16s ease-out;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 100%, 0 100%);
+  }
+
+  /* 伤害数字 */
+  #dmg-nums { position: fixed; inset: 0; pointer-events: none; z-index: 22; }
+  .dmg {
+    position: absolute; left: 0; top: 0; will-change: transform, opacity;
+    font-family: "KaiTi", "STKaiti", serif; font-size: 26px; letter-spacing: .06em;
+    color: #fff2d0; text-shadow: 0 0 14px rgba(255, 190, 120, .8), 0 2px 6px #000;
+    white-space: nowrap;
+  }
+  .dmg.hit { color: #ffe6b8; }
+  .dmg.dot { color: #ffb27a; font-size: 16px; text-shadow: 0 0 10px rgba(255, 120, 50, .55), 0 2px 5px #000; }
+  .dmg.bleed { color: #ff9a9a; font-size: 15px; text-shadow: 0 0 10px rgba(255, 60, 60, .62), 0 2px 5px #000; }
+  .dmg.hurt { color: #ff8b8b; text-shadow: 0 0 16px rgba(255, 60, 60, .7), 0 2px 6px #000; font-size: 24px; }
+  .dmg.block { color: #a8e0ff; font-size: 20px; text-shadow: 0 0 14px rgba(120, 200, 255, .75), 0 2px 6px #000; }
+  .dmg.ult { color: #dceaff; font-size: 30px; letter-spacing: .18em; text-shadow: 0 0 22px rgba(150, 210, 255, .9), 0 2px 8px #000; }
+  .dmg.mark { color: #ffd08a; font-size: 23px; text-shadow: 0 0 16px rgba(255, 190, 90, .8), 0 2px 6px #000; }
+  .dmg.crit { color: #ffb45a; font-size: 28px; font-weight: 700; letter-spacing: .04em; text-shadow: 0 0 20px rgba(255, 140, 40, .95), 0 0 6px rgba(255, 220, 150, .9), 0 2px 8px #000; }
+
+  /* Boss 出场黑边 */
+  #cine i {
+    position: fixed; left: 0; right: 0; height: 7vh; z-index: 29;
+    background: #02040a; pointer-events: none;
+    transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+  }
+  #cine i:first-child { top: 0; transform: translateY(-101%); }
+  #cine i:last-child { bottom: 0; transform: translateY(101%); }
+  #cine.on i:first-child, #cine.on i:last-child { transform: translateY(0); }
+
+  /* 过场 CG：黑边 + 静帧 + 题字 */
+  #cg {
+    position: fixed; inset: 0; z-index: 44; overflow: hidden;
+    background: #02040a; opacity: 0; pointer-events: none;
+    transition: opacity .6s ease;
+  }
+  #cg.on { opacity: 1; pointer-events: auto; }
+  #cg .cg-img {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center 46%;
+    transform: scale(1.045);
+    transition: transform 9s linear;
+    filter: saturate(.92) brightness(.86) contrast(1.02);
+  }
+  #cg.on .cg-img { transform: scale(1.12); }
+  #cg .cg-vig {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(2,4,10,.62), rgba(2,4,10,0) 30%, rgba(2,4,10,.08) 58%, rgba(2,4,10,.92) 100%);
+  }
+  #cg .cg-bar { position: absolute; left: 0; right: 0; height: 6.5vh; background: #02040a; }
+  #cg .cg-bar.top { top: 0; }
+  #cg .cg-bar.bot { bottom: 0; }
+  #cg .cg-cap {
+    position: absolute; left: 0; right: 0; bottom: 12.5vh;
+    padding: 0 9vw; z-index: 2;
+  }
+  #cg .cg-cap > * { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  #cg.on .cg-cap > * { opacity: 1; transform: none; }
+  #cg.on .cg-kicker { transition-delay: .08s; }
+  #cg.on .cg-title { transition-delay: .16s; }
+  #cg.on .cg-sub { transition-delay: .28s; }
+  #cg.on .cg-hint { transition-delay: .42s; }
+  #cg .cg-kicker {
+    display: block; font-size: 11px; letter-spacing: .46em; color: #d9ad67; margin-bottom: 14px;
+  }
+  #cg .cg-title {
+    display: block; font-family: "KaiTi", "STKaiti", serif;
+    font-size: clamp(34px, 4.4vw, 56px); letter-spacing: .22em; color: #eef4ff;
+    text-shadow: 0 0 34px rgba(120, 170, 230, .35), 0 2px 10px #000;
+  }
+  #cg .cg-sub {
+    margin: 16px 0 0; max-width: 58ch; font-size: 14px; line-height: 2.05;
+    letter-spacing: .16em; color: #a9bdd6; text-shadow: 0 1px 6px #000;
+  }
+  #cg .cg-hint {
+    display: inline-block; margin-top: 26px; font-size: 11px; font-style: normal;
+    letter-spacing: .34em; color: #7d93b4;
+    animation: cgBreath 2.2s ease-in-out infinite;
+  }
+  @keyframes cgBreath { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+  #cg .cg-prog {
+    position: absolute; left: 9vw; right: 9vw; bottom: -3.2vh; height: 1px;
+    background: rgba(160, 190, 220, .16);
+  }
+  #cg .cg-prog i {
+    display: block; height: 100%; width: 100%; transform-origin: 0 50%;
+    background: linear-gradient(90deg, rgba(217,173,103,.2), #e0b877);
+  }
+
+  /* 受击红边 */
+  #flash {
+    position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0;
+    background: radial-gradient(120% 90% at 50% 50%, rgba(255, 40, 40, 0) 42%, rgba(255, 30, 30, .55) 78%, rgba(190, 10, 10, .8) 100%);
+  }
+
+  /* 结算 */
+  #result {
+    position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: radial-gradient(55% 55% at 50% 42%, rgba(6, 12, 22, .52), rgba(3, 6, 12, .86));
+    opacity: 0; pointer-events: none; transition: opacity .7s;
+  }
+  #result.on { opacity: 1; }
+  #result .r-title { font-size: 34px; letter-spacing: .4em; color: #e6f0ff; text-shadow: 0 0 30px rgba(140, 190, 255, .5); }
+  #result .r-sub { font-size: 13px; letter-spacing: .22em; color: #7d94b4; margin-bottom: 14px; }
+  #result .r-rank { font-size: 12px; letter-spacing: .4em; color: #8fa6c6; margin-bottom: 24px; }
+  #result .r-rank b {
+    font: 38px/1 ui-monospace, monospace; font-weight: 400; color: #ffd98a;
+    margin-left: 10px; text-shadow: 0 0 26px rgba(255, 190, 90, .55);
+  }
+  #result .r-grid { display: flex; gap: 46px; }
+  #result .r-grid div { text-align: center; }
+  #result .r-grid span { display: block; font-size: 11px; letter-spacing: .28em; color: #6d84a6; margin-bottom: 8px; }
+  #result .r-grid strong { font-size: 26px; font-weight: 400; color: #cfe0f8; font-family: ui-monospace, monospace; }
+  #result .r-restart { margin-top: 26px; font-size: 12px; letter-spacing: .3em; color: #93a9c8; }
+
+  /* Boss 架势条 */
+  #bossbar .bp {
+    position: relative; height: 3px; margin-top: 4px;
+    background: rgba(8, 8, 8, .6); border: 1px solid rgba(220, 190, 140, .26);
+    overflow: hidden;
+  }
+  #bossbar .bp i {
+    display: block; height: 100%; width: 100%;
+    background: linear-gradient(90deg, #6b5a2a, #d8b56a);
+    box-shadow: 0 0 10px rgba(230, 200, 130, .5);
+    transition: width .18s ease-out;
+  }
+
+  /* 战后悟道：三选一 */
+  #boons {
+    position: fixed; inset: 0; z-index: 36;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+    background: radial-gradient(62% 62% at 50% 47%, rgba(3, 8, 12, .46), rgba(1, 3, 5, .84));
+  }
+  #boons.on { opacity: 1; pointer-events: auto; }
+  #boons .b-title {
+    font-size: 25px; letter-spacing: .52em; color: #f4f9ff; padding-left: .52em;
+    text-shadow: 0 0 34px rgba(150, 205, 255, .72), 0 0 8px rgba(210, 235, 255, .35), 0 2px 10px #000;
+  }
+  #boons .b-sub { font-size: 11px; letter-spacing: .34em; color: #a8bfd6; margin-top: -8px; text-shadow: 0 2px 6px #000; }
+  #boons .b-cards { display: flex; gap: 18px; margin-top: 12px; }
+  #boons .bcard {
+    position: relative; width: 212px; min-height: 142px; padding: 20px 20px 18px;
+    background: linear-gradient(165deg, rgba(18, 33, 41, .97), rgba(5, 10, 15, .99));
+    border: 1px solid color-mix(in srgb, var(--bc) 62%, transparent);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .7), 0 0 18px color-mix(in srgb, var(--bc) 12%, transparent), inset 0 0 30px rgba(130, 180, 230, .07);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    cursor: pointer; text-align: left;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  #boons .bcard:hover {
+    transform: translateY(-5px);
+    border-color: var(--bc);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--bc) 34%, transparent), 0 8px 26px rgba(0, 0, 0, .6), inset 0 0 34px rgba(160, 210, 250, .12);
+  }
+  #boons .bcard b {
+    position: absolute; right: 13px; top: 10px;
+    font: 11px ui-monospace, monospace; font-weight: 400; color: #b3c8de;
+    border: 1px solid rgba(160, 195, 225, .4); padding: 1px 6px;
+  }
+  #boons .bcard h4 {
+    margin: 0 0 12px; font: 23px/1.2 "KaiTi", "STKaiti", serif; font-weight: 400;
+    letter-spacing: .18em; color: var(--bc);
+    text-shadow: 0 0 22px color-mix(in srgb, var(--bc) 55%, transparent), 0 2px 8px #000;
+  }
+  #boons .bcard p { margin: 0; font-size: 13px; line-height: 1.75; color: #c6d7e8; letter-spacing: .07em; text-shadow: 0 1px 4px #000; }
+  #boons .b-hint { margin-top: 4px; font-size: 11px; letter-spacing: .28em; color: #9db3ca; text-shadow: 0 2px 6px #000; }
+
+  /* 岔路 · 阵间择路 */
+  #fork {
+    position: fixed; inset: 0; z-index: 37;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 15px; opacity: 0; pointer-events: none;
+    transition: opacity .32s ease;
+    background:
+      radial-gradient(58% 58% at 50% 46%, rgba(6, 12, 16, .52), rgba(1, 3, 5, .88)),
+      linear-gradient(180deg, rgba(2, 6, 9, .55), rgba(1, 3, 5, .9));
+  }
+  #fork.on { opacity: 1; pointer-events: auto; }
+  #fork .f-title {
+    font-size: 25px; letter-spacing: .5em; color: #eef6ff; padding-left: .5em;
+    text-shadow: 0 0 34px rgba(150, 205, 255, .62), 0 2px 10px #000;
+  }
+  #fork .f-title::before, #fork .f-title::after { content: "·"; color: #7fa8c8; margin: 0 18px; opacity: .7; }
+  #fork .f-sub { font-size: 12px; letter-spacing: .26em; color: #9fb6cb; margin-top: -10px; text-shadow: 0 2px 6px #000; }
+  #fork .f-cards { display: flex; gap: 18px; margin-top: 14px; }
+  #fork .fcard {
+    position: relative; width: 238px; min-height: 168px; padding: 24px 22px 20px;
+    background: linear-gradient(168deg, rgba(16, 30, 38, .97), rgba(4, 9, 13, .99));
+    border: 1px solid color-mix(in srgb, var(--bc) 52%, transparent);
+    box-shadow: 0 0 34px rgba(0, 0, 0, .72), 0 0 20px color-mix(in srgb, var(--bc) 12%, transparent), inset 0 0 34px rgba(120, 170, 220, .06);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+    cursor: pointer; text-align: left;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  #fork .fcard::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 42%;
+    background: linear-gradient(180deg, var(--bc), transparent);
+    opacity: .7;
+  }
+  #fork .fcard:hover {
+    transform: translateY(-6px);
+    border-color: var(--bc);
+    box-shadow: 0 0 46px color-mix(in srgb, var(--bc) 30%, transparent), 0 10px 30px rgba(0, 0, 0, .62), inset 0 0 38px rgba(160, 210, 250, .1);
+  }
+  #fork .fcard b {
+    position: absolute; right: 13px; top: 11px;
+    font: 11px ui-monospace, monospace; font-weight: 400; color: #b3c8de;
+    border: 1px solid rgba(160, 195, 225, .38); padding: 1px 6px;
+  }
+  #fork .f-tag {
+    display: inline-block; margin-bottom: 12px; padding: 2px 9px;
+    font-size: 10px; letter-spacing: .26em; color: var(--bc);
+    border: 1px solid color-mix(in srgb, var(--bc) 40%, transparent);
+    background: color-mix(in srgb, var(--bc) 8%, transparent);
+  }
+  #fork .fcard h4 {
+    margin: 0 0 11px; font: 22px/1.2 "KaiTi", "STKaiti", serif; font-weight: 400;
+    letter-spacing: .12em; color: #e8f2fb;
+    text-shadow: 0 0 20px color-mix(in srgb, var(--bc) 42%, transparent), 0 2px 8px #000;
+  }
+  #fork .f-glyph {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 27px; height: 27px; margin-right: 9px; vertical-align: 2px;
+    font-style: normal; font-size: 14px; color: var(--bc);
+    border: 1px solid color-mix(in srgb, var(--bc) 45%, transparent);
+    transform: rotate(-2deg);
+    background: color-mix(in srgb, var(--bc) 7%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--bc) 16%, transparent);
+  }
+  #fork .fcard p { margin: 0; font-size: 13px; line-height: 1.78; color: #bfd2e4; letter-spacing: .06em; text-shadow: 0 1px 4px #000; }
+  #fork .f-hint { margin-top: 3px; font-size: 11px; letter-spacing: .28em; color: #93a9c0; text-shadow: 0 2px 6px #000; }
+
+  /* 灯钱 */
+  #coins {
+    position: absolute; top: 28px; right: 34px;
+    font: 11px ui-monospace, monospace; letter-spacing: .16em; color: #a8905e;
+    text-shadow: 0 2px 5px #000, 0 0 16px rgba(232, 200, 135, .18);
+    opacity: .75; transition: color .3s, opacity .3s;
+  }
+  #coins.has { color: #e8c887; opacity: 1; text-shadow: 0 2px 5px #000, 0 0 18px rgba(232, 200, 135, .4); }
+
+  /* 灯油 / 山门三灯 */
+  #oil {
+    position: absolute; top: 50px; right: 34px;
+    font: 11px ui-monospace, monospace; letter-spacing: .14em; color: #8f8568;
+    text-shadow: 0 2px 5px #000; opacity: .78;
+    transition: color .3s, opacity .3s;
+  }
+  #oil.has { color: #ffcf8a; opacity: 1; text-shadow: 0 2px 5px #000, 0 0 16px rgba(255, 190, 110, .32); }
+  #oil.low { color: #b8745a; opacity: .92; }
+
+  /* 市集靠近提示 */
+  #interact {
+    position: fixed; left: 50%; bottom: 116px; z-index: 31;
+    transform: translate(-50%, 8px); pointer-events: none;
+    padding: 7px 18px; opacity: 0;
+    font-size: 13px; letter-spacing: .18em; color: #f2e6c6;
+    background: linear-gradient(180deg, rgba(14, 18, 16, .9), rgba(4, 7, 6, .94));
+    border: 1px solid rgba(220, 188, 120, .42);
+    box-shadow: 0 0 24px rgba(0, 0, 0, .7), 0 0 18px rgba(230, 195, 120, .12);
+    transition: opacity .22s ease, transform .22s ease;
+    text-shadow: 0 1px 4px #000;
+  }
+  #interact.on { opacity: 1; transform: translate(-50%, 0); }
+  #interact::before {
+    content: "F"; display: inline-block; margin-right: 10px; padding: 0 6px;
+    font: 10px/1.6 ui-monospace, monospace; color: #1b1a12;
+    background: #d8b56a; box-shadow: 0 0 10px rgba(230, 195, 120, .5);
+    vertical-align: 1px;
+  }
+
+  /* 触屏/窄屏：保证按钮可点、错误提示可读，并禁掉双击缩放。 */
+  #view { touch-action: none; }
+  @media (pointer: coarse), (max-width: 760px) {
+    html, body { touch-action: none; -webkit-user-select: none; }
+    button, [role="button"] { min-height: 44px; min-width: 44px; }
+    #err { max-width: calc(100vw - 24px); left: 12px; right: 12px; font-size: 12px; }
+    #objective, #coins, #oil { font-size: 12px; letter-spacing: .08em; }
+    #interact { bottom: 96px; max-width: 86vw; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="err"></div>
+
+<div id="hud" class="hidden">
+  <div id="objective">第一阵 · 守门白骨</div>
+  <div id="coins">灯钱 · 0</div>
+  <div id="oil">灯油 · 2 / 5　山门灯 · 0/3</div>
+  <div id="guide"><i class="g-arrow"></i><span id="guide-text">前路 · 石灯古径</span><b id="guide-dist"></b></div>
+  <div id="buffs"></div>
+  <div id="bossbar">
+    <div class="bn">山门妖将</div>
+    <div class="bt"><i></i></div>
+    <div class="bp"><i></i></div>
+  </div>
+  <div id="combo"><b>0</b><span>连击</span></div>
+  <div id="charge"><span>蓄力</span><i></i></div>
+  <div id="ultbox">
+    <div class="row"><span class="lab">烬火</span><span id="ult-text" class="key">0 / 100</span></div>
+    <div class="meter ult"><i id="ult-fill"></i></div>
+  </div>
+  <div id="hpbox">
+    <div class="row"><span class="lab">气血</span><span id="hp-text">100 / 100</span></div>
+    <div class="meter"><i id="hp-fill"></i><b></b></div>
+  </div>
+  <div id="skills">
+    <div class="skill" data-skill="q"><div class="cd"></div><em class="c">20</em><span class="k">Q</span><span class="n">剑气</span></div>
+    <div class="skill" data-skill="e"><div class="cd"></div><em class="c">16</em><span class="k">E</span><span class="n">破阵</span></div>
+    <div class="skill" data-skill="r"><div class="cd"></div><em class="c">26</em><span class="k">R</span><span class="n">烬火</span></div>
+    <div class="skill" data-skill="c"><div class="cd"></div><em class="c">30</em><span class="k">C</span><span class="n">镇魂</span></div>
+    <div class="skill" data-skill="g"><div class="cd"></div><em class="c">22</em><span class="k">G</span><span class="n">神识</span></div>
+    <div class="skill ult" data-skill="f"><div class="cd"></div><em class="c">100</em><span class="k">F</span><span class="n">天罡</span></div>
+  </div>
+  <div id="boons">
+    <div class="b-title">灯前悟道</div>
+    <div class="b-sub">三选一 · 此念随灯长明</div>
+    <div class="b-cards"></div>
+    <div class="b-hint">按 1 / 2 / 3 或点击</div>
+  </div>
+  <div id="fork">
+    <div class="f-title">岔路</div>
+    <div class="f-sub">阵破灯未灭 · 择一而行</div>
+    <div class="f-cards"></div>
+    <div class="f-hint">按 1 / 2 / 3 或点击</div>
+  </div>
+  <div id="hints">
+    <b>WASD</b> 移动　<b>Shift</b> 轻功　<b>空格</b> 闪避<br />
+    <b>左键</b> 三段斩　<b>长按 J</b> 蓄力重劈<br />
+    <b>空格</b> 翻滚　<b>翻滚后攻击</b> 追身斩　<b>右键 / K</b> 格挡 · 起手弹反<br />
+    <b>弹反后攻击</b> 反击刺　<b>金环</b> 可弹反　<b>红环</b> 必须翻滚<br />
+    <b>烬火</b> 普攻命中 / 完美弹反积攒 · 技能按点数释放<br />
+    <b>Q</b> 剑气 20　<b>E</b> 破阵 16　<b>R</b> 烬火符 26　<b>C</b> 镇魂钟 30<br />
+    <b>F</b> 天罡剑阵 100　<b>G</b> 神识 22　<b>P</b> 换道袍　<b>F9</b> 重开<br />
+    <b>X</b> 点灯 · 灯油 1 · 山门三灯同明才叩得开<br />
+    <b>1 / 2 / 3</b> 战后悟道　<b>阵后岔路</b> 战斗 / 精英 / 商店 / 休息 / 事件<br />
+    <b>灯钱</b> 击杀积攒 · 烬灯市里走近货台按 <b>F</b> 购买
+  </div>
+  <div id="hints-tip">H 操作说明</div>
+</div>
+
+<div id="banner"><div class="bt1"></div><div class="bt2"></div></div>
+<div id="toast"></div>
+<div id="interact"></div>
+<div id="enemy-bars"></div>
+<div id="dmg-nums"></div>
+<div id="cg">
+  <div class="cg-img"></div>
+  <div class="cg-vig"></div>
+  <div class="cg-bar top"></div>
+  <div class="cg-bar bot"></div>
+  <div class="cg-cap">
+    <b class="cg-kicker"></b>
+    <span class="cg-title"></span>
+    <p class="cg-sub"></p>
+    <i class="cg-hint">点击 / 空格 继续</i>
+    <div class="cg-prog"><i></i></div>
+  </div>
+</div>
+<div id="flash"></div>
+<div id="cine"><i></i><i></i></div>
+
+<div id="title">
+  <div class="t-kicker">A THREE.JS XIANXIA ACTION DEMO</div>
+  <div class="t-main">烬灯</div>
+  <div class="t-sub">夜叩山门</div>
+  <div class="t-line"><i></i><span>石灯古径</span><i></i></div>
+  <div class="t-enter">点击进入 · 或按任意键</div>
+  <div class="t-foot">WASD 移动 · Shift 轻功 · 左键 / J 三段斩 · 右键 / K 格挡 · 空格 闪避（无方向时后撤） · 滚轮 视距 · 烬火技能 Q 剑气 · E 破阵 · R 烬火符 · C 镇魂钟 · F 天罡剑阵 · G 神识 · P 换道袍（通关解锁）</div>
+</div>
+
+<div id="result">
+  <div class="r-title">山门已开</div>
+  <div class="r-sub">雾散，古门自开。</div>
+  <div class="r-rank">评级<b class="r-rank-v">S</b></div>
+  <div class="r-grid">
+    <div><span>用时</span><strong class="r-time">0:00</strong></div>
+    <div><span>击破</span><strong class="r-kill">0</strong></div>
+    <div><span>承伤</span><strong class="r-dmg">0</strong></div>
+    <div><span>最高连击</span><strong class="r-combo">0</strong></div>
+  </div>
+  <div class="r-restart">按 R 重开</div>
+</div>
+
+<div id="load">
+  <div class="l-sky"></div>
+  <div class="l-moon"></div>
+  <div class="l-ridges">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 322 C62 300 104 246 168 252 C228 258 252 314 312 320 C380 327 420 242 492 232 C558 223 596 302 664 312 C736 322 776 250 856 242 C930 235 966 310 1040 318 C1112 326 1160 262 1238 256 C1312 250 1372 286 1440 272 L1440 520 L0 520 Z" fill="#102229" opacity=".5"/>
+      <path d="M0 380 C86 350 138 300 214 310 C288 320 314 372 390 380 C466 388 510 316 590 306 C666 296 704 366 786 376 C864 386 908 320 992 314 C1066 308 1112 366 1190 374 C1270 382 1332 338 1440 346 L1440 520 L0 520 Z" fill="#0a191f" opacity=".86"/>
+      <g fill="#04090d">
+        <path d="M62 452 l7 -46 l7 46 z M80 456 l5 -30 l5 30 z M95 450 l6 -38 l6 38 z M112 455 l4 -24 l4 24 z"/>
+        <path d="M304 448 l6 -40 l6 40 z M320 452 l4 -26 l4 26 z M334 446 l7 -50 l7 50 z"/>
+        <path d="M704 458 l7 -44 l7 44 z M722 462 l4 -26 l4 26 z M737 456 l6 -36 l6 36 z"/>
+        <path d="M1198 462 l6 -40 l6 40 z M1214 466 l4 -24 l4 24 z M1229 460 l7 -48 l7 48 z"/>
+        <path d="M1384 456 l5 -34 l5 34 z M1398 458 l4 -22 l4 22 z"/>
+      </g>
+      <path d="M0 448 C120 424 200 448 300 438 C420 426 500 462 620 452 C740 442 830 470 950 458 C1070 446 1170 474 1290 458 C1356 449 1400 458 1440 452 L1440 520 L0 520 Z" fill="#04090d"/>
+    </svg>
+  </div>
+  <div class="l-mist"></div>
+  <div class="l-embers" aria-hidden="true">
+    <i style="--x:8%;--s:2px;--d:19s;--dl:-3s;--df:-24px"></i>
+    <i style="--x:15%;--s:3px;--d:23s;--dl:-11s;--df:18px"></i>
+    <i style="--x:24%;--s:2px;--d:17s;--dl:-7s;--df:-12px"></i>
+    <i style="--x:33%;--s:4px;--d:26s;--dl:-16s;--df:26px"></i>
+    <i style="--x:42%;--s:2px;--d:21s;--dl:-1s;--df:-30px"></i>
+    <i style="--x:52%;--s:3px;--d:24s;--dl:-13s;--df:14px"></i>
+    <i style="--x:61%;--s:2px;--d:18s;--dl:-5s;--df:-18px"></i>
+    <i style="--x:70%;--s:3px;--d:22s;--dl:-18s;--df:22px"></i>
+    <i style="--x:78%;--s:2px;--d:20s;--dl:-9s;--df:-14px"></i>
+    <i style="--x:86%;--s:4px;--d:27s;--dl:-21s;--df:30px"></i>
+    <i style="--x:92%;--s:2px;--d:16s;--dl:-6s;--df:-22px"></i>
+    <i style="--x:19%;--s:2px;--d:25s;--dl:-15s;--df:12px"></i>
+    <i style="--x:47%;--s:2px;--d:19s;--dl:-10s;--df:20px"></i>
+    <i style="--x:66%;--s:3px;--d:23s;--dl:-2s;--df:-26px"></i>
+  </div>
+  <div class="l-core">
+    <div class="l-seal">烬</div>
+    <div class="l-kicker">A THREE.JS XIANXIA ACTION DEMO</div>
+    <div class="l-title">烬灯</div>
+    <div class="l-sub">夜叩山门</div>
+    <div class="l-rule"><i></i><span>石灯古径</span><i></i></div>
+    <div class="l-prog"><i id="load-bar"></i><b id="load-dot"></b></div>
+    <div class="l-meta"><span id="lbl">铺开夜色</span><span id="pct">0%</span></div>
+    <div class="l-tip">
+      <span>雾深处有山门 · 循灯而行</span>
+      <span>石灯不灭，路便还在</span>
+      <span>剑出如月，落影成霜</span>
+    </div>
+  </div>
+  <div class="l-foot">WASD 移动 · SHIFT 轻功 · 左键 / J 三段斩 · 空格 闪避</div>
+</div>
+
+<script src="./jindeng-loader.js?v=__JINDENG_LOADER_VERSION__"></script>
+<script type="module" src="./jindeng.js?v=__JINDENG_JS_VERSION__"></script>
+</body>
+</html>

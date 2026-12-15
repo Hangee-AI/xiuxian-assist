@@ -1,0 +1,72 @@
+# 忽略：依赖与产物
+node_modules/
+dist/
+.build-tmp/
+
+# 大件点云/视频（体积太大，需要时从 public/assets 里取；如需版本化请手动 git add -f）
+public/assets/world/**/*.ply
+public/assets/world/**/*.spz
+
+# 临时目录
+tmparchive/
+tmpframes/
+tmpvid/
+tmpzip/
+.tmp-assets/
+
+# 单文件产物（可从源码重建）
+灵墟.html
+
+# 系统
+Thumbs.db
+desktop.ini
+
+# 调试截图与临时产物
+probe-*.png
+live-*.png
+out/
+.publish-token
+
+# 安卓打包：工具链、中间产物、安装包
+.tools/
+android-app/node_modules/
+android-app/www/
+android-app/android/.gradle/
+android-app/android/build/
+android-app/android/app/build/
+dist-app/
+app-bundle.zip
+release/
+
+# 发布目录里的大件：2.5D 主页用不到，只会把每次推送拖到失败
+dist-share/assets/world/
+dist-share/assets/*.glb
+public/assets/*.glb
+
+# 根目录调试截图（发布不需要）
+/*.png
+/*.jpg
+
+# 一次性排查脚本（.tmp-xxx.cjs / .js / .mjs）
+.tmp-*
+scenarios/
+
+# 4399 上传目录与打好的压缩包（可从 scripts/build-4399.mjs 重建）
+dist-4399/
+lingxu-4399.zip
+lingxu-*-content.zip
+lingxu-sfx-update.zip
+
+# 根目录 3D 大件模型与渲染中间产物
+/assets/*.glb
+realm_fly.mp4
+realm_shots/
+anim-frames/
+nul
+
+# 截图与设计草稿
+docs/screens/
+debug/
+concepts/
+.writing/
+docs/.writing/

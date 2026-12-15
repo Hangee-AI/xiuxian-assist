@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>灵墟 · 行走（Aholo Viewer 3DGS）</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root { color-scheme: dark; }
+      * { scrollbar-width: thin; scrollbar-color: rgba(232,201,138,.42) rgba(9,13,20,.72); }
+      html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden; }
+      #viewer { width: 100vw; height: 100vh; display: block; touch-action: none; }
+      /* 氛围层：暗角 + 冷月调 + 底部压暗，把 3DGS 的颗粒感藏起来 */
+      #grade { position: fixed; inset: 0; pointer-events: none; z-index: 2;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 42%, rgba(4,6,11,0.55) 78%, rgba(2,3,6,0.86) 100%),
+          linear-gradient(180deg, rgba(10,18,34,0.30) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(3,5,9,0.55) 100%);
+        mix-blend-mode: multiply; }
+      #glow { position: fixed; inset: 0; pointer-events: none; z-index: 3;
+        background: radial-gradient(circle at 50% 55%, rgba(255,214,150,0.10), rgba(0,0,0,0) 46%);
+        mix-blend-mode: screen; }
+      #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between;
+        padding: 18px 24px; pointer-events: none;
+        font-family: "Songti SC", "STSong", "SimSun", serif; color: #e8c98a; letter-spacing: 0.2em; }
+      #hud .cn { font-size: 20px; }
+      #hud .en { font-size: 10px; opacity: 0.6; letter-spacing: 0.32em; margin-top: 4px; }
+      #warn { position: fixed; right: 20px; top: 16px; font: 11px/1.6 -apple-system, "Microsoft YaHei", sans-serif;
+        color: rgba(232, 201, 138, 0.55); }
+      #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+        font: 12px/1.6 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: 0.18em;
+        color: rgba(226, 217, 200, 0.6); pointer-events: none; white-space: nowrap; }
+      #slow { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%);
+        font: 11px/1.6 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: 0.1em;
+        color: rgba(226, 217, 200, 0.42); pointer-events: auto; white-space: nowrap; }
+      #slow.hide { display: none; }
+      #slow a { color: #e8c98a; text-decoration: none; border-bottom: 1px dashed rgba(232,201,138,.5); }
+      #prompt { position: fixed; left: 50%; bottom: 66px; transform: translate(-50%, 8px);
+        padding: 7px 16px; border-radius: 999px; opacity: 0; transition: opacity 200ms ease, transform 200ms ease;
+        background: rgba(10, 14, 21, 0.66); border: 1px solid rgba(232, 201, 138, 0.3);
+        font: 12.5px/1.4 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: 0.16em; color: #f6e7c4;
+        pointer-events: none; }
+      #prompt.show { opacity: 1; transform: translate(-50%, 0); }
+      #panel-root { position: fixed; inset: 0; display: none; align-items: flex-end; justify-content: center;
+        background: rgba(3, 5, 9, 0.55); }
+      #panel-root.open { display: flex; }
+      .panel { width: min(560px, 92vw); margin-bottom: 8vh; padding: 24px 26px 20px; border-radius: 14px;
+        background: linear-gradient(180deg, rgba(18, 24, 34, 0.96), rgba(8, 11, 17, 0.98));
+        border: 1px solid rgba(232, 201, 138, 0.22); color: #e6dfd0;
+        font-family: "Songti SC", "STSong", "SimSun", serif; }
+      .panel-title { font-size: 19px; letter-spacing: 0.14em; color: #f5e7c6; }
+      .panel-text { font-size: 13px; line-height: 1.9; color: rgba(226, 217, 200, 0.72); }
+      .panel-close { margin-top: 8px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+        background: linear-gradient(180deg, #f3dcac, #ddba7c); color: #14181f; border: 0;
+        font: 13px/1 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: 0.16em; }
+      .panel.wide { width: min(660px, 94vw); }
+      .btn { cursor: pointer; border: 0; border-radius: 999px; padding: 10px 24px; margin-top: 14px;
+        font: 13px/1 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: 0.16em; }
+      .btn.gold { background: linear-gradient(180deg, #f3dcac, #ddba7c); color: #14181f; }
+      .btn.ghost { background: transparent; color: #e8c98a; border: 1px solid rgba(232,201,138,.42); }
+      .swords { display: flex; gap: 10px; margin: 18px 0 6px; }
+      .sword { flex: 1; cursor: pointer; padding: 16px 12px; border-radius: 10px; text-align: left;
+        background: rgba(255,255,255,.03); border: 1px solid rgba(232,201,138,.2); color: #e6dfd0;
+        font-family: inherit; transition: all 160ms ease; }
+      .sword:hover { border-color: rgba(232,201,138,.7); background: rgba(232,201,138,.09); }
+      .sword b { display: block; font-size: 16px; color: #f5e7c6; margin-bottom: 6px; letter-spacing: .1em; }
+      .sword span { font-size: 12px; opacity: .7; line-height: 1.7; }
+      .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 18px auto 6px;
+        width: 100%; max-width: 380px; }
+      .tile { aspect-ratio: 1.25; cursor: pointer; border-radius: 8px; font-size: 22px; color: #e8c98a;
+        background: rgba(255,255,255,.035); border: 1px solid rgba(232,201,138,.18); transition: all 160ms ease; }
+      .tile.flipped { background: rgba(255,255,255,.06); }
+      .tile.relic { color: #ffe6a8; border-color: rgba(255,214,140,.75); background: rgba(255,214,140,.12); }
+      .brew-bar { position: relative; height: 16px; margin: 20px 0 8px; border-radius: 8px; overflow: hidden;
+        background: rgba(255,255,255,.06); border: 1px solid rgba(232,201,138,.16); }
+      .brew-zone { position: absolute; top: 0; bottom: 0; background: rgba(255,206,120,.28); }
+      .brew-marker { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #ffe6a8;
+        box-shadow: 0 0 8px rgba(255,230,168,.9); }
+      .shake { animation: shake .28s; }
+      @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+      .tb-rank { font-size: 28px; letter-spacing: .18em; color: #ffe6a8; margin: 18px 0 6px; }
+      .tb-merit { font-size: 13px; letter-spacing: .2em; opacity: .8; }
+      .toast { position: fixed; left: 50%; top: 22%; transform: translate(-50%, 6px); opacity: 0;
+        padding: 9px 22px; border-radius: 999px; background: rgba(10,14,21,.82);
+        border: 1px solid rgba(232,201,138,.32); color: #ffe6a8;
+        font: 13px/1 -apple-system, "Microsoft YaHei", sans-serif; letter-spacing: .18em;
+        transition: all 260ms ease; pointer-events: none; }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    </style>
+  </head>
+  <body>
+    <div id="viewer"></div>
+    <div id="grade"></div>
+    <div id="glow"></div>
+    <div id="hud">
+      <div>
+        <div class="cn">灵墟</div>
+        <div class="en">LINGXU · 仙途</div>
+      </div>
+      <div class="cn" style="font-size: 13px; opacity: 0.75">功德 0</div>
+    </div>
+    <div id="warn"></div>
+    <div id="hint">加载中…</div>
+    <div id="slow">默认加载约 7 MB 轻量 spz；需要高精度可加<a href="./walk.html?q=hd">高清版</a>（28 MB）。</div>
+    <div id="fallback" style="display:none;position:fixed;left:12px;bottom:44px;z-index:30;max-width:80vw;padding:8px 12px;font:12px/1.5 ui-monospace,monospace;color:#ffd0d0;background:rgba(40,6,10,.86);border:1px solid #a33"></div>
+    <div id="prompt"></div>
+    <div id="panel-root"></div>
+    <script type="module" src="./walk.js"></script>
+  </body>
+</html>

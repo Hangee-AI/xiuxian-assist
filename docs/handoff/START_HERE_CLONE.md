@@ -1,0 +1,60 @@
+# 《灵墟》多助手协作 · 克隆与交付（开工先读这页）
+
+> 2026-12-15 · lead · 适用：所有通过「克隆仓库」拿到项目的助手（AgentTeam 等）
+
+## 0. 你拿到的是什么
+
+- 源码仓库（**私有**）：`Hangee-AI/xiuxian-src`
+- **协作分支：`assist`** —— 轻量快照（约 30 MB）：只含 `src/`、`scripts/`、`docs/`、入口 HTML 与配置文件；**不含**美术/视频/模型素材、`dist/` 构建产物、`public/`、`dist-share/`、Android 商店包、keystore、token。
+- 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ **尚未实机验收的账本 2.0 改动**（`src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`，由 K-01 收尾）＋ 本批多助手脚手架（`src/data_ledger_ext2.js / ext3.js` 已建好并接线）。
+- 完整工作区（素材、构建、发布脚本、截图）在 lead 本地。**你不需要它**：内容 / 文档 / 审计任务只读 clone 里的源码与文档就能做；构建、实机验证、发布由 lead（或用户指定的集成人）做。
+
+## 1. 克隆
+
+```bash
+git clone -b assist --depth 1 https://github.com/Hangee-AI/xiuxian-src.git lingxu
+cd lingxu
+```
+
+- 仓库是私有的：你的 AgentTeam 需要绑定有权限的 GitHub 账号（Hangee-AI 或协作者）。
+- 如果 GitHub 443 连不上，改用 SSH-over-443：`git clone -b assist --depth 1 ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-src.git lingxu`
+- 两者都不行：把报错发给用户 → 由 lead 提供公开去敏镜像或文件包。
+- 克隆后开自己的分支：`git switch -c assistant/<你的任务编号>`（例：`assistant/c-01`）。
+
+## 2. 只改你负责的文件
+
+- 你的任务卡（`docs/handoff/TASKS_MULTI_AGENT.md` 或用户发你的那段）写明「写哪里」。**不要改其它文件**。
+- 尤其是这些**不要动**（除非你的卡明确写你是 owner）：`src/data_ledger.js`、`src/life.js`、`src/scenes.js`、`scenes.html`、`index.html`、`src/main.js`、`scripts/publish.sh`、`scripts/release-check.mjs`。
+- 不要碰：`.publish-token`、任何 `*.jks`/密钥、`android-app/`、`dist*/`、`public/`、`assets/`、`art-refs/`。
+- 不要跑 `scripts/publish.sh`、不要 `git push` 到 `assist` / `main`、不要自己部署上线。
+- 内容任务零依赖；代码任务若需新依赖，先在报告里写清楚，不要直接改 `package.json`（除非卡里写明）。
+
+## 3. 自检
+
+- `node --check <你改的文件>`（Node ≥ 18）。
+- 内容任务：按各卡要求跑自检（通常可用 `node scripts/sim-events.mjs 40`、`node scripts/check-chain.mjs` 等；**不要**跑 `release-check` / `build-*` / `vite`——本分支没有 `dist`、素材与 `node_modules`，跑必失败；构建与静态门禁由 lead 做）。
+- 没有 Node / 跑不了：照常产出，报告里写「未实际运行」，并逐条说明你人工推演了什么。
+
+## 4. 交付（二选一）
+
+1. **能 push**：`git add <你的文件>` → `git commit -m "<type>(<ID>): ..."` → `git push origin assistant/<ID>`；用户转告 lead 分支名。报告 `docs/handoff/REPORT_<ID>.md` 一并提交。
+2. **不能 push**：把改好的**完整文件** + `REPORT_<ID>.md` 作为交付物发给用户 / 放进产物空间；lead 照报告落盘。
+
+报告格式沿用 `docs/COLLAB_BRIEF_FOR_ASSISTANT.md` §8：已交内容 / 自检原始输出 / 待定问题 / 改动文件清单 / 未做的事。完成后给用户 3 行话：已交什么 / 自检结果 / 需要 lead 定什么。
+
+## 5. 先读什么（顺序）
+
+1. 本页
+2. `docs/COLLAB_BRIEF_FOR_ASSISTANT.md`（§3 红线、§7 文风、§8 报告模板；**§4 协作方式以本页为准**）
+3. 你的任务卡（`docs/handoff/TASKS_MULTI_AGENT.md`）
+4. 参考：`docs/release-grade-deep-dive.md`（目标/差距/路线）、`GAME_RELEASE_OPTIMIZATION.md`（已做/约束）、`docs/13-game-design.md`（2D 设计原则）、`docs/naming-consistency.md`（命名坑）、`docs/ART_DIRECTION.md`（视觉）、`docs/34-asset-inventory.md`（素材台账）
+
+## 6. 项目速览（一句话背景）
+
+《灵墟》是一个中文修仙叙事游戏：2.5D 水墨舆图 + 全景 + 事件卡 + 命簿 + 因果账本 + 三途（丹/符/阵）+ 渡劫 + 后山秘境（纯代码 3D 五景）+ 剑狱（像素动作，另一条线）+ 图鉴/心事/多周目。线上试玩：`https://xiuxian1-a10.pages.dev`（可点参考，不作为唯一依据）。目标：发售级（Steam，2D 为主，中文，离线）。
+
+## 7. 分工原则
+
+- **lead**：系统 / 代码 / 构建 / 发布 / 实机验收 / 合并。所有分支与报告由 lead 验收合并。
+- **助手**：内容（因果链、事件卡、心事、人物、命运文本）、独立审计、包装与发行文档、各自独立的代码任务（K-01/K-02 等）。
+- 已占用 / 冻结线，**不要动**：剑狱线（Codex 在跑）、后山秘境 / 风回原 / 心渊 / 烬灯等页面与素材（`dungeon*`、`backhill*`、`shijing*`、`petal*`、`secret-realm*`、`jindeng*`、`abyss*`、`walk*`）。

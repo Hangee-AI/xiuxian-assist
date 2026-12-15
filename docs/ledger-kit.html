@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>命簿 UI Kit · 预览</title>
+<link rel="stylesheet" href="../src/style.css" />
+<style>
+  html, body { height: auto; min-height: 100%; overflow: auto; }
+  body {
+    padding: 44px 26px 88px;
+    background:
+      radial-gradient(120% 55% at 50% -6%, rgba(232, 201, 138, 0.05), transparent 60%),
+      #070a10;
+  }
+  .kit-wrap { max-width: 1160px; margin: 0 auto; }
+
+  .kit-head { margin-bottom: 4px; }
+  .kit-head h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: 0.3em;
+    color: #f2e2ba;
+  }
+  .kit-head p {
+    margin: 11px 0 0;
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+    color: rgba(233, 220, 194, 0.45);
+  }
+
+  .kit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
+  .kit-tab {
+    padding: 9px 21px;
+    border: 1px solid rgba(232, 201, 138, 0.18);
+    border-radius: 2px;
+    background: rgba(232, 201, 138, 0.03);
+    color: rgba(233, 220, 194, 0.58);
+    font-family: var(--serif);
+    font-size: 13.5px;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+  }
+  .kit-tab:hover { border-color: rgba(232, 201, 138, 0.42); color: #f2e2ba; }
+  .kit-tab.on {
+    color: #f6e8c6;
+    border-color: rgba(232, 201, 138, 0.6);
+    background: rgba(232, 201, 138, 0.1);
+  }
+
+  .kit-panel { display: none; }
+  .kit-panel.on { display: block; animation: lxRise 0.4s ease both; }
+
+  .kit-row { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; }
+  .kit-row > .lx-sheet { flex: 1 1 560px; }
+  .kit-side { flex: 0 0 150px; display: flex; justify-content: center; padding-top: 8px; }
+  .kit-side .lx-vertical { font-size: 13px; }
+
+  .kit-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .kit-cards > div { min-width: 0; }
+  .kit-cards .lx-card { max-width: none; }
+  .kit-cap {
+    margin: 0 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    color: rgba(232, 201, 138, 0.5);
+  }
+
+  .kit-echo { max-width: none; padding: 22px 26px; }  .kit-echo .lx-sheet-head { padding-bottom: 10px; }
+  .kit-echo .lx-sheet-title { font-size: 16px; }
+  .kit-echo .lx-entry {
+    grid-template-columns: 58px minmax(0, 1fr);
+    padding: 13px 0 0;
+    border-bottom: 0;
+  }
+
+  .kit-note {
+    margin-top: 20px;
+    font-size: 11.5px;
+    line-height: 1.95;
+    letter-spacing: 0.06em;
+    color: rgba(233, 220, 194, 0.36);
+  }
+
+  .kit-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 470px) minmax(0, 430px);
+    gap: 44px;
+    align-items: start;
+  }
+  .kit-flow-stage { min-height: 424px; }
+  .kit-btn {
+    margin-top: 18px;
+    padding: 8px 18px;
+    border: 1px solid rgba(232, 201, 138, 0.24);
+    border-radius: 2px;
+    background: rgba(232, 201, 138, 0.04);
+    color: rgba(233, 220, 194, 0.64);
+    font-family: var(--serif);
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  }
+  .kit-btn:hover { border-color: rgba(232, 201, 138, 0.6); color: #f6e8c6; background: rgba(232, 201, 138, 0.09); }
+  .kit-keys {
+    margin: 13px 0 0;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: rgba(233, 220, 194, 0.32);
+  }
+  .kit-flow-ledger .lx-sheet { padding: 22px 26px 18px; }
+  .kit-flow-ledger .lx-sheet::before { left: 12px; }
+  .kit-flow-ledger .lx-sheet-head { padding-bottom: 10px; }
+  .kit-flow-ledger .lx-sheet-title { font-size: 16px; }
+  .kit-flow-ledger .lx-entry { grid-template-columns: 58px minmax(0, 1fr); }
+  #flow-lines .lx-entry:last-child { border-bottom: 0; }
+
+  .lx-opt[disabled] { cursor: default; }
+  .lx-opt[disabled]:hover { transform: none; border-color: rgba(232, 201, 138, 0.16); background: rgba(232, 201, 138, 0.028); }
+
+  @media (max-width: 1080px) {
+    .kit-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit-flow { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .kit-cards { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 28px 14px 64px; }
+    .kit-head h1 { font-size: 21px; }
+    .kit-cards .lx-card, .kit-echo { max-width: 100%; }
+    .kit-flow-stage { min-height: 0; }
+    .kit-side { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="kit-wrap">
+  <header class="kit-head">
+    <h1>命簿 UI Kit</h1>
+    <p>纸 / 墨 / 金 / 朱砂 · 三块组件：账页、事件卡、大限页。全部以 lx- 前缀叠加，不改主体已有的 class。</p>
+  </header>
+
+  <nav class="kit-tabs" id="kit-tabs">
+    <button class="kit-tab on" data-tab="sheet">账页</button>
+    <button class="kit-tab" data-tab="card">事件卡</button>
+    <button class="kit-tab" data-tab="flow">流程</button>
+    <button class="kit-tab" data-tab="final">大限页</button>
+  </nav>
+
+  <!-- ============================== 账页 ============================== -->
+  <section class="kit-panel on" id="panel-sheet">
+    <div class="kit-row">
+      <div class="lx-sheet">
+        <div class="lx-sheet-head">
+          <div>
+            <h2 class="lx-sheet-title">沈砚 · 第二世</h2>
+            <span class="lx-sheet-sub">灵墟命簿 · 卷三 · 录至三十七岁</span>
+          </div>
+          <div class="lx-seal">命簿</div>
+        </div>
+
+        <div class="lx-entry">
+          <span class="lx-entry-year">十四岁</span>
+          <p>你在山门外站了一夜。天亮时守门的道士把门开了条缝，问你图什么。你没答上来，他让你进去了。<span class="lx-tag">入山</span></p>
+        </div>
+        <div class="lx-entry">
+          <span class="lx-entry-year">十九岁</span>
+          <p>你择了<em>剑修</em>。教习看了看你的手：「路直，也窄。往前走，别回头。」<span class="lx-tag">择路</span></p>
+        </div>
+        <div class="lx-entry">
+          <span class="lx-entry-year">二十三岁</span>
+          <p>你第一次进<em>剑狱</em>，在第五层停下。守关者没有追出来。回来之后你三天没说话。<span class="lx-tag red">剑狱</span></p>
+        </div>
+        <div class="lx-entry">
+          <span class="lx-entry-year">二十四岁</span>
+          <p>回来第三夜，你梦见那五层，起来把那半式练到天亮。第二天拿剑，手比从前稳。<span class="lx-tag">回声</span></p>
+        </div>
+        <div class="lx-entry">
+          <span class="lx-entry-year">三十一岁</span>
+          <p>你在丹房守了一冬的炉，炼废两炉，成丹七颗。同门说：你这人手稳，心也稳。<span class="lx-tag jade">成丹 ×7</span></p>
+        </div>
+        <div class="lx-entry">
+          <span class="lx-entry-year">三十七岁</span>
+          <p>此簿记到这里。往后的事，还没写。<span class="lx-tag">未完</span></p>
+        </div>
+      </div>
+
+      <aside class="kit-side">
+        <div class="lx-vertical">一世一簿 · 因果自记</div>
+      </aside>
+    </div>
+    <p class="kit-note">账页用于命簿面板与回山落账：年份在左，事在右，朱砂与青玉小签区分剑狱、成丹这类带数值的结果。条目按年累加，不折行到两栏。</p>
+  </section>
+
+  <!-- ============================== 事件卡 ============================== -->
+  <section class="kit-panel" id="panel-card">
+    <div class="kit-cards">
+      <div>
+        <p class="kit-cap">一 · 待选</p>
+        <article class="lx-card lx-card-enter" data-live>
+          <div class="lx-kicker">后山 · 剑狱</div>
+          <h3 class="lx-card-title">剑狱的回声</h3>
+          <p class="lx-card-body">回来第三夜，你梦见那五层。剑阁的门在梦里还开着，守关者站在原处，像在等你还那一剑。</p>
+          <div class="lx-opts">
+            <button class="lx-opt" data-res="你在院子里把那半式拆到天亮。第二天拿剑，手比从前稳。">
+              <span class="lx-k">一</span><span>起来练到天亮</span><span class="lx-cost">−1 年</span>
+            </button>
+            <button class="lx-opt" data-res="你画到第三层，手停了。纸上的门是黑的，门后什么也没有。">
+              <span class="lx-k">二</span><span>把梦画在本子上</span><span class="lx-cost">−1 年</span>
+            </button>
+            <button class="lx-opt" data-res="第二天醒来，你只记得门是黑的。">
+              <span class="lx-k">三</span><span>翻个身接着睡</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <p class="kit-cap">二 · 已落章</p>
+        <article class="lx-card">
+          <div class="lx-stamp">已录</div>
+          <div class="lx-kicker">后山 · 剑狱</div>
+          <h3 class="lx-card-title">剑狱的回声</h3>
+          <p class="lx-card-body">回来第三夜，你梦见那五层。剑阁的门在梦里还开着，守关者站在原处，像在等你还那一剑。</p>
+          <div class="lx-opts">
+            <div class="lx-opt on">
+              <span class="lx-k">一</span><span>起来练到天亮</span><span class="lx-cost">−1 年</span>
+            </div>
+          </div>
+          <div class="lx-result"><b>已录 · 二十四岁</b>　你在院子里把那半式拆到天亮。第二天拿剑，手比从前稳。</div>
+        </article>
+      </div>
+
+      <div class="kit-echo-wrap">
+        <p class="kit-cap">三 · 次年回声</p>
+        <div class="lx-sheet kit-echo">
+          <div class="lx-sheet-head">
+            <div>
+              <h3 class="lx-sheet-title">次年 · 回声</h3>
+              <span class="lx-sheet-sub">录于二十五岁</span>
+            </div>
+          </div>
+          <div class="lx-entry">
+            <span class="lx-entry-year">二十五岁</span>
+            <p>第二年再梦见那道门，门里没有守关者。你站在门外，把手里的剑握紧了一寸。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="kit-note">事件卡三态：待选（键盘一/二/三可选，点选后原地落章）、已落章（朱砂「已录」+ 青玉结果条）、次年回声（不另起一张卡，折进账页，一行一年）。点左边第一张的选项可试落章。</p>
+  </section>
+
+  <!-- ============================== 流程 ============================== -->
+  <section class="kit-panel" id="panel-flow">
+    <div class="kit-flow">
+      <div>
+        <p class="kit-cap">试跑 · 待选到落章</p>
+        <div class="kit-flow-stage">
+          <article class="lx-card lx-card-enter" id="flow-card">
+          <div class="lx-kicker">后山 · 剑狱</div>
+          <h3 class="lx-card-title">剑狱的回声</h3>
+          <p class="lx-card-body">回来第三夜，你梦见那五层。剑阁的门在梦里还开着，守关者站在原处，像在等你还那一剑。</p>
+          <div class="lx-opts">
+            <button class="lx-opt" data-year="二十四岁" data-res="你在院子里把那半式拆到天亮。第二天拿剑，手比从前稳。" data-line="你梦见剑狱的五层，起来把那一式练到天亮。">
+              <span class="lx-k">一</span><span>起来练到天亮</span><span class="lx-cost">−1 年</span>
+            </button>
+            <button class="lx-opt" data-year="二十四岁" data-res="你画到第三层，手停了。纸上的门是黑的，门后什么也没有。" data-line="你把剑狱的梦画在本子上。画到第三层，手停了。">
+              <span class="lx-k">二</span><span>把梦画在本子上</span><span class="lx-cost">−1 年</span>
+            </button>
+            <button class="lx-opt" data-year="二十四岁" data-res="第二天醒来，你只记得门是黑的。" data-line="剑狱的梦来过一次。你翻了个身，它就走了。">
+              <span class="lx-k">三</span><span>翻个身接着睡</span>
+            </button>
+          </div>
+        </article>
+        </div>
+        <button class="kit-btn" id="flow-replay">重放一遍</button>
+        <p class="kit-keys">键盘 1 / 2 / 3 也能落章 · 落章后整卡退出，只往右边账页留一行</p>
+      </div>
+
+      <div class="kit-flow-ledger">
+        <p class="kit-cap">落账 · 同一页</p>
+        <div class="lx-sheet" id="flow-sheet">
+          <div class="lx-sheet-head">
+            <div>
+              <h3 class="lx-sheet-title">沈砚 · 第二世</h3>
+              <span class="lx-sheet-sub" id="flow-sub">录至二十四岁</span>
+            </div>
+            <div class="lx-seal">命簿</div>
+          </div>
+          <div class="lx-wait" id="flow-wait">此页尚白</div>
+          <div id="flow-lines"></div>
+        </div>
+      </div>
+    </div>
+    <p class="kit-note">流程：待选 → 点选落章（朱砂印 + 青玉结果）→ 停一拍 → 整卡淡出 → 账页即时添一行 → 次年回声再添一行。接主体时，这一步挂在回山结算之后。</p>
+  </section>
+
+  <!-- ============================== 大限页 ============================== -->
+  <section class="kit-panel" id="panel-final">
+    <div class="lx-sheet lx-final">
+      <div class="lx-sheet-head">
+        <div>
+          <h2 class="lx-sheet-title">沈砚 · 一世终</h2>
+          <span class="lx-sheet-sub">灵墟命簿 · 卷终 · 享年七十二</span>
+        </div>
+        <div class="lx-seal">终</div>
+      </div>
+
+      <p class="lx-final-quote">「剑在人在。」<br />——你在剑冢那块石头背面，刻过这五个字。</p>
+
+      <dl class="lx-final-grid">
+        <div class="lx-final-row"><dt>享年</dt><dd>七十二岁</dd></div>
+        <div class="lx-final-row"><dt>灵根</dt><dd>金 · 上品</dd></div>
+        <div class="lx-final-row"><dt>所择之路</dt><dd>剑修</dd></div>
+        <div class="lx-final-row"><dt>所佩之剑</dt><dd>断水 · 三炼</dd></div>
+        <div class="lx-final-row"><dt>功德</dt><dd>一百四十六</dd></div>
+        <div class="lx-final-row"><dt>破境</dt><dd>金丹 · 三重</dd></div>
+        <div class="lx-final-row"><dt>秘境信物</dt><dd>剑狱残卷 ×2</dd></div>
+        <div class="lx-final-row"><dt>归处</dt><dd>剑冢 · 南坡</dd></div>
+        <div class="lx-final-row"><dt>师承</dt><dd>丹房 · 守炉人</dd></div>
+        <div class="lx-final-row"><dt>因果</dt><dd>一诺未还</dd></div>
+      </dl>
+
+      <div class="lx-chronicle">
+        <div class="lx-chronicle-title">一生所录</div>
+        <div class="lx-chronicle-line"><b>十四岁</b><span>入山。守门道士问你图什么，你没答上来。</span></div>
+        <div class="lx-chronicle-line"><b>二十三岁</b><span>初入剑狱，止步第五层。回来三天没说话。</span></div>
+        <div class="lx-chronicle-line"><b>二十四岁</b><span>把剑狱里那半式拆到天亮，手比从前稳。</span></div>
+        <div class="lx-chronicle-line"><b>四十一岁</b><span>结丹。雷落在渡劫台西侧，你站的那一块没焦。</span></div>
+        <div class="lx-chronicle-line"><b>五十八岁</b><span>带三个后辈走了一趟石庭，全须全尾地带回来。</span></div>
+        <div class="lx-chronicle-line"><b>六十七岁</b><span>你把「断水」重炼了一次，剑身短了半寸。</span></div>
+        <div class="lx-chronicle-line"><b>七十一岁</b><span>最后一年，你每天去剑冢坐半个时辰，什么也不做。</span></div>
+        <div class="lx-chronicle-line"><b>七十二岁</b><span>你在剑冢南坡坐下，没有再起来。剑放在膝上。</span></div>
+      </div>
+
+      <div class="lx-final-foot">
+        <div class="lx-final-seal">归</div>
+        <div class="lx-final-note">此页可长按保存，作为这一世的凭证。<br />再开一世，此簿归零，因果不留。</div>
+      </div>
+    </div>
+    <p class="kit-note">大限页是纵向整页账：上半是这一世的账目，下半是一生所录，末尾落「归」印。整页可截图保存。</p>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.kit-tab'));
+    const panels = Array.from(document.querySelectorAll('.kit-panel'));
+
+    function pick(id) {
+      tabs.forEach((t) => t.classList.toggle('on', t.dataset.tab === id));
+      panels.forEach((p) => p.classList.toggle('on', p.id === 'panel-' + id));
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => pick(t.dataset.tab));
+    });
+
+    const want = new URLSearchParams(location.search).get('tab');
+    if (want && document.getElementById('panel-' + want)) pick(want);
+
+    // 待选卡：点选项原地落章
+    document.querySelectorAll('[data-live]').forEach((card) => {
+      card.querySelectorAll('.lx-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          card.querySelectorAll('.lx-opt').forEach((o) => {
+            o.classList.remove('on');
+            o.disabled = o !== btn;
+          });
+          btn.classList.add('on');
+          let res = card.querySelector('.lx-result');
+          if (!res) {
+            res = document.createElement('div');
+            res.className = 'lx-result';
+            card.appendChild(res);
+          }
+          res.innerHTML = '<b>已录 · 二十四岁</b>　' + (btn.dataset.res || '');
+          if (!card.querySelector('.lx-stamp')) {
+            const s = document.createElement('div');
+            s.className = 'lx-stamp';
+            s.textContent = '已录';
+            card.appendChild(s);
+          }
+        });
+      });
+    });
+
+    // 流程：待选 → 落章 → 整卡退出 → 账页留痕
+    const flowCard = document.getElementById('flow-card');
+    const flowLines = document.getElementById('flow-lines');
+    const flowWait = document.getElementById('flow-wait');
+    const flowSub = document.getElementById('flow-sub');
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let flowBusy = false;
+
+    function resetFlow() {
+      flowBusy = false;
+      flowLines.innerHTML = '';
+      flowWait.hidden = false;
+      flowSub.textContent = '录至二十四岁';
+      flowCard.style.display = '';
+      flowCard.classList.remove('lx-card-out');
+      flowCard.querySelectorAll('.lx-opt').forEach((o) => {
+        o.disabled = false;
+        o.classList.remove('on');
+      });
+      flowCard.querySelectorAll('.lx-result, .lx-stamp').forEach((n) => n.remove());
+      flowCard.classList.remove('lx-card-enter');
+      void flowCard.offsetWidth;
+      flowCard.classList.add('lx-card-enter');
+    }
+
+    function flowLine(year, text, tag, jade) {
+      const row = document.createElement('div');
+      row.className = 'lx-entry lx-entry-in';
+      const y = document.createElement('span');
+      y.className = 'lx-entry-year';
+      y.textContent = year;
+      const p = document.createElement('p');
+      p.textContent = text;
+      if (tag) {
+        const t = document.createElement('span');
+        t.className = 'lx-tag' + (jade ? ' jade' : '');
+        t.textContent = tag;
+        p.appendChild(t);
+      }
+      row.appendChild(y);
+      row.appendChild(p);
+      flowLines.appendChild(row);
+      flowSub.textContent = '录至' + year;
+    }
+
+    async function chooseFlow(btn) {
+      if (flowBusy) return;
+      flowBusy = true;
+      flowCard.querySelectorAll('.lx-opt').forEach((o) => {
+        o.classList.remove('on');
+        o.disabled = o !== btn;
+      });
+      btn.classList.add('on');
+
+      const res = document.createElement('div');
+      res.className = 'lx-result';
+      const b = document.createElement('b');
+      b.textContent = '已录 · ' + (btn.dataset.year || '');
+      res.appendChild(b);
+      res.appendChild(document.createTextNode('　' + (btn.dataset.res || '')));
+      flowCard.appendChild(res);
+
+      const stamp = document.createElement('div');
+      stamp.className = 'lx-stamp';
+      stamp.textContent = '已录';
+      flowCard.appendChild(stamp);
+
+      await sleep(1500);
+      flowCard.classList.add('lx-card-out');
+      await sleep(640);
+      flowCard.style.display = 'none';
+      flowWait.hidden = true;
+
+      flowLine(btn.dataset.year || '', btn.dataset.line || '', '落章', false);
+      await sleep(1150);
+      flowLine('二十五岁', '第二年再梦见那道门，门里没有守关者。你站在门外，把手里的剑握紧了一寸。', '回声', true);
+    }
+
+    flowCard.querySelectorAll('.lx-opt').forEach((btn) => {
+      btn.addEventListener('click', () => chooseFlow(btn));
+    });
+    document.getElementById('flow-replay').addEventListener('click', resetFlow);
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('panel-flow').classList.contains('on')) return;
+      const idx = ['1', '2', '3'].indexOf(e.key);
+      if (idx < 0) return;
+      const btns = flowCard.querySelectorAll('.lx-opt');
+      if (btns[idx] && !btns[idx].disabled) chooseFlow(btns[idx]);
+    });
+  })();
+</script>
+</body>
+</html>

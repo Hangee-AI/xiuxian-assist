@@ -1,0 +1,211 @@
+#!/usr/bin/env bash
+# 一键发布：校验 -> 打包 -> 同步 dist-share -> 提交 -> push
+# Cloudflare Pages 监听 main，push 后约 1 分钟生效：https://xiuxian1-a10.pages.dev/
+# 用法：bash scripts/publish.sh "提交说明"
+set -e
+
+export PATH="/c/Users/18007/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin:$PATH"
+export GIT_TERMINAL_PROMPT=0
+
+cd "$(dirname "$0")/.."
+ROOT="$(pwd)"
+
+MSG="${1:-同步最新构建产物}"
+
+# 并发保护：两个 AI 不能同时发布，否则会互相覆盖构建产物。
+# 用 mkdir 的原子性做锁；锁超过 10 分钟视为残留，自动清掉。
+LOCK="$ROOT/../.publish.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  AGE=$(( $(date +%s) - $(stat -c %Y "$LOCK" 2>/dev/null || echo 0) ))
+  if [ "$AGE" -gt 600 ]; then
+    echo "  发现 10 分钟前的旧锁（可能上次崩了），清掉重来"
+    rm -rf "$LOCK"
+    mkdir "$LOCK" 2>/dev/null || { echo "  拿不到发布锁，放弃"; exit 1; }
+  else
+    echo "  别人正在发布（锁 ${AGE}s），等 12 秒再试一次…"
+    sleep 12
+    mkdir "$LOCK" 2>/dev/null || { echo "  仍被占用，本次不发布"; exit 1; }
+  fi
+fi
+trap 'rm -rf "$LOCK"' EXIT
+
+echo "[1/5] 语法校验 src/*.js"
+for f in src/*.js; do node --check "$f"; done
+
+echo "[2/5] 打包"
+node scripts/build-viewer-test.mjs
+# 后山秘境（纯代码 3D 五景）：独立构建脚本，产物落 根 shijing.js / dist/shijing.js / dist/shijing.html
+if [ -f scripts/build-shijing.mjs ]; then
+  echo "  构建后山秘境（纯代码五景）"
+  node scripts/build-shijing.mjs
+fi
+# 风回原（2D 御风长卷）：独立构建脚本，产物落 根 petal2d.js / dist/petal2d.js / dist/petal2d.html
+if [ -f scripts/build-petal2d.mjs ]; then
+  echo "  构建风回原（御风长卷 2D）"
+  node scripts/build-petal2d.mjs
+fi
+
+echo "[3/5] 同步 dist-share（页面 + 素材）"
+cp dist/scenes.html dist/scenes.js dist/panorama.html dist/pano.js dist-share/
+cp dist-share/panorama.html dist-share/index.html
+# 后山秘境页：shijing.html + shijing.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
+for f in shijing.html shijing.js petal2d.html petal2d.js; do
+  [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
+done
+# 字体子集：shijing.html 与根 fonts.js 都会引用；缺失时页面会回落系统衬线，这里显式带上
+if [ -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" ]; then
+  mkdir -p "$ROOT/dist-share/assets/fonts"
+  cp -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
+  [ -f "$ROOT/assets/fonts/LICENSE-NotoSerifSC.txt" ] && cp -f "$ROOT/assets/fonts/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
+fi
+# 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
+# 用 cp -r 整目录覆盖会把线上体积撑大四倍
+for d in beasts npc pano scenes cg video voice hero; do
+  src="public/assets/$d"
+  dst="dist-share/assets/$d"
+  [ -d "$src" ] || continue
+  mkdir -p "$dst"
+  (cd "$src" && find . -type f) | while read -r f; do
+    if [ ! -f "$dst/$f" ]; then
+      mkdir -p "$(dirname "$dst/$f")"
+      cp "$src/$f" "$dst/$f"
+      echo "  + assets/$d/$f"
+    fi
+  done
+done
+
+# 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
+# 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
+cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"
+
+# 发布目录里不放大件：world 点云 + glb 只有一个 3D 彩蛋页用得上，
+# 但它们会让每次 push 都超时（历史上就是这么把仓库撑到 200MB+ 的）。
+rm -rf dist-share/assets/world
+find dist-share/assets -maxdepth 1 -name '*.glb' -delete 2>/dev/null || true
+# 同格式重编码瘦身（幂等：清单里处理过的会跳过，新增素材才会转）
+python scripts/slim-release.py || echo "  跳过瘦身（python 不可用）"
+du -sh dist-share
+
+echo "[4/5] 准备发布目录"
+PORT="$ROOT/../.publish-tree"
+SSH_URL="ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-little-game-.git"
+SSH_CMD='ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -p 443'
+HTTPS_URL="https://x-access-token:$(cat "$ROOT/.publish-token")@github.com/Hangee-AI/xiuxian-little-game-.git"
+# 留住上一轮的 .publish-tree：远端 70MB，反复删了重拉在国内网络下常断在半路。
+# 只做 fetch + reset；拿不到远端基底就直接放弃，绝不把空树 force push 上去。
+# 国内 github.com:443 常被重置，ssh.github.com:443 更稳：克隆先走 SSH，失败再退 https。
+if [ ! -d "$PORT/.git" ]; then
+  rm -rf "$PORT"
+  for i in 1 2 3; do
+    echo "  首次拉取远端基底（第 $i 次 · SSH）"
+    GIT_SSH_COMMAND="$SSH_CMD" timeout 300 git clone -q --depth 1 "$SSH_URL" "$PORT" && break
+    rm -rf "$PORT"
+    echo "  SSH 不通，退回 token https 再试"
+    GIT_TERMINAL_PROMPT=0 timeout 300 git clone -q --depth 1 "$HTTPS_URL" "$PORT" && break
+    rm -rf "$PORT"
+    sleep 4
+  done
+fi
+
+echo "[5/5] 推送发布仓库（先合入对方最新，再叠加本次构建，避免互相覆盖）"
+cd "$PORT" 2>/dev/null || { echo "  发布目录没准备好，放弃"; exit 1; }
+[ -d .git ] || { echo "  拉不到远端基底，放弃发布"; exit 1; }
+git config user.name lead
+git config user.email lead@local
+git config http.postBuffer 524288000
+# 关键：先把远程 main 拉下来当基底，否则 force push 会把对方刚发的成果冲掉。
+# 但仓库很大，fetch 常因 pack 超时中断；若 ls-remote 看到远端 HEAD 与本地一致，
+# 说明浅克隆拿到的就是同一基底，没必要再拉一遍。
+BASE_OK=0
+REMOTE_HEAD="$(timeout 60 git ls-remote origin refs/heads/main 2>/dev/null | awk 'NR==1{print $1}')"
+[ -z "$REMOTE_HEAD" ] && REMOTE_HEAD="$(GIT_SSH_COMMAND="$SSH_CMD" timeout 60 git ls-remote "$SSH_URL" refs/heads/main 2>/dev/null | awk 'NR==1{print $1}')"
+LOCAL_HEAD="$(git rev-parse HEAD 2>/dev/null || true)"
+if [ -n "$REMOTE_HEAD" ] && [ "$REMOTE_HEAD" = "$LOCAL_HEAD" ]; then
+  echo "  远端基底与本地一致（${LOCAL_HEAD:0:8}），跳过 fetch 与 reset"
+  BASE_OK=1
+else
+  for i in 1 2 3; do timeout 180 git fetch origin main 2>/dev/null && { BASE_OK=1; break; }; sleep 3; done
+  if [ "$BASE_OK" = "1" ]; then
+    git reset --hard origin/main
+  else
+    echo "  https fetch 不通，改走 SSH fetch"
+    for i in 1 2; do
+      if SSH_FETCH_OUT=$(GIT_SSH_COMMAND="$SSH_CMD" timeout 300 git fetch "$SSH_URL" main 2>&1); then
+        git reset --hard FETCH_HEAD
+        BASE_OK=1
+        break
+      fi
+      printf '%s\n' "$SSH_FETCH_OUT" | tail -2
+      sleep 3
+    done
+  fi
+fi
+[ "$BASE_OK" = "1" ] || { echo "  远端基底不可用，放弃发布"; exit 1; }
+# 叠加本次构建产物（路径用绝对地址，因为当前已在 $PORT 内）
+# 首页必须用 Vite 的 dist/index.html：远端 main 当前就是 hash 版入口。
+# dist-share/index.html 是 panorama 入口（pano.js），覆盖上去会把线上打回旧版。
+cp -f "$ROOT/dist/index.html" "$PORT/index.html"
+cp -f "$ROOT/dist-share/scenes.html" "$ROOT/dist-share/panorama.html" \
+      "$ROOT/dist-share/scenes.js" "$ROOT/dist-share/pano.js" "$ROOT/dist-share/robots.txt" \
+      "$ROOT/dist-share/app-version.json" "$PORT/" 2>/dev/null || true
+# 后山秘境页（可选：交付后才有）
+# 后山秘境 / 风回原（可选：交付后才有）
+for f in shijing.html shijing.js petal2d.html petal2d.js; do
+  [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
+done
+# 只同步 Vite index.html 真正引用的 assets。
+# 不能用 index-*.js 通配：dist/assets 里堆着多轮构建的历史 hash，
+# 全拷会把旧包一起推上线。
+grep -oE '(src|href)="\./assets/[^"]+"' "$ROOT/dist/index.html" |
+  sed -E 's/.*"(\.\/assets\/[^"]+)"/\1/' |
+  sort -u |
+  while read -r ref; do
+    rel="${ref#./}"
+    mkdir -p "$PORT/$(dirname "$rel")"
+    cp -f "$ROOT/dist/$rel" "$PORT/$rel"
+  done
+# 剑狱：dist-share 的 dungeon.html 是 11 月旧版；以 dist/ 的当次构建为准。
+# 主游戏 scenes.js 用 iframe ./dungeon.html 进剑狱，线上缺这个文件会 404。
+[ -f "$ROOT/dist/dungeon.html" ] && cp -f "$ROOT/dist/dungeon.html" "$PORT/dungeon.html"
+[ -f "$ROOT/_headers" ] && cp -f "$ROOT/_headers" "$PORT/"
+mkdir -p "$PORT/assets"
+for d in npc beasts pano scenes cg video voice music fonts hero; do
+  [ -d "$ROOT/dist-share/assets/$d" ] && cp -r "$ROOT/dist-share/assets/$d" "$PORT/assets/"
+done
+# 剑狱素材从 dist/ 取（build-viewer-test 已同步 public/assets 全部，含重绘的 hero3_graded/hero3_meowa）。
+# dist-share/assets/dungeon 是旧版且缺重绘，不能用。
+if [ -d "$ROOT/dist/assets/dungeon" ]; then
+  mkdir -p "$PORT/assets"
+  cp -r "$ROOT/dist/assets/dungeon" "$PORT/assets/"
+  # 发布仓库 .git 超过 200MB 会让 Cloudflare 构建失败：mp4 与 _old 一律不上线。
+  find "$PORT/assets/dungeon" -type f \( -iname '*.mp4' -o -path '*/_old/*' \) -delete 2>/dev/null || true
+fi
+# 生图提示词是给美术看的，不必挂到线上
+rm -f "$PORT/assets/cg/PROMPTS.txt"
+# 3D 彩蛋页用的 abyss 批次属于另一路 3D 工作，体量大且由 3D 单独处理，
+# 不随本发布上线（沿用「发布目录不放大件 3D」的策略）。
+find "$PORT/assets/pano" -name 'abyss-*' -delete 2>/dev/null || true
+du -sh "$PORT"
+git add -A
+git diff --cached --quiet && echo "  没有改动" || git commit -q -m "$MSG"
+# github.com:443 在国内经常连不上，但 ssh.github.com:443 是通的。
+# 先走 SSH（本机 ~/.ssh 里已有 key），失败再退回 token 的 https。
+PUSHED=0
+# 注意：不能用 `if git push ... | tail -3` 判断成败——管道的退出码是 tail 的，永远为 0，
+# 推送失败也会被当成成功。先把输出收进变量，再看整条命令自己的退出码。
+echo "  尝试 SSH 推送（ssh.github.com:443）"
+if SSH_OUT=$(GIT_SSH_COMMAND="$SSH_CMD" timeout 300 git push -f "$SSH_URL" HEAD:main 2>&1); then
+  PUSHED=1
+fi
+printf '%s\n' "$SSH_OUT" | tail -3
+if [ "$PUSHED" = "0" ]; then
+  echo "  SSH 不通，退回 https（token）"
+  if HTTPS_OUT=$(timeout 300 git push -f origin HEAD:main 2>&1); then PUSHED=1; fi
+  printf '%s\n' "$HTTPS_OUT" | tail -3
+fi
+if [ "$PUSHED" = "1" ]; then
+  echo "完成。Cloudflare Pages 约 1 分钟后生效：https://xiuxian1-a10.pages.dev/"
+else
+  echo "  推送失败：github.com:443 与 ssh.github.com:443 都不通，稍后重试"
+  exit 1
+fi

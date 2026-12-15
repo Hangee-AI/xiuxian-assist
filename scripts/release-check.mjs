@@ -1,0 +1,64 @@
+/** 发布前本地一致性检查：只检查，不发布，不联网。 */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(root, p));
+let bad = 0;
+const check = (name, ok, note = '') => {
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${note ? ` · ${note}` : ''}`);
+  if (!ok) bad += 1;
+};
+
+const index = read('dist/index.html');
+const js = index.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
+const css = index.match(/assets\/(index-[A-Za-z0-9_-]+\.css)/);
+const lite = index.match(/assets\/(gate-lite-[A-Za-z0-9_-]+\.webp)/);
+check('dist 首页使用 hash JS', !!js, js ? js[1] : '未找到');
+check('dist 首页使用 hash CSS', !!css, css ? css[1] : '未找到');
+check('dist 首页引用轻量动态背景', !!lite, lite ? lite[1] : '未找到');
+if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
+if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
+if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
+
+const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
+const shareLite = path.join(root, 'dist-share/assets/scenes/gate-lite.webp');
+const pubSize = fs.existsSync(pubLite) ? fs.statSync(pubLite).size : 0;
+const shareSize = fs.existsSync(shareLite) ? fs.statSync(shareLite).size : 0;
+check('发布目录 gate-lite 与 public 同步', pubSize > 0 && pubSize === shareSize,
+  `${pubSize} / ${shareSize}`);
+
+const hashLike = (f) => /^(index-[A-Za-z0-9_-]+\.(?:js|css)|gate-v2-[A-Za-z0-9_-]+\.jpg|gate-lite-[A-Za-z0-9_-]+\.webp)$/.test(f);
+const referencedAssets = new Set([...index.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map((m) => m[1]));
+const stale = fs.readdirSync(path.join(root, 'dist/assets'))
+  .filter((f) => hashLike(f) && !referencedAssets.has(f));
+check('dist 无历史 hash 产物', stale.length === 0, stale.join(', '));
+
+const publish = read('scripts/publish.sh');
+check('publish.sh 复制 dist 首页', publish.includes('cp -f "$ROOT/dist/index.html" "$PORT/index.html"'));
+check('publish.sh 不同步 dist-share 首页', !publish.includes('cp -f "$ROOT/dist-share/index.html" "$PORT/index.html"'));
+check('publish.sh 按 index 引用同步资源', publish.includes('grep -oE') && publish.includes('dist/index.html'));
+check('publish.sh 不拷贝历史 hash 通配',
+  !publish.includes('cp -f "$ROOT/dist/assets/index-"*.js'));
+
+// 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
+const scenes = `${read('dist/scenes.js')}\n${read('dist/scenes.html')}`;
+for (const [name, needle] of [
+  ['命簿总览', '这一世的账'],
+  ['命簿记忆点', 'memoryDebtHtml'],
+  ['命簿多账显示', 'memory-debts'],
+  ['裴七欠一夜因果链', 'lg_night_open'],
+  ['灵根金光层', 'goldCgOut'],
+  ['拔剑字卡', 'playSwordReveal'],
+  ['丹成字卡', 'playPillReveal'],
+  ['剑狱回山字卡', 'playDungeonReturn'],
+  ['精通礼字卡', 'playCraftMasteryReveal'],
+  ['系统卡四年保底', 'systemAt'],
+  ['因果账可操作', 'ledgerAct'],
+  ['账本问心', 'ledgerMood'],
+  ['因果操作按钮', 'data-lg-act'],
+]) check(`构建含 ${name}`, scenes.includes(needle));
+
+console.log(`\n${bad ? `${bad} 项失败` : '全部通过'}`);
+process.exit(bad ? 1 : 0);

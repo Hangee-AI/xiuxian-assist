@@ -1,0 +1,540 @@
+/* 灵墟 · 音效（WebAudio 合成，不依赖素材文件）
+ * ------------------------------------------------------------
+ * 全项目唯一的 WebAudio 音效合成器：主界面、斗法、后山、山门全景页
+ * 都走这里。旧的 src/sfx.js 只保留同名导出做兼容，不再自建 AudioContext。
+ * 音量/开关仍走同一个 SETTINGS_KEY。
+ *
+ * 音色约定（与剑狱、心渊统一）：
+ *   - 骨架用正弦 / 三角，噪声一律经过滤波器；
+ *   - 不用方波、锯齿，避免高频发刺；
+ *   - 每声带一点随机音高，连续触发时不机械；
+ *   - 金属与钟声走一条轻混响，空间感一致。
+ */
+
+import { audioLevels, createAudioBus } from './audio-bus.js';
+
+let ctx = null;
+let bus = null;
+let master = null;      // 固定音色trim：0.8 → 音效总线，沿用旧音色厚度
+let revBus = null;
+let noiseBuf = null;
+let lastAt = 0;
+
+function makeNoise(c) {
+  const len = Math.floor(c.sampleRate * 1.2);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+function makeReverb(c) {
+  const len = Math.floor(c.sampleRate * 1.1);
+  const buf = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < len; i++) {
+      const k = i / len;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - k, 2.8);
+    }
+  }
+  const conv = c.createConvolver();
+  conv.buffer = buf;
+  const g = c.createGain();
+  g.gain.value = 0.3;
+  const bus = c.createGain();
+  bus.gain.value = 1;
+  bus.connect(conv);
+  conv.connect(g);
+  g.connect(master);
+  return bus;
+}
+
+function ensure() {
+  if (ctx) {
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    bus = createAudioBus(ctx);
+    master = ctx.createGain();
+    master.gain.value = 0.8;
+    master.connect(bus.sfx);
+    noiseBuf = makeNoise(ctx);
+    revBus = makeReverb(ctx);
+    return true;
+  } catch {
+    ctx = null;
+    return false;
+  }
+}
+
+/* 一次 sfx() 调用内的声像：配方里可能有多个 tone/noise，
+ * 它们共用同一个左右位置；调用结束就归零，不污染下一条音效。 */
+let pendingPan = 0;
+
+function out(g, opt) {
+  let head = g;
+  if (Math.abs(pendingPan) > 0.004 && ctx.createStereoPanner) {
+    const p = ctx.createStereoPanner();
+    p.pan.value = Math.max(-1, Math.min(1, pendingPan));
+    g.connect(p);
+    head = p;
+  }
+  head.connect(master);
+  if (opt && opt.send && revBus) {
+    const s = ctx.createGain();
+    s.gain.value = opt.send;
+    g.connect(s);
+    s.connect(revBus);
+  }
+}
+
+function tone(freq, dur, type = 'sine', vol = 0.1, slideTo = null, opt = {}) {
+  if (!ctx) return;
+  const t = ctx.currentTime + (opt.when || 0);
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(Math.max(20, freq), t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t + dur);
+  const a = Math.min(dur * 0.5, opt.atk == null ? 0.006 : opt.atk);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g);
+  out(g, opt);
+  o.start(t);
+  o.stop(t + dur + 0.04);
+}
+
+function noise(dur, vol = 0.05, f0 = 1200, f1 = 300, q = 0.9, type = 'bandpass', opt = {}) {
+  if (!ctx || !noiseBuf) return;
+  const t = ctx.currentTime + (opt.when || 0);
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuf;
+  src.playbackRate.value = opt.rate || 1;
+  const f = ctx.createBiquadFilter();
+  f.type = type;
+  f.frequency.setValueAtTime(Math.max(40, f0), t);
+  f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+  f.Q.value = q;
+  const g = ctx.createGain();
+  const a = Math.min(dur * 0.5, opt.atk == null ? 0.004 : opt.atk);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f);
+  f.connect(g);
+  out(g, opt);
+  src.start(t);
+  src.stop(t + dur + 0.04);
+}
+
+const rand = () => 0.96 + Math.random() * 0.08;
+
+/* 每个音效是一小段“配方”，v 是 0~1 的主音量 */
+const SOUND = {
+  open(v) {
+    tone(420, 0.11, 'sine', v * 0.1, 520, { send: 0.14 });
+    noise(0.08, v * 0.02, 1400, 700, 1.0, 'bandpass', { send: 0.06 });
+  },
+  click(v) {
+    tone(650, 0.05, 'triangle', v * 0.05, 610, { atk: 0.002, send: 0.06 });
+  },
+  good(v) {
+    tone(523, 0.18, 'sine', v * 0.08, 660, { send: 0.16 });
+    tone(784, 0.3, 'sine', v * 0.055, 800, { when: 0.08, atk: 0.006, send: 0.22 });
+  },
+  bad(v) {
+    tone(220, 0.28, 'sine', v * 0.07, 120, { atk: 0.01, send: 0.06 });
+    tone(160, 0.16, 'triangle', v * 0.042, 92, { atk: 0.01, send: 0.04 });
+    noise(0.2, v * 0.024, 700, 180, 0.8, 'lowpass', { send: 0.03 });
+  },
+  fog(v) {
+    noise(0.5, v * 0.055, 320, 90, 0.7, 'lowpass', { atk: 0.08, send: 0.12 });
+    tone(130, 0.5, 'sine', v * 0.024, 75, { atk: 0.1, send: 0.1 });
+  },
+  thunder(v) {
+    noise(1.0, v * 0.13, 620, 90, 0.6, 'lowpass', { atk: 0.005, send: 0.1 });
+    tone(70, 0.9, 'sine', v * 0.07, 34, { atk: 0.01, send: 0.06 });
+    tone(120, 0.4, 'triangle', v * 0.02, 60, { atk: 0.01, send: 0.05 });
+  },
+
+  /* ---- 卡片与结算 ---- */
+  page(v) {
+    noise(0.06, v * 0.045, 2200, 900, 1.0, 'bandpass', { send: 0.03 });
+    tone(300, 0.06, 'sine', v * 0.016, 220, { atk: 0.002 });
+  },
+  /* 声音符号：命簿翻页是低而稳的纸声；因果红线是一根弦被拨紧。 */
+  archive(v) {
+    noise(0.09, v * 0.035, 1500, 620, 0.8, 'bandpass', { atk: 0.01, send: 0.04 });
+    tone(196, 0.22, 'sine', v * 0.028, 180, { atk: 0.006, send: 0.08 });
+  },
+  thread(v) {
+    tone(196, 0.42, 'triangle', v * 0.045, 190, { atk: 0.008, send: 0.14 });
+    tone(392, 0.28, 'sine', v * 0.022, 390, { when: 0.03, atk: 0.004, send: 0.18 });
+    noise(0.12, v * 0.014, 900, 1800, 1.1, 'bandpass', { atk: 0.01, send: 0.08 });
+  },
+  /* 换章 / 必见卡：一枚印落下去。比翻纸重，比雷轻。 */
+  seal(v) {
+    noise(0.14, v * 0.06, 900, 220, 0.8, 'lowpass', { atk: 0.002, send: 0.05 });
+    tone(150, 0.22, 'sine', v * 0.06, 92, { atk: 0.003, send: 0.1 });
+    tone(440, 0.3, 'sine', v * 0.018, 430, { when: 0.03, atk: 0.006, send: 0.18 });
+  },
+  coin(v) {
+    tone(1046, 0.12, 'sine', v * 0.05, 1040, { send: 0.18 });
+    tone(1568, 0.1, 'sine', v * 0.028, 1550, { when: 0.045, send: 0.18 });
+    noise(0.04, v * 0.017, 3200, 1800, 1.2, 'bandpass', { send: 0.04 });
+  },
+  wound(v) {
+    noise(0.24, v * 0.055, 800, 180, 0.7, 'lowpass', { send: 0.05 });
+    tone(200, 0.24, 'sine', v * 0.048, 82, { atk: 0.004, send: 0.05 });
+  },
+  ascend(v) {
+    [330, 494, 660, 990].forEach((f, i) => {
+      tone(f, 0.5, 'sine', v * (0.06 - i * 0.008), f * 1.01, {
+        when: i * 0.09,
+        atk: 0.01,
+        send: 0.2,
+      });
+    });
+    noise(0.4, v * 0.017, 700, 1800, 0.9, 'bandpass', { atk: 0.08, send: 0.1 });
+  },
+  omen(v) {
+    tone(700, 0.26, 'sine', v * 0.048, 720, { send: 0.18 });
+    tone(1120, 0.3, 'sine', v * 0.028, 1130, { when: 0.06, send: 0.2 });
+  },
+  /* 风铎：阵风掠过塔檐时的一枚小铜铃，音量压得很低，只做空间提示。 */
+  bell(v) {
+    tone(1180, 0.9, 'sine', v * 0.018, 1170, { atk: 0.002, send: 0.3 });
+    tone(1760, 0.62, 'sine', v * 0.01, 1750, { when: 0.02, atk: 0.003, send: 0.28 });
+    tone(2350, 0.4, 'triangle', v * 0.005, 2340, { when: 0.05, atk: 0.004, send: 0.22 });
+    noise(0.08, v * 0.007, 4200, 2800, 1.2, 'bandpass', { atk: 0.002, send: 0.1 });
+  },
+
+  /* ---- 斗法 ---- */
+  /* 心魔起手：一口气从低处提上来，提示“要落刀了”，不抢刀风声。 */
+  warn(v) {
+    const j = rand();
+    noise(0.26, v * 0.03, 780 * j, 1900 * j, 1.35, 'bandpass', { atk: 0.11, send: 0.07 });
+    tone(210 * j, 0.22, 'sine', v * 0.017, 156 * j, { atk: 0.07, send: 0.12 });
+  },
+  swing(v) {
+    const j = rand();
+    noise(0.12, v * 0.06, 1800 * j, 420 * j, 0.7, 'bandpass', { send: 0.06 });
+    tone(300 * j, 0.08, 'sine', v * 0.02, 180, { atk: 0.004, send: 0.05 });
+  },
+  hit(v) {
+    const j = rand();
+    noise(0.03, v * 0.05, 2600 * j, 1100 * j, 0.8, 'bandpass', { send: 0.04 });
+    tone(280 * j, 0.05, 'triangle', v * 0.022, 150, { atk: 0.002, send: 0.03 });
+    tone(140 * j, 0.11, 'sine', v * 0.05, 72, { atk: 0.003, send: 0.04 });
+    tone(70 * j, 0.13, 'sine', v * 0.026, 40, { atk: 0.004, send: 0.02 });
+  },
+  slash(v) {
+    const j = rand();
+    noise(0.16, v * 0.07, 2400 * j, 650 * j, 0.7, 'bandpass', { send: 0.06 });
+    tone(780 * j, 0.12, 'sine', v * 0.016, 700, { atk: 0.006, send: 0.2 });
+    tone(100, 0.16, 'sine', v * 0.038, 50, { atk: 0.004, send: 0.04 });
+  },
+  charge(v) {
+    tone(180, 0.34, 'sine', v * 0.045, 460, { atk: 0.06, send: 0.12 });
+    noise(0.3, v * 0.019, 600, 1800, 0.9, 'bandpass', { atk: 0.1, send: 0.08 });
+  },
+  charm(v) {
+    noise(0.22, v * 0.038, 1200, 2800, 0.9, 'bandpass', { atk: 0.04, send: 0.08 });
+    tone(900, 0.2, 'sine', v * 0.02, 1500, { atk: 0.02, send: 0.14 });
+  },
+  down(v) {
+    tone(120, 0.55, 'sine', v * 0.075, 40, { atk: 0.01, send: 0.12 });
+    noise(0.42, v * 0.048, 700, 90, 0.6, 'lowpass', { atk: 0.01, send: 0.06 });
+  },
+  hurt(v) {
+    noise(0.2, v * 0.048, 700, 180, 0.7, 'lowpass', { send: 0.04 });
+    tone(130, 0.2, 'sine', v * 0.042, 55, { atk: 0.003, send: 0.04 });
+  },
+  /* 残血心跳：一下重、一下轻，只垫在最底下，不抢刀声。 */
+  heart(v) {
+    tone(56, 0.17, 'sine', v * 0.06, 40, { atk: 0.006, send: 0.02 });
+    tone(48, 0.12, 'sine', v * 0.036, 36, { when: 0.185, atk: 0.006, send: 0.02 });
+    noise(0.09, v * 0.01, 240, 80, 0.8, 'lowpass', { atk: 0.003, send: 0.01 });
+  },
+  dodge(v) {
+    noise(0.22, v * 0.038, 520, 1800, 1.0, 'bandpass', { send: 0.08 });
+    tone(190, 0.14, 'sine', v * 0.02, 430, { atk: 0.02, send: 0.06 });
+  },
+  /* 识破：一短一长两声清亮的钟，像刀锋擦过耳畔后停顿的那一下。 */
+  perfect(v) {
+    tone(1046, 0.14, 'sine', v * 0.038, 1174, { atk: 0.003, send: 0.22 });
+    tone(1568, 0.42, 'sine', v * 0.026, 1560, { when: 0.06, atk: 0.008, send: 0.26 });
+    noise(0.3, v * 0.02, 3200, 1200, 1.1, 'bandpass', { atk: 0.02, send: 0.1 });
+  },
+  /* 破势：甲胄被敲裂，低频下坠 + 金属碎响。 */
+  break(v) {
+    noise(0.26, v * 0.07, 1400, 220, 0.7, 'lowpass', { atk: 0.002, send: 0.06 });
+    tone(96, 0.34, 'sine', v * 0.062, 42, { atk: 0.004, send: 0.08 });
+    tone(720, 0.18, 'triangle', v * 0.017, 520, { when: 0.015, atk: 0.002, send: 0.16 });
+  },
+  /* 格挡：闷住的一下，提示“这一刀没吃满”。 */
+  block(v) {
+    noise(0.08, v * 0.045, 900, 340, 1.1, 'bandpass', { atk: 0.002, send: 0.04 });
+    tone(150, 0.12, 'triangle', v * 0.034, 104, { atk: 0.002, send: 0.05 });
+  },
+};
+
+/* ---------------- 环境底噪（后山秘境） ----------------
+ * 一次性音效走 sfx()；这里只负责“一直在响”的那层：
+ * 风、雨、檐口滴水。天气切换时用 setTargetAtTime 慢慢推，
+ * 不做硬切，免得开关一瞬间像拔了电源。
+ */
+const bed = {
+  on: false,
+  gain: null,
+  wind: null,
+  windGain: null,
+  windFilter: null,
+  rain: null,
+  rainGain: null,
+  mode: 'dawn',
+  timer: 0,
+};
+
+function bedLevel() {
+  return audioLevels().sfx > 0 ? 0.55 : 0;
+}
+
+function applyBed() {
+  if (!ctx || !bed.on) return;
+  const t = ctx.currentTime;
+  const rainy = bed.mode === 'rain';
+  bed.gain.gain.setTargetAtTime(bedLevel(), t, 0.35);
+  bed.rainGain.gain.setTargetAtTime(rainy ? 0.14 : 0, t, 0.9);
+  bed.windGain.gain.setTargetAtTime(rainy ? 0.026 : 0.05, t, 0.9);
+  bed.windFilter.frequency.setTargetAtTime(rainy ? 240 : 340, t, 0.9);
+}
+
+/** 首次用户手势后调用：建立环境底噪。重复调用无副作用。 */
+export function ambienceInit() {
+  if (audioLevels().sfx <= 0) return false;
+  if (!ensure()) return false;
+  if (bed.on) {
+    if (ctx.state === 'suspended') ctx.resume();
+    applyBed();
+    return true;
+  }
+  try {
+    const c = ctx;
+    bed.gain = c.createGain();
+    bed.gain.gain.value = 0;
+    bed.gain.connect(master);
+
+    /* 风：带通白噪 + 两条慢 LFO，一条推音量、一条推中心频率 */
+    const wind = c.createBufferSource();
+    wind.buffer = noiseBuf;
+    wind.loop = true;
+    const wf = c.createBiquadFilter();
+    wf.type = 'bandpass';
+    wf.frequency.value = 340;
+    wf.Q.value = 0.55;
+    const wg = c.createGain();
+    wg.gain.value = 0.05;
+    wind.connect(wf);
+    wf.connect(wg);
+    wg.connect(bed.gain);
+    wind.start();
+    const lfoA = c.createOscillator();
+    lfoA.frequency.value = 0.06;
+    const lgA = c.createGain();
+    lgA.gain.value = 0.016;
+    lfoA.connect(lgA);
+    lgA.connect(wg.gain);
+    lfoA.start();
+    const lfoB = c.createOscillator();
+    lfoB.frequency.value = 0.031;
+    const lgB = c.createGain();
+    lgB.gain.value = 80;
+    lfoB.connect(lgB);
+    lgB.connect(wf.frequency);
+    lfoB.start();
+
+    /* 雨：高频白噪，平时增益为 0 */
+    const rain = c.createBufferSource();
+    rain.buffer = noiseBuf;
+    rain.loop = true;
+    const hp = c.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 850;
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 6000;
+    const rg = c.createGain();
+    rg.gain.value = 0;
+    rain.connect(hp);
+    hp.connect(lp);
+    lp.connect(rg);
+    rg.connect(bed.gain);
+    rain.start();
+    const lfoC = c.createOscillator();
+    lfoC.frequency.value = 0.19;
+    const lgC = c.createGain();
+    lgC.gain.value = 0.012;
+    lfoC.connect(lgC);
+    lgC.connect(rg.gain);
+    lfoC.start();
+
+    bed.wind = wind;
+    bed.windGain = wg;
+    bed.windFilter = wf;
+    bed.rain = rain;
+    bed.rainGain = rg;
+    bed.on = true;
+    applyBed();
+    bed.timer = setInterval(bedTick, 380);
+    return true;
+  } catch {
+    bed.on = false;
+    return false;
+  }
+}
+
+/* 檐口滴水：只在雨天，隔一阵来一滴，给雨幕一点“落点” */
+function bedTick() {
+  if (!ctx || bed.mode !== 'rain' || audioLevels().sfx <= 0) return;
+  if (Math.random() > 0.42) return;
+  const f = 1100 + Math.random() * 900;
+  tone(f, 0.1, 'sine', 0.011, f * 0.55, { atk: 0.002, send: 0.22 });
+  tone(f * 1.5, 0.05, 'sine', 0.005, f, { atk: 0.001, send: 0.16 });
+}
+
+/** 切换底噪形态：'dawn' | 'rain' */
+export function ambienceSet(mode) {
+  bed.mode = mode === 'rain' ? 'rain' : 'dawn';
+  applyBed();
+}
+
+/** 设置项变化后同步音量（静音/恢复） */
+export function ambienceSync() {
+  applyBed();
+}
+
+/** 脚步：按速度和地面给踩地声；雨天再叠一层浅水 */
+export function ambienceStep(speed = 1, surface = 'stone') {
+  if (!ctx || !bed.on || audioLevels().sfx <= 0) return;
+  const v = Math.min(1, 0.3 + speed / 6);
+  const j = 0.95 + Math.random() * 0.1;
+  if (surface === 'grass') {
+    /* 草地：高频的沙沙，低频只留一点踩实的闷响。 */
+    noise(0.06, 0.018 * v, 2100 * j, 620, 0.7, 'bandpass', { send: 0.015 });
+    noise(0.045, 0.012 * v, 380, 140, 0.8, 'lowpass', { send: 0.01 });
+  } else {
+    noise(0.045, 0.03 * v, 520 * j, 170, 0.8, 'lowpass', { send: 0.02 });
+    /* 石板：叠一颗很短的高频“嗒”，把鞋底和石面钉在一起。 */
+    noise(0.018, 0.008 * v, 2600 * j, 1500, 1.2, 'bandpass', { send: 0.012 });
+  }
+  if (bed.mode === 'rain') noise(0.035, 0.014 * v, 2600, 1200, 1.1, 'bandpass', { send: 0.05 });
+}
+
+/**
+ * 播一个音效。
+ * @param {string} kind SOUND 里的键
+ * @param {boolean} force 忽略 110ms 节流（多个音同时来的时候用）
+ * @param {number} pan 左右声像 -1..1，0 为居中
+ */
+export function sfx(kind, force = false, pan = 0) {
+  if (audioLevels().sfx <= 0) return;
+  const now = performance.now();
+  if (!force && now - lastAt < 110) return;
+  lastAt = now;
+  const recipe = SOUND[kind] || SOUND.click;
+  if (!ensure()) return;
+  pendingPan = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
+  try {
+    recipe(1);
+  } catch {
+    /* 音频不可用就静音 */
+  } finally {
+    pendingPan = 0;
+  }
+}
+
+/* ---------------- 山门斗法音效（原 sfx.js 合并进来） ----------------
+ * 旧 sfx.js 自带一套 AudioContext 与固定 master=0.32，既绕开音量设置，
+ * 又会在山门页重复建音频上下文。这里复用上面的 ctx/master/settings，
+ * 只把旧调用名映射到同一套合成器。0.4 是把旧 master 0.32 折算到共享 master 0.8。
+ */
+const COMBAT_GAIN = 0.4;
+
+function combatLevel(gain) {
+  if (audioLevels().sfx <= 0) return 0;
+  return COMBAT_GAIN * Math.max(0, Math.min(2, Number(gain) || 1));
+}
+
+/** 供 sfx.js 兼容层调用；不套 sfx() 的 110ms 节流，斗法连击照常出声。 */
+export function combatSfx(kind, gain = 1) {
+  const v = combatLevel(gain);
+  if (!v || !ensure()) return;
+  try {
+    const j = rand();
+    switch (kind) {
+      case 'thud':
+        tone(150, 0.34, 'sine', v * 0.9, 46, { atk: 0.012 });
+        noise(0.13, v * 0.35, 900, 180, 0.7, 'lowpass');
+        break;
+      case 'roar':
+        tone(74, 0.62, 'triangle', v * 0.5, 52, { atk: 0.06, send: 0.08 });
+        noise(0.55, v * 0.28, 260 * j, 180 * j, 1.1, 'bandpass', { when: 0.04 });
+        break;
+      case 'slash':
+        noise(0.25, v * 0.5, 2600 * j, 700 * j, 2.2, 'bandpass', { atk: 0.02 });
+        tone(780 * j, 0.22, 'sine', v * 0.05, 700, { atk: 0.01 });
+        break;
+      case 'crit':
+        combatSfx('slash', 1.3);
+        tone(1750, 0.3, 'triangle', v * 0.34, 980, { atk: 0.008 });
+        combatSfx('thud', 0.8);
+        break;
+      case 'heal':
+        [523.25, 784].forEach((f, i) => {
+          tone(f, 0.9, 'sine', v * 0.26, f, { when: i * 0.05, atk: 0.02, send: 0.1 });
+        });
+        break;
+      case 'talisman':
+        noise(0.4, v * 0.3, 1200, 2400, 0.9, 'highpass', { atk: 0.05 });
+        setTimeout(() => combatSfx('thud', 0.7), 120);
+        break;
+      case 'defeat':
+        tone(180, 1.2, 'triangle', v * 0.32, 38, { atk: 0.05 });
+        break;
+      case 'victory':
+        [392, 523.25, 659.25].forEach((f, i) => {
+          tone(f, 0.7, 'triangle', v * 0.22, f, { when: i * 0.12, atk: 0.02, send: 0.1 });
+        });
+        break;
+      case 'flee':
+        combatSfx('thud', 0.35);
+        break;
+      default:
+        break;
+    }
+  } catch {
+    /* 音频不可用就静音 */
+  }
+}
+
+/** 首次用户手势后调用；sfx.js 的旧 unlock() 也指向这里。 */
+export function unlock() {
+  ensure();
+}
+if (typeof window !== 'undefined') {
+  const arm = () => {
+    ensure();
+    window.removeEventListener('pointerdown', arm);
+    window.removeEventListener('keydown', arm);
+  };
+  window.addEventListener('pointerdown', arm);
+  window.addEventListener('keydown', arm);
+}

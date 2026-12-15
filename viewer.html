@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aholo Viewer · 灵墟 3DGS 测试</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root { color-scheme: dark; }
+      * { scrollbar-width: thin; scrollbar-color: rgba(232,201,138,.42) rgba(9,13,20,.72); }
+      html, body { margin: 0; height: 100%; background: #06080e; overflow: hidden; }
+      #viewer { width: 100vw; height: 100vh; display: block; }
+      #tip {
+        position: fixed; left: 16px; bottom: 16px; color: #e8c98a;
+        font: 12px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        opacity: 0.8; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewer"></div>
+    <div id="tip">Aholo Viewer 1.12 · 加载 3DGS spz</div>
+    <script type="module" src="./viewer.js"></script>
+  </body>
+</html>

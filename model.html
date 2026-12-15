@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>模型检视</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14171c; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; }
+  #hud {
+    position: fixed; left: 22px; bottom: 20px; z-index: 5;
+    font: 13px/1.6 "PingFang SC", "Songti SC", serif; color: #cfd6de;
+    letter-spacing: .06em; text-shadow: 0 1px 6px #000;
+    max-width: 70vw;
+  }
+  #hud b { color: #e8c98a; font-weight: 500; }
+  #hint {
+    position: fixed; right: 22px; bottom: 20px; z-index: 5;
+    font: 11px/1.6 "PingFang SC", sans-serif; color: #6f7b88; letter-spacing: .12em;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">加载中…</div>
+<div id="hint">空格 暂停/旋转</div>
+<script type="module" src="./src/model.js"></script>
+</body>
+</html>

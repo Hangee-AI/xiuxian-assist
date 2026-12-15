@@ -1,0 +1,40 @@
+{
+  "name": "lingxu-xianxia",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build --emptyOutDir false && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs",
+    "build:abyss": "node scripts/build-abyss.mjs",
+    "build:backhill": "node scripts/build-backhill.mjs",
+    "build:petal": "node scripts/build-petal.mjs",
+    "build:petal3d": "node scripts/build-petal3d.mjs",
+    "build:secret-realm": "node scripts/build-secret-realm.mjs",
+    "build:jindeng": "node scripts/build-jindeng.mjs",
+    "build:viewer": "node scripts/build-viewer-test.mjs",
+    "audit:gated": "node scripts/audit-gated-cards.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "clean:dist": "node scripts/clean-dist-hashes.mjs",
+    "build:all": "npm run build && npm run clean:dist && npm run standalone && npm run build:petal && npm run build:petal3d && npm run build:viewer",
+    "release": "npm run build:all && npm run regress",
+    "preview": "vite preview --host",
+    "standalone": "node scripts/build-standalone.mjs",
+    "serve": "node scripts/serve.mjs",
+    "regress": "node scripts/regress.mjs",
+    "verify:chain": "node scripts/verify-main-chain.mjs",
+    "perf": "node scripts/perf.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "@manycore/aholo-sdk-asset": "^1.3.0",
+    "@manycore/aholo-sdk-lux3d": "^1.9.0",
+    "@manycore/aholo-sdk-world": "^1.4.0",
+    "@manycore/aholo-viewer": "^1.12.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "vite": "^5.4.11"
+  }
+}
