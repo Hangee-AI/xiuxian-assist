@@ -2,7 +2,7 @@
 
 - 卡：S-18 ｜ 轨：S（人物 / 关系 / 合并审计） ｜ 正文提交：`cee1509`（`cee15090de3006343bc7e8137344d4e98d0762a3`）
 - 分支：`deliver/S-18` ｜ 基线：`origin/main` @ `fced33a`
-- 交付：`docs/lore/cast-and-chains-w4.md`（97 行，6,238 个汉字）＋本报告。
+- 交付：`docs/lore/cast-and-chains-w4.md`（97 行，6,236 个汉字；含 pair 表格竖线转义修正）＋本报告。
 - 范围：只写关系网、挂接建议与合并清单；未改人物、心事、账本、pair 或 `src/`。
 
 ## 覆盖数量（含任务差额）
@@ -59,9 +59,10 @@ $ node --check /tmp/check-s18.mjs && node /tmp/check-s18.mjs
 ✓ 注释所称 chen|shen / chen|zhouyan 确实不在实际 PAIR_BONDS
 ✓ swordmaid/nvzi 与 PEOPLE/NPCS 边界明确
 ✓ 除 baishi 外链键均明确为建议
+✓ N-14 表格中的 pair 竖线均已转义，避免坏列
 ✓ 禁用词 0
-✓ 汉字 6238 ≥1500
-  行 97；总字符 15619；汉字 6238
+✓ 汉字 6236 ≥1500
+  行 97；总字符 15620；汉字 6236
 ✓ src/ 零改动
 结果：S-18 全部通过（8 新 + 17 旧 + 10 链 + 3 pair / 现状 / 禁用词）
 check_exit=0
