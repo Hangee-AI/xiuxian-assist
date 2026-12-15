@@ -1,6 +1,14 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
-> 2026-12-15 19:10 · lead
+> 2026-12-15 20:45 · lead
+
+## W4 任务包已发布（20:45）· `docs/handoff/TASKS_WAVE4.md`
+
+- **75 张卡**（立即开工 66 + 待依赖 9）：C-16..C-25（10 链）、E-10..E-16（+129 事件）、M-06..M-10（+82 心事）、N-09..N-16（16 人深化 + 8 新人 + 3 对双人）、S-11..S-18（8 篇主线/结局/Demo/首小时/世界观）、A-16..A-25（10 审计）、P-20..P-29（10 包装）、L-01..L-04（4 资产包）、K-18..K-30（13 代码）。
+- **W4 桩已建好并接线/已校验**（推送到镜像 main 后生效）：`data_ledger_ext16..25`、`data_events_ext8..14`、`data_mind_ext5..9`、`data_people_ext3/ext4`、`data_people_over..over5`、`data_people_pair_ext`；`data_people.js` 末尾并入（含 over 合并：bioExtra 追加、对象字段浅合并）；`validate-content.mjs` 放行 `zhouyan`（RIVAL_ID）作为 `npc`/`who`（C-24 周砚链用 `who:'zhouyan'`，**不要**把周砚加进 PEOPLE；人物跳转/人物面板已支持）。校验：ERROR 0 · WARN 2；`node --check` 40 文件过。
+- **W4 新人物 8 人（替代早前草案）**：N-15：`elder_su` 戒律堂首座·苏持（a_02）/ `herb_keeper` 灵植师·姜蘅（a_10）/ `sweeper` 扫阶童·阿拾（b_08）/ `smith` 铁匠·石大壮（b_09）；N-16：`noble_lady` 外宗来客·洛清（c_06）/ `red_blade` 红刀·宋绫（c_07）/ `painter` 画师·顾青（c_08）/ `night_walker` 夜行·阿九（c_09）。（W3 的 8 新人 zongzhu/lib_clerk/measure_elder/dan_granny/swordmaid/lib_scribe/fu_shopgirl/steward 由 W3 N-06/N-07 负责，勿重复写。）
+- **W3 状态**：41/45 已交；K-06/K-14/K-16/K-17 未交；用户 20:18 告知团队助理「额度没了」，K-14/K-16/K-17 三张**由 lead 本地接手**（K-06 同）；W3 验收/合入仍由 lead 做（不阻塞 W4 内容/文档卡）。
+- 团队助理派单：以 `TASKS_WAVE4.md` 为准（见 `TEAM_MANAGER_BRIEF.md` 顶部 W4 段）；若再次 4042/额度不足，已交付分支保留，lead 随后本地补齐。
 
 ## W4 路线图已更新（19:10）· `docs/handoff/ROADMAP_W4_RELEASE.md`
 

@@ -1,7 +1,7 @@
 # 《灵墟》第 3 波任务包（W3 · 45 张卡 · 发售级主体攻坚）
 
 > 2026-12-15 16:20 · lead · 配套阅读：`START_HERE_CLONE.md`（克隆/交付/红线）、`CLOUD_OPS.md`（每日流程）、`RULINGS_2026-12-15.md`（验收口径与拍板）、`BACKLOG.md`（全量任务池）
-> 本页是**当前唯一派单表**：W1/W2 的 53 张卡已交付并合并；W3 可立即开工。
+> **W4 已开（20:45）：见 `docs/handoff/TASKS_WAVE4.md`**；W3 已交 41/45（K-06/K-14/K-16/K-17 由 lead 本地接手），W3 内容卡照常验收/合入。
 > 基线提交：`4523452`（公开镜像 `Hangee-AI/xiuxian-assist` 的 `main`/`assist` 已同步；私有 `xiuxian-src` 的 `assist` 同步；线上发布 `7947bab` · 标题页 `0.1.0`）。
 > 开工先：`git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu`（已有克隆就 `git fetch origin && git reset --hard origin/main`）。
 

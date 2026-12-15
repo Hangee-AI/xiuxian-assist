@@ -1,4 +1,4 @@
-/* 灵墟 · 人物深化覆盖包（协作者内容区：N-09 小满 xiao / 周砚 rival / 绛衣 jiangyi）；lead 只做接线，勿改 data_people.js 其它部分）
+/* 灵墟 · 人物深化覆盖包（协作者内容区：N-09 小满 xiao / 沈三 shen / 绛衣 jiangyi）；lead 只做接线，勿改 data_people.js 其它部分）
  *
  * 本文件**只覆盖**已有  人物的字段，不新增人物、不新增 id：
  *   export const PEOPLE_OVER = {

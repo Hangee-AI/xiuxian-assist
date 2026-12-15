@@ -7,7 +7,7 @@
 - **公开只读镜像（推荐，直接克隆）**：`https://github.com/Hangee-AI/xiuxian-assist` —— `main` 与 `assist` 两个分支同内容（约 10 MB 源码树，实际下载几 MB）。
 - 私有源码仓库（可写、给有权限的协作者/集成人）：`Hangee-AI/xiuxian-src`，同名 `assist` 分支内容相同。
 - **快照内容**：只含 `src/`、`scripts/`、`docs/`、入口 HTML 与配置文件；**不含**美术/视频/模型素材、`dist/` 构建产物、`public/`、`dist-share/`、Android 商店包、keystore、token。已扫描无密钥/账号信息。
-- 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ **尚未实机验收的账本 2.0 改动**（`src/life.js`、`src/scenes.js`、`scenes.html`、`scripts/release-check.mjs`，由 K-01 收尾）＋ 多助手脚手架（`src/data_ledger_ext2.js / ext3.js` 已接线）；**第二波新 stub 已建好并接线（空数组，写入即生效）**：`src/data_ledger_ext4.js`~`ext9.js`（C-04~C-09）、`src/data_events_ext.js`/`ext2.js`/`ext3.js`（E-02~E-04）、`src/data_mind_ext.js`/`ext2.js`（M-02~M-03）。
+- 快照状态 = 已上线基线（2026-12-15 中午 `4edc868` / 源码 `f3570a6`）＋ 已合入的 W1/W2 内容与 W3 部分代码（K-01/K-01R 账本 2.0 一阶段）＋ **W3/W4 全部内容槽位桩（空数组，写入即生效）**：`src/data_ledger_ext2..ext25.js`、`src/data_events_ext.js`~`ext14.js`、`src/data_mind_ext.js`~`ext9.js`、`src/data_people_ext/ext2/ext3/ext4.js`、`src/data_people_over..over5.js`、`src/data_people_pair_ext.js`；`data_people.js` 末尾并入新人物与 over 覆盖；`validate-content.mjs` 放行周砚 `zhouyan`（`RIVAL_ID`）作为 `npc`/`who`。**W3 其余代码分支（K-04..K-17）尚未合入**（lead 在 W3 收尾时合入）；W4 任务卡见 `docs/handoff/TASKS_WAVE4.md`。
 - 完整工作区（素材、构建、发布脚本、截图）在 lead 本地。**你不需要它**：内容 / 文档 / 审计任务只读 clone 里的源码与文档就能做；构建、实机验证、发布由 lead（或用户指定的集成人）做。
 
 ## 1. 克隆

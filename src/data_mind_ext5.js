@@ -1,4 +1,4 @@
-/* 灵墟 · 心事扩展包 5（协作者内容区：M-06 新人物（8 人：zongzhu/lib_clerk/measure_elder/dan_granny/swordmaid/lib_scribe/talisman_girl/steward）二段线 +16）；lead 只做接线）
+/* 灵墟 · 心事扩展包 5（协作者内容区：M-06 新人物二段线 +16：N-06/N-07 的 8 人（zongzhu/lib_clerk/measure_elder/dan_granny/swordmaid/lib_scribe/fu_shopgirl/steward）+ 旧人 4 条二段线）；lead 只做接线）
  *
  * 字段与写法照搬 src/data_mind.js 的 MINDS 条目与 data_mind_ext4.js：
  *   { id: 'mx5_<slug>', npc: <people id 或 null>, title, say, call, need: [{key,n,text}], pay: {...}, due, weight, scene?, when?, chain?, step?, after?, next?, keepsake?, party? }

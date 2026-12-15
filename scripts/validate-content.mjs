@@ -197,7 +197,7 @@ section('心事 MINDS', () => {
 
     if (!d.title || typeof d.title !== 'string') err(at, '缺 title');
     if (!d.say || typeof d.say !== 'string') err(at, '缺 say');
-    if (d.npc != null && !PEOPLE_IDS.has(d.npc)) err(at, `npc 不存在：'${d.npc}'`);
+    if (d.npc != null && d.npc !== life.RIVAL_ID && !PEOPLE_IDS.has(d.npc)) err(at, `npc 不存在：'${d.npc}'`);
     if (!Array.isArray(d.need)) err(at, 'need 不是数组');
     else {
       for (const n of d.need) {
@@ -352,7 +352,7 @@ section('因果链 · 结构', () => {
           if (!life.LEDGER_KINDS[m[1]]) err(oa, `账 kind 不合法：'${m[1]}'`);
         }
         for (const m of s.matchAll(/who:\s*'([a-z0-9_]+)'/g)) {
-          if (!PEOPLE_IDS.has(m[1]) && !NPC_IDS.has(m[1])) err(oa, `账 who 不存在：'${m[1]}'`);
+          if (!PEOPLE_IDS.has(m[1]) && !NPC_IDS.has(m[1]) && m[1] !== life.RIVAL_ID) err(oa, `账 who 不存在：'${m[1]}'`);
         }
         for (const m of s.matchAll(/amount:\s*(\d+)/g)) {
           const n = Number(m[1]);
