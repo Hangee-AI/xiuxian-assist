@@ -171,6 +171,81 @@
         #opening-steps button { font-size: 10.5px; padding: 6px 10px; }
       }
 
+      /* ---------- 首局 · 启航：一次只给一个入口 ----------
+         从标题页「启航」进来时，HUD / 底栏 / 舆图热点 / 人物栏都先让开；
+         先答「你是谁」，落第一笔（出身卡），再去广场测灵根。
+         每一步只有一枚主按钮，避免第一眼就摆出十几个并列入口。 */
+      body.first-run #hud,
+      body.first-run #vitalcard,
+      body.first-run #people-toggle,
+      body.first-run #people-rail,
+      body.first-run #map-dock,
+      body.first-run #back-map,
+      body.first-run #mind-call,
+      body.first-run #prompt,
+      body.first-run #spots,
+      body.first-run #nav,
+      body.first-run #opening,
+      body.first-run #year-result,
+      body.first-run #gal-btn,
+      body.first-run #life-bar,
+      body.first-run #walk-out { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+      #first-run, #first-run-next {
+        position: fixed; inset: 0; z-index: 28; display: flex;
+        align-items: center; justify-content: center; padding: 22px;
+        background: radial-gradient(ellipse 70% 62% at 50% 45%, rgba(6, 9, 14, .62), rgba(3, 5, 9, .93));
+        opacity: 0; transition: opacity 320ms ease; }
+      #first-run[hidden], #first-run-next[hidden] { display: none; }
+      #first-run:not(.on), #first-run-next:not(.on) { pointer-events: none; }
+      #first-run.on, #first-run-next.on { opacity: 1; }
+      .fr-card { width: min(520px, 100%); max-height: 92vh; overflow-y: auto; text-align: center;
+        padding: 26px 24px 22px; border-radius: 14px;
+        background: linear-gradient(180deg, rgba(18, 24, 34, .97), rgba(8, 11, 17, .99));
+        border: 1px solid rgba(232, 201, 138, .22);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+        font-family: "Songti SC", "STSong", "SimSun", serif; }
+      .fr-kicker { font-size: 10.5px; letter-spacing: .42em; text-indent: .42em;
+        color: rgba(232, 201, 138, .62); }
+      .fr-title { margin: 9px 0 0; font-size: clamp(30px, 7vw, 44px); font-weight: 400;
+        letter-spacing: .24em; text-indent: .24em; color: #f5e7c6; }
+      .fr-goal { margin: 14px auto 0; max-width: 24em; font-size: 19px; line-height: 1.7;
+        letter-spacing: .06em; color: rgba(236, 226, 208, .9); }
+      .fr-sub { margin: 8px 0 0; font-size: 12.5px; line-height: 1.7;
+        letter-spacing: .08em; color: rgba(232, 201, 138, .72); }
+      .fr-who { display: flex; justify-content: center; gap: 10px; margin: 18px 0 0; }
+      .fr-who button { min-height: 44px; padding: 9px 22px; cursor: pointer;
+        font-family: inherit; font-size: 15px; letter-spacing: .16em;
+        color: rgba(236, 226, 208, .76); background: rgba(10, 12, 16, .5);
+        border: 1px solid rgba(232, 201, 138, .24); border-radius: 999px;
+        transition: all 180ms ease; }
+      .fr-who button:hover { color: #ffe6a8; border-color: rgba(232, 201, 138, .6); }
+      .fr-who button.on { color: #14181f; background: linear-gradient(180deg, #f3dcac, #ddba7c);
+        border-color: rgba(232, 201, 138, .8); }
+      .fr-name { display: flex; align-items: center; justify-content: center; gap: 9px;
+        margin: 12px 0 0; font-size: 11.5px; letter-spacing: .14em;
+        color: rgba(217, 211, 198, .52); }
+      .fr-name input { width: min(190px, 52vw); min-height: 40px; box-sizing: border-box;
+        padding: 7px 11px; font-family: inherit; font-size: 14px; letter-spacing: .08em;
+        color: #f0e0be; background: rgba(10, 12, 16, .52);
+        border: 1px solid rgba(232, 201, 138, .2); border-radius: 8px; }
+      .fr-name input::placeholder { color: rgba(217, 211, 198, .28); }
+      .fr-go { min-height: 48px; margin-top: 18px; padding: 12px 34px; cursor: pointer;
+        font-family: inherit; font-size: 15px; letter-spacing: .2em; color: #14181f;
+        background: linear-gradient(180deg, #f3dcac, #ddba7c); border: 0;
+        border-radius: 999px; transition: filter 180ms ease; }
+      .fr-go:hover { filter: brightness(1.06); }
+      .fr-go[disabled] { opacity: .38; cursor: default; filter: none; }
+      .fr-note { margin: 12px 0 0; font-size: 10.5px; line-height: 1.7;
+        letter-spacing: .1em; color: rgba(217, 211, 198, .4); }
+      /* 首局第一张卡：不再让场景横幅挤正文（首屏只讲这一件事） */
+      body.first-run .lx-card .ev-scene { display: none; }
+      @media (max-width: 700px) {
+        .fr-card { padding: 20px 16px 18px; }
+        .fr-goal { font-size: 17px; }
+        .fr-sub { font-size: 11.5px; }
+        .fr-who button { padding: 9px 18px; font-size: 14px; }
+      }
+
       /* ---------------- 底部导航 ---------------- */
       #nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6;
         display: flex; gap: 2px; padding: 6px; border-radius: 999px; max-width: min(1180px, 96vw);
@@ -226,7 +301,7 @@
       .panel.wide { width: min(880px, 96vw); }
       .panel-title { font-size: 21px; letter-spacing: 0.14em; color: #f5e7c6; }
       .panel-title span { display: block; margin-top: 6px; font-size: 11.5px; letter-spacing: 0.1em; color: rgba(226,216,196,.48); }
-      .panel-text { font-size: calc(14.5px * var(--fs-k, 1)); line-height: 1.95; color: rgba(226, 217, 200, 0.72); margin-top: 8px; }
+      .panel-text { font-size: calc(17px * var(--fs-k, 1)); line-height: 1.8; color: rgba(226, 217, 200, 0.82); margin-top: 8px; }
       .btn { cursor: pointer; border: 0; border-radius: 999px; padding: 10px 24px; margin-top: 16px;
         font-size: 13px; letter-spacing: 0.16em;
         font-family: -apple-system, "Microsoft YaHei", sans-serif; }
@@ -693,6 +768,7 @@
       }
 
       .ev-panel { text-align: center; display: flex; flex-direction: column; }
+      .ev-panel .btn { min-height: 44px; font-size: 14px; }
       .ev-panel > * { flex: none; }
       /* 长卡（山门那一夜、换章）正文自己滚，选项钉在框里。
          矮屏上以前会把第三、四个选项顶到框外，玩家得先滚卡片才看得见。 */
@@ -705,10 +781,10 @@
         mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent); }
       .ev-kicker { font-size: 10.5px; letter-spacing: 0.4em; opacity: 0.5; margin-bottom: 12px; }
       .ev-title { font-size: calc(22px * var(--fs-k, 1)); letter-spacing: 0.14em; color: #f5e7c6; margin-bottom: 14px; }
-      .ev-body { font-size: calc(14.5px * var(--fs-k, 1)); line-height: 2.04; color: rgba(230, 222, 206, 0.82); text-align: left;
+      .ev-body { font-size: calc(18px * var(--fs-k, 1)); line-height: 1.7; color: rgba(230, 222, 206, 0.88); text-align: left;
         margin-bottom: 15px; }
       /* 跳年回来垫在正文前的一行：比正文低一档，不抢当前这一幕 */
-      .ev-note { font-size: 11.5px; line-height: 1.7; letter-spacing: 0.04em; color: rgba(226,217,200,0.5);
+      .ev-note { font-size: 12px; line-height: 1.7; letter-spacing: 0.04em; color: rgba(226,217,200,0.66);
         margin: 0 0 8px; padding-left: 10px; border-left: 2px solid rgba(232,201,138,0.2); }
       .ev-opts { display: flex; flex-direction: column; gap: 9px; }
       /* 卡牌入场：标题先落，正文后到，选项最后浮上来。慢半拍，才像翻纸。 */
@@ -751,7 +827,7 @@
       /* 选项序号：不用鼠标时，数字键和眼前的按钮对得上 */
       .ev-num { position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
         font-style: normal; font-size: 10px; line-height: 1; letter-spacing: 0; opacity: .34; }
-      .ev-keyhint { margin-top: 2px; font-size: 10.5px; letter-spacing: .12em; opacity: .32; }
+      .ev-keyhint { margin-top: 2px; font-size: 10.5px; letter-spacing: .12em; opacity: .52; }
       .btn:focus-visible { outline: 1px solid var(--gold-hi); outline-offset: 2px; }
       /* 触屏 / 窄屏没有数字键：序号和提示只会变成噪音 */
       @media (hover: none), (pointer: coarse), (max-width: 640px) {
@@ -764,7 +840,7 @@
         .ev-kicker { margin-bottom: 7px; }
         .ev-age { font-size: 13px; margin-top: 2px; }
         .ev-title { font-size: 19px; margin-bottom: 10px; }
-        .ev-body { font-size: calc(13.5px * var(--fs-k, 1)); line-height: 1.85; margin-bottom: 12px; }
+        .ev-body { font-size: calc(18px * var(--fs-k, 1)); line-height: 1.7; margin-bottom: 12px; }
         .ev-tail { margin-top: 9px; font-size: 11.5px; line-height: 1.7; }
         .ev-diff { margin-top: 10px; padding-top: 9px; }
         .ev-opts { gap: 7px; }
@@ -836,7 +912,7 @@
       .ev-age { font-size: 15px; letter-spacing: 0.2em; color: rgba(242, 223, 178, 0.66); margin-top: 4px; }
       .ev-age b { font-size: 11px; font-weight: 400; letter-spacing: 0.12em; color: #d0715e; margin-left: 10px; }
       /* 年纪给这张卡加的那一句：比正文低一档，像心里话 */
-      .ev-tail { margin-top: 14px; font-size: 12.5px; line-height: 1.95; color: rgba(226, 217, 200, 0.46);
+      .ev-tail { margin-top: 14px; font-size: 12.5px; line-height: 1.8; color: rgba(226, 217, 200, 0.6);
         letter-spacing: 0.04em; text-align: left; border-left: 2px solid rgba(232, 201, 138, 0.22);
         padding-left: 10px; font-style: italic; }
       /* 因果账：红线牵到眼前，普通奇遇不借用这套语气 */
@@ -1466,7 +1542,7 @@
       .pp-pair-rule { margin-top: 6px; font-size: 10.5px; line-height: 1.7; opacity: .48; }
       .pp-banter { color: #9fd8bd; font-size: 12px; line-height: 1.8; }
 /* ---- 可读性：整体字号上调一档（只动字，不动布局） ---- */
-      .panel-text { font-size: calc(15.5px * var(--fs-k, 1)); }
+      .panel-text { font-size: calc(17px * var(--fs-k, 1)); }
       .panel-title span { font-size: 12.5px; }
       .craft-row b { font-size: 15px; }
       .craft-row span { font-size: 13px; line-height: 1.9; }
@@ -1484,7 +1560,7 @@
       .mat em { font-size: 11.5px; }
       .cx-sec summary b { font-size: 15px; }
       .cx-sec summary span, .cx-sec summary em, .cx-item { font-size: 12px; }
-      .ev-body { font-size: calc(14.5px * var(--fs-k, 1)); }
+      .ev-body { font-size: calc(18px * var(--fs-k, 1)); line-height: 1.7; }
       .ev-tail { font-size: 13.5px; }
       #merit { font-size: 14px; }
       #hud-line { font-size: 13.5px; }
@@ -1974,8 +2050,8 @@
       .lx-card-body {
         margin: 0;
         font-family: var(--lx-serif);
-        font-size: calc(15px * var(--fs-k, 1));
-        line-height: 2.05;
+        font-size: calc(18px * var(--fs-k, 1));
+        line-height: 1.7;
         color: rgba(233, 220, 194, 0.82);
       }
       .lx-opts {
@@ -1996,7 +2072,7 @@
         background: rgba(232, 201, 138, 0.028);
         color: var(--lx-ink);
         font-family: var(--lx-serif);
-        font-size: calc(14px * var(--fs-k, 1));
+        font-size: calc(15px * var(--fs-k, 1));
         line-height: 1.45;
         letter-spacing: 0.04em;
         text-align: left;
@@ -2290,7 +2366,7 @@
       @media (max-width: 640px) {
         .lx-card.panel { padding: 26px 22px 20px; }
         .lx-card .ev-title, .lx-card.sig .ev-title { font-size: 23px; }
-        .lx-card .ev-body { font-size: calc(14px * var(--fs-k, 1)); }
+        .lx-card .ev-body { font-size: calc(18px * var(--fs-k, 1)); line-height: 1.7; }
         /* 窄屏上代价不再挤在右边：收进选项第二行，缩进到字下面 */
         .lx-opt { flex-wrap: wrap; row-gap: 2px; padding: 11px 12px; }
         .lx-opt .lx-opt-t { flex: 1 1 0; }
@@ -2305,9 +2381,9 @@
       @media (max-height: 720px) {
         .lx-card.panel { padding: 20px 20px 16px; max-height: 92vh; }
         .lx-card .ev-title, .lx-card.sig .ev-title { font-size: 22px; margin: 10px 0 9px; }
-        .lx-card .ev-body { font-size: calc(13.5px * var(--fs-k, 1)); line-height: 1.9; }
+        .lx-card .ev-body { font-size: calc(18px * var(--fs-k, 1)); line-height: 1.7; }
         .lx-card .ev-opts { margin-top: 16px; gap: 7px; }
-        .lx-card .ev-scene { margin: -20px -20px 12px; }
+        .lx-card .ev-scene { margin: -20px -20px 12px; height: 44px; }
         .lx-opt.btn { padding: 9px 12px; }
         .lx-final.panel { padding: 18px 22px 16px; }
       }
@@ -2495,6 +2571,33 @@
     <div id="opening"><p id="opening-line"></p><i></i>
       <div id="opening-goal"></div>
       <div id="opening-steps"></div>
+    </div>
+    <!-- 首局 · 启航：一次只问一件事，只给一枚主按钮 -->
+    <div id="first-run" hidden>
+      <div class="fr-card">
+        <div class="fr-kicker">第 一 世 · 启 航</div>
+        <h2 class="fr-title">灵墟</h2>
+        <p class="fr-goal">这一世：测出灵根，择一条路，活到能自己决定怎么死。</p>
+        <p class="fr-sub">先定下你是谁，再落第一笔。</p>
+        <div class="fr-who" id="fr-who">
+          <button type="button" data-fr-gender="男">少 年</button>
+          <button type="button" data-fr-gender="女">少 女</button>
+        </div>
+        <label class="fr-name" for="fr-name">名字
+          <input id="fr-name" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="留空则无名" />
+        </label>
+        <button class="fr-go" id="first-run-go" type="button" disabled>启航 · 落第一笔</button>
+        <p class="fr-note">名字与来处写进这一世的命簿，一世不改 · 存档只留本机</p>
+      </div>
+    </div>
+    <div id="first-run-next" hidden>
+      <div class="fr-card">
+        <div class="fr-kicker">第 一 笔 · 已 落</div>
+        <p class="fr-goal">你从哪儿来，已经写进命簿了。</p>
+        <p class="fr-sub">下一步只做一件事：去宗门广场，把手按在测灵石上。</p>
+        <button class="fr-go" id="first-run-next-go" type="button">去广场 · 测灵根</button>
+        <p class="fr-note">测出的灵根，决定你往后能走哪条路</p>
+      </div>
     </div>
     <div id="nav"></div>
     <div id="panel-root"></div>

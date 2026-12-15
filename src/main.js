@@ -575,6 +575,17 @@ function enter() {
   }, 620);
 }
 
+/* ---------------------------- 启航 ---------------------------- */
+/* 首屏「启航」不再绕全景页：清掉旧命簿（有旧档时先确认），
+   直接进 scenes 的首局漏斗，第一笔由 _openFirstRun 接着落。 */
+function startFirstRun() {
+  try { sessionStorage.removeItem('lingxu.autostart'); } catch {}
+  introEl?.classList.add('gate-open');
+  window.setTimeout(() => {
+    location.href = './scenes.html?first=1';
+  }, 200);
+}
+
 /* ---------------------------- 启动 ---------------------------- */
 function boot() {
   const bootSettings = readSettings();
@@ -602,7 +613,8 @@ function boot() {
   newBtn?.addEventListener('click', () => {
     const info = saveSummary(readSaveRaw());
     if (!info) {
-      enter();
+      try { localStorage.removeItem(KEY); } catch {}
+      startFirstRun();
       return;
     }
     const text = document.getElementById('confirm-text');
@@ -618,11 +630,7 @@ function boot() {
     try {
       localStorage.removeItem(KEY);
     } catch {}
-    // 清档后回到标题页再点一次很烦：下一次载入直接入墟
-    try {
-      sessionStorage.setItem('lingxu.autostart', '1');
-    } catch {}
-    location.reload();
+    startFirstRun();
   });
 
   /* 剑狱已迁出后山秘境，作为标题页就能进的独立 2D 模式；

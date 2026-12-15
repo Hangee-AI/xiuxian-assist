@@ -261,11 +261,24 @@ function loadSave() {
 }
 restoreFromLink();
 const NEW_LIFE = !localStorage.getItem(SAVE_KEY);
+/* 首局直达：标题页「启航」带 ?first=1 进来。
+   只有真正的新档才走漏斗；带旧档误入时按正常续玩，不清任何东西。 */
+const FIRST_RUN_QS = new URLSearchParams(location.search).get('first') === '1';
+let FIRST_RUN = FIRST_RUN_QS && NEW_LIFE;
 const state = Object.assign(
   { merit: 0, done: {}, spirit: null, sword: null, tribulation: null, life: life.newLife() },
   loadSave()
 );
 life.ensure(state);
+// 首局漏斗刷新兜底：scenes 一加载就会落一次存档，刷新后 NEW_LIFE 变 false。
+// 只要还是「16 岁、没出身、没记事、性别未定」，?first=1 仍算首局，不把人丢回旧开场。
+if (FIRST_RUN_QS && !FIRST_RUN) {
+  const l0 = state.life || {};
+  const untouched = (Number(l0.year) || 16) === 16 && !l0.origin &&
+    !(Array.isArray(l0.chronicle) && l0.chronicle.length) &&
+    (!l0.gender || l0.gender === '未定');
+  if (untouched) FIRST_RUN = true;
+}
 applyTextScale(readSettings().textScale);
 applyQuality(readSettings().quality);
 // 难度只在一世开头定死；中途在命簿改的是「下一世」的难度，不能临渡劫前换
@@ -411,6 +424,7 @@ let lifeBar = null;
 function syncLifeBar(left, span) {
   if (!lifeBar) {
     lifeBar = document.createElement('div');
+    lifeBar.id = 'life-bar';
     lifeBar.style.cssText =
       'position:fixed;left:0;top:0;height:2px;z-index:99;pointer-events:none;transition:width .6s ease,background .6s ease';
     document.body.appendChild(lifeBar);
@@ -1225,7 +1239,7 @@ function renderScene(id, quiet = false) {
     stage.classList.remove('fading');
     syncHud();
     // 第一眼那三秒里，人物栏和旁白都先让开：画面上只留那一句引子
-    if (!quiet && !document.body.classList.contains('opening')) {
+    if (!quiet && !document.body.classList.contains('opening') && !document.body.classList.contains('first-run')) {
       showMindCall(id);
       if (SCENE_INTRO[id] && !introShown.has(id)) {
         introShown.add(id);
@@ -6305,7 +6319,124 @@ const deepLink =
   ['roll', 'cg', 'npc', 'intro'].some((k) => openQs.has(k));
 let openSeen = false;
 try { openSeen = localStorage.getItem(OPEN_KEY) === '1'; } catch { /* 隐私模式忽略 */ }
-if (!openSeen && !deepLink) {
+
+/* ---------------- 首局 · 启航（D1：首屏直达第一局） ----------------
+   标题页「启航」→ scenes.html?first=1。
+   进来先只问「你是谁」，一枚主按钮落第一笔（出身卡）；
+   出身卡落定后只给一个下一步：去广场测灵根。
+   整段漏斗把 HUD / 底栏 / 舆图热点都收掉，30 秒内不会同时出现两个以上入口。 */
+let firstRunPicked = '';
+function _openFirstRun() {
+  const layer = document.getElementById('first-run');
+  if (!layer) return false;
+  document.body.classList.add('first-run');
+  layer.hidden = false;
+  requestAnimationFrame(() => layer.classList.add('on'));
+  firstRunPicked = '';
+  layer.querySelectorAll('[data-fr-gender]').forEach((b) => {
+    b.classList.remove('on');
+    b.onclick = () => {
+      firstRunPicked = b.dataset.frGender || '';
+      layer.querySelectorAll('[data-fr-gender]').forEach((x) => x.classList.toggle('on', x === b));
+      const go = document.getElementById('first-run-go');
+      if (go) go.disabled = !firstRunPicked;
+      sfx('click');
+    };
+  });
+  const go = document.getElementById('first-run-go');
+  if (go) {
+    go.disabled = true;
+    go.onclick = _firstRunStart;
+  }
+  setTimeout(() => document.getElementById('fr-name')?.focus({ preventScroll: true }), 360);
+  return true;
+}
+
+function _firstRunStart() {
+  if (!firstRunPicked) {
+    const go = document.getElementById('first-run-go');
+    if (go) go.disabled = false;
+    toast('先定下你是谁。');
+    return;
+  }
+  const l = life.ensure(state);
+  l.gender = firstRunPicked;
+  const nameEl = document.getElementById('fr-name');
+  l.name = (nameEl && nameEl.value ? nameEl.value : '').trim().slice(0, 6) || '无名';
+  const layer = document.getElementById('first-run');
+  if (layer) {
+    // 直接收掉封面，别让它压在出身卡上淡出 300ms
+    layer.classList.remove('on');
+    layer.hidden = true;
+  }
+  // 这一步之后不再重复开场，也不再强塞「入门」面板：首局本身就是引导。
+  try {
+    localStorage.setItem(OPEN_KEY, '1');
+    localStorage.setItem(GUIDE_SEEN_KEY, '1');
+  } catch { /* 隐私模式忽略 */ }
+  save();
+  syncHud();
+  let card = null;
+  try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
+  if (!card) { _firstRunNext(); return; }
+  writeSession({ scene: cur, card: card.id });
+  showEventCard(
+    card,
+    () => { save(); syncHud(); _firstRunNext(); },
+    () => { _firstRunRelease(); },
+  );
+}
+
+function _firstRunNext() {
+  const layer = document.getElementById('first-run-next');
+  if (!layer) { _firstRunRelease(); return; }
+  layer.hidden = false;
+  requestAnimationFrame(() => layer.classList.add('on'));
+  const go = document.getElementById('first-run-next-go');
+  if (go) go.onclick = _firstRunToPlaza;
+}
+
+function _firstRunToPlaza() {
+  const layer = document.getElementById('first-run-next');
+  if (layer) {
+    layer.classList.remove('on');
+    setTimeout(() => { layer.hidden = true; }, 260);
+  }
+  // skipEvent=true：首局这一步不被路遇/十年回望截胡，保证「一次一件事」。
+  fogTo('plaza', '宗门广场 · 测灵根', true);
+  setTimeout(() => {
+    openPanel('gate');
+    const release = (e) => {
+      const t = e && e.target;
+      if (t && (t.id === 'roll' || (t.closest && t.closest('[data-close]')))) {
+        setTimeout(_firstRunRelease, 260);
+        document.removeEventListener('click', release, true);
+      }
+    };
+    const onEsc = (e) => {
+      if (e.key !== 'Escape') return;
+      setTimeout(_firstRunRelease, 60);
+      document.removeEventListener('click', release, true);
+      document.removeEventListener('keydown', onEsc, true);
+    };
+    document.addEventListener('click', release, true);
+    document.addEventListener('keydown', onEsc, true);
+    // 兜底：一直没按手也把正常界面还回去，别把人锁在漏斗里
+    setTimeout(() => {
+      document.removeEventListener('click', release, true);
+      document.removeEventListener('keydown', onEsc, true);
+      _firstRunRelease();
+    }, 25000);
+  }, 1420); // 等雾散（fogTo 900 + 420）再开面板，别让白雾把面板冲淡
+}
+
+function _firstRunRelease() {
+  document.body.classList.remove('first-run');
+}
+window._openFirstRun = _openFirstRun;
+window.__firstRun = { open: _openFirstRun, start: _firstRunStart, next: _firstRunNext, release: _firstRunRelease };
+
+if (!openSeen && !deepLink && !FIRST_RUN) {
   const firstId = SCENES[startId] ? startId : 'gate';
   const lineEl = document.getElementById('opening-line');
   if (lineEl) lineEl.textContent = SCENE_INTRO[firstId] || '';
@@ -6353,6 +6484,11 @@ if (!openSeen && !deepLink) {
   document.addEventListener('pointerdown', endOpening, { once: true });
   document.addEventListener('keydown', endOpening, { once: true });
 }
+
+// 首局直达：标题页「启航」进来时，开场直接由 _openFirstRun 接管（不演旧三秒开场）。
+if (FIRST_RUN) setTimeout(() => _openFirstRun(), 60);
+// ?guide=1：随时把「入门」摊开重看（与「更多 → 入门」同一页）。
+if (openQs.get('guide') === '1') setTimeout(() => openPanel('guide'), 420);
 
 // ?roll=1：进来直接弹测灵根（全景页点「测灵石」时用）
 if (new URLSearchParams(location.search).get('roll') === '1') {
@@ -6463,7 +6599,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state) };
+window.__scene = { duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun };
 
 /* ==================================================================
  * 命簿 · 存档槽位 / 导出导入 / 设置

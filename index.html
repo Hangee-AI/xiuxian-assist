@@ -34,6 +34,11 @@
         .title-rail { display: none; }
       }
       @media (prefers-reduced-motion: reduce) { .title-bg-motion { display: none; } }
+      /* 启航：首屏只留一个主入口，一句话说清它去哪儿 */
+      .title-quick { margin: 10px 0 0; font-size: 11px; letter-spacing: .16em;
+        color: rgba(217, 211, 198, .5); }
+      @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
+      @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
     </style>
     </head>
   <body class="title-mode">
@@ -74,10 +79,11 @@
               <span class="ti-en">CONTINUE</span>
             </button>
             <button class="title-item primary" id="menu-new" type="button">
-              <span class="ti-cn">新开一世</span>
-              <span class="ti-en">NEW LIFE</span>
+              <span class="ti-cn">启航</span>
+              <span class="ti-en">FIRST RUN</span>
             </button>
           </nav>
+          <p class="title-quick">启航 · 直接落第一笔；旧命簿从「继续命途」接上</p>
 
           <div class="title-secondary">
             <button type="button" id="menu-dungeon">剑狱残卷</button>
