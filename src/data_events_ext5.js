@@ -1,4 +1,4 @@
-/* 灵墟 · 事件卡扩展包 5（协作者内容区：E-07 转折事件 · 24–36 岁 · 15 张，library/sword/alchemy/forest；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
+/* 灵墟 · 事件卡扩展包 5（协作者内容区：E-07 场景补密 · 24–36 岁 · 24 张，library/alchemy/sword/tribulation 各 6；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
  *
  * 写法完全照搬 src/data_events_ext3.js 与 src/data_act2.js：在数组里写卡，字段只用既有字段：
  *   { id: 'a2e5_<slug>', once: true, scenes: ['gate'|'plaza'|'map'|'library'|'alchemy'|'sword'|'realm'|'forest'|'tribulation'], ageMin, ageMax, kicker: '第X幕 · 小标题', title, body, opts: [{ t, res, fx }] }
@@ -269,89 +269,6 @@ export const EVENTS_EXT5 = [
     ],
   },
   {
-    id: 'a2e5_forest_herb_plot',
-    once: true,
-    scenes: ['forest'],
-    kicker: '第二幕 · 近路',
-    ageMin: 24,
-    ageMax: 32,
-    title: '踩倒的三株',
-    body: '从药圃横穿过去，能省半炷香。你走到第三垄，脚下滑了一下，踩倒三株刚移栽的黄芪苗。看圃的人蹲在坡上捆竹竿，听见响，抬起头。他没喊，只是把手里那根竹竿立在地上，等你说话。日头把你的影子压在三株苗上。',
-    opts: [
-      {
-        t: '认下来，赔三块灵石',
-        res: '他接过灵石，数也没数，塞进腰袋。三株苗他扶起来，根上的土按了按。',
-        fx: (s) => {
-          spendLingshi(s, 3);
-          gainMerit(s, 4);
-          mark(s, 'a2e5_forest_herb_plot');
-          log(s, 'deed', '你踩倒三株黄芪苗，认下来赔了三块灵石。');
-        },
-      },
-      {
-        t: '说自己没看见',
-        res: '他看了你一会儿，弯腰把苗扶正。你走过去之后，听见他在后头把竹竿一根根插回土里。',
-        fx: (s) => {
-          ensure(s).karma += 1;
-          mark(s, 'a2e5_forest_herb_plotb');
-          log(s, 'evil', '踩倒三株黄芪苗，你说自己没看见。');
-        },
-      },
-      {
-        t: '蹲下帮他补种（−1 年）',
-        res: '你们种到天黑，补了五株。他分你半个冷馍，说下回绕道走，远不了多少。',
-        fx: (s) => {
-          spend(s, 1);
-          gainMerit(s, 5);
-          mark(s, 'a2e5_forest_herb_plotc');
-          log(s, 'deed', '你踩倒黄芪苗，蹲下帮着补种到天黑。');
-        },
-      },
-    ],
-  },
-  {
-    id: 'a2e5_forest_rain_shed',
-    once: true,
-    scenes: ['forest'],
-    kicker: '第二幕 · 避雨',
-    ageMin: 25,
-    ageMax: 35,
-    title: '猎棚里的干粮',
-    body: '雨下得急，你钻进半山腰的猎棚。棚里挂着两张旧皮子，梁上吊着半袋干粮，袋口用麻绳系着。主人不在，火塘里的灰还是温的。雨打在棚顶上，一时停不了。你从早上出门，到现在没吃东西。',
-    opts: [
-      {
-        t: '吃一半，留两块灵石',
-        res: '你把灵石压在干粮袋底下。雨停时，袋里的饼少了两张，绳结照原样系回去。',
-        fx: (s) => {
-          spendLingshi(s, 2);
-          gainMerit(s, 3);
-          mark(s, 'a2e5_forest_rain_shed');
-          log(s, 'deed', '你吃了猎棚里两张饼，留下两块灵石。');
-        },
-      },
-      {
-        t: '不动，饿到雨停（−1 年）',
-        res: '你坐在门口，把腰带收紧一格。雨停后你下山，路边的野果红得正好，你没摘。',
-        fx: (s) => {
-          spend(s, 1);
-          ensure(s).wu += 1;
-          gainMerit(s, 4);
-          mark(s, 'a2e5_forest_rain_shedb');
-          log(s, 'deed', '猎棚里的干粮你没动，饿到雨停才下山。');
-        },
-      },
-      {
-        t: '把干粮带走',
-        res: '袋子比看着轻。你走到半路回头，棚门口空着，两张旧皮子被风吹得摆了一下。',
-        fx: (s) => {
-          ensure(s).karma += 1;
-          mark(s, 'a2e5_forest_rain_shedc');
-          log(s, 'evil', '你把猎棚梁上的半袋干粮带走了。');
-        },
-      },
-    ],
-  },
-  {
     id: 'a2e5_lib_wrong_shelf',
     once: true,
     scenes: ['library'],
@@ -599,44 +516,505 @@ export const EVENTS_EXT5 = [
     ],
   },
   {
-    id: 'a2e5_forest_bell',
+    id: 'a2e5_lib_overdue_slip',
     once: true,
-    scenes: ['forest'],
-    kicker: '第二幕 · 林口',
+    scenes: ['library'],
+    kicker: '第二幕 · 逾期',
     ageMin: 24,
     ageMax: 33,
-    title: '林口的铃',
-    body: '林口的老树上挂着一只铜铃，守林人说进林摇一下，出林再摇一下，让人知道林子里有人。你第一次独自进林，走到树下，铃绳垂在手边。风从林子里出来，铃自己响了一声。你回头看，山道上没有人。',
+    title: '逾期的那本',
+    body: '你借的《灵草辨》逾期十一天，柜上贴了单子，名字朝外。管书的说不急，规矩摆在那里：要么罚抄，抄满一卷才许再借；要么按日赔灵石，零头他给你抹了。书摊在柜上，书脊被翻得起了毛，扉页有前一个借书人留下的一小块油渍。',
     opts: [
       {
-        t: '摇一下，进去',
-        res: '铃声很短，被树叶吸掉了。你走出十几步，听见身后又响了一声，回头还是没人。',
+        t: '罚抄，抄满一卷（−1 年）',
+        res: '你抄到第九天，抄的已不是书里的字。管书的收卷时数了页数，说多抄了两页，算你的。',
         fx: (s) => {
-          ensure(s).wu += 1;
-          gainMerit(s, 3);
-          mark(s, 'a2e5_forest_bell');
-          log(s, 'deed', '你进林前摇了铃，走出十几步又听见一声。');
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e5_lib_overdue_slip');
+          log(s, 'deed', '《灵草辨》逾期十一天，你罚抄满一卷才把书还上。');
         },
       },
       {
-        t: '不摇，直接进',
-        res: '你从铃下走过去，脚步放轻。林子里比外面暗，走了半里，才听见铃在身后响。',
+        t: '按日赔四块灵石',
+        res: '你把灵石推过去。他数了两遍，把书收回柜里，单子当场撕了，碎纸落进纸篓。',
+        fx: (s) => {
+          spendLingshi(s, 4);
+          gainMerit(s, 2);
+          mark(s, 'a2e5_lib_overdue_slipb');
+          log(s, 'deed', '《灵草辨》逾期，你按日赔了四块灵石。');
+        },
+      },
+      {
+        t: '说书是替别人借的（业力 +1）',
+        res: '你报了那个名字。管书的把名字记在单子背面，说回头找他。你走出藏经阁，才想起那本书一直放在你枕边。',
         fx: (s) => {
           ensure(s).karma += 1;
           gainMerit(s, 1);
-          mark(s, 'a2e5_forest_bellb');
-          log(s, 'evil', '你进林没有摇铃，走了半里才听见铃在身后响。');
+          mark(s, 'a2e5_lib_overdue_slipc');
+          log(s, 'evil', '书逾期未还，你说书是替别人借的。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_lib_copy_lent',
+    once: true,
+    scenes: ['library'],
+    kicker: '第二幕 · 借抄',
+    ageMin: 25,
+    ageMax: 35,
+    title: '借出去的抄本',
+    body: '你抄了三个月的《御剑十二式》被人借走，说三日后还。半月过去，那人在剑冢外见你，先笑着说快了。后来你在别人手里见到那本抄本，纸是你裁的，线是你缝的，扉页上你的名字被墨涂成一块。涂得很仔细，连笔画都没剩。',
+    opts: [
+      {
+        t: '当面要回（−1 年）',
+        res: '他先是说没带，后来从箱底翻出来。扉页那块墨还在。你把本子揣进怀里，一路上没跟他说话。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e5_lib_copy_lent');
+          log(s, 'deed', '借出的抄本被人涂了名，你当面向他要了回来。');
         },
       },
       {
-        t: '把铃摘下来，带进林（−1 年）',
-        res: '铃比看着沉，绳结解了半天。你提着它走进林子，一路没响。出林时，守林人站在树下等你。',
+        t: '由他去，另抄一本（−1 年）',
+        res: '你重新裁纸、重新缝线。第二本抄到一半，手腕的旧伤犯了，字开始歪。',
         fx: (s) => {
           spend(s, 1);
-          ensure(s).karma += 1;
+          ensure(s).wu += 1;
           gainMerit(s, 2);
-          mark(s, 'a2e5_forest_bellc');
-          log(s, 'omen', '你把林口的铜铃摘下来带进林子，出林时守林人在树下等你。');
+          mark(s, 'a2e5_lib_copy_lentb');
+          log(s, 'deed', '抄本被人涂了名，你没去要，另抄了一本。');
+        },
+      },
+      {
+        t: '把流传那本上的名也涂了（业力 +1）',
+        res: '你在别人看不见的地方把他的名字涂掉，用的是同一块墨。涂完，那本抄本就不属于任何人了。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_lib_copy_lentc');
+          log(s, 'evil', '抄本被人涂了名，你把他的名也涂掉了。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_alc_failed_batch',
+    once: true,
+    scenes: ['alchemy'],
+    kicker: '第二幕 · 废丹',
+    ageMin: 24,
+    ageMax: 34,
+    title: '一炉废丹',
+    body: '一炉凝气丹出锅，颜色发乌，掰开里头是空的。按规矩，废丹要登记、倒进丹房后头的废料池，还要写清是谁看的火。那天看火的人是你。丹房婆婆在门口剥豆子，没抬头，只说了一句：这炉的火，你自己心里有数。',
+    opts: [
+      {
+        t: '照规矩登记倒掉（−1 年）',
+        res: '你在簿子上写了自己的名字，把丹一颗颗倒进池里。婆婆等你写完，才把豆子端进屋。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e5_alc_failed_batch');
+          log(s, 'deed', '一炉凝气丹废了，你照规矩登记倒掉。');
+        },
+      },
+      {
+        t: '掺进好丹里交上去（业力 +1）',
+        res: '你把乌色的丹压在底下。验收的人抓了一把，看也没看就倒进瓶里。婆婆在门后咳了一声。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          gainMerit(s, 1);
+          mark(s, 'a2e5_alc_failed_batchb');
+          log(s, 'evil', '一炉废丹，你掺进好丹里交了上去。');
+        },
+      },
+      {
+        t: '自己留着，慢慢试（−1 年）',
+        res: '你把废丹装进一只旧瓶，夜里一颗颗掰开看。看到第七颗，你摸出火候差在哪一步。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_alc_failed_batchc');
+          log(s, 'deed', '一炉废丹你没倒，留着夜里一颗颗掰开看。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_alc_burn_hand',
+    once: true,
+    scenes: ['alchemy'],
+    kicker: '第二幕 · 烫手',
+    ageMin: 25,
+    ageMax: 35,
+    title: '先救哪一样',
+    body: '学徒端药罐时手一滑，滚汤泼在手背上。炉上那锅正在收膏，离火还有半盏茶。屋里只有你一个人。药罐在地上裂成两半，学徒蹲着没出声，手背上的皮已经起了泡，白得发亮。炉盖被热气顶得嗒嗒响。',
+    opts: [
+      {
+        t: '先收膏，让他自己去冲水（−1 年）',
+        res: '膏收成了，颜色正好。他冲完水回来，手背包着一块布。婆婆看了那锅膏，又看了他的手，什么也没说。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          mark(s, 'a2e5_alc_burn_hand');
+          log(s, 'omen', '学徒烫了手，你先收膏，让他自己去冲水。');
+        },
+      },
+      {
+        t: '先送他去井边（−1 年）',
+        res: '膏糊在锅底，刮了半个时辰。他的手保住了，只留下一片浅疤。婆婆把糊锅的份例记在你名下。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 5);
+          mark(s, 'a2e5_alc_burn_handb');
+          log(s, 'deed', '学徒烫了手，你先送他去井边，一锅膏糊了底。');
+        },
+      },
+      {
+        t: '压灭炉火，两样都保一半（−1 年）',
+        res: '膏只收了一半，他的手也只冲了一半。婆婆说，两样都没做成，也算一种做法。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 3);
+          mark(s, 'a2e5_alc_burn_handc');
+          log(s, 'deed', '学徒烫了手，你压灭炉火，膏和手各保一半。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_sword_spar_cheat',
+    once: true,
+    scenes: ['sword'],
+    kicker: '第二幕 · 比试',
+    ageMin: 26,
+    ageMax: 36,
+    title: '他袖里的沙',
+    body: '剑冢外的比试，三招定输赢。第二招你格开他的剑，他退了半步，袖口抖出一把细沙。沙进了你的眼，第三招的剑锋贴着你耳朵过去。场边有人喊好，有人拍手。他收了剑，过来扶你，手很稳，还替你拍了拍肩上的土。',
+    opts: [
+      {
+        t: '当场说他袖里有沙（−1 年）',
+        res: '他摊开袖子，沙已经抖干净了。执事查了半日，没查出什么，只把你的名字和他的一起记下。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e5_sword_spar_cheat');
+          log(s, 'deed', '比试时他袖里抖出沙，你当场说了出来。');
+        },
+      },
+      {
+        t: '什么也不说，认输',
+        res: '你去井边洗眼，洗出一层细沙。他过来递水，你接了，没看他。',
+        fx: (s) => {
+          gainMerit(s, 2);
+          mark(s, 'a2e5_sword_spar_cheatb');
+          log(s, 'omen', '比试时被沙迷了眼，你什么也没说，认了输。');
+        },
+      },
+      {
+        t: '下一场用同样的法子（业力 +1）',
+        res: '你也把沙装进袖口。下一场赢了，场边没人喊好。他站在人群后头，看着你，笑了一下。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_sword_spar_cheatc');
+          log(s, 'evil', '比试输在沙上，下一场你也往袖里装了沙。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_sword_lend_name',
+    once: true,
+    scenes: ['sword'],
+    kicker: '第二幕 · 挂名',
+    ageMin: 24,
+    ageMax: 34,
+    title: '借你的剑',
+    body: '有人来找你，说想借你的剑去剑冢登记，只挂个名，比试由他自己上。他开价四块灵石，说这一场赢了就能留在山上。你的剑是师父留下的，剑鞘上有一道旧裂，用铜丝缠过。他伸手想摸那道裂，手停在半空，等你答话。',
+    opts: [
+      {
+        t: '借给他（灵石 +4，业力 +1）',
+        res: '他抱着剑去了，登记册上写的是你的名字。半个月后他留在了山上，见你时叫一声师兄，叫得很顺。',
+        fx: (s) => {
+          addLingshi(s, 4);
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_sword_lend_name');
+          log(s, 'evil', '你把师父留下的剑借人挂名，收了四块灵石。');
+        },
+      },
+      {
+        t: '不借，替他引荐别人',
+        res: '你带他去见了另一个肯借剑的人。他道谢，走的时候没回头。剑还在你腰上，铜丝硌着手心。',
+        fx: (s) => {
+          gainMerit(s, 3);
+          mark(s, 'a2e5_sword_lend_nameb');
+          log(s, 'deed', '有人借剑挂名，你没借，替他引荐了别人。');
+        },
+      },
+      {
+        t: '说这一场我自己上（−1 年）',
+        res: '你替自己报了名。比试那天他站在场边看，看到一半就走了。你赢了，登记册上还是你自己的名字。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 4);
+          mark(s, 'a2e5_sword_lend_namec');
+          log(s, 'deed', '有人借剑挂名，你说这一场自己上。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_first_watch',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 守台',
+    ageMin: 24,
+    ageMax: 32,
+    title: '第一次守台',
+    body: '你被派去渡劫台守夜。台面上还留着上一场的焦痕，风一过，灰就贴着地走。守台老人坐在石墩上打盹，让你看着香。香烧到一半，台那边有响动，不重，像是有人在砖上爬，爬两下停一停。',
+    opts: [
+      {
+        t: '举灯过去看（−1 年）',
+        res: '台角趴着个人，是上一场没下来的那个，还有一口气。你把他背下台，老人醒来时，香刚烧完。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 5);
+          mark(s, 'a2e5_trib_first_watch');
+          log(s, 'deed', '守台时台角有响动，你举灯过去，背下一个人。');
+        },
+      },
+      {
+        t: '叫醒守台老人',
+        res: '老人睁开眼，听了一下，说风。他把香拨了拨，又闭上眼。那响动后半夜停了。',
+        fx: (s) => {
+          gainMerit(s, 2);
+          mark(s, 'a2e5_trib_first_watchb');
+          log(s, 'omen', '守台时听见响动，你叫醒老人，他说是风。');
+        },
+      },
+      {
+        t: '坐着不动，把香看完（−1 年）',
+        res: '你坐到天亮，香灰一整条没断。换班的人来时，台角什么都没有。你后来常想起那两下爬声。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 1);
+          mark(s, 'a2e5_trib_first_watchc');
+          log(s, 'omen', '守台时听见响动，你坐着不动，把香看完。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_three_days',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 排期',
+    ageMin: 26,
+    ageMax: 36,
+    title: '还有三日',
+    body: '执事送来一张纸，上头写着你的名字和日子，还有三日。纸角盖了印，印泥没干透，蹭在执事袖口上。三日里该做什么，纸上没写。你把纸折起来，放在枕下，夜里翻身能听见纸响。窗外的风一夜没停。',
+    opts: [
+      {
+        t: '回洞府，把该交代的写了（−1 年）',
+        res: '你写了一夜，写了三页，最后又撕掉两页。剩下那页压在砚台下，谁也没给看。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 4);
+          mark(s, 'a2e5_trib_three_days');
+          log(s, 'deed', '排期到了，你回洞府写了一夜要交代的事。');
+        },
+      },
+      {
+        t: '照常去剑冢练（−1 年）',
+        res: '你练到第三日傍晚，剑招比往常稳。收剑时手不抖，掌心全是汗。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_trib_three_daysb');
+          log(s, 'deed', '排期到了，你照常去剑冢练了三天。');
+        },
+      },
+      {
+        t: '把纸撕了，不去（业力 +1）',
+        res: '纸撕得很碎，你埋进院里的土。第三日台上空了半日，执事在册子上画了一道，没说是什么。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_trib_three_daysc');
+          log(s, 'evil', '排期到了，你把纸撕了，没有上台。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_keep_box',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 寄放',
+    ageMin: 25,
+    ageMax: 35,
+    title: '寄放在你这里',
+    body: '上台前，他把一只木匣交给你，说要是他没下来，就把匣子烧了，别打开。匣子不重，晃一晃有声音，像纸，也像薄铁。你抱着它在台下站了一夜。天快亮时雷停了，台上没有人走下来，台下也没有人哭。',
+    opts: [
+      {
+        t: '按他说的烧了（−1 年）',
+        res: '火烧到一半，匣子响了一声。你没去看，直到灰冷透，才用土盖上。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 5);
+          mark(s, 'a2e5_trib_keep_box');
+          log(s, 'deed', '他没下来，你按他说的把木匣烧了，没有打开。');
+        },
+      },
+      {
+        t: '打开看一眼（−1 年）',
+        res: '里头是一叠纸，每张都写着一个名字，最上面那个是你。你把纸按原样放回去，匣子却盖不严了。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_trib_keep_boxb');
+          log(s, 'omen', '他没下来，你打开了木匣，里头是写着名字的一叠纸。');
+        },
+      },
+      {
+        t: '送去给他家里人',
+        res: '来开门的是个老妇人，接过匣子没问里头是什么，只说了一句：他早就不该上去了。',
+        fx: (s) => {
+          gainMerit(s, 3);
+          mark(s, 'a2e5_trib_keep_boxc');
+          log(s, 'deed', '他没下来，你把木匣送去给他家里人。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_who_first',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 谁先',
+    ageMin: 26,
+    ageMax: 36,
+    title: '谁先上',
+    body: '台上一次只容一个人。排在你前面的是个比你小两岁的同门，手一直在抖，剑鞘磕着腿，磕一下停一下。执事拿着名册问你，要不要换一换。风把台边的旗吹得直响。谁先上，谁就先挨那一道。',
+    opts: [
+      {
+        t: '换，自己先上（−1 年）',
+        res: '你把名字往前挪了一格。他站在台下看你，头一直低着。第一道雷落下来时，他没抬头。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 4);
+          mark(s, 'a2e5_trib_who_first');
+          log(s, 'deed', '排在你前面的同门手抖，你换了次序，自己先上。');
+        },
+      },
+      {
+        t: '不换，按排的来',
+        res: '执事合上名册。他上台时走得很快，像怕自己反悔。你听见第一道雷，声音比往常闷。',
+        fx: (s) => {
+          gainMerit(s, 2);
+          mark(s, 'a2e5_trib_who_firstb');
+          log(s, 'omen', '同门手抖，你没有换次序，按排的来。');
+        },
+      },
+      {
+        t: '拉他下去，说别上了（−1 年）',
+        res: '他甩开你的手，还是在台边站住了。执事在册子上记了一笔。他后来半年没跟你说话。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e5_trib_who_firstc');
+          log(s, 'deed', '你把发抖的同门拉下台，劝他别上。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_sweep_ash',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 扫台',
+    ageMin: 24,
+    ageMax: 34,
+    title: '扫台的人',
+    body: '渡劫台每场之后要扫。焦灰、断剑尖、烧化的铜扣，都要扫进台角的坑里。这活没人愿意干，派到你头上。你扫到第三遍，砖缝里卡着半枚铜钱，边缘烧化了，方孔还在。台面上还留着几个脚印，很深。',
+    opts: [
+      {
+        t: '把铜钱交上去',
+        res: '守台老人接过去，看了一眼，扔进坑里。铜钱落下去，没有响。',
+        fx: (s) => {
+          gainMerit(s, 3);
+          mark(s, 'a2e5_trib_sweep_ash');
+          log(s, 'deed', '扫台时扫出半枚烧化的铜钱，你交了上去。');
+        },
+      },
+      {
+        t: '自己收着（灵石 +2，业力 +1）',
+        res: '你把铜钱揣进怀里。它的边缘割手。后来你换过几个钱袋，它一直在。',
+        fx: (s) => {
+          addLingshi(s, 2);
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_trib_sweep_ashb');
+          log(s, 'evil', '扫台时扫出半枚铜钱，你收进了自己怀里。');
+        },
+      },
+      {
+        t: '埋在坑边，给它个地方（−1 年）',
+        res: '你在坑边挖了个小坑，把铜钱放进去，盖上土。扫完台，你又回去看了一眼那个小土包。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 4);
+          mark(s, 'a2e5_trib_sweep_ashc');
+          log(s, 'deed', '扫台时扫出半枚铜钱，你把它埋在坑边。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e5_trib_after_fail',
+    once: true,
+    scenes: ['tribulation'],
+    kicker: '第二幕 · 没成',
+    ageMin: 27,
+    ageMax: 36,
+    title: '第一次没成',
+    body: '你上了台，第七道雷落下来时退了半步，脚踩到台边。执事把你扶下来，说没成不算丢人，三十岁前还有两次。你的袖子烧掉半只，手背上起了一串水泡。台下有人站着看，看了一会儿，散了。',
+    opts: [
+      {
+        t: '回去养伤，等下一次（−1 年）',
+        res: '伤养了四个月。痂掉之后，手背上留下一片白。你把日子记在墙上，一天一道。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          mark(s, 'a2e5_trib_after_fail');
+          log(s, 'deed', '第一次渡劫没成，你回去养伤，等下一次。');
+        },
+      },
+      {
+        t: '当天再上一次（−1 年）',
+        res: '执事拦了一下，没拦住。第二回你上到第五道就下来了。手上的泡全破了。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          gainMerit(s, 2);
+          mark(s, 'a2e5_trib_after_failb');
+          log(s, 'deed', '第一次没成，你当天又上了一次台。');
+        },
+      },
+      {
+        t: '从此不再上（业力 +1）',
+        res: '你把名字从排期的册子上划了。执事没说什么，把册子收进柜里。你的伤好后，手背上的白一直没退。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          mark(s, 'a2e5_trib_after_failc');
+          log(s, 'evil', '第一次渡劫没成，你把自己的名字从排期册上划了。');
         },
       },
     ],
