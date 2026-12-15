@@ -4,6 +4,8 @@
 
 ## 首轮交付（2026-12-15 晚）· 待验收 + 三项拍板（先看这里）
 
+- **交付通道更新（15:10）**：优先让助手 **push 分支 `deliver/<ID>` 到公开镜像**（细粒度可写 token，用户直接发助手）；lead `git fetch` 验收、回执写 `docs/handoff/receipts/R-<ID>.md`。zip → `inbox/` 仅作备选；见 `START_HERE_CLONE.md` §8。**首轮 53 张卡先推 `deliver/K-01`**。
+
 - **现状**：助手自述首轮 53 张卡（37 + 16）已交，但**只在各自沙箱 zip 里**；lead 侧收到 0 个（`lingxu/inbox/` 为空，两个远端库仍停在 `2c02245`）。从 lead 口径 = **未验收**。
 - **交付通道**：用户把 zip 下载放到 `lingxu/inbox/` → lead 解压到 `out/<ID>/` → 逐卡验收 → 合入 → 回执 `out/R-<ID>.md` → 同步 `docs/handoff/receipts/` + 公开镜像。
 - **验收顺序**：① **K-01 最先**（合入 + 构建 + 实机 + 发布 → `R-K-01` → 解锁 K-04~K-15）；② A-01/A-02 审计；③ 其余卡按批。

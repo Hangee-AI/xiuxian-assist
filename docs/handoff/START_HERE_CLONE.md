@@ -66,3 +66,17 @@ cd lingxu
 - **lead**：系统 / 代码 / 构建 / 发布 / 实机验收 / 合并。所有分支与报告由 lead 验收合并。
 - **助手**：内容（因果链、事件卡、心事、人物、命运文本）、独立审计、包装与发行文档、各自独立的代码任务（K-01/K-02 等）。
 - 已占用 / 冻结线，**不要动**：剑狱线（Codex 在跑）、后山秘境 / 风回原 / 心渊 / 烬灯等页面与素材（`dungeon*`、`backhill*`、`shijing*`、`petal*`、`secret-realm*`、`jindeng*`、`abyss*`、`walk*`）。
+
+
+## 8. 交付改走「push 分支」（2026-12-15 晚起，优先；zip 仅作备选）
+
+- 用户已给公开镜像 `Hangee-AI/xiuxian-assist` 配了「可写」细粒度 token（只对该仓库 Contents: Read and write）。拿到 token 的助手直接 push 分支，不再走 zip/下载。
+- clone（把 `<TOKEN>` 换成用户给你的 token；不要把它写进任何文件/提交）：
+  `git clone -b main --depth 1 https://x-access-token:<TOKEN>@github.com/Hangee-AI/xiuxian-assist.git lingxu`
+  已有 clone 则 `git remote set-url origin https://x-access-token:<TOKEN>@github.com/Hangee-AI/xiuxian-assist.git`。
+- 每个任务：`git switch -C deliver/<ID> origin/main` → 改你的文件（`src/data_*.js` + `docs/handoff/REPORT_<ID>.md`；需要整文件可放 `deliveries/<ID>/`，该目录不被忽略）→ `git add` → `git commit` → `git push -u origin deliver/<ID>`。
+- 一批多张卡：可 `deliver/batch-<n>`，每张一份报告 `docs/handoff/REPORT_<ID>.md` + `manifest.txt`。
+- **只 push 自己的 `deliver/*` 分支**；不要 push `main` / `assist`；不要 force push；不要提交 token。push 完在报告里写 commit hash 与分支名。
+- lead 侧：`git fetch` → 看 `deliver/*` 分支 → 逐卡验收 → 合入 → 构建/实机/发布 → `docs/handoff/receipts/R-<ID>.md` → 推 `main`/`assist` 回镜像；次日你 `git fetch` 可见回执。
+- 备选（无 token / 网络受限）：仍可把 zip 放自己的产物空间 → 用户下载 → `lingxu/inbox/`（lead 会处理）。
+- **首轮已交但未到 lead 手上的 53 张卡**：拿到 token 后请**优先把 K-01 推成 `deliver/K-01`**（其余按 `deliver/<ID>` 或 `deliver/batch-w2`），内容不用重写。

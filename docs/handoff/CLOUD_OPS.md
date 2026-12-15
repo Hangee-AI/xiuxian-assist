@@ -118,3 +118,9 @@ node scripts/audit-story.mjs             # 故事审计
 - **首轮交付**：53 张卡（37 + 16）已在助手沙箱 zip 里，未到 lead 侧（inbox 空、远端仍 2c02245）。用户下载 zip 到 `lingxu/inbox/`，lead 解压到 `out/<ID>/` 验收；回执写 `out/R-<ID>.md` 并同步 `docs/handoff/receipts/` + 公开镜像。
 - **验收顺序**：K-01 最先（合入 → 构建 → 实机 → 发布 → R-K-01 → 解锁 K-04~K-15）；A-01/A-02 审计；其余按批；返工走 `out/R-<ID>/`。
 - **三项拍板**：见 `docs/handoff/RULINGS_2026-12-15.md`（D-1 med 链 / D-2 渡劫台 / D-3 卡池；另 A-03 补料在 `docs/assist-input/`）。按拍板直接做，不再等逐条回。
+
+
+### 11.1 分支交付（优先于 zip）
+
+- 公开镜像已可写（细粒度 token，仅该仓库 Contents R/W）：助手 `git push origin deliver/<ID>`；lead `git fetch` 后按 `deliver/*` 逐卡验收并在 `docs/handoff/receipts/` 写 `R-<ID>.md`。
+- zip → `lingxu/inbox/` 仅作无 token/网络受限时的备选。首轮 53 张卡先推 `deliver/K-01` 与其余分支，内容不用重写。
