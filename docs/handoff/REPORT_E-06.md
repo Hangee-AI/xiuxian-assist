@@ -171,4 +171,4 @@ a2e4 命中次数合计 132 种类 20 /20
 - 分支：`deliver/E-06`（只推这一条）
 - 基线：`acc01e5`（origin/main）
 - 样板第一版：`9d0d211` `content(E-06): 首小时事件样板 10 张（16–24 岁，gate/map/plaza）`
-- 完成版：`0c2edb6` `content(E-06): 首小时事件 20 张补齐（16–24 岁，gate/map/plaza）`（同分支追加，不 force push；未推 main）
+- 完成版：`f4e2f97` `content(E-06): 首小时事件 20 张补齐（16–24 岁，gate/map/plaza）`（同分支追加，不 force push；未推 main）
