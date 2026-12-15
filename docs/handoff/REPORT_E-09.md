@@ -1,7 +1,7 @@
 # REPORT_E-09 · 事件池去重 / 合并 / 质量 v2（只报不改）
 
 > 范围：**522 张** = `origin/main` 474 + E-07 24（`deliver/E-07`）+ E-08 24（`deliver/E-08`），临时读两个 ext 文件合并，**未建合并分支、未改 `src/`**
-> 方法：`out/E-09/` 六个只读脚本 + 原始输出（`audit-events.mjs` / `similar.mjs` / `themes.mjs` / `issues.mjs` / `numeric.mjs` / `matrix.mjs` / `gen-plan.mjs`）
+> 方法：`out/E-09/` 七个只读脚本 + 原始输出（`audit-events.mjs` / `similar.mjs` / `themes.mjs` / `issues.mjs` / `numeric.mjs` / `matrix.mjs` / `gen-plan.mjs`）
 > 数值口径：对标 E-05（功德 ≤8、悟 ≤2、业力 ±1、灵石 ±4、寿元上限 ≤+1、渡劫加成 ≤0.2）
 
 ## 给用户的三行话
@@ -181,7 +181,7 @@ AI 味套话           1（e_betray「眼神」）
 | 13 | 降权 | `a2e_count_steps` | 权重 0.5 | 称谓改「石匠」 |
 | 14 | 降权 | `a2e_carry_stones` | 权重 0.6 | 称谓改「管事」 |
 | 15 | 降权 | `a2e6_trib_last_opponent` | 权重 0.7 | 第三选项改「台下等」 |
-| 16 | 降权 | 17 张 <20 字且无代价卡 | 权重 0.3 | 见 `merge-plan.json` 尾部（`group:"low"`） |
+| 16 | 降权 | 4 张 <20 字且无代价卡 | 权重 0.3 | `e_half_pill` `e_garden` `e_accuse` `e_sword_stone` |
 | 17 | 改数值 | 102 条 | 见 `NUMERIC.txt` | 功德→8、灵石→4、寿元→1、悟→2 |
 
 ## 8. 自检原始输出
@@ -280,6 +280,6 @@ cards.tsv 覆盖 522 / 522 | 缺口 0
 ## 9. 交付
 
 - 分支：`deliver/E-09`（从 `origin/main` 的 `acc01e5` 切出），仅推该分支，不 force，token 未落盘。
-- 只改/新增：`docs/handoff/REPORT_E-09.md` + `out/E-09/`（6 个脚本、4 个原始输出、`cards.tsv` / `ISSUES.tsv` / `merge-plan.json` / `_data/` 两份临时拷贝）；**`src/` 零改动**。
+- 只改/新增：`docs/handoff/REPORT_E-09.md` + `out/E-09/`（7 个脚本：audit-events / similar / themes / issues / numeric / matrix / gen-plan；4 份原始输出：NUMERIC / MATRIX / SIMILAR / THEMES；3 份表：cards.tsv / ISSUES.tsv / merge-plan.json；`_data/` 两份临时拷贝）；**`src/` 零改动**。
 - `out/` 在 `.gitignore` 里，本轮用 `git add -f` 显式入库，便于 lead 复跑；不想留可整目录删除，不影响 `src/`。
-- commit：见 `git log -1 --format=%h`（本报告回填提交紧随其后）。
+- commit：`ba8b0a1`（7 个脚本 + 7 份数据 + 本报告；本报告回填提交紧随其后）
