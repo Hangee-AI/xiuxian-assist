@@ -629,6 +629,21 @@
       /* 「更多」：一个抽屉，不占画。字比主按钮淡一档，一眼看出它是次级 */
       #hud-btns button.more { border-style: dashed; border-color: rgba(232, 201, 138, 0.3);
         color: rgba(240, 224, 190, 0.6); }
+      /* 新手引导：前 10 分钟把「现在该做什么」摆在 HUD 上，不弹窗、不拦路。
+         做完或跳过后收起，仍可从「更多 → 入门」重看。 */
+      #btn-guide-step { border-color: rgba(232, 201, 138, 0.55); color: #f0d9a6;
+        box-shadow: inset 0 0 12px rgba(232, 201, 138, 0.07); }
+      #btn-guide-step:hover { border-color: rgba(240, 214, 158, 0.85); color: #ffecc4; }
+      #btn-guide-step[hidden] { display: none; }
+      @media (max-width: 900px) { #btn-guide-step { font-size: 10px; letter-spacing: 0.06em; } }
+      /* 窄屏 HUD 放不下第 7 个按钮：入门挪到底栏，和「静修一年」并排，避免压住左上人物卡。 */
+      @media (max-width: 760px) { #btn-guide-step { display: none; } }
+      #dock-guide { cursor: pointer; padding: 9px 12px; border-radius: 2px; font: inherit; font-size: 11.5px;
+        letter-spacing: .1em; white-space: nowrap; color: #f0d9a6;
+        border: 1px solid rgba(232,201,138,.5); background: rgba(12,15,22,.82); }
+      #dock-guide:hover { border-color: rgba(240,214,158,.85); color: #ffecc4; background: rgba(22,26,34,.92); }
+      #dock-guide[hidden] { display: none; }
+      @media (min-width: 761px) { #dock-guide { display: none; } }
       #hud-btns button.more[aria-expanded="true"] {
         border-style: solid; border-color: rgba(232, 201, 138, 0.75); color: #ffe6a8; }
       #hud-more { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
@@ -1183,7 +1198,7 @@
         #map-dock { flex-wrap: wrap; justify-content: center; width: 96vw; max-width: 96vw; gap: 6px; }
         #map-dock .dock-card { flex: 1 1 100%; justify-content: center; padding: 6px 10px; gap: 8px; }
         #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; }
-        #btn-year, #dock-dungeon { flex: 1 1 0; padding: 8px 10px; }
+        #btn-year, #dock-dungeon, #dock-guide { flex: 1 1 0; padding: 8px 10px; }
         #map-dock #walk-out { flex: 1 1 100%; }
       }
 
@@ -2511,6 +2526,7 @@
         <div id="dock-next" aria-label="下一步指引"><span id="dock-next-label">下一步</span><small id="dock-next-sub"></small><button id="dock-next-go" type="button" aria-label="直接前往" title="直接前往" hidden>去</button></div>
       </div>
       <button id="btn-year">静修一年</button>
+      <button id="dock-guide" hidden>入门</button>
       <button id="dock-dungeon" hidden>入剑狱<small>残卷 · 一趟一年</small></button>
       <button id="walk-out" hidden>出门走走 · 一年</button>
     </div>
@@ -2537,6 +2553,7 @@
           <button id="btn-ledger">因果</button>
           <button id="btn-bag">袋子</button>
           <button id="btn-break">破境</button>
+          <button id="btn-guide-step" hidden>入门</button>
           <button id="btn-more" class="more" aria-haspopup="true" aria-expanded="false" aria-controls="hud-more">更多</button>
         </div>
         <!-- 资源条：不用点开面板，也知道身上有什么、能做什么 -->

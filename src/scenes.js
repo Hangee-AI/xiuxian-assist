@@ -318,6 +318,165 @@ const save = () => {
   if (!r.ok) console.warn('存档写不进去。', r.error);
 };
 
+/* ------------------------------- 新手引导（K-13） -------------------------------
+   首 10 分钟只做一件事：让玩家知道「现在该做什么」，不弹窗、不拦路。
+   步骤不存布尔，每次从存档现状算（灵根 / 愿 / 师承 / 账本 / 命里人 / 路）；
+   localStorage 只记「跳过 / 完成 / 上次走到哪 / 是否自动展开过」。
+   可跳过：面板里「跳过引导」；可重看：「更多 → 入门」→「重新开始引导」。 */
+const GUIDE_KEY = 'lingxu.guide.v2';
+const OPEN_KEY = 'lingxu.opened';
+const GUIDE_SEEN_KEY = 'lingxu.guide.seen';
+
+function readGuide() {
+  let g = null;
+  try { g = JSON.parse(localStorage.getItem(GUIDE_KEY) || 'null'); } catch { /* 隐私模式忽略 */ }
+  if (!g || typeof g !== 'object') {
+    // 老档：K-04 之前的「入门」已经看过一次，不再被重新教一遍；要回看可点「重新开始引导」。
+    let oldSeen = false;
+    try { oldSeen = localStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch { /* 忽略 */ }
+    g = { v: 2, skipped: !!oldSeen, done: false, seen: !!oldSeen, step: '', at: 0 };
+    writeGuide(g);
+  }
+  return {
+    v: 2,
+    skipped: !!g.skipped,
+    done: !!g.done,
+    seen: !!g.seen,
+    step: typeof g.step === 'string' ? g.step : '',
+    at: Number(g.at) || 0,
+  };
+}
+function writeGuide(g) {
+  try {
+    localStorage.setItem(GUIDE_KEY, JSON.stringify({
+      v: 2, skipped: !!g.skipped, done: !!g.done, seen: !!g.seen,
+      step: g.step || '', at: Number(g.at) || Date.now(),
+    }));
+  } catch { /* 隐私模式忽略 */ }
+}
+
+/* 师承到底在哪一处：按 data_paths 的真条件算，不写死「藏经阁」。
+   火/木→丹房、金/水→藏经阁、土→剑冢；条件都还不够时给一句能走通的实话。 */
+function studyHintTarget() {
+  const l = life.ensure(state);
+  if (Object.keys((l.craft || {}).paths || {}).length) return null;
+  const cards = (craft.PATH_CARDS || []).filter((c) => c.path !== 'shu' && !c.dark);
+  const ready = cards.find((c) => {
+    const req = { ...(c.req || {}) };
+    delete req.touched; // 还没去过没关系，这一步就是去那儿
+    try { return craft.reqOk(state, req); } catch { return false; }
+  });
+  const pickScene = (c) => (c.scenes || []).find((x) => x !== 'map') || 'map';
+  if (ready) return { scene: pickScene(ready), path: ready.path };
+  const s = state.spirit || {};
+  const own = [s.element, s.subElement].filter(Boolean);
+  const pref = own.includes('fire') || own.includes('wood') ? 'alchemy'
+    : own.includes('metal') || own.includes('water') ? 'library'
+      : own.includes('earth') ? 'sword' : 'map';
+  return { scene: pref, path: null };
+}
+function studyHintStep() {
+  const t = studyHintTarget();
+  if (!t) return null;
+  const l = life.ensure(state);
+  const name = { dan: '炼丹', fu: '制符', zhen: '阵法' }[t.path] || '';
+  if (t.path && t.scene !== 'map') {
+    return { label: `去${SCENES[t.scene].name}学一门手艺`, sub: `${name} · 遇见教你的人就学`, scene: t.scene };
+  }
+  if (t.scene !== 'map' && l.year < 20) {
+    return { label: `去${SCENES[t.scene].name}坐一坐`, sub: '二十岁后，师承才会找上门', scene: t.scene };
+  }
+  return { label: '手艺还没着落', sub: '遇见肯教的人就学 · 不耽误日子', scene: null };
+}
+
+/* 底栏那一句只在「学手艺」这一步替换：其余指引原样走 life.nextStep。 */
+function guideNextStep(nx) {
+  if (!nx || nx.panel !== 'library' || !/学一门手艺/.test(nx.label || '')) return nx;
+  const s = studyHintStep();
+  if (!s) return nx;
+  return { label: s.label, sub: s.sub, scene: s.scene || undefined };
+}
+
+function guideWayDue() {
+  const g = readGuide();
+  if (g.skipped || g.done) return false;
+  const l = life.ensure(state);
+  return !l.way && l.year >= 20;
+}
+function guideWayCard(after) {
+  showEventCard(life.WAY_PICK, () => {
+    save();
+    syncHud();
+    if (life.isDead(state)) { showDeath(); return; }
+    if (typeof after === 'function') after();
+  });
+}
+
+function guideSteps() {
+  const l = life.ensure(state);
+  const paths = Object.keys((l.craft || {}).paths || {});
+  return [
+    { k: 'who', name: '定下身份', hint: '性别与名字', done: !!(l.gender && l.gender !== '未定'),
+      act: () => openPanel('bio', 'self') },
+    { k: 'spirit', name: '测灵根', hint: '灵根定五行，后面的路都看它', done: !!state.spirit,
+      act: () => openPanel('gate') },
+    { k: 'goal', name: '立下这一世的愿', hint: '这一辈子想求什么', done: !!(l.run && l.run.key), act: null },
+    { k: 'craft', name: '学一门手艺', hint: (studyHintStep() || {}).sub || '师承看灵根，不在一处',
+      done: paths.length > 0,
+      act: () => {
+        const t = studyHintStep();
+        if (!t || !t.scene) { toast('手艺要有人肯教。先在山上走走，遇见了就学。'); return; }
+        fogTo(t.scene, (SCENES[t.scene] && SCENES[t.scene].name) || '');
+      } },
+    { k: 'ledger', name: '记下第一笔因果', hint: '欠与还，都会写回命簿', done: (l.ledger || []).length > 0,
+      act: () => openPanel('ledger') },
+    { k: 'fate', name: '遇见命里人', hint: '二十二岁后，有个人会来', done: !!l.fate, act: null },
+    { k: 'way', name: '择一条路', hint: '剑 / 丹 / 符 / 体，拿命换一个方向', done: !!l.way,
+      act: () => {
+        if (life.ensure(state).year < 18) { toast('再长两岁，教习会问你。'); return; }
+        if (life.ensure(state).way) return;
+        closePanel();
+        setTimeout(() => guideWayCard(() => { save(); syncHud(); }), 80);
+      } },
+  ];
+}
+
+/** HUD 上只留一句「现在该做什么」；做完或跳过后收起，仍可从「更多 → 入门」重看。 */
+function syncGuide() {
+  const btn = document.getElementById('btn-guide-step');
+  const g = readGuide();
+  const steps = guideSteps();
+  const doneN = steps.filter((s) => s.done).length;
+  const cur = steps.find((s) => !s.done) || null;
+  if (btn) {
+    const show = !!cur && !g.skipped;
+    btn.hidden = !show;
+    if (show) btn.textContent = `入门 ${doneN}/${steps.length} · ${cur.name}`;
+  }
+  // 窄屏 HUD 放不下，入门移到舆图底栏，和「静修一年」并排。
+  const dockBtn = document.getElementById('dock-guide');
+  if (dockBtn) {
+    const show = !!cur && !g.skipped;
+    dockBtn.hidden = !show;
+    if (show) dockBtn.textContent = `入门 ${doneN}/${steps.length}`;
+  }
+  const doneNow = !cur;
+  if (g.step !== (cur ? cur.k : 'done') || g.done !== doneNow) {
+    writeGuide({ ...g, step: cur ? cur.k : 'done', done: doneNow, at: Date.now() });
+  }
+}
+
+/** 首启自动摊开一次「入门」；看过就只留在 HUD 上，不再拦路。 */
+function guideAutoOpen() {
+  const g = readGuide();
+  if (g.seen) return;
+  writeGuide({ ...g, seen: true, at: Date.now() });
+  try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch { /* 忽略 */ }
+  setTimeout(() => {
+    if (!panelRoot.classList.contains('open')) openPanel('guide');
+  }, 800);
+}
+
 /* 刷新续玩：state 只存数值，这一页看到哪儿另存一条。
    记「当前场景」和「正开着、还没结算的那张卡」，刷新后原样接回来；
    年份本来就在 state 里，不用再记。 */
@@ -656,6 +815,7 @@ function syncHud() {
       : '暂时没有心事';
   }
   updateDock();
+  syncGuide();
   renderPeopleRail();
 }
 
@@ -684,7 +844,9 @@ function updateDock() {
     dots.style.cursor = 'pointer';
     dots.onclick = (e) => { e.stopPropagation(); openPanel('guide'); };
   }
-  const nx = life.nextStep(state);
+  // K-13 / A-12 P0-3：底栏「去藏经阁学一门手艺」曾是死路——藏经阁没有学艺入口，
+  // 而师承卡按灵根分在丹房/藏经阁/剑冢。这里只换这一句的落点与文案，不动 life.nextStep 的排序。
+  const nx = guideNextStep(life.nextStep(state));
   const nl = document.getElementById('dock-next-label');
   const ns = document.getElementById('dock-next-sub');
   const box = document.getElementById('dock-next');
@@ -6261,6 +6423,11 @@ function loop(ts) {
       const ev = life.drawEvent(state, 'map');
       save();
       syncHud();
+      const endOfYear = () => {
+        if (life.isDead(state)) { showDeath(); return; }
+        showYearChoice();
+        dslNudge();
+      };
       if (life.isDead(state)) {
         realAcc = 0;
         showDeath();
@@ -6268,12 +6435,16 @@ function loop(ts) {
         showEventCard(ev, () => {
           save();
           syncHud();
-          if (life.isDead(state)) showDeath();
-          else { showYearChoice(); dslNudge(); }
+          // K-13 / A-12 P0-2：主线排在择路之前，择路能拖到 58 岁。
+          // 引导没被跳过、人已满 20 岁还没择路时，看完这一年的卡先补一张择路卡；
+          // 原卡照常结算，不丢内容，也不改 life.js 的抽卡顺序。
+          if (ev.id !== 'w_pick' && guideWayDue()) guideWayCard(endOfYear);
+          else endOfYear();
         });
+      } else if (guideWayDue()) {
+        guideWayCard(endOfYear);
       } else {
-        showYearChoice();
-        dslNudge();
+        endOfYear();
       }
     }
   }
@@ -6323,13 +6494,13 @@ if (new URLSearchParams(location.search).get('newlife') === '1') {
 
 /* 第一眼：先看画，再看仪表。
  * 第一次进山留三秒，画面上只有山门和一句引子；点一下、按一下键，随时能提前进来。
- * 指定了场景 / 面板、入场视频这些深链不演——玩家是从别处点过来的。 */
-const OPEN_KEY = 'lingxu.opened';
-const GUIDE_SEEN_KEY = 'lingxu.guide.seen';
+ * 点名要看某个面板（?panel / ?roll / ?cg…）时不演——玩家是从别处点过来的。 */
 const openQs = new URLSearchParams(location.search);
-const deepLink =
-  !!startId || !!qsPanelEarly ||
-  ['roll', 'cg', 'npc', 'intro'].some((k) => openQs.has(k));
+/* 只有「点名要看某个面板」才算深链：玩家已经在别处点到那一页了，别把开场压上去。
+   ?scene=map 不算深链——那是全景页叩门入宗后的真实入口；新档从这里进来，
+   开场三秒与「入门」都得照常走（A-12 P0-1：首启引导在真实入口永不触发）。 */
+const panelDeepLink =
+  !!qsPanelEarly || ['roll', 'cg', 'npc', 'intro'].some((k) => openQs.has(k));
 let openSeen = false;
 try { openSeen = localStorage.getItem(OPEN_KEY) === '1'; } catch { /* 隐私模式忽略 */ }
 
@@ -6382,10 +6553,10 @@ function _firstRunStart() {
     layer.classList.remove('on');
     layer.hidden = true;
   }
-  // 这一步之后不再重复开场，也不再强塞「入门」面板：首局本身就是引导。
+  // 这一步之后不再重复开场；首局漏斗本身就是引导。
+  // 不写 GUIDE_SEEN：让 HUD 上的「入门 n/7」接着走（测灵根之后还有立愿/师承/择路）。
   try {
     localStorage.setItem(OPEN_KEY, '1');
-    localStorage.setItem(GUIDE_SEEN_KEY, '1');
   } catch { /* 隐私模式忽略 */ }
   save();
   syncHud();
@@ -6449,7 +6620,7 @@ function _firstRunRelease() {
 window._openFirstRun = _openFirstRun;
 window.__firstRun = { open: _openFirstRun, start: _firstRunStart, next: _firstRunNext, release: _firstRunRelease };
 
-if (!openSeen && !deepLink && !FIRST_RUN) {
+if (!openSeen && !panelDeepLink && !FIRST_RUN) {
   const firstId = SCENES[startId] ? startId : 'gate';
   const lineEl = document.getElementById('opening-line');
   if (lineEl) lineEl.textContent = SCENE_INTRO[firstId] || '';
@@ -6463,14 +6634,8 @@ if (!openSeen && !deepLink && !FIRST_RUN) {
     try { localStorage.setItem(OPEN_KEY, '1'); } catch { /* 隐私模式忽略 */ }
     // 首启强制引导：第一次进山看完开场后，自动把「入门」摊开一次。
     // 延后一点，免得和开场退场动画抢同一帧；之后不再强制，玩家可从「更多 → 入门」随时回看。
-    let guideSeen = false;
-    try { guideSeen = localStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch { /* 忽略 */ }
-    if (!guideSeen) {
-      setTimeout(() => {
-        try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch { /* 忽略 */ }
-        openPanel('guide');
-      }, 800);
-    }
+    // K-13：判定改用 guide.v2；老档（旧 key 已置 1）不再被重新教一遍。
+    guideAutoOpen();
   };
   // 首屏 30 秒：一句话说清这一世要干什么，再给出头三步。
   // 不拦路，点一下就走；不点，六秒后自己退场，把画还给玩家。
@@ -6613,6 +6778,13 @@ claimAbyssReward();
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
 window.__scene = { duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun };
+window.__guide = {
+  state: readGuide,
+  steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
+  sync: syncGuide,
+  open: () => openPanel('guide'),
+  wayDue: guideWayDue,
+};
 
 /* ==================================================================
  * 命簿 · 存档槽位 / 导出导入 / 设置
@@ -6620,6 +6792,8 @@ window.__scene = { duel, dsl: () => dsl.cur(), render: renderScene, open: openPa
  * ================================================================== */
 document.getElementById('btn-archive')?.addEventListener('click', () => openPanel('archive'));
 document.getElementById('btn-guide')?.addEventListener('click', () => openPanel('guide'));
+document.getElementById('btn-guide-step')?.addEventListener('click', () => openPanel('guide'));
+document.getElementById('dock-guide')?.addEventListener('click', () => openPanel('guide'));
 document.getElementById('dock-dungeon')?.addEventListener('click', () => {
   sfx('click');
   openDungeon();
@@ -7141,7 +7315,26 @@ function panelGuide() {
       <div><b>${name}</b><em>${line}</em></div>
       <button class="btn ${done[key] ? 'ghost' : 'gold'}" data-guide-go="${to}">${done[key] ? '再去' : '带我去'}</button>
     </div>`;
+  // 首 10 分钟：七步从存档现状算，做完的划掉；没做完的给一个能走通的按钮。
+  const g = readGuide();
+  const steps = guideSteps();
+  const doneN = steps.filter((s) => s.done).length;
+  const stepRows = steps.map((s, i) => `<div class="craft-row guide-step"><div>
+      <b>${s.done ? '✓ ' : `${i + 1}. `}${s.name}</b><em>${s.done ? '已经走过' : s.hint}</em>
+    </div>${s.done ? '' : s.act
+      ? `<button class="btn gold" data-guide-step-act="${s.k}">${s.k === 'way' ? '现在就选' : '带我去'}</button>`
+      : '<span class="panel-text" style="opacity:.42">等它自己来</span>'}</div>`).join('');
+  const guideHead = `<div class="panel-title" style="font-size:16px">首十分钟 · ${doneN}/${steps.length}</div>
+    <div class="panel-text" style="opacity:.72">不用一次做完，也不会拦着你。HUD 上的「入门」一直写着下一步；跳过了可以从这里重新开始。</div>
+    ${stepRows}
+    <div class="panel-acts">
+      ${g.skipped || g.done
+        ? '<button class="btn gold" data-guide-restart="1">重新开始引导</button>'
+        : '<button class="btn ghost" data-guide-skip="1">跳过引导</button>'}
+      ${g.done ? '<span class="panel-text" style="opacity:.5;align-self:center">七步都走过了，随时可以回看。</span>' : ''}
+    </div>`;
   return `<div class="panel-title">入门 · 这一世怎么走</div>
+    ${guideHead}
     <div class="panel-text">一年一格。每翻一格，摆一张卡在你面前；卡上写「−1 年」「−3 年」的，是这一选要花的年头。年头花完，这一世就到头了。</div>
 
     <div class="panel-title" style="font-size:16px;margin-top:16px">一 · 基础操作</div>
@@ -7159,7 +7352,7 @@ function panelGuide() {
     <div class="craft-row"><div><b>去看斗法与宗门大比</b><em>同一套暴击与点数护体，文字回合和拔剑浮层口径一致。</em></div><button class="btn ghost" data-guide-panel="dsl">去看斗法</button></div>
 
     <div class="panel-title" style="font-size:16px;margin-top:16px">三 · 丹符阵师承</div>
-    <div class="panel-text" style="opacity:.8">藏经阁拜师后才学得会炼丹、制符、阵法；火候与失败率先在面板里看清，再决定要不要把材料投进去。</div>
+    <div class="panel-text" style="opacity:.8">师承不在同一处：火/木灵根去<b>丹房</b>，金/水灵根去<b>藏经阁</b>，土灵根去<b>剑冢</b>。有人肯教，才学得会炼丹、制符、阵法；火候与失败率先在面板里看清，再决定要不要把材料投进去。</div>
     <div class="craft-row"><div><b>去看手艺</b><em>丹续命，符伤敌，阵护身；做出来的东西在两处斗法里都能用。</em></div><button class="btn ghost" data-guide-panel="craft">去看手艺</button></div>
 
     <div class="panel-title" style="font-size:16px;margin-top:16px">四 · 账本与存档</div>
@@ -7183,6 +7376,33 @@ function bindGuide() {
     b.addEventListener('click', () => {
       sfx('click');
       openPanel(b.dataset.guidePanel);
+    });
+  });
+  panelRoot.querySelectorAll('[data-guide-step-act]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const step = guideSteps().find((s) => s.k === b.dataset.guideStepAct);
+      if (!step || !step.act) return;
+      sfx('click');
+      closePanel();
+      setTimeout(() => step.act(), 80);
+    });
+  });
+  panelRoot.querySelectorAll('[data-guide-skip]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const g = readGuide();
+      writeGuide({ ...g, skipped: true, done: false, at: Date.now() });
+      closePanel();
+      syncHud();
+      toast('引导已跳过；「更多 → 入门」随时能重看。');
+    });
+  });
+  panelRoot.querySelectorAll('[data-guide-restart]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const g = readGuide();
+      writeGuide({ ...g, skipped: false, done: false, seen: true, step: '', at: Date.now() });
+      syncHud();
+      openPanel('guide');
+      toast('引导重新开始：HUD 上会一直写着下一步。');
     });
   });
 }
