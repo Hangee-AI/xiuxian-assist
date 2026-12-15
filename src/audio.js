@@ -17,6 +17,7 @@ let ctx = null;
 let bus = null;
 let master = null;      // 固定音色trim：0.8 → 音效总线，沿用旧音色厚度
 let revBus = null;
+let sfxAnalyser = null;
 let noiseBuf = null;
 let lastAt = 0;
 
@@ -62,7 +63,20 @@ function ensure() {
     bus = createAudioBus(ctx);
     master = ctx.createGain();
     master.gain.value = 0.8;
-    master.connect(bus.sfx);
+    /* 连点时 3 条同类音效叠在一起也不该削顶：总线末尾挂一级限制器，
+       阈值 -8dB、12:1，只压峰值，不改音色。 */
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -8;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.18;
+    master.connect(limiter);
+    /* 限制器之后再挂一个分析器：连点峰值能直接读出来，证明没有削顶。 */
+    sfxAnalyser = ctx.createAnalyser();
+    sfxAnalyser.fftSize = 2048;
+    limiter.connect(sfxAnalyser);
+    sfxAnalyser.connect(bus.sfx);
     noiseBuf = makeNoise(ctx);
     revBus = makeReverb(ctx);
     return true;
@@ -109,6 +123,11 @@ function tone(freq, dur, type = 'sine', vol = 0.1, slideTo = null, opt = {}) {
   out(g, opt);
   o.start(t);
   o.stop(t + dur + 0.04);
+  hold((deadline) => {
+    g.gain.cancelScheduledValues(deadline);
+    g.gain.setTargetAtTime(0.0001, deadline, 0.008);
+    o.stop(deadline + 0.05);
+  }, t + dur + 0.04);
 }
 
 function noise(dur, vol = 0.05, f0 = 1200, f1 = 300, q = 0.9, type = 'bandpass', opt = {}) {
@@ -132,9 +151,74 @@ function noise(dur, vol = 0.05, f0 = 1200, f1 = 300, q = 0.9, type = 'bandpass',
   out(g, opt);
   src.start(t);
   src.stop(t + dur + 0.04);
+  hold((deadline) => {
+    g.gain.cancelScheduledValues(deadline);
+    g.gain.setTargetAtTime(0.0001, deadline, 0.008);
+    src.stop(deadline + 0.05);
+  }, t + dur + 0.04);
 }
 
 const rand = () => 0.96 + Math.random() * 0.08;
+
+/* —— 同类音效并发上限 ——
+ * 点击 / 翻牌 / 结算 三类各自最多 3 条同时发声；第 4 条进来时把这一组
+ * 最旧的一条整体掐掉（连同它配方里的所有振荡器），连点、连翻卡不叠成噪音墙。
+ * “一条”指一次 sfx() 调用，不是单个振荡器：good 这种双音仍算一条。 */
+const GROUP_LIMIT = 3;
+const GROUP_OF = {
+  click: 'click', open: 'click',
+  page: 'flip', archive: 'flip', thread: 'flip', seal: 'flip',
+  good: 'settle', bad: 'settle', coin: 'settle', wound: 'settle',
+  ascend: 'settle', omen: 'settle', bell: 'settle', fog: 'settle', thunder: 'settle',
+};
+const live = { click: [], flip: [], settle: [] };
+const peak = { click: 0, flip: 0, settle: 0 };
+const dropped = { click: 0, flip: 0, settle: 0 };
+let curVoice = null;      // 本次 sfx() 调用正在攒的那一条
+const recent = [];        // 最近触发的音效，诊断用
+
+function hold(stopFn, endAt) {
+  if (!curVoice) return;
+  curVoice.stops.push(stopFn);
+  if (endAt > curVoice.end) curVoice.end = endAt;
+}
+
+function claim(group, voice) {
+  if (!group || !voice || !ctx) return;
+  const now = ctx.currentTime;
+  const arr = live[group].filter((v) => v.end > now);
+  while (arr.length >= GROUP_LIMIT) {
+    const old = arr.shift();
+    dropped[group] += 1;
+    old.stops.forEach((fn) => { try { fn(now); } catch { /* ignore */ } });
+  }
+  arr.push(voice);
+  live[group] = arr;
+  if (arr.length > peak[group]) peak[group] = arr.length;
+}
+
+/** 诊断口：当前每组在响几条、峰值、被丢掉的条数。 */
+export function audioDebug() {
+  if (ctx) {
+    const now = ctx.currentTime;
+    for (const g of Object.keys(live)) live[g] = live[g].filter((v) => v.end > now);
+  }
+  let peakAmp = 0;
+  if (sfxAnalyser) {
+    const buf = new Float32Array(sfxAnalyser.fftSize);
+    sfxAnalyser.getFloatTimeDomainData(buf);
+    for (let i = 0; i < buf.length; i += 1) peakAmp = Math.max(peakAmp, Math.abs(buf[i]));
+  }
+  return {
+    ctx: ctx ? ctx.state : 'none',
+    limit: GROUP_LIMIT,
+    peakAmp: Math.round(peakAmp * 1000) / 1000,
+    live: { click: live.click.length, flip: live.flip.length, settle: live.settle.length },
+    peak: { ...peak },
+    dropped: { ...dropped },
+    last: recent.slice(-10),
+  };
+}
 
 /* 每个音效是一小段“配方”，v 是 0~1 的主音量 */
 const SOUND = {
@@ -451,13 +535,20 @@ export function sfx(kind, force = false, pan = 0) {
   lastAt = now;
   const recipe = SOUND[kind] || SOUND.click;
   if (!ensure()) return;
+  const group = GROUP_OF[kind] || null;
+  recent.push({ kind, group, at: Math.round(now) });
+  if (recent.length > 40) recent.shift();
   pendingPan = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
+  curVoice = group ? { end: 0, stops: [] } : null;
   try {
     recipe(1);
   } catch {
     /* 音频不可用就静音 */
   } finally {
     pendingPan = 0;
+    const v = curVoice;
+    curVoice = null;
+    if (group && v && v.end > 0) claim(group, v);
   }
 }
 
