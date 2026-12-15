@@ -4,7 +4,7 @@
 - 基线：`acc01e5`（origin/main）
 - 分支：`deliver/E-08`
 - 本版：**首批 12 张（一半样板）**，标第一版待反馈
-- commit：`（提交后回填，见分支 HEAD）`
+- commit：`bb4ec08`（12 张样板；报告回填提交紧随其后）
 
 ## 0. 卡面口径说明（重要）
 
@@ -144,4 +144,4 @@ cards 12 bad 0 EVENTS 486
 
 - 分支：`deliver/E-08`（从 `origin/main` 的 `acc01e5` 切出）
 - 仅推 `deliver/E-08`，不推 `main`，不 force；token 未落盘。
-- commit：`（提交后回填）`
+- commit：`bb4ec08`（12 张样板）；报告回填提交见 `git log -1 --format=%h`
