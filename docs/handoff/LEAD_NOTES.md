@@ -8,7 +8,7 @@
   - 文档：S-06..S-10、S-11..S-18（docs/lore）、A-11..A-15、P-15..P-19、E-09（REPORT）；
   - 合入后数据：**EVENTS 548 · MINDS 183 · LEDGER_OPENERS 32 · PEOPLE 36**；`validate-content` ERROR 0 · WARN 2；`sim-events 40` 通过；`build-viewer-test` / `build-shijing` / `build-petal2d` / `clean-dist-hashes` / `release-check` 全部通过。
 - **真人物 id 已可用（无需占位）**：`zongzhu`/`dan_granny` 已进 PEOPLE。C-16 换回 `zongzhu` 后开 C-17；M-06 换回后补 16 条再开 M-07；E-10 按口径改 early 补 20 张后开 E-11；N-15 补 sweeper/smith 到 4/4 后开 N-16；A-16 / P-20 / L-01 继续；K-19 若再 3003 先做 K-21/K-26/K-27/K-28。
-- **W3 K 轨**：K-01R/K-04/K-05/K-07/K-08/K-09/K-10/K-11/K-12/K-13/K-15 已到分支，lead 下一步验收合入；K-06/K-14/K-16/K-17 由 lead 本地接手；W3 收尾 → 0.2.0。
+- **W3 K 轨已合入**（`06f253e`；回执 `docs/handoff/receipts/R-K-01R-K-15.md`）：K-01R/K-04/K-05/K-07/K-08/K-09/K-10/K-11/K-12/K-13/K-15 通过（169+15 Node 用例、构建与实机冒烟全过；卡外项 K-07 图鉴/断言、K-12 voice 上限已批；K-04 二级入口维持）；K-06/K-14/K-16/K-17 未交，由 lead 本地接手；W3 收尾 → 0.2.0。
 
 > 2026-12-15 20:45 · lead
 
