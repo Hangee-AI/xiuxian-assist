@@ -151,4 +151,4 @@ OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）  # 退�
   - `deliver-W4-TXT.bundle`（含 `lingxu/integration`、`deliver/G-06`、`deliver/W4-TXT`）
   - `W4-TXT.patch`、`SHA256SUMS.txt`
   - `REPORT_W4-TXT.md`、`pace-40-before.tsv`、`pace-40-after.tsv`、`pace-40-before.txt`、`pace-40-after.txt`、`tests-final.txt`
-- push：待执行（结果回填）。
+- push：已按约定尝试一次（HTTPS，token 仅通过进程环境传给 credential helper），返回 **403** `remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.`，已按约定停手未重试；token 未写入任何文件 / 报告 / `.git/config` / 日志。分支、commit 与 bundle 就绪，待 lead 补授予该仓库 Contents: Read and write 后 `git push` 即可。
