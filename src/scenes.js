@@ -998,6 +998,9 @@ const DOCK_ITEMS = [
   { key: 'sword', name: '择一剑' },
   { key: 'realm', name: '寻信物' },
 ];
+/* 渡劫四事的唯一口径：与底栏 4 颗进度点同源；藏经阁/迷雾森林不计入门槛。 */
+const TRIB_PLACES = DOCK_ITEMS.map((it) => it.key);
+const TRIB_NEED = TRIB_PLACES.length;
 
 function updateDock() {
   const rank = document.getElementById('dock-rank');
@@ -4588,7 +4591,6 @@ function bindRealm() {
 }
 
 /* 渡劫台 · 三问，然后雷 */
-const PLACES = ['gate', 'alchemy', 'sword', 'realm', 'library', 'forest'];
 const TRIB = { step: 0, bonus: 0, answers: [] };
 
 const rankOf = (meritOrState) =>
@@ -4607,8 +4609,8 @@ function tribulationChance() {
 
 function panelTribulation() {
   const l = life.ensure(state);
-  const doneCount = PLACES.filter((k) => state.done[k]).length;
-  const need = 4;
+  const doneCount = TRIB_PLACES.filter((k) => state.done[k]).length;
+  const need = TRIB_NEED;
   const dao = life.daoOf(state);
   const DAO_GATE = 150; // 距金丹（180）只差三十，才算"临门一脚"；早三十年能站上台，不用熬到八十岁
   const names = {
@@ -4654,13 +4656,13 @@ function panelTribulation() {
       <button class="btn ghost" id="again">重入轮回</button>`;
   }
   if (doneCount < need || dao < DAO_GATE) {
-    const missing = PLACES.filter((k) => !state.done[k]);
+    const missing = TRIB_PLACES.filter((k) => !state.done[k]);
     return `<div class="panel-title">渡劫台 · 还差一点</div>
       ${panelBanner('keyart-c', 132, '50% 30%')}
       <div class="panel-text">${
         doneCount < need
           ? `台上不问你做了多少，只问你走完没有。至少要走完 ${need} 处，你还差 ${need - doneCount} 处。`
-          : '四处都走完了。可你还没站到破镜跟前，这一级台阶，踩不上去。'
+          : `${need} 处都走完了。可你还没站到破镜跟前，这一级台阶，踩不上去。`
       }</div>
       ${doneCount < need ? `<ul class="pending">${missing.map((p) => `<li>${names[p]}</li>`).join('')}</ul>` : ''}
       <div class="panel-text" style="margin-top:10px;opacity:.72">道行 ${dao} / ${DAO_GATE}${
@@ -5935,7 +5937,7 @@ function panelSeclude() {
         : '，选哪一档都会坐化在洞里'
     }。</div>
     <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
-      <input id="sec-custom" type="number" min="1" max="60" placeholder="几年" style="width:74px;background:transparent;border:1px solid rgba(232,201,138,.28);color:#f5e7c6;border-radius:6px;padding:6px 8px;font-family:inherit;font-size:13px" />
+      <input id="sec-custom" type="number" min="1" max="60" placeholder="几年" style="width:74px;min-height:44px;box-sizing:border-box;background:transparent;border:1px solid rgba(232,201,138,.28);color:#f5e7c6;border-radius:6px;padding:6px 8px;font-family:inherit;font-size:13px" />
       <button class="btn ghost" id="sec-go">按这个年数闭</button>
     </div>
     <button class="btn ghost" data-close>算了（Esc）</button>`;
@@ -9586,13 +9588,13 @@ function renderUpcoming() {
     rows.push({ t: '甲子潮汐', v: `还有 ${n} 年`, soon: n <= 5, k: n, goto: 'world' });
   }
   // 渡劫台：走完四处、道行到了，才轮得到你站上去
-  const doneN = PLACES.filter((k) => state.done[k]).length;
+  const doneN = TRIB_PLACES.filter((k) => state.done[k]).length;
   const dao = life.daoOf(state);
-  const tribReady = doneN >= 4 && dao >= 150 && !(state.tribulation && state.tribulation.ok);
+  const tribReady = doneN >= TRIB_NEED && dao >= 150 && !(state.tribulation && state.tribulation.ok);
   if (!state.tribulation) {
     rows.push({
       t: '渡劫台',
-      v: tribReady ? '可以上台了' : `走完 ${doneN}/4 处 · 道行 ${dao}`,
+      v: tribReady ? '可以上台了' : `走完 ${doneN}/${TRIB_NEED} 处 · 道行 ${dao}`,
       now: tribReady,
       dim: !tribReady,
       k: tribReady ? 0 : 99,

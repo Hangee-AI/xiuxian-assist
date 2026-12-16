@@ -17,10 +17,8 @@
 .tab,
 .bh-bag,
 .ar-test,
-#btn-year,
-#dock-dungeon,
+.dock-act,
 #dock-guide,
-#map-dock #walk-out,
 #back-map,
 #gal-btn,
 .pp-gift,
@@ -29,7 +27,19 @@
 .fr-go,
 .dir,
 .scroll,
-#opening-steps button {
+#opening-steps button,
+.cx-item,
+.alch-tab,
+.alch-gather,
+.alch-craft-btn,
+.alch-use,
+.alch-rec-foot .btn,
+.alch-head-row .btn,
+.alch-res-acts .btn,
+.realm-link,
+.fate-gitem .btn,
+.bp-fate-btn,
+.fr-name input {
   min-height: 44px;
 }
 
