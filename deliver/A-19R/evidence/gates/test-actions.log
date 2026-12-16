@@ -1,0 +1,93 @@
+
+== Ⅰ. 结构：六种年度行动 · 最多三选一 · 每个选项写清结果 ==
+PASS Ⅰ-1 行动顺序 · got=["seclude","travel","visit","work","explore","rest"]
+PASS Ⅰ-2 seclude 名称 · 静修
+PASS Ⅰ-2 travel 名称 · 游历
+PASS Ⅰ-2 visit 名称 · 访友
+PASS Ⅰ-2 work 名称 · 营生
+PASS Ⅰ-2 explore 名称 · 探秘境
+PASS Ⅰ-2 rest 名称 · 休养
+PASS Ⅰ-3 actionList 返回六种 · got=6
+PASS Ⅰ-4 每种行动都有消耗/收益/风险/事件池 · seclude:1 年寿元/静修池（闭关 / 抄经 / 修器） | travel:1 年寿元/游历池（山道见闻 / 坊市 / 路上事件） | visit:1 年寿元/访友池（人物走访 / 心事同行 / 巡山） | work:1 年寿元/营生池（宗门差事 / 教课 / 坊市 / 守夜 / 卖丹） | explore:1 年寿元（小玩法入口另计）/秘境池（后山 / 剑冢 / 后山秘境） | rest:1 年寿元/休养池（睡眠 / 养伤 / 服丹 / 调息）
+PASS Ⅰ-5 任意行动最多三选一 · got=3
+PASS Ⅰ-6 每个选项都有名称与结果预览
+PASS Ⅰ-7 预览写清消耗或入口（“耗 N 年”/“进入”）
+PASS Ⅰ-8 每项行动都至少三个可选项 · seclude:3 travel:3 visit:3 work:3 explore:3 rest:3
+
+== Ⅰ-b. 条件选项：心事 / 同行 / 剑 / 丹 / 教课 ==
+PASS Ⅰ-b1 访友出现「同某人了结心事 / 与同行巡山」且仍 ≤3 · visit,patrol,chat
+PASS Ⅰ-b2 探秘境有剑时出现「剑冢练剑」 · herb,sword_drill,realm_gate
+PASS Ⅰ-b3 有丹方与丹时营生出现「卖丹」 · errand,teach,sell_dan
+PASS Ⅰ-b4 有丹时休养出现「服丹养身」 · sleep,recover,pill
+PASS Ⅰ-b5 条件变多后每项仍 ≤3 · seclude:3 travel:3 visit:3 work:3 explore:3 rest:3
+
+== Ⅱ. 结算：一年一结 · 做了什么/得到什么/付了什么 · 资源准确 ==
+PASS Ⅱ-1 seclude 结算成功 · seclude · 你在洞里坐了一年。
+PASS Ⅱ-2 seclude 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 seclude 结构齐全
+PASS Ⅱ-4 seclude 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 seclude 无 NaN/负数 · 
+PASS Ⅱ-1 travel 结算成功 · wander · 你空着手走了一圈，什么也没遇上。
+PASS Ⅱ-2 travel 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 travel 结构齐全
+PASS Ⅱ-4 travel 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 travel 无 NaN/负数 · 
+PASS Ⅱ-1 visit 结算成功 · visit · 你去看了一次阿芜。
+PASS Ⅱ-2 visit 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 visit 结构齐全
+PASS Ⅱ-4 visit 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 visit 无 NaN/负数 · 
+PASS Ⅱ-1 work 结算成功 · errand · 你替宗门跑了一年腿。
+PASS Ⅱ-2 work 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 work 结构齐全
+PASS Ⅱ-4 work 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 work 无 NaN/负数 · 
+PASS Ⅱ-1 explore 结算成功 · herb · 你在后山采了两株药。
+PASS Ⅱ-2 explore 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 explore 结构齐全
+PASS Ⅱ-4 explore 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 explore 无 NaN/负数 · 
+PASS Ⅱ-1 rest 结算成功 · sleep · 你睡了一年。
+PASS Ⅱ-2 rest 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 rest 结构齐全
+PASS Ⅱ-4 rest 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 rest 无 NaN/负数 · 
+PASS Ⅱ-6 抄经落在账上（悟变化与结算一致） · wu 0→2 · got=悟 +2
+PASS Ⅱ-7 修器扣灵石并加悟 · lingshi=14 · got=悟 +2 · paid=寿元 -1 年 · 灵石 -6
+PASS Ⅱ-8 跑腿道行 +8 · 灵石 +6 · 道行 +8 · 灵石 +6 · got=道行 +8 · 灵石 +6
+PASS Ⅱ-9 睡一年：heal=true 且写明气血回满 · heal=true · got=气血回满
+PASS Ⅱ-10 服丹：寿元上限增加、丹减少 · span 80→86 · 丹=0 · got=寿元上限 +6 年
+PASS Ⅱ-11 探秘境有秘境小玩法入口 · sword_pick->sword,realm_gate->realm
+PASS Ⅱ-12 小玩法入口不占本年（另计） · entry={"panel":"sword","label":"剑冢"} year=16→16
+PASS Ⅱ-13 高阶行动按光阴倍数结算 · flow=2 · year+2 · preview=耗 2 年 · 悟 +4 · 22% 抄岔（悟 -1）
+PASS Ⅱ-14 游历带路上事件池 · eventPool=map
+PASS Ⅱ-15 非法行动/选项返回失败且不改档
+
+== Ⅲ. 失败不清空进度：只损资源 / 伤 / 光阴，不重置这一世 ==
+PASS Ⅲ-1 后山遇袭仍有药、受伤、折寿但不重置 · did=你在后山石缝里撞见一双眼睛，连滚带爬下了山。 · got=灵石 +4 · 药 +1 · paid=寿元 -3 年 · 受伤：后山擦伤
+PASS Ⅲ-2 抄岔只折悟，不清进度 · paid=寿元 -1 年 · got=悟 +2
+PASS Ⅲ-3 守夜出事：只折光阴、空手，不清进度 · year 22→24 · paid=寿元 -2 年
+PASS Ⅲ-4 打杂被扣一半仍拿到工钱且不重置 · lingshi=40→41 · got=灵石 +1
+
+== Ⅳ. 首年默认推荐「测灵根 / 游历」与老档兼容 ==
+PASS Ⅳ-1 首年无灵根推荐游历/测灵根 · travel · 测灵根 / 游历 · 先去广场测灵根；也可以先出门游历一年。
+PASS Ⅳ-2 底栏把推荐行动标出来
+PASS Ⅳ-3 老档可直接用年度行动 · year=32 · 你睡了一年。
+PASS Ⅳ-4 旧 yearChoices / pickYear 未破坏 · choices=mend,trade,sleep
+
+== Ⅴ. 多种子：每种行动 ≥3 种结果，全程无 NaN / 负数 / 越界 ==
+PASS Ⅴ-1 seclude 至少 3 种结果 · 8 种 · 你在洞里坐了2 年。 / 你抄了一夜经，天亮前把最后一卷压好了。 / 你修了一年的家伙，指节磨出了新茧。
+PASS Ⅴ-1 travel 至少 3 种结果 · 9 种 · 你走到半山腰，听一个过路人讲了一下午旧事。 / 你下山换了一趟东西，捎回两株药。 / 你替人捎了一趟信，半路被雨截住。
+PASS Ⅴ-1 visit 至少 3 种结果 · 23 种 · 你去看了一次石翁。 / 你在广场听陈执事说了半晌话。 / 你替人递了一趟话。
+PASS Ⅴ-1 work 至少 3 种结果 · 4 种 · 你替宗门跑了一年腿。 / 你替人守了一夜。 / 你在坊市打了一年杂。
+PASS Ⅴ-1 explore 至少 3 种结果 · 3 种 · 你在后山采了两株药。 / 你在后山转了半日，只找到一株药。 / 你在后山石缝里撞见一双眼睛，连滚带爬下了山。
+PASS Ⅴ-1 rest 至少 3 种结果 · 5 种 · 你睡了2 年。 / 你静坐调息了一年。 / 你在窗前静坐了一年。
+PASS Ⅴ-2 多种子全程状态合法 · 640 次结算全部合法
+
+== Ⅵ. 可复现（同 seed 同结果） ==
+PASS Ⅵ-1 同 seed 两次结果一致 · got={"did":"你在后山采了两株药。","got":["药 +2"],"paid":["寿元 -1 年"],"year":17,"lingshi":30}
+PASS Ⅵ-2 换 seed 结果会变（随机确实生效） · 3 种结果
+
+================ 汇总 ================
+===== 75 PASS / 0 FAIL =====
+年度行动验收通过。

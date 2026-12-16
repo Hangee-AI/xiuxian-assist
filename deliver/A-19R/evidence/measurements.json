@@ -1,0 +1,302 @@
+{
+  "baseline": {
+    "bundle": "/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/LX-INT/LX-INT.bundle",
+    "bundle_sha256": "2eed9840eab1f4fcb30e08ea476eee95657e4f451e998a4a2d75317fcb0982a6",
+    "branch": "lingxu/integration",
+    "head": "b2b94d17c5723c016c7d164fce8be87b2985080a",
+    "audit_branch": "deliver/A-19R",
+    "node": "v22.23.4",
+    "chrome": "157.0.8103.38",
+    "repo_git_status_clean_before_delivery": true
+  },
+  "gates": {
+    "validate-content": {
+      "exit": 0,
+      "summary": "ERROR 0 · WARN 2"
+    },
+    "test-ledger": {
+      "exit": 0,
+      "summary": "222 PASS / 0 FAIL"
+    },
+    "test-duel": {
+      "exit": 0,
+      "summary": "115 PASS / 0 FAIL"
+    },
+    "test-alchemy": {
+      "exit": 0,
+      "summary": "125 PASS / 0 FAIL"
+    },
+    "test-codex": {
+      "exit": 0,
+      "summary": "80 PASS / 0 FAIL"
+    },
+    "test-shijing": {
+      "exit": 0,
+      "summary": "125 PASS / 0 FAIL"
+    },
+    "test-actions": {
+      "exit": 0,
+      "summary": "75 PASS / 0 FAIL"
+    },
+    "test-first-hour": {
+      "exit": 0,
+      "summary": "PASS 88 · FAIL 0 · WARN 1 (Ⅲ-7 陈执事记忆点在自然排期里不可靠)"
+    },
+    "test-endings": {
+      "exit": 0,
+      "summary": "41 PASS / 0 FAIL"
+    },
+    "test-save": {
+      "exit": 0,
+      "summary": "15 PASS / 0 FAIL"
+    },
+    "check-chain": {
+      "exit": 0,
+      "summary": "OK 剑狱账只多一行、runs 只 +1"
+    }
+  },
+  "browser_environment": {
+    "build": "temp copy /tmp/lxrun from integration HEAD; scripts/build-dev.mjs, build-viewer-test.mjs, build-shijing.mjs, build-yujian.mjs, build-petal2d.mjs, build-pixelfx.mjs; served at 127.0.0.1:5399; no repo source changed",
+    "missing_snapshot_assets": "public/assets only contains 30 scenes/*-v3 files; old asset paths, assets/pano, assets/npc, assets/cg, assets/video, fonts 404; placeholder scenes; pageerror 0",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ]
+  },
+  "walkthrough": {
+    "G-01_six_actions": {
+      "1440": "all 6 dock actions open panel with 3 enabled options, no overflow",
+      "390": "all 6 open, 3 enabled options, scrollWidth=390",
+      "actual_action": "seclude -> year 42->43, no pageerror",
+      "screenshots": [
+        "11-g01-seclude-1440.jpg",
+        "11-g01-seclude-390.jpg"
+      ]
+    },
+    "G-02_duel": {
+      "entry": "?scene=map&panel=sword -> #sword-duel",
+      "rounds": "1/5 -> 2/5 works 1440/390; 6 actions enabled; no overflow",
+      "screenshot": "18-duel-start-1440.jpg,19-duel-round-390.jpg"
+    },
+    "G-03_alchemy_fu": {
+      "dan": "select recipe -> 4 heat -> result success (疗伤丹 下品 ×1, crafts 1/16)",
+      "fu": "?panel=fu tab fu -> select 护身符 -> 文火 -> result 护身符 下品 ×1 (2/16)",
+      "old_law": "old save panel fu shows 旧法 box: 开旧炉/旧法画符/土法制符",
+      "screenshots": [
+        "40-alchemy-heat-1440.jpg",
+        "41-alchemy-result-1440.jpg",
+        "43-fu-result-1440.jpg"
+      ]
+    },
+    "G-04_backhill": {
+      "realm_panel": "realm-appendix expands; realm-shijing -> /shijing.html?from=realm#back",
+      "shijing": "loads, btn-explore opens 后山秘境·寻物试炼 overlay; no pageerror; scrollWidth=390",
+      "realm_backhill_spot": "?scene=realm spot '后山 · 三界门径' -> /shijing.html?from=scenes#back",
+      "screenshots": [
+        "14-realm-appendix-1440.jpg",
+        "15-shijing-1440.jpg",
+        "17-shijing-explore-click-1440.jpg",
+        "15-shijing-390.jpg"
+      ]
+    },
+    "G-10_codex": {
+      "codex": "317 total (旧册244+新玩法73); codex item click fills #cx-detail; counts match",
+      "achievements": "60 achievements panel; 翻百册 link switches to codex",
+      "screenshot": "dl-codex-1440.jpg"
+    },
+    "G-12_legacy": {
+      "old_save": "craft paths dan/fu, known 5 recipes, made/tries, items, done.fu preserved; panel craft shows old recipes with 炼 enabled (no '没有这个配方'); library shows 旧法·看符谱; panel fu shows 旧法画符 -> fu-old; fu-open consumes 2 years",
+      "fresh_save": "no old-law box in alchemy/fu/bio skill",
+      "screenshots": [
+        "90-bio-skill-old-1440.jpg",
+        "91-bio-skill-fresh-1440.jpg"
+      ]
+    },
+    "G-12B_index_appendix": {
+      "title_menu": [
+        "启航",
+        "后山秘境",
+        "命簿",
+        "存档",
+        "设置",
+        "说明",
+        "制作名单"
+      ],
+      "menu-dungeon": 0,
+      "about_appendix": "details expands; link 入剑狱残卷（附录） -> ./dungeon.html?from=index",
+      "realm_appendix": "realm-dungeon iframe /dungeon.html?from=lingxu2d&embed=1; realm-petal iframe /petal2d.html?from=lingxu2d&embed=1; both non-empty",
+      "screenshots": [
+        "30-title-1440.jpg",
+        "32-about-appendix-1440.jpg",
+        "45-dungeon-iframe-1440.jpg"
+      ]
+    },
+    "J-00_yujian": {
+      "direct_url": "/yujian.html loads ready=true at 1440 and 390; pageerror 0; canvas 1440x900 / 390x844; scrollWidth 390; keys 1-5 and UI present",
+      "landing": "pause+landNow+sim -> cgPhase show -> navigation to /shijing.html?from=yujian#back; lingxu.save.v1 sentinel unchanged",
+      "ui_entry": "none in index/scenes/pano/shijing (grep yujian = 0 outside yujian files/build scripts/reports)",
+      "screenshots": [
+        "33-yujian-1440.jpg",
+        "33-yujian-390.jpg",
+        "81-yujian-cg-show-1440.jpg"
+      ]
+    }
+  },
+  "old_save_migration": {
+    "fixtures": [
+      "save-old-121f633.json (pre-G era, saveVersion=1, old craft paths/known/mats/made/tries/done.fu/ledger/ledgerDone/ledgerLost, no life.alchemy)",
+      "save-preint-6b39f85.json (pre-integration G-12B)"
+    ],
+    "title": "read save summary: 第 42 年 · 女 · 灵根 ... · 寿元 80 · 账上 7 行; continue -> panorama.html then back -> scenes.html?scene=map year 42",
+    "preserved": [
+      "craft.paths dan/fu",
+      "craft.known 7 keys",
+      "craft.made {dan:3,fu:2}",
+      "craft.tries {dan:6,fu:4}",
+      "bag.charm=3",
+      "items p_huiqi:2,t_zhenhun:1",
+      "ledger 3 entries",
+      "ledgerDone lg_old_done",
+      "ledgerLost lg_old_lost",
+      "fateCard fuyuan",
+      "done.fu legacy done",
+      "old custom fuOld/craftOld"
+    ],
+    "after_action_and_reload": {
+      "year": 43,
+      "saveVersion": 2,
+      "craftPaths": [
+        "dan",
+        "fu"
+      ],
+      "known": 7,
+      "ledger": 2,
+      "items": {
+        "p_huiqi": 2,
+        "t_zhenhun": 1
+      },
+      "alchemyCrafts": 0
+    },
+    "codex_v1": {
+      "display": "旧册 5/244 · 去重 5/190; 全册 7/317 · 去重 7/263",
+      "preserved": [
+        "paths dan,fu",
+        "recipes r_huiqi,r_ninglu",
+        "people chen"
+      ]
+    },
+    "panel_scan": {
+      "panels": 28,
+      "undefined_or_NaN_hits": 0,
+      "old_save": "clean",
+      "fresh_save": "clean"
+    },
+    "screenshots": [
+      "21-old-map-1440.jpg",
+      "22-old-fuold-1440.jpg",
+      "23-old-ledger-1440.jpg"
+    ]
+  },
+  "first_hour": {
+    "seeds": [
+      {
+        "seed": 101,
+        "viewport": "1440x900",
+        "steps": 288,
+        "end_year": 76,
+        "cards": 26,
+        "distinct_titles": 26,
+        "dups": {},
+        "all_gray": [],
+        "stuck": null,
+        "settlement_issues": 0,
+        "pageerrors": 0
+      },
+      {
+        "seed": 202,
+        "viewport": "1440x900",
+        "steps": 227,
+        "end_year": 76,
+        "cards": 21,
+        "distinct_titles": 21,
+        "dups": {},
+        "all_gray": [],
+        "stuck": null,
+        "settlement_issues": 0,
+        "pageerrors": 0
+      },
+      {
+        "seed": 303,
+        "viewport": "390x844",
+        "steps": 228,
+        "end_year": 76,
+        "cards": 21,
+        "distinct_titles": 21,
+        "dups": {},
+        "all_gray": [],
+        "stuck": null,
+        "settlement_issues": 0,
+        "pageerrors": 0
+      }
+    ],
+    "note": "all action cycles enabled; no disabled-option cards; year-result bounding box within viewport both 1440/390"
+  },
+  "p2_measurements": {
+    "mobile_dock_act_height_px": 40,
+    "mobile_dock_act_css_evidence": [
+      "scenes.html:1264 min-height 42px",
+      "scenes.html:2608-2612 .dock-act min-height 40px (later override)",
+      "src/scenes-mobile-fix.css selector list lines 14-33 lacks .dock-act"
+    ],
+    "mobile_vital_overlap_px": 0,
+    "mobile_scenes_mobile_fix_css_loaded": true,
+    "stale_css_selectors": [
+      "src/scenes-mobile-fix.css:20 #btn-year",
+      "src/scenes-mobile-fix.css:21 #dock-dungeon",
+      "src/scenes-mobile-fix.css:23 #map-dock #walk-out"
+    ],
+    "firstrun_min_tap_px": {
+      "1440": null,
+      "390": {
+        "firstrun": 40,
+        "fate": 39
+      }
+    },
+    "old_save_trib_display": "走完 5/4 处 (src/scenes.js:4394 PLACES 6 keys, src/scenes.js:9396 hardcoded 4)"
+  },
+  "h03_assets": {
+    "v3_files": 30,
+    "source_references": 0,
+    "current_title_refs": [
+      "index.html:179 assets/scenes/gate-v2.jpg",
+      "index.html:180 assets/scenes/gate-lite.webp"
+    ],
+    "current_scene_img_refs": [
+      "src/scenes.js:60 gate.jpg",
+      "src/scenes.js:73 sect-map-hi.jpg",
+      "src/scenes.js:93 plaza.jpg",
+      "src/scenes.js:101 library.jpg",
+      "src/scenes.js:109 forest.jpg",
+      "src/scenes.js:117 alchemy.jpg",
+      "src/scenes.js:124 sword.jpg",
+      "src/scenes.js:132 realm.jpg",
+      "src/scenes.js:143 tribulation.jpg",
+      "src/scenes.js:152 fu.jpg",
+      "src/scenes.js:161 zhen.jpg",
+      "src/scenes.js:170 shop.jpg"
+    ],
+    "report_note": "docs/handoff/REPORT_H-03.md:113 前端接入未做"
+  },
+  "j00_entry": {
+    "ui_entry_refs": 0,
+    "index_secondary_buttons": [
+      "后山秘境",
+      "命簿",
+      "存档",
+      "设置",
+      "说明",
+      "制作名单"
+    ],
+    "report_note": "docs/handoff/REPORT_J-00.md:147 待拍板 入口"
+  }
+}
