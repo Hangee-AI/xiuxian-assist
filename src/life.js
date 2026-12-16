@@ -4675,16 +4675,20 @@ export function ledgerEventFor(state, sceneId) {
 
 /* 因果的开头不能全靠抽签。一世里一条账都开不了头，账本就是空的，
  * 后面「到期、回响、了结」三套东西全没处落。
- * 二十四周岁起，每五年一定摆一件开头在面前；六条都见过就停。
- * 间隔从七年收到五年，是因为六条链排在一条队里：七年的排队到第六十岁
- * 才轮得上最后一条，很多人活不到那时候。
+ * 二十四周岁起，每三年一定摆一件开头在面前；全部见过就停。
+ * 间隔从七年收到三年，是因为四十二条链排在一条队里：五年的队排到最后
+ * 一条要一百八十多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
  * 只借一次抽卡位：同一年给了这一条，就不再给第二条。 */
-export const LEDGER_OPENER_GAP = 5;
+export const LEDGER_OPENER_GAP = 3;
 export function ledgerOpenerFor(state, sceneId) {
   const l = ensure(state);
   if (!Array.isArray(l.ledger)) l.ledger = [];
   const seenN = LEDGER_OPENERS.filter((e) => l.seen[e.id]).length;
   if (seenN >= LEDGER_OPENERS.length) return null;
+  // 账本同时挂太多笔，到期回响会排成一条长队，把后面的开头和别的内容
+  // 全堵在门口（A-17 实测：开链 20 条后，新的链开头到 100 岁后才露头）。
+  // 手上未了结的账先压到 8 笔以内，再开新的。
+  if ((l.ledger || []).length >= 8) return null;
   const due = 22 + seenN * LEDGER_OPENER_GAP;
   if (l.year < due) return null;
   if (l.openerAt === l.year) return null;
@@ -4698,7 +4702,21 @@ export function ledgerOpenerFor(state, sceneId) {
   // 先给「这一场地方正好」的那条；过了两年还没碰上，就哪儿都算数
   const fit = open.filter((e) =>
     e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId || l.year >= due + 2);
-  const card = (fit.length ? fit : open)[0];
+  const sorted = fit.length ? fit : open;
+  // 固定队首会让每一世都只看见同一条前缀，42 条链里后 20 条永远轮不到
+  // （A-17：22 条一次未见、首见 132–195 岁）。前三条仍按地方给，保住
+  // 首小时三处记忆点；之后每条命从整条队列的随机一处开始轮。
+  const firstIdx = LEDGER_OPENERS.indexOf(fit[0] ?? open[0]);
+  let card = sorted[0];
+  if (firstIdx >= 3) {
+    // 轮的时候不再按「这一场地方正好」筛：开头卡的头图本来就用当前场景，
+    // 地点只影响先给谁；筛下去会让 plaza/map 系的链到死都排不上。
+    if (l.openerRot == null) l.openerRot = Math.floor(Math.random() * LEDGER_OPENERS.length);
+    const N = LEDGER_OPENERS.length;
+    const rot = l.openerRot % N;
+    const rank = (e) => (LEDGER_OPENERS.indexOf(e) - rot + N) % N;
+    card = [...open].sort((a, b) => rank(a) - rank(b))[0];
+  }
   l.openerAt = l.year;
   l.seen[card.id] = 1;
   l.seenYear = l.seenYear || {};
@@ -5002,6 +5020,18 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
+  // 0.1) 章节签名卡：到了这一岁就摆在面前，一世只来一次。
+  //      排在主线与链开头之前：ch1_coal 是首小时三处记忆点之一，
+  //      放进主线/账本后面会被挤到七老八十（A-17 实测 80 岁首见）。
+  const chapterCard = chapterCardFor(state);
+  if (chapterCard) return chapterCard;
+
+  // 0.66) 因果开头：排在主线之前，但在章节签名卡之后。
+  //       原先排在择路、名单、账本到期之后（0.668），一世只抽三四十次卡，
+  //       42 条链的后 20 条到死都排不上（A-17：22 条链开头一次未见）。
+  const opener = ledgerOpenerFor(state, sceneId);
+  if (opener) return opener;
+
   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
   const beat = nextBeat(state);
   if (beat) {
@@ -5031,10 +5061,7 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
-  // 0.1) 每一章的签名场景：到了这一岁，它一定摆在面前。一世只来一次。
-  //      主线幕优先，它只在幕与幕之间插进来，不跟随机池抢骰子。
-  const chapterCard = chapterCardFor(state);
-  if (chapterCard) return chapterCard;
+  // 0.1) 章节签名卡见 0.1（已挪到主线之前）。
 
   // 0.11) 愿到期，或已经做成：给一个明确的了断。
   //       排在一章之内、随机奇遇之前——愿是这一世的骨头，不该等运气。
@@ -5122,11 +5149,6 @@ export function drawEvent(state, sceneId, force = false) {
     return dueCard;
   }
 
-  // 0.668) 因果开头：到期就摆到面前，不再跟整池抢。
-  //        账本三件事（开头、回响、了结）里，缺了开头后面全是空的。
-  const opener = ledgerOpenerFor(state, sceneId);
-  if (opener) return opener;
-
   // 0.5) 机缘由 craft.drawPathCard 在转场时给（同一件事不做两处）
 
   let card = null;
@@ -5156,10 +5178,12 @@ export function drawEvent(state, sceneId, force = false) {
     if (own.length && (!seenAny || Math.random() < 0.72)) card = pick(own);
   }
 
-  // 0.85+) 第二幕：二十六到五十二岁，主线、章节、山门、愿、命里人、出身/灵根
+  // 0.85+) 第二幕：二十六到七十五岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
-  if (!card && l.year >= 26 && l.year <= 55) {
+  //        A-17：26–52 岁一世只抽到 2.8 张卡，252 张 a2 一家 235 张没露面。
+  //        窗口从 55 放到 75（a2e3 的 50–80、a2e6 的 52–80 才排得进来）。
+  if (!card && l.year >= 26 && l.year <= 75) {
     const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
     // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
     const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
