@@ -1,0 +1,611 @@
+{
+ "codex": {
+  "steps": [
+   {
+    "label": "分类展开（众生）",
+    "found": true,
+    "tag": "SUMMARY",
+    "id": "",
+    "cls": "",
+    "text": "众生 人物志上说过话的人，换一世也认得 0 / 27",
+    "x": 195,
+    "y": 422,
+    "w": 316,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": true
+   },
+   {
+    "label": "图鉴条目 1",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "cx-item",
+    "text": "???",
+    "x": 58,
+    "y": 422,
+    "w": 38,
+    "h": 34,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "cls": "cx-detail on",
+     "text": "???\n未解锁\n众生 · 还没收录\n在各场景遇见此人并打开人"
+    }
+   },
+   {
+    "x": 149,
+    "y": 442,
+    "w": 38,
+    "h": 34,
+    "visualBottom": 439,
+    "hitIsSelf": true,
+    "hitTag": "BUTTON",
+    "hitCls": "cx-item",
+    "text": "???",
+    "label": "图鉴条目 2（视觉下缘外 3px · 透明命中区）",
+    "after": {
+     "cls": "cx-detail on",
+     "text": "???\n未解锁\n众生 · 还没收录\n在各场景遇见此人并打开人"
+    }
+   },
+   {
+    "label": "分类展开（方术）",
+    "found": true,
+    "tag": "SUMMARY",
+    "id": "",
+    "cls": "",
+    "text": "方术 亲手炼成过的方子（丹·符·阵·邪门） 0 / 36",
+    "x": 195,
+    "y": 422,
+    "w": 316,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": true
+   },
+   {
+    "label": "关闭（收起）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "收起（Esc）",
+    "x": 117,
+    "y": 422,
+    "w": 145,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": false
+   }
+  ]
+ },
+ "alchemy": {
+  "steps": [
+   {
+    "label": "页签：制符 · 画符",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "alch-tab",
+    "text": "制符 · 画符",
+    "x": 276,
+    "y": 190,
+    "w": 154,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": "制符 · 画符"
+   },
+   {
+    "label": "页签：丹道 · 炼丹",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "alch-tab",
+    "text": "丹道 · 炼丹",
+    "x": 114,
+    "y": 190,
+    "w": 154,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": "丹道 · 炼丹"
+   },
+   {
+    "label": "选这方 · 看火候",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn gold",
+    "text": "选这方 · 看火候",
+    "x": 278,
+    "y": 422,
+    "w": 126,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": true
+   },
+   {
+    "label": "← 换一张方子",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "← 换一张方子",
+    "x": 100,
+    "y": 198,
+    "w": 111,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": true
+   },
+   {
+    "label": "关闭（收起）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "收起（Esc）",
+    "x": 117,
+    "y": 697,
+    "w": 145,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": false
+   }
+  ]
+ },
+ "fu": {
+  "steps": [
+   {
+    "label": "页签：丹道 · 炼丹",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "alch-tab",
+    "text": "丹道 · 炼丹",
+    "x": 114,
+    "y": 261,
+    "w": 154,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "pid": "alchemy",
+     "on": "丹道 · 炼丹"
+    }
+   },
+   {
+    "label": "页签：制符 · 画符",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "alch-tab",
+    "text": "制符 · 画符",
+    "x": 276,
+    "y": 190,
+    "w": 154,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "pid": "alchemy",
+     "on": "制符 · 画符"
+    }
+   },
+   {
+    "label": "符方按钮（缺料）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "缺料",
+    "x": 313,
+    "y": 422,
+    "w": 56,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "pid": "alchemy",
+     "disabled": true
+    }
+   },
+   {
+    "label": "采药（一年）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost alch-gather",
+    "text": "符山取材（一年）",
+    "x": 203,
+    "y": 347,
+    "w": 294,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "toast": "取材 · 药×1、兽皮×1、兽血×1、黄纸×1",
+     "year": 17
+    },
+    "before": {
+     "year": 16
+    }
+   },
+   {
+    "label": "关闭（收起）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "收起（Esc）",
+    "x": 117,
+    "y": 697,
+    "w": 145,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": false
+   }
+  ]
+ },
+ "realm": {
+  "steps": [
+   {
+    "label": "门边捡石头（一年）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "realm-mat",
+    "cls": "realm-link",
+    "text": "门边捡石头（一年）",
+    "x": 95,
+    "y": 479,
+    "w": 117,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "toast": "取到 寒髓。",
+     "year": 18,
+     "panelOpen": true
+    },
+    "before": {
+     "year": 17
+    }
+   },
+   {
+    "label": "退出（关闭）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "btn ghost",
+    "text": "退出",
+    "x": 301,
+    "y": 422,
+    "w": 82,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": false
+   },
+   {
+    "found": true,
+    "tag": "BUTTON",
+    "id": "realm-shijing",
+    "cls": "realm-link",
+    "text": "入后山秘境 · 寻物试炼",
+    "x": 102,
+    "y": 433,
+    "w": 130,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "label": "入后山秘境 · 寻物试炼",
+    "after": {
+     "url": "http://127.0.0.1:5410/shijing.html?from=realm"
+    }
+   },
+   {
+    "found": true,
+    "tag": "BUTTON",
+    "id": "realm-duel",
+    "cls": "realm-link",
+    "text": "后山寻物 · 守灵试炼（斗法）",
+    "x": 267,
+    "y": 433,
+    "w": 168,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "label": "后山寻物 · 守灵试炼（斗法）",
+    "after": {
+     "panelOpen": false,
+     "duelOpen": true
+    }
+   },
+   {
+    "found": true,
+    "tag": "BUTTON",
+    "id": "realm-dungeon",
+    "cls": "realm-link",
+    "text": "剑狱残卷 · 独立附录",
+    "x": 107,
+    "y": 500,
+    "w": 117,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "label": "剑狱残卷 · 独立附录",
+    "after": {
+     "iframe": true
+    }
+   },
+   {
+    "found": true,
+    "tag": "BUTTON",
+    "id": "realm-petal",
+    "cls": "realm-link",
+    "text": "风回原 2D · 冻结实验",
+    "x": 244,
+    "y": 500,
+    "w": 126,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "label": "风回原 2D · 冻结实验",
+    "after": {
+     "iframe": true
+    }
+   }
+  ]
+ },
+ "yujian": {
+  "steps": [
+   {
+    "label": "见闻册",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "btn-journal",
+    "cls": "tbtn",
+    "text": "见闻册",
+    "x": 38,
+    "y": 128,
+    "w": 51,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": true
+   },
+   {
+    "label": "合上 · J",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "btn-journal-close",
+    "cls": "j-close",
+    "text": "合上 · J",
+    "x": 312,
+    "y": 688,
+    "w": 78,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": false
+   },
+   {
+    "label": "音效开关",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "btn-audio",
+    "cls": "tbtn",
+    "text": "音效",
+    "x": 91,
+    "y": 128,
+    "w": 44,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "on": false,
+     "txt": "关"
+    }
+   },
+   {
+    "found": true,
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "sk",
+    "text": "1 九剑",
+    "x": 45,
+    "y": 810,
+    "w": 71,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "label": "技能 1（九剑）",
+    "before": {
+     "energy": "100"
+    },
+    "after": {
+     "energy": "100",
+     "cls": "sk"
+    }
+   },
+   {
+    "label": "交互提示（E 收集见闻）",
+    "found": true,
+    "tag": "BUTTON",
+    "id": "prompt",
+    "cls": "show",
+    "text": "E 收集见闻 · 山门牌坊",
+    "x": 195,
+    "y": 674,
+    "w": 174,
+    "h": 44,
+    "centerHit": true,
+    "edgeHits": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "allHit": true,
+    "after": {
+     "card": true,
+     "seen": "1/6",
+     "toast": ""
+    }
+   }
+  ]
+ },
+ "errors": []
+}
