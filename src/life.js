@@ -91,6 +91,14 @@ import { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK, wayPassive, bindWayHelpers } from
 import { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS } from './data_origin.js';
 import { SPIRIT_CARDS } from './data_spirit.js';
 import {
+  DUEL_RULES, DUEL_ACTIONS, DUEL_CHARM, DUEL_OPPONENTS, DUEL_OPPONENT_ORDER, DUEL_BY_ID,
+  DUEL_TRIGGER_POOLS, DUEL_TRIGGER_TEXT,
+} from './data_duel.js';
+import {
+  createCardDuel, duelActions as cardDuelActions, duelChoose as cardDuelChoose,
+  duelWinChance as cardDuelWinChance, duelIntentView as cardDuelIntentView,
+} from './duel_cards.js';
+import {
   GOALS,
   GOAL_PICK,
   GOAL_CARDS,
@@ -124,6 +132,7 @@ export { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine 
 export { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK };
 export { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS, SPIRIT_CARDS };
 export { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER };
+export { DUEL_RULES, DUEL_ACTIONS, DUEL_CHARM, DUEL_OPPONENTS, DUEL_OPPONENT_ORDER, DUEL_TRIGGER_POOLS, DUEL_TRIGGER_TEXT };
 
 // 心事总表 = 基础池 + 扩展池（M-02/M-03）；追加进各自 ext 文件即生效
 const MINDS = [...MINDS_BASE, ...MINDS_EXT, ...MINDS_EXT2, ...MINDS_EXT3, ...MINDS_EXT4, ...MINDS_EXT5, ...MINDS_EXT6, ...MINDS_EXT7, ...MINDS_EXT8, ...MINDS_EXT9];
@@ -268,6 +277,8 @@ export function newLife() {
     ledgerLost: {}, // 没等到的（id -> { year, why, name, note, kind }）
     /* 后山/剑狱打出来的东西，会折回这一年 */
     battle: { wins: 0, losses: 0, bestLayer: 0, lastAt: 0, seen: {} }, // 战绩：只记这一世
+    /* G-02 斗法：这一世打过几场、见过哪些对手。老档没有就补白纸。 */
+    duel: { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} },
     wounds: [], // 旧伤：{ id, name, at, until, pen, note }。闭关/渡劫都要先问它
     swordIntent: 0, // 剑意：赢出来的手上功夫，进渡劫、进事件
     /* 剑狱回山：dungeon.html 只在门外留一份 last.v1 记录，这里折成这一世的因果账。
@@ -460,6 +471,15 @@ export function ensure(state) {
   if (!l.battle || typeof l.battle !== 'object') l.battle = { wins: 0, losses: 0, bestLayer: 0, lastAt: 0, seen: {} };
   if (!l.battle.seen || typeof l.battle.seen !== 'object') l.battle.seen = {};
   for (const k of ['wins', 'losses', 'bestLayer', 'lastAt']) if (!Number.isFinite(+l.battle[k])) l.battle[k] = 0;
+  // G-02 斗法账：老档没这一栏，补一张白纸；坏值收回 0，不把 NaN 带进下一场。
+  if (!l.duel || typeof l.duel !== 'object' || Array.isArray(l.duel)) {
+    l.duel = { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} };
+  }
+  for (const k of ['runs', 'wins', 'losses', 'fled', 'lastAt']) {
+    l.duel[k] = Math.max(0, Math.round(Number(l.duel[k]) || 0));
+  }
+  if (typeof l.duel.lastFoe !== 'string') l.duel.lastFoe = '';
+  if (!l.duel.seen || typeof l.duel.seen !== 'object' || Array.isArray(l.duel.seen)) l.duel.seen = {};
   if (!Array.isArray(l.wounds)) l.wounds = [];
   if (!Number.isFinite(+l.swordIntent)) l.swordIntent = 0;
   if (!l.chapter || typeof l.chapter !== 'object') l.chapter = { n: 0, since: START_YEAR, done: {}, missed: {} };
@@ -1595,6 +1615,398 @@ export function duelSettle(state, outcome, foe = {}) {
     return { ok: false, line: '你输了。', wound, rank: swordRankOf(state) };
   }
   return { ok: false, line: '你收了剑，退了出来。', rank: swordRankOf(state) };
+}
+
+/* ============================== G-02 · 试炼·斗法 ==============================
+ * 3–5 回合轻量卡牌斗法：攻 / 守 / 借势 / 用符 / 服丹 / 退。
+ * 状态机在 duel_cards.js（纯函数）；这里负责从这一世的账里取人、落账、选对手。
+ * 旧的人命斗法 duelSettle 保留不动，宗门大比等旧路径照旧能走。 */
+
+function legacyDuelId(foe = {}) {
+  const kind = String(foe.kind || '');
+  const name = String(foe.name || '');
+  if (kind === 'demon' || /心魔/.test(name)) return 'inner_demon';
+  if (kind === 'bandit' || /劫|拦路|旧衣|山贼/.test(name)) return 'robber';
+  if (kind === 'grudge' || /仇|讨债/.test(name)) return 'grudge_avenger';
+  if (/同门|演武/.test(name)) return 'sect_mate';
+  if (/守塔|塔下/.test(name)) return 'tower_keeper';
+  if (/雷|劫云/.test(name)) return 'tribulation_guardian';
+  if (/剑灵|剑冢/.test(name)) return 'sword_spirit';
+  if (/守灵|后山|寻物/.test(name)) return 'realm_guardian';
+  if (/狼/.test(name)) return 'mountain_wolf';
+  if (/猿/.test(name)) return 'beast_ape';
+  if (/骨|傀/.test(name)) return 'bone_puppet';
+  return 'wandering_swordsman';
+}
+
+/** 取一个斗法对手：key 可以是对手 id、触发点（sword/grudge/road/realm/tribulation/demon/sect）、
+ *  或 'legacy'（配合 opts.legacyFoe 把旧事件 / 旧账上的 foe 翻译成新对手）。 */
+export function duelOpponentFor(state, key, opts = {}) {
+  const l = ensure(state);
+  let id = '';
+  if (key && typeof key === 'object') {
+    const base = { ...key };
+    if (!base.id) base.id = 'custom';
+    return base;
+  }
+  if (typeof key === 'string' && DUEL_BY_ID[key]) id = key;
+  else if (key === 'legacy' && opts.legacyFoe) id = legacyDuelId(opts.legacyFoe);
+  else if (typeof key === 'string' && DUEL_TRIGGER_POOLS[key]) {
+    const pool = DUEL_TRIGGER_POOLS[key];
+    const n = Math.max(0, Number(l.duel && l.duel.runs) || 0);
+    id = pool[n % pool.length];
+  } else {
+    id = (opts.opponentId && DUEL_BY_ID[opts.opponentId]) ? opts.opponentId : 'sect_mate';
+  }
+  const base = { ...(DUEL_BY_ID[id] || DUEL_BY_ID.sect_mate) };
+  if (opts.legacyFoe) {
+    if (opts.legacyFoe.name) base.name = String(opts.legacyFoe.name);
+    if (opts.legacyFoe.sub) base.sub = String(opts.legacyFoe.sub);
+    const amount = Math.max(1, Number(opts.legacyFoe.amount) || 1);
+    if (amount > 1) base.hp = Math.round(base.hp * Math.min(1.45, 1 + (amount - 1) * 0.15));
+  }
+  if (opts.name) base.name = String(opts.name);
+  if (opts.sub) base.sub = String(opts.sub);
+  return base;
+}
+
+/** 这一世此刻的斗法档案。scenes 会把 vitals 的 hp/hpMax 传进来；Node 里走同一套公式的近似值。 */
+export function duelProfile(state, overrides = {}) {
+  const l = ensure(state);
+  const sp = state.spirit || {};
+  const traits = Array.isArray(sp.traits) ? sp.traits : [];
+  const rank = rankOf(state);
+  const rankIdx = Math.max(0, RANKS.indexOf(rank));
+  const hpMaxBase = Math.round(
+    (Number(sp.gradeHp) || 100) + (Number(sp.purity) || 0) * 0.12
+    + (traits.some((t) => t && t.id === 'tipo') ? 18 : 0)
+    + (l.year < 20 ? 6 : 0)
+    + ((l.artBonus && l.artBonus.hp) || 0) + (l.lineageHp || 0) + (l.relicHp || 0)
+    + wayPassive(l).hp
+  );
+  const hpMax = Math.max(1, Math.round(Number(overrides.hpMax) || hpMaxBase));
+  const hp = overrides.hp != null ? Number(overrides.hp) : (l.hp != null ? Number(l.hp) : hpMax);
+  let pill = l.bag && l.bag.pill ? l.bag.pill : 0;
+  for (const [k, v] of Object.entries(l.items || {})) if (k.startsWith('p_') && v > 0) pill += v;
+  return {
+    name: overrides.name || l.name || '无名',
+    rankName: overrides.rankName || rank.name,
+    hp: Math.max(1, Math.min(hpMax, Math.round(Number.isFinite(hp) ? hp : hpMax))),
+    hpMax,
+    dao: daoOf(state),
+    swordIntent: l.swordIntent || 0,
+    rankIdx,
+    purity: Number(sp.purity) || 0,
+    element: sp.element || 'metal',
+    traits,
+    qiyun: traits.some((t) => t && t.id === 'qiyun'),
+    jiangu: traits.some((t) => t && t.id === 'jiangu'),
+    charm: (l.bag && l.bag.charm) || 0,
+    pill,
+  };
+}
+
+/** 开一场斗法：返回 duel 状态对象（可交给 duelStep 走回合，最后交 duelSettleCard 落账）。 */
+export function startDuel(state, keyOrDef, opts = {}) {
+  const def = (keyOrDef && typeof keyOrDef === 'object')
+    ? { ...keyOrDef }
+    : duelOpponentFor(state, keyOrDef, opts);
+  const profile = opts.profile || duelProfile(state, opts.profileOverrides || opts);
+  const keyStr = typeof keyOrDef === 'string' ? keyOrDef : '';
+  const trigger = opts.trigger
+    || (keyStr && DUEL_TRIGGER_POOLS[keyStr] ? keyStr : '')
+    || def.trigger || def.kind || 'manual';
+  return createCardDuel(profile, def, {
+    trigger,
+    title: opts.title,
+    text: opts.text,
+    maxRounds: opts.maxRounds,
+    opponentId: def.id,
+  });
+}
+
+export const duelActions = (duel) => cardDuelActions(duel);
+export const duelWinChance = (duel) => cardDuelWinChance(duel);
+export const duelIntentView = (duel) => cardDuelIntentView(duel);
+
+/** 出一式。只改 duel 对象，不碰 state；符/丹的消耗记在 duel.player 上，收场时一次扣清。 */
+export function duelStep(state, duel, actionId, opts = {}) {
+  return cardDuelChoose(duel, actionId, opts.rng || Math.random);
+}
+
+function consumeDuelResource(state, kind, n) {
+  const l = ensure(state);
+  let left = Math.max(0, Math.round(Number(n) || 0));
+  let taken = 0;
+  if (!left) return 0;
+  if (kind === 'charm') {
+    while (left > 0 && (l.bag.charm || 0) > 0) {
+      l.bag.charm -= 1;
+      left -= 1;
+      taken += 1;
+    }
+    return taken;
+  }
+  if (kind === 'pill') {
+    while (left > 0) {
+      if ((l.bag.pill || 0) > 0) {
+        l.bag.pill -= 1;
+        taken += 1;
+        left -= 1;
+        continue;
+      }
+      const key = Object.keys(l.items || {}).find((k) => /^p_/.test(k) && (l.items[k] || 0) > 0);
+      if (!key) break;
+      l.items[key] -= 1;
+      if (l.items[key] <= 0) delete l.items[key];
+      taken += 1;
+      left -= 1;
+    }
+    return taken;
+  }
+  return 0;
+}
+
+function applyDuelReward(state, def, meta, outcome) {
+  const bits = [];
+  const changed = { lingshi: 0, swordIntent: 0, merit: 0, wu: 0, karma: 0, tally: 0, tribBoost: 0, items: {} };
+  if (outcome === 'win') {
+    if (meta.embedded) {
+      if (meta.skipIntent) return { bits, changed };
+      const got = addIntent(state, meta.intent != null ? meta.intent : 1);
+      if (got) { changed.swordIntent = got; bits.push(`剑意 +${got}`); }
+      return { bits, changed };
+    }
+    const rw = { ...(def.reward || {}), ...(meta.reward || {}) };
+    if (rw.lingshi) {
+      const got = addLingshi(state, rw.lingshi);
+      if (got) { changed.lingshi = got; bits.push(`灵石 +${got}`); }
+    }
+    if (rw.swordIntent) {
+      const got = addIntent(state, rw.swordIntent);
+      if (got) { changed.swordIntent = got; bits.push(`剑意 +${got}`); }
+    }
+    if (rw.merit) {
+      const got = gainMerit(state, rw.merit);
+      if (got) { changed.merit = got; bits.push(`道行 +${got}`); }
+    }
+    if (rw.wu) {
+      const n = Math.round(Number(rw.wu) || 0);
+      if (n) { ensure(state).wu += n; changed.wu = n; bits.push(`悟 +${n}`); }
+    }
+    if (rw.karma) {
+      const l = ensure(state);
+      const before = l.karma || 0;
+      l.karma = Math.max(0, before + Math.round(rw.karma));
+      const d = l.karma - before;
+      if (d) { changed.karma = d; bits.push(`业 ${d > 0 ? '+' : ''}${d}`); }
+    }
+    if (rw.tally) {
+      const l = ensure(state);
+      const before = l.bag.tally || 0;
+      addItem(state, 'tally', rw.tally);
+      const d = (l.bag.tally || 0) - before;
+      if (d) { changed.tally = d; bits.push(`信物 +${d}`); }
+    }
+    if (rw.tribBoost) {
+      const got = addTribBoost(state, rw.tribBoost);
+      if (got) { changed.tribBoost = got; bits.push(`引雷 +${Math.round(got * 100)}%`); }
+    }
+    if (rw.items) {
+      const l = ensure(state);
+      for (const [k, n] of Object.entries(rw.items)) {
+        const before = l.bag[k] || 0;
+        addItem(state, k, n);
+        const d = (l.bag[k] || 0) - before;
+        if (d) {
+          changed.items[k] = d;
+          bits.push(`${(ITEMS[k] && ITEMS[k].name) || k} +${d}`);
+        }
+      }
+    }
+  }
+  return { bits, changed };
+}
+
+function applyDuelPenalty(state, def, meta, outcome) {
+  const l = ensure(state);
+  const bits = [];
+  const out = { wound: null, yearsCost: 0 };
+  if (meta.embedded) return { ...out, bits };
+  if (outcome !== 'lose') return { ...out, bits };
+  const pen = { ...(def.penalty || {}), ...(meta.penalty || {}) };
+  if (pen.years) {
+    const before = l.year;
+    spend(state, pen.years, true);
+    out.yearsCost += l.year - before;
+  }
+  if (pen.wound) {
+    out.wound = addWound(state, pen.wound);
+    bits.push(`${out.wound.name}`);
+  }
+  if (pen.karma) {
+    l.karma = (l.karma || 0) + Math.round(pen.karma);
+    bits.push(`业 +${Math.round(pen.karma)}`);
+  }
+  if (pen.lingshi) {
+    const got = addLingshi(state, -Math.abs(pen.lingshi));
+    if (got < 0) bits.push(`灵石 ${got}`);
+  }
+  if (pen.ledger) {
+    const id = `duel_${def.id || 'foe'}_${l.year}_${(l.duel.runs || 0) + 1}`;
+    const row = ledgerAdd(state, {
+      id,
+      chain: 'duel',
+      kind: pen.ledger.kind || 'grudge',
+      who: pen.ledger.who || null,
+      name: pen.ledger.name || def.name || '对手',
+      amount: pen.ledger.amount || 1,
+      due: l.year + (pen.ledger.years || 6),
+      scene: 'any',
+      note: pen.ledger.note || '',
+    });
+    if (row) bits.push('账本多了一笔');
+  }
+  return { ...out, bits };
+}
+
+/** 收场落账：资源消耗、胜/负/退的赏罚、战绩与剑意。同一场只结一次。 */
+export function duelSettleCard(state, duel, meta = {}) {
+  if (!duel) return { ok: false, error: '没有这一场斗法。' };
+  if (duel._settled && duel._settleResult) return duel._settleResult;
+  const l = ensure(state);
+  const outcome = meta.outcome || duel.over || 'flee';
+  const def = DUEL_BY_ID[duel.foe && duel.foe.id] || {};
+  const trigger = meta.trigger || duel.trigger || def.trigger || 'manual';
+  const bits = [];
+
+  const charmUsed = consumeDuelResource(state, 'charm', duel.player.charmUsed);
+  const pillUsed = consumeDuelResource(state, 'pill', duel.player.pillUsed);
+  if (charmUsed) bits.push(`符 −${charmUsed}`);
+  if (pillUsed) bits.push(`丹 −${pillUsed}`);
+
+  if (!l.duel || typeof l.duel !== 'object') {
+    l.duel = { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} };
+  }
+  l.duel.runs = (l.duel.runs || 0) + 1;
+  l.duel.lastAt = l.year;
+  l.duel.lastFoe = (duel.foe && duel.foe.name) || def.name || '对手';
+  const foeId = (duel.foe && duel.foe.id) || 'foe';
+  l.duel.seen = l.duel.seen && typeof l.duel.seen === 'object' ? l.duel.seen : {};
+  l.duel.seen[foeId] = (l.duel.seen[foeId] || 0) + 1;
+  if (outcome === 'win') {
+    l.duel.wins = (l.duel.wins || 0) + 1;
+    l.battle.wins = (l.battle.wins || 0) + 1;
+  } else if (outcome === 'lose') {
+    l.duel.losses = (l.duel.losses || 0) + 1;
+    l.battle.losses = (l.battle.losses || 0) + 1;
+  } else {
+    l.duel.fled = (l.duel.fled || 0) + 1;
+  }
+
+  const costYears = Math.max(0, Math.round(Number(meta.costYears) || 0));
+  let costSpent = 0;
+  if (costYears) {
+    const before = l.year;
+    spend(state, costYears, true);
+    costSpent = l.year - before;
+  }
+
+  const reward = applyDuelReward(state, def, meta, outcome);
+  const penalty = applyDuelPenalty(state, def, meta, outcome);
+  bits.push(...penalty.bits);
+  bits.push(...reward.bits);
+  if (penalty.yearsCost) bits.unshift(`寿元 -${penalty.yearsCost} 年`);
+  if (costSpent) bits.push(`寿元 -${costSpent} 年`);
+
+  if (outcome === 'flee' && !meta.embedded) {
+    const fc = Math.max(0, Math.round(Number(meta.fleeCost != null ? meta.fleeCost : def.fleeCost) || 0));
+    if (fc) {
+      const before = l.year;
+      spend(state, fc, true);
+      const spent = l.year - before;
+      if (spent) bits.push(`寿元 -${spent} 年`);
+    }
+  }
+
+  const foeName = (duel.foe && duel.foe.name) || def.name || '对手';
+  const line = outcome === 'win'
+    ? (meta.winLine || def.winLine || `你赢了${foeName}。`)
+    : outcome === 'lose'
+      ? (meta.loseLine || def.loseLine || `你输给了${foeName}。`)
+      : (meta.fleeLine || def.fleeLine || `你从${foeName}面前退开。`);
+  if (!meta.embedded && !meta.silent) {
+    const text = `${line}${bits.length ? `（${bits.join('，')}）` : ''}`;
+    log(state, outcome === 'win' ? 'deed' : 'omen', text);
+  }
+  const result = {
+    ok: true, outcome, trigger, line, bits,
+    opponent: { id: def.id || foeId, name: foeName },
+    yearsCost: penalty.yearsCost + costSpent,
+    wound: penalty.wound,
+    changed: reward.changed,
+    charmUsed, pillUsed,
+  };
+  duel._settled = true;
+  duel._settleResult = result;
+  return result;
+}
+
+/** 年度行动里的斗法触发：先看这一项行动有没有专属场合，没到专属场合就按「十年一问」的节拍补。
+ *  返回 { trigger, opponentId, title, text }，由 UI 在行动结算后打开斗法；不直接改档。 */
+export function duelOfferForAction(state, actionId, optionId = '') {
+  const l = ensure(state);
+  if (l.year < 19) return null;
+  const last = Number(l.duel && l.duel.lastAt) || 0;
+  if (last && l.year - last < 4) return null;
+  const first = !l.duel || !(l.duel.runs > 0);
+  const cadence = first ? l.year >= 20 : l.year - last >= 10;
+  const make = (trigger, opponentId, title, text) => {
+    const def = duelOpponentFor(state, opponentId);
+    const tt = DUEL_TRIGGER_TEXT[trigger] || {};
+    return {
+      trigger,
+      opponentId: def.id,
+      name: def.name,
+      title: title || tt.title || def.name,
+      text: text || tt.text || def.taunt || '',
+    };
+  };
+  const roll = (chance) => cadence || Math.random() < chance;
+  if (actionId === 'explore' && optionId === 'sword_drill' && roll(0.35)) {
+    return make('sword', 'sword_spirit', '剑冢试剑', '你在剑冢练到日落，碑后有人把剑横过来。');
+  }
+  if (actionId === 'explore' && optionId === 'herb' && roll(0.15)) {
+    return make('realm', 'beast_ape', '后山 · 雾里有人', '雾里滚下一块石头，跟着是一双眼睛。');
+  }
+  if (actionId === 'travel' && roll(0.18)) {
+    return make('road', 'robber', '山道 · 拦路', '山道窄处，前面那个蹲下系鞋带，后面那个停在你半步之外。');
+  }
+  if (actionId === 'work' && optionId === 'watch' && roll(0.15)) {
+    return make('grudge', 'bounty_hunter', '守夜 · 来了人', '天还没亮，门外有人踩着干枝走近。');
+  }
+  if (!cadence) return null;
+  if (actionId === 'seclude') {
+    return l.karma >= 2
+      ? make('demon', 'inner_demon', '闭关 · 心里有人说话', '洞里很静，静到能听见另一个你在数息。')
+      : make('sect', 'sect_mate', '洞府外 · 有人递剑', '有人在你洞府外等了半晌，剑横在膝上。');
+  }
+  if (actionId === 'visit') return make('sect', 'sect_mate', '有人递来一柄木剑', '话说到一半，来人把木剑搁在桌上。');
+  if (actionId === 'work') {
+    return make('grudge', l.karma >= 1 ? 'bounty_hunter' : 'robber', '差事里出了岔子', '活计干到一半，来了个不在名册上的人。');
+  }
+  if (actionId === 'explore') {
+    return l.bag.sword
+      ? make('sword', 'sword_spirit', '剑冢试剑', '碑后有人把剑横过来。')
+      : make('realm', 'realm_guardian', '后山寻物', '石室里，有东西守着那件信物。');
+  }
+  if (actionId === 'rest') {
+    return l.karma >= 2
+      ? make('demon', 'inner_demon', '静养 · 心魔', '你闭上眼。影子里有人睁开了眼。')
+      : make('sect', 'mirror_self', '旧路 · 镜中人', '你照着水，镜里的人比你慢半拍。');
+  }
+  if (actionId === 'travel') return make('road', 'robber', '山道 · 拦路', '山道窄处，有人堵在前面。');
+  return make('sect', 'sect_mate', '有人来试剑', '来人把剑横在身前：“点到为止。”');
 }
 
 /* ============================== 丹途买卖 ==============================
@@ -4633,6 +5045,80 @@ export function ledgerEventFor(state, sceneId) {
   // 缓几年会把 shown 重置成 -99，chainSeen 不清，免得一缓又锁回去。
   e.chainSeen = l.year;
   const kd = LEDGER_KINDS[e.kind] || {};
+  const opts = card.opts.map((o) => ({
+    t: o.t,
+    res: typeof o.res === 'function' ? (s) => o.res(s, e) : o.res,
+    cond: o.cond ? (s) => o.cond(s, e) : undefined,
+    // 选项里可能带 spend()（比如“把话说开（−1 年）”），那会走一次年度结算。
+    // 人已经站在面前了，这一笔不能在结算途中按“过期没露面”销掉——所以
+    // 只在点下去执行的这一小段挂上 resolving，try/finally 保证收回来。
+    // 别在出卡时就挂：玩家按 Esc 关掉卡不会执行 fx，标记会永远留在账上，
+    // 这一笔就再也不会被当成过期散账。
+    fx: o.fx
+      ? (s) => {
+        // 预览只动副本，却拿着真的这条账：挂标记再抹掉会留下一个
+        // resolving:0 的键。先记下原来有没有，收尾时原样还原。
+        const had = Object.prototype.hasOwnProperty.call(e, 'resolving');
+        e.resolving = 1;
+        try { return o.fx(s, e); } finally {
+          if (had) e.resolving = 0;
+          else delete e.resolving;
+        }
+      }
+      : (s) => {},
+  }));
+  // G-02：仇账到期多一条「拔剑了断」。走新卡牌斗法；赢了账清，输了折寿落伤，退了账还挂着。
+  if (e.kind === 'grudge') {
+    const nm = e.name || '仇家';
+    const foe = { name: nm, sub: '因果 · 仇账到期', kind: 'grudge', amount: e.amount || 1 };
+    const winFx = (s) => {
+      ledgerSettle(s, e.id);
+      const ll = ensure(s);
+      ll.karma = Math.max(0, (ll.karma || 0) - 1);
+      log(s, 'deed', `你把${nm}的旧账当面了结。`);
+    };
+    const loseFx = (s) => {
+      addWound(s, { name: '仇家留下的伤', years: 2, pen: 0.18, note: '那口气他还没消。' });
+      spend(s, 1, true);
+      log(s, 'omen', `你和${nm}动了手，没占着便宜。`);
+    };
+    const fleeFx = (s) => {
+      spend(s, 1, true);
+      log(s, 'omen', `你在${nm}面前退开，旧账还挂着。`);
+    };
+    opts.push({
+      t: '拔剑了断（斗法）',
+      res: `你把手按在剑柄上，看着${nm}。`,
+      // 事件卡走 duel 分支（由 UI 打开卡牌斗法）；校验 / 非 UI 路径同步跑完一场并落账，
+      // 没打完就把 shown 复位，明年还会找上门。
+      fx: (s) => {
+        const ll = ensure(s);
+        const row = (ll.ledger || []).find((x) => x.id === e.id);
+        if (!row) return;
+        const d = startDuel(s, 'legacy', { legacyFoe: foe, trigger: 'grudge' });
+        let guard = 0;
+        while (!d.over && guard < 10) {
+          const r = cardDuelChoose(d, 'attack');
+          if (!r || !r.ok) break;
+          guard += 1;
+        }
+        const out = d.over || 'flee';
+        duelSettleCard(s, d, { embedded: true, trigger: 'grudge', silent: true });
+        if (out === 'win') winFx(s);
+        else {
+          if (out === 'lose') loseFx(s); else fleeFx(s);
+          const still = ensure(s).ledger.find((x) => x.id === e.id);
+          if (still) still.shown = -99;
+        }
+      },
+      duel: {
+        foe,
+        win: { res: `你赢了${nm}。这一笔旧账，今天当着面算清。`, fx: winFx },
+        lose: { res: `你被打退半步。${nm}的账还挂着，身上多了伤。`, fx: loseFx },
+        flee: { res: `你退开半步。${nm}的旧账，今天没结。`, fx: fleeFx },
+      },
+    });
+  }
   return {
     id: `lg_${e.id}_${stage}`,
     noVoice: true, // 账自己会说话，不用再按年纪加尾巴
@@ -4650,28 +5136,7 @@ export function ledgerEventFor(state, sceneId) {
     title: card.title,
     // 正文照旧按函数写；内容若写成字符串（scenes 那边本来就两种都收），这里别硬调
     body: typeof card.body === 'function' ? (s) => card.body(s, e) : card.body || '',
-    opts: card.opts.map((o) => ({
-      t: o.t,
-      res: typeof o.res === 'function' ? (s) => o.res(s, e) : o.res,
-      cond: o.cond ? (s) => o.cond(s, e) : undefined,
-      // 选项里可能带 spend()（比如“把话说开（−1 年）”），那会走一次年度结算。
-      // 人已经站在面前了，这一笔不能在结算途中按“过期没露面”销掉——所以
-      // 只在点下去执行的这一小段挂上 resolving，try/finally 保证收回来。
-      // 别在出卡时就挂：玩家按 Esc 关掉卡不会执行 fx，标记会永远留在账上，
-      // 这一笔就再也不会被当成过期散账。
-      fx: o.fx
-        ? (s) => {
-          // 预览只动副本，却拿着真的这条账：挂标记再抹掉会留下一个
-          // resolving:0 的键。先记下原来有没有，收尾时原样还原。
-          const had = Object.prototype.hasOwnProperty.call(e, 'resolving');
-          e.resolving = 1;
-          try { return o.fx(s, e); } finally {
-            if (had) e.resolving = 0;
-            else delete e.resolving;
-          }
-        }
-        : (s) => {},
-    })),
+    opts,
   };
 }
 
@@ -10481,13 +10946,18 @@ export function resolveAction(state, actionId, optionId, opts = {}) {
   const paid = merge(diff.paid, out.cost);
   totalYears = l.year - yearBefore;
   if (totalYears > 0) paid.unshift(`寿元 -${totalYears} 年`);
-  return {
+  const res = {
     ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
     did: out.did || `你花一年做了「${shown.label}」。`,
     got, paid, lines: out.lines || [], heal: out.heal || null,
     tone: out.tone || '', eventPool: out.eventPool ?? (action.eventPool || null),
     dead: false,
   };
+  if (!opts.noDuel && !isDead(state)) {
+    const offer = duelOfferForAction(state, actionId, optionId);
+    if (offer) res.duel = offer;
+  }
+  return res;
 }
 
 /* =============================== 下一步 ===============================

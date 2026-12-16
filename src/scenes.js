@@ -1146,6 +1146,25 @@ function resolveAnnualOption(actionId, optionId) {
     showYearResult(year, title, lines);
     dslNudge();
   };
+  const afterAction = () => {
+    if (!res.duel) return showFeedback();
+    openCardDuel({
+      key: res.duel.opponentId,
+      trigger: res.duel.trigger,
+      title: res.duel.title,
+      text: res.duel.text,
+      meta: { embedded: false, trigger: res.duel.trigger },
+    }).then((out) => {
+      if (out && out.settle) {
+        const st = out.settle;
+        lines.push(`<b>斗法</b>　${st.line}${st.bits && st.bits.length ? `（${st.bits.join(' · ')}）` : ''}`);
+      }
+      save();
+      syncHud();
+      if (life.isDead(state)) return showDeath();
+      showFeedback();
+    });
+  };
   closePanel();
   if (life.isDead(state)) return showDeath();
   if (res.eventPool) {
@@ -1157,12 +1176,224 @@ function resolveAnnualOption(actionId, optionId) {
         save();
         syncHud();
         if (life.isDead(state)) return showDeath();
-        showFeedback();
+        afterAction();
       });
       return;
     }
   }
-  showFeedback();
+  afterAction();
+}
+
+/* ------------------------------- G-02 · 试炼·斗法 -------------------------------
+ * 3–5 回合轻量卡牌斗法：攻 / 守 / 借势 / 用符 / 服丹 / 退。
+ * 和旧 #duel 浮层（宗门大比 / 旧心魔）并存；这一层只接 G-02 的触发：
+ * 年度行动、剑冢试剑、后山寻物、渡劫试炼、仇账到期与路上高光事件。 */
+let cardDuelCtx = null;
+const cardDuelOpen = () => !!cardDuelCtx;
+const duelEsc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function ensureCardDuelLayer() {
+  let el = document.getElementById('card-duel');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'card-duel';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', '斗法');
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function duelProfileNow() {
+  const l = life.ensure(state);
+  return life.duelProfile(state, {
+    hp: vitals.hpOf(state),
+    hpMax: vitals.hpMax(state),
+    name: l.name || '无名',
+    rankName: life.rankOf(state).name,
+  });
+}
+
+function applyCardDuelHp(duel) {
+  const before = vitals.hpOf(state);
+  const target = Math.max(1, Math.min(vitals.hpMax(state), Math.round(duel.player.hp)));
+  if (target < before) vitals.hurt(state, before - target, '斗法');
+  else if (target > before) vitals.heal(state, target - before);
+}
+
+function renderCardDuel(duel, settle, hit) {
+  const layer = ensureCardDuelLayer();
+  const p = duel.player;
+  const f = duel.foe;
+  const hitFoeCls = hit && hit.foe ? ' hit' : '';
+  const hitMeCls = hit && hit.me ? ' hit' : '';
+  const chance = life.duelWinChance(duel);
+  const acts = life.duelActions(duel);
+  const intent = life.duelIntentView(duel);
+  const pPct = Math.max(0, Math.min(100, (p.hp / p.hpMax) * 100));
+  const fPct = Math.max(0, Math.min(100, (f.hp / f.hpMax) * 100));
+  const logHTML = duel.log.slice(-12).map((row) => `<div class="cd-line ${row.side || ''} ${row.tone || ''}">${`<i>${row.round || '·'}</i>`}${duelEsc(row.text)}</div>`).join('');
+  const resultBlock = settle ? `<div class="cd-result ${settle.outcome}">
+      <div class="cd-res-kicker">${settle.outcome === 'win' ? '胜' : settle.outcome === 'lose' ? '负' : '退'}</div>
+      <div class="cd-res-line">${duelEsc(settle.line)}</div>
+      <div class="cd-res-bits">${settle.bits && settle.bits.length ? settle.bits.map((b) => `<span>${duelEsc(b)}</span>`).join('') : '<span>无所得，也无所失。</span>'}</div>
+      <button class="btn gold cd-close" data-cd-close>收起</button>
+    </div>` : '';
+  const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
+  layer.innerHTML = `<div class="cd-wrap">
+    <div class="cd-panel">
+      <div class="cd-head">
+        <div>
+          <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合</div>
+          <div class="cd-sub">${duelEsc(duel.text || '')}</div>
+        </div>
+        <div class="cd-chance" title="按双方气血、护体与势估算">
+          <span>胜率</span><b>${chance}%</b><i><em style="width:${chance}%"></em></i>
+        </div>
+      </div>
+      <div class="cd-board">
+        <div class="cd-side cd-foe${hitFoeCls}">
+          <div class="cd-who"><b>${duelEsc(f.name)}</b><span>${duelEsc(f.sub || '')}</span></div>
+          <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
+          <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, f.momentum))}%"></i></div><em>${Math.round(f.momentum)}</em></div>
+          <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent">动向 · ${duelEsc(intent.name)}</span></div>
+          <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
+        </div>
+        <div class="cd-vs" aria-hidden="true">对</div>
+        <div class="cd-side cd-me${hitMeCls}">
+          <div class="cd-who"><b>${duelEsc(p.name)}</b><span>${duelEsc(p.rankName || '')}</span></div>
+          <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${pPct}%"></i></div><em>${Math.max(0, Math.round(p.hp))}/${p.hpMax}</em></div>
+          <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, p.momentum))}%"></i></div><em>${Math.round(p.momentum)}</em></div>
+          <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
+          <div class="cd-stat mini"><span>剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
+        </div>
+      </div>
+      <div class="cd-log" id="cd-log">${logHTML}</div>
+      ${resultBlock || `<div class="cd-actions">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
+        <i>${i + 1}</i><b>${duelEsc(a.name)}</b><span>${duelEsc(a.sub)}</span>
+        <small>${duelEsc(a.detail)}</small>
+        ${a.count != null ? `<em>×${a.count}</em>` : ''}
+      </button>`).join('')}</div>`}
+      <div class="cd-hint">${settle ? '这一场已经收场。' : '数字键 1–6 出招 · Esc 退'}</div>
+    </div>
+  </div>`;
+  layer.classList.add('on');
+  document.body.classList.add('in-card-duel');
+  const logEl = layer.querySelector('#cd-log');
+  if (logEl) logEl.scrollTop = logEl.scrollHeight;
+}
+
+function openCardDuel(opts = {}) {
+  const { key, opponentId, legacyFoe, trigger, title, text, meta = {} } = opts;
+  if (cardDuelCtx) return Promise.resolve(null);
+  const useKey = key || (legacyFoe ? 'legacy' : (opponentId || trigger || 'sect_mate'));
+  const duel = life.startDuel(state, useKey, {
+    trigger,
+    title,
+    text,
+    legacyFoe,
+    profile: duelProfileNow(),
+    opponentId,
+  });
+  if (!duel) {
+    toast('这一场斗法没摆起来。');
+    return Promise.resolve(null);
+  }
+  const layer = ensureCardDuelLayer();
+  const settleMeta = { ...meta };
+  if (trigger && !settleMeta.trigger) settleMeta.trigger = trigger;
+  return new Promise((resolve) => {
+    cardDuelCtx = { duel, resolve, settle: null };
+    let escArmed = false;
+    const finishUp = () => {
+      const ctx = cardDuelCtx;
+      cardDuelCtx = null;
+      window.removeEventListener('keydown', onKey, true);
+      layer.classList.remove('on');
+      layer.innerHTML = '';
+      document.body.classList.remove('in-card-duel');
+      save();
+      syncHud();
+      resolve(ctx ? { outcome: ctx.duel.over, duel: ctx.duel, settle: ctx.settle } : null);
+    };
+    const act = (actionId) => {
+      if (!cardDuelCtx || cardDuelCtx.duel.over) return;
+      escArmed = false;
+      const meBefore = duel.player.hp;
+      const foeBefore = duel.foe.hp;
+      const r = life.duelStep(state, duel, actionId);
+      if (!r || !r.ok) {
+        toast((r && r.error) || '这一式使不出来。');
+        return;
+      }
+      const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
+      sfx(actionId === 'attack' ? 'slash' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
+      if (r.finished) {
+        const settle = life.duelSettleCard(state, duel, settleMeta);
+        applyCardDuelHp(duel);
+        cardDuelCtx.settle = settle;
+        sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee');
+        save();
+        syncHud();
+        renderCardDuel(duel, settle, hit);
+      } else {
+        renderCardDuel(duel, null, hit);
+      }
+    };
+    const onKey = (e) => {
+      if (!cardDuelCtx) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        if (duel.over) finishUp();
+        else if (!escArmed) {
+          escArmed = true;
+          toast('再按一次 Esc 收手退开。');
+        } else {
+          act('retreat');
+        }
+        return;
+      }
+      if (duel.over) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          finishUp();
+        }
+        return;
+      }
+      if (e.key.length === 1) {
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        const n = Number(e.key);
+        if (n >= 1 && n <= 6) {
+          e.preventDefault();
+          const a = life.duelActions(duel)[n - 1];
+          if (a && a.available) act(a.id);
+        }
+      } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    };
+    layer.onclick = (e) => {
+      if (!cardDuelCtx) return;
+      if (e.target.closest && e.target.closest('[data-cd-close]')) {
+        e.preventDefault();
+        finishUp();
+        return;
+      }
+      const btn = e.target.closest && e.target.closest('[data-cd]');
+      if (btn && !btn.disabled) act(btn.dataset.cd);
+    };
+    window.addEventListener('keydown', onKey, true);
+    renderCardDuel(duel, null);
+    sfx('open');
+  });
 }
 
 /* 主动过一年：不必等那 60 秒的沙漏 */
@@ -1196,7 +1427,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'n' && e.key !== 'N') return;
   const t = e.target;
   if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-  if (battleActive() || fogBusy || panelRoot.classList.contains('open')) return;
+  if (cardDuelOpen() || battleActive() || fogBusy || panelRoot.classList.contains('open')) return;
   if (document.querySelector('.moment')) return;
   const intro = document.getElementById('intro');
   if (intro && intro.style.display !== 'none') return;
@@ -1902,6 +2133,7 @@ function onSpot(s, noFate) {
 /* 穿雾转场：白雾从脚底涌起盖满屏幕 → 换场景 → 雾散 */
 let fogBusy = false;
 document.addEventListener('click', async (e) => {
+  if (cardDuelOpen()) return;
   const actBtn = e.target.closest && e.target.closest('#dock-actions [data-action]');
   if (actBtn) {
     e.preventDefault();
@@ -1919,7 +2151,7 @@ document.addEventListener('click', async (e) => {
 /* 非舆图场景里「取消/返回」回舆图：面板 / 事件卡 / 转场 / 开场动画开着时先让它们自己收，别抢 */
 document.addEventListener('keydown', (e) => {
   if (EMBED) return; // 嵌在全景里的账本：取消键由面板自己收，或交给父页收覆盖层
-  if (keyActionOf(e) !== 'cancel' || battleActive() || fogBusy) return;
+  if (keyActionOf(e) !== 'cancel' || cardDuelOpen() || battleActive() || fogBusy) return;
   if (panelRoot.classList.contains('open')) return;
   if (document.querySelector('.moment')) return;
   const intro = document.getElementById('intro');
@@ -2100,7 +2332,7 @@ function closePanel() {
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
 const onEsc = (e) => {
-  if (keyActionOf(e) !== 'cancel' || battleActive()) return;
+  if (keyActionOf(e) !== 'cancel' || cardDuelOpen() || battleActive()) return;
   closePanel();
 };
 
@@ -3277,11 +3509,13 @@ function panelSword() {
   // 但一场也要一年：没有年，就只剩刷数值。
   const sr = life.swordRankOf(state);
   const bt = l.battle || { wins: 0, losses: 0 };
-  const rankLine = `剑阶 ${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${bt.wins || 0} 胜 ${bt.losses || 0} 负`;
+  const du = l.duel || { wins: 0, losses: 0, fled: 0 };
+  const rankLine = `剑阶 ${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${bt.wins || 0} 胜 ${bt.losses || 0} 负 · 斗法 ${du.wins || 0} 胜 ${du.losses || 0} 负${du.fled ? ` ${du.fled} 退` : ''}`;
   return `${head}
     <div class="panel-text" style="opacity:.62">${rankLine}</div>
     ${cards}
-    ${picked ? '<button class="btn gold" id="sword-duel">论一场剑（演武场 · 一年）</button>' : ''}
+    ${picked ? '<button class="btn gold" id="sword-duel">剑冢试剑 · 斗法（一年）</button>' : ''}
+    ${picked ? '<div class="panel-text" style="opacity:.46;font-size:12px">试剑会用卡牌斗法打一场：攻 / 守 / 借势 / 用符 / 服丹 / 退。胜了涨剑意，输了落伤。</div>' : ''}
     <button class="btn ghost" id="sword-mat">在剑冢石缝里翻找（一年）</button>
     ${darkOpen() ? '<button class="btn ghost" id="sword-dark">在碑下刨些不该刨的（一年）</button>' : ''}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
@@ -3315,26 +3549,23 @@ function bindSword() {
     });
   });
   // 论剑：一场一年。赢了涨剑意与名声，输了落一处旧伤。
-  // 对手按道行长，不按境界硬卡——刚筑基的人也不至于一上来就撞金丹。
+  // G-02：走新卡牌斗法（攻/守/借势/用符/服丹/退），对手轮换剑冢剑灵 / 同门 / 守碑人。
   const duelBtn = document.getElementById('sword-duel');
   if (duelBtn) {
     duelBtn.addEventListener('click', async () => {
-      const dao = life.daoOf(state);
-      const foe = {
-        name: '演武场的同门',
-        sub: `剑阶 · ${life.swordRankOf(state).name}`,
-        hp: 52 + Math.min(70, Math.round(dao * 0.45)),
-        atk: 5 + Math.min(9, Math.round(dao / 75)),
-      };
       closePanel();
-      const out = await duel({ state, foe, mySub: life.rankOf(state).name });
-      const res = life.duelSettle(state, out, foe);
-      // 演武场不收命：输了下来，有人把你扶到场边
-      if (out !== 'win') vitals.heal(state, Math.round(vitals.hpMax(state) * 0.25));
+      const r = await openCardDuel({
+        trigger: 'sword',
+        title: '剑冢试剑',
+        text: '碑后有人把剑横过来。',
+        meta: { embedded: false, trigger: 'sword', costYears: 1 },
+      });
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
-      toast(`演武场 · ${res.line}${res.rank ? ` 剑阶「${res.rank.name}」` : ''}`);
+      if (r && r.settle) {
+        toast(`剑冢试剑 · ${r.settle.line}${r.settle.bits && r.settle.bits.length ? ` ${r.settle.bits.join(' · ')}` : ''}`);
+      }
       openPanel('sword');
     });
   }
@@ -3584,6 +3815,7 @@ function panelRealm() {
     <div class="realm-links">
       <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>御风 · 风回原</button>
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
+      <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
       <button class="realm-link" id="realm-mat">门边捡石头（一年）</button>
       ${darkOpen() ? '<button class="realm-link" id="realm-dark">暗处取物（一年）</button>' : ''}
     </div>
@@ -3647,11 +3879,14 @@ async function resolveRealmDemon(n) {
   }
   // 心魔不掷骰子：它站在你面前，你自己拔剑。
   const d = DEMONS[n % DEMONS.length];
-  const out = await duel({
-    state,
-    foe: { name: '心魔', sub: '秘境 · 它问你的那句话', hp: 68 + (n + 1) * 10, atk: 6 + (n + 1), kind: 'demon' },
-    mySub: life.rankOf(state).name,
+  const duelRes = await openCardDuel({
+    key: 'inner_demon',
+    trigger: 'demon',
+    title: '后山秘境 · 心魔',
+    text: d[0],
+    meta: { embedded: true, trigger: 'demon' },
   });
+  const out = (duelRes && duelRes.outcome) || 'flee';
   if (out === 'win') {
     l.wu += 1;
     life.log(state, 'omen', `心魔问：${d[0]} 你拔了剑。它散了。`);
@@ -3909,7 +4144,17 @@ function bindRealm() {
       save,
       sync: () => { syncHud(); renderVitals(); },
       onBattle: fightWith,
-      onBoss: () => fightWith(BOSS),
+      onBoss: async () => {
+        if (cardDuelOpen()) return { result: 'flee', rewards: null };
+        const r = await openCardDuel({
+          key: 'realm_guardian',
+          trigger: 'realm',
+          title: '内殿 · 守灵',
+          text: '守灵捧着信物，不肯松手。',
+          meta: { embedded: true, trigger: 'realm' },
+        });
+        return { result: (r && r.outcome) || 'flee', rewards: null };
+      },
       onDefeat: defeatRealmRun,
       onFinish: finishRealmRun,
       onLeave: leaveRealmRun,
@@ -3919,6 +4164,26 @@ function bindRealm() {
   const arrBtn = document.getElementById('realm-array');
   if (arrBtn) {
     arrBtn.addEventListener('click', () => openPanel('craft', 'zhen'));
+  }
+  const realmDuel = document.getElementById('realm-duel');
+  if (realmDuel) {
+    realmDuel.addEventListener('click', async () => {
+      closePanel();
+      const r = await openCardDuel({
+        key: 'realm_guardian',
+        trigger: 'realm',
+        title: '后山寻物 · 守灵试炼',
+        text: '石室里，有东西守着那件信物。',
+        meta: { embedded: false, trigger: 'realm' },
+      });
+      save();
+      syncHud();
+      if (life.isDead(state)) return showDeath();
+      if (r && r.settle) {
+        toast(`守灵试炼 · ${r.settle.line}${r.settle.bits && r.settle.bits.length ? ` ${r.settle.bits.join(' · ')}` : ''}`);
+      }
+      openPanel('realm');
+    });
   }
   // 后山秘境是 3D 三界门径的枢纽：新开一页并保留 opener，
   // 回来时由后山那边 postMessage 通知这一页领挂账、刷新秘境面板，再自己关掉页签。
@@ -4132,6 +4397,8 @@ function panelTribulation() {
   const mood = life.ledgerMood(state);
   const moodPct = Math.round(mood.delta * 100);
   const rank = life.rankOf(state);
+  const tribDuelWon = !!l.flags.tribDuelWon;
+  const tribDuelLost = l.flags.tribDuelLostAt === l.year;
   return `${cgBanner('trib_stage', 200)}
     <div class="panel-title">渡劫台 · 登台</div>
     <div class="panel-text">孤峰之上，雷云已聚。三问你答完了。</div>
@@ -4150,12 +4417,39 @@ function panelTribulation() {
         ? `<button class="btn ghost" id="eat">服一颗无名丹（${l.pillGrade || '中品'}，+${Math.round((life.PILL_TRIB[l.pillGrade || '中品'] ?? 0.08) * 100)}%）</button>`
         : ''
     }
+    ${
+      tribDuelWon
+        ? '<div class="panel-text" style="color:#9fc3a8;margin:6px 0">劫试炼已过 · 引雷多了一点稳当。</div>'
+        : `<button class="btn ghost" id="trib-duel" ${tribDuelLost ? 'disabled' : ''}>${tribDuelLost ? '今年败过一阵，明年再来' : '先应一场劫试炼（斗法）'}</button>`
+    }
     <button class="btn gold" id="dujie">引雷</button>
     <button class="btn ghost" id="trib-mat">在台边捡雷劈过的木头（一年）</button>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 function bindTrib() {
   const l = life.ensure(state);
+  const tribDuelBtn = document.getElementById('trib-duel');
+  if (tribDuelBtn) {
+    tribDuelBtn.addEventListener('click', async () => {
+      if (tribDuelBtn.disabled) return;
+      closePanel();
+      const r = await openCardDuel({
+        trigger: 'tribulation',
+        title: '渡劫试炼 · 劫云',
+        text: '云压得很低。雷还没落，先在云里站着。',
+        meta: { embedded: false, trigger: 'tribulation' },
+      });
+      if (r && r.outcome === 'win') l.flags.tribDuelWon = 1;
+      else if (r && r.outcome === 'lose') l.flags.tribDuelLostAt = l.year;
+      save();
+      syncHud();
+      if (life.isDead(state)) return showDeath();
+      if (r && r.settle) {
+        toast(`劫试炼 · ${r.settle.line}${r.settle.bits && r.settle.bits.length ? ` ${r.settle.bits.join(' · ')}` : ''}`);
+      }
+      openPanel('tribulation');
+    });
+  }
   // 台边的木头是历次雷劈剩的：雷击木、香灰、碑灰只这里有
   const tribMat = document.getElementById('trib-mat');
   if (tribMat) {
@@ -5905,7 +6199,11 @@ function showEventCard(card, done, onCancel) {
     : `<div class="ev-kicker lx-kicker">${kicker}</div>${ageLine}<div class="ev-title lx-card-title">${card.title}</div>`;
   // 每个选项只预览一次：模板里会用到两回（判断有没有 / 拼出来）。
   // 美术验收入的 debug 卡不算账，也不该为此跑九次副本。
-  const chips = card.debug ? opts.map(() => []) : opts.map((o) => optChips(o, state));
+  const chips = card.debug ? opts.map(() => []) : opts.map((o) => {
+    const list = optChips(o, state);
+    if (o.duel) list.push('斗法');
+    return list;
+  });
   // 落章之后还要把这张卡的原文留在纸上；先把正文算好，别拿结算后的 state 再跑一遍
   const bodyHtml = typeof card.body === 'function' ? card.body(state) : (card.body || '');
   panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card${card.sig ? ' sig' : ''}${card.chapterIntro ? ' chapter' : ''}${card.ledger ? ' ledger' : ''}">
@@ -5948,9 +6246,18 @@ function showEventCard(card, done, onCancel) {
       const o = opts[pickIdx];
       let res = null;
       if (o.duel) {
-        // 要动手的选项：先打开人命斗法，打赢打输再回来说话。
+        // 要动手的选项：先打开卡牌斗法，打赢打输再回来说话。
         panelRoot.classList.remove('open');
-        const outcome = await duel({ state, foe: o.duel.foe, mySub: life.rankOf(state).name });
+        const foe = o.duel.foe || {};
+        const dr = await openCardDuel({
+          key: 'legacy',
+          legacyFoe: foe,
+          trigger: 'event',
+          title: card.title,
+          text: foe.sub || card.title,
+          meta: { embedded: true, trigger: 'event', silent: true },
+        });
+        const outcome = (dr && dr.outcome) || 'flee';
         const branch = o.duel[outcome] || o.duel.flee || {};
         if (branch.fx) branch.fx(state);
         res = branch.res || '这一场打完了。';
@@ -7110,7 +7417,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
