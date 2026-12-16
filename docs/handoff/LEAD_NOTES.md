@@ -1,5 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## 0.2.0 已发布 · K-17 完成 · W3 内容 + K 轨收口（12-16 12:38）
+
+- **线上 0.2.0**：发布树 `9fc8ab8`（`7947bab..9fc8ab8`）；`/` 标题页 `v0.2.0`（`index-K3gwI_Uh.js` / `index-C9hBSr40.css`）；`/scenes.js` = `dist/scenes.js`（3,353,241B，sha1 一致）；`/scenes.html` 含 `lg-acts-alt`；`/assets/hero/hero_face.png` 200 真图；Cloudflare 约 1 分钟生效。
+- **K-17 已由 lead 补交**（`9df0b7c`，回执 `docs/handoff/receipts/R-K-17.md`）：转成情/转成约、转给<某人>、托<某人>代还、以命抵、背业清账；`scripts/test-ledger.mjs` **222 PASS / 0 FAIL**（原 169 + L 组 53）；`validate-content` ERROR 0 / WARN 2；`build-viewer-test` + vite build + `clean-dist-hashes` + `release-check` 全过；浏览器实测 `docs/review/ui2/k17-*.png`（转成情 / 托青梧代还 / 以命抵 均生效，console 0）。
+- 0.2.0 内容口径：W3 内容 41 卡（C-10..15 / E-06..08 / M-04/05 / N-06..08 / S-06..18 / A-11..15 / P-15..19 / E-09）+ K 轨 11 卡（K-01R/04/05/07/08/09/10/11/12/13/15）+ K-17；合入数据 EVENTS 548 · MINDS 183 · LEDGER_OPENERS 32 · PEOPLE 36。
+- **W3 未交（不挡 0.2.0）**：K-06（性能/包体）、K-14（Steam 接入）、K-16（发布脚本再工程）→ 进 0.2.x 补丁或等额度恢复后做；K-17 已闭环。
+- W4：样板 R 已发（`R-C-16/R-E-10/R-M-06/R-N-15/R-S-11-18`），助手可继续放量；内容轨交付后 lead 按批验收合入。
+
+> 2026-12-16 12:38 · lead
+
 ## W4 样板批回执 + W3 内容合入（12-16 12:20）· 助手可继续放量
 
 - **回执**：`R-C-16` 通过（占位替换待做，`'掌门'`→`zongzhu`）、`R-E-10` 通过（三问已答：early 只留 2–4 张山脚类；窗口 16–26 接受；chain 仅 1 张续篇）、`R-M-06` 通过（二段线=每人 1 条/共 16 条；占位 shen/xiao 待换回 zongzhu/dan_granny）、`R-N-15` 通过（elder_su、herb_keeper 可用；补 sweeper/smith）、`R-S-11-18` 通过。详见 `docs/handoff/receipts/`。
