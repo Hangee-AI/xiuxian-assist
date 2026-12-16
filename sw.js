@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v2';
+const CACHE_VERSION = 'lingxu-shell-v3';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [
@@ -41,6 +41,16 @@ const CORE_ASSETS = [
   './model.js',
   './sfx.js',
   './pfx-lite.js',
+];
+
+/* 首屏与标题关键图：只缓存关键几张，不全量图片，保证断网时首页/后山/云游主视觉不塌 */
+const KEY_IMAGES = [
+  './assets/scenes/resp/keyart-v3-a-960.webp',
+  './assets/scenes/resp/keyart-v3-a-1600.webp',
+  './assets/scenes/resp/keyart-v3-a-960.jpg',
+  './assets/scenes/resp/keyart-v3-a-1600.jpg',
+  './assets/scenes/keyart-v3-a.jpg',
+  './assets/scenes/resp/realm-v3-960.jpg',
 ];
 
 /* 字体子集：当前仓库缺失，存在时安装期自动缓存；缺失时忽略 404 */
@@ -104,8 +114,11 @@ self.addEventListener('install', (event) => {
       done.add(url);
     }));
 
-    /* 3. 字体子集：文件存在则缓存；缺失时 404 不阻塞 */
-    await Promise.allSettled(FONT_ASSETS.map((url) => precacheUrl(cache, url)));
+    /* 3. 首屏/标题关键图 + 字体子集：文件存在则缓存；缺失时 404 不阻塞 */
+    await Promise.allSettled([
+      ...KEY_IMAGES.map((url) => precacheUrl(cache, url)),
+      ...FONT_ASSETS.map((url) => precacheUrl(cache, url)),
+    ]);
 
     await self.skipWaiting();
   })());

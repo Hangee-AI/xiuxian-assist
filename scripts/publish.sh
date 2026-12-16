@@ -93,6 +93,15 @@ done
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
 cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"
 
+# H-03W 起首页主视觉是 keyart-v3-a：旧发布目录里已有同名文件，
+# 上面「只补缺失」不会覆盖，必须显式同步，否则源图更新后线上继续用旧版。
+mkdir -p "$ROOT/dist-share/assets/scenes/resp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-960.webp" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-960.webp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.webp" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-1600.webp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-960.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-960.jpg"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-1600.jpg"
+cp -f "$ROOT/public/assets/scenes/keyart-v3-a.jpg" "$ROOT/dist-share/assets/scenes/keyart-v3-a.jpg"
+
 # 发布目录里不放大件：world 点云 + glb 只有一个 3D 彩蛋页用得上，
 # 但它们会让每次 push 都超时（历史上就是这么把仓库撑到 200MB+ 的）。
 rm -rf dist-share/assets/world
