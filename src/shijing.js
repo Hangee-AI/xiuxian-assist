@@ -85,6 +85,20 @@ const jProgText = $('j-prog-text');
 const jBar = $('j-bar');
 const jFootHint = $('j-foot-hint');
 const openingEl = $('opening');
+/* H-03W：入山开场先走 CSS 暗色渐变占位，图解码完再叠上后山秘境图（轻量 960 派生，不卡首屏） */
+(function openingArt() {
+  if (!openingEl) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    try {
+      openingEl.style.backgroundImage = `linear-gradient(180deg, rgba(5,8,12,.58), rgba(5,8,12,.78)), url("${img.src}")`;
+      openingEl.style.backgroundSize = 'cover';
+      openingEl.style.backgroundPosition = 'center';
+    } catch { /* ignore */ }
+  };
+  img.src = './assets/scenes/resp/realm-v3-960.jpg';
+})();
 const fallbackEl = $('fallback');
 const hudDao = $('hud-dao');
 const hudProg = $('hud-prog');

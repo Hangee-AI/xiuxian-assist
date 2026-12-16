@@ -53,24 +53,64 @@ function notifyEmbedClose() {
 }
 
 /* ------------------------------- 场景配置 ------------------------------- */
+/* H-03 场景图：正式卡面在 public/assets/scenes/<name>-v3.jpg（1920×1080，keyart 2560×1440）；
+   resp/ 下是 JPG 派生（场景 640/960/1280/1440，keyart 960/1600 + WebP 标题版），按用途给 srcset，
+   别把 1920 原图当缩略图硬塞。旧路径只作加载失败后的兜底，再失败才回渐变占位。 */
+const SCENE_DIR = './assets/scenes/';
+const SCENE_RESP = './assets/scenes/resp/';
+
+function sceneRespSet(base, fullW, widths = [640, 960, 1280, 1440]) {
+  const parts = widths.map((w) => `${SCENE_RESP}${base}-${w}.jpg ${w}w`);
+  parts.push(`${SCENE_DIR}${base}.jpg ${fullW}w`);
+  return parts.join(', ');
+}
+
+function sceneArtMeta(sc) {
+  const img = (sc && sc.img) || '';
+  const km = /\/(keyart-v3-[abc])\.jpg$/.exec(img);
+  if (km) {
+    const base = km[1];
+    const set = `${SCENE_RESP}${base}-960.jpg 960w, ${SCENE_RESP}${base}-1600.jpg 1600w, ${SCENE_DIR}${base}.jpg 2560w`;
+    return {
+      src: `${SCENE_RESP}${base}-1600.jpg`,
+      srcset: set,
+      thumb: `${SCENE_RESP}${base}-960.jpg`,
+      thumbSet: set,
+      fallback: (sc && sc.oldImg) || '',
+    };
+  }
+  const m = /\/([a-z0-9-]+)-v3\.jpg$/.exec(img);
+  if (!m) return { src: img, srcset: '', thumb: img, thumbSet: '', fallback: (sc && sc.oldImg) || '' };
+  const base = `${m[1]}-v3`;
+  return {
+    src: `${SCENE_RESP}${base}-1280.jpg`,
+    srcset: sceneRespSet(base, 1920),
+    thumb: `${SCENE_RESP}${base}-640.jpg`,
+    thumbSet: sceneRespSet(base, 1920, [640, 960, 1280]),
+    fallback: (sc && sc.oldImg) || '',
+  };
+}
+
 const SCENES = {
   gate: {
     name: '山门',
     sub: '入宗门',
-    img: './assets/scenes/gate.jpg',
+    img: './assets/scenes/gate-v3.jpg',
+    oldImg: './assets/scenes/gate.jpg',
     // 热点坐标用百分比（相对图片），x 向右、y 向下
     // 山门只负责"进宗门"；测灵根在宗门广场
     spots: [
-      { x: 32, y: 26, label: '山门 · 叩门入宗', act: 'enterSect' },
-      { x: 40, y: 52, label: '石阶 · 回望来路', act: 'look', id: 'gate_stairs', text: '一条石阶没入雾里，看不见尽头。你数了数，走到这里，正好九十九级。' },
-      { x: 24, y: 15, label: '门柱 · 苔痕', act: 'look', labRight: true, id: 'gate_pillar', text: '门柱上的苔是顺着雨水长的，长到一半停了。那一年之后，雨就少了。' },
-      { x: 64, y: 34, label: '匾额 · 一个「墟」字', act: 'look', id: 'gate_plaque', text: '匾上的字被刮过，只剩一个「墟」。刮得很急，笔画边上还留着木刺。' },
+      { x: 82, y: 62, label: '山门 · 叩门入宗', act: 'enterSect' },
+      { x: 79, y: 83, label: '石阶 · 回望来路', act: 'look', id: 'gate_stairs', text: '一条石阶没入雾里，看不见尽头。你数了数，走到这里，正好九十九级。' },
+      { x: 70, y: 68, label: '门柱 · 苔痕', act: 'look', labRight: true, id: 'gate_pillar', text: '门柱上的苔是顺着雨水长的，长到一半停了。那一年之后，雨就少了。' },
+      { x: 84, y: 47, label: '匾额 · 一个「墟」字', act: 'look', id: 'gate_plaque', text: '匾上的字被刮过，只剩一个「墟」。刮得很急，笔画边上还留着木刺。' },
     ],
   },
   map: {
     name: '宗门',
     sub: '舆图',
-    img: './assets/scenes/sect-map-hi.jpg',
+    img: './assets/scenes/sect-map-v3.jpg',
+    oldImg: './assets/scenes/sect-map-hi.jpg',
     // 你在宗门大门（起点），一个可点的小圈标出当前位置
     you: { x: 34.2, y: 74.2, label: '你在这里 · 宗门大门' },
     spots: [
@@ -90,7 +130,7 @@ const SCENES = {
     ],
   },
   plaza: {
-    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza.jpg',
+    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza-v3.jpg', oldImg: './assets/scenes/plaza.jpg',
     spots: [
       { x: 50, y: 58, label: '测灵石 · 按手其上', act: 'gate' },
       { x: 21, y: 31, label: '石栏 · 刻字', act: 'look', id: 'plaza_rail', text: '栏上刻了一排名字，从下往上，越往上越浅。最上面那几个几乎摸不出来了。' },
@@ -98,29 +138,31 @@ const SCENES = {
     ],
   },
   library: {
-    name: '藏经阁', sub: '抄一卷经', img: './assets/pano/library.jpg',
-    imgPool: ['library', 'library-in'],
+    name: '藏经阁', sub: '抄一卷经', img: './assets/scenes/library-v3.jpg',
+    oldImg: './assets/pano/library.jpg',
     spots: [
       { x: 50, y: 58, label: '取一卷经', act: 'readlib' },
-      { x: 18, y: 22, label: '窗 · 一线天光', act: 'look', id: 'library_window', text: '窗开在很高的地方，光只在正午落下来一小片。他们说，抄经要看这一片光走到哪儿。' },
+      { x: 78, y: 24, label: '窗 · 一线天光', act: 'look', id: 'library_window', text: '窗开在很高的地方，光只在正午落下来一小片。他们说，抄经要看这一片光走到哪儿。' },
     ],
   },
   forest: {
-    name: '迷雾森林', sub: '采药', img: './assets/pano/forest.jpg',
-    imgPool: ['forest', 'forest2', 'forest3', 'forest4', 'forest5', 'forest6', 'forest7'],
+    name: '迷雾森林', sub: '采药', img: './assets/scenes/forest-v3.jpg',
+    oldImg: './assets/pano/forest.jpg',
     spots: [
       { x: 50, y: 60, label: '循声深入', act: 'listen' },
       { x: 19, y: 76, label: '界石 · 入者自慎', act: 'look', id: 'forest_stone', text: '界石上刻着「入者自慎」四个字。下面有人用炭添了一句：「不敢。」' },
     ],
   },
   alchemy: {
-    name: '丹房', sub: '炼丹 · 制符', img: './assets/pano/alchemy.jpg',
+    name: '丹房', sub: '炼丹 · 制符', img: './assets/scenes/alchemy-v3.jpg',
+    oldImg: './assets/pano/alchemy.jpg',
     spots: [
       { x: 50, y: 60, label: '炉前 · 落药', act: 'alchemy' },
       { x: 20, y: 72, label: '药圃 · 断锄', act: 'look', id: 'alchemy_hoe', text: '一把断锄插在垄边，柄上缠着布。布已经烂了，缠了不止一道——有人在这儿种了很多年。' },
     ],
   },
   sword: {
+    // h03-sword 是候选未入库，按约定回退旧图；旧图再缺就回渐变占位。
     name: '剑冢', sub: '择一柄剑', img: './assets/pano/sword.jpg',
     spots: [
       { x: 50, y: 62, label: '拔剑', act: 'sword' },
@@ -129,8 +171,8 @@ const SCENES = {
     ],
   },
   realm: {
-    name: '秘境', sub: '寻三信物', img: './assets/pano/realm.jpg',
-    imgPool: ['realm', 'realm2', 'realm8'],
+    name: '秘境', sub: '寻三信物', img: './assets/scenes/realm-v3.jpg',
+    oldImg: './assets/pano/realm.jpg',
     spots: [
       { x: 50, y: 58, label: '推门而入', act: 'realm' },
       /* 后山三界门径是另一套 3D 试炼，别让人先绕进秘境面板才找得到入口。 */
@@ -140,25 +182,28 @@ const SCENES = {
     ],
   },
   tribulation: {
-    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation.jpg',
+    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation-v3.jpg',
+    oldImg: './assets/scenes/tribulation.jpg',
     spots: [
       { x: 50, y: 55, label: '登台', act: 'tribulation' },
-      { x: 21, y: 36, label: '断柱 · 焦黑', act: 'look', id: 'trib_pillar', text: '断柱的断口是焦的，摸上去还带着一点温。有人试过，没站住。' },
+      { x: 25, y: 68, label: '断柱 · 焦黑', act: 'look', id: 'trib_pillar', text: '断柱的断口是焦的，摸上去还带着一点温。有人试过，没站住。' },
     ],
   },
   /* 下面三处的点位按各自实图里的物件摆：符山左朱砂崖、右下笔架朱砂罐；
      阵眼中天光、地面阵纹；百宝阁左货架、右柜台。别再让「石案」飘在云海上。 */
   fu: {
-    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/pano/fu.jpg',
+    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/scenes/fu-v3.jpg',
+    oldImg: './assets/pano/fu.jpg',
     spots: [
       { x: 72, y: 72, label: '石案 · 铺纸画符', act: 'drawfu' },
-      { x: 22, y: 34, label: '崖壁 · 前人笔意', act: 'look', id: 'fu_cliff', text: '崖壁上有一整片朱砂红，红里压着几道笔锋。没有落款——刻的人显然不打算让谁认出来。' },
+      { x: 30, y: 58, label: '崖壁 · 前人笔意', act: 'look', id: 'fu_cliff', text: '崖壁上有一整片朱砂红，红里压着几道笔锋。没有落款——刻的人显然不打算让谁认出来。' },
       { x: 16, y: 84, label: '纸堆 · 没裁完的', act: 'look', id: 'fu_paper', text: '一堆裁了一半的黄纸，刀口齐齐朝山下。像有人裁到一半，被叫走了，再没回来。' },
       { x: 88, y: 12, label: '转一圈 · 环视', act: 'lookAround' },
     ],
   },
   zhen: {
-    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/pano/zhen.jpg',
+    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/scenes/zhen-v3.jpg',
+    oldImg: './assets/pano/zhen.jpg',
     spots: [
       { x: 50, y: 74, label: '窟心 · 踏位落眼', act: 'setzhen' },
       { x: 24, y: 66, label: '残阵 · 缺了一角', act: 'look', id: 'zhen_broken', text: '地上阵纹残了大半，独缺东北一角。缺得整齐，像是被人抠走的。' },
@@ -167,16 +212,78 @@ const SCENES = {
     ],
   },
   shop: {
-    name: '百宝阁', sub: '灵石买卖', img: './assets/pano/shop.jpg',
+    name: '百宝阁', sub: '灵石买卖', img: './assets/scenes/shop-v3.jpg',
+    oldImg: './assets/pano/shop.jpg',
     spots: [
       { x: 74, y: 66, label: '柜台 · 买卖', act: 'shop' },
-      { x: 22, y: 30, label: '架顶 · 落灰的匣子', act: 'look', id: 'shop_box', text: '最上层一只匣子落了灰，灰里有一圈干净的指痕——有人最近碰过，又放回去了。' },
+      { x: 77, y: 36, label: '架顶 · 落灰的匣子', act: 'look', id: 'shop_box', text: '最上层一只匣子落了灰，灰里有一圈干净的指痕——有人最近碰过，又放回去了。' },
       { x: 86, y: 82, label: '柜脚 · 一道刀痕', act: 'look', id: 'shop_scratch', text: '柜脚上一道刀痕，痕里嵌着一点朱砂。开柜的人手很稳，只划了一下。' },
       { x: 88, y: 12, label: '转一圈 · 环视', act: 'lookAround' },
     ],
   },
 };
 const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation', 'library', 'forest', 'shop', 'fu', 'zhen'];
+
+/* ------------------------------- H-04R 立绘接入点 -------------------------------
+ * H-04R 将出 5 张「头像 / 半身」，统一放 public/assets/npc/h04r/，命名 h04r-<key>.jpg
+ * （建议 768×1024 竖构图，同时裁头像与半身）。本处是唯一开关：图入库后把 ready 改 true，
+ * 并可按需改 slots 的 file/art 对应；图没到 / 某张缺失时继续用旧立绘，再失败落现有占位
+ * （立绘暂缺 / 首字），不会出现空框。 */
+const H04R_PORTRAITS = {
+  dir: './assets/npc/h04r/',
+  ext: '.jpg',
+  ready: false,
+  slots: {
+    hero: { file: 'h04r-hero', label: '主角 · 头像 / 半身', legacy: './assets/hero/hero_face.png', art: [] },
+    chen: { file: 'h04r-chen', label: '陈执事 · 丹房守炉人', art: ['elder_danfeng.png'] },
+    shen: { file: 'h04r-shen', label: '沈三 · 同期外门', art: ['b_01.png'] },
+    nvzi: { file: 'h04r-nvzi', label: '那个女子 · 剑冢', art: ['b_06.png'] },
+    zhao: { file: 'h04r-zhao', label: '赵阈 · 内门', art: ['a_01.png'] },
+  },
+};
+const H04R_ART_MAP = {};
+for (const [key, slot] of Object.entries(H04R_PORTRAITS.slots)) {
+  for (const a of slot.art || []) H04R_ART_MAP[a] = key;
+}
+function h04rSlotUrl(key) {
+  const slot = H04R_PORTRAITS.slots[key];
+  return slot && H04R_PORTRAITS.ready ? `${H04R_PORTRAITS.dir}${slot.file}${H04R_PORTRAITS.ext}` : '';
+}
+function portraitUrl(art) {
+  if (!art) return '';
+  if (H04R_PORTRAITS.ready) {
+    const key = H04R_ART_MAP[art];
+    const url = key ? h04rSlotUrl(key) : '';
+    if (url) return url;
+  }
+  return `./assets/npc/${art}`;
+}
+function portraitFbAttr(art) {
+  if (!art || !H04R_PORTRAITS.ready) return '';
+  return H04R_ART_MAP[art] ? ` data-fb="./assets/npc/${art}"` : '';
+}
+function heroFaceUrl() {
+  return h04rSlotUrl('hero') || './assets/hero/hero_face.png';
+}
+/* 立绘失败：先回旧图；没有旧图就交给现有占位（keepPlaceholder 只摘图，其余替换成首字占位）。 */
+if (typeof window !== 'undefined') {
+  window.__lxPortraitFail = function (img) {
+    const fb = img.dataset && img.dataset.fb;
+    if (fb && img.getAttribute('src') !== fb) {
+      img.dataset.fb = '';
+      img.removeAttribute('srcset');
+      img.src = fb;
+      return;
+    }
+    if (img.dataset && img.dataset.keepPlaceholder) { img.remove(); return; }
+    const name = (img.dataset && img.dataset.name) || img.alt || '？';
+    const div = document.createElement('div');
+    div.className = `${img.className || ''} noart`.trim();
+    div.textContent = String(name).trim().slice(0, 1) || '？';
+    img.replaceWith(div);
+  };
+}
+const attrEsc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
@@ -449,6 +556,8 @@ save();
 /* ------------------------------- DOM ------------------------------- */
 const stage = document.getElementById('stage');
 const bg = document.getElementById('bg');
+const bgImg = document.getElementById('bg-img');
+let bgLoadTok = 0;
 const spotsLayer = document.getElementById('spots');
 const youLayer = document.getElementById('you-layer');
 const navEl = document.getElementById('nav');
@@ -679,8 +788,21 @@ function renderVitals() {
   if (slot && vcAvatarDrawn !== sig) {
     slot.innerHTML = '';
     const face = document.createElement('img');
-    face.src = './assets/hero/hero_face.png';
+    face.src = heroFaceUrl();
+    if (H04R_PORTRAITS.ready) {
+      face.dataset.fb = './assets/hero/hero_face.png';
+      face.classList.add('h04r');
+    }
     face.alt = '';
+    face.onerror = () => {
+      face.onerror = null;
+      if (face.dataset.fb && face.getAttribute('src') !== face.dataset.fb) { face.src = face.dataset.fb; return; }
+      face.remove();
+      slot.textContent = String(l.name || '无名').trim().slice(0, 1) || '？';
+      slot.style.color = 'rgba(232,201,138,.55)';
+      slot.style.fontFamily = 'var(--serif)';
+      slot.style.fontSize = '22px';
+    };
     slot.appendChild(face);
     vcAvatarDrawn = sig;
   }
@@ -1811,42 +1933,12 @@ function renderScene(id, quiet = false) {
       lastAgeBand = tint.band;
       if (tint.line) toast(tint.line);
     }
-    // 背景支持「轮流池」：imgPool 里随机取一张，原 img 作为默认兜底，
-    // 新接的 3D 实机截图（realm8 等）就在这里参与轮换，不拉低原精选图底线
-    const pool = sc.imgPool && sc.imgPool.length ? sc.imgPool : (sc.img ? [sc.img] : []);
-    // 按场景 id + 当天日期取一张：当天内进出稳定不跳变，隔天自然轮换、慢慢用满整池
-    const seed = (id || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-    const pick = pool.length ? pool[(seed + new Date().getDate()) % pool.length] : '';
-    // 同一张图换过内容时靠版本号刷新，平时固定，不每次点击都重下 1MB 大图。
-    // imgPool 里可写短名（按 pano 目录补路径），也可写带 / 的完整路径（scenes 等）。
-    const pickUrl = pick
-      ? (pick.includes('/') ? pick : `./assets/pano/${pick}.jpg`) + `?v=${ASSET_VER}`
-      : '';
-    if (pickUrl) {
-      // 先试加载，404 时退回占位提示（否则会是一片黑）
-      const probe = new Image();
-      probe.onload = () => {
-        bg.style.backgroundImage = `url("${pickUrl}")`;
-        bg.classList.remove('empty');
-      };
-      probe.onerror = () => {
-        bg.style.backgroundImage = 'none';
-        bg.classList.add('empty');
-        showPlaceholder(id);
-      };
-      probe.src = pickUrl;
-      bg.style.backgroundImage = `url("${pickUrl}")`;
-      bg.classList.remove('empty');
-    } else {
-      bg.style.backgroundImage = 'none';
-      bg.classList.add('empty');
-      showPlaceholder(id);
-    }
     spotsLayer.innerHTML = '';
+    spotsLayer.dataset.scene = id || '';
     if (youLayer) youLayer.innerHTML = '';
-    if (!sc.img) {
-      showPlaceholder(id);
-    }
+    // H-03W：先由 #bg 的渐变占位兜底，新图解码完再淡入；
+    // 新图失败 → 旧图兜底 → 还失败才落占位页，绝不甩一片黑。
+    loadSceneBg(id, sc);
     const spotEls = [];
     for (const s of sc.spots) {
       if (PORTAL_2D && s.act === 'backhill') continue;
@@ -1914,6 +2006,82 @@ function renderScene(id, quiet = false) {
   }, 260);
 }
 
+/* H-03W：场景背景异步换图。占位渐变立刻可见，图好了再淡入；
+   失败按 v3 → oldImg → 占位 三级回退。 */
+function loadSceneBg(id, sc) {
+  const meta = sceneArtMeta(sc);
+  const tok = ++bgLoadTok;
+  if (!bgImg || !meta.src) {
+    if (bgImg) {
+      bgImg.classList.remove('ready');
+      bgImg.removeAttribute('src');
+      bgImg.removeAttribute('srcset');
+    }
+    bg.classList.add('empty');
+    showPlaceholder(id);
+    return;
+  }
+  bg.classList.add('empty');
+  bgImg.classList.remove('ready');
+  delete bgImg.dataset.triedFallback;
+  bgImg.onload = () => {
+    if (tok !== bgLoadTok) return;
+    bgImg.classList.add('ready');
+    bg.classList.remove('empty');
+    const ph = spotsLayer.querySelector('.placeholder');
+    if (ph) ph.remove();
+  };
+  bgImg.onerror = () => {
+    if (tok !== bgLoadTok) return;
+    if (meta.fallback && !bgImg.dataset.triedFallback) {
+      bgImg.dataset.triedFallback = '1';
+      bgImg.removeAttribute('srcset');
+      bgImg.removeAttribute('sizes');
+      bgImg.src = meta.fallback;
+      return;
+    }
+    bgImg.onerror = null;
+    bgImg.removeAttribute('src');
+    bgImg.removeAttribute('srcset');
+    bgImg.classList.remove('ready');
+    bg.classList.add('empty');
+    showPlaceholder(id);
+  };
+  if (meta.srcset) {
+    bgImg.srcset = meta.srcset;
+    bgImg.sizes = '100vw';
+    bgImg.src = meta.src;
+  } else {
+    bgImg.removeAttribute('srcset');
+    bgImg.removeAttribute('sizes');
+    bgImg.src = meta.src;
+  }
+  if (bgImg.complete && bgImg.naturalWidth) {
+    bgImg.classList.add('ready');
+    bg.classList.remove('empty');
+  }
+}
+
+/* 面板里的场景横图（洞府 / 闭关）：只占 130–140px 高，用 640w 起跳的派生图。 */
+const PANEL_ART = {
+  cave: { img: './assets/scenes/cave-v3.jpg', oldImg: './assets/pano/cave.jpg' },
+  // keyart B/C：H-03 的另外两张主视觉，分别用在「因果账（残卷命簿）」与「渡劫台（孤峰）」面板头图。
+  'keyart-b': { img: './assets/scenes/keyart-v3-b.jpg' },
+  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg' },
+};
+function panelBanner(key, height = 132, pos = '50% 50%') {
+  const sc = SCENES[key] || PANEL_ART[key];
+  if (!sc) return '';
+  const meta = sceneArtMeta(sc);
+  const srcset = meta.thumbSet ? ` srcset="${meta.thumbSet}" sizes="(max-width: 640px) 90vw, 520px"` : '';
+  const fb = meta.fallback ? ` data-fb="${meta.fallback}"` : '';
+  return `<div class="panel-art" style="margin:0 0 10px;border-radius:10px;overflow:hidden;height:${height}px;background:radial-gradient(ellipse at 50% 40%,#14202a,#070b10 78%)">
+    <img src="${meta.thumb}?v=${ASSET_VER}"${srcset} alt="" loading="lazy" decoding="async"${fb}
+      style="width:100%;height:100%;object-fit:cover;object-position:${pos};display:block;opacity:.92"
+      onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f+'?v=${ASSET_VER}';}else{this.onerror=null;this.style.display='none';}">
+  </div>`;
+}
+
 /* 场景图还没落笔：别甩一片黑，也别把「待生成」三个字怼到玩家脸上。
  * 一层淡墨远山，配这个场景本来就有的一句闲笔——图没来，气氛先在。 */
 function showPlaceholder(id) {
@@ -1969,10 +2137,17 @@ function tryPano(id, fallback) {
 
 /* 有平面场景图就进那个场景，没有就直接弹面板 */
 function tryScene(id, fallback) {
+  const meta = SCENES[id] ? sceneArtMeta(SCENES[id]) : null;
+  if (!meta || !meta.src) { fallback(); return; }
+  const src = `${meta.src}${meta.src.includes('?') ? '&' : '?'}v=${ASSET_VER}`;
   probeImage(
-    `./assets/scenes/${id}.jpg?v=${ASSET_VER}`,
+    src,
     () => fogTo(id, SCENES[id]?.name || ''),
-    fallback
+    () => {
+      if (meta.fallback) {
+        probeImage(`${meta.fallback}?v=${ASSET_VER}`, () => fogTo(id, SCENES[id]?.name || ''), fallback);
+      } else fallback();
+    }
   );
 }
 
@@ -4481,6 +4656,7 @@ function panelTribulation() {
   if (doneCount < need || dao < DAO_GATE) {
     const missing = PLACES.filter((k) => !state.done[k]);
     return `<div class="panel-title">渡劫台 · 还差一点</div>
+      ${panelBanner('keyart-c', 132, '50% 30%')}
       <div class="panel-text">${
         doneCount < need
           ? `台上不问你做了多少，只问你走完没有。至少要走完 ${need} 处，你还差 ${need - doneCount} 处。`
@@ -5045,8 +5221,8 @@ function npcSlot(role, tags = []) {
   }
   if (!npc) return '<div class="npc-col"></div>';
   return `<div class="npc-col">
-      <img class="npc-art" src="./assets/npc/${npc.file}" alt="${npc.name}"
-           onerror="this.style.display='none'">
+      <img class="npc-art" src="${portraitUrl(npc.file)}"${portraitFbAttr(npc.file)} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
+           onerror="__lxPortraitFail(this)">
       <div class="npc-name">${npc.name}</div>
     </div>`;
 }
@@ -5357,7 +5533,7 @@ function panelBio(tab) {
           if (pp.inParty) badges.push('<i class="pb-badge party">同行</i>');
           if (pp.gone) badges.push('<i class="pb-badge gray">走</i>');
           const face = pp.art
-            ? `<img src="./assets/npc/${pp.art}" alt="" onerror="this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}'">`
+            ? `<img src="${portraitUrl(pp.art)}"${portraitFbAttr(pp.art)} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
             : pp.name.slice(0, 1);
           const titleNow = pp.gone ? '已不在山上' : (pp.title || pp.role || '');
           return `<button class="bio-person${pp.gone ? ' gone' : ''}" type="button" data-bio-person="${pp.id}">
@@ -5474,7 +5650,7 @@ function panelBio(tab) {
   const pathHtml = pathRows.map(([k, v]) => `<div class="bpath-row"><span class="bp-k">${k}</span><span class="bp-v">${v}</span></div>`).join('');
   return `<div class="panel-title">人物<span>这一世现在的样子，和身上带着的东西</span></div>${tabs}
     <div class="bio-hero">
-      <div class="bh-avatar"><img src="./assets/hero/hero_face.png" alt=""></div>
+      <div class="bh-avatar"><img${H04R_PORTRAITS.ready ? ' class="h04r"' : ''} src="${heroFaceUrl()}"${H04R_PORTRAITS.ready ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
       <div class="bh-main">
         <div class="bh-top">
           <div class="bh-id">
@@ -5736,9 +5912,7 @@ function panelSeclude() {
   const left = life.yearsLeft(state);
   const opt = (n, label) => `<button class="btn ghost" data-years="${n}">${label}${n >= left ? ' · 坐化' : ''}</button>`;
   return `<div class="panel-title">闭关</div>
-    <div style="margin:0 0 10px;border-radius:10px;overflow:hidden;height:132px;background:#111">
-      <img src="./assets/pano/backhill.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.9">
-    </div>
+    ${panelBanner('realm', 132)}
     <div class="panel-text">关上门，就是几年不出来。外面的事你都不知道——出来才知道。</div>
     <div class="panel-text" style="opacity:.62">你今年 ${l.year} 岁，只剩 ${left} 年 · 灵根 ×${mul.toFixed(
     2
@@ -5892,9 +6066,7 @@ function panelCave() {
     ? `修行路线：${wp.name} · 已开 ${wp.tier}/${wp.total} 篇${wp.next ? ` · 下一篇《${wp.next}》` : ''}`
     : '修行路线：还没择路。';
   return `<div class="panel-title">洞府</div>
-    <div style="margin:0 0 10px;border-radius:10px;overflow:hidden;height:140px;background:#111">
-      <img src="./assets/pano/cave.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.92">
-    </div>
+    ${panelBanner('cave', 140)}
     <div class="panel-text">宗门后山脚下一间背风的石室。门下压着一块石头，石头上刻着你的名字。地方不大，够你把门关上。</div>
     <div class="panel-text" style="opacity:.62">今年 ${l.year} 岁 · 寿元剩 ${left} 年 · 道行 ${life.daoOf(state)}（${life.rankOf(state).name}）· 灵根 ×${mul.toFixed(2)}</div>
     <div class="panel-text" style="opacity:.5;font-size:12px">${wayLine}</div>
@@ -6285,8 +6457,12 @@ function sceneHead(card) {
     (card.scenes || []).find((s) => s !== 'any' && SCENES[s]) ||
     '';
   if (!key) return '';
-  return `<div class="ev-scene"><img src="${SCENES[key].img}?v=${ASSET_VER}" alt="" loading="lazy"
-    onerror="this.parentNode.remove()"><span>${SCENES[key].name}</span></div>`;
+  const meta = sceneArtMeta(SCENES[key]);
+  // 章节标题 / 事件卡头图只有 ~92px 高，用 640w 派生当底，按 DPR 走 srcset，别硬塞 1920 原图。
+  const srcset = meta.thumbSet ? ` srcset="${meta.thumbSet}" sizes="(max-width: 640px) 92vw, 620px"` : '';
+  const fb = meta.fallback ? ` data-fb="${meta.fallback}"` : '';
+  return `<div class="ev-scene"><img src="${meta.thumb}${meta.thumb.includes('?') ? '&' : '?'}v=${ASSET_VER}"${srcset} alt="" loading="lazy" decoding="async"${fb}
+    onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f+'?v=${ASSET_VER}';}else{this.onerror=null;this.parentNode.remove();}"><span>${SCENES[key].name}</span></div>`;
 }
 
 /* 正文超出一屏时，底部渐隐；滚到底就把渐隐收掉。
@@ -6373,7 +6549,7 @@ function showEventCard(card, done, onCancel) {
             <b style="font-family:var(--serif);font-size:36px;font-weight:400;opacity:.8">${initial}</b>
             <em style="font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.7">立绘暂缺</em>
           </div>
-          <img src="./assets/npc/${card.art}" alt="" loading="eager" decoding="async" onload="this.style.opacity=1" onerror="this.remove()" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
+          <img src="${portraitUrl(card.art)}"${portraitFbAttr(card.art)} alt="" loading="eager" decoding="async" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
         </div>
         ${card.who ? `<div style="font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.18em">${card.who}</div>` : ''}
       </div>`;
@@ -7807,7 +7983,7 @@ const artPreloadCache = new Map();
 function preloadArt(name) {
   if (!name || artPreloadCache.has(name)) return;
   const img = new Image();
-  img.src = `./assets/npc/${name}`;
+  img.src = portraitUrl(name);
   artPreloadCache.set(name, img);
 }
 function preloadEventArt() {
@@ -9124,7 +9300,7 @@ function panelFolk() {
     const wait = isDao ? life.shuangWait(state) : 0;
     const shuangGain = 6 + 2 * Math.max(0, life.RANKS.indexOf(life.rankOf(state)));
     const face = f.file
-      ? `<img src="./assets/npc/${f.file}" alt="" onerror="this.remove()" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
+      ? `<img src="${portraitUrl(f.file)}"${portraitFbAttr(f.file)} alt="" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
       : '';
     return `<div class="craft-row"><div>
       ${face}<b>${f.name} · ${f.gender}${isDao ? ' · 道侣' : ''}${alive ? '' : ' · ' + f.state}</b>
@@ -9495,7 +9671,7 @@ function renderPeopleRail() {
     .map(([role, c]) => {
       const info = CAST_INFO[role] || CAST_INFO.wander;
       const face = c.file
-        ? `<img class="pr-face" src="./assets/npc/${c.file}" alt="">`
+        ? `<img class="pr-face" src="${portraitUrl(c.file)}"${portraitFbAttr(c.file)} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${c.name.slice(0, 1)}</div>`;
       return `<div class="pr-item" data-person="${c.pid || c.id}">${face}
         <div class="pr-txt"><div class="pr-name">${c.name}</div>
@@ -9516,7 +9692,7 @@ function renderPeopleRail() {
       }
       const badge = badges.join('');
       const face = p.art
-        ? `<img class="pr-face" src="./assets/npc/${p.art}" alt="">`
+        ? `<img class="pr-face" src="${portraitUrl(p.art)}"${portraitFbAttr(p.art)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${p.name.slice(0, 1)}</div>`;
       const cls = ['pr-item', p.gone ? 'gone' : '',
         (p.ready || p.active.length) ? 'hot' : ''].filter(Boolean).join(' ');
@@ -9528,15 +9704,6 @@ function renderPeopleRail() {
     : '<div style="padding:14px 12px;font-size:11px;opacity:.42;line-height:1.8">还没遇上谁。<br>见过的人，会自己记进这一栏。</div>';
   const foot = box.parentElement?.querySelector('.pr-foot');
   if (foot) foot.textContent = people.length ? '点一个人，看看他是谁' : '遇上的人会记在这里';
-  box.querySelectorAll('img.pr-face').forEach((img) => {
-    img.addEventListener('error', () => {
-      const one = img.parentElement?.querySelector('.pr-name')?.textContent?.slice(0, 1) || '';
-      const div = document.createElement('div');
-      div.className = 'pr-face noart';
-      div.textContent = one;
-      img.replaceWith(div);
-    });
-  });
   box.querySelectorAll('[data-person]').forEach((el) => {
     el.addEventListener('click', () => {
       PERSON_VIEW = null;
@@ -9561,7 +9728,7 @@ function panelCast(role) {
   const tags = c.tags || meta.tags || [];
   const tagLine = tags.map((t) => CAST_TAG_LINE[t]).filter(Boolean).slice(0, 2);
   const art = c.file && c.file !== 'undefined'
-    ? `<img class="pp-art" src="./assets/npc/${c.file}" alt="${c.name}">`
+    ? `<img class="pp-art" src="${portraitUrl(c.file)}"${portraitFbAttr(c.file)} alt="${attrEsc(c.name)}" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${c.name.slice(0, 1)}</div>`;
   const met = c.year ? `第一次见你时，你 ${c.year} 岁。` : '';
   const lines = [...info.story, ...tagLine].filter(Boolean);
@@ -9626,7 +9793,7 @@ function panelPerson(id) {
   }).join('');
   const tags = (d.traits || []).map((t) => `<span>${t}</span>`).join('');
   const art = d.art
-    ? `<img class="pp-art" src="./assets/npc/${d.art}" alt="">`
+    ? `<img class="pp-art" src="${portraitUrl(d.art)}"${portraitFbAttr(d.art)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${p.name.slice(0, 1)}</div>`;
   const tierNote = p.gone ? '他已不在山上' : (next ? `离「${next.name}」还差 ${next.at - p.favor} 分` : '已经不必再近了');
   // 周砚不归固定人物志管：他的近况由 rivalTick 每年写一次，这里只读
@@ -9928,6 +10095,7 @@ function panelLedger() {
     ? `<div class="panel-text" style="opacity:.62;margin-top:10px">前世账：${pEnd ? `${pEnd.title || pEnd.key}收场` : '收场未记'}${plg ? ` · 带走 ${plg.due || 0} 笔${plg.names && plg.names.length ? `（${plg.names.join('、')}）` : ''}` : ''}${plg && plg.done ? ` · 清过 ${plg.done} 笔` : ''}。只作记认，不计这一世问心。</div>`
     : '';
   return `<div class="panel-title">因果<span>欠、恩、仇、约——到了日子，人和事自己会来</span></div>
+    ${panelBanner('keyart-b', 132, '50% 56%')}
     ${viewHtml}
     ${prevLine}
     ${sum.n ? summary + moodLine + '<div class="panel-text" style="opacity:.45">每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉；普通账还能转（转成别类 / 转给别人）、托人代还（信得过的人：同行者或亲疏 ≥ 30）、以命抵（折寿：3 年起）或背业清账（业 +2）。链上的旧事要等它先找上门，那之前只能缓或推。</div>' + body : (doneN ? summary + moodLine : empty)}

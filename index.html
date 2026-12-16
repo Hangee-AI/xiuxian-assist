@@ -34,6 +34,10 @@
         .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
         .title-rail { display: none; }
       }
+      /* H-03W：标题主视觉走 keyart-v3-a，按视口给 srcset；图未到先垫暗青渐变 */
+      .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
+      .title-bg img { opacity: 0; transition: opacity 520ms ease; }
+      .title-bg img.ready { opacity: 1; }
       @media (prefers-reduced-motion: reduce) { .title-bg-motion { display: none; } }
       /* 启航：首屏只留一个主入口，一句话说清它去哪儿 */
       .title-quick { margin: 10px 0 0; font-size: 11px; letter-spacing: .16em;
@@ -175,10 +179,41 @@
       </div>
 
       <div id="intro">
-        <div class="title-bg" aria-hidden="true">
-          <img src="assets/scenes/gate-v2.jpg" alt="" />
-          <img class="title-bg-motion" src="assets/scenes/gate-lite.webp" alt="" />
-        </div>
+        <div class="title-bg" id="title-bg" aria-hidden="true"></div>
+        <script>
+          /* H-03W：首屏先画渐变占位与标题，等第一帧落定再拉主视觉，别和 CSS/JS 抢带宽。
+             keyart-v3-a（山门云阶）：移动端 960w、桌面 1600w、高分屏 2560w；WebP 优先、JPG 兜底。 */
+          (function () {
+            function mountTitleArt() {
+              var host = document.getElementById('title-bg');
+              if (!host || host.querySelector('img')) return;
+              var pic = document.createElement('picture');
+              var webp = document.createElement('source');
+              webp.type = 'image/webp';
+              webp.sizes = '100vw';
+              webp.srcset = './assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w';
+              var img = document.createElement('img');
+              img.width = 2560;
+              img.height = 1440;
+              img.alt = '';
+              img.decoding = 'async';
+              img.sizes = '100vw';
+              img.srcset = './assets/scenes/resp/keyart-v3-a-960.jpg 960w, ./assets/scenes/resp/keyart-v3-a-1600.jpg 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w';
+              img.src = './assets/scenes/resp/keyart-v3-a-1600.jpg';
+              img.onload = function () { img.classList.add('ready'); };
+              img.onerror = function () { img.remove(); };
+              pic.appendChild(webp);
+              pic.appendChild(img);
+              host.appendChild(pic);
+            }
+            function deferTitleArt() {
+              if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(mountTitleArt); });
+              else setTimeout(mountTitleArt, 0);
+            }
+            if (document.readyState === 'complete') deferTitleArt();
+            else window.addEventListener('load', deferTitleArt, { once: true });
+          })();
+        </script>
         <div class="title-shade" aria-hidden="true"></div>
         <div class="title-shell">
           <div class="title-crest">

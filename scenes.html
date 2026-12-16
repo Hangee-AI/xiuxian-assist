@@ -29,9 +29,16 @@
       #stage::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
         background: #04060a; animation: stageIn 380ms cubic-bezier(.4, 0, .2, 1) both; }
       @keyframes stageIn { from { opacity: 1; } to { opacity: 0; } }
-      #bg { position: absolute; inset: -4%; background-size: cover; background-position: center;
+      /* H-03W：先给一层暗青渐变占位，图解码完再淡入，首屏/切场景不闪黑 */
+      #bg { position: absolute; inset: -4%;
+        background: radial-gradient(ellipse at 50% 40%, #0e1726, #05070c 70%);
+        background-size: cover; background-position: center;
         background-repeat: no-repeat; will-change: transform;
         transition: opacity 380ms ease; }
+      #bg > img { position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center; pointer-events: none;
+        opacity: 0; transition: opacity 420ms ease; }
+      #bg > img.ready { opacity: 1; }
       #bg.empty { background: radial-gradient(ellipse at 50% 40%, #0e1726, #05070c 70%); }
       #grade { position: fixed; inset: 0; pointer-events: none; z-index: 2;
         background:
@@ -1294,6 +1301,7 @@
         border: 1px solid rgba(232,201,138,.16); border-radius: 2px; background: rgba(0,0,0,.35); }
       #vc-avatar canvas { image-rendering: pixelated; }
       #vc-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; image-rendering: pixelated; }
+      #vc-avatar img.h04r, .bh-avatar img.h04r { image-rendering: auto; }
       .vc-main { flex: 1; min-width: 150px; }
       .vc-name { font-family: var(--serif, serif); font-size: 21px; line-height: 1.1; letter-spacing: .12em;
         color: #f6ecd6; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
@@ -3236,6 +3244,37 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         #fate-pick, .fate-card { transition: none; }
         .fate-card:hover { transform: none; }
       }
+      /* H-03W：390 窄屏舆图 12 块木牌排成两列六行，别让长标签叠成一团；
+         桌面仍按坐标落在山水上。 */
+      @media (max-width: 640px) {
+        #spots[data-scene="map"] .spot.plaque {
+          left: var(--mx, 25%) !important;
+          top: var(--my, 30%) !important;
+          transform: translate(-50%, -50%) !important;
+          margin: 0 !important;
+        }
+        #spots[data-scene="map"] .spot.plaque:nth-child(odd) { --mx: 25%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(even) { --mx: 75%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(1),
+        #spots[data-scene="map"] .spot.plaque:nth-child(2) { --my: 30%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(3),
+        #spots[data-scene="map"] .spot.plaque:nth-child(4) { --my: 39.5%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(5),
+        #spots[data-scene="map"] .spot.plaque:nth-child(6) { --my: 49%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(7),
+        #spots[data-scene="map"] .spot.plaque:nth-child(8) { --my: 58.5%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(9),
+        #spots[data-scene="map"] .spot.plaque:nth-child(10) { --my: 68%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(11),
+        #spots[data-scene="map"] .spot.plaque:nth-child(12) { --my: 77.5%; }
+        #spots[data-scene="map"] .spot.plaque .lab {
+          font-size: 11.5px;
+          letter-spacing: 0.06em;
+          padding: 0 8px;
+          min-height: 40px;
+          white-space: nowrap;
+        }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
@@ -3278,7 +3317,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       <button id="dock-guide" hidden>入门</button>
     </div>
 
-    <div id="stage"><div id="bg" class="empty" aria-hidden="true"></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>
+    <div id="stage"><div id="bg" class="empty" aria-hidden="true"><img id="bg-img" alt="" decoding="async" /></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>
     <div id="you-layer" aria-hidden="true"></div>
     <div id="grade" aria-hidden="true"></div>
     <div id="hud">
