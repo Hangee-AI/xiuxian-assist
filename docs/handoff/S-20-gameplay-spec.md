@@ -837,7 +837,7 @@ l.shijing = {
 |---|---:|---|---|
 | `src/life.js` `STORY` | 54（`q2_*` 35 + 19 个 `s*`） | `s01_gate`（首年测灵根后入山）、`s04_bigmeet`（剑冢对手资格）、`s08_chen`（陈执事离山相关）、`s13_truth` / `s15_after` / `s16_names` / `s17_well` / `s18_last` / `s19_heir` | 只读 `l.story.seen/flags` 或作避让；不改正文、不改 `nextBeat`、不写新旗标 |
 | S-11 `main-quest-2-cards-3.md` | 15 节点 / 30 卡 / 75 选项 | `q3_02_aftermeet`、`q3_04_medicine`、`q3_05_chenkeys`、`q3_07_ashgrass`、`q3_14_debtpages`、`q3_15_emptyplace` | 仅作避让与只读条件（如 `q3_02_done` 同年避让周砚斗法）；不重写任何 `q3_*` 文案 |
-| S-15 `main-quest-3.md` | 40 节点（节令 4 + 传承 4 + 八人 32） | 四节令 `mq3_fes_01_dongzhi..04_chuxi`；`mq3_cycle_03_page`、`mq3_cycle_04_lastthing`；人物链里 `mq3_herb_02_ash`、`mq3_herb_03_rescue`、`mq3_sweep_04_broom`、`mq3_gu_01_liveface`、`mq3_noble_02_calendar` | 只避让；不抢节令、不写八人台词、不写 `mq3_*` 旗标 |
+| S-15 `main-quest-3.md` | 40 节点（节令 4 + 传承 4 + 八人 32） | 四节令 `mq3_fes_01_dongzhi`、`mq3_fes_02_qingming`、`mq3_fes_03_zhongyuan`、`mq3_fes_04_chuxi`；`mq3_cycle_03_page`、`mq3_cycle_04_lastthing`；人物链里 `mq3_herb_02_ash`、`mq3_herb_03_rescue`、`mq3_sweep_04_broom`、`mq3_gu_01_liveface`、`mq3_noble_02_calendar` | 只避让；不抢节令、不写八人台词、不写 `mq3_*` 旗标 |
 | 章节卡 | 4 | `ch1_coal`（19 岁）、`ch2_rub`、`ch3_boy`、`ch4_tea` | 不动年龄与判定；新系统不与同名卡同年抢先 |
 | 因果账 | 128+ | `lg_med_open`、`lg_night_open`、`lg_coal_sun_give`、`lg_inner_guarantor` | 只读 `l.ledger`；S19-01 到期斗法读取 `lg_inner_guarantor` 的 `due/who`，不改账名/chain |
 
