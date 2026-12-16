@@ -182,12 +182,14 @@ const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation',
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
-  SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
+  SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, BACKUP_MAX, migrateSave,
   backupCurrentSave, listBackups, removeBackup, recoverSaveIfNeeded, readCorrupt, clearCorrupt,
-  parseSaveJSON, exportSaveText, tryWriteSave, readSlotStore, writeSlotStore,
+  parseSaveJSON, exportSaveText, tryWriteSave,
 } from './save-keys.js';
+import {
+  SLOT_COUNT, readVisibleSlots, writeVisibleSlots, createSaveDesk,
+} from './saves.js';
 import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings, subscribeAudioSettings } from './audio-bus.js';
-const SLOT_COUNT = SLOT_MAX;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
   difficulty: 'normal', quality: 'auto', textScale: 'normal', reduceMotion: false,
@@ -273,9 +275,10 @@ function applyQuality(v) {
   body.classList.toggle('q-low', v === 'low');
   body.classList.toggle('q-mid', v === 'medium');
 }
-function readSlots() { return readSlotStore(SLOT_COUNT); }
+/* K-27：玩家只见前 3 档；存储层仍保留第 4–9 项，兼容全景页旧槽位。 */
+function readSlots() { return readVisibleSlots(); }
 function writeSlots(a) {
-  const ok = writeSlotStore(a, SLOT_COUNT);
+  const ok = writeVisibleSlots(a);
   if (!ok) console.warn('槽位写不进去，可能是空间不足。');
   return ok;
 }
@@ -2120,6 +2123,7 @@ function openPanel(id, arg) {
     breakthrough: typeof panelBreakthrough === 'function' ? panelBreakthrough : null,
     mount: typeof panelMount === 'function' ? panelMount : null,
     archive: typeof panelArchive === 'function' ? panelArchive : null,
+    saves: typeof panelSaves === 'function' ? panelSaves : null,
     codex: panelCodex,
     diag: panelDiag,
     shop: panelShop,
@@ -2138,7 +2142,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -2358,6 +2362,7 @@ function bindPanel(id, arg) {
   if (id === 'mount') bindMount();
   if (['bio', 'tribulation', 'seclude', 'realm'].includes(id)) bindItemUse(id);
   if (id === 'archive') bindArchive();
+  if (id === 'saves') bindSaves();
   // 各岗位在「打开对应场景面板」时抽一位本世固定的人写进 state.cast：
   // 此前除丹房外，wander/elder/sword/library 等岗位都没有 2D 抽取入口，
   // 角色抽不到、人物栏看不到、人物志也就接不上。这里补齐后，岗位角色（含新接入的 19 位）
@@ -7573,6 +7578,9 @@ function panelArchive(tab) {
   const settingsBody = `
     ${textScaleHtml}
     ${motionHtml}
+    <div class="bio-sec">存档 · 三档 / 自动备份 / 导出导入</div>
+    <div class="panel-text">手动存到三个档位，或从自动备份恢复；导出的纯 JSON 可换设备接回。坏档时开场会自动尝试备份与档位。</div>
+    <button class="btn ghost" data-open-saves="1">打开存档页（三档位 / 备份 / 导入导出）</button>
     ${settingsHtml}
     ${bgmPickHtml}
     ${soundHtml}
@@ -7752,6 +7760,7 @@ function bindGuide() {
 
 function bindArchive() {
   const refresh = (msg) => { ARCHIVE_VIEW = msg || ''; save(); openPanel('archive'); };
+  panelRoot.querySelectorAll('[data-open-saves]').forEach((b) => b.addEventListener('click', () => openPanel('saves')));
   panelRoot.querySelector('[data-diag-open]')?.addEventListener('click', () => openPanel('diag'));
   panelRoot.querySelector('[data-diag-export]')?.addEventListener('click', () => {
     const n = diagExport();
@@ -8055,6 +8064,24 @@ function bindArchive() {
       location.href = './scenes.html?scene=map';
     }
   });
+}
+
+/* K-27：存档台。标题页与这里共用 src/saves.js；三档位、自动备份、
+   导出导入、坏档恢复都在这一页，设置页只留一个入口。 */
+let SAVES_DESK = null;
+function panelSaves() {
+  SAVES_DESK = createSaveDesk({
+    getData: () => JSON.parse(saveText()),
+    ensure: (d) => life.ensure(d),
+    notify: (m) => toast(m),
+    reload: () => { location.href = './scenes.html?scene=map'; },
+  });
+  return `<div class="panel-title">存档 · 三档<span>自动备份 / 导出导入 / 坏档恢复</span></div>
+    <div id="sv-desk">${SAVES_DESK.html()}</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+function bindSaves() {
+  if (SAVES_DESK) SAVES_DESK.bind(document.getElementById('sv-desk'));
 }
 
 /* ==================================================================
