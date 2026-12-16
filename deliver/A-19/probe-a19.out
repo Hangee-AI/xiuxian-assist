@@ -1,0 +1,64 @@
+
+===== 1. 12 类最小构造（ok=true 除雷） =====
+stele 干净 up                => stele     碑  lines=5
+return cut                 => return    还  lines=5
+push swap                  => push      推  lines=5
+back flee                  => back      回  lines=5
+nameless blind             => nameless  无名  lines=5
+nameless 无 resolve         => nameless  无名  lines=5
+out departed               => out       出  lines=5
+bound up + due2            => bound     账  lines=5
+well + cut                 => well      井  lines=5
+lamp + up                  => lamp      灯  lines=5
+demon up karma6 dark       => demon     魔  lines=5
+thunder !ok                => thunder   雷  lines=5
+heir 旗标 + 寿终               => heir 传 lines=4
+heir 徒弟活着 + 寿终             => heir 传 lines=4
+
+===== 2. 顺序冲突（短路先到先得） =====
+demon vs bound            => demon
+well vs lamp              => well
+well vs flee(回)          => well
+lamp vs bound             => lamp
+out vs 全部旗标           => out
+
+===== 3. 定局时刻：同一世在 52/69/75 岁的 key =====
+52 岁（无旗标）           => stele
+69 岁（s17 守下去）       => well
+75 岁（s18 接灯）         => well  ← well 压过 lamp
+代码实际记录点：引雷成功那一瞬（scenes.js:4225）；死亡页不调 endingOf（scenes.js:6489-6499）。
+=> codex 只可能记到 stele；well/well 无写入点。
+
+===== 4. 旧档 / 缺字段 =====
+极简旧档（无 resolve）    => nameless / lines=5
+无 story 字段             => nameless
+坏 ledger / craft         => stele
+旧 ledgerLost 数字 1 笔   => mood={"done":0,"refused":0,"lapsed":1,"up":0,"down":0.01,"delta":-0.01} / key=bound
+旧档 2 笔已到期           => bound
+旧档 karma6 + 邪门 track  => demon
+旧档寿终 + heir 旗标      => dead=true / heir
+旧档寿终 无徒弟无 heir    => null（落回大限页，不在 12 类）
+旧档寿终 + 渡过劫         => showDeath 不调 endingOf；endingOf 单算=stele
+
+===== 5. 判词条数（design 4 行，代码 5–8 行） =====
+stele + 重试 + 清账 + 路线/出身 => 7 行
+  1. 雷散了。
+  2. 山上的碑多了一块，最上面那一行刻得很深。
+  3. 后来有人来拓字，拓下来才发现：那一行底下，还压着六个名字。
+  4. 你是第七个。你没有白上来——碑比去年高了一寸。
+  5. 你清掉的账，比刻上去的名字多。
+  6. 你在剑冢最里面停过一步，没有拔那柄剑。停那一步，也算一种剑。
+  7. 这一世没过够。可也不算白过。
+nameless + 路线/出身      => 6 行
+
+===== 6. 三问 =====
+空账本 questions 条数     => 3（你怕死吗？ / 你悔过吗？ / 你还修吗？）
+Q3「修」代价              => years=1
+答完 Q3 后                => year=80 span=80 dead=true tribulation=false
+showDeath 判定            => heir（传）  ← 还没引雷
+q2_67「答真话」           => tribBoost 0 → 0（不走三问，也不加加成）
+
+===== 7. 提前登台（45 岁）→ 52 岁才走 s13 =====
+45 岁（未走 s13）        => nameless  ← codex 记这个
+52 岁（s13 选上去）      => stele  ← 死亡时 relicOf 记这个
+结论：同一世 codex=无名、遗泽=碑、结局页=无名，三处不一致。
