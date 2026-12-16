@@ -101,7 +101,7 @@ PASS 06-pre-g10 [reload] · checks=24/24 stateLost=0 stateChanged=0 errors=0
 | `02-ledger-no-codex` | 178 | 175 | 1（`saveVersion 1→2`） | **0** | 2（`rival`、`people {}`） | 238 | 0 | 0/0 |
 | `03-old-craft-fate` | 246 | 244 | 1（`folk[0].file ''→n53.webp`） | **0** | 1（`rival`） | 72 | 1（`ach.stats.lives 1→2`，补当前 seed） | 0/0 |
 | `04-old-fu-progress` | 250 | 245 | 3（folk `file` 补立绘） | **0** | 2（`rival`、`people {}`） | 92 | 2（`codex.v 1→2`、`ach.stats.lives 1→2`） | 0/0 |
-| `05-pre-g01` | 251 | 241 | 6（`trial 6→0`、`grants.sword 2→0`、`grants.abyss 1→0`、3 个 folk `file`） | **0** | 2（`rival`、`people {}`） | 90 | 1（`ach.stats.lives 1→2`，补当前 seed） | 0/0 |
+| `05-pre-g01` | 249 | 241 | 6（`trial 6→0`、`grants.sword 2→0`、`grants.abyss 1→0`、3 个 folk `file`） | **0** | 2（`rival`、`people {}`） | 90 | 1（`ach.stats.lives 1→2`，补当前 seed） | 0/0 |
 | `06-pre-g10` | 338 | 334 | 3（folk `file` 补立绘） | **0** | 1（`rival`） | 44 | 4（`ach.stats` 首次观察：lives 1→2、finished 1→2、totalYears 44→102、bestYear 44→58） | 0/0 |
 
 说明：
