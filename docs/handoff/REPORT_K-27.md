@@ -2,6 +2,7 @@
 
 - 卡：K-27 ｜ 轨：K（W4） ｜ 分支：`deliver/K-27`
 - 代码提交：`0a802133e3f05c34151d0cf79ad7c716e433b3e2`（基于 `origin/main` `432bc85`）
+- 交付方式：仓库无匿名写权限（`No anonymous write access`），未 push；分支 bundle 与自检原始日志已放共享目录 `K-27/`
 - 交付文件：`src/saves.js`（新，392 行）、`src/main.js`（+18）、`src/scenes.js`（+39/−6）、`index.html`（+29）、`scenes.html`（+28）、`docs/SAVES.md`（新，80 行）
 - 未改：`src/save-keys.js`、`src/life.js`、`src/data_ledger*.js`、`src/pano.js`、K-26 成就文件、`dist/`、`assets/`、发布脚本
 
