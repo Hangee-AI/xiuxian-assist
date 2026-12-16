@@ -425,7 +425,7 @@ import {
 import {
   SLOT_COUNT, readVisibleSlots, writeVisibleSlots, createSaveDesk,
 } from './saves.js';
-import { audioLevels, subscribeAudioSettings } from './audio-bus.js';
+import { audioLevels, subscribeAudioSettings, readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
 /* K-28：设置与无障碍统一到 src/settings.js，标题页 / 全景页 / 主体三处共用一份。 */
 import {
   QUALITY_NAMES, TEXT_SCALES, textScaleName, textScaleK, readSettings, writeSettings,
@@ -795,6 +795,8 @@ hudMoreBtn?.addEventListener('click', (e) => {
 hudMore?.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setHudMore(false)));
 document.addEventListener('click', (e) => {
   if (hudMore && !hudMore.hidden && !e.target.closest('#hud-right')) setHudMore(false);
+  const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+  if (btn && !btn.disabled) sfx('click');
 });
 document.addEventListener('keydown', (e) => { if (keyActionOf(e) === 'cancel') setHudMore(false); });
 
@@ -1234,9 +1236,10 @@ function showYearChoice(done) {
       .join('')}</div>
   </div>`;
   panelRoot.classList.add('open');
-  sfx('page');
+  sfx('card_in');
   panelRoot.querySelectorAll('[data-y]').forEach((b) => {
     b.addEventListener('click', () => {
+      sfx('card_pick', true);
       const mark = outcomeMark();
       const flow = life.yearFlowOf(state);
       // 年份已在沙漏那一格按此境光阴倍数流逝（loop 的 life.spend）；这里结算「这一年做了什么」，
@@ -1292,7 +1295,7 @@ function openAnnualAction(actionId) {
     <div class="ev-keyhint">数字键 1–${opts.length} 选择 · ↑↓ 移动 · Esc 返回</div>
   </div>`;
   panelRoot.classList.add('open');
-  sfx('page');
+  sfx('card_in');
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
   btns.forEach((b) => b.addEventListener('click', () => resolveAnnualOption(actionId, b.dataset.aopt)));
   const onPick = (e) => {
@@ -1358,6 +1361,11 @@ function resolveAnnualOption(actionId, optionId) {
     toast(res.error || '这件事眼下做不成。');
     return;
   }
+  const ACT_SFX = {
+    seclude: 'act_seclude', travel: 'act_travel', visit: 'act_visit',
+    work: 'act_work', explore: 'act_explore', rest: 'act_rest',
+  };
+  sfx(ACT_SFX[actionId] || 'card_pick', true);
   if (res.entry) {
     closePanel();
     const e = res.entry;
@@ -1566,6 +1574,7 @@ function openCardDuel(opts = {}) {
       }
       const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
       sfx(actionId === 'attack' ? 'slash' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
+      if (hit.foe) sfx('duel_hit', true);
       if (r.finished) {
         const settle = life.duelSettleCard(state, duel, settleMeta);
         applyCardDuelHp(duel);
@@ -2643,6 +2652,7 @@ function closePanel() {
       save();
     }
   }
+  if (panelRoot.classList.contains('open')) sfx('close');
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
   panelRoot.dataset.pid = '';
@@ -3351,6 +3361,7 @@ function bindTiming(G, cfg) {
   if (open) {
     open.addEventListener('click', () => {
       if (!life.takeItem(state, cfg.costKey, cfg.costN)) { toast(`${cfg.costName}不够。`); return; }
+      if (cfg.mode === 'ink') sfx('fu_start', true);
       life.spend(state, cfg.costYears);
       life.log(state, 'deed', `第 ${l.year} 年，你在${cfg.placeName}动起手来。${cfg.costN} 样${cfg.costName}，两年。`);
       G.hits = 0; G.gold = 0; G.phase = 'go';
@@ -3451,6 +3462,7 @@ function bindTiming(G, cfg) {
 /* 成一次：符/玉各按 cfg 结算，画符三笔全正中才出双符 */
 function timingWin(G, cfg, perfect) {
   G.phase = 'idle';
+  if (cfg.outKey === 'charm') sfx('fu_done', true);
   const n = perfect ? 2 : 1;
   life.addItem(state, cfg.outKey, n);
   if (cfg.outKey === 'charm') life.mindDo(state, 'craft_fu', 1);
@@ -3511,6 +3523,7 @@ function bindInk(G, cfg) {
   const down = (e) => {
     e.preventDefault?.();
     if (G.phase !== 'go') return;
+    if (cfg.outKey === 'charm') sfx('fu_start', true);
     G.holding = true;
     G.ink = 0;
   };
@@ -3852,6 +3865,7 @@ function bindAlchemy() {
     b.addEventListener('click', () => {
       const ll = life.ensure(state);
       if ((ll.bag.blood || 0) < 1 || (ll.bag.hide || 0) < 1) return toast('兽血或兽皮不够。');
+      sfx('fu_start', true);
       life.takeItem(state, 'blood', 1);
       life.takeItem(state, 'hide', 1);
       life.addItem(state, 'charm', 1);
@@ -3861,6 +3875,7 @@ function bindAlchemy() {
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
+      setTimeout(() => sfx('fu_done', true), 320);
       toast('旧法 · 得符一张 · 折一年');
       reopen();
     });
@@ -3901,10 +3916,17 @@ function bindAlchemy() {
   });
   panelRoot.querySelectorAll('[data-alch-craft]').forEach((b) => {
     b.addEventListener('click', () => {
+      const recipe = alchemy.RECIPE_BY_ID[ALCH.recipeId] || {};
+      const line = recipe.line || (ALCH.tab === 'fu' ? 'fu' : 'dan');
       const r = alchemy.craft(state, ALCH.recipeId, b.dataset.alchCraft);
       if (!r.ok) return toast(r.why || '开不了炉。');
-      if (r.success) { sfx('good', true); gain('alchemy', 22); }
-      else sfx('bad', true);
+      sfx(line === 'fu' ? 'fu_start' : 'alchemy_start', true);
+      if (r.success) {
+        gain('alchemy', 22);
+        setTimeout(() => sfx(line === 'fu' ? 'fu_done' : 'alchemy_done', true), line === 'fu' ? 260 : 320);
+      } else {
+        setTimeout(() => sfx('alchemy_boom', true), line === 'fu' ? 240 : 300);
+      }
       ALCH.result = r;
       save();
       syncHud();
@@ -6814,9 +6836,10 @@ function showEventCard(card, done, onCancel) {
   panelRoot.classList.add('open');
   markScrollable(panelRoot.querySelector('.ev-body'));
   // 普通奇遇翻一页纸；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
-  sfx(card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'page');
+  sfx(card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
   panelRoot.querySelectorAll('[data-ev]').forEach((b) => {
     b.addEventListener('click', async () => {
+      sfx('card_pick', true);
       if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
       cardCancel = null;
       if (card.id) writeSession({ card: '' });
@@ -7340,7 +7363,7 @@ function showDeparture() {
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx('bell', true); // 出门那一下：檐角风铎，不是丧钟
+  sfx('ending_ascend', true); // 门后·出：飞升动机
   document.getElementById('save-chronicle')?.addEventListener('click', () => {
     sfx('page', true);
     downloadChronicle();
@@ -7597,7 +7620,7 @@ function showDeath() {
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx('down', true); // 大限：一记闷响，落在纸页翻开之前
+  sfx(!ending ? 'ending_pass' : ending.key === 'thunder' || ending.key === 'demon' ? 'ending_fall' : 'ending_ascend', true);
   document.getElementById('save-chronicle')?.addEventListener('click', () => {
     sfx('page', true);
     downloadChronicle();
@@ -8402,6 +8425,7 @@ function panelArchive(tab) {
   const w = life.worldSummary(state);
   const jz = life.jiaziInfo(state);
   const st = readSettings();
+  const ap = readAudioPrefs();
   const slots = readSlots();
   const backups = listBackups();
   const corrupt = readCorrupt();
@@ -8587,9 +8611,16 @@ function panelArchive(tab) {
     <div class="craft-row"><div>
       <b>音乐音量 · ${st.musicVolume}%</b><span>日常曲、战斗曲与结束语</span>
     </div><button class="btn ghost" data-volume="musicVolume">调音乐</button></div>
-    <div class="craft-row"><div>
-      <b>音效音量 · ${st.sfxVolume}%</b><span>合成音、旁白与环境声</span>
-    </div><div style="display:flex;gap:6px"><button class="btn ghost" data-volume="sfxVolume">调音效</button><button class="btn ghost" id="ar-test">试听</button></div></div>`;
+    <div class="craft-row" style="display:block">
+      <div><b>音效音量 · <span id="ar-sfx-val">${ap.volume}%</span></b><span>程序化音景；独立存 lingxu.audio.v1，默认 60</span></div>
+      <div class="ar-audio-row">
+        <input class="set-range" id="ar-sfx-volume" type="range" min="0" max="100" step="1" value="${ap.volume}" />
+        <div class="ar-audio-btns">
+          <button class="btn ${ap.muted ? 'gold' : 'ghost'}" data-audio-mute="1">静音 · ${ap.muted ? '开' : '关'}</button>
+          <button class="btn ghost" id="ar-test">试听</button>
+        </div>
+      </div>
+    </div>`;
   const qualityHtml = `<div class="craft-row"><div>
       <b>画质 · ${QUALITY_NAMES[st.quality || 'auto']}</b><span>自动跟随帧率；低档关掉大部分界面动效</span>
     </div><div style="display:flex;gap:6px;flex-wrap:wrap">${Object.keys(QUALITY_NAMES)
@@ -9207,7 +9238,26 @@ function bindArchive() {
     if (b.dataset.setting === 'bgm') { if (st.bgm && st.sound) bgm.start({ pick: st.bgmPick }); else bgm.stop(); }
     refresh('设置已保存，下一次进场生效。');
   }));
-  document.getElementById('ar-test')?.addEventListener('click', () => sfx('good', true));
+  document.getElementById('ar-test')?.addEventListener('click', () => sfx('card_pick', true));
+  /* H-06：音效音量滑杆 / 静音，只写 lingxu.audio.v1，不碰命簿与设置。 */
+  const arSfx = document.getElementById('ar-sfx-volume');
+  arSfx?.addEventListener('input', () => {
+    const p = saveAudioPrefs({ volume: Math.max(0, Math.min(100, Number(arSfx.value) || 0)) });
+    const lab = document.getElementById('ar-sfx-val');
+    if (lab) lab.textContent = `${p.volume}%`;
+  });
+  arSfx?.addEventListener('change', () => sfx('card_pick', true));
+  panelRoot.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
+    const p = readAudioPrefs();
+    const next = saveAudioPrefs({ muted: !p.muted });
+    const btn = panelRoot.querySelector('[data-audio-mute]');
+    if (btn) {
+      btn.textContent = `静音 · ${next.muted ? '开' : '关'}`;
+      btn.classList.toggle('gold', next.muted);
+      btn.classList.toggle('ghost', !next.muted);
+    }
+    if (!next.muted) sfx('card_pick', true);
+  });
   panelRoot.querySelectorAll('[data-bgmpick]').forEach((b) => b.addEventListener('click', () => {
     const st = readSettings();
     const order = ['random'].concat(Array.from({ length: bgm.trackCount() }, (_, i) => String(i)));
@@ -10502,7 +10552,7 @@ function playBreak(nextName, gains, done) {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('break', true);
+    sfx('break_ok', true);
   };
   setTimeout(bang, 240);
   setTimeout(() => {
@@ -10692,7 +10742,7 @@ function playTrib(kind, title, line, stats, done) {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('thunder', true);
+    sfx('trib_thunder', true);
   }, d);
   bang(180);
   bang(620);
@@ -10730,6 +10780,9 @@ function bindBreakthrough() {
       span: life.ensure(state).span,
       hp: vitals.hpMax(state),
     };
+    if (BREAK_VIEW && !BREAK_VIEW.ok && /走火|经脉里有别人的声音/.test(BREAK_VIEW.line || '')) {
+      sfx('break_fail', true);
+    }
     if (BREAK_VIEW && BREAK_VIEW.ok) {
       save();
       syncHud();

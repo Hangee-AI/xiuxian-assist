@@ -19,6 +19,7 @@ import * as arts from './arts.js';
 import * as arena from './arena.js';
 import * as bgm from './bgm.js';
 import * as codex from './codex.js';
+import { sfx as sharedSfx } from './audio.js';
 
 const qs = new URLSearchParams(location.search);
 import { SAVE_KEY, SETTINGS_KEY, SLOTS_KEY, SAVE_VERSION, migrateSave, flushSaveFromDisk } from './save-keys.js';
@@ -99,32 +100,10 @@ function installA11yStyle() {
   document.head.appendChild(st);
 }
 
-/* 与舆图页共用设置的极简音效：只在热点交互时响，不加载任何素材 */
-let panoAudio = null;
+/* 与舆图页共用设置与总线：山门热点也走 audio.js，不再自建 AudioContext。 */
 function panoSfx(kind) {
-  const vol = audioLevels().sfx;
-  if (vol <= 0) return;
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    panoAudio = panoAudio || new AC();
-    if (panoAudio.state === 'suspended') panoAudio.resume();
-    const t = panoAudio.currentTime;
-    const c = kind === 'enter'
-      ? { f: 150, to: 70, dur: 0.5, type: 'sine' }
-      : { f: 480, to: 620, dur: 0.10, type: 'sine' };
-    const o = panoAudio.createOscillator();
-    const g = panoAudio.createGain();
-    o.type = c.type;
-    o.frequency.setValueAtTime(c.f, t);
-    o.frequency.exponentialRampToValueAtTime(c.to, t + c.dur);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.07), t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + c.dur);
-    o.connect(g).connect(panoAudio.destination);
-    o.start(t);
-    o.stop(t + c.dur + 0.02);
-  } catch { /* 音频不可用就静音 */ }
+  if (audioLevels().sfx <= 0) return;
+  sharedSfx(kind === 'enter' ? 'fog' : 'click', true);
 }
 const meritEl = document.getElementById('merit-value');
 function lifeHudText() {
