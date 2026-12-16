@@ -4677,7 +4677,7 @@ export function ledgerEventFor(state, sceneId) {
  * 后面「到期、回响、了结」三套东西全没处落。
  * 二十四周岁起，每三年一定摆一件开头在面前；全部见过就停。
  * 间隔从七年收到三年，是因为四十二条链排在一条队里：五年的队排到最后
- * 一条要一百八十多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
+ * 一条要两百多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
  * 只借一次抽卡位：同一年给了这一条，就不再给第二条。 */
 export const LEDGER_OPENER_GAP = 3;
 export function ledgerOpenerFor(state, sceneId) {
