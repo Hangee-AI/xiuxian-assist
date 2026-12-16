@@ -190,4 +190,4 @@
 - bundle：`/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/G-06/`（含 `lingxu/integration` 与 `deliver/G-06`）
 - 同目录：`deliver-G-06.bundle`、`G-06.patch`、`SHA256SUMS.txt`、`REPORT_G-06.md`、`pace-40-before.tsv`、`pace-40-after.tsv`、`pace-40-after.txt`、`trace-3seeds.txt`
 - 仓库内：`src/life.js`、`src/scenes.js`、`scripts/sim-pace.mjs`、`docs/handoff/REPORT_G-06.md`
-- push：按约定执行一次；若 GitHub 返回 403 即停，不重试，token 不落盘。
+- push：已按约定尝试一次（HTTPS，token 仅通过进程环境传给 credential helper），返回 **403** `remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.`，已停手未重试；token 未写入任何文件 / 报告 / `.git/config` / 日志。分支与 bundle 就绪，待 lead 补授予该仓库 Contents: Read and write 后 `git push` 即可。
