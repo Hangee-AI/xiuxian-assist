@@ -93,6 +93,7 @@
 共享目录 `/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/H-05/`：
 - `deliver-H-05.bundle`（`refs/heads/deliver/H-05`，基于 `lingxu/integration` @ `7a34b2b`）
 - `REPORT_H-05.md`、`H-05.patch`
+- 注：同目录原有另一张 H-05（程序化音效）的产物 `AUDITION.md`、`spectra/`、`tools/`、`build/`、`gates/`、`push.log`（06:52）保持原样未动；本次写入覆盖了同目录原有的 `REPORT_H-05.md` 与 `deliver-H-05.bundle`（原音效分支 `cb293c5` 无法再从该目录恢复，若需该分支请向 lead/原执行侧索取）。
 - `shots/`：`before-{back,abyss,grove,burn,deep}.png`、`after-*.png`、`compare-*.jpg`
 - `metrics/`：`before-metrics.json`、`after-metrics.json`、`low-metrics.json`、`reduced-metrics.json`、`diff-metrics.json`
 - 日志：`before-run.log`、`after-run.log`、`low-run.log`、`reduced-run.log`、`test-shijing.log`、`release-check.log`
