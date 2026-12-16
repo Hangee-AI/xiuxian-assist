@@ -3276,6 +3276,49 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
           white-space: nowrap;
         }
       }
+
+      /* H-04W：H-04C 立绘 / 图标接入（白底头像收成旧纸色，缩略图不抢面板；图标失败露字形占位） */
+      img.h04r { image-rendering: auto; background: #efe2c4;
+        filter: sepia(.08) saturate(.94) contrast(.98) brightness(.97); }
+      .lx-ico { position: relative; display: inline-flex; align-items: center; justify-content: center;
+        flex: 0 0 auto; vertical-align: -0.18em; line-height: 1; overflow: hidden; }
+      .lx-ico > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      .lx-ico > i { font-style: normal; font-family: var(--serif, "Songti SC", serif);
+        font-size: .8em; line-height: 1; color: #e8c98a; opacity: .78; }
+      .lx-ico > img + i { opacity: 0; }
+      .alch-item-main .lx-ico, .alch-rec-head .lx-ico, .alch-sel-title .lx-ico,
+      .alch-res-get .lx-ico, .cd-act .lx-ico, .cd-stat .lx-ico, .ev-chip .lx-ico,
+      .cx-item .lx-ico, .cx-d-head .lx-ico { flex: 0 0 auto; }
+      .alch-item-main .lx-ico > i, .alch-rec-head .lx-ico > i { width: auto; letter-spacing: 0; }
+      .alch-res-get { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .cx-item { display: inline-flex; align-items: center; gap: 4px; }
+      .cx-d-head { align-items: center; }
+      .cx-d-head b { display: inline-flex; align-items: center; gap: 7px; }
+      /* 大限 / 结局登场：这一世真正见过的那几张脸（只显示有 H-04C 头像的固定人物） */
+      .end-cast { display: flex; align-items: center; gap: 14px; margin: 14px 0 2px; padding: 10px 14px;
+        border: 1px solid rgba(232,201,138,.16); border-radius: 4px;
+        background: linear-gradient(180deg, rgba(232,201,138,.06), rgba(0,0,0,.16)); }
+      .end-cast-label { flex: 0 0 auto; font-family: var(--serif, "Songti SC", serif);
+        font-size: 12px; letter-spacing: .16em; color: rgba(232,201,138,.72); }
+      .end-cast-row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .end-cast-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 72px; }
+      .end-cast-item img { width: 72px; height: 84px; object-fit: cover; object-position: 50% 12%;
+        border-radius: 4px; border: 1px solid rgba(232,201,138,.28);
+        box-shadow: 0 6px 14px rgba(0,0,0,.36); background: #efe2c4; }
+      .end-cast-item figcaption { font-family: var(--serif, "Songti SC", serif); font-size: 11px;
+        letter-spacing: .1em; color: rgba(232,223,198,.72); white-space: nowrap; }
+      .end-cast-item img.noart, .end-cast-item div.noart { width: 72px; height: 84px; box-sizing: border-box;
+        display: grid; place-items: center; border-radius: 4px; border: 1px solid rgba(232,201,138,.22);
+        background: rgba(0,0,0,.32); color: rgba(232,201,138,.6);
+        font-family: var(--serif, "Songti SC", serif); font-size: 26px; }
+      @media (max-width: 560px) {
+        .end-cast { align-items: flex-start; gap: 10px; padding: 9px 10px; }
+        .end-cast-label { writing-mode: vertical-rl; letter-spacing: .1em; }
+        .end-cast-row { gap: 9px; }
+        .end-cast-item { width: 60px; }
+        .end-cast-item img { width: 60px; height: 70px; }
+        .end-cast-item img.noart, .end-cast-item div.noart { width: 60px; height: 70px; font-size: 22px; }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
