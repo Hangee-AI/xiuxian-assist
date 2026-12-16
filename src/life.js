@@ -71,6 +71,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
 }
 import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
 import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
+import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
 import { TRIAL } from './data_trial.js';
 import { ACT2 } from './data_act2.js';
 import { EVENTS_EXT } from './data_events_ext.js';
@@ -213,6 +214,7 @@ export function newLife() {
     disciple: null, // 收的徒弟：{ id, name, at, stage, stageNames, alive, need, seen }
     exp: { last: -99, count: 0 }, // 出门历练
     items: {}, // 有名字的丹药与符箓（items.js 管）
+    alchemy: { crafts: 0, byLine: { dan: 0, fu: 0 }, made: {}, failed: {}, tries: {} }, // G-03 丹道/制符账
     tribBoost: 0, // 今天这一关的加成
     guard: 0, // 能替你挡一下的东西
     secBonus: 0, // 下一次闭关的道行加成
@@ -480,6 +482,23 @@ export function ensure(state) {
   }
   if (typeof l.duel.lastFoe !== 'string') l.duel.lastFoe = '';
   if (!l.duel.seen || typeof l.duel.seen !== 'object' || Array.isArray(l.duel.seen)) l.duel.seen = {};
+  // G-03 丹道/制符账：老档没有就补白纸；坏值收回合法值，别让炉次变成 NaN。
+  if (!l.alchemy || typeof l.alchemy !== 'object' || Array.isArray(l.alchemy)) {
+    l.alchemy = { crafts: 0, byLine: { dan: 0, fu: 0 }, made: {}, failed: {}, tries: {} };
+  }
+  l.alchemy.crafts = Math.max(0, Math.round(Number(l.alchemy.crafts) || 0));
+  if (!l.alchemy.byLine || typeof l.alchemy.byLine !== 'object' || Array.isArray(l.alchemy.byLine)) {
+    l.alchemy.byLine = { dan: 0, fu: 0 };
+  }
+  for (const k of ['dan', 'fu']) l.alchemy.byLine[k] = Math.max(0, Math.round(Number(l.alchemy.byLine[k]) || 0));
+  for (const k of ['made', 'failed', 'tries']) {
+    if (!l.alchemy[k] || typeof l.alchemy[k] !== 'object' || Array.isArray(l.alchemy[k])) l.alchemy[k] = {};
+    for (const id of Object.keys(l.alchemy[k])) {
+      const n = Number(l.alchemy[k][id]);
+      if (!Number.isFinite(n) || n <= 0) delete l.alchemy[k][id];
+      else l.alchemy[k][id] = Math.floor(n);
+    }
+  }
   if (!Array.isArray(l.wounds)) l.wounds = [];
   if (!Number.isFinite(+l.swordIntent)) l.swordIntent = 0;
   if (!l.chapter || typeof l.chapter !== 'object') l.chapter = { n: 0, since: START_YEAR, done: {}, missed: {} };
@@ -885,8 +904,6 @@ export function notePill(state, q) {
 export function eatPill(state) {
   const l = ensure(state);
   const before = l.pillsEaten || 0;
-  const q = l.pillGrade || '中品';
-  const spanMul = PILL_YEARS[q] ?? 1;
   // 先扫有名字的丹：选 tier 最高的那枚——续命丹 > 破境丹 > 回气丹 > 无名丹
   let chosenId = null;
   let chosenTier = 0;
@@ -894,6 +911,9 @@ export function eatPill(state) {
     const tier = pillTierOf(id);
     if (tier > chosenTier) { chosenTier = tier; chosenId = id; }
   }
+  // 成色优先读这枚丹自己的品（G-03 炼出来有 itemQ），没有再用这一世最好成色
+  const q = (chosenId && l.itemQ && l.itemQ[chosenId]) || l.pillGrade || '中品';
+  const spanMul = PILL_YEARS[q] ?? 1;
   let pillTierMul = 1;
   if (chosenId) {
     // 用有名字的丹：tier 越高续命越强（一阶 ×1.0，二阶 ×1.3，三阶 ×1.6）
@@ -909,6 +929,10 @@ export function eatPill(state) {
   l.pillsEaten = before + 1;
   l.span += gainYear;
   l.flags.pillUsed = q;
+  // G-03：这几颗丹除了续命，还各自带一点自己的药性。
+  if (chosenId === 'p_liaoshang') healWound(state);
+  if (chosenId === 'p_jianyi') addIntent(state, 1);
+  if (chosenId === 'p_juling') l.wu = (l.wu || 0) + 1;
   return gainYear;
 }
 
@@ -918,11 +942,12 @@ function pillTierOf(id) {
   if (!id || !id.startsWith('p_')) return 0;
   // p_huiqi (1), p_ninglu (1), p_quhan (1), p_xisui (2), p_pozhang (2),
   // p_guyuan (2), p_ranxue (2), p_xuming (3), p_pojing (3), p_yinlei (3)
+  // G-03 新丹：p_liaoshang/p_juling (1), p_jianyi (2), p_dujie (3)
   // 硬编码一个 tier 映射比扫 data_items.js 便宜且不引循环
   const map = {
-    p_huiqi: 1, p_ninglu: 1, p_quhan: 1,
-    p_xisui: 2, p_pozhang: 2, p_guyuan: 2, p_ranxue: 2,
-    p_xuming: 3, p_pojing: 3, p_yinlei: 3,
+    p_huiqi: 1, p_ninglu: 1, p_quhan: 1, p_liaoshang: 1, p_juling: 1,
+    p_xisui: 2, p_pozhang: 2, p_guyuan: 2, p_ranxue: 2, p_jianyi: 2,
+    p_xuming: 3, p_pojing: 3, p_yinlei: 3, p_dujie: 3,
   };
   return map[id] || 0;
 }
@@ -1688,6 +1713,11 @@ export function duelProfile(state, overrides = {}) {
   const hp = overrides.hp != null ? Number(overrides.hp) : (l.hp != null ? Number(l.hp) : hpMax);
   let pill = l.bag && l.bag.pill ? l.bag.pill : 0;
   for (const [k, v] of Object.entries(l.items || {})) if (k.startsWith('p_') && v > 0) pill += v;
+  // G-03：丹道/制符做出来的有名字符（t_/c_）也能在斗法里烧，和无名符同层。
+  let charm = (l.bag && l.bag.charm) || 0;
+  for (const [k, v] of Object.entries(l.items || {})) {
+    if (v > 0 && (/^(t_|c_)/.test(k) || k === 'x_goufu')) charm += v;
+  }
   return {
     name: overrides.name || l.name || '无名',
     rankName: overrides.rankName || rank.name,
@@ -1701,7 +1731,7 @@ export function duelProfile(state, overrides = {}) {
     traits,
     qiyun: traits.some((t) => t && t.id === 'qiyun'),
     jiangu: traits.some((t) => t && t.id === 'jiangu'),
-    charm: (l.bag && l.bag.charm) || 0,
+    charm,
     pill,
   };
 }
@@ -1738,14 +1768,25 @@ function consumeDuelResource(state, kind, n) {
   const l = ensure(state);
   let left = Math.max(0, Math.round(Number(n) || 0));
   let taken = 0;
-  if (!left) return 0;
+  const ids = [];
+  if (!left) return { taken: 0, ids };
   if (kind === 'charm') {
     while (left > 0 && (l.bag.charm || 0) > 0) {
       l.bag.charm -= 1;
       left -= 1;
       taken += 1;
     }
-    return taken;
+    // G-03：袋里的无名符烧完了，再烧做出来的有名字符（护身符 / 剑意符等）。
+    while (left > 0) {
+      const key = Object.keys(l.items || {}).find((k) => (/^(t_|c_)/.test(k) || k === 'x_goufu') && (l.items[k] || 0) > 0);
+      if (!key) break;
+      l.items[key] -= 1;
+      if (l.items[key] <= 0) delete l.items[key];
+      ids.push(key);
+      taken += 1;
+      left -= 1;
+    }
+    return { taken, ids };
   }
   if (kind === 'pill') {
     while (left > 0) {
@@ -1759,12 +1800,13 @@ function consumeDuelResource(state, kind, n) {
       if (!key) break;
       l.items[key] -= 1;
       if (l.items[key] <= 0) delete l.items[key];
+      ids.push(key);
       taken += 1;
       left -= 1;
     }
-    return taken;
+    return { taken, ids };
   }
-  return 0;
+  return { taken: 0, ids };
 }
 
 function applyDuelReward(state, def, meta, outcome) {
@@ -1828,7 +1870,7 @@ function applyDuelReward(state, def, meta, outcome) {
   return { bits, changed };
 }
 
-function applyDuelPenalty(state, def, meta, outcome) {
+function applyDuelPenalty(state, def, meta, outcome, flags = {}) {
   const l = ensure(state);
   const bits = [];
   const out = { wound: null, yearsCost: 0 };
@@ -1841,8 +1883,13 @@ function applyDuelPenalty(state, def, meta, outcome) {
     out.yearsCost += l.year - before;
   }
   if (pen.wound) {
-    out.wound = addWound(state, pen.wound);
-    bits.push(`${out.wound.name}`);
+    // G-03：斗法里烧过一张护身符，就替你挡下这一记伤。
+    if (!flags.warded) {
+      out.wound = addWound(state, pen.wound);
+      bits.push(`${out.wound.name}`);
+    } else {
+      bits.push('护身符挡下一记');
+    }
   }
   if (pen.karma) {
     l.karma = (l.karma || 0) + Math.round(pen.karma);
@@ -1880,8 +1927,10 @@ export function duelSettleCard(state, duel, meta = {}) {
   const trigger = meta.trigger || duel.trigger || def.trigger || 'manual';
   const bits = [];
 
-  const charmUsed = consumeDuelResource(state, 'charm', duel.player.charmUsed);
-  const pillUsed = consumeDuelResource(state, 'pill', duel.player.pillUsed);
+  const charmTake = consumeDuelResource(state, 'charm', duel.player.charmUsed);
+  const pillTake = consumeDuelResource(state, 'pill', duel.player.pillUsed);
+  const charmUsed = charmTake.taken;
+  const pillUsed = pillTake.taken;
   if (charmUsed) bits.push(`符 −${charmUsed}`);
   if (pillUsed) bits.push(`丹 −${pillUsed}`);
 
@@ -1913,9 +1962,15 @@ export function duelSettleCard(state, duel, meta = {}) {
   }
 
   const reward = applyDuelReward(state, def, meta, outcome);
-  const penalty = applyDuelPenalty(state, def, meta, outcome);
+  const warded = outcome === 'lose' && charmTake.ids.includes('t_hushen');
+  const penalty = applyDuelPenalty(state, def, meta, outcome, { warded });
   bits.push(...penalty.bits);
   bits.push(...reward.bits);
+  // G-03：剑意符 / 剑意丹在斗法里烧掉，余下一分剑意。
+  if (charmTake.ids.includes('t_jianyi') || pillTake.ids.includes('p_jianyi')) {
+    const gotIntent = addIntent(state, 1);
+    if (gotIntent) bits.push(`剑意 +${gotIntent}`);
+  }
   if (penalty.yearsCost) bits.unshift(`寿元 -${penalty.yearsCost} 年`);
   if (costSpent) bits.push(`寿元 -${costSpent} 年`);
 
@@ -4813,7 +4868,9 @@ export function ledgerOffers(state, e) {
   const amount = Math.max(1, e.amount || 1);
   const due = l.year >= e.due;
   const tools = l.lingshi || 0;
-  const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0);
+  const namedBarter = Object.keys(l.items || {})
+    .find((id) => (l.items[id] || 0) > 0 && /^(p_|t_|c_)/.test(id)) || null;
+  const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0) + (namedBarter ? 1 : 0);
   const rolled = e.rolled || 0;
   const chainLock = ledgerChainLocked(l, e);
   let settle;
@@ -4843,8 +4900,11 @@ export function ledgerOffers(state, e) {
   return {
     settle,
     barter: {
-      key: 'barter', label: '以物抵（药/符 −1）', ok: have >= 1 && !chainLock,
-      note: chainLock ? '链上的旧事还没找上门：等回响卡来过，或到期之后再抵。' : '拿一味药或一张符顶了这一笔',
+      key: 'barter', label: '以物抵（药/符/丹 −1）', ok: have >= 1 && !chainLock,
+      note: chainLock
+        ? '链上的旧事还没找上门：等回响卡来过，或到期之后再抵。'
+        : '拿一味药、一张符，或一颗炼好的丹顶了这一笔',
+      named: namedBarter,
     },
     roll: { key: 'roll', label: `缓几年（到第 ${e.due + 4} 年）`, ok: !due && rolled < 2, note: '往后推四年，落一点人情；最多缓两回' },
     refuse: { key: 'refuse', label: '推掉（业 +1）', ok: true, note: '赖账：业 +1、亲疏 −8、问心 −2%' },
@@ -4992,12 +5052,23 @@ export function ledgerAct(state, id, act) {
   if (act === 'barter') {
     const herb = (l.bag && l.bag.herb) || 0;
     const charm = (l.bag && l.bag.charm) || 0;
-    if (herb < 1 && charm < 1) return { ok: false, msg: '袋里没有可抵账的东西（草药 / 符 各 1 件）。' };
-    if (herb >= 1) addItem(state, 'herb', -1); else addItem(state, 'charm', -1);
+    const named = Object.keys(l.items || {})
+      .find((id) => (l.items[id] || 0) > 0 && /^(p_|t_|c_)/.test(id)) || null;
+    if (herb < 1 && charm < 1 && !named) {
+      return { ok: false, msg: '袋里没有可抵账的东西（草药 / 符 各 1 件）。' };
+    }
+    let usedWord = '一味药';
+    if (herb >= 1) addItem(state, 'herb', -1);
+    else if (charm >= 1) { addItem(state, 'charm', -1); usedWord = '一张符'; }
+    else {
+      l.items[named] -= 1;
+      if (l.items[named] <= 0) delete l.items[named];
+      usedWord = `一颗${RECIPE_OUTPUT_NAMES[named] || (named.startsWith('t_') ? '符' : '丹')}`;
+    }
     if (e.who) addFavor(state, e.who, 1);
     gainMerit(state, 1);
     ledgerSettle(state, e.id);
-    log(state, 'deed', `你拿${herb >= 1 ? '一味药' : '一张符'}抵了${who}那笔账。`, e.who);
+    log(state, 'deed', `你拿${usedWord}抵了${who}那笔账。`, e.who);
     return { ok: true, msg: '以物抵账，两清。' };
   }
   if (act === 'roll') {
@@ -10114,13 +10185,21 @@ export function giveGift(state, id, item) {
   const p = personOf(state, id);
   const d = personDefOf(state, id);
   if (isGone(l, id)) return { ok: false, text: '他人已不在山上。' };
-  if (!hasItem(state, item, 1)) return { ok: false, text: '你手上没有这个。' };
+  // G-03：炼出来的有名字丹符也在 l.items 里，同样能当礼送。
+  const named = !!(l.items && (l.items[item] || 0) > 0);
+  if (!hasItem(state, item, 1) && !named) return { ok: false, text: '你手上没有这个。' };
   if (p.giftYear !== l.year) { p.giftYear = l.year; p.gifts = 0; }
   if (p.gifts >= GIFT_PER_YEAR) return { ok: false, text: '他今天已经收了三回，摆手说够了。' };
 
-  takeItem(state, item, 1);
-  const liked = (d.like || []).includes(item);
-  const hated = (d.hate || []).includes(item);
+  if (hasItem(state, item, 1)) takeItem(state, item, 1);
+  else {
+    l.items[item] -= 1;
+    if (l.items[item] <= 0) delete l.items[item];
+  }
+  // 有名字的丹按「丹」算喜欢，符按「符」算；人物数据里的 like 是粗类键。
+  const alias = item.startsWith('p_') ? 'pill' : (/^(t_|c_)/.test(item) ? 'charm' : item);
+  const liked = (d.like || []).includes(item) || (d.like || []).includes(alias);
+  const hated = (d.hate || []).includes(item) || (d.hate || []).includes(alias);
   const delta = liked ? 6 : hated ? -5 : 1;
   const before = p.favor;
   addFavor(state, id, delta);
@@ -10128,7 +10207,9 @@ export function giveGift(state, id, item) {
   p.met = true;
   l.met[id] = 1;
   const text = (d.gift || {})[liked ? 'like' : hated ? 'hate' : 'ok'] || '他收下了。';
-  const itemName = (ITEMS[item] || {}).name || item;
+  const itemName = (ITEMS[item] || {}).name
+    || RECIPE_OUTPUT_NAMES[item]
+    || (alias === 'pill' ? '丹' : alias === 'charm' ? '符' : item);
   log(state, 'bond', `你送了${d.name}一件${itemName}。${text}`, id);
 
   // 第一次交心，他会回一件东西：不是刷出来的，是记你这一程
@@ -11053,7 +11134,7 @@ export function nextStep(state) {
     // 这一句以前把人指去渡劫台。那一刻台上要么说「还差一点」，要么一道雷把这世结算掉——
     // 而卡着人的其实是日子不够。能添日子的只有那几笔：丹、道侣那句没问出口的「借几年」、旧伤的药。
     if (left <= nx.cost) {
-      const way = (l.bag || {}).pill > 0 ? '丹还有一颗没吃'
+      const way = pillStock(state) > 0 ? '丹还有一颗没吃'
         : l.daoLv ? '道侣那里有一句「借几年」还没问出口' : '寿元得从日子外头借了';
       return go('余寿不够闭这一关', `破 ${nx.name} 要 ${nx.cost} 年，你只剩 ${left} 年 · ${way}`, { panel: 'bio' }, true);
     }
@@ -11068,7 +11149,7 @@ export function nextStep(state) {
   if (!Object.keys((l.craft || {}).paths || {}).length) return go('去藏经阁学一门手艺', '炼丹 / 制符 / 阵法 选一门', { panel: 'library' });
   if (!done.sword) return go('去剑冢拔一剑', '剑决定后面怎么走', { panel: 'sword' });
   if (!done.realm) return go('去后山秘境找信物', '门后九格，三年一次', { panel: 'realm' });
-  if (!done.alchemy) return go('去丹房炼一炉', '两株药、三把火、三年', { panel: 'alchemy' });
+  if (!done.alchemy) return go('去丹房炼一炉', '选一张方子，投料，看火候', { panel: 'alchemy' });
 
   // 5 甲子开窗：一甲子就这一回
   const jz = jiaziInfo(state);

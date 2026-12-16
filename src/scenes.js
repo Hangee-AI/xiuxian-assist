@@ -12,6 +12,7 @@ import { WAY_FLAVOR } from './data_wayflavor.js';
 import { NPC_POOL, pickNpc } from './npc_pool.js';
 import * as vitals from './vitals.js';
 import * as craft from './craft.js';
+import * as alchemy from './alchemy.js';
 import * as arts from './arts.js';
 import * as items from './items.js';
 import * as observe from './observe.js';
@@ -2302,13 +2303,8 @@ function closePanel() {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const cancel = cardCancel;
   cardCancel = null;
-  if (BREW.raf) {
-    cancelAnimationFrame(BREW.raf);
-    BREW.raf = 0;
-  }
   pullBack();
-  // 面板关上，炉子与秘境不再「等你回来」：半途出去，五年就是白付的
-  if (BREW.phase === 'brewing') BREW.phase = 'idle';
+  // 面板关上，秘境不再「等你回来」：半途出去，五年就是白付的
   if (realmMap.runOf(state)) {
     realmMap.end(state);
     save();
@@ -2359,6 +2355,13 @@ function openPanel(id, arg) {
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
   const prevPid = panelRoot.dataset.pid;
   if (id === 'archive' && prevPid !== 'archive') LEDGER_PAGE = 0;
+  // G-03：从别处进炼丹房，回到丹道第一屏；炼丹房内部重绘（选方/开炉/结果）不打断手头这炉。
+  if (id === 'alchemy' && prevPid && prevPid !== 'alchemy') {
+    ALCH.tab = 'dan';
+    ALCH.recipeId = null;
+    ALCH.result = null;
+    ALCH.note = null;
+  }
   panelRoot.dataset.pid = id;
   // 上台之前，欠下的话得先说完
   if (id === 'tribulation' && !(arg && arg._raw) && life.nextBeat(state)) {
@@ -2409,7 +2412,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'alchemy', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -3228,99 +3231,251 @@ const ZHEN_CFG = {
   winToast: '阵成',
 };
 
-/* 丹房 · 炼丹（灵根影响火候区间宽度；一炉 = 2 株药 + 3 年） */
-const BREW = { left: 30, width: 22, pos: 0, dir: 1, hits: 0, raf: 0, phase: 'idle', perfect: true };
+/* ============================== G-03 · 丹道 / 制符 ==============================
+ * 炼丹房从「一键」变可玩：选方 → 投料 → 选火候（文火/武火/猛火/三煨）→ 成 / 败。
+ * 规则与数据全在 alchemy.js / data_recipes.js；这里只负责把选择、成算、代价写清。
+ * 两条线同在一屏两个页签：丹道（炼丹）/ 制符（画符），共用丹匣与开炉次数上限。 */
+const ALCH = { tab: 'dan', recipeId: null, result: null };
 
-/* 学过丹的人（craft 的丹途师承）不止会看火：认得药味，也闻得出秘境里哪一格是空的 */
-const danLevel = () => (craft.hasPath(state, 'dan') ? 1 : 0);
-const brewWidth = () => 22 + effects(state.spirit).brewZone + (danLevel() ? 8 : 0);
-const lieOdds = () => (danLevel() ? 0.12 : 0.25);
+/** 真实耗时：高境一闭千年，按光阴倍数折算，面板上写的和扣的得是同一个数。 */
+function alchYears(base) {
+  return Math.max(1, Math.round((Number(base) || 1) * (life.yearFlowOf ? life.yearFlowOf(state) : 1)));
+}
 
-function alchemyIntro() {
-  const e = effects(state.spirit);
-  const l = life.ensure(state);
-  const herb = l.bag.herb || 0;
-  const enough = herb >= 2;
-  const lvl = danLevel();
-  const tc = lvl ? craft.teacherOf(state, 'dan') : null;
-  const lore = lvl
-    ? `${(tc && tc.name) || '师父'}那句话你还记得：火有脾气，你别去惹它，等它自己软下来。<br>火候区间加宽 8。`
-    : '';
-  const done = !!state.done.alchemy;
-  return `<div class="panel with-npc">
-    ${npcSlot('dan', ['old'])}
-    <div class="npc-txt">
-    <div class="panel-title">炼丹房 · ${done ? '再开一炉' : '炼一炉丹'}</div>
-    <div class="panel-text">${
-      done ? '炉子还热着。再开一炉，还是两株药、三个火候、三年。' : '一炉丹要两株药，三个火候，三年。炸了就都没了。'
-    }</div>
-    <div class="panel-text" style="opacity:.62">你身上有药 ${herb} 株、丹 ${l.bag.pill || 0} 颗。${e.brewZone ? `火候区间加宽 ${e.brewZone}（丹心 / 火灵根）。` : ''}${
-    lore ? `<br>${lore}` : ''
-  }</div>
-    ${enough
-      ? `<div class="panel-text" style="opacity:.5">投入：药 ×2 · 三年。产出：丹 1 颗；三次都落在区间正中，出 2 颗。${
-          done ? '功德只算第一次。' : ''
-        }</div>
-         <button class="btn gold" id="brew-open">开炉</button>`
-      : `<div class="panel-text" style="color:#c9a86a">药不够。先去外围迷雾森林采两株。</div>
-         <button class="btn gold" id="brew-gather">去迷雾森林</button>`}
-    ${craft.hasPath(state, 'dan')
-      ? '<button class="btn" id="alch-formula">按丹方炼（有方子、有材料才成）</button>'
-      : ''}
-    ${life.pillStock(state)
+function alchFailLine(h) {
+  const bits = [h.failKeep === 'half' ? '损一半料' : '材料全损'];
+  if (h.failWound >= 1) bits.push('必炸炉伤');
+  else if (h.failWound > 0) bits.push(`${Math.round(h.failWound * 100)}% 炸炉伤`);
+  if (h.failSpan) bits.push(`折寿 ${h.failSpan} 年`);
+  return bits.join(' · ');
+}
+function alchWhereText(where = []) {
+  if (where.includes('any')) return '随时可用';
+  return where.map((w) => items.WHERE_NAME[w] || w).join(' / ');
+}
+function alchLackHint(line, r) {
+  const lack = alchemy.needDetail(state, r).filter((x) => !x.ok);
+  const names = lack.map((x) => `${x.name}×${x.need - x.have}`).join('、');
+  return `缺 ${names} · 去「${alchemy.RECIPE_LINES[line].gatherLabel}」凑，或后山/符山/百宝阁补齐`;
+}
+
+function alchListView(line) {
+  const lim = alchemy.limitInfo(state);
+  const cfg = alchemy.RECIPE_LINES[line] || alchemy.RECIPE_LINES.dan;
+  const strip = alchemy.materialStrip(state, line);
+  const recipes = alchemy.RECIPES.filter((r) => r.line === line);
+  const matsHtml = strip.map((m) => `<span class="alch-mat${m.n ? '' : ' zero'}"><b>${m.name}</b><em>×${m.n}</em></span>`).join('');
+  const rows = recipes.map((r) => {
+    const need = alchemy.needDetail(state, r);
+    const gate = alchemy.canCraft(state, r, 'wu');
+    const base = Math.round((r.success || 0) * 100);
+    const btn = gate.ok
+      ? `<button class="btn gold" data-alch-pick="${r.id}">选这方 · 看火候</button>`
+      : gate.code === 'mats'
+        ? '<button class="btn ghost" disabled>缺料</button>'
+        : `<button class="btn ghost" disabled>${gate.code === 'limit' ? '炉次已满' : '不可'}</button>`;
+    return `<div class="alch-recipe${gate.ok ? '' : ' lack'}">
+      <div class="alch-rec-head">
+        <b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span>
+        <span class="alch-out">→ ${alchemy.OUTPUT_NAMES[r.out] || r.name}${(r.outN || 1) > 1 ? ` ×${r.outN}` : ''} · ${r.outQuality || '中品'}</span>
+      </div>
+      <div class="alch-need">
+        ${need.map((x) => `<i class="${x.ok ? 'ok' : 'lack'}">${x.name} ${x.have}/${x.need}</i>`).join('')}
+        <span class="alch-years">耗 ${alchYears(r.years || 1)} 年</span><span class="alch-base">成算 ${base}%</span>
+      </div>
+      <div class="alch-flavor">${r.text || ''}</div>
+      ${gate.ok ? '' : `<div class="alch-lack">${gate.code === 'mats' ? alchLackHint(line, r) : gate.why}</div>`}
+      <div class="alch-rec-foot">${btn}</div>
+    </div>`;
+  }).join('');
+
+  const products = alchemy.ownedProducts(state);
+  const productsHtml = products.length
+    ? products.map((p) => {
+        const usable = items.canUse(state, p.id, 'any').ok;
+        const useBtn = usable ? `<button class="btn ghost alch-use" data-alch-use="${p.id}">用</button>` : '';
+        const price = shop.sellPrice(p.id);
+        return `<div class="alch-item">
+          <div class="alch-item-main"><b>${p.name}</b><span class="alch-q q-${p.quality}">${p.quality}</span><em>×${p.n}</em>
+            <span>${p.desc || ''}</span><i>${alchWhereText(p.where)}${price ? ` · 百宝阁收 ${price} 灵石` : ''}</i></div>
+          ${useBtn}
+        </div>`;
+      }).join('')
+    : '<div class="alch-empty">匣子还空着。选一张方子，开第一炉。</div>';
+
+  return `<div class="alch-tabs">
+      ${['dan', 'fu'].map((k) => `<button class="alch-tab${k === line ? ' on' : ''}" data-alch-tab="${k}">${alchemy.RECIPE_LINES[k].name} · ${k === 'dan' ? '炼丹' : '画符'}</button>`).join('')}
+    </div>
+    <div class="alch-status">
+      <span>此生开炉 <b>${lim.used}/${lim.max}</b> · 丹道 ${lim.byLine.dan} 炉 · 制符 ${lim.byLine.fu} 炉</span>
+      <span class="alch-cap">${lim.left > 0 ? `还能开 ${lim.left} 炉` : '炉次已满'}</span>
+    </div>
+    <div class="alch-mats">
+      <div class="alch-mat-head">手上的料</div>
+      <div class="alch-mat-list">${matsHtml || '<span class="alch-dim">空</span>'}</div>
+      <button class="btn ghost alch-gather" data-alch-gather="${line}">${cfg.gatherLabel}（一年）</button>
+      <div class="alch-gather-hint">${cfg.gatherHint.replace('耗 1 年', `耗 ${alchYears(1)} 年`)}</div>
+    </div>
+    ${products.length ? `<div class="bio-sec">丹匣 · 符囊（${products.reduce((a, b) => a + b.n, 0)} 件）</div>
+    <div class="alch-items">${productsHtml}</div>` : ''}
+    <div class="bio-sec">${cfg.name}方子（${recipes.length} 张）</div>
+    <div class="alch-grid">${rows}</div>
+    ${life.pillStock(state) > 0
       ? `<button class="btn ghost" id="alch-sell">把丹卖给山下（${life.pillStock(state)} 颗 · ${life.bestPillQuality(state)}）</button>`
       : ''}
-    <button class="btn ghost" id="alch-mat">在丹房后山取材（一年）</button>
-    ${darkOpen() ? '<button class="btn ghost" id="alch-dark">从废炉灰里翻些不该翻的（一年）</button>' : ''}
-    <button class="btn ghost" data-close>收起（Esc）</button>
-    </div></div>`;
+    <div class="alch-tip">做出来的丹符：储物袋里「用」；渡劫台、闭关洞府、斗法里各按时候用；也能拿来还账、送礼、卖百宝阁。</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchHeatView(line) {
+  const r = alchemy.RECIPE_BY_ID[ALCH.recipeId];
+  if (!r) return alchListView(line);
+  const cfg = alchemy.RECIPE_LINES[r.line] || alchemy.RECIPE_LINES.dan;
+  const need = alchemy.needDetail(state, r);
+  const parts = alchemy.successParts(state, r, 'wu');
+  const recipeMats = need.map((x) => `<i class="${x.ok ? 'ok' : 'lack'}">${x.name} ${x.have}/${x.need}</i>`).join('');
+  const heatCards = alchemy.HEAT_LEVELS.map((h) => {
+    const p = alchemy.successParts(state, r, h.id);
+    const q = alchemy.qualityFor(state, r, h.id);
+    const years = alchYears((r.years || 1) + (h.extraYears || 0));
+    return `<div class="alch-heat h-${h.id}">
+      <div class="alch-heat-head"><span class="alch-heat-glyph">${h.glyph}</span><div><b>${h.name}</b><em>${h.sub}</em></div></div>
+      <div class="alch-heat-rate"><b>${p.pct}%</b><span>成算</span><i><b style="width:${p.pct}%"></b></i></div>
+      <div class="alch-heat-facts">
+        <span>品质 → <b>${q}</b></span>
+        <span>产出 1 件${h.extraOutChance ? `（${Math.round(h.extraOutChance * 100)}% 多出一件）` : ''}</span>
+        <span>耗时 ${years} 年</span>
+        <span>失败：${alchFailLine(h)}</span>
+      </div>
+      <div class="alch-heat-desc">${h.desc}</div>
+      <button class="btn gold alch-craft-btn" data-alch-craft="${h.id}">${h.name} · ${cfg.verb}</button>
+    </div>`;
+  }).join('');
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">此生还能开 ${alchemy.limitInfo(state).left} 炉</span>
+    </div>
+    <div class="alch-selected">
+      <div class="alch-sel-title"><b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span><em>→ ${alchemy.OUTPUT_NAMES[r.out] || r.name} ×${r.outN || 1}</em></div>
+      <div class="alch-flavor">${r.text || ''}</div>
+      <div class="alch-need">${recipeMats}<span class="alch-years">耗 ${alchYears(r.years || 1)} 年</span></div>
+      <div class="alch-formula">成算：方 ${parts.basePct}%${parts.heat ? ` · 火候 ${parts.heat > 0 ? '+' : ''}${Math.round(parts.heat * 100)}%` : ''}${parts.mastery ? ` · 熟手 +${Math.round(parts.mastery * 100)}%` : ''}${parts.path ? ` · 师承 +${Math.round(parts.path * 100)}%` : ''}${parts.spirit ? ` · 灵根/天赋 +${Math.round(parts.spirit * 100)}%` : ''}${parts.karma ? ` · 业 ${Math.round(parts.karma * 100)}%` : ''}（各火候另加/减）</div>
+    </div>
+    <div class="bio-sec alch-heat-title">选火候（一炉只走一档）</div>
+    <div class="alch-heat-grid">${heatCards}</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchResultView(line) {
+  const res = ALCH.result;
+  if (!res) return alchListView(line);
+  const ok = res.success;
+  const l = life.ensure(state);
+  const lost = Object.entries(res.paid || {})
+    .map(([id, n]) => {
+      const ref = (res.refunded || {})[id] || 0;
+      return `${alchemy.matName(id)} −${n - ref}${ref ? `（收回 ${ref}）` : ''}`;
+    }).join('、');
+  const cfg = alchemy.RECIPE_LINES[res.line] || alchemy.RECIPE_LINES.dan;
+  const gotItem = ok ? items.BY_ID[res.itemId] : null;
+  const price = ok ? shop.sellPrice(res.itemId) : 0;
+  return `<div class="alch-result ${ok ? 'ok' : 'bad'}">
+      <div class="alch-res-seal">${ok ? '成' : '败'}</div>
+      <div class="alch-res-title">${ok ? `${cfg.verb}成了` : `${cfg.verb}没成`} · ${res.recipeName}</div>
+      <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}% · 耗 ${res.years} 年</div>
+      ${ok ? `<div class="alch-res-get"><b>${res.itemName}</b><span class="alch-q q-${res.quality}">${res.quality}</span><em>×${res.n}</em>${res.extra ? '<i>火候多逼出一件</i>' : ''}</div>` : ''}
+      <div class="alch-res-msg">${res.msg}</div>
+      <div class="alch-res-lines">
+        ${ok ? '' : `<span>材料：${lost || '—'}</span>`}
+        ${ok && gotItem ? `<span>可用：${alchWhereText(gotItem.where || ['any'])} · 百宝阁收 ${price} 灵石</span>` : ''}
+        ${res.wound ? `<span>伤：${res.wound.name}（养到第 ${res.wound.until} 年）</span>` : ''}
+        ${res.spanLoss ? `<span>折寿 ${res.spanLoss} 年</span>` : ''}
+        <span>此生开炉 ${res.used}/${res.max}（余 ${res.left}）</span>
+      </div>
+    </div>
+    <div class="alch-res-acts">
+      <button class="btn gold" id="alch-again">再开一炉</button>
+      ${ok ? '<button class="btn ghost" id="alch-to-bag">去储物袋用</button>' : ''}
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
 function panelAlchemy() {
-  const l = life.ensure(state);
-  // 学过炼丹的人：先给"开炉 / 按方子炼"两个入口，火候小游戏不被吞掉
-  if (BREW.phase === 'boom') {
-    return `<div class="panel-title">炼丹房 · 炸炉</div>
-      <div class="panel-text" style="color:#c98b6a">药成了灰，三年也成了灰。</div>
-      <div class="panel-text" style="opacity:.62">${l.wu > 0 ? '你读过的那卷经还在——可以凭它，重试一次。' : '炉子凉了。下次火候再稳些。'}</div>
-      ${l.wu > 0 ? '<button class="btn gold" id="brew-retry">以「悟」重来（−1 悟）</button>' : ''}
-      <button class="btn ghost" id="brew-give">收炉</button>`;
-  }
-  if (BREW.phase === 'brewing') {
-    return `<div class="panel-title">炼丹房 · 火候</div>
-      <div class="panel-text">指针行至火候区间时点「落药」。三中成丹。</div>
-      <div class="brew-bar"><div class="brew-zone" style="left:${BREW.left}%;width:${BREW.width}%"></div><div class="brew-marker" style="left:${BREW.pos}%"></div></div>
-      <div class="panel-text" id="brew-tip">丹成 ${BREW.hits}/3</div>
-      <button class="btn gold" id="brew-btn">落药</button>
-      <button class="btn ghost" data-close>收起（Esc）</button>`;
-  }
-  return alchemyIntro();
+  const line = ALCH.tab === 'fu' ? 'fu' : 'dan';
+  const cfg = alchemy.RECIPE_LINES[line];
+  const body = ALCH.result ? alchResultView(line) : (ALCH.recipeId ? alchHeatView(line) : alchListView(line));
+  return `<div class="alch-panel">
+    <div class="panel-title">${cfg.panel}<span>${line === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看图 · 成符或烧纸'}</span></div>
+    ${body}
+  </div>`;
 }
 
 function bindAlchemy() {
-  const l = life.ensure(state);
-  const formula = document.getElementById('alch-formula');
-  if (formula) {
-    formula.addEventListener('click', () => openPanel('craft', 'dan'));
-  }
-  const matBtn = document.getElementById('alch-mat');
-  if (matBtn) {
-    matBtn.addEventListener('click', () => {
-      const r = craft.gather(state, 'alchemy');
-      const herbs = 1 + (Math.random() < 0.5 ? 1 : 0);
-      life.addItem(state, 'herb', herbs);
-      life.mindDo(state, 'herb', herbs); // 心事里「亲手采几株药」靠这条记账
+  const reopen = () => openPanel('alchemy');
+  panelRoot.querySelectorAll('[data-alch-tab]').forEach((b) => {
+    b.addEventListener('click', () => {
+      ALCH.tab = b.dataset.alchTab === 'fu' ? 'fu' : 'dan';
+      ALCH.recipeId = null;
+      ALCH.result = null;
+      reopen();
+    });
+  });
+  panelRoot.querySelectorAll('[data-alch-pick]').forEach((b) => {
+    b.addEventListener('click', () => {
+      ALCH.recipeId = b.dataset.alchPick;
+      ALCH.result = null;
+      reopen();
+    });
+  });
+  panelRoot.querySelectorAll('[data-alch-back]').forEach((b) => {
+    b.addEventListener('click', () => {
+      ALCH.recipeId = null;
+      ALCH.result = null;
+      reopen();
+    });
+  });
+  panelRoot.querySelectorAll('[data-alch-gather]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const r = alchemy.gather(state, b.dataset.alchGather);
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
-      toast(`${r.ok ? `取到 ${r.names}` : r.why || '什么也没有'}；顺手采了 ${herbs} 株药。`);
-      openPanel('alchemy');
+      toast(`取材 · ${r.names}`);
+      reopen();
+    });
+  });
+  panelRoot.querySelectorAll('[data-alch-craft]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const r = alchemy.craft(state, ALCH.recipeId, b.dataset.alchCraft);
+      if (!r.ok) return toast(r.why || '开不了炉。');
+      if (r.success) { sfx('good', true); gain('alchemy', 22); }
+      else sfx('bad', true);
+      ALCH.result = r;
+      save();
+      syncHud();
+      if (life.isDead(state)) return showDeath();
+      reopen();
+    });
+  });
+  const again = document.getElementById('alch-again');
+  if (again) {
+    again.addEventListener('click', () => {
+      ALCH.result = null;
+      ALCH.recipeId = null;
+      reopen();
     });
   }
-  // 丹炼出来不只是自己吃：山下有人收，成色越好价越高，但也越爱挑刺
-  const sellPill = document.getElementById('alch-sell');
-  if (sellPill) {
-    sellPill.addEventListener('click', () => {
+  const toBag = document.getElementById('alch-to-bag');
+  if (toBag) {
+    toBag.addEventListener('click', () => {
+      ALCH.result = null;
+      ALCH.recipeId = null;
+      openPanel('bio', 'bag');
+    });
+  }
+  const sell = document.getElementById('alch-sell');
+  if (sell) {
+    sell.addEventListener('click', () => {
       const r = life.sellPills(state);
       save();
       syncHud();
@@ -3328,145 +3483,23 @@ function bindAlchemy() {
       toast(r.ok
         ? `卖丹 · ${r.n} 颗${r.quality} · 灵石 +${r.got}${r.haggled ? '（贩子压了价）' : ''}`
         : r.why || '没卖成。');
-      openPanel('alchemy');
+      reopen();
     });
   }
-  // 废炉灰里也有东西——邪门的料（业力 +1）
-  const alchDark = document.getElementById('alch-dark');
-  if (alchDark) {
-    alchDark.addEventListener('click', () => {
-      const r = craft.harvest(state, 'alchemy');
+  panelRoot.querySelectorAll('[data-alch-use]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.alchUse;
+      const r = alchemy.useItem(state, id, 'any');
+      if (!r.ok) return toast(r.why || '用不了。');
       save();
       syncHud();
-      if (life.isDead(state)) return showDeath();
-      toast(r.ok ? `取到 ${r.names}。` : r.why || '什么也没有。');
-      openPanel('alchemy');
+      const notes = (r.notes || []).join(' · ');
+      const kind = r.item.kind === 'charm' ? 'burn' : r.item.kind === 'array' ? 'array' : 'pill';
+      showMoment(kind, r.item.name, r.item.text || notes || '用了。', () => {
+        if (life.isDead(state)) return showDeath();
+        reopen();
+      });
     });
-  }
-  const open = document.getElementById('brew-open');  if (open) {
-    open.addEventListener('click', () => {
-      if (!life.takeItem(state, 'herb', 2)) {
-        toast('药不够。');
-        return;
-      }
-      life.spend(state, 3);
-      life.log(state, 'deed', `第 ${l.year} 年，你开了一炉丹。两株药，三年火候。`);
-      BREW.hits = 0;
-      BREW.gold = 0;
-      BREW.phase = 'brewing';
-      BREW.width = brewWidth();
-      BREW.left = 20 + Math.random() * (60 - BREW.width);
-      save();
-      syncHud();
-      if (life.isDead(state)) return showDeath();
-      openPanel('alchemy');
-    });
-    return;
-  }
-  const gather = document.getElementById('brew-gather');
-  if (gather) {
-    gather.addEventListener('click', () => {
-      closePanel();
-      fogTo('forest', '外围 · 迷雾森林');
-    });
-    return;
-  }
-  const retry = document.getElementById('brew-retry');
-  if (retry) {
-    retry.addEventListener('click', () => {
-      if (l.wu <= 0) return;
-      l.wu -= 1;
-      BREW.hits = 0;
-      BREW.gold = 0;
-      BREW.phase = 'brewing';
-      BREW.width = brewWidth();
-      BREW.left = 20 + Math.random() * (60 - BREW.width);
-      life.log(state, 'omen', '你用一卷经里的话，把炸掉的炉子重来了一遍。');
-      save();
-      syncHud();
-      openPanel('alchemy');
-    });
-    return;
-  }
-  const give = document.getElementById('brew-give');
-  if (give) {
-    give.addEventListener('click', () => {
-      BREW.phase = 'idle';
-      closePanel();
-    });
-    return;
-  }
-
-  const btn = document.getElementById('brew-btn');
-  if (!btn) return;
-  const bar = panelRoot.querySelector('.brew-marker');
-  const zone = panelRoot.querySelector('.brew-zone');
-  const tip = document.getElementById('brew-tip');
-  BREW.pos = 0;
-  BREW.dir = 1;
-  let prevT = 0;
-  const step = (t) => {
-    // 按时间推进，不按帧——144Hz 屏上，按帧会快出 2.4 倍
-    if (!prevT) prevT = t;
-    const dt = Math.min(48, t - prevT) / 16.67;
-    prevT = t;
-    BREW.pos += 0.9 * dt * BREW.dir;
-    if (BREW.pos > 100) {
-      BREW.pos = 100;
-      BREW.dir = -1;
-    }
-    if (BREW.pos < 0) {
-      BREW.pos = 0;
-      BREW.dir = 1;
-    }
-    if (bar) bar.style.left = BREW.pos + '%';
-    BREW.raf = requestAnimationFrame(step);
-  };
-  cancelAnimationFrame(BREW.raf);
-  BREW.raf = requestAnimationFrame(step);
-  btn.addEventListener('click', () => {
-    const hit = BREW.pos >= BREW.left && BREW.pos <= BREW.left + BREW.width;
-    if (!hit) {
-      cancelAnimationFrame(BREW.raf);
-      BREW.phase = 'boom';
-      life.log(state, 'deed', `第 ${l.year} 年，你炸了一炉丹。两株药，三年。`);
-      // 炸炉不只是全损：角落捡回一颗下品残丹
-      life.addItem(state, 'pill', 1);
-      life.notePill(state, '下品');
-      life.log(state, 'omen', '炉子炸了，但角落烟里留了一颗下品残丹。');
-      save();
-      syncHud();
-      openPanel('alchemy');
-      return;
-    }
-    BREW.hits += 1;
-    // 「火候全中」是真的要中：落在区间正中四成才算
-    if (Math.abs(BREW.pos - (BREW.left + BREW.width / 2)) <= BREW.width * 0.2) BREW.gold = (BREW.gold || 0) + 1;
-    BREW.width = Math.max(10, BREW.width - 4);
-    BREW.left = 20 + Math.random() * (60 - BREW.width);
-    if (zone) {
-      zone.style.left = BREW.left + '%';
-      zone.style.width = BREW.width + '%';
-    }
-    if (BREW.hits >= 3) {
-      cancelAnimationFrame(BREW.raf);
-      BREW.phase = 'idle';
-      const perfect = BREW.gold >= 3;
-      const n = perfect ? 2 : 1;
-      const first = !state.done.alchemy;
-      life.addItem(state, 'pill', n);
-      life.notePill(state, perfect ? '上品' : '中品');
-      life.mindDo(state, 'brew', 1);
-      life.log(state, 'deed', `第 ${l.year} 年，丹成。你收下 ${n} 颗。`);
-      gain('alchemy', 22);
-      toast(first ? `丹成 · 得丹 ×${n} · 功德 +22` : `丹成 · 得丹 ×${n}${perfect ? '（火候全中）' : ''}`);
-      save();
-      syncHud();
-      if (perfect) playPillReveal(n, () => openPanel('alchemy'));
-      else openPanel('alchemy');
-    } else {
-      if (tip) tip.textContent = `丹成 ${BREW.hits}/3`;
-    }
   });
 }
 
@@ -4929,7 +4962,7 @@ function bindItemUse(panelId) {
   const ctx = itemCtx(panelId) === 'bag' ? 'any' : itemCtx(panelId);
   panelRoot.querySelectorAll('[data-use]').forEach((b) => {
     b.addEventListener('click', () => {
-      const r = items.use(state, b.dataset.use, ctx);
+      const r = alchemy.useItem(state, b.dataset.use, ctx);
       if (!r.ok) return toast(r.why);
       save();
       syncHud();
@@ -9119,7 +9152,7 @@ function panelPerson(id) {
         }</p>
       </div>`
     : '';
-  const itemName = (k) => (life.ITEMS[k] || {}).name || k;
+  const itemName = (k) => (life.ITEMS[k] || {}).name || (items.BY_ID[k] || {}).name || k;
 
   const minds = p.active.map((m) => {
     const def = life.mindDef(m.id);
@@ -9147,12 +9180,19 @@ function panelPerson(id) {
   const po = life.personOf(state, id);
   const giftLeft = Math.max(0, life.GIFT_PER_YEAR - (po.giftYear === l.year ? po.gifts : 0));
   const giftItems = life.BAG_ORDER.filter((k) => (l.bag[k] || 0) > 0);
-  const giftMark = (k) => (d.like || []).includes(k) ? '<em class="like">喜</em>'
-    : (d.hate || []).includes(k) ? '<em class="hate">不收</em>' : '';
+  // G-03：炼出来的有名字丹符也能当礼送（数据在 l.items，不在 bag）。
+  const namedGiftItems = Object.keys(l.items || {}).filter((k) => (l.items[k] || 0) > 0 && items.BY_ID[k] && ['pill', 'charm'].includes(items.BY_ID[k].kind));
+  const giftKeyOf = (k) => (k.startsWith('p_') ? 'pill' : (/^(t_|c_)/.test(k) ? 'charm' : k));
+  const giftMark = (k) => {
+    const key = giftKeyOf(k);
+    return (d.like || []).includes(k) || (d.like || []).includes(key) ? '<em class="like">喜</em>'
+      : (d.hate || []).includes(k) || (d.hate || []).includes(key) ? '<em class="hate">不收</em>' : '';
+  };
+  const giftCount = (k) => (l.bag[k] || l.items[k] || 0);
   const gifts = PERSON_GIFT_OPEN
     ? `<div class="pp-sec"><h4>送他一件（今年还能送 ${giftLeft} 回）</h4>
-        <div class="pp-gifts">${giftItems.length
-      ? giftItems.map((k) => `<button class="pp-gift" data-gift="${k}">${giftMark(k)}<b>${itemName(k)}</b><small>×${l.bag[k]}</small></button>`).join('')
+        <div class="pp-gifts">${giftItems.length || namedGiftItems.length
+      ? [...giftItems, ...namedGiftItems].map((k) => `<button class="pp-gift" data-gift="${k}">${giftMark(k)}<b>${itemName(k)}</b><small>×${giftCount(k)}</small></button>`).join('')
       : '<span style="opacity:.5">你手上空空的。</span>'}</div>
         <div class="panel-text" style="opacity:.5;font-size:11.5px">他喜欢：${(d.like || []).map(itemName).join('、') || '说不准'}　·　不收：${(d.hate || []).map(itemName).join('、') || '没听说'}</div>
       </div>`
