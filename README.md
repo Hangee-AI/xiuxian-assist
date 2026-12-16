@@ -90,9 +90,11 @@
 需要 Node ≥ 18。仓库是纯前端源码树，**不含美术/音频素材与构建产物**——完整素材在项目主工作区，单独 clone 出来只能跑逻辑与页面骨架。
 
 ```bash
-npm install
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci   # 锁定依赖；CI/无桌面运行时环境必须跳过 Electron 二进制下载
 npm run dev        # vite，默认 http://localhost:5173/
 ```
+
+> 字体子集 `assets/fonts/NotoSerifSC-subset.woff2`、根 `assets/` 与部分子页素材当前不在仓库，各页用系统衬线兜底；缺口清单见 `MISSING-ASSETS.md`。
 
 开发入口：
 

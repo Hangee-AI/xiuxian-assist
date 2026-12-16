@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'vendor', 'pixelfx', 'src');
 const OUT = join(ROOT, 'pfx-lite.js');
-const ENTRY = join(ROOT, 'scripts', '.pfx-entry.mjs');
+const ENTRY = join(ROOT, 'scripts', '.pfx-entry.build.mjs');
 
 function writeFallback(reason) {
   const stub = `/* pixelfx (https://github.com/patch-gg/pixelfx) — MIT License. Minimal offline fallback for 灵墟-剑狱. */
@@ -115,6 +115,7 @@ window.PFX = { core: core, fx: fx, make: makeFx };
     await build({
       entryPoints: [ENTRY],
       bundle: true,
+      minify: true,
       format: 'iife',
       target: ['es2018'],
       outfile: OUT,
