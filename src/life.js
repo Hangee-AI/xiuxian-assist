@@ -729,6 +729,21 @@ export function namesGone(l, card) {
   return names.some((n) => text.includes(n));
 }
 
+/** 世界年结的子步骤：普通数据异常记 warn 不停其它步骤；
+ *  TypeError / ReferenceError / RangeError 属于代码级错误，必须抛出并留错误日志，不能吞成 warn。 */
+function runWorldStep(name, fn, state) {
+  try {
+    return fn(state) || [];
+  } catch (err) {
+    if (err instanceof TypeError || err instanceof ReferenceError || err instanceof RangeError) {
+      console.error(`worldTick/${name} failed`, err);
+      throw err;
+    }
+    console.warn(`${name} failed`, err);
+    return [];
+  }
+}
+
 /** 推时间后检查世界变化；返回这一次新发生的（闭关出关要展示） */
 export function worldTick(state) {
   const l = ensure(state);
@@ -747,36 +762,12 @@ export function worldTick(state) {
     out.push('名单上那一行，兑现了。');
   }
   // 你不在场的那些年，人和潮汐也照样走
-  try {
-    out.push(...folkTick(state));
-  } catch (err) {
-    console.warn('folkTick failed', err);
-  }
-  try {
-    out.push(...mindTick(state));
-  } catch (err) {
-    console.warn('mindTick failed', err);
-  }
-  try {
-    out.push(...ledgerTick(state));
-  } catch (err) {
-    console.warn('ledgerTick failed', err);
-  }
-  try {
-    out.push(...woundTick(state));
-  } catch (err) {
-    console.warn('woundTick failed', err);
-  }
-  try {
-    out.push(...chapterTick(state));
-  } catch (err) {
-    console.warn('chapterTick failed', err);
-  }
-  try {
-    partyTick(state);
-  } catch (err) {
-    console.warn('partyTick failed', err);
-  }
+  out.push(...runWorldStep('folkTick', folkTick, state));
+  out.push(...runWorldStep('mindTick', mindTick, state));
+  out.push(...runWorldStep('ledgerTick', ledgerTick, state));
+  out.push(...runWorldStep('woundTick', woundTick, state));
+  out.push(...runWorldStep('chapterTick', chapterTick, state));
+  runWorldStep('partyTick', partyTick, state);
   return out;
 }
 
@@ -8610,7 +8601,8 @@ export function initWorld(state) {
   mountSettle(state);
   if (l.worldReady) {
     // 老存档也要有脸：缺图的补上、撞图的换开，新加进图库的立绘不会因为存档旧就缺席
-    if (!Array.isArray(l.folk)) l.folk = makeFolk(l.seed || 1);
+    // 空 folk 与缺 folk 一样是坏档：不补人，接下来 folkTick 就没人可读写
+    if (!Array.isArray(l.folk) || !l.folk.length) l.folk = makeFolk(l.seed || 1);
     for (const f of l.folk) if (!f.gender) f.gender = NAMES_F.includes(f.name) ? '女' : '男';
     normalizeDaoLv(l);
     normalizeAdmirer(l);
@@ -9127,8 +9119,10 @@ export function folkTick(state) {
   if (prev > 0 && l.year > prev + JIAZI_WINDOW - 1
       && !l.jiaziLog['j' + prev] && !l.jiaziLog['j' + prev + '_taken']) {
     l.jiaziLog['j' + prev + '_taken'] = 1;
-    const thief = l.folk[Math.floor(Math.random() * l.folk.length)];
-    out.push(`第 ${prev} 年那轮潮汐闭了。${thief.name}从里面带走了东西。`);
+    if (Array.isArray(l.folk) && l.folk.length) {
+      const thief = l.folk[Math.floor(Math.random() * l.folk.length)];
+      if (thief && thief.name) out.push(`第 ${prev} 年那轮潮汐闭了。${thief.name}从里面带走了东西。`);
+    }
   }
   refreshRumors(state);
   return out;

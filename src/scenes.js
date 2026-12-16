@@ -355,7 +355,7 @@ const attrEsc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '
 import {
   SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
   backupCurrentSave, listBackups, removeBackup, recoverSaveIfNeeded, readCorrupt, clearCorrupt,
-  parseSaveJSON, exportSaveText, tryWriteSave,
+  parseSaveJSON, exportSaveText, tryWriteSave, collectSidecars, mergeSidecars,
 } from './save-keys.js';
 import {
   SLOT_COUNT, readVisibleSlots, writeVisibleSlots, createSaveDesk,
@@ -392,10 +392,12 @@ function restoreFromLink() {
   const raw = q.get('save');
   if (!raw) return;
   try {
-    const data = JSON.parse(fromB64(raw));
+    const parsed = parseSaveJSON(fromB64(raw));
+    const data = parsed && !parsed.error ? parsed.data : null;
     if (data && data.life && typeof data.life === 'object') {
       life.ensure(data);
       localStorage.setItem(SAVE_KEY, JSON.stringify(migrateSave(data) || data));
+      mergeSidecars(parsed.sidecars, data);
     }
   } catch (err) { console.warn('存档链接读不出来，这一世照旧。', err); }
   q.delete('save');
@@ -8219,6 +8221,7 @@ function importSaveText(text) {
   try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
   const w = tryWriteSave(data);
   if (!w.ok) return '写不进浏览器存储。可能是隐私模式或空间不足。';
+  mergeSidecars(parsed.sidecars, data);
   return null;
 }
 
@@ -8407,7 +8410,7 @@ function panelArchive(tab) {
       </div>`).join('')
     : `<div class="panel-text" style="opacity:.5">这一世还没有挂心的事。你在山门里还只是个无名的人。</div>`;
   const backupBytes = backups.reduce((n, b) => n + b.bytes, 0);
-  const usedKb = Math.round((JSON.stringify(readSlots()).length + saveText().length + backupBytes) / 1024);
+  const usedKb = Math.round((JSON.stringify(readSlots()).length + JSON.stringify(state).length + backupBytes) / 1024);
   /* 不到 1 KB 的备份别写成「0 KB」，看着像没存上 */
   const sizeText = (n) => {
     const v = Math.max(0, Number(n) || 0);
@@ -8971,7 +8974,7 @@ function bindArchive() {
   panelRoot.querySelectorAll('[data-slot-save]').forEach((b) => b.addEventListener('click', () => {
     const i = Number(b.dataset.slotSave);
     const slots = readSlots();
-    slots[i] = { at: Date.now(), label: slotLabel(state), data: JSON.parse(saveText()) };
+    slots[i] = { at: Date.now(), label: slotLabel(state), data: JSON.parse(JSON.stringify(state)), sidecars: collectSidecars() };
     refresh(writeSlots(slots) ? `已存入槽位 ${i + 1}。` : '槽位写不进去，先删几个旧槽位或改用文件导出。');
   }));
   panelRoot.querySelectorAll('[data-slot-load]').forEach((b) => b.addEventListener('click', () => {
@@ -9271,6 +9274,7 @@ function bindArchive() {
       try { backupCurrentSave('before-slot-load'); } catch { /* 备份失败不挡读取 */ }
       const w = tryWriteSave(parsed.data);
       if (!w.ok) { refresh('槽位写不进主档，当前这一世没有动。'); return; }
+      mergeSidecars(s.sidecars, parsed.data);
       location.href = './scenes.html?scene=map';
       return;
     }
@@ -9283,6 +9287,7 @@ function bindArchive() {
       try { backupCurrentSave('before-backup-restore'); } catch { /* 备份失败不挡恢复 */ }
       const w = tryWriteSave(parsed.data);
       if (!w.ok) { refresh('备份写不进主档，当前这一世没有动。'); return; }
+      mergeSidecars(b.sidecars, parsed.data);
       location.href = './scenes.html?scene=map';
     }
   });
@@ -9293,7 +9298,7 @@ function bindArchive() {
 let SAVES_DESK = null;
 function panelSaves() {
   SAVES_DESK = createSaveDesk({
-    getData: () => JSON.parse(saveText()),
+    getData: () => JSON.parse(JSON.stringify(state)),
     ensure: (d) => life.ensure(d),
     notify: (m) => toast(m),
     reload: () => { location.href = './scenes.html?scene=map'; },
