@@ -127,7 +127,9 @@ pass-2 自检：
 - `SHA256SUMS.txt`
 - `shots/`（1440/390 截图）
 
-**push 状态**：待提交后执行一次；403 即停不重试，结果回填在下方。
+**push 记录（如实记录，未自动重试）**：尝试 `git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/K-20R:refs/heads/deliver/K-20R`，失败返回：
+`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` / `The requested URL returned error: 403`（exit 128）。按任务要求 **403 即停，不重试**；token 仅用于本次 push 调用，未写入任何文件、报告、`.git/config` 或磁盘日志（已从输出脱敏）。交付以共享盘 `K-20R.bundle` 为准，可由 lead 在有写权限的环境执行：
+`git fetch /trae/shared/agv2_4b4b9800d4a28307567ff33a00866025daa5eb15/K-20R/K-20R.bundle deliver/K-20R:deliver/K-20R && git push origin deliver/K-20R`
 
 ---
 
