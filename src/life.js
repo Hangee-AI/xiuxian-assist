@@ -4675,16 +4675,20 @@ export function ledgerEventFor(state, sceneId) {
 
 /* 因果的开头不能全靠抽签。一世里一条账都开不了头，账本就是空的，
  * 后面「到期、回响、了结」三套东西全没处落。
- * 二十四周岁起，每五年一定摆一件开头在面前；六条都见过就停。
- * 间隔从七年收到五年，是因为六条链排在一条队里：七年的排队到第六十岁
- * 才轮得上最后一条，很多人活不到那时候。
+ * 二十四周岁起，每三年一定摆一件开头在面前；全部见过就停。
+ * 间隔从七年收到三年，是因为四十二条链排在一条队里：五年的队排到最后
+ * 一条要两百多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
  * 只借一次抽卡位：同一年给了这一条，就不再给第二条。 */
-export const LEDGER_OPENER_GAP = 5;
+export const LEDGER_OPENER_GAP = 3;
 export function ledgerOpenerFor(state, sceneId) {
   const l = ensure(state);
   if (!Array.isArray(l.ledger)) l.ledger = [];
   const seenN = LEDGER_OPENERS.filter((e) => l.seen[e.id]).length;
   if (seenN >= LEDGER_OPENERS.length) return null;
+  // 账本同时挂太多笔，到期回响会排成一条长队，把后面的开头和别的内容
+  // 全堵在门口（A-17 实测：开链 20 条后，新的链开头到 100 岁后才露头）。
+  // 手上未了结的账先压到 8 笔以内，再开新的。
+  if ((l.ledger || []).length >= 8) return null;
   const due = 22 + seenN * LEDGER_OPENER_GAP;
   if (l.year < due) return null;
   if (l.openerAt === l.year) return null;
@@ -4698,7 +4702,21 @@ export function ledgerOpenerFor(state, sceneId) {
   // 先给「这一场地方正好」的那条；过了两年还没碰上，就哪儿都算数
   const fit = open.filter((e) =>
     e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId || l.year >= due + 2);
-  const card = (fit.length ? fit : open)[0];
+  const sorted = fit.length ? fit : open;
+  // 固定队首会让每一世都只看见同一条前缀，42 条链里后 20 条永远轮不到
+  // （A-17：22 条一次未见、首见 132–195 岁）。前三条仍按地方给，保住
+  // 首小时三处记忆点；之后每条命从整条队列的随机一处开始轮。
+  const firstIdx = LEDGER_OPENERS.indexOf(fit[0] ?? open[0]);
+  let card = sorted[0];
+  if (firstIdx >= 3) {
+    // 轮的时候不再按「这一场地方正好」筛：开头卡的头图本来就用当前场景，
+    // 地点只影响先给谁；筛下去会让 plaza/map 系的链到死都排不上。
+    if (l.openerRot == null) l.openerRot = Math.floor(Math.random() * LEDGER_OPENERS.length);
+    const N = LEDGER_OPENERS.length;
+    const rot = l.openerRot % N;
+    const rank = (e) => (LEDGER_OPENERS.indexOf(e) - rot + N) % N;
+    card = [...open].sort((a, b) => rank(a) - rank(b))[0];
+  }
   l.openerAt = l.year;
   l.seen[card.id] = 1;
   l.seenYear = l.seenYear || {};
@@ -5002,6 +5020,18 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
+  // 0.1) 章节签名卡：到了这一岁就摆在面前，一世只来一次。
+  //      排在主线与链开头之前：ch1_coal 是首小时三处记忆点之一，
+  //      放进主线/账本后面会被挤到七老八十（A-17 实测 80 岁首见）。
+  const chapterCard = chapterCardFor(state);
+  if (chapterCard) return chapterCard;
+
+  // 0.66) 因果开头：排在主线之前，但在章节签名卡之后。
+  //       原先排在择路、名单、账本到期之后（0.668），一世只抽三四十次卡，
+  //       42 条链的后 20 条到死都排不上（A-17：22 条链开头一次未见）。
+  const opener = ledgerOpenerFor(state, sceneId);
+  if (opener) return opener;
+
   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
   const beat = nextBeat(state);
   if (beat) {
@@ -5031,10 +5061,7 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
-  // 0.1) 每一章的签名场景：到了这一岁，它一定摆在面前。一世只来一次。
-  //      主线幕优先，它只在幕与幕之间插进来，不跟随机池抢骰子。
-  const chapterCard = chapterCardFor(state);
-  if (chapterCard) return chapterCard;
+  // 0.1) 章节签名卡见 0.1（已挪到主线之前）。
 
   // 0.11) 愿到期，或已经做成：给一个明确的了断。
   //       排在一章之内、随机奇遇之前——愿是这一世的骨头，不该等运气。
@@ -5122,11 +5149,6 @@ export function drawEvent(state, sceneId, force = false) {
     return dueCard;
   }
 
-  // 0.668) 因果开头：到期就摆到面前，不再跟整池抢。
-  //        账本三件事（开头、回响、了结）里，缺了开头后面全是空的。
-  const opener = ledgerOpenerFor(state, sceneId);
-  if (opener) return opener;
-
   // 0.5) 机缘由 craft.drawPathCard 在转场时给（同一件事不做两处）
 
   let card = null;
@@ -5156,10 +5178,12 @@ export function drawEvent(state, sceneId, force = false) {
     if (own.length && (!seenAny || Math.random() < 0.72)) card = pick(own);
   }
 
-  // 0.85+) 第二幕：二十六到五十二岁，主线、章节、山门、愿、命里人、出身/灵根
+  // 0.85+) 第二幕：二十六到七十五岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
-  if (!card && l.year >= 26 && l.year <= 55) {
+  //        A-17：26–52 岁一世只抽到 2.8 张卡，252 张 a2 一家 235 张没露面。
+  //        窗口从 55 放到 75（a2e3 的 50–80、a2e6 的 52–80 才排得进来）。
+  if (!card && l.year >= 26 && l.year <= 75) {
     const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
     // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
     const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
@@ -6021,12 +6045,9 @@ export function relicOf(state) {
   let ending = null;
   if (l.story && l.story.flags && l.story.flags.departed) {
     ending = { key: 'out', title: '出' };
-  } else if (state.tribulation) {
-    const e = endingOf(state, !!state.tribulation.ok);
-    ending = e ? { key: e.key, title: e.title } : null;
   } else {
-    const h = heirEnding(state);
-    if (h) ending = { key: h.key, title: h.title };
+    const d = deathEnding(state);
+    if (d.key) ending = { key: d.key, title: d.title };
   }
   const dueRows = Array.isArray(l.ledger) ? l.ledger : [];
   const lostMap = l.ledgerLost && typeof l.ledgerLost === 'object' ? l.ledgerLost : {};
@@ -6396,6 +6417,9 @@ export function actOf(state) {
 export const setFlag = (state, k, v = 1) => {
   ensure(state).story.flags[k] = v;
 };
+export const clearFlag = (state, k) => {
+  delete ensure(state).story.flags[k];
+};
 export const flagOf = (state, k) => ensure(state).story.flags[k];
 
 /* 岔口回放：STORY 里的选择各自留下一个记号，这里把它们收成一句句短话。
@@ -6676,7 +6700,7 @@ STORY.push(
       { t: '走开', res: '你沿着来路往回走。风从井口追上来，掀了一下你的衣角，没再跟。',
         fx: (s) => { setFlag(s, 'well_walk'); log(s, 'omen', '井口的风从你身边过去，你没有停。'); } },
       { t: '守下去', res: '你把行李搬到井边。白气从脚边往上冒，像有人在下面呼吸。',
-        fx: (s) => { setFlag(s, 'well_guard'); log(s, 'deed', '你没有再上台。你在井口坐了下来。'); } },
+        fx: (s) => { setFlag(s, 'well_guard'); clearFlag(s, 'lamp_keeper'); log(s, 'deed', '你没有再上台。你在井口坐了下来。'); } },
     ],
   },
   {
@@ -6703,8 +6727,8 @@ STORY.push(
         fx: (s) => { setFlag(s, 'last_give'); gainMerit(s, 30); log(s, 'deed', '最后一夜，你把名字留给了别人。'); } },
       { t: '什么都不留', res: '你把灯一盏一盏吹灭，最后坐在黑暗里，听山里的风。',
         fx: (s) => { setFlag(s, 'last_none'); log(s, 'omen', '最后一夜，你什么也没有留下。'); } },
-      { t: '把最后一盏灯留给守台老人', res: '老人接过灯，没抬头。第二天他没来，火钳留在石头上。',
-        fx: (s) => { setFlag(s, 'lamp_keeper'); log(s, 'deed', '最后一夜，你把灯留给了守台老人。'); } },
+      { t: '把最后一盏灯留给守台老人', cond: (s) => !flagOf(s, 'lamp_keeper'), res: '老人接过灯，没抬头。第二天他没来，火钳留在石头上。',
+        fx: (s) => { setFlag(s, 'lamp_keeper'); clearFlag(s, 'well_guard'); log(s, 'deed', '最后一夜，你把灯留给了守台老人。'); } },
     ],
   },
 );
@@ -7107,7 +7131,7 @@ STORY.push(
     title: "井口无人",
     body: "掌门死了。井口的灯还亮着，没人添油。风从井里往上冒，吹得灯焰一直歪。石台上放着一本名册，翻开的那页是空的。灯芯结了一次花，没人剪。",
     opts: [
-      { t: "守下去", res: "你把灯往井口挪了挪，坐下来。风小了一点。名册压在你膝盖上，一页也没翻。", fx: (s) => { setFlag(s,'well_guard'); setFlag(s,'q2_wellguard'); ledgerAdd(s,{id:'lg_well_watch',kind:'pact',who:null,name:'山门',amount:1,due:ensure(s).year + 8,scene:'tribulation',note:'你答应守井'}); gainMerit(s,10); log(s,'bond','掌门死后，你留在井口守夜。') } },
+      { t: "守下去", res: "你把灯往井口挪了挪，坐下来。风小了一点。名册压在你膝盖上，一页也没翻。", fx: (s) => { setFlag(s,'well_guard'); clearFlag(s,'lamp_keeper'); setFlag(s,'q2_wellguard'); ledgerAdd(s,{id:'lg_well_watch',kind:'pact',who:null,name:'山门',amount:1,due:ensure(s).year + 8,scene:'tribulation',note:'你答应守井'}); gainMerit(s,10); log(s,'bond','掌门死后，你留在井口守夜。') } },
       { t: "封井（−2 年）", res: "你按旧图纸上的纹路，一块一块把井口砌上。砌到最后一块，风停了。", fx: (s) => { spend(s,2); gainMerit(s,20); setFlag(s,'well_seal'); setFlag(s,'q2_wellseal'); log(s,'deed','你把井口封了。') } },
       { t: "走", res: "你顺着山路往下走。风从背后追上来，掀了一下衣角，没再跟。", fx: (s) => { ensure(s).karma += 1; setFlag(s,'q2_wellleave'); log(s,'omen','井口没人守，你走了。') } },
     ],
@@ -7130,7 +7154,7 @@ STORY.push(
     body: "灯油只够一夜。灯放在山门的值房里，火很小。台上那盏灯早灭了。你看着这盏灯，想起很多人。值房的窗纸破了一个洞，风从那里进来。",
     opts: [
       { t: "留给自己", res: "你把灯提到自己屋里，坐到天亮。灯灭的时候，窗外正好有鸟叫。", fx: (s) => { setFlag(s,'q2_lamp_self'); log(s,'omen','最后一盏灯，你留给了自己。') } },
-      { t: "送到孤峰下（−1 年）", res: "你把灯提到孤峰下，放在那堆纸旁边。风很大，灯没灭。你守到天亮。", fx: (s) => { spend(s,1); setFlag(s,'lamp_keeper'); setFlag(s,'q2_lamp_laozu'); gainMerit(s,8); log(s,'bond','最后一盏灯，你送到了孤峰下。') } },
+      { t: "送到孤峰下（−1 年）", res: "你把灯提到孤峰下，放在那堆纸旁边。风很大，灯没灭。你守到天亮。", fx: (s) => { spend(s,1); setFlag(s,'lamp_keeper'); clearFlag(s,'well_guard'); setFlag(s,'q2_lamp_laozu'); gainMerit(s,8); log(s,'bond','最后一盏灯，你送到了孤峰下。') } },
       { t: "给山门", res: "你把灯放回值房，添了最后一勺油。第二天有人来换灯，说这盏怎么还亮着。", fx: (s) => { gainMerit(s,12); setFlag(s,'q2_lamp_sect'); log(s,'deed','最后一盏灯，你留给了山门。') } },
     ],
   },
@@ -7214,18 +7238,8 @@ function endingOfBase(state, ok) {
   }
 
   // 守井 / 接灯：不是「没上去」，是把上不上去这件事放下了。
-  if (f.well_guard) {
-    return {
-      key: 'well',
-      title: '井',
-      lines: [
-        '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
-        '山门后来换了三任掌门。名册上你的那一页，一直空着。',
-        '有人问你下面有什么。你说：有名字。',
-        '他等你往下说，你没有。',
-      ],
-    };
-  }
+  // 两个旗标都可能出现（旧档/连续选择）：灯是更晚的那一次选择，放前面；
+  // 新流程在置灯时也会清掉 well_guard，正常档不会两个都留。
   if (f.lamp_keeper) {
     return {
       key: 'lamp',
@@ -7235,6 +7249,18 @@ function endingOfBase(state, ok) {
         '你开始数纸。数到第七个名字，你停下来，念了一遍。',
         '后来上台的人不认识你，只知道台边有个烧纸的。',
         '纸不够了，那个烧纸的会自己带。',
+      ],
+    };
+  }
+  if (f.well_guard) {
+    return {
+      key: 'well',
+      title: '井',
+      lines: [
+        '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
+        '山门后来换了三任掌门。名册上你的那一页，一直空着。',
+        '有人问你下面有什么。你说：有名字。',
+        '他等你往下说，你没有。',
       ],
     };
   }
@@ -7344,6 +7370,41 @@ export function heirEnding(state) {
     d.dirty ? '你没还完的账，徒弟不知道。知道了也还不上。' : '你这一世的账，到这一页就算翻过去了。',
   ];
   return { key: 'heir', title: '传', lines };
+}
+
+/* 大限落定（T3）：结局在生命结束这一刻才结算。
+   井/灯的旗标分别在 69/74-75 岁才写，若在引雷成功那一刻就定局，它们永远赶不上；
+   所以成功页只做预告，图鉴与结局页都等这里。
+   「上过台」用显式 tribStarted：答完三问、没点引雷，也算上过台，不再误判「传」。 */
+export function deathEnding(state) {
+  const l = ensure(state);
+  const trib = state.tribulation;
+  const stepped = !!(trib || l.flags.tribStarted);
+  if (trib) {
+    const e = endingOf(state, !!trib.ok);
+    return { kind: 'ending', stepped: true, key: e.key, title: e.title, lines: e.lines };
+  }
+  if (stepped) return { kind: 'unfinished', stepped: true, key: null, title: '', lines: [] };
+  const h = heirEnding(state);
+  if (h) return { kind: 'heir', stepped: false, key: h.key, title: h.title, lines: h.lines };
+  return { kind: 'none', stepped: false, key: null, title: '', lines: [] };
+}
+
+/* 同一世只往图鉴记一次结局。旧档没有 endingRecorded：
+   若旧版本已在成功页记过，死亡时可能再补一条最终结局，见 REPORT_F-02「旧档兼容」。 */
+export function recordEnding(state, key) {
+  const l = ensure(state);
+  if (!key || l.flags.endingRecorded) return false;
+  codex.record(state, 'endings', key);
+  l.flags.endingRecorded = 1;
+  return true;
+}
+
+/* 大限页与图鉴共用的一次结算。 */
+export function settleDeath(state) {
+  const d = deathEnding(state);
+  if (d.key) recordEnding(state, d.key);
+  return d;
 }
 
 
