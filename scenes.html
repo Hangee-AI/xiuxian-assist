@@ -3323,6 +3323,51 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .end-cast-item img { width: 60px; height: 70px; }
         .end-cast-item img.noart, .end-cast-item div.noart { width: 60px; height: 70px; font-size: 22px; }
       }
+      /* H-04Y：结局 / 大限四族 CG（横屏 16:9、竖屏 4:5 裁幅；缺图落渐变 + 文案，不空框不裂图） */
+      .end-cg { position: relative; display: block; margin: -26px -28px 14px; aspect-ratio: 16 / 9;
+        border-radius: 3px 3px 0 0; overflow: hidden;
+        background: radial-gradient(ellipse at 50% 38%, #1a2a30 0%, #0a1116 62%, #05070c 100%); }
+      .lx-final .end-cg { margin: -30px -34px 18px; }
+      .end-cg.compact { aspect-ratio: 16 / 7; }
+      .end-cg picture { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+      .end-cg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      .end-cg-fb { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 8px; padding: 16px 22px; text-align: center;
+        background:
+          radial-gradient(70% 80% at 50% 30%, rgba(127,179,168,.16), transparent 70%),
+          repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 4px),
+          linear-gradient(172deg, #142128 0%, #0b1319 48%, #05070c 100%); }
+      .end-cg-fb b { font-family: var(--serif, "Songti SC", serif); font-weight: 400;
+        font-size: 17px; letter-spacing: .34em; color: rgba(242,223,178,.78);
+        text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+      .end-cg-fb i { font-style: normal; font-family: var(--serif, "Songti SC", serif);
+        font-size: 12.5px; letter-spacing: .18em; color: rgba(226,217,200,.48); }
+      /* 图鉴 CG 页：结局四族（已见 / 未见） */
+      .end-cg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
+      .cg-end-cell { position: relative; display: block; padding: 0; aspect-ratio: 16 / 9;
+        border: 1px solid rgba(232,201,138,.2); border-radius: 4px; overflow: hidden;
+        background: #080c12; cursor: pointer; }
+      .cg-end-cell.is-unseen { cursor: default; }
+      .cg-end-cell picture { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+      .cg-end-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .cg-end-cell .cg-end-fb { padding: 8px 6px; gap: 3px; }
+      .cg-end-cell .cg-end-fb b { font-size: 12px; letter-spacing: .2em; }
+      .cg-end-cell .cg-end-fb i { font-size: 10px; letter-spacing: .08em; }
+      .cg-end-badge { position: absolute; z-index: 3; left: 6px; top: 5px; padding: 2px 6px;
+        border-radius: 2px; background: rgba(5,8,12,.72); border: 1px solid rgba(232,201,138,.38);
+        color: #f0d9a8; font-family: var(--serif, "Songti SC", serif); font-size: 10px;
+        letter-spacing: .12em; line-height: 1.4; }
+      @media (max-width: 640px) {
+        .end-cg { aspect-ratio: 4 / 5; }
+        .lx-final .end-cg { margin: -24px -22px 14px; }
+        .end-cg.compact { max-height: 46vh; }
+        .end-cg img { object-position: 50% 68%; }
+        .end-cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-height: 720px) {
+        .panel .end-cg { margin: -18px -28px 10px; aspect-ratio: 16 / 7; max-height: 30vh; }
+        .lx-final .end-cg { margin: -18px -22px 12px; aspect-ratio: 4 / 5; max-height: 34vh; }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，

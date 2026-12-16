@@ -351,6 +351,71 @@ if (typeof window !== 'undefined') {
 }
 const attrEsc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* ------------------------------- H-04Y 结局 CG 接入点 -------------------------------
+ * H-04X 四族结局 CG 落在 public/assets/endings/ending-<key>-v1.jpg（1920×1080）
+ * 与 ending-<key>-v1-portrait.jpg（1080×1920）。本处是唯一开关：ready=false 时整层
+ * 退回渐变 + 文案占位，不出现空框或裂图。竖屏（≤640px）走 portrait，横屏走 1920×1080，
+ * srcset + loading="lazy" decoding="async" 同 H-04W 口径。 */
+const ENDING_CGS = {
+  dir: './assets/endings/',
+  ready: true,
+  families: {
+    ascend: { file: 'ending-ascend-v1', label: '飞升 · 破境成功', line: '雷散了。你站在台上，没有倒。' },
+    passing: { file: 'ending-passing-v1', label: '寿尽 · 坐化', line: '灯还亮着，油只剩一夜。' },
+    fall: { file: 'ending-fall-v1', label: '陨落 · 身死', line: '剑断在石阶上，风从断口吹过去。' },
+    retire: { file: 'ending-retire-v1', label: '归隐 · 寻常一世', line: '山脚下有一扇窗，黄昏时亮着。' },
+  },
+};
+const ENDING_CG_KEYS = ['ascend', 'passing', 'fall', 'retire'];
+/* 结局 key（life.js endingOf / heirEnding / 非结局大限）→ 四族。
+   现有 12 结局多于四族，先按「这一世的答案」归到最近一族；未覆盖的子族列在报告里。 */
+const ENDING_FAMILY = {
+  // 飞升 / 破境成功：渡过雷劫、名字上山，或门后走出去
+  out: 'ascend', stele: 'ascend', back: 'ascend', nameless: 'ascend', bound: 'ascend', demon: 'ascend',
+  // 寿尽坐化：没登台/未竟而终、留下后学，或守井/守灯到老
+  heir: 'passing', well: 'passing', lamp: 'passing',
+  // 陨落 / 身死：雷没站住；山道身死在 showDeath 里按 fall 分流
+  thunder: 'fall',
+  // 归隐 / 寻常一世：把道行还回去，或让别人上去，自己留在山下/桌边
+  return: 'retire', push: 'retire',
+};
+function endingFamilyOfKey(key) {
+  return ENDING_FAMILY[key] || '';
+}
+function endingCgFile(family, portrait = false) {
+  const f = ENDING_CGS.families[family];
+  if (!f || !ENDING_CGS.ready) return '';
+  return `${ENDING_CGS.dir}${f.file}${portrait ? '-portrait' : ''}.jpg`;
+}
+function endingCgSrcset(family, portrait = false) {
+  const url = endingCgFile(family, portrait);
+  if (!url) return '';
+  return `${url}?v=${ASSET_VER} ${portrait ? 1080 : 1920}w`;
+}
+/* 结局 / 大限页头图。picture 做横竖画幅切换（≤640 竖屏走 portrait），
+   图片失败时摘掉 picture，露出底下的渐变 + 文案（不出现裂图或空框）。 */
+function endingBanner(family, compact = false) {
+  const f = ENDING_CGS.families[family];
+  if (!f) return '';
+  const land = endingCgFile(family, false);
+  const portrait = endingCgFile(family, true);
+  const fb = `<div class="end-cg-fb"><b>${f.label}</b><i>${f.line}</i></div>`;
+  if (!land) return `<figure class="end-cg end-cg-fallback${compact ? ' compact' : ''}" data-family="${family}">${fb}</figure>`;
+  const setL = endingCgSrcset(family, false);
+  const setP = endingCgSrcset(family, true);
+  return `<figure class="end-cg${compact ? ' compact' : ''}" data-family="${family}">
+    ${fb}
+    <picture>
+      <source media="(max-width: 640px)" srcset="${setP}" sizes="100vw">
+      <img src="${land}?v=${ASSET_VER}" srcset="${setL}" sizes="(max-width: 640px) 100vw, 620px" alt="${attrEsc(f.label)}" loading="lazy" decoding="async" onerror="var p=this.closest('picture');if(p)p.remove();">
+    </picture>
+  </figure>`;
+}
+function markEndingCg(l, family) {
+  if (!l || !family) return;
+  (l.cgSeen || (l.cgSeen = {}))[`ending_${family}`] = 1;
+}
+
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
   SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
@@ -1832,11 +1897,43 @@ function openCodex() {
       <div class="gal-grid">${cells}</div>
     </div>`;
   }).join('');
+  // H-04Y：结局四族 CG（已见 / 未见）——走过的结局才显图，未见只留「未见」与族名，不剧透画面。
+  const endSeenCount = ENDING_CG_KEYS.filter((k) => seen[`ending_${k}`]).length;
+  const endCells = ENDING_CG_KEYS.map((fam) => {
+    const f = ENDING_CGS.families[fam];
+    const has = !!seen[`ending_${fam}`];
+    const land = endingCgFile(fam, false);
+    const portrait = endingCgFile(fam, true);
+    if (!has) {
+      return `<div class="cg-end-cell is-unseen" data-end-cg="${fam}" title="尚未经历：${f.label}">
+        <div class="cg-end-fb"><b>未见</b><i>${f.label}</i></div>
+      </div>`;
+    }
+    if (!land) {
+      return `<div class="cg-end-cell is-seen is-fallback" data-end-cg="${fam}" title="${f.label}">
+        <div class="cg-end-fb"><b>${f.label}</b><i>图像暂缺</i></div>
+        <span class="cg-end-badge">已见</span>
+      </div>`;
+    }
+    return `<button type="button" class="cg-end-cell is-seen" data-end-cg="${fam}" data-cg-src="${land}?v=${ASSET_VER}" data-cg-portrait="${portrait}?v=${ASSET_VER}" title="${f.label}" aria-label="已见 · ${f.label}">
+      <div class="cg-end-fb"><b>${f.label}</b><i>图像暂缺</i></div>
+      <picture>
+        <source media="(max-width: 640px)" srcset="${endingCgSrcset(fam, true)}" sizes="50vw">
+        <img src="${land}?v=${ASSET_VER}" srcset="${endingCgSrcset(fam, false)}" sizes="(max-width: 640px) 50vw, 260px" alt="${attrEsc(f.label)}" loading="lazy" decoding="async" onerror="var p=this.closest('picture');if(p)p.remove();">
+      </picture>
+      <span class="cg-end-badge">已见</span>
+    </button>`;
+  }).join('');
+  const endingCgSection = `<div style="margin:6px 0 4px">
+    <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">CG · 结局四族（已见 ${endSeenCount}/${ENDING_CG_KEYS.length}）</div>
+    <div class="end-cg-grid">${endCells}</div>
+  </div>`;
   const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
   panelRoot.innerHTML = `<div class="panel wide">
     <div class="panel-title">图鉴 · CG 与实机掠影</div>
     <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。跨世收集在「百册」里，点下面可直达。</div>
     <button class="btn ghost" data-open-codexbook style="margin-bottom:12px">翻百册 · 跨世图鉴（人 / 妖 / 方术 / 新玩法）</button>
+    ${endingCgSection}
     ${cgSections}
     <div style="margin:6px 0 4px">
       <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">实机掠影 · 灵墟 3D 世界（${GALLERY.length} 张）</div>
@@ -1849,6 +1946,12 @@ function openCodex() {
   panelRoot.querySelector('[data-close]').addEventListener('click', closePanel);
   panelRoot.querySelectorAll('.cg-cell').forEach((b) =>
     b.addEventListener('click', () => openLightbox(`./assets/cg/${b.dataset.cg}.jpg?v=${ASSET_VER}`))
+  );
+  panelRoot.querySelectorAll('.cg-end-cell.is-seen[data-cg-src]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const url = (window.innerWidth <= 640 && b.dataset.cgPortrait) || b.dataset.cgSrc;
+      if (url) openLightbox(url);
+    })
   );
   panelRoot.querySelectorAll('[data-img]').forEach((b) =>
     b.addEventListener('click', () => openLightbox(`./assets/pano/${b.dataset.img}`))
@@ -4718,7 +4821,11 @@ function panelTribulation() {
         <button class="btn ghost" id="again">重入轮回</button>`;
     }
     const end = life.endingOf(state, false);
-    return `<div class="panel-title">渡劫台 · ${end.title}</div>
+    const failFam = endingFamilyOfKey(end.key) || 'fall';
+    markEndingCg(l, failFam);
+    save();
+    return `${endingBanner(failFam, true)}
+      <div class="panel-title">渡劫台 · ${end.title}</div>
       <div class="end-lines">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
       <div class="panel-text" style="opacity:.55;margin-top:16px">雷落了。你还在，台上的灰也还在。这一世的劫，到这里就过去了——不会有人再问你第三遍。</div>
       <div class="tb-merit" style="margin-top:12px">道行 ${life.daoOf(state)} · 当年算出 ${(
@@ -4769,11 +4876,11 @@ function panelTribulation() {
       <button class="btn ghost" data-close>收起（Esc）</button>`;
     }
     const end = life.endingOf(state, true);
-    // 新五类还没出 CG：按 S-04 §5.2 的兜底映射，别让结局页空图。
-    const CG_ALT = { bound: 'end_stele', well: 'end_return', lamp: 'end_stele', demon: 'end_thunder', heir: 'death' };
+    // H-04Y：按结局族挂四张结局 CG（不再走旧 end_<key> 兜底）。
+    const previewFam = endingFamilyOfKey(end.key) || 'passing';
     // T3 定局：这里只是「若此刻收场」的预告。井/灯旗标要到 69/74-75 岁才写，
     // 图鉴与大限页统一等死亡那一刻结算（D1）。
-    return `${cgBanner(CG_ALT[end.key] || 'end_' + end.key, 210)}
+    return `${endingBanner(previewFam, true)}
       <div class="panel-title">渡劫台 · 雷散</div>
       <div class="panel-text">雷散了。你站在台上，没有倒。</div>
       <div class="panel-text" style="opacity:.62;margin-top:12px">这一世还没走完。若此刻收场，会是「${end.title}」；井口守夜、最后一盏灯、没还完的账，都会在你咽气那天改写它。</div>
@@ -7186,6 +7293,7 @@ function showDeparture() {
   const sum = codex.lifeSum(state);
   const ratio = Math.round((t.got / Math.max(1, t.all)) * 10);
   panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final">
+    ${endingBanner('ascend')}
     <div class="lx-sheet-head">
       <div>
         <h2 class="lx-sheet-title">一世终</h2>
@@ -7376,6 +7484,7 @@ function showDeath() {
   codex.finishLife(state); // 一世走完：按 seed 防重地累计年数，走哪条路都记
   if (life.flagOf(state, 'departed')) {
     life.recordEnding(state, 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
+    markEndingCg(l, 'ascend');
     save();
     return showDeparture();
   }
@@ -7383,6 +7492,8 @@ function showDeath() {
   // 井/灯是 69/74-75 岁的旗标，必须等到这一刻才算数（D1）；
   // 答完三问未引雷也记过 tribStarted，不再被当成「没上台」误判「传」（D3）。
   const death = life.settleDeath(state);
+  const deathCgFam = (death.key && endingFamilyOfKey(death.key)) || (l.deathNote ? 'fall' : 'passing');
+  markEndingCg(l, deathCgFam);
   save(); // 落盘 endingRecorded：同一世重开大限页不再重复记图鉴
   const ending = death.kind === 'ending' ? death : null;
   const heir = death.kind === 'heir' ? death : null;
@@ -7396,7 +7507,7 @@ function showDeath() {
   const r = life.rankOf(state);
   const cheer = life.EPITAPH_POOL[Math.floor(Math.random() * life.EPITAPH_POOL.length)];
   panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final">
-    ${cgBanner('death', 180)}
+    ${endingBanner(deathCgFam)}
     <div class="lx-sheet-head">
       <div>
         <h2 class="lx-sheet-title">${title}</h2>
