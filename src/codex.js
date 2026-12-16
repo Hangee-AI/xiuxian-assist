@@ -47,6 +47,11 @@ const ENDINGS = [
   { id: 'nameless', name: '无名', hint: '没有名字的那一种', desc: '没有名字的那一种，连碑都懒得刻你。' },
   { id: 'thunder', name: '雷', hint: '雷落下来的那一种', desc: '雷落下来那一下，山里静得能听见自己从前说的话。' },
   { id: 'out', name: '出', hint: '从门后走出去的那一种', desc: '门后没有碑。走出去的人，不算死在这座山上。' },
+  { id: 'bound', name: '账', hint: '站住了、账没清的那一种', desc: '雷没劈你，是因为它要把账留给你自己。碑上留了一块空。' },
+  { id: 'well', name: '井', hint: '守着井口的那一种', desc: '没有上去，也没有下去。名册上你那一页一直空着。' },
+  { id: 'lamp', name: '灯', hint: '接下守台老人那盏火的那一种', desc: '替后来的人记名字，纸不够了自己带。' },
+  { id: 'demon', name: '魔', hint: '用邪门的路站住了的那一种', desc: '雷到你头顶三寸，拐了个弯。账还在，只是不再有人来收。' },
+  { id: 'heir', name: '传', hint: '没上台、有人接着活的那一种', desc: '山门没有给你立碑。你教过的那一式，还留在剑冢的石头上。' },
 ];
 
 const PATHS = [
@@ -77,7 +82,7 @@ export const CATS = {
   adv: { label: '残页', note: '路上遇见、听懂了的残页', items: ADV },
   paths: { label: '道途', note: '拜过山门的手艺', items: PATHS },
   mounts: { label: '坐骑', note: '收服过的兽', items: MOUNTS },
-  endings: { label: '结局', note: '一世收场的方式，据说有六种', items: ENDINGS },
+  endings: { label: '结局', note: '一世收场的方式，据说有十二种', items: ENDINGS },
   minds: { label: '心事', note: '了结过的心事', items: MIND_LIST },
 };
 

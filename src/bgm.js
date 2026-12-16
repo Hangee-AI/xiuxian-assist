@@ -6,6 +6,10 @@
  *  - 斗法开始/结束交叉淡入淡出换曲；大限时一切让位给结束语
  *  - 文件放不了（缺失/被浏览器拦）自动回退到现场合成的古琴
  *  - 音量跟随设置里的音量档（由调用方把 level 传进来）
+ *  - 场景切换是整页跳转：曲目与进度写 sessionStorage，回来接着放，不从头重放
+ *  - 切后台只暂停同一条音轨，回来接着放；不新开音轨
+ *  - 文件曲全部走一条 WebAudio 总线（增益淡入淡出 + AnalyserNode），
+ *    淡入淡出与并发数都能被测量，而不是只改 element.volume
  */
 import { audioLevels, subscribeAudioSettings } from './audio-bus.js';
 
@@ -29,6 +33,23 @@ let endingA = null;
 let level = 0.42;        // 当前音乐通道目标音量（来自统一设置，0..1）
 let ending = false;      // 结束语期间别切歌
 let switching = false;   // 换曲进行中，防止 ended 重入
+let parked = null;       // 切后台时被暂停的那条音轨，回前台原样接上
+
+/* —— 文件曲的 WebAudio 总线 ——
+ * 每条 <audio> 只挂一次 MediaElementSource，经自己的增益节点汇入 musicBus，
+ * musicBus 后面挂 AnalyserNode 再进 destination。
+ * 这样淡入淡出是真正的增益包络，也能直接测到输出幅度（rms）。
+ * 浏览器不给 AudioContext 时退回 element.volume 的老路。 */
+let actx = null;
+let musicBus = null;
+let analyser = null;
+const sourceOf = new WeakMap();
+const gainOf = new WeakMap();
+const fadeOf = new WeakMap();
+let attached = 0;        // 现役的 MediaElementSource 条数（诊断：有没有叠音轨）
+const pool = [];         // 现役的曲目元素（换下来的会被 retire 掉，不留在总线上）
+
+const SESSION_KEY = 'lingxu.bgm.v1';
 
 /* —— 合成古琴回退（文件放不了时用）—— */
 let ac = null;
@@ -212,26 +233,180 @@ function stopSynth() {
 
 /* ———————————————————— 文件曲库 ———————————————————— */
 
+function ensureGraph() {
+  if (actx) return true;
+  const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+  if (!AC) return false;
+  try {
+    actx = new AC();
+    musicBus = actx.createGain();
+    musicBus.gain.value = 1;
+    analyser = actx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.55;
+    musicBus.connect(analyser);
+    analyser.connect(actx.destination);
+    return true;
+  } catch {
+    actx = null;
+    musicBus = null;
+    analyser = null;
+    return false;
+  }
+}
+
+/** 把一条 <audio> 接进音乐总线；失败返回 null（调用方退回 element.volume）。 */
+function attach(a) {
+  if (!a || !ensureGraph()) return null;
+  if (gainOf.has(a)) return gainOf.get(a);
+  let src;
+  try {
+    src = actx.createMediaElementSource(a);
+  } catch {
+    return null;
+  }
+  const g = actx.createGain();
+  g.gain.value = 0;
+  src.connect(g);
+  g.connect(musicBus);
+  sourceOf.set(a, src);
+  gainOf.set(a, g);
+  attached += 1;
+  a.volume = 1;                    // 音量全交给增益节点，element 保持满幅
+  return g;
+}
+
+function currentGain(a) {
+  const g = gainOf.get(a);
+  if (!g) return a ? a.volume : 0;
+  const st = fadeOf.get(a);
+  if (st && actx) {
+    const k = st.ms > 0 ? Math.min(1, Math.max(0, (actx.currentTime - st.at) / (st.ms / 1000))) : 1;
+    return st.from + (st.to - st.from) * k;
+  }
+  return g.gain.value;
+}
+
 function mkAudio(name, loop) {
   const el = new Audio(DIR + name + '.mp3');
   el.loop = !!loop;
   el.preload = 'auto';
+  attach(el);
+  pool.push({ el, name });
   return el;
 }
 
 function fadeTo(a, target, ms, done) {
   if (!a) { if (done) done(); return; }
+  const to = Math.max(0, Math.min(1, target));
+  const g = gainOf.get(a);
+  if (g && actx) {
+    const from = currentGain(a);
+    const t = actx.currentTime;
+    fadeOf.set(a, { from, to, at: t, ms });
+    try {
+      if (actx.state === 'suspended') actx.resume();
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(from, t);
+      g.gain.linearRampToValueAtTime(to, t + Math.max(1, ms) / 1000);
+    } catch {
+      g.gain.value = to;
+      fadeOf.delete(a);
+    }
+    if (done) setTimeout(done, ms + 30);
+    return;
+  }
   const from = a.volume;
   const steps = Math.max(1, Math.round(ms / 50));
   let i = 0;
   const iv = setInterval(() => {
     i += 1;
-    a.volume = Math.max(0, Math.min(1, from + (target - from) * (i / steps)));
-    if (i >= steps) { clearInterval(iv); a.volume = target; if (done) done(); }
+    a.volume = Math.max(0, Math.min(1, from + (to - from) * (i / steps)));
+    if (i >= steps) { clearInterval(iv); a.volume = to; if (done) done(); }
   }, 50);
 }
 
 function pauseIt(a) { try { if (a) a.pause(); } catch { /* ignore */ } }
+
+/** 淡出结束的旧曲：断掉总线并移出池子，免得越换越多条停在 destination 上。 */
+function retire(a) {
+  if (!a || a === peaceA) return;
+  pauseIt(a);
+  const g = gainOf.get(a);
+  const s = sourceOf.get(a);
+  try { if (g) g.disconnect(); } catch { /* ignore */ }
+  try { if (s) s.disconnect(); } catch { /* ignore */ }
+  gainOf.delete(a);
+  sourceOf.delete(a);
+  fadeOf.delete(a);
+  attached = Math.max(0, attached - 1);
+  for (let i = pool.length - 1; i >= 0; i -= 1) if (pool[i].el === a) pool.splice(i, 1);
+}
+
+/** 起播前把这一条压到 0（有总线时压增益，没有时压 element）。 */
+function silent(a) {
+  if (!a) return;
+  const g = gainOf.get(a);
+  if (g && actx) {
+    fadeOf.delete(a);
+    try {
+      g.gain.cancelScheduledValues(actx.currentTime);
+      g.gain.value = 0;
+    } catch { /* ignore */ }
+  } else {
+    a.volume = 0;
+  }
+}
+
+/* —— 同曲不重放：曲目与进度写在 sessionStorage，整页跳场景后接着放 ——
+ * 只记日常曲；斗法曲、结束语不跨页，回到场景照旧从日常曲接。 */
+function readSession() {
+  try {
+    const o = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+    return o && typeof o === 'object' ? o : null;
+  } catch { return null; }
+}
+
+function saveSession() {
+  if (!running || !track) return;
+  const a = peaceA;
+  if (!a) return;
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      track,
+      pos: Number(a.currentTime) || 0,
+      pick,
+    }));
+  } catch { /* 隐私模式存不了就每次从头，不报错 */ }
+}
+
+/** 接着上次的进度放。
+ *  不能在 play() 刚 resolve 时改 currentTime——这时管线还没真正开声，
+ *  Chrome 会把这次 seek 冲掉，于是又从 0 开始。等 playing 事件（真开声）
+ *  再跳，并用一个短兜底覆盖「playing 没来」的情况。 */
+const seekLog = [];
+function seekTo(a, sec) {
+  const at = Number(sec);
+  const rec = { want: Math.round(at * 10) / 10, ready: a.readyState, dur: Number.isFinite(a.duration) ? Math.round(a.duration * 10) / 10 : String(a.duration), applied: false };
+  seekLog.push(rec);
+  if (seekLog.length > 10) seekLog.shift();
+  if (!(at > 0.5)) return;
+  let done = false;
+  const apply = () => {
+    if (done) return;
+    rec.ready = a.readyState;
+    rec.dur = Number.isFinite(a.duration) ? Math.round(a.duration * 10) / 10 : String(a.duration);
+    if (!Number.isFinite(a.duration)) return;      // 时长未知，再等一次
+    done = true;
+    a.removeEventListener('playing', apply);
+    a.removeEventListener('loadedmetadata', apply);
+    if (at >= a.duration - 1.5) return;            // 太靠片尾就从头放
+    try { a.currentTime = at; rec.applied = true; } catch { /* ignore */ }
+  };
+  a.addEventListener('playing', apply);
+  a.addEventListener('loadedmetadata', apply);
+  setTimeout(apply, 400);
+}
 
 /* 洗牌袋：一轮里每首都放到，才谈得上"随机"；纯 Math.random 会连着同一首 */
 let bag = [];
@@ -261,7 +436,7 @@ function pickTrack() {
    这样随机模式能一首接一首，固定曲目也能无缝重头，切换设置不用重绑事件。 */
 function createPeace(name) {
   const a = mkAudio(name, false);
-  a.volume = 0;
+  silent(a);
   a.addEventListener('ended', onPeaceEnded);
   // 中途出错（文件缺/网络断）也当「播完」处理：接下一首，别让场面静下来
   a.addEventListener('error', () => onPeaceEnded({ target: a }));
@@ -288,8 +463,9 @@ function onPeaceEnded(e) {
   const ok = () => {
     switching = false;
     track = name;
-    fadeTo(old, 0, 900, () => pauseIt(old));
-    fadeTo(next, level, 1400);
+    // 换曲交叉 0.7s 出 / 0.9s 入：在 0.5–1s 之间，两首有一段重叠
+    fadeTo(old, 0, 700, () => retire(old));
+    fadeTo(next, level, 900);
   };
   const fail = () => {
     // 下一首放不出来（缺文件/被拦）：别让场面静下来，把原来那首接回去
@@ -330,15 +506,24 @@ export function start(opts = {}) {
   ending = false;
 
   try {
-    const name = pickTrack();
+    /* 整页跳场景回来：同一首从上次的位置接着放，不要从头重来。
+       指定曲目时以设置为准；随机模式沿用上一页那首。 */
+    const saved = readSession();
+    const fixed = pick === 'random' ? null : TRACKS[Number(pick) % TRACKS.length];
+    const same = saved && TRACKS.includes(saved.track) && (!fixed || fixed === saved.track);
+    const name = fixed || (same ? saved.track : pickTrack());
+    const resumeAt = same ? Math.max(0, Number(saved.pos) || 0) : 0;
+
     peaceA = createPeace(name);
-    peaceA.volume = 0;
+    silent(peaceA);
     const p = peaceA.play();
     const ok = () => {
       if (!peaceA) return;              // 已经被 stop/setPick 换掉了
       track = name;
       running = true;
-      fadeTo(peaceA, level, 1800);
+      seekTo(peaceA, resumeAt);         // 接上进度（同曲不重放）
+      fadeTo(peaceA, level, 900);
+      saveSession();
     };
     if (p && p.then) {
       p.then(ok).catch(() => {          // 缺文件或自动播放被拦 → 合成回退
@@ -364,11 +549,11 @@ export function setMode(m) {
   if (m === 'battle') {
     try {
       if (!battleA) battleA = mkAudio(BATTLE, true);
-      battleA.volume = 0;
+      silent(battleA);
       const p = battleA.play();
       if (p && p.catch) p.catch(() => { /* 被拦就继续日常曲 */ });
-      fadeTo(peaceA, 0, 900, () => pauseIt(peaceA));
-      fadeTo(battleA, Math.min(1, level * 1.1), 900);
+      fadeTo(peaceA, 0, 700, () => pauseIt(peaceA));
+      fadeTo(battleA, Math.min(1, level * 1.1), 700);
     } catch { /* ignore */ }
   } else {
     try {
@@ -378,8 +563,8 @@ export function setMode(m) {
         const p = peaceA.play();
         if (p && p.catch) p.catch(() => { /* ignore */ });
       }
-      fadeTo(battleA, 0, 900, () => pauseIt(battleA));
-      fadeTo(peaceA, level, 900);
+      fadeTo(battleA, 0, 700, () => pauseIt(battleA));
+      fadeTo(peaceA, level, 700);
     } catch { /* ignore */ }
   }
 }
@@ -388,13 +573,13 @@ export function setMode(m) {
 export function playEnding() {
   /* 不管当前有没有曲子（合成回退、静音设置、播放被拦），大限都要把结束语放出来 */
   ending = true;
-  fadeTo(peaceA, 0, 1200, () => pauseIt(peaceA));
-  fadeTo(battleA, 0, 1200, () => pauseIt(battleA));
+  fadeTo(peaceA, 0, 900, () => pauseIt(peaceA));
+  fadeTo(battleA, 0, 900, () => pauseIt(battleA));
   try {
-    if (!endingA) { endingA = mkAudio(ENDING, false); endingA.volume = 0; }
+    if (!endingA) { endingA = mkAudio(ENDING, false); silent(endingA); }
     endingA.currentTime = 0;
     const p = endingA.play();
-    if (p && p.then) p.then(() => fadeTo(endingA, Math.min(1, level + 0.15), 1500)).catch(() => {});
+    if (p && p.then) p.then(() => fadeTo(endingA, Math.min(1, level + 0.15), 900)).catch(() => {});
   } catch { /* ignore */ }
 }
 
@@ -406,13 +591,14 @@ export function setPick(p) {
   if (name === track) return;
   try {
     const old = peaceA;
-    fadeTo(old, 0, 800, () => pauseIt(old));
+    fadeTo(old, 0, 700, () => retire(old));
     peaceA = createPeace(name);
-    peaceA.volume = 0;
+    silent(peaceA);
     const pr = peaceA.play();
     if (pr && pr.catch) pr.catch(() => { /* ignore */ });
-    fadeTo(peaceA, level, 1200);
+    fadeTo(peaceA, level, 900);
     track = name;
+    saveSession();
   } catch { /* ignore */ }
 }
 
@@ -433,9 +619,11 @@ export function stop() {
   mode = 'peace';
   ending = false;
   switching = false;
-  fadeTo(peaceA, 0, 700, () => pauseIt(peaceA));
-  fadeTo(battleA, 0, 700, () => pauseIt(battleA));
-  fadeTo(endingA, 0, 700, () => pauseIt(endingA));
+  const all = [peaceA, battleA, endingA];
+  peaceA = null;
+  battleA = null;
+  endingA = null;
+  all.forEach((a) => { if (a) fadeTo(a, 0, 700, () => retire(a)); });
   stopSynth();
 }
 
@@ -445,4 +633,63 @@ export function trackCount() { return TRACKS.length; }
 
 if (typeof window !== 'undefined') {
   subscribeAudioSettings(() => setLevel(musicLevel()));
+}
+
+/* 切后台：只把当前这条暂停，回前台原样接上。
+   不新建音轨、不重放，也不让看门狗在后台把第二条接起来。 */
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      saveSession();
+      const a = mode === 'battle' ? battleA : peaceA;
+      if (a && !a.paused) { parked = a; pauseIt(a); }
+      return;
+    }
+    if (!parked) return;
+    const a = parked;
+    parked = null;
+    if (!running || ending) return;
+    try {
+      const p = a.play();
+      if (p && p.catch) p.catch(() => { /* 等下一次交互 */ });
+    } catch { /* ignore */ }
+  });
+}
+
+/* 进度每 2 秒落一次盘；整页跳场景时靠它接着放。 */
+setInterval(saveSession, 2000);
+
+/** 场景跳转前由页面调一次，把当前曲目与进度落盘。 */
+export function savePosition() { saveSession(); }
+
+/** 测量口：淡入淡出是否真的在变、同曲是否只有一条音轨，都从这里读。 */
+export function debugState() {
+  let rms = 0;
+  if (analyser) {
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+    let s = 0;
+    for (let i = 0; i < buf.length; i += 1) s += buf[i] * buf[i];
+    rms = Math.sqrt(s / buf.length);
+  }
+  return {
+    running,
+    mode,
+    track,
+    pick,
+    level: Math.round(level * 1000) / 1000,
+    graph: !!actx,
+    ctx: actx ? actx.state : 'none',
+    rms: Math.round(rms * 10000) / 10000,
+    attached,
+    seekLog: seekLog.slice(),
+    playing: pool.filter((p) => p.el && !p.el.paused).length,
+    voices: pool.map(({ el, name }) => ({
+      name,
+      ended: el.ended,
+      paused: el.paused,
+      at: Math.round((el.currentTime || 0) * 10) / 10,
+      gain: Math.round(currentGain(el) * 1000) / 1000,
+    })),
+  };
 }

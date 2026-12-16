@@ -1,0 +1,94 @@
+[
+  {
+    "steps": [
+      {
+        "name": "S1 toast",
+        "at": "2026-12-15T09:20:35.377Z",
+        "text": "命簿读不出来，已从自动备份恢复。"
+      },
+      {
+        "name": "S1 shot",
+        "at": "2026-12-15T09:20:35.575Z"
+      },
+      {
+        "name": "S2 shot",
+        "at": "2026-12-15T09:20:36.101Z"
+      },
+      {
+        "name": "S2 restore done",
+        "at": "2026-12-15T09:20:37.134Z"
+      },
+      {
+        "name": "S3 import ok",
+        "at": "2026-12-15T09:20:38.727Z"
+      },
+      {
+        "name": "S3 bad import rejected",
+        "at": "2026-12-15T09:20:39.463Z"
+      },
+      {
+        "name": "S4 slot ok",
+        "at": "2026-12-15T09:20:40.392Z"
+      },
+      {
+        "name": "S5 clean boot",
+        "at": "2026-12-15T09:20:42.234Z"
+      }
+    ],
+    "checks": {
+      "s1_toast": "命簿读不出来，已从自动备份恢复。",
+      "s1_main": {
+        "year": 33,
+        "version": 2,
+        "keep": "unknown-field-survives",
+        "corruptRaw": "{\"life\":{\"year\":33,",
+        "corruptAt": 1797326434430
+      },
+      "s2_backups": {
+        "rows": 2,
+        "del": 2,
+        "corrupt": 1,
+        "heading": "自动备份 · 最近 2/3"
+      },
+      "s2_afterDel": {
+        "rows": 1,
+        "backupLeft": 1,
+        "before": 2,
+        "storeBefore": 2
+      },
+      "s2_restoredYear": 33,
+      "s2_backupCount": 3,
+      "s3_exportToast": "已导出这一世。",
+      "s3_imported": {
+        "year": 47,
+        "version": 2,
+        "mark": "from-json",
+        "legacyKeyOk": true,
+        "backups": 3
+      },
+      "s3_badImport": {
+        "view": "不是有效的 JSON。",
+        "year": 47,
+        "mark": "from-json"
+      },
+      "s4_slot": {
+        "len": 9,
+        "first": true,
+        "year": 47
+      },
+      "s4_slotDel": null,
+      "s5_clean": {
+        "toast": "山门石阶没入雾里。你抬头，只剩一个「墟」字还在匾上。",
+        "hasSave": true,
+        "corrupt": false,
+        "backups": 0,
+        "year": 16
+      }
+    },
+    "console": [],
+    "errors": [
+      "HTTP 404 http://127.0.0.1:4174/__seed",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+]
