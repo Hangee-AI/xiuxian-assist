@@ -1,0 +1,268 @@
+{
+  "task": "P-30",
+  "draft": true,
+  "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+  "baseline_branch": "lingxu/integration",
+  "capture_method": "esbuild 临时预览包（/tmp，不写仓库）+ Playwright + 本机 Chrome headless（SwiftShader WebGL）",
+  "generated_at": "2026-12-17T06:12:23+08:00",
+  "screenshots": [
+    {
+      "id": "SC-01",
+      "file": "SC-01-title-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/index.html",
+      "feature": "标题首屏 / 主菜单 / 12+ 适龄提示",
+      "note": "关闭首次健康忠告与云游提示后的首屏；标题 keyart H-03-a",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "7cbbcee3b73c417ebd44eee295a45ae8e29f887b28e52609e88fbf4a48440a01",
+      "bytes": 994229,
+      "captured_at": "2026-12-17T06:09:56+08:00",
+      "state": {
+        "title": "灵墟 · 仙途",
+        "pageerrors": []
+      }
+    },
+    {
+      "id": "SC-01M",
+      "file": "SC-01M-title-390x844.png",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "page": "/index.html",
+      "feature": "标题首屏 / 主菜单 / 12+ 适龄提示",
+      "note": "关闭首次健康忠告与云游提示后的首屏；标题 keyart H-03-a",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "a3a3a2c1c8b9e1d70c2fb70c3d1d1a84a5e6808a806e14ff8c448bb186a07d63",
+      "bytes": 323040,
+      "captured_at": "2026-12-17T06:09:59+08:00",
+      "state": {
+        "title": "灵墟 · 仙途",
+        "pageerrors": []
+      }
+    },
+    {
+      "id": "SC-04",
+      "file": "SC-04-event-card-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "事件卡 / 选项明示寿元与落籍代价（出身卡「你从哪儿来」）",
+      "note": "真实 drawEvent 抽取并渲染；5 个选项均来自卡面原文",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "f1997a2b67298d8c611939e0a6e1eef00e2584bfa964f05ebdaf9465001ea617",
+      "bytes": 852440,
+      "captured_at": "2026-12-17T06:10:07+08:00",
+      "state": {
+        "card": {
+          "id": "o_pick",
+          "title": "你从哪儿来",
+          "kicker": "出身 · 进门",
+          "opts": [
+            "山里人家 · 种地出身",
+            "镇上商户 · 铺子出身",
+            "没落的书香 · 读书出身",
+            "无姓孤儿 · 被捡回来的"
+          ]
+        },
+        "spirit": {
+          "root": "火灵根",
+          "element": "火",
+          "grade": "极品",
+          "purity": 74
+        }
+      }
+    },
+    {
+      "id": "SC-02",
+      "file": "SC-02-map-actions-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "舆图 / 年岁寿元 HUD / 六种年度行动底栏（静修·游历·访友·营生·探秘境·休养）",
+      "note": "十三处去处 + 底栏六种年度行动；已测灵根并落籍",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "e6b97e03c08e3652fcd41a0152b97ce09e6993d8af63483a4a37c3f031527fb2",
+      "bytes": 1341599,
+      "captured_at": "2026-12-17T06:10:12+08:00",
+      "state": {
+        "hud": {
+          "year": 16,
+          "origin": "mountain",
+          "spirit": "火灵根"
+        },
+        "dock_actions": [
+          "静修 道行",
+          "游历 机缘",
+          "访友 人物",
+          "营生 灵石",
+          "探秘境 秘境",
+          "休养 气血"
+        ]
+      }
+    },
+    {
+      "id": "SC-03",
+      "file": "SC-03-annual-action-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "年度行动面板（以「游历」为例）：耗 1 年，三选一，每项写清得与险",
+      "note": "点击底栏「游历」真实打开；选项与代价均来自 data_actions.js",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "83908baea2c8e5571885f1308a4589b34e71c67f37040048c872d13775b76694",
+      "bytes": 781884,
+      "captured_at": "2026-12-17T06:10:13+08:00",
+      "state": {
+        "panel_excerpt": "第 16 年 · 年度行动 · 事件 · 机缘 · 见闻\n十六岁\n游历\n走出山门，路上自有机缘。\n耗 1 年 · 得：灵石 / 材料 / 见闻 / 路上事件 · 险：路活少给；不伤身、不致死\n推荐：头一年先出门走走，见闻和机缘都在路上。\n一\n四处走走 · 见闻\n耗 1 年 · 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件\n选它\n二\n下山换些东西\n耗 1 年 · 灵石 +8~18 · 25% 丹 +1 · 25% 药 +2\n选它\n三\n替人捎信 · 路活\n耗 1 年 · 灵石 +3~8 · 20% 亲疏 +"
+      }
+    },
+    {
+      "id": "SC-05",
+      "file": "SC-05-card-duel-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "卡牌斗法（5 回合封顶）：攻/守/借势/用符/服丹/退，气血·势·胜率可见",
+      "note": "以「同门试剑」开局，真实出招两回合到第 3 / 5 回合",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "fc0c717c2e8e009ae14577f3f4deb7588ea12d0692e5a5378bc3e9a42da34a6f",
+      "bytes": 477987,
+      "captured_at": "2026-12-17T06:10:17+08:00",
+      "state": {
+        "duel_excerpt": "剑冢试剑 · 第 3 / 5 回合\n碑后有人把剑横过来。\n胜率\n81%\n同门试剑\n演武场 · 同辈\n气血\n18/38\n势\n16\n护体 9\n动向 · 出招\n寻常一击\n对\n无名\n练气\n气血\n97/153\n势\n16\n命格 · 福缘深厚\n符 0\n丹 0\n剑\n剑意\n0\n道行\n15\n灵根\n74\n·\n他把剑横在身前：“点到为止。”\n1\n你出剑：同门试剑气血 −9。\n1\n同门试剑出招，你气血 −9。\n2\n你出剑：同门试剑气血 −11。\n2\n同门试剑收势护体，护体 +9。\n1\n剑\n攻\n剑\n剑意\n伤害约 11\n2\n守护体\n护体 +11"
+      }
+    },
+    {
+      "id": "SC-06",
+      "file": "SC-06-alchemy-heat-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "丹道制符：16 方（丹道 9 · 制符 7）+ 四档火候（文火/武火/猛火/三煨）",
+      "note": "打开炼丹房 · 丹道，选「疗伤丹」，展示四档成算/品质/耗时/失败代价",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "6877a21fcf8550059bd90272e15586beb6f24bfe2435ccdfe48b74f0fdfa64d9",
+      "bytes": 646629,
+      "captured_at": "2026-12-17T06:10:21+08:00",
+      "state": {
+        "panel_excerpt": "炼丹房 · 丹道\n选方 · 投料 · 看火候 · 成丹或炸炉\n← 换一张方子\n此生还能开 16 炉\n丹\n疗伤丹\n一阶\n→ 疗伤丹 ×1\n最省料的一炉。一株药，一把文火，成不成看手稳不稳。\n药 5/1\n耗 1 年\n成算：方 86% · 灵根/天赋 +8%（各火候另加/减）\n选火候（一炉只走一档）\n文\n文火\n小火慢养\n95%\n成算\n品质 → 下品\n产出 1 件\n耗时 1 年\n失败：损一半料\n成丹率 +8%，品质降一档；失败只损一半材料，不炸炉。\n文火 · 开炉\n武\n武火\n稳中求成\n94%\n成算\n品质 → 下品\n产出 1 件（10% 多出一件）\n耗时 1 年\n失败：材料全损 · 20% 炸炉伤\n成丹率按方走，10% 多出一件；失败材料全损"
+      }
+    },
+    {
+      "id": "SC-07",
+      "file": "SC-07-codex-263-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/scenes.html?scene=map",
+      "feature": "百册 · 跨世图鉴：旧册 10 类 244 项（去重 190）+ 新玩法 6 类 73 项 = 全册 317 / 去重 263",
+      "note": "真实打开百册；本世已交手 1 名斗法对手并成功炼成 1 炉丹",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "007319efb2a4b46b8abe55279f36ced359dc57f1f03d44e04259577193e5a16d",
+      "bytes": 603010,
+      "captured_at": "2026-12-17T06:10:27+08:00",
+      "state": {
+        "panel_excerpt": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列\n这是第 1 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。\n旧册\n0 / 244 · 去重 0 / 190\n新玩法\n3 / 73\n全册合计 3 / 317 · 去重后 3 / 263（旧册 244 + 新玩法 73）\n点任一条目：已解锁的回看描述与出处，未解锁的看怎么遇到。\n旧册还差 12 条就能再领 1 点悟（这一世已领 0 / 3；新玩法单列，不计余泽）\n旧册 · 十类\n244 项 · 去重 190\n众生\n人物志上说过话的人，换一世也认得\n0 / 27\n知己\n亲疏"
+      }
+    },
+    {
+      "id": "SC-06M",
+      "file": "SC-06M-alchemy-heat-390x844.png",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "page": "/scenes.html",
+      "feature": "丹道四档火候（移动端 390×844）：四张火候卡一屏可读",
+      "note": "同一存档切 390×844 视口真实渲染；无横向溢出",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "c1b7c35068f4cebe587c08e18f9b9c1839a36e35255d5aebd1d5e3efd0094ef7",
+      "bytes": 166105,
+      "captured_at": "2026-12-17T06:10:33+08:00",
+      "state": {
+        "viewport": {
+          "sw": 390,
+          "iw": 390
+        },
+        "pageerrors": []
+      }
+    },
+    {
+      "id": "SC-08",
+      "file": "SC-08-yujian-gate-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/yujian.html",
+      "feature": "御剑云游 · 一图三程之一：山门 · 云阶（牌坊/石阶/石狮/云海）",
+      "note": "独立页面 yujian.html，纯代码 three.js 3D；真实渲染首屏",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "30b7c885af33ae52dbb36762bb421e077e89b9661cb80742205c5805c7f4b64c",
+      "bytes": 1296975,
+      "captured_at": "2026-12-17T06:11:39+08:00",
+      "state": {
+        "zone": {
+          "zone": "gate",
+          "ready": true
+        },
+        "pageerrors": []
+      }
+    },
+    {
+      "id": "SC-09",
+      "file": "SC-09-yujian-sword-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/yujian.html",
+      "feature": "御剑云游 · 一图三程：剑冢 · 万剑",
+      "note": "剑冢 · 万剑（42 丈折剑/铁索/碑林/剑阵石台）；teleport 到该地标后真实渲染",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "800e8886efae0167eb98a96ca6901869b7b683063b59b7c12d4e6d3163edf07f",
+      "bytes": 1350020,
+      "captured_at": "2026-12-17T06:12:03+08:00",
+      "state": {
+        "teleport": {
+          "zone": "sword",
+          "pos": [
+            14,
+            12.43,
+            38
+          ]
+        },
+        "pageerrors": []
+      }
+    },
+    {
+      "id": "SC-10",
+      "file": "SC-10-yujian-backhill-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "page": "/yujian.html",
+      "feature": "御剑云游 · 一图三程：后山 · 三界门",
+      "note": "后山 · 三界门（心渊/剑狱/烬灯三道门 + 心渊塔 + 深潭瀑布）；teleport 到该地标后真实渲染",
+      "source_commit": "4be3f1157eda96382092f9823501378e466faa23",
+      "sha256": "0877be14a4bd23bef281ef4524fb327f5846a2222b9701927f18edd4a910d073",
+      "bytes": 1335316,
+      "captured_at": "2026-12-17T06:12:22+08:00",
+      "state": {
+        "teleport": {
+          "zone": "backhill",
+          "pos": [
+            0,
+            14.7,
+            -22
+          ]
+        },
+        "pageerrors": []
+      }
+    }
+  ]
+}
