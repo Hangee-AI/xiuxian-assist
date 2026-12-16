@@ -231,7 +231,7 @@ export const DAOX = [
   {
     id: 'd_wine', once: true, scenes: ['plaza', 'map', 'library', 'alchemy'],
     cond: (s) => realmIndex(s) >= 1 && !ensure(s).story.flags.d_wine,
-    body: '一个下山办事的同门回来了，给你捎了壶酒：「山下酒坊酿的。掌柜说修行人不喝这个，我说未必。」',
+    body: '一个下山办事的同门回来了，给你捎了壶酒：「山下酒坊酿的。掌柜说修行人不喝这个，我说未必。」酒壶用旧布裹着，壶口塞着木塞，布角渗出一点酒气，在门槛边散开。他鞋上全是泥，肩头还落着半片干树叶，站在门外没进来。',
     title: '捎回来的酒',
     opts: [
       { t: '请他进来喝一杯',
@@ -256,7 +256,7 @@ export const DAOX = [
   {
     id: 'd_chen_letter', once: true, scenes: ['alchemy', 'plaza', 'map'],
     cond: (s) => isGone(ensure(s), 'chen') && !ensure(s).story.flags.d_chen_letter,
-    body: '新管事在丹房门口叫住你，递过一个油纸包，纸角被摩得发亮：「后山那位托人带回来的。也没写给谁。」里面是半页火候纸，字很硬，最后一行是：「火先小后大，人也一样——这一句你早晚会懂。」',
+    body: '新管事在丹房门口叫住你，递过一个油纸包，纸角被摩得发亮：「后山那位托人带回来的。也没写给谁。」里面是半页火候纸，字很硬，最后一行是：「火先小后大，人也一样——这一句你早晚会懂。」油纸包上系着细麻绳，绳结打得很紧，纸角折了又压平，边上有几道指印。新管事把包递过来时，手在包上按了按，才松开。',
     title: '后山捎回来的半页纸',
     opts: [
       { t: '收进册子',
@@ -279,7 +279,7 @@ export const DAOX = [
   {
     id: 'd_zhao_sash', once: true, goneOk: true, scenes: ['gate', 'plaza', 'sword'],
     cond: (s) => isGone(ensure(s), 'zhao') && !ensure(s).story.flags.d_zhao_sash,
-    body: '有人在石阶上捡到一枚剑穗，拿给你看：「是不是你的？」不是。可你认得——那年大比，赵阈坐在石栏上把它甩来甩去，说这东西硌手。',
+    body: '有人在石阶上捡到一枚剑穗，拿给你看：「是不是你的？」不是。可你认得——那年大比，赵阈坐在石栏上把它甩来甩去，说这东西硌手。剑穗的线头磨得起毛，结上沾着一点旧血，穗子底下坠着一枚很小的铜扣。石阶缝里卡着几根断穗，颜色和这一枚一样，被雨泡得发暗。',
     title: '石阶上的剑穗',
     opts: [
       { t: '收下来',
@@ -302,7 +302,7 @@ export const DAOX = [
   {
     id: 'd_laozu_paper', once: true, scenes: ['tribulation', 'map', 'gate'],
     cond: (s) => isGone(ensure(s), 'laozu') && !ensure(s).story.flags.d_laozu_paper,
-    body: '孤峰下那堆纸没人烧了。你下山买了两刀，蹲在原来的位置点火。火苗蹿起来的时候，你才想起来：他烧了一辈子，没给自己烧过。',
+    body: '孤峰下那堆纸没人烧了。你下山买了两刀，蹲在原来的位置点火。火苗蹿起来的时候，你才想起来：他烧了一辈子，没给自己烧过。火苗舔着纸边，灰片打着旋往坡下飘，石头边压着几块旧纸灰，硬的没烧透。你蹲得腿发麻，膝盖里的旧伤被山风吹得发酸。',
     title: '孤峰下的纸',
     opts: [
       { t: '替他把纸烧完',

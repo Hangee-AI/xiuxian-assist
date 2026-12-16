@@ -44,7 +44,7 @@ export const CHAIN = [
     id: 'c_herb_return', chain: true, once: true, scenes: EVERY,
     cond: (s) => gaps(s, 'lend_herb', 2, 9) && !ensure(s).seen['c_herb_debt'],
     title: '他还了一株',
-    body: '那个借药的同门在丹房后头拦住你，手里攥着两株药，根上还带着土。「上次那一株。」他说，「我阿爹说，借命要还两倍。」',
+    body: '那个借药的同门在丹房后头拦住你，手里攥着两株药，根上还带着土。「上次那一株。」他说，「我阿爹说，借命要还两倍。」两株药的叶子上还沾着露水，根须用湿布裹着，他的手指冻得发红，攥得很紧。他往后退了半步，把药举到你面前，眼神躲了一下。',
     opts: [
       {
         t: '收下两株',
@@ -72,7 +72,7 @@ export const CHAIN = [
     id: 'c_herb_debt', chain: true, once: true, scenes: EVERY,
     cond: (s) => gaps(s, 'lend_herb', 5, 20) && !ensure(s).seen['c_herb_return'],
     title: '他没还',
-    body: '丹房外的告示换了一张。你去看了才发现，是记名字的——那个同门已经不在了。他的东西还堆在墙角，多了一株没动过的药。',
+    body: '丹房外的告示换了一张。你去看了才发现，是记名字的——那个同门已经不在了。他的东西还堆在墙角，多了一株没动过的药。墙角堆着几件旧衣和一只破药篓，那株药压在篓底，根上还带着干泥。告示上的墨迹被雨水打淡，名字旁边画了一道杠。',
     opts: [
       {
         t: '把药拿走',
@@ -98,7 +98,7 @@ export const CHAIN = [
     id: 'c_refuse_later', chain: true, once: true, scenes: EVERY,
     cond: (s) => gaps(s, 'refuse_herb', 3, 14),
     title: '他也学会说不',
-    body: '这回是你去借。那个同门站在门口，听完，说：「我这儿也只剩一株。」然后关了门。',
+    body: '这回是你去借。那个同门站在门口，听完，说：「我这儿也只剩一株。」然后关了门。门板上的漆皮掉了好几块，门缝里透出一点油烟味，他的影子在门后停了停。你听见门闩落下的闷响，脚边的石阶上落着几片干叶。',
     opts: [
       {
         t: '站在门口等',
@@ -123,7 +123,7 @@ export const CHAIN = [
     id: 'c_dog_box', chain: true, once: true, scenes: ['gate', 'plaza', 'map', 'forest'],
     cond: (s) => gaps(s, 'dog_friend', 2, 8),
     title: '它往墙根刨',
-    body: '那条黄狗在照壁后头刨土，刨得很起劲。看见你，它退开半步，盯着那个坑。',
+    body: '那条黄狗在照壁后头刨土，刨得很起劲。看见你，它退开半步，盯着那个坑。坑边的土是新刨的，湿泥里混着几根草根，黄狗的爪子上全是泥，尾巴垂着。它喘着气，鼻尖抽了抽，眼睛一直盯着坑底。',
     opts: [
       {
         t: '挖开看看',
@@ -147,7 +147,7 @@ export const CHAIN = [
     id: 'c_dog_old', chain: true, once: true, scenes: ['gate', 'plaza', 'map'],
     cond: (s) => gaps(s, 'dog_friend', 8, 30),
     title: '它趴在门口',
-    body: '那条狗已经不动了。它趴在照壁下，背对着门，像是睡着了。',
+    body: '那条狗已经不动了。它趴在照壁下，背对着门，像是睡着了。它身边的土被压出一个浅窝，毛上沾着草屑，一只前爪还伸在门槛的影子里。你伸手碰了碰它的耳朵，已经硬了，耳尖上留着一道旧疤。',
     opts: [
       {
         t: '把它埋了',
@@ -173,7 +173,7 @@ export const CHAIN = [
     id: 'c_oldman_son', chain: true, once: true, scenes: ['gate', 'plaza', 'map'],
     cond: (s) => gaps(s, 'oldman_led', 3, 12),
     title: '他的儿子来拜师',
-    body: '山门口排着队。一个背柴的年轻人排到一半回头看你，眼睛很像当年那个老人。轮到他时，执事问他：「你为什么来？」他说：「我阿爹说，这山上有个肯带路的人。」',
+    body: '山门口排着队。一个背柴的年轻人排到一半回头看你，眼睛很像当年那个老人。轮到他时，执事问他：「你为什么来？」他说：「我阿爹说，这山上有个肯带路的人。」年轻人背上的柴捆勒得很紧，草绳勒进肩头，他的布鞋沾满山道上的黄泥。他说话时喉结动了一下，手一直攥着背柴的绳头，没松开。',
     opts: [
       {
         t: '走过去，替他说一句',
@@ -200,7 +200,7 @@ export const CHAIN = [
     id: 'c_noodle_back', chain: true, once: true, scenes: ['gate', 'plaza', 'map'],
     cond: (s) => gaps(s, 'noodle_kind', 2, 10),
     title: '面还是那碗面',
-    body: '下山办事，又走到那个面摊。摊主抬头看了你一眼，没说话，转身下面，多卧了一个蛋。',
+    body: '下山办事，又走到那个面摊。摊主抬头看了你一眼，没说话，转身下面，多卧了一个蛋。灶台边的碗摞得很高，锅里水开着，白汽糊住了窗纸，他把蛋磕进锅沿。他拿袖子擦了擦碗沿，把碗推到你面前，筷子搁在碗口。',
     opts: [
       {
         t: '吃完，把钱压在碗底',
@@ -226,7 +226,7 @@ export const CHAIN = [
     id: 'c_cat_again', chain: true, once: true, scenes: ['sword', 'realm', 'map'],
     cond: (s) => gaps(s, 'cat_led', 3, 12),
     title: '猫又蹲在那块断碑上',
-    body: '它蹲在断碑顶上舔爪子。碑上那行磨平的字，这回看得清了一半：「……某年，此处留一剑。」',
+    body: '它蹲在断碑顶上舔爪子。碑上那行磨平的字，这回看得清了一半：「……某年，此处留一剑。」猫的尾巴尖有一撮白毛，爪子按着碑面，碑缝里长出一小簇青苔。你走近时，它抬起头看了你一眼，又把下巴搁回爪子上。',
     opts: [
       {
         t: '把手按在碑上',
@@ -251,7 +251,7 @@ export const CHAIN = [
     id: 'c_cat_dig', chain: true, once: true, scenes: ['sword', 'realm'],
     cond: (s) => since(s, 'swordspot') >= 2,
     title: '碑下的土是新翻过的',
-    body: '你回到那块断碑前。碑底下的土被人翻过，又填回去，填得不太整齐。',
+    body: '你回到那块断碑前。碑底下的土被人翻过，又填回去，填得不太整齐。碑下的新土里混着碎瓦片，你蹲下去，指头碰到一块硬东西。那块石头边上的草被踩倒了几根，泥里留着爪印。',
     opts: [
       {
         t: '挖开',

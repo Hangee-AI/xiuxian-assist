@@ -97,7 +97,7 @@ export const CHAIN2 = [
     id: 'c_dog_grass', chain: true, once: true, scenes: ['gate', 'plaza', 'map'],
     cond: (s) => since(s, 'dog_buried') >= 2,
     title: '照壁下长出一丛草',
-    body: '埋它的地方长出一丛草，长得比别处整齐。有人说是狗尾巴草，有人说是山门口的风把草籽送过来的。',
+    body: '埋它的地方长出一丛草，长得比别处整齐。有人说是狗尾巴草，有人说是山门口的风把草籽送过来的。草叶齐得有些过了头，根部的土被踩得很实，旁边留着几粒干了的粪渣。你蹲下去拨了拨草尖，露水落在手背上，凉了一下。',
     opts: [
       {
         t: '每天路过踩平它',
@@ -148,7 +148,7 @@ export const CHAIN2 = [
     id: 'c_boy_stand', chain: true, once: true, scenes: EVERY,
     cond: (s) => since(s, 'boy_in') >= 5,
     title: '他站在你前面',
-    body: '山门口来了一队人，说是查内门的私账。执事房里没人敢应。你正要往前走，那个背柴出身的年轻人先一步站到了前面：「问他做什么，问我就行。」',
+    body: '山门口来了一队人，说是查内门的私账。执事房里没人敢应。你正要往前走，那个背柴出身的年轻人先一步站到了前面：「问他做什么，问我就行。」院门外的人把佩刀往身后挪了挪，为首那个袖口绣着内门的云纹，脚上的靴子沾着泥。背柴的年轻人肩上的绳子勒进衣服，他把背挺直了些。',
     opts: [
       {
         t: '把他拉开，自己站上去',
@@ -203,7 +203,7 @@ export const CHAIN2 = [
     id: 'c_wine_open', chain: true, once: true, scenes: ['plaza', 'library', 'alchemy'],
     cond: (s) => since(s, 'd_wine') >= 8,
     title: '封口的泥裂了',
-    body: '捎酒的那个同门调去外门了，走前没打招呼。架子上那壶酒还在，封口的泥干得裂了缝。',
+    body: '捎酒的那个同门调去外门了，走前没打招呼。架子上那壶酒还在，封口的泥干得裂了缝。壶身落了一层薄灰，壶嘴下的木板上有一圈干了的酒渍，颜色发暗。你晃了晃壶，里头有半壶响动，泥缝里渗出一点酸味。',
     opts: [
       {
         t: '开了，自己喝',
@@ -341,7 +341,7 @@ export const CHAIN2 = [
     id: 'c_chen_furnace', chain: true, once: true, scenes: ['alchemy', 'map'],
     cond: (s) => since(s, 'd_chen_letter') >= 4,
     title: '后山那炉封了',
-    body: '新管事说后山那炉前年就封了。柴还码在墙角，一捆一捆，捆得比丹房的整齐。你上去一趟，炉是凉的，炉门上落了一层灰。',
+    body: '新管事说后山那炉前年就封了。柴还码在墙角，一捆一捆，捆得比丹房的整齐。你上去一趟，炉是凉的，炉门上落了一层灰。炉门口那层灰里落着几粒老鼠屎，柴捆上的麻绳一扯就断，绳头还带着旧泥。你把掌心贴在炉壁上，凉得透手，收回来时沾了一层黑灰。',
     opts: [
       {
         t: '劈一捆柴，把炉烧热一次',
@@ -390,7 +390,7 @@ export const CHAIN2 = [
     id: 'c_laozu_ash', chain: true, once: true, scenes: ['tribulation', 'map'],
     cond: (s) => since(s, 'd_laozu_paper') >= 5,
     title: '石头边那圈黑印',
-    body: '纸灰被雨冲薄了，石头边上只剩一圈黑印。今年没人上来烧纸，草从印子里长出来，长得比别处齐。',
+    body: '纸灰被雨冲薄了，石头边上只剩一圈黑印。今年没人上来烧纸，草从印子里长出来，长得比别处齐。黑印边缘的灰被风吹散，露出底下发白的石头，草根从灰里拱出来，带着焦味。你伸手摸了摸那圈黑印，指头上沾了一层细细的灰。',
     opts: [
       {
         t: '再买两刀纸烧一次',
@@ -462,7 +462,7 @@ export const CHAIN2 = [
     id: 'c_seed_harvest', chain: true, once: true, scenes: ['alchemy', 'forest', 'map'],
     cond: (s) => since(s, 'mid_seed') >= 3,
     title: '两粒种子',
-    body: '种下去的两粒种子出了七株，其中一株是白的，叶背有细毛，摸上去涩手。',
+    body: '种下去的两粒种子出了七株，其中一株是白的，叶背有细毛，摸上去涩手。药圃的土被雨泡松了，七株苗挤在一处，那株白的比别的矮，叶背的细毛在风里发亮。你伸手碰了碰，指腹一阵发涩。',
     opts: [
       {
         t: '全采了',
@@ -513,7 +513,7 @@ export const CHAIN2 = [
     id: 'c_grave_line', chain: true, once: true, scenes: ['gate', 'tribulation'],
     cond: (s) => since(s, 'mid_own_grave') >= 6,
     title: '石灰线淡了',
-    body: '你圈出来那块地的石灰被雨冲淡了，草从边上长过来。第三排现在不只你一个圈，靠墙又添了两个。',
+    body: '你圈出来那块地的石灰被雨冲淡了，草从边上长过来。第三排现在不只你一个圈，靠墙又添了两个。石灰线被雨冲出一道缺口，草叶从缺口里探头，靠墙那两处圈边压着新石头。你沿着旧线走了一圈，鞋底沾了一层白灰。',
     opts: [
       {
         t: '再圈一遍',
@@ -537,7 +537,7 @@ export const CHAIN2 = [
     id: 'c_named_slip', chain: true, once: true, scenes: ['gate', 'plaza', 'library'],
     cond: (s) => since(s, 'mid_named') >= 8,
     title: '有人念错你的号',
-    body: '碑上那个号刻得很深。几个后辈来认，念错了中间一个字，旁边的人也没纠正，跟着念错了。',
+    body: '碑上那个号刻得很深。几个后辈来认，念错了中间一个字，旁边的人也没纠正，跟着念错了。碑前的石台上积着细灰，后辈的手指在刻痕上摸过，指甲缝里黑了。他们念完，互相看了一眼，又低头去看别处的号。',
     opts: [
       {
         t: '纠正他',
@@ -587,7 +587,7 @@ export const CHAIN2 = [
     id: 'c_tablet_incense', chain: true, once: true, scenes: ['library'],
     cond: (s) => since(s, 'mid_tablet') >= 6,
     title: '牌位前有香灰',
-    body: '你放上去的那块牌位前面有香灰，细细一层，不像一个人烧的。牌位朝下那一面被人擦过，擦得很干净。',
+    body: '你放上去的那块牌位前面有香灰，细细一层，不像一个人烧的。牌位朝下那一面被人擦过，擦得很干净。香炉里的灰被风吹散了一角，牌位的木边磨得圆滑，底下的木托沾着蜡油。你伸手把牌位扶正，指尖沾了一点香灰。',
     opts: [
       {
         t: '问管阁的是谁',
