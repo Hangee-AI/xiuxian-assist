@@ -106,4 +106,6 @@
 
 ## 6. push 状态
 
-待尝试（见下方回填）。
+- 已按约定尝试一次 push（HTTPS，token 仅作为进程环境变量传给 `GIT_ASKPASS` 临时脚本，未写入任何文件 / 报告 / `.git/config` / 日志），失败并停手，未重试。
+- 原始错误：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` + `The requested URL returned error: 403`（exit 128）。
+- 本地 `deliver/J-00E` 已含最终提交，交付 bundle 含 `lingxu/integration`（@ `46e25cf`）与 `deliver/J-00E`；待 lead 确认仓库写入权限后，在仓库内执行 `git push origin deliver/J-00E` 即可。
