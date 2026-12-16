@@ -1,0 +1,6611 @@
+[
+ {
+  "run": "life-3000-20261216",
+  "never": 367,
+  "rows": [
+   {
+    "id": "o_mkt_1",
+    "at": "src/data_origin.js:231",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza/alchemy",
+    "age": "22-42",
+    "once": "once"
+   },
+   {
+    "id": "o_mkt_2",
+    "at": "src/data_origin.js:273",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "44-74",
+    "once": "once"
+   },
+   {
+    "id": "o_mtn_1",
+    "at": "src/data_origin.js:141",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "o_mtn_2",
+    "at": "src/data_origin.js:185",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "42-72",
+    "once": "once"
+   },
+   {
+    "id": "o_orp_1",
+    "at": "src/data_origin.js:405",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/plaza/library",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "o_orp_2",
+    "at": "src/data_origin.js:447",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "40-70",
+    "once": "once"
+   },
+   {
+    "id": "o_sch_1",
+    "at": "src/data_origin.js:319",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/library",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "o_sch_2",
+    "at": "src/data_origin.js:360",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/library",
+    "age": "42-72",
+    "once": "once"
+   },
+   {
+    "id": "lineage_enemy",
+    "at": "src/life.js:6167",
+    "cat": "传承",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "lineage_pick",
+    "at": "src/life.js:6110",
+    "cat": "传承",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_alchemy_ash",
+    "at": "src/data_act2.js:1498",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_alchemy_queue",
+    "at": "src/data_act2.js:1456",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_broken_step",
+    "at": "src/data_act2.js:820",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_buried_wine",
+    "at": "src/data_act2.js:1244",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_clothesline",
+    "at": "src/data_act2.js:778",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_dregs",
+    "at": "src/data_act2.js:2499",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_fire",
+    "at": "src/data_act2.js:2412",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_three",
+    "at": "src/data_act2.js:2456",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_blood",
+    "at": "src/data_act2.js:2368",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_borrow_life",
+    "at": "src/data_act2.js:2159",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_name_lend",
+    "at": "src/data_act2.js:2244",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_paper_doll",
+    "at": "src/data_act2.js:2201",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_pill",
+    "at": "src/data_act2.js:2326",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_rust",
+    "at": "src/data_act2.js:2285",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dried_fish",
+    "at": "src/data_act2.js:613",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "27-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_apo",
+    "at": "src/data_act2.js:2113",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_baitang",
+    "at": "src/data_act2.js:1980",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_chen",
+    "at": "src/data_act2.js:1802",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_fu",
+    "at": "src/data_act2.js:1936",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_qingwu",
+    "at": "src/data_act2.js:2068",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "26-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_shen",
+    "at": "src/data_act2.js:1847",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_xiao",
+    "at": "src/data_act2.js:1891",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_zhao",
+    "at": "src/data_act2.js:2024",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_ferry_wait",
+    "at": "src/data_act2.js:864",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "27-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_damp",
+    "at": "src/data_act2.js:2540",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_lend",
+    "at": "src/data_act2.js:2625",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_miss",
+    "at": "src/data_act2.js:2582",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_gate_key",
+    "at": "src/data_act2.js:1757",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_hunter_snare",
+    "at": "src/data_act2.js:1034",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "26-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_library_dust",
+    "at": "src/data_act2.js:1372",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_library_lamp",
+    "at": "src/data_act2.js:1414",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_lion_mouth",
+    "at": "src/data_act2.js:737",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_mule_bridge",
+    "at": "src/data_act2.js:1328",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_one_shoe",
+    "at": "src/data_act2.js:528",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_overturned_cart",
+    "at": "src/data_act2.js:907",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_plaza_notice",
+    "at": "src/data_act2.js:1715",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_realm_roll",
+    "at": "src/data_act2.js:1629",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_realm_transfer",
+    "at": "src/data_act2.js:1671",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_river_fog",
+    "at": "src/data_act2.js:991",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_roadside_grave",
+    "at": "src/data_act2.js:949",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_roof_leak",
+    "at": "src/data_act2.js:696",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_snow_steps",
+    "at": "src/data_act2.js:443",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_stone_marker",
+    "at": "src/data_act2.js:1159",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_street_ring",
+    "at": "src/data_act2.js:1201",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_sword_cloth",
+    "at": "src/data_act2.js:1583",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_sword_rack",
+    "at": "src/data_act2.js:1540",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_temple_night",
+    "at": "src/data_act2.js:1076",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "27-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_thin_porridge",
+    "at": "src/data_act2.js:486",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_third_watch",
+    "at": "src/data_act2.js:570",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_thirsty_child",
+    "at": "src/data_act2.js:1287",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_well_rope",
+    "at": "src/data_act2.js:654",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_wrong_person",
+    "at": "src/data_act2.js:1118",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_zhen_eye",
+    "at": "src/data_act2.js:2666",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_zhen_flag",
+    "at": "src/data_act2.js:2709",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_grave_grass",
+    "at": "src/data_act2.js:271",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_kid_test",
+    "at": "src/data_act2.js:230",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "32-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_market_price",
+    "at": "src/data_act2.js:188",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "31-47",
+    "once": "once"
+   },
+   {
+    "id": "a2_medicine_debt",
+    "at": "src/data_act2.js:61",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_night_watch",
+    "at": "src/data_act2.js:18",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-43",
+    "once": "once"
+   },
+   {
+    "id": "a2_old_letter",
+    "at": "src/data_act2.js:103",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "28-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_old_rival",
+    "at": "src/data_act2.js:354",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "32-49",
+    "once": "once"
+   },
+   {
+    "id": "a2_trib_prep",
+    "at": "src/data_act2.js:311",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "36-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_whetstone",
+    "at": "src/data_act2.js:146",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "29-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_winter_coal",
+    "at": "src/data_act2.js:398",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-40",
+    "once": "once"
+   },
+   {
+    "id": "a2e_animal_trap",
+    "at": "src/data_events_ext.js:1859",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_ash_taro",
+    "at": "src/data_events_ext.js:661",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_book_return",
+    "at": "src/data_events_ext.js:361",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-25",
+    "once": "once"
+   },
+   {
+    "id": "a2e_borrowed_name",
+    "at": "src/data_events_ext.js:446",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_carry_stones",
+    "at": "src/data_events_ext.js:1385",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_cave_water",
+    "at": "src/data_events_ext.js:1302",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "19-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_charm_edge",
+    "at": "src/data_events_ext.js:105",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_chilblain",
+    "at": "src/data_events_ext.js:532",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-22",
+    "once": "once"
+   },
+   {
+    "id": "a2e_cloth_under_rack",
+    "at": "src/data_events_ext.js:1731",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "20-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e_copy_rules",
+    "at": "src/data_events_ext.js:878",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_count_steps",
+    "at": "src/data_events_ext.js:1428",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "20-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e_draw_lots",
+    "at": "src/data_events_ext.js:190",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_dregs",
+    "at": "src/data_events_ext.js:1005",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_duel_lost",
+    "at": "src/data_events_ext.js:833",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_exam_eve",
+    "at": "src/data_events_ext.js:1132",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_fallen_tree",
+    "at": "src/data_events_ext.js:1900",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_field_worms",
+    "at": "src/data_events_ext.js:1047",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_fire_seed",
+    "at": "src/data_events_ext.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_firewood_count",
+    "at": "src/data_events_ext.js:921",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_first_cave",
+    "at": "src/data_events_ext.js:1218",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_gate_register",
+    "at": "src/data_events_ext.js:703",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_herb_turn",
+    "at": "src/data_events_ext.js:62",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "16-23",
+    "once": "once"
+   },
+   {
+    "id": "a2e_hilt_cord",
+    "at": "src/data_events_ext.js:789",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_horse_straw",
+    "at": "src/data_events_ext.js:320",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_lib_ladder",
+    "at": "src/data_events_ext.js:1774",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_lost_junior",
+    "at": "src/data_events_ext.js:278",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_mirror_dust",
+    "at": "src/data_events_ext.js:1260",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "22-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e_moss_step",
+    "at": "src/data_events_ext.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_next_door",
+    "at": "src/data_events_ext.js:1343",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "24-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e_night_lamps",
+    "at": "src/data_events_ext.js:490",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_old_drum",
+    "at": "src/data_events_ext.js:1557",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_patch_robe",
+    "at": "src/data_events_ext.js:576",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-25",
+    "once": "once"
+   },
+   {
+    "id": "a2e_roof_leak",
+    "at": "src/data_events_ext.js:964",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_salt_cart",
+    "at": "src/data_events_ext.js:1515",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_seed_in_book",
+    "at": "src/data_events_ext.js:1816",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sift_ash",
+    "at": "src/data_events_ext.js:1645",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_snore_room",
+    "at": "src/data_events_ext.js:1175",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_stall_half",
+    "at": "src/data_events_ext.js:1089",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_stone_lock",
+    "at": "src/data_events_ext.js:747",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sword_dust",
+    "at": "src/data_events_ext.js:233",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sword_marks",
+    "at": "src/data_events_ext.js:1688",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_test_wind",
+    "at": "src/data_events_ext.js:1473",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "22-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e_three_herbs",
+    "at": "src/data_events_ext.js:1599",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_watch_furnace",
+    "at": "src/data_events_ext.js:403",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_well_rope",
+    "at": "src/data_events_ext.js:619",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_array_lend",
+    "at": "src/data_events_ext2.js:1469",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_bad_pill",
+    "at": "src/data_events_ext2.js:1040",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_blood_price",
+    "at": "src/data_events_ext2.js:1342",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_borrow_furnace",
+    "at": "src/data_events_ext2.js:996",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_brew_for_other",
+    "at": "src/data_events_ext2.js:870",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_caravan_lost",
+    "at": "src/data_events_ext2.js:1640",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_cart_wait",
+    "at": "src/data_events_ext2.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_challenge",
+    "at": "src/data_events_ext2.js:1167",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_copy_for_money",
+    "at": "src/data_events_ext2.js:655",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_credit_slip",
+    "at": "src/data_events_ext2.js:273",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "24-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_dan_market",
+    "at": "src/data_events_ext2.js:954",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_dark_gift",
+    "at": "src/data_events_ext2.js:1296",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_door_bolt",
+    "at": "src/data_events_ext2.js:1427",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_escort",
+    "at": "src/data_events_ext2.js:612",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_farewell",
+    "at": "src/data_events_ext2.js:189",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "22-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_fog_lamp",
+    "at": "src/data_events_ext2.js:1599",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_fu_warranty",
+    "at": "src/data_events_ext2.js:784",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_herb_buyer",
+    "at": "src/data_events_ext2.js:1682",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_hunter_trap",
+    "at": "src/data_events_ext2.js:1556",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "20-48",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_last_words",
+    "at": "src/data_events_ext2.js:1854",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "30-64",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_leave_register",
+    "at": "src/data_events_ext2.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_letter_write",
+    "at": "src/data_events_ext2.js:317",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-48",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_magic",
+    "at": "src/data_events_ext2.js:1384",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_map",
+    "at": "src/data_events_ext2.js:698",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_note",
+    "at": "src/data_events_ext2.js:399",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_page_torn",
+    "at": "src/data_events_ext2.js:741",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-46",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_rain_shelter",
+    "at": "src/data_events_ext2.js:527",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_repair_chip",
+    "at": "src/data_events_ext2.js:1124",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "22-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_river_cross",
+    "at": "src/data_events_ext2.js:484",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_road_inn",
+    "at": "src/data_events_ext2.js:441",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_sell_sword",
+    "at": "src/data_events_ext2.js:1082",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_street_show",
+    "at": "src/data_events_ext2.js:358",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-46",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_sweep_stage",
+    "at": "src/data_events_ext2.js:1895",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_tassel",
+    "at": "src/data_events_ext2.js:1211",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_test_pill",
+    "at": "src/data_events_ext2.js:911",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_thunder_wood",
+    "at": "src/data_events_ext2.js:1770",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_two_roads",
+    "at": "src/data_events_ext2.js:569",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_two_swords",
+    "at": "src/data_events_ext2.js:1254",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-56",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wager",
+    "at": "src/data_events_ext2.js:232",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wait_list",
+    "at": "src/data_events_ext2.js:1811",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "30-62",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wall_formula",
+    "at": "src/data_events_ext2.js:828",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-44",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_watch_trib",
+    "at": "src/data_events_ext2.js:1725",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_water_ask",
+    "at": "src/data_events_ext2.js:107",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-42",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wounded_back",
+    "at": "src/data_events_ext2.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "22-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_yao_name",
+    "at": "src/data_events_ext2.js:1512",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "20-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_boots",
+    "at": "src/data_events_ext3.js:196",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_borrow_young",
+    "at": "src/data_events_ext3.js:1042",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_burn_notes",
+    "at": "src/data_events_ext3.js:408",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "48-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_cave_handover",
+    "at": "src/data_events_ext3.js:281",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "46-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_child_watch",
+    "at": "src/data_events_ext3.js:109",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "48-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_count_years",
+    "at": "src/data_events_ext3.js:451",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_drawer_letter",
+    "at": "src/data_events_ext3.js:579",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_empty_stall",
+    "at": "src/data_events_ext3.js:620",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "44-70",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_give_sword",
+    "at": "src/data_events_ext3.js:1214",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_grave_same_year",
+    "at": "src/data_events_ext3.js:537",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_furnace",
+    "at": "src/data_events_ext3.js:1258",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "48-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_herb",
+    "at": "src/data_events_ext3.js:1128",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "44-70",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_walk",
+    "at": "src/data_events_ext3.js:495",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_market_changed",
+    "at": "src/data_events_ext3.js:873",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "44-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_mirror_old",
+    "at": "src/data_events_ext3.js:367",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_name_on_wall",
+    "at": "src/data_events_ext3.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_bones",
+    "at": "src/data_events_ext3.js:324",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "45-75",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_debtor",
+    "at": "src/data_events_ext3.js:705",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "48-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_rope",
+    "at": "src/data_events_ext3.js:151",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_tree",
+    "at": "src/data_events_ext3.js:1086",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "44-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_own_page",
+    "at": "src/data_events_ext3.js:1000",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_peer_ash",
+    "at": "src/data_events_ext3.js:238",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_register_keeper",
+    "at": "src/data_events_ext3.js:747",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "45-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_return_thing",
+    "at": "src/data_events_ext3.js:790",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "46-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_road_boy",
+    "at": "src/data_events_ext3.js:663",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_sell_tools",
+    "at": "src/data_events_ext3.js:959",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_strike_name",
+    "at": "src/data_events_ext3.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_sword_on_wall",
+    "at": "src/data_events_ext3.js:1171",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "46-75",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_teach_young",
+    "at": "src/data_events_ext3.js:916",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "45-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_wait_gate",
+    "at": "src/data_events_ext3.js:831",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e4_gate_beggar",
+    "at": "src/data_events_ext4.js:192",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e4_map_first_secret",
+    "at": "src/data_events_ext4.js:234",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "17-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e4_root_trace",
+    "at": "src/data_events_ext4.js:22",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_borrow_fire",
+    "at": "src/data_events_ext5.js:436",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_burn_hand",
+    "at": "src/data_events_ext5.js:646",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_failed_batch",
+    "at": "src/data_events_ext5.js:603",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_label",
+    "at": "src/data_events_ext5.js:477",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_receipt",
+    "at": "src/data_events_ext5.js:230",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_scale",
+    "at": "src/data_events_ext5.js:189",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_copy_lent",
+    "at": "src/data_events_ext5.js:561",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_loan_tag",
+    "at": "src/data_events_ext5.js:62",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_margin_note",
+    "at": "src/data_events_ext5.js:312",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_overdue_slip",
+    "at": "src/data_events_ext5.js:519",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_scribe_name",
+    "at": "src/data_events_ext5.js:22",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_wrong_shelf",
+    "at": "src/data_events_ext5.js:272",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_called_out",
+    "at": "src/data_events_ext5.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_first_pick",
+    "at": "src/data_events_ext5.js:104",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_hilt_carve",
+    "at": "src/data_events_ext5.js:395",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_lend_name",
+    "at": "src/data_events_ext5.js:729",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_night_door",
+    "at": "src/data_events_ext5.js:353",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_spar_cheat",
+    "at": "src/data_events_ext5.js:689",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_after_fail",
+    "at": "src/data_events_ext5.js:981",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "27-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_first_watch",
+    "at": "src/data_events_ext5.js:771",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "24-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_keep_box",
+    "at": "src/data_events_ext5.js:856",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_sweep_ash",
+    "at": "src/data_events_ext5.js:940",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_three_days",
+    "at": "src/data_events_ext5.js:813",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_who_first",
+    "at": "src/data_events_ext5.js:898",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_buried_thing",
+    "at": "src/data_events_ext6.js:925",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_cut_tree",
+    "at": "src/data_events_ext6.js:759",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_lamp_out",
+    "at": "src/data_events_ext6.js:965",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_last_knot",
+    "at": "src/data_events_ext6.js:883",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_sick_hunter",
+    "at": "src/data_events_ext6.js:801",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_teach_marks",
+    "at": "src/data_events_ext6.js:842",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_debt_paper",
+    "at": "src/data_events_ext6.js:23",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_lamp_final",
+    "at": "src/data_events_ext6.js:188",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_last_call",
+    "at": "src/data_events_ext6.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_old_guide",
+    "at": "src/data_events_ext6.js:228",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_teach_way",
+    "at": "src/data_events_ext6.js:106",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_unfinished_line",
+    "at": "src/data_events_ext6.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_cached_thing",
+    "at": "src/data_events_ext6.js:311",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_loose_brick",
+    "at": "src/data_events_ext6.js:393",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_new_keeper",
+    "at": "src/data_events_ext6.js:433",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_old_companion",
+    "at": "src/data_events_ext6.js:269",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "54-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_scratch_name",
+    "at": "src/data_events_ext6.js:474",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_spring_tell",
+    "at": "src/data_events_ext6.js:352",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_debt_claim",
+    "at": "src/data_events_ext6.js:516",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_flat_stone",
+    "at": "src/data_events_ext6.js:639",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_heir_ask",
+    "at": "src/data_events_ext6.js:679",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_last_opponent",
+    "at": "src/data_events_ext6.js:558",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "54-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_last_water",
+    "at": "src/data_events_ext6.js:719",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_words_plaque",
+    "at": "src/data_events_ext6.js:598",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "dc_mark_1",
+    "at": "src/data_trial.js:804",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_mark_2",
+    "at": "src/data_trial.js:857",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_sword_1",
+    "at": "src/data_trial.js:586",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_sword_2",
+    "at": "src/data_trial.js:640",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_wound_1",
+    "at": "src/data_trial.js:691",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_wound_2",
+    "at": "src/data_trial.js:750",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dg_back_0",
+    "at": "src/data_trial.js:534",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dg_keeper_1",
+    "at": "src/data_trial.js:369",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dg_keeper_2",
+    "at": "src/data_trial.js:422",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dg_keeper_3",
+    "at": "src/data_trial.js:477",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_calm",
+    "at": "src/data_trial.js:193",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_reflect",
+    "at": "src/data_trial.js:156",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_void",
+    "at": "src/data_trial.js:227",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_abyss",
+    "at": "src/data_trial.js:122",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_break",
+    "at": "src/data_trial.js:86",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_echo",
+    "at": "src/data_trial.js:54",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_quick",
+    "at": "src/data_trial.js:264",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_self",
+    "at": "src/data_trial.js:334",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_wind",
+    "at": "src/data_trial.js:300",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "lg_baishi_open",
+    "at": "src/data_ledger_ext16.js:32",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/library",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "lg_baoshu_open",
+    "at": "src/data_ledger_ext6.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/tribulation",
+    "age": "24-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_daihua_open",
+    "at": "src/data_ledger_ext4.js:84",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_dingming_open",
+    "at": "src/data_ledger_ext10.js:44",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/gate",
+    "age": "22-26",
+    "once": "once"
+   },
+   {
+    "id": "lg_dongshou_open",
+    "at": "src/data_ledger_ext9.js:90",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/gate",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_fuxu_open",
+    "at": "src/data_ledger_ext9.js:43",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "alchemy/map/gate",
+    "age": "26-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_fuzhang_open",
+    "at": "src/data_ledger_ext5.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "library/map/gate",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_gaikou_open",
+    "at": "src/data_ledger_ext13.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "24-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_huaben_open",
+    "at": "src/data_ledger_ext8.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "22-58",
+    "once": "once"
+   },
+   {
+    "id": "lg_jiuan_open",
+    "at": "src/data_ledger_ext6.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/gate",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_liudeng_open",
+    "at": "src/data_ledger_ext7.js:90",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_liuhua_open",
+    "at": "src/data_ledger_ext14.js:48",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "26-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_oldblade_open",
+    "at": "src/data_ledger_ext17.js:35",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map",
+    "age": "22-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_parcel_open",
+    "at": "src/data_ledger_ext3.js:39",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/gate",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_pojie_open",
+    "at": "src/data_ledger_ext12.js:54",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "lg_qizhi_open",
+    "at": "src/data_ledger_ext5.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "tribulation/realm/map",
+    "age": "24-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_shicheng_open",
+    "at": "src/data_ledger_ext4.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/map",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_sweep_open",
+    "at": "src/data_ledger_ext3.js:81",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_wailu_open",
+    "at": "src/data_ledger_ext15.js:44",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/realm",
+    "age": "22-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_yajian_open",
+    "at": "src/data_ledger_ext7.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map/forest",
+    "age": "22-58",
+    "once": "once"
+   },
+   {
+    "id": "lg_yazhang_open",
+    "at": "src/data_ledger_ext11.js:53",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "alchemy/map/gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "lg_yifan_open",
+    "at": "src/data_ledger_ext8.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "20-58",
+    "once": "once"
+   },
+   {
+    "id": "sp_earth_1",
+    "at": "src/data_spirit.js:431",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_earth_2",
+    "at": "src/data_spirit.js:472",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "realm/map/gate",
+    "age": "46-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_fire_1",
+    "at": "src/data_spirit.js:327",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "alchemy/realm",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_fire_2",
+    "at": "src/data_spirit.js:378",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/map/tribulation",
+    "age": "46-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_metal_1",
+    "at": "src/data_spirit.js:41",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "sword/map/plaza",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_metal_2",
+    "at": "src/data_spirit.js:83",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "sword/tribulation/realm",
+    "age": "42-78",
+    "once": "once"
+   },
+   {
+    "id": "sp_water_1",
+    "at": "src/data_spirit.js:233",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/realm/map",
+    "age": "18-58",
+    "once": "once"
+   },
+   {
+    "id": "sp_water_2",
+    "at": "src/data_spirit.js:273",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "map/forest/tribulation",
+    "age": "44-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_wood_1",
+    "at": "src/data_spirit.js:137",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "alchemy/forest/map",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_wood_2",
+    "at": "src/data_spirit.js:177",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/gate/map",
+    "age": "44-80",
+    "once": "once"
+   },
+   {
+    "id": "d_guard",
+    "at": "src/data_dao.js:47",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_mount_old",
+    "at": "src/data_dao.js:131",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "map/gate/plaza",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_mount_rain",
+    "at": "src/data_dao.js:164",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "map/gate/plaza",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_teach",
+    "at": "src/data_dao.js:104",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_years",
+    "at": "src/data_dao.js:77",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_bt3",
+    "at": "src/life.js:8683",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "sword/map",
+    "age": "34-",
+    "once": "once"
+   },
+   {
+    "id": "e_chen",
+    "at": "src/life.js:2099",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "e_dao1",
+    "at": "src/life.js:9001",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_dao2",
+    "at": "src/life.js:9071",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "50-",
+    "once": "once"
+   },
+   {
+    "id": "e_dao3",
+    "at": "src/life.js:9025",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_dao4",
+    "at": "src/life.js:9048",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_disc1",
+    "at": "src/life.js:9104",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_disc2",
+    "at": "src/life.js:9120",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_jy3",
+    "at": "src/life.js:8732",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "realm/map",
+    "age": "33-",
+    "once": "once"
+   },
+   {
+    "id": "e_mushroom",
+    "at": "src/life.js:8591",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "forest",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "e_oldman",
+    "at": "src/life.js:2144",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_pq3",
+    "at": "src/life.js:8781",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/map/plaza",
+    "age": "35-",
+    "once": "once"
+   },
+   {
+    "id": "e_pursuit",
+    "at": "src/life.js:3181",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "22-33",
+    "once": ""
+   },
+   {
+    "id": "e_storm",
+    "at": "src/life.js:6258",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "e_summit",
+    "at": "src/life.js:6246",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "m_gold_double",
+    "at": "src/life.js:2390",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "alchemy/realm",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_gold_gift",
+    "at": "src/life.js:2618",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "plaza/gate/realm",
+    "age": "60-",
+    "once": "once"
+   },
+   {
+    "id": "m_gold_rain",
+    "at": "src/life.js:2418",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/map",
+    "age": "55-",
+    "once": "once"
+   },
+   {
+    "id": "m_gold_seal",
+    "at": "src/life.js:2560",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "plaza/gate/realm/map",
+    "age": "58-",
+    "once": "once"
+   },
+   {
+    "id": "m_guest_back",
+    "at": "src/life.js:2647",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_mount_claim",
+    "at": "src/life.js:2839",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "map/gate/forest",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_mount_hurt",
+    "at": "src/life.js:2810",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "map/forest/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_seal_duty",
+    "at": "src/life.js:2712",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "plaza/gate/realm",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_sect_absent",
+    "at": "src/life.js:2777",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "38-",
+    "once": "once"
+   },
+   {
+    "id": "m_sect_credit",
+    "at": "src/life.js:2745",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "alchemy/plaza/gate",
+    "age": "40-",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_1",
+    "at": "src/data_goals.js:753",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "22-40",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_2",
+    "at": "src/data_goals.js:795",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "34-52",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_3",
+    "at": "src/data_goals.js:837",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "46-60",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_1",
+    "at": "src/data_goals.js:619",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "24-42",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_2",
+    "at": "src/data_goals.js:663",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "36-54",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_3",
+    "at": "src/data_goals.js:707",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "46-60",
+    "once": "once"
+   },
+   {
+    "id": "g_jd_1",
+    "at": "src/data_goals.js:426",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "g_jd_2",
+    "at": "src/data_goals.js:473",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "32-50",
+    "once": "once"
+   },
+   {
+    "id": "g_rev_1",
+    "at": "src/data_goals.js:524",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "g_rev_2",
+    "at": "src/data_goals.js:570",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "30-55",
+    "once": "once"
+   },
+   {
+    "id": "c_dongfu_bound",
+    "at": "src/data_chain2.js:437",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/realm",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_dsl_after",
+    "at": "src/data_chain2.js:256",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_dsl_plain",
+    "at": "src/data_chain2.js:285",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_grave_line",
+    "at": "src/data_chain2.js:513",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_leyard_after",
+    "at": "src/data_chain2.js:561",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/plaza/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_mount_after",
+    "at": "src/data_chain2.js:230",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_mount_old_after",
+    "at": "src/data_chain2.js:316",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_named_slip",
+    "at": "src/data_chain2.js:537",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/plaza/library",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_oldman_answer",
+    "at": "src/data_chain2.js:414",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_seed_harvest",
+    "at": "src/data_chain2.js:462",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "alchemy/forest/map",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_shadow_half",
+    "at": "src/data_chain2.js:611",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/realm/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_sit_cross_back",
+    "at": "src/data_chain2.js:635",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "library/realm/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_swapped_thing",
+    "at": "src/data_chain2.js:488",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/forest/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_tablet_incense",
+    "at": "src/data_chain2.js:587",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "library",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_zhao_bar",
+    "at": "src/data_chain2.js:366",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_1",
+    "at": "src/data_way.js:606",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_2",
+    "at": "src/data_way.js:651",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_3",
+    "at": "src/data_way.js:694",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_1",
+    "at": "src/data_way.js:338",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_2",
+    "at": "src/data_way.js:381",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_3",
+    "at": "src/data_way.js:425",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_1",
+    "at": "src/data_way.js:474",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_2",
+    "at": "src/data_way.js:517",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_3",
+    "at": "src/data_way.js:560",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_body",
+    "at": "src/data_way.js:894",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_dan",
+    "at": "src/data_way.js:792",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_fu",
+    "at": "src/data_way.js:843",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_sword",
+    "at": "src/data_way.js:742",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_1",
+    "at": "src/data_way.js:202",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_2",
+    "at": "src/data_way.js:246",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_3",
+    "at": "src/data_way.js:288",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   }
+  ]
+ },
+ {
+  "run": "cover-3000-20261217",
+  "never": 366,
+  "rows": [
+   {
+    "id": "o_mkt_1",
+    "at": "src/data_origin.js:231",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza/alchemy",
+    "age": "22-42",
+    "once": "once"
+   },
+   {
+    "id": "o_mkt_2",
+    "at": "src/data_origin.js:273",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "44-74",
+    "once": "once"
+   },
+   {
+    "id": "o_mtn_1",
+    "at": "src/data_origin.js:141",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "o_mtn_2",
+    "at": "src/data_origin.js:185",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "42-72",
+    "once": "once"
+   },
+   {
+    "id": "o_orp_1",
+    "at": "src/data_origin.js:405",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/plaza/library",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "o_orp_2",
+    "at": "src/data_origin.js:447",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "40-70",
+    "once": "once"
+   },
+   {
+    "id": "o_sch_1",
+    "at": "src/data_origin.js:319",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/library",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "o_sch_2",
+    "at": "src/data_origin.js:360",
+    "cat": "出身·排他",
+    "cond": "",
+    "scenes": "gate/map/library",
+    "age": "42-72",
+    "once": "once"
+   },
+   {
+    "id": "lineage_enemy",
+    "at": "src/life.js:6167",
+    "cat": "传承",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_alchemy_ash",
+    "at": "src/data_act2.js:1498",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_alchemy_queue",
+    "at": "src/data_act2.js:1456",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_broken_step",
+    "at": "src/data_act2.js:820",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_buried_wine",
+    "at": "src/data_act2.js:1244",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_clothesline",
+    "at": "src/data_act2.js:778",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_dregs",
+    "at": "src/data_act2.js:2499",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_fire",
+    "at": "src/data_act2.js:2412",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dan_three",
+    "at": "src/data_act2.js:2456",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_blood",
+    "at": "src/data_act2.js:2368",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_borrow_life",
+    "at": "src/data_act2.js:2159",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_name_lend",
+    "at": "src/data_act2.js:2244",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_paper_doll",
+    "at": "src/data_act2.js:2201",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_pill",
+    "at": "src/data_act2.js:2326",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dark_rust",
+    "at": "src/data_act2.js:2285",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_dried_fish",
+    "at": "src/data_act2.js:613",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "27-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_apo",
+    "at": "src/data_act2.js:2113",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_baitang",
+    "at": "src/data_act2.js:1980",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_chen",
+    "at": "src/data_act2.js:1802",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_fu",
+    "at": "src/data_act2.js:1936",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_qingwu",
+    "at": "src/data_act2.js:2068",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "26-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_shen",
+    "at": "src/data_act2.js:1847",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_xiao",
+    "at": "src/data_act2.js:1891",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fav_zhao",
+    "at": "src/data_act2.js:2024",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_ferry_wait",
+    "at": "src/data_act2.js:864",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "27-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_damp",
+    "at": "src/data_act2.js:2540",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_lend",
+    "at": "src/data_act2.js:2625",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_fu_miss",
+    "at": "src/data_act2.js:2582",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_gate_key",
+    "at": "src/data_act2.js:1757",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_hunter_snare",
+    "at": "src/data_act2.js:1034",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "26-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_library_dust",
+    "at": "src/data_act2.js:1372",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_library_lamp",
+    "at": "src/data_act2.js:1414",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_lion_mouth",
+    "at": "src/data_act2.js:737",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "30-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_mule_bridge",
+    "at": "src/data_act2.js:1328",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_one_shoe",
+    "at": "src/data_act2.js:528",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_overturned_cart",
+    "at": "src/data_act2.js:907",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_plaza_notice",
+    "at": "src/data_act2.js:1715",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_realm_roll",
+    "at": "src/data_act2.js:1629",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_realm_transfer",
+    "at": "src/data_act2.js:1671",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_river_fog",
+    "at": "src/data_act2.js:991",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_roadside_grave",
+    "at": "src/data_act2.js:949",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_roof_leak",
+    "at": "src/data_act2.js:696",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_snow_steps",
+    "at": "src/data_act2.js:443",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "26-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_stone_marker",
+    "at": "src/data_act2.js:1159",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_street_ring",
+    "at": "src/data_act2.js:1201",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_sword_cloth",
+    "at": "src/data_act2.js:1583",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_sword_rack",
+    "at": "src/data_act2.js:1540",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_temple_night",
+    "at": "src/data_act2.js:1076",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "27-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_thin_porridge",
+    "at": "src/data_act2.js:486",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_third_watch",
+    "at": "src/data_act2.js:570",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_thirsty_child",
+    "at": "src/data_act2.js:1287",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-44",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_well_rope",
+    "at": "src/data_act2.js:654",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_wrong_person",
+    "at": "src/data_act2.js:1118",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "28-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_zhen_eye",
+    "at": "src/data_act2.js:2666",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "32-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_ext_zhen_flag",
+    "at": "src/data_act2.js:2709",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "30-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_grave_grass",
+    "at": "src/data_act2.js:271",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "30-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_kid_test",
+    "at": "src/data_act2.js:230",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "32-50",
+    "once": "once"
+   },
+   {
+    "id": "a2_market_price",
+    "at": "src/data_act2.js:188",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "31-47",
+    "once": "once"
+   },
+   {
+    "id": "a2_medicine_debt",
+    "at": "src/data_act2.js:61",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "30-46",
+    "once": "once"
+   },
+   {
+    "id": "a2_night_watch",
+    "at": "src/data_act2.js:18",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-43",
+    "once": "once"
+   },
+   {
+    "id": "a2_old_letter",
+    "at": "src/data_act2.js:103",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "28-45",
+    "once": "once"
+   },
+   {
+    "id": "a2_old_rival",
+    "at": "src/data_act2.js:354",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "32-49",
+    "once": "once"
+   },
+   {
+    "id": "a2_trib_prep",
+    "at": "src/data_act2.js:311",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "36-52",
+    "once": "once"
+   },
+   {
+    "id": "a2_whetstone",
+    "at": "src/data_act2.js:146",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "29-48",
+    "once": "once"
+   },
+   {
+    "id": "a2_winter_coal",
+    "at": "src/data_act2.js:398",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "26-40",
+    "once": "once"
+   },
+   {
+    "id": "a2e_animal_trap",
+    "at": "src/data_events_ext.js:1859",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_ash_taro",
+    "at": "src/data_events_ext.js:661",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_book_return",
+    "at": "src/data_events_ext.js:361",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-25",
+    "once": "once"
+   },
+   {
+    "id": "a2e_borrowed_name",
+    "at": "src/data_events_ext.js:446",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_carry_stones",
+    "at": "src/data_events_ext.js:1385",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_cave_water",
+    "at": "src/data_events_ext.js:1302",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "19-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_charm_edge",
+    "at": "src/data_events_ext.js:105",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_chilblain",
+    "at": "src/data_events_ext.js:532",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-22",
+    "once": "once"
+   },
+   {
+    "id": "a2e_cloth_under_rack",
+    "at": "src/data_events_ext.js:1731",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "20-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e_copy_rules",
+    "at": "src/data_events_ext.js:878",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_count_steps",
+    "at": "src/data_events_ext.js:1428",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "20-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e_draw_lots",
+    "at": "src/data_events_ext.js:190",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_dregs",
+    "at": "src/data_events_ext.js:1005",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_duel_lost",
+    "at": "src/data_events_ext.js:833",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_exam_eve",
+    "at": "src/data_events_ext.js:1132",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_fallen_tree",
+    "at": "src/data_events_ext.js:1900",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_field_worms",
+    "at": "src/data_events_ext.js:1047",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_fire_seed",
+    "at": "src/data_events_ext.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_firewood_count",
+    "at": "src/data_events_ext.js:921",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_first_cave",
+    "at": "src/data_events_ext.js:1218",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_gate_register",
+    "at": "src/data_events_ext.js:703",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_herb_turn",
+    "at": "src/data_events_ext.js:62",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "16-23",
+    "once": "once"
+   },
+   {
+    "id": "a2e_hilt_cord",
+    "at": "src/data_events_ext.js:789",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_horse_straw",
+    "at": "src/data_events_ext.js:320",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_lib_ladder",
+    "at": "src/data_events_ext.js:1774",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_lost_junior",
+    "at": "src/data_events_ext.js:278",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_mirror_dust",
+    "at": "src/data_events_ext.js:1260",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "22-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e_moss_step",
+    "at": "src/data_events_ext.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e_next_door",
+    "at": "src/data_events_ext.js:1343",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "24-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e_night_lamps",
+    "at": "src/data_events_ext.js:490",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-26",
+    "once": "once"
+   },
+   {
+    "id": "a2e_old_drum",
+    "at": "src/data_events_ext.js:1557",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_patch_robe",
+    "at": "src/data_events_ext.js:576",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-25",
+    "once": "once"
+   },
+   {
+    "id": "a2e_roof_leak",
+    "at": "src/data_events_ext.js:964",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_salt_cart",
+    "at": "src/data_events_ext.js:1515",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_seed_in_book",
+    "at": "src/data_events_ext.js:1816",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sift_ash",
+    "at": "src/data_events_ext.js:1645",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "20-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e_snore_room",
+    "at": "src/data_events_ext.js:1175",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "16-24",
+    "once": "once"
+   },
+   {
+    "id": "a2e_stall_half",
+    "at": "src/data_events_ext.js:1089",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_stone_lock",
+    "at": "src/data_events_ext.js:747",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sword_dust",
+    "at": "src/data_events_ext.js:233",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_sword_marks",
+    "at": "src/data_events_ext.js:1688",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_test_wind",
+    "at": "src/data_events_ext.js:1473",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "22-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e_three_herbs",
+    "at": "src/data_events_ext.js:1599",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "17-28",
+    "once": "once"
+   },
+   {
+    "id": "a2e_watch_furnace",
+    "at": "src/data_events_ext.js:403",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "18-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e_well_rope",
+    "at": "src/data_events_ext.js:619",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "17-27",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_array_lend",
+    "at": "src/data_events_ext2.js:1469",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_bad_pill",
+    "at": "src/data_events_ext2.js:1040",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_blood_price",
+    "at": "src/data_events_ext2.js:1342",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_borrow_furnace",
+    "at": "src/data_events_ext2.js:996",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_brew_for_other",
+    "at": "src/data_events_ext2.js:870",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_caravan_lost",
+    "at": "src/data_events_ext2.js:1640",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_cart_wait",
+    "at": "src/data_events_ext2.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_challenge",
+    "at": "src/data_events_ext2.js:1167",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_copy_for_money",
+    "at": "src/data_events_ext2.js:655",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_credit_slip",
+    "at": "src/data_events_ext2.js:273",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "24-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_dan_market",
+    "at": "src/data_events_ext2.js:954",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_dark_gift",
+    "at": "src/data_events_ext2.js:1296",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_door_bolt",
+    "at": "src/data_events_ext2.js:1427",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_escort",
+    "at": "src/data_events_ext2.js:612",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_farewell",
+    "at": "src/data_events_ext2.js:189",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "22-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_fog_lamp",
+    "at": "src/data_events_ext2.js:1599",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_fu_warranty",
+    "at": "src/data_events_ext2.js:784",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_herb_buyer",
+    "at": "src/data_events_ext2.js:1682",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_hunter_trap",
+    "at": "src/data_events_ext2.js:1556",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "20-48",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_last_words",
+    "at": "src/data_events_ext2.js:1854",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "30-64",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_leave_register",
+    "at": "src/data_events_ext2.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_letter_write",
+    "at": "src/data_events_ext2.js:317",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-48",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_magic",
+    "at": "src/data_events_ext2.js:1384",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_map",
+    "at": "src/data_events_ext2.js:698",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_old_note",
+    "at": "src/data_events_ext2.js:399",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "26-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_page_torn",
+    "at": "src/data_events_ext2.js:741",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-46",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_rain_shelter",
+    "at": "src/data_events_ext2.js:527",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_repair_chip",
+    "at": "src/data_events_ext2.js:1124",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "22-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_river_cross",
+    "at": "src/data_events_ext2.js:484",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_road_inn",
+    "at": "src/data_events_ext2.js:441",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_sell_sword",
+    "at": "src/data_events_ext2.js:1082",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-55",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_street_show",
+    "at": "src/data_events_ext2.js:358",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-46",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_sweep_stage",
+    "at": "src/data_events_ext2.js:1895",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_tassel",
+    "at": "src/data_events_ext2.js:1211",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-58",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_test_pill",
+    "at": "src/data_events_ext2.js:911",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-52",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_thunder_wood",
+    "at": "src/data_events_ext2.js:1770",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_two_roads",
+    "at": "src/data_events_ext2.js:569",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_two_swords",
+    "at": "src/data_events_ext2.js:1254",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-56",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wager",
+    "at": "src/data_events_ext2.js:232",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "22-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wait_list",
+    "at": "src/data_events_ext2.js:1811",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "30-62",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wall_formula",
+    "at": "src/data_events_ext2.js:828",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "20-44",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_watch_trib",
+    "at": "src/data_events_ext2.js:1725",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "28-60",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_water_ask",
+    "at": "src/data_events_ext2.js:107",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "20-42",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_wounded_back",
+    "at": "src/data_events_ext2.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "22-45",
+    "once": "once"
+   },
+   {
+    "id": "a2e2_yao_name",
+    "at": "src/data_events_ext2.js:1512",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "20-50",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_boots",
+    "at": "src/data_events_ext3.js:196",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_borrow_young",
+    "at": "src/data_events_ext3.js:1042",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_burn_notes",
+    "at": "src/data_events_ext3.js:408",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "48-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_cave_handover",
+    "at": "src/data_events_ext3.js:281",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "46-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_child_watch",
+    "at": "src/data_events_ext3.js:109",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "48-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_count_years",
+    "at": "src/data_events_ext3.js:451",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_drawer_letter",
+    "at": "src/data_events_ext3.js:579",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_empty_stall",
+    "at": "src/data_events_ext3.js:620",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "44-70",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_give_sword",
+    "at": "src/data_events_ext3.js:1214",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_grave_same_year",
+    "at": "src/data_events_ext3.js:537",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_furnace",
+    "at": "src/data_events_ext3.js:1258",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "48-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_herb",
+    "at": "src/data_events_ext3.js:1128",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "44-70",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_last_walk",
+    "at": "src/data_events_ext3.js:495",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_market_changed",
+    "at": "src/data_events_ext3.js:873",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "44-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_mirror_old",
+    "at": "src/data_events_ext3.js:367",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_name_on_wall",
+    "at": "src/data_events_ext3.js:21",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_bones",
+    "at": "src/data_events_ext3.js:324",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "45-75",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_debtor",
+    "at": "src/data_events_ext3.js:705",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "48-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_rope",
+    "at": "src/data_events_ext3.js:151",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_old_tree",
+    "at": "src/data_events_ext3.js:1086",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "44-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_own_page",
+    "at": "src/data_events_ext3.js:1000",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_peer_ash",
+    "at": "src/data_events_ext3.js:238",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_register_keeper",
+    "at": "src/data_events_ext3.js:747",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "45-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_return_thing",
+    "at": "src/data_events_ext3.js:790",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "46-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_road_boy",
+    "at": "src/data_events_ext3.js:663",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "46-72",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_sell_tools",
+    "at": "src/data_events_ext3.js:959",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "48-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_strike_name",
+    "at": "src/data_events_ext3.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_sword_on_wall",
+    "at": "src/data_events_ext3.js:1171",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "46-75",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_teach_young",
+    "at": "src/data_events_ext3.js:916",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "plaza",
+    "age": "45-74",
+    "once": "once"
+   },
+   {
+    "id": "a2e3_wait_gate",
+    "at": "src/data_events_ext3.js:831",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "gate",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_borrow_fire",
+    "at": "src/data_events_ext5.js:436",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_burn_hand",
+    "at": "src/data_events_ext5.js:646",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_failed_batch",
+    "at": "src/data_events_ext5.js:603",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_label",
+    "at": "src/data_events_ext5.js:477",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_receipt",
+    "at": "src/data_events_ext5.js:230",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_alc_scale",
+    "at": "src/data_events_ext5.js:189",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "alchemy",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_copy_lent",
+    "at": "src/data_events_ext5.js:561",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_loan_tag",
+    "at": "src/data_events_ext5.js:62",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_margin_note",
+    "at": "src/data_events_ext5.js:312",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_overdue_slip",
+    "at": "src/data_events_ext5.js:519",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_scribe_name",
+    "at": "src/data_events_ext5.js:22",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_lib_wrong_shelf",
+    "at": "src/data_events_ext5.js:272",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "library",
+    "age": "24-33",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_called_out",
+    "at": "src/data_events_ext5.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_first_pick",
+    "at": "src/data_events_ext5.js:104",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-30",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_hilt_carve",
+    "at": "src/data_events_ext5.js:395",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_lend_name",
+    "at": "src/data_events_ext5.js:729",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_night_door",
+    "at": "src/data_events_ext5.js:353",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_sword_spar_cheat",
+    "at": "src/data_events_ext5.js:689",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "sword",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_after_fail",
+    "at": "src/data_events_ext5.js:981",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "27-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_first_watch",
+    "at": "src/data_events_ext5.js:771",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "24-32",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_keep_box",
+    "at": "src/data_events_ext5.js:856",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "25-35",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_sweep_ash",
+    "at": "src/data_events_ext5.js:940",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "24-34",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_three_days",
+    "at": "src/data_events_ext5.js:813",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e5_trib_who_first",
+    "at": "src/data_events_ext5.js:898",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "26-36",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_buried_thing",
+    "at": "src/data_events_ext6.js:925",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_cut_tree",
+    "at": "src/data_events_ext6.js:759",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_lamp_out",
+    "at": "src/data_events_ext6.js:965",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_last_knot",
+    "at": "src/data_events_ext6.js:883",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_sick_hunter",
+    "at": "src/data_events_ext6.js:801",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_forest_teach_marks",
+    "at": "src/data_events_ext6.js:842",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "forest",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_debt_paper",
+    "at": "src/data_events_ext6.js:23",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_lamp_final",
+    "at": "src/data_events_ext6.js:188",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_last_call",
+    "at": "src/data_events_ext6.js:65",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_old_guide",
+    "at": "src/data_events_ext6.js:228",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_teach_way",
+    "at": "src/data_events_ext6.js:106",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "50-76",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_map_unfinished_line",
+    "at": "src/data_events_ext6.js:147",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "map",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_cached_thing",
+    "at": "src/data_events_ext6.js:311",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_loose_brick",
+    "at": "src/data_events_ext6.js:393",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_new_keeper",
+    "at": "src/data_events_ext6.js:433",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_old_companion",
+    "at": "src/data_events_ext6.js:269",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "54-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_scratch_name",
+    "at": "src/data_events_ext6.js:474",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_realm_spring_tell",
+    "at": "src/data_events_ext6.js:352",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "realm",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_debt_claim",
+    "at": "src/data_events_ext6.js:516",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_flat_stone",
+    "at": "src/data_events_ext6.js:639",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-78",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_heir_ask",
+    "at": "src/data_events_ext6.js:679",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_last_opponent",
+    "at": "src/data_events_ext6.js:558",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "54-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_last_water",
+    "at": "src/data_events_ext6.js:719",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "50-80",
+    "once": "once"
+   },
+   {
+    "id": "a2e6_trib_words_plaque",
+    "at": "src/data_events_ext6.js:598",
+    "cat": "第二幕",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "52-80",
+    "once": "once"
+   },
+   {
+    "id": "dc_sword_1",
+    "at": "src/data_trial.js:586",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_sword_2",
+    "at": "src/data_trial.js:640",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_wound_1",
+    "at": "src/data_trial.js:691",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "dc_wound_2",
+    "at": "src/data_trial.js:750",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_calm",
+    "at": "src/data_trial.js:193",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_reflect",
+    "at": "src/data_trial.js:156",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ta_void",
+    "at": "src/data_trial.js:227",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_abyss",
+    "at": "src/data_trial.js:122",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_break",
+    "at": "src/data_trial.js:86",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "ts_echo",
+    "at": "src/data_trial.js:54",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_quick",
+    "at": "src/data_trial.js:264",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_self",
+    "at": "src/data_trial.js:334",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "tt_wind",
+    "at": "src/data_trial.js:300",
+    "cat": "后山/小游戏",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "lg_baishi_open",
+    "at": "src/data_ledger_ext16.js:32",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/library",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "lg_baoshu_open",
+    "at": "src/data_ledger_ext6.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/tribulation",
+    "age": "24-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_daihua_open",
+    "at": "src/data_ledger_ext4.js:84",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/map/plaza",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_dingming_open",
+    "at": "src/data_ledger_ext10.js:44",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/gate",
+    "age": "22-26",
+    "once": "once"
+   },
+   {
+    "id": "lg_dongshou_open",
+    "at": "src/data_ledger_ext9.js:90",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/gate",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_duelstand_open",
+    "at": "src/data_ledger_ext2.js:81",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map/plaza",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_fuxu_open",
+    "at": "src/data_ledger_ext9.js:43",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "alchemy/map/gate",
+    "age": "26-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_fuzhang_open",
+    "at": "src/data_ledger_ext5.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "library/map/gate",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_gaikou_open",
+    "at": "src/data_ledger_ext13.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "24-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_grudge_open",
+    "at": "src/data_ledger.js:213",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/plaza/map",
+    "age": "24-65",
+    "once": "once"
+   },
+   {
+    "id": "lg_herbhelp_open",
+    "at": "src/data_ledger.js:313",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/gate/alchemy",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_huaben_open",
+    "at": "src/data_ledger_ext8.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "22-58",
+    "once": "once"
+   },
+   {
+    "id": "lg_jiangdan_open",
+    "at": "src/data_ledger.js:369",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "realm/map/forest/tribulation",
+    "age": "24-65",
+    "once": "once"
+   },
+   {
+    "id": "lg_jiuan_open",
+    "at": "src/data_ledger_ext6.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/gate",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_lend_open",
+    "at": "src/data_ledger.js:43",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/plaza/map/library",
+    "age": "20-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_liudeng_open",
+    "at": "src/data_ledger_ext7.js:90",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_liuhua_open",
+    "at": "src/data_ledger_ext14.js:48",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "26-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_med_open",
+    "at": "src/data_ledger.js:92",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "alchemy/map/gate",
+    "age": "18-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_night_open",
+    "at": "src/data_ledger.js:133",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "forest/map/gate",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_oldblade_open",
+    "at": "src/data_ledger_ext17.js:35",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map",
+    "age": "22-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_parcel_open",
+    "at": "src/data_ledger_ext3.js:39",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/gate",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_pojie_open",
+    "at": "src/data_ledger_ext12.js:54",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "20-45",
+    "once": "once"
+   },
+   {
+    "id": "lg_qizhi_open",
+    "at": "src/data_ledger_ext5.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "tribulation/realm/map",
+    "age": "24-62",
+    "once": "once"
+   },
+   {
+    "id": "lg_save_open",
+    "at": "src/data_ledger.js:173",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "forest/map",
+    "age": "22-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_shenquit_open",
+    "at": "src/data_ledger_ext2.js:39",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/map/gate",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_shicheng_open",
+    "at": "src/data_ledger_ext4.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/library/map",
+    "age": "22-55",
+    "once": "once"
+   },
+   {
+    "id": "lg_sweep_open",
+    "at": "src/data_ledger_ext3.js:81",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_swordkeep_open",
+    "at": "src/data_ledger_ext.js:37",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_swordlend_open",
+    "at": "src/data_ledger.js:259",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/plaza/map/gate",
+    "age": "21-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_taikeep_open",
+    "at": "src/data_ledger_ext.js:79",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "tribulation/map",
+    "age": "20-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_wailu_open",
+    "at": "src/data_ledger_ext15.js:44",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "map/forest/realm",
+    "age": "22-60",
+    "once": "once"
+   },
+   {
+    "id": "lg_yajian_open",
+    "at": "src/data_ledger_ext7.js:42",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "sword/map/forest",
+    "age": "22-58",
+    "once": "once"
+   },
+   {
+    "id": "lg_yazhang_open",
+    "at": "src/data_ledger_ext11.js:53",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "alchemy/map/gate",
+    "age": "18-28",
+    "once": "once"
+   },
+   {
+    "id": "lg_yifan_open",
+    "at": "src/data_ledger_ext8.js:88",
+    "cat": "链开头",
+    "cond": "",
+    "scenes": "plaza/gate/map",
+    "age": "20-58",
+    "once": "once"
+   },
+   {
+    "id": "sp_earth_1",
+    "at": "src/data_spirit.js:431",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "gate/plaza/map",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_earth_2",
+    "at": "src/data_spirit.js:472",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "realm/map/gate",
+    "age": "46-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_fire_1",
+    "at": "src/data_spirit.js:327",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "alchemy/realm",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_fire_2",
+    "at": "src/data_spirit.js:378",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/map/tribulation",
+    "age": "46-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_metal_1",
+    "at": "src/data_spirit.js:41",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "sword/map/plaza",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_metal_2",
+    "at": "src/data_spirit.js:83",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "sword/tribulation/realm",
+    "age": "42-78",
+    "once": "once"
+   },
+   {
+    "id": "sp_water_1",
+    "at": "src/data_spirit.js:233",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/realm/map",
+    "age": "18-58",
+    "once": "once"
+   },
+   {
+    "id": "sp_water_2",
+    "at": "src/data_spirit.js:273",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "map/forest/tribulation",
+    "age": "44-80",
+    "once": "once"
+   },
+   {
+    "id": "sp_wood_1",
+    "at": "src/data_spirit.js:137",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "alchemy/forest/map",
+    "age": "18-56",
+    "once": "once"
+   },
+   {
+    "id": "sp_wood_2",
+    "at": "src/data_spirit.js:177",
+    "cat": "灵根·排他",
+    "cond": "",
+    "scenes": "forest/gate/map",
+    "age": "44-80",
+    "once": "once"
+   },
+   {
+    "id": "d_guard",
+    "at": "src/data_dao.js:47",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_teach",
+    "at": "src/data_dao.js:104",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "d_years",
+    "at": "src/data_dao.js:77",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_beggar_2",
+    "at": "src/life.js:8495",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "e_bt3",
+    "at": "src/life.js:8683",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "sword/map",
+    "age": "34-",
+    "once": "once"
+   },
+   {
+    "id": "e_dao1",
+    "at": "src/life.js:9001",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_dao2",
+    "at": "src/life.js:9071",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "50-",
+    "once": "once"
+   },
+   {
+    "id": "e_dao3",
+    "at": "src/life.js:9025",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_dao4",
+    "at": "src/life.js:9048",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_disc1",
+    "at": "src/life.js:9104",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_disc2",
+    "at": "src/life.js:9120",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_hc3",
+    "at": "src/life.js:8966",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "forest/map",
+    "age": "28-",
+    "once": "once"
+   },
+   {
+    "id": "e_jy3",
+    "at": "src/life.js:8732",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "realm/map",
+    "age": "33-",
+    "once": "once"
+   },
+   {
+    "id": "e_oldman",
+    "at": "src/life.js:2144",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "e_pursuit",
+    "at": "src/life.js:3181",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "any",
+    "age": "22-33",
+    "once": ""
+   },
+   {
+    "id": "e_storm",
+    "at": "src/life.js:6258",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "e_summit",
+    "at": "src/life.js:6246",
+    "cat": "日常/晚年池",
+    "cond": "",
+    "scenes": "tribulation",
+    "age": "",
+    "once": ""
+   },
+   {
+    "id": "m_guest_back",
+    "at": "src/life.js:2647",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "gate/plaza/map",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "m_sect_absent",
+    "at": "src/life.js:2777",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "38-",
+    "once": "once"
+   },
+   {
+    "id": "m_sect_credit",
+    "at": "src/life.js:2745",
+    "cat": "日常/晚年池",
+    "cond": "y",
+    "scenes": "alchemy/plaza/gate",
+    "age": "40-",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_1",
+    "at": "src/data_goals.js:753",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "22-40",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_2",
+    "at": "src/data_goals.js:795",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "34-52",
+    "once": "once"
+   },
+   {
+    "id": "g_fi_3",
+    "at": "src/data_goals.js:837",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "46-60",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_1",
+    "at": "src/data_goals.js:619",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "24-42",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_2",
+    "at": "src/data_goals.js:663",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "36-54",
+    "once": "once"
+   },
+   {
+    "id": "g_gu_3",
+    "at": "src/data_goals.js:707",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "46-60",
+    "once": "once"
+   },
+   {
+    "id": "g_jd_1",
+    "at": "src/data_goals.js:426",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "20-40",
+    "once": "once"
+   },
+   {
+    "id": "g_jd_2",
+    "at": "src/data_goals.js:473",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "32-50",
+    "once": "once"
+   },
+   {
+    "id": "g_rev_1",
+    "at": "src/data_goals.js:524",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "20-38",
+    "once": "once"
+   },
+   {
+    "id": "g_rev_2",
+    "at": "src/data_goals.js:570",
+    "cat": "愿·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "30-55",
+    "once": "once"
+   },
+   {
+    "id": "c_dongfu_bound",
+    "at": "src/data_chain2.js:437",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/realm",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_dsl_after",
+    "at": "src/data_chain2.js:256",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_dsl_plain",
+    "at": "src/data_chain2.js:285",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_grave_line",
+    "at": "src/data_chain2.js:513",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_leyard_after",
+    "at": "src/data_chain2.js:561",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/plaza/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_mount_old_after",
+    "at": "src/data_chain2.js:316",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_named_slip",
+    "at": "src/data_chain2.js:537",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/plaza/library",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_oldman_answer",
+    "at": "src/data_chain2.js:414",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_seed_harvest",
+    "at": "src/data_chain2.js:462",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "alchemy/forest/map",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_shadow_half",
+    "at": "src/data_chain2.js:611",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/realm/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_sit_cross_back",
+    "at": "src/data_chain2.js:635",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "library/realm/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_swapped_thing",
+    "at": "src/data_chain2.js:488",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "map/forest/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_tablet_incense",
+    "at": "src/data_chain2.js:587",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "library",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "c_zhao_bar",
+    "at": "src/data_chain2.js:366",
+    "cat": "早年因果续篇",
+    "cond": "y",
+    "scenes": "plaza/gate",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_1",
+    "at": "src/data_way.js:606",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_2",
+    "at": "src/data_way.js:651",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_body_3",
+    "at": "src/data_way.js:694",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_1",
+    "at": "src/data_way.js:338",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_2",
+    "at": "src/data_way.js:381",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_dan_3",
+    "at": "src/data_way.js:425",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_1",
+    "at": "src/data_way.js:474",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_2",
+    "at": "src/data_way.js:517",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_fu_3",
+    "at": "src/data_way.js:560",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_body",
+    "at": "src/data_way.js:894",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_dan",
+    "at": "src/data_way.js:792",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_fu",
+    "at": "src/data_way.js:843",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sig_sword",
+    "at": "src/data_way.js:742",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_1",
+    "at": "src/data_way.js:202",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_2",
+    "at": "src/data_way.js:246",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "w_sword_3",
+    "at": "src/data_way.js:288",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_dan_1",
+    "at": "src/data_way.js:1090",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "18-",
+    "once": "once"
+   },
+   {
+    "id": "wx_dan_2",
+    "at": "src/data_way.js:1136",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_dan_3",
+    "at": "src/data_way.js:1182",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_fu_1",
+    "at": "src/data_way.js:1228",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "18-",
+    "once": "once"
+   },
+   {
+    "id": "wx_fu_2",
+    "at": "src/data_way.js:1275",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_fu_3",
+    "at": "src/data_way.js:1321",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_sword_2",
+    "at": "src/data_way.js:996",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   },
+   {
+    "id": "wx_sword_3",
+    "at": "src/data_way.js:1043",
+    "cat": "择路·排他",
+    "cond": "y",
+    "scenes": "gate/plaza/map/library/alchemy/sword/realm/forest/tribulation",
+    "age": "",
+    "once": "once"
+   }
+  ]
+ }
+]

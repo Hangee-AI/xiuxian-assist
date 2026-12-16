@@ -265,10 +265,14 @@ section('人物 PEOPLE', () => {
     if (p.scene && !VALID_SCENES.has(p.scene)) err(at, `scene 不合法：'${p.scene}'`);
     if (p.art && typeof p.art !== 'string') err(at, 'art 不是字符串');
     if (Array.isArray(p.bio)) {
-      if (p.bio.length !== 5) warn(at, `bio 应为 5 段（现 ${p.bio.length} 段）`);
+      // 5 段为底（0/15/35/60/85）；W4 人物深化可用 bioExtra 追加 45 / 70 两段（N-09 口径）。
       const ats = p.bio.map((b) => b && b.at);
       const want = [0, 15, 35, 60, 85];
-      if (ats.length !== 5 || ats.some((v, i) => v !== want[i])) warn(at, `bio.at 应为 0/15/35/60/85（现 ${ats.join('/')}）`);
+      const extra = [45, 70];
+      const baseOk = want.every((v) => ats.includes(v));
+      const allOk = ats.every((v) => want.includes(v) || extra.includes(v)) && ats.every((v, i) => i === 0 || v > ats[i - 1]);
+      if (p.bio.length !== 5 && p.bio.length !== 7) warn(at, `bio 应为 5 段（现 ${p.bio.length} 段）`);
+      if (!baseOk || !allOk) warn(at, `bio.at 应为 0/15/35/60/85（深化可加 45/70；现 ${ats.join('/')}）`);
       p.bio.forEach((b, i) => { if (!b || !b.text) err(`${at}.bio${i}`, '缺 text'); });
     } else err(at, 'bio 不是数组');
     for (const f of ['like', 'hate']) {

@@ -5159,10 +5159,10 @@ export function drawEvent(state, sceneId, force = false) {
   // 0.85+) 第二幕：二十六到五十二岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
-  if (!card && l.year >= 26 && l.year <= 52) {
-    const midPool = EVENTS.filter((e) => e.id.startsWith('a2_') && fits(e) && clean(e));
-    // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。
-    const seenA2 = EVENTS.some((e) => e.id.startsWith('a2_') && l.seen[e.id]);
+  if (!card && l.year >= 26 && l.year <= 55) {
+    const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
+    // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
+    const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
     if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pick(midPool);
   }
 
@@ -5171,7 +5171,7 @@ export function drawEvent(state, sceneId, force = false) {
   let drought = false;
   let systemDue = false;
   let systemPool = [];
-  const SYSTEM_RE = /^(a2_|o_|sp_|w_|g_|dg_|dc_|ts_|m_mount|d_mount|c_mount|e_dao|e_disc|lineage_)/;
+  const SYSTEM_RE = /^(a2_|a2e|o_|sp_|w_|g_|dg_|dc_|ts_|m_mount|d_mount|c_mount|e_dao|e_disc|lineage_)/;
   if (!card && !force) {
     const gap = l.year - l.lastEv;
     let chance = 0.45;

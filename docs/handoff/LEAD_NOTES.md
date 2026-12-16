@@ -1,5 +1,16 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## W4 三轮：二轮 28 支合入 + F 轨修复 + 第三轮派单（12-16 19:10）
+
+- **二轮交付已收 28 支、合入 25 支**（本批 commit；详见 `receipts/R-W4-ROUND2-BATCH.md`）：C-18..C-25（8 链，含 `roomkey`/`inkcopy`/`lingce`/`yaopu`/`libscribe`/`taimu`/`tongmen`/`chatan`）、E-10（20/20 收口）、E-11（首版 10 张）、M-06（16/16 收口）、M-07..M-10、N-09、N-16（首版 2/4）、K-21（PASS 86/FAIL 0/WARN 3）、A-16/A-17/A-19/A-20/A-21/A-24/A-25。**K-26/K-27/K-28 已收、lead 合并中**（三者改同一批 scenes/index/main 文件，互相冲突，需手工顺序合）。合入后基线：事件 588 · 心事 265 · 账本开头 42 · 回响链 46 · 人物 42（ORDER 25）；validate ERROR 0 · WARN 2；test-ledger 222 PASS；check-chain OK；build+vite+clean+release-check 全过。
+- **踩坑已修**：N-09 的 `bioExtra` 触发 validator 严格规则 → 已放宽为 bio 5 或 7 段、at 允许 0/15/35/60/85/45/70（WARN 回落 2）；E-11 `a2e9_` 前缀抽不到（中段口只认 `a2_` 且窗口到 52）→ `src/life.js` 中段口改认 `a2e*`、窗口 26–55，E-11 放量到 18。
+- **审计全部转 F 轨修复卡**：F-01 可达性排期（A-17）、F-02 结局 P0（A-19 D1/D2/D3）、F-03 文案（A-25）、F-04 口径（A-20，只改文档）、F-05 首小时（A-16，等 K 轨合入后通知）、F-06 数值（A-24）、F-07 合规补证（A-21）、F-08 首小时脚本 WARN（K-21）。`life.js` 只允许 F-01→F-02→F-06 串行改。
+- **第三轮派单**：`docs/handoff/DISPATCH_W4_ROUND3.md`（F 轨先修 + 二轮未到续派 E-12..16/N-10..14/A-18/A-23/P-21..29/L-02..04 + 收口小单 E-11 补 8、N-16 补 painter/night_walker + K 轨 K-19/20/22/29/18/30/14/16）；转发话术在 §10。
+- 未到/待办：A-18、A-23（等 F-01 后跑）、P-21..P-29、L-02..L-04、K-18/19/20/22/29；K-14/K-16 转 P2。
+- 用户下一步：把 `DISPATCH_W4_ROUND3.md` §10 话术转给团队助理；lead 继续 commit/push、合 K-26/27/28、0.3.0。
+
+> 2026-12-16 19:10 · lead
+
 ## W4 二轮：C-16 最终 / C-17 / N-15 4/4 合入 + 下一轮派单（12-16 13:00）
 
 - **已验收合入**（本批 commit）：C-16 最终（dbe049c，占位换回 `zongzhu`）、C-17（e6d6774，守剑婢 `oldblade` 链，1,515 字）、N-15 4/4（8ea3b31，`sweeper` 阿拾 + `smith` 石大壮）；合入后基线：EVENTS 549 · MINDS 183 · OPENERS 33 · 回响链 37 · PEOPLE 36；`validate-content` ERROR 0 · WARN 2；`sim-events 10` / `check-chain` / `test-ledger` **222 PASS**；`build-viewer-test` + vite（`index-K3gwI_Uh.js`）+ `clean-dist-hashes`（0）+ `release-check` 全过。镜像 main/assist 与私有 assist 已推。
