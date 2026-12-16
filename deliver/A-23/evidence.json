@@ -1,0 +1,1483 @@
+{
+ "zero": [
+  {
+   "id": "lib_clerk",
+   "name": "老执事",
+   "title": "藏经阁 · 老执事",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "library",
+    "gate",
+    "map",
+    "plaza",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "tribulation",
+    "library-in"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "measure_elder",
+   "name": "执尺长老",
+   "title": "测灵殿 · 执尺",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "dan_granny",
+   "name": "丹房婆婆",
+   "title": "丹房 · 看火婆婆",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "alchemy"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "lib_scribe",
+   "name": "抄书人",
+   "title": "藏经阁",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "fu_shopgirl",
+   "name": "符摊小妹",
+   "title": "符纸摊",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "steward",
+   "name": "红姑",
+   "title": "内门掌事",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "elder_su",
+   "name": "苏持",
+   "title": "戒律堂 · 首座",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "herb_keeper",
+   "name": "姜蘅",
+   "title": "药圃 · 灵植师",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "sweeper",
+   "name": "阿拾",
+   "title": "山门 · 扫阶童",
+   "scene": "gate",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "smith",
+   "name": "石大壮",
+   "title": "剑冢 · 铁棚",
+   "scene": "sword",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  }
+ ],
+ "mentionOnly": [
+  {
+   "id": "lib_clerk",
+   "name": "老执事",
+   "title": "藏经阁 · 老执事",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "library",
+    "gate",
+    "map",
+    "plaza",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "tribulation",
+    "library-in"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "dan_granny",
+   "name": "丹房婆婆",
+   "title": "丹房 · 看火婆婆",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "alchemy"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  }
+ ],
+ "oneCard": [],
+ "oneWithChain": [
+  {
+   "id": "swordmaid",
+   "name": "守剑婢",
+   "title": "守冢",
+   "scene": "sword",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 1,
+   "chains": [
+    "oldblade"
+   ],
+   "chainScenes": [
+    "sword",
+    "map"
+   ],
+   "eventN": 1,
+   "eventWhoN": 1,
+   "eventScenes": [
+    "sword",
+    "map"
+   ],
+   "contentSources": 2,
+   "favCap": 58,
+   "ending": "✗ 无"
+  }
+ ],
+ "onlyMind": [
+  {
+   "id": "w_04",
+   "name": "农妇",
+   "title": "山下 · 农户",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "map"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 10,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_05",
+   "name": "落魄散修",
+   "title": "散修",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "plaza"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_12",
+   "name": "游方老道",
+   "title": "游方道人",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 4,
+   "mindScenes": [
+    "map",
+    "gate"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 4,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_14",
+   "name": "面具客",
+   "title": "面具客",
+   "scene": "realm",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "realm"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_15",
+   "name": "游方僧",
+   "title": "行脚僧",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "map",
+    "gate"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 3,
+   "favCap": 0,
+   "ending": "✗ 无"
+  }
+ ],
+ "rows": [
+  {
+   "id": "chen",
+   "name": "陈执事",
+   "title": "丹房 · 守炉人",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 12,
+   "mindScenes": [
+    "alchemy",
+    "map",
+    "forest"
+   ],
+   "chainN": 3,
+   "chains": [
+    "med",
+    "fuxu",
+    "yazhang"
+   ],
+   "chainScenes": [
+    "alchemy",
+    "map",
+    "gate"
+   ],
+   "eventN": 32,
+   "eventWhoN": 30,
+   "eventScenes": [
+    "alchemy",
+    "realm",
+    "any",
+    "forest",
+    "plaza",
+    "gate",
+    "map",
+    "library",
+    "library-in"
+   ],
+   "contentSources": 45,
+   "favCap": 244,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "shen",
+   "name": "沈三",
+   "title": "同期外门",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 14,
+   "mindScenes": [
+    "plaza",
+    "map",
+    "gate",
+    "library"
+   ],
+   "chainN": 2,
+   "chains": [
+    "lend",
+    "shenquit"
+   ],
+   "chainScenes": [
+    "gate",
+    "plaza",
+    "map",
+    "library"
+   ],
+   "eventN": 30,
+   "eventWhoN": 28,
+   "eventScenes": [
+    "plaza",
+    "gate",
+    "map",
+    "any",
+    "library",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "tribulation"
+   ],
+   "contentSources": 44,
+   "favCap": 184,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "nvzi",
+   "name": "那个女子",
+   "title": "剑冢",
+   "scene": "sword",
+   "inOrder": true,
+   "mindN": 12,
+   "mindScenes": [
+    "sword"
+   ],
+   "chainN": 1,
+   "chains": [
+    "swordkeep"
+   ],
+   "chainScenes": [
+    "sword",
+    "map"
+   ],
+   "eventN": 15,
+   "eventWhoN": 15,
+   "eventScenes": [
+    "sword",
+    "map",
+    "gate",
+    "realm"
+   ],
+   "contentSources": 28,
+   "favCap": 66,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "laozu",
+   "name": "守台老人",
+   "title": "渡劫台",
+   "scene": "tribulation",
+   "inOrder": true,
+   "mindN": 11,
+   "mindScenes": [
+    "tribulation"
+   ],
+   "chainN": 1,
+   "chains": [
+    "taikeep"
+   ],
+   "chainScenes": [
+    "tribulation",
+    "map"
+   ],
+   "eventN": 29,
+   "eventWhoN": 16,
+   "eventScenes": [
+    "tribulation",
+    "gate",
+    "plaza",
+    "map",
+    "library",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "any"
+   ],
+   "contentSources": 28,
+   "favCap": 97,
+   "ending": "△ 雷·尾句；灯·正文点名"
+  },
+  {
+   "id": "xiao",
+   "name": "小满",
+   "title": "丹房药童",
+   "scene": "forest",
+   "inOrder": true,
+   "mindN": 15,
+   "mindScenes": [
+    "map",
+    "forest",
+    "alchemy",
+    "library"
+   ],
+   "chainN": 2,
+   "chains": [
+    "save",
+    "sweep"
+   ],
+   "chainScenes": [
+    "forest",
+    "map",
+    "gate",
+    "plaza"
+   ],
+   "eventN": 14,
+   "eventWhoN": 14,
+   "eventScenes": [
+    "forest",
+    "map",
+    "gate",
+    "plaza",
+    "library",
+    "alchemy",
+    "sword",
+    "realm",
+    "tribulation"
+   ],
+   "contentSources": 31,
+   "favCap": 177,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "baitang",
+   "name": "白棠",
+   "title": "剑修",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 11,
+   "mindScenes": [
+    "map",
+    "plaza",
+    "sword"
+   ],
+   "chainN": 2,
+   "chains": [
+    "swordlend",
+    "duelstand"
+   ],
+   "chainScenes": [
+    "sword",
+    "plaza",
+    "map",
+    "gate"
+   ],
+   "eventN": 9,
+   "eventWhoN": 9,
+   "eventScenes": [
+    "sword",
+    "plaza",
+    "map",
+    "gate",
+    "forest"
+   ],
+   "contentSources": 22,
+   "favCap": 241,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "jiangyi",
+   "name": "绛衣",
+   "title": "魔道",
+   "scene": "realm",
+   "inOrder": true,
+   "mindN": 10,
+   "mindScenes": [
+    "realm"
+   ],
+   "chainN": 2,
+   "chains": [
+    "jiangdan",
+    "qizhi"
+   ],
+   "chainScenes": [
+    "realm",
+    "map",
+    "forest",
+    "tribulation"
+   ],
+   "eventN": 5,
+   "eventWhoN": 5,
+   "eventScenes": [
+    "realm",
+    "map",
+    "forest",
+    "tribulation"
+   ],
+   "contentSources": 17,
+   "favCap": 73,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "peiqi",
+   "name": "裴七",
+   "title": "同门",
+   "scene": "forest",
+   "inOrder": true,
+   "mindN": 12,
+   "mindScenes": [
+    "map",
+    "forest",
+    "library"
+   ],
+   "chainN": 2,
+   "chains": [
+    "night",
+    "grudge"
+   ],
+   "chainScenes": [
+    "forest",
+    "map",
+    "gate",
+    "sword",
+    "plaza"
+   ],
+   "eventN": 7,
+   "eventWhoN": 7,
+   "eventScenes": [
+    "forest",
+    "map",
+    "gate",
+    "sword",
+    "plaza"
+   ],
+   "contentSources": 21,
+   "favCap": 60,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "fu",
+   "name": "卖符的人",
+   "title": "山道 · 符摊",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 12,
+   "mindScenes": [
+    "library",
+    "map"
+   ],
+   "chainN": 1,
+   "chains": [
+    "fuzhang"
+   ],
+   "chainScenes": [
+    "library",
+    "map",
+    "gate"
+   ],
+   "eventN": 13,
+   "eventWhoN": 9,
+   "eventScenes": [
+    "any",
+    "library",
+    "map",
+    "gate",
+    "plaza",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "tribulation"
+   ],
+   "contentSources": 22,
+   "favCap": 56,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "zhao",
+   "name": "赵阈",
+   "title": "内门",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 11,
+   "mindScenes": [
+    "plaza",
+    "library",
+    "tribulation"
+   ],
+   "chainN": 2,
+   "chains": [
+    "shicheng",
+    "dingming"
+   ],
+   "chainScenes": [
+    "plaza",
+    "library",
+    "map",
+    "gate"
+   ],
+   "eventN": 12,
+   "eventWhoN": 9,
+   "eventScenes": [
+    "map",
+    "plaza",
+    "gate",
+    "sword",
+    "library",
+    "realm"
+   ],
+   "contentSources": 22,
+   "favCap": 171,
+   "ending": "△ 雷·尾句；推·正文点名"
+  },
+  {
+   "id": "qingwu",
+   "name": "青梧",
+   "title": "溪边",
+   "scene": "map",
+   "inOrder": true,
+   "mindN": 10,
+   "mindScenes": [
+    "map",
+    "forest"
+   ],
+   "chainN": 3,
+   "chains": [
+    "herbhelp",
+    "parcel",
+    "dongshou"
+   ],
+   "chainScenes": [
+    "map",
+    "forest",
+    "gate",
+    "alchemy"
+   ],
+   "eventN": 5,
+   "eventWhoN": 5,
+   "eventScenes": [
+    "map",
+    "forest",
+    "gate",
+    "alchemy",
+    "realm"
+   ],
+   "contentSources": 18,
+   "favCap": 244,
+   "ending": "△ 雷·尾句（需亲疏≥35）"
+  },
+  {
+   "id": "zongzhu",
+   "name": "掌门",
+   "title": "掌门 · 主殿",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 1,
+   "chains": [
+    "baishi"
+   ],
+   "chainScenes": [
+    "plaza",
+    "gate",
+    "library"
+   ],
+   "eventN": 8,
+   "eventWhoN": 2,
+   "eventScenes": [
+    "plaza",
+    "gate",
+    "library"
+   ],
+   "contentSources": 3,
+   "favCap": 54,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "lib_clerk",
+   "name": "老执事",
+   "title": "藏经阁 · 老执事",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "library",
+    "gate",
+    "map",
+    "plaza",
+    "alchemy",
+    "sword",
+    "realm",
+    "forest",
+    "tribulation",
+    "library-in"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "measure_elder",
+   "name": "执尺长老",
+   "title": "测灵殿 · 执尺",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "dan_granny",
+   "name": "丹房婆婆",
+   "title": "丹房 · 看火婆婆",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 4,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "alchemy"
+   ],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "swordmaid",
+   "name": "守剑婢",
+   "title": "守冢",
+   "scene": "sword",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 1,
+   "chains": [
+    "oldblade"
+   ],
+   "chainScenes": [
+    "sword",
+    "map"
+   ],
+   "eventN": 1,
+   "eventWhoN": 1,
+   "eventScenes": [
+    "sword",
+    "map"
+   ],
+   "contentSources": 2,
+   "favCap": 58,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "lib_scribe",
+   "name": "抄书人",
+   "title": "藏经阁",
+   "scene": "library",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "fu_shopgirl",
+   "name": "符摊小妹",
+   "title": "符纸摊",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "steward",
+   "name": "红姑",
+   "title": "内门掌事",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "elder_su",
+   "name": "苏持",
+   "title": "戒律堂 · 首座",
+   "scene": "plaza",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "herb_keeper",
+   "name": "姜蘅",
+   "title": "药圃 · 灵植师",
+   "scene": "alchemy",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "sweeper",
+   "name": "阿拾",
+   "title": "山门 · 扫阶童",
+   "scene": "gate",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "smith",
+   "name": "石大壮",
+   "title": "剑冢 · 铁棚",
+   "scene": "sword",
+   "inOrder": true,
+   "mindN": 0,
+   "mindScenes": [],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 0,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "elder_03",
+   "name": "执法长老",
+   "title": "宗门 · 执法",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 4,
+   "mindScenes": [
+    "plaza",
+    "forest"
+   ],
+   "chainN": 2,
+   "chains": [
+    "baoshu",
+    "pojie"
+   ],
+   "chainScenes": [
+    "plaza",
+    "gate",
+    "tribulation",
+    "map"
+   ],
+   "eventN": 8,
+   "eventWhoN": 8,
+   "eventScenes": [
+    "plaza",
+    "gate",
+    "tribulation",
+    "map",
+    "library"
+   ],
+   "contentSources": 14,
+   "favCap": 156,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "lv_02",
+   "name": "沈红绡",
+   "title": "江湖客",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "plaza",
+    "map"
+   ],
+   "chainN": 1,
+   "chains": [
+    "daihua"
+   ],
+   "chainScenes": [
+    "gate",
+    "map",
+    "plaza"
+   ],
+   "eventN": 2,
+   "eventWhoN": 2,
+   "eventScenes": [
+    "gate",
+    "map",
+    "plaza"
+   ],
+   "contentSources": 6,
+   "favCap": 75,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "lv_04",
+   "name": "师叔",
+   "title": "同门 · 师叔",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 4,
+   "mindScenes": [
+    "plaza",
+    "library",
+    "map"
+   ],
+   "chainN": 1,
+   "chains": [
+    "jiuan"
+   ],
+   "chainScenes": [
+    "plaza",
+    "library",
+    "gate"
+   ],
+   "eventN": 1,
+   "eventWhoN": 1,
+   "eventScenes": [
+    "plaza",
+    "library",
+    "gate"
+   ],
+   "contentSources": 6,
+   "favCap": 71,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_01",
+   "name": "小弟子",
+   "title": "外门弟子",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "plaza"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 16,
+   "eventWhoN": 15,
+   "eventScenes": [
+    "gate",
+    "plaza",
+    "forest",
+    "map",
+    "realm",
+    "library",
+    "sword",
+    "alchemy"
+   ],
+   "contentSources": 18,
+   "favCap": 12,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_03",
+   "name": "山脚阿婆",
+   "title": "山脚 · 茶婆",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 1,
+   "mindScenes": [
+    "gate"
+   ],
+   "chainN": 1,
+   "chains": [
+    "liudeng"
+   ],
+   "chainScenes": [
+    "gate",
+    "map"
+   ],
+   "eventN": 4,
+   "eventWhoN": 4,
+   "eventScenes": [
+    "gate",
+    "map"
+   ],
+   "contentSources": 6,
+   "favCap": 73,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_04",
+   "name": "农妇",
+   "title": "山下 · 农户",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "map"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 10,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_05",
+   "name": "落魄散修",
+   "title": "散修",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "plaza"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_06",
+   "name": "说书人",
+   "title": "走方说书",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "plaza"
+   ],
+   "chainN": 2,
+   "chains": [
+    "huaben",
+    "gaikou"
+   ],
+   "chainScenes": [
+    "plaza",
+    "gate",
+    "map"
+   ],
+   "eventN": 2,
+   "eventWhoN": 2,
+   "eventScenes": [
+    "plaza",
+    "gate",
+    "map"
+   ],
+   "contentSources": 6,
+   "favCap": 121,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_07",
+   "name": "魔道女子",
+   "title": "魔道",
+   "scene": "realm",
+   "inOrder": false,
+   "mindN": 1,
+   "mindScenes": [
+    "realm"
+   ],
+   "chainN": 1,
+   "chains": [
+    "wailu"
+   ],
+   "chainScenes": [
+    "map",
+    "forest",
+    "realm"
+   ],
+   "eventN": 2,
+   "eventWhoN": 2,
+   "eventScenes": [
+    "map",
+    "forest",
+    "realm"
+   ],
+   "contentSources": 4,
+   "favCap": 55,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_08",
+   "name": "哑剑客",
+   "title": "剑客",
+   "scene": "sword",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "sword"
+   ],
+   "chainN": 1,
+   "chains": [
+    "yajian"
+   ],
+   "chainScenes": [
+    "sword",
+    "map",
+    "forest"
+   ],
+   "eventN": 3,
+   "eventWhoN": 3,
+   "eventScenes": [
+    "sword",
+    "map",
+    "forest"
+   ],
+   "contentSources": 7,
+   "favCap": 79,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_09",
+   "name": "盲厨子",
+   "title": "斋堂 · 厨子",
+   "scene": "plaza",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "plaza",
+    "map"
+   ],
+   "chainN": 2,
+   "chains": [
+    "yifan",
+    "liuhua"
+   ],
+   "chainScenes": [
+    "plaza",
+    "gate",
+    "map"
+   ],
+   "eventN": 3,
+   "eventWhoN": 3,
+   "eventScenes": [
+    "plaza",
+    "gate",
+    "map"
+   ],
+   "contentSources": 8,
+   "favCap": 128,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_10",
+   "name": "小童",
+   "title": "山中小童",
+   "scene": "forest",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "forest"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 1,
+   "eventWhoN": 0,
+   "eventScenes": [
+    "any"
+   ],
+   "contentSources": 2,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_11",
+   "name": "妖修少年",
+   "title": "妖修",
+   "scene": "forest",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "forest"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 1,
+   "eventWhoN": 1,
+   "eventScenes": [
+    "forest"
+   ],
+   "contentSources": 3,
+   "favCap": 2,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_12",
+   "name": "游方老道",
+   "title": "游方道人",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 4,
+   "mindScenes": [
+    "map",
+    "gate"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 4,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_13",
+   "name": "商队女子",
+   "title": "商队",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "map",
+    "gate"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 1,
+   "eventWhoN": 1,
+   "eventScenes": [
+    "forest"
+   ],
+   "contentSources": 4,
+   "favCap": 1,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_14",
+   "name": "面具客",
+   "title": "面具客",
+   "scene": "realm",
+   "inOrder": false,
+   "mindN": 2,
+   "mindScenes": [
+    "realm"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 2,
+   "favCap": 0,
+   "ending": "✗ 无"
+  },
+  {
+   "id": "w_15",
+   "name": "游方僧",
+   "title": "行脚僧",
+   "scene": "gate",
+   "inOrder": false,
+   "mindN": 3,
+   "mindScenes": [
+    "map",
+    "gate"
+   ],
+   "chainN": 0,
+   "chains": [],
+   "chainScenes": [],
+   "eventN": 0,
+   "eventWhoN": 0,
+   "eventScenes": [],
+   "contentSources": 3,
+   "favCap": 0,
+   "ending": "✗ 无"
+  }
+ ]
+}
