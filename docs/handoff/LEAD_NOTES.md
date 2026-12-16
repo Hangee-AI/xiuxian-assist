@@ -1,5 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## W4 样板批回执 + W3 内容合入（12-16 12:20）· 助手可继续放量
+
+- **回执**：`R-C-16` 通过（占位替换待做，`'掌门'`→`zongzhu`）、`R-E-10` 通过（三问已答：early 只留 2–4 张山脚类；窗口 16–26 接受；chain 仅 1 张续篇）、`R-M-06` 通过（二段线=每人 1 条/共 16 条；占位 shen/xiao 待换回 zongzhu/dan_granny）、`R-N-15` 通过（elder_su、herb_keeper 可用；补 sweeper/smith）、`R-S-11-18` 通过。详见 `docs/handoff/receipts/`。
+- **W3 内容/文档已合入 main**（commit `ce737a0`；已推公开镜像 main/assist 与私有 assist）：
+  - 内容：C-10..C-15（ledger ext10..15）、E-06..E-08（events ext4..6）、M-04/M-05（mind ext3/4）、**N-06/N-07/N-08（people ext/ext2 → 8 新人：zongzhu / lib_clerk / measure_elder / dan_granny / swordmaid / lib_scribe / fu_shopgirl / steward）**；
+  - 文档：S-06..S-10、S-11..S-18（docs/lore）、A-11..A-15、P-15..P-19、E-09（REPORT）；
+  - 合入后数据：**EVENTS 548 · MINDS 183 · LEDGER_OPENERS 32 · PEOPLE 36**；`validate-content` ERROR 0 · WARN 2；`sim-events 40` 通过；`build-viewer-test` / `build-shijing` / `build-petal2d` / `clean-dist-hashes` / `release-check` 全部通过。
+- **真人物 id 已可用（无需占位）**：`zongzhu`/`dan_granny` 已进 PEOPLE。C-16 换回 `zongzhu` 后开 C-17；M-06 换回后补 16 条再开 M-07；E-10 按口径改 early 补 20 张后开 E-11；N-15 补 sweeper/smith 到 4/4 后开 N-16；A-16 / P-20 / L-01 继续；K-19 若再 3003 先做 K-21/K-26/K-27/K-28。
+- **W3 K 轨**：K-01R/K-04/K-05/K-07/K-08/K-09/K-10/K-11/K-12/K-13/K-15 已到分支，lead 下一步验收合入；K-06/K-14/K-16/K-17 由 lead 本地接手；W3 收尾 → 0.2.0。
+
 > 2026-12-15 20:45 · lead
 
 ## W4 任务包已发布（20:45）· `docs/handoff/TASKS_WAVE4.md`
