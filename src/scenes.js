@@ -225,45 +225,109 @@ const SCENES = {
 const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation', 'library', 'forest', 'shop', 'fu', 'zhen'];
 
 /* ------------------------------- H-04R 立绘接入点 -------------------------------
- * H-04R 将出 5 张「头像 / 半身」，统一放 public/assets/npc/h04r/，命名 h04r-<key>.jpg
- * （建议 768×1024 竖构图，同时裁头像与半身）。本处是唯一开关：图入库后把 ready 改 true，
- * 并可按需改 slots 的 file/art 对应；图没到 / 某张缺失时继续用旧立绘，再失败落现有占位
- * （立绘暂缺 / 首字），不会出现空框。 */
+ * H-04W 已把 H-04C 的 5 张头像（陈执事 / 守剑人 / 青梧 / 白棠 / 宗主）和 3 个图标
+ * （丹药 / 符箓 / 剑意）落到 public/assets/npc/h04r/，命名 h04r-<key>.jpg / h04r-icon-<key>.png，
+ * 派生档 -256 / -40 与原图 1024 同目录。本处是唯一开关：ready=false 时整层退回旧立绘。
+ * 图没到 / 某张缺失 / 加载失败：h04r → 旧立绘 → 现有占位（立绘暂缺 / 首字 / 图标字形），
+ * 不会出现空框或裂图。列表/缩略图只走 256/40 档，别把 1024 原图塞进列表。 */
 const H04R_PORTRAITS = {
   dir: './assets/npc/h04r/',
   ext: '.jpg',
-  ready: false,
+  ready: true,
+  sizes: [40, 256, 1024],
   slots: {
-    hero: { file: 'h04r-hero', label: '主角 · 头像 / 半身', legacy: './assets/hero/hero_face.png', art: [] },
+    hero: { file: '', label: '主角 · 头像 / 半身', legacy: './assets/hero/hero_face.png', art: [] },
     chen: { file: 'h04r-chen', label: '陈执事 · 丹房守炉人', art: ['elder_danfeng.png'] },
-    shen: { file: 'h04r-shen', label: '沈三 · 同期外门', art: ['b_01.png'] },
-    nvzi: { file: 'h04r-nvzi', label: '那个女子 · 剑冢', art: ['b_06.png'] },
-    zhao: { file: 'h04r-zhao', label: '赵阈 · 内门', art: ['a_01.png'] },
+    shen: { file: '', label: '沈三 · 同期外门', art: ['b_01.png'] },
+    nvzi: { file: 'h04r-nvzi', label: '守剑人 · 剑冢', art: ['b_06.png'] },
+    zhao: { file: '', label: '赵阈 · 内门', art: ['a_01.png'] },
+    qingwu: { file: 'h04r-qingwu', label: '青梧 · 溪边', art: ['c_01.png'] },
+    baitang: { file: 'h04r-baitang', label: '白棠 · 剑修', art: ['c_03.png'] },
+    zongzhu: { file: 'h04r-zongzhu', label: '宗主 · 掌门', art: ['zongzhu.png'] },
+  },
+};
+const H04R_ICONS = {
+  dir: './assets/npc/h04r/',
+  ext: '.png',
+  ready: true,
+  sizes: [40, 256, 1024],
+  items: {
+    pill: { file: 'h04r-icon-pill', label: '丹药', glyph: '丹' },
+    talisman: { file: 'h04r-icon-talisman', label: '符箓', glyph: '符' },
+    sword: { file: 'h04r-icon-sword', label: '剑意', glyph: '剑' },
   },
 };
 const H04R_ART_MAP = {};
 for (const [key, slot] of Object.entries(H04R_PORTRAITS.slots)) {
   for (const a of slot.art || []) H04R_ART_MAP[a] = key;
 }
-function h04rSlotUrl(key) {
+function h04rSlotUrl(key, size = 1024) {
   const slot = H04R_PORTRAITS.slots[key];
-  return slot && H04R_PORTRAITS.ready ? `${H04R_PORTRAITS.dir}${slot.file}${H04R_PORTRAITS.ext}` : '';
+  if (!slot || !H04R_PORTRAITS.ready || !slot.file) return '';
+  const suf = size === 40 || size === 256 ? `-${size}` : '';
+  return `${H04R_PORTRAITS.dir}${slot.file}${suf}${H04R_PORTRAITS.ext}`;
 }
-function portraitUrl(art) {
+function h04rSlotSrcset(key) {
+  if (!h04rSlotUrl(key, 1024)) return '';
+  return H04R_PORTRAITS.sizes.map((w) => `${h04rSlotUrl(key, w)} ${w}w`).join(', ');
+}
+function portraitUrl(art, size = 1024) {
   if (!art) return '';
   if (H04R_PORTRAITS.ready) {
     const key = H04R_ART_MAP[art];
-    const url = key ? h04rSlotUrl(key) : '';
+    const url = key ? h04rSlotUrl(key, size) : '';
     if (url) return url;
   }
   return `./assets/npc/${art}`;
 }
+function portraitSrcset(art) {
+  if (!art || !H04R_PORTRAITS.ready) return '';
+  const key = H04R_ART_MAP[art];
+  return key ? h04rSlotSrcset(key) : '';
+}
+function portraitIsH04r(art) {
+  if (!art || !H04R_PORTRAITS.ready) return false;
+  const key = H04R_ART_MAP[art];
+  return !!(key && h04rSlotUrl(key, 1024));
+}
 function portraitFbAttr(art) {
   if (!art || !H04R_PORTRAITS.ready) return '';
-  return H04R_ART_MAP[art] ? ` data-fb="./assets/npc/${art}"` : '';
+  const key = H04R_ART_MAP[art];
+  return key && h04rSlotUrl(key, 1024) ? ` data-fb="./assets/npc/${art}"` : '';
+}
+/* tier：panel=面板原图 1024；list=列表 256；thumb=40px 缩略图；card=事件卡立绘位（256 起步） */
+function portraitAttrs(art, tier = 'list', sizes = '') {
+  const width = tier === 'panel' ? 1024 : tier === 'thumb' ? 40 : 256;
+  const set = portraitSrcset(art);
+  const sz = sizes || (tier === 'panel' ? '116px' : tier === 'thumb' ? '40px' : '128px');
+  return ` src="${portraitUrl(art, width)}"${set ? ` srcset="${set}" sizes="${sz}"` : ''}${portraitFbAttr(art)} loading="lazy" decoding="async"`;
+}
+function h04rIconUrl(name, size = 1024) {
+  const it = H04R_ICONS.items[name];
+  if (!it || !H04R_ICONS.ready) return '';
+  const suf = size === 40 || size === 256 ? `-${size}` : '';
+  return `${H04R_ICONS.dir}${it.file}${suf}${H04R_ICONS.ext}`;
+}
+function h04rIconSrcset(name) {
+  if (!h04rIconUrl(name, 1024)) return '';
+  return H04R_ICONS.sizes.map((w) => `${h04rIconUrl(name, w)} ${w}w`).join(', ');
+}
+/* 图标回退：img 失败自摘后露出底下的字形占位（丹/符/剑），不出现空框或裂图。 */
+function iconHtml(name, size = 24, cls = '') {
+  const it = H04R_ICONS.items[name];
+  if (!it) return '';
+  const src = h04rIconUrl(name, size <= 40 ? 40 : size <= 256 ? 256 : 1024);
+  const set = h04rIconSrcset(name);
+  const img = src
+    ? `<img src="${src}"${set ? ` srcset="${set}" sizes="${size}px"` : ''} alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+    : '';
+  return `<span class="lx-ico${cls ? ` ${cls}` : ''}" style="width:${size}px;height:${size}px" data-icon="${name}" title="${it.label}" aria-hidden="true">${img}<i>${it.glyph}</i></span>`;
 }
 function heroFaceUrl() {
-  return h04rSlotUrl('hero') || './assets/hero/hero_face.png';
+  return h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
+}
+function heroFaceHasH04r() {
+  return !!h04rSlotUrl('hero', 256);
 }
 /* 立绘失败：先回旧图；没有旧图就交给现有占位（keepPlaceholder 只摘图，其余替换成首字占位）。 */
 if (typeof window !== 'undefined') {
@@ -789,11 +853,13 @@ function renderVitals() {
     slot.innerHTML = '';
     const face = document.createElement('img');
     face.src = heroFaceUrl();
-    if (H04R_PORTRAITS.ready) {
+    if (heroFaceHasH04r()) {
       face.dataset.fb = './assets/hero/hero_face.png';
       face.classList.add('h04r');
     }
     face.alt = '';
+    face.loading = 'lazy';
+    face.decoding = 'async';
     face.onerror = () => {
       face.onerror = null;
       if (face.dataset.fb && face.getAttribute('src') !== face.dataset.fb) { face.src = face.dataset.fb; return; }
@@ -1365,12 +1431,12 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${pPct}%"></i></div><em>${Math.max(0, Math.round(p.hp))}/${p.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, p.momentum))}%"></i></div><em>${Math.round(p.momentum)}</em></div>
           <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}${duel.fate ? `<span class="cd-tag fate">命格 · ${duelEsc(duel.fate.name)}</span>` : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
-          <div class="cd-stat mini"><span>剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
+          <div class="cd-stat mini"><span>${iconHtml('sword', 12)}剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
         </div>
       </div>
       <div class="cd-log" id="cd-log">${logHTML}</div>
       ${resultBlock || `<div class="cd-actions">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
-        <i>${i + 1}</i><b>${duelEsc(a.name)}</b><span>${duelEsc(a.sub)}</span>
+        <i>${i + 1}</i><b>${a.id === 'attack' ? iconHtml('sword', 18) : ''}${duelEsc(a.name)}</b><span>${a.id === 'attack' ? `${iconHtml('sword', 12)}${duelEsc(a.sub)}` : duelEsc(a.sub)}</span>
         <small>${duelEsc(a.detail)}</small>
         ${a.count != null ? `<em>×${a.count}</em>` : ''}
       </button>`).join('')}</div>`}
@@ -3430,6 +3496,15 @@ function alchWhereText(where = []) {
   if (where.includes('any')) return '随时可用';
   return where.map((w) => items.WHERE_NAME[w] || w).join(' / ');
 }
+function alchIconOf(id) {
+  const s = String(id || '');
+  if (s.startsWith('p_')) return 'pill';
+  if (s.startsWith('t_') || s.startsWith('c_')) return 'talisman';
+  return '';
+}
+function alchSwordMarks(id) {
+  return id === 'p_jianyi' || id === 't_jianyi' ? iconHtml('sword', 16) : '';
+}
 function alchLackHint(line, r) {
   const lack = alchemy.needDetail(state, r).filter((x) => !x.ok);
   const names = lack.map((x) => `${x.name}×${x.need - x.have}`).join('、');
@@ -3500,7 +3575,7 @@ function alchListView(line) {
         : `<button class="btn ghost" disabled>${gate.code === 'limit' ? '炉次已满' : '不可'}</button>`;
     return `<div class="alch-recipe${gate.ok ? '' : ' lack'}">
       <div class="alch-rec-head">
-        <b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span>
+        ${iconHtml(alchIconOf(r.out), 20)}<b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span>
         <span class="alch-out">→ ${alchemy.OUTPUT_NAMES[r.out] || r.name}${(r.outN || 1) > 1 ? ` ×${r.outN}` : ''} · ${r.outQuality || '中品'}</span>
       </div>
       <div class="alch-need">
@@ -3520,7 +3595,7 @@ function alchListView(line) {
         const useBtn = usable ? `<button class="btn ghost alch-use" data-alch-use="${p.id}">用</button>` : '';
         const price = shop.sellPrice(p.id);
         return `<div class="alch-item">
-          <div class="alch-item-main"><b>${p.name}</b><span class="alch-q q-${p.quality}">${p.quality}</span><em>×${p.n}</em>
+          <div class="alch-item-main">${iconHtml(alchIconOf(p.id), 24)}<b>${p.name}</b><span class="alch-q q-${p.quality}">${p.quality}</span><em>×${p.n}</em>${alchSwordMarks(p.id)}
             <span>${p.desc || ''}</span><i>${alchWhereText(p.where)}${price ? ` · 百宝阁收 ${price} 灵石` : ''}</i></div>
           ${useBtn}
         </div>`;
@@ -3581,7 +3656,7 @@ function alchHeatView(line) {
       <span class="alch-cap">此生还能开 ${alchemy.limitInfo(state).left} 炉</span>
     </div>
     <div class="alch-selected">
-      <div class="alch-sel-title"><b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span><em>→ ${alchemy.OUTPUT_NAMES[r.out] || r.name} ×${r.outN || 1}</em></div>
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${'一二三'[r.tier - 1] || r.tier}阶</span><em>→ ${alchemy.OUTPUT_NAMES[r.out] || r.name} ×${r.outN || 1}</em></div>
       <div class="alch-flavor">${r.text || ''}</div>
       <div class="alch-need">${recipeMats}<span class="alch-years">耗 ${alchYears(r.years || 1)} 年</span></div>
       <div class="alch-formula">成算：方 ${parts.basePct}%${parts.heat ? ` · 火候 ${parts.heat > 0 ? '+' : ''}${Math.round(parts.heat * 100)}%` : ''}${parts.mastery ? ` · 熟手 +${Math.round(parts.mastery * 100)}%` : ''}${parts.path ? ` · 师承 +${Math.round(parts.path * 100)}%` : ''}${parts.spirit ? ` · 灵根/天赋 +${Math.round(parts.spirit * 100)}%` : ''}${parts.karma ? ` · 业 ${Math.round(parts.karma * 100)}%` : ''}（各火候另加/减）</div>
@@ -3608,7 +3683,7 @@ function alchResultView(line) {
       <div class="alch-res-seal">${ok ? '成' : '败'}</div>
       <div class="alch-res-title">${ok ? `${cfg.verb}成了` : `${cfg.verb}没成`} · ${res.recipeName}</div>
       <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}% · 耗 ${res.years} 年</div>
-      ${ok ? `<div class="alch-res-get"><b>${res.itemName}</b><span class="alch-q q-${res.quality}">${res.quality}</span><em>×${res.n}</em>${res.extra ? '<i>火候多逼出一件</i>' : ''}</div>` : ''}
+      ${ok ? `<div class="alch-res-get">${iconHtml(alchIconOf(res.itemId), 32)}<b>${res.itemName}</b><span class="alch-q q-${res.quality}">${res.quality}</span><em>×${res.n}</em>${alchSwordMarks(res.itemId)}${res.extra ? '<i>火候多逼出一件</i>' : ''}</div>` : ''}
       <div class="alch-res-msg">${res.msg}</div>
       <div class="alch-res-lines">
         ${ok ? '' : `<span>材料：${lost || '—'}</span>`}
@@ -3813,7 +3888,7 @@ function panelSword() {
   const sr = life.swordRankOf(state);
   const bt = l.battle || { wins: 0, losses: 0 };
   const du = l.duel || { wins: 0, losses: 0, fled: 0 };
-  const rankLine = `剑阶 ${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${bt.wins || 0} 胜 ${bt.losses || 0} 负 · 斗法 ${du.wins || 0} 胜 ${du.losses || 0} 负${du.fled ? ` ${du.fled} 退` : ''}`;
+  const rankLine = `${iconHtml('sword', 16)}剑阶 ${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${bt.wins || 0} 胜 ${bt.losses || 0} 负 · 斗法 ${du.wins || 0} 胜 ${du.losses || 0} 负${du.fled ? ` ${du.fled} 退` : ''}`;
   return `${head}
     <div class="panel-text" style="opacity:.62">${rankLine}</div>
     ${cards}
@@ -4084,7 +4159,7 @@ function panelRealm() {
   // 后山打出来的东西也在这里摊开：赢了几场、身上几处旧伤，都拖着实实在在的数值
   const bt = l.battle || { wins: 0, losses: 0 };
   const woundN = (l.wounds || []).filter((w) => (w.until || 0) >= l.year).length;
-  const battleLine = `后山战绩 ${bt.wins || 0} 胜 · ${bt.losses || 0} 负 · 剑意 ${l.swordIntent || 0}${
+  const battleLine = `${iconHtml('sword', 14)}后山战绩 ${bt.wins || 0} 胜 · ${bt.losses || 0} 负 · 剑意 ${l.swordIntent || 0}${
     l.secBonus > 0 ? ` · 下一关闭关 +${Math.round(l.secBonus * 100)}%` : ''
   }${
     woundN ? ` · 旧伤 ${woundN} 处（闭关 −${Math.round(life.woundPenalty(state) * 100)}%）` : ''
@@ -5221,7 +5296,7 @@ function npcSlot(role, tags = []) {
   }
   if (!npc) return '<div class="npc-col"></div>';
   return `<div class="npc-col">
-      <img class="npc-art" src="${portraitUrl(npc.file)}"${portraitFbAttr(npc.file)} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
+      <img class="npc-art${portraitIsH04r(npc.file) ? ' h04r' : ''}"${portraitAttrs(npc.file, 'panel', '(max-width: 640px) 92vw, 320px')} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
            onerror="__lxPortraitFail(this)">
       <div class="npc-name">${npc.name}</div>
     </div>`;
@@ -5533,7 +5608,7 @@ function panelBio(tab) {
           if (pp.inParty) badges.push('<i class="pb-badge party">同行</i>');
           if (pp.gone) badges.push('<i class="pb-badge gray">走</i>');
           const face = pp.art
-            ? `<img src="${portraitUrl(pp.art)}"${portraitFbAttr(pp.art)} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
+            ? `<img${portraitIsH04r(pp.art) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px')} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
             : pp.name.slice(0, 1);
           const titleNow = pp.gone ? '已不在山上' : (pp.title || pp.role || '');
           return `<button class="bio-person${pp.gone ? ' gone' : ''}" type="button" data-bio-person="${pp.id}">
@@ -5650,7 +5725,7 @@ function panelBio(tab) {
   const pathHtml = pathRows.map(([k, v]) => `<div class="bpath-row"><span class="bp-k">${k}</span><span class="bp-v">${v}</span></div>`).join('');
   return `<div class="panel-title">人物<span>这一世现在的样子，和身上带着的东西</span></div>${tabs}
     <div class="bio-hero">
-      <div class="bh-avatar"><img${H04R_PORTRAITS.ready ? ' class="h04r"' : ''} src="${heroFaceUrl()}"${H04R_PORTRAITS.ready ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
+      <div class="bh-avatar"><img${heroFaceHasH04r() ? ' class="h04r"' : ''} src="${heroFaceUrl()}"${heroFaceHasH04r() ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" loading="lazy" decoding="async" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
       <div class="bh-main">
         <div class="bh-top">
           <div class="bh-id">
@@ -5679,7 +5754,7 @@ function panelBio(tab) {
       <div class="bs"><b>年岁</b><em>${l.year}</em><span>只剩 ${life.yearsLeft(state)} 年</span></div>
       <div class="bs"><b>道行</b><em>${daoNow}</em><span>${nxtRank ? `距「${nxtRank.name}」还差 ${Math.max(0, nxtRank.at - daoNow)}` : '这一境已到尽头'}</span></div>
       <div class="bs"><b>道心</b><em>悟 ${l.wu}</em><span>业力 ${l.karma} · 功德 ${state.merit || 0}</span></div>
-      <div class="bs"><b>剑</b><em>${sr.name}</em><span>剑意 ${l.swordIntent || 0} · ${btl.wins || 0} 胜 ${btl.losses || 0} 负</span></div>
+      <div class="bs"><b>剑</b><em>${sr.name}</em><span>${iconHtml('sword', 14)}剑意 ${l.swordIntent || 0} · ${btl.wins || 0} 胜 ${btl.losses || 0} 负</span></div>
       <div class="bs"><b>账</b><em>${l.chronicle.length} 行</em><span>做过 ${l.choices.length} 次选择</span></div>
       <div class="bs"><b>伤</b><em>${wounds.length + (dungeonInjury ? 1 : 0)} 处</em><span>剑狱 ${l.dungeon.runs || 0} 趟 · 最深 ${l.dungeon.deepest || 0} 层</span></div>
     </div>
@@ -5696,7 +5771,7 @@ function panelBio(tab) {
       <div class="panel-text" style="opacity:.5;font-size:12px;margin:0">做成：${ch.reward || '—'}　·　错过：${ch.cost || '—'}</div>
     </div></details>
     <details class="bio-fold"><summary><b>灵根</b><span>${rootTag}</span><i>展开</i></summary><div class="bf-body">${state.spirit ? `${spiritCardMini()}${bars}` : '<div class="panel-text" style="opacity:.4">还没测灵根。去宗门广场的测灵石前按一次手。</div>'}</div></details>
-    <details class="bio-fold"><summary><b>剑与伤</b><span>${sr.name} · 剑意 ${l.swordIntent || 0} · 伤 ${wounds.length + (dungeonInjury ? 1 : 0)} 处</span><i>展开</i></summary><div class="bf-body">
+    <details class="bio-fold"><summary><b>剑与伤</b><span>${iconHtml('sword', 14)}${sr.name} · 剑意 ${l.swordIntent || 0} · 伤 ${wounds.length + (dungeonInjury ? 1 : 0)} 处</span><i>展开</i></summary><div class="bf-body">
       <div class="chron">
         <div class="chron-row"><span class="cy">剑阶</span><span class="ct">${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${btl.wins || 0} 胜 ${btl.losses || 0} 负</span></div>
         ${wounds.length
@@ -6439,6 +6514,9 @@ function optChips(o, st) {
   }
   return out.slice(0, 5);
 }
+function chipHtml(s) {
+  return String(s).startsWith('剑意') ? `${iconHtml('sword', 14)}${s}` : s;
+}
 
 /* CG 横幅：assets/cg/<name>.jpg。只在主线/渡劫/结局这些重情绪处挂。
    图没生成时 onerror 自摘——绝不会破图，也绝不会导致白屏或横向滚动。 */
@@ -6549,7 +6627,7 @@ function showEventCard(card, done, onCancel) {
             <b style="font-family:var(--serif);font-size:36px;font-weight:400;opacity:.8">${initial}</b>
             <em style="font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.7">立绘暂缺</em>
           </div>
-          <img src="${portraitUrl(card.art)}"${portraitFbAttr(card.art)} alt="" loading="eager" decoding="async" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
+          <img${portraitIsH04r(card.art) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px')} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
         </div>
         ${card.who ? `<div style="font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.18em">${card.who}</div>` : ''}
       </div>`;
@@ -6599,7 +6677,7 @@ function showEventCard(card, done, onCancel) {
       .map((o, i) => `<button class="btn ${o.fate ? 'gold' : i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}${o.fate ? ' fate-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
         opts.length > 1 ? `<i class="ev-num lx-k" aria-hidden="true">${i + 1}</i>` : ''
       }<span class="lx-opt-t">${o.t || '继续'}</span>${
-        chips[i].length ? `<i class="ev-chip">${chips[i].join(' · ')}</i>` : ''
+        chips[i].length ? `<i class="ev-chip">${chips[i].map(chipHtml).join(' · ')}</i>` : ''
       }</button>`)
       .join('')}${
       opts.length > 1
@@ -6654,7 +6732,7 @@ function showEventCard(card, done, onCancel) {
             .map((b, i) => {
               const n = Number((String(b.t).match(/[+−-]\s*(\d+)/) || [])[1] || 0);
               const cls = `ev-diff-i${['g', 'r', 'y'].includes(b.tone) ? ` ${b.tone}` : ''}${n >= 10 ? ' big' : ''}`;
-              return `<span class="${cls}" style="color:${toneColor[b.tone] || toneColor.n};--d:${(i * 0.09).toFixed(2)}s">${b.t}</span>`;
+              return `<span class="${cls}" style="color:${toneColor[b.tone] || toneColor.n};--d:${(i * 0.09).toFixed(2)}s">${String(b.t).startsWith('剑意') ? iconHtml('sword', 14) : ''}${b.t}</span>`;
             })
             .join('<span style="opacity:.35"> · </span>')}</div>`
         : '';
@@ -6667,7 +6745,7 @@ function showEventCard(card, done, onCancel) {
         <div class="lx-opts"><div class="lx-opt on${o.fate ? ' fate-opt' : ''}">
           ${opts.length > 1 ? `<i class="ev-num lx-k">${pickIdx + 1}</i>` : ''}
           <span class="lx-opt-t">${o.t || '继续'}</span>
-          ${chips[pickIdx] && chips[pickIdx].length ? `<i class="ev-chip">${chips[pickIdx].join(' · ')}</i>` : ''}
+          ${chips[pickIdx] && chips[pickIdx].length ? `<i class="ev-chip">${chips[pickIdx].map(chipHtml).join(' · ')}</i>` : ''}
         </div></div>
         <div class="lx-result"><b>已录 · ${life.numCn(lNow.year)}岁</b>　${res}</div>
         ${card.ledger ? '<div class="ledger-close">红线在这里打了一个结。这一笔，从此写回命簿。</div>' : ''}
@@ -7062,6 +7140,25 @@ function mountainBlock(st) {
       .join('<br>')}</div>`;
 }
 
+/* 大限 / 离山登场：这一世遇见过、且有 H-04C 头像的固定人物按亲疏排三张。
+   没遇过就不出现；图缺了走旧立绘，再失败落首字占位（__lxPortraitFail）。 */
+function endingCastBlock(st) {
+  let cast = [];
+  try {
+    cast = life.personList(st)
+      .filter((p) => p && p.seen && p.art && portraitIsH04r(p.art))
+      .sort((a, b) => (b.favor || 0) - (a.favor || 0))
+      .slice(0, 3);
+  } catch { cast = []; }
+  if (!cast.length) return '';
+  return `<div class="end-cast">
+    <div class="end-cast-label">见过的人</div>
+    <div class="end-cast-row">${cast
+      .map((p) => `<figure class="end-cast-item"><img class="h04r"${portraitAttrs(p.art, 'list', '72px')} alt="${attrEsc(p.name)}" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)"><figcaption>${attrEsc(p.name)}</figcaption></figure>`)
+      .join('')}</div>
+  </div>`;
+}
+
 /* 门后·出：不是死，是走了——跨世总结算，这游戏的通关画面 */
 function showDeparture() {
   const l = life.ensure(state);
@@ -7081,6 +7178,7 @@ function showDeparture() {
     <div class="ev-body lx-card-body">${e.lines[0]}</div>
     ${e.lines.slice(1).map((x) => `<div class="panel-text" style="opacity:.72;margin-top:10px">${x}</div>`).join('')}</div>
     <div class="end-sec" style="--d:.1s"><div class="bio-line">${life.bioLine(state)}</div></div>
+    ${endingCastBlock(state)}
     ${
       life.runInfo(state)
         ? `<div class="end-sec" style="--d:.14s"><div class="panel-text" style="color:#f2dfb2">此生所求 · ${life.runVerdict(
@@ -7302,6 +7400,7 @@ function showDeath() {
       ? '<div class="panel-text" style="opacity:.66">你说过要上去的。后来一直没上去。</div>'
       : ''}
     <div class="end-sec" style="--d:.05s"><div class="bio-line">${life.bioLine(state)}</div></div>
+    ${endingCastBlock(state)}
     ${
       life.runInfo(state)
         ? `<div class="end-sec" style="--d:.09s"><div class="panel-text" style="color:#f2dfb2">此生所求 · ${life.runVerdict(
@@ -7983,7 +8082,7 @@ const artPreloadCache = new Map();
 function preloadArt(name) {
   if (!name || artPreloadCache.has(name)) return;
   const img = new Image();
-  img.src = portraitUrl(name);
+  img.src = portraitUrl(name, 256);
   artPreloadCache.set(name, img);
 }
 function preloadEventArt() {
@@ -9300,7 +9399,7 @@ function panelFolk() {
     const wait = isDao ? life.shuangWait(state) : 0;
     const shuangGain = 6 + 2 * Math.max(0, life.RANKS.indexOf(life.rankOf(state)));
     const face = f.file
-      ? `<img src="${portraitUrl(f.file)}"${portraitFbAttr(f.file)} alt="" onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
+      ? `<img${portraitIsH04r(f.file) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px')} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
       : '';
     return `<div class="craft-row"><div>
       ${face}<b>${f.name} · ${f.gender}${isDao ? ' · 道侣' : ''}${alive ? '' : ' · ' + f.state}</b>
@@ -9671,7 +9770,7 @@ function renderPeopleRail() {
     .map(([role, c]) => {
       const info = CAST_INFO[role] || CAST_INFO.wander;
       const face = c.file
-        ? `<img class="pr-face" src="${portraitUrl(c.file)}"${portraitFbAttr(c.file)} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
+        ? `<img class="pr-face${portraitIsH04r(c.file) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px')} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${c.name.slice(0, 1)}</div>`;
       return `<div class="pr-item" data-person="${c.pid || c.id}">${face}
         <div class="pr-txt"><div class="pr-name">${c.name}</div>
@@ -9692,7 +9791,7 @@ function renderPeopleRail() {
       }
       const badge = badges.join('');
       const face = p.art
-        ? `<img class="pr-face" src="${portraitUrl(p.art)}"${portraitFbAttr(p.art)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+        ? `<img class="pr-face${portraitIsH04r(p.art) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${p.name.slice(0, 1)}</div>`;
       const cls = ['pr-item', p.gone ? 'gone' : '',
         (p.ready || p.active.length) ? 'hot' : ''].filter(Boolean).join(' ');
@@ -9728,7 +9827,7 @@ function panelCast(role) {
   const tags = c.tags || meta.tags || [];
   const tagLine = tags.map((t) => CAST_TAG_LINE[t]).filter(Boolean).slice(0, 2);
   const art = c.file && c.file !== 'undefined'
-    ? `<img class="pp-art" src="${portraitUrl(c.file)}"${portraitFbAttr(c.file)} alt="${attrEsc(c.name)}" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
+    ? `<img class="pp-art${portraitIsH04r(c.file) ? ' h04r' : ''}"${portraitAttrs(c.file, 'panel', '116px')} alt="${attrEsc(c.name)}" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${c.name.slice(0, 1)}</div>`;
   const met = c.year ? `第一次见你时，你 ${c.year} 岁。` : '';
   const lines = [...info.story, ...tagLine].filter(Boolean);
@@ -9793,7 +9892,7 @@ function panelPerson(id) {
   }).join('');
   const tags = (d.traits || []).map((t) => `<span>${t}</span>`).join('');
   const art = d.art
-    ? `<img class="pp-art" src="${portraitUrl(d.art)}"${portraitFbAttr(d.art)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+    ? `<img class="pp-art${portraitIsH04r(d.art) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${p.name.slice(0, 1)}</div>`;
   const tierNote = p.gone ? '他已不在山上' : (next ? `离「${next.name}」还差 ${next.at - p.favor} 分` : '已经不必再近了');
   // 周砚不归固定人物志管：他的近况由 rivalTick 每年写一次，这里只读
@@ -9941,15 +10040,6 @@ function bindPerson(id) {
     if (b < 60 && r.favor >= 60) return '　·　百册新录：知己';
     return '';
   };
-  const artEl = panelRoot.querySelector('img.pp-art');
-  if (artEl) {
-    artEl.addEventListener('error', () => {
-      const div = document.createElement('div');
-      div.className = 'pp-art noart';
-      div.textContent = '？';
-      artEl.replaceWith(div);
-    });
-  }
   panelRoot.querySelectorAll('[data-act]').forEach((b) => {
     b.addEventListener('click', () => {
       const a = b.dataset.act;

@@ -534,6 +534,47 @@ export function claimWu(state) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/* H-04W：图鉴条目图标（丹道产物 / 制符产物 / 剑意相关条目）。
+   与 src/scenes.js 的 H04R_ICONS 共用同一批 public/assets/npc/h04r/ 文件；
+   缺图时 onerror 摘图露出字形占位（丹/符/剑），不出现裂图。 */
+const H04R_ICON_DIR = './assets/npc/h04r/';
+const H04R_ICON_DEF = {
+  pill: ['h04r-icon-pill', '丹', '丹药'],
+  talisman: ['h04r-icon-talisman', '符', '符箓'],
+  sword: ['h04r-icon-sword', '剑', '剑意'],
+};
+function cxIcon(name, size = 16) {
+  const d = H04R_ICON_DEF[name];
+  if (!d) return '';
+  const [file, glyph, label] = d;
+  const suf = size <= 40 ? '-40' : '-256';
+  const src = `${H04R_ICON_DIR}${file}${suf}.png`;
+  const set = `${H04R_ICON_DIR}${file}-40.png 40w, ${H04R_ICON_DIR}${file}-256.png 256w, ${H04R_ICON_DIR}${file}.png 1024w`;
+  return `<span class="lx-ico" style="width:${size}px;height:${size}px" data-icon="${name}" title="${label}" aria-hidden="true"><img src="${src}" srcset="${set}" sizes="${size}px" alt="" loading="lazy" decoding="async" onerror="this.remove()"><i>${glyph}</i></span>`;
+}
+function cxIconHtml(cat, id) {
+  const out = [];
+  if (cat === 'g3_product') {
+    if (String(id).startsWith('p_')) out.push(cxIcon('pill'));
+    else if (String(id).startsWith('t_') || String(id).startsWith('c_')) out.push(cxIcon('talisman'));
+    if (id === 'p_jianyi' || id === 't_jianyi') out.push(cxIcon('sword'));
+  } else if (cat === 'g3_recipe') {
+    const r = G3_RECIPE_BY_ID[id];
+    if (r) out.push(cxIcon(r.line === 'fu' ? 'talisman' : 'pill'));
+    if (id === 'r_jianyi_dan' || id === 'r_jianyi_fu') out.push(cxIcon('sword'));
+  } else if (cat === 'recipes') {
+    const it = findItem(cat, id) || {};
+    const nm = it.name || '';
+    if (/剑/.test(nm)) out.push(cxIcon('sword'));
+    else if (/丹/.test(nm)) out.push(cxIcon('pill'));
+    else if (/符|箓/.test(nm)) out.push(cxIcon('talisman'));
+  } else if (cat === 'adv') {
+    const it = findItem(cat, id) || {};
+    if (/剑/.test(it.name || '') || /剑/.test(it.desc || '')) out.push(cxIcon('sword'));
+  }
+  return out.join('');
+}
+
 function itemTip(it, seen, def) {
   if (!seen) return it.hint || def.hint || def.note || '尚未收录';
   return it.source || it.hint || def.note || '已收录';
@@ -552,7 +593,7 @@ function secHtml(k, def, bucket, d) {
       return `<button type="button" class="cx-item" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(hint)}" aria-label="未解锁">???</button>`;
     }
     const badge = cast && bmax[it.id] >= 85 ? ' · 生死' : cast && bmax[it.id] >= 60 ? ' · 交心' : '';
-    return `<button type="button" class="cx-item on" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(itemTip(it, true, def))}" aria-label="${esc(it.name)}">${esc(it.name)}${badge}</button>`;
+    return `<button type="button" class="cx-item on" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(itemTip(it, true, def))}" aria-label="${esc(it.name)}">${cxIconHtml(k, it.id)}${esc(it.name)}${badge}</button>`;
   }).join('');
   return `<details class="cx-sec" data-cx-sec="${k}">
     <summary><b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
@@ -578,7 +619,7 @@ export function detailHtml(state, cat, id) {
   const cast = cat === 'people' || cat === 'close' || cat === 'sworn';
   const bmax = d.bondMax || {};
   const sub = [it.sub, it.title, cast && bmax[it.id] ? `跨世亲疏最高 ${bmax[it.id]}` : ''].filter(Boolean).join(' · ');
-  return `<div class="cx-d-head"><b>${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
+  return `<div class="cx-d-head"><b>${cxIconHtml(cat, it.id)}${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
     ${sub ? `<div class="cx-d-sub">${esc(sub)}</div>` : ''}
     ${it.desc ? `<div class="cx-d-desc">${esc(it.desc)}</div>` : ''}
     <div class="cx-d-src">来源：${esc(it.source || it.hint || def.note || '')}</div>`;
