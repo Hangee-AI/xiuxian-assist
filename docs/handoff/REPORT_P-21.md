@@ -138,9 +138,13 @@ banned unsupported system claims 0
 
 - 分支：`deliver/P-21`
 - 文档提交：`7b7c05c`（`docs(P-21): 试玩执行包...`）
-- 最终 HEAD：见本报告所在提交（`git rev-parse HEAD`）
+- 报告提交：`b914bb8`（`docs(P-21): 交付报告...`）
+- 最终 HEAD：见本报告最终提交（`git rev-parse HEAD`）
 - 推送目标：`origin` 的 `deliver/P-21`（不推 `main`）
-- 推送结果：**见交付回复**。若推送被拒/无凭据，bundle 写到 `/trae/shared/agv2_4b4b9800d4a28307567ff33a00866025daa5eb15/P-21/P-21.bundle`，ref 为 `refs/heads/deliver/P-21`；绝对路径、大小、sha256、HEAD SHA 见同目录 `BUNDLE.txt` 和交付回复。
+- 推送结果：**失败**。环境无 GitHub 凭据，`git push` 报 `could not read Username for 'https://github.com': terminal prompts disabled`；没有重试绕过。
+- 交付 bundle：`/trae/shared/agv2_4b4b9800d4a28307567ff33a00866025daa5eb15/P-21/P-21.bundle`
+- bundle ref：`refs/heads/deliver/P-21`
+- bundle HEAD SHA / 大小 / sha256：见同目录 `BUNDLE.txt` 和交付回复（bundle 会在最终提交后重建，以 `BUNDLE.txt` 为准）。
 
 ---
 
