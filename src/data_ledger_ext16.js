@@ -1,4 +1,4 @@
-/* ===== 因果账 · 扩展包 16（协作者内容区：C-16 宗主 zongzhu「拜师/传位/试心」）；lead 只做接线，勿动 data_ledger.js 里已有的链 =====
+/* ===== 因果账 · 扩展包 16（协作者内容区：C-16 掌门 zongzhu「拜师/传位/试心」）；lead 只做接线，勿动 data_ledger.js 里已有的链 =====
  *
  * 写法照搬 src/data_ledger_ext15.js / src/data_ledger_ext9.js 与 src/data_ledger.js：
  *   每条链 = 一张开头卡（LEDGER_OPENERS_EXT16）+ 两幕回响（LEDGER_RETURNS_EXT16[chain]）。
@@ -27,7 +27,7 @@ const next = (s, e, patch) => ledgerAdd(s, {
 /* =============================== 开头 =============================== */
 
 export const LEDGER_OPENERS_EXT16 = [
-  /* ---------- 宗主：拜师 ---------- */
+  /* ---------- 掌门：拜师 ---------- */
   {
     id: 'lg_baishi_open', once: true, sig: true,
     scenes: ['plaza', 'gate', 'library'],
@@ -80,7 +80,7 @@ export const LEDGER_OPENERS_EXT16 = [
 /* =============================== 回响 =============================== */
 
 export const LEDGER_RETURNS_EXT16 = {
-  /* ---------- 宗主：传位 → 试心 ---------- */
+  /* ---------- 掌门：传位 → 试心 ---------- */
   baishi: [
     {
       title: '传位',

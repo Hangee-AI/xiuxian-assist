@@ -542,7 +542,7 @@ export const EARLY = [
   {
     id: 'y_oldman', early: true, once: true, ageMax: 24, scenes: ['gate', 'map', 'forest'],
     title: '问路的老人',
-    body: '一个背柴的老人站在岔路口，问你哪条路能上宗主殿。你其实也才来没几年。',
+    body: '一个背柴的老人站在岔路口，问你哪条路能上主殿。你其实也才来没几年。',
     opts: [
       {
         t: '带他走一段',
