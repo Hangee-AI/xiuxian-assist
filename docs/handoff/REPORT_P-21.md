@@ -2,7 +2,7 @@
 
 > 2026-12-16 · W4 包装线 · 执行者：包装助手
 > 分支：`deliver/P-21`（基于 `origin/main` `432bc85`）
-> 交付：`docs/packaging/P-21-playtest-kit.md`（772 行 / 21,522 字符）+ 本报告
+> 交付：`docs/packaging/P-21-playtest-kit.md`（772 行 / 21,551 字符）+ 本报告
 > 未改源码、`README`、其他文档、发布脚本；未跑 `build-*` / vite / `release-check` / `publish.sh`；未部署、未推 `main`。
 
 ---
@@ -101,7 +101,7 @@
 
 ```text
 $ python3 /tmp/p21-check.py
-lines 772 chars 21522
+lines 772 chars 21551
 table issues []
 recruit 50 99 58
 recruit 58 96 60
