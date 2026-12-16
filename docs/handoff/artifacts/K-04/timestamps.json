@@ -1,0 +1,298 @@
+{
+  "generatedAt": "2026-12-15",
+  "method": "headless Chrome (CDP)，本地静态服务；克隆无 assets/dist，图片以 1x1 占位，只影响画面不影响 DOM/计时/控制台",
+  "note": "测试副本仅两处 shim：main.js 去掉 import ./style.css（改 link 引入）、scenes.html 脚本指向 ./src/scenes.js；仓库源文件不含这两处测试改动。",
+  "viewports": [
+    {
+      "viewport": "1024x536",
+      "steps": [
+        {
+          "name": "t0 点击启航",
+          "ms": null
+        },
+        {
+          "name": "t1 首局封面可操作",
+          "ms": 479
+        },
+        {
+          "name": "t2 点下启航·落第一笔",
+          "ms": 1108
+        },
+        {
+          "name": "t3 第一张选卡可操作",
+          "ms": 1113
+        },
+        {
+          "name": "t4 下一步引导",
+          "ms": 2790
+        },
+        {
+          "name": "t5 测灵根可操作",
+          "ms": 4813
+        },
+        {
+          "name": "t6 灵根落定",
+          "ms": 5399
+        }
+      ],
+      "firstCardReachableMs": 1113,
+      "samples": [
+        {
+          "sec": 5,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 10,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 15,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 20,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 25,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 30,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        }
+      ],
+      "firstCard": {
+        "title": "你从哪儿来",
+        "bodyPx": "18px",
+        "bodyLH": "30.6px",
+        "opts": 4,
+        "entries": 0
+      },
+      "overlay": {
+        "entries": 0,
+        "steps": 2,
+        "acts": 2
+      },
+      "title": {
+        "cta": "启航\nFIRST RUN",
+        "continueDisabled": true,
+        "entries": 7
+      },
+      "final": {
+        "firstRunClass": false,
+        "spirit": true,
+        "gender": "男",
+        "year": 16
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "steps": [
+        {
+          "name": "t0 点击启航",
+          "ms": null
+        },
+        {
+          "name": "t1 首局封面可操作",
+          "ms": 502
+        },
+        {
+          "name": "t2 点下启航·落第一笔",
+          "ms": 1073
+        },
+        {
+          "name": "t3 第一张选卡可操作",
+          "ms": 1081
+        },
+        {
+          "name": "t4 下一步引导",
+          "ms": 2654
+        },
+        {
+          "name": "t5 测灵根可操作",
+          "ms": 4665
+        },
+        {
+          "name": "t6 灵根落定",
+          "ms": 5195
+        }
+      ],
+      "firstCardReachableMs": 1081,
+      "samples": [
+        {
+          "sec": 5,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 10,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 15,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 20,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 25,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 30,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        }
+      ],
+      "firstCard": {
+        "title": "你从哪儿来",
+        "bodyPx": "18px",
+        "bodyLH": "30.6px",
+        "opts": 4,
+        "entries": 0
+      },
+      "overlay": {
+        "entries": 0,
+        "steps": 2,
+        "acts": 2
+      },
+      "title": {
+        "cta": "启航\nFIRST RUN",
+        "continueDisabled": true,
+        "entries": 7
+      },
+      "final": {
+        "firstRunClass": false,
+        "spirit": true,
+        "gender": "男",
+        "year": 16
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "1280x800",
+      "steps": [
+        {
+          "name": "t0 点击启航",
+          "ms": null
+        },
+        {
+          "name": "t1 首局封面可操作",
+          "ms": 553
+        },
+        {
+          "name": "t2 点下启航·落第一笔",
+          "ms": 1227
+        },
+        {
+          "name": "t3 第一张选卡可操作",
+          "ms": 1231
+        },
+        {
+          "name": "t4 下一步引导",
+          "ms": 2957
+        },
+        {
+          "name": "t5 测灵根可操作",
+          "ms": 5020
+        },
+        {
+          "name": "t6 灵根落定",
+          "ms": 5653
+        }
+      ],
+      "firstCardReachableMs": 1231,
+      "samples": [
+        {
+          "sec": 5,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 10,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 15,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 20,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 25,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        },
+        {
+          "sec": 30,
+          "entries": 0,
+          "steps": 0,
+          "acts": 4
+        }
+      ],
+      "firstCard": {
+        "title": "你从哪儿来",
+        "bodyPx": "18px",
+        "bodyLH": "30.6px",
+        "opts": 4,
+        "entries": 0
+      },
+      "overlay": {
+        "entries": 0,
+        "steps": 2,
+        "acts": 2
+      },
+      "title": {
+        "cta": "启航\nFIRST RUN",
+        "continueDisabled": true,
+        "entries": 7
+      },
+      "final": {
+        "firstRunClass": false,
+        "spirit": true,
+        "gender": "男",
+        "year": 16
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}
