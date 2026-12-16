@@ -23,6 +23,11 @@ import * as codex from './codex.js';
 const qs = new URLSearchParams(location.search);
 import { SAVE_KEY, SETTINGS_KEY, SLOTS_KEY, SAVE_VERSION, migrateSave, flushSaveFromDisk } from './save-keys.js';
 import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
+/* K-28：全景页也吃同一份字号 / 高对比度 / 减少动效设置。 */
+import {
+  readSettings as readSharedSettings, applyAccessibility, applyTextScale,
+  applyContrast, applyReduceMotion, TEXT_SCALES, textScaleName, normalizeTextScale,
+} from './settings.js';
 let saved = migrateSave(JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')) || {};
 // 别的标签页改了命簿，这一页的副本也要跟着换，不能拿旧副本回写。
 window.addEventListener('storage', (ev) => {
@@ -31,6 +36,68 @@ window.addEventListener('storage', (ev) => {
 });
 let settings = {};
 try { settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); } catch { /* 设置坏了就当默认 */ }
+
+/* K-28：先把本机设置落到 <html>，再建全景；字号 / 高对比度 / 减少动效
+   在这里也要生效，否则从主体退回山门会突然变小、变灰、又开始飘。 */
+installA11yStyle();
+applyAccessibility(readSharedSettings());
+
+function installA11yStyle() {
+  if (document.getElementById('k28-a11y-style')) return;
+  const st = document.createElement('style');
+  st.id = 'k28-a11y-style';
+  st.textContent = `
+    /* 字号三档：全景页面板与命簿正文跟着 --fs-k 缩放 */
+    #panel-root .panel h2 { font-size: calc(23px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .lede,
+    #panel-root .panel .bk-name,
+    #panel-root .panel .bk-note { font-size: calc(13px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .bk-sub { font-size: calc(11px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .btn { font-size: calc(11.5px * var(--fs-k, 1)) !important; }
+    #panel-root .panel textarea { font-size: calc(12px * var(--fs-k, 1)) !important; }
+
+    /* 高对比度：正文纯白、面板纯黑、描边加亮；布局不动 */
+    html[data-contrast="high"] body { background: #000 !important; }
+    html[data-contrast="high"] #panel-root .panel {
+      background: #000 !important; border-color: #ffe7a6 !important;
+    }
+    html[data-contrast="high"] #panel-root .panel h2,
+    html[data-contrast="high"] #panel-root .panel .lede,
+    html[data-contrast="high"] #panel-root .panel .bk-name,
+    html[data-contrast="high"] #panel-root .panel .bk-note,
+    html[data-contrast="high"] #panel-root .panel .bk-sec,
+    html[data-contrast="high"] .brand-cn,
+    html[data-contrast="high"] .brand-en,
+    html[data-contrast="high"] .merit,
+    html[data-contrast="high"] .life-line,
+    html[data-contrast="high"] #mind-line,
+    html[data-contrast="high"] #hint { color: #fff8e8 !important; }
+    html[data-contrast="high"] #panel-root .panel .bk-sub,
+    html[data-contrast="high"] .life-line em { color: rgba(255,248,232,.86) !important; }
+    html[data-contrast="high"] #panel-root .panel .btn {
+      background: #0a0a0a !important; color: #fff8e8 !important; border: 1px solid #ffe7a6 !important;
+    }
+    html[data-contrast="high"] #panel-root .panel .btn.gold { background: #ffe7a6 !important; color: #000 !important; }
+    html[data-contrast="high"] #panel-root .panel textarea {
+      background: #000 !important; color: #fff8e8 !important; border-color: #ffe7a6 !important;
+    }
+    html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
+
+    /* 减少动效：与系统 prefers-reduced-motion 同一套效果 */
+    html[data-motion="reduce"] *,
+    html[data-motion="reduce"] *::before,
+    html[data-motion="reduce"] *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+    }
+    html[data-motion="reduce"] .lifefx-num,
+    html[data-motion="reduce"] .lifefx-vig { animation: none !important; opacity: .9; }
+  `;
+  document.head.appendChild(st);
+}
 
 /* 与舆图页共用设置的极简音效：只在热点交互时响，不加载任何素材 */
 let panoAudio = null;
@@ -2213,7 +2280,8 @@ window.__pano = {
 const SLOT_COUNT = 9;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
-  difficulty: 'normal', ...AUDIO_DEFAULTS,
+  difficulty: 'normal', textScale: 'standard', reduceMotion: false, highContrast: false,
+  ...AUDIO_DEFAULTS,
 };
 const PICK_NAMES = ['曲目一', '曲目二', '曲目三', '曲目四', '曲目五'];
 const PANO_CHEERS = [
@@ -2224,8 +2292,13 @@ const PANO_CHEERS = [
 ];
 
 function readSettingsNow() {
-  try { return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); }
-  catch { return Object.assign({}, DEFAULT_SETTINGS); }
+  try {
+    const st = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
+    st.textScale = normalizeTextScale(st.textScale);
+    st.highContrast = !!st.highContrast;
+    st.reduceMotion = !!st.reduceMotion;
+    return st;
+  } catch { return Object.assign({}, DEFAULT_SETTINGS); }
 }
 function writeSettingsNow(o) {
   settings = saveAudioSettings(o);
@@ -2442,6 +2515,19 @@ function openBook(note) {
       <div class="bk-name">背景音乐<span class="bk-sub">关掉就只剩风声</span></div>
       <div class="bk-act"><button class="btn" data-toggle="bgm">${st.bgm ? '开' : '关'}</button></div>
     </div>
+    <div class="bk-sec">显示与无障碍</div>
+    <div class="bk-row">
+      <div class="bk-name">字号 · ${textScaleName(st.textScale)}<span class="bk-sub">标准 / 大 / 特大；只换字，不动布局</span></div>
+      <div class="bk-act">${TEXT_SCALES.map((s) => `<button class="btn${st.textScale === s.id ? ' gold' : ''}" data-pano-scale="${s.id}">${s.name}</button>`).join('')}</div>
+    </div>
+    <div class="bk-row">
+      <div class="bk-name">高对比度<span class="bk-sub">正文纯白、面板纯黑、描边加亮</span></div>
+      <div class="bk-act"><button class="btn${st.highContrast ? ' gold' : ''}" data-pano-contrast>${st.highContrast ? '开' : '关'}</button></div>
+    </div>
+    <div class="bk-row">
+      <div class="bk-name">减少动效<span class="bk-sub">停掉雾、呼吸光与过场淡入</span></div>
+      <div class="bk-act"><button class="btn${st.reduceMotion ? ' gold' : ''}" data-pano-motion>${st.reduceMotion ? '开' : '关'}</button></div>
+    </div>
     <div class="bk-sec">这一世</div>
     <div class="row" style="margin-top:14px">
       <button class="btn" id="bk-wipe">重入轮回（清空存档）</button>
@@ -2576,6 +2662,27 @@ function openBook(note) {
     }
     openBook(`${k === 'bgm' ? '背景音乐' : '音效'}：${s[k] ? '开' : '关'}。`);
   }));
+  panelBody.querySelectorAll('[data-pano-scale]').forEach((b) => b.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.textScale = b.dataset.panoScale;
+    writeSettingsNow(s);
+    applyTextScale(s.textScale);
+    openBook(`字号调到「${textScaleName(s.textScale)}」。`);
+  }));
+  panelBody.querySelector('[data-pano-contrast]')?.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.highContrast = !s.highContrast;
+    writeSettingsNow(s);
+    applyContrast(s.highContrast);
+    openBook(s.highContrast ? '高对比度已打开。' : '高对比度已关闭。');
+  });
+  panelBody.querySelector('[data-pano-motion]')?.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.reduceMotion = !s.reduceMotion;
+    writeSettingsNow(s);
+    applyReduceMotion(s.reduceMotion);
+    openBook(s.reduceMotion ? '已关掉非必要动效。' : '动效已恢复。');
+  });
   document.getElementById('bk-wipe')?.addEventListener('click', () => {
     bookConfirm = 'wipe';
     openBook();

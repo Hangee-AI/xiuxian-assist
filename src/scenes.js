@@ -183,99 +183,21 @@ const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation',
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
-  SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, BACKUP_MAX, migrateSave,
+  SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
   backupCurrentSave, listBackups, removeBackup, recoverSaveIfNeeded, readCorrupt, clearCorrupt,
   parseSaveJSON, exportSaveText, tryWriteSave,
 } from './save-keys.js';
 import {
   SLOT_COUNT, readVisibleSlots, writeVisibleSlots, createSaveDesk,
 } from './saves.js';
-import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings, subscribeAudioSettings } from './audio-bus.js';
-const DEFAULT_SETTINGS = {
-  skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
-  difficulty: 'normal', quality: 'auto', textScale: 'normal', reduceMotion: false,
-  ...AUDIO_DEFAULTS,
-};
-const QUALITY_NAMES = { auto: '自动', high: '高', medium: '中', low: '低' };
-// K-11：可重绑的六个主要操作。默认键沿用原来的习惯，code 用 KeyboardEvent.code。
-const KEY_ACTIONS = [
-  { id: 'confirm', name: '确认 / 继续', def: 'Enter' },
-  { id: 'cancel', name: '取消 / 返回', def: 'Escape' },
-  { id: 'map', name: '舆图', def: 'KeyM' },
-  { id: 'bio', name: '人物', def: 'KeyC' },
-  { id: 'bag', name: '背包', def: 'KeyB' },
-  { id: 'break', name: '破境', def: 'KeyK' },
-];
-const KEY_DEFAULTS = Object.fromEntries(KEY_ACTIONS.map((a) => [a.id, a.def]));
-// 这些键被系统/玩法占着（数字选卡、N 静修、方向键、Tab 焦点），重绑时直接拒绝
-const KEY_RESERVED = new Set([
-  'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9',
-  'KeyN', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'Space',
-]);
-const KEY_NAMES = {
-  Enter: 'Enter', NumpadEnter: '小键盘 Enter', Escape: 'Esc', Space: '空格', Tab: 'Tab',
-  KeyM: 'M', KeyC: 'C', KeyB: 'B', KeyK: 'K', KeyJ: 'J', KeyQ: 'Q', KeyE: 'E', KeyR: 'R',
-  KeyF: 'F', KeyG: 'G', KeyH: 'H', KeyL: 'L', KeyP: 'P', KeyT: 'T', KeyU: 'U', KeyV: 'V',
-  KeyW: 'W', KeyX: 'X', KeyY: 'Y', KeyZ: 'Z', KeyA: 'A', KeyD: 'D', KeyI: 'I', KeyO: 'O',
-  KeyS: 'S',
-  F1: 'F1', F2: 'F2', F3: 'F3', F4: 'F4', F5: 'F5', F6: 'F6', F7: 'F7', F8: 'F8', F9: 'F9',
-  F10: 'F10', F11: 'F11', F12: 'F12',
-};
-const keyName = (code) => KEY_NAMES[code] || String(code || '').replace(/^(Key|Digit|Numpad)/, '');
-function readSettings() {
-  try {
-    const o = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-    return Object.assign({}, DEFAULT_SETTINGS, o && typeof o === 'object' ? o : {});
-  } catch { return Object.assign({}, DEFAULT_SETTINGS); }
-}
-function writeSettings(o) {
-  saveAudioSettings(o);
-}
-/* 标题页的字号档位：只放大/缩小正文与选项，布局不动 */
-function applyTextScale(v) {
-  const root = document.documentElement;
-  if (v === 'small' || v === 'normal' || v === 'large') root.dataset.fs = v;
-  else delete root.dataset.fs;
-}
-/* 减少动效：写 html[data-motion]，CSS 与系统 prefers-reduced-motion 同一套效果 */
-function applyReduceMotion(on) {
-  const root = document.documentElement;
-  if (on) root.dataset.motion = 'reduce';
-  else delete root.dataset.motion;
-}
-function motionReduced() {
-  const root = document.documentElement;
-  if (root.dataset.motion === 'reduce') return true;
-  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
-/* 当前键位：默认值 + 存档里改过的；非法值（小数点、被占用的键）退回默认 */
-function readKeymap() {
-  const saved = readSettings().keymap;
-  const out = Object.assign({}, KEY_DEFAULTS);
-  if (saved && typeof saved === 'object') {
-    for (const a of KEY_ACTIONS) {
-      const v = saved[a.id];
-      if (typeof v === 'string' && v && !KEY_RESERVED.has(v)) out[a.id] = v;
-    }
-  }
-  return out;
-}
-function keyActionOf(e) {
-  if (!e || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return null;
-  const map = readKeymap();
-  for (const a of KEY_ACTIONS) if (map[a.id] === e.code) return a.id;
-  // Esc 永远是取消（无障碍兜底）：重绑了也留着，免得有人把自己关在面板里
-  if (e.key === 'Escape') return 'cancel';
-  return null;
-}
-function applyQuality(v) {
-  const root = document.documentElement;
-  const body = document.body;
-  if (QUALITY_NAMES[v]) root.dataset.quality = v;
-  else delete root.dataset.quality;
-  body.classList.toggle('q-low', v === 'low');
-  body.classList.toggle('q-mid', v === 'medium');
-}
+import { audioLevels, subscribeAudioSettings } from './audio-bus.js';
+/* K-28：设置与无障碍统一到 src/settings.js，标题页 / 全景页 / 主体三处共用一份。 */
+import {
+  QUALITY_NAMES, TEXT_SCALES, textScaleName, textScaleK, readSettings, writeSettings,
+  applyAccessibility, applyTextScale, applyReduceMotion, applyContrast, applyQuality, motionReduced,
+  KEY_ACTIONS, keyName, readKeymap, keyActionOf, digitIndexOf, readDigitKeys,
+  DEFAULT_DIGITS, findKeyConflict, DIGIT_COUNT,
+} from './settings.js';
 /* K-27：玩家只见前 3 档；存储层仍保留第 4–9 项，兼容全景页旧槽位。 */
 function readSlots() { return readVisibleSlots(); }
 function writeSlots(a) {
@@ -349,9 +271,9 @@ if (FIRST_RUN_QS && !FIRST_RUN) {
     (!l0.gender || l0.gender === '未定');
   if (untouched) FIRST_RUN = true;
 }
-applyTextScale(readSettings().textScale);
-applyReduceMotion(readSettings().reduceMotion);
-applyQuality(readSettings().quality);
+/* K-28：字号 / 高对比度 / 减少动效 / 画质一次性落盘，
+   早于第一帧渲染，避免先按默认档闪一下。 */
+applyAccessibility(readSettings());
 // 难度只在一世开头定死；中途在命簿改的是「下一世」的难度，不能临渡劫前换
 if (NEW_LIFE) {
   state.life.difficulty = readSettings().difficulty;
@@ -5997,7 +5919,7 @@ function showEventCard(card, done, onCancel) {
       document.getElementById('ev-next').addEventListener('click', go);
       onKey = (e) => {
         const act = keyActionOf(e);
-        if (act === 'confirm' || act === 'cancel' || e.key === ' ') {
+        if (act === 'confirm' || act === 'interact' || act === 'cancel') {
           e.preventDefault();
           document.removeEventListener('keydown', onKey);
           go();
@@ -6021,7 +5943,7 @@ function showEventCard(card, done, onCancel) {
         closePanel();
         return;
       }
-      if (act === 'confirm') {
+      if (act === 'confirm' || act === 'interact') {
         e.preventDefault();
         const focused = document.activeElement && document.activeElement.closest
           ? document.activeElement.closest('[data-ev]')
@@ -6030,10 +5952,11 @@ function showEventCard(card, done, onCancel) {
         return;
       }
       if (opts.length < 2) return;
-      const n = Number(e.key);
-      if (Number.isInteger(n) && n >= 1 && n <= btns.length) {
+      // K-28：数字选卡可重绑；默认同时认主键盘 1–9 与小键盘 1–9
+      const n = digitIndexOf(e);
+      if (n >= 0 && n < btns.length) {
         e.preventDefault();
-        btns[n - 1].click();
+        btns[n].click();
         return;
       }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -7503,26 +7426,35 @@ function panelArchive(tab) {
       .map((k) => `<button class="btn ${(st.quality || 'auto') === k ? 'gold' : 'ghost'}" data-quality="${k}">${QUALITY_NAMES[k]}</button>`)
       .join('')}</div></div>`;
   const keysHtml = `<div class="craft-row"><div>
-      <b>按键</b><span>1–9 选项 · ↑↓ 移动 · N 静修一年 · 空格 确认 · 斗法：1–技能 / 空格 剑击 · Esc 一定收面板</span>
+      <b>按键</b><span>1–9 选项（可重绑） · ↑↓ 移动 · N 静修一年 · Enter 确认 / 空格 推进 · 斗法：1–技能 / 空格 剑击 · Esc 一定收面板</span>
     </div></div>`;
-  // K-11：字号三档 + 减少动效（真的停）+ 六个主要操作可重绑
-  const TS = [['small', '小'], ['normal', '常'], ['large', '大']];
-  const tsName = (TS.find((x) => x[0] === (st.textScale || 'normal')) || TS[1])[1];
+  // K-28：字号三档（标准 / 大 / 特大）+ 高对比度 + 减少动效 + 主要操作与数字选卡可重绑
+  const tsName = textScaleName(st.textScale);
   const textScaleHtml = `<div class="craft-row"><div>
-      <b>字号 · ${tsName}</b><span>正文 17px 起，三档都压在 16px 以上；只换字，不动布局</span>
-    </div><div style="display:flex;gap:6px;flex-wrap:wrap">${TS
-      .map(([k, n]) => `<button class="btn ${(st.textScale || 'normal') === k ? 'gold' : 'ghost'}" data-tscale="${k}">${n}</button>`)
+      <b>字号 · ${tsName}</b><span>标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局</span>
+    </div><div style="display:flex;gap:6px;flex-wrap:wrap">${TEXT_SCALES
+      .map((s) => `<button class="btn ${st.textScale === s.id ? 'gold' : 'ghost'}" data-tscale="${s.id}">${s.name}</button>`)
       .join('')}</div></div>`;
+  const contrastHtml = `<div class="craft-row"><div>
+      <b>高对比度 · ${st.highContrast ? '开' : '关'}</b><span>正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局</span>
+    </div><button class="btn ${st.highContrast ? 'gold' : 'ghost'}" data-contrast-toggle="1">${st.highContrast ? '开' : '关'}</button></div>`;
   const motionHtml = `<div class="craft-row"><div>
       <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
     </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
   const km = readKeymap();
-  const keymapHtml = `<div class="bio-sec">键位 · 六个主要操作</div>
-    <div class="panel-text" style="opacity:.6">点右边那枚键，再按一个新键。数字键选卡、N 静修、方向键与 Tab 留给系统；Esc 始终能收面板。</div>
+  const dk = readDigitKeys() || DEFAULT_DIGITS;
+  const keymapHtml = `<div class="bio-sec">键位 · 主要操作</div>
+    <div class="panel-text" style="opacity:.6">点右边那枚键，再按一个新键。N 静修、方向键与 Tab 留给系统；Esc 始终能收面板。</div>
     ${KEY_ACTIONS.map((a) => `<div class="craft-row"><div>
       <b>${a.name}</b><span>默认 ${keyName(a.def)}</span>
     </div><button class="btn ghost" data-kbind="${a.id}">${keyName(km[a.id])}</button></div>`).join('')}
-    <button class="btn ghost" data-kreset="1">恢复默认键位</button>`;
+    <button class="btn ghost" data-kreset="1">恢复默认键位</button>
+    <div class="bio-sec">键位 · 数字选卡</div>
+    <div class="panel-text" style="opacity:.6">默认主键盘 1–9 与小键盘 1–9 都能选；改了一颗，就按你改的这一组来，最多 ${DIGIT_COUNT} 颗。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+      ${dk.map((code, i) => `<button class="btn ghost" data-dbind="${i}">${i + 1} · ${keyName(code)}</button>`).join('')}
+    </div>
+    <button class="btn ghost" data-dreset="1">数字键恢复 1–9</button>`;
   const diffHtml = `<div class="bio-sec">难度 · 下一世生效</div>
     <div class="panel-text" style="opacity:.5">本世是「${w.diffName}」。改了不会立刻改寿元，免得临渡劫前换简单。</div>
     ${life.DIFFICULTIES.map((d) => `<div class="craft-row"><div>
@@ -7603,6 +7535,7 @@ function panelArchive(tab) {
     <button class="btn ghost" id="ar-wipe">重入轮回（清空存档）</button>`;
   const settingsBody = `
     ${textScaleHtml}
+    ${contrastHtml}
     ${motionHtml}
     <div class="bio-sec">存档 · 三档 / 自动备份 / 导出导入</div>
     <div class="panel-text">手动存到三个档位，或从自动备份恢复；导出的纯 JSON 可换设备接回。坏档时开场会自动尝试备份与档位。</div>
@@ -7957,16 +7890,23 @@ function bindArchive() {
     applyQuality(st.quality);
     refresh(`画质调到「${QUALITY_NAMES[st.quality]}」。`);
   }));
-  // K-11：字号 / 减少动效 / 键位重绑
-  const TS_NAME = { small: '小', normal: '常', large: '大' };
+  // K-28：字号 / 高对比度 / 减少动效 / 键位与数字选卡重绑
   panelRoot.querySelectorAll('[data-tscale]').forEach((b) => b.addEventListener('click', () => {
     const st = readSettings();
     st.textScale = b.dataset.tscale;
     writeSettings(st);
     applyTextScale(st.textScale);
-    refresh(`字号调到「${TS_NAME[st.textScale] || '常'}」，正文约 ${Math.round(17 * (st.textScale === 'small' ? 0.96 : st.textScale === 'large' ? 1.15 : 1))}px。`);
+    refresh(`字号调到「${textScaleName(st.textScale)}」，正文约 ${Math.round(17 * textScaleK(st.textScale))}px。`);
     panelRoot.querySelector(`[data-tscale="${st.textScale}"]`)?.focus({ preventScroll: true });
   }));
+  panelRoot.querySelector('[data-contrast-toggle]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.highContrast = !st.highContrast;
+    writeSettings(st);
+    applyContrast(st.highContrast);
+    refresh(st.highContrast ? '高对比度已打开：正文纯白、面板纯黑。' : '高对比度已关闭。');
+    panelRoot.querySelector('[data-contrast-toggle]')?.focus({ preventScroll: true });
+  });
   panelRoot.querySelector('[data-motion-toggle]')?.addEventListener('click', () => {
     const st = readSettings();
     st.reduceMotion = !st.reduceMotion;
@@ -7986,14 +7926,17 @@ function bindArchive() {
       document.removeEventListener('keydown', onKey, true);
       if (e.key === 'Escape') { refresh('没有改键。'); return; }
       const code = e.code;
-      if (!code || KEY_RESERVED.has(code)) {
-        refresh(`「${keyName(code) || '这个键'}」留给系统（数字选卡 / N / 方向键 / Tab），换一个。`);
+      const st = readSettings();
+      const conflict = findKeyConflict(code, { ignoreAction: id, settings: st });
+      if (conflict) {
+        const why = conflict.type === 'action'
+          ? `已经给了「${conflict.action.name}」`
+          : conflict.type === 'digit'
+            ? `已经是数字选卡的第 ${conflict.index + 1} 颗`
+            : '留给系统（Esc / N 静修 / 方向键 / Tab / 空格）';
+        refresh(`「${keyName(code) || '这个键'}」${why}，换一个。`);
         return;
       }
-      const cur = readKeymap();
-      const other = KEY_ACTIONS.find((a) => a.id !== id && cur[a.id] === code);
-      if (other) { refresh(`「${keyName(code)}」已经给了「${other.name}」，换一个。`); return; }
-      const st = readSettings();
       st.keymap = Object.assign({}, st.keymap || {}, { [id]: code });
       writeSettings(st);
       refresh(`「${act.name}」改成 ${keyName(code)}。`);
@@ -8007,6 +7950,43 @@ function bindArchive() {
     writeSettings(st);
     refresh('键位已恢复默认。');
     panelRoot.querySelector('[data-kreset]')?.focus({ preventScroll: true });
+  });
+  panelRoot.querySelectorAll('[data-dbind]').forEach((b) => b.addEventListener('click', () => {
+    const idx = Number(b.dataset.dbind);
+    b.textContent = '按键…';
+    b.classList.add('gold');
+    const onKey = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      document.removeEventListener('keydown', onKey, true);
+      if (e.key === 'Escape') { refresh('没有改键。'); return; }
+      const code = e.code;
+      const st = readSettings();
+      const conflict = findKeyConflict(code, { ignoreDigit: idx, settings: st });
+      if (conflict) {
+        const why = conflict.type === 'action'
+          ? `已经给了「${conflict.action.name}」`
+          : conflict.type === 'digit'
+            ? `已经是数字选卡的第 ${conflict.index + 1} 颗`
+            : '留给系统（Esc / N 静修 / 方向键 / Tab / 空格）';
+        refresh(`「${keyName(code) || '这个键'}」${why}，换一个。`);
+        return;
+      }
+      const cur = (readDigitKeys(st) || DEFAULT_DIGITS).slice();
+      cur[idx] = code;
+      st.digits = cur;
+      writeSettings(st);
+      refresh(`数字键 ${idx + 1} 改成 ${keyName(code)}。`);
+      panelRoot.querySelector(`[data-dbind="${idx}"]`)?.focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', onKey, true);
+  }));
+  panelRoot.querySelector('[data-dreset]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.digits = null;
+    writeSettings(st);
+    refresh('数字键恢复 1–9（含小键盘）。');
+    panelRoot.querySelector('[data-dreset]')?.focus({ preventScroll: true });
   });
   panelRoot.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('click', () => {
     const st = readSettings();
