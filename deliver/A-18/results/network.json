@@ -1,0 +1,189 @@
+{
+  "measuredAt": "2026-12-16T15:37:10.423Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "note": "Weak network 用 CDP Network.emulateNetworkConditions；本容器基线 egress 约 0.1–0.3MB/s，4G 档也受容器出口带宽上限约束；离线判定看 SW/Cache Storage 与重载结果。",
+  "rows": [
+    {
+      "scenario": "offline_title_reload",
+      "profile": "offline",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "transferKB": null,
+      "result": "FAIL",
+      "detail": "{\"swRegistrations\":0,\"swController\":false,\"cacheKeys\":[],\"offUrl\":\"chrome-error://chromewebdata/\",\"offTitle\":\"xiuxian1-a10.pages.dev\",\"offBody\":\"按空格键即可开始游戏\\n\\n请试试以下办法：\\n\\n检查网线、调制解调器和路由器\\n重新连接到 Wi-Fi 网络\\nERR_INTERNET_DISCONNECTED\"}"
+    },
+    {
+      "scenario": "offline_click_start",
+      "profile": "offline",
+      "page": "title→scenes",
+      "ready": true,
+      "timedOut": false,
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "transferKB": null,
+      "result": "FAIL",
+      "detail": "{\"clicked\":true,\"url\":\"chrome-error://chromewebdata/\",\"title\":\"xiuxian1-a10.pages.dev\",\"bodyText\":\"按空格键即可开始游戏\\n\\n请试试以下办法：\\n\\n检查网线、调制解调器和路由器\\n重新连接到 Wi-Fi 网络\\nERR_INTERNET_DISCONNECTED\",\"hasHud\":false,\"hasFirstRun\":false}"
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 2596,
+      "lcp": 8636,
+      "dcl": 2474,
+      "load": 9747,
+      "transferKB": 2095,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"常规 4G（20ms / 4Mbps / 3Mbps）\",\"elapsedMs\":12262,\"resourceCount\":6,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "scenes",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 956,
+      "lcp": 5344,
+      "dcl": 5267,
+      "load": 23183,
+      "transferKB": 4355,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"常规 4G（20ms / 4Mbps / 3Mbps）\",\"elapsedMs\":25694,\"resourceCount\":24,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 2104,
+      "lcp": 2432,
+      "dcl": 2271,
+      "load": 16219,
+      "transferKB": 2083,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"Fast 3G（562.5ms / 1.6Mbps / 750kbps）\",\"elapsedMs\":18729,\"resourceCount\":6,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "scenes",
+      "ready": false,
+      "timedOut": true,
+      "fcp": 1064,
+      "lcp": 10348,
+      "dcl": 10252,
+      "load": 0,
+      "transferKB": 3973,
+      "result": "TIMEOUT",
+      "detail": "{\"label\":\"Fast 3G（562.5ms / 1.6Mbps / 750kbps）\",\"elapsedMs\":47653,\"resourceCount\":22,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_slow3g",
+      "profile": "slow3g",
+      "page": "title",
+      "ready": false,
+      "timedOut": true,
+      "fcp": 4824,
+      "lcp": 5192,
+      "dcl": 5043,
+      "load": 0,
+      "transferKB": 237,
+      "result": "TIMEOUT",
+      "detail": "{\"label\":\"Slow 3G（2000ms / 400kbps / 400kbps）\",\"elapsedMs\":27503,\"resourceCount\":4,\"errors\":0}"
+    }
+  ],
+  "detail": {
+    "preOffline": {
+      "title": "灵墟 · 仙途",
+      "url": "https://xiuxian1-a10.pages.dev/",
+      "swController": false,
+      "swRegistrations": 0,
+      "cacheStorageKeys": []
+    },
+    "offlineReload": {
+      "url": "chrome-error://chromewebdata/",
+      "title": "xiuxian1-a10.pages.dev",
+      "readyState": "complete",
+      "bodyText": "按空格键即可开始游戏\n\n请试试以下办法：\n\n检查网线、调制解调器和路由器\n重新连接到 Wi-Fi 网络\nERR_INTERNET_DISCONNECTED",
+      "hasApp": false
+    },
+    "offlineNav": {
+      "url": "chrome-error://chromewebdata/",
+      "title": "xiuxian1-a10.pages.dev",
+      "bodyText": "按空格键即可开始游戏\n\n请试试以下办法：\n\n检查网线、调制解调器和路由器\n重新连接到 Wi-Fi 网络\nERR_INTERNET_DISCONNECTED",
+      "hasHud": false,
+      "hasFirstRun": false
+    },
+    "weakProfiles": {
+      "4g": {
+        "title": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 12253,
+          "navError": null,
+          "fcp": 2596,
+          "dcl": 2474,
+          "load": 9747,
+          "transferKB": 2095,
+          "errors": []
+        },
+        "scenes": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 25687,
+          "navError": null,
+          "fcp": 956,
+          "dcl": 5267,
+          "load": 23183,
+          "transferKB": 4355,
+          "errors": []
+        }
+      },
+      "fast3g": {
+        "title": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 18726,
+          "navError": null,
+          "fcp": 2104,
+          "dcl": 2271,
+          "load": 16219,
+          "transferKB": 2083,
+          "errors": []
+        },
+        "scenes": {
+          "ready": false,
+          "timedOut": true,
+          "ms": 47651,
+          "navError": null,
+          "fcp": 1064,
+          "dcl": 10252,
+          "load": 0,
+          "transferKB": 3973,
+          "errors": []
+        }
+      },
+      "slow3g": {
+        "title": {
+          "ready": false,
+          "timedOut": true,
+          "ms": 27501,
+          "navError": null,
+          "fcp": 4824,
+          "dcl": 5043,
+          "load": 0,
+          "transferKB": 237,
+          "errors": []
+        }
+      }
+    }
+  }
+}

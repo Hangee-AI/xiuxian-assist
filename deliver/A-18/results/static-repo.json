@@ -1,0 +1,214 @@
+{
+  "checkedAt": "2026-12-16T15:02:40.294Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "git": {
+    "head": "476da2c1bbc34a0b4b2b910e62c0ed839a564645",
+    "branch": "main",
+    "lastLog": "476da2c 2026-12-16 22:38:00 +0800 docs(proposal): 风回原→3D 御剑云游 + 后山秘境合并方案与工期估算（参考《一剑山海》实测拆解）"
+  },
+  "env": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.4",
+    "browserPath": "/opt/google/chrome/chrome",
+    "browserVersion": {
+      "product": "Chrome/157.0.8103.38",
+      "revision": "@a733b5afbb3ba618844ff8876b89ad1a774b2f18",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "buildArtifacts": {
+    "dist": {
+      "bytes": 0,
+      "files": 0,
+      "exists": false
+    },
+    "distShare": {
+      "bytes": 0,
+      "files": 0,
+      "exists": false
+    },
+    "publicDir": {
+      "bytes": 0,
+      "files": 0,
+      "exists": false
+    },
+    "publicAssets": {
+      "bytes": 0,
+      "files": 0,
+      "exists": false
+    },
+    "assetsDir": {
+      "bytes": 0,
+      "files": 0,
+      "exists": false
+    },
+    "nodeModules": false,
+    "distPresent": false,
+    "assetsPresent": false,
+    "statusNote": "BLOCKED：clone 无 dist/、无 public/assets/、无 assets/、无 node_modules；静态 dist 包体无法在本快照测量（按任务卡标 BLOCKED，不编造数值；需在完整工作区 npm run build:all 后复测）"
+  },
+  "repoDirs": {
+    "src": {
+      "bytes": 7124994,
+      "files": 207,
+      "exists": true
+    },
+    "docs": {
+      "bytes": 42774415,
+      "files": 448,
+      "exists": true
+    },
+    "scripts": {
+      "bytes": 1409870,
+      "files": 344,
+      "exists": true
+    },
+    "desktop": {
+      "bytes": 11982,
+      "files": 2,
+      "exists": true
+    },
+    "deliver": {
+      "bytes": 102540,
+      "files": 5,
+      "exists": true
+    }
+  },
+  "htmlFiles": [
+    {
+      "name": "abyss.html",
+      "bytes": 43526
+    },
+    {
+      "name": "backhill.html",
+      "bytes": 55223
+    },
+    {
+      "name": "dungeon.html",
+      "bytes": 1465070
+    },
+    {
+      "name": "index.html",
+      "bytes": 15626
+    },
+    {
+      "name": "model.html",
+      "bytes": 947
+    },
+    {
+      "name": "panorama.html",
+      "bytes": 49951
+    },
+    {
+      "name": "petal.html",
+      "bytes": 466
+    },
+    {
+      "name": "petal2d.html",
+      "bytes": 23413
+    },
+    {
+      "name": "scenes.html",
+      "bytes": 189409
+    },
+    {
+      "name": "secret-realm.html",
+      "bytes": 24867
+    },
+    {
+      "name": "shijing.html",
+      "bytes": 39894
+    },
+    {
+      "name": "viewer.html",
+      "bytes": 1173
+    },
+    {
+      "name": "walk.html",
+      "bytes": 7843
+    }
+  ],
+  "keySrc": [
+    {
+      "path": "src/scenes.js",
+      "bytes": 478261,
+      "files": 1,
+      "exists": true
+    },
+    {
+      "path": "src/life.js",
+      "bytes": 539842,
+      "files": 1,
+      "exists": true
+    },
+    {
+      "path": "src/pano.js",
+      "bytes": 128212,
+      "files": 1,
+      "exists": true
+    },
+    {
+      "path": "src/shijing",
+      "bytes": 215168,
+      "files": 7,
+      "exists": true
+    },
+    {
+      "path": "src/abyss",
+      "bytes": 434087,
+      "files": 14,
+      "exists": true
+    },
+    {
+      "path": "src/backhill",
+      "bytes": 471235,
+      "files": 1,
+      "exists": true
+    },
+    {
+      "path": "src/petal",
+      "bytes": 147511,
+      "files": 11,
+      "exists": true
+    },
+    {
+      "path": "src/petal3d",
+      "bytes": 538790,
+      "files": 28,
+      "exists": true
+    },
+    {
+      "path": "src/jindeng",
+      "bytes": 1329732,
+      "files": 3,
+      "exists": true
+    },
+    {
+      "path": "src/secret-realm",
+      "bytes": 378601,
+      "files": 7,
+      "exists": true
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 51928,
+      "files": 1,
+      "exists": true
+    }
+  ],
+  "srcExt": {
+    ".js": 205,
+    ".html": 1,
+    ".css": 1
+  },
+  "viteConfig": "import { defineConfig } from 'vite';\n\n// 4399 这类平台通常把游戏挂在子目录（/xxx/yyy/）下，绝对根路径 /assets/... 会 404\nexport default defineConfig({\n  base: './',\n});\n",
+  "scanCommands": [
+    "du -sb dist dist/assets dist-share 2>/dev/null",
+    "find dist -type f | wc -l",
+    "find dist -type f -printf \"%s %p\\n\" | sort -nr | head -20",
+    "du -sh dist/assets/* dist-share/assets/* 2>/dev/null | sort -h"
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "generatedAt": "2026-12-16T16:00:04.065Z",
+  "baseline": {
+    "head": "476da2c1bbc34a0b4b2b910e62c0ed839a564645",
+    "branch": "main",
+    "lastLog": "476da2c 2026-12-16 22:38:00 +0800 docs(proposal): 风回原→3D 御剑云游 + 后山秘境合并方案与工期估算（参考《一剑山海》实测拆解）"
+  },
+  "env": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.4",
+    "browserPath": "/opt/google/chrome/chrome",
+    "browserVersion": {
+      "product": "Chrome/157.0.8103.38",
+      "revision": "@a733b5afbb3ba618844ff8876b89ad1a774b2f18",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "liveBase": "https://xiuxian1-a10.pages.dev",
+  "tasks": [
+    "static",
+    "first",
+    "bundle",
+    "fps",
+    "matrix",
+    "network",
+    "soak"
+  ],
+  "static": {
+    "distPresent": false,
+    "assetsPresent": false,
+    "blocked": true,
+    "note": "BLOCKED：clone 无 dist/、无 public/assets/、无 assets/、无 node_modules；静态 dist 包体无法在本快照测量（按任务卡标 BLOCKED，不编造数值；需在完整工作区 npm run build:all 后复测）"
+  },
+  "firstScreen": {
+    "title@1440x900": {
+      "cold_runs": 2,
+      "fcp_median": 1080,
+      "fcp_min": 916,
+      "fcp_max": 1244,
+      "lcp_median": 1286,
+      "dcl_median": 1149,
+      "load_median": 11851.5,
+      "transferKB_median": 2094,
+      "decodedKB_median": 2150,
+      "resourceCount_median": 6,
+      "warm_fcp": 740,
+      "warm_dcl": 596,
+      "warm_load": 809,
+      "error_runs": 0
+    },
+    "title@1920x1080": {
+      "cold_runs": 2,
+      "fcp_median": 1896,
+      "fcp_min": 1176,
+      "fcp_max": 2616,
+      "lcp_median": 19838,
+      "dcl_median": 1694.5,
+      "load_median": 26799,
+      "transferKB_median": 2095,
+      "decodedKB_median": 2151,
+      "resourceCount_median": 6,
+      "warm_fcp": 1228,
+      "warm_dcl": 1166,
+      "warm_load": 1343,
+      "error_runs": 0
+    },
+    "title@390x844": {
+      "cold_runs": 2,
+      "fcp_median": 1658,
+      "fcp_min": 1008,
+      "fcp_max": 2308,
+      "lcp_median": 6642,
+      "dcl_median": 1478.5,
+      "load_median": 19172.5,
+      "transferKB_median": 2095,
+      "decodedKB_median": 2151,
+      "resourceCount_median": 6,
+      "warm_fcp": 644,
+      "warm_dcl": 595,
+      "warm_load": 830,
+      "error_runs": 0
+    },
+    "scenes@1440x900": {
+      "cold_runs": 2,
+      "fcp_median": 766,
+      "fcp_min": 612,
+      "fcp_max": 920,
+      "lcp_median": 6254,
+      "dcl_median": 6170,
+      "load_median": 26378.5,
+      "transferKB_median": 4355,
+      "decodedKB_median": 8187,
+      "resourceCount_median": 24,
+      "warm_fcp": 1116,
+      "warm_dcl": 1224,
+      "warm_load": 1398,
+      "error_runs": 0
+    },
+    "scenes@1920x1080": {
+      "cold_runs": 2,
+      "fcp_median": 2060,
+      "fcp_min": 1212,
+      "fcp_max": 2908,
+      "lcp_median": 22740,
+      "dcl_median": 22632,
+      "load_median": 0,
+      "transferKB_median": 2986,
+      "decodedKB_median": 6820.5,
+      "resourceCount_median": 14.5,
+      "warm_fcp": 2112,
+      "warm_dcl": 2641,
+      "warm_load": 3552,
+      "error_runs": 0
+    },
+    "scenes@390x844": {
+      "cold_runs": 2,
+      "fcp_median": 730,
+      "fcp_min": 676,
+      "fcp_max": 784,
+      "lcp_median": 7126,
+      "dcl_median": 7078,
+      "load_median": 27672,
+      "transferKB_median": 4355,
+      "decodedKB_median": 8187,
+      "resourceCount_median": 24,
+      "warm_fcp": 1000,
+      "warm_dcl": 1168,
+      "warm_load": 1353,
+      "error_runs": 0
+    }
+  },
+  "bundle": {
+    "perPage": [
+      {
+        "page": "title",
+        "resourceCount": 6,
+        "transferKB": 2080,
+        "decodedKB": 2137,
+        "errors": 0
+      },
+      {
+        "page": "scenes",
+        "resourceCount": 24,
+        "transferKB": 4355,
+        "decodedKB": 8187,
+        "errors": 0
+      },
+      {
+        "page": "shijing",
+        "resourceCount": 2,
+        "transferKB": 1812,
+        "decodedKB": 3820,
+        "errors": 0
+      },
+      {
+        "page": "panorama",
+        "resourceCount": 3,
+        "transferKB": 1410,
+        "decodedKB": 4216,
+        "errors": 0
+      },
+      {
+        "page": "dungeon",
+        "resourceCount": 83,
+        "transferKB": 1012,
+        "decodedKB": 1018,
+        "errors": 1
+      },
+      {
+        "page": "petal2d",
+        "resourceCount": 2,
+        "transferKB": 1142,
+        "decodedKB": 1192,
+        "errors": 0
+      }
+    ],
+    "union": {
+      "count": 118,
+      "transferKB": 9578,
+      "decodedKB": 18337
+    },
+    "discoveredAssets": {
+      "count": 20,
+      "totalBytes": 9717391,
+      "missing": 0
+    }
+  },
+  "fps": [
+    {
+      "page": "title",
+      "viewport": "1440x900",
+      "avgFps": 32.7,
+      "p50": 33.3,
+      "p95": 33.4,
+      "over33ms": 29,
+      "over50ms": 0,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "scenes",
+      "viewport": "1440x900",
+      "avgFps": 60.1,
+      "p50": 16.7,
+      "p95": 16.7,
+      "over33ms": 0,
+      "over50ms": 0,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "shijing",
+      "viewport": "1440x900",
+      "avgFps": 0.2,
+      "p50": 4349.8,
+      "p95": 4383.2,
+      "over33ms": 3,
+      "over50ms": 3,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "title",
+      "viewport": "1920x1080",
+      "avgFps": 25.5,
+      "p50": 33.4,
+      "p95": 83.3,
+      "over33ms": 79,
+      "over50ms": 17,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "scenes",
+      "viewport": "1920x1080",
+      "avgFps": 60.1,
+      "p50": 16.7,
+      "p95": 16.7,
+      "over33ms": 0,
+      "over50ms": 0,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "shijing",
+      "viewport": "1920x1080",
+      "avgFps": 0.2,
+      "p50": 6533.1,
+      "p95": 6549.7,
+      "over33ms": 2,
+      "over50ms": 2,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "title",
+      "viewport": "390x844",
+      "avgFps": 60.1,
+      "p50": 16.7,
+      "p95": 16.7,
+      "over33ms": 0,
+      "over50ms": 0,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "scenes",
+      "viewport": "390x844",
+      "avgFps": 60.1,
+      "p50": 16.7,
+      "p95": 16.8,
+      "over33ms": 0,
+      "over50ms": 0,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "page": "shijing",
+      "viewport": "390x844",
+      "avgFps": 1.5,
+      "p50": 683.3,
+      "p95": 700.1,
+      "over33ms": 15,
+      "over50ms": 15,
+      "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "matrix": [
+    {
+      "page": "title",
+      "viewport": "1440x900",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 7,
+      "offscreenCount": 0
+    },
+    {
+      "page": "scenes",
+      "viewport": "1440x900",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 29,
+      "offscreenCount": 10
+    },
+    {
+      "page": "shijing",
+      "viewport": "1440x900",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 9,
+      "offscreenCount": 0
+    },
+    {
+      "page": "title",
+      "viewport": "1920x1080",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 7,
+      "offscreenCount": 0
+    },
+    {
+      "page": "scenes",
+      "viewport": "1920x1080",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 11,
+      "offscreenCount": 0
+    },
+    {
+      "page": "shijing",
+      "viewport": "1920x1080",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 9,
+      "offscreenCount": 0
+    },
+    {
+      "page": "title",
+      "viewport": "390x844",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 7,
+      "offscreenCount": 0
+    },
+    {
+      "page": "scenes",
+      "viewport": "390x844",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 8,
+      "offscreenCount": 0
+    },
+    {
+      "page": "shijing",
+      "viewport": "390x844",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 9,
+      "offscreenCount": 0
+    },
+    {
+      "page": "title",
+      "viewport": "2560x1440",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 7,
+      "offscreenCount": 0
+    },
+    {
+      "page": "scenes",
+      "viewport": "2560x1440",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 9,
+      "offscreenCount": 0
+    },
+    {
+      "page": "shijing",
+      "viewport": "2560x1440",
+      "overflowX": 0,
+      "overlapCount": 0,
+      "smallTapCount": 9,
+      "offscreenCount": 0
+    }
+  ],
+  "network": [
+    {
+      "scenario": "offline_title_reload",
+      "profile": "offline",
+      "page": "title",
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "result": "FAIL",
+      "timedOut": false
+    },
+    {
+      "scenario": "offline_click_start",
+      "profile": "offline",
+      "page": "title→scenes",
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "result": "FAIL",
+      "timedOut": false
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "title",
+      "fcp": 2596,
+      "dcl": 2474,
+      "load": 9747,
+      "result": "PASS(≤3s)",
+      "timedOut": false
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "scenes",
+      "fcp": 956,
+      "dcl": 5267,
+      "load": 23183,
+      "result": "PASS(≤3s)",
+      "timedOut": false
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "title",
+      "fcp": 2104,
+      "dcl": 2271,
+      "load": 16219,
+      "result": "PASS(≤3s)",
+      "timedOut": false
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "scenes",
+      "fcp": 1064,
+      "dcl": 10252,
+      "load": 0,
+      "result": "TIMEOUT",
+      "timedOut": true
+    },
+    {
+      "scenario": "weak_slow3g",
+      "profile": "slow3g",
+      "page": "title",
+      "fcp": 4824,
+      "dcl": 5043,
+      "load": 0,
+      "result": "TIMEOUT",
+      "timedOut": true
+    }
+  ],
+  "soak": {
+    "actualSeconds": 3600.1,
+    "samples": 61,
+    "actions": 235,
+    "errorCount": 0,
+    "heapUsedMB": {
+      "min": 10.08,
+      "max": 12.11,
+      "first": 10.08,
+      "last": 11.52,
+      "mean": 11.26
+    },
+    "heapTotalMB": {
+      "min": 10.84,
+      "max": 17.17,
+      "first": 10.84,
+      "last": 14.17,
+      "mean": 13.62
+    },
+    "jsHeapCdpMB": {
+      "min": 5.72,
+      "max": 7.74,
+      "first": 5.72,
+      "last": 7.17,
+      "mean": 6.91
+    },
+    "nodes": {
+      "min": 523,
+      "max": 1097,
+      "first": 523,
+      "last": 674,
+      "mean": 684.27
+    },
+    "listeners": {
+      "min": 114,
+      "max": 187,
+      "first": 114,
+      "last": 141,
+      "mean": 137.85
+    },
+    "documents": {
+      "min": 1,
+      "max": 1,
+      "first": 1,
+      "last": 1,
+      "mean": 1
+    }
+  }
+}

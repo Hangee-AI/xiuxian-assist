@@ -1,0 +1,14 @@
+{
+  "measuredAt": "2026-12-16T15:38:07.765Z",
+  "root": "/workspace/xiuxian-assist",
+  "budgetBytes": 419430400,
+  "targets": {},
+  "missing": [
+    "dist",
+    "dist-share",
+    "public/assets",
+    "assets"
+  ],
+  "blocked": true,
+  "note": "BLOCKED：未找到 dist/、dist-share/、public/assets/ 或 assets/。请在有素材的完整工作区执行 npm run build:all 后再跑本脚本。"
+}

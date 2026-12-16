@@ -1,0 +1,49 @@
+{
+  "url": "https://xiuxian1-a10.pages.dev/scenes?first=1",
+  "start_utc": "2026-12-16T14:58:37+00:00",
+  "end_utc": "2026-12-16T15:58:37+00:00",
+  "planned_minutes": 60.0,
+  "actual_seconds": 3600.1,
+  "samples": 61,
+  "actions": 235,
+  "errors": [],
+  "error_count": 0,
+  "first_sample": {
+    "elapsed_min": 0.0,
+    "ts_utc": "2026-12-16T14:58:54+00:00",
+    "heap_used_mb": 12.07,
+    "heap_total_mb": 14.75,
+    "js_heap_cdp_mb": 6.31,
+    "nodes": 1290,
+    "listeners": 181,
+    "documents": 7,
+    "layouts": 46,
+    "layout_dur_ms": 32.0,
+    "recalc_styles": 278,
+    "year": null,
+    "hp": null,
+    "events_done": {},
+    "actions": 0,
+    "errors": 0
+  },
+  "last_sample": {
+    "elapsed_min": 60.0,
+    "ts_utc": "2026-12-16T15:58:37+00:00",
+    "heap_used_mb": 11.52,
+    "heap_total_mb": 14.17,
+    "js_heap_cdp_mb": 7.17,
+    "nodes": 674,
+    "listeners": 141,
+    "documents": 1,
+    "layouts": 41036,
+    "layout_dur_ms": 4092.5,
+    "recalc_styles": 192592,
+    "year": null,
+    "hp": null,
+    "events_done": {
+      "gate": true
+    },
+    "actions": 235,
+    "errors": 0
+  }
+}

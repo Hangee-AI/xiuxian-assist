@@ -1,0 +1,8 @@
+scenario,profile,page,ready,timedOut,fcp,lcp,dcl,load,transferKB,result,detail
+offline_title_reload,offline,title,true,false,,,,,,FAIL,"{""swRegistrations"":0,""swController"":false,""cacheKeys"":[],""offUrl"":""chrome-error://chromewebdata/"",""offTitle"":""xiuxian1-a10.pages.dev"",""offBody"":""按空格键即可开始游戏\n\n请试试以下办法：\n\n检查网线、调制解调器和路由器\n重新连接到 Wi-Fi 网络\nERR_INTERNET_DISCONNECTED""}"
+offline_click_start,offline,title→scenes,true,false,,,,,,FAIL,"{""clicked"":true,""url"":""chrome-error://chromewebdata/"",""title"":""xiuxian1-a10.pages.dev"",""bodyText"":""按空格键即可开始游戏\n\n请试试以下办法：\n\n检查网线、调制解调器和路由器\n重新连接到 Wi-Fi 网络\nERR_INTERNET_DISCONNECTED"",""hasHud"":false,""hasFirstRun"":false}"
+weak_4g,4g,title,true,false,2596,8636,2474,9747,2095,PASS(≤3s),"{""label"":""常规 4G（20ms / 4Mbps / 3Mbps）"",""elapsedMs"":12262,""resourceCount"":6,""errors"":0}"
+weak_4g,4g,scenes,true,false,956,5344,5267,23183,4355,PASS(≤3s),"{""label"":""常规 4G（20ms / 4Mbps / 3Mbps）"",""elapsedMs"":25694,""resourceCount"":24,""errors"":0}"
+weak_fast3g,fast3g,title,true,false,2104,2432,2271,16219,2083,PASS(≤3s),"{""label"":""Fast 3G（562.5ms / 1.6Mbps / 750kbps）"",""elapsedMs"":18729,""resourceCount"":6,""errors"":0}"
+weak_fast3g,fast3g,scenes,false,true,1064,10348,10252,0,3973,TIMEOUT,"{""label"":""Fast 3G（562.5ms / 1.6Mbps / 750kbps）"",""elapsedMs"":47653,""resourceCount"":22,""errors"":0}"
+weak_slow3g,slow3g,title,false,true,4824,5192,5043,0,237,TIMEOUT,"{""label"":""Slow 3G（2000ms / 400kbps / 400kbps）"",""elapsedMs"":27503,""resourceCount"":4,""errors"":0}"

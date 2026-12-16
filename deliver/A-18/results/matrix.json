@@ -1,0 +1,1951 @@
+{
+  "measuredAt": "2026-12-16T15:47:52.469Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "rows": [
+    {
+      "page": "title",
+      "label": "标题页",
+      "viewport": "1440x900",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "interactiveCount": 9,
+      "smallTapCount": 7,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "menu-dungeon",
+          "cls": "",
+          "text": "剑狱残卷",
+          "w": 60,
+          "h": 25,
+          "x": 130,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 90,
+          "h": 25,
+          "x": 190,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 59,
+          "h": 25,
+          "x": 280,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 59,
+          "h": 25,
+          "x": 339,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 59,
+          "h": 25,
+          "x": 398,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 59,
+          "h": 25,
+          "x": 458,
+          "y": 530
+        },
+        {
+          "tag": "button",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 90,
+          "h": 25,
+          "x": 517,
+          "y": 530
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": null,
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/title-1440x900.jpg",
+      "errors": 0
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏 HUD",
+      "viewport": "1440x900",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "interactiveCount": 34,
+      "smallTapCount": 29,
+      "offscreenCount": 10,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-bio",
+          "cls": "",
+          "text": "人物",
+          "w": 53,
+          "h": 40,
+          "x": 882,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-mind",
+          "cls": "",
+          "text": "心事1",
+          "w": 79,
+          "h": 40,
+          "x": 941,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-ledger",
+          "cls": "",
+          "text": "因果",
+          "w": 53,
+          "h": 40,
+          "x": 1026,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-bag",
+          "cls": "",
+          "text": "袋子",
+          "w": 53,
+          "h": 40,
+          "x": 1085,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-break",
+          "cls": "",
+          "text": "破境",
+          "w": 53,
+          "h": 40,
+          "x": 1144,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-guide-step",
+          "cls": "",
+          "text": "入门 0/7 · 定下身份",
+          "w": 151,
+          "h": 40,
+          "x": 1204,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-more",
+          "cls": "more",
+          "text": "更多",
+          "w": 53,
+          "h": 40,
+          "x": 1361,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "",
+          "text": "一测灵根",
+          "w": 86,
+          "h": 40,
+          "x": 523,
+          "y": 725
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "",
+          "text": "二上舆图认路",
+          "w": 111,
+          "h": 40,
+          "x": 617,
+          "y": 725
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "",
+          "text": "三翻命簿",
+          "w": 86,
+          "h": 40,
+          "x": 737,
+          "y": 725
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "",
+          "text": "四怎么玩",
+          "w": 86,
+          "h": 40,
+          "x": 832,
+          "y": 725
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "btn gold",
+          "text": "带我去",
+          "w": 81,
+          "h": 40,
+          "x": 1050,
+          "y": 217
+        }
+      ],
+      "rects": {
+        "#vitalcard": {
+          "sel": "#vitalcard",
+          "x": 18,
+          "y": 62,
+          "w": 302,
+          "h": 121,
+          "right": 320,
+          "bottom": 183
+        },
+        "#hud": {
+          "sel": "#hud",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 137,
+          "right": 1440,
+          "bottom": 137
+        },
+        "#hud-right": {
+          "sel": "#hud-right",
+          "x": 882,
+          "y": 20,
+          "w": 532,
+          "h": 97,
+          "right": 1414,
+          "bottom": 117
+        },
+        "#hud-line": {
+          "sel": "#hud-line",
+          "x": 1120,
+          "y": 20,
+          "w": 294,
+          "h": 20,
+          "right": 1414,
+          "bottom": 40
+        },
+        "#hud-btns": {
+          "sel": "#hud-btns",
+          "x": 882,
+          "y": 47,
+          "w": 532,
+          "h": 40,
+          "right": 1414,
+          "bottom": 87
+        },
+        "#hud-more": null,
+        "#btn-more": {
+          "sel": "#btn-more",
+          "x": 1361,
+          "y": 47,
+          "w": 53,
+          "h": 40,
+          "right": 1414,
+          "bottom": 87
+        },
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": {
+          "sel": "#vc-res",
+          "x": 1074,
+          "y": 94,
+          "w": 340,
+          "h": 23,
+          "right": 1414,
+          "bottom": 117
+        },
+        "#people-rail": {
+          "sel": "#people-rail",
+          "x": -198,
+          "y": 170,
+          "w": 199,
+          "h": 646,
+          "right": 1,
+          "bottom": 816
+        },
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/scenes-1440x900.jpg",
+      "errors": 0
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "viewport": "1440x900",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "interactiveCount": 9,
+      "smallTapCount": 9,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-journal",
+          "cls": "tbtn",
+          "text": "卷\n观景录\n0/20",
+          "w": 115,
+          "h": 31,
+          "x": 1000,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "btn-audio",
+          "cls": "tbtn",
+          "text": "音\n音息 · 关",
+          "w": 101,
+          "h": 31,
+          "x": 1121,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-map",
+          "cls": "tbtn",
+          "text": "舆\n回舆图",
+          "w": 87,
+          "h": 31,
+          "x": 1229,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-title",
+          "cls": "tbtn",
+          "text": "归\n回标题",
+          "w": 87,
+          "h": 31,
+          "x": 1323,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw on",
+          "text": "壹\n后山",
+          "w": 88,
+          "h": 41,
+          "x": 495,
+          "y": 830
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "贰\n心渊",
+          "w": 88,
+          "h": 41,
+          "x": 586,
+          "y": 830
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "叁\n雾林",
+          "w": 88,
+          "h": 41,
+          "x": 676,
+          "y": 830
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "肆\n烬灯",
+          "w": 88,
+          "h": 41,
+          "x": 766,
+          "y": 830
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "伍\n深处",
+          "w": 88,
+          "h": 41,
+          "x": 856,
+          "y": 830
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": {
+          "sel": "#hud",
+          "x": 1257,
+          "y": 20,
+          "w": 153,
+          "h": 30,
+          "right": 1410,
+          "bottom": 50
+        },
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": {
+          "sel": "#opening",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": true,
+      "screenshot": null,
+      "errors": 0
+    },
+    {
+      "page": "title",
+      "label": "标题页",
+      "viewport": "1920x1080",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "interactiveCount": 9,
+      "smallTapCount": 7,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "menu-dungeon",
+          "cls": "",
+          "text": "剑狱残卷",
+          "w": 60,
+          "h": 25,
+          "x": 152,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 90,
+          "h": 25,
+          "x": 212,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 59,
+          "h": 25,
+          "x": 302,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 59,
+          "h": 25,
+          "x": 361,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 59,
+          "h": 25,
+          "x": 421,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 59,
+          "h": 25,
+          "x": 480,
+          "y": 620
+        },
+        {
+          "tag": "button",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 90,
+          "h": 25,
+          "x": 540,
+          "y": 620
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": null,
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/title-1920x1080.jpg",
+      "errors": 0
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏 HUD",
+      "viewport": "1920x1080",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "interactiveCount": 16,
+      "smallTapCount": 11,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-bio",
+          "cls": "",
+          "text": "人物",
+          "w": 53,
+          "h": 40,
+          "x": 1362,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-mind",
+          "cls": "",
+          "text": "心事1",
+          "w": 79,
+          "h": 40,
+          "x": 1421,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-ledger",
+          "cls": "",
+          "text": "因果",
+          "w": 53,
+          "h": 40,
+          "x": 1506,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-bag",
+          "cls": "",
+          "text": "袋子",
+          "w": 53,
+          "h": 40,
+          "x": 1565,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-break",
+          "cls": "",
+          "text": "破境",
+          "w": 53,
+          "h": 40,
+          "x": 1624,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-guide-step",
+          "cls": "",
+          "text": "入门 0/7 · 定下身份",
+          "w": 151,
+          "h": 40,
+          "x": 1684,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-more",
+          "cls": "more",
+          "text": "更多",
+          "w": 53,
+          "h": 40,
+          "x": 1841,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "btn ghost",
+          "text": "先记着",
+          "w": 78,
+          "h": 40,
+          "x": 1022,
+          "y": 917
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "btn gold",
+          "text": "应下",
+          "w": 62,
+          "h": 40,
+          "x": 1108,
+          "y": 917
+        },
+        {
+          "tag": "button",
+          "id": "people-toggle",
+          "cls": "",
+          "text": "人物 ›",
+          "w": 40,
+          "h": 74,
+          "x": 0,
+          "y": 200
+        },
+        {
+          "tag": "button",
+          "id": "gal-btn",
+          "cls": "",
+          "text": "实机掠影",
+          "w": 69,
+          "h": 25,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "rects": {
+        "#vitalcard": {
+          "sel": "#vitalcard",
+          "x": 18,
+          "y": 62,
+          "w": 302,
+          "h": 121,
+          "right": 320,
+          "bottom": 183
+        },
+        "#hud": {
+          "sel": "#hud",
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 137,
+          "right": 1920,
+          "bottom": 137
+        },
+        "#hud-right": {
+          "sel": "#hud-right",
+          "x": 1362,
+          "y": 20,
+          "w": 532,
+          "h": 97,
+          "right": 1894,
+          "bottom": 117
+        },
+        "#hud-line": {
+          "sel": "#hud-line",
+          "x": 1600,
+          "y": 20,
+          "w": 294,
+          "h": 20,
+          "right": 1894,
+          "bottom": 40
+        },
+        "#hud-btns": {
+          "sel": "#hud-btns",
+          "x": 1362,
+          "y": 47,
+          "w": 532,
+          "h": 40,
+          "right": 1894,
+          "bottom": 87
+        },
+        "#hud-more": null,
+        "#btn-more": {
+          "sel": "#btn-more",
+          "x": 1841,
+          "y": 47,
+          "w": 53,
+          "h": 40,
+          "right": 1894,
+          "bottom": 87
+        },
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": {
+          "sel": "#vc-res",
+          "x": 1554,
+          "y": 94,
+          "w": 340,
+          "h": 23,
+          "right": 1894,
+          "bottom": 117
+        },
+        "#people-rail": {
+          "sel": "#people-rail",
+          "x": -198,
+          "y": 170,
+          "w": 199,
+          "h": 826,
+          "right": 1,
+          "bottom": 996
+        },
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/scenes-1920x1080.jpg",
+      "errors": 0
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "viewport": "1920x1080",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "interactiveCount": 9,
+      "smallTapCount": 9,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-journal",
+          "cls": "tbtn",
+          "text": "卷\n观景录\n0/20",
+          "w": 115,
+          "h": 31,
+          "x": 1480,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "btn-audio",
+          "cls": "tbtn",
+          "text": "音\n音息 · 关",
+          "w": 101,
+          "h": 31,
+          "x": 1601,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-map",
+          "cls": "tbtn",
+          "text": "舆\n回舆图",
+          "w": 87,
+          "h": 31,
+          "x": 1709,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-title",
+          "cls": "tbtn",
+          "text": "归\n回标题",
+          "w": 87,
+          "h": 31,
+          "x": 1803,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw on",
+          "text": "壹\n后山",
+          "w": 88,
+          "h": 41,
+          "x": 735,
+          "y": 1010
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "贰\n心渊",
+          "w": 88,
+          "h": 41,
+          "x": 826,
+          "y": 1010
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "叁\n雾林",
+          "w": 88,
+          "h": 41,
+          "x": 916,
+          "y": 1010
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "肆\n烬灯",
+          "w": 88,
+          "h": 41,
+          "x": 1006,
+          "y": 1010
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "伍\n深处",
+          "w": 88,
+          "h": 41,
+          "x": 1096,
+          "y": 1010
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": {
+          "sel": "#hud",
+          "x": 1737,
+          "y": 20,
+          "w": 153,
+          "h": 30,
+          "right": 1890,
+          "bottom": 50
+        },
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": {
+          "sel": "#opening",
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "right": 1920,
+          "bottom": 1080
+        },
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": true,
+      "screenshot": null,
+      "errors": 0
+    },
+    {
+      "page": "title",
+      "label": "标题页",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 9,
+      "smallTapCount": 7,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "menu-dungeon",
+          "cls": "",
+          "text": "剑狱残卷",
+          "w": 60,
+          "h": 25,
+          "x": 26,
+          "y": 482
+        },
+        {
+          "tag": "button",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 90,
+          "h": 25,
+          "x": 86,
+          "y": 482
+        },
+        {
+          "tag": "button",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 59,
+          "h": 25,
+          "x": 176,
+          "y": 482
+        },
+        {
+          "tag": "button",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 59,
+          "h": 25,
+          "x": 235,
+          "y": 482
+        },
+        {
+          "tag": "button",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 59,
+          "h": 25,
+          "x": 295,
+          "y": 482
+        },
+        {
+          "tag": "button",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 59,
+          "h": 25,
+          "x": 26,
+          "y": 507
+        },
+        {
+          "tag": "button",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 90,
+          "h": 25,
+          "x": 85,
+          "y": 507
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": null,
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/title-390x844.jpg",
+      "errors": 0
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏 HUD",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 13,
+      "smallTapCount": 8,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-bio",
+          "cls": "",
+          "text": "人物",
+          "w": 57,
+          "h": 40,
+          "x": 12,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "btn-mind",
+          "cls": "",
+          "text": "心事1",
+          "w": 57,
+          "h": 40,
+          "x": 74,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "btn-ledger",
+          "cls": "",
+          "text": "因果",
+          "w": 57,
+          "h": 40,
+          "x": 136,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "btn-bag",
+          "cls": "",
+          "text": "袋子",
+          "w": 57,
+          "h": 40,
+          "x": 198,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "btn-break",
+          "cls": "",
+          "text": "破境",
+          "w": 57,
+          "h": 40,
+          "x": 259,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "btn-more",
+          "cls": "more",
+          "text": "更多",
+          "w": 57,
+          "h": 40,
+          "x": 321,
+          "y": 72
+        },
+        {
+          "tag": "button",
+          "id": "people-toggle",
+          "cls": "",
+          "text": "人物 ›",
+          "w": 40,
+          "h": 74,
+          "x": 0,
+          "y": 340
+        },
+        {
+          "tag": "button",
+          "id": "gal-btn",
+          "cls": "",
+          "text": "实机掠影",
+          "w": 69,
+          "h": 25,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "rects": {
+        "#vitalcard": {
+          "sel": "#vitalcard",
+          "x": 18,
+          "y": 118,
+          "w": 242,
+          "h": 105,
+          "right": 260,
+          "bottom": 223
+        },
+        "#hud": {
+          "sel": "#hud",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 120,
+          "right": 390,
+          "bottom": 120
+        },
+        "#hud-right": {
+          "sel": "#hud-right",
+          "x": 12,
+          "y": 46,
+          "w": 366,
+          "h": 66,
+          "right": 378,
+          "bottom": 112
+        },
+        "#hud-line": {
+          "sel": "#hud-line",
+          "x": 12,
+          "y": 46,
+          "w": 366,
+          "h": 20,
+          "right": 378,
+          "bottom": 66
+        },
+        "#hud-btns": {
+          "sel": "#hud-btns",
+          "x": 12,
+          "y": 72,
+          "w": 366,
+          "h": 40,
+          "right": 378,
+          "bottom": 112
+        },
+        "#hud-more": null,
+        "#btn-more": {
+          "sel": "#btn-more",
+          "x": 321,
+          "y": 72,
+          "w": 57,
+          "h": 40,
+          "right": 378,
+          "bottom": 112
+        },
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": {
+          "sel": "#people-rail",
+          "x": -168,
+          "y": 340,
+          "w": 169,
+          "h": 420,
+          "right": 1,
+          "bottom": 760
+        },
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/scenes-390x844.jpg",
+      "errors": 0
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 9,
+      "smallTapCount": 9,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-journal",
+          "cls": "tbtn",
+          "text": "卷\n观景录",
+          "w": 69,
+          "h": 26,
+          "x": 149,
+          "y": 43
+        },
+        {
+          "tag": "button",
+          "id": "btn-audio",
+          "cls": "tbtn",
+          "text": "音\n音息 · 关",
+          "w": 80,
+          "h": 26,
+          "x": 223,
+          "y": 43
+        },
+        {
+          "tag": "a",
+          "id": "btn-map",
+          "cls": "tbtn",
+          "text": "舆\n回舆图",
+          "w": 69,
+          "h": 26,
+          "x": 308,
+          "y": 43
+        },
+        {
+          "tag": "a",
+          "id": "btn-title",
+          "cls": "tbtn",
+          "text": "归\n回标题",
+          "w": 69,
+          "h": 26,
+          "x": 308,
+          "y": 74
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw on",
+          "text": "壹\n后山",
+          "w": 69,
+          "h": 34,
+          "x": 22,
+          "y": 794
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "贰\n心渊",
+          "w": 69,
+          "h": 34,
+          "x": 91,
+          "y": 794
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "叁\n雾林",
+          "w": 69,
+          "h": 34,
+          "x": 161,
+          "y": 794
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "肆\n烬灯",
+          "w": 69,
+          "h": 34,
+          "x": 230,
+          "y": 794
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "伍\n深处",
+          "w": 69,
+          "h": 34,
+          "x": 300,
+          "y": 794
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": {
+          "sel": "#hud",
+          "x": 255,
+          "y": 12,
+          "w": 122,
+          "h": 25,
+          "right": 377,
+          "bottom": 37
+        },
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": null,
+      "errors": 0
+    },
+    {
+      "page": "title",
+      "label": "标题页",
+      "viewport": "2560x1440",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "interactiveCount": 9,
+      "smallTapCount": 7,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "menu-dungeon",
+          "cls": "",
+          "text": "剑狱残卷",
+          "w": 60,
+          "h": 25,
+          "x": 152,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 90,
+          "h": 25,
+          "x": 212,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 59,
+          "h": 25,
+          "x": 302,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 59,
+          "h": 25,
+          "x": 361,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 59,
+          "h": 25,
+          "x": 421,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 59,
+          "h": 25,
+          "x": 480,
+          "y": 800
+        },
+        {
+          "tag": "button",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 90,
+          "h": 25,
+          "x": 540,
+          "y": 800
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": null,
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/title-2560x1440.jpg",
+      "errors": 0
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏 HUD",
+      "viewport": "2560x1440",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "interactiveCount": 14,
+      "smallTapCount": 9,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-bio",
+          "cls": "",
+          "text": "人物",
+          "w": 53,
+          "h": 40,
+          "x": 2002,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-mind",
+          "cls": "",
+          "text": "心事1",
+          "w": 79,
+          "h": 40,
+          "x": 2061,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-ledger",
+          "cls": "",
+          "text": "因果",
+          "w": 53,
+          "h": 40,
+          "x": 2146,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-bag",
+          "cls": "",
+          "text": "袋子",
+          "w": 53,
+          "h": 40,
+          "x": 2205,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-break",
+          "cls": "",
+          "text": "破境",
+          "w": 53,
+          "h": 40,
+          "x": 2264,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-guide-step",
+          "cls": "",
+          "text": "入门 0/7 · 定下身份",
+          "w": 151,
+          "h": 40,
+          "x": 2324,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "btn-more",
+          "cls": "more",
+          "text": "更多",
+          "w": 53,
+          "h": 40,
+          "x": 2481,
+          "y": 47
+        },
+        {
+          "tag": "button",
+          "id": "people-toggle",
+          "cls": "",
+          "text": "人物 ›",
+          "w": 40,
+          "h": 74,
+          "x": 0,
+          "y": 200
+        },
+        {
+          "tag": "button",
+          "id": "gal-btn",
+          "cls": "",
+          "text": "实机掠影",
+          "w": 69,
+          "h": 25,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "rects": {
+        "#vitalcard": {
+          "sel": "#vitalcard",
+          "x": 18,
+          "y": 62,
+          "w": 302,
+          "h": 121,
+          "right": 320,
+          "bottom": 183
+        },
+        "#hud": {
+          "sel": "#hud",
+          "x": 0,
+          "y": 0,
+          "w": 2560,
+          "h": 137,
+          "right": 2560,
+          "bottom": 137
+        },
+        "#hud-right": {
+          "sel": "#hud-right",
+          "x": 2002,
+          "y": 20,
+          "w": 532,
+          "h": 97,
+          "right": 2534,
+          "bottom": 117
+        },
+        "#hud-line": {
+          "sel": "#hud-line",
+          "x": 2240,
+          "y": 20,
+          "w": 294,
+          "h": 20,
+          "right": 2534,
+          "bottom": 40
+        },
+        "#hud-btns": {
+          "sel": "#hud-btns",
+          "x": 2002,
+          "y": 47,
+          "w": 532,
+          "h": 40,
+          "right": 2534,
+          "bottom": 87
+        },
+        "#hud-more": null,
+        "#btn-more": {
+          "sel": "#btn-more",
+          "x": 2481,
+          "y": 47,
+          "w": 53,
+          "h": 40,
+          "right": 2534,
+          "bottom": 87
+        },
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": {
+          "sel": "#vc-res",
+          "x": 2194,
+          "y": 94,
+          "w": 340,
+          "h": 23,
+          "right": 2534,
+          "bottom": 117
+        },
+        "#people-rail": {
+          "sel": "#people-rail",
+          "x": -198,
+          "y": 170,
+          "w": 199,
+          "h": 1186,
+          "right": 1,
+          "bottom": 1356
+        },
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/scenes-2560x1440.jpg",
+      "errors": 0
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "viewport": "2560x1440",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "interactiveCount": 9,
+      "smallTapCount": 9,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [
+        {
+          "tag": "button",
+          "id": "btn-journal",
+          "cls": "tbtn",
+          "text": "卷\n观景录\n0/20",
+          "w": 115,
+          "h": 31,
+          "x": 2120,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "btn-audio",
+          "cls": "tbtn",
+          "text": "音\n音息 · 关",
+          "w": 101,
+          "h": 31,
+          "x": 2241,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-map",
+          "cls": "tbtn",
+          "text": "舆\n回舆图",
+          "w": 87,
+          "h": 31,
+          "x": 2349,
+          "y": 59
+        },
+        {
+          "tag": "a",
+          "id": "btn-title",
+          "cls": "tbtn",
+          "text": "归\n回标题",
+          "w": 87,
+          "h": 31,
+          "x": 2443,
+          "y": 59
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw on",
+          "text": "壹\n后山",
+          "w": 88,
+          "h": 41,
+          "x": 1055,
+          "y": 1370
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "贰\n心渊",
+          "w": 88,
+          "h": 41,
+          "x": 1146,
+          "y": 1370
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "叁\n雾林",
+          "w": 88,
+          "h": 41,
+          "x": 1236,
+          "y": 1370
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "肆\n烬灯",
+          "w": 88,
+          "h": 41,
+          "x": 1326,
+          "y": 1370
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "sw",
+          "text": "伍\n深处",
+          "w": 88,
+          "h": 41,
+          "x": 1416,
+          "y": 1370
+        }
+      ],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": {
+          "sel": "#hud",
+          "x": 2377,
+          "y": 20,
+          "w": 153,
+          "h": 30,
+          "right": 2530,
+          "bottom": 50
+        },
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": {
+          "sel": "#opening",
+          "x": 0,
+          "y": 0,
+          "w": 2560,
+          "h": 1440,
+          "right": 2560,
+          "bottom": 1440
+        },
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": true,
+      "screenshot": null,
+      "errors": 0
+    }
+  ],
+  "details": [
+    {
+      "viewport": "390x844",
+      "page": "scenes",
+      "panelChecks": [
+        {
+          "opened": "#btn-bio",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-mind",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-ledger",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-bag",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-more",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": true,
+            "x": 240,
+            "y": 120,
+            "w": 138,
+            "h": 392,
+            "right": 378,
+            "bottom": 512,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        }
+      ]
+    }
+  ]
+}

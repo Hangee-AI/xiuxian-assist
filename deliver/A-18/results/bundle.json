@@ -1,0 +1,1531 @@
+{
+  "measuredAt": "2026-12-16T15:41:58.176Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "perPage": [
+    {
+      "page": "title",
+      "label": "标题页",
+      "url": "https://xiuxian1-a10.pages.dev/",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 6,
+      "transferBytes": 2130396,
+      "decodedBytes": 2187823,
+      "transferKB": 2080,
+      "decodedKB": 2137,
+      "byType": {
+        "script": {
+          "count": 1,
+          "transferBytes": 15311,
+          "decodedBytes": 43975
+        },
+        "link": {
+          "count": 1,
+          "transferBytes": 9717,
+          "decodedBytes": 39680
+        },
+        "video": {
+          "count": 1,
+          "transferBytes": 945,
+          "decodedBytes": 645
+        },
+        "img": {
+          "count": 2,
+          "transferBytes": 961371,
+          "decodedBytes": 960771
+        },
+        "css": {
+          "count": 1,
+          "transferBytes": 1143052,
+          "decodedBytes": 1142752
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/fonts/NotoSerifSC-subset.woff2",
+          "initiatorType": "css",
+          "transferSize": 1143052,
+          "encodedBodySize": 1142752,
+          "decodedBodySize": 1142752,
+          "startTime": 2548,
+          "responseEnd": 7965,
+          "duration": 5417
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/gate-lite-DLIx-RSd.webp",
+          "initiatorType": "img",
+          "transferSize": 747308,
+          "encodedBodySize": 747008,
+          "decodedBodySize": 747008,
+          "startTime": 1973,
+          "responseEnd": 9689,
+          "duration": 7716
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/gate-v2-CywcbLcl.jpg",
+          "initiatorType": "img",
+          "transferSize": 214063,
+          "encodedBodySize": 213763,
+          "decodedBodySize": 213763,
+          "startTime": 1973,
+          "responseEnd": 6784,
+          "duration": 4812
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/index-UVBcRXZk.js",
+          "initiatorType": "script",
+          "transferSize": 15311,
+          "encodedBodySize": 15011,
+          "decodedBodySize": 43975,
+          "startTime": 1972,
+          "responseEnd": 2484,
+          "duration": 512
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/index-C9hBSr40.css",
+          "initiatorType": "link",
+          "transferSize": 9717,
+          "encodedBodySize": 9417,
+          "decodedBodySize": 39680,
+          "startTime": 1972,
+          "responseEnd": 2487,
+          "duration": 515
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/intro-a-poster-WOjvnT3s.jpg",
+          "initiatorType": "video",
+          "transferSize": 945,
+          "encodedBodySize": 645,
+          "decodedBodySize": 645,
+          "startTime": 1973,
+          "responseEnd": 2818,
+          "duration": 845
+        }
+      ]
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏首屏",
+      "url": "https://xiuxian1-a10.pages.dev/scenes?first=1",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 24,
+      "transferBytes": 4459273,
+      "decodedBytes": 8383396,
+      "transferKB": 4355,
+      "decodedKB": 8187,
+      "byType": {
+        "script": {
+          "count": 1,
+          "transferBytes": 971290,
+          "decodedBytes": 3980434
+        },
+        "fetch": {
+          "count": 4,
+          "transferBytes": 623611,
+          "decodedBytes": 1544290
+        },
+        "img": {
+          "count": 19,
+          "transferBytes": 2864372,
+          "decodedBytes": 2858672
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/scenes.js?v=20261124",
+          "initiatorType": "script",
+          "transferSize": 971290,
+          "encodedBodySize": 970990,
+          "decodedBodySize": 3980434,
+          "startTime": 1774,
+          "responseEnd": 4655,
+          "duration": 2881
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/dungeon.html",
+          "initiatorType": "fetch",
+          "transferSize": 600957,
+          "encodedBodySize": 600657,
+          "decodedBodySize": 1465070,
+          "startTime": 4762,
+          "responseEnd": 7265,
+          "duration": 2503
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/scenes/gate.jpg?v=14",
+          "initiatorType": "img",
+          "transferSize": 524012,
+          "encodedBodySize": 523712,
+          "decodedBodySize": 523712,
+          "startTime": 4966,
+          "responseEnd": 8078,
+          "duration": 3112
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/elder_danfeng.png",
+          "initiatorType": "img",
+          "transferSize": 239657,
+          "encodedBodySize": 239357,
+          "decodedBodySize": 239357,
+          "startTime": 5977,
+          "responseEnd": 12931,
+          "duration": 6954
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/c_04.png",
+          "initiatorType": "img",
+          "transferSize": 186459,
+          "encodedBodySize": 186159,
+          "decodedBodySize": 186159,
+          "startTime": 5976,
+          "responseEnd": 9058,
+          "duration": 3082
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/c_08.png",
+          "initiatorType": "img",
+          "transferSize": 184035,
+          "encodedBodySize": 183735,
+          "decodedBodySize": 183735,
+          "startTime": 5977,
+          "responseEnd": 11365,
+          "duration": 5388
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/a_09.png",
+          "initiatorType": "img",
+          "transferSize": 171445,
+          "encodedBodySize": 171145,
+          "decodedBodySize": 171145,
+          "startTime": 5977,
+          "responseEnd": 11678,
+          "duration": 5701
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/c_01.png",
+          "initiatorType": "img",
+          "transferSize": 160146,
+          "encodedBodySize": 159846,
+          "decodedBodySize": 159846,
+          "startTime": 5977,
+          "responseEnd": 10656,
+          "duration": 4679
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/zongzhu.png",
+          "initiatorType": "img",
+          "transferSize": 151526,
+          "encodedBodySize": 151226,
+          "decodedBodySize": 151226,
+          "startTime": 5977,
+          "responseEnd": 13448,
+          "duration": 7471
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/b_09.png",
+          "initiatorType": "img",
+          "transferSize": 145401,
+          "encodedBodySize": 145101,
+          "decodedBodySize": 145101,
+          "startTime": 5977,
+          "responseEnd": 10420,
+          "duration": 4443
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/sword_keeper.png",
+          "initiatorType": "img",
+          "transferSize": 132941,
+          "encodedBodySize": 132641,
+          "decodedBodySize": 132641,
+          "startTime": 5976,
+          "responseEnd": 8620,
+          "duration": 2644
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/npc/b_01.png",
+          "initiatorType": "img",
+          "transferSize": 114800,
+          "encodedBodySize": 114500,
+          "decodedBodySize": 114500,
+          "startTime": 5976,
+          "responseEnd": 8315,
+          "duration": 2339
+        }
+      ]
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "url": "https://xiuxian1-a10.pages.dev/shijing",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 2,
+      "transferBytes": 1855865,
+      "decodedBytes": 3911548,
+      "transferKB": 1812,
+      "decodedKB": 3820,
+      "byType": {
+        "script": {
+          "count": 1,
+          "transferBytes": 712813,
+          "decodedBytes": 2768796
+        },
+        "css": {
+          "count": 1,
+          "transferBytes": 1143052,
+          "decodedBytes": 1142752
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/fonts/NotoSerifSC-subset.woff2",
+          "initiatorType": "css",
+          "transferSize": 1143052,
+          "encodedBodySize": 1142752,
+          "decodedBodySize": 1142752,
+          "startTime": 515,
+          "responseEnd": 4226,
+          "duration": 3710
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/shijing.js",
+          "initiatorType": "script",
+          "transferSize": 712813,
+          "encodedBodySize": 712513,
+          "decodedBodySize": 2768796,
+          "startTime": 500,
+          "responseEnd": 4947,
+          "duration": 4448
+        }
+      ]
+    },
+    {
+      "page": "panorama",
+      "label": "山门全景",
+      "url": "https://xiuxian1-a10.pages.dev/panorama",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 3,
+      "transferBytes": 1443440,
+      "decodedBytes": 4317135,
+      "transferKB": 1410,
+      "decodedKB": 4216,
+      "byType": {
+        "video": {
+          "count": 1,
+          "transferBytes": 79642,
+          "decodedBytes": 79342
+        },
+        "script": {
+          "count": 1,
+          "transferBytes": 851757,
+          "decodedBytes": 3726052
+        },
+        "img": {
+          "count": 1,
+          "transferBytes": 512041,
+          "decodedBytes": 511741
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/pano.js",
+          "initiatorType": "script",
+          "transferSize": 851757,
+          "encodedBodySize": 851457,
+          "decodedBodySize": 3726052,
+          "startTime": 4443,
+          "responseEnd": 6976,
+          "duration": 2533
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/pano/gate-sphere.jpg?v=13",
+          "initiatorType": "img",
+          "transferSize": 512041,
+          "encodedBodySize": 511741,
+          "decodedBodySize": 511741,
+          "startTime": 8888,
+          "responseEnd": 10153,
+          "duration": 1265
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/video/intro-a-poster.jpg",
+          "initiatorType": "video",
+          "transferSize": 79642,
+          "encodedBodySize": 79342,
+          "decodedBodySize": 79342,
+          "startTime": 4442,
+          "responseEnd": 5308,
+          "duration": 866
+        }
+      ]
+    },
+    {
+      "page": "dungeon",
+      "label": "剑狱",
+      "url": "https://xiuxian1-a10.pages.dev/dungeon",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 83,
+      "transferBytes": 1035787,
+      "decodedBytes": 1042842,
+      "transferKB": 1012,
+      "decodedKB": 1018,
+      "byType": {
+        "script": {
+          "count": 1,
+          "transferBytes": 5428,
+          "decodedBytes": 15902
+        },
+        "fetch": {
+          "count": 1,
+          "transferBytes": 2459,
+          "decodedBytes": 23340
+        },
+        "img": {
+          "count": 81,
+          "transferBytes": 1027900,
+          "decodedBytes": 1003600
+        }
+      },
+      "errors": [
+        "Refused to execute script from 'https://xiuxian1-a10.pages.dev/pfx-lite.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+      ],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/cg/cg_prologue.webp",
+          "initiatorType": "img",
+          "transferSize": 202634,
+          "encodedBodySize": 202334,
+          "decodedBodySize": 202334,
+          "startTime": 2302,
+          "responseEnd": 3081,
+          "duration": 778
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/bgart/stage_0.webp",
+          "initiatorType": "img",
+          "transferSize": 189226,
+          "encodedBodySize": 188926,
+          "decodedBodySize": 188926,
+          "startTime": 2303,
+          "responseEnd": 3328,
+          "duration": 1026
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/sword.webp",
+          "initiatorType": "img",
+          "transferSize": 91504,
+          "encodedBodySize": 91204,
+          "decodedBodySize": 91204,
+          "startTime": 2304,
+          "responseEnd": 5385,
+          "duration": 3081
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/spear.webp",
+          "initiatorType": "img",
+          "transferSize": 77580,
+          "encodedBodySize": 77280,
+          "decodedBodySize": 77280,
+          "startTime": 2305,
+          "responseEnd": 5468,
+          "duration": 3163
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/blade.webp",
+          "initiatorType": "img",
+          "transferSize": 74874,
+          "encodedBodySize": 74574,
+          "decodedBodySize": 74574,
+          "startTime": 2305,
+          "responseEnd": 5467,
+          "duration": 3163
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_02_01.webp",
+          "initiatorType": "img",
+          "transferSize": 21008,
+          "encodedBodySize": 20708,
+          "decodedBodySize": 20708,
+          "startTime": 2306,
+          "responseEnd": 6496,
+          "duration": 4190
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_02_01.webp",
+          "initiatorType": "img",
+          "transferSize": 18426,
+          "encodedBodySize": 18126,
+          "decodedBodySize": 18126,
+          "startTime": 2306,
+          "responseEnd": 6693,
+          "duration": 4388
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_01_00.webp",
+          "initiatorType": "img",
+          "transferSize": 17642,
+          "encodedBodySize": 17342,
+          "decodedBodySize": 17342,
+          "startTime": 2306,
+          "responseEnd": 6144,
+          "duration": 3838
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_02_04.webp",
+          "initiatorType": "img",
+          "transferSize": 16226,
+          "encodedBodySize": 15926,
+          "decodedBodySize": 15926,
+          "startTime": 2306,
+          "responseEnd": 6692,
+          "duration": 4386
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_far_01_02.webp",
+          "initiatorType": "img",
+          "transferSize": 15642,
+          "encodedBodySize": 15342,
+          "decodedBodySize": 15342,
+          "startTime": 2306,
+          "responseEnd": 6212,
+          "duration": 3906
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_02_03.webp",
+          "initiatorType": "img",
+          "transferSize": 13064,
+          "encodedBodySize": 12764,
+          "decodedBodySize": 12764,
+          "startTime": 2306,
+          "responseEnd": 6695,
+          "duration": 4389
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_01_02.webp",
+          "initiatorType": "img",
+          "transferSize": 12900,
+          "encodedBodySize": 12600,
+          "decodedBodySize": 12600,
+          "startTime": 2306,
+          "responseEnd": 6694,
+          "duration": 4388
+        }
+      ]
+    },
+    {
+      "page": "petal2d",
+      "label": "风回原",
+      "url": "https://xiuxian1-a10.pages.dev/petal2d",
+      "ready": true,
+      "timedOut": false,
+      "resourceCount": 2,
+      "transferBytes": 1169478,
+      "decodedBytes": 1220124,
+      "transferKB": 1142,
+      "decodedKB": 1192,
+      "byType": {
+        "script": {
+          "count": 1,
+          "transferBytes": 26426,
+          "decodedBytes": 77372
+        },
+        "css": {
+          "count": 1,
+          "transferBytes": 1143052,
+          "decodedBytes": 1142752
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "top": [
+        {
+          "name": "https://xiuxian1-a10.pages.dev/assets/fonts/NotoSerifSC-subset.woff2",
+          "initiatorType": "css",
+          "transferSize": 1143052,
+          "encodedBodySize": 1142752,
+          "decodedBodySize": 1142752,
+          "startTime": 979,
+          "responseEnd": 4979,
+          "duration": 4000
+        },
+        {
+          "name": "https://xiuxian1-a10.pages.dev/petal2d.js?v=6870e4d5",
+          "initiatorType": "script",
+          "transferSize": 26426,
+          "encodedBodySize": 26126,
+          "decodedBodySize": 77372,
+          "startTime": 353,
+          "responseEnd": 919,
+          "duration": 566
+        }
+      ]
+    }
+  ],
+  "union": {
+    "count": 118,
+    "transferBytes": 9808135,
+    "decodedBytes": 18777364,
+    "transferKB": 9578,
+    "decodedKB": 18337,
+    "resources": [
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/fonts/NotoSerifSC-subset.woff2",
+        "initiatorType": "css",
+        "transferSize": 1143052,
+        "decodedBodySize": 1142752,
+        "pages": "title,shijing,petal2d"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/scenes.js?v=20261124",
+        "initiatorType": "script",
+        "transferSize": 971290,
+        "decodedBodySize": 3980434,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/pano.js",
+        "initiatorType": "script",
+        "transferSize": 851757,
+        "decodedBodySize": 3726052,
+        "pages": "panorama"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/gate-lite-DLIx-RSd.webp",
+        "initiatorType": "img",
+        "transferSize": 747308,
+        "decodedBodySize": 747008,
+        "pages": "title"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/shijing.js",
+        "initiatorType": "script",
+        "transferSize": 712813,
+        "decodedBodySize": 2768796,
+        "pages": "shijing"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/dungeon.html",
+        "initiatorType": "fetch",
+        "transferSize": 600957,
+        "decodedBodySize": 1465070,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/scenes/gate.jpg?v=14",
+        "initiatorType": "img",
+        "transferSize": 524012,
+        "decodedBodySize": 523712,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/pano/gate-sphere.jpg?v=13",
+        "initiatorType": "img",
+        "transferSize": 512041,
+        "decodedBodySize": 511741,
+        "pages": "panorama"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/elder_danfeng.png",
+        "initiatorType": "img",
+        "transferSize": 239657,
+        "decodedBodySize": 239357,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/gate-v2-CywcbLcl.jpg",
+        "initiatorType": "img",
+        "transferSize": 214063,
+        "decodedBodySize": 213763,
+        "pages": "title"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/cg/cg_prologue.webp",
+        "initiatorType": "img",
+        "transferSize": 202634,
+        "decodedBodySize": 202334,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/bgart/stage_0.webp",
+        "initiatorType": "img",
+        "transferSize": 189226,
+        "decodedBodySize": 188926,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/c_04.png",
+        "initiatorType": "img",
+        "transferSize": 186459,
+        "decodedBodySize": 186159,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/c_08.png",
+        "initiatorType": "img",
+        "transferSize": 184035,
+        "decodedBodySize": 183735,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/a_09.png",
+        "initiatorType": "img",
+        "transferSize": 171445,
+        "decodedBodySize": 171145,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/c_01.png",
+        "initiatorType": "img",
+        "transferSize": 160146,
+        "decodedBodySize": 159846,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/zongzhu.png",
+        "initiatorType": "img",
+        "transferSize": 151526,
+        "decodedBodySize": 151226,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/b_09.png",
+        "initiatorType": "img",
+        "transferSize": 145401,
+        "decodedBodySize": 145101,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/sword_keeper.png",
+        "initiatorType": "img",
+        "transferSize": 132941,
+        "decodedBodySize": 132641,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/b_01.png",
+        "initiatorType": "img",
+        "transferSize": 114800,
+        "decodedBodySize": 114500,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/a_01.png",
+        "initiatorType": "img",
+        "transferSize": 113377,
+        "decodedBodySize": 113077,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/d_01.png",
+        "initiatorType": "img",
+        "transferSize": 111146,
+        "decodedBodySize": 110846,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/w_herb_girl.png",
+        "initiatorType": "img",
+        "transferSize": 109491,
+        "decodedBodySize": 109191,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/b_06.png",
+        "initiatorType": "img",
+        "transferSize": 109215,
+        "decodedBodySize": 108915,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/e_01.png",
+        "initiatorType": "img",
+        "transferSize": 108180,
+        "decodedBodySize": 107880,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/c_07.png",
+        "initiatorType": "img",
+        "transferSize": 104679,
+        "decodedBodySize": 104379,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/c_03.png",
+        "initiatorType": "img",
+        "transferSize": 102132,
+        "decodedBodySize": 101832,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/npc/b_10.png",
+        "initiatorType": "img",
+        "transferSize": 94540,
+        "decodedBodySize": 94240,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/sword.webp",
+        "initiatorType": "img",
+        "transferSize": 91504,
+        "decodedBodySize": 91204,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/video/intro-a-poster.jpg",
+        "initiatorType": "video",
+        "transferSize": 79642,
+        "decodedBodySize": 79342,
+        "pages": "panorama"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/spear.webp",
+        "initiatorType": "img",
+        "transferSize": 77580,
+        "decodedBodySize": 77280,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/art/blade.webp",
+        "initiatorType": "img",
+        "transferSize": 74874,
+        "decodedBodySize": 74574,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/petal2d.js?v=6870e4d5",
+        "initiatorType": "script",
+        "transferSize": 26426,
+        "decodedBodySize": 77372,
+        "pages": "petal2d"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_02_01.webp",
+        "initiatorType": "img",
+        "transferSize": 21008,
+        "decodedBodySize": 20708,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_02_01.webp",
+        "initiatorType": "img",
+        "transferSize": 18426,
+        "decodedBodySize": 18126,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_01_00.webp",
+        "initiatorType": "img",
+        "transferSize": 17642,
+        "decodedBodySize": 17342,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_02_04.webp",
+        "initiatorType": "img",
+        "transferSize": 16226,
+        "decodedBodySize": 15926,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_far_01_02.webp",
+        "initiatorType": "img",
+        "transferSize": 15642,
+        "decodedBodySize": 15342,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/index-UVBcRXZk.js",
+        "initiatorType": "script",
+        "transferSize": 15311,
+        "decodedBodySize": 43975,
+        "pages": "title"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_02_03.webp",
+        "initiatorType": "img",
+        "transferSize": 13064,
+        "decodedBodySize": 12764,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_01_02.webp",
+        "initiatorType": "img",
+        "transferSize": 12900,
+        "decodedBodySize": 12600,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_mid_01_03.webp",
+        "initiatorType": "img",
+        "transferSize": 12868,
+        "decodedBodySize": 12568,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_near_02_00.webp",
+        "initiatorType": "img",
+        "transferSize": 12792,
+        "decodedBodySize": 12492,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/atk1.webp",
+        "initiatorType": "img",
+        "transferSize": 12328,
+        "decodedBodySize": 12028,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/atk1.webp",
+        "initiatorType": "img",
+        "transferSize": 10762,
+        "decodedBodySize": 10462,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/golem_death.webp",
+        "initiatorType": "img",
+        "transferSize": 10708,
+        "decodedBodySize": 10408,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/shijing.html",
+        "initiatorType": "fetch",
+        "transferSize": 10598,
+        "decodedBodySize": 39894,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/index-C9hBSr40.css",
+        "initiatorType": "link",
+        "transferSize": 9717,
+        "decodedBodySize": 39680,
+        "pages": "title"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/run.webp",
+        "initiatorType": "img",
+        "transferSize": 7856,
+        "decodedBodySize": 7556,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/atk2.webp",
+        "initiatorType": "img",
+        "transferSize": 7670,
+        "decodedBodySize": 7370,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/atk3.webp",
+        "initiatorType": "img",
+        "transferSize": 7670,
+        "decodedBodySize": 7370,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_far_01_03.webp",
+        "initiatorType": "img",
+        "transferSize": 7598,
+        "decodedBodySize": 7298,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/backgrounds/bg_far_01_00.webp",
+        "initiatorType": "img",
+        "transferSize": 6910,
+        "decodedBodySize": 6610,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/petal2d.html",
+        "initiatorType": "fetch",
+        "transferSize": 6628,
+        "decodedBodySize": 23424,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/atk1.webp",
+        "initiatorType": "img",
+        "transferSize": 6604,
+        "decodedBodySize": 6304,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/dead.webp",
+        "initiatorType": "img",
+        "transferSize": 6510,
+        "decodedBodySize": 6210,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/skeleton_death.webp",
+        "initiatorType": "img",
+        "transferSize": 6196,
+        "decodedBodySize": 5896,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/cast.webp",
+        "initiatorType": "img",
+        "transferSize": 6190,
+        "decodedBodySize": 5890,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/atk2.webp",
+        "initiatorType": "img",
+        "transferSize": 6144,
+        "decodedBodySize": 5844,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/atk3.webp",
+        "initiatorType": "img",
+        "transferSize": 6144,
+        "decodedBodySize": 5844,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/idle.webp",
+        "initiatorType": "img",
+        "transferSize": 5704,
+        "decodedBodySize": 5404,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/run.webp",
+        "initiatorType": "img",
+        "transferSize": 5666,
+        "decodedBodySize": 5366,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/abyss.html",
+        "initiatorType": "fetch",
+        "transferSize": 5428,
+        "decodedBodySize": 15902,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/pfx-lite.js",
+        "initiatorType": "script",
+        "transferSize": 5428,
+        "decodedBodySize": 15902,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/golem_attack.webp",
+        "initiatorType": "img",
+        "transferSize": 5380,
+        "decodedBodySize": 5080,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/atk2.webp",
+        "initiatorType": "img",
+        "transferSize": 5360,
+        "decodedBodySize": 5060,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/atk3.webp",
+        "initiatorType": "img",
+        "transferSize": 5360,
+        "decodedBodySize": 5060,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/dodge.webp",
+        "initiatorType": "img",
+        "transferSize": 5264,
+        "decodedBodySize": 4964,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/golem_idle.webp",
+        "initiatorType": "img",
+        "transferSize": 5092,
+        "decodedBodySize": 4792,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/run.webp",
+        "initiatorType": "img",
+        "transferSize": 5010,
+        "decodedBodySize": 4710,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/cast.webp",
+        "initiatorType": "img",
+        "transferSize": 4894,
+        "decodedBodySize": 4594,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/dead.webp",
+        "initiatorType": "img",
+        "transferSize": 4884,
+        "decodedBodySize": 4584,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/cast.webp",
+        "initiatorType": "img",
+        "transferSize": 4750,
+        "decodedBodySize": 4450,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/golem_move.webp",
+        "initiatorType": "img",
+        "transferSize": 4742,
+        "decodedBodySize": 4442,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/jiangshi_death.webp",
+        "initiatorType": "img",
+        "transferSize": 4720,
+        "decodedBodySize": 4420,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/dead.webp",
+        "initiatorType": "img",
+        "transferSize": 4566,
+        "decodedBodySize": 4266,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/block.webp",
+        "initiatorType": "img",
+        "transferSize": 4328,
+        "decodedBodySize": 4028,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/dodge.webp",
+        "initiatorType": "img",
+        "transferSize": 4054,
+        "decodedBodySize": 3754,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/dodge.webp",
+        "initiatorType": "img",
+        "transferSize": 3804,
+        "decodedBodySize": 3504,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/idle.webp",
+        "initiatorType": "img",
+        "transferSize": 3550,
+        "decodedBodySize": 3250,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/skeleton_idle.webp",
+        "initiatorType": "img",
+        "transferSize": 3314,
+        "decodedBodySize": 3014,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/block.webp",
+        "initiatorType": "img",
+        "transferSize": 3294,
+        "decodedBodySize": 2994,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/skeleton_attack.webp",
+        "initiatorType": "img",
+        "transferSize": 3192,
+        "decodedBodySize": 2892,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/block.webp",
+        "initiatorType": "img",
+        "transferSize": 2948,
+        "decodedBodySize": 2648,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/skeleton_move.webp",
+        "initiatorType": "img",
+        "transferSize": 2794,
+        "decodedBodySize": 2494,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/idle.webp",
+        "initiatorType": "img",
+        "transferSize": 2784,
+        "decodedBodySize": 2484,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 2554,
+        "decodedBodySize": 2254,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/manifest.json",
+        "initiatorType": "fetch",
+        "transferSize": 2459,
+        "decodedBodySize": 23340,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/jiangshi_attack.webp",
+        "initiatorType": "img",
+        "transferSize": 2372,
+        "decodedBodySize": 2072,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/fall.webp",
+        "initiatorType": "img",
+        "transferSize": 2316,
+        "decodedBodySize": 2016,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/spear/jump.webp",
+        "initiatorType": "img",
+        "transferSize": 2120,
+        "decodedBodySize": 1820,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 2060,
+        "decodedBodySize": 1760,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/fall.webp",
+        "initiatorType": "img",
+        "transferSize": 1994,
+        "decodedBodySize": 1694,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 1910,
+        "decodedBodySize": 1610,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/jump.webp",
+        "initiatorType": "img",
+        "transferSize": 1890,
+        "decodedBodySize": 1590,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/blade/fall.webp",
+        "initiatorType": "img",
+        "transferSize": 1810,
+        "decodedBodySize": 1510,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/jiangshi_move.webp",
+        "initiatorType": "img",
+        "transferSize": 1806,
+        "decodedBodySize": 1506,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/hero3_graded/sword/jump.webp",
+        "initiatorType": "img",
+        "transferSize": 1778,
+        "decodedBodySize": 1478,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/jiangshi_idle.webp",
+        "initiatorType": "img",
+        "transferSize": 1646,
+        "decodedBodySize": 1346,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/hero/hero_face.png",
+        "initiatorType": "img",
+        "transferSize": 1190,
+        "decodedBodySize": 890,
+        "pages": "scenes"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/intro-a-poster-WOjvnT3s.jpg",
+        "initiatorType": "video",
+        "transferSize": 945,
+        "decodedBodySize": 645,
+        "pages": "title"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_L.webp",
+        "initiatorType": "img",
+        "transferSize": 826,
+        "decodedBodySize": 526,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M.webp",
+        "initiatorType": "img",
+        "transferSize": 822,
+        "decodedBodySize": 522,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M3.webp",
+        "initiatorType": "img",
+        "transferSize": 810,
+        "decodedBodySize": 510,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M2.webp",
+        "initiatorType": "img",
+        "transferSize": 808,
+        "decodedBodySize": 508,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M3.webp",
+        "initiatorType": "img",
+        "transferSize": 802,
+        "decodedBodySize": 502,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_R.webp",
+        "initiatorType": "img",
+        "transferSize": 774,
+        "decodedBodySize": 474,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M.webp",
+        "initiatorType": "img",
+        "transferSize": 750,
+        "decodedBodySize": 450,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_L.webp",
+        "initiatorType": "img",
+        "transferSize": 750,
+        "decodedBodySize": 450,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M2.webp",
+        "initiatorType": "img",
+        "transferSize": 744,
+        "decodedBodySize": 444,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_M.webp",
+        "initiatorType": "img",
+        "transferSize": 738,
+        "decodedBodySize": 438,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M3.webp",
+        "initiatorType": "img",
+        "transferSize": 734,
+        "decodedBodySize": 434,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M2.webp",
+        "initiatorType": "img",
+        "transferSize": 734,
+        "decodedBodySize": 434,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_R.webp",
+        "initiatorType": "img",
+        "transferSize": 730,
+        "decodedBodySize": 430,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M.webp",
+        "initiatorType": "img",
+        "transferSize": 706,
+        "decodedBodySize": 406,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/golem_hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 644,
+        "decodedBodySize": 344,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/skeleton_hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 638,
+        "decodedBodySize": 338,
+        "pages": "dungeon"
+      },
+      {
+        "url": "https://xiuxian1-a10.pages.dev/assets/dungeon/xianxia/enemies/jiangshi_hurt.webp",
+        "initiatorType": "img",
+        "transferSize": 504,
+        "decodedBodySize": 204,
+        "pages": "dungeon"
+      }
+    ]
+  },
+  "discoveredAssets": {
+    "scripts": [
+      "https://xiuxian1-a10.pages.dev/scenes.js?v=20261124"
+    ],
+    "count": 20,
+    "assets": [
+      {
+        "path": "/assets/fonts/NotoSerifSC-subset.woff2",
+        "status": 200,
+        "bytes": 1142752
+      },
+      {
+        "path": "/assets/scenes/sect-map-hi.jpg",
+        "status": 200,
+        "bytes": 820612
+      },
+      {
+        "path": "/assets/scenes/plaza.jpg",
+        "status": 200,
+        "bytes": 706893
+      },
+      {
+        "path": "/assets/pano/library.jpg",
+        "status": 200,
+        "bytes": 699848
+      },
+      {
+        "path": "/assets/pano/realm.jpg",
+        "status": 200,
+        "bytes": 680588
+      },
+      {
+        "path": "/assets/pano/sword.jpg",
+        "status": 200,
+        "bytes": 551704
+      },
+      {
+        "path": "/assets/pano/fu.jpg",
+        "status": 200,
+        "bytes": 545508
+      },
+      {
+        "path": "/assets/pano/shop.jpg",
+        "status": 200,
+        "bytes": 541605
+      },
+      {
+        "path": "/assets/pano/forest.jpg",
+        "status": 200,
+        "bytes": 540281
+      },
+      {
+        "path": "/assets/scenes/gate.jpg",
+        "status": 200,
+        "bytes": 523712
+      },
+      {
+        "path": "/assets/pano/backhill.jpg",
+        "status": 200,
+        "bytes": 521244
+      },
+      {
+        "path": "/assets/pano/zhen.jpg",
+        "status": 200,
+        "bytes": 520407
+      },
+      {
+        "path": "/assets/pano/cave.jpg",
+        "status": 200,
+        "bytes": 516927
+      },
+      {
+        "path": "/assets/pano/gate-sphere.jpg",
+        "status": 200,
+        "bytes": 511741
+      },
+      {
+        "path": "/assets/pano/alchemy.jpg",
+        "status": 200,
+        "bytes": 446755
+      },
+      {
+        "path": "/assets/scenes/tribulation.jpg",
+        "status": 200,
+        "bytes": 436249
+      },
+      {
+        "path": "/assets/hero/hero_idle_hd.png",
+        "status": 200,
+        "bytes": 5375
+      },
+      {
+        "path": "/assets/hero/hero_run.png",
+        "status": 200,
+        "bytes": 2178
+      },
+      {
+        "path": "/assets/hero/hero_idle.png",
+        "status": 200,
+        "bytes": 2122
+      },
+      {
+        "path": "/assets/hero/hero_face.png",
+        "status": 200,
+        "bytes": 890
+      }
+    ],
+    "missing": [],
+    "totalBytes": 9717391
+  },
+  "errorsByPage": {
+    "title": [],
+    "scenes": [],
+    "shijing": [],
+    "panorama": [],
+    "dungeon": [
+      "Refused to execute script from 'https://xiuxian1-a10.pages.dev/pfx-lite.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    ],
+    "petal2d": []
+  }
+}
