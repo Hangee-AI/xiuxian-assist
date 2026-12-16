@@ -6,6 +6,12 @@
 
 ---
 
+## 下一轮派单（2026-12-16 13:00）· 详见 `DISPATCH_W4_ROUND2.md`
+
+> **现在请按 `docs/handoff/DISPATCH_W4_ROUND2.md` 派 W4 二轮**（先 `git fetch origin && git reset --hard origin/main` 拿最新 main；C-16 最终 / C-17 / N-15 4/4 / S-11..18 已验收合入，**不要重派**）。六批：① C-18..C-25（8 链）；② E-11..E-16（6）＋ N-16；③ M-07..M-10、N-09..N-13；④ A-17..A-25（8）；⑤ P-21..P-29、L-02..L-04；⑥ K 轨 K-21→K-26→K-27→K-28，并行 K-18/K-20/K-22/K-29/K-14/K-16。收口项：E-10 放量到 20、M-06 补齐 16（真 id）。转发话术在 §4。
+
+---
+
 ## W4 更新（2026-12-15 20:45）· 现在派 `TASKS_WAVE4.md`（75 张）
 
 > W3 的 45 张已收 41 张（K-06/14/16/17 由 lead 本地接手）；**现在请按 `docs/handoff/TASKS_WAVE4.md` 派 W4**。先 `git fetch origin && git reset --hard origin/main` 拿最新（含 W4 全部槽位桩 + 接线 + validator 周砚放行；校验 ERROR 0）。

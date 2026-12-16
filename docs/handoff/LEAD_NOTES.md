@@ -1,5 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## W4 二轮：C-16 最终 / C-17 / N-15 4/4 合入 + 下一轮派单（12-16 13:00）
+
+- **已验收合入**（本批 commit）：C-16 最终（dbe049c，占位换回 `zongzhu`）、C-17（e6d6774，守剑婢 `oldblade` 链，1,515 字）、N-15 4/4（8ea3b31，`sweeper` 阿拾 + `smith` 石大壮）；合入后基线：EVENTS 549 · MINDS 183 · OPENERS 33 · 回响链 37 · PEOPLE 36；`validate-content` ERROR 0 · WARN 2；`sim-events 10` / `check-chain` / `test-ledger` **222 PASS**；`build-viewer-test` + vite（`index-K3gwI_Uh.js`）+ `clean-dist-hashes`（0）+ `release-check` 全过。镜像 main/assist 与私有 assist 已推。
+- **回执**：`R-C-16.md`（最终）、`R-C-17.md`（新）、`R-N-15.md`（最终 4/4）；`R-S-11-18.md`、`R-E-10.md`、`R-M-06.md` 仍在。
+- **下一轮派单**：`docs/handoff/DISPATCH_W4_ROUND2.md`（六批：C-18..C-25 / E-11..E-16 + N-16 / M-07..M-10 + N-09..N-13 / A-17..A-25 / P-21..P-29 + L-02..L-04 / K 轨已解锁 11 张 + W3 遗留 K-14/K-16；收口 E-10 放量 20、M-06 补齐 16）；给团队助理的转发话术在 §4。
+- 未解锁：K-23（等 K-06）、K-24（试玩）、K-25（用户拍板）、K-30（K-14/K-22/K-26）；K-06 由 lead 本地做。
+- 用户下一步：把 `DISPATCH_W4_ROUND2.md` §4 话术转给团队助理；lead 继续 W4 验收/合入与 0.3.0。
+
+> 2026-12-16 13:00 · lead
+
 ## 0.2.0 已发布 · K-17 完成 · W3 内容 + K 轨收口（12-16 12:38）
 
 - **线上 0.2.0**：发布树 `9fc8ab8`（`7947bab..9fc8ab8`）；`/` 标题页 `v0.2.0`（`index-K3gwI_Uh.js` / `index-C9hBSr40.css`）；`/scenes.js` = `dist/scenes.js`（3,353,241B，sha1 一致）；`/scenes.html` 含 `lg-acts-alt`；`/assets/hero/hero_face.png` 200 真图；Cloudflare 约 1 分钟生效。
