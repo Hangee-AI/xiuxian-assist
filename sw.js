@@ -1,31 +1,112 @@
-/* A-18F · 《灵墟》网页版最小 Service Worker
- * 只做两件事：
- *   1) 首屏必要资源可离线打开（HTML network-first + 缓存回退；静态资源 stale-while-revalidate）
- *   2) 断网回退时通过 message 通知标题页显示离线提示
- * 缓存清单：
- *   预缓存 CORE：./、./index.html、./scenes.html、./scenes.js、./scenes-mobile-fix.css、./app-version.json
- *   运行时缓存：同源 GET 成功响应（标题页 hashed JS/CSS/字体/图、scenes.html 引用的场景资源等）
+/* A-18F / K-19S · 《灵墟》网页版 Service Worker
+ *   1) 首访即预缓存核心页面 + 主 JS/CSS（含 vite hash 产物）+ 字体子集（存在时）
+ *   2) 断网时 shijing / yujian / dungeon / backhill 等核心页可直接离线进入，
+ *      不再统一回退标题页
+ *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v1';
-const CORE_ASSETS = [
+const CACHE_VERSION = 'lingxu-shell-v2';
+
+/* 核心页面：断网可直达 */
+const CORE_PAGES = [
   './',
   './index.html',
   './scenes.html',
+  './panorama.html',
+  './shijing.html',
+  './yujian.html',
+  './dungeon.html',
+  './backhill.html',
+  './petal2d.html',
+  './abyss.html',
+  './secret-realm.html',
+  './viewer.html',
+  './walk.html',
+  './model.html',
+];
+
+/* 主 JS/CSS（非 hashed 部分；hashed index-*.js/css 由安装期解析 HTML 自动补齐） */
+const CORE_ASSETS = [
   './scenes.js',
   './scenes-mobile-fix.css',
-  './app-version.json',
+  './pano.js',
+  './shijing.js',
+  './yujian.js',
+  './petal2d.js',
+  './backhill.js',
+  './abyss.js',
+  './secret-realm.js',
+  './viewer.js',
+  './walk.js',
+  './model.js',
+  './sfx.js',
+  './pfx-lite.js',
 ];
+
+/* 字体子集：当前仓库缺失，存在时安装期自动缓存；缺失时忽略 404 */
+const FONT_ASSETS = [
+  './assets/fonts/NotoSerifSC-subset.woff2',
+];
+
+async function putIfOk(cache, url, res) {
+  if (res && res.ok) {
+    try { await cache.put(url, res.clone()); } catch (_) { /* ignore */ }
+  }
+}
+
+async function precacheUrl(cache, url) {
+  try {
+    const res = await fetch(url, { cache: 'reload' });
+    if (res && res.ok) {
+      await putIfOk(cache, url, res);
+      return res;
+    }
+  } catch (_) { /* 缺某个文件不阻塞安装 */ }
+  return null;
+}
+
+function localAssetRefs(html) {
+  const refs = [];
+  for (const m of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
+    let raw = m[1];
+    if (!raw || /^(?:[a-z]+:|\/\/|data:|#)/i.test(raw)) continue;
+    raw = raw.split('?')[0].split('#')[0];
+    if (!/\.(?:js|css)$/i.test(raw)) continue;
+    if (raw.startsWith('/') || raw.includes('..')) continue;
+    refs.push('./' + raw.replace(/^\.\//, ''));
+  }
+  return refs;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    await Promise.allSettled(CORE_ASSETS.map(async (url) => {
+    const done = new Set();
+
+    /* 1. 核心页面：同时解析 HTML 里的本地 JS/CSS（vite hash 产物等） */
+    const discovered = new Set([...CORE_PAGES, ...CORE_ASSETS]);
+    await Promise.all(CORE_PAGES.map(async (url) => {
+      const res = await precacheUrl(cache, url);
+      done.add(url);
+      if (!res || !/\.html$|\/$/.test(url)) return;
       try {
-        const res = await fetch(url, { cache: 'reload' });
-        if (res && res.ok) await cache.put(url, res.clone());
-      } catch (_) { /* 缺某个文件不阻塞安装 */ }
+        const html = await res.clone().text();
+        for (const ref of localAssetRefs(html)) {
+          if (!done.has(ref)) discovered.add(ref);
+        }
+      } catch (_) { /* ignore */ }
     }));
+
+    /* 2. 补齐明确列出的 JS/CSS 与 HTML 中发现的新产物 */
+    const rest = [...discovered].filter((u) => !done.has(u) && !CORE_PAGES.includes(u));
+    await Promise.allSettled(rest.map(async (url) => {
+      await precacheUrl(cache, url);
+      done.add(url);
+    }));
+
+    /* 3. 字体子集：文件存在则缓存；缺失时 404 不阻塞 */
+    await Promise.allSettled(FONT_ASSETS.map((url) => precacheUrl(cache, url)));
+
     await self.skipWaiting();
   })());
 });
@@ -58,6 +139,10 @@ async function cacheFirst(req) {
   return res || Response.error();
 }
 
+async function cachedPage(cache, name) {
+  return (await cache.match('./' + name)) || (await cache.match('/' + name)) || null;
+}
+
 async function navigationFallback(req) {
   const cache = await caches.open(CACHE_VERSION);
   try {
@@ -71,15 +156,18 @@ async function navigationFallback(req) {
   const direct = await cache.match(req, { ignoreSearch: true });
   if (direct) return direct;
   const url = new URL(req.url);
-  if (url.pathname.startsWith('/scenes')) {
-    const scenes = await cache.match('./scenes.html') || await cache.match('/scenes.html');
-    if (scenes) return scenes;
+  const p = url.pathname.replace(/^\/+/, '');
+  if (p && p !== 'index.html') {
+    const known = await cachedPage(cache, p);
+    if (known) return known;
   }
-  if (url.pathname.startsWith('/shijing')) {
-    const shijing = await cache.match('./shijing.html') || await cache.match('/shijing.html');
-    if (shijing) return shijing;
+  for (const prefix of ['scenes', 'shijing', 'yujian', 'dungeon', 'backhill', 'petal2d', 'abyss', 'secret-realm', 'panorama']) {
+    if (url.pathname.startsWith('/' + prefix)) {
+      const page = await cachedPage(cache, prefix + '.html');
+      if (page) return page;
+    }
   }
-  return (await cache.match('./index.html')) || (await cache.match('/index.html')) || (await cache.match('./')) || Response.error();
+  return (await cachedPage(cache, 'index.html')) || (await cache.match('./')) || Response.error();
 }
 
 self.addEventListener('fetch', (event) => {

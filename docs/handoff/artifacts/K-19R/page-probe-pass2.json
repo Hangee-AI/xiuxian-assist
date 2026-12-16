@@ -1,0 +1,399 @@
+[
+  {
+    "page": "index.html",
+    "url": "http://127.0.0.1:5299/index.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/video/intro-a-poster.jpg",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/scenes/gate-v2.jpg",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/scenes/gate-lite.webp",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/fonts/NotoSerifSC-subset.woff2"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/video/intro-a-poster.jpg",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/scenes/gate-v2.jpg",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/scenes/gate-lite.webp",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+        "type": "Font"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "51719.12",
+        "error": "net::ERR_ABORTED",
+        "canceled": true
+      }
+    ],
+    "mainStatus": 200,
+    "loadMs": 73,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 仙途",
+      "fcpMs": 168,
+      "dclMs": 59,
+      "loadMs": 68,
+      "domInteractiveMs": 56,
+      "hasCanvas": false,
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面板 建议全屏 · 键鼠 / 触屏 v0.2.1 · 存档",
+      "brokenImgs": [
+        "/assets/scenes/gate-v2.jpg",
+        "/assets/scenes/gate-lite.webp"
+      ]
+    },
+    "eval": {
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/index.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 168
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 168
+        }
+      ],
+      "fcp": 168,
+      "nav": {
+        "domInteractive": 56,
+        "dcl": 59,
+        "load": 68,
+        "duration": 68,
+        "responseStart": 4,
+        "transferSize": 17194
+      },
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面板 建议全屏 · 键鼠 / 触屏 v0.2.1 · 存档",
+      "hasCanvas": false,
+      "scripts": [
+        "/assets/index-CePyBFxO.js"
+      ],
+      "styles": [
+        "/assets/index-DcE9WfCo.css"
+      ],
+      "brokenImgs": [
+        "/assets/scenes/gate-v2.jpg",
+        "/assets/scenes/gate-lite.webp"
+      ]
+    },
+    "wallMs": 2587
+  },
+  {
+    "page": "scenes.html",
+    "url": "http://127.0.0.1:5299/scenes.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero/hero_face.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/scenes/gate.jpg?v=14",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/sword_keeper.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_03.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/w_herb_girl.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_04.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_06.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/e_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/d_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_09.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_07.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_08.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_10.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/a_09.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/a_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/elder_danfeng.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/zongzhu.png"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/hero/hero_face.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/scenes/gate.jpg?v=14",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/sword_keeper.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_03.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/w_herb_girl.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_04.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_06.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/e_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/d_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_09.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_07.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_08.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_10.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/a_09.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/a_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/elder_danfeng.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/zongzhu.png",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 209,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 仙途",
+      "fcpMs": 100,
+      "dclMs": 176,
+      "loadMs": 196,
+      "domInteractiveMs": 39,
+      "hasCanvas": false,
+      "bodyText": "‹ 回舆图 · Esc 山门 · 叩门入宗 石阶 · 回望来路 门柱 · 苔痕 匾额 · 一个「墟」字 山门 山门石阶没入雾里。你抬头，只剩一个「墟」字还在匾上。 这一处的景致还在路上，先看看舆图上的别处。 灵墟 LINGXU · 仙途 年 16 寿元剩 64 道行 0 · 练气 · 灵石 0 人物 心事1 因果 袋子 破境 入门 0/7 · 定下身份 更多",
+      "brokenImgs": [
+        "/assets/hero/hero_face.png"
+      ]
+    },
+    "eval": {
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/scenes.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 100
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 100
+        }
+      ],
+      "fcp": 100,
+      "nav": {
+        "domInteractive": 39,
+        "dcl": 176,
+        "load": 196,
+        "duration": 196,
+        "responseStart": 7,
+        "transferSize": 228031
+      },
+      "bodyText": "‹ 回舆图 · Esc 山门 · 叩门入宗 石阶 · 回望来路 门柱 · 苔痕 匾额 · 一个「墟」字 山门 山门石阶没入雾里。你抬头，只剩一个「墟」字还在匾上。 这一处的景致还在路上，先看看舆图上的别处。 灵墟 LINGXU · 仙途 年 16 寿元剩 64 道行 0 · 练气 · 灵石 0 人物 心事1 因果 袋子 破境 入门 0/7 · 定下身份 更多",
+      "hasCanvas": false,
+      "scripts": [
+        "/scenes.js?v=20261124"
+      ],
+      "styles": [],
+      "brokenImgs": [
+        "/assets/hero/hero_face.png"
+      ]
+    },
+    "wallMs": 2715
+  },
+  {
+    "page": "shijing.html",
+    "url": "http://127.0.0.1:5299/shijing.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/fonts/NotoSerifSC-subset.woff2"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+        "type": "Font"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "51860.4",
+        "error": "net::ERR_ABORTED",
+        "canceled": true
+      }
+    ],
+    "mainStatus": 200,
+    "loadMs": 5141,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 后山秘境",
+      "fcpMs": 92,
+      "dclMs": 5138,
+      "loadMs": 5138,
+      "domInteractiveMs": 5138,
+      "hasCanvas": true,
+      "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 未开命簿 寻 入山寻物 未开卷 卷 观景录 0/20 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山风 · 旧径 第 壹 景 后山 · 山坳 三界门径并立在山坳里，风从三道门里各走各的。 拖动 环视 · WASD 行走 · E 观景 · 1–5 换景 壹 后山 贰",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 后山秘境",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/shijing.html#back",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 92
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 92
+        }
+      ],
+      "fcp": 92,
+      "nav": {
+        "domInteractive": 5138,
+        "dcl": 5138,
+        "load": 5138,
+        "duration": 5138,
+        "responseStart": 6,
+        "transferSize": 53426
+      },
+      "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 未开命簿 寻 入山寻物 未开卷 卷 观景录 0/20 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山风 · 旧径 第 壹 景 后山 · 山坳 三界门径并立在山坳里，风从三道门里各走各的。 拖动 环视 · WASD 行走 · E 观景 · 1–5 换景 壹 后山 贰",
+      "hasCanvas": true,
+      "scripts": [
+        "/shijing.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 8538
+  },
+  {
+    "page": "yujian.html",
+    "url": "http://127.0.0.1:5299/yujian.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/pano/realm.jpg"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/pano/realm.jpg",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 13602,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 云游",
+      "fcpMs": null,
+      "dclMs": 13595,
+      "loadMs": 13595,
+      "domInteractiveMs": 13595,
+      "hasCanvas": true,
+      "bodyText": "灵墟 云游 御剑 · 三界门外 壹 · 山门 · 云阶 见闻 0/6 破 0 见闻册 J 音效 开 回舆图 回标题 重开一程 见闻 · 已录 E 收集见闻 · 山门牌坊 W/S前行·减速 A/D转向 Shift风雷冲刺 Space/C升降 拖动转头 1-5术法 左键九剑 右键斩空诀 E交互 J见闻册 V第一人称 剑意 100 1 九剑 2 斩空诀 3 七十二",
+      "brokenImgs": [
+        "/assets/pano/realm.jpg"
+      ]
+    },
+    "eval": {
+      "title": "灵墟 · 云游",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/yujian.html",
+      "paints": [],
+      "fcp": null,
+      "nav": {
+        "domInteractive": 13595,
+        "dcl": 13595,
+        "load": 13595,
+        "duration": 13595,
+        "responseStart": 3,
+        "transferSize": 23546
+      },
+      "bodyText": "灵墟 云游 御剑 · 三界门外 壹 · 山门 · 云阶 见闻 0/6 破 0 见闻册 J 音效 开 回舆图 回标题 重开一程 见闻 · 已录 E 收集见闻 · 山门牌坊 W/S前行·减速 A/D转向 Shift风雷冲刺 Space/C升降 拖动转头 1-5术法 左键九剑 右键斩空诀 E交互 J见闻册 V第一人称 剑意 100 1 九剑 2 斩空诀 3 七十二",
+      "hasCanvas": true,
+      "scripts": [
+        "/yujian.js"
+      ],
+      "styles": [],
+      "brokenImgs": [
+        "/assets/pano/realm.jpg"
+      ]
+    },
+    "wallMs": 17147
+  }
+]
