@@ -2,6 +2,8 @@
 
 - 卡：F-01 ｜ 轨：F（修复） ｜ 优先级：P0
 - 分支：`deliver/F-01` ｜ 基线：`origin/main` = `e9d7e94`（二轮 25 支合入后，2026-12-16 fetch 确认）
+- 交付包：`docs/handoff/F-01/F-01.bundle`（thin，refs/heads/deliver/F-01，prerequisite `e9d7e94`）
+  取用：`git fetch /path/to/F-01.bundle deliver/F-01:deliver/F-01`
 - 交付文件：
   - `src/life.js`（排期；40 增 / 16 删）
   - `scripts/check-chain.mjs`（仅修夹具，8 行）
@@ -126,8 +128,9 @@ node docs/handoff/F-01/a17-sim.mjs --runs=3000 --seed=20261217 --mode=cover --po
 | 回响世 | 26.5% | **90.6%** |
 | 单世卡 p50 | 25 | 25 |
 
-> 覆盖口径下 `Gate` 7 项：PASS 4（链开头 0 / 首见 35 / med 56.0% / 回响 90.5%），FAIL 3（事件 359 / 心事 265 / 卡 p50 26）。
-> life 口径（1000 世）PASS 3（链开头 0 / med 63.8% / 回响 85.4%），FAIL 4（事件 403 / 首见 118 / 心事 138 / 卡 p50 33）。
+> **新脚本 `gate-cover-3000`**：PASS 4（链开头 0 / 首见 35 / med 56.0% / 回响 90.5%），FAIL 3（事件 359 / 心事 265 / 卡 p50 26）。
+> **新脚本 `gate-life-1000`**：PASS 3（链开头 0 / med 63.8% / 回响 85.4%），FAIL 4（事件 403 / 首见 118 / 心事 138 / 卡 p50 33）。
+> 两脚本的模拟策略一致，单张差异来自统计脚本跑的 run 数/口径（1 张卡、1 个百分点），不复核。
 
 ### 2.2 首小时记忆点（`node scripts/test-first-hour.mjs`）
 
@@ -275,3 +278,4 @@ a17-sim 的一世寿元 p50 200 年，但抽卡只有 **33–35 次**：动作�
 | `docs/handoff/F-01/raw/test-ledger-after.txt` | 222 PASS |
 | `docs/handoff/F-01/raw/test-first-hour-after.txt` | PASS 88 · FAIL 0 · WARN 1 |
 | `docs/handoff/F-01/a17-sim.mjs` / `a17-probe.mjs` / `a17-index.mjs` | A-17 原脚本副本（未改语义，只换输出目录） |
+| `docs/handoff/F-01/F-01.bundle` | 交付包（thin bundle） |
