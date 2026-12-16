@@ -3122,6 +3122,56 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .alch-res-title { font-size: 17px; }
       }
 
+      /* ================= G-12 · 师承 / 符山入口收束 ================= */
+      .alch-migrate { margin: 10px 0 4px; padding: 9px 11px; border: 1px solid rgba(232, 201, 138, .22);
+        border-left: 3px solid #d9b478; background: rgba(232, 201, 138, .05);
+        font-size: 11px; line-height: 1.65; color: rgba(238, 230, 214, .72); }
+      .g12-legacy-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        flex-wrap: wrap; padding: 10px 12px; margin: 10px 0 12px;
+        border: 1px solid rgba(232, 201, 138, .28); border-left: 3px solid #d9b478;
+        background: rgba(232, 201, 138, .06); font-size: 11.5px; line-height: 1.65;
+        color: rgba(238, 230, 214, .78); }
+      .g12-legacy-banner.old { border-color: rgba(160, 175, 160, .22); border-left-color: #8f9a8a;
+        background: rgba(160, 175, 160, .05); }
+      .g12-legacy-banner > div { flex: 1 1 200px; min-width: 0; }
+      .g12-legacy-banner b { display: block; font-weight: 400; color: #f0dfb8;
+        letter-spacing: .08em; margin-bottom: 2px; }
+      .g12-legacy-banner .btn { min-height: 36px; padding: 6px 12px; font-size: 12px; flex: 0 0 auto; }
+      .g12-old-box { margin: 14px 0 12px; padding: 10px 12px; border: 1px dashed rgba(201, 168, 106, .36);
+        border-radius: 3px; background: rgba(201, 168, 106, .045); }
+      .g12-old-head { font-size: 10.5px; letter-spacing: .2em; color: rgba(232, 201, 138, .62);
+        margin-bottom: 7px; }
+      .g12-old-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        flex-wrap: wrap; padding: 7px 0; border-top: 1px solid rgba(232, 201, 138, .09); }
+      .g12-old-row:first-of-type { border-top: 0; }
+      .g12-old-row > div { flex: 1 1 190px; min-width: 0; }
+      .g12-old-row b { display: block; font-weight: 400; font-size: 12.5px; color: #f0dfb8;
+        letter-spacing: .06em; }
+      .g12-old-row span { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.6;
+        color: rgba(226, 217, 200, .5); }
+      .g12-old-row .btn { min-height: 34px; padding: 5px 12px; font-size: 11.5px; flex: 0 0 auto; }
+      .g12-old-foot { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(232, 201, 138, .09);
+        font-size: 10px; line-height: 1.55; color: rgba(226, 217, 200, .36); }
+      .g12-skill-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+        align-items: center; }
+      .g12-skill-btns .btn { min-height: 34px; padding: 5px 11px; font-size: 11.5px; }
+      .g12-tag { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 2px;
+        font-style: normal; font-size: 9.5px; letter-spacing: .05em; vertical-align: middle; }
+      .g12-tag.new { color: #e8c98a; border: 1px solid rgba(232, 201, 138, .4); }
+      .g12-tag.old { color: #b9b3a4; border: 1px solid rgba(185, 179, 164, .3); }
+      .ev-legacy-note { margin: 8px 0 2px; padding: 6px 9px; border-left: 2px solid rgba(201, 168, 106, .5);
+        background: rgba(201, 168, 106, .06); font-size: 10.5px; line-height: 1.6;
+        color: rgba(226, 217, 200, .58); }
+      @media (max-width: 560px) {
+        .g12-legacy-banner { align-items: stretch; }
+        .g12-legacy-banner .btn { width: 100%; min-height: 40px; }
+        .g12-old-row { align-items: stretch; }
+        .g12-old-row .btn { width: 100%; min-height: 40px; }
+        .g12-skill-btns { width: 100%; justify-content: stretch; }
+        .g12-skill-btns .btn { flex: 1 1 0; min-height: 40px; }
+        .g12-tag { font-size: 9px; }
+      }
+
       /* ================= G-05 · 命格（开局三选一 / 命格页 / 图鉴单列 / 事件抉择） ================= */
       #fate-pick { position: fixed; inset: 0; z-index: 82; display: flex; align-items: center; justify-content: center;
         padding: 18px; background: radial-gradient(circle at 50% 30%, rgba(32,26,18,.72), rgba(4,7,11,.92));

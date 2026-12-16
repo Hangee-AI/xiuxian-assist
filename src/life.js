@@ -11400,10 +11400,11 @@ export function nextStep(state) {
   }
 
   // 4.5 开局那几步挪到这里：手艺 → 剑 → 信物 → 一炉丹。
-  // 它们在指引最前面待了很久，结果玩家只要没进过藏经阁，
-  // 底栏几千年都是同一句「去藏经阁学一门手艺」，把破境、渡劫、心事全盖住了
-  // （200 世模拟里 15274 次全是这一句）。这四件确实该做，但不该比眼下真正卡着的那道门优先。
-  if (!Object.keys((l.craft || {}).paths || {}).length) return go('去藏经阁学一门手艺', '炼丹 / 制符 / 阵法 选一门', { panel: 'library' });
+  // G-12：新法（G-03 丹道/制符）不靠旧师承，指引统一指向炼丹房；
+  // 旧师承只作旧法保留，不再拦着新玩家去学手艺。
+  const oldPaths = Object.keys((l.craft || {}).paths || {}).length;
+  const alchDone = !!(l.alchemy && (l.alchemy.crafts || 0) > 0);
+  if (!oldPaths && !alchDone) return go('去炼丹房学一门手艺', '丹道 / 制符 · 选方投料看火候（新法不需师承）', { panel: 'alchemy' });
   if (!done.sword) return go('去剑冢拔一剑', '剑决定后面怎么走', { panel: 'sword' });
   if (!done.realm) return go('去后山秘境找信物', '门后九格，三年一次', { panel: 'realm' });
   if (!done.alchemy) return go('去丹房炼一炉', '选一张方子，投料，看火候', { panel: 'alchemy' });

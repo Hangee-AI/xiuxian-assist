@@ -116,7 +116,7 @@ const SCENES = {
     ],
   },
   alchemy: {
-    name: '丹房', sub: '炼一炉丹', img: './assets/pano/alchemy.jpg',
+    name: '丹房', sub: '炼丹 · 制符', img: './assets/pano/alchemy.jpg',
     spots: [
       { x: 50, y: 60, label: '炉前 · 落药', act: 'alchemy' },
       { x: 20, y: 72, label: '药圃 · 断锄', act: 'look', id: 'alchemy_hoe', text: '一把断锄插在垄边，柄上缠着布。布已经烂了，缠了不止一道——有人在这儿种了很多年。' },
@@ -153,9 +153,9 @@ const SCENES = {
   /* 下面三处的点位按各自实图里的物件摆：符山左朱砂崖、右下笔架朱砂罐；
      阵眼中天光、地面阵纹；百宝阁左货架、右柜台。别再让「石案」飘在云海上。 */
   fu: {
-    name: '符山 · 朱砂崖', sub: '画一道符', img: './assets/pano/fu.jpg',
+    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/pano/fu.jpg',
     spots: [
-      { x: 72, y: 72, label: '石案 · 铺纸收笔', act: 'drawfu' },
+      { x: 72, y: 72, label: '石案 · 铺纸画符', act: 'drawfu' },
       { x: 22, y: 34, label: '崖壁 · 前人笔意', act: 'look', id: 'fu_cliff', text: '崖壁上有一整片朱砂红，红里压着几道笔锋。没有落款——刻的人显然不打算让谁认出来。' },
       { x: 16, y: 84, label: '纸堆 · 没裁完的', act: 'look', id: 'fu_paper', text: '一堆裁了一半的黄纸，刀口齐齐朝山下。像有人裁到一半，被叫走了，再没回来。' },
       { x: 88, y: 12, label: '转一圈 · 环视', act: 'lookAround' },
@@ -344,47 +344,8 @@ function writeGuide(g) {
   } catch { /* 隐私模式忽略 */ }
 }
 
-/* 师承到底在哪一处：按 data_paths 的真条件算，不写死「藏经阁」。
-   火/木→丹房、金/水→藏经阁、土→剑冢；条件都还不够时给一句能走通的实话。 */
-function studyHintTarget() {
-  const l = life.ensure(state);
-  if (Object.keys((l.craft || {}).paths || {}).length) return null;
-  const cards = (craft.PATH_CARDS || []).filter((c) => c.path !== 'shu' && !c.dark);
-  const ready = cards.find((c) => {
-    const req = { ...(c.req || {}) };
-    delete req.touched; // 还没去过没关系，这一步就是去那儿
-    try { return craft.reqOk(state, req); } catch { return false; }
-  });
-  const pickScene = (c) => (c.scenes || []).find((x) => x !== 'map') || 'map';
-  if (ready) return { scene: pickScene(ready), path: ready.path };
-  const s = state.spirit || {};
-  const own = [s.element, s.subElement].filter(Boolean);
-  const pref = own.includes('fire') || own.includes('wood') ? 'alchemy'
-    : own.includes('metal') || own.includes('water') ? 'library'
-      : own.includes('earth') ? 'sword' : 'map';
-  return { scene: pref, path: null };
-}
-function studyHintStep() {
-  const t = studyHintTarget();
-  if (!t) return null;
-  const l = life.ensure(state);
-  const name = { dan: '炼丹', fu: '制符', zhen: '阵法' }[t.path] || '';
-  if (t.path && t.scene !== 'map') {
-    return { label: `去${SCENES[t.scene].name}学一门手艺`, sub: `${name} · 遇见教你的人就学`, scene: t.scene };
-  }
-  if (t.scene !== 'map' && l.year < 20) {
-    return { label: `去${SCENES[t.scene].name}坐一坐`, sub: '二十岁后，师承才会找上门', scene: t.scene };
-  }
-  return { label: '手艺还没着落', sub: '遇见肯教的人就学 · 不耽误日子', scene: null };
-}
-
-/* 底栏那一句只在「学手艺」这一步替换：其余指引原样走 life.nextStep。 */
-function guideNextStep(nx) {
-  if (!nx || nx.panel !== 'library' || !/学一门手艺/.test(nx.label || '')) return nx;
-  const s = studyHintStep();
-  if (!s) return nx;
-  return { label: s.label, sub: s.sub, scene: s.scene || undefined };
-}
+/* G-12：丹道/制符的新法正门是炼丹房（G-03），旧师承只作「旧法」保留；
+   底栏与入门不再把新玩家支去藏经阁拜师，学手艺统一由 life.nextStep → 炼丹房。 */
 
 function guideWayDue() {
   const g = readGuide();
@@ -404,19 +365,16 @@ function guideWayCard(after) {
 function guideSteps() {
   const l = life.ensure(state);
   const paths = Object.keys((l.craft || {}).paths || {});
+  const didCraft = !!(state.done && state.done.alchemy) || !!(l.alchemy && l.alchemy.crafts > 0);
   return [
     { k: 'who', name: '定下身份', hint: '性别与名字', done: !!(l.gender && l.gender !== '未定'),
       act: () => openPanel('bio', 'self') },
     { k: 'spirit', name: '测灵根', hint: '灵根定五行，后面的路都看它', done: !!state.spirit,
       act: () => openPanel('gate') },
     { k: 'goal', name: '立下这一世的愿', hint: '这一辈子想求什么', done: !!(l.run && l.run.key), act: null },
-    { k: 'craft', name: '学一门手艺', hint: (studyHintStep() || {}).sub || '师承看灵根，不在一处',
-      done: paths.length > 0,
-      act: () => {
-        const t = studyHintStep();
-        if (!t || !t.scene) { toast('手艺要有人肯教。先在山上走走，遇见了就学。'); return; }
-        fogTo(t.scene, (SCENES[t.scene] && SCENES[t.scene].name) || '');
-      } },
+    { k: 'craft', name: '学一门手艺', hint: '丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留）',
+      done: paths.length > 0 || didCraft,
+      act: () => openPanel('alchemy') },
     { k: 'ledger', name: '记下第一笔因果', hint: '欠与还，都会写回命簿', done: (l.ledger || []).length > 0,
       act: () => openPanel('ledger') },
     { k: 'fate', name: '遇见命里人', hint: '二十二岁后，有个人会来', done: !!l.fate, act: null },
@@ -940,9 +898,8 @@ function updateDock() {
     dots.style.cursor = 'pointer';
     dots.onclick = (e) => { e.stopPropagation(); openPanel('guide'); };
   }
-  // K-13 / A-12 P0-3：底栏「去藏经阁学一门手艺」曾是死路——藏经阁没有学艺入口，
-  // 而师承卡按灵根分在丹房/藏经阁/剑冢。这里只换这一句的落点与文案，不动 life.nextStep 的排序。
-  const nx = guideNextStep(life.nextStep(state));
+  // G-12：学手艺的下一步已由 life.nextStep 统一指向炼丹房（新法），不再在底栏另改落点。
+  const nx = life.nextStep(state);
   const nl = document.getElementById('dock-next-label');
   const ns = document.getElementById('dock-next-sub');
   const box = document.getElementById('dock-next');
@@ -2369,9 +2326,16 @@ function openPanel(id, arg) {
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
   const prevPid = panelRoot.dataset.pid;
   if (id === 'archive' && prevPid !== 'archive') LEDGER_PAGE = 0;
-  // G-03：从别处进炼丹房，回到丹道第一屏；炼丹房内部重绘（选方/开炉/结果）不打断手头这炉。
-  if (id === 'alchemy' && prevPid && prevPid !== 'alchemy') {
+  // G-03/G-12：从别处进炼丹房/符山制符台，回到该线第一屏；
+  // 面板内部重绘（选方/开炉/结果）不打断手头这炉。
+  if (id === 'alchemy' && prevPid !== 'alchemy') {
     ALCH.tab = 'dan';
+    ALCH.recipeId = null;
+    ALCH.result = null;
+    ALCH.note = null;
+  }
+  if (id === 'fu' && prevPid !== 'fu') {
+    ALCH.tab = 'fu';
     ALCH.recipeId = null;
     ALCH.result = null;
     ALCH.note = null;
@@ -2413,6 +2377,7 @@ function openPanel(id, arg) {
     achievements: typeof achievements.panelHtml === 'function' ? () => achievements.panelHtml() : null,
     shop: panelShop,
     fu: panelFu,
+    'fu-old': panelFuOld,
     zhen: panelZhen,
     dsl: panelDsl,
     guide: panelGuide,
@@ -2427,7 +2392,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -2620,7 +2585,7 @@ function bindPanel(id, arg) {
       });
     }
   }
-  if (id === 'alchemy') bindAlchemy();
+  if (id === 'alchemy' || id === 'fu') bindAlchemy();
   if (id === 'sword') bindSword();
   if (id === 'realm') bindRealm();
   if (id === 'tribulation') bindTrib();
@@ -2641,7 +2606,12 @@ function bindPanel(id, arg) {
   if (id === 'achievements') bindAchievements();
   if (id === 'diag') bindDiag();
   if (id === 'shop') bindShop();
-  if (id === 'fu') bindTiming(FU, FU_CFG);
+  if (id === 'fu-old') {
+    bindTiming(FU, FU_CFG);
+    panelRoot.querySelectorAll('[data-g12-go-new]').forEach((b) => {
+      b.addEventListener('click', () => openPanel('alchemy', 'fu'));
+    });
+  }
   if (id === 'zhen') bindTiming(ZHEN, ZHEN_CFG);
   if (id === 'dsl') bindDsl();
   if (id === 'guide') bindGuide();
@@ -2915,6 +2885,7 @@ function timingIntro(G, opts) {
       : `<button class="btn ghost" id="${gatherId}">${gatherTxt}</button>`}
     ${opts.matId ? `<button class="btn" id="${opts.matId}">${opts.matTxt}</button>` : ''}
     <button class="btn ghost" data-close>收起（Esc）</button>
+    ${opts.extraHtml || ''}
     ${failTxt || ''}`;
 }
 
@@ -2959,10 +2930,13 @@ function timingPanel(G, opts) {
   return null;
 }
 
-function panelFu() {
+/* G-12：旧法 · 符山石案（扫针画符）保留入口。
+   新玩家走 panelFu（制符台）；旧档有旧符山进度时，可从制符台下方「旧法」进这里。
+   产出仍走 bag.charm，done 键仍是 state.done.fu（旧档进度不丢、功德不重发）。 */
+function panelFuOld() {
   const l = life.ensure(state);
   const p = timingPanel(FU, {
-    title: '符山 · 石案', mode: 'ink', goTxt: '按住石案，笔锋跟着你的手走。三笔，一笔一笔吃满墨。',
+    title: '旧法 · 符山石案', mode: 'ink', goTxt: '旧法保留：按住石案，笔锋跟着你的手走。三笔，一笔一笔吃满墨。',
     ruinTxt: '墨在纸上散开，一道符成了黑团。',
     ruinHint: '纸是现成的，朱砂不是。下次运笔再稳些。',
     retryId: 'fu-retry', giveId: 'fu-give', giveTxt: '收笔', btnId: 'fu-btn', btnTxt: '收笔', tipId: 'fu-tip', progressPrefix: '符成',
@@ -2970,12 +2944,14 @@ function panelFu() {
   if (p) return p;
   const herb = l.bag.herb || 0;
   return timingIntro(FU, {
-    title: '符山 · 石案', doneKey: 'fu',
+    title: '旧法 · 符山石案', doneKey: 'fu',
     lore: '石案被历代的笔锋磨出了一道浅槽。你把纸按进槽里——正好合。',
-    needTxt: `画一张符：药材 ×2（现 ${herb}）· 两年。`,
+    needTxt: `画一张旧法符：药材 ×2（现 ${herb}）· 两年；产无名「符」。`,
     enough: herb >= 2, openId: 'fu-open', openTxt: '铺纸 · 开画',
     gatherId: 'fu-gather', gatherTxt: '山下 · 采药去',
     matId: 'fu-mat', matTxt: '崖边 · 取符料',
+    extraHtml: `<div class="g12-legacy-banner old"><div><b>旧法 · 保留</b><span>新制符已并入炼丹房 · 制符台（选符方、看火候，出有名字的符）。旧扫针仍可画，产出「符」在储物袋/斗法/渡劫照用。</span></div>
+      <button class="btn gold" data-g12-go-new="fu">去新制符台</button></div>`,
   });
 }
 function panelZhen() {
@@ -2999,17 +2975,23 @@ function panelZhen() {
 }
 
 /* 通用：把一次「扫针」小游戏绑到面板上。speed/收窄步长两处手感不同。 */
+function timingOpen(cfg) {
+  return openPanel(cfg.reopenId || cfg.panelId);
+}
+function timingGain(cfg) {
+  return gain(cfg.doneKey || cfg.panelId, cfg.merit);
+}
 function bindTiming(G, cfg) {
   const l = life.ensure(state);
   const matBtn = cfg.matId ? document.getElementById(cfg.matId) : null;
   if (matBtn) {
     matBtn.addEventListener('click', () => {
-      const r = craft.gather(state, cfg.panelId);
+      const r = craft.gather(state, cfg.gatherPlace || cfg.panelId);
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
       toast(r.ok ? `取到 ${r.names}` : r.why || '这里没有能带走的东西。');
-      openPanel(cfg.panelId);
+      timingOpen(cfg);
     });
   }
   const open = document.getElementById(cfg.openId);
@@ -3025,7 +3007,7 @@ function bindTiming(G, cfg) {
       if (cfg.mode === 'knots') { G.next = 0; G.order = shuffleKnots(); }
       save(); syncHud();
       if (life.isDead(state)) return showDeath();
-      openPanel(cfg.panelId);
+      timingOpen(cfg);
     });
     return;
   }
@@ -3049,7 +3031,7 @@ function bindTiming(G, cfg) {
       if (cfg.mode === 'knots') { G.next = 0; G.order = shuffleKnots(); }
       life.log(state, 'omen', cfg.retryLine);
       save(); syncHud();
-      openPanel(cfg.panelId);
+      timingOpen(cfg);
     });
     return;
   }
@@ -3086,7 +3068,7 @@ function bindTiming(G, cfg) {
       G.phase = 'ruin';
       life.log(state, 'deed', cfg.failLine);
       save(); syncHud();
-      openPanel(cfg.panelId);
+      timingOpen(cfg);
       return;
     }
     G.hits += 1;
@@ -3102,11 +3084,11 @@ function bindTiming(G, cfg) {
       life.addItem(state, cfg.outKey, n);
       if (cfg.outKey === 'charm') life.mindDo(state, 'craft_fu', 1);
       life.log(state, 'deed', cfg.winLine(n, perfect));
-      const first = !state.done[cfg.panelId];
-      gain(cfg.panelId, cfg.merit);
+      const first = !state.done[cfg.doneKey || cfg.panelId];
+      timingGain(cfg);
       toast(`${cfg.winToast} · 得${cfg.outName} ×${n}${perfect ? '（笔笔正中）' : ''}${first ? ` · 功德 +${cfg.merit}` : ''}`);
       save(); syncHud();
-      openPanel(cfg.panelId);
+      timingOpen(cfg);
     } else if (tip) {
       tip.textContent = `${cfg.progressPrefix} ${G.hits}/3`;
     }
@@ -3120,11 +3102,11 @@ function timingWin(G, cfg, perfect) {
   life.addItem(state, cfg.outKey, n);
   if (cfg.outKey === 'charm') life.mindDo(state, 'craft_fu', 1);
   life.log(state, 'deed', cfg.winLine(n, perfect));
-  const first = !state.done[cfg.panelId];
-  gain(cfg.panelId, cfg.merit);
+  const first = !state.done[cfg.doneKey || cfg.panelId];
+  timingGain(cfg);
   toast(`${cfg.winToast} · 得${cfg.outName} ×${n}${perfect ? '（笔笔正中）' : ''}${first ? ` · 功德 +${cfg.merit}` : ''}`);
   save(); syncHud();
-  openPanel(cfg.panelId);
+  timingOpen(cfg);
 }
 
 /* 画符：按住石案运笔，笔锋在朱砂段里把墨吃满一笔；松手或出段即断 */
@@ -3143,7 +3125,7 @@ function bindInk(G, cfg) {
     G.phase = 'ruin';
     life.log(state, 'deed', `${cfg.failLine}（${why}）`);
     save(); syncHud();
-    openPanel(cfg.panelId);
+    timingOpen(cfg);
   };
   const step = (t) => {
     if (G.phase !== 'go') return;
@@ -3211,7 +3193,7 @@ function bindKnots(G, cfg) {
     G.phase = 'ruin';
     life.log(state, 'deed', cfg.failLine);
     save(); syncHud();
-    openPanel(cfg.panelId);
+    timingOpen(cfg);
   };
   if (!G.order) G.order = [0, 1, 2, 3, 4];
   dots.forEach((b) => b.addEventListener('click', () => {
@@ -3226,7 +3208,7 @@ function bindKnots(G, cfg) {
 
 const FU_CFG = {
   mode: 'ink', inkNeed: 42,
-  panelId: 'fu', placeName: '符山', openId: 'fu-open', gatherId: 'fu-gather', gatherTo: 'forest',
+  panelId: 'fu-old', reopenId: 'fu-old', doneKey: 'fu', gatherPlace: 'fu', placeName: '符山', openId: 'fu-open', gatherId: 'fu-gather', gatherTo: 'forest',
   retryId: 'fu-retry', giveId: 'fu-give', btnId: 'fu-btn', tipId: 'fu-tip',
   costKey: 'herb', costN: 2, costName: '药', costYears: 2,
   speed: 0.9, width0: 20, widthMin: 10, shrink: 4, merit: 20,
@@ -3275,6 +3257,53 @@ function alchLackHint(line, r) {
   const lack = alchemy.needDetail(state, r).filter((x) => !x.ok);
   const names = lack.map((x) => `${x.name}×${x.need - x.have}`).join('、');
   return `缺 ${names} · 去「${alchemy.RECIPE_LINES[line].gatherLabel}」凑，或后山/符山/百宝阁补齐`;
+}
+
+/* G-12：旧师承/旧符山进度只读判定。不迁移、不删除任何旧字段：
+   有旧进度才露出「旧法」入口，新玩家只看见新法，不会两套混在一起。 */
+function legacyCraftInfo(path) {
+  const l = life.ensure(state);
+  const c = l.craft && typeof l.craft === 'object' ? l.craft : null;
+  const learned = !!(c && c.paths && c.paths[path]);
+  const tries = (c && c.tries && c.tries[path]) || 0;
+  let knownN = 0;
+  if (c && learned && (path === 'dan' || path === 'fu')) {
+    try { knownN = craft.recipesFor(state, path).length; } catch { knownN = 0; }
+  }
+  const doneFu = path === 'fu' && !!(state.done && state.done.fu);
+  return { learned, tries, knownN, doneFu, legacy: learned || knownN > 0 || tries > 0 || doneFu };
+}
+
+function alchLegacyHtml(line) {
+  const l = life.ensure(state);
+  const info = legacyCraftInfo(line);
+  if (!info.legacy) return '';
+  const bits = [];
+  if (info.learned || info.knownN > 0) {
+    bits.push(`<div class="g12-old-row">
+      <div><b>旧法 · 师承${line === 'dan' ? '丹方' : '符方'}（保留）</b>
+        <span>${info.learned ? `已入旧师承${info.tries ? ` · 动过 ${info.tries} 次手` : ''}，新法成算仍 +4%` : '旧师承进度保留'}${info.knownN ? ` · 已开旧方 ${info.knownN} 张` : ''}。旧方仍可按旧法开炉，不再新增。</span></div>
+      <button class="btn ghost" data-g12-old-craft="${line}">开旧炉</button>
+    </div>`);
+  }
+  if (line === 'fu') {
+    bits.push(`<div class="g12-old-row">
+      <div><b>旧法 · 符山石案（扫针）</b>
+        <span>旧扫针画符保留（药材×2 · 两年，产无名「符」）；新制符用上面的符方与火候。</span></div>
+      <button class="btn ghost" data-g12-old-fu>旧法画符</button>
+    </div>`);
+    const canSoil = (l.bag.blood || 0) >= 1 && (l.bag.hide || 0) >= 1;
+    bits.push(`<div class="g12-old-row">
+      <div><b>旧法 · 土法制符</b>
+        <span>兽血 ×1 + 兽皮 ×1 → 符 ×1（一年）。旧法保留，不占新法 16 炉。</span></div>
+      <button class="btn ghost" data-g12-old-charm ${canSoil ? '' : 'disabled'}>土法制符</button>
+    </div>`);
+  }
+  return `<div class="g12-old-box">
+    <div class="g12-old-head">旧法 · 保留入口</div>
+    ${bits.join('')}
+    <div class="g12-old-foot">旧法不删档：已入的师承、已开的旧方、旧材料与符/丹都还在；新法以本页为准。</div>
+  </div>`;
 }
 
 function alchListView(line) {
@@ -3342,6 +3371,7 @@ function alchListView(line) {
       ? `<button class="btn ghost" id="alch-sell">把丹卖给山下（${life.pillStock(state)} 颗 · ${life.bestPillQuality(state)}）</button>`
       : ''}
     <div class="alch-tip">做出来的丹符：储物袋里「用」；渡劫台、闭关洞府、斗法里各按时候用；也能拿来还账、送礼、卖百宝阁。</div>
+    ${alchLegacyHtml(line)}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
@@ -3418,23 +3448,68 @@ function alchResultView(line) {
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
-function panelAlchemy() {
-  const line = ALCH.tab === 'fu' ? 'fu' : 'dan';
-  const cfg = alchemy.RECIPE_LINES[line];
-  const body = ALCH.result ? alchResultView(line) : (ALCH.recipeId ? alchHeatView(line) : alchListView(line));
+function alchPanelHtml(line, opts = {}) {
+  const ln = line === 'fu' ? 'fu' : 'dan';
+  const cfg = alchemy.RECIPE_LINES[ln];
+  const body = ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln));
   return `<div class="alch-panel">
-    <div class="panel-title">${cfg.panel}<span>${line === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看图 · 成符或烧纸'}</span></div>
+    ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
+    <div class="panel-title">${opts.title || cfg.panel}<span>${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span></div>
     ${body}
   </div>`;
 }
 
+function panelAlchemy(arg) {
+  const want = arg === 'fu' || arg === 'dan' ? arg
+    : (arg && typeof arg === 'object' && (arg.tab === 'fu' || arg.tab === 'dan') ? arg.tab : null);
+  if (want) { ALCH.tab = want; ALCH.recipeId = null; ALCH.result = null; }
+  const line = ALCH.tab === 'fu' ? 'fu' : 'dan';
+  return alchPanelHtml(line);
+}
+
+/* G-12：符山石案 → 新制符台。旧扫针/旧师承符方在下方「旧法」保留。 */
+function panelFu() {
+  ALCH.tab = 'fu';
+  const info = legacyCraftInfo('fu');
+  const note = info.legacy
+    ? '符山石案已并入炼丹房 · 制符台：新法在这里选符方、看火候、成符。旧法（师承旧符方 / 符山扫针 / 土法制符）仍在下方保留，进度与产出都不丢。'
+    : '符山石案已并入炼丹房 · 制符台：选符方、投料、看火候、成符。旧「扫针」只作旧法保留，新玩家从本页走即可。';
+  return alchPanelHtml('fu', { title: '符山 · 制符台', note });
+}
+
 function bindAlchemy() {
-  const reopen = () => openPanel('alchemy');
+  const pid = panelRoot.dataset.pid === 'fu' ? 'fu' : 'alchemy';
+  const reopen = () => openPanel(pid);
+  panelRoot.querySelectorAll('[data-g12-old-craft]').forEach((b) => {
+    b.addEventListener('click', () => openPanel('craft', b.dataset.g12OldCraft));
+  });
+  panelRoot.querySelectorAll('[data-g12-old-fu]').forEach((b) => {
+    b.addEventListener('click', () => openPanel('fu-old'));
+  });
+  panelRoot.querySelectorAll('[data-g12-old-charm]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const ll = life.ensure(state);
+      if ((ll.bag.blood || 0) < 1 || (ll.bag.hide || 0) < 1) return toast('兽血或兽皮不够。');
+      life.takeItem(state, 'blood', 1);
+      life.takeItem(state, 'hide', 1);
+      life.addItem(state, 'charm', 1);
+      life.mindDo(state, 'craft_fu', 1);
+      life.spend(state, 1);
+      life.log(state, 'deed', '你用兽血与兽皮画了一张符。晾干要一年。');
+      save();
+      syncHud();
+      if (life.isDead(state)) return showDeath();
+      toast('旧法 · 得符一张 · 折一年');
+      reopen();
+    });
+  });
   panelRoot.querySelectorAll('[data-alch-tab]').forEach((b) => {
     b.addEventListener('click', () => {
-      ALCH.tab = b.dataset.alchTab === 'fu' ? 'fu' : 'dan';
+      const want = b.dataset.alchTab === 'fu' ? 'fu' : 'dan';
+      ALCH.tab = want;
       ALCH.recipeId = null;
       ALCH.result = null;
+      if (pid === 'fu' && want === 'dan') { openPanel('alchemy', 'dan'); return; }
       reopen();
     });
   });
@@ -4869,7 +4944,7 @@ function panelLibrary() {
     ).join('')}</div>
     <button class="btn ghost" id="onepage">只抄一页（一年，涨一点道行，不涨悟）</button>
     <button class="btn ghost" id="lib-mat">在旧册堆里翻找（一年）</button>
-    ${craft.hasPath(state, 'fu') ? '<button class="btn gold" id="lib-rune">看符谱（符箓阁传的）</button>' : ''}
+    ${craft.hasPath(state, 'fu') ? '<button class="btn ghost" id="lib-rune">旧法 · 看符谱（符箓阁传的）</button>' : ''}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 function bindLibrary() {
@@ -5128,10 +5203,10 @@ function panelBio(tab) {
         return `<button class="btn gold" id="eatpill">服一颗丹 ${total}${qStr}</button>`;
       })()}
       <div class="craft">
-        <div class="craft-h">手工</div>
+        <div class="craft-h">手工与制符</div>
         <div class="craft-row">
-          <div><b>护身符</b><span>兽血 ×1 · 兽皮 ×1 → 符 ×1</span></div>
-          <button class="btn ghost" id="craft-charm" ${l.bag.blood >= 1 && l.bag.hide >= 1 ? '' : 'disabled'}>制符</button>
+          <div><b>制符台</b><span>符方 · 投料 · 看火候 → 有名字的符（炼丹房 · 制符）</span></div>
+          <button class="btn ghost" id="craft-charm">去制符台</button>
         </div>
         <div class="craft-row">
           <div><b>引雷阵</b>${l.flags.formation ? '<em>已布</em>' : ''}<span>兽骨 ×2 → 渡劫成功率 +8%（一次）</span></div>
@@ -5141,20 +5216,48 @@ function panelBio(tab) {
       <button class="btn ghost" data-close>收起（Esc）</button>`;
   }
   if (t === 'skill') {
+    const legacyOld = ['dan', 'fu'].filter((p) => legacyCraftInfo(p).legacy);
     const skillRows = craft.PATH_KEYS.map((p) => {
       const prog = craft.pathProgress(state, p);
       const nm = craft.PATH_NAMES[p] || { name: p };
       const learned = craft.hasPath(state, p);
       const teacher = craft.teacherOf(state, p);
       const nRecipes = learned ? craft.recipesFor(state, p).length : 0;
+      const isNew = p === 'dan' || p === 'fu';
+      if (isNew) {
+        return `<div class="craft-row">
+          <div><b>${nm.name}<i class="g12-tag new">新法</i></b>
+            ${learned
+              ? `<em>旧法师承 · ${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''} · 新法成算 +4%</em>`
+              : '<em style="opacity:.45">旧法未入门 · 新法不靠师承，随时可开</em>'}
+            <span>${learned ? `旧法已开方 ${nRecipes} 张${teacher ? ` · 师从${teacher.name}` : ''}（可开旧炉）` : (nm.how || '旧法要有人肯教；新法在炼丹房直接选方。')}</span></div>
+          <div class="g12-skill-btns">
+            <button class="btn gold" data-g12-new="${p}">${p === 'dan' ? '去炼丹房' : '去制符台'}</button>
+            ${learned ? `<button class="btn ghost" data-craft="${p}">旧法开炉</button>` : ''}
+          </div>
+        </div>`;
+      }
       return `<div class="craft-row">
-        <div><b>${nm.name}</b>${learned
+        <div><b>${nm.name}<i class="g12-tag old">师承</i></b>${learned
           ? `<em>${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''}</em>`
           : '<em style="opacity:.45">未入门</em>'}
           <span>${learned ? `会 ${nRecipes} 张方子${teacher ? ` · ${teacher.name}` : ''}` : nm.how || '还没有人教过你。'}</span></div>
         <button class="btn ghost" ${learned ? '' : 'disabled'} data-craft="${p}">${learned ? '开炉' : '未学'}</button>
       </div>`;
     }).join('');
+    const legacyCount = legacyOld.reduce((n, p) => n + craft.recipesFor(state, p).length, 0);
+    const legacyHtml = legacyOld.length
+      ? `<div class="g12-old-box">
+          <div class="g12-old-head">旧法 · 保留入口</div>
+          <div class="g12-old-row">
+            <div><b>旧师承炉（已经开过的门）</b>
+              <span>已入的师承、已开的旧方（${legacyCount} 张）、旧材料与残页都还在；只保留入口，不再新增。</span></div>
+            <div class="g12-skill-btns">
+              ${legacyOld.map((p) => `<button class="btn ghost" data-craft="${p}">开旧${p === 'dan' ? '丹' : '符'}炉</button>`).join('')}
+            </div>
+          </div>
+        </div>`
+      : '';
     const mats = craft.matsOwned(state);
     const matHtml = mats.length
       ? mats.map((m) => `<span class="mat"><b>${m.name}</b><em>×${m.n}</em></span>`).join('')
@@ -5167,8 +5270,9 @@ function panelBio(tab) {
           .join('')
       : '<div class="chron-row" style="opacity:.4"><span class="ct">还没有人肯往下说。</span></div>';
     return `<div class="panel-title">本事</div>${tabs}
-      <div class="panel-text" style="opacity:.55">三途都不是点一下就有的。得有个人先看上你，你才学得会。没学的东西，这里写着「未入门」。</div>
+      <div class="panel-text" style="opacity:.58">新法：丹道、制符在<b>炼丹房</b>——选方、投料、看火候，不靠师承也能开。旧法：师承仍保留，拜过师新法成算 +4%，旧方与旧扫针在「旧法」里照旧能开；阵法仍走师承。没学的东西写着「未入门」。</div>
       <div class="craft">${skillRows}</div>
+      ${legacyHtml}
       <div class="bio-sec">神功（${arts.owned(state).length}/${arts.ARTS.length}）</div>
       ${arts.owned(state).length
         ? arts.owned(state).map((a) => `<div class="chron-row"><span class="cy">第${a.year}年</span><span class="ct">《${a.name}》<em style="font-style:normal;opacity:.55"> · ${a.effText}</em></span></div>`).join('')
@@ -5498,6 +5602,9 @@ function bindBio(tab) {
   panelRoot.querySelectorAll('[data-craft]').forEach((b) =>
     b.addEventListener('click', () => openPanel('craft', b.dataset.craft))
   );
+  panelRoot.querySelectorAll('[data-g12-new]').forEach((b) =>
+    b.addEventListener('click', () => openPanel('alchemy', b.dataset.g12New === 'fu' ? 'fu' : 'dan'))
+  );
   const eat = document.getElementById('eatpill');
   if (eat) {
     eat.addEventListener('click', () => {
@@ -5531,29 +5638,10 @@ function bindBio(tab) {
     });
   }
 
-  /* 手工：制符 / 布阵（材料来自妖兽森林） */
+  /* G-12：制符统一走炼丹房 · 制符台；旧土法制符收进制符台的「旧法」保留入口。 */
   const cCharm = document.getElementById('craft-charm');
   if (cCharm) {
-    cCharm.addEventListener('click', () => {
-      // 学过制符就进「挑一张符来画」，没学过才走这条简化的老路
-      if (craft.hasPath(state, 'fu')) {
-        openPanel('craft', 'fu');
-        return;
-      }
-      const ll = life.ensure(state);
-      if (ll.bag.blood < 1 || ll.bag.hide < 1) return;
-      life.takeItem(state, 'blood', 1);
-      life.takeItem(state, 'hide', 1);
-      life.addItem(state, 'charm', 1);
-      life.mindDo(state, 'craft_fu', 1);
-      life.spend(state, 1);
-      life.log(state, 'deed', '你用兽血与兽皮画了一张符。晾干要一年。');
-      save();
-      syncHud();
-      if (life.isDead(state)) return showDeath();
-      toast('得护身符一张 · 折一年');
-      openPanel('bio', 'bag');
-    });
+    cCharm.addEventListener('click', () => openPanel('alchemy', 'fu'));
   }
   const cForm = document.getElementById('craft-formation');
   if (cForm) {
@@ -6315,6 +6403,9 @@ function showEventCard(card, done, onCancel) {
       <i class="lm-thread" aria-hidden="true"></i>
     </div>` : ''}
     <div class="ev-body lx-card-body">${shot}${bodyHtml}</div>
+    ${card.card === 'path' && card.path !== 'shu'
+      ? `<div class="ev-legacy-note">旧法师承：学会后新法成算仍 +${card.path === 'zhen' ? '0%（阵法仍走此门）' : '4%'}，旧方保留可开；新法入口在炼丹房。</div>`
+      : ''}
     ${fateOpt ? `<div class="ev-fate-note">命格 · ${fateDef ? fateDef.name : ''}：这一页多出一条只有你走得通的抉择。</div>` : ''}
     ${card.ledger ? '<div class="ev-tail ledger-tail">这一选会写回命簿。红线牵到你面前，躲得过今年，躲不过它的日子。</div>' : ''}
     ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">沙漏从这一年走起：耽搁一分钟，这一世就少一年。</div>' : ''}
@@ -6495,10 +6586,20 @@ function panelCraft(path) {
   const learned = craft.hasPath(state, p);
   const teacher = craft.teacherOf(state, p);
   const prog = craft.pathProgress(state, p);
-  const head = `<div class="panel-title">${nm.name}${learned ? ` · ${craft.TIER_NAME[prog.tier]}` : ''}</div>`;
+  const isLegacy = p === 'dan' || p === 'fu';
+  const legacyNote = isLegacy
+    ? `<div class="g12-legacy-banner">
+         <div><b>旧法 · 师承炉（保留）</b><span>旧方仍可在这里开炉，进度与材料不动；新法在炼丹房（${p === 'dan' ? '丹道 · 炼丹' : '制符 · 画符'}），你的师承在新法成算里仍 +4%。</span></div>
+         <button class="btn gold" data-g12-to-new="${p}">去${p === 'dan' ? '炼丹房' : '制符台'}</button>
+       </div>`
+    : `<div class="g12-legacy-banner old">
+         <div><b>阵法 · 师承旧法</b><span>新法暂未覆盖阵法，这里仍是阵法正门；阵眼也可直接落阵。</span></div>
+       </div>`;
+  const head = `<div class="panel-title">${isLegacy ? '旧法 · ' : ''}${nm.name}${learned ? ` · ${craft.TIER_NAME[prog.tier]}` : ''}</div>`;
   if (!learned) {
     const t = craft.TEACHERS[p] || {};
     return `${head}
+      ${legacyNote}
       <div class="panel-text">你还没入这一门。山上有的是肯教的人，只是他们得先看见你。</div>
       <div class="panel-text" style="opacity:.62">${t.text || ''}${t.line ? `<br>他说：「${t.line}」` : ''}</div>
       <div class="panel-text" style="opacity:.45">${nm.how || '等你哪天被看见。'}</div>
@@ -6521,7 +6622,7 @@ function panelCraft(path) {
         .map((r) => {
           const known = craft.recipeKnown(state, r);
           const need = craft.needDetail(state, r);
-          const ok = craft.canCraft(state, r);
+          const ok = craft.canCraft(state, r.id);
           const fail = Math.round(craft.failRate(state, r) * 100);
           const tierCn = ['', '一', '二', '三'][r.tier] || r.tier;
           const lrn = craft.canLearnRecipe(state, r);
@@ -6570,6 +6671,7 @@ function panelCraft(path) {
       : `<div class="bio-sec">缺的东西去哪儿拿</div><div class="panel-text" style="opacity:.4">这几味眼下没有能采的地方。别的门路——宗门、妖兽、天时——也许会碰上。</div>`
     : '';
   return `${head}
+    ${legacyNote}
     ${gift}
     <div class="panel-text" style="opacity:.55">${nm.line || ''}${teacher ? ` · 你师从${teacher.name}` : ''}</div>
     ${
@@ -6594,6 +6696,10 @@ function panelCraft(path) {
 }
 function bindCraft(path) {
   const p = craft.PATH_KEYS.indexOf(path) >= 0 ? path : 'dan';
+
+  panelRoot.querySelectorAll('[data-g12-to-new]').forEach((b) => {
+    b.addEventListener('click', () => openPanel('alchemy', b.dataset.g12ToNew === 'fu' ? 'fu' : 'dan'));
+  });
 
   // 缺的东西就地采：花一年，让「方子→料→炼」在一屏里闭环
   panelRoot.querySelectorAll('[data-gather]').forEach((b) => {
@@ -8477,7 +8583,7 @@ function panelGuide() {
     <div class="panel-text" style="opacity:.8">底栏最右那行写着眼下最要紧的事，点旁边的「去」直接过去。它只是提示，不会自己替你走。数字键选卡，Enter/空格确认，Esc 收起面板。</div>
     <div class="panel-text" style="opacity:.62">渡劫之前，这四件是门槛。做过的点会亮起来。</div>
     ${row('gate', '广场 · 测灵根', '灵根定五行。往后炼丹、拔剑、渡劫，都看这一条。', 'plaza')}
-    ${row('alchemy', '丹房 · 炼一炉', '两株药、三把火、三年。炼成的丹能续几年命。', 'alchemy')}
+    ${row('alchemy', '炼丹房 · 丹道 / 制符', '选方、投料、看四档火候，成丹或炸炉；丹能续命，符能护身。', 'alchemy')}
     ${row('sword', '剑冢 · 择一剑', '剑决定手上有几分力气。', 'sword')}
     ${row('realm', '后山秘境 · 寻信物', '门后九格，三年一次。带回的印记折进战力。', 'realm')}
     <div class="panel-text" style="opacity:.8">后山秘境在舆图北边，出来带回信物与印记。剑狱是单独的一关，底栏「入剑狱」也能进；赢了带剑意回来，输了留一道旧伤，旧伤会拖慢闭关。剑狱一趟一年，进去前想清楚。</div>
@@ -8486,9 +8592,9 @@ function panelGuide() {
     <div class="panel-text" style="opacity:.8">遇兽用剑、符、丹；宗门大比每六年一次，对手有名有姓。浮层斗法里数字键放功法、空格普通剑击、Esc 退走；囊中物点一下就掷出去，护体挡点数，挡满才散。</div>
     <div class="craft-row"><div><b>去看斗法与宗门大比</b><em>同一套暴击与点数护体，文字回合和拔剑浮层口径一致。</em></div><button class="btn ghost" data-guide-panel="dsl">去看斗法</button></div>
 
-    <div class="panel-title" style="font-size:16px;margin-top:16px">三 · 丹符阵师承</div>
-    <div class="panel-text" style="opacity:.8">师承不在同一处：火/木灵根去<b>丹房</b>，金/水灵根去<b>藏经阁</b>，土灵根去<b>剑冢</b>。有人肯教，才学得会炼丹、制符、阵法；火候与失败率先在面板里看清，再决定要不要把材料投进去。</div>
-    <div class="craft-row"><div><b>去看手艺</b><em>丹续命，符伤敌，阵护身；做出来的东西在两处斗法里都能用。</em></div><button class="btn ghost" data-guide-panel="craft">去看手艺</button></div>
+    <div class="panel-title" style="font-size:16px;margin-top:16px">三 · 丹道 · 制符 · 阵法</div>
+    <div class="panel-text" style="opacity:.8"><b>新法</b>：丹道、制符在<b>炼丹房</b>（地图上丹房 → 炉前）——选方、投料、看火候，成算与失败代价都写在面板上，不靠师承也能开。<b>旧法</b>：师承仍保留（火/木→丹房、金/水→藏经阁、土→剑冢），拜过师新法成算 +4%，旧方与旧扫针收在「本事 → 旧法」；阵法仍走师承旧法。丹续命，符护身/伤敌，阵护身，做出来的东西在斗法与渡劫里都能用。</div>
+    <div class="craft-row"><div><b>去炼丹房</b><em>丹道 / 制符两页签：选方看火候；旧法师承与旧方在「本事 → 旧法」。</em></div><button class="btn ghost" data-guide-panel="alchemy">去炼丹房</button></div>
 
     <div class="panel-title" style="font-size:16px;margin-top:16px">四 · 账本与存档</div>
     <div class="panel-text" style="opacity:.8">命簿记着你见过的人、欠下的账、没走完的路；跨世图鉴把每一世见过的名字留下。每一世都会死，死了翻命簿，下一世接着来。</div>
