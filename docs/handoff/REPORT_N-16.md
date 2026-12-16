@@ -1,10 +1,10 @@
-# REPORT_N-16 · 新人物 4 人（第一版 2/4 样板，待反馈）
+# REPORT_N-16 · 新人物 4 人（4/4：洛清 / 宋绫 / 顾青 / 阿九）
 
 ## 给用户的三行话（请转给 lead）
 
-- 交了：`noble_lady` 洛清、`red_blade` 宋绫 两人完整词条（**第一版待反馈**），写在 `src/data_people_ext4.js`；`painter`、`night_walker` 等 `R-N-16` 回执后再补。
-- 自检：`node --check` 0；`validate-content` 人物段 PASS 42 项、ERROR 0 · WARN 2；`sim-events 40` 退出 0；两人 `talkTo`/赠礼/邀约/战斗字段实跑通过。
-- 想请 lead 定：洛清的 `scene` 取 `gate` 是否合适、`c_06/c_07` 与随机 NPC 图池撞脸怎么处理、「她要找的旧东西」留白要不要在 M 轨或后续卡里定死。
+- 交了：`deliver/N-16` 在 `7dda030` 之上补 `painter` 顾青、`night_walker` 阿九，`PEOPLE_ORDER_EXT4` 补齐 4 人；前两位洛清、宋绫逐字未动。
+- 自检：`node --check` 0；`validate-content` 人物段 PASS 44 项（ORDER 27）、ERROR 0 · WARN 2；`test-ledger` 222 PASS；`sim-events 40` 年均 0.80 / 64 次；两人 `talkTo`/赠礼/邀约/战斗实跑通过。
+- 想请 lead 定：`c_08/c_09` 与随机 NPC 图池（书斋女子 / 蒙面客）撞图怎么处理、顾青 85 段「停笔无名坟」是否与 M 轨画像线冲突、阿九 `like` 里的 `tally` 是否合适。
 
 ## 0. 交付信息
 
@@ -111,5 +111,83 @@ ALL OK
 
 - 未实机看人物面板长文本与立绘裁切；未跑 build/发布，未跑 release-check。
 - 汉字数为整份词条粗估（含字段值全文），只作参考，不作验收口径。
-- `painter` 顾青与 `DISCIPLES` 里 `d_gu` 同名的问题（`docs/lore/main-quest-3.md` §5.7）仍需 lead 先拍板，下一轮开工前先问，不擅自改名。
-- 下一轮：收到 `R-N-16` 后补 `painter`、`night_walker` 两位，再补齐 `PEOPLE_ORDER_EXT4` 四项。
+- `painter` 顾青与 `DISCIPLES` 里 `d_gu` 同名的问题（`docs/lore/main-quest-3.md` §5.7）：lead 已放行，按「入门前的顾青」写，不另造第二个画师、不改名。
+- 第二轮（2026-12-16）：`painter`、`night_walker` 已补齐，`PEOPLE_ORDER_EXT4` 现为 4 人；详见 §7。
+
+## 7. 第二轮补交：`painter` / `night_walker`（4/4）
+
+### 7.1 本轮两人清单
+
+| id | 姓名 / 称谓 | scene | art（未改） | bio 段数 | lines 档位 | invite.need | combat | like（现有物品 key） / hate |
+|---|---|---|---|---:|---:|---:|---|---|
+| `painter` | 顾青 · 山门外画师 | `plaza` | `c_08.png` | 5（0/15/35/60/85） | 5（0..4） | 35 | 援 / 5 | `herb`、`tally` / `blood` |
+| `night_walker` | 阿九 · 夜行送货人 | `gate` | `c_09.png` | 5（0/15/35/60/85） | 5（0..4） | 35 | 援 / 6 | `hide`、`tally` / `jade` |
+
+`PEOPLE_ORDER_EXT4 = ['noble_lady', 'red_blade', 'painter', 'night_walker']`；前两位的正文未动，本轮只追加两人并补 ORDER。
+
+### 7.2 两人各一句定位
+
+- **顾青：画活人难、画死人易的手艺人。** 话少、手稳、不改样；画舆图先自己走一遍，没走过的近路给钱也不画；画像不收定金，没人取的纸边黄了也不扔。写的是「入门前的顾青」，不碰 `d_gu` 的药圃、徒弟阶段和「我没有别的地方可去」那句入门台词，避免和 `DISCIPLES` 抢同一个人。
+- **阿九：只认托付、不认人的夜路送货人。** 接货只问送到哪儿、交给谁、急不急；不拆包，不是不好奇，是「拆了就得替里头的东西做主」；认路不认脸，送到的信被当面烧了也不追问。她不是魔道、不是全知情报口，只提供「送到」和「没送到」。
+
+与近邻的分界：顾青不碰赵阈的抄碑、老执事的抄经、说书人的旧事，只落在纸、墨、舆图、遗像上；阿九不碰裴七的「欠人必还」、绛衣的旧物鉴定、`w_13` 的商队账，只落在布包、信筒、鞋底、夜路。
+
+### 7.3 自检原始输出（第二轮）
+
+```text
+$ node --check src/data_people_ext4.js
+CHECK OK（退出码 0）
+
+$ node scripts/validate-content.mjs
+事件 550 · 心事 183 · 账本开头 34 · 回响链 38 · 人物 44
+
+-- 3. 人物 PEOPLE --
+   [PASS] 44 项 · PEOPLE_ORDER 27 人 / NPCS 11 人 · 错误 0 · 提示 0
+
+-- 问题明细 --
+   [WARN] EVENTS — 标题重复 2 次：「丹房起火」
+   [WARN] LEDGER_RETURNS.med — 第一幕只有 1 个选项挂第二笔（brief 建议 ≥2）
+汇总：ERROR 0 · WARN 2
+全绿：内容校验通过（退出码 0）
+
+$ node scripts/test-ledger.mjs
+===== 222 PASS / 0 FAIL =====
+
+$ node scripts/sim-events.mjs 40
+一生 80 年平均 0.80 次/年，共 64.0 次
+事件种类 77，最多：o_pick×480 goal_pick×480 mt_calamity×360 q2_57_bigmeet2×40 s07_stele×40 q2_59_duel×40
+
+$ node /tmp/n16check3.mjs
+== painter ==
+name=顾青 scene=plaza art=c_08.png bio=5 at=0/15/35/60/85 lines=01234 need=35 combat=援/5
+like keys valid: true hate keys valid: true | like= herb+tally hate= blood
+talk: 「坐。半个时辰。别动。」
+gift like: 他接过去看了看，搁在桌角：「这个能入画。」当天就添了两笔。
+gift ok: 「放着吧。」他把东西挪到纸边，继续画。
+gift hate: 他没接：「血一干就发黑。画不了人。」
+invite(未到门槛): 「这张还没干。你自去。」
+invite(到门槛): 「成。等我收笔。」他把纸压好，笔别在袖口。
+combat: 顾青把砚台里的残墨泼出去，趁对面闭眼，拉着你退 | 「墨进了眼，得洗半天。」他蹲下去捡笔。 | 他横过画板替你挡了一下，纸破了一层，人没退
+== night_walker ==
+name=阿九 scene=gate art=c_09.png bio=5 at=0/15/35/60/85 lines=01234 need=35 combat=援/6
+like keys valid: true hate keys valid: true | like= hide+tally hate= jade
+talk: 「有东西要送？说地方。别的不必讲。」
+gift like: 她翻看了一下，收进内袋：「路上用得着。」没道谢，先问下一趟什么时候走。
+gift ok: 「收下了。」她掂了掂，塞进包里，没多话。
+gift hate: 她把玉推回来：「这个太亮。夜里走路，不带惹眼的东西。」
+invite(未到门槛): 「这单还没送到。你等下一趟。」
+invite(到门槛): 「成。你走前头，我断后——夜里，后头比前头要紧。」
+combat: 阿九把信筒掷出去，人已经贴到墙根 | 「东西还在。走。」 | 她拽住你后领往墙根一带，自己贴着墙站定
+PEOPLE = 44 ORDER = 27 | 4 人齐 = true
+整句重复 = 0
+```
+
+两条 WARN 仍是基线旧账，非本卡新增；`sim-events` 的「事件种类」在 77–80 间浮动，年均 0.80 / 64 次不变。
+
+### 7.4 待 lead 定（第二轮）
+
+1. **`c_08` / `c_09` 撞随机图池**：`c_08.png` 在 `src/npc_pool.js` 附近标「书斋女子」（`e_shuzhai` 也在用），`c_09.png` 标「蒙面客」（`c09` / `wander`）。本卡按卡面保留 art；要不要给随机池或事件换图，请 lead 定。
+2. **顾青 85 段的「无名坟」**：只写他停笔、把纸压在坟前，不替玩家选「画坟还是画空石」，也不写碑上名字；若与 M 轨 `mq3_gu_02_nameless` 的演出撞画面，我把这段改成「画到后山，他把纸压在石下」即可。
+3. **阿九 `like` 里的 `tally`**：`tally` 的道具说明是「秘境里带出来的旧物」。若 lead 觉得她只该收布、皮、鞋底一类，可删掉 `tally`，只留 `hide`，结构不动。
+4. **顾青 `like` 里的 `herb`**：这是给「入门前的顾青」留的一点药圃影子（与 `d_gu` 同人）；若 lead 最终认定 `painter` 与 `d_gu` 是两个人，我把 `herb` 换成 `jade`，避免提前绑定。
+5. **阿九的 `scene`**：静态档案落 `gate`；主线夜送卡还会用到 `library`，但本卡不新增昼夜判定。若 lead 要她只在夜里出现，需要另接系统，不在 N-16 范围。
