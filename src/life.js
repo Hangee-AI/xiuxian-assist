@@ -123,7 +123,10 @@ import {
   startFate,
 } from './data_fate.js';
 import { worldEchoFor, roadLines, PATH_ECHO_GAP } from './data_echo.js';
+import * as fates from './fates.js';
 export { worldEchoFor, roadLines, PATH_ECHO_GAP };
+export { fates };
+export { FATES, FATE_ORDER, FATE_RECOMMEND, FATE_RULES } from './data_fates.js';
 import { mountainFor, mountainInfo, mountainLines, mountainVerdict, MOUNTAIN_GAP } from './data_mountain.js';
 export { mountainFor, mountainInfo, mountainLines, mountainVerdict, MOUNTAIN_GAP };
 export { PEOPLE, PEOPLE_ORDER, FAVOR_TIERS, personDef, favorTier, folkProfile, PAIR_BONDS, pairDef, pairKey };
@@ -238,6 +241,19 @@ export function newLife() {
     fate: null,
     fateSkipped: 0,
     fateOthers: [], // 立命时没被认下的人：没走的那条路用
+    /* G-05 命格（与上面的命里人 l.fate 是两回事）：开局三选一，一世不改。
+       老档没有这些字段 = 无命格，所有钩子保持原样数值。 */
+    fateCard: null, // FATES 的 id
+    fateOffers: [], // 这一世摇出的三张候选
+    fatePickedAt: 0,
+    fateCardSkipped: false, // 这次开局点了「先不选」；命簿里仍可回来定
+    fateBank: 0, // 本世可用传承点（从 K-09 遗泽带进来）
+    fateBaseBank: 0, // 带入时的基数，relic 结算用它减已花
+    fateSpent: 0,
+    fateSeen: {}, // 跨世见过的命格
+    fateUnlocked: {}, // 已解锁的传承命格
+    fateActs: {}, // 本世命格抉择 / 联动计数
+    fateLast: '', // 上一世最后选的命格
     /* 世界回声：出身/路线/愿/那一夜/没走的路，各回应一次。
        pathEchoAt 与账本回声的 echoAt 各走各的计时。 */
     echoTopics: {},
@@ -397,6 +413,27 @@ export function ensure(state) {
   if (!Number.isFinite(+l.fateSkipped)) l.fateSkipped = 0;
   if (!Array.isArray(l.fateOthers)) l.fateOthers = [];
   l.fateOthers = l.fateOthers.filter((x) => typeof x === 'string').slice(0, 2);
+  // G-05 命格：老档没有这一栏就保持空（= 无命格，原样数值）；坏值收回合法值。
+  if (l.fateCard !== undefined && l.fateCard !== null && !fates.isFate(l.fateCard)) l.fateCard = null;
+  if (!Array.isArray(l.fateOffers)) l.fateOffers = [];
+  l.fateOffers = l.fateOffers.filter((id) => fates.isFate(id)).slice(0, 5);
+  if (!Number.isFinite(+l.fatePickedAt)) l.fatePickedAt = 0;
+  l.fateCardSkipped = l.fateCardSkipped === true;
+  if (!Number.isFinite(+l.fateBank)) l.fateBank = 0;
+  l.fateBank = Math.max(0, Math.round(+l.fateBank));
+  if (!Number.isFinite(+l.fateBaseBank)) l.fateBaseBank = l.fateBank;
+  l.fateBaseBank = Math.max(0, Math.round(+l.fateBaseBank));
+  if (!Number.isFinite(+l.fateSpent)) l.fateSpent = 0;
+  l.fateSpent = Math.max(0, Math.round(+l.fateSpent));
+  if (!l.fateSeen || typeof l.fateSeen !== 'object' || Array.isArray(l.fateSeen)) l.fateSeen = {};
+  for (const k of Object.keys(l.fateSeen)) {
+    if (!fates.isFate(k)) delete l.fateSeen[k];
+    else l.fateSeen[k] = Math.max(0, Math.round(Number(l.fateSeen[k]) || 0));
+  }
+  if (!l.fateUnlocked || typeof l.fateUnlocked !== 'object' || Array.isArray(l.fateUnlocked)) l.fateUnlocked = {};
+  for (const k of Object.keys(l.fateUnlocked)) if (!fates.isFate(k)) delete l.fateUnlocked[k];
+  if (!l.fateActs || typeof l.fateActs !== 'object' || Array.isArray(l.fateActs)) l.fateActs = {};
+  if (typeof l.fateLast !== 'string') l.fateLast = '';
   // 世界回声：老存档没有这两栏；话题表存坏了就收回空表，下一次自己还会来。
   if (!l.echoTopics || typeof l.echoTopics !== 'object') l.echoTopics = {};
   for (const k of ['origin', 'way', 'goal', 'resolve', 'road']) {
@@ -840,8 +877,12 @@ export function bagCount(state) {
  * 年度牌的「灵石 +N」直接拿它显示，不能把余额当成这一笔的收入。 */
 export function addLingshi(state, n) {
   const l = ensure(state);
-  const v = Math.round(Number(n));
+  let v = Math.round(Number(n));
   if (!Number.isFinite(v)) return 0; // 算错了就当没发：一次 NaN 会一路跟着存档走
+  if (v > 0) {
+    const mul = fates.lingshiMul(state);
+    if (mul !== 1) v = Math.max(1, Math.round(v * mul));
+  }
   const before = l.lingshi || 0;
   l.lingshi = Math.max(0, before + v);
   return l.lingshi - before;
@@ -867,7 +908,8 @@ export function exchangeShijingTreasure(state, rng = Math.random) {
     return { ok: false, why: `信物不够（要 ${cost} 件，身上 ${l.bag.tally || 0} 件）。` };
   }
   takeItem(state, 'tally', cost);
-  const lingshi = addLingshi(state, TREASURE_BOX.lingshi);
+  const boxLingshi = Math.round(TREASURE_BOX.lingshi * fates.treasureLingshiMul(state));
+  const lingshi = addLingshi(state, boxLingshi);
   const merit = gainMerit(state, TREASURE_BOX.merit);
   l.wu = (l.wu || 0) + TREASURE_BOX.wu;
   addItem(state, 'herb', TREASURE_BOX.herb);
@@ -1025,8 +1067,13 @@ export function eatPill(state) {
     // 退回到无名丹（老存档 / 随机捡到的）
     if (!takeItem(state, 'pill', 1)) return 0;
   }
-  const base = [10, 8, 7, 6, 5, 4][before] ?? 2;
-  const gainYear = Math.max(1, Math.round(base * spanMul * pillTierMul + ((l.artBonus && l.artBonus.pillSpan) || 0) + wayPassive(l).pillSpan));
+  const idx = fates.pillDiminishHalf(state) ? Math.floor(before / 2) : before;
+  const base = [10, 8, 7, 6, 5, 4][idx] ?? 2;
+  const gainYear = Math.max(1, Math.round(
+    base * spanMul * pillTierMul * fates.pillSpanMul(state)
+    + ((l.artBonus && l.artBonus.pillSpan) || 0)
+    + wayPassive(l).pillSpan
+  ));
   l.pillsEaten = before + 1;
   l.span += gainYear;
   l.flags.pillUsed = q;
@@ -1034,6 +1081,8 @@ export function eatPill(state) {
   if (chosenId === 'p_liaoshang') healWound(state);
   if (chosenId === 'p_jianyi') addIntent(state, 1);
   if (chosenId === 'p_juling') l.wu = (l.wu || 0) + 1;
+  // G-05 药人之体：不管吃的是什么丹，药性都会顺手养一处旧伤。
+  if (fates.pillHealWound(state)) healWound(state);
   return gainYear;
 }
 
@@ -1136,9 +1185,12 @@ export function meritCap(state) {
 export function gainMerit(state, n) {
   const cur = state.merit || 0;
   if (n < 0) { state.merit = Math.max(0, cur + n); return n; }
+  let base = Number(n) || 0;
+  const mul = fates.meritMul(state);
+  if (mul !== 1) base = Math.max(0, Math.round(base * mul));
   // 功德的顶要算上业力：道行是「功德 − 业力×5」，不然背着债的人永远补不回门槛
   const cap = meritCap(state);
-  const withParty = n + Math.round(n * 0.1 * partyOf(state).length * (partyMood(state).gain || 1));
+  const withParty = base + Math.round(base * 0.1 * partyOf(state).length * (partyMood(state).gain || 1));
   const add = Math.max(0, Math.min(withParty, cap - cur));
   state.merit = cur + add;
   return add;
@@ -1175,6 +1227,11 @@ export function bioLine(state) {
 export function originInfo(state) {
   const l = ensure(state);
   return l.origin ? ORIGINS[l.origin] || null : null;
+}
+
+/** G-05 命格：门后「出」结局要求的命簿录成数（残卷 / 无字命会降低门槛） */
+export function gateCodexRatio(state) {
+  return fates.gateRatio(state);
 }
 
 const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -1315,7 +1372,8 @@ export function seclude(state, years, mul) {
     * (1 + ((l.artBonus && l.artBonus.seclude) || 0))
     * (1 + wayPassive(l).sec)
     * (1 - woundPenalty(state))
-    * (ROOT_SECLUDE[rootGradeOf(state)] ?? 1);
+    * (ROOT_SECLUDE[rootGradeOf(state)] ?? 1)
+    * fates.secludeMul(state);
   // 闭关前用过的东西在这一闭里兑现（镇山符、静心丹），用完就没了
   const risk = (0.01 + Math.min(0.02, l.karma * 0.004)) * (1 + (l.secRisk || 0))
     * ((l.artBonus && l.artBonus.fire) || 1);
@@ -1388,6 +1446,7 @@ export function tribScore(state, base) {
   r += 0.03 * RANKS.indexOf(rankOf(state));
   r += ledgerMood(state).delta; // 账本问心：清账 +，赖账/过期 −
   r += diffOf(state).trib;
+  r += fates.tribAdd(state); // 命格：福缘 / 晚成的渡劫底子
   const out = Math.max(0.05, Math.min(0.75, r));
   // 老档/导入档里有一个坏数（悟、业力、信物写成字符串），上面几项就会一起变 NaN，
   // 渡劫面板会显示「NaN%」。这里兜住：算不出来就按最保守的那一档。
@@ -1416,18 +1475,29 @@ const BATTLE_SRC = { abyss: '心渊', dungeon: '剑狱', trial: '试剑坪' };
 
 export function addWound(state, w = {}) {
   const l = ensure(state);
+  let years = Math.max(1, Math.round(w.years || 2));
+  let pen = Math.max(0.05, Math.min(0.5, w.pen == null ? 0.22 : w.pen));
+  let name = w.name || '旧伤';
+  let note = w.note || '';
+  let span = w.span;
+  // 药人之体：炸炉 / 符火这类火伤来得轻、去得快（别的伤照旧）
+  if (fates.woundSoften(state) && /炸炉|符火|烫伤|灼伤|毒/.test(name)) {
+    years = Math.max(1, years - 1);
+    pen = Math.max(0.05, Math.round(pen * 0.6 * 100) / 100);
+    note = note ? `${note}（药人之体压住了火毒）` : '药人之体压住了火毒。';
+  }
   const row = {
     id: w.id || `w_${l.year}_${Math.floor(Math.random() * 1e6)}`,
-    name: w.name || '旧伤',
+    name,
     at: l.year,
-    until: l.year + Math.max(1, Math.round(w.years || 2)),
-    pen: Math.max(0.05, Math.min(0.5, w.pen == null ? 0.22 : w.pen)),
-    note: w.note || '',
+    until: l.year + years,
+    pen,
+    note,
   };
   l.wounds.push(row);
   if (l.wounds.length > 4) l.wounds = l.wounds.slice(-4);
   // 伤得重会折寿，但不当场要命：留一年，让人有机会把伤养回去
-  if (w.span) l.span = Math.max(l.year + 1, l.span - Math.max(0, Math.round(w.span)));
+  if (span) l.span = Math.max(l.year + 1, l.span - Math.max(0, Math.round(span)));
   log(state, 'omen', `${row.name}${row.note ? `：${row.note}` : '。'}`);
   return row;
 }
@@ -1832,6 +1902,7 @@ export function duelProfile(state, overrides = {}) {
     traits,
     qiyun: traits.some((t) => t && t.id === 'qiyun'),
     jiangu: traits.some((t) => t && t.id === 'jiangu'),
+    fate: l.fateCard || '',
     charm,
     pill,
   };
@@ -1847,13 +1918,23 @@ export function startDuel(state, keyOrDef, opts = {}) {
   const trigger = opts.trigger
     || (keyStr && DUEL_TRIGGER_POOLS[keyStr] ? keyStr : '')
     || def.trigger || def.kind || 'manual';
-  return createCardDuel(profile, def, {
+  const duel = createCardDuel(profile, def, {
     trigger,
     title: opts.title,
     text: opts.text,
     maxRounds: opts.maxRounds,
     opponentId: def.id,
   });
+  // G-05 命格：攻伐 / 暴击按命格改；把命格标在 duel 上，浮层与测试都看得见
+  const badge = fates.duelBadge(state);
+  if (badge) {
+    const mul = fates.duelAtkMul(state);
+    if (mul !== 1) duel.player.atk = Math.max(1, Math.round(duel.player.atk * mul));
+    const crit = fates.duelCritAdd(state);
+    if (crit) duel.player.critRate = Math.min(0.5, (duel.player.critRate || 0) + crit);
+    duel.fate = badge;
+  }
+  return duel;
 }
 
 export const duelActions = (duel) => cardDuelActions(duel);
@@ -1977,11 +2058,19 @@ function applyDuelPenalty(state, def, meta, outcome, flags = {}) {
   const out = { wound: null, yearsCost: 0 };
   if (meta.embedded) return { ...out, bits };
   if (outcome !== 'lose') return { ...out, bits };
+  // G-05 福缘深厚：落败时有余地化险为夷（罚则全免）
+  if (fates.fuyuanWard(state)) {
+    bits.push('福缘化险');
+    return { ...out, bits };
+  }
   const pen = { ...(def.penalty || {}), ...(meta.penalty || {}) };
   if (pen.years) {
-    const before = l.year;
-    spend(state, pen.years, true);
-    out.yearsCost += l.year - before;
+    const years = Math.max(0, Math.round(Number(pen.years) || 0) - fates.fleeYearCut(state));
+    if (years > 0) {
+      const before = l.year;
+      spend(state, years, true);
+      out.yearsCost += l.year - before;
+    }
   }
   if (pen.wound) {
     // G-03：斗法里烧过一张护身符，就替你挡下这一记伤。
@@ -2072,11 +2161,17 @@ export function duelSettleCard(state, duel, meta = {}) {
     const gotIntent = addIntent(state, 1);
     if (gotIntent) bits.push(`剑意 +${gotIntent}`);
   }
+  // G-05 天煞孤星：无同行者时，独力赢下这一场另得一分剑意
+  if (outcome === 'win' && l.fateCard === 'tiansha' && !fates.hasParty(state)) {
+    const gotIntent = addIntent(state, 1);
+    if (gotIntent) bits.push(`孤星 · 剑意 +${gotIntent}`);
+  }
   if (penalty.yearsCost) bits.unshift(`寿元 -${penalty.yearsCost} 年`);
   if (costSpent) bits.push(`寿元 -${costSpent} 年`);
 
   if (outcome === 'flee' && !meta.embedded) {
-    const fc = Math.max(0, Math.round(Number(meta.fleeCost != null ? meta.fleeCost : def.fleeCost) || 0));
+    const rawFc = Math.max(0, Math.round(Number(meta.fleeCost != null ? meta.fleeCost : def.fleeCost) || 0));
+    const fc = Math.max(0, rawFc - fates.fleeYearCut(state));
     if (fc) {
       const before = l.year;
       spend(state, fc, true);
@@ -4883,8 +4978,14 @@ export function ledgerSettle(state, id, how = 'done') {
   if (i < 0) return false;
   const e = l.ledger[i];
   l.ledger.splice(i, 1);
-  if (how === 'done') l.ledgerDone[id] = l.year;
-  else l.ledgerLost[id] = { year: l.year, why: how, name: e.name, note: e.note, kind: e.kind };
+  if (how === 'done') {
+    l.ledgerDone[id] = l.year;
+    // G-05 承业：每清一笔账额外道行 +2
+    const sm = fates.settleMerit(state);
+    if (sm > 0) gainMerit(state, sm);
+  } else {
+    l.ledgerLost[id] = { year: l.year, why: how, name: e.name, note: e.note, kind: e.kind };
+  }
   return true;
 }
 
@@ -4912,7 +5013,8 @@ export function ledgerMood(state) {
   const lostVals = Object.values(l.ledgerLost || {}).map((v) => (typeof v === 'number' ? { why: 'lapsed' } : v));
   const refused = lostVals.filter((v) => v && v.why === 'refused').length;
   const lapsed = lostVals.filter((v) => v && v.why === 'lapsed').length;
-  const up = Math.min(0.05, done * 0.01);
+  const upBase = Math.min(0.05, done * 0.01);
+  const up = Math.min(0.08, upBase * fates.moodUpMul(state));
   const down = Math.min(0.06, refused * 0.02 + lapsed * 0.01);
   return { done, refused, lapsed, up, down, delta: up - down };
 }
@@ -4974,11 +5076,14 @@ export function ledgerOffers(state, e) {
   const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0) + (namedBarter ? 1 : 0);
   const rolled = e.rolled || 0;
   const chainLock = ledgerChainLocked(l, e);
+  const smul = fates.settleLingshiMul(state);
   let settle;
   if (e.kind === 'debt') {
-    settle = { key: 'settle', label: `催还（灵石 +${amount + (due ? 1 : 0)}）`, ok: true, note: due ? '到期了，本息一起收' : '提前催账，落一点人情' };
+    const gain = Math.round((amount + (due ? 1 : 0)) * smul);
+    settle = { key: 'settle', label: `催还（灵石 +${gain}）`, ok: true, note: due ? '到期了，本息一起收' : '提前催账，落一点人情' };
   } else if (e.kind === 'favor') {
-    settle = { key: 'settle', label: `收下（灵石 +${2 + amount * 2}）`, ok: true, note: '把人情换成实在的' };
+    const gain = Math.round((2 + amount * 2) * smul);
+    settle = { key: 'settle', label: `收下（灵石 +${gain}）`, ok: true, note: '把人情换成实在的' };
   } else if (e.kind === 'grudge') {
     const cost = 2 + amount;
     settle = { key: 'settle', label: `赔礼（灵石 −${cost}）`, ok: tools >= cost, note: '登门赔个礼：业 −1，对方消气' };
@@ -5017,6 +5122,8 @@ export function ledgerOffers(state, e) {
     standin: helper ? { key: 'standin', label: `托${helper.name}代还`, ok: !chainLock, note: chainLock ? lockNote : `请${helper.name}替你出面：账两清，你欠他一份人情` } : null,
     life: { key: 'life', label: `以命抵（寿 −${lifeCost} 年）`, ok: !chainLock && lifeLeft > lifeCost, note: chainLock ? lockNote : lifeLeft > lifeCost ? `折 ${lifeCost} 年寿元，立刻两清` : `余寿只剩 ${lifeLeft} 年，再折就没命了` },
     karma: { key: 'karma', label: '背业清账（业 +2）', ok: !chainLock, note: chainLock ? lockNote : '把账背成业：业 +2，立刻两清' },
+    // G-05 命格专属的那一个动作（守财奴加收利钱 / 残卷翻背面 / 福缘先帮一把 / 情种把话说开 / 天煞一刀两断）
+    fate: fates.ledgerOffer(state, e, chainLock),
     chainLock,
   };
 }
@@ -5033,6 +5140,10 @@ export function ledgerAct(state, id, act) {
   // 这里再拦一次，避免直接调用 / 老 UI 绕过按钮把链故事提前吃掉。
   if ((act === 'settle' || act === 'barter') && ledgerChainLocked(l, e)) {
     return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再了。' };
+  }
+  if (act === 'fate') {
+    const fr = fates.ledgerAct(state, e, { chainLock: ledgerChainLocked(l, e) });
+    return fr || { ok: false, msg: '眼下没有命格可动的这一笔。' };
   }
   if (act === 'turn') {
     if (ledgerChainReturns(e)) return { ok: false, msg: '链上的旧事改不了类：等它自己找上门。' };
@@ -5116,8 +5227,9 @@ export function ledgerAct(state, id, act) {
     return { ok: true, msg: '背了 2 点业，这笔账两清。' };
   }
   if (act === 'settle') {
+    const smul = fates.settleLingshiMul(state);
     if (e.kind === 'debt') {
-      const gain = amount + (due ? 1 : 0);
+      const gain = Math.round((amount + (due ? 1 : 0)) * smul);
       const paid = addLingshi(state, gain);
       if (e.who && !due) addFavor(state, e.who, -1);
       ledgerSettle(state, e.id);
@@ -5125,7 +5237,7 @@ export function ledgerAct(state, id, act) {
       return { ok: true, msg: `收回了 ${paid} 块灵石。` };
     }
     if (e.kind === 'favor') {
-      const gain = 2 + amount * 2;
+      const gain = Math.round((2 + amount * 2) * smul);
       const paid = addLingshi(state, gain);
       if (e.who) addFavor(state, e.who, 1);
       gainMerit(state, 2);
@@ -5183,10 +5295,17 @@ export function ledgerAct(state, id, act) {
     return { ok: true, msg: `往后推了四年（第 ${e.due} 年到期）。` };
   }
   if (act === 'refuse') {
-    if (e.who) addFavor(state, e.who, -8);
+    const rule = fates.refuseRule(state);
+    if (e.who) addFavor(state, e.who, -8 + rule.extraFavor);
+    if (rule.voidRefuse) {
+      ledgerSettle(state, e.id, 'void');
+      log(state, 'omen', `你推掉了${who}那笔账。命里无名，这一笔没人记。`, e.who);
+      return { ok: true, msg: '推掉了。命里无名，这一笔没留下痕迹。' };
+    }
+    if (rule.extraKarma) l.karma = (l.karma || 0) + rule.extraKarma;
     ledgerSettle(state, e.id, 'refused');
     log(state, 'evil', `你推掉了${who}那笔账。红线松了一下，但没断。`, e.who);
-    return { ok: true, msg: '推掉了。业 +1，亲疏 −8，问心损了一分。' };
+    return { ok: true, msg: rule.extraKarma ? '推掉了。业多背了一分，亲疏大伤。' : '推掉了。业 +1，亲疏 −8，问心损了一分。' };
   }
   return { ok: false, msg: '不认得这个动作。' };
 }
@@ -5472,7 +5591,8 @@ export function drawEvent(state, sceneId, force = false) {
     notTooRecent(e.id) &&
     (!e.ageMin || l.year >= e.ageMin) &&
     (!e.ageMax || l.year <= e.ageMax);
-  const pick = (arr) => (arr.length ? arr[Math.floor(Math.random() * arr.length)] : null);
+  // G-05 命格权重：没选命格时与原来完全同一套均匀抽；选了才按命格偏置
+  const pick = (arr) => (arr.length ? fates.weightedPick(state, arr) : null);
   // 0.9) 系统兜底：文本里点名的人已经下山/不在了，这张卡就不该再发。
   //      例：陈执事四十一岁调去后山，之后任何写着他名字的卡都不再出现。
   const clean = (e) => !namesGone(l, e);
@@ -6612,6 +6732,7 @@ export function lineageGain() {
   const realm = r.realm || 0;
   const merit = r.merit || 0;
   const keeps = (Array.isArray(r.keepsakes) ? r.keepsakes : []).slice(0, 3);
+  const lf = fates.lineageFromRelic(r);
   return {
     span: realm >= 3 ? 40 : realm === 2 ? 24 : realm === 1 ? 12 : 0,
     // 带着别人给过的东西投胎，心里多点底：最多两分悟，不会把一世撑坏
@@ -6621,6 +6742,11 @@ export function lineageGain() {
     hp: realm >= 3 ? 18 : realm === 2 ? 12 : realm === 1 ? 6 : 0,
     from: { year: r.year, rank: r.rank, merit },
     keeps: keeps.map((k) => (k.from ? `${k.name}（${k.from}）` : k.name)),
+    // G-05：命格传承（K-09 遗泽）：传承点余额 / 跨世见过的命格 / 已解锁的传承命格
+    fateBank: lf.bank,
+    fateSeen: lf.seen,
+    fateUnlocked: lf.unlocked,
+    fateLast: lf.last,
     minds: r.minds || 0,
     party: (Array.isArray(r.party) ? r.party : []).map((p) => p.name),
     // 前世剑狱：readRelic 里没有这两项的老档自然为 null，命簿首屏就不硬编一块空账。
@@ -6646,6 +6772,12 @@ export function applyLineage(l) {
   // 前世剑狱：只带进命簿的记认，不带进 powerOf / vitals。
   l.lineageDungeon = g.dungeon ? { ...g.dungeon, echoes: (g.dungeon.echoes || []).slice(-8) } : null;
   l.lineageMarks = g.marks ? { ...g.marks } : null;
+  // G-05 命格承接：传承点带入这一世，花掉/解锁都从这笔里扣，结算时再写回遗泽
+  l.fateBank = Math.max(0, Math.round(Number(g.fateBank) || 0));
+  l.fateBaseBank = l.fateBank;
+  l.fateSeen = { ...(g.fateSeen || {}) };
+  l.fateUnlocked = { ...(g.fateUnlocked || {}) };
+  l.fateLast = typeof g.fateLast === 'string' ? g.fateLast : '';
   l.bag.herb = (l.bag.herb || 0) + Math.min(2, Math.floor(g.keeps.length / 2));
   /* 上一世留下的东西不只该被「自动吃掉」：开一世时给玩家一次挑选——
    * 供旧物、烧遗言、还是记下那个名字。卡片由 drawEvent 优先摆出来，
@@ -6720,6 +6852,8 @@ export function relicOf(state) {
       names: dueRows.slice(0, 3).map((x) => x.name || x.who || x.id || '一笔账'),
     },
     karma: l.karma || 0,
+    // G-05 命格：这一世选的命格、见过的命格、解锁的传承命格与传承点余额（接 K-09）
+    fates: fates.lineageRecord(state),
     // 剑狱这一世的账：下一世命簿首屏要能看见前世走过几趟、到过多深、盖过几枚印记。
     // 印记只作记认，不折战力（trial_marks 仍按 bornAt 归零）。
     dungeon: {
@@ -7820,6 +7954,9 @@ export function endingOf(state, ok) {
   }
   const extra = pathEpitaph(state);
   if (extra.length) r.lines = [...r.lines, ...extra.slice(0, 2)];
+  // G-05 命格：在结局判词后面留一句这一世命格的落款
+  const fateLine = fates.endingLine(state);
+  if (fateLine) r.lines = [...r.lines, fateLine];
   return r;
 }
 
@@ -7999,8 +8136,11 @@ function endingOfBase(state, ok) {
 export function heirEnding(state) {
   const l = ensure(state);
   const f = l.story.flags || {};
+  // G-05：天煞孤星 / 无字命走不到「传」；情种可让一位生死之交接续
+  if (!fates.heirAllowed(state)) return null;
   const alive = !!(l.disciple && l.disciple.alive);
-  if (!f.heir && !alive) return null;
+  const sworn = !alive && !f.heir ? fates.heirViaSworn(state) : null;
+  if (!f.heir && !alive && !sworn) return null;
   const d = dirtyOf(state);
   const lines = [
     '你死在腊月。徒弟把你那半亩地翻了一遍，种上你去年留下的药种。',
@@ -8008,6 +8148,13 @@ export function heirEnding(state) {
     '山门没有给你立碑。后来有人在剑冢的石头上，看见你教过的那一式。',
     d.dirty ? '你没还完的账，徒弟不知道。知道了也还不上。' : '你这一世的账，到这一页就算翻过去了。',
   ];
+  if (sworn) {
+    lines[0] = `你死在腊月。${sworn.name}把你留下的东西收在一处，没让旁人碰。`;
+    lines[1] = `名册上你的那一页空着。${sworn.name}在旁边站着，一站就是半日。`;
+    lines[2] = `山门没有给你立碑。后来${sworn.name}替你把那半句没说完的话，说给了山下的人听。`;
+  }
+  const fateLine = fates.endingLine(state);
+  if (fateLine) lines.push(fateLine);
   return { key: 'heir', title: '传', lines };
 }
 
@@ -10207,7 +10354,12 @@ export function addFavor(state, id, n) {
   const l = ensure(state);
   const p = personOf(state, id);
   const before = p.favor;
-  p.favor = Math.max(0, Math.min(100, before + n));
+  let add = Number(n) || 0;
+  if (add > 0) {
+    const mul = fates.favorMul(state);
+    if (mul !== 1) add = Math.max(1, Math.round(add * mul));
+  }
+  p.favor = Math.max(0, Math.min(100, before + add));
   if (p.favor > 0) {
     p.met = true; l.met[id] = 1;
     // 预览跑的是副本，命簿却是跨世存进 localStorage 的真账：
@@ -11115,8 +11267,12 @@ export function resolveAction(state, actionId, optionId, opts = {}) {
   }
   const before = actionSnapshot(state);
   let out = {};
+  // G-05 苦修者：静修行动所得道行 +25%；其它行动原样。只包 api，不改数据文件。
+  const api = actionId === 'seclude' && fates.secludeMul(state) !== 1
+    ? { ...ACTION_API, gainMerit: (s, n) => gainMerit(s, n * fates.secludeMul(s)) }
+    : ACTION_API;
   try {
-    out = def.run({ state, flow, api: ACTION_API, opts }) || {};
+    out = def.run({ state, flow, api, opts }) || {};
   } catch (err) {
     console.warn('year action failed', err);
     out = { did: `${shown.label}这件事没做成。`, lines: ['半途出了岔子，但人还在。'] };

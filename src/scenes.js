@@ -263,6 +263,8 @@ const state = Object.assign(
   loadSave()
 );
 life.ensure(state);
+// G-05：命格天赋写进灵根（老档/先选命格后测灵根都幂等；无命格就是空操作）
+try { life.fates.sync(state); } catch { /* 命格模块异常不挡进山 */ }
 // 首局漏斗刷新兜底：scenes 一加载就会落一次存档，刷新后 NEW_LIFE 变 false。
 // 只要还是「16 岁、没出身、没记事、性别未定」，?first=1 仍算首局，不把人丢回旧开场。
 if (FIRST_RUN_QS && !FIRST_RUN) {
@@ -1276,7 +1278,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-who"><b>${duelEsc(p.name)}</b><span>${duelEsc(p.rankName || '')}</span></div>
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${pPct}%"></i></div><em>${Math.max(0, Math.round(p.hp))}/${p.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, p.momentum))}%"></i></div><em>${Math.round(p.momentum)}</em></div>
-          <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
+          <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}${duel.fate ? `<span class="cd-tag fate">命格 · ${duelEsc(duel.fate.name)}</span>` : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
           <div class="cd-stat mini"><span>剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
         </div>
       </div>
@@ -2389,6 +2391,7 @@ function openPanel(id, arg) {
     library: panelLibrary,
     forest: panelForest,
     bio: panelBio,
+    fate: panelFate,
     seclude: panelSeclude,
     craft: panelCraft,
     sect: panelSect,
@@ -2424,7 +2427,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'alchemy', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -2575,6 +2578,7 @@ function bindPanel(id, arg) {
       s.artifact = ARTIFACTS[s.element] || '青冥剑';
       s.verdict = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
       state.spirit = s;
+      life.fates.sync(state);
       life.log(state, 'deed', `十六岁，你在测灵石上按下手印。签上写着「${FACTIONS[s.element] || '外门'} · 试修三载」。`);
       gain('gate', 15);
       toast(`功德 +15 · 分去${FACTIONS[s.element] || '外门'}`);
@@ -2623,6 +2627,7 @@ function bindPanel(id, arg) {
   if (id === 'library') bindLibrary();
   if (id === 'forest') bindForest();
   if (id === 'bio') bindBio(arg);
+  if (id === 'fate') bindFate();
   if (id === 'seclude') bindSeclude();
   if (id === 'craft') bindCraft(arg);
   if (id === 'sect') bindSect();
@@ -5285,6 +5290,18 @@ function panelBio(tab) {
       : '还没择路。十八岁以后，路上会有人问你往哪边用力。',
   ]);
   if (originNow) pathRows.push(['出身', `${originNow.name}　<span style="opacity:.66">${originNow.line || ''}</span>`]);
+  const fateNowCard = life.fates.current(state);
+  if (fateNowCard) {
+    pathRows.push([
+      '命格',
+      `<span style="color:#e8c98a">${fateNowCard.glyph} · ${fateNowCard.name}</span>　<span style="opacity:.7">${fateNowCard.good.title} / ${fateNowCard.bad.title}</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>翻命格</button>`,
+    ]);
+  } else {
+    pathRows.push([
+      '命格',
+      `<span style="opacity:.65">未定 · 开局三选一，不选就是常人</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>去定命格</button>`,
+    ]);
+  }
   if (runNow) {
     const tone = runNow.status === 'active' ? '#e8c98a' : runNow.status === 'done' ? '#9fc9a0' : '#c98b6a';
     const tail =
@@ -5364,6 +5381,7 @@ function panelBio(tab) {
           <span>${wp.opened ? `路线 · ${wp.name}` : '未择路'}</span>
           <span>第${'一二三四'[actNow.n - 1]}幕 · ${actNow.name}</span>
           ${originNow ? `<span>出身 · ${originNow.name}</span>` : ''}
+          <span>${fateNowCard ? `命格 · ${fateNowCard.name}` : '命格 · 未定'}</span>
           <span>故事 ${Object.keys(l.story.seen).length}/${life.STORY.length}</span>
         </div>
       </div>
@@ -5474,6 +5492,9 @@ function bindBio(tab) {
   );
   const codexBtn = panelRoot.querySelector('[data-codex]');
   if (codexBtn) codexBtn.addEventListener('click', () => openCodex());
+  panelRoot.querySelectorAll('[data-open-fate]').forEach((b) =>
+    b.addEventListener('click', () => openPanel('fate'))
+  );
   panelRoot.querySelectorAll('[data-craft]').forEach((b) =>
     b.addEventListener('click', () => openPanel('craft', b.dataset.craft))
   );
@@ -6099,6 +6120,8 @@ function optChips(o, st) {
   if (o && o.ledger) push('记一笔账');
   // 只有某条路线才看得见的选项：先让人知道这一条为什么在这儿
   if (o && o.way && life.WAYS[o.way]) push(life.WAYS[o.way].name);
+  // G-05：命格抉择先亮明来处
+  if (o && o.fate && life.fates && life.fates.fateOf(o.fate)) push(`命格 · ${life.fates.fateOf(o.fate).name}`);
 
   const p = st ? life.previewOption(st, o) : null;
   if (p) {
@@ -6184,7 +6207,11 @@ function showEventCard(card, done, onCancel) {
   // 路线分支：原卡的选项一个不动，只在后面接上「这条路上的人会怎么做」。
   // 表里每条都自带 cond（way === …），没选路 / 选了别的路就自然看不见。
   const flavor = WAY_FLAVOR[card.id] || [];
-  const opts = [...(card.opts || []), ...flavor].filter((o) => !o.cond || o.cond(state));
+  const baseOpts = [...(card.opts || []), ...flavor].filter((o) => !o.cond || o.cond(state));
+  // G-05 命格抉择：同一张卡在不同命格下多出不同的选项（无命格时完全不变）
+  const fateOpt = card.debug ? null : life.fates.fateOptionFor(state, card);
+  const opts = fateOpt ? [...baseOpts, fateOpt] : baseOpts;
+  const fateDef = fateOpt ? life.fates.fateOf(fateOpt.fate) : null;
   // 兜底：所有选项都被条件滤掉时（寿元不够、身上没东西），别给一张没有按钮的卡。
   // 这一页还是要翻过去——不然玩家只能按 Esc，等于被一张卡锁在原地。
   if (!opts.length) opts.push({ t: '继续', res: '你站了一会儿，把这件事放下了。' });
@@ -6288,11 +6315,12 @@ function showEventCard(card, done, onCancel) {
       <i class="lm-thread" aria-hidden="true"></i>
     </div>` : ''}
     <div class="ev-body lx-card-body">${shot}${bodyHtml}</div>
+    ${fateOpt ? `<div class="ev-fate-note">命格 · ${fateDef ? fateDef.name : ''}：这一页多出一条只有你走得通的抉择。</div>` : ''}
     ${card.ledger ? '<div class="ev-tail ledger-tail">这一选会写回命簿。红线牵到你面前，躲得过今年，躲不过它的日子。</div>' : ''}
     ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">沙漏从这一年走起：耽搁一分钟，这一世就少一年。</div>' : ''}
     ${voice ? `<div class="ev-tail">${voice.line}</div>` : ''}
     <div class="ev-opts lx-opts">${opts
-      .map((o, i) => `<button class="btn ${i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
+      .map((o, i) => `<button class="btn ${o.fate ? 'gold' : i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}${o.fate ? ' fate-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
         opts.length > 1 ? `<i class="ev-num lx-k" aria-hidden="true">${i + 1}</i>` : ''
       }<span class="lx-opt-t">${o.t || '继续'}</span>${
         chips[i].length ? `<i class="ev-chip">${chips[i].join(' · ')}</i>` : ''
@@ -6360,7 +6388,7 @@ function showEventCard(card, done, onCancel) {
         <div class="ev-kicker lx-kicker">${kicker}</div>
         <div class="ev-title">${card.title}</div>
         <div class="ev-body lx-card-body">${shot}${bodyHtml}</div>
-        <div class="lx-opts"><div class="lx-opt on">
+        <div class="lx-opts"><div class="lx-opt on${o.fate ? ' fate-opt' : ''}">
           ${opts.length > 1 ? `<i class="ev-num lx-k">${pickIdx + 1}</i>` : ''}
           <span class="lx-opt-t">${o.t || '继续'}</span>
           ${chips[pickIdx] && chips[pickIdx].length ? `<i class="ev-chip">${chips[pickIdx].join(' · ')}</i>` : ''}
@@ -6776,6 +6804,9 @@ function showDeparture() {
           )}</div></div>`
         : ''
     }
+    ${life.fates.current(state)
+      ? `<div class="end-sec" style="--d:.17s"><div class="panel-text" style="color:#e8c98a">命格 · ${life.fates.current(state).name}：${life.fates.current(state).good.title} / ${life.fates.current(state).bad.title}</div></div>`
+      : ''}
     <div class="end-sec" style="--d:.18s">${mountainBlock(state)}</div>
     <div class="end-sec" style="--d:.22s">${roadNotTakenBlock(state)}</div>
     <div class="end-sec" style="--d:.30s">${storyChoiceBlock(state)}</div>
@@ -6994,6 +7025,9 @@ function showDeath() {
           )}</div></div>`
         : ''
     }
+    ${life.fates.current(state)
+      ? `<div class="end-sec" style="--d:.12s"><div class="panel-text" style="color:#e8c98a">命格 · ${life.fates.current(state).name}：${life.fates.current(state).good.title} / ${life.fates.current(state).bad.title}</div></div>`
+      : ''}
     <div class="end-sec" style="--d:.13s">${mountainBlock(state)}</div>
     <div class="end-sec" style="--d:.17s">${roadNotTakenBlock(state)}</div>
     <div class="end-sec" style="--d:.25s">${storyChoiceBlock(state)}</div>
@@ -7003,7 +7037,7 @@ function showDeath() {
     <div class="end-sec" style="--d:.55s">${deathWords(state, l)}</div>
     <div class="end-sec" style="--d:.61s"><div class="panel-text" style="opacity:.55">${r.name} · 道行 ${life.daoOf(state)} · 账上 ${l.chronicle.length} 行${
       life.originInfo(state) ? ` · 出身${life.originInfo(state).name}` : ''
-    }${
+    }${life.fates.current(state) ? ` · 命格${life.fates.current(state).name}` : ''}${
       l.dsl && l.dsl.done ? ` · 上过 ${l.dsl.done} 届大比（最好连胜 ${l.dsl.best} 人）` : ''
     }${
       l.dungeon && l.dungeon.runs
@@ -7122,7 +7156,7 @@ function loop(ts) {
       if (!life.flagOf(state, 'gateAsked') && !life.flagOf(state, 'gateClosed')
         && !life.flagOf(state, 'gateOpen') && life.gateInner(state)) {
         const t = codex.totals();
-        if (t.got / Math.max(1, t.all) >= 0.4) {
+        if (t.got / Math.max(1, t.all) >= life.gateCodexRatio(state)) {
           life.setFlag(state, 'gateOpen');
           life.log(state, 'omen', '后山最深处，有什么东西开了。山里没有第二个人听见。');
           toast('后山深处，有什么东西开了。');
@@ -7247,6 +7281,114 @@ function _openFirstRun() {
   return true;
 }
 
+/* ------------------------------- G-05 · 命格三选一浮层 -------------------------------
+ * 开局（首局 / 重入轮回）先摆三张命格：一长一短，推荐但不强制。
+ * 选完或跳过都继续原来的开场；点「先不选」这一世不再自动弹，命簿/图鉴仍可回来定。 */
+let fatePickCtx = null;
+let fatePickSel = '';
+
+function fatePromptDue() {
+  if (EMBED) return false;
+  if (life.fates.current(state)) return false;
+  const l = life.ensure(state);
+  if (l.fateCardSkipped) return false;
+  if (l.year !== life.START_YEAR) return false;
+  if (l.origin) return false;
+  if ((l.chronicle || []).length || (l.choices || []).length) return false;
+  return true;
+}
+
+function renderFateOverlay() {
+  const el = document.getElementById('fate-pick');
+  if (!el) return;
+  const sum = life.fates.summary(state);
+  const offers = life.fates.offers(state);
+  const ids = offers.map((f) => f.id);
+  if (!fatePickSel || !ids.includes(fatePickSel)) {
+    fatePickSel = ids.includes(life.FATE_RECOMMEND) ? life.FATE_RECOMMEND : (ids[0] || '');
+  }
+  const bank = sum.bank || 0;
+  const lives = Object.keys(sum.seen || {}).length ? 1 + Object.values(sum.seen || {}).reduce((a, n) => a + n, 0) : 0;
+  el.innerHTML = `<div class="fp-wrap" role="document">
+    <div class="fp-head">
+      <div class="fp-kicker">${sum.firstLife ? '第 一 世 · 开 局 命 格' : `轮 回 第 ${lives || 2} 次 · 开 局 命 格`}</div>
+      <h2 class="fp-title">命格 · 三选一</h2>
+      <p class="fp-sub">一世一格：一条长处，一条短处。它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择——并接进斗法、丹道、后山寻物、账本与结局。${sum.firstLife ? '第一世推荐「福缘深厚」，不强制。' : ''}</p>
+    </div>
+    <div class="fp-grid">${offers.map((d) => fateCardHtml(d, {
+      selected: fatePickSel === d.id,
+      badge: d.id === life.FATE_RECOMMEND && sum.firstLife ? '首世推荐' : '',
+    })).join('')}</div>
+    <div class="fp-meta">
+      <span>传承点 ${bank}${bank ? ` · 可换三张（每次 −${life.FATE_RULES.rerollCost}）` : ''}</span>
+      <span>不选也能玩：没有命格 = 原版数值，往后可在命簿里再定</span>
+    </div>
+    <div class="fp-actions">
+      <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张（−${life.FATE_RULES.rerollCost} 传承点）</button>
+      <button class="btn ghost" type="button" data-fp-skip>先不选，按常人走</button>
+      <button class="btn gold" type="button" data-fp-confirm ${fatePickSel ? '' : 'disabled'}>就定这个命格</button>
+    </div>
+  </div>`;
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('on'));
+  el.querySelectorAll('[data-fate-pick]').forEach((b) => b.addEventListener('click', () => {
+    fatePickSel = b.dataset.fatePick;
+    el.querySelectorAll('[data-fate-pick]').forEach((x) => x.classList.toggle('on', x.dataset.fatePick === fatePickSel));
+    sfx('click');
+  }));
+  el.querySelector('[data-fp-confirm]')?.addEventListener('click', () => {
+    if (!fatePickSel) return;
+    const r = life.fates.chooseFate(state, fatePickSel);
+    if (!r.ok) { toast(r.why || '没定下来。'); return; }
+    closeFateOverlay(true);
+    toast(`命格已定 · ${r.fate.name} · ${r.fate.good.title} / ${r.fate.bad.title}`, 3000);
+  });
+  el.querySelector('[data-fp-reroll]')?.addEventListener('click', () => {
+    const r = life.fates.rollFates(state, { reroll: true });
+    if (!r.ok) { toast(r.why || '刷新不了。'); return; }
+    fatePickSel = '';
+    save();
+    syncHud();
+    renderFateOverlay();
+    toast('三张命格换过了。');
+  });
+  el.querySelector('[data-fp-skip]')?.addEventListener('click', () => {
+    life.fates.skipFate(state);
+    closeFateOverlay(false);
+    toast('命格未定，往后可在命簿里再选。');
+  });
+}
+
+function openFatePick(opts = {}) {
+  const el = document.getElementById('fate-pick');
+  if (!el) { if (opts.onDone) opts.onDone(false); return; }
+  life.fates.offers(state);
+  save();
+  fatePickCtx = opts;
+  fatePickSel = '';
+  renderFateOverlay();
+  sfx('open');
+}
+
+function closeFateOverlay(chosen) {
+  const el = document.getElementById('fate-pick');
+  if (el) {
+    el.classList.remove('on');
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+  const ctx = fatePickCtx;
+  fatePickCtx = null;
+  save();
+  syncHud();
+  if (ctx && typeof ctx.onDone === 'function') ctx.onDone(chosen);
+}
+
+function maybeOpenFatePrompt() {
+  if (FIRST_RUN || EMBED || fatePickCtx) return;
+  if (fatePromptDue()) openFatePick();
+}
+
 function _firstRunStart() {
   if (!firstRunPicked) {
     const go = document.getElementById('first-run-go');
@@ -7271,15 +7413,19 @@ function _firstRunStart() {
   } catch { /* 隐私模式忽略 */ }
   save();
   syncHud();
-  let card = null;
-  try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
-  if (!card) { _firstRunNext(); return; }
-  writeSession({ scene: cur, card: card.id });
-  showEventCard(
-    card,
-    () => { save(); syncHud(); _firstRunNext(); },
-    () => { _firstRunRelease(); },
-  );
+  const begin = () => {
+    let card = null;
+    try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
+    if (!card) { _firstRunNext(); return; }
+    writeSession({ scene: cur, card: card.id });
+    showEventCard(
+      card,
+      () => { save(); syncHud(); _firstRunNext(); },
+      () => { _firstRunRelease(); },
+    );
+  };
+  if (fatePromptDue()) openFatePick({ firstRun: true, onDone: begin });
+  else begin();
 }
 
 function _firstRunNext() {
@@ -8079,9 +8225,156 @@ function panelArchive(tab) {
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
+/* ------------------------------- G-05 · 命格 -------------------------------
+ * 命格在三个地方可见：开局三选一浮层、命簿人物页的「命格」行、图鉴末尾单列。
+ * 状态机与联动在 src/fates.js；这里只管画与点。 */
+const FATE_PANEL = { pick: '' };
+function fateEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function fateCardHtml(def, opts = {}) {
+  if (!def) return '';
+  const cls = ['fate-card', opts.selected ? 'on' : '', def.tier === 'rare' ? 'rare' : '', opts.compact ? 'compact' : ''].filter(Boolean).join(' ');
+  const body = `
+    <span class="fc-glyph">${fateEsc(def.glyph)}</span>
+    <span class="fc-head"><b>${fateEsc(def.name)}</b>${def.recommended ? '<i class="fc-rec">推荐</i>' : ''}${def.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${opts.badge ? `<i class="fc-badge">${fateEsc(opts.badge)}</i>` : ''}</span>
+    <span class="fc-line">${fateEsc(def.line || '')}</span>
+    <span class="fc-good"><em>长</em><b>${fateEsc(def.good.title)}</b>${fateEsc(def.good.text)}</span>
+    <span class="fc-bad"><em>缺</em><b>${fateEsc(def.bad.title)}</b>${fateEsc(def.bad.text)}</span>`;
+  if (opts.noPick) return `<div class="${cls}">${body}</div>`;
+  return `<button type="button" class="${cls}" data-fate-pick="${def.id}">${body}</button>`;
+}
+
+function fateGalleryHtml(state) {
+  const l = life.ensure(state);
+  return `<div class="fate-gallery">${life.FATE_ORDER.map((id) => {
+    const d = life.FATES[id];
+    const seen = life.fates.seenCount(state, id);
+    const cur = l.fateCard === id;
+    const ui = life.fates.unlockInfo(state, id);
+    return `<div class="fate-gitem${cur ? ' on' : ''}${ui.rare && !ui.unlocked ? ' locked' : ''}">
+      <span class="fg-glyph">${fateEsc(d.glyph)}</span>
+      <span class="fg-main"><b>${fateEsc(d.name)}</b><em>${cur ? '这一世' : seen ? `见过 ${seen} 次` : '未见过'}${d.tier === 'rare' ? (ui.unlocked ? ' · 已解锁' : ' · 传承命格') : ''}</em></span>
+      ${ui.rare && !ui.unlocked ? `<button class="btn ghost" type="button" data-fate-unlock="${id}" ${ui.can ? '' : 'disabled'}>${ui.can ? `解锁（${ui.cost} 点）` : '传承点不足'}</button>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function panelFate() {
+  const l = life.ensure(state);
+  const sum = life.fates.summary(state);
+  const def = sum.fate;
+  const offers = def ? [] : life.fates.offers(state).map((f) => f.id);
+  if (!def && (!FATE_PANEL.pick || !offers.includes(FATE_PANEL.pick))) {
+    FATE_PANEL.pick = offers.includes(life.FATE_RECOMMEND) ? life.FATE_RECOMMEND : (offers[0] || '');
+  }
+  const bank = sum.bank || 0;
+  const head = `<div class="panel-title">命格<span>一世一格 · 开局三选一 · 传承点 ${bank}</span></div>`;
+  const intro = `<div class="panel-text">命格不是称号：它改开局底子、改事件权重，在事件卡上多出一条只有你走得通的「命格抉择」，并接进斗法、丹道、后山寻物、账本与结局。每一张都是一长一短。</div>`;
+  if (!def) {
+    const cards = offers.map((id) => fateCardHtml(life.FATES[id], {
+      selected: FATE_PANEL.pick === id,
+      badge: id === life.FATE_RECOMMEND && sum.firstLife ? '首世推荐' : '',
+    })).join('');
+    return `${head}${intro}
+      <div class="fate-offer-head"><b>${sum.firstLife ? '第一世 · 三张里挑一张（不强制）' : '这一世 · 三选一'}</b><span>${bank > 0 ? `可用传承点 ${bank} · 刷新扣 ${life.FATE_RULES.rerollCost} 点` : '传承点：活过 25 岁 / 金丹 / 有收场，下一世带来'}</span></div>
+      <div class="fate-grid">${cards}</div>
+      <div class="fate-actions">
+        <button class="btn gold" type="button" data-fate-confirm ${FATE_PANEL.pick ? '' : 'disabled'}>定下这个命格</button>
+        <button class="btn ghost" type="button" data-fate-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张（−${life.FATE_RULES.rerollCost} 传承点）</button>
+        <button class="btn ghost" type="button" data-fate-skip>先不选，按常人走</button>
+      </div>
+      <div class="panel-text" style="opacity:.5">不选也能玩：没有命格 = 原版数值。定了这一世不改；命格会记进命簿与图鉴。</div>
+      <button class="btn ghost" data-close>收起（Esc）</button>`;
+  }
+  const acts = sum.acts || {};
+  const actBits = [];
+  if (acts.choice) actBits.push(`命格抉择 ${acts.choice} 次`);
+  return `${head}${intro}
+    <div class="fate-current">${fateCardHtml(def, { noPick: true, selected: true, badge: '这一世' })}</div>
+    <div class="panel-text" style="opacity:.66">定于第 ${l.fatePickedAt || l.year} 年 · 这一世不改 · ${actBits.length ? actBits.join(' · ') : '还没在事件里用过命格抉择'}</div>
+    <div class="panel-text" style="opacity:.5">传承点 ${bank} · 这一世已花 ${sum.spent} · 这一世结束后可得 ${sum.earnedThisLife} 点（活过 25 岁 / 金丹 / 有收场）</div>
+    <div class="bio-sec">命格名录（${life.FATE_ORDER.length}）<span class="bio-sec-note">传承命格要用传承点解锁；解锁后从下一世起会出现在三张里</span></div>
+    ${fateGalleryHtml(state)}
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function bindFate() {
+  panelRoot.querySelectorAll('[data-fate-pick]').forEach((b) => b.addEventListener('click', () => {
+    if (life.fates.current(state)) return;
+    FATE_PANEL.pick = b.dataset.fatePick;
+    openPanel('fate');
+  }));
+  panelRoot.querySelector('[data-fate-confirm]')?.addEventListener('click', () => {
+    const id = FATE_PANEL.pick;
+    if (!id) return;
+    const r = life.fates.chooseFate(state, id);
+    if (!r.ok) { toast(r.why || '没定下来。'); return; }
+    FATE_PANEL.pick = '';
+    save();
+    syncHud();
+    sfx('seal', true);
+    toast(`命格已定 · ${r.fate.name}`);
+    openPanel('fate');
+  });
+  panelRoot.querySelector('[data-fate-reroll]')?.addEventListener('click', () => {
+    const r = life.fates.rollFates(state, { reroll: true });
+    if (!r.ok) { toast(r.why || '刷新不了。'); return; }
+    save();
+    syncHud();
+    FATE_PANEL.pick = '';
+    toast('三张命格换过了。');
+    openPanel('fate');
+  });
+  panelRoot.querySelector('[data-fate-skip]')?.addEventListener('click', () => {
+    life.fates.skipFate(state);
+    save();
+    syncHud();
+    toast('命格未定，往后可在命簿里再选。');
+    closePanel();
+  });
+  panelRoot.querySelectorAll('[data-fate-unlock]').forEach((b) => b.addEventListener('click', () => {
+    const r = life.fates.unlockFate(state, b.dataset.fateUnlock);
+    toast(r.ok ? `已解锁「${r.fate.name}」。` : (r.why || '解锁不了。'));
+    if (r.ok) { save(); syncHud(); }
+    openPanel('fate');
+  }));
+}
+
+function fateDetailHtml(id) {
+  const d = life.FATES[id];
+  if (!d) return '';
+  const seen = life.fates.seenCount(state, id);
+  const ui = life.fates.unlockInfo(state, id);
+  return `<div class="cx-d-head"><b>${fateEsc(d.name)}</b><em>${seen ? `已见 · ${seen} 次` : '未见过'}</em></div>
+    <div class="cx-d-sub">${d.tier === 'rare' ? '传承命格' : '常命'} · ${fateEsc(d.line || '')}</div>
+    <div class="cx-d-desc"><b>长</b> ${fateEsc(d.good.title)}：${fateEsc(d.good.text)}<br><b>缺</b> ${fateEsc(d.bad.title)}：${fateEsc(d.bad.text)}</div>
+    <div class="cx-d-src">来源：G-05 命格 · ${ui.rare ? (ui.unlocked ? '已用传承点解锁' : `传承点 ${ui.cost} 解锁`) : '开局三选一'}${d.endingLine ? `<br>结局落款：${fateEsc(d.endingLine)}` : ''}</div>`;
+}
+
+function fateCodexSection() {
+  const l = life.ensure(state);
+  const sum = life.fates.summary(state);
+  const got = Object.keys(sum.seen || {}).length;
+  const items = life.FATE_ORDER.map((id) => {
+    const d = life.FATES[id];
+    const seen = life.fates.seenCount(state, id);
+    const cur = l.fateCard === id;
+    return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
+  }).join('');
+  return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 与 G-10 合计 331 / 277</span></div>
+    <details class="cx-sec" data-cx-sec="fates" open>
+      <summary><b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
+      <div class="cx-cbar" role="img" aria-label="命格进度 ${got} / ${life.FATE_ORDER.length}"><i style="width:${Math.round((got / life.FATE_ORDER.length) * 100)}%"></i></div>
+      <div class="cx-grid">${items}</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-open-fate>打开命格页</button></div>
+    </details>`;
+}
+
 function panelCodex() {
   codex.observe(state);
-  return codex.panelHtml(state);
+  return `${codex.panelHtml(state)}${fateCodexSection()}`;
 }
 
 /* 诊断面板（K-15）：只读本机内存里的错误缓冲，不写存档。 */
@@ -8122,6 +8415,16 @@ function bindCodex() {
       detail.innerHTML = codex.detailHtml(state, b.dataset.cxCat, b.dataset.cxId);
       detail.classList.add('on');
     });
+  });
+  panelRoot.querySelectorAll('[data-fate-detail]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!detail) return;
+      detail.innerHTML = fateDetailHtml(b.dataset.fateDetail);
+      detail.classList.add('on');
+    });
+  });
+  panelRoot.querySelectorAll('[data-open-fate]').forEach((b) => {
+    b.addEventListener('click', () => openPanel('fate'));
   });
   panelRoot.querySelector('[data-cx-cg]')?.addEventListener('click', () => openCodex());
   document.getElementById('cx-claim')?.addEventListener('click', () => {
@@ -9461,7 +9764,7 @@ function ledgerRow(e) {
   const off = life.ledgerOffers(state, e) || {};
   const actBtn = (o, cls = 'ghost') => (o ? `<button class="btn ${cls} lg-act" data-lg-act="${o.key}" data-lg-id="${e.id}"${o.ok ? '' : ' disabled'} title="${o.note || ''}">${o.label}</button>` : '');
   // K-17 二阶段：转 / 替还 / 以命抵 / 背业 的次要按钮行（与主四个按钮分开，避免一行挤爆）
-  const altList = [off.turn, off.transfer, off.standin, off.life, off.karma].filter(Boolean);
+  const altList = [off.turn, off.transfer, off.standin, off.life, off.karma, off.fate].filter(Boolean);
   const altActs = altList.length ? `<div class="lg-acts lg-acts-alt">${altList.map((o) => actBtn(o)).join('')}</div>` : '';
   const rolled = e.rolled ? ` · 已缓 ${e.rolled} 回` : '';
   // 链账保护：回响卡没露面、又没到期时，「了结 / 以物抵」是灰的。
@@ -9490,7 +9793,7 @@ function panelLedger() {
     .map(([id, v]) => ({ id, ...(typeof v === 'number' ? { year: v, why: 'lapsed' } : v) }));
   // lost 有三种去向：人走了、你主动推掉、宽限过完。原先除 shelved 外一律写「过了期」，
   // 把玩家自己推掉的那几笔也当成了拖过期，读起来像被记了一笔黑账。
-  const lostWhy = { shelved: '随人离开', refused: '你推掉了', lapsed: '过了期' };
+  const lostWhy = { shelved: '随人离开', refused: '你推掉了', lapsed: '过了期', void: '命里无名，散了' };
   const lostRow = lostVals.length
     ? `<div class="panel-text" style="opacity:.36">没结的账：${lostVals.slice(-10)
       .map((v) => `${v.name || '那个人的事'}（${v.year} 岁 · ${lostWhy[v.why] || '散了'}）`).join('、')}</div>`
@@ -10060,10 +10363,14 @@ function endIntro() {
       introVideo.load();
     }
   }, 950);
+  // G-05：进门之后摆开局三选一（首局由 _firstRunStart 接管，不重复弹）
+  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 300);
 }
 
 if (!introEl || !INTRO_HERE) {
   if (introEl) introEl.style.display = 'none';
+  // G-05：没有片头时，进场稍等片刻再摆命格三选一（新开一世才弹；老档/深链不弹）
+  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
 } else {
   introVideo.addEventListener('ended', endIntro);
   introVideo.addEventListener('error', endIntro);
@@ -10089,6 +10396,8 @@ if (!introEl || !INTRO_HERE) {
 
 if (!introEl || !INTRO_HERE) {
   if (introEl) introEl.style.display = 'none';
+  // G-05：没有片头时，进场稍等片刻再摆命格三选一（新开一世才弹；老档/深链不弹）
+  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
 } else {
   introVideo.addEventListener('ended', endIntro);
   introVideo.addEventListener('error', endIntro);
