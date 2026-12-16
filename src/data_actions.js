@@ -429,10 +429,7 @@ export const ANNUAL_ACTIONS = {
       },
       {
         id: 'sell_dan', label: '去山下卖丹', order: 2.5,
-        when: ({ state, api }) => {
-          const l = api.ensure(state);
-          return !!(l.craft && l.craft.paths && l.craft.paths.dan) && api.pillStock(state) > 0;
-        },
+        when: ({ state, api }) => api.hasDanAccess(state) && api.pillStock(state) > 0,
         preview: ({ state, api }) => {
           const n = api.sellPillCount(state);
           return `耗 1 年 · 卖 ${n} 颗丹 · 灵石 +${n * 6} 左右 · 成色 ${api.bestPillQuality(state)}`;

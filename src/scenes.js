@@ -6078,6 +6078,11 @@ function panelCave() {
             : `<button class="btn gold" data-shuang="${dao.id}">双修</button>`
         }</div>`
       : ''}
+    <div class="craft-row"><div><b>维护洞府</b><span>疏浚灵脉 · 灵石 −${life.caveKeepCost(state)} · 寿元上限 +1 · 已维护 ${l.caveKeep || 0} 次<br><em style="opacity:.5;font-style:normal">地气顺了，住着也养人；越往后，修一次越贵。</em></span></div>${
+      (l.lingshi || 0) >= life.caveKeepCost(state)
+        ? `<button class="btn gold" id="cave-keep">修缮</button>`
+        : `<button class="btn ghost" id="cave-keep" disabled>灵石不够</button>`
+    }</div>
     <div class="craft-row"><div><b>闭关</b><span>一口气闭几年。出来才知道外面变了什么。</span></div><button class="btn ghost" id="cave-seclude">闭关</button></div>
     ${(life.YEAR_POOL || [])
       // 活牌（同谁办事、巡山）没有静态文案，只在年度三选一里现算现出，不能在这儿渲染出 undefined；
@@ -6144,6 +6149,14 @@ function bindCave() {
       toast((r && r.lines && r.lines[0]) || '这一年过去了。');
       openPanel('cave');
     });
+  });
+  document.getElementById('cave-keep')?.addEventListener('click', () => {
+    const r = life.maintainCave(state);
+    if (!r.ok) return toast(r.why || '修不了。');
+    save();
+    syncHud();
+    toast(`洞府灵脉疏浚 · 灵石 −${r.cost} · 寿元 +${r.spanGain}`);
+    openPanel('cave');
   });
   document.getElementById('cave-seclude')?.addEventListener('click', () => openPanel('seclude'));
   document.getElementById('cave-break')?.addEventListener('click', () => openPanel('breakthrough'));

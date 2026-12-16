@@ -137,7 +137,7 @@ function partData() {
   eq('Ⅰ-11 每世开炉上限 16', MAX_CRAFTS_PER_LIFE, 16);
   ok('Ⅰ-12 文火/三煨失败只损一半，武火/猛火全损', HEAT_BY_ID.wen.failKeep === 'half'
     && HEAT_BY_ID.san.failKeep === 'half' && HEAT_BY_ID.wu.failKeep === 'all' && HEAT_BY_ID.meng.failKeep === 'all');
-  ok('Ⅰ-13 猛火必炸炉伤且折寿 1 年', HEAT_BY_ID.meng.failWound === 1 && HEAT_BY_ID.meng.failSpan === 1);
+  ok('Ⅰ-13 猛火必炸炉伤且折寿 4 年', HEAT_BY_ID.meng.failWound === 1 && HEAT_BY_ID.meng.failSpan === 4);
   ok('Ⅰ-14 制符产物带「换灵石符」「护身符」「剑意符」', ['t_huanshi', 't_hushen', 't_jianyi'].every((id) => outs.has(id)));
   ok('Ⅰ-15 丹道产物带「疗伤丹」「聚灵丹」「渡劫丹」', ['p_liaoshang', 'p_juling', 'p_dujie'].every((id) => outs.has(id)));
 }
@@ -218,12 +218,12 @@ function partFailure() {
   ok('Ⅲ-10 武火掷中→炸炉伤', r2b.wound && /炸炉|灼伤/.test(r2b.wound.name), r2b.wound?.name);
   eq('Ⅲ-11 炸炉伤真的挂上 wounds', st2b.life.wounds.length, 1);
 
-  // 猛火失败：必炸炉 + 折寿 1 年 + 全损
+  // 猛火失败：必炸炉 + 折寿 4 年 + 全损
   const st3 = makeState(14, { herb: 2 });
   const span0 = st3.life.span;
   const r3 = alchemy.craft(st3, 'r_huiqi', 'meng', { rng: seqRng([0.999, 0.5]) });
   ok('Ⅲ-12 猛火失败必炸炉伤', !!r3.wound, r3.wound?.name);
-  eq('Ⅲ-13 猛火失败折寿 1 年', [r3.spanLoss, st3.life.span], [1, span0 - 1]);
+  eq('Ⅲ-13 猛火失败折寿 4 年', [r3.spanLoss, st3.life.span], [4, span0 - 4]);
   eq('Ⅲ-14 猛火失败材料全损', st3.life.bag.herb, 0);
 
   // 三煨失败：半损、不炸炉、多耗一年

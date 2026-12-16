@@ -1,0 +1,5031 @@
+{
+  "summary": {
+    "meta": {
+      "runs": 3,
+      "seedBase": 20261216,
+      "baseline": "lingxu/integration @ 9a1e4f3 + deliver/A-21F",
+      "generatedAt": "2026-12-16T22:17:39.071Z",
+      "policy": "正常经营型：G-01 年度行动 + 主拍/余拍 + G-03 开炉/取材 + G-04 后山每 9 年 + G-02 斗法 + 百宝阁买符/丹材/残卷 + 卖丹符 + 洞府维护(200+余钱) + 送礼"
+    },
+    "lingshiStats": {
+      "start": {
+        "n": 3,
+        "min": 0,
+        "max": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "mean": 0
+      },
+      "y10": {
+        "n": 3,
+        "min": 12,
+        "max": 26,
+        "p10": 12,
+        "p25": 12,
+        "p50": 16,
+        "p75": 16,
+        "p90": 16,
+        "mean": 18
+      },
+      "y30": {
+        "n": 3,
+        "min": 38,
+        "max": 82,
+        "p10": 38,
+        "p25": 38,
+        "p50": 61,
+        "p75": 61,
+        "p90": 61,
+        "mean": 60.33
+      },
+      "preDeath": {
+        "n": 3,
+        "min": 332,
+        "max": 372,
+        "p10": 332,
+        "p25": 332,
+        "p50": 368,
+        "p75": 368,
+        "p90": 368,
+        "mean": 357.33
+      },
+      "maxEver": {
+        "n": 3,
+        "min": 372,
+        "max": 486,
+        "p10": 372,
+        "p25": 372,
+        "p50": 395,
+        "p75": 395,
+        "p90": 395,
+        "mean": 417.67
+      }
+    },
+    "lifeStats": {
+      "ageAtDeath": {
+        "n": 3,
+        "min": 367,
+        "max": 520,
+        "p10": 367,
+        "p25": 367,
+        "p50": 517,
+        "p75": 517,
+        "p90": 517,
+        "mean": 468
+      },
+      "spanAtDeath": {
+        "n": 3,
+        "min": 367,
+        "max": 520,
+        "p10": 367,
+        "p25": 367,
+        "p50": 517,
+        "p75": 517,
+        "p90": 517,
+        "mean": 468
+      },
+      "realmNo": {
+        "n": 3,
+        "min": 2,
+        "max": 2,
+        "p10": 2,
+        "p25": 2,
+        "p50": 2,
+        "p75": 2,
+        "p90": 2,
+        "mean": 2
+      }
+    },
+    "deathBuckets": {
+      "206–505（金丹 500 段）": 1,
+      ">505": 2
+    },
+    "topDeathAges": [
+      [
+        "367",
+        1
+      ],
+      [
+        "517",
+        1
+      ],
+      [
+        "520",
+        1
+      ]
+    ],
+    "curveByAge": {
+      "16": {
+        "n": 3,
+        "min": 0,
+        "max": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "mean": 0
+      },
+      "20": {
+        "n": 3,
+        "min": 2,
+        "max": 8,
+        "p10": 2,
+        "p25": 2,
+        "p50": 8,
+        "p75": 8,
+        "p90": 8,
+        "mean": 6
+      },
+      "26": {
+        "n": 3,
+        "min": 12,
+        "max": 26,
+        "p10": 12,
+        "p25": 12,
+        "p50": 16,
+        "p75": 16,
+        "p90": 16,
+        "mean": 18
+      },
+      "30": {
+        "n": 3,
+        "min": 11,
+        "max": 60,
+        "p10": 11,
+        "p25": 11,
+        "p50": 26,
+        "p75": 26,
+        "p90": 26,
+        "mean": 32.33
+      },
+      "36": {
+        "n": 3,
+        "min": 26,
+        "max": 61,
+        "p10": 26,
+        "p25": 26,
+        "p50": 60,
+        "p75": 60,
+        "p90": 60,
+        "mean": 49
+      },
+      "46": {
+        "n": 3,
+        "min": 38,
+        "max": 82,
+        "p10": 38,
+        "p25": 38,
+        "p50": 61,
+        "p75": 61,
+        "p90": 61,
+        "mean": 60.33
+      },
+      "56": {
+        "n": 3,
+        "min": 27,
+        "max": 119,
+        "p10": 27,
+        "p25": 27,
+        "p50": 118,
+        "p75": 118,
+        "p90": 118,
+        "mean": 88
+      },
+      "66": {
+        "n": 3,
+        "min": 27,
+        "max": 119,
+        "p10": 27,
+        "p25": 27,
+        "p50": 118,
+        "p75": 118,
+        "p90": 118,
+        "mean": 88
+      },
+      "76": {
+        "n": 3,
+        "min": 55,
+        "max": 119,
+        "p10": 55,
+        "p25": 55,
+        "p50": 118,
+        "p75": 118,
+        "p90": 118,
+        "mean": 97.33
+      },
+      "86": {
+        "n": 3,
+        "min": 66,
+        "max": 154,
+        "p10": 66,
+        "p25": 66,
+        "p50": 91,
+        "p75": 91,
+        "p90": 91,
+        "mean": 103.67
+      },
+      "106": {
+        "n": 3,
+        "min": 80,
+        "max": 154,
+        "p10": 80,
+        "p25": 80,
+        "p50": 91,
+        "p75": 91,
+        "p90": 91,
+        "mean": 108.33
+      },
+      "126": {
+        "n": 3,
+        "min": 96,
+        "max": 190,
+        "p10": 96,
+        "p25": 96,
+        "p50": 116,
+        "p75": 116,
+        "p90": 116,
+        "mean": 134
+      },
+      "156": {
+        "n": 3,
+        "min": 41,
+        "max": 133,
+        "p10": 41,
+        "p25": 41,
+        "p50": 96,
+        "p75": 96,
+        "p90": 96,
+        "mean": 90
+      },
+      "196": {
+        "n": 3,
+        "min": 215,
+        "max": 322,
+        "p10": 215,
+        "p25": 215,
+        "p50": 286,
+        "p75": 286,
+        "p90": 286,
+        "mean": 274.33
+      },
+      "246": {
+        "n": 3,
+        "min": 198,
+        "max": 350,
+        "p10": 198,
+        "p25": 198,
+        "p50": 338,
+        "p75": 338,
+        "p90": 338,
+        "mean": 295.33
+      },
+      "306": {
+        "n": 3,
+        "min": 232,
+        "max": 351,
+        "p10": 232,
+        "p25": 232,
+        "p50": 346,
+        "p75": 346,
+        "p90": 346,
+        "mean": 309.67
+      },
+      "406": {
+        "n": 2,
+        "min": 395,
+        "max": 486,
+        "p10": 395,
+        "p25": 395,
+        "p50": 395,
+        "p75": 395,
+        "p90": 395,
+        "mean": 440.5
+      },
+      "506": {
+        "n": 2,
+        "min": 311,
+        "max": 326,
+        "p10": 311,
+        "p25": 311,
+        "p50": 311,
+        "p75": 311,
+        "p90": 311,
+        "mean": 318.5
+      }
+    },
+    "afford": {
+      "符 6": {
+        "y10": 100,
+        "y30": 100,
+        "preDeath": 100
+      },
+      "一阶丹 14": {
+        "y10": 66.7,
+        "y30": 100,
+        "preDeath": 100
+      },
+      "残卷 24": {
+        "y10": 33.3,
+        "y30": 100,
+        "preDeath": 100
+      },
+      "二阶丹 28": {
+        "y10": 0,
+        "y30": 100,
+        "preDeath": 100
+      },
+      "三阶丹 48": {
+        "y10": 0,
+        "y30": 66.7,
+        "preDeath": 100
+      }
+    },
+    "firstAffordStats": {
+      "6": {
+        "hitPct": 100,
+        "n": 3,
+        "min": 17,
+        "max": 24,
+        "p10": 17,
+        "p25": 17,
+        "p50": 17,
+        "p75": 17,
+        "p90": 17,
+        "mean": 19.33
+      },
+      "14": {
+        "hitPct": 100,
+        "n": 3,
+        "min": 24,
+        "max": 25,
+        "p10": 24,
+        "p25": 24,
+        "p50": 25,
+        "p75": 25,
+        "p90": 25,
+        "mean": 24.67
+      },
+      "24": {
+        "hitPct": 100,
+        "n": 3,
+        "min": 24,
+        "max": 33,
+        "p10": 24,
+        "p25": 24,
+        "p50": 29,
+        "p75": 29,
+        "p90": 29,
+        "mean": 28.67
+      },
+      "28": {
+        "hitPct": 100,
+        "n": 3,
+        "min": 24,
+        "max": 33,
+        "p10": 24,
+        "p25": 24,
+        "p50": 29,
+        "p75": 29,
+        "p90": 29,
+        "mean": 28.67
+      },
+      "48": {
+        "hitPct": 100,
+        "n": 3,
+        "min": 44,
+        "max": 73,
+        "p10": 44,
+        "p25": 44,
+        "p50": 48,
+        "p75": 48,
+        "p90": 48,
+        "mean": 55
+      }
+    },
+    "bandSummary": {
+      "16-25": {
+        "inc": 100,
+        "exp": 52,
+        "net": 48,
+        "burnRatePct": 52
+      },
+      "26-45": {
+        "inc": 104,
+        "exp": 49,
+        "net": 55,
+        "burnRatePct": 47.1
+      },
+      "46-79": {
+        "inc": 254,
+        "exp": 105,
+        "net": 149,
+        "burnRatePct": 41.3
+      },
+      "80-199": {
+        "inc": 1365,
+        "exp": 856,
+        "net": 509,
+        "burnRatePct": 62.7
+      },
+      "200+": {
+        "inc": 2963,
+        "exp": 2714,
+        "net": 249,
+        "burnRatePct": 91.6
+      }
+    },
+    "aggFlow": {
+      "inc": {
+        "sell_dan": 360,
+        "duel": 370,
+        "shijing": 538,
+        "market_work": 1788,
+        "salary": 1516,
+        "events": 26,
+        "debt_back": 156,
+        "quests": 16,
+        "other_in": 16
+      },
+      "exp": {
+        "dan_mats": 79,
+        "fu_mats": 68,
+        "gifts": 62,
+        "debt": 340,
+        "shop_goods": 1401,
+        "dsl_fine": 0,
+        "duel_loss": 44,
+        "mend": 0,
+        "cave": 1400,
+        "events": 382,
+        "other_out": 0
+      }
+    },
+    "aggSpan": {
+      "breakthrough_gain": 1165,
+      "breakthrough_fail_loss": -68,
+      "pill_gain": 13,
+      "meng_loss": 0,
+      "cave_gain": 10,
+      "events_gain": 14,
+      "events_loss": 0,
+      "actions_gain": 30,
+      "actions_loss": 0,
+      "shijing_loss": 0,
+      "other_loss": 0
+    },
+    "netRanked": [
+      {
+        "name": "坊市/营生（G-01 行动）",
+        "inc": 1788,
+        "exp": 0,
+        "net": 1788
+      },
+      {
+        "name": "宗门月俸",
+        "inc": 1516,
+        "exp": 0,
+        "net": 1516
+      },
+      {
+        "name": "百宝阁成品/残卷",
+        "inc": 0,
+        "exp": 1401,
+        "net": -1401
+      },
+      {
+        "name": "洞府维护",
+        "inc": 0,
+        "exp": 1400,
+        "net": -1400
+      },
+      {
+        "name": "后山寻物（G-04 结算+宝匣）",
+        "inc": 538,
+        "exp": 0,
+        "net": 538
+      },
+      {
+        "name": "炼丹卖丹（G-03 产物/山下）",
+        "inc": 360,
+        "exp": 0,
+        "net": 360
+      },
+      {
+        "name": "奇遇事件（净）",
+        "inc": 26,
+        "exp": 382,
+        "net": -356
+      },
+      {
+        "name": "斗法（G-02 奖励−罚没）",
+        "inc": 370,
+        "exp": 44,
+        "net": 326
+      },
+      {
+        "name": "因果账（回流−还债）",
+        "inc": 156,
+        "exp": 340,
+        "net": -184
+      },
+      {
+        "name": "丹材（含药/血/皮/骨/丹料）",
+        "inc": 0,
+        "exp": 79,
+        "net": -79
+      },
+      {
+        "name": "符纸/符材（含买符）",
+        "inc": 0,
+        "exp": 68,
+        "net": -68
+      },
+      {
+        "name": "礼物（机会成本）",
+        "inc": 0,
+        "exp": 62,
+        "net": -62
+      },
+      {
+        "name": "宗门/章节/传承",
+        "inc": 16,
+        "exp": 0,
+        "net": 16
+      },
+      {
+        "name": "其他收入−其他支出",
+        "inc": 16,
+        "exp": 0,
+        "net": 16
+      },
+      {
+        "name": "宗门大比缺考罚没",
+        "inc": 0,
+        "exp": 0,
+        "net": 0
+      },
+      {
+        "name": "修器/坐骑",
+        "inc": 0,
+        "exp": 0,
+        "net": 0
+      }
+    ],
+    "perLifeNet": {
+      "n": 3,
+      "min": 308,
+      "max": 362,
+      "p10": 308,
+      "p25": 308,
+      "p50": 340,
+      "p75": 340,
+      "p90": 340,
+      "mean": 336.67
+    },
+    "aggCounts": {
+      "actions": 205,
+      "events": 413,
+      "ledgerEvents": 215,
+      "crafts": 48,
+      "craftSuccess": 39,
+      "craftFail": 9,
+      "craftMengFail": 0,
+      "mengSpanLoss": 0,
+      "gathers": 0,
+      "shopBuys": 98,
+      "shopSells": 11,
+      "shopJuan": 9,
+      "gifts": 31,
+      "duels": 80,
+      "duelWins": 53,
+      "duelLoses": 26,
+      "duelsFled": 1,
+      "shijingRuns": 18,
+      "shijingTokens": 50,
+      "treasureBoxes": 17,
+      "breakthroughTry": 10,
+      "breakthroughOK": 6,
+      "breakthroughFail": 4,
+      "pillsEaten": 2,
+      "pillSpanGain": 13,
+      "sellPillsCalls": 37,
+      "sellPillsGot": 360,
+      "sellDanActionAvail": 37,
+      "caveKeep": 10,
+      "breaksTotals": 0,
+      "spanPenaltyEvents": 0
+    },
+    "duelByFoe": {
+      "inner_demon": {
+        "n": 11,
+        "w": 1,
+        "l": 9,
+        "f": 1
+      },
+      "bounty_hunter": {
+        "n": 23,
+        "w": 13,
+        "l": 10,
+        "f": 0
+      },
+      "beast_ape": {
+        "n": 7,
+        "w": 6,
+        "l": 1,
+        "f": 0
+      },
+      "sect_mate": {
+        "n": 10,
+        "w": 10,
+        "l": 0,
+        "f": 0
+      },
+      "robber": {
+        "n": 26,
+        "w": 22,
+        "l": 4,
+        "f": 0
+      }
+    },
+    "prodTotals": {
+      "p_huiqi": 30,
+      "t_huanshi": 3,
+      "t_jianyi": 1,
+      "t_hushen": 2,
+      "p_juling": 2,
+      "t_quhan": 1
+    },
+    "buyTotals": {
+      "charm": 3,
+      "herb": 19,
+      "m_chenhui": 1,
+      "m_yuncao": 3,
+      "hide": 3,
+      "bone": 5,
+      "blood": 2,
+      "m_fu_yinzhu": 2,
+      "t_chiyan": 3,
+      "m_fu_huangzhi": 2,
+      "p_huiqi": 36,
+      "p_xisui": 3,
+      "t_jinzhong": 3,
+      "a_huchen": 3,
+      "p_guyuan": 3,
+      "p_pojing": 3,
+      "m_tongyou": 2,
+      "m_han_sui": 1,
+      "m_zhusha": 1
+    },
+    "sellItems": {
+      "p_huiqi": 7,
+      "t_huanshi": 3,
+      "p_guyuan": 1
+    },
+    "anomalies": {
+      "rowsWithAny": 0,
+      "types": {},
+      "details": []
+    },
+    "errors": {
+      "rowsWithAny": 0,
+      "types": {}
+    }
+  },
+  "lives": [
+    {
+      "run": 0,
+      "seed": 20261216,
+      "root": "极品",
+      "purity": 83,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 16,
+      "y30": 82,
+      "preDeath": 372,
+      "deathYear": 367,
+      "deathSpan": 367,
+      "spanAtDeath": 367,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 0,
+      "shijingRuns": 6,
+      "duels": 15,
+      "gifts": 5,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 367,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 16,
+        "30": 60,
+        "36": 60,
+        "46": 82,
+        "56": 118,
+        "66": 118,
+        "76": 118,
+        "86": 154,
+        "106": 154,
+        "126": 190,
+        "156": 96,
+        "196": 215,
+        "246": 198,
+        "306": 351
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 81,
+          "duel": 44,
+          "shijing": 192,
+          "market_work": 213,
+          "salary": 414,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 25,
+          "fu_mats": 28,
+          "gifts": 10,
+          "debt": 7,
+          "shop_goods": 389,
+          "dsl_fine": 0,
+          "duel_loss": 6,
+          "mend": 0,
+          "cave": 68,
+          "events": 59,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 32,
+          "exp": 16
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 36
+        },
+        "46-79": {
+          "inc": 82,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 274,
+          "exp": 191
+        },
+        "200+": {
+          "inc": 510,
+          "exp": 349
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 25,
+        "24": 29,
+        "28": 29,
+        "48": 44
+      },
+      "spanLog": {
+        "breakthrough_gain": 316,
+        "breakthrough_fail_loss": -46,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "cave_gain": 1,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 13,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 35,
+        "events": 102,
+        "ledgerEvents": 39,
+        "crafts": 16,
+        "craftSuccess": 13,
+        "craftFail": 3,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 28,
+        "shopSells": 3,
+        "shopJuan": 3,
+        "gifts": 5,
+        "duels": 15,
+        "duelWins": 10,
+        "duelLoses": 5,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 5,
+        "sellPillsGot": 69,
+        "sellDanActionAvail": 5,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "t_huanshi": 1
+        },
+        "caveKeep": 1,
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "inner_demon": {
+            "n": 3,
+            "w": 1,
+            "l": 2,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 4,
+            "w": 3,
+            "l": 1,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 25,
+        "fu_mats": 28,
+        "gifts": 10,
+        "crafted": 83,
+        "sold": 0
+      },
+      "caveBuys": [
+        {
+          "year": 319,
+          "cost": 68,
+          "balance": 320
+        }
+      ],
+      "tx": [
+        {
+          "year": 17,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 12
+        },
+        {
+          "year": 18,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 6
+        },
+        {
+          "year": 20,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 2
+        },
+        {
+          "year": 20,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 23,
+          "kind": "in",
+          "cat": "events",
+          "amount": 6
+        },
+        {
+          "year": 23,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 23,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 25,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 4
+        },
+        {
+          "year": 26,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 26,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 26,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 8
+        },
+        {
+          "year": 26,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 29,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 29,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 44,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 18
+        },
+        {
+          "year": 44,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 24
+        },
+        {
+          "year": 47,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 47,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 12
+        },
+        {
+          "year": 47,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 77,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 36
+        },
+        {
+          "year": 107,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 36
+        },
+        {
+          "year": 137,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 36
+        },
+        {
+          "year": 137,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 40
+        },
+        {
+          "year": 140,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 140,
+          "kind": "out",
+          "cat": "events",
+          "amount": 47
+        },
+        {
+          "year": 146,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 146,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 3
+        },
+        {
+          "year": 146,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 56
+        },
+        {
+          "year": 152,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 155,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 155,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 2
+        },
+        {
+          "year": 158,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 158,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 161,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 167,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 167,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 3
+        },
+        {
+          "year": 170,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 170,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 170,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 173,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 3
+        },
+        {
+          "year": 173,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 14
+        },
+        {
+          "year": 176,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 179,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 4
+        },
+        {
+          "year": 179,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 179,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 3
+        },
+        {
+          "year": 185,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 188,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 4
+        },
+        {
+          "year": 188,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 188,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 4
+        },
+        {
+          "year": 194,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 194,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 6
+        },
+        {
+          "year": 194,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 22
+        },
+        {
+          "year": 200,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 203,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 5
+        },
+        {
+          "year": 206,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 206,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 21
+        },
+        {
+          "year": 206,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 206,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 209,
+          "kind": "in",
+          "cat": "events",
+          "amount": 4
+        },
+        {
+          "year": 212,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 215,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 221,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 221,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 221,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 230,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 230,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 236,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 236,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 239,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 239,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 242,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 242,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 245,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 251,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 257,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 260,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 260,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 263,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 263,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 263,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 266,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 269,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 272,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 275,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 281,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 284,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 287,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 292,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 292,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 295,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 295,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 27
+        },
+        {
+          "year": 301,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 307,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 310,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 310,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 310,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 313,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 316,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 319,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 33
+        },
+        {
+          "year": 319,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 319,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 68
+        },
+        {
+          "year": 322,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 322,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 43
+        },
+        {
+          "year": 325,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 325,
+          "kind": "out",
+          "cat": "events",
+          "amount": 12
+        },
+        {
+          "year": 328,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 33
+        },
+        {
+          "year": 331,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 334,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 337,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 337,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 340,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 340,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 3
+        },
+        {
+          "year": 340,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 343,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 343,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 346,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 351,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 351,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 357,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 357,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 358,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 361,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 367,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        }
+      ],
+      "produced": {
+        "p_huiqi": 10,
+        "t_huanshi": 1,
+        "t_jianyi": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 7,
+        "m_chenhui": 1,
+        "m_yuncao": 1,
+        "hide": 1,
+        "bone": 2,
+        "blood": 1,
+        "m_fu_yinzhu": 1,
+        "t_chiyan": 1,
+        "m_fu_huangzhi": 1,
+        "p_huiqi": 6,
+        "p_xisui": 1,
+        "t_jinzhong": 1,
+        "a_huchen": 1,
+        "p_guyuan": 1,
+        "p_pojing": 1
+      },
+      "giftItems": {
+        "herb": 5
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 1,
+      "seed": 2674696977,
+      "root": "极品",
+      "purity": 76,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 12,
+      "y30": 61,
+      "preDeath": 332,
+      "deathYear": 517,
+      "deathSpan": 517,
+      "spanAtDeath": 517,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 0,
+      "shijingRuns": 6,
+      "duels": 32,
+      "gifts": 12,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 517,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 12,
+        "30": 11,
+        "36": 61,
+        "46": 61,
+        "56": 119,
+        "66": 119,
+        "76": 119,
+        "86": 66,
+        "106": 80,
+        "126": 116,
+        "156": 133,
+        "196": 286,
+        "246": 350,
+        "306": 346,
+        "406": 486,
+        "506": 326
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 167,
+          "duel": 170,
+          "shijing": 190,
+          "market_work": 960,
+          "salary": 564,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 44,
+          "fu_mats": 16,
+          "gifts": 24,
+          "debt": 105,
+          "shop_goods": 467,
+          "dsl_fine": 0,
+          "duel_loss": 18,
+          "mend": 0,
+          "cave": 1008,
+          "events": 87,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 22
+        },
+        "26-45": {
+          "inc": 42,
+          "exp": 13
+        },
+        "46-79": {
+          "inc": 64,
+          "exp": 24
+        },
+        "80-199": {
+          "inc": 565,
+          "exp": 376
+        },
+        "200+": {
+          "inc": 1372,
+          "exp": 1334
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 25,
+        "24": 33,
+        "28": 33,
+        "48": 48
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "cave_gain": 6,
+        "events_gain": 5,
+        "events_loss": 0,
+        "actions_gain": 6,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 85,
+        "events": 157,
+        "ledgerEvents": 86,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 37,
+        "shopSells": 6,
+        "shopJuan": 3,
+        "gifts": 12,
+        "duels": 32,
+        "duelWins": 21,
+        "duelLoses": 11,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 17,
+        "sellPillsGot": 141,
+        "sellDanActionAvail": 17,
+        "shopSellByItem": {
+          "p_huiqi": 4,
+          "p_guyuan": 1,
+          "t_huanshi": 1
+        },
+        "caveKeep": 6,
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 7,
+            "w": 2,
+            "l": 5,
+            "f": 0
+          },
+          "robber": {
+            "n": 15,
+            "w": 15,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 0,
+            "l": 5,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 1,
+            "w": 0,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 44,
+        "fu_mats": 16,
+        "gifts": 24,
+        "crafted": 72,
+        "sold": 0
+      },
+      "caveBuys": [
+        {
+          "year": 240,
+          "cost": 68,
+          "balance": 339
+        },
+        {
+          "year": 303,
+          "cost": 108,
+          "balance": 340
+        },
+        {
+          "year": 327,
+          "cost": 148,
+          "balance": 352
+        },
+        {
+          "year": 381,
+          "cost": 188,
+          "balance": 351
+        },
+        {
+          "year": 415,
+          "cost": 228,
+          "balance": 316
+        },
+        {
+          "year": 501,
+          "cost": 268,
+          "balance": 327
+        }
+      ],
+      "tx": [
+        {
+          "year": 17,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 12
+        },
+        {
+          "year": 17,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 6
+        },
+        {
+          "year": 20,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 2
+        },
+        {
+          "year": 20,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 20,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 20,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 2
+        },
+        {
+          "year": 23,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 23,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 24,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 25,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 4
+        },
+        {
+          "year": 25,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 25,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 29,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 29,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 30,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 30,
+          "kind": "out",
+          "cat": "events",
+          "amount": 3
+        },
+        {
+          "year": 30,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 30,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 30,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 30,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 33,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 48,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 18
+        },
+        {
+          "year": 48,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 24
+        },
+        {
+          "year": 51,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 51,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 12
+        },
+        {
+          "year": 51,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 81,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 36
+        },
+        {
+          "year": 81,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 40
+        },
+        {
+          "year": 81,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 90,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 90,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 6
+        },
+        {
+          "year": 90,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 56
+        },
+        {
+          "year": 90,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 90,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 16
+        },
+        {
+          "year": 90,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 96,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 105,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 105,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 4
+        },
+        {
+          "year": 108,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 4
+        },
+        {
+          "year": 108,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 111,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 114,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 114,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 114,
+          "kind": "out",
+          "cat": "events",
+          "amount": 30
+        },
+        {
+          "year": 114,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 4
+        },
+        {
+          "year": 117,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 117,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 120,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 120,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 4
+        },
+        {
+          "year": 120,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 123,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 14
+        },
+        {
+          "year": 129,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 132,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 132,
+          "kind": "out",
+          "cat": "events",
+          "amount": 12
+        },
+        {
+          "year": 132,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 135,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 135,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 135,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 135,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 4
+        },
+        {
+          "year": 141,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 141,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 43
+        },
+        {
+          "year": 144,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 4
+        },
+        {
+          "year": 144,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 147,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 150,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 150,
+          "kind": "in",
+          "cat": "quests",
+          "amount": 16
+        },
+        {
+          "year": 150,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 6
+        },
+        {
+          "year": 150,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 156,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 159,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 22
+        },
+        {
+          "year": 162,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 162,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 33
+        },
+        {
+          "year": 162,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 162,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 6
+        },
+        {
+          "year": 165,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 165,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 168,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 6
+        },
+        {
+          "year": 171,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 174,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 48
+        },
+        {
+          "year": 174,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 177,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 180,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 180,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 183,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 186,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 186,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 186,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 192,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 195,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 195,
+          "kind": "out",
+          "cat": "events",
+          "amount": 30
+        },
+        {
+          "year": 198,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 198,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 201,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 207,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 207,
+          "kind": "in",
+          "cat": "events",
+          "amount": 2
+        },
+        {
+          "year": 210,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 210,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 27
+        },
+        {
+          "year": 210,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 216,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 222,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 222,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 225,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 225,
+          "kind": "out",
+          "cat": "events",
+          "amount": 12
+        },
+        {
+          "year": 228,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 234,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 237,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 237,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 27
+        },
+        {
+          "year": 237,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 240,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 240,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 68
+        },
+        {
+          "year": 240,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 246,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 246,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 251,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 257,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 260,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 260,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 260,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 266,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 270,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 270,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 270,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 276,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 276,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 276,
+          "kind": "in",
+          "cat": "events",
+          "amount": 8
+        },
+        {
+          "year": 279,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 283,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 286,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 286,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 291,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 291,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 291,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 297,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 297,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 300,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 300,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 303,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 39
+        },
+        {
+          "year": 303,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 303,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 303,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 108
+        },
+        {
+          "year": 306,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 309,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 42
+        },
+        {
+          "year": 312,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 312,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 315,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 315,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 33
+        },
+        {
+          "year": 315,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 318,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 321,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 321,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 321,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 324,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 324,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 327,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 327,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 327,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 327,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 148
+        },
+        {
+          "year": 330,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 330,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 330,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 333,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 39
+        },
+        {
+          "year": 333,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 333,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 3
+        },
+        {
+          "year": 336,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 336,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 342,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 342,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 345,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 345,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 346,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 346,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 352,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 355,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 355,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 33
+        },
+        {
+          "year": 355,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 358,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 361,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 364,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 367,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 369,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 372,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 378,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 378,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 381,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 381,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 381,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 381,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 188
+        },
+        {
+          "year": 387,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 387,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 3
+        },
+        {
+          "year": 390,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 390,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 391,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 394,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 394,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 397,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 400,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 400,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 400,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 403,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 406,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 406,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 42
+        },
+        {
+          "year": 406,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 409,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 409,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 409,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 412,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 412,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 48
+        },
+        {
+          "year": 412,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 415,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 415,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 228
+        },
+        {
+          "year": 421,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 424,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 431,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 431,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 434,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 437,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 437,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 39
+        },
+        {
+          "year": 440,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 440,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 443,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 3
+        },
+        {
+          "year": 446,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 454,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 454,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 457,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 462,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 465,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 465,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 468,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 27
+        },
+        {
+          "year": 468,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 471,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 474,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 3
+        },
+        {
+          "year": 477,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 477,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 477,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 480,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 480,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 48
+        },
+        {
+          "year": 480,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 486,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 492,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 495,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 495,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 45
+        },
+        {
+          "year": 495,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 501,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 501,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 268
+        },
+        {
+          "year": 507,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 507,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 508,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 511,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 511,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 517,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        }
+      ],
+      "produced": {
+        "p_huiqi": 11,
+        "t_huanshi": 1,
+        "p_juling": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 11,
+        "hide": 1,
+        "p_guyuan": 1,
+        "m_tongyou": 2,
+        "m_yuncao": 1,
+        "m_fu_huangzhi": 1,
+        "bone": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "m_han_sui": 1,
+        "t_jinzhong": 1,
+        "p_huiqi": 12,
+        "p_xisui": 1
+      },
+      "giftItems": {
+        "herb": 12
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 2,
+      "seed": 1034165442,
+      "root": "上品",
+      "purity": 69,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 26,
+      "y30": 38,
+      "preDeath": 368,
+      "deathYear": 520,
+      "deathSpan": 520,
+      "spanAtDeath": 520,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 33,
+      "gifts": 14,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 520,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 26,
+        "30": 26,
+        "36": 26,
+        "46": 38,
+        "56": 27,
+        "66": 27,
+        "76": 55,
+        "86": 91,
+        "106": 91,
+        "126": 96,
+        "156": 41,
+        "196": 322,
+        "246": 338,
+        "306": 232,
+        "406": 395,
+        "506": 311
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 112,
+          "duel": 156,
+          "shijing": 156,
+          "market_work": 615,
+          "salary": 538,
+          "events": 6,
+          "debt_back": 156,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 10,
+          "fu_mats": 24,
+          "gifts": 28,
+          "debt": 228,
+          "shop_goods": 545,
+          "dsl_fine": 0,
+          "duel_loss": 20,
+          "mend": 0,
+          "cave": 324,
+          "events": 236,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 6,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 108,
+          "exp": 81
+        },
+        "80-199": {
+          "inc": 526,
+          "exp": 289
+        },
+        "200+": {
+          "inc": 1081,
+          "exp": 1031
+        }
+      },
+      "firstAfford": {
+        "6": 24,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 73
+      },
+      "spanLog": {
+        "breakthrough_gain": 429,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 13,
+        "meng_loss": 0,
+        "cave_gain": 3,
+        "events_gain": 6,
+        "events_loss": 0,
+        "actions_gain": 11,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 85,
+        "events": 154,
+        "ledgerEvents": 90,
+        "crafts": 16,
+        "craftSuccess": 12,
+        "craftFail": 4,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 33,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 14,
+        "duels": 33,
+        "duelWins": 22,
+        "duelLoses": 10,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 14,
+        "treasureBoxes": 5,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 2,
+        "pillSpanGain": 13,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 150,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "t_huanshi": 1,
+          "p_huiqi": 1
+        },
+        "caveKeep": 3,
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 12,
+            "w": 8,
+            "l": 4,
+            "f": 0
+          },
+          "robber": {
+            "n": 10,
+            "w": 6,
+            "l": 4,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 3,
+            "w": 0,
+            "l": 2,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 10,
+        "fu_mats": 24,
+        "gifts": 28,
+        "crafted": 75,
+        "sold": 0
+      },
+      "caveBuys": [
+        {
+          "year": 257,
+          "cost": 68,
+          "balance": 320
+        },
+        {
+          "year": 430,
+          "cost": 108,
+          "balance": 331
+        },
+        {
+          "year": 505,
+          "cost": 148,
+          "balance": 311
+        }
+      ],
+      "tx": [
+        {
+          "year": 20,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 2
+        },
+        {
+          "year": 20,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 24,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 25,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 2
+        },
+        {
+          "year": 25,
+          "kind": "out",
+          "cat": "events",
+          "amount": 12
+        },
+        {
+          "year": 40,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 55,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 55,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 5
+        },
+        {
+          "year": 55,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 24
+        },
+        {
+          "year": 70,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 18
+        },
+        {
+          "year": 70,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 73,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 10
+        },
+        {
+          "year": 73,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 75,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 75,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 40
+        },
+        {
+          "year": 77,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 24
+        },
+        {
+          "year": 77,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 79,
+          "kind": "out",
+          "cat": "events",
+          "amount": 10
+        },
+        {
+          "year": 109,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 36
+        },
+        {
+          "year": 109,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 56
+        },
+        {
+          "year": 112,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 115,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 115,
+          "kind": "in",
+          "cat": "events",
+          "amount": 6
+        },
+        {
+          "year": 121,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 121,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 121,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 4
+        },
+        {
+          "year": 124,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 124,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 124,
+          "kind": "out",
+          "cat": "events",
+          "amount": 12
+        },
+        {
+          "year": 124,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 2
+        },
+        {
+          "year": 127,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 130,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 130,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 133,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 133,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 139,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 139,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 4
+        },
+        {
+          "year": 142,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 142,
+          "kind": "out",
+          "cat": "events",
+          "amount": 3
+        },
+        {
+          "year": 142,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 14
+        },
+        {
+          "year": 145,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 148,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 4
+        },
+        {
+          "year": 151,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 151,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 153
+        },
+        {
+          "year": 151,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 8
+        },
+        {
+          "year": 154,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 2
+        },
+        {
+          "year": 154,
+          "kind": "in",
+          "cat": "shijing",
+          "amount": 28
+        },
+        {
+          "year": 154,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 3
+        },
+        {
+          "year": 157,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 160,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 160,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 51
+        },
+        {
+          "year": 160,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 166,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 166,
+          "kind": "in",
+          "cat": "other_in",
+          "amount": 16
+        },
+        {
+          "year": 166,
+          "kind": "in",
+          "cat": "debt_back",
+          "amount": 156
+        },
+        {
+          "year": 172,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 172,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 6
+        },
+        {
+          "year": 175,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 175,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 175,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 181,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 184,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 187,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 190,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 190,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 196,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 196,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 22
+        },
+        {
+          "year": 199,
+          "kind": "out",
+          "cat": "dan_mats",
+          "amount": 4
+        },
+        {
+          "year": 202,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 203,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 206,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 207,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 38
+        },
+        {
+          "year": 210,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 210,
+          "kind": "out",
+          "cat": "fu_mats",
+          "amount": 4
+        },
+        {
+          "year": 210,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 216,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 216,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 6
+        },
+        {
+          "year": 216,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 216,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 3
+        },
+        {
+          "year": 222,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 228,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 231,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 231,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 231,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 237,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 240,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 240,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 245,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 245,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 251,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 257,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 257,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 30
+        },
+        {
+          "year": 257,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 257,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 68
+        },
+        {
+          "year": 260,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 260,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 260,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 263,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 30
+        },
+        {
+          "year": 269,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 272,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 272,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 27
+        },
+        {
+          "year": 272,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 275,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 281,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 281,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 281,
+          "kind": "out",
+          "cat": "events",
+          "amount": 199
+        },
+        {
+          "year": 284,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 284,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 284,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 287,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 290,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 290,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 293,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 3
+        },
+        {
+          "year": 296,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 296,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 296,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 296,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 308,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 12
+        },
+        {
+          "year": 311,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 311,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 314,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 317,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 320,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 320,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 320,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 323,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 43
+        },
+        {
+          "year": 326,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 326,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 326,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 25
+        },
+        {
+          "year": 332,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 335,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 335,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 45
+        },
+        {
+          "year": 336,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 4
+        },
+        {
+          "year": 342,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 342,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 345,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 345,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 42
+        },
+        {
+          "year": 345,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 345,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 351,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 351,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 10
+        },
+        {
+          "year": 351,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 351,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 357,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 357,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 3
+        },
+        {
+          "year": 358,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 358,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 4
+        },
+        {
+          "year": 361,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 364,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 3
+        },
+        {
+          "year": 364,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 367,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 370,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 370,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 373,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 54
+        },
+        {
+          "year": 373,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 376,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 376,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 379,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 380,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 380,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 380,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 386,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 386,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 389,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 389,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 389,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 392,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 395,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 398,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 51
+        },
+        {
+          "year": 401,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 401,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 6
+        },
+        {
+          "year": 401,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 10
+        },
+        {
+          "year": 407,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 407,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 410,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 410,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 410,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 416,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 417,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 6
+        },
+        {
+          "year": 417,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 420,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 420,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 426,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 429,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 45
+        },
+        {
+          "year": 430,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 2
+        },
+        {
+          "year": 430,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 108
+        },
+        {
+          "year": 430,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 436,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 436,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 12
+        },
+        {
+          "year": 440,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 440,
+          "kind": "out",
+          "cat": "gifts",
+          "amount": 2
+        },
+        {
+          "year": 449,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 452,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 452,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 455,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 461,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 461,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 464,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 468,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 471,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 474,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 24
+        },
+        {
+          "year": 475,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 2
+        },
+        {
+          "year": 478,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 481,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 486,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 6
+        },
+        {
+          "year": 486,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 492,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 492,
+          "kind": "in",
+          "cat": "sell_dan",
+          "amount": 5
+        },
+        {
+          "year": 492,
+          "kind": "out",
+          "cat": "debt",
+          "amount": 2
+        },
+        {
+          "year": 492,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 495,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 495,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 24
+        },
+        {
+          "year": 496,
+          "kind": "out",
+          "cat": "duel_loss",
+          "amount": 4
+        },
+        {
+          "year": 499,
+          "kind": "out",
+          "cat": "shop_goods",
+          "amount": 13
+        },
+        {
+          "year": 502,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 505,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 505,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 42
+        },
+        {
+          "year": 505,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 8
+        },
+        {
+          "year": 505,
+          "kind": "out",
+          "cat": "cave",
+          "amount": 148
+        },
+        {
+          "year": 511,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 511,
+          "kind": "in",
+          "cat": "market_work",
+          "amount": 36
+        },
+        {
+          "year": 517,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        },
+        {
+          "year": 517,
+          "kind": "in",
+          "cat": "duel",
+          "amount": 3
+        },
+        {
+          "year": 520,
+          "kind": "in",
+          "cat": "salary",
+          "amount": 6
+        }
+      ],
+      "produced": {
+        "p_huiqi": 9,
+        "p_juling": 1,
+        "t_huanshi": 1,
+        "t_quhan": 1
+      },
+      "bought": {
+        "herb": 1,
+        "charm": 1,
+        "m_yuncao": 1,
+        "hide": 1,
+        "bone": 2,
+        "blood": 1,
+        "m_fu_yinzhu": 1,
+        "t_chiyan": 1,
+        "m_zhusha": 1,
+        "t_jinzhong": 1,
+        "a_huchen": 1,
+        "p_huiqi": 18,
+        "p_guyuan": 1,
+        "p_pojing": 1,
+        "p_xisui": 1
+      },
+      "giftItems": {
+        "herb": 14
+      },
+      "guardHit": false,
+      "errors": []
+    }
+  ]
+}

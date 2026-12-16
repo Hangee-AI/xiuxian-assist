@@ -476,6 +476,7 @@ export function ensure(state) {
   if (!l.story.seen) l.story.seen = {};
   if (!l.story.flags) l.story.flags = {};
   if (l.hunt === undefined) l.hunt = null;
+  if (l.caveKeep === undefined) l.caveKeep = 0;
   if (l.decade === undefined) l.decade = START_YEAR - 1;
   if (l.elder === undefined) l.elder = null;
   if (l.disciple === undefined) l.disciple = null;
@@ -655,9 +656,16 @@ export function spend(state, n, raw = false) {
   // 已经按余寿比例算过的惩罚，不再叠一层光阴。
   const flow = raw ? 1 : yearFlowOf(state);
   const years = n > 0 ? Math.max(1, Math.round(n * flow)) : 0;
-  l.year += years;
+  // 一年一年往前走：annualTick 必须看到「当年」的年份，而不是一次性跳到终点。
+  // 旧写法先加满 years 再循环 years 次，所有 annualTick 都看到同一个终点年份，
+  // 年份落在 5 的倍数时月俸会被重复发 years 次（P0）。
+  const y0 = l.year;
   spentPend += years;
-  for (let i = 0; i < years; i++) annualTick(state);
+  for (let i = 0; i < years; i++) {
+    l.year = y0 + i + 1;
+    annualTick(state);
+  }
+  l.year = y0 + years;
   worldTick(state);
   return l.year;
 }
@@ -901,6 +909,24 @@ export function spendLingshi(state, n) {
   return true;
 }
 export const lingshiOf = (state) => ensure(state).lingshi || 0;
+
+/* 洞府维护（后期灵石出口）：不是自动扣钱，是玩家自己选的长期投入。
+ * 疏浚灵脉 → 寿元 +1；每次维护比上一次贵一点，越修越知道钱花在哪。 */
+export const CAVE_KEEP_BASE = 60;
+export function caveKeepCost(state) {
+  const l = ensure(state);
+  return CAVE_KEEP_BASE + 40 * (l.caveKeep || 0) + 4 * (l.realm || 0);
+}
+export function maintainCave(state) {
+  const l = ensure(state);
+  const cost = caveKeepCost(state);
+  if ((l.lingshi || 0) < cost) return { ok: false, why: `灵石不够（要 ${cost} 枚）。` };
+  spendLingshi(state, cost);
+  l.caveKeep = (l.caveKeep || 0) + 1;
+  const spanGain = addSpanYears(state, 1);
+  log(state, 'deed', `第 ${l.year} 年，你请人疏浚洞府灵脉，花了 ${cost} 枚灵石。地气顺了，寿元延了 ${spanGain} 年。`);
+  return { ok: true, cost, keep: l.caveKeep, spanGain };
+}
 
 /* --------------------------- G-04 后山秘境 · 三信物换宝 --------------------------- */
 /* 3 件信物带回主账本，换一只固定的「后山宝匣」：
@@ -2281,15 +2307,25 @@ export const bestPillQuality = (state) => pillQualityOf(state) || '中品';
 
 const PILL_PRICE = { 下品: 5, 中品: 8, 上品: 13, 极品: 22 };
 
-/** 这一趟能卖几颗：丹途熟手（搓过 4 炉）一次能出手两颗，其余一颗。
+/** 有没有「丹道」权限：G-03 新法（炼过丹/丹线开过炉）或旧师承丹途都算。
+ *  老档的 l.craft.paths.dan 原样保留，新玩家不拜师也能走 G-03 卖丹。 */
+export function hasDanAccess(state) {
+  const l = ensure(state);
+  if (l.craft && l.craft.paths && l.craft.paths.dan) return true;
+  const a = l.alchemy;
+  return !!(a && ((a.byLine && (a.byLine.dan || 0) > 0) || (a.crafts || 0) > 0));
+}
+
+/** 这一趟能卖几颗：丹道熟手（旧师承或 G-03 搓过 4 炉）一次能出手两颗，其余一颗。
  *  牌面「卖 N 颗」和真正卖掉的颗数都从这一个数来，别各算一套。 */
 export function sellPillCount(state) {
   const l = ensure(state);
   const stock = pillStock(state);
-  if (!stock) return 0;
-  const danPath = !!(l.craft && l.craft.paths && l.craft.paths.dan);
-  const tries = (l.craft && l.craft.tries && l.craft.tries.dan) || 0;
-  return Math.min(stock, danPath && tries >= 4 ? 2 : 1);
+  if (!stock || !hasDanAccess(state)) return 0;
+  const legacyTries = (l.craft && l.craft.tries && l.craft.tries.dan) || 0;
+  const g03Tries = (l.alchemy && l.alchemy.byLine && l.alchemy.byLine.dan) || 0;
+  const tries = legacyTries + g03Tries;
+  return Math.min(stock, tries >= 4 ? 2 : 1);
 }
 
 export function sellPills(state) {
@@ -9260,7 +9296,9 @@ export function annualTick(state) {
     out.push('宗门大比：执事房把你的名字贴上了墙');
   }
   // 月俸：每五年一领。地位不是虚名，执事房认这个
-  if (l.year > 0 && l.year % 5 === 0) {
+  // lastSalaryYear 防重：同一日历年只发一次，跨年结算/重复调用都不会再发第二笔。
+  if (l.year > 0 && l.year % 5 === 0 && l.lastSalaryYear !== l.year) {
+    l.lastSalaryYear = l.year;
     const st = sectStandingOf(state);
     const pay = 2 + st.tier * 2;
     addLingshi(state, pay);
@@ -10997,10 +11035,7 @@ export const YEAR_POOL = [
    * 它们不是新面板，是「这一年你拿它做了什么」。 ---- */
   {
     id: 'sell_dan', live: true,
-    when: (s) => {
-      const l = ensure(s);
-      return !!(l.craft && l.craft.paths && l.craft.paths.dan) && pillStock(s) > 0;
-    },
+    when: (s) => hasDanAccess(s) && pillStock(s) > 0,
     text: (s) => ({
       // 牌面写几颗，就卖几颗：熟手两枚、生手一枚，和 sellPills 用同一个数
       t: `去山下卖 ${sellPillCount(s)} 颗丹`,
@@ -11284,7 +11319,7 @@ const ACTION_API = {
   gainMerit, log, realmIndex, personDefOf, personOf, favorOf, isGone,
   mindTarget, knownPerson, anyPerson: actionAnyPerson, doTogether, mindReady,
   partyOf, partyMood, partyPower, sellPills, sellPillCount, pillStock,
-  bestPillQuality, swordRankOf, visitLine: actionVisitLine,
+  bestPillQuality, swordRankOf, visitLine: actionVisitLine, hasDanAccess,
 };
 
 /** 首年默认推荐：先测灵根，或出门游历。 */
