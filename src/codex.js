@@ -10,9 +10,17 @@
  *   - 没解锁的一律显示 ???，总数如实写，让人知道还差多少。
  *   - 各分类默认折叠（原生 <details>），点开才看名录。
  *
+ * G-10 口径（不许悄悄改总数）：
+ *   - 旧册 10 类 / 244 项 / 去重后 190 项：原样保留，不增不减；「前世余泽」仍只按旧册算。
+ *   - 新玩法数据单列 6 类（G-02 斗法对手 16 / G-03 丹符方 16 / G-03 丹符产物 16 /
+ *     G-04 后山观景 20 / G-04 信物 4 / G-04 后山宝匣 1 = 73 项），不混进旧册 244/190。
+ *   - 全册口径 = 旧册 244 + 新玩法 73 = 317 项；去重后 = 190 + 73 = 263 项。
+ *
  * 数据源：data_people.js / data_dan.js / data_runes.js / data_dark.js /
- *         data_mind.js / data_paths.js；妖兽与结局名录定义在页面与命簿里，
- *         这里抄一份用于展示——改那两处时记得同步改这里。
+ *         data_mind.js / data_paths.js / data_duel.js / data_recipes.js /
+ *         shijing/data.js / shijing/explore_data.js；新玩法解锁由 observe(state)
+ *         只读这一世的既有账本（life.duel / life.alchemy / life.obs / life.shijing /
+ *         life.chronicle）反推，不新增主档字段。
  */
 import { PEOPLE, PEOPLE_ORDER } from './data_people.js';
 import { DAN_RECIPES } from './data_dan.js';
@@ -20,6 +28,15 @@ import { CRAFT_RECIPES } from './data_runes.js';
 import { DARK_RECIPES } from './data_dark.js';
 import { MINDS } from './data_mind.js';
 import { PATH_CARDS } from './data_paths.js';
+import { ITEM_BY_ID } from './data_items.js';
+import { DUEL_OPPONENTS, DUEL_TRIGGER_POOLS, DUEL_TRIGGER_TEXT } from './data_duel.js';
+import {
+  RECIPES as G3_RECIPES,
+  OUTPUT_NAMES as G3_OUTPUT_NAMES,
+  ALCHEMY_ITEMS as G3_ITEMS,
+} from './data_recipes.js';
+import { ALL_POINTS as SJ_POINTS, SCENE_BY_ID as SJ_SCENE_BY_ID } from './shijing/data.js';
+import { EXPLORE_SCENES, TREASURE_BOX } from './shijing/explore_data.js';
 
 import { CODEX_KEY as KEY, CODEX_VERSION, migrateCodex } from './save-keys.js';
 
@@ -73,18 +90,154 @@ const ADV = PATH_CARDS.filter((c) => c.path === 'shu').map((c) => ({ id: c.id, n
 const CAST = PEOPLE_ORDER.map((id) => ({ id, name: PEOPLE[id].name, title: PEOPLE[id].title }));
 const MIND_LIST = MINDS.map((m) => ({ id: m.id, name: m.title }));
 
+/* 旧册 · 10 类（总数 244 / 去重 190；别改这张表） */
 export const CATS = {
-  people: { label: '众生', note: '人物志上说过话的人，换一世也认得', items: CAST },
-  close: { label: '知己', note: '亲疏到过「交心」的人', items: CAST },
-  sworn: { label: '生死之交', note: '亲疏到过顶的人——不必开口也知道', items: CAST },
-  beasts: { label: '百妖', note: '斗过的与没斗过的，都在这山里', items: BEASTS },
-  recipes: { label: '方术', note: '亲手炼成过的方子（丹·符·阵·邪门）', items: RECIPES },
-  adv: { label: '残页', note: '路上遇见、听懂了的残页', items: ADV },
-  paths: { label: '道途', note: '拜过山门的手艺', items: PATHS },
-  mounts: { label: '坐骑', note: '收服过的兽', items: MOUNTS },
-  endings: { label: '结局', note: '一世收场的方式，据说有十二种', items: ENDINGS },
-  minds: { label: '心事', note: '了结过的心事', items: MIND_LIST },
+  people: { label: '众生', note: '人物志上说过话的人，换一世也认得', hint: '在各场景遇见此人并打开人物面板；说过话即入册', items: CAST },
+  close: { label: '知己', note: '亲疏到过「交心」的人', hint: '与这位人物亲疏到 60（交心）', items: CAST },
+  sworn: { label: '生死之交', note: '亲疏到过顶的人——不必开口也知道', hint: '与这位人物亲疏到 85（生死之交）', items: CAST },
+  beasts: { label: '百妖', note: '斗过的与没斗过的，都在这山里', hint: '在舆图/后山遇到并与它斗过一回', items: BEASTS },
+  recipes: { label: '方术', note: '亲手炼成过的方子（丹·符·阵·邪门）', hint: '在丹房 / 符山 / 邪道亲手炼成此方一次', items: RECIPES },
+  adv: { label: '残页', note: '路上遇见、听懂了的残页', hint: '在路上拾得并读懂这页残卷', items: ADV },
+  paths: { label: '道途', note: '拜过山门的手艺', hint: '在藏经阁或丹房拜入一门手艺', items: PATHS },
+  mounts: { label: '坐骑', note: '收服过的兽', hint: '在洞府收服这只坐骑', items: MOUNTS },
+  endings: { label: '结局', note: '一世收场的方式，据说有十二种', hint: '走完一世，在渡劫台或大限时收场', items: ENDINGS },
+  minds: { label: '心事', note: '了结过的心事', hint: '在心事页了结这件心事', items: MIND_LIST },
 };
+
+/* -------------------------- G-02 / G-03 / G-04 新玩法单列 -------------------------- */
+
+/* G-02 · 斗法对手 16：id 与 data_duel.js 的 DUEL_OPPONENTS 严格一致 */
+const DUEL_TRIGGER_OF = {};
+for (const [k, pool] of Object.entries(DUEL_TRIGGER_POOLS || {})) {
+  for (const id of pool || []) if (!DUEL_TRIGGER_OF[id]) DUEL_TRIGGER_OF[id] = k;
+}
+const DUEL_ITEMS = DUEL_OPPONENTS.map((o) => {
+  const tk = DUEL_TRIGGER_OF[o.id];
+  const tname = (DUEL_TRIGGER_TEXT && DUEL_TRIGGER_TEXT[tk] && DUEL_TRIGGER_TEXT[tk].title) || o.sub || '试炼';
+  return {
+    id: o.id,
+    name: o.name,
+    sub: o.sub || '',
+    desc: o.taunt || o.winLine || '',
+    hint: `在「${tname}」遇到它并交手（胜、负、退都入册）`,
+    source: `G-02 斗法 · ${tname}`,
+  };
+});
+
+/* G-03 · 丹符方 16 / 丹符产物 16：id 与 data_recipes.js 严格一致 */
+const G3_LINE_NAME = { dan: '丹道', fu: '制符' };
+const MAT_LABEL = { herb: '药', blood: '兽血', hide: '兽皮', bone: '兽骨', pill: '丹' };
+const matTxt = (k) => MAT_LABEL[k] || k.replace(/^m_/, '');
+const G3_RECIPE_BY_ID = Object.fromEntries(G3_RECIPES.map((r) => [r.id, r]));
+const G3_ITEMS_BY_ID = Object.fromEntries(G3_ITEMS.map((it) => [it.id, it]));
+
+const G3_RECIPE_ITEMS = G3_RECIPES.map((r) => {
+  const line = G3_LINE_NAME[r.line] || r.line;
+  const need = Object.entries(r.need || {}).map(([k, n]) => `${matTxt(k)}×${n}`).join('、');
+  return {
+    id: r.id,
+    name: r.name,
+    sub: `${line} · ${'一二三'[r.tier - 1] || r.tier}阶`,
+    desc: r.text || '',
+    hint: `在炼丹房选「${r.name}」方并开炉成功（需 ${need || '按方投料'}；火候四档任选）`,
+    source: `G-03 炼丹房 · ${line}`,
+  };
+});
+
+const G3_PRODUCT_ORDER = [];
+for (const r of G3_RECIPES) if (!G3_PRODUCT_ORDER.includes(r.out)) G3_PRODUCT_ORDER.push(r.out);
+const G3_PRODUCT_ITEMS = G3_PRODUCT_ORDER.map((id) => {
+  const def = G3_ITEMS_BY_ID[id] || ITEM_BY_ID[id] || {};
+  const rnames = G3_RECIPES.filter((r) => r.out === id).map((r) => r.name);
+  return {
+    id,
+    name: G3_OUTPUT_NAMES[id] || def.name || id,
+    sub: String(id).startsWith('p_') ? '丹' : '符',
+    desc: def.desc || def.text || '',
+    hint: `在炼丹房炼成「${rnames.join(' / ') || '对应方子'}」后得到`,
+    source: 'G-03 炼丹房 · 成丹 / 成符',
+  };
+});
+
+/* G-04 · 后山观景 20 / 信物 4 / 宝匣 1：id 与 shijing 数据严格一致 */
+const SJ_ITEMS = SJ_POINTS.map((p) => {
+  const sc = SJ_SCENE_BY_ID[p.scene] || {};
+  return {
+    id: p.id,
+    name: p.label,
+    sub: `${sc.name || p.scene} · 观景 ${p.n}/4`,
+    desc: p.text || '',
+    hint: `去后山秘境「${sc.title || sc.name || p.scene}」走到这处观景（观景录收录）`,
+    source: `G-04 后山秘境 · ${sc.short || sc.name || p.scene}`,
+  };
+});
+
+const RELIC_ITEMS = Object.values(EXPLORE_SCENES)
+  .filter((s) => s && s.token)
+  .map((s) => {
+    const how = s.id === 'burn' ? '点齐三盏长明灯'
+      : s.id === 'abyss' ? '下潭破心魔（或以符/阵镇心，或以无锋/焚心）'
+      : s.id === 'grove' ? '循线索寻得听雾铃'
+      : '循线索拓下无字碑';
+    return {
+      id: s.token,
+      name: s.tokenName,
+      sub: s.short || s.name || s.id,
+      desc: s.clueText || s.desc || '',
+      hint: `入后山秘境「${s.name}」，${how}，带出山即入册`,
+      source: `G-04 后山秘境 · ${s.short || s.name || s.id}`,
+    };
+  });
+
+export const TREASURE_ID = 'shijing_box';
+const TREASURE_ITEMS = [{
+  id: TREASURE_ID,
+  name: TREASURE_BOX.name,
+  sub: '三信物换宝',
+  desc: TREASURE_BOX.desc || '',
+  hint: '集满 3 件信物，在后山出山页或主游戏秘境面板换一次后山宝匣',
+  source: 'G-04 后山秘境 · 三信物换宝',
+}];
+
+/* 新玩法 6 类，单列在旧册之外；不参与「前世余泽」的旧口径 */
+export const GAMEPLAY_CATS = {
+  duel: {
+    label: '斗法对手', note: 'G-02 斗法 · 试炼 / 仇账 / 渡劫 / 后山遇过的对手',
+    hint: '在斗法里与它交手一次（胜、负、退都入册）', items: DUEL_ITEMS,
+  },
+  g3_recipe: {
+    label: '丹符方', note: 'G-03 炼丹房 · 16 张方子（丹道 9 · 制符 7）',
+    hint: '在炼丹房选方开炉并成功一次', items: G3_RECIPE_ITEMS,
+  },
+  g3_product: {
+    label: '丹符产物', note: 'G-03 炼丹房 · 16 种新丹新符（9 丹 · 7 符）',
+    hint: '在炼丹房炼成对应方子后得到', items: G3_PRODUCT_ITEMS,
+  },
+  scenery: {
+    label: '后山观景', note: 'G-04 后山秘境 · 20 处观景点（观景录）',
+    hint: '在后山秘境走到并观看这处景点', items: SJ_ITEMS,
+  },
+  relics: {
+    label: '后山信物', note: 'G-04 后山秘境 · 四路信物（听雾铃 / 铁索扣 / 长明灯花 / 无字碑拓）',
+    hint: '入后山秘境，在该路取得信物并带出山', items: RELIC_ITEMS,
+  },
+  treasure: {
+    label: '后山宝匣', note: 'G-04 后山秘境 · 三信物换宝',
+    hint: '集满 3 件信物，在后山结算页或秘境面板换一次宝匣', items: TREASURE_ITEMS,
+  },
+};
+
+const ALL_DEFS = { ...CATS, ...GAMEPLAY_CATS };
+const PLAY_ITEM_IDS = {};
+for (const k of Object.keys(GAMEPLAY_CATS)) {
+  PLAY_ITEM_IDS[k] = new Set(GAMEPLAY_CATS[k].items.map((it) => it.id));
+}
+
+function findItem(cat, id) {
+  const def = ALL_DEFS[cat];
+  if (!def) return null;
+  return def.items.find((it) => it.id === id) || null;
+}
 
 /* ------------------------------ 读写 ------------------------------ */
 
@@ -105,6 +258,21 @@ function write(d) {
 function lifeCount(d, seed) {
   if (seed != null && !d.seeds[seed]) { d.seeds[seed] = 1; return true; }
   return false;
+}
+
+/* 本世新收录：供大限/离山结算显示「这一世新收集」。
+   键为 ^cat:id，不新增主档字段，跟着同一份百册存档走。 */
+function lifeNewBucket(d, seed) {
+  if (seed == null || seed === '') return null;
+  if (!d.lifeNew || typeof d.lifeNew !== 'object' || Array.isArray(d.lifeNew)) d.lifeNew = {};
+  const sk = String(seed);
+  if (!d.lifeNew[sk] || typeof d.lifeNew[sk] !== 'object' || Array.isArray(d.lifeNew[sk])) d.lifeNew[sk] = {};
+  return d.lifeNew[sk];
+}
+
+function markLifeNew(d, seed, cat, id) {
+  const b = lifeNewBucket(d, seed);
+  if (b) b[`${cat}:${id}`] = 1;
 }
 
 export function lives(state) {
@@ -134,13 +302,14 @@ export function lifeSum(state) {
 
 /** 记一笔：state 用来认「这是哪一世」。返回是否首次解锁。 */
 export function record(state, cat, id) {
-  if (!CATS[cat] || !id) return false;
+  if (!ALL_DEFS[cat] || !id) return false;
   const d = read();
   const l = state && state.life;
   if (l && l.seed) lifeCount(d, l.seed);
   const bucket = d.cats[cat] || (d.cats[cat] = {});
   const isNew = !bucket[id];
   bucket[id] = (bucket[id] || 0) + 1;
+  if (isNew && l && l.seed) markLifeNew(d, l.seed, cat, id);
   write(d);
   return isNew;
 }
@@ -156,9 +325,12 @@ export function recordBond(state, id, favor) {
   if (!PEOPLE[id]) return null;
   const d = read();
   const l = state && state.life;
-  if (l && l.seed) lifeCount(d, l.seed);
+  const seed = l && l.seed;
+  if (seed) lifeCount(d, seed);
   const bucket = d.cats.people || (d.cats.people = {});
+  const wasNew = !bucket[id];
   bucket[id] = (bucket[id] || 0) + 1;
+  if (wasNew && seed) markLifeNew(d, seed, 'people', id);
   const max = d.bondMax || (d.bondMax = {});
   const before = max[id] || 0;
   if (favor > before) max[id] = favor;
@@ -167,6 +339,7 @@ export function recordBond(state, id, favor) {
   else if (before < 60 && favor >= 60) crossed = 'close';
   if (crossed) {
     const b = d.cats[crossed] || (d.cats[crossed] = {});
+    if (!b[id] && seed) markLifeNew(d, seed, crossed, id);
     b[id] = (b[id] || 0) + 1;
   }
   write(d);
@@ -178,22 +351,168 @@ export function bondMax(state) {
   return read().bondMax || {};
 }
 
+/* --------------------------- 新玩法：从这一世账本反推 --------------------------- */
+/* 只读 state，不写主档；不碰 life.js / data_* 的内容池。
+   每次 syncHud / 打开图鉴 / 成就观察时调用；只在首次解锁时写百册。 */
+function chronicleText(l) {
+  const c = (l && Array.isArray(l.chronicle)) ? l.chronicle : [];
+  return c.map((x) => (x && x.text) || '').join('\n');
+}
+
+function derivedPairs(state) {
+  const l = state && state.life;
+  if (!l) return [];
+  const out = [];
+  const seen = new Set();
+  const add = (cat, id) => {
+    if (!PLAY_ITEM_IDS[cat] || !PLAY_ITEM_IDS[cat].has(id)) return;
+    const k = `${cat}:${id}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push([cat, id]);
+  };
+
+  // G-02 斗法：交手过的对手（胜/负/退都记在 life.duel.seen）
+  const duelSeen = (l.duel && l.duel.seen) || {};
+  for (const o of DUEL_OPPONENTS) if (duelSeen[o.id]) add('duel', o.id);
+
+  // G-03 丹道 / 制符：只认「成功炼成」的方子（alchemy.made 只在成功时 +1）
+  const made = (l.alchemy && l.alchemy.made) || {};
+  for (const rid of Object.keys(made)) {
+    if (!(Number(made[rid]) > 0)) continue;
+    const r = G3_RECIPE_BY_ID[rid];
+    if (!r) continue;
+    add('g3_recipe', rid);
+    add('g3_product', r.out);
+  }
+  // 老档 / 捡到的产物：只要手里有过该产物（items / itemQ）也补登记产物
+  const itemsMap = l.items || {};
+  const iq = l.itemQ || {};
+  for (const r of G3_RECIPES) {
+    if (Number(itemsMap[r.out]) > 0 || iq[r.out]) add('g3_product', r.out);
+  }
+
+  // G-04 后山观景：life.obs 里记过的 20 个观景点
+  const obs = l.obs || {};
+  for (const p of SJ_POINTS) if (obs[p.id]) add('scenery', p.id);
+
+  // G-04 信物：结算日志里写着带出的信物名；进行中的一趟也认
+  const chron = chronicleText(l);
+  const run = l.shijing && l.shijing.run;
+  for (const s of Object.values(EXPLORE_SCENES)) {
+    if (!s || !s.token) continue;
+    const inRun = !!(run && run.tokens && run.tokens[s.id]);
+    if (inRun || (s.tokenName && chron.includes(s.tokenName)) || chron.includes(s.token)) add('relics', s.token);
+  }
+
+  // G-04 后山宝匣：换宝会 +life.shijing.extras 并写一条日志
+  if (Number(l.shijing && l.shijing.extras) > 0 || chron.includes(TREASURE_BOX.name)) add('treasure', TREASURE_ID);
+  return out;
+}
+
+/**
+ * 观测一次 current state：把 G-02/03/04 的既有账本折成百册新玩法条目。
+ * 返回本次首次解锁的数组（[{ cat, id, name }]）；幂等，不重复计数。
+ */
+export function observe(state) {
+  const l = state && state.life;
+  if (!l) return [];
+  const d = read();
+  let dirty = lifeCount(d, l.seed);
+  const newly = [];
+  for (const [cat, id] of derivedPairs(state)) {
+    const bucket = d.cats[cat] || (d.cats[cat] = {});
+    if (bucket[id]) continue;
+    bucket[id] = 1;
+    if (l.seed) markLifeNew(d, l.seed, cat, id);
+    const it = findItem(cat, id);
+    newly.push({ cat, id, name: it ? it.name : id });
+    dirty = true;
+  }
+  if (dirty) write(d);
+  return newly;
+}
+
+/** 这一世新收录的条目（旧册 + 新玩法），供大限/离山页展示。 */
+export function newThisLife(state) {
+  const d = read();
+  const l = (state && state.life) || {};
+  const sk = l.seed != null ? String(l.seed) : '';
+  const b = sk && d.lifeNew && d.lifeNew[sk] ? d.lifeNew[sk] : {};
+  const out = [];
+  for (const key of Object.keys(b)) {
+    if (!b[key]) continue;
+    const i = key.indexOf(':');
+    if (i <= 0) continue;
+    const cat = key.slice(0, i);
+    const id = key.slice(i + 1);
+    if (!ALL_DEFS[cat]) continue;
+    const it = findItem(cat, id);
+    if (!it) continue;
+    out.push({ cat, id, name: it.name || id, label: ALL_DEFS[cat].label });
+  }
+  return out;
+}
+
 /* ------------------------------ 余泽 ------------------------------ */
 
+/** 旧册去重口径：众生 / 知己 / 生死之交是同一批 27 人，只算一次；
+ *  其余分类按各自 id 计。旧册 244 项去重后 = 190 项。 */
+function baseUnique(d) {
+  const peopleSeen = new Set();
+  for (const k of ['people', 'close', 'sworn']) {
+    const bucket = d.cats[k] || {};
+    for (const it of CATS[k].items) if (bucket[it.id]) peopleSeen.add(it.id);
+  }
+  let got = peopleSeen.size;
+  let all = CAST.length;
+  for (const k of ['beasts', 'recipes', 'adv', 'paths', 'mounts', 'endings', 'minds']) {
+    const bucket = d.cats[k] || {};
+    const items = CATS[k].items;
+    all += items.length;
+    for (const it of items) if (bucket[it.id]) got++;
+  }
+  return { got, all };
+}
+
+/** totals() 的 got / all 仍然是旧册 244 口径（不影响前世余泽与门后判定）；
+ *  新玩法单列在 playGot / playAll；全册合计另给 combined / dedup 字段。 */
 export function totals(d = read()) {
-  let got = 0, all = 0;
+  let got = 0;
+  let all = 0;
   for (const k of Object.keys(CATS)) {
     const bucket = d.cats[k] || {};
     all += CATS[k].items.length;
     for (const it of CATS[k].items) if (bucket[it.id]) got++;
   }
-  return { got, all };
+  let playGot = 0;
+  let playAll = 0;
+  for (const k of Object.keys(GAMEPLAY_CATS)) {
+    const bucket = d.cats[k] || {};
+    playAll += GAMEPLAY_CATS[k].items.length;
+    for (const it of GAMEPLAY_CATS[k].items) if (bucket[it.id]) playGot++;
+  }
+  const bu = baseUnique(d);
+  return {
+    got,
+    all,
+    baseGot: got,
+    baseAll: all,
+    baseDedupGot: bu.got,
+    baseDedupAll: bu.all,
+    playGot,
+    playAll,
+    combinedGot: got + playGot,
+    combinedAll: all + playAll,
+    dedupGot: bu.got + playGot,
+    dedupAll: bu.all + playAll,
+  };
 }
 
 const WU_STEP = 12;   // 每 12 条换 1 点悟
 const WU_CAP = 3;     // 每世最多领 3 次
 
-/** 这一世还能领几点悟 */
+/** 这一世还能领几点悟（只按旧册口径，新增玩法不动既有余泽规则） */
 export function wuClaimable(state, d = read()) {
   const l = state && state.life ? state.life : {};
   const reached = Math.min(WU_CAP, Math.floor(totals(d).got / WU_STEP));
@@ -215,43 +534,86 @@ export function claimWu(state) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-/** 各分类名录：默认全折叠；未解锁显示 ??? */
+function itemTip(it, seen, def) {
+  if (!seen) return it.hint || def.hint || def.note || '尚未收录';
+  return it.source || it.hint || def.note || '已收录';
+}
+
+function secHtml(k, def, bucket, d) {
+  const items = def.items;
+  const got = items.filter((it) => bucket[it.id]).length;
+  const pct = items.length ? Math.round((got / items.length) * 100) : 0;
+  const cast = k === 'people' || k === 'close' || k === 'sworn';
+  const bmax = d.bondMax || {};
+  const rows = items.map((it) => {
+    const seen = bucket[it.id];
+    if (!seen) {
+      const hint = itemTip(it, false, def);
+      return `<button type="button" class="cx-item" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(hint)}" aria-label="未解锁">???</button>`;
+    }
+    const badge = cast && bmax[it.id] >= 85 ? ' · 生死' : cast && bmax[it.id] >= 60 ? ' · 交心' : '';
+    return `<button type="button" class="cx-item on" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(itemTip(it, true, def))}" aria-label="${esc(it.name)}">${esc(it.name)}${badge}</button>`;
+  }).join('');
+  return `<details class="cx-sec" data-cx-sec="${k}">
+    <summary><b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
+    <div class="cx-cbar" role="img" aria-label="${esc(def.label)}进度 ${got} / ${items.length}"><i style="width:${pct}%"></i></div>
+    <div class="cx-grid">${rows}</div>
+  </details>`;
+}
+
+/** 条目详情：已解锁可回看（描述 / 来源 / 次数），未解锁给出来源提示。 */
+export function detailHtml(state, cat, id) {
+  const def = ALL_DEFS[cat];
+  const it = findItem(cat, id);
+  if (!def || !it) return '';
+  if (state) observe(state);
+  const d = read();
+  const seen = (d.cats[cat] || {})[id] || 0;
+  if (!seen) {
+    return `<div class="cx-d-head"><b>???</b><em>未解锁</em></div>
+      <div class="cx-d-sub">${esc(def.label)} · 还没收录</div>
+      <div class="cx-d-hint">${esc(it.hint || def.hint || def.note || '')}</div>
+      <div class="cx-d-src">来源：${esc(def.note || '')}</div>`;
+  }
+  const cast = cat === 'people' || cat === 'close' || cat === 'sworn';
+  const bmax = d.bondMax || {};
+  const sub = [it.sub, it.title, cast && bmax[it.id] ? `跨世亲疏最高 ${bmax[it.id]}` : ''].filter(Boolean).join(' · ');
+  return `<div class="cx-d-head"><b>${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
+    ${sub ? `<div class="cx-d-sub">${esc(sub)}</div>` : ''}
+    ${it.desc ? `<div class="cx-d-desc">${esc(it.desc)}</div>` : ''}
+    <div class="cx-d-src">来源：${esc(it.source || it.hint || def.note || '')}</div>`;
+}
+
+/** 各分类名录：默认全折叠；未解锁显示 ???；点条目在详情栏回看/看提示 */
 export function panelHtml(state) {
+  if (state) observe(state);
   const d = read();
   const t = totals(d);
   const claim = wuClaimable(state, d);
   const claimed = (state && state.life && state.life.codexWu) || 0;
-  const bmax = d.bondMax || {};
-  const secs = Object.keys(CATS).map((k) => {
-    const bucket = d.cats[k] || {};
-    const items = CATS[k].items;
-    const got = items.filter((it) => bucket[it.id]).length;
-    const cast = k === 'people' || k === 'close' || k === 'sworn';
-    const rows = items.map((it) => {
-      const seen = bucket[it.id];
-      if (!seen) return `<span class="cx-item" title="还没遇到过">???</span>`;
-      const badge = cast && bmax[it.id] >= 85 ? ' · 生死' : cast && bmax[it.id] >= 60 ? ' · 交心' : '';
-      const tip = cast
-        ? `跨世亲疏最高 ${bmax[it.id] || 0}${it.title ? ' · ' + it.title : ''}`
-        : `见过 ${seen} 次`;
-      const sub = !cast && it.desc
-        ? `<span style="display:block;opacity:.62;font-size:11px;line-height:1.45;margin-top:3px;font-style:italic">${esc(it.desc)}</span>`
-        : '';
-      return `<span class="cx-item on" title="${esc(tip)}">${esc(it.name)}${badge}${sub}</span>`;
-    }).join('');
-    return `<details class="cx-sec">
-      <summary><b>${CATS[k].label}</b><span>${CATS[k].note}</span><em>${got} / ${items.length}</em></summary>
-      <div class="cx-grid">${rows}</div>
-    </details>`;
-  }).join('');
-  return `<div class="panel-title">百册 · 跨世图鉴</div>
-    <div class="panel-text">这是第 <b>${lives(state)}</b> 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。</div>
-    <div class="bar"><span>已录</span><i><b style="width:${Math.min(100, (t.got / Math.max(1, t.all)) * 100)}%"></b></i><em>${t.got} / ${t.all}</em></div>
+  const basePct = t.baseAll ? Math.round((t.baseGot / t.baseAll) * 100) : 0;
+  const playPct = t.playAll ? Math.round((t.playGot / t.playAll) * 100) : 0;
+  const baseSecs = Object.keys(CATS).map((k) => secHtml(k, CATS[k], d.cats[k] || {}, d)).join('');
+  const playSecs = Object.keys(GAMEPLAY_CATS).map((k) => secHtml(k, GAMEPLAY_CATS[k], d.cats[k] || {}, d)).join('');
+  return `<div class="panel-title">百册 · 跨世图鉴<span>第 ${lives(state)} 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列</span></div>
+    <div class="panel-text">这是第 <b>${lives(state)}</b> 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。</div>
+    <div class="cx-prog">
+      <div class="cx-pbar"><span>旧册</span><i><b style="width:${basePct}%"></b></i><em>${t.baseGot} / ${t.baseAll} · 去重 ${t.baseDedupGot} / ${t.baseDedupAll}</em></div>
+      <div class="cx-pbar"><span>新玩法</span><i><b style="width:${playPct}%"></b></i><em>${t.playGot} / ${t.playAll}</em></div>
+      <div class="cx-total">全册合计 ${t.combinedGot} / ${t.combinedAll} · 去重后 ${t.dedupGot} / ${t.dedupAll}（旧册 244 + 新玩法 73）</div>
+    </div>
+    <div class="cx-detail" id="cx-detail" aria-live="polite">点任一条目：已解锁的回看描述与出处，未解锁的看怎么遇到。</div>
     ${claim > 0
       ? `<button class="btn gold" id="cx-claim">领前世余泽 · 悟 +${claim}</button>`
       : `<div class="panel-text" style="opacity:.48">${claimed >= WU_CAP
           ? `这一世的 ${WU_CAP} 点已经领完，多录的留给下一世。`
-          : `还差 ${WU_STEP - (t.got % WU_STEP)} 条就能再领 1 点悟（这一世已领 ${claimed} / ${WU_CAP}）`}</div>`}
-    ${secs}
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+          : `旧册还差 ${WU_STEP - (t.baseGot % WU_STEP)} 条就能再领 1 点悟（这一世已领 ${claimed} / ${WU_CAP}；新玩法单列，不计余泽）`}</div>`}
+    <div class="cx-group-title">旧册 · 十类 <span>244 项 · 去重 190</span></div>
+    ${baseSecs}
+    <div class="cx-group-title">新玩法 · 六类 <span>73 项 · G-02 斗法 / G-03 丹符 / G-04 后山</span></div>
+    ${playSecs}
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn ghost" data-cx-cg>CG 与实机掠影</button>
+      <button class="btn ghost" data-close>收起（Esc）</button>
+    </div>`;
 }

@@ -15,12 +15,157 @@
 
 import { ACHIEVEMENTS, ACHIEVEMENT_GROUPS, ENDING_KEYS } from './data_achievements.js';
 import * as life from './life.js';
+import * as codex from './codex.js';
+import { DUEL_OPPONENTS } from './data_duel.js';
+import { RECIPES as G3_RECIPES } from './data_recipes.js';
+import { ALL_POINTS as SJ_POINTS } from './shijing/data.js';
+import { EXPLORE_SCENES, TREASURE_BOX } from './shijing/explore_data.js';
 
 export const ACH_KEY = 'lingxu.ach.v1';
 export const ACH_VERSION = 1;
 
 const CODEX_KEY = 'lingxu.codex.v1';
 const ENDING_SET = new Set(ENDING_KEYS);
+
+/* ---------------------- G-10 新玩法成就（不改 data_achievements.js） ----------------------
+ * 卡面文件清单只含 achievements.js；原有 K-26 定义保持原样，新增的「历练」分组定义在这里。 */
+const DUEL_IDS = new Set(DUEL_OPPONENTS.map((o) => o.id));
+const G3_RECIPE_BY_ID = Object.fromEntries(G3_RECIPES.map((r) => [r.id, r]));
+const SJ_BY_SCENE = {};
+for (const p of SJ_POINTS) (SJ_BY_SCENE[p.scene] || (SJ_BY_SCENE[p.scene] = [])).push(p);
+const SJ_RELICS = Object.values(EXPLORE_SCENES).filter((s) => s && s.token).map((s) => ({
+  scene: s.id, token: s.token, name: s.tokenName,
+}));
+
+const EXTRA_GROUPS = [
+  { id: 'play', name: '历练', note: '斗法、丹符、后山——G-02/03/04 的新玩法' },
+];
+
+const EXTRA_ACHIEVEMENTS = [
+  {
+    id: 'duel_first', group: 'play', name: '初试斗法', icon: '斗',
+    steam: 'LINGXU_DUEL_FIRST',
+    desc: '剑横在面前，退路在后头。你出了第一式。',
+    hint: '在任意一场斗法里出过手（胜、负、退都算）。',
+    test: (f) => f.duelRuns >= 1,
+  },
+  {
+    id: 'duel_win', group: 'play', name: '剑下站住', icon: '胜',
+    steam: 'LINGXU_DUEL_WIN',
+    desc: '对面收了势。你才发现自己的手一直没有抖。',
+    hint: '赢下任意一场斗法。',
+    test: (f) => f.duelWins >= 1,
+  },
+  {
+    id: 'duel_six', group: 'play', name: '六种对手', icon: '敌',
+    steam: 'LINGXU_DUEL_SIX',
+    desc: '同门、剑灵、劫修、心魔……山里的路走多了，递剑的人也换了几茬。',
+    hint: '在斗法里遇到六位不同的对手。',
+    test: (f) => f.duelSeenCount >= 6,
+  },
+  {
+    id: 'duel_all', group: 'play', name: '十六对手', icon: '全',
+    steam: 'LINGXU_DUEL_ALL',
+    desc: '十六种剑意都照过面。百册里那一页，终于满了。',
+    hint: '在斗法里遇到全部十六位对手。',
+    test: (f) => f.duelSeenCount >= 16,
+  },
+  {
+    id: 'alch_first', group: 'play', name: '新方一炉', icon: '炉',
+    steam: 'LINGXU_ALCH_FIRST',
+    desc: '火候四档里挑了一档，炉盖揭开，里面终于有了东西。',
+    hint: '在炼丹房按 G-03 方子成功炼成一炉。',
+    test: (f) => f.recipesMade >= 1,
+  },
+  {
+    id: 'alch_fu', group: 'play', name: '落笔成符', icon: '符',
+    steam: 'LINGXU_ALCH_FU',
+    desc: '朱砂落纸，最后一笔收得极稳。纸上的东西成了。',
+    hint: '在炼丹房制符页成功画成一张符。',
+    test: (f) => f.alchFu,
+  },
+  {
+    id: 'alch_eight', group: 'play', name: '八方在手', icon: '方',
+    steam: 'LINGXU_ALCH_EIGHT',
+    desc: '丹与符各占一半，手上过的方子已经够开半间铺子。',
+    hint: '在炼丹房成功炼成八张不同的方子。',
+    test: (f) => f.recipesMade >= 8,
+  },
+  {
+    id: 'alch_all', group: 'play', name: '十六方全', icon: '成',
+    steam: 'LINGXU_ALCH_ALL',
+    desc: '十六张方子，一张没落下。火候再变，你心里也有数了。',
+    hint: '在炼丹房成功炼成全部十六张方子。',
+    test: (f) => f.recipesMade >= 16,
+  },
+  {
+    id: 'sj_enter', group: 'play', name: '入后山', icon: '山',
+    steam: 'LINGXU_SJ_ENTER',
+    desc: '山坳里的三道门并立着。你选了其中一条走进去。',
+    hint: '进一次后山秘境寻物试炼并出山结算。',
+    test: (f) => f.sjRuns >= 1,
+  },
+  {
+    id: 'sj_clear', group: 'play', name: '三信物齐', icon: '物',
+    steam: 'LINGXU_SJ_CLEAR',
+    desc: '三件信物并排摆在掌心。山里的东西，终于肯认你。',
+    hint: '一趟后山寻物带出三件信物。',
+    test: (f) => f.sjCleared >= 1,
+  },
+  {
+    id: 'sj_scene', group: 'play', name: '一景看全', icon: '景',
+    steam: 'LINGXU_SJ_SCENE',
+    desc: '同一景四处旧观都看过了。下一趟入山，路会自己把线索递来。',
+    hint: '把后山秘境任一景的四处观景点全部走全。',
+    test: (f) => f.sjSceneFull,
+  },
+  {
+    id: 'sj_view20', group: 'play', name: '二十观景', icon: '览',
+    steam: 'LINGXU_SJ_VIEW20',
+    desc: '五景二十处，每一处都站过一会儿。观景录满了。',
+    hint: '收录后山秘境全部二十处观景点。',
+    test: (f) => f.sjViewpoints >= 20,
+  },
+  {
+    id: 'sj_relic4', group: 'play', name: '四路信物', icon: '信',
+    steam: 'LINGXU_SJ_RELIC4',
+    desc: '听雾铃、铁索扣、长明灯花、无字碑拓——四条路各带回来一件。',
+    hint: '收齐后山秘境四件信物。',
+    test: (f) => f.sjRelicCount >= 4,
+  },
+  {
+    id: 'sj_demon', group: 'play', name: '心魔破', icon: '破',
+    steam: 'LINGXU_SJ_DEMON',
+    desc: '它问的那句话，你答上了。影子退回影子里。',
+    hint: '在后山心渊破一次心魔试炼。',
+    test: (f) => f.sjDemons >= 1,
+  },
+  {
+    id: 'sj_box', group: 'play', name: '后山宝匣', icon: '匣',
+    steam: 'LINGXU_SJ_BOX',
+    desc: '三件信物摆回后山账上，换回一只匣子。匣子不重，情分重。',
+    hint: '用三件信物换一次后山宝匣。',
+    test: (f) => f.sjBox,
+  },
+  {
+    id: 'codex_30', group: 'play', name: '百册三十', icon: '册',
+    steam: 'LINGXU_CODEX_30',
+    desc: '旧册上录了三十条。死过一次之后，它们还在。',
+    hint: '百册旧册累计收录 30 项。',
+    test: (f) => f.codexBaseGot >= 30,
+  },
+  {
+    id: 'codex_play30', group: 'play', name: '新册三十', icon: '新',
+    steam: 'LINGXU_CODEX_PLAY30',
+    desc: '斗法、丹符、后山——新玩法单列三十条，都是这一世亲手碰过的。',
+    hint: '百册新玩法单列累计收录 30 项。',
+    test: (f) => f.codexPlayGot >= 30,
+  },
+];
+
+const ALL_ACHIEVEMENTS = [...ACHIEVEMENTS, ...EXTRA_ACHIEVEMENTS];
+const ALL_GROUPS = [...ACHIEVEMENT_GROUPS, ...EXTRA_GROUPS];
+export const ACHIEVEMENT_LIST = ALL_ACHIEVEMENTS;
 const MEM = new Map();
 let preferMem = false;
 let unlockSink = null;
@@ -163,6 +308,30 @@ function buildFacts(state, p) {
   const seenEndings = p.endings || {};
   const endingCount = ENDING_KEYS.filter((k) => seenEndings[k]).length;
   const seed = String(l.seed || l.bornAt || '');
+
+  // G-10：新玩法事实（只读既有账本；斗法 / 丹符 / 后山 / 百册）
+  const duel = l.duel || {};
+  const duelSeenIds = Object.keys(duel.seen || {}).filter((id) => DUEL_IDS.has(id));
+  const madeMap = (l.alchemy && l.alchemy.made) || {};
+  const madeIds = Object.keys(madeMap).filter((id) => G3_RECIPE_BY_ID[id] && Number(madeMap[id]) > 0);
+  const madeProducts = new Set(madeIds.map((id) => G3_RECIPE_BY_ID[id].out));
+  for (const r of G3_RECIPES) {
+    if (Number((l.items || {})[r.out]) > 0 || (l.itemQ && l.itemQ[r.out])) madeProducts.add(r.out);
+  }
+  const obs = l.obs || {};
+  const viewpoints = SJ_POINTS.filter((pt) => obs[pt.id]).length;
+  let sceneFull = false;
+  for (const sc of Object.keys(SJ_BY_SCENE)) {
+    const pts = SJ_BY_SCENE[sc];
+    if (pts.length && pts.every((pt) => obs[pt.id])) { sceneFull = true; break; }
+  }
+  const sj = l.shijing || {};
+  const chron = ((l.chronicle || []).map((x) => (x && x.text) || '')).join('\n');
+  const runTokens = (sj.run && sj.run.tokens) || {};
+  const relics = SJ_RELICS.filter((r) => runTokens[r.scene] || (r.name && chron.includes(r.name)) || chron.includes(r.token)).length;
+  const sjBox = Number(sj.extras) > 0 || chron.includes(TREASURE_BOX.name);
+  const ct = codex.totals();
+
   return {
     seed,
     year: num(l.year),
@@ -185,6 +354,28 @@ function buildFacts(state, p) {
     dslBest: num(l.dsl && l.dsl.best),
     ending,
     seenEndings,
+    // G-02 / G-03 / G-04 facts
+    duelRuns: num(duel.runs),
+    duelWins: num(duel.wins),
+    duelSeenCount: duelSeenIds.length,
+    alchCrafts: num(l.alchemy && l.alchemy.crafts),
+    recipesMade: madeIds.length,
+    productsMade: madeProducts.size,
+    alchFu: madeIds.some((id) => G3_RECIPE_BY_ID[id].line === 'fu'),
+    sjRuns: num(sj.runs),
+    sjCleared: num(sj.cleared),
+    sjTokens: num(sj.tokens),
+    sjLamps: num(sj.lamps),
+    sjDemons: num(sj.demons),
+    sjSwords: num(sj.swords),
+    sjExtras: num(sj.extras),
+    sjViewpoints: viewpoints,
+    sjSceneFull: sceneFull,
+    sjRelicCount: relics,
+    sjBox,
+    codexBaseGot: num(ct.baseGot),
+    codexPlayGot: num(ct.playGot),
+    codexCombinedGot: num(ct.combinedGot),
     stats: {
       lives: Math.max(1, Object.keys(p.seeds || {}).length),
       deaths: num(p.stats && p.stats.deaths),
@@ -203,6 +394,8 @@ function buildFacts(state, p) {
  */
 export function observe(state) {
   if (!state) return [];
+  // 先让百册把 G-02/03/04 的新玩法条目从这一世账本里观察一遍，facts 的百册数字才是新的
+  try { codex.observe(state); } catch { /* 百册只读口径，不影响成就 */ }
   const p = readProfile();
   let dirty = false;
 
@@ -244,7 +437,7 @@ export function observe(state) {
 
   const f = buildFacts(state, p);
   const newly = [];
-  for (const a of ACHIEVEMENTS) {
+  for (const a of ALL_ACHIEVEMENTS) {
     if (p.unlocked[a.id]) continue;
     let ok = false;
     try { ok = !!a.test(f); } catch { ok = false; }
@@ -275,8 +468,8 @@ export function announce(list) {
 /** 只读摘要，面板与调试用；不触发解锁。 */
 export function summary() {
   const p = readProfile();
-  const total = ACHIEVEMENTS.length;
-  const got = ACHIEVEMENTS.filter((a) => p.unlocked[a.id]).length;
+  const total = ALL_ACHIEVEMENTS.length;
+  const got = ALL_ACHIEVEMENTS.filter((a) => p.unlocked[a.id]).length;
   return {
     key: ACH_KEY,
     total,
@@ -294,13 +487,13 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({
 /** 成就面板：分组列全部条目；未达成的隐藏成就只露「？？？」。 */
 export function panelHtml() {
   const p = readProfile();
-  const total = ACHIEVEMENTS.length;
-  const got = ACHIEVEMENTS.filter((a) => p.unlocked[a.id]).length;
+  const total = ALL_ACHIEVEMENTS.length;
+  const got = ALL_ACHIEVEMENTS.filter((a) => p.unlocked[a.id]).length;
   const pct = total ? Math.round((got / total) * 100) : 0;
   const endingCount = ENDING_KEYS.filter((k) => p.endings[k]).length;
 
-  const sections = ACHIEVEMENT_GROUPS.map((g) => {
-    const list = ACHIEVEMENTS.filter((a) => a.group === g.id);
+  const sections = ALL_GROUPS.map((g) => {
+    const list = ALL_ACHIEVEMENTS.filter((a) => a.group === g.id);
     const gn = list.filter((a) => p.unlocked[a.id]).length;
     const rows = list.map((a) => {
       const on = !!p.unlocked[a.id];
@@ -324,5 +517,8 @@ export function panelHtml() {
     <div class="panel-text" style="opacity:.5">跨世：第 ${p.stats.lives} 世 · 见过 ${endingCount} 种收场 · 寿终 ${p.stats.deaths} 次 · 累计 ${p.stats.totalYears} 年</div>
     <div class="panel-text" style="opacity:.56">只记在本机，不上传，也不改这一世的数值。达成时，画面一角会闪一句。</div>
     ${sections}
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn ghost" data-ach-codex>翻百册 · 看收集进度</button>
+      <button class="btn ghost" data-close>收起（Esc）</button>
+    </div>`;
 }

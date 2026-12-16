@@ -898,9 +898,19 @@ function syncHud() {
   updateDock();
   syncGuide();
   renderPeopleRail();
-  // K-26：每次 HUD 同步顺手判一次成就；只返回本次新解锁的，重复调用不会重复提示。
+  // G-10：先让百册把 G-02/03/04 的既有账本折成新玩法条目，再判成就；
+  // 只返回本次新解锁/新收录的，重复调用不会重复提示。
+  const codexNew = codex.observe(state);
   const achNew = achievements.observe(state);
-  if (achNew.length) toast(achievements.announce(achNew));
+  if (achNew.length || codexNew.length) {
+    const bits = [];
+    if (achNew.length) bits.push(achievements.announce(achNew));
+    if (codexNew.length) {
+      const names = codexNew.slice(0, 3).map((x) => x.name).join('、');
+      bits.push(`百册新录 · ${names}${codexNew.length > 3 ? ` 等 ${codexNew.length} 项` : ''}`);
+    }
+    toast(bits.join(' ｜ '), 2600);
+  }
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -1474,11 +1484,11 @@ function showMoment(kind, title, line, done) {
   el.addEventListener('click', end);
 }
 
-function toast(msg) {
+function toast(msg, ms = 1800) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  toast._t = setTimeout(() => toastEl.classList.remove('show'), ms);
 }
 
 /* ------------------------------- 场景里被人叫住 -------------------------------
@@ -1661,7 +1671,8 @@ function openCodex() {
   const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
   panelRoot.innerHTML = `<div class="panel wide">
     <div class="panel-title">图鉴 · CG 与实机掠影</div>
-    <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。</div>
+    <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。跨世收集在「百册」里，点下面可直达。</div>
+    <button class="btn ghost" data-open-codexbook style="margin-bottom:12px">翻百册 · 跨世图鉴（人 / 妖 / 方术 / 新玩法）</button>
     ${cgSections}
     <div style="margin:6px 0 4px">
       <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">实机掠影 · 灵墟 3D 世界（${GALLERY.length} 张）</div>
@@ -1670,6 +1681,7 @@ function openCodex() {
     <button class="btn ghost" data-close>收起（Esc）</button>
   </div>`;
   panelRoot.classList.add('open');
+  panelRoot.querySelector('[data-open-codexbook]')?.addEventListener('click', () => openPanel('codex'));
   panelRoot.querySelector('[data-close]').addEventListener('click', closePanel);
   panelRoot.querySelectorAll('.cg-cell').forEach((b) =>
     b.addEventListener('click', () => openLightbox(`./assets/cg/${b.dataset.cg}.jpg?v=${ASSET_VER}`))
@@ -2621,6 +2633,7 @@ function bindPanel(id, arg) {
   if (id === 'ledger') bindLedger();
   if (id === 'person') bindPerson(arg);
   if (id === 'codex') bindCodex();
+  if (id === 'achievements') bindAchievements();
   if (id === 'diag') bindDiag();
   if (id === 'shop') bindShop();
   if (id === 'fu') bindTiming(FU, FU_CFG);
@@ -6703,6 +6716,23 @@ function roadNotTakenBlock(st) {
       .join('<br>')}</div>`;
 }
 
+/* G-10：一世结算时的「新收录」与百册进度（旧册 244/去重190 + 新玩法单列） */
+function codexLifeBlock(st, delay = '.74s') {
+  codex.observe(st);
+  const newly = codex.newThisLife(st);
+  const ct = codex.totals();
+  const uniqNames = [...new Set(newly.map((x) => x.name))];
+  const names = uniqNames.slice(0, 8);
+  return `<div class="end-sec" style="--d:${delay}">
+    <div class="panel-text" style="margin-top:14px;color:#f2dfb2">这一世新收录 · ${newly.length} 项</div>
+    <div class="panel-text" style="opacity:.7;line-height:1.85">${newly.length
+      ? `${names.join('、')}${uniqNames.length > names.length || newly.length > uniqNames.length ? ` 等 ${newly.length} 项` : ''}`
+      : '这一世没有新收录。翻翻百册，下一世换条路走。'}</div>
+    <div class="panel-text" style="opacity:.46">百册：旧册 ${ct.baseGot} / ${ct.baseAll}（去重 ${ct.baseDedupGot} / ${ct.baseDedupAll}）· 新玩法 ${ct.playGot} / ${ct.playAll}</div>
+    <button class="btn ghost" id="open-codex-end" style="margin-top:8px">翻百册 · 看还差什么</button>
+  </div>`;
+}
+
 /* 山门：你走的时候，这座山是什么样。不是你的功过，是它自己的一世。 */
 function mountainBlock(st) {
   const lines = life.mountainLines(st);
@@ -6755,6 +6785,7 @@ function showDeparture() {
       第 ${sum.lives} 世 · 合计 ${sum.totalYears} 年 · 命簿录 ${ratio} 成 · 这一世了结心事 ${Object.keys(l.mindDone || {}).length} 件
     </div>
     <div class="panel-text" style="opacity:.5">门关上了。山还在那里，你不在了。</div></div>
+    ${codexLifeBlock(state, '.62s')}
     <div class="end-sec" style="--d:.66s">
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
@@ -6767,6 +6798,7 @@ function showDeparture() {
     sfx('page', true);
     downloadChronicle();
   });
+  document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
   document.getElementById('reborn').addEventListener('click', () => {
     life.writeRelic(state);
     localStorage.removeItem(SAVE_KEY);
@@ -7003,6 +7035,7 @@ function showDeath() {
         : `<div class="panel-text" style="opacity:.4;margin-top:12px">没从谁手里接过什么。下一世还是白纸。</div>`;
       return born + take;
     })()}</div>
+    ${codexLifeBlock(state, '.78s')}
     <div class="end-sec" style="--d:.86s">
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
@@ -7015,6 +7048,7 @@ function showDeath() {
     sfx('page', true);
     downloadChronicle();
   });
+  document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
   document.getElementById('reborn').addEventListener('click', () => {
     life.writeRelic(state);
     localStorage.removeItem(SAVE_KEY);
@@ -8045,7 +8079,10 @@ function panelArchive(tab) {
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
-function panelCodex() { return codex.panelHtml(state); }
+function panelCodex() {
+  codex.observe(state);
+  return codex.panelHtml(state);
+}
 
 /* 诊断面板（K-15）：只读本机内存里的错误缓冲，不写存档。 */
 function panelDiag() {
@@ -8078,6 +8115,15 @@ function bindDiag() {
 }
 
 function bindCodex() {
+  const detail = document.getElementById('cx-detail');
+  panelRoot.querySelectorAll('[data-cx-cat][data-cx-id]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!detail) return;
+      detail.innerHTML = codex.detailHtml(state, b.dataset.cxCat, b.dataset.cxId);
+      detail.classList.add('on');
+    });
+  });
+  panelRoot.querySelector('[data-cx-cg]')?.addEventListener('click', () => openCodex());
   document.getElementById('cx-claim')?.addEventListener('click', () => {
     const gain = codex.claimWu(state);
     if (!gain) return;
@@ -8087,6 +8133,10 @@ function bindCodex() {
     syncHud();
     openPanel('codex');
   });
+}
+
+function bindAchievements() {
+  panelRoot.querySelector('[data-ach-codex]')?.addEventListener('click', () => openPanel('codex'));
 }
 
 /* 入门：把这一世的规矩一次说清。头十分钟最容易卡的就是「年怎么走、四个数字是什么、

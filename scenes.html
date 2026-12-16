@@ -1151,10 +1151,45 @@
       .cx-sec summary b { font-weight: 400; font-size: 14px; letter-spacing: .12em; color: #f2dfb2; }
       .cx-sec summary span { flex: 1; font-size: 11px; color: rgba(200,192,176,.5); }
       .cx-sec summary em { font-style: normal; font-size: 11.5px; color: rgba(216,184,119,.75); }
-      .cx-grid { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 2px 2px 12px; }
-      .cx-item { font-size: 12px; padding: 3px 9px; border-radius: 3px;
-        border: 1px solid rgba(216,184,119,.14); color: rgba(214,206,190,.38); background: rgba(255,255,255,.02); }
-      .cx-item.on { color: #f2dfb2; border-color: rgba(216,184,119,.42); background: rgba(216,184,119,.08); }
+      .cx-prog { margin: 12px 0 10px; display: flex; flex-direction: column; gap: 6px; }
+      .cx-pbar { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 11.5px; }
+      .cx-pbar > span { color: rgba(232,201,138,.78); letter-spacing: .12em; }
+      .cx-pbar > i { display: block; height: 6px; border-radius: 999px; background: rgba(201,168,106,.14); overflow: hidden; }
+      .cx-pbar > i > b { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#8f6f3d,#e8c98a); }
+      .cx-pbar > em { font-style: normal; color: rgba(226,217,200,.58); white-space: nowrap; font-size: 11px; }
+      .cx-total { font-size: 11.5px; color: rgba(226,217,200,.5); line-height: 1.6; }
+      .cx-detail { margin: 10px 0 8px; padding: 10px 12px; border-left: 2px solid rgba(216,184,119,.38);
+        background: rgba(216,184,119,.06); font-size: 12px; line-height: 1.75;
+        color: rgba(226,217,200,.62); min-height: 54px; overflow-wrap: anywhere; }
+      .cx-detail.on { border-left-color: rgba(232,201,138,.8); color: rgba(238,228,208,.82); }
+      .cx-d-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+      .cx-d-head b { font-weight: 400; font-size: 14px; color: #f5e7c6; letter-spacing: .08em; }
+      .cx-d-head em { font-style: normal; font-size: 11px; color: rgba(232,201,138,.72); white-space: nowrap; }
+      .cx-d-sub { font-size: 11.5px; color: rgba(232,201,138,.72); margin-bottom: 3px; }
+      .cx-d-desc { font-size: 12px; color: rgba(226,217,200,.72); margin-bottom: 3px; }
+      .cx-d-hint { font-size: 12px; color: #e8c98a; margin-bottom: 3px; }
+      .cx-d-src { font-size: 11px; color: rgba(226,217,200,.42); }
+      .cx-group-title { margin: 16px 0 2px; padding-bottom: 5px; border-bottom: 1px solid rgba(216,184,119,.22);
+        display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+        font-size: 12.5px; letter-spacing: .16em; color: #f2dfb2; }
+      .cx-group-title span { font-size: 10.5px; letter-spacing: normal; color: rgba(200,192,176,.5); }
+      .cx-cbar { height: 4px; border-radius: 999px; background: rgba(201,168,106,.12); overflow: hidden; margin: 0 2px 8px; }
+      .cx-cbar i { display: block; height: 100%; background: linear-gradient(90deg,#8f6f3d,#e8c98a); }
+      .cx-grid { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 2px 2px 12px; }
+      .cx-item { font-family: inherit; font-size: 12px; line-height: 1.5; padding: 4px 10px; border-radius: 4px;
+        text-align: left; cursor: pointer; color: rgba(214,206,190,.42);
+        border: 1px dashed rgba(216,184,119,.22); background: rgba(255,255,255,.02);
+        transition: border-color .15s ease, color .15s ease, background .15s ease; }
+      .cx-item.on { color: #f2dfb2; border-style: solid; border-color: rgba(216,184,119,.42); background: rgba(216,184,119,.08); }
+      .cx-item:hover, .cx-item:focus-visible { border-color: rgba(232,201,138,.65); color: #ffecc4; outline: none; }
+      .cx-item.on:hover, .cx-item.on:focus-visible { background: rgba(216,184,119,.16); }
+      @media (max-width: 560px) {
+        .cx-pbar { grid-template-columns: 3.6em minmax(0, 1fr); }
+        .cx-pbar > em { grid-column: 2; justify-self: start; white-space: normal; }
+        .cx-item { min-height: 34px; padding: 6px 10px; }
+        .cx-detail { min-height: 64px; }
+        .cx-group-title { flex-direction: column; gap: 3px; }
+      }
       .mesh-dark { color: #c98b6a; }
       .dark-line { color: #c98b6a; opacity: 0.8; }
       .mats { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 4px; }
