@@ -114,7 +114,10 @@
 
 ## 5. Pass-2（干净 clone 复跑）
 
-（待回填）
+- 复跑源：本交付 bundle 的中间版本（含 `lingxu/integration` @ `a50ed7b` 及四条 branch 引用），克隆到 `/tmp/lxint4-pass2`，检出 `lingxu/integration` @ `a50ed7b`；工作区无未跟踪/残留文件。
+- 全门禁与主仓库逐项一致：`validate-content` exit 0 / ERROR 0 / WARN 2；`test-ledger` 222/0；`test-duel` 115/0；`test-alchemy` 125/0；`test-shijing` 125/0；`test-fates` 87/0；`test-codex` 80/0；`test-actions` 75/0；`test-first-hour` 88/0/1；`test-endings` 41/0；`test-save` 15/0；`check-chain` exit 0（剑狱账只多一行、runs 只 +1）。
+- `sim-pace.mjs --runs=40`：逐世 TSV 与主仓库 md5 完全相同（`0d0f7f399d5cc061d2a75c52c4dad9b7`），中位 113 卡 / 22,389 字 / 纯阅读 49.8 分钟 / 含决策 64.5 分钟（公式口径 64.8）一致，确认不是沙箱残留。
+- 注：`a50ed7b` 之后本地提交仅更新本报告（§5/§7 文档），运行时代码树与 `a50ed7b` 相同。
 
 ---
 
