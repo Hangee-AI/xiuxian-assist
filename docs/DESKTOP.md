@@ -25,11 +25,22 @@
 桌面版**不负责构建游戏**。`dist/` 必须在完整工作区（有素材、有 `node_modules`）里构建：
 
 ```bash
+# 装依赖（CI/Web 构建机不需要 Electron 运行时二进制，必须带跳过开关，否则会下载超时）
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+
 npm run build          # vite：dist/index.html + 首页资源
 npm run build:viewer   # esbuild：dist/scenes.html、panorama.html、pano.js、scenes.js 等
-# 需要后山/剑狱等子页时按发布流程继续 build:shijing / build:petal2d / build-dungeon 等
-# 或直接 npm run build:all
+# 需要后山/剑狱等子页时按发布流程继续 build:shijing / build:petal2d / build-yujian 等
+# 或直接 npm run build:all（含 vite/pixelfx/abyss/backhill/secret-realm/shijing/petal/petal2d/yujian/viewer）
 ```
+
+> **lockfile 与 Electron 二进制**：`package-lock.json` 以 `package.json` 为准同步（含 `electron@33.0.0`、`electron-builder@25.1.8`），`npm ci` 可复现。CI 或只构建网页/桌面前置 `dist/` 的环境设置 `ELECTRON_SKIP_BINARY_DOWNLOAD=1`；真正 `desktop:build` / `desktop:dev` 前需在能联网的机器上执行不带该开关的 `npm install` 取得 Electron 运行时，或配置镜像。
+>
+> **已知不含（当前仓库缺源文件，不进 `build:all` 发布包）**：
+> - `dist/灵墟.html` 单文件版（`build-standalone` 需要根 `assets/manifest.js` 与根 `assets/` 全部素材，缺失时资源校验无法通过）；
+> - `dist/jindeng.html` 烬灯（需要根 62MB `jindeng.html` 归档；`build:backhill` 会检测并明确跳过，不阻塞后山/剑狱）；
+> - `dist/petal3d.html` 旧 3D 风回原（根入口 `petal3d.html` 缺失；正式 2D 入口为 `petal2d.html`）。
+> 缺失素材与补齐方式见仓库根 `MISSING-ASSETS.md`。
 
 `clone` 快照里没有 `dist/`、没有素材、没有 `node_modules`，所以**在快照里跑 `desktop:build` 会在第一步前置检查处报错退出**——这是设计行为，不是脚本坏。
 
@@ -37,6 +48,7 @@ npm run build:viewer   # esbuild：dist/scenes.html、panorama.html、pano.js、
 
 ```bash
 # 一次性：装依赖（首次会下载 Electron 运行时，需联网）
+# 仅做 Web/CI 构建、不需要桌面运行时：ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
 npm i
 
 # 开发运行（前提：dist/ 已构建）
