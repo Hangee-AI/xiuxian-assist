@@ -3,8 +3,12 @@ import * as THREE from 'three';
 import { getBase, makeTex, mkCanvas, paintPixels, drawMountain, drawBagua, makeRng, clamp, lerp } from './tex.js';
 import { group, put, basic, addGlowSprite, matGold } from './kit.js';
 
-// 移动端降级：雾、云、烟、萤火按比例减量
-const mob = (ctx, n) => (ctx && ctx.mobile ? Math.max(3, Math.round(n * 0.5)) : n);
+// H-05 画质降级：雾、云、烟、萤火按档位减量（high 1 / mid 0.65 / low 0.38；移动端无档位时按 0.5）
+const mob = (ctx, n) => {
+  const k = ctx && ctx.quality ? ctx.quality.mob : (ctx && ctx.mobile ? 0.5 : 1);
+  if (k >= 1) return n;
+  return Math.max(k < 0.5 ? 2 : 3, Math.round(n * k));
+};
 
 /* ------------------------------ 天空 ------------------------------ */
 const SKY_VERT = `
@@ -43,6 +47,9 @@ void main() {
   float halo = pow(sd, 22.0);
   float broad = pow(sd, 4.0);
   col += uSunColor * (core * 3.6 + halo * 0.55 + broad * 0.28) * uSunGlow;
+  // H-05 大气散射：近日晕层 + 地平线薄霭，减少远景平涂感
+  col += uSunColor * pow(sd, 64.0) * 0.16 * uSunGlow * (0.55 + 0.45 * smoothstep(-0.06, 0.28, h));
+  col = mix(col, uHorizon, 0.1 * exp(-abs(h + 0.02) * 20.0));
   // 云
   vec2 cuv = d.xz / max(0.12, d.y + 0.34) * uCloudScale;
   cuv += vec2(uTime * 0.007, uTime * 0.0028);
@@ -67,6 +74,8 @@ void main() {
     float fn = fbm((cuv * 1.25 + 2.0) * 1.35 + 4.0);
     col += vec3(0.6, 0.72, 1.0) * uFlash * (0.12 + 0.95 * smoothstep(0.22, 0.95, fn)) * smoothstep(-0.03, 0.4, h);
   }
+  // 抖动：压住天空渐变色带
+  col += (hash21(gl_FragCoord.xy + fract(uTime) * 17.0) - 0.5) / 200.0;
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -315,9 +324,11 @@ export function addMotes(ctx, parent, o = {}) {
 
 /* ------------------------------ 水面 ------------------------------ */
 const WATER_VERT = `
-varying vec2 vUv; varying float vDist;
+varying vec2 vUv; varying float vDist; varying vec3 vWorld;
 void main() {
   vUv = uv;
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vWorld = wp.xyz;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vDist = -mv.z;
   gl_Position = projectionMatrix * mv;
@@ -325,7 +336,7 @@ void main() {
 const WATER_FRAG = `
 uniform float uTime, uOpacity, uSpeed, uRipple, uFogDensity;
 uniform vec3 uDeep, uShallow, uSky, uFog;
-varying vec2 vUv; varying float vDist;
+varying vec2 vUv; varying float vDist; varying vec3 vWorld;
 float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vnoise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -341,8 +352,12 @@ void main() {
   float n2 = fbm(p * 2.6 - vec2(t * 0.3, -t * 0.12) + 4.0);
   float h = n1 * 0.62 + n2 * 0.38;
   vec3 col = mix(uDeep, uShallow, smoothstep(0.32, 0.78, h));
+  // H-05 水面：掠射角菲涅尔映天色 + 两层细碎高光
+  float fres = pow(1.0 - clamp(normalize(cameraPosition - vWorld).y, 0.0, 1.0), 3.0);
+  col = mix(col, uSky * 0.92, clamp(fres * 0.42 * uRipple + 0.05, 0.0, 0.55));
   float sp = smoothstep(0.64, 0.9, fbm(p * 3.4 + vec2(t * 0.5, -t * 0.4) + 8.0));
-  col += uSky * sp * 0.6 * uRipple;
+  float glint = smoothstep(0.84, 0.99, fbm(p * 5.6 + vec2(-t * 0.42, t * 0.28) + 17.0));
+  col += uSky * (sp * 0.55 + glint * 0.35) * uRipple;
   float f = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);
   col = mix(col, uFog, f);
   gl_FragColor = vec4(col, uOpacity);

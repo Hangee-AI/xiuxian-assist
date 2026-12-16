@@ -37,17 +37,31 @@ const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matc
 const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
 let isMobile = window.innerWidth <= 760 || COARSE;
 
+/* H-05 画质档：?q=high|mid|low；缺省桌面 high / 移动 mid。低配自动减粒子、关阴影、降分辨率。 */
+const QUALITY = (() => {
+  let want = '';
+  try { want = (new URLSearchParams(location.search).get('q') || '').toLowerCase(); } catch { /* ignore */ }
+  const auto = isMobile ? 'mid' : 'high';
+  const name = ['high', 'mid', 'low'].includes(want) ? want : auto;
+  const table = {
+    high: { name: 'high', level: 3, mob: 1.0, shadows: true, shadowSize: 1536, pixelRatio: 1.8, antialias: !isMobile, sway: 1.0 },
+    mid: { name: 'mid', level: 2, mob: 0.65, shadows: false, shadowSize: 0, pixelRatio: 1.35, antialias: !isMobile && !COARSE, sway: 0.6 },
+    low: { name: 'low', level: 1, mob: 0.38, shadows: false, shadowSize: 0, pixelRatio: 1.0, antialias: false, sway: 0.0 },
+  };
+  return Object.assign({ requested: want || 'auto', auto }, table[name]);
+})();
+
 const BUILDERS = {
   back: buildBack, abyss: buildAbyss, grove: buildGrove, burn: buildBurn, deep: buildDeep,
 };
 
-/* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；exp 曝光 */
+/* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；rim 轮廓光 [色, 强, 偏移]；exp 曝光 */
 const LIGHTS = {
-  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.4], sun: ['#ffd0a0', 2.85, [24, 34, 16], [0, 3.2, -3]], exp: 1.06 },
-  abyss: { hemi: ['#9cbcc6', '#35443f', 1.3], sun: ['#e8eedc', 2.15, [16, 28, 18], [0, 3, -4]], exp: 1.12 },
-  grove: { hemi: ['#a8c0b8', '#33443a', 1.3], sun: ['#f0e2c2', 2.25, [16, 30, 14], [0, 2, -2]], exp: 1.12 },
-  burn: { hemi: ['#94a0bc', '#3c3228', 1.02], sun: ['#ffbe88', 1.85, [12, 18, 20], [1, 3.5, -4]], exp: 1.1 },
-  deep: { hemi: ['#b4cccc', '#3e4a40', 1.36], sun: ['#ffe2bc', 2.5, [18, 32, 14], [0, 3, -4]], exp: 1.09 },
+  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.28], sun: ['#ffd0a0', 3.0, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.55, [18, 18, -22]], exp: 1.04 },
+  abyss: { hemi: ['#9cbcc6', '#35443f', 1.2], sun: ['#e8eedc', 2.3, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.6, [-14, 14, -20]], exp: 1.09 },
+  grove: { hemi: ['#a8c0b8', '#33443a', 1.2], sun: ['#f0e2c2', 2.4, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.5, [16, 20, -18]], exp: 1.08 },
+  burn: { hemi: ['#94a0bc', '#3c3228', 0.94], sun: ['#ffbe88', 2.0, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.65, [16, 14, -20]], exp: 1.07 },
+  deep: { hemi: ['#b4cccc', '#3e4a40', 1.24], sun: ['#ffe2bc', 2.65, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.55, [-16, 18, -20]], exp: 1.06 },
 };
 
 const POINT_MAP = new Map(ALL_POINTS.map((p) => [p.id, p]));
@@ -338,9 +352,9 @@ function buildScene(id) {
   sun.position.set(target.x + s[2][0], target.y + s[2][1], target.z + s[2][2]);
   sun.target.position.copy(target);
   worldScene.add(sun.target);
-  if (!isMobile) {
+  if (QUALITY.shadows) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(QUALITY.shadowSize, QUALITY.shadowSize);
     const scm = sun.shadow.camera;
     scm.left = -25; scm.right = 25; scm.top = 25; scm.bottom = -25; scm.near = 1; scm.far = 135;
     scm.updateProjectionMatrix();
@@ -348,13 +362,22 @@ function buildScene(id) {
     sun.shadow.normalBias = 0.055;
   }
   worldScene.add(sun);
+  // H-05：轮廓光（不投影），把树梢 / 檐角 / 塔身从雾里勾出来
+  let rim = null;
+  if (L.rim) {
+    rim = new THREE.DirectionalLight(new THREE.Color(L.rim[0]), L.rim[1]);
+    rim.position.set(target.x + L.rim[2][0], target.y + L.rim[2][1], target.z + L.rim[2][2]);
+    rim.target.position.copy(target);
+    worldScene.add(rim.target);
+    worldScene.add(rim);
+  }
   renderer.toneMappingExposure = L.exp || 1.05;
 
   const ctx = {
     scene: worldScene, camera, renderer,
-    shadow: !isMobile, mobile: isMobile,
+    shadow: QUALITY.shadows, mobile: isMobile, quality: QUALITY,
     mats: {}, anims: [], points: [], sky: null, labels: LABELS,
-    hemi, sun, flash: null, layout: null,
+    hemi, sun, rim, flash: null, layout: null,
   };
   const build = BUILDERS[id];
   if (!build) throw new Error('unknown scene: ' + id);
@@ -423,8 +446,13 @@ function applyCamera(dt) {
   player.y += (targetY - player.y) * (1 - Math.exp(-dt * 10));
   // 行走的轻微起伏（很轻，避免眩晕）
   const bob = walk.active || moving ? Math.sin(elapsed * 9.2) * 0.022 : 0;
-  camera.position.set(player.x, player.y + bob, player.z);
-  camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ');
+  // H-05 镜头呼吸感（极轻，减少眩晕；prefers-reduced-motion 或 low 档关闭）
+  const swayK = REDUCED ? 0 : QUALITY.sway;
+  const swayYaw = swayK ? Math.sin(elapsed * 0.5) * 0.0034 * swayK : 0;
+  const swayPitch = swayK ? Math.sin(elapsed * 0.37 + 1.1) * 0.0016 * swayK : 0;
+  const swayY = swayK ? Math.sin(elapsed * 0.43) * 0.011 * swayK : 0;
+  camera.position.set(player.x, player.y + bob + swayY, player.z);
+  camera.rotation.set(player.pitch + swayPitch, player.yaw + swayYaw, 0, 'YXZ');
 }
 
 /* ------------------------------------------------------------------ */
@@ -1525,7 +1553,7 @@ function showFallback(err) {
 function setupRenderer() {
   if (!window.WebGLRenderingContext) throw new Error('WebGL unavailable');
   const r = new THREE.WebGLRenderer({
-    canvas: stageEl, antialias: !isMobile, alpha: false,
+    canvas: stageEl, antialias: QUALITY.antialias, alpha: false,
     powerPreference: 'high-performance', stencil: false, depth: true,
   });
   renderer = r;
@@ -1533,14 +1561,15 @@ function setupRenderer() {
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
-  if (!isMobile) {
+  if (QUALITY.shadows) {
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
   }
   viewW = window.innerWidth;
   viewH = window.innerHeight;
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.8));
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, QUALITY.pixelRatio));
   r.setSize(viewW, viewH, false);
+  try { document.body.setAttribute('data-quality', QUALITY.name); } catch { /* ignore */ }
 
   camera = new THREE.PerspectiveCamera(fovFor(viewW / Math.max(1, viewH)), viewW / Math.max(1, viewH), 0.1, 420);
   camera.rotation.order = 'YXZ';
@@ -1557,7 +1586,7 @@ function setupRenderer() {
     viewW = window.innerWidth;
     viewH = window.innerHeight;
     isMobile = viewW <= 760 || COARSE;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, QUALITY.pixelRatio));
     renderer.setSize(viewW, viewH, false);
     camera.aspect = viewW / Math.max(1, viewH);
     camera.fov = fovFor(camera.aspect);
@@ -1609,6 +1638,13 @@ function debugState() {
   const info = {
     started, ready: !!renderer, webgl: !!renderer, dead, error: bootError || null,
     scene: curId, guest: !saveState, savePresent: !!saveState, loadMs, overlay,
+    quality: QUALITY.name,
+    render: renderer ? {
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+    } : null,
   };
   if (saveState) {
     try {
@@ -1736,6 +1772,7 @@ async function init() {
     if (saveState && life.ensure(saveState).shijing.run) toast('上一趟后山寻物还没收束，可从「入山寻物」接着走。');
   } catch { /* ignore */ }
   window.__shijing.scene = () => curId;
+  window.__shijing.quality = QUALITY.name;
 }
 
 init().catch((e) => {
