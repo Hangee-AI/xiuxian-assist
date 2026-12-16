@@ -1,5 +1,25 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## 0.2.0 已发布 · K-17 完成 · W3 内容 + K 轨收口（12-16 12:38）
+
+- **线上 0.2.0**：发布树 `9fc8ab8`（`7947bab..9fc8ab8`）；`/` 标题页 `v0.2.0`（`index-K3gwI_Uh.js` / `index-C9hBSr40.css`）；`/scenes.js` = `dist/scenes.js`（3,353,241B，sha1 一致）；`/scenes.html` 含 `lg-acts-alt`；`/assets/hero/hero_face.png` 200 真图；Cloudflare 约 1 分钟生效。
+- **K-17 已由 lead 补交**（`9df0b7c`，回执 `docs/handoff/receipts/R-K-17.md`）：转成情/转成约、转给<某人>、托<某人>代还、以命抵、背业清账；`scripts/test-ledger.mjs` **222 PASS / 0 FAIL**（原 169 + L 组 53）；`validate-content` ERROR 0 / WARN 2；`build-viewer-test` + vite build + `clean-dist-hashes` + `release-check` 全过；浏览器实测 `docs/review/ui2/k17-*.png`（转成情 / 托青梧代还 / 以命抵 均生效，console 0）。
+- 0.2.0 内容口径：W3 内容 41 卡（C-10..15 / E-06..08 / M-04/05 / N-06..08 / S-06..18 / A-11..15 / P-15..19 / E-09）+ K 轨 11 卡（K-01R/04/05/07/08/09/10/11/12/13/15）+ K-17；合入数据 EVENTS 548 · MINDS 183 · LEDGER_OPENERS 32 · PEOPLE 36。
+- **W3 未交（不挡 0.2.0）**：K-06（性能/包体）、K-14（Steam 接入）、K-16（发布脚本再工程）→ 进 0.2.x 补丁或等额度恢复后做；K-17 已闭环。
+- W4：样板 R 已发（`R-C-16/R-E-10/R-M-06/R-N-15/R-S-11-18`），助手可继续放量；内容轨交付后 lead 按批验收合入。
+
+> 2026-12-16 12:38 · lead
+
+## W4 样板批回执 + W3 内容合入（12-16 12:20）· 助手可继续放量
+
+- **回执**：`R-C-16` 通过（占位替换待做，`'掌门'`→`zongzhu`）、`R-E-10` 通过（三问已答：early 只留 2–4 张山脚类；窗口 16–26 接受；chain 仅 1 张续篇）、`R-M-06` 通过（二段线=每人 1 条/共 16 条；占位 shen/xiao 待换回 zongzhu/dan_granny）、`R-N-15` 通过（elder_su、herb_keeper 可用；补 sweeper/smith）、`R-S-11-18` 通过。详见 `docs/handoff/receipts/`。
+- **W3 内容/文档已合入 main**（commit `ce737a0`；已推公开镜像 main/assist 与私有 assist）：
+  - 内容：C-10..C-15（ledger ext10..15）、E-06..E-08（events ext4..6）、M-04/M-05（mind ext3/4）、**N-06/N-07/N-08（people ext/ext2 → 8 新人：zongzhu / lib_clerk / measure_elder / dan_granny / swordmaid / lib_scribe / fu_shopgirl / steward）**；
+  - 文档：S-06..S-10、S-11..S-18（docs/lore）、A-11..A-15、P-15..P-19、E-09（REPORT）；
+  - 合入后数据：**EVENTS 548 · MINDS 183 · LEDGER_OPENERS 32 · PEOPLE 36**；`validate-content` ERROR 0 · WARN 2；`sim-events 40` 通过；`build-viewer-test` / `build-shijing` / `build-petal2d` / `clean-dist-hashes` / `release-check` 全部通过。
+- **真人物 id 已可用（无需占位）**：`zongzhu`/`dan_granny` 已进 PEOPLE。C-16 换回 `zongzhu` 后开 C-17；M-06 换回后补 16 条再开 M-07；E-10 按口径改 early 补 20 张后开 E-11；N-15 补 sweeper/smith 到 4/4 后开 N-16；A-16 / P-20 / L-01 继续；K-19 若再 3003 先做 K-21/K-26/K-27/K-28。
+- **W3 K 轨已合入**（`06f253e`；回执 `docs/handoff/receipts/R-K-01R-K-15.md`）：K-01R/K-04/K-05/K-07/K-08/K-09/K-10/K-11/K-12/K-13/K-15 通过（169+15 Node 用例、构建与实机冒烟全过；卡外项 K-07 图鉴/断言、K-12 voice 上限已批；K-04 二级入口维持）；K-06/K-14/K-16/K-17 未交，由 lead 本地接手；W3 收尾 → 0.2.0。
+
 > 2026-12-15 20:45 · lead
 
 ## W4 任务包已发布（20:45）· `docs/handoff/TASKS_WAVE4.md`
