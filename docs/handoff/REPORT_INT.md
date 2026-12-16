@@ -59,24 +59,24 @@ H-03、A-18F、J-00 与 F 轨（F-01/02/03/04/07）已合入 `lingxu/integration
 ### 4.1 主口径：`density-report` 同口径 40 世（16 岁至大限，一年一抽）
 
 脚本（仓库外临时脚本 `/tmp/lxint/sim40.mjs`，使用集成分支真实 `src/life.js` / `src/spirit.js`）：
-`newLife + rollSpirit → 逐年 drawEvent + applyOption（选项按最省年头，同 density-report）→ spend(1) + gainMerit(1)`，跑到大限；种子 `baseSeed=20261216 + run*2654435761`，40 世。
+`newLife + rollSpirit + initWorld → 逐年 drawEvent + applyOption（选项按最省年头，同 density-report）→ spend(1) + gainMerit(1)`，跑到大限；种子 `baseSeed=20261216 + run*2654435761`，`l.seed` 显式写入、`Date.now` 固定，40 世可复现（主仓与干净 clone 两次输出逐项一致）。
 
 | 指标 | 结果 |
 |---|---|
-| 每世事件卡数 | **中位 57** / 均值 57.1 / p10 51 / p90 62 / min 49 / max 64 |
-| 每世唯一卡数 | 中位 57 / p90 62 |
+| 每世事件卡数 | **中位 58** / 均值 57.1 / p10 51 / p90 61 / min 50 / max 62 |
+| 每世唯一卡数 | 中位 58 / p90 61 |
 | 每世止年 | 中位 80 / p10 80 / p90 84 |
-| 每世文字量（标题+正文+选项+结算） | 中位 **8045 字** / 均值 8772.1 字 |
-| 纯阅读时长估算（450 字/分，仅文字） | **中位 17.9 分钟**（p10 12.6 / p90 27.6） |
-| 含决策/转场（450 字/分 + 8 秒/卡，A-15 统一口径） | 中位 **25.3 分钟**（p10 19.5 / p90 35.7） |
+| 每世文字量（标题+正文+选项+结算） | 中位 **7749 字** / 均值 8429.3 字 |
+| 纯阅读时长估算（450 字/分，仅文字） | **中位 17.2 分钟**（p10 12.5 / p90 27.0） |
+| 含决策/转场（450 字/分 + 8 秒/卡，A-15 统一口径） | 中位 **24.9 分钟**（p10 19.5 / p90 34.9） |
 
-文字构成合计（40 世）：标题 10,813 / 正文 197,085 / 选项 62,039 / 结算 80,949 / 全量 350,886 字 / 2,283 张卡。
+文字构成合计（40 世）：标题 11,008 / 正文 185,704 / 选项 60,824 / 结算 79,636 / 全量 337,172 字 / 2,283 张卡。
 
 **对照目标（80 张 / 60–90 分钟）的差距：**
-- 卡数：中位 57 张，距 80 张差 **23 张**，约为目标的 **71.3%**；
-- 纯阅读：中位 17.9 分钟，距 60 分钟下限差 **42.1 分钟**，约为下限的 **29.8%**；
-- 含决策/转场：中位 25.3 分钟，距 60 分钟下限仍差 **34.7 分钟**（约 **42.2%**）。
-- 即使按 40 世采样里的最大值 64 张计，也仍未达到 80 张；目标是本轮尚未合入的 G-06（事件节奏与密度）、G-07/G-08/G-09/G-11 等卡的职责。
+- 卡数：中位 58 张，距 80 张差 **22 张**，约为目标的 **72.5%**；
+- 纯阅读：中位 17.2 分钟，距 60 分钟下限差 **42.8 分钟**，约为下限的 **28.7%**；
+- 含决策/转场：中位 24.9 分钟，距 60 分钟下限仍差 **35.1 分钟**（约 **41.5%**）。
+- 即使按 40 世采样里的最大值 62 张计，也仍未达到 80 张；目标是本轮尚未合入的 G-06（事件节奏与密度）、G-07/G-08/G-09/G-11 等卡的职责。
 
 ### 4.2 交叉参照（不同模拟口径，不作为主口径）
 
@@ -96,7 +96,15 @@ H-03、A-18F、J-00 与 F 轨（F-01/02/03/04/07）已合入 `lingxu/integration
 
 ## 6. Pass-2（干净 clone 复跑）
 
-待执行（push 后从 GitHub 干净 clone `lingxu/integration` 复跑全部门禁与 40 世模拟，结果回填本节）。
+- 干净 clone 源：`LX-INT.bundle`（`git bundle verify` 通过，含完整历史与 17 个 refs）；`git clone -b lingxu/integration` 到 `/tmp/lx-pass2`，HEAD `96c0d29`（代码树与合流提交 `e955e5c` 一致，无未跟踪/残留文件）。
+- 复跑结果：`node --check` 全量 0 FAIL；`validate-content` exit 0 / ERROR 0 / WARN 2；`test-ledger` 222/0；`test-duel` 115/0；`test-alchemy` 125/0；`test-shijing` 125/0；`test-fates` 87/0；`test-codex` 80/0；`test-actions` 75/0；`test-first-hour` PASS 88 / FAIL 0 / WARN 1；`test-endings` 41/0；`test-save` 15/0；`check-chain` exit 0；`sim-events 40`：64.0 次/世、事件种类 109（未播种随机量的正常浮动）。
+- 40 世模拟：干净 clone 跑出的逐项指标与主仓库完全一致（中位 58 卡 / 7749 字 / 纯阅读 17.2 分 / 含决策 24.9 分），确认不是沙箱残留让它看起来是绿的。
+
+### 6.1 push 状态（阻塞项）
+
+- `git push -u origin lingxu/integration` 返回 **403**：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.`
+- 诊断：token 认证有效（GitHub API `/user` 返回 `Hangee-AI`），但 `git-receive-pack` 预检同样 403；token 对仓库无写入权限（Contents 写未授予 / 未批准）。按「不自动重试」未循环重试；token 未写入任何文件/报告/.git/config。
+- 处理：本地 `lingxu/integration` 与 `LX-INT.bundle` 已就绪；lead 将此 token 补授予该仓库 Contents: Read and write 后，在仓库内执行 `git push -u origin lingxu/integration` 即可。
 
 ## 7. 产物与交付
 
