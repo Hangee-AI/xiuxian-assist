@@ -11,6 +11,10 @@ const check = (name, ok, note = '') => {
   if (!ok) bad += 1;
 };
 
+// 云游（3D 御剑外景）：独立页面与打包产物存在性
+check('yujian.html 存在', exists('yujian.html'));
+check('yujian.js 存在', exists('yujian.js'), exists('yujian.js') ? `${(fs.statSync(path.join(root, 'yujian.js')).size / 1024).toFixed(0)} KB` : '先跑 node scripts/build-yujian.mjs');
+
 // clone 里没有 dist：不要在这里抛 ENOENT 的栈，直接把「缺构建产物」报成 FAIL。
 if (!exists('dist/index.html')) {
   console.log('FAIL dist 首页缺失 · 先跑构建（vite build），本检查只读 dist');

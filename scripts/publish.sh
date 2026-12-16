@@ -39,6 +39,11 @@ if [ -f scripts/build-shijing.mjs ]; then
   echo "  构建后山秘境（纯代码五景）"
   node scripts/build-shijing.mjs
 fi
+# 云游（3D 御剑外景）：独立构建脚本，产物落 根 yujian.js / dist/yujian.js / dist/yujian.html
+if [ -f scripts/build-yujian.mjs ]; then
+  echo "  构建云游（3D 御剑外景）"
+  node scripts/build-yujian.mjs
+fi
 # 风回原（2D 御风长卷）：独立构建脚本，产物落 根 petal2d.js / dist/petal2d.js / dist/petal2d.html
 if [ -f scripts/build-petal2d.mjs ]; then
   echo "  构建风回原（御风长卷 2D）"
@@ -52,6 +57,10 @@ cp dist-share/panorama.html dist-share/index.html
 for f in shijing.html shijing.js petal2d.html petal2d.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
 done
+# 云游页：yujian.html + yujian.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
+if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
+  cp -f dist/yujian.html dist/yujian.js dist-share/
+fi
 # 字体子集：shijing.html 与根 fonts.js 都会引用；缺失时页面会回落系统衬线，这里显式带上
 if [ -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" ]; then
   mkdir -p "$ROOT/dist-share/assets/fonts"
