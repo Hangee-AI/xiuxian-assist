@@ -203,6 +203,11 @@ export function newLife() {
     lingshi: 0, // 灵石：宗门的钱。买卖、罚、赏都走这里，不进道行公式
     dsl: { last: START_YEAR, due: 0, dueYear: 0, best: 0, done: 0 }, // 宗门大比：从入宗起算，金丹前每六年一次
     seen: {}, // 已看过的事件卡
+    /* G-06 年拍余事：主拍之外同一年补的一拍（见 drawSideEvent）。
+       老档没有这几个字段，按缺省值补，不影响任何旧逻辑。 */
+    sideYear: -1, // 最近一次补余拍的年份（同一年最多一次）
+    sideTurn: 0, // 余拍池轮转到第几拍
+    sideN: 0, // 这一世一共补过几张余拍
     met: {}, // 见过的人
     evCount: 0,
     lastEv: START_YEAR,
@@ -5574,10 +5579,10 @@ export function drawEvent(state, sceneId, force = false) {
   // 抽卡口径先立好：越靠前的必见卡（出身 / 立愿 / 主线）也要能用同一套门禁。
   l.seenYear = l.seenYear || {};
   l.seenCount = l.seenCount || {};
-  // 见过的事隔 12 年才能再撞一次，且一世最多三段：
-  // 池子靠"新卡"续命，不靠同一张卡反复来凑热闹。
+  // 见过的事隔 18 年才能再撞一次，且一世最多两段（G-06 把冷却从 12/3 收紧）：
+  // 池子靠"新卡"续命，绝不靠同一张卡反复来凑热闹。
   const notTooRecent = (id) =>
-    (l.seenCount[id] || 0) < 3 && (!l.seen[id] || l.year - (l.seenYear[id] || 0) >= 12);
+    (l.seenCount[id] || 0) < 2 && (!l.seen[id] || l.year - (l.seenYear[id] || 0) >= 18);
   const fits = (e) =>
     (e.scenes.includes(ANY) || e.scenes.includes(sceneId)) &&
     (!e.cond || e.cond(state)) &&
@@ -6147,6 +6152,108 @@ export function drawEvent(state, sceneId, force = false) {
   l.evCount += 1;
   l.lastEv = l.year;
   return card;
+}
+
+/* ===== G-06 · 年拍余事（次拍） =====
+ * 主拍（drawEvent）照旧承担主线 / 章节 / 账本 / 立愿 / 命里人这些骨架，
+ * 顺序一拍不动；可一年只靠主拍，八十岁的练气一世只够五十多张卡。
+ * 这里在主拍之后补一张「余拍」：同一日历年最多一次、不耗年、不推进
+ * 世界钟，专门把主拍长期挤不进去的池子轮着给玩家看——
+ *   mid（a2 中段 26 岁后）/ daily（e_ m_ d_ 日常）/ chain（因果续篇）/ other（其它）
+ * 余拍只发这一世没见过的新卡（严格 !seen），绝不复用旧卡凑数；
+ * 场景、cond、年龄、人已离场等门禁与主拍一致，主拍会用到的骨架卡
+ * （主线 / 章节 / 账本 / 出身灵根立愿 / 择路 / 周砚）一律不抢。
+ * 没有可补的卡时返回 null，调用方照原路继续，不阻塞任何流程。 */
+export function drawSideEvent(state, sceneId) {
+  const l = ensure(state);
+  const scene = sceneId || 'map';
+  if (isDead(state)) return null;
+  if (l.sideYear === l.year) return null; // 一年只补一拍
+  if (l.year < 18 || !l.origin) return null; // 出身前后先让主拍把开头讲完
+  const midOpen = l.year >= 26 && l.year <= 76;
+  const isSkeleton = (e) => {
+    if (!e || e.debug || e.sig || e.act || e.chapterIntro || e.card) return true;
+    if (e.wayPick || e.originPick || e.goalPick || e.pick) return true;
+    if (e.origin || e.spirit || e.goal) return true;
+    const id = e.id || '';
+    if (/^(s\d|q2_|ch\d|lg_|wx_|dg_|dc_|ts_|rv_|o_pick|goal_pick|w_pick|fate_pick|lineage_pick)/.test(id)) return true;
+    return /_pick$/.test(id);
+  };
+  // 余拍只发「轻事」：至少有一条可点选项既不写耗年（阿拉伯数字 / 中文数字），
+  // 结算函数里也不偷偷 spend 年。要闭关、远行、押上几年的重事留给主拍与年度行动，
+  // 别让余拍把这一世剩下的年头提前花光。
+  const costsYears = (o) => {
+    const t = o.t || '';
+    if (/[−-]?\s*\d+\s*年/.test(t)) return true;
+    // 中文数字耗年：如「（一年）」「站三年桩（花两年）」「赌（一年）」
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] !== '年') continue;
+      let j = i - 1;
+      let hasNum = false;
+      while (j >= 0 && /[一二两三四五六七八九十百]/.test(t[j])) { hasNum = true; j -= 1; }
+      if (!hasNum) continue;
+      const prev = j >= 0 ? t[j] : '';
+      const next = t[i + 1] || '';
+      if ('几明今当每这那上下前后半'.includes(prev)) continue;
+      if (next === '的') continue;
+      return true;
+    }
+    return false;
+  };
+  const lightOpt = (o) => !costsYears(o) && !/\bspend\s*\(/.test(String(o.fx || ''));
+  const fitsSide = (e) => {
+    if (isSkeleton(e)) return false;
+    if (l.seen[e.id]) return false; // 严格去重：余拍不复用这一世见过的卡
+    if (e.once && l.seen[e.id]) return false;
+    const scenes = e.scenes || [e.scene || 'map'];
+    if (!scenes.includes(ANY) && !scenes.includes(scene)) return false;
+    if (e.cond) {
+      try { if (!e.cond(state)) return false; } catch { return false; }
+    }
+    if (e.ageMin && l.year < e.ageMin) return false;
+    if (e.ageMax && l.year > e.ageMax) return false;
+    if (namesGone(l, e)) return false;
+    const opts = (e.opts || []).filter((o) => {
+      if (!o.cond) return true;
+      try { return !!o.cond(state); } catch { return false; }
+    });
+    if (!opts.length) return false;
+    if (!opts.some(lightOpt)) return false;
+    return true;
+  };
+  const poolOf = (e) => {
+    const id = e.id || '';
+    if (/^a2_|^a2e/.test(id)) return midOpen ? 'mid' : 'closed';
+    if (/^e_|^m_|^d_|^y_/.test(id) || e.early) return 'daily';
+    if (e.chain || e.seq > 1 || /_2$/.test(id)) return 'chain';
+    return 'other';
+  };
+  const ORDER = ['mid', 'daily', 'chain', 'other'];
+  const avail = EVENTS.filter(fitsSide);
+  if (!avail.length) return null;
+  const turn = (Number(l.sideTurn) || 0) % ORDER.length;
+  let chosen = [];
+  for (let k = 0; k < ORDER.length; k++) {
+    const kind = ORDER[(turn + k) % ORDER.length];
+    const hit = avail.filter((e) => poolOf(e) === kind);
+    if (hit.length) { chosen = hit; break; }
+  }
+  if (!chosen.length) return null;
+  const card = fates.weightedPick(state, chosen);
+  if (!card) return null;
+  l.seen[card.id] = 1;
+  l.seenYear = l.seenYear || {};
+  l.seenYear[card.id] = l.year;
+  l.seenCount = l.seenCount || {};
+  l.seenCount[card.id] = (l.seenCount[card.id] || 0) + 1;
+  l.lastNewAt = l.year;
+  l.sideYear = l.year;
+  l.sideTurn = (Number(l.sideTurn) || 0) + 1;
+  l.sideN = (Number(l.sideN) || 0) + 1;
+  if (card.trial) l.lastTrialCardN = l.drawN || 0;
+  l.evCount += 1;
+  l.lastEv = l.year;
+  return scene ? { ...card, scene } : card;
 }
 
 /* ===== 这一年，你记住了什么 =====

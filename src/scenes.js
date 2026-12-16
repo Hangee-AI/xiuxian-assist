@@ -1072,6 +1072,24 @@ function openAnnualAction(actionId) {
   document.addEventListener('keydown', onPick);
 }
 
+/* G-06 · 年拍余事：主拍（年度行动 / 沙漏 / 静修那一年拿到的那张）之后，
+   同一年再补一拍。life.drawSideEvent 自带「一年最多一次 / 只发没见过的新卡 /
+   不另耗年」的门禁，这里只负责把它摆到玩家面前；没有可补的卡就照原路走。 */
+function showSideBeat(scene, next) {
+  if (life.isDead(state)) return next && next();
+  let card = null;
+  try { card = life.drawSideEvent(state, scene || 'map'); } catch (err) { console.warn('年拍余事没发出来。', err); }
+  if (!card) return next && next();
+  save();
+  syncHud();
+  showEventCard(card, () => {
+    save();
+    syncHud();
+    if (life.isDead(state)) return showDeath();
+    next && next();
+  });
+}
+
 function resolveAnnualOption(actionId, optionId) {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const mark = outcomeMark();
@@ -1125,8 +1143,9 @@ function resolveAnnualOption(actionId, optionId) {
   };
   closePanel();
   if (life.isDead(state)) return showDeath();
+  const sideScene = typeof res.eventPool === 'string' ? res.eventPool : 'map';
   if (res.eventPool) {
-    const card = life.drawEvent(state, typeof res.eventPool === 'string' ? res.eventPool : 'map');
+    const card = life.drawEvent(state, sideScene);
     if (card) {
       save();
       syncHud();
@@ -1134,12 +1153,12 @@ function resolveAnnualOption(actionId, optionId) {
         save();
         syncHud();
         if (life.isDead(state)) return showDeath();
-        afterAction();
+        showSideBeat(sideScene, afterAction);
       });
       return;
     }
   }
-  afterAction();
+  showSideBeat(sideScene, afterAction);
 }
 
 /* ------------------------------- G-02 · 试炼·斗法 -------------------------------
@@ -1370,13 +1389,16 @@ function doYear() {
     showEventCard(card, () => {
       save();
       syncHud();
-      if (life.isDead(state)) showDeath();
+      if (life.isDead(state)) return showDeath();
+      showSideBeat('map', () => { save(); syncHud(); });
     });
     dslNudge();
     return;
   }
-  toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
-  dslNudge();
+  showSideBeat('map', () => {
+    toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
+    dslNudge();
+  });
 }
 
 /* 键盘：N 静修一年。事件卡（1/2 选卡）、面板（Esc）、斗法、转场、开场时让位。 */
@@ -7266,6 +7288,7 @@ function loop(ts) {
         showYearChoice();
         dslNudge();
       };
+      const finishYear = () => showSideBeat('map', endOfYear);
       if (life.isDead(state)) {
         realAcc = 0;
         showDeath();
@@ -7276,13 +7299,13 @@ function loop(ts) {
           // K-13 / A-12 P0-2：主线排在择路之前，择路能拖到 58 岁。
           // 引导没被跳过、人已满 20 岁还没择路时，看完这一年的卡先补一张择路卡；
           // 原卡照常结算，不丢内容，也不改 life.js 的抽卡顺序。
-          if (ev.id !== 'w_pick' && guideWayDue()) guideWayCard(endOfYear);
-          else endOfYear();
+          if (ev.id !== 'w_pick' && guideWayDue()) guideWayCard(finishYear);
+          else finishYear();
         });
       } else if (guideWayDue()) {
-        guideWayCard(endOfYear);
+        guideWayCard(finishYear);
       } else {
-        endOfYear();
+        finishYear();
       }
     }
   }
