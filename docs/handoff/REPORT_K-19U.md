@@ -134,4 +134,4 @@
   - `sw-offline-k19u.json`、`sw-offline-compare.md`
   - `npm-ci.log`、`vite-build.log`、`build-all.log`、`release-check.log`、`dungeon-check.json`、`tools/`
   - `SHA256SUMS.txt`（不含 dist 全量二进制）
-- 推送状态：见 `HANDOFF.txt`（按约定 403 即停、不重试）。
+- 推送状态：`git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/K-19U:refs/heads/deliver/K-19U` → **403 Permission denied**（`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI`，exit 128）；按约定**立即停手、未重试**。token 未写入任何文件/报告/`.git/config`/日志。
