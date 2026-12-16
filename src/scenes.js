@@ -4049,9 +4049,13 @@ function panelTribulation() {
     const end = life.endingOf(state, true);
     // 新五类还没出 CG：按 S-04 §5.2 的兜底映射，别让结局页空图。
     const CG_ALT = { bound: 'end_stele', well: 'end_return', lamp: 'end_stele', demon: 'end_thunder', heir: 'death' };
+    // T3 定局：这里只是「若此刻收场」的预告。井/灯旗标要到 69/74-75 岁才写，
+    // 图鉴与大限页统一等死亡那一刻结算（D1）。
     return `${cgBanner(CG_ALT[end.key] || 'end_' + end.key, 210)}
-      <div class="panel-title">渡劫台 · ${end.title}</div>
-      <div class="end-lines">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
+      <div class="panel-title">渡劫台 · 雷散</div>
+      <div class="panel-text">雷散了。你站在台上，没有倒。</div>
+      <div class="panel-text" style="opacity:.62;margin-top:12px">这一世还没走完。若此刻收场，会是「${end.title}」；井口守夜、最后一盏灯、没还完的账，都会在你咽气那天改写它。</div>
+      <div class="end-lines" style="opacity:.72">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
       <div class="tb-rank" style="margin-top:18px">${r.name}</div>
       <div class="tb-merit">${r.note} · 道行 ${life.daoOf(state)}</div>
       <div class="panel-text" style="margin-top:14px">
@@ -4140,6 +4144,10 @@ function bindTrib() {
   const again = document.getElementById('again');
   if (again) {
     again.addEventListener('click', () => {
+      // 从渡劫页直接重入轮回：这一世就此收场，图鉴在这里记唯一一条。
+      if (l.tribulation) {
+        life.recordEnding(state, life.endingOf(state, !!l.tribulation.ok).key);
+      }
       life.writeRelic(state);
       localStorage.removeItem(SAVE_KEY);
       location.href = './index.html?intro=1'; // 重来一世：从入场动画重新开始
@@ -4171,6 +4179,7 @@ function bindTrib() {
       if (o.years) life.spend(state, o.years);
       TRIB.answers.push({ q: q.q, a: o.t, note: o.note, from: q.from });
       TRIB.step += 1;
+      l.flags.tribStarted = 1; // 上过台：答完三问未引雷也不算「没上台」（D3）
       life.log(state, 'deed', `渡劫台上，你被问「${q.q}」，答「${o.t}」。`);
       save();
       syncHud();
@@ -4222,7 +4231,6 @@ function bindTrib() {
     if (Math.random() < rate) {
       state.tribulation = { ok: true, rate, retried: !!l.flags.tribRetryUsed };
       l.tribBoost = 0;
-      codex.record(state, 'endings', life.endingOf(state, true).key);
       life.log(state, 'deed', `第 ${l.year} 年，你渡过了天劫。雷声散了。`);
       save();
       syncHud();
@@ -4233,7 +4241,6 @@ function bindTrib() {
       ], () => openPanel('tribulation'));
     } else if (qiyun) {
       state.tribulation = { ok: true, rate, saved: true, retried: !!l.flags.tribRetryUsed };
-      codex.record(state, 'endings', life.endingOf(state, true).key);
       life.log(state, 'omen', '一道紫气护住了你——「气运」救了你一次。');
       save();
       syncHud();
@@ -4245,7 +4252,8 @@ function bindTrib() {
     } else {
       state.tribulation = { ok: false, rate };
       l.tribBoost = 0;
-      codex.record(state, 'endings', 'thunder');
+      // 图鉴不在这里记「雷」：失败还能再站一次，等真的定局（死亡/重入轮回）再记，
+      // 否则同一世会先记「雷」、重试成功再记一条（D3/D8）。
       // 替身符 / 固元丹 / 镇魂符：有东西替你挡了一下，挡完它就没了
       if ((l.guard || 0) > 0) {
         l.guard -= 1;
@@ -6490,35 +6498,47 @@ function showDeath() {
   const l = life.ensure(state);
   codex.finishLife(state); // 一世走完：按 seed 防重地累计年数，走哪条路都记
   if (life.flagOf(state, 'departed')) {
-    codex.record(state, 'endings', 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
+    life.recordEnding(state, 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
+    save();
     return showDeparture();
   }
-  // 第十二类「传」：没上台、寿终，且有人接着活（收徒出师或 q2_34 写下来）。
-  const heir = !l.tribulation && l.year >= (l.span || 0) ? life.heirEnding(state) : null;
-  if (heir) codex.record(state, 'endings', 'heir');
+  // T3 大限结算：这里才判定最终结局并写图鉴。
+  // 井/灯是 69/74-75 岁的旗标，必须等到这一刻才算数（D1）；
+  // 答完三问未引雷也记过 tribStarted，不再被当成「没上台」误判「传」（D3）。
+  const death = life.settleDeath(state);
+  save(); // 落盘 endingRecorded：同一世重开大限页不再重复记图鉴
+  const ending = death.kind === 'ending' ? death : null;
+  const heir = death.kind === 'heir' ? death : null;
+  const title = heir ? '大限 · 传' : ending ? `大限 · ${ending.title}` : l.deathNote ? '身死' : '大限';
+  const seal = heir ? '传' : ending ? ending.title : '终';
+  const body = l.deathNote || (ending
+    ? `第 ${l.year} 年。腊月。你死在山上。`
+    : death.kind === 'unfinished'
+    ? `第 ${l.year} 年。腊月。你上了渡劫台，三问答完，雷没有落。`
+    : `第 ${l.year} 年。腊月。你死在山上，没有渡劫。`);
   const r = life.rankOf(state);
   const cheer = life.EPITAPH_POOL[Math.floor(Math.random() * life.EPITAPH_POOL.length)];
   panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final">
     ${cgBanner('death', 180)}
     <div class="lx-sheet-head">
       <div>
-        <h2 class="lx-sheet-title">${heir ? '大限 · 传' : l.deathNote ? '身死' : '大限'}</h2>
+        <h2 class="lx-sheet-title">${title}</h2>
         <span class="lx-sheet-sub">第 ${l.year} 年 · ${r.name} · 享年 ${l.year}</span>
       </div>
-      <div class="lx-seal">${heir ? '传' : '终'}</div>
+      <div class="lx-seal">${seal}</div>
     </div>
-    <div class="ev-body lx-card-body">${l.deathNote || `第 ${l.year} 年。腊月。你死在山上，没有渡劫。`}</div>
+    <div class="ev-body lx-card-body">${body}</div>
     ${
-      heir
-        ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">传</div>
-            <div class="end-lines">${heir.lines.map((x) => `<p>${x}</p>`).join('')}</div></div>`
+      heir || ending
+        ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">${heir ? '传' : ending.title}</div>
+            <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div></div>`
         : ''
     }
-    ${life.actOf(state).n < 4 || !l.story.seen.s13_truth
+    ${!ending && (life.actOf(state).n < 4 || !l.story.seen.s13_truth)
       ? `<div class="panel-text" style="opacity:.66">故事停在第${
           '一二三四'[life.actOf(state).n - 1]
         }幕。台上，你终究没有上去。</div>`
-      : l.story.flags.resolve === 'up'
+      : !ending && l.story.flags.resolve === 'up'
       ? '<div class="panel-text" style="opacity:.66">你说过要上去的。后来一直没上去。</div>'
       : ''}
     <div class="end-sec" style="--d:.05s"><div class="bio-line">${life.bioLine(state)}</div></div>
