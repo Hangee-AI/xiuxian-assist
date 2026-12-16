@@ -174,7 +174,9 @@ summary: svgs=9 failures=0
   - `sha256.txt`
 - push 记录：见下方「push 记录」（token 只用于本次 push 调用，未写入任何文件/报告/`.git/config`/日志）。
 
-**push 记录**：待执行后如实补记。
+**push 记录（如实记录，未自动重试）**：尝试 `git push <token-url> deliver/H-04C:refs/heads/deliver/H-04C` 失败，返回：
+`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` / `The requested URL returned error: 403`（exit 128）。按任务要求 **403 即停，不重试**；token 仅用于本次 push 调用，未写入任何文件、报告、`.git/config` 或磁盘日志，已从输出中脱敏。请 lead 核对 token 的 `Contents: write` 权限或改用有写权限的凭据后，从共享盘 `H-04C/H-04C.bundle` 推送：
+`git fetch /trae/shared/agv2_e15135d0fa62c74c826e680ef039b5451927c42d/H-04C/H-04C.bundle deliver/H-04C:deliver/H-04C && git push origin deliver/H-04C`
 
 ## 9. 待 lead 定
 
