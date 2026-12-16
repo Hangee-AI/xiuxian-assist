@@ -611,7 +611,7 @@ section('扩展包接线 / id 前缀', () => {
     { file: 'src/data_mind_ext4.js', prefix: /^mx4_/, list: MINDS_EXT4, wired: mindSet, kind: '心事' },
     { file: 'src/data_events_ext8.js', prefix: /^a2e8_/, list: EVENTS_EXT8, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext9.js', prefix: /^a2e9_/, list: EVENTS_EXT9, wired: eventSet, kind: '事件' },
-    { file: 'src/data_events_ext10.js', prefix: /^a2e10_/, list: EVENTS_EXT10, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext10.js', prefix: /^(a2e10_|e12_)/, list: EVENTS_EXT10, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext11.js', prefix: /^a2e11_/, list: EVENTS_EXT11, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext12.js', prefix: /^a2e12_/, list: EVENTS_EXT12, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext13.js', prefix: /^a2e13_/, list: EVENTS_EXT13, wired: eventSet, kind: '事件' },
