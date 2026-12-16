@@ -23,6 +23,8 @@ import {
   findKeyConflict, DIGIT_COUNT,
 } from './settings.js';
 const REALM_NAMES = ['练气', '筑基', '金丹', '元婴', '化神'];
+/* J-00E：标题页首次提示单独记在小键里，不碰主存档 lingxu.save.v1。 */
+const YUJIAN_HINT_KEY = 'lingxu.hint.yujian.v1';
 
 const panelRoot = document.getElementById('panel-root');
 const introEl = document.getElementById('intro');
@@ -580,7 +582,8 @@ function openSettings() {
 
 /* ---------------------------- 说明 ---------------------------- */
 /* 买断制网页游戏，说明书只讲三件常被问的事：存哪里、会不会上传、多大的孩子能玩。 */
-function openAbout() {
+function openAbout(opts = {}) {
+  const appendixOpen = !!(opts && opts.appendix);
   showPanel({
     title: '说明',
     body: `
@@ -589,12 +592,15 @@ function openAbout() {
         <div class="set-row"><div><span class="sr-name">存档</span><span class="sr-note">只写在本机浏览器，不上传。换设备或清缓存前，去「命簿 → 带走命簿」存一份 JSON，到新设备「接回命簿」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">含打斗、生死与旧伤情节，建议十二岁以上。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」与「剑狱残卷」收在本页附录，共用本机进度、不动命簿。</span></div></div>
         <div class="set-row" style="display:block">
-          <details class="about-appendix">
-            <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">风回原 2D 已冻结、主入口隐藏；剑狱残卷作为独立附录不主推，保留直达。</span></summary>
-            <p class="sr-note" style="margin:8px 0 10px">剑狱一趟一年，回山会落账（剑意 / 旧伤 / 回声）；风回原不耗寿元，仅保留直达地址 <code>./petal2d.html</code>。</p>
-            <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
+          <details class="about-appendix"${appendixOpen ? ' open' : ''}>
+            <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">云游 · 御剑与剑狱残卷保留直达；风回原 2D 已冻结。</span></summary>
+            <div class="about-links">
+              <a class="btn ghost" id="about-yujian" href="./yujian.html">云游 · 御剑（附录）</a>
+              <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
+            </div>
+            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可进后山秘境；剑狱一趟一年、回山落账；二者进度分开记在本机，不动命簿。风回原仅保留直达 <code>./petal2d.html</code>。</p>
           </details>
         </div>
       </div>
@@ -613,7 +619,7 @@ function openCredits() {
         <div class="cr-rows">
           <div><span>制作</span><b>灵墟项目组</b></div>
           <div><span>引擎</span><b>原生 JS · three.js（后山秘境）</b></div>
-          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 剑狱（附录）</b></div>
+          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
@@ -750,6 +756,24 @@ function startFirstRun() {
   }, 200);
 }
 
+/* J-00E：首次进标题页提示一次「云游 · 御剑」已在附录；关掉或下次进入都不再出现。 */
+function setupYujianHint() {
+  const hint = document.getElementById('title-yujian-hint');
+  if (!hint) return;
+  let seen = false;
+  try { seen = !!localStorage.getItem(YUJIAN_HINT_KEY); } catch { /* 隐私模式按首次处理 */ }
+  if (seen) return;
+  hint.hidden = false;
+  try { localStorage.setItem(YUJIAN_HINT_KEY, '1'); } catch { /* 写不进就只在本页提示 */ }
+  document.getElementById('title-yujian-open')?.addEventListener('click', () => {
+    hint.hidden = true;
+    openAbout({ appendix: true });
+  });
+  document.getElementById('title-yujian-close')?.addEventListener('click', () => {
+    hint.hidden = true;
+  });
+}
+
 /* ---------------------------- 启动 ---------------------------- */
 function boot() {
   const bootSettings = readSettings();
@@ -822,8 +846,9 @@ function boot() {
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
   document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
-  document.getElementById('menu-about')?.addEventListener('click', openAbout);
+  document.getElementById('menu-about')?.addEventListener('click', () => openAbout());
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
+  setupYujianHint();
 
   let autostart = false;
   try {

@@ -40,6 +40,30 @@
         color: rgba(217, 211, 198, .5); }
       @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
       @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
+      /* J-00E：云游 · 御剑首次提示（只出现一次、可关闭；与主菜单同一套字色，不抢主入口） */
+      .title-hint { display: flex; align-items: center; gap: 2px; width: min(470px, 100%);
+        margin-top: 8px; padding: 0 0 0 12px; border-left: 2px solid rgba(232, 201, 138, .32);
+        background: linear-gradient(90deg, rgba(232, 201, 138, .06), transparent 82%);
+        animation: titleHintIn 520ms ease both; }
+      .title-hint[hidden] { display: none; }
+      @keyframes titleHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      .title-hint .th-open { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none;
+        color: rgba(232, 201, 138, .68); font-family: var(--serif); font-size: 11.5px; line-height: 1.5;
+        letter-spacing: .12em; text-align: left; cursor: pointer; }
+      .title-hint .th-open:hover { color: var(--gold-hi); }
+      .title-hint .th-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; border: 0;
+        background: none; color: rgba(217, 211, 198, .42); font-size: 16px; line-height: 1; cursor: pointer; }
+      .title-hint .th-close:hover { color: var(--gold-hi); }
+      /* 说明 → 附录：云游 · 御剑与剑狱并排，和既有按钮同款 */
+      .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .about-links .btn { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center;
+        text-align: center; text-decoration: none; }
+      .about-appendix summary { cursor: pointer; padding: 6px 0; }
+      @media (max-width: 640px) {
+        .title-hint { width: 100%; }
+        .about-links .btn { flex: 1 1 100%; }
+        .about-appendix summary { min-height: 44px; }
+      }
       /* K-11：标题页面板正文抬到 16px 起（style.css 里是 14px×系数，这里用更高特异性覆盖） */
       #panel-root .panel-body { font-size: calc(16px * var(--panel-fs, 1)); line-height: 1.85; }
       /* K-28：字号三档（标准 / 大 / 特大）；实际值由 settings.js 写成 --panel-fs */
@@ -64,6 +88,8 @@
       html[data-contrast="high"] .title-item .ti-cn,
       html[data-contrast="high"] .title-item .ti-en,
       html[data-contrast="high"] .title-quick,
+      html[data-contrast="high"] .title-hint .th-open,
+      html[data-contrast="high"] .title-hint .th-close,
       html[data-contrast="high"] .title-save,
       html[data-contrast="high"] .title-save .ts-text,
       html[data-contrast="high"] .title-keys,
@@ -209,6 +235,11 @@
             <button type="button" id="menu-settings">设置</button>
             <button type="button" id="menu-about">说明</button>
             <button type="button" id="menu-credits">制作名单</button>
+          </div>
+
+          <div class="title-hint" id="title-yujian-hint" hidden role="status" aria-live="polite">
+            <button type="button" class="th-open" id="title-yujian-open">云游 · 御剑已收入「说明 → 附录」· 点此查看</button>
+            <button type="button" class="th-close" id="title-yujian-close" aria-label="关闭这条提示">×</button>
           </div>
 
           <div class="title-save">

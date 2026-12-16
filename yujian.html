@@ -297,10 +297,11 @@
     .brand-mod { font-size: 12px; }
     .brand-sub { display: none; }
     #zone-pill { font-size: 10.5px; margin-top: 2px; padding: 4px 8px; }
-    .top-right { gap: 6px; }
-    .hud { font-size: 10.5px; padding: 6px 8px; gap: 5px; }
+    .top-right { align-items: stretch; flex: 1 1 100%; gap: 6px; }
+    .hud { align-self: flex-start; font-size: 10.5px; padding: 6px 8px; gap: 5px; }
     .hud b { font-size: 11.5px; }
-    .tbtn { padding: 7px 8px; font-size: 10.5px; letter-spacing: .06em; gap: 4px; }
+    .top-actions { justify-content: flex-start; gap: 6px; }
+    .tbtn { min-height: 44px; min-width: 44px; padding: 0 10px; justify-content: center; font-size: 10.5px; letter-spacing: .06em; gap: 4px; }
     .tbtn .tb-n { display: none; }
     #hint { display: none; }
     #hint .hint-m { display: inline; }
@@ -309,12 +310,13 @@
     .energy-wrap { justify-content: space-between; }
     .energy-bar { max-width: none; flex: 1; }
     #skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-    .sk { min-width: 0; padding: 6px 2px 5px; gap: 2px; border-radius: 5px; }
+    .sk { min-width: 0; min-height: 44px; padding: 4px 2px; gap: 2px; border-radius: 5px; }
     .sk .sk-key { font-size: 8px; padding: 0 3px; }
     .sk .sk-name { font-size: 9.5px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .sk.need .sk-name::after { content: ""; }
     .sk .sk-cd { font-size: 12px; }
-    #prompt { bottom: 148px; font-size: 11.5px; padding: 8px 12px; }
+    #prompt { bottom: 148px; min-height: 44px; font-size: 11.5px; padding: 8px 12px; }
+    .j-close { min-height: 44px; min-width: 44px; }
     #toast { top: 84px; font-size: 11px; padding: 7px 12px; }
     #card { padding: 14px 16px; }
     #card-title { font-size: 18px; }
@@ -354,8 +356,8 @@
     <nav class="top-actions" aria-label="页面操作">
       <button class="tbtn" id="btn-journal" type="button">见闻册 <span class="tb-n">J</span></button>
       <button class="tbtn" id="btn-audio" type="button">音效 <span class="tb-n" id="audio-txt">开</span></button>
-      <a class="tbtn" href="./scenes.html?scene=map">回舆图</a>
-      <a class="tbtn" href="./index.html">回标题</a>
+      <a class="tbtn" id="btn-map" href="./scenes.html?scene=map" title="回舆图">回舆图</a>
+      <a class="tbtn" id="btn-title" href="./index.html" title="回标题">回标题</a>
       <button class="tbtn" id="btn-restart" type="button">重开一程</button>
     </nav>
   </div>
