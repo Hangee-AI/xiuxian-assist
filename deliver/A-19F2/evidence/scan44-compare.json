@@ -1,0 +1,646 @@
+{
+ "baseline": {
+  "source": "local rebuild of 9fd68b6 (deliver/A-19F) served on 5411",
+  "totalSmall": 371,
+  "states": {
+   "title": {
+    "total": 8,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "scenes-map": {
+    "total": 31,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "scenes-firstrun": {
+    "total": 30,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "input",
+      "cls": "",
+      "id": "fr-name",
+      "size": "190x40",
+      "count": 1
+     }
+    ]
+   },
+   "scenes-fate-overlay": {
+    "total": 0,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:gate": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:alchemy": {
+    "total": 13,
+    "smallCount": 11,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "btn",
+      "id": "",
+      "size": "56x34",
+      "count": 7
+     },
+     {
+      "tag": "button",
+      "cls": "alch-tab",
+      "id": "",
+      "size": "154x42",
+      "count": 2
+     },
+     {
+      "tag": "button",
+      "cls": "btn",
+      "id": "",
+      "size": "126x34",
+      "count": 2
+     }
+    ]
+   },
+   "panel:sword": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:realm": {
+    "total": 7,
+    "smallCount": 5,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "realm-link",
+      "id": "realm-shijing",
+      "size": "130x20",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "realm-link",
+      "id": "realm-duel",
+      "size": "168x20",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "realm-link",
+      "id": "realm-mat",
+      "size": "117x20",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "realm-link",
+      "id": "realm-dungeon",
+      "size": "117x20",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "realm-link",
+      "id": "realm-petal",
+      "size": "126x20",
+      "count": 1
+     }
+    ]
+   },
+   "panel:tribulation": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:library": {
+    "total": 6,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:forest": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:bio": {
+    "total": 6,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:fate": {
+    "total": 7,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:seclude": {
+    "total": 9,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "input",
+      "cls": "",
+      "id": "sec-custom",
+      "size": "92x33",
+      "count": 1
+     }
+    ]
+   },
+   "panel:craft": {
+    "total": 2,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "btn",
+      "id": "",
+      "size": "288x40",
+      "count": 1
+     }
+    ]
+   },
+   "panel:sect": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:cave": {
+    "total": 13,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:world": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:folk": {
+    "total": 18,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:mind": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:ledger": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:person": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:cast": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:jiazi": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:breakthrough": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:mount": {
+    "total": 4,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:archive": {
+    "total": 20,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:saves": {
+    "total": 14,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:codex": {
+    "total": 334,
+    "smallCount": 331,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "38x34",
+      "count": 317
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "46x34",
+      "count": 6
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "70x34",
+      "count": 4
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "58x34",
+      "count": 4
+     }
+    ]
+   },
+   "panel:diag": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:achievements": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:shop": {
+    "total": 23,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:fu": {
+    "total": 11,
+    "smallCount": 9,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "btn",
+      "id": "",
+      "size": "56x34",
+      "count": 7
+     },
+     {
+      "tag": "button",
+      "cls": "alch-tab",
+      "id": "",
+      "size": "154x42",
+      "count": 2
+     }
+    ]
+   },
+   "panel:fu-old": {
+    "total": 4,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "btn",
+      "id": "",
+      "size": "273x40",
+      "count": 1
+     }
+    ]
+   },
+   "panel:zhen": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:dsl": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:guide": {
+    "total": 15,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "shijing": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "yujian": {
+    "total": 11,
+    "smallCount": 11,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "sk",
+      "id": "",
+      "size": "71x36",
+      "count": 5
+     },
+     {
+      "tag": "a",
+      "cls": "tbtn",
+      "id": "",
+      "size": "51x27",
+      "count": 2
+     },
+     {
+      "tag": "button",
+      "cls": "tbtn",
+      "id": "btn-journal",
+      "size": "51x27",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "tbtn",
+      "id": "btn-audio",
+      "size": "40x27",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "tbtn",
+      "id": "btn-restart",
+      "size": "63x27",
+      "count": 1
+     },
+     {
+      "tag": "button",
+      "cls": "show",
+      "id": "prompt",
+      "size": "174x40",
+      "count": 1
+     }
+    ]
+   },
+   "panorama": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "dungeon": {
+    "total": 0,
+    "smallCount": 0,
+    "smallClasses": []
+   }
+  }
+ },
+ "after": {
+  "source": "deliver/A-19F2 (working tree) served on 5410",
+  "totalSmall": 333,
+  "states": {
+   "title": {
+    "total": 8,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "scenes-map": {
+    "total": 31,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "scenes-firstrun": {
+    "total": 30,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "input",
+      "cls": "",
+      "id": "fr-name",
+      "size": "190x40",
+      "count": 1
+     }
+    ]
+   },
+   "scenes-fate-overlay": {
+    "total": 0,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:gate": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:alchemy": {
+    "total": 13,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:sword": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:realm": {
+    "total": 7,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:tribulation": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:library": {
+    "total": 6,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:forest": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:bio": {
+    "total": 6,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:fate": {
+    "total": 7,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:seclude": {
+    "total": 9,
+    "smallCount": 1,
+    "smallClasses": [
+     {
+      "tag": "input",
+      "cls": "",
+      "id": "sec-custom",
+      "size": "92x33",
+      "count": 1
+     }
+    ]
+   },
+   "panel:craft": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:sect": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:cave": {
+    "total": 13,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:world": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:folk": {
+    "total": 18,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:mind": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:ledger": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:person": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:cast": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:jiazi": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:breakthrough": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:mount": {
+    "total": 4,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:archive": {
+    "total": 20,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:saves": {
+    "total": 14,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:codex": {
+    "total": 334,
+    "smallCount": 331,
+    "smallClasses": [
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "38x34",
+      "count": 317
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "46x34",
+      "count": 6
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "70x34",
+      "count": 4
+     },
+     {
+      "tag": "button",
+      "cls": "cx-item",
+      "id": "",
+      "size": "58x34",
+      "count": 4
+     }
+    ]
+   },
+   "panel:diag": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:achievements": {
+    "total": 2,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:shop": {
+    "total": 23,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:fu": {
+    "total": 11,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:fu-old": {
+    "total": 4,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:zhen": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:dsl": {
+    "total": 1,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panel:guide": {
+    "total": 15,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "shijing": {
+    "total": 5,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "yujian": {
+    "total": 11,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "panorama": {
+    "total": 3,
+    "smallCount": 0,
+    "smallClasses": []
+   },
+   "dungeon": {
+    "total": 0,
+    "smallCount": 0,
+    "smallClasses": []
+   }
+  }
+ }
+}
