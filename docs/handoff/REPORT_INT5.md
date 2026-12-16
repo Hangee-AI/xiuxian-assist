@@ -7,7 +7,7 @@
   1. A-19F2 `ef3db84`
   2. K-19S `bc73919`
   3. K-19T `df9420e`（增量，依赖 K-19S）
-- 合流后提交：`ff21e17`（A-19F2）→ `7b57998`（K-19S）→ `10bbe42`（K-19T）→ `8e0831b`（K-19T/H-03W 语义冲突修复）
+- 合流后提交：`ff21e17`（A-19F2）→ `7b57998`（K-19S）→ `10bbe42`（K-19T）→ `8e0831b`（K-19T/H-03W 语义冲突修复）→ 后续文档提交（本报告与 push 状态回填，运行时代码树不变）
 - 结论：三条分支按序全部合入；12 项门禁全部通过；完整构建链四步全部 exit 0，`release-check` 28/28 PASS；dist 151 文件 / 58.54 MiB（对比 K-19T 67 文件 / 54.04 MiB，增量来自 LX-INT4 已合入的 H-03W/H-04W 素材）；16 页探针无新增 console error，断网 `shijing`/`yujian`/`scenes` 均能打开且 0 console error；40 世节奏中位保持 113 卡 / 22,389 字 / 49.8 分钟 / 64.5 分钟。
 
 ---
@@ -172,7 +172,7 @@
 
 交付目录：`/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/LX-INT5/`
 
-- `deliver-LX-INT5.bundle`（含 `lingxu/integration` @ `8e0831b` 与 `deliver/A-19F2` @ `ef3db84`、`deliver/K-19S` @ `bc73919`、`deliver/K-19T` @ `df9420e`）
+- `deliver-LX-INT5.bundle`（含 `lingxu/integration`（HEAD 在 `8e0831b` 之上仅含文档回填提交，运行时代码树与 `8e0831b` 相同）与 `deliver/A-19F2` @ `ef3db84`、`deliver/K-19S` @ `bc73919`、`deliver/K-19T` @ `df9420e`）
 - `REPORT_INT5.md`（本文件）、`CONFLICTS5.md`
 - `build/` 四步构建日志与 `EXITS.txt`
 - `gates/` 12 项门禁原始日志
