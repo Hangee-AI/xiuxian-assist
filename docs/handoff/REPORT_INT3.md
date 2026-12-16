@@ -18,7 +18,7 @@
 | 输入 3 | `deliver/W4-QA` @ `6b12a18`（`3b9dda1` 文风抽检 + `66f6d5f` 报告/抽样 + `6b12a18` push 状态回填） |
 | 合入方式 | H-03W：`git merge --ff-only`；J-00E：`git merge --no-edit`（`da3a6f9`）；W4-QA：`git merge --no-edit`（`06921ab`） |
 | 冲突 | **0 文件**（详见 `CONFLICTS3.md`） |
-| 净变化 | **128 files changed, 1193 insertions(+), 287 deletions(-)**（相对 `46e25cf`） |
+| 净变化 | **128 files changed, 1193 insertions(+), 287 deletions(-)**（三条合入 `06921ab`，相对 `46e25cf`；另加本报告与 `CONFLICTS3.md` 两个文档） |
 | 文件构成 | H-03W 65 文件（含 60 张 `public/assets/scenes/resp/*` 派生图）；J-00E 4 文件；W4-QA 60 文件（55 个 `src/data_*.js` + `src/life.js` + `VOICE.md` + 3 文档）；`index.html` 由 H-03W 与 J-00E 两侧自动合并为并集 |
 
 - 祖先关系：`46e25cf` ← `7000261`（H-03W 直系）；J-00E 与 H-03W 均以 `46e25cf` 为父；W4-QA 以 `407ec1b`（W4-TXT）为基点，`407ec1b..46e25cf` 仅 LX-INT2 文档改动（`CONFLICTS.md`、`REPORT_INT2.md`），与 W4-QA 文件无交集。
@@ -104,7 +104,9 @@
 
 ## 5. Pass-2（干净 clone 复跑）
 
-（见交付后回填）
+- 复跑源：本交付 bundle `deliver-LX-INT3.bundle`，克隆到 `/tmp/lxint3-pass2`，检出 `lingxu/integration` @ `ce58d16`；工作区无未跟踪/残留文件。
+- 全门禁与主仓库逐项一致：`node --check` 5 files OK；`validate-content` exit 0 / ERROR 0 / WARN 2；`test-ledger` 222/0；`test-duel` 115/0；`test-alchemy` 125/0；`test-shijing` 125/0；`test-fates` 87/0；`test-codex` 80/0；`test-actions` 75/0；`test-first-hour` 88/0/1；`test-endings` 41/0；`test-save` 15/0；`check-chain` exit 0。
+- `sim-pace.mjs --runs=40`：逐世 TSV 与主仓库 md5 完全相同（`f0d556b336154898dc235ecdb3b9cb3b`），中位 113 卡 / 20,205 字 / 纯阅读 44.9 分钟 / 含决策 59.6 分钟（公式口径 60.0）一致，确认不是沙箱残留。
 
 ---
 
@@ -122,4 +124,6 @@
 
 ## 7. push 状态
 
-（见交付后回填）
+- 已按约定尝试一次 `git push https://github.com/Hangee-AI/xiuxian-assist.git lingxu/integration:refs/heads/lingxu/integration`（token 仅作为进程环境变量传给临时 `GIT_ASKPASS` 脚本，未写入任何文件 / 报告 / `.git/config` / 日志，脚本用后即删），失败并停手，未重试。
+- 原始错误：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` + `The requested URL returned error: 403`（exit 128）。
+- 本地 `lingxu/integration` 已含最终提交与交付 bundle；待 lead 确认仓库写入权限后，在仓库内执行 `git push origin lingxu/integration` 即可。
