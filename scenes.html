@@ -194,8 +194,7 @@
       body.first-run #opening,
       body.first-run #year-result,
       body.first-run #gal-btn,
-      body.first-run #life-bar,
-      body.first-run #walk-out { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+      body.first-run #life-bar { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
       #first-run, #first-run-next {
         position: fixed; inset: 0; z-index: 28; display: flex;
         align-items: center; justify-content: center; padding: 22px;
@@ -1199,14 +1198,6 @@
       .mat b { font-weight: 400; font-size: 11.5px; color: rgba(242, 223, 178, 0.86); letter-spacing: 0.08em; }
       .mat em { font-style: normal; font-size: 10.5px; color: rgba(233, 226, 208, 0.45); }
       /* NPC 立绘列（对话面板） */
-      /* 非舆图的 2D 场景：左上角回舆图 */
-      #walk-out { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9;
-        font-family: var(--sans); font-size: 12px; letter-spacing: .18em; cursor: pointer;
-        padding: 9px 20px; border-radius: 2px; border: 1px solid rgba(232,201,138,.42);
-        color: #f3e6c6; background: rgba(10,13,19,.78); backdrop-filter: blur(2px); }
-      #walk-out:hover { border-color: rgba(232,201,138,.8); background: rgba(18,22,30,.9); }
-      #walk-out[hidden] { display: none; }
-      #walk-out small { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .12em; color: rgba(232,201,138,.55); }
 
       /* 舆图底栏：今年做什么（把"等沙漏"变成"自己决定"） */
       #map-dock { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 10;
@@ -1261,34 +1252,16 @@
       #dock-next.urgent span { color: #f0c4b2; }
       #dock-next.urgent small { color: rgba(224,160,138,.94); }
       @media (max-width: 900px) { #dock-next { width: 168px; max-width: 30vw; } }
-      #btn-year { cursor: pointer; padding: 9px 18px; border-radius: 2px; font: inherit; font-size: 12.5px;
-        letter-spacing: .16em; color: #14181f; border: 0; white-space: nowrap;
-        background: linear-gradient(180deg, #f3dcac, #ddba7c); }
-      /* 出门走走原来固定在屏幕底部，现在挪进底栏里当一个普通按钮 */
-      #map-dock #walk-out { position: static; transform: none; left: auto; bottom: auto;
-        padding: 9px 14px; font-size: 11.5px; letter-spacing: .12em; white-space: nowrap; }
-      #btn-year:hover { filter: brightness(1.07); }
       /* 面板开着的时候，底栏让位（否则会压住面板底部的按钮） */
       body:has(#panel-root.open) #map-dock { opacity: 0; pointer-events: none; transition: opacity .2s; }
-      #btn-year:active { transform: translateY(1px); }
-      #btn-year small { display: block; margin-top: 1px; font-size: 9.5px; letter-spacing: .08em; color: rgba(20,24,31,.62); }
-      /* 第一次下剑狱：只在舆图上、只在这一世还没进过时出现 */
-      #dock-dungeon { cursor: pointer; padding: 9px 16px; border-radius: 2px; font: inherit; font-size: 12px;
-        letter-spacing: .12em; white-space: nowrap; color: #f3e2bb;
-        border: 1px solid rgba(232,201,138,.5); background: rgba(12,15,22,.82);
-        box-shadow: inset 0 0 18px rgba(232,201,138,.06); }
-      #dock-dungeon:hover { border-color: rgba(240,214,158,.85); color: #ffecc4; background: rgba(22,26,34,.92); }
-      #dock-dungeon small { display: block; margin-top: 1px; font-size: 9.5px; letter-spacing: .1em; color: rgba(232,201,138,.6); }
-      #dock-dungeon[hidden] { display: none; }
       @media (max-width: 820px) {
-        /* 820 而不是 760：768 平板实测底栏一行放不下（出门走走被切在屏幕外），一起折行 */
+        /* 820 而不是 760：768 平板实测底栏一行放不下，一起折行 */
         #map-dock { flex-wrap: wrap; justify-content: center; width: 96vw; max-width: 96vw; gap: 6px; }
         #map-dock .dock-card { flex: 1 1 100%; justify-content: center; padding: 6px 10px; gap: 8px; min-width: 0; }
         #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; padding-right: 50px; min-width: 0; }
-        #btn-year, #dock-dungeon, #dock-guide { flex: 1 1 0; padding: 8px 10px; }
+        #dock-guide { flex: 1 1 0; padding: 8px 10px; }
         #dock-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
         .dock-act { min-height: 42px; padding: 6px 4px; }
-        #map-dock #walk-out { flex: 1 1 100%; }
         /* 练气/寿元顶栏已经写过一遍：窄屏把这一格让给「下一步」，别被省略成「去丹…」 */
         #map-dock .dock-card > :nth-child(1),
         #map-dock .dock-card > :nth-child(2) { display: none; }
@@ -2616,7 +2589,7 @@
       html.embed body::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
         background: radial-gradient(95% 85% at 50% 42%, rgba(6, 9, 13, 0.42), rgba(4, 6, 9, 0.80)); }
       html.embed #hud, html.embed #vitalcard, html.embed #people-rail, html.embed #people-toggle,
-      html.embed #stage, html.embed #back-map, html.embed #map-dock, html.embed #walk-out,
+      html.embed #stage, html.embed #back-map, html.embed #map-dock,
       html.embed #dock-next, html.embed #prompt, html.embed #nav, html.embed #opening,
       html.embed #mind-call, html.embed #year-result, html.embed #grade, html.embed #you-layer { display: none !important; }
       html.embed #panel-root { background: transparent; }
@@ -2632,7 +2605,7 @@
          实测 390 宽时胶囊只有 23px、木牌 20px、侧边抽屉把手 22px，
          手指点不准。这里只抬高度/命中区，不动字号、配色和间距。 */
       #hud-btns button, #hud-more button, .btn, .tab, .bh-bag, .ar-test,
-      #btn-year, #dock-dungeon, #dock-guide, .dock-act, #walk-out, #back-map,
+      #dock-guide, .dock-act, #back-map,
       .pp-gift, .pr-item, .bio-fold > summary, .fr-go, .dir, .scroll,
       #opening-steps button {
         min-height: 40px; }
@@ -3162,6 +3135,10 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .ev-legacy-note { margin: 8px 0 2px; padding: 6px 9px; border-left: 2px solid rgba(201, 168, 106, .5);
         background: rgba(201, 168, 106, .06); font-size: 10.5px; line-height: 1.6;
         color: rgba(226, 217, 200, .58); }
+      .realm-appendix { margin-top: 16px; }
+      .realm-appendix .ap-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+      .realm-appendix .realm-links { margin-top: 0; }
+      .realm-appendix .realm-link[hidden] { display: none; }
       @media (max-width: 560px) {
         .g12-legacy-banner { align-items: stretch; }
         .g12-legacy-banner .btn { width: 100%; min-height: 40px; }
@@ -3299,7 +3276,6 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b>休养</b><small>气血</small></button>
       </div>
       <button id="dock-guide" hidden>入门</button>
-      <button id="dock-dungeon" hidden>入剑狱<small>残卷 · 一趟一年</small></button>
     </div>
 
     <div id="stage"><div id="bg" class="empty" aria-hidden="true"></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>

@@ -421,6 +421,17 @@
     </div>
 
     <div id="rotate" aria-hidden="true"><b>⟳</b><span>横过来，风才顺</span><small>这一页是横着飞的</small></div>
-    <script type="module" src="./petal2d.js"></script>
+    <style>#boot-fallback[hidden]{display:none!important}</style>
+    <div id="boot-fallback" hidden style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#06090d;color:#e8c98a;font-family:serif;text-align:center;padding:24px">
+      <p style="margin:0;font-size:15px;line-height:1.8">风回原这一页没有加载出来。<br>这一页已冻结保留，不在主线；先回主线继续你的命簿。</p>
+      <a href="./scenes.html?scene=realm" style="padding:9px 18px;border:1px solid rgba(201,168,106,.5);border-radius:4px;color:#f0e3c6;text-decoration:none">回主线</a>
+    </div>
+    <script>
+      window.__lxPetalBootFail = function () {
+        var el = document.getElementById('boot-fallback');
+        if (el) el.hidden = false;
+      };
+    </script>
+    <script type="module" src="./petal2d.js" onerror="__lxPetalBootFail()"></script>
   </body>
 </html>

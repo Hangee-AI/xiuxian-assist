@@ -585,11 +585,18 @@ function openAbout() {
     title: '说明',
     body: `
       <div class="set-rows">
-        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 v1.0</span></div></div>
+        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 v0.2.1</span></div></div>
         <div class="set-row"><div><span class="sr-name">存档</span><span class="sr-note">只写在本机浏览器，不上传。换设备或清缓存前，去「命簿 → 带走命簿」存一份 JSON，到新设备「接回命簿」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">含打斗、生死与旧伤情节，建议十二岁以上。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">标题页「后山秘境」与游戏内「更多 → 后山秘境」：后山五处实景（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵）由代码现场搭出，和命簿共用同一份存档；每一处看过的景都记进同一本账。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档。</span></div></div>
+        <div class="set-row" style="display:block">
+          <details class="about-appendix">
+            <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">风回原 2D 已冻结、主入口隐藏；剑狱残卷作为独立附录不主推，保留直达。</span></summary>
+            <p class="sr-note" style="margin:8px 0 10px">剑狱一趟一年，回山会落账（剑意 / 旧伤 / 回声）；风回原不耗寿元，仅保留直达地址 <code>./petal2d.html</code>。</p>
+            <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
+          </details>
+        </div>
       </div>
       <p class="set-note">页面打不开、图不出来，先按 Ctrl+F5 强刷一次；多数是浏览器留了旧缓存。</p>`,
   });
@@ -605,8 +612,8 @@ function openCredits() {
         <p class="cr-sub">一世一簿 · 因果自记</p>
         <div class="cr-rows">
           <div><span>制作</span><b>灵墟项目组</b></div>
-          <div><span>引擎</span><b>原生 JS · three.js（后山秘境、剑狱）</b></div>
-          <div><span>场景</span><b>山门 · 舆图 · 后山秘境 · 心渊 · 剑狱 · 烬灯</b></div>
+          <div><span>引擎</span><b>原生 JS · three.js（后山秘境）</b></div>
+          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
@@ -802,15 +809,8 @@ function boot() {
     startFirstRun();
   });
 
-  /* 剑狱已迁出后山秘境，作为标题页就能进的独立 2D 模式；
+  /* 剑狱已降级为独立附录：不在标题页主入口露出，只有「说明 → 附录」与直达 URL 可进；
      剑狱自己的 lx_meta 与试炼印记照常记录，离开时可回到本页。 */
-  document.getElementById('menu-dungeon')?.addEventListener('click', () => {
-    introEl?.classList.add('gone');
-    flushSaveFromDisk();
-    window.setTimeout(() => {
-      location.href = './dungeon.html?from=index';
-    }, 380);
-  });
   /* 后山秘境：纯代码程序化的五处实景，独立成页；与主游戏共用同一份命簿。 */
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
     introEl?.classList.add('gone');

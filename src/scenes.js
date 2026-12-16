@@ -81,8 +81,6 @@ const SCENES = {
       { x: 28.5, y: 52, label: '炼丹房', act: 'alchemy', plaque: true },
       { x: 48.7, y: 41.8, label: '剑冢', act: 'sword', plaque: true },
       { x: 57.5, y: 22, label: '后山秘境', act: 'realm', plaque: true },
-      // 剑狱走过头一趟以后，舆图上自己长出残卷入口；首趟仍走底栏直达。
-      { x: 53, y: 33, label: '残卷 · 剑狱', act: 'dungeon', afterFirstDungeon: true },
       { x: 78, y: 13, label: '渡劫台', act: 'tribulation', plaque: true },
       { x: 9, y: 84, label: '外围迷雾森林', act: 'forest', plaque: true },
       { x: 88, y: 77, label: '洞府 · 你的地方', act: 'cave', plaque: true },
@@ -137,8 +135,6 @@ const SCENES = {
       { x: 50, y: 58, label: '推门而入', act: 'realm' },
       /* 后山三界门径是另一套 3D 试炼，别让人先绕进秘境面板才找得到入口。 */
       { x: 74, y: 30, label: '后山 · 三界门径', act: 'backhill' },
-      /* 2D 剑狱残卷就在这一页里展开，不另开标签页。 */
-      { x: 39, y: 74, label: '残卷 · 剑狱', act: 'dungeon' },
       { x: 24, y: 29, label: '门 · 半开着', act: 'look', id: 'realm_door', text: '门半开着，门内没有光，却看得见东西。你伸手试了试风——风是往里吹的。' },
       { x: 77, y: 76, label: '石阶 · 没有落灰', act: 'look', id: 'realm_step', text: '石阶很旧，却一点灰也没有。像每天都有人走，可你没看见人。' },
     ],
@@ -914,14 +910,6 @@ function updateDock() {
       ? `${a ? a.name : ''} · 推荐：${rec.hint}`
       : (a ? `${a.name} · ${a.sub}` : '');
   });
-  // 头十年最容易漏掉后山：测完灵根、还没下过剑狱时，把残卷入口直接摆在舆图底栏。
-  // 只在这一世第一趟之前出现；走过后收回，仍旧从「后山秘境」里的残卷点进。
-  const dg = document.getElementById('dock-dungeon');
-  if (dg) {
-    const l = life.ensure(state);
-    const firstRun = !(l.dungeon && l.dungeon.runs > 0);
-    dg.hidden = !(state.spirit && state.spirit.purity && firstRun && cur === 'map');
-  }
   if (nl) nl.textContent = nx.label;
   if (ns) ns.textContent = nx.sub || '';
   if (box) box.classList.toggle('urgent', !!nx.urgent);
@@ -1838,15 +1826,12 @@ function renderScene(id, quiet = false) {
       showPlaceholder(id);
     }
     const spotEls = [];
-    const dungeonRuns = Math.max(0, Number(state.life && state.life.dungeon && state.life.dungeon.runs) || 0);
     for (const s of sc.spots) {
       if (PORTAL_2D && s.act === 'backhill') continue;
       const el = document.createElement('button');
       const isEgg = s.act === 'look';
       // labRight：靠左上的人物卡会压住地名，这类点把牌子甩到右边
       el.className = 'spot' + (s.plaque ? ' plaque' : '') + (isEgg ? ' egg' : '') + (s.labRight ? ' lab-right' : '');
-      // 剑狱残卷：首趟之前不占舆图，走过头一趟才长出来
-      if (s.afterFirstDungeon && dungeonRuns === 0) el.style.display = 'none';
       if (isEgg && observe.seenAt(state, s.id || `look_${s.label || '某处'}`)) el.classList.add('seen');
       if (state.done[s.act]) el.classList.add('done');
       el.style.left = s.x + '%';
@@ -2082,11 +2067,6 @@ function onSpot(s, noFate) {
   // 后山三界门径：从这里直接进 3D 枢纽，不必先绕进秘境面板
   if (s.act === 'backhill') {
     openBackhill(true);
-    return;
-  }
-  // 2D 剑狱：同一页里铺开残卷，手机上也不会被新标签页拦掉
-  if (s.act === 'dungeon') {
-    openDungeon();
     return;
   }
   // 后山：甲子开窗时，潮汐与宗门常设试炼是两条路；窗闭着只走得成后者
@@ -3847,6 +3827,16 @@ function gateProgress() {
   };
 }
 
+/* 附录里的实验小游戏随发布就绪：没带上的按钮和折叠框直接收起，不留死入口。 */
+function syncRealmAppendix() {
+  const dg = document.getElementById('realm-dungeon');
+  if (dg) dg.hidden = dungeonReady !== true;
+  const pt = document.getElementById('realm-petal');
+  if (pt) pt.hidden = petalReady !== true;
+  const box = document.getElementById('realm-appendix');
+  if (box) box.hidden = dungeonReady === false && petalReady === false;
+}
+
 function panelRealm() {
   const run = realmMap.runOf(state);
   if (run) return realmMap.panel(state);
@@ -3871,14 +3861,6 @@ function panelRealm() {
   const hp = Math.round(vitals.hpOf(state));
   const hmax = vitals.hpMax(state);
   const weak = vitals.tooWeak(state);
-  /* 主版本三条路：推门 / 后山 / 退出。网页轻量版没有 3D 后山的 backhill.html
-     （hero.glb 这类单文件超过 Pages 的 25MB 上限），第二条也换成剑狱，
-     别让按钮点下去只弹一句"在完整版里"。 */
-  const sideDoor = PORTAL_2D || backhillReady === false
-    ? dungeonReady === false
-      ? ''
-      : '<button class="btn ghost" id="realm-dungeon">入剑狱</button>'
-    : '<button class="btn ghost" id="realm-backhill">入后山秘境（心渊 · 剑狱 · 烬灯）</button>';
   const swordHint =
     sword === 'duanshui'
       ? '断水在身：内殿只认两件信物。'
@@ -3938,13 +3920,11 @@ function panelRealm() {
     ${swordHint ? `<div class="panel-text" style="opacity:.66">${swordHint}</div>` : ''}
     <div class="realm-actions">
       <button class="btn gold" id="realm-go" ${weak ? 'disabled' : ''}>入秘境 · 推门（五年）</button>
-      ${sideDoor}
       <button class="btn ghost" data-close>退出</button>
     </div>
     <div class="realm-links">
       <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
-      <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>御风 · 风回原</button>
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
       <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
       <button class="realm-link" id="realm-mat">门边捡石头（一年）</button>
@@ -3952,11 +3932,21 @@ function panelRealm() {
     </div>
     ${itemList('realm')}
     <div class="panel-text" style="opacity:.5;font-size:12px">${shjLine}</div>
-    <div class="panel-text" style="opacity:.46;font-size:12px">${gateLine2}</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">每周最多带回灵石 ${WEEKLY_CAP.lingshi} · 悟 ${WEEKLY_CAP.wu}；本周已带回 灵石 ${aw.earnedLingshi} · 悟 ${aw.earnedWu}。</div>
-    <div class="panel-text" style="opacity:.4;font-size:12px">风回原：不耗寿元，只为松一口气。本周已带回 灵石 ${pw.earned.lingshi}/${pw.cap.lingshi} · 悟 ${pw.earned.wu}/${pw.cap.wu} · 见闻 ${pe.found}/${pe.total}${
-      pw.pending.lingshi + pw.pending.wu + pw.pending.herb + pw.pending.charm > 0 ? '（有一趟还没领）' : ''
-    }。</div>
+    ${dungeonReady === false && petalReady === false ? '' : `<details class="bio-fold realm-appendix" id="realm-appendix">
+      <summary><b>附录</b><span>剑狱残卷 · 风回原 2D（不在主线）</span><i>展开</i></summary>
+      <div class="ap-body">
+        <div class="panel-text" style="opacity:.56;font-size:12px">两个独立实验小游戏，不进主线流程：风回原 2D 已冻结；剑狱为独立附录，一趟一年、回山落账。</div>
+        <div class="realm-links">
+          <button class="realm-link" id="realm-dungeon"${dungeonReady === false ? ' hidden' : ''}>剑狱残卷 · 独立附录</button>
+          <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>风回原 2D · 冻结实验</button>
+        </div>
+        <div class="panel-text" style="opacity:.46;font-size:12px">${gateLine2}</div>
+        <div class="panel-text" style="opacity:.42;font-size:12px">风回原：不耗寿元，只为松一口气。本周已带回 灵石 ${pw.earned.lingshi}/${pw.cap.lingshi} · 悟 ${pw.earned.wu}/${pw.cap.wu} · 见闻 ${pe.found}/${pe.total}${
+          pw.pending.lingshi + pw.pending.wu + pw.pending.herb + pw.pending.charm > 0 ? '（有一趟还没领）' : ''
+        }。</div>
+      </div>
+    </details>`}
   `;
 }
 
@@ -4190,7 +4180,8 @@ function closeDungeonFrame() {
 
 function openDungeon() {
   if (dungeonReady === false) {
-    toast('剑狱残卷在完整版里；这一版还没带上。');
+    toast('剑狱残卷未随这一版发布 · 已回主线');
+    openPanel('realm');
     return;
   }
   if (dungeonFrame) return;
@@ -4246,7 +4237,8 @@ function requestPetalClose() {
 
 function openPetal() {
   if (petalReady === false) {
-    toast('风回原还没带到这一版里。');
+    toast('风回原未随这一版发布 · 已回主线');
+    openPanel('realm');
     return;
   }
   if (petalFrame) return;
@@ -4336,12 +4328,7 @@ function bindRealm() {
       openPanel('realm', { _raw: 1 });
     });
   }
-  // 后山秘境是 3D 三界门径的枢纽：新开一页并保留 opener，
-  // 回来时由后山那边 postMessage 通知这一页领挂账、刷新秘境面板，再自己关掉页签。
-  const backhillBtn = document.getElementById('realm-backhill');
-  if (backhillBtn) backhillBtn.addEventListener('click', openBackhill);
-  // 心渊是秘境里的独立 3D 小游戏：新开一页，不占外面的五年、不动外面的存档。
-  // 保留 opener 并带上 from=lingxu2d，回来时才不会跳进 3D 主城。
+  // 附录里的剑狱 / 风回原：同页 iframe 铺开，关窗回到秘境面板（主线）。
   const dungeonBtn = document.getElementById('realm-dungeon');
   if (dungeonBtn) dungeonBtn.addEventListener('click', openDungeon);
   const petalBtn = document.getElementById('realm-petal');
@@ -4429,7 +4416,7 @@ function panelTribulation() {
   const DAO_GATE = 150; // 距金丹（180）只差三十，才算"临门一脚"；早三十年能站上台，不用熬到八十岁
   const names = {
     gate: '宗门广场 · 测灵根',
-    alchemy: '炼丹房 · 炼一炉丹',
+    alchemy: '炼丹房 · 丹道 / 制符',
     sword: '剑冢 · 择一柄剑',
     realm: '后山秘境 · 寻信物',
     library: '藏经阁 · 抄一卷经',
@@ -7747,13 +7734,13 @@ if (!PORTAL_2D) {
 let dungeonReady = null;
 fetch('./dungeon.html', { cache: 'no-store' })
   .then((r) => (r.ok ? r.text() : ''))
-  .then((t) => { dungeonReady = /秘境 · 剑狱/.test(t); const b = document.getElementById('realm-dungeon'); if (b) b.hidden = !dungeonReady; })
-  .catch(() => { dungeonReady = false; });
+  .then((t) => { dungeonReady = /秘境 · 剑狱/.test(t); syncRealmAppendix(); })
+  .catch(() => { dungeonReady = false; syncRealmAppendix(); });
 let petalReady = null;
 fetch('./petal2d.html', { cache: 'no-store' })
   .then((r) => (r.ok ? r.text() : ''))
-  .then((t) => { petalReady = /风回原<\/title>/.test(t); const b = document.getElementById('realm-petal'); if (b) b.hidden = !petalReady; })
-  .catch(() => { petalReady = false; });
+  .then((t) => { petalReady = /风回原<\/title>/.test(t); syncRealmAppendix(); })
+  .catch(() => { petalReady = false; syncRealmAppendix(); });
 
 syncHud();
 // 心渊挂账可能是在另一个标签页里产生的：这一世打开时先领
@@ -7778,10 +7765,6 @@ document.getElementById('btn-archive')?.addEventListener('click', () => openPane
 document.getElementById('btn-guide')?.addEventListener('click', () => openPanel('guide'));
 document.getElementById('btn-guide-step')?.addEventListener('click', () => openPanel('guide'));
 document.getElementById('dock-guide')?.addEventListener('click', () => openPanel('guide'));
-document.getElementById('dock-dungeon')?.addEventListener('click', () => {
-  sfx('click');
-  openDungeon();
-});
 
 let ARCHIVE_VIEW = '';
 let ARCHIVE_CONFIRM = ''; // 面板内二次确认，不用原生 confirm（内置预览/无头环境会静默取消）
@@ -8586,7 +8569,7 @@ function panelGuide() {
     ${row('alchemy', '炼丹房 · 丹道 / 制符', '选方、投料、看四档火候，成丹或炸炉；丹能续命，符能护身。', 'alchemy')}
     ${row('sword', '剑冢 · 择一剑', '剑决定手上有几分力气。', 'sword')}
     ${row('realm', '后山秘境 · 寻信物', '门后九格，三年一次。带回的印记折进战力。', 'realm')}
-    <div class="panel-text" style="opacity:.8">后山秘境在舆图北边，出来带回信物与印记。剑狱是单独的一关，底栏「入剑狱」也能进；赢了带剑意回来，输了留一道旧伤，旧伤会拖慢闭关。剑狱一趟一年，进去前想清楚。</div>
+    <div class="panel-text" style="opacity:.8">后山秘境在舆图北边，出来带回信物与印记。剑狱残卷收在秘境面板的「附录」里（独立小游戏，不在主线）；赢了带剑意回来，输了留一道旧伤，旧伤会拖慢闭关。剑狱一趟一年，进去前想清楚。</div>
 
     <div class="panel-title" style="font-size:16px;margin-top:16px">二 · 斗法道具</div>
     <div class="panel-text" style="opacity:.8">遇兽用剑、符、丹；宗门大比每六年一次，对手有名有姓。浮层斗法里数字键放功法、空格普通剑击、Esc 退走；囊中物点一下就掷出去，护体挡点数，挡满才散。</div>
@@ -8600,7 +8583,7 @@ function panelGuide() {
     <div class="panel-text" style="opacity:.8">命簿记着你见过的人、欠下的账、没走完的路；跨世图鉴把每一世见过的名字留下。每一世都会死，死了翻命簿，下一世接着来。</div>
     <div class="craft-row"><div><b>命簿与账本</b><em>这一世见过谁、欠下什么，都被记着。</em></div><button class="btn ghost" data-guide-panel="bio">去翻命簿</button></div>
     <div class="craft-row"><div><b>存档</b><em>只留本机。换设备或清缓存前，务必「带走命簿」存一份 JSON。</em></div><button class="btn ghost" data-guide-panel="archive">去看存档</button></div>
-    <div class="panel-acts"><button class="btn ghost" data-guide-go="dungeon">入剑狱</button><button class="btn ghost" data-close>收起来（Esc）</button></div>`;
+    <div class="panel-acts"><button class="btn ghost" data-close>收起来（Esc）</button></div>`;
 }
 
 function bindGuide() {
@@ -8609,7 +8592,6 @@ function bindGuide() {
       const to = b.dataset.guideGo;
       closePanel();
       sfx('click');
-      if (to === 'dungeon') { openDungeon(); return; }
       fogTo(to, (SCENES[to] && SCENES[to].name) || '');
     });
   });
@@ -10076,7 +10058,7 @@ function panelBreakthrough() {
         : `<div class="panel-text" style="color:#e0a08a">余寿不够闭这一关：要 ${next.cost} 年，你只剩 ${left} 年，还差 ${
             next.cost - left
           } 年。闭关熬不出寿元，得靠续命的丹药先把年份垫上去。</div>
-           <button class="btn ghost" data-goto="craft">去丹房看看</button>
+           <button class="btn ghost" data-goto="alchemy">去炼丹房看看</button>
            <button class="btn ghost" data-goto="shop">去百宝阁</button>`}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }

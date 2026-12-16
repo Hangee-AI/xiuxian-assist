@@ -2281,7 +2281,8 @@ function leaveDungeon(){
     go('./scenes.html?scene=realm');
     return;
   }
-  if(FROM_BACKHILL){go('./backhill.html');return}
+  /* 旧 from=backhill 入口已不在线上：不要把人送去一个 404，直接接回主线秘境。 */
+  if(FROM_BACKHILL){go('./scenes.html?scene=realm');return}
   if(FROM_INDEX){go('./index.html');return}
   go('./scenes.html');
 }
