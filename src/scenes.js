@@ -933,13 +933,17 @@ function updateDock() {
   const nl = document.getElementById('dock-next-label');
   const ns = document.getElementById('dock-next-sub');
   const box = document.getElementById('dock-next');
-  // 出门这一趟按此境光阴倍数走：练气是一年，金丹就是三年。
-  // 按钮别再写死「一年」，不然点下去和字面不是一回事。
-  const walkOut = document.getElementById('walk-out');
-  if (walkOut) {
-    const flow = life.yearFlowOf(state);
-    walkOut.innerHTML = `出门走走 · ${flow > 1 ? `${flow} 年` : '一年'}`;
-  }
+  // G-01：底栏六种年度行动；首年把「游历（测灵根 / 游历）」点亮成推荐。
+  const acts = life.actionList ? life.actionList(state) : [];
+  const rec = life.recommendedAction ? life.recommendedAction(state) : null;
+  document.querySelectorAll('#dock-actions [data-action]').forEach((b) => {
+    const a = acts.find((x) => x.id === b.dataset.action);
+    const isRec = !!(rec && rec.id === b.dataset.action);
+    b.classList.toggle('recommend', isRec);
+    b.title = isRec
+      ? `${a ? a.name : ''} · 推荐：${rec.hint}`
+      : (a ? `${a.name} · ${a.sub}` : '');
+  });
   // 头十年最容易漏掉后山：测完灵根、还没下过剑狱时，把残卷入口直接摆在舆图底栏。
   // 只在这一世第一趟之前出现；走过后收回，仍旧从「后山秘境」里的残卷点进。
   const dg = document.getElementById('dock-dungeon');
@@ -1033,6 +1037,132 @@ function showYearChoice(done) {
       if (done) done();
     });
   });
+}
+
+/* ------------------------------- G-01 · 年度行动 -------------------------------
+ * 底栏六种行动 → 一屏最多三个选项（每个选项写清结果）→ 结算一年 → 年结反馈。
+ * 失败只损资源 / 伤 / 光阴，不清空进度。 */
+function openAnnualAction(actionId) {
+  if (life.isDead(state)) return showDeath();
+  if (panelRoot.classList.contains('open')) return;
+  const act = life.actionList(state).find((a) => a.id === actionId);
+  if (!act) return;
+  const opts = life.actionOptions(state, actionId);
+  if (!opts.length) return toast('这一刻做不成这件事。');
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const l = life.ensure(state);
+  const left = life.yearsLeft(state);
+  const flow = life.yearFlowOf(state);
+  const rec = life.recommendedAction(state);
+  const hint = rec && rec.id === actionId
+    ? `<div class="act-rec">推荐：${rec.hint}</div>`
+    : (!state.spirit ? '<div class="act-rec">首年可先去宗门广场测灵根，再回来做事。</div>' : '');
+  panelRoot.dataset.pid = 'action';
+  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel">
+    <div class="ev-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
+    <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
+    <div class="ev-title" style="margin-top:10px">${act.name}</div>
+    <div class="yc-sub">${act.desc}<br>耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}</div>
+    ${hint}
+    <div class="ev-opts yc-opts">${opts
+      .map((o, i) => `<button class="yc-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
+        <span class="yc-no">${'一二三'[i] || i + 1}</span>
+        <span class="yc-main"><b>${o.label}</b><em>${o.preview}</em></span>
+        <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
+      </button>`)
+      .join('')}</div>
+    <div class="ev-keyhint">数字键 1–${opts.length} 选择 · ↑↓ 移动 · Esc 返回</div>
+  </div>`;
+  panelRoot.classList.add('open');
+  sfx('page');
+  const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
+  btns.forEach((b) => b.addEventListener('click', () => resolveAnnualOption(actionId, b.dataset.aopt)));
+  const onPick = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const actKey = keyActionOf(e);
+    if (actKey === 'cancel') {
+      e.preventDefault();
+      closePanel();
+      return;
+    }
+    if (actKey === 'confirm' || actKey === 'interact') {
+      e.preventDefault();
+      const focused = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest('[data-aopt]')
+        : null;
+      (focused || btns[0]).click();
+      return;
+    }
+    const n = digitIndexOf(e);
+    if (n >= 0 && n < btns.length) {
+      e.preventDefault();
+      btns[n].click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.key === 'ArrowDown'
+        ? (i < 0 ? 0 : (i + 1) % btns.length)
+        : (i <= 0 ? btns.length - 1 : i - 1);
+      btns[next].focus();
+    }
+  };
+  cardKeysOff = () => document.removeEventListener('keydown', onPick);
+  document.addEventListener('keydown', onPick);
+}
+
+function resolveAnnualOption(actionId, optionId) {
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const mark = outcomeMark();
+  const res = life.resolveAction(state, actionId, optionId);
+  if (!res.ok) {
+    toast(res.error || '这件事眼下做不成。');
+    return;
+  }
+  if (res.entry) {
+    closePanel();
+    const e = res.entry;
+    if (e.panel) openPanel(e.panel);
+    else if (e.scene) fogTo(e.scene, e.label || '');
+    return;
+  }
+  if (res.heal === true) vitals.heal(state, 999);
+  else if (res.heal === 'half') vitals.heal(state, Math.round(vitals.hpMax(state) * 0.5));
+  outcomeSfx(mark);
+  save();
+  syncHud();
+  const year = life.ensure(state).year;
+  const title = `${res.actionName || '年度行动'} · ${res.optionLabel || '这一年'}`;
+  const lines = [
+    `<b>做了什么</b>　${res.did}`,
+    `<b>得到什么</b>　${res.got && res.got.length ? res.got.join(' · ') : '无'}`,
+    `<b>付出什么</b>　${res.paid && res.paid.length ? res.paid.join(' · ') : '无'}`,
+    ...((res.lines || []).filter(Boolean)),
+  ];
+  const showFeedback = () => {
+    showYearResult(year, title, lines);
+    dslNudge();
+  };
+  closePanel();
+  if (life.isDead(state)) return showDeath();
+  if (res.eventPool) {
+    const card = life.drawEvent(state, typeof res.eventPool === 'string' ? res.eventPool : 'map');
+    if (card) {
+      save();
+      syncHud();
+      showEventCard(card, () => {
+        save();
+        syncHud();
+        if (life.isDead(state)) return showDeath();
+        showFeedback();
+      });
+      return;
+    }
+  }
+  showFeedback();
 }
 
 /* 主动过一年：不必等那 60 秒的沙漏 */
@@ -1453,8 +1583,6 @@ function renderScene(id, quiet = false) {
   }
   const back = document.getElementById('back-map');
   if (back) back.hidden = id === 'map';
-  const walkOut = document.getElementById('walk-out');
-  if (walkOut) walkOut.hidden = id !== 'map';
   const dock = document.getElementById('map-dock');
   if (dock) {
     dock.hidden = id !== 'map';
@@ -1774,32 +1902,11 @@ function onSpot(s, noFate) {
 /* 穿雾转场：白雾从脚底涌起盖满屏幕 → 换场景 → 雾散 */
 let fogBusy = false;
 document.addEventListener('click', async (e) => {
-  const yb = e.target.closest && e.target.closest('#btn-year');
-  if (yb) {
-    e.preventDefault();
-    doYear();
-    return;
-  }
-  const wo = e.target.closest && e.target.closest('#walk-out');
-  if (wo) {
+  const actBtn = e.target.closest && e.target.closest('#dock-actions [data-action]');
+  if (actBtn) {
     e.preventDefault();
     if (panelRoot.classList.contains('open')) return;
-    const y0 = life.ensure(state).year;
-    life.spend(state, 1);
-    const passed = life.ensure(state).year - y0; // 深境一趟就是好几年，别报“一年”
-    const card = life.drawEvent(state, 'map', true);
-    save();
-    syncHud();
-    if (life.isDead(state)) return showDeath();
-    if (card) {
-      showEventCard(card, () => {
-        save();
-        syncHud();
-        if (life.isDead(state)) showDeath();
-      });
-    } else {
-      toast(`走了 ${passed} 年。遇见的事，都已经见过了。`);
-    }
+    openAnnualAction(actBtn.dataset.action);
     return;
   }
   const b = e.target.closest && e.target.closest('#back-map');

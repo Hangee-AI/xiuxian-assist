@@ -70,6 +70,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
   }
 }
 import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
+import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
 import { TRIAL } from './data_trial.js';
 import { ACT2 } from './data_act2.js';
 import { EVENTS_EXT } from './data_events_ext.js';
@@ -122,6 +123,7 @@ export { LEDGER_OPENERS, LEDGER_RETURNS };
 export { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine };
 export { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK };
 export { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS, SPIRIT_CARDS };
+export { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER };
 
 // 心事总表 = 基础池 + 扩展池（M-02/M-03）；追加进各自 ext 文件即生效
 const MINDS = [...MINDS_BASE, ...MINDS_EXT, ...MINDS_EXT2, ...MINDS_EXT3, ...MINDS_EXT4, ...MINDS_EXT5, ...MINDS_EXT6, ...MINDS_EXT7, ...MINDS_EXT8, ...MINDS_EXT9];
@@ -10271,6 +10273,221 @@ export function pickYear(state, id, flow = 1) {
   // 那些没写进任何事里的年头，留一句随想，别让时间白白空着。
   if (flow > 1) lines.push(QUIET[Math.floor(Math.random() * QUIET.length)]);
   return { lines, heal: !!c.heal };
+}
+
+/* ============================== 年度行动（G-01） ==============================
+ * 底栏六种真行动：静修 / 游历 / 访友 / 营生 / 探秘境 / 休养。
+ * 每种最多三个选项，选项定义在 data_actions.js；这里只管：
+ *   1) 按当前局面过滤并给出最多三个可选项（含「写清结果」的预览）
+ *   2) 结算这一年：先走一岁（spend），再执行选项的 run
+ *   3) 按前后差值汇总「做了什么 / 得到什么 / 付了什么」——不靠文案猜账
+ * 失败只损失资源 / 伤 / 光阴，不清空进度、不重置这一世。 */
+
+function actionPersonName(state, id) {
+  const l = ensure(state);
+  const base = personDef(id);
+  if (base) return base.name;
+  const f = (l.folk || []).find((x) => x && x.id === id);
+  if (f && f.name) return f.name;
+  const c = Object.values(state.cast || {}).find((x) => x && x.id === id);
+  if (c && c.name) return c.name;
+  return id;
+}
+
+function actionVisitLine(state, id) {
+  const d = personDefOf(state, id);
+  const p = personOf(state, id);
+  return (d.lines || {})[lineIndex(p.favor)] || '他说了句什么，风把它吹散了。';
+}
+
+function actionAnyPerson(state) {
+  const l = ensure(state);
+  return PEOPLE_ORDER.find((id) => !isGone(l, id)) || null;
+}
+
+function actionSnapshot(state) {
+  const l = ensure(state);
+  const fav = {};
+  for (const [id, p] of Object.entries(l.people || {})) fav[id] = Number(p.favor) || 0;
+  const folk = {};
+  for (const f of l.folk || []) if (f && f.id) folk[f.id] = Number(f.bond) || 0;
+  const namedPills = Object.values(l.items || {}).reduce((a, n) => a + (Number(n) || 0), 0);
+  return {
+    span: l.span,
+    lingshi: l.lingshi || 0,
+    wu: l.wu || 0,
+    karma: l.karma || 0,
+    merit: Number(state.merit) || 0,
+    swordIntent: l.swordIntent || 0,
+    bag: { ...(l.bag || {}) },
+    namedPills,
+    wounds: (l.wounds || []).map((w) => (w && w.name) || '').filter(Boolean),
+    fav,
+    folk,
+  };
+}
+
+function actionDiff(before, after, state) {
+  const got = [];
+  const paid = [];
+  // 增减都归位：变多写「得到」，变少写「付出」，不把负数混进得到里。
+  const change = (label, n, unit = '') => {
+    if (!Number.isFinite(n) || !n) return;
+    if (n > 0) got.push(`${label} +${n}${unit}`);
+    else paid.push(`${label} -${Math.abs(n)}${unit}`);
+  };
+  change('寿元上限', after.span - before.span, ' 年');
+  const dKarma = after.karma - before.karma;
+  if (dKarma > 0) paid.push(`业力 +${dKarma}`);
+  else if (dKarma < 0) got.push(`业力 -${Math.abs(dKarma)}`);
+  change('道行', after.merit - before.merit);
+  change('悟', after.wu - before.wu);
+  change('灵石', after.lingshi - before.lingshi);
+  change('剑意', after.swordIntent - before.swordIntent);
+  change('丹', after.namedPills - before.namedPills);
+  const bagKeys = new Set([...Object.keys(before.bag), ...Object.keys(after.bag)]);
+  for (const k of bagKeys) {
+    if (k === 'sword') continue;
+    const d = (Number(after.bag[k]) || 0) - (Number(before.bag[k]) || 0);
+    if (d) change((ITEMS[k] || {}).name || k, d);
+  }
+  const favKeys = new Set([...Object.keys(before.fav), ...Object.keys(after.fav)]);
+  for (const id of favKeys) {
+    const d = (after.fav[id] || 0) - (before.fav[id] || 0);
+    if (d) change(`${actionPersonName(state, id)} 亲疏`, d);
+  }
+  const folkKeys = new Set([...Object.keys(before.folk), ...Object.keys(after.folk)]);
+  for (const id of folkKeys) {
+    const d = (after.folk[id] || 0) - (before.folk[id] || 0);
+    if (d) change(`${actionPersonName(state, id)} 人情`, d);
+  }
+  const count = (arr) => arr.reduce((m, n) => { m[n] = (m[n] || 0) + 1; return m; }, {});
+  const bW = count(before.wounds);
+  const aW = count(after.wounds);
+  for (const n of Object.keys(aW)) {
+    if ((aW[n] || 0) > (bW[n] || 0)) paid.push(`受伤：${n}`);
+  }
+  for (const n of Object.keys(bW)) {
+    if ((bW[n] || 0) > (aW[n] || 0)) got.push(`养好旧伤：${n}`);
+  }
+  return { got, paid };
+}
+
+const ACTION_API = {
+  ensure, spend, addItem, addLingshi, addFavor, addWound, healWound, eatPill,
+  gainMerit, log, realmIndex, personDefOf, personOf, favorOf, isGone,
+  mindTarget, knownPerson, anyPerson: actionAnyPerson, doTogether, mindReady,
+  partyOf, partyMood, partyPower, sellPills, sellPillCount, pillStock,
+  bestPillQuality, swordRankOf, visitLine: actionVisitLine,
+};
+
+/** 首年默认推荐：先测灵根，或出门游历。 */
+export function recommendedAction(state) {
+  const l = ensure(state);
+  const hasSpirit = !!(state.spirit && state.spirit.purity);
+  if (!hasSpirit) return { id: 'travel', label: '测灵根 / 游历', hint: '先去广场测灵根；也可以先出门游历一年。' };
+  if (l.year <= START_YEAR + 1) return { id: 'travel', label: '游历', hint: '头一年先出门走走，见闻和机缘都在路上。' };
+  return null;
+}
+
+/** 某项年度行动当前可选的 1–3 个选项；每个选项带写清结果的 preview。 */
+export function actionOptions(state, actionId) {
+  const action = ANNUAL_ACTIONS[actionId];
+  if (!action) return [];
+  ensure(state);
+  const flow = yearFlowOf(state);
+  const ctx = { state, flow, api: ACTION_API };
+  const list = [];
+  for (const o of action.options || []) {
+    let ok = true;
+    try {
+      if (o.when && !o.when(ctx)) ok = false;
+    } catch { ok = false; }
+    if (!ok) continue;
+    let preview = '';
+    try {
+      preview = typeof o.preview === 'function' ? o.preview(ctx) : (o.preview || '');
+    } catch { preview = ''; }
+    list.push({
+      id: o.id,
+      actionId,
+      label: o.label,
+      order: o.order === undefined ? 50 : o.order,
+      preview: preview || `耗 ${flow} 年 · 结果看当时情形`,
+      entry: o.entry || null,
+    });
+  }
+  list.sort((a, b) => a.order - b.order);
+  return list.slice(0, 3).map(({ order, ...rest }) => rest);
+}
+
+/** 底栏六种年度行动的当前状态（给 UI 画按钮）。 */
+export function actionList(state) {
+  ensure(state);
+  const rec = recommendedAction(state);
+  return ANNUAL_ACTION_ORDER.map((id) => {
+    const a = ANNUAL_ACTIONS[id];
+    const options = actionOptions(state, id);
+    return {
+      id: a.id, name: a.name, glyph: a.glyph, sub: a.sub, desc: a.desc,
+      cost: a.cost, reward: a.reward, risk: a.risk, pool: a.pool,
+      options: options.length,
+      recommended: !!(rec && rec.id === id),
+      recommendHint: rec && rec.id === id ? rec.hint : '',
+    };
+  });
+}
+
+/** 结算一项年度行动。返回 { ok, did, got, paid, lines, heal, eventPool, entry? }。 */
+export function resolveAction(state, actionId, optionId, opts = {}) {
+  const action = ANNUAL_ACTIONS[actionId];
+  if (!action) return { ok: false, error: '没有这一项年度行动。' };
+  const available = actionOptions(state, actionId);
+  const shown = available.find((o) => o.id === optionId);
+  const def = (action.options || []).find((o) => o.id === optionId);
+  if (!shown || !def) return { ok: false, error: '这件事眼下做不成。' };
+  const l = ensure(state);
+  if (def.entry) {
+    return {
+      ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+      entry: def.entry, noYear: true,
+      did: `你朝${def.entry.label || shown.label}走去。`,
+      got: [], paid: [], lines: [], heal: null, eventPool: null,
+    };
+  }
+  const flow = yearFlowOf(state);
+  const yearBefore = l.year;
+  if (!opts.free) spend(state, 1);
+  let totalYears = l.year - yearBefore;
+  if (isDead(state)) {
+    return {
+      ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+      did: '寿元走到头了。', got: [], paid: totalYears > 0 ? [`寿元 -${totalYears} 年`] : [],
+      lines: ['这一年，是最后一格。'], heal: null, eventPool: action.eventPool || null, dead: true,
+    };
+  }
+  const before = actionSnapshot(state);
+  let out = {};
+  try {
+    out = def.run({ state, flow, api: ACTION_API, opts }) || {};
+  } catch (err) {
+    console.warn('year action failed', err);
+    out = { did: `${shown.label}这件事没做成。`, lines: ['半途出了岔子，但人还在。'] };
+  }
+  const after = actionSnapshot(state);
+  const diff = actionDiff(before, after, state);
+  const merge = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+  const got = merge(diff.got, out.gain);
+  const paid = merge(diff.paid, out.cost);
+  totalYears = l.year - yearBefore;
+  if (totalYears > 0) paid.unshift(`寿元 -${totalYears} 年`);
+  return {
+    ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+    did: out.did || `你花一年做了「${shown.label}」。`,
+    got, paid, lines: out.lines || [], heal: out.heal || null,
+    tone: out.tone || '', eventPool: out.eventPool ?? (action.eventPool || null),
+    dead: false,
+  };
 }
 
 /* =============================== 下一步 ===============================

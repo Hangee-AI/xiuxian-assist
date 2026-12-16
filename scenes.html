@@ -1175,8 +1175,24 @@
 
       /* 舆图底栏：今年做什么（把"等沙漏"变成"自己决定"） */
       #map-dock { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 10;
-        display: flex; align-items: stretch; gap: 8px; max-width: min(1080px, 96vw); }
+        display: flex; align-items: stretch; justify-content: center; flex-wrap: wrap; gap: 8px; max-width: min(1180px, 96vw); }
       #map-dock[hidden] { display: none; }
+      /* G-01：六种年度行动。底栏只放行动名，点开最多三选一，每个选项写清结果。 */
+      #dock-actions { display: flex; align-items: stretch; gap: 3px; padding: 3px;
+        border: 1px solid rgba(232,201,138,.18); border-radius: 3px;
+        background: linear-gradient(180deg, rgba(10,13,19,.88), rgba(6,8,13,.92));
+        backdrop-filter: blur(3px); }
+      .dock-act { display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-width: 52px; padding: 5px 9px 4px; border: 0; border-radius: 2px; background: transparent;
+        color: #efe0be; font: inherit; font-size: 12px; letter-spacing: .08em; line-height: 1.15;
+        cursor: pointer; white-space: nowrap; transition: background 160ms ease, color 160ms ease; }
+      .dock-act b { font-weight: 400; }
+      .dock-act small { display: block; margin-top: 2px; font-size: 9px; letter-spacing: .04em;
+        color: rgba(232,201,138,.55); }
+      .dock-act:hover, .dock-act:focus-visible { background: rgba(232,201,138,.14); color: #ffecc4; outline: none; }
+      .dock-act.recommend { background: linear-gradient(180deg, #f3dcac, #ddba7c); color: #14181f; }
+      .dock-act.recommend small { color: rgba(20,24,31,.66); }
+      .dock-act.recommend:hover { filter: brightness(1.06); }
       .dock-card { display: flex; align-items: center; gap: 12px; padding: 7px 13px; white-space: nowrap;
         border: 1px solid rgba(232,201,138,.18); border-radius: 3px;
         background: linear-gradient(180deg, rgba(10,13,19,.86), rgba(6,8,13,.9));
@@ -1235,6 +1251,8 @@
         #map-dock .dock-card { flex: 1 1 100%; justify-content: center; padding: 6px 10px; gap: 8px; min-width: 0; }
         #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; padding-right: 50px; min-width: 0; }
         #btn-year, #dock-dungeon, #dock-guide { flex: 1 1 0; padding: 8px 10px; }
+        #dock-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+        .dock-act { min-height: 42px; padding: 6px 4px; }
         #map-dock #walk-out { flex: 1 1 100%; }
         /* 练气/寿元顶栏已经写过一遍：窄屏把这一格让给「下一步」，别被省略成「去丹…」 */
         #map-dock .dock-card > :nth-child(1),
@@ -1505,6 +1523,14 @@
         letter-spacing: .04em; opacity: .72; color: #e8c98a; text-align: right;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .yc-card .ev-chip::before { content: ''; }
+      /* G-01：年度行动的选项必须把结果写全，不被单行省略号吃掉。 */
+      .act-panel .yc-card { align-items: flex-start; }
+      .act-panel .yc-card .yc-main em { white-space: normal; overflow: visible; text-overflow: clip;
+        line-height: 1.65; opacity: .62; }
+      .act-panel .yc-card .ev-chip { max-width: 52px; white-space: nowrap; opacity: .55; }
+      .act-rec { margin: -4px auto 10px; padding: 7px 12px; max-width: 460px; border-radius: 8px;
+        font-size: 11.5px; line-height: 1.7; letter-spacing: .04em; color: #f0d9a6;
+        border: 1px solid rgba(232,201,138,.3); background: rgba(232,201,138,.08); }
       @media (max-width: 680px) {
         .yc-card { gap: 8px; padding: 9px 10px; }
         .yc-card .ev-chip { max-width: 34%; font-size: 9.5px; }
@@ -2571,7 +2597,7 @@
          实测 390 宽时胶囊只有 23px、木牌 20px、侧边抽屉把手 22px，
          手指点不准。这里只抬高度/命中区，不动字号、配色和间距。 */
       #hud-btns button, #hud-more button, .btn, .tab, .bh-bag, .ar-test,
-      #btn-year, #dock-dungeon, #dock-guide, #walk-out, #back-map,
+      #btn-year, #dock-dungeon, #dock-guide, .dock-act, #walk-out, #back-map,
       .pp-gift, .pr-item, .bio-fold > summary, .fr-go, .dir, .scroll,
       #opening-steps button {
         min-height: 40px; }
@@ -2776,10 +2802,16 @@
         <div class="dock-sep"></div>
         <div id="dock-next" aria-label="下一步指引"><span id="dock-next-label">下一步</span><small id="dock-next-sub"></small><button id="dock-next-go" type="button" aria-label="直接前往" title="直接前往" hidden>去</button></div>
       </div>
-      <button id="btn-year">静修一年</button>
+      <div id="dock-actions" role="group" aria-label="年度行动">
+        <button class="dock-act" data-action="seclude" title="静修 · 道行 / 闭关"><b>静修</b><small>道行</small></button>
+        <button class="dock-act" data-action="travel" title="游历 · 事件 / 机缘 / 见闻"><b>游历</b><small>机缘</small></button>
+        <button class="dock-act" data-action="visit" title="访友 · 人物 / 心事 / 好感"><b>访友</b><small>人物</small></button>
+        <button class="dock-act" data-action="work" title="营生 · 灵石 / 材料 / 丹符"><b>营生</b><small>灵石</small></button>
+        <button class="dock-act" data-action="explore" title="探秘境 · 后山 / 剑冢 / 后山秘境"><b>探秘境</b><small>秘境</small></button>
+        <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b>休养</b><small>气血</small></button>
+      </div>
       <button id="dock-guide" hidden>入门</button>
       <button id="dock-dungeon" hidden>入剑狱<small>残卷 · 一趟一年</small></button>
-      <button id="walk-out" hidden>出门走走 · 一年</button>
     </div>
 
     <div id="stage"><div id="bg" class="empty" aria-hidden="true"></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>
