@@ -142,7 +142,7 @@ export const FATES = {
     bias: { early: 2.2, study: 1.8, lore: 1.6, origin: 1.4, late: 0.6, mid: 0.7 },
     combat: {},
     mods: { meritMulEarly: 1.15, meritMulLate: 0.9, splitAt: 40 },
-    endingLine: '你早早看明白了这座山。看明白的人，往往走得也早。',
+    endingLine: '你上山第二年就摸清了这座山的规矩。走得早的人，多半都摸得清。',
   },
 
   wancheng: {

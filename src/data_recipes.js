@@ -159,7 +159,7 @@ export const ALCHEMY_ITEMS = [
     kind: 'pill',
     tier: 3,
     from: '炼丹房',
-    desc: '丹面隐有雷纹，指腹按上去微微发麻。',
+    desc: '丹面隐有雷纹，指腹按上去发麻。',
     text: '含在舌下，云里那道雷像慢了一息。',
     where: ['trib'],
     eff: { trib: 0.14 },

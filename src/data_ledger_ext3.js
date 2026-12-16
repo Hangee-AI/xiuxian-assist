@@ -146,7 +146,7 @@ export const LEDGER_RETURNS_EXT3 = {
         },
         {
           t: '说是青梧',
-          res: '他握着药站了很久，说：她还记着。那天他没让你进屋，只把药收下，把门轻轻关上。',
+          res: '他握着药站了很久，说：她还记着。那天他没让你进屋，只把药收下，把门带上，没出声。',
           fx: (s, e) => {
             addFavor(s, 'qingwu', 8);
             gainMerit(s, 6);

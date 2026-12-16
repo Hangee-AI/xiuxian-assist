@@ -47,7 +47,7 @@ export const ANNUAL_ACTIONS = {
             };
           }
           l.wu += 1 * flow;
-          api.log(state, 'deed', `你在洞里坐了${flow > 1 ? `${flow} 年` : '一年'}。什么都没发生，但你知道有些东西变了。`);
+          api.log(state, 'deed', `你在洞里坐了${flow > 1 ? `${flow} 年` : '一年'}。出来时，鞋底长的青苔蹭在门槛上。`);
           return {
             did: `你在洞里坐了${flow > 1 ? `${flow} 年` : '一年'}。`,
             lines: ['什么都没发生。这是最好的一年。'],
