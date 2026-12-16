@@ -1,6 +1,6 @@
 # REPORT_C-17 · 守剑婢 swordmaid 三幕链（旧剑 / 守冢 / 拔剑）
 
-- 卡：C-17 ｜ 轨：C（账本链） ｜ 提交：`deliver/C-17` @ `7e9f848`
+- 卡：C-17 ｜ 轨：C（账本链） ｜ 提交：`deliver/C-17`（分支，内容提交 `7e9f848`）
 - 交付文件：`src/data_ledger_ext17.js`（1 条链 = 开头 1 张 + 回响 2 张；开头 3 选项、回响 3/3 选项；正文 1,515 汉字；`res` 43–53 字）
 - 报告：`docs/handoff/REPORT_C-17.md`（本文件）
 
@@ -83,4 +83,4 @@ CHECK_OK
 
 ---
 
-（分支 `deliver/C-17` HEAD `7e9f848`；当前环境无推送凭据，`git push` 报 `could not read Username for 'https://github.com'`，故交完整文件 + 本报告 + `C-17.bundle`，bundle 前置为 `659f7e7`（origin/main）。）
+（分支 `deliver/C-17`，内容提交 `7e9f848`；当前环境无推送凭据，`git push` 报 `could not read Username for 'https://github.com'`，故交完整文件 + 本报告 + `C-17.bundle`，bundle 前置为 `659f7e7`（origin/main）。）
