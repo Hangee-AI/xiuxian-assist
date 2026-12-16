@@ -357,7 +357,7 @@ node scripts/sim-events.mjs 40                      # 不崩
 
 | # | 主题 | 载体 | 人物 | 场景 | 年龄 | 设定一句话 | 与旧内容错开 |
 |---|---|---|---|---|---|---|---|
-| 01 | 前尘传承 | 事件 | elder_03 执法长老 | plaza+library | 全期 | 他叫你另一个名字，你应了 | `mx2_elder_rule`（戒尺）`e_dust`（批注）`q2_64_oldcase`（旧案） |
+| 01 | 前尘传承 | 事件 | elder_03 执法长老 | plaza+library | 全期 | 她叫你另一个名字，你应了 | `mx2_elder_rule`（戒尺）`e_dust`（批注）`q2_64_oldcase`（旧案） |
 | 02 | 前尘传承 | 事件 | zhouyan 周砚 | gate | 全期 | 他每年替你记一件你忘了的事 | `rv_meet_2`（他先开了口）`d_years`（还剩几年）`lineage_enemy`（前世那个人） |
 | 03 | 魔道捷径 | 事件 | w_07 魔道女子 | realm+forest | 全期 | 她教你的第一件事是"不看" | `a2_ext_dark_borrow_life` 等 6 张暗线卡（符/纸人/倒字碗/锈/红线）`e_jy1`（雾里烧纸） |
 | 04 | 魔道捷径 | 事件 | jiangyi 绛衣 | realm+tribulation | 全期 | 她替你把一张纸上的名字抹掉，纸是你的 | `lg_qizhi`（没署名的契）`e_jy3`（她留下的东西）`a2e2_dark_gift`（她给你一样东西） |
@@ -374,10 +374,10 @@ node scripts/sim-events.mjs 40                      # 不崩
 | 15 | 人情往来 | 事件 | w_06 说书人 | plaza | 全期 | 他把你的故事讲到第三年，改了个结尾 | `lg_huaben`（照你的样子讲）`mx2_w06_book`（书里的你） |
 | 16 | 死丧守夜 | 事件 | zhao 赵阈 | plaza+library | 全期 | 他托你把他屋里的东西分掉 | `zhao_newstele`（新碑刻好了）`mx_zhao_erase`（字又要磨了）`lg_shicheng`（让出来的名额） |
 | 17 | 魔道捷径 | 事件 | w_11 妖修少年 | forest | 全期 | 他把妖丹吐出来，说不想再修了 | `a2e_animal_trap`（夹住的东西）`mx2_w11_tooth`（藏不住的牙） |
-| 18 | 前尘传承 | 事件 | lv_04 师叔 | library+plaza | 全期 | 他的批注比正文长，写的都是自己的事 | `lg_jiuan`（旧案翻出来）`q2_66_name`（旧册上的名字） |
+| 18 | 前尘传承 | 事件 | lv_04 师叔 | library+plaza | 全期 | 她的批注比正文长，写的都是自己的事 | `lg_jiuan`（旧案翻出来）`q2_66_name`（旧册上的名字） |
 | 19 | 死丧守夜 | 事件 | peiqi 裴七 | sword+forest | 全期 | 他收尸时把手套落在了那儿 | `lg_grudge`（剑冢外的裴七）`e_grave`（守一夜）`lg_swordkeep`（风口那一柄） |
 | 20 | 伤病药丹 | 事件 | w_04 农妇 | alchemy | 全期 | 她的方子缺一味，丹房不肯赊 | `a2_ext_dan_dregs`（坡上的药渣）`a2e2_borrow_furnace`（炉子排到明年）`mx2_w04_cake`（背篓里的饼） |
-| 21 | 修行破境 | 事件 | elder_03 执法长老 | tribulation | 全期 | 台下多了一把椅子，是给他的 | `a2e_test_wind`（台上没有风）`a2e2_wait_list`（往前挪一名）`e_oldman`（守台的人） |
+| 21 | 修行破境 | 事件 | elder_03 执法长老 | tribulation | 全期 | 台下多了一把椅子，是给她的 | `a2e_test_wind`（台上没有风）`a2e2_wait_list`（往前挪一名）`e_oldman`（守台的人） |
 
 ### 5.2 心事（6 条，`due` 8–12，`need` 1–2 个动作）
 

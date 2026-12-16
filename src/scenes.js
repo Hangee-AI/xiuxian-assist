@@ -4976,7 +4976,7 @@ function panelBio(tab) {
       <div class="panel-text" style="opacity:.5;font-size:12px;margin:0">做成：${ch.reward || '—'}　·　错过：${ch.cost || '—'}</div>
     </div></details>
     <details class="bio-fold"><summary><b>灵根</b><span>${rootTag}</span><i>展开</i></summary><div class="bf-body">${state.spirit ? `${spiritCardMini()}${bars}` : '<div class="panel-text" style="opacity:.4">还没测灵根。去宗门广场的测灵石前按一次手。</div>'}</div></details>
-    <details class="bio-fold"><summary><b>剑与伤</b><span>${sr.name} · 剑意 ${l.swordIntent || 0} · 旧伤 ${wounds.length + (dungeonInjury ? 1 : 0)} 处</span><i>展开</i></summary><div class="bf-body">
+    <details class="bio-fold"><summary><b>剑与伤</b><span>${sr.name} · 剑意 ${l.swordIntent || 0} · 伤 ${wounds.length + (dungeonInjury ? 1 : 0)} 处</span><i>展开</i></summary><div class="bf-body">
       <div class="chron">
         <div class="chron-row"><span class="cy">剑阶</span><span class="ct">${sr.name} · 剑意 ${l.swordIntent || 0} · 后山 ${btl.wins || 0} 胜 ${btl.losses || 0} 负</span></div>
         ${wounds.length
@@ -7589,7 +7589,7 @@ function panelArchive(tab) {
     <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
-    <div class="panel-text" style="opacity:.55">网页版 v1.0。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。含打斗与生死情节，建议十二岁以上。</div>`;
+    <div class="panel-text" style="opacity:.55">网页版 v0.2.0。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。含打斗与生死情节，建议十二岁以上。</div>`;
   return `<style>
       /* 504px 这类窄屏：回山四行结算不挤成一条，标签单列、正文整段换行 */
       @media (max-width: 560px) {
