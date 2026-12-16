@@ -2,6 +2,7 @@
 
 > 2026-12-15 20:45 · lead · 配套阅读：`START_HERE_CLONE.md`（克隆/交付/红线）、`CLOUD_OPS.md`（每日流程）、`RULINGS_2026-12-15.md`（验收口径与拍板）、`ROADMAP_W4_RELEASE.md`（W4–W8 路线图）、`BACKLOG.md`（全量任务池）、`TASKS_WAVE3.md`（上一波卡面与文风范例）
 > 本页是**当前唯一派单表**。W3 的 45 张卡已交付 41 张（缺 K-06/K-14/K-16/K-17，由 lead 本地接手），W3 验收/合入由 lead 做；W4 可立即开工。
+> **2026-12-16 21:57 更新：第四轮「80% 收口 + 可玩性大改」派单见 `DISPATCH_W4_ROUND4_80.md`（50 张，G/F/E/S/A/P/L/K 轨；当前唯一派单表）。**
 > **2026-12-16 19:10 更新：第三轮派单见 `DISPATCH_W4_ROUND3.md`（F 轨修复 + 未到续派）；二轮回执见 `receipts/R-W4-ROUND2-BATCH.md`。**
 > **先看 §0 的「开工前 30 秒」**；只改自己卡里写明的文件；交付走 `deliver/<ID>` 分支（见 `START_HERE_CLONE.md` §8）。
 > 基线：远端公开镜像 `Hangee-AI/xiuxian-assist` 的 `main` 最新（含 W1/W2 已合内容、W3 待合内容不在内、W4 全部槽位桩 + 接线 + validator 周砚放行）。开工先：`git clone -b main --depth 1 https://github.com/Hangee-AI/xiuxian-assist.git lingxu`（已有克隆就 `git fetch origin && git reset --hard origin/main`）。
