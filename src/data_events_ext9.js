@@ -1,7 +1,7 @@
-/* 灵墟 · 事件卡扩展包 9（协作者内容区：E-11 中段（30–55 岁）补密，最终 +18；本轮先交样板 10 张，标「第一版待反馈」；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
+/* 灵墟 · 事件卡扩展包 9（协作者内容区：E-11 中段（30–55 岁）补密 +18，已补齐；前 10 张为首版过稿、不改，后 8 张为 §5 收口补量；lead 只做接线，勿动 data_act2.js / data_early.js / data_mid.js 等已有文件）
  *
  * 写法照搬 src/data_events_ext3.js / src/data_events_ext7.js：在数组里写卡，字段只用既有字段：
- *   { id: 'a2e9_<slug>', once: true, scenes: ['gate'|'plaza'|'map'|'library'|'alchemy'|'sword'|'realm'|'forest'|'tribulation'], ageMin, ageMax, kicker: '第X幕 · 小标题', title, body, opts: [{ t, res, fx }] }
+ *   { id: 'a2e9_<slug>', once: true, scenes: ['gate'|'plaza'|'map'|'library'|'alchemy'|'sword'|'realm'|'forest'|'tribulation'], who: '<PEOPLE id>', ageMin, ageMax, kicker: '第X幕 · 小标题', title, body, opts: [{ t, res, fx }] }
  * 硬性：每张卡必须有代价/取舍（spend(s,1) / 灵石 / 好感− / 业力+ / 失去机会）；数值克制（功德 <=8、悟 <=2、业力 ±1、灵石 ±2~4）；log kind 只用 deed/omen/bond/evil；不新增 NPC/物品/系统字段；id 前缀 a2e9_，全库唯一。
  * 已由 src/life.js 并入 EVENTS 池，写入即生效。规范见 docs/COLLAB_BRIEF_FOR_ASSISTANT.md §7 与 docs/handoff/TASKS_WAVE4.md。
  * 自检：node --check src/data_events_ext9.js；node scripts/validate-content.mjs；node scripts/sim-events.mjs 40。
@@ -404,6 +404,329 @@ export const EVENTS_EXT9 = [
           spend(s, 1);
           gainMerit(s, 3);
           log(s, 'deed', '报名册的师承一栏，你在自己名字后写了「自学」。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_consign_cut',
+    once: true,
+    scenes: ['plaza'],
+    who: 'steward',
+    kicker: '第三幕 · 寄卖铺',
+    ageMin: 32,
+    ageMax: 55,
+    title: '三成抽头',
+    body: '广场西头的寄卖铺要腾柜子。掌柜翻出一本旧册，上头记着你早年寄卖的一只缺角铜铃。东西一直没卖出去，柜租和三成抽头挂在账上，算到今天正好两块灵石。',
+    opts: [
+      {
+        t: '结清，把铜铃拿回来（灵石 −2）',
+        cond: (s) => ensure(s).lingshi >= 2,
+        res: '掌柜从柜底摸出铜铃，缺口朝上。你摇了摇，里头的舌还在，声音发闷。',
+        fx: (s) => {
+          spendLingshi(s, 2);
+          gainMerit(s, 2);
+          log(s, 'deed', '广场寄卖铺清旧账，你结了柜租和三成抽头，把那只缺角铜铃拿回来。');
+        },
+      },
+      {
+        t: '不要了，抵柜租',
+        res: '掌柜在册上把这一行划了，铜铃倒进一个装杂物的木箱。你出门时，箱子里响了一声。',
+        fx: (s) => {
+          log(s, 'omen', '寄卖铺腾柜子，你把那只寄卖的铜铃抵了柜租。');
+        },
+      },
+      {
+        t: '只给一块，剩下下回（灵石 −1）',
+        cond: (s) => ensure(s).lingshi >= 1,
+        res: '掌柜收了，把册子折了个角。铜铃还在柜底，他说下回抽头再加一分。',
+        fx: (s) => {
+          spendLingshi(s, 1);
+          addFavor(s, 'steward', -4);
+          log(s, 'omen', '寄卖铺的柜租你只结了一块，铜铃还押在柜底。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_white_fee',
+    once: true,
+    scenes: ['plaza'],
+    who: 'elder_su',
+    kicker: '第三幕 · 白事',
+    ageMin: 30,
+    ageMax: 52,
+    title: '白事份子',
+    body: '内门一位师叔没了，份子钱按辈分摊：外门一块，内门三块。苏持把册子推到你面前，你名字后头已经写了个「三」，墨还没干。',
+    opts: [
+      {
+        t: '照数交三块（灵石 −3）',
+        cond: (s) => ensure(s).lingshi >= 3,
+        res: '苏持在你名字后头点了个朱点，把册子合上。三块灵石压在白封底下，封上写着你的名字。',
+        fx: (s) => {
+          spendLingshi(s, 3);
+          gainMerit(s, 3);
+          addFavor(s, 'elder_su', 4);
+          log(s, 'deed', '内门办白事，份子按辈分摊，你照内门的数交了三块。');
+        },
+      },
+      {
+        t: '只交一块（灵石 −1）',
+        cond: (s) => ensure(s).lingshi >= 1,
+        res: '苏持没抬头，笔尖在你名字旁顿了一下，还是写了「一」。后头排队的人看着。',
+        fx: (s) => {
+          spendLingshi(s, 1);
+          addFavor(s, 'elder_su', -8);
+          log(s, 'omen', '白事份子你只交了一块，名字后头写了个「一」。');
+        },
+      },
+      {
+        t: '说手头紧，明年补',
+        res: '他把册子抽回去，说记着。第二年你再去，名字已经在「已补」那一栏，钱不是你交的。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          log(s, 'omen', '白事份子你说手头紧，第二年那笔钱是别人替你垫的。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_cinnabar_board',
+    once: true,
+    scenes: ['alchemy'],
+    who: 'chen',
+    kicker: '第三幕 · 粉牌',
+    ageMin: 30,
+    ageMax: 52,
+    title: '粉牌上的赊账',
+    body: '丹房药柜上挂着一排粉牌，写着谁赊了什么。你那一块还在：半斤朱砂，日期是三年前。管药的陈执事拿鸡毛掸子一路扫过去，独独跳过了这块。',
+    opts: [
+      {
+        t: '补钱（灵石 −2）',
+        cond: (s) => ensure(s).lingshi >= 2,
+        res: '陈执事把粉牌摘下来，用袖子擦净，翻过来给你看背面——还记着两笔更早的，都是别人的名字。',
+        fx: (s) => {
+          spendLingshi(s, 2);
+          gainMerit(s, 2);
+          log(s, 'deed', '丹房粉牌上赊的半斤朱砂，你补了两块灵石。');
+        },
+      },
+      {
+        t: '筛药末抵（−1 年）',
+        res: '你替丹房筛了一个月的药末，指甲缝三天没洗净。粉牌摘了，朱砂钱从工钱里扣。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 3);
+          log(s, 'deed', '你在丹房筛了一个月药末，抵了三年前赊的半斤朱砂。');
+        },
+      },
+      {
+        t: '装没看见',
+        res: '陈执事把掸子挂回钉子上，粉牌还在。年底盘点，他把那块翻过去，字朝里。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          log(s, 'omen', '丹房粉牌上你赊的朱砂一直没结，年底被翻过去字朝里。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_bad_pill',
+    once: true,
+    scenes: ['alchemy'],
+    who: 'w_05',
+    kicker: '第三幕 · 找上门',
+    ageMin: 30,
+    ageMax: 52,
+    title: '那炉丹',
+    body: '一个落魄散修在丹房门口堵住你，从怀里掏出半颗发黑的丹，说是十年前在你这买的。他不要赔命，只要当年那两块灵石。',
+    opts: [
+      {
+        t: '退他两块（灵石 −2）',
+        cond: (s) => ensure(s).lingshi >= 2,
+        res: '他把半颗丹放在你手里，拿了两块灵石就走。丹在掌心碎了，一股焦味。',
+        fx: (s) => {
+          spendLingshi(s, 2);
+          gainMerit(s, 3);
+          log(s, 'deed', '十年前卖出去的半颗坏丹被找回来，你退了两块灵石。');
+        },
+      },
+      {
+        t: '说不是你的丹',
+        res: '他把丹收回去，看了你半晌，说那就算了。往后在坊市碰见，他绕着走。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          log(s, 'omen', '找上门的坏丹，你说不是你的。');
+        },
+      },
+      {
+        t: '带他去找陈执事验（−1 年）',
+        res: '陈执事把丹掰开闻了闻，说火候差两分，吃不坏人。散修拿着验单走了，没再提钱。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          addFavor(s, 'chen', 4);
+          log(s, 'deed', '你带散修去丹房验了那半颗坏丹，陈执事说火候差两分。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_copy_rate',
+    once: true,
+    scenes: ['library'],
+    who: 'lib_clerk',
+    kicker: '第三幕 · 抄本',
+    ageMin: 30,
+    ageMax: 52,
+    title: '一页两文',
+    body: '藏经阁收抄本，按页给钱。老执事翻完你交的二十页，把价从一页三文压到两文，说新来的抄书人字更齐。旁边那摞新抄本还没上架。',
+    opts: [
+      {
+        t: '接了两文（灵石 +2）',
+        res: '老执事数出四十文，用麻绳串好。你接过来，绳子勒手。',
+        fx: (s) => {
+          addLingshi(s, 2);
+          log(s, 'omen', '你交的二十页抄本被压到一页两文，还是接了。');
+        },
+      },
+      {
+        t: '抱回去（悟 +1）',
+        res: '你把二十页重新摞齐，抱回屋。老执事没拦，只说下个月还收。你在灯下把字又写了一遍。',
+        fx: (s) => {
+          ensure(s).wu += 1;
+          log(s, 'omen', '抄本被压价，你抱回屋，没卖。');
+        },
+      },
+      {
+        t: '挑新抄本的错字（−1 年）',
+        res: '你翻了一夜，挑出七个错字。老执事看完，把那摞抄本撤了，工钱还是没提。',
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, 'lib_clerk', -8);
+          log(s, 'omen', '你花一夜挑出新抄本的七个错字，老执事撤了那摞，工钱没提。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_repair_quote',
+    once: true,
+    scenes: ['sword'],
+    who: 'smith',
+    kicker: '第三幕 · 铁匠铺',
+    ageMin: 30,
+    ageMax: 50,
+    title: '换个剑格',
+    body: '铁匠石大壮把你的剑翻来覆去看，说剑格裂了，换一个要三块灵石。旁边一个年轻弟子笑了一声，说这把剑连剑格都不值三块。',
+    opts: [
+      {
+        t: '换（灵石 −3）',
+        cond: (s) => ensure(s).lingshi >= 3,
+        res: '石大壮把旧剑格敲下来，裂口里全是黑锈。新的是黄铜的，握着比原来沉。',
+        fx: (s) => {
+          spendLingshi(s, 3);
+          ensure(s).swordIntent = Math.min(30, (ensure(s).swordIntent || 0) + 1);
+          log(s, 'bond', '你花三块灵石换了个黄铜剑格，旧剑格里全是黑锈。');
+        },
+      },
+      {
+        t: '自己用麻绳缠（−1 年）',
+        res: '你回去把剑格缠了十几圈，缠得比原来粗。练剑时绳子磨断过两回。',
+        fx: (s) => {
+          spend(s, 1);
+          ensure(s).wu += 1;
+          log(s, 'omen', '剑格裂了，你用麻绳缠了十几圈。');
+        },
+      },
+      {
+        t: '只磨不换（灵石 −1）',
+        cond: (s) => ensure(s).lingshi >= 1,
+        res: '石大壮磨了半炷香，裂口还在。他说撑不了几年，把剑递还给你。',
+        fx: (s) => {
+          spendLingshi(s, 1);
+          log(s, 'omen', '剑格裂了，你只让石大壮磨了磨，没换。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_trap',
+    once: true,
+    scenes: ['forest'],
+    who: 'peiqi',
+    kicker: '第三幕 · 药圃',
+    ageMin: 32,
+    ageMax: 55,
+    title: '锈住的铁夹',
+    body: '裴七蹲在药圃边，脚边放着一只锈住的铁夹，齿上还挂着布条。他说这是你早年下的，去年夹了他家的狗。布条是从他裤脚上撕的。',
+    opts: [
+      {
+        t: '赔药钱（灵石 −3）',
+        cond: (s) => ensure(s).lingshi >= 3,
+        res: '裴七收了灵石，把铁夹踢到一边，说狗没死，瘸了。你再去看，那只狗见了你夹着尾巴。',
+        fx: (s) => {
+          spendLingshi(s, 3);
+          gainMerit(s, 3);
+          log(s, 'deed', '早年下的铁夹夹伤了裴七家的狗，你赔了三块药钱。');
+        },
+      },
+      {
+        t: '把夹子拆了背下山（−1 年）',
+        res: '你用石头把铁夹砸开，锈片崩进草里。裴七看着，没说要钱。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          addFavor(s, 'peiqi', 8);
+          log(s, 'bond', '你把早年下的铁夹砸开背下山，裴七没再提狗的事。');
+        },
+      },
+      {
+        t: '认下，但不赔',
+        res: '你说夹子是你的，狗的事改日再说。裴七等了一会儿，把夹子收进背篓。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          log(s, 'omen', '你认了那只夹伤狗的旧铁夹，钱没赔。');
+        },
+      },
+    ],
+  },
+  {
+    id: 'a2e9_road_grave',
+    once: true,
+    scenes: ['map'],
+    who: 'red_blade',
+    kicker: '第三幕 · 路边',
+    ageMin: 32,
+    ageMax: 55,
+    title: '路边的土包',
+    body: '山道加宽，要平掉路边一个土包。走镖的宋绫蹲下看了看，说底下埋的是个外乡人，没碑，土里只插着半截木牌。她问你认不认得。',
+    opts: [
+      {
+        t: '出钱迁到坡上（灵石 −3）',
+        cond: (s) => ensure(s).lingshi >= 3,
+        res: '你请人挖开，骨头收进一个陶罐，埋在坡上的松树下。宋绫在新土前插了块木牌，字是她写的。',
+        fx: (s) => {
+          spendLingshi(s, 3);
+          gainMerit(s, 4);
+          log(s, 'deed', '山道加宽要平掉路边土包，你出钱把外乡人的骨头迁到坡上。');
+        },
+      },
+      {
+        t: '让镖队绕过去（−1 年）',
+        res: '你跟着镖队多绕了半里，路从土包外侧拐了个弯。宋绫说这样工钱得多算。',
+        fx: (s) => {
+          spend(s, 1);
+          gainMerit(s, 2);
+          log(s, 'bond', '山道加宽，你让镖队绕开路边那座土包。');
+        },
+      },
+      {
+        t: '说不认得，平了吧',
+        res: '土包平了，木牌不知被谁捡走。新路压过去，下雨天那里比别处干得快。',
+        fx: (s) => {
+          ensure(s).karma += 1;
+          log(s, 'evil', '路边那座外乡人的土包，你说不认得，让人平了。');
         },
       },
     ],
