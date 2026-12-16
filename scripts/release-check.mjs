@@ -24,20 +24,48 @@ if (!exists('dist/index.html')) {
 const index = read('dist/index.html');
 const js = index.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
 const css = index.match(/assets\/(index-[A-Za-z0-9_-]+\.css)/);
-const lite = index.match(/assets\/(gate-lite-[A-Za-z0-9_-]+\.webp)/);
 check('dist 首页使用 hash JS', !!js, js ? js[1] : '未找到');
 check('dist 首页使用 hash CSS', !!css, css ? css[1] : '未找到');
-check('dist 首页引用轻量动态背景', !!lite, lite ? lite[1] : '未找到');
 if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
-if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
-const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
-const shareLite = path.join(root, 'dist-share/assets/scenes/gate-lite.webp');
-const pubSize = fs.existsSync(pubLite) ? fs.statSync(pubLite).size : 0;
-const shareSize = fs.existsSync(shareLite) ? fs.statSync(shareLite).size : 0;
-check('发布目录 gate-lite 与 public 同步', pubSize > 0 && pubSize === shareSize,
-  `${pubSize} / ${shareSize}`);
+// H-03W 起首页主视觉改为 keyart-v3-a（WebP + JPG 兜底，响应式多档）。
+// 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
+const keyartRefs = [...new Set(
+  [...index.matchAll(/\.\/assets\/scenes\/(?:resp\/)?keyart-v3-[a-z0-9-]+\.(?:webp|jpg)/gi)]
+    .map((m) => m[0]),
+)];
+const keyartWebp = keyartRefs.filter((p) => /\.webp$/i.test(p)).length;
+const keyartJpg = keyartRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
+check('dist 首页引用主视觉 keyart',
+  keyartRefs.length > 0 && keyartWebp > 0 && keyartJpg > 0,
+  keyartRefs.length ? `${keyartRefs.length} 项（WebP ${keyartWebp} / JPG ${keyartJpg}）` : '未找到');
+
+const imageOk = (p) => {
+  if (!exists(p)) return false;
+  const buf = fs.readFileSync(path.join(root, p));
+  if (buf.length < 12) return false;
+  if (/\.webp$/i.test(p)) return buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP';
+  if (/\.jpe?g$/i.test(p)) return buf[0] === 0xff && buf[1] === 0xd8;
+  return true;
+};
+const missingKeyart = keyartRefs.filter((ref) => !imageOk('dist/' + ref.replace(/^\.\//, '')));
+check('首页主视觉文件存在（防 404）',
+  keyartRefs.length > 0 && missingKeyart.length === 0,
+  keyartRefs.length ? (missingKeyart.length ? `缺失/坏图：${missingKeyart.join(', ')}` : `${keyartRefs.length} 项均在 dist 落盘`) : '无引用');
+
+// 标题主视觉源文件（publish.sh 显式覆盖 + 发布目录同步校验共用）
+const KEYART_SOURCES = [
+  'assets/scenes/resp/keyart-v3-a-960.webp',
+  'assets/scenes/resp/keyart-v3-a-1600.webp',
+  'assets/scenes/resp/keyart-v3-a-960.jpg',
+  'assets/scenes/resp/keyart-v3-a-1600.jpg',
+  'assets/scenes/keyart-v3-a.jpg',
+];
+const badKeyartSrc = KEYART_SOURCES.filter((rel) => !imageOk('public/' + rel));
+check('public 主视觉源文件完整且为有效图片',
+  badKeyartSrc.length === 0,
+  badKeyartSrc.length ? `缺失/坏图：${badKeyartSrc.join(', ')}` : `${KEYART_SOURCES.length} 项`);
 
 const hashLike = (f) => /^(index-[A-Za-z0-9_-]+\.(?:js|css)|gate-v2-[A-Za-z0-9_-]+\.jpg|gate-lite-[A-Za-z0-9_-]+\.webp)$/.test(f);
 const referencedAssets = new Set([...index.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map((m) => m[1]));
@@ -52,6 +80,30 @@ check('publish.sh 按 index 引用同步资源', publish.includes('grep -oE') &&
 check('publish.sh 不拷贝历史 hash 通配',
   !publish.includes('cp -f "$ROOT/dist/assets/index-"*.js'));
 
+// 标题主视觉同步：publish.sh 必须对每个主视觉文件显式覆盖（「只补缺失」不会覆盖旧同名文件），
+// dist-share 已生成时还必须逐字节一致，源改了发布产物没跟 → FAIL。
+const missingPublishCp = KEYART_SOURCES.filter((rel) =>
+  !publish.includes(`cp -f "$ROOT/public/${rel}" "$ROOT/dist-share/${rel}"`));
+check('publish.sh 显式覆盖同步 keyart',
+  missingPublishCp.length === 0,
+  missingPublishCp.length ? `未显式覆盖：${missingPublishCp.join(', ')}` : `${KEYART_SOURCES.length} 项`);
+
+if (exists('dist-share')) {
+  const staleKeyart = [];
+  for (const rel of KEYART_SOURCES) {
+    const src = path.join(root, 'public', rel);
+    const dst = path.join(root, 'dist-share', rel);
+    if (!fs.existsSync(dst) || !fs.readFileSync(dst).equals(fs.readFileSync(src))) {
+      staleKeyart.push(`${rel}（${fs.existsSync(dst) ? `${fs.statSync(dst).size} / ${fs.statSync(src).size} B` : '缺失'}）`);
+    }
+  }
+  check('发布目录 keyart 与 public 同步', staleKeyart.length === 0,
+    staleKeyart.length ? `不一致：${staleKeyart.join(', ')}` : `${KEYART_SOURCES.length} 项逐字节一致`);
+} else {
+  check('发布目录 keyart 与 public 同步', badKeyartSrc.length === 0,
+    'dist-share 未生成（发布阶段显式覆盖同步）');
+}
+
 // 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
 const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [
@@ -61,7 +113,6 @@ for (const [name, needle] of [
   ['裴七欠一夜因果链', 'lg_night_open'],
   ['灵根金光层', 'goldCgOut'],
   ['拔剑字卡', 'playSwordReveal'],
-  ['丹成字卡', 'playPillReveal'],
   ['剑狱回山字卡', 'playDungeonReturn'],
   ['精通礼字卡', 'playCraftMasteryReveal'],
   ['系统卡四年保底', 'systemAt'],

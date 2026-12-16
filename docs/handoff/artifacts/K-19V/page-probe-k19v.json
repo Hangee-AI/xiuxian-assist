@@ -1,0 +1,1176 @@
+[
+  {
+    "page": "index.html",
+    "url": "http://127.0.0.1:5299/index.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/video/intro-a-poster.jpg"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/video/intro-a-poster.jpg",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 100,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 仙途",
+      "fcpMs": 232,
+      "dclMs": 30,
+      "loadMs": 33,
+      "domInteractiveMs": 28,
+      "hasCanvas": false,
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 云游 · 御剑已收入「说明 → 附录」· 点此查看 × 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/index.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 232
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 232
+        }
+      ],
+      "fcp": 232,
+      "nav": {
+        "domInteractive": 28,
+        "dcl": 30,
+        "load": 33,
+        "duration": 33,
+        "responseStart": 11,
+        "transferSize": 23506
+      },
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 云游 · 御剑已收入「说明 → 附录」· 点此查看 × 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面",
+      "hasCanvas": false,
+      "scripts": [
+        "/assets/index-CgXnLTSG.js"
+      ],
+      "styles": [
+        "/assets/index-CPny9rXW.css"
+      ],
+      "brokenImgs": []
+    },
+    "wallMs": 2618
+  },
+  {
+    "page": "灵墟.html",
+    "url": "http://127.0.0.1:5299/%E7%81%B5%E5%A2%9F.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/%E7%81%B5%E5%A2%9F.html",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/favicon.ico"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/%E7%81%B5%E5%A2%9F.html",
+        "type": "Document"
+      },
+      {
+        "status": 404,
+        "url": "/favicon.ico",
+        "type": "Other"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 404,
+    "loadMs": 31,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "",
+      "fcpMs": 36,
+      "dclMs": 18,
+      "loadMs": 19,
+      "domInteractiveMs": 18,
+      "hasCanvas": false,
+      "bodyText": "404 /灵墟.html",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/%E7%81%B5%E5%A2%9F.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 36
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 36
+        }
+      ],
+      "fcp": 36,
+      "nav": {
+        "domInteractive": 18,
+        "dcl": 18,
+        "load": 19,
+        "duration": 19,
+        "responseStart": 6,
+        "transferSize": 316
+      },
+      "bodyText": "404 /灵墟.html",
+      "hasCanvas": false,
+      "scripts": [],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2535
+  },
+  {
+    "page": "scenes.html",
+    "url": "http://127.0.0.1:5299/scenes.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero/hero_face.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/sword_keeper.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_04.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/w_herb_girl.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/d_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/e_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_09.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/b_10.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_07.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/c_08.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/a_01.png",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/npc/a_09.png"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/hero/hero_face.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/sword_keeper.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_04.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/w_herb_girl.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/d_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/e_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_09.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/b_10.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_07.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/c_08.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/a_01.png",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/npc/a_09.png",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 173,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 仙途",
+      "fcpMs": 76,
+      "dclMs": 152,
+      "loadMs": 167,
+      "domInteractiveMs": 24,
+      "hasCanvas": false,
+      "bodyText": "‹ 回舆图 · Esc 山门 · 叩门入宗 石阶 · 回望来路 门柱 · 苔痕 匾额 · 一个「墟」字 灵墟 LINGXU · 仙途 年 16 寿元剩 64 道行 0 · 练气 · 灵石 0 人物 心事1 因果 袋子 破境 入门 0/7 · 定下身份 更多 灵石 0 丹药 0 护身符 0 草药 3 信物 0 材料 0 无 无名 尚未测灵根·练气 气血 106",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/scenes.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 76
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 76
+        }
+      ],
+      "fcp": 76,
+      "nav": {
+        "domInteractive": 24,
+        "dcl": 152,
+        "load": 167,
+        "duration": 167,
+        "responseStart": 2,
+        "transferSize": 233606
+      },
+      "bodyText": "‹ 回舆图 · Esc 山门 · 叩门入宗 石阶 · 回望来路 门柱 · 苔痕 匾额 · 一个「墟」字 灵墟 LINGXU · 仙途 年 16 寿元剩 64 道行 0 · 练气 · 灵石 0 人物 心事1 因果 袋子 破境 入门 0/7 · 定下身份 更多 灵石 0 丹药 0 护身符 0 草药 3 信物 0 材料 0 无 无名 尚未测灵根·练气 气血 106",
+      "hasCanvas": false,
+      "scripts": [
+        "/scenes.js?v=20261124"
+      ],
+      "styles": [
+        "/scenes-mobile-fix.css"
+      ],
+      "brokenImgs": []
+    },
+    "wallMs": 2678
+  },
+  {
+    "page": "shijing.html",
+    "url": "http://127.0.0.1:5299/shijing.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 4989,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 后山秘境",
+      "fcpMs": 76,
+      "dclMs": 4984,
+      "loadMs": 4984,
+      "domInteractiveMs": 4984,
+      "hasCanvas": true,
+      "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 未开命簿 寻 入山寻物 未开卷 卷 观景录 0/20 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山风 · 旧径 第 壹 景 后山 · 山坳 三界门径并立在山坳里，风从三道门里各走各的。 拖动 环视 · WASD 行走 · E 观景 · 1–5 换景 壹 后山 贰",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 后山秘境",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/shijing.html#back",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 76
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 76
+        }
+      ],
+      "fcp": 76,
+      "nav": {
+        "domInteractive": 4984,
+        "dcl": 4984,
+        "load": 4984,
+        "duration": 4984,
+        "responseStart": 5,
+        "transferSize": 53394
+      },
+      "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 未开命簿 寻 入山寻物 未开卷 卷 观景录 0/20 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山风 · 旧径 第 壹 景 后山 · 山坳 三界门径并立在山坳里，风从三道门里各走各的。 拖动 环视 · WASD 行走 · E 观景 · 1–5 换景 壹 后山 贰",
+      "hasCanvas": true,
+      "scripts": [
+        "/shijing.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 8295
+  },
+  {
+    "page": "yujian.html",
+    "url": "http://127.0.0.1:5299/yujian.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 10215,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 云游",
+      "fcpMs": 60,
+      "dclMs": 10211,
+      "loadMs": 10211,
+      "domInteractiveMs": 10211,
+      "hasCanvas": true,
+      "bodyText": "灵墟 云游 御剑 · 三界门外 壹 · 山门 · 云阶 见闻 0/6 破 0 见闻册 J 音效 开 回舆图 回标题 重开一程 见闻 · 已录 E 收集见闻 · 山门牌坊 W/S前行·减速 A/D转向 Shift风雷冲刺 Space/C升降 拖动转头 1-5术法 左键九剑 右键斩空诀 E交互 J见闻册 V第一人称 剑意 100 1 九剑 2 斩空诀 3 七十二",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 云游",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/yujian.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 60
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 60
+        }
+      ],
+      "fcp": 60,
+      "nav": {
+        "domInteractive": 10211,
+        "dcl": 10211,
+        "load": 10211,
+        "duration": 10211,
+        "responseStart": 5,
+        "transferSize": 23889
+      },
+      "bodyText": "灵墟 云游 御剑 · 三界门外 壹 · 山门 · 云阶 见闻 0/6 破 0 见闻册 J 音效 开 回舆图 回标题 重开一程 见闻 · 已录 E 收集见闻 · 山门牌坊 W/S前行·减速 A/D转向 Shift风雷冲刺 Space/C升降 拖动转头 1-5术法 左键九剑 右键斩空诀 E交互 J见闻册 V第一人称 剑意 100 1 九剑 2 斩空诀 3 七十二",
+      "hasCanvas": true,
+      "scripts": [
+        "/yujian.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 13807
+  },
+  {
+    "page": "dungeon.html",
+    "url": "http://127.0.0.1:5299/dungeon.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/dungeon/xianxia/manifest.json",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/public/assets/dungeon/xianxia/manifest.json"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/dungeon/xianxia/manifest.json",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/public/assets/dungeon/xianxia/manifest.json",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 201,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "秘境 · 剑狱",
+      "fcpMs": null,
+      "dclMs": 174,
+      "loadMs": 175,
+      "domInteractiveMs": 174,
+      "hasCanvas": true,
+      "bodyText": "",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "秘境 · 剑狱",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/dungeon.html",
+      "paints": [],
+      "fcp": null,
+      "nav": {
+        "domInteractive": 174,
+        "dcl": 174,
+        "load": 175,
+        "duration": 175,
+        "responseStart": 10,
+        "transferSize": 1473253
+      },
+      "bodyText": "",
+      "hasCanvas": true,
+      "scripts": [
+        "/pfx-lite.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2705
+  },
+  {
+    "page": "panorama.html",
+    "url": "http://127.0.0.1:5299/panorama.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/video/intro-a-poster.jpg",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/pano/gate-sphere.jpg?v=13",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/pano/gate.jpg?v=13"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/video/intro-a-poster.jpg",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/pano/gate-sphere.jpg?v=13",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/pano/gate.jpg?v=13",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 1150,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 山门",
+      "fcpMs": 1080,
+      "dclMs": 851,
+      "loadMs": 1142,
+      "domInteractiveMs": 22,
+      "hasCanvas": true,
+      "bodyText": "灵墟 LINGXU · 山门 道行0 · 练气 年 16 寿元 64 心上：自己的事，还剩 8 年 命簿 · 设置 图鉴 心事 山门 · 叩门入宗 石阶 · 回望来路 云海 · 静观 石灯 · 点灯 松林 · 听风 石碑 · 观碑 远山 · 眺望 云海 · 落潮 檐角 · 铜铃 拖动 环视四野 · 松手 停下 · 靠近光点可入 灵墟 入此墟者 · 各凭灵根 ",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 山门",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/panorama.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 1080
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 1080
+        }
+      ],
+      "fcp": 1080,
+      "nav": {
+        "domInteractive": 22,
+        "dcl": 851,
+        "load": 1142,
+        "duration": 1142,
+        "responseStart": 4,
+        "transferSize": 50567
+      },
+      "bodyText": "灵墟 LINGXU · 山门 道行0 · 练气 年 16 寿元 64 心上：自己的事，还剩 8 年 命簿 · 设置 图鉴 心事 山门 · 叩门入宗 石阶 · 回望来路 云海 · 静观 石灯 · 点灯 松林 · 听风 石碑 · 观碑 远山 · 眺望 云海 · 落潮 檐角 · 铜铃 拖动 环视四野 · 松手 停下 · 靠近光点可入 灵墟 入此墟者 · 各凭灵根 ",
+      "hasCanvas": true,
+      "scripts": [
+        "/pano.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 3685
+  },
+  {
+    "page": "petal2d.html",
+    "url": "http://127.0.0.1:5299/petal2d.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 54,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 风回原",
+      "fcpMs": 52,
+      "dclMs": 51,
+      "loadMs": 52,
+      "domInteractiveMs": 10,
+      "hasCanvas": true,
+      "bodyText": "灵墟 | 风回原 LINGXU · 御风长卷 里程 0 里 花瓣 0 余息 90 息 见闻 0 /6 风 · 鸣 借风 拖动 / W·S 御风 · 空格 借风 · J 见闻 · Q 落风 · Esc 停一停 记下了 断崖剑痕 刻得很浅，像怕吵醒谁。 灵墟 · 秘境闲笔 风回原 御风长卷 · 夜行千里 夜里起风，花甸一路铺到海崖边。 跟着风走一趟，不必赢；低一",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 风回原",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/petal2d.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 52
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 52
+        }
+      ],
+      "fcp": 52,
+      "nav": {
+        "domInteractive": 10,
+        "dcl": 51,
+        "load": 52,
+        "duration": 52,
+        "responseStart": 3,
+        "transferSize": 24677
+      },
+      "bodyText": "灵墟 | 风回原 LINGXU · 御风长卷 里程 0 里 花瓣 0 余息 90 息 见闻 0 /6 风 · 鸣 借风 拖动 / W·S 御风 · 空格 借风 · J 见闻 · Q 落风 · Esc 停一停 记下了 断崖剑痕 刻得很浅，像怕吵醒谁。 灵墟 · 秘境闲笔 风回原 御风长卷 · 夜行千里 夜里起风，花甸一路铺到海崖边。 跟着风走一趟，不必赢；低一",
+      "hasCanvas": true,
+      "scripts": [
+        "/petal2d.js?v=126d1b9c"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2586
+  },
+  {
+    "page": "abyss.html",
+    "url": "http://127.0.0.1:5299/abyss.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/shade.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/sword.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/spider.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/gate.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/pillar-a.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/boss.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/lantern.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/banner.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/stele.glb"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/hero.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/shade.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/sword.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/spider.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/gate.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/pillar-a.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/boss.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/lantern.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/banner.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/stele.glb",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 283,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 心渊",
+      "fcpMs": null,
+      "dclMs": 254,
+      "loadMs": 255,
+      "domInteractiveMs": 14,
+      "hasCanvas": true,
+      "bodyText": "灵墟 · 秘境独立篇 心渊 ABYSS OF THE HEART 山门之外是仙途，秘境之内是另一场生死。 这里没有寿元、没有功德、没有外面的存档——只有你、剑，和越走越深的心魔。 灵墟共鸣 · 只读，不改外面的存档 凡身入渊 1 当前层 0 最高层 0 道印 入 渊 抹去道印 归 灵 墟 WASD 移动 鼠标 转视角 左键 连斩 K 重击 右键 / L 格挡",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 心渊",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/abyss.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 28
+        }
+      ],
+      "fcp": null,
+      "nav": {
+        "domInteractive": 14,
+        "dcl": 254,
+        "load": 255,
+        "duration": 255,
+        "responseStart": 3,
+        "transferSize": 43826
+      },
+      "bodyText": "灵墟 · 秘境独立篇 心渊 ABYSS OF THE HEART 山门之外是仙途，秘境之内是另一场生死。 这里没有寿元、没有功德、没有外面的存档——只有你、剑，和越走越深的心魔。 灵墟共鸣 · 只读，不改外面的存档 凡身入渊 1 当前层 0 最高层 0 道印 入 渊 抹去道印 归 灵 墟 WASD 移动 鼠标 转视角 左键 连斩 K 重击 右键 / L 格挡",
+      "hasCanvas": true,
+      "scripts": [
+        "/abyss.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 3719
+  },
+  {
+    "page": "backhill.html",
+    "url": "http://127.0.0.1:5299/backhill.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/mega/manifest.json",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/models/heromask-lite.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/tower.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/shade.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/beast-bone.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/boss.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/abyss/spider.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero.prev.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero-v1.glb",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/hero-char1.glb"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/mega/manifest.json",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/models/heromask-lite.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/tower.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/shade.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/beast-bone.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/boss.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/abyss/spider.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/hero.prev.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/hero-v1.glb",
+        "type": "Fetch"
+      },
+      {
+        "status": 404,
+        "url": "/assets/hero-char1.glb",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 95,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 后山秘境",
+      "fcpMs": 56,
+      "dclMs": 92,
+      "loadMs": 92,
+      "domInteractiveMs": 12,
+      "hasCanvas": true,
+      "bodyText": "雾 雾 林 石灯道 · 灵龛引路 按 E 进入 灯 烬 灯 夜叩山门 · 七阵白骨 按 E 进入 剑 剑 冢 白骨剑冢 · 剑意未散 按 E 进入 药 药 谷 瘴气封门 · 采灵草净化 按 E 进入 雷 雷 泽 雨幕与断雷 · 机关后的残像 按 E 进入 云 仙 途 山海旧梦 · 云上钓台 按 E 进入 渊 心 渊 试炼塔 · 择路而下 按 E 进入 后山秘",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 后山秘境",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/backhill.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 56
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 56
+        }
+      ],
+      "fcp": 56,
+      "nav": {
+        "domInteractive": 12,
+        "dcl": 92,
+        "load": 92,
+        "duration": 92,
+        "responseStart": 3,
+        "transferSize": 55671
+      },
+      "bodyText": "雾 雾 林 石灯道 · 灵龛引路 按 E 进入 灯 烬 灯 夜叩山门 · 七阵白骨 按 E 进入 剑 剑 冢 白骨剑冢 · 剑意未散 按 E 进入 药 药 谷 瘴气封门 · 采灵草净化 按 E 进入 雷 雷 泽 雨幕与断雷 · 机关后的残像 按 E 进入 云 仙 途 山海旧梦 · 云上钓台 按 E 进入 渊 心 渊 试炼塔 · 择路而下 按 E 进入 后山秘",
+      "hasCanvas": true,
+      "scripts": [
+        "/backhill.js?v=20261123e"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 21003
+  },
+  {
+    "page": "secret-realm.html",
+    "url": "http://127.0.0.1:5299/secret-realm.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/models/heromask-lite.glb"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/models/heromask-lite.glb",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 6610,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 后山秘境",
+      "fcpMs": null,
+      "dclMs": 6603,
+      "loadMs": 6603,
+      "domInteractiveMs": 10,
+      "hasCanvas": true,
+      "bodyText": "SECRET REALM · 后山秘境 雾 林 外 径 THE MISTWOOD PASS 剑意 0 灵龛 0 / 0 妖影 0 / 0 雾 林 入 口 循灯而行 气血 100 / 100 灵力 100 / 100 剑气 · L 就绪 闪身 · K 就绪 连 斩 瘴 毒 WARDEN · 守 关 者 守塔雾影 WASD 行走 拖动 视角 Shift 疾行 S",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 后山秘境",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/secret-realm.html",
+      "paints": [],
+      "fcp": null,
+      "nav": {
+        "domInteractive": 10,
+        "dcl": 6603,
+        "load": 6603,
+        "duration": 6603,
+        "responseStart": 3,
+        "transferSize": 25186
+      },
+      "bodyText": "SECRET REALM · 后山秘境 雾 林 外 径 THE MISTWOOD PASS 剑意 0 灵龛 0 / 0 妖影 0 / 0 雾 林 入 口 循灯而行 气血 100 / 100 灵力 100 / 100 剑气 · L 就绪 闪身 · K 就绪 连 斩 瘴 毒 WARDEN · 守 关 者 守塔雾影 WASD 行走 拖动 视角 Shift 疾行 S",
+      "hasCanvas": true,
+      "scripts": [
+        "/secret-realm.js?v=7c1234ad21"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 9951
+  },
+  {
+    "page": "viewer.html",
+    "url": "http://127.0.0.1:5299/viewer.html",
+    "consoleErrors": [
+      "Error: Stream ended unexpectedly\n    at ByteStreamCursor.readUntil (http://127.0.0.1:5299/splat-worker.js:1587:11)\n    at async PlyFile.read (http://127.0.0.1:5299/splat-worker.js:2340:45)\n    at async Promise.all (index 0)\n    at async readSplatFiles (http://127.0.0.1:5299/splat-worker.js:6456:3)\n    at async self.onmessage (http://127.0.0.1:5299/splat-worker.js:6620:5)"
+    ],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.ply"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.ply",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 148,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "Aholo Viewer · 灵墟 3DGS 测试",
+      "fcpMs": 32,
+      "dclMs": 144,
+      "loadMs": 144,
+      "domInteractiveMs": 9,
+      "hasCanvas": true,
+      "bodyText": "失败：Stream ended unexpectedly",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "Aholo Viewer · 灵墟 3DGS 测试",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/viewer.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 32
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 32
+        }
+      ],
+      "fcp": 32,
+      "nav": {
+        "domInteractive": 9,
+        "dcl": 144,
+        "load": 144,
+        "duration": 144,
+        "responseStart": 3,
+        "transferSize": 1473
+      },
+      "bodyText": "失败：Stream ended unexpectedly",
+      "hasCanvas": true,
+      "scripts": [
+        "/viewer.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2652
+  },
+  {
+    "page": "walk.html",
+    "url": "http://127.0.0.1:5299/walk.html",
+    "consoleErrors": [
+      "TypeError: The compressed data was not valid: incorrect header check."
+    ],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.spz"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.spz",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "57413.4",
+        "error": "net::ERR_ABORTED",
+        "canceled": true
+      }
+    ],
+    "mainStatus": 200,
+    "loadMs": 140,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 行走（Aholo Viewer 3DGS）",
+      "fcpMs": 68,
+      "dclMs": 134,
+      "loadMs": 134,
+      "domInteractiveMs": 14,
+      "hasCanvas": true,
+      "bodyText": "灵墟 LINGXU · 仙途 功德 0 失败：The compressed data was not valid: incorrect header check.，可改用静态全景 默认加载约 7 MB 轻量 spz；需要高精度可加高清版（28 MB）。 3DGS 加载失败：The compressed data was not valid: incorrec",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "灵墟 · 行走（Aholo Viewer 3DGS）",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/walk.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 68
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 68
+        }
+      ],
+      "fcp": 68,
+      "nav": {
+        "domInteractive": 14,
+        "dcl": 134,
+        "load": 134,
+        "duration": 134,
+        "responseStart": 2,
+        "transferSize": 8143
+      },
+      "bodyText": "灵墟 LINGXU · 仙途 功德 0 失败：The compressed data was not valid: incorrect header check.，可改用静态全景 默认加载约 7 MB 轻量 spz；需要高精度可加高清版（28 MB）。 3DGS 加载失败：The compressed data was not valid: incorrec",
+      "hasCanvas": true,
+      "scripts": [
+        "/walk.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2643
+  },
+  {
+    "page": "model.html",
+    "url": "http://127.0.0.1:5299/model.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/assets/tower.glb"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/tower.glb",
+        "type": "Fetch"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 72,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "模型检视",
+      "fcpMs": 32,
+      "dclMs": 66,
+      "loadMs": 66,
+      "domInteractiveMs": 9,
+      "hasCanvas": true,
+      "bodyText": "加载失败：tower.glb · fetch for \"http://127.0.0.1:5299/assets/tower.glb\" responded with 404: Not Found 空格 暂停/旋转",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "模型检视",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/model.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 32
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 32
+        }
+      ],
+      "fcp": 32,
+      "nav": {
+        "domInteractive": 9,
+        "dcl": 66,
+        "load": 66,
+        "duration": 66,
+        "responseStart": 3,
+        "transferSize": 1243
+      },
+      "bodyText": "加载失败：tower.glb · fetch for \"http://127.0.0.1:5299/assets/tower.glb\" responded with 404: Not Found 空格 暂停/旋转",
+      "hasCanvas": true,
+      "scripts": [
+        "/model.js"
+      ],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2587
+  },
+  {
+    "page": "jindeng.html",
+    "url": "http://127.0.0.1:5299/jindeng.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/jindeng.html"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/jindeng.html",
+        "type": "Document"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 404,
+    "loadMs": 14,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "",
+      "fcpMs": 20,
+      "dclMs": 8,
+      "loadMs": 8,
+      "domInteractiveMs": 8,
+      "hasCanvas": false,
+      "bodyText": "404 /jindeng.html",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/jindeng.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 20
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 20
+        }
+      ],
+      "fcp": 20,
+      "nav": {
+        "domInteractive": 8,
+        "dcl": 8,
+        "load": 8,
+        "duration": 8,
+        "responseStart": 3,
+        "transferSize": 317
+      },
+      "bodyText": "404 /jindeng.html",
+      "hasCanvas": false,
+      "scripts": [],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2517
+  },
+  {
+    "page": "petal3d.html",
+    "url": "http://127.0.0.1:5299/petal3d.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5299/petal3d.html"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/petal3d.html",
+        "type": "Document"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 404,
+    "loadMs": 13,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "",
+      "fcpMs": 36,
+      "dclMs": 8,
+      "loadMs": 8,
+      "domInteractiveMs": 8,
+      "hasCanvas": false,
+      "bodyText": "404 /petal3d.html",
+      "brokenImgs": []
+    },
+    "eval": {
+      "title": "",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5299/petal3d.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 36
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 36
+        }
+      ],
+      "fcp": 36,
+      "nav": {
+        "domInteractive": 8,
+        "dcl": 8,
+        "load": 8,
+        "duration": 8,
+        "responseStart": 3,
+        "transferSize": 317
+      },
+      "bodyText": "404 /petal3d.html",
+      "hasCanvas": false,
+      "scripts": [],
+      "styles": [],
+      "brokenImgs": []
+    },
+    "wallMs": 2516
+  }
+]
