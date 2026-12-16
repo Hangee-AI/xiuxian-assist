@@ -4372,6 +4372,26 @@ function ledgerChainLocked(l, e) {
   return !!e && l.year < e.due && !ledgerChainSeen(e);
 }
 
+/* ---- 账本 2.0 二阶段（K-17）：转 / 替还 / 以命抵 ---------------------------------
+ * 了结 / 以物抵 / 缓 / 推掉 之外，再给账本几条活路：
+ *   转：转成别类（债→情、仇→约），或转给另一个认得的人（债/情 换主）；
+ *   替还：托一位信得过的人（同行者，或亲疏 ≥ 30）替你出面把账了了；
+ *   以命抵 / 背业清账：折 2+amount 年寿元，或背 2 点业，立刻两清。
+ * 链账（有回响卡的）不参与「转」——回响正文按原对象/原型写死，换 who/kind 会把故事读串；
+ * 未露面的链账也不给「替还 / 以命抵 / 背业」，与了结同一道闸。每一步都带代价。 */
+const KIND_TURN = {
+  debt: { to: 'favor', label: '转成情', note: '免了这笔钱，换他记你一份人情', favor: 2, deed: '你没要那笔钱，换了他记你一份人情' },
+  grudge: { to: 'pact', label: '转成约', note: '坐下来把仇说成一桩说好的事', favor: 1, deed: '你把那口气压下来，和他说成了一桩约' },
+};
+
+/** 账本里能托付的人：见过、还在山上、不是这条账的对象；同行者优先，其次亲疏高 */
+function ledgerMates(state, excludeId, needTrusted) {
+  const list = (personList(state) || []).filter((p) => p && p.seen && !p.gone && p.id !== excludeId);
+  const pool = needTrusted ? list.filter((p) => p.inParty || (p.favor || 0) >= 30) : list;
+  if (!pool.length) return null;
+  return pool.slice().sort((a, b) => ((b.inParty ? 1 : 0) - (a.inParty ? 1 : 0)) || ((b.favor || 0) - (a.favor || 0)) || String(a.id).localeCompare(String(b.id)))[0];
+}
+
 /** 这条账现在能怎么动：了结要给什么/收什么、以物抵有没有货、能不能缓/推。UI 与执行共用一份。 */
 export function ledgerOffers(state, e) {
   const l = ensure(state);
@@ -4398,6 +4418,14 @@ export function ledgerOffers(state, e) {
     settle.ok = false;
     settle.note = '链上的旧事还没找上门：等回响卡来过，或到期之后再了。';
   }
+  // K-17 二阶段：转 / 替还 / 以命抵 / 背业 的可选性与代价（UI 与执行共用这一份）
+  const k17Chain = !!ledgerChainReturns(e);
+  const helper = ledgerMates(state, e.who, true);
+  const mate = k17Chain ? null : ledgerMates(state, e.who, false);
+  const turnDef = k17Chain ? null : KIND_TURN[e.kind];
+  const lifeCost = 2 + amount;
+  const lifeLeft = Math.max(0, (l.span || 80) - l.year);
+  const lockNote = '链上的旧事还没找上门：等回响卡来过，或到期之后再了。';
   return {
     settle,
     barter: {
@@ -4406,6 +4434,14 @@ export function ledgerOffers(state, e) {
     },
     roll: { key: 'roll', label: `缓几年（到第 ${e.due + 4} 年）`, ok: !due && rolled < 2, note: '往后推四年，落一点人情；最多缓两回' },
     refuse: { key: 'refuse', label: '推掉（业 +1）', ok: true, note: '赖账：业 +1、亲疏 −8、问心 −2%' },
+    // K-17 二阶段：转（转成别类 / 转给别人）、替还（他人代还）、以命抵 / 背业清账
+    turn: turnDef ? { key: 'turn', label: turnDef.label, ok: true, note: turnDef.note } : null,
+    transfer: !k17Chain && mate && (e.kind === 'debt' || e.kind === 'favor')
+      ? { key: 'transfer', label: `转给${mate.name}`, ok: true, note: `把这条账转到${mate.name}名下：旧账换了个名字，还在` }
+      : null,
+    standin: helper ? { key: 'standin', label: `托${helper.name}代还`, ok: !chainLock, note: chainLock ? lockNote : `请${helper.name}替你出面：账两清，你欠他一份人情` } : null,
+    life: { key: 'life', label: `以命抵（寿 −${lifeCost} 年）`, ok: !chainLock && lifeLeft > lifeCost, note: chainLock ? lockNote : lifeLeft > lifeCost ? `折 ${lifeCost} 年寿元，立刻两清` : `余寿只剩 ${lifeLeft} 年，再折就没命了` },
+    karma: { key: 'karma', label: '背业清账（业 +2）', ok: !chainLock, note: chainLock ? lockNote : '把账背成业：业 +2，立刻两清' },
     chainLock,
   };
 }
@@ -4422,6 +4458,87 @@ export function ledgerAct(state, id, act) {
   // 这里再拦一次，避免直接调用 / 老 UI 绕过按钮把链故事提前吃掉。
   if ((act === 'settle' || act === 'barter') && ledgerChainLocked(l, e)) {
     return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再了。' };
+  }
+  if (act === 'turn') {
+    if (ledgerChainReturns(e)) return { ok: false, msg: '链上的旧事改不了类：等它自己找上门。' };
+    const t = KIND_TURN[e.kind];
+    if (!t) return { ok: false, msg: '这条账转不成别的。' };
+    e.kind = t.to;
+    e.note = e.note ? `${e.note}（${t.note}）` : t.note;
+    if (e.who) addFavor(state, e.who, t.favor || 0);
+    log(state, 'deed', `你把${who}这一笔${t.deed}。`, e.who);
+    return { ok: true, msg: `这条账转成了「${LEDGER_KINDS[t.to].name}」。` };
+  }
+  if (act === 'transfer') {
+    if (ledgerChainReturns(e)) return { ok: false, msg: '链上的旧事转不了手：得你自己了。' };
+    if (e.kind !== 'debt' && e.kind !== 'favor') return { ok: false, msg: '只有借出去的钱和记着的人情能转手。' };
+    const mate = ledgerMates(state, e.who, false);
+    if (!mate) return { ok: false, msg: '身边没有能接手的熟人。' };
+    const old = who;
+    e.who = mate.id;
+    e.name = mate.name;
+    e.note = e.note ? `${e.note}（后来转到了${mate.name}名下）` : `后来转到了${mate.name}名下`;
+    addFavor(state, mate.id, 2);
+    log(state, 'deed', `你把${old}这一笔转到了${mate.name}名下。往后的账，你和他算。`, mate.id);
+    return { ok: true, msg: `转给了${mate.name}。` };
+  }
+  if (act === 'standin') {
+    if (ledgerChainLocked(l, e)) return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再托。' };
+    const helper = ledgerMates(state, e.who, true);
+    if (!helper) return { ok: false, msg: '身边没有信得过的人（同行者，或亲疏 ≥ 30）。' };
+    const helperName = helper.name;
+    const byHelper = () => addFavor(state, helper.id, 4);
+    if (e.kind === 'debt') {
+      const gain = amount + (due ? 1 : 0);
+      const net = Math.max(0, gain - 2);
+      const paid = addLingshi(state, net);
+      if (e.who && !due) addFavor(state, e.who, -1);
+      byHelper();
+      ledgerSettle(state, e.id);
+      log(state, 'deed', `你请${helperName}替你跑了一趟，从${who}那里收回了 ${gain} 块灵石，分了他 2 块。`, helper.id);
+      return { ok: true, msg: `${helperName}替你把钱收回来了：${paid} 块（他留了 2 块跑腿）。` };
+    }
+    if (e.kind === 'favor') {
+      const gain = 2 + amount * 2;
+      const net = Math.max(0, gain - 2);
+      const paid = addLingshi(state, net);
+      if (e.who) addFavor(state, e.who, 1);
+      gainMerit(state, 2);
+      byHelper();
+      ledgerSettle(state, e.id);
+      log(state, 'deed', `你请${helperName}替你向${who}开了口，人情换成了 ${gain} 块灵石，分了他 2 块。`, helper.id);
+      return { ok: true, msg: `${helperName}替你把这份人情收下了：${paid} 块（他留了 2 块跑腿）。` };
+    }
+    if (e.kind === 'grudge') {
+      if (e.who) addFavor(state, e.who, 3);
+      l.karma = Math.max(0, (l.karma || 0) - 1);
+      byHelper();
+      ledgerSettle(state, e.id);
+      log(state, 'deed', `你请${helperName}出面给${who}赔了礼，那口气算揭过去了。你欠他一份人情。`, helper.id);
+      return { ok: true, msg: `${helperName}替你赔了礼，仇揭过去了。回头记着还他这份情。` };
+    }
+    if (e.who) addFavor(state, e.who, 2);
+    gainMerit(state, 2);
+    byHelper();
+    ledgerSettle(state, e.id);
+    log(state, 'deed', `你请${helperName}替你把和${who}说好的事办了。你欠他一份人情。`, helper.id);
+    return { ok: true, msg: `${helperName}替你把约践了。回头记着还他这份情。` };
+  }
+  if (act === 'life') {
+    if (ledgerChainLocked(l, e)) return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再抵。' };
+    const cost = 2 + amount;
+    if (Math.max(0, (l.span || 80) - l.year) <= cost) return { ok: false, msg: `余寿不够折 ${cost} 年了。` };
+    addSpanYears(state, -cost);
+    ledgerSettle(state, e.id);
+    log(state, 'deed', `你拿 ${cost} 年寿元抵了${who}那笔账。`, e.who);
+    return { ok: true, msg: `折了 ${cost} 年寿元，这笔账两清。` };
+  }
+  if (act === 'karma') {
+    if (ledgerChainLocked(l, e)) return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再背。' };
+    l.karma = (l.karma || 0) + 2;
+    ledgerSettle(state, e.id);
+    log(state, 'deed', `你把${who}那笔账背成了业。业 +2，账两清。`, e.who);
+    return { ok: true, msg: '背了 2 点业，这笔账两清。' };
   }
   if (act === 'settle') {
     if (e.kind === 'debt') {

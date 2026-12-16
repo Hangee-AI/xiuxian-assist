@@ -401,6 +401,162 @@ console.log('\n== K. K-01R：Q6 推掉 −8 / Q7 链账保护 ==');
   { const s = fresh(30); const e = chainRow(s, { id: 'lg_night_peiqi_2' }); e.stage = 1; eq('K15 Q7 第二笔链账不再锁', life.ledgerOffers(s, e).settle.ok, true); }
 }
 
+console.log('\n== L. K-17 账本二阶段：转 / 替还 / 以命抵 / 背业清账 ==');
+{
+  const met = (s, id, favor = 40) => { life.addFavor(s, id, favor); };
+  const base = (o = {}) => {
+    const s = fresh(30);
+    L(s).lingshi = 10;
+    L(s).bag.herb = 1;
+    const e = add(s, { id: o.id || 'l1', chain: 'plain', kind: o.kind || 'debt', who: o.who || 'shen', name: o.name || '沈三', amount: o.amount || 1, due: o.due || 35, scene: 'gate', note: o.note || '' });
+    return { s, e };
+  };
+  // L1 转成情（债→情）
+  {
+    const { s, e } = base({ amount: 2 });
+    eq('L1 债可转成情', life.ledgerOffers(s, e).turn && life.ledgerOffers(s, e).turn.label, '转成情');
+    const r = life.ledgerAct(s, e.id, 'turn');
+    eq('L1b 转成情后 kind=favor', `${r.ok}/${e.kind}`, 'true/favor');
+    eq('L1c 转成情对象亲疏 +2', favorOf(s, 'shen'), 2);
+    eq('L1d 转类不算清账', life.ledgerMood(s).done, 0);
+    eq('L1e 账仍在账上', L(s).ledger.length, 1);
+  }
+  // L2 转成约（仇→约）
+  {
+    const { s, e } = base({ kind: 'grudge', who: 'baitang', name: '白棠', amount: 1 });
+    const r = life.ledgerAct(s, e.id, 'turn');
+    eq('L2 仇转成约', `${r.ok}/${e.kind}`, 'true/pact');
+    eq('L2b 转成约对象亲疏 +1', favorOf(s, 'baitang'), 1);
+  }
+  // L3 情/约没有转类
+  {
+    const { s, e } = base({ kind: 'favor' });
+    eq('L3 情没有转类', life.ledgerOffers(s, e).turn, null);
+    eq('L3b 直接调 turn 被拒', life.ledgerAct(s, e.id, 'turn').ok, false);
+  }
+  // L4 链账不参与转
+  {
+    const s = fresh(30);
+    const e = add(s, { id: 'lg_night_peiqi', chain: 'night', kind: 'favor', who: 'peiqi', name: '裴七', amount: 1, due: 40, scene: 'forest' });
+    const off = life.ledgerOffers(s, e);
+    eq('L4 链账无转类/转手', `${off.turn}/${off.transfer}`, 'null/null');
+    eq('L4b 链账 turn 被拒', life.ledgerAct(s, e.id, 'turn').ok, false);
+    eq('L4c 链账 transfer 被拒', life.ledgerAct(s, e.id, 'transfer').ok, false);
+  }
+  // L5 转给别人（债）
+  {
+    const { s, e } = base({ amount: 2 });
+    met(s, 'qingwu', 40);
+    eq('L5 债可转给青梧', life.ledgerOffers(s, e).transfer && life.ledgerOffers(s, e).transfer.label, '转给青梧');
+    const r = life.ledgerAct(s, e.id, 'transfer');
+    eq('L5b 转手成功', `${r.ok}/${e.who}/${e.name}`, 'true/qingwu/青梧');
+    eq('L5c 接手人亲疏 +2', favorOf(s, 'qingwu'), 42);
+    eq('L5d 转手不算清账', life.ledgerMood(s).done, 0);
+  }
+  // L5e 只有账主本人熟识时不能转
+  {
+    const s = fresh(30);
+    met(s, 'shen', 40);
+    const e = add(s, { id: 'l5e', chain: 'plain', kind: 'debt', who: 'shen', name: '沈三', amount: 1, due: 35, scene: 'gate' });
+    eq('L5e 只有账主熟人时不转手', life.ledgerOffers(s, e).transfer, null);
+    eq('L5f 无接手人直接调被拒', life.ledgerAct(s, e.id, 'transfer').ok, false);
+  }
+  // L6 转手只限债/情
+  {
+    const { s, e } = base({ kind: 'grudge', who: 'baitang', name: '白棠', amount: 1 });
+    met(s, 'qingwu', 40);
+    eq('L6 仇不能转手', life.ledgerOffers(s, e).transfer, null);
+    eq('L6b 仇 transfer 被拒', life.ledgerAct(s, e.id, 'transfer').ok, false);
+  }
+  // L7 替还：亲疏 10 不算信得过
+  {
+    const { s, e } = base({ kind: 'grudge', who: 'baitang', name: '白棠', amount: 1 });
+    met(s, 'qingwu', 10);
+    eq('L7 亲疏 10 不算信得过', life.ledgerOffers(s, e).standin, null);
+    eq('L7b 无代还人直接调被拒', life.ledgerAct(s, e.id, 'standin').ok, false);
+  }
+  // L8 替还：自己没钱也能托人赔礼
+  {
+    const { s, e } = base({ kind: 'grudge', who: 'baitang', name: '白棠', amount: 2 });
+    L(s).lingshi = 0;
+    met(s, 'qingwu', 40);
+    eq('L8 自己没钱了结置灰', life.ledgerOffers(s, e).settle.ok, false);
+    eq('L8b 替还可点', life.ledgerOffers(s, e).standin.ok, true);
+    const r = life.ledgerAct(s, e.id, 'standin');
+    eq('L8c 替还成功且账清', `${r.ok}/${L(s).ledger.length}`, 'true/0');
+    eq('L8d 对方亲疏 +3', favorOf(s, 'baitang'), 3);
+    eq('L8e 代还人亲疏 +4', favorOf(s, 'qingwu'), 44);
+    eq('L8f 自己灵石不动', L(s).lingshi, 0);
+    eq('L8g 替还算清账', life.ledgerMood(s).done, 1);
+  }
+  // L9 替还：债代收抽 2
+  {
+    const { s, e } = base({ kind: 'debt', amount: 3, due: 35 });
+    met(s, 'qingwu', 40);
+    L(s).lingshi = 10;
+    const r = life.ledgerAct(s, e.id, 'standin');
+    eq('L9 债替还收益 3−2=1', L(s).lingshi, 11);
+    eq('L9b 代还人亲疏 +4', favorOf(s, 'qingwu'), 44);
+    eq('L9c 成功', r.ok, true);
+  }
+  // L10 替还 / 以命抵 / 背业 的链账闸
+  {
+    const s = fresh(30);
+    met(s, 'qingwu', 40);
+    const e = add(s, { id: 'lg_night_peiqi', chain: 'night', kind: 'favor', who: 'peiqi', name: '裴七', amount: 1, due: 40, scene: 'forest' });
+    const off = life.ledgerOffers(s, e);
+    eq('L10 链账未露面 替还置灰', off.standin && off.standin.ok, false);
+    eq('L10b 链账未露面 以命抵/背业置灰', `${off.life.ok}/${off.karma.ok}`, 'false/false');
+    eq('L10c 链账 standin 被拒', life.ledgerAct(s, e.id, 'standin').ok, false);
+    e.chainSeen = 25;
+    eq('L10d 露面后替还可点', life.ledgerOffers(s, e).standin.ok, true);
+  }
+  // L11 以命抵
+  {
+    const { s, e } = base({ amount: 2 });
+    eq('L11 以命抵价 = 2+amount', life.ledgerOffers(s, e).life.label, '以命抵（寿 −4 年）');
+    const r = life.ledgerAct(s, e.id, 'life');
+    eq('L11b 折寿 4 年', L(s).span, 76);
+    eq('L11c 账两清', L(s).ledger.length, 0);
+    eq('L11d 清账 +1% 问心', life.ledgerMood(s).delta, 0.01);
+    eq('L11e 成功', r.ok, true);
+  }
+  // L12 余寿不够
+  {
+    const { s, e } = base({ amount: 2 });
+    L(s).span = 34;
+    eq('L12 余寿 4 年不够折 4 年', life.ledgerOffers(s, e).life.ok, false);
+    eq('L12b 直接调被拒', life.ledgerAct(s, e.id, 'life').ok, false);
+    eq('L12c 寿元不动', L(s).span, 34);
+  }
+  // L13 背业清账
+  {
+    const { s, e } = base({ amount: 1 });
+    eq('L13 背业按钮', life.ledgerOffers(s, e).karma.label, '背业清账（业 +2）');
+    const r = life.ledgerAct(s, e.id, 'karma');
+    eq('L13b 业 +2', L(s).karma, 2);
+    eq('L13c 账两清', L(s).ledger.length, 0);
+    eq('L13d 成功', r.ok, true);
+  }
+  // L14 老档账缺新字段照常
+  {
+    const s = { life: { ...life.newLife(), year: 30, ledger: [{ id: 'lg_night_peiqi', chain: 'night', kind: 'favor', who: 'peiqi', name: '裴七', amount: 1, due: 40, scene: 'forest' }] } };
+    const e = L(s).ledger[0];
+    const off = life.ledgerOffers(s, e);
+    eq('L14 老档拿得到新动作', !!(off.life && off.karma), true);
+    eq('L14b 老档未露面 新动作置灰', off.life.ok, false);
+    eq('L14c 老档原四动作不变', `${off.settle.ok}/${off.barter.ok}/${off.roll.ok}/${off.refuse.ok}`, 'false/false/true/true');
+  }
+  // L15 转手后的对象
+  {
+    const { s, e } = base({ kind: 'favor', who: 'baitang', name: '白棠', amount: 1 });
+    met(s, 'qingwu', 40);
+    life.ledgerAct(s, e.id, 'transfer');
+    eq('L15 情转手后 who=青梧', e.who, 'qingwu');
+    eq('L15b 转手不算清账', life.ledgerMood(s).done, 0);
+  }
+}
+
 console.log(`\n===== ${passN} PASS / ${failN} FAIL =====`);
 if (failN) {
   console.log(`失败用例：${failures.join('、')}`);
