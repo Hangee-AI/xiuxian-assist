@@ -3,6 +3,7 @@
 > 基线：`deliver/K-19R` @ `2ee0c4a`（基于 `46e25cf`）→ 本分支 `deliver/K-19S`
 > 盘点方式：仓库文件实际存在性 + `scripts/build-*.mjs` 清单 + `dist/` 静态引用扫描 + 16 页 CDP 探针 404 实测（2026-12-17）。
 > 大小均为**估算**，用于判断是漏拷文件还是整目录没带；实际以主工作区为准。
+> **K-19T 更新（2026-12-17）**：`gate-lite.webp` 已补程序化动态占位（`scripts/gen-gate-lite.py`，720×405 / 24 帧 / 163,728 B，源 `public/assets/scenes/gate-v3.jpg`），正式美术仍待替换；`release-check` 已 exit 0。各项「已有兜底」确认见 `docs/handoff/REPORT_K-19T.md` §4。
 
 ## 0. 一句话现状
 
@@ -21,7 +22,7 @@
 | 路径 | 用途 | 优先级 | 期望大小（估算） | 缺了会怎样 |
 |---|---|---|---|---|
 | `assets/scenes/gate-v2.jpg` | 标题页主背景（`index.html:179`；`release-check` 也查它） | 必须有 | 0.3–1 MB | 标题页破图（K-19S 探针仍 404 + 破图 1）；`build-standalone` 校验失败 |
-| `assets/scenes/gate-lite.webp` | 标题页轻量动态背景（`index.html:180`；`release-check` 查 `gate-lite-<hash>.webp` / `public/assets/scenes/gate-lite.webp`） | 必须有 | 80–200 KB | 标题页第二层背景破图；`release-check` 2 项 FAIL；`publish.sh` 无条件 `cp` 会中止 |
+| `assets/scenes/gate-lite.webp` | 标题页轻量动态背景（`index.html:180`；`release-check` 查 `gate-lite-<hash>.webp` / `public/assets/scenes/gate-lite.webp`） | 必须有（K-19T 已有程序化占位，正式美术待替换） | 80–200 KB | 标题页第二层背景破图；`release-check` 2 项 FAIL；`publish.sh` 无条件 `cp` 会中止。**K-19T**：已由 `scripts/gen-gate-lite.py` 从 `gate-v3.jpg` 生成 24 帧 WebP 占位（163,728 B），Vite 已输出 hash 并接入首页 |
 | `assets/video/intro-a.mp4` | 序章视频 A（`src/main.js` / `src/pano.js`） | 必须有 | 5–15 MB | 开场视频无法播放/黑屏（仅剩静态背景） |
 | `assets/video/intro-b.mp4` | 序章视频 B（`src/main.js` / `src/pano.js`） | 必须有 | 5–15 MB | 序章后半段无法播放 |
 | `assets/video/intro-a-poster.jpg` | 序章视频封面（`index.html` / `panorama.html`） | 必须有 | 100–300 KB | 视频未播前 404、破图（探针 index/panorama 均命中） |
