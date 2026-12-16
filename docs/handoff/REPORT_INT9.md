@@ -164,4 +164,7 @@ headless Chrome 157（`--use-gl=angle --use-angle=swiftshader --enable-unsafe-sw
 
 未上传 dist 全量；未提交 `node_modules/`、`dist/`、根目录构建 JS、token、keystore。
 
-**push 状态**：待执行。
+**push 状态**：已按约定尝试一次 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`（token 仅作为进程环境变量传给临时 `GIT_ASKPASS` 脚本，脚本用后即删，未写入任何文件 / 报告 / `.git/config` / 日志），返回 403 后立即停手、未重试。
+- 退出码：**128**
+- 原始错误：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` + `The requested URL returned error: 403`
+- 本地 `lingxu/integration` 已含全部提交（合流 `ad41935` / `3a9bea6` + 报告/冲突文档 `e3cec34` + push 状态回填提交），交付 bundle 已保留；待 lead 确认仓库写权限后执行 `git push origin lingxu/integration` 即可（日志：`push.log`）。
