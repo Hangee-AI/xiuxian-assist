@@ -8,7 +8,8 @@
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build --emptyOutDir false && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs",
+    "build": "vite build --emptyOutDir false && node scripts/build-pixelfx.mjs && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs",
+    "build:pixelfx": "node scripts/build-pixelfx.mjs",
     "build:abyss": "node scripts/build-abyss.mjs",
     "build:backhill": "node scripts/build-backhill.mjs",
     "build:petal": "node scripts/build-petal.mjs",

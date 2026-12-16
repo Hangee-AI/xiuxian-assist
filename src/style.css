@@ -223,8 +223,9 @@ body {
   position: relative;
   z-index: 2;
   width: min(520px, calc(100vw - 64px));
-  margin-left: clamp(32px, 9vw, 152px);
-  padding: 36px 0;
+  margin-left: calc(clamp(32px, 9vw, 152px) + env(safe-area-inset-left, 0px));
+  padding: calc(36px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px)
+    calc(36px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
   animation: titleRise 900ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 @keyframes titleRise {
@@ -351,11 +352,17 @@ body {
   margin-top: 20px;
 }
 .title-secondary button {
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
   border: 0;
   background: none;
   color: rgba(217, 211, 198, 0.5);
   font-size: 12px;
+  line-height: 1.2;
   letter-spacing: 0.26em;
   cursor: pointer;
   transition: color 200ms ease;
@@ -564,6 +571,7 @@ body {
   font-family: var(--sans);
   font-size: 14px;
   letter-spacing: 0.16em;
+  min-height: 44px;
   padding: 11px 26px;
   border-radius: 2px;
   border: 1px solid var(--line);
@@ -649,10 +657,10 @@ body {
 
 .panel-close {
   position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 30px;
-  height: 30px;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   color: rgba(217, 211, 198, 0.45);
@@ -1259,10 +1267,15 @@ body {
 }
 .set-row .sr-name { display: block; font-size: 13px; letter-spacing: 0.14em; color: var(--ink); }
 .set-row .sr-note { display: block; margin-top: 4px; font-size: 11px; line-height: 1.6; color: rgba(217, 211, 198, 0.42); }
-.set-toggle { min-width: 58px; padding: 6px 10px; font-size: 12px; letter-spacing: 0.2em; }
-.set-range { width: 148px; accent-color: #e8c98a; }
+.set-toggle { min-width: 58px; min-height: 44px; padding: 6px 10px; font-size: 12px; letter-spacing: 0.2em; }
+.set-range { width: 148px; min-height: 44px; accent-color: #e8c98a; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
 .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 13px;
   border: 0;
   background: transparent;
@@ -1350,7 +1363,8 @@ body {
     width: 100%;
     min-height: 100%;
     margin: 0;
-    padding: 72px 26px 34px;
+    padding: calc(72px + env(safe-area-inset-top, 0px)) calc(26px + env(safe-area-inset-right, 0px))
+      calc(34px + env(safe-area-inset-bottom, 0px)) calc(26px + env(safe-area-inset-left, 0px));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1791,3 +1805,24 @@ body.q-low *::after {
   scroll-behavior: auto !important;
 }
 body.q-low .panel { box-shadow: none; }
+
+/* A-18F：网页版离线提示（Service Worker 断网回退时显示，不挡操作） */
+#offline-tip {
+  position: fixed;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  z-index: 220;
+  max-width: calc(100vw - 24px);
+  padding: 8px 14px;
+  border: 1px solid rgba(232, 201, 138, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 11, 17, 0.92);
+  color: #f2dfb2;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-align: center;
+  pointer-events: none;
+}
+#offline-tip[hidden] { display: none; }

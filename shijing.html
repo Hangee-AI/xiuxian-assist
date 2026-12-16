@@ -67,7 +67,7 @@
   #top {
     position: fixed; top: 0; left: 0; right: 0; z-index: 26;
     display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-    padding: 20px 30px 0; pointer-events: none;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) calc(30px + env(safe-area-inset-right, 0px)) 0 calc(30px + env(safe-area-inset-left, 0px)); pointer-events: none;
   }
   #top > * { pointer-events: auto; }
   .brand { display: flex; flex-direction: column; gap: 7px; user-select: none; }
@@ -98,7 +98,7 @@
   .hud .hud-link:hover { background: rgba(190, 82, 66, .22); color: #ffe4d6; }
   .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
   .tbtn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 8px 12px;
     background: rgba(8, 12, 18, .58); border: 1px solid rgba(201, 168, 106, .3); border-radius: 5px;
     color: #e9dcc0; font-size: 12px; letter-spacing: .12em; line-height: 1; cursor: pointer; text-decoration: none;
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -137,7 +137,7 @@
 
   /* ---------------- 操作提示 ---------------- */
   #hint {
-    position: fixed; left: 30px; bottom: 30px; z-index: 22;
+    position: fixed; left: calc(30px + env(safe-area-inset-left, 0px)); bottom: calc(30px + env(safe-area-inset-bottom, 0px)); z-index: 22;
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     font-size: 11.5px; letter-spacing: .1em; color: #c6bba1;
     text-shadow: 0 1px 8px rgba(0, 0, 0, .95);
@@ -154,9 +154,9 @@
 
 /* ---------------- 五景切换条 ---------------- */
   #switcher {
-    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     z-index: 23; display: flex; align-items: stretch; gap: 2px;
-    padding: 6px; max-width: calc(100vw - 28px);
+    padding: 6px; max-width: calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
     background: rgba(8, 12, 18, .72); border: 1px solid rgba(201, 168, 106, .28); border-radius: 10px;
     backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1);
     box-shadow: 0 12px 38px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .045);
@@ -165,8 +165,8 @@
   }
   #switcher::-webkit-scrollbar { display: none; }
   .sw {
-    position: relative; flex: 0 0 auto; display: flex; align-items: baseline; gap: 6px;
-    padding: 9px 13px 10px; border: 1px solid transparent; border-radius: 7px;
+    position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 9px 13px 10px; border: 1px solid transparent; border-radius: 7px;
     background: transparent; cursor: pointer; color: #b6ab92;
     transition: color .22s, background .22s, border-color .22s, box-shadow .22s;
   }
@@ -331,14 +331,14 @@
   }
   .paper > * { position: relative; z-index: 1; }
   .p-x {
-    flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(110, 86, 48, .4);
+    flex: none; width: 45px; height: 45px; border-radius: 50%; border: 1px solid rgba(110, 86, 48, .4);
     background: transparent; color: #5c4a2c; font-size: 13px; line-height: 1; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
     transition: background .2s, border-color .2s, color .2s;
   }
   .p-x:hover { background: rgba(110, 86, 48, .14); border-color: rgba(110, 86, 48, .7); color: #2a2318; }
   .p-btn {
-    display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 45px; padding: 9px 20px;
     background: transparent; border: 1px solid rgba(90, 70, 38, .62); border-radius: 3px;
     color: #33291a; font-size: 13px; letter-spacing: .18em; cursor: pointer;
     transition: background .22s, border-color .22s, box-shadow .22s;
@@ -413,7 +413,7 @@
   .jb-cnt { flex: none; font-size: 11px; letter-spacing: .06em; color: #7a5a22; }
   .jb-cnt.done { color: #8a5a22; }
   .jr {
-    display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 7px; margin: 1px 0;
+    display: flex; align-items: center; gap: 9px; width: 100%; min-height: 45px; padding: 6px 7px; margin: 1px 0;
     background: none; border: 0; border-radius: 3px; text-align: left; cursor: pointer;
     transition: background .18s;
   }
@@ -428,7 +428,7 @@
   .jr:hover .ja { opacity: 1; transform: translateX(0); }
   .j-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; margin-top: 6px; border-top: 1px solid rgba(110, 82, 40, .38); flex-wrap: wrap; }
   .j-foot-hint { font-size: 11px; letter-spacing: .1em; color: #85724f; }
-  .j-foot-hint a { color: #8f3a2c; text-decoration: none; border-bottom: 1px solid rgba(143, 58, 44, .5); padding-bottom: 1px; margin-left: 4px; }
+  .j-foot-hint a { display: inline-flex; align-items: center; min-height: 45px; color: #8f3a2c; text-decoration: none; border-bottom: 1px solid rgba(143, 58, 44, .5); padding-bottom: 1px; margin-left: 4px; }
   .j-foot-hint a:hover { color: #b0432f; border-bottom-color: #b0432f; }
 
   /* 开场 */
@@ -471,7 +471,7 @@
   .fb-rule { width: 140px; height: 1px; margin: 22px auto; background: linear-gradient(90deg, transparent, rgba(201, 168, 106, .8), transparent); }
   .fb-txt { font-size: 14px; line-height: 2; letter-spacing: .08em; color: #c6bba1; }
   .fb-acts { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .fb-acts a { padding: 9px 18px; border: 1px solid rgba(201, 168, 106, .46); border-radius: 4px; color: #f0e3c6; text-decoration: none; font-size: 12.5px; letter-spacing: .14em; transition: background .2s, border-color .2s; }
+  .fb-acts a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border: 1px solid rgba(201, 168, 106, .46); border-radius: 4px; color: #f0e3c6; text-decoration: none; font-size: 12.5px; letter-spacing: .14em; transition: background .2s, border-color .2s; }
   .fb-acts a:hover { background: rgba(201, 168, 106, .13); border-color: rgba(240, 215, 154, .8); }
 
   /* 过渡与提示 */
@@ -480,7 +480,7 @@
     transition: opacity .22s ease; will-change: opacity;
   }
   #toast {
-    position: fixed; left: 50%; bottom: 100px; z-index: 34; transform: translate(-50%, 8px);
+    position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); z-index: 34; transform: translate(-50%, 8px);
     padding: 9px 18px; border-radius: 4px; background: rgba(8, 12, 18, .84);
     border: 1px solid rgba(201, 168, 106, .36); color: #f0e4c8;
     font-size: 12.5px; letter-spacing: .1em; white-space: nowrap;
@@ -507,7 +507,7 @@
     #hint .hint-m { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; }
   }
   @media (max-width: 760px) {
-    #top { padding: 12px 13px 0; gap: 8px; }
+    #top { padding: calc(12px + env(safe-area-inset-top, 0px)) calc(13px + env(safe-area-inset-right, 0px)) 0 calc(13px + env(safe-area-inset-left, 0px)); gap: 8px; }
     .brand { gap: 5px; }
     .brand-main { gap: 6px; white-space: nowrap; }
     .brand-lx { font-size: 20px; letter-spacing: .1em; }
@@ -529,17 +529,17 @@
     .st-kicker .st-line { width: 26px; }
     #st-epi { font-size: 11.5px; letter-spacing: .12em; text-indent: .12em; margin-top: 8px; }
     #hint {
-      left: 50%; right: auto; bottom: auto; top: 94px; transform: translateX(-50%);
+      left: 50%; right: auto; bottom: auto; top: calc(94px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
       max-width: 92vw; justify-content: center; font-size: 10px; letter-spacing: .06em;
       text-align: center; gap: 5px; width: max-content;
     }
     #hint .hk { padding: 1px 4px; font-size: 9px; }
-    #switcher { bottom: 10px; padding: 5px; border-radius: 9px; gap: 1px; max-width: calc(100vw - 16px); }
+    #switcher { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 5px; border-radius: 9px; gap: 1px; max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
     .sw { padding: 7px 9px 8px; gap: 4px; }
     .sw .sw-no { font-size: 8.5px; }
     .sw .sw-nm { font-size: 12px; letter-spacing: .1em; }
     .sw.on::after { width: 12px; bottom: 2px; }
-    #joystick { bottom: 76px; left: 14px; width: 96px; }
+    #joystick { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: calc(14px + env(safe-area-inset-left, 0px)); width: 96px; }
     .joy-base { width: 96px; height: 96px; }
     .joy-knob { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
     .lp-in { font-size: 11.5px; padding: 6px 9px 6px 8px; letter-spacing: .08em; gap: 5px; }
