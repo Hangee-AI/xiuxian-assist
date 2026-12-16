@@ -116,9 +116,12 @@
 
 ---
 
-## 8. push 状态（回填）
+## 8. push 状态
 
-- 待回填：按约定尝试一次 push；若 403 则停手不重试，token 仅作为进程环境变量传给临时 `GIT_ASKPASS` 脚本，不写入文件/报告/`.git/config`/日志。
+- 已按约定尝试一次 `git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/P-30:refs/heads/deliver/P-30`；失败并停手，**未重试**。
+- 原始错误：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` + `The requested URL returned error: 403`（exit 128）。
+- token 仅作为进程环境变量传给临时 `GIT_ASKPASS` 脚本，未写入任何文件、报告、`.git/config` 或磁盘日志；脚本用后即删。
+- 本地 `deliver/P-30` 已含最终提交与交付 bundle；待 lead 确认仓库写权限后，在仓库内执行 `git push origin deliver/P-30` 即可。
 
 ---
 
