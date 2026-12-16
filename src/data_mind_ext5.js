@@ -75,18 +75,18 @@ export const MINDS_EXT5 = [
     id: 'mx5_measure_old_verdict',
     npc: 'measure_elder',
     title: '旧判词',
-    say: '执尺长老把一张发黄的判词压在尺下：「赵阈的新碑刻好了，旧判词还在我这儿。你替我抄一份，当年写的什么就抄什么，别把后来的事添进去。」',
+    say: '执尺长老把一张发黄的判词压在尺下：「赵阈当年的判词还在我这儿。你替我抄一份，当年写的什么就抄什么，别把他让出听讲位子的事添进去。」',
     call: '测灵石旁的桌上摆着旧历、判词和那把乌木尺。尺尾的红磨淡了，他用指腹按住纸角。',
-    scene: 'plaza', chain: 'measureverdict', step: 1, after: 'zhao_newstele',
+    scene: 'plaza', chain: 'measureverdict', step: 1, after: 'zhao_copy',
     need: [{ key: 'copy', n: 1, text: '把旧判词原样抄一份' }],
     pay: {
       bond: 1, merit: 7,
-      log: '他看完抄纸，没有改一个字，只在背面记下新碑落成的年份。两张纸叠在一起，一张写灵根，一张写名字，中间隔着二十多年。',
+      log: '他看完抄纸，没有改一个字，只把判词和赵阈抄过的旧册放在一处。一张写灵根，一张写名字，中间隔着二十多年。',
     },
     due: 9,
     hint: '藏经阁抄一份 · 回测灵石',
     weight: 5,
-    when: (l) => l.year >= 40,
+    when: (l) => l.year >= 25,
   },
 
   /* ---------------- 守剑婢 · 剑鞘上的名字 ---------------- */
