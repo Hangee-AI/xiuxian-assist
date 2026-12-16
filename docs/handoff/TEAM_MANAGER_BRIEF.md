@@ -156,7 +156,7 @@
 - 镜像 `main` = `9838210`（K-26/27/28 全部合入；此前 `4a8340a` 第四轮派单含 H 轨）；私有源 `assist` 同步；线上发布以 `LEAD_NOTES.md` 最新一节为准。
 - 内容现状（K 轨合入后）：`EVENTS` 637、`MINDS` 265、`PEOPLE` 44（ORDER 25）、账本 openers 42、回响链 46、结局 12（F-02 已合）、主线 54 节点；`validate-content` → `ERROR 0 · WARN 2`（旧账）；`test-ledger` 222 PASS、`test-endings` 41 PASS、`test-first-hour` PASS（WARN Ⅲ-7）；build+release-check 全过。
 - **当前派单**：`DISPATCH_W4_ROUND4_80.md`（G 轨 12 + F 轨 7 + E-14/15/16 + S-19..21 + A/P/L/K 剩余 + §7 H 轨 8 + §8 I 轨 7 = **65 卡**）；转发话术见 §5 / §7 末 / §8 末。K-26/27/28 已合入，无需再做；H-01/H-03/H-04/H-05/I-02/I-03/I-04/I-05/I-07 清单可立即开工。
-- 美术生图：Lux3D key（`C:/古风/apikey.txt`）当前 `no credits`，I-02/H-03/H-04 请先交提示词/脚本/清单，出图后入库；来源授权按 P-24 台账记。
+- 美术生图：**由团队助手自行生成并入库**（用户 m11066；lead 侧 Lux3D key 已无额度，不要依赖）；I-02/H-03/H-04 直接出图、接回退、来源授权按 P-24 台账记；若助手本机确实无生图工具，交提示词/脚本/清单并写「阻塞：本机无生图工具」。
 - 已建好并接线的 W4 文件：`src/data_ledger_ext16..25.js`、`data_events_ext8..14.js`、`data_mind_ext5..9.js`、`data_people_ext3/4.js`、`data_people_over..over5.js`、`data_people_pair_ext.js`；`src/saves.js`、`src/settings.js`、`src/achievements.js` 已上线。**写入即生效**。
 
 ---
