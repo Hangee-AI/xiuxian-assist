@@ -1216,7 +1216,7 @@
         background: linear-gradient(180deg, rgba(10,13,19,.88), rgba(6,8,13,.92));
         backdrop-filter: blur(3px); }
       .dock-act { display: flex; flex-direction: column; align-items: center; justify-content: center;
-        min-width: 52px; padding: 5px 9px 4px; border: 0; border-radius: 2px; background: transparent;
+        min-width: 52px; min-height: 44px; padding: 5px 9px 4px; border: 0; border-radius: 2px; background: transparent;
         color: #efe0be; font: inherit; font-size: 12px; letter-spacing: .08em; line-height: 1.15;
         cursor: pointer; white-space: nowrap; transition: background 160ms ease, color 160ms ease; }
       .dock-act b { font-weight: 400; }
@@ -1268,7 +1268,7 @@
         #map-dock #dock-next { width: auto; max-width: none; flex: 1 1 100%; padding-left: 16px; padding-right: 50px; min-width: 0; }
         #dock-guide { flex: 1 1 0; padding: 8px 10px; }
         #dock-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-        .dock-act { min-height: 42px; padding: 6px 4px; }
+        .dock-act { min-height: 44px; padding: 6px 4px; }
         /* 练气/寿元顶栏已经写过一遍：窄屏把这一格让给「下一步」，别被省略成「去丹…」 */
         #map-dock .dock-card > :nth-child(1),
         #map-dock .dock-card > :nth-child(2) { display: none; }
@@ -2613,10 +2613,11 @@
          实测 390 宽时胶囊只有 23px、木牌 20px、侧边抽屉把手 22px，
          手指点不准。这里只抬高度/命中区，不动字号、配色和间距。 */
       #hud-btns button, #hud-more button, .btn, .tab, .bh-bag, .ar-test,
-      #dock-guide, .dock-act, #back-map,
+      #dock-guide, #back-map,
       .pp-gift, .pr-item, .bio-fold > summary, .fr-go, .dir, .scroll,
       #opening-steps button {
         min-height: 40px; }
+      .dock-act { min-height: 44px; }
       /* 底栏那排「渡劫四事」的点整块可点（触屏没 hover 看 title），给足高度 */
       #map-dock .dock-dots { min-height: 40px; align-items: center; padding: 0 4px; cursor: pointer; }
       #back-map { display: inline-flex; align-items: center; }
@@ -3201,7 +3202,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .fp-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 10px 2px 8px;
         font-size: 10.5px; color: rgba(226,217,200,.46); }
       .fp-actions, .fate-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-      .fp-actions .btn, .fate-actions .btn { flex: 1 1 150px; min-height: 40px; }
+      .fp-actions .btn, .fate-actions .btn { flex: 1 1 150px; min-height: 44px; }
       .fate-offer-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; margin: 10px 0 8px; }
       .fate-offer-head b { font-family: var(--serif), serif; font-weight: 400; letter-spacing: .08em; color: #f2dfb2; }
       .fate-offer-head span { font-size: 10.5px; color: rgba(226,217,200,.48); }
@@ -3236,7 +3237,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       @media (max-width: 420px) {
         #fate-pick { padding: 8px; align-items: flex-start; }
         .fp-wrap { max-height: calc(100vh - 16px); padding: 14px 10px 10px; }
-        .fp-actions .btn, .fate-actions .btn { flex-basis: 100%; min-height: 38px; }
+        .fp-actions .btn, .fate-actions .btn { flex-basis: 100%; min-height: 44px; }
         .fate-gitem { padding: 5px 6px; }
         .fp-sub { font-size: 11.5px; }
       }
