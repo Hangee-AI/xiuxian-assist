@@ -2663,6 +2663,40 @@
 /* 账本 2.0 二阶段（K-17）：转 / 替还 / 以命抵 的次要按钮行 */
 .craft-row .lg-acts-alt { margin-top: 4px; opacity: .92; }
 .craft-row .lg-acts-alt .btn { font-size: 11px; padding: 4px 9px; }
+
+/* K-26 成就面板：分组列条目，未达成压暗；隐藏成就只露问号 */
+.ach-bar { height: 8px; margin: 12px 0 6px; border-radius: 999px;
+  background: rgba(201, 168, 106, .14); overflow: hidden; }
+.ach-bar i { display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #8f6f3d, #e8c98a); transition: width .35s ease; }
+.ach-group { margin-top: 16px; }
+.ach-group-head { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline;
+  padding-bottom: 6px; border-bottom: 1px solid rgba(232, 201, 138, .16); }
+.ach-group-head b { font-size: 15px; letter-spacing: .18em; color: #f2dfb2; font-weight: 400; }
+.ach-group-head span { font-size: 11.5px; color: rgba(226, 217, 200, .45); }
+.ach-group-head em { font-size: 11px; color: rgba(232, 201, 138, .62); font-style: normal; }
+.ach-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px;
+  align-items: center; padding: 9px 2px; border-bottom: 1px solid rgba(232, 201, 138, .07); }
+.ach-seal { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 15px; color: rgba(226, 217, 200, .35); border: 1px dashed rgba(232, 201, 138, .22);
+  background: rgba(10, 14, 21, .5); }
+.ach-row.on .ach-seal { color: #1a1408; border: 1px solid rgba(243, 220, 172, .85);
+  background: linear-gradient(180deg, #f3dcac, #ddba7c); box-shadow: 0 0 12px rgba(232, 201, 138, .22); }
+.ach-main b { display: block; font-size: 14px; letter-spacing: .06em; font-weight: 400;
+  color: rgba(226, 217, 200, .6); }
+.ach-row.on .ach-main b { color: #f6e7c4; }
+.ach-main em { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.55;
+  font-style: normal; color: rgba(226, 217, 200, .42); }
+.ach-row.on .ach-main em { color: rgba(226, 217, 200, .68); }
+.ach-state { font-size: 10.5px; letter-spacing: .08em; white-space: nowrap;
+  color: rgba(226, 217, 200, .28); }
+.ach-row.on .ach-state { color: #a8d8a0; }
+.ach-row.secret .ach-main b { letter-spacing: .3em; color: rgba(226, 217, 200, .35); }
+@media (max-width: 560px) {
+  .ach-row { grid-template-columns: 32px minmax(0, 1fr); }
+  .ach-state { grid-column: 2; justify-self: start; }
+  .ach-seal { width: 30px; height: 30px; font-size: 13px; }
+}
 </style>
   </head>
   <body>
@@ -2717,6 +2751,7 @@
           <button id="btn-mount">坐骑</button>
           <button id="btn-shijing">后山秘境</button>
           <button id="btn-codex">图鉴</button>
+          <button id="btn-achievements">成就</button>
           <button id="btn-archive">命簿</button>
         </div>
       </div>
