@@ -208,4 +208,7 @@ after  cards 113.0 chars 22389.0 pure 49.75 incl 64.45 formulaIncl 64.82
 
 ## 7. push 记录
 
-见交付时回填；若返回 403 / 4042 / 3003 即停手，未自动重试。token 仅作为进程环境变量传给临时 `GIT_ASKPASS` 脚本，未写入任何文件、报告、`.git/config` 或磁盘日志，脚本用后即删。
+- 分支：`deliver/W4-TXT2`（实现提交 `fcf7759`）
+- 尝试一次：`git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/W4-TXT2:refs/heads/deliver/W4-TXT2`，返回：
+  `remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` / `The requested URL returned error: 403`（exit 128）。
+- 按约定 **403 即停、未自动重试**；token 仅通过进程环境变量传给临时 `GIT_ASKPASS` 脚本，未写入任何文件、报告、`.git/config` 或磁盘日志，脚本用后即删。分支、提交与 bundle 已就绪，待 lead 授予该仓库 Contents: Read and write 后从共享盘 `W4-TXT2/deliver-W4-TXT2.bundle` 推送即可。
