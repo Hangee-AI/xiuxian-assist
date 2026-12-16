@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "size": "1920x1080",
+  "viewport": "1440x810",
+  "reducedMotion": true,
+  "baseUrl": "http://127.0.0.1:4173",
+  "notes": "P-20 商店截图实机截取清单。全部图当前 PENDING（等 H-02/H-03/H-04 合入 + 真实存档 S1-S5）。H-02 合入后请按实际 DOM 给每镜补 steps.waitFor / click，选择器不要指向 ?debug/?cg/?npc。",
+  "shots": [
+    {
+      "id": "store-01-event-cost",
+      "file": "store-01-event-cost.png",
+      "url": "scenes.html?scene=map",
+      "storageFiles": { "lingxu.save.v1": "saves/S1.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "每个选择都标着价",
+      "p25": "shot-04-event.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：点进带代价 chip 的事件卡（首世前 3 年内）；waitFor 事件卡容器与选项代价；确认无截断/hover。"
+    },
+    {
+      "id": "store-02-ledger",
+      "file": "store-02-ledger.png",
+      "url": "scenes.html?panel=ledger",
+      "storageFiles": { "lingxu.save.v1": "saves/S2.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "这一世，还欠着什么",
+      "p25": "shot-05-ledger.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：waitFor 命簿/因果账面板；确认 3-5 笔不同状态账目可见、非空态。"
+    },
+    {
+      "id": "store-03-return",
+      "file": "store-03-return.png",
+      "url": "scenes.html",
+      "storageFiles": { "lingxu.save.v1": "saves/S2.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "到期的账，自己找上来",
+      "p25": "shot-06-return.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：从 S2 推进到某笔账到期年（如炭/药钱一类），waitFor 到期回响卡（左缘朱砂线/眉题 因果·到期）；不露第二幕还法。"
+    },
+    {
+      "id": "store-04-tribulation",
+      "file": "store-04-tribulation.png",
+      "url": "scenes.html?panel=tribulation",
+      "storageFiles": { "lingxu.save.v1": "saves/S3.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "雷问你三句话",
+      "p25": "shot-07-tribulation.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：waitFor 三问题干与题下引文；只截一题（如 你怕死吗？），不露选项加成/结算结果。"
+    },
+    {
+      "id": "store-05-map-years",
+      "file": "store-05-map-years.png",
+      "url": "scenes.html?scene=map",
+      "storageFiles": { "lingxu.save.v1": "saves/S1.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "一年一格，走哪儿都花年岁",
+      "p25": "shot-02-map.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：waitFor 舆图与 HUD（年份/寿元/境界）；确认热点名可读、无 HUD 重叠。"
+    },
+    {
+      "id": "store-06-ending",
+      "file": "store-06-ending.png",
+      "url": "scenes.html",
+      "storageFiles": { "lingxu.save.v1": "saves/S4.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "一世结束，账还在",
+      "p25": "shot-08-ending.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02 后补：进入大限/结局页；只截上半页或遮结局名与判词正文（保留 UI 框架），遮挡方式登记 P-24。"
+    },
+    {
+      "id": "store-07-people",
+      "file": "store-07-people.png",
+      "url": "scenes.html?panel=bio",
+      "storageFiles": { "lingxu.save.v1": "saves/S5.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "山上的人，都记着账",
+      "p25": "shot-09-people.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02/H-04 后补：waitFor 人物面板/人物行；头像 >=40x48，选 2-3 个辨识度高人物；H-04 不达标改拍 store-alt-spirit 并在 REPORT 说明。"
+    },
+    {
+      "id": "store-08-title",
+      "file": "store-08-title.png",
+      "url": "index.html",
+      "steps": [{ "wait": 1200 }],
+      "caption": "此簿尚白，第一笔由你落",
+      "p25": "shot-01-title.png",
+      "priority": "main",
+      "status": "PENDING",
+      "todo": "H-02/H-03 后补：干净本地存储；waitFor 标题页主按钮/字标；确认无 AI 开场视频、无调试入口、无旧版本号。"
+    },
+    {
+      "id": "store-alt-spirit",
+      "file": "store-alt-spirit.png",
+      "url": "scenes.html?roll=1",
+      "storageFiles": { "lingxu.save.v1": "saves/S1.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "灵根定五行",
+      "p25": "shot-03-spirit.png",
+      "priority": "alt",
+      "status": "PENDING",
+      "todo": "H-02 后补：测灵根揭晓金光窗口抓拍；不 P 字。仅作第 7 位替补或媒体包。"
+    },
+    {
+      "id": "store-alt-shijing",
+      "file": "store-alt-shijing.png",
+      "url": "shijing.html",
+      "steps": [{ "wait": 1500 }],
+      "caption": "后山秘境·可玩扩展",
+      "p25": "shot-10-shijing.png",
+      "priority": "alt",
+      "status": "PENDING",
+      "todo": "H-05/实机后补：后山·山坳或烬灯·长明；图注必须含「后山秘境·可玩扩展」；不进前 6 位。"
+    },
+    {
+      "id": "store-alt-craft",
+      "file": "store-alt-craft.png",
+      "url": "scenes.html?scene=alchemy",
+      "storageFiles": { "lingxu.save.v1": "saves/S2.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "剑、丹、符，都要花年岁",
+      "p25": "备选（P-27 R3）",
+      "priority": "alt",
+      "status": "PENDING",
+      "todo": "H-02 后补：炼丹火候/制符/阵法之一；只露已完成数值；按 lead 是否要强调三途决定是否启用。"
+    },
+    {
+      "id": "store-alt-codex",
+      "file": "store-alt-codex.png",
+      "url": "scenes.html?panel=codex",
+      "storageFiles": { "lingxu.save.v1": "saves/S4.json" },
+      "steps": [{ "wait": 1200 }],
+      "caption": "一世收场，据说有十二种",
+      "p25": "备选（P-27 R4）",
+      "priority": "alt",
+      "status": "PENDING",
+      "todo": "H-02 后补：图鉴/结局 12 格；用真实解锁进度，不伪造 12/12。"
+    }
+  ]
+}
