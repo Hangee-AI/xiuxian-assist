@@ -3797,6 +3797,9 @@ function panelRealm() {
   const gateLine2 = PORTAL_2D
     ? `剑狱残卷：${gates.dungeon ? '已破' : '未破'} · 一趟一年，战利品回灵墟领取`
     : `${gateLine}${hubLine ? ` · ${hubLine}` : ''}`;
+  /* G-04 后山秘境寻物：入山几次、带回过什么，摆在秘境面板上；信物可带回这里换宝。 */
+  const shj = life.shijingSummary(state);
+  const shjLine = `后山秘境寻物：入山 ${shj.runs} 次${shj.cleared ? ` · 三信物齐 ${shj.cleared}` : ''} · 身上信物 ${l.bag.tally || 0}/3 · 长明灯 ${shj.lamps} · 心魔破 ${shj.demons} · 拾剑 ${shj.swords}${shj.active ? ' · 上一趟尚未收束' : ''}`;
   const title = `秘境 · ${life.realmName(state)}${state.done.realm ? ' · 再进一次' : ''}`;
   /* 后山四处试炼不是四个外挂小游戏：它们留下的印记会折进这一世的战力。
      这里把账摊开——练了什么、折了多少，玩家才知道回去练值不值。 */
@@ -3836,7 +3839,7 @@ function panelRealm() {
     ${weak ? '<div class="panel-text" style="color:#e0a080">气血不足三成。先在门外把气养回来，再推门。</div>' : ''}
     ${
       over
-        ? '<div class="panel-text" style="color:#c9a86a">你身上已有 3 件信物。再多，天也看不见了——这一趟只是白走五年。</div>'
+        ? '<div class="panel-text" style="color:#c9a86a">你身上已有 3 件信物。再多，天也看不见了——这一趟只是白走五年；也可在下方换后山宝匣。</div>'
         : ''
     }
     ${swordHint ? `<div class="panel-text" style="opacity:.66">${swordHint}</div>` : ''}
@@ -3846,6 +3849,8 @@ function panelRealm() {
       <button class="btn ghost" data-close>退出</button>
     </div>
     <div class="realm-links">
+      <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
+      ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
       <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>御风 · 风回原</button>
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
       <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
@@ -3853,6 +3858,7 @@ function panelRealm() {
       ${darkOpen() ? '<button class="realm-link" id="realm-dark">暗处取物（一年）</button>' : ''}
     </div>
     ${itemList('realm')}
+    <div class="panel-text" style="opacity:.5;font-size:12px">${shjLine}</div>
     <div class="panel-text" style="opacity:.46;font-size:12px">${gateLine2}</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">每周最多带回灵石 ${WEEKLY_CAP.lingshi} · 悟 ${WEEKLY_CAP.wu}；本周已带回 灵石 ${aw.earnedLingshi} · 悟 ${aw.earnedWu}。</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">风回原：不耗寿元，只为松一口气。本周已带回 灵石 ${pw.earned.lingshi}/${pw.cap.lingshi} · 悟 ${pw.earned.wu}/${pw.cap.wu} · 见闻 ${pe.found}/${pe.total}${
@@ -4216,6 +4222,25 @@ function bindRealm() {
         toast(`守灵试炼 · ${r.settle.line}${r.settle.bits && r.settle.bits.length ? ` ${r.settle.bits.join(' · ')}` : ''}`);
       }
       openPanel('realm');
+    });
+  }
+  // G-04：从秘境面板直接入 3D 后山秘境寻物；三件信物带回主账本换宝。
+  const shijingBtn = document.getElementById('realm-shijing');
+  if (shijingBtn) {
+    shijingBtn.addEventListener('click', () => {
+      save();
+      location.href = './shijing.html?from=realm';
+    });
+  }
+  const tributeBtn = document.getElementById('realm-tribute');
+  if (tributeBtn) {
+    tributeBtn.addEventListener('click', () => {
+      const r = life.exchangeShijingTreasure(state);
+      if (!r.ok) { toast(r.why || '换不了。'); return; }
+      save();
+      syncHud();
+      toast(`后山宝匣 · 灵石 +${r.lingshi} · 道行 +${r.merit} · ${r.namedName} ×1`);
+      openPanel('realm', { _raw: 1 });
     });
   }
   // 后山秘境是 3D 三界门径的枢纽：新开一页并保留 opener，

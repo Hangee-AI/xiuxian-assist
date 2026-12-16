@@ -72,6 +72,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
 import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
 import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
 import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
+import { SHIJING_RULES, TREASURE_BOX, SCENE_ORDER } from './shijing/explore_data.js';
 import { TRIAL } from './data_trial.js';
 import { ACT2 } from './data_act2.js';
 import { EVENTS_EXT } from './data_events_ext.js';
@@ -215,6 +216,10 @@ export function newLife() {
     exp: { last: -99, count: 0 }, // 出门历练
     items: {}, // 有名字的丹药与符箓（items.js 管）
     alchemy: { crafts: 0, byLine: { dan: 0, fu: 0 }, made: {}, failed: {}, tries: {} }, // G-03 丹道/制符账
+    shijing: { // G-04 后山秘境寻物账：老档没有就补白纸，进行中的一趟也存这里
+      runs: 0, cleared: 0, tokens: 0, lamps: 0, demons: 0, swords: 0, arrays: 0,
+      extras: 0, best: 0, lastAt: 0, history: [], run: null,
+    },
     tribBoost: 0, // 今天这一关的加成
     guard: 0, // 能替你挡一下的东西
     secBonus: 0, // 下一次闭关的道行加成
@@ -497,6 +502,60 @@ export function ensure(state) {
       const n = Number(l.alchemy[k][id]);
       if (!Number.isFinite(n) || n <= 0) delete l.alchemy[k][id];
       else l.alchemy[k][id] = Math.floor(n);
+    }
+  }
+  // G-04 后山秘境寻物账：老档补白纸；坏值收回合法值；进行中的一趟坏了就当没入山。
+  const shijingDefault = () => ({
+    runs: 0, cleared: 0, tokens: 0, lamps: 0, demons: 0, swords: 0, arrays: 0,
+    extras: 0, best: 0, lastAt: 0, history: [], run: null,
+  });
+  if (!l.shijing || typeof l.shijing !== 'object' || Array.isArray(l.shijing)) l.shijing = shijingDefault();
+  for (const k of ['runs', 'cleared', 'tokens', 'lamps', 'demons', 'swords', 'arrays', 'extras', 'best', 'lastAt']) {
+    l.shijing[k] = Math.max(0, Math.round(Number(l.shijing[k]) || 0));
+  }
+  l.shijing.lamps = Math.min(SHIJING_RULES.lampMax, l.shijing.lamps);
+  if (!Array.isArray(l.shijing.history)) l.shijing.history = [];
+  l.shijing.history = l.shijing.history
+    .filter((r) => r && typeof r === 'object' && !Array.isArray(r))
+    .map((r) => ({
+      year: Math.max(0, Math.round(Number(r.year) || 0)),
+      tokens: Math.max(0, Math.round(Number(r.tokens) || 0)),
+      lost: Math.max(0, Math.round(Number(r.lost) || 0)),
+      lamps: Math.max(0, Math.round(Number(r.lamps) || 0)),
+      years: Math.max(0, Math.round(Number(r.years) || 0)),
+      merit: Math.max(0, Math.round(Number(r.merit) || 0)),
+      lingshi: Math.max(0, Math.round(Number(r.lingshi) || 0)),
+      sword: typeof r.sword === 'string' ? r.sword : '',
+      demon: r.demon === true,
+      fail: ['wound', 'stamina'].includes(r.fail) ? r.fail : '',
+    }))
+    .slice(-SHIJING_RULES.historyMax);
+  if (l.shijing.run !== null && (typeof l.shijing.run !== 'object' || Array.isArray(l.shijing.run))) {
+    l.shijing.run = null;
+  }
+  if (l.shijing.run) {
+    const r = l.shijing.run;
+    const okScene = r.scene === 'back' || SCENE_ORDER.includes(r.scene);
+    if (!okScene || r.v !== SHIJING_RULES.version) {
+      l.shijing.run = null;
+    } else {
+      r.stamina = Math.max(0, Math.min(30, Math.round(Number(r.stamina) || 0)));
+      r.maxStamina = Math.max(1, Math.min(30, Math.round(Number(r.maxStamina) || SHIJING_RULES.staminaMax)));
+      r.lamps = Math.max(0, Math.min(SHIJING_RULES.lampMax, Math.round(Number(r.lamps) || 0)));
+      r.hurt = Math.max(0, Math.round(Number(r.hurt) || 0));
+      r.extraYears = Math.max(0, Math.min(20, Math.round(Number(r.extraYears) || 0)));
+      if (!r.tokens || typeof r.tokens !== 'object' || Array.isArray(r.tokens)) r.tokens = {};
+      if (!r.clues || typeof r.clues !== 'object' || Array.isArray(r.clues)) r.clues = {};
+      if (!r.rewards || typeof r.rewards !== 'object' || Array.isArray(r.rewards)) {
+        r.rewards = { lingshi: 0, herb: 0, charm: 0, pill: 0, wu: 0, merit: 0, swordIntent: 0, tribBoost: 0, namedItems: {} };
+      }
+      if (!Array.isArray(r.wounds)) r.wounds = [];
+      if (!Array.isArray(r.log)) r.log = [];
+      if (!Array.isArray(r.observed)) r.observed = [];
+      if (!r.sceneAllBonus || typeof r.sceneAllBonus !== 'object' || Array.isArray(r.sceneAllBonus)) r.sceneAllBonus = {};
+      if (!SCENE_ORDER.includes(r.favored)) r.favored = SCENE_ORDER[0];
+      if (r.phase !== 'sword_pick') r.phase = null;
+      if (r.pending && typeof r.pending !== 'object') r.pending = null;
     }
   }
   if (!Array.isArray(l.wounds)) l.wounds = [];
@@ -796,6 +855,48 @@ export function spendLingshi(state, n) {
   return true;
 }
 export const lingshiOf = (state) => ensure(state).lingshi || 0;
+
+/* --------------------------- G-04 后山秘境 · 三信物换宝 --------------------------- */
+/* 3 件信物带回主账本，换一只固定的「后山宝匣」：
+   灵石 28 · 道行 12 · 悟 2 · 药 2 · 有名字的丹/符一件（按 rng 取）。
+   信物本身还能折战力/渡劫加成，换不换是玩家的选择，不强制。 */
+export function exchangeShijingTreasure(state, rng = Math.random) {
+  const l = ensure(state);
+  const cost = TREASURE_BOX.tallyCost;
+  if ((l.bag.tally || 0) < cost) {
+    return { ok: false, why: `信物不够（要 ${cost} 件，身上 ${l.bag.tally || 0} 件）。` };
+  }
+  takeItem(state, 'tally', cost);
+  const lingshi = addLingshi(state, TREASURE_BOX.lingshi);
+  const merit = gainMerit(state, TREASURE_BOX.merit);
+  l.wu = (l.wu || 0) + TREASURE_BOX.wu;
+  addItem(state, 'herb', TREASURE_BOX.herb);
+  const pool = TREASURE_BOX.namedPool || [];
+  const idx = Math.max(0, Math.min(pool.length - 1, Math.floor(Math.max(0, Math.min(0.999999, Number(rng()) || 0)) * pool.length)));
+  const namedId = pool[idx] || 'p_xisui';
+  l.items = l.items || {};
+  l.items[namedId] = (l.items[namedId] || 0) + 1;
+  l.shijing.extras = (l.shijing.extras || 0) + 1;
+  const namedName = (TREASURE_BOX.namedNames && TREASURE_BOX.namedNames[namedId]) || namedId;
+  log(state, 'deed', `第 ${l.year} 年，你把三件信物摆回后山账上，换回一只${TREASURE_BOX.name}：灵石 +${lingshi}、${namedName} ×1。`);
+  return {
+    ok: true, box: TREASURE_BOX.name, lingshi, merit,
+    wu: TREASURE_BOX.wu, herb: TREASURE_BOX.herb,
+    namedId, namedName, tallyLeft: l.bag.tally || 0,
+  };
+}
+
+/* 主游戏秘境面板只读这一眼：入山几次、带回过几件信物、灯/心魔/拾剑各多少。 */
+export function shijingSummary(state) {
+  const l = ensure(state);
+  const s = l.shijing;
+  return {
+    runs: s.runs, cleared: s.cleared, tokens: s.tokens, tally: l.bag.tally || 0,
+    lamps: s.lamps, demons: s.demons, swords: s.swords, arrays: s.arrays,
+    extras: s.extras, best: s.best, lastAt: s.lastAt,
+    active: !!s.run, activeScene: s.run ? s.run.scene : null,
+  };
+}
 
 /* --------------------------- 修行路线的小加成 --------------------------- */
 /* 内容层写路线分支时，最常犯的错是单位：secBonus 存小数（0.5 = 五成），
