@@ -112,6 +112,9 @@ lingxu-playable/
 - `build/`（四步构建原始日志）
 - `SHA256SUMS.txt`
 
-**push 状态**：将按约定用临时 `GIT_ASKPASS`（token 只走进程环境变量，用后即删，不写入文件/报告/`.git/config`/日志）尝试一次
-`git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/K-19W:refs/heads/deliver/K-19W`；失败即停手不重试，结果见下方回填。
-- 结果：待尝试/回填。
+**push 状态**：已按约定用临时 `GIT_ASKPASS`（token 只走进程环境变量，用后即删，不写入文件/报告/`.git/config`/日志）尝试一次
+`git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/K-19W:refs/heads/deliver/K-19W`，**403 已停手、未重试**。
+- 退出码：**128**
+- 原始错误：`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` + `The requested URL returned error: 403`
+- 本地 `deliver/K-19W` 已含报告与全部提交；交付 bundle 已保留，待 lead 确认仓库写权限后执行 `git push origin deliver/K-19W` 即可。
+- 分支提交：`03c65bf`（报告初版）+ 本回填 docs 提交（仅文档变化，运行时代码与本包产物不变）。
