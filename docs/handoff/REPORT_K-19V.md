@@ -131,4 +131,6 @@
 
 ## 7. 推送状态
 
-待推送回填。
+- `git push https://github.com/Hangee-AI/xiuxian-assist.git HEAD:refs/heads/deliver/K-19V` → **403 Permission denied**（`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.`，exit 128）。
+- 按约定**立即停手、未重试**；token 仅用于本次 push，未写入任何文件、报告、`.git/config` 或日志。
+- 交付走共享盘 `/trae/shared/agv2_667baf32a7fa01710c4b0d46f505e2dca1b587be/K-19V/`（bundle + 报告 + release-check 输出 + 反例证明 + dist 对比 + sha256）。
