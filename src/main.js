@@ -16,7 +16,7 @@ import {
 
 import {
   SAVE_KEY as KEY, migrateSave, flushSaveFromDisk,
-  recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave,
+  recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave, mergeSidecars,
 } from './save-keys.js';
 import { createSaveDesk } from './saves.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
@@ -218,6 +218,7 @@ function openTransfer(mode) {
         try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
         const w = tryWriteSave(parsed.data);
         if (!w.ok) { toast('写不进浏览器存储，可能是隐私模式或空间不足'); return; }
+        mergeSidecars(parsed.sidecars, parsed.data);
         toast('命簿接上了');
         setTimeout(() => location.reload(), 420);
       };
