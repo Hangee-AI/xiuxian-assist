@@ -137,3 +137,5 @@ key：hero（主角，回退 ./assets/hero/hero_face.png）、chen（陈执事�
 - `REPORT_H-03W.md`（本报告副本）
 
 未触碰 `src/life.js`、事件数据、`data_ledger*.js`、`src/data_people.js`；未部署、未 push 其它分支。
+
+**push 状态**：尝试 `git push origin deliver/H-03W` 返回 `403`（Permission denied to Hangee-AI），已按约定停手、未重试；交付以 bundle 为准。
