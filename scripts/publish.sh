@@ -33,6 +33,8 @@ echo "[1/5] 语法校验 src/*.js"
 for f in src/*.js; do node --check "$f"; done
 
 echo "[2/5] 打包"
+# 剑狱首屏 pfx-lite.js：缺失时线上会被 SPA 回退成 200 text/html，先产出再打进 dist
+node scripts/build-pixelfx.mjs
 node scripts/build-viewer-test.mjs
 # 后山秘境（纯代码 3D 五景）：独立构建脚本，产物落 根 shijing.js / dist/shijing.js / dist/shijing.html
 if [ -f scripts/build-shijing.mjs ]; then
@@ -48,6 +50,10 @@ fi
 echo "[3/5] 同步 dist-share（页面 + 素材）"
 cp dist/scenes.html dist/scenes.js dist/panorama.html dist/pano.js dist-share/
 cp dist-share/panorama.html dist-share/index.html
+# A-18F：主游戏移动端补丁样式 + 网页版离线 SW + 剑狱 pixelfx
+for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
+  [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
+done
 # 后山秘境页：shijing.html + shijing.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
 for f in shijing.html shijing.js petal2d.html petal2d.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
@@ -148,6 +154,12 @@ cp -f "$ROOT/dist/index.html" "$PORT/index.html"
 cp -f "$ROOT/dist-share/scenes.html" "$ROOT/dist-share/panorama.html" \
       "$ROOT/dist-share/scenes.js" "$ROOT/dist-share/pano.js" "$ROOT/dist-share/robots.txt" \
       "$ROOT/dist-share/app-version.json" "$PORT/" 2>/dev/null || true
+# A-18F：移动端补丁样式 / 离线 SW / pfx-lite.js 必须落在站点根目录（与 scenes.html / dungeon.html 同层）
+for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
+  for d in "$ROOT/dist-share" "$ROOT/dist"; do
+    if [ -f "$d/$f" ]; then cp -f "$d/$f" "$PORT/$f"; break; fi
+  done
+done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
 for f in shijing.html shijing.js petal2d.html petal2d.js; do

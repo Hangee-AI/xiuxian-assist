@@ -154,6 +154,9 @@
   }
   #hint b { color: rgba(230, 201, 141, .66); font-weight: 400; }
 
+  #btn-home, #btn-weather, #btn-sound, #btn-codex, #portal .p-bar button, #dialogue .dlg-foot button {
+    min-height: 44px; box-sizing: border-box;
+  }
   #btn-home {
     position: fixed; right: 26px; bottom: 24px; z-index: 16;
     appearance: none; cursor: pointer;
@@ -167,7 +170,7 @@
   #btn-home:hover { background: rgba(230, 201, 141, .14); border-color: rgba(230, 201, 141, .58); }
 
   #btn-weather {
-    position: fixed; right: 26px; bottom: 62px; z-index: 16;
+    position: fixed; right: 26px; bottom: 76px; z-index: 16;
     appearance: none; cursor: pointer;
     background: rgba(150, 186, 214, .05);
     border: 1px solid rgba(176, 202, 226, .26);
@@ -181,7 +184,7 @@
   #btn-weather.night:hover { background: rgba(230, 201, 141, .14); border-color: rgba(230, 201, 141, .58); }
 
   #btn-sound {
-    position: fixed; right: 26px; bottom: 100px; z-index: 16;
+    position: fixed; right: 26px; bottom: 128px; z-index: 16;
     appearance: none; cursor: pointer;
     background: rgba(176, 202, 226, .04);
     border: 1px solid rgba(176, 202, 226, .22);
@@ -195,7 +198,7 @@
   #btn-sound.off:hover { background: rgba(232, 225, 210, .06); border-color: rgba(232, 225, 210, .3); }
 
   #btn-codex {
-    position: fixed; right: 26px; bottom: 138px; z-index: 16;
+    position: fixed; right: 26px; bottom: 180px; z-index: 16;
     appearance: none; cursor: pointer;
     background: rgba(230, 201, 141, .05);
     border: 1px solid rgba(230, 201, 141, .24);
@@ -987,9 +990,9 @@
     #status .st-row { font-size: 10px; margin: 4px 0; }
     #hint { display: none; }
     #btn-home { right: 16px; bottom: 16px; }
-    #btn-weather { right: 16px; bottom: 58px; }
-    #btn-sound { right: 16px; bottom: 100px; }
-    #btn-codex { right: 16px; bottom: 142px; }
+    #btn-weather { right: 16px; bottom: 76px; }
+    #btn-sound { right: 16px; bottom: 136px; }
+    #btn-codex { right: 16px; bottom: 196px; }
     #codex .cx-box { padding: 20px 18px 18px; max-height: 88vh; }
     #codex .cx-title { font-size: 22px; }
     #codex .cx-diffs { flex-direction: column; }
@@ -1024,9 +1027,9 @@
     #player-vitals { bottom: 170px; }
     #btn-home, #btn-weather, #btn-sound, #btn-codex { right: 10px; bottom: auto; }
     #btn-home { top: 58px; }
-    #btn-weather { top: 100px; }
-    #btn-sound { top: 142px; }
-    #btn-codex { top: 184px; }
+    #btn-weather { top: 110px; }
+    #btn-sound { top: 162px; }
+    #btn-codex { top: 214px; }
   }
 </style>
 </head>

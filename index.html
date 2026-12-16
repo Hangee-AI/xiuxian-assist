@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>灵墟 · 仙途</title>
     <meta name="description" content="修仙人生模拟：测灵根、看命簿、结因果、回山落账，一世一世地走。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
@@ -14,7 +14,8 @@
     <style>
       /* 手机横屏（矮屏）压缩排版，避免标题与页脚被裁切 */
       @media (max-height: 520px) and (orientation: landscape) {
-        .title-shell { padding: 10px 0; justify-content: center; }
+        .title-shell { padding: calc(10px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px)
+          calc(10px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px); justify-content: center; }
         .title-crest { gap: 12px; }
         .intro-seal { width: 40px; height: 40px; font-size: 19px; animation: none; }
         .intro-title { font-size: clamp(32px, 5vw, 46px); letter-spacing: .22em; text-indent: .22em; }
@@ -245,6 +246,7 @@
 
       <div id="panel-root"></div>
     </div>
+    <div id="offline-tip" hidden role="status" aria-live="polite">当前已离线 · 已加载本机缓存</div>
     <script>
       (function () {
         var layer = document.getElementById('leaf-layer');
@@ -280,5 +282,27 @@
       })();
     </script>
     <script type="module" src="/src/main.js"></script>
+    <script>
+      /* A-18F：网页版离线（仅标题页注册 Service Worker，不碰 scenes.html） */
+      (function () {
+        var tip = document.getElementById('offline-tip');
+        function syncOffline(forceOffline) {
+          if (!tip) return;
+          var offline = forceOffline === true || navigator.onLine === false;
+          tip.hidden = !offline;
+        }
+        syncOffline();
+        addEventListener('online', function () { syncOffline(); });
+        addEventListener('offline', function () { syncOffline(true); });
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            if (ev.data && ev.data.type === 'offline-fallback') syncOffline(true);
+          });
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
