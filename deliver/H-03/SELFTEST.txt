@@ -1,0 +1,20 @@
+PASS prompts.count · 16/16 (13 scenes + 3 keyart)
+PASS prompts.unique_ids
+PASS prompts.no_text_rule · 16/16 含 no text
+PASS prompts.direction · 修仙水墨 × 暗潮绘本 × 船长日志（dark-tide storybook × captain's logbook ink-wash）
+PASS prompts.palette_source · docs/art/design-tokens-v2.json (H-01 bundle, not yet merged to main)
+PASS log.environment.tool_model · local diffusion (PyTorch CPU + HuggingFace diffusers + LCM LoRA) / DreamShaper-8 (Lykon/dreamshaper-8, license crea
+PASS log.environment.params · steps=6 gs=1.5 scheduler=LCMScheduler
+PASS images.exist · 15/16 存在
+PASS images.min6 · 15 张入库（要求 ≥6）
+PASS images.scene_keyart · scenes=12 keyart=3
+PASS images.metadata · tool/steps/seed/elapsed/prompt_tokens/sha256 齐全
+PASS images.png_dimensions · PNG 尺寸=卡面尺寸且 ≥300KB
+PASS images.checklist · 无文字/无水印/色调/构图/HUD安全区 5 项通过
+PASS images.palette_lowkey · 低照度 + token 青绿/暗金覆盖率达标
+PASS keyart.left_safe_area · 左 40% 亮度 < 右侧 80%
+PASS manifest.files · 42 个文件 sha256 校验通过
+PASS manifest.images · 15 条图片记录
+PASS docs.H-03-scenes-refresh.md · 16/16 id 覆盖
+PASS docs.REPORT_H-03.md · 16/16 id 覆盖
+{"passed": 19, "failed": 0, "images": 15, "scenes": 12, "keyart": 3}
