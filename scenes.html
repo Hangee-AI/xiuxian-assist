@@ -8,12 +8,15 @@
     <style>
       /* 整站走暗色系：Chromium 新版一旦启用标准滚动条属性，默认浅色轨道会露出一条白边 */
       /* 字号档位：标题页写进 lingxu.settings.v1.textScale，这里只缩放正文与选项。
-         K-11：三档下限都压在 16px 以上（正文基准 17px × 0.96 = 16.3px），
-         窗口宽度不变、只换字，K-10 的 40px 触控高度由 min-height 兜住。 */
+         K-28：标准 1 / 大 1.15 / 特大 1.32；正文基准 17px、选项 16px，
+         特大档 22.4px / 21.1px，靠换行兜住，不横向溢出。
+         老档的 small/normal 由 src/settings.js 折算成 standard。 */
       html { --fs-k: 1; }
-      html[data-fs="small"] { --fs-k: 0.96; }
+      html[data-fs="standard"] { --fs-k: 1; }
+      html[data-fs="small"] { --fs-k: 1; }
       html[data-fs="normal"] { --fs-k: 1; }
       html[data-fs="large"] { --fs-k: 1.15; }
+      html[data-fs="xlarge"] { --fs-k: 1.32; }
       html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden;
         color-scheme: dark; scrollbar-width: thin;
         scrollbar-color: rgba(232,201,138,.42) rgba(9,13,20,.72);
@@ -2613,6 +2616,51 @@
       html[data-motion="reduce"] #atmos,
       html[data-motion="reduce"] #stage::after { display: none !important; }
 
+      /* ---------------- K-28 无障碍：高对比度 ----------------
+         只换颜色与描边，不动任何尺寸：正文纯白、面板纯黑、按钮描边加亮。
+         深色底图上仍然靠半透明遮罩保证可读，但不再依赖低对比的灰金。 */
+      html[data-contrast="high"] #panel-root { background: rgba(0, 0, 0, .82); }
+      html[data-contrast="high"] .panel,
+      html[data-contrast="high"] .ev-panel,
+      html[data-contrast="high"] #map-dock .dock-card {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] .panel-text,
+      html[data-contrast="high"] .ev-body,
+      html[data-contrast="high"] .ev-title,
+      html[data-contrast="high"] .panel-title,
+      html[data-contrast="high"] .panel-title span,
+      html[data-contrast="high"] .craft-row b,
+      html[data-contrast="high"] .craft-row span,
+      html[data-contrast="high"] .craft-row em,
+      html[data-contrast="high"] .bio-sec,
+      html[data-contrast="high"] .ev-keyhint,
+      html[data-contrast="high"] .ev-kicker,
+      html[data-contrast="high"] .lx-result,
+      html[data-contrast="high"] .lx-sheet,
+      html[data-contrast="high"] .lx-entry,
+      html[data-contrast="high"] .spot,
+      html[data-contrast="high"] #dock-next-label,
+      html[data-contrast="high"] #dock-next-sub,
+      html[data-contrast="high"] #people-rail,
+      html[data-contrast="high"] .pr-head,
+      html[data-contrast="high"] .pr-stat,
+      html[data-contrast="high"] .pr-foot {
+        color: #fff8e8 !important;
+      }
+      html[data-contrast="high"] .btn.ghost {
+        background: #0a0a0a !important;
+        color: #fff8e8 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] .btn.gold {
+        background: #ffe7a6 !important;
+        color: #000 !important;
+      }
+      html[data-contrast="high"] .btn[disabled] { opacity: .72; }
+      html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
+
       /* 读屏焦点：面板本身是对话框，别让浏览器把整页读一遍 */
       #panel-root[role="dialog"] { outline: none; }
 
@@ -2636,6 +2684,25 @@
 .craft-row .lg-acts-alt { margin-top: 4px; opacity: .92; }
 .craft-row .lg-acts-alt .btn { font-size: 11px; padding: 4px 9px; }
 </style>
+    <script>
+      /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
+         避免先按默认档闪一下再跳。读写口径与 src/settings.js 一致。 */
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+          var f = s.textScale;
+          if (f === 'small' || f === 'normal') f = 'standard';
+          if (f !== 'large' && f !== 'xlarge') f = 'standard';
+          var k = f === 'xlarge' ? 1.32 : f === 'large' ? 1.15 : 1;
+          var root = document.documentElement;
+          root.dataset.fs = f;
+          root.style.setProperty('--fs-k', String(k));
+          root.style.setProperty('--panel-fs', String(k));
+          if (s.highContrast) root.dataset.contrast = 'high';
+          if (s.reduceMotion) root.dataset.motion = 'reduce';
+        } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
+      })();
+    </script>
   </head>
   <body>
     <a id="back-map" class="back-map" href="#" hidden>‹ 回舆图 · Esc</a>

@@ -41,14 +41,51 @@
       @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
       /* K-11：标题页面板正文抬到 16px 起（style.css 里是 14px×系数，这里用更高特异性覆盖） */
       #panel-root .panel-body { font-size: calc(16px * var(--panel-fs, 1)); line-height: 1.85; }
+      /* K-28：字号三档（标准 / 大 / 特大）；实际值由 settings.js 写成 --panel-fs */
+      html[data-fs="standard"], html[data-fs="small"], html[data-fs="normal"] { --panel-fs: 1; }
+      html[data-fs="large"] { --panel-fs: 1.15; }
+      html[data-fs="xlarge"] { --panel-fs: 1.32; }
       /* 键位重绑：两列小格子，窄屏一行一项 */
       .set-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
       .set-key { display: flex; align-items: center; justify-content: space-between; gap: 8px;
         padding: 6px 10px; border: 1px solid rgba(232, 201, 138, .18); border-radius: 3px;
         font-size: 13px; color: rgba(233, 220, 194, .82); }
       .set-key .btn { min-width: 64px; min-height: 40px; }
-      #set-kreset { grid-column: 1 / -1; min-height: 40px; }
+      #set-kreset, #set-dreset { grid-column: 1 / -1; min-height: 40px; }
       @media (max-width: 560px) { .set-keys { grid-template-columns: minmax(0, 1fr); } }
+      /* K-28：高对比度——正文纯白、面板纯黑、描边加亮；布局不动 */
+      html[data-contrast="high"] body { background: #000 !important; }
+      html[data-contrast="high"] .title-shade { background: rgba(0, 0, 0, .78) !important; }
+      html[data-contrast="high"] .intro-title,
+      html[data-contrast="high"] .intro-sub,
+      html[data-contrast="high"] .title-en,
+      html[data-contrast="high"] .title-item,
+      html[data-contrast="high"] .title-item .ti-cn,
+      html[data-contrast="high"] .title-item .ti-en,
+      html[data-contrast="high"] .title-quick,
+      html[data-contrast="high"] .title-save,
+      html[data-contrast="high"] .title-save .ts-text,
+      html[data-contrast="high"] .title-keys,
+      html[data-contrast="high"] .title-meta,
+      html[data-contrast="high"] .title-rail,
+      html[data-contrast="high"] #panel-root .panel-title,
+      html[data-contrast="high"] #panel-root .sr-name,
+      html[data-contrast="high"] #panel-root .sr-note,
+      html[data-contrast="high"] #panel-root .set-key,
+      html[data-contrast="high"] #panel-root .set-note,
+      html[data-contrast="high"] #panel-root .panel-text { color: #fff8e8 !important; }
+      html[data-contrast="high"] #panel-root .panel {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.ghost {
+        background: #0a0a0a !important;
+        color: #fff8e8 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.gold { background: #ffe7a6 !important; color: #000 !important; }
+      html[data-contrast="high"] .title-item { border-color: #ffe7a6 !important; }
+      html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
       /* K-11：减少动效——真的停，不只存一个值 */
       html[data-motion="reduce"] *,
       html[data-motion="reduce"] *::before,
@@ -72,6 +109,25 @@
         .leaf, .title-bg-motion { display: none !important; }
       }
     </style>
+    <script>
+      /* K-28：标题页第一帧之前先应用本机设置，避免字号 / 对比度闪一下。
+         读写口径与 src/settings.js 一致，老档 small/normal 折算为 standard。 */
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+          var f = s.textScale;
+          if (f === 'small' || f === 'normal') f = 'standard';
+          if (f !== 'large' && f !== 'xlarge') f = 'standard';
+          var k = f === 'xlarge' ? 1.32 : f === 'large' ? 1.15 : 1;
+          var root = document.documentElement;
+          root.dataset.fs = f;
+          root.style.setProperty('--panel-fs', String(k));
+          root.style.setProperty('--fs-k', String(k));
+          if (s.highContrast) root.dataset.contrast = 'high';
+          if (s.reduceMotion) root.dataset.motion = 'reduce';
+        } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
+      })();
+    </script>
     </head>
   <body class="title-mode">
     <div id="app">
