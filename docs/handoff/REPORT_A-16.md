@@ -51,7 +51,7 @@ node out/A-16/first60.mjs 40 20261216
 FULL=1 node out/A-16/first60.mjs 40 20261216
 ```
 
-脚本只 import 现有 `src/life.js`、`src/spirit.js`、`src/data_wayflavor.js`，不读写浏览器存档、不写源码。`ensure()` 会以 `Date.now()` 生成世界种子，脚本在初始化后把每世 `l.seed` 覆盖为 `SEED + index` 的确定性派生值；因此同一命令已连续两次逐字节一致（`cmp=0`），但这是“固定世界种子的策略样本”，不是随机总体的置信区间。`fxErrors=0`。
+脚本只 import 现有 `src/life.js`、`src/spirit.js`、`src/data_wayflavor.js`，不读写浏览器存档、不写源码。`ensure()` 会以 `Date.now()` 生成世界种子，脚本在初始化后把每世 `l.seed` 覆盖为 `SEED ^ (index+1)×2654435761`（32 位乘法）的确定性派生值；因此同一命令已连续两次逐字节一致（`cmp=0`），但这是“固定世界种子的策略样本”，不是随机总体的置信区间。`fxErrors=0`。
 
 ---
 
