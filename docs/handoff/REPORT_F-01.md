@@ -270,7 +270,7 @@ a17-sim 的一世寿元 p50 200 年，但抽卡只有 **33–35 次**：动作�
 | `docs/handoff/F-01/raw/before-life-3000-bl20.txt` | 改前 3000 世 life（breakLeft=20） |
 | `docs/handoff/F-01/raw/after-life-3000.txt` / `.json` | 改后 3000 世 life 全文 + 原始数据 |
 | `docs/handoff/F-01/raw/before-cover-3000.txt` | 改前 3000 世 cover |
-| `docs/handoff/F-01/raw/after-cover-3000.txt` | 改后 3000 世 cover |
+| `docs/handoff/F-01/raw/after-cover-3000.txt` / `.json` | 改后 3000 世 cover |
 | `docs/handoff/F-01/raw/gate-life-1000.txt` | 新增脚本：Gate 判定（life 1000 世） |
 | `docs/handoff/F-01/raw/gate-cover-3000.txt` | 新增脚本：Gate 判定（cover 3000 世） |
 | `docs/handoff/F-01/raw/check-chain-after.txt` | 10/10 自检 |
