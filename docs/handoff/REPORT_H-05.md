@@ -1,7 +1,7 @@
 # REPORT · H-05 画面质量：后山实景 3D（shijing 部分）
 
 - 基线：`lingxu/integration` @ `7a34b2b`（LX-INT8 文档收尾 / 含 A-22F）
-- 分支：`deliver/H-05`
+- 分支：`deliver/H-05B`（原 `deliver/H-05`；因与音效 H-05 编号撞车，音效别名 H-05A，3D 画质改名 H-05B）
 - 范围：**后山秘境 3D 五景**（`src/shijing.js`、`src/shijing/fx.js`、`src/shijing/backmount.js`）；未碰 `src/scenes.js` / `scenes.html` 等热文件。
 - 主游戏氛围动态层（雾/落花/灯影/细雨/纸纹）：按卡面「主游戏层等 lane S」**未做**，留待热文件窗口；见 §6 残留。
 
@@ -90,10 +90,10 @@
 
 ## 5. 交付
 
-共享目录 `/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/H-05/`：
-- `deliver-H-05.bundle`（`refs/heads/deliver/H-05`，基于 `lingxu/integration` @ `7a34b2b`）
+共享目录 `/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/H-05B/`：
+- `H-05B.bundle`（`refs/heads/deliver/H-05`，基于 `lingxu/integration` @ `7a34b2b`）
 - `REPORT_H-05.md`、`H-05.patch`
-- 注：同目录原有另一张 H-05（程序化音效）的产物 `AUDITION.md`、`spectra/`、`tools/`、`build/`、`gates/`、`push.log`（06:52）保持原样未动；本次写入覆盖了同目录原有的 `REPORT_H-05.md` 与 `deliver-H-05.bundle`（原音效分支 `cb293c5` 无法再从该目录恢复，若需该分支请向 lead/原执行侧索取）。
+- 注：同目录原有另一张 H-05（程序化音效）的产物 `AUDITION.md`、`spectra/`、`tools/`、`build/`、`gates/`、`push.log`（06:52）保持原样未动；本次写入覆盖了同目录原有的 `REPORT_H-05.md` 与 `H-05B.bundle`（原音效分支 `cb293c5` 无法再从该目录恢复，若需该分支请向 lead/原执行侧索取）。
 - `shots/`：`before-{back,abyss,grove,burn,deep}.png`、`after-*.png`、`compare-*.jpg`
 - `metrics/`：`before-metrics.json`、`after-metrics.json`、`low-metrics.json`、`reduced-metrics.json`、`diff-metrics.json`
 - 日志：`before-run.log`、`after-run.log`、`low-run.log`、`reduced-run.log`、`test-shijing.log`、`release-check.log`
