@@ -255,3 +255,7 @@
 - W3（41/45 已交）验收/合入由 lead 做；W4 卡不依赖 W3 代码（W4 内容卡直接写 W4 ext 文件；`docs/lore` 只读 W1/W2 已合文档 + `ROADMAP`/`RULINGS`）。
 - W4 内容增量在 W3 合入后为：`EVENTS` 603、`MINDS` 217、`PEOPLE` 44、`LEDGER_OPENERS` 42、结局 14 类（S-16 设计 + lead 落代码）、主线 60–80 节点（S-11 设计 + lead 接线）。
 - W4 之后（W5/W6/W7）见 `ROADMAP_W4_RELEASE.md` §5；W4 出口 Gate 见 §4.6；拍板清单见 §6.2（1.0 范围、定价/语言、试玩组织、token 轮换、外包、1.0 后 DLC）。
+
+---
+
+> **进度（12-16 13:00）**：C-16 最终 / C-17 / N-15 4/4 / S-11..S-18 已验收合入；下一轮派单见 `docs/handoff/DISPATCH_W4_ROUND2.md`（含剩余卡清单、六批拆法、转发话术）。
