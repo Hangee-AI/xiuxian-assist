@@ -1,5 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## I 轨增补：UI 升级 II / 美术生图 / 突破玩法（12-16 22:40）
+
+- 用户 m10936：「可以 ui 方面升级界面 美术方面生图」；m10954：「可以再升级 还有别的突破玩法 简单越简单越好 直观」→ `DISPATCH_W4_ROUND4_80.md` 追加 **§8 I 轨 7 张**（总卡数 58→65）：I-01 UI 升级 II·首屏即玩法（热文件，lane S）；I-02 美术生图包（≥24 个 `scripts/gen-art.mjs` job + 出图入库 ≥6 张 + 接入/回退）；I-03 破境试炼（5 境·成功率表·3 选 1·失败不清空）；I-04 心魔三问（渡劫前 3 题 2 选 1）；I-05 命格与悟道（开局 3 选 1 命格 + 每 5 年悟道）；I-06 接入调平；I-07 减法与直觉引导（走查清单 + 随 I-01 落地）。铁律：一屏、最多 3 选 1、每个选项写清结果、失败不清空进度、不新增教程型系统、不新增独立 HTML。
+- 批次：立即 = I-02（提示词/脚本）/ I-03 / I-04 / I-05（新模块，life.js 钩子 lead 合）/ I-07 清单；lane S = I-01 → I-07 落地 → I-02 接入；I-06 由 lead 在 I-03/04/05 合入后安排。
+- **K 轨已全部合入**：K-27（`827888f` 三档存档/备份/导出导入/坏档恢复）、K-26（`b833eb1` 成就 43 项 + wide 加 achievements）、K-28（`9838210` 设置/无障碍/字号三档/高对比/减少动效/键位重绑；`src/settings.js` 统一标题/全景/主体；与 K-27 `saves.js`/`readSlots` 并存）。K-28 解冲突后：`validate` ERROR 0 WARN 2；`test-ledger` 222 PASS；`test-endings` 41 PASS；`test-first-hour` PASS（WARN Ⅲ-7）；`check-chain` OK；`sim-events 10` 每世 64 次/96 种；build+vite（`index-UVBcRXZk.js` 40.02 kB / `index-C9hBSr40.css` 39.68 kB）+clean+release-check 全过；浏览器冒烟：标题 `#menu-settings` 面板正常（字号标准/大/特大、高对比、减少动效、音量、键位），切特大/切换开关落盘 `lingxu.settings.v1`；标题 `#menu-saves` 三档存档面板、`/scenes.html` `#btn-achievements` 成就面板均正常（截图 `docs/review/shots/smoke-k28-settings*.png`、`smoke-k27-title-saves.png`、`smoke-k26-achievements.png`）；errors 0、netfail 0。
+- **美术生图现状**：lead 22:40 用 `scripts/gen-image.mjs docs/art/prompts/keyart-v3-a.txt keyart-v3-a` 走 Lux3D（key 在 `C:/古风/apikey.txt`）实测返回 `BusinessError: no credits`（额度用尽）。提示词已存 `docs/art/prompts/keyart-v3-a.txt`（标题 keyart 16:9，左 40% 留白、无文字无水印；青绿×暗金×暖灯）。**需用户充值/换 key（或让助手用其平台生图通道）后即可出图**；I-02 已把「提示词/脚本先行 + 额度阻塞如实写」写进卡面。
+- 待办：lead = 推 9838210 + I 轨文档、把 I 轨话术转给用户、等新交付；用户 = 把 §7/§8 追加话术转给团队助理；拍板 Lux3D 额度/换 key。
+
+> 2026-12-16 22:40 · lead
+
 ## W4 四轮增补：用户授权整体翻新 → H 轨 8 张（12-16 22:10）
 
 - 用户 m10848：「可以对游戏整体进行翻新优化 美术重构优化 Ui界面 玩法操作 画面质量啥的」→ `DISPATCH_W4_ROUND4_80.md` 追加 **§7 H 轨 8 张**（总卡数 50→58；画面/美术/UI 目标 ≥75%）：H-01 美术圣经 v2+翻新规范（doc）；H-03 场景插画/主视觉重制（doc+新图）；H-04 立绘/头像/结局 CG/图标统一补缺（doc+新图）；H-05 后山实景 3D + 主游戏氛围动态画面质量；H-02 核心 UI 翻新（标题/HUD/命簿/事件卡/人物/账本/图鉴/设置/背包）；H-06 玩法操作手感；H-07 移动端 390 翻新（与 K-29 合并）；H-08 开场/五幕/结局/新玩法演出转场。

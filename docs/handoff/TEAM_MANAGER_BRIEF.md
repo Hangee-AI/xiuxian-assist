@@ -153,10 +153,11 @@
 
 ## 8. 当前基线（供你核对）
 
-- 镜像 `main` = `ad52ded`（W3 派单文档）；W3 槽位与校验 = `4523452`；线上发布 `7947bab`（标题页 `0.1.0`）。
-- 内容现状：`EVENTS` 474、`MINDS` 135、`PEOPLE` 28、账本 openers 26、`STORY` 18、结局 7；W3 目标见 `TASKS_WAVE3.md` §9。
-- 校验：`node scripts/validate-content.mjs` → `ERROR 0 · WARN 2`（WARN 2 为旧账，不修）。
-- W3 已建好并接线的文件：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`。**写入即生效**。
+- 镜像 `main` = `9838210`（K-26/27/28 全部合入；此前 `4a8340a` 第四轮派单含 H 轨）；私有源 `assist` 同步；线上发布以 `LEAD_NOTES.md` 最新一节为准。
+- 内容现状（K 轨合入后）：`EVENTS` 637、`MINDS` 265、`PEOPLE` 44（ORDER 25）、账本 openers 42、回响链 46、结局 12（F-02 已合）、主线 54 节点；`validate-content` → `ERROR 0 · WARN 2`（旧账）；`test-ledger` 222 PASS、`test-endings` 41 PASS、`test-first-hour` PASS（WARN Ⅲ-7）；build+release-check 全过。
+- **当前派单**：`DISPATCH_W4_ROUND4_80.md`（G 轨 12 + F 轨 7 + E-14/15/16 + S-19..21 + A/P/L/K 剩余 + §7 H 轨 8 + §8 I 轨 7 = **65 卡**）；转发话术见 §5 / §7 末 / §8 末。K-26/27/28 已合入，无需再做；H-01/H-03/H-04/H-05/I-02/I-03/I-04/I-05/I-07 清单可立即开工。
+- 美术生图：Lux3D key（`C:/古风/apikey.txt`）当前 `no credits`，I-02/H-03/H-04 请先交提示词/脚本/清单，出图后入库；来源授权按 P-24 台账记。
+- 已建好并接线的 W4 文件：`src/data_ledger_ext16..25.js`、`data_events_ext8..14.js`、`data_mind_ext5..9.js`、`data_people_ext3/4.js`、`data_people_over..over5.js`、`data_people_pair_ext.js`；`src/saves.js`、`src/settings.js`、`src/achievements.js` 已上线。**写入即生效**。
 
 ---
 
