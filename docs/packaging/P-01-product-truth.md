@@ -38,12 +38,12 @@
 | 主线 4 章 | 4（山门/内门/山底/井口） | `import('./src/life.js').CHAPTERS.length` |
 | 主线 54 节点 | 54 | `import('./src/life.js').STORY.length` |
 | 神功 11 门 | 8 + 3 | `data_arts.js` 的 `ARTS` 8、`SECT_ARTS` 3 |
-| 图鉴 10 类（去重 188 条） | 10 类 / 合计 238 / 去重 188 | `import('./src/codex.js').CATS`（众生·知己·生死之交共用同一份 25 人名册）；另有 `gallery-data.js` 的 `GALLERY` 66 张实机掠影截图，不是图鉴条目 |
+| 图鉴 10 类，去重后 188 条 | 10 类 / 合计 238 / 去重后 188 | `import('./src/codex.js').CATS`（众生·知己·生死之交共用同一份 25 人名册）；另有 `gallery-data.js` 的 `GALLERY` 66 张实机掠影截图，不是图鉴条目 |
 | 境界 5 阶 | 5（练气/筑基/金丹/元婴/化神） | `life.js` 的 `REALMS` |
 | 亡语/墓志铭 20 条 | 20 | `life.js` 的 `EPITAPH_POOL` |
 | 后山秘境 5 景 / 20 处观景点 | 5 / 20 | `import('./src/shijing/data.js')` 的 `SCENES` / `ALL_POINTS` |
 | 剧情文本约 24 万字 | 240,121 个中文字符 | `src/data_*.js` 逐文件中文字符（`/[\u4e00-\u9fff]/g`）求和；**不含**界面文案、`life.js`/`scenes.js` 内嵌文本 |
-| 单世一轮 20–30 分钟 | 20–30 分钟（口径值，**未做计时实测**） | `docs/release-grade-deep-dive.md` §1.1、§2.1；本地未做计时实测 → 见 §4 |
+| 单世一轮时长 | **开发中口径，未做计时实测；对外不写具体分钟数** | `docs/release-grade-deep-dive.md` §1.1、§2.1 的数字属旧估算；本地未做计时实测 → 见 §4 |
 | 舆图 13 处去处 | 13 个可点去处 + 1 个"你在这里" | `src/scenes.js` 的 `SCENES.map.spots`（14 个 label，其中 `you` 是位置标记） |
 | 三问：你怕死吗 / 你悔过吗 / 你还修吗 | 三问 | `node -e "import('./src/life.js').then(l=>l.questions(l.newLife({name:'无名'})))"` 输出三题 |
 | 12 类终局 | 12 | `codex.js` 的 `ENDINGS` 12 条；`life.js` 产出 `out/thunder/return/push/back/stele/nameless/well/lamp/demon/bound/heir` |
@@ -57,9 +57,9 @@
 **口径纪律**
 
 - 玩家可见文本**不写"十万字"**，写"约 24 万字"并注明是 `data_*.js` 的字符数；文档里的"10–11 万字""15 万字"是旧口径（含 `life.js`/`scenes.js` 内嵌文本与界面文案或旧快照），不再作为对外数字。
-- 图鉴写"10 类（去重 188 条）"，**不写 66 项**（那是 `GALLERY` 的实机掠影截图数）；也不写旧文档的 152 项。
+- 图鉴写"10 类，去重后 188 条"，**不写 66 项**（那是 `GALLERY` 的实机掠影截图数）；也不写旧文档的 152 项。
 - 事件池**不写 269 / 282 / 474**（旧口径），写 588。
-- 单世时长只写"20–30 分钟（未实测）"，不写"1 小时"。
+- 单世时长**不写具体分钟数**（未实测）；对外统一写"时长未做本机计时实测（开发中口径）"。
 
 ---
 
@@ -94,9 +94,9 @@
 
 1. **账本可操作（六类处置 / 9 个按钮）**：`ledgerOffers` 返回 `settle/barter/roll/refuse/turn/transfer/standin/life/karma` 九个 key，`test-ledger` 222 PASS，K-17 已合入。旧口径「还/抵/赖/延期」「转·替还未实现」作废；链上的旧事须等回响卡露面或到期后才能了结/以物抵。
 2. **线上试玩地址**：`https://xiuxian1-a10.pages.dev/` 于 2026-12-15 实测 HTTP 200（`index.html` 可打开、`scenes.html` 返回 308 跳转）。README 标注"随时可能更新或下线，仅作试玩"。
-3. **单世时长**：20–30 分钟来自 `release-grade-deep-dive.md` 的口径，**未做本机计时实测**（快照缺素材，跑不起来完整页面）。
+3. **单世时长**：`release-grade-deep-dive.md` 里的分钟数是旧估算，**未做本机计时实测**（快照缺素材，跑不起来完整页面）；按 lead 2026-12-16 拍板，对外只写"开发中口径、未实测"，不写具体分钟数。
 4. **"约 24 万字"**：口径为 `src/data_*.js` 中文字符 240,121；若 lead 想用"二十万字级/二十五万字级"的对外说法，须沿用同一口径（不含 `life.js`/`scenes.js` 内嵌文本）。
-5. **图鉴口径**：本表写"10 类（去重 188 条）"。`codex.js` 的 `minds` 分支只收 93 条，而 `MINDS` 已有 265 条；是否补进图鉴属源码缺口，需 K 轨决定（见 F-04 报告「需要拍板」）。
+5. **图鉴口径**：按 lead 2026-12-16 拍板，对外写"10 类，去重后 188 条"，不列每类明细。`codex.js` 的 `minds` 分支只收 93 条、而 `MINDS` 已有 265 条，属源码缺口，**是否开 K 轨已转 lead**（见 F-04 报告）。
 
 ---
 

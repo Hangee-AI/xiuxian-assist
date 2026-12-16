@@ -67,11 +67,11 @@
 | 因果账 | 42 张开篇卡 + 46 条回响链 | `LEDGER_OPENERS` / `LEDGER_RETURNS` |
 | 主线 | 4 章 | 山门 / 内门 / 山底 / 井口（`src/data_chapters.js`） |
 | 神功 | 11 门 | `ARTS` 8 + 师门传功 `SECT_ARTS` 3 |
-| 图鉴 | 10 类（去重 188 条） | `src/codex.js` 的 `CATS`；另有剧情 CG 与实机掠影 66 张（`src/gallery-data.js` 的 `GALLERY`，是截图清单，不是图鉴条目） |
+| 图鉴 | 10 类，去重后 188 条 | `src/codex.js` 的 `CATS`；另有剧情 CG 与实机掠影 66 张（`src/gallery-data.js` 的 `GALLERY`，是截图清单，不是图鉴条目） |
 | 境界 | 5 阶 | 练气 / 筑基 / 金丹 / 元婴 / 化神 |
 | 剧情文本 | 约 24 万字 | `src/data_*.js` 中文字符 240,121（不含界面文案与 `life.js`/`scenes.js` 内嵌文本） |
 
-诚实说明：**单世一轮现在大约 20–30 分钟（开发中口径，未做本机计时实测）**，主线 4 章、54 个节点；距离"能卖 5 小时以上"还有明显差距。具体差距与排期见 `docs/release-grade-deep-dive.md`。
+诚实说明：**单世一轮的时长尚未做本机计时实测（开发中口径，暂不给具体分钟数）**，主线 4 章、54 个节点；距离"能卖 5 小时以上"还有明显差距。具体差距与排期见 `docs/release-grade-deep-dive.md`。
 
 ## 五、如何开始
 
