@@ -149,7 +149,10 @@ bp-face on fail 陈
 - 按约定尝试一次 `git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/H-04W:refs/heads/deliver/H-04W`，token 仅通过进程环境变量传给临时 `GIT_ASKPASS` 脚本，未写入任何文件 / 报告 / `.git/config` / 日志，脚本用后即删。
 - 结果见下方「push 结果」（403 即停，未重试）。
 
-**push 结果**：待填（执行后如实回填）。
+**push 结果**：尝试一次失败并停手，未重试：
+`remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.`
+`致命错误：无法访问 'https://github.com/Hangee-AI/xiuxian-assist.git/'：The requested URL returned error: 403`（exit 128）。
+token 仅用于本次 push 调用，未写入任何文件、报告、`.git/config` 或磁盘日志，已从输出中脱敏；临时 askpass 脚本用后即删。本地分支 `deliver/H-04W` 与共享盘 bundle 已就绪，待 lead 核对写权限后从 `H-04W/H-04W.bundle` 推送即可。
 
 ---
 
