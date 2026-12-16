@@ -228,14 +228,17 @@
       </div>
 
       <div id="intro">
-        <div class="title-bg" id="title-bg" aria-hidden="true"></div>
+        <div class="title-bg" id="title-bg" aria-hidden="true">
+          <img class="title-bg-motion ready" src="./assets/scenes/gate-lite.webp" alt="" />
+        </div>
         <script>
           /* H-03W：首屏先画渐变占位与标题，等第一帧落定再拉主视觉，别和 CSS/JS 抢带宽。
-             keyart-v3-a（山门云阶）：移动端 960w、桌面 1600w、高分屏 2560w；WebP 优先、JPG 兜底。 */
+             keyart-v3-a（山门云阶）：移动端 960w、桌面 1600w、高分屏 2560w；WebP 优先、JPG 兜底。
+             LX-INT5：K-19T 的 gate-lite 作为底层动态占位保留（keyart 加载后覆盖在其上）。 */
           (function () {
             function mountTitleArt() {
               var host = document.getElementById('title-bg');
-              if (!host || host.querySelector('img')) return;
+              if (!host || host.querySelector('picture')) return;
               var pic = document.createElement('picture');
               var webp = document.createElement('source');
               webp.type = 'image/webp';
