@@ -78,7 +78,30 @@
       html[data-contrast="high"] #panel-root .sr-note,
       html[data-contrast="high"] #panel-root .set-key,
       html[data-contrast="high"] #panel-root .set-note,
-      html[data-contrast="high"] #panel-root .panel-text { color: #fff8e8 !important; }
+      html[data-contrast="high"] #panel-root .panel-text,
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .legal-age-badge span,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] .hn-label,
+      html[data-contrast="high"] .hn-text,
+      html[data-contrast="high"] .hn-more,
+      html[data-contrast="high"] .hn-close,
+      html[data-contrast="high"] .title-legal button,
+      html[data-contrast="high"] #panel-root .legal-lead,
+      html[data-contrast="high"] #panel-root .legal-h,
+      html[data-contrast="high"] #panel-root .legal-p,
+      html[data-contrast="high"] #panel-root .legal-list,
+      html[data-contrast="high"] #panel-root .legal-tab,
+      html[data-contrast="high"] #panel-root .legal-age-mark,
+      html[data-contrast="high"] #panel-root .legal-meta,
+      html[data-contrast="high"] #panel-root .legal-todo { color: #fff8e8 !important; }
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] #panel-root .legal-age-card,
+      html[data-contrast="high"] #panel-root .legal-tab.on {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
       html[data-contrast="high"] #panel-root .panel {
         background: #000 !important;
         border-color: #ffe7a6 !important;
@@ -261,10 +284,20 @@
               <span>建议全屏 · 键鼠 / 触屏</span>
               <span>v0.2.1 · 存档只留本机</span>
             </div>
+            <div class="title-legal" aria-label="合规与授权">
+              <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>
+              <button type="button" data-legal-open="health">健康游戏忠告</button>
+              <button type="button" data-legal-open="agreement">用户协议</button>
+              <button type="button" data-legal-open="privacy">隐私政策</button>
+              <button type="button" data-legal-open="thirdParty">第三方授权</button>
+            </div>
           </footer>
         </div>
 
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
+
+        <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
+        <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>
 
         <div class="title-confirm" id="title-confirm" hidden role="dialog" aria-modal="true" aria-label="要另起一世吗？">
           <div class="confirm-card">

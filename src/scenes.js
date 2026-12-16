@@ -33,6 +33,8 @@ import { GALLERY } from './gallery-data.js';
 import { BOSS } from './realm_content.js';
 import { claimOuterReward, readOuterReward, WEEKLY_CAP } from './reward/index.js';
 import { claimPetalReward, petalRewardSummary, petalEggProgress } from './petalReward.js';
+import { LEGAL_CONFIG } from './legal-config.js';
+import { legalSettingsHtml } from './legal.js';
 
 /* 4399 这类 2D 平台上只发主游戏 + 剑狱，3D 后山/心渊不带。
    scripts/build-4399.mjs 会在生成的 scenes.html 里、加载模块前写
@@ -8496,7 +8498,8 @@ function panelArchive(tab) {
     <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
-    <div class="panel-text" style="opacity:.55">网页版 v0.2.0。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。含打斗与生死情节，建议十二岁以上。</div>`;
+    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
+    ${legalSettingsHtml()}`;
   return `<style>
       /* 504px 这类窄屏：回山四行结算不挤成一条，标签单列、正文整段换行 */
       @media (max-width: 560px) {

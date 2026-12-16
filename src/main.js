@@ -3,6 +3,10 @@ import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
 import { installDiag } from './diag.js';
 installDiag();
+import { LEGAL_CONFIG, LEGAL_PLACEHOLDER } from './legal-config.js';
+import {
+  escapeLegalHtml, legalPanelHtml, bindLegalPanel, mountTitleLegal,
+} from './legal.js';
 
 /* ------------------------------------------------------------------ *
  *  灵墟 · 标题页
@@ -357,6 +361,16 @@ function openSettings() {
     title: '设置',
     body: `
       <div class="set-rows">
+        <div class="set-row" style="display:block">
+          <div><span class="sr-name">合规与授权</span><span class="sr-note">适龄提示 ${escapeLegalHtml(LEGAL_CONFIG.age.badge)} · 健康游戏忠告 · 用户协议 · 隐私政策 · 第三方素材与字体授权</span></div>
+          <div class="legal-btn-row">
+            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+          </div>
+        </div>
         <div class="set-row">
           <div><span class="sr-name">音效</span><span class="sr-note">面板、结算与剑狱的合成音</span></div>
           ${toggle('sound', st.sound)}
@@ -578,18 +592,47 @@ function openSettings() {
   });
 }
 
+/* ---------------------------- 合规与授权 ---------------------------- */
+function legalField(value) {
+  const esc = escapeLegalHtml(value);
+  return value === LEGAL_PLACEHOLDER ? `<span class="legal-todo">${esc}</span>` : esc;
+}
+
+function openLegal(tab = 'age') {
+  showPanel({
+    title: '合规与授权',
+    wide: true,
+    cls: 'legal-panel',
+    body: legalPanelHtml(tab),
+    mount(body) { bindLegalPanel(body); },
+  });
+}
+
 /* ---------------------------- 说明 ---------------------------- */
 /* 买断制网页游戏，说明书只讲三件常被问的事：存哪里、会不会上传、多大的孩子能玩。 */
 function openAbout() {
+  const age = LEGAL_CONFIG.age;
+  const op = LEGAL_CONFIG.operator;
   showPanel({
     title: '说明',
     body: `
       <div class="set-rows">
-        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 v0.2.1</span></div></div>
+        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 ${escapeLegalHtml(LEGAL_CONFIG.version)} · 制作：${escapeLegalHtml(LEGAL_CONFIG.maker)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">存档</span><span class="sr-note">只写在本机浏览器，不上传。换设备或清缓存前，去「命簿 → 带走命簿」存一份 JSON，到新设备「接回命簿」。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">含打斗、生死与旧伤情节，建议十二岁以上。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」；完整说明见「隐私政策」。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
+        <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档。</span></div></div>
+        <div class="set-row" style="display:block">
+          <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
+          <div class="legal-btn-row">
+            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+          </div>
+        </div>
         <div class="set-row" style="display:block">
           <details class="about-appendix">
             <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">风回原 2D 已冻结、主入口隐藏；剑狱残卷作为独立附录不主推，保留直达。</span></summary>
@@ -603,6 +646,7 @@ function openAbout() {
 }
 
 function openCredits() {
+  const op = LEGAL_CONFIG.operator;
   showPanel({
     title: '制作名单',
     cls: 'credits-panel',
@@ -611,12 +655,19 @@ function openCredits() {
         <div class="cr-mark">灵墟</div>
         <p class="cr-sub">一世一簿 · 因果自记</p>
         <div class="cr-rows">
-          <div><span>制作</span><b>灵墟项目组</b></div>
-          <div><span>引擎</span><b>原生 JS · three.js（后山秘境）</b></div>
+          <div><span>制作</span><b>${escapeLegalHtml(LEGAL_CONFIG.maker)}</b></div>
+          <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
+          <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
+          <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
           <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
+        <div class="legal-btn-row">
+          <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方素材与字体授权</button>
+          <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+          <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+        </div>
       </div>`,
   });
 }
@@ -824,6 +875,16 @@ function boot() {
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', openAbout);
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
+
+  /* K-20R：适龄徽标 / 健康游戏忠告横幅 / 所有 [data-legal-open] 入口
+     统一打开同一个「合规与授权」面板；关闭后可从徽标、页脚、设置、说明再次打开。 */
+  mountTitleLegal({ onOpen: openLegal });
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-legal-open]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    openLegal(btn.dataset.legalOpen || 'age');
+  });
 
   let autostart = false;
   try {
