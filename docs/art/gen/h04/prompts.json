@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "task": "H-04 立绘/头像/结局 CG/图标实产",
+    "date": "2026-12-17",
+    "channel": "local CPU diffusion (ART-CHANNEL verified)",
+    "model": "AI-ModelScope/sdxl-turbo (fp16 diffusers, bfloat16 on CPU)",
+    "pipeline": "StableDiffusionXLPipeline",
+    "steps": 4,
+    "guidance_scale": 1.0,
+    "size_in": [
+      512,
+      512
+    ],
+    "size_out": [
+      1024,
+      1024
+    ],
+    "upscale": "2x Lanczos",
+    "style_direction": "H-01 暗潮绘本 × 有限色块 × 粗轮廓的东方修仙调性（非写实）",
+    "qa_table": "single_subject/2 + composition_complete/2 + no_multi_face/2 + prop_correct/2 + background_usable/2 + no_frame_text/2 + no_hand_deformity/2 = 14",
+    "script": "scripts/art/gen-local.py",
+    "total_candidates_generated_round1": 108,
+    "rejected_seeds_round1": 98,
+    "total_candidates_generated_all_rounds": 120,
+    "rejected_seeds_all_rounds": 110,
+    "pass2": "重做 2 张：portrait_qingwu（原 seed 6601 现代无袖裙/无经卷）→ seed 6801；portrait_zongzhu（原 seed 6704 带金环/偏佛像）→ seed 7002。另 portrait_su_law 两轮 8 seeds 全部带框/伪字，整卡放弃改用宗主。"
+  },
+  "assets": [
+    {
+      "id": "portrait_chen_danfeng",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：丹房 陈执事（elder_danfeng，丹峰长老）",
+      "file": "portrait_chen_danfeng.png",
+      "cutout": false,
+      "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a kind weathered old man, gray topknot wooden pin, ochre patched robe, brow scar, holding palm-leaf fan, isolated on plain pure white background, no scenery, no frame, no text",
+      "seed": 5101,
+      "candidates": [
+        {
+          "seed": 5101,
+          "selected": true
+        },
+        {
+          "seed": 5102,
+          "selected": false,
+          "gen_s": 17.38
+        },
+        {
+          "seed": 5103,
+          "selected": false,
+          "gen_s": 17.41
+        },
+        {
+          "seed": 5104,
+          "selected": false,
+          "gen_s": 16.62
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust of a kind weathered old man, gray topknot with wooden pin, ochre patched robe, brow scar, holding palm-leaf fan, pure white background, centered, muted teal and ochre palette, no text",
+          "seeds": [
+            4101,
+            4102,
+            4103,
+            4104
+          ],
+          "outcome": "retry: prompt v2"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "眉眼温和、持蒲扇、纯白底；眉骨旧疤未画出，袍色偏灰而非赭褐。"
+      },
+      "gen_s": 17.62,
+      "prompt_tokens": 68,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 8
+    },
+    {
+      "id": "portrait_sword_keeper",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：剑冢 守剑人（sword_keeper，沉默中年剑客）",
+      "file": "portrait_sword_keeper.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, isolated on pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a cold middle-aged swordsman, stubble, rough black robe, cloth-wrapped broken sword on back, no frame, no text",
+      "seed": 6501,
+      "candidates": [
+        {
+          "seed": 6501,
+          "selected": true
+        },
+        {
+          "seed": 6502,
+          "selected": false,
+          "gen_s": 17.47
+        },
+        {
+          "seed": 6503,
+          "selected": false,
+          "gen_s": 17.91
+        },
+        {
+          "seed": 6504,
+          "selected": false,
+          "gen_s": 17.86
+        }
+      ],
+      "prompt_history": [
+        {
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust of a cold middle-aged swordsman, stubbled jaw, rough black robe, cloth-wrapped broken sword on back, pure white background, centered, muted teal and ink black palette, no text",
+          "seeds": [
+            4201,
+            4202,
+            4203,
+            4204
+          ],
+          "outcome": "retry: prompt v2 adds white background / black robe / wrapped sword"
+        },
+        {
+          "prompt": "pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a cold middle-aged swordsman, stubbled jaw, rough black robe, cloth-wrapped broken sword on back, no scenery, no frame, no text",
+          "seeds": [
+            5901,
+            5902,
+            5903,
+            5904
+          ],
+          "outcome": "retry: prompt v3 die-cut sticker white bg"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "白底贴纸式干净；裹布断剑背在身后，粗布袍偏灰非纯黑；无手部露出。"
+      },
+      "gen_s": 17.9,
+      "prompt_tokens": 65,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 12
+    },
+    {
+      "id": "portrait_qingwu",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：道侣候选 青梧（dao_lv_wenrou / c_01，温柔型）",
+      "file": "portrait_qingwu.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, isolated on pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a gentle young woman in long-sleeved pale teal hanfu, white jade hairpin, holding an unrolled paper scroll, no ornament, no frame, no text",
+      "seed": 6801,
+      "candidates": [
+        {
+          "seed": 6801,
+          "selected": true
+        },
+        {
+          "seed": 6802,
+          "selected": false,
+          "gen_s": 17.54
+        },
+        {
+          "seed": 6803,
+          "selected": false,
+          "gen_s": 17.66
+        },
+        {
+          "seed": 6804,
+          "selected": false,
+          "gen_s": 17.6
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust of a gentle young woman, pale teal silk dress, white jade hairpin, holding a scroll, soft smile, pure white background, centered, muted teal and cream palette, no text",
+          "seeds": [
+            4301,
+            4302,
+            4303,
+            4304
+          ],
+          "outcome": "retry: prompt v2"
+        },
+        {
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a gentle young woman, pale teal silk dress, white jade hairpin, holding a scroll, soft smile, isolated on plain pure white background, no scenery, no frame, no text",
+          "seeds": [
+            5201,
+            5202,
+            5203,
+            5204
+          ],
+          "outcome": "retry: prompt v3 puts pure white background first"
+        },
+        {
+          "prompt": "pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a gentle young woman, pale teal silk dress, white jade hairpin, holding a book scroll, soft smile, no scenery, no flowers, no frame, no text",
+          "seeds": [
+            6001,
+            6002,
+            6003,
+            6004
+          ],
+          "outcome": "retry: prompt v4 die-cut sticker white bg"
+        },
+        {
+          "prompt": "die-cut sticker, isolated on pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a gentle young woman, pale teal silk dress, white jade hairpin, holding a scroll, soft smile, no frame, no text",
+          "seeds": [
+            6601,
+            6602,
+            6603,
+            6604
+          ],
+          "outcome": "pass-2 selected seed 6801: hanfu + pure white cleaned bg; no scroll prop, hand on chest"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "pass-2 重做通过：素青长袖汉服、金饰发髻、手抚胸口，纯白底干净；未持经卷（道具扣 1）。"
+      },
+      "gen_s": 17.68,
+      "prompt_tokens": 70,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 20,
+      "post": "clean_white"
+    },
+    {
+      "id": "portrait_baitang",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：剑修 白棠（dao_lv_swordgirl / c_03，清冷剑侍）",
+      "file": "portrait_baitang.png",
+      "cutout": false,
+      "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a cold young swordswoman, high ponytail, plain white martial robe, long sword on back, isolated on plain pure white background, no scenery, no frame, no text",
+      "seed": 5303,
+      "candidates": [
+        {
+          "seed": 5301,
+          "selected": false,
+          "gen_s": 16.63
+        },
+        {
+          "seed": 5302,
+          "selected": false,
+          "gen_s": 16.58
+        },
+        {
+          "seed": 5303,
+          "selected": true
+        },
+        {
+          "seed": 5304,
+          "selected": false,
+          "gen_s": 16.71
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust of a cold young swordswoman, high ponytail, plain white martial robe, long sword on back, pure white background, centered, muted teal and cream palette, no text",
+          "seeds": [
+            4401,
+            4402,
+            4403,
+            4404
+          ],
+          "outcome": "retry: prompt v2"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 1,
+        "total": 12,
+        "max": 14,
+        "notes": "白底高马尾白衣剑侍，长剑在手而非背后；握剑手指略糊。"
+      },
+      "gen_s": 16.56,
+      "prompt_tokens": 60,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 8
+    },
+    {
+      "id": "portrait_su_law",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：执法长老/戒律堂首座 苏持（a_02 / elder_woman）",
+      "file": "portrait_su_law.png",
+      "cutout": false,
+      "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a stern woman in her forties, high bun wooden hairpin, deep teal-black robe dark red trim, holding a flat wooden ruler, isolated on plain pure white background, no frame, no text",
+      "seed": null,
+      "candidates": [
+        {
+          "seed": 5401
+        },
+        {
+          "seed": 5402
+        },
+        {
+          "seed": 5403
+        },
+        {
+          "seed": 5404
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust of a stern woman in her forties, high bun with wooden hairpin, deep teal-black robe with dark red trim, holding a bronze-bound wooden ruler across chest, pure white background, centered, no text",
+          "seeds": [
+            4501,
+            4502,
+            4503,
+            4504
+          ],
+          "outcome": "retry: prompt v2"
+        },
+        {
+          "prompt": "dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a stern woman in her forties, high bun wooden hairpin, deep teal-black robe dark red trim, holding a flat wooden ruler, isolated on plain pure white background, no frame, no text",
+          "seeds": [
+            5401,
+            5402,
+            5403,
+            5404
+          ],
+          "outcome": "dropped: 8/8 seeds have decorative frame + fake calligraphy and brush instead of ruler"
+        }
+      ],
+      "dropped": true,
+      "drop_reason": "两轮 8 个种子全部带装饰画框/伪字且道具为毛笔，不合格，改用宗主补第 5 张头像",
+      "qa": {
+        "selected": false
+      }
+    },
+    {
+      "id": "icon_pill",
+      "type": "icon",
+      "usage": "UI/道具图标：丹药（丹道/物品栏）",
+      "file": "icon_pill.png",
+      "cutout": true,
+      "prompt": "minimalist flat storybook icon, one small round golden pill sphere with a soft jade glow, simple bold black ink outline, flat muted gold and teal colors, centered on plain pure white background, one object only, no capsule, no dish, no frame, no text",
+      "seed": 6203,
+      "candidates": [
+        {
+          "seed": 6201,
+          "selected": false,
+          "gen_s": 16.82
+        },
+        {
+          "seed": 6202,
+          "selected": false,
+          "gen_s": 16.79
+        },
+        {
+          "seed": 6203,
+          "selected": true
+        },
+        {
+          "seed": 6204,
+          "selected": false,
+          "gen_s": 17.67
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook game icon, single round jade-gold pill resting on a small dark ceramic dish, bold ink outline, flat limited color blocks, muted teal cream dark gold, pure white background, centered, no text, no watermark",
+          "seeds": [
+            4601,
+            4602,
+            4603,
+            4604
+          ],
+          "outcome": "retry: prompt v2"
+        },
+        {
+          "prompt": "minimalist flat storybook icon, single round green-gold medicine pill, simple bold black ink outline, flat muted teal and gold colors, one object only, centered, generous white margin, isolated on plain pure white background, no ornament, no frame, no text",
+          "seeds": [
+            5501,
+            5502,
+            5503,
+            5504
+          ],
+          "outcome": "retry: prompt v3 asks one round golden pill sphere"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 2,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 14,
+        "max": 14,
+        "notes": "单颗青玉色丹丸配金座，粗轮廓、有限色块、纯白底，可直接抠透明。"
+      },
+      "gen_s": 16.77,
+      "prompt_tokens": 55,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 12
+    },
+    {
+      "id": "icon_talisman",
+      "type": "icon",
+      "usage": "UI/道具图标：符箓（制符/物品栏）",
+      "file": "icon_talisman.png",
+      "cutout": true,
+      "prompt": "minimalist flat storybook icon, one vertical rectangular yellow paper talisman, simple bold black ink outline, abstract red cinnabar brush marks, flat muted colors, centered on plain pure white background, one object only, no frame, no border, no letters, no text",
+      "seed": 6302,
+      "candidates": [
+        {
+          "seed": 6301,
+          "selected": false,
+          "gen_s": 16.57
+        },
+        {
+          "seed": 6302,
+          "selected": true
+        },
+        {
+          "seed": 6303,
+          "selected": false,
+          "gen_s": 17.61
+        },
+        {
+          "seed": 6304,
+          "selected": false,
+          "gen_s": 17.6
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook game icon, single yellow paper talisman with abstract cinnabar red brush strokes, bold ink outline, flat limited color blocks, muted teal cream dark red, pure white background, centered, no letters, no text",
+          "seeds": [
+            4701,
+            4702,
+            4703,
+            4704
+          ],
+          "outcome": "retry: prompt v2"
+        },
+        {
+          "prompt": "minimalist flat storybook icon, single vertical strip of yellow paper talisman, simple bold black ink outline, abstract red cinnabar brush strokes, flat muted colors, one object only, centered, generous white margin, isolated on plain pure white background, no frame, no border, no letters, no text",
+          "seeds": [
+            5601,
+            5602,
+            5603,
+            5604
+          ],
+          "outcome": "retry: prompt v3 asks one rectangular paper charm, no letters"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 2,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 14,
+        "max": 14,
+        "notes": "单张黄符配朱砂笔触，粗黑轮廓、纯白底，无字母/文字/外框。"
+      },
+      "gen_s": 17.6,
+      "prompt_tokens": 56,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 12
+    },
+    {
+      "id": "icon_sword_intent",
+      "type": "icon",
+      "usage": "UI/道具图标：剑意（剑道/修行进度）",
+      "file": "icon_sword_intent.png",
+      "cutout": true,
+      "prompt": "minimalist flat storybook icon, single vertical jade-green ancient sword, simple bold black ink outline, flat muted teal and dark gold colors, one object only, centered, generous white margin, isolated on plain pure white background, no frame, no border, no ornament, no text",
+      "seed": 5703,
+      "candidates": [
+        {
+          "seed": 5701,
+          "selected": false,
+          "gen_s": 17.83
+        },
+        {
+          "seed": 5702,
+          "selected": false,
+          "gen_s": 17.62
+        },
+        {
+          "seed": 5703,
+          "selected": true
+        },
+        {
+          "seed": 5704,
+          "selected": false,
+          "gen_s": 17.14
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook game icon, single straight ancient sword with a swirling ink-teal aura slash, bold ink outline, flat limited color blocks, muted teal cream dark gold, pure white background, centered, no text",
+          "seeds": [
+            4801,
+            4802,
+            4803,
+            4804
+          ],
+          "outcome": "retry: prompt v2"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "单柄青玉直剑、金柄，纯白底无框无字；未画出环绕剑气，作为剑意图标可接受。"
+      },
+      "gen_s": 16.85,
+      "prompt_tokens": 58,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 8
+    },
+    {
+      "id": "cg_ending_ledger",
+      "type": "ending_cg",
+      "usage": "结局 CG 草稿（可替换）：合卷·轮回结局（卷轴合上/红线打结/山门暖灯）",
+      "file": "cg_ending_ledger.png",
+      "cutout": false,
+      "prompt": "flat 2D storybook illustration, thick black ink outlines, limited muted color blocks, dark tide xianxia ending CG, full moon over ancient mountain gate and empty stone steps, a red thread tied between two broken sword hilts, lit bronze lantern, drifting ash, teal old paper dark gold, no people, no writing, no border, no frame",
+      "seed": 6401,
+      "candidates": [
+        {
+          "seed": 6401,
+          "selected": true
+        },
+        {
+          "seed": 6402,
+          "selected": false,
+          "gen_s": 17.51
+        },
+        {
+          "seed": 6403,
+          "selected": false,
+          "gen_s": 17.83
+        },
+        {
+          "seed": 6404,
+          "selected": false,
+          "gen_s": 16.83
+        }
+      ],
+      "prompt_history": [
+        {
+          "round": 1,
+          "prompt": "dark tide storybook ending CG, closed old ledger and folded paper on stone table, red thread tied in a knot, dim mountain gate and mist behind, warm lantern glow, bold ink outlines, flat limited color blocks, muted teal old paper dark gold, no people, no text",
+          "seeds": [
+            4901,
+            4902,
+            4903,
+            4904
+          ],
+          "outcome": "retry: prompt v2"
+        },
+        {
+          "prompt": "flat 2D storybook illustration, thick black ink outlines, limited muted color blocks, dark tide xianxia ending CG, closed old ledger book tied with red thread on stone table, lit lantern, misty mountain gate silhouette, teal old paper dark gold, no writing, no letters, no border, no frame",
+          "seeds": [
+            5801,
+            5802,
+            5803,
+            5804
+          ],
+          "outcome": "retry: prompt v3 removes book/writing, uses moon+gate+red thread"
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "满月/山门/石阶/铜灯/红线，粗轮廓低饱和绘本调性；红线缠石而非断剑剑柄，草稿可替换。"
+      },
+      "gen_s": 17.06,
+      "prompt_tokens": 73,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 12
+    },
+    {
+      "id": "scene_gate",
+      "type": "scene",
+      "usage": "场景插图草稿（可替换）：云海山门（标题/山门场景）",
+      "file": "scene_gate.png",
+      "cutout": false,
+      "prompt": "dark tide storybook scene illustration, ancient stone mountain gate above cloud sea at dusk, weathered pillars, warm lanterns, ink pine branch, layered teal peaks, bold ink outlines, flat limited color blocks, muted teal and dark gold, no people, no text",
+      "seed": 5001,
+      "candidates": [
+        {
+          "seed": 5001,
+          "selected": true
+        },
+        {
+          "seed": 5002,
+          "selected": false,
+          "gen_s": 17.81
+        },
+        {
+          "seed": 5003,
+          "selected": false,
+          "gen_s": 17.74
+        },
+        {
+          "seed": 5004,
+          "selected": false,
+          "gen_s": 18.0
+        }
+      ],
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "云海/水汽中的山门、双灯、满月、远山，粗轮廓有限色块；云海偏水面、松枝只余枯枝。"
+      },
+      "gen_s": 17.49,
+      "prompt_tokens": 54,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 4
+    },
+    {
+      "id": "portrait_zongzhu",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：宗主（zongzhu，玄黑金纹宗主袍，沉稳威压）",
+      "file": "portrait_zongzhu.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, isolated on pure white background, flat 2D storybook illustration, thick black ink outline, limited muted color blocks, bust portrait of one middle-aged Chinese man, short black beard, plain dark charcoal robe, serious calm expression, no ornament, no halo, no frame, no text",
+      "seed": 7002,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "pass-2 重做通过：单人白底无金环装饰，短须沉稳；袍色偏灰、玉坠未画出（道具扣 1）。"
+      },
+      "candidates": [
+        {
+          "seed": 7001,
+          "selected": false,
+          "gen_s": 17.48
+        },
+        {
+          "seed": 7002,
+          "selected": true
+        },
+        {
+          "seed": 7003,
+          "selected": false,
+          "gen_s": 16.68
+        },
+        {
+          "seed": 7004,
+          "selected": false,
+          "gen_s": 16.6
+        }
+      ],
+      "prompt_history": [
+        {
+          "prompt": "pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a composed middle-aged male sect master, neat beard, black robe with subtle gold trim, hands behind back, jade pendant, no scenery, no frame, no text",
+          "seeds": [
+            6101,
+            6102,
+            6103,
+            6104
+          ],
+          "outcome": "retry: prompt v2 die-cut sticker white bg"
+        },
+        {
+          "prompt": "die-cut sticker, isolated on pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a composed middle-aged male sect master, neat beard, black robe with gold trim, hands behind back, jade pendant, no frame, no text",
+          "seeds": [
+            6701,
+            6702,
+            6703,
+            6704
+          ],
+          "outcome": "pass-2 redo: gold halo ring + looks like Buddha patriarch"
+        },
+        {
+          "prompt": "die-cut sticker, isolated on pure white background, dark tide storybook illustration, bold ink outline, flat limited color blocks, Chinese xianxia, bust portrait of a composed middle-aged man, short neat black beard, plain black robe with thin gold trim, jade pendant, calm stern face, no halo, no ornament, no frame, no text",
+          "seeds": [
+            6901,
+            6902,
+            6903,
+            6904
+          ],
+          "outcome": "pass-2 selected seed 7002: single white-bg sticker, no halo/ornament"
+        }
+      ],
+      "gen_s": 17.14,
+      "prompt_tokens": 64,
+      "steps": 4,
+      "guidance": 1.0,
+      "size_in": [
+        512,
+        512
+      ],
+      "candidate_count_all_rounds": 16
+    }
+  ]
+}
