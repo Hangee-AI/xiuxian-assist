@@ -1,31 +1,40 @@
-# REPORT_N-15 · 新人物 4 人（第一版 2 人样板）
+# REPORT_N-15 · 新人物 4 人（4/4 完成，待 R-N-15）
 
-- 状态：**第一版待反馈**。本批只交 `elder_su`（苏持）与 `herb_keeper`（姜蘅），交完停下等 lead 的 `R-N-15`；`sweeper` / `smith` 待反馈后再写。
+- 状态：**4/4 已交，待 lead 的 `R-N-15`**。第一版 2 人样板（`elder_su` / `herb_keeper`）已在本分支先行提交；本批补齐 `sweeper`（阿拾）与 `smith`（石大壮），全卡人物数量到齐。
 - 卡：N-15 ｜ 轨：N ｜ 基线：`origin/main` @ `fced33a` ｜ 分支：`deliver/N-15`
-- 人物内容提交：`f6afcc24a89731d6cd9cf1814e03de1a58cdc937`；本报告为随后的 docs 提交。
+- 提交：样板 `f6afcc2` + 样板报告 `acb7a2f`；本批（两人 + 报告更新）见下方「交付提交」。
 - 交付文件：
-  - `src/data_people_ext3.js`：78 行，新增 2 个完整人物词条及对应 `PEOPLE_ORDER_EXT3` 两项；相对基线 +64 / −2。
+  - `src/data_people_ext3.js`：新增 4 个完整人物词条，`PEOPLE_ORDER_EXT3` 四项；相对基线仅此文件与报告有改动。
   - `docs/handoff/REPORT_N-15.md`：本报告。
 
-## 1. 本批人物清单
+## 1. 四人清单
 
-| id | 姓名 / 称谓 | scene | art（未改） | invite.need | combat | 本批侧重 |
+| id | 姓名 / 称谓 | scene | art（未改） | invite.need | combat | 侧重 |
 |---|---|---|---|---:|---|---|
-| `elder_su` | 苏持 · 戒律堂首座 | `plaza` | `a_02.png` | 60 | 护 / 12 | 审案重证据，罚后仍照应被处罚的人；铜尺、供词、保书为固定动作与物件 |
-| `herb_keeper` | 姜蘅 · 灵植师 | `alchemy` | `a_10.png` | 35 | 援 / 5 | 懂水、土、种子与虫害；惜种、话直，不是青梧式的溪边闲散气质 |
+| `elder_su` | 苏持 · 戒律堂首座 | `plaza` | `a_02.png` | 60 | 护 / 12 | 审案重证据，罚后仍照应被罚的人；铜尺、供词、保书 |
+| `herb_keeper` | 姜蘅 · 灵植师 | `alchemy` | `a_10.png` | 35 | 援 / 5 | 懂水、土、种子与虫害；惜种、话直 |
+| `sweeper` | 阿拾 · 扫阶童 | `gate` | `b_08.png` | 15 | 援 / 2 | 扫山门石阶，人前不起眼，因此阶上说过的话都听得见；阶缝攒小东西 |
+| `smith` | 石大壮 · 铁匠 | `sword` | `b_09.png` | 35 | 攻 / 9 | 剑冢风口铁棚修剑，看火色不看时辰；淬火水三天一换 |
 
-未写 `sweeper`、`smith`，也未把二者加入顺序数组；没有改动 `art`、`name`、既有 28 人或其他 ext 文件。`dsl` 按规范为可选字段，本版未添加。
+未改 `art`、`name`、既有 28 人或其他 ext 文件。`dsl` 为可选字段，四人统一未写，与已交样板一致。
 
 ## 2. 逐条对卡面
 
-- 两人均含：`name,title,role,scene,art,intro,meet,bio,traits,like,hate,lines,gift,invite,join,combat`。
-- `bio` 均为 5 段，`at` 依次为 `0/15/35/60/85`，每段有具体物件或动作。
-- `lines` 均为五档 `0..4`；`gift` 均含 `like/ok/hate`；`invite` 均含 `need/accept/refuse`；`join` 为一句同行表现；`combat` 均含 `role/power/atk/win/cover`。
-- `like/hate` 只使用现有物品 ID：苏持 `charm` / `blood`，姜蘅 `herb` / `blood`。
-- 场景均在合法集合内：`plaza`、`alchemy`。
-- 未新增物品、系统字段、事件、心事或账本；未改接线，`data_people.js` 现有 ext3 合并逻辑直接生效。
+- 四人均含：`name,title,role,scene,art,intro,meet,bio,traits,like,hate,lines,gift,invite,join,combat`。
+- `bio` 均 5 段，`at` 依次 `0/15/35/60/85`，每段落到具体物件或动作（活石、灶灰、阶缝小罐、砧子、淬火桶）。
+- `lines` 均五档 `0..4`；`gift` 均含 `like/ok/hate`；`invite` 均含 `need/accept/refuse`；`join` 一句；`combat` 均含 `role/power/atk/win/cover`。
+- `like/hate` 只用现有物品 ID：苏持 `charm`/`blood`，姜蘅 `herb`/`blood`，阿拾 `tally`+`jade`/`bone`，石大壮 `blood`+`hide`/`charm`。
+- 场景均合法：`plaza`、`alchemy`、`gate`、`sword`。
+- 邀约门槛按关系位置拉开：15 / 35 / 35 / 60。战力按身份给：戒律堂首座 12，铁匠 9，灵植师 5，扫阶童 2。
+- 未新增物品、系统字段、事件、心事、账本；未改接线，`data_people.js` 现有 ext3 合并逻辑直接生效。
 
-## 3. 自检原始输出
+## 3. 撞车与口径检查（写前 grep 过）
+
+- 石大壮与既有「山下铁匠铺」不是同一人：`data_ledger.js`（白棠守铺三天）、`data_spirit.js`（废铁会响、拉风箱）、`data_events_ext3.js`（按斤收旧铁）写的是山下铺子；石大壮固定在**剑冢风口铁棚**，只修剑，不收旧铁，也不碰「一模一样的第二柄剑」那条桥段。
+- 阿拾与小满区分开：小满的扫阶在 `data_ledger_ext3.js` / `data_mind.js`（药圃、筐、第七十三级），阿拾不数台阶，靠第三级活石与阶缝认路，主线落点是「听得见」。
+- 未占用 `data_people.js` 里师叔的「旧扫帚」意象（她是短戟，扫帚只是道具）。
+
+## 4. 自检原始输出
 
 ### `node --check src/data_people_ext3.js`
 
@@ -33,23 +42,24 @@
 node --check exit=0
 ```
 
-无语法错误输出。
-
-### 样板结构检查（临时 Node 脚本，未入库）
+### 结构 / 运行时检查（临时 Node 脚本，未入库）
 
 ```text
-elder_su: bio=5, lines=5, invite.need=60, combat=护/12, 汉字=588
-herb_keeper: bio=5, lines=5, invite.need=35, combat=援/5, 汉字=567
-样板结构检查通过：2 人，未加入 sweeper/smith。
+elder_su: 苏持 scene=plaza bio=5 lines=5 need=60 combat=护/12 汉字=588 talk/gift OK
+herb_keeper: 姜蘅 scene=alchemy bio=5 lines=5 need=35 combat=援/5 汉字=567 talk/gift OK
+sweeper: 阿拾 scene=gate bio=5 lines=5 need=15 combat=援/2 汉字=568 talk/gift OK
+smith: 石大壮 scene=sword bio=5 lines=5 need=35 combat=攻/9 汉字=551 talk/gift OK
+PEOPLE=32 ORDER=15 四人齐
 ```
 
-### `node scripts/validate-content.mjs`（尾部）
+### `node scripts/validate-content.mjs`
 
 ```text
--- 7. 数值阈值 / log 类型 --
-   [PASS] 1459 项 · 扫描 1459 个 fx · 硬上限 {"favor":20,"merit":30,"lingshi":100,"spendLingshi":100,"span":5,"trib":0.1,"intent":10,"wu":5} · 错误 0 · 提示 0
+-- 3. 人物 PEOPLE --
+   [PASS] 32 项 · PEOPLE_ORDER 15 人 / NPCS 11 人 · 错误 0 · 提示 0
+```
 
--- 问题明细 --
+```text
    [WARN] EVENTS — 标题重复 2 次：「丹房起火」
    [WARN] LEDGER_RETURNS.med — 第一幕只有 1 个选项挂第二笔（brief 建议 ≥2）
 
@@ -59,7 +69,7 @@ herb_keeper: bio=5, lines=5, invite.need=35, combat=援/5, 汉字=567
 ================================================================
 ```
 
-人物段同时显示：`[PASS] 30 项 · PEOPLE_ORDER 13 人 / NPCS 11 人 · 错误 0 · 提示 0`。两条 WARN 均为基线已有的旧提示，本批未新增 WARN。
+两条 WARN 均为基线已有的旧提示（非本卡新增）。
 
 ### `node scripts/sim-events.mjs 40`
 
@@ -71,26 +81,15 @@ herb_keeper: bio=5, lines=5, invite.need=35, combat=援/5, 汉字=567
 
 退出码 0，无异常。
 
-### 运行时合并与对话 / 赠礼补充检查（临时 Node 脚本，未入库）
+## 5. 待 lead 定事项
 
-```text
-elder_su: favor=8, met=true, talk/gift OK
-herb_keeper: favor=8, met=true, talk/gift OK
-PEOPLE total=30, ORDER total=13
-```
+1. **阿拾的性别口径**：卡面写「拿竹帚的小童」（中性），但 `src/npc_pool.js` L75 把 `b_08.png` 标为「洒扫女童」。本版按立绘与素材池一致写成「她」；若 lead 口径是男童，需要换 art 或改称谓，我不擅自改图。
+2. 苏持与既有 `elder_03`（执法长老）的区分是否够：苏持是「查案卷、作保、留复查余地」的首座，战力 `护 / 12`；若要求两人彻底文武分途，可再调气质或 `power`。
+3. 姜蘅 60 档只在陈执事处取一味药引，未占用陈执事/小满的既有账本或心事；若 M-06 要接这条，可按此写。
+4. 石大壮 `like` 用 `blood`（淬火）与 `hide`（风箱/围裙）；`blood` 的物品描述是「制符的主料」，如需严格限定用途，可换成 `bone`。
 
-## 4. 与谁有依赖 / 待 lead 定事项
+## 6. 已知不足 / 下一步
 
-- 无代码依赖：`src/data_people.js` 已在基线末尾导入并合并 `PEOPLE_EXT3` / `PEOPLE_ORDER_EXT3`，本卡未改该文件。
-- M-06 负责新人物心事，本卡按任务边界不写 `MINDS`；后续若为苏持、姜蘅接心事，可直接使用这两个 id。
-- 请 lead 重点验三点：
-  1. 苏持与既有 `elder_03`（执法长老）的区分是否清楚。本版有意把苏持写成“查案卷、作保、留复查余地”的首座，战力定为 `护 / 12`；若希望两人更彻底地文武分途，可再调气质或 `power`。
-  2. 姜蘅与陈执事、小满的药圃关系是否合适。本版只在她 60 档小传中让陈执事求一味药引，未占用两人的既有账本或心事。
-  3. 邀约门槛暂按人物位置区分：苏持 `60`、姜蘅 `35`。如统一要求新人数值档位，可在放量前调整。
-
-## 5. 已知不足 / 下一步
-
-- 当前仅完成 N-15 的 2 / 4 人，属于预定样板，不是全卡完成。
-- 未跑构建、发布或实机；立绘实际裁切与人物面板长文本显示待 lead 实机验收。
-- 等 `R-N-15` 反馈后，再按同一手感补 `sweeper`（阿拾，`b_08.png`）与 `smith`（石大壮，`b_09.png`），并更新本报告的数量与自检结果。
-- N-16 属于另一文件、另一分支，本批未触碰。
+- 四人立绘裁切、人物面板长文本显示未实机验；未跑构建/发布。
+- 报告里的人物字数（`汉字=`）含字段值全文，仅作粗估，不作为验收口径。
+- N-16（`noble_lady`/`red_blade`/`painter`/`night_walker`）未开，等下一句指令。
