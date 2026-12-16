@@ -126,4 +126,6 @@
 
 ## 7. push 状态
 
-待按约定尝试一次；结果回填于此。
+- 已按约定尝试一次 push（HTTPS，token 仅作为进程环境变量传入，未写入任何文件 / 报告 / `.git/config` / 日志），失败并停手，未重试。
+- 原始错误：`remote: Invalid username or token. Password authentication is not supported for Git operations.` + `鉴权失败`（exit 128）。
+- 本地 `lingxu/integration` 已含最终提交与交付 bundle；待 lead 确认有效 token / 仓库写入权限后，在仓库内执行 `git push origin lingxu/integration` 即可。
