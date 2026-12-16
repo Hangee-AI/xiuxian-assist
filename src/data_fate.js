@@ -79,7 +79,7 @@ const KEEPSAKE = {
   halftruth: { name: '半张地图', desc: '另一半被他带走了。他说知道太多不好。' },
 };
 function keepsakeOf(f) {
-  return KEEPSAKE[(f && f.arch) || ''] || { name: '一件旧物', desc: '说不清是什么，也说不清为什么一直留着。' };
+  return KEEPSAKE[(f && f.arch) || ''] || { name: '一件旧物', desc: '认不出是什么，也记不得为什么一直留着。' };
 }
 function addKeepsake(s, f, end) {
   const l = ensure(s);
