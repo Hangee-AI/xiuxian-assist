@@ -32,12 +32,27 @@ if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
 if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
+// 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
 const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
+const pubBuf = fs.existsSync(pubLite) ? fs.readFileSync(pubLite) : null;
+const pubSize = pubBuf ? pubBuf.length : 0;
+const pubIsWebp = !!pubBuf && pubBuf.length > 12 &&
+  pubBuf.toString('ascii', 0, 4) === 'RIFF' && pubBuf.toString('ascii', 8, 12) === 'WEBP';
+check('public gate-lite 存在且为 WebP', pubIsWebp, pubSize ? `${pubSize} B` : '缺失');
+const publish = read('scripts/publish.sh');
+const shareSyncLine = 'cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"';
+check('publish.sh 显式覆盖同步 gate-lite', publish.includes(shareSyncLine));
+// dist-share 是 publish.sh 阶段的目录，build:all / 干净 clone 里本来就没有；
+// 若尚未生成，只校验源文件有效（发布阶段会由上面的 cp -f 覆盖同步）；
+// 若已存在，仍逐字节比对，防止残留旧的 388KB 版被一起推上线。
 const shareLite = path.join(root, 'dist-share/assets/scenes/gate-lite.webp');
-const pubSize = fs.existsSync(pubLite) ? fs.statSync(pubLite).size : 0;
-const shareSize = fs.existsSync(shareLite) ? fs.statSync(shareLite).size : 0;
-check('发布目录 gate-lite 与 public 同步', pubSize > 0 && pubSize === shareSize,
-  `${pubSize} / ${shareSize}`);
+if (fs.existsSync(shareLite)) {
+  const shareBuf = fs.readFileSync(shareLite);
+  check('发布目录 gate-lite 与 public 同步', !!pubBuf && pubBuf.equals(shareBuf),
+    `${pubSize} / ${shareBuf.length}`);
+} else {
+  check('发布目录 gate-lite 与 public 同步', pubIsWebp, 'dist-share 未生成（发布阶段显式覆盖同步）');
+}
 
 const hashLike = (f) => /^(index-[A-Za-z0-9_-]+\.(?:js|css)|gate-v2-[A-Za-z0-9_-]+\.jpg|gate-lite-[A-Za-z0-9_-]+\.webp)$/.test(f);
 const referencedAssets = new Set([...index.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map((m) => m[1]));
@@ -45,7 +60,6 @@ const stale = (exists('dist/assets') ? fs.readdirSync(path.join(root, 'dist/asse
   .filter((f) => hashLike(f) && !referencedAssets.has(f));
 check('dist 无历史 hash 产物', stale.length === 0, stale.join(', '));
 
-const publish = read('scripts/publish.sh');
 check('publish.sh 复制 dist 首页', publish.includes('cp -f "$ROOT/dist/index.html" "$PORT/index.html"'));
 check('publish.sh 不同步 dist-share 首页', !publish.includes('cp -f "$ROOT/dist-share/index.html" "$PORT/index.html"'));
 check('publish.sh 按 index 引用同步资源', publish.includes('grep -oE') && publish.includes('dist/index.html'));
@@ -61,7 +75,6 @@ for (const [name, needle] of [
   ['裴七欠一夜因果链', 'lg_night_open'],
   ['灵根金光层', 'goldCgOut'],
   ['拔剑字卡', 'playSwordReveal'],
-  ['丹成字卡', 'playPillReveal'],
   ['剑狱回山字卡', 'playDungeonReturn'],
   ['精通礼字卡', 'playCraftMasteryReveal'],
   ['系统卡四年保底', 'systemAt'],

@@ -10228,51 +10228,6 @@ function playDungeonReturn(got, loot, done) {
   });
 }
 
-/* 丹房三次全中：复用字卡版式，给上品丹成一点开炉的回报感 */
-function playPillReveal(n, done) {
-  if (typeof document === 'undefined' || !document.body) return done && done();
-  document.getElementById('trib-cine')?.remove();
-  const el = document.createElement('div');
-  el.id = 'trib-cine';
-  el.className = 'tc-pass';
-  el.innerHTML = `<div class="tc-cloud"></div><div class="tc-flash"></div>
-    <div class="tc-inner">
-      <div class="tc-kicker">丹 房 · 开 炉</div>
-      <div class="tc-title">上品丹成</div>
-      <div class="tc-line">三炉火候都落在正中。丹香从炉缝里顶出来，收丹时，匣子里多了一颗。</div>
-      <div class="tc-stats"><div class="tc-stat">所得<b>丹 ×${n}</b></div><div class="tc-stat">火候<b>三次正中</b></div></div>
-    </div>
-    <div class="tc-hint">点一下继续</div>`;
-  document.body.appendChild(el);
-  requestAnimationFrame(() => el.classList.add('on'));
-  const flash = el.querySelector('.tc-flash');
-  [180, 540].forEach((d) => setTimeout(() => {
-    flash.classList.remove('on');
-    void flash.offsetWidth;
-    flash.classList.add('on');
-    sfx('seal', true);
-  }, d));
-  setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 280);
-  setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 640);
-  setTimeout(() => el.querySelector('.tc-stats')?.classList.add('on'), 980);
-  let closed = false;
-  const shut = () => {
-    if (closed) return;
-    closed = true;
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 520);
-    done && done();
-  };
-  setTimeout(shut, 3000);
-  el.addEventListener('click', shut);
-  document.addEventListener('keydown', function once(e) {
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-      document.removeEventListener('keydown', once);
-      shut();
-    }
-  });
-}
-
 /* 拔剑成功：复用渡劫字卡的版式，换成剑冢的金色短镜头 */
 function playSwordReveal(sw, done) {
   if (typeof document === 'undefined' || !document.body) return done && done();
