@@ -120,3 +120,10 @@ OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）  # 退�
 1. `VOICE.md` 放仓库根目录是否合适；若 lead 要统一到 `docs/` 或替换注释里引用的 `docs/lore/voice-guide.md`，下轮可挪。
 2. 是否需要在合入后补跑一次 40 世节奏模拟复读（本轮只改文本，未跑 `sim-pace` 以外的影响门禁）。
 3. H-04C 的 4 项美术待定见 §6。
+
+## 8. push 记录（403 即停，未重试）
+
+- 分支：`deliver/W4-QA`（实现提交 `3b9dda1`）
+- 尝试一次：`git push https://github.com/Hangee-AI/xiuxian-assist.git deliver/W4-QA:refs/heads/deliver/W4-QA`，返回：
+  `remote: Permission to Hangee-AI/xiuxian-assist.git denied to Hangee-AI.` / `The requested URL returned error: 403`（exit 128）。
+- 按约定 **403 即停、未自动重试**；token 仅通过进程环境变量传给 askpass，未写入任何文件、报告、`.git/config` 或磁盘日志。分支与 bundle 已就绪，待 lead 授予该仓库 Contents: Read and write 后从共享盘 `W4-QA/deliver-W4-QA.bundle` 推送即可。
