@@ -20,6 +20,7 @@ import * as bgm from './bgm.js';
 import { installDiag, diagSummary, diagEntries, diagExport, diagClear } from './diag.js';
 installDiag();
 import * as codex from './codex.js';
+import * as achievements from './achievements.js';
 import * as shop from './data_shop.js';
 import * as dsl from './dsl.js';
 import * as chores from './chores.js';
@@ -651,6 +652,7 @@ document.getElementById('btn-shijing')?.addEventListener('click', () => {
   location.href = './shijing.html?from=scenes';
 });
 document.getElementById('btn-codex')?.addEventListener('click', () => openPanel('codex'));
+document.getElementById('btn-achievements')?.addEventListener('click', () => openPanel('achievements'));
 document.getElementById('btn-travel')?.addEventListener('click', doTravel);
 
 /* 「更多」抽屉：次级入口收起来，画面上只留常用的五个。
@@ -970,6 +972,9 @@ function syncHud() {
   updateDock();
   syncGuide();
   renderPeopleRail();
+  // K-26：每次 HUD 同步顺手判一次成就；只返回本次新解锁的，重复调用不会重复提示。
+  const achNew = achievements.observe(state);
+  if (achNew.length) toast(achievements.announce(achNew));
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -2084,7 +2089,7 @@ function openPanel(id, arg) {
   }
   sfx(id === 'archive' ? 'archive' : 'open');
   // 死了就是死了：点哪儿都只会回到那一页；但命簿要能开，否则死了没法读档
-  if (life.isDead(state) && id !== 'archive' && id !== 'codex') return showDeath();
+  if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements') return showDeath();
   // 从心渊回来，进秘境面板时把挂账领掉；没有挂账就什么也不做
   if (id === 'realm') claimAbyssReward();
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
@@ -2122,6 +2127,7 @@ function openPanel(id, arg) {
     archive: typeof panelArchive === 'function' ? panelArchive : null,
     codex: panelCodex,
     diag: panelDiag,
+    achievements: typeof achievements.panelHtml === 'function' ? () => achievements.panelHtml() : null,
     shop: panelShop,
     fu: panelFu,
     zhen: panelZhen,
@@ -2138,7 +2144,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'seclude', 'craft', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
