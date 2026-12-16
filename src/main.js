@@ -14,6 +14,7 @@ import {
   SAVE_KEY as KEY, SETTINGS_KEY, migrateSave, flushSaveFromDisk,
   recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave,
 } from './save-keys.js';
+import { createSaveDesk } from './saves.js';
 import { AUDIO_DEFAULTS, saveAudioSettings } from './audio-bus.js';
 const DEFAULT_SETTINGS = { ...AUDIO_DEFAULTS, textScale: 'normal', reduceMotion: false, quality: 'auto', keymap: {} };
 const SCALE_NAMES = { small: '小', normal: '常', large: '大' };
@@ -392,6 +393,22 @@ function openLedger() {
       body.querySelector('#ledger-export')?.addEventListener('click', () => openTransfer('export'));
       body.querySelector('#ledger-import')?.addEventListener('click', () => openTransfer('import'));
     },
+  });
+}
+
+/* K-27：三档位 / 自动备份 / 导出导入 / 坏档恢复，标题页与主体设置共用一份实现。 */
+function openSaves() {
+  const desk = createSaveDesk({
+    getData: () => readSaveRaw(),
+    notify: toast,
+    reload: () => location.reload(),
+  });
+  showPanel({
+    title: '存档 · 三档',
+    wide: true,
+    cls: 'saves-panel',
+    body: '',
+    mount(body) { desk.mount(body); },
   });
 }
 
@@ -815,6 +832,7 @@ function boot() {
     }, 380);
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
+  document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', openAbout);
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);

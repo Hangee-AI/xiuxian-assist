@@ -71,6 +71,34 @@
         }
         .leaf, .title-bg-motion { display: none !important; }
       }
+      /* K-27：存档台（标题页与主体设置共用一份 markup/样式口径） */
+      .sv-sec { margin: 18px 0 8px; font-size: 12px; letter-spacing: .28em;
+        color: rgba(232, 201, 138, .78); border-bottom: 1px solid rgba(232, 201, 138, .14);
+        padding-bottom: 6px; }
+      .sv-text { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.8;
+        color: rgba(226, 217, 200, .68); }
+      .sv-dim { opacity: .5; }
+      .sv-slot { display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(232, 201, 138, .12); }
+      .sv-slot > div:first-child { min-width: 0; }
+      .sv-slot b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: .08em;
+        color: #f2dfb2; }
+      .sv-slot span { display: block; margin-top: 3px; font-size: 11.5px;
+        color: rgba(226, 217, 200, .45); }
+      .sv-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .sv-acts .btn { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+      .sv-note { margin: 8px 0; padding: 8px 10px; border-left: 2px solid rgba(232, 201, 138, .5);
+        background: rgba(232, 201, 138, .06); font-size: 12.5px; line-height: 1.7;
+        color: #f2dfb2; }
+      .sv-confirm { margin: 10px 0; padding: 12px; border: 1px solid rgba(232, 201, 138, .38);
+        background: rgba(6, 9, 14, .5); }
+      .sv-confirm b { display: block; font-weight: 400; font-size: 13.5px; color: #f2dfb2; }
+      .sv-confirm span { display: block; margin: 5px 0 10px; font-size: 11.5px;
+        line-height: 1.7; color: rgba(226, 217, 200, .6); }
+      .sv-textarea { width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 8px;
+        padding: 10px; border: 1px solid rgba(216, 184, 119, .3); border-radius: 2px;
+        background: rgba(4, 7, 12, .6); color: #f2e6c9; font-family: inherit;
+        font-size: 12px; line-height: 1.6; resize: vertical; }
     </style>
     </head>
   <body class="title-mode">
@@ -121,6 +149,7 @@
             <button type="button" id="menu-dungeon">剑狱残卷</button>
             <button type="button" id="menu-shijing">后山秘境</button>
             <button type="button" id="menu-ledger">命簿</button>
+            <button type="button" id="menu-saves">存档</button>
             <button type="button" id="menu-settings">设置</button>
             <button type="button" id="menu-about">说明</button>
             <button type="button" id="menu-credits">制作名单</button>

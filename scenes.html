@@ -1054,6 +1054,34 @@
       .thread.waiting .thr-yr { color: #e8c98a; }
       .craft-row span { font-size: 11.5px; color: rgba(233, 226, 208, 0.52); }
       .craft-row .btn { padding: 7px 16px; font-size: 12px; white-space: nowrap; }
+      /* K-27：存档台（与标题页共用同一份 src/saves.js markup） */
+      .sv-sec { margin: 18px 0 8px; font-size: 12px; letter-spacing: 0.28em;
+        color: rgba(232, 201, 138, 0.78); border-bottom: 1px solid rgba(232, 201, 138, 0.14);
+        padding-bottom: 6px; }
+      .sv-text { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.8;
+        color: rgba(226, 217, 200, 0.68); }
+      .sv-dim { opacity: 0.5; }
+      .sv-slot { display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(232, 201, 138, 0.12); }
+      .sv-slot > div:first-child { min-width: 0; }
+      .sv-slot b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: 0.08em;
+        color: #f2dfb2; }
+      .sv-slot span { display: block; margin-top: 3px; font-size: 11.5px;
+        color: rgba(226, 217, 200, 0.45); }
+      .sv-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .sv-acts .btn { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+      .sv-note { margin: 8px 0; padding: 8px 10px; border-left: 2px solid rgba(232, 201, 138, 0.5);
+        background: rgba(232, 201, 138, 0.06); font-size: 12.5px; line-height: 1.7;
+        color: #f2dfb2; }
+      .sv-confirm { margin: 10px 0; padding: 12px; border: 1px solid rgba(232, 201, 138, 0.38);
+        background: rgba(6, 9, 14, 0.5); }
+      .sv-confirm b { display: block; font-weight: 400; font-size: 13.5px; color: #f2dfb2; }
+      .sv-confirm span { display: block; margin: 5px 0 10px; font-size: 11.5px;
+        line-height: 1.7; color: rgba(226, 217, 200, 0.6); }
+      .sv-textarea { width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 8px;
+        padding: 10px; border: 1px solid rgba(216, 184, 119, 0.3); border-radius: 2px;
+        background: rgba(4, 7, 12, 0.6); color: #f2e6c9; font-family: inherit;
+        font-size: 12px; line-height: 1.6; resize: vertical; }
       /* 条目头一行：名字在左，期限贴着正文右边缘，两行对齐，不再漂在半空 */
       .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
       .row-head b { flex: 1 1 auto; min-width: 0; }
