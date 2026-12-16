@@ -19,6 +19,8 @@ import {
   recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave, mergeSidecars,
 } from './save-keys.js';
 import { createSaveDesk } from './saves.js';
+import { readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
+import { sfx as playSfx } from './audio.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
 import {
   QUALITY_NAMES, TEXT_SCALES, textScaleName, readSettings, writeSettings,
@@ -357,6 +359,7 @@ function openSaves() {
 
 function openSettings() {
   const st = readSettings();
+  const ap = readAudioPrefs();
   const toggle = (k, on) =>
     `<button class="btn ${on ? 'gold' : 'ghost'} set-toggle" data-toggle="${k}" type="button">${on ? '开' : '关'}</button>`;
 
@@ -391,8 +394,12 @@ function openSettings() {
           <input class="set-range" type="range" min="0" max="100" step="5" value="${Number(st.musicVolume) || 0}" id="set-music-volume" />
         </div>
         <div class="set-row">
-          <div><span class="sr-name">音效音量 · ${st.sfxVolume}%</span><span class="sr-note">合成音、旁白与环境声</span></div>
-          <input class="set-range" type="range" min="0" max="100" step="5" value="${Number(st.sfxVolume) || 0}" id="set-sfx-volume" />
+          <div><span class="sr-name">音效音量 · ${ap.volume}%</span><span class="sr-note">程序化音景；独立存 lingxu.audio.v1，默认 60</span></div>
+          <input class="set-range" type="range" min="0" max="100" step="1" value="${ap.volume}" id="set-sfx-volume" />
+        </div>
+        <div class="set-row">
+          <div><span class="sr-name">静音 · ${ap.muted ? '开' : '关'}</span><span class="sr-note">一键收掉全部合成音</span></div>
+          <button class="btn ${ap.muted ? 'gold' : 'ghost'} set-toggle" data-audio-mute type="button">${ap.muted ? '开' : '关'}</button>
         </div>
         <div class="set-row">
           <div><span class="sr-name">字号 · ${textScaleName(st.textScale)}</span><span class="sr-note">标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局</span></div>
@@ -456,7 +463,6 @@ function openSettings() {
       const RANGES = [
         ['#set-volume', 'volume', '总音量'],
         ['#set-music-volume', 'musicVolume', '音乐音量'],
-        ['#set-sfx-volume', 'sfxVolume', '音效音量'],
       ];
       RANGES.forEach(([sel, key, name]) => {
         const range = body.querySelector(sel);
@@ -467,6 +473,29 @@ function openSettings() {
           const label = range.closest('.set-row')?.querySelector('.sr-name');
           if (label) label.textContent = `${name} · ${s[key]}%`;
         });
+      });
+
+      /* H-06：音效音量单独走 lingxu.audio.v1，松手试听一声，不碰设置 / 命簿。 */
+      const sfxRange = body.querySelector('#set-sfx-volume');
+      sfxRange?.addEventListener('input', () => {
+        const p = saveAudioPrefs({ volume: Math.max(0, Math.min(100, Number(sfxRange.value) || 0)) });
+        const label = sfxRange.closest('.set-row')?.querySelector('.sr-name');
+        if (label) label.textContent = `音效音量 · ${p.volume}%`;
+      });
+      sfxRange?.addEventListener('change', () => playSfx('card_pick', true));
+      body.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
+        const p = readAudioPrefs();
+        const next = saveAudioPrefs({ muted: !p.muted });
+        const btn = body.querySelector('[data-audio-mute]');
+        if (btn) {
+          btn.classList.toggle('gold', next.muted);
+          btn.classList.toggle('ghost', !next.muted);
+          btn.textContent = next.muted ? '开' : '关';
+        }
+        const row = btn?.closest('.set-row');
+        const label = row?.querySelector('.sr-name');
+        if (label) label.textContent = `静音 · ${next.muted ? '开' : '关'}`;
+        if (!next.muted) playSfx('card_pick', true);
       });
 
       body.querySelectorAll('[data-scale]').forEach((b) => {
@@ -900,6 +929,12 @@ function boot() {
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', () => openAbout());
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
+  /* H-06：标题页按钮轻点；首次真实手势才由 audio.js 建 AudioContext */
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn || btn.disabled) return;
+    playSfx('click');
+  });
   setupYujianHint();
 
   /* K-20R：适龄徽标 / 健康游戏忠告横幅 / 所有 [data-legal-open] 入口

@@ -1066,6 +1066,11 @@
       .thread.waiting .thr-yr { color: #e8c98a; }
       .craft-row span { font-size: 11.5px; color: rgba(233, 226, 208, 0.52); }
       .craft-row .btn { padding: 7px 16px; font-size: 12px; white-space: nowrap; }
+      /* H-06：音效音量滑杆 + 静音，390 宽也收在面板内 */
+      .ar-audio-row { margin-top: 8px; min-width: 0; }
+      .ar-audio-row .set-range { display: block; width: 100%; min-height: 44px; accent-color: #e8c98a; box-sizing: border-box; }
+      .ar-audio-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .ar-audio-btns .btn { margin-top: 0; min-height: 44px; }
       /* K-27：存档台（与标题页共用同一份 src/saves.js markup） */
       .sv-sec { margin: 18px 0 8px; font-size: 12px; letter-spacing: 0.28em;
         color: rgba(232, 201, 138, 0.78); border-bottom: 1px solid rgba(232, 201, 138, 0.14);

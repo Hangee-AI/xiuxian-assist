@@ -20,9 +20,12 @@ let revBus = null;
 let sfxAnalyser = null;
 let noiseBuf = null;
 let lastAt = 0;
+/* H-06：首载不建 AudioContext；只有真实手势（或显式 initAudio）之后才放行。 */
+let gestureSeen = false;
 
 function makeNoise(c) {
-  const len = Math.floor(c.sampleRate * 1.2);
+  /* 4.5s：结局动机与长雷都要铺得比一次点击久得多 */
+  const len = Math.floor(c.sampleRate * 4.5);
   const buf = c.createBuffer(1, len, c.sampleRate);
   const d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
@@ -52,8 +55,9 @@ function makeReverb(c) {
 }
 
 function ensure() {
+  if (!gestureSeen) return false;
   if (ctx) {
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') { try { ctx.resume().catch(() => {}); } catch { /* ignore */ } }
     return true;
   }
   try {
@@ -61,6 +65,7 @@ function ensure() {
     if (!AC) return false;
     ctx = new AC();
     bus = createAudioBus(ctx);
+    if (ctx.state === 'suspended') { try { ctx.resume().catch(() => {}); } catch { /* ignore */ } }
     master = ctx.createGain();
     master.gain.value = 0.8;
     /* 连点时 3 条同类音效叠在一起也不该削顶：总线末尾挂一级限制器，
@@ -166,10 +171,12 @@ const rand = () => 0.96 + Math.random() * 0.08;
  * “一条”指一次 sfx() 调用，不是单个振荡器：good 这种双音仍算一条。 */
 const GROUP_LIMIT = 3;
 const GROUP_OF = {
-  click: 'click', open: 'click',
-  page: 'flip', archive: 'flip', thread: 'flip', seal: 'flip',
+  click: 'click', open: 'click', close: 'click', card_pick: 'click',
+  page: 'flip', archive: 'flip', thread: 'flip', seal: 'flip', card_in: 'flip',
   good: 'settle', bad: 'settle', coin: 'settle', wound: 'settle',
   ascend: 'settle', omen: 'settle', bell: 'settle', fog: 'settle', thunder: 'settle',
+  victory: 'settle', defeat: 'settle', alchemy_boom: 'settle', alchemy_done: 'settle',
+  fu_done: 'settle', break_ok: 'settle', break_fail: 'settle', trib_thunder: 'settle',
 };
 const live = { click: [], flip: [], settle: [] };
 const peak = { click: 0, flip: 0, settle: 0 };
@@ -363,10 +370,181 @@ const SOUND = {
     tone(96, 0.34, 'sine', v * 0.062, 42, { atk: 0.004, send: 0.08 });
     tone(720, 0.18, 'triangle', v * 0.017, 520, { when: 0.015, atk: 0.002, send: 0.16 });
   },
+  /* 斗法里的符、丹、退：都收在既有音色语汇里 */
+  talisman(v) { SOUND.charm(v); },
+  heal(v) {
+    tone(523.25, 0.5, 'sine', v * 0.034, 660, { atk: 0.03, send: 0.16 });
+    tone(783.99, 0.44, 'sine', v * 0.02, 800, { when: 0.06, atk: 0.03, send: 0.16 });
+  },
+  flee(v) {
+    noise(0.22, v * 0.034, 560, 1500, 0.9, 'bandpass', { atk: 0.04, send: 0.06 });
+    tone(210, 0.18, 'sine', v * 0.02, 360, { atk: 0.02, send: 0.06 });
+  },
   /* 格挡：闷住的一下，提示“这一刀没吃满”。 */
   block(v) {
     noise(0.08, v * 0.045, 900, 340, 1.1, 'bandpass', { atk: 0.002, send: 0.04 });
     tone(150, 0.12, 'triangle', v * 0.034, 104, { atk: 0.002, send: 0.05 });
+  },
+
+  /* ================= H-06 · 声音景观 =================
+   * 克制、古朴：骨架只用正弦 / 三角，噪声一律先过滤波器；
+   * 胜在留白与余韵，不做电子尖音。 */
+
+  /* ---- 界面 ---- */
+  close(v) {
+    tone(520, 0.11, 'sine', v * 0.032, 370, { atk: 0.004, send: 0.08 });
+    noise(0.07, v * 0.014, 1000, 520, 0.9, 'bandpass', { atk: 0.003, send: 0.04 });
+  },
+  /* 卡牌落下：纸页 + 一点气声 */
+  card_in(v) {
+    noise(0.17, v * 0.04, 1500, 720, 0.9, 'bandpass', { atk: 0.012, send: 0.06 });
+    tone(330, 0.14, 'sine', v * 0.018, 300, { atk: 0.01, send: 0.1 });
+  },
+  /* 卡牌选中：一声清而短的确认 */
+  card_pick(v) {
+    tone(560, 0.12, 'sine', v * 0.038, 690, { atk: 0.005, send: 0.12 });
+    tone(840, 0.09, 'triangle', v * 0.015, 820, { when: 0.025, atk: 0.004, send: 0.12 });
+    noise(0.05, v * 0.01, 1800, 1100, 1.0, 'bandpass', { atk: 0.002, send: 0.03 });
+  },
+
+  /* ---- 年度行动六音 ---- */
+  /* 静修：低缓长音，像入定 */
+  act_seclude(v) {
+    tone(82, 1.6, 'sine', v * 0.036, 78, { atk: 0.18, send: 0.18 });
+    tone(164, 1.45, 'sine', v * 0.016, 160, { atk: 0.22, send: 0.2 });
+    noise(1.3, v * 0.012, 240, 110, 0.6, 'lowpass', { atk: 0.2, send: 0.08 });
+  },
+  /* 游历：三下低柔脚步 */
+  act_travel(v) {
+    [0, 0.18, 0.36].forEach((when, i) => {
+      const j = 0.94 + i * 0.04;
+      noise(0.12, v * 0.028 * j, 280, 120, 0.7, 'lowpass', { when, atk: 0.006, send: 0.04 });
+      tone(96 * j, 0.13, 'sine', v * 0.018, 68, { when, atk: 0.006, send: 0.04 });
+    });
+  },
+  /* 访友：两声鼻音 + 窄带共振，像有人应了一声 */
+  act_visit(v) {
+    tone(196, 0.2, 'triangle', v * 0.026, 212, { atk: 0.02, send: 0.12 });
+    noise(0.18, v * 0.014, 560, 480, 3.2, 'bandpass', { atk: 0.03, send: 0.08 });
+    tone(238, 0.19, 'sine', v * 0.022, 220, { when: 0.24, atk: 0.025, send: 0.14 });
+    noise(0.16, v * 0.012, 620, 520, 3.0, 'bandpass', { when: 0.24, atk: 0.03, send: 0.08 });
+  },
+  /* 营生：两枚小钱相碰 + 落袋 */
+  act_work(v) {
+    tone(1046, 0.11, 'sine', v * 0.044, 1040, { atk: 0.002, send: 0.18 });
+    tone(1568, 0.09, 'sine', v * 0.024, 1550, { when: 0.04, atk: 0.002, send: 0.18 });
+    noise(0.045, v * 0.014, 3000, 1700, 1.2, 'bandpass', { when: 0.04, atk: 0.002, send: 0.04 });
+    tone(180, 0.09, 'sine', v * 0.02, 130, { when: 0.09, atk: 0.004, send: 0.04 });
+  },
+  /* 探秘境：低频心跳 + 窄带风 */
+  act_explore(v) {
+    tone(62, 0.28, 'sine', v * 0.05, 44, { atk: 0.006, send: 0.04 });
+    tone(56, 0.22, 'sine', v * 0.034, 40, { when: 0.28, atk: 0.006, send: 0.04 });
+    noise(0.62, v * 0.03, 360, 180, 2.2, 'bandpass', { atk: 0.09, send: 0.1 });
+  },
+  /* 休养：三音暖垫，缓慢呼吸 */
+  act_rest(v) {
+    [196, 246.94, 293.66].forEach((f, i) => {
+      tone(f, 1.42 - i * 0.1, 'sine', v * (0.03 - i * 0.004), f * 1.002, {
+        when: i * 0.16, atk: 0.28, send: 0.18,
+      });
+    });
+    noise(1.2, v * 0.01, 300, 160, 0.7, 'lowpass', { atk: 0.25, send: 0.06 });
+  },
+
+  /* ---- 玩法 ---- */
+  duel_hit(v) {
+    const j = rand();
+    noise(0.035, v * 0.05, 2400 * j, 1000 * j, 0.8, 'bandpass', { send: 0.04 });
+    tone(280 * j, 0.055, 'triangle', v * 0.022, 150, { atk: 0.002, send: 0.03 });
+    tone(140 * j, 0.12, 'sine', v * 0.05, 72, { atk: 0.003, send: 0.04 });
+    tone(70 * j, 0.14, 'sine', v * 0.026, 40, { atk: 0.004, send: 0.02 });
+  },
+  victory(v) {
+    [392, 523.25, 659.25, 784].forEach((f, i) => {
+      tone(f, 0.56 - i * 0.05, 'sine', v * (0.046 - i * 0.004), f * 1.003, {
+        when: i * 0.15, atk: 0.012, send: 0.18,
+      });
+    });
+    noise(0.32, v * 0.012, 700, 1500, 0.9, 'bandpass', { when: 0.24, atk: 0.05, send: 0.08 });
+  },
+  defeat(v) {
+    tone(196, 0.72, 'sine', v * 0.054, 74, { atk: 0.02, send: 0.14 });
+    tone(98, 0.68, 'triangle', v * 0.03, 49, { when: 0.04, atk: 0.02, send: 0.08 });
+    noise(0.6, v * 0.026, 520, 120, 0.7, 'lowpass', { atk: 0.03, send: 0.05 });
+  },
+  alchemy_start(v) {
+    noise(0.42, v * 0.032, 720, 190, 0.8, 'bandpass', { atk: 0.055, send: 0.06 });
+    tone(108, 0.4, 'sine', v * 0.024, 88, { atk: 0.05, send: 0.1 });
+    noise(0.09, v * 0.016, 1800, 900, 1.2, 'bandpass', { when: 0.16, atk: 0.01, send: 0.03 });
+  },
+  alchemy_done(v) {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      tone(f, 0.72 - i * 0.06, 'sine', v * (0.05 - i * 0.006), f * 1.003, {
+        when: i * 0.1, atk: 0.012, send: 0.22,
+      });
+    });
+    noise(0.4, v * 0.01, 1400, 2600, 1.0, 'bandpass', { when: 0.12, atk: 0.08, send: 0.08 });
+  },
+  alchemy_boom(v) {
+    noise(0.46, v * 0.085, 520, 80, 0.7, 'lowpass', { atk: 0.004, send: 0.05 });
+    tone(76, 0.44, 'sine', v * 0.07, 34, { atk: 0.006, send: 0.05 });
+    tone(112, 0.26, 'triangle', v * 0.028, 50, { atk: 0.008, send: 0.04 });
+  },
+  fu_start(v) {
+    noise(0.28, v * 0.026, 1900, 820, 1.6, 'bandpass', { atk: 0.02, send: 0.04 });
+    noise(0.12, v * 0.012, 900, 420, 1.0, 'bandpass', { when: 0.16, atk: 0.01, send: 0.03 });
+    tone(420, 0.2, 'sine', v * 0.01, 380, { atk: 0.02, send: 0.04 });
+  },
+  fu_done(v) {
+    tone(880, 0.36, 'sine', v * 0.03, 882, { atk: 0.008, send: 0.22 });
+    tone(1318.5, 0.3, 'sine', v * 0.016, 1320, { when: 0.08, atk: 0.008, send: 0.24 });
+    noise(0.24, v * 0.012, 2200, 1100, 1.0, 'bandpass', { when: 0.04, atk: 0.03, send: 0.06 });
+  },
+  break_ok(v) {
+    noise(0.06, v * 0.05, 2200, 760, 0.8, 'bandpass', { atk: 0.002, send: 0.04 });
+    tone(330, 0.42, 'sine', v * 0.032, 660, { atk: 0.008, send: 0.18 });
+    tone(660, 0.34, 'sine', v * 0.018, 880, { when: 0.07, atk: 0.01, send: 0.2 });
+  },
+  break_fail(v) {
+    tone(204, 0.54, 'sine', v * 0.052, 68, { atk: 0.02, send: 0.12 });
+    noise(0.48, v * 0.036, 520, 110, 0.7, 'lowpass', { atk: 0.03, send: 0.05 });
+    tone(102, 0.5, 'triangle', v * 0.022, 44, { when: 0.05, atk: 0.03, send: 0.08 });
+  },
+  trib_thunder(v) {
+    noise(0.64, v * 0.125, 520, 76, 0.6, 'lowpass', { atk: 0.004, send: 0.1 });
+    tone(66, 0.6, 'sine', v * 0.07, 32, { atk: 0.01, send: 0.06 });
+    tone(118, 0.36, 'triangle', v * 0.02, 56, { when: 0.04, atk: 0.01, send: 0.05 });
+    noise(0.4, v * 0.05, 300, 60, 0.6, 'lowpass', { when: 0.16, atk: 0.01, send: 0.06 });
+  },
+
+  /* ---- 结局动机（3–6 秒） ---- */
+  ending_ascend(v) {
+    const seq = [220, 329.63, 440, 659.25, 880];
+    seq.forEach((f, i) => {
+      tone(f, 2.5 - i * 0.1, 'sine', v * (0.038 - i * 0.003), f * 1.003, {
+        when: i * 0.5, atk: 0.16, send: 0.26,
+      });
+    });
+    noise(4.3, v * 0.018, 380, 1100, 0.8, 'bandpass', { atk: 0.7, send: 0.1 });
+    tone(110, 4.2, 'sine', v * 0.022, 100, { atk: 0.5, send: 0.18 });
+  },
+  ending_pass(v) {
+    /* 木鱼 + 低钟 + 气息收住 */
+    tone(130.81, 4.5, 'sine', v * 0.048, 128, { atk: 0.35, send: 0.2 });
+    tone(65.41, 4.4, 'sine', v * 0.03, 64, { atk: 0.4, send: 0.18 });
+    [0, 0.95, 1.9, 2.85, 3.7].forEach((when, i) => {
+      tone(320 - i * 8, 0.2, 'triangle', v * 0.044, 210, { when, atk: 0.004, send: 0.12 });
+      noise(0.08, v * 0.018, 1200, 600, 0.9, 'bandpass', { when, atk: 0.004, send: 0.05 });
+    });
+    noise(4.1, v * 0.016, 240, 90, 0.6, 'lowpass', { atk: 0.7, send: 0.06 });
+  },
+  ending_fall(v) {
+    /* 闷雷压顶 + 下行长音，不用高频刺声 */
+    noise(4.0, v * 0.078, 300, 48, 0.6, 'lowpass', { atk: 0.08, send: 0.08 });
+    noise(1.8, v * 0.05, 420, 70, 0.6, 'lowpass', { when: 0.9, atk: 0.06, send: 0.06 });
+    tone(150, 4.2, 'sine', v * 0.048, 44, { atk: 0.12, send: 0.12 });
+    tone(75, 4.1, 'triangle', v * 0.03, 30, { when: 0.2, atk: 0.16, send: 0.1 });
   },
 };
 
@@ -618,14 +796,26 @@ export function combatSfx(kind, gain = 1) {
 
 /** 首次用户手势后调用；sfx.js 的旧 unlock() 也指向这里。 */
 export function unlock() {
+  gestureSeen = true;
   ensure();
+}
+
+/** H-06 统一入口：仅在首次真实手势后建立 / 唤醒 AudioContext；重复调用无副作用。 */
+export function initAudio() {
+  gestureSeen = true;
+  return ensure();
 }
 if (typeof window !== 'undefined') {
   const arm = () => {
+    gestureSeen = true;
     ensure();
     window.removeEventListener('pointerdown', arm);
     window.removeEventListener('keydown', arm);
+    window.removeEventListener('click', arm, true);
+    window.removeEventListener('touchstart', arm, true);
   };
   window.addEventListener('pointerdown', arm);
   window.addEventListener('keydown', arm);
+  window.addEventListener('click', arm, true);
+  window.addEventListener('touchstart', arm, true);
 }
