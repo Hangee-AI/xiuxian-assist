@@ -1,0 +1,108 @@
+{
+  "viewport": "390x844",
+  "touch": true,
+  "dock": [
+    {
+      "action": "seclude",
+      "w": 120,
+      "h": 44,
+      "cx": 72,
+      "cy": 761,
+      "hit": "seclude",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 道行 · 闭关\n十六岁\n静修"
+    },
+    {
+      "action": "travel",
+      "w": 120,
+      "h": 44,
+      "cx": 195,
+      "cy": 761,
+      "hit": "travel",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 事件 · 机缘 · 见闻\n十"
+    },
+    {
+      "action": "visit",
+      "w": 120,
+      "h": 44,
+      "cx": 318,
+      "cy": 761,
+      "hit": "visit",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 人物 · 心事 · 好感\n十"
+    },
+    {
+      "action": "work",
+      "w": 120,
+      "h": 44,
+      "cx": 72,
+      "cy": 808,
+      "hit": "work",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 灵石 · 材料 · 丹符\n十"
+    },
+    {
+      "action": "explore",
+      "w": 120,
+      "h": 44,
+      "cx": 195,
+      "cy": 808,
+      "hit": "explore",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 后山 · 剑冢 · 后山秘境"
+    },
+    {
+      "action": "rest",
+      "w": 120,
+      "h": 44,
+      "cx": 318,
+      "cy": 808,
+      "hit": "rest",
+      "opened": true,
+      "panelText": "第 16 年 · 年度行动 · 气血 · 旧伤 · 寿元\n十"
+    }
+  ],
+  "firstRun": {
+    "frWhoHeights": [
+      44,
+      44
+    ],
+    "fateActions": [
+      {
+        "text": "换三张（−1 传承点）",
+        "w": 344,
+        "h": 44
+      },
+      {
+        "text": "先不选，按常人走",
+        "w": 344,
+        "h": 44
+      },
+      {
+        "text": "就定这个命格",
+        "w": 352,
+        "h": 44
+      }
+    ],
+    "selectedFate": "fuyuan",
+    "confirmBox": {
+      "x": 19,
+      "y": 799.7,
+      "w": 352,
+      "h": 44
+    },
+    "fateHiddenAfterTap": true,
+    "fateSaved": "fuyuan",
+    "originCardOpen": true,
+    "originText": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。"
+  },
+  "oldsave": {
+    "near": [
+      "渡劫台",
+      "走完 3/4 处 · 道行 80"
+    ],
+    "panel": "渡劫台 · 还差一点\n台上不问你做了多少，只问你走完没有。至少要走完 4 处，你还差 1 处。\n后山秘境 · 寻信物\n道行 80 / 150 · 还差 70 点\n你还剩 38 年。做不完的。\n在台边捡雷劈过的木头（一年） 收起（Esc）"
+  },
+  "pageErrors": []
+}
