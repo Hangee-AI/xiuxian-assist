@@ -161,7 +161,7 @@ let HERO_ART=(()=>{try{const q=new URLSearchParams(location.search).get('hero');
 const heroArtPath=(mode,cls,s)=>(mode==='graded'?'hero3_graded/':'xianxia/hero3/')+cls+'/'+s+'.png';
 /* 一键回退：暂停里按 \（或点「角色素材」）原地换图，不重开本局。 */
 async function switchHeroArt(next){
-  if(next===HERO_ART||!XF||!XF.heroes)return HERO_ART;
+  if(next===HERO_ART||!XF||!XF.heroes||ART_FALLBACK)return HERO_ART;
   const tmp={},jobs=[];
   for(const [cls,states] of Object.entries(XF.heroes))for(const s of Object.keys(states)){
     const key='hero3.'+cls+'.'+s,srcs=imageSrcs(XF_BASE+heroArtPath(next,cls,s));
@@ -178,7 +178,137 @@ async function switchHeroArt(next){
 }
 function cycleHeroArt(){switchHeroArt(HERO_ART==='graded'?'orig':'graded')}
 function loadImage(...srcs){return new Promise(res=>{let i=0;const next=()=>{if(i>=srcs.length)return res(null);const im=new Image();im.onload=()=>res(im);im.onerror=next;im.src=srcs[i++]};next()})}
-function load(k,...srcs){return loadImage(...srcs).then(im=>{IMG[k]=im;return im})}
+/* ===================== 素材缺失兜底 =====================
+   剑狱依赖的 public/assets/dungeon/xianxia/manifest.json 当前不在仓库（见 MISSING-ASSETS.md）。
+   缺清单或个别图时，用程序化像素占位图补齐，保证页面仍能出画面、能操作，不白屏； */
+let ART_FALLBACK=false;
+const FB_HERO_SHEETS=['idle','run','atk1','atk2','atk3','jump','fall','hurt','dodge','block','cast','dead'];
+const FB_ENEMY_STATES=['idle','move','attack','hurt','death'];
+const FB_BOSS_STATES=['idle','move','hurt','attack_a','attack_b','special','death'];
+const FB_BG_NAMES=['bg_far_01_00','bg_far_01_02','bg_far_01_03','bg_mid_01_00','bg_mid_01_03','bg_mid_02_01','bg_mid_02_04'];
+function fbSheet(w,h,frames,fps,loop=true){return {w,h,frames,fps,loop,bodyX:Math.round(w*.5),footY:h,file:'fallback.webp'};}
+function makeFallbackXF(){
+  const hero={},heroes={},enemies={},boss={},portraits={},backgrounds={};
+  for(const s of FB_HERO_SHEETS)hero[s]=fbSheet(96,96,6,9,true);
+  for(const cls of ['sword','blade','spear']){
+    heroes[cls]={};for(const s of FB_HERO_SHEETS)heroes[cls][s]=fbSheet(96,96,6,9,true);
+    portraits[cls]={file:'fallback.webp'};
+  }
+  for(const kind of ['skeleton','jiangshi','golem']){
+    enemies[kind]={};for(const s of FB_ENEMY_STATES)enemies[kind][s]=fbSheet(56,72,5,8,s!=='death');
+  }
+  for(const s of FB_BOSS_STATES)boss[s]=fbSheet(96,120,6,8,s!=='death');
+  for(const n of FB_BG_NAMES)backgrounds[n]={w:256,h:128,frames:1,fps:1,loop:true,bodyX:128,footY:128,file:'fallback.webp'};
+  return {
+    hero,heroClasses:{},heroes,portraits,enemies,boss,backgrounds,terrain:{},
+    fx:{moon_arc:fbSheet(96,64,4,18,false),tribulation:fbSheet(64,128,6,16,false),sword_qi:fbSheet(64,32,4,16,false)},
+  };
+}
+function fbShape(g,x,y,w,h,col,ang=0){
+  g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=col;g.fillRect(-w/2,-h/2,w,h);g.restore();
+}
+function fbDrawFigure(g,w,h,frame,kind,sheet){
+  const t=frame/Math.max(1,6), cx=w*.5, feet=h-2;
+  const cls=kind==='sword'?'#8a9ba8':kind==='blade'?'#c98a6a':kind==='spear'?'#9fd0b0':kind==='boss'?'#d8b8c8':kind==='golem'?'#b9a890':kind==='skeleton'?'#cfd8c4':'#7fc4c0';
+  const dark='#0a0e14';
+  /* 影 */
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,feet,18,4,0,0,Math.PI*2);g.fill();
+  let bob=0,leg=0,arm=0,weapon=null;
+  if(sheet==='run'){leg=Math.sin(t*Math.PI*2)*6;bob=1;}
+  else if(sheet==='jump'||sheet==='fall'){bob=-8;leg=4;}
+  else if(sheet==='hurt'){bob=2;arm=-8;}
+  else if(sheet==='dead'){bob=8;arm=10;}
+  else if(sheet==='cast'){arm=-14;bob=-1;}
+  else if(sheet==='block'||sheet==='dodge'||sheet==='idle'){bob=sheet==='idle'?Math.sin(t*Math.PI*2)*1:0;}
+  else if(sheet&&sheet.startsWith('atk')){const k=Math.sin(t*Math.PI*2);arm=k*12;weapon=k*1.2-0.4;}
+  const top=feet-58+bob;
+  /* 腿 */
+  g.fillStyle=dark;g.fillRect(cx-10+leg,feet-22,7,22);g.fillRect(cx+3-leg,feet-22,7,22);
+  /* 衣身 */
+  g.fillStyle=cls;g.fillRect(cx-13,top+18,26,34);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(cx-13,top+18,26,6);
+  /* 头 */
+  g.fillStyle=cls;g.beginPath();g.arc(cx,top+8,10,0,Math.PI*2);g.fill();g.fillStyle=dark;g.fillRect(cx-6,top+5,12,3);
+  /* 手臂与兵器 */
+  g.save();g.translate(cx+9,top+28);g.rotate(arm*0.05);
+  g.fillStyle=cls;g.fillRect(-3,0,6,20);
+  if(kind==='skeleton'||kind==='jiangshi'||kind==='golem'||kind==='boss'){
+    g.strokeStyle=kind==='boss'?'#f0d9a0':kind==='golem'?'#6a5a48':'#bfe0e8';g.lineWidth=kind==='boss'?5:3;g.lineCap='round';
+    g.beginPath();g.moveTo(0,14);g.lineTo(26,14-18*(weapon??0.4));g.stroke();
+    if(kind==='golem'){g.fillStyle='#8a7a60';g.fillRect(-8,6,22,20);}
+  }else{
+    g.strokeStyle='#dfe8ee';g.lineWidth=cls==='spear'?3:4;g.lineCap='round';
+    const len=kind==='spear'?46:cls==='blade'?32:38;
+    g.rotate((weapon??0.3)+(cls==='spear'?0:0));g.beginPath();g.moveTo(0,14);g.lineTo(len,14-16*(weapon??0.2));g.stroke();
+    if(cls==='blade'){g.strokeStyle='#e8c98a';g.lineWidth=2;g.beginPath();g.moveTo(0,14);g.lineTo(14,14);g.stroke();}
+  }
+  g.restore();
+}
+function makeFallbackSprite(key){
+  const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;fn(g,w,h);return c;};
+  const sheets=(w,h,frames,draw)=>mk(w*frames,h,(g)=>{for(let f=0;f<frames;f++){g.save();g.translate(f*w,0);draw(g,w,h,f,frames);g.restore();}});
+  if(key.startsWith('cg.')||key.startsWith('bgart.')||key.startsWith('bossbg.')){
+    const lit=key==='cg.prologue';
+    return mk(640,360,(g,w,h)=>{
+      const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,lit?'#16222e':'#0c1620');gr.addColorStop(.62,lit?'#2a3440':'#18222c');gr.addColorStop(1,'#070b10');g.fillStyle=gr;g.fillRect(0,0,w,h);
+      g.fillStyle='rgba(210,225,235,.10)';g.beginPath();g.arc(w*.72,h*.26,46,0,Math.PI*2);g.fill();
+      for(let i=0;i<3;i++){g.fillStyle=`rgba(8,12,18,${.5+i*.18})`;g.beginPath();g.moveTo(0,h);g.lineTo(0,h-90-i*38);for(let x=0;x<=w;x+=64)g.lineTo(x,h-100-i*38-Math.sin(x*.008+i*1.7)*46);g.lineTo(w,h);g.closePath();g.fill();}
+      g.fillStyle='rgba(232,201,138,.18)';g.fillRect(0,h-3,w,3);
+    });
+  }
+  if(key.startsWith('art.')){
+    const cls=key.split('.')[1]||'sword';
+    return mk(96,128,(g,w,h)=>{g.clearRect(0,0,w,h);fbDrawFigure(g,w,h,0,cls,'idle');});
+  }
+  if(key.startsWith('bg.')){
+    return mk(256,128,(g,w,h)=>{
+      g.clearRect(0,0,w,h);
+      const mid=key.includes('mid_');
+      g.fillStyle=mid?'rgba(30,42,52,.82)':'rgba(34,46,58,.6)';
+      g.beginPath();g.moveTo(0,h);g.lineTo(0,h-42);for(let x=0;x<=w;x+=32)g.lineTo(x,h-48-Math.sin(x*.045+(mid?1:0))*18);g.lineTo(w,h);g.closePath();g.fill();
+      g.fillStyle=mid?'rgba(12,18,24,.9)':'rgba(18,26,34,.7)';
+      g.beginPath();g.moveTo(0,h);g.lineTo(0,h-22);for(let x=0;x<=w;x+=24)g.lineTo(x,h-26-Math.cos(x*.06)*10);g.lineTo(w,h);g.closePath();g.fill();
+    });
+  }
+  if(key.startsWith('fx.')){
+    const name=key.slice(3);
+    const frames=name==='tribulation'?6:4;
+    return sheets(96,name==='tribulation'?128:64,frames,(g,w,h,f)=>{
+      g.clearRect(0,0,w,h);
+      if(name==='tribulation'){
+        g.strokeStyle='rgba(232,204,154,'+(0.9-f*.08)+')';g.lineWidth=4;g.lineJoin='round';
+        g.beginPath();g.moveTo(w*.5+(f%2?6:-6),4);g.lineTo(w*.36,44);g.lineTo(w*.62,58);g.lineTo(w*.42,h-6);g.stroke();
+      }else{
+        const a=(f/frames)*Math.PI*.9;
+        g.strokeStyle='rgba(200,235,245,'+(0.9-f*.12)+')';g.lineWidth=6;g.lineCap='round';
+        g.beginPath();g.arc(w*.5,h*.55,w*.32,a,a+1.9);g.stroke();
+      }
+    });
+  }
+  if(key.startsWith('boss.')){
+    return sheets(96,120,6,(g,w,h,f)=>{g.clearRect(0,0,w,h);fbDrawFigure(g,w,h,f,'boss',key.slice(5));});
+  }
+  if(key.startsWith('enemy.')){
+    const parts=key.split('.');const kind=parts[1]||'skeleton';const state=parts[2]||'idle';
+    return sheets(56,72,5,(g,w,h,f)=>{g.clearRect(0,0,w,h);fbDrawFigure(g,w,h,f,kind,state);});
+  }
+  if(key.startsWith('hero.')||key.startsWith('hero3.')||key.startsWith('heroC.')){
+    const parts=key.split('.');const last=parts[parts.length-1]||'idle';
+    const cls=parts.length>2?parts[1]:'sword';
+    return sheets(96,96,6,(g,w,h,f)=>{g.clearRect(0,0,w,h);fbDrawFigure(g,w,h,f,cls,last);});
+  }
+  return mk(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);fbDrawFigure(g,w,h,0,'sword','idle');});
+}
+function fallbackLoad(k){
+  if(!window.__lxArtFallback){window.__lxArtFallback=true;console.warn('剑狱素材缺失，已启用程序化占位画面（详见 MISSING-ASSETS.md）');}
+  const sp=makeFallbackSprite(k);IMG[k]=sp;return sp;
+}
+function load(k,...srcs){
+  if(ART_FALLBACK)return Promise.resolve(fallbackLoad(k));
+  return loadImage(...srcs).then(im=>{
+    if(!im)im=fallbackLoad(k);
+    IMG[k]=im;return im;
+  });
+}
 /* 首屏只等当前渲染真正需要的图。旧动作表、Boss 与攻击特效在首张可玩帧后补齐，
    避免弱网下后续关卡的大图抢占首屏带宽；所有加载器仍走原来的 WebP→原图回退。 */
 let deferredLoaders=[],deferredAssetsPromise=null,deferredAssetsScheduled=false;
@@ -208,7 +338,7 @@ async function loadCriticalAtlas(atlas){
 }
 async function loadXianxia(){
   for(const src of A('xianxia/manifest.json')){try{const r=await fetch(src);if(r.ok){XF=await r.json();XF_BASE=src.slice(0,-'xianxia/manifest.json'.length);break}}catch(e){}}
-  if(!XF)throw new Error('无法加载剑狱素材清单');
+  if(!XF){ART_FALLBACK=true;XF=makeFallbackXF();console.warn('剑狱素材清单缺失（assets/dungeon/xianxia/manifest.json），使用程序化占位画面');}
   /* 三职业普攻表已是各自完整的四帧；二、三刀用清单里的 start 指向同表的后两帧。 */
   /* 清单从哪个根目录读到，后面的图就只走那个根：少一半请求，也不会满屏 404。 */
   const jobs=[],criticalLoaders=[],add=(key,meta,full,critical=true)=>{
@@ -2281,7 +2411,8 @@ function leaveDungeon(){
     go('./scenes.html?scene=realm');
     return;
   }
-  if(FROM_BACKHILL){go('./backhill.html');return}
+  /* 旧 from=backhill 入口已不在线上：不要把人送去一个 404，直接接回主线秘境。 */
+  if(FROM_BACKHILL){go('./scenes.html?scene=realm');return}
   if(FROM_INDEX){go('./index.html');return}
   go('./scenes.html');
 }
