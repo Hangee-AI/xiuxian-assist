@@ -164,4 +164,12 @@
 
 交付分支：`deliver/F-06`（基线 `lingxu/integration` @ `8f0f71f`）
 
-（以下由推送后回填）
+```text
+$ git rev-parse HEAD
+e39088d808642e527defef7983383964eeabf156
+
+$ git ls-remote origin refs/heads/deliver/F-06
+e39088d808642e527defef7983383964eeabf156	refs/heads/deliver/F-06
+```
+
+推送结果：`* [new branch] deliver/F-06 -> deliver/F-06`（退出码 0）。以上为功能+产物提交 `e39088d` 的 `ls-remote` 原始输出；本报告的回填提交（`docs(F-06): 回填推送 hash 与 ls-remote 证据`）追加在其后，最终远端 HEAD 以交付回执里的 `git ls-remote` 复核为准。
