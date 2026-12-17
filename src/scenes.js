@@ -8176,32 +8176,52 @@ const CAST_TAG_LINE = {
 /* 2D 平台包里没有 3D 页，就别再去 HEAD 一遍；控制台会多两条 404，
    4399 审核看到也不好看。 */
 let backhillReady = PORTAL_2D ? false : null;
-if (!PORTAL_2D) {
-  // 后山秘境页（shijing.html）是否随这一版发布：CF Pages 对不存在的路径会回退到 index，
-  // 只看状态码会被骗，得认页面标题。
-  fetch('./shijing.html', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.text() : ''))
-    .then((t) => { backhillReady = /后山秘境<\/title>/.test(t); })
-    .catch(() => { backhillReady = false; });
-}
 let abyssReady = PORTAL_2D ? false : null;
-if (!PORTAL_2D) {
-  /* Pages 的 SPA 回退会让 HEAD 对未发布的页面也回 200（实际是 index.html），必须看内容标题。 */
-  fetch('./abyss.html', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.text() : ''))
-    .then((t) => { abyssReady = /灵墟 · 心渊/.test(t); const b = document.getElementById('realm-abyss'); if (b) b.hidden = !abyssReady; })
-    .catch(() => { abyssReady = false; });
-}
 let dungeonReady = null;
-fetch('./dungeon.html', { cache: 'no-store' })
-  .then((r) => (r.ok ? r.text() : ''))
-  .then((t) => { dungeonReady = /秘境 · 剑狱/.test(t); syncRealmAppendix(); })
-  .catch(() => { dungeonReady = false; syncRealmAppendix(); });
 let petalReady = null;
-fetch('./petal2d.html', { cache: 'no-store' })
-  .then((r) => (r.ok ? r.text() : ''))
-  .then((t) => { petalReady = /风回原<\/title>/.test(t); syncRealmAppendix(); })
-  .catch(() => { petalReady = false; syncRealmAppendix(); });
+/* K-14：页面存在性只认 <head> 里的 <title>，不必把 1.4 MB 的 dungeon.html 整页拉下来。
+   读到首块即取消流；并把探测挪到首屏 load 之后的空闲时段，别和 scenes.js / 首屏图抢带宽。 */
+function probeHtmlHead(url, re) {
+  return fetch(url, { cache: 'no-store' })
+    .then(async (r) => {
+      if (!r.ok) return false;
+      if (!r.body || typeof r.body.getReader !== 'function') return re.test(await r.text());
+      const reader = r.body.getReader();
+      const { value } = await reader.read();
+      try { await reader.cancel(); } catch { /* ignore */ }
+      return value ? re.test(new TextDecoder().decode(value)) : false;
+    })
+    .catch(() => false);
+}
+function afterFirstPaint(fn) {
+  const run = () => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1500 });
+    else setTimeout(fn, 600);
+  };
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
+}
+afterFirstPaint(() => {
+  if (!PORTAL_2D) {
+    // 后山秘境页（shijing.html）是否随这一版发布：CF Pages 对不存在的路径会回退到 index，
+    // 只看状态码会被骗，得认页面标题。
+    probeHtmlHead('./shijing.html', /后山秘境<\/title>/).then((ok) => { backhillReady = ok; });
+    /* Pages 的 SPA 回退会让 HEAD 对未发布的页面也回 200（实际是 index.html），必须看内容标题。 */
+    probeHtmlHead('./abyss.html', /灵墟 · 心渊/).then((ok) => {
+      abyssReady = ok;
+      const b = document.getElementById('realm-abyss');
+      if (b) b.hidden = !abyssReady;
+    });
+  }
+  probeHtmlHead('./dungeon.html', /秘境 · 剑狱/).then((ok) => {
+    dungeonReady = ok;
+    syncRealmAppendix();
+  });
+  probeHtmlHead('./petal2d.html', /风回原<\/title>/).then((ok) => {
+    petalReady = ok;
+    syncRealmAppendix();
+  });
+});
 
 syncHud();
 // 心渊挂账可能是在另一个标签页里产生的：这一世打开时先领
@@ -8239,7 +8259,7 @@ function sfx(kind, force = false) {
   playSfx(kind, force);
 }
 
-/* 立绘预加载：同一张图只拉一次，事件卡弹出前请求已经在路上。
+/* 立绘按需加载：只在事件卡真正打开时拉这一张（K-14 去掉启动后 1.2s 预取 30 张非首屏立绘）。
    缺图时卡上的墨色占位兜底，不会出现一块空白。 */
 const artPreloadCache = new Map();
 function preloadArt(name) {
@@ -8248,15 +8268,6 @@ function preloadArt(name) {
   img.src = portraitUrl(name, 256);
   artPreloadCache.set(name, img);
 }
-function preloadEventArt() {
-  const names = new Set();
-  for (const e of [...(life.EVENTS || []), ...(life.STORY || [])]) {
-    if (e && e.art) names.add(e.art);
-    if (names.size >= 30) break;
-  }
-  names.forEach((n) => preloadArt(n));
-}
-setTimeout(() => { try { preloadEventArt(); } catch { /* 老浏览器就算了 */ } }, 1200);
 
 /* 一张卡结算完，到底发生了什么？拿结算前的账跟结算后对一遍。
  * 全是同一声「叮」等于没有反馈：受伤、进项、机缘、破境该是四种动静。
