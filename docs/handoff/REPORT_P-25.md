@@ -42,4 +42,11 @@ node -e "import('./src/life.js').then(m=>console.log(m.EVENTS.length,m.MINDS.len
 
 ## 5. 推送与 ls-remote 证据
 
-@@PUSH_EVIDENCE@@
+- 交付内容提交（本地 `git rev-parse HEAD`）：`58ba644b17bc00e1ce8883c88ec2cfe6978cc045`
+- `git ls-remote origin refs/heads/deliver/P-25` 原始输出：
+
+```text
+58ba644b17bc00e1ce8883c88ec2cfe6978cc045	refs/heads/deliver/P-25
+```
+
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
