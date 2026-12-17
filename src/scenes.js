@@ -2638,6 +2638,7 @@ let cardCancel = null;
 let cardKeysOff = null;
 
 function closePanel() {
+  if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
   // 斗法盖在最上面：这时候 Esc / 点外面都不该把秘境面板收走
   if (battleActive()) return;
   if (sessionCache && sessionCache.card) writeSession({ card: '' });
@@ -2693,6 +2694,14 @@ function openPanel(id, arg) {
   sfx(id === 'archive' ? 'archive' : 'open');
   // 死了就是死了：点哪儿都只会回到那一页；但命簿要能开，否则死了没法读档
   if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements') return showDeath();
+  // I-04：破境前先问一句心魔三问；可跳过，不挡三选一。
+  if (id === 'breakthrough' && !(arg && arg._raw)) {
+    const gate = life.breakGate(state);
+    if (gate.ok && life.heartDemonQuestion(state, 'break')) {
+      openHeartQuestion('break', () => openPanel('breakthrough'));
+      return;
+    }
+  }
   // 从心渊回来，进秘境面板时把挂账领掉；没有挂账就什么也不做
   if (id === 'realm') claimAbyssReward();
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
@@ -5906,6 +5915,7 @@ function panelBio(tab) {
     <div class="bio-res">
       ${resChips.map(([k, v, tip]) => `<span class="br-chip${v ? '' : ' zero'}" title="${tip}"><em>${k}</em><b>${v}</b></span>`).join('')}
     </div>
+    ${heartQRecap(state) ? `<div class="bio-sec">心魔三问</div>${heartQRecap(state)}` : ''}
     <div class="bio-sec">命途</div>
     <div class="bio-path">${pathHtml}</div>
     <div class="bio-sec">身边人 · ${bioPeople.length}<span class="bio-sec-note">点一个人，看他这一世与你的事</span></div>
@@ -7361,6 +7371,7 @@ function showDeparture() {
     <div class="end-sec" style="--d:.30s">${storyChoiceBlock(state)}</div>
     <div class="end-sec" style="--d:.38s">${choiceTrailBlock(state)}</div>
     <div class="end-sec" style="--d:.46s">${lifeRecapBlock(state)}</div>
+    <div class="end-sec" style="--d:.50s">${heartQRecap(state)}</div>
     <div class="end-sec" style="--d:.56s"><div class="panel-text" style="margin-top:14px;padding:10px 12px;border-left:2px solid rgba(201,168,106,.55);background:rgba(201,168,106,.07)">
       第 ${sum.lives} 世 · 合计 ${sum.totalYears} 年 · 命簿录 ${ratio} 成 · 这一世了结心事 ${Object.keys(l.mindDone || {}).length} 件
     </div>
@@ -7514,6 +7525,14 @@ function downloadChronicle() {
 
 function showDeath() {
   const l = life.ensure(state);
+  // I-04：大限前 / 离山前先问一句心魔三问；跳过直接进结算，不阻塞。
+  if (life.flagOf(state, 'departed')) {
+    if (life.heartDemonQuestion(state, 'leave')) {
+      return openHeartQuestion('leave', () => showDeath());
+    }
+  } else if (life.heartDemonQuestion(state, 'death')) {
+    return openHeartQuestion('death', () => showDeath());
+  }
   codex.finishLife(state); // 一世走完：按 seed 防重地累计年数，走哪条路都记
   if (life.flagOf(state, 'departed')) {
     life.recordEnding(state, 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
@@ -7586,6 +7605,7 @@ function showDeath() {
     <div class="end-sec" style="--d:.25s">${storyChoiceBlock(state)}</div>
     <div class="end-sec" style="--d:.33s">${choiceTrailBlock(state)}</div>
     <div class="end-sec" style="--d:.41s">${lifeRecapBlock(state)}</div>
+    <div class="end-sec" style="--d:.45s">${heartQRecap(state)}</div>
     <div class="end-sec" style="--d:.49s"><div class="panel-text" style="opacity:.5;margin-top:12px">${life.digestLine(state)}</div></div>
     <div class="end-sec" style="--d:.55s">${deathWords(state, l)}</div>
     <div class="end-sec" style="--d:.61s"><div class="panel-text" style="opacity:.55">${r.name} · 道行 ${life.daoOf(state)} · 账上 ${l.chronicle.length} 行${
@@ -10471,6 +10491,125 @@ function bindJiazi() {
     JIAZI_VIEW = null;
     openPanel('realm');
   });
+}
+
+/* ------------------------------- I-04 心魔三问 -------------------------------
+ * 破境前 / 大限前 / 离山前各问一次。一屏三选一，可跳过，不阻塞主流程；
+ * 答完写入命簿一行，结果留在大限页 / 命簿里，供图鉴与回响引用。 */
+let heartQKeyOff = null;
+function heartQRecap(st) {
+  const l = life.ensure(st);
+  const hist = (l.heartDemonQ && l.heartDemonQ.history) || [];
+  if (!hist.length) return '';
+  const rows = hist.slice(-3).map((h) => `${attrEsc(h.pointName)}「${attrEsc(h.a)}」`).join('；');
+  return `<div class="panel-text" style="opacity:.62;font-size:12px;line-height:1.8">心魔三问 · ${rows}${l.heartDemon ? ` · 心魔 ${l.heartDemon}` : ''}</div>`;
+}
+function heartQHtml(q, result) {
+  if (result) {
+    const cls = result.verdict === 'right' ? 'right' : result.verdict === 'wrong' ? 'wrong' : 'other';
+    const label = result.verdict === 'right' ? '答对了' : result.verdict === 'wrong' ? '答错了' : '另一答';
+    const bits = [];
+    if (result.heartDemonAfter !== result.heartDemonBefore) bits.push(`心魔 ${result.heartDemonBefore} → ${result.heartDemonAfter}`);
+    if (result.spanAfter !== result.spanBefore) bits.push(`寿元 ${result.spanBefore} → ${result.spanAfter}`);
+    if (result.karmaAfter !== result.karmaBefore) bits.push(`业 ${result.karmaBefore} → ${result.karmaAfter}`);
+    if (result.wuAfter !== result.wuBefore) bits.push(`悟 ${result.wuBefore} → ${result.wuAfter}`);
+    if (result.lingshiAfter !== result.lingshiBefore) bits.push(`灵石 ${result.lingshiBefore} → ${result.lingshiAfter}`);
+    return `<div class="hq">
+      <div class="hq-kicker">心魔三问 · ${attrEsc(q.pointName)}</div>
+      <div class="hq-result ${cls}">
+        <div class="hq-verdict">${label}</div>
+        <div class="hq-q hq-q-sm">${attrEsc(q.q)}</div>
+        <div class="hq-res-line">${attrEsc(result.res)}</div>
+        <div class="hq-effect">${attrEsc(result.effectText)}</div>
+        <div class="hq-after">${bits.join(' · ') || '没有变化'}</div>
+      </div>
+      <button class="btn gold" id="hq-continue">继续</button>
+    </div>`;
+  }
+  const opts = q.opts.map((o) => `<button class="hq-opt" data-hq-opt="${attrEsc(o.id)}">
+      <span class="hq-opt-t">${attrEsc(o.t)}</span>
+      <span class="hq-opt-effect">${attrEsc(o.effectText)}</span>
+    </button>`).join('');
+  return `<div class="hq">
+    <div class="hq-kicker">心魔三问 · ${attrEsc(q.pointName)}</div>
+    <div class="hq-from">${attrEsc(q.from)}</div>
+    <div class="hq-q">${attrEsc(q.q)}</div>
+    <div class="hq-opts">${opts}</div>
+    <div class="hq-foot"><button class="btn ghost" id="hq-skip">先不理它（跳过）</button></div>
+    <div class="hq-note">心魔 ${q.heartDemon || 0} 点 · 每点压破境成算 5%。答对只减 1 点，答错添心魔或折损。</div>
+  </div>`;
+}
+function bindHeartQ(q, result, onDone, paint) {
+  if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
+    onDone && onDone();
+  };
+  if (result) {
+    const btn = document.getElementById('hq-continue');
+    if (btn) btn.addEventListener('click', () => { sfx('page', true); finish(); });
+    const keyHandler = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        finish();
+      }
+    };
+    document.addEventListener('keydown', keyHandler);
+    heartQKeyOff = () => document.removeEventListener('keydown', keyHandler);
+    return;
+  }
+  const pick = (opt) => {
+    if (!opt) return;
+    const res = life.heartDemonAnswer(state, q.point, opt.id);
+    if (!res.ok) { toast('这一问答不上了。'); return; }
+    sfx(res.verdict === 'right' ? 'good' : res.verdict === 'wrong' ? 'bad' : 'page', true);
+    save();
+    syncHud();
+    paint(res);
+  };
+  panelRoot.querySelectorAll('[data-hq-opt]').forEach((b) => {
+    b.addEventListener('click', () => pick(q.opts.find((o) => o.id === b.dataset.hqOpt)));
+  });
+  const skip = document.getElementById('hq-skip');
+  if (skip) skip.addEventListener('click', () => {
+    life.heartDemonSkip(state, q.point);
+    save();
+    syncHud();
+    toast('先不理它。');
+    finish();
+  });
+  const keyHandler = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      life.heartDemonSkip(state, q.point);
+      save();
+      syncHud();
+      toast('先不理它。');
+      finish();
+    } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+      e.preventDefault();
+      pick(q.opts[Number(e.key) - 1]);
+    }
+  };
+  document.addEventListener('keydown', keyHandler);
+  heartQKeyOff = () => document.removeEventListener('keydown', keyHandler);
+}
+function openHeartQuestion(point, onDone) {
+  const q = life.heartDemonQuestion(state, point);
+  if (!q) return onDone && onDone();
+  const paint = (result) => {
+    if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
+    sfx('open');
+    panelRoot.dataset.pid = 'heartq';
+    panelRoot.innerHTML = `<div class="panel wide hq-panel">${heartQHtml(q, result)}</div>`;
+    panelRoot.classList.add('open');
+    bindHeartQ(q, result, onDone, paint);
+  };
+  paint(null);
+  return true;
 }
 
 /* ------------------------------- 破境 ------------------------------- */
