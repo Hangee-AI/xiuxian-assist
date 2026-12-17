@@ -32,6 +32,15 @@ if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
 if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
+// 版本号口径：package.json 是唯一真源，运行时经 LEGAL_CONFIG.version 读取，构建产物内为同一版本。
+const pkgVersion = JSON.parse(read('package.json')).version;
+const legalConfigSrc = read('src/legal-config.js');
+const builtJs = js && exists(`dist/assets/${js[1]}`) ? read(`dist/assets/${js[1]}`) : '';
+check('版本号统一（package.json → LEGAL_CONFIG → 构建产物）',
+  !!pkgVersion && legalConfigSrc.includes("import pkg from '../package.json'") &&
+    legalConfigSrc.includes('pkg.version') && builtJs.includes(pkgVersion),
+  pkgVersion ? `v${pkgVersion}` : 'package.json 缺 version');
+
 // 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
 const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
 const pubBuf = fs.existsSync(pubLite) ? fs.readFileSync(pubLite) : null;
