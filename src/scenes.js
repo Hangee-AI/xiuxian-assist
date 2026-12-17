@@ -4728,6 +4728,7 @@ function bindRealm() {
       if (!r.ok) { toast(r.why || '换不了。'); return; }
       save();
       syncHud();
+      sfx('chest', true);
       toast(`后山宝匣 · 灵石 +${r.lingshi} · 道行 +${r.merit} · ${r.namedName} ×1`);
       openPanel('realm', { _raw: 1 });
     });

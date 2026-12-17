@@ -177,6 +177,7 @@ const GROUP_OF = {
   ascend: 'settle', omen: 'settle', bell: 'settle', fog: 'settle', thunder: 'settle',
   victory: 'settle', defeat: 'settle', alchemy_boom: 'settle', alchemy_done: 'settle',
   fu_done: 'settle', break_ok: 'settle', break_fail: 'settle', trib_thunder: 'settle',
+  chest: 'settle',
 };
 const live = { click: [], flip: [], settle: [] };
 const peak = { click: 0, flip: 0, settle: 0 };
@@ -253,6 +254,11 @@ const SOUND = {
     noise(1.0, v * 0.13, 620, 90, 0.6, 'lowpass', { atk: 0.005, send: 0.1 });
     tone(70, 0.9, 'sine', v * 0.07, 34, { atk: 0.01, send: 0.06 });
     tone(120, 0.4, 'triangle', v * 0.02, 60, { atk: 0.01, send: 0.05 });
+  },
+  /* 开箱：文件音（CC0）优先，缺失时退回这枚合成木盖声 */
+  chest(v) {
+    noise(0.1, v * 0.05, 900, 260, 0.8, 'bandpass', { atk: 0.004, send: 0.08 });
+    tone(140, 0.16, 'triangle', v * 0.04, 92, { atk: 0.004, send: 0.12 });
   },
 
   /* ---- 卡片与结算 ---- */
@@ -700,6 +706,24 @@ export function ambienceStep(speed = 1, surface = 'stone') {
   if (bed.mode === 'rain') noise(0.035, 0.014 * v, 2600, 1200, 1.1, 'bandpass', { send: 0.05 });
 }
 
+/* 少量必须用录制文件的音效（其余仍走程序化配方）。文件缺失时退回 SOUND 里的同名配方。 */
+const FILE_SFX = {
+  chest: './assets/voice/sfx/chest_open.mp3',
+};
+function playFileSfx(kind) {
+  const src = FILE_SFX[kind];
+  if (!src || typeof Audio === 'undefined') return false;
+  try {
+    const a = new Audio(src);
+    a.volume = Math.max(0, Math.min(1, audioLevels().sfx));
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * 播一个音效。
  * @param {string} kind SOUND 里的键
@@ -716,6 +740,7 @@ export function sfx(kind, force = false, pan = 0) {
   const group = GROUP_OF[kind] || null;
   recent.push({ kind, group, at: Math.round(now) });
   if (recent.length > 40) recent.shift();
+  if (FILE_SFX[kind] && playFileSfx(kind)) return;
   pendingPan = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
   curVoice = group ? { end: 0, stops: [] } : null;
   try {

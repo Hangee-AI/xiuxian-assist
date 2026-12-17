@@ -1,10 +1,9 @@
 /* 灵墟 · 统一衬线字体
- * NotoSerifSC-subset.woff2 当前不在仓库（见 MISSING-ASSETS.md），
- * 因此默认不注入 @font-face，避免每个页面都请求 404；各页 CSS 的 --serif 已给系统衬线兜底。
- * 补齐字体文件后，把 FONT_URL 设为 './assets/fonts/NotoSerifSC-subset.woff2' 即可恢复。
+ * H-07 起 NotoSerifSC-subset.woff2 已入库（public/assets/fonts，构建后为 dist/assets/fonts）；
+ * 来源与许可见 docs/art/LICENSE_LEDGER_H07.md。仍保留系统衬线兜底。
  */
 const STYLE_ID = 'lingxu-serif-font';
-const FONT_URL = '';
+const FONT_URL = './assets/fonts/NotoSerifSC-subset.woff2';
 
 export function ensureSerifFont() {
   if (!FONT_URL || typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
