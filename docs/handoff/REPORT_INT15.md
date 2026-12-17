@@ -152,4 +152,4 @@ firstOpen ≤18 40/40: PASS
 
 ## 11. 推送状态
 
-**待推送**（推送后回填本段）。
+**push 成功**。按约定执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`（不 force、不碰 `main`/`assist`；token 仅作为进程环境变量传给临时 askpass，未落盘、未进日志、未写进 remote URL），退出码 0：`cea59fd..d2ada20  lingxu/integration -> lingxu/integration`（合并终点 `1262327` + 报告提交 `d2ada20`）。随后 `git ls-remote` 核实远端 `refs/heads/lingxu/integration` = `d2ada202c5057d0d2f3f3f4e8972669e4bd60e94`（与本地一致；日志见 `/workspace/LX-INT15/push.log`、`ls-remote-after.txt`）。本段为推送后的报告状态回填提交，随分支再次推送（非 force）；最终远端 tip 以 `ls-remote-after.txt` 为准。
