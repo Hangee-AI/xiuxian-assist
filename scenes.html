@@ -901,7 +901,56 @@
       @keyframes bcFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
       #break-cine .bc-gain { font-size: 13px; letter-spacing: .1em; color: rgba(233,227,211,.8); margin: 7px 0; }
       #break-cine .bc-gain b { color: #f2dfb2; font-weight: 500; margin-left: 8px; }
+      #break-cine .bc-line { max-width: min(560px, 86vw); margin-top: 20px; text-align: center; font-size: 14px;
+        line-height: 2; letter-spacing: .06em; color: rgba(233,227,211,.78); opacity: 0; }
+      #break-cine .bc-line.on { animation: bcFade .8s ease .08s both; }
+      #break-cine.fail .bc-rank { color: #d9b7ab; text-shadow: 0 0 36px rgba(200,130,105,.26); }
+      #break-cine.fail .bc-kicker { color: rgba(224,160,138,.72); }
+      #break-cine.fail .bc-flash { background: #e8c9bd; }
       #break-cine .bc-hint { position: absolute; bottom: 34px; font-size: 11px; letter-spacing: .26em; color: rgba(233,227,211,.35); }
+      @media (max-width: 640px) {
+        #break-cine .bc-rank { font-size: 76px; letter-spacing: .16em; text-indent: .16em; }
+        #break-cine .bc-line { font-size: 13px; line-height: 1.85; margin-top: 14px; }
+        #break-cine .bc-gains { margin-top: 16px; }
+        #break-cine .bc-hint { bottom: 22px; }
+      }
+      /* I-03 破境试炼：一屏三选一 */
+      .bt-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+      .bt-opt { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 150px;
+        padding: 13px 13px 12px; border-radius: 10px; border: 1px solid rgba(232,201,138,.26);
+        background: linear-gradient(180deg, rgba(232,201,138,.07), rgba(232,201,138,.02));
+        color: #e9dfca; font-family: inherit; text-align: left; cursor: pointer;
+        transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+      .bt-opt:hover:not([disabled]) { border-color: rgba(240,214,158,.78); background: rgba(232,201,138,.13); transform: translateY(-1px); }
+      .bt-opt[disabled] { opacity: .42; cursor: not-allowed; }
+      .bt-opt-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .bt-opt-h b { font-size: 18px; font-weight: 400; letter-spacing: .12em; color: #f5e7c6; }
+      .bt-opt-h em { font-style: normal; font-size: 19px; color: #f0d79a; letter-spacing: .04em; }
+      .bt-opt-note { font-size: 12.5px; line-height: 1.65; color: rgba(226,217,200,.72); }
+      .bt-opt-line { font-size: 11.5px; line-height: 1.6; color: rgba(232,201,138,.72); }
+      .bt-opt-cost { font-size: 11.5px; line-height: 1.6; color: rgba(224,160,138,.88); margin-top: auto; }
+      .bt-fail { margin-top: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(224,160,138,.38);
+        background: rgba(224,160,138,.08); color: #f0c4b2; font-size: 13px; line-height: 1.75; }
+      .bt-fail b { display: block; font-weight: 400; letter-spacing: .12em; color: #e0a08a; margin-bottom: 2px; }
+      .bt-fail-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .bt-dismiss { border: 1px solid rgba(232,201,138,.35); background: transparent; color: #e8c98a; border-radius: 999px;
+        padding: 5px 12px; font: inherit; font-size: 11.5px; letter-spacing: .1em; cursor: pointer; white-space: nowrap; }
+      .bt-dismiss:hover { border-color: rgba(240,214,158,.8); color: #ffecc4; }
+      @media (max-width: 640px) {
+        .bt-opts { grid-template-columns: 1fr; gap: 7px; }
+        .bt-opt { min-height: 0; padding: 10px 11px; gap: 4px; }
+        .bt-opt-note { display: none; }
+        .bt-opt-h b { font-size: 16px; }
+        .bt-opt-h em { font-size: 17px; }
+        .bt-opt-line, .bt-opt-cost { font-size: 11px; line-height: 1.5; }
+        #panel-root[data-pid="breakthrough"] .panel { padding: 18px 16px 14px; max-height: 92vh; }
+        #panel-root[data-pid="breakthrough"] .panel-text { font-size: 14px; line-height: 1.65; }
+        #panel-root[data-pid="breakthrough"] .four { gap: 6px; }
+        #panel-root[data-pid="breakthrough"] .f4 { padding: 7px 9px; }
+        #panel-root[data-pid="breakthrough"] .f4 em { font-size: 15px; }
+        #panel-root[data-pid="breakthrough"] .f4 span { font-size: 10.5px; line-height: 1.45; }
+        #panel-root[data-pid="breakthrough"] .bt-way { display: none; }
+      }
       /* 渡劫：全屏雷云 + 结果字卡，和破境同一套骨架，天光更冷 */
       #trib-cine { position: fixed; inset: 0; z-index: 47; display: none; overflow: hidden;
         align-items: center; justify-content: center;
@@ -1235,6 +1284,10 @@
       .dock-act.recommend { background: linear-gradient(180deg, #f3dcac, #ddba7c); color: #14181f; }
       .dock-act.recommend small { color: rgba(20,24,31,.66); }
       .dock-act.recommend:hover { filter: brightness(1.06); }
+      .dock-act.ready { background: linear-gradient(180deg, rgba(240,214,158,.22), rgba(232,201,138,.07)); color: #ffe6a8;
+        box-shadow: inset 0 0 0 1px rgba(240,214,158,.45); }
+      .dock-act.ready small { color: rgba(240,214,158,.72); }
+      .dock-act.ready:hover { background: rgba(232,201,138,.22); }
       .dock-card { display: flex; align-items: center; gap: 12px; padding: 7px 13px; white-space: nowrap;
         border: 1px solid rgba(232,201,138,.18); border-radius: 3px;
         background: linear-gradient(180deg, rgba(10,13,19,.86), rgba(6,8,13,.9));
@@ -3411,6 +3464,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <button class="dock-act" data-action="work" title="营生 · 灵石 / 材料 / 丹符"><b>营生</b><small>灵石</small></button>
         <button class="dock-act" data-action="explore" title="探秘境 · 后山 / 剑冢 / 后山秘境"><b>探秘境</b><small>秘境</small></button>
         <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b>休养</b><small>气血</small></button>
+        <button class="dock-act ready" id="dock-break" hidden title="破境 · 三选一冲关"><b>破境</b><small>冲关</small></button>
       </div>
       <button id="dock-guide" hidden>入门</button>
     </div>

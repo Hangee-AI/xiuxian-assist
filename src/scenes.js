@@ -1038,7 +1038,8 @@ function syncHud() {
   const atCap = capNow !== Infinity && life.daoOf(state) >= capNow - 1;
   // 潮汐不再挤在这行里——它跟大比、上台、破境一起，去侧栏「近事」看
   const wayNow = life.wayOf(state);
-  meritEl.textContent = `道行 ${life.daoOf(state)} · ${life.rankOf(state).name}${wayNow ? ' · ' + wayNow.name : ''}${atCap ? ' · 可破境' : ''} · 灵石 ${l.lingshi || 0}`;
+  const demonNow = Math.max(0, l.heartDemon || 0);
+  meritEl.textContent = `道行 ${life.daoOf(state)} · ${life.rankOf(state).name}${wayNow ? ' · ' + wayNow.name : ''}${atCap ? ' · 可破境' : ''}${demonNow ? ` · 心魔 ${demonNow}` : ''} · 灵石 ${l.lingshi || 0}`;
   renderUpcoming();
   renderVitals();
   if (ageEl) {
@@ -1172,6 +1173,14 @@ function updateDock() {
       ? `${a ? a.name : ''} · 推荐：${rec.hint}`
       : (a ? `${a.name} · ${a.sub}` : '');
   });
+  // I-03：道行顶到这一境的边，年度行动里多出一枚「破境」，不用再翻 HUD。
+  const brk = document.getElementById('dock-break');
+  if (brk) {
+    const cap = life.daoCap(state);
+    const ready = cap !== Infinity && life.daoOf(state) >= cap - 1;
+    brk.hidden = !ready;
+    brk.onclick = ready ? () => openPanel('breakthrough') : null;
+  }
   if (nl) nl.textContent = nx.label;
   if (ns) ns.textContent = nx.sub || '';
   if (box) box.classList.toggle('urgent', !!nx.urgent);
@@ -10467,12 +10476,6 @@ function bindJiazi() {
 /* ------------------------------- 破境 ------------------------------- */
 function panelBreakthrough() {
   const l = life.initWorld(state);
-  if (BREAK_VIEW) {
-    return `<div class="panel-title">出关 · 第 ${l.year} 年</div>
-      <div class="panel-text">${BREAK_VIEW.line}</div>
-      <div class="panel-text" style="opacity:.5">${BREAK_VIEW.ok ? '寿元长了，能多等几轮潮汐——但盯上你的人也多了。' : '破境不是白拿的。闭关那十几年，外面照样在走。'}</div>
-      <button class="btn gold" id="bt-clear">知道了</button>`;
-  }
   const cur = life.realmIndex(state);
   const now = life.REALMS[cur];
   const next = life.REALMS[cur + 1];
@@ -10481,12 +10484,21 @@ function panelBreakthrough() {
       <div class="panel-text">已至顶境。再往上，没有路了。</div>
       <button class="btn ghost" data-close>收起（Esc）</button>`;
   }
+  if (BREAK_VIEW && BREAK_VIEW.ok) {
+    const bits = [];
+    if (BREAK_VIEW.modeName) bits.push(`以「${BREAK_VIEW.modeName}」破境`);
+    if (BREAK_VIEW.pillUsed) bits.push(`服了${BREAK_VIEW.pillUsed.quality}${BREAK_VIEW.pillUsed.name}`);
+    if (BREAK_VIEW.heartDemon) bits.push(`心魔 ${BREAK_VIEW.heartDemon}`);
+    return `<div class="panel-title">出关 · 第 ${l.year} 年</div>
+      <div class="panel-text">${BREAK_VIEW.line}</div>
+      ${bits.length ? `<div class="panel-text" style="opacity:.55;font-size:12.5px">${bits.join(' · ')}</div>` : ''}
+      <div class="panel-text" style="opacity:.5">寿元长了，能多等几轮潮汐——但盯上你的人也多了。</div>
+      <button class="btn gold" id="bt-clear">知道了</button>`;
+  }
   const left = life.yearsLeft(state);
-  const rootPen = life.rootIsThin(state);
-  // 赔率只报一个数：走 life.breakRisk，别在这儿另起一条式子。
-  // （fixed 0.03、业力、难度倍率、灵根都在里面；底栏指引用的也是它。）
-  const riskPct = Math.round(life.breakRisk(state) * 100);
-  const grade = (state.spirit && state.spirit.gradeName) || '中品';
+  const gate = life.breakGate(state);
+  const options = life.breakTrialOptions(state);
+  const demon = Math.max(0, l.heartDemon || 0);
   const wp = life.wayProgressOf(state);
   const wayBreak = wp.opened
     ? `修行路线：${wp.name} · 已开 ${wp.tier}/${wp.total} 篇${
@@ -10497,50 +10509,79 @@ function panelBreakthrough() {
           : ' · 走到了头'
       }`
     : '修行路线：还没择路。十八岁以后，路上会有人问你往哪边用力。';
-  return `<div class="panel-title">破境 · ${now.name}</div>
-    <div class="panel-text">修为在涨，寿元也在长。活得久不是白活的：能多等几轮甲子，同一轮也能进得更深。</div>
-    <div class="panel-text" style="opacity:.55;font-size:12px">${wayBreak}</div>
+  const failBanner = BREAK_VIEW && !BREAK_VIEW.ok
+    ? `<div class="bt-fail">
+        <div class="bt-fail-row"><b>上一关没开</b><button class="bt-dismiss" id="bt-clear">知道了</button></div>
+        <span>${BREAK_VIEW.line}</span>
+      </div>`
+    : '';
+  const head = `<div class="panel-title">破境 · ${now.name} → ${next.name}</div>
+    <div class="panel-text">修为顶到了这一境的边。先选怎么破，闭关 ${next.cost} 年，外面照样在走。</div>
+    <div class="panel-text bt-way" style="opacity:.55;font-size:12px">${wayBreak}</div>
     <div class="four" style="grid-template-columns:repeat(2,1fr)">
       <div class="f4"><b>眼下</b><em>${now.name}</em><span>寿元 ${l.span} · 剩 ${left} 年</span></div>
       <div class="f4"><b>下一境</b><em>${next.name}</em><span>寿元延至 ${next.span} · 进${next.tier}</span></div>
+      <div class="f4"><b>这一关</b><em>${next.cost} 年</em><span>闭关按修行实年算，不叠光阴</span></div>
+      <div class="f4"><b>心魔</b><em>${demon}</em><span>${demon ? `每次破境 −${Math.min(20, demon * 5)}% 成算` : '还没有，强行失败会添'}</span></div>
     </div>
-    <div class="panel-text" style="opacity:.5">破入${next.name}之后，光阴按 ${life.YEAR_FLOW[life.realmIndex(state) + 1] || 1} 倍流逝：静坐、奇遇、出门一格都抵 ${life.YEAR_FLOW[life.realmIndex(state) + 1] || 1} 年；闭关与破境仍按修行实年算。</div>
-    <div class="panel-text" style="opacity:.6">闭关 ${next.cost} 年，走火之险约 ${riskPct}%${l.karma ? '（业力已经算在里面了）' : ''}${
-      rootPen ? `；你这副${grade}灵根，入定比常人慢，破境也更容易走火` : ''
-    }。到境还要渡一道小劫：约 ${Math.round(life.minorTribRisk(state) * 100)}% 的时候只挨一半，寿元长不满——寿元堆再厚也绕不过去。</div>
-    <div class="panel-text" style="opacity:.42">靠丹续的命只拖时间、不涨修为。活得久和活得深，是两条分开的路。</div>
-    ${next.name === '金丹' && !(l.dsl.done >= 1)
-      ? `<div class="panel-text" style="color:#e0a08a">宗门不肯替你递这一关的帖子：金丹之前要先上过一次大比的台。执事房认的不是道行，是你站过台。</div>
-         <button class="btn gold" data-goto="plaza">去广场看名册</button>`
-      : next.name === '元婴' && !(state.tribulation && state.tribulation.ok)
-      ? `<div class="panel-text" style="color:#e0a08a">金丹的顶不在洞里。先去渡劫台站一次——那道雷应了，元婴才出得来。</div>
-         <button class="btn gold" data-goto="tribulation">去渡劫台</button>`
-      : life.daoOf(state) < (next.dao || 0)
-      ? `<div class="panel-text" style="color:#e0a08a">根基未足：${next.name}这一境要道行 ${next.dao}，你现在 ${life.daoOf(state)}。悟性 ×4、丹/符/玉/剑/信物都能折算进去${
-          (l.bag.tally || 0) ? `（袋里 ${l.bag.tally} 枚信物已折算 +${Math.min(3, l.bag.tally) * 4} 点根基）` : ''
-        }。</div>`
-      : left > next.cost
-        ? `<button class="btn gold" id="bt-go">闭关破境（${next.cost} 年）</button>`
-        : `<div class="panel-text" style="color:#e0a08a">余寿不够闭这一关：要 ${next.cost} 年，你只剩 ${left} 年，还差 ${
-            next.cost - left
-          } 年。闭关熬不出寿元，得靠续命的丹药先把年份垫上去。</div>
-           <button class="btn ghost" data-goto="alchemy">去炼丹房看看</button>
-           <button class="btn ghost" data-goto="shop">去百宝阁</button>`}
+    <div class="panel-text" style="opacity:.55">破入${next.name}后光阴按 ${life.YEAR_FLOW[cur + 1] || 1} 倍流逝；到境小劫约 ${Math.round(life.minorTribRisk(state) * 100)}% 时只长一半寿元。</div>
+    ${failBanner}`;
+
+  if (!gate.ok) {
+    let body = '';
+    if (gate.code === 'dsl') {
+      body = `<div class="panel-text" style="color:#e0a08a">宗门不肯替你递这一关的帖子：金丹之前要先上过一次大比的台。执事房认的不是道行，是你站过台。</div>
+        <button class="btn gold" data-goto="plaza">去广场看名册</button>`;
+    } else if (gate.code === 'trib') {
+      body = `<div class="panel-text" style="color:#e0a08a">${gate.line}</div>
+        <button class="btn gold" data-goto="tribulation">去渡劫台</button>`;
+    } else if (gate.code === 'dao') {
+      body = `<div class="panel-text" style="color:#e0a08a">根基未足：${next.name}这一境要道行 ${next.dao}，你现在 ${life.daoOf(state)}。悟性 ×4、丹/符/玉/剑/信物都能折算进去${
+        (l.bag.tally || 0) ? `（袋里 ${l.bag.tally} 枚信物已折算 +${Math.min(3, l.bag.tally) * 4} 点根基）` : ''
+      }。</div>`;
+    } else if (gate.code === 'years') {
+      body = `<div class="panel-text" style="color:#e0a08a">余寿不够闭这一关：要 ${next.cost} 年，你只剩 ${left} 年，还差 ${
+        next.cost - left
+      } 年。闭关熬不出寿元，得靠续命的丹药先把年份垫上去。</div>
+        <button class="btn ghost" data-goto="alchemy">去炼丹房看看</button>
+        <button class="btn ghost" data-goto="shop">去百宝阁</button>`;
+    } else {
+      body = `<div class="panel-text" style="color:#e0a08a">${gate.line || '这一关眼下闭不开。'}</div>`;
+    }
+    return `${head}${body}<button class="btn ghost" data-close>收起（Esc）</button>`;
+  }
+
+  const cards = options.map((o) => `<button class="bt-opt" data-break-mode="${o.id}" ${o.available ? '' : 'disabled'}>
+      <span class="bt-opt-h"><b>${o.name}</b><em>${Math.round(o.success * 100)}%</em></span>
+      <span class="bt-opt-note">${o.note}</span>
+      <span class="bt-opt-line">耗 ${o.costYears} 年 · ${o.effectText}</span>
+      <span class="bt-opt-cost">${o.failText}</span>
+    </button>`).join('');
+  return `${head}
+    <div class="bt-opts">${cards}</div>
+    <div class="panel-text bt-foot" style="opacity:.42;font-size:12px">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 /* 破境那一下：闭关出来，字先浮出来。
    闭关折掉的年份会先在场景上飘一句「寿元 −N 年」，字卡上来之前收干净。 */
-function playBreak(nextName, gains, done) {
+function playBreak(opts, done) {
   if (typeof document === 'undefined') return done && done();
+  const ok = !!(opts && opts.ok);
+  const gains = (opts && opts.gains) || [];
+  const title = (opts && opts.title) || '';
+  const kicker = (opts && opts.kicker) || (ok ? '出 关' : '出 关 · 未 成');
+  const line = (opts && opts.line) || '';
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
   document.querySelectorAll('.lifefx-num, .lifefx-vig').forEach((x) => x.remove());
   document.getElementById('toast')?.classList.remove('show');
   const el = document.createElement('div');
   el.id = 'break-cine';
+  if (!ok) el.classList.add('fail');
   el.innerHTML = `<div class="bc-flash"></div>
-    <div class="bc-kicker">出 关</div>
-    <div class="bc-rank">${nextName}</div>
+    <div class="bc-kicker">${kicker}</div>
+    <div class="bc-rank">${title}</div>
+    ${line ? `<div class="bc-line">${line}</div>` : ''}
     <div class="bc-gains">${gains
       .map((g) => `<div class="bc-gain">${g[0]}<b>${g[1]}</b></div>`)
       .join('')}</div>
@@ -10553,15 +10594,16 @@ function playBreak(nextName, gains, done) {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('break_ok', true);
+    sfx(ok ? 'break_ok' : 'break_fail', true);
   };
   setTimeout(bang, 240);
   setTimeout(() => {
     el.querySelector('.bc-rank')?.classList.add('on');
-    sfx('ascend', true);
+    if (ok) sfx('ascend', true);
   }, 420);
   setTimeout(bang, 700);
-  setTimeout(() => el.querySelector('.bc-gains')?.classList.add('on'), 900);
+  setTimeout(() => el.querySelector('.bc-line')?.classList.add('on'), 760);
+  setTimeout(() => el.querySelector('.bc-gains')?.classList.add('on'), 980);
   let closed = false;
   const shut = () => {
     if (closed) return;
@@ -10570,7 +10612,7 @@ function playBreak(nextName, gains, done) {
     setTimeout(() => el.remove(), 520);
     done && done();
   };
-  setTimeout(shut, 3400);
+  setTimeout(shut, ok ? 3400 : 4400);
   el.addEventListener('click', shut);
   document.addEventListener('keydown', function once(e) {
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -10769,40 +10811,55 @@ function playTrib(kind, title, line, stats, done) {
 }
 
 function bindBreakthrough() {
-  document.getElementById('bt-go')?.addEventListener('click', () => {
-    const before = {
-      rank: life.rankOf(state).name,
-      span: life.ensure(state).span,
-      hp: vitals.hpMax(state),
-    };
-    BREAK_VIEW = life.breakthrough(state);
-    const after = {
-      rank: life.rankOf(state).name,
-      span: life.ensure(state).span,
-      hp: vitals.hpMax(state),
-    };
-    if (BREAK_VIEW && !BREAK_VIEW.ok && /走火|经脉里有别人的声音/.test(BREAK_VIEW.line || '')) {
-      sfx('break_fail', true);
-    }
-    if (BREAK_VIEW && BREAK_VIEW.ok) {
+  document.querySelectorAll('[data-break-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const mode = btn.dataset.breakMode;
+      const before = {
+        rank: life.rankOf(state).name,
+        span: life.ensure(state).span,
+        hp: vitals.hpMax(state),
+      };
+      const res = life.breakthrough(state, mode);
+      if (!res.ok && res.code !== 'failed') {
+        toast(res.line || '这一关闭不开。');
+        openPanel('breakthrough');
+        return;
+      }
+      BREAK_VIEW = res;
+      const after = {
+        rank: life.rankOf(state).name,
+        span: life.ensure(state).span,
+        hp: vitals.hpMax(state),
+      };
       save();
       syncHud();
+      if (res.ok) {
+        const gains = [];
+        if (res.rankAfter && res.rankBefore && res.rankAfter !== res.rankBefore) gains.push(['境界', `${res.rankBefore} → ${res.rankAfter}`]);
+        if (res.spanAfter !== res.spanBefore) gains.push(['寿元', `${res.spanBefore} → ${res.spanAfter} 年`]);
+        if (after.hp !== before.hp) gains.push(['气血上限', `${before.hp} → ${after.hp}`]);
+        if (res.modeName) gains.push(['破法', res.modeName]);
+        if (res.pillUsed) gains.push(['服丹', `${res.pillUsed.quality}${res.pillUsed.name}`]);
+        if (!gains.length) gains.push(['修为', '又深了一层']);
+        playBreak({ ok: true, title: res.rankAfter || after.rank, kicker: '出 关', gains }, () => openPanel('breakthrough'));
+        return;
+      }
       const gains = [];
-      if (after.rank !== before.rank) gains.push(['境界', `${before.rank} → ${after.rank}`]);
-      if (after.span !== before.span) gains.push(['寿元', `${before.span} → ${after.span} 年`]);
-      if (after.hp !== before.hp) gains.push(['气血上限', `${before.hp} → ${after.hp}`]);
-      if (!gains.length) gains.push(['修为', '又深了一层']);
-      playBreak(after.rank, gains, () => openPanel('breakthrough'));
-      return;
-    }
-    if (!afterYears()) openPanel('breakthrough');
+      gains.push(['境界', `${res.realmName || before.rank} · 未动`]);
+      if (res.lossYears) gains.push(['寿元', `−${res.lossYears} 年（剩 ${life.yearsLeft(state)} 年）`]);
+      if (res.heartDemonGain) gains.push(['心魔', `+${res.heartDemonGain}（共 ${res.heartDemon}）`]);
+      if (res.pillUsed) gains.push(['丹', `${res.pillUsed.quality}${res.pillUsed.name} · 已服`]);
+      playBreak({ ok: false, title: '未成', kicker: '出 关 · 未 成', line: res.line, gains }, () => openPanel('breakthrough'));
+    });
   });
   document.querySelectorAll('[data-goto]').forEach((b) => {
     b.addEventListener('click', () => openPanel(b.dataset.goto));
   });
   document.getElementById('bt-clear')?.addEventListener('click', () => {
+    const wasOk = BREAK_VIEW && BREAK_VIEW.ok;
     BREAK_VIEW = null;
-    openPanel('world');
+    openPanel(wasOk ? 'world' : 'breakthrough');
   });
 }
 
