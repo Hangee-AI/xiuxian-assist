@@ -46,4 +46,4 @@ grep -n "READY\|PENDING\|S0\|S1" docs/packaging/P-27-store-page-design.md | head
 799ec49e627b32e208649d195fe1b52db5303fb8	refs/heads/deliver/P-27
 ```
 
-- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，当前分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
