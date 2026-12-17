@@ -373,7 +373,7 @@ export const MINDS_EXT = [
     say: '那件东西你留了半辈子。你决定带它回原来的地方，埋回去。',
     scene: 'map', chain: 'selflater', step: 2, after: 'mx_self_ledger',
     need: [{ key: 'visit_map', n: 2, text: '往回走两趟' }],
-    pay: { merit: 10, log: '坑挖得很浅，土是松的。你把东西放进去，把原来那块石头压回原处。' },
+    pay: { merit: 10, log: '坑挖得很浅，土是松的。你把东西放进去，把原来那块石头压回原处。石头上还沾着旧泥，你用袖子把上面的草屑擦掉。' },
     due: 12,
     hint: '舆图 · 走两趟',
     weight: 3,
