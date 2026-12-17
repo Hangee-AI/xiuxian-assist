@@ -4677,9 +4677,9 @@ function gateProgress() {
 /* 附录里的实验小游戏随发布就绪：没带上的按钮和折叠框直接收起，不留死入口。 */
 function syncRealmAppendix() {
   const dg = document.getElementById('realm-dungeon');
-  if (dg) dg.hidden = dungeonReady !== true;
+  if (dg) dg.hidden = dungeonReady === false;
   const pt = document.getElementById('realm-petal');
-  if (pt) pt.hidden = petalReady !== true;
+  if (pt) pt.hidden = petalReady === false;
   const box = document.getElementById('realm-appendix');
   if (box) box.hidden = dungeonReady === false && petalReady === false;
 }
@@ -8733,19 +8733,50 @@ let backhillReady = PORTAL_2D ? false : null;
 let abyssReady = PORTAL_2D ? false : null;
 let dungeonReady = null;
 let petalReady = null;
-/* K-14：页面存在性只认 <head> 里的 <title>，不必把 1.4 MB 的 dungeon.html 整页拉下来。
-   读到首块即取消流；并把探测挪到首屏 load 之后的空闲时段，别和 scenes.js / 首屏图抢带宽。 */
+/* K-14/A-26F：页面存在性只认 <head> 里的 <title>，不必把 1.4 MB 的 dungeon.html 整页拉下来。
+   首块可能被切得很碎（实测 60B），所以要累积读到 </head> / 64KB 上限 / 1.5s 超时；
+   探测失败（断网、超时、读流异常）按「已发布」处理，宁可点了再试也不藏掉入口。
+   探测仍放在首屏 load 之后的空闲时段，别和 scenes.js / 首屏图抢带宽。 */
+const PROBE_MAX_BYTES = 64 * 1024;
+const PROBE_TIMEOUT_MS = 1500;
 function probeHtmlHead(url, re) {
-  return fetch(url, { cache: 'no-store' })
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer = null;
+  if (ctrl) timer = setTimeout(() => { try { ctrl.abort(); } catch { /* ignore */ } }, PROBE_TIMEOUT_MS);
+  const stopTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  return fetch(url, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' })
     .then(async (r) => {
-      if (!r.ok) return false;
+      if (!r || !r.ok) return false;
       if (!r.body || typeof r.body.getReader !== 'function') return re.test(await r.text());
       const reader = r.body.getReader();
-      const { value } = await reader.read();
-      try { await reader.cancel(); } catch { /* ignore */ }
-      return value ? re.test(new TextDecoder().decode(value)) : false;
+      const dec = new TextDecoder();
+      let text = '';
+      let bytes = 0;
+      try {
+        while (bytes < PROBE_MAX_BYTES) {
+          const { value, done } = await reader.read();
+          if (value) {
+            bytes += value.byteLength || value.length || 0;
+            text += dec.decode(value, { stream: true });
+            if (re.test(text)) return true;
+            if (/<\/head\s*>/i.test(text)) return false;
+          }
+          if (done) break;
+        }
+        text += dec.decode();
+        if (re.test(text)) return true;
+        // 没读到 </head> 就超限或断流：无法确认未发布，按已发布处理。
+        return /<\/head\s*>/i.test(text) ? false : true;
+      } catch {
+        return true;
+      } finally {
+        /* Firefox 下 reader.cancel() 会把请求记成 NS_BASE_STREAM_CLOSED；
+           只释放锁、不再读，响应随作用域回收即可。 */
+        try { reader.releaseLock(); } catch { /* ignore */ }
+      }
     })
-    .catch(() => false);
+    .catch(() => true)
+    .finally(stopTimer);
 }
 function afterFirstPaint(fn) {
   const run = () => {
