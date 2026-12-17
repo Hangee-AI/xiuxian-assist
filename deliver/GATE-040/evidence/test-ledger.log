@@ -1,0 +1,248 @@
+== A. ledgerAdd 边界 ==
+PASS A1 amount<=0 → 1 · got=1 want=1
+PASS A2 stage 缺省 → 0 · got=0 want=0
+PASS A3 opened=year · got=20 want=20
+PASS A4 同 id 不重复挂 · got=1 want=1
+PASS A5 无 id → null · got=null want=null
+PASS A6 due 在过去 → 钳到今年 · got=20 want=20
+PASS A7 due 超过余寿视野 → 钳 horizon · got=56 want=56
+PASS A7b due 不越过寿元 · got=true want=true
+PASS A8 非法 kind → favor · got=favor want=favor
+PASS A9 NaN amount → 1 · got=1 want=1
+PASS A10 NaN due → year+8 · got=28 want=28
+PASS A11 负 stage → 0 · got=0 want=0
+
+== B. ledgerOffers ==
+PASS B1 debt 未到期 催还 +2 · got=true want=true
+PASS B2 debt 到期 本息 +3 · got=true want=true
+PASS B3 debt 未到期可缓 · got=true want=true
+PASS B4 favor 收下 灵石 +6 · got=true want=true
+PASS B5 grudge 没钱→赔礼不可点 · got=false want=false
+PASS B6 grudge 赔礼价 4 · got=true want=true
+PASS B7 grudge 有钱→可赔礼 · got=true want=true
+PASS B8 pact 践约价 2 · got=true want=true
+PASS B9 pact 可践约 · got=true want=true
+PASS B10 袋里无药符→以物抵不可点 · got=false want=false
+PASS B11 有药→以物抵可点 · got=true want=true
+PASS B12 缓几年两次上限 · got=false want=false
+PASS B13 已到期不能缓 · got=false want=false
+PASS B14 推掉永远可点 · got=true want=true
+PASS B15 空账 → null · got=null want=null
+
+== C. ledgerAct ==
+PASS C1 debt 提前催 ok · got=收回了 2 块灵石。 want=收回了 2 块灵石。
+PASS C2 debt 提前催 灵石 +2 · got=2 want=2
+PASS C3 debt 提前催 好感 −1 · got=29 want=29
+PASS C4 debt 了结后离账 · got=0 want=0
+PASS C5 debt 了结写 ledgerDone · got=20 want=20
+PASS C6 已了结的 id 不再挂 · got=null want=null
+PASS C7 debt 到期本息 +3 · got=3 want=3
+PASS C8 到期不扣好感 · got=30 want=30
+PASS C9 favor 换灵石 +6 · got=6 want=6
+PASS C10 favor 给功德 +2 · got=2 want=2
+PASS C11 favor 好感 +1 · got=31 want=31
+PASS C12 grudge 钱不够 → ok:false 且不删账 · got=赔礼要 4 块灵石，你袋里不够。 want=赔礼要 4 块灵石，你袋里不够。
+PASS C13 钱不够不动灵石 · got=3 want=3
+PASS C14 grudge 赔礼 ok · got=赔了 4 块灵石，仇揭过去了。 want=赔了 4 块灵石，仇揭过去了。
+PASS C15 赔礼 −4 灵石 · got=6 want=6
+PASS C16 赔礼 业 −1 · got=1 want=1
+PASS C17 pact 践约 −2 灵石 · got=3 want=3
+PASS C18 以物抵（药）ok · got=以物抵账，两清。 want=以物抵账，两清。
+PASS C19 药 −1 · got=0 want=0
+PASS C20 无药有符 → 用符 · got=0 want=0
+PASS C21 药符都没有 → ok:false · got=袋里没有可抵账的东西（草药 / 符 各 1 件）。 want=袋里没有可抵账的东西（草药 / 符 各 1 件）。
+PASS C22 抵不了账不消失 · got=1 want=1
+PASS C23 缓几年 ok · got=往后推了四年（第 34 年到期）。 want=往后推了四年（第 34 年到期）。
+PASS C24 due +4 · got=34 want=34
+PASS C25 rolled=1 · got=1 want=1
+PASS C26 shown 重置 · got=-99 want=-99
+PASS C27 缓账好感 −1 · got=29 want=29
+PASS C28 第三次不能缓 · got=这条账已经缓过两回了，再缓就成赖了。 want=这条账已经缓过两回了，再缓就成赖了。
+PASS C29 到期后不能缓 · got=已经到期了，缓不了。 want=已经到期了，缓不了。
+PASS C30 推掉 ok · got=推掉了。业 +1，亲疏 −8，问心损了一分。 want=推掉了。业 +1，亲疏 −8，问心损了一分。
+PASS C31 推掉 业 +1 · got=1 want=1
+PASS C32 推掉 好感 −8 且不为负 · got=0 want=0
+PASS C33 推掉记 refused · got=refused want=refused
+PASS C34 推掉后不再挂 · got=0 want=0
+PASS C35 账不存在 → ok:false · got=这条账已经不在了。 want=这条账已经不在了。
+PASS C36 未知动作 → ok:false · got=不认得这个动作。 want=不认得这个动作。
+PASS C37 未知动作不删账 · got=1 want=1
+
+== D. 到期与过期 ==
+PASS D1 到期计数 0 · got=0 want=0
+PASS D2 到期计数 1 · got=1 want=1
+PASS D3 ledgerLeft 归零 · got=0 want=0
+PASS D4 宽限最后一年不散 · got=1 want=1
+PASS D5 三次抽卡后散账 · got=0 want=0
+PASS D6 散账记 lapsed · got=lapsed want=lapsed
+PASS D7 散账日志有字 · 那个人借的那笔灵石，到最后一回也没还上。
+PASS D8 同一次抽卡里连走三次结算不算三次过期 · got=1 want=1
+PASS D9 人走了 → shelved · got=shelved want=shelved
+PASS D10 shelved 不算过期 · got=0 want=0
+PASS D11 到期弹出第一幕 · got=lg_lg_night_peiqi_0 want=lg_lg_night_peiqi_0
+PASS D12 第一幕收账 · 剩余 1 条
+PASS D13 挂上第二笔 stage1 · got={"id":"lg_night_peiqi_2","stage":1,"due":31} want={"id":"lg_night_peiqi_2","stage":1,"due":31}
+PASS D14 第二笔 due 十年后 · got=31 want=31
+PASS D15 第二幕能弹 · got=lg_lg_night_peiqi_2_1 want=lg_lg_night_peiqi_2_1
+PASS D16 第二幕收束不再挂账 · got=0 want=0
+PASS D17 第二幕记 ledgerDone · got=31 want=31
+
+== E. ledgerMood ==
+PASS E1 空账 0 · got=0 want=0
+PASS E2 清 3 笔 +3% · got=0.03 want=0.03
+PASS E3 清账加成封顶 +5% · got=0.05 want=0.05
+PASS E4 推 2 笔 −4% · got=0.04 want=0.04
+PASS E5 推+过期封底 −6% · got=0.06 want=0.06
+PASS E6 总 delta = up − down · got=-0.06 want=-0.06
+PASS E7 老档数值型 lost 记在过期 · got=1 want=1
+PASS E8 清 2 推 1 = +2% −2% = 0 · got=0 want=0
+PASS E9 shelved 不计问心 · got=0.01 want=0.01
+
+== F. tribScore ==
+PASS F1 业 5 → −0.2 · got=-0.2 want=-0.2
+PASS F2 下限 0.05 不被击穿 · got=0.05 want=0.05
+PASS F3 清账进了渡劫率 +5% · got=0.55 want=0.55
+PASS F4 推掉进了渡劫率 −6% · got=0.44 want=0.44
+PASS F5 上限 0.75 · got=0.75 want=0.75
+
+== G. endingOf ==
+PASS G1 渡劫失败 → 雷 · got=thunder want=thunder
+PASS G2 门后走出 → 出 · got=out want=out
+PASS G3 还剑 → 还 · got=return want=return
+PASS G4 换命 → 推 · got=push want=push
+PASS G5 回头 → 回 · got=back want=back
+PASS G6 登台 → 碑 · got=stele want=stele
+PASS G7 默认 → 无名 · got=nameless want=nameless
+PASS G8 二次登台有专句 · 雷散了。山上的碑多了一块，最上面那一行刻得很深。后来有人来拓字，拓下来才发现：那一行底下，还压着六个名字。你是第七个。你没有白上来——碑比去年高了一寸。这道雷，你站了两次才站住。第二次，没有人替你数。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G9 到期账进判词 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。2 笔账到了日子没清。你带着它们上的台。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G10 推掉账进判词 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。你亲手推掉过 1 笔账。山不催，雷记得。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G11 空 state 不抛错 · got=thunder want=thunder
+PASS G12 判词都是非空数组 · got=0 want=0
+
+== H. ledgerEventFor ==
+PASS H1 未到 due+2 不跨场景 · got=null want=null
+PASS H2 没弹过不写 shown · got=-99 want=-99
+PASS H3 对的场景弹出 · got=lg_h_1_0 want=lg_h_1_0
+PASS H4 弹过写 shown=今年 · got=23 want=23
+PASS H5 同年不重复弹 · got=null want=null
+PASS H6 迟到两年→哪儿都算数 · got=lg_h_1_0 want=lg_h_1_0
+PASS H7 stage1 取第二条回响 · got=lg_h_2_1 want=lg_h_2_1
+PASS H8 stage1 标题是第二条 · got=H·第二幕 want=H·第二幕
+PASS H9 stage 越界钳到最后一幕 · got=H·第三幕 want=H·第三幕
+PASS H10 没有回响的链 → null 不抛错 · got=null want=null
+PASS H11 老档缺 amount/stage 仍能弹 · got=lg_h_5_0 want=lg_h_5_0
+PASS H12 老档 stage 归一为 0 · got=0 want=0
+PASS H13 分岔链取对应支 · got=剑还回来了 want=剑还回来了
+
+== I. 汇总与多账 ==
+PASS I1 总数 3 · got=3 want=3
+PASS I2 到期 1 · got=1 want=1
+PASS I3 三年内 1 · got=1 want=1
+PASS I4 下一条取最早到期 · got=i_1 want=i_1
+PASS I5 排序按 due · got=["i_1","i_3","i_2"] want=["i_1","i_3","i_2"]
+PASS I6 多账时只弹最早一笔 · got=lg_i_1_0 want=lg_i_1_0
+PASS I7 弹出卡带账本样式字段 · got=恩 want=恩
+PASS I8 卡上选项数与数据一致 · got=3 want=3
+
+== J. 老档迁移 ==
+PASS J1 坏行被丢掉 · got=1 want=1
+PASS J2 stage 补 0 · got=0 want=0
+PASS J3 amount 补 1 · got=1 want=1
+PASS J4 opened 不晚于 due · got=28 want=28
+PASS J5 字符串 due 收回数字 · got=40 want=40
+PASS J6 字符串 amount 收回数字 · got=2 want=2
+PASS J7 未知 kind 收回 favor · got=favor want=favor
+PASS J8 chain 缺省用 id · got=j8 want=j8
+PASS J9 scene 缺省 any · got=any want=any
+PASS J10 due 为空回落今年 · got=30 want=30
+PASS J11 opened 坏值回落 · got=30 want=30
+PASS J12 shown 补 -99 · got=-99 want=-99
+PASS J13 老档那笔到期能弹 · got=lg_j_old1_0 want=lg_j_old1_0
+PASS J14 老档账能出按钮组 · got=true want=true
+PASS J15 老档账能了结不抛错 · got=人情换成了 4 块灵石。 want=人情换成了 4 块灵石。
+PASS J16 合法账逐字段不变 · got={"id":"j_keep","chain":"med","kind":"pact","who":"chen","name":"陈执事","amount":3,"opened":18,"due":28,"scene":"alchemy","note":"n","stage":1,"branch":"b","shown":19} want={"id":"j_keep","chain":"med","kind":"pact","who":"chen","name":"陈执事","amount":3,"opened":18,"due":28,"scene":"alchemy","note":"n","stage":1,"branch":"b","shown":19}
+PASS J17 悟为坏值时 tribScore 不出 NaN · got=0.05 want=0.05
+PASS J18 信物为坏值时 tribScore 不出 NaN · got=0.05 want=0.05
+PASS J19 出结局仍是 出 · got=out want=out
+PASS J20 出结局不写上台/雷记得 · 门里没有路，也没有光。你回头看了一眼：井、碑、墙角的扫帚。 / 都在。都没动。 / 你走出去的时候，山门外的雾往两边让了让。 / 碑上没有你的名字——走出去的人，不算死在这座山上。 / 他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS J21 渡劫结局仍写上台 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。2 笔账到了日子没清。你带着它们上的台。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+
+== K. K-01R：Q6 推掉 −8 / Q7 链账保护 ==
+PASS K1 Q6 推掉 好感 50 → 42 · got=42 want=42
+PASS K2 Q6 推掉 note 写亲疏 −8 · 赖账：业 +1、亲疏 −8、问心 −2%
+PASS K3 Q6 推掉 toast 写亲疏 −8 · 推掉了。业 +1，亲疏 −8，问心损了一分。
+PASS K4 Q7 链账未露面 了结置灰 · got=false want=false
+PASS K5 Q7 链账未露面 以物抵置灰 · got=false want=false
+PASS K6 Q7 缓/推仍可用 · got=true/true want=true/true
+PASS K7 Q7 绕过按钮了结被拦 · got=false want=false
+PASS K7b Q7 拦下后账还在 · got=1 want=1
+PASS K7c Q7 拦下后好感不动 · got=50 want=50
+PASS K8 Q7 绕过按钮以物抵被拦 · got=false want=false
+PASS K8b Q7 拦下后药还在 · got=1 want=1
+PASS K9 Q7 到期后按常规可结 · got=true want=true
+PASS K10 Q7 回响露过面可结 · got=true want=true
+PASS K11 Q7 chainSeen 标记可结 · got=true want=true
+PASS K12 Q7 缓过之后不再锁回去 · got=true/-99 want=true/-99
+PASS K13 Q7 非链账不受影响 · got=true want=true
+PASS K14 Q7 老档缺 shown/stage 仍受保护 · got=false want=false
+PASS K14b Q7 老档到期仍能弹回响 · got=lg_lg_night_peiqi_0 want=lg_lg_night_peiqi_0
+PASS K14c Q7 露面后老档解锁 · got=true want=true
+PASS K15 Q7 第二笔链账不再锁 · got=true want=true
+
+== L. K-17 账本二阶段：转 / 替还 / 以命抵 / 背业清账 ==
+PASS L1 债可转成情 · got=转成情 want=转成情
+PASS L1b 转成情后 kind=favor · got=true/favor want=true/favor
+PASS L1c 转成情对象亲疏 +2 · got=2 want=2
+PASS L1d 转类不算清账 · got=0 want=0
+PASS L1e 账仍在账上 · got=1 want=1
+PASS L2 仇转成约 · got=true/pact want=true/pact
+PASS L2b 转成约对象亲疏 +1 · got=1 want=1
+PASS L3 情没有转类 · got=null want=null
+PASS L3b 直接调 turn 被拒 · got=false want=false
+PASS L4 链账无转类/转手 · got=null/null want=null/null
+PASS L4b 链账 turn 被拒 · got=false want=false
+PASS L4c 链账 transfer 被拒 · got=false want=false
+PASS L5 债可转给青梧 · got=转给青梧 want=转给青梧
+PASS L5b 转手成功 · got=true/qingwu/青梧 want=true/qingwu/青梧
+PASS L5c 接手人亲疏 +2 · got=42 want=42
+PASS L5d 转手不算清账 · got=0 want=0
+PASS L5e 只有账主熟人时不转手 · got=null want=null
+PASS L5f 无接手人直接调被拒 · got=false want=false
+PASS L6 仇不能转手 · got=null want=null
+PASS L6b 仇 transfer 被拒 · got=false want=false
+PASS L7 亲疏 10 不算信得过 · got=null want=null
+PASS L7b 无代还人直接调被拒 · got=false want=false
+PASS L8 自己没钱了结置灰 · got=false want=false
+PASS L8b 替还可点 · got=true want=true
+PASS L8c 替还成功且账清 · got=true/0 want=true/0
+PASS L8d 对方亲疏 +3 · got=3 want=3
+PASS L8e 代还人亲疏 +4 · got=44 want=44
+PASS L8f 自己灵石不动 · got=0 want=0
+PASS L8g 替还算清账 · got=1 want=1
+PASS L9 债替还收益 3−2=1 · got=11 want=11
+PASS L9b 代还人亲疏 +4 · got=44 want=44
+PASS L9c 成功 · got=true want=true
+PASS L10 链账未露面 替还置灰 · got=false want=false
+PASS L10b 链账未露面 以命抵/背业置灰 · got=false/false want=false/false
+PASS L10c 链账 standin 被拒 · got=false want=false
+PASS L10d 露面后替还可点 · got=true want=true
+PASS L11 以命抵价 = 2+amount · got=以命抵（寿 −4 年） want=以命抵（寿 −4 年）
+PASS L11b 折寿 4 年 · got=76 want=76
+PASS L11c 账两清 · got=0 want=0
+PASS L11d 清账 +1% 问心 · got=0.01 want=0.01
+PASS L11e 成功 · got=true want=true
+PASS L12 余寿 4 年不够折 4 年 · got=false want=false
+PASS L12b 直接调被拒 · got=false want=false
+PASS L12c 寿元不动 · got=34 want=34
+PASS L13 背业按钮 · got=背业清账（业 +2） want=背业清账（业 +2）
+PASS L13b 业 +2 · got=2 want=2
+PASS L13c 账两清 · got=0 want=0
+PASS L13d 成功 · got=true want=true
+PASS L14 老档拿得到新动作 · got=true want=true
+PASS L14b 老档未露面 新动作置灰 · got=false want=false
+PASS L14c 老档原四动作不变 · got=false/false/true/true want=false/false/true/true
+PASS L15 情转手后 who=青梧 · got=qingwu want=qingwu
+PASS L15b 转手不算清账 · got=0 want=0
+
+===== 222 PASS / 0 FAIL =====
+exit=0
