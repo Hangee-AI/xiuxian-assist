@@ -1,0 +1,21 @@
+===== A-22 存档兼容矩阵 · 6 夹具 × 3 动作 =====
+PASS 01-earliest [load] · checks=18/18 changed=0 lost=0 filled=240 errors=0
+PASS 01-earliest [settle] · checks=12/12 death=none errors=0
+PASS 01-earliest [reload] · checks=12/12 stateLost=0 stateChanged=0 errors=0
+PASS 02-ledger-no-codex [load] · checks=15/15 changed=1 lost=0 filled=238 errors=0
+PASS 02-ledger-no-codex [settle] · checks=8/8 death=none errors=0
+PASS 02-ledger-no-codex [reload] · checks=8/8 stateLost=0 stateChanged=0 errors=0
+PASS 03-old-craft-fate [load] · checks=27/27 changed=1 lost=0 filled=72 errors=0
+PASS 03-old-craft-fate [settle] · checks=27/27 death=none errors=0
+PASS 03-old-craft-fate [reload] · checks=27/27 stateLost=0 stateChanged=0 errors=0
+PASS 04-old-fu-progress [load] · checks=16/16 changed=3 lost=0 filled=92 errors=0
+PASS 04-old-fu-progress [settle] · checks=15/15 death=none errors=0
+PASS 04-old-fu-progress [reload] · checks=15/15 stateLost=0 stateChanged=0 errors=0
+PASS 05-pre-g01 [load] · checks=11/11 changed=6 lost=0 filled=90 errors=0
+PASS 05-pre-g01 [settle] · checks=10/10 death=none errors=0
+PASS 05-pre-g01 [reload] · checks=10/10 stateLost=0 stateChanged=0 errors=0
+PASS 06-pre-g10 [load] · checks=25/25 changed=3 lost=0 filled=44 errors=0
+PASS 06-pre-g10 [settle] · checks=24/24 death=bound errors=0
+PASS 06-pre-g10 [reload] · checks=24/24 stateLost=0 stateChanged=0 errors=0
+
+合计：18 PASS / 0 FAIL（18 格）

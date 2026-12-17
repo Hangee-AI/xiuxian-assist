@@ -301,7 +301,7 @@ function goHome() {
       /* 老浏览器没有 postMessage 也不能把人卡在这里 */
     }
   } else {
-    location.href = './index.html';
+    location.href = './scenes.html?scene=realm';
   }
 }
 

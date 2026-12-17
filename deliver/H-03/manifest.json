@@ -1,0 +1,757 @@
+{
+  "card": "H-03",
+  "baseline": "4f134a1f58735b0f3002db6fda096687f83d3c23",
+  "branch": "deliver/H-03",
+  "date": "2026-12-17",
+  "direction": "修仙水墨 × 暗潮绘本 × 船长日志（dark-tide storybook × captain's logbook ink-wash）",
+  "palette_source": "docs/art/design-tokens-v2.json (H-01 bundle, not yet merged to main)",
+  "palette_hex": {
+    "bg.void": "#05070c",
+    "bg.ink": "#080c12",
+    "accent.qing-deep": "#1e3a38",
+    "accent.qing": "#4f7f78",
+    "accent.qing-hi": "#7fb3a8",
+    "accent.gold-deep": "#c9a86a",
+    "accent.gold": "#e8c98a",
+    "accent.lamp": "#e0b36a",
+    "accent.cinnabar": "#b23b32"
+  },
+  "tool": "local diffusion (PyTorch CPU + HuggingFace diffusers + LCM LoRA)",
+  "model": "DreamShaper-8 (Lykon/dreamshaper-8, license creativeml-openrail-m, fp16 weights, fp32 CPU load) + LCM LoRA (latent-consistency/lcm-lora-sdv1-5)",
+  "model_source": "hf-mirror.com/Lykon/dreamshaper-8 + hf-mirror.com/latent-consistency/lcm-lora-sdv1-5",
+  "model_license": "creativeml-openrail-m (commercial use permitted under OpenRAIL-M use restrictions)",
+  "lora_license": "MIT (latent-consistency/lcm-lora-sdv1-5)",
+  "generation_params": {
+    "steps": 6,
+    "guidance_scale": 1.5,
+    "scheduler": "LCMScheduler",
+    "native_size": "768x432",
+    "postprocess": "crop 8% border -> LANCZOS resize to card size -> token palette grade (gamma 1.00, blend 0.22) -> vignette 0.26 -> grain sigma 0.006 -> sharpen 1.10 -> PNG-8 256 colors"
+  },
+  "source_statement": "Generated locally on CPU with DreamShaper-8 + LCM LoRA (local diffusion, no web/stock images). Prompts in prompts.json; raw renders reproducible with gen-h03.py.",
+  "images": [
+    {
+      "id": "h03-gate",
+      "title_zh": "山门",
+      "file": "public/assets/scenes/gate-v3.png",
+      "card_path": "public/assets/scenes/gate-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1315958,
+      "sha256": "b62f803a2b90d23cafae5db52c668480fde3efaefe2d1f7920b37e88fe200027",
+      "card_jpg_bytes": 275399,
+      "card_jpg_sha256": "c0312b5cf24cbb516b5dde3845df5a2044ec7c94dcdae2c18e5f2a3b0d435eb7",
+      "seed": 4001,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 76.65,
+      "grade_sec": 0.86,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: stone paifang mountain gate on cloud sea, long bluestone stairway, glowing warm amber stone lanterns, dark pines. Deep teal ink-black night, antique gold, textured paper, mist, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/scenes/gate.jpg / assets/scenes/gate-v2.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "云海山门+长阶+暖灯石亭；山门位于右中，左侧暗部留 HUD；无字无水印"
+    },
+    {
+      "id": "h03-map",
+      "title_zh": "宗门舆图",
+      "file": "public/assets/scenes/sect-map-v3.png",
+      "card_path": "public/assets/scenes/sect-map-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1299506,
+      "sha256": "63b3810fcb398310185b4006a22d5d90737b6609c2fcaac53b7dddd66e4336d4",
+      "card_jpg_bytes": 332499,
+      "card_jpg_sha256": "e20ac0dfa5e765d6747ebcec183c18b48117eb3aeddbfa15c20268021345c0f3",
+      "seed": 4002,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 75.83,
+      "grade_sec": 0.8,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: bird's-eye painted map of a sacred mountain, sect plaza, library, alchemy house, sword mound, cave, tribulation peak, winding paths, tiny glowing lanterns. Deep teal ink-black, clouds, no text, no icons, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/scenes/sect-map-hi.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "圣山全景+盘山长阶路线（偏山水全景而非精确 2D 舆图，地点间留白可叠热点）；无字无图标"
+    },
+    {
+      "id": "h03-plaza",
+      "title_zh": "宗门广场",
+      "file": "public/assets/scenes/plaza-v3.png",
+      "card_path": "public/assets/scenes/plaza-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1238891,
+      "sha256": "0055aa3660947e72846c703d94967e35f543a67ac82500e284f9638a0e8634c9",
+      "card_jpg_bytes": 311869,
+      "card_jpg_sha256": "b8dfcd68699661a711154c0f3b417b75ab0f07f5cf0686efb6acf4566a71b203",
+      "seed": 4003,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 76.35,
+      "grade_sec": 0.85,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: circular bluestone mountain plaza, spirit-testing stone, wooden hall with red pillars, glowing warm amber lanterns, cloud sea beyond. Deep teal ink-black, antique gold, mist, textured paper, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/scenes/plaza.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "青石广场+朱柱牌楼/大殿+暖金灯笼+云海；主体居中；无字"
+    },
+    {
+      "id": "h03-library",
+      "title_zh": "藏经阁",
+      "file": "public/assets/scenes/library-v3.png",
+      "card_path": "public/assets/scenes/library-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1486495,
+      "sha256": "1e26d70437342eb72e9ca8dd22923a017284bf9c9ebc8e13b3a4844b153b7f70",
+      "card_jpg_bytes": 284227,
+      "card_jpg_sha256": "8ff32ba02566c12989cc9d5b20da539244360739ed0acc8156a4f49ab4a009c0",
+      "seed": 4004,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 75.9,
+      "grade_sec": 0.79,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: ancient scripture library, towering dark wooden shelves, bamboo scrolls, cold light shaft on reading desk, small glowing bronze lamp, dust motes. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/library.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "藏书阁深色书架+冷窗光+暖铜灯+案上空白书；书脊不可读；偏西洋书房但色调统一"
+    },
+    {
+      "id": "h03-forest",
+      "title_zh": "迷雾森林",
+      "file": "public/assets/scenes/forest-v3.png",
+      "card_path": "public/assets/scenes/forest-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1368006,
+      "sha256": "b4250e3b8095f52017f5c029995a4374cf052718205b1ca41499cd55bd0086b1",
+      "card_jpg_bytes": 286077,
+      "card_jpg_sha256": "bd8a4754fe6b92c1203206ba1c516e5800956027b24c88aa878695afbc4870e9",
+      "seed": 4005,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 80.03,
+      "grade_sec": 0.83,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: misty ancient pine forest, mossy trunks, narrow dirt path into fog, one distant glowing amber lamp, cold light shafts. Deep teal ink-black palette, textured paper, mist, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/forest.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "迷雾古松+土路+冷光柱；原图右下模型签名已由 8% 裁边去除；无字"
+    },
+    {
+      "id": "h03-alchemy",
+      "title_zh": "丹房",
+      "file": "public/assets/scenes/alchemy-v3.png",
+      "card_path": "public/assets/scenes/alchemy-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1377394,
+      "sha256": "ed4bd314a7feed2bf43795a42232c1883849342b75772e34b4dee50be9d607b4",
+      "card_jpg_bytes": 301638,
+      "card_jpg_sha256": "5a763522c450b7382c1d3fbc5e3f2c203694fc22aa7d7c4c09d01ad6734c7973",
+      "seed": 4006,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 73.76,
+      "grade_sec": 0.84,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: timber alchemy pavilion, bronze three-legged furnace with embers and white smoke, shelves of blank jars, drying herbs, cloud sea outside, glowing amber lamp. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/alchemy.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "半开放丹房+青铜丹炉余烬白烟+药架云海；罐标无字；无人物"
+    },
+    {
+      "id": "h03-realm",
+      "title_zh": "后山秘境",
+      "file": "public/assets/scenes/realm-v3.png",
+      "card_path": "public/assets/scenes/realm-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1396781,
+      "sha256": "7b4ae5c8fb5d3b9cb653c88e58a3a8f424afd3ae697fe427634d7bdd74f2a567",
+      "card_jpg_bytes": 267818,
+      "card_jpg_sha256": "725ddeeb1acc3c3cba227da557163becdabe0a448a8f258b15478a8fd15d9de3",
+      "seed": 4008,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 76.15,
+      "grade_sec": 0.83,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: hidden stone door in a cliff, abstract cloud carving, glowing teal seam, stone path, broken statues, shallow pool, hanging vines, waterfall mist. Deep teal ink-black, tiny amber lamp, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/realm.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "后山秘境洞窟+青绿幽光+水潭+藤蔓；无字无人物"
+    },
+    {
+      "id": "h03-tribulation",
+      "title_zh": "渡劫台",
+      "file": "public/assets/scenes/tribulation-v3.png",
+      "card_path": "public/assets/scenes/tribulation-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1210632,
+      "sha256": "7ed44ce058ed1f44eed3f606d9d0580f2bc02ca1e2f5afd1538ac4ad3ee4ee64",
+      "card_jpg_bytes": 268389,
+      "card_jpg_sha256": "08ebf3e79373aa8646744eb382616ecf77d886ad49d4edd55d01ad09748e803b",
+      "seed": 4209,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 77.75,
+      "grade_sec": 0.94,
+      "prompt": "Dark-tide ink-wash storybook, Chinese xianxia: empty circular stone altar on mountain summit, carved concentric rings on floor, broken stone pillars, iron chains, dark teal storm clouds, faint lightning, warm gold rim light, sea of clouds below. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution, person, figure, human, silhouette, mage, statue, arch gate, ocean, moon, sun, lighthouse",
+      "fallback": "assets/scenes/tribulation.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "孤峰圆形石台+石塔+深青雷云+云海（seed 4209 重抽去掉人物）；无字无人物"
+    },
+    {
+      "id": "h03-fu",
+      "title_zh": "符山 · 朱砂崖",
+      "file": "public/assets/scenes/fu-v3.png",
+      "card_path": "public/assets/scenes/fu-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 973499,
+      "sha256": "ab86fd322b3b320574cb0f1de9358792b2164d8d830478b47958be1df8216ecb",
+      "card_jpg_bytes": 288753,
+      "card_jpg_sha256": "257df55bee6fe8e1054e3fb1b80c35697c140b795c9942d3f6b08b039289e7d6",
+      "seed": 4210,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 78.42,
+      "grade_sec": 0.89,
+      "prompt": "Dark-tide ink-wash storybook, Chinese xianxia: a huge cinnabar-red cliff wall, rough stone ledge lower right holding yellow paper sheets, bamboo brush, small clay dish of red powder, wind lifting paper, misty teal mountains and cloud sea below. Deep teal ink-black, tiny cinnabar red, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution, book, notebook, sketchbook, open book, pages, diorama, miniature, box, model, tray, white background, frame, border, text, letters, people, person",
+      "fallback": "assets/pano/fu.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "朱砂红峰+山脚小镇+青绿群山（未出石案/符纸细节，按「符山·朱砂崖」场景入库）；无书无字；按 item crop_frac=0.11 去边"
+    },
+    {
+      "id": "h03-zhen",
+      "title_zh": "阵眼 · 旧阵窟",
+      "file": "public/assets/scenes/zhen-v3.png",
+      "card_path": "public/assets/scenes/zhen-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1570020,
+      "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7",
+      "card_jpg_bytes": 270848,
+      "card_jpg_sha256": "5c30d36d1f3bef8c41afba8518267b4973ace786c9ec6d48c32faa6a4c37165f",
+      "seed": 4011,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 77.46,
+      "grade_sec": 0.83,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: circular old array cavern, crack in roof, cold light beam on stone floor carved with ancient geometric array, low stone platform, dust motes. Deep teal-grey ink-black, antique gold glints, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/zhen.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "圆形旧阵窟+顶缝冷光+低石台（地面几何阵纹未明显刻出，色调/安全区通过）；无字无人物"
+    },
+    {
+      "id": "h03-shop",
+      "title_zh": "百宝阁",
+      "file": "public/assets/scenes/shop-v3.png",
+      "card_path": "public/assets/scenes/shop-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1473347,
+      "sha256": "11e42cb82631c2488c9960d7adb1de1669f0cc6d6879361bf2ada7bfcc78b4ca",
+      "card_jpg_bytes": 264494,
+      "card_jpg_sha256": "d2a8a2ea052fa28ebddefb536987daa9444f93c8dd35733c80de7579ab997148",
+      "seed": 4012,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 76.02,
+      "grade_sec": 0.82,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: sect treasure pavilion interior, dark wooden shelves of plain boxes and vases, heavy counter with abacus and glowing bronze lamp, warm paper lantern, night mountain through window. Deep teal ink-black, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/shop.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "百宝阁室内+木架素盒+柜台铜灯纸灯+夜窗；标签无字；无人物"
+    },
+    {
+      "id": "h03-cave",
+      "title_zh": "洞府",
+      "file": "public/assets/scenes/cave-v3.png",
+      "card_path": "public/assets/scenes/cave-v3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1260795,
+      "sha256": "bf2e77261cf6f5b0b6e98a54a3f7ab4f43bd5df54d9bf2102936d5fe77d367ef",
+      "card_jpg_bytes": 298898,
+      "card_jpg_sha256": "519b47e1bb529f160b385d95f73c0659e09ac2ba7567a00a0d7f361ba4b1bb82",
+      "seed": 4013,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 76.14,
+      "grade_sec": 0.88,
+      "prompt": "Dark-tide storybook ink-wash illustration, captain's log sketchbook, Chinese xianxia: small stone cave dwelling, rough blue-grey walls, straw meditation mat, low glowing bronze lamp, wooden rack with plain jars and blank scroll, cave mouth to teal mountains and dawn mist. Deep teal ink-black, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution",
+      "fallback": "assets/pano/cave.jpg",
+      "keyart": false,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "洞府石室+铜灯+陶罐木架+洞外青绿山雾；地面卷册无字；安静留白"
+    },
+    {
+      "id": "h03-keyart-a",
+      "title_zh": "标题 keyart A · 山门云阶",
+      "file": "public/assets/scenes/keyart-v3-a.png",
+      "card_path": "public/assets/scenes/keyart-v3-a.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2166315,
+      "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4",
+      "card_jpg_bytes": 461926,
+      "card_jpg_sha256": "8cfdc605e5a6f7938b29d1326c47b78e59ab2a903b9f595cfacff352fe9f2103",
+      "seed": 4114,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 78.29,
+      "grade_sec": 1.77,
+      "prompt": "Dark-tide storybook ink-wash, captain's log sketchbook, Chinese xianxia: wide panorama, a small stone paifang mountain gate on the far right, long bluestone stairway through cloud sea, warm amber lanterns, pines, the entire left half is empty dark misty mountains. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution, centered building, large temple, left-side building",
+      "fallback": "assets/scenes/gate-v2.jpg",
+      "keyart": true,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "山门云阶夜景+月+层峦；原图底部伪字与边框已由 8% 裁边去除；左 40% 后处理压暗留标题/菜单"
+    },
+    {
+      "id": "h03-keyart-b",
+      "title_zh": "标题 keyart B · 残卷命簿",
+      "file": "public/assets/scenes/keyart-v3-b.png",
+      "card_path": "public/assets/scenes/keyart-v3-b.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2155462,
+      "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0",
+      "card_jpg_bytes": 411781,
+      "card_jpg_sha256": "44efadcfb7db090d160f7e67b583facb46b057b11dbe50623adfab640734f57e",
+      "seed": 4315,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 77.45,
+      "grade_sec": 1.77,
+      "prompt": "Dark-tide storybook ink-wash, Chinese xianxia: a closed thick blank journal wrapped in dark red silk thread on a dark wooden desk at right, a bronze oil lamp glowing warm amber, inkstone and brush, teal mist behind; the entire left half is empty dark teal mist. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution, open book, open pages, pages, white paper, text, letters, words, lines, writing, handwriting, printed, calligraphy, signature, watermark, white background, bowl",
+      "fallback": "assets/scenes/gate-v2.jpg",
+      "keyart": true,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "残卷命簿+铜灯+青瓷罐+茶盏+搁笔；书页为空白横线无可读字（重抽 seed 4315 去掉正文）；左 40% 深暗留白；写实静物与绘本感略偏，但作为 keyart B 可用"
+    },
+    {
+      "id": "h03-keyart-c",
+      "title_zh": "标题 keyart C · 孤峰渡劫台",
+      "file": "public/assets/scenes/keyart-v3-c.png",
+      "card_path": "public/assets/scenes/keyart-v3-c.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2120519,
+      "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d",
+      "card_jpg_bytes": 436315,
+      "card_jpg_sha256": "0543119a7c78ff17455dcd9a6be72c77218c09b2fb526474e53f98cfc4886c0b",
+      "seed": 4116,
+      "steps": 6,
+      "guidance_scale": 1.5,
+      "scheduler": "LCMScheduler (LCM LoRA fused)",
+      "elapsed_sec": 78.95,
+      "grade_sec": 1.51,
+      "prompt": "Dark-tide storybook ink-wash, captain's log sketchbook, Chinese xianxia: a circular carved stone altar on a lone peak far right above cloud sea, broken pillars, chains, storm clouds, lightning, warm gold rim light, the entire left half is empty dark misty clouds. Deep teal ink-black, antique gold, no text, no people",
+      "negative_prompt": "text, letters, words, chinese characters, calligraphy, fake glyphs, plaque writing, book text, seal, stamp, watermark, logo, signature, UI, border, frame, people, modern buildings, neon purple, oversaturated gold, HDR, blurry, low resolution, left-side island, lighthouse, centered altar, light on left",
+      "fallback": "assets/scenes/gate-v2.jpg",
+      "keyart": true,
+      "status": "admitted",
+      "checklist": {
+        "no_text": true,
+        "no_watermark": true,
+        "dimensions_ok": true,
+        "palette_ok": true,
+        "composition_ok": true,
+        "hud_safe_ok": true,
+        "clarity_ok": true
+      },
+      "note": "孤峰+雷云+青绿群山；左半云雾压暗留白；无字无人物（seed 4116 重抽去掉签名与边框）"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "h03-sword",
+      "title_zh": "剑冢",
+      "file": "deliver/H-03/candidates/h03-sword-v3-candidate.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1425663,
+      "sha256": "071db8afabcbcd7d8f24bb87eadce06dab5ffeb2558587ef0cb222cfc95da722",
+      "seed": 4307,
+      "elapsed_sec": 79.24,
+      "prompt": "Dark-tide storybook ink-wash, Chinese xianxia: close-up of twenty old iron swords stabbed into dry cracked earth, rusted blades, faded red cloth on hilts, a flat stone stele slab behind, dark cave wall background, cold light from above. Deep teal ink-black, no text, no people",
+      "status": "candidate-not-admitted",
+      "note": "候选-未入库：4 次重抽（seeds 4007/4107/4207/4307）均未稳定出「数十古剑插地+剑碑」主体（多为山峰/土丘裂地）；文件留 deliver/H-03/candidates/，正式清单不含；旧图回退 assets/pano/sword.jpg"
+    }
+  ],
+  "files": [
+    {
+      "path": "deliver/H-03/prompts.json",
+      "bytes": 18656,
+      "sha256": "494501d57fe1f998bd8661d7cac395ac0d6a524bbcfb010558e33decd4568f01"
+    },
+    {
+      "path": "deliver/H-03/gen-h03.py",
+      "bytes": 14197,
+      "sha256": "a6f0eeeb0309023ac940c2cdfd91e1ccfb14d3c88b6f6bbbbf465baac0a85728"
+    },
+    {
+      "path": "deliver/H-03/run-log.json",
+      "bytes": 38067,
+      "sha256": "fa5bd2245cf7982d315f7e1122c9bfb1f7e366198086d21de07297d80d9c24bb"
+    },
+    {
+      "path": "deliver/H-03/build-manifest.py",
+      "bytes": 4453,
+      "sha256": "3fef19e43024e53ebc534548a88f380950551b391f858437f0f2eef1907e3548"
+    },
+    {
+      "path": "deliver/H-03/check-h03.py",
+      "bytes": 8015,
+      "sha256": "3dd9680ba801687d8e697bf1560695de29e904bbaf1d7372498a7639251f70c5"
+    },
+    {
+      "path": "deliver/H-03/selection.json",
+      "bytes": 6507,
+      "sha256": "8065cc053f923479925ed602e7c9bd481aeb9124ba029a04e7e11098890c62fd"
+    },
+    {
+      "path": "deliver/H-03/contact-sheet.png",
+      "bytes": 2614293,
+      "sha256": "970664206565d93d42ca8f209d1445d5c1ff3e4d5058b7bbb61f21eb7e7b47c1"
+    },
+    {
+      "path": "deliver/H-03/fill-docs.py",
+      "bytes": 4349,
+      "sha256": "3f1a6ab4c23f6fa5022bf6bf22d85a68429fcb846bf9de4ad21e8f457774588d"
+    },
+    {
+      "path": "docs/art/H-03-scenes-refresh.md",
+      "bytes": 40536,
+      "sha256": "f6c0fb99f4b1f87fd1cfcf0f3449e724ae5b1d36fdf1a2c26e03a05e04124956"
+    },
+    {
+      "path": "docs/handoff/REPORT_H-03.md",
+      "bytes": 13652,
+      "sha256": "6a64a2c7e32f0ef3f20eec9f7120c94197d2a934d6e13c56a6f6bf6ee9e43df2"
+    },
+    {
+      "path": "public/assets/scenes/gate-v3.png",
+      "bytes": 1315958,
+      "sha256": "b62f803a2b90d23cafae5db52c668480fde3efaefe2d1f7920b37e88fe200027"
+    },
+    {
+      "path": "public/assets/scenes/sect-map-v3.png",
+      "bytes": 1299506,
+      "sha256": "63b3810fcb398310185b4006a22d5d90737b6609c2fcaac53b7dddd66e4336d4"
+    },
+    {
+      "path": "public/assets/scenes/plaza-v3.png",
+      "bytes": 1238891,
+      "sha256": "0055aa3660947e72846c703d94967e35f543a67ac82500e284f9638a0e8634c9"
+    },
+    {
+      "path": "public/assets/scenes/library-v3.png",
+      "bytes": 1486495,
+      "sha256": "1e26d70437342eb72e9ca8dd22923a017284bf9c9ebc8e13b3a4844b153b7f70"
+    },
+    {
+      "path": "public/assets/scenes/forest-v3.png",
+      "bytes": 1368006,
+      "sha256": "b4250e3b8095f52017f5c029995a4374cf052718205b1ca41499cd55bd0086b1"
+    },
+    {
+      "path": "public/assets/scenes/alchemy-v3.png",
+      "bytes": 1377394,
+      "sha256": "ed4bd314a7feed2bf43795a42232c1883849342b75772e34b4dee50be9d607b4"
+    },
+    {
+      "path": "deliver/H-03/candidates/h03-sword-v3-candidate.png",
+      "bytes": 1425663,
+      "sha256": "071db8afabcbcd7d8f24bb87eadce06dab5ffeb2558587ef0cb222cfc95da722"
+    },
+    {
+      "path": "public/assets/scenes/realm-v3.png",
+      "bytes": 1396781,
+      "sha256": "7b4ae5c8fb5d3b9cb653c88e58a3a8f424afd3ae697fe427634d7bdd74f2a567"
+    },
+    {
+      "path": "public/assets/scenes/tribulation-v3.png",
+      "bytes": 1210632,
+      "sha256": "7ed44ce058ed1f44eed3f606d9d0580f2bc02ca1e2f5afd1538ac4ad3ee4ee64"
+    },
+    {
+      "path": "public/assets/scenes/fu-v3.png",
+      "bytes": 973499,
+      "sha256": "ab86fd322b3b320574cb0f1de9358792b2164d8d830478b47958be1df8216ecb"
+    },
+    {
+      "path": "public/assets/scenes/zhen-v3.png",
+      "bytes": 1570020,
+      "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7"
+    },
+    {
+      "path": "public/assets/scenes/shop-v3.png",
+      "bytes": 1473347,
+      "sha256": "11e42cb82631c2488c9960d7adb1de1669f0cc6d6879361bf2ada7bfcc78b4ca"
+    },
+    {
+      "path": "public/assets/scenes/cave-v3.png",
+      "bytes": 1260795,
+      "sha256": "bf2e77261cf6f5b0b6e98a54a3f7ab4f43bd5df54d9bf2102936d5fe77d367ef"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-a.png",
+      "bytes": 2166315,
+      "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-b.png",
+      "bytes": 2155462,
+      "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-c.png",
+      "bytes": 2120519,
+      "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d"
+    },
+    {
+      "path": "public/assets/scenes/gate-v3.jpg",
+      "bytes": 275399,
+      "sha256": "c0312b5cf24cbb516b5dde3845df5a2044ec7c94dcdae2c18e5f2a3b0d435eb7"
+    },
+    {
+      "path": "public/assets/scenes/sect-map-v3.jpg",
+      "bytes": 332499,
+      "sha256": "e20ac0dfa5e765d6747ebcec183c18b48117eb3aeddbfa15c20268021345c0f3"
+    },
+    {
+      "path": "public/assets/scenes/plaza-v3.jpg",
+      "bytes": 311869,
+      "sha256": "b8dfcd68699661a711154c0f3b417b75ab0f07f5cf0686efb6acf4566a71b203"
+    },
+    {
+      "path": "public/assets/scenes/library-v3.jpg",
+      "bytes": 284227,
+      "sha256": "8ff32ba02566c12989cc9d5b20da539244360739ed0acc8156a4f49ab4a009c0"
+    },
+    {
+      "path": "public/assets/scenes/forest-v3.jpg",
+      "bytes": 286077,
+      "sha256": "bd8a4754fe6b92c1203206ba1c516e5800956027b24c88aa878695afbc4870e9"
+    },
+    {
+      "path": "public/assets/scenes/alchemy-v3.jpg",
+      "bytes": 301638,
+      "sha256": "5a763522c450b7382c1d3fbc5e3f2c203694fc22aa7d7c4c09d01ad6734c7973"
+    },
+    {
+      "path": "deliver/H-03/candidates/h03-sword-v3-candidate.jpg",
+      "bytes": 351210,
+      "sha256": "69b31fcc26c9ee3db6dad63b216b58018e0ce4e01faa76cc49af8912e07ac8e6"
+    },
+    {
+      "path": "public/assets/scenes/realm-v3.jpg",
+      "bytes": 267818,
+      "sha256": "725ddeeb1acc3c3cba227da557163becdabe0a448a8f258b15478a8fd15d9de3"
+    },
+    {
+      "path": "public/assets/scenes/tribulation-v3.jpg",
+      "bytes": 268389,
+      "sha256": "08ebf3e79373aa8646744eb382616ecf77d886ad49d4edd55d01ad09748e803b"
+    },
+    {
+      "path": "public/assets/scenes/fu-v3.jpg",
+      "bytes": 288753,
+      "sha256": "257df55bee6fe8e1054e3fb1b80c35697c140b795c9942d3f6b08b039289e7d6"
+    },
+    {
+      "path": "public/assets/scenes/zhen-v3.jpg",
+      "bytes": 270848,
+      "sha256": "5c30d36d1f3bef8c41afba8518267b4973ace786c9ec6d48c32faa6a4c37165f"
+    },
+    {
+      "path": "public/assets/scenes/shop-v3.jpg",
+      "bytes": 264494,
+      "sha256": "d2a8a2ea052fa28ebddefb536987daa9444f93c8dd35733c80de7579ab997148"
+    },
+    {
+      "path": "public/assets/scenes/cave-v3.jpg",
+      "bytes": 298898,
+      "sha256": "519b47e1bb529f160b385d95f73c0659e09ac2ba7567a00a0d7f361ba4b1bb82"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-a.jpg",
+      "bytes": 461926,
+      "sha256": "8cfdc605e5a6f7938b29d1326c47b78e59ab2a903b9f595cfacff352fe9f2103"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-b.jpg",
+      "bytes": 411781,
+      "sha256": "44efadcfb7db090d160f7e67b583facb46b057b11dbe50623adfab640734f57e"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-c.jpg",
+      "bytes": 436315,
+      "sha256": "0543119a7c78ff17455dcd9a6be72c77218c09b2fb526474e53f98cfc4886c0b"
+    }
+  ]
+}

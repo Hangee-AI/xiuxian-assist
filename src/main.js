@@ -3,6 +3,10 @@ import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
 import { installDiag } from './diag.js';
 installDiag();
+import { LEGAL_CONFIG, LEGAL_PLACEHOLDER } from './legal-config.js';
+import {
+  escapeLegalHtml, legalPanelHtml, bindLegalPanel, mountTitleLegal,
+} from './legal.js';
 
 /* ------------------------------------------------------------------ *
  *  灵墟 · 标题页
@@ -12,9 +16,11 @@ installDiag();
 
 import {
   SAVE_KEY as KEY, migrateSave, flushSaveFromDisk,
-  recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave,
+  recoverSaveIfNeeded, parseSaveJSON, exportSaveText, tryWriteSave, backupCurrentSave, mergeSidecars,
 } from './save-keys.js';
 import { createSaveDesk } from './saves.js';
+import { readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
+import { sfx as playSfx } from './audio.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
 import {
   QUALITY_NAMES, TEXT_SCALES, textScaleName, readSettings, writeSettings,
@@ -23,6 +29,8 @@ import {
   findKeyConflict, DIGIT_COUNT,
 } from './settings.js';
 const REALM_NAMES = ['练气', '筑基', '金丹', '元婴', '化神'];
+/* J-00E：标题页首次提示单独记在小键里，不碰主存档 lingxu.save.v1。 */
+const YUJIAN_HINT_KEY = 'lingxu.hint.yujian.v1';
 
 const panelRoot = document.getElementById('panel-root');
 const introEl = document.getElementById('intro');
@@ -212,6 +220,7 @@ function openTransfer(mode) {
         try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
         const w = tryWriteSave(parsed.data);
         if (!w.ok) { toast('写不进浏览器存储，可能是隐私模式或空间不足'); return; }
+        mergeSidecars(parsed.sidecars, parsed.data);
         toast('命簿接上了');
         setTimeout(() => location.reload(), 420);
       };
@@ -350,6 +359,7 @@ function openSaves() {
 
 function openSettings() {
   const st = readSettings();
+  const ap = readAudioPrefs();
   const toggle = (k, on) =>
     `<button class="btn ${on ? 'gold' : 'ghost'} set-toggle" data-toggle="${k}" type="button">${on ? '开' : '关'}</button>`;
 
@@ -357,6 +367,16 @@ function openSettings() {
     title: '设置',
     body: `
       <div class="set-rows">
+        <div class="set-row" style="display:block">
+          <div><span class="sr-name">合规与授权</span><span class="sr-note">适龄提示 ${escapeLegalHtml(LEGAL_CONFIG.age.badge)} · 健康游戏忠告 · 用户协议 · 隐私政策 · 第三方素材与字体授权</span></div>
+          <div class="legal-btn-row">
+            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+          </div>
+        </div>
         <div class="set-row">
           <div><span class="sr-name">音效</span><span class="sr-note">面板、结算与剑狱的合成音</span></div>
           ${toggle('sound', st.sound)}
@@ -374,8 +394,12 @@ function openSettings() {
           <input class="set-range" type="range" min="0" max="100" step="5" value="${Number(st.musicVolume) || 0}" id="set-music-volume" />
         </div>
         <div class="set-row">
-          <div><span class="sr-name">音效音量 · ${st.sfxVolume}%</span><span class="sr-note">合成音、旁白与环境声</span></div>
-          <input class="set-range" type="range" min="0" max="100" step="5" value="${Number(st.sfxVolume) || 0}" id="set-sfx-volume" />
+          <div><span class="sr-name">音效音量 · ${ap.volume}%</span><span class="sr-note">程序化音景；独立存 lingxu.audio.v1，默认 60</span></div>
+          <input class="set-range" type="range" min="0" max="100" step="1" value="${ap.volume}" id="set-sfx-volume" />
+        </div>
+        <div class="set-row">
+          <div><span class="sr-name">静音 · ${ap.muted ? '开' : '关'}</span><span class="sr-note">一键收掉全部合成音</span></div>
+          <button class="btn ${ap.muted ? 'gold' : 'ghost'} set-toggle" data-audio-mute type="button">${ap.muted ? '开' : '关'}</button>
         </div>
         <div class="set-row">
           <div><span class="sr-name">字号 · ${textScaleName(st.textScale)}</span><span class="sr-note">标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局</span></div>
@@ -439,7 +463,6 @@ function openSettings() {
       const RANGES = [
         ['#set-volume', 'volume', '总音量'],
         ['#set-music-volume', 'musicVolume', '音乐音量'],
-        ['#set-sfx-volume', 'sfxVolume', '音效音量'],
       ];
       RANGES.forEach(([sel, key, name]) => {
         const range = body.querySelector(sel);
@@ -450,6 +473,29 @@ function openSettings() {
           const label = range.closest('.set-row')?.querySelector('.sr-name');
           if (label) label.textContent = `${name} · ${s[key]}%`;
         });
+      });
+
+      /* H-06：音效音量单独走 lingxu.audio.v1，松手试听一声，不碰设置 / 命簿。 */
+      const sfxRange = body.querySelector('#set-sfx-volume');
+      sfxRange?.addEventListener('input', () => {
+        const p = saveAudioPrefs({ volume: Math.max(0, Math.min(100, Number(sfxRange.value) || 0)) });
+        const label = sfxRange.closest('.set-row')?.querySelector('.sr-name');
+        if (label) label.textContent = `音效音量 · ${p.volume}%`;
+      });
+      sfxRange?.addEventListener('change', () => playSfx('card_pick', true));
+      body.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
+        const p = readAudioPrefs();
+        const next = saveAudioPrefs({ muted: !p.muted });
+        const btn = body.querySelector('[data-audio-mute]');
+        if (btn) {
+          btn.classList.toggle('gold', next.muted);
+          btn.classList.toggle('ghost', !next.muted);
+          btn.textContent = next.muted ? '开' : '关';
+        }
+        const row = btn?.closest('.set-row');
+        const label = row?.querySelector('.sr-name');
+        if (label) label.textContent = `静音 · ${next.muted ? '开' : '关'}`;
+        if (!next.muted) playSfx('card_pick', true);
       });
 
       body.querySelectorAll('[data-scale]').forEach((b) => {
@@ -578,24 +624,65 @@ function openSettings() {
   });
 }
 
+/* ---------------------------- 合规与授权 ---------------------------- */
+function legalField(value) {
+  const esc = escapeLegalHtml(value);
+  return value === LEGAL_PLACEHOLDER ? `<span class="legal-todo">${esc}</span>` : esc;
+}
+
+function openLegal(tab = 'age') {
+  showPanel({
+    title: '合规与授权',
+    wide: true,
+    cls: 'legal-panel',
+    body: legalPanelHtml(tab),
+    mount(body) { bindLegalPanel(body); },
+  });
+}
+
 /* ---------------------------- 说明 ---------------------------- */
 /* 买断制网页游戏，说明书只讲三件常被问的事：存哪里、会不会上传、多大的孩子能玩。 */
-function openAbout() {
+function openAbout(opts = {}) {
+  const appendixOpen = !!(opts && opts.appendix);
+  const age = LEGAL_CONFIG.age;
+  const op = LEGAL_CONFIG.operator;
   showPanel({
     title: '说明',
     body: `
       <div class="set-rows">
-        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 v1.0</span></div></div>
+        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 ${escapeLegalHtml(LEGAL_CONFIG.version)} · 制作：${escapeLegalHtml(LEGAL_CONFIG.maker)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">存档</span><span class="sr-note">只写在本机浏览器，不上传。换设备或清缓存前，去「命簿 → 带走命簿」存一份 JSON，到新设备「接回命簿」。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">含打斗、生死与旧伤情节，建议十二岁以上。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">标题页「后山秘境」与游戏内「更多 → 后山秘境」：后山五处实景（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵）由代码现场搭出，和命簿共用同一份存档；每一处看过的景都记进同一本账。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」；完整说明见「隐私政策」。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
+        <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」与「剑狱残卷」收在本页附录，共用本机进度、不动命簿。</span></div></div>
+        <div class="set-row" style="display:block">
+          <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
+          <div class="legal-btn-row">
+            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+          </div>
+        </div>
+        <div class="set-row" style="display:block">
+          <details class="about-appendix"${appendixOpen ? ' open' : ''}>
+            <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">云游 · 御剑与剑狱残卷保留直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
+            <div class="about-links">
+              <a class="btn ghost" id="about-yujian" href="./yujian.html">云游 · 御剑（附录）</a>
+              <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
+            </div>
+            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可进后山秘境；剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）；二者进度分开记在本机，不动命簿。风回原仅保留直达 <code>./petal2d.html</code>。</p>
+          </details>
+        </div>
       </div>
       <p class="set-note">页面打不开、图不出来，先按 Ctrl+F5 强刷一次；多数是浏览器留了旧缓存。</p>`,
   });
 }
 
 function openCredits() {
+  const op = LEGAL_CONFIG.operator;
   showPanel({
     title: '制作名单',
     cls: 'credits-panel',
@@ -604,12 +691,19 @@ function openCredits() {
         <div class="cr-mark">灵墟</div>
         <p class="cr-sub">一世一簿 · 因果自记</p>
         <div class="cr-rows">
-          <div><span>制作</span><b>灵墟项目组</b></div>
-          <div><span>引擎</span><b>原生 JS · three.js（后山秘境、剑狱）</b></div>
-          <div><span>场景</span><b>山门 · 舆图 · 后山秘境 · 心渊 · 剑狱 · 烬灯</b></div>
+          <div><span>制作</span><b>${escapeLegalHtml(LEGAL_CONFIG.maker)}</b></div>
+          <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
+          <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
+          <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
+          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
+        <div class="legal-btn-row">
+          <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方素材与字体授权</button>
+          <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+          <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+        </div>
       </div>`,
   });
 }
@@ -743,6 +837,24 @@ function startFirstRun() {
   }, 200);
 }
 
+/* J-00E：首次进标题页提示一次「云游 · 御剑」已在附录；关掉或下次进入都不再出现。 */
+function setupYujianHint() {
+  const hint = document.getElementById('title-yujian-hint');
+  if (!hint) return;
+  let seen = false;
+  try { seen = !!localStorage.getItem(YUJIAN_HINT_KEY); } catch { /* 隐私模式按首次处理 */ }
+  if (seen) return;
+  hint.hidden = false;
+  try { localStorage.setItem(YUJIAN_HINT_KEY, '1'); } catch { /* 写不进就只在本页提示 */ }
+  document.getElementById('title-yujian-open')?.addEventListener('click', () => {
+    hint.hidden = true;
+    openAbout({ appendix: true });
+  });
+  document.getElementById('title-yujian-close')?.addEventListener('click', () => {
+    hint.hidden = true;
+  });
+}
+
 /* ---------------------------- 启动 ---------------------------- */
 function boot() {
   const bootSettings = readSettings();
@@ -802,15 +914,8 @@ function boot() {
     startFirstRun();
   });
 
-  /* 剑狱已迁出后山秘境，作为标题页就能进的独立 2D 模式；
+  /* 剑狱已降级为独立附录：不在标题页主入口露出，只有「说明 → 附录」与直达 URL 可进；
      剑狱自己的 lx_meta 与试炼印记照常记录，离开时可回到本页。 */
-  document.getElementById('menu-dungeon')?.addEventListener('click', () => {
-    introEl?.classList.add('gone');
-    flushSaveFromDisk();
-    window.setTimeout(() => {
-      location.href = './dungeon.html?from=index';
-    }, 380);
-  });
   /* 后山秘境：纯代码程序化的五处实景，独立成页；与主游戏共用同一份命簿。 */
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
     introEl?.classList.add('gone');
@@ -822,8 +927,25 @@ function boot() {
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
   document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
-  document.getElementById('menu-about')?.addEventListener('click', openAbout);
+  document.getElementById('menu-about')?.addEventListener('click', () => openAbout());
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
+  /* H-06：标题页按钮轻点；首次真实手势才由 audio.js 建 AudioContext */
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn || btn.disabled) return;
+    playSfx('click');
+  });
+  setupYujianHint();
+
+  /* K-20R：适龄徽标 / 健康游戏忠告横幅 / 所有 [data-legal-open] 入口
+     统一打开同一个「合规与授权」面板；关闭后可从徽标、页脚、设置、说明再次打开。 */
+  mountTitleLegal({ onOpen: openLegal });
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-legal-open]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    openLegal(btn.dataset.legalOpen || 'age');
+  });
 
   let autostart = false;
   try {
