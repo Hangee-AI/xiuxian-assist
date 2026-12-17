@@ -381,7 +381,7 @@ exit=128
 
 - `git ls-remote origin refs/heads/deliver/GATE-040` 原始输出：**空**（远端无此分支；本沙箱无 GitHub 写凭证）。
 - 回退交付（bundle + 补丁，供 lead/用户落地）：
-  - bundle：`/workspace/GATE-040/deliver-GATE-040.bundle`（base `1b4129572ae74523905ade29e45b7f68189b0ee3`；含本分支全部提交；`git bundle list-heads` 见 `evidence/delivery.txt`）
+  - bundle：`/workspace/GATE-040/deliver-GATE-040.bundle`（base `1b4129572ae74523905ade29e45b7f68189b0ee3`；含本分支全部提交；`git bundle list-heads` 与最终 HEAD 见 `/workspace/GATE-040/delivery.txt`）
   - 补丁：`/workspace/GATE-040/patches/*.patch`（`git format-patch 1b4129572ae74523905ade29e45b7f68189b0ee3..deliver/GATE-040`）
   - 落地命令：`git fetch /workspace/GATE-040/deliver-GATE-040.bundle deliver/GATE-040:deliver/GATE-040`
-- 说明：本段为推送失败后的回填提交；最终本地 HEAD 为 `git rev-parse HEAD`（见 `evidence/delivery.txt`），远端未变（`lingxu/integration` 仍为 `1b41295…`，`main` 仍为 `61f6ba9…`）。
+- 说明：本段为推送失败后的回填提交；最终本地 HEAD 与 bundle 头以 `/workspace/GATE-040/delivery.txt` 的 `git rev-parse HEAD` / `git bundle list-heads` 输出为准，远端未变（`lingxu/integration` 仍为 `1b41295…`，`main` 仍为 `61f6ba9…`）。
