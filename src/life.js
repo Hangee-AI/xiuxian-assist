@@ -5492,9 +5492,10 @@ export function ledgerEventFor(state, sceneId) {
 
 /* 因果的开头不能全靠抽签。一世里一条账都开不了头，账本就是空的，
  * 后面「到期、回响、了结」三套东西全没处落。
- * 二十四周岁起，每三年一定摆一件开头在面前；全部见过就停。
+ * 十八周岁起（进山门后前三年内）必摆第一件开头在面前，之后每三年一件；全部见过就停。
  * 间隔从七年收到三年，是因为四十二条链排在一条队里：五年的队排到最后
  * 一条要两百多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
+ * 第一件提前到 18 岁，是 W5-V 走查 P0-2：原来 22 岁起，玩家前三年看不到账本。
  * 只借一次抽卡位：同一年给了这一条，就不再给第二条。 */
 export const LEDGER_OPENER_GAP = 3;
 export function ledgerOpenerFor(state, sceneId) {
@@ -5506,7 +5507,7 @@ export function ledgerOpenerFor(state, sceneId) {
   // 全堵在门口（A-17 实测：开链 20 条后，新的链开头到 100 岁后才露头）。
   // 手上未了结的账先压到 8 笔以内，再开新的。
   if ((l.ledger || []).length >= 8) return null;
-  const due = 22 + seenN * LEDGER_OPENER_GAP;
+  const due = 18 + seenN * LEDGER_OPENER_GAP;
   if (l.year < due) return null;
   if (l.openerAt === l.year) return null;
   // 只看下限：高境界一年顶五年，一次远行就可能跨过原卡的年龄上限。
@@ -5516,9 +5517,10 @@ export function ledgerOpenerFor(state, sceneId) {
     (!e.ageMin || l.year >= e.ageMin)
   );
   if (!open.length) return null;
-  // 先给「这一场地方正好」的那条；过了两年还没碰上，就哪儿都算数
+  // 先给「这一场地方正好」的那条；之后过了两年还没碰上，就哪儿都算数。
+  // 第一件（seenN=0）不放开地点：18 岁只有三条开头够岁数，按当前场景先给对应的那条。
   const fit = open.filter((e) =>
-    e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId || l.year >= due + 2);
+    e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId || (seenN > 0 && l.year >= due + 2));
   const sorted = fit.length ? fit : open;
   // 固定队首会让每一世都只看见同一条前缀，42 条链里后 20 条永远轮不到
   // （A-17：22 条一次未见、首见 132–195 岁）。前三条仍按地方给，保住
@@ -5714,6 +5716,14 @@ export function drawEvent(state, sceneId, force = false) {
     l.evCount += 1;
     l.lastEv = l.year;
     return ORIGIN_PICK;
+  }
+
+  // 0.01) 第一笔账：进山门后前三年内必有一次开链机会（W5-V P0-2）。
+  //       最早的开头卡 18 岁起；排在 18 岁立愿之前，免得被必答卡挤到二十多岁。
+  //       只提前第一次，后续仍由 0.66 的账本排期负责。
+  if (l.year >= 18 && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
+    const firstOpen = ledgerOpenerFor(state, sceneId);
+    if (firstOpen) return firstOpen;
   }
 
   // 0) 此生所求：十八岁那年只问一次，先于择路与主线。
