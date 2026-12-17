@@ -1,4 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 0.3.0 全量上线 + 发布踩坑（2026-12-17 09:47，lead）
+
+- 0.3.0 已上线（线上标题 v0.3.0，hash index-CzhXYK_N.js / index-CPny9rXW.css）：`/yujian`（云游 3D 御剑 J-00）、`/shijing`（后山五景 H-05）、`/petal2d`、`/dungeon`、主游戏 0.3.0 全量；`release-check` **33/33 全部通过**。
+- 线上发布树（xiuxian-little-game-.git main）= `cda890d`；镜像源 main/assist = `834a5e6`；私有源 assist 推送仍 403/挂起，不阻塞。
+- 本轮发布四个坑（团队助手/lead 以后都要注意）：
+  1. `publish.sh` [5/5] 根目录拷贝循环原来漏了 `yujian.html yujian.js` → 线上 `/yujian.html` 落到 SPA 回退页；已补入循环。
+  2. `public/assets/scenes/*-v3.png` + `keyart-v3-*.png`（15 张、约 21MB）是源图母版、页面不引用，会被 publish 拷贝进发布树导致 push 失败；`publish.sh` 已排除（`! -name '*-v3.png' ! -name 'keyart-v3-*.png'`）。
+  3. `scripts/slim-release.py` 会把 `keyart-v3-{a,b,c}.jpg` 重编码（461926→294438B），与 release-check「发布目录 keyart 与 public 逐字节一致」冲突；已让 slim 跳过 `keyart-*` 并恢复源图。
+  4. 推送失败时（Broken pipe / 403）先查增量体积（未引用大图/源图），瘦身后重试；发布树 push 走 `ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-little-game-.git HEAD:main`，重试循环最多 4 次；团队助手那边 403 仍按 R-16-03：新 PAT 或 bundle/format-patch 兜底。
+- 待用户：把 DISPATCH_W5_VISIBLE.md 转发给团队助手（W5 V 轨：把 0.3.0 这几天存下的内容变成玩家看得见的改动）；真人试玩 ≥5 由用户组织；Lux3D 生图用户侧已恢复、lead 不参与。
+
 
 ## W5：0.3.0 上线 + 第五轮派单「让改动看得见」（12-17 09:14）
 
