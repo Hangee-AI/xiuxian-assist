@@ -2148,16 +2148,14 @@ function clampSpotLabels() {
   if (!spotsLayer) return;
   const vw = document.documentElement.clientWidth || innerWidth;
   const pad = 10;
-  const quiet = document.body.classList.contains('opening') || document.body.classList.contains('first-run');
-  // 顶部 HUD 按钮行和左上人物卡会盖住舆图上的木牌，被盖住的那块点不到
+  // 顶部 HUD 按钮行和左上人物卡会盖住舆图上的木牌，被盖住的那块点不到；
+  // 开场/首局遮罩期间这些块仍占着同一位置，也先让开，免得遮罩退场后仍压着木牌
   const blockers = [];
-  if (!quiet) {
-    for (const id of ['hud-btns', 'vitalcard', 'vc-res']) {
-      const b = document.getElementById(id);
-      if (!b) continue;
-      const r = b.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) blockers.push(r);
-    }
+  for (const id of ['hud-btns', 'vitalcard', 'vc-res']) {
+    const b = document.getElementById(id);
+    if (!b) continue;
+    const r = b.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) blockers.push(r);
   }
   const dockEl = document.getElementById('map-dock');
   const dockTop = dockEl && !dockEl.hidden ? dockEl.getBoundingClientRect().top : null;
