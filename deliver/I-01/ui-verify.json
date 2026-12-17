@@ -1,0 +1,500 @@
+{
+ "overflow": {
+  "title@375": {
+   "sw": 375,
+   "iw": 375,
+   "ok": true
+  },
+  "title@390": {
+   "sw": 390,
+   "iw": 390,
+   "ok": true
+  },
+  "title@750": {
+   "sw": 750,
+   "iw": 750,
+   "ok": true
+  },
+  "title@768": {
+   "sw": 768,
+   "iw": 768,
+   "ok": true
+  },
+  "title@820": {
+   "sw": 820,
+   "iw": 820,
+   "ok": true
+  },
+  "title@1100": {
+   "sw": 1100,
+   "iw": 1100,
+   "ok": true
+  },
+  "title@1440": {
+   "sw": 1440,
+   "iw": 1440,
+   "ok": true
+  },
+  "map@375": {
+   "sw": 375,
+   "iw": 375,
+   "ok": true
+  },
+  "map@390": {
+   "sw": 390,
+   "iw": 390,
+   "ok": true
+  },
+  "map@750": {
+   "sw": 750,
+   "iw": 750,
+   "ok": true
+  },
+  "map@768": {
+   "sw": 768,
+   "iw": 768,
+   "ok": true
+  },
+  "map@820": {
+   "sw": 820,
+   "iw": 820,
+   "ok": true
+  },
+  "map@1100": {
+   "sw": 1100,
+   "iw": 1100,
+   "ok": true
+  },
+  "map@1440": {
+   "sw": 1440,
+   "iw": 1440,
+   "ok": true
+  },
+  "event@375": {
+   "sw": 375,
+   "iw": 375,
+   "ok": true
+  },
+  "event@390": {
+   "sw": 390,
+   "iw": 390,
+   "ok": true
+  },
+  "event@750": {
+   "sw": 750,
+   "iw": 750,
+   "ok": true
+  },
+  "event@768": {
+   "sw": 768,
+   "iw": 768,
+   "ok": true
+  },
+  "event@820": {
+   "sw": 820,
+   "iw": 820,
+   "ok": true
+  },
+  "event@1100": {
+   "sw": 1100,
+   "iw": 1100,
+   "ok": true
+  },
+  "event@1440": {
+   "sw": 1440,
+   "iw": 1440,
+   "ok": true
+  }
+ },
+ "targets390": {
+  "title": [
+   {
+    "sel": ".title-menu .title-item",
+    "t": "继续命途\n     ",
+    "w": 334,
+    "h": 54
+   },
+   {
+    "sel": ".title-menu .title-item",
+    "t": "启航\n       ",
+    "w": 334,
+    "h": 60
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "后山秘境",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "命簿",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "存档",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "设置",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "说明",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": ".title-secondary button",
+    "t": "制作名单",
+    "w": 107,
+    "h": 44
+   },
+   {
+    "sel": "#title-yujian-hint .th-open",
+    "t": "云游 · 御剑已收入",
+    "w": 273,
+    "h": 44
+   },
+   {
+    "sel": "#title-yujian-hint .th-close",
+    "t": "×",
+    "w": 44,
+    "h": 44
+   }
+  ],
+  "map": [
+   {
+    "sel": ".spot",
+    "t": "山门 · 出宗门（你",
+    "w": 181,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "宗门广场 · 测灵根",
+    "w": 128,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "藏经阁",
+    "w": 63,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "炼丹房",
+    "w": 63,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "剑冢",
+    "w": 49,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "后山秘境",
+    "w": 76,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "渡劫台",
+    "w": 63,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "外围迷雾森林",
+    "w": 102,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "洞府 · 你的地方",
+    "w": 115,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "宗门百宝阁",
+    "w": 89,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "符山 · 朱砂崖",
+    "w": 102,
+    "h": 46
+   },
+   {
+    "sel": ".spot",
+    "t": "阵眼 · 旧阵窟",
+    "w": 102,
+    "h": 46
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "人物",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "心事1",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "因果",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "袋子",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "破境",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#hud-btns button",
+    "t": "更多",
+    "w": 58,
+    "h": 44
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "去",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "静修道行",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "游历机缘",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "访友人物",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "营生灵石",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "探秘境秘境",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "休养气血",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "破境冲关",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#map-dock button",
+    "t": "入门 0/7",
+    "w": 374,
+    "h": 44
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "静修道行",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "游历机缘",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "访友人物",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "营生灵石",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "探秘境秘境",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "休养气血",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#dock-actions button",
+    "t": "破境冲关",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "静修道行",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "游历机缘",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "访友人物",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "营生灵石",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "探秘境秘境",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "休养气血",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": ".dock-act",
+    "t": "破境冲关",
+    "w": 88,
+    "h": 48
+   },
+   {
+    "sel": "#people-toggle",
+    "t": "人物 ›",
+    "w": 44,
+    "h": 74
+   }
+  ],
+  "map_overlap": [],
+  "event": [
+   {
+    "sel": ".lx-opt",
+    "t": "1端起来喝了（欠一碗药钱",
+    "w": 334,
+    "h": 75,
+    "fs": "16px"
+   },
+   {
+    "sel": ".lx-opt",
+    "t": "2说不必，我自己熬",
+    "w": 334,
+    "h": 52,
+    "fs": "16px"
+   }
+  ],
+  "typography": {
+   "body": {
+    "fs": "17px",
+    "lh": "32.3px",
+    "w": 334,
+    "h": 302
+   },
+   "card": {
+    "w": 370,
+    "h": 760
+   },
+   "minOpts": 52,
+   "tails": [
+    {
+     "c": "ev-tail",
+     "fs": "13px"
+    },
+    {
+     "c": "ev-tail",
+     "fs": "13px"
+    },
+    {
+     "c": "ev-chip",
+     "fs": "13px"
+    }
+   ]
+  }
+ },
+ "a11y": {
+  "title": {
+   "fs": "xlarge",
+   "contrast": "high",
+   "motion": "reduce",
+   "k": "1.32",
+   "sw": 1440,
+   "iw": 1440,
+   "body": null
+  },
+  "map": {
+   "fs": "xlarge",
+   "contrast": "high",
+   "motion": "reduce",
+   "k": "1.32",
+   "sw": 1440,
+   "iw": 1440,
+   "body": null
+  },
+  "event": {
+   "fs": "xlarge",
+   "contrast": "high",
+   "motion": "reduce",
+   "k": "1.32",
+   "sw": 1440,
+   "iw": 1440,
+   "body": "23.76px"
+  }
+ }
+}
