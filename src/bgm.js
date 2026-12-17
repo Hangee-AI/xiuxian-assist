@@ -1,8 +1,8 @@
 /**
  * 背景音乐系统：
- *  - 曲库：assets/voice/bgm/bgm-1..6.mp3（日常/舆图）、battle.mp3（斗法）、ending.mp3（大限）
+ *  - 曲库：assets/voice/bgm/bgm-1..4.mp3（H-07 四首 CC-BY 循环曲）、battle.mp3（斗法）、ending.mp3（大限）
  *  - 设置里的 bgmPick：'random' 每次进场随机挑一首，播完自动接下一首（洗牌袋不连着重样）；
- *    '0'~'5' 指定曲目，播完重头再放；战斗曲与结束语不进随机池
+ *    '0'~'3' 指定曲目，播完重头再放；战斗曲与结束语不进随机池
  *  - 斗法开始/结束交叉淡入淡出换曲；大限时一切让位给结束语
  *  - 文件放不了（缺失/被浏览器拦）自动回退到现场合成的古琴
  *  - 音量跟随设置里的音量档（由调用方把 level 传进来）
@@ -14,7 +14,7 @@
 import { audioLevels, subscribeAudioSettings } from './audio-bus.js';
 
 const DIR = './assets/voice/bgm/';
-const TRACKS = ['bgm-1', 'bgm-2', 'bgm-3', 'bgm-4', 'bgm-5', 'bgm-6'];
+const TRACKS = ['bgm-1', 'bgm-2', 'bgm-3', 'bgm-4'];
 const BATTLE = 'battle';
 const ENDING = 'ending';
 

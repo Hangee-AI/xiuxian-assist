@@ -67,11 +67,13 @@ done
 if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
   cp -f dist/yujian.html dist/yujian.js dist-share/
 fi
-# 字体子集：shijing.html 与根 fonts.js 都会引用；缺失时页面会回落系统衬线，这里显式带上
-if [ -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" ]; then
+# 字体子集：shijing.html 与根 fonts.js 都会引用；H-07 起源文件在 public/assets/fonts，兼容旧根路径
+FONT_SRC="$ROOT/public/assets/fonts"
+[ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
+if [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ]; then
   mkdir -p "$ROOT/dist-share/assets/fonts"
-  cp -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
-  [ -f "$ROOT/assets/fonts/LICENSE-NotoSerifSC.txt" ] && cp -f "$ROOT/assets/fonts/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
+  cp -f "$FONT_SRC/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
+  [ -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" ] && cp -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
 fi
 # 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
 # 用 cp -r 整目录覆盖会把线上体积撑大四倍
