@@ -47,4 +47,4 @@ grep -n "D1\|D2\|D3\|D4\|P0\|P1\|P2" docs/packaging/P-26-community-devlog.md | h
 5076cb8bdb07f87b7016f6afbd8bf2414e5ce805	refs/heads/deliver/P-26
 ```
 
-- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，当前分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
