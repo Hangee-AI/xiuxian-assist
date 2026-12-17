@@ -181,7 +181,8 @@ for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
 done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
-for f in shijing.html shijing.js petal2d.html petal2d.js; do
+# 云游页 yujian.html/yujian.js 同样要在根目录（此前遗漏，线上 /yujian.html 会落到 SPA 回退页）
+for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js; do
   [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
 done
 # 只同步 Vite index.html 真正引用的 assets。
