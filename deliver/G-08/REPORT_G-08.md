@@ -118,10 +118,10 @@ $ node scripts/test-actions.mjs
 
 ```text
 $ git rev-parse HEAD
-__FUNCTIONAL_HASH__
+9c1c8d807baad7f1bc70cb6f92b1469b4fb07d75
 
 $ git ls-remote origin refs/heads/deliver/G-08
-__LS_REMOTE__
+9c1c8d807baad7f1bc70cb6f92b1469b4fb07d75	refs/heads/deliver/G-08
 ```
 
 推送结果见下（本报告文件本身为回填提交，追加在其后；最终远端 HEAD 以交付回执里的 `git ls-remote` 复核为准）。
