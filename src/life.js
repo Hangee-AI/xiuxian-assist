@@ -236,6 +236,7 @@ export function newLife() {
     /* 一世以上的那一层：每世重掷的局面 */
     realm: 0, // 破境达成的境界层级（道行也能自然到境界，取较高者）
     realmAt: 0, // 上一次破境的年份：新一层路线卡池开张，刚破境那两年给得勤
+    heartDemon: 0, // 破境「强行」失败攒下的心魔：每点压低下一次成功率，也会招来心魔斗法。老档没有按 0 读
     origin: null, // 出身：mountain / market / scholar / orphan。进门头一年定下，一世不改
     originAt: 0, // 择出身的年份
     /* 此生所求：十八岁那年立一次愿，{ key, due, stage, kind, target, resolved, doneYear, at }。
@@ -462,6 +463,9 @@ export function ensure(state) {
     if (!Number.isFinite(+m.at)) m.at = 0;
   }
   if (!Number.isFinite(+l.realmAt)) l.realmAt = 0;
+  // I-03：破境试炼的心魔计数。老档没有这一栏按 0 读；坏值收回 0..9。
+  if (!Number.isFinite(+l.heartDemon)) l.heartDemon = 0;
+  l.heartDemon = Math.max(0, Math.min(9, Math.round(+l.heartDemon)));
   if (l.hp !== undefined && l.hp !== null && !Number.isFinite(l.hp)) l.hp = null;
   if (!Array.isArray(l.chronicle)) l.chronicle = [];
   if (!Array.isArray(l.choices)) l.choices = [];
@@ -2246,6 +2250,10 @@ export function duelOfferForAction(state, actionId, optionId = '') {
     };
   };
   const roll = (chance) => cadence || Math.random() < chance;
+  // I-03：强行破境攒下的心魔会自己找上来。次数越多，越容易在闭关时撞见。
+  if (actionId === 'seclude' && (l.heartDemon || 0) > 0 && roll(Math.min(0.45, 0.12 + (l.heartDemon || 0) * 0.08))) {
+    return make('demon', 'inner_demon', '闭关 · 心魔找上来', '洞里很静。你数息数到一半，听见另一个你也数了一声。');
+  }
   if (actionId === 'explore' && optionId === 'sword_drill' && roll(0.35)) {
     return make('sword', 'sword_spirit', '剑冢试剑', '你在剑冢练到日落，碑后有人把剑横过来。');
   }
@@ -8822,28 +8830,89 @@ export function minorTribRisk(state, at = realmIndex(state)) {
   return Math.min(0.45, (0.14 + at * 0.05 + Math.min(0.1, l.karma * 0.02)) * diffOf(state).risk);
 }
 
-/* 破境的走火率：breakthrough 里那条式子只在这里算一次，指引和它才不会各报各的数。
-   面板以前报的是「境界裸值 + 灵根」，漏了固定的 0.03、业力（最多 +0.12）和难度倍率，
-   按下闭关的真实赔率比看上去高一截——这一注押的是十几年寿元，赔率得报准。
-   at = 破之前那一境的下标，指引不传、breakthrough 传（它自己已经算好了 cur） */
-export function breakRisk(state, at = realmIndex(state)) {
+/* I-03 破境试炼：一屏 3 选 1。
+   稳破：基础 80/60/45/30%，失败损 1–2 年寿元，不降境界、不清空。
+   以药助：消耗 1 颗丹，成功率 +15–20%（看丹的成色）。
+   强行：成功率 +10%，失败损 3 年寿元并添 1 点心魔。
+   三种都先花掉这一关的闭关年数（REALMS[next].cost）；失败只另损寿元/丹/心魔。 */
+export const BREAK_BASE_RATES = [0.80, 0.60, 0.45, 0.30];
+export const BREAK_MODE_ORDER = ['steady', 'pill', 'force'];
+export const BREAK_MODES = {
+  steady: { id: 'steady', name: '稳破', note: '按部就班，不借外物。' },
+  pill: { id: 'pill', name: '以药助', note: '服一枚丹，借药力冲关。' },
+  force: { id: 'force', name: '强行', note: '把心一横，硬撞过去。' },
+};
+const BREAK_PILL_BONUS = { 下品: 0.15, 中品: 0.16, 上品: 0.18, 极品: 0.20 };
+const BREAK_PILL_NAMES = {
+  p_huiqi: '回气丹', p_ninglu: '凝露丹', p_quhan: '祛寒丹', p_liaoshang: '疗伤丹', p_juling: '聚灵丹',
+  p_xisui: '洗髓丹', p_pozhang: '破障丹', p_guyuan: '固元丹', p_ranxue: '燃血丹', p_jianyi: '剑意丹',
+  p_xuming: '续命丹', p_pojing: '破境丹', p_yinlei: '引雷丹', p_dujie: '渡劫丹',
+};
+
+/** 破境这一关的心魔折扣：每点 −5%，最多 −20%。 */
+function breakDemonPenalty(state) {
   const l = ensure(state);
-  const next = REALMS[at + 1];
-  if (!next) return 0;
-  return Math.min(0.85, (next.risk + 0.03 + Math.min(0.12, (l.karma || 0) * 0.01) + rootRiskOf(state)) * diffOf(state).risk);
+  return Math.min(0.20, Math.max(0, l.heartDemon || 0) * 0.05);
 }
 
-export function breakthrough(state) {
+/** 「以药助」会消耗哪一颗丹、给多少成功率。和 consumePillForBreak 同一套选法。 */
+export function breakPillOffer(state) {
+  const l = ensure(state);
+  let chosenId = null;
+  let chosenTier = 0;
+  for (const id of Object.keys(l.items || {})) {
+    if (!id.startsWith('p_') || (l.items[id] || 0) <= 0) continue;
+    const t = pillTierOf(id);
+    if (t > chosenTier) { chosenTier = t; chosenId = id; }
+  }
+  const hasBag = (l.bag && l.bag.pill) > 0;
+  const hasGeneric = (l.items && l.items.pill) > 0;
+  if (!chosenId && !hasBag && !hasGeneric) return null;
+  const q = (chosenId && l.itemQ && l.itemQ[chosenId]) || l.pillGrade || '中品';
+  const bonus = chosenId === 'p_pojing' ? 0.20 : (BREAK_PILL_BONUS[q] || 0.16);
+  return {
+    id: chosenId || 'pill',
+    name: chosenId ? (BREAK_PILL_NAMES[chosenId] || '丹') : '无名丹',
+    quality: q,
+    bonus,
+  };
+}
+
+function consumePillForBreak(state) {
+  const l = ensure(state);
+  let chosenId = null;
+  let chosenTier = 0;
+  for (const id of Object.keys(l.items || {})) {
+    if (!id.startsWith('p_') || (l.items[id] || 0) <= 0) continue;
+    const t = pillTierOf(id);
+    if (t > chosenTier) { chosenTier = t; chosenId = id; }
+  }
+  if (chosenId) {
+    l.items[chosenId] -= 1;
+    if (l.items[chosenId] <= 0) delete l.items[chosenId];
+    return chosenId;
+  }
+  if ((l.bag.pill || 0) > 0) { l.bag.pill -= 1; return 'pill'; }
+  if ((l.items.pill || 0) > 0) {
+    l.items.pill -= 1;
+    if (l.items.pill <= 0) delete l.items.pill;
+    return 'pill';
+  }
+  return null;
+}
+
+/** 破境的前置条件：顶境 / 道行 / 大比 / 渡劫 / 余寿。UI 与 breakthrough 共用这一处。 */
+export function breakGate(state) {
   const l = initWorld(state);
   const cur = realmIndex(state);
-  if (cur >= REALMS.length - 1) return { ok: false, line: '已至顶境。再往上，没有路了。' };
+  if (cur >= REALMS.length - 1) return { ok: false, code: 'top', line: '已至顶境。再往上，没有路了。' };
   const next = REALMS[cur + 1];
   if (daoOf(state) < (next.dao || 0)) {
-    return { ok: false, line: `根基还差得远。道行不到 ${next.dao}，${next.name}这一关闭不开。` };
+    return { ok: false, code: 'dao', line: `根基还差得远。道行不到 ${next.dao}，${next.name}这一关闭不开。` };
   }
   if (next.name === '金丹' && !(l.dsl.done >= 1)) {
     return {
-      ok: false,
+      ok: false, code: 'dsl',
       line: '宗门不肯替你递这一关的帖子。金丹之前要先上过一次大比的台——执事房认的不是道行，是你站过台。',
     };
   }
@@ -8852,26 +8921,145 @@ export function breakthrough(state) {
     // 用过之后才是真的「此生不开」——失败可以恢复，但不能无限重来。
     if (state.tribulation && !l.flags.tribRetryUsed) {
       return yearsLeft(state) >= 20
-        ? { ok: false, line: '那道雷落过一次，没应。台上还有一块焦黑的地方——回渡劫台，再站一次。' }
-        : { ok: false, line: '那道雷落过一次，没应。台上还肯再开，可你剩下的年头，不够再站一次了。' };
+        ? { ok: false, code: 'trib', line: '那道雷落过一次，没应。台上还有一块焦黑的地方——回渡劫台，再站一次。' }
+        : { ok: false, code: 'trib', line: '那道雷落过一次，没应。台上还肯再开，可你剩下的年头，不够再站一次了。' };
     }
     if (state.tribulation) {
-      return { ok: false, line: '那道雷已经落过两次，都没应。渡劫台不会有人再问你第二遍——元婴这一关，此生不开。' };
+      return { ok: false, code: 'trib', line: '那道雷已经落过两次，都没应。渡劫台不会有人再问你第二遍——元婴这一关，此生不开。' };
     }
-    return { ok: false, line: '金丹的顶不在洞里。先去渡劫台站一次——那道雷不应，元婴出不来。' };
+    return { ok: false, code: 'trib', line: '金丹的顶不在洞里。先去渡劫台站一次——那道雷不应，元婴出不来。' };
   }
-  if (yearsLeft(state) <= next.cost) return { ok: false, line: '余寿不够闭这一关。' };
+  if (yearsLeft(state) <= next.cost) return { ok: false, code: 'years', line: '余寿不够闭这一关。' };
+  return { ok: true, cur, next, cost: next.cost, left: yearsLeft(state) };
+}
+
+/** 某个境界、某种破境法的真实成功率（0..1）。心魔、药力、强行都从这里走。 */
+export function breakSuccessRate(state, at = realmIndex(state), modeId = 'steady') {
+  const base = BREAK_BASE_RATES[Math.min(BREAK_BASE_RATES.length - 1, Math.max(0, at))] ?? 0.30;
+  let bonus = 0;
+  if (modeId === 'pill') {
+    const offer = breakPillOffer(state);
+    bonus = offer ? offer.bonus : 0;
+  } else if (modeId === 'force') {
+    bonus = 0.10;
+  }
+  const p = base + bonus - breakDemonPenalty(state);
+  return Math.max(0.05, Math.min(0.97, Math.round(p * 1000) / 1000));
+}
+
+/** 一屏三选一的数据：成功率、失败代价、是否可用。UI 与测试都读这一份。 */
+export function breakTrialOptions(state) {
+  const l = ensure(state);
+  const cur = realmIndex(state);
+  const next = REALMS[cur + 1];
+  if (!next) return [];
+  const base = BREAK_BASE_RATES[Math.min(BREAK_BASE_RATES.length - 1, cur)] ?? 0.30;
+  const offer = breakPillOffer(state);
+  // 失败代价照牌面写死：稳破 1–2 年、以药助 1 年、强行 3 年 + 心魔 1。
+  const steadyLoss = cur < 2 ? 1 : 2;
+  const pillLoss = 1;
+  const forceLoss = 3;
+  const rate = (bonus) => Math.max(0.05, Math.min(0.97, Math.round((base + bonus - breakDemonPenalty(state)) * 1000) / 1000));
+  const demonNow = Math.max(0, l.heartDemon || 0);
+  return [
+    {
+      id: 'steady', name: BREAK_MODES.steady.name, note: BREAK_MODES.steady.note,
+      success: rate(0), base, bonus: 0, available: true,
+      costYears: next.cost, failLoss: steadyLoss, failDemon: 0,
+      failText: `失败损 ${steadyLoss} 年寿元，不降境界、不清空`,
+      effectText: `基础 ${Math.round(base * 100)}%${demonNow ? ` · 心魔 −${Math.round(breakDemonPenalty(state) * 100)}%` : ''}`,
+    },
+    {
+      id: 'pill', name: BREAK_MODES.pill.name,
+      note: offer ? `服${offer.quality}${offer.name}，借药力冲关。` : '身上没有丹，借不到药力。',
+      success: rate(offer ? offer.bonus : 0), base, bonus: offer ? offer.bonus : 0, available: !!offer,
+      pill: offer, costYears: next.cost, failLoss: pillLoss, failDemon: 0,
+      failText: offer ? `失败损 ${pillLoss} 年寿元，丹已服下` : '需要一颗丹',
+      effectText: offer ? `药力 +${Math.round(offer.bonus * 100)}%${demonNow ? ` · 心魔 −${Math.round(breakDemonPenalty(state) * 100)}%` : ''}` : '无丹可用',
+    },
+    {
+      id: 'force', name: BREAK_MODES.force.name, note: BREAK_MODES.force.note,
+      success: rate(0.10), base, bonus: 0.10, available: true,
+      costYears: next.cost, failLoss: forceLoss, failDemon: 1,
+      failText: `失败损 ${forceLoss} 年寿元，心魔 +1`,
+      effectText: `强行 +10%${demonNow ? ` · 心魔 −${Math.round(breakDemonPenalty(state) * 100)}%` : ''}`,
+    },
+  ];
+}
+
+/** 某一种破境法的完整信息（含前置条件与三选一表），面板与测试共用。 */
+export function breakTrialInfo(state, modeId = 'steady') {
+  const l = ensure(state);
+  const mode = BREAK_MODES[modeId];
+  if (!mode) return { ok: false, code: 'mode', line: '没有这一种破境法。' };
+  const gate = breakGate(state);
+  const options = breakTrialOptions(state);
+  const option = options.find((o) => o.id === modeId) || null;
+  if (!gate.ok) return { ...gate, mode: modeId, modeName: mode.name, options, heartDemon: l.heartDemon || 0 };
+  if (!option || !option.available) {
+    return {
+      ok: false, code: modeId === 'pill' ? 'no_pill' : 'mode',
+      line: modeId === 'pill' ? '身上没有丹，这一路走不通。' : '这一路眼下走不通。',
+      mode: modeId, modeName: mode.name, options, heartDemon: l.heartDemon || 0, ...gate,
+    };
+  }
+  return {
+    ...gate, ok: true, mode: modeId, modeName: mode.name, option, options,
+    heartDemon: l.heartDemon || 0,
+    successPct: Math.round(option.success * 100),
+    failPct: 100 - Math.round(option.success * 100),
+  };
+}
+
+/* 破境失败率：保留旧导出给底栏指引用，口径与「稳破」同一式。 */
+export function breakRisk(state, at = realmIndex(state)) {
+  const next = REALMS[at + 1];
+  if (!next) return 0;
+  return Math.max(0, Math.min(1, 1 - breakSuccessRate(state, at, 'steady')));
+}
+
+export function breakthrough(state, modeId = 'steady') {
+  const l = initWorld(state);
+  const info = breakTrialInfo(state, modeId);
+  if (!info.ok) return { ok: false, code: info.code, mode: modeId, line: info.line || '这一关闭不开。' };
+  const { cur, next, option } = info;
+  const before = {
+    realm: cur, rank: RANKS[cur].name, span: l.span,
+    heartDemon: l.heartDemon || 0, year: l.year,
+  };
+  // 以药助：先把丹服下（无论成败都消耗）
+  let pillUsed = null;
+  if (modeId === 'pill') {
+    const offer = breakPillOffer(state);
+    const used = consumePillForBreak(state);
+    if (!used) return { ok: false, code: 'no_pill', mode: modeId, line: '身上没有丹，这一路走不通。' };
+    pillUsed = offer || { id: used, name: '丹', quality: '中品', bonus: 0.16 };
+  }
   spend(state, next.cost, true); // 闭关本身就是按修行年数计价，不叠光阴倍率
-  const risk = breakRisk(state, cur);
-  if (Math.random() < risk) {
-    const lost = Math.round(next.cost * 0.75);
-    l.span -= lost;
-    // 走火不是作恶，不记业力：业力会招来寻仇，还会按 -5 道行抵扣，
-    // 功德又已经封顶——一失败就把人锁在门槛外，只能靠闭关补悟。
-    // 代价落在「悟」上：悟是能靠闭关挣回来的，失败该是挫折，不是死路。
-    l.wu = Math.max(0, (l.wu || 0) - 1);
-    log(state, 'omen', `第 ${l.year} 年，破境走火。折了 ${lost} 年寿元。`);
-    return { ok: false, line: `经脉里有别人的声音。这一关白闭了，折了 ${lost} 年，心神也乱了一分。` };
+  const success = breakSuccessRate(state, cur, modeId);
+  if (Math.random() >= success) {
+    const lossYears = option.failLoss;
+    const demonGain = option.failDemon || 0;
+    l.span = Math.max(l.year + 1, (l.span || 80) - lossYears);
+    if (demonGain) l.heartDemon = Math.min(9, (l.heartDemon || 0) + demonGain);
+    const bits = [`折了 ${lossYears} 年寿元`];
+    if (demonGain) bits.push(`心魔 +${demonGain}`);
+    if (pillUsed) bits.push(`服了${pillUsed.quality}${pillUsed.name}`);
+    log(state, 'omen', `第 ${l.year} 年，破境未成（${info.modeName}）。${bits.join('，')}。境界仍是${before.rank}。`);
+    const line = modeId === 'force'
+      ? `你硬撞上去，经脉里像有人拽了一把。这一关没开，折了 ${lossYears} 年寿元，心魔添了 ${demonGain} 点。境界仍是${before.rank}，还能再来。`
+      : modeId === 'pill'
+        ? `药力散得太快。这一关没开，折了 ${lossYears} 年寿元，${pillUsed ? `${pillUsed.quality}${pillUsed.name}已经服下` : '丹已经没了'}。境界仍是${before.rank}，还能再来。`
+        : `差了一步。这一关没开，折了 ${lossYears} 年寿元。境界仍是${before.rank}，没有跌落，也没有清空，还能再来。`;
+    return {
+      ok: false, mode: modeId, modeName: info.modeName, code: 'failed', line,
+      lossYears, heartDemonGain: demonGain, pillUsed,
+      realm: RANKS[before.realm], realmName: before.rank,
+      spanBefore: before.span, spanAfter: l.span,
+      heartDemon: l.heartDemon || 0,
+      successPct: Math.round(success * 100),
+      canRetry: breakGate(state).ok,
+    };
   }
   l.realm = cur + 1;
   l.realmAt = l.year; // 破境这一年，路线的新一层卡池开张
@@ -8881,9 +9069,12 @@ export function breakthrough(state) {
   const jie = Math.random() >= minorTribRisk(state, cur);
   l.span = Math.max(l.span, jie ? next.span : half);
   log(state, jie ? 'deed' : 'omen',
-    `第 ${l.year} 年，你破入${next.name}，${jie ? '' : '小劫只挨了一半，'}寿元延至 ${l.span}。`);
+    `第 ${l.year} 年，你以${info.modeName}破入${next.name}，${jie ? '' : '小劫只挨了一半，'}寿元延至 ${l.span}。`);
   return {
-    ok: true, realm: next, jie,
+    ok: true, mode: modeId, modeName: info.modeName, realm: next, jie, pillUsed,
+    realmName: next.name, rankBefore: before.rank, rankAfter: next.name,
+    spanBefore: before.span, spanAfter: l.span, heartDemon: l.heartDemon || 0,
+    successPct: Math.round(success * 100),
     line: jie
       ? `破入${next.name}。${next.note}`
       : `破入${next.name}。可那道小劫你只挨了一半——寿元只长到 ${l.span}，没有 ${next.span}。`,
@@ -11531,7 +11722,7 @@ export function nextStep(state) {
         : l.daoLv ? '道侣那里有一句「借几年」还没问出口' : '寿元得从日子外头借了';
       return go('余寿不够闭这一关', `破 ${nx.name} 要 ${nx.cost} 年，你只剩 ${left} 年 · ${way}`, { panel: 'bio' }, true);
     }
-    return go('去洞府破境', `${nx.name} · 闭关 ${nx.cost} 年 · 走火约 ${Math.round(breakRisk(state) * 100)}%`,
+    return go('去洞府破境', `${nx.name} · 三选一 · 闭关 ${nx.cost} 年 · 稳破 ${Math.round((1 - breakRisk(state)) * 100)}%`,
       { panel: 'breakthrough' });
   }
 
