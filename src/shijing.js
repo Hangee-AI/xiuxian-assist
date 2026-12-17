@@ -15,6 +15,9 @@ import * as life from './life.js';
 import { SAVE_KEY } from './save-keys.js';
 import { SHARED_TEX } from './shijing/tex.js';
 import { createAudio } from './shijing/audio.js';
+import * as explore from './shijing/explore.js';
+import * as vitals from './vitals.js';
+import { EXPLORE_SCENES, SHIJING_RULES } from './shijing/explore_data.js';
 
 /* ------------------------------------------------------------------ */
 /* 常量                                                                */
@@ -34,17 +37,31 @@ const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matc
 const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
 let isMobile = window.innerWidth <= 760 || COARSE;
 
+/* H-05 画质档：?q=high|mid|low；缺省桌面 high / 移动 mid。低配自动减粒子、关阴影、降分辨率。 */
+const QUALITY = (() => {
+  let want = '';
+  try { want = (new URLSearchParams(location.search).get('q') || '').toLowerCase(); } catch { /* ignore */ }
+  const auto = isMobile ? 'mid' : 'high';
+  const name = ['high', 'mid', 'low'].includes(want) ? want : auto;
+  const table = {
+    high: { name: 'high', level: 3, mob: 1.0, shadows: true, shadowSize: 1536, pixelRatio: 1.8, antialias: !isMobile, sway: 1.0 },
+    mid: { name: 'mid', level: 2, mob: 0.65, shadows: false, shadowSize: 0, pixelRatio: 1.35, antialias: !isMobile && !COARSE, sway: 0.6 },
+    low: { name: 'low', level: 1, mob: 0.38, shadows: false, shadowSize: 0, pixelRatio: 1.0, antialias: false, sway: 0.0 },
+  };
+  return Object.assign({ requested: want || 'auto', auto }, table[name]);
+})();
+
 const BUILDERS = {
   back: buildBack, abyss: buildAbyss, grove: buildGrove, burn: buildBurn, deep: buildDeep,
 };
 
-/* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；exp 曝光 */
+/* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；rim 轮廓光 [色, 强, 偏移]；exp 曝光 */
 const LIGHTS = {
-  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.4], sun: ['#ffd0a0', 2.85, [24, 34, 16], [0, 3.2, -3]], exp: 1.06 },
-  abyss: { hemi: ['#9cbcc6', '#35443f', 1.3], sun: ['#e8eedc', 2.15, [16, 28, 18], [0, 3, -4]], exp: 1.12 },
-  grove: { hemi: ['#a8c0b8', '#33443a', 1.3], sun: ['#f0e2c2', 2.25, [16, 30, 14], [0, 2, -2]], exp: 1.12 },
-  burn: { hemi: ['#94a0bc', '#3c3228', 1.02], sun: ['#ffbe88', 1.85, [12, 18, 20], [1, 3.5, -4]], exp: 1.1 },
-  deep: { hemi: ['#b4cccc', '#3e4a40', 1.36], sun: ['#ffe2bc', 2.5, [18, 32, 14], [0, 3, -4]], exp: 1.09 },
+  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.28], sun: ['#ffd0a0', 3.0, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.55, [18, 18, -22]], exp: 1.04 },
+  abyss: { hemi: ['#9cbcc6', '#35443f', 1.2], sun: ['#e8eedc', 2.3, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.6, [-14, 14, -20]], exp: 1.09 },
+  grove: { hemi: ['#a8c0b8', '#33443a', 1.2], sun: ['#f0e2c2', 2.4, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.5, [16, 20, -18]], exp: 1.08 },
+  burn: { hemi: ['#94a0bc', '#3c3228', 0.94], sun: ['#ffbe88', 2.0, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.65, [16, 14, -20]], exp: 1.07 },
+  deep: { hemi: ['#b4cccc', '#3e4a40', 1.24], sun: ['#ffe2bc', 2.65, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.55, [-16, 18, -20]], exp: 1.06 },
 };
 
 const POINT_MAP = new Map(ALL_POINTS.map((p) => [p.id, p]));
@@ -82,6 +99,20 @@ const jProgText = $('j-prog-text');
 const jBar = $('j-bar');
 const jFootHint = $('j-foot-hint');
 const openingEl = $('opening');
+/* H-03W：入山开场先走 CSS 暗色渐变占位，图解码完再叠上后山秘境图（轻量 960 派生，不卡首屏） */
+(function openingArt() {
+  if (!openingEl) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    try {
+      openingEl.style.backgroundImage = `linear-gradient(180deg, rgba(5,8,12,.58), rgba(5,8,12,.78)), url("${img.src}")`;
+      openingEl.style.backgroundSize = 'cover';
+      openingEl.style.backgroundPosition = 'center';
+    } catch { /* ignore */ }
+  };
+  img.src = './assets/scenes/resp/realm-v3-960.jpg';
+})();
 const fallbackEl = $('fallback');
 const hudDao = $('hud-dao');
 const hudProg = $('hud-prog');
@@ -91,6 +122,17 @@ const audioTxt = $('audio-txt');
 const audioIc = $('audio-ic');
 const joyBase = $('joy-base');
 const joyKnob = $('joy-knob');
+const btnExplore = $('btn-explore');
+const hudExplore = $('hud-explore');
+const exploreEl = $('explore');
+const exKicker = $('ex-kicker');
+const exTitle = $('ex-title');
+const exStatus = $('ex-status');
+const exBody = $('ex-body');
+const exLog = $('ex-log');
+const exFoot = $('ex-foot');
+const exDuelEl = $('ex-duel');
+const exDuelBody = $('ex-duel-body');
 
 /* ------------------------------------------------------------------ */
 /* 运行态                                                              */
@@ -117,6 +159,8 @@ let saveState = null;    // 命簿（null = 未开卷 / 游客）
 let audioOn = false;
 let toastTimer = 0;
 let hintTimer = 0;
+let settleView = null;   // 出山结算面板（不是存档的一部分）
+let exDuelCtx = null;    // { duel, run, desc, settle, resolved, escArmed }
 
 const player = { x: 0, z: 0, y: EYE, yaw: 0, pitch: 0, yawT: 0, pitchT: 0 };
 const keys = new Set();
@@ -165,15 +209,40 @@ function currentObs() {
   try { return (saveState && saveState.life && saveState.life.obs) || {}; } catch { return {}; }
 }
 
-function updateHud() {
-  if (!hudDao) return;
-  if (!saveState) { hudDao.textContent = '未开命簿'; return; }
+/* 和主账本同一份命簿：寻物/观景写回 lingxu.save.v1 */
+function persistSave() {
+  if (!saveState) return false;
   try {
-    const dao = life.daoOf(saveState);
-    const rank = life.rankOf(saveState);
-    const year = saveState.life && saveState.life.year != null ? saveState.life.year : 0;
-    hudDao.textContent = `道行 ${dao} · ${rank.name || '未入道'} · 年 ${year}`;
-  } catch { hudDao.textContent = '未开命簿'; }
+    life.ensure(saveState);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(saveState));
+    return true;
+  } catch (e) {
+    console.warn('[shijing] 命簿写入失败', e);
+    return false;
+  }
+}
+
+function updateHud() {
+  if (hudDao) {
+    if (!saveState) hudDao.textContent = '未开命簿';
+    else {
+      try {
+        const dao = life.daoOf(saveState);
+        const rank = life.rankOf(saveState);
+        const year = saveState.life && saveState.life.year != null ? saveState.life.year : 0;
+        hudDao.textContent = `道行 ${dao} · ${rank.name || '未入道'} · 年 ${year}`;
+      } catch { hudDao.textContent = '未开命簿'; }
+    }
+  }
+  if (hudExplore) {
+    if (!saveState) hudExplore.textContent = '未开卷';
+    else {
+      try {
+        const st = explore.exploreStatus(saveState);
+        hudExplore.textContent = st.active ? `进行中 · 信物 ${st.tally}` : `入山 ${st.runs} · 信物 ${st.tally}`;
+      } catch { hudExplore.textContent = ''; }
+    }
+  }
 }
 
 function refreshSeenUI() {
@@ -283,9 +352,9 @@ function buildScene(id) {
   sun.position.set(target.x + s[2][0], target.y + s[2][1], target.z + s[2][2]);
   sun.target.position.copy(target);
   worldScene.add(sun.target);
-  if (!isMobile) {
+  if (QUALITY.shadows) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(QUALITY.shadowSize, QUALITY.shadowSize);
     const scm = sun.shadow.camera;
     scm.left = -25; scm.right = 25; scm.top = 25; scm.bottom = -25; scm.near = 1; scm.far = 135;
     scm.updateProjectionMatrix();
@@ -293,13 +362,22 @@ function buildScene(id) {
     sun.shadow.normalBias = 0.055;
   }
   worldScene.add(sun);
+  // H-05：轮廓光（不投影），把树梢 / 檐角 / 塔身从雾里勾出来
+  let rim = null;
+  if (L.rim) {
+    rim = new THREE.DirectionalLight(new THREE.Color(L.rim[0]), L.rim[1]);
+    rim.position.set(target.x + L.rim[2][0], target.y + L.rim[2][1], target.z + L.rim[2][2]);
+    rim.target.position.copy(target);
+    worldScene.add(rim.target);
+    worldScene.add(rim);
+  }
   renderer.toneMappingExposure = L.exp || 1.05;
 
   const ctx = {
     scene: worldScene, camera, renderer,
-    shadow: !isMobile, mobile: isMobile,
+    shadow: QUALITY.shadows, mobile: isMobile, quality: QUALITY,
     mats: {}, anims: [], points: [], sky: null, labels: LABELS,
-    hemi, sun, flash: null, layout: null,
+    hemi, sun, rim, flash: null, layout: null,
   };
   const build = BUILDERS[id];
   if (!build) throw new Error('unknown scene: ' + id);
@@ -368,8 +446,13 @@ function applyCamera(dt) {
   player.y += (targetY - player.y) * (1 - Math.exp(-dt * 10));
   // 行走的轻微起伏（很轻，避免眩晕）
   const bob = walk.active || moving ? Math.sin(elapsed * 9.2) * 0.022 : 0;
-  camera.position.set(player.x, player.y + bob, player.z);
-  camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ');
+  // H-05 镜头呼吸感（极轻，减少眩晕；prefers-reduced-motion 或 low 档关闭）
+  const swayK = REDUCED ? 0 : QUALITY.sway;
+  const swayYaw = swayK ? Math.sin(elapsed * 0.5) * 0.0034 * swayK : 0;
+  const swayPitch = swayK ? Math.sin(elapsed * 0.37 + 1.1) * 0.0016 * swayK : 0;
+  const swayY = swayK ? Math.sin(elapsed * 0.43) * 0.011 * swayK : 0;
+  camera.position.set(player.x, player.y + bob + swayY, player.z);
+  camera.rotation.set(player.pitch + swayPitch, player.yaw + swayYaw, 0, 'YXZ');
 }
 
 /* ------------------------------------------------------------------ */
@@ -597,9 +680,17 @@ function closeJournal() {
   journalEl.hidden = true;
   if (overlay === 'journal') overlay = null;
 }
+function closeExplore() {
+  if (exDuelCtx) return;
+  if (exploreEl && !exploreEl.hidden) exploreEl.hidden = true;
+  settleView = null;
+  if (overlay === 'explore') overlay = null;
+}
 function closeOverlays() {
+  if (exDuelCtx) return;
   closeCard();
   closeJournal();
+  closeExplore();
   overlay = null;
 }
 
@@ -717,6 +808,396 @@ function focusPoint(pid) {
 }
 
 /* ------------------------------------------------------------------ */
+/* G-04 后山秘境 · 寻物试炼                                            */
+/* ------------------------------------------------------------------ */
+function sceneSeenCount(sceneId) {
+  const obs = currentObs();
+  let got = 0;
+  for (const sc of SCENES) {
+    if (sc.id !== sceneId) continue;
+    for (const p of sc.points) if (obs[p.id]) got += 1;
+  }
+  return got;
+}
+
+function exploreStatusHtml(v) {
+  const pips = Array.from({ length: v.maxStamina }, (_, i) => `<i class="ex-pip${i < v.stamina ? ' on' : ''}"></i>`).join('');
+  const tok = ['grove', 'abyss', 'burn', 'deep'].map((sc) => {
+    const has = v.tokens.some((t) => t.scene === sc);
+    return `<span class="ex-tok${has ? '' : ' off'}">${esc((EXPLORE_SCENES[sc] || {}).tokenName || sc)}</span>`;
+  }).join('');
+  const hpCls = v.projectedHp <= Math.round(v.hpMax * 0.35) ? ' warn' : '';
+  return `<span class="ex-stat">气力 <span class="ex-pips" aria-label="气力 ${v.stamina}/${v.maxStamina}">${pips}</span> <b>${v.stamina}/${v.maxStamina}</b></span>`
+    + `<span class="ex-stat${hpCls}">气血 <b>${v.projectedHp}/${v.hpMax}</b></span>`
+    + `<span class="ex-stat">信物 <b>${v.tokenCount}/${v.needTokens}</b><span class="ex-toks">${tok}</span></span>`
+    + `<span class="ex-stat">灯 <b>${v.lamps}/${v.lampMax}</b></span>`
+    + (v.favoredKnown ? `<span class="ex-stat">今日风顺 <b>${esc(v.favoredName)}</b></span>` : '')
+    + (v.clues.length ? `<span class="ex-stat">线索 <b>${v.clues.length}/4</b></span>` : '');
+}
+
+function renderExploreGuest() {
+  if (exKicker) exKicker.textContent = '后山秘境 · 寻物试炼';
+  if (exTitle) exTitle.textContent = '未开卷';
+  if (exStatus) exStatus.innerHTML = '<span class="ex-stat">尚未开卷 · 此趟不入账</span>';
+  if (exBody) {
+    exBody.innerHTML = '<div class="ex-intro"><p>后山五景可以只看，也可以真正走进去：选路、循线索、取三件信物、试心魔、拔剑、点灯。</p>'
+      + '<div class="ex-rules">寻物要记在命簿上。先去标题页新开一世，再回来入山。</div></div>';
+  }
+  if (exLog) exLog.innerHTML = '';
+  if (exFoot) {
+    exFoot.innerHTML = '<span class="ex-note">未开卷 · 观景仍可看，但不入账。</span>'
+      + '<div class="ex-btns"><a class="p-btn" href="./index.html">去标题页开卷</a>'
+      + '<button class="p-btn" type="button" data-close="explore">合上</button></div>';
+  }
+}
+
+function renderExploreIntro() {
+  const st = explore.exploreStatus(saveState);
+  let got = 0;
+  const ready = [];
+  for (const sc of SCENES) {
+    const n = sceneSeenCount(sc.id);
+    got += n;
+    if (EXPLORE_SCENES[sc.id] && n >= sc.points.length) ready.push(EXPLORE_SCENES[sc.id].short);
+  }
+  const dead = life.isDead(saveState);
+  const weak = vitals.hpRatio(saveState) < 0.25;
+  if (exKicker) exKicker.textContent = '后山秘境 · 寻物试炼';
+  if (exTitle) exTitle.textContent = '入山寻物';
+  if (exStatus) {
+    exStatus.innerHTML = `<span class="ex-stat">入山 <b>${st.runs}</b> 次</span>`
+      + `<span class="ex-stat">信物累计 <b>${st.tokens}</b> · 身上 <b>${st.tally}</b>/3</span>`
+      + `<span class="ex-stat">长明灯 <b>${st.lamps}</b></span>`
+      + `<span class="ex-stat">心魔破 <b>${st.demons}</b></span>`
+      + `<span class="ex-stat">剑冢拾剑 <b>${st.swords}</b></span>`
+      + `<span class="ex-stat">观景录 <b>${got}/${ALL_POINTS.length}</b></span>`;
+  }
+  if (exBody) {
+    exBody.innerHTML = `<div class="ex-intro">
+      <p>五景二十处观景点不再是只看一眼的摆设。入山一趟，从山坳选一条路：循光观景得线索，再取该景信物；雾林采药，心渊试心魔，烬灯点灯，深处解石阵、剑冢拾剑。</p>
+      <div class="ex-rules">
+        · 入山一趟折 <b>1 年寿元</b>（出山统一结算）；气力 <b>${explore.maxStamina(saveState)}</b> 点，入景/观景/取物都耗气力。<br>
+        · 四景各一件信物：${['grove', 'abyss', 'burn', 'deep'].map((s) => `${EXPLORE_SCENES[s].short}·${EXPLORE_SCENES[s].tokenName}`).join(' / ')}。带出 <b>3 件</b>可回主账本换「后山宝匣」。<br>
+        · 带出灵石 / 药 / 悟 / 道行 / 剑意 / 剑 / 长明灯引雷；伤重（2 处伤）或气力耗尽会被迫退出，伤重还会掉一枚信物。<br>
+        · 已看全一景 4 处观景点，下一趟入山自带该景线索；观景录与旧观景笺照旧保留。
+      </div>
+      <p>${ready.length ? `观景录已看全：${esc(ready.join('、'))}——今日入山自带这些景的线索。` : '观景录还没看全哪一景；进去先循光看一处，能少走弯路。'}</p>
+      ${st.active ? '<p style="color:#7b3227">上一趟入山还没收束，点「入山寻物」继续。</p>' : ''}
+    </div>`;
+  }
+  if (exLog) exLog.innerHTML = '';
+  const note = dead ? '这一世已到头，不能再入山。' : weak ? '气血太虚（不足两成半），先从主账本养伤再来。' : '进度会写进命簿；中途合上，下次回来可接着走。';
+  if (exFoot) {
+    exFoot.innerHTML = `<span class="ex-note">${esc(note)}</span><div class="ex-btns">`
+      + `<button class="p-btn" type="button" data-ex-action="start" ${dead || weak ? 'disabled' : ''}>${st.active ? '继续入山寻物' : '入山 · 寻物（1 年寿元）'}</button>`
+      + '<button class="p-btn" type="button" data-ex-action="journal">翻观景录</button>'
+      + '<button class="p-btn" type="button" data-close="explore">合上</button></div>';
+  }
+}
+
+function renderExploreActive(run) {
+  const v = explore.view(saveState, run);
+  const inSword = v.phase === 'sword_pick';
+  if (exKicker) exKicker.textContent = `后山秘境 · 寻物试炼 · 第 ${v.steps + 1} 步${v.favoredKnown ? ` · 今日风顺 ${v.favoredName}` : ''}`;
+  if (exTitle) exTitle.textContent = inSword ? '剑冢 · 三选一' : v.sceneName;
+  if (exStatus) exStatus.innerHTML = exploreStatusHtml(v);
+  const choices = v.choices.map((c) => {
+    const cn = c.cost ? `气力 -${c.cost}` : '';
+    return `<button class="ex-choice ${esc(c.tone || '')}" type="button" data-ex-choice="${esc(c.id)}" ${c.disabled ? 'disabled' : ''} title="${esc(c.reason || c.hint)}">`
+      + `<span class="ec-cost">${esc(cn)}</span>`
+      + `<span class="ec-main">${esc(c.label)}</span>`
+      + `<span class="ec-hint">${esc(c.disabled && c.reason ? c.reason : c.hint)}</span></button>`;
+  }).join('');
+  if (exBody) {
+    exBody.innerHTML = (inSword ? '' : `<p class="ex-scene-desc">${esc(v.sceneDesc)}</p>`)
+      + (v.clueText ? `<div class="ex-clue"><b>线索</b>　${esc(v.clueText)}</div>` : '')
+      + `<div class="ex-choices">${choices}</div>`;
+  }
+  if (exLog) {
+    exLog.innerHTML = v.log.slice(-6).map((row) => `<div class="xl ${esc(row.tone || '')}">${esc(row.text)}</div>`).join('');
+    try { exLog.scrollTop = exLog.scrollHeight; } catch { /* ignore */ }
+  }
+  const hasExit = !inSword && v.choices.some((c) => c.id === 'exit');
+  if (exFoot) {
+    exFoot.innerHTML = `<span class="ex-note">进度已写入命簿，合上可续；气力 ${v.stamina}/${v.maxStamina} · 信物 ${v.tokenCount}/${v.needTokens} · 入山 1 年寿元出山时统一结算。</span>`
+      + `<div class="ex-btns">${hasExit ? '<button class="p-btn" type="button" data-ex-action="exit">收束出山</button>' : ''}`
+      + '<button class="p-btn" type="button" data-close="explore">合上</button></div>';
+  }
+  if (run.pending && !exDuelCtx) {
+    const pend = run.pending;
+    setTimeout(() => {
+      if (exDuelCtx || !exploreEl || exploreEl.hidden) return;
+      const cur = saveState && life.ensure(saveState).shijing.run;
+      if (cur === run && cur.pending) openExploreDuel(pend, cur);
+    }, 0);
+  }
+}
+
+function renderSettlement(s) {
+  if (!s) return;
+  if (exKicker) exKicker.textContent = '后山秘境 · 出山结算';
+  if (exTitle) exTitle.textContent = s.fail === 'wound' ? '伤重出山' : s.fail === 'stamina' ? '力竭出山' : s.tokenCount >= 3 ? '三信物齐 · 出山' : '收束此行 · 出山';
+  if (exStatus) {
+    exStatus.innerHTML = `<span class="ex-stat">年 <b>${s.year}</b></span>`
+      + `<span class="ex-stat">寿元 <b>-${s.years}</b> 年</span>`
+      + `<span class="ex-stat">信物 <b>${s.tokenCount}/${SHIJING_RULES.needTokens}</b></span>`
+      + `<span class="ex-stat">长明灯 <b>${s.lamps}/${SHIJING_RULES.lampMax}</b></span>`
+      + (s.dead ? '<span class="ex-stat warn">这一世已到头</span>' : '');
+  }
+  if (exBody) {
+    const cls = (line) => (/寿元 -|伤|掉|迫|气血 -|气力耗尽/.test(line) ? 'bad' : 'good');
+    const lines = (s.lines || []).map((line) => `<div class="ex-sum-line ${cls(line)}">${esc(line)}</div>`).join('');
+    exBody.innerHTML = `<div class="ex-sum">
+      <div class="ex-sum-title">${s.fail === 'wound' ? '伤重被抬出山' : s.fail === 'stamina' ? '气力耗尽，扶着山石退出来' : s.tokenCount >= 3 ? '三件信物齐全，见好就收' : '见好就收'}</div>
+      <div class="ex-sum-sub">入山 1 年寿元${s.fail ? ' + 被迫退出再折 1 年' : ''} · 所得已写回命簿</div>
+      <div class="ex-sum-list">${lines || '<div class="ex-sum-line">空着手出来，只沾了一身山雾。</div>'}</div>
+      <div class="ex-sum-result" id="ex-exchange-result">${(life.ensure(saveState).bag.tally || 0) >= 3
+        ? '身上已有 3 件以上信物：可在这里直接换「后山宝匣」，也可带回主账本（秘境面板）再换。'
+        : '信物已入储物袋；凑齐 3 件，可在主账本秘境面板换「后山宝匣」。'}</div>
+    </div>`;
+  }
+  if (exLog) exLog.innerHTML = '';
+  const tally = saveState ? (life.ensure(saveState).bag.tally || 0) : 0;
+  if (exFoot) {
+    exFoot.innerHTML = `<span class="ex-note">回主账本后，信物可折战力/渡劫加成，也可三件换宝。</span><div class="ex-btns">`
+      + (tally >= 3 ? '<button class="p-btn" type="button" data-ex-action="exchange">三信物换宝</button>' : '')
+      + '<a class="p-btn" href="./scenes.html?scene=map">回舆图</a>'
+      + '<button class="p-btn" type="button" data-ex-action="again">再入山一次</button>'
+      + '<button class="p-btn" type="button" data-close="explore">合上</button></div>';
+  }
+}
+
+function renderExplore() {
+  if (!exploreEl) return;
+  if (!saveState) { renderExploreGuest(); return; }
+  if (settleView) { renderSettlement(settleView); return; }
+  const run = life.ensure(saveState).shijing.run;
+  if (!run) { renderExploreIntro(); return; }
+  if (run.done && !run._settled) {
+    const summary = explore.settle(saveState, run);
+    settleView = summary;
+    persistSave();
+    refreshSeenUI();
+    updateHud();
+    renderSettlement(summary);
+    return;
+  }
+  renderExploreActive(run);
+}
+
+function openExplore() {
+  if (exDuelCtx) return;
+  closeCard();
+  closeJournal();
+  cancelWalk();
+  keys.clear();
+  syncSave();
+  updateHud();
+  if (exploreEl) exploreEl.hidden = false;
+  overlay = 'explore';
+  renderExplore();
+}
+
+function startNewExploreRun() {
+  if (!saveState) return;
+  if (life.isDead(saveState)) { toast('这一世已经到头了，不能再入山。'); return; }
+  if (vitals.hpRatio(saveState) < 0.25) { toast('气血太虚，先从主账本养伤再来。'); return; }
+  const run = explore.createRun(saveState, { fresh: true });
+  if (!run) { toast('山门今天没开。'); return; }
+  settleView = null;
+  persistSave();
+  refreshSeenUI();
+  updateHud();
+  if (curId !== 'back') go('back');
+  renderExplore();
+  toast('入山寻物 · 气力 ' + run.stamina + ' 点');
+}
+
+function actExplore(id) {
+  if (!saveState) return;
+  const l = life.ensure(saveState);
+  const run = l.shijing.run;
+  if (!run) return;
+  const out = explore.choose(saveState, run, id);
+  if (!out.ok) {
+    toast(out.error || '这一步走不成。');
+    return;
+  }
+  persistSave();
+  if (out.scene && out.scene !== curId) go(out.scene);
+  refreshSeenUI();
+  updateHud();
+  if (out.battle) {
+    openExploreDuel(out.battle, run);
+    return;
+  }
+  if (run.done) {
+    const summary = explore.settle(saveState, run);
+    settleView = summary;
+    persistSave();
+    refreshSeenUI();
+    updateHud();
+    renderExplore();
+    return;
+  }
+  renderExplore();
+}
+
+function doExchangeTreasure() {
+  if (!saveState) return;
+  const r = life.exchangeShijingTreasure(saveState);
+  if (!r.ok) { toast(r.why || '换不了。'); return; }
+  persistSave();
+  refreshSeenUI();
+  updateHud();
+  const box = $('ex-exchange-result');
+  const bits = [`灵石 +${r.lingshi}`, `道行 +${r.merit}`, `悟 +${r.wu}`, `药 +${r.herb}`, `${r.namedName} ×1`];
+  if (box) box.innerHTML = `<b>${esc(r.box)}</b>　${esc(bits.join(' · '))}　（余信物 ${r.tallyLeft} 件）`;
+  const btn = exploreEl && exploreEl.querySelector('[data-ex-action="exchange"]');
+  if (btn && r.tallyLeft < 3) { btn.disabled = true; btn.textContent = '已换宝'; }
+  toast(`后山宝匣 · 灵石 +${r.lingshi} · 道行 +${r.merit} · ${r.namedName} ×1`);
+}
+
+function onExploreClick(e) {
+  const actBtn = e.target.closest && e.target.closest('[data-ex-action]');
+  if (actBtn) {
+    const action = actBtn.getAttribute('data-ex-action');
+    if (action === 'start' || action === 'again') startNewExploreRun();
+    else if (action === 'exit') actExplore('exit');
+    else if (action === 'exchange') doExchangeTreasure();
+    else if (action === 'journal') { closeExplore(); openJournal(); }
+    return;
+  }
+  const choiceBtn = e.target.closest && e.target.closest('[data-ex-choice]');
+  if (choiceBtn && !choiceBtn.disabled) actExplore(choiceBtn.getAttribute('data-ex-choice'));
+}
+
+function onDuelClick(e) {
+  if (!exDuelCtx) return;
+  if (e.target.closest && e.target.closest('[data-ed-close]')) { finishExploreDuel(); return; }
+  const btn = e.target.closest && e.target.closest('[data-ed]');
+  if (btn && !btn.disabled) duelAct(btn.getAttribute('data-ed'));
+}
+
+/* 心魔 / 剑灵：用 G-02 的卡牌斗法规则，在寻物面板里就地打 */
+function openExploreDuel(desc, run) {
+  if (!saveState || exDuelCtx || !desc) return;
+  const l = life.ensure(saveState);
+  const duel = life.startDuel(saveState, desc.key || desc.opponentId || 'inner_demon', {
+    trigger: desc.trigger || 'demon',
+    title: desc.title || '后山斗法',
+    text: desc.text || '',
+    profile: life.duelProfile(saveState, {
+      hp: vitals.hpOf(saveState),
+      hpMax: vitals.hpMax(saveState),
+      name: l.name || '无名',
+      rankName: life.rankOf(saveState).name,
+    }),
+  });
+  if (!duel) { toast('这一场斗法没摆起来。'); return; }
+  if (desc.boon) {
+    const sh = Number(desc.boon.shield) || 0;
+    const mom = Number(desc.boon.momentum) || 0;
+    if (sh) duel.player.shield += sh;
+    if (mom) duel.player.momentum = Math.min(100, duel.player.momentum + mom);
+    duel.log.push({ round: 0, side: 'sys', tone: 'good', text: `线索在身：先守住第一息（护体 +${sh} · 势 +${mom}）。` });
+  }
+  exDuelCtx = { duel, run, desc, settle: null, resolved: null, escArmed: false };
+  if (exDuelEl) exDuelEl.hidden = false;
+  overlay = 'duel';
+  renderExploreDuel();
+}
+
+function renderExploreDuel() {
+  if (!exDuelCtx || !exDuelBody) return;
+  const { duel, settle, resolved } = exDuelCtx;
+  const p = duel.player;
+  const f = duel.foe;
+  const chance = life.duelWinChance(duel);
+  const acts = life.duelActions(duel);
+  const intent = life.duelIntentView(duel);
+  const pPct = Math.max(0, Math.min(100, (p.hp / p.hpMax) * 100));
+  const fPct = Math.max(0, Math.min(100, (f.hp / f.hpMax) * 100));
+  const logHtml = duel.log.slice(-10).map((row) => `<div class="dl ${esc(row.side || '')} ${esc(row.tone || '')}"><i>${esc(row.round || '·')}</i>${esc(row.text)}</div>`).join('');
+  const resultHtml = settle ? `<div class="ed-result">
+      <div class="ed-res-kicker">${settle.outcome === 'win' ? '胜' : settle.outcome === 'lose' ? '负' : '退'} · 胜率估算 ${chance}%</div>
+      <div class="ed-res-line">${esc(settle.line)}</div>
+      <div class="ed-res-bits">${(settle.bits || []).map((b) => `<span>${esc(b)}</span>`).join('') || '<span>无所得，也无所失。</span>'}</div>
+      ${resolved && resolved.lines && resolved.lines.length ? `<div class="ex-sum-list">${resolved.lines.map((x) => `<div class="ex-sum-line">${esc(x)}</div>`).join('')}</div>` : ''}
+      <button class="p-btn" type="button" data-ed-close>收功</button>
+    </div>` : '';
+  const actsHtml = acts.map((a, i) => `<button class="ed-act" type="button" data-ed="${esc(a.id)}" ${a.available ? '' : 'disabled'} title="${esc(a.reason || a.desc)}">`
+    + `<i>${i + 1}</i><b>${esc(a.name)}${a.count != null ? ` ×${a.count}` : ''}</b><span>${esc(a.sub || '')}</span><small>${esc(a.available ? (a.detail || '') : (a.reason || a.detail || ''))}</small></button>`).join('');
+  const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
+  exDuelBody.innerHTML = `<div class="ed-head">
+      <div><div class="ed-kicker">${esc(duel.title || '后山斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合</div>
+      <h2 class="ed-title">${esc(duel.foe.name)}</h2></div>
+      <div style="text-align:right;font-size:11px;color:#7a5a22">胜率 <b style="font-size:16px;color:#8c5a3c">${chance}%</b></div>
+    </div>
+    <div class="ed-sub">${esc(duel.text || '')}</div>
+    <div class="ed-board">
+      <div class="ed-side foe">
+        <div class="ed-who"><b>${esc(f.name)}</b><span>${esc(f.sub || '')}</span></div>
+        <div class="ed-row"><span>气血</span><div class="ed-bar"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
+        <div class="ed-row"><span>势</span><div class="ed-bar mom"><i style="width:${Math.max(0, Math.min(100, f.momentum))}%"></i></div><em>${Math.round(f.momentum)}</em></div>
+        <div class="ed-tags">${f.shield > 0 ? `<span class="ed-tag">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="ed-tag warn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="ed-tag warn">蓄势</span>' : ''}<span class="ed-tag">动向 · ${esc(intent.name)}</span></div>
+        <div class="ed-intent">${esc(intent.hint || '')}</div>
+      </div>
+      <div class="ed-vs">对</div>
+      <div class="ed-side me">
+        <div class="ed-who"><b>${esc(p.name)}</b><span>${esc(p.rankName || '')}</span></div>
+        <div class="ed-row"><span>气血</span><div class="ed-bar"><i style="width:${pPct}%"></i></div><em>${Math.max(0, Math.round(p.hp))}/${p.hpMax}</em></div>
+        <div class="ed-row"><span>势</span><div class="ed-bar mom"><i style="width:${Math.max(0, Math.min(100, p.momentum))}%"></i></div><em>${Math.round(p.momentum)}</em></div>
+        <div class="ed-tags">${p.shield > 0 ? `<span class="ed-tag">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="ed-tag warn">借势</span>' : ''}<span class="ed-tag">符 ${p.charm}</span><span class="ed-tag">丹 ${p.pill}</span><span class="ed-tag">剑意 ${Math.round(p.swordIntent)}</span></div>
+      </div>
+    </div>
+    <div class="ed-log">${logHtml}</div>
+    ${resultHtml || `<div class="ed-acts">${actsHtml}</div>`}
+    <div style="font-size:10.5px;color:#85724f;letter-spacing:.06em">${settle ? '这一场已经收场。' : '数字键 1–6 出招 · Esc 退（两按确认）'}</div>`;
+  try { const lg = exDuelBody.querySelector('.ed-log'); if (lg) lg.scrollTop = lg.scrollHeight; } catch { /* ignore */ }
+}
+
+function duelAct(id) {
+  const ctx = exDuelCtx;
+  if (!ctx || ctx.settle || !saveState) return;
+  const r = life.duelStep(saveState, ctx.duel, id);
+  if (!r || !r.ok) { toast((r && r.error) || '这一式使不出来。'); return; }
+  if (r.finished) {
+    const settle = life.duelSettleCard(saveState, ctx.duel, {
+      trigger: ctx.desc.trigger || 'demon', embedded: true, skipIntent: true, silent: true,
+    });
+    ctx.settle = settle;
+    ctx.resolved = explore.resolveBattle(saveState, ctx.run, {
+      outcome: ctx.duel.over, duel: ctx.duel, settle,
+    });
+    persistSave();
+    refreshSeenUI();
+    updateHud();
+  }
+  renderExploreDuel();
+}
+
+function finishExploreDuel() {
+  if (!exDuelCtx) return;
+  const ctx = exDuelCtx;
+  exDuelCtx = null;
+  if (exDuelEl) exDuelEl.hidden = true;
+  overlay = 'explore';
+  if (exploreEl) exploreEl.hidden = false;
+  persistSave();
+  updateHud();
+  const run = ctx.run;
+  if (saveState && run && run.done && !run._settled) {
+    const summary = explore.settle(saveState, run);
+    settleView = summary;
+    persistSave();
+    refreshSeenUI();
+    updateHud();
+  }
+  renderExplore();
+}
+
+/* ------------------------------------------------------------------ */
 /* 切景                                                                */
 /* ------------------------------------------------------------------ */
 let goChain = Promise.resolve();
@@ -736,7 +1217,8 @@ async function doGo(id, opts = {}) {
     if (opts.reset) resetView();
     return true;
   }
-  closeOverlays();
+  closeCard();
+  closeJournal();
   cancelWalk();
   keys.clear();
   joy.x = 0; joy.y = 0; resetJoyKnob();
@@ -926,6 +1408,9 @@ function bindUI() {
 
   if (btnJournal) btnJournal.addEventListener('click', () => { if (overlay === 'journal') closeJournal(); else openJournal(); });
   if (btnAudio) btnAudio.addEventListener('click', () => { toggleAudio(); });
+  if (btnExplore) btnExplore.addEventListener('click', () => { if (overlay === 'explore') closeExplore(); else openExplore(); });
+  if (exploreEl) exploreEl.addEventListener('click', onExploreClick);
+  if (exDuelEl) exDuelEl.addEventListener('click', onDuelClick);
 
   document.addEventListener('click', (e) => {
     const c = e.target.closest && e.target.closest('[data-close]');
@@ -933,6 +1418,7 @@ function bindUI() {
     const w = c.getAttribute('data-close');
     if (w === 'card') closeCard();
     else if (w === 'journal') closeJournal();
+    else if (w === 'explore') closeExplore();
   });
 
   jList.addEventListener('click', (e) => {
@@ -967,8 +1453,32 @@ function bindUI() {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.repeat) return;
     const code = e.code || '';
+    if (exDuelCtx) {
+      const ctx = exDuelCtx;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (ctx.settle) { finishExploreDuel(); return; }
+        if (!ctx.escArmed) { ctx.escArmed = true; toast('再按一次 Esc 收手退开。'); return; }
+        duelAct('retreat');
+        return;
+      }
+      if (ctx.settle) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finishExploreDuel(); }
+        return;
+      }
+      if (e.key.length === 1) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= 6) {
+          e.preventDefault();
+          const a = life.duelActions(ctx.duel)[n - 1];
+          if (a && a.available) duelAct(a.id);
+        }
+      }
+      return;
+    }
     if (e.key === 'Escape') {
-      if (overlay) { e.preventDefault(); closeOverlays(); }
+      if (overlay === 'explore') { e.preventDefault(); closeExplore(); }
+      else if (overlay) { e.preventDefault(); closeOverlays(); }
       else {
         /* ?from= 一律忽略：Esc 回舆图；回标题走「回标题」按钮。 */
         location.href = './scenes.html?scene=map';
@@ -1043,7 +1553,7 @@ function showFallback(err) {
 function setupRenderer() {
   if (!window.WebGLRenderingContext) throw new Error('WebGL unavailable');
   const r = new THREE.WebGLRenderer({
-    canvas: stageEl, antialias: !isMobile, alpha: false,
+    canvas: stageEl, antialias: QUALITY.antialias, alpha: false,
     powerPreference: 'high-performance', stencil: false, depth: true,
   });
   renderer = r;
@@ -1051,14 +1561,15 @@ function setupRenderer() {
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
-  if (!isMobile) {
+  if (QUALITY.shadows) {
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
   }
   viewW = window.innerWidth;
   viewH = window.innerHeight;
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.8));
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, QUALITY.pixelRatio));
   r.setSize(viewW, viewH, false);
+  try { document.body.setAttribute('data-quality', QUALITY.name); } catch { /* ignore */ }
 
   camera = new THREE.PerspectiveCamera(fovFor(viewW / Math.max(1, viewH)), viewW / Math.max(1, viewH), 0.1, 420);
   camera.rotation.order = 'YXZ';
@@ -1075,7 +1586,7 @@ function setupRenderer() {
     viewW = window.innerWidth;
     viewH = window.innerHeight;
     isMobile = viewW <= 760 || COARSE;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, QUALITY.pixelRatio));
     renderer.setSize(viewW, viewH, false);
     camera.aspect = viewW / Math.max(1, viewH);
     camera.fov = fovFor(camera.aspect);
@@ -1086,11 +1597,54 @@ function setupRenderer() {
 /* ------------------------------------------------------------------ */
 /* 调试钩子：window.__shijing                                          */
 /* ------------------------------------------------------------------ */
+function debugExplore() {
+  if (!saveState) return { guest: true };
+  const l = life.ensure(saveState);
+  const st = explore.exploreStatus(saveState);
+  const run = l.shijing.run;
+  const v = run ? explore.view(saveState, run) : null;
+  return {
+    status: st,
+    run: run ? {
+      scene: run.scene, stamina: run.stamina, maxStamina: run.maxStamina, lamps: run.lamps,
+      tokens: Object.keys(run.tokens || {}).filter((k) => run.tokens[k]),
+      clues: Object.keys(run.clues || {}).filter((k) => run.clues[k]),
+      done: run.done, fail: run.fail, step: run.steps,
+      pending: run.pending ? run.pending.key : null,
+    } : null,
+    view: v ? {
+      scene: v.scene, sceneName: v.sceneName, stamina: v.stamina, tokenCount: v.tokenCount,
+      lamps: v.lamps, hp: v.hp, projectedHp: v.projectedHp,
+      choices: v.choices.map((c) => ({ id: c.id, disabled: !!c.disabled, cost: c.cost })),
+      log: v.log.map((x) => x.text),
+    } : null,
+    settle: settleView ? {
+      years: settleView.years, fail: settleView.fail, tokens: settleView.tokens,
+      tokensLost: settleView.tokensLost, lingshi: settleView.lingshi, merit: settleView.merit,
+      wu: settleView.wu, swordIntent: settleView.swordIntent, herbs: settleView.herb,
+      sword: settleView.sword, lamps: settleView.lamps, demon: settleView.demonCleared,
+      wounds: settleView.wounds, hurt: settleView.hurt, lines: settleView.lines,
+    } : null,
+    duel: exDuelCtx ? {
+      title: exDuelCtx.duel.title, over: exDuelCtx.duel.over, round: exDuelCtx.duel.round,
+      settled: !!exDuelCtx.settle,
+    } : null,
+    overlay,
+  };
+}
+
 function debugState() {
   const obs = currentObs();
   const info = {
     started, ready: !!renderer, webgl: !!renderer, dead, error: bootError || null,
     scene: curId, guest: !saveState, savePresent: !!saveState, loadMs, overlay,
+    quality: QUALITY.name,
+    render: renderer ? {
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+    } : null,
   };
   if (saveState) {
     try {
@@ -1098,6 +1652,8 @@ function debugState() {
       info.rank = life.rankOf(saveState).name;
       info.year = saveState.life.year;
       info.merit = saveState.merit || 0;
+      info.shijing = explore.exploreStatus(saveState);
+      info.shijingRun = info.shijing.active ? debugExplore().run : null;
     } catch { /* ignore */ }
   }
   const got = ALL_POINTS.reduce((n, p) => n + (obs[p.id] ? 1 : 0), 0);
@@ -1162,6 +1718,16 @@ window.__shijing = {
   audio: () => toggleAudio(),
   scenes: SCENES.map((s) => s.id),
   pointIds: ALL_POINTS.map((p) => p.id),
+  explore: {
+    open: () => openExplore(),
+    close: () => closeExplore(),
+    start: () => { startNewExploreRun(); return debugExplore(); },
+    choose: (id) => { actExplore(id); return debugExplore(); },
+    exchange: () => { doExchangeTreasure(); return debugExplore(); },
+    duel: (id) => { duelAct(id); return debugExplore(); },
+    finishDuel: () => { finishExploreDuel(); return debugExplore(); },
+    state: () => debugExplore(),
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -1202,7 +1768,11 @@ async function init() {
   if (openingEl) openingEl.classList.add('done');
   setTimeout(() => { if (openingEl && openingEl.parentNode) openingEl.parentNode.removeChild(openingEl); }, 950);
   setTimeout(() => { if (hintEl) hintEl.classList.add('dim'); }, 15000);
+  try {
+    if (saveState && life.ensure(saveState).shijing.run) toast('上一趟后山寻物还没收束，可从「入山寻物」接着走。');
+  } catch { /* ignore */ }
   window.__shijing.scene = () => curId;
+  window.__shijing.quality = QUALITY.name;
 }
 
 init().catch((e) => {

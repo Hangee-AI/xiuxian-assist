@@ -35,7 +35,7 @@ export const MINDS_EXT2 = [
     call: '广场上人站齐了。赵阈退到石栏后头，把名单从袖子里抽出来一半。',
     scene: 'plaza',
     need: [{ key: 'visit_plaza', n: 1, text: '去广场替他点一次名' }],
-    pay: { bond: 1, merit: 6, log: '你喊到第七个名字，他在旁边轻轻应了一声。名单上那个名字是他自己的。' },
+    pay: { bond: 1, merit: 6, log: '你喊到第七个名字，他在旁边应了一声。名单上那个名字是他自己的。' },
     due: 7,
     hint: '宗门广场 · 大比点名',
     weight: 5,
