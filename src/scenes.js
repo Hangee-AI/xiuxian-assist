@@ -717,6 +717,7 @@ function panelLabelText() {
 }
 function syncPanelA11y() {
   a11yQueued = false;
+  updateLifeGoalBar();
   if (!panelRoot.classList.contains('open')) {
     const back = panelOpener;
     panelOpener = null;
@@ -1024,10 +1025,112 @@ function giveMerit(n) {
   return got;
 }
 
+/* ---------------- G-11 · 五幕目标条与达成字卡 ---------------- */
+function updateLifeGoalBar() {
+  const bar = document.getElementById('life-goal');
+  if (!bar) return;
+  if (typeof life.actGoalInfo !== 'function') { bar.hidden = true; return; }
+  const evOpen = panelRoot.classList.contains('open') && !!panelRoot.querySelector('.ev-panel');
+  const show = !EMBED && (cur === 'map' || evOpen);
+  bar.hidden = !show;
+  bar.classList.toggle('goal-ev', evOpen);
+  // 窄屏舆图：底栏高度随按钮/内容变，把目标条直接放到底栏上方，别压住它
+  if (show && !evOpen && cur === 'map' && window.innerWidth <= 820) {
+    const dock = document.getElementById('map-dock');
+    if (dock && !dock.hidden) {
+      const r = dock.getBoundingClientRect();
+      bar.style.bottom = `${Math.max(120, Math.round(window.innerHeight - r.top + 8))}px`;
+    }
+  } else {
+    bar.style.bottom = '';
+  }
+  if (!show) return;
+  const info = life.actGoalInfo(state);
+  const actEl = document.getElementById('lg-act');
+  const progEl = document.getElementById('lg-prog');
+  const titleEl = document.getElementById('lg-title');
+  const leftEl = document.getElementById('lg-left');
+  const rewardEl = document.getElementById('lg-reward');
+  const fillEl = document.getElementById('lg-fill');
+  if (info.allDone) {
+    bar.classList.add('lg-done');
+    if (actEl) actEl.textContent = '本世目标 · 五幕已走完';
+    if (progEl) progEl.textContent = '5/5';
+    if (titleEl) titleEl.textContent = '此后的路，随你走';
+    if (leftEl) leftEl.textContent = '五幕目标都了了。';
+    if (rewardEl) rewardEl.textContent = '这一世已无挂账的目标';
+    if (fillEl) fillEl.style.width = '100%';
+    return;
+  }
+  const it = info.current;
+  bar.classList.remove('lg-done');
+  if (actEl) actEl.textContent = `本世目标 · ${info.actLabel}`;
+  if (progEl) progEl.textContent = `${it.cur}/${it.max}`;
+  if (titleEl) titleEl.textContent = it.title;
+  if (leftEl) leftEl.textContent = it.remaining;
+  if (rewardEl) rewardEl.textContent = `达成：${it.reward}`;
+  if (fillEl) fillEl.style.width = `${it.pct}%`;
+}
+
+let actCardCur = null;
+let actCardOpen = false;
+function maybeShowActCard() {
+  const el = document.getElementById('act-card');
+  if (!el || actCardOpen) return;
+  if (typeof life.actCardFor !== 'function') return;
+  if (panelRoot.classList.contains('open')) return;
+  if (life.isDead(state)) return;
+  const card = life.actCardFor(state);
+  if (!card) return;
+  actCardCur = card;
+  actCardOpen = true;
+  const kicker = document.getElementById('ac-kicker');
+  const title = document.getElementById('ac-title');
+  const body = document.getElementById('ac-body');
+  const reward = document.getElementById('ac-reward');
+  if (kicker) kicker.textContent = card.kicker;
+  if (title) title.textContent = card.title;
+  if (body) body.textContent = card.body;
+  if (reward) reward.textContent = `达成：${card.reward}`;
+  el.hidden = false;
+  sfx('card_in');
+  const btn = document.getElementById('ac-ok');
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch { /* ignore */ } }
+}
+function closeActCard() {
+  if (!actCardOpen || !actCardCur) return;
+  const el = document.getElementById('act-card');
+  if (typeof life.markActCardShown === 'function') life.markActCardShown(state, actCardCur.id);
+  save();
+  actCardOpen = false;
+  actCardCur = null;
+  if (el) el.hidden = true;
+  setTimeout(maybeShowActCard, 140);
+}
+document.getElementById('ac-ok')?.addEventListener('click', closeActCard);
+addEventListener('resize', () => { updateLifeGoalBar(); });
+document.addEventListener('keydown', (e) => {
+  if (!actCardOpen) return;
+  if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    e.stopPropagation();
+    closeActCard();
+  }
+}, true);
+
 function syncHud() {
   const spent = life.takeSpent();
   if (spent) lifeFx(spent);
   const l = life.ensure(state);
+  // G-11：顺序结算五幕目标；记账/发奖只走既有字段与既有入口，错过的下一拍补。
+  if (typeof life.actGoalsTick === 'function') {
+    const fresh = life.actGoalsTick(state);
+    if (fresh.length) {
+      save();
+      const last = fresh[fresh.length - 1];
+      toast(`本世目标达成 · ${last.actLabel}：${last.title}`, 2400);
+    }
+  }
   // 年份一跳，HUD 就闪一下：这一年不是白过的
   if (lastYearShown !== null && lastYearShown !== l.year && ageEl) {
     ageEl.classList.add('tick');
@@ -1127,6 +1230,8 @@ function syncHud() {
     }
     toast(bits.join(' ｜ '), 2600);
   }
+  updateLifeGoalBar();
+  maybeShowActCard();
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -2098,6 +2203,7 @@ function renderScene(id, quiet = false) {
   const sc = SCENES[id];
   if (!sc) return;
   cur = id;
+  updateLifeGoalBar();
   // 刷新续玩：人在哪一页就记哪一页；换场景时，上一张没结算的卡已经不算了。
   if (!quiet) writeSession({ scene: id, card: '' });
   // 舆图上多一层会走的雾：热点才像从画里浮出来，不是贴在画上
@@ -2667,6 +2773,8 @@ function closePanel() {
   panelRoot.dataset.pid = '';
   document.removeEventListener('keydown', onEsc);
   if (cancel) cancel();
+  updateLifeGoalBar();
+  maybeShowActCard();
   // 嵌在全景页里：面板收起后，把覆盖层也交还给父页（等收起动画走完再报）
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
@@ -8209,7 +8317,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),

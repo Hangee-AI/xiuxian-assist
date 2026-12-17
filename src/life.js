@@ -70,6 +70,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
   }
 }
 import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
+import { ACT_GOALS, actGoalInfo, actGoalsTick, actCardFor, markActCardShown } from './act_goals.js';
 import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
 import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
 import { SHIJING_RULES, TREASURE_BOX, SCENE_ORDER } from './shijing/explore_data.js';
@@ -134,6 +135,7 @@ export { GOALS, GOAL_PICK, GOAL_CARDS, goalEvent, runGoal, runInfo, runVerdict, 
 export { FATE_ENDINGS, FATE_ACTS, fatePick, fateEvent, fateInfo, fateVerdict, fateFor, fatePerson, startFate };
 export { LEDGER_OPENERS, LEDGER_RETURNS };
 export { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine };
+export { ACT_GOALS, actGoalInfo, actGoalsTick, actCardFor, markActCardShown };
 export { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK };
 export { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS, SPIRIT_CARDS };
 export { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER };
