@@ -1,0 +1,282 @@
+# L-02 · 授权台账收口（包内素材逐项核对 + 上架前必补清单）
+
+> 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 130 条，含路径/字节/sha256/全部授权字段）
+> 自动校验脚本：`node scripts/verify-rights-ledger.mjs`（输出 JSON；本次结果 `docs/handoff/artifacts/L-02/ledger-verify.json`）
+> 口径：**只写仓库里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权。
+
+---
+
+## 0. 一句话结论与一致率
+
+- **当前包内运行素材 = `public/assets/**`，共 130 个文件 / 36,239,399 B**；台账逐项 130 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**。
+- **一致率：100.00%**（`matched=130`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **包内 BGM 文件 = 0**（`public/assets/voice/bgm/` 无音频文件）；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。
+- **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
+- **AI 生成素材通道**：H-03、H-04C（5 张头像底图）、H-04X 均为本地扩散 **DreamShaper-8（CreativeML OpenRAIL-M）+ LCM LoRA（openrail++ / OpenRAIL++-M）**，可商用但须遵守 OpenRAIL 使用限制并完成 Steam AI 披露。**SDXL-turbo 仅作内部参考，包内 0 文件**。
+- **旧台账记录更正**：`docs/art/H-03-scenes-refresh.md`、`docs/art/gen/h04x/manifest.json`、`scripts/art/build-h04x.py` 曾把 LCM LoRA 记作 MIT；本台账按 Hugging Face 模型卡、`docs/handoff/REPORT_H-04R.md` 与 `docs/packaging/K-20R-rights-ledger.md` 统一更正为 **openrail++（OpenRAIL++-M）**。
+- **H-04C 事实补充**：8 套 = 5 张头像（DreamShaper-8+LCM 底图 + 手写 SVG 道具层）+ 3 个图标（**纯手写 SVG 矢量重画，未用扩散模型**）；任务口述的「8 张均为本地扩散」与 H-04C manifest 不符，本台账以 manifest/代码为准。
+- **仍需补的授权/凭证**：见 §7 一页清单；当前有 1 个 `BLOCKED` 凭证缺口（OpenRAIL 许可全文/模型卡快照与权重取证，G-01）及第三方 MIT 声明随包缺口（G-02）。
+
+### 0.1 范围与计数
+
+| 类别 | 文件数 | 字节 | 路径 |
+|---|---:|---:|---|
+| 字体（woff2 + OFL 文本） | 2 | 1,502,314 | `public/assets/fonts/**` |
+| CC0 贴图 | 4 | 378,334 | `public/assets/textures/**` |
+| CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/**` |
+| H-03 场景/主视觉（15 PNG + 15 JPG） | 30 | 27,174,551 | `public/assets/scenes/*-v3.{png,jpg}`、`keyart-v3-{a,b,c}.{png,jpg}` |
+| H-03 响应式派生 | 60 | 3,688,132 | `public/assets/scenes/resp/**` |
+| H-03 派生 `gate-lite.webp` | 1 | 163,728 | `public/assets/scenes/gate-lite.webp` |
+| H-04C 头像/图标（8 套 × 3 档） | 24 | 754,034 | `public/assets/npc/h04r/**` |
+| H-04X 结局 CG（4 族 × 横/竖） | 8 | 2,547,229 | `public/assets/endings/**` |
+| **包内合计** | **130** | **36,239,399** | `public/assets/**` |
+
+> 不在 130 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
+
+---
+
+## 1. 字体（Noto Serif SC 子集）
+
+| 文件路径 | 来源 | 许可证名与版本 | 获取日期 | 可否商用 | 改动说明 | 署名要求 | 凭证位置 | 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `public/assets/fonts/NotoSerifSC-subset.woff2`<br>`1,497,964 B`<br>sha256 `6f4494c4f9677e8a1ce4370ab0f350be530b33071314b99d56fc1ed8ae6e8761` | Google Fonts 官方仓库 `google/fonts / ofl/notoserifsc`（上游 `NotoSerifSC[wght].ttf` 25,125,512 B，sha256 `050080d9…c66f9`） | **SIL Open Font License 1.1** | 2026-12-17 | **可商用** | 子集化为 4,241 码位（GB2312 一级 3,755 + 游戏用字 217 + 标点/ASCII），保留 `wght` 200–900 可变轴与 GSUB/GPOS；fontTools 4.69.1 `pyftsubset` → woff2 | 保留版权行（Copyright 2012 Google Inc. All Rights Reserved.）与 OFL 全文；**OFL 不要求界面署名** | `public/assets/fonts/LICENSE-NotoSerifSC.txt`；`docs/art/LICENSE_LEDGER_H07.md §1`；`docs/art/LICENSE_VERIFY.md §2` | `in_package` 已核对 |
+| `public/assets/fonts/LICENSE-NotoSerifSC.txt`<br>`4,350 B`<br>sha256 `5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6` | `https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt` | **SIL Open Font License 1.1** 全文（94 行） | 2026-12-17 | 不适用（许可文本） | 无；与上游 OFL.txt 逐字节一致（`cmp` exit 0） | 随字体分发，保留 OFL 全文与版权行 | `docs/art/LICENSE_VERIFY.md §2`；`scripts/publish.sh` 显式同步字体目录 | `in_package` 已核对 |
+
+**代码核对（以实际代码为准）**：
+- `src/fonts.js`：`FONT_URL = './assets/fonts/NotoSerifSC-subset.woff2'`，`ensureSerifFont()` 注入 `@font-face`（`font-family:"Lingxu Serif"`，`font-weight:200 900`）。**K-19S 曾移除 `@font-face`，但 H-07 已恢复；当前实际代码有 `@font-face`，且指向包内真实文件**。
+- `shijing.html:11-17`：页内 `@font-face` 实际存在，指向 `./assets/fonts/NotoSerifSC-subset.woff2`。
+- `scripts/publish.sh:70-77`：同步 `public/assets/fonts` 下的 woff2 与 `LICENSE-NotoSerifSC.txt` 到 `dist-share/assets/fonts/`。
+- 未入库的复现项：字体子集化脚本未进仓库（仅参数/码位记录在 `LICENSE_LEDGER_H07.md` §1）；不影响 OFL 合规，列为 P2 留档建议。
+
+---
+
+## 2. CC0 贴图（4 张）
+
+| 文件路径 | 来源（作者） | 许可证名与版本 | 获取日期 | 可否商用 | 改动说明 | 署名要求 | 凭证位置 | 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `public/assets/textures/stone.jpg`<br>139,346 B / 1024×1024 JPG q76 | Poly Haven `monastery_stone_floor`（Amal Kumar）<br>https://polyhaven.com/a/monastery_stone_floor | **CC0 1.0 Universal** | 2026-12-17 | **可商用** | 1024×1024 原图→q76（原图 sha256 `8e52ec98…84ae`） | **不要求署名**（已在 `assets/CREDITS.md` 列来源） | `docs/art/LICENSE_LEDGER_H07.md §4`；`docs/art/LICENSE_VERIFY.md §3` | `in_package` 已核对 |
+| `public/assets/textures/wood.jpg`<br>138,855 B / 1024×1024 JPG q76 | Poly Haven `dark_wood`（Dario Barresi / Dimitrios Savva / Rico Cilliers）<br>https://polyhaven.com/a/dark_wood | **CC0 1.0 Universal** | 2026-12-17 | **可商用** | 1024×1024 原图→q76 | 不要求署名（同上） | 同上 | `in_package` 已核对 |
+| `public/assets/textures/paper.jpg`<br>44,483 B / 1024×600 JPG q80 | ambientCG `Paper001`（ambientCG）<br>https://ambientcg.com/view?id=Paper001 | **CC0 1.0 Universal** | 2026-12-17 | **可商用** | 1024×600 原图→q80 | 不要求署名（同上） | 同上 | `in_package` 已核对 |
+| `public/assets/textures/cloud.jpg`<br>55,650 B / 1024×1024 JPG q78 | Poly Haven `kloofendal_48d_partly_cloudy_puresky`（Greg Zaal / Jarod Guest）<br>https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | **CC0 1.0 Universal** | 2026-12-17 | **可商用** | 8192×4096 原图裁取云区 (5800,0)–(7848,2048)→1024×1024 JPG q78 | 不要求署名（同上） | 同上 | `in_package` 已核对 |
+
+- 当前 4 张贴图**未被 `src/` 引用**（H-07 记为「入库备用」）；许可不依赖是否已接线。
+- 来源页原文核验记录（Poly Haven JSON-LD `license = CC0 1.0`；ambientCG `CC0` 说明）见 `docs/art/LICENSE_VERIFY.md §3`；原始抓取页面/原图未随仓库归档，列为 P2 留档建议。
+
+---
+
+## 3. CC0 开箱音效（1 条）
+
+| 文件路径 | 来源（作者） | 许可证名与版本 | 获取日期 | 可否商用 | 改动说明 | 署名要求 | 凭证位置 | 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `public/assets/voice/sfx/chest_open.mp3`<br>31,077 B / 2.56 s / 96 kbps MP3<br>sha256 `baa1d592417834d8c986ffd85cda7d694ffb11bab8c133c5ca123fc93ddc705a` | OpenGameArt `open-chest-sfx`，作者 **Oiboo**（任务口述「Oiga Boo」；来源页署名为 **Oiboo**）<br>https://opengameart.org/content/open-chest-sfx<br>原 WAV 445,688 B，sha256 `8dd9b56a66ee38fdf4be52ce1491032430ac3b7c4ea6bc170b0937df45827dba` | **CC0 1.0 Universal** | 2026-12-17 | **可商用** | WAV 2.526 s→响度归一 −16 LUFS / 峰值 −1.5 dBTP→MP3 2.56 s 96 kbps | **不要求署名**（已在 `assets/CREDITS.md` 列来源） | `docs/art/LICENSE_LEDGER_H07.md §3`；`docs/art/LICENSE_VERIFY.md §4`；`assets/CREDITS.md` | `in_package` 已核对 |
+
+- 接线核对：`src/audio.js` `FILE_SFX.chest = './assets/voice/sfx/chest_open.mp3'`；`src/scenes.js:4740` 后山宝匣结算调用 `sfx('chest', true)`；缺文件时回退合成配方 `SOUND.chest`。
+
+---
+
+## 4. H-03 场景 / 主视觉（本地扩散）
+
+**统一信息**：
+- **来源**：本机 CPU 本地扩散（PyTorch 2.16.0+cpu / diffusers / DreamShaper-8 fp16→fp32 / LCM LoRA fused），`LCMScheduler`，6 步，CFG 1.5，原生 768×432；**无网图/库存图/在线生图**。模型权重来自 `hf-mirror.com`，**不进仓库、不随包**。
+- **许可证名与版本**：DreamShaper-8 = **CreativeML OpenRAIL-M**；LCM LoRA = **openrail++（OpenRAIL++-M）**（更正旧文档的 MIT 记录）。
+- **获取/生成日期**：2026-12-17。
+- **可否商用**：**可商用**，须遵守 OpenRAIL 使用限制（不得违法/伤害/欺诈/未成年人剥削/医疗法律自动决策等）；**上架须完成 Steam AI 内容披露**；本项目只交付生成图、不分发权重。
+- **改动说明**：PNG-8 256 色正式源文件 + JPG q90 卡面 + `resp/` 响应式派生（JPG 640/960/1280/1440；keyart 960/1600 JPG+WebP）；`gate-lite.webp` 由 `gate-v3.jpg` 经 `scripts/gen-gate-lite.py` 生成 720×405 / 24 帧循环 WebP 占位。
+- **署名要求**：OpenRAIL 不要求署名；须保留 AI 披露与用途限制说明。
+- **凭证位置**：`deliver/H-03/manifest.json`（30 个 PNG/JPG 的 sha256，全部核对一致）；`deliver/H-03/prompts.json`；`deliver/H-03/run-log.json`；`deliver/H-03/gen-h03.py`；`docs/art/H-03-scenes-refresh.md`；`docs/handoff/REPORT_H-03.md`；`gate-lite` 另有 `scripts/gen-gate-lite.py` 与 `docs/handoff/REPORT_K-19T.md`。
+- **状态**：`in_package` 已核对；**模型许可全文/权重取证见 §7 G-01（BLOCKED 凭证缺口）**。候选 `h03-sword`（seed 4307）在 `deliver/H-03/candidates/`，**未入库、不随包**。
+
+### 4.1 15 张逐项
+
+| # | ID / 标题 | seed | 正式源 PNG | 卡面 JPG | 响应式 `resp/` | 状态 |
+|---:|---|---:|---|---|---|---|
+| 1 | `h03-gate` 山门 | 4001 | `public/assets/scenes/gate-v3.png` | `gate-v3.jpg` | `gate-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 2 | `h03-map` 宗门舆图 | 4002 | `public/assets/scenes/sect-map-v3.png` | `sect-map-v3.jpg` | `sect-map-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 3 | `h03-plaza` 宗门广场 | 4003 | `public/assets/scenes/plaza-v3.png` | `plaza-v3.jpg` | `plaza-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 4 | `h03-library` 藏经阁 | 4004 | `public/assets/scenes/library-v3.png` | `library-v3.jpg` | `library-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 5 | `h03-forest` 迷雾森林 | 4005 | `public/assets/scenes/forest-v3.png` | `forest-v3.jpg` | `forest-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 6 | `h03-alchemy` 丹房 | 4006 | `public/assets/scenes/alchemy-v3.png` | `alchemy-v3.jpg` | `alchemy-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 7 | `h03-realm` 后山秘境 | 4008 | `public/assets/scenes/realm-v3.png` | `realm-v3.jpg` | `realm-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 8 | `h03-tribulation` 渡劫台 | 4209 | `public/assets/scenes/tribulation-v3.png` | `tribulation-v3.jpg` | `tribulation-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 9 | `h03-fu` 符山·朱砂崖 | 4210 | `public/assets/scenes/fu-v3.png` | `fu-v3.jpg` | `fu-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 10 | `h03-zhen` 阵眼·旧阵窟 | 4011 | `public/assets/scenes/zhen-v3.png` | `zhen-v3.jpg` | `zhen-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 11 | `h03-shop` 百宝阁 | 4012 | `public/assets/scenes/shop-v3.png` | `shop-v3.jpg` | `shop-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 12 | `h03-cave` 洞府 | 4013 | `public/assets/scenes/cave-v3.png` | `cave-v3.jpg` | `cave-v3-{640,960,1280,1440}.jpg` | `in_package` |
+| 13 | `h03-keyart-a` 标题 A·山门云阶 | 4114 | `public/assets/scenes/keyart-v3-a.png` | `keyart-v3-a.jpg` | `keyart-v3-a-{960,1600}.{jpg,webp}` | `in_package` |
+| 14 | `h03-keyart-b` 标题 B·残卷命簿 | 4315 | `public/assets/scenes/keyart-v3-b.png` | `keyart-v3-b.jpg` | `keyart-v3-b-{960,1600}.{jpg,webp}` | `in_package` |
+| 15 | `h03-keyart-c` 标题 C·孤峰渡劫台 | 4116 | `public/assets/scenes/keyart-v3-c.png` | `keyart-v3-c.jpg` | `keyart-v3-c-{960,1600}.{jpg,webp}` | `in_package` |
+
+- `resp/` 共 **60** 个派生文件（12 场景×4 尺寸=48 + 3 keyart×4=12），逐文件路径/sha256 见 `L-02-rights-ledger.json`；同源同许可。
+- `public/assets/scenes/gate-lite.webp`（1 个，派生）：来源 `gate-v3.jpg`（sha256 `b62f803a…`）+ `scripts/gen-gate-lite.py`，改动为 720×405 / 24 帧循环 WebP（163,728 B）；凭证 `docs/handoff/REPORT_K-19T.md`、`docs/handoff/REPORT_K-19V.md`；同许可 DreamShaper-8 OpenRAIL-M + LCM openrail++。**旧台账（K-20R/P-04/A-21）未列此文件，本台账已补入。**
+
+---
+
+## 5. H-04C 立绘 / 图标（5 头像 + 3 图标，8 套 / 24 文件）
+
+**统一信息**：
+- **来源**：5 张头像 = H-04R 本地扩散底图（DreamShaper-8 + LCM LoRA，参数/种子见 `origin/deliver/H-04R @ dd66ff6: docs/art/gen/h04r/prompts.json`，sha256 `3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf`）+ H-04C 手写 SVG 道具层（`scripts/art/build-h04c.py` 生成，Chrome headless 光栅化）；**3 个图标 = 纯手写 SVG 矢量重画，未用扩散模型**。
+- **许可证名与版本**：底图 DreamShaper-8 **CreativeML OpenRAIL-M** + LCM LoRA **openrail++（OpenRAIL++-M）**；矢量层/图标为**项目自有**。
+- **获取/生成日期**：2026-12-17。
+- **可否商用**：底图**可商用**（遵守 OpenRAIL 使用限制 + Steam AI 披露）；矢量层/图标可商用。
+- **改动说明**：底图清旧道具后叠加矢量道具 → 1024² RGB 白底 PNG（H-04C master）；H-04W 落位 `public/assets/npc/h04r/`：头像转 1024² JPG 并 Lanczos 派生 256²/40² JPG；图标保留 1024² RGBA PNG 并派生 256²/40² PNG。人物脸/衣纹保留底图原像素（H-04C 校验）。
+- **署名要求**：OpenRAIL 不要求署名（须 AI 披露）；项目自有 SVG 无需署名。
+- **凭证位置**：`docs/art/gen/h04c/manifest.json`（8 套 master sha256、base_sha256、SVG 路径）；`scripts/art/build-h04c.py`；`scripts/art/verify-h04c.mjs`；`docs/handoff/REPORT_H-04C.md`；`docs/handoff/REPORT_H-04W.md`；底图/提示词凭证在远端分支 `origin/deliver/H-04R @ dd66ff6`（5 张底图 sha256 已与 H-04C manifest `base_sha256` 逐一核对一致；`REPORT_H-04R.md` 记录模型权重 sha256 前 16 位）。
+- **状态**：`in_package` 已核对（24 文件）；**底图/提示词凭证只存在于远端分支，未随基线落盘 → 见 §7 G-03（P1 归档缺口）**。H-04C manifest 标注苏持戒尺 `prop_su_law_ruler.png` 为 `BLOCKED: 底图缺失`，该文件只在 `docs/art/gen/h04c/`，**未进 `public/`、不随包**。
+
+| # | 资产（key） | H-04C master（`docs/art/gen/h04c/`） | 包内路径（`public/assets/npc/h04r/`） | 来源 / 许可 | seed（H-04R） | base_sha256 | 状态 |
+|---:|---|---|---|---|---:|---|---|
+| 1 | 陈执事 `chen` | `portrait_chen_danfeng.png`<br>`2b153917…e91d76` | `h04r-chen.jpg` / `-256.jpg` / `-40.jpg` | DreamShaper-8+LCM 底图 + SVG 折扇/眉疤；OpenRAIL | 8121 | `a8bf9a47…075499` | `in_package` |
+| 2 | 守剑人 `nvzi` | `portrait_sword_keeper.png`<br>`29b8124a…c1a8`（**文件名 key=nvzi**） | `h04r-nvzi.jpg` / `-256.jpg` / `-40.jpg` | 同上；SVG 裹布断剑；OpenRAIL | 8201 | `650beaf3…c1c4b2` | `in_package` |
+| 3 | 青梧 `qingwu` | `portrait_qingwu.png`<br>`344996f9…4756` | `h04r-qingwu.jpg` / `-256.jpg` / `-40.jpg` | 同上；SVG 经卷（真字）；OpenRAIL | 8304 | `1a62edf5…5472e` | `in_package` |
+| 4 | 白棠 `baitang` | `portrait_baitang.png`<br>`0d1f9e01…1518` | `h04r-baitang.jpg` / `-256.jpg` / `-40.jpg` | 同上；SVG 长剑；OpenRAIL | 8402 | `bb9a0e03…d1ae2` | `in_package` |
+| 5 | 宗主 `zongzhu` | `portrait_zongzhu.png`<br>`e983a4b8…998f` | `h04r-zongzhu.jpg` / `-256.jpg` / `-40.jpg` | 同上；SVG 青玉坠；OpenRAIL | 8503 | `119ffb6e…32dc` | `in_package` |
+| 6 | 丹药 `pill` | `icon_pill.png`<br>`2598fe96…620` | `h04r-icon-pill.png` / `-256.png` / `-40.png` | **纯手写 SVG 矢量**（无扩散）；项目自有 | — | — | `in_package`（1024 与 master 逐字节一致） |
+| 7 | 符箓 `talisman` | `icon_talisman.png`<br>`840a9556…0ec` | `h04r-icon-talisman.png` / `-256.png` / `-40.png` | 同上；项目自有 | — | — | `in_package`（1024 一致） |
+| 8 | 剑意 `sword` | `icon_sword_intent.png`<br>`cba44aa8…e5a` | `h04r-icon-sword.png` / `-256.png` / `-40.png` | 同上；项目自有 | — | — | `in_package`（1024 一致） |
+
+> `docs/art/gen/h04c/portrait_sword_keeper.png` 在包内对应 `h04r-nvzi.jpg`（H-04W 接入说明 + 像素比对确认）；3 个图标 1024 PNG 与 H-04C master **逐字节一致**（校验脚本已查）。
+
+---
+
+## 6. H-04X 结局 / 大限 CG（4 族 × 横/竖 = 8 张）
+
+**统一信息**：
+- **来源**：本地扩散 DreamShaper-8 + LCM LoRA 底图（6 步、CFG 1.5、LCMScheduler）+ 手写 SVG 矢量层（`scripts/art/build-h04x.py` 生成，Chrome headless 光栅化）；原始参数/提示词/负词/种子逐张见 manifest。无外部生图服务；模型权重不进仓库。
+- **许可证名与版本**：DreamShaper-8 **CreativeML OpenRAIL-M** + LCM LoRA **openrail++（OpenRAIL++-M）**；矢量层项目自有。**更正**：H-04X manifest/脚本旧记为「LCM LoRA MIT」，按 HF 模型卡与 `REPORT_H-04R.md`/K-20R 应为 **openrail++**。
+- **生成日期**：2026-12-17。
+- **可否商用**：**可商用**（遵守 OpenRAIL 使用限制 + Steam AI 披露）。
+- **改动说明**：原生 768×432 / 432×768→裁边 6%→LANCZOS 放大→亮度归一/色板 LUT 0.24/暗角 0.26/边缘淡出/颗粒/锐化→矢量层 alpha over→JPEG q92（横 1920×1080、竖 1080×1920）。
+- **署名要求**：OpenRAIL 不要求署名（须 AI 披露）；项目自有 SVG 无需署名。
+- **凭证位置**：`docs/art/gen/h04x/manifest.json`（8 张 final/sha/seed/prompt/负词/后处理）；`docs/art/gen/h04x/run-log.json`；`scripts/art/build-h04x.py`；`scripts/art/verify-h04x.mjs`；`docs/handoff/REPORT_H-04X.md`。
+- **状态**：`in_package` 已核对（8 文件 sha256 全部与 manifest 一致）；模型许可全文/权重取证见 §7 G-01。
+
+| # | 结局族 | 方向 | 文件路径（`public/assets/endings/`） | seed | 尺寸 | sha256 | 状态 |
+|---:|---|---|---|---:|---|---|---|
+| 1 | `ascend` 飞升 / 破境成功 | 横屏 | `ending-ascend-v1.jpg` | 4421 | 1920×1080 | `6b3f9192…63adf` | `in_package` |
+| 2 | `ascend` 飞升 / 破境成功 | 竖屏 | `ending-ascend-v1-portrait.jpg` | 4423 | 1080×1920 | `5e3fcd92…4e2e6` | `in_package` |
+| 3 | `passing` 寿尽坐化 | 横屏 | `ending-passing-v1.jpg` | 4431 | 1920×1080 | `3ae0c78b…3d8a` | `in_package` |
+| 4 | `passing` 寿尽坐化 | 竖屏 | `ending-passing-v1-portrait.jpg` | 4433 | 1080×1920 | `d6ffcfa1…14d57` | `in_package` |
+| 5 | `fall` 陨落 / 身死道消 | 横屏 | `ending-fall-v1.jpg` | 4441 | 1920×1080 | `5e6db187…73cbf` | `in_package` |
+| 6 | `fall` 陨落 / 身死道消 | 竖屏 | `ending-fall-v1-portrait.jpg` | 4443 | 1080×1920 | `9349fd0d…6bf2` | `in_package` |
+| 7 | `retire` 归隐 / 寻常一世 | 横屏 | `ending-retire-v1.jpg` | 4455 | 1920×1080 | `2ceca1ff…70b0` | `in_package` |
+| 8 | `retire` 归隐 / 寻常一世 | 竖屏 | `ending-retire-v1-portrait.jpg` | 4463 | 1080×1920 | `9b8108aa…d735` | `in_package` |
+
+---
+
+## 7. 上架前必须补的授权 / 凭证清单（按阻断等级，一页版）
+
+> 等级：**P0 = 未闭环前不得上架 / 可能被商店退回或下架**；**P1 = 上架前应补齐并归档**；**P2 = 记录/加固项**。
+
+### P0 · 阻断级
+
+| # | 要补什么 | 当前事实 / 缺什么 | 凭证位置 | 状态 | 建议动作 |
+|---|---|---|---|---|---|
+| G-01 | **OpenRAIL 许可全文/模型卡快照 + 模型权重取证** | 目前只有可点 URL（`https://huggingface.co/Lykon/dreamshaper-8`、`https://huggingface.co/latent-consistency/lcm-lora-sdv1-5`）与报告文字；**缺** DreamShaper-8（CreativeML OpenRAIL-M）与 LCM LoRA（openrail++）许可全文/模型卡离线快照；H-03/H-04X 未各自记录权重文件 sha256（H-04R 报告 §1 有四文件前 16 位哈希，未确认与 H-03/H-04X 权重逐字节一致） | `REPORT_H-04R.md §1-2`；`K-20R-rights-ledger.md §1`；H-03/H-04X manifest | **BLOCKED** | 归档两份许可全文/模型卡快照 + 权重 sha256/下载日期；由 lead/法务书面确认 OpenRAIL 使用限制与再分发义务（只交图不交权重） |
+| G-02 | **第三方代码 MIT 声明随包** | `three.js 0.170.0`（MIT）与 `pixelfx`（MIT）被随包运行；仓库有 `vendor/pixelfx/LICENSE` 但 **无 `THIRD_PARTY_LICENSES.txt` / NOTICE**，发布目录未同步 MIT 全文与版权行；`src/legal-config.js` 只列名称+链接，不满足 MIT「随副本保留版权与许可」要求。桌面版若发行还需 Electron/Chromium 声明 | `package.json`；`src/legal-config.js:130-165`；`vendor/pixelfx/LICENSE`；`dungeon.html` 内嵌 pixelfx | **BLOCKED** | 生成 `THIRD_PARTY_LICENSES.txt`（three.js MIT 全文 + pixelfx MIT 全文/版权行），随 `dist/` / 安装目录 / 商店包分发；桌面版补 Electron/Chromium 声明 |
+| G-04 | **Steamworks AI 内容披露表单 + 口径一致** | 游戏内 `src/legal-config.js`、P-02 Q7、P-04 §2 已有中文口径，但 **Steamworks 内容调查表单未提交**（仓库无回执）；H-03/H-04C/H-04X 为预生成 AI 图，属必须披露项 | `src/legal-config.js` `thirdParty.aiDisclosure`；`docs/packaging/P-02-steam-page.md` Q7；`docs/packaging/P-04-assets-ai-legal.md §2` | **BLOCKED（待提交回执）** | 按 P-02/P-04 同一口径填写 Steam 调查「预生成 AI」；明确运行时不调用 AI、无真人配音/克隆；提交后回填回执号/日期 |
+| G-05 | **SDXL-turbo 红线复核（禁止带入交付）** | H-04 的 10 张 SDXL-turbo 草稿 + `compare-sdxl-vs-ds8.png` 仅内部参考，许可为 Stability AI Non-Commercial Research Community License 2023-11-28，**不可商用**；当前 `public/assets/**` 0 命中（脚本已查），但发布/商店素材/预告片排期未在仓库留检查记录 | `docs/packaging/K-20R-rights-ledger.md §4`；`REPORT_H-04R.md §2`；`origin/deliver/H-04R:docs/art/gen/h04r/compare-sdxl-vs-ds8.png`（**禁止合入/发布**） | 当前包通过 / **发布流程需加门禁** | 发布前对 `dist/`、可玩包、商店截图/预告片做 `sdxl` 关键字与 H-04 产物检查；确保对照图不进入任何发布分支/素材包 |
+
+### P1 · 上架前应补 / 凭证归档
+
+| # | 要补什么 | 当前事实 / 缺什么 | 凭证位置 | 状态 | 建议动作 |
+|---|---|---|---|---|---|
+| G-03 | **H-04C 底图与提示词凭证归档到基线** | H-04C manifest 的 5 张 H-04R 底图与 `prompts.json` 只在 `origin/deliver/H-04R @ dd66ff6`，未随当前基线工作树；已核对 5 张底图 sha256 与 manifest `base_sha256` 一致，但分支若清理则凭证断链 | `origin/deliver/H-04R:docs/art/gen/h04r/prompts.json`（sha256 `3c8e2efb…`）、`docs/handoff/REPORT_H-04R.md`、`docs/art/gen/h04r/portrait_*.png` | 可核对但**未归档**（高） | 把 `prompts.json`、`REPORT_H-04R.md`、5 张底图 sha 清单合入基线 `docs/packaging/asset-receipts/`（或资产凭证目录） |
+| G-06 | **BGM 若要恢复：授权或替换** | 当前包内 BGM = **0**（4 首 Purple Planet 已移除，5/6/battle/ending 也无文件），`src/bgm.js` 回退合成古琴。若发行版本要 BGM：Purple Planet 4 首自站条款要求售卖游戏购买 Standard $8/首，FMA 标 CC BY 4.0 与之冲突；**缺**购买凭证或可商用替换曲目 | `docs/art/LICENSE_LEDGER_H07.md §2`；`docs/art/LICENSE_VERIFY.md §1`；`docs/handoff/REPORT_INT11.md §1.1` | 当前不随包=不阻断；**恢复即 BLOCKED** | 二选一：① 购买 Standard $8×4 并留凭证（同时保留 CC BY 4.0 署名/改动说明）；② 换成可核验 CC0/CC BY 曲目并更新台账；否则保持 0 首 + 合成古琴，不对外宣称有 BGM |
+| G-07 | **CC0 / 字体原始凭证快照归档** | 贴图/音效/字体的来源页原文与上游文件目前只以 `LICENSE_LEDGER_H07.md`/`LICENSE_VERIFY.md` 文字记录 + 最终 sha256 存在；**缺**原始页面快照、上游 TTF 子集化脚本、原始下载包留档（`LICENSE_VERIFY.md` 明说抓取物在临时目录、未随包） | `docs/art/LICENSE_LEDGER_H07.md`；`docs/art/LICENSE_VERIFY.md` | 文档有据 / 原始快照缺失 | 建 `docs/packaging/asset-receipts/` 归档来源页快照、上游 sha、子集化脚本与命令参数（不入公开镜像）；字体 OFL 本身已随包，不受影响 |
+| G-08 | **法务/lead 对 OpenRAIL 与 AI 披露口径签收** | 许可结论为「可商用 + 用途限制 + 需 AI 披露」，但仓库内无 lead/法务确认记录；Steam 审核可能问询预生成 AI 范围 | `K-20R-rights-ledger.md §1`；`REPORT_H-04R.md §2`；`P-04 §2` | 待确认（高） | 由 lead/法务过一遍 OpenRAIL 限制、AI 披露文本、H-04C 纯矢量图标是否无需列 AI（建议按「部分图像 AI 生成」表述） |
+
+### P2 · 记录 / 加固项
+
+| # | 项 | 现状 | 建议 |
+|---|---|---|---|
+| G-09 | 根 `assets/scenes/gate-lite.webp` 双份 | 与 `public/assets/scenes/gate-lite.webp` 同 sha256；Vite 构建用根文件、发布用 public 源 | 保持同步；可由校验脚本查同 sha（已纳入输出） |
+| G-10 | 旧文档口径同步 | `K-20R-rights-ledger.md`、`P-04-assets-ai-legal.md`、`A-21-rights-ledger.md`、`docs/art/H-03-scenes-refresh.md`、`docs/art/gen/h04x/manifest.json`、`README.md §10` 仍有旧状态（无字体、H-04R 未合入、LCM=MIT、BGM 8 首、其余素材尚在整理） | 由 lead/后续卡按本台账回填；对外商店页/README 声明以本台账与 P-02/P-04 AI 披露为准 |
+| G-11 | `assets/CREDITS.md` 署名 | 已列 Noto/Oiboo/4 贴图来源；未列 DreamShaper-8/LCM/SDXL 说明（AI 披露在 `legal-config.js`/P-02/P-04） | 可选：CREDITS 增加一行「AI 生成内容见游戏内第三方授权页」；OpenRAIL 不要求署名 |
+| G-12 | 字体子集化复现 | 仅 `LICENSE_LEDGER_H07.md` 记录码位/工具参数，无脚本入库 | 归档脚本/命令，便于本地化重新子集化（P-17 繁中/英文时也会用到） |
+
+---
+
+## 8. 台账 ↔ 包内文件逐项对账（有台账无文件 / 有文件无台账）
+
+### 8.1 有台账（旧/新）无文件
+
+| 项 | 路径 | 处置 / 结论 |
+|---|---|---|
+| H-07 的 4 首 Purple Planet BGM（记录已移除） | `public/assets/voice/bgm/bgm-1..4.mp3` | **有意不在包内**（LX-INT11 移除，仅留台账）；`record_only` 4 条；校验确认 0 存在 |
+| `src/bgm.js` 仍引用的 4 首无文件曲目 | `public/assets/voice/bgm/bgm-5.mp3`、`bgm-6.mp3`、`battle.mp3`、`ending.mp3` | 基线/包内无文件；代码走合成古琴回退；不属已授权素材；若要恢复需按 G-06 补授权 |
+| H-04C manifest 引用的 H-04R 底图 | `docs/art/gen/h04r/portrait_{chen_danfeng,sword_keeper,qingwu,baitang,zongzhu}.png` | 不在基线工作树，但在 `origin/deliver/H-04R @ dd66ff6`；5 张 sha256 与 manifest `base_sha256` 全一致（已核对）；凭证归档见 G-03 |
+| H-04C 苏持戒尺独立层（非包内） | `docs/art/gen/h04c/prop_su_law_ruler.png` | 只在 `docs/art/gen/h04c/`，**未进 public/**；H-04C manifest 自身标 `BLOCKED: 底图缺失`；不属包内资产 |
+| H-03 候选剑冢（未入库） | `deliver/H-03/candidates/h03-sword-v3-candidate.{png,jpg}` | 候选-未入库，不随包（manifest `status: candidate-not-admitted`） |
+| H-04 SDXL 参考产物 | `compare-sdxl-vs-ds8.png`、H-04 10 张草稿（远端 H-04/H-04R） | 禁止交付；当前 `public/` 0 命中；见 G-05 |
+| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 130 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
+
+### 8.2 有文件无（旧）台账 → 本台账已补入
+
+| 组 | 包内文件 | 旧台账状态 | 本台账处置 |
+|---|---|---|---|
+| H-03 响应式派生 | `public/assets/scenes/resp/*` **60 个** | K-20R/P-04/A-21 只列 15 张源图/卡面或提「60 张派生」，未逐文件列 | 全部 60 条入 JSON（同源同许可） |
+| H-03 `gate-lite.webp` | `public/assets/scenes/gate-lite.webp` **1 个** | 旧台账未列（K-19T 后生成；P-04/A-21 只提旧 `gate-lite` 概念） | 新增条目：派生自 `gate-v3.jpg`，凭 `gen-gate-lite.py`/`REPORT_K-19T` |
+| H-04C/H-04W 立绘与图标 | `public/assets/npc/h04r/*` **24 个** | K-20R 记「H-04R 未合入，public 只有 H-03」；P-04/A-21 未列 | 全部 24 条入 JSON（8 套×3 档；5 头像 AI 底图+SVG，3 图标纯矢量） |
+| H-04X 结局 CG | `public/assets/endings/*` **8 个** | K-20R/P-04/A-21 未列 | 全部 8 条入 JSON（4 族×横/竖，seed/sha 核对一致） |
+| H-07 字体/贴图/音效 | `fonts/*` 2、`textures/*` 4、`voice/sfx/*` 1 | H-07 有台账但未同步进 K-20R/P-04/A-21 汇总；K-20R 仍写无字体 | 全部 7 条入 JSON，与 H-07 锚点 sha256 全一致 |
+
+### 8.3 旧台账失效口径（本台账更正）
+
+1. **K-20R §0/§2/§5 写「基线快照无 `public/assets/fonts/`」** → 现基线已有字体 + OFL 文本；`src/fonts.js`、`shijing.html` 的 `@font-face` 实际存在（H-07 已恢复，K-19S 的移除被覆盖）。
+2. **K-20R 写「public 只有 H-03 15 张 / H-04R 未合入」** → 现基线另有 h04r 24、endings 8、textures 4、fonts 2、sfx 1、gate-lite 1。
+3. **LCM LoRA 许可**：`docs/art/H-03-scenes-refresh.md:48`、`docs/art/gen/h04x/manifest.json:6,8`、`scripts/art/build-h04x.py:5` 仍写 **MIT**；按 Hugging Face 模型卡、`REPORT_H-04R.md §2`、`K-20R-rights-ledger.md §1` 应为 **openrail++（OpenRAIL++-M）**。本台账统一采用 openrail++。
+4. **H-04C 8 张「均为本地扩散」**：实际 5 张头像为扩散底图 + SVG 道具，3 个图标为纯手写 SVG 矢量重画（H-04C manifest `prop_desc` / `REPORT_H-04C.md` 明确「图标不再扩散，直接矢量重画」）。
+5. **`README.md §10` 与 `docs/art/LICENSE_LEDGER_H07.md §6`**：README 仍写字体许可「该目录在完整工作区」；实际 OFL 文本已在 `public/assets/fonts/LICENSE-NotoSerifSC.txt`。H-07 台账 §6 仍描述 `TRACKS=bgm-1..4` 与 4 首 BGM 接线，LX-INT11 已回退为 `bgm-1..6` 且无文件（当前包 BGM=0）。
+6. **署名拼写**：任务口述「Oiga Boo」；OpenGameArt 页面与 `LICENSE_VERIFY.md §4` 为 **Oiboo**，以来源页为准。
+
+---
+
+## 9. 自动验收（真实输出）
+
+```bash
+node --check scripts/verify-rights-ledger.mjs
+node scripts/verify-rights-ledger.mjs > docs/handoff/artifacts/L-02/ledger-verify.json
+```
+
+本次实测摘要（完整 JSON 见 `docs/handoff/artifacts/L-02/ledger-verify.json`）：
+
+```json
+{
+  "pass": true,
+  "counts": {
+    "package_files": 130,
+    "ledger_in_package_entries": 130,
+    "matched": 130,
+    "missing_in_package": 0,
+    "files_not_in_ledger": 0,
+    "hash_mismatches": 0,
+    "size_mismatches": 0,
+    "duplicates": 0,
+    "incomplete_entries": 0,
+    "package_bytes": 36239399
+  },
+  "consistency_rate": 1,
+  "consistency_percent": "100.00%",
+  "record_only": { "all_absent": true, "bgm_audio_files_in_package": 0, "src_bgm_fallback_present": true },
+  "prohibited": { "files_found": [], "ok": true },
+  "source_manifest_checks": {
+    "h03": { "checked": 30, "mismatch": [] },
+    "h04x": { "checked": 8, "mismatch": [] },
+    "h04c": { "checked": 9, "mismatch": [], "icon_byte_equal": "3/3 true" },
+    "h07": { "checked": 7, "mismatch": [] }
+  }
+}
+```
+
+脚本同时校验：`src/fonts.js` / `shijing.html` 的 `@font-face` 与路径、包内 OFL 全文、`publish.sh` OFL 同步、`src/audio.js` 开箱音效接线、`src/bgm.js` 合成回退、根 `assets/scenes/gate-lite.webp` 与 public 同 sha、禁用 SDXL 文件 0 命中。
+
+---
+
+## 10. 待 lead 定
+
+1. **G-01 OpenRAIL 许可全文/模型卡快照与权重取证** 由谁归档（法务还是包装），以及是否接受引用 H-04R 报告的权重哈希作为 H-03/H-04X 同一模型取证。
+2. **G-02 `THIRD_PARTY_LICENSES.txt`** 由谁生成（含 three.js/pixelfx MIT；桌面版 Electron/Chromium），以及放置路径（`dist/` 根还是 `assets/licenses/`）。
+3. **G-06 BGM 路线**：保持当前 0 首 + 合成古琴，还是购买 Purple Planet Standard $8×4 / 换可商用曲库；这会决定 0.4.0 声音卖点口径。
+4. **G-07 原始凭证归档目录**：是否同意新建 `docs/packaging/asset-receipts/`（不入公开镜像）并存放页面快照、上游字体哈希、子集脚本。
+5. **旧台账同步**：`README.md §10`、`P-04`、`K-20R-rights-ledger.md`、`A-21`、`H-03-scenes-refresh.md`、`H-04X manifest` 的旧口径（字体缺失/LCM=MIT/BGM=8 首/素材尚在整理）由 lead 统一回填，还是另开卡。
