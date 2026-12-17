@@ -1,0 +1,344 @@
+{
+  "dist": "/workspace/xiuxian-assist/dist",
+  "files": 151,
+  "bytes": 34376233,
+  "mib": 32.78,
+  "byDir": [
+    {
+      "name": "(root)",
+      "files": 32,
+      "bytes": 20249341,
+      "mib": 19.31,
+      "kb": 19774.7
+    },
+    {
+      "name": "assets/scenes",
+      "files": 76,
+      "bytes": 8612791,
+      "mib": 8.21,
+      "kb": 8410.9
+    },
+    {
+      "name": "assets/endings",
+      "files": 8,
+      "bytes": 2547229,
+      "mib": 2.43,
+      "kb": 2487.5
+    },
+    {
+      "name": "assets/fonts",
+      "files": 2,
+      "bytes": 1502314,
+      "mib": 1.43,
+      "kb": 1467.1
+    },
+    {
+      "name": "assets/npc",
+      "files": 24,
+      "bytes": 754034,
+      "mib": 0.72,
+      "kb": 736.4
+    },
+    {
+      "name": "assets/textures",
+      "files": 4,
+      "bytes": 378334,
+      "mib": 0.36,
+      "kb": 369.5
+    },
+    {
+      "name": "assets",
+      "files": 3,
+      "bytes": 300802,
+      "mib": 0.29,
+      "kb": 293.8
+    },
+    {
+      "name": "assets/voice",
+      "files": 1,
+      "bytes": 31077,
+      "mib": 0.03,
+      "kb": 30.3
+    },
+    {
+      "name": "src",
+      "files": 1,
+      "bytes": 311,
+      "mib": 0.0,
+      "kb": 0.3
+    }
+  ],
+  "byType": [
+    {
+      "name": ".js",
+      "files": 20,
+      "bytes": 18269592,
+      "mib": 17.42,
+      "kb": 17841.4
+    },
+    {
+      "name": ".jpg",
+      "files": 96,
+      "bytes": 11731367,
+      "mib": 11.19,
+      "kb": 11456.4
+    },
+    {
+      "name": ".html",
+      "files": 13,
+      "bytes": 2059135,
+      "mib": 1.96,
+      "kb": 2010.9
+    },
+    {
+      "name": ".woff2",
+      "files": 1,
+      "bytes": 1497964,
+      "mib": 1.43,
+      "kb": 1462.9
+    },
+    {
+      "name": ".webp",
+      "files": 8,
+      "bytes": 485930,
+      "mib": 0.46,
+      "kb": 474.5
+    },
+    {
+      "name": ".png",
+      "files": 9,
+      "bytes": 238819,
+      "mib": 0.23,
+      "kb": 233.2
+    },
+    {
+      "name": ".css",
+      "files": 2,
+      "bytes": 57999,
+      "mib": 0.06,
+      "kb": 56.6
+    },
+    {
+      "name": ".mp3",
+      "files": 1,
+      "bytes": 31077,
+      "mib": 0.03,
+      "kb": 30.3
+    },
+    {
+      "name": ".txt",
+      "files": 1,
+      "bytes": 4350,
+      "mib": 0.0,
+      "kb": 4.2
+    }
+  ],
+  "typeTotals": {
+    "js": {
+      "files": 20,
+      "bytes": 18269592
+    },
+    "css": {
+      "files": 2,
+      "bytes": 57999
+    },
+    "html": {
+      "files": 13,
+      "bytes": 2059135
+    },
+    "js_css": {
+      "files": 22,
+      "bytes": 18327591
+    }
+  },
+  "top15": [
+    {
+      "path": "scenes.js",
+      "bytes": 2635267,
+      "mib": 2.51
+    },
+    {
+      "path": "shijing.js",
+      "bytes": 2281494,
+      "mib": 2.18
+    },
+    {
+      "path": "pano.js",
+      "bytes": 2276910,
+      "mib": 2.17
+    },
+    {
+      "path": "walk.js",
+      "bytes": 1957894,
+      "mib": 1.87
+    },
+    {
+      "path": "viewer.js",
+      "bytes": 1933470,
+      "mib": 1.84
+    },
+    {
+      "path": "assets/fonts/NotoSerifSC-subset.woff2",
+      "bytes": 1497964,
+      "mib": 1.43
+    },
+    {
+      "path": "transcoder-worker.js",
+      "bytes": 1497001,
+      "mib": 1.43
+    },
+    {
+      "path": "dungeon.html",
+      "bytes": 1472953,
+      "mib": 1.4
+    },
+    {
+      "path": "pfx-lite.js",
+      "bytes": 1143335,
+      "mib": 1.09
+    },
+    {
+      "path": "secret-realm.js",
+      "bytes": 972817,
+      "mib": 0.93
+    },
+    {
+      "path": "abyss.js",
+      "bytes": 866292,
+      "mib": 0.83
+    },
+    {
+      "path": "backhill.js",
+      "bytes": 860348,
+      "mib": 0.82
+    },
+    {
+      "path": "yujian.js",
+      "bytes": 660817,
+      "mib": 0.63
+    },
+    {
+      "path": "model.js",
+      "bytes": 578855,
+      "mib": 0.55
+    },
+    {
+      "path": "assets/scenes/keyart-v3-a.jpg",
+      "bytes": 461926,
+      "mib": 0.44
+    }
+  ],
+  "css": [
+    {
+      "path": "assets/index-CDp8ZexU.css",
+      "bytes": 55625,
+      "gzip_bytes": 11831,
+      "gzip_ratio": 0.213
+    },
+    {
+      "path": "scenes-mobile-fix.css",
+      "bytes": 2374,
+      "gzip_bytes": 1009,
+      "gzip_ratio": 0.425
+    }
+  ],
+  "jsTop15": [
+    {
+      "path": "scenes.js",
+      "bytes": 2635267,
+      "gzip_bytes": 933903,
+      "gzip_ratio": 0.354
+    },
+    {
+      "path": "shijing.js",
+      "bytes": 2281494,
+      "gzip_bytes": 757143,
+      "gzip_ratio": 0.332
+    },
+    {
+      "path": "pano.js",
+      "bytes": 2276910,
+      "gzip_bytes": 755045,
+      "gzip_ratio": 0.332
+    },
+    {
+      "path": "walk.js",
+      "bytes": 1957894,
+      "gzip_bytes": 635684,
+      "gzip_ratio": 0.325
+    },
+    {
+      "path": "viewer.js",
+      "bytes": 1933470,
+      "gzip_bytes": 626428,
+      "gzip_ratio": 0.324
+    },
+    {
+      "path": "transcoder-worker.js",
+      "bytes": 1497001,
+      "gzip_bytes": 636941,
+      "gzip_ratio": 0.425
+    },
+    {
+      "path": "pfx-lite.js",
+      "bytes": 1143335,
+      "gzip_bytes": 463388,
+      "gzip_ratio": 0.405
+    },
+    {
+      "path": "secret-realm.js",
+      "bytes": 972817,
+      "gzip_bytes": 267600,
+      "gzip_ratio": 0.275
+    },
+    {
+      "path": "abyss.js",
+      "bytes": 866292,
+      "gzip_bytes": 238218,
+      "gzip_ratio": 0.275
+    },
+    {
+      "path": "backhill.js",
+      "bytes": 860348,
+      "gzip_bytes": 242123,
+      "gzip_ratio": 0.281
+    },
+    {
+      "path": "yujian.js",
+      "bytes": 660817,
+      "gzip_bytes": 182988,
+      "gzip_ratio": 0.277
+    },
+    {
+      "path": "model.js",
+      "bytes": 578855,
+      "gzip_bytes": 149851,
+      "gzip_ratio": 0.259
+    },
+    {
+      "path": "splat-worker.js",
+      "bytes": 311418,
+      "gzip_bytes": 80385,
+      "gzip_ratio": 0.258
+    },
+    {
+      "path": "petal-2d.js",
+      "bytes": 123118,
+      "gzip_bytes": 31309,
+      "gzip_ratio": 0.254
+    },
+    {
+      "path": "assets/index-BcM8fIPQ.js",
+      "bytes": 81449,
+      "gzip_bytes": 27673,
+      "gzip_ratio": 0.34
+    }
+  ],
+  "jsCssTotals": {
+    "files": 22,
+    "raw_bytes": 18327591,
+    "raw_mib": 17.48,
+    "gzip_bytes": 6072586,
+    "gzip_kib": 5930.3
+  }
+}

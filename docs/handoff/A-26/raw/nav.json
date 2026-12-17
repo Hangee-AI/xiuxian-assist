@@ -1,0 +1,459 @@
+{
+  "generatedAt": "2026-12-18T02:04:02+0800",
+  "records": {
+    "title_to_yujian_to_title": {
+      "flow": "title_to_yujian_to_title",
+      "from_title": "http://127.0.0.1:34587/",
+      "yujian_url": "http://127.0.0.1:34587/yujian.html?from=index",
+      "session": {
+        "from": "index",
+        "ret": null
+      },
+      "final_url": "http://127.0.0.1:34587/index.html",
+      "back_title_ok": true,
+      "ok": true,
+      "elapsed_ms": 11037,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "title_to_shijing_to_scenes": {
+      "flow": "title_to_shijing_to_scenes",
+      "shijing_url": "http://127.0.0.1:34587/shijing.html?from=index#back",
+      "shijing_ready": true,
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "scene": "map",
+      "ok": true,
+      "elapsed_ms": 28197,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_spot_yujian_return": {
+      "flow": "scenes_spot_yujian_return",
+      "spot_count": 1,
+      "yujian_url": "http://127.0.0.1:34587/yujian.html?from=scenes",
+      "session_ret": "/scenes.html?scene=map",
+      "btn_map_href": "/scenes.html?scene=map",
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "scene": "map",
+      "ok": true,
+      "elapsed_ms": 30942,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-6.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_more_shijing_return": {
+      "flow": "scenes_more_shijing_return",
+      "shijing_url": "http://127.0.0.1:34587/shijing.html?from=scenes#back",
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "ok": true,
+      "elapsed_ms": 27890,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-4.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_more_yujian_return": {
+      "flow": "scenes_more_yujian_return",
+      "yujian_url": "http://127.0.0.1:34587/yujian.html?from=more",
+      "btn_map_href": "/scenes.html?scene=map",
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "ok": true,
+      "elapsed_ms": 30251,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-1.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_realm_yujian_return_panel": {
+      "flow": "scenes_realm_yujian_return_panel",
+      "yujian_url": "http://127.0.0.1:34587/yujian.html?from=realm",
+      "session_ret": "/scenes.html?panel=realm",
+      "btn_map_href": "/scenes.html?panel=realm",
+      "final_url": "http://127.0.0.1:34587/scenes.html?panel=realm",
+      "panel_open": true,
+      "panel_realm": true,
+      "ok": true,
+      "elapsed_ms": 30895,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_map_realm_panel_yujian_return": {
+      "flow": "scenes_map_realm_panel_yujian_return",
+      "session_ret": "/scenes.html?scene=map",
+      "btn_map_href": "/scenes.html?scene=map",
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "panel_open": false,
+      "scene": "map",
+      "ok": true,
+      "elapsed_ms": 32859,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-5.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "scenes_realm_dungeon_embed_close": {
+      "flow": "scenes_realm_dungeon_embed_close",
+      "ok": false,
+      "error": "Page.wait_for_selector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#realm-dungeon:not([hidden])\") to be visible\n    34 × locator resolved to hidden <button class=\"realm-link\" id=\"realm-dungeon\">剑狱残卷 · 独立附录</button>\n",
+      "elapsed_ms": 17701,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "title_about_dungeon_leave_back": {
+      "flow": "title_about_dungeon_leave_back",
+      "about_dungeon_links": 1,
+      "dungeon_url": "http://127.0.0.1:34587/dungeon.html?from=index",
+      "final_url": "http://127.0.0.1:34587/index.html",
+      "ok": true,
+      "elapsed_ms": 2432,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "yujian_landing_cg_to_shijing": {
+      "flow": "yujian_landing_cg_to_shijing",
+      "cg_phase": "show",
+      "cg_buttons": [
+        {
+          "id": "cg-return",
+          "text": "带见闻回宗门",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "id": "cg-shijing",
+          "text": "入后山秘境",
+          "w": 116,
+          "h": 44
+        }
+      ],
+      "shijing_url": "http://127.0.0.1:34587/shijing.html?from=yujian#back",
+      "shijing_ready": true,
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map",
+      "ok": true,
+      "elapsed_ms": 58536,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "yujian_landing_cg_return_reward": {
+      "flow": "yujian_landing_cg_return_reward",
+      "final_url": "http://127.0.0.1:34587/scenes.html?scene=map&yujian=return",
+      "panel_open": false,
+      "yujian_return_panel": "御 剑 云 游 · 归 来\n        带见闻回山\n        \n      新录见闻：山门牌坊、剑冢巨剑、三界门\n      见闻册 3/6 · 已飞 山门 · 云阶 · 后山 · 三界门\n      已入游历账：灵石 +6 · 道行 +3 · 悟 +1\n      这一笔已记进本世命簿，可在「因果 / 命簿",
+      "panel_text": "",
+      "yujian_save": {
+        "v": 1,
+        "claimed": true,
+        "seen": 3
+      },
+      "save_before_len": 3457,
+      "save_after_changed": true,
+      "ok": true,
+      "elapsed_ms": 30112,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "title_new_first_run": {
+      "flow": "title_new_first_run",
+      "first_run_visible": true,
+      "first_run_text": "第 一 世 · 启 航 灵墟 这一世：测出灵根，择一条路，活到能自己决定怎么死。 先定下你是谁，再落第一笔。 少 年 少 女 名字 启航 · 落第一笔 名字与来处写进这一世的命簿，一世不改 · 存档只留本机",
+      "final_url": "http://127.0.0.1:34587/scenes.html?first=1",
+      "fresh_pageerrors": [],
+      "fresh_consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "fresh_unexpected": [],
+      "ok": true,
+      "elapsed_ms": 2411,
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "cross_entry_link_inventory": {
+      "flow": "cross_entry_link_inventory",
+      "shijing_links": [
+        "./scenes.html?scene=map",
+        "./index.html",
+        "./scenes.html?scene=map",
+        "./index.html"
+      ],
+      "yujian_links": [
+        "btn-map",
+        "btn-title",
+        "./scenes.html?scene=map",
+        "./index.html"
+      ],
+      "dungeon_title": "秘境 · 剑狱",
+      "final_url": "http://127.0.0.1:34587/dungeon.html?from=index",
+      "ok": true,
+      "elapsed_ms": 55240,
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    }
+  }
+}

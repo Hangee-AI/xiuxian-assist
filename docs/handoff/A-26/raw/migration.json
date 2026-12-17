@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-12-18T02:11:17+0800",
+  "fixture": "docs/handoff/A-26/fixtures-save-021.json",
+  "records": {
+    "chromium": {
+      "engine": "chromium",
+      "title": {
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "version": "v0.3.0 · 存档只留本机",
+        "fs": "standard",
+        "contrast": "high",
+        "settings": {
+          "textScale": "small",
+          "highContrast": true
+        }
+      },
+      "scenes_before_play": {
+        "year": 24,
+        "name": "旧档甲",
+        "gender": "女",
+        "origin": "market",
+        "lingshi": 17,
+        "wu": 2,
+        "karma": 1,
+        "merit": 42,
+        "spirit": "水灵根",
+        "saveVersion": 2,
+        "legacyMarker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "ledger": 1,
+        "seenKeys": 2,
+        "metKeys": 1,
+        "hasHeartDemonQ": true,
+        "hasAlchemy": true,
+        "hasShijing": true,
+        "hasFateFields": true,
+        "hasDuelFields": true,
+        "hasActFields": false,
+        "lifeKeys": 120,
+        "scene": "map",
+        "fs": "standard",
+        "contrast": "high"
+      },
+      "codex_panel": {
+        "open": true,
+        "textLen": 3057,
+        "hasCodex": true
+      },
+      "after_save": {
+        "saveVersion": 2,
+        "year": 24,
+        "name": "旧档甲",
+        "marker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "codexV": 2,
+        "codexCats": true,
+        "codexCatsType": "object",
+        "yujianV": 1,
+        "yujianSeen": true,
+        "settingsFs": "small"
+      },
+      "after_reload": {
+        "year": 24,
+        "name": "旧档甲",
+        "legacyMarker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "saveVersion": 2,
+        "scene": "map"
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-2.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    "firefox": {
+      "engine": "firefox",
+      "title": {
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "version": "v0.3.0 · 存档只留本机",
+        "fs": "standard",
+        "contrast": "high",
+        "settings": {
+          "textScale": "small",
+          "highContrast": true
+        }
+      },
+      "scenes_before_play": {
+        "year": 24,
+        "name": "旧档甲",
+        "gender": "女",
+        "origin": "market",
+        "lingshi": 17,
+        "wu": 2,
+        "karma": 1,
+        "merit": 42,
+        "spirit": "水灵根",
+        "saveVersion": 2,
+        "legacyMarker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "ledger": 1,
+        "seenKeys": 2,
+        "metKeys": 1,
+        "hasHeartDemonQ": true,
+        "hasAlchemy": true,
+        "hasShijing": true,
+        "hasFateFields": true,
+        "hasDuelFields": true,
+        "hasActFields": false,
+        "lifeKeys": 120,
+        "scene": "map",
+        "fs": "standard",
+        "contrast": "high"
+      },
+      "codex_panel": {
+        "open": true,
+        "textLen": 3057,
+        "hasCodex": true
+      },
+      "after_save": {
+        "saveVersion": 2,
+        "year": 24,
+        "name": "旧档甲",
+        "marker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "codexV": 2,
+        "codexCats": true,
+        "codexCatsType": "object",
+        "yujianV": 1,
+        "yujianSeen": true,
+        "settingsFs": "small"
+      },
+      "after_reload": {
+        "year": 24,
+        "name": "旧档甲",
+        "legacyMarker": "keep-me-0.2.1",
+        "chronicle": 3,
+        "saveVersion": 2,
+        "scene": "map"
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "[JavaScript Error: \"Failed to load ‘http://127.0.0.1:59729/dungeon.html’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"http://127.0.0.1:59729/sw.js\" line: 195}]",
+        "[JavaScript Error: \"Failed to load ‘http://127.0.0.1:59729/dungeon.html’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"http://127.0.0.1:59729/sw.js\" line: 195}]"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/voice/bgm/bgm-1.mp3",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        },
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "unexpected_fails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        },
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ]
+    }
+  }
+}

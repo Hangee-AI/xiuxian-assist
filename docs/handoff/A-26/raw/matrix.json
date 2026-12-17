@@ -1,0 +1,1048 @@
+{
+  "generatedAt": "2026-12-18T02:17:16+0800",
+  "base": "http://127.0.0.1:51811",
+  "records": [
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 199,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 484,
+          "h": 58,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-title.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 432,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-scenes.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "yujian",
+      "path": "/yujian.html",
+      "ready": true,
+      "elapsed_ms": 25331,
+      "detail": {
+        "ready": true,
+        "zone": "gate",
+        "loadMs": 1976,
+        "buildMs": 1142,
+        "canvas": true,
+        "touchPad": "none",
+        "hint": "./scenes.html?scene=map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 云游",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-yujian.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "shijing",
+      "path": "/shijing.html",
+      "ready": true,
+      "elapsed_ms": 18831,
+      "detail": {
+        "ready": true,
+        "scene": "back",
+        "quality": "high",
+        "canvas": true,
+        "switchBtns": 5
+      },
+      "overflow": 0,
+      "title": "灵墟 · 后山秘境",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-shijing.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "dungeon",
+      "path": "/dungeon.html?from=index",
+      "ready": true,
+      "elapsed_ms": 218,
+      "detail": {
+        "title": "秘境 · 剑狱",
+        "canvas": true,
+        "hasLeave": true,
+        "fromIndex": "?from=index"
+      },
+      "overflow": 0,
+      "title": "秘境 · 剑狱",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-dungeon.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "page": "panorama",
+      "path": "/panorama.html",
+      "ready": true,
+      "elapsed_ms": 489,
+      "detail": {
+        "title": "灵墟 · 山门",
+        "canvas": true,
+        "bodyClass": ""
+      },
+      "overflow": 0,
+      "title": "灵墟 · 山门",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate-sphere.jpg?v=13",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate.jpg?v=13",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-1440x900-panorama.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 107,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 334,
+          "h": 54,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 107,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 107,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-title.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 411,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-scenes.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "yujian",
+      "path": "/yujian.html",
+      "ready": true,
+      "elapsed_ms": 7033,
+      "detail": {
+        "ready": true,
+        "zone": "gate",
+        "loadMs": 1781,
+        "buildMs": 1106,
+        "canvas": true,
+        "touchPad": "flex",
+        "hint": "./scenes.html?scene=map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 云游",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-yujian.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "shijing",
+      "path": "/shijing.html",
+      "ready": true,
+      "elapsed_ms": 4437,
+      "detail": {
+        "ready": true,
+        "scene": "back",
+        "quality": "mid",
+        "canvas": true,
+        "switchBtns": 5
+      },
+      "overflow": 0,
+      "title": "灵墟 · 后山秘境",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-shijing.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "dungeon",
+      "path": "/dungeon.html?from=index",
+      "ready": true,
+      "elapsed_ms": 268,
+      "detail": {
+        "title": "秘境 · 剑狱",
+        "canvas": true,
+        "hasLeave": true,
+        "fromIndex": "?from=index"
+      },
+      "overflow": 0,
+      "title": "秘境 · 剑狱",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-dungeon.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "page": "panorama",
+      "path": "/panorama.html",
+      "ready": true,
+      "elapsed_ms": 302,
+      "detail": {
+        "title": "灵墟 · 山门",
+        "canvas": true,
+        "bodyClass": ""
+      },
+      "overflow": 0,
+      "title": "灵墟 · 山门",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate-sphere.jpg?v=13",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate.jpg?v=13",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-390x844-panorama.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 129,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 484,
+          "h": 58,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-768x1024-title.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 434,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-chromium-768x1024-scenes.png"
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "yujian",
+      "path": "/yujian.html",
+      "ready": true,
+      "elapsed_ms": 16947,
+      "detail": {
+        "ready": true,
+        "zone": "gate",
+        "loadMs": 1912,
+        "buildMs": 1128,
+        "canvas": true,
+        "touchPad": "none",
+        "hint": "./scenes.html?scene=map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 云游",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "shijing",
+      "path": "/shijing.html",
+      "ready": true,
+      "elapsed_ms": 13890,
+      "detail": {
+        "ready": true,
+        "scene": "back",
+        "quality": "high",
+        "canvas": true,
+        "switchBtns": 5
+      },
+      "overflow": 0,
+      "title": "灵墟 · 后山秘境",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "dungeon",
+      "path": "/dungeon.html?from=index",
+      "ready": true,
+      "elapsed_ms": 221,
+      "detail": {
+        "title": "秘境 · 剑狱",
+        "canvas": true,
+        "hasLeave": true,
+        "fromIndex": "?from=index"
+      },
+      "overflow": 0,
+      "title": "秘境 · 剑狱",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    {
+      "engine": "chromium",
+      "viewport": "768x1024",
+      "page": "panorama",
+      "path": "/panorama.html",
+      "ready": true,
+      "elapsed_ms": 362,
+      "detail": {
+        "title": "灵墟 · 山门",
+        "canvas": true,
+        "bodyClass": ""
+      },
+      "overflow": 0,
+      "title": "灵墟 · 山门",
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate-sphere.jpg?v=13",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate.jpg?v=13",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 224,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 484,
+          "h": 58,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-title.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 538,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "[JavaScript Error: \"Failed to load ‘http://127.0.0.1:51811/dungeon.html’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"http://127.0.0.1:51811/sw.js\" line: 195}]"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "unexpected_fails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-scenes.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "yujian",
+      "path": "/yujian.html",
+      "ready": true,
+      "elapsed_ms": 4095,
+      "detail": {
+        "ready": true,
+        "zone": "gate",
+        "loadMs": 3912,
+        "buildMs": 1398,
+        "canvas": true,
+        "touchPad": "none",
+        "hint": "./scenes.html?scene=map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 云游",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-yujian.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "shijing",
+      "path": "/shijing.html",
+      "ready": true,
+      "elapsed_ms": 2351,
+      "detail": {
+        "ready": true,
+        "scene": "back",
+        "quality": "high",
+        "canvas": true,
+        "switchBtns": 5
+      },
+      "overflow": 0,
+      "title": "灵墟 · 后山秘境",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-shijing.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "dungeon",
+      "path": "/dungeon.html?from=index",
+      "ready": true,
+      "elapsed_ms": 459,
+      "detail": {
+        "title": "秘境 · 剑狱",
+        "canvas": true,
+        "hasLeave": true,
+        "fromIndex": "?from=index"
+      },
+      "overflow": 0,
+      "title": "秘境 · 剑狱",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/xianxia/manifest.json",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-dungeon.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "page": "panorama",
+      "path": "/panorama.html",
+      "ready": true,
+      "elapsed_ms": 1051,
+      "detail": {
+        "title": "灵墟 · 山门",
+        "canvas": true,
+        "bodyClass": ""
+      },
+      "overflow": 0,
+      "title": "灵墟 · 山门",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate-sphere.jpg?v=13",
+          "class": "expected_clone_missing"
+        },
+        {
+          "status": 404,
+          "url": "/assets/pano/gate.jpg?v=13",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-1440x900-panorama.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "390x844",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 107,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 334,
+          "h": 54,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 107,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 107,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": [],
+      "screenshot": "docs/review/A-26/matrix-firefox-390x844-title.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "390x844",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 535,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "[JavaScript Error: \"Failed to load ‘http://127.0.0.1:51811/dungeon.html’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"http://127.0.0.1:51811/sw.js\" line: 195}]"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "unexpected_fails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "screenshot": "docs/review/A-26/matrix-firefox-390x844-scenes.png"
+    },
+    {
+      "engine": "firefox",
+      "viewport": "768x1024",
+      "page": "title",
+      "path": "/",
+      "ready": true,
+      "elapsed_ms": 89,
+      "detail": {
+        "version": "v0.3.0 · 存档只留本机",
+        "continueDisabled": false,
+        "saveText": "第 24 年 · 女 · 灵根 水灵根 · 寿元 80 · 账上 3 行",
+        "newBtn": {
+          "w": 484,
+          "h": 58,
+          "visible": true
+        },
+        "yujianBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        },
+        "shijingBtn": {
+          "w": 156,
+          "h": 44,
+          "visible": true
+        }
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [],
+      "unexpected_fails": []
+    },
+    {
+      "engine": "firefox",
+      "viewport": "768x1024",
+      "page": "scenes",
+      "path": "/scenes.html?scene=map",
+      "ready": true,
+      "elapsed_ms": 511,
+      "detail": {
+        "scene": "map",
+        "sceneTitle": "",
+        "hudVisible": true,
+        "dockVisible": true,
+        "spots": 13,
+        "bodyClass": "on-map"
+      },
+      "overflow": 0,
+      "title": "灵墟 · 仙途",
+      "pageerrors": [],
+      "consoleErrors": [
+        "[JavaScript Error: \"Failed to load ‘http://127.0.0.1:51811/dungeon.html’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"http://127.0.0.1:51811/sw.js\" line: 195}]"
+      ],
+      "httpFails": [
+        {
+          "status": 404,
+          "url": "/assets/hero/hero_face.png",
+          "class": "expected_clone_missing"
+        }
+      ],
+      "reqFails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "unexpected_fails": [
+        {
+          "url": "/dungeon.html",
+          "error": "NS_BASE_STREAM_CLOSED",
+          "class": "unexpected"
+        }
+      ],
+      "screenshot": "docs/review/A-26/matrix-firefox-768x1024-scenes.png"
+    }
+  ]
+}

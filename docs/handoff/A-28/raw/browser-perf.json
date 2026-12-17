@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-18T02:26:41+0800",
+  "results": {
+    "entries": {
+      "title": {
+        "name": "title",
+        "path": "/",
+        "wall_ms": 138,
+        "ready_at_ms": 54,
+        "dcl": 49,
+        "load": 107,
+        "fcp": 224,
+        "memory": {
+          "jsHeapUsedSize": 1966760,
+          "jsHeapTotalSize": 3198976,
+          "jsHeapUsedMiB": 1.88,
+          "nodes": 496,
+          "documents": 5,
+          "layoutCount": 5,
+          "taskDuration": 0.159,
+          "performance_memory": {
+            "used": 2021367,
+            "total": 3278383,
+            "limit": 4395630592
+          }
+        },
+        "extra": {},
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "httpFails": [
+          {
+            "status": 404,
+            "url": "/assets/video/intro-a-poster.jpg"
+          }
+        ]
+      },
+      "scenes": {
+        "name": "scenes",
+        "path": "/scenes.html?scene=map",
+        "wall_ms": 376,
+        "ready_at_ms": 364,
+        "dcl": 98,
+        "load": 123,
+        "fcp": 84,
+        "memory": {
+          "jsHeapUsedSize": 8087840,
+          "jsHeapTotalSize": 11444224,
+          "jsHeapUsedMiB": 7.71,
+          "nodes": 973,
+          "documents": 5,
+          "layoutCount": 51,
+          "taskDuration": 0.222,
+          "performance_memory": {
+            "used": 10283654,
+            "total": 13669638,
+            "limit": 4395630592
+          }
+        },
+        "extra": {},
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "httpFails": [
+          {
+            "status": 404,
+            "url": "/assets/hero/hero_face.png"
+          }
+        ]
+      },
+      "yujian": {
+        "name": "yujian",
+        "path": "/yujian.html",
+        "wall_ms": 25115,
+        "ready_at_ms": 1327,
+        "dcl": 10629,
+        "load": 10629,
+        "fcp": 64,
+        "memory": {
+          "jsHeapUsedSize": 27748196,
+          "jsHeapTotalSize": 37539840,
+          "jsHeapUsedMiB": 26.46,
+          "nodes": 489,
+          "documents": 1,
+          "layoutCount": 10,
+          "taskDuration": 35.75,
+          "performance_memory": {
+            "used": 41002789,
+            "total": 50888469,
+            "limit": 4395630592
+          }
+        },
+        "extra": {
+          "loadMs": 1944,
+          "buildMs": 1140,
+          "fps": 0.3
+        },
+        "pageerrors": [],
+        "consoleErrors": [],
+        "httpFails": []
+      },
+      "shijing": {
+        "name": "shijing",
+        "path": "/shijing.html",
+        "wall_ms": 11599,
+        "ready_at_ms": 8068,
+        "dcl": 8053,
+        "load": 8053,
+        "fcp": 8100,
+        "memory": {
+          "jsHeapUsedSize": 10966776,
+          "jsHeapTotalSize": 20725760,
+          "jsHeapUsedMiB": 10.46,
+          "nodes": 477,
+          "documents": 1,
+          "layoutCount": 5,
+          "taskDuration": 18.594,
+          "performance_memory": {
+            "used": 16297581,
+            "total": 26431497,
+            "limit": 4395630592
+          }
+        },
+        "extra": {
+          "scene": "back",
+          "quality": "high"
+        },
+        "pageerrors": [],
+        "consoleErrors": [],
+        "httpFails": []
+      }
+    },
+    "yujian_warm": {
+      "cold_wall_ms": 27611,
+      "cold_ready_at_ms": 4135,
+      "yujian_loadMs_cold": {
+        "loadMs": 4683,
+        "buildMs": 3973
+      },
+      "warm_wall_ms": 27147,
+      "warm_ready_at_ms": 3852,
+      "yujian_loadMs_warm": {
+        "loadMs": 4411,
+        "buildMs": 3687
+      }
+    },
+    "backhill_fps": {
+      "scenes": [
+        "back",
+        "abyss",
+        "grove",
+        "burn",
+        "deep"
+      ],
+      "quality": "high",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "perScene": {
+        "back": {
+          "switch_ms": 10506,
+          "frames": 2,
+          "ms": 3507,
+          "fps": 0.6
+        },
+        "abyss": {
+          "switch_ms": 17642,
+          "frames": 2,
+          "ms": 3317,
+          "fps": 0.6
+        },
+        "grove": {
+          "switch_ms": 24492,
+          "frames": 2,
+          "ms": 5074,
+          "fps": 0.4
+        },
+        "burn": {
+          "switch_ms": 20416,
+          "frames": 2,
+          "ms": 3657,
+          "fps": 0.5
+        },
+        "deep": {
+          "switch_ms": 21681,
+          "frames": 2,
+          "ms": 4316,
+          "fps": 0.5
+        }
+      },
+      "pageerrors": [],
+      "consoleErrors": []
+    },
+    "yujian_fps": {
+      "fps": {
+        "frames": 2,
+        "ms": 3451,
+        "fps": 0.6
+      },
+      "stateFps": 0.3,
+      "loadMs": 5446,
+      "buildMs": 4740
+    }
+  }
+}

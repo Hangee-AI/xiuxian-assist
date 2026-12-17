@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:43143",
+  "attempts": [
+    {
+      "attempt": 1,
+      "dungeon_button": {
+        "hidden": false,
+        "display": "flex",
+        "text": "剑狱残卷 · 独立附录"
+      },
+      "pageerrors": []
+    }
+  ],
+  "embed": {
+    "ok": true,
+    "open_method": "dom-click",
+    "close_method": "playwright-click",
+    "iframe_src": "./dungeon.html?from=lingxu2d&embed=1&power=28",
+    "iframe_title": "秘境 · 剑狱",
+    "panel_open_after_close": true,
+    "panel_text": "秘境 · 雾井之空殿 门后是一整座会变的石室。雾只散开你身边三格，野物在雾里走动，奇遇藏在转角，内殿最深处还有东西在等你。 气血 108/108 · 练气 · 信物 0/3 战力 28（道行 · 灵根 · 兵刃 · 试炼 +0） 剑 后山战"
+  }
+}

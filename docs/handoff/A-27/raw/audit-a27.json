@@ -1,0 +1,815 @@
+{
+  "generatedAt": "2026-12-18T02:10:45+0800",
+  "results": {
+    "settings": {
+      "settings_1440": {
+        "viewport": "1440x900",
+        "controls": {
+          "panelOpen": true,
+          "scales": [
+            "standard",
+            "large",
+            "xlarge"
+          ],
+          "highContrast": true,
+          "reduceMotion": true,
+          "kbinds": [
+            "confirm",
+            "cancel",
+            "interact",
+            "map",
+            "bio",
+            "bag",
+            "break"
+          ],
+          "dbinds": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "raw": {}
+        },
+        "levels": {
+          "standard": {
+            "fs": "standard",
+            "fsK": "1",
+            "panelFs": "1",
+            "panelBodyFont": 16,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "standard"
+          },
+          "large": {
+            "fs": "large",
+            "fsK": "1.15",
+            "panelFs": "1.15",
+            "panelBodyFont": 18.4,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "large"
+          },
+          "xlarge": {
+            "fs": "xlarge",
+            "fsK": "1.32",
+            "panelFs": "1.32",
+            "panelBodyFont": 21.12,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "xlarge"
+          }
+        },
+        "contrast": {
+          "before": {
+            "color": "rgba(217, 211, 198, 0.42)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "panelBorder": "rgba(232, 201, 138, 0.18)"
+          },
+          "after": {
+            "color": "rgb(255, 248, 232)",
+            "bg": "rgb(0, 0, 0)",
+            "panelBorder": "rgb(255, 231, 166)",
+            "attr": "high",
+            "saved": true
+          }
+        },
+        "motion": {
+          "before": {
+            "attr": "",
+            "trans": "0.2s",
+            "anim": "0s"
+          },
+          "after": {
+            "attr": "reduce",
+            "trans": "0.001s",
+            "anim": "0.001s",
+            "saved": true
+          }
+        },
+        "final_settings": {
+          "sound": true,
+          "bgm": true,
+          "volume": 70,
+          "musicVolume": 100,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "xlarge",
+          "reduceMotion": true,
+          "highContrast": true,
+          "keymap": {},
+          "digits": null
+        },
+        "after_reload": {
+          "fs": "xlarge",
+          "contrast": "high",
+          "motion": "reduce",
+          "settings": {
+            "sound": true,
+            "bgm": true,
+            "volume": 70,
+            "musicVolume": 100,
+            "sfxVolume": 100,
+            "skipIntro": false,
+            "noNarration": false,
+            "voiceNarration": true,
+            "bgmPick": "random",
+            "difficulty": "normal",
+            "quality": "auto",
+            "textScale": "xlarge",
+            "reduceMotion": true,
+            "highContrast": true,
+            "keymap": {},
+            "digits": null
+          },
+          "overflow": 0
+        },
+        "scenes_apply": {
+          "fs": "xlarge",
+          "contrast": "high",
+          "motion": "reduce",
+          "overflow": 0,
+          "settings": {
+            "sound": true,
+            "bgm": true,
+            "volume": 70,
+            "musicVolume": 100,
+            "sfxVolume": 100,
+            "skipIntro": false,
+            "noNarration": false,
+            "voiceNarration": true,
+            "bgmPick": "random",
+            "difficulty": "normal",
+            "quality": "auto",
+            "textScale": "xlarge",
+            "reduceMotion": true,
+            "highContrast": true,
+            "keymap": {},
+            "digits": null
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "httpFails": [
+          {
+            "status": 404,
+            "url": "/assets/video/intro-a-poster.jpg"
+          },
+          {
+            "status": 404,
+            "url": "/assets/video/intro-a-poster.jpg"
+          },
+          {
+            "status": 404,
+            "url": "/assets/hero/hero_face.png"
+          }
+        ]
+      },
+      "settings_390": {
+        "viewport": "390x844",
+        "controls": {
+          "panelOpen": true,
+          "scales": [
+            "standard",
+            "large",
+            "xlarge"
+          ],
+          "highContrast": true,
+          "reduceMotion": true,
+          "kbinds": [
+            "confirm",
+            "cancel",
+            "interact",
+            "map",
+            "bio",
+            "bag",
+            "break"
+          ],
+          "dbinds": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "raw": {}
+        },
+        "levels": {
+          "standard": {
+            "fs": "standard",
+            "fsK": "1",
+            "panelFs": "1",
+            "panelBodyFont": 16,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "standard"
+          },
+          "large": {
+            "fs": "large",
+            "fsK": "1.15",
+            "panelFs": "1.15",
+            "panelBodyFont": 18.4,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "large"
+          },
+          "xlarge": {
+            "fs": "xlarge",
+            "fsK": "1.32",
+            "panelFs": "1.32",
+            "panelBodyFont": 21.12,
+            "rowNoteFont": 11,
+            "overflow": 0,
+            "saved": "xlarge"
+          }
+        },
+        "contrast": {
+          "before": {
+            "color": "rgba(217, 211, 198, 0.42)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "panelBorder": "rgba(232, 201, 138, 0.18)"
+          },
+          "after": {
+            "color": "rgb(255, 248, 232)",
+            "bg": "rgb(0, 0, 0)",
+            "panelBorder": "rgb(255, 231, 166)",
+            "attr": "high",
+            "saved": true
+          }
+        },
+        "motion": {
+          "before": {
+            "attr": "",
+            "trans": "0.2s",
+            "anim": "0s"
+          },
+          "after": {
+            "attr": "reduce",
+            "trans": "0.001s",
+            "anim": "0.001s",
+            "saved": true
+          }
+        },
+        "final_settings": {
+          "sound": true,
+          "bgm": true,
+          "volume": 70,
+          "musicVolume": 100,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "xlarge",
+          "reduceMotion": true,
+          "highContrast": true,
+          "keymap": {},
+          "digits": null
+        },
+        "after_reload": {
+          "fs": "xlarge",
+          "contrast": "high",
+          "motion": "reduce",
+          "settings": {
+            "sound": true,
+            "bgm": true,
+            "volume": 70,
+            "musicVolume": 100,
+            "sfxVolume": 100,
+            "skipIntro": false,
+            "noNarration": false,
+            "voiceNarration": true,
+            "bgmPick": "random",
+            "difficulty": "normal",
+            "quality": "auto",
+            "textScale": "xlarge",
+            "reduceMotion": true,
+            "highContrast": true,
+            "keymap": {},
+            "digits": null
+          },
+          "overflow": 0
+        },
+        "scenes_apply": {
+          "fs": "xlarge",
+          "contrast": "high",
+          "motion": "reduce",
+          "overflow": 0,
+          "settings": {
+            "sound": true,
+            "bgm": true,
+            "volume": 70,
+            "musicVolume": 100,
+            "sfxVolume": 100,
+            "skipIntro": false,
+            "noNarration": false,
+            "voiceNarration": true,
+            "bgmPick": "random",
+            "difficulty": "normal",
+            "quality": "auto",
+            "textScale": "xlarge",
+            "reduceMotion": true,
+            "highContrast": true,
+            "keymap": {},
+            "digits": null
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "httpFails": [
+          {
+            "status": 404,
+            "url": "/assets/video/intro-a-poster.jpg"
+          },
+          {
+            "status": 404,
+            "url": "/assets/video/intro-a-poster.jpg"
+          },
+          {
+            "status": 404,
+            "url": "/assets/hero/hero_face.png"
+          }
+        ]
+      },
+      "legacy_small": {
+        "legacy_small": {
+          "fs": "standard",
+          "contrast": "high",
+          "saved": {
+            "textScale": "small",
+            "highContrast": true
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      }
+    },
+    "fontscale": {
+      "standard_1440": {
+        "level": "standard",
+        "viewport": "1440x900",
+        "event": {
+          "fs": "standard",
+          "bodyFont": 18,
+          "titleFont": 30,
+          "optFont": 16,
+          "optHeight": 50,
+          "panelRect": {
+            "x": 440,
+            "w": 560,
+            "h": 427
+          },
+          "overflow": 0,
+          "innerWidth": 1440,
+          "bodyScroll": {
+            "clientH": 133,
+            "scrollH": 133
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "standard_390": {
+        "level": "standard",
+        "viewport": "390x844",
+        "event": {
+          "fs": "standard",
+          "bodyFont": 17,
+          "titleFont": 23,
+          "optFont": 16,
+          "optHeight": 52,
+          "panelRect": {
+            "x": 10,
+            "w": 370,
+            "h": 401
+          },
+          "overflow": 0,
+          "innerWidth": 390,
+          "bodyScroll": {
+            "clientH": 161,
+            "scrollH": 161
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "large_1440": {
+        "level": "large",
+        "viewport": "1440x900",
+        "event": {
+          "fs": "large",
+          "bodyFont": 20.7,
+          "titleFont": 30,
+          "optFont": 18.4,
+          "optHeight": 53,
+          "panelRect": {
+            "x": 440,
+            "w": 560,
+            "h": 453
+          },
+          "overflow": 0,
+          "innerWidth": 1440,
+          "bodyScroll": {
+            "clientH": 153,
+            "scrollH": 153
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "large_390": {
+        "level": "large",
+        "viewport": "390x844",
+        "event": {
+          "fs": "large",
+          "bodyFont": 19.55,
+          "titleFont": 23,
+          "optFont": 18.4,
+          "optHeight": 53,
+          "panelRect": {
+            "x": 10,
+            "w": 370,
+            "h": 464
+          },
+          "overflow": 0,
+          "innerWidth": 390,
+          "bodyScroll": {
+            "clientH": 223,
+            "scrollH": 223
+          }
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "xlarge_1440": {
+        "level": "xlarge",
+        "viewport": "1440x900",
+        "event": {
+          "fs": "xlarge",
+          "bodyFont": 23.76,
+          "titleFont": 30,
+          "optFont": 21.12,
+          "optHeight": 57,
+          "panelRect": {
+            "x": 440,
+            "w": 560,
+            "h": 527
+          },
+          "overflow": 0,
+          "innerWidth": 1440,
+          "bodyScroll": {
+            "clientH": 220,
+            "scrollH": 220
+          }
+        },
+        "contrast": {
+          "color": "rgb(255, 248, 232)",
+          "bg": "rgb(0, 0, 0)",
+          "border": "rgb(255, 231, 166)",
+          "overflow": 0
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "xlarge_390": {
+        "level": "xlarge",
+        "viewport": "390x844",
+        "event": {
+          "fs": "xlarge",
+          "bodyFont": 22.44,
+          "titleFont": 23,
+          "optFont": 21.12,
+          "optHeight": 57,
+          "panelRect": {
+            "x": 10,
+            "w": 370,
+            "h": 505
+          },
+          "overflow": 0,
+          "innerWidth": 390,
+          "bodyScroll": {
+            "clientH": 256,
+            "scrollH": 256
+          }
+        },
+        "contrast": {
+          "color": "rgb(255, 248, 232)",
+          "bg": "rgb(0, 0, 0)",
+          "border": "rgb(255, 231, 166)",
+          "overflow": 0
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "reduced_motion": {
+        "reduced": {
+          "attr": "reduce",
+          "spotCount": 13,
+          "spotAnim": "0.001s",
+          "spotTrans": "0.001s",
+          "spotOpacity": "1",
+          "overflow": 0
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      }
+    },
+    "keys": {
+      "key_rebind": {
+        "defaults": {
+          "keys": {
+            "confirm": "Enter",
+            "cancel": "Esc",
+            "interact": "空格",
+            "map": "M",
+            "bio": "C",
+            "bag": "B",
+            "break": "K"
+          },
+          "digits": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "map_to_j": {
+          "btn": "J",
+          "keymap": {
+            "map": "KeyJ"
+          },
+          "toast": "「舆图」改成 J。"
+        },
+        "conflict_dup": {
+          "btn": "B",
+          "keymap": {
+            "map": "KeyJ"
+          },
+          "toast": "「J」已经给了「舆图」，换一个。"
+        },
+        "conflict_reserved": {
+          "btn": "C",
+          "keymap": {
+            "map": "KeyJ"
+          },
+          "toast": "「空格」留给系统（Esc / N 静修 / 方向键 / Tab / 空格），换一个。"
+        },
+        "digit1_to_q": {
+          "btn": "Q",
+          "digits": [
+            "KeyQ",
+            "Digit2",
+            "Digit3",
+            "Digit4",
+            "Digit5",
+            "Digit6",
+            "Digit7",
+            "Digit8",
+            "Digit9"
+          ],
+          "toast": "数字键 1 改成 Q。"
+        },
+        "digit_conflict": {
+          "btn": "2",
+          "digits": [
+            "KeyQ",
+            "Digit2",
+            "Digit3",
+            "Digit4",
+            "Digit5",
+            "Digit6",
+            "Digit7",
+            "Digit8",
+            "Digit9"
+          ],
+          "toast": "「Q」已经是数字选卡的第 1 颗，换一个。"
+        },
+        "old_m_still_plaza": {
+          "scene": "plaza",
+          "panel": false
+        },
+        "key_switch_steps": [
+          {
+            "panel": "回头看 第 16–20 年 第 16 年，你在山脚集市醒来，决定入灵墟 第 17 年，你在广场测出灵根，水行清润 第 2",
+            "decade": true
+          },
+          {
+            "panel": "路上 二十四岁 背药的人 背篓里那股苦味隔着十步都闻得到。对面那人向你身后看了一眼：「你背的是后山的药？」 沙漏从这一年",
+            "decade": false
+          }
+        ],
+        "new_j_to_map": "map",
+        "bio_open": {
+          "open": true,
+          "text": "人物这一世现在的样子，和身上带着的东西\n      人物\n      储物袋\n      本事\n      图鉴\n   "
+        },
+        "bio_closed": true,
+        "digit_q_pick": {
+          "pick": 0,
+          "done": true,
+          "result": "已录 · 二十四岁　你环顾四周，雾还没散。"
+        },
+        "settings_at_end": {
+          "sound": true,
+          "bgm": true,
+          "volume": 70,
+          "musicVolume": 100,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "standard",
+          "reduceMotion": false,
+          "highContrast": false,
+          "keymap": {
+            "map": "KeyJ"
+          },
+          "digits": [
+            "KeyQ",
+            "Digit2",
+            "Digit3",
+            "Digit4",
+            "Digit5",
+            "Digit6",
+            "Digit7",
+            "Digit8",
+            "Digit9"
+          ]
+        },
+        "after_reset": {
+          "keymap": {},
+          "digits": null,
+          "mapBtn": "M",
+          "digit1": "1"
+        },
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      }
+    },
+    "keyboard": {
+      "title_keyboard": {
+        "tab_order": [
+          "menu-continue",
+          "menu-new",
+          "menu-yujian",
+          "menu-shijing",
+          "menu-ledger",
+          "menu-saves",
+          "menu-settings",
+          "menu-about",
+          "menu-credits",
+          "title-yujian-open",
+          "title-yujian-close",
+          "title-legal-age"
+        ],
+        "focus_inside_after_open": true,
+        "focus_trapped": true,
+        "esc_closed": true,
+        "focus_returned": "menu-settings",
+        "settings_opened_by_keyboard": true,
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      "keyboard_first_run": {
+        "steps": [
+          {
+            "step": "tab_to_menu_new",
+            "tabs": 1
+          },
+          {
+            "step": "arrived_first_run",
+            "url": "http://127.0.0.1:59009/scenes.html?first=1",
+            "focus": "fr-name"
+          },
+          {
+            "step": "pick_gender",
+            "focus": "女",
+            "info": {
+              "focus": "女",
+              "selected": [
+                "女"
+              ],
+              "goDisabled": false
+            }
+          },
+          {
+            "step": "focus_name_again",
+            "focus": "fr-name"
+          },
+          {
+            "step": "focus_go",
+            "focus": "first-run-go"
+          },
+          {
+            "step": "after_go",
+            "overlay": {
+              "fate": true,
+              "card": false,
+              "focus": "BODY#"
+            }
+          },
+          {
+            "step": "fate_keyboard",
+            "button": "skip",
+            "tabs": 4
+          },
+          {
+            "step": "first_card",
+            "card": {
+              "title": "你从哪儿来",
+              "opts": [
+                "1山里人家 · 种地出身寿元 +4 年 · 药 ×2 · 落",
+                "2镇上商户 · 铺子出身寿元 −2 年 · 灵石 +30 ·",
+                "3没落的书香 · 读书出身寿元 −2 年 · 灵石 +6 ·",
+                "4无姓孤儿 · 被捡回来的寿元 −3 年 · 剑剑意 +4 "
+              ]
+            }
+          },
+          {
+            "step": "pick_card_1",
+            "panel": "已录 出身 · 进门 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 1 山里人家 · 种地出身 寿元 +4 年",
+            "done": true,
+            "choices": 1
+          },
+          {
+            "step": "continue_enter",
+            "next_visible": true,
+            "focus": "first-run-next-go",
+            "panel_open": false
+          },
+          {
+            "step": "first_run_next_enter",
+            "focus": "roll",
+            "body_class": "rail-closed first-run",
+            "scene": "plaza",
+            "panel_open": true,
+            "panel_text": "宗门广场 · 测灵根 广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。 测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡"
+          }
+        ],
+        "keyboard_flow_ok": true,
+        "pageerrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      }
+    }
+  }
+}

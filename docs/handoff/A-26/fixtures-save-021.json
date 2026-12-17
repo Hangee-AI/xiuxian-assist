@@ -1,0 +1,260 @@
+{
+  "saveVersion": 2,
+  "merit": 42,
+  "done": {
+    "gate": true,
+    "plaza": true,
+    "library": true
+  },
+  "spirit": {
+    "element": "water",
+    "purity": 68,
+    "grade": "上品",
+    "gradeKey": "up",
+    "rootName": "水灵根",
+    "traits": [
+      "静"
+    ],
+    "desc": "水行清润"
+  },
+  "sword": null,
+  "tribulation": null,
+  "life": {
+    "bornAt": 1797530977771,
+    "year": 24,
+    "span": 80,
+    "wu": 2,
+    "karma": 1,
+    "chronicle": [
+      {
+        "year": 16,
+        "kind": "deed",
+        "text": "你在山脚集市醒来，决定入灵墟。"
+      },
+      {
+        "year": 17,
+        "kind": "deed",
+        "text": "你在广场测出灵根，水行清润。"
+      },
+      {
+        "year": 20,
+        "kind": "bond",
+        "text": "陈执事递来一碗药。"
+      }
+    ],
+    "choices": [
+      {
+        "y": 17,
+        "id": "s01_gate",
+        "title": "山门",
+        "t": "跪下",
+        "key": 1
+      }
+    ],
+    "npc": {},
+    "bag": {
+      "herb": 3,
+      "blood": 0,
+      "hide": 0,
+      "bone": 0,
+      "pill": 0,
+      "charm": 0,
+      "tally": 0,
+      "jade": 0,
+      "sword": null
+    },
+    "lingshi": 17,
+    "dsl": {
+      "last": 16,
+      "due": 0,
+      "dueYear": 0,
+      "best": 0,
+      "done": 0
+    },
+    "seen": {
+      "s01_gate": 17,
+      "lg_med_open": 20
+    },
+    "met": {
+      "chen": 20
+    },
+    "evCount": 0,
+    "lastEv": 16,
+    "flags": {
+      "legacy": true
+    },
+    "touched": {
+      "gate": 17,
+      "plaza": 17,
+      "forest": 18
+    },
+    "world": {},
+    "secludeCount": 0,
+    "pillsEaten": 0,
+    "pillGrade": "",
+    "story": {
+      "seen": {},
+      "flags": {}
+    },
+    "decade": 15,
+    "elder": null,
+    "disciple": null,
+    "exp": {
+      "last": -99,
+      "count": 0
+    },
+    "items": {},
+    "tribBoost": 0,
+    "guard": 0,
+    "secBonus": 0,
+    "secRisk": 0,
+    "expSave": 0,
+    "realm": 0,
+    "realmAt": 0,
+    "origin": "market",
+    "originAt": 16,
+    "run": null,
+    "fate": null,
+    "fateSkipped": 0,
+    "fateOthers": [],
+    "echoTopics": {},
+    "pathEchoAt": 0,
+    "mountain": {
+      "season": 0,
+      "seen": {},
+      "missedIds": {},
+      "missed": 0,
+      "lean": 0,
+      "saved": 0,
+      "legacy": "",
+      "at": 0
+    },
+    "way": "sword",
+    "wayAt": 19,
+    "trial": 0,
+    "grants": {
+      "sword": 0,
+      "abyss": 0,
+      "trial": 0
+    },
+    "trialAt": 0,
+    "lastTrialCardN": 0,
+    "seed": 0,
+    "worldReady": 0,
+    "folk": [],
+    "debts": [],
+    "clues": [],
+    "rumors": [],
+    "jiaziLog": {},
+    "jiaziKnown": 0,
+    "rumorYear": -1,
+    "mount": null,
+    "daoLv": null,
+    "gender": "女",
+    "difficulty": "normal",
+    "diffApplied": 0,
+    "mind": [
+      {
+        "id": "newbie_start",
+        "got": 16,
+        "due": 24
+      }
+    ],
+    "mindCount": {},
+    "mindDone": {},
+    "mindLost": {},
+    "mindLock": -1,
+    "keepsakes": {},
+    "mindSeen": {},
+    "mindSnooze": {},
+    "mindLast": {},
+    "relicMemo": [
+      {
+        "name": "旧簪",
+        "year": 16
+      }
+    ],
+    "ledger": [
+      {
+        "id": "lg_med_chen",
+        "chain": "lg_med",
+        "kind": "debt",
+        "who": "chen",
+        "name": "陈执事",
+        "amount": 1,
+        "opened": 20,
+        "due": 28,
+        "scene": "alchemy",
+        "note": "一碗药",
+        "stage": 0
+      }
+    ],
+    "ledgerDone": {},
+    "ledgerLost": {},
+    "battle": {
+      "wins": 0,
+      "losses": 0,
+      "bestLayer": 0,
+      "lastAt": 0,
+      "seen": {}
+    },
+    "wounds": [],
+    "swordIntent": 0,
+    "dungeon": {
+      "runs": 0,
+      "deepest": 0,
+      "cleared": false,
+      "lastAt": 0,
+      "echoes": []
+    },
+    "injury": null,
+    "swordEcho": 0,
+    "echoNext": [],
+    "chapter": {
+      "n": 0,
+      "since": 16,
+      "done": {},
+      "missed": {},
+      "introSeen": {}
+    },
+    "rival": {
+      "id": "zhouyan",
+      "name": "周砚",
+      "age": 16,
+      "span": 76,
+      "bond": 0,
+      "met": 0,
+      "wins": 0,
+      "losses": 0,
+      "dead": false,
+      "stage": 0,
+      "power": 18,
+      "last": "",
+      "lastYear": -99,
+      "leftYear": -1
+    },
+    "people": {
+      "chen": {
+        "favor": 12,
+        "gifts": 1,
+        "giftYear": 22,
+        "talkYear": 23,
+        "joinYear": 20,
+        "met": true,
+        "lastLine": ""
+      }
+    },
+    "party": {
+      "ids": [],
+      "since": null,
+      "helpCount": 0
+    },
+    "pairEase": {},
+    "seenCount": {},
+    "lastRoad": -99,
+    "hunt": null,
+    "name": "旧档甲",
+    "ledgerRows": []
+  },
+  "legacyMarker": "keep-me-0.2.1"
+}

@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-12-18T02:13:01+0800",
+  "records": {
+    "chromium": {
+      "engine": "chromium",
+      "sw_ready": true,
+      "controller": true,
+      "cache": {
+        "keys": [
+          "lingxu-shell-v3"
+        ],
+        "entries": 38,
+        "has": {
+          "/index.html": true,
+          "/scenes.html": true,
+          "/shijing.html": true,
+          "/yujian.html": true,
+          "/dungeon.html": true,
+          "/panorama.html": true
+        }
+      },
+      "pages": {
+        "title": {
+          "ok": true,
+          "elapsed_ms": 1124,
+          "title": "灵墟 · 仙途",
+          "detail": {
+            "version": "v0.3.0 · 存档只留本机",
+            "continueDisabled": true,
+            "saveText": "此簿尚白 · 新开一世，第一笔由你落",
+            "newBtn": {
+              "w": 484,
+              "h": 64,
+              "visible": true
+            },
+            "yujianBtn": {
+              "w": 156,
+              "h": 44,
+              "visible": true
+            },
+            "shijingBtn": {
+              "w": 156,
+              "h": 44,
+              "visible": true
+            }
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [
+            "Failed to load resource: net::ERR_FAILED"
+          ],
+          "httpFails": []
+        },
+        "scenes": {
+          "ok": true,
+          "elapsed_ms": 1408,
+          "title": "灵墟 · 仙途",
+          "detail": {
+            "scene": "map",
+            "sceneTitle": "",
+            "hudVisible": true,
+            "dockVisible": true,
+            "spots": 13,
+            "bodyClass": "on-map opening rail-closed"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED"
+          ],
+          "httpFails": []
+        },
+        "yujian": {
+          "ok": true,
+          "elapsed_ms": 25877,
+          "title": "灵墟 · 云游",
+          "detail": {
+            "ready": true,
+            "zone": "gate",
+            "loadMs": 2121,
+            "buildMs": 1261,
+            "canvas": true,
+            "touchPad": "none",
+            "hint": "./scenes.html?scene=map"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": []
+        },
+        "shijing": {
+          "ok": true,
+          "elapsed_ms": 23369,
+          "title": "灵墟 · 后山秘境",
+          "detail": {
+            "ready": true,
+            "scene": "back",
+            "quality": "high",
+            "canvas": true,
+            "switchBtns": 5
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": []
+        },
+        "dungeon": {
+          "ok": true,
+          "elapsed_ms": 1186,
+          "title": "秘境 · 剑狱",
+          "detail": {
+            "title": "秘境 · 剑狱",
+            "canvas": true,
+            "hasLeave": true,
+            "fromIndex": "?from=index"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED"
+          ],
+          "httpFails": []
+        }
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ]
+    },
+    "firefox": {
+      "engine": "firefox",
+      "sw_ready": true,
+      "controller": true,
+      "cache": {
+        "keys": [
+          "lingxu-shell-v3"
+        ],
+        "entries": 38,
+        "has": {
+          "/index.html": true,
+          "/scenes.html": true,
+          "/shijing.html": true,
+          "/yujian.html": true,
+          "/dungeon.html": true,
+          "/panorama.html": true
+        }
+      },
+      "pages": {
+        "title": {
+          "ok": true,
+          "elapsed_ms": 1124,
+          "title": "灵墟 · 仙途",
+          "detail": {
+            "version": "v0.3.0 · 存档只留本机",
+            "continueDisabled": true,
+            "saveText": "此簿尚白 · 新开一世，第一笔由你落",
+            "newBtn": {
+              "w": 484,
+              "h": 64,
+              "visible": true
+            },
+            "yujianBtn": {
+              "w": 156,
+              "h": 44,
+              "visible": true
+            },
+            "shijingBtn": {
+              "w": 156,
+              "h": 44,
+              "visible": true
+            }
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg",
+              "class": "expected_clone_missing"
+            }
+          ]
+        },
+        "scenes": {
+          "ok": true,
+          "elapsed_ms": 1701,
+          "title": "灵墟 · 仙途",
+          "detail": {
+            "scene": "map",
+            "sceneTitle": "",
+            "hudVisible": true,
+            "dockVisible": true,
+            "spots": 13,
+            "bodyClass": "on-map opening rail-closed"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": [
+            {
+              "status": 404,
+              "url": "/assets/hero/hero_face.png",
+              "class": "expected_clone_missing"
+            }
+          ]
+        },
+        "yujian": {
+          "ok": true,
+          "elapsed_ms": 5477,
+          "title": "灵墟 · 云游",
+          "detail": {
+            "ready": true,
+            "zone": "gate",
+            "loadMs": 4189,
+            "buildMs": 1417,
+            "canvas": true,
+            "touchPad": "none",
+            "hint": "./scenes.html?scene=map"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": []
+        },
+        "shijing": {
+          "ok": true,
+          "elapsed_ms": 4007,
+          "title": "灵墟 · 后山秘境",
+          "detail": {
+            "ready": true,
+            "scene": "back",
+            "quality": "high",
+            "canvas": true,
+            "switchBtns": 5
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": []
+        },
+        "dungeon": {
+          "ok": true,
+          "elapsed_ms": 1399,
+          "title": "秘境 · 剑狱",
+          "detail": {
+            "title": "秘境 · 剑狱",
+            "canvas": true,
+            "hasLeave": true,
+            "fromIndex": "?from=index"
+          },
+          "overflow": 0,
+          "pageerrors": [],
+          "consoleErrors": [],
+          "httpFails": [
+            {
+              "status": 404,
+              "url": "/assets/dungeon/xianxia/manifest.json",
+              "class": "expected_clone_missing"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/xianxia/manifest.json",
+              "class": "expected_clone_missing"
+            },
+            {
+              "status": 404,
+              "url": "/assets/dungeon/cg/cg_prologue.webp",
+              "class": "expected_clone_missing"
+            },
+            {
+              "status": 404,
+              "url": "/assets/dungeon/cg/cg_prologue.jpg",
+              "class": "expected_clone_missing"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/cg/cg_prologue.webp",
+              "class": "expected_clone_missing"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/cg/cg_prologue.jpg",
+              "class": "expected_clone_missing"
+            }
+          ]
+        }
+      },
+      "pageerrors": [],
+      "consoleErrors": []
+    }
+  }
+}
