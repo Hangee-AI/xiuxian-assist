@@ -46,4 +46,11 @@ python3 docs/review/P-20/tools/check-w5-packaging.py   # files checked: 2 issues
 
 ## 5. 推送与 ls-remote 证据
 
-@@PUSH_EVIDENCE@@
+- 交付内容提交（本地 `git rev-parse HEAD`）：`c153c02b082ec8811eaf13d685e31717d68ccc95`
+- `git ls-remote origin refs/heads/deliver/P-24` 原始输出：
+
+```text
+c153c02b082ec8811eaf13d685e31717d68ccc95	refs/heads/deliver/P-24
+```
+
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
