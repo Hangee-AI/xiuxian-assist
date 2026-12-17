@@ -8,12 +8,14 @@
  *   3. 模型许可：H-03 / H-04R 使用 DreamShaper-8（CreativeML OpenRAIL-M）
  *      + LCM LoRA（openrail++）；SDXL-turbo 为非商用，不进交付。
  * 上线前由用户填完本文件后，标题页 / 设置 / 说明 / 制作名单 / 游戏内设置会一起生效。
+ * 版本号统一从 package.json 读取，标题页 / 说明 / 设置不再各自硬编码。
  */
+import pkg from '../package.json' with { type: 'json' };
 
 export const LEGAL_PLACEHOLDER = 'TODO(用户填写)';
 
 export const LEGAL_CONFIG = Object.freeze({
-  version: 'v0.2.1',
+  version: `v${pkg.version}`,
   effectiveDate: LEGAL_PLACEHOLDER,
   operator: Object.freeze({
     name: LEGAL_PLACEHOLDER,        // 运营主体全称

@@ -10,8 +10,9 @@ import {
 
 /* ------------------------------------------------------------------ *
  *  灵墟 · 标题页
- *  旧 3D 广场已删：这里只负责「新开一世 / 继续命途」和命簿、设置、名单。
- *  进入游戏先交给 panorama.html（山门全景与开场），叩门入宗后再进 2D 主体。
+ *  旧 3D 广场已删：这里只负责「启航 / 继续命途」和命簿、设置、名单。
+ *  「启航」按 K-04 直接进 2D 主游戏首局（不播序章、不经山门全景）；
+ *  「继续命途」读旧档进 panorama.html（序章视频与山门全景），叩门入宗后再进 2D 主体。
  * ------------------------------------------------------------------ */
 
 import {
@@ -655,7 +656,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」与「剑狱残卷」收在本页附录，共用本机进度、不动命簿。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」与「剑狱残卷」收在本页附录，共用本机进度、不动命簿。</span></div></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
           <div class="legal-btn-row">
@@ -936,6 +937,8 @@ function boot() {
     playSfx('click');
   });
   setupYujianHint();
+  const versionEl = document.getElementById('title-version');
+  if (versionEl) versionEl.textContent = `${LEGAL_CONFIG.version} · 存档只留本机`;
 
   /* K-20R：适龄徽标 / 健康游戏忠告横幅 / 所有 [data-legal-open] 入口
      统一打开同一个「合规与授权」面板；关闭后可从徽标、页脚、设置、说明再次打开。 */
