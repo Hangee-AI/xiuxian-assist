@@ -162,4 +162,28 @@ node scripts/check-chain.mjs
 
 ## 7. push 记录与 `ls-remote` 证据
 
-（待推送后回填）
+- 分支：`deliver/W5-C1b`（切自 `origin/lingxu/integration` @ `024baaf`）
+- 实现提交：`83a76d3f35bda5f48760383f46586a881be6b2b3`（`feat(content): W5-C1b 心事回响与账本链文案补字（+4080 中文，合并预估 66.6 分）`）
+- 推送（一次成功，无 403）：
+
+```text
+$ git push origin deliver/W5-C1b:refs/heads/deliver/W5-C1b
+remote: 
+remote: Create a pull request for 'deliver/W5-C1b' on GitHub by visiting:        
+remote:      https://github.com/Hangee-AI/xiuxian-assist/pull/new/deliver/W5-C1b        
+remote: 
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      deliver/W5-C1b -> deliver/W5-C1b
+PUSH_EXIT=0
+```
+
+- `ls-remote` 原始输出（实现提交推送后）：
+
+```text
+$ git ls-remote origin refs/heads/deliver/W5-C1b
+83a76d3f35bda5f48760383f46586a881be6b2b3	refs/heads/deliver/W5-C1b
+$ git rev-parse HEAD
+83a76d3f35bda5f48760383f46586a881be6b2b3
+```
+
+- 说明：本报告 §7 的回填作为后续一次普通快进提交推送（不改实现内容）；最终分支 HEAD 以 `git ls-remote origin refs/heads/deliver/W5-C1b` 为准。token 仅经进程环境变量传给临时 `GIT_ASKPASS`，未写入仓库、`.git/config` 或报告。
