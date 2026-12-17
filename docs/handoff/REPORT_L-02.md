@@ -176,8 +176,17 @@ node scripts/verify-rights-ledger.mjs > docs/handoff/artifacts/L-02/ledger-verif
 ## 7. 提交、push 与 `ls-remote` 证据
 
 - 本地分支：`deliver/L-02`
-- 本地 commit / `git rev-parse HEAD`：**待提交后回填**
-- push 结果：**待执行后回填**
-- `git ls-remote origin refs/heads/deliver/L-02` 原始输出：**待执行后回填**
+- 交付提交（台账 + 脚本 + 校验 JSON + 报告初版）：`1bcaae3476df335bbd6287d84218aa4e9e552731`
+- push 结果：**成功**（首次尝试即成功，未遇 403）
+  ```text
+  To https://github.com/Hangee-AI/xiuxian-assist.git
+   * [new branch]      HEAD -> deliver/L-02
+  ```
+- 首次 push 后 `git ls-remote origin refs/heads/deliver/L-02` 与本地 `git rev-parse HEAD` 原始输出（一致）：
+  ```text
+  1bcaae3476df335bbd6287d84218aa4e9e552731	refs/heads/deliver/L-02
+  1bcaae3476df335bbd6287d84218aa4e9e552731
+  ```
+- 本报告回填 push 证据后追加了一次同分支文档提交（仅改本报告 §7）；最终远端 HEAD 以 `git ls-remote origin refs/heads/deliver/L-02` 为准。
 
 > token 仅通过进程环境变量传给临时 `GIT_ASKPASS` 脚本（`/tmp/askpass_l.sh`），未写入任何文件/报告/`.git/config`/remote URL/日志，用后即删；403 即停不重试，改走 bundle + `ls-remote`。
