@@ -140,4 +140,4 @@
 
 ## 10. 推送状态
 
-**待推送**（推送后回填本段）。
+**push 成功**。按约定执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`（不 force、不碰 `main`/`assist`；token 仅作为进程环境变量传给临时 askpass，脚本用后即删、未落盘、未进日志），退出码 0：`567f690..bbd857f  lingxu/integration -> lingxu/integration`（合并终点 `35be843` + 报告提交 `bbd857f`）。随后 `git ls-remote` 核实远端 `refs/heads/lingxu/integration` = `bbd857f2b6710643b32ed6abdcb680dfada63f24`（与本地一致；日志见 `/workspace/LX-INT14/push.log`、`ls-remote-after.txt`）。本段为推送后的报告状态回填提交，随分支再次推送（非 force）；最终远端 tip 以 `ls-remote-after.txt` 为准。
