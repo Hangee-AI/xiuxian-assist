@@ -194,4 +194,20 @@ panel centers: 18/18 OK
 - 无真机 Android/iOS 与 Firefox/Edge 实测；测量环境与 A-18R 一致为 headless Chromium。
 - Token 仅经临时 `GIT_ASKPASS` + 环境变量传入，未写入 remote URL / 报告 / JSON / 日志；remote URL 为 `https://github.com/Hangee-AI/xiuxian-assist.git`。
 - 分支：`deliver/W5-VF3`，基线 `lingxu/integration` @ `cea59fdb53f0b70180718a0b3bff15a9025bb309`
-- 源码 + 报告 + 证据提交：`af74cfddcf8c81ee3d9659934b7b982dae33eb02`（推送记录见回填提交）
+- 源码提交：`af74cfddcf8c81ee3d9659934b7b982dae33eb02`
+- 源码 + 报告 + 证据提交：`012e3721abe56514f072e574b2531292c8cff8e3`
+- `git push origin HEAD:refs/heads/deliver/W5-VF3` 原始输出（exit 0）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      HEAD -> deliver/W5-VF3
+```
+
+- `git ls-remote origin refs/heads/deliver/W5-VF3` 原始输出（push 后核对）：
+
+```text
+012e3721abe56514f072e574b2531292c8cff8e3	refs/heads/deliver/W5-VF3
+```
+
+- remote URL 已核对为 `https://github.com/Hangee-AI/xiuxian-assist.git`（无 token）；token 仅走临时 `GIT_ASKPASS` + 环境变量，未落盘、未进报告/日志。
+- 说明：上表为「源码 + 报告 + 证据」提交 `012e372` 的推送核对；之后仅回填本节交付记录形成一次 docs 提交，源码与证据内容不变。
