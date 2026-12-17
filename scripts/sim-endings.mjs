@@ -12,10 +12,15 @@
  *
  * 用法：node scripts/sim-endings.mjs [--runs=40] [--seed=20261216] [--verbose] [--json=out.json]
  */
-import * as life from '/workspace/repo/src/life.js';
-import * as craft from '/workspace/repo/src/craft.js';
-import * as codex from '/workspace/repo/src/codex.js';
-import { rollSpirit, tribulationRate, effects } from '/workspace/repo/src/spirit.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const fromRoot = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
+const life = await fromRoot('src/life.js');
+const craft = await fromRoot('src/craft.js');
+const codex = await fromRoot('src/codex.js');
+const { rollSpirit, tribulationRate, effects } = await fromRoot('src/spirit.js');
 
 const store = new Map();
 globalThis.localStorage = {
