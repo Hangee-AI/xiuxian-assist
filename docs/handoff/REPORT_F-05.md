@@ -124,4 +124,13 @@ $ node scripts/test-save.mjs
 
 - 分支：`deliver/F-05`（基线 `lingxu/integration` @ `567f690`）
 - 交付文件：`src/scenes.js`、`scenes.html`、`docs/review/F-05/*.png`、`docs/handoff/REPORT_F-05.md`
-- 推送与 `ls-remote` 输出见下次回填提交（若遇 403 则停手交 bundle + `ls-remote`）。
+- 代码/截图提交：`f784c1bec4a90e9646293d3ade5f3cc170374dea`
+- 推送结果：`deliver/F-05` 新建并快进成功（未遇 403）；本报告为紧随其后的回填提交，远端分支 HEAD 以最终 `git ls-remote` 为准。
+
+```text
+$ git rev-parse HEAD
+f784c1bec4a90e9646293d3ade5f3cc170374dea
+
+$ git ls-remote origin refs/heads/deliver/F-05
+f784c1bec4a90e9646293d3ade5f3cc170374dea	refs/heads/deliver/F-05
+```
