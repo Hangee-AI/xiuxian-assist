@@ -137,6 +137,13 @@ $ node --check src/life.js && node --check src/scenes.js
 
 ## 8. 交付记录
 
-- 分支：`deliver/W5-VF2`（基于 `lingxu/integration` @ `8f0f71f`）
-- 本地 `git rev-parse HEAD`：待回填
-- `git ls-remote origin refs/heads/deliver/W5-VF2`：待回填
+- 分支：`deliver/W5-VF2`（基于 `lingxu/integration` @ `8f0f71f643269f501ea1596ce850d59bf607dc28`）
+- 本地 `git rev-parse HEAD`（源码 + 报告 + 12 张截图提交）：`21bccfc69ab4fee99d32cf88b64cc7be6030b1af`
+- `git ls-remote origin refs/heads/deliver/W5-VF2` 原始输出（push 后核对）：
+
+```text
+21bccfc69ab4fee99d32cf88b64cc7be6030b1af	refs/heads/deliver/W5-VF2
+```
+
+- remote URL 已核对为 `https://github.com/Hangee-AI/xiuxian-assist.git`（无 token）；token 仅走临时 `GIT_ASKPASS`，未落盘、未进报告/日志。
+- 说明：上表为「源码 + 报告 + 截图」提交 `21bccfc` 的推送核对；之后仅回填本节交付记录形成一次 docs 提交，源码与截图内容不变。
