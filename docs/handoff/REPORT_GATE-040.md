@@ -370,4 +370,18 @@ $ git ls-files '*.js' '*.mjs' '*.cjs' | node --check 全量 → checked=731 fail
 ```
 
 - 交付分支：`deliver/GATE-040`（从基线切出，未碰 `main`）
-- 推送与 `ls-remote` 回填：见下一次 docs 提交（本段先落盘，推送后回填实际 hash 与 `ls-remote` 原始输出）。
+- 本地提交（报告 + 证据 + 截图）：`5202c87f8bd5d2751ef73aa274274b008307408d`
+- 推送尝试（按 §1.3，失败后立即停手，不重复重试、不假称已推）：
+
+```text
+$ git push origin HEAD:refs/heads/deliver/GATE-040
+exit=128
+致命错误：could not read Username for 'https://github.com': terminal prompts disabled
+```
+
+- `git ls-remote origin refs/heads/deliver/GATE-040` 原始输出：**空**（远端无此分支；本沙箱无 GitHub 写凭证）。
+- 回退交付（bundle + 补丁，供 lead/用户落地）：
+  - bundle：`/workspace/GATE-040/deliver-GATE-040.bundle`（base `1b4129572ae74523905ade29e45b7f68189b0ee3`；含本分支全部提交；`git bundle list-heads` 见 `evidence/delivery.txt`）
+  - 补丁：`/workspace/GATE-040/patches/*.patch`（`git format-patch 1b4129572ae74523905ade29e45b7f68189b0ee3..deliver/GATE-040`）
+  - 落地命令：`git fetch /workspace/GATE-040/deliver-GATE-040.bundle deliver/GATE-040:deliver/GATE-040`
+- 说明：本段为推送失败后的回填提交；最终本地 HEAD 为 `git rev-parse HEAD`（见 `evidence/delivery.txt`），远端未变（`lingxu/integration` 仍为 `1b41295…`，`main` 仍为 `61f6ba9…`）。
