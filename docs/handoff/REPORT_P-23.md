@@ -46,4 +46,4 @@ grep -n "PENDING\|78 秒\|S01\|S14" docs/packaging/P-23-trailer-final.md
 c6cc4fcbccbc55224027b3dff80e4ee748be5c2b	refs/heads/deliver/P-23
 ```
 
-- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，当前分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
