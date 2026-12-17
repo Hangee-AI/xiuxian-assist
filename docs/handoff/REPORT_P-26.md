@@ -40,4 +40,11 @@ grep -n "D1\|D2\|D3\|D4\|P0\|P1\|P2" docs/packaging/P-26-community-devlog.md | h
 
 ## 5. 推送与 ls-remote 证据
 
-@@PUSH_EVIDENCE@@
+- 交付内容提交（本地 `git rev-parse HEAD`）：`5076cb8bdb07f87b7016f6afbd8bf2414e5ce805`
+- `git ls-remote origin refs/heads/deliver/P-26` 原始输出：
+
+```text
+5076cb8bdb07f87b7016f6afbd8bf2414e5ce805	refs/heads/deliver/P-26
+```
+
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
