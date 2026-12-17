@@ -164,3 +164,15 @@ legacy_small:   fs="standard", contrast="high", saved={"textScale":"small","high
 - 本卡新增：`docs/handoff/REPORT_A-27.md`、`docs/handoff/A-27/audit-a27.py`、`docs/handoff/A-27/raw/*`、`docs/review/A-27/*.png`
 - 未改任何 `src/`、`scenes.html`、`index.html`、`package.json` 源码/配置；未改其余卡报告。
 - 远端证据（提交后回填）：见本文件末尾 §6.1。
+
+### 6.1 远端证据（提交后回填）
+
+- 本地提交：`d69956b342e0e2491c4974cbc41c74af54454110`
+- `git push origin HEAD:refs/heads/deliver/A-26`（exit 0）：`* [new branch] HEAD -> deliver/A-26`
+- `git ls-remote origin refs/heads/deliver/A-26`：
+
+```text
+d69956b342e0e2491c4974cbc41c74af54454110	refs/heads/deliver/A-26
+```
+
+- 说明：token 仅经临时 `GIT_ASKPASS` + 环境变量传入，未落盘 / 未写入 remote URL / 报告 / 日志。随后仅回填本证据形成 docs-only 提交并推送。

@@ -244,3 +244,21 @@ sed 's#/workspace/repo#/workspace/xiuxian-assist#g' scripts/sim-endings.mjs > /t
 - 分支：`deliver/A-26`（基线 `cea59fd`）
 - 未改任何 `src/`、`scenes.html`、`index.html`、`package.json` 等源码/配置；只新增本卡文档、脚本、夹具、原始输出与截图。
 - 远端证据（提交后回填）：见 §10.1。
+
+### 10.1 远端证据（提交后回填）
+
+- 本地提交：`d69956b342e0e2491c4974cbc41c74af54454110`
+- `git push origin HEAD:refs/heads/deliver/A-26`（exit 0）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      HEAD -> deliver/A-26
+```
+
+- `git ls-remote origin refs/heads/deliver/A-26`：
+
+```text
+d69956b342e0e2491c4974cbc41c74af54454110	refs/heads/deliver/A-26
+```
+
+- 说明：token 仅经临时 `GIT_ASKPASS` + 环境变量传入，未写入 remote URL / 日志 / 报告 / 仓库文件；远端只推 `deliver/A-26`，未推 `main` / `lingxu/integration`。随后仅回填本节与 A-27/A-28 证据形成 docs-only 提交并推送，最终远端 HEAD 以 `git ls-remote` 复核为准。
