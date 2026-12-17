@@ -8,8 +8,14 @@
 <link rel="icon" href="data:," />
 <meta name="description" content="灵墟 · 后山秘境：纯代码 three.js 第一人称五景——后山·山坳、心渊·守塔人、雾林·听雾、烬灯·长明、后山深处·石阵。" />
 <style>
-  /* NotoSerifSC-subset.woff2 当前不在仓库（见 MISSING-ASSETS.md），
-     不声明 @font-face 以免每页 404；下面 --serif 用系统衬线兜底。 */
+  /* H-07：NotoSerifSC-subset.woff2 已入库（OFL 1.1，见 assets/fonts/LICENSE-NotoSerifSC.txt）。 */
+  @font-face {
+    font-family: "Lingxu Serif";
+    src: url("./assets/fonts/NotoSerifSC-subset.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --ink: #080c12;
     --ink-2: #0d131c;
