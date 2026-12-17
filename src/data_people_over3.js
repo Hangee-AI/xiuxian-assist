@@ -66,7 +66,7 @@ export const PEOPLE_OVER3 = {
     invite: {
       need: 35,
       accept: '「行。跟你看趟热闹——路钱你出，茶钱我请。」',
-      refuse: '「这阵子走不开，手上压着两笔账。改日。」',
+      refuse: '「两笔账没清，腿迈不动。你先去。」',
     },
   },
 };

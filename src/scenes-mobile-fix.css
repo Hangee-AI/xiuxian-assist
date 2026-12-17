@@ -1,0 +1,98 @@
+/* A-18F：主游戏 390 移动端热区 / 重叠 / safe-area 补丁。
+ * scenes.html 由 G-04 并行修改，本卡不改该源文件；构建时由
+ * scripts/build-viewer-test.mjs 注入 dist/scenes.html（viewport-fit=cover + 本样式）。
+ * 只抬命中区与安全区偏移，不动玩法、数值与配色。 */
+
+/* 顶部 HUD 安全区（刘海屏） */
+#hud {
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-left: calc(26px + env(safe-area-inset-left, 0px));
+  padding-right: calc(26px + env(safe-area-inset-right, 0px));
+}
+
+/* 触控目标 ≥44px（覆盖 scenes.html K-10 的 40px 下限） */
+#hud-btns button,
+#hud-more button,
+.btn,
+.tab,
+.bh-bag,
+.ar-test,
+.dock-act,
+#dock-guide,
+#back-map,
+#gal-btn,
+.pp-gift,
+.pr-item,
+.bio-fold > summary,
+.fr-go,
+.dir,
+.scroll,
+#opening-steps button {
+  min-height: 44px;
+}
+
+.panel-close {
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+}
+
+#dock-next-go {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#map-dock .dock-dots {
+  min-height: 44px;
+}
+
+#people-toggle {
+  width: 44px;
+  min-width: 44px;
+}
+
+/* 左侧人物卡随安全区偏移 */
+#vitalcard {
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  top: calc(62px + env(safe-area-inset-top, 0px));
+}
+
+/* 底部关键条避开手势条 / 刘海 */
+#map-dock {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+#mind-call {
+  bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 820px) {
+  #hud {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-left: calc(12px + env(safe-area-inset-left, 0px));
+    padding-right: calc(12px + env(safe-area-inset-right, 0px));
+  }
+
+  /* 6 键 57×40 → 57×44 后 HUD 高度 120 → 124；人物卡留 2px 间隙，重叠归零 */
+  #vitalcard {
+    top: calc(126px + env(safe-area-inset-top, 0px));
+    left: calc(18px + env(safe-area-inset-left, 0px));
+  }
+
+  #map-dock {
+    width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  #people-rail,
+  #people-toggle {
+    top: calc(340px + env(safe-area-inset-top, 0px));
+  }
+
+  #people-toggle {
+    left: calc(198px + env(safe-area-inset-left, 0px));
+  }
+  body.rail-closed #people-toggle {
+    left: env(safe-area-inset-left, 0px);
+  }
+}

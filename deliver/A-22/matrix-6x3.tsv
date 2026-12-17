@@ -1,0 +1,19 @@
+fixture	era	action	result	checks	errors	warnings	changedOriginal	lostOriginal	filledDefaults	note
+01-earliest	① 最早期（无 saveVersion）	load	PASS	18/18	0	0	0	0	240	preserved=153/154,changed=0,lost=0,expanded=1,filled=240,sideLost=0,codexNew=1,achNew=8
+01-earliest	① 最早期（无 saveVersion）	settle	PASS	12/12	0	0				year=36→79,actions=17,events=16,death=none
+01-earliest	① 最早期（无 saveVersion）	reload	PASS	12/12	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0
+02-ledger-no-codex	② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）	load	PASS	15/15	0	0	1	0	238	preserved=175/178,changed=1,lost=0,expanded=2,filled=238,sideLost=0,codexNew=1,achNew=9
+02-ledger-no-codex	② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）	settle	PASS	8/8	0	0				year=36→81,actions=16,events=15,death=none
+02-ledger-no-codex	② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）	reload	PASS	8/8	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0
+03-old-craft-fate	③ 有旧师承（craft/fateBank/fateUnlocked/契约）	load	PASS	27/27	0	0	1	0	72	preserved=244/246,changed=1,lost=0,expanded=1,filled=72,sideLost=0,codexNew=3,achNew=8
+03-old-craft-fate	③ 有旧师承（craft/fateBank/fateUnlocked/契约）	settle	PASS	27/27	0	0				year=42→81,actions=15,events=14,death=none
+03-old-craft-fate	③ 有旧师承（craft/fateBank/fateUnlocked/契约）	reload	PASS	27/27	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0
+04-old-fu-progress	④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）	load	PASS	16/16	0	0	3	0	92	preserved=245/250,changed=3,lost=0,expanded=2,filled=92,sideLost=0,codexNew=3,achNew=6
+04-old-fu-progress	④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）	settle	PASS	15/15	0	0				year=38→100,actions=26,events=25,death=none
+04-old-fu-progress	④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）	reload	PASS	15/15	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0
+05-pre-g01	⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）	load	PASS	11/11	0	0	6	0	90	preserved=241/249,changed=6,lost=0,expanded=2,filled=90,sideLost=0,codexNew=4,achNew=7
+05-pre-g01	⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）	settle	PASS	10/10	0	0				year=44→91,actions=18,events=17,death=none
+05-pre-g01	⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）	reload	PASS	10/10	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0
+06-pre-g10	⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）	load	PASS	25/25	0	0	3	0	44	preserved=334/338,changed=3,lost=0,expanded=1,filled=44,sideLost=0,codexNew=13,achNew=17
+06-pre-g10	⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）	settle	PASS	24/24	0	0				year=58→82,actions=6,events=5,death=bound
+06-pre-g10	⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）	reload	PASS	24/24	0	0	0	0		stateLost=0,stateChanged=0,sideLost=0,sideChanged=0

@@ -101,7 +101,7 @@ export function buildBack(ctx) {
   const stone = matStone(ctx, 0x9fa9a2, 'bk_stone');
   const stoneD = matStone(ctx, 0x8a948e, 'bk_stone_d');
   const gold = matGold(ctx);
-  S.fog = new THREE.FogExp2(new THREE.Color('#a5c0c6'), 0.0084);
+  S.fog = new THREE.FogExp2(new THREE.Color('#a5c0c6'), 0.0090);
 
   addSky(ctx, {
     top: '#1d3a52', mid: '#4f7c8b', horizon: '#f4d2a6', bottom: '#8ea6aa',
@@ -245,7 +245,7 @@ export function buildAbyss(ctx) {
   const iron = matIron(ctx);
   const gold = matGold(ctx);
   const wood = matWood(ctx, 0x40332a, 'ab_wood');
-  S.fog = new THREE.FogExp2(new THREE.Color('#849c9a'), 0.0118);
+  S.fog = new THREE.FogExp2(new THREE.Color('#849c9a'), 0.0124);
 
   addSky(ctx, {
     top: '#11283a', mid: '#3a5e6b', horizon: '#dfe2cc', bottom: '#54696a',
@@ -281,7 +281,7 @@ export function buildAbyss(ctx) {
 
   // 潭水 + 塔与小岛
   put(S, boxGeo(30, 2.2, 22, [8, 6]), cliff, { y: -1.9, z: -2.2 });
-  addWater(ctx, S, { x: 0, y: -0.42, z: -1.8, w: 27, d: 18.5, ry: 0, deep: '#081e26', shallow: '#1e4a50', sky: '#93b2ae', opacity: 0.88, speed: 0.32, ripple: 0.7 });
+  addWater(ctx, S, { x: 0, y: -0.42, z: -1.8, w: 27, d: 18.5, ry: 0, deep: '#081e26', shallow: '#1e4a50', sky: '#a3c2be', opacity: 0.9, speed: 0.34, ripple: 0.85 });
   // 小岛
   rock(ctx, S, 0, -1.25, -7.6, 6.6, 2.0, 6.0, { color: 0x3e4d4d, detail: 3 });
   rock(ctx, S, -2.6, -0.5, -5.9, 2.0, 1.1, 1.8, { color: 0x455554, detail: 2 });
@@ -437,7 +437,7 @@ export function buildGrove(ctx) {
   const stone = matStone(ctx, 0x8a938c, 'gr_stone');
   const bark = std(ctx, 'gr_bark', { map: b.bark, color: 0x4a4038, roughness: 0.96, metalness: 0.02 });
   const bone = std(ctx, 'gr_bone', { color: 0xd9d3bd, roughness: 0.86, metalness: 0.02 });
-  S.fog = new THREE.FogExp2(new THREE.Color('#8ea29e'), 0.0242);
+  S.fog = new THREE.FogExp2(new THREE.Color('#8ea29e'), 0.0228);
 
   addSky(ctx, {
     top: '#1c333c', mid: '#436062', horizon: '#cbc5a8', bottom: '#6d7d72',
@@ -592,7 +592,7 @@ export function buildBurn(ctx) {
   const wood = matWood(ctx, 0x3c2e24, 'bn_wood');
   const ember = std(ctx, 'bn_ember', { color: 0xffa050, emissive: 0xff7a2a, emissiveIntensity: 2.6, roughness: 0.6, metalness: 0 });
   const flame = std(ctx, 'bn_flame', { color: 0xffe0a8, emissive: 0xffc070, emissiveIntensity: 3.2, roughness: 0.5, metalness: 0 });
-  S.fog = new THREE.FogExp2(new THREE.Color('#8a8078'), 0.0088);
+  S.fog = new THREE.FogExp2(new THREE.Color('#8a8078'), 0.0092);
 
   addSky(ctx, {
     top: '#0f1d32', mid: '#2e3e56', horizon: '#d89a66', bottom: '#4a4038',
@@ -789,7 +789,7 @@ export function buildDeep(ctx) {
   const steel = matSteel(ctx);
   const bronze = matBronze(ctx);
   const rune = std(ctx, 'dp_rune', { color: 0xd2e6dc, emissive: 0x9fd0c0, emissiveIntensity: 1.8, roughness: 0.5, metalness: 0 });
-  S.fog = new THREE.FogExp2(new THREE.Color('#8ea39c'), 0.0108);
+  S.fog = new THREE.FogExp2(new THREE.Color('#8ea39c'), 0.0102);
 
   addSky(ctx, {
     top: '#1e3340', mid: '#4a6470', horizon: '#d8c6a2', bottom: '#6a7a72',

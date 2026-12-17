@@ -1,0 +1,28 @@
+PASS yujian.html 存在
+PASS yujian.js 存在 · 1168 KB
+PASS dist 首页使用 hash JS · index-CePyBFxO.js
+PASS dist 首页使用 hash CSS · index-DcE9WfCo.css
+FAIL dist 首页引用轻量动态背景 · 未找到
+PASS hash JS 文件存在
+PASS hash CSS 文件存在
+FAIL 发布目录 gate-lite 与 public 同步 · 0 / 0
+PASS dist 无历史 hash 产物
+PASS publish.sh 复制 dist 首页
+PASS publish.sh 不同步 dist-share 首页
+PASS publish.sh 按 index 引用同步资源
+PASS publish.sh 不拷贝历史 hash 通配
+PASS 构建含 命簿总览
+PASS 构建含 命簿记忆点
+PASS 构建含 命簿多账显示
+PASS 构建含 裴七欠一夜因果链
+PASS 构建含 灵根金光层
+PASS 构建含 拔剑字卡
+FAIL 构建含 丹成字卡
+PASS 构建含 剑狱回山字卡
+PASS 构建含 精通礼字卡
+PASS 构建含 系统卡四年保底
+PASS 构建含 因果账可操作
+PASS 构建含 账本问心
+PASS 构建含 因果操作按钮
+
+3 项失败

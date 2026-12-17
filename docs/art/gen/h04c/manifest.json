@@ -1,0 +1,185 @@
+{
+  "task": "H-04C 立绘定稿：扩散底图 + 矢量补道具 / 图标矢量重画",
+  "date": "2026-12-17",
+  "branch": "deliver/H-04C",
+  "baseline": "deliver/H-04R @ dd66ff6",
+  "principle": "全程本地，不接任何外部生成服务；不使用 SDXL-turbo 等不可商用权重（仅作 H-04 历史对照，不进本交付）。",
+  "base_license": "底图来自 H-04R：DreamShaper-8 (CreativeML OpenRAIL-M) + LCM LoRA (OpenRAIL++)，可商用并须遵守 OpenRAIL 使用限制。",
+  "vector": "全部道具层 / 图标 / 戒尺为本任务手写 SVG 矢量（scripts/art/build-h04c.py 生成），本机 Chrome headless 光栅化，无第三方素材。",
+  "fonts": "竖排经卷文字与朱印使用系统 Noto Serif CJK SC（SIL Open Font License），仅光栅化字形输出。",
+  "palette_source": "docs/ART_DIRECTION.md §3 + src/style.css 变量 + H-04R 底图取样；仓库与共享盘均未找到 design-tokens-v2.json（待 lead 定）",
+  "palette": {
+    "ink": "#0e1015",
+    "paper": "#efe2c4",
+    "paper_light": "#f5ecd6",
+    "paper_dark": "#c9b78e",
+    "gold": "#d9a94a",
+    "gold_light": "#e8c98a",
+    "jade": "#187073",
+    "jade_light": "#8fbfa8",
+    "vermilion": "#b84436",
+    "steel": "#a9b5b9",
+    "steel_light": "#dbe4e6",
+    "bamboo": "#d8b26a"
+  },
+  "script": "scripts/art/build-h04c.py",
+  "verify_script": "scripts/art/verify-h04c.mjs",
+  "assets": [
+    {
+      "id": "portrait_chen_danfeng",
+      "who": "陈执事（elder_danfeng）",
+      "base": "docs/art/gen/h04r/portrait_chen_danfeng.png (H-04R, DreamShaper-8 + LCM LoRA, OpenRAIL)",
+      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/chen_fan_scar.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_chen_fan_scar.png",
+      "prop_desc": "折扇（竹骨改折扇，扇面水墨竹枝+朱印）+ 眉疤（右眉外段）",
+      "output": "docs/art/gen/h04c/portrait_chen_danfeng.png",
+      "output_sha256": "2b153917f5c7521b3c57511a2789759b062fe2b7656f0fcb31bbc1cbb6e91d76",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "background": "#ffffff"
+    },
+    {
+      "id": "portrait_sword_keeper",
+      "who": "守剑人（sword_keeper）",
+      "base": "docs/art/gen/h04r/portrait_sword_keeper.png (H-04R, DreamShaper-8 + LCM LoRA, OpenRAIL)",
+      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/sword_keeper_wrapped_broken_sword.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_sword_keeper_wrapped_broken_sword.png",
+      "prop_desc": "裹布断剑（裹布 5 段 + 断口锯齿钢面 + 布尾 + 旧红绳）",
+      "output": "docs/art/gen/h04c/portrait_sword_keeper.png",
+      "output_sha256": "29b8124a726d450bb729e5698010248cf1367bd344794b5da61a17bcff8cc1a8",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "background": "#ffffff"
+    },
+    {
+      "id": "portrait_qingwu",
+      "who": "青梧（c_01 / dao_lv_wenrou）",
+      "base": "docs/art/gen/h04r/portrait_qingwu.png (H-04R, DreamShaper-8 + LCM LoRA, OpenRAIL)",
+      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/qingwu_scroll.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_qingwu_scroll.png",
+      "prop_desc": "展开经卷（木轴金帽 + 纸面 + 两列竖排真字「清静无为」「抱元守一」+ 朱印「梧」）",
+      "output": "docs/art/gen/h04c/portrait_qingwu.png",
+      "output_sha256": "344996f94f38c0c384f88ded7f1185226744b6732cacbc3e7b0d8f72ac1c4756",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "background": "#ffffff"
+    },
+    {
+      "id": "portrait_baitang",
+      "who": "白棠（c_03 / dao_lv_swordgirl）",
+      "base": "docs/art/gen/h04r/portrait_baitang.png (H-04R, DreamShaper-8 + LCM LoRA, OpenRAIL)",
+      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/baitang_sword.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_baitang_sword.png",
+      "prop_desc": "长剑（青玉格 + 缠绳柄 + 钢刃 + 红穗，斜背没入肩后）",
+      "output": "docs/art/gen/h04c/portrait_baitang.png",
+      "output_sha256": "0d1f9e015afeecc1623d2089181b281930293820248730f5de2c2123d9cd1518",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "background": "#ffffff"
+    },
+    {
+      "id": "portrait_zongzhu",
+      "who": "宗主（zongzhu）",
+      "base": "docs/art/gen/h04r/portrait_zongzhu.png (H-04R, DreamShaper-8 + LCM LoRA, OpenRAIL)",
+      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/zongzhu_jade_pendant.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_zongzhu_jade_pendant.png",
+      "prop_desc": "青玉坠（双股金绳 + 朱红绳结 + 青玉璧 + 流苏）",
+      "output": "docs/art/gen/h04c/portrait_zongzhu.png",
+      "output_sha256": "e983a4b8bd59aa1294b5aa377c2e6b36d01465dc219d6ebad6c934e763d1998f",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "background": "#ffffff"
+    },
+    {
+      "id": "icon_pill",
+      "who": "丹药图标",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/icon_pill.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_icon_pill.png",
+      "prop_desc": "单颗青玉/暗金平涂丹丸 + 丹纹 + 药星；无底座、无圆环、无 3D",
+      "output": "docs/art/gen/h04c/icon_pill.png",
+      "output_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "background": "transparent"
+    },
+    {
+      "id": "icon_talisman",
+      "who": "符箓图标",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/icon_talisman.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_icon_talisman.png",
+      "prop_desc": "黄纸长条（燕尾缺口）+ 朱砂符纹 + 底部朱印；无框、无投影、无伪文字",
+      "output": "docs/art/gen/h04c/icon_talisman.png",
+      "output_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "background": "transparent"
+    },
+    {
+      "id": "icon_sword_intent",
+      "who": "剑意图标",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/icon_sword_intent.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_icon_sword_intent.png",
+      "prop_desc": "青玉直剑（金格）+ 主剑气弧带 + 细弧；无黑圆环、无徽章底",
+      "output": "docs/art/gen/h04c/icon_sword_intent.png",
+      "output_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "background": "transparent"
+    },
+    {
+      "id": "prop_su_law_ruler",
+      "who": "苏持（戒律堂首座，H-04R 无可用底图）",
+      "prop_svg": "docs/art/gen/h04c/layers/svg/su_law_ruler.svg",
+      "prop_png": "docs/art/gen/h04c/layers/png/prop_su_law_ruler.png",
+      "prop_desc": "戒尺独立道具层（深木色 + 裂纹 + 刻度 + 红绳），1024² RGBA；因无底图未合成人物成图",
+      "output": "docs/art/gen/h04c/prop_su_law_ruler.png",
+      "output_sha256": "b2ae3b3bc611d00f9ca1fbcac733f3a4a3c0676e0b27c6cccc1338b1bc2e4d20",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "status": "BLOCKED: 底图缺失（H-04R 两轮 8 种子无戒尺，未产出可用立绘）；待 lead 定"
+    }
+  ],
+  "sheets": {
+    "separation": "docs/art/gen/h04c/separation-sheet.png",
+    "overview": "docs/art/gen/h04c/overview-sheet.png",
+    "thumbs_40px": "docs/art/gen/h04c/thumbs-40px.png",
+    "thumbs_dir": "docs/art/gen/h04c/thumbs40/"
+  },
+  "notes": [
+    "道具色值取仓库现有视觉规范与界面变量（design-tokens-v2.json 未找到）。",
+    "苏持无可用底图：仅交付独立戒尺矢量道具层，未硬凑立绘；待 lead 定是否补底图。",
+    "未改 src/，未接入游戏；若接入只需替换一处配置指向 docs/art/gen/h04c/（待 lead 定）。"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "serverDead": true,
+  "cacheInfo": {
+    "lingxu-shell-v3": [
+      "/",
+      "/scenes.html",
+      "/panorama.html",
+      "/shijing.html",
+      "/yujian.html",
+      "/backhill.html",
+      "/petal2d.html",
+      "/abyss.html",
+      "/secret-realm.html",
+      "/viewer.html",
+      "/walk.html",
+      "/dungeon.html",
+      "/model.html",
+      "/scenes-mobile-fix.css",
+      "/shijing.js",
+      "/petal2d.js",
+      "/yujian.js",
+      "/pano.js",
+      "/sfx.js",
+      "/scenes.js",
+      "/model.js",
+      "/backhill.js",
+      "/abyss.js",
+      "/secret-realm.js",
+      "/pfx-lite.js",
+      "/viewer.js",
+      "/walk.js",
+      "/assets/scenes/resp/keyart-v3-a-960.jpg",
+      "/assets/scenes/resp/keyart-v3-a-960.webp",
+      "/assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "/assets/scenes/resp/realm-v3-960.jpg",
+      "/assets/scenes/keyart-v3-a.jpg",
+      "/index.html",
+      "/assets/index-CPny9rXW.css",
+      "/assets/index-CgXnLTSG.js",
+      "/assets/scenes/resp/keyart-v3-a-1600.webp"
+    ]
+  },
+  "offlineIndex": {
+    "title": "灵墟 · 仙途",
+    "events": {
+      "consoleErrors": [],
+      "exceptions": [],
+      "failed": [
+        {
+          "url": "/assets/video/intro-a-poster.jpg",
+          "error": "net::ERR_FAILED",
+          "canceled": false
+        }
+      ]
+    },
+    "visual": {
+      "hasHost": true,
+      "hasImg": true,
+      "readyClass": true,
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 810,
+      "currentSrc": "/assets/scenes/resp/keyart-v3-a-1600.webp",
+      "opacity": "1"
+    }
+  },
+  "offlineShijing": {
+    "title": "灵墟 · 后山秘境",
+    "events": {
+      "consoleErrors": [],
+      "exceptions": [],
+      "failed": []
+    },
+    "visual": {
+      "sawOpeningWithRealm": true,
+      "bg": "linear-gradient(rgba(5, 8, 12, 0.58), rgba(5, 8, 12, 0.78)), url(\"http://127.0.0.1:5299/assets/scenes/resp/realm-v3-960.jpg\")"
+    }
+  },
+  "offlineYujian": {
+    "title": "灵墟 · 云游",
+    "events": {
+      "consoleErrors": [],
+      "exceptions": [],
+      "failed": []
+    },
+    "visual": {
+      "hasImg": true,
+      "complete": true,
+      "naturalWidth": 960,
+      "naturalHeight": 540,
+      "currentSrc": "/assets/scenes/resp/realm-v3-960.jpg",
+      "display": "block",
+      "hasCanvas": true,
+      "canvasSize": [
+        1440,
+        900
+      ]
+    }
+  }
+}
