@@ -1,0 +1,4695 @@
+{
+ "label": "before",
+ "widths": [
+  375,
+  390,
+  414,
+  768,
+  820,
+  1100,
+  1440
+ ],
+ "rows": [
+  {
+   "viewport": {
+    "w": 375,
+    "h": 844
+   },
+   "docSw": 375,
+   "bodySw": 375,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 375,
+   "height": 844,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 375,
+    "h": 844
+   },
+   "docSw": 375,
+   "bodySw": 375,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 375,
+     "b": 120,
+     "w": 375,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 363,
+     "b": 112,
+     "w": 351,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 363,
+     "b": 66,
+     "w": 351,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 363,
+     "b": 112,
+     "w": 351,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 7.5,
+     "t": 582,
+     "r": 367.5,
+     "b": 834,
+     "w": 360,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 7.5,
+     "t": 642,
+     "r": 367.5,
+     "b": 788,
+     "w": 360,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 176.3,
+     "t": 589.3,
+     "r": 356.5,
+     "b": 628.7,
+     "w": 180.2,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 313.5,
+     "t": 589,
+     "r": 353.5,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 7.5,
+     "t": 794,
+     "r": 367.5,
+     "b": 834,
+     "w": 360,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 10.2,
+     "t": 231.2,
+     "r": 177.3,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 222.1,
+     "t": 231.2,
+     "r": 340.4,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 64.9,
+     "t": 311.4,
+     "r": 122.6,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 252.4,
+     "t": 311.4,
+     "r": 310.1,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 70.9,
+     "t": 391.5,
+     "r": 116.6,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 246.3,
+     "t": 391.5,
+     "r": 316.2,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 64.9,
+     "t": 471.7,
+     "r": 122.6,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 234.1,
+     "t": 471.7,
+     "r": 328.4,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 40.7,
+     "t": 551.9,
+     "r": 146.8,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 240.2,
+     "t": 551.9,
+     "r": 322.3,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 46.8,
+     "t": 632.1,
+     "r": 140.7,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 234.3,
+     "t": 632.1,
+     "r": 328.2,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106.1,
+       "h": 13.9,
+       "area": 1474.8,
+       "l": 40.7,
+       "t": 582,
+       "r": 146.8,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.1,
+       "h": 13.9,
+       "area": 1141.2,
+       "l": 240.2,
+       "t": 582,
+       "r": 322.3,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.9,
+       "h": 44,
+       "area": 4131.6,
+       "l": 46.8,
+       "t": 632.1,
+       "r": 140.7,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.9,
+       "h": 44,
+       "area": 4131.6,
+       "l": 234.3,
+       "t": 632.1,
+       "r": 328.2,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 375,
+   "height": 844,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 375,
+    "h": 844
+   },
+   "docSw": 375,
+   "bodySw": 375,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 375,
+     "b": 120,
+     "w": 375,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 363,
+     "b": 112,
+     "w": 351,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 363,
+     "b": 66,
+     "w": 351,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 363,
+     "b": 112,
+     "w": 351,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 7.5,
+     "t": 582,
+     "r": 367.5,
+     "b": 834,
+     "w": 360,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 7.5,
+     "t": 642,
+     "r": 367.5,
+     "b": 788,
+     "w": 360,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 176.3,
+     "t": 589.3,
+     "r": 356.5,
+     "b": 628.7,
+     "w": 180.2,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 313.5,
+     "t": 589,
+     "r": 353.5,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 7.5,
+     "t": 794,
+     "r": 367.5,
+     "b": 834,
+     "w": 360,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 10.2,
+     "t": 231.2,
+     "r": 177.3,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 222.1,
+     "t": 231.2,
+     "r": 340.4,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 64.9,
+     "t": 311.4,
+     "r": 122.6,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 252.4,
+     "t": 311.4,
+     "r": 310.1,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 70.9,
+     "t": 391.5,
+     "r": 116.6,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 246.3,
+     "t": 391.5,
+     "r": 316.2,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 64.9,
+     "t": 471.7,
+     "r": 122.6,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 234.1,
+     "t": 471.7,
+     "r": 328.4,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 40.7,
+     "t": 551.9,
+     "r": 146.8,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 240.2,
+     "t": 551.9,
+     "r": 322.3,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 46.8,
+     "t": 632.1,
+     "r": 140.7,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 234.3,
+     "t": 632.1,
+     "r": 328.2,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106.1,
+       "h": 13.9,
+       "area": 1474.8,
+       "l": 40.7,
+       "t": 582,
+       "r": 146.8,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.1,
+       "h": 13.9,
+       "area": 1141.2,
+       "l": 240.2,
+       "t": 582,
+       "r": 322.3,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.9,
+       "h": 44,
+       "area": 4131.6,
+       "l": 46.8,
+       "t": 632.1,
+       "r": 140.7,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.9,
+       "h": 44,
+       "area": 4131.6,
+       "l": 234.3,
+       "t": 632.1,
+       "r": 328.2,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 11.3,
+    "t": 59.1,
+    "r": 363.8,
+    "b": 784.9,
+    "w": 352.5,
+    "h": 725.8
+   },
+   "spotCount": 12,
+   "width": 375,
+   "height": 844,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 390,
+    "h": 844
+   },
+   "docSw": 390,
+   "bodySw": 390,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 390,
+   "height": 844,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 390,
+    "h": 844
+   },
+   "docSw": 390,
+   "bodySw": 390,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 390,
+     "b": 120,
+     "w": 390,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 378,
+     "b": 112,
+     "w": 366,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 378,
+     "b": 66,
+     "w": 366,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 378,
+     "b": 112,
+     "w": 366,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 7.8,
+     "t": 582,
+     "r": 382.2,
+     "b": 834,
+     "w": 374.4,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 7.8,
+     "t": 642,
+     "r": 382.2,
+     "b": 788,
+     "w": 374.4,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 176.6,
+     "t": 589.3,
+     "r": 371.2,
+     "b": 628.7,
+     "w": 194.6,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 328.2,
+     "t": 589,
+     "r": 368.2,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 7.8,
+     "t": 794,
+     "r": 382.2,
+     "b": 834,
+     "w": 374.4,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 14,
+     "t": 231.2,
+     "r": 181,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 233.4,
+     "t": 231.2,
+     "r": 351.6,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 68.6,
+     "t": 311.4,
+     "r": 126.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 263.6,
+     "t": 311.4,
+     "r": 321.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 74.7,
+     "t": 391.5,
+     "r": 120.3,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 257.5,
+     "t": 391.5,
+     "r": 327.5,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 68.6,
+     "t": 471.7,
+     "r": 126.4,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 245.3,
+     "t": 471.7,
+     "r": 339.7,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 44.5,
+     "t": 551.9,
+     "r": 150.5,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 251.4,
+     "t": 551.9,
+     "r": 333.6,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 50.6,
+     "t": 632.1,
+     "r": 144.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 245.6,
+     "t": 632.1,
+     "r": 339.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106,
+       "h": 13.9,
+       "area": 1473.4,
+       "l": 44.5,
+       "t": 582,
+       "r": 150.5,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.2,
+       "h": 13.9,
+       "area": 1142.6,
+       "l": 251.4,
+       "t": 582,
+       "r": 333.6,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 50.6,
+       "t": 632.1,
+       "r": 144.4,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 245.6,
+       "t": 632.1,
+       "r": 339.4,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 390,
+   "height": 844,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 390,
+    "h": 844
+   },
+   "docSw": 390,
+   "bodySw": 390,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 390,
+     "b": 120,
+     "w": 390,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 378,
+     "b": 112,
+     "w": 366,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 378,
+     "b": 66,
+     "w": 366,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 378,
+     "b": 112,
+     "w": 366,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 7.8,
+     "t": 582,
+     "r": 382.2,
+     "b": 834,
+     "w": 374.4,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 7.8,
+     "t": 642,
+     "r": 382.2,
+     "b": 788,
+     "w": 374.4,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 176.6,
+     "t": 589.3,
+     "r": 371.2,
+     "b": 628.7,
+     "w": 194.6,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 328.2,
+     "t": 589,
+     "r": 368.2,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 7.8,
+     "t": 794,
+     "r": 382.2,
+     "b": 834,
+     "w": 374.4,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 14,
+     "t": 231.2,
+     "r": 181,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 233.4,
+     "t": 231.2,
+     "r": 351.6,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 68.6,
+     "t": 311.4,
+     "r": 126.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 263.6,
+     "t": 311.4,
+     "r": 321.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 74.7,
+     "t": 391.5,
+     "r": 120.3,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 257.5,
+     "t": 391.5,
+     "r": 327.5,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 68.6,
+     "t": 471.7,
+     "r": 126.4,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 245.3,
+     "t": 471.7,
+     "r": 339.7,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 44.5,
+     "t": 551.9,
+     "r": 150.5,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 251.4,
+     "t": 551.9,
+     "r": 333.6,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 50.6,
+     "t": 632.1,
+     "r": 144.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 245.6,
+     "t": 632.1,
+     "r": 339.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106,
+       "h": 13.9,
+       "area": 1473.4,
+       "l": 44.5,
+       "t": 582,
+       "r": 150.5,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.2,
+       "h": 13.9,
+       "area": 1142.6,
+       "l": 251.4,
+       "t": 582,
+       "r": 333.6,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 50.6,
+       "t": 632.1,
+       "r": 144.4,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 245.6,
+       "t": 632.1,
+       "r": 339.4,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 11.7,
+    "t": 59.1,
+    "r": 378.3,
+    "b": 784.9,
+    "w": 366.6,
+    "h": 725.8
+   },
+   "spotCount": 12,
+   "width": 390,
+   "height": 844,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 414,
+    "h": 844
+   },
+   "docSw": 414,
+   "bodySw": 414,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 414,
+   "height": 844,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 414,
+    "h": 844
+   },
+   "docSw": 414,
+   "bodySw": 414,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 414,
+     "b": 120,
+     "w": 414,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 402,
+     "b": 112,
+     "w": 390,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 402,
+     "b": 66,
+     "w": 390,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 402,
+     "b": 112,
+     "w": 390,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 8.3,
+     "t": 582,
+     "r": 405.7,
+     "b": 834,
+     "w": 397.4,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 8.3,
+     "t": 642,
+     "r": 405.7,
+     "b": 788,
+     "w": 397.4,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 177.2,
+     "t": 589.3,
+     "r": 394.7,
+     "b": 628.7,
+     "w": 217.6,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 351.7,
+     "t": 589,
+     "r": 391.7,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 8.3,
+     "t": 794,
+     "r": 405.7,
+     "b": 834,
+     "w": 397.4,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 20,
+     "t": 231.2,
+     "r": 187,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 251.4,
+     "t": 231.2,
+     "r": 369.6,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 74.6,
+     "t": 311.4,
+     "r": 132.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 281.6,
+     "t": 311.4,
+     "r": 339.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 80.7,
+     "t": 391.5,
+     "r": 126.3,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 275.5,
+     "t": 391.5,
+     "r": 345.5,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 74.6,
+     "t": 471.7,
+     "r": 132.4,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 263.3,
+     "t": 471.7,
+     "r": 357.7,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 50.5,
+     "t": 551.9,
+     "r": 156.5,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 269.4,
+     "t": 551.9,
+     "r": 351.6,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 56.6,
+     "t": 632.1,
+     "r": 150.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 263.6,
+     "t": 632.1,
+     "r": 357.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".dock-act"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106,
+       "h": 13.9,
+       "area": 1473.4,
+       "l": 50.5,
+       "t": 582,
+       "r": 156.5,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.2,
+       "h": 13.9,
+       "area": 1142.6,
+       "l": 269.4,
+       "t": 582,
+       "r": 351.6,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 56.6,
+       "t": 632.1,
+       "r": 150.4,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 263.6,
+       "t": 632.1,
+       "r": 357.4,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 414,
+   "height": 844,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 414,
+    "h": 844
+   },
+   "docSw": 414,
+   "bodySw": 414,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 414,
+     "b": 120,
+     "w": 414,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 402,
+     "b": 112,
+     "w": 390,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 402,
+     "b": 66,
+     "w": 390,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 402,
+     "b": 112,
+     "w": 390,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 760,
+     "w": 169,
+     "h": 420
+    },
+    "map-dock": {
+     "l": 8.3,
+     "t": 582,
+     "r": 405.7,
+     "b": 834,
+     "w": 397.4,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 8.3,
+     "t": 642,
+     "r": 405.7,
+     "b": 788,
+     "w": 397.4,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 177.2,
+     "t": 589.3,
+     "r": 394.7,
+     "b": 628.7,
+     "w": 217.6,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 351.7,
+     "t": 589,
+     "r": 391.7,
+     "b": 629,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 8.3,
+     "t": 794,
+     "r": 405.7,
+     "b": 834,
+     "w": 397.4,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 20,
+     "t": 231.2,
+     "r": 187,
+     "b": 275.2,
+     "w": 167,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 251.4,
+     "t": 231.2,
+     "r": 369.6,
+     "b": 275.2,
+     "w": 118.3,
+     "h": 44,
+     "centerHit": ".ev-title"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 74.6,
+     "t": 311.4,
+     "r": 132.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 281.6,
+     "t": 311.4,
+     "r": 339.4,
+     "b": 355.4,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 80.7,
+     "t": 391.5,
+     "r": 126.3,
+     "b": 435.5,
+     "w": 45.6,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 275.5,
+     "t": 391.5,
+     "r": 345.5,
+     "b": 435.5,
+     "w": 70,
+     "h": 44,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 74.6,
+     "t": 471.7,
+     "r": 132.4,
+     "b": 515.7,
+     "w": 57.8,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 263.3,
+     "t": 471.7,
+     "r": 357.7,
+     "b": 515.7,
+     "w": 94.4,
+     "h": 44,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 50.5,
+     "t": 551.9,
+     "r": 156.5,
+     "b": 595.9,
+     "w": 106.1,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 269.4,
+     "t": 551.9,
+     "r": 351.6,
+     "b": 595.9,
+     "w": 82.2,
+     "h": 44,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 56.6,
+     "t": 632.1,
+     "r": 150.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 263.6,
+     "t": 632.1,
+     "r": 357.4,
+     "b": 676.1,
+     "w": 93.9,
+     "h": 44,
+     "centerHit": ".lx-opt-t"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [
+     {
+      "spot": "洞府 · 你的地方",
+      "block": "map-dock",
+      "hit": {
+       "w": 106,
+       "h": 13.9,
+       "area": 1473.4,
+       "l": 50.5,
+       "t": 582,
+       "r": 156.5,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "宗门百宝阁",
+      "block": "map-dock",
+      "hit": {
+       "w": 82.2,
+       "h": 13.9,
+       "area": 1142.6,
+       "l": 269.4,
+       "t": 582,
+       "r": 351.6,
+       "b": 595.9
+      }
+     },
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 56.6,
+       "t": 632.1,
+       "r": 150.4,
+       "b": 676.1
+      }
+     },
+     {
+      "spot": "阵眼 · 旧阵窟",
+      "block": "map-dock",
+      "hit": {
+       "w": 93.8,
+       "h": 44,
+       "area": 4127.2,
+       "l": 263.6,
+       "t": 632.1,
+       "r": 357.4,
+       "b": 676.1
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 12.4,
+    "t": 59.1,
+    "r": 401.6,
+    "b": 784.9,
+    "w": 389.2,
+    "h": 725.8
+   },
+   "spotCount": 12,
+   "width": 414,
+   "height": 844,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 768,
+    "h": 900
+   },
+   "docSw": 768,
+   "bodySw": 768,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 768,
+   "height": 900,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 768,
+    "h": 900
+   },
+   "docSw": 768,
+   "bodySw": 768,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 768,
+     "b": 120,
+     "w": 768,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 756,
+     "b": 112,
+     "w": 744,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 756,
+     "b": 66,
+     "w": 744,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 532,
+     "b": 112,
+     "w": 520,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 816,
+     "w": 169,
+     "h": 476
+    },
+    "map-dock": {
+     "l": 15.4,
+     "t": 638,
+     "r": 752.6,
+     "b": 890,
+     "w": 737.3,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 15.4,
+     "t": 698,
+     "r": 752.6,
+     "b": 844,
+     "w": 737.3,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 184.5,
+     "t": 645.3,
+     "r": 741.6,
+     "b": 684.7,
+     "w": 557.1,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 698.6,
+     "t": 645,
+     "r": 738.6,
+     "b": 685,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 15.4,
+     "t": 850,
+     "r": 752.6,
+     "b": 890,
+     "w": 737.3,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 136.4,
+     "t": 575.8,
+     "r": 388.9,
+     "b": 621.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 276.7,
+     "t": 535,
+     "r": 457.5,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 487.1,
+     "t": 467.5,
+     "r": 572.7,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 176,
+     "t": 445,
+     "r": 261.7,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 340.1,
+     "t": 353.2,
+     "r": 407.9,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 389.8,
+     "t": 175,
+     "r": 493.4,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 556.2,
+     "t": 94,
+     "r": 641.9,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 10.4,
+     "t": 534,
+     "r": 149.8,
+     "b": 580,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 594.4,
+     "t": 586,
+     "r": 757.3,
+     "b": 632,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 400,
+     "t": 571,
+     "r": 521.6,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 42.7,
+     "t": 211,
+     "r": 187.7,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 572.6,
+     "t": 337,
+     "r": 717.6,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "宗门广场 · 测灵根",
+      "hit": {
+       "w": 112.2,
+       "h": 5.2,
+       "area": 583.4,
+       "l": 276.7,
+       "t": 575.8,
+       "r": 388.9,
+       "b": 581
+      }
+     },
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "外围迷雾森林",
+      "hit": {
+       "w": 13.4,
+       "h": 4.2,
+       "area": 56.3,
+       "l": 136.4,
+       "t": 575.8,
+       "r": 149.8,
+       "b": 580
+      }
+     },
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 57.5,
+       "h": 10,
+       "area": 575,
+       "l": 400,
+       "t": 571,
+       "r": 457.5,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "vitalcard",
+      "hit": {
+       "w": 145,
+       "h": 12,
+       "area": 1740,
+       "l": 42.7,
+       "t": 211,
+       "r": 187.7,
+       "b": 223
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.7,
+       "h": 26,
+       "area": 2228.2,
+       "l": 556.2,
+       "t": 94,
+       "r": 641.9,
+       "b": 120
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 768,
+   "height": 900,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 768,
+    "h": 900
+   },
+   "docSw": 768,
+   "bodySw": 768,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 768,
+     "b": 120,
+     "w": 768,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 756,
+     "b": 112,
+     "w": 744,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 756,
+     "b": 66,
+     "w": 744,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 532,
+     "b": 112,
+     "w": 520,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 816,
+     "w": 169,
+     "h": 476
+    },
+    "map-dock": {
+     "l": 15.4,
+     "t": 638,
+     "r": 752.6,
+     "b": 890,
+     "w": 737.3,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 15.4,
+     "t": 698,
+     "r": 752.6,
+     "b": 844,
+     "w": 737.3,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 184.5,
+     "t": 645.3,
+     "r": 741.6,
+     "b": 684.7,
+     "w": 557.1,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 698.6,
+     "t": 645,
+     "r": 738.6,
+     "b": 685,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 15.4,
+     "t": 850,
+     "r": 752.6,
+     "b": 890,
+     "w": 737.3,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 136.4,
+     "t": 575.8,
+     "r": 388.9,
+     "b": 621.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 276.7,
+     "t": 535,
+     "r": 457.5,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 487.1,
+     "t": 467.5,
+     "r": 572.7,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 176,
+     "t": 445,
+     "r": 261.7,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 340.1,
+     "t": 353.2,
+     "r": 407.9,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 389.8,
+     "t": 175,
+     "r": 493.4,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": ".ev-age"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 556.2,
+     "t": 94,
+     "r": 641.9,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-scene"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 10.4,
+     "t": 534,
+     "r": 149.8,
+     "b": 580,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 594.4,
+     "t": 586,
+     "r": 757.3,
+     "b": 632,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 400,
+     "t": 571,
+     "r": 521.6,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 42.7,
+     "t": 211,
+     "r": 187.7,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 572.6,
+     "t": 337,
+     "r": 717.6,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": ".panel"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "宗门广场 · 测灵根",
+      "hit": {
+       "w": 112.2,
+       "h": 5.2,
+       "area": 583.4,
+       "l": 276.7,
+       "t": 575.8,
+       "r": 388.9,
+       "b": 581
+      }
+     },
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "外围迷雾森林",
+      "hit": {
+       "w": 13.4,
+       "h": 4.2,
+       "area": 56.3,
+       "l": 136.4,
+       "t": 575.8,
+       "r": 149.8,
+       "b": 580
+      }
+     },
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 57.5,
+       "h": 10,
+       "area": 575,
+       "l": 400,
+       "t": 571,
+       "r": 457.5,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "vitalcard",
+      "hit": {
+       "w": 145,
+       "h": 12,
+       "area": 1740,
+       "l": 42.7,
+       "t": 211,
+       "r": 187.7,
+       "b": 223
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.7,
+       "h": 26,
+       "area": 2228.2,
+       "l": 556.2,
+       "t": 94,
+       "r": 641.9,
+       "b": 120
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 104,
+    "t": 63,
+    "r": 664,
+    "b": 837,
+    "w": 560,
+    "h": 774
+   },
+   "spotCount": 12,
+   "width": 768,
+   "height": 900,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 820,
+    "h": 900
+   },
+   "docSw": 820,
+   "bodySw": 820,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 820,
+   "height": 900,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 820,
+    "h": 900
+   },
+   "docSw": 820,
+   "bodySw": 820,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 820,
+     "b": 120,
+     "w": 820,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 808,
+     "b": 112,
+     "w": 796,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 808,
+     "b": 66,
+     "w": 796,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 532,
+     "b": 112,
+     "w": 520,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 816,
+     "w": 169,
+     "h": 476
+    },
+    "map-dock": {
+     "l": 16.4,
+     "t": 638,
+     "r": 803.6,
+     "b": 890,
+     "w": 787.2,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 16.4,
+     "t": 698,
+     "r": 803.6,
+     "b": 844,
+     "w": 787.2,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 185.6,
+     "t": 645.3,
+     "r": 792.6,
+     "b": 684.7,
+     "w": 607,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 749.6,
+     "t": 645,
+     "r": 789.6,
+     "b": 685,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 16.4,
+     "t": 850,
+     "r": 803.6,
+     "b": 890,
+     "w": 787.2,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 154.2,
+     "t": 575.8,
+     "r": 406.7,
+     "b": 621.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 301.5,
+     "t": 535,
+     "r": 482.4,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 523,
+     "t": 467.5,
+     "r": 608.6,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 190.9,
+     "t": 445,
+     "r": 276.5,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 365.5,
+     "t": 353.2,
+     "r": 433.2,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 419.7,
+     "t": 175,
+     "r": 523.3,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 596.8,
+     "t": 94,
+     "r": 682.4,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 10.1,
+     "t": 586,
+     "r": 149.5,
+     "b": 632,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 640.1,
+     "t": 586,
+     "r": 803.1,
+     "b": 632,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 431.2,
+     "t": 571,
+     "r": 552.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 50.5,
+     "t": 211,
+     "r": 195.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 616.3,
+     "t": 337,
+     "r": 761.3,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "宗门广场 · 测灵根",
+      "hit": {
+       "w": 105.2,
+       "h": 5.2,
+       "area": 547,
+       "l": 301.5,
+       "t": 575.8,
+       "r": 406.7,
+       "b": 581
+      }
+     },
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 51.2,
+       "h": 10,
+       "area": 512,
+       "l": 431.2,
+       "t": 571,
+       "r": 482.4,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "vitalcard",
+      "hit": {
+       "w": 145,
+       "h": 12,
+       "area": 1740,
+       "l": 50.5,
+       "t": 211,
+       "r": 195.5,
+       "b": 223
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 26,
+       "area": 2225.6,
+       "l": 596.8,
+       "t": 94,
+       "r": 682.4,
+       "b": 120
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 820,
+   "height": 900,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 820,
+    "h": 900
+   },
+   "docSw": 820,
+   "bodySw": 820,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 820,
+     "b": 120,
+     "w": 820,
+     "h": 120
+    },
+    "hud-right": {
+     "l": 12,
+     "t": 46,
+     "r": 808,
+     "b": 112,
+     "w": 796,
+     "h": 66
+    },
+    "hud-line": {
+     "l": 12,
+     "t": 46,
+     "r": 808,
+     "b": 66,
+     "w": 796,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 12,
+     "t": 72,
+     "r": 532,
+     "b": 112,
+     "w": 520,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 118,
+     "r": 260,
+     "b": 223,
+     "w": 242,
+     "h": 105
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 340,
+     "r": 40,
+     "b": 414,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -168,
+     "t": 340,
+     "r": 1,
+     "b": 816,
+     "w": 169,
+     "h": 476
+    },
+    "map-dock": {
+     "l": 16.4,
+     "t": 638,
+     "r": 803.6,
+     "b": 890,
+     "w": 787.2,
+     "h": 252
+    },
+    "dock-actions": {
+     "l": 16.4,
+     "t": 698,
+     "r": 803.6,
+     "b": 844,
+     "w": 787.2,
+     "h": 146
+    },
+    "dock-next": {
+     "l": 185.6,
+     "t": 645.3,
+     "r": 792.6,
+     "b": 684.7,
+     "w": 607,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 749.6,
+     "t": 645,
+     "r": 789.6,
+     "b": 685,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": {
+     "l": 16.4,
+     "t": 850,
+     "r": 803.6,
+     "b": 890,
+     "w": 787.2,
+     "h": 40
+    },
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 154.2,
+     "t": 575.8,
+     "r": 406.7,
+     "b": 621.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 301.5,
+     "t": 535,
+     "r": 482.4,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 523,
+     "t": 467.5,
+     "r": 608.6,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 190.9,
+     "t": 445,
+     "r": 276.5,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 365.5,
+     "t": 353.2,
+     "r": 433.2,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 419.7,
+     "t": 175,
+     "r": 523.3,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": ".ev-age"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 596.8,
+     "t": 94,
+     "r": 682.4,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-scene"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 10.1,
+     "t": 586,
+     "r": 149.5,
+     "b": 632,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 640.1,
+     "t": 586,
+     "r": 803.1,
+     "b": 632,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 431.2,
+     "t": 571,
+     "r": 552.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 50.5,
+     "t": 211,
+     "r": 195.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 616.3,
+     "t": 337,
+     "r": 761.3,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": ".panel"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "山门 · 出宗门（你在这里）",
+      "b": "宗门广场 · 测灵根",
+      "hit": {
+       "w": 105.2,
+       "h": 5.2,
+       "area": 547,
+       "l": 301.5,
+       "t": 575.8,
+       "r": 406.7,
+       "b": 581
+      }
+     },
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 51.2,
+       "h": 10,
+       "area": 512,
+       "l": 431.2,
+       "t": 571,
+       "r": 482.4,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [
+     {
+      "spot": "符山 · 朱砂崖",
+      "block": "vitalcard",
+      "hit": {
+       "w": 145,
+       "h": 12,
+       "area": 1740,
+       "l": 50.5,
+       "t": 211,
+       "r": 195.5,
+       "b": 223
+      }
+     }
+    ],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 26,
+       "area": 2225.6,
+       "l": 596.8,
+       "t": 94,
+       "r": 682.4,
+       "b": 120
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 130,
+    "t": 63,
+    "r": 690,
+    "b": 837,
+    "w": 560,
+    "h": 774
+   },
+   "spotCount": 12,
+   "width": 820,
+   "height": 900,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1100,
+    "h": 900
+   },
+   "docSw": 1100,
+   "bodySw": 1100,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 1100,
+   "height": 900,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1100,
+    "h": 900
+   },
+   "docSw": 1100,
+   "bodySw": 1100,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 1100,
+     "b": 136.5,
+     "w": 1100,
+     "h": 136.5
+    },
+    "hud-right": {
+     "l": 541.9,
+     "t": 20,
+     "r": 1074,
+     "b": 116.5,
+     "w": 532.1,
+     "h": 96.5
+    },
+    "hud-line": {
+     "l": 779.7,
+     "t": 20,
+     "r": 1074,
+     "b": 40,
+     "w": 294.3,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 541.9,
+     "t": 47,
+     "r": 1074,
+     "b": 87,
+     "w": 532.1,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 62,
+     "r": 320,
+     "b": 183,
+     "w": 302,
+     "h": 121
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 200,
+     "r": 40,
+     "b": 274,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -198,
+     "t": 170,
+     "r": 1,
+     "b": 816,
+     "w": 199,
+     "h": 646
+    },
+    "map-dock": {
+     "l": 258,
+     "t": 774,
+     "r": 842,
+     "b": 890,
+     "w": 583.9,
+     "h": 116
+    },
+    "dock-actions": {
+     "l": 352.5,
+     "t": 838,
+     "r": 747.4,
+     "b": 890,
+     "w": 394.9,
+     "h": 52
+    },
+    "dock-next": {
+     "l": 537,
+     "t": 782.3,
+     "r": 828,
+     "b": 821.7,
+     "w": 291,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 785,
+     "t": 782,
+     "r": 825,
+     "b": 822,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": null,
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 249.9,
+     "t": 644.8,
+     "r": 502.5,
+     "b": 690.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 435.4,
+     "t": 535,
+     "r": 616.2,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 716.2,
+     "t": 467.5,
+     "r": 801.8,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 270.7,
+     "t": 445,
+     "r": 356.3,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 501.8,
+     "t": 353.2,
+     "r": 569.6,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 580.7,
+     "t": 175,
+     "r": 684.3,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 815.2,
+     "t": 94,
+     "r": 900.8,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 29.3,
+     "t": 722,
+     "r": 168.7,
+     "b": 768,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 886.5,
+     "t": 670,
+     "r": 1049.5,
+     "b": 716,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 599.2,
+     "t": 571,
+     "r": 720.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 92.5,
+     "t": 211,
+     "r": 237.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 851.5,
+     "t": 337,
+     "r": 996.5,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 17,
+       "h": 10,
+       "area": 170,
+       "l": 599.2,
+       "t": 571,
+       "r": 616.2,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 42.5,
+       "area": 3638,
+       "l": 815.2,
+       "t": 94,
+       "r": 900.8,
+       "b": 136.5
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 1100,
+   "height": 900,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1100,
+    "h": 900
+   },
+   "docSw": 1100,
+   "bodySw": 1100,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 1100,
+     "b": 136.5,
+     "w": 1100,
+     "h": 136.5
+    },
+    "hud-right": {
+     "l": 541.9,
+     "t": 20,
+     "r": 1074,
+     "b": 116.5,
+     "w": 532.1,
+     "h": 96.5
+    },
+    "hud-line": {
+     "l": 779.7,
+     "t": 20,
+     "r": 1074,
+     "b": 40,
+     "w": 294.3,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 541.9,
+     "t": 47,
+     "r": 1074,
+     "b": 87,
+     "w": 532.1,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 62,
+     "r": 320,
+     "b": 183,
+     "w": 302,
+     "h": 121
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 200,
+     "r": 40,
+     "b": 274,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -198,
+     "t": 170,
+     "r": 1,
+     "b": 816,
+     "w": 199,
+     "h": 646
+    },
+    "map-dock": {
+     "l": 258,
+     "t": 774,
+     "r": 842,
+     "b": 890,
+     "w": 583.9,
+     "h": 116
+    },
+    "dock-actions": {
+     "l": 352.5,
+     "t": 838,
+     "r": 747.4,
+     "b": 890,
+     "w": 394.9,
+     "h": 52
+    },
+    "dock-next": {
+     "l": 537,
+     "t": 782.3,
+     "r": 828,
+     "b": 821.7,
+     "w": 291,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 785,
+     "t": 782,
+     "r": 825,
+     "b": 822,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": null,
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 249.9,
+     "t": 644.8,
+     "r": 502.5,
+     "b": 690.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 435.4,
+     "t": 535,
+     "r": 616.2,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 716.2,
+     "t": 467.5,
+     "r": 801.8,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 270.7,
+     "t": 445,
+     "r": 356.3,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 501.8,
+     "t": 353.2,
+     "r": 569.6,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 580.7,
+     "t": 175,
+     "r": 684.3,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": ".ev-age"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 815.2,
+     "t": 94,
+     "r": 900.8,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 29.3,
+     "t": 722,
+     "r": 168.7,
+     "b": 768,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 886.5,
+     "t": 670,
+     "r": 1049.5,
+     "b": 716,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 599.2,
+     "t": 571,
+     "r": 720.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 92.5,
+     "t": 211,
+     "r": 237.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 851.5,
+     "t": 337,
+     "r": 996.5,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "#panel-root"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [
+     {
+      "a": "宗门广场 · 测灵根",
+      "b": "宗门百宝阁",
+      "hit": {
+       "w": 17,
+       "h": 10,
+       "area": 170,
+       "l": 599.2,
+       "t": 571,
+       "r": 616.2,
+       "b": 581
+      }
+     }
+    ],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 42.5,
+       "area": 3638,
+       "l": 815.2,
+       "t": 94,
+       "r": 900.8,
+       "b": 136.5
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 270,
+    "t": 63,
+    "r": 830,
+    "b": 837,
+    "w": 560,
+    "h": 774
+   },
+   "spotCount": 12,
+   "width": 1100,
+   "height": 900,
+   "page": "event",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1440,
+    "h": 900
+   },
+   "docSw": 1440,
+   "bodySw": 1440,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {},
+   "spots": [],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 0,
+   "width": 1440,
+   "height": 900,
+   "page": "title",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1440,
+    "h": 900
+   },
+   "docSw": 1440,
+   "bodySw": 1440,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 1440,
+     "b": 136.5,
+     "w": 1440,
+     "h": 136.5
+    },
+    "hud-right": {
+     "l": 881.9,
+     "t": 20,
+     "r": 1414,
+     "b": 116.5,
+     "w": 532.1,
+     "h": 96.5
+    },
+    "hud-line": {
+     "l": 1119.7,
+     "t": 20,
+     "r": 1414,
+     "b": 40,
+     "w": 294.3,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 881.9,
+     "t": 47,
+     "r": 1414,
+     "b": 87,
+     "w": 532.1,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 62,
+     "r": 320,
+     "b": 183,
+     "w": 302,
+     "h": 121
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 200,
+     "r": 40,
+     "b": 274,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -198,
+     "t": 170,
+     "r": 1,
+     "b": 816,
+     "w": 199,
+     "h": 646
+    },
+    "map-dock": {
+     "l": 360,
+     "t": 774,
+     "r": 1080,
+     "b": 890,
+     "w": 720,
+     "h": 116
+    },
+    "dock-actions": {
+     "l": 522.5,
+     "t": 838,
+     "r": 917.4,
+     "b": 890,
+     "w": 394.9,
+     "h": 52
+    },
+    "dock-next": {
+     "l": 707,
+     "t": 782.3,
+     "r": 998,
+     "b": 821.7,
+     "w": 291,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 955,
+     "t": 782,
+     "r": 995,
+     "b": 822,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": null,
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 366.2,
+     "t": 644.8,
+     "r": 618.7,
+     "b": 690.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 597.9,
+     "t": 535,
+     "r": 778.7,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 950.8,
+     "t": 467.5,
+     "r": 1036.4,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 367.6,
+     "t": 445,
+     "r": 453.2,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 667.4,
+     "t": 353.2,
+     "r": 735.1,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 776.2,
+     "t": 175,
+     "r": 879.8,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 1080.4,
+     "t": 94,
+     "r": 1166,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 59.9,
+     "t": 722,
+     "r": 199.3,
+     "b": 768,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 1185.7,
+     "t": 670,
+     "r": 1348.7,
+     "b": 716,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 803.2,
+     "t": 571,
+     "r": 924.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 143.5,
+     "t": 211,
+     "r": 288.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 1137.1,
+     "t": 337,
+     "r": 1282.1,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "self"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 42.5,
+       "area": 3638,
+       "l": 1080.4,
+       "t": 94,
+       "r": 1166,
+       "b": 136.5
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": null,
+   "spotCount": 12,
+   "width": 1440,
+   "height": 900,
+   "page": "map",
+   "label": "before"
+  },
+  {
+   "viewport": {
+    "w": 1440,
+    "h": 900
+   },
+   "docSw": 1440,
+   "bodySw": 1440,
+   "overflowDoc": 0,
+   "overflowBody": 0,
+   "clipped": [],
+   "blocks": {
+    "hud": {
+     "l": 0,
+     "t": 0,
+     "r": 1440,
+     "b": 136.5,
+     "w": 1440,
+     "h": 136.5
+    },
+    "hud-right": {
+     "l": 881.9,
+     "t": 20,
+     "r": 1414,
+     "b": 116.5,
+     "w": 532.1,
+     "h": 96.5
+    },
+    "hud-line": {
+     "l": 1119.7,
+     "t": 20,
+     "r": 1414,
+     "b": 40,
+     "w": 294.3,
+     "h": 20
+    },
+    "hud-btns": {
+     "l": 881.9,
+     "t": 47,
+     "r": 1414,
+     "b": 87,
+     "w": 532.1,
+     "h": 40
+    },
+    "hud-more": null,
+    "vitalcard": {
+     "l": 18,
+     "t": 62,
+     "r": 320,
+     "b": 183,
+     "w": 302,
+     "h": 121
+    },
+    "people-toggle": {
+     "l": 0,
+     "t": 200,
+     "r": 40,
+     "b": 274,
+     "w": 40,
+     "h": 74
+    },
+    "people-rail": {
+     "l": -198,
+     "t": 170,
+     "r": 1,
+     "b": 816,
+     "w": 199,
+     "h": 646
+    },
+    "map-dock": {
+     "l": 360,
+     "t": 774,
+     "r": 1080,
+     "b": 890,
+     "w": 720,
+     "h": 116
+    },
+    "dock-actions": {
+     "l": 522.5,
+     "t": 838,
+     "r": 917.4,
+     "b": 890,
+     "w": 394.9,
+     "h": 52
+    },
+    "dock-next": {
+     "l": 707,
+     "t": 782.3,
+     "r": 998,
+     "b": 821.7,
+     "w": 291,
+     "h": 39.4
+    },
+    "dock-next-go": {
+     "l": 955,
+     "t": 782,
+     "r": 995,
+     "b": 822,
+     "w": 40,
+     "h": 40
+    },
+    "dock-guide": null,
+    "back-map": null
+   },
+   "spots": [
+    {
+     "idx": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "cls": "spot plaque here",
+     "l": 366.2,
+     "t": 644.8,
+     "r": 618.7,
+     "b": 690.8,
+     "w": 252.5,
+     "h": 46,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 2,
+     "label": "宗门广场 · 测灵根",
+     "cls": "spot plaque",
+     "l": 597.9,
+     "t": 535,
+     "r": 778.7,
+     "b": 581,
+     "w": 180.9,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 3,
+     "label": "藏经阁",
+     "cls": "spot plaque",
+     "l": 950.8,
+     "t": 467.5,
+     "r": 1036.4,
+     "b": 513.5,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": ".panel"
+    },
+    {
+     "idx": 4,
+     "label": "炼丹房",
+     "cls": "spot plaque",
+     "l": 367.6,
+     "t": 445,
+     "r": 453.2,
+     "b": 491,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 5,
+     "label": "剑冢",
+     "cls": "spot plaque",
+     "l": 667.4,
+     "t": 353.2,
+     "r": 735.1,
+     "b": 399.2,
+     "w": 67.8,
+     "h": 46,
+     "centerHit": ".ev-body"
+    },
+    {
+     "idx": 6,
+     "label": "后山秘境",
+     "cls": "spot plaque",
+     "l": 776.2,
+     "t": 175,
+     "r": 879.8,
+     "b": 221,
+     "w": 103.6,
+     "h": 46,
+     "centerHit": ".ev-age"
+    },
+    {
+     "idx": 7,
+     "label": "渡劫台",
+     "cls": "spot plaque",
+     "l": 1080.4,
+     "t": 94,
+     "r": 1166,
+     "b": 140,
+     "w": 85.7,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 8,
+     "label": "外围迷雾森林",
+     "cls": "spot plaque",
+     "l": 59.9,
+     "t": 722,
+     "r": 199.3,
+     "b": 768,
+     "w": 139.4,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 9,
+     "label": "洞府 · 你的地方",
+     "cls": "spot plaque",
+     "l": 1185.7,
+     "t": 670,
+     "r": 1348.7,
+     "b": 716,
+     "w": 162.9,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 10,
+     "label": "宗门百宝阁",
+     "cls": "spot plaque",
+     "l": 803.2,
+     "t": 571,
+     "r": 924.8,
+     "b": 617,
+     "w": 121.5,
+     "h": 46,
+     "centerHit": ".ev-tail"
+    },
+    {
+     "idx": 11,
+     "label": "符山 · 朱砂崖",
+     "cls": "spot plaque",
+     "l": 143.5,
+     "t": 211,
+     "r": 288.5,
+     "b": 257,
+     "w": 145,
+     "h": 46,
+     "centerHit": "#panel-root"
+    },
+    {
+     "idx": 12,
+     "label": "阵眼 · 旧阵窟",
+     "cls": "spot plaque",
+     "l": 1137.1,
+     "t": 337,
+     "r": 1282.1,
+     "b": 383,
+     "w": 145,
+     "h": 46,
+     "centerHit": "#panel-root"
+    }
+   ],
+   "overlaps": {
+    "spotSpot": [],
+    "spotBlock": [],
+    "blockBlock": [],
+    "spotHudWrapper": [
+     {
+      "spot": "渡劫台",
+      "block": "hud(wrapper)",
+      "hit": {
+       "w": 85.6,
+       "h": 42.5,
+       "area": 3638,
+       "l": 1080.4,
+       "t": 94,
+       "r": 1166,
+       "b": 136.5
+      },
+      "wrapperPointerEvents": "none"
+     }
+    ],
+    "spotPeople": []
+   },
+   "vitalHud": null,
+   "hudInternal": null,
+   "cardRect": {
+    "l": 440,
+    "t": 63,
+    "r": 1000,
+    "b": 837,
+    "w": 560,
+    "h": 774
+   },
+   "spotCount": 12,
+   "width": 1440,
+   "height": 900,
+   "page": "event",
+   "label": "before"
+  }
+ ]
+}
