@@ -1841,12 +1841,16 @@ function resolveAnnualOption(actionId, optionId) {
   syncHud();
   const year = life.ensure(state).year;
   const title = `${res.actionName || '年度行动'} · ${res.optionLabel || '这一年'}`;
+  const checkLine = res.check
+    ? `<span class="check-badge ${res.check.ok ? 'ok' : 'fail'}">检定 · ${res.check.ok ? '成' : '败'}</span> 成算 ${res.check.pct}%（${attrEsc(res.check.factorText)}）· 掷 ${Math.round((Number(res.check.roll) || 0) * 100)}`
+    : '';
   const lines = [
+    checkLine,
     `<b>做了什么</b>　${res.did}`,
     `<b>得到什么</b>　${res.got && res.got.length ? res.got.join(' · ') : '无'}`,
     `<b>付出什么</b>　${res.paid && res.paid.length ? res.paid.join(' · ') : '无'}`,
     ...((res.lines || []).filter(Boolean)),
-  ];
+  ].filter(Boolean);
   const showFeedback = () => {
     showYearResult(year, title, lines);
     dslNudge();
@@ -4735,6 +4739,8 @@ function syncRealmAppendix() {
   if (box) box.hidden = dungeonReady === false && petalReady === false;
 }
 
+let REALM_CHECK_VIEW = null;
+
 function panelRealm() {
   const run = realmMap.runOf(state);
   if (run) return realmMap.panel(state);
@@ -4778,6 +4784,10 @@ function panelRealm() {
   const yjRoutes = yj.routes.map((r) => YUJIAN_ROUTE_NAMES[r] || r).join(' · ');
   const yjLine = `御剑云游：见闻 ${yj.seenCount}/6 · 已飞 ${yj.routeCount}/3 区${yjRoutes ? `（${yjRoutes}）` : ''} · ${yj.pending ? '有落地奖励待领' : (yj.cgShown ? '落地过' : '尚未落地')}`;
   const title = `秘境 · ${life.realmName(state)}${state.done.realm ? ' · 再进一次' : ''}`;
+  const realmRiskLine = life.riskChipText(state, { kind: 'realm', failText: '折 1 年 · 心魔 +1' });
+  const realmCheckBanner = REALM_CHECK_VIEW
+    ? checkCardHtml(REALM_CHECK_VIEW, REALM_CHECK_VIEW.res)
+    : '';
   /* 后山四处试炼不是四个外挂小游戏：它们留下的印记会折进这一世的战力。
      这里把账摊开——练了什么、折了多少，玩家才知道回去练值不值。 */
   const tm = marksOfSave(state);
@@ -4801,6 +4811,7 @@ function panelRealm() {
     ? '后山练的是手上的活：印记折进这一世战力；带回来的见闻，会在这一世开出新的事。'
     : '后山的三处试炼会留下印记，折进这一世的战力，也会带回见闻。';
   return `<div class="panel-title">${title}</div>
+    ${realmCheckBanner}
     <div class="panel-text">${
       state.done.realm
         ? '门还开着。上一次带出来的东西，还在你身上。石壁里的路，每次都不一样。'
@@ -4825,6 +4836,7 @@ function panelRealm() {
       <button class="btn ghost" data-close>退出</button>
     </div>
     <div class="realm-links">
+      <button class="realm-link risk-link" id="realm-check">秘境探路 · ${realmRiskLine}（耗 1 年）</button>
       <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
       <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻（带回奖励）</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
@@ -5276,6 +5288,18 @@ function bindRealm() {
       onLeave: leaveRealmRun,
     });
     return;
+  }
+  const realmCheckBtn = document.getElementById('realm-check');
+  if (realmCheckBtn) {
+    realmCheckBtn.addEventListener('click', () => {
+      const r = life.riskRealmProbe(state);
+      REALM_CHECK_VIEW = r.check ? { ...r.check, res: r.res } : null;
+      save();
+      syncHud();
+      sfx(r.ok ? 'good' : 'bad', true);
+      if (life.isDead(state)) return showDeath();
+      openPanel('realm', { _raw: 1 });
+    });
   }
   const arrBtn = document.getElementById('realm-array');
   if (arrBtn) {
@@ -7224,6 +7248,17 @@ function bindSect() {
 }
 
 /* ------------------------------- 事件卡 / 死 ------------------------------- */
+/* G-08：检定结果只做一张能一眼读懂的成/败字卡（成算、因子、掷点全摊开，不暗箱）。 */
+function checkCardHtml(chk, resText) {
+  if (!chk) return '';
+  const tail = Math.round((Number(chk.roll) || 0) * 100);
+  return `<div class="check-card ${chk.ok ? 'ok' : 'fail'}">
+    <div class="check-verdict">检定 · ${chk.ok ? '成' : '败'}</div>
+    ${resText ? `<div class="check-reason">${attrEsc(resText)}</div>` : ''}
+    <div class="check-factors">成算 ${chk.pct}%（${attrEsc(chk.factorText)}）· 掷 ${tail}</div>
+  </div>`;
+}
+
 /** 选项上能算出来的后果：拿一份存档副本把 fx 真跑一遍，再取前后差值。
     旧版只读 o.eff，可事件卡 592 个选项全是 fx，等于一个 chip 都挂不上；
     现在以预览为主，o.ledger / o.way 这类明写的标记仍保留。 */
@@ -7245,6 +7280,8 @@ function optChips(o, st, card) {
   if (o && o.way && life.WAYS[o.way]) push(life.WAYS[o.way].name);
   // G-05：命格抉择先亮明来处
   if (o && o.fate && life.fates && life.fates.fateOf(o.fate)) push(`命格 · ${life.fates.fateOf(o.fate).name}`);
+  // G-08：风险选项先把成算与败果写在牌面上
+  if (o && o.risk) push(life.riskChipText(st, o.risk));
 
   const p = st ? life.previewOption(st, o) : null;
   if (p) {
@@ -7516,6 +7553,8 @@ function showEventCard(card, done, onCancel) {
       const pickIdx = Number(b.dataset.ev);
       const o = opts[pickIdx];
       let res = null;
+      let chk = null;
+      life.clearLastCheck();
       if (o.duel) {
         // 要动手的选项：先打开卡牌斗法，打赢打输再回来说话。
         panelRoot.classList.remove('open');
@@ -7537,6 +7576,7 @@ function showEventCard(card, done, onCancel) {
         panelRoot.classList.add('open');
       } else {
         res = life.applyOption(state, o, card);
+        chk = life.lastCheckResult();
         save();
         syncHud();
       }
@@ -7565,6 +7605,7 @@ function showEventCard(card, done, onCancel) {
           <span class="lx-opt-t">${o.t || '继续'}</span>
           ${chips[pickIdx] && chips[pickIdx].length ? `<i class="ev-chip">${chips[pickIdx].map(chipHtml).join(' · ')}</i>` : ''}
         </div></div>
+        ${checkCardHtml(chk)}
         <div class="lx-result"><b>已录 · ${life.numCn(lNow.year)}岁</b>　${res}</div>
         ${card.ledger ? '<div class="ledger-close">红线在这里打了一个结。这一笔，从此写回命簿。</div>' : ''}
         ${diffLine}
@@ -10849,9 +10890,11 @@ function panelPerson(id) {
       `<button class="btn ${PERSON_GIFT_OPEN ? 'gold' : 'ghost'}" data-act="gift">赠礼</button>`,
       p.inParty ? '<button class="btn ghost" data-act="leave">请他先回</button>'
         : '<button class="btn ghost" data-act="invite">邀他同行</button>',
+      `<button class="btn ghost risk-btn" data-act="gamble" title="押一份人情：成 亲疏 +6 · 道行 +5 · 灵石 +4；败 亲疏 −10 · 灵石 −4 · 结一笔仇账">押人情 · 检定（成算 ${life.riskRateParts(state, 'favor', { who: id }).pct}%）</button>`,
       '<button class="btn ghost" data-act="goto">去看看</button>',
     ];
     acts = `<div class="pp-acts">${btns.filter(Boolean).join('')}</div>`
+      + '<div class="pp-hint risk-hint">押人情豪赌：成 亲疏 +6 · 道行 +5 · 灵石 +4；败 亲疏 −10 · 灵石 −4 · 结一笔仇账。成算只看亲疏、悟、境、道行与心魔。</div>'
       + (p.inParty && p.active.length
         ? '<div class="pp-hint">他在队里：一起去办，这一步能走两步。</div>' : '');
   }
@@ -10981,6 +11024,20 @@ function bindPerson(id) {
         if (p && p.scene && SCENES[p.scene]) renderScene(p.scene);
         return;
       }
+      if (a === 'gamble') {
+        const r = life.riskFavorGamble(state, id);
+        PERSON_VIEW = r.check
+          ? checkCardHtml(r.check, r.res)
+            + (r.got && r.got.length ? `<div class="pp-line"><b>得到</b>　${r.got.join(' · ')}</div>` : '')
+            + (r.paid && r.paid.length ? `<div class="pp-line"><b>付出</b>　${r.paid.join(' · ')}</div>` : '')
+          : (r.text || '');
+        sfx(r.ok ? 'good' : 'bad', true);
+        toast(r.ok ? '押赢了。' : '押输了。');
+        save();
+        syncHud();
+        openPanel('person', id);
+        return;
+      }
       let r = null;
       if (a === 'talk') r = life.talkTo(state, id);
       else if (a === 'invite') r = life.inviteCompanion(state, id);
@@ -11057,8 +11114,9 @@ function ledgerRow(e) {
   const off = life.ledgerOffers(state, e) || {};
   const actBtn = (o, cls = 'ghost') => (o ? `<button class="btn ${cls} lg-act" data-lg-act="${o.key}" data-lg-id="${e.id}"${o.ok ? '' : ' disabled'} title="${o.note || ''}">${o.label}</button>` : '');
   // K-17 二阶段：转 / 替还 / 以命抵 / 背业 的次要按钮行（与主四个按钮分开，避免一行挤爆）
-  const altList = [off.turn, off.transfer, off.standin, off.life, off.karma, off.fate].filter(Boolean);
+  const altList = [off.risk, off.turn, off.transfer, off.standin, off.life, off.karma, off.fate].filter(Boolean);
   const altActs = altList.length ? `<div class="lg-acts lg-acts-alt">${altList.map((o) => actBtn(o)).join('')}</div>` : '';
+  const riskNote = off.risk ? `<div class="risk-note">${attrEsc(off.risk.note)}</div>` : '';
   const rolled = e.rolled ? ` · 已缓 ${e.rolled} 回` : '';
   // 链账保护：回响卡没露面、又没到期时，「了结 / 以物抵」是灰的。
   // 只置灰不给原因，玩家会以为是坏档，所以行内明写一句。
@@ -11067,6 +11125,7 @@ function ledgerRow(e) {
     <div class="row-head"><b>${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
     <span style="opacity:.66">${e.note || kd.hint || ''}</span>${chainLock}<br>
     <span style="opacity:.38">第 ${e.opened} 年记下 · 说好第 ${e.due} 年${verb}${rolled}</span>
+    ${riskNote}
     <div class="lg-acts">${actBtn(off.settle, 'gold')}${actBtn(off.barter)}${actBtn(off.roll)}${actBtn(off.refuse)}</div>${altActs}
   </div><div class="lg-side">${e.who ? `<button class="btn ghost" data-person-jump="${e.who}">看看这人</button>` : ''}</div></div>`;
 }
@@ -11131,8 +11190,9 @@ function bindLedger() {
     const r = life.ledgerAct(state, b.dataset.lgId, b.dataset.lgAct);
     save();
     syncHud();
-    sfx(r.ok ? 'page' : 'bad');
+    sfx(r.check ? (r.check.ok ? 'good' : 'bad') : (r.ok ? 'page' : 'bad'), true);
     toast(r.msg);
+    if (r.check) LEDGER_VIEW = checkCardHtml(r.check, r.res);
     if (r.ok) openPanel('ledger');
   }));
 }
