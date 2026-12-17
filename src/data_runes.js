@@ -100,7 +100,7 @@ export const ARRAY_MATERIALS = [
     tag: '阵',
     from: ['map', 'library'],
     w: 1,
-    text: '指针不指北，指着一个说不清的方向。跛子说，那个方向才是北。',
+    text: '指针不指北，指着一个没标名的方向。跛子说，那个方向才是北。',
   },
   {
     id: 'm_zhen_tuoying',

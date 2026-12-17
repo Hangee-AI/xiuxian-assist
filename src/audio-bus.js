@@ -14,6 +14,32 @@ export const AUDIO_DEFAULTS = Object.freeze({
   musicVolume: 100,
   sfxVolume: 100,
 });
+/* H-06：音效音量与静音独立存一个键，不碰 lingxu.save.v1，也不混进 settings。 */
+export const AUDIO_PREFS_KEY = 'lingxu.audio.v1';
+export const AUDIO_PREFS_DEFAULT = Object.freeze({ volume: 60, muted: false });
+
+export function readAudioPrefs() {
+  let raw = {};
+  try {
+    const o = JSON.parse(localStorage.getItem(AUDIO_PREFS_KEY) || '{}');
+    if (o && typeof o === 'object' && !Array.isArray(o)) raw = o;
+  } catch { /* 坏偏好按默认处理 */ }
+  return {
+    volume: pct(raw.volume ?? AUDIO_PREFS_DEFAULT.volume, AUDIO_PREFS_DEFAULT.volume),
+    muted: raw.muted === true,
+  };
+}
+
+export function saveAudioPrefs(next = {}) {
+  const cur = readAudioPrefs();
+  const merged = {
+    volume: pct(next.volume ?? cur.volume, cur.volume),
+    muted: next.muted == null ? cur.muted : next.muted === true,
+  };
+  try { localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(merged)); } catch { /* 隐私模式仍让本次会话生效 */ }
+  emitChange();
+  return merged;
+}
 
 function pct(v, fallback) {
   const n = Number(v);
@@ -37,13 +63,14 @@ export function readAudioSettings() {
   };
 }
 
-/** music/sfx 已经乘过 master；返回三者都是 0..1。 */
-export function audioLevels(s = readAudioSettings()) {
-  const master = s.sound ? pct(s.volume, 0) / 100 : 0;
+/** music/sfx 已经乘过 master；返回三者都是 0..1。
+ *  H-06：音效通道走独立偏好 lingxu.audio.v1（默认 60）；静音时整条总线归零。 */
+export function audioLevels(s = readAudioSettings(), p = readAudioPrefs()) {
+  const master = p.muted ? 0 : (s.sound ? pct(s.volume, AUDIO_DEFAULTS.volume) / 100 : 0);
   return {
     master,
-    music: s.bgm ? (master * pct(s.musicVolume, 0)) / 100 : 0,
-    sfx: (master * pct(s.sfxVolume, 0)) / 100,
+    music: s.bgm ? (master * pct(s.musicVolume, AUDIO_DEFAULTS.musicVolume)) / 100 : 0,
+    sfx: (master * pct(p.volume, AUDIO_PREFS_DEFAULT.volume)) / 100,
   };
 }
 
@@ -65,7 +92,7 @@ export function saveAudioSettings(next) {
 export function subscribeAudioSettings(fn) {
   if (typeof window === 'undefined') return () => {};
   const onStorage = (ev) => {
-    if (!ev || ev.key === SETTINGS_KEY || ev.key == null) fn();
+    if (!ev || ev.key === SETTINGS_KEY || ev.key === AUDIO_PREFS_KEY || ev.key == null) fn();
   };
   window.addEventListener(AUDIO_SETTINGS_EVENT, fn);
   window.addEventListener('storage', onStorage);

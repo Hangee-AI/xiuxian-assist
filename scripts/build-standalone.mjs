@@ -27,6 +27,12 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
+/* 根 assets/ 与 assets/manifest.js 不在仓库时直接报明确原因（已知不含单文件版）。 */
+if (!existsSync(path.join(root, 'assets/manifest.js'))) {
+  console.error('✗ build-standalone：根 assets/manifest.js 缺失（已知不含：灵墟.html 单文件版不在发布包内；需先补齐根 assets/ 与素材校验清单）');
+  process.exit(1);
+}
+
 const kb = (n) => (n / 1024).toFixed(0) + ' KB';
 const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
 const log = (s = '') => console.log(s);

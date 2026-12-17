@@ -12,7 +12,7 @@
 |---|---|---|
 | 可试玩形态 | 网页版，浏览器打开即玩，存档在 `localStorage`，无后端无账号 | `README.md` L5、L139–142 |
 | 线上地址 | `https://xiuxian1-a10.pages.dev`（主游戏 `/scenes`） | `COLLAB_BRIEF` L11、`25-demo-script.md` L9 |
-| 内容体量（当前基线） | 事件 588 张、心事 265 条、回响链 46 条、人物 42 位、主线 54 节点；单世时长未实测（开发中口径，不写具体分钟数） | Node 导入核对（2026-12-16，HEAD `e9d7e94`）：`events 588 / minds 265 / openers 42 / returns 46 / story 54 / people 42` |
+| 内容体量（当前基线） | 事件 637 张、心事 265 条、回响链 46 条、人物 44 位、主线 54 节点；单世时长未实测（开发中口径，不写具体分钟数） | Node 导入核对（2026-12-16，HEAD `e9d7e94`）：`events 637 / minds 265 / openers 42 / returns 46 / story 54 / people 42` |
 | Demo 设想 | Demo = 完整一世（时长未实测），带传承钩子 | deep-dive §8.3 |
 | 桌面壳 / Steam | 桌面壳**已有**（Electron，`desktop/`、`scripts/build-desktop.mjs`），未验收、未出包；Steamworks **没有** | `package.json` `desktop:build`；deep-dive §8.1 |
 | 官方成就 / 云存档 | **没有**，依赖 K-14（Steam 集成）；桌面壳基础已具备 | `BACKLOG.md` §8 K-14 |

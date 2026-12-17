@@ -79,7 +79,7 @@ const KEEPSAKE = {
   halftruth: { name: '半张地图', desc: '另一半被他带走了。他说知道太多不好。' },
 };
 function keepsakeOf(f) {
-  return KEEPSAKE[(f && f.arch) || ''] || { name: '一件旧物', desc: '说不清是什么，也说不清为什么一直留着。' };
+  return KEEPSAKE[(f && f.arch) || ''] || { name: '一件旧物', desc: '认不出是什么，也记不得为什么一直留着。' };
 }
 function addKeepsake(s, f, end) {
   const l = ensure(s);
@@ -142,7 +142,7 @@ export function fatePick(state) {
     body:
       '山里有七个人。你能叫出名字的，未必有几个。<br><br>' +
       '但总有一个，会在你往后的几十年里反复出现——不是巧合，是你自己一步一步走过去的。<br><br>' +
-      '你这一世，愿意把谁记在心里？',
+      '你这一世，愿意把谁记在心里？<br><br>廊下的灯芯爆了一下，执事翻页的手停在半空，风从窗缝进来，把纸角吹起又落下，等你开口。窗外山风把檐下的铜铃吹得轻响，窗纸又响了一声。',
     opts: [
       ...list.map((f) => ({
         t: `${f.name} · ${f.archName}<i class="ev-chip">${f.want}</i>`,

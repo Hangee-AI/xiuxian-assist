@@ -72,6 +72,29 @@ if (fs.existsSync(sfxSrc)) fs.copyFileSync(sfxSrc, path.join(dist, 'sfx.js'));
 for (const page of ['viewer.html', 'walk.html', 'scenes.html', 'panorama.html', 'model.html', 'dungeon.html']) {
   fs.copyFileSync(path.join(root, page), path.join(dist, page));
 }
+// A-18F：scenes.html 由 G-04 并行改，本卡不动源文件；只在构建产物注入移动端补丁样式与 viewport-fit=cover。
+const mobileFixName = 'scenes-mobile-fix.css';
+const mobileFixSrc = path.join(root, 'src', mobileFixName);
+const distScenes = path.join(dist, 'scenes.html');
+if (fs.existsSync(mobileFixSrc)) {
+  fs.copyFileSync(mobileFixSrc, path.join(dist, mobileFixName));
+  if (fs.existsSync(distScenes)) {
+    let html = fs.readFileSync(distScenes, 'utf8');
+    html = html.replace(
+      /<meta\s+name="viewport"\s+content="[^"]*"\s*\/?>/i,
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />'
+    );
+    if (!html.includes(mobileFixName)) {
+      html = html.replace('</head>', `  <link rel="stylesheet" href="./${mobileFixName}" />\n</head>`);
+    }
+    fs.writeFileSync(distScenes, html, 'utf8');
+  }
+}
+// 网页版离线最小 SW + 剑狱 pfx-lite.js：构建产物一并带齐
+for (const f of ['sw.js', 'pfx-lite.js']) {
+  const src = path.join(root, f);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dist, f));
+}
 // dungeon.html 结算时会动态 import 灵虚的挂账模块，dist 里也得留一份同路径副本
 const rewardSrc = path.join(root, 'src/abyss/outerReward.js');
 if (fs.existsSync(rewardSrc)) {

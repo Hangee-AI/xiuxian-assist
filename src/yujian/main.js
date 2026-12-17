@@ -1,0 +1,1265 @@
+/* 《灵墟 · 云游》入口：renderer / scene / 主循环 / 输入 / 相机 / 5 技能 / 地形与建筑破坏 /
+ * 见闻 6 点 / 落地 CG / 存档 lingxu.yujian.v1 / 调试 API window.__yujian。
+ * 不改主游戏任何文件；独立页面 yujian.html。 */
+import * as THREE from 'three';
+import { buildWorld, ROUTE_INFO, INSIGHT_DEFS, LANDING, WATER } from './world.js';
+import { Hero } from './hero.js';
+import { FX, Sound } from './fx.js';
+
+const BOOT_AT = performance.now();
+const SAVE_KEY = 'lingxu.yujian.v1';
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ------------------------------------------------------------------ */
+/* 技能表                                                              */
+/* ------------------------------------------------------------------ */
+const SKILLS = {
+  nine: { key: '1', name: '九剑', cd: 0, cost: 0, gain: 8 },
+  slash: { key: '2', name: '斩空诀', cd: 1.5, cost: 0 },
+  rain: { key: '3', name: '七十二剑', cd: 6, cost: 0 },
+  seal: { key: '4', name: '翻天印', cd: 7, cost: 0 },
+  allsword: { key: '5', name: '万剑归一', cd: 10, cost: 100 },
+};
+const SKILL_ORDER = ['nine', 'slash', 'rain', 'seal', 'allsword'];
+
+/* ------------------------------------------------------------------ */
+/* 存档（只写 lingxu.yujian.v1；绝不碰 lingxu.save.v1）                 */
+/* ------------------------------------------------------------------ */
+function loadSave() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (raw && typeof raw === 'object' && raw.v === 1) {
+      return {
+        v: 1,
+        seen: raw.seen && typeof raw.seen === 'object' ? raw.seen : {},
+        cgShown: !!raw.cgShown,
+        routes: Array.isArray(raw.routes) ? raw.routes : [],
+        best: raw.best && typeof raw.best === 'object' ? raw.best : {},
+      };
+    }
+  } catch { /* ignore */ }
+  return { v: 1, seen: {}, cgShown: false, routes: [], best: {} };
+}
+const save = loadSave();
+function persistSave() {
+  try {
+    save.best = {
+      ...save.best,
+      seen: Object.keys(save.seen).filter((k) => save.seen[k]).length,
+      broken: stats.broken,
+      lastZone: state.zone,
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch { /* ignore */ }
+}
+
+/* ------------------------------------------------------------------ */
+/* 启动世界                                                            */
+/* ------------------------------------------------------------------ */
+const params = new URLSearchParams(location.search);
+const canvas = $('stage');
+const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch { return false; } })();
+let isMobile = window.innerWidth <= 760 || COARSE;
+const wantShadow = !params.has('noshadow');
+let renderer, scene, camera, world, fx, hero, sound;
+let shadowOn = false;
+let booted = false;
+let loadMs = 0;
+
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: false, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.03;
+  shadowOn = wantShadow && !isMobile;
+  renderer.shadowMap.enabled = shadowOn;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(60, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 520);
+  camera.rotation.order = 'YXZ';
+  scene.add(camera);
+
+  world = buildWorld({ renderer, scene, camera, mobile: isMobile, shadow: shadowOn });
+  renderer.toneMappingExposure = world.env.expo * 1.1;
+  fx = new FX(scene);
+  hero = new Hero(scene);
+  sound = new Sound();
+} catch (err) {
+  console.error('[yujian] 初始化失败', err);
+  const fail = $('loading');
+  if (fail) { fail.classList.add('error'); fail.textContent = '云游无法呈现：' + ((err && err.message) || err); }
+}
+
+/* ------------------------------------------------------------------ */
+/* 运行态                                                              */
+/* ------------------------------------------------------------------ */
+const player = {
+  pos: new THREE.Vector3(0, 4, 48),
+  yaw: 0, pitch: -0.06, roll: 0,
+  speed: 0, vy: 0,
+  sprint: false, energy: 100,
+  turn: 0, firstPerson: false,
+};
+const cds = { nine: 0, slash: 0, rain: 0, seal: 0, allsword: 0 };
+const stats = { broken: 0, craters: 0 };
+let lastImpact = null;
+let elapsed = 0;
+let lastT = 0;
+let rawFps = 60, fpsEma = 60, fpsShown = 0, fpsDisplay = 0;
+let fpsWinStart = 0, fpsFrames = 0, fpsCurrent = 60;
+const lastShadowPos = new THREE.Vector3(9999, 0, 0);
+let zone = 'gate';
+let paused = false;
+let journalOpen = false;
+let nearPoint = null;
+let nearLanding = false;
+let promptAction = null;
+let cardTimer = 0;
+let toastTimer = 0;
+let shakeAmp = 0;
+let ready = false;
+let gated = false;
+
+const cg = { active: false, phase: '', t: 0, from: new THREE.Vector3(), to: new THREE.Vector3(), navigated: false };
+const camPos = new THREE.Vector3();
+const camLook = new THREE.Vector3();
+const keys = new Set();
+const pending = [];
+const temps = [];
+
+const state = {
+  ready: false, zone: 'gate', pos: [0, 0, 0], yaw: 0, pitch: 0, speed: 0, energy: 100,
+  sprinting: false, firstPerson: false, cooldowns: { ...cds },
+  destroyed: 0, broken: 0, breakablesTotal: 0, breakablesAlive: 0,
+  seen: {}, seenCount: 0, cgShown: !!save.cgShown, cgPhase: '', fps: 60, loadMs: 0, buildMs: 0,
+  landingDist: 0, journalOpen: false, paused: false, shadow: shadowOn, lastImpact: null,
+};
+
+/* ------------------------------------------------------------------ */
+/* UI 引用                                                             */
+/* ------------------------------------------------------------------ */
+const elLoading = $('loading');
+const elZone = $('zone-pill');
+const elSeen = $('hud-seen');
+const elBroken = $('hud-broken');
+const elFps = $('hud-fps');
+const elEnergyFill = $('energy-fill');
+const elEnergyNum = $('energy-num');
+const elPrompt = $('prompt');
+const elToast = $('toast');
+const elCard = $('card');
+const elCardTitle = $('card-title');
+const elCardText = $('card-text');
+const elJournal = $('journal');
+const elJList = $('j-list');
+const elJProg = $('j-prog');
+const elCg = $('cg');
+const elCgFade = $('cg-fade');
+const elCgImg = $('cg-img');
+const elSkillbar = $('skillbar');
+const elAudioTxt = $('audio-txt');
+let skillBtns = {};
+
+function buildSkillbar() {
+  const host = $('skills');
+  if (!host) return;
+  host.innerHTML = SKILL_ORDER.map((id) => {
+    const s = SKILLS[id];
+    return `<button class="sk" type="button" data-skill="${id}" aria-label="${s.name}">`
+      + `<span class="sk-key">${s.key}</span><span class="sk-name">${s.name}</span>`
+      + `<span class="sk-cd" aria-hidden="true"></span></button>`;
+  }).join('');
+  skillBtns = {};
+  for (const b of host.querySelectorAll('.sk')) {
+    skillBtns[b.dataset.skill] = b;
+    b.addEventListener('click', (e) => { e.preventDefault(); sound && sound.enable(); cast(b.dataset.skill); });
+  }
+}
+
+function zoneInfo(id) { return ROUTE_INFO.find((r) => r.id === id) || ROUTE_INFO[0]; }
+
+function updateHud(force = false) {
+  const seenCount = INSIGHT_DEFS.reduce((n, d) => n + (save.seen[d.id] ? 1 : 0), 0);
+  if (force || elSeen.textContent !== `${seenCount}/6`) elSeen.textContent = `${seenCount}/6`;
+  if (force || elBroken.textContent !== String(stats.broken)) elBroken.textContent = String(stats.broken);
+  const zn = zoneInfo(zone);
+  elZone.textContent = `${zn.ch} · ${zn.name}`;
+  elZone.dataset.zone = zone;
+
+  const ef = `${clamp(player.energy, 0, 100).toFixed(0)}%`;
+  elEnergyFill.style.width = ef;
+  elEnergyNum.textContent = String(Math.round(player.energy));
+  elEnergyFill.classList.toggle('full', player.energy >= 99.5);
+
+  for (const id of SKILL_ORDER) {
+    const b = skillBtns[id]; if (!b) continue;
+    const cd = cds[id] || 0;
+    const cdTxt = cd > 0.05 ? (cd >= 1 ? cd.toFixed(1) : cd.toFixed(1)) : '';
+    const cdEl = b.querySelector('.sk-cd');
+    if (cdEl && cdEl.textContent !== cdTxt) cdEl.textContent = cdTxt;
+    b.classList.toggle('cooling', cd > 0.05);
+    b.classList.toggle('need', id === 'allsword' && player.energy < 99.5);
+  }
+  if (elFps) elFps.textContent = fpsDisplay ? `${Math.round(fpsDisplay)} fps` : '-- fps';
+  elJournal.classList.toggle('show', journalOpen);
+  state.journalOpen = journalOpen;
+  state.paused = paused;
+}
+
+function renderJournal() {
+  if (!elJList) return;
+  const seenCount = INSIGHT_DEFS.reduce((n, d) => n + (save.seen[d.id] ? 1 : 0), 0);
+  elJProg.textContent = `已得 ${seenCount} / ${INSIGHT_DEFS.length}`;
+  elJList.innerHTML = INSIGHT_DEFS.map((d) => {
+    const got = !!save.seen[d.id];
+    return `<div class="j-item ${got ? 'got' : ''}">
+      <div class="j-mark">${got ? '见' : '隐'}</div>
+      <div class="j-body"><div class="j-label">${esc(d.label)}</div><div class="j-text">${got ? esc(d.text) : '尚在云山之中，未曾见到。'}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleJournal(force = null) {
+  journalOpen = force === null ? !journalOpen : !!force;
+  if (journalOpen) renderJournal();
+  updateHud(true);
+  return journalOpen;
+}
+
+function showToast(msg, ms = 1600) {
+  if (!elToast) return;
+  elToast.textContent = msg;
+  elToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => elToast.classList.remove('show'), ms);
+}
+
+function showCard(title, text) {
+  if (!elCard) return;
+  elCardTitle.textContent = title;
+  elCardText.textContent = text;
+  elCard.classList.add('show');
+  clearTimeout(cardTimer);
+  cardTimer = setTimeout(() => elCard.classList.remove('show'), 2800);
+}
+
+function setPrompt(text, action) {
+  promptAction = action || null;
+  if (!text) {
+    elPrompt.classList.remove('show');
+    elPrompt.textContent = '';
+    return;
+  }
+  elPrompt.innerHTML = `<span class="p-key">E</span><span>${esc(text)}</span>`;
+  elPrompt.classList.add('show');
+}
+
+/* ------------------------------------------------------------------ */
+/* 位置 / 相机                                                         */
+/* ------------------------------------------------------------------ */
+function placeAt(p) {
+  player.pos.set(p.x, p.y, p.z);
+  player.yaw = p.yaw || 0;
+  player.pitch = p.pitch == null ? -0.06 : p.pitch;
+  player.speed = 0;
+  player.vy = 0;
+  player.roll = 0;
+  player.turn = 0;
+}
+
+function forwardDir(out = new THREE.Vector3(), withPitch = false) {
+  const cp = withPitch ? Math.cos(player.pitch) : 1;
+  const sp = withPitch ? Math.sin(player.pitch) : 0;
+  return out.set(Math.sin(player.yaw) * cp, sp, -Math.cos(player.yaw) * cp);
+}
+
+function computeCamDesired(outPos, outLook) {
+  const p = player.pos;
+  const cp = Math.cos(player.pitch), sp = Math.sin(player.pitch);
+  const fx = Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+  const dir = new THREE.Vector3(fx * cp, sp, fz * cp);
+  const target = new THREE.Vector3(p.x, p.y + 1.35, p.z);
+  if (player.firstPerson) {
+    outPos.set(p.x + fx * 0.35, p.y + 1.42, p.z + fz * 0.35);
+    outLook.copy(outPos).add(dir);
+  } else {
+    const dist = 8.0;
+    const rx = Math.cos(player.yaw), rz = Math.sin(player.yaw);
+    outPos.set(target.x - dir.x * dist + rx * 1.7, target.y - dir.y * dist + 1.15, target.z - dir.z * dist + rz * 1.7);
+    const th = world.terrain.heightAt(outPos.x, outPos.z) + 1.4;
+    if (outPos.y < th) outPos.y = th;
+    outLook.set(target.x + dir.x * 5.0 + rx * 0.35, target.y + dir.y * 5.0, target.z + dir.z * 5.0 + rz * 0.35);
+  }
+}
+function snapCamera() {
+  computeCamDesired(camPos, camLook);
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
+  camera.updateMatrixWorld();
+}
+
+/* ------------------------------------------------------------------ */
+/* 见闻 / 落地                                                         */
+/* ------------------------------------------------------------------ */
+function pointList() { return world ? world.points : []; }
+function collectPoint(p) {
+  if (!p || save.seen[p.id]) return false;
+  save.seen[p.id] = true;
+  p.root.visible = false;
+  persistSave();
+  sound && sound.collect();
+  showCard(p.label, p.text || '');
+  updateHud(true);
+  setPrompt(null);
+  return true;
+}
+
+function beginLandingCG(force = false) {
+  if (cg.active || !ready) return;
+  if (!force && cg.phase) return;
+  cg.active = true;
+  cg.phase = 'dive';
+  cg.t = 0;
+  cg.navigated = false;
+  const wx = LANDING.x, wz = LANDING.z - 4.5;
+  cg.from.copy(player.pos);
+  cg.to.set(wx, 3.6, wz);
+  if (cg.from.distanceTo(cg.to) > 70) {
+    // debug 调用可能离落点很远：先落到半空，保证俯冲表演合理
+    cg.from.set(wx, 24, wz + 26);
+  }
+  player.yaw = 0; player.pitch = -0.5;
+  player.speed = 0; player.vy = 0;
+  journalOpen = false;
+  setPrompt(null);
+  sound && sound.enable();
+  sound && sound.land();
+  if (!save.routes.includes('backhill')) { save.routes.push('backhill'); persistSave(); }
+  state.cgShown = true;
+}
+
+function goShijing() {
+  if (cg.navigated) return;
+  cg.navigated = true;
+  window.location.href = './shijing.html?from=yujian';
+}
+
+function updateCG(dt) {
+  if (!cg.active) return;
+  cg.t += dt;
+  if (cg.phase === 'dive') {
+    const u = Math.min(1, cg.t / 0.8);
+    const e = u * u * (3 - 2 * u);
+    player.pos.lerpVectors(cg.from, cg.to, e);
+    player.pitch = -0.5 - 0.35 * e;
+    player.yaw = 0;
+    if (u >= 1) {
+      cg.phase = 'fade';
+      cg.t = 0;
+      elCgFade.classList.add('show');
+      state.cgPhase = 'fade';
+    }
+    return;
+  }
+  if (cg.phase === 'fade') {
+    if (cg.t >= 0.4) {
+      cg.phase = 'show';
+      cg.t = 0;
+      save.cgShown = true;
+      persistSave();
+      elCg.classList.add('show');
+      arrivalTitle();
+      state.cgPhase = 'show';
+      state.cgShown = true;
+      sound && sound.land();
+    }
+    return;
+  }
+  if (cg.phase === 'show') {
+    if (cg.t >= 3.0) goShijing();
+  }
+}
+function arrivalTitle() {
+  const kicker = document.querySelector('.cg-kicker');
+  if (kicker) kicker.textContent = '灵墟 · 后山';
+}
+
+/* ------------------------------------------------------------------ */
+/* 瞄准 / 破坏 / 技能                                                   */
+/* ------------------------------------------------------------------ */
+const _aimDir = new THREE.Vector3();
+function aimPoint() {
+  camera.getWorldDirection(_aimDir);
+  const ox = camera.position.x, oy = camera.position.y, oz = camera.position.z;
+  let hit = null;
+  let prevT = 2.5;
+  for (let i = 0; i < 110; i++) {
+    const t = prevT + 1.2;
+    const x = ox + _aimDir.x * t, y = oy + _aimDir.y * t, z = oz + _aimDir.z * t;
+    if (y <= world.terrain.heightAt(x, z)) {
+      // 二分细化
+      let lo = prevT, hi = t;
+      for (let k = 0; k < 6; k++) {
+        const m = (lo + hi) / 2;
+        const mx = ox + _aimDir.x * m, my = oy + _aimDir.y * m, mz = oz + _aimDir.z * m;
+        if (my <= world.terrain.heightAt(mx, mz)) hi = m; else lo = m;
+      }
+      const ht = (lo + hi) / 2;
+      const hx = clamp(ox + _aimDir.x * ht, -HALF_X + 4, HALF_X - 4);
+      const hz = clamp(oz + _aimDir.z * ht, -HALF_Z + 4, HALF_Z - 4);
+      hit = new THREE.Vector3(hx, world.terrain.heightAt(hx, hz), hz);
+      break;
+    }
+    if (t > 110 || y < -25) break;
+    prevT = t;
+  }
+  if (!hit) {
+    const p = clampPoint(player.pos.x + Math.sin(player.yaw) * 22, player.pos.z - Math.cos(player.yaw) * 22);
+    hit = new THREE.Vector3(p.x, world.terrain.heightAt(p.x, p.z), p.z);
+  }
+  return hit;
+}
+const HALF_X = 160, HALF_Z = 100;
+function clampPoint(x, z) {
+  return { x: clamp(x, -HALF_X + 5, HALF_X - 5), z: clamp(z, -HALF_Z + 5, HALF_Z - 5) };
+}
+
+function waterYAt(x, z) {
+  const e = ((x - WATER.x) / WATER.rx) ** 2 + ((z - WATER.z) / WATER.rz) ** 2;
+  if (e >= 1) return null;
+  if (world.terrain.heightAt(x, z) > WATER.y + 0.15) return null;
+  return WATER.y;
+}
+
+function applyEvents(ev, px, py, pz) {
+  if (!ev || !ev.length) return;
+  for (const e of ev) {
+    const b = e.b;
+    const c = b.center;
+    const gy = world.terrain.heightAt(c.x, c.z);
+    if (e.type === 'break') {
+      fx.debrisAt(c.x, Math.max(c.y - 0.4, gy + 0.3), c.z, {
+        count: (b.debris && b.debris.count) || 12, speed: 9, size: (b.debris && b.debris.size) || 0.5, up: 8,
+      });
+      fx.dustAt(c.x, gy, c.z, { count: 10, size: 14, spread: 2.4 });
+      fx.ring(c.x, gy + 0.15, c.z, { r0: 0.6, r1: 5.2, dur: 0.45, alpha: 0.6, color: 0xffe6c0 });
+      if (b.kind === 'chain') { sound.clink(); sound.whoosh(); } else { sound.boom(0.35); sound.clink(); }
+      stats.broken++;
+    } else if (e.type === 'hit') {
+      fx.debrisAt(c.x, c.y, c.z, { count: 4, speed: 5, size: 0.3, up: 5 });
+      sound.clink();
+    } else if (e.type === 'shake') {
+      fx.debrisAt(px, py + 0.6, pz, { count: 6, speed: 6, size: 0.5, up: 7 });
+      fx.dustAt(px, py, pz, { count: 6, size: 15, spread: 2.6 });
+    } else if (e.type === 'crack') {
+      fx.debrisAt(c.x, Math.min(c.y, gy + 4), c.z, { count: 24, speed: 11, size: 0.85, up: 10 });
+      fx.dustAt(c.x, Math.max(gy, py), c.z, { count: 16, size: 22, spread: 4 });
+      fx.flash(c.x, c.y, c.z, { size: 14, dur: 0.4, alpha: 0.8 });
+      fx.ring(c.x, Math.max(gy, py) + 0.2, c.z, { r0: 1, r1: 12, dur: 0.7, alpha: 0.7, color: 0xffd8a0 });
+      sound.boom(1.1); sound.thunder();
+      stats.broken++;
+    }
+  }
+  updateHud(true);
+}
+
+function waterSplash(x, z, r) {
+  const wy = waterYAt(x, z);
+  if (wy === null) return false;
+  fx.ring(x, wy + 0.06, z, { r0: 1, r1: 4 + r * 1.5, dur: 0.9, alpha: 0.85, color: 0xd8f4ff });
+  fx.beam(x, wy, wy + 6 + r * 0.6, z, { w: 0.9 + r * 0.14, dur: 0.55, alpha: 0.85, color: 0xcff2ff });
+  fx.burst(x, wy + 0.4, z, { count: 22, speed: 8, up: 9, size: 5, color: [0.75, 0.92, 1], life: 0.9 });
+  fx.dustAt(x, wy + 0.4, z, { count: 8, size: 14, color: [0.82, 0.9, 0.92], spread: 2.2 });
+  sound.splash();
+  return true;
+}
+
+function terrainImpact(x, z, r, depth, o = {}) {
+  const wx = clamp(x, -HALF_X + 4, HALF_X - 4), wz = clamp(z, -HALF_Z + 4, HALF_Z - 4);
+  const splash = waterYAt(wx, wz) !== null;
+  const gy = world.terrain.heightAt(wx, wz);
+  world.terrain.crater(wx, wz, r, depth, o);
+  world.grass.relevel(wx, wz, r * 1.15);
+  stats.craters++;
+  lastImpact = { x: +wx.toFixed(2), z: +wz.toFixed(2), y: +gy.toFixed(2), r, depth };
+  if (!splash && o.debris !== false) {
+    fx.debrisAt(wx, gy + 0.4, wz, {
+      count: o.debrisCount || Math.min(40, Math.round(6 + r * 1.6)),
+      speed: 6 + r * 0.55, size: o.debrisSize || Math.min(1.0, 0.36 + r * 0.035), up: 5 + r * 0.35,
+    });
+  }
+  if (o.dust !== false) fx.dustAt(wx, gy, wz, { count: o.dustCount || Math.min(22, Math.round(5 + r * 0.8)), size: 5 + r * 0.55, spread: 1.6 + r * 0.28, color: [0.44, 0.41, 0.36] });
+  if (splash) waterSplash(wx, wz, r);
+  return { x: wx, z: wz, y: gy };
+}
+
+function addTemp(obj, dur, update, onDone) {
+  temps.push({ obj, t: 0, dur, update, onDone });
+  return obj;
+}
+function updateTemps(dt) {
+  for (let i = temps.length - 1; i >= 0; i--) {
+    const tp = temps[i];
+    tp.t += dt;
+    const u = Math.min(1, tp.t / tp.dur);
+    try { tp.update && tp.update(u, tp); } catch { /* ignore */ }
+    if (tp.t >= tp.dur) {
+      try { tp.onDone && tp.onDone(tp); } catch { /* ignore */ }
+      if (tp.obj && tp.obj.parent) tp.obj.parent.remove(tp.obj);
+      if (tp.obj && tp.dispose) {
+        tp.obj.traverse && tp.obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+      }
+      temps.splice(i, 1);
+    }
+  }
+}
+
+function sealTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#c9a25a';
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#4a2f14';
+  g.lineWidth = 12;
+  g.strokeRect(16, 16, 224, 224);
+  g.fillStyle = '#3a220e';
+  g.font = 'bold 168px "Noto Serif SC", "Songti SC", serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('印', 128, 138);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function makeSealMesh() {
+  const g = new THREE.Group();
+  const tex = sealTexture();
+  const mat = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.42, metalness: 0.55, emissive: 0x6a4a1a, emissiveIntensity: 0.65 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.8, 7.2), mat);
+  g.add(body);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.8, 3.6), mat);
+  top.position.y = 2.2;
+  g.add(top);
+  const glow = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 16),
+    new THREE.MeshBasicMaterial({ map: fxRingTex(), color: 0xffd890, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }),
+  );
+  glow.rotation.x = -Math.PI / 2;
+  glow.position.y = -1.55;
+  g.add(glow);
+  return g;
+}
+let _ringTex = null;
+function fxRingTex() {
+  if (_ringTex) return _ringTex;
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  const r = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,0)');
+  r.addColorStop(0.7, 'rgba(255,255,255,0.2)');
+  r.addColorStop(0.86, 'rgba(255,255,255,0.95)');
+  r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  _ringTex = new THREE.CanvasTexture(c);
+  _ringTex.colorSpace = THREE.SRGBColorSpace;
+  return _ringTex;
+}
+function makeGiantSwordMesh() {
+  const g = new THREE.Group();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xdff0f4, roughness: 0.22, metalness: 0.88, emissive: 0x6fb4c4, emissiveIntensity: 0.8 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xd8b678, roughness: 0.36, metalness: 0.8, emissive: 0x4a3416, emissiveIntensity: 0.4 });
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(2.4, 26, 0.8), steel);
+  blade.position.y = 13; g.add(blade);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(1.7, 6, 4), steel);
+  tip.position.y = 29; tip.rotation.y = Math.PI / 4; g.add(tip);
+  const guard = new THREE.Mesh(new THREE.BoxGeometry(7.4, 1.2, 1.6), gold);
+  guard.position.y = -0.6; g.add(guard);
+  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 5, 8), new THREE.MeshStandardMaterial({ color: 0x2a1f1a, roughness: 0.8 }));
+  hilt.position.y = -3.8; g.add(hilt);
+  const glow = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 20),
+    new THREE.MeshBasicMaterial({ map: fxRingTex(), color: 0xffe1a6, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }),
+  );
+  glow.rotation.x = -Math.PI / 2; glow.position.y = 6;
+  g.add(glow);
+  return g;
+}
+
+function cast(id) {
+  if (!ready || cg.active) return false;
+  const sk = SKILLS[id];
+  if (!sk) return false;
+  if (cds[id] > 0) return false;
+  if (sk.cost && player.energy < 99.5) { showToast('剑意未满'); return false; }
+  sound && sound.enable();
+  // 冷却与消耗
+  cds[id] = sk.cd;
+  if (sk.cost) player.energy = Math.max(0, player.energy - sk.cost);
+  if (sk.gain) player.energy = Math.min(100, player.energy + sk.gain);
+
+  const aim = aimPoint();
+  const fxDirX = Math.sin(player.yaw), fxDirZ = -Math.cos(player.yaw);
+
+  if (id === 'nine') {
+    cds.nine = 0;
+    const p = aim;
+    const imp = terrainImpact(p.x, p.z, 2.6, 1.2, { tint: 'gold', debrisCount: 5, debrisSize: 0.34, dustCount: 4 });
+    const ev = world.damageAt(p.x, p.y + 1, p.z, 3.4, 2);
+    applyEvents(ev, p.x, p.y, p.z);
+    const from = new THREE.Vector3(player.pos.x + fxDirX * 1.4, player.pos.y + 0.7, player.pos.z + fxDirZ * 1.4);
+    fx.line(from, new THREE.Vector3(p.x, p.y + 1.1, p.z), { w: 0.2, h: 0.2, dur: 0.16, color: 0xdaf4ff });
+    fx.flash(p.x, p.y + 1, p.z, { size: 4.5, dur: 0.2, color: 0xeaf6ff });
+    fx.ring(p.x, p.y + 0.15, p.z, { r0: 0.4, r1: 4.2, dur: 0.34, alpha: 0.7, color: 0xcfeaff });
+    fx.burst(p.x, p.y + 0.6, p.z, { count: 10, speed: 7, size: 4, color: [0.72, 0.9, 1] });
+    sound.slash();
+    void imp;
+    return true;
+  }
+
+  if (id === 'slash') {
+    // 沿玩家面向（或镜头瞄准方向）斩出一条线
+    let dx = aim.x - player.pos.x, dz = aim.z - player.pos.z;
+    let len = Math.hypot(dx, dz);
+    if (len < 6) { dx = fxDirX; dz = fxDirZ; len = 26; }
+    dx /= len; dz /= len;
+    len = clamp(len + 6, 18, 40);
+    const ax = player.pos.x + dx * 2.5, az = player.pos.z + dz * 2.5;
+    const bx = ax + dx * len, bz = az + dz * len;
+    const yAt = (x, z) => world.terrain.heightAt(clamp(x, -HALF_X + 4, HALF_X - 4), clamp(z, -HALF_Z + 4, HALF_Z - 4));
+    const events = [];
+    const steps = 7;
+    for (let i = 0; i < steps; i++) {
+      const u = (i + 0.6) / steps;
+      const x = ax + dx * len * u, z = az + dz * len * u;
+      const gy = terrainImpact(x, z, 1.65, 1.55, { tint: 'gold', debris: i % 2 === 0, debrisCount: 3, debrisSize: 0.3, dustCount: 4 });
+      const ev = world.damageAt(x, gy.y + 1, z, 2.4, 3);
+      events.push(...ev);
+    }
+    // 线性判定：斩断铁链 / 剑碑 / 枯松
+    const evLine = world.damageLine(ax, az, bx, bz, 2.8, 3);
+    applyEvents([...events, ...evLine], bx, yAt(bx, bz), bz);
+    // 视觉刀刃
+    const y0 = yAt(ax, az) + 1.0, y1 = yAt(bx, bz) + 1.2;
+    fx.line(new THREE.Vector3(ax, y0, az), new THREE.Vector3(bx, y1, bz), { w: 0.95, h: 0.95, dur: 0.36, color: 0xd9f6ff });
+    fx.line(new THREE.Vector3(ax, y0 + 0.35, az), new THREE.Vector3(bx, y1 + 0.35, bz), { w: 0.4, h: 0.4, dur: 0.28, color: 0xffffff });
+    fx.flash((ax + bx) / 2, (y0 + y1) / 2 + 0.6, (az + bz) / 2, { size: 8, dur: 0.26, alpha: 0.7, color: 0xd8f4ff });
+    for (let i = 1; i < 5; i++) {
+      const u = i / 5;
+      const x = ax + dx * len * u, z = az + dz * len * u;
+      fx.burst(x, yAt(x, z) + 0.6, z, { count: 4, speed: 5, up: 4, size: 3.4, color: [0.75, 0.92, 1], life: 0.5 });
+    }
+    sound.slash(); sound.whoosh();
+    shakeAmp = Math.max(shakeAmp, 0.35);
+    return true;
+  }
+
+  if (id === 'rain') {
+    const cx = aim.x, cz = aim.z;
+    fx.ring(cx, aim.y + 0.2, cz, { r0: 1, r1: 15, dur: 0.8, alpha: 0.35, color: 0xbfe4ff });
+    sound.rain(); sound.whoosh();
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
+      const rr = Math.sqrt((i + 0.5) / 12) * 13.5;
+      const cp = clampPoint(cx + Math.cos(a) * rr, cz + Math.sin(a) * rr);
+      const delay = 0.12 + Math.random() * 0.72;
+      schedule(delay, () => {
+        const gy = world.terrain.heightAt(cp.x, cp.z);
+        terrainImpact(cp.x, cp.z, 4, 2, { tint: 'cyan', debrisCount: 8, debrisSize: 0.5, dustCount: 6 });
+        const ev = world.damageAt(cp.x, gy + 1, cp.z, 5, 2);
+        applyEvents(ev, cp.x, gy, cp.z);
+        fx.beam(cp.x, gy + 1, gy + 32, cp.z, { w: 0.75, dur: 0.32, alpha: 0.85, color: 0xd6f0ff });
+        fx.rainSword(cp.x, gy + 18, cp.z, { dur: 0.42, alpha: 0.95, color: 0xe2f6ff });
+        fx.flash(cp.x, gy + 1.4, cp.z, { size: 6, dur: 0.22, alpha: 0.8, color: 0xdff4ff });
+        fx.ring(cp.x, gy + 0.18, cp.z, { r0: 0.6, r1: 6, dur: 0.45, alpha: 0.65, color: 0xcfeaff });
+        fx.burst(cp.x, gy + 0.8, cp.z, { count: 8, speed: 7, up: 5, size: 4, color: [0.74, 0.9, 1], life: 0.5 });
+        sound.clink();
+        shakeAmp = Math.max(shakeAmp, 0.2);
+      });
+    }
+    return true;
+  }
+
+  if (id === 'seal') {
+    const tx = aim.x, tz = aim.z, gy = world.terrain.heightAt(tx, tz);
+    const seal = makeSealMesh();
+    const y0 = gy + 62;
+    seal.position.set(tx, y0, tz);
+    scene.add(seal);
+    fx.ring(tx, gy + 0.3, tz, { r0: 4, r1: 14, dur: 0.55, alpha: 0.5, color: 0xffd18a });
+    fx.flash(tx, gy + 3, tz, { size: 12, dur: 0.2, alpha: 0.5, color: 0xffe2b0 });
+    sound.seal(); sound.whoosh();
+    addTemp(seal, 0.55, (u) => {
+      seal.position.set(tx, y0 + (gy + 1.5 - y0) * (u * u), tz);
+      seal.rotation.y = u * 1.6;
+      const sc = 0.8 + u * 0.5;
+      seal.scale.setScalar(sc);
+    }, () => {
+      sealImpact(tx, tz);
+    });
+    return true;
+  }
+
+  if (id === 'allsword') {
+    const tx = aim.x, tz = aim.z, gy = world.terrain.heightAt(tx, tz);
+    const sword = makeGiantSwordMesh();
+    const y0 = gy + 70;
+    sword.position.set(tx, y0, tz);
+    sword.rotation.set(-0.28, 0.4, 0.18);
+    scene.add(sword);
+    fx.ring(tx, gy + 0.3, tz, { r0: 6, r1: 22, dur: 0.6, alpha: 0.55, color: 0xffd9a0 });
+    fx.flash(tx, gy + 8, tz, { size: 20, dur: 0.3, alpha: 0.6, color: 0xffe8c0 });
+    sound.thunder(); sound.whoosh();
+    addTemp(sword, 0.6, (u) => {
+      const e = u * u;
+      sword.position.set(tx, y0 + (gy + 10 - y0) * e, tz);
+      sword.rotation.y = 0.4 + u * 0.8;
+    }, () => {
+      allSwordImpact(tx, tz);
+    });
+    return true;
+  }
+  return false;
+}
+
+function sealImpact(tx, tz) {
+  const gy = world.terrain.heightAt(tx, tz);
+  terrainImpact(tx, tz, 11, 3.5, { tint: 'gold', debrisCount: 30, debrisSize: 0.85, dustCount: 22 });
+  const ev = world.damageAt(tx, gy + 1, tz, 12, 5);
+  applyEvents(ev, tx, gy + 1, tz);
+  fx.flash(tx, gy + 4, tz, { size: 26, dur: 0.42, alpha: 0.95, color: 0xffe6b8 });
+  fx.ring(tx, gy + 0.3, tz, { r0: 2, r1: 20, dur: 0.75, alpha: 0.9, color: 0xffd79a });
+  fx.ring(tx, gy + 0.45, tz, { r0: 1, r1: 12, dur: 0.55, alpha: 0.7, color: 0xffffff });
+  fx.beam(tx, gy + 1, gy + 18, tz, { w: 2.2, dur: 0.42, alpha: 0.6, color: 0xffe0a8 });
+  fx.burst(tx, gy + 1.5, tz, { count: 28, speed: 16, up: 10, size: 4.2, color: [1, 0.82, 0.5], life: 0.9 });
+  fx.burst(tx, gy + 1.2, tz, { count: 12, speed: 9, up: 5, size: 3, color: [1, 0.95, 0.8], life: 0.6 });
+  sound.boom(1.5);
+  shakeAmp = Math.max(shakeAmp, 1.8);
+  persistSave();
+}
+
+function allSwordImpact(tx, tz) {
+  const gy = world.terrain.heightAt(tx, tz);
+  terrainImpact(tx, tz, 16, 5, { tint: 'gold', debrisCount: 40, debrisSize: 1.0, dustCount: 28 });
+  // 裂谷：沿剑劈方向延伸
+  const dx = Math.sin(player.yaw), dz = -Math.cos(player.yaw);
+  for (let i = 1; i <= 3; i++) {
+    const x = tx + dx * i * 5.2, z = tz + dz * i * 5.2;
+    terrainImpact(x, z, 6.2 - i * 0.8, 3.2 - i * 0.45, { tint: 'gold', debris: i < 3, debrisCount: 12, dustCount: 10 });
+  }
+  const ev = world.damageAt(tx, gy + 1, tz, 18, 10);
+  applyEvents(ev, tx, gy + 1, tz);
+  fx.flash(tx, gy + 6, tz, { size: 38, dur: 0.5, alpha: 1, color: 0xfff0d0 });
+  fx.ring(tx, gy + 0.35, tz, { r0: 3, r1: 30, dur: 0.95, alpha: 1, color: 0xffd9a0 });
+  fx.ring(tx, gy + 0.5, tz, { r0: 2, r1: 18, dur: 0.7, alpha: 0.8, color: 0xffffff });
+  fx.beam(tx, gy + 2, gy + 44, tz, { w: 4.2, dur: 0.55, alpha: 0.85, color: 0xffedc8 });
+  fx.beam(tx, gy + 2, gy + 30, tz, { w: 1.6, dur: 0.4, alpha: 0.9, color: 0xffffff });
+  fx.burst(tx, gy + 2, tz, { count: 42, speed: 22, up: 14, size: 4.6, color: [1, 0.84, 0.55], life: 1.1 });
+  fx.burst(tx, gy + 1, tz, { count: 18, speed: 12, up: 19, size: 3.4, color: [1, 0.97, 0.86], life: 0.9 });
+  sound.thunder(); sound.boom(1.8);
+  shakeAmp = Math.max(shakeAmp, 2.6);
+  persistSave();
+}
+
+function schedule(delay, fn) { pending.push({ t: elapsed + delay, fn }); }
+function updatePending() {
+  for (let i = pending.length - 1; i >= 0; i--) {
+    if (elapsed >= pending[i].t) {
+      const fn = pending[i].fn;
+      pending.splice(i, 1);
+      try { fn(); } catch (e) { console.warn('[yujian] scheduled failed', e); }
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 交互                                                                */
+/* ------------------------------------------------------------------ */
+function interact() {
+  if (cg.active || !ready) return false;
+  sound && sound.enable();
+  if (nearPoint) return collectPoint(nearPoint);
+  if (nearLanding) { beginLandingCG(); return true; }
+  return false;
+}
+function toggleFirstPerson() {
+  player.firstPerson = !player.firstPerson;
+  hero.root.visible = !player.firstPerson;
+  showToast(player.firstPerson ? '第一人称观景 · V 切回' : '第三人称御剑 · V 切第一人称');
+  snapCamera();
+  return player.firstPerson;
+}
+
+/* ------------------------------------------------------------------ */
+/* 输入                                                                */
+/* ------------------------------------------------------------------ */
+function pointerDown(e) {
+  sound && sound.enable();
+  if (cg.active) { if (cg.phase === 'show') goShijing(); return; }
+  const t = e.target;
+  if (t && t.closest && (t.closest('button') || t.closest('a') || t.closest('#journal'))) return;
+  if (e.pointerType === 'mouse' && e.button === 2) { cast('slash'); return; }
+  drag.active = true;
+  drag.id = e.pointerId;
+  drag.x = e.clientX; drag.y = e.clientY;
+  drag.moved = 0; drag.startedAt = performance.now();
+  drag.button = e.button;
+  try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+}
+const drag = { active: false, id: -1, x: 0, y: 0, moved: 0, startedAt: 0, button: 0 };
+function pointerMove(e) {
+  if (!drag.active || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.x = e.clientX; drag.y = e.clientY;
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  const sens = e.pointerType === 'touch' ? 0.0042 : 0.0026;
+  player.yaw += dx * sens;
+  player.pitch = clamp(player.pitch - dy * sens * 0.82, -0.95, 0.72);
+}
+function pointerUp(e) {
+  if (!drag.active || e.pointerId !== drag.id) return;
+  const wasDrag = drag.moved > 6;
+  const dur = performance.now() - drag.startedAt;
+  drag.active = false;
+  drag.id = -1;
+  if (cg.active) { if (cg.phase === 'show') goShijing(); return; }
+  if (!wasDrag && dur < 450 && e.pointerType === 'mouse' && drag.button === 0) cast('nine');
+}
+function onKeyDown(e) {
+  if (cg.active) {
+    if (cg.phase === 'show') { e.preventDefault(); goShijing(); }
+    return;
+  }
+  const code = e.code;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
+  if (e.repeat) { return; }
+  sound && sound.enable();
+  keys.add(code);
+  if (code === 'Digit1') cast('nine');
+  else if (code === 'Digit2') cast('slash');
+  else if (code === 'Digit3') cast('rain');
+  else if (code === 'Digit4') cast('seal');
+  else if (code === 'Digit5') cast('allsword');
+  else if (code === 'KeyE') interact();
+  else if (code === 'KeyJ') { toggleJournal(); }
+  else if (code === 'KeyV') toggleFirstPerson();
+  else if (code === 'Escape') {
+    if (journalOpen) toggleJournal(false);
+  } else if (code === 'KeyR' && e.shiftKey) {
+    resetAll();
+  }
+}
+function onKeyUp(e) { keys.delete(e.code); }
+
+/* ------------------------------------------------------------------ */
+/* 主循环                                                              */
+/* ------------------------------------------------------------------ */
+function updateMovement(dt) {
+  if (!ready) return;
+  if (cg.active) return;
+  if (journalOpen) {
+    player.speed *= Math.exp(-6 * dt);
+    player.turn = 0;
+    return;
+  }
+  const W = keys.has('KeyW') || keys.has('ArrowUp');
+  const S = keys.has('KeyS') || keys.has('ArrowDown');
+  const A = keys.has('KeyA') || keys.has('ArrowLeft');
+  const D = keys.has('KeyD') || keys.has('ArrowRight');
+  const Space = keys.has('Space');
+  const C = keys.has('KeyC');
+  const Shift = keys.has('ShiftLeft') || keys.has('ShiftRight');
+
+  // 转向：A/D 左右转（同时轻微横移）
+  const turnIn = (D ? 1 : 0) - (A ? 1 : 0);
+  player.turn += (turnIn - player.turn) * Math.min(1, dt * 8);
+  player.yaw += turnIn * 1.65 * dt;
+  player.roll += (-turnIn * 0.34 - player.roll) * Math.min(1, dt * 6);
+
+  // 冲刺 + 剑意消耗
+  const wantSprint = Shift && player.energy > 0.5 && !S;
+  player.sprint = wantSprint;
+  if (player.sprint) player.energy = Math.max(0, player.energy - 22 * dt);
+  else player.energy = Math.min(100, player.energy + 7 * dt);
+
+  // 前进 / 减速 / 冲刺
+  let target = 0;
+  if (player.sprint) target = 38;
+  else if (W) target = 21;
+  else if (S) target = -7;
+  const acc = target - player.speed;
+  player.speed += acc * Math.min(1, dt * 3.2);
+  if (Math.abs(player.speed) < 0.02) player.speed = 0;
+
+  // 升降
+  const vyTarget = (Space ? 11 : 0) - (C ? 11 : 0);
+  player.vy += (vyTarget - player.vy) * Math.min(1, dt * 5);
+  if (Math.abs(player.vy) < 0.02) player.vy = 0;
+
+  const fwdX = Math.sin(player.yaw), fwdZ = -Math.cos(player.yaw);
+  const strafe = turnIn * 0.25 * Math.max(0, Math.abs(player.speed));
+  player.pos.x += (fwdX * player.speed + Math.cos(player.yaw) * strafe) * dt;
+  player.pos.z += (fwdZ * player.speed + Math.sin(player.yaw) * strafe) * dt;
+  player.pos.y += player.vy * dt;
+
+  // 边界 + 贴地
+  player.pos.x = clamp(player.pos.x, -HALF_X + 5, HALF_X - 5);
+  player.pos.z = clamp(player.pos.z, -HALF_Z + 5, HALF_Z - 5);
+  const ground = world.terrain.heightAt(player.pos.x, player.pos.z);
+  const minY = Math.max(ground, WATER.y) + 1.35;
+  if (player.pos.y < minY) {
+    if (player.pos.y < minY - 0.6) { fx.dustAt(player.pos.x, minY, player.pos.z, { count: 4, size: 10 }); }
+    player.pos.y = minY;
+    if (player.vy < 0) player.vy = 0;
+  }
+  if (player.pos.y > 92) { player.pos.y = 92; player.vy = Math.min(0, player.vy); }
+
+  // 相机跟随
+  const dz = player.pos.z;
+  const nz = dz > 40 ? 'gate' : dz > -22 ? 'sword' : 'backhill';
+  if (nz !== zone) {
+    zone = nz;
+    if (!save.routes.includes(zone)) { save.routes.push(zone); persistSave(); }
+    state.zone = zone;
+    updateHud(true);
+  }
+}
+
+function updateCooldowns(dt) {
+  for (const id of SKILL_ORDER) {
+    if (cds[id] > 0) cds[id] = Math.max(0, cds[id] - dt);
+  }
+}
+
+function updateInteraction() {
+  if (!ready || cg.active) { setPrompt(null); nearPoint = null; nearLanding = false; return; }
+  let best = null, bestD = 999;
+  for (const p of pointList()) {
+    if (save.seen[p.id]) continue;
+    const dx = p.pos.x - player.pos.x, dy = p.pos.y - player.pos.y, dz = p.pos.z - player.pos.z;
+    const hd = Math.hypot(dx, dz);
+    if (hd < 6.6 && Math.abs(dy) < 12 && hd < bestD) { best = p; bestD = hd; }
+  }
+  nearPoint = best;
+  const ldx = LANDING.x - player.pos.x, ldz = LANDING.z - player.pos.z;
+  const ld = Math.hypot(ldx, ldz);
+  state.landingDist = ld;
+  nearLanding = ld < LANDING.r;
+  if (best) setPrompt(`收集见闻 · ${best.label}`, () => collectPoint(best));
+  else if (nearLanding) setPrompt('落地 · 进后山秘境', () => beginLandingCG());
+  else setPrompt(null);
+}
+
+function updateCamera(dt) {
+  let desiredPos = new THREE.Vector3(), desiredLook = new THREE.Vector3();
+  if (cg.active && cg.phase === 'dive') {
+    // 俯冲镜头：拉远一点看人物坠向落点
+    computeCamDesired(desiredPos, desiredLook);
+    camPos.lerp(desiredPos, 1 - Math.exp(-dt * 7));
+    camera.position.copy(camPos);
+    camera.lookAt(camLook.lerp(desiredLook, 1 - Math.exp(-dt * 7)));
+  } else if (cg.active) {
+    return;
+  } else {
+    computeCamDesired(desiredPos, desiredLook);
+    const k = 1 - Math.exp(-dt * 7.5);
+    camPos.lerp(desiredPos, k);
+    camLook.lerp(desiredLook, k);
+    camera.position.copy(camPos);
+    camera.lookAt(camLook);
+  }
+  if (shakeAmp > 0.002) {
+    const s = shakeAmp * 0.18;
+    camera.position.x += (Math.random() - 0.5) * s;
+    camera.position.y += (Math.random() - 0.5) * s * 0.7;
+    camera.position.z += (Math.random() - 0.5) * s;
+    camera.rotation.z += (Math.random() - 0.5) * shakeAmp * 0.012;
+    shakeAmp = Math.max(0, shakeAmp - dt * 4.2);
+  }
+  camera.updateMatrixWorld();
+}
+
+function syncState() {
+  if (!world) return;
+  state.ready = ready;
+  state.zone = zone;
+  state.pos[0] = +player.pos.x.toFixed(2);
+  state.pos[1] = +player.pos.y.toFixed(2);
+  state.pos[2] = +player.pos.z.toFixed(2);
+  state.yaw = +player.yaw.toFixed(3);
+  state.pitch = +player.pitch.toFixed(3);
+  state.speed = +player.speed.toFixed(2);
+  state.energy = +player.energy.toFixed(1);
+  state.sprinting = player.sprint;
+  state.firstPerson = player.firstPerson;
+  for (const id of SKILL_ORDER) state.cooldowns[id] = +cds[id].toFixed(2);
+  state.destroyed = stats.craters;
+  state.broken = stats.broken;
+  state.breakablesTotal = world.breakables.length;
+  state.breakablesAlive = world.breakables.reduce((n, b) => n + (b.alive ? 1 : 0), 0);
+  state.seen = { ...save.seen };
+  state.seenCount = INSIGHT_DEFS.reduce((n, d) => n + (save.seen[d.id] ? 1 : 0), 0);
+  state.cgShown = !!save.cgShown;
+  state.cgPhase = cg.phase;
+  state.lastImpact = lastImpact ? { ...lastImpact } : null;
+  state.fps = +fpsCurrent.toFixed(1);
+  state.loadMs = loadMs;
+  if (window.__yujian) { window.__yujian.fps = +fpsCurrent.toFixed(1); }
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!lastT) lastT = now;
+  let rawDt = (now - lastT) / 1000;
+  lastT = now;
+  if (!(rawDt > 0)) rawDt = 0.016;
+  rawFps = 1 / Math.min(1, rawDt);
+  fpsEma = fpsEma * 0.9 + rawFps * 0.1;
+  if (!fpsWinStart) fpsWinStart = now;
+  fpsFrames++;
+  if (now - fpsWinStart >= 420) {
+    fpsCurrent = (fpsFrames * 1000) / (now - fpsWinStart);
+    fpsFrames = 0;
+    fpsWinStart = now;
+  }
+  const dt = Math.min(0.05, rawDt);
+  elapsed += dt;
+  if (!ready) return;
+  if (!paused) {
+    if (cg.active) updateCG(dt);
+    else {
+      updateMovement(dt);
+      updateCooldowns(dt);
+    }
+    hero.update(dt, elapsed, {
+      pos: player.pos, yaw: player.yaw, pitch: player.pitch, roll: player.roll,
+      speed: player.speed, sprint: player.sprint,
+      trailOn: player.sprint || Math.abs(player.speed) > 3,
+      trailColor: player.sprint ? 'gold' : null,
+      turn: player.turn,
+    });
+    if (player.firstPerson) hero.root.visible = false;
+    world.update(dt, elapsed, camera, player.pos);
+    fx.update(dt, camera);
+    updateTemps(dt);
+    updatePending();
+    updateCamera(dt);
+    updateInteraction();
+  }
+  // 阴影图按角色移动节流刷新（静止/缓冲时不重画 1024 阴影图）
+  if (shadowOn) {
+    if (player.pos.distanceToSquared(lastShadowPos) > 6.25) {
+      lastShadowPos.copy(player.pos);
+      renderer.shadowMap.needsUpdate = true;
+    }
+  }
+  renderer.render(scene, camera);
+
+  // HUD（每 0.45s 采样一次 fps 显示；冷却/剑意实时）
+  updateHud();
+  fpsDisplay = fpsCurrent;
+  syncState();
+}
+
+/* ------------------------------------------------------------------ */
+/* 重置 / 调试 API                                                     */
+/* ------------------------------------------------------------------ */
+function resetAll() {
+  if (!world) return false;
+  world.resetWorld();
+  stats.broken = 0; stats.craters = 0;
+  for (const id of SKILL_ORDER) cds[id] = 0;
+  pending.length = 0;
+  for (const tp of temps) { if (tp.obj && tp.obj.parent) tp.obj.parent.remove(tp.obj); }
+  temps.length = 0;
+  player.energy = 100;
+  player.firstPerson = false;
+  hero.root.visible = true;
+  cg.active = false; cg.phase = ''; cg.t = 0; cg.navigated = false;
+  elCg.classList.remove('show');
+  elCgFade.classList.remove('show');
+  for (const p of pointList()) p.root.visible = !save.seen[p.id];
+  journalOpen = false;
+  zone = 'gate';
+  placeAt(world.spawn);
+  snapCamera();
+  updateHud(true);
+  renderJournal();
+  syncState();
+  showToast('一程重开');
+  return true;
+}
+
+const debug = {
+  ready: false,
+  state,
+  fps: 60,
+  _scene: null,
+  _world: null,
+  _renderer: null,
+  teleport(z) {
+    if (!world) return null;
+    const key = (z === 'sword' || z === 'backhill' || z === 'gate') ? z : 'gate';
+    const t = world.teleports[key];
+    if (!t) return null;
+    placeAt(t);
+    zone = key;
+    if (!save.routes.includes(key)) { save.routes.push(key); persistSave(); }
+    cg.active = false; cg.phase = '';
+    elCg.classList.remove('show');
+    elCgFade.classList.remove('show');
+    snapCamera();
+    updateHud(true);
+    syncState();
+    return { zone, pos: state.pos };
+  },
+  cast(skill) {
+    if (skill === 'allsword' && player.energy < 99.5) player.energy = 100;
+    return cast(skill);
+  },
+  spot(id) {
+    const p = pointList().find((q) => q.id === id);
+    if (!p) return false;
+    if (!save.seen[id]) collectPoint(p);
+    syncState();
+    return true;
+  },
+  landNow() {
+    if (!world) return false;
+    const d = Math.hypot(player.pos.x - LANDING.x, player.pos.z - LANDING.z);
+    if (d > 40) { placeAt({ x: 0, y: 13, z: -18, yaw: 0, pitch: -0.2 }); snapCamera(); }
+    beginLandingCG(true);
+    return true;
+  },
+  reset() { return resetAll(); },
+  firstPerson(v) { if (!!v !== player.firstPerson) toggleFirstPerson(); return player.firstPerson; },
+  pause(v) { paused = !!v; return paused; },
+  journal(v) { return toggleJournal(v == null ? !journalOpen : !!v); },
+  interact() { return interact(); },
+  setEnergy(v) { player.energy = clamp(Number(v) || 0, 0, 100); return player.energy; },
+  look(yaw, pitch) {
+    if (yaw != null && Number.isFinite(Number(yaw))) player.yaw = Number(yaw);
+    if (pitch != null && Number.isFinite(Number(pitch))) player.pitch = clamp(Number(pitch), -0.95, 0.72);
+    snapCamera();
+    return { yaw: +player.yaw.toFixed(3), pitch: +player.pitch.toFixed(3) };
+  },
+  sim(seconds, opts = {}) {
+    // 无头测试用：以固定步长推进运动/冷却（不渲染），返回状态摘要
+    const steps = Math.max(1, Math.round((Number(seconds) || 1) * 30));
+    for (let i = 0; i < steps; i++) {
+      elapsed += 1 / 30;
+      if (cg.active) {
+        updateCG(1 / 30);
+      } else {
+        if (opts.keys) { for (const k of opts.keys) keys.add(k); }
+        updateMovement(1 / 30);
+        updateCooldowns(1 / 30);
+      }
+      hero.update(1 / 30, elapsed, { pos: player.pos, yaw: player.yaw, pitch: player.pitch, roll: player.roll, speed: player.speed, sprint: player.sprint });
+      world.update(1 / 30, elapsed, camera, player.pos);
+      fx.update(1 / 30, camera);
+      updateTemps(1 / 30);
+      updatePending();
+      updateCamera(1 / 30);
+      updateInteraction();
+    }
+    if (opts.keys) { for (const k of opts.keys) keys.delete(k); }
+    updateHud(true);
+    syncState();
+    return { zone, pos: player.pos.toArray().map((v) => +v.toFixed(2)), energy: +player.energy.toFixed(1) };
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* 事件绑定 / 启动                                                     */
+/* ------------------------------------------------------------------ */
+function bindUI() {
+  buildSkillbar();
+  $('btn-journal')?.addEventListener('click', () => { toggleJournal(); });
+  $('btn-journal-close')?.addEventListener('click', () => toggleJournal(false));
+  $('btn-audio')?.addEventListener('click', () => {
+    sound && sound.enable();
+    const on = sound ? sound.toggle() : false;
+    if (elAudioTxt) elAudioTxt.textContent = on ? '开' : '关';
+    $('btn-audio')?.classList.toggle('on', on);
+  });
+  $('btn-restart')?.addEventListener('click', () => resetAll());
+  elPrompt?.addEventListener('click', (e) => { e.preventDefault(); interact(); });
+  elCg?.addEventListener('click', () => { if (cg.phase === 'show') goShijing(); });
+  elJournal?.addEventListener('click', (e) => { if (e.target === elJournal) toggleJournal(false); });
+  const cgImg = elCgImg;
+  if (cgImg) {
+    cgImg.addEventListener('error', () => { cgImg.style.display = 'none'; });
+    if (cgImg.complete && cgImg.naturalWidth === 0) cgImg.style.display = 'none';
+  }
+  canvas.addEventListener('pointerdown', pointerDown);
+  window.addEventListener('pointermove', pointerMove);
+  window.addEventListener('pointerup', pointerUp);
+  window.addEventListener('pointercancel', pointerUp);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', () => keys.clear());
+  window.addEventListener('resize', onResize);
+  window.addEventListener('pagehide', persistSave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) persistSave(); });
+}
+function onResize() {
+  if (!renderer || !camera) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  isMobile = w <= 760 || COARSE;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1, h);
+  camera.updateProjectionMatrix();
+}
+
+function boot() {
+  if (!world || !renderer) return;
+  bindUI();
+  window.__yujian = debug;
+  debug._scene = scene;
+  debug._world = world;
+  debug._renderer = renderer;
+  placeAt(world.spawn);
+  snapCamera();
+  // 已收集的见闻光点不再显示
+  for (const p of pointList()) p.root.visible = !save.seen[p.id];
+  if (!save.routes.includes('gate')) { save.routes.push('gate'); persistSave(); }
+  zone = 'gate';
+  renderJournal();
+  updateHud(true);
+  ready = true;
+  debug.ready = true;
+  state.ready = true;
+  debug.buildMs = Math.round(performance.now() - BOOT_AT);
+  state.buildMs = debug.buildMs;
+  requestAnimationFrame((t) => {
+    lastT = t;
+    frame(t);
+    loadMs = Math.round(performance.now() - BOOT_AT);
+    state.loadMs = loadMs;
+    debug.loadMs = loadMs;
+    elLoading?.classList.add('done');
+    state.fps = +fpsEma.toFixed(1);
+    state.breakablesTotal = world.breakables.length;
+  });
+}
+
+if (world) {
+  booted = true;
+  boot();
+}
+window.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  showToast('WebGL 上下文丢失，请刷新页面', 4000);
+}, false);
+void booted;
