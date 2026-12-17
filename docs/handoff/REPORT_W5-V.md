@@ -98,4 +98,13 @@
 
 ## 8. 交付记录
 
-（推送后回填，见下）
+- 分支：`deliver/W5-V`（基于基线 `8f0f71f643269f501ea1596ce850d59bf607dc28`，只新增本报告与 `docs/review/W5/shots/` 114 张截图，未改源码）
+- 本地 `git rev-parse HEAD`（报告+截图提交）：`91f1e4760679ac248cc657a474fd42dc281f1cfc`
+- `git ls-remote origin refs/heads/deliver/W5-V` 原始输出（push 后核对）：
+
+```text
+91f1e4760679ac248cc657a474fd42dc281f1cfc	refs/heads/deliver/W5-V
+```
+
+- 说明：上表为「报告+截图」提交 `91f1e47` 的推送核对；之后仅回填本节交付记录形成一次 docs 提交，源码与截图内容不变。
+
