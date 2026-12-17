@@ -128,10 +128,10 @@ docs/handoff/review/W5-playtest/README.md lines 155 chars 4069
 
 - 分支：`deliver/P-21`
 - 基线：`main` = `5e6c969`（已合入本分支；远端旧头 `2b10cec` 为 W4 文档，内容已在 main；未 force-push）
-- 本地 HEAD：见 §6.2 回填
+- 本地 HEAD（交付提交）：`8a637aa22fceb33cbfee7974e184e422c63c2906`
 - 推送目标：`origin` 的 `deliver/P-21`（不推 `main`）
-- 推送结果：见 §6.2 回填
-- 若遇 403：按 §5 规则停手，不重试；改交 `git bundle` + `git ls-remote` 证据（见 §6.2）
+- 推送结果：**成功**（`2b10cec..8a637aa  deliver/P-21 -> deliver/P-21`）；`ls-remote` 实测见 §6.2
+- 若遇 403：按 §5 规则停手，不重试；改交 `git bundle` + `git ls-remote` 证据（本次未遇 403）
 
 ### 6.1 交付文件清单
 
@@ -141,11 +141,21 @@ docs/handoff/review/W5-playtest/README.md
 docs/handoff/REPORT_P-21.md
 ```
 
-### 6.2 推送与 ls-remote 证据（提交后回填）
+### 6.2 推送与 ls-remote 证据（实测原始输出）
 
 ```text
-（待提交/推送后回填：git rev-parse HEAD、git ls-remote origin refs/heads/deliver/P-21、git bundle 路径）
+$ git push origin deliver/P-21
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   2b10cec..8a637aa  deliver/P-21 -> deliver/P-21
+
+$ git ls-remote origin refs/heads/deliver/P-21
+8a637aa22fceb33cbfee7974e184e422c63c2906	refs/heads/deliver/P-21
+
+$ git rev-parse HEAD
+8a637aa22fceb33cbfee7974e184e422c63c2906
 ```
+
+> 说明：上表为交付提交 `8a637aa` 推送后的实测输出；本报告 §6 的回填更新会形成紧随其后的提交并推送到同一分支，最终 HEAD 以再次执行 `git ls-remote origin refs/heads/deliver/P-21` 为准。未遇 403，未创建 bundle；未 force-push、未推 `main`。
 
 ---
 
