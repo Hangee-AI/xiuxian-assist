@@ -1,0 +1,551 @@
+{
+ "label": "after",
+ "base": "http://127.0.0.1:8816",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "panels": [
+  {
+   "panelPid": "bio",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.bs",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-bio-self"
+  },
+  {
+   "panelPid": "bio",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.bag-slot",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-bio-bag"
+  },
+  {
+   "panelPid": "mind",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-mind"
+  },
+  {
+   "panelPid": "ledger",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel-text",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-ledger"
+  },
+  {
+   "panelPid": "guide",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "BUTTON.btn",
+   "goSteals": false,
+   "intersectingPanelControls": [
+    {
+     "text": "带我去",
+     "rect": {
+      "l": 272.5,
+      "t": 614.1,
+      "w": 80.7,
+      "h": 40
+     },
+     "centerTop": "BUTTON.btn"
+    }
+   ],
+   "state": "panel-guide"
+  },
+  {
+   "panelPid": "codex",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel-text",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-codex"
+  },
+  {
+   "panelPid": "achievements",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.ach-row",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-achievements"
+  },
+  {
+   "panelPid": "archive",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.bio-sec",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-archive"
+  },
+  {
+   "panelPid": "world",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel-text",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-world"
+  },
+  {
+   "panelPid": "folk",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel-text",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-folk"
+  },
+  {
+   "panelPid": "sect",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.bio-sec",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-sect"
+  },
+  {
+   "panelPid": "mount",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-mount"
+  },
+  {
+   "panelPid": "alchemy",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.alch-recipe",
+   "goSteals": false,
+   "intersectingPanelControls": [
+    {
+     "text": "选这方 · 看火候",
+     "rect": {
+      "l": 215.2,
+      "t": 604.2,
+      "w": 126,
+      "h": 44
+     },
+     "centerTop": "BUTTON.btn"
+    }
+   ],
+   "state": "panel-alchemy"
+  },
+  {
+   "panelPid": "fu",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.alch-recipe",
+   "goSteals": false,
+   "intersectingPanelControls": [
+    {
+     "text": "缺料",
+     "rect": {
+      "l": 285.3,
+      "t": 653.5,
+      "w": 55.8,
+      "h": 44
+     },
+     "centerTop": "BUTTON.btn"
+    }
+   ],
+   "state": "panel-fu"
+  },
+  {
+   "panelPid": "zhen",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "#panel-root",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-zhen"
+  },
+  {
+   "panelPid": "library",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.panel",
+   "goSteals": false,
+   "intersectingPanelControls": [
+    {
+     "text": "只抄一页（一年，涨一点道行，不涨悟）",
+     "rect": {
+      "l": 52.6,
+      "t": 608.7,
+      "w": 292.8,
+      "h": 62
+     },
+     "centerTop": "#onepage"
+    }
+   ],
+   "state": "panel-library"
+  },
+  {
+   "panelPid": "shop",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "DIV.craft-row",
+   "goSteals": false,
+   "intersectingPanelControls": [
+    {
+     "text": "钱不够",
+     "rect": {
+      "l": 270.5,
+      "t": 653.4,
+      "w": 82.7,
+      "h": 40
+     },
+     "centerTop": "BUTTON.btn"
+    }
+   ],
+   "state": "panel-shop"
+  },
+  {
+   "panelPid": "saves",
+   "dock": {
+    "opacity": "0",
+    "pointerEvents": "none",
+    "zIndex": "10"
+   },
+   "panelRoot": {
+    "zIndex": "9",
+    "display": "flex"
+   },
+   "go": {
+    "hidden": false,
+    "opacity": "1",
+    "pointerEvents": "none",
+    "rect": {
+     "l": 324.2,
+     "t": 617.1,
+     "w": 44,
+     "h": 44
+    }
+   },
+   "topAtGoCenter": "P.sv-text",
+   "goSteals": false,
+   "intersectingPanelControls": [],
+   "state": "panel-saves"
+  }
+ ]
+}

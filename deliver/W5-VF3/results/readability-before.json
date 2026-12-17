@@ -1,0 +1,1137 @@
+{
+ "label": "before",
+ "viewports": {
+  "390x844": {
+   "card": {
+    "w": 370,
+    "h": 759.6,
+    "cls": "panel ev-panel ev-enter lx-card sig"
+   },
+   "body": {
+    "fs": 17,
+    "lh": 32.3,
+    "lhRatio": 1.9,
+    "color": "rgba(242, 232, 213, 0.88)",
+    "maxWidth": "612px",
+    "textWidth": 334
+   },
+   "opts": [
+    {
+     "w": 334,
+     "h": 74.8
+    },
+    {
+     "w": 334,
+     "h": 52
+    }
+   ],
+   "minFontSize": 10,
+   "minBodyFontSize": 17,
+   "bodyContrast": [
+    12.31
+   ],
+   "fontsBelow13": [
+    10,
+    11
+   ],
+   "itemsBelow13Count": 4,
+   "contrastBelow45Count": 4,
+   "contrastBelow45Groups": [
+    {
+     "role": "opt_num",
+     "fs": 11,
+     "lhRatio": 1,
+     "contrast": 2.54,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "count": 1,
+     "samples": [
+      "2"
+     ]
+    },
+    {
+     "role": "opt_num",
+     "fs": 11,
+     "lhRatio": 1,
+     "contrast": 2.6,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "count": 1,
+     "samples": [
+      "1"
+     ]
+    },
+    {
+     "role": "age",
+     "fs": 13,
+     "lhRatio": null,
+     "contrast": 4.02,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "count": 1,
+     "samples": [
+      "十六岁"
+     ]
+    },
+    {
+     "role": "tail",
+     "fs": 13,
+     "lhRatio": 1.8,
+     "contrast": 4.04,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "count": 1,
+     "samples": [
+      "你没跟任何人提起这件事。因为年轻，你以为是件小事。"
+     ]
+    },
+    {
+     "role": "chip",
+     "fs": 13,
+     "lhRatio": 1.45,
+     "contrast": 4.66,
+     "color": "rgba(242, 232, 213, 0.52)",
+     "count": 1,
+     "samples": [
+      "记一笔账 · 陈执事 亲疏 +4"
+     ]
+    },
+    {
+     "role": "other",
+     "fs": 10,
+     "lhRatio": null,
+     "contrast": 5.78,
+     "color": "rgba(242, 223, 178, 0.6)",
+     "count": 1,
+     "samples": [
+      "丹房"
+     ]
+    },
+    {
+     "role": "opt_num",
+     "fs": 11,
+     "lhRatio": null,
+     "contrast": 6.2,
+     "color": "rgba(232, 201, 138, 0.72)",
+     "count": 1,
+     "samples": [
+      "路上"
+     ]
+    },
+    {
+     "role": "tail",
+     "fs": 13,
+     "lhRatio": 1.8,
+     "contrast": 8.64,
+     "color": "rgb(201, 168, 106)",
+     "count": 1,
+     "samples": [
+      "沙漏从这一年走起：耽搁一分钟，这一世就少一年。"
+     ]
+    },
+    {
+     "role": "body",
+     "fs": 17,
+     "lhRatio": 1.9,
+     "contrast": 12.31,
+     "color": "rgba(242, 232, 213, 0.88)",
+     "count": 1,
+     "samples": [
+      "你被药气呛得咳了一声。陈执事没抬头，从炉边端过一碗黑药，说：喝了。你问多"
+     ]
+    },
+    {
+     "role": "opt_text",
+     "fs": 16,
+     "lhRatio": 1.45,
+     "contrast": 13.47,
+     "color": "rgb(242, 232, 213)",
+     "count": 1,
+     "samples": [
+      "端起来喝了（欠一碗药钱）"
+     ]
+    },
+    {
+     "role": "title",
+     "fs": 23,
+     "lhRatio": 1.3,
+     "contrast": 15.5,
+     "color": "rgb(248, 236, 210)",
+     "count": 1,
+     "samples": [
+      "炉边那碗药"
+     ]
+    },
+    {
+     "role": "opt_text",
+     "fs": 16,
+     "lhRatio": 1.45,
+     "contrast": 15.86,
+     "color": "rgb(242, 232, 213)",
+     "count": 1,
+     "samples": [
+      "说不必，我自己熬"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "tag": "span",
+     "cls": "",
+     "role": "other",
+     "text": "丹房",
+     "fs": 10,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(242, 223, 178, 0.6)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 41,
+      "y": 107.2,
+      "w": 26.8,
+      "h": 15
+     },
+     "bg": [
+      9.0,
+      11.0,
+      13.0
+     ],
+     "effAlpha": 0.6,
+     "composited": [
+      148.8,
+      138.2,
+      112.0
+     ],
+     "contrast": 5.78,
+     "contrastRaw": 14.99
+    },
+    {
+     "tag": "div",
+     "cls": "ev-kicker lx-kicker",
+     "role": "opt_num",
+     "text": "路上",
+     "fs": 11,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(232, 201, 138, 0.72)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 143.2,
+      "w": 334,
+      "h": 16
+     },
+     "bg": [
+      31.0,
+      26.0,
+      19.0
+     ],
+     "effAlpha": 0.72,
+     "composited": [
+      175.7,
+      152.0,
+      104.7
+     ],
+     "contrast": 6.2,
+     "contrastRaw": 10.82
+    },
+    {
+     "tag": "div",
+     "cls": "ev-age",
+     "role": "age",
+     "text": "十六岁",
+     "fs": 13,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 167.2,
+      "w": 334,
+      "h": 19
+     },
+     "bg": [
+      28.0,
+      24.0,
+      18.0
+     ],
+     "effAlpha": 0.46,
+     "composited": [
+      126.4,
+      119.7,
+      107.7
+     ],
+     "contrast": 4.02,
+     "contrastRaw": 14.54
+    },
+    {
+     "tag": "div",
+     "cls": "ev-title lx-card-title",
+     "role": "title",
+     "text": "炉边那碗药",
+     "fs": 23,
+     "lh": 29.9,
+     "lhRatio": 1.3,
+     "color": "rgb(248, 236, 210)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 196.2,
+      "w": 334,
+      "h": 29.9
+     },
+     "bg": [
+      25.0,
+      21.0,
+      16.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      248.0,
+      236.0,
+      210.0
+     ],
+     "contrast": 15.5,
+     "contrastRaw": 15.5
+    },
+    {
+     "tag": "div",
+     "cls": "ev-body lx-card-body more",
+     "role": "body",
+     "text": "你被药气呛得咳了一声。陈执事没抬头，从炉边端过一碗黑药，说：喝了。你问多",
+     "fs": 17,
+     "lh": 32.3,
+     "lhRatio": 1.9,
+     "color": "rgba(242, 232, 213, 0.88)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 236.1,
+      "w": 334,
+      "h": 301.7
+     },
+     "bg": [
+      17.0,
+      14.0,
+      11.0
+     ],
+     "effAlpha": 0.88,
+     "composited": [
+      215.0,
+      205.8,
+      188.8
+     ],
+     "contrast": 12.31,
+     "contrastRaw": 15.83
+    },
+    {
+     "tag": "div",
+     "cls": "ev-tail",
+     "role": "tail",
+     "text": "沙漏从这一年走起：耽搁一分钟，这一世就少一年。",
+     "fs": 13,
+     "lh": 23.4,
+     "lhRatio": 1.8,
+     "color": "rgb(201, 168, 106)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 547.8,
+      "w": 334,
+      "h": 23.4
+     },
+     "bg": [
+      14.0,
+      12.0,
+      9.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      201.0,
+      168.0,
+      106.0
+     ],
+     "contrast": 8.64,
+     "contrastRaw": 8.64
+    },
+    {
+     "tag": "div",
+     "cls": "ev-tail",
+     "role": "tail",
+     "text": "你没跟任何人提起这件事。因为年轻，你以为是件小事。",
+     "fs": 13,
+     "lh": 23.4,
+     "lhRatio": 1.8,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 29,
+      "y": 581.2,
+      "w": 334,
+      "h": 46.8
+     },
+     "bg": [
+      14.0,
+      11.0,
+      8.0
+     ],
+     "effAlpha": 0.46,
+     "composited": [
+      118.9,
+      112.7,
+      102.3
+     ],
+     "contrast": 4.04,
+     "contrastRaw": 16.15
+    },
+    {
+     "tag": "i",
+     "cls": "ev-num lx-k",
+     "role": "opt_num",
+     "text": "1",
+     "fs": 11,
+     "lh": 11,
+     "lhRatio": 1,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "fontWeight": "400",
+     "opacity": 0.82,
+     "rect": {
+      "x": 42,
+      "y": 659,
+      "w": 24,
+      "h": 24
+     },
+     "bg": [
+      29.0,
+      24.0,
+      17.0
+     ],
+     "effAlpha": 0.369,
+     "composited": [
+      103.9,
+      89.3,
+      61.6
+     ],
+     "contrast": 2.6,
+     "contrastRaw": 11.04
+    },
+    {
+     "tag": "span",
+     "cls": "lx-opt-t",
+     "role": "opt_text",
+     "text": "端起来喝了（欠一碗药钱）",
+     "fs": 16,
+     "lh": 23.2,
+     "lhRatio": 1.45,
+     "color": "rgb(242, 232, 213)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 78,
+      "y": 659.4,
+      "w": 272,
+      "h": 23.2
+     },
+     "bg": [
+      36.0,
+      31.0,
+      22.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      242.0,
+      232.0,
+      213.0
+     ],
+     "contrast": 13.47,
+     "contrastRaw": 13.47
+    },
+    {
+     "tag": "i",
+     "cls": "ev-chip",
+     "role": "chip",
+     "text": "记一笔账 · 陈执事 亲疏 +4",
+     "fs": 13,
+     "lh": 18.85,
+     "lhRatio": 1.45,
+     "color": "rgba(242, 232, 213, 0.52)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 42,
+      "y": 689,
+      "w": 338,
+      "h": 18.8
+     },
+     "bg": [
+      35.0,
+      30.0,
+      21.0
+     ],
+     "effAlpha": 0.52,
+     "composited": [
+      142.6,
+      135.0,
+      120.8
+     ],
+     "contrast": 4.66,
+     "contrastRaw": 13.63
+    },
+    {
+     "tag": "i",
+     "cls": "ev-num lx-k",
+     "role": "opt_num",
+     "text": "2",
+     "fs": 11,
+     "lh": 11,
+     "lhRatio": 1,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "fontWeight": "400",
+     "opacity": 0.82,
+     "rect": {
+      "x": 42,
+      "y": 744.8,
+      "w": 24,
+      "h": 24
+     },
+     "bg": [
+      13.0,
+      11.0,
+      8.0
+     ],
+     "effAlpha": 0.369,
+     "composited": [
+      93.8,
+      81.1,
+      56.0
+     ],
+     "contrast": 2.54,
+     "contrastRaw": 12.31
+    },
+    {
+     "tag": "span",
+     "cls": "lx-opt-t",
+     "role": "opt_text",
+     "text": "说不必，我自己熬",
+     "fs": 16,
+     "lh": 23.2,
+     "lhRatio": 1.45,
+     "color": "rgb(242, 232, 213)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 78,
+      "y": 745.2,
+      "w": 272,
+      "h": 23.2
+     },
+     "bg": [
+      16.0,
+      14.0,
+      10.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      242.0,
+      232.0,
+      213.0
+     ],
+     "contrast": 15.86,
+     "contrastRaw": 15.86
+    }
+   ]
+  },
+  "1440x900": {
+   "card": {
+    "w": 560,
+    "h": 792,
+    "cls": "panel ev-panel ev-enter lx-card sig"
+   },
+   "body": {
+    "fs": 18,
+    "lh": 33.3,
+    "lhRatio": 1.85,
+    "color": "rgba(242, 232, 213, 0.88)",
+    "maxWidth": "648px",
+    "textWidth": 492
+   },
+   "opts": [
+    {
+     "w": 492,
+     "h": 50
+    },
+    {
+     "w": 492,
+     "h": 50
+    }
+   ],
+   "minFontSize": 10,
+   "minBodyFontSize": 18,
+   "bodyContrast": [
+    12.31
+   ],
+   "fontsBelow13": [
+    10,
+    11,
+    11.5,
+    12
+   ],
+   "itemsBelow13Count": 6,
+   "contrastBelow45Count": 5,
+   "contrastBelow45Groups": [
+    {
+     "role": "opt_num",
+     "fs": 11,
+     "lhRatio": 1,
+     "contrast": 2.54,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "count": 1,
+     "samples": [
+      "2"
+     ]
+    },
+    {
+     "role": "opt_num",
+     "fs": 11,
+     "lhRatio": 1,
+     "contrast": 2.6,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "count": 1,
+     "samples": [
+      "1"
+     ]
+    },
+    {
+     "role": "keyhint",
+     "fs": 12,
+     "lhRatio": null,
+     "contrast": 4.02,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "count": 1,
+     "samples": [
+      "数字键 1–2 直接选 · ↑↓ 移动 · Enter 确认 · Esc"
+     ]
+    },
+    {
+     "role": "age",
+     "fs": 13,
+     "lhRatio": null,
+     "contrast": 4.02,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "count": 1,
+     "samples": [
+      "十六岁"
+     ]
+    },
+    {
+     "role": "tail",
+     "fs": 13,
+     "lhRatio": 1.8,
+     "contrast": 4.04,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "count": 1,
+     "samples": [
+      "你没跟任何人提起这件事。因为年轻，你以为是件小事。"
+     ]
+    },
+    {
+     "role": "chip",
+     "fs": 11.5,
+     "lhRatio": 1.45,
+     "contrast": 4.66,
+     "color": "rgba(242, 232, 213, 0.52)",
+     "count": 1,
+     "samples": [
+      "记一笔账 · 陈执事 亲疏 +4"
+     ]
+    },
+    {
+     "role": "other",
+     "fs": 10,
+     "lhRatio": null,
+     "contrast": 5.76,
+     "color": "rgba(242, 223, 178, 0.6)",
+     "count": 1,
+     "samples": [
+      "丹房"
+     ]
+    },
+    {
+     "role": "opt_num",
+     "fs": 11.5,
+     "lhRatio": null,
+     "contrast": 6.2,
+     "color": "rgba(232, 201, 138, 0.72)",
+     "count": 1,
+     "samples": [
+      "路上"
+     ]
+    },
+    {
+     "role": "tail",
+     "fs": 13,
+     "lhRatio": 1.8,
+     "contrast": 8.64,
+     "color": "rgb(201, 168, 106)",
+     "count": 1,
+     "samples": [
+      "沙漏从这一年走起：耽搁一分钟，这一世就少一年。"
+     ]
+    },
+    {
+     "role": "body",
+     "fs": 18,
+     "lhRatio": 1.85,
+     "contrast": 12.31,
+     "color": "rgba(242, 232, 213, 0.88)",
+     "count": 1,
+     "samples": [
+      "你被药气呛得咳了一声。陈执事没抬头，从炉边端过一碗黑药，说：喝了。你问多"
+     ]
+    },
+    {
+     "role": "opt_text",
+     "fs": 16,
+     "lhRatio": 1.45,
+     "contrast": 13.46,
+     "color": "rgb(242, 232, 213)",
+     "count": 1,
+     "samples": [
+      "端起来喝了（欠一碗药钱）"
+     ]
+    },
+    {
+     "role": "title",
+     "fs": 28,
+     "lhRatio": 1.3,
+     "contrast": 15.4,
+     "color": "rgb(248, 236, 210)",
+     "count": 1,
+     "samples": [
+      "炉边那碗药"
+     ]
+    },
+    {
+     "role": "opt_text",
+     "fs": 16,
+     "lhRatio": 1.45,
+     "contrast": 15.76,
+     "color": "rgb(242, 232, 213)",
+     "count": 1,
+     "samples": [
+      "说不必，我自己熬"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "tag": "span",
+     "cls": "",
+     "role": "other",
+     "text": "丹房",
+     "fs": 10,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(242, 223, 178, 0.6)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 477,
+      "y": 119,
+      "w": 26.8,
+      "h": 15
+     },
+     "bg": [
+      12.0,
+      14.0,
+      16.5
+     ],
+     "effAlpha": 0.6,
+     "composited": [
+      150.0,
+      139.4,
+      113.4
+     ],
+     "contrast": 5.76,
+     "contrastRaw": 14.71
+    },
+    {
+     "tag": "div",
+     "cls": "ev-kicker lx-kicker",
+     "role": "opt_num",
+     "text": "路上",
+     "fs": 11.5,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(232, 201, 138, 0.72)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 159,
+      "w": 492,
+      "h": 16
+     },
+     "bg": [
+      31.0,
+      26.0,
+      19.0
+     ],
+     "effAlpha": 0.72,
+     "composited": [
+      175.7,
+      152.0,
+      104.7
+     ],
+     "contrast": 6.2,
+     "contrastRaw": 10.82
+    },
+    {
+     "tag": "div",
+     "cls": "ev-age",
+     "role": "age",
+     "text": "十六岁",
+     "fs": 13,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 183,
+      "w": 492,
+      "h": 19
+     },
+     "bg": [
+      28.0,
+      24.0,
+      18.0
+     ],
+     "effAlpha": 0.46,
+     "composited": [
+      126.4,
+      119.7,
+      107.7
+     ],
+     "contrast": 4.02,
+     "contrastRaw": 14.54
+    },
+    {
+     "tag": "div",
+     "cls": "ev-title lx-card-title",
+     "role": "title",
+     "text": "炉边那碗药",
+     "fs": 28,
+     "lh": 36.4,
+     "lhRatio": 1.3,
+     "color": "rgb(248, 236, 210)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 214,
+      "w": 492,
+      "h": 36.4
+     },
+     "bg": [
+      25.0,
+      22.0,
+      16.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      248.0,
+      236.0,
+      210.0
+     ],
+     "contrast": 15.4,
+     "contrastRaw": 15.4
+    },
+    {
+     "tag": "div",
+     "cls": "ev-body lx-card-body more",
+     "role": "body",
+     "text": "你被药气呛得咳了一声。陈执事没抬头，从炉边端过一碗黑药，说：喝了。你问多",
+     "fs": 18,
+     "lh": 33.3,
+     "lhRatio": 1.85,
+     "color": "rgba(242, 232, 213, 0.88)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 262.4,
+      "w": 492,
+      "h": 332.8
+     },
+     "bg": [
+      17.0,
+      14.0,
+      11.0
+     ],
+     "effAlpha": 0.88,
+     "composited": [
+      215.0,
+      205.8,
+      188.8
+     ],
+     "contrast": 12.31,
+     "contrastRaw": 15.83
+    },
+    {
+     "tag": "div",
+     "cls": "ev-tail",
+     "role": "tail",
+     "text": "沙漏从这一年走起：耽搁一分钟，这一世就少一年。",
+     "fs": 13,
+     "lh": 23.4,
+     "lhRatio": 1.8,
+     "color": "rgb(201, 168, 106)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 605.2,
+      "w": 492,
+      "h": 23.4
+     },
+     "bg": [
+      14.0,
+      12.0,
+      9.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      201.0,
+      168.0,
+      106.0
+     ],
+     "contrast": 8.64,
+     "contrastRaw": 8.64
+    },
+    {
+     "tag": "div",
+     "cls": "ev-tail",
+     "role": "tail",
+     "text": "你没跟任何人提起这件事。因为年轻，你以为是件小事。",
+     "fs": 13,
+     "lh": 23.4,
+     "lhRatio": 1.8,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 638.6,
+      "w": 492,
+      "h": 23.4
+     },
+     "bg": [
+      14.0,
+      11.0,
+      8.0
+     ],
+     "effAlpha": 0.46,
+     "composited": [
+      118.9,
+      112.7,
+      102.3
+     ],
+     "contrast": 4.04,
+     "contrastRaw": 16.15
+    },
+    {
+     "tag": "i",
+     "cls": "ev-num lx-k",
+     "role": "opt_num",
+     "text": "1",
+     "fs": 11,
+     "lh": 11,
+     "lhRatio": 1,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "fontWeight": "400",
+     "opacity": 0.82,
+     "rect": {
+      "x": 490,
+      "y": 693,
+      "w": 24,
+      "h": 24
+     },
+     "bg": [
+      29.0,
+      24.0,
+      17.0
+     ],
+     "effAlpha": 0.369,
+     "composited": [
+      103.9,
+      89.3,
+      61.6
+     ],
+     "contrast": 2.6,
+     "contrastRaw": 11.04
+    },
+    {
+     "tag": "span",
+     "cls": "lx-opt-t",
+     "role": "opt_text",
+     "text": "端起来喝了（欠一碗药钱）",
+     "fs": 16,
+     "lh": 23.2,
+     "lhRatio": 1.45,
+     "color": "rgb(242, 232, 213)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 526,
+      "y": 693.4,
+      "w": 274.5,
+      "h": 23.2
+     },
+     "bg": [
+      36.0,
+      31.0,
+      23.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      242.0,
+      232.0,
+      213.0
+     ],
+     "contrast": 13.46,
+     "contrastRaw": 13.46
+    },
+    {
+     "tag": "i",
+     "cls": "ev-chip",
+     "role": "chip",
+     "text": "记一笔账 · 陈执事 亲疏 +4",
+     "fs": 11.5,
+     "lh": 16.675,
+     "lhRatio": 1.45,
+     "color": "rgba(242, 232, 213, 0.52)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 812.5,
+      "y": 696.7,
+      "w": 139.5,
+      "h": 16.7
+     },
+     "bg": [
+      35.0,
+      30.0,
+      21.0
+     ],
+     "effAlpha": 0.52,
+     "composited": [
+      142.6,
+      135.0,
+      120.8
+     ],
+     "contrast": 4.66,
+     "contrastRaw": 13.63
+    },
+    {
+     "tag": "i",
+     "cls": "ev-num lx-k",
+     "role": "opt_num",
+     "text": "2",
+     "fs": 11,
+     "lh": 11,
+     "lhRatio": 1,
+     "color": "rgba(232, 201, 138, 0.45)",
+     "fontWeight": "400",
+     "opacity": 0.82,
+     "rect": {
+      "x": 490,
+      "y": 753,
+      "w": 24,
+      "h": 24
+     },
+     "bg": [
+      14.0,
+      11.0,
+      9.0
+     ],
+     "effAlpha": 0.369,
+     "composited": [
+      94.4,
+      81.1,
+      56.6
+     ],
+     "contrast": 2.54,
+     "contrastRaw": 12.29
+    },
+    {
+     "tag": "span",
+     "cls": "lx-opt-t",
+     "role": "opt_text",
+     "text": "说不必，我自己熬",
+     "fs": 16,
+     "lh": 23.2,
+     "lhRatio": 1.45,
+     "color": "rgb(242, 232, 213)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 526,
+      "y": 753.4,
+      "w": 426,
+      "h": 23.2
+     },
+     "bg": [
+      17.0,
+      15.0,
+      10.0
+     ],
+     "effAlpha": 1.0,
+     "composited": [
+      242.0,
+      232.0,
+      213.0
+     ],
+     "contrast": 15.76,
+     "contrastRaw": 15.76
+    },
+    {
+     "tag": "div",
+     "cls": "ev-keyhint",
+     "role": "keyhint",
+     "text": "数字键 1–2 直接选 · ↑↓ 移动 · Enter 确认 · Esc",
+     "fs": 12,
+     "lh": null,
+     "lhRatio": null,
+     "color": "rgba(242, 232, 213, 0.46)",
+     "fontWeight": "400",
+     "opacity": 1,
+     "rect": {
+      "x": 475,
+      "y": 804,
+      "w": 492,
+      "h": 17
+     },
+     "bg": [
+      11.0,
+      9.0,
+      7.0
+     ],
+     "effAlpha": 0.46,
+     "composited": [
+      117.3,
+      111.6,
+      101.8
+     ],
+     "contrast": 4.02,
+     "contrastRaw": 16.36
+    }
+   ]
+  }
+ }
+}
