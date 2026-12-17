@@ -3,7 +3,13 @@ import * as life from '../src/life.js';
 
 function mk() {
   const s = { spirit: { element: 'water', subElement: 'metal', quality: '中品', grade: 1, traits: [] }, life: null };
-  life.ensure(s);
+  const l = life.ensure(s);
+  // 夹具补齐「成年后的三件必答题」：出身 / 立愿 / 择路。
+  // 它们是 drawEvent 的 0.0 硬门（goal_pick）与 0.25 硬门（w_pick）；
+  // 不填就会永远卡在门口，链卡一张也抽不到——测出来的是夹具坏了，不是链断了。
+  l.origin = 'mountain'; l.way = 'sword'; l.wayAt = 18;
+  l.run = { key: 'jindan', stage: 0, resolved: false, at: 18 };
+  l.fateSkipped = 1;
   return s;
 }
 const years = (s) => life.ensure(s).year;

@@ -2,19 +2,20 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>灵墟 · 仙途</title>
-    <meta name="description" content="修仙人生模拟：测灵根、看命簿、入剑狱、回山落账，一世一世地走。" />
+    <meta name="description" content="修仙人生模拟：测灵根、看命簿、结因果、回山落账，一世一世地走。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
       <meta property="og:type" content="website" />
     <meta property="og:title" content="灵墟 · 仙途" />
-    <meta property="og:description" content="修仙人生模拟：测灵根、看命簿、入剑狱、回山落账，一世一世地走。" />
+    <meta property="og:description" content="修仙人生模拟：测灵根、看命簿、结因果、回山落账，一世一世地走。" />
     <meta property="og:image" content="https://xiuxian1-a10.pages.dev/assets/gate-v2-CywcbLcl.jpg" />
     <meta name="theme-color" content="#05060a" />
     <style>
       /* 手机横屏（矮屏）压缩排版，避免标题与页脚被裁切 */
       @media (max-height: 520px) and (orientation: landscape) {
-        .title-shell { padding: 10px 0; justify-content: center; }
+        .title-shell { padding: calc(10px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px)
+          calc(10px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px); justify-content: center; }
         .title-crest { gap: 12px; }
         .intro-seal { width: 40px; height: 40px; font-size: 19px; animation: none; }
         .intro-title { font-size: clamp(32px, 5vw, 46px); letter-spacing: .22em; text-indent: .22em; }
@@ -33,22 +34,112 @@
         .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
         .title-rail { display: none; }
       }
+      /* H-03W：标题主视觉走 keyart-v3-a，按视口给 srcset；图未到先垫暗青渐变 */
+      .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
+      .title-bg img { opacity: 0; transition: opacity 520ms ease; }
+      .title-bg img.ready { opacity: 1; }
       @media (prefers-reduced-motion: reduce) { .title-bg-motion { display: none; } }
       /* 启航：首屏只留一个主入口，一句话说清它去哪儿 */
       .title-quick { margin: 10px 0 0; font-size: 11px; letter-spacing: .16em;
         color: rgba(217, 211, 198, .5); }
       @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
       @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
+      /* J-00E：云游 · 御剑首次提示（只出现一次、可关闭；与主菜单同一套字色，不抢主入口） */
+      .title-hint { display: flex; align-items: center; gap: 2px; width: min(470px, 100%);
+        margin-top: 8px; padding: 0 0 0 12px; border-left: 2px solid rgba(232, 201, 138, .32);
+        background: linear-gradient(90deg, rgba(232, 201, 138, .06), transparent 82%);
+        animation: titleHintIn 520ms ease both; }
+      .title-hint[hidden] { display: none; }
+      @keyframes titleHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      .title-hint .th-open { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none;
+        color: rgba(232, 201, 138, .68); font-family: var(--serif); font-size: 11.5px; line-height: 1.5;
+        letter-spacing: .12em; text-align: left; cursor: pointer; }
+      .title-hint .th-open:hover { color: var(--gold-hi); }
+      .title-hint .th-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; border: 0;
+        background: none; color: rgba(217, 211, 198, .42); font-size: 16px; line-height: 1; cursor: pointer; }
+      .title-hint .th-close:hover { color: var(--gold-hi); }
+      /* 说明 → 附录：云游 · 御剑与剑狱并排，和既有按钮同款 */
+      .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .about-links .btn { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center;
+        text-align: center; text-decoration: none; }
+      .about-appendix summary { cursor: pointer; padding: 6px 0; }
+      @media (max-width: 640px) {
+        .title-hint { width: 100%; }
+        .about-links .btn { flex: 1 1 100%; }
+        .about-appendix summary { min-height: 44px; }
+      }
       /* K-11：标题页面板正文抬到 16px 起（style.css 里是 14px×系数，这里用更高特异性覆盖） */
       #panel-root .panel-body { font-size: calc(16px * var(--panel-fs, 1)); line-height: 1.85; }
+      /* K-28：字号三档（标准 / 大 / 特大）；实际值由 settings.js 写成 --panel-fs */
+      html[data-fs="standard"], html[data-fs="small"], html[data-fs="normal"] { --panel-fs: 1; }
+      html[data-fs="large"] { --panel-fs: 1.15; }
+      html[data-fs="xlarge"] { --panel-fs: 1.32; }
       /* 键位重绑：两列小格子，窄屏一行一项 */
       .set-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
       .set-key { display: flex; align-items: center; justify-content: space-between; gap: 8px;
         padding: 6px 10px; border: 1px solid rgba(232, 201, 138, .18); border-radius: 3px;
         font-size: 13px; color: rgba(233, 220, 194, .82); }
       .set-key .btn { min-width: 64px; min-height: 40px; }
-      #set-kreset { grid-column: 1 / -1; min-height: 40px; }
+      #set-kreset, #set-dreset { grid-column: 1 / -1; min-height: 40px; }
       @media (max-width: 560px) { .set-keys { grid-template-columns: minmax(0, 1fr); } }
+      /* K-28：高对比度——正文纯白、面板纯黑、描边加亮；布局不动 */
+      html[data-contrast="high"] body { background: #000 !important; }
+      html[data-contrast="high"] .title-shade { background: rgba(0, 0, 0, .78) !important; }
+      html[data-contrast="high"] .intro-title,
+      html[data-contrast="high"] .intro-sub,
+      html[data-contrast="high"] .title-en,
+      html[data-contrast="high"] .title-item,
+      html[data-contrast="high"] .title-item .ti-cn,
+      html[data-contrast="high"] .title-item .ti-en,
+      html[data-contrast="high"] .title-quick,
+      html[data-contrast="high"] .title-hint .th-open,
+      html[data-contrast="high"] .title-hint .th-close,
+      html[data-contrast="high"] .title-save,
+      html[data-contrast="high"] .title-save .ts-text,
+      html[data-contrast="high"] .title-keys,
+      html[data-contrast="high"] .title-meta,
+      html[data-contrast="high"] .title-rail,
+      html[data-contrast="high"] #panel-root .panel-title,
+      html[data-contrast="high"] #panel-root .sr-name,
+      html[data-contrast="high"] #panel-root .sr-note,
+      html[data-contrast="high"] #panel-root .set-key,
+      html[data-contrast="high"] #panel-root .set-note,
+      html[data-contrast="high"] #panel-root .panel-text,
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .legal-age-badge span,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] .hn-label,
+      html[data-contrast="high"] .hn-text,
+      html[data-contrast="high"] .hn-more,
+      html[data-contrast="high"] .hn-close,
+      html[data-contrast="high"] .title-legal button,
+      html[data-contrast="high"] #panel-root .legal-lead,
+      html[data-contrast="high"] #panel-root .legal-h,
+      html[data-contrast="high"] #panel-root .legal-p,
+      html[data-contrast="high"] #panel-root .legal-list,
+      html[data-contrast="high"] #panel-root .legal-tab,
+      html[data-contrast="high"] #panel-root .legal-age-mark,
+      html[data-contrast="high"] #panel-root .legal-meta,
+      html[data-contrast="high"] #panel-root .legal-todo { color: #fff8e8 !important; }
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] #panel-root .legal-age-card,
+      html[data-contrast="high"] #panel-root .legal-tab.on {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .panel {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.ghost {
+        background: #0a0a0a !important;
+        color: #fff8e8 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.gold { background: #ffe7a6 !important; color: #000 !important; }
+      html[data-contrast="high"] .title-item { border-color: #ffe7a6 !important; }
+      html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
       /* K-11：减少动效——真的停，不只存一个值 */
       html[data-motion="reduce"] *,
       html[data-motion="reduce"] *::before,
@@ -71,7 +162,54 @@
         }
         .leaf, .title-bg-motion { display: none !important; }
       }
+      /* K-27：存档台（标题页与主体设置共用一份 markup/样式口径） */
+      .sv-sec { margin: 18px 0 8px; font-size: 12px; letter-spacing: .28em;
+        color: rgba(232, 201, 138, .78); border-bottom: 1px solid rgba(232, 201, 138, .14);
+        padding-bottom: 6px; }
+      .sv-text { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.8;
+        color: rgba(226, 217, 200, .68); }
+      .sv-dim { opacity: .5; }
+      .sv-slot { display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(232, 201, 138, .12); }
+      .sv-slot > div:first-child { min-width: 0; }
+      .sv-slot b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: .08em;
+        color: #f2dfb2; }
+      .sv-slot span { display: block; margin-top: 3px; font-size: 11.5px;
+        color: rgba(226, 217, 200, .45); }
+      .sv-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .sv-acts .btn { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+      .sv-note { margin: 8px 0; padding: 8px 10px; border-left: 2px solid rgba(232, 201, 138, .5);
+        background: rgba(232, 201, 138, .06); font-size: 12.5px; line-height: 1.7;
+        color: #f2dfb2; }
+      .sv-confirm { margin: 10px 0; padding: 12px; border: 1px solid rgba(232, 201, 138, .38);
+        background: rgba(6, 9, 14, .5); }
+      .sv-confirm b { display: block; font-weight: 400; font-size: 13.5px; color: #f2dfb2; }
+      .sv-confirm span { display: block; margin: 5px 0 10px; font-size: 11.5px;
+        line-height: 1.7; color: rgba(226, 217, 200, .6); }
+      .sv-textarea { width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 8px;
+        padding: 10px; border: 1px solid rgba(216, 184, 119, .3); border-radius: 2px;
+        background: rgba(4, 7, 12, .6); color: #f2e6c9; font-family: inherit;
+        font-size: 12px; line-height: 1.6; resize: vertical; }
     </style>
+    <script>
+      /* K-28：标题页第一帧之前先应用本机设置，避免字号 / 对比度闪一下。
+         读写口径与 src/settings.js 一致，老档 small/normal 折算为 standard。 */
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+          var f = s.textScale;
+          if (f === 'small' || f === 'normal') f = 'standard';
+          if (f !== 'large' && f !== 'xlarge') f = 'standard';
+          var k = f === 'xlarge' ? 1.32 : f === 'large' ? 1.15 : 1;
+          var root = document.documentElement;
+          root.dataset.fs = f;
+          root.style.setProperty('--panel-fs', String(k));
+          root.style.setProperty('--fs-k', String(k));
+          if (s.highContrast) root.dataset.contrast = 'high';
+          if (s.reduceMotion) root.dataset.motion = 'reduce';
+        } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
+      })();
+    </script>
     </head>
   <body class="title-mode">
     <div id="app">
@@ -90,10 +228,44 @@
       </div>
 
       <div id="intro">
-        <div class="title-bg" aria-hidden="true">
-          <img src="assets/scenes/gate-v2.jpg" alt="" />
-          <img class="title-bg-motion" src="assets/scenes/gate-lite.webp" alt="" />
+        <div class="title-bg" id="title-bg" aria-hidden="true">
+          <img class="title-bg-motion ready" src="./assets/scenes/gate-lite.webp" alt="" />
         </div>
+        <script>
+          /* H-03W：首屏先画渐变占位与标题，等第一帧落定再拉主视觉，别和 CSS/JS 抢带宽。
+             keyart-v3-a（山门云阶）：移动端 960w、桌面 1600w、高分屏 2560w；WebP 优先、JPG 兜底。
+             LX-INT5：K-19T 的 gate-lite 作为底层动态占位保留（keyart 加载后覆盖在其上）。 */
+          (function () {
+            function mountTitleArt() {
+              var host = document.getElementById('title-bg');
+              if (!host || host.querySelector('picture')) return;
+              var pic = document.createElement('picture');
+              var webp = document.createElement('source');
+              webp.type = 'image/webp';
+              webp.sizes = '100vw';
+              webp.srcset = './assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w';
+              var img = document.createElement('img');
+              img.width = 2560;
+              img.height = 1440;
+              img.alt = '';
+              img.decoding = 'async';
+              img.sizes = '100vw';
+              img.srcset = './assets/scenes/resp/keyart-v3-a-960.jpg 960w, ./assets/scenes/resp/keyart-v3-a-1600.jpg 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w';
+              img.src = './assets/scenes/resp/keyart-v3-a-1600.jpg';
+              img.onload = function () { img.classList.add('ready'); };
+              img.onerror = function () { img.remove(); };
+              pic.appendChild(webp);
+              pic.appendChild(img);
+              host.appendChild(pic);
+            }
+            function deferTitleArt() {
+              if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(mountTitleArt); });
+              else setTimeout(mountTitleArt, 0);
+            }
+            if (document.readyState === 'complete') deferTitleArt();
+            else window.addEventListener('load', deferTitleArt, { once: true });
+          })();
+        </script>
         <div class="title-shade" aria-hidden="true"></div>
         <div class="title-shell">
           <div class="title-crest">
@@ -118,12 +290,17 @@
           <p class="title-quick">启航 · 直接落第一笔；旧命簿从「继续命途」接上</p>
 
           <div class="title-secondary">
-            <button type="button" id="menu-dungeon">剑狱残卷</button>
             <button type="button" id="menu-shijing">后山秘境</button>
             <button type="button" id="menu-ledger">命簿</button>
+            <button type="button" id="menu-saves">存档</button>
             <button type="button" id="menu-settings">设置</button>
             <button type="button" id="menu-about">说明</button>
             <button type="button" id="menu-credits">制作名单</button>
+          </div>
+
+          <div class="title-hint" id="title-yujian-hint" hidden role="status" aria-live="polite">
+            <button type="button" class="th-open" id="title-yujian-open">云游 · 御剑已收入「说明 → 附录」· 点此查看</button>
+            <button type="button" class="th-close" id="title-yujian-close" aria-label="关闭这条提示">×</button>
           </div>
 
           <div class="title-save">
@@ -139,12 +316,22 @@
             </div>
             <div class="title-meta">
               <span>建议全屏 · 键鼠 / 触屏</span>
-              <span>v0.2.0 · 存档只留本机</span>
+              <span>v0.3.0 · 存档只留本机</span>
+            </div>
+            <div class="title-legal" aria-label="合规与授权">
+              <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>
+              <button type="button" data-legal-open="health">健康游戏忠告</button>
+              <button type="button" data-legal-open="agreement">用户协议</button>
+              <button type="button" data-legal-open="privacy">隐私政策</button>
+              <button type="button" data-legal-open="thirdParty">第三方授权</button>
             </div>
           </footer>
         </div>
 
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
+
+        <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
+        <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>
 
         <div class="title-confirm" id="title-confirm" hidden role="dialog" aria-modal="true" aria-label="要另起一世吗？">
           <div class="confirm-card">
@@ -161,6 +348,7 @@
 
       <div id="panel-root"></div>
     </div>
+    <div id="offline-tip" hidden role="status" aria-live="polite">当前已离线 · 已加载本机缓存</div>
     <script>
       (function () {
         var layer = document.getElementById('leaf-layer');
@@ -196,5 +384,27 @@
       })();
     </script>
     <script type="module" src="/src/main.js"></script>
+    <script>
+      /* A-18F：网页版离线（仅标题页注册 Service Worker，不碰 scenes.html） */
+      (function () {
+        var tip = document.getElementById('offline-tip');
+        function syncOffline(forceOffline) {
+          if (!tip) return;
+          var offline = forceOffline === true || navigator.onLine === false;
+          tip.hidden = !offline;
+        }
+        syncOffline();
+        addEventListener('online', function () { syncOffline(); });
+        addEventListener('offline', function () { syncOffline(true); });
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            if (ev.data && ev.data.type === 'offline-fallback') syncOffline(true);
+          });
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

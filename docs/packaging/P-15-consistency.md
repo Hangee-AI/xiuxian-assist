@@ -1,5 +1,7 @@
 # P-15 · 全站措辞/口径一致性表（只报不改）
 
+> **【历史报告，已被取代】本表基线 `acc01e5`（W3，版本 0.1.0）。其中「账本四种处置 / 转·替还未实现」「数字 474/135/30/150,880」等结论已被 K-17 与 W4 二轮合入推翻。现行口径见 `P-01-product-truth.md` §1（2026-12-16，HEAD `e9d7e94`：事件 588 / 心事 265 / 人物 42 / 开篇卡 42 / 回响链 46 / 文本 240,121 / 结局 12 类 / 账本六类处置）。本文件仅作 W3 决策留档，不再作为对外引用。**
+>
 > 2026-12-15 · 发行包装助手 · 卡：P-15（W3）
 > 基线：`acc01e5`（`git fetch && git reset --hard origin/main` 后的公开镜像 `main`）
 > 范围：`README.md`、`index.html`、`app-version.json`、`package.json`、`docs/packaging/P-01..P-13`、`docs/release-grade-deep-dive.md`、`docs/lore/main-quest-2.md`、`docs/lore/world-bible-2.md`、`src/life.js`、`src/scenes.js`、`src/main.js`、`src/data_fate.js`、`scripts/publish.sh`、`scripts/publish-app-bundle.mjs`

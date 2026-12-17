@@ -61,9 +61,9 @@
 | 因果账 | the Ledger (of debts) | 欠/恩/仇/约四类账 | `ledgerAdd`/`LEDGER_RETURNS` | 已定 |
 | 欠 / 恩 / 仇 / 约 | debt / favor / grudge / pact | 四种账的类型 | `life.js` `ledgerOffers` L4295–4305 | 已定 |
 | 到期 | due | 账到日子 | `e.due` | 已定 |
-| 回响 | echo (return) | 到期时触发的那张卡 | `LEDGER_RETURNS`；注：**玩家可见文案统一用「回声」** | 已定（N-04 方案 A） |
-| 还 / 以物抵 / 缓几年 / 推掉 | settle / barter / postpone / refuse | 账的四种处置 | `ledgerAct` L4315–4380 | 已定（**不写"六机制"**，见 §4.4） |
-| 心事 | Unfinished Business | 有期限、要保管物的事 | `MINDS`（57 条） | 已定 |
+| 回响 | echo (return) | 到期时触发的那张卡 | `LEDGER_RETURNS`；注：**玩家可见文案是「回响卡」**（`scenes.js`、`life.js`）；「回声」只指心渊/剑狱带回的残式 | 已定（2026-12-16 按代码更正，旧写法「统一用回声」作废） |
+| 了结 / 以物抵 / 缓几年 / 推掉 / 转 / 抵偿 | settle / barter / roll / refuse / turn / standin | 账的六类处置（9 个按钮） | `ledgerOffers` / `ledgerAct`；`test-ledger` 222 PASS | 已定（旧「四种处置」口径作废，见 §4.4） |
+| 心事 | Unfinished Business | 有期限、要保管物的事 | `MINDS`（265 条） | 已定 |
 | 命里人 | the One in Your Fate | 一世只认一个人，走四幕 | `data_fate.js` | 待定（英文备选 Fated One） |
 | 三途 | the Three Paths | 丹 / 符 / 阵 | `data_dan`/`data_runes`/`data_arts` | 已定 |
 | 丹 / 符 / 阵 | alchemy / talismans / formations | 三门手艺 | 同上 | 已定 |
@@ -84,9 +84,10 @@
 
 ---
 
-## 3. 人物称谓（28 位，中文定稿）
+## 3. 人物称谓（W2 定稿 28 位；现有 `PEOPLE` 44 位）
 
 > 只列玩家会看到的称呼；`key` 是代码 id，不要改。
+> **2026-12-16 更新**：`PEOPLE` 已扩到 44 位。下表是 W2 定稿的 28 位；W3/W4 新增 16 位（`zongzhu`/`lib_clerk`/`measure_elder`/`dan_granny`、`swordmaid`/`lib_scribe`/`fu_shopgirl`/`steward`、`elder_su`/`herb_keeper`/`sweeper`/`smith`、`noble_lady`/`red_blade`）见 `src/data_people_ext*.js`，待补齐本表。
 
 | 称呼（定稿） | key | 身份 | 备注 |
 |---|---|---|---|
@@ -140,16 +141,17 @@
 
 ### 4.3 后山秘境的边界
 
-- 现状：三种说法并存——①`README.md` L40–42：`backhill.html`=后山 3D 枢纽、`secret-realm.html`=四图秘境（雾林/药谷/剑冢/雷泽）、`shijing.html`=后山秘境；②`src/main.js` L435：后山五景＝山坳·心渊·雾林·烬灯·石阵；③`src/data_people.js`/事件卡里"后山秘境"常指 three.js 秘境（寻信物）。
-- 建议定稿：**后山秘境 = 3D 五景（`shijing.html`，山坳·心渊·雾林·烬灯·石阵）**；四图秘境（雾林/药谷/剑冢/雷泽）与剑狱、心渊、烬灯是**独立入口**，对外统称"支线"，不并入"后山秘境"。
+- 现状：三种说法并存——①`README.md` §五「开发入口」：`backhill.html`=后山 3D 枢纽、`secret-realm.html`=四图秘境（雾林/药谷/剑冢/雷泽）、`shijing.html`=后山秘境（本版已给 `backhill`/`secret-realm`/`abyss` 标「仓库保留，未上线」）；②`src/main.js`：后山五景＝山坳·心渊·雾林·烬灯·石阵；③`src/data_people.js`/事件卡里"后山秘境"常指 three.js 秘境（寻信物）。
+- 建议定稿：**后山秘境 = 3D 五景（`shijing.html`，后山·山坳 / 心渊·守塔人 / 雾林·听雾 / 烬灯·长明 / 后山深处·石阵）**；四图秘境（雾林/药谷/剑冢/雷泽）与剑狱、心渊、烬灯是**独立入口**，对外统称"支线"，不并入"后山秘境"。
 - 影响：P-11 截图第 10 张标注"支线"。
 
-### 4.4 账本机制：只写四种处置
+### 4.4 账本机制：六类处置（9 个按钮），全部已实现
 
-- 现状：`ledgerAct` 实现四种动作（`settle` / `barter` / `roll` / `refuse`，L4315–4380）；文档里出现过"六机制（还/抵/赖/转/替还/以物抵）"的说法。
-- **仓库里没有"转"和"替还"的实现**（全仓搜不到对应动作分支）。
-- 建议：对外/对内一律写 **四种处置：还、以物抵、缓几年、推掉**；"转/替还"若要做，等 K-01/账本 2.0 真正落地后再改口径。
-- 影响：P-11 长描述、P-12 旁白已按四种处置写。
+- 现状：`ledgerOffers`（`src/life.js`）返回 `settle` / `barter` / `roll` / `refuse` / `turn` / `transfer` / `standin` / `life` / `karma` 九个 key，`ledgerAct` 每个都有执行分支；`scenes.js` 把它们排成「主行 4 + 次行 5」；`node scripts/test-ledger.mjs` **222 PASS**。
+- 归类：**了结**（`settle`，按钮随账类变：催还/收下/赔礼/践约）、**以物抵**（`barter`）、**缓几年**（`roll`）、**推掉**（`refuse`）、**转**（`turn` 转成别类 / `transfer` 转给别人）、**抵偿**（`standin` 托人代还 / `life` 以命抵 / `karma` 背业清账）。
+- 链上的旧事（有回响卡的）不能转、不能托人代还；第一次回响露面或到期之前，了结/以物抵/抵偿也是灰的。
+- 建议：对外/对内一律写 **六类处置**；旧口径「四种处置 / 转·替还未实现」**作废**（那是 K-17 之前的状态）。
+- 影响：P-11 长描述、P-12 旁白、P-16 媒体包已按六类处置改。
 
 ### 4.5 章 vs 幕（两套四段结构）
 
@@ -194,7 +196,7 @@
 | 你怕死吗？ | `life.js` L1017 | Are you afraid to die? |
 | 你悔过吗？ | `life.js` L1039 | Do you regret it? |
 | 你还修吗？ | `life.js` L1061 | Will you keep cultivating? |
-| 碑 / 还 / 推 / 回 / 无名 / 雷 / 出 | `life.js` L6482–6573 | The Stele / Return / The Push / Coming Back / Nameless / Thunder / Out |
+| 碑 / 还 / 推 / 回 / 无名 / 雷 / 出 / 账 / 井 / 灯 / 魔 / 传 | `codex.js` `ENDINGS`（12 条）；`life.js` `endingOf` | The Stele / Return / The Push / Coming Back / Nameless / Thunder / Out / The Ledger / The Well / The Lamp / The Demon / The Heir |
 | 图鉴 · CG 与实机掠影 | `scenes.js` L1028 | Codex — CG & In-Game Glimpses |
 
 > 英文为**候选**，未做母语润色；1.0 若不做英文，本列只作占位。
@@ -214,9 +216,10 @@
 | quest log（心事） | 心事有期限与保管物，不是任务列表 | Unfinished Business |
 | sword hell（剑狱） | 音义都不对 | Sword Prison |
 | 守门人 | 与「守剑人」撞名（N-01） | 守剑人 |
-| 回响（玩家文案） | N-04 已统一 | 回声 |
+| 回响（玩家文案） | 2026-12-16 按代码更正 | 回响 / 回响卡 |
+| 回声（指账本到期那张卡） | 与「回响」混用是错的 | 回声（只指心渊/剑狱残式） |
 | 旧伤（指剑狱那一处） | N-02 已统一 | 剑伤 |
-| 六机制（还/抵/赖/转/替还/以物抵） | 转/替还未实现 | 四种处置：还、以物抵、缓、推掉 |
+| 四种处置 / 六机制（还/抵/赖/转/替还/以物抵） | 旧枚举既漏「以命抵·背业清账」，又把已实现的「转」写成未实现 | 六类处置：了结 / 以物抵 / 缓几年 / 推掉 / 转 / 抵偿 |
 | 开放世界 / 联机 / 多语言 / 动作 | 与事实不符 | — |
 
 ---

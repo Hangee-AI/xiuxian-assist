@@ -6,6 +6,27 @@
 
 ---
 
+## 当前派单（2026-12-16 21:57，22:10 增补 H 轨）· 详见 `DISPATCH_W4_ROUND4_80.md`
+
+> **现在请按 `docs/handoff/DISPATCH_W4_ROUND4_80.md` 派 W4 第四轮「80% 收口 + 可玩性大改」**（先 `git fetch origin && git reset --hard origin/main`；基线 `6260ed4`，K-26/27/28 由 lead 随后合入；第三轮未到卡并入本轮，**不要重复派已交的**：F-01/02/03/04/07、E-11/12/13、N-10..N-14/N-16、A-23、P-21/P-22 已合入）。
+> 用户新指令（m10757）：可改原有逻辑/删坏东西/加新东西；核心是可玩性与娱乐性；目标整体完成度 ~60% → ~80%。
+> **立即派第 1 批**：G-01 年度行动系统（热文件首卡、独占，先做）→ G-02 斗法 / G-03 丹道 / G-04 后山寻物 / G-05 命格（新模块并行）→ E-14/15/16（ext12/13/14）→ S-19/20/21 → P-20、P-23..P-29、L-01..L-04 → K-19/K-23/K-14/K-16 → A-18。
+> **第 2 批等 lead 通知**（热文件串行）：lane L=`src/life.js`：G-06→G-11→F-06→F-09→F-12；lane S=`scenes.js/scenes.html/index.html/main.js/pano.js`：F-05→G-07→G-08→G-09→G-10→G-12→F-11→K-18→K-20→K-29；另 K-30/F-08/F-10/A-26/A-27/A-28 按依赖。
+> 规则/完成度口径/转发话术见 `DISPATCH_W4_ROUND4_80.md` §0/§4/§5。
+> **22:10 追加（用户 m10848）**：用户已授权整体翻新（美术重构/UI/玩法操作/画面质量）→ 追加 **H 轨 8 张**（文档 §7；总卡数 58）：立即派 H-01 美术圣经 v2 / H-03 场景与主视觉重制 / H-04 立绘·头像·结局CG·图标 / H-05 后山画面质量（shijing 部分）；H-02 UI 翻新、H-06 操作手感、H-07 移动端、H-08 演出转场按 §7 顺序等 lead 通知。追加话术见 §7 末尾。
+
+---
+
+## 下一轮派单（2026-12-16 19:10）· 详见 `DISPATCH_W4_ROUND3.md`
+
+> **现在请按 `docs/handoff/DISPATCH_W4_ROUND3.md` 派 W4 三轮**（先 `git fetch origin && git reset --hard origin/main`）。二轮 28 支已收：内容卡全部通过（C-18..25、E-10、E-11 首版、M-06..M-10、N-09、N-16 首版），K-21 通过，6 份审计（A-16/17/19/20/21/24/25）全部转成 **F 轨修复卡**。
+> 先派 P0：**F-01 可达性排期**（先做；做完 lead 合入后再派 F-02）→ **F-02 结局 P0** → **F-06 数值**；并行 **F-03 文案校对**、**F-04 口径（只改文档）**、**F-07 合规补证**。
+> 再派：E-12..E-16、N-10..N-14（内容续派）；E-11 补 8 张、N-16 补 painter/night_walker（收口）；P-21..P-29、L-02..L-04、A-18、A-23、K-19/20/22/29/18/30/14/16（按 §8 依赖）。F-05 等 lead 通知。
+> 口径：C-21 2,101 字不压；E-11 的 `a2e*` 已放行（life.js 中段口 26–55），新事件普通池用 `e12_`..`e16_`；N-09 的 `bioExtra`（45/70、bio 5 或 7 段）是 over 卡样板；K-26/27/28 lead 合并中，暂不派依赖卡。规则与转发话术见 `DISPATCH_W4_ROUND3.md` §9/§10。
+
+---
+
+
 ## 下一轮派单（2026-12-16 13:00）· 详见 `DISPATCH_W4_ROUND2.md`
 
 > **现在请按 `docs/handoff/DISPATCH_W4_ROUND2.md` 派 W4 二轮**（先 `git fetch origin && git reset --hard origin/main` 拿最新 main；C-16 最终 / C-17 / N-15 4/4 / S-11..18 已验收合入，**不要重派**）。六批：① C-18..C-25（8 链）；② E-11..E-16（6）＋ N-16；③ M-07..M-10、N-09..N-13；④ A-17..A-25（8）；⑤ P-21..P-29、L-02..L-04；⑥ K 轨 K-21→K-26→K-27→K-28，并行 K-18/K-20/K-22/K-29/K-14/K-16。收口项：E-10 放量到 20、M-06 补齐 16（真 id）。转发话术在 §4。
@@ -132,10 +153,11 @@
 
 ## 8. 当前基线（供你核对）
 
-- 镜像 `main` = `ad52ded`（W3 派单文档）；W3 槽位与校验 = `4523452`；线上发布 `7947bab`（标题页 `0.1.0`）。
-- 内容现状：`EVENTS` 474、`MINDS` 135、`PEOPLE` 28、账本 openers 26、`STORY` 18、结局 7；W3 目标见 `TASKS_WAVE3.md` §9。
-- 校验：`node scripts/validate-content.mjs` → `ERROR 0 · WARN 2`（WARN 2 为旧账，不修）。
-- W3 已建好并接线的文件：`src/data_ledger_ext10..15.js`、`src/data_events_ext4..7.js`、`src/data_mind_ext3/4.js`、`src/data_people_ext.js`、`src/data_people_ext2.js`。**写入即生效**。
+- 镜像 `main` = `9838210`（K-26/27/28 全部合入；此前 `4a8340a` 第四轮派单含 H 轨）；私有源 `assist` 同步；线上发布以 `LEAD_NOTES.md` 最新一节为准。
+- 内容现状（K 轨合入后）：`EVENTS` 637、`MINDS` 265、`PEOPLE` 44（ORDER 25）、账本 openers 42、回响链 46、结局 12（F-02 已合）、主线 54 节点；`validate-content` → `ERROR 0 · WARN 2`（旧账）；`test-ledger` 222 PASS、`test-endings` 41 PASS、`test-first-hour` PASS（WARN Ⅲ-7）；build+release-check 全过。
+- **当前派单**：`DISPATCH_W4_ROUND4_80.md`（G 轨 12 + F 轨 7 + E-14/15/16 + S-19..21 + A/P/L/K 剩余 + §7 H 轨 8 + §8 I 轨 7 = **65 卡**）；转发话术见 §5 / §7 末 / §8 末。K-26/27/28 已合入，无需再做；H-01/H-03/H-04/H-05/I-02/I-03/I-04/I-05/I-07 清单可立即开工。
+- 美术生图：**由团队助手自行生成并入库**（用户 m11066；lead 侧 Lux3D key 已无额度，不要依赖）；I-02/H-03/H-04 直接出图、接回退、来源授权按 P-24 台账记；若助手本机确实无生图工具，交提示词/脚本/清单并写「阻塞：本机无生图工具」。
+- 已建好并接线的 W4 文件：`src/data_ledger_ext16..25.js`、`data_events_ext8..14.js`、`data_mind_ext5..9.js`、`data_people_ext3/4.js`、`data_people_over..over5.js`、`data_people_pair_ext.js`；`src/saves.js`、`src/settings.js`、`src/achievements.js` 已上线。**写入即生效**。
 
 ---
 

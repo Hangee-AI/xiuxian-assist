@@ -1,0 +1,752 @@
+{
+  "k19s": {
+    "root": "dist",
+    "fileCount": 65,
+    "totalBytes": 56340320,
+    "totalMiB": 53.73,
+    "totalGzipBytes": 34510201,
+    "totalGzipMiB": 32.91,
+    "gzipRatio": 0.613,
+    "imageCount": 30,
+    "imageBytes": 27174551,
+    "imageMiB": 25.92,
+    "byExt": {
+      ".js": {
+        "count": 20,
+        "bytes": 27120325,
+        "gzip": 6627285
+      },
+      ".png": {
+        "count": 15,
+        "bytes": 22413620,
+        "gzip": 22418928
+      },
+      ".jpg": {
+        "count": 15,
+        "bytes": 4760931,
+        "gzip": 4728680
+      },
+      ".html": {
+        "count": 13,
+        "bytes": 2002383,
+        "gzip": 725314
+      },
+      ".css": {
+        "count": 2,
+        "bytes": 43061,
+        "gzip": 9994
+      }
+    },
+    "byDir": {
+      "(root)": {
+        "count": 32,
+        "bytes": 29080752
+      },
+      "assets/scenes": {
+        "count": 30,
+        "bytes": 27174551
+      },
+      "assets/index-SKYkHkDu.js": {
+        "count": 1,
+        "bytes": 44055
+      },
+      "assets/index-DcE9WfCo.css": {
+        "count": 1,
+        "bytes": 40651
+      },
+      "src": {
+        "count": 1,
+        "bytes": 311
+      }
+    },
+    "top10": [
+      {
+        "path": "scenes.js",
+        "bytes": 4439731,
+        "gzip": 996409,
+        "sha256": "443367ccc61272ff8cbb3e18003d0ac3a944537303416e15407e68ff07ffde3f",
+        "ext": ".js"
+      },
+      {
+        "path": "pano.js",
+        "bytes": 3973665,
+        "gzip": 824187,
+        "sha256": "81140102120316a183433fa28a936ef07d41f541a230f25e0d0ddbc5f7569af1",
+        "ext": ".js"
+      },
+      {
+        "path": "shijing.js",
+        "bytes": 3088249,
+        "gzip": 739189,
+        "sha256": "df6fc7291c2752c3be34561580ccb944c7938fef4e839e2c161d8faf76cc7f9d",
+        "ext": ".js"
+      },
+      {
+        "path": "walk.js",
+        "bytes": 2989621,
+        "gzip": 745483,
+        "sha256": "a9e81f0035bbe20ef6945a0fac8d32d13e0812aeda34905647b4f90cc510645a",
+        "ext": ".js"
+      },
+      {
+        "path": "viewer.js",
+        "bytes": 2942683,
+        "gzip": 733126,
+        "sha256": "3f1ce71848e012e6b67444a2273fba25b256f05054ae20604913f7c8f7612702",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-a.png",
+        "bytes": 2166315,
+        "gzip": 2166833,
+        "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-b.png",
+        "bytes": 2155462,
+        "gzip": 2156020,
+        "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-c.png",
+        "bytes": 2120519,
+        "gzip": 2120950,
+        "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d",
+        "ext": ".png"
+      },
+      {
+        "path": "secret-realm.js",
+        "bytes": 1751046,
+        "gzip": 341547,
+        "sha256": "3725f488200bdb1880e2b01790b2a2ffc09478d0973e6b0a75e6e37c81c95d78",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/zhen-v3.png",
+        "bytes": 1570020,
+        "gzip": 1570423,
+        "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7",
+        "ext": ".png"
+      }
+    ]
+  },
+  "k19u": {
+    "root": "dist",
+    "fileCount": 149,
+    "totalBytes": 61060006,
+    "totalMiB": 58.23,
+    "totalGzipBytes": 38959987,
+    "totalGzipMiB": 37.16,
+    "gzipRatio": 0.638,
+    "imageCount": 114,
+    "imageBytes": 31616717,
+    "imageMiB": 30.15,
+    "byExt": {
+      ".js": {
+        "count": 20,
+        "bytes": 27379787,
+        "gzip": 6699639
+      },
+      ".png": {
+        "count": 24,
+        "bytes": 22652439,
+        "gzip": 22644618
+      },
+      ".jpg": {
+        "count": 84,
+        "bytes": 8805804,
+        "gzip": 8717748
+      },
+      ".html": {
+        "count": 13,
+        "bytes": 2014520,
+        "gzip": 728326
+      },
+      ".webp": {
+        "count": 6,
+        "bytes": 158474,
+        "gzip": 158647
+      },
+      ".css": {
+        "count": 2,
+        "bytes": 48982,
+        "gzip": 11009
+      }
+    },
+    "byDir": {
+      "assets/scenes": {
+        "count": 90,
+        "bytes": 30862683
+      },
+      "(root)": {
+        "count": 32,
+        "bytes": 29335886
+      },
+      "assets/npc": {
+        "count": 24,
+        "bytes": 754034
+      },
+      "assets/index-CgXnLTSG.js": {
+        "count": 1,
+        "bytes": 60484
+      },
+      "assets/index-CPny9rXW.css": {
+        "count": 1,
+        "bytes": 46608
+      },
+      "src": {
+        "count": 1,
+        "bytes": 311
+      }
+    },
+    "top10": [
+      {
+        "path": "scenes.js",
+        "bytes": 4541001,
+        "gzip": 1025437,
+        "sha256": "99b4be2c8cef2b878196ac373e3baa11ec58dc1c52d479f38503421b4e868858",
+        "ext": ".js"
+      },
+      {
+        "path": "pano.js",
+        "bytes": 4045615,
+        "gzip": 843601,
+        "sha256": "7e87d302d8a65bb9f15b26a51a070f9c5e2add5a453602db74a2d8a22ffbd9b3",
+        "ext": ".js"
+      },
+      {
+        "path": "shijing.js",
+        "bytes": 3158638,
+        "gzip": 757163,
+        "sha256": "955daed57db1f9a7da35d2d3c1944c206b742322903b32afb7ec9a55852d693f",
+        "ext": ".js"
+      },
+      {
+        "path": "walk.js",
+        "bytes": 2989609,
+        "gzip": 745470,
+        "sha256": "790d858340be5c850832979f411e926581ae5ecc45c081d4bfa9170ddb1d63be",
+        "ext": ".js"
+      },
+      {
+        "path": "viewer.js",
+        "bytes": 2942671,
+        "gzip": 733107,
+        "sha256": "ce3d7e4b3d39fa7a76c272e76756fd76ef83d9ce43ae1dd87dcb1405cf69efe3",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-a.png",
+        "bytes": 2166315,
+        "gzip": 2166833,
+        "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-b.png",
+        "bytes": 2155462,
+        "gzip": 2156020,
+        "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-c.png",
+        "bytes": 2120519,
+        "gzip": 2120950,
+        "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d",
+        "ext": ".png"
+      },
+      {
+        "path": "secret-realm.js",
+        "bytes": 1750866,
+        "gzip": 341517,
+        "sha256": "e7ab8a5b608a2e442eca6d32a09757793f5af0ab2161950fa2f47991ed46fefd",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/zhen-v3.png",
+        "bytes": 1570020,
+        "gzip": 1570423,
+        "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7",
+        "ext": ".png"
+      }
+    ]
+  },
+  "delta": {
+    "files": 84,
+    "bytes": 4719686,
+    "MiB": 4.5,
+    "gzipBytes": 4449786,
+    "gzipMiB": 4.24,
+    "imageCount": 84,
+    "imageBytes": 4442166,
+    "imageMiB": 4.24
+  },
+  "addedCount": 86,
+  "addedBytes": 4549258,
+  "addedByDir": {
+    "assets/root": {
+      "count": 2,
+      "bytes": 107092,
+      "paths": [
+        "assets/index-CPny9rXW.css",
+        "assets/index-CgXnLTSG.js"
+      ]
+    },
+    "assets/npc": {
+      "count": 24,
+      "bytes": 754034,
+      "paths": [
+        "assets/npc/h04r/h04r-baitang-256.jpg",
+        "assets/npc/h04r/h04r-baitang-40.jpg",
+        "assets/npc/h04r/h04r-baitang.jpg",
+        "assets/npc/h04r/h04r-chen-256.jpg",
+        "assets/npc/h04r/h04r-chen-40.jpg",
+        "assets/npc/h04r/h04r-chen.jpg",
+        "assets/npc/h04r/h04r-icon-pill-256.png",
+        "assets/npc/h04r/h04r-icon-pill-40.png",
+        "assets/npc/h04r/h04r-icon-pill.png",
+        "assets/npc/h04r/h04r-icon-sword-256.png",
+        "assets/npc/h04r/h04r-icon-sword-40.png",
+        "assets/npc/h04r/h04r-icon-sword.png",
+        "assets/npc/h04r/h04r-icon-talisman-256.png",
+        "assets/npc/h04r/h04r-icon-talisman-40.png",
+        "assets/npc/h04r/h04r-icon-talisman.png",
+        "assets/npc/h04r/h04r-nvzi-256.jpg",
+        "assets/npc/h04r/h04r-nvzi-40.jpg",
+        "assets/npc/h04r/h04r-nvzi.jpg",
+        "assets/npc/h04r/h04r-qingwu-256.jpg",
+        "assets/npc/h04r/h04r-qingwu-40.jpg",
+        "assets/npc/h04r/h04r-qingwu.jpg",
+        "assets/npc/h04r/h04r-zongzhu-256.jpg",
+        "assets/npc/h04r/h04r-zongzhu-40.jpg",
+        "assets/npc/h04r/h04r-zongzhu.jpg"
+      ]
+    },
+    "assets/scenes": {
+      "count": 60,
+      "bytes": 3688132,
+      "paths": [
+        "assets/scenes/resp/alchemy-v3-1280.jpg",
+        "assets/scenes/resp/alchemy-v3-1440.jpg",
+        "assets/scenes/resp/alchemy-v3-640.jpg",
+        "assets/scenes/resp/alchemy-v3-960.jpg",
+        "assets/scenes/resp/cave-v3-1280.jpg",
+        "assets/scenes/resp/cave-v3-1440.jpg",
+        "assets/scenes/resp/cave-v3-640.jpg",
+        "assets/scenes/resp/cave-v3-960.jpg",
+        "assets/scenes/resp/forest-v3-1280.jpg",
+        "assets/scenes/resp/forest-v3-1440.jpg",
+        "assets/scenes/resp/forest-v3-640.jpg",
+        "assets/scenes/resp/forest-v3-960.jpg",
+        "assets/scenes/resp/fu-v3-1280.jpg",
+        "assets/scenes/resp/fu-v3-1440.jpg",
+        "assets/scenes/resp/fu-v3-640.jpg",
+        "assets/scenes/resp/fu-v3-960.jpg",
+        "assets/scenes/resp/gate-v3-1280.jpg",
+        "assets/scenes/resp/gate-v3-1440.jpg",
+        "assets/scenes/resp/gate-v3-640.jpg",
+        "assets/scenes/resp/gate-v3-960.jpg",
+        "assets/scenes/resp/keyart-v3-a-1600.jpg",
+        "assets/scenes/resp/keyart-v3-a-1600.webp",
+        "assets/scenes/resp/keyart-v3-a-960.jpg",
+        "assets/scenes/resp/keyart-v3-a-960.webp",
+        "assets/scenes/resp/keyart-v3-b-1600.jpg",
+        "assets/scenes/resp/keyart-v3-b-1600.webp",
+        "assets/scenes/resp/keyart-v3-b-960.jpg",
+        "assets/scenes/resp/keyart-v3-b-960.webp",
+        "assets/scenes/resp/keyart-v3-c-1600.jpg",
+        "assets/scenes/resp/keyart-v3-c-1600.webp",
+        "assets/scenes/resp/keyart-v3-c-960.jpg",
+        "assets/scenes/resp/keyart-v3-c-960.webp",
+        "assets/scenes/resp/library-v3-1280.jpg",
+        "assets/scenes/resp/library-v3-1440.jpg",
+        "assets/scenes/resp/library-v3-640.jpg",
+        "assets/scenes/resp/library-v3-960.jpg",
+        "assets/scenes/resp/plaza-v3-1280.jpg",
+        "assets/scenes/resp/plaza-v3-1440.jpg",
+        "assets/scenes/resp/plaza-v3-640.jpg",
+        "assets/scenes/resp/plaza-v3-960.jpg",
+        "assets/scenes/resp/realm-v3-1280.jpg",
+        "assets/scenes/resp/realm-v3-1440.jpg",
+        "assets/scenes/resp/realm-v3-640.jpg",
+        "assets/scenes/resp/realm-v3-960.jpg",
+        "assets/scenes/resp/sect-map-v3-1280.jpg",
+        "assets/scenes/resp/sect-map-v3-1440.jpg",
+        "assets/scenes/resp/sect-map-v3-640.jpg",
+        "assets/scenes/resp/sect-map-v3-960.jpg",
+        "assets/scenes/resp/shop-v3-1280.jpg",
+        "assets/scenes/resp/shop-v3-1440.jpg",
+        "assets/scenes/resp/shop-v3-640.jpg",
+        "assets/scenes/resp/shop-v3-960.jpg",
+        "assets/scenes/resp/tribulation-v3-1280.jpg",
+        "assets/scenes/resp/tribulation-v3-1440.jpg",
+        "assets/scenes/resp/tribulation-v3-640.jpg",
+        "assets/scenes/resp/tribulation-v3-960.jpg",
+        "assets/scenes/resp/zhen-v3-1280.jpg",
+        "assets/scenes/resp/zhen-v3-1440.jpg",
+        "assets/scenes/resp/zhen-v3-640.jpg",
+        "assets/scenes/resp/zhen-v3-960.jpg"
+      ]
+    }
+  },
+  "removed": [
+    {
+      "path": "assets/index-DcE9WfCo.css",
+      "bytes": 40651,
+      "gzip": 8947,
+      "sha256": "c54d9e98ecae5d9b03d2d51417134d9f5d830f27b5e3415825a056b28cf9bc99",
+      "ext": ".css"
+    },
+    {
+      "path": "assets/index-SKYkHkDu.js",
+      "bytes": 44055,
+      "gzip": 14669,
+      "sha256": "c0fecf678e8be3d8e5df6724b691c183f8e799033ab6be4e7a5bfb33805f3fe8",
+      "ext": ".js"
+    }
+  ],
+  "changed": [
+    {
+      "path": "scenes.js",
+      "from": 4439731,
+      "to": 4541001,
+      "d": 101270,
+      "gzFrom": 996409,
+      "gzTo": 1025437,
+      "gzD": 29028
+    },
+    {
+      "path": "pano.js",
+      "from": 3973665,
+      "to": 4045615,
+      "d": 71950,
+      "gzFrom": 824187,
+      "gzTo": 843601,
+      "gzD": 19414
+    },
+    {
+      "path": "shijing.js",
+      "from": 3088249,
+      "to": 3158638,
+      "d": 70389,
+      "gzFrom": 739189,
+      "gzTo": 757163,
+      "gzD": 17974
+    },
+    {
+      "path": "index.html",
+      "from": 16894,
+      "to": 23206,
+      "d": 6312,
+      "gzFrom": 5493,
+      "gzTo": 7127,
+      "gzD": 1634
+    },
+    {
+      "path": "scenes.html",
+      "from": 227810,
+      "to": 233306,
+      "d": 5496,
+      "gzFrom": 51602,
+      "gzTo": 52924,
+      "gzD": 1322
+    },
+    {
+      "path": "yujian.html",
+      "from": 23246,
+      "to": 23575,
+      "d": 329,
+      "gzFrom": 6602,
+      "gzTo": 6658,
+      "gzD": 56
+    },
+    {
+      "path": "secret-realm.js",
+      "from": 1751046,
+      "to": 1750866,
+      "d": -180,
+      "gzFrom": 341547,
+      "gzTo": 341517,
+      "gzD": -30
+    },
+    {
+      "path": "abyss.js",
+      "from": 1535610,
+      "to": 1535442,
+      "d": -168,
+      "gzFrom": 308287,
+      "gzTo": 308251,
+      "gzD": -36
+    },
+    {
+      "path": "backhill.js",
+      "from": 1527797,
+      "to": 1527629,
+      "d": -168,
+      "gzFrom": 313282,
+      "gzTo": 313248,
+      "gzD": -34
+    },
+    {
+      "path": "model.js",
+      "from": 1006270,
+      "to": 1006234,
+      "d": -36,
+      "gzFrom": 186780,
+      "gzTo": 186758,
+      "gzD": -22
+    },
+    {
+      "path": "scenes-mobile-fix.css",
+      "from": 2410,
+      "to": 2374,
+      "d": -36,
+      "gzFrom": 1047,
+      "gzTo": 1027,
+      "gzD": -20
+    },
+    {
+      "path": "viewer.js",
+      "from": 2942683,
+      "to": 2942671,
+      "d": -12,
+      "gzFrom": 733126,
+      "gzTo": 733107,
+      "gzD": -19
+    },
+    {
+      "path": "walk.js",
+      "from": 2989621,
+      "to": 2989609,
+      "d": -12,
+      "gzFrom": 745483,
+      "gzTo": 745470,
+      "gzD": -13
+    },
+    {
+      "path": "secret-realm.html",
+      "from": 24886,
+      "to": 24886,
+      "d": 0,
+      "gzFrom": 6601,
+      "gzTo": 6601,
+      "gzD": 0
+    }
+  ],
+  "addedTop30": [
+    {
+      "path": "assets/scenes/resp/sect-map-v3-1440.jpg",
+      "bytes": 125874,
+      "gzip": 125084,
+      "sha256": "a5caa45eb5e0cacfb7e6e6d9cf50208fa875c2e1957e7de8fa97d2aac24a735a",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/plaza-v3-1440.jpg",
+      "bytes": 108059,
+      "gzip": 106933,
+      "sha256": "f7ddd0d55754b876021334e54700d0a567e84ae205a629735c3d198e16649727",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/cave-v3-1440.jpg",
+      "bytes": 107962,
+      "gzip": 106505,
+      "sha256": "1cc0317cd7292e25d73aa515113f7f08812fdbef9abe1470fe48bcb3530d69b8",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/library-v3-1440.jpg",
+      "bytes": 105844,
+      "gzip": 104348,
+      "sha256": "e2f87241ff80f4a0e155f222455618d67447321b710304176e17b3b27db3b7b4",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/forest-v3-1440.jpg",
+      "bytes": 105510,
+      "gzip": 104789,
+      "sha256": "2faa3c5f0b7c4f9117e768be5ed70dcfe30f695ac2162d6e94a7e2514aa0a1fc",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-baitang.jpg",
+      "bytes": 104547,
+      "gzip": 102312,
+      "sha256": "8c2511401feccf51648597d96b5d83ee87767fb55f7624ab6521b5dd9810a72e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "bytes": 104034,
+      "gzip": 102672,
+      "sha256": "3e57ea53c170f21a968ee0c42379614fc58773645edef5075342ff5951754cfc",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/sect-map-v3-1280.jpg",
+      "bytes": 104008,
+      "gzip": 103224,
+      "sha256": "9423469a2169157c66be156fafb12c25fb9dc189a7cd511491390ed867246bb6",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/alchemy-v3-1440.jpg",
+      "bytes": 103362,
+      "gzip": 102112,
+      "sha256": "1740bf27e83c386165dcab844667eb737b7b238274ac14c0f28c8c09b92d5f7b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-qingwu.jpg",
+      "bytes": 99341,
+      "gzip": 96353,
+      "sha256": "f60f8c11156ba72b36284997de14ac79bbfc14f4147a509e2850fdd3e45e2bf9",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/fu-v3-1440.jpg",
+      "bytes": 96495,
+      "gzip": 94812,
+      "sha256": "c14a3d68619a57adbcb145d93c05402d89f90d63bbeab3465c6bbcdba54cc1e7",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/zhen-v3-1440.jpg",
+      "bytes": 96146,
+      "gzip": 95542,
+      "sha256": "7946d92be15cb478ad86cde9d880b51ad2a99966847a9f496b593a35184efd1f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/tribulation-v3-1440.jpg",
+      "bytes": 93696,
+      "gzip": 91579,
+      "sha256": "67972bc38c18a0f9519bc6086eb098fbaff0e8ca31203c3f97a0cabd99ff6c59",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/keyart-v3-c-1600.jpg",
+      "bytes": 93182,
+      "gzip": 91722,
+      "sha256": "8479617d020c710920950ea4d7364db0ff840b4c50e68f483af317121a885149",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-chen.jpg",
+      "bytes": 92611,
+      "gzip": 90115,
+      "sha256": "20f5492545b223671ede3c38d4029df6e34dc6e2ba0c52e379032eaa3fbf9111",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/gate-v3-1440.jpg",
+      "bytes": 91726,
+      "gzip": 90567,
+      "sha256": "a69e29911d3f82c672106221b757e555f3bf18b3d92706097c3bade716ace9c8",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/cave-v3-1280.jpg",
+      "bytes": 88218,
+      "gzip": 86938,
+      "sha256": "3f0eb78fdae9d44a805d8ae2c16fc30582474176dcbaed718417b00e0584dede",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/plaza-v3-1280.jpg",
+      "bytes": 88160,
+      "gzip": 87377,
+      "sha256": "a5722088f8bae2336574f852a2090b5573f5291a96de3cbb65819aca8ff75dba",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/realm-v3-1440.jpg",
+      "bytes": 86975,
+      "gzip": 86073,
+      "sha256": "6f508c526a902c5d33f48ee669ec70cdec4e866d850afdb6142e6b82736acf31",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/forest-v3-1280.jpg",
+      "bytes": 86583,
+      "gzip": 86078,
+      "sha256": "2fdf96286fea07d3f2c4fb96a0771dd7067ff2f4990b2a587fca4003798f19bb",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/library-v3-1280.jpg",
+      "bytes": 86484,
+      "gzip": 85536,
+      "sha256": "380cedf87c553e29ea24f2c45d0ae8b8e0cf34d868ed2a6003cc604939c8a032",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/shop-v3-1440.jpg",
+      "bytes": 85391,
+      "gzip": 84150,
+      "sha256": "8687be25c93d76d9916743a44d37317703b29ce59db4daed9180c818544bd481",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/alchemy-v3-1280.jpg",
+      "bytes": 83333,
+      "gzip": 82380,
+      "sha256": "e2dbe7849fcf8732e0be14d5f115036b04d27837de6d4e2fa1dfabdb66a7de37",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-icon-sword.png",
+      "bytes": 79522,
+      "gzip": 75182,
+      "sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/resp/keyart-v3-b-1600.jpg",
+      "bytes": 79518,
+      "gzip": 78078,
+      "sha256": "972af3439f303cad55406dbd53954e134a76d5a82c58fae9d7c8eca88041abc3",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/zhen-v3-1280.jpg",
+      "bytes": 78212,
+      "gzip": 77735,
+      "sha256": "2c1457e64b4f0defbc250ebecde19fcc26d0f30547be07964b274d6bd40cde2c",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/fu-v3-1280.jpg",
+      "bytes": 77974,
+      "gzip": 76641,
+      "sha256": "90218afc4a8fae79a0bcc678ec50af469b23beae172d7ca89b5024cf2a221aa9",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-zongzhu.jpg",
+      "bytes": 77491,
+      "gzip": 74068,
+      "sha256": "eaffdde316c63228dd3249c23bb1476ac5e24a2643aa029b2c9457d31668b6f0",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/npc/h04r/h04r-nvzi.jpg",
+      "bytes": 75631,
+      "gzip": 72844,
+      "sha256": "703079a077efc50ebd8c71ac60ad15d0e9964ad86c0cf4ea89e83cb33f105950",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/resp/tribulation-v3-1280.jpg",
+      "bytes": 75442,
+      "gzip": 73844,
+      "sha256": "55144b59c68f9537f6346df1d7a1947c13bb084c4e136fbd06d0e3ebd1db2d7b",
+      "ext": ".jpg"
+    }
+  ],
+  "unchangedCount": 49
+}

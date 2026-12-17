@@ -1,0 +1,48 @@
+## 1. check-chain 夹具（借药链，2026-12-18 种子）
+原夹具（无 origin/way/run）命中：0 张
+补齐 origin/way/run 后命中：c_herb_return
+→ drawEvent 的 0.0 goal_pick / 0.25 w_pick 是硬门；夹具不满足就一直卡在门口，链回响永远轮不到。
+   源码：src/life.js:4885（goal_pick）、src/life.js:5094（w_pick）、src/life.js:5118（ledger due）、src/life.js:5127（opener）
+
+## 2. 链开头排期（LEDGER_OPENER_GAP=5，寿元 80）
+理论上限：寿元 80 → 12 条；寿元 200 → 34 条；总条数 34
+前 12 条 due：lg_lend_open@22 lg_med_open@27 lg_night_open@32 lg_save_open@37 lg_grudge_open@42 lg_swordlend_open@47 lg_herbhelp_open@52 lg_jiangdan_open@57 lg_swordkeep_open@62 lg_taikeep_open@67 lg_shenquit_open@72 lg_duelstand_open@77
+第 13 条起 due：lg_parcel_open@82 lg_sweep_open@87 lg_shicheng_open@92 lg_daihua_open@97 …
+→ 寿元 80 的“正常一世”最多排到 lg_duelstand_open@77；从第 13 条 lg_parcel_open@82 起，后面 22 条结构上排不进。
+
+## 3. K-21 交叉验证：200 世“自然 80 年”（不破境，只抽卡）
+ch1_coal 命中 200/200；首见 min=80 p50=80 max=81
+lg_med_open 命中 0/200（首见：—）
+lg_night_open 命中 0/200（首见：—）
+lg_lend_open 首见：—
+→ 与 K-21「lg_med_open / lg_night_open 自然切片 0/12」一致；ch1_coal 的窗口被主线挤到寿元后段（本探针 p50=80）。
+
+## 4. 第二幕（a2_*）窗口压力
+第二幕家族（a2 / a2_ext / a2e）总 252 张；带年龄窗 252 张；ageMax 分布：22:1 23:1 24:25 25:2 26:6 27:4 28:8 30:9 32:7 33:3 34:8 35:7 36:8 38:1 40:2 42:1 43:1 44:4 45:9 46:7 47:1 48:12 49:1 50:21 52:31 55:6 56:1 58:5 60:4 62:1 64:1 70:2 72:6 74:4 75:2 76:7 78:11 80:22
+drawEvent 的 a2 专口：src/life.js:5162（26–52 岁，55%），仅在前面所有门都没出牌时才轮到。
+实测 life-3000：26–52 岁这一段一共抽到 8326 张卡 / 3000 世 = 2.8 张/世；要分给 252 张候选（约每 91 世才轮到一张）。
+
+## 5. s13_truth（决定结局分支）
+at=52 noStale=true
+  · 「我上去。」（无条件）
+  · 「我不去。」（无条件）
+  · 「换一个人上去。」 ← cond 有门
+  · 「地脉能不能不填。」 ← cond 有门
+→ 不点「我上去」就落不到 stele/bound；换人需要 met.zhao，封井需要 stele+book+cave 三个旗标。
+
+## 6. 开到一半的链
+life-3000 里见过的链开头 12 条；其中回响从未出现：4 条
+lg_med_open(chain=med) lg_taikeep_open(chain=taikeep) lg_shenquit_open(chain=shenquit) lg_duelstand_open(chain=duelstand)
+
+## 7. 经济极值（life-3000）
+得得到但 3000 世一次没消耗：array
+3000 世一次没得到：hide bone yaogu_core leize_core
+lingshi 累计得  124988 / 耗  110594；期末 p50=2 p90=12 max=76；有得世 99.9% / 有耗世 98.7%
+pill    累计得    3476 / 耗    2188；期末 p50=0 p90=1 max=6；有得世 78.3% / 有耗世 57.6%
+charm   累计得    3979 / 耗     276；期末 p50=1 p90=3 max=9；有得世 68.6% / 有耗世 8.9%
+array   累计得      19 / 耗       0；期末 p50=0 p90=0 max=1；有得世 0.6% / 有耗世 0.0%
+herb    累计得   46806 / 耗   12546；期末 p50=15 p90=27 max=41；有得世 93.5% / 有耗世 98.7%
+blood   累计得    7198 / 耗      21；期末 p50=2 p90=5 max=10；有得世 76.8% / 有耗世 0.7%
+tally   累计得    2695 / 耗     549；期末 p50=1 p90=1 max=2；有得世 88.2% / 有耗世 18.3%
+jade    累计得    1154 / 耗     559；期末 p50=0 p90=1 max=3；有得世 31.9% / 有耗世 17.1%
+

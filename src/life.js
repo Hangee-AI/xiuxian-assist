@@ -70,6 +70,9 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
   }
 }
 import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
+import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
+import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
+import { SHIJING_RULES, TREASURE_BOX, SCENE_ORDER } from './shijing/explore_data.js';
 import { TRIAL } from './data_trial.js';
 import { ACT2 } from './data_act2.js';
 import { EVENTS_EXT } from './data_events_ext.js';
@@ -89,6 +92,14 @@ import { EVENTS_EXT14 } from './data_events_ext14.js';
 import { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK, wayPassive, bindWayHelpers } from './data_way.js';
 import { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS } from './data_origin.js';
 import { SPIRIT_CARDS } from './data_spirit.js';
+import {
+  DUEL_RULES, DUEL_ACTIONS, DUEL_CHARM, DUEL_OPPONENTS, DUEL_OPPONENT_ORDER, DUEL_BY_ID,
+  DUEL_TRIGGER_POOLS, DUEL_TRIGGER_TEXT,
+} from './data_duel.js';
+import {
+  createCardDuel, duelActions as cardDuelActions, duelChoose as cardDuelChoose,
+  duelWinChance as cardDuelWinChance, duelIntentView as cardDuelIntentView,
+} from './duel_cards.js';
 import {
   GOALS,
   GOAL_PICK,
@@ -112,7 +123,10 @@ import {
   startFate,
 } from './data_fate.js';
 import { worldEchoFor, roadLines, PATH_ECHO_GAP } from './data_echo.js';
+import * as fates from './fates.js';
 export { worldEchoFor, roadLines, PATH_ECHO_GAP };
+export { fates };
+export { FATES, FATE_ORDER, FATE_RECOMMEND, FATE_RULES } from './data_fates.js';
 import { mountainFor, mountainInfo, mountainLines, mountainVerdict, MOUNTAIN_GAP } from './data_mountain.js';
 export { mountainFor, mountainInfo, mountainLines, mountainVerdict, MOUNTAIN_GAP };
 export { PEOPLE, PEOPLE_ORDER, FAVOR_TIERS, personDef, favorTier, folkProfile, PAIR_BONDS, pairDef, pairKey };
@@ -122,6 +136,8 @@ export { LEDGER_OPENERS, LEDGER_RETURNS };
 export { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine };
 export { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK };
 export { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS, SPIRIT_CARDS };
+export { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER };
+export { DUEL_RULES, DUEL_ACTIONS, DUEL_CHARM, DUEL_OPPONENTS, DUEL_OPPONENT_ORDER, DUEL_TRIGGER_POOLS, DUEL_TRIGGER_TEXT };
 
 // 心事总表 = 基础池 + 扩展池（M-02/M-03）；追加进各自 ext 文件即生效
 const MINDS = [...MINDS_BASE, ...MINDS_EXT, ...MINDS_EXT2, ...MINDS_EXT3, ...MINDS_EXT4, ...MINDS_EXT5, ...MINDS_EXT6, ...MINDS_EXT7, ...MINDS_EXT8, ...MINDS_EXT9];
@@ -187,6 +203,11 @@ export function newLife() {
     lingshi: 0, // 灵石：宗门的钱。买卖、罚、赏都走这里，不进道行公式
     dsl: { last: START_YEAR, due: 0, dueYear: 0, best: 0, done: 0 }, // 宗门大比：从入宗起算，金丹前每六年一次
     seen: {}, // 已看过的事件卡
+    /* G-06 年拍余事：主拍之外同一年补的一拍（见 drawSideEvent）。
+       老档没有这几个字段，按缺省值补，不影响任何旧逻辑。 */
+    sideYear: -1, // 最近一次补余拍的年份（同一年最多一次）
+    sideTurn: 0, // 余拍池轮转到第几拍
+    sideN: 0, // 这一世一共补过几张余拍
     met: {}, // 见过的人
     evCount: 0,
     lastEv: START_YEAR,
@@ -202,6 +223,11 @@ export function newLife() {
     disciple: null, // 收的徒弟：{ id, name, at, stage, stageNames, alive, need, seen }
     exp: { last: -99, count: 0 }, // 出门历练
     items: {}, // 有名字的丹药与符箓（items.js 管）
+    alchemy: { crafts: 0, byLine: { dan: 0, fu: 0 }, made: {}, failed: {}, tries: {} }, // G-03 丹道/制符账
+    shijing: { // G-04 后山秘境寻物账：老档没有就补白纸，进行中的一趟也存这里
+      runs: 0, cleared: 0, tokens: 0, lamps: 0, demons: 0, swords: 0, arrays: 0,
+      extras: 0, best: 0, lastAt: 0, history: [], run: null,
+    },
     tribBoost: 0, // 今天这一关的加成
     guard: 0, // 能替你挡一下的东西
     secBonus: 0, // 下一次闭关的道行加成
@@ -220,6 +246,19 @@ export function newLife() {
     fate: null,
     fateSkipped: 0,
     fateOthers: [], // 立命时没被认下的人：没走的那条路用
+    /* G-05 命格（与上面的命里人 l.fate 是两回事）：开局三选一，一世不改。
+       老档没有这些字段 = 无命格，所有钩子保持原样数值。 */
+    fateCard: null, // FATES 的 id
+    fateOffers: [], // 这一世摇出的三张候选
+    fatePickedAt: 0,
+    fateCardSkipped: false, // 这次开局点了「先不选」；命簿里仍可回来定
+    fateBank: 0, // 本世可用传承点（从 K-09 遗泽带进来）
+    fateBaseBank: 0, // 带入时的基数，relic 结算用它减已花
+    fateSpent: 0,
+    fateSeen: {}, // 跨世见过的命格
+    fateUnlocked: {}, // 已解锁的传承命格
+    fateActs: {}, // 本世命格抉择 / 联动计数
+    fateLast: '', // 上一世最后选的命格
     /* 世界回声：出身/路线/愿/那一夜/没走的路，各回应一次。
        pathEchoAt 与账本回声的 echoAt 各走各的计时。 */
     echoTopics: {},
@@ -266,6 +305,8 @@ export function newLife() {
     ledgerLost: {}, // 没等到的（id -> { year, why, name, note, kind }）
     /* 后山/剑狱打出来的东西，会折回这一年 */
     battle: { wins: 0, losses: 0, bestLayer: 0, lastAt: 0, seen: {} }, // 战绩：只记这一世
+    /* G-02 斗法：这一世打过几场、见过哪些对手。老档没有就补白纸。 */
+    duel: { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} },
     wounds: [], // 旧伤：{ id, name, at, until, pen, note }。闭关/渡劫都要先问它
     swordIntent: 0, // 剑意：赢出来的手上功夫，进渡劫、进事件
     /* 剑狱回山：dungeon.html 只在门外留一份 last.v1 记录，这里折成这一世的因果账。
@@ -377,6 +418,27 @@ export function ensure(state) {
   if (!Number.isFinite(+l.fateSkipped)) l.fateSkipped = 0;
   if (!Array.isArray(l.fateOthers)) l.fateOthers = [];
   l.fateOthers = l.fateOthers.filter((x) => typeof x === 'string').slice(0, 2);
+  // G-05 命格：老档没有这一栏就保持空（= 无命格，原样数值）；坏值收回合法值。
+  if (l.fateCard !== undefined && l.fateCard !== null && !fates.isFate(l.fateCard)) l.fateCard = null;
+  if (!Array.isArray(l.fateOffers)) l.fateOffers = [];
+  l.fateOffers = l.fateOffers.filter((id) => fates.isFate(id)).slice(0, 5);
+  if (!Number.isFinite(+l.fatePickedAt)) l.fatePickedAt = 0;
+  l.fateCardSkipped = l.fateCardSkipped === true;
+  if (!Number.isFinite(+l.fateBank)) l.fateBank = 0;
+  l.fateBank = Math.max(0, Math.round(+l.fateBank));
+  if (!Number.isFinite(+l.fateBaseBank)) l.fateBaseBank = l.fateBank;
+  l.fateBaseBank = Math.max(0, Math.round(+l.fateBaseBank));
+  if (!Number.isFinite(+l.fateSpent)) l.fateSpent = 0;
+  l.fateSpent = Math.max(0, Math.round(+l.fateSpent));
+  if (!l.fateSeen || typeof l.fateSeen !== 'object' || Array.isArray(l.fateSeen)) l.fateSeen = {};
+  for (const k of Object.keys(l.fateSeen)) {
+    if (!fates.isFate(k)) delete l.fateSeen[k];
+    else l.fateSeen[k] = Math.max(0, Math.round(Number(l.fateSeen[k]) || 0));
+  }
+  if (!l.fateUnlocked || typeof l.fateUnlocked !== 'object' || Array.isArray(l.fateUnlocked)) l.fateUnlocked = {};
+  for (const k of Object.keys(l.fateUnlocked)) if (!fates.isFate(k)) delete l.fateUnlocked[k];
+  if (!l.fateActs || typeof l.fateActs !== 'object' || Array.isArray(l.fateActs)) l.fateActs = {};
+  if (typeof l.fateLast !== 'string') l.fateLast = '';
   // 世界回声：老存档没有这两栏；话题表存坏了就收回空表，下一次自己还会来。
   if (!l.echoTopics || typeof l.echoTopics !== 'object') l.echoTopics = {};
   for (const k of ['origin', 'way', 'goal', 'resolve', 'road']) {
@@ -414,6 +476,7 @@ export function ensure(state) {
   if (!l.story.seen) l.story.seen = {};
   if (!l.story.flags) l.story.flags = {};
   if (l.hunt === undefined) l.hunt = null;
+  if (l.caveKeep === undefined) l.caveKeep = 0;
   if (l.decade === undefined) l.decade = START_YEAR - 1;
   if (l.elder === undefined) l.elder = null;
   if (l.disciple === undefined) l.disciple = null;
@@ -458,6 +521,86 @@ export function ensure(state) {
   if (!l.battle || typeof l.battle !== 'object') l.battle = { wins: 0, losses: 0, bestLayer: 0, lastAt: 0, seen: {} };
   if (!l.battle.seen || typeof l.battle.seen !== 'object') l.battle.seen = {};
   for (const k of ['wins', 'losses', 'bestLayer', 'lastAt']) if (!Number.isFinite(+l.battle[k])) l.battle[k] = 0;
+  // G-02 斗法账：老档没这一栏，补一张白纸；坏值收回 0，不把 NaN 带进下一场。
+  if (!l.duel || typeof l.duel !== 'object' || Array.isArray(l.duel)) {
+    l.duel = { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} };
+  }
+  for (const k of ['runs', 'wins', 'losses', 'fled', 'lastAt']) {
+    l.duel[k] = Math.max(0, Math.round(Number(l.duel[k]) || 0));
+  }
+  if (typeof l.duel.lastFoe !== 'string') l.duel.lastFoe = '';
+  if (!l.duel.seen || typeof l.duel.seen !== 'object' || Array.isArray(l.duel.seen)) l.duel.seen = {};
+  // G-03 丹道/制符账：老档没有就补白纸；坏值收回合法值，别让炉次变成 NaN。
+  if (!l.alchemy || typeof l.alchemy !== 'object' || Array.isArray(l.alchemy)) {
+    l.alchemy = { crafts: 0, byLine: { dan: 0, fu: 0 }, made: {}, failed: {}, tries: {} };
+  }
+  l.alchemy.crafts = Math.max(0, Math.round(Number(l.alchemy.crafts) || 0));
+  if (!l.alchemy.byLine || typeof l.alchemy.byLine !== 'object' || Array.isArray(l.alchemy.byLine)) {
+    l.alchemy.byLine = { dan: 0, fu: 0 };
+  }
+  for (const k of ['dan', 'fu']) l.alchemy.byLine[k] = Math.max(0, Math.round(Number(l.alchemy.byLine[k]) || 0));
+  for (const k of ['made', 'failed', 'tries']) {
+    if (!l.alchemy[k] || typeof l.alchemy[k] !== 'object' || Array.isArray(l.alchemy[k])) l.alchemy[k] = {};
+    for (const id of Object.keys(l.alchemy[k])) {
+      const n = Number(l.alchemy[k][id]);
+      if (!Number.isFinite(n) || n <= 0) delete l.alchemy[k][id];
+      else l.alchemy[k][id] = Math.floor(n);
+    }
+  }
+  // G-04 后山秘境寻物账：老档补白纸；坏值收回合法值；进行中的一趟坏了就当没入山。
+  const shijingDefault = () => ({
+    runs: 0, cleared: 0, tokens: 0, lamps: 0, demons: 0, swords: 0, arrays: 0,
+    extras: 0, best: 0, lastAt: 0, history: [], run: null,
+  });
+  if (!l.shijing || typeof l.shijing !== 'object' || Array.isArray(l.shijing)) l.shijing = shijingDefault();
+  for (const k of ['runs', 'cleared', 'tokens', 'lamps', 'demons', 'swords', 'arrays', 'extras', 'best', 'lastAt']) {
+    l.shijing[k] = Math.max(0, Math.round(Number(l.shijing[k]) || 0));
+  }
+  l.shijing.lamps = Math.min(SHIJING_RULES.lampMax, l.shijing.lamps);
+  if (!Array.isArray(l.shijing.history)) l.shijing.history = [];
+  l.shijing.history = l.shijing.history
+    .filter((r) => r && typeof r === 'object' && !Array.isArray(r))
+    .map((r) => ({
+      year: Math.max(0, Math.round(Number(r.year) || 0)),
+      tokens: Math.max(0, Math.round(Number(r.tokens) || 0)),
+      lost: Math.max(0, Math.round(Number(r.lost) || 0)),
+      lamps: Math.max(0, Math.round(Number(r.lamps) || 0)),
+      years: Math.max(0, Math.round(Number(r.years) || 0)),
+      merit: Math.max(0, Math.round(Number(r.merit) || 0)),
+      lingshi: Math.max(0, Math.round(Number(r.lingshi) || 0)),
+      sword: typeof r.sword === 'string' ? r.sword : '',
+      demon: r.demon === true,
+      fail: ['wound', 'stamina'].includes(r.fail) ? r.fail : '',
+    }))
+    .slice(-SHIJING_RULES.historyMax);
+  if (l.shijing.run !== null && (typeof l.shijing.run !== 'object' || Array.isArray(l.shijing.run))) {
+    l.shijing.run = null;
+  }
+  if (l.shijing.run) {
+    const r = l.shijing.run;
+    const okScene = r.scene === 'back' || SCENE_ORDER.includes(r.scene);
+    if (!okScene || r.v !== SHIJING_RULES.version) {
+      l.shijing.run = null;
+    } else {
+      r.stamina = Math.max(0, Math.min(30, Math.round(Number(r.stamina) || 0)));
+      r.maxStamina = Math.max(1, Math.min(30, Math.round(Number(r.maxStamina) || SHIJING_RULES.staminaMax)));
+      r.lamps = Math.max(0, Math.min(SHIJING_RULES.lampMax, Math.round(Number(r.lamps) || 0)));
+      r.hurt = Math.max(0, Math.round(Number(r.hurt) || 0));
+      r.extraYears = Math.max(0, Math.min(20, Math.round(Number(r.extraYears) || 0)));
+      if (!r.tokens || typeof r.tokens !== 'object' || Array.isArray(r.tokens)) r.tokens = {};
+      if (!r.clues || typeof r.clues !== 'object' || Array.isArray(r.clues)) r.clues = {};
+      if (!r.rewards || typeof r.rewards !== 'object' || Array.isArray(r.rewards)) {
+        r.rewards = { lingshi: 0, herb: 0, charm: 0, pill: 0, wu: 0, merit: 0, swordIntent: 0, tribBoost: 0, namedItems: {} };
+      }
+      if (!Array.isArray(r.wounds)) r.wounds = [];
+      if (!Array.isArray(r.log)) r.log = [];
+      if (!Array.isArray(r.observed)) r.observed = [];
+      if (!r.sceneAllBonus || typeof r.sceneAllBonus !== 'object' || Array.isArray(r.sceneAllBonus)) r.sceneAllBonus = {};
+      if (!SCENE_ORDER.includes(r.favored)) r.favored = SCENE_ORDER[0];
+      if (r.phase !== 'sword_pick') r.phase = null;
+      if (r.pending && typeof r.pending !== 'object') r.pending = null;
+    }
+  }
   if (!Array.isArray(l.wounds)) l.wounds = [];
   if (!Number.isFinite(+l.swordIntent)) l.swordIntent = 0;
   if (!l.chapter || typeof l.chapter !== 'object') l.chapter = { n: 0, since: START_YEAR, done: {}, missed: {} };
@@ -513,9 +656,16 @@ export function spend(state, n, raw = false) {
   // 已经按余寿比例算过的惩罚，不再叠一层光阴。
   const flow = raw ? 1 : yearFlowOf(state);
   const years = n > 0 ? Math.max(1, Math.round(n * flow)) : 0;
-  l.year += years;
+  // 一年一年往前走：annualTick 必须看到「当年」的年份，而不是一次性跳到终点。
+  // 旧写法先加满 years 再循环 years 次，所有 annualTick 都看到同一个终点年份，
+  // 年份落在 5 的倍数时月俸会被重复发 years 次（P0）。
+  const y0 = l.year;
   spentPend += years;
-  for (let i = 0; i < years; i++) annualTick(state);
+  for (let i = 0; i < years; i++) {
+    l.year = y0 + i + 1;
+    annualTick(state);
+  }
+  l.year = y0 + years;
   worldTick(state);
   return l.year;
 }
@@ -587,6 +737,21 @@ export function namesGone(l, card) {
   return names.some((n) => text.includes(n));
 }
 
+/** 世界年结的子步骤：普通数据异常记 warn 不停其它步骤；
+ *  TypeError / ReferenceError / RangeError 属于代码级错误，必须抛出并留错误日志，不能吞成 warn。 */
+function runWorldStep(name, fn, state) {
+  try {
+    return fn(state) || [];
+  } catch (err) {
+    if (err instanceof TypeError || err instanceof ReferenceError || err instanceof RangeError) {
+      console.error(`worldTick/${name} failed`, err);
+      throw err;
+    }
+    console.warn(`${name} failed`, err);
+    return [];
+  }
+}
+
 /** 推时间后检查世界变化；返回这一次新发生的（闭关出关要展示） */
 export function worldTick(state) {
   const l = ensure(state);
@@ -605,36 +770,12 @@ export function worldTick(state) {
     out.push('名单上那一行，兑现了。');
   }
   // 你不在场的那些年，人和潮汐也照样走
-  try {
-    out.push(...folkTick(state));
-  } catch (err) {
-    console.warn('folkTick failed', err);
-  }
-  try {
-    out.push(...mindTick(state));
-  } catch (err) {
-    console.warn('mindTick failed', err);
-  }
-  try {
-    out.push(...ledgerTick(state));
-  } catch (err) {
-    console.warn('ledgerTick failed', err);
-  }
-  try {
-    out.push(...woundTick(state));
-  } catch (err) {
-    console.warn('woundTick failed', err);
-  }
-  try {
-    out.push(...chapterTick(state));
-  } catch (err) {
-    console.warn('chapterTick failed', err);
-  }
-  try {
-    partyTick(state);
-  } catch (err) {
-    console.warn('partyTick failed', err);
-  }
+  out.push(...runWorldStep('folkTick', folkTick, state));
+  out.push(...runWorldStep('mindTick', mindTick, state));
+  out.push(...runWorldStep('ledgerTick', ledgerTick, state));
+  out.push(...runWorldStep('woundTick', woundTick, state));
+  out.push(...runWorldStep('chapterTick', chapterTick, state));
+  runWorldStep('partyTick', partyTick, state);
   return out;
 }
 
@@ -740,8 +881,12 @@ export function bagCount(state) {
  * 年度牌的「灵石 +N」直接拿它显示，不能把余额当成这一笔的收入。 */
 export function addLingshi(state, n) {
   const l = ensure(state);
-  const v = Math.round(Number(n));
+  let v = Math.round(Number(n));
   if (!Number.isFinite(v)) return 0; // 算错了就当没发：一次 NaN 会一路跟着存档走
+  if (v > 0) {
+    const mul = fates.lingshiMul(state);
+    if (mul !== 1) v = Math.max(1, Math.round(v * mul));
+  }
   const before = l.lingshi || 0;
   l.lingshi = Math.max(0, before + v);
   return l.lingshi - before;
@@ -755,6 +900,67 @@ export function spendLingshi(state, n) {
   return true;
 }
 export const lingshiOf = (state) => ensure(state).lingshi || 0;
+
+/* 洞府维护（后期灵石出口）：不是自动扣钱，是玩家自己选的长期投入。
+ * 疏浚灵脉 → 寿元 +1；每次维护比上一次贵一点，越修越知道钱花在哪。 */
+export const CAVE_KEEP_BASE = 60;
+export function caveKeepCost(state) {
+  const l = ensure(state);
+  return CAVE_KEEP_BASE + 40 * (l.caveKeep || 0) + 4 * (l.realm || 0);
+}
+export function maintainCave(state) {
+  const l = ensure(state);
+  const cost = caveKeepCost(state);
+  if ((l.lingshi || 0) < cost) return { ok: false, why: `灵石不够（要 ${cost} 枚）。` };
+  spendLingshi(state, cost);
+  l.caveKeep = (l.caveKeep || 0) + 1;
+  const spanGain = addSpanYears(state, 1);
+  log(state, 'deed', `第 ${l.year} 年，你请人疏浚洞府灵脉，花了 ${cost} 枚灵石。地气顺了，寿元延了 ${spanGain} 年。`);
+  return { ok: true, cost, keep: l.caveKeep, spanGain };
+}
+
+/* --------------------------- G-04 后山秘境 · 三信物换宝 --------------------------- */
+/* 3 件信物带回主账本，换一只固定的「后山宝匣」：
+   灵石 28 · 道行 12 · 悟 2 · 药 2 · 有名字的丹/符一件（按 rng 取）。
+   信物本身还能折战力/渡劫加成，换不换是玩家的选择，不强制。 */
+export function exchangeShijingTreasure(state, rng = Math.random) {
+  const l = ensure(state);
+  const cost = TREASURE_BOX.tallyCost;
+  if ((l.bag.tally || 0) < cost) {
+    return { ok: false, why: `信物不够（要 ${cost} 件，身上 ${l.bag.tally || 0} 件）。` };
+  }
+  takeItem(state, 'tally', cost);
+  const boxLingshi = Math.round(TREASURE_BOX.lingshi * fates.treasureLingshiMul(state));
+  const lingshi = addLingshi(state, boxLingshi);
+  const merit = gainMerit(state, TREASURE_BOX.merit);
+  l.wu = (l.wu || 0) + TREASURE_BOX.wu;
+  addItem(state, 'herb', TREASURE_BOX.herb);
+  const pool = TREASURE_BOX.namedPool || [];
+  const idx = Math.max(0, Math.min(pool.length - 1, Math.floor(Math.max(0, Math.min(0.999999, Number(rng()) || 0)) * pool.length)));
+  const namedId = pool[idx] || 'p_xisui';
+  l.items = l.items || {};
+  l.items[namedId] = (l.items[namedId] || 0) + 1;
+  l.shijing.extras = (l.shijing.extras || 0) + 1;
+  const namedName = (TREASURE_BOX.namedNames && TREASURE_BOX.namedNames[namedId]) || namedId;
+  log(state, 'deed', `第 ${l.year} 年，你把三件信物摆回后山账上，换回一只${TREASURE_BOX.name}：灵石 +${lingshi}、${namedName} ×1。`);
+  return {
+    ok: true, box: TREASURE_BOX.name, lingshi, merit,
+    wu: TREASURE_BOX.wu, herb: TREASURE_BOX.herb,
+    namedId, namedName, tallyLeft: l.bag.tally || 0,
+  };
+}
+
+/* 主游戏秘境面板只读这一眼：入山几次、带回过几件信物、灯/心魔/拾剑各多少。 */
+export function shijingSummary(state) {
+  const l = ensure(state);
+  const s = l.shijing;
+  return {
+    runs: s.runs, cleared: s.cleared, tokens: s.tokens, tally: l.bag.tally || 0,
+    lamps: s.lamps, demons: s.demons, swords: s.swords, arrays: s.arrays,
+    extras: s.extras, best: s.best, lastAt: s.lastAt,
+    active: !!s.run, activeScene: s.run ? s.run.scene : null,
+  };
+}
 
 /* --------------------------- 修行路线的小加成 --------------------------- */
 /* 内容层写路线分支时，最常犯的错是单位：secBonus 存小数（0.5 = 五成），
@@ -863,8 +1069,6 @@ export function notePill(state, q) {
 export function eatPill(state) {
   const l = ensure(state);
   const before = l.pillsEaten || 0;
-  const q = l.pillGrade || '中品';
-  const spanMul = PILL_YEARS[q] ?? 1;
   // 先扫有名字的丹：选 tier 最高的那枚——续命丹 > 破境丹 > 回气丹 > 无名丹
   let chosenId = null;
   let chosenTier = 0;
@@ -872,6 +1076,9 @@ export function eatPill(state) {
     const tier = pillTierOf(id);
     if (tier > chosenTier) { chosenTier = tier; chosenId = id; }
   }
+  // 成色优先读这枚丹自己的品（G-03 炼出来有 itemQ），没有再用这一世最好成色
+  const q = (chosenId && l.itemQ && l.itemQ[chosenId]) || l.pillGrade || '中品';
+  const spanMul = PILL_YEARS[q] ?? 1;
   let pillTierMul = 1;
   if (chosenId) {
     // 用有名字的丹：tier 越高续命越强（一阶 ×1.0，二阶 ×1.3，三阶 ×1.6）
@@ -882,11 +1089,22 @@ export function eatPill(state) {
     // 退回到无名丹（老存档 / 随机捡到的）
     if (!takeItem(state, 'pill', 1)) return 0;
   }
-  const base = [10, 8, 7, 6, 5, 4][before] ?? 2;
-  const gainYear = Math.max(1, Math.round(base * spanMul * pillTierMul + ((l.artBonus && l.artBonus.pillSpan) || 0) + wayPassive(l).pillSpan));
+  const idx = fates.pillDiminishHalf(state) ? Math.floor(before / 2) : before;
+  const base = [10, 8, 7, 6, 5, 4][idx] ?? 2;
+  const gainYear = Math.max(1, Math.round(
+    base * spanMul * pillTierMul * fates.pillSpanMul(state)
+    + ((l.artBonus && l.artBonus.pillSpan) || 0)
+    + wayPassive(l).pillSpan
+  ));
   l.pillsEaten = before + 1;
   l.span += gainYear;
   l.flags.pillUsed = q;
+  // G-03：这几颗丹除了续命，还各自带一点自己的药性。
+  if (chosenId === 'p_liaoshang') healWound(state);
+  if (chosenId === 'p_jianyi') addIntent(state, 1);
+  if (chosenId === 'p_juling') l.wu = (l.wu || 0) + 1;
+  // G-05 药人之体：不管吃的是什么丹，药性都会顺手养一处旧伤。
+  if (fates.pillHealWound(state)) healWound(state);
   return gainYear;
 }
 
@@ -896,11 +1114,12 @@ function pillTierOf(id) {
   if (!id || !id.startsWith('p_')) return 0;
   // p_huiqi (1), p_ninglu (1), p_quhan (1), p_xisui (2), p_pozhang (2),
   // p_guyuan (2), p_ranxue (2), p_xuming (3), p_pojing (3), p_yinlei (3)
+  // G-03 新丹：p_liaoshang/p_juling (1), p_jianyi (2), p_dujie (3)
   // 硬编码一个 tier 映射比扫 data_items.js 便宜且不引循环
   const map = {
-    p_huiqi: 1, p_ninglu: 1, p_quhan: 1,
-    p_xisui: 2, p_pozhang: 2, p_guyuan: 2, p_ranxue: 2,
-    p_xuming: 3, p_pojing: 3, p_yinlei: 3,
+    p_huiqi: 1, p_ninglu: 1, p_quhan: 1, p_liaoshang: 1, p_juling: 1,
+    p_xisui: 2, p_pozhang: 2, p_guyuan: 2, p_ranxue: 2, p_jianyi: 2,
+    p_xuming: 3, p_pojing: 3, p_yinlei: 3, p_dujie: 3,
   };
   return map[id] || 0;
 }
@@ -988,9 +1207,12 @@ export function meritCap(state) {
 export function gainMerit(state, n) {
   const cur = state.merit || 0;
   if (n < 0) { state.merit = Math.max(0, cur + n); return n; }
+  let base = Number(n) || 0;
+  const mul = fates.meritMul(state);
+  if (mul !== 1) base = Math.max(0, Math.round(base * mul));
   // 功德的顶要算上业力：道行是「功德 − 业力×5」，不然背着债的人永远补不回门槛
   const cap = meritCap(state);
-  const withParty = n + Math.round(n * 0.1 * partyOf(state).length * (partyMood(state).gain || 1));
+  const withParty = base + Math.round(base * 0.1 * partyOf(state).length * (partyMood(state).gain || 1));
   const add = Math.max(0, Math.min(withParty, cap - cur));
   state.merit = cur + add;
   return add;
@@ -1027,6 +1249,11 @@ export function bioLine(state) {
 export function originInfo(state) {
   const l = ensure(state);
   return l.origin ? ORIGINS[l.origin] || null : null;
+}
+
+/** G-05 命格：门后「出」结局要求的命簿录成数（残卷 / 无字命会降低门槛） */
+export function gateCodexRatio(state) {
+  return fates.gateRatio(state);
 }
 
 const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -1167,7 +1394,8 @@ export function seclude(state, years, mul) {
     * (1 + ((l.artBonus && l.artBonus.seclude) || 0))
     * (1 + wayPassive(l).sec)
     * (1 - woundPenalty(state))
-    * (ROOT_SECLUDE[rootGradeOf(state)] ?? 1);
+    * (ROOT_SECLUDE[rootGradeOf(state)] ?? 1)
+    * fates.secludeMul(state);
   // 闭关前用过的东西在这一闭里兑现（镇山符、静心丹），用完就没了
   const risk = (0.01 + Math.min(0.02, l.karma * 0.004)) * (1 + (l.secRisk || 0))
     * ((l.artBonus && l.artBonus.fire) || 1);
@@ -1240,6 +1468,7 @@ export function tribScore(state, base) {
   r += 0.03 * RANKS.indexOf(rankOf(state));
   r += ledgerMood(state).delta; // 账本问心：清账 +，赖账/过期 −
   r += diffOf(state).trib;
+  r += fates.tribAdd(state); // 命格：福缘 / 晚成的渡劫底子
   const out = Math.max(0.05, Math.min(0.75, r));
   // 老档/导入档里有一个坏数（悟、业力、信物写成字符串），上面几项就会一起变 NaN，
   // 渡劫面板会显示「NaN%」。这里兜住：算不出来就按最保守的那一档。
@@ -1268,18 +1497,29 @@ const BATTLE_SRC = { abyss: '心渊', dungeon: '剑狱', trial: '试剑坪' };
 
 export function addWound(state, w = {}) {
   const l = ensure(state);
+  let years = Math.max(1, Math.round(w.years || 2));
+  let pen = Math.max(0.05, Math.min(0.5, w.pen == null ? 0.22 : w.pen));
+  let name = w.name || '旧伤';
+  let note = w.note || '';
+  let span = w.span;
+  // 药人之体：炸炉 / 符火这类火伤来得轻、去得快（别的伤照旧）
+  if (fates.woundSoften(state) && /炸炉|符火|烫伤|灼伤|毒/.test(name)) {
+    years = Math.max(1, years - 1);
+    pen = Math.max(0.05, Math.round(pen * 0.6 * 100) / 100);
+    note = note ? `${note}（药人之体压住了火毒）` : '药人之体压住了火毒。';
+  }
   const row = {
     id: w.id || `w_${l.year}_${Math.floor(Math.random() * 1e6)}`,
-    name: w.name || '旧伤',
+    name,
     at: l.year,
-    until: l.year + Math.max(1, Math.round(w.years || 2)),
-    pen: Math.max(0.05, Math.min(0.5, w.pen == null ? 0.22 : w.pen)),
-    note: w.note || '',
+    until: l.year + years,
+    pen,
+    note,
   };
   l.wounds.push(row);
   if (l.wounds.length > 4) l.wounds = l.wounds.slice(-4);
   // 伤得重会折寿，但不当场要命：留一年，让人有机会把伤养回去
-  if (w.span) l.span = Math.max(l.year + 1, l.span - Math.max(0, Math.round(w.span)));
+  if (span) l.span = Math.max(l.year + 1, l.span - Math.max(0, Math.round(span)));
   log(state, 'omen', `${row.name}${row.note ? `：${row.note}` : '。'}`);
   return row;
 }
@@ -1595,6 +1835,453 @@ export function duelSettle(state, outcome, foe = {}) {
   return { ok: false, line: '你收了剑，退了出来。', rank: swordRankOf(state) };
 }
 
+/* ============================== G-02 · 试炼·斗法 ==============================
+ * 3–5 回合轻量卡牌斗法：攻 / 守 / 借势 / 用符 / 服丹 / 退。
+ * 状态机在 duel_cards.js（纯函数）；这里负责从这一世的账里取人、落账、选对手。
+ * 旧的人命斗法 duelSettle 保留不动，宗门大比等旧路径照旧能走。 */
+
+function legacyDuelId(foe = {}) {
+  const kind = String(foe.kind || '');
+  const name = String(foe.name || '');
+  if (kind === 'demon' || /心魔/.test(name)) return 'inner_demon';
+  if (kind === 'bandit' || /劫|拦路|旧衣|山贼/.test(name)) return 'robber';
+  if (kind === 'grudge' || /仇|讨债/.test(name)) return 'grudge_avenger';
+  if (/同门|演武/.test(name)) return 'sect_mate';
+  if (/守塔|塔下/.test(name)) return 'tower_keeper';
+  if (/雷|劫云/.test(name)) return 'tribulation_guardian';
+  if (/剑灵|剑冢/.test(name)) return 'sword_spirit';
+  if (/守灵|后山|寻物/.test(name)) return 'realm_guardian';
+  if (/狼/.test(name)) return 'mountain_wolf';
+  if (/猿/.test(name)) return 'beast_ape';
+  if (/骨|傀/.test(name)) return 'bone_puppet';
+  return 'wandering_swordsman';
+}
+
+/** 取一个斗法对手：key 可以是对手 id、触发点（sword/grudge/road/realm/tribulation/demon/sect）、
+ *  或 'legacy'（配合 opts.legacyFoe 把旧事件 / 旧账上的 foe 翻译成新对手）。 */
+export function duelOpponentFor(state, key, opts = {}) {
+  const l = ensure(state);
+  let id = '';
+  if (key && typeof key === 'object') {
+    const base = { ...key };
+    if (!base.id) base.id = 'custom';
+    return base;
+  }
+  if (typeof key === 'string' && DUEL_BY_ID[key]) id = key;
+  else if (key === 'legacy' && opts.legacyFoe) id = legacyDuelId(opts.legacyFoe);
+  else if (typeof key === 'string' && DUEL_TRIGGER_POOLS[key]) {
+    const pool = DUEL_TRIGGER_POOLS[key];
+    const n = Math.max(0, Number(l.duel && l.duel.runs) || 0);
+    id = pool[n % pool.length];
+  } else {
+    id = (opts.opponentId && DUEL_BY_ID[opts.opponentId]) ? opts.opponentId : 'sect_mate';
+  }
+  const base = { ...(DUEL_BY_ID[id] || DUEL_BY_ID.sect_mate) };
+  if (opts.legacyFoe) {
+    if (opts.legacyFoe.name) base.name = String(opts.legacyFoe.name);
+    if (opts.legacyFoe.sub) base.sub = String(opts.legacyFoe.sub);
+    const amount = Math.max(1, Number(opts.legacyFoe.amount) || 1);
+    if (amount > 1) base.hp = Math.round(base.hp * Math.min(1.45, 1 + (amount - 1) * 0.15));
+  }
+  if (opts.name) base.name = String(opts.name);
+  if (opts.sub) base.sub = String(opts.sub);
+  return base;
+}
+
+/** 这一世此刻的斗法档案。scenes 会把 vitals 的 hp/hpMax 传进来；Node 里走同一套公式的近似值。 */
+export function duelProfile(state, overrides = {}) {
+  const l = ensure(state);
+  const sp = state.spirit || {};
+  const traits = Array.isArray(sp.traits) ? sp.traits : [];
+  const rank = rankOf(state);
+  const rankIdx = Math.max(0, RANKS.indexOf(rank));
+  const hpMaxBase = Math.round(
+    (Number(sp.gradeHp) || 100) + (Number(sp.purity) || 0) * 0.12
+    + (traits.some((t) => t && t.id === 'tipo') ? 18 : 0)
+    + (l.year < 20 ? 6 : 0)
+    + ((l.artBonus && l.artBonus.hp) || 0) + (l.lineageHp || 0) + (l.relicHp || 0)
+    + wayPassive(l).hp
+  );
+  const hpMax = Math.max(1, Math.round(Number(overrides.hpMax) || hpMaxBase));
+  const hp = overrides.hp != null ? Number(overrides.hp) : (l.hp != null ? Number(l.hp) : hpMax);
+  let pill = l.bag && l.bag.pill ? l.bag.pill : 0;
+  for (const [k, v] of Object.entries(l.items || {})) if (k.startsWith('p_') && v > 0) pill += v;
+  // G-03：丹道/制符做出来的有名字符（t_/c_）也能在斗法里烧，和无名符同层。
+  let charm = (l.bag && l.bag.charm) || 0;
+  for (const [k, v] of Object.entries(l.items || {})) {
+    if (v > 0 && (/^(t_|c_)/.test(k) || k === 'x_goufu')) charm += v;
+  }
+  return {
+    name: overrides.name || l.name || '无名',
+    rankName: overrides.rankName || rank.name,
+    hp: Math.max(1, Math.min(hpMax, Math.round(Number.isFinite(hp) ? hp : hpMax))),
+    hpMax,
+    dao: daoOf(state),
+    swordIntent: l.swordIntent || 0,
+    rankIdx,
+    purity: Number(sp.purity) || 0,
+    element: sp.element || 'metal',
+    traits,
+    qiyun: traits.some((t) => t && t.id === 'qiyun'),
+    jiangu: traits.some((t) => t && t.id === 'jiangu'),
+    fate: l.fateCard || '',
+    charm,
+    pill,
+  };
+}
+
+/** 开一场斗法：返回 duel 状态对象（可交给 duelStep 走回合，最后交 duelSettleCard 落账）。 */
+export function startDuel(state, keyOrDef, opts = {}) {
+  const def = (keyOrDef && typeof keyOrDef === 'object')
+    ? { ...keyOrDef }
+    : duelOpponentFor(state, keyOrDef, opts);
+  const profile = opts.profile || duelProfile(state, opts.profileOverrides || opts);
+  const keyStr = typeof keyOrDef === 'string' ? keyOrDef : '';
+  const trigger = opts.trigger
+    || (keyStr && DUEL_TRIGGER_POOLS[keyStr] ? keyStr : '')
+    || def.trigger || def.kind || 'manual';
+  const duel = createCardDuel(profile, def, {
+    trigger,
+    title: opts.title,
+    text: opts.text,
+    maxRounds: opts.maxRounds,
+    opponentId: def.id,
+  });
+  // G-05 命格：攻伐 / 暴击按命格改；把命格标在 duel 上，浮层与测试都看得见
+  const badge = fates.duelBadge(state);
+  if (badge) {
+    const mul = fates.duelAtkMul(state);
+    if (mul !== 1) duel.player.atk = Math.max(1, Math.round(duel.player.atk * mul));
+    const crit = fates.duelCritAdd(state);
+    if (crit) duel.player.critRate = Math.min(0.5, (duel.player.critRate || 0) + crit);
+    duel.fate = badge;
+  }
+  return duel;
+}
+
+export const duelActions = (duel) => cardDuelActions(duel);
+export const duelWinChance = (duel) => cardDuelWinChance(duel);
+export const duelIntentView = (duel) => cardDuelIntentView(duel);
+
+/** 出一式。只改 duel 对象，不碰 state；符/丹的消耗记在 duel.player 上，收场时一次扣清。 */
+export function duelStep(state, duel, actionId, opts = {}) {
+  return cardDuelChoose(duel, actionId, opts.rng || Math.random);
+}
+
+function consumeDuelResource(state, kind, n) {
+  const l = ensure(state);
+  let left = Math.max(0, Math.round(Number(n) || 0));
+  let taken = 0;
+  const ids = [];
+  if (!left) return { taken: 0, ids };
+  if (kind === 'charm') {
+    while (left > 0 && (l.bag.charm || 0) > 0) {
+      l.bag.charm -= 1;
+      left -= 1;
+      taken += 1;
+    }
+    // G-03：袋里的无名符烧完了，再烧做出来的有名字符（护身符 / 剑意符等）。
+    while (left > 0) {
+      const key = Object.keys(l.items || {}).find((k) => (/^(t_|c_)/.test(k) || k === 'x_goufu') && (l.items[k] || 0) > 0);
+      if (!key) break;
+      l.items[key] -= 1;
+      if (l.items[key] <= 0) delete l.items[key];
+      ids.push(key);
+      taken += 1;
+      left -= 1;
+    }
+    return { taken, ids };
+  }
+  if (kind === 'pill') {
+    while (left > 0) {
+      if ((l.bag.pill || 0) > 0) {
+        l.bag.pill -= 1;
+        taken += 1;
+        left -= 1;
+        continue;
+      }
+      const key = Object.keys(l.items || {}).find((k) => /^p_/.test(k) && (l.items[k] || 0) > 0);
+      if (!key) break;
+      l.items[key] -= 1;
+      if (l.items[key] <= 0) delete l.items[key];
+      ids.push(key);
+      taken += 1;
+      left -= 1;
+    }
+    return { taken, ids };
+  }
+  return { taken: 0, ids };
+}
+
+function applyDuelReward(state, def, meta, outcome) {
+  const bits = [];
+  const changed = { lingshi: 0, swordIntent: 0, merit: 0, wu: 0, karma: 0, tally: 0, tribBoost: 0, items: {} };
+  if (outcome === 'win') {
+    if (meta.embedded) {
+      if (meta.skipIntent) return { bits, changed };
+      const got = addIntent(state, meta.intent != null ? meta.intent : 1);
+      if (got) { changed.swordIntent = got; bits.push(`剑意 +${got}`); }
+      return { bits, changed };
+    }
+    const rw = { ...(def.reward || {}), ...(meta.reward || {}) };
+    if (rw.lingshi) {
+      const got = addLingshi(state, rw.lingshi);
+      if (got) { changed.lingshi = got; bits.push(`灵石 +${got}`); }
+    }
+    if (rw.swordIntent) {
+      const got = addIntent(state, rw.swordIntent);
+      if (got) { changed.swordIntent = got; bits.push(`剑意 +${got}`); }
+    }
+    if (rw.merit) {
+      const got = gainMerit(state, rw.merit);
+      if (got) { changed.merit = got; bits.push(`道行 +${got}`); }
+    }
+    if (rw.wu) {
+      const n = Math.round(Number(rw.wu) || 0);
+      if (n) { ensure(state).wu += n; changed.wu = n; bits.push(`悟 +${n}`); }
+    }
+    if (rw.karma) {
+      const l = ensure(state);
+      const before = l.karma || 0;
+      l.karma = Math.max(0, before + Math.round(rw.karma));
+      const d = l.karma - before;
+      if (d) { changed.karma = d; bits.push(`业 ${d > 0 ? '+' : ''}${d}`); }
+    }
+    if (rw.tally) {
+      const l = ensure(state);
+      const before = l.bag.tally || 0;
+      addItem(state, 'tally', rw.tally);
+      const d = (l.bag.tally || 0) - before;
+      if (d) { changed.tally = d; bits.push(`信物 +${d}`); }
+    }
+    if (rw.tribBoost) {
+      const got = addTribBoost(state, rw.tribBoost);
+      if (got) { changed.tribBoost = got; bits.push(`引雷 +${Math.round(got * 100)}%`); }
+    }
+    if (rw.items) {
+      const l = ensure(state);
+      for (const [k, n] of Object.entries(rw.items)) {
+        const before = l.bag[k] || 0;
+        addItem(state, k, n);
+        const d = (l.bag[k] || 0) - before;
+        if (d) {
+          changed.items[k] = d;
+          bits.push(`${(ITEMS[k] && ITEMS[k].name) || k} +${d}`);
+        }
+      }
+    }
+  }
+  return { bits, changed };
+}
+
+function applyDuelPenalty(state, def, meta, outcome, flags = {}) {
+  const l = ensure(state);
+  const bits = [];
+  const out = { wound: null, yearsCost: 0 };
+  if (meta.embedded) return { ...out, bits };
+  if (outcome !== 'lose') return { ...out, bits };
+  // G-05 福缘深厚：落败时有余地化险为夷（罚则全免）
+  if (fates.fuyuanWard(state)) {
+    bits.push('福缘化险');
+    return { ...out, bits };
+  }
+  const pen = { ...(def.penalty || {}), ...(meta.penalty || {}) };
+  if (pen.years) {
+    const years = Math.max(0, Math.round(Number(pen.years) || 0) - fates.fleeYearCut(state));
+    if (years > 0) {
+      const before = l.year;
+      spend(state, years, true);
+      out.yearsCost += l.year - before;
+    }
+  }
+  if (pen.wound) {
+    // G-03：斗法里烧过一张护身符，就替你挡下这一记伤。
+    if (!flags.warded) {
+      out.wound = addWound(state, pen.wound);
+      bits.push(`${out.wound.name}`);
+    } else {
+      bits.push('护身符挡下一记');
+    }
+  }
+  if (pen.karma) {
+    l.karma = (l.karma || 0) + Math.round(pen.karma);
+    bits.push(`业 +${Math.round(pen.karma)}`);
+  }
+  if (pen.lingshi) {
+    const got = addLingshi(state, -Math.abs(pen.lingshi));
+    if (got < 0) bits.push(`灵石 ${got}`);
+  }
+  if (pen.ledger) {
+    const id = `duel_${def.id || 'foe'}_${l.year}_${(l.duel.runs || 0) + 1}`;
+    const row = ledgerAdd(state, {
+      id,
+      chain: 'duel',
+      kind: pen.ledger.kind || 'grudge',
+      who: pen.ledger.who || null,
+      name: pen.ledger.name || def.name || '对手',
+      amount: pen.ledger.amount || 1,
+      due: l.year + (pen.ledger.years || 6),
+      scene: 'any',
+      note: pen.ledger.note || '',
+    });
+    if (row) bits.push('账本多了一笔');
+  }
+  return { ...out, bits };
+}
+
+/** 收场落账：资源消耗、胜/负/退的赏罚、战绩与剑意。同一场只结一次。 */
+export function duelSettleCard(state, duel, meta = {}) {
+  if (!duel) return { ok: false, error: '没有这一场斗法。' };
+  if (duel._settled && duel._settleResult) return duel._settleResult;
+  const l = ensure(state);
+  const outcome = meta.outcome || duel.over || 'flee';
+  const def = DUEL_BY_ID[duel.foe && duel.foe.id] || {};
+  const trigger = meta.trigger || duel.trigger || def.trigger || 'manual';
+  const bits = [];
+
+  const charmTake = consumeDuelResource(state, 'charm', duel.player.charmUsed);
+  const pillTake = consumeDuelResource(state, 'pill', duel.player.pillUsed);
+  const charmUsed = charmTake.taken;
+  const pillUsed = pillTake.taken;
+  if (charmUsed) bits.push(`符 −${charmUsed}`);
+  if (pillUsed) bits.push(`丹 −${pillUsed}`);
+
+  if (!l.duel || typeof l.duel !== 'object') {
+    l.duel = { runs: 0, wins: 0, losses: 0, fled: 0, lastAt: 0, lastFoe: '', seen: {} };
+  }
+  l.duel.runs = (l.duel.runs || 0) + 1;
+  l.duel.lastAt = l.year;
+  l.duel.lastFoe = (duel.foe && duel.foe.name) || def.name || '对手';
+  const foeId = (duel.foe && duel.foe.id) || 'foe';
+  l.duel.seen = l.duel.seen && typeof l.duel.seen === 'object' ? l.duel.seen : {};
+  l.duel.seen[foeId] = (l.duel.seen[foeId] || 0) + 1;
+  if (outcome === 'win') {
+    l.duel.wins = (l.duel.wins || 0) + 1;
+    l.battle.wins = (l.battle.wins || 0) + 1;
+  } else if (outcome === 'lose') {
+    l.duel.losses = (l.duel.losses || 0) + 1;
+    l.battle.losses = (l.battle.losses || 0) + 1;
+  } else {
+    l.duel.fled = (l.duel.fled || 0) + 1;
+  }
+
+  const costYears = Math.max(0, Math.round(Number(meta.costYears) || 0));
+  let costSpent = 0;
+  if (costYears) {
+    const before = l.year;
+    spend(state, costYears, true);
+    costSpent = l.year - before;
+  }
+
+  const reward = applyDuelReward(state, def, meta, outcome);
+  const warded = outcome === 'lose' && charmTake.ids.includes('t_hushen');
+  const penalty = applyDuelPenalty(state, def, meta, outcome, { warded });
+  bits.push(...penalty.bits);
+  bits.push(...reward.bits);
+  // G-03：剑意符 / 剑意丹在斗法里烧掉，余下一分剑意。
+  if (charmTake.ids.includes('t_jianyi') || pillTake.ids.includes('p_jianyi')) {
+    const gotIntent = addIntent(state, 1);
+    if (gotIntent) bits.push(`剑意 +${gotIntent}`);
+  }
+  // G-05 天煞孤星：无同行者时，独力赢下这一场另得一分剑意
+  if (outcome === 'win' && l.fateCard === 'tiansha' && !fates.hasParty(state)) {
+    const gotIntent = addIntent(state, 1);
+    if (gotIntent) bits.push(`孤星 · 剑意 +${gotIntent}`);
+  }
+  if (penalty.yearsCost) bits.unshift(`寿元 -${penalty.yearsCost} 年`);
+  if (costSpent) bits.push(`寿元 -${costSpent} 年`);
+
+  if (outcome === 'flee' && !meta.embedded) {
+    const rawFc = Math.max(0, Math.round(Number(meta.fleeCost != null ? meta.fleeCost : def.fleeCost) || 0));
+    const fc = Math.max(0, rawFc - fates.fleeYearCut(state));
+    if (fc) {
+      const before = l.year;
+      spend(state, fc, true);
+      const spent = l.year - before;
+      if (spent) bits.push(`寿元 -${spent} 年`);
+    }
+  }
+
+  const foeName = (duel.foe && duel.foe.name) || def.name || '对手';
+  const line = outcome === 'win'
+    ? (meta.winLine || def.winLine || `你赢了${foeName}。`)
+    : outcome === 'lose'
+      ? (meta.loseLine || def.loseLine || `你输给了${foeName}。`)
+      : (meta.fleeLine || def.fleeLine || `你从${foeName}面前退开。`);
+  if (!meta.embedded && !meta.silent) {
+    const text = `${line}${bits.length ? `（${bits.join('，')}）` : ''}`;
+    log(state, outcome === 'win' ? 'deed' : 'omen', text);
+  }
+  const result = {
+    ok: true, outcome, trigger, line, bits,
+    opponent: { id: def.id || foeId, name: foeName },
+    yearsCost: penalty.yearsCost + costSpent,
+    wound: penalty.wound,
+    changed: reward.changed,
+    charmUsed, pillUsed,
+  };
+  duel._settled = true;
+  duel._settleResult = result;
+  return result;
+}
+
+/** 年度行动里的斗法触发：先看这一项行动有没有专属场合，没到专属场合就按「十年一问」的节拍补。
+ *  返回 { trigger, opponentId, title, text }，由 UI 在行动结算后打开斗法；不直接改档。 */
+export function duelOfferForAction(state, actionId, optionId = '') {
+  const l = ensure(state);
+  if (l.year < 19) return null;
+  const last = Number(l.duel && l.duel.lastAt) || 0;
+  if (last && l.year - last < 4) return null;
+  const first = !l.duel || !(l.duel.runs > 0);
+  const cadence = first ? l.year >= 20 : l.year - last >= 10;
+  const make = (trigger, opponentId, title, text) => {
+    const def = duelOpponentFor(state, opponentId);
+    const tt = DUEL_TRIGGER_TEXT[trigger] || {};
+    return {
+      trigger,
+      opponentId: def.id,
+      name: def.name,
+      title: title || tt.title || def.name,
+      text: text || tt.text || def.taunt || '',
+    };
+  };
+  const roll = (chance) => cadence || Math.random() < chance;
+  if (actionId === 'explore' && optionId === 'sword_drill' && roll(0.35)) {
+    return make('sword', 'sword_spirit', '剑冢试剑', '你在剑冢练到日落，碑后有人把剑横过来。');
+  }
+  if (actionId === 'explore' && optionId === 'herb' && roll(0.15)) {
+    return make('realm', 'beast_ape', '后山 · 雾里有人', '雾里滚下一块石头，跟着是一双眼睛。');
+  }
+  if (actionId === 'travel' && roll(0.18)) {
+    return make('road', 'robber', '山道 · 拦路', '山道窄处，前面那个蹲下系鞋带，后面那个停在你半步之外。');
+  }
+  if (actionId === 'work' && optionId === 'watch' && roll(0.15)) {
+    return make('grudge', 'bounty_hunter', '守夜 · 来了人', '天还没亮，门外有人踩着干枝走近。');
+  }
+  if (!cadence) return null;
+  if (actionId === 'seclude') {
+    return l.karma >= 2
+      ? make('demon', 'inner_demon', '闭关 · 心里有人说话', '洞里很静，静到能听见另一个你在数息。')
+      : make('sect', 'sect_mate', '洞府外 · 有人递剑', '有人在你洞府外等了半晌，剑横在膝上。');
+  }
+  if (actionId === 'visit') return make('sect', 'sect_mate', '有人递来一柄木剑', '话说到一半，来人把木剑搁在桌上。');
+  if (actionId === 'work') {
+    return make('grudge', l.karma >= 1 ? 'bounty_hunter' : 'robber', '差事里出了岔子', '活计干到一半，来了个不在名册上的人。');
+  }
+  if (actionId === 'explore') {
+    return l.bag.sword
+      ? make('sword', 'sword_spirit', '剑冢试剑', '碑后有人把剑横过来。')
+      : make('realm', 'realm_guardian', '后山寻物', '石室里，有东西守着那件信物。');
+  }
+  if (actionId === 'rest') {
+    return l.karma >= 2
+      ? make('demon', 'inner_demon', '静养 · 心魔', '你闭上眼。影子里有人睁开了眼。')
+      : make('sect', 'mirror_self', '旧路 · 镜中人', '你照着水，镜里的人比你慢半拍。');
+  }
+  if (actionId === 'travel') return make('road', 'robber', '山道 · 拦路', '山道窄处，有人堵在前面。');
+  return make('sect', 'sect_mate', '有人来试剑', '来人把剑横在身前：“点到为止。”');
+}
+
 /* ============================== 丹途买卖 ==============================
  * 炼出来的丹不是只能自己吃。山下有人收，但成色越好，贩子越爱挑刺。
  */
@@ -1611,15 +2298,25 @@ export const bestPillQuality = (state) => pillQualityOf(state) || '中品';
 
 const PILL_PRICE = { 下品: 5, 中品: 8, 上品: 13, 极品: 22 };
 
-/** 这一趟能卖几颗：丹途熟手（搓过 4 炉）一次能出手两颗，其余一颗。
+/** 有没有「丹道」权限：G-03 新法（炼过丹/丹线开过炉）或旧师承丹途都算。
+ *  老档的 l.craft.paths.dan 原样保留，新玩家不拜师也能走 G-03 卖丹。 */
+export function hasDanAccess(state) {
+  const l = ensure(state);
+  if (l.craft && l.craft.paths && l.craft.paths.dan) return true;
+  const a = l.alchemy;
+  return !!(a && ((a.byLine && (a.byLine.dan || 0) > 0) || (a.crafts || 0) > 0));
+}
+
+/** 这一趟能卖几颗：丹道熟手（旧师承或 G-03 搓过 4 炉）一次能出手两颗，其余一颗。
  *  牌面「卖 N 颗」和真正卖掉的颗数都从这一个数来，别各算一套。 */
 export function sellPillCount(state) {
   const l = ensure(state);
   const stock = pillStock(state);
-  if (!stock) return 0;
-  const danPath = !!(l.craft && l.craft.paths && l.craft.paths.dan);
-  const tries = (l.craft && l.craft.tries && l.craft.tries.dan) || 0;
-  return Math.min(stock, danPath && tries >= 4 ? 2 : 1);
+  if (!stock || !hasDanAccess(state)) return 0;
+  const legacyTries = (l.craft && l.craft.tries && l.craft.tries.dan) || 0;
+  const g03Tries = (l.alchemy && l.alchemy.byLine && l.alchemy.byLine.dan) || 0;
+  const tries = legacyTries + g03Tries;
+  return Math.min(stock, tries >= 4 ? 2 : 1);
 }
 
 export function sellPills(state) {
@@ -2014,15 +2711,15 @@ export const EVENTS = [
     once: true,
     scenes: ['gate', 'map'],
     title: '一封退信',
-    body: '山门外递进来一封信。字是你自己的笔迹，落款比今天晚十年。',
+    body: '山门外递进来一封信。字是你自己的笔迹，落款比今天晚十年。信封边角磨毛了，封口没有火漆，只压着一道折痕，纸面有些潮。山门外的风把信吹得抖了一下，你捏住纸角，指腹沾了点墨。信封背面写着山门的字样，笔划很重，划透了两层纸。封口折痕里夹着半粒干沙，抖落了一颗。送信的人早就走了，山门外只剩一串往山下去的脚印。你低头看了看自己的鞋，鞋尖上沾着一样的湿泥。',
     opts: [
-      { t: '拆开', res: '信上只有四个字：别上那座台。你把纸折回去又展开，指头有点抖——这字迹你认得，是你自己的。', fx: (s) => {
+      { t: '拆开', res: '信上只有四个字：别上那座台。你把纸折回去又展开，指头有点抖——这字迹你认得，是你自己的。你把信纸对着光又照了一遍，纸背透出四个字的反影。', fx: (s) => {
         ensure(s).wu += 2;
         karma(s, 1);
         ensure(s).story.flags.letter_platform = ensure(s).year;
         log(s, 'omen', '你收到一封落款在十年后的信。上面写着：别上那座台。');
       } },
-      { t: '烧了', res: '信烧得很快。灰里最后一点字也灭了。你没有再看第二眼——有些话知道了，就再也放不下。', fx: (s) => {
+      { t: '烧了', res: '信烧得很快。灰里最后一点字也灭了。你没有再看第二眼——有些话知道了，就再也放不下。灰被风卷到台阶下，你抬脚踩住，碾进泥里。', fx: (s) => {
         ensure(s).wu += 1;
         log(s, 'deed', '你把一封来路不明的信烧了。');
       } },
@@ -2032,7 +2729,7 @@ export const EVENTS = [
     id: 'e_door',
     scenes: ['forest'],
     title: '雾里的敲门声',
-    body: '雾里传来三下敲门声。你数了数，前后三十步没有人。',
+    body: '雾里传来三下敲门声。你数了数，前后三十步没有人。雾贴着脚面，门前石阶上有几粒湿泥，你的袖口被风灌得鼓了一下。四下静得只听见自己喘气。',
     opts: [
       { t: '应一声', res: '你说：谁。雾散了一线，地上多了一株药。', fx: (s) => { addItem(s, 'herb', 1); karma(s, 1); log(s, 'omen', '第三下敲门声，你应了。雾里没有人，只留下一株药。'); } },
       { t: '不出声', res: '你站着没动。门声自己停了。', fx: (s) => log(s, 'omen', '你听见三下敲门声，没有应。雾里安静下来。') },
@@ -2043,20 +2740,20 @@ export const EVENTS = [
     id: 'e_charm',
     scenes: [ANY],
     title: '山道上的符',
-    body: '山道上坐着个卖符的人，符纸发黄，看不清上头画的是什么。他说：一张，三株药。',
+    body: '山道上坐着个卖符的人，符纸发黄，看不清上头画的是什么。他说：一张，三株药。卖符人的指甲缝里全是黄纸屑，摊边压着一块裂了角的青石。他把符纸翻过来，背面角落画着个小记号，墨还没干透。摊边放着一只装药的旧布袋，袋口敞开，里头只有零星几株草根。他脚上的草鞋断了一根带子，用麻绳又续了一截。他把摊上的符纸一张张翻过来看，翻到第三张才停下来。',
     cond: (s) => hasItem(s, 'herb', 3),
     opts: [
-      { t: '换一张（−3 药）', res: '他把符卷起来递给你，没有抬头。', fx: (s) => { takeItem(s, 'herb', 3); addItem(s, 'charm', 1); log(s, 'deed', '你用三株药，换了一张来路不明的符。'); } },
-      { t: '不换', res: '你走过去了。他也没有再喊。', fx: (s) => log(s, 'deed', '你从卖符的人身边走过去，一句话没说。') },
+      { t: '换一张（−3 药）', res: '他把符卷起来递给你，没有抬头。你接过符，纸角还沾着他指头的墨。', fx: (s) => { takeItem(s, 'herb', 3); addItem(s, 'charm', 1); log(s, 'deed', '你用三株药，换了一张来路不明的符。'); } },
+      { t: '不换', res: '你走过去了。他也没有再喊。身后传来他翻动符纸的响声，翻了很久。', fx: (s) => log(s, 'deed', '你从卖符的人身边走过去，一句话没说。') },
     ],
   },
   {
     id: 'e_crane',
     scenes: [ANY],
     title: '白鹤',
-    body: '一只白鹤落在你窗外，站了很久，看你。',
+    body: '一只白鹤落在你窗外，站了很久，看你。它一条腿蜷在腹下，羽毛边沿沾着泥点，眼睛黑亮，一动不动。窗台上留着几粒细小的爪印，风一过，翎羽颤了一下。它的影子落在台面上，跟着日头挪了半尺。屋里桌上的药碗还温着，药面结了一层薄皮，它偏头往碗里看了一眼。台角还放着一只倒扣的粗瓷碟，碟底积着昨夜的雨水。',
     opts: [
-      { t: '给它一颗丹', cond: (s) => pillQualityOf(s) !== null, res: '它衔起丹飞走了。三天后，你在枕边发现一根翎羽。', fx: (s) => {
+      { t: '给它一颗丹', cond: (s) => pillQualityOf(s) !== null, res: '它衔起丹飞走了。三天后，你在枕边发现一根翎羽。翎羽根部沾着一点湿泥，放在桌上，羽尖朝里。', fx: (s) => {
         const q = pillQualityOf(s);
         // 先吃高阶丹（tier3→tier2→tier1→无名）
         let tier = pillTierOf(consumeBestPill(s));
@@ -2070,18 +2767,18 @@ export const EVENTS = [
         if (qi >= 3) { addItem(s, 'tally', 1); log(s, 'omen', '翎羽旁多了一枚信物。'); }
         if (tier >= 3) { addItem(s, 'sword', 1); log(s, 'omen', '翎羽旁多了一柄剑胚。'); }
       } },
-      { t: '看着它', res: '它站到日头偏西，飞走了。你看了一下午，心里空出一块地方。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '白鹤在你窗外站了半日。你看它看到日头偏西。'); } },
-      { t: '跟它走一段（−1 年）', res: '它飞一段，落一段。你跟着翻过一道梁，在一处没去过的坡上站住，它才走。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; addItem(s, 'herb', 1); log(s, 'omen', '白鹤引你翻过一道梁。你在没去过的坡上站了很久。'); } },
+      { t: '看着它', res: '它站到日头偏西，飞走了。你看了一下午，手里的活忘在一边。桌上的药碗凉透了，你端起来，又放下。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '白鹤在你窗外站了半日。你看它看到日头偏西。'); } },
+      { t: '跟它走一段（−1 年）', res: '它飞一段，落一段。你跟着翻过一道梁，在一处没去过的坡上站住，它才走。坡上有一片没人踩过的草地，你的鞋底沾满了草籽。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; addItem(s, 'herb', 1); log(s, 'omen', '白鹤引你翻过一道梁。你在没去过的坡上站了很久。'); } },
     ],
   },
   {
     id: 'e_cliff',
     scenes: ['forest', ANY],
     title: '崖边的药',
-    body: '崖边有一株药，长在够不着的地方。',
+    body: '崖边有一株药，长在够不着的地方。崖壁长着一层滑苔，那株药的叶子从石缝里探出来，根须悬在半空。往下看，雾在脚下缓慢翻动，风声从谷底一股股涌上来。石缝边挂着几根前人留下的旧绳头，已经烂得发黑。你往崖下丢了一颗石子，半天没听见落底的声音。你把手收回来，掌心被崖边的碎石硌出一道红印。',
     opts: [
-      { t: '攀下去（−2 年）', res: '你攀了半日。手破了，药到手了。', fx: (s) => { spend(s, 2); addItem(s, 'herb', 2); log(s, 'deed', '你攀下崖采了两株药。手破了一整个冬天。'); } },
-      { t: '记下位置', res: '你在石上画了个记号，走了。', fx: (s) => log(s, 'deed', '你在崖边做了个记号。后来再没回去过。') },
+      { t: '攀下去（−2 年）', res: '你攀了半日。手破了，药到手了。药根上还带着湿泥，你用衣角裹了裹。', fx: (s) => { spend(s, 2); addItem(s, 'herb', 2); log(s, 'deed', '你攀下崖采了两株药。手破了一整个冬天。'); } },
+      { t: '记下位置', res: '你在石上画了个记号，走了。记号画得很浅，一场雨就能冲掉。', fx: (s) => log(s, 'deed', '你在崖边做了个记号。后来再没回去过。') },
     ],
   },
   {
@@ -2089,10 +2786,10 @@ export const EVENTS = [
     scenes: ['plaza', 'gate'],
     npc: 'shen',
     title: '一碗酒',
-    body: '沈三端着碗过来：「同门一场，喝一碗。」',
+    body: '沈三端着碗过来：「同门一场，喝一碗。」碗沿有个豁口，酒面浮着一点灯影，沈三的袖子卷到肘上。他另一只手藏在背后，指节捏得发白，站在那儿没坐。他背后的手松开又攥紧，碗里那点酒晃出来两滴，落在石板上。广场边的灯影照着他的鞋尖，鞋边沾着新泥。',
     opts: [
-      { t: '喝', res: '酒很烈。你们谁都没说话，喝完各自走了。', fx: (s) => { bond(s, 'shen', 1); log(s, 'bond', '你和沈三在广场上喝了一碗酒。谁都没说话。', 'shen'); } },
-      { t: '不喝', res: '你说今天不喝。他把碗收回去，笑了笑。', fx: (s) => { bond(s, 'shen', -1); log(s, 'deed', '沈三端来的酒，你没喝。', 'shen'); } },
+      { t: '喝', res: '酒很烈。你们谁都没说话，喝完各自走了。他把空碗往石栏上一磕，走的方向和你相反。', fx: (s) => { bond(s, 'shen', 1); log(s, 'bond', '你和沈三在广场上喝了一碗酒。谁都没说话。', 'shen'); } },
+      { t: '不喝', res: '你说今天不喝。他把碗收回去，笑了笑。碗里的酒被他泼在墙根，渗进土里。', fx: (s) => { bond(s, 'shen', -1); log(s, 'deed', '沈三端来的酒，你没喝。', 'shen'); } },
     ],
   },
   {
@@ -2100,10 +2797,10 @@ export const EVENTS = [
     scenes: ['alchemy'],
     npc: 'chen',
     title: '陈执事',
-    body: '陈执事在丹房门口等你，手里捏着一张单子：「上面要三炉丹。」',
+    body: '陈执事在丹房门口等你，手里捏着一张单子：「上面要三炉丹。」单子边角卷起，上面墨迹很重，末尾按着一个朱印，印泥还没干透。陈执事把单子折了一折，又展开，眼睛没离开你身后的丹房。他脚边放着一只旧木箱，箱盖上写着「上供」两个字，墨迹被手磨掉了一半。丹房里的炉火很低，窗缝里飘出一股药味。',
     opts: [
-      { t: '应下（−4 年）', res: '你应下了。四个月后交丹。他没有说谢。', fx: (s) => { spend(s, 4); bond(s, 'chen', 1); log(s, 'deed', '你替丹房白炼了三炉丹。陈执事没说谢。', 'chen'); } },
-      { t: '推了', res: '你说：弟子火候不到。他看了你一眼，把单子收回去。', fx: (s) => { bond(s, 'chen', -1); log(s, 'deed', '你推了陈执事的差事。', 'chen'); } },
+      { t: '应下（−4 年）', res: '你应下了。四个月后交丹。他没有说谢。单子被他折成四折，塞进袖袋里。', fx: (s) => { spend(s, 4); bond(s, 'chen', 1); log(s, 'deed', '你替丹房白炼了三炉丹。陈执事没说谢。', 'chen'); } },
+      { t: '推了', res: '你说：弟子火候不到。他看了你一眼，把单子收回去。木箱的提手在他手里晃了一下。', fx: (s) => { bond(s, 'chen', -1); log(s, 'deed', '你推了陈执事的差事。', 'chen'); } },
     ],
   },
   {
@@ -2111,11 +2808,11 @@ export const EVENTS = [
     scenes: ['alchemy'],
     npc: 'chen',
     title: '半颗丹',
-    body: '陈执事从袖里摸出半颗丹：「剩下的，别浪费。」',
+    body: '陈执事从袖里摸出半颗丹：「剩下的，别浪费。」陈执事指腹上沾着丹灰，纸包边角磨软了，他递过来时眼睛看着别处，没催你接。走廊里有风吹过，药味散了一半。他袖口上沾着一点丹粉，颜色发黄。他背后的门半开着，丹炉的火还没熄，炉盖上压着一块湿布。',
     cond: (s) => bondOf(s, 'chen') >= 0,
     opts: [
-      { t: '收下', res: '丹药的边角不齐，是掰开的。', fx: (s) => { addItem(s, 'pill', 1); bond(s, 'chen', 1); log(s, 'bond', '陈执事给了你半颗丹。边角是掰开的。', 'chen'); } },
-      { t: '不收', res: '你说：弟子受不起。他把丹收回袖里。', fx: (s) => log(s, 'deed', '陈执事给你半颗丹，你没接。', 'chen') },
+      { t: '收下', res: '丹药的边角不齐，是掰开的。你把丹收进小瓶，瓶口用蜡封了。', fx: (s) => { addItem(s, 'pill', 1); bond(s, 'chen', 1); log(s, 'bond', '陈执事给了你半颗丹。边角是掰开的。', 'chen'); } },
+      { t: '不收', res: '你说：弟子受不起。他把丹收回袖里。他转身进了丹房，门帘落下来晃了两下。', fx: (s) => log(s, 'deed', '陈执事给你半颗丹，你没接。', 'chen') },
     ],
   },
   {
@@ -2123,10 +2820,10 @@ export const EVENTS = [
     scenes: ['map', 'plaza'],
     npc: 'zhao',
     title: '赵阈',
-    body: '赵阈站在阶上，从上往下看你：「你今年几岁了？还在外门？」',
+    body: '赵阈站在阶上，从上往下看你：「你今年几岁了？还在外门？」赵阈袖口洗得发白，腰间挂着一枚旧玉牌，鞋底沾着广场上的泥。他问完，把下巴抬了抬，阶下的风吹起他袍角一角。他脚边放着一只食盒，盒盖没扣严，露出半碟没动过的点心。阶下两个外门弟子捧着册子等他签，头都没敢抬。玉牌背面刻着一个「内」字，边角被摩得发亮。',
     opts: [
-      { t: '不答', res: '你从他身边走过去。他笑了一声。', fx: (s) => { bond(s, 'zhao', 1); log(s, 'deed', '赵阈问你几岁，你没答，走过去了。', 'zhao'); } },
-      { t: '报上岁数', res: '他说：哦。然后转身走了。你听见他跟旁边的人说了句什么，那人笑出了声。', fx: (s) => { bond(s, 'zhao', -1); log(s, 'deed', '赵阈问你几岁，你报了。他「哦」了一声，跟旁边的人笑了。', 'zhao'); } },
+      { t: '不答', res: '你从他身边走过去。他笑了一声。笑声很短，阶下那两个弟子把头埋得更低。', fx: (s) => { bond(s, 'zhao', 1); log(s, 'deed', '赵阈问你几岁，你没答，走过去了。', 'zhao'); } },
+      { t: '报上岁数', res: '他说：哦。然后转身走了。你听见他跟旁边的人说了句什么，那人笑出了声。食盒还搁在阶上，没人去收。', fx: (s) => { bond(s, 'zhao', -1); log(s, 'deed', '赵阈问你几岁，你报了。他「哦」了一声，跟旁边的人笑了。', 'zhao'); } },
     ],
   },
   {
@@ -2134,10 +2831,10 @@ export const EVENTS = [
     scenes: ['sword'],
     npc: 'nvzi',
     title: '剑冢里的人',
-    body: '那个女子坐在断剑堆里，背对着你：「你也是来拔剑的？」',
+    body: '那个女子坐在断剑堆里，背对着你：「你也是来拔剑的？」断剑堆里插着长短不一的剑，她手边搁着一只缺口的陶碗，碗里剩半口水。她说话时没回头，手指在一柄断剑的剑脊上抹了一下，抹掉一层灰。她脚边横着一柄没有鞘的断剑，剑尖插在土里。风从剑堆里穿过去，吹动她耳边一缕头发。',
     opts: [
-      { t: '是', res: '她说：拔得动的，都不该拔。', fx: (s) => { bond(s, 'nvzi', 2); log(s, 'bond', '剑冢里那个女子说：拔得动的，都不该拔。', 'nvzi') } },
-      { t: '不是，来看看', res: '她笑了一下：「那你看。」你蹲下来，看了一下午那些断剑是怎么断的。', fx: (s) => { bond(s, 'nvzi', 1); ensure(s).wu += 1; log(s, 'bond', '你说你只是来看看。她说：那你看。', 'nvzi') } },
+      { t: '是', res: '她说：拔得动的，都不该拔。她说完把陶碗往你这边推了推，没让你坐。', fx: (s) => { bond(s, 'nvzi', 2); log(s, 'bond', '剑冢里那个女子说：拔得动的，都不该拔。', 'nvzi') } },
+      { t: '不是，来看看', res: '她笑了一下：「那你看。」你蹲下来，看了一下午那些断剑是怎么断的。她把手里的断剑翻了个面，指着断口给你看。', fx: (s) => { bond(s, 'nvzi', 1); ensure(s).wu += 1; log(s, 'bond', '你说你只是来看看。她说：那你看。', 'nvzi') } },
     ],
   },
   {
@@ -2146,7 +2843,7 @@ export const EVENTS = [
     scenes: ['tribulation'],
     npc: 'laozu',
     title: '守台的人',
-    body: '守台的老人扫着地，头也不抬：「上一个上来的人，四十七。」',
+    body: '守台的老人扫着地，头也不抬：「上一个上来的人，四十七。」扫帚划过石板，灰被扫成一小堆，老人袖口磨得发亮，鞋边沾着白灰。他扫到台阶尽头，才停下，把扫帚往墙根一靠。',
     opts: [
       { t: '问他还剩几年', res: '他说：我不知道。只有你自己知道。你记下了这个答案，也记下了他说这话时没抬头。', fx: (s) => {
         ensure(s).wu += 2;
@@ -2163,41 +2860,41 @@ export const EVENTS = [
     id: 'e_mirror',
     scenes: ['realm'],
     title: '镜',
-    body: '秘境里有一面镜。镜里的你，比你老。',
+    body: '秘境里有一面镜。镜里的你，比你老。镜框嵌在石壁里，边沿积着灰，镜面有一道斜着的裂痕。你伸手在镜前停了停，指尖离镜面只差半寸，凉气先到了手上。镜面裂痕里卡着一根细草，镜框下沿积着别人留下的香灰。你往旁边挪了挪，镜里的影子慢了半步才跟上来。',
     opts: [
-      { t: '看它', res: '镜子里的你笑了一下。你没有笑。你站到镜面起雾，才把那道笑纹记下来。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '秘境里的镜子。镜中人比你老，还笑了一下。'); } },
-      { t: '打碎', res: '镜碎了。碎片里的你还在动。', fx: (s) => { addItem(s, 'tally', 1); log(s, 'evil', '你打碎了秘境里的镜子。碎片里的你还在动。'); } },
+      { t: '看它', res: '镜子里的你笑了一下。你没有笑。你站到镜面起雾，才把那道笑纹记下来。雾气散后，镜面上多了一道你指头按出的印子。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '秘境里的镜子。镜中人比你老，还笑了一下。'); } },
+      { t: '打碎', res: '镜碎了。碎片里的你还在动。碎镜落地，每一片里都映着一只眼睛。', fx: (s) => { addItem(s, 'tally', 1); log(s, 'evil', '你打碎了秘境里的镜子。碎片里的你还在动。'); } },
     ],
   },
   {
     id: 'e_borrow',
     scenes: [ANY],
     title: '借年',
-    body: '一个陌生修士拦住你：「借我十年，我还你二十年。」',
+    body: '一个陌生修士拦住你：「借我十年，我还你二十年。」那人袍角沾着露水，腰间系着一只空钱袋，手指关节冻得发青。他说话时先往前半步，手抬到半空，又收了回去。他袖口里露出半截黄纸，纸上没有字，边角被手心捂得发软。来往的弟子从他身边绕开，没人多看一眼。他腰间空钱袋的绳结松着，袋口翻出里子，上头沾着一点黄泥。',
     opts: [
-      { t: '借（−10 年）', res: '他拿走你十年。你手里多了一枚玉。', fx: (s) => { spend(s, 10); addItem(s, 'jade', 1); log(s, 'evil', '你借出去十年。他给了你一枚玉。'); } },
-      { t: '不借', res: '他点点头，走了。', fx: (s) => log(s, 'deed', '有人向你借十年。你没借。') },
+      { t: '借（−10 年）', res: '他拿走你十年。你手里多了一枚玉。玉是温的，背面刻着一个不认得的记号。', fx: (s) => { spend(s, 10); addItem(s, 'jade', 1); log(s, 'evil', '你借出去十年。他给了你一枚玉。'); } },
+      { t: '不借', res: '他点点头，走了。他走了几步，袖里那截黄纸掉在地上，被风卷走了。', fx: (s) => log(s, 'deed', '有人向你借十年。你没借。') },
     ],
   },
   {
     id: 'e_rain',
     scenes: [ANY],
     title: '山雨',
-    body: '山雨来得急。你在檐下站了一个时辰。',
+    body: '山雨来得急。你在檐下站了一个时辰。檐水连成一条线，石阶上积起小水坑，风把雨丝斜着扫进廊下。同路的小童缩在柱子后头，鞋面上全是泥，手里攥着一片大叶子。檐下的石阶缝里塞着几片烂叶，水从缝里往外冒。远处山道上有人披着蓑衣跑，脚步踩得泥水四溅。',
     opts: [
-      { t: '等雨停（一年）', res: '雨停时，天已经黑透。你听了一个时辰的雨，听出它落在瓦上和落在叶上是两种声音。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'omen', '一场山雨，你在檐下等到天黑。'); } },
-      { t: '淋着走', res: '你淋着雨走回去。第二年开春，咳嗽才停。', fx: (s) => { spend(s, 1); log(s, 'deed', '你淋了一场雨，走回去。'); } },
-      { t: '把伞让给同路的小童（−1 年）', res: '你把他送到村口，自己淋回来。他娘追出来喊了一声，你没回头。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '山雨里，你把伞让给了一个小童。'); } },
+      { t: '等雨停（一年）', res: '雨停时，天已经黑透。你听了一个时辰的雨，听出它落在瓦上和落在叶上是两种声音。檐水断成一点一滴，最后停了。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'omen', '一场山雨，你在檐下等到天黑。'); } },
+      { t: '淋着走', res: '你淋着雨走回去。第二年开春，咳嗽才停。那件湿透的衣裳晾了三天才干。', fx: (s) => { spend(s, 1); log(s, 'deed', '你淋了一场雨，走回去。'); } },
+      { t: '把伞让给同路的小童（−1 年）', res: '你把他送到村口，自己淋回来。他娘追出来喊了一声，你没回头。手心还留着叶子梗的印子。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '山雨里，你把伞让给了一个小童。'); } },
     ],
   },
   {
     id: 'e_offer',
     scenes: ['library'],
     title: '抄经的人',
-    body: '藏经阁里有人问你：「你抄经，是为了记住，还是为了忘掉？」',
+    body: '藏经阁里有人问你：「你抄经，是为了记住，还是为了忘掉？」阁里的案上摊着一卷经，墨迹未干，笔搁在砚边，砚池里结着一圈黑。问话的人站在架子后头，声音不高，手里捻着一页旧纸。案边放着一只冷了的茶碗，碗底压着半张写坏的字。架子上的经卷排得很密，有一卷歪出来一截。',
     opts: [
-      { t: '为了记住', res: '他点头，把一支笔推给你。', fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '有人说抄经是为了记住。你说是。'); } },
-      { t: '为了忘掉', res: '他笑了一下，什么也没说。', fx: (s) => log(s, 'omen', '有人说抄经是为了忘掉。你说：是。') },
+      { t: '为了记住', res: '他点头，把一支笔推给你。笔杆是凉的，笔尖上还挂着一点墨。', fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '有人说抄经是为了记住。你说是。'); } },
+      { t: '为了忘掉', res: '他笑了一下，什么也没说。屋里只剩下纸页翻动的声音。', fx: (s) => log(s, 'omen', '有人说抄经是为了忘掉。你说：是。') },
     ],
   },
 ];
@@ -2214,11 +2911,11 @@ EVENTS.push(
     once: true,
     cond: (s) => (ensure(s).realm || 0) >= 1,
     title: '洞府的第一块碑',
-    body: '你在洞府门口立了块青石，一个字也没有。立完了才发现，不知道该刻什么。',
+    body: '你在洞府门口立了块青石，一个字也没有。立完了才发现，不知道该刻什么。青石表面有凿过的痕，边角还带着石粉，锤子搁在脚边，锤柄磨得发亮。你蹲下去，手按在石面上，石头凉得透手，远处传来几声鸟叫。锤子旁边落着一小堆石屑，最下面压着半截断掉的凿子。山风从谷底上来，把石面上的粉吹散了一角。石头上有一道旧凿痕，是前些天试手时留下的，浅浅的。',
     opts: [
       {
         t: '刻上自己的名字',
-        res: '刻完手有些抖。石头是硬的，名字是软的。',
+        res: '刻完手有些抖。石粉落进指甲缝里，你把手在裤腿上蹭了蹭。刻到最后那一笔，凿子滑了一下，名字缺了个角。',
         fx: (s) => {
           gainMerit(s, 3);
           log(s, 'deed', '你在洞府门口立了一块碑，刻上了自己的名字。');
@@ -2226,7 +2923,7 @@ EVENTS.push(
       },
       {
         t: '让它空着',
-        res: '空着也好。空着，就还能改。',
+        res: '空着也好。空着，就还能改。你把锤子收进洞里，石面朝外摆着。',
         fx: (s) => {
           ensure(s).wu += 1;
           log(s, 'deed', '洞府门口那块碑，你立了，什么都没刻。');
@@ -2241,7 +2938,7 @@ EVENTS.push(
     ageMin: 40,
     cond: (s) => (ensure(s).realm || 0) >= 1,
     title: '旧友',
-    body: '山下那个当年一起排队的孩子找到山门。他头发白了一半，开口说想借二十枚灵石。他记得你的名字，你还记得他的。',
+    body: '山下那个当年一起排队的孩子找到山门。他头发白了一半，开口说想借二十枚灵石。他记得你的名字，你还记得他的。他鞋上全是泥，衣领洗得发白，两只手在袖口里互相搓着。他说话时嗓子发哑，说完就低下头，看着自己脚边的石缝。',
     opts: [
       {
         t: '借他二十枚',
@@ -2271,11 +2968,11 @@ EVENTS.push(
     ageMin: 45,
     cond: (s) => (ensure(s).realm || 0) >= 1,
     title: '记名弟子',
-    body: '执事领来一个少年，说给你记个名。少年站得笔直，手却一直在抖。',
+    body: '执事领来一个少年，说给你记个名。少年站得笔直，手却一直在抖。少年袖口挽得整齐，鞋尖并得紧，手里攥着一个小小的布包。执事退到门边，把名册翻开，笔尖沾了墨，等着你点头。少年脚边放着一只旧包袱，包袱皮洗得发白，系着两个死结。屋里墙角的扫帚倒着，柄上缠着一圈麻线。',
     opts: [
       {
         t: '收下（−6 年）',
-        res: '你教他的第一件事，是扫地。他扫了一整个冬天，没问为什么。',
+        res: '你教他的第一件事，是扫地。他扫了一整个冬天，没问为什么。开春时，他自己把扫帚柄重新缠了一遍。',
         fx: (s) => {
           spend(s, 6);
           gainMerit(s, 6);
@@ -2285,7 +2982,7 @@ EVENTS.push(
       },
       {
         t: '让执事再找别人',
-        res: '执事把少年的名字划掉了。少年跟着他走，脚步很快。',
+        res: '执事把少年的名字划掉了。少年跟着他走，脚步很快。包袱落在地上，他回头捡起来，拍了拍土。',
         fx: (s) => log(s, 'deed', '执事要领来的少年，你没有收。'),
       },
     ],
@@ -2297,7 +2994,7 @@ EVENTS.push(
     ageMin: 28,
     cond: (s) => rootIsThin(s),
     title: '后山坐着个老人',
-    body: '后山的石头上坐着个老人，衣裳旧得看不出年岁。你走近才发现，他周身一点灵气也没有——和你一样。',
+    body: '后山的石头上坐着个老人，衣裳旧得看不出年岁。你走近才发现，他周身一点灵气也没有——和你一样。老人脚边搁着一只豁口的陶碗，碗底剩着一点浅水，石头上落满松针。他抬手拍了拍身边的石头，手掌上的纹路很深，指甲缝里嵌着泥。',
     opts: [
       {
         t: '坐下听他说（−3 年）',
@@ -2327,7 +3024,7 @@ EVENTS.push(
       return !!at && l.year - at >= 3 && l.year - at <= 14;
     },
     title: '他留了一张纸',
-    body: '后山那块石头上压着一张纸，被雨泡过，压得很平。上头画了一条歪歪扭扭的线，旁边写着：走这条路，别走那条。',
+    body: '后山那块石头上压着一张纸，被雨泡过，压得很平。上头画了一条歪歪扭扭的线，旁边写着：走这条路，别走那条。纸边被雨水泡得发软，压在石头上，墨迹晕开，那条歪线却还认得出。石头边放着半块干饼，已经硬了，上面落了一层灰。',
     opts: [
       {
         t: '照他标的走（−4 年）',
@@ -2363,7 +3060,7 @@ EVENTS.push(
       return !!at && l.year - at >= 6;
     },
     title: '石头空了',
-    body: '后山那块石头上没有人。石头缝里塞着一枚玉，玉上有一道旧裂纹，像是被人握了很多年。',
+    body: '后山那块石头上没有人。石头缝里塞着一枚玉，玉上有一道旧裂纹，边角磨得发圆。石头缝里的玉泛着浅青，裂纹里嵌着旧泥，摸上去还带着一点凉。你蹲下去，手伸到半途，石头那边有风吹过来。',
     opts: [
       {
         t: '收下这枚玉',
@@ -2392,7 +3089,7 @@ EVENTS.push(
     once: true,
     cond: (s) => (ensure(s).realm || 0) >= 2,
     title: '一炉两颗',
-    body: '丹炉开时，里头躺着两颗丹。一颗圆，一颗有一道细缝。按规矩，一炉只该成一颗。',
+    body: '丹炉开时，里头躺着两颗丹。一颗圆，一颗有一道细缝。按规矩，一炉只该成一颗。炉膛里的火还没熄，丹香混着焦味，炉盖上沾着一点药渣。你把那颗带缝的夹起来，缝里透出一点暗光，炉壁还在发烫。',
     opts: [
       {
         t: '两颗都收下',
@@ -2421,12 +3118,12 @@ EVENTS.push(
     ageMin: 55,
     cond: (s) => (ensure(s).realm || 0) >= 2,
     title: '雨里求丹的人',
-    body: '山门外跪着个妇人，怀里抱着孩子，雨把两个人淋得透湿。她要一颗丹，什么丹都行。',
+    body: '山门外跪着个妇人，怀里抱着孩子，雨把两个人淋得透湿。她要一颗丹，什么丹都行。雨水顺着她的发梢往下滴，孩子缩在她怀里，脸红得发紫。她脚边的泥水里落着几片碎纸，门内有人探出头看了一眼又缩回去。她怀里孩子的鞋掉了一只，挂在脚踝上晃。她身后放着一只空竹篮，篮底破了个洞。',
     opts: [
       {
         t: '给一颗（−1 丹）',
         cond: (s) => hasItem(s, 'pill', 1),
-        res: '她把丹掰成两半，一半喂给孩子，一半攥在手里。走的时候她磕了三个头。',
+        res: '她把丹掰成两半，一半喂给孩子，一半攥在手里。走的时候她磕了三个头。她起身时，竹篮还留在原地。',
         fx: (s) => {
           takeItem(s, 'pill', 1);
           gainMerit(s, 6);
@@ -2435,7 +3132,7 @@ EVENTS.push(
       },
       {
         t: '关上山门',
-        res: '门合上了。雨声在门外，很久才小下去。',
+        res: '门合上了。雨声在门外，很久才小下去。第二天清晨，门槛边多了一只湿透的小鞋。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'deed', '雨里有个妇人抱着孩子求丹，你把山门关上了。');
@@ -2449,12 +3146,12 @@ EVENTS.push(
     once: true,
     cond: (s) => (ensure(s).karma || 0) >= 2,
     title: '来收账的',
-    body: '有人在山道上等你。他不说来意，只是把手里的东西给你看——是一件你认得的东西。',
+    body: '有人在山道上等你。他不说来意，只是把手里的东西给你看——是一件你认得的东西。手里的东西用旧布包着一角，他的鞋底沾着山路上的湿泥。他把东西往你眼前递了递，没松开手，眼睛一直看着你的脸。他脚边搁着一只旧木匣，匣角包着铁皮，锁扣已经锈了。山道旁的树上停着一只乌鸦，叫了半声就飞走了。他身上的衣服浆洗得发硬，袖口却磨破了。他把木匣往身后挪了挪，匣角在石阶上磕出一声闷响。',
     opts: [
       {
         t: '把账还了（−30 灵石）',
         cond: (s) => (ensure(s).lingshi || 0) >= 30,
-        res: '他把东西留下，转身走了。你捧着它，忽然想起那一年。',
+        res: '他把东西留下，转身走了。你捧着它，忽然想起那一年。旧布散开，里头是一块磨缺了角的铜牌。',
         fx: (s) => {
           spendLingshi(s, 30);
           const l = ensure(s);
@@ -2465,7 +3162,7 @@ EVENTS.push(
       },
       {
         t: '站着不动',
-        res: '他把东西收回怀里，笑了笑，走了。你知道这事没完。',
+        res: '他把东西收回怀里，笑了笑，走了。你知道这事没完。木匣磕在石阶上，响了一声，他也没回头。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'omen', '来收旧账的人，你站着没动。他说这事没完。');
@@ -2480,12 +3177,12 @@ EVENTS.push(
     ageMin: 35,
     cond: (s) => (ensure(s).karma || 0) >= 1,
     title: '旧伤逢冬',
-    body: '入冬第一场雪落下来的时候，你左肩那道旧疤开始疼。走火留下的，天冷就醒。',
+    body: '入冬第一场雪落下来的时候，你左肩那道旧疤开始疼。走火留下的，天冷就醒。左肩那块旧疤绷得发紧，抬手时袖子擦过，皮肉被针扎了一下。炉子里的火不旺，你往肩上按了按，指头凉得发麻。窗台上结了薄霜，霜花顺着木纹爬上窗角。你把袖子往下拉了拉，袖口磨出的毛边蹭着伤处。',
     opts: [
       {
         t: '买药敷（−12 灵石）',
         cond: (s) => (ensure(s).lingshi || 0) >= 12,
-        res: '药很冲，敷上去像烧。三天后能抬手了。',
+        res: '药很冲，敷上去像烧。三天后能抬手了。药渣包在旧布里，你压在褥子底下，夜里还烫。',
         fx: (s) => {
           spendLingshi(s, 12);
           ensure(s).span += 3;
@@ -2494,7 +3191,7 @@ EVENTS.push(
       },
       {
         t: '硬扛过去',
-        res: '你把这个冬天扛过去了。开春的时候，人瘦了一圈。',
+        res: '你把这个冬天扛过去了。开春的时候，人瘦了一圈。开春扫院子时，肩膀还抬不利索。',
         fx: (s) => {
           ensure(s).span -= 2;
           gainMerit(s, 2);
@@ -2509,7 +3206,7 @@ EVENTS.push(
     once: true,
     cond: (s) => (ensure(s).lingshi || 0) >= 18,
     title: '旧货摊',
-    body: '山门口的旧货摊上摆着几样东西：一枚玉、一张符、一柄断了尖的剑。摊主在打瞌睡，价签压在石头下。',
+    body: '山门口的旧货摊上摆着几样东西：一枚玉、一张符、一柄断了尖的剑。摊主在打瞌睡，价签压在石头下。摊布上落着一层灰，玉的边角磨圆了，符纸卷着，断剑的尖口发亮。摊主打着瞌睡，头一点一点，价签上的字被石头压去一半。',
     opts: [
       {
         t: '买那枚玉（−18 灵石）',
@@ -2534,11 +3231,11 @@ EVENTS.push(
     once: true,
     ageMin: 35,
     title: '一封家书',
-    body: '家书到了。字是邻人代写的，说家里老人这几年不太认人了，只是每天问一句：他怎么还不回来。',
+    body: '家书到了。字是邻人代写的，说家里老人这几年不太认人了，只是每天问一句：他怎么还不回来。信纸粗糙，边上被手捏得发皱，纸上有一处墨点，是代写的人蘸笔时滴下的。你看完把纸折起来，窗外的风把纸角吹得抖了一下。信封背面写着邻人的名字，旁边还按了一个歪斜的指印。你翻到最底下，还有一行小字：家里的井水比往年浅了。信纸折了三折，折痕处磨得发亮，最下面那角沾着灶灰。',
     opts: [
       {
         t: '回去一趟（−2 年）',
-        res: '你在家待了两个月。老人认出了你，叫了一声小名，又睡过去了。',
+        res: '你在家待了两个月。老人认出了你，叫了一声小名，又睡过去了。灶上煮着一锅稀粥，你走时没喝完。',
         fx: (s) => {
           spend(s, 2);
           gainMerit(s, 4);
@@ -2548,7 +3245,7 @@ EVENTS.push(
       },
       {
         t: '把信压在经卷下',
-        res: '信压得很平。第二年开春，你才又想起它。',
+        res: '信压得很平。第二年开春，你才又想起它。翻出来时，纸面上压着一道经卷的折痕。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'deed', '家书到了，你把它压在经卷下，没有回去。');
@@ -2563,11 +3260,11 @@ EVENTS.push(
     ageMin: 58,
     cond: (s) => (ensure(s).realm || 0) >= 2,
     title: '紫绶',
-    body: '执事房送来一截紫绶，说金丹修士该系这个。系上它，走在山上，让路的人会多起来。',
+    body: '执事房送来一截紫绶，说金丹修士该系这个。系上它，走在山上，让路的人会多起来。紫绶的丝线织得很密，边上压着一道金线，放在托盘里还带着木匣的漆味。执事托着盘子，手举得很稳，等你伸手。托盘底下垫着一层红布，布角压着一张小签，写着晋阶的年份。门外廊下有弟子探头，又缩了回去。',
     opts: [
       {
         t: '系上',
-        res: '绶带压着肩，有点沉。你走到广场，执事远远就朝你行了礼。',
+        res: '绶带压着肩，有点沉。你走到广场，执事远远就朝你行了礼。他行礼时腰弯得很低，手里的册子没合上。',
         fx: (s) => {
           gainMerit(s, 3);
           ensure(s).story.flags.gold_seal = ensure(s).year;
@@ -2576,7 +3273,7 @@ EVENTS.push(
       },
       {
         t: '收进箱底',
-        res: '你把它叠好，压在箱底。走路还是原来那样走。',
+        res: '你把它叠好，压在箱底。走路还是原来那样走。箱盖合上，紫绶的边角还露在外头一截。',
         fx: (s) => {
           ensure(s).wu += 1;
           log(s, 'deed', '宗门送来紫绶，你叠好收进了箱底。');
@@ -2591,11 +3288,11 @@ EVENTS.push(
     ageMin: 50,
     cond: (s) => (ensure(s).realm || 0) >= 1,
     title: '丹房起火',
-    body: '丹房那头一声闷响，火光从窗子里滚出来。有人在外头喊：里头还有人。',
+    body: '丹房那头一声闷响，火光从窗子里滚出来。有人在外头喊：里头还有人。烟从窗缝里冲出来，带着焦糊的药味，院里的弟子端着盆乱跑。门框被火烤得发黑，里头又传来一声木头开裂的响。院里有人喊丹房里的药柜，说那面柜子里存着半年的药材。风把烟往东边推，廊下的弟子捂着脸，往后退了两步。',
     opts: [
       {
         t: '冲进去（−2 年）',
-        res: '你把人拖出来的时候，眉毛烧掉了一半。他咳嗽着，手里还攥着一颗丹。',
+        res: '你把人拖出来的时候，眉毛烧掉了一半。他咳嗽着，手里还攥着一颗丹。丹壳上熏黑了一块，他递给执事看，手指还在抖。',
         fx: (s) => {
           spend(s, 2);
           gainMerit(s, 8);
@@ -2606,7 +3303,7 @@ EVENTS.push(
       },
       {
         t: '喊人，退到门外接应',
-        res: '你一趟一趟递水。火灭了以后，执事清点人数，一个也没少。',
+        res: '你一趟一趟递水。火灭了以后，执事清点人数，一个也没少。你鞋底烫开一道口子，走路带出焦味。',
         fx: (s) => {
           gainMerit(s, 4);
           log(s, 'deed', '丹房起火，你在门外一趟一趟递水。');
@@ -2621,11 +3318,11 @@ EVENTS.push(
     ageMin: 60,
     cond: (s) => (ensure(s).realm || 0) >= 2,
     title: '师父的旧剑',
-    body: '师父把一柄旧剑推到案上：「我教不动了。你拿去，别让它锈在墙上。」剑鞘上有一道旧划痕。',
+    body: '师父把一柄旧剑推到案上：「我教不动了。你拿去，别让它锈在墙上。」剑鞘上有一道旧划痕。剑鞘上的划痕很深，剑柄缠布发黑，师父的手背上有几道旧疤。他把剑往前推了一寸，手收回去，搭在膝上，没抬头看你。案角放着一只旧剑架，架上的漆掉了大半，露出底下的木纹。窗外的日头照进来，正好落在剑鞘那道划痕上。',
     opts: [
       {
         t: '收下，拜谢',
-        res: '剑比看上去重。你握着它出门，忽然想起第一次见他那天，他也是这样把剑推过来的。',
+        res: '剑比看上去重。你握着它出门，忽然想起第一次见他那天，他也是这样把剑推过来的。门槛外的石阶上落着几片干叶，被风吹到脚边。',
         fx: (s) => {
           addItem(s, 'sword', 1);
           gainMerit(s, 4);
@@ -2634,7 +3331,7 @@ EVENTS.push(
       },
       {
         t: '推回去，请他留着',
-        res: '他愣了一下，把剑收回去了。那天下午，他多说了半个时辰的话。',
+        res: '他愣了一下，把剑收回去了。那天下午，他多说了半个时辰的话。案上的剑架空着，一直空到第二年。',
         fx: (s) => {
           gainMerit(s, 3);
           ensure(s).wu += 1;
@@ -2654,7 +3351,7 @@ EVENTS.push(
       return !!at && l.year - at >= 6;
     },
     title: '年底是这一年',
-    body: '山下来了个年轻人，自称是当年那个借灵石的人的儿子。他说父亲去年冬天走了，走之前让他把一袋东西送上山，说还欠山上一个人。',
+    body: '山下来了个年轻人，自称是当年那个借灵石的人的儿子。他说父亲去年冬天走了，走之前让他把一袋东西送上山，说还欠山上一个人。年轻人穿一身半旧的青布衣，手里拎着个鼓鼓的布包，鞋上全是泥。他说话时先低下头，把布包往你面前递了递，手有点抖。',
     opts: [
       {
         t: '收下（+25 灵石）',
@@ -2719,11 +3416,11 @@ EVENTS.push(
       return !!at && l.year - at >= 4;
     },
     title: '紫绶的差事',
-    body: '执事房递来一张帖子：北边新开的灵田缺个主事，宗门的意思，是让你去盯三年。',
+    body: '执事房递来一张帖子：北边新开的灵田缺个主事，宗门的意思，是让你去盯三年。帖子的纸很新，边角还没压平，上面按着执事房的朱印，印泥红得发亮。送帖的弟子站在门口没走，手指捏着门框，等你回话。帖子底下压着一张田图，图上的地块用朱笔画了几个圈。那弟子腰牌歪着，背后还背着一卷席子。',
     opts: [
       {
         t: '去（−3 年）',
-        res: '三年里你没怎么打坐。灵田的收成报上去，执事在帖子上批了两个字：可。',
+        res: '三年里你没怎么打坐。灵田的收成报上去，执事在帖子上批了两个字：可。他把批过的帖子传回你手里，朱印还没干透。',
         fx: (s) => {
           spend(s, 3);
           addLingshi(s, 40);
@@ -2733,7 +3430,7 @@ EVENTS.push(
       },
       {
         t: '让执事另找个人',
-        res: '执事把帖子收回去，点头，什么也没说。你走以后，那张帖子被压在了最底下。',
+        res: '执事把帖子收回去，点头，什么也没说。你走以后，那张帖子被压在了最底下。送帖的弟子跟着他进去，门帘晃了一下。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'omen', '宗门派你去管灵田，你把帖子推了。');
@@ -2872,11 +3569,11 @@ EVENTS.push(
     id: 'e_purse',
     scenes: [ANY],
     title: '钱袋',
-    body: '山道边上躺着一只钱袋，鼓鼓的，袋口的绳还没松。四下没有人。',
+    body: '山道边上躺着一只钱袋，鼓鼓的，袋口的绳还没松。四下没有人。袋口的绳子打了个活结，布面沾着露水，底下压着一片被压弯的草。山道两旁的树静着，只有风把袋口吹得鼓了一下，又瘪下去。袋面上绣着半个褪色的字，针脚很密。你捏了捏，里头除了灵石，还有一枚硬邦邦的铜牌，硌着指头。草丛里有一只蚂蚱跳过去，落在袋绳上停了停。钱袋旁的草叶被压出一片印子，露水把袋底洇湿了一角。',
     opts: [
       {
         t: '揣进怀里',
-        res: '你把它揣进怀里。袋里的灵石还带着一点温。',
+        res: '你把它揣进怀里。袋里的灵石还带着一点温。铜牌硌在肋下，走起路来一响一响。',
         fx: (s) => {
           const n = 6 + Math.floor(Math.random() * 11);
           addLingshi(s, n);
@@ -2886,7 +3583,7 @@ EVENTS.push(
       },
       {
         t: '交到执事房',
-        res: '执事按例抽了两成赏你，登了你的名。',
+        res: '执事按例抽了两成赏你，登了你的名。他在册子上写你的名字，笔尖顿了顿，多添了一横。',
         fx: (s) => {
           addLingshi(s, 4);
           bond(s, 'chen', 1);
@@ -2895,7 +3592,7 @@ EVENTS.push(
       },
       {
         t: '在原地等失主（−1 年）',
-        res: '你守到第二天晌午，一个烧火的杂役跑回来，满头是汗。他把袋子抱在怀里，数都没数。',
+        res: '你守到第二天晌午，一个烧火的杂役跑回来，满头是汗。他把袋子抱在怀里，数都没数。他喘匀了气，从怀里摸出两枚铜钱要塞给你，你摆手没接。',
         fx: (s) => {
           spend(s, 1);
           addLingshi(s, 2);
@@ -2909,12 +3606,12 @@ EVENTS.push(
     id: 'e_theft',
     scenes: [ANY],
     title: '袋空了',
-    body: '怀里的钱袋轻了。抽开一看，灵石不见了大半，袋口的绳是被刀开的。',
+    body: '怀里的钱袋轻了。抽开一看，灵石不见了大半，袋口的绳是被刀开的。袋口的切口很齐，刀尖挑断了绳股，布面上留下一道白痕。你把袋子翻过来，掉出两粒灵石渣，滚到鞋边停住。袋底的布被划开一道口子，露出里面缝的一层油纸。你翻过袋子看了看，绳结处缠着一小截黑线，线头还湿着。',
     cond: (s) => (ensure(s).lingshi || 0) >= 8,
     opts: [
       {
         t: '认下这口气',
-        res: '你重新系紧袋口。山上丢东西，不是头一回了。',
+        res: '你重新系紧袋口。山上丢东西，不是头一回了。你把那两粒灵石渣也捻起来，收进袖袋。',
         fx: (s) => {
           const l = ensure(s);
           const loss = Math.max(4, Math.ceil((l.lingshi || 0) * 0.5));
@@ -2924,7 +3621,7 @@ EVENTS.push(
       },
       {
         t: '去执事房报备',
-        res: '执事记了一笔，说「查」。他们在山道上追了一程，追回几枚；剩下的，再没有下文。',
+        res: '执事记了一笔，说「查」。他们在山道上追了一程，追回几枚；剩下的，再没有下文。执事把那张报备的单子压在镇纸下，没再翻。',
         fx: (s) => {
           const l = ensure(s);
           const loss = Math.max(3, Math.ceil((l.lingshi || 0) * 0.3));
@@ -2935,7 +3632,7 @@ EVENTS.push(
       {
         t: '想起那个不收钱的卖符人',
         cond: (s) => !!ensure(s).met.fu,
-        res: '你赶到藏经阁下。摊子还在。他把你的钱袋放在桌上：「数。我只抽了一枚——谁叫你不收好。」',
+        res: '你赶到藏经阁下。摊子还在。他把你的钱袋放在桌上：「数。我只抽了一枚——谁叫你不收好。」他抽回那枚，把剩下的推给你，铜钱在桌上滚了半圈。',
         fx: (s) => {
           const l = ensure(s);
           const loss = Math.max(2, Math.ceil((l.lingshi || 0) * 0.5) - 1);
@@ -2951,7 +3648,7 @@ EVENTS.push(
     scenes: ['plaza', 'map'],
     npc: 'shen',
     title: '一枚灵石的赌局',
-    body: '沈三蹲在石栏边，手里扣着一枚灵石：「猜正反。你赢了归你，输了归我。」',
+    body: '沈三蹲在石栏边，手里扣着一枚灵石：「猜正反。你赢了归你，输了归我。」沈三的指甲缝里嵌着泥，脚边放着一只缺口的陶碗，铜钱在他掌心转了个圈。广场上的风把石栏间的干叶吹起来，没人往这边看。他脚边的陶碗里压着两枚铜钱，是刚才输进来的。石栏下的石缝里卡着一片干叶，风一过就转半圈。',
     cond: (s) => (ensure(s).lingshi || 0) >= 1,
     opts: [
       {
@@ -2969,11 +3666,11 @@ EVENTS.push(
             log(s, 'deed', '你和沈三赌了一枚灵石，输了。他请你喝了口凉水，算扯平。', 'shen');
           }
         },
-        res: (s) => (ensure(s)._wager ? '他翻了手，脸上一垮。「行。」灵石归你，多的那枚是他垫的。' : '他摊开手，是正的。他把你的灵石拈走，分你半壶凉水。'),
+        res: (s) => (ensure(s)._wager ? '他翻了手，脸上一垮。「行。」灵石归你，多的那枚是他垫的。他把碗里那两枚铜钱也推过来，说是添头。' : '他摊开手，是正的。他把你的灵石拈走，分你半壶凉水。凉水壶嘴缺了一角，倒出来带着一点土腥味。'),
       },
       {
         t: '不赌',
-        res: '你说没带钱。他笑：「你袖子里那只袋子，我在三条街外都听见响。」',
+        res: '你说没带钱。他笑：「你袖子里那只袋子，我在三条街外都听见响。」他把碗往你脚边挪了挪，让出半块石栏。',
         fx: (s) => log(s, 'deed', '沈三约你赌一枚灵石，你没接。', 'shen'),
       },
     ],
@@ -2986,11 +3683,11 @@ EVENTS.push(
     id: 'e_well',
     scenes: ['plaza', 'gate'],
     title: '井里的东西',
-    body: '广场那口井，今天有回声。你往下看，水面上浮着一点金色。',
+    body: '广场那口井，今天有回声。你往下看，水面上浮着一点金色。井沿的青石被桶绳磨出几道深槽，水面很静，那点金色跟着桶影晃了一下。井口往下冒着凉气，你扶着石沿，手心立刻湿了一层。井口石沿上搭着半截井绳，绳结被水泡得发黑。往里再探一探，能看见水底沉着几片瓦，瓦缝间有细小的气泡冒上来。',
     opts: [
-      { t: '下去捞（−1 年）', res: '水很冷。你捞上来一丸丹，不知道是谁掉的。', fx: (s) => { spend(s, 1); addItem(s, 'pill', 1); log(s, 'deed', '你下井捞了一丸丹。水冷得像刀。'); } },
-      { t: '就这么看着', res: '那点金色慢慢沉下去了。', fx: (s) => log(s, 'omen', '井里有一点金色。你看着它沉下去。') },
-      { t: '去叫执事来看（−1 年）', res: '执事带人把井淘了一遍，捞上来半只旧匣子。他分了你三枚灵石，说是「封口费」。匣子他没让你看。', fx: (s) => { spend(s, 1); addLingshi(s, 3); log(s, 'deed', '井里有东西，你报了执事房。他们淘了井，分你三枚灵石。'); } },
+      { t: '下去捞（−1 年）', res: '水很冷。你捞上来一丸丹，不知道是谁掉的。湿透的袖子贴在胳膊上，上岸时滴了一路水。', fx: (s) => { spend(s, 1); addItem(s, 'pill', 1); log(s, 'deed', '你下井捞了一丸丹。水冷得像刀。'); } },
+      { t: '就这么看着', res: '那点金色慢慢沉下去了。水面又平了，只剩桶影在晃。', fx: (s) => log(s, 'omen', '井里有一点金色。你看着它沉下去。') },
+      { t: '去叫执事来看（−1 年）', res: '执事带人把井淘了一遍，捞上来半只旧匣子。他分了你三枚灵石，说是「封口费」。匣子他没让你看。井沿上多了一道新脚印，不是你的。', fx: (s) => { spend(s, 1); addLingshi(s, 3); log(s, 'deed', '井里有东西，你报了执事房。他们淘了井，分你三枚灵石。'); } },
     ],
   },
   {
@@ -2999,7 +3696,7 @@ EVENTS.push(
 
     scenes: ['plaza', 'library', 'gate'],
     title: '师兄肯教',
-    body: '一个筑基的师兄蹲在檐下，说他可以教你一句口诀。就是要耽误你些日子。',
+    body: '一个筑基的师兄蹲在檐下，说他可以教你一句口诀。就是要耽误你些日子。师兄的袖口沾着墨，手指在膝上点了点，檐下的雨水一滴一滴落。他看你练了一遍，才把声音压低，把口诀说了一半。',
     opts: [
       { t: '学（−1 年）', res: '他教得很慢。你听懂了三分之一，但往后再听，就都懂了。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'deed', '你花了一年，跟一个师兄学了一句口诀。'); } },
       { t: '不用了', res: '他耸耸肩：「以后想学，就没人教了。」', fx: (s) => log(s, 'deed', '师兄要教你口诀，你说不用。') },
@@ -3009,82 +3706,82 @@ EVENTS.push(
     id: 'e_garden',
     scenes: ['forest', 'alchemy'],
     title: '雨后',
-    body: '一场雨后，药圃边上冒出几株野药，没人管。',
+    body: '一场雨后，药圃边上冒出几株野药，没人管。野药的叶子上还挂着水珠，根扎在湿泥里，旁边压着几根踩倒的菜苗。你蹲下去拨开叶子，泥里透出一股药味，蚯蚓爬过的痕迹还新。药圃的篱笆倒了一截，竹条上缠着几根干藤。叶子底下还藏着两株小的，被大叶子挡住了半边。',
     opts: [
-      { t: '全摘了', res: '你摘得很干净，一株没留。', fx: (s) => { addItem(s, 'herb', 2); log(s, 'deed', '雨后，你把药圃边的野药摘干净了。') } },
-      { t: '留一半', res: '你摘了两株，留了两株。第二年，那里还有。', fx: (s) => { addItem(s, 'herb', 1); bond(s, 'chen', 1); log(s, 'deed', '雨后，你只摘了一半的野药。'); } },
+      { t: '全摘了', res: '你摘得很干净，一株没留。连根拔起的地方留下两个小坑。', fx: (s) => { addItem(s, 'herb', 2); log(s, 'deed', '雨后，你把药圃边的野药摘干净了。') } },
+      { t: '留一半', res: '你摘了两株，留了两株。第二年，那里还有。留下的根上压了一块小石头，免得被风拔起来。', fx: (s) => { addItem(s, 'herb', 1); bond(s, 'chen', 1); log(s, 'deed', '雨后，你只摘了一半的野药。'); } },
     ],
   },
   {
     id: 'e_luck',
     scenes: ['realm', 'forest', 'map'],
     title: '无主的袋子',
-    body: '路边有个储物袋，口子开着。里面的东西还在。',
+    body: '路边有个储物袋，口子开着。里面的东西还在。袋子口上系着根旧绳，绳头散着，袋底压着一小堆灰。你蹲下时，风把袋口吹开一点，里头有铜钱碰了一下。袋面沾着泥，一角绣着半个字，已经看不清了。你朝四周看了看，山道上只有几片被风推着走的干叶。',
     opts: [
-      { t: '打开', res: '一张符，一块旧玉。袋子的主人大概是走不了了。', fx: (s) => { addItem(s, 'charm', 1); addItem(s, 'jade', 1); karma(s, 1); log(s, 'omen', '你捡了一个无主的储物袋。主人没回来。'); } },
-      { t: '放回原处', res: '你把袋口按好，走开了。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '路边有个无主的储物袋，你没碰。') } },
-      { t: '埋了它，立个记号（−1 年）', res: '你挖了个浅坑，把袋子连同一块木牌埋下去。木牌上没写字，只刻了一道。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '你把路边无主的储物袋埋了，立了一块没字的木牌。'); } },
+      { t: '打开', res: '一张符，一块旧玉。袋子的主人大概是走不了了。符纸背面印着一个模糊的指印。', fx: (s) => { addItem(s, 'charm', 1); addItem(s, 'jade', 1); karma(s, 1); log(s, 'omen', '你捡了一个无主的储物袋。主人没回来。'); } },
+      { t: '放回原处', res: '你把袋口按好，走开了。走出十几步，你又回头看了一眼。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '路边有个无主的储物袋，你没碰。') } },
+      { t: '埋了它，立个记号（−1 年）', res: '你挖了个浅坑，把袋子连同一块木牌埋下去。木牌上没写字，只刻了一道。埋完你踩实了土，把周围的枯草拢了拢。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '你把路边无主的储物袋埋了，立了一块没字的木牌。'); } },
     ],
   },
   {
     id: 'e_beggar',
     scenes: [ANY],
     title: '讨饭的散修',
-    body: '山门口蹲着个散修，气息比你还弱。他伸手：「一颗丹，一条命。」',
+    body: '山门口蹲着个散修，气息比你还弱。他伸手：「一颗丹，一条命。」他脚边的破碗里落着几片枯叶，嘴唇干裂，袖口露出的手腕细得见骨。他说话时喉咙里带着喘，眼睛没看你，只盯着你的腰间。他身下垫着一张破草席，席角用石头压着。山门里出来的弟子绕着他走，有人往破碗里丢了一枚铜钱，他也没低头看。',
     cond: (s) => hasItem(s, 'pill', 1),
     opts: [
-      { t: '给他一颗丹', res: '他吞下去，磕了个头，什么也没说就走了。', fx: (s) => { takeItem(s, 'pill', 1); bond(s, 'shen', 1); log(s, 'bond', '山门口一个散修向你要丹。你给了。他说：我会记住。'); } },
-      { t: '绕开他', res: '你听见背后有人咳嗽。第二天山门口没人了。', fx: (s) => { log(s, 'evil', '山门口的散修向你要丹。你绕开了。'); } },
+      { t: '给他一颗丹', res: '他吞下去，磕了个头，什么也没说就走了。破碗留在原地，里头多了半块干饼。', fx: (s) => { takeItem(s, 'pill', 1); bond(s, 'shen', 1); log(s, 'bond', '山门口一个散修向你要丹。你给了。他说：我会记住。'); } },
+      { t: '绕开他', res: '你听见背后有人咳嗽。第二天山门口没人了。墙根那张破草席还在，席上落了一层薄灰。', fx: (s) => { log(s, 'evil', '山门口的散修向你要丹。你绕开了。'); } },
     ],
   },
   {
     id: 'e_fox',
     scenes: ['forest', 'realm'],
     title: '你看我像人吗',
-    body: '雾里站着只狐狸，前爪拢着，像在作揖。它开口：「你看，我像人吗？」',
+    body: '雾里站着只狐狸，前爪拢着，像在作揖。它开口：「你看，我像人吗？」狐狸的尾巴尖有一撮白毛，前爪上沾着泥，鼻尖抽动着，气呼出来成一团白。雾里静得没有虫声，只有它爪下的枯叶响了一下。它身后草丛里还有几团毛茸茸的白影，挤在一起，不敢出来。雾水顺着它的白尾尖往下滴，落在枯叶上，洇出一小点深色。',
     opts: [
-      { t: '像', res: '它笑了，站起来才到你膝盖，然后不见了。地上留了块玉。', fx: (s) => { addItem(s, 'jade', 1); gainMerit(s, 8); log(s, 'omen', '雾里有只狐狸问你它像不像人。你说：像。'); } },
-      { t: '不像', res: '它的脸塌了。你走的时候，觉得身后多了一个影子。', fx: (s) => { karma(s, 1); log(s, 'evil', '狐狸问你它像不像人。你说：不像。'); } },
+      { t: '像', res: '它笑了，站起来才到你膝盖，然后不见了。地上留了块玉。玉上还带着一点草窝里的暖，你攥在手里，雾还没散。', fx: (s) => { addItem(s, 'jade', 1); gainMerit(s, 8); log(s, 'omen', '雾里有只狐狸问你它像不像人。你说：像。'); } },
+      { t: '不像', res: '它的脸塌了。你走的时候，觉得身后多了一个影子。走到山道拐弯处，你回头，草丛里那几团白影也没了。', fx: (s) => { karma(s, 1); log(s, 'evil', '狐狸问你它像不像人。你说：不像。'); } },
     ],
   },
   {
     id: 'e_grave',
     scenes: [ANY],
     title: '替人守一夜',
-    body: '一个老妇求你，替她儿子守一夜的灵。她说她走不动了。',
+    body: '一个老妇求你，替她儿子守一夜的灵。她说她走不动了。老妇人的手指弯曲着，指甲缝里满是泥，脚边放着一只还没点着的纸灯。灵前的香只剩一截，香炉里的灰冷透了，风一过就散。院里停着一口薄木棺材，盖板没钉严，露出一角旧蓝布。老妇人怀里抱着个包袱，说里头是她儿子换下的衣裳，还没洗。棺材前的长明灯碗里灯芯短了一截，油面浮着一点灰。',
     opts: [
-      { t: '守（−1 年）', res: '你守到天亮。老妇没回来，棺材上放着一枚信物。', fx: (s) => { spend(s, 1); addItem(s, 'tally', 1); log(s, 'bond', '你替一个老妇守了一夜灵。天亮时，她没回来。'); } },
-      { t: '推说没空', res: '她点点头，自己坐下了。', fx: (s) => { karma(s, 1); log(s, 'deed', '有人求你守一夜灵。你说没空。') } },
-      { t: '留下一点香火钱（−3 灵石）', res: '你把三枚灵石放在灵前的碗里就走了。走出很远，还能看见那盏长明灯。', fx: (s) => { spendLingshi(s, 3); gainMerit(s, 2); log(s, 'deed', '有人求你守灵。你没留，放下三枚灵石走了。'); } },
+      { t: '守（−1 年）', res: '你守到天亮。老妇没回来，棺材上放着一枚信物。香烧尽了，你把最后一点灰拢在碗里。', fx: (s) => { spend(s, 1); addItem(s, 'tally', 1); log(s, 'bond', '你替一个老妇守了一夜灵。天亮时，她没回来。'); } },
+      { t: '推说没空', res: '她点点头，自己坐下了。她跪在蒲团上，背弯得很低，半天没动。', fx: (s) => { karma(s, 1); log(s, 'deed', '有人求你守一夜灵。你说没空。') } },
+      { t: '留下一点香火钱（−3 灵石）', res: '你把三枚灵石放在灵前的碗里就走了。走出很远，还能看见那盏长明灯。灯芯短了一截，油碗沿上凝着一圈黑。', fx: (s) => { spendLingshi(s, 3); gainMerit(s, 2); log(s, 'deed', '有人求你守灵。你没留，放下三枚灵石走了。'); } },
     ],
   },
   {
     id: 'e_flood',
     scenes: ['forest', 'map'],
     title: '山洪',
-    body: '上游涨水了，声音像有人在地下跑。你怀里的药还在。',
+    body: '上游涨水了，声音像有人在地下跑。你怀里的药还在。水声从上游压下来，河边的石头一块块被淹，泥腥味越来越重。你脚边的水已经漫过鞋面，凉意顺着裤脚往上爬，背上的药包勒得肩疼。上游漂下来几根断树枝，撞在河心的石头上。对岸的渡口已经看不见了，只剩一根木桩还露在水面。',
     cond: (s) => hasItem(s, 'herb', 1),
     opts: [
-      { t: '抢着过河（−1 年）', res: '你差点被冲走。药还在。', fx: (s) => { spend(s, 1); log(s, 'deed', '山洪来了，你抢着过了河。药还在。'); } },
-      { t: '绕远路（−2 年）', res: '绕了两天的路。你有两年没敢再走那条道。', fx: (s) => { spend(s, 2); log(s, 'deed', '山洪来了，你绕了两年的远路。'); } },
+      { t: '抢着过河（−1 年）', res: '你差点被冲走。药还在。湿透的药包滴着水，你抱在怀里上了岸。', fx: (s) => { spend(s, 1); log(s, 'deed', '山洪来了，你抢着过了河。药还在。'); } },
+      { t: '绕远路（−2 年）', res: '绕了两天的路。你有两年没敢再走那条道。绕路时鞋底陷进泥里，丢了一只草鞋。', fx: (s) => { spend(s, 2); log(s, 'deed', '山洪来了，你绕了两年的远路。'); } },
     ],
   },
   {
     id: 'e_rob',
     scenes: [ANY],
     title: '劫道',
-    body: '两个蒙面的人堵在路上：「留下东西，人可以走。」',
+    body: '两个蒙面的人堵在路上：「留下东西，人可以走。」两人一高一矮，高的那个握刀的手背有条刀疤，矮的脚上穿着新靴。路边的草被踩倒了一片，风里有股汗味和铁锈味。矮的那个腰间挂着两只布袋，袋口用麻绳系着，绳头垂下来晃。高个儿身后还停着一辆车，车辕上绑着一捆干柴，车轮陷在泥里。车上堆着几卷旧席，绳结打在车辕上，被雨泡得发亮。',
     cond: (s) => bagCount(s) >= 2,
     opts: [
-      { t: '给东西（失药与符）', res: '他们拿走东西就走了。你站在原地，很久没动。', fx: (s) => { takeItem(s, 'herb', Math.min(2, ensure(s).bag.herb || 0)); takeItem(s, 'charm', Math.min(1, ensure(s).bag.charm || 0)); log(s, 'deed', '你在路上被劫了。你没有还手。'); } },
-      { t: '不给他们', res: '你挨了几下。血是咸的。他们没抢到东西，走了。', fx: (s) => { spend(s, 3); log(s, 'omen', '路上有人劫道。你没有给东西，你打了。'); } },
+      { t: '给东西（失药与符）', res: '他们拿走东西就走了。你站在原地，很久没动。地上落下一张药纸，被风吹到路边。', fx: (s) => { takeItem(s, 'herb', Math.min(2, ensure(s).bag.herb || 0)); takeItem(s, 'charm', Math.min(1, ensure(s).bag.charm || 0)); log(s, 'deed', '你在路上被劫了。你没有还手。'); } },
+      { t: '不给他们', res: '你挨了几下。血是咸的。他们没抢到东西，走了。你扶着路边的树站起，袖口裂了一道。', fx: (s) => { spend(s, 3); log(s, 'omen', '路上有人劫道。你没有给东西，你打了。'); } },
     ],
   },
   {
     id: 'e_poison',
     scenes: ['forest'],
     title: '认错的草',
-    body: '一株草长得很像药。你嚼了一口才发现不是。',
+    body: '一株草长得很像药。你嚼了一口才发现不是。舌尖发麻，喉咙被细沙磨过，你弯下腰，手扶着膝盖。路边的草叶上还留着你的脚印，胃里一阵一阵翻。',
     opts: [
       { t: '运功逼毒（−3 年）', res: '你在树下坐了三年才把那口气顺过来。', fx: (s) => { spend(s, 3); log(s, 'deed', '你误食毒草，在树下坐了三年运功。'); } },
       { t: '硬扛', res: '你吐了半宿，第二天照样上路。只是后来手一直有点抖。', fx: (s) => { ensure(s).span -= 4; log(s, 'omen', '你误食毒草，硬扛了过去。身子损了。'); } },
@@ -3094,51 +3791,51 @@ EVENTS.push(
     id: 'e_accuse',
     scenes: ['alchemy', 'library'],
     title: '丢了丹',
-    body: '丹房丢了一炉丹。管事指认是你——那天只有你在。',
+    body: '丹房丢了一炉丹。管事指认是你——那天只有你在。管事的袖口沾着丹灰，地上散着一层黑药渣，炉门还温着。他把账本翻开，往你面前推了推，手指在那一行上按住。丹炉下的炭灰还是热的，炉盖歪着，边沿沾着一点新鲜的丹渍。地上的黑药渣被人踩过一脚，印子朝着门口。',
     opts: [
-      { t: '赔（−1 丹）', res: '你把身上的丹赔了出去。管事没再说话。', cond: (s) => hasItem(s, 'pill', 1), fx: (s) => { takeItem(s, 'pill', 1); log(s, 'deed', '丹房丢了丹。你赔了一炉。'); } },
-      { t: '不认', res: '你站着没动，说：不是我。没人信，但你也没认。那晚你在灯下坐到很晚，把这件事想透了一层。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '丹房丢了丹，指认是你。你说不是，也没认。'); } },
+      { t: '赔（−1 丹）', res: '你把身上的丹赔了出去。管事没再说话。你交丹时，他数了两遍才收下。', cond: (s) => hasItem(s, 'pill', 1), fx: (s) => { takeItem(s, 'pill', 1); log(s, 'deed', '丹房丢了丹。你赔了一炉。'); } },
+      { t: '不认', res: '你站着没动，说：不是我。没人信，但你也没认。那晚你在灯下坐到很晚，把这件事想透了一层。灯油熬干后，你把炉门关了，没再回丹房。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '丹房丢了丹，指认是你。你说不是，也没认。'); } },
     ],
   },
   {
     id: 'e_fire',
     scenes: ['alchemy'],
     title: '丹房起火',
-    body: '丹房起火了。火里还有一炉没起出来的丹。',
+    body: '丹房起火了。火里还有一炉没起出来的丹。梁上往下掉着烧红的碎屑，门框烫得不能碰，里头传来药炉开裂的响声。有人提着水桶从院外跑来，桶沿一路泼出两道水印。丹房门口的木牌被火烤得卷起来，门缝里透出药炉烧红的铁脚。院里的人喊着谁的名字，声音被热浪冲散。',
     opts: [
-      { t: '冲进去（−2 年）', res: '你抱出一炉丹，眉毛烧掉了半边。', fx: (s) => { spend(s, 2); addItem(s, 'pill', 1); log(s, 'deed', '丹房起火，你冲进去抢出一炉丹。'); } },
-      { t: '站外面看', res: '火很大。你听见里面有人喊你的名字。', fx: (s) => { log(s, 'evil', '丹房起火，你站在外面看。'); } },
+      { t: '冲进去（−2 年）', res: '你抱出一炉丹，眉毛烧掉了半边。丹炉的盖子还卡在炉口，烫得你手上起泡。', fx: (s) => { spend(s, 2); addItem(s, 'pill', 1); log(s, 'deed', '丹房起火，你冲进去抢出一炉丹。'); } },
+      { t: '站外面看', res: '火很大。你听见里面有人喊你的名字。你往前半步，又被热浪逼退回来。', fx: (s) => { log(s, 'evil', '丹房起火，你站在外面看。'); } },
     ],
   },
   {
     id: 'e_tax',
     scenes: ['plaza', 'gate'],
     title: '门规',
-    body: '执事翻着册子：「你三年没交供奉了。」',
+    body: '执事翻着册子：「你三年没交供奉了。」册子摊在案上，墨迹旧得发灰，他指甲缝里嵌着算盘的木屑。他说完把册子往前推了一寸，笔尖还悬在纸上，等你答话。册子边上压着一只旧算盘，珠子缺了两颗。执事身后的墙上挂着一本翻旧的门规，纸边卷得发软。',
     opts: [
-      { t: '认罚（−2 年）', res: '罚你去后山凿两年石头。石头很硬。', fx: (s) => { spend(s, 2); log(s, 'deed', '三年没交供奉，你被罚去后山凿两年石头。'); } },
-      { t: '跟他辩', res: '你辩赢了。执事合上册子，记住了你的脸。', fx: (s) => { bond(s, 'chen', -1); log(s, 'deed', '执事说你欠供奉，你跟他辩赢了。'); } },
+      { t: '认罚（−2 年）', res: '罚你去后山凿两年石头。石头很硬。凿到第三个月，你的虎口裂了一道口子。', fx: (s) => { spend(s, 2); log(s, 'deed', '三年没交供奉，你被罚去后山凿两年石头。'); } },
+      { t: '跟他辩', res: '你辩赢了。执事合上册子，记住了你的脸。他拨了一下算盘，没把那一笔划掉。', fx: (s) => { bond(s, 'chen', -1); log(s, 'deed', '执事说你欠供奉，你跟他辩赢了。'); } },
     ],
   },
   {
     id: 'e_betray',
     scenes: [ANY],
     title: '同门来借',
-    body: '同门来找你借药，说下月就还。他眼神飘。',
+    body: '同门来找你借药，说下月就还。他眼神飘。他站在门槛外，鞋底把泥蹭在石阶上，说话时手指一直捻着衣角。他先问你在不在，又问你丹房最近忙不忙，眼神从你脸上滑开。他袖子里露出半截药方，边角被人捏得起了毛。门槛外的石阶上放着一只空药罐，罐底的泥还没干。他说话时往门里看了一眼，脚步却没往里挪。',
     cond: (s) => hasItem(s, 'herb', 1),
     opts: [
-      { t: '借给他', res: '他拿着药走了。下个月，他没来。', fx: (s) => { takeItem(s, 'herb', 1); bond(s, 'shen', 1); log(s, 'bond', '同门借走你一株药。他说下月还。'); } },
-      { t: '说自己也不够', res: '他笑了笑，说没事。以后见你，话少了。', fx: (s) => { bond(s, 'shen', -1); log(s, 'deed', '同门来借药，你说自己也不够。'); } },
+      { t: '借给他', res: '他拿着药走了。下个月，他没来。药罐还搁在原来的石阶上，没人收。', fx: (s) => { takeItem(s, 'herb', 1); bond(s, 'shen', 1); log(s, 'bond', '同门借走你一株药。他说下月还。'); } },
+      { t: '说自己也不够', res: '他笑了笑，说没事。以后见你，话少了。他走的时候把空药罐踢到了墙根。', fx: (s) => { bond(s, 'shen', -1); log(s, 'deed', '同门来借药，你说自己也不够。'); } },
     ],
   },
   {
     id: 'e_whisper',
     scenes: ['library'],
     title: '墙里的声音',
-    body: '藏经阁三楼那面墙，夜里有人在里面背书。背的是你没读过的经。',
+    body: '藏经阁三楼那面墙，夜里有人在里面背书。背的是你没读过的经。墙皮有一块鼓起，手指敲上去声音发空，架子上的灰落了一层。灯芯烧得很短，光只够照亮脚边两排书，背书的声调忽高忽低。墙角的架子底下压着一只旧蒲团，蒲团上全是灰。灯油味混着旧纸的潮气，在屋里散不开。',
     opts: [
-      { t: '贴着墙听', res: '你听了半夜。第二天，那几句你都会了。但你开始做梦。', fx: (s) => { ensure(s).wu += 1; karma(s, 1); log(s, 'omen', '你在藏经阁贴墙听了半夜。墙里有人在背书。'); } },
-      { t: '用书架挡住', res: '你把书架推过去挡住了墙。夜里安静了。', fx: (s) => log(s, 'deed', '藏经阁的墙里有背书声。你用书架挡住了。') },
+      { t: '贴着墙听', res: '你听了半夜。第二天，那几句你都会了。但你开始做梦。醒时枕边还留着背书时的调子。', fx: (s) => { ensure(s).wu += 1; karma(s, 1); log(s, 'omen', '你在藏经阁贴墙听了半夜。墙里有人在背书。'); } },
+      { t: '用书架挡住', res: '你把书架推过去挡住了墙。夜里安静了。书架底下的灰被推出两道印子。', fx: (s) => log(s, 'deed', '藏经阁的墙里有背书声。你用书架挡住了。') },
     ],
   },
   {
@@ -3146,14 +3843,14 @@ EVENTS.push(
     once: true,
     scenes: [ANY],
     title: '半夜钟响',
-    body: '半夜，山门的钟响了一声。这个时辰，不该有人敲钟。',
+    body: '半夜，山门的钟响了一声。这个时辰，不该有人敲钟。钟声散下去以后，山门那边一点动静也没有，檐下的鸟扑棱了一下。你披衣坐起来，窗缝里灌进冷风，灯芯只剩一点红。你窗台的木板上积着夜露，脚一踩凉到心里。院门外有巡夜的灯影晃过来，慢慢又远了。你披着外衣走到门口，手搭在门闩上，没拉开。',
     opts: [
-      { t: '起来看', res: '钟楼下没有人。钟还在轻轻晃。你伸手按住它，掌心凉了一下——钟身上刻着一个你不认得的名字。', fx: (s) => {
+      { t: '起来看', res: '钟楼下没有人。钟还在晃，余音没散。你伸手按住它，掌心凉了一下——钟身上刻着一个你不认得的名字。你把袖子擦了擦那名字，石刻的笔画硌手。', fx: (s) => {
         ensure(s).wu += 2;
         ensure(s).story.flags.bell_seen = ensure(s).year;
         log(s, 'omen', '半夜钟响了一声。你去看，钟楼下没有人，钟身上多了一个名字。');
       } },
-      { t: '蒙头接着睡', res: '你又睡着了。第二天听说，昨晚坐化了一个长老。你在心里替他数了一遍年岁，没数清。', fx: (s) => {
+      { t: '蒙头接着睡', res: '你又睡着了。第二天听说，昨晚坐化了一个长老。你躺回去，掰着指头数他的年岁，数到一半忘了数到哪。窗外又起了风，把檐角的铁马吹响了一声。', fx: (s) => {
         ensure(s).wu += 1;
         ensure(s).story.flags.bell_slept = ensure(s).year;
         log(s, 'deed', '半夜钟响了一声。你没起来。第二天听说坐化了一个长老。');
@@ -3217,14 +3914,14 @@ EVENTS.push(
     ageMax: 52,
     cond: (s) => !initWorld(s).daoLv && freeFolk(s).length > 0,
     title: '同龄人',
-    body: '从前一起上山的那批人，来送孩子入门的已经换了两代。管事替你张罗了一回，说：总得有个作伴的。',
+    body: '从前一起上山的那批人，来送孩子入门的已经换了两代。管事替你张罗了一回，说：总得有个作伴的。管事手里拿着一卷名册，册角卷了，手指在纸上敲了两下。他说完就看着你，院里的石凳落了叶，还没人坐过。名册封皮上用朱笔写了个「伴」字。管事把册子往你面前递了递，指甲在纸边上刮了一下。',
     opts: [
       {
         t: '去见一面（−1 年）',
         res: (s) => {
           const list = freeFolk(s);
           const f = list[Math.floor(Math.random() * list.length)];
-          return f ? `你和${f.name}在茶棚坐了一下午。话不多，多半是说山上哪棵树还没死。` : '你一个人坐了一下午。';
+          return f ? `你和${f.name}在茶棚坐了一下午。话不多，多半是说山上哪棵树还没死。茶棚的板凳缺了一条腿，垫着半块砖。` : '你一个人坐了一下午。茶凉了，你也没续。';
         },
         fx: (s) => {
           const list = freeFolk(s);
@@ -3234,7 +3931,7 @@ EVENTS.push(
       },
       {
         t: '谢绝',
-        res: '你说这一世就先这样。管事没再劝，收走了茶盏。',
+        res: '你说这一世就先这样。管事没再劝，收走了茶盏。茶盏底剩着一片没泡开的茶叶。',
         fx: (s) => log(s, 'deed', '管事替你说了一门亲。你回绝了。'),
       },
     ],
@@ -3247,11 +3944,11 @@ EVENTS.push(
     // 让「叫你师兄」能撞上六十岁以后那段真正有空档的年头。
     ageMax: 64,
     title: '叫你师兄',
-    body: '新入门的几个孩子在廊下等你。他们听说你活得久，想问的全是同一件事：后来怎么办。',
+    body: '新入门的几个孩子在廊下等你。他们听说你活得久，想问的全是同一件事：后来怎么办。廊下的孩子有人攥着衣角，有人把鞋尖并在一起，最前头那个袖口还沾着饭粒。他们不吵，等你开口，风吹得廊角的灯芯晃了一下。有个孩子伸手去抠石阶缝，指尖沾了泥。廊柱上贴着一张写歪的课表，墨迹被雨水洇开。',
     opts: [
       {
         t: '教他们（−1 年）',
-        res: '你说了半个时辰，说到最后自己也停了停。有几个问题，你也没有答案。',
+        res: '你说了半个时辰，说到最后自己也停了停。有几个问题，你也没有答案。那孩子把你说的话在嘴里念了两遍，才跟着别人走。',
         fx: (s) => {
           spend(s, 1);
           gainMerit(s, 3);
@@ -3260,7 +3957,7 @@ EVENTS.push(
       },
       {
         t: '让他们去问别人',
-        res: '他们道了谢，走了。廊下空出来，风穿过去。',
+        res: '他们道了谢，走了。廊下空出来，风穿过去。地上留下几只湿脚印，很快也干了。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'deed', '后辈来问后来怎么办。你让他们去问别人。');
@@ -3268,7 +3965,7 @@ EVENTS.push(
       },
       {
         t: '只答一个，答完就走（−1 年）',
-        res: '你只答了第一个问题，答得很慢。走的时候，最小的那个还在原地想。',
+        res: '你只答了第一个问题，答得很慢。走的时候，最小的那个还在原地想。他脚边的灯影缩了一截，照着他的鞋尖。',
         fx: (s) => {
           spend(s, 1);
           gainMerit(s, 2);
@@ -3291,14 +3988,14 @@ EVENTS.push(
     title: '借十枚',
     body: (s) => {
       const f = loanFolk(s);
-      return f ? `${f.name}在执事房门口站了很久，才开口：「借十枚灵石，三年还。」他没说做什么用。` : '';
+      return f ? `${f.name}在执事房门口站了很久，才开口：「借十枚灵石，三年还。」他没说做什么用。他鞋帮上裂着口，脚边搁着一只空布袋，手在袋口上搓了两下，指节冻得发白。廊下的石阶被日头晒得发白，他始终没往门里看。廊下风口里卷着几片干叶，他把脚往边上挪了挪。执事房的门半开着，里面有人翻册子的声音。` : '';
     },
     opts: [
       {
         t: '借给他（−10 灵石）',
         res: (s) => {
           const f = loanFolk(s);
-          return f ? `你数了十枚给他。${f.name}攥在手里，说了两遍「三年」。` : '';
+          return f ? `你数了十枚给他。${f.name}攥在手里，说了两遍「三年」。他数完把钱袋贴胸口按了按。` : '';
         },
         fx: (s) => {
           const f = loanFolk(s);
@@ -3313,7 +4010,7 @@ EVENTS.push(
         t: '说自己也紧',
         res: (s) => {
           const f = loanFolk(s);
-          return f ? `你说身上也紧。${f.name}点了下头，走了。` : '';
+          return f ? `你说身上也紧。${f.name}点了下头，走了。他走时脚边那只空布袋拖在地上。` : '';
         },
         fx: (s) => {
           const f = loanFolk(s);
@@ -3331,11 +4028,11 @@ EVENTS.push(
     ageMin: 40,
     ageMax: 66,
     title: '白事',
-    body: '同批上山的一个老同门死了。帖子送到山门，字写得歪，墨都洇了。',
+    body: '同批上山的一个老同门死了。帖子送到山门，字写得歪，墨都洇了。帖子上还粘着几粒干了的浆糊，纸角被雨打湿，字迹晕开一半。送帖的人站在门外没走，手里攥着一截麻绳，等你回话。帖子上的名字被雨模糊了，你凑近才认出来。门外那人腰上系着一根孝带，带角被风吹得贴在小腿上。',
     opts: [
       {
         t: '随礼（−6 灵石）',
-        res: '你去了。灵前没人认得你，也没人赶你走。',
+        res: '你去了。灵前没人认得你，也没人赶你走。你在灵前站了一会儿，香烛的烟熏得眼睛发酸。',
         fx: (s) => {
           spendLingshi(s, 6);
           gainMerit(s, 3);
@@ -3344,7 +4041,7 @@ EVENTS.push(
       },
       {
         t: '不去',
-        res: '你把帖子夹进册子里。那天你在练剑。',
+        res: '你把帖子夹进册子里。那天你在练剑。剑风扫过院子，把墙角的纸灰卷起来。',
         fx: (s) => {
           karma(s, 1);
           log(s, 'deed', '老同门的帖子送到山门。你没去。');
@@ -3352,7 +4049,7 @@ EVENTS.push(
       },
       {
         t: '去，站在门外（−1 年）',
-        res: '你在灵堂外站到散席，没进去，也没人认出你。回去的路上，你把那个名字念了一遍。',
+        res: '你在灵堂外站到散席，没进去，也没人认出你。回去的路上，你把那个名字念了一遍。路边新添了一座小坟，土还是湿的。',
         fx: (s) => {
           spend(s, 1);
           ensure(s).wu += 1;
@@ -3369,11 +4066,11 @@ EVENTS.push(
     ageMin: 44,
     ageMax: 64,
     title: '旧伤',
-    body: '下雨前，膝盖先知道了。年轻时不当回事的那几下，现在一件一件找回来。',
+    body: '下雨前，膝盖先知道了。年轻时不当回事的那几下，现在一件一件找回来。凉气从石缝往屋里钻，你起身时膝盖响了一声，得扶着桌沿才站稳。旧伤那一圈皮肉发紧，用手按下去硬邦邦的，按久了才松一点。桌上那碗昨夜的药渣还没倒，碗底结着一层黑。你把裤腿卷起来，膝盖骨比去年高出了一块。',
     opts: [
       {
         t: '静养一年（−1 年）',
-        res: '你在洞里坐了一年。雨下完了，骨头才慢慢松开。',
+        res: '你在洞里坐了一年。雨下完了，骨头才慢慢松开。开春出门，门槛上落了半指厚的灰。',
         fx: (s) => {
           spend(s, 1);
           gainMerit(s, 3);
@@ -3382,7 +4079,7 @@ EVENTS.push(
       },
       {
         t: '照旧上山',
-        res: '你还是上了山。回来的时候，裤脚全是泥。膝盖比去时更沉。',
+        res: '你还是上了山。回来的时候，裤脚全是泥。膝盖比去时更沉。夜里你把热石按在膝上，烫得直吸气。',
         fx: (s) => {
           addWound(s, { name: '旧伤复发', years: 3, pen: 0.15, note: '下雨前的膝盖' });
           log(s, 'deed', '旧伤犯了，你还是照旧上山。');
@@ -3390,7 +4087,7 @@ EVENTS.push(
       },
       {
         t: '换一副轻些的活计（−1 年）',
-        res: '你把重活辞了，去守了半年药圃。收得少了，人倒是松快。',
+        res: '你把重活辞了，去守了半年药圃。收得少了，人倒是松快。药圃边搭了个草棚，棚顶漏雨，你补了两回。',
         fx: (s) => {
           spend(s, 1);
           addLingshi(s, 4);
@@ -3408,13 +4105,13 @@ EVENTS.push(
     ageMax: 56,
     cond: (s) => (ensure(s).lingshi || 0) >= 20,
     title: '内门功法',
-    body: '坊市角落有人拉你看一本册子，说是内门的练气诀，二十枚灵石，不还价。',
+    body: '坊市角落有人拉你看一本册子，说是内门的练气诀，二十枚灵石，不还价。册子用旧蓝布包着，边角磨白了，翻开里头墨迹发亮，纸却带着潮气。拉你看书的人把声音压得很低，眼睛盯着街口来回走的人。他脚边摆着一只半开的旧书箱，箱里还压着几本蓝布封皮的册子。册子扉页上盖了个朱印，印文已经模糊。',
     opts: [
       {
         t: '买下（−20 灵石）',
         res: (s) => {
           const real = !!ensure(s).flags._bookReal;
-          return real ? '回去翻了三个月。册子是真的，只是抄得糙。' : '回去翻了三个月，越翻越不对。是本假册子。';
+          return real ? '回去翻了三个月。册子是真的，只是抄得糙。有几页墨迹洇成一团，得凑到灯下认。' : '回去翻了三个月，越翻越不对。是本假册子。书脊里掉出一撮碎纸，全是抄废的页。';
         },
         fx: (s) => {
           const l = ensure(s);
@@ -3428,7 +4125,7 @@ EVENTS.push(
       },
       {
         t: '不买',
-        res: '你把册子推回去。他也不恼，转身去找下一个人。',
+        res: '你把册子推回去。他也不恼，转身去找下一个人。他走前把书箱往墙根挪了挪，箱底磨得吱呀响。',
         fx: (s) => log(s, 'deed', '坊市有人兜售内门功法，你没买。'),
       },
     ],
@@ -3482,7 +4179,7 @@ export function drawRoadEncounter(state) {
     id: 'e_road_find',
     title: '路边的东西',
     body: luck
-      ? '一捆扎好的药材靠在石头上，绳结还是新的。像是有人放下，转身就忘了。'
+      ? '一捆扎好的药材靠在石头上，绳结还是新的，放的人没留话。'
       : '石缝里卡着一个小布包，抖开是几枚灵石。不多，够打一壶酒。',
     opts: [
       {
@@ -3789,12 +4486,12 @@ NPCCARDS.push(
     npc: 'nvzi',
     scenes: ['realm'],
     title: '别回头',
-    body: '白衣女子站在秘境口，像是等了很久。「进去以后，别回头。不管你听见什么。」',
+    body: '白衣女子站在秘境口，鞋边落了一层沙。「进去以后，别回头。不管你听见什么。」',
     cond: (s) => bondOf(s, 'nvzi') >= 2,
     opts: [
       { t: '问：你到底是谁', res: '她想了想，说：「我是先进去的那个人。」然后她就不在了。',
         fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '白衣女子让我别回头。我问她是谁。她说：我是先进去的那个人。', 'nvzi'); } },
-      { t: '不问，走进去', res: '你走进去的时候，听见背后有人轻轻说了一句。你没有回头。',
+      { t: '不问，走进去', res: '你走进去的时候，听见背后有人压着嗓子说了一句。你没有回头。',
         fx: (s) => { bond(s, 'nvzi', 1); log(s, 'bond', '白衣女子让我别回头。我没有回头。', 'nvzi'); } },
     ],
   },
@@ -3819,7 +4516,7 @@ export const KARMA_CARDS = [
     id: 'k_debt',
     scenes: [ANY],
     title: '有人来了',
-    body: '三个人堵在山门口。为首的那个问：「第 ' + '几' + '年的事，你还认吗？」你说不清是哪一年——做过的事太多了。',
+    body: '三个人堵在山门口。为首的那个问：「第 ' + '几' + '年的事，你还认吗？」你答不上是哪一年——做过的事太多了。',
     cond: (s) => ensure(s).karma >= 2,
     opts: [
       { t: '把身上的药赔给他（−2 药，业 −1）', cond: (s) => hasItem(s, 'herb', 2), res: '他收了药，什么也没说。你知道这事没完。',
@@ -4119,7 +4816,7 @@ function huntCard(state) {
       '山门外的墙上贴了一张纸。你没走近，就看见了自己的名字。\n' +
       '名字下面一行是朱笔：\n' +
       `「${who}三子 · 金丹 · ${HUNT_GAP} 年后抵达。」\n` +
-      '字写得很端正。像是有人抄了很多遍，才抄成这样。',
+      '字写得很端正，笔画压得齐，抄的人练过很多遍。',
     opts: [
       {
         t: '把东西还回去',
@@ -4313,8 +5010,14 @@ export function ledgerSettle(state, id, how = 'done') {
   if (i < 0) return false;
   const e = l.ledger[i];
   l.ledger.splice(i, 1);
-  if (how === 'done') l.ledgerDone[id] = l.year;
-  else l.ledgerLost[id] = { year: l.year, why: how, name: e.name, note: e.note, kind: e.kind };
+  if (how === 'done') {
+    l.ledgerDone[id] = l.year;
+    // G-05 承业：每清一笔账额外道行 +2
+    const sm = fates.settleMerit(state);
+    if (sm > 0) gainMerit(state, sm);
+  } else {
+    l.ledgerLost[id] = { year: l.year, why: how, name: e.name, note: e.note, kind: e.kind };
+  }
   return true;
 }
 
@@ -4342,7 +5045,8 @@ export function ledgerMood(state) {
   const lostVals = Object.values(l.ledgerLost || {}).map((v) => (typeof v === 'number' ? { why: 'lapsed' } : v));
   const refused = lostVals.filter((v) => v && v.why === 'refused').length;
   const lapsed = lostVals.filter((v) => v && v.why === 'lapsed').length;
-  const up = Math.min(0.05, done * 0.01);
+  const upBase = Math.min(0.05, done * 0.01);
+  const up = Math.min(0.08, upBase * fates.moodUpMul(state));
   const down = Math.min(0.06, refused * 0.02 + lapsed * 0.01);
   return { done, refused, lapsed, up, down, delta: up - down };
 }
@@ -4399,14 +5103,19 @@ export function ledgerOffers(state, e) {
   const amount = Math.max(1, e.amount || 1);
   const due = l.year >= e.due;
   const tools = l.lingshi || 0;
-  const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0);
+  const namedBarter = Object.keys(l.items || {})
+    .find((id) => (l.items[id] || 0) > 0 && /^(p_|t_|c_)/.test(id)) || null;
+  const have = ((l.bag && l.bag.herb) || 0) + ((l.bag && l.bag.charm) || 0) + (namedBarter ? 1 : 0);
   const rolled = e.rolled || 0;
   const chainLock = ledgerChainLocked(l, e);
+  const smul = fates.settleLingshiMul(state);
   let settle;
   if (e.kind === 'debt') {
-    settle = { key: 'settle', label: `催还（灵石 +${amount + (due ? 1 : 0)}）`, ok: true, note: due ? '到期了，本息一起收' : '提前催账，落一点人情' };
+    const gain = Math.round((amount + (due ? 1 : 0)) * smul);
+    settle = { key: 'settle', label: `催还（灵石 +${gain}）`, ok: true, note: due ? '到期了，本息一起收' : '提前催账，落一点人情' };
   } else if (e.kind === 'favor') {
-    settle = { key: 'settle', label: `收下（灵石 +${2 + amount * 2}）`, ok: true, note: '把人情换成实在的' };
+    const gain = Math.round((2 + amount * 2) * smul);
+    settle = { key: 'settle', label: `收下（灵石 +${gain}）`, ok: true, note: '把人情换成实在的' };
   } else if (e.kind === 'grudge') {
     const cost = 2 + amount;
     settle = { key: 'settle', label: `赔礼（灵石 −${cost}）`, ok: tools >= cost, note: '登门赔个礼：业 −1，对方消气' };
@@ -4429,8 +5138,11 @@ export function ledgerOffers(state, e) {
   return {
     settle,
     barter: {
-      key: 'barter', label: '以物抵（药/符 −1）', ok: have >= 1 && !chainLock,
-      note: chainLock ? '链上的旧事还没找上门：等回响卡来过，或到期之后再抵。' : '拿一味药或一张符顶了这一笔',
+      key: 'barter', label: '以物抵（药/符/丹 −1）', ok: have >= 1 && !chainLock,
+      note: chainLock
+        ? '链上的旧事还没找上门：等回响卡来过，或到期之后再抵。'
+        : '拿一味药、一张符，或一颗炼好的丹顶了这一笔',
+      named: namedBarter,
     },
     roll: { key: 'roll', label: `缓几年（到第 ${e.due + 4} 年）`, ok: !due && rolled < 2, note: '往后推四年，落一点人情；最多缓两回' },
     refuse: { key: 'refuse', label: '推掉（业 +1）', ok: true, note: '赖账：业 +1、亲疏 −8、问心 −2%' },
@@ -4442,6 +5154,8 @@ export function ledgerOffers(state, e) {
     standin: helper ? { key: 'standin', label: `托${helper.name}代还`, ok: !chainLock, note: chainLock ? lockNote : `请${helper.name}替你出面：账两清，你欠他一份人情` } : null,
     life: { key: 'life', label: `以命抵（寿 −${lifeCost} 年）`, ok: !chainLock && lifeLeft > lifeCost, note: chainLock ? lockNote : lifeLeft > lifeCost ? `折 ${lifeCost} 年寿元，立刻两清` : `余寿只剩 ${lifeLeft} 年，再折就没命了` },
     karma: { key: 'karma', label: '背业清账（业 +2）', ok: !chainLock, note: chainLock ? lockNote : '把账背成业：业 +2，立刻两清' },
+    // G-05 命格专属的那一个动作（守财奴加收利钱 / 残卷翻背面 / 福缘先帮一把 / 情种把话说开 / 天煞一刀两断）
+    fate: fates.ledgerOffer(state, e, chainLock),
     chainLock,
   };
 }
@@ -4458,6 +5172,10 @@ export function ledgerAct(state, id, act) {
   // 这里再拦一次，避免直接调用 / 老 UI 绕过按钮把链故事提前吃掉。
   if ((act === 'settle' || act === 'barter') && ledgerChainLocked(l, e)) {
     return { ok: false, msg: '链上的旧事还没找上门。等回响卡来过，或到期之后再了。' };
+  }
+  if (act === 'fate') {
+    const fr = fates.ledgerAct(state, e, { chainLock: ledgerChainLocked(l, e) });
+    return fr || { ok: false, msg: '眼下没有命格可动的这一笔。' };
   }
   if (act === 'turn') {
     if (ledgerChainReturns(e)) return { ok: false, msg: '链上的旧事改不了类：等它自己找上门。' };
@@ -4541,8 +5259,9 @@ export function ledgerAct(state, id, act) {
     return { ok: true, msg: '背了 2 点业，这笔账两清。' };
   }
   if (act === 'settle') {
+    const smul = fates.settleLingshiMul(state);
     if (e.kind === 'debt') {
-      const gain = amount + (due ? 1 : 0);
+      const gain = Math.round((amount + (due ? 1 : 0)) * smul);
       const paid = addLingshi(state, gain);
       if (e.who && !due) addFavor(state, e.who, -1);
       ledgerSettle(state, e.id);
@@ -4550,7 +5269,7 @@ export function ledgerAct(state, id, act) {
       return { ok: true, msg: `收回了 ${paid} 块灵石。` };
     }
     if (e.kind === 'favor') {
-      const gain = 2 + amount * 2;
+      const gain = Math.round((2 + amount * 2) * smul);
       const paid = addLingshi(state, gain);
       if (e.who) addFavor(state, e.who, 1);
       gainMerit(state, 2);
@@ -4578,12 +5297,23 @@ export function ledgerAct(state, id, act) {
   if (act === 'barter') {
     const herb = (l.bag && l.bag.herb) || 0;
     const charm = (l.bag && l.bag.charm) || 0;
-    if (herb < 1 && charm < 1) return { ok: false, msg: '袋里没有可抵账的东西（草药 / 符 各 1 件）。' };
-    if (herb >= 1) addItem(state, 'herb', -1); else addItem(state, 'charm', -1);
+    const named = Object.keys(l.items || {})
+      .find((id) => (l.items[id] || 0) > 0 && /^(p_|t_|c_)/.test(id)) || null;
+    if (herb < 1 && charm < 1 && !named) {
+      return { ok: false, msg: '袋里没有可抵账的东西（草药 / 符 各 1 件）。' };
+    }
+    let usedWord = '一味药';
+    if (herb >= 1) addItem(state, 'herb', -1);
+    else if (charm >= 1) { addItem(state, 'charm', -1); usedWord = '一张符'; }
+    else {
+      l.items[named] -= 1;
+      if (l.items[named] <= 0) delete l.items[named];
+      usedWord = `一颗${RECIPE_OUTPUT_NAMES[named] || (named.startsWith('t_') ? '符' : '丹')}`;
+    }
     if (e.who) addFavor(state, e.who, 1);
     gainMerit(state, 1);
     ledgerSettle(state, e.id);
-    log(state, 'deed', `你拿${herb >= 1 ? '一味药' : '一张符'}抵了${who}那笔账。`, e.who);
+    log(state, 'deed', `你拿${usedWord}抵了${who}那笔账。`, e.who);
     return { ok: true, msg: '以物抵账，两清。' };
   }
   if (act === 'roll') {
@@ -4597,10 +5327,17 @@ export function ledgerAct(state, id, act) {
     return { ok: true, msg: `往后推了四年（第 ${e.due} 年到期）。` };
   }
   if (act === 'refuse') {
-    if (e.who) addFavor(state, e.who, -8);
+    const rule = fates.refuseRule(state);
+    if (e.who) addFavor(state, e.who, -8 + rule.extraFavor);
+    if (rule.voidRefuse) {
+      ledgerSettle(state, e.id, 'void');
+      log(state, 'omen', `你推掉了${who}那笔账。命里无名，这一笔没人记。`, e.who);
+      return { ok: true, msg: '推掉了。命里无名，这一笔没留下痕迹。' };
+    }
+    if (rule.extraKarma) l.karma = (l.karma || 0) + rule.extraKarma;
     ledgerSettle(state, e.id, 'refused');
     log(state, 'evil', `你推掉了${who}那笔账。红线松了一下，但没断。`, e.who);
-    return { ok: true, msg: '推掉了。业 +1，亲疏 −8，问心损了一分。' };
+    return { ok: true, msg: rule.extraKarma ? '推掉了。业多背了一分，亲疏大伤。' : '推掉了。业 +1，亲疏 −8，问心损了一分。' };
   }
   return { ok: false, msg: '不认得这个动作。' };
 }
@@ -4631,6 +5368,80 @@ export function ledgerEventFor(state, sceneId) {
   // 缓几年会把 shown 重置成 -99，chainSeen 不清，免得一缓又锁回去。
   e.chainSeen = l.year;
   const kd = LEDGER_KINDS[e.kind] || {};
+  const opts = card.opts.map((o) => ({
+    t: o.t,
+    res: typeof o.res === 'function' ? (s) => o.res(s, e) : o.res,
+    cond: o.cond ? (s) => o.cond(s, e) : undefined,
+    // 选项里可能带 spend()（比如“把话说开（−1 年）”），那会走一次年度结算。
+    // 人已经站在面前了，这一笔不能在结算途中按“过期没露面”销掉——所以
+    // 只在点下去执行的这一小段挂上 resolving，try/finally 保证收回来。
+    // 别在出卡时就挂：玩家按 Esc 关掉卡不会执行 fx，标记会永远留在账上，
+    // 这一笔就再也不会被当成过期散账。
+    fx: o.fx
+      ? (s) => {
+        // 预览只动副本，却拿着真的这条账：挂标记再抹掉会留下一个
+        // resolving:0 的键。先记下原来有没有，收尾时原样还原。
+        const had = Object.prototype.hasOwnProperty.call(e, 'resolving');
+        e.resolving = 1;
+        try { return o.fx(s, e); } finally {
+          if (had) e.resolving = 0;
+          else delete e.resolving;
+        }
+      }
+      : (s) => {},
+  }));
+  // G-02：仇账到期多一条「拔剑了断」。走新卡牌斗法；赢了账清，输了折寿落伤，退了账还挂着。
+  if (e.kind === 'grudge') {
+    const nm = e.name || '仇家';
+    const foe = { name: nm, sub: '因果 · 仇账到期', kind: 'grudge', amount: e.amount || 1 };
+    const winFx = (s) => {
+      ledgerSettle(s, e.id);
+      const ll = ensure(s);
+      ll.karma = Math.max(0, (ll.karma || 0) - 1);
+      log(s, 'deed', `你把${nm}的旧账当面了结。`);
+    };
+    const loseFx = (s) => {
+      addWound(s, { name: '仇家留下的伤', years: 2, pen: 0.18, note: '那口气他还没消。' });
+      spend(s, 1, true);
+      log(s, 'omen', `你和${nm}动了手，没占着便宜。`);
+    };
+    const fleeFx = (s) => {
+      spend(s, 1, true);
+      log(s, 'omen', `你在${nm}面前退开，旧账还挂着。`);
+    };
+    opts.push({
+      t: '拔剑了断（斗法）',
+      res: `你把手按在剑柄上，看着${nm}。`,
+      // 事件卡走 duel 分支（由 UI 打开卡牌斗法）；校验 / 非 UI 路径同步跑完一场并落账，
+      // 没打完就把 shown 复位，明年还会找上门。
+      fx: (s) => {
+        const ll = ensure(s);
+        const row = (ll.ledger || []).find((x) => x.id === e.id);
+        if (!row) return;
+        const d = startDuel(s, 'legacy', { legacyFoe: foe, trigger: 'grudge' });
+        let guard = 0;
+        while (!d.over && guard < 10) {
+          const r = cardDuelChoose(d, 'attack');
+          if (!r || !r.ok) break;
+          guard += 1;
+        }
+        const out = d.over || 'flee';
+        duelSettleCard(s, d, { embedded: true, trigger: 'grudge', silent: true });
+        if (out === 'win') winFx(s);
+        else {
+          if (out === 'lose') loseFx(s); else fleeFx(s);
+          const still = ensure(s).ledger.find((x) => x.id === e.id);
+          if (still) still.shown = -99;
+        }
+      },
+      duel: {
+        foe,
+        win: { res: `你赢了${nm}。这一笔旧账，今天当着面算清。`, fx: winFx },
+        lose: { res: `你被打退半步。${nm}的账还挂着，身上多了伤。`, fx: loseFx },
+        flee: { res: `你退开半步。${nm}的旧账，今天没结。`, fx: fleeFx },
+      },
+    });
+  }
   return {
     id: `lg_${e.id}_${stage}`,
     noVoice: true, // 账自己会说话，不用再按年纪加尾巴
@@ -4648,43 +5459,26 @@ export function ledgerEventFor(state, sceneId) {
     title: card.title,
     // 正文照旧按函数写；内容若写成字符串（scenes 那边本来就两种都收），这里别硬调
     body: typeof card.body === 'function' ? (s) => card.body(s, e) : card.body || '',
-    opts: card.opts.map((o) => ({
-      t: o.t,
-      res: typeof o.res === 'function' ? (s) => o.res(s, e) : o.res,
-      cond: o.cond ? (s) => o.cond(s, e) : undefined,
-      // 选项里可能带 spend()（比如“把话说开（−1 年）”），那会走一次年度结算。
-      // 人已经站在面前了，这一笔不能在结算途中按“过期没露面”销掉——所以
-      // 只在点下去执行的这一小段挂上 resolving，try/finally 保证收回来。
-      // 别在出卡时就挂：玩家按 Esc 关掉卡不会执行 fx，标记会永远留在账上，
-      // 这一笔就再也不会被当成过期散账。
-      fx: o.fx
-        ? (s) => {
-          // 预览只动副本，却拿着真的这条账：挂标记再抹掉会留下一个
-          // resolving:0 的键。先记下原来有没有，收尾时原样还原。
-          const had = Object.prototype.hasOwnProperty.call(e, 'resolving');
-          e.resolving = 1;
-          try { return o.fx(s, e); } finally {
-            if (had) e.resolving = 0;
-            else delete e.resolving;
-          }
-        }
-        : (s) => {},
-    })),
+    opts,
   };
 }
 
 /* 因果的开头不能全靠抽签。一世里一条账都开不了头，账本就是空的，
  * 后面「到期、回响、了结」三套东西全没处落。
- * 二十四周岁起，每五年一定摆一件开头在面前；六条都见过就停。
- * 间隔从七年收到五年，是因为六条链排在一条队里：七年的排队到第六十岁
- * 才轮得上最后一条，很多人活不到那时候。
+ * 二十四周岁起，每三年一定摆一件开头在面前；全部见过就停。
+ * 间隔从七年收到三年，是因为四十二条链排在一条队里：五年的队排到最后
+ * 一条要两百多岁，很多人活不到那时候（A-17 实测 22 条一次未见）。
  * 只借一次抽卡位：同一年给了这一条，就不再给第二条。 */
-export const LEDGER_OPENER_GAP = 5;
+export const LEDGER_OPENER_GAP = 3;
 export function ledgerOpenerFor(state, sceneId) {
   const l = ensure(state);
   if (!Array.isArray(l.ledger)) l.ledger = [];
   const seenN = LEDGER_OPENERS.filter((e) => l.seen[e.id]).length;
   if (seenN >= LEDGER_OPENERS.length) return null;
+  // 账本同时挂太多笔，到期回响会排成一条长队，把后面的开头和别的内容
+  // 全堵在门口（A-17 实测：开链 20 条后，新的链开头到 100 岁后才露头）。
+  // 手上未了结的账先压到 8 笔以内，再开新的。
+  if ((l.ledger || []).length >= 8) return null;
   const due = 22 + seenN * LEDGER_OPENER_GAP;
   if (l.year < due) return null;
   if (l.openerAt === l.year) return null;
@@ -4698,7 +5492,21 @@ export function ledgerOpenerFor(state, sceneId) {
   // 先给「这一场地方正好」的那条；过了两年还没碰上，就哪儿都算数
   const fit = open.filter((e) =>
     e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId || l.year >= due + 2);
-  const card = (fit.length ? fit : open)[0];
+  const sorted = fit.length ? fit : open;
+  // 固定队首会让每一世都只看见同一条前缀，42 条链里后 20 条永远轮不到
+  // （A-17：22 条一次未见、首见 132–195 岁）。前三条仍按地方给，保住
+  // 首小时三处记忆点；之后每条命从整条队列的随机一处开始轮。
+  const firstIdx = LEDGER_OPENERS.indexOf(fit[0] ?? open[0]);
+  let card = sorted[0];
+  if (firstIdx >= 3) {
+    // 轮的时候不再按「这一场地方正好」筛：开头卡的头图本来就用当前场景，
+    // 地点只影响先给谁；筛下去会让 plaza/map 系的链到死都排不上。
+    if (l.openerRot == null) l.openerRot = Math.floor(Math.random() * LEDGER_OPENERS.length);
+    const N = LEDGER_OPENERS.length;
+    const rot = l.openerRot % N;
+    const rank = (e) => (LEDGER_OPENERS.indexOf(e) - rot + N) % N;
+    card = [...open].sort((a, b) => rank(a) - rank(b))[0];
+  }
   l.openerAt = l.year;
   l.seen[card.id] = 1;
   l.seenYear = l.seenYear || {};
@@ -4798,10 +5606,10 @@ export function drawEvent(state, sceneId, force = false) {
   // 抽卡口径先立好：越靠前的必见卡（出身 / 立愿 / 主线）也要能用同一套门禁。
   l.seenYear = l.seenYear || {};
   l.seenCount = l.seenCount || {};
-  // 见过的事隔 12 年才能再撞一次，且一世最多三段：
-  // 池子靠"新卡"续命，不靠同一张卡反复来凑热闹。
+  // 见过的事隔 18 年才能再撞一次，且一世最多两段（G-06 把冷却从 12/3 收紧）：
+  // 池子靠"新卡"续命，绝不靠同一张卡反复来凑热闹。
   const notTooRecent = (id) =>
-    (l.seenCount[id] || 0) < 3 && (!l.seen[id] || l.year - (l.seenYear[id] || 0) >= 12);
+    (l.seenCount[id] || 0) < 2 && (!l.seen[id] || l.year - (l.seenYear[id] || 0) >= 18);
   const fits = (e) =>
     (e.scenes.includes(ANY) || e.scenes.includes(sceneId)) &&
     (!e.cond || e.cond(state)) &&
@@ -4815,7 +5623,8 @@ export function drawEvent(state, sceneId, force = false) {
     notTooRecent(e.id) &&
     (!e.ageMin || l.year >= e.ageMin) &&
     (!e.ageMax || l.year <= e.ageMax);
-  const pick = (arr) => (arr.length ? arr[Math.floor(Math.random() * arr.length)] : null);
+  // G-05 命格权重：没选命格时与原来完全同一套均匀抽；选了才按命格偏置
+  const pick = (arr) => (arr.length ? fates.weightedPick(state, arr) : null);
   // 0.9) 系统兜底：文本里点名的人已经下山/不在了，这张卡就不该再发。
   //      例：陈执事四十一岁调去后山，之后任何写着他名字的卡都不再出现。
   const clean = (e) => !namesGone(l, e);
@@ -5002,6 +5811,18 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
+  // 0.1) 章节签名卡：到了这一岁就摆在面前，一世只来一次。
+  //      排在主线与链开头之前：ch1_coal 是首小时三处记忆点之一，
+  //      放进主线/账本后面会被挤到七老八十（A-17 实测 80 岁首见）。
+  const chapterCard = chapterCardFor(state);
+  if (chapterCard) return chapterCard;
+
+  // 0.66) 因果开头：排在主线之前，但在章节签名卡之后。
+  //       原先排在择路、名单、账本到期之后（0.668），一世只抽三四十次卡，
+  //       42 条链的后 20 条到死都排不上（A-17：22 条链开头一次未见）。
+  const opener = ledgerOpenerFor(state, sceneId);
+  if (opener) return opener;
+
   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
   const beat = nextBeat(state);
   if (beat) {
@@ -5031,10 +5852,7 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
-  // 0.1) 每一章的签名场景：到了这一岁，它一定摆在面前。一世只来一次。
-  //      主线幕优先，它只在幕与幕之间插进来，不跟随机池抢骰子。
-  const chapterCard = chapterCardFor(state);
-  if (chapterCard) return chapterCard;
+  // 0.1) 章节签名卡见 0.1（已挪到主线之前）。
 
   // 0.11) 愿到期，或已经做成：给一个明确的了断。
   //       排在一章之内、随机奇遇之前——愿是这一世的骨头，不该等运气。
@@ -5122,11 +5940,6 @@ export function drawEvent(state, sceneId, force = false) {
     return dueCard;
   }
 
-  // 0.668) 因果开头：到期就摆到面前，不再跟整池抢。
-  //        账本三件事（开头、回响、了结）里，缺了开头后面全是空的。
-  const opener = ledgerOpenerFor(state, sceneId);
-  if (opener) return opener;
-
   // 0.5) 机缘由 craft.drawPathCard 在转场时给（同一件事不做两处）
 
   let card = null;
@@ -5156,13 +5969,15 @@ export function drawEvent(state, sceneId, force = false) {
     if (own.length && (!seenAny || Math.random() < 0.72)) card = pick(own);
   }
 
-  // 0.85+) 第二幕：二十六到五十二岁，主线、章节、山门、愿、命里人、出身/灵根
+  // 0.85+) 第二幕：二十六到七十五岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
-  if (!card && l.year >= 26 && l.year <= 52) {
-    const midPool = EVENTS.filter((e) => e.id.startsWith('a2_') && fits(e) && clean(e));
-    // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。
-    const seenA2 = EVENTS.some((e) => e.id.startsWith('a2_') && l.seen[e.id]);
+  //        A-17：26–52 岁一世只抽到 2.8 张卡，252 张 a2 一家 235 张没露面。
+  //        窗口从 55 放到 75（a2e3 的 50–80、a2e6 的 52–80 才排得进来）。
+  if (!card && l.year >= 26 && l.year <= 75) {
+    const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
+    // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
+    const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
     if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pick(midPool);
   }
 
@@ -5171,7 +5986,7 @@ export function drawEvent(state, sceneId, force = false) {
   let drought = false;
   let systemDue = false;
   let systemPool = [];
-  const SYSTEM_RE = /^(a2_|o_|sp_|w_|g_|dg_|dc_|ts_|m_mount|d_mount|c_mount|e_dao|e_disc|lineage_)/;
+  const SYSTEM_RE = /^(a2_|a2e|o_|sp_|w_|g_|dg_|dc_|ts_|m_mount|d_mount|c_mount|e_dao|e_disc|lineage_)/;
   if (!card && !force) {
     const gap = l.year - l.lastEv;
     let chance = 0.45;
@@ -5366,6 +6181,108 @@ export function drawEvent(state, sceneId, force = false) {
   return card;
 }
 
+/* ===== G-06 · 年拍余事（次拍） =====
+ * 主拍（drawEvent）照旧承担主线 / 章节 / 账本 / 立愿 / 命里人这些骨架，
+ * 顺序一拍不动；可一年只靠主拍，八十岁的练气一世只够五十多张卡。
+ * 这里在主拍之后补一张「余拍」：同一日历年最多一次、不耗年、不推进
+ * 世界钟，专门把主拍长期挤不进去的池子轮着给玩家看——
+ *   mid（a2 中段 26 岁后）/ daily（e_ m_ d_ 日常）/ chain（因果续篇）/ other（其它）
+ * 余拍只发这一世没见过的新卡（严格 !seen），绝不复用旧卡凑数；
+ * 场景、cond、年龄、人已离场等门禁与主拍一致，主拍会用到的骨架卡
+ * （主线 / 章节 / 账本 / 出身灵根立愿 / 择路 / 周砚）一律不抢。
+ * 没有可补的卡时返回 null，调用方照原路继续，不阻塞任何流程。 */
+export function drawSideEvent(state, sceneId) {
+  const l = ensure(state);
+  const scene = sceneId || 'map';
+  if (isDead(state)) return null;
+  if (l.sideYear === l.year) return null; // 一年只补一拍
+  if (l.year < 18 || !l.origin) return null; // 出身前后先让主拍把开头讲完
+  const midOpen = l.year >= 26 && l.year <= 76;
+  const isSkeleton = (e) => {
+    if (!e || e.debug || e.sig || e.act || e.chapterIntro || e.card) return true;
+    if (e.wayPick || e.originPick || e.goalPick || e.pick) return true;
+    if (e.origin || e.spirit || e.goal) return true;
+    const id = e.id || '';
+    if (/^(s\d|q2_|ch\d|lg_|wx_|dg_|dc_|ts_|rv_|o_pick|goal_pick|w_pick|fate_pick|lineage_pick)/.test(id)) return true;
+    return /_pick$/.test(id);
+  };
+  // 余拍只发「轻事」：至少有一条可点选项既不写耗年（阿拉伯数字 / 中文数字），
+  // 结算函数里也不偷偷 spend 年。要闭关、远行、押上几年的重事留给主拍与年度行动，
+  // 别让余拍把这一世剩下的年头提前花光。
+  const costsYears = (o) => {
+    const t = o.t || '';
+    if (/[−-]?\s*\d+\s*年/.test(t)) return true;
+    // 中文数字耗年：如「（一年）」「站三年桩（花两年）」「赌（一年）」
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] !== '年') continue;
+      let j = i - 1;
+      let hasNum = false;
+      while (j >= 0 && /[一二两三四五六七八九十百]/.test(t[j])) { hasNum = true; j -= 1; }
+      if (!hasNum) continue;
+      const prev = j >= 0 ? t[j] : '';
+      const next = t[i + 1] || '';
+      if ('几明今当每这那上下前后半'.includes(prev)) continue;
+      if (next === '的') continue;
+      return true;
+    }
+    return false;
+  };
+  const lightOpt = (o) => !costsYears(o) && !/\bspend\s*\(/.test(String(o.fx || ''));
+  const fitsSide = (e) => {
+    if (isSkeleton(e)) return false;
+    if (l.seen[e.id]) return false; // 严格去重：余拍不复用这一世见过的卡
+    if (e.once && l.seen[e.id]) return false;
+    const scenes = e.scenes || [e.scene || 'map'];
+    if (!scenes.includes(ANY) && !scenes.includes(scene)) return false;
+    if (e.cond) {
+      try { if (!e.cond(state)) return false; } catch { return false; }
+    }
+    if (e.ageMin && l.year < e.ageMin) return false;
+    if (e.ageMax && l.year > e.ageMax) return false;
+    if (namesGone(l, e)) return false;
+    const opts = (e.opts || []).filter((o) => {
+      if (!o.cond) return true;
+      try { return !!o.cond(state); } catch { return false; }
+    });
+    if (!opts.length) return false;
+    if (!opts.some(lightOpt)) return false;
+    return true;
+  };
+  const poolOf = (e) => {
+    const id = e.id || '';
+    if (/^a2_|^a2e/.test(id)) return midOpen ? 'mid' : 'closed';
+    if (/^e_|^m_|^d_|^y_/.test(id) || e.early) return 'daily';
+    if (e.chain || e.seq > 1 || /_2$/.test(id)) return 'chain';
+    return 'other';
+  };
+  const ORDER = ['mid', 'daily', 'chain', 'other'];
+  const avail = EVENTS.filter(fitsSide);
+  if (!avail.length) return null;
+  const turn = (Number(l.sideTurn) || 0) % ORDER.length;
+  let chosen = [];
+  for (let k = 0; k < ORDER.length; k++) {
+    const kind = ORDER[(turn + k) % ORDER.length];
+    const hit = avail.filter((e) => poolOf(e) === kind);
+    if (hit.length) { chosen = hit; break; }
+  }
+  if (!chosen.length) return null;
+  const card = fates.weightedPick(state, chosen);
+  if (!card) return null;
+  l.seen[card.id] = 1;
+  l.seenYear = l.seenYear || {};
+  l.seenYear[card.id] = l.year;
+  l.seenCount = l.seenCount || {};
+  l.seenCount[card.id] = (l.seenCount[card.id] || 0) + 1;
+  l.lastNewAt = l.year;
+  l.sideYear = l.year;
+  l.sideTurn = (Number(l.sideTurn) || 0) + 1;
+  l.sideN = (Number(l.sideN) || 0) + 1;
+  if (card.trial) l.lastTrialCardN = l.drawN || 0;
+  l.evCount += 1;
+  l.lastEv = l.year;
+  return scene ? { ...card, scene } : card;
+}
+
 /* ===== 这一年，你记住了什么 =====
  * 不新增一本账，直接从已有的账本里按年捞：这一年做过的事，压成一行。
  */
@@ -5532,7 +6449,7 @@ const VOICE_CARDS = {
   e_knock: {
     young: '你后来逢人就说这件事。没人信。',
     mid: '你后来再没提过这件事。说了也没用，你只是记住了日子。',
-    old: '你后来再没提过这件事。有些事说着说着就轻了，你不想它轻。',
+    old: '你后来再没提过这件事。有人问起，你说忘了。',
     dying: '你后来再没提过。敲门的人也许一直在等，也许早就不等了。',
   },
   e_stone: {
@@ -5604,7 +6521,7 @@ export const BOOK_RETURN_INTERLUDE = {
     },
     {
       t: '抄下那页批注（不耗年）',
-      res: '你把那几行字抄进自己的册子。字还是你的字，却像是从很远的地方寄回来的。',
+      res: '你把那几行字抄进自己的册子。写完一看，字迹跟原来那页像一个模子刻出来的。',
       fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '你抄下了那页批注，悟性 +1。'); },
     },
   ],
@@ -5949,6 +6866,7 @@ export function lineageGain() {
   const realm = r.realm || 0;
   const merit = r.merit || 0;
   const keeps = (Array.isArray(r.keepsakes) ? r.keepsakes : []).slice(0, 3);
+  const lf = fates.lineageFromRelic(r);
   return {
     span: realm >= 3 ? 40 : realm === 2 ? 24 : realm === 1 ? 12 : 0,
     // 带着别人给过的东西投胎，心里多点底：最多两分悟，不会把一世撑坏
@@ -5958,6 +6876,11 @@ export function lineageGain() {
     hp: realm >= 3 ? 18 : realm === 2 ? 12 : realm === 1 ? 6 : 0,
     from: { year: r.year, rank: r.rank, merit },
     keeps: keeps.map((k) => (k.from ? `${k.name}（${k.from}）` : k.name)),
+    // G-05：命格传承（K-09 遗泽）：传承点余额 / 跨世见过的命格 / 已解锁的传承命格
+    fateBank: lf.bank,
+    fateSeen: lf.seen,
+    fateUnlocked: lf.unlocked,
+    fateLast: lf.last,
     minds: r.minds || 0,
     party: (Array.isArray(r.party) ? r.party : []).map((p) => p.name),
     // 前世剑狱：readRelic 里没有这两项的老档自然为 null，命簿首屏就不硬编一块空账。
@@ -5983,6 +6906,12 @@ export function applyLineage(l) {
   // 前世剑狱：只带进命簿的记认，不带进 powerOf / vitals。
   l.lineageDungeon = g.dungeon ? { ...g.dungeon, echoes: (g.dungeon.echoes || []).slice(-8) } : null;
   l.lineageMarks = g.marks ? { ...g.marks } : null;
+  // G-05 命格承接：传承点带入这一世，花掉/解锁都从这笔里扣，结算时再写回遗泽
+  l.fateBank = Math.max(0, Math.round(Number(g.fateBank) || 0));
+  l.fateBaseBank = l.fateBank;
+  l.fateSeen = { ...(g.fateSeen || {}) };
+  l.fateUnlocked = { ...(g.fateUnlocked || {}) };
+  l.fateLast = typeof g.fateLast === 'string' ? g.fateLast : '';
   l.bag.herb = (l.bag.herb || 0) + Math.min(2, Math.floor(g.keeps.length / 2));
   /* 上一世留下的东西不只该被「自动吃掉」：开一世时给玩家一次挑选——
    * 供旧物、烧遗言、还是记下那个名字。卡片由 drawEvent 优先摆出来，
@@ -6021,12 +6950,9 @@ export function relicOf(state) {
   let ending = null;
   if (l.story && l.story.flags && l.story.flags.departed) {
     ending = { key: 'out', title: '出' };
-  } else if (state.tribulation) {
-    const e = endingOf(state, !!state.tribulation.ok);
-    ending = e ? { key: e.key, title: e.title } : null;
   } else {
-    const h = heirEnding(state);
-    if (h) ending = { key: h.key, title: h.title };
+    const d = deathEnding(state);
+    if (d.key) ending = { key: d.key, title: d.title };
   }
   const dueRows = Array.isArray(l.ledger) ? l.ledger : [];
   const lostMap = l.ledgerLost && typeof l.ledgerLost === 'object' ? l.ledgerLost : {};
@@ -6060,6 +6986,8 @@ export function relicOf(state) {
       names: dueRows.slice(0, 3).map((x) => x.name || x.who || x.id || '一笔账'),
     },
     karma: l.karma || 0,
+    // G-05 命格：这一世选的命格、见过的命格、解锁的传承命格与传承点余额（接 K-09）
+    fates: fates.lineageRecord(state),
     // 剑狱这一世的账：下一世命簿首屏要能看见前世走过几趟、到过多深、盖过几枚印记。
     // 印记只作记认，不折战力（trial_marks 仍按 bornAt 归零）。
     dungeon: {
@@ -6118,7 +7046,7 @@ export const LINEAGE_CARD = {
     const pl = ensure(s).pendingLineage || {};
     const from = pl.from || {};
     const keeps = (pl.keeps || []).length ? `旧物有：${pl.keeps.join('、')}。` : '旧物没有留下什么。';
-    return `你睁眼的时候，枕边放着三样东西，像是有人在你睡下之前就摆好了。${keeps}
+    return `你睁眼的时候，枕边放着三样东西，摆得齐整，边角对着枕头。${keeps}
 上一世你走到${from.rank || '半路'}，${from.year ? `第 ${from.year} 年` : '没走多远'}就停了。
 拿得动的东西只有一样。`;
   },
@@ -6222,7 +7150,7 @@ EVENTS.push(
     id: 'e_nameless',
     scenes: ['sword'],
     title: '石缝里的无名剑',
-    body: '石缝里插着一柄没有名字的剑，剑柄上缠着早烂了的布条。你伸手的时候，它轻轻震了一下。',
+    body: '石缝里插着一柄没有名字的剑，剑柄上缠着早烂了的布条。你伸手的时候，它震了一下，土从剑身上落下来。剑身上缠着暗绿的锈，石缝里长满湿苔，剑刃没进石中，只剩三寸露在外头。你收手时带下一片苔，脚边的碎石跟着滚了两下。',
     opts: [
       { t: '拔出来（两年）', res: '剑出土的时候没有声音。你忽然觉得，从今往后这柄剑就叫你的名字了。',
         fx: (s) => { spend(s, 2); ensure(s).wu += 1; ensure(s).karma += 1; log(s, 'omen', '你从石缝里拔出一柄无名剑。它认了你，也就断了别人的念想。'); } },
@@ -6234,11 +7162,11 @@ EVENTS.push(
     id: 'e_stele',
     scenes: ['sword'],
     title: '剑碑上的字',
-    body: '剑碑上刻满了名字，大多已经磨平。最上面一行还很清楚：那是个死了三百年的人。',
+    body: '剑碑上刻满了名字，大多已经磨平。最上面一行还很清楚：那是个死了三百年的人。碑面上落着一层细灰，名字的字口深浅不一，最上面那行刻得比别的深。风从碑后过来，吹动你袖口，石面上留下你手按过的印子。碑脚堆着几块碎石，其中一块上有半个刻坏的「剑」字。你身后的石阶上趴着一只死去的甲虫，壳翻过来朝上。',
     opts: [
-      { t: '拓下来一张', res: '墨干在纸上。你把纸折好，塞进怀里，觉得胸口沉了一点。',
+      { t: '拓下来一张', res: '墨干在纸上。你把纸折好，塞进怀里，隔着衣服能摸到墨迹的硬边。下山路上你又摸了摸怀里，纸角还硬着。',
         fx: (s) => { spend(s, 1); addItem(s, 'jade', 1); log(s, 'deed', '你在剑碑前拓了一张字。'); } },
-      { t: '站一会儿就走', res: '风从碑缝里过去，声音像有人在念名字。',
+      { t: '站一会儿就走', res: '风从碑缝里过去，声音像有人在念名字。你听了两声，抬脚走了。',
         fx: (s) => log(s, 'deed', '你在剑碑前站了一会儿。') },
     ],
   },
@@ -6246,7 +7174,7 @@ EVENTS.push(
     id: 'e_summit',
     scenes: ['tribulation'],
     title: '孤峰上的背影',
-    body: '有人比你先上了孤峰，背对你站着，看着云海。你没听见他呼吸。',
+    body: '有人比你先上了孤峰，背对你站着，看着云海。你没听见他呼吸。峰顶的风很硬，那人的衣摆一动不动，脚下云海翻得缓慢。你走近两步，石面上的露水沾湿了鞋面，他还是没回头。',
     opts: [
       { t: '陪他站一夜（一年）', res: '天亮的时候他已经不在了。地上有两个脚印，不是你的。',
         fx: (s) => { spend(s, 1); ensure(s).karma = Math.max(0, ensure(s).karma - 1); log(s, 'omen', '你在孤峰上陪一个背影站了一夜。天亮时他已经不在了。'); } },
@@ -6258,11 +7186,11 @@ EVENTS.push(
     id: 'e_storm',
     scenes: ['tribulation'],
     title: '雷云在聚',
-    body: '云从西边压过来，很低。老人在远处喊了一句什么，被风吞了。',
+    body: '云从西边压过来，很低。老人在远处喊了一句什么，被风吞了。风把坡上的草压得贴地，云层里有暗红的亮闪了一下，闷雷从远处滚过来。你往山下看，山门方向亮起几盏灯，路上的行人都往回赶。你脚边的草叶全伏向一边，石缝里的土被风吹出来。远处的峰顶还亮着一点暗红，云在往那里聚。',
     opts: [
-      { t: '提前下山（一年）', res: '你走到山脚，雷才响。那声音是冲着峰顶去的。',
+      { t: '提前下山（一年）', res: '你走到山脚，雷才响。那声音是冲着峰顶去的。回头看时，峰顶的云已经压得贴住了石台。',
         fx: (s) => { spend(s, 1); log(s, 'deed', '雷云聚起来的时候，你提前下了孤峰。'); } },
-      { t: '站着看完（三年）', res: '雷劈在峰顶的旧石台上，石头裂了。你数了七下。',
+      { t: '站着看完（三年）', res: '雷劈在峰顶的旧石台上，石头裂了。你数了七下。第八下没来，风却把碎石吹到了坡下。',
         fx: (s) => { spend(s, 3); ensure(s).wu += 1; log(s, 'omen', '你在孤峰上看完了一场雷。石头裂了，你数了七下。'); } },
     ],
   },
@@ -6270,7 +7198,7 @@ EVENTS.push(
     id: 'e_page',
     scenes: ['library'],
     title: '自己翻开的书',
-    body: '架上的书自己翻开了一页，风没有动。那一页上的字，你一个都不认识，却看得懂。',
+    body: '架上的书自己翻开了一页，风没有动。那一页上的字，你一个都不认识，却看得懂。书页的纸色发黄，字迹细小，行与行之间留着空白，风从窗缝进不来。你伸手按住纸角，那页的字慢慢显出一道浅影。',
     opts: [
       { t: '读下去', res: '你读了一夜。第二天照镜子，看见自己眼睛里有一道很细的血丝。',
         fx: (s) => { ensure(s).wu += 1; ensure(s).karma += 1; log(s, 'omen', '你读了那本自己翻开的书。'); } },
@@ -6283,7 +7211,7 @@ EVENTS.push(
     ageMin: 46,
     scenes: ['library'],
     title: '尘埃里的批注',
-    body: '一本旧册子的空白处，有人用很淡的墨写满了批注。字迹跟你自己的，有七分像。',
+    body: '一本旧册子的空白处，有人用很淡的墨写满了批注。字迹跟你自己的，有七分像。旧册的封皮裂了线，批注压在行间，墨色浅得快要看不见，纸页边上卷了。你把册子凑近窗光，指尖在字迹上停了停，沾了一点灰。',
     opts: [
       { t: '照他的写法试两年', res: '两年后你发现，你和他犯的错，是同一个错。',
         fx: (s) => { spend(s, 2); ensure(s).wu += 1; log(s, 'deed', '你照着旧册子上的批注修了两年。'); } },
@@ -6297,11 +7225,11 @@ EVENTS.push(
 
     scenes: ['plaza'],
     title: '大比公告',
-    body: '广场的石壁上贴了新的红纸：三年后宗门大比，外门可报名。围观的人不少，没人说话。',
+    body: '广场的石壁上贴了新的红纸：三年后宗门大比，外门可报名。围观的人不少，没人说话。红纸被浆糊粘得四角发翘，纸面上的字墨很浓，风一吹，纸边拍在石壁上。人群里有人踮脚看日期，又慢慢把脚放平了。红纸最下面印着报名的期限和地点，字迹被浆糊糊住了一角。人群后头有人拎着一只旧布包，站了站又走了。',
     opts: [
-      { t: '报名（两年准备）', res: '你在名册末尾写下名字。管事的看了你一眼，笔画很轻。',
+      { t: '报名（两年准备）', res: '你在名册末尾写下名字。管事的看了你一眼，笔画很轻。名册纸边磨毛了，前面已经写满了半页。',
         fx: (s) => { spend(s, 2); ensure(s).wu += 1; log(s, 'deed', '你在宗门大比的名册上写了名字。'); } },
-      { t: '把红纸撕了', res: '纸在你手里碎了。旁边的人往后退了一步。',
+      { t: '把红纸撕了', res: '纸在你手里碎了。旁边的人往后退了一步。浆糊的碎屑粘在你指头上，搓了两下没掉。',
         fx: (s) => { log(s, 'evil', '你把大比的公告撕了。'); } },
     ],
   },
@@ -6309,11 +7237,11 @@ EVENTS.push(
     id: 'e_child',
     scenes: ['plaza', 'map'],
     title: '找孩子的女人',
-    body: '一个妇人拽住你的袖子，说孩子丢了，就在这附近。她的手很冷。',
+    body: '一个妇人拽住你的袖子，说孩子丢了，就在这附近。她的手很冷。她的发髻散了一半，手背上有几道被树枝划破的红痕，鞋上全是泥。她说话时喘得厉害，往山路那头指了两回，指错了方向。她腰间系着一根褪色的红绳，绳子另一头空了半截。路边的草丛被踩得东倒西歪，一直通到山坡下面。她从怀里摸出半块熟悉的干粮，又攥回了手心。',
     opts: [
-      { t: '帮她找（两年）', res: '孩子在后山睡着了。妇人抱着他，给你磕了个头。',
+      { t: '帮她找（两年）', res: '孩子在后山睡着了。妇人抱着他，给你磕了个头。她磕完头才发现，膝盖上全是泥。',
         fx: (s) => { spend(s, 2); ensure(s).karma = Math.max(0, ensure(s).karma - 1); log(s, 'deed', '你帮一个妇人找了两年孩子，最后在后山找到了。'); } },
-      { t: '说你有事', res: '她的手松开得很慢。你走出很远，还觉得袖子是冷的。',
+      { t: '说你有事', res: '她的手松开得很慢。你走出很远，还觉得袖子是冷的。身后传来她又喊了一声孩子的名字。',
         fx: (s) => { ensure(s).karma += 1; log(s, 'omen', '妇人求你找孩子，你说有事。她的手松开得很慢。'); } },
     ],
   },
@@ -6321,13 +7249,13 @@ EVENTS.push(
     id: 'e_dog',
     scenes: [ANY],
     title: '一条不会叫的狗',
-    body: '山道边蹲着一条狗，很瘦，不叫，只是看着你。它跟着你走了一段。',
+    body: '山道边蹲着一条狗，很瘦，不叫，只是看着你。它跟着你走了一段。它的肋骨一根根能数清，耳朵缺了半块，尾巴夹着，走几步就回头看你。路边一块石头被它蹭了一个印子，毛上沾着草籽和泥。它前爪结着一处旧痂，走起来跛着半边。你摸出怀里的干饼，它鼻子抽了两下，没往前凑。山道旁的草丛里有它刨过的痕迹，土是新的。你蹲下去，它往后退了半步，又停下来看你伸过来的手。',
     opts: [
-      { t: '把干粮分它一半', res: '它吃完，舔了舔你的手，就走了。你后来再没见过它。',
+      { t: '把干粮分它一半', res: '它吃完，舔了舔你的手，就走了。你后来再没见过它。饼渣掉在石头上，隔天还在原处。',
         fx: (s) => { ensure(s).karma = Math.max(0, ensure(s).karma - 1); gainMerit(s, 2); log(s, 'deed', '你把干粮分了一半给一条不会叫的狗。'); } },
-      { t: '把它赶走', res: '它退了两步，还是看着你。你走远之后，它没有跟上来。',
+      { t: '把它赶走', res: '它退了两步，还是看着你。你走远之后，它没有跟上来。拐过山弯，你听见身后有很轻的爪声，停了。',
         fx: (s) => log(s, 'deed', '一条狗跟着你，你把它赶走了。') },
-      { t: '带它回洞府（两年）', res: '你养了它两年。它不叫，只在门口等。后来有一天它没回来，你也没去找。',
+      { t: '带它回洞府（两年）', res: '你养了它两年。它不叫，只在门口等。后来有一天它没回来，你也没去找。门口那块垫脚的青石上，还留着它趴出来的一个浅印。',
         fx: (s) => { spend(s, 2); gainMerit(s, 4); ensure(s).wu += 1; log(s, 'deed', '你把一条不会叫的狗带回了洞府，养了两年。'); } },
     ],
   },
@@ -6335,13 +7263,13 @@ EVENTS.push(
     id: 'e_dream',
     scenes: [ANY],
     title: '梦见自己在台上',
-    body: '你梦见自己站在孤峰顶，雷在身上滚。梦里有个声音问你：你怕不怕。你还没来得及答，就醒了。',
+    body: '你梦见自己站在孤峰顶，雷在身上滚。梦里有个声音问你：你怕不怕。你还没来得及答，就醒了。醒来时枕头湿了一块，窗纸发青，耳边还留着雷声散尽的嗡嗡响。你抬手摸了摸胸口，里衣凉透了，指头还有点抖。你坐起来，把枕边的旧剑往身前挪了挪。窗外石板上有巡夜人的脚步声，走两步停一下。窗纸透进一点灰白，落在剑鞘上，剑穗垂在床沿。',
     opts: [
-      { t: '接着睡（一年）', res: '这次你答了。醒来之后，你记得答案，不记得问了什么。',
+      { t: '接着睡（一年）', res: '这次你答了。醒来之后，你记得答案，不记得问了什么。天已经亮了，窗纸透着灰白。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'omen', '你梦见自己在台上，这次你答了。'); } },
-      { t: '坐起来等天亮', res: '窗纸一点点白。你想着那个问题，想到天亮也没想出来。',
+      { t: '坐起来等天亮', res: '窗纸一点点白。你想着那个问题，想到天亮也没想出来。鸡叫头遍的时候，你才起身。',
         fx: (s) => log(s, 'deed', '你梦见自己在渡劫台上。醒来坐着等天亮。') },
-      { t: '去问守台老人（−1 年）', res: '老人听完，只说：「答不上来，就别急着上去。」你在他屋前坐到日头偏西。',
+      { t: '去问守台老人（−1 年）', res: '老人听完，只说：「答不上来，就别急着上去。」你在他屋前坐到日头偏西。他的扫帚靠在门边，柄上的布条散开了。',
         fx: (s) => { spend(s, 1); bond(s, 'laozu', 1); ensure(s).wu += 1; log(s, 'omen', '你梦见渡劫台，去问了守台老人。他说：答不上来，就别急着上去。', 'laozu'); } },
     ],
   },
@@ -6351,13 +7279,13 @@ EVENTS.push(
 
     scenes: [ANY],
     title: '路中间的石头',
-    body: '山道中间多了一块石头，不大，正好挡脚。看起来是新翻出来的。',
+    body: '山道中间多了一块石头，不大，正好挡脚。看起来是新翻出来的。石头底下翻起的泥是湿的，边上有几道被踩过的草茎，倒向山道一侧。你蹲下去推了推，石头底下卡着一截断草绳，一动就滑出来。石头表面有一道新鲜的泥印，边上落着几粒碎石。你往山道上看了一眼，回头还能看见自己来时踩出的脚印。',
     opts: [
-      { t: '搬开（一年）', res: '石头底下压着东西，用布包着，还很新。',
+      { t: '搬开（一年）', res: '石头底下压着东西，用布包着，还很新。布角用麻绳扎紧，解开时抖出一点干土。',
         fx: (s) => { spend(s, 1); addItem(s, 'jade', 1); log(s, 'deed', '你搬开了山道中间那块石头，底下压着一样东西。'); } },
-      { t: '跨过去', res: '你跨过去的时候想：会不会有人绊在上面。然后就不想了。',
+      { t: '跨过去', res: '你跨过去的时候想：会不会有人绊在上面。然后就不想了。走出几步，你还是回头看了一眼。',
         fx: (s) => { karma(s, 1); log(s, 'deed', '山道中间有块石头，你跨过去了。') } },
-      { t: '在石上刻个记号（−1 年）', res: '你刻了一道浅痕，让后来的人看得见。刻完站起来，腰有点酸。',
+      { t: '在石上刻个记号（−1 年）', res: '你刻了一道浅痕，让后来的人看得见。刻完站起来，腰有点酸。石粉落在鞋面上，你拍了拍没拍净。',
         fx: (s) => { spend(s, 1); gainMerit(s, 3); log(s, 'deed', '山道中间有块石头。你刻了道记号，提醒后来的人。'); } },
     ],
   },
@@ -6367,11 +7295,11 @@ EVENTS.push(
 
     scenes: [ANY],
     title: '半夜的敲门声',
-    body: '有人敲门，敲三下，停，又敲三下。你开门的时候，外面什么也没有，只有一双泥脚印。',
+    body: '有人敲门，敲三下，停，又敲三下。你开门的时候，外面什么也没有，只有一双泥脚印。门外石阶上留着两行湿泥脚印，脚尖朝着院里，脚印到门槛就断了。你低头看了看，泥印里夹着几片碎草叶，边上还有一滴水。门槛下的缝隙里塞着一小截麻线，线头是新断的。院里的灯照出来，泥印一直通到墙根，墙头瓦片上还留着半个湿手印。',
     opts: [
-      { t: '跟着脚印走', res: '脚印断在丹房后面。你站了很久，觉得有人在暗处看着你，没有恶意。',
+      { t: '跟着脚印走', res: '脚印断在丹房后面。你站了很久，觉得有人在暗处看着你，没有恶意。丹房后窗透出一点火光，药炉咕嘟响了一声。',
         fx: (s) => { spend(s, 1); log(s, 'omen', '有人半夜敲你的门。你跟着脚印走到丹房后面，脚印断了。'); } },
-      { t: '关门，熄灯', res: '你躺回去，听见门外有很轻的呼吸声，一直到天亮。',
+      { t: '关门，熄灯', res: '你躺回去，听见门外有很轻的呼吸声，一直到天亮。天亮开门，阶上多了一小捆扎好的干柴。',
         fx: (s) => log(s, 'omen', '半夜有人敲门。你关了门，听见门外有呼吸声到天亮。') },
     ],
   },
@@ -6395,6 +7323,9 @@ export function actOf(state) {
 
 export const setFlag = (state, k, v = 1) => {
   ensure(state).story.flags[k] = v;
+};
+export const clearFlag = (state, k) => {
+  delete ensure(state).story.flags[k];
 };
 export const flagOf = (state, k) => ensure(state).story.flags[k];
 
@@ -6458,18 +7389,18 @@ export const STORY = [
   {
     id: 's01_gate', at: 16, act: 1, sig: true, scene: 'gate',
     title: '山门只收三个人',
-    body: '执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。',
+    body: '执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。他手里的笔杆已经磨得发亮，纸角压着一块旧镇纸，山门外还有几个少年探头往里看，谁也不敢进来。镇纸缺了一角，底下压着半张发黄的旧名册，风一翻，露出前一年那三个名字，墨迹都淡了。执事把笔尖在砚沿上磕了磕，一小滴墨落在纸边。最前面那个少年的鞋底已经磨破，鞋尖在石阶上蹭了一下。他往前迈了半步，又缩回去，手一直攥着衣角。',
     opts: [
-      { t: '跪下，求一个名字（一年）', res: '他低头看了你很久，把笔递过来：「自己写。写小一点。」',
+      { t: '跪下，求一个名字（一年）', res: '他低头看了你很久，把笔递过来：「自己写。写小一点。」你接过笔，手有点抖，写了三遍才把名字写全。',
         fx: (s) => { spend(s, 1); setFlag(s, 'kneel'); ensure(s).wu += 1; log(s, 'deed', '你在山门口跪了一年，换来一个「外门」的名分。'); } },
-      { t: '站着不动', res: '他没再理你。你站到天黑，最后是沈三把你拉走的。',
+      { t: '站着不动', res: '他没再理你。你站到天黑，最后是沈三把你拉走的。他拉你时手里还攥着半块冷饼，掰了一半塞给你。',
         fx: (s) => { setFlag(s, 'proud'); log(s, 'deed', '山门满了。你在门口站到天黑。'); } },
     ],
   },
   {
     id: 's02_broom', at: 18, act: 1, sig: true, scene: 'plaza',
     title: '扫地',
-    body: '你在广场扫了两年地。内门弟子从你刚扫过的地方走过去，鞋底带泥，没人低头看一眼。你把那段路记在心里，第二天起得更早。',
+    body: '你在广场扫了两年地。内门弟子从你刚扫过的地方走过去，鞋底带泥，没人低头看一眼。第二天你比往常早起半个时辰，先把那段路扫了一遍。',
     opts: [
       { t: '把那段再扫一遍（一年）', res: '你扫到日头偏西。没有人注意到，你自己注意到了。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'deed', '你把内门弟子踩脏的那段路，重扫了一遍。'); } },
@@ -6526,11 +7457,11 @@ export const STORY = [
   {
     id: 's07_stele', at: 31, act: 2, sig: true, noStale: true, scene: 'sword',
     title: '剑碑最上面那一行',
-    body: '剑碑上刻满了名字，大多磨平了。最上面那一行也被磨过，可你伸手摸的时候，摸到笔画底下还有凹痕——那是个很长的名字。',
+    body: '剑碑上刻满了名字，大多磨平了。最上面那一行也被磨过，可你伸手摸的时候，摸到笔画底下还有凹痕——那是个很长的名字。你收回手，指腹上沾了一点石粉，风从碑后过来，吹得碑前的落叶打了个旋，碑脚积着一层湿泥。碑座侧面刻着一排小字，被青苔盖住大半，只露出几个年号。你把袖子擦了擦碑面，指尖底下那道凹痕比别的笔画深了一截。你蹲下把碑脚那截断香捡起来，底下还压着一枚磨平的铜扣。',
     opts: [
-      { t: '拓下来一张（一年）', res: '墨干在纸上。你把它折好塞进怀里，觉得胸口沉了一点。',
+      { t: '拓下来一张（一年）', res: '墨干在纸上。你把它折好塞进怀里，隔着衣服摸到墨迹的硬边。碑前那片落叶被风吹走，露出底下压着的一枚铜钱。',
         fx: (s) => { spend(s, 1); addItem(s, 'jade', 1); setFlag(s, 'stele'); log(s, 'deed', '你拓下了剑碑最上面那一行字。'); } },
-      { t: '把手收回来', res: '风从碑缝过去。你听见有人在念名字，念的不是你的。',
+      { t: '把手收回来', res: '风从碑缝过去。你听见有人在念名字，念的不是你的。你把沾了石粉的手在衣襟上擦干，才转身。',
         fx: (s) => { log(s, 'omen', '剑碑最上面那一行被磨过。你收了手。'); } },
     ],
   },
@@ -6574,11 +7505,11 @@ STORY.push(
   {
     id: 's11_book', at: 45, act: 3, sig: true, noStale: true, scene: 'library',
     title: '批注是你自己的字',
-    body: '藏经阁最里面那本册子，空白处写满了批注。字迹跟你自己一模一样，连写「道」字最后一捺的习惯都一样。落款是六十年前。',
+    body: '藏经阁最里面那本册子，空白处写满了批注。字迹跟你自己一模一样，连写「道」字最后一捺的习惯都一样。落款是六十年前。册页的纸边被翻得发毛，批注的墨色深浅不一，最末那行被指甲刮去了一半，窗外有风把窗纸吹得响。书页里夹着一根干了的草茎，压得很扁。你翻回封面，书名那一栏被人用指甲刮掉了。',
     opts: [
-      { t: '照他写的路走（两年）', res: '两年后你翻到最后一页，那里只写了四个字：别再来了。',
+      { t: '照他写的路走（两年）', res: '两年后你翻到最后一页，那里只写了四个字：别再来了。那页纸比别处厚，边角磨出了毛。',
         fx: (s) => { spend(s, 2); ensure(s).wu += 1; setFlag(s, 'book'); log(s, 'omen', '你照着六十年前那个人的批注，修了两年。'); } },
-      { t: '合上，放回去', res: '册子归位。你退出去的时候，觉得架子上有东西动了一下。',
+      { t: '合上，放回去', res: '册子归位。你退出去的时候，觉得架子上有东西动了一下。门闩落下的声音，在廊里响了很久。',
         fx: (s) => { setFlag(s, 'bookclosed'); log(s, 'omen', '那本字迹和你一样的册子，你合上放回去了。'); } },
     ],
   },
@@ -6671,12 +7602,12 @@ STORY.push(
       { t: '下井看看（三年）', res: '井底没有井。只有一圈一圈的名字，刻在石壁上，一直刻到你这一层。',
         fx: (s) => { setFlag(s, 'well_down'); spend(s, 3); ensure(s).wu += 2; log(s, 'omen', '你下到井里看过，那里比传说中安静。'); } },
       { t: '把井口封了', cond: (s) => flagOf(s, 'resolve') === 'cut' || !!flagOf(s, 'book'),
-        res: '你把当年在册子上看到的符纹照着重画了一遍。井口合上时，整座山轻轻震了一下。',
+        res: '你把当年在册子上看到的符纹照着重画了一遍。井口合上时，脚下的石板震了一下。',
         fx: (s) => { const l = ensure(s); setFlag(s, 'well_seal'); gainMerit(s, 30); l.karma = Math.max(0, (l.karma || 0) - 1); log(s, 'deed', '你把井口封了，没让山门再往下填人。'); } },
       { t: '走开', res: '你沿着来路往回走。风从井口追上来，掀了一下你的衣角，没再跟。',
         fx: (s) => { setFlag(s, 'well_walk'); log(s, 'omen', '井口的风从你身边过去，你没有停。'); } },
       { t: '守下去', res: '你把行李搬到井边。白气从脚边往上冒，像有人在下面呼吸。',
-        fx: (s) => { setFlag(s, 'well_guard'); log(s, 'deed', '你没有再上台。你在井口坐了下来。'); } },
+        fx: (s) => { setFlag(s, 'well_guard'); clearFlag(s, 'lamp_keeper'); log(s, 'deed', '你没有再上台。你在井口坐了下来。'); } },
     ],
   },
   {
@@ -6703,8 +7634,8 @@ STORY.push(
         fx: (s) => { setFlag(s, 'last_give'); gainMerit(s, 30); log(s, 'deed', '最后一夜，你把名字留给了别人。'); } },
       { t: '什么都不留', res: '你把灯一盏一盏吹灭，最后坐在黑暗里，听山里的风。',
         fx: (s) => { setFlag(s, 'last_none'); log(s, 'omen', '最后一夜，你什么也没有留下。'); } },
-      { t: '把最后一盏灯留给守台老人', res: '老人接过灯，没抬头。第二天他没来，火钳留在石头上。',
-        fx: (s) => { setFlag(s, 'lamp_keeper'); log(s, 'deed', '最后一夜，你把灯留给了守台老人。'); } },
+      { t: '把最后一盏灯留给守台老人', cond: (s) => !flagOf(s, 'lamp_keeper'), res: '老人接过灯，没抬头。第二天他没来，火钳留在石头上。',
+        fx: (s) => { setFlag(s, 'lamp_keeper'); clearFlag(s, 'well_guard'); log(s, 'deed', '最后一夜，你把灯留给了守台老人。'); } },
     ],
   },
 );
@@ -6786,7 +7717,7 @@ STORY.push(
     id: 'q2_06_ledger', at: 26, act: 1, scene: 'library',
     when: (s) => !flagOf(s,'q2_copy_roster') && !flagOf(s,'q2_asked_roster'),
     title: "抄册",
-    body: "抄经房缺人，管事把一摞旧册推给你。册子受潮，纸页粘在一起。你翻到中间，掉出一张单子：上面六个名字，都用同一笔划掉，最后一笔拖得很长。窗外有人背书，声音断断续续。",
+    body: "抄经房缺人，管事把一摞旧册推给你。册子受潮，纸页粘在一起。你翻到中间，掉出一张单子：上面六个名字，都用同一笔划掉，最后一笔拖得很长。窗外有人背书，声音断断续续。纸页间夹着几粒干了的书虫屎，窗外的背书声停了一下，又响起来，管事在门外咳了一声。",
     opts: [
       { t: "抄下那张单子（−1 年）", res: "你抄了大半年。六个名字里，有三个和剑碑上磨掉的笔画对得上。你把纸折成四折，塞进鞋底。", fx: (s) => { spend(s,1); ensure(s).wu += 1; setFlag(s,'q2_copy_roster',ensure(s).year); log(s,'deed','你把旧册里那张单子抄了下来。六个名字，三个对得上剑碑。') } },
       { t: "拿去问管事", res: "管事看了一眼，把单子收进袖子，说：旧账，别翻了。第二天，抄经房换了锁。", fx: (s) => { gainMerit(s,2); setFlag(s,'q2_asked_roster',ensure(s).year); log(s,'omen','你拿旧名单去问管事。他说：旧账，别翻了。') } },
@@ -6797,11 +7728,11 @@ STORY.push(
     id: 'q2_08_well', at: 29, act: 1, scene: 'gate',
     when: (s) => !flagOf(s,'q2_heard_well'),
     title: "井台",
-    body: "夜里起夜，井台那边有声音。不是水声，是有人在下面叫你的名字，一声比一声清楚。井沿结着霜，绳子垂在里头，没动。你听了三遍，才听出那是你的名字。",
+    body: "夜里起夜，井台那边有声音。不是水声，是有人在下面叫你的名字，一声比一声清楚。井沿结着霜，绳子垂在里头，没动。你听了三遍，才听出那是你的名字。风从井口往上冒着凉气。井沿的石头上刻着几道旧绳痕，最深的快要磨平。井台边落着一只打水的木桶，桶底缺了一块。",
     opts: [
-      { t: "探头看一眼", res: "井里很黑。你看见自己的影子浮在水面上，比你慢半拍。你退了一步，影子还在原地。", fx: (s) => { ensure(s).wu += 1; ensure(s).karma += 1; setFlag(s,'q2_heard_well',ensure(s).year); log(s,'omen','井里有声音叫你的名字。你探头，看见自己的影子慢半拍。') } },
-      { t: "去叫执事房", res: "执事提着灯来，往井里照了照，说：风。回去睡。灯在他手里抖了一下。", fx: (s) => { gainMerit(s,4); setFlag(s,'q2_heard_well',ensure(s).year); log(s,'deed','井里有声音。你去叫了执事房，他说是风。') } },
-      { t: "搬石头压住井口", res: "你搬了三块石头，压住井沿。第二天石头被人挪开了，摆得整整齐齐。", fx: (s) => { gainMerit(s,6); setFlag(s,'q2_heard_well',ensure(s).year); log(s,'deed','你搬石头压住井口。第二天石头被挪开，摆得整整齐齐。') } },
+      { t: "探头看一眼", res: "井里很黑。你看见自己的影子浮在水面上，比你慢半拍。你退了一步，影子还在原地。井水里又起了一圈细纹，慢慢散开。", fx: (s) => { ensure(s).wu += 1; ensure(s).karma += 1; setFlag(s,'q2_heard_well',ensure(s).year); log(s,'omen','井里有声音叫你的名字。你探头，看见自己的影子慢半拍。') } },
+      { t: "去叫执事房", res: "执事提着灯来，往井里照了照，说：风。回去睡。灯在他手里抖了一下。他走时把灯罩按低，井台又暗下去。", fx: (s) => { gainMerit(s,4); setFlag(s,'q2_heard_well',ensure(s).year); log(s,'deed','井里有声音。你去叫了执事房，他说是风。') } },
+      { t: "搬石头压住井口", res: "你搬了三块石头，压住井沿。第二天石头被人挪开了，摆得整整齐齐。井沿边上多了一截新的麻绳。", fx: (s) => { gainMerit(s,6); setFlag(s,'q2_heard_well',ensure(s).year); log(s,'deed','你搬石头压住井口。第二天石头被挪开，摆得整整齐齐。') } },
     ],
   },
   {
@@ -6865,7 +7796,7 @@ STORY.push(
     title: "第一次下井",
     body: "第一次被派下井，送的是一只木匣。井口冒着白气，台阶上全是水。带路的人只送到第三层，说：下面不用人陪，你放下就上来。匣子不重，里面像装着水。台阶很滑，你扶着墙。",
     opts: [
-      { t: "放下就走", res: "你把匣子放在石台上，转身往上走。身后有东西轻轻响了一下。你没回头。", fx: (s) => { gainMerit(s,4); setFlag(s,'q2_well_first',ensure(s).year); log(s,'deed','你第一次下井，放下匣子就上来了。') } },
+      { t: "放下就走", res: "你把匣子放在石台上，转身往上走。身后有块石子滚下井，响了一声。你没回头。", fx: (s) => { gainMerit(s,4); setFlag(s,'q2_well_first',ensure(s).year); log(s,'deed','你第一次下井，放下匣子就上来了。') } },
       { t: "往下看一眼", res: "你探头。下面没有底，只有一圈一圈的名字，刻在石壁上，最上面那一圈缺了一个角。", fx: (s) => { ensure(s).wu += 1; ensure(s).karma += 1; setFlag(s,'q2_well_first',ensure(s).year); setFlag(s,'q2_well_peek',ensure(s).year); log(s,'omen','你第一次下井，看见石壁上刻着一圈一圈的名字。') } },
       { t: "打开匣子，拿一颗丹", res: "匣子里是一小袋丹，还有一张写了名字的纸。你拿了一颗，纸留在匣里。", fx: (s) => { ensure(s).karma += 1; addItem(s,'p_huiqi',1); setFlag(s,'q2_well_first',ensure(s).year); log(s,'omen','你打开下井送的匣子，拿了一颗丹，把写着名字的纸留在里面。') } },
     ],
@@ -6885,7 +7816,7 @@ STORY.push(
     id: 'q2_23_disciple', at: 49, act: 3, scene: 'plaza',
     when: (s) => !flagOf(s,'q2_took_disciple') && (ensure(s).realm || 0) >= 1 && !ensure(s).disciple && (ensure(s).realm || 0) >= 1,
     title: "收徒",
-    body: "名册上三个孩子，站在廊下等你。一个手上有茧，一个一直在看你的剑，一个低着头，鞋尖磨破了。执事说：挑一个。挑完，他就跟你姓这一门。廊下风大，三个孩子都没抬头。",
+    body: "名册上三个孩子，站在廊下等你。最左边那个手上有茧；中间的一直盯着你的剑；右边那个低着头，鞋尖磨破了一块。执事说：挑一个。挑完，他就跟你姓这一门。廊下风大，三个孩子都没抬头。",
     opts: [
       { t: "挑手上有茧的", res: "他抬头看你，眼睛很亮。后来你才知道，那茧是替人扛货磨的。他叫你师父，叫得很轻。", fx: (s) => { const c = DISCIPLES[0]; setDisciple(s, c, c.stages); setFlag(s,'q2_took_disciple',ensure(s).year); ledgerAdd(s,{id:'lg_disciple',chain:'disciple',kind:'pact',who:c.id,name:c.name,amount:1,due:ensure(s).year + 12,scene:'plaza',note:'你答应教他'}); } },
       { t: "挑看剑的那个", res: "他问你：师父，剑能借我看看吗。你把剑递过去，他接得很稳。他没有拔出来。", fx: (s) => { const c = DISCIPLES[4]; setDisciple(s, c, c.stages); setFlag(s,'q2_took_disciple',ensure(s).year); ledgerAdd(s,{id:'lg_disciple',chain:'disciple',kind:'pact',who:c.id,name:c.name,amount:1,due:ensure(s).year + 12,scene:'plaza',note:'你答应教他'}); } },
@@ -7107,7 +8038,7 @@ STORY.push(
     title: "井口无人",
     body: "掌门死了。井口的灯还亮着，没人添油。风从井里往上冒，吹得灯焰一直歪。石台上放着一本名册，翻开的那页是空的。灯芯结了一次花，没人剪。",
     opts: [
-      { t: "守下去", res: "你把灯往井口挪了挪，坐下来。风小了一点。名册压在你膝盖上，一页也没翻。", fx: (s) => { setFlag(s,'well_guard'); setFlag(s,'q2_wellguard'); ledgerAdd(s,{id:'lg_well_watch',kind:'pact',who:null,name:'山门',amount:1,due:ensure(s).year + 8,scene:'tribulation',note:'你答应守井'}); gainMerit(s,10); log(s,'bond','掌门死后，你留在井口守夜。') } },
+      { t: "守下去", res: "你把灯往井口挪了挪，坐下来。风小了一点。名册压在你膝盖上，一页也没翻。", fx: (s) => { setFlag(s,'well_guard'); clearFlag(s,'lamp_keeper'); setFlag(s,'q2_wellguard'); ledgerAdd(s,{id:'lg_well_watch',kind:'pact',who:null,name:'山门',amount:1,due:ensure(s).year + 8,scene:'tribulation',note:'你答应守井'}); gainMerit(s,10); log(s,'bond','掌门死后，你留在井口守夜。') } },
       { t: "封井（−2 年）", res: "你按旧图纸上的纹路，一块一块把井口砌上。砌到最后一块，风停了。", fx: (s) => { spend(s,2); gainMerit(s,20); setFlag(s,'well_seal'); setFlag(s,'q2_wellseal'); log(s,'deed','你把井口封了。') } },
       { t: "走", res: "你顺着山路往下走。风从背后追上来，掀了一下衣角，没再跟。", fx: (s) => { ensure(s).karma += 1; setFlag(s,'q2_wellleave'); log(s,'omen','井口没人守，你走了。') } },
     ],
@@ -7130,7 +8061,7 @@ STORY.push(
     body: "灯油只够一夜。灯放在山门的值房里，火很小。台上那盏灯早灭了。你看着这盏灯，想起很多人。值房的窗纸破了一个洞，风从那里进来。",
     opts: [
       { t: "留给自己", res: "你把灯提到自己屋里，坐到天亮。灯灭的时候，窗外正好有鸟叫。", fx: (s) => { setFlag(s,'q2_lamp_self'); log(s,'omen','最后一盏灯，你留给了自己。') } },
-      { t: "送到孤峰下（−1 年）", res: "你把灯提到孤峰下，放在那堆纸旁边。风很大，灯没灭。你守到天亮。", fx: (s) => { spend(s,1); setFlag(s,'lamp_keeper'); setFlag(s,'q2_lamp_laozu'); gainMerit(s,8); log(s,'bond','最后一盏灯，你送到了孤峰下。') } },
+      { t: "送到孤峰下（−1 年）", res: "你把灯提到孤峰下，放在那堆纸旁边。风很大，灯没灭。你守到天亮。", fx: (s) => { spend(s,1); setFlag(s,'lamp_keeper'); clearFlag(s,'well_guard'); setFlag(s,'q2_lamp_laozu'); gainMerit(s,8); log(s,'bond','最后一盏灯，你送到了孤峰下。') } },
       { t: "给山门", res: "你把灯放回值房，添了最后一勺油。第二天有人来换灯，说这盏怎么还亮着。", fx: (s) => { gainMerit(s,12); setFlag(s,'q2_lamp_sect'); log(s,'deed','最后一盏灯，你留给了山门。') } },
     ],
   },
@@ -7157,6 +8088,9 @@ export function endingOf(state, ok) {
   }
   const extra = pathEpitaph(state);
   if (extra.length) r.lines = [...r.lines, ...extra.slice(0, 2)];
+  // G-05 命格：在结局判词后面留一句这一世命格的落款
+  const fateLine = fates.endingLine(state);
+  if (fateLine) r.lines = [...r.lines, fateLine];
   return r;
 }
 
@@ -7214,18 +8148,8 @@ function endingOfBase(state, ok) {
   }
 
   // 守井 / 接灯：不是「没上去」，是把上不上去这件事放下了。
-  if (f.well_guard) {
-    return {
-      key: 'well',
-      title: '井',
-      lines: [
-        '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
-        '山门后来换了三任掌门。名册上你的那一页，一直空着。',
-        '有人问你下面有什么。你说：有名字。',
-        '他等你往下说，你没有。',
-      ],
-    };
-  }
+  // 两个旗标都可能出现（旧档/连续选择）：灯是更晚的那一次选择，放前面；
+  // 新流程在置灯时也会清掉 well_guard，正常档不会两个都留。
   if (f.lamp_keeper) {
     return {
       key: 'lamp',
@@ -7235,6 +8159,18 @@ function endingOfBase(state, ok) {
         '你开始数纸。数到第七个名字，你停下来，念了一遍。',
         '后来上台的人不认识你，只知道台边有个烧纸的。',
         '纸不够了，那个烧纸的会自己带。',
+      ],
+    };
+  }
+  if (f.well_guard) {
+    return {
+      key: 'well',
+      title: '井',
+      lines: [
+        '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
+        '山门后来换了三任掌门。名册上你的那一页，一直空着。',
+        '有人问你下面有什么。你说：有名字。',
+        '他等你往下说，你没有。',
       ],
     };
   }
@@ -7334,8 +8270,11 @@ function endingOfBase(state, ok) {
 export function heirEnding(state) {
   const l = ensure(state);
   const f = l.story.flags || {};
+  // G-05：天煞孤星 / 无字命走不到「传」；情种可让一位生死之交接续
+  if (!fates.heirAllowed(state)) return null;
   const alive = !!(l.disciple && l.disciple.alive);
-  if (!f.heir && !alive) return null;
+  const sworn = !alive && !f.heir ? fates.heirViaSworn(state) : null;
+  if (!f.heir && !alive && !sworn) return null;
   const d = dirtyOf(state);
   const lines = [
     '你死在腊月。徒弟把你那半亩地翻了一遍，种上你去年留下的药种。',
@@ -7343,7 +8282,49 @@ export function heirEnding(state) {
     '山门没有给你立碑。后来有人在剑冢的石头上，看见你教过的那一式。',
     d.dirty ? '你没还完的账，徒弟不知道。知道了也还不上。' : '你这一世的账，到这一页就算翻过去了。',
   ];
+  if (sworn) {
+    lines[0] = `你死在腊月。${sworn.name}把你留下的东西收在一处，没让旁人碰。`;
+    lines[1] = `名册上你的那一页空着。${sworn.name}在旁边站着，一站就是半日。`;
+    lines[2] = `山门没有给你立碑。后来${sworn.name}替你把那半句没说完的话，说给了山下的人听。`;
+  }
+  const fateLine = fates.endingLine(state);
+  if (fateLine) lines.push(fateLine);
   return { key: 'heir', title: '传', lines };
+}
+
+/* 大限落定（T3）：结局在生命结束这一刻才结算。
+   井/灯的旗标分别在 69/74-75 岁才写，若在引雷成功那一刻就定局，它们永远赶不上；
+   所以成功页只做预告，图鉴与结局页都等这里。
+   「上过台」用显式 tribStarted：答完三问、没点引雷，也算上过台，不再误判「传」。 */
+export function deathEnding(state) {
+  const l = ensure(state);
+  const trib = state.tribulation;
+  const stepped = !!(trib || l.flags.tribStarted);
+  if (trib) {
+    const e = endingOf(state, !!trib.ok);
+    return { kind: 'ending', stepped: true, key: e.key, title: e.title, lines: e.lines };
+  }
+  if (stepped) return { kind: 'unfinished', stepped: true, key: null, title: '', lines: [] };
+  const h = heirEnding(state);
+  if (h) return { kind: 'heir', stepped: false, key: h.key, title: h.title, lines: h.lines };
+  return { kind: 'none', stepped: false, key: null, title: '', lines: [] };
+}
+
+/* 同一世只往图鉴记一次结局。旧档没有 endingRecorded：
+   若旧版本已在成功页记过，死亡时可能再补一条最终结局，见 REPORT_F-02「旧档兼容」。 */
+export function recordEnding(state, key) {
+  const l = ensure(state);
+  if (!key || l.flags.endingRecorded) return false;
+  codex.record(state, 'endings', key);
+  l.flags.endingRecorded = 1;
+  return true;
+}
+
+/* 大限页与图鉴共用的一次结算。 */
+export function settleDeath(state) {
+  const d = deathEnding(state);
+  if (d.key) recordEnding(state, d.key);
+  return d;
 }
 
 
@@ -7656,7 +8637,8 @@ export function initWorld(state) {
   mountSettle(state);
   if (l.worldReady) {
     // 老存档也要有脸：缺图的补上、撞图的换开，新加进图库的立绘不会因为存档旧就缺席
-    if (!Array.isArray(l.folk)) l.folk = makeFolk(l.seed || 1);
+    // 空 folk 与缺 folk 一样是坏档：不补人，接下来 folkTick 就没人可读写
+    if (!Array.isArray(l.folk) || !l.folk.length) l.folk = makeFolk(l.seed || 1);
     for (const f of l.folk) if (!f.gender) f.gender = NAMES_F.includes(f.name) ? '女' : '男';
     normalizeDaoLv(l);
     normalizeAdmirer(l);
@@ -8056,7 +9038,7 @@ const SHUANG_TEASES = {
   ],
   cold: [
     'TA别开眼：「不必。」顿了顿，又低低补一句：「……再过些年。」',
-    '「双修最耗心神。」TA语气淡淡的，「隔十年，比年年如此好。」',
+    '「双修最耗心神。」TA语气很平，「隔十年，比年年如此好。」',
   ],
   rough: [
     'TA大手一摆：「修道要紧！这事儿，十年后再说！」',
@@ -8173,8 +9155,10 @@ export function folkTick(state) {
   if (prev > 0 && l.year > prev + JIAZI_WINDOW - 1
       && !l.jiaziLog['j' + prev] && !l.jiaziLog['j' + prev + '_taken']) {
     l.jiaziLog['j' + prev + '_taken'] = 1;
-    const thief = l.folk[Math.floor(Math.random() * l.folk.length)];
-    out.push(`第 ${prev} 年那轮潮汐闭了。${thief.name}从里面带走了东西。`);
+    if (Array.isArray(l.folk) && l.folk.length) {
+      const thief = l.folk[Math.floor(Math.random() * l.folk.length)];
+      if (thief && thief.name) out.push(`第 ${prev} 年那轮潮汐闭了。${thief.name}从里面带走了东西。`);
+    }
   }
   refreshRumors(state);
   return out;
@@ -8306,7 +9290,9 @@ export function annualTick(state) {
     out.push('宗门大比：执事房把你的名字贴上了墙');
   }
   // 月俸：每五年一领。地位不是虚名，执事房认这个
-  if (l.year > 0 && l.year % 5 === 0) {
+  // lastSalaryYear 防重：同一日历年只发一次，跨年结算/重复调用都不会再发第二笔。
+  if (l.year > 0 && l.year % 5 === 0 && l.lastSalaryYear !== l.year) {
+    l.lastSalaryYear = l.year;
     const st = sectStandingOf(state);
     const pay = 2 + st.tier * 2;
     addLingshi(state, pay);
@@ -8430,7 +9416,7 @@ function missionSettle(state, d) {
   d.stage = Math.min(Math.max(0, (d.stageNames || []).length - 1), (d.stage || 0) + 1);
   if (found) {
     addItem(state, 'tally', 1);
-    log(state, 'bond', `${d.name}历练回来，境界进了一层，怀里还摸出一枚来历说不清的旧信物。灵石 ${ls} 枚是路上赢的。`, d.id);
+    log(state, 'bond', `${d.name}历练回来，境界进了一层，怀里还摸出一枚来历不明的旧信物。灵石 ${ls} 枚是路上赢的。`, d.id);
     return `${d.name}：历练回来了（灵石 +${ls} · 信物 ×1）`;
   }
   log(state, 'bond', `${d.name}历练回来，境界进了一层，晒黑了不少。带回来 ${ls} 枚灵石，说是一路替人做工挣的。`, d.id);
@@ -8457,17 +9443,17 @@ EVENTS.push(
     id: 'e_charm_2',
     scenes: [ANY],
     title: '卖符人回来了',
-    body: '山道上又碰上那个卖符的。这回他没摆摊，是来找人的：「上次那张符，你还留着吗？」',
+    body: '山道上又碰上那个卖符的。这回他没摆摊，是来找人的：「上次那张符，你还留着吗？」卖符人脚上有只鞋露着脚趾，肩上的布包瘪了一半，声音比上回哑。他问完，眼睛落在你腰间的袋子上，手指在布包带上搓了搓。他布包里露出半叠空白符纸，边角发黄，纸面上沾着几粒碎药渣。山道边的草鞋印比上回深了些。',
     cond: (s) => !!ensure(s).seen.e_charm && !ensure(s).seen.e_charm_2,
     opts: [
       {
         t: '把符给他看',
-        res: '他看了很久，还给你时多塞了一张：「这张别卖。你以后用得上。」',
+        res: '他看了很久，还给你时多塞了一张：「这张别卖。你以后用得上。」新符的纸角折着，没画完的地方空了一块。',
         fx: (s) => { addItem(s, 'charm', 2); bond(s, 'mai', 1); log(s, 'bond', '卖符人认出你身上那张符。他多塞给你一张，说别卖。'); },
       },
       {
         t: '说丢了',
-        res: '他笑了一下，转身走了。走出去很远，回头说：「丢了也好。」',
+        res: '他笑了一下，转身走了。走出去很远，回头说：「丢了也好。」他的草鞋在石阶上拖出一道泥印。',
         fx: (s) => log(s, 'omen', '卖符人问你那张符还在不在。你说丢了。他没说破。'),
       },
     ],
@@ -8476,7 +9462,7 @@ EVENTS.push(
     id: 'e_fox_2',
     scenes: ['forest', 'realm'],
     title: '它穿上人了',
-    body: '雾里那个女人朝你福了一福。她袖口露出一截白毛。「上次问你的话，」她说，「我还没得到答案。」',
+    body: '雾里那个女人朝你福了一福。她袖口露出一截白毛。「上次问你的话，」她说，「我还没得到答案。」她脚边的草叶上挂着水珠，白毛从袖口露出一截，指甲修得很尖。她说话时侧着头，雾在她身后慢慢合拢。',
     cond: (s) => !!ensure(s).seen.e_fox && !ensure(s).seen.e_fox_2,
     opts: [
       {
@@ -8495,7 +9481,7 @@ EVENTS.push(
     id: 'e_beggar_2',
     scenes: [ANY],
     title: '那个散修',
-    body: '山门口站着个穿得齐整些的人，腰上挂着剑。他看见你，先低头笑了一下：「讨过你一颗丹的那个。」',
+    body: '山门口站着个穿得齐整些的人，腰上挂着剑。他看见你，先低头笑了一下：「讨过你一颗丹的那个。」他的鞋底还是磨穿了，只是腰间多了一柄旧剑，剑鞘上缠着新布。他笑完就站直，手在剑柄上按了按，等你开口。',
     cond: (s) => !!ensure(s).seen.e_beggar && !ensure(s).seen.e_beggar_2,
     opts: [
       {
@@ -8518,80 +9504,80 @@ EVENTS.push(
     id: 'e_lib_letter',
     scenes: ['library', 'library-in'],
     title: '夹在经里的一封信',
-    body: '抄到第七页，经卷里掉出一张对折的纸。字是女人的，写了一半，停在「若你回来」。',
+    body: '抄到第七页，经卷里掉出一张对折的纸。字是女人的，写了一半，停在「若你回来」。那张纸的边缘被虫蛀出几个小洞，字迹很细，末尾的墨洇开一团。你把它举到窗光下，纸背上透出另一面的字，几行被划掉了。纸角有一小块油渍，闻着还有墨味。窗外的风把帘子吹起来一角，经架上的灰落了一层在卷边。',
     opts: [
-      { t: '读完，烧掉', res: '纸烧得很快。灰落在经案上，你把它抹进袖子里。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '经卷里夹着一封没写完的信。你读完，烧了。'); } },
-      { t: '交给执事', res: '执事看了一眼，什么都没说，把信压进了抽屉最底下。', fx: (s) => { gainMerit(s, 2); bond(s, 'chen', 1); log(s, 'deed', '你把经卷里的信交给了执事。他没说那信是谁的。'); } },
+      { t: '读完，烧掉', res: '纸烧得很快。灰落在经案上，你把它抹进袖子里。袖口沾了一点黑，怎么拍都拍不掉。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '经卷里夹着一封没写完的信。你读完，烧了。'); } },
+      { t: '交给执事', res: '执事看了一眼，什么都没说，把信压进了抽屉最底下。抽屉里还压着一沓同样大小的旧信。', fx: (s) => { gainMerit(s, 2); bond(s, 'chen', 1); log(s, 'deed', '你把经卷里的信交给了执事。他没说那信是谁的。'); } },
     ],
   },
   {
     id: 'e_sword_night',
     scenes: ['sword'],
     title: '剑在夜里响',
-    body: '半夜，剑冢里有一阵很轻的鸣声，像有人在很远的地方磨牙。守冢的灯还亮着。',
+    body: '半夜，剑冢里有一阵很轻的鸣声，像有人在很远的地方磨牙。守冢的灯还亮着。鸣声断断续续，贴着地面传过来，脚底能感到一点细颤。你蹲下去，把耳朵贴到石板上，石板凉得透骨，远处的灯影晃了一下。石阶缝里落着几片锈渣，踩上去发出细响。你身后的墙上有一道新裂痕，从上到下一直延伸到地面。',
     opts: [
-      { t: '伏地听', res: '你把耳朵贴在石上。声音从最深处来，一下，一下，数到第十七下就停了。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '夜里剑冢有声。你伏在地上数到十七。'); } },
-      { t: '回房睡', res: '第二天早上，剑冢那边多了一道新裂的石缝。', fx: (s) => log(s, 'omen', '夜里剑冢有声。你回房睡了。') },
+      { t: '伏地听', res: '你把耳朵贴在石上。声音从最深处来，一下，一下，数到第十七下就停了。石面冰得耳朵发疼，你起身时衣襟沾了一层灰。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '夜里剑冢有声。你伏在地上数到十七。'); } },
+      { t: '回房睡', res: '第二天早上，剑冢那边多了一道新裂的石缝。缝里卡着半截断剑，剑柄上缠着旧布。', fx: (s) => log(s, 'omen', '夜里剑冢有声。你回房睡了。') },
     ],
   },
   {
     id: 'e_burn',
     scenes: ['alchemy'],
     title: '炉子炸了',
-    body: '隔壁的炉炸了。火星子溅到你袖口。里面的人没喊，只听见一句「别进来」。',
+    body: '隔壁的炉炸了。火星子溅到你袖口。里面的人没喊，只听见一句「别进来」。窗纸被火光映得通红，木梁发出爆裂声，热浪扑在脸上，眉毛发焦。你脚下踢到一只翻倒的药筛，药材撒了一地，踩上去沙沙响。门里堆着几筐没筛完的药材，筐沿已经熏黑。屋外的水缸空着，缸底只剩一层泥，旁边搁着一只断柄的水瓢。',
     opts: [
-      { t: '冲进去把人拖出来', res: '你把人架出来的时候，他的眉毛没了。他喘着气说：「谢了。药还在里屋。」', fx: (s) => { gainMerit(s, 3); bond(s, 'chen', 2); log(s, 'deed', '隔壁炉炸了。你把人拖了出来。'); } },
-      { t: '去喊人', res: '你喊了人来。火很快压住了，炉子废了，人没事。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '隔壁炉炸了。你喊了人来。'); } },
+      { t: '冲进去把人拖出来', res: '你把人架出来的时候，他的眉毛没了。他喘着气说：「谢了。药还在里屋。」你把他放在石阶上，回头看了一眼里屋，烟已经灌满。', fx: (s) => { gainMerit(s, 3); bond(s, 'chen', 2); log(s, 'deed', '隔壁炉炸了。你把人拖了出来。'); } },
+      { t: '去喊人', res: '你喊了人来。火很快压住了，炉子废了，人没事。地上那筐药材被踩得看不出原样，扫了半日。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '隔壁炉炸了。你喊了人来。'); } },
     ],
   },
   {
     id: 'e_star',
     scenes: ['tribulation', 'realm', 'map'],
     title: '今夜的星位',
-    body: '云散了。台上空着，星排成一个你认得出的样子——有人管它叫死门。',
+    body: '云散了。台上空着，星排成一个你认得出的样子——有人管它叫死门。夜风把台角的香灰吹起来，石面上的水痕还没干，天上星子密得发亮。你仰着头，脖子发酸，北斗旁边那颗暗星忽明忽暗。你脚边的石台上刻着几道旧划痕，最长的一道一直通到台沿。香灰积在石缝里，被夜风吹得动了动。你伸手在石面上摸到一道刻痕，和头顶那颗星对得上。',
     opts: [
-      { t: '记下星位（一年）', res: '你在地上划了几道。划完抬头，云又合上了。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 1); log(s, 'omen', '你在渡劫台上看见了死门的星位，记了下来。'); } },
-      { t: '不看了', res: '你转身下台阶。身后风起，把台上的灰吹成一条线。', fx: (s) => log(s, 'omen', '渡劫台上空着，星排成死门。你没看。') },
-      { t: '照着星位走一遍方位（两年）', res: '你按着星位在台上走了一圈，走到第七步，脚底一凉。回去后，你把这个方位记了很多年。', fx: (s) => { spend(s, 2); ensure(s).wu += 2; log(s, 'omen', '你照着死门的星位，在渡劫台上走了一遍。'); } },
+      { t: '记下星位（一年）', res: '你在地上划了几道。划完抬头，云又合上了。袖子蹭过石面，留下一点白灰。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 1); log(s, 'omen', '你在渡劫台上看见了死门的星位，记了下来。'); } },
+      { t: '不看了', res: '你转身下台阶。身后风起，把台上的灰吹成一条线。台阶下有人在打喷嚏，声音很轻。', fx: (s) => log(s, 'omen', '渡劫台上空着，星排成死门。你没看。') },
+      { t: '照着星位走一遍方位（两年）', res: '你按着星位在台上走了一圈，走到第七步，脚底一凉。回去后，你把这个方位记了很多年。那张记方位的纸后来被压在箱底，边角磨圆了。', fx: (s) => { spend(s, 2); ensure(s).wu += 2; log(s, 'omen', '你照着死门的星位，在渡劫台上走了一遍。'); } },
     ],
   },
   {
     id: 'e_child_road',
     scenes: ['plaza', 'forest', 'gate', 'map'],
     title: '谁家的孩子',
-    body: '一个小孩子蹲在路边哭，说找不到娘了。山下就是野林。',
+    body: '一个小孩子蹲在路边哭，说找不到娘了。山下就是野林。孩子的鞋丢了一只，脚背上沾着草籽，哭起来嗓子已经哑了。路边的草丛被压出一小片窝，旁边搁着半块啃过的干饼。孩子抬头看你，鼻涕挂在嘴唇上，手里还攥着一根断了的草绳。山道往下的方向有野兽踩过的泥印，路边的枯枝被人折过。你把手里的干饼掰下一小块，孩子盯着你的手，没敢接。',
     opts: [
-      { t: '送他下山（−1 年）', res: '你牵着他走了一整段山路。到村口，他娘扑上来，话都说不利索。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '你把一个走丢的孩子送下了山。'); } },
-      { t: '指个方向', res: '你指了路。他点点头，走两步又回头看你一眼。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '路边有孩子哭。你给他指了个方向。'); } },
-      { t: '先带回山门，等家里来接（两年）', res: '你在山门等了两天，他娘才寻来。孩子临走时攥着你的衣角，没松。', fx: (s) => { spend(s, 2); gainMerit(s, 5); log(s, 'deed', '你把走丢的孩子带回山门，等了两天，他娘才来。'); } },
+      { t: '送他下山（−1 年）', res: '你牵着他走了一整段山路。到村口，他娘扑上来，话都说不利索。她从灶上抓了两个热红薯塞进你怀里。', fx: (s) => { spend(s, 1); gainMerit(s, 4); log(s, 'deed', '你把一个走丢的孩子送下了山。'); } },
+      { t: '指个方向', res: '你指了路。他点点头，走两步又回头看你一眼。草绳在他脚边拖着，没一会儿就看不见了。', fx: (s) => { gainMerit(s, 1); log(s, 'deed', '路边有孩子哭。你给他指了个方向。'); } },
+      { t: '先带回山门，等家里来接（两年）', res: '你在山门等了两天，他娘才寻来。孩子临走时攥着你的衣角，没松。他娘掰开他的手，往他手里塞了块干饼。', fx: (s) => { spend(s, 2); gainMerit(s, 5); log(s, 'deed', '你把走丢的孩子带回山门，等了两天，他娘才来。'); } },
     ],
   },
   {
     id: 'e_rival',
     scenes: ['sword', 'plaza', 'map'],
     title: '同门堵在道上',
-    body: '一个比你早入门三年的师兄横在路口：「听说你剑拿对了？」他手里那柄，比你重。',
+    body: '一个比你早入门三年的师兄横在路口：「听说你剑拿对了？」他手里那柄，比你重。他脚边压着几片干叶，剑鞘缠着黑布，说话时拇指蹭着护手。路窄，他把身位站死了，身后挑柴的人从旁边绕了过去。他腰间挂着一枚记名木牌，牌上刻了三个字，末尾那个字被磨得发亮。路边的石缝里积着昨夜的雨水，他靴尖踩在边上，没沾湿。',
     opts: [
-      { t: '较一场', res: '三招过后他收剑，笑了一下：「行。以后别说我欺负新人。」', fx: (s) => { gainMerit(s, 2); ensure(s).wu += 1; log(s, 'deed', '你和早入门三年的师兄较了三招。他收剑了。'); } },
-      { t: '让他一步', res: '你侧身让开。他哼了一声走了。夜里你在床上把那一剑又想过一遍。', fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '师兄堵路较剑。你让他一步。'); } },
+      { t: '较一场', res: '三招过后他收剑，笑了一下：「行。以后别说我欺负新人。」他把剑往肩上一扛，侧身让出了路。', fx: (s) => { gainMerit(s, 2); ensure(s).wu += 1; log(s, 'deed', '你和早入门三年的师兄较了三招。他收剑了。'); } },
+      { t: '让他一步', res: '你侧身让开。他哼了一声走了。夜里你在床上把那一剑又想过一遍。窗纸外有脚步声过去，你听出是他，脚步比白天慢。', fx: (s) => { ensure(s).wu += 1; log(s, 'deed', '师兄堵路较剑。你让他一步。'); } },
     ],
   },
   {
     id: 'e_ferry',
     scenes: ['gate', 'map'],
     title: '雨里的老修士',
-    body: '下山路上有个老修士在躲雨，蓑衣漏了半边。他说他不赶时间，只想说说话。',
+    body: '下山路上有个老修士在躲雨，蓑衣漏了半边。他说他不赶时间，只想说说话。老修士的蓑衣滴着水，草鞋泡得发白，手里那根拐杖头磨得发亮。他说话很慢，雨脚打在山石上，把后半句压得很轻。他脚边的石头上放着一只竹筒，筒口塞着布。雨顺着蓑衣的破口灌进袖子，他也不抖一下。竹筒上刻着一道旧划痕，筒口的布被雨打得贴在边上。',
     opts: [
-      { t: '陪他站到雨停（−1 年）', res: '他讲了一辈子的事，讲到后来自己笑。雨停时他说：「你记住一句就够。」', fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'deed', '雨里陪一个老修士站到雨停。他教了你一句。'); } },
-      { t: '把伞留给他', res: '你走了。走出很远，回头看，他还站在那儿，伞没打开。', fx: (s) => { gainMerit(s, 2); log(s, 'deed', '你把自己的伞留给了雨里的老修士。'); } },
-      { t: '请他回洞府喝口热的（−1 年）', res: '他跟你走了一程，喝了两碗。走的时候把碗摆得很正，什么也没留下。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 2); log(s, 'deed', '雨里遇见的老修士，你请回了洞府。'); } },
+      { t: '陪他站到雨停（−1 年）', res: '他讲了一辈子的事，讲到后来自己笑。雨停时他说：「你记住一句就够。」他用拐杖在地上点了一下，划出一道浅痕。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; log(s, 'deed', '雨里陪一个老修士站到雨停。他教了你一句。'); } },
+      { t: '把伞留给他', res: '你走了。走出很远，回头看，他还站在那儿，伞没打开。雨把他脚边的土冲出一道小沟。', fx: (s) => { gainMerit(s, 2); log(s, 'deed', '你把自己的伞留给了雨里的老修士。'); } },
+      { t: '请他回洞府喝口热的（−1 年）', res: '他跟你走了一程，喝了两碗。走的时候把碗摆得很正，什么也没留下。碗底还留着一点茶根，屋门没关严。', fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 2); log(s, 'deed', '雨里遇见的老修士，你请回了洞府。'); } },
     ],
   },
   {
     id: 'e_mushroom',
     scenes: ['forest'],
     title: '伞下的东西',
-    body: '老树根上长了一片白伞。按药经说，一半能吃，一半吃了会笑到死。',
+    body: '老树根上长了一片白伞。按药经说，一半能吃，一半吃了会笑到死。白伞的菌盖上有细纹，根部沾着湿腐的木屑，旁边的草叶被压得低低的。你蹲下去，手在菌盖边停了停，鼻子里有股腥甜。',
     opts: [
       { t: '采回去给丹房看', res: '陈执事翻了两页书，把一半扔了，一半收进柜子：「算你命大。」', fx: (s) => { addItem(s, 'herb', 2); bond(s, 'chen', 1); log(s, 'deed', '你把林子里那一片白伞采回去给丹房看。'); } },
       { t: '摘一朵自己试', res: '舌尖发麻，然后你看什么都想笑。笑到天黑，醒了。', fx: (s) => { ensure(s).wu += 1; gainMerit(s, -1); log(s, 'omen', '你尝了林子里的白伞，笑到天黑。'); } },
@@ -8601,27 +9587,27 @@ EVENTS.push(
     id: 'e_bell_seven',
     scenes: ['tribulation', 'gate', 'map'],
     title: '钟响了几下',
-    body: '没到时辰，钟响了。你数到第七下，它停了。宗门里的规矩是：钟响单数，有人走。',
+    body: '没到时辰，钟响了。你数到第七下，它停了。宗门里的规矩是：钟响单数，有人走。声音撞在山壁上又返回来，一下比一下轻，最后那下拖着尾音。廊下站的几个弟子都没说话，有人把手里的扫帚攥紧了。钟楼方向有人往下跑，鞋底在石阶上打滑。廊角的老执事搁下茶碗，碗盖磕出了一声脆响。廊下有人低声数着数，数到一半停住，抬头看钟楼。',
     opts: [
-      { t: '去问是谁', res: '执事说：「一个烧火的，年纪很大了。」说完低头写名册。你记住了那个没有名字的人。', fx: (s) => { ensure(s).wu += 2; log(s, 'omen', '不是时辰，钟响七下。走的是一个烧火的老人。'); } },
-      { t: '站着数完', res: '你站到钟声散尽，才转身。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '钟响七下。你站着听完。'); } },
+      { t: '去问是谁', res: '执事说：「一个烧火的，年纪很大了。」说完低头写名册。你记住了那个没有名字的人。他写完把墨晾了晾，合上册子，手指在封皮上按了一下。', fx: (s) => { ensure(s).wu += 2; log(s, 'omen', '不是时辰，钟响七下。走的是一个烧火的老人。'); } },
+      { t: '站着数完', res: '你站到钟声散尽，才转身。脚边的落叶被风推着，打着旋贴到廊柱上。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '钟响七下。你站着听完。'); } },
     ],
   },
   {
     id: 'e_dream_snow',
     scenes: [ANY],
     title: '梦见自己死了',
-    body: '梦里你躺在山道上，雪落在你脸上，很轻。有个看不清的人走过，停下，又走了。',
+    body: '梦里你躺在山道上，雪落在你脸上，很轻。有个看不清的人走过，停下，又走了。雪落在梦里没有声音，脚印一排排留着，雪片压在睫毛上，凉得不刺人。你想抬手，胳膊却沉在雪里，那人窸窣的脚步声远了。雪把山道盖平了，路边的枯草只剩一截尖。你看见自己的手从雪里露出来，指尖冻成了青紫色，掌心里还攥着半块旧令牌。道旁立着半截石碑，碑上的字被雪填满了。你想看清，眼皮却沉得抬不起来。',
     opts: [
-      { t: '醒来记下', res: '你把梦写在墙上。字歪得不像你的笔迹。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '你梦见自己死在雪里。醒来记下了。'); } },
-      { t: '接着睡', res: '再睡下去，梦里只剩雪声。', fx: (s) => log(s, 'omen', '你梦见自己死了。翻了个身又睡了。') },
+      { t: '醒来记下', res: '你把梦写在墙上。字歪得不像你的笔迹。写到一半，粉笔头断了，你捡起来，又接着写。', fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '你梦见自己死在雪里。醒来记下了。'); } },
+      { t: '接着睡', res: '再睡下去，梦里只剩雪声。天亮时你醒了一回，被面上有一层凉汗。', fx: (s) => log(s, 'omen', '你梦见自己死了。翻了个身又睡了。') },
     ],
   },
   {
     id: 'e_lib_letter_2',
     scenes: ['library', 'library-in'],
     title: '抽屉最底下',
-    body: '执事这次主动把那个抽屉拉开：「你上回交的那封信，收信的人找到了。」',
+    body: '执事这次主动把那个抽屉拉开：「你上回交的那封信，收信的人找到了。」抽屉里的纸灰还在，执事的手指压着抽屉沿，指节敲了两下。他把一张折好的纸推到案上，纸角压着一块小石头，退到一旁。',
     cond: (s) => !!ensure(s).seen.e_lib_letter && !ensure(s).seen.e_lib_letter_2,
     opts: [
       { t: '去见那个人', res: '是山下铺子里的女人。她看完信，只说了一句：「他走得比我以为的早。」', fx: (s) => { gainMerit(s, 3); ensure(s).wu += 1; log(s, 'deed', '你把那封信送到了山下。收信的女人只说了半句。'); } },
@@ -8632,10 +9618,10 @@ EVENTS.push(
     id: 'e_sword_stone',
     scenes: ['sword'],
     title: '石中剑动了一下',
-    body: '没人碰它。剑柄上那圈锈，比昨天多了一道口子。',
+    body: '没人碰它。剑柄上那圈锈，比昨天多了一道口子。锈口边上落着一点红褐色的粉末，石缝里有潮气，剑身却干得发亮。你把脸靠近，能听见很轻的细响，从剑柄里传出来。石座边沿落着一层暗红的锈渣，你用指尖捻了捻，沾了一手。旁边石壁上还有一道旧凿痕，凿了一半就停了。',
     opts: [
-      { t: '把手按上去', res: '手心发烫。你听见一句不是耳朵听到的话：「还不到时候。」', fx: (s) => { ensure(s).wu += 2; log(s, 'omen', '石中剑动了一下。你把手按上去，它说还不到时候。'); } },
-      { t: '记一笔就走', res: '你在册子上写了「剑动」。上一行是三年前写的，笔迹不是你的。', fx: (s) => { gainMerit(s, 1); log(s, 'omen', '石中剑动了一下。你记了一笔。'); } },
+      { t: '把手按上去', res: '手心发烫。你听见一句不是耳朵听到的话：「还不到时候。」你把手拿开，掌心里留着一道红印。', fx: (s) => { ensure(s).wu += 2; log(s, 'omen', '石中剑动了一下。你把手按上去，它说还不到时候。'); } },
+      { t: '记一笔就走', res: '你在册子上写了「剑动」。上一行是三年前写的，笔迹不是你的。合上册子时，纸页里掉出一粒锈渣。', fx: (s) => { gainMerit(s, 1); log(s, 'omen', '石中剑动了一下。你记了一笔。'); } },
     ],
   },
 );
@@ -8655,7 +9641,7 @@ EVENTS.push(
     art: 'c_03.png',
     who: '白棠',
     title: '接我三剑',
-    body: '剑冢石阶上坐着个白衣的剑修，剑横在膝上，鞘口磨得发亮。她看见你，也不起身：「来来，接我三剑。输了不赔。」',
+    body: '剑冢石阶上坐着个白衣的剑修，剑横在膝上，鞘口磨得发亮。她看见你，也不起身：「来来，接我三剑。输了不赔。」石阶边落着几片竹叶，她靴尖沾着露水，剑穗垂在阶沿。她抬眼看你，拇指在剑柄上摩了两下，把膝上的剑往旁边挪了挪，等你回话。',
     opts: [
       { t: '接三剑（一年）', res: '第一剑你挡住了，第二剑擦着肩过去，第三剑停在你喉前一寸。她收剑，笑了一下：「还行。明天还来。」',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; bond(s, 'baitang', 1); setFlag(s, 'bt_met'); log(s, 'bond', '白棠在剑冢让你接了她三剑。第三剑停在你喉前一寸。', 'baitang'); } },
@@ -8671,7 +9657,7 @@ EVENTS.push(
     who: '白棠',
     cond: (s) => flagOf(s, 'bt_met') && !flagOf(s, 'bt_help'),
     title: '空剑鞘',
-    body: '白棠在山道边等你，脚边放着一只空鞘。「家里来信，要我下山嫁人。」她说，「剑得留下。」她抬头看你，「你说，人能不能带着剑走？」',
+    body: '白棠在山道边等你，脚边放着一只空鞘。「家里来信，要我下山嫁人。」她说，「剑得留下。」她抬头看你，「你说，人能不能带着剑走？」空鞘的带子垂在石阶上，她脚边落着几片竹叶，手一直按着鞘口。山道上的风把她的头发吹到脸侧，她没有伸手去拢。',
     opts: [
       { t: '替她背着剑，送她下山（两年）', res: '你们走了两天。她一句话也没说，到山脚才回头看了一眼。剑鞘一直空着，剑在她背上。',
         fx: (s) => { spend(s, 2); ensure(s).wu += 1; gainMerit(s, 6); bond(s, 'baitang', 2); setFlag(s, 'bt_help'); log(s, 'bond', '你替白棠把剑背下山。她说：往后我记着这条路。', 'baitang'); } },
@@ -8704,7 +9690,7 @@ EVENTS.push(
     art: 'c_04.png',
     who: '绛衣',
     title: '雾里烧纸',
-    body: '绛衣蹲在雾里烧纸，火很小，只够照亮她半张脸。「你也来烧？」她头也不抬，「我烧的不是死人，是名分。」',
+    body: '绛衣蹲在雾里烧纸，火很小，只够照亮她半张脸。「你也来烧？」她头也不抬，「我烧的不是死人，是名分。」火堆里的纸灰打着卷，她脚边压着一块石头，手指上沾着黑灰。雾贴着她的背脊，纸烧到一半，火苗矮下去，她用木棍拨了一下。',
     opts: [
       { t: '蹲下，陪她烧完（一年）', res: '纸灰落进草里，一点声音也没有。她说了句「你跟他们不一样」，起身走了。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; bond(s, 'jiangyi', 1); setFlag(s, 'jy_met'); log(s, 'bond', '你陪绛衣在雾里烧完一叠纸。她说：你跟他们不一样。', 'jiangyi'); } },
@@ -8720,7 +9706,7 @@ EVENTS.push(
     who: '绛衣',
     cond: (s) => flagOf(s, 'jy_met') && !flagOf(s, 'jy_hide'),
     title: '半夜的门',
-    body: '半夜有人敲你的门，很轻，三下。门外是绛衣，袖子上有血，不是她的。「后面有人跟着。」她说，「你开不开？」',
+    body: '半夜有人敲你的门，很轻，三下。门外是绛衣，袖子上有血，不是她的。「后面有人跟着。」她说，「你开不开？」门缝里透进一线冷风，她的呼吸很急，袖口上的血滴在门槛边。巷子那头传来靴底踩在石板上的声音，停了一下，又响起来。',
     opts: [
       { t: '开门，把她藏起来（三年）', res: '你把她藏进柴房，自己在门口坐到天亮。追的人来了两趟，都没进门。她走时说：「这笔账我记着。」',
         fx: (s) => { spend(s, 3); bond(s, 'jiangyi', 2); setFlag(s, 'jy_hide'); log(s, 'evil', '你把被人追杀的绛衣藏了三年。', 'jiangyi'); } },
@@ -8753,7 +9739,7 @@ EVENTS.push(
     art: 'b_01.png',
     who: '裴七',
     title: '外门的裴七',
-    body: '裴七在广场上拦住你，手里转着一枚铜钱。「听说你也想进内门？」他把铜钱弹起来又接住，「今年名额一个。我一个。」',
+    body: '裴七在广场上拦住你，手里转着一枚铜钱。「听说你也想进内门？」他把铜钱弹起来又接住，「今年名额一个。我一个。」铜钱在他指间翻了个面，边缘磨得发亮，他脚边搁着一只空水盆。他说这话时往你身后看了一眼，广场上其他人正低头散去。',
     opts: [
       { t: '侧身让开', res: '他笑了一声，走了。铜钱掉在地上，滚进石缝里，他没捡。',
         fx: (s) => { setFlag(s, 'pq_met'); log(s, 'deed', '裴七在广场上拦你，你侧身让开了。', 'peiqi'); } },
@@ -8769,7 +9755,7 @@ EVENTS.push(
     who: '裴七',
     cond: (s) => flagOf(s, 'pq_met') && !flagOf(s, 'pq_over'),
     title: '道比抽到裴七',
-    body: '大比的签筒转了一圈，你抽出裴七的名字。他也抽到你的，站在台上笑：「点到为止啊。」他握剑的手背上有旧伤，你知道那伤是怎么来的。',
+    body: '大比的签筒转了一圈，你抽出裴七的名字。他也抽到你的，站在台上笑：「点到为止啊。」他握剑的手背上有旧伤，你知道那伤是怎么来的。台上石面刚洒过水，脚印一会就干，裴七的剑鞘磕在腿上，响了一声。他脚边的签纸被风吹动，纸角沾了泥，他也没去捡。',
     opts: [
       { t: '全力出手（一年）', res: '你把他逼到台边，最后一下收住了。裁判看了很久，判你赢。裴七下台时没看你，肩膀在抖。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 5); setFlag(s, 'pq_over'); setFlag(s, 'pq_beat'); log(s, 'deed', '道比台上，你赢了裴七。最后一下收住了。', 'peiqi'); } },
@@ -8785,7 +9771,7 @@ EVENTS.push(
     who: '裴七',
     cond: (s) => flagOf(s, 'pq_over') && ensure(s).seen.e_pq2,
     title: '山门口的执事',
-    body: '裴七如今是外门执事，站在山门口查名册。他抬头看见你，把册子合上：「那年台上，你让了我没有？」',
+    body: '裴七如今是外门执事，站在山门口查名册。他抬头看见你，把册子合上：「那年台上，你让了我没有？」名册的封皮磨得发亮，他袖口缝着外门执事的灰边，指节有旧茧。问完，他把册子夹在腋下，眼睛没躲，等你开口。',
     opts: [
       { t: '说实话：没让', res: '他盯着你看了很久，忽然笑了：「我就说。那年我输得不冤。」他把册子递给你，「你的名字，我一直记在第一页。」',
         fx: (s) => { gainMerit(s, 8); ensure(s).wu += 1; log(s, 'deed', '裴七问你那年让没让。你说：没让。', 'peiqi'); } },
@@ -8803,7 +9789,7 @@ EVENTS.push(
     art: 'w_herb_girl.png',
     who: '采药丫头',
     title: '半篮药',
-    body: '采药的丫头蹲在石缝边，篮子只装了一半。她见你看她，把篮子往身后挪了挪，又挪回来：「你要是也缺，就分你两株。」',
+    body: '采药的丫头蹲在石缝边，篮子只装了一半。她见你看她，把篮子往身后挪了挪，又挪回来：「你要是也缺，就分你两株。」她的篮底垫着湿草，药根上还带着泥，手指被草汁染得发绿。石缝里长着一小丛药，叶背翻白，风一吹，穗子蹭在她袖口上。',
     opts: [
       { t: '分她一年，一起采（−1 年）', res: '你们采到日头偏西。她分药的时候手很稳，一株也没多拿。',
         fx: (s) => { spend(s, 1); addItem(s, 'herb', 2); log(s, 'deed', '你陪采药丫头采了半日药。她分药时一株也没多拿。'); } },
@@ -8817,7 +9803,7 @@ EVENTS.push(
     art: 'b_06.png',
     who: '剑修师姐',
     title: '磨剑的师姐',
-    body: '剑修师姐坐在石上磨剑，磨石已经凹下去一道槽。她没抬头：「借你的手用一下。按住剑脊，别让它动。」',
+    body: '剑修师姐坐在石上磨剑，磨石已经凹下去一道槽。她没抬头：「借你的手用一下。按住剑脊，别让它动。」磨石边的水有些浑，她指甲缝里嵌着石粉，剑脊上留着一道新磨的白痕。她握剑的手很稳，膝盖上垫着一块旧布，袖子挽起半截。',
     opts: [
       { t: '按住剑脊（一年）', res: '剑身很冷。你按了一个时辰，手心麻了。她收剑时说：「你手上没抖。」',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; gainMerit(s, 3); log(s, 'deed', '你替剑修师姐按住剑脊磨了一个时辰。她说：你手上没抖。'); } },
@@ -8831,9 +9817,9 @@ EVENTS.push(
     art: 'd_01.png',
     who: '魔道客',
     title: '问路的人',
-    body: '一个穿黑袍的站在山道岔口，问你：「往剑冢，走哪边？」他腰上挂的东西用布裹着，形状像剑，也像别的东西。',
+    body: '一个穿黑袍的站在山道岔口，问你：「往剑冢，走哪边？」他腰上挂的东西用布裹着，形状像剑，也像别的东西。他的靴子沾满干泥，腰间布包缠了三道麻绳，绳结压在铜扣下。他说话时手一直按着那包东西，眼睛却往你脚上的鞋扫了一眼。',
     opts: [
-      { t: '给他指错的路', res: '他道了谢，往反方向走了。你站在原地，听见布里有东西轻轻响了一声。',
+      { t: '给他指错的路', res: '他道了谢，往反方向走了。你站在原地，听见布里有东西响了一声。',
         fx: (s) => { ensure(s).wu += 1; karma(s, 1); log(s, 'evil', '你给一个魔道客指了错路。'); } },
       { t: '指对的路', res: '他点点头，走了两步又回头：「你人不错。可惜了。」',
         fx: (s) => { gainMerit(s, 3); log(s, 'deed', '你给山道上的魔道客指了对的路。'); } },
@@ -8847,7 +9833,7 @@ EVENTS.push(
     art: 'e_01.png',
     who: '山脚阿婆',
     title: '一碗热水',
-    body: '山脚阿婆在路边支了个小炉子，见你下山，舀了一碗热水递过来：「不要钱。上山的人，下来的时候都渴。」',
+    body: '山脚阿婆在路边支了个小炉子，见你下山，舀了一碗热水递过来：「不要钱。上山的人，下来的时候都渴。」炉膛里的柴噼啪响，锅沿缺了一块，她舀水时手腕上的旧布条晃了晃。碗底沉着一点锅灰，你端起来，热气扑在脸上，指头被烫得换了两下。',
     opts: [
       { t: '喝完，陪她坐一会儿', res: '她说她儿子也上山了，三十年了，没下来过。她说完就低头拨火，像在说别人家的事。',
         fx: (s) => { ensure(s).wu += 1; gainMerit(s, 2); log(s, 'deed', '你在山脚喝了一碗热水。阿婆的儿子上山三十年，没下来过。'); } },
@@ -8862,11 +9848,11 @@ EVENTS.push(
     art: 'b_09.png',
     who: '哑剑客',
     title: '不说话的人',
-    body: '哑剑客在石上刻字，刻得很慢。他刻完之后把石头转过来给你看：上面是三个字——「别学我」。',
+    body: '哑剑客在石上刻字，刻得很慢。他刻完之后把石头转过来给你看：上面是三个字——「别学我」。石面上落着一层白粉，他指尖被磨破，血混在粉里，刻痕的边缘很齐。他把刻刀收回袖里，抬手时袖口滑落，腕上有一道旧疤。他脚边还散着几粒石屑，最细的那撮被风扫到石缝里。他低头看了看自己手上的血，在裤腿上抹了一下，留下一个暗红的印。石上的字被他用袖子擦了擦，白粉落在脚边的草上。',
     opts: [
-      { t: '在石头背面刻一句', res: '你刻了「已经学了」。他看了很久，把石头揣进怀里，走了。',
+      { t: '在石头背面刻一句', res: '你刻了「已经学了」。他看了很久，把石头揣进怀里，走了。石头沉，他揣在怀里，衣襟鼓出一块。',
         fx: (s) => { ensure(s).wu += 1; gainMerit(s, 2); log(s, 'deed', '哑剑客刻下「别学我」。你在背面刻了「已经学了」。'); } },
-      { t: '把石头上的字磨掉', res: '你磨到天黑。石头平了，他坐在旁边看，一句话也没有。',
+      { t: '把石头上的字磨掉', res: '你磨到天黑。石头平了，他坐在旁边看，一句话也没有。磨石缺了一个角，指头被磨破了一层皮。',
         fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '你把哑剑客刻的字磨掉了。他看了一整晚，没说话。'); } },
     ],
   },
@@ -8876,7 +9862,7 @@ EVENTS.push(
     art: 'c_01.png',
     who: '青梧',
     title: '溪边的人',
-    body: '青梧坐在溪边洗药，袖子挽到肘上。「你走路的样子不对。」她没抬头，「右边那条腿，受过伤吧。」',
+    body: '青梧坐在溪边洗药，袖子挽到肘上。「你走路的样子不对。」她没抬头，「右边那条腿，受过伤吧。」她手边搁着一只竹筛，筛里摊着湿药，指缝里全是绿汁，溪水冲过石头。她说完，把手里那株药翻了个面，指甲在根上掐了一下。',
     opts: [
       { t: '坐下，让她看看（一年）', res: '她按了按你的脚踝，说：「骨头长歪了一点。不碍事，但你得知道。」她给了你一小包药。',
         fx: (s) => { spend(s, 1); addItem(s, 'herb', 2); ensure(s).wu += 1; log(s, 'bond', '青梧在溪边看出你腿上有旧伤，给了你一小包药。', 'qingwu'); } },
@@ -8890,11 +9876,11 @@ EVENTS.push(
     art: 'c_07.png',
     who: '赭衣刀客',
     title: '赌一把刀',
-    body: '赭衣刀客把刀横在膝上，赌你：「一刀。你赢了，这刀归你；输了，你身上那张兽皮归我。」',
+    body: '赭衣刀客把刀横在膝上，赌你：「一刀。你赢了，这刀归你；输了，你身上那张兽皮归我。」刀客的刀鞘缠着旧麻绳，鞘口裂了一道，刀刃上有一道发暗的缺口。他手边摆着一只粗陶碗，碗底剩一点酒，花生壳落了一地。他抬脚把碗往旁边挪了挪，露出压在碗底的一小叠纸牌，牌角起毛，背面画着刀痕。山道上没有什么人，只有远处传来挑水桶的响声。他膝盖上摊着一块油布，布角压着几粒碎壳。',
     opts: [
-      { t: '赌（一年）', res: '刀很快，你只看见一道白光。他没砍你，刀背停在你肩上：「兽皮留下。」',
+      { t: '赌（一年）', res: '刀很快，你只看见一道白光。他没砍你，刀背停在你肩上：「兽皮留下。」你解下兽皮递过去，他接过来抖了抖，挂在刀鞘上。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 1; if (s.life.bag.hide > 0) { takeItem(s, 'hide', 1); log(s, 'deed', '你和赭衣刀客赌了一刀，输了一张兽皮。'); } else { log(s, 'deed', '你和赭衣刀客赌了一刀。身上没钱，他摆摆手让你走。'); } } },
-      { t: '不赌，问他刀从哪来', res: '「捡的。」他把刀收回鞘里，「捡的东西，赌输了也不心疼。」',
+      { t: '不赌，问他刀从哪来', res: '「捡的。」他把刀收回鞘里，「捡的东西，赌输了也不心疼。」他说完把碗里的残酒泼在地上，起身让开半边路。',
         fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '赭衣刀客说，刀是捡来的。'); } },
     ],
   },
@@ -8904,11 +9890,11 @@ EVENTS.push(
     art: 'c_08.png',
     who: '书斋女子',
     title: '残卷',
-    body: '书斋女子摊开一页残卷，边角被虫蛀过。「少了一行。」她说，「你抄过类似的吗？」',
+    body: '书斋女子摊开一页残卷，边角被虫蛀过。「少了一行。」她说，「你抄过类似的吗？」残卷摊在桌上，纸页发脆，蛀洞边上沾着细粉，她的手指压着镇纸。她把残卷往你这边转了一点，缺字的地方空着一小截，纸色比别处浅。案头摆着一只缺了盖的墨盒，墨块上刻着小字，边上压着半片裁纸刀。她说话时袖子扫过桌角，把一页抄纸带到了地上。',
     opts: [
-      { t: '陪她补这一页（一年）', res: '你们补到天亮。补上的那一行是她自己写的，笔迹和原卷接得上。',
+      { t: '陪她补这一页（一年）', res: '你们补到天亮。补上的那一行是她自己写的，笔迹和原卷接得上。她把笔搁下，指头在缺字处按了按，才把卷子卷起来。',
         fx: (s) => { spend(s, 1); ensure(s).wu += 2; gainMerit(s, 3); log(s, 'deed', '你陪书斋女子补了一页残卷。补上的那一行是她写的。'); } },
-      { t: '说抄过，但记不清了', res: '她点点头，把残卷收起来。「记不清也好。记清了，反而睡不着。」',
+      { t: '说抄过，但记不清了', res: '她点点头，把残卷收起来。「记不清也好。记清了，反而睡不着。」她吹灭了灯，屋里只剩窗外一点白。',
         fx: (s) => { ensure(s).wu += 1; log(s, 'omen', '书斋女子问你抄没抄过那页残卷。你说记不清了。'); } },
     ],
   },
@@ -8918,7 +9904,7 @@ EVENTS.push(
     art: 'b_10.png',
     who: '阵修师姐',
     title: '缺一块骨',
-    body: '阵修师姐蹲在地上摆阵，摆到一半停住了。「少一块兽骨。」她抬头，「你身上有吗？我拿符换。」',
+    body: '阵修师姐蹲在地上摆阵，摆到一半停住了。「少一块兽骨。」她抬头，「你身上有吗？我拿符换。」她面前用木片和石子摆了半个阵，阵眼空着，手指沾着朱砂。石缝里还嵌着两块兽骨，边角磨得发白，她的手按在阵眼旁。',
     opts: [
       { t: '给她一块兽骨（−1 骨）', cond: (s) => hasItem(s, 'bone', 1), res: '她把兽骨嵌进阵眼，阵亮了半息。「成了。」她塞给你一张符，「别嫌少。」',
         fx: (s) => { takeItem(s, 'bone', 1); addItem(s, 'charm', 1); log(s, 'deed', '你给阵修师姐一块兽骨，她回你一张符。'); } },
@@ -8940,7 +9926,7 @@ EVENTS.push(
     scenes: ['library', 'library-in', 'map'],
     ageMin: 20,
     title: '废纸堆的最底下',
-    body: '藏经阁清点，废纸堆要拿去烧。你帮着搬，最底下一页纸比别的都旧。上面的字没人认得——可笔锋收尾的那一下，和你抄过的某一卷一模一样。',
+    body: '藏经阁清点，废纸堆要拿去烧。你帮着搬，最底下一页纸比别的都旧。上面的字没人认得——可笔锋收尾的那一下，和你抄过的某一卷一模一样。那页纸边角发脆，墨色发灰，纸背上透出几道旧水痕。你把它翻过来，手指在收尾那一笔上停住，指腹沾了一点黑。',
     opts: [
       { t: '把那页纸收进袖子', res: '你没想为什么。回到屋里，把纸压在枕头底下。夜里你总觉得它在那儿。',
         fx: (s) => { setFlag(s, 'hc_keep'); ensure(s).wu += 1; log(s, 'omen', '你在藏经阁的废纸堆里抽走了一页没人认得的旧纸。'); } },
@@ -8954,7 +9940,7 @@ EVENTS.push(
     ageMin: 24,
     cond: (s) => (flagOf(s, 'hc_keep') || flagOf(s, 'hc_given')) && !flagOf(s, 'hc_seek') && !flagOf(s, 'hc_end'),
     title: '字在梦里排成了句子',
-    body: '连着几夜，同一个梦：山雾里有一道门，门上的字你认得一半。醒来那半句还烫在耳朵里，像有人在很远的地方等你接话。',
+    body: '连着几夜，同一个梦：山雾里有一道门，门上的字你认得一半。醒来那半句还烫在耳朵里，像有人在很远的地方等你接话。醒来时窗纸还黑，门外有人扫院子，竹帚刮在石板上，一下一下。你坐起身，把梦里那半句默念了一遍，嘴边发干，话到一半就断了。',
     opts: [
       { t: '按梦里那道门去找', res: '你把梦里的路标成了一幅图。图上全是后山，雾最深的那一处。',
         fx: (s) => { setFlag(s, 'hc_seek'); ensure(s).wu += 2; log(s, 'omen', '你开始按梦里的字，找后山那道门。'); } },
@@ -8968,7 +9954,7 @@ EVENTS.push(
     ageMin: 28,
     cond: (s) => flagOf(s, 'hc_seek'),
     title: '雾里那道门',
-    body: '雾散开一线，就一线。你看见石壁上一道门的轮廓，门缝里封着的不是土，是干透的苔。里面有人坐过——坐到成了墙的一部分。',
+    body: '雾散开一线，就一线。你看见石壁上一道门的轮廓，门缝里封着的不是土，是干透的苔。里面有人坐过——坐到成了墙的一部分。门缝里的干苔一碰就碎，石壁上落着细灰，底下的石阶被什么磨得发亮。你往前半步，鞋尖碰到门槛，门里透出一股很淡的凉气。',
     opts: [
       { t: '推门进去（一年）', res: '石室里没有尸骨，只有一层壳，和满墙的字。你把那些字看了一整年。出来时雾还是那场雾，你不是原来的你了。',
         fx: (s) => { spend(s, 1); const l = ensure(s);
@@ -8988,7 +9974,7 @@ EVENTS.push(
     ageMin: 30,
     cond: (s) => realmIndex(s) >= 1,
     title: '不属于宗门的旧山门',
-    body: '迷雾退开的时候，你看见一座山门。匾上的字被凿掉了，台阶却扫得很干净——这荒山里，是谁在扫？',
+    body: '迷雾退开的时候，你看见一座山门。匾上的字被凿掉了，台阶却扫得很干净——这荒山里，是谁在扫？石阶缝里长着草，草叶被露水压弯，山门的门柱上攀着干了的藤。你侧耳听了听，风里没有扫帚声，台阶上的湿痕却刚扫过。',
     opts: [
       { t: '上去看（一年）', res: '门后的院子只有一口井，井边晾着一双草鞋。你喝了一瓢井水，替他把草鞋挪到檐下。下山路上，你走路的姿势变了——说不上哪里变了。',
         fx: (s) => { spend(s, 1); const l = ensure(s); l.relicAtk = (l.relicAtk || 0) + 0.08; l.wu += 2; log(s, 'deed', '你在雾里进过一座不属于宗门的旧山门，喝了一瓢井水。'); } },
@@ -9014,7 +10000,7 @@ EVENTS.push(
     },
     title: '结契后的第一场雪',
     opts: [
-      { t: '就这么坐一下午', res: '水添了三回。谁也没说话，谁也没觉得需要说。',
+      { t: '就这么坐一下午', res: '水添了三回。两个人坐着，谁也没再起身。',
         fx: (s) => { spend(s, 1); const l = ensure(s); const f = l.folk.find((x) => x.id === l.daoLv); if (f) f.bond = Math.min(8, (f.bond || 0) + 3); l.span += 1; log(s, 'bond', '结契后第一场雪，你和道侣坐了一下午。这一年过得慢，也过得值。'); } },
       { t: '起身把雪扫了', res: '你扫出院子一条路。那人站在檐下看，等你扫完才说：「明年我来。」',
         fx: (s) => { const l = ensure(s); const f = l.folk.find((x) => x.id === l.daoLv); if (f) f.bond = Math.min(8, (f.bond || 0) + 2); l.wu += 1; log(s, 'bond', '雪天你扫了院子。道侣说，明年来扫。'); } },
@@ -9507,7 +10493,12 @@ export function addFavor(state, id, n) {
   const l = ensure(state);
   const p = personOf(state, id);
   const before = p.favor;
-  p.favor = Math.max(0, Math.min(100, before + n));
+  let add = Number(n) || 0;
+  if (add > 0) {
+    const mul = fates.favorMul(state);
+    if (mul !== 1) add = Math.max(1, Math.round(add * mul));
+  }
+  p.favor = Math.max(0, Math.min(100, before + add));
   if (p.favor > 0) {
     p.met = true; l.met[id] = 1;
     // 预览跑的是副本，命簿却是跨世存进 localStorage 的真账：
@@ -9586,13 +10577,21 @@ export function giveGift(state, id, item) {
   const p = personOf(state, id);
   const d = personDefOf(state, id);
   if (isGone(l, id)) return { ok: false, text: '他人已不在山上。' };
-  if (!hasItem(state, item, 1)) return { ok: false, text: '你手上没有这个。' };
+  // G-03：炼出来的有名字丹符也在 l.items 里，同样能当礼送。
+  const named = !!(l.items && (l.items[item] || 0) > 0);
+  if (!hasItem(state, item, 1) && !named) return { ok: false, text: '你手上没有这个。' };
   if (p.giftYear !== l.year) { p.giftYear = l.year; p.gifts = 0; }
   if (p.gifts >= GIFT_PER_YEAR) return { ok: false, text: '他今天已经收了三回，摆手说够了。' };
 
-  takeItem(state, item, 1);
-  const liked = (d.like || []).includes(item);
-  const hated = (d.hate || []).includes(item);
+  if (hasItem(state, item, 1)) takeItem(state, item, 1);
+  else {
+    l.items[item] -= 1;
+    if (l.items[item] <= 0) delete l.items[item];
+  }
+  // 有名字的丹按「丹」算喜欢，符按「符」算；人物数据里的 like 是粗类键。
+  const alias = item.startsWith('p_') ? 'pill' : (/^(t_|c_)/.test(item) ? 'charm' : item);
+  const liked = (d.like || []).includes(item) || (d.like || []).includes(alias);
+  const hated = (d.hate || []).includes(item) || (d.hate || []).includes(alias);
   const delta = liked ? 6 : hated ? -5 : 1;
   const before = p.favor;
   addFavor(state, id, delta);
@@ -9600,7 +10599,9 @@ export function giveGift(state, id, item) {
   p.met = true;
   l.met[id] = 1;
   const text = (d.gift || {})[liked ? 'like' : hated ? 'hate' : 'ok'] || '他收下了。';
-  const itemName = (ITEMS[item] || {}).name || item;
+  const itemName = (ITEMS[item] || {}).name
+    || RECIPE_OUTPUT_NAMES[item]
+    || (alias === 'pill' ? '丹' : alias === 'charm' ? '符' : item);
   log(state, 'bond', `你送了${d.name}一件${itemName}。${text}`, id);
 
   // 第一次交心，他会回一件东西：不是刷出来的，是记你这一程
@@ -9807,7 +10808,7 @@ export const YEAR_POOL = [
         return ['得残章 · 攻 +12% · 气血上限 +6', '残章只剩三行。你把它记住了，纸就散了。'];
       }
       l.wu += 1 * flow;
-      log(s, 'deed', `你在洞里坐了${flow > 1 ? `${flow} 年` : '一年'}。什么都没发生，但你知道有些东西变了。`);
+      log(s, 'deed', `你在洞里坐了${flow > 1 ? `${flow} 年` : '一年'}。出来时，鞋底长的青苔蹭在门槛上。`);
       return [`悟 +${flow}`, '什么都没发生。这是最好的一年。'];
     },
   },
@@ -10028,10 +11029,7 @@ export const YEAR_POOL = [
    * 它们不是新面板，是「这一年你拿它做了什么」。 ---- */
   {
     id: 'sell_dan', live: true,
-    when: (s) => {
-      const l = ensure(s);
-      return !!(l.craft && l.craft.paths && l.craft.paths.dan) && pillStock(s) > 0;
-    },
+    when: (s) => hasDanAccess(s) && pillStock(s) > 0,
     text: (s) => ({
       // 牌面写几颗，就卖几颗：熟手两枚、生手一枚，和 sellPills 用同一个数
       t: `去山下卖 ${sellPillCount(s)} 颗丹`,
@@ -10212,6 +11210,230 @@ export function pickYear(state, id, flow = 1) {
   return { lines, heal: !!c.heal };
 }
 
+/* ============================== 年度行动（G-01） ==============================
+ * 底栏六种真行动：静修 / 游历 / 访友 / 营生 / 探秘境 / 休养。
+ * 每种最多三个选项，选项定义在 data_actions.js；这里只管：
+ *   1) 按当前局面过滤并给出最多三个可选项（含「写清结果」的预览）
+ *   2) 结算这一年：先走一岁（spend），再执行选项的 run
+ *   3) 按前后差值汇总「做了什么 / 得到什么 / 付了什么」——不靠文案猜账
+ * 失败只损失资源 / 伤 / 光阴，不清空进度、不重置这一世。 */
+
+function actionPersonName(state, id) {
+  const l = ensure(state);
+  const base = personDef(id);
+  if (base) return base.name;
+  const f = (l.folk || []).find((x) => x && x.id === id);
+  if (f && f.name) return f.name;
+  const c = Object.values(state.cast || {}).find((x) => x && x.id === id);
+  if (c && c.name) return c.name;
+  return id;
+}
+
+function actionVisitLine(state, id) {
+  const d = personDefOf(state, id);
+  const p = personOf(state, id);
+  return (d.lines || {})[lineIndex(p.favor)] || '他说了句什么，风把它吹散了。';
+}
+
+function actionAnyPerson(state) {
+  const l = ensure(state);
+  return PEOPLE_ORDER.find((id) => !isGone(l, id)) || null;
+}
+
+function actionSnapshot(state) {
+  const l = ensure(state);
+  const fav = {};
+  for (const [id, p] of Object.entries(l.people || {})) fav[id] = Number(p.favor) || 0;
+  const folk = {};
+  for (const f of l.folk || []) if (f && f.id) folk[f.id] = Number(f.bond) || 0;
+  const namedPills = Object.values(l.items || {}).reduce((a, n) => a + (Number(n) || 0), 0);
+  return {
+    span: l.span,
+    lingshi: l.lingshi || 0,
+    wu: l.wu || 0,
+    karma: l.karma || 0,
+    merit: Number(state.merit) || 0,
+    swordIntent: l.swordIntent || 0,
+    bag: { ...(l.bag || {}) },
+    namedPills,
+    wounds: (l.wounds || []).map((w) => (w && w.name) || '').filter(Boolean),
+    fav,
+    folk,
+  };
+}
+
+function actionDiff(before, after, state) {
+  const got = [];
+  const paid = [];
+  // 增减都归位：变多写「得到」，变少写「付出」，不把负数混进得到里。
+  const change = (label, n, unit = '') => {
+    if (!Number.isFinite(n) || !n) return;
+    if (n > 0) got.push(`${label} +${n}${unit}`);
+    else paid.push(`${label} -${Math.abs(n)}${unit}`);
+  };
+  change('寿元上限', after.span - before.span, ' 年');
+  const dKarma = after.karma - before.karma;
+  if (dKarma > 0) paid.push(`业力 +${dKarma}`);
+  else if (dKarma < 0) got.push(`业力 -${Math.abs(dKarma)}`);
+  change('道行', after.merit - before.merit);
+  change('悟', after.wu - before.wu);
+  change('灵石', after.lingshi - before.lingshi);
+  change('剑意', after.swordIntent - before.swordIntent);
+  change('丹', after.namedPills - before.namedPills);
+  const bagKeys = new Set([...Object.keys(before.bag), ...Object.keys(after.bag)]);
+  for (const k of bagKeys) {
+    if (k === 'sword') continue;
+    const d = (Number(after.bag[k]) || 0) - (Number(before.bag[k]) || 0);
+    if (d) change((ITEMS[k] || {}).name || k, d);
+  }
+  const favKeys = new Set([...Object.keys(before.fav), ...Object.keys(after.fav)]);
+  for (const id of favKeys) {
+    const d = (after.fav[id] || 0) - (before.fav[id] || 0);
+    if (d) change(`${actionPersonName(state, id)} 亲疏`, d);
+  }
+  const folkKeys = new Set([...Object.keys(before.folk), ...Object.keys(after.folk)]);
+  for (const id of folkKeys) {
+    const d = (after.folk[id] || 0) - (before.folk[id] || 0);
+    if (d) change(`${actionPersonName(state, id)} 人情`, d);
+  }
+  const count = (arr) => arr.reduce((m, n) => { m[n] = (m[n] || 0) + 1; return m; }, {});
+  const bW = count(before.wounds);
+  const aW = count(after.wounds);
+  for (const n of Object.keys(aW)) {
+    if ((aW[n] || 0) > (bW[n] || 0)) paid.push(`受伤：${n}`);
+  }
+  for (const n of Object.keys(bW)) {
+    if ((bW[n] || 0) > (aW[n] || 0)) got.push(`养好旧伤：${n}`);
+  }
+  return { got, paid };
+}
+
+const ACTION_API = {
+  ensure, spend, addItem, addLingshi, addFavor, addWound, healWound, eatPill,
+  gainMerit, log, realmIndex, personDefOf, personOf, favorOf, isGone,
+  mindTarget, knownPerson, anyPerson: actionAnyPerson, doTogether, mindReady,
+  partyOf, partyMood, partyPower, sellPills, sellPillCount, pillStock,
+  bestPillQuality, swordRankOf, visitLine: actionVisitLine, hasDanAccess,
+};
+
+/** 首年默认推荐：先测灵根，或出门游历。 */
+export function recommendedAction(state) {
+  const l = ensure(state);
+  const hasSpirit = !!(state.spirit && state.spirit.purity);
+  if (!hasSpirit) return { id: 'travel', label: '测灵根 / 游历', hint: '先去广场测灵根；也可以先出门游历一年。' };
+  if (l.year <= START_YEAR + 1) return { id: 'travel', label: '游历', hint: '头一年先出门走走，见闻和机缘都在路上。' };
+  return null;
+}
+
+/** 某项年度行动当前可选的 1–3 个选项；每个选项带写清结果的 preview。 */
+export function actionOptions(state, actionId) {
+  const action = ANNUAL_ACTIONS[actionId];
+  if (!action) return [];
+  ensure(state);
+  const flow = yearFlowOf(state);
+  const ctx = { state, flow, api: ACTION_API };
+  const list = [];
+  for (const o of action.options || []) {
+    let ok = true;
+    try {
+      if (o.when && !o.when(ctx)) ok = false;
+    } catch { ok = false; }
+    if (!ok) continue;
+    let preview = '';
+    try {
+      preview = typeof o.preview === 'function' ? o.preview(ctx) : (o.preview || '');
+    } catch { preview = ''; }
+    list.push({
+      id: o.id,
+      actionId,
+      label: o.label,
+      order: o.order === undefined ? 50 : o.order,
+      preview: preview || `耗 ${flow} 年 · 结果看当时情形`,
+      entry: o.entry || null,
+    });
+  }
+  list.sort((a, b) => a.order - b.order);
+  return list.slice(0, 3).map(({ order, ...rest }) => rest);
+}
+
+/** 底栏六种年度行动的当前状态（给 UI 画按钮）。 */
+export function actionList(state) {
+  ensure(state);
+  const rec = recommendedAction(state);
+  return ANNUAL_ACTION_ORDER.map((id) => {
+    const a = ANNUAL_ACTIONS[id];
+    const options = actionOptions(state, id);
+    return {
+      id: a.id, name: a.name, glyph: a.glyph, sub: a.sub, desc: a.desc,
+      cost: a.cost, reward: a.reward, risk: a.risk, pool: a.pool,
+      options: options.length,
+      recommended: !!(rec && rec.id === id),
+      recommendHint: rec && rec.id === id ? rec.hint : '',
+    };
+  });
+}
+
+/** 结算一项年度行动。返回 { ok, did, got, paid, lines, heal, eventPool, entry? }。 */
+export function resolveAction(state, actionId, optionId, opts = {}) {
+  const action = ANNUAL_ACTIONS[actionId];
+  if (!action) return { ok: false, error: '没有这一项年度行动。' };
+  const available = actionOptions(state, actionId);
+  const shown = available.find((o) => o.id === optionId);
+  const def = (action.options || []).find((o) => o.id === optionId);
+  if (!shown || !def) return { ok: false, error: '这件事眼下做不成。' };
+  const l = ensure(state);
+  if (def.entry) {
+    return {
+      ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+      entry: def.entry, noYear: true,
+      did: `你朝${def.entry.label || shown.label}走去。`,
+      got: [], paid: [], lines: [], heal: null, eventPool: null,
+    };
+  }
+  const flow = yearFlowOf(state);
+  const yearBefore = l.year;
+  if (!opts.free) spend(state, 1);
+  let totalYears = l.year - yearBefore;
+  if (isDead(state)) {
+    return {
+      ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+      did: '寿元走到头了。', got: [], paid: totalYears > 0 ? [`寿元 -${totalYears} 年`] : [],
+      lines: ['这一年，是最后一格。'], heal: null, eventPool: action.eventPool || null, dead: true,
+    };
+  }
+  const before = actionSnapshot(state);
+  let out = {};
+  // G-05 苦修者：静修行动所得道行 +25%；其它行动原样。只包 api，不改数据文件。
+  const api = actionId === 'seclude' && fates.secludeMul(state) !== 1
+    ? { ...ACTION_API, gainMerit: (s, n) => gainMerit(s, n * fates.secludeMul(s)) }
+    : ACTION_API;
+  try {
+    out = def.run({ state, flow, api, opts }) || {};
+  } catch (err) {
+    console.warn('year action failed', err);
+    out = { did: `${shown.label}这件事没做成。`, lines: ['半途出了岔子，但人还在。'] };
+  }
+  const after = actionSnapshot(state);
+  const diff = actionDiff(before, after, state);
+  const merge = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+  const got = merge(diff.got, out.gain);
+  const paid = merge(diff.paid, out.cost);
+  totalYears = l.year - yearBefore;
+  if (totalYears > 0) paid.unshift(`寿元 -${totalYears} 年`);
+  const res = {
+    ok: true, actionId, optionId, optionLabel: shown.label, actionName: action.name,
+    did: out.did || `你花一年做了「${shown.label}」。`,
+    got, paid, lines: out.lines || [], heal: out.heal || null,
+    tone: out.tone || '', eventPool: out.eventPool ?? (action.eventPool || null),
+    dead: false,
+  };
+  if (!opts.noDuel && !isDead(state)) {
+    const offer = duelOfferForAction(state, actionId, optionId);
+    if (offer) res.duel = offer;
+  }
+  return res;
+}
+
 /* =============================== 下一步 ===============================
  * 底栏那一行不是装饰：它得回答「现在最该去哪儿」。
  * 按"会失去的东西"排优先级：会过期的 > 能到手的 > 主线 > 长线。
@@ -10305,7 +11527,7 @@ export function nextStep(state) {
     // 这一句以前把人指去渡劫台。那一刻台上要么说「还差一点」，要么一道雷把这世结算掉——
     // 而卡着人的其实是日子不够。能添日子的只有那几笔：丹、道侣那句没问出口的「借几年」、旧伤的药。
     if (left <= nx.cost) {
-      const way = (l.bag || {}).pill > 0 ? '丹还有一颗没吃'
+      const way = pillStock(state) > 0 ? '丹还有一颗没吃'
         : l.daoLv ? '道侣那里有一句「借几年」还没问出口' : '寿元得从日子外头借了';
       return go('余寿不够闭这一关', `破 ${nx.name} 要 ${nx.cost} 年，你只剩 ${left} 年 · ${way}`, { panel: 'bio' }, true);
     }
@@ -10314,13 +11536,14 @@ export function nextStep(state) {
   }
 
   // 4.5 开局那几步挪到这里：手艺 → 剑 → 信物 → 一炉丹。
-  // 它们在指引最前面待了很久，结果玩家只要没进过藏经阁，
-  // 底栏几千年都是同一句「去藏经阁学一门手艺」，把破境、渡劫、心事全盖住了
-  // （200 世模拟里 15274 次全是这一句）。这四件确实该做，但不该比眼下真正卡着的那道门优先。
-  if (!Object.keys((l.craft || {}).paths || {}).length) return go('去藏经阁学一门手艺', '炼丹 / 制符 / 阵法 选一门', { panel: 'library' });
+  // G-12：新法（G-03 丹道/制符）不靠旧师承，指引统一指向炼丹房；
+  // 旧师承只作旧法保留，不再拦着新玩家去学手艺。
+  const oldPaths = Object.keys((l.craft || {}).paths || {}).length;
+  const alchDone = !!(l.alchemy && (l.alchemy.crafts || 0) > 0);
+  if (!oldPaths && !alchDone) return go('去炼丹房学一门手艺', '丹道 / 制符 · 选方投料看火候（新法不需师承）', { panel: 'alchemy' });
   if (!done.sword) return go('去剑冢拔一剑', '剑决定后面怎么走', { panel: 'sword' });
   if (!done.realm) return go('去后山秘境找信物', '门后九格，三年一次', { panel: 'realm' });
-  if (!done.alchemy) return go('去丹房炼一炉', '两株药、三把火、三年', { panel: 'alchemy' });
+  if (!done.alchemy) return go('去丹房炼一炉', '选一张方子，投料，看火候', { panel: 'alchemy' });
 
   // 5 甲子开窗：一甲子就这一回
   const jz = jiaziInfo(state);
@@ -10363,7 +11586,7 @@ export function nextStep(state) {
     if (offer) {
       const who = offer.party ? partyNames(state, offer).join('、')
         : offer.npc ? (NPCS[offer.npc] || {}).name : '有人';
-      return go(`去${SCENE_LABEL[offer.scene] || '山里'}走走`, `${who}像是有话要说 · ${offer.title}`,
+      return go(`去${SCENE_LABEL[offer.scene] || '山里'}走走`, `${who}有话说 · ${offer.title}`,
         { scene: offer.scene });
     }
   }

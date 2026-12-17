@@ -1,0 +1,4217 @@
+{
+  "task": "A-22 存档兼容矩阵",
+  "baseline": "deliver/K-19V @ 8923f25",
+  "script": "deliver/A-22/audit-save-matrix.mjs",
+  "fixtures": [
+    "fixture-01-earliest.json",
+    "fixture-02-ledger-no-codex.json",
+    "fixture-03-old-craft-fate.json",
+    "fixture-04-old-fu-progress.json",
+    "fixture-05-pre-g01.json",
+    "fixture-06-pre-g10.json"
+  ],
+  "fixedNow": 1790000000000,
+  "summary": {
+    "fixtures": 6,
+    "actionsPerFixture": 3,
+    "cells": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "fixtureResults": [
+    {
+      "fixture": "fixture-01-earliest.json",
+      "id": "01-earliest",
+      "era": "① 最早期（无 saveVersion）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "18/18",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "12/12",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "12/12",
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "fixture-02-ledger-no-codex.json",
+      "id": "02-ledger-no-codex",
+      "era": "② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "15/15",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "8/8",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "8/8",
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "fixture-03-old-craft-fate.json",
+      "id": "03-old-craft-fate",
+      "era": "③ 有旧师承（craft/fateBank/fateUnlocked/契约）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "27/27",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "27/27",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "27/27",
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "fixture-04-old-fu-progress.json",
+      "id": "04-old-fu-progress",
+      "era": "④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "16/16",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "15/15",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "15/15",
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "fixture-05-pre-g01.json",
+      "id": "05-pre-g01",
+      "era": "⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "11/11",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "10/10",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "10/10",
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "fixture-06-pre-g10.json",
+      "id": "06-pre-g10",
+      "era": "⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）",
+      "cells": [
+        {
+          "action": "load",
+          "pass": true,
+          "checks": "25/25",
+          "errors": 0
+        },
+        {
+          "action": "settle",
+          "pass": true,
+          "checks": "24/24",
+          "errors": 0
+        },
+        {
+          "action": "reload",
+          "pass": true,
+          "checks": "24/24",
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "01-earliest",
+      "era": "① 最早期（无 saveVersion）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 153,
+        "changed": 0,
+        "lost": 0,
+        "expanded": 1,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 240,
+        "groups": {
+          "life.rival": 14,
+          "life.sideYear": 1,
+          "life.sideTurn": 1,
+          "life.sideN": 1,
+          "life.alchemy": 6,
+          "life.shijing": 12,
+          "life.fateCard": 1,
+          "life.fateOffers": 1,
+          "life.fatePickedAt": 1,
+          "life.fateCardSkipped": 1,
+          "life.fateBank": 1,
+          "life.fateBaseBank": 1,
+          "life.fateSpent": 1,
+          "life.fateSeen": 1,
+          "life.fateUnlocked": 1,
+          "life.fateActs": 1,
+          "life.fateLast": 1,
+          "life.seed": 1,
+          "life.worldReady": 1,
+          "life.folk[]": 105,
+          "life.debts[]": 12,
+          "life.clues": 1,
+          "life.rumors[]": 6,
+          "life.jiaziLog": 1,
+          "life.jiaziOffset": 1,
+          "life.jiaziKnown": 1,
+          "life.tickYear": 1,
+          "life.rumorYear": 1,
+          "life.mount": 1,
+          "life.daoLv": 1,
+          "life.ledger": 1,
+          "life.ledgerDone": 1,
+          "life.ledgerLost": 1,
+          "life.duel": 7,
+          "life.people": 21,
+          "life.party": 3,
+          "life.pairEase": 1,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.lastShuang": 1,
+          "life.craft": 8,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10,
+          "saveVersion": 1
+        },
+        "examples": [
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.sideYear",
+          "life.sideTurn",
+          "life.sideN",
+          "life.alchemy.crafts",
+          "life.alchemy.byLine.dan",
+          "life.alchemy.byLine.fu",
+          "life.alchemy.made",
+          "life.alchemy.failed",
+          "life.alchemy.tries",
+          "life.shijing.runs",
+          "life.shijing.cleared",
+          "life.shijing.tokens",
+          "life.shijing.lamps",
+          "life.shijing.demons",
+          "life.shijing.swords",
+          "life.shijing.arrays"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.save.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [],
+        "lost": []
+      },
+      "codexNewAtLoad": 1,
+      "codexNewAtLoadNames": [
+        "g3_product:p_huiqi"
+      ],
+      "achNewAtLoad": 8,
+      "achNewAtLoadNames": [
+        "root",
+        "first_event",
+        "first_year",
+        "sword",
+        "pill",
+        "way",
+        "age20",
+        "age30"
+      ],
+      "trialRes": {
+        "bonus": 0,
+        "grants": []
+      },
+      "legacy": {
+        "year": 36,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 2,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": null,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 0,
+          "totalYears": null
+        },
+        "codexTotals": {
+          "got": 0,
+          "all": 244,
+          "baseGot": 0,
+          "baseAll": 244,
+          "baseDedupGot": 0,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 1,
+          "combinedAll": 317,
+          "dedupGot": 1,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "first_event",
+          "first_year",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 0,
+          "finished": 0,
+          "totalYears": 0,
+          "bestYear": 36,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "01-earliest",
+      "era": "① 最早期（无 saveVersion）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 17,
+        "events": 16,
+        "eventFails": 0,
+        "steps": 17,
+        "startYear": 36,
+        "endYear": 79,
+        "actionLog": [
+          "seclude/copy@37→37",
+          "travel/courier@40→40",
+          "visit/visit@43→43",
+          "work/teach@46→46",
+          "explore/herb@48→48",
+          "rest/recover@50→50",
+          "seclude/copy@52→52",
+          "travel/courier@55→55",
+          "visit/letter@57→57",
+          "work/errand@60→60",
+          "explore/sword_drill@63→63",
+          "rest/recover@65→65"
+        ]
+      },
+      "death": {
+        "kind": "none",
+        "key": null,
+        "title": ""
+      },
+      "relic": {
+        "year": 79,
+        "rank": "练气",
+        "realm": 0,
+        "ending": null,
+        "fates": {
+          "key": "",
+          "seen": {},
+          "unlocked": {},
+          "bank": 1,
+          "earned": 1,
+          "last": ""
+        },
+        "ledger": {
+          "due": 0,
+          "done": 3,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 0
+          },
+          "names": []
+        }
+      },
+      "legacy": {
+        "year": 79,
+        "span": 78,
+        "doneFu": false,
+        "bagCharm": 5,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_boy_step_carry",
+          "lg_coal_sun_give",
+          "lg_rub_old_rub"
+        ],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 1,
+          "totalYears": 79
+        },
+        "codexTotals": {
+          "got": 2,
+          "all": 244,
+          "baseGot": 2,
+          "baseAll": 244,
+          "baseDedupGot": 1,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 3,
+          "combinedAll": 317,
+          "dedupGot": 2,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 79,
+          "bestYear": 79,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "01-earliest",
+      "era": "① 最早期（无 saveVersion）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 79,
+        "span": 78,
+        "doneFu": false,
+        "bagCharm": 5,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_boy_step_carry",
+          "lg_coal_sun_give",
+          "lg_rub_old_rub"
+        ],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 1,
+          "totalYears": 79
+        },
+        "codexTotals": {
+          "got": 2,
+          "all": 244,
+          "baseGot": 2,
+          "baseAll": 244,
+          "baseDedupGot": 1,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 3,
+          "combinedAll": 317,
+          "dedupGot": 2,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 79,
+          "bestYear": 79,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "02-ledger-no-codex",
+      "era": "② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 175,
+        "changed": 1,
+        "lost": 0,
+        "expanded": 2,
+        "changedList": [
+          {
+            "path": "saveVersion",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          },
+          {
+            "path": "life.people",
+            "from": {}
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 238,
+        "groups": {
+          "life.ledger[]": 6,
+          "life.rival": 14,
+          "life.people": 21,
+          "life.sideYear": 1,
+          "life.sideTurn": 1,
+          "life.sideN": 1,
+          "life.alchemy": 6,
+          "life.shijing": 12,
+          "life.fateCard": 1,
+          "life.fateOffers": 1,
+          "life.fatePickedAt": 1,
+          "life.fateCardSkipped": 1,
+          "life.fateBank": 1,
+          "life.fateBaseBank": 1,
+          "life.fateSpent": 1,
+          "life.fateSeen": 1,
+          "life.fateUnlocked": 1,
+          "life.fateActs": 1,
+          "life.fateLast": 1,
+          "life.seed": 1,
+          "life.worldReady": 1,
+          "life.folk[]": 105,
+          "life.debts[]": 12,
+          "life.clues": 1,
+          "life.rumors[]": 6,
+          "life.jiaziLog": 1,
+          "life.jiaziOffset": 1,
+          "life.jiaziKnown": 1,
+          "life.tickYear": 1,
+          "life.rumorYear": 1,
+          "life.mount": 1,
+          "life.daoLv": 1,
+          "life.duel": 7,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.lastShuang": 1,
+          "life.craft": 8,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10
+        },
+        "examples": [
+          "life.ledger[0].chain",
+          "life.ledger[0].stage",
+          "life.ledger[0].shown",
+          "life.ledger[1].chain",
+          "life.ledger[1].stage",
+          "life.ledger[1].shown",
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.people.shen.favor",
+          "life.people.shen.gifts",
+          "life.people.shen.giftYear",
+          "life.people.shen.talkYear",
+          "life.people.shen.joinYear",
+          "life.people.shen.met",
+          "life.people.shen.lastLine",
+          "life.people.chen.favor",
+          "life.people.chen.gifts",
+          "life.people.chen.giftYear"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.save.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [],
+        "lost": []
+      },
+      "codexNewAtLoad": 1,
+      "codexNewAtLoadNames": [
+        "g3_product:p_huiqi"
+      ],
+      "achNewAtLoad": 9,
+      "achNewAtLoadNames": [
+        "root",
+        "first_event",
+        "first_year",
+        "sword",
+        "pill",
+        "ledger",
+        "way",
+        "age20",
+        "age30"
+      ],
+      "trialRes": {
+        "bonus": 0,
+        "grants": []
+      },
+      "legacy": {
+        "year": 36,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 2,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_old_chen",
+          "lg_old_call"
+        ],
+        "ledgerLostKeys": [
+          "lg_old_lost"
+        ],
+        "ledgerDoneKeys": [
+          "lg_old_done"
+        ],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": null,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 0,
+          "totalYears": null
+        },
+        "codexTotals": {
+          "got": 0,
+          "all": 244,
+          "baseGot": 0,
+          "baseAll": 244,
+          "baseDedupGot": 0,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 1,
+          "combinedAll": 317,
+          "dedupGot": 1,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 0,
+          "finished": 0,
+          "totalYears": 0,
+          "bestYear": 36,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "02-ledger-no-codex",
+      "era": "② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 16,
+        "events": 15,
+        "eventFails": 0,
+        "steps": 16,
+        "startYear": 36,
+        "endYear": 81,
+        "actionLog": [
+          "seclude/copy@37→37",
+          "travel/courier@40→40",
+          "visit/visit@43→43",
+          "work/teach@46→46",
+          "explore/sword_drill@49→49",
+          "rest/sleep@52→52",
+          "seclude/mend@56→56",
+          "travel/wander@59→59",
+          "visit/visit@61→61",
+          "work/errand@63→63",
+          "explore/herb@68→68",
+          "rest/sleep@70→70"
+        ]
+      },
+      "death": {
+        "kind": "none",
+        "key": null,
+        "title": ""
+      },
+      "relic": {
+        "year": 81,
+        "rank": "练气",
+        "realm": 0,
+        "ending": null,
+        "fates": {
+          "key": "",
+          "seen": {},
+          "unlocked": {},
+          "bank": 1,
+          "earned": 1,
+          "last": ""
+        },
+        "ledger": {
+          "due": 4,
+          "done": 2,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 1
+          },
+          "names": [
+            "卖符的人",
+            "沈三",
+            "守冢老人"
+          ]
+        }
+      },
+      "legacy": {
+        "year": 81,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 3,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_old_chen",
+          "lg_old_call",
+          "lg_rub_old_rub",
+          "lg_boy_step_carry"
+        ],
+        "ledgerLostKeys": [
+          "lg_old_lost"
+        ],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give",
+          "lg_old_done"
+        ],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 1,
+          "totalYears": 81
+        },
+        "codexTotals": {
+          "got": 1,
+          "all": 244,
+          "baseGot": 1,
+          "baseAll": 244,
+          "baseDedupGot": 1,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 2,
+          "combinedAll": 317,
+          "dedupGot": 2,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 81,
+          "bestYear": 81,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "02-ledger-no-codex",
+      "era": "② 有账本无图鉴（saveVersion=1；无 codex/ach 侧键）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 81,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 3,
+        "craftPaths": [],
+        "craftMade": {},
+        "craftTries": {},
+        "craftKnown": [],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_old_chen",
+          "lg_old_call",
+          "lg_rub_old_rub",
+          "lg_boy_step_carry"
+        ],
+        "ledgerLostKeys": [
+          "lg_old_lost"
+        ],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give",
+          "lg_old_done"
+        ],
+        "cgSeen": null,
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": null,
+          "endingsKeys": [],
+          "seedsN": 1,
+          "finishedN": 1,
+          "totalYears": 81
+        },
+        "codexTotals": {
+          "got": 1,
+          "all": 244,
+          "baseGot": 1,
+          "baseAll": 244,
+          "baseDedupGot": 1,
+          "baseDedupAll": 190,
+          "playGot": 1,
+          "playAll": 73,
+          "combinedGot": 2,
+          "combinedAll": 317,
+          "dedupGot": 2,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 1,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 81,
+          "bestYear": 81,
+          "bestRank": 0
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "03-old-craft-fate",
+      "era": "③ 有旧师承（craft/fateBank/fateUnlocked/契约）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 244,
+        "changed": 1,
+        "lost": 0,
+        "expanded": 1,
+        "changedList": [
+          {
+            "path": "life.folk[0].file",
+            "from": "",
+            "to": "n53.webp"
+          }
+        ],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 72,
+        "groups": {
+          "life.rival": 14,
+          "life.people": 14,
+          "life.sideYear": 1,
+          "life.sideTurn": 1,
+          "life.sideN": 1,
+          "life.alchemy": 6,
+          "life.shijing": 12,
+          "life.duel": 7,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10
+        },
+        "examples": [
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.people.chen.favor",
+          "life.people.chen.gifts",
+          "life.people.chen.giftYear",
+          "life.people.chen.talkYear",
+          "life.people.chen.joinYear",
+          "life.people.chen.met",
+          "life.people.chen.lastLine",
+          "life.people.nvzi.favor",
+          "life.people.nvzi.gifts",
+          "life.people.nvzi.giftYear",
+          "life.people.nvzi.talkYear",
+          "life.people.nvzi.joinYear",
+          "life.people.nvzi.met",
+          "life.people.nvzi.lastLine",
+          "life.sideYear",
+          "life.sideTurn"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [
+          {
+            "path": "ach.stats.lives",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "lost": []
+      },
+      "codexNewAtLoad": 3,
+      "codexNewAtLoadNames": [
+        "g3_product:p_liaoshang",
+        "g3_product:p_huiqi",
+        "g3_product:t_zhenhun"
+      ],
+      "achNewAtLoad": 8,
+      "achNewAtLoadNames": [
+        "first_year",
+        "pill",
+        "way",
+        "age20",
+        "age30",
+        "age40",
+        "end_stele",
+        "marry"
+      ],
+      "trialRes": {
+        "bonus": 7,
+        "grants": [
+          {
+            "at": 1,
+            "id": "sword_echo",
+            "name": "剑狱 · 残式",
+            "kind": "sword"
+          },
+          {
+            "at": 3,
+            "id": "sword_break",
+            "name": "剑狱 · 断锋",
+            "kind": "sword"
+          },
+          {
+            "at": 1,
+            "id": "abyss_reflect",
+            "name": "心渊 · 照心",
+            "kind": "abyss"
+          },
+          {
+            "at": 1,
+            "id": "trial_quick",
+            "name": "试剑坪 · 快剑",
+            "kind": "trial"
+          }
+        ]
+      },
+      "legacy": {
+        "year": 42,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 3
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_dan_2",
+          "k_fu_1",
+          "k_fu_2",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 2,
+        "fateBaseBank": 3,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": "f0",
+        "ledgerIds": [],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [],
+        "cgSeen": null,
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 0,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 2,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 1,
+          "totalYears": 120
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 17,
+          "combinedAll": 317,
+          "dedupGot": 16,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "marry",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 44,
+          "bestYear": 44,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000300,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "03-old-craft-fate",
+      "era": "③ 有旧师承（craft/fateBank/fateUnlocked/契约）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 15,
+        "events": 14,
+        "eventFails": 0,
+        "steps": 15,
+        "startYear": 42,
+        "endYear": 81,
+        "actionLog": [
+          "seclude/copy@43→43",
+          "travel/courier@46→46",
+          "visit/visit@49→49",
+          "work/teach@52→52",
+          "explore/herb@54→54",
+          "rest/recover@56→56",
+          "seclude/mend@59→59",
+          "travel/courier@61→61",
+          "visit/letter@63→63",
+          "work/errand@66→66",
+          "explore/herb@68→68",
+          "rest/sleep@70→70"
+        ]
+      },
+      "death": {
+        "kind": "none",
+        "key": null,
+        "title": ""
+      },
+      "relic": {
+        "year": 81,
+        "rank": "练气",
+        "realm": 0,
+        "ending": null,
+        "fates": {
+          "key": "fuyuan",
+          "seen": {
+            "fuyuan": 2,
+            "canjuan": 1,
+            "jiangu": 1
+          },
+          "unlocked": {
+            "canjuan": 1
+          },
+          "bank": 3,
+          "earned": 1,
+          "last": "fuyuan"
+        },
+        "ledger": {
+          "due": 1,
+          "done": 1,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 0
+          },
+          "names": [
+            "守冢老人"
+          ]
+        }
+      },
+      "legacy": {
+        "year": 81,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 6,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 3
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_dan_2",
+          "k_fu_1",
+          "k_fu_2",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 2,
+        "fateBaseBank": 3,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": "f0",
+        "ledgerIds": [
+          "lg_rub_old_rub"
+        ],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give"
+        ],
+        "cgSeen": null,
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 0,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 4,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 201
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 17,
+          "combinedAll": 317,
+          "dedupGot": 16,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "marry",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 125,
+          "bestYear": 81,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000300,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "03-old-craft-fate",
+      "era": "③ 有旧师承（craft/fateBank/fateUnlocked/契约）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 81,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 6,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 3
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_dan_2",
+          "k_fu_1",
+          "k_fu_2",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 2,
+        "fateBaseBank": 3,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": "f0",
+        "ledgerIds": [
+          "lg_rub_old_rub"
+        ],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give"
+        ],
+        "cgSeen": null,
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 0,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 4,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 201
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 17,
+          "combinedAll": 317,
+          "dedupGot": 16,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "marry",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 125,
+          "bestYear": 81,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000300,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "04-old-fu-progress",
+      "era": "④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 245,
+        "changed": 3,
+        "lost": 0,
+        "expanded": 2,
+        "changedList": [
+          {
+            "path": "life.folk[0].file",
+            "from": "",
+            "to": "n55.webp"
+          },
+          {
+            "path": "life.folk[1].file",
+            "from": "",
+            "to": "n65.webp"
+          },
+          {
+            "path": "life.folk[2].file",
+            "from": "",
+            "to": "n80.webp"
+          }
+        ],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          },
+          {
+            "path": "life.people",
+            "from": {}
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 92,
+        "groups": {
+          "life.rival": 14,
+          "life.people": 21,
+          "life.craft": 2,
+          "life.sideYear": 1,
+          "life.sideTurn": 1,
+          "life.sideN": 1,
+          "life.alchemy": 6,
+          "life.shijing": 12,
+          "life.fateCard": 1,
+          "life.fateOffers": 1,
+          "life.fatePickedAt": 1,
+          "life.fateCardSkipped": 1,
+          "life.fateBank": 1,
+          "life.fateBaseBank": 1,
+          "life.fateSpent": 1,
+          "life.fateSeen": 1,
+          "life.fateUnlocked": 1,
+          "life.fateActs": 1,
+          "life.fateLast": 1,
+          "life.duel": 7,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10
+        },
+        "examples": [
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.people.shen.favor",
+          "life.people.shen.gifts",
+          "life.people.shen.giftYear",
+          "life.people.shen.talkYear",
+          "life.people.shen.joinYear",
+          "life.people.shen.met",
+          "life.people.shen.lastLine",
+          "life.people.chen.favor",
+          "life.people.chen.gifts",
+          "life.people.chen.giftYear",
+          "life.people.chen.talkYear",
+          "life.people.chen.joinYear",
+          "life.people.chen.met",
+          "life.people.chen.lastLine",
+          "life.people.nvzi.favor",
+          "life.people.nvzi.gifts"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [
+          {
+            "path": "codex.v",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "path": "ach.stats.lives",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "lost": []
+      },
+      "codexNewAtLoad": 3,
+      "codexNewAtLoadNames": [
+        "g3_product:p_liaoshang",
+        "g3_product:p_huiqi",
+        "g3_product:t_zhenhun"
+      ],
+      "achNewAtLoad": 6,
+      "achNewAtLoadNames": [
+        "first_year",
+        "pill",
+        "way",
+        "age20",
+        "age30",
+        "end_stele"
+      ],
+      "trialRes": {
+        "bonus": 0,
+        "grants": []
+      },
+      "legacy": {
+        "year": 38,
+        "span": 80,
+        "doneFu": true,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftTries": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_fu_2"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [],
+        "cgSeen": {
+          "death": 1,
+          "gate": 1,
+          "sword": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 2,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 1,
+          "totalYears": 120
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 17,
+          "combinedAll": 317,
+          "dedupGot": 16,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 44,
+          "bestYear": 44,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "04-old-fu-progress",
+      "era": "④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 26,
+        "events": 25,
+        "eventFails": 0,
+        "steps": 26,
+        "startYear": 38,
+        "endYear": 100,
+        "actionLog": [
+          "seclude/seclude@39→39",
+          "travel/trade@42→42",
+          "visit/letter@45→45",
+          "work/errand@48→48",
+          "explore/herb@50→50",
+          "rest/sleep@52→52",
+          "seclude/copy@55→55",
+          "travel/trade@57→57",
+          "visit/letter@60→60",
+          "work/sell_dan@62→62",
+          "explore/herb@64→64",
+          "rest/pill@66→66"
+        ]
+      },
+      "death": {
+        "kind": "none",
+        "key": null,
+        "title": ""
+      },
+      "relic": {
+        "year": 100,
+        "rank": "练气",
+        "realm": 0,
+        "ending": null,
+        "fates": {
+          "key": "",
+          "seen": {},
+          "unlocked": {},
+          "bank": 1,
+          "earned": 1,
+          "last": ""
+        },
+        "ledger": {
+          "due": 2,
+          "done": 7,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 1
+          },
+          "names": [
+            "裴七",
+            "裴七"
+          ]
+        }
+      },
+      "legacy": {
+        "year": 100,
+        "span": 100,
+        "doneFu": true,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftTries": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_fu_2"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_night_peiqi_2",
+          "lg_grudge_peiqi"
+        ],
+        "ledgerLostKeys": [
+          "lg_med_chen"
+        ],
+        "ledgerDoneKeys": [
+          "lg_boy_step_carry",
+          "lg_coal_sun_give",
+          "lg_lend_shen",
+          "lg_lend_shen_2",
+          "lg_night_peiqi",
+          "lg_rub_old_rub",
+          "lg_tea_granny_drink"
+        ],
+        "cgSeen": {
+          "death": 1,
+          "gate": 1,
+          "sword": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "t_zhenhun": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 7,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 220
+        },
+        "codexTotals": {
+          "got": 15,
+          "all": 244,
+          "baseGot": 15,
+          "baseAll": 244,
+          "baseDedupGot": 14,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 18,
+          "combinedAll": 317,
+          "dedupGot": 17,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 144,
+          "bestYear": 100,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "04-old-fu-progress",
+      "era": "④ 有旧符山进度（done.fu / 旧制符 / bag.charm / CG 图鉴）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 100,
+        "span": 100,
+        "doneFu": true,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan",
+          "fu"
+        ],
+        "craftMade": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftTries": {
+          "fu": 3,
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_fu_2"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_night_peiqi_2",
+          "lg_grudge_peiqi"
+        ],
+        "ledgerLostKeys": [
+          "lg_med_chen"
+        ],
+        "ledgerDoneKeys": [
+          "lg_boy_step_carry",
+          "lg_coal_sun_give",
+          "lg_lend_shen",
+          "lg_lend_shen_2",
+          "lg_night_peiqi",
+          "lg_rub_old_rub",
+          "lg_tea_granny_drink"
+        ],
+        "cgSeen": {
+          "death": 1,
+          "gate": 1,
+          "sword": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "t_zhenhun": 1
+        },
+        "obsCount": 0,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 7,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 220
+        },
+        "codexTotals": {
+          "got": 15,
+          "all": 244,
+          "baseGot": 15,
+          "baseAll": 244,
+          "baseDedupGot": 14,
+          "baseDedupAll": 190,
+          "playGot": 3,
+          "playAll": 73,
+          "combinedGot": 18,
+          "combinedAll": 317,
+          "dedupGot": 17,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 144,
+          "bestYear": 100,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000000,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "05-pre-g01",
+      "era": "⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 241,
+        "changed": 6,
+        "lost": 0,
+        "expanded": 2,
+        "changedList": [
+          {
+            "path": "life.trial",
+            "from": 6,
+            "to": 0
+          },
+          {
+            "path": "life.grants.sword",
+            "from": 2,
+            "to": 0
+          },
+          {
+            "path": "life.grants.abyss",
+            "from": 1,
+            "to": 0
+          },
+          {
+            "path": "life.folk[0].file",
+            "from": "",
+            "to": "n55.webp"
+          },
+          {
+            "path": "life.folk[1].file",
+            "from": "",
+            "to": "n65.webp"
+          },
+          {
+            "path": "life.folk[2].file",
+            "from": "",
+            "to": "n80.webp"
+          }
+        ],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          },
+          {
+            "path": "life.people",
+            "from": {}
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 90,
+        "groups": {
+          "life.rival": 14,
+          "life.people": 21,
+          "life.sideYear": 1,
+          "life.sideTurn": 1,
+          "life.sideN": 1,
+          "life.alchemy": 6,
+          "life.shijing": 12,
+          "life.fateCard": 1,
+          "life.fateOffers": 1,
+          "life.fatePickedAt": 1,
+          "life.fateCardSkipped": 1,
+          "life.fateBank": 1,
+          "life.fateBaseBank": 1,
+          "life.fateSpent": 1,
+          "life.fateSeen": 1,
+          "life.fateUnlocked": 1,
+          "life.fateActs": 1,
+          "life.fateLast": 1,
+          "life.duel": 7,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10
+        },
+        "examples": [
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.people.shen.favor",
+          "life.people.shen.gifts",
+          "life.people.shen.giftYear",
+          "life.people.shen.talkYear",
+          "life.people.shen.joinYear",
+          "life.people.shen.met",
+          "life.people.shen.lastLine",
+          "life.people.chen.favor",
+          "life.people.chen.gifts",
+          "life.people.chen.giftYear",
+          "life.people.chen.talkYear",
+          "life.people.chen.joinYear",
+          "life.people.chen.met",
+          "life.people.chen.lastLine",
+          "life.people.nvzi.favor",
+          "life.people.nvzi.gifts"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [
+          {
+            "path": "ach.stats.lives",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "lost": []
+      },
+      "codexNewAtLoad": 4,
+      "codexNewAtLoadNames": [
+        "g3_product:p_huiqi",
+        "scenery:sj_back_1",
+        "scenery:sj_back_2",
+        "scenery:sj_grove_1"
+      ],
+      "achNewAtLoad": 7,
+      "achNewAtLoadNames": [
+        "first_year",
+        "pill",
+        "way",
+        "age20",
+        "age30",
+        "age40",
+        "end_stele"
+      ],
+      "trialRes": {
+        "bonus": 0,
+        "grants": []
+      },
+      "legacy": {
+        "year": 44,
+        "span": 80,
+        "doneFu": false,
+        "bagCharm": 2,
+        "craftPaths": [
+          "dan"
+        ],
+        "craftMade": {
+          "dan": 1
+        },
+        "craftTries": {
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g01"
+        ],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1
+        },
+        "itemQ": null,
+        "items": {
+          "p_huiqi": 1
+        },
+        "obsCount": 3,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 2,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 1,
+          "totalYears": 120
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 4,
+          "playAll": 73,
+          "combinedGot": 18,
+          "combinedAll": 317,
+          "dedupGot": 17,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 1,
+          "totalYears": 44,
+          "bestYear": 44,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000500,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "05-pre-g01",
+      "era": "⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 18,
+        "events": 17,
+        "eventFails": 0,
+        "steps": 18,
+        "startYear": 44,
+        "endYear": 91,
+        "actionLog": [
+          "seclude/seclude@45→45",
+          "travel/trade@48→48",
+          "visit/letter@51→51",
+          "work/errand@54→54",
+          "explore/sword_drill@57→57",
+          "rest/recover@59→59",
+          "seclude/copy@61→61",
+          "travel/trade@63→63",
+          "visit/letter@66→66",
+          "work/teach@70→70",
+          "explore/herb@72→72",
+          "rest/pill@75→75"
+        ]
+      },
+      "death": {
+        "kind": "none",
+        "key": null,
+        "title": ""
+      },
+      "relic": {
+        "year": 91,
+        "rank": "练气",
+        "realm": 0,
+        "ending": null,
+        "fates": {
+          "key": "",
+          "seen": {},
+          "unlocked": {},
+          "bank": 1,
+          "earned": 1,
+          "last": ""
+        },
+        "ledger": {
+          "due": 3,
+          "done": 2,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 0
+          },
+          "names": [
+            "卖符的人",
+            "石阶上的少年",
+            "茶棚的老婆婆"
+          ]
+        }
+      },
+      "legacy": {
+        "year": 91,
+        "span": 90,
+        "doneFu": false,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan"
+        ],
+        "craftMade": {
+          "dan": 1
+        },
+        "craftTries": {
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g01",
+          "lg_boy_step_carry",
+          "lg_tea_granny_drink"
+        ],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give",
+          "lg_rub_old_rub"
+        ],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1
+        },
+        "itemQ": null,
+        "items": {},
+        "obsCount": 3,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 4,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 211
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 4,
+          "playAll": 73,
+          "combinedGot": 18,
+          "combinedAll": 317,
+          "dedupGot": 17,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 135,
+          "bestYear": 91,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000500,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "05-pre-g01",
+      "era": "⑤ G-01 之前（无 G-02..G-06 字段；旧 trial/grants；旧 obs/cgSeen）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 91,
+        "span": 90,
+        "doneFu": false,
+        "bagCharm": 3,
+        "craftPaths": [
+          "dan"
+        ],
+        "craftMade": {
+          "dan": 1
+        },
+        "craftTries": {
+          "dan": 1
+        },
+        "craftKnown": [
+          "k_dan_1"
+        ],
+        "fateCard": null,
+        "fateBank": 0,
+        "fateBaseBank": 0,
+        "fateSpent": 0,
+        "fateUnlocked": [],
+        "fateSeen": [],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g01",
+          "lg_boy_step_carry",
+          "lg_tea_granny_drink"
+        ],
+        "ledgerLostKeys": [],
+        "ledgerDoneKeys": [
+          "lg_coal_sun_give",
+          "lg_rub_old_rub"
+        ],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1
+        },
+        "itemQ": null,
+        "items": {},
+        "obsCount": 3,
+        "trial": 0,
+        "grants": {
+          "sword": 0,
+          "abyss": 0,
+          "trial": 0
+        },
+        "duel": {
+          "runs": 0,
+          "wins": 0,
+          "losses": 0,
+          "seen": []
+        },
+        "alchemy": {
+          "crafts": 0,
+          "made": {},
+          "tries": {},
+          "failed": {}
+        },
+        "alchemyMasteryRliaoshang": 0,
+        "shijing": {
+          "runs": 0,
+          "cleared": 0,
+          "tokens": 0,
+          "extras": 0,
+          "historyN": 0
+        },
+        "sideYear": -1,
+        "sideTurn": 0,
+        "sideN": 0,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 4,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 211
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 4,
+          "playAll": 73,
+          "combinedGot": 18,
+          "combinedAll": 317,
+          "dedupGot": 17,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sword",
+          "way"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 2,
+          "finished": 2,
+          "totalYears": 135,
+          "bestYear": 91,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000500,
+          "marks": {
+            "sword": 0,
+            "abyss": 0,
+            "trial": 0
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "06-pre-g10",
+      "era": "⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）",
+      "action": "load",
+      "pass": true,
+      "checks": {
+        "total": 25,
+        "passed": 25,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "recovery": {
+        "status": "ok",
+        "from": null
+      },
+      "original": {
+        "preserved": 334,
+        "changed": 3,
+        "lost": 0,
+        "expanded": 1,
+        "changedList": [
+          {
+            "path": "life.folk[0].file",
+            "from": "",
+            "to": "n77.webp"
+          },
+          {
+            "path": "life.folk[1].file",
+            "from": "",
+            "to": "n76.webp"
+          },
+          {
+            "path": "life.folk[2].file",
+            "from": "",
+            "to": "b_10.png"
+          }
+        ],
+        "lostList": [],
+        "expandedList": [
+          {
+            "path": "life.rival",
+            "from": null
+          }
+        ],
+        "unexpectedChanged": 0,
+        "unexpectedChangedList": []
+      },
+      "filled": {
+        "count": 44,
+        "groups": {
+          "life.rival": 14,
+          "life.people": 14,
+          "life.seenCount": 1,
+          "life.lastRoad": 1,
+          "life.hunt": 1,
+          "life.faceVer": 1,
+          "life.arts": 1,
+          "life.artFrag": 1,
+          "life.artBonus": 10
+        },
+        "examples": [
+          "life.rival.id",
+          "life.rival.name",
+          "life.rival.age",
+          "life.rival.span",
+          "life.rival.bond",
+          "life.rival.met",
+          "life.rival.wins",
+          "life.rival.losses",
+          "life.rival.dead",
+          "life.rival.stage",
+          "life.rival.power",
+          "life.rival.last",
+          "life.rival.lastYear",
+          "life.rival.leftYear",
+          "life.people.chen.favor",
+          "life.people.chen.gifts",
+          "life.people.chen.giftYear",
+          "life.people.chen.talkYear",
+          "life.people.chen.joinYear",
+          "life.people.chen.met",
+          "life.people.chen.lastLine",
+          "life.people.nvzi.favor",
+          "life.people.nvzi.gifts",
+          "life.people.nvzi.giftYear",
+          "life.people.nvzi.talkYear",
+          "life.people.nvzi.joinYear",
+          "life.people.nvzi.met",
+          "life.people.nvzi.lastLine",
+          "life.seenCount",
+          "life.lastRoad"
+        ]
+      },
+      "side": {
+        "keysBefore": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "keysAfter": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.save.v1",
+          "lingxu.trial.marks.v1"
+        ],
+        "changed": [
+          {
+            "path": "ach.stats.lives",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "path": "ach.stats.finished",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "path": "ach.stats.totalYears",
+            "from": 44,
+            "to": 102
+          },
+          {
+            "path": "ach.stats.bestYear",
+            "from": 44,
+            "to": 58
+          }
+        ],
+        "lost": []
+      },
+      "codexNewAtLoad": 13,
+      "codexNewAtLoadNames": [
+        "duel:sect_mate",
+        "duel:sword_spirit",
+        "duel:robber",
+        "g3_recipe:r_liaoshang",
+        "g3_product:p_liaoshang",
+        "g3_recipe:r_huiqi",
+        "g3_product:p_huiqi",
+        "g3_product:t_zhenhun",
+        "scenery:sj_back_1",
+        "scenery:sj_abyss_1",
+        "scenery:sj_grove_1",
+        "scenery:sj_burn_1",
+        "treasure:shijing_box"
+      ],
+      "achNewAtLoad": 17,
+      "achNewAtLoadNames": [
+        "first_year",
+        "pill",
+        "way",
+        "zhuji",
+        "age20",
+        "age30",
+        "age40",
+        "age50",
+        "end_stele",
+        "end_bound",
+        "duel_first",
+        "duel_win",
+        "alch_first",
+        "sj_enter",
+        "sj_clear",
+        "sj_demon",
+        "sj_box"
+      ],
+      "trialRes": {
+        "bonus": 7,
+        "grants": [
+          {
+            "at": 1,
+            "id": "sword_echo",
+            "name": "剑狱 · 残式",
+            "kind": "sword"
+          },
+          {
+            "at": 3,
+            "id": "sword_break",
+            "name": "剑狱 · 断锋",
+            "kind": "sword"
+          },
+          {
+            "at": 1,
+            "id": "abyss_reflect",
+            "name": "心渊 · 照心",
+            "kind": "abyss"
+          },
+          {
+            "at": 1,
+            "id": "trial_quick",
+            "name": "试剑坪 · 快剑",
+            "kind": "trial"
+          }
+        ]
+      },
+      "legacy": {
+        "year": 58,
+        "span": 80,
+        "doneFu": true,
+        "bagCharm": 2,
+        "craftPaths": [
+          "dan",
+          "fu",
+          "zhen"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 3,
+        "fateBaseBank": 4,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan",
+          "wuzi"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g10"
+        ],
+        "ledgerLostKeys": [
+          "lg_pre_g10_old"
+        ],
+        "ledgerDoneKeys": [],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1,
+          "ch2": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 4,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 3,
+          "wins": 2,
+          "losses": 1,
+          "seen": [
+            "robber",
+            "sect_mate",
+            "sword_spirit"
+          ]
+        },
+        "alchemy": {
+          "crafts": 4,
+          "made": {
+            "r_liaoshang": 2,
+            "r_huiqi": 1,
+            "r_fu_pingan": 1
+          },
+          "tries": {
+            "r_liaoshang": 2,
+            "r_huiqi": 2,
+            "r_fu_pingan": 1
+          },
+          "failed": {
+            "r_huiqi": 1
+          }
+        },
+        "alchemyMasteryRliaoshang": 0.04,
+        "shijing": {
+          "runs": 2,
+          "cleared": 1,
+          "tokens": 3,
+          "extras": 1,
+          "historyN": 1
+        },
+        "sideYear": 62,
+        "sideTurn": 11,
+        "sideN": 9,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 2,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 1,
+          "totalYears": 120
+        },
+        "codexTotals": {
+          "got": 14,
+          "all": 244,
+          "baseGot": 14,
+          "baseAll": 244,
+          "baseDedupGot": 13,
+          "baseDedupAll": 190,
+          "playGot": 13,
+          "playAll": 73,
+          "combinedGot": 27,
+          "combinedAll": 317,
+          "dedupGot": 26,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "alch_first",
+          "duel_first",
+          "duel_win",
+          "end_bound",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sj_box",
+          "sj_clear",
+          "sj_demon",
+          "sj_enter",
+          "sword",
+          "way",
+          "zhuji"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 2,
+          "totalYears": 102,
+          "bestYear": 58,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000600,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "06-pre-g10",
+      "era": "⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）",
+      "action": "settle",
+      "pass": true,
+      "checks": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "play": {
+        "actions": 6,
+        "events": 5,
+        "eventFails": 0,
+        "steps": 6,
+        "startYear": 58,
+        "endYear": 82,
+        "actionLog": [
+          "seclude/mend@60→60",
+          "travel/courier@65→65",
+          "visit/letter@70→70",
+          "work/sell_dan@75→75",
+          "explore/sword_drill@78→78",
+          "rest/recover@81→81"
+        ]
+      },
+      "death": {
+        "kind": "ending",
+        "key": "bound",
+        "title": "账"
+      },
+      "relic": {
+        "year": 82,
+        "rank": "筑基",
+        "realm": 1,
+        "ending": {
+          "key": "bound",
+          "title": "账"
+        },
+        "fates": {
+          "key": "fuyuan",
+          "seen": {
+            "fuyuan": 2,
+            "canjuan": 1,
+            "jiangu": 1
+          },
+          "unlocked": {
+            "canjuan": 1,
+            "wuzi": 1
+          },
+          "bank": 5,
+          "earned": 2,
+          "last": "fuyuan"
+        },
+        "ledger": {
+          "due": 1,
+          "done": 0,
+          "lost": {
+            "refused": 0,
+            "lapsed": 0,
+            "other": 1
+          },
+          "names": [
+            "卖符的人"
+          ]
+        }
+      },
+      "legacy": {
+        "year": 82,
+        "span": 80,
+        "doneFu": true,
+        "bagCharm": 2,
+        "craftPaths": [
+          "dan",
+          "fu",
+          "zhen"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 3,
+        "fateBaseBank": 4,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan",
+          "wuzi"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g10"
+        ],
+        "ledgerLostKeys": [
+          "lg_pre_g10_old"
+        ],
+        "ledgerDoneKeys": [],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1,
+          "ch2": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 4,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 3,
+          "wins": 2,
+          "losses": 1,
+          "seen": [
+            "robber",
+            "sect_mate",
+            "sword_spirit"
+          ]
+        },
+        "alchemy": {
+          "crafts": 4,
+          "made": {
+            "r_liaoshang": 2,
+            "r_huiqi": 1,
+            "r_fu_pingan": 1
+          },
+          "tries": {
+            "r_liaoshang": 2,
+            "r_huiqi": 2,
+            "r_fu_pingan": 1
+          },
+          "failed": {
+            "r_huiqi": 1
+          }
+        },
+        "alchemyMasteryRliaoshang": 0.04,
+        "shijing": {
+          "runs": 2,
+          "cleared": 1,
+          "tokens": 3,
+          "extras": 1,
+          "historyN": 1
+        },
+        "sideYear": 62,
+        "sideTurn": 11,
+        "sideN": 9,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "bound",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 202
+        },
+        "codexTotals": {
+          "got": 15,
+          "all": 244,
+          "baseGot": 15,
+          "baseAll": 244,
+          "baseDedupGot": 14,
+          "baseDedupAll": 190,
+          "playGot": 13,
+          "playAll": 73,
+          "combinedGot": 28,
+          "combinedAll": 317,
+          "dedupGot": 27,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "alch_first",
+          "duel_first",
+          "duel_win",
+          "end_bound",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sj_box",
+          "sj_clear",
+          "sj_demon",
+          "sj_enter",
+          "sword",
+          "way",
+          "zhuji"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 2,
+          "totalYears": 102,
+          "bestYear": 82,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000600,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "06-pre-g10",
+      "era": "⑥ G-10 之前（已有 G-02..G-06 字段；百册/成就仍是旧版）",
+      "action": "reload",
+      "pass": true,
+      "checks": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0,
+        "failures": []
+      },
+      "errors": [],
+      "warnings": [],
+      "stateDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "sideDiff": {
+        "changed": 0,
+        "lost": 0,
+        "expanded": 0,
+        "changedList": [],
+        "lostList": [],
+        "expandedList": []
+      },
+      "codexNewAtReload": 0,
+      "achNewAtReload": 0,
+      "legacy": {
+        "year": 82,
+        "span": 80,
+        "doneFu": true,
+        "bagCharm": 2,
+        "craftPaths": [
+          "dan",
+          "fu",
+          "zhen"
+        ],
+        "craftMade": {
+          "dan": 3,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftTries": {
+          "dan": 4,
+          "fu": 2,
+          "zhen": 1
+        },
+        "craftKnown": [
+          "k_dan_1",
+          "k_fu_1",
+          "k_zhen_1"
+        ],
+        "fateCard": "fuyuan",
+        "fateBank": 3,
+        "fateBaseBank": 4,
+        "fateSpent": 1,
+        "fateUnlocked": [
+          "canjuan",
+          "wuzi"
+        ],
+        "fateSeen": [
+          "canjuan",
+          "fuyuan",
+          "jiangu"
+        ],
+        "daoLv": null,
+        "ledgerIds": [
+          "lg_pre_g10"
+        ],
+        "ledgerLostKeys": [
+          "lg_pre_g10_old"
+        ],
+        "ledgerDoneKeys": [],
+        "cgSeen": {
+          "death": 1,
+          "ch1": 1,
+          "ch2": 1
+        },
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "obsCount": 4,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "duel": {
+          "runs": 3,
+          "wins": 2,
+          "losses": 1,
+          "seen": [
+            "robber",
+            "sect_mate",
+            "sword_spirit"
+          ]
+        },
+        "alchemy": {
+          "crafts": 4,
+          "made": {
+            "r_liaoshang": 2,
+            "r_huiqi": 1,
+            "r_fu_pingan": 1
+          },
+          "tries": {
+            "r_liaoshang": 2,
+            "r_huiqi": 2,
+            "r_fu_pingan": 1
+          },
+          "failed": {
+            "r_huiqi": 1
+          }
+        },
+        "alchemyMasteryRliaoshang": 0.04,
+        "shijing": {
+          "runs": 2,
+          "cleared": 1,
+          "tokens": 3,
+          "extras": 1,
+          "historyN": 1
+        },
+        "sideYear": 62,
+        "sideTurn": 11,
+        "sideN": 9,
+        "codexV": 2,
+        "codexOld": {
+          "peopleShen": 3,
+          "recipesRhuiqi": 2,
+          "endingsKeys": [
+            "back",
+            "bound",
+            "stele"
+          ],
+          "seedsN": 3,
+          "finishedN": 2,
+          "totalYears": 202
+        },
+        "codexTotals": {
+          "got": 15,
+          "all": 244,
+          "baseGot": 15,
+          "baseAll": 244,
+          "baseDedupGot": 14,
+          "baseDedupAll": 190,
+          "playGot": 13,
+          "playAll": 73,
+          "combinedGot": 28,
+          "combinedAll": 317,
+          "dedupGot": 27,
+          "dedupAll": 263
+        },
+        "achUnlocked": [
+          "age20",
+          "age30",
+          "age40",
+          "age50",
+          "age60",
+          "age70",
+          "alch_first",
+          "duel_first",
+          "duel_win",
+          "end_bound",
+          "end_stele",
+          "first_event",
+          "first_year",
+          "ledger",
+          "pill",
+          "root",
+          "sj_box",
+          "sj_clear",
+          "sj_demon",
+          "sj_enter",
+          "sword",
+          "way",
+          "zhuji"
+        ],
+        "achStats": {
+          "lives": 2,
+          "deaths": 1,
+          "finished": 2,
+          "totalYears": 102,
+          "bestYear": 82,
+          "bestRank": 1
+        },
+        "trialMarks": {
+          "at": 1700000000600,
+          "marks": {
+            "sword": 3,
+            "abyss": 2,
+            "trial": 1
+          }
+        }
+      }
+    }
+  ]
+}

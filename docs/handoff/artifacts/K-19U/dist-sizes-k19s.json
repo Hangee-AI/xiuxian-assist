@@ -1,0 +1,592 @@
+{
+  "summary": {
+    "root": "dist",
+    "fileCount": 65,
+    "totalBytes": 56340320,
+    "totalMiB": 53.73,
+    "totalGzipBytes": 34510201,
+    "totalGzipMiB": 32.91,
+    "gzipRatio": 0.613,
+    "imageCount": 30,
+    "imageBytes": 27174551,
+    "imageMiB": 25.92,
+    "byExt": {
+      ".js": {
+        "count": 20,
+        "bytes": 27120325,
+        "gzip": 6627285
+      },
+      ".png": {
+        "count": 15,
+        "bytes": 22413620,
+        "gzip": 22418928
+      },
+      ".jpg": {
+        "count": 15,
+        "bytes": 4760931,
+        "gzip": 4728680
+      },
+      ".html": {
+        "count": 13,
+        "bytes": 2002383,
+        "gzip": 725314
+      },
+      ".css": {
+        "count": 2,
+        "bytes": 43061,
+        "gzip": 9994
+      }
+    },
+    "byDir": {
+      "(root)": {
+        "count": 32,
+        "bytes": 29080752
+      },
+      "assets/scenes": {
+        "count": 30,
+        "bytes": 27174551
+      },
+      "assets/index-SKYkHkDu.js": {
+        "count": 1,
+        "bytes": 44055
+      },
+      "assets/index-DcE9WfCo.css": {
+        "count": 1,
+        "bytes": 40651
+      },
+      "src": {
+        "count": 1,
+        "bytes": 311
+      }
+    },
+    "top10": [
+      {
+        "path": "scenes.js",
+        "bytes": 4439731,
+        "gzip": 996409,
+        "sha256": "443367ccc61272ff8cbb3e18003d0ac3a944537303416e15407e68ff07ffde3f",
+        "ext": ".js"
+      },
+      {
+        "path": "pano.js",
+        "bytes": 3973665,
+        "gzip": 824187,
+        "sha256": "81140102120316a183433fa28a936ef07d41f541a230f25e0d0ddbc5f7569af1",
+        "ext": ".js"
+      },
+      {
+        "path": "shijing.js",
+        "bytes": 3088249,
+        "gzip": 739189,
+        "sha256": "df6fc7291c2752c3be34561580ccb944c7938fef4e839e2c161d8faf76cc7f9d",
+        "ext": ".js"
+      },
+      {
+        "path": "walk.js",
+        "bytes": 2989621,
+        "gzip": 745483,
+        "sha256": "a9e81f0035bbe20ef6945a0fac8d32d13e0812aeda34905647b4f90cc510645a",
+        "ext": ".js"
+      },
+      {
+        "path": "viewer.js",
+        "bytes": 2942683,
+        "gzip": 733126,
+        "sha256": "3f1ce71848e012e6b67444a2273fba25b256f05054ae20604913f7c8f7612702",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-a.png",
+        "bytes": 2166315,
+        "gzip": 2166833,
+        "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-b.png",
+        "bytes": 2155462,
+        "gzip": 2156020,
+        "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0",
+        "ext": ".png"
+      },
+      {
+        "path": "assets/scenes/keyart-v3-c.png",
+        "bytes": 2120519,
+        "gzip": 2120950,
+        "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d",
+        "ext": ".png"
+      },
+      {
+        "path": "secret-realm.js",
+        "bytes": 1751046,
+        "gzip": 341547,
+        "sha256": "3725f488200bdb1880e2b01790b2a2ffc09478d0973e6b0a75e6e37c81c95d78",
+        "ext": ".js"
+      },
+      {
+        "path": "assets/scenes/zhen-v3.png",
+        "bytes": 1570020,
+        "gzip": 1570423,
+        "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7",
+        "ext": ".png"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "abyss.html",
+      "bytes": 43526,
+      "gzip": 9099,
+      "sha256": "b9d95fa7fd02b278117e3a08f1598e4aca02536b24577aaf6eda8ba8e55bb880",
+      "ext": ".html"
+    },
+    {
+      "path": "abyss.js",
+      "bytes": 1535610,
+      "gzip": 308287,
+      "sha256": "5795bd8fcdf294dc6d51a9946af2c0d6e307f26fd172a345bc84338be044a82c",
+      "ext": ".js"
+    },
+    {
+      "path": "assets/index-DcE9WfCo.css",
+      "bytes": 40651,
+      "gzip": 8947,
+      "sha256": "c54d9e98ecae5d9b03d2d51417134d9f5d830f27b5e3415825a056b28cf9bc99",
+      "ext": ".css"
+    },
+    {
+      "path": "assets/index-SKYkHkDu.js",
+      "bytes": 44055,
+      "gzip": 14669,
+      "sha256": "c0fecf678e8be3d8e5df6724b691c183f8e799033ab6be4e7a5bfb33805f3fe8",
+      "ext": ".js"
+    },
+    {
+      "path": "assets/scenes/alchemy-v3.jpg",
+      "bytes": 301638,
+      "gzip": 299991,
+      "sha256": "5a763522c450b7382c1d3fbc5e3f2c203694fc22aa7d7c4c09d01ad6734c7973",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/alchemy-v3.png",
+      "bytes": 1377394,
+      "gzip": 1377732,
+      "sha256": "ed4bd314a7feed2bf43795a42232c1883849342b75772e34b4dee50be9d607b4",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/cave-v3.jpg",
+      "bytes": 298898,
+      "gzip": 296303,
+      "sha256": "519b47e1bb529f160b385d95f73c0659e09ac2ba7567a00a0d7f361ba4b1bb82",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/cave-v3.png",
+      "bytes": 1260795,
+      "gzip": 1261083,
+      "sha256": "bf2e77261cf6f5b0b6e98a54a3f7ab4f43bd5df54d9bf2102936d5fe77d367ef",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/forest-v3.jpg",
+      "bytes": 286077,
+      "gzip": 285066,
+      "sha256": "bd8a4754fe6b92c1203206ba1c516e5800956027b24c88aa878695afbc4870e9",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/forest-v3.png",
+      "bytes": 1368006,
+      "gzip": 1368347,
+      "sha256": "b4250e3b8095f52017f5c029995a4374cf052718205b1ca41499cd55bd0086b1",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/fu-v3.jpg",
+      "bytes": 288753,
+      "gzip": 286797,
+      "sha256": "257df55bee6fe8e1054e3fb1b80c35697c140b795c9942d3f6b08b039289e7d6",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/fu-v3.png",
+      "bytes": 973499,
+      "gzip": 973727,
+      "sha256": "ab86fd322b3b320574cb0f1de9358792b2164d8d830478b47958be1df8216ecb",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/gate-v3.jpg",
+      "bytes": 275399,
+      "gzip": 273158,
+      "sha256": "c0312b5cf24cbb516b5dde3845df5a2044ec7c94dcdae2c18e5f2a3b0d435eb7",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/gate-v3.png",
+      "bytes": 1315958,
+      "gzip": 1316252,
+      "sha256": "b62f803a2b90d23cafae5db52c668480fde3efaefe2d1f7920b37e88fe200027",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-a.jpg",
+      "bytes": 461926,
+      "gzip": 458334,
+      "sha256": "8cfdc605e5a6f7938b29d1326c47b78e59ab2a903b9f595cfacff352fe9f2103",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-a.png",
+      "bytes": 2166315,
+      "gzip": 2166833,
+      "sha256": "b305f25e17b100e38efbdf60d2796214cce545e6048ad86fd1229361d53291e4",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-b.jpg",
+      "bytes": 411781,
+      "gzip": 409168,
+      "sha256": "44efadcfb7db090d160f7e67b583facb46b057b11dbe50623adfab640734f57e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-b.png",
+      "bytes": 2155462,
+      "gzip": 2156020,
+      "sha256": "2c1fe8eaa08d84f304d8f2c06557316bf0923cb663ec1bcf3cbe8cf80e3307e0",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-c.jpg",
+      "bytes": 436315,
+      "gzip": 432789,
+      "sha256": "0543119a7c78ff17455dcd9a6be72c77218c09b2fb526474e53f98cfc4886c0b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/keyart-v3-c.png",
+      "bytes": 2120519,
+      "gzip": 2120950,
+      "sha256": "583bf84bf51ff8ed9409e65fd107527c610d4628290c64bd5318b14ae150029d",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/library-v3.jpg",
+      "bytes": 284227,
+      "gzip": 282348,
+      "sha256": "8ff32ba02566c12989cc9d5b20da539244360739ed0acc8156a4f49ab4a009c0",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/library-v3.png",
+      "bytes": 1486495,
+      "gzip": 1486864,
+      "sha256": "1e26d70437342eb72e9ca8dd22923a017284bf9c9ebc8e13b3a4844b153b7f70",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/plaza-v3.jpg",
+      "bytes": 311869,
+      "gzip": 310188,
+      "sha256": "b8dfcd68699661a711154c0f3b417b75ab0f07f5cf0686efb6acf4566a71b203",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/plaza-v3.png",
+      "bytes": 1238891,
+      "gzip": 1239187,
+      "sha256": "0055aa3660947e72846c703d94967e35f543a67ac82500e284f9638a0e8634c9",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/realm-v3.jpg",
+      "bytes": 267818,
+      "gzip": 266121,
+      "sha256": "725ddeeb1acc3c3cba227da557163becdabe0a448a8f258b15478a8fd15d9de3",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/realm-v3.png",
+      "bytes": 1396781,
+      "gzip": 1397113,
+      "sha256": "7b4ae5c8fb5d3b9cb653c88e58a3a8f424afd3ae697fe427634d7bdd74f2a567",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/sect-map-v3.jpg",
+      "bytes": 332499,
+      "gzip": 331002,
+      "sha256": "e20ac0dfa5e765d6747ebcec183c18b48117eb3aeddbfa15c20268021345c0f3",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/sect-map-v3.png",
+      "bytes": 1299506,
+      "gzip": 1299797,
+      "sha256": "63b3810fcb398310185b4006a22d5d90737b6609c2fcaac53b7dddd66e4336d4",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/shop-v3.jpg",
+      "bytes": 264494,
+      "gzip": 262196,
+      "sha256": "d2a8a2ea052fa28ebddefb536987daa9444f93c8dd35733c80de7579ab997148",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/shop-v3.png",
+      "bytes": 1473347,
+      "gzip": 1473688,
+      "sha256": "11e42cb82631c2488c9960d7adb1de1669f0cc6d6879361bf2ada7bfcc78b4ca",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/tribulation-v3.jpg",
+      "bytes": 268389,
+      "gzip": 265293,
+      "sha256": "08ebf3e79373aa8646744eb382616ecf77d886ad49d4edd55d01ad09748e803b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/tribulation-v3.png",
+      "bytes": 1210632,
+      "gzip": 1210912,
+      "sha256": "7ed44ce058ed1f44eed3f606d9d0580f2bc02ca1e2f5afd1538ac4ad3ee4ee64",
+      "ext": ".png"
+    },
+    {
+      "path": "assets/scenes/zhen-v3.jpg",
+      "bytes": 270848,
+      "gzip": 269926,
+      "sha256": "5c30d36d1f3bef8c41afba8518267b4973ace786c9ec6d48c32faa6a4c37165f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "assets/scenes/zhen-v3.png",
+      "bytes": 1570020,
+      "gzip": 1570423,
+      "sha256": "ea88b6ff7f086d34d01a1e7f349a55580f522387113fd1013f6027f9fc5dc9e7",
+      "ext": ".png"
+    },
+    {
+      "path": "backhill.html",
+      "bytes": 55371,
+      "gzip": 12032,
+      "sha256": "87bf61463d04f50212a4524ef937d0b8939774ef0de305f335bcac3ee47863f4",
+      "ext": ".html"
+    },
+    {
+      "path": "backhill.js",
+      "bytes": 1527797,
+      "gzip": 313282,
+      "sha256": "c0c3bdb55c907504f41dde576038ddb01ab5636feed1a1b94754202b21587e39",
+      "ext": ".js"
+    },
+    {
+      "path": "dungeon.html",
+      "bytes": 1472953,
+      "gzip": 598025,
+      "sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
+      "ext": ".html"
+    },
+    {
+      "path": "index.html",
+      "bytes": 16894,
+      "gzip": 5493,
+      "sha256": "e0aadff13b4d979a4905ade347572d5a2059de06e310fa5d8251bf5105137bf4",
+      "ext": ".html"
+    },
+    {
+      "path": "model.html",
+      "bytes": 943,
+      "gzip": 582,
+      "sha256": "a0e5a0464a511c24faeb67150533fd1ded838fd973b3a41347203a0585ced599",
+      "ext": ".html"
+    },
+    {
+      "path": "model.js",
+      "bytes": 1006270,
+      "gzip": 186780,
+      "sha256": "a0a0619436692a2a3be63d3db6a7659ac77c47db5b38702672db1a47d07ff21d",
+      "ext": ".js"
+    },
+    {
+      "path": "pano.js",
+      "bytes": 3973665,
+      "gzip": 824187,
+      "sha256": "81140102120316a183433fa28a936ef07d41f541a230f25e0d0ddbc5f7569af1",
+      "ext": ".js"
+    },
+    {
+      "path": "panorama.html",
+      "bytes": 50267,
+      "gzip": 13021,
+      "sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
+      "ext": ".html"
+    },
+    {
+      "path": "petal-2d.js",
+      "bytes": 122492,
+      "gzip": 31101,
+      "sha256": "c6008e3f49d00d26b3efb785d2ad1db621eaa026a8b386cc9c2a8ba8fc4fbbe6",
+      "ext": ".js"
+    },
+    {
+      "path": "petal2d.html",
+      "bytes": 24377,
+      "gzip": 6574,
+      "sha256": "1750241f5f0a778f6779edd636085ed7492717dced7f66b24c5a432198473671",
+      "ext": ".html"
+    },
+    {
+      "path": "petal2d.js",
+      "bytes": 76987,
+      "gzip": 25254,
+      "sha256": "885fd593179737963d7d3e6405e06126075a57f64ece3f605459c2ca341d600c",
+      "ext": ".js"
+    },
+    {
+      "path": "pfx-lite.js",
+      "bytes": 1143335,
+      "gzip": 464459,
+      "sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2",
+      "ext": ".js"
+    },
+    {
+      "path": "scenes-mobile-fix.css",
+      "bytes": 2410,
+      "gzip": 1047,
+      "sha256": "25aa4535702a1c86af06fdd0d7d26e6f271cbe498b959fb3a0f123a551011df7",
+      "ext": ".css"
+    },
+    {
+      "path": "scenes.html",
+      "bytes": 227810,
+      "gzip": 51602,
+      "sha256": "af0509e9d30739b5f141ffe9995cd648c866450457fec6ffa6eb22f01a4a740f",
+      "ext": ".html"
+    },
+    {
+      "path": "scenes.js",
+      "bytes": 4439731,
+      "gzip": 996409,
+      "sha256": "443367ccc61272ff8cbb3e18003d0ac3a944537303416e15407e68ff07ffde3f",
+      "ext": ".js"
+    },
+    {
+      "path": "secret-realm.html",
+      "bytes": 24886,
+      "gzip": 6601,
+      "sha256": "b337bc22bfde446457c79c25e5900b0289f98b2b7ee1785eb4ae29a3f6238863",
+      "ext": ".html"
+    },
+    {
+      "path": "secret-realm.js",
+      "bytes": 1751046,
+      "gzip": 341547,
+      "sha256": "3725f488200bdb1880e2b01790b2a2ffc09478d0973e6b0a75e6e37c81c95d78",
+      "ext": ".js"
+    },
+    {
+      "path": "sfx.js",
+      "bytes": 879,
+      "gzip": 451,
+      "sha256": "d2500c4c99be6a85d9eb233e036ccc4acc96516921af071915ed4187efef3a9d",
+      "ext": ".js"
+    },
+    {
+      "path": "shijing.html",
+      "bytes": 53094,
+      "gzip": 12242,
+      "sha256": "1c022694c6f3267bd68ef2bd9718e60f7e955163947aa4d735610b4e30d2228d",
+      "ext": ".html"
+    },
+    {
+      "path": "shijing.js",
+      "bytes": 3088249,
+      "gzip": 739189,
+      "sha256": "df6fc7291c2752c3be34561580ccb944c7938fef4e839e2c161d8faf76cc7f9d",
+      "ext": ".js"
+    },
+    {
+      "path": "splat-sort-worker.js",
+      "bytes": 6510,
+      "gzip": 2178,
+      "sha256": "53ea73fe4601a24abec7eb358545b30c2761a0ce0256f633b8400686d4c1fa17",
+      "ext": ".js"
+    },
+    {
+      "path": "splat-worker.js",
+      "bytes": 311418,
+      "gzip": 80334,
+      "sha256": "c4cb6456f27afebea605ecd6aa15c733d0d704e89dd4a7cfa8e5a5953a0e7438",
+      "ext": ".js"
+    },
+    {
+      "path": "src/abyss/outerReward.js",
+      "bytes": 311,
+      "gzip": 279,
+      "sha256": "c0f23db78e2890179425c2fdbd2cd58de33e279aa0222012f5a740493aed4d9c",
+      "ext": ".js"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 5650,
+      "gzip": 2312,
+      "sha256": "5028f2c961634d2eecaa0aa1d17f02f98a7f6324d9e892557d8e8e2ebb50d11c",
+      "ext": ".js"
+    },
+    {
+      "path": "transcoder-worker.js",
+      "bytes": 1497001,
+      "gzip": 636549,
+      "sha256": "d31e168daef05ae3e16d109f9d8f613d130dd4b89f2791149654955a27bd1475",
+      "ext": ".js"
+    },
+    {
+      "path": "viewer.html",
+      "bytes": 1173,
+      "gzip": 749,
+      "sha256": "6687d75e71c233e1c1ff81eaa5b6c8579d0999e9c4dff541613ffd08a8148625",
+      "ext": ".html"
+    },
+    {
+      "path": "viewer.js",
+      "bytes": 2942683,
+      "gzip": 733126,
+      "sha256": "3f1ce71848e012e6b67444a2273fba25b256f05054ae20604913f7c8f7612702",
+      "ext": ".js"
+    },
+    {
+      "path": "walk.html",
+      "bytes": 7843,
+      "gzip": 2692,
+      "sha256": "d2f0c80d9d90815d48832504c73ed46e4b2b83bd8d22a9d84695cd06208d1f15",
+      "ext": ".html"
+    },
+    {
+      "path": "walk.js",
+      "bytes": 2989621,
+      "gzip": 745483,
+      "sha256": "a9e81f0035bbe20ef6945a0fac8d32d13e0812aeda34905647b4f90cc510645a",
+      "ext": ".js"
+    },
+    {
+      "path": "yujian.html",
+      "bytes": 23246,
+      "gzip": 6602,
+      "sha256": "f4dab7c4afad5225c953f95e12a938af1fb2c070d1b2c8cdcbdfda03b0056ef3",
+      "ext": ".html"
+    },
+    {
+      "path": "yujian.js",
+      "bytes": 657015,
+      "gzip": 181409,
+      "sha256": "c18d06885476cd178bcd1e7e7c1be484dbaa19d85da6bd672c157fdfbf77009e",
+      "ext": ".js"
+    }
+  ]
+}

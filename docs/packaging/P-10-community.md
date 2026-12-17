@@ -12,10 +12,10 @@
 |---|---|---|
 | 可试玩形态 | 网页版，浏览器打开即玩，存档在 `localStorage`，无后端无账号 | `README.md` L5、L139–142 |
 | 线上地址 | `https://xiuxian1-a10.pages.dev`（主游戏 `/scenes`） | `COLLAB_BRIEF` L11、`25-demo-script.md` L9 |
-| 内容体量（当前基线） | 事件 282 张、心事 57 条、账本链 12 条、人物 28 位、主线 18 卡；单世约 31 卡 / 20–30 分钟 | Node 导入核对：`events 282 / minds 57 / openers 8 / story 18 / people 28`；单世 31 卡见 deep-dive §1.1 |
-| Demo 设想 | Demo = 完整一世（20–30 分钟），带传承钩子 | deep-dive §8.3 |
-| 桌面壳 / Steam | **没有**：无 Electron/Tauri/Steamworks，`package.json` 无相关依赖 | `package.json` L29–39；deep-dive §8.1 |
-| 官方成就 / 云存档 | **没有**，依赖 K-02（桌面壳）+ K-14（Steam 集成） | `BACKLOG.md` §8 K-02/K-14 |
+| 内容体量（当前基线） | 事件 637 张、心事 265 条、回响链 46 条、人物 44 位、主线 54 节点；单世时长未实测（开发中口径，不写具体分钟数） | Node 导入核对（2026-12-16，HEAD `e9d7e94`）：`events 637 / minds 265 / openers 42 / returns 46 / story 54 / people 42` |
+| Demo 设想 | Demo = 完整一世（时长未实测），带传承钩子 | deep-dive §8.3 |
+| 桌面壳 / Steam | 桌面壳**已有**（Electron，`desktop/`、`scripts/build-desktop.mjs`），未验收、未出包；Steamworks **没有** | `package.json` `desktop:build`；deep-dive §8.1 |
+| 官方成就 / 云存档 | **没有**，依赖 K-14（Steam 集成）；桌面壳基础已具备 | `BACKLOG.md` §8 K-14 |
 | 音频授权台账 | **未清**（旁白为 TTS、BGM 为 AI/合成）；上架风险 | deep-dive §2.3、§8.5 |
 | 官方社区 | **0 个**（无 Discord/QQ 群/官方账号） | deep-dive §1.1「0 愿望单、0 社区」 |
 | 语言 | 简体中文；繁中/英文未做 | deep-dive §8.2 末条；本卡不承诺多语言 |
@@ -83,7 +83,7 @@
 
 ### 3.1 招募文案（短版，社群/小红书评论区）
 
-> 做了个修仙游戏，试玩版能走完一世（20–30 分钟）。
+> 做了个修仙游戏，试玩版能走完一世（时长未实测，暂不给分钟数）。
 > 没有登录、没有服务器，打开网页就玩，存档在你浏览器里。
 > 想找 10 个人帮我看三件事：**你在第几分钟第一次觉得"这事有代价"**、**哪一句让你出戏**、**你会不会再开一世**。
 > 愿意的话回我一句"来"，我发链接和 5 分钟问卷。

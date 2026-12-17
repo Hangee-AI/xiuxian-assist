@@ -1,0 +1,45 @@
+{
+  "baseline": "K-19U (149 files / 61,060,006 B / 58.23 MiB)",
+  "current": {
+    "root": "dist",
+    "fileCount": 149,
+    "totalBytes": 61060541,
+    "totalMiB": 58.23,
+    "totalGzipBytes": 38927931,
+    "totalGzipMiB": 37.12,
+    "gzipRatio": 0.638,
+    "imageCount": 114,
+    "imageBytes": 31616717,
+    "imageMiB": 30.15
+  },
+  "delta": {
+    "fileCount": 0,
+    "totalBytes": 535,
+    "totalMiB": 0.0,
+    "totalGzipBytes": -32056,
+    "imageCount": 0,
+    "imageBytes": 0
+  },
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "path": "sw.js",
+      "bytesBefore": 5650,
+      "bytesAfter": 6171,
+      "delta": 521,
+      "gzipDelta": 148,
+      "shaBefore": "5028f2c961634d2e",
+      "shaAfter": "814e43055bc8724c"
+    },
+    {
+      "path": "yujian.html",
+      "bytesBefore": 23575,
+      "bytesAfter": 23589,
+      "delta": 14,
+      "gzipDelta": -66,
+      "shaBefore": "111fb07a71461e73",
+      "shaAfter": "3784a0bdbaa4377b"
+    }
+  ]
+}

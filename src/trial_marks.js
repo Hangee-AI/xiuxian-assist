@@ -54,13 +54,15 @@ const clampMark = (kind, v) => Math.max(0, Math.min(MARK_CAP[kind] || 6, Math.ro
 
 function readStore() {
   try {
-    const raw = JSON.parse(localStorage.getItem(MARK_KEY) || 'null');
-    if (!raw || typeof raw !== 'object') return { at: 0, marks: zeroMarks() };
+    const text = localStorage.getItem(MARK_KEY);
+    if (text == null) return { present: false, at: 0, marks: zeroMarks() };
+    const raw = JSON.parse(text);
+    if (!raw || typeof raw !== 'object') return { present: false, at: 0, marks: zeroMarks() };
     const marks = zeroMarks();
     for (const k of MARK_KINDS) marks[k] = clampMark(k, raw.marks && raw.marks[k]);
-    return { at: Number(raw.at) || 0, marks };
+    return { present: true, at: Number(raw.at) || 0, marks };
   } catch {
-    return { at: 0, marks: zeroMarks() };
+    return { present: false, at: 0, marks: zeroMarks() };
   }
 }
 
@@ -136,6 +138,38 @@ export function recordMark(kind, value, save) {
   return { marks, bonus: bonusOf(marks), gain: marks[kind] - prev, bornAt };
 }
 
+/** 只有旧 life.trial、没有 grants 时，按同一折算表反推最接近且不超上限的印记组合。 */
+function marksFromBonus(target) {
+  const t = Math.max(0, Math.min(24, Math.round(Number(target) || 0)));
+  if (!t) return zeroMarks();
+  let best = zeroMarks();
+  let bestBonus = 0;
+  for (let sword = 0; sword <= MARK_CAP.sword; sword += 1) {
+    for (let abyss = 0; abyss <= MARK_CAP.abyss; abyss += 1) {
+      for (let trial = 0; trial <= MARK_CAP.trial; trial += 1) {
+        const m = { sword, abyss, trial };
+        const b = bonusOf(m);
+        if (b <= t && b > bestBonus) { best = m; bestBonus = b; }
+      }
+    }
+  }
+  return best;
+}
+
+/** 缺 lingxu.trial.marks.v1 侧键时，从主档里已有的旧字段反推印记，不能拿空侧键覆盖。 */
+function legacyMarksFromLife(l) {
+  const g = l && l.grants && typeof l.grants === 'object' ? l.grants : null;
+  if (g) {
+    const m = {
+      sword: clampMark('sword', g.sword),
+      abyss: clampMark('abyss', g.abyss),
+      trial: clampMark('trial', g.trial),
+    };
+    if (m.sword || m.abyss || m.trial) return m;
+  }
+  return marksFromBonus(l && l.trial);
+}
+
 /** 主体侧每次读档 / 从小游戏回来时调一次：把印记落到 life.trial。 */
 export function syncLifeTrial(state) {
   if (!state || typeof state !== 'object') return { marks: zeroMarks(), bonus: 0 };
@@ -144,9 +178,14 @@ export function syncLifeTrial(state) {
   if (!Number(l.bornAt)) l.bornAt = Date.now();
   const bornAt = Number(l.bornAt);
   const store = readStore();
+  const legacy = !store.present;
   let marks;
-  if (store.at === 0) {
-    // 旧档没有印记，或小游戏先写下了无主印记：归给现在这一世
+  if (legacy) {
+    // 老档没有侧键：从 life.grants / life.trial 反推并补写侧键，保留旧档主数据
+    marks = legacyMarksFromLife(l);
+    writeStore(bornAt, marks);
+  } else if (store.at === 0) {
+    // 小游戏先写下了无主印记：归给现在这一世
     marks = store.marks;
     writeStore(bornAt, marks);
   } else if (store.at === bornAt) {
@@ -158,13 +197,24 @@ export function syncLifeTrial(state) {
   }
   const prev = l.grants && typeof l.grants === 'object' ? l.grants : null;
   const rose = !prev || MARK_KINDS.some((k) => marks[k] > (Number(prev[k]) || 0));
-  // 见闻只存印记层级：卡片的 cond 读它，换世时随 marks 一起归零
-  l.grants = { sword: marks.sword, abyss: marks.abyss, trial: marks.trial };
+  const bonus = bonusOf(marks);
+  if (legacy || store.at === 0 || store.at === bornAt) {
+    // 同一世（含老档刚补侧键那一次）：life.trial / life.grants 是玩家已经吃到的
+    // 战力与见闻，只能补高不能清零；换世走下面的归零分支
+    l.grants = {
+      sword: Math.max(Number(prev && prev.sword) || 0, marks.sword),
+      abyss: Math.max(Number(prev && prev.abyss) || 0, marks.abyss),
+      trial: Math.max(Number(prev && prev.trial) || 0, marks.trial),
+    };
+    l.trial = Math.max(Number.isFinite(+l.trial) ? +l.trial : 0, bonus);
+  } else {
+    // 见闻只存印记层级：卡片的 cond 读它，换世时随 marks 一起归零
+    l.grants = { sword: marks.sword, abyss: marks.abyss, trial: marks.trial };
+    l.trial = bonus;
+  }
   // 刚从小游戏回来的这两年，抽卡会优先把带回来的见闻给你
   if (rose) l.trialAt = Number(l.year) || 0;
-  const bonus = bonusOf(marks);
-  l.trial = bonus;
-  return { marks, bonus, bornAt, grants: grantsOf(marks), fresh: rose };
+  return { marks, bonus: Number(l.trial) || 0, bornAt, grants: grantsOf(marks), fresh: rose };
 }
 
 /* 三处小游戏共用的折算，免得几个文件各写一套阈值。 */

@@ -460,7 +460,7 @@ export const WAY_FLAVOR = {
     }),
     on('sword', {
       t: '背着他走，剑挂在腰上',
-      res: '剑柄硌着他的腿。他一路没喊，到了地方才说：师兄，你的剑真沉。',
+      res: '剑柄硌着他的腿。他一路没喊，到了地方才说：你的剑真沉。',
       fx: (s) => {
         addIntent(s, 1);
         gainMerit(s, 4);

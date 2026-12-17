@@ -1,0 +1,72 @@
+# A-17 模拟原始输出
+mode=life runs=3000 seed=20261216 policy=mix gate=150 breakLeft=20
+事件池 588 张 / 链开头 42 条 / 心事 265 件
+
+## 1. 可达性
+事件一次未出现：409 张
+e_zhao e_oldman m_gold_double m_gold_rain m_gold_seal m_gold_gift m_guest_back m_seal_duty m_sect_credit m_sect_absent m_mount_hurt m_mount_claim e_pursuit c_mount_after c_dsl_after c_dsl_plain c_mount_old_after c_zhao_bar c_oldman_answer c_dongfu_bound c_seed_harvest c_swapped_thing c_grave_line c_named_slip c_leyard_after c_tablet_incense c_shadow_half c_sit_cross_back d_guard d_years d_teach d_mount_old d_mount_rain lg_shenquit_open lg_duelstand_open lg_parcel_open lg_sweep_open lg_shicheng_open lg_daihua_open lg_qizhi_open lg_fuzhang_open lg_baoshu_open lg_jiuan_open lg_yajian_open lg_liudeng_open lg_huaben_open lg_yifan_open lg_fuxu_open lg_dongshou_open lg_dingming_open lg_yazhang_open lg_pojie_open lg_gaikou_open lg_liuhua_open lg_wailu_open lg_baishi_open lg_oldblade_open lg_roomkey_open lg_inkcopy_open lg_lingce_open lg_yaopu_open lg_libscribe_open lg_taimu_open lg_tongmen_open lg_chatan_open ts_echo ts_break ts_abyss ta_reflect ta_calm ta_void tt_quick tt_wind tt_self dg_keeper_1 dg_keeper_2 dg_keeper_3 dg_back_0 dc_sword_1 dc_sword_2 dc_wound_1 dc_wound_2 dc_mark_1 dc_mark_2 a2_night_watch a2_medicine_debt a2_old_letter a2_whetstone a2_market_price a2_kid_test a2_grave_grass a2_trib_prep a2_old_rival a2_winter_coal a2_ext_snow_steps a2_ext_thin_porridge a2_ext_one_shoe a2_ext_third_watch a2_ext_dried_fish a2_ext_well_rope a2_ext_roof_leak a2_ext_lion_mouth a2_ext_clothesline a2_ext_broken_step a2_ext_ferry_wait a2_ext_overturned_cart a2_ext_roadside_grave a2_ext_river_fog a2_ext_hunter_snare a2_ext_temple_night a2_ext_wrong_person a2_ext_stone_marker a2_ext_street_ring a2_ext_buried_wine a2_ext_thirsty_child a2_ext_mule_bridge a2_ext_library_dust a2_ext_library_lamp a2_ext_alchemy_queue a2_ext_alchemy_ash a2_ext_sword_rack a2_ext_sword_cloth a2_ext_realm_roll a2_ext_realm_transfer a2_ext_plaza_notice a2_ext_gate_key a2_ext_fav_chen a2_ext_fav_shen a2_ext_fav_xiao a2_ext_fav_fu a2_ext_fav_baitang a2_ext_fav_zhao a2_ext_fav_qingwu a2_ext_fav_apo a2_ext_dark_borrow_life a2_ext_dark_paper_doll a2_ext_dark_name_lend a2_ext_dark_rust a2_ext_dark_pill a2_ext_dark_blood a2_ext_dan_fire a2_ext_dan_three a2_ext_dan_dregs a2_ext_fu_damp a2_ext_fu_miss a2_ext_fu_lend a2_ext_zhen_eye a2_ext_zhen_flag a2e_fire_seed a2e_herb_turn a2e_charm_edge a2e_moss_step a2e_draw_lots a2e_sword_dust a2e_lost_junior a2e_horse_straw a2e_book_return a2e_watch_furnace a2e_borrowed_name a2e_night_lamps a2e_chilblain a2e_patch_robe a2e_well_rope a2e_ash_taro a2e_gate_register a2e_stone_lock a2e_hilt_cord a2e_duel_lost a2e_copy_rules a2e_firewood_count a2e_roof_leak a2e_dregs a2e_field_worms a2e_stall_half a2e_exam_eve a2e_snore_room a2e_first_cave a2e_mirror_dust a2e_cave_water a2e_next_door a2e_carry_stones a2e_count_steps a2e_test_wind a2e_salt_cart a2e_old_drum a2e_three_herbs a2e_sift_ash a2e_sword_marks a2e_cloth_under_rack a2e_lib_ladder a2e_seed_in_book a2e_animal_trap a2e_fallen_tree a2e2_leave_register a2e2_cart_wait a2e2_water_ask a2e2_wounded_back a2e2_farewell a2e2_wager a2e2_credit_slip a2e2_letter_write a2e2_street_show a2e2_old_note a2e2_road_inn a2e2_river_cross a2e2_rain_shelter a2e2_two_roads a2e2_escort a2e2_copy_for_money a2e2_old_map a2e2_page_torn a2e2_fu_warranty a2e2_wall_formula a2e2_brew_for_other a2e2_test_pill a2e2_dan_market a2e2_borrow_furnace a2e2_bad_pill a2e2_sell_sword a2e2_repair_chip a2e2_challenge a2e2_tassel a2e2_two_swords a2e2_dark_gift a2e2_blood_price a2e2_old_magic a2e2_door_bolt a2e2_array_lend a2e2_yao_name a2e2_hunter_trap a2e2_fog_lamp a2e2_caravan_lost a2e2_herb_buyer a2e2_watch_trib a2e2_thunder_wood a2e2_wait_list a2e2_last_words a2e2_sweep_stage a2e3_name_on_wall a2e3_strike_name a2e3_child_watch a2e3_old_rope a2e3_boots a2e3_peer_ash a2e3_cave_handover a2e3_old_bones a2e3_mirror_old a2e3_burn_notes a2e3_count_years a2e3_last_walk a2e3_grave_same_year a2e3_drawer_letter a2e3_empty_stall a2e3_road_boy a2e3_old_debtor a2e3_register_keeper a2e3_return_thing a2e3_wait_gate a2e3_market_changed a2e3_teach_young a2e3_sell_tools a2e3_own_page a2e3_borrow_young a2e3_old_tree a2e3_last_herb a2e3_sword_on_wall a2e3_give_sword a2e3_last_furnace a2e4_gate_roster a2e4_plaza_root_read a2e4_plaza_first_grudge a2e4_gate_night_tracks a2e4_plaza_talisman a2e4_plaza_seat a2e5_lib_scribe_name a2e5_lib_loan_tag a2e5_sword_first_pick a2e5_sword_called_out a2e5_alc_scale a2e5_alc_receipt a2e5_lib_wrong_shelf a2e5_lib_margin_note a2e5_sword_night_door a2e5_sword_hilt_carve a2e5_alc_borrow_fire a2e5_alc_label a2e5_lib_overdue_slip a2e5_lib_copy_lent a2e5_alc_failed_batch a2e5_alc_burn_hand a2e5_sword_spar_cheat a2e5_sword_lend_name a2e5_trib_first_watch a2e5_trib_three_days a2e5_trib_keep_box a2e5_trib_who_first a2e5_trib_sweep_ash a2e5_trib_after_fail a2e6_map_debt_paper a2e6_map_last_call a2e6_map_teach_way a2e6_map_unfinished_line a2e6_map_lamp_final a2e6_map_old_guide a2e6_realm_old_companion a2e6_realm_cached_thing a2e6_realm_spring_tell a2e6_realm_loose_brick a2e6_realm_new_keeper a2e6_realm_scratch_name a2e6_trib_debt_claim a2e6_trib_last_opponent a2e6_trib_words_plaque a2e6_trib_flat_stone a2e6_trib_heir_ask a2e6_trib_last_water a2e6_forest_cut_tree a2e6_forest_sick_hunter a2e6_forest_teach_marks a2e6_forest_last_knot a2e6_forest_buried_thing a2e6_forest_lamp_out a2e8_recite_stuck a2e8_dummy_root a2e8_pay_extra a2e8_rain_books a2e8_herb_trust a2e8_channel_water a2e8_herb_return a2e8_sword_question a2e8_locust_gate a2e8_kite_eaves a2e8_bridge_planks a2e8_boar_patch a2e8_beehive_eave a2e8_opera_drummer a2e8_village_mill a2e8_winter_coat a2e8_breath_block a2e9_page_37 a2e9_two_bowls a2e9_needle_eye a2e9_bronze_tag a2e9_three_furnaces a2e9_half_name a2e9_stump a2e9_road_post a2e9_catalog a2e9_lineage o_mtn_1 o_mtn_2 o_mkt_1 o_mkt_2 o_sch_1 o_sch_2 o_orp_1 o_orp_2 sp_metal_1 sp_metal_2 sp_wood_1 sp_wood_2 sp_water_1 sp_water_2 sp_fire_1 sp_fire_2 sp_earth_1 sp_earth_2 g_jd_1 g_jd_2 g_rev_1 g_rev_2 g_gu_1 g_gu_2 g_gu_3 g_fi_1 g_fi_2 g_fi_3 w_sword_1 w_sword_2 w_sword_3 w_dan_1 w_dan_2 w_dan_3 w_fu_1 w_fu_2 w_fu_3 w_body_1 w_body_2 w_body_3 w_sig_sword w_sig_dan w_sig_fu w_sig_body lineage_pick lineage_enemy e_summit e_storm e_lib_letter_2 e_bt2 e_bt3 e_jy3 e_pq2 e_pq3 e_dao1 e_dao3 e_dao4 e_dao2 e_disc1 e_disc2
+链开头一次未出现：32 条
+lg_shenquit_open lg_duelstand_open lg_parcel_open lg_sweep_open lg_shicheng_open lg_daihua_open lg_qizhi_open lg_fuzhang_open lg_baoshu_open lg_jiuan_open lg_yajian_open lg_liudeng_open lg_huaben_open lg_yifan_open lg_fuxu_open lg_dongshou_open lg_dingming_open lg_yazhang_open lg_pojie_open lg_gaikou_open lg_liuhua_open lg_wailu_open lg_baishi_open lg_oldblade_open lg_roomkey_open lg_inkcopy_open lg_lingce_open lg_yaopu_open lg_libscribe_open lg_taimu_open lg_tongmen_open lg_chatan_open
+心事一次未被叫住：135 件
+newbie_start sect_copy self_sea chen_brew chen_pill chen_last shen_break shen_farewell shen_letter shen_down nvzi_duel nvzi_name nvzi_last nvzi_flat laozu_paper laozu_pill laozu_names laozu_last baitang_sword baitang_last jiangyi_jade jiangyi_seal fu_half zhao_word zhao_copy zhao_last zhao_newstele pair_stove pair_charm pair_names qingwu_sea qingwu_last qingwu_shore chen_after baitang_after laozu_after mx_zhao_steps mx_zhao_page mx_laozu_step mx_laozu_palm mx_self_watch mx_self_scroll mx_self_herb_years mx_chen_ash mx_chen_lid mx_nvzi_count mx_nvzi_leave mx_laozu_eyes mx_laozu_wait mx_xiao_ledger mx_xiao_share mx_baitanginn_wine mx_baitang_guest mx_peiqi_stone mx_peiqi_flint mx_fu_tally mx_fu_last mx_zhao_night mx_zhao_erase mx_shen_sheath mx_shen_roll mx_self_bury mx_pair_lamp mx_pair_fire mx3_shen_lodging mx3_shen_sheath mx3_nvzi_owner mx3_nvzi_trial mx3_xiao_deadroot mx3_xiao_makeup mx3_qingwu_door mx3_qingwu_half mx3_jiangyi_ransom mx3_jiangyi_balance mx3_elder_wood mx3_elder_ruler mx3_lv04_name mx3_lv02_interest mx3_w09_meal mx3_w12_wait mx4_w12_thirty mx5_zongzhu_name_page mx5_dan_granny_dregs mx5_measure_old_verdict mx5_swordmaid_name_tags mx5_fu_shopgirl_wet_tally mx5_fu_interest mx5_shen_sheath_cord mx5_xiao_seed_labels mx5_baitang_whetstone mx5_qingwu_jar_sand mx5_jiangyi_tile_mark mx5_peiqi_straw_shoes mx6_xiao_winter_mat mx6_xiao_ginger mx6_shen_wine mx6_shen_latebook mx6_qingwu_net mx6_baitang_wrap mx6_baitang_name mx6_peiqi_lantern mx6_peiqi_water mx6_jiangyi_robe mx6_zhao_book mx6_zhao_blade mx6_chen_drawer mx6_chen_spoon mx6_lv02_expired mx6_lv02_owed mx7_shen_next_page mx7_xiao_teach mx7_baitang_address mx7_peiqi_names mx7_zhao_print mx7_chen_blank mx7_lv02_lastline mx7_laozu_next mx7_self_relic mx7_libclerk_prior mx7_chen_relic mx7_nvzi_wind mx7_fu_hand mx7_zongzhu_seal mx9_fu_edge mx9_fu_cinnabar mx9_fu_waste mx9_fu_ash mx9_zhen_corner mx9_zhen_magnet mx9_zhen_seat mx9_zhen_paint mx9_dark_step mx9_dark_lamp mx9_dark_name mx9_dark_price
+
+## 2. 单世
+抽卡张数 p50=32 p90=41 max=51 mean=26.9
+去重卡数 p50=32 p90=40 max=51
+寿元（岁） p50=196 p90=203 max=210 mean=149.4
+单世决策点（抽卡+动作+交差）：p50=66；动作 p50=17；交差 p50=14
+空白年（当年没抽到卡） p50=0 p90=0 max=0
+年龄带抽卡数：151+=18611 16-25=11283 26-52=8466 53-80=13539 81-150=28842
+场景访问占比：forest=27.5% sword=15.0% realm=12.5% library=11.4% gate=10.3% alchemy=10.1% plaza=6.6% map=6.6%
+学过一门手艺的世：2966/3000 = 98.9%
+重复抽到（同一世同一 id 第二次起）：442 次 / 共 80741 次 = 0.5%
+
+## 3. 开链
+每世账本行（去重） p50=4 p90=7 max=12 mean=3.1
+开链世占比（≥1 条账本链）：64.2%
+回响世占比（抽到过账本回响 lg_lg_*_N）：62.5%
+开过的链行 id 种类：30；回响卡种类：27
+
+## 4. 渡劫台
+到达 1990/3000 = 66.3%
+成功 1896 / 失败 94 / 重登 382
+成功率（到达者中）= 95.3%
+登台年龄 p50=75 p90=91；登台时道行 p50=158
+登台成功率均值（模型）= 74.9%
+终老时四处完成数 p50=6 p90=6；缺处（世数）：library=528 realm=331 forest=269 sword=219 alchemy=40
+破境世 1990/3000 = 66.3%；其中登台 1990（100.0%）；未破境但登台 0
+没登台那批的一生最高道行 p50=94 p90=108
+终老时道行 p50=205 p90=226；一生最高道行 p50=210 p90=229
+
+## 5. 结局（12 类）
+stele       278  9.3%
+return        2  0.1%
+push          0  0.0%
+back        200  6.7%
+nameless   1010  33.7%
+thunder      94  3.1%
+out           0  0.0%
+bound      1147  38.2%
+well        152  5.1%
+lamp        116  3.9%
+demon         0  0.0%
+heir          1  0.0%
+
+## 6. 经济（每世口径）
+key             得/世p50  耗/世p50  期末p50   期末p90  期末max  有得世%  有耗世%
+lingshi             40       36        2       13       64    99.5    97.5
+pill                 1        1        0        1        6    78.7    58.6
+charm                1        0        1        3        9    68.6     9.8
+array                0        0        0        0        1     0.9     0.0
+herb                19        4       16       27       41    94.3    98.8
+blood                2        0        2        5        9    78.7     1.0
+hide                 0        0        0        0        0     0.0     0.0
+bone                 0        0        0        0        0     0.0     0.0
+tally                1        0        1        1        3    89.0    18.8
+jade                 0        0        0        1        4    34.9    19.1
+yaogu_core           0        0        0        0        0     0.0     0.0
+leize_core           0        0        0        0        0     0.0     0.0
+mat:dan              1        0        1        3        7    61.6     4.2
+mat:fu               1        0        0        2        5    51.8     4.5
+mat:zhen             0        0        0        2        5    48.0     1.0
+（累计得/耗：lingshi=125985/111608 pill=3532/2246 charm=4137/303 array=26/0 herb=48450/12820 blood=7438/29 hide=0/0 bone=0/0 tally=2730/564 jade=1243/615 yaogu_core=0/0 leize_core=0/0 mat:dan=3980/258 mat:fu=2642/281 mat:zhen=2335/68）

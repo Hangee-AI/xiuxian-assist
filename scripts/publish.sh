@@ -33,11 +33,18 @@ echo "[1/5] 语法校验 src/*.js"
 for f in src/*.js; do node --check "$f"; done
 
 echo "[2/5] 打包"
+# 剑狱首屏 pfx-lite.js：缺失时线上会被 SPA 回退成 200 text/html，先产出再打进 dist
+node scripts/build-pixelfx.mjs
 node scripts/build-viewer-test.mjs
 # 后山秘境（纯代码 3D 五景）：独立构建脚本，产物落 根 shijing.js / dist/shijing.js / dist/shijing.html
 if [ -f scripts/build-shijing.mjs ]; then
   echo "  构建后山秘境（纯代码五景）"
   node scripts/build-shijing.mjs
+fi
+# 云游（3D 御剑外景）：独立构建脚本，产物落 根 yujian.js / dist/yujian.js / dist/yujian.html
+if [ -f scripts/build-yujian.mjs ]; then
+  echo "  构建云游（3D 御剑外景）"
+  node scripts/build-yujian.mjs
 fi
 # 风回原（2D 御风长卷）：独立构建脚本，产物落 根 petal2d.js / dist/petal2d.js / dist/petal2d.html
 if [ -f scripts/build-petal2d.mjs ]; then
@@ -48,10 +55,18 @@ fi
 echo "[3/5] 同步 dist-share（页面 + 素材）"
 cp dist/scenes.html dist/scenes.js dist/panorama.html dist/pano.js dist-share/
 cp dist-share/panorama.html dist-share/index.html
+# A-18F：主游戏移动端补丁样式 + 网页版离线 SW + 剑狱 pixelfx
+for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
+  [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
+done
 # 后山秘境页：shijing.html + shijing.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
 for f in shijing.html shijing.js petal2d.html petal2d.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
 done
+# 云游页：yujian.html + yujian.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
+if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
+  cp -f dist/yujian.html dist/yujian.js dist-share/
+fi
 # 字体子集：shijing.html 与根 fonts.js 都会引用；缺失时页面会回落系统衬线，这里显式带上
 if [ -f "$ROOT/assets/fonts/NotoSerifSC-subset.woff2" ]; then
   mkdir -p "$ROOT/dist-share/assets/fonts"
@@ -77,6 +92,15 @@ done
 # 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
 cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"
+
+# H-03W 起首页主视觉是 keyart-v3-a：旧发布目录里已有同名文件，
+# 上面「只补缺失」不会覆盖，必须显式同步，否则源图更新后线上继续用旧版。
+mkdir -p "$ROOT/dist-share/assets/scenes/resp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-960.webp" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-960.webp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.webp" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-1600.webp"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-960.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-960.jpg"
+cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-1600.jpg"
+cp -f "$ROOT/public/assets/scenes/keyart-v3-a.jpg" "$ROOT/dist-share/assets/scenes/keyart-v3-a.jpg"
 
 # 发布目录里不放大件：world 点云 + glb 只有一个 3D 彩蛋页用得上，
 # 但它们会让每次 push 都超时（历史上就是这么把仓库撑到 200MB+ 的）。
@@ -148,6 +172,12 @@ cp -f "$ROOT/dist/index.html" "$PORT/index.html"
 cp -f "$ROOT/dist-share/scenes.html" "$ROOT/dist-share/panorama.html" \
       "$ROOT/dist-share/scenes.js" "$ROOT/dist-share/pano.js" "$ROOT/dist-share/robots.txt" \
       "$ROOT/dist-share/app-version.json" "$PORT/" 2>/dev/null || true
+# A-18F：移动端补丁样式 / 离线 SW / pfx-lite.js 必须落在站点根目录（与 scenes.html / dungeon.html 同层）
+for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
+  for d in "$ROOT/dist-share" "$ROOT/dist"; do
+    if [ -f "$d/$f" ]; then cp -f "$d/$f" "$PORT/$f"; break; fi
+  done
+done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
 for f in shijing.html shijing.js petal2d.html petal2d.js; do

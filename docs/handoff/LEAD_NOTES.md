@@ -1,5 +1,55 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## W5：0.3.0 上线 + 第五轮派单「让改动看得见」（12-17 09:14）
+
+- 0.3.0 已合入：`main` = `06e0b4a`（`lingxu/integration` `024baaf` 全量 + 版本 0.3.0 + 重建产物）；构建链 11 步全 exit 0；`release-check` 构建后 33 PASS，仅 2 项「发布目录」检查待 `publish.sh` 同步 `.publish-tree` 后通过。线上生效以 `https://xiuxian1-a10.pages.dev/` 复验为准（发布进行中）。镜像 `main`/`assist` 已推 `06e0b4a`。
+- 团队三悬项拍板：①**素材全在 lead 完整工作区**（fonts 1.14MB、intro-a/b 4.7MB、bgm 8 首、dungeon 427 文件 24MB、world 点云 137.7MB、public/assets 1.19GB）——镜像 clone 故意不带；不再为此停工，正式包 lead 重打；②**真人试玩由用户组织 5 人**、AI 不冒充不造数；③**推送统一 `lingxu/integration`**，403 即停走 `git bundle`/`format-patch` + `ls-remote` 证据，不许声称已推。
+- 用户 m11637：「可以派下一轮任务了吗 感觉改动不是很明显啊 你在任务里面写明白一点啊 详细一点」→ 写 `docs/handoff/DISPATCH_W5_VISIBLE.md`（V 轨 20 项可见验收 + 第 1/2/3 批 + Gate + 可转发话术 §6）。核心：0.3.0 先让玩家 5 分钟内看到变化；40 世纯读 49→60–90 分；试玩与发布物料收口 0.4.0。旧数 588/42/188/240,121 作废（见下）。
+- 权威数字（`06e0b4a`）：EVENTS **637** · MINDS **265** · PEOPLE **44**（ORDER 27）· 开篇 **42** · 回响 **46** · STORY **54** · FATES 14 · FATE_ENDINGS 5 · 图鉴 10 类 244 项/去重 **190** · data 中文 **261,185**；40 世中位 **113 张 / 21,876 字 / 纯读 49 分 / 含决策 64 分**。
+- 待办：lead = 发布 0.3.0 验证 + 推 docs；用户 = 把 §6 话术转给团队助手；团队 = 第 1 批（W5-C1 补字、E-14/15/16、I-03、I-04、G-11、J-01、I-01、P-21、P-20/P-23..29、W5-V 走查）。
+
+> 2026-12-17 09:14 · lead
+
+## I 轨增补：UI 升级 II / 美术生图 / 突破玩法（12-16 22:40）
+
+- 用户 m10936：「可以 ui 方面升级界面 美术方面生图」；m10954：「可以再升级 还有别的突破玩法 简单越简单越好 直观」→ `DISPATCH_W4_ROUND4_80.md` 追加 **§8 I 轨 7 张**（总卡数 58→65）：I-01 UI 升级 II·首屏即玩法（热文件，lane S）；I-02 美术生图包（≥24 个 `scripts/gen-art.mjs` job + 出图入库 ≥6 张 + 接入/回退）；I-03 破境试炼（5 境·成功率表·3 选 1·失败不清空）；I-04 心魔三问（渡劫前 3 题 2 选 1）；I-05 命格与悟道（开局 3 选 1 命格 + 每 5 年悟道）；I-06 接入调平；I-07 减法与直觉引导（走查清单 + 随 I-01 落地）。铁律：一屏、最多 3 选 1、每个选项写清结果、失败不清空进度、不新增教程型系统、不新增独立 HTML。
+- 批次：立即 = I-02（提示词/脚本）/ I-03 / I-04 / I-05（新模块，life.js 钩子 lead 合）/ I-07 清单；lane S = I-01 → I-07 落地 → I-02 接入；I-06 由 lead 在 I-03/04/05 合入后安排。
+- **K 轨已全部合入**：K-27（`827888f` 三档存档/备份/导出导入/坏档恢复）、K-26（`b833eb1` 成就 43 项 + wide 加 achievements）、K-28（`9838210` 设置/无障碍/字号三档/高对比/减少动效/键位重绑；`src/settings.js` 统一标题/全景/主体；与 K-27 `saves.js`/`readSlots` 并存）。K-28 解冲突后：`validate` ERROR 0 WARN 2；`test-ledger` 222 PASS；`test-endings` 41 PASS；`test-first-hour` PASS（WARN Ⅲ-7）；`check-chain` OK；`sim-events 10` 每世 64 次/96 种；build+vite（`index-UVBcRXZk.js` 40.02 kB / `index-C9hBSr40.css` 39.68 kB）+clean+release-check 全过；浏览器冒烟：标题 `#menu-settings` 面板正常（字号标准/大/特大、高对比、减少动效、音量、键位），切特大/切换开关落盘 `lingxu.settings.v1`；标题 `#menu-saves` 三档存档面板、`/scenes.html` `#btn-achievements` 成就面板均正常（截图 `docs/review/shots/smoke-k28-settings*.png`、`smoke-k27-title-saves.png`、`smoke-k26-achievements.png`）；errors 0、netfail 0。
+- **美术生图现状**：lead 22:40 用 `scripts/gen-image.mjs docs/art/prompts/keyart-v3-a.txt keyart-v3-a` 走 Lux3D（key 在 `C:/古风/apikey.txt`）实测返回 `BusinessError: no credits`（额度用尽）。提示词已存 `docs/art/prompts/keyart-v3-a.txt`（标题 keyart 16:9，左 40% 留白、无文字无水印；青绿×暗金×暖灯）。**用户 m11066 拍板：「美术先让他们自己生成」→ 美术生图由团队助手自行生成/出图入库**（lead 侧不再依赖 Lux3D）；助手若无生图工具则交提示词包+阻塞说明。I-02/H-03/H-04 卡面已同步该口径。
+- 待办：lead = 推 9838210 + I 轨文档、把 I 轨话术转给用户、等新交付；用户 = 把 §5/§7/§8 合并话术转给团队助理；拍板真人试玩/Steam/定价/token 轮换。
+
+> 2026-12-16 22:40 · lead
+
+## W4 四轮增补：用户授权整体翻新 → H 轨 8 张（12-16 22:10）
+
+- 用户 m10848：「可以对游戏整体进行翻新优化 美术重构优化 Ui界面 玩法操作 画面质量啥的」→ `DISPATCH_W4_ROUND4_80.md` 追加 **§7 H 轨 8 张**（总卡数 50→58；画面/美术/UI 目标 ≥75%）：H-01 美术圣经 v2+翻新规范（doc）；H-03 场景插画/主视觉重制（doc+新图）；H-04 立绘/头像/结局 CG/图标统一补缺（doc+新图）；H-05 后山实景 3D + 主游戏氛围动态画面质量；H-02 核心 UI 翻新（标题/HUD/命簿/事件卡/人物/账本/图鉴/设置/背包）；H-06 玩法操作手感；H-07 移动端 390 翻新（与 K-29 合并）；H-08 开场/五幕/结局/新玩法演出转场。
+- 批次：立即 H-01/H-03/H-04/H-05(shijing)；lane S（G-01 之后）H-02→H-06→F-05→G-07→H-08→…；§7 末尾有给团队助理的追加话术。
+- lead 侧进度：`0192921` 已推（镜像 main/assist + 私有 assist）；K-27 已合（`827888f`，三档存档/导出导入/坏档恢复）；K-26 已合（`b833eb1`，成就 43 项 + wide 表加 achievements）；K-28（设置/无障碍/字号/键位）与 K-27/K-26 在 `src/main.js`/`src/scenes.js` 冲突，待手工合（settings.js 统一设置入口）。**合 K-26/27/28 后基线待重跑 validate/test-*/build。**
+
+> 2026-12-16 22:10 · lead
+
+## W4 四轮：80% 收口 + 可玩性大改派单（12-16 21:57）
+
+- 用户拍板（m10757）：「推进太慢；全方面派任务；具体要达到什么效果；可以对原有逻辑修改和优化；把不好的地方去掉；加新东西；可玩性和娱乐性太少；至少完成整体完成度 80%」。→ 写 `docs/handoff/DISPATCH_W4_ROUND4_80.md`（唯一派单表，50 张卡；§0 效果清单+完成度口径、§2 批次/热文件串行、§3 出口 Gate、§4 规则、§5 给团队助理的转发话术、§6 索引）。
+- 结构：**G 轨 12 张**（G-01 年度行动系统=串行首卡；G-02 试炼·斗法；G-03 丹道/制符；G-04 后山秘境寻物试炼；G-05 命格+传承；G-06 节奏密度；G-07 12 结局收口+演出；G-08 事件检定/风险；G-09 视听反馈；G-10 图鉴/成就 2.0；G-11 五幕目标；G-12 减法/入口收束）；**F 轨 7 张**（F-05/06/08/09/10/11/12）；**E-14/15/16**（ext12/13/14，好玩优先 16/20/20）；**S-19/20/21**；**A-18/26/27/28**；**P-20、P-23..P-29、L-01..L-04**；**K-14/16/18/19/20/22/23/29/30**。
+- 批次：第 1 批立即（G-01 独占热文件 + G-02..05 新模块 / E / S / P / L / K-19·23·14·16 / A-18 并行）；第 2 批串行（lane L=`src/life.js`：G-06→G-11→F-06→F-09→F-12；lane S=`scenes.js/scenes.html/index.html/main.js/pano.js`：F-05→G-07→G-08→G-09→G-10→G-12→F-11→K-18→K-20→K-29）；第 3 批末端 A-26→A-27→A-28 / F-12。
+- 拍板（回答 F-01 §6）：单世 ≥45 按事件+心事+关键节点（本轮目标 ≥80 卡/≥100 决策）；不可达 ≤10 不含排他分支（o_/sp_/g_/w_ 单列）；链首见 cover max ≤60 + 首小时三记忆点 ≤60 岁；允许 a2 提前/改 a2e3 场景门，但 `ch1_coal` 仍 19 岁；允许放宽 `MIND_MAX`/心事链前置（不可达心事 ≤15）；可动 `YEAR_FLOW`/动作跨年/渡劫率/资源；1.0 范围 = 2D 主游戏 + 后山秘境可玩扩展，风回原冻结降级/隐藏，剑狱附录不主推。
+- 状态：main=`6260ed4`（三轮 28 支已合、已推镜像/私有）；K-26/27/28 未合（基线 432bc85，只取 feature 文件手动合）；20:28 后无新 deliver 分支（助手队列空，等本轮派单）。
+- 待办：lead = 同步三份文档 → commit/push → 合 K-26/27/28 → 第三轮回执 → 跟进第四轮交付/合入/0.3.0→0.4.0；用户 = 把 §5 话术转给团队助理 + 拍板真人试玩/Steam/定价/token 轮换。
+
+> 2026-12-16 21:57 · lead
+
+## W4 三轮：二轮 28 支合入 + F 轨修复 + 第三轮派单（12-16 19:10）
+
+- **二轮交付已收 28 支、合入 25 支**（本批 commit；详见 `receipts/R-W4-ROUND2-BATCH.md`）：C-18..C-25（8 链，含 `roomkey`/`inkcopy`/`lingce`/`yaopu`/`libscribe`/`taimu`/`tongmen`/`chatan`）、E-10（20/20 收口）、E-11（首版 10 张）、M-06（16/16 收口）、M-07..M-10、N-09、N-16（首版 2/4）、K-21（PASS 86/FAIL 0/WARN 3）、A-16/A-17/A-19/A-20/A-21/A-24/A-25。**K-26/K-27/K-28 已收、lead 合并中**（三者改同一批 scenes/index/main 文件，互相冲突，需手工顺序合）。合入后基线：事件 588 · 心事 265 · 账本开头 42 · 回响链 46 · 人物 42（ORDER 25）；validate ERROR 0 · WARN 2；test-ledger 222 PASS；check-chain OK；build+vite+clean+release-check 全过。
+- **踩坑已修**：N-09 的 `bioExtra` 触发 validator 严格规则 → 已放宽为 bio 5 或 7 段、at 允许 0/15/35/60/85/45/70（WARN 回落 2）；E-11 `a2e9_` 前缀抽不到（中段口只认 `a2_` 且窗口到 52）→ `src/life.js` 中段口改认 `a2e*`、窗口 26–55，E-11 放量到 18。
+- **审计全部转 F 轨修复卡**：F-01 可达性排期（A-17）、F-02 结局 P0（A-19 D1/D2/D3）、F-03 文案（A-25）、F-04 口径（A-20，只改文档）、F-05 首小时（A-16，等 K 轨合入后通知）、F-06 数值（A-24）、F-07 合规补证（A-21）、F-08 首小时脚本 WARN（K-21）。`life.js` 只允许 F-01→F-02→F-06 串行改。
+- **第三轮派单**：`docs/handoff/DISPATCH_W4_ROUND3.md`（F 轨先修 + 二轮未到续派 E-12..16/N-10..14/A-18/A-23/P-21..29/L-02..04 + 收口小单 E-11 补 8、N-16 补 painter/night_walker + K 轨 K-19/20/22/29/18/30/14/16）；转发话术在 §10。
+- 未到/待办：A-18、A-23（等 F-01 后跑）、P-21..P-29、L-02..L-04、K-18/19/20/22/29；K-14/K-16 转 P2。
+- 用户下一步：把 `DISPATCH_W4_ROUND3.md` §10 话术转给团队助理；lead 继续 commit/push、合 K-26/27/28、0.3.0。
+
+> 2026-12-16 19:10 · lead
+
 ## W4 二轮：C-16 最终 / C-17 / N-15 4/4 合入 + 下一轮派单（12-16 13:00）
 
 - **已验收合入**（本批 commit）：C-16 最终（dbe049c，占位换回 `zongzhu`）、C-17（e6d6774，守剑婢 `oldblade` 链，1,515 字）、N-15 4/4（8ea3b31，`sweeper` 阿拾 + `smith` 石大壮）；合入后基线：EVENTS 549 · MINDS 183 · OPENERS 33 · 回响链 37 · PEOPLE 36；`validate-content` ERROR 0 · WARN 2；`sim-events 10` / `check-chain` / `test-ledger` **222 PASS**；`build-viewer-test` + vite（`index-K3gwI_Uh.js`）+ `clean-dist-hashes`（0）+ `release-check` 全过。镜像 main/assist 与私有 assist 已推。

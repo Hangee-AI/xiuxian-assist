@@ -19,10 +19,16 @@ import * as arts from './arts.js';
 import * as arena from './arena.js';
 import * as bgm from './bgm.js';
 import * as codex from './codex.js';
+import { sfx as sharedSfx } from './audio.js';
 
 const qs = new URLSearchParams(location.search);
 import { SAVE_KEY, SETTINGS_KEY, SLOTS_KEY, SAVE_VERSION, migrateSave, flushSaveFromDisk } from './save-keys.js';
 import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
+/* K-28：全景页也吃同一份字号 / 高对比度 / 减少动效设置。 */
+import {
+  readSettings as readSharedSettings, applyAccessibility, applyTextScale,
+  applyContrast, applyReduceMotion, TEXT_SCALES, textScaleName, normalizeTextScale,
+} from './settings.js';
 let saved = migrateSave(JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')) || {};
 // 别的标签页改了命簿，这一页的副本也要跟着换，不能拿旧副本回写。
 window.addEventListener('storage', (ev) => {
@@ -32,32 +38,72 @@ window.addEventListener('storage', (ev) => {
 let settings = {};
 try { settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); } catch { /* 设置坏了就当默认 */ }
 
-/* 与舆图页共用设置的极简音效：只在热点交互时响，不加载任何素材 */
-let panoAudio = null;
+/* K-28：先把本机设置落到 <html>，再建全景；字号 / 高对比度 / 减少动效
+   在这里也要生效，否则从主体退回山门会突然变小、变灰、又开始飘。 */
+installA11yStyle();
+applyAccessibility(readSharedSettings());
+
+function installA11yStyle() {
+  if (document.getElementById('k28-a11y-style')) return;
+  const st = document.createElement('style');
+  st.id = 'k28-a11y-style';
+  st.textContent = `
+    /* 字号三档：全景页面板与命簿正文跟着 --fs-k 缩放 */
+    #panel-root .panel h2 { font-size: calc(23px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .lede,
+    #panel-root .panel .bk-name,
+    #panel-root .panel .bk-note { font-size: calc(13px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .bk-sub { font-size: calc(11px * var(--fs-k, 1)) !important; }
+    #panel-root .panel .btn { font-size: calc(11.5px * var(--fs-k, 1)) !important; }
+    #panel-root .panel textarea { font-size: calc(12px * var(--fs-k, 1)) !important; }
+
+    /* 高对比度：正文纯白、面板纯黑、描边加亮；布局不动 */
+    html[data-contrast="high"] body { background: #000 !important; }
+    html[data-contrast="high"] #panel-root .panel {
+      background: #000 !important; border-color: #ffe7a6 !important;
+    }
+    html[data-contrast="high"] #panel-root .panel h2,
+    html[data-contrast="high"] #panel-root .panel .lede,
+    html[data-contrast="high"] #panel-root .panel .bk-name,
+    html[data-contrast="high"] #panel-root .panel .bk-note,
+    html[data-contrast="high"] #panel-root .panel .bk-sec,
+    html[data-contrast="high"] .brand-cn,
+    html[data-contrast="high"] .brand-en,
+    html[data-contrast="high"] .merit,
+    html[data-contrast="high"] .life-line,
+    html[data-contrast="high"] #mind-line,
+    html[data-contrast="high"] #hint { color: #fff8e8 !important; }
+    html[data-contrast="high"] #panel-root .panel .bk-sub,
+    html[data-contrast="high"] .life-line em { color: rgba(255,248,232,.86) !important; }
+    html[data-contrast="high"] #panel-root .panel .btn {
+      background: #0a0a0a !important; color: #fff8e8 !important; border: 1px solid #ffe7a6 !important;
+    }
+    html[data-contrast="high"] #panel-root .panel .btn.gold { background: #ffe7a6 !important; color: #000 !important; }
+    html[data-contrast="high"] #panel-root .panel textarea {
+      background: #000 !important; color: #fff8e8 !important; border-color: #ffe7a6 !important;
+    }
+    html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
+
+    /* 减少动效：与系统 prefers-reduced-motion 同一套效果 */
+    html[data-motion="reduce"] *,
+    html[data-motion="reduce"] *::before,
+    html[data-motion="reduce"] *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+    }
+    html[data-motion="reduce"] .lifefx-num,
+    html[data-motion="reduce"] .lifefx-vig { animation: none !important; opacity: .9; }
+  `;
+  document.head.appendChild(st);
+}
+
+/* 与舆图页共用设置与总线：山门热点也走 audio.js，不再自建 AudioContext。 */
 function panoSfx(kind) {
-  const vol = audioLevels().sfx;
-  if (vol <= 0) return;
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    panoAudio = panoAudio || new AC();
-    if (panoAudio.state === 'suspended') panoAudio.resume();
-    const t = panoAudio.currentTime;
-    const c = kind === 'enter'
-      ? { f: 150, to: 70, dur: 0.5, type: 'sine' }
-      : { f: 480, to: 620, dur: 0.10, type: 'sine' };
-    const o = panoAudio.createOscillator();
-    const g = panoAudio.createGain();
-    o.type = c.type;
-    o.frequency.setValueAtTime(c.f, t);
-    o.frequency.exponentialRampToValueAtTime(c.to, t + c.dur);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.07), t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + c.dur);
-    o.connect(g).connect(panoAudio.destination);
-    o.start(t);
-    o.stop(t + c.dur + 0.02);
-  } catch { /* 音频不可用就静音 */ }
+  if (audioLevels().sfx <= 0) return;
+  sharedSfx(kind === 'enter' ? 'fog' : 'click', true);
 }
 const meritEl = document.getElementById('merit-value');
 function lifeHudText() {
@@ -299,7 +345,7 @@ const SPOT_BY_PANO = {
     { id: 'sky', lon: 1.93, lat: 0.37, label: '天 · 低云', act: 'say', text: '云压得比山低。这里的太阳落得比别处慢，像被什么拽着。' },
   ],
   alchemy: [
-    { id: 'cauldron', lon: 1.60, lat: -0.10, label: '丹炉 · 起火炼丹', act: 'panel', to: 'alchemy' },
+    { id: 'cauldron', lon: 1.60, lat: -0.10, label: '丹炉 · 炼丹 / 制符', act: 'panel', to: 'alchemy' },
     { id: 'herbs', lon: 2.14, lat: -0.42, label: '药圃 · 采两株', act: 'say', text: '紫花草刚开，叶背有霜。陈执事说采药要看节气，早三天是草，晚三天是柴。' },
     { id: 'gourd', lon: 1.05, lat: 0.02, label: '葫芦架 · 晒药', act: 'say', text: '架上的葫芦晒了不知多少年，摇一摇，里面是空的。' },
     { id: 'hall', lon: 1.60, lat: 0.45, label: '丹房 · 檐下', act: 'say', text: '檐角被炉火熏黑了。炼丹的人，先学会的是被熏。' },
@@ -315,7 +361,7 @@ const SPOT_BY_PANO = {
     { id: 'scroll', lon: -0.26, lat: -0.36, label: '残破卷轴 · 参一悟', act: 'slot' },
     { id: 'jade', lon: 0.38, lat: 0.27, label: '玉简阵 · 抬头', act: 'say', text: '上百枚玉简悬在半空，慢慢转。你看久了会分不清是它们在转，还是你在转。' },
     { id: 'cabinet', lon: -0.08, lat: 0.16, label: '锁链经柜', act: 'say', text: '经柜上缠着铜链，锁是死的。柜门上有几道新抓痕——不像人手。' },
-    { id: 'learn', lon: 1.24, lat: -0.30, label: '经案 · 抄经学艺', act: 'learn' },
+    { id: 'learn', lon: 1.24, lat: -0.30, label: '经案 · 抄经学艺（旧法）', act: 'learn' },
     { id: 'lamp', lon: 1.05, lat: -0.10, label: '长明灯 · 照看', act: 'say', text: '灯芯烧到只剩一指长，火却一直是同一个形状，从没晃过。' },
   ],
   plaza: [
@@ -329,7 +375,7 @@ const SPOT_BY_PANO = {
      右半是笔架朱砂罐；阵眼正中一道天光、地面是阵纹；百宝阁左货架、右柜台、两盏灯。
      主热点的 v 都留在 0.56 附近——球面贴图下这样才是平视入场，不会一进来就低头看地。 */
   fu: [
-    { id: 'pano-fu-desk', ...uvSpotImg(0.75, 0.56), label: '石案 · 铺纸画符', act: 'panel', to: 'fu' },
+    { id: 'pano-fu-desk', ...uvSpotImg(0.75, 0.56), label: '石案 · 制符台', act: 'panel', to: 'fu' },
     { id: 'pano-fu-cliff', ...uvSpotImg(0.20, 0.34), label: '崖壁 · 前人笔意', act: 'say', text: '崖壁上有一整片朱砂红，红里压着几道笔锋。没有落款——刻的人显然不打算让谁认出来。' },
     { id: 'pano-fu-paper', ...uvSpotImg(0.16, 0.82), label: '纸堆 · 没裁完的', act: 'say', text: '一堆裁了一半的黄纸，刀口齐齐朝山下。像有人裁到一半，被叫走了，再没回来。' },
     { id: 'pano-fu-wind', ...uvSpotImg(0.52, 0.44), label: '崖口 · 山风', act: 'say', text: '风从崖口上来，把没压住的纸掀起一角。朱砂味被吹散了一点，又回来。' },
@@ -605,7 +651,7 @@ function openSpirit() {
 
 function closeSpirit() { panelRoot.classList.remove('open'); }
 
-/* 藏经阁 · 抄经学艺：学一门手艺，斗法里才有「神通」 */
+/* 藏经阁 · 旧法师承（保留）：丹道/制符的新法正门在炼丹房，阵法仍走这里 */
 function openLearn() {
   const st = readSave();
   const lf = lifeEnsure(st);
@@ -616,14 +662,26 @@ function openLearn() {
       <span>${learned ? '已入门' : '未学'}</span>
     </div>`;
   }).join('');
-  panelBody.innerHTML = `<h2>藏经阁 · 内殿<span>抄 经</span></h2>
-    <p class="lede">案上摊着几卷经。抄一夜，能抄进一门手艺里——但一夜就是一年。</p>
+  panelBody.innerHTML = `<h2>藏经阁 · 内殿<span>旧法师承 · 抄经</span></h2>
+    <p class="lede">案上摊着几卷旧经。抄一夜，能入一门旧师承——但一夜就是一年。<b>新法</b>（丹道 / 制符）不靠师承，在炼丹房选方、看火候；阵法仍走这里的师承旧法。</p>
     <div class="path-row">${rows}</div>
-    <p class="lede" style="opacity:.6">你今年 ${lf.year} 岁，悟 ${lf.wu || 0}。学一门要悟 2 点、一年。</p>
+    <p class="lede" style="opacity:.6">你今年 ${lf.year} 岁，悟 ${lf.wu || 0}。旧法入门要悟 2 点、一年；拜过师新法成算仍 +4%。</p>
     <div id="learn-out" class="lede" style="color:#e8c98a"></div>
-    <button class="btn ghost" data-close3>收起（Esc）</button>`;
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" id="learn-to-alchemy">去炼丹房 · 新法</button>
+      <button class="btn" id="learn-to-fu">去符山制符台</button>
+      <button class="btn" data-close3>收起（Esc）</button>
+    </div>`;
   panelRoot.classList.add('open');
   panelBody.querySelector('[data-close3]')?.addEventListener('click', closePanel);
+  panelBody.querySelector('#learn-to-alchemy')?.addEventListener('click', () => {
+    closePanel();
+    openEmbedPanel('alchemy');
+  });
+  panelBody.querySelector('#learn-to-fu')?.addEventListener('click', () => {
+    closePanel();
+    openEmbedPanel('fu');
+  });
   panelBody.querySelectorAll('.path-card').forEach((el) => {
     el.addEventListener('click', () => {
       const k = el.dataset.p;
@@ -635,11 +693,13 @@ function openLearn() {
         learnPath(c, k, k);
         lifeEnsure(c).wu -= 2;
         lifeSpend(c, 1);
-        lifeLog(c, 'deed', `你在藏经阁抄了一夜经，入了${PATH_NAMES[k] ? PATH_NAMES[k].name : k}的门。`);
+        lifeLog(c, 'deed', `你在藏经阁抄了一夜经，入了${PATH_NAMES[k] ? PATH_NAMES[k].name : k}的旧师承。`);
       });
       el.classList.add('done');
       const sp = el.querySelector('span'); if (sp) sp.textContent = '已入门';
-      if (out) out.textContent = '抄完了。这门手艺，斗法时能当「神通」用。';
+      if (out) out.textContent = k === 'zhen'
+        ? '抄完了。阵法仍走旧法师承，斗法时能当「神通」用。'
+        : '抄完了。旧法师承在新法成算里仍 +4%，斗法时也能当「神通」用。';
     });
   });
 }
@@ -1348,13 +1408,11 @@ function renderBattleEnd() {
   };
   const winLine = (WIN_LINES[realmName] || WIN_LINES.筑基)[B.turn % 3];
   const lfNow = lifeEnsure(stNow);
-  const nextHint = !lfNow.bag?.pill && !stNow.done?.alchemy
-    ? '丹房那边的炉子还温着——药不够的话，先在林子里采两株。'
-    : !stNow.life?.craft?.paths
-      ? '藏经阁的经案上压着一卷没抄完的东西，去抄一夜，能学一门手艺。'
-      : !stNow.done?.sword
-        ? '剑冢的石中剑还插着。它动过一下，你没去看。'
-        : '雾更浓了。往深处走，会遇到别的东西。';
+  const nextHint = !lfNow.bag?.pill && !stNow.done?.alchemy && !(lfNow.alchemy && lfNow.alchemy.crafts > 0)
+    ? '炼丹房那边的炉子还温着——药不够的话，先在林子里采两株。'
+    : !stNow.done?.sword
+      ? '剑冢的石中剑还插着。它动过一下，你没去看。'
+      : '雾更浓了。往深处走，会遇到别的东西。';
   const noteRe = /折寿|丢了|丢一件|没取|什么都没/;
   const penal = (lines || []).filter((t) => noteRe.test(t));
   const gains = (lines || []).filter((t) => !noteRe.test(t));
@@ -1394,7 +1452,7 @@ function renderBattle(msg) {
       <button class="btn gold" id="bt-sword">剑击</button>
       ${art
         ? `<button class="btn" id="bt-art">神通 · ${art.name}</button>`
-        : '<button class="btn" disabled title="去丹房/藏经阁跟师父学一门手艺">神通 · 未学</button>'}
+        : '<button class="btn" disabled title="去炼丹房学一门手艺（丹道 / 制符，新法不靠师承）">神通 · 未学</button>'}
       <button class="btn" id="bt-bag">储物袋 · 符${lf.bag.charm} 丹${lf.bag.pill}</button>
       <button class="btn" id="bt-flee" title="成了也得留点东西：袋里有材料丢一件，没有就折寿一年">遁走</button>
     </div>`}
@@ -2213,7 +2271,8 @@ window.__pano = {
 const SLOT_COUNT = 9;
 const DEFAULT_SETTINGS = {
   skipIntro: false, noNarration: false, voiceNarration: true, bgmPick: 'random',
-  difficulty: 'normal', ...AUDIO_DEFAULTS,
+  difficulty: 'normal', textScale: 'standard', reduceMotion: false, highContrast: false,
+  ...AUDIO_DEFAULTS,
 };
 const PICK_NAMES = ['曲目一', '曲目二', '曲目三', '曲目四', '曲目五'];
 const PANO_CHEERS = [
@@ -2224,8 +2283,13 @@ const PANO_CHEERS = [
 ];
 
 function readSettingsNow() {
-  try { return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); }
-  catch { return Object.assign({}, DEFAULT_SETTINGS); }
+  try {
+    const st = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
+    st.textScale = normalizeTextScale(st.textScale);
+    st.highContrast = !!st.highContrast;
+    st.reduceMotion = !!st.reduceMotion;
+    return st;
+  } catch { return Object.assign({}, DEFAULT_SETTINGS); }
 }
 function writeSettingsNow(o) {
   settings = saveAudioSettings(o);
@@ -2442,6 +2506,19 @@ function openBook(note) {
       <div class="bk-name">背景音乐<span class="bk-sub">关掉就只剩风声</span></div>
       <div class="bk-act"><button class="btn" data-toggle="bgm">${st.bgm ? '开' : '关'}</button></div>
     </div>
+    <div class="bk-sec">显示与无障碍</div>
+    <div class="bk-row">
+      <div class="bk-name">字号 · ${textScaleName(st.textScale)}<span class="bk-sub">标准 / 大 / 特大；只换字，不动布局</span></div>
+      <div class="bk-act">${TEXT_SCALES.map((s) => `<button class="btn${st.textScale === s.id ? ' gold' : ''}" data-pano-scale="${s.id}">${s.name}</button>`).join('')}</div>
+    </div>
+    <div class="bk-row">
+      <div class="bk-name">高对比度<span class="bk-sub">正文纯白、面板纯黑、描边加亮</span></div>
+      <div class="bk-act"><button class="btn${st.highContrast ? ' gold' : ''}" data-pano-contrast>${st.highContrast ? '开' : '关'}</button></div>
+    </div>
+    <div class="bk-row">
+      <div class="bk-name">减少动效<span class="bk-sub">停掉雾、呼吸光与过场淡入</span></div>
+      <div class="bk-act"><button class="btn${st.reduceMotion ? ' gold' : ''}" data-pano-motion>${st.reduceMotion ? '开' : '关'}</button></div>
+    </div>
     <div class="bk-sec">这一世</div>
     <div class="row" style="margin-top:14px">
       <button class="btn" id="bk-wipe">重入轮回（清空存档）</button>
@@ -2576,6 +2653,27 @@ function openBook(note) {
     }
     openBook(`${k === 'bgm' ? '背景音乐' : '音效'}：${s[k] ? '开' : '关'}。`);
   }));
+  panelBody.querySelectorAll('[data-pano-scale]').forEach((b) => b.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.textScale = b.dataset.panoScale;
+    writeSettingsNow(s);
+    applyTextScale(s.textScale);
+    openBook(`字号调到「${textScaleName(s.textScale)}」。`);
+  }));
+  panelBody.querySelector('[data-pano-contrast]')?.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.highContrast = !s.highContrast;
+    writeSettingsNow(s);
+    applyContrast(s.highContrast);
+    openBook(s.highContrast ? '高对比度已打开。' : '高对比度已关闭。');
+  });
+  panelBody.querySelector('[data-pano-motion]')?.addEventListener('click', () => {
+    const s = readSettingsNow();
+    s.reduceMotion = !s.reduceMotion;
+    writeSettingsNow(s);
+    applyReduceMotion(s.reduceMotion);
+    openBook(s.reduceMotion ? '已关掉非必要动效。' : '动效已恢复。');
+  });
   document.getElementById('bk-wipe')?.addEventListener('click', () => {
     bookConfirm = 'wipe';
     openBook();
