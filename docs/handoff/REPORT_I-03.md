@@ -111,4 +111,14 @@ $ node scripts/test-save.mjs
 
 ## 7. 推送与远端证据
 
-见交付回执（下方由推送后回填 `git rev-parse HEAD` 与 `git ls-remote` 原始输出）。
+分支：`deliver/I-03`（从 `lingxu/integration` @ `56e379d` 切出；基线 `main` @ `5e6c969`）
+
+```text
+$ git rev-parse HEAD
+73501b18f1d023a615f6a4740f00445ad662e662
+
+$ git ls-remote origin refs/heads/deliver/I-03
+73501b18f1d023a615f6a4740f00445ad662e662	refs/heads/deliver/I-03
+```
+
+推送结果：`* [new branch] deliver/I-03 -> deliver/I-03`（退出码 0）。报告回填提交为下一次 push，远端最终 hash 以本条 `ls-remote` 复核为准。
