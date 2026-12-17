@@ -158,10 +158,18 @@ node scripts/test-actions.mjs      → 75 PASS / 0 FAIL
 
 - 本地实现提交：`5c9b78b604e1a647fed82894db22fd7ba6b2ca74`（`feat(G-07): 十二结局收口…`）
 - 报告提交：紧随其后的 `docs(G-07): REPORT_G-07` 提交（本文件）
-- 远端分支：`deliver/G-07`；`git ls-remote` 原始输出见下方（推送尝试后回填）：
+- 远端分支：`deliver/G-07`；推送成功（无 403）。
+- `git ls-remote` 原始输出（回填时远端 = 报告提交 `932ac8b`）：
 
 ```text
-（见下：由推送尝试后的 ls-remote 原始输出回填；403 时停手，交 bundle）
+932ac8b03d5827b23221e524725fff599a68fb97	refs/heads/deliver/G-07
 ```
 
-交付：`deliver/G-07` 分支 + bundle（若 403）。
+- 本地 `git rev-parse HEAD` 原始输出（回填时）：
+
+```text
+932ac8b03d5827b23221e524725fff599a68fb97
+```
+
+- 说明：上述 `932ac8b` 为代码 + 本报告首次推送的提交；随后仅追加本条 ls-remote 回填（docs-only）再推一次，代码/测试/截图未变。原始记录见 `docs/handoff/G-07/raw/git-info.txt`。
+- 交付：`deliver/G-07` 已推远端（`https://github.com/Hangee-AI/xiuxian-assist/tree/deliver/G-07`）。
