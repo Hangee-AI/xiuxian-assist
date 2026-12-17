@@ -121,4 +121,4 @@ $ git ls-remote origin refs/heads/deliver/I-03
 73501b18f1d023a615f6a4740f00445ad662e662	refs/heads/deliver/I-03
 ```
 
-推送结果：`* [new branch] deliver/I-03 -> deliver/I-03`（退出码 0）。报告回填提交为下一次 push，远端最终 hash 以本条 `ls-remote` 复核为准。
+推送结果：`* [new branch] deliver/I-03 -> deliver/I-03`（退出码 0）。以上为功能提交 `73501b1` 的 `ls-remote` 原始输出；本报告的回填提交（`docs(I-03): 回填推送 hash 与 ls-remote 证据`）追加在其后，最终远端 HEAD 以交付回执里的 `git ls-remote` 复核为准。
