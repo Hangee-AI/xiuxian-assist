@@ -1,0 +1,91 @@
+
+> lingxu-xianxia@0.2.1 build:all
+> npm run build && npm run clean:dist && npm run build:shijing && npm run build:petal && npm run build:petal2d && npm run build:yujian && npm run build:viewer
+
+
+> lingxu-xianxia@0.2.1 build
+> vite build --emptyOutDir false && node scripts/build-pixelfx.mjs && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 11 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                      [39m[1m[2m 15.89 kB[22m[1m[22m[2m │ gzip:  5.52 kB[22m
+[2mdist/[22m[2massets/[22m[32mgate-lite-CvrmtZB1.webp  [39m[1m[2m163.73 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[35mindex-DcE9WfCo.css       [39m[1m[2m 40.65 kB[22m[1m[22m[2m │ gzip:  9.03 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-SKYkHkDu.js        [39m[1m[2m 39.91 kB[22m[1m[22m[2m │ gzip: 14.68 kB[22m
+[32m✓ built in 257ms[39m
+✓ pfx-lite.js 打包完成：244 个特效 / 21 个分类
+✓ dist/abyss.html + dist/abyss.js (1499 KB)
+! 跳过烬灯（jindeng.html）：根 jindeng.html 缺失，烬灯页面不在本次发布包内
+✓ dist/backhill.html + backhill.js (1492 KB)
+✓ dist/dungeon.html
+· dist/jindeng.html 未生成（已知不含：缺根 jindeng.html）
+missing asset: models/char1-model.glb
+missing asset: lantern-stone.glb
+missing asset: tower-low.glb
+missing asset: wolf.glb
+missing asset: abyss/shade.glb
+missing asset: gate-ruin.glb
+missing asset: stele.glb
+missing asset: pillar-broken.glb
+missing asset: pillar-fallen.glb
+missing asset: pillar-tall.glb
+missing asset: rubble-pile.glb
+missing asset: wall-niche.glb
+missing asset: wall.glb
+missing asset: banner.glb
+missing asset: statue-hand.glb
+missing asset: voice/bgm/bgm-1.mp3
+missing asset: voice/bgm/bgm-2.mp3
+missing asset: voice/bgm/bgm-3.mp3
+missing asset: voice/bgm/bgm-4.mp3
+missing asset dir: mega/Realistic_Beech_Tree_3D_Vegetation-b9989d64
+missing asset dir: mega/Dead_Tree-32d7481a
+missing asset dir: mega/Cliff_Rock_Boulder_Field-31a6384e
+missing asset dir: mega/Forest_Floor-95f47239
+missing asset dir: mega/Wild_Grass-50d9a417
+missing asset dir: mega/Grass_Clumps-e6d0a66a
+missing asset dir: mega/Old_Gravestone-656f0685
+missing asset dir: mega/Stone_Pillar-15ef9b82
+missing asset dir: mega/Game_ready_grass-ce4a3934
+missing asset dir: mega/Dead_Tree_Stump-e74682c8
+missing asset dir: mega/Ancient_Temple_Stairs-3b79f3b7
+missing asset dir: mega/Ancient_Temple_Jungle_Roots-b8621abc
+missing asset dir: mega/Medieval_Sword-c4ebfb22
+missing asset dir: mega/Grass-2f4c8d27
+missing asset dir: mega/Granite_Rock_Face-6896fe23
+✓ dist/secret-realm.html + secret-realm.js (1.67 MB)
+
+> lingxu-xianxia@0.2.1 clean:dist
+> node scripts/clean-dist-hashes.mjs
+
+- gate-lite-D5IMJ-0R.webp
+清理历史 hash 产物：1 个 · 268.9 KB
+
+> lingxu-xianxia@0.2.1 build:shijing
+> node scripts/build-shijing.mjs
+
+✓ 后山秘境构建完成：shijing.js(4135 KB) · dist/shijing.js(3016 KB) · dist/shijing.html(52 KB)
+  · 提示：dist/assets/fonts/NotoSerifSC-subset.woff2 不存在，dist 版将回退系统衬线字体（不影响功能）
+
+> lingxu-xianxia@0.2.1 build:petal
+> node scripts/build-petal.mjs
+
+✓ dist/petal-2d.js (120 KB) · 2D 版仅保留 JS，入口跳 3D
+
+> lingxu-xianxia@0.2.1 build:petal2d
+> node scripts/build-petal2d.mjs
+
+✓ dist/petal2d.html + dist/petal2d.js (75 KB) · 根 petal2d.js (120 KB)
+
+> lingxu-xianxia@0.2.1 build:yujian
+> node scripts/build-yujian.mjs
+
+✓ 云游构建完成：yujian.js(1.14 MB) · dist/yujian.js(642 KB) · dist/yujian.html(23 KB)
+
+> lingxu-xianxia@0.2.1 build:viewer
+> node scripts/build-viewer-test.mjs
+
+✓ dist/viewer.html(2874 KB) + dist/walk.html(2920 KB) + dist/model.js(983 KB) + workers

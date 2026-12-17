@@ -1,0 +1,16 @@
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/xiuxian-assist/jindeng.html'
+    at Object.readFileSync (node:fs:440:20)
+    at buildJindeng (file:///workspace/xiuxian-assist/scripts/build-jindeng.mjs:51:21)
+    at file:///workspace/xiuxian-assist/scripts/build-backhill.mjs:54:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/xiuxian-assist/jindeng.html'
+}
+
+Node.js v22.23.4

@@ -13,6 +13,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 
+const htmlEntry = path.join(root, 'petal3d.html');
+if (!fs.existsSync(htmlEntry)) {
+  console.error('✗ build-petal3d：根 petal3d.html 缺失（已知不含：petal3d.html 不在发布包内，2D 正式入口为 petal2d.html）');
+  process.exit(1);
+}
+
 await build({
   bundle: true,
   format: 'esm',
@@ -32,7 +38,7 @@ fs.copyFileSync(path.join(dist, 'petal3d.js'), path.join(root, 'petal3d.js'));
 const js = fs.readFileSync(path.join(dist, 'petal3d.js'));
 const tag = crypto.createHash('sha1').update(js).digest('hex').slice(0, 8);
 const html = fs
-  .readFileSync(path.join(root, 'petal3d.html'), 'utf8')
+  .readFileSync(htmlEntry, 'utf8')
   .replace('./petal3d.js', `./petal3d.js?v=${tag}`);
 fs.writeFileSync(path.join(dist, 'petal3d.html'), html);
 

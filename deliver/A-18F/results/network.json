@@ -1,0 +1,191 @@
+{
+  "measuredAt": "2026-12-16T17:39:09.224Z",
+  "base": "http://127.0.0.1:8787",
+  "note": "Weak network 用 CDP Network.emulateNetworkConditions；本容器基线 egress 约 0.1–0.3MB/s，4G 档也受容器出口带宽上限约束；离线判定看 SW/Cache Storage 与重载结果。",
+  "rows": [
+    {
+      "scenario": "offline_title_reload",
+      "profile": "offline",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "transferKB": null,
+      "result": "OK",
+      "detail": "{\"swRegistrations\":1,\"swController\":true,\"cacheKeys\":[\"lingxu-shell-v1\"],\"offUrl\":\"http://127.0.0.1:8787/\",\"offTitle\":\"灵墟 · 仙途\",\"offBody\":\"墟\\n灵墟\\n\\nLINGXU · 仙途\\n\\n入此墟者，各凭灵根，各结因果\\n\\n继续命途\\nCONTINUE\\n启航\\nFIRST RUN\\n\\n启航 · 直接落第一笔；旧命簿从「继续命途」接上\\n\\n剑狱残卷\\n后山秘境\\n命簿\\n存档\\n设置\\n说明\\n制作名单\\n命簿\\n此簿尚白 · 新开一世，第一笔由你落\\n点按 / 空格 推进\\n数字键 选卡\\nEsc 收面板\\n建议全屏 · 键鼠 / 触屏\\nv\"}"
+    },
+    {
+      "scenario": "offline_click_start",
+      "profile": "offline",
+      "page": "title→scenes",
+      "ready": true,
+      "timedOut": false,
+      "fcp": null,
+      "dcl": null,
+      "load": null,
+      "transferKB": null,
+      "result": "OK",
+      "detail": "{\"clicked\":true,\"url\":\"http://127.0.0.1:8787/scenes.html?first=1\",\"title\":\"灵墟 · 仙途\",\"bodyText\":\"‹ 回舆图 · Esc\\n山门 · 叩门入宗\\n石阶 · 回望来路\\n门柱 · 苔痕\\n匾额 · 一个「墟」字\\n山门\\n山门石阶没入雾里。你抬头，只剩一个「墟」字还在匾上。\\n这一处的景致还在路上，先看看舆图上的别处。\\n灵墟\\nLINGXU · 仙途\\n年 16\\n寿元剩 64\\n道行 0 · 练气 · 灵石 0\\n人物\\n心事1\\n因果\\n袋子\\n破境\\n入门 0/7 · 定下身份\\n更多\",\"hasHud\":true,\"hasFirstRun\":true}"
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 72,
+      "lcp": 72,
+      "dcl": 330,
+      "load": 355,
+      "transferKB": 121,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"常规 4G（20ms / 4Mbps / 3Mbps）\",\"elapsedMs\":2864,\"resourceCount\":6,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_4g",
+      "profile": "4g",
+      "page": "scenes",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 476,
+      "lcp": 8248,
+      "dcl": 8154,
+      "load": 8190,
+      "transferKB": 4002,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"常规 4G（20ms / 4Mbps / 3Mbps）\",\"elapsedMs\":10806,\"resourceCount\":24,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 640,
+      "lcp": 2020,
+      "dcl": 1817,
+      "load": 2389,
+      "transferKB": 121,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"Fast 3G（562.5ms / 1.6Mbps / 750kbps）\",\"elapsedMs\":4897,\"resourceCount\":6,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_fast3g",
+      "profile": "fast3g",
+      "page": "scenes",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 2084,
+      "lcp": 21208,
+      "dcl": 21140,
+      "load": 21934,
+      "transferKB": 4001,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"Fast 3G（562.5ms / 1.6Mbps / 750kbps）\",\"elapsedMs\":24442,\"resourceCount\":22,\"errors\":0}"
+    },
+    {
+      "scenario": "weak_slow3g",
+      "profile": "slow3g",
+      "page": "title",
+      "ready": true,
+      "timedOut": false,
+      "fcp": 2248,
+      "lcp": 6900,
+      "dcl": 6770,
+      "load": 8789,
+      "transferKB": 121,
+      "result": "PASS(≤3s)",
+      "detail": "{\"label\":\"Slow 3G（2000ms / 400kbps / 400kbps）\",\"elapsedMs\":11296,\"resourceCount\":6,\"errors\":0}"
+    }
+  ],
+  "detail": {
+    "preOffline": {
+      "title": "灵墟 · 仙途",
+      "url": "http://127.0.0.1:8787/",
+      "swController": true,
+      "swRegistrations": 1,
+      "cacheStorageKeys": [
+        "lingxu-shell-v1"
+      ]
+    },
+    "offlineReload": {
+      "url": "http://127.0.0.1:8787/",
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "bodyText": "墟\n灵墟\n\nLINGXU · 仙途\n\n入此墟者，各凭灵根，各结因果\n\n继续命途\nCONTINUE\n启航\nFIRST RUN\n\n启航 · 直接落第一笔；旧命簿从「继续命途」接上\n\n剑狱残卷\n后山秘境\n命簿\n存档\n设置\n说明\n制作名单\n命簿\n此簿尚白 · 新开一世，第一笔由你落\n点按 / 空格 推进\n数字键 选卡\nEsc 收面板\n建议全屏 · 键鼠 / 触屏\nv",
+      "hasApp": true
+    },
+    "offlineNav": {
+      "url": "http://127.0.0.1:8787/scenes.html?first=1",
+      "title": "灵墟 · 仙途",
+      "bodyText": "‹ 回舆图 · Esc\n山门 · 叩门入宗\n石阶 · 回望来路\n门柱 · 苔痕\n匾额 · 一个「墟」字\n山门\n山门石阶没入雾里。你抬头，只剩一个「墟」字还在匾上。\n这一处的景致还在路上，先看看舆图上的别处。\n灵墟\nLINGXU · 仙途\n年 16\n寿元剩 64\n道行 0 · 练气 · 灵石 0\n人物\n心事1\n因果\n袋子\n破境\n入门 0/7 · 定下身份\n更多",
+      "hasHud": true,
+      "hasFirstRun": true
+    },
+    "weakProfiles": {
+      "4g": {
+        "title": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 2861,
+          "navError": null,
+          "fcp": 72,
+          "dcl": 330,
+          "load": 355,
+          "transferKB": 121,
+          "errors": []
+        },
+        "scenes": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 10804,
+          "navError": null,
+          "fcp": 476,
+          "dcl": 8154,
+          "load": 8190,
+          "transferKB": 4002,
+          "errors": []
+        }
+      },
+      "fast3g": {
+        "title": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 4895,
+          "navError": null,
+          "fcp": 640,
+          "dcl": 1817,
+          "load": 2389,
+          "transferKB": 121,
+          "errors": []
+        },
+        "scenes": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 24440,
+          "navError": null,
+          "fcp": 2084,
+          "dcl": 21140,
+          "load": 21934,
+          "transferKB": 4001,
+          "errors": []
+        }
+      },
+      "slow3g": {
+        "title": {
+          "ready": true,
+          "timedOut": false,
+          "ms": 11294,
+          "navError": null,
+          "fcp": 2248,
+          "dcl": 6770,
+          "load": 8789,
+          "transferKB": 121,
+          "errors": []
+        }
+      }
+    }
+  }
+}

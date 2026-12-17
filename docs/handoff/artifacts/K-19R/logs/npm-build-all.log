@@ -1,0 +1,35 @@
+
+> lingxu-xianxia@0.2.1 build:all
+> npm run build && npm run clean:dist && npm run standalone && npm run build:petal && npm run build:petal3d && npm run build:viewer
+
+
+> lingxu-xianxia@0.2.1 build
+> vite build --emptyOutDir false && node scripts/build-pixelfx.mjs && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 11 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m15.89 kB[22m[1m[22m[2m │ gzip:  5.50 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-DcE9WfCo.css  [39m[1m[2m40.65 kB[22m[1m[22m[2m │ gzip:  9.03 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CePyBFxO.js   [39m[1m[2m40.31 kB[22m[1m[22m[2m │ gzip: 14.86 kB[22m
+[32m✓ built in 233ms[39m
+✓ pfx-lite.js 生成最小回退实现（vendor/pixelfx/src 缺失）
+✓ dist/abyss.html + dist/abyss.js (1499 KB)
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/xiuxian-assist/jindeng.html'
+    at Object.readFileSync (node:fs:440:20)
+    at buildJindeng (file:///workspace/xiuxian-assist/scripts/build-jindeng.mjs:51:21)
+    at file:///workspace/xiuxian-assist/scripts/build-backhill.mjs:54:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/xiuxian-assist/jindeng.html'
+}
+
+Node.js v22.23.4

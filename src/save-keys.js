@@ -20,12 +20,17 @@ export const SETTINGS_KEY = 'lingxu.settings.v1';
 export const SLOTS_KEY = 'lingxu.slots.v1';
 export const SESSION_KEY = 'lingxu.session.v1';
 export const CODEX_KEY = 'lingxu.codex.v1';
+export const ACH_KEY = 'lingxu.ach.v1';
 export const ABYSS_SAVE_KEY = 'lingxu.abyss.save.v1';
 export const ABYSS_LASTRUN_KEY = 'lingxu.abyss.lastrun.v1';
 export const ABYSS_REWARD_KEY = 'lingxu.abyss.reward.v1';
 export const REALM_SAVE_KEY = 'lingxu.secret-realm.v2';
 export const PETAL_SAVE_KEY = 'lingxu.petal.save.v1';
 export const TRAIL_MARKS_KEY = 'lingxu.trial.marks.v1';
+/* 导出/导入、档位、备份一起带走的侧键：百册 / 成就 / 遗泽 / 试炼印记。 */
+export const SIDECAR_KEYS = [CODEX_KEY, ACH_KEY, RELIC_KEY, TRAIL_MARKS_KEY];
+export const EXPORT_FORMAT = 'lingxu.save.bundle';
+export const EXPORT_VERSION = 2;
 export const BACKHILL_NPC_KEY = 'lingxu.backhill.npc.v1';
 export const BACKHILL_TRIAL_KEY = 'lingxu.backhill.trial.v1';
 export const BACKHILL_DIFF_KEY = 'lingxu.backhill.diff.v1';
@@ -94,9 +99,172 @@ export function readSave() {
   }
 }
 
-/** 导出：纯 JSON，保持旧导入器可读；缩进只为方便人看。 */
-export function exportSaveText(data) {
-  return JSON.stringify(data, null, 2);
+/* ---------------------------- 侧键（百册/成就/遗泽/印记） ---------------------------- */
+
+const SAFE_SKIP = new Set(['__proto__', 'constructor', 'prototype']);
+const isPlainObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+function readJSONObject(key) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || 'null');
+    return isPlainObject(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeJSONObject(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** 只保留认识的四条侧键，且只接受对象值；坏值丢掉，不拖垮导入。 */
+export function cleanSidecars(sidecars) {
+  const out = {};
+  if (!isPlainObject(sidecars)) return out;
+  for (const key of SIDECAR_KEYS) {
+    if (isPlainObject(sidecars[key])) out[key] = sidecars[key];
+  }
+  return out;
+}
+
+/** 当前机器上的侧键快照；导出、槽位、自动备份共用。 */
+export function collectSidecars() {
+  const out = {};
+  for (const key of SIDECAR_KEYS) {
+    const value = readJSONObject(key);
+    if (value) out[key] = value;
+  }
+  return out;
+}
+
+function mergeNumMap(a, b) {
+  const out = {};
+  const aa = isPlainObject(a) ? a : {};
+  const bb = isPlainObject(b) ? b : {};
+  for (const key of new Set([...Object.keys(aa), ...Object.keys(bb)])) {
+    if (!key || SAFE_SKIP.has(key)) continue;
+    const v = Math.max(Number(aa[key]) || 0, Number(bb[key]) || 0);
+    if (v) out[key] = v;
+  }
+  return out;
+}
+
+function mergeCodex(cur, inc) {
+  const a = isPlainObject(cur) ? cur : {};
+  const b = isPlainObject(inc) ? inc : {};
+  const out = { ...a };
+  out.v = Math.max(Number(a.v) || 0, Number(b.v) || 0, CODEX_VERSION);
+  const ac = isPlainObject(a.cats) ? a.cats : {};
+  const bc = isPlainObject(b.cats) ? b.cats : {};
+  out.cats = {};
+  for (const cat of new Set([...Object.keys(ac), ...Object.keys(bc)])) {
+    if (SAFE_SKIP.has(cat)) continue;
+    out.cats[cat] = mergeNumMap(ac[cat], bc[cat]);
+  }
+  out.seeds = mergeNumMap(a.seeds, b.seeds);
+  out.finished = mergeNumMap(a.finished, b.finished);
+  out.endings = mergeNumMap(a.endings, b.endings);
+  out.totalYears = Math.max(Number(a.totalYears) || 0, Number(b.totalYears) || 0);
+  if (isPlainObject(a.lifeNew) || isPlainObject(b.lifeNew)) {
+    const al = isPlainObject(a.lifeNew) ? a.lifeNew : {};
+    const bl = isPlainObject(b.lifeNew) ? b.lifeNew : {};
+    out.lifeNew = {};
+    for (const seed of new Set([...Object.keys(al), ...Object.keys(bl)])) {
+      if (SAFE_SKIP.has(seed)) continue;
+      out.lifeNew[seed] = mergeNumMap(al[seed], bl[seed]);
+    }
+  }
+  return out;
+}
+
+function mergeAch(cur, inc) {
+  const a = isPlainObject(cur) ? cur : {};
+  const b = isPlainObject(inc) ? inc : {};
+  const out = { ...a };
+  out.v = Math.max(Number(a.v) || 0, Number(b.v) || 0, 1);
+  out.unlocked = mergeNumMap(a.unlocked, b.unlocked);
+  out.endings = mergeNumMap(a.endings, b.endings);
+  out.seeds = mergeNumMap(a.seeds, b.seeds);
+  const ended = {};
+  for (const src of [a.ended, b.ended]) {
+    if (!isPlainObject(src)) continue;
+    for (const [key, value] of Object.entries(src)) {
+      if (!key || SAFE_SKIP.has(key) || !isPlainObject(value)) continue;
+      if (!ended[key] || (Number(value.year) || 0) > (Number(ended[key].year) || 0)) ended[key] = value;
+    }
+  }
+  out.ended = ended;
+  const sa = isPlainObject(a.stats) ? a.stats : {};
+  const sb = isPlainObject(b.stats) ? b.stats : {};
+  out.stats = {};
+  for (const key of ['deaths', 'finished', 'totalYears', 'bestYear', 'bestRank']) {
+    out.stats[key] = Math.max(Number(sa[key]) || 0, Number(sb[key]) || 0);
+  }
+  out.stats.lives = Math.max(1, Number(sa.lives) || 0, Number(sb.lives) || 0, Object.keys(out.seeds).length);
+  out.codexSeeded = (a.codexSeeded || b.codexSeeded) ? 1 : 0;
+  return out;
+}
+
+function mergeTrialMarks(cur, inc, saveBornAt) {
+  const a = isPlainObject(cur) ? cur : null;
+  const b = isPlainObject(inc) ? inc : null;
+  if (!a) return b;
+  if (!b) return a;
+  const cap = { sword: 6, abyss: 6, trial: 3 };
+  const ma = isPlainObject(a.marks) ? a.marks : {};
+  const mb = isPlainObject(b.marks) ? b.marks : {};
+  const clamp = (kind, v) => Math.max(0, Math.min(cap[kind], Math.round(Number(v) || 0)));
+  const merged = {
+    sword: Math.max(clamp('sword', ma.sword), clamp('sword', mb.sword)),
+    abyss: Math.max(clamp('abyss', ma.abyss), clamp('abyss', mb.abyss)),
+    trial: Math.max(clamp('trial', ma.trial), clamp('trial', mb.trial)),
+  };
+  const ca = Number(a.at) || 0;
+  const cb = Number(b.at) || 0;
+  const born = Number(saveBornAt) || 0;
+  if (ca && cb && ca === cb) return { at: ca, marks: merged };
+  if (born && cb === born) return { at: cb, marks: merged };
+  if (born && ca === born) return { at: ca, marks: merged };
+  const hasB = !!(mb.sword || mb.abyss || mb.trial);
+  if (!ca && cb && hasB) return { at: cb, marks: merged };
+  return ca ? { at: ca, marks: merged } : { at: cb, marks: merged };
+}
+
+/** 导入侧键：与现有侧键合并（取并集/较大值），不覆盖本机已有的收集与成就。 */
+export function mergeSidecars(sidecars, saveData) {
+  const incoming = cleanSidecars(sidecars);
+  let changed = false;
+  for (const key of Object.keys(incoming)) {
+    const cur = readJSONObject(key);
+    let merged = null;
+    if (key === CODEX_KEY) merged = mergeCodex(cur || { v: CODEX_VERSION, cats: {}, seeds: {} }, incoming[key]);
+    else if (key === ACH_KEY) {
+      merged = mergeAch(cur || { v: 1, unlocked: {}, endings: {}, seeds: {}, ended: {}, stats: {} }, incoming[key]);
+    } else if (key === RELIC_KEY) merged = cur || incoming[key];
+    else if (key === TRAIL_MARKS_KEY) {
+      merged = mergeTrialMarks(cur, incoming[key], saveData && saveData.life && saveData.life.bornAt);
+    }
+    if (merged && writeJSONObject(key, merged)) changed = true;
+  }
+  return changed;
+}
+
+/** 导出：带版本封套 + 侧键；旧版纯主档 JSON 仍由 parseSaveJSON 接受。 */
+export function exportSaveText(data, opts = {}) {
+  const sidecars = isPlainObject(opts && opts.sidecars)
+    ? cleanSidecars(opts.sidecars)
+    : collectSidecars();
+  return JSON.stringify({
+    format: EXPORT_FORMAT,
+    exportVersion: EXPORT_VERSION,
+    save: data,
+    sidecars,
+  }, null, 2);
 }
 
 /** 解析导入文本：BOM、空串、坏 JSON、缺 life/灵根都在这里拦住。 */
@@ -104,10 +272,16 @@ export function parseSaveJSON(text) {
   if (typeof text !== 'string') return { error: '不是有效的 JSON。' };
   const clean = text.replace(/^\uFEFF/, '').trim();
   if (!clean) return { error: '存档是空的。' };
-  let data;
-  try { data = JSON.parse(clean); } catch { return { error: '不是有效的 JSON。' }; }
+  let parsed;
+  try { parsed = JSON.parse(clean); } catch { return { error: '不是有效的 JSON。' }; }
+  let sidecars = null;
+  let data = parsed;
+  if (isPlainObject(parsed) && parsed.format === EXPORT_FORMAT && isPlainObject(parsed.save)) {
+    sidecars = isPlainObject(parsed.sidecars) ? cleanSidecars(parsed.sidecars) : {};
+    data = parsed.save;
+  }
   if (!isValidSave(data)) return { error: '这不像灵墟的存档：缺少 life 或灵根。' };
-  return { data: migrateSave(data) };
+  return sidecars ? { data: migrateSave(data), sidecars } : { data: migrateSave(data) };
 }
 
 /* ---------------------------- 自动备份 / 坏档留底 ---------------------------- */
@@ -143,6 +317,7 @@ export function listBackups() {
           saveVersion: data.saveVersion,
           bytes: b.raw.length,
           raw: b.raw,
+          sidecars: cleanSidecars(b.sidecars),
         };
       })
       .sort((x, y) => y.at - x.at)
@@ -171,11 +346,12 @@ export function backupCurrentSave(reason = 'auto') {
   try { raw = localStorage.getItem(SAVE_KEY); } catch { return false; }
   if (!raw || !parseRawSave(raw)) return false;
   const list = listBackups();
-  if (list[0] && list[0].raw === raw) return false;
+  const sidecars = collectSidecars();
+  if (list[0] && list[0].raw === raw && JSON.stringify(list[0].sidecars || {}) === JSON.stringify(sidecars)) return false;
   const data = parseRawSave(raw);
   const next = [
-    { at: Date.now(), reason: String(reason || 'auto'), year: Number(data.life?.year) || 0, raw },
-    ...list.filter((b) => b.raw !== raw),
+    { at: Date.now(), reason: String(reason || 'auto'), year: Number(data.life?.year) || 0, raw, sidecars },
+    ...list.filter((b) => !(b.raw === raw && JSON.stringify(b.sidecars || {}) === JSON.stringify(sidecars))),
   ].slice(0, BACKUP_MAX);
   // 总字符上限：从新到旧保留，超出的旧份丢掉；最新一份再大也至少留一份
   let total = 0;
@@ -194,7 +370,7 @@ export function pruneBackups(keep = 0) {
   try {
     if (!n) localStorage.removeItem(BACKUP_KEY);
     else {
-      const list = listBackups().slice(0, n).map((b) => ({ at: b.at, reason: b.reason, year: b.year, raw: b.raw }));
+      const list = listBackups().slice(0, n).map((b) => ({ at: b.at, reason: b.reason, year: b.year, raw: b.raw, sidecars: b.sidecars }));
       localStorage.setItem(BACKUP_KEY, JSON.stringify(list));
     }
     return true;
@@ -203,7 +379,7 @@ export function pruneBackups(keep = 0) {
 
 /** 单删一份自动备份（UI 用）。 */
 export function removeBackup(index) {
-  const list = listBackups().map((b) => ({ at: b.at, reason: b.reason, year: b.year, raw: b.raw }));
+  const list = listBackups().map((b) => ({ at: b.at, reason: b.reason, year: b.year, raw: b.raw, sidecars: b.sidecars }));
   const i = Number(index);
   if (!Number.isInteger(i) || i < 0 || i >= list.length) return false;
   list.splice(i, 1);
@@ -245,11 +421,14 @@ export function sanitizeSlots(value, max = SLOT_MAX) {
     const e = arr[i];
     if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
     if (!isValidSave(e.data)) continue;
-    out[i] = {
+    const entry = {
       at: Number.isFinite(Number(e.at)) ? Number(e.at) : 0,
       label: typeof e.label === 'string' ? e.label.slice(0, 80) : '',
       data: migrateSave(e.data),
     };
+    const sidecars = cleanSidecars(e.sidecars);
+    if (Object.keys(sidecars).length) entry.sidecars = sidecars;
+    out[i] = entry;
   }
   return out;
 }
@@ -320,6 +499,7 @@ export function recoverSaveIfNeeded() {
     if (!d) continue;
     const w = tryWriteSave(d, { allowPrune: false });
     if (w.ok) {
+      mergeSidecars(b.sidecars, d);
       if (!stashed) stashCorrupt(raw);
       return { status: 'recovered', from: 'backup', at: b.at, data: d };
     }
@@ -331,6 +511,7 @@ export function recoverSaveIfNeeded() {
     if (!s) continue;
     const w = tryWriteSave(s.data, { allowPrune: false });
     if (w.ok) {
+      mergeSidecars(s.sidecars, s.data);
       if (!stashed) stashCorrupt(raw);
       return { status: 'recovered', from: 'slot', slot: i, at: s.at, data: s.data };
     }
