@@ -119,6 +119,20 @@ WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
 
 ## 8. 交付记录
 
-- 分支：`deliver/W5-VF1`（基于 `lingxu/integration @ 8f0f71f`）
-- 本地 `git rev-parse HEAD`：见推送后回填
-- `git ls-remote origin refs/heads/deliver/W5-VF1`：见推送后回填
+- 分支：`deliver/W5-VF1`（基于 `lingxu/integration @ 8f0f71f643269f501ea1596ce850d59bf607dc28`）
+- 功能提交（代码 + 16 张截图 + 本报告初稿）：`dbc086ecaf4b7653385b747fe7f74e411c18c999`
+- 本地 `git rev-parse HEAD`（功能提交时）：`dbc086ecaf4b7653385b747fe7f74e411c18c999`
+- `git push origin HEAD:refs/heads/deliver/W5-VF1` 原始输出（exit 0）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      HEAD -> deliver/W5-VF1
+```
+
+- `git ls-remote origin refs/heads/deliver/W5-VF1` 原始输出（push 后核对）：
+
+```text
+dbc086ecaf4b7653385b747fe7f74e411c18c999	refs/heads/deliver/W5-VF1
+```
+
+- 说明：随后仅回填本节交付记录形成一次 docs-only 提交并正常推送；源码与截图内容以 `dbc086e` 为准，分支最终 HEAD 以 `git ls-remote` 最新输出为准。
