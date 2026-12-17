@@ -77,4 +77,11 @@ python3 docs/review/P-20/tools/capture-p20-shots.py
 
 ## 6. 推送与 ls-remote 证据
 
-@@PUSH_EVIDENCE@@
+- 交付内容提交（本地 `git rev-parse HEAD`）：`b6abb244df88883085e2958bcb80b1cc67eb2ae8`
+- `git ls-remote origin refs/heads/deliver/P-20` 原始输出：
+
+```text
+b6abb244df88883085e2958bcb80b1cc67eb2ae8	refs/heads/deliver/P-20
+```
+
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
