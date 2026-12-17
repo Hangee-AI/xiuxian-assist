@@ -84,10 +84,10 @@
 
 ---
 
-## 3. 人物称谓（W2 定稿 28 位；现有 `PEOPLE` 42 位）
+## 3. 人物称谓（W2 定稿 28 位；现有 `PEOPLE` 44 位）
 
 > 只列玩家会看到的称呼；`key` 是代码 id，不要改。
-> **2026-12-16 更新**：`PEOPLE` 已扩到 42 位。下表是 W2 定稿的 28 位；W3/W4 新增 14 位（`zongzhu`/`lib_clerk`/`measure_elder`/`dan_granny`、`swordmaid`/`lib_scribe`/`fu_shopgirl`/`steward`、`elder_su`/`herb_keeper`/`sweeper`/`smith`、`noble_lady`/`red_blade`）见 `src/data_people_ext*.js`，待补齐本表。
+> **2026-12-16 更新**：`PEOPLE` 已扩到 44 位。下表是 W2 定稿的 28 位；W3/W4 新增 16 位（`zongzhu`/`lib_clerk`/`measure_elder`/`dan_granny`、`swordmaid`/`lib_scribe`/`fu_shopgirl`/`steward`、`elder_su`/`herb_keeper`/`sweeper`/`smith`、`noble_lady`/`red_blade`）见 `src/data_people_ext*.js`，待补齐本表。
 
 | 称呼（定稿） | key | 身份 | 备注 |
 |---|---|---|---|

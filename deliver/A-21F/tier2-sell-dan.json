@@ -1,0 +1,8599 @@
+{
+  "summary": {
+    "meta": {
+      "runs": 40,
+      "seedBase": 20261216,
+      "baseline": "lingxu/integration @ 9a1e4f3",
+      "generatedAt": "2026-12-16T22:11:34.718Z",
+      "policy": "正常经营型：G-01 年度行动 + 主拍/余拍 + G-03 开炉/取材 + G-04 后山每 9 年 + G-02 斗法 + 百宝阁买符/丹材/残卷 + 卖丹符 + 送礼"
+    },
+    "lingshiStats": {
+      "start": {
+        "n": 40,
+        "min": 0,
+        "max": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "mean": 0
+      },
+      "y10": {
+        "n": 40,
+        "min": 4,
+        "max": 93,
+        "p10": 6,
+        "p25": 15,
+        "p50": 37,
+        "p75": 49,
+        "p90": 57,
+        "mean": 35.17
+      },
+      "y30": {
+        "n": 40,
+        "min": 0,
+        "max": 86,
+        "p10": 20,
+        "p25": 41,
+        "p50": 60,
+        "p75": 72,
+        "p90": 79,
+        "mean": 55.58
+      },
+      "preDeath": {
+        "n": 40,
+        "min": 40,
+        "max": 1399,
+        "p10": 72,
+        "p25": 103,
+        "p50": 637,
+        "p75": 905,
+        "p90": 1018,
+        "mean": 590.38
+      },
+      "maxEver": {
+        "n": 40,
+        "min": 40,
+        "max": 1399,
+        "p10": 72,
+        "p25": 116,
+        "p50": 637,
+        "p75": 905,
+        "p90": 1018,
+        "mean": 593.78
+      }
+    },
+    "lifeStats": {
+      "ageAtDeath": {
+        "n": 40,
+        "min": 57,
+        "max": 566,
+        "p10": 61,
+        "p25": 168,
+        "p50": 513,
+        "p75": 538,
+        "p90": 549,
+        "mean": 381.2
+      },
+      "spanAtDeath": {
+        "n": 40,
+        "min": 57,
+        "max": 564,
+        "p10": 58,
+        "p25": 168,
+        "p50": 513,
+        "p75": 537,
+        "p90": 547,
+        "mean": 379.55
+      },
+      "realmNo": {
+        "n": 40,
+        "min": 0,
+        "max": 2,
+        "p10": 0,
+        "p25": 1,
+        "p50": 2,
+        "p75": 2,
+        "p90": 2,
+        "mean": 1.48
+      }
+    },
+    "deathBuckets": {
+      "206–505（金丹 500 段）": 6,
+      ">505": 23,
+      "86–205（筑基 200 段）": 4,
+      "≤85（练气 80 段）": 7
+    },
+    "topDeathAges": [
+      [
+        "372",
+        2
+      ],
+      [
+        "517",
+        2
+      ],
+      [
+        "522",
+        2
+      ],
+      [
+        "544",
+        2
+      ],
+      [
+        "57",
+        1
+      ],
+      [
+        "58",
+        1
+      ],
+      [
+        "60",
+        1
+      ],
+      [
+        "61",
+        1
+      ],
+      [
+        "63",
+        1
+      ],
+      [
+        "65",
+        1
+      ]
+    ],
+    "curveByAge": {
+      "16": {
+        "n": 40,
+        "min": 0,
+        "max": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "mean": 0
+      },
+      "20": {
+        "n": 40,
+        "min": 2,
+        "max": 49,
+        "p10": 2,
+        "p25": 2,
+        "p50": 8,
+        "p75": 14,
+        "p90": 23,
+        "mean": 10.7
+      },
+      "26": {
+        "n": 40,
+        "min": 4,
+        "max": 93,
+        "p10": 6,
+        "p25": 15,
+        "p50": 37,
+        "p75": 49,
+        "p90": 57,
+        "mean": 35.17
+      },
+      "30": {
+        "n": 40,
+        "min": 4,
+        "max": 93,
+        "p10": 11,
+        "p25": 23,
+        "p50": 48,
+        "p75": 57,
+        "p90": 61,
+        "mean": 43.7
+      },
+      "36": {
+        "n": 40,
+        "min": 13,
+        "max": 93,
+        "p10": 23,
+        "p25": 36,
+        "p50": 56,
+        "p75": 61,
+        "p90": 67,
+        "mean": 50.35
+      },
+      "46": {
+        "n": 37,
+        "min": 0,
+        "max": 86,
+        "p10": 20,
+        "p25": 46,
+        "p50": 60,
+        "p75": 70,
+        "p90": 79,
+        "mean": 54.86
+      },
+      "56": {
+        "n": 33,
+        "min": 0,
+        "max": 122,
+        "p10": 20,
+        "p25": 30,
+        "p50": 60,
+        "p75": 85,
+        "p90": 107,
+        "mean": 62.21
+      },
+      "66": {
+        "n": 33,
+        "min": 6,
+        "max": 122,
+        "p10": 26,
+        "p25": 39,
+        "p50": 63,
+        "p75": 86,
+        "p90": 107,
+        "mean": 65.24
+      },
+      "76": {
+        "n": 33,
+        "min": 24,
+        "max": 122,
+        "p10": 33,
+        "p25": 63,
+        "p50": 80,
+        "p75": 96,
+        "p90": 108,
+        "mean": 76.7
+      },
+      "86": {
+        "n": 32,
+        "min": 27,
+        "max": 154,
+        "p10": 37,
+        "p25": 50,
+        "p50": 73,
+        "p75": 96,
+        "p90": 121,
+        "mean": 78.03
+      },
+      "106": {
+        "n": 32,
+        "min": 32,
+        "max": 175,
+        "p10": 48,
+        "p25": 75,
+        "p50": 86,
+        "p75": 102,
+        "p90": 129,
+        "mean": 91.09
+      },
+      "126": {
+        "n": 31,
+        "min": 28,
+        "max": 190,
+        "p10": 51,
+        "p25": 73,
+        "p50": 110,
+        "p75": 138,
+        "p90": 171,
+        "mean": 110.13
+      },
+      "156": {
+        "n": 31,
+        "min": 14,
+        "max": 252,
+        "p10": 64,
+        "p25": 93,
+        "p50": 131,
+        "p75": 157,
+        "p90": 213,
+        "mean": 131.71
+      },
+      "196": {
+        "n": 29,
+        "min": 72,
+        "max": 354,
+        "p10": 84,
+        "p25": 134,
+        "p50": 203,
+        "p75": 272,
+        "p90": 299,
+        "mean": 206.66
+      },
+      "246": {
+        "n": 27,
+        "min": 84,
+        "max": 469,
+        "p10": 135,
+        "p25": 213,
+        "p50": 303,
+        "p75": 366,
+        "p90": 418,
+        "mean": 294.44
+      },
+      "306": {
+        "n": 27,
+        "min": 97,
+        "max": 537,
+        "p10": 175,
+        "p25": 274,
+        "p50": 393,
+        "p75": 473,
+        "p90": 530,
+        "mean": 367.44
+      },
+      "406": {
+        "n": 23,
+        "min": 220,
+        "max": 998,
+        "p10": 372,
+        "p25": 458,
+        "p50": 581,
+        "p75": 686,
+        "p90": 798,
+        "mean": 600.83
+      },
+      "506": {
+        "n": 22,
+        "min": 317,
+        "max": 1376,
+        "p10": 498,
+        "p25": 719,
+        "p50": 778,
+        "p75": 937,
+        "p90": 1031,
+        "mean": 818.5
+      }
+    },
+    "afford": {
+      "符 6": {
+        "y10": 92.5,
+        "y30": 97.5,
+        "preDeath": 100
+      },
+      "一阶丹 14": {
+        "y10": 77.5,
+        "y30": 97.5,
+        "preDeath": 100
+      },
+      "残卷 24": {
+        "y10": 67.5,
+        "y30": 90,
+        "preDeath": 100
+      },
+      "二阶丹 28": {
+        "y10": 65,
+        "y30": 85,
+        "preDeath": 100
+      },
+      "三阶丹 48": {
+        "y10": 30,
+        "y30": 70,
+        "preDeath": 97.5
+      }
+    },
+    "firstAffordStats": {
+      "6": {
+        "hitPct": 100,
+        "n": 40,
+        "min": 17,
+        "max": 32,
+        "p10": 17,
+        "p25": 17,
+        "p50": 19,
+        "p75": 21,
+        "p90": 24,
+        "mean": 20.02
+      },
+      "14": {
+        "hitPct": 100,
+        "n": 40,
+        "min": 17,
+        "max": 37,
+        "p10": 17,
+        "p25": 20,
+        "p50": 23,
+        "p75": 25,
+        "p90": 27,
+        "mean": 22.95
+      },
+      "24": {
+        "hitPct": 100,
+        "n": 40,
+        "min": 19,
+        "max": 60,
+        "p10": 20,
+        "p25": 23,
+        "p50": 24,
+        "p75": 28,
+        "p90": 33,
+        "mean": 26.68
+      },
+      "28": {
+        "hitPct": 100,
+        "n": 40,
+        "min": 19,
+        "max": 60,
+        "p10": 23,
+        "p25": 23,
+        "p50": 24,
+        "p75": 28,
+        "p90": 33,
+        "mean": 26.98
+      },
+      "48": {
+        "hitPct": 97.5,
+        "n": 39,
+        "min": 21,
+        "max": 124,
+        "p10": 24,
+        "p25": 27,
+        "p50": 43,
+        "p75": 50,
+        "p90": 73,
+        "mean": 46.03
+      }
+    },
+    "bandSummary": {
+      "16-25": {
+        "inc": 1619,
+        "exp": 624,
+        "net": 995,
+        "burnRatePct": 38.5
+      },
+      "26-45": {
+        "inc": 1538,
+        "exp": 952,
+        "net": 586,
+        "burnRatePct": 61.9
+      },
+      "46-79": {
+        "inc": 2146,
+        "exp": 1639,
+        "net": 507,
+        "burnRatePct": 76.4
+      },
+      "80-199": {
+        "inc": 12503,
+        "exp": 7898,
+        "net": 4605,
+        "burnRatePct": 63.2
+      },
+      "200+": {
+        "inc": 29819,
+        "exp": 13341,
+        "net": 16478,
+        "burnRatePct": 44.7
+      }
+    },
+    "aggFlow": {
+      "inc": {
+        "sell_dan": 4566,
+        "duel": 2519,
+        "shijing": 6136,
+        "market_work": 16033,
+        "salary": 15860,
+        "events": 783,
+        "debt_back": 1352,
+        "quests": 272,
+        "other_in": 104
+      },
+      "exp": {
+        "dan_mats": 918,
+        "fu_mats": 732,
+        "gifts": 444,
+        "debt": 2945,
+        "shop_goods": 13512,
+        "dsl_fine": 0,
+        "duel_loss": 1462,
+        "mend": 0,
+        "events": 4441,
+        "other_out": 0
+      }
+    },
+    "aggSpan": {
+      "breakthrough_gain": 11630,
+      "breakthrough_fail_loss": -826,
+      "pill_gain": 723,
+      "meng_loss": -20,
+      "events_gain": 95,
+      "events_loss": -39,
+      "actions_gain": 419,
+      "actions_loss": 0,
+      "shijing_loss": 0,
+      "other_loss": 0
+    },
+    "netRanked": [
+      {
+        "name": "坊市/营生（G-01 行动）",
+        "inc": 16033,
+        "exp": 0,
+        "net": 16033
+      },
+      {
+        "name": "宗门月俸",
+        "inc": 15860,
+        "exp": 0,
+        "net": 15860
+      },
+      {
+        "name": "百宝阁成品/残卷",
+        "inc": 0,
+        "exp": 13512,
+        "net": -13512
+      },
+      {
+        "name": "后山寻物（G-04 结算+宝匣）",
+        "inc": 6136,
+        "exp": 0,
+        "net": 6136
+      },
+      {
+        "name": "炼丹卖丹（G-03 产物/山下）",
+        "inc": 4566,
+        "exp": 0,
+        "net": 4566
+      },
+      {
+        "name": "奇遇事件（净）",
+        "inc": 783,
+        "exp": 4441,
+        "net": -3658
+      },
+      {
+        "name": "因果账（回流−还债）",
+        "inc": 1352,
+        "exp": 2945,
+        "net": -1593
+      },
+      {
+        "name": "斗法（G-02 奖励−罚没）",
+        "inc": 2519,
+        "exp": 1462,
+        "net": 1057
+      },
+      {
+        "name": "丹材（含药/血/皮/骨/丹料）",
+        "inc": 0,
+        "exp": 918,
+        "net": -918
+      },
+      {
+        "name": "符纸/符材（含买符）",
+        "inc": 0,
+        "exp": 732,
+        "net": -732
+      },
+      {
+        "name": "礼物（机会成本）",
+        "inc": 0,
+        "exp": 444,
+        "net": -444
+      },
+      {
+        "name": "宗门/章节/传承",
+        "inc": 272,
+        "exp": 0,
+        "net": 272
+      },
+      {
+        "name": "其他收入−其他支出",
+        "inc": 104,
+        "exp": 0,
+        "net": 104
+      },
+      {
+        "name": "宗门大比缺考罚没",
+        "inc": 0,
+        "exp": 0,
+        "net": 0
+      },
+      {
+        "name": "修器/坐骑",
+        "inc": 0,
+        "exp": 0,
+        "net": 0
+      }
+    ],
+    "perLifeNet": {
+      "n": 40,
+      "min": 40,
+      "max": 1375,
+      "p10": 72,
+      "p25": 101,
+      "p50": 623,
+      "p75": 885,
+      "p90": 1005,
+      "mean": 579.28
+    },
+    "aggCounts": {
+      "actions": 2055,
+      "events": 4225,
+      "ledgerEvents": 2091,
+      "crafts": 513,
+      "craftSuccess": 443,
+      "craftFail": 70,
+      "craftMengFail": 20,
+      "mengSpanLoss": 20,
+      "gathers": 2,
+      "shopBuys": 944,
+      "shopSells": 61,
+      "shopJuan": 99,
+      "gifts": 222,
+      "duels": 852,
+      "duelWins": 358,
+      "duelLoses": 438,
+      "duelsFled": 56,
+      "shijingRuns": 199,
+      "shijingTokens": 603,
+      "treasureBoxes": 197,
+      "breakthroughTry": 109,
+      "breakthroughOK": 59,
+      "breakthroughFail": 50,
+      "pillsEaten": 131,
+      "pillSpanGain": 723,
+      "sellPillsCalls": 340,
+      "sellPillsGot": 0,
+      "sellDanActionAvail": 340,
+      "breaksTotals": 0,
+      "spanPenaltyEvents": 18
+    },
+    "duelByFoe": {
+      "inner_demon": {
+        "n": 184,
+        "w": 26,
+        "l": 119,
+        "f": 39
+      },
+      "bounty_hunter": {
+        "n": 282,
+        "w": 78,
+        "l": 195,
+        "f": 9
+      },
+      "robber": {
+        "n": 200,
+        "w": 145,
+        "l": 55,
+        "f": 0
+      },
+      "sect_mate": {
+        "n": 77,
+        "w": 67,
+        "l": 6,
+        "f": 4
+      },
+      "beast_ape": {
+        "n": 85,
+        "w": 26,
+        "l": 55,
+        "f": 4
+      },
+      "mirror_self": {
+        "n": 3,
+        "w": 3,
+        "l": 0,
+        "f": 0
+      }
+    },
+    "prodTotals": {
+      "p_huiqi": 364,
+      "t_huanshi": 8,
+      "t_hushen": 19,
+      "t_quhan": 14,
+      "p_juling": 20,
+      "p_pozhang": 8,
+      "p_liaoshang": 11,
+      "t_jianyi": 4,
+      "p_xisui": 5,
+      "p_ranxue": 3
+    },
+    "buyTotals": {
+      "charm": 40,
+      "herb": 119,
+      "m_chenhui": 25,
+      "m_yuncao": 25,
+      "hide": 22,
+      "bone": 30,
+      "blood": 24,
+      "m_fu_yinzhu": 26,
+      "t_chiyan": 30,
+      "m_fu_huangzhi": 25,
+      "t_jinzhong": 27,
+      "a_huchen": 28,
+      "m_zhusha": 26,
+      "p_pojing": 24,
+      "p_huiqi": 369,
+      "p_guyuan": 27,
+      "m_tongyou": 22,
+      "m_han_sui": 27,
+      "p_xisui": 28
+    },
+    "sellItems": {
+      "p_huiqi": 39,
+      "t_huanshi": 8,
+      "p_guyuan": 3,
+      "t_zhenhun": 3,
+      "p_juling": 1,
+      "p_xisui": 2,
+      "p_pozhang": 4,
+      "p_liaoshang": 1
+    },
+    "anomalies": {
+      "rowsWithAny": 0,
+      "types": {},
+      "details": []
+    },
+    "errors": {
+      "rowsWithAny": 0,
+      "types": {}
+    }
+  },
+  "lives": [
+    {
+      "run": 0,
+      "seed": 20261216,
+      "root": "极品",
+      "purity": 83,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 16,
+      "y30": 82,
+      "preDeath": 552,
+      "deathYear": 372,
+      "deathSpan": 370,
+      "spanAtDeath": 370,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 1,
+      "shijingRuns": 6,
+      "duels": 20,
+      "gifts": 5,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 372,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 16,
+        "30": 60,
+        "36": 60,
+        "46": 82,
+        "56": 118,
+        "66": 118,
+        "76": 118,
+        "86": 154,
+        "106": 154,
+        "126": 190,
+        "156": 96,
+        "196": 215,
+        "246": 366,
+        "306": 433
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 145,
+          "duel": 68,
+          "shijing": 192,
+          "market_work": 228,
+          "salary": 408,
+          "events": 10,
+          "debt_back": 9,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 30,
+          "fu_mats": 31,
+          "gifts": 10,
+          "debt": 54,
+          "shop_goods": 310,
+          "dsl_fine": 0,
+          "duel_loss": 24,
+          "mend": 0,
+          "events": 59,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 32,
+          "exp": 16
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 36
+        },
+        "46-79": {
+          "inc": 82,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 280,
+          "exp": 191
+        },
+        "200+": {
+          "inc": 610,
+          "exp": 275
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 25,
+        "24": 29,
+        "28": 29,
+        "48": 44
+      },
+      "spanLog": {
+        "breakthrough_gain": 316,
+        "breakthrough_fail_loss": -46,
+        "pill_gain": 11,
+        "meng_loss": -1,
+        "events_gain": 4,
+        "events_loss": -2,
+        "actions_gain": 8,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 30,
+        "events": 99,
+        "ledgerEvents": 34,
+        "crafts": 16,
+        "craftSuccess": 13,
+        "craftFail": 3,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 25,
+        "shopSells": 3,
+        "shopJuan": 3,
+        "gifts": 5,
+        "duels": 20,
+        "duelWins": 10,
+        "duelLoses": 10,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 1,
+        "pillSpanGain": 11,
+        "sellPillsCalls": 6,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 6,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "inner_demon": {
+            "n": 4,
+            "w": 1,
+            "l": 3,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 6,
+            "w": 4,
+            "l": 2,
+            "f": 0
+          },
+          "robber": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 4,
+            "w": 2,
+            "l": 2,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 1,
+            "w": 0,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 30,
+        "fu_mats": 31,
+        "gifts": 10,
+        "crafted": 78,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "t_huanshi": 1,
+        "t_hushen": 1,
+        "t_quhan": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 7,
+        "m_chenhui": 1,
+        "m_yuncao": 1,
+        "hide": 1,
+        "bone": 2,
+        "blood": 2,
+        "m_fu_yinzhu": 1,
+        "t_chiyan": 1,
+        "m_fu_huangzhi": 1,
+        "t_jinzhong": 1,
+        "a_huchen": 1,
+        "m_zhusha": 1,
+        "p_pojing": 1,
+        "p_huiqi": 2,
+        "p_guyuan": 1
+      },
+      "giftItems": {
+        "herb": 5
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 1,
+      "seed": 2674696977,
+      "root": "极品",
+      "purity": 76,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 12,
+      "y30": 61,
+      "preDeath": 1399,
+      "deathYear": 522,
+      "deathSpan": 520,
+      "spanAtDeath": 520,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 32,
+      "gifts": 12,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 522,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 12,
+        "30": 11,
+        "36": 61,
+        "46": 61,
+        "56": 119,
+        "66": 119,
+        "76": 119,
+        "86": 66,
+        "106": 80,
+        "126": 116,
+        "156": 133,
+        "196": 286,
+        "246": 418,
+        "306": 522,
+        "406": 998,
+        "506": 1376
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 167,
+          "duel": 173,
+          "shijing": 190,
+          "market_work": 1005,
+          "salary": 570,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 44,
+          "fu_mats": 16,
+          "gifts": 24,
+          "debt": 93,
+          "shop_goods": 480,
+          "dsl_fine": 0,
+          "duel_loss": 12,
+          "mend": 0,
+          "events": 87,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 22
+        },
+        "26-45": {
+          "inc": 42,
+          "exp": 13
+        },
+        "46-79": {
+          "inc": 64,
+          "exp": 24
+        },
+        "80-199": {
+          "inc": 565,
+          "exp": 376
+        },
+        "200+": {
+          "inc": 1426,
+          "exp": 321
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 25,
+        "24": 33,
+        "28": 33,
+        "48": 48
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 9,
+        "meng_loss": 0,
+        "events_gain": 5,
+        "events_loss": 0,
+        "actions_gain": 6,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 86,
+        "events": 158,
+        "ledgerEvents": 86,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 38,
+        "shopSells": 6,
+        "shopJuan": 3,
+        "gifts": 12,
+        "duels": 32,
+        "duelWins": 22,
+        "duelLoses": 10,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 17,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 17,
+        "shopSellByItem": {
+          "p_huiqi": 4,
+          "p_guyuan": 1,
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 6,
+            "w": 2,
+            "l": 4,
+            "f": 0
+          },
+          "robber": {
+            "n": 15,
+            "w": 15,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 5,
+            "w": 5,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 0,
+            "l": 5,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 1,
+            "w": 0,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 44,
+        "fu_mats": 16,
+        "gifts": 24,
+        "crafted": 72,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 11,
+        "t_huanshi": 1,
+        "p_juling": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 11,
+        "hide": 1,
+        "p_guyuan": 1,
+        "m_tongyou": 2,
+        "m_yuncao": 1,
+        "m_fu_huangzhi": 1,
+        "bone": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "m_han_sui": 1,
+        "t_jinzhong": 1,
+        "p_huiqi": 13,
+        "p_xisui": 1
+      },
+      "giftItems": {
+        "herb": 12
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 2,
+      "seed": 1034165442,
+      "root": "上品",
+      "purity": 69,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 26,
+      "y30": 38,
+      "preDeath": 637,
+      "deathYear": 522,
+      "deathSpan": 521,
+      "spanAtDeath": 521,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 6,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 7,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 522,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 26,
+        "30": 26,
+        "36": 26,
+        "46": 38,
+        "56": 27,
+        "66": 27,
+        "76": 55,
+        "86": 91,
+        "106": 91,
+        "126": 96,
+        "156": 41,
+        "196": 320,
+        "246": 455,
+        "306": 293,
+        "406": 376,
+        "506": 610
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 105,
+          "duel": 126,
+          "shijing": 156,
+          "market_work": 501,
+          "salary": 568,
+          "events": 14,
+          "debt_back": 186,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 23,
+          "fu_mats": 23,
+          "gifts": 14,
+          "debt": 254,
+          "shop_goods": 493,
+          "dsl_fine": 0,
+          "duel_loss": 64,
+          "mend": 0,
+          "events": 178,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 6,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 108,
+          "exp": 81
+        },
+        "80-199": {
+          "inc": 583,
+          "exp": 298
+        },
+        "200+": {
+          "inc": 941,
+          "exp": 656
+        }
+      },
+      "firstAfford": {
+        "6": 24,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 73
+      },
+      "spanLog": {
+        "breakthrough_gain": 429,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 23,
+        "meng_loss": 0,
+        "events_gain": 7,
+        "events_loss": 0,
+        "actions_gain": 4,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 75,
+        "events": 146,
+        "ledgerEvents": 81,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 31,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 7,
+        "duels": 31,
+        "duelWins": 13,
+        "duelLoses": 16,
+        "duelsFled": 2,
+        "shijingRuns": 6,
+        "shijingTokens": 14,
+        "treasureBoxes": 5,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 6,
+        "pillSpanGain": 23,
+        "sellPillsCalls": 12,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 12,
+        "shopSellByItem": {
+          "t_huanshi": 1,
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 16,
+            "w": 8,
+            "l": 7,
+            "f": 1
+          },
+          "robber": {
+            "n": 6,
+            "w": 5,
+            "l": 1,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 0,
+            "l": 3,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 6,
+            "w": 0,
+            "l": 5,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 23,
+        "fu_mats": 23,
+        "gifts": 14,
+        "crafted": 68,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "p_juling": 1,
+        "t_huanshi": 1,
+        "t_quhan": 2
+      },
+      "bought": {
+        "herb": 1,
+        "charm": 1,
+        "m_yuncao": 1,
+        "hide": 1,
+        "bone": 1,
+        "blood": 2,
+        "m_fu_yinzhu": 1,
+        "p_xisui": 1,
+        "m_tongyou": 1,
+        "p_huiqi": 14,
+        "t_jinzhong": 1,
+        "m_chenhui": 1,
+        "t_chiyan": 1,
+        "m_zhusha": 1,
+        "p_pojing": 1,
+        "p_guyuan": 1,
+        "a_huchen": 1
+      },
+      "giftItems": {
+        "herb": 7
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 3,
+      "seed": 3688601203,
+      "root": "上品",
+      "purity": 62,
+      "element": "water",
+      "startLingshi": 0,
+      "y10": 15,
+      "y30": 14,
+      "preDeath": 828,
+      "deathYear": 540,
+      "deathSpan": 540,
+      "spanAtDeath": 540,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 4,
+      "shijingRuns": 6,
+      "duels": 35,
+      "gifts": 7,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 540,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 15,
+        "30": 21,
+        "36": 21,
+        "46": 14,
+        "56": 14,
+        "66": 50,
+        "76": 50,
+        "86": 50,
+        "106": 48,
+        "126": 46,
+        "156": 73,
+        "196": 142,
+        "246": 84,
+        "306": 175,
+        "406": 518,
+        "506": 763
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 225,
+          "duel": 88,
+          "shijing": 174,
+          "market_work": 633,
+          "salary": 518,
+          "events": 53,
+          "debt_back": 3,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 24,
+          "fu_mats": 30,
+          "gifts": 14,
+          "debt": 94,
+          "shop_goods": 551,
+          "dsl_fine": 0,
+          "duel_loss": 58,
+          "mend": 0,
+          "events": 117,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 32,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 10,
+          "exp": 14
+        },
+        "46-79": {
+          "inc": 50,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 366,
+          "exp": 250
+        },
+        "200+": {
+          "inc": 1244,
+          "exp": 570
+        }
+      },
+      "firstAfford": {
+        "6": 23,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 90
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 43,
+        "meng_loss": -1,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 86,
+        "events": 161,
+        "ledgerEvents": 76,
+        "crafts": 16,
+        "craftSuccess": 11,
+        "craftFail": 5,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 38,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 7,
+        "duels": 35,
+        "duelWins": 6,
+        "duelLoses": 23,
+        "duelsFled": 6,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 4,
+        "pillSpanGain": 43,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 13,
+            "w": 2,
+            "l": 8,
+            "f": 3
+          },
+          "inner_demon": {
+            "n": 10,
+            "w": 0,
+            "l": 7,
+            "f": 3
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 1,
+            "l": 3,
+            "f": 0
+          },
+          "mirror_self": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 5,
+            "w": 0,
+            "l": 5,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 24,
+        "fu_mats": 30,
+        "gifts": 14,
+        "crafted": 84,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 9,
+        "t_quhan": 1,
+        "p_pozhang": 1,
+        "p_juling": 1
+      },
+      "bought": {
+        "herb": 1,
+        "charm": 1,
+        "blood": 2,
+        "m_chenhui": 1,
+        "bone": 2,
+        "m_zhusha": 1,
+        "p_huiqi": 20,
+        "m_han_sui": 1,
+        "m_yuncao": 1,
+        "p_guyuan": 1,
+        "m_fu_yinzhu": 1,
+        "m_fu_huangzhi": 1,
+        "t_jinzhong": 1,
+        "p_xisui": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1
+      },
+      "giftItems": {
+        "herb": 7
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 4,
+      "seed": 2048069668,
+      "root": "中品",
+      "purity": 55,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 32,
+      "y30": 20,
+      "preDeath": 103,
+      "deathYear": 191,
+      "deathSpan": 188,
+      "spanAtDeath": 188,
+      "realm": 1,
+      "realmName": "筑基",
+      "crafts": 14,
+      "pillsEaten": 14,
+      "shijingRuns": 6,
+      "duels": 3,
+      "gifts": 1,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 191,
+      "curve": {
+        "16": 0,
+        "20": 5,
+        "26": 32,
+        "30": 36,
+        "36": 36,
+        "46": 20,
+        "56": 20,
+        "66": 100,
+        "76": 100,
+        "86": 100,
+        "106": 84,
+        "126": 84,
+        "156": 88
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 38,
+          "duel": 14,
+          "shijing": 190,
+          "market_work": 51,
+          "salary": 184,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 32,
+          "fu_mats": 19,
+          "gifts": 2,
+          "debt": 32,
+          "shop_goods": 231,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 70,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 53,
+          "exp": 21
+        },
+        "26-45": {
+          "inc": 6,
+          "exp": 30
+        },
+        "46-79": {
+          "inc": 56,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 372,
+          "exp": 335
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 61
+      },
+      "spanLog": {
+        "breakthrough_gain": 131,
+        "breakthrough_fail_loss": -57,
+        "pill_gain": 36,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 6,
+        "events": 51,
+        "ledgerEvents": 10,
+        "crafts": 14,
+        "craftSuccess": 13,
+        "craftFail": 1,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 19,
+        "shopSells": 4,
+        "shopJuan": 3,
+        "gifts": 1,
+        "duels": 3,
+        "duelWins": 3,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 4,
+        "breakthroughOK": 1,
+        "breakthroughFail": 3,
+        "pillsEaten": 14,
+        "pillSpanGain": 36,
+        "sellPillsCalls": 0,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 0,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_juling": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 32,
+        "fu_mats": 19,
+        "gifts": 2,
+        "crafted": 63,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 9,
+        "t_quhan": 1,
+        "t_hushen": 1,
+        "p_juling": 2
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 3,
+        "blood": 1,
+        "hide": 1,
+        "m_fu_huangzhi": 1,
+        "m_yuncao": 3,
+        "p_xisui": 1,
+        "m_han_sui": 1,
+        "t_chiyan": 1,
+        "m_zhusha": 2,
+        "t_jinzhong": 1,
+        "p_huiqi": 2,
+        "bone": 1
+      },
+      "giftItems": {
+        "herb": 1
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 5,
+      "seed": 407538133,
+      "root": "中品",
+      "purity": 48,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 36,
+      "y30": 61,
+      "preDeath": 1035,
+      "deathYear": 532,
+      "deathSpan": 530,
+      "spanAtDeath": 530,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 3,
+      "shijingRuns": 6,
+      "duels": 36,
+      "gifts": 9,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 532,
+      "curve": {
+        "16": 0,
+        "20": 15,
+        "26": 36,
+        "30": 48,
+        "36": 61,
+        "46": 61,
+        "56": 103,
+        "66": 103,
+        "76": 103,
+        "86": 46,
+        "106": 102,
+        "126": 171,
+        "156": 241,
+        "196": 317,
+        "246": 403,
+        "306": 492,
+        "406": 798,
+        "506": 1031
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 102,
+          "duel": 168,
+          "shijing": 188,
+          "market_work": 809,
+          "salary": 582,
+          "events": 35,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 28,
+          "fu_mats": 31,
+          "gifts": 18,
+          "debt": 52,
+          "shop_goods": 507,
+          "dsl_fine": 0,
+          "duel_loss": 42,
+          "mend": 0,
+          "events": 205,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 51,
+          "exp": 20
+        },
+        "26-45": {
+          "inc": 57,
+          "exp": 41
+        },
+        "46-79": {
+          "inc": 58,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 413,
+          "exp": 163
+        },
+        "200+": {
+          "inc": 1321,
+          "exp": 619
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 20,
+        "24": 24,
+        "28": 24,
+        "48": 27
+      },
+      "spanLog": {
+        "breakthrough_gain": 421,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 9,
+        "meng_loss": -1,
+        "events_gain": 7,
+        "events_loss": -3,
+        "actions_gain": 17,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 86,
+        "events": 161,
+        "ledgerEvents": 83,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 35,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 9,
+        "duels": 36,
+        "duelWins": 26,
+        "duelLoses": 7,
+        "duelsFled": 3,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 3,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "robber": {
+            "n": 12,
+            "w": 12,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 8,
+            "w": 4,
+            "l": 2,
+            "f": 2
+          },
+          "bounty_hunter": {
+            "n": 9,
+            "w": 6,
+            "l": 3,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 2,
+            "l": 2,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 3,
+            "w": 2,
+            "l": 0,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 28,
+        "fu_mats": 31,
+        "gifts": 18,
+        "crafted": 77,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 11,
+        "p_liaoshang": 1,
+        "t_huanshi": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 1,
+        "bone": 2,
+        "m_han_sui": 2,
+        "m_fu_huangzhi": 2,
+        "m_chenhui": 1,
+        "p_xisui": 1,
+        "m_fu_yinzhu": 1,
+        "m_tongyou": 1,
+        "hide": 1,
+        "t_jinzhong": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 17,
+        "p_guyuan": 1
+      },
+      "giftItems": {
+        "herb": 9
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 6,
+      "seed": 3061973894,
+      "root": "杂灵根",
+      "purity": 40,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 4,
+      "y30": 56,
+      "preDeath": 770,
+      "deathYear": 512,
+      "deathSpan": 511,
+      "spanAtDeath": 511,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 0,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 10,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 512,
+      "curve": {
+        "16": 0,
+        "20": 4,
+        "26": 4,
+        "30": 46,
+        "36": 56,
+        "46": 56,
+        "56": 30,
+        "66": 42,
+        "76": 108,
+        "86": 108,
+        "106": 78,
+        "126": 110,
+        "156": 14,
+        "196": 233,
+        "246": 331,
+        "306": 473,
+        "406": 551,
+        "506": 764
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 165,
+          "duel": 60,
+          "shijing": 186,
+          "market_work": 423,
+          "salary": 552,
+          "events": 6,
+          "debt_back": 110,
+          "quests": 24,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 28,
+          "fu_mats": 12,
+          "gifts": 20,
+          "debt": 141,
+          "shop_goods": 451,
+          "dsl_fine": 0,
+          "duel_loss": 74,
+          "mend": 0,
+          "events": 50,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 0,
+          "exp": 0
+        },
+        "26-45": {
+          "inc": 70,
+          "exp": 32
+        },
+        "46-79": {
+          "inc": 82,
+          "exp": 50
+        },
+        "80-199": {
+          "inc": 481,
+          "exp": 322
+        },
+        "200+": {
+          "inc": 893,
+          "exp": 372
+        }
+      },
+      "firstAfford": {
+        "6": 28,
+        "14": 31,
+        "24": 31,
+        "28": 31,
+        "48": 50
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 13,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 75,
+        "events": 141,
+        "ledgerEvents": 78,
+        "crafts": 16,
+        "craftSuccess": 16,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 29,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 10,
+        "duels": 31,
+        "duelWins": 8,
+        "duelLoses": 18,
+        "duelsFled": 5,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "p_huiqi": 2
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 8,
+            "w": 1,
+            "l": 6,
+            "f": 1
+          },
+          "robber": {
+            "n": 6,
+            "w": 1,
+            "l": 5,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 7,
+            "w": 0,
+            "l": 6,
+            "f": 1
+          },
+          "sect_mate": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 0,
+            "l": 1,
+            "f": 3
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 28,
+        "fu_mats": 12,
+        "gifts": 20,
+        "crafted": 66,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 16,
+        "p_juling": 1
+      },
+      "bought": {
+        "herb": 2,
+        "charm": 1,
+        "m_tongyou": 1,
+        "m_fu_yinzhu": 1,
+        "p_guyuan": 1,
+        "m_chenhui": 2,
+        "t_chiyan": 1,
+        "t_jinzhong": 1,
+        "m_yuncao": 1,
+        "p_huiqi": 17,
+        "p_xisui": 1
+      },
+      "giftItems": {
+        "herb": 10
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 7,
+      "seed": 1421442359,
+      "root": "下品",
+      "purity": 33,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 67,
+      "y30": 85,
+      "preDeath": 75,
+      "deathYear": 69,
+      "deathSpan": 60,
+      "spanAtDeath": 60,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 0,
+      "pillsEaten": 1,
+      "shijingRuns": 1,
+      "duels": 1,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 69,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 67,
+        "30": 67,
+        "36": 67,
+        "46": 85
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 0,
+          "duel": 8,
+          "shijing": 28,
+          "market_work": 23,
+          "salary": 50,
+          "events": 0,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 0,
+          "fu_mats": 10,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 24,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 0,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 61,
+          "exp": 6
+        },
+        "26-45": {
+          "inc": 12,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 36,
+          "exp": 28
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 24
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -33,
+        "pill_gain": 13,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 3,
+        "events": 7,
+        "ledgerEvents": 0,
+        "crafts": 0,
+        "craftSuccess": 0,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 2,
+        "shopSells": 0,
+        "shopJuan": 1,
+        "gifts": 0,
+        "duels": 1,
+        "duelWins": 1,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 1,
+        "shijingTokens": 3,
+        "treasureBoxes": 1,
+        "breakthroughTry": 3,
+        "breakthroughOK": 0,
+        "breakthroughFail": 3,
+        "pillsEaten": 1,
+        "pillSpanGain": 13,
+        "sellPillsCalls": 0,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 0,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 0,
+        "fu_mats": 10,
+        "gifts": 0,
+        "crafted": 0,
+        "sold": 0
+      },
+      "produced": {},
+      "bought": {
+        "charm": 1,
+        "m_fu_huangzhi": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 8,
+      "seed": 4075878120,
+      "root": "下品",
+      "purity": 26,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 49,
+      "y30": 51,
+      "preDeath": 157,
+      "deathYear": 141,
+      "deathSpan": 131,
+      "spanAtDeath": 131,
+      "realm": 1,
+      "realmName": "筑基",
+      "crafts": 4,
+      "pillsEaten": 0,
+      "shijingRuns": 2,
+      "duels": 0,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 141,
+      "curve": {
+        "16": 0,
+        "20": 7,
+        "26": 49,
+        "30": 61,
+        "36": 61,
+        "46": 51,
+        "56": 85,
+        "66": 85,
+        "76": 85,
+        "86": 121,
+        "106": 121
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 13,
+          "duel": 0,
+          "shijing": 62,
+          "market_work": 0,
+          "salary": 138,
+          "events": 12,
+          "debt_back": 0,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 6,
+          "fu_mats": 6,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 64,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 0,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 25,
+          "exp": 12
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 24
+        },
+        "46-79": {
+          "inc": 44,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 108,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 24,
+        "24": 27,
+        "28": 27,
+        "48": 27
+      },
+      "spanLog": {
+        "breakthrough_gain": 120,
+        "breakthrough_fail_loss": -69,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 2,
+        "events": 15,
+        "ledgerEvents": 0,
+        "crafts": 4,
+        "craftSuccess": 4,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 4,
+        "shopSells": 1,
+        "shopJuan": 2,
+        "gifts": 0,
+        "duels": 0,
+        "duelWins": 0,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 2,
+        "shijingTokens": 6,
+        "treasureBoxes": 2,
+        "breakthroughTry": 4,
+        "breakthroughOK": 1,
+        "breakthroughFail": 3,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {}
+      },
+      "itemValue": {
+        "dan_mats": 6,
+        "fu_mats": 6,
+        "gifts": 0,
+        "crafted": 16,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 5
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 3
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 9,
+      "seed": 2435346585,
+      "root": "下品",
+      "purity": 19,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 50,
+      "y30": 68,
+      "preDeath": 57,
+      "deathYear": 86,
+      "deathSpan": 85,
+      "spanAtDeath": 85,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 7,
+      "pillsEaten": 8,
+      "shijingRuns": 5,
+      "duels": 3,
+      "gifts": 1,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 86,
+      "curve": {
+        "16": 0,
+        "20": 13,
+        "26": 50,
+        "30": 50,
+        "36": 50,
+        "46": 68,
+        "56": 0,
+        "66": 39,
+        "76": 33
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 5,
+          "duel": 13,
+          "shijing": 126,
+          "market_work": 36,
+          "salary": 72,
+          "events": 12,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 4,
+          "fu_mats": 16,
+          "gifts": 2,
+          "debt": 0,
+          "shop_goods": 142,
+          "dsl_fine": 0,
+          "duel_loss": 6,
+          "mend": 0,
+          "events": 39,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 55,
+          "exp": 17
+        },
+        "26-45": {
+          "inc": 12,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 141,
+          "exp": 152
+        },
+        "80-199": {
+          "inc": 56,
+          "exp": 40
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 25,
+        "24": 25,
+        "28": 25,
+        "48": 40
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 27,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 5,
+        "events": 32,
+        "ledgerEvents": 3,
+        "crafts": 7,
+        "craftSuccess": 6,
+        "craftFail": 1,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 7,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 1,
+        "duels": 3,
+        "duelWins": 2,
+        "duelLoses": 1,
+        "duelsFled": 0,
+        "shijingRuns": 5,
+        "shijingTokens": 14,
+        "treasureBoxes": 4,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 8,
+        "pillSpanGain": 27,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 2,
+            "w": 1,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 4,
+        "fu_mats": 16,
+        "gifts": 2,
+        "crafted": 28,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 6
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 2,
+        "m_fu_yinzhu": 1,
+        "bone": 1,
+        "p_huiqi": 2
+      },
+      "giftItems": {
+        "herb": 1
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 10,
+      "seed": 794815050,
+      "root": "天灵根",
+      "purity": 88,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 5,
+      "y30": 47,
+      "preDeath": 1009,
+      "deathYear": 513,
+      "deathSpan": 513,
+      "spanAtDeath": 513,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 24,
+      "gifts": 2,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 513,
+      "curve": {
+        "16": 0,
+        "20": 10,
+        "26": 5,
+        "30": 11,
+        "36": 29,
+        "46": 47,
+        "56": 47,
+        "66": 30,
+        "76": 66,
+        "86": 66,
+        "106": 102,
+        "126": 102,
+        "156": 112,
+        "196": 126,
+        "246": 164,
+        "306": 352,
+        "406": 620,
+        "506": 1003
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 61,
+          "duel": 110,
+          "shijing": 176,
+          "market_work": 579,
+          "salary": 582,
+          "events": 39,
+          "debt_back": 22,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 26,
+          "fu_mats": 26,
+          "gifts": 4,
+          "debt": 44,
+          "shop_goods": 324,
+          "dsl_fine": 0,
+          "duel_loss": 24,
+          "mend": 0,
+          "events": 116,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 30,
+          "exp": 27
+        },
+        "26-45": {
+          "inc": 26,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 65,
+          "exp": 66
+        },
+        "80-199": {
+          "inc": 248,
+          "exp": 126
+        },
+        "200+": {
+          "inc": 1200,
+          "exp": 345
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 17,
+        "24": 45,
+        "28": 45,
+        "48": 63
+      },
+      "spanLog": {
+        "breakthrough_gain": 454,
+        "breakthrough_fail_loss": -34,
+        "pill_gain": 9,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 6,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 62,
+        "events": 129,
+        "ledgerEvents": 62,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 23,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 2,
+        "duels": 24,
+        "duelWins": 19,
+        "duelLoses": 5,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 17,
+        "treasureBoxes": 5,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 8,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 8,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 2,
+            "l": 3,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 7,
+            "w": 5,
+            "l": 2,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 26,
+        "fu_mats": 26,
+        "gifts": 4,
+        "crafted": 84,
+        "sold": 0
+      },
+      "produced": {
+        "t_hushen": 1,
+        "t_quhan": 1,
+        "p_huiqi": 11,
+        "t_jianyi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_han_sui": 2,
+        "blood": 1,
+        "m_fu_huangzhi": 2,
+        "herb": 3,
+        "t_jinzhong": 1,
+        "m_fu_yinzhu": 1,
+        "m_chenhui": 1,
+        "hide": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 6,
+        "p_guyuan": 1
+      },
+      "giftItems": {
+        "herb": 2
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 11,
+      "seed": 3449250811,
+      "root": "极品",
+      "purity": 81,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 43,
+      "y30": 0,
+      "preDeath": 952,
+      "deathYear": 544,
+      "deathSpan": 544,
+      "spanAtDeath": 544,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 7,
+      "shijingRuns": 6,
+      "duels": 38,
+      "gifts": 5,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 544,
+      "curve": {
+        "16": 0,
+        "20": 29,
+        "26": 43,
+        "30": 43,
+        "36": 43,
+        "46": 0,
+        "56": 24,
+        "66": 24,
+        "76": 24,
+        "86": 48,
+        "106": 91,
+        "126": 168,
+        "156": 211,
+        "196": 270,
+        "246": 403,
+        "306": 537,
+        "406": 843,
+        "506": 937
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 172,
+          "duel": 135,
+          "shijing": 222,
+          "market_work": 765,
+          "salary": 536,
+          "events": 14,
+          "debt_back": 0,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 24,
+          "fu_mats": 29,
+          "gifts": 10,
+          "debt": 69,
+          "shop_goods": 624,
+          "dsl_fine": 0,
+          "duel_loss": 34,
+          "mend": 0,
+          "events": 128,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 75,
+          "exp": 38
+        },
+        "26-45": {
+          "inc": 46,
+          "exp": 77
+        },
+        "46-79": {
+          "inc": 28,
+          "exp": 16
+        },
+        "80-199": {
+          "inc": 549,
+          "exp": 307
+        },
+        "200+": {
+          "inc": 1162,
+          "exp": 480
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 19,
+        "24": 20,
+        "28": 20,
+        "48": 82
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 34,
+        "meng_loss": 0,
+        "events_gain": 2,
+        "events_loss": -2,
+        "actions_gain": 10,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 90,
+        "events": 158,
+        "ledgerEvents": 93,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 43,
+        "shopSells": 3,
+        "shopJuan": 3,
+        "gifts": 5,
+        "duels": 38,
+        "duelWins": 16,
+        "duelLoses": 21,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 21,
+        "treasureBoxes": 7,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 7,
+        "pillSpanGain": 34,
+        "sellPillsCalls": 14,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 14,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "robber": {
+            "n": 10,
+            "w": 8,
+            "l": 2,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 10,
+            "w": 3,
+            "l": 7,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 9,
+            "w": 0,
+            "l": 8,
+            "f": 1
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 1,
+            "l": 3,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 24,
+        "fu_mats": 29,
+        "gifts": 10,
+        "crafted": 72,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "p_juling": 2,
+        "t_huanshi": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 3,
+        "bone": 1,
+        "p_huiqi": 24,
+        "m_yuncao": 2,
+        "m_fu_yinzhu": 2,
+        "hide": 1,
+        "m_zhusha": 1,
+        "m_fu_huangzhi": 1,
+        "m_han_sui": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "a_huchen": 1,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 5
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 12,
+      "seed": 1808719276,
+      "root": "极品",
+      "purity": 74,
+      "element": "fire",
+      "startLingshi": 0,
+      "y10": 37,
+      "y30": 46,
+      "preDeath": 736,
+      "deathYear": 514,
+      "deathSpan": 513,
+      "spanAtDeath": 513,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 8,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 514,
+      "curve": {
+        "16": 0,
+        "20": 11,
+        "26": 37,
+        "30": 37,
+        "36": 37,
+        "46": 46,
+        "56": 45,
+        "66": 45,
+        "76": 45,
+        "86": 81,
+        "106": 81,
+        "126": 51,
+        "156": 141,
+        "196": 188,
+        "246": 243,
+        "306": 214,
+        "406": 516,
+        "506": 730
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 81,
+          "duel": 71,
+          "shijing": 208,
+          "market_work": 447,
+          "salary": 558,
+          "events": 30,
+          "debt_back": 4,
+          "quests": 0,
+          "other_in": 8
+        },
+        "exp": {
+          "dan_mats": 31,
+          "fu_mats": 10,
+          "gifts": 16,
+          "debt": 47,
+          "shop_goods": 391,
+          "dsl_fine": 0,
+          "duel_loss": 60,
+          "mend": 0,
+          "events": 132,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 49,
+          "exp": 18
+        },
+        "26-45": {
+          "inc": 46,
+          "exp": 33
+        },
+        "46-79": {
+          "inc": 44,
+          "exp": 45
+        },
+        "80-199": {
+          "inc": 285,
+          "exp": 152
+        },
+        "200+": {
+          "inc": 983,
+          "exp": 439
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 109
+      },
+      "spanLog": {
+        "breakthrough_gain": 443,
+        "breakthrough_fail_loss": -23,
+        "pill_gain": 9,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 6,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 63,
+        "events": 127,
+        "ledgerEvents": 68,
+        "crafts": 16,
+        "craftSuccess": 15,
+        "craftFail": 1,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 24,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 8,
+        "duels": 31,
+        "duelWins": 13,
+        "duelLoses": 17,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 20,
+        "treasureBoxes": 7,
+        "breakthroughTry": 3,
+        "breakthroughOK": 2,
+        "breakthroughFail": 1,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 8,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 8,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 4,
+            "w": 3,
+            "l": 0,
+            "f": 1
+          },
+          "beast_ape": {
+            "n": 5,
+            "w": 1,
+            "l": 4,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 1,
+            "l": 4,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 11,
+            "w": 3,
+            "l": 8,
+            "f": 0
+          },
+          "robber": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 31,
+        "fu_mats": 10,
+        "gifts": 16,
+        "crafted": 70,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "p_liaoshang": 1,
+        "p_pozhang": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 2,
+        "m_tongyou": 2,
+        "m_han_sui": 2,
+        "m_zhusha": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "bone": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 11,
+        "a_huchen": 1
+      },
+      "giftItems": {
+        "herb": 8
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 13,
+      "seed": 168187741,
+      "root": "上品",
+      "purity": 67,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 57,
+      "y30": 75,
+      "preDeath": 961,
+      "deathYear": 508,
+      "deathSpan": 507,
+      "spanAtDeath": 507,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 3,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 508,
+      "curve": {
+        "16": 0,
+        "20": 19,
+        "26": 57,
+        "30": 57,
+        "36": 57,
+        "46": 75,
+        "56": 29,
+        "66": 29,
+        "76": 93,
+        "86": 129,
+        "106": 129,
+        "126": 165,
+        "156": 173,
+        "196": 191,
+        "246": 255,
+        "306": 393,
+        "406": 581
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 76,
+          "duel": 64,
+          "shijing": 214,
+          "market_work": 631,
+          "salary": 552,
+          "events": 35,
+          "debt_back": 0,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 34,
+          "fu_mats": 40,
+          "gifts": 6,
+          "debt": 35,
+          "shop_goods": 370,
+          "dsl_fine": 0,
+          "duel_loss": 38,
+          "mend": 0,
+          "events": 110,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 61,
+          "exp": 16
+        },
+        "26-45": {
+          "inc": 12,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 112,
+          "exp": 78
+        },
+        "80-199": {
+          "inc": 409,
+          "exp": 319
+        },
+        "200+": {
+          "inc": 994,
+          "exp": 220
+        }
+      },
+      "firstAfford": {
+        "6": 18,
+        "14": 19,
+        "24": 25,
+        "28": 25,
+        "48": 40
+      },
+      "spanLog": {
+        "breakthrough_gain": 449,
+        "breakthrough_fail_loss": -45,
+        "pill_gain": 13,
+        "meng_loss": -1,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 8,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 68,
+        "events": 138,
+        "ledgerEvents": 70,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 32,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 3,
+        "duels": 31,
+        "duelWins": 12,
+        "duelLoses": 15,
+        "duelsFled": 4,
+        "shijingRuns": 6,
+        "shijingTokens": 22,
+        "treasureBoxes": 7,
+        "breakthroughTry": 5,
+        "breakthroughOK": 2,
+        "breakthroughFail": 3,
+        "pillsEaten": 2,
+        "pillSpanGain": 13,
+        "sellPillsCalls": 9,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 9,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 8,
+            "w": 6,
+            "l": 2,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 10,
+            "w": 1,
+            "l": 8,
+            "f": 1
+          },
+          "beast_ape": {
+            "n": 2,
+            "w": 1,
+            "l": 1,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 0,
+            "l": 3,
+            "f": 2
+          },
+          "sect_mate": {
+            "n": 3,
+            "w": 2,
+            "l": 0,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 34,
+        "fu_mats": 40,
+        "gifts": 6,
+        "crafted": 88,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "t_quhan": 2,
+        "p_pozhang": 2
+      },
+      "bought": {
+        "charm": 1,
+        "bone": 4,
+        "herb": 3,
+        "p_pojing": 1,
+        "m_fu_yinzhu": 2,
+        "t_chiyan": 1,
+        "t_jinzhong": 1,
+        "a_huchen": 1,
+        "m_zhusha": 3,
+        "m_han_sui": 1,
+        "blood": 3,
+        "p_guyuan": 1,
+        "p_huiqi": 8,
+        "m_yuncao": 1,
+        "m_chenhui": 1
+      },
+      "giftItems": {
+        "herb": 3
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 14,
+      "seed": 2822623502,
+      "root": "上品",
+      "purity": 60,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 28,
+      "y30": 52,
+      "preDeath": 1184,
+      "deathYear": 546,
+      "deathSpan": 544,
+      "spanAtDeath": 544,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 3,
+      "shijingRuns": 6,
+      "duels": 44,
+      "gifts": 11,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 546,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 28,
+        "30": 22,
+        "36": 34,
+        "46": 52,
+        "56": 39,
+        "66": 39,
+        "76": 39,
+        "86": 73,
+        "106": 98,
+        "126": 138,
+        "156": 114,
+        "196": 195,
+        "246": 223,
+        "306": 420,
+        "406": 794,
+        "506": 1148
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 215,
+          "duel": 119,
+          "shijing": 200,
+          "market_work": 843,
+          "salary": 588,
+          "events": 8,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 18,
+          "fu_mats": 17,
+          "gifts": 22,
+          "debt": 64,
+          "shop_goods": 458,
+          "dsl_fine": 0,
+          "duel_loss": 108,
+          "mend": 0,
+          "events": 124,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 38,
+          "exp": 12
+        },
+        "26-45": {
+          "inc": 16,
+          "exp": 32
+        },
+        "46-79": {
+          "inc": 45,
+          "exp": 54
+        },
+        "80-199": {
+          "inc": 486,
+          "exp": 304
+        },
+        "200+": {
+          "inc": 1388,
+          "exp": 409
+        }
+      },
+      "firstAfford": {
+        "6": 21,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 50
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 29,
+        "meng_loss": -1,
+        "events_gain": 4,
+        "events_loss": -2,
+        "actions_gain": 14,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 99,
+        "events": 166,
+        "ledgerEvents": 99,
+        "crafts": 16,
+        "craftSuccess": 15,
+        "craftFail": 1,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 29,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 11,
+        "duels": 44,
+        "duelWins": 18,
+        "duelLoses": 25,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 20,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 3,
+        "pillSpanGain": 29,
+        "sellPillsCalls": 12,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 12,
+        "shopSellByItem": {
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "beast_ape": {
+            "n": 3,
+            "w": 1,
+            "l": 2,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 5,
+            "w": 4,
+            "l": 0,
+            "f": 1
+          },
+          "robber": {
+            "n": 12,
+            "w": 9,
+            "l": 3,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 8,
+            "w": 0,
+            "l": 8,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 12,
+            "w": 2,
+            "l": 10,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 18,
+        "fu_mats": 17,
+        "gifts": 22,
+        "crafted": 69,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "t_huanshi": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_chenhui": 1,
+        "bone": 1,
+        "hide": 2,
+        "p_guyuan": 1,
+        "m_zhusha": 1,
+        "t_jinzhong": 1,
+        "m_han_sui": 1,
+        "a_huchen": 1,
+        "m_fu_huangzhi": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 15,
+        "p_xisui": 1,
+        "p_pojing": 1
+      },
+      "giftItems": {
+        "herb": 11
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 15,
+      "seed": 1182091967,
+      "root": "中品",
+      "purity": 53,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 6,
+      "y30": 68,
+      "preDeath": 86,
+      "deathYear": 65,
+      "deathSpan": 58,
+      "spanAtDeath": 58,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 4,
+      "pillsEaten": 0,
+      "shijingRuns": 2,
+      "duels": 1,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 65,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 6,
+        "30": 17,
+        "36": 68,
+        "46": 68
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 3,
+          "duel": 8,
+          "shijing": 32,
+          "market_work": 0,
+          "salary": 48,
+          "events": 6,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 0,
+          "fu_mats": 9,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 0,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 2,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 2,
+          "exp": 2
+        },
+        "26-45": {
+          "inc": 59,
+          "exp": 9
+        },
+        "46-79": {
+          "inc": 36,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 27,
+        "14": 30,
+        "24": 34,
+        "28": 34,
+        "48": 35
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 1,
+        "events": 15,
+        "ledgerEvents": 0,
+        "crafts": 4,
+        "craftSuccess": 4,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 1,
+        "shopBuys": 2,
+        "shopSells": 0,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 1,
+        "duelWins": 1,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 2,
+        "shijingTokens": 5,
+        "treasureBoxes": 1,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 0,
+        "fu_mats": 9,
+        "gifts": 0,
+        "crafted": 16,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 3,
+        "p_liaoshang": 1,
+        "p_juling": 1
+      },
+      "bought": {
+        "charm": 1,
+        "blood": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 16,
+      "seed": 3836527728,
+      "root": "中品",
+      "purity": 45,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 54,
+      "y30": 72,
+      "preDeath": 105,
+      "deathYear": 168,
+      "deathSpan": 168,
+      "spanAtDeath": 168,
+      "realm": 1,
+      "realmName": "筑基",
+      "crafts": 6,
+      "pillsEaten": 6,
+      "shijingRuns": 3,
+      "duels": 0,
+      "gifts": 2,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 168,
+      "curve": {
+        "16": 0,
+        "20": 23,
+        "26": 54,
+        "30": 54,
+        "36": 54,
+        "46": 72,
+        "56": 26,
+        "66": 26,
+        "76": 64,
+        "86": 100,
+        "106": 100,
+        "126": 116,
+        "156": 93
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 0,
+          "duel": 0,
+          "shijing": 88,
+          "market_work": 30,
+          "salary": 160,
+          "events": 0,
+          "debt_back": 0,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 7,
+          "fu_mats": 14,
+          "gifts": 4,
+          "debt": 0,
+          "shop_goods": 145,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 15,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 64,
+          "exp": 16
+        },
+        "26-45": {
+          "inc": 6,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 78,
+          "exp": 70
+        },
+        "80-199": {
+          "inc": 138,
+          "exp": 99
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 18,
+        "24": 19,
+        "28": 25,
+        "48": 25
+      },
+      "spanLog": {
+        "breakthrough_gain": 129,
+        "breakthrough_fail_loss": -68,
+        "pill_gain": 28,
+        "meng_loss": -1,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 3,
+        "events": 22,
+        "ledgerEvents": 0,
+        "crafts": 6,
+        "craftSuccess": 4,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 5,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 2,
+        "duels": 0,
+        "duelWins": 0,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 3,
+        "shijingTokens": 9,
+        "treasureBoxes": 3,
+        "breakthroughTry": 5,
+        "breakthroughOK": 1,
+        "breakthroughFail": 4,
+        "pillsEaten": 6,
+        "pillSpanGain": 28,
+        "sellPillsCalls": 0,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 0,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {}
+      },
+      "itemValue": {
+        "dan_mats": 7,
+        "fu_mats": 14,
+        "gifts": 4,
+        "crafted": 35,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 3,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_tongyou": 1,
+        "m_fu_huangzhi": 2,
+        "p_xisui": 1
+      },
+      "giftItems": {
+        "herb": 2
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 17,
+      "seed": 2195996193,
+      "root": "下品",
+      "purity": 38,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 43,
+      "y30": 79,
+      "preDeath": 79,
+      "deathYear": 58,
+      "deathSpan": 58,
+      "spanAtDeath": 58,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 4,
+      "pillsEaten": 0,
+      "shijingRuns": 1,
+      "duels": 0,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 58,
+      "curve": {
+        "16": 0,
+        "20": 10,
+        "26": 43,
+        "30": 61,
+        "36": 61
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 8,
+          "duel": 0,
+          "shijing": 32,
+          "market_work": 14,
+          "salary": 42,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 19,
+          "fu_mats": 8,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 0,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 0,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 38,
+          "exp": 27
+        },
+        "26-45": {
+          "inc": 50,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 18,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 17,
+        "24": 28,
+        "28": 28,
+        "48": 43
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 1,
+        "events": 12,
+        "ledgerEvents": 0,
+        "crafts": 4,
+        "craftSuccess": 4,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 9,
+        "shopSells": 1,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 0,
+        "duelWins": 0,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 1,
+        "shijingTokens": 3,
+        "treasureBoxes": 1,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 0,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 0,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {}
+      },
+      "itemValue": {
+        "dan_mats": 19,
+        "fu_mats": 8,
+        "gifts": 0,
+        "crafted": 16,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 5
+      },
+      "bought": {
+        "charm": 1,
+        "hide": 1,
+        "herb": 6,
+        "m_tongyou": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 18,
+      "seed": 555464658,
+      "root": "下品",
+      "purity": 31,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 21,
+      "y30": 40,
+      "preDeath": 40,
+      "deathYear": 60,
+      "deathSpan": 58,
+      "spanAtDeath": 58,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 1,
+      "pillsEaten": 0,
+      "shijingRuns": 1,
+      "duels": 1,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 60,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 21,
+        "30": 10,
+        "36": 22
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 5,
+          "duel": 10,
+          "shijing": 0,
+          "market_work": 12,
+          "salary": 36,
+          "events": 4,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 2,
+          "fu_mats": 6,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 13,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 6,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 16,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 33,
+          "exp": 13
+        },
+        "46-79": {
+          "inc": 18,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 26,
+        "24": 60,
+        "28": 60,
+        "48": null
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 3,
+        "events": 10,
+        "ledgerEvents": 0,
+        "crafts": 1,
+        "craftSuccess": 1,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 3,
+        "shopSells": 0,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 1,
+        "duelWins": 1,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 1,
+        "shijingTokens": 2,
+        "treasureBoxes": 0,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 2,
+        "fu_mats": 6,
+        "gifts": 0,
+        "crafted": 4,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 1,
+        "p_huiqi": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 19,
+      "seed": 3209900419,
+      "root": "下品",
+      "purity": 24,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 44,
+      "y30": 74,
+      "preDeath": 74,
+      "deathYear": 57,
+      "deathSpan": 57,
+      "spanAtDeath": 57,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 4,
+      "pillsEaten": 0,
+      "shijingRuns": 1,
+      "duels": 0,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 57,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 44,
+        "30": 56,
+        "36": 56
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 8,
+          "duel": 0,
+          "shijing": 30,
+          "market_work": 0,
+          "salary": 36,
+          "events": 16,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 10,
+          "fu_mats": 6,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 0,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 0,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 26,
+          "exp": 16
+        },
+        "26-45": {
+          "inc": 46,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 18,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 27,
+        "24": 27,
+        "28": 27,
+        "48": 42
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": -1,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 0,
+        "events": 10,
+        "ledgerEvents": 0,
+        "crafts": 4,
+        "craftSuccess": 3,
+        "craftFail": 1,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 6,
+        "shopSells": 1,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 0,
+        "duelWins": 0,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 1,
+        "shijingTokens": 3,
+        "treasureBoxes": 1,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 0,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 0,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {}
+      },
+      "itemValue": {
+        "dan_mats": 10,
+        "fu_mats": 6,
+        "gifts": 0,
+        "crafted": 14,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 2,
+        "p_liaoshang": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 5
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 20,
+      "seed": 1569368884,
+      "root": "天灵根",
+      "purity": 93,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 47,
+      "y30": 60,
+      "preDeath": 905,
+      "deathYear": 538,
+      "deathSpan": 537,
+      "spanAtDeath": 537,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 3,
+      "shijingRuns": 6,
+      "duels": 33,
+      "gifts": 10,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 538,
+      "curve": {
+        "16": 0,
+        "20": 22,
+        "26": 47,
+        "30": 59,
+        "36": 59,
+        "46": 60,
+        "56": 60,
+        "66": 60,
+        "76": 96,
+        "86": 96,
+        "106": 84,
+        "126": 99,
+        "156": 204,
+        "196": 203,
+        "246": 191,
+        "306": 387,
+        "406": 686,
+        "506": 815
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 168,
+          "duel": 139,
+          "shijing": 184,
+          "market_work": 741,
+          "salary": 576,
+          "events": 31,
+          "debt_back": 22,
+          "quests": 24,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 33,
+          "fu_mats": 17,
+          "gifts": 20,
+          "debt": 81,
+          "shop_goods": 571,
+          "dsl_fine": 0,
+          "duel_loss": 30,
+          "mend": 0,
+          "events": 248,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 32,
+          "exp": 21
+        },
+        "26-45": {
+          "inc": 60,
+          "exp": 64
+        },
+        "46-79": {
+          "inc": 54,
+          "exp": 3
+        },
+        "80-199": {
+          "inc": 396,
+          "exp": 243
+        },
+        "200+": {
+          "inc": 1343,
+          "exp": 669
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 19,
+        "24": 28,
+        "28": 28,
+        "48": 43
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 4,
+        "meng_loss": 0,
+        "events_gain": 1,
+        "events_loss": -5,
+        "actions_gain": 37,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 96,
+        "events": 165,
+        "ledgerEvents": 83,
+        "crafts": 16,
+        "craftSuccess": 15,
+        "craftFail": 1,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 39,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 10,
+        "duels": 33,
+        "duelWins": 19,
+        "duelLoses": 14,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 3,
+        "pillSpanGain": 4,
+        "sellPillsCalls": 17,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 17,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 2,
+        "duelByFoe": {
+          "robber": {
+            "n": 9,
+            "w": 9,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 8,
+            "w": 2,
+            "l": 6,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 11,
+            "w": 4,
+            "l": 7,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 3,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 33,
+        "fu_mats": 17,
+        "gifts": 20,
+        "crafted": 77,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 12,
+        "t_quhan": 1,
+        "p_pozhang": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 5,
+        "blood": 1,
+        "bone": 1,
+        "m_chenhui": 2,
+        "m_zhusha": 2,
+        "t_chiyan": 1,
+        "m_fu_huangzhi": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "p_huiqi": 20,
+        "p_guyuan": 1,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 10
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 21,
+      "seed": 4223804645,
+      "root": "极品",
+      "purity": 86,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 46,
+      "y30": 61,
+      "preDeath": 1359,
+      "deathYear": 566,
+      "deathSpan": 564,
+      "spanAtDeath": 564,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 5,
+      "shijingRuns": 6,
+      "duels": 33,
+      "gifts": 11,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 566,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 46,
+        "30": 58,
+        "36": 58,
+        "46": 61,
+        "56": 85,
+        "66": 85,
+        "76": 85,
+        "86": 41,
+        "106": 54,
+        "126": 85,
+        "156": 50,
+        "196": 354,
+        "246": 469,
+        "306": 530,
+        "406": 978,
+        "506": 1121
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 266,
+          "duel": 107,
+          "shijing": 184,
+          "market_work": 849,
+          "salary": 592,
+          "events": 10,
+          "debt_back": 232,
+          "quests": 24,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 18,
+          "fu_mats": 12,
+          "gifts": 22,
+          "debt": 263,
+          "shop_goods": 482,
+          "dsl_fine": 0,
+          "duel_loss": 40,
+          "mend": 0,
+          "events": 90,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 10,
+          "exp": 2
+        },
+        "26-45": {
+          "inc": 58,
+          "exp": 37
+        },
+        "46-79": {
+          "inc": 56,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 678,
+          "exp": 341
+        },
+        "200+": {
+          "inc": 1462,
+          "exp": 507
+        }
+      },
+      "firstAfford": {
+        "6": 23,
+        "14": 26,
+        "24": 26,
+        "28": 26,
+        "48": 42
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 34,
+        "meng_loss": -1,
+        "events_gain": 4,
+        "events_loss": -2,
+        "actions_gain": 29,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 86,
+        "events": 154,
+        "ledgerEvents": 91,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 28,
+        "shopSells": 4,
+        "shopJuan": 3,
+        "gifts": 11,
+        "duels": 33,
+        "duelWins": 17,
+        "duelLoses": 16,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 5,
+        "pillSpanGain": 34,
+        "sellPillsCalls": 14,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 14,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "p_guyuan": 1,
+          "t_zhenhun": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 11,
+            "w": 2,
+            "l": 9,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 3,
+            "l": 1,
+            "f": 0
+          },
+          "robber": {
+            "n": 10,
+            "w": 9,
+            "l": 1,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 7,
+            "w": 2,
+            "l": 5,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 18,
+        "fu_mats": 12,
+        "gifts": 22,
+        "crafted": 77,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "p_liaoshang": 1,
+        "p_juling": 1
+      },
+      "bought": {
+        "herb": 1,
+        "charm": 1,
+        "m_yuncao": 1,
+        "m_han_sui": 2,
+        "t_chiyan": 1,
+        "m_fu_yinzhu": 1,
+        "p_xisui": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "p_huiqi": 17,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 11
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 22,
+      "seed": 2583273110,
+      "root": "极品",
+      "purity": 79,
+      "element": "earth",
+      "startLingshi": 0,
+      "y10": 50,
+      "y30": 66,
+      "preDeath": 896,
+      "deathYear": 517,
+      "deathSpan": 517,
+      "spanAtDeath": 517,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 1,
+      "shijingRuns": 6,
+      "duels": 32,
+      "gifts": 9,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 517,
+      "curve": {
+        "16": 0,
+        "20": 24,
+        "26": 50,
+        "30": 56,
+        "36": 56,
+        "46": 66,
+        "56": 91,
+        "66": 91,
+        "76": 91,
+        "86": 37,
+        "106": 79,
+        "126": 168,
+        "156": 213,
+        "196": 286,
+        "246": 338,
+        "306": 253,
+        "406": 554,
+        "506": 890
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 91,
+          "duel": 134,
+          "shijing": 182,
+          "market_work": 677,
+          "salary": 546,
+          "events": 16,
+          "debt_back": 3,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 8,
+          "fu_mats": 28,
+          "gifts": 18,
+          "debt": 36,
+          "shop_goods": 389,
+          "dsl_fine": 0,
+          "duel_loss": 58,
+          "mend": 0,
+          "events": 250,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 62,
+          "exp": 18
+        },
+        "26-45": {
+          "inc": 45,
+          "exp": 27
+        },
+        "46-79": {
+          "inc": 33,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 443,
+          "exp": 216
+        },
+        "200+": {
+          "inc": 1082,
+          "exp": 486
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 20,
+        "24": 21,
+        "28": 24,
+        "48": 24
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 4,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 15,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 77,
+        "events": 150,
+        "ledgerEvents": 82,
+        "crafts": 16,
+        "craftSuccess": 16,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 21,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 9,
+        "duels": 32,
+        "duelWins": 14,
+        "duelLoses": 18,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 1,
+        "pillSpanGain": 4,
+        "sellPillsCalls": 10,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 10,
+        "shopSellByItem": {
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "robber": {
+            "n": 8,
+            "w": 7,
+            "l": 1,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 11,
+            "w": 6,
+            "l": 5,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 6,
+            "w": 0,
+            "l": 6,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 6,
+            "w": 1,
+            "l": 5,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 0,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 8,
+        "fu_mats": 28,
+        "gifts": 18,
+        "crafted": 68,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "p_liaoshang": 1,
+        "t_huanshi": 1,
+        "p_juling": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 2,
+        "bone": 2,
+        "m_fu_yinzhu": 2,
+        "p_guyuan": 1,
+        "hide": 1,
+        "a_huchen": 1,
+        "p_xisui": 1,
+        "m_yuncao": 1,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "t_jinzhong": 1,
+        "p_huiqi": 6
+      },
+      "giftItems": {
+        "herb": 9
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 23,
+      "seed": 942741575,
+      "root": "上品",
+      "purity": 72,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 48,
+      "y30": 81,
+      "preDeath": 765,
+      "deathYear": 530,
+      "deathSpan": 528,
+      "spanAtDeath": 528,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 0,
+      "shijingRuns": 6,
+      "duels": 32,
+      "gifts": 11,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 530,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 48,
+        "30": 54,
+        "36": 54,
+        "46": 81,
+        "56": 80,
+        "66": 80,
+        "76": 80,
+        "86": 27,
+        "106": 45,
+        "126": 76,
+        "156": 134,
+        "196": 299,
+        "246": 418,
+        "306": 536,
+        "406": 668,
+        "506": 753
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 230,
+          "duel": 84,
+          "shijing": 194,
+          "market_work": 339,
+          "salary": 556,
+          "events": 52,
+          "debt_back": 33,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 27,
+          "fu_mats": 16,
+          "gifts": 22,
+          "debt": 93,
+          "shop_goods": 416,
+          "dsl_fine": 0,
+          "duel_loss": 56,
+          "mend": 0,
+          "events": 131,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 54,
+          "exp": 6
+        },
+        "26-45": {
+          "inc": 44,
+          "exp": 24
+        },
+        "46-79": {
+          "inc": 22,
+          "exp": 46
+        },
+        "80-199": {
+          "inc": 422,
+          "exp": 215
+        },
+        "200+": {
+          "inc": 962,
+          "exp": 470
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 25
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 0,
+        "meng_loss": -1,
+        "events_gain": 7,
+        "events_loss": 0,
+        "actions_gain": 22,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 74,
+        "events": 142,
+        "ledgerEvents": 78,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 23,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 11,
+        "duels": 32,
+        "duelWins": 14,
+        "duelLoses": 17,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 13,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 13,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 9,
+            "w": 7,
+            "l": 2,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 0,
+            "l": 4,
+            "f": 1
+          },
+          "bounty_hunter": {
+            "n": 8,
+            "w": 1,
+            "l": 7,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 0,
+            "l": 4,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 27,
+        "fu_mats": 16,
+        "gifts": 22,
+        "crafted": 75,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "p_juling": 2
+      },
+      "bought": {
+        "charm": 1,
+        "m_han_sui": 2,
+        "m_yuncao": 2,
+        "p_pojing": 1,
+        "m_chenhui": 1,
+        "m_fu_yinzhu": 1,
+        "t_jinzhong": 1,
+        "bone": 1,
+        "t_chiyan": 1,
+        "a_huchen": 1,
+        "p_guyuan": 1,
+        "p_huiqi": 10
+      },
+      "giftItems": {
+        "herb": 11
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 24,
+      "seed": 3597177336,
+      "root": "上品",
+      "purity": 65,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 52,
+      "y30": 70,
+      "preDeath": 939,
+      "deathYear": 557,
+      "deathSpan": 555,
+      "spanAtDeath": 555,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 4,
+      "shijingRuns": 6,
+      "duels": 29,
+      "gifts": 9,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 557,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 52,
+        "30": 52,
+        "36": 70,
+        "46": 70,
+        "56": 32,
+        "66": 68,
+        "76": 68,
+        "86": 68,
+        "106": 104,
+        "126": 140,
+        "156": 96,
+        "196": 134,
+        "246": 286,
+        "306": 274,
+        "406": 537,
+        "506": 719
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 141,
+          "duel": 100,
+          "shijing": 184,
+          "market_work": 666,
+          "salary": 584,
+          "events": 33,
+          "debt_back": 0,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 25,
+          "fu_mats": 20,
+          "gifts": 18,
+          "debt": 79,
+          "shop_goods": 474,
+          "dsl_fine": 0,
+          "duel_loss": 34,
+          "mend": 0,
+          "events": 145,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 52,
+          "exp": 8
+        },
+        "26-45": {
+          "inc": 8,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 68,
+          "exp": 90
+        },
+        "80-199": {
+          "inc": 248,
+          "exp": 152
+        },
+        "200+": {
+          "inc": 1340,
+          "exp": 545
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 35
+      },
+      "spanLog": {
+        "breakthrough_gain": 466,
+        "breakthrough_fail_loss": -46,
+        "pill_gain": 36,
+        "meng_loss": -1,
+        "events_gain": 4,
+        "events_loss": 0,
+        "actions_gain": 16,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 72,
+        "events": 141,
+        "ledgerEvents": 76,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 29,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 9,
+        "duels": 29,
+        "duelWins": 9,
+        "duelLoses": 17,
+        "duelsFled": 3,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 4,
+        "pillSpanGain": 36,
+        "sellPillsCalls": 9,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 9,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 8,
+            "w": 2,
+            "l": 5,
+            "f": 1
+          },
+          "inner_demon": {
+            "n": 8,
+            "w": 0,
+            "l": 7,
+            "f": 1
+          },
+          "robber": {
+            "n": 8,
+            "w": 5,
+            "l": 3,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 0,
+            "l": 2,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 25,
+        "fu_mats": 20,
+        "gifts": 18,
+        "crafted": 80,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 13,
+        "p_pozhang": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 1,
+        "m_tongyou": 2,
+        "t_jinzhong": 1,
+        "bone": 1,
+        "m_chenhui": 1,
+        "p_pojing": 1,
+        "m_fu_yinzhu": 1,
+        "p_guyuan": 1,
+        "m_zhusha": 1,
+        "a_huchen": 1,
+        "m_fu_huangzhi": 1,
+        "p_xisui": 1,
+        "p_huiqi": 14,
+        "t_chiyan": 1
+      },
+      "giftItems": {
+        "herb": 9
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 25,
+      "seed": 1956645801,
+      "root": "上品",
+      "purity": 58,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 61,
+      "y30": 73,
+      "preDeath": 1018,
+      "deathYear": 528,
+      "deathSpan": 528,
+      "spanAtDeath": 528,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 8,
+      "shijingRuns": 6,
+      "duels": 33,
+      "gifts": 7,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 528,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 61,
+        "30": 61,
+        "36": 61,
+        "46": 73,
+        "56": 56,
+        "66": 6,
+        "76": 24,
+        "86": 75,
+        "106": 75,
+        "126": 39,
+        "156": 138,
+        "196": 240,
+        "246": 404,
+        "306": 535,
+        "406": 703,
+        "506": 943
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 115,
+          "duel": 129,
+          "shijing": 150,
+          "market_work": 791,
+          "salary": 558,
+          "events": 28,
+          "debt_back": 6,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 55,
+          "fu_mats": 13,
+          "gifts": 14,
+          "debt": 47,
+          "shop_goods": 557,
+          "dsl_fine": 0,
+          "duel_loss": 48,
+          "mend": 0,
+          "events": 47,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 55,
+          "exp": 6
+        },
+        "26-45": {
+          "inc": 12,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 58,
+          "exp": 107
+        },
+        "80-199": {
+          "inc": 352,
+          "exp": 132
+        },
+        "200+": {
+          "inc": 1308,
+          "exp": 536
+        }
+      },
+      "firstAfford": {
+        "6": 23,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 24
+      },
+      "spanLog": {
+        "breakthrough_gain": 425,
+        "breakthrough_fail_loss": -11,
+        "pill_gain": 17,
+        "meng_loss": -1,
+        "events_gain": 7,
+        "events_loss": 0,
+        "actions_gain": 11,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 91,
+        "events": 161,
+        "ledgerEvents": 93,
+        "crafts": 16,
+        "craftSuccess": 12,
+        "craftFail": 4,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 47,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 7,
+        "duels": 33,
+        "duelWins": 14,
+        "duelLoses": 19,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 17,
+        "treasureBoxes": 5,
+        "breakthroughTry": 3,
+        "breakthroughOK": 2,
+        "breakthroughFail": 1,
+        "pillsEaten": 8,
+        "pillSpanGain": 17,
+        "sellPillsCalls": 17,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 17,
+        "shopSellByItem": {
+          "p_huiqi": 2
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 16,
+            "w": 6,
+            "l": 10,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 7,
+            "w": 1,
+            "l": 6,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 0,
+            "l": 3,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 55,
+        "fu_mats": 13,
+        "gifts": 14,
+        "crafted": 68,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 11,
+        "p_juling": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_zhusha": 1,
+        "m_yuncao": 2,
+        "m_han_sui": 2,
+        "m_fu_yinzhu": 1,
+        "herb": 8,
+        "m_tongyou": 1,
+        "m_chenhui": 1,
+        "p_xisui": 1,
+        "p_huiqi": 24,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "p_guyuan": 1,
+        "t_chiyan": 1,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 7
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 26,
+      "seed": 316114266,
+      "root": "中品",
+      "purity": 50,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 7,
+      "y30": 79,
+      "preDeath": 689,
+      "deathYear": 398,
+      "deathSpan": 398,
+      "spanAtDeath": 398,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 3,
+      "shijingRuns": 6,
+      "duels": 18,
+      "gifts": 7,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 398,
+      "curve": {
+        "16": 0,
+        "20": 8,
+        "26": 7,
+        "30": 61,
+        "36": 61,
+        "46": 79,
+        "56": 115,
+        "66": 115,
+        "76": 115,
+        "86": 76,
+        "106": 94,
+        "126": 136,
+        "156": 234,
+        "196": 248,
+        "246": 353,
+        "306": 401
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 188,
+          "duel": 48,
+          "shijing": 192,
+          "market_work": 399,
+          "salary": 444,
+          "events": 45,
+          "debt_back": 6,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 22,
+          "fu_mats": 13,
+          "gifts": 14,
+          "debt": 24,
+          "shop_goods": 338,
+          "dsl_fine": 0,
+          "duel_loss": 50,
+          "mend": 0,
+          "events": 202,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 22,
+          "exp": 12
+        },
+        "26-45": {
+          "inc": 58,
+          "exp": 35
+        },
+        "46-79": {
+          "inc": 82,
+          "exp": 40
+        },
+        "80-199": {
+          "inc": 321,
+          "exp": 156
+        },
+        "200+": {
+          "inc": 855,
+          "exp": 420
+        }
+      },
+      "firstAfford": {
+        "6": 21,
+        "14": 25,
+        "24": 29,
+        "28": 29,
+        "48": 44
+      },
+      "spanLog": {
+        "breakthrough_gain": 271,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 29,
+        "meng_loss": -2,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 22,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 45,
+        "events": 116,
+        "ledgerEvents": 46,
+        "crafts": 16,
+        "craftSuccess": 12,
+        "craftFail": 4,
+        "craftMengFail": 2,
+        "mengSpanLoss": 2,
+        "gathers": 0,
+        "shopBuys": 19,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 7,
+        "duels": 18,
+        "duelWins": 9,
+        "duelLoses": 8,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 17,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 3,
+        "pillSpanGain": 29,
+        "sellPillsCalls": 8,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 8,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "beast_ape": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 4,
+            "w": 4,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 8,
+            "w": 2,
+            "l": 6,
+            "f": 0
+          },
+          "robber": {
+            "n": 4,
+            "w": 2,
+            "l": 2,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 1,
+            "w": 0,
+            "l": 0,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 22,
+        "fu_mats": 13,
+        "gifts": 14,
+        "crafted": 77,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 11,
+        "p_xisui": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 5,
+        "bone": 1,
+        "blood": 1,
+        "m_han_sui": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "m_tongyou": 1,
+        "t_jinzhong": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 3,
+        "p_guyuan": 1,
+        "a_huchen": 1
+      },
+      "giftItems": {
+        "herb": 7
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 27,
+      "seed": 2970550027,
+      "root": "中品",
+      "purity": 43,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 49,
+      "y30": 54,
+      "preDeath": 72,
+      "deathYear": 63,
+      "deathSpan": 58,
+      "spanAtDeath": 58,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 2,
+      "pillsEaten": 0,
+      "shijingRuns": 2,
+      "duels": 1,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 63,
+      "curve": {
+        "16": 0,
+        "20": 25,
+        "26": 49,
+        "30": 48,
+        "36": 54,
+        "46": 54
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 8,
+          "duel": 8,
+          "shijing": 58,
+          "market_work": 38,
+          "salary": 30,
+          "events": 6,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 2,
+          "fu_mats": 6,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 42,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 26,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 63,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 61,
+          "exp": 62
+        },
+        "46-79": {
+          "inc": 24,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 17,
+        "24": 20,
+        "28": 23,
+        "48": 23
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 4,
+        "events": 15,
+        "ledgerEvents": 0,
+        "crafts": 2,
+        "craftSuccess": 2,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 3,
+        "shopSells": 0,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 1,
+        "duelWins": 1,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 2,
+        "shijingTokens": 6,
+        "treasureBoxes": 2,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 2,
+        "fu_mats": 6,
+        "gifts": 0,
+        "crafted": 16,
+        "sold": 0
+      },
+      "produced": {
+        "p_xisui": 1,
+        "p_huiqi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 1,
+        "a_huchen": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 28,
+      "seed": 1330018492,
+      "root": "下品",
+      "purity": 36,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 67,
+      "y30": 53,
+      "preDeath": 250,
+      "deathYear": 348,
+      "deathSpan": 348,
+      "spanAtDeath": 348,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 0,
+      "shijingRuns": 6,
+      "duels": 12,
+      "gifts": 4,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 348,
+      "curve": {
+        "16": 0,
+        "20": 14,
+        "26": 67,
+        "30": 79,
+        "36": 79,
+        "46": 53,
+        "56": 107,
+        "66": 107,
+        "76": 107,
+        "86": 143,
+        "106": 143,
+        "126": 179,
+        "156": 100,
+        "196": 122,
+        "246": 213,
+        "306": 304
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 69,
+          "duel": 14,
+          "shijing": 158,
+          "market_work": 159,
+          "salary": 366,
+          "events": 17,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 19,
+          "fu_mats": 32,
+          "gifts": 8,
+          "debt": 26,
+          "shop_goods": 264,
+          "dsl_fine": 0,
+          "duel_loss": 32,
+          "mend": 0,
+          "events": 176,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 74,
+          "exp": 11
+        },
+        "26-45": {
+          "inc": 54,
+          "exp": 68
+        },
+        "46-79": {
+          "inc": 42,
+          "exp": 22
+        },
+        "80-199": {
+          "inc": 241,
+          "exp": 190
+        },
+        "200+": {
+          "inc": 388,
+          "exp": 266
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 20,
+        "24": 24,
+        "28": 24,
+        "48": 25
+      },
+      "spanLog": {
+        "breakthrough_gain": 313,
+        "breakthrough_fail_loss": -46,
+        "pill_gain": 0,
+        "meng_loss": -2,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 18,
+        "events": 78,
+        "ledgerEvents": 22,
+        "crafts": 16,
+        "craftSuccess": 12,
+        "craftFail": 4,
+        "craftMengFail": 2,
+        "mengSpanLoss": 2,
+        "gathers": 0,
+        "shopBuys": 16,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 4,
+        "duels": 12,
+        "duelWins": 1,
+        "duelLoses": 10,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 17,
+        "treasureBoxes": 5,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 6,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 6,
+        "shopSellByItem": {
+          "t_huanshi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 3,
+            "w": 1,
+            "l": 2,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 6,
+            "w": 0,
+            "l": 6,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 3,
+            "w": 0,
+            "l": 2,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 19,
+        "fu_mats": 32,
+        "gifts": 8,
+        "crafted": 86,
+        "sold": 0
+      },
+      "produced": {
+        "p_juling": 2,
+        "t_hushen": 2,
+        "p_huiqi": 6,
+        "t_huanshi": 1,
+        "p_xisui": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_fu_huangzhi": 2,
+        "m_yuncao": 2,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "m_fu_yinzhu": 2,
+        "t_chiyan": 1,
+        "m_chenhui": 1,
+        "a_huchen": 1,
+        "bone": 1,
+        "hide": 1,
+        "m_han_sui": 1,
+        "p_guyuan": 1
+      },
+      "giftItems": {
+        "herb": 4
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 29,
+      "seed": 3984454253,
+      "root": "杂灵根",
+      "purity": 29,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 39,
+      "y30": 70,
+      "preDeath": 329,
+      "deathYear": 517,
+      "deathSpan": 517,
+      "spanAtDeath": 517,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 6,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 517,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 39,
+        "30": 56,
+        "36": 56,
+        "46": 70,
+        "56": 70,
+        "66": 73,
+        "76": 73,
+        "86": 73,
+        "106": 59,
+        "126": 59,
+        "156": 157,
+        "196": 72,
+        "246": 105,
+        "306": 97,
+        "406": 220,
+        "506": 317
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 110,
+          "duel": 31,
+          "shijing": 178,
+          "market_work": 322,
+          "salary": 520,
+          "events": 10,
+          "debt_back": 0,
+          "quests": 24,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 27,
+          "fu_mats": 25,
+          "gifts": 12,
+          "debt": 215,
+          "shop_goods": 410,
+          "dsl_fine": 0,
+          "duel_loss": 92,
+          "mend": 0,
+          "events": 97,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 21
+        },
+        "26-45": {
+          "inc": 75,
+          "exp": 24
+        },
+        "46-79": {
+          "inc": 20,
+          "exp": 47
+        },
+        "80-199": {
+          "inc": 345,
+          "exp": 314
+        },
+        "200+": {
+          "inc": 721,
+          "exp": 472
+        }
+      },
+      "firstAfford": {
+        "6": 24,
+        "14": 24,
+        "24": 24,
+        "28": 24,
+        "48": 28
+      },
+      "spanLog": {
+        "breakthrough_gain": 445,
+        "breakthrough_fail_loss": -23,
+        "pill_gain": 9,
+        "meng_loss": -2,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 10,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 69,
+        "events": 140,
+        "ledgerEvents": 71,
+        "crafts": 16,
+        "craftSuccess": 11,
+        "craftFail": 5,
+        "craftMengFail": 2,
+        "mengSpanLoss": 2,
+        "gathers": 1,
+        "shopBuys": 25,
+        "shopSells": 3,
+        "shopJuan": 3,
+        "gifts": 6,
+        "duels": 31,
+        "duelWins": 4,
+        "duelLoses": 20,
+        "duelsFled": 7,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 3,
+        "breakthroughOK": 2,
+        "breakthroughFail": 1,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 11,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 11,
+        "shopSellByItem": {
+          "p_huiqi": 1,
+          "p_xisui": 1,
+          "p_pozhang": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "robber": {
+            "n": 4,
+            "w": 1,
+            "l": 3,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 2,
+            "w": 0,
+            "l": 2,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 3,
+            "w": 3,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 9,
+            "w": 0,
+            "l": 2,
+            "f": 7
+          },
+          "bounty_hunter": {
+            "n": 13,
+            "w": 0,
+            "l": 13,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 27,
+        "fu_mats": 25,
+        "gifts": 12,
+        "crafted": 70,
+        "sold": 0
+      },
+      "produced": {
+        "p_liaoshang": 1,
+        "p_huiqi": 10
+      },
+      "bought": {
+        "herb": 1,
+        "charm": 1,
+        "m_fu_huangzhi": 1,
+        "m_chenhui": 1,
+        "hide": 1,
+        "m_fu_yinzhu": 2,
+        "m_tongyou": 2,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "t_jinzhong": 1,
+        "m_han_sui": 1,
+        "p_guyuan": 1,
+        "a_huchen": 1,
+        "t_chiyan": 1,
+        "p_huiqi": 9
+      },
+      "giftItems": {
+        "herb": 6
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 30,
+      "seed": 2343922718,
+      "root": "杂灵根",
+      "purity": 22,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 29,
+      "y30": 29,
+      "preDeath": 792,
+      "deathYear": 544,
+      "deathSpan": 544,
+      "spanAtDeath": 544,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 4,
+      "shijingRuns": 6,
+      "duels": 33,
+      "gifts": 16,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 544,
+      "curve": {
+        "16": 0,
+        "20": 16,
+        "26": 29,
+        "30": 23,
+        "36": 29,
+        "46": 29,
+        "56": 13,
+        "66": 13,
+        "76": 33,
+        "86": 33,
+        "106": 35,
+        "126": 73,
+        "156": 64,
+        "196": 107,
+        "246": 310,
+        "306": 211,
+        "406": 446,
+        "506": 681
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 241,
+          "duel": 11,
+          "shijing": 182,
+          "market_work": 755,
+          "salary": 536,
+          "events": 28,
+          "debt_back": 19,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 35,
+          "fu_mats": 12,
+          "gifts": 32,
+          "debt": 116,
+          "shop_goods": 473,
+          "dsl_fine": 0,
+          "duel_loss": 90,
+          "mend": 0,
+          "events": 262,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 50,
+          "exp": 27
+        },
+        "26-45": {
+          "inc": 12,
+          "exp": 12
+        },
+        "46-79": {
+          "inc": 34,
+          "exp": 50
+        },
+        "80-199": {
+          "inc": 345,
+          "exp": 249
+        },
+        "200+": {
+          "inc": 1339,
+          "exp": 682
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 17,
+        "24": 23,
+        "28": 23,
+        "48": 124
+      },
+      "spanLog": {
+        "breakthrough_gain": 408,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 35,
+        "meng_loss": -1,
+        "events_gain": 4,
+        "events_loss": -2,
+        "actions_gain": 20,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 82,
+        "events": 155,
+        "ledgerEvents": 85,
+        "crafts": 16,
+        "craftSuccess": 13,
+        "craftFail": 3,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 36,
+        "shopSells": 4,
+        "shopJuan": 3,
+        "gifts": 16,
+        "duels": 33,
+        "duelWins": 2,
+        "duelLoses": 26,
+        "duelsFled": 5,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 4,
+        "pillSpanGain": 35,
+        "sellPillsCalls": 11,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 11,
+        "shopSellByItem": {
+          "p_huiqi": 2,
+          "p_pozhang": 2
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "mirror_self": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 2,
+            "w": 0,
+            "l": 2,
+            "f": 0
+          },
+          "robber": {
+            "n": 10,
+            "w": 0,
+            "l": 10,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 10,
+            "w": 0,
+            "l": 10,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 8,
+            "w": 0,
+            "l": 3,
+            "f": 5
+          },
+          "sect_mate": {
+            "n": 2,
+            "w": 1,
+            "l": 1,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 35,
+        "fu_mats": 12,
+        "gifts": 32,
+        "crafted": 75,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 11,
+        "p_pozhang": 1,
+        "p_liaoshang": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_yuncao": 2,
+        "m_zhusha": 2,
+        "bone": 1,
+        "herb": 9,
+        "t_chiyan": 1,
+        "hide": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "p_huiqi": 14,
+        "t_jinzhong": 1,
+        "a_huchen": 1
+      },
+      "giftItems": {
+        "herb": 16
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 31,
+      "seed": 703391183,
+      "root": "天灵根",
+      "purity": 91,
+      "element": "metal",
+      "startLingshi": 0,
+      "y10": 93,
+      "y30": 41,
+      "preDeath": 596,
+      "deathYear": 372,
+      "deathSpan": 371,
+      "spanAtDeath": 371,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 19,
+      "gifts": 9,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 372,
+      "curve": {
+        "16": 0,
+        "20": 49,
+        "26": 93,
+        "30": 93,
+        "36": 93,
+        "46": 41,
+        "56": 77,
+        "66": 77,
+        "76": 77,
+        "86": 33,
+        "106": 86,
+        "126": 100,
+        "156": 171,
+        "196": 171,
+        "246": 303,
+        "306": 369
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 59,
+          "duel": 77,
+          "shijing": 190,
+          "market_work": 450,
+          "salary": 414,
+          "events": 16,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 36,
+          "fu_mats": 26,
+          "gifts": 18,
+          "debt": 28,
+          "shop_goods": 372,
+          "dsl_fine": 0,
+          "duel_loss": 6,
+          "mend": 0,
+          "events": 158,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 98,
+          "exp": 17
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 86
+        },
+        "46-79": {
+          "inc": 36,
+          "exp": 68
+        },
+        "80-199": {
+          "inc": 358,
+          "exp": 238
+        },
+        "200+": {
+          "inc": 674,
+          "exp": 235
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 19,
+        "24": 19,
+        "28": 19,
+        "48": 21
+      },
+      "spanLog": {
+        "breakthrough_gain": 270,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 9,
+        "meng_loss": 0,
+        "events_gain": 7,
+        "events_loss": -3,
+        "actions_gain": 8,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 48,
+        "events": 114,
+        "ledgerEvents": 51,
+        "crafts": 16,
+        "craftSuccess": 12,
+        "craftFail": 4,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 26,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 9,
+        "duels": 19,
+        "duelWins": 17,
+        "duelLoses": 2,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 7,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 7,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "robber": {
+            "n": 3,
+            "w": 3,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 6,
+            "w": 5,
+            "l": 1,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 2,
+            "l": 1,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 36,
+        "fu_mats": 26,
+        "gifts": 18,
+        "crafted": 90,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 9,
+        "p_juling": 2,
+        "t_jianyi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_fu_yinzhu": 2,
+        "herb": 2,
+        "p_huiqi": 8,
+        "m_chenhui": 2,
+        "blood": 1,
+        "m_zhusha": 1,
+        "m_yuncao": 2,
+        "a_huchen": 1,
+        "m_han_sui": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "t_jinzhong": 1,
+        "bone": 1,
+        "t_chiyan": 1
+      },
+      "giftItems": {
+        "herb": 9
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 32,
+      "seed": 3357826944,
+      "root": "极品",
+      "purity": 84,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 4,
+      "y30": 62,
+      "preDeath": 885,
+      "deathYear": 539,
+      "deathSpan": 539,
+      "spanAtDeath": 539,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 4,
+      "shijingRuns": 6,
+      "duels": 34,
+      "gifts": 8,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 539,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 4,
+        "30": 4,
+        "36": 44,
+        "46": 62,
+        "56": 80,
+        "66": 33,
+        "76": 69,
+        "86": 69,
+        "106": 32,
+        "126": 60,
+        "156": 148,
+        "196": 253,
+        "246": 206,
+        "306": 408,
+        "406": 610,
+        "506": 872
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 238,
+          "duel": 78,
+          "shijing": 230,
+          "market_work": 558,
+          "salary": 592,
+          "events": 11,
+          "debt_back": 3,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 33,
+          "fu_mats": 11,
+          "gifts": 16,
+          "debt": 26,
+          "shop_goods": 558,
+          "dsl_fine": 0,
+          "duel_loss": 42,
+          "mend": 0,
+          "events": 155,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 2,
+          "exp": 2
+        },
+        "26-45": {
+          "inc": 58,
+          "exp": 14
+        },
+        "46-79": {
+          "inc": 72,
+          "exp": 83
+        },
+        "80-199": {
+          "inc": 412,
+          "exp": 192
+        },
+        "200+": {
+          "inc": 1166,
+          "exp": 550
+        }
+      },
+      "firstAfford": {
+        "6": 32,
+        "14": 37,
+        "24": 37,
+        "28": 37,
+        "48": 53
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 10,
+        "meng_loss": -1,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 27,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 87,
+        "events": 158,
+        "ledgerEvents": 90,
+        "crafts": 16,
+        "craftSuccess": 13,
+        "craftFail": 3,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 37,
+        "shopSells": 3,
+        "shopJuan": 3,
+        "gifts": 8,
+        "duels": 34,
+        "duelWins": 17,
+        "duelLoses": 15,
+        "duelsFled": 2,
+        "shijingRuns": 6,
+        "shijingTokens": 21,
+        "treasureBoxes": 7,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 4,
+        "pillSpanGain": 10,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "p_liaoshang": 1,
+          "p_huiqi": 2
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 7,
+            "w": 7,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 10,
+            "w": 4,
+            "l": 4,
+            "f": 2
+          },
+          "bounty_hunter": {
+            "n": 9,
+            "w": 1,
+            "l": 8,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 4,
+            "w": 1,
+            "l": 3,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 33,
+        "fu_mats": 11,
+        "gifts": 16,
+        "crafted": 72,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "p_liaoshang": 2,
+        "p_ranxue": 1
+      },
+      "bought": {
+        "herb": 5,
+        "charm": 1,
+        "m_chenhui": 1,
+        "m_tongyou": 1,
+        "hide": 1,
+        "m_zhusha": 1,
+        "m_han_sui": 1,
+        "blood": 1,
+        "t_jinzhong": 1,
+        "t_chiyan": 1,
+        "a_huchen": 1,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "p_huiqi": 19
+      },
+      "giftItems": {
+        "herb": 8
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 33,
+      "seed": 1717295409,
+      "root": "极品",
+      "purity": 77,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 12,
+      "y30": 86,
+      "preDeath": 794,
+      "deathYear": 536,
+      "deathSpan": 534,
+      "spanAtDeath": 534,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 38,
+      "gifts": 15,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 536,
+      "curve": {
+        "16": 0,
+        "20": 6,
+        "26": 12,
+        "30": 46,
+        "36": 64,
+        "46": 86,
+        "56": 122,
+        "66": 122,
+        "76": 122,
+        "86": 58,
+        "106": 175,
+        "126": 185,
+        "156": 252,
+        "196": 295,
+        "246": 335,
+        "306": 479,
+        "406": 678,
+        "506": 778
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 218,
+          "duel": 96,
+          "shijing": 188,
+          "market_work": 514,
+          "salary": 568,
+          "events": 39,
+          "debt_back": 226,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 34,
+          "fu_mats": 17,
+          "gifts": 30,
+          "debt": 275,
+          "shop_goods": 610,
+          "dsl_fine": 0,
+          "duel_loss": 60,
+          "mend": 0,
+          "events": 75,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 40,
+          "exp": 30
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 26
+        },
+        "46-79": {
+          "inc": 46,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 715,
+          "exp": 524
+        },
+        "200+": {
+          "inc": 1008,
+          "exp": 521
+        }
+      },
+      "firstAfford": {
+        "6": 17,
+        "14": 21,
+        "24": 29,
+        "28": 29,
+        "48": 45
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 13,
+        "meng_loss": 0,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 18,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 93,
+        "events": 162,
+        "ledgerEvents": 92,
+        "crafts": 16,
+        "craftSuccess": 16,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 43,
+        "shopSells": 6,
+        "shopJuan": 3,
+        "gifts": 15,
+        "duels": 38,
+        "duelWins": 14,
+        "duelLoses": 22,
+        "duelsFled": 2,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 2,
+        "pillSpanGain": 13,
+        "sellPillsCalls": 17,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 17,
+        "shopSellByItem": {
+          "p_huiqi": 5,
+          "t_zhenhun": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 15,
+            "w": 6,
+            "l": 9,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 10,
+            "w": 1,
+            "l": 7,
+            "f": 2
+          },
+          "robber": {
+            "n": 6,
+            "w": 3,
+            "l": 3,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 1,
+            "l": 2,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 34,
+        "fu_mats": 17,
+        "gifts": 30,
+        "crafted": 69,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 14,
+        "t_quhan": 1,
+        "t_hushen": 2
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 7,
+        "blood": 1,
+        "m_tongyou": 1,
+        "m_fu_huangzhi": 2,
+        "m_chenhui": 2,
+        "p_guyuan": 1,
+        "t_chiyan": 1,
+        "a_huchen": 1,
+        "p_huiqi": 23,
+        "p_pojing": 1,
+        "p_xisui": 1,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 15
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 34,
+      "seed": 76763874,
+      "root": "上品",
+      "purity": 70,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 41,
+      "y30": 27,
+      "preDeath": 912,
+      "deathYear": 551,
+      "deathSpan": 550,
+      "spanAtDeath": 550,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 28,
+      "gifts": 7,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 551,
+      "curve": {
+        "16": 0,
+        "20": 7,
+        "26": 41,
+        "30": 41,
+        "36": 41,
+        "46": 27,
+        "56": 63,
+        "66": 63,
+        "76": 63,
+        "86": 78,
+        "106": 78,
+        "126": 114,
+        "156": 156,
+        "196": 169,
+        "246": 248,
+        "306": 305,
+        "406": 458,
+        "506": 849
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 171,
+          "duel": 52,
+          "shijing": 214,
+          "market_work": 507,
+          "salary": 608,
+          "events": 16,
+          "debt_back": 273,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 10,
+          "fu_mats": 18,
+          "gifts": 14,
+          "debt": 307,
+          "shop_goods": 366,
+          "dsl_fine": 0,
+          "duel_loss": 66,
+          "mend": 0,
+          "events": 162,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 35,
+          "exp": 6
+        },
+        "26-45": {
+          "inc": 56,
+          "exp": 64
+        },
+        "46-79": {
+          "inc": 80,
+          "exp": 59
+        },
+        "80-199": {
+          "inc": 253,
+          "exp": 162
+        },
+        "200+": {
+          "inc": 1417,
+          "exp": 652
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 42
+      },
+      "spanLog": {
+        "breakthrough_gain": 466,
+        "breakthrough_fail_loss": -46,
+        "pill_gain": 18,
+        "meng_loss": 0,
+        "events_gain": 7,
+        "events_loss": 0,
+        "actions_gain": 25,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 65,
+        "events": 135,
+        "ledgerEvents": 70,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 21,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 7,
+        "duels": 28,
+        "duelWins": 12,
+        "duelLoses": 15,
+        "duelsFled": 1,
+        "shijingRuns": 6,
+        "shijingTokens": 21,
+        "treasureBoxes": 7,
+        "breakthroughTry": 4,
+        "breakthroughOK": 2,
+        "breakthroughFail": 2,
+        "pillsEaten": 2,
+        "pillSpanGain": 18,
+        "sellPillsCalls": 11,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 11,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 2,
+            "w": 2,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 10,
+            "w": 1,
+            "l": 9,
+            "f": 0
+          },
+          "robber": {
+            "n": 3,
+            "w": 3,
+            "l": 0,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 6,
+            "w": 3,
+            "l": 3,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 5,
+            "w": 1,
+            "l": 3,
+            "f": 1
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 10,
+        "fu_mats": 18,
+        "gifts": 14,
+        "crafted": 87,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 12,
+        "t_quhan": 1,
+        "p_xisui": 1,
+        "t_hushen": 1
+      },
+      "bought": {
+        "charm": 1,
+        "blood": 1,
+        "m_zhusha": 1,
+        "t_jinzhong": 1,
+        "bone": 1,
+        "m_han_sui": 1,
+        "m_fu_huangzhi": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "hide": 1,
+        "a_huchen": 1,
+        "p_huiqi": 9,
+        "t_chiyan": 1
+      },
+      "giftItems": {
+        "herb": 7
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 35,
+      "seed": 2731199635,
+      "root": "上品",
+      "purity": 62,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 29,
+      "y30": 15,
+      "preDeath": 348,
+      "deathYear": 229,
+      "deathSpan": 228,
+      "spanAtDeath": 228,
+      "realm": 1,
+      "realmName": "筑基",
+      "crafts": 16,
+      "pillsEaten": 16,
+      "shijingRuns": 6,
+      "duels": 9,
+      "gifts": 4,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 229,
+      "curve": {
+        "16": 0,
+        "20": 7,
+        "26": 29,
+        "30": 35,
+        "36": 35,
+        "46": 15,
+        "56": 57,
+        "66": 81,
+        "76": 81,
+        "86": 81,
+        "106": 87,
+        "126": 28,
+        "156": 125,
+        "196": 272
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 122,
+          "duel": 61,
+          "shijing": 180,
+          "market_work": 248,
+          "salary": 214,
+          "events": 47,
+          "debt_back": 9,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 35,
+          "fu_mats": 33,
+          "gifts": 8,
+          "debt": 18,
+          "shop_goods": 347,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 108,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 39,
+          "exp": 14
+        },
+        "26-45": {
+          "inc": 10,
+          "exp": 24
+        },
+        "46-79": {
+          "inc": 50,
+          "exp": 6
+        },
+        "80-199": {
+          "inc": 636,
+          "exp": 427
+        },
+        "200+": {
+          "inc": 154,
+          "exp": 78
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 57
+      },
+      "spanLog": {
+        "breakthrough_gain": 60,
+        "breakthrough_fail_loss": -23,
+        "pill_gain": 97,
+        "meng_loss": 0,
+        "events_gain": 5,
+        "events_loss": 0,
+        "actions_gain": 9,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 28,
+        "events": 96,
+        "ledgerEvents": 31,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 34,
+        "shopSells": 0,
+        "shopJuan": 3,
+        "gifts": 4,
+        "duels": 9,
+        "duelWins": 9,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 1,
+        "breakthroughFail": 1,
+        "pillsEaten": 16,
+        "pillSpanGain": 97,
+        "sellPillsCalls": 6,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 6,
+        "shopSellByItem": {},
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 6,
+            "w": 6,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "sect_mate": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 35,
+        "fu_mats": 33,
+        "gifts": 8,
+        "crafted": 88,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 10,
+        "p_liaoshang": 1,
+        "t_hushen": 2,
+        "p_xisui": 1,
+        "t_jianyi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "hide": 3,
+        "herb": 9,
+        "m_zhusha": 1,
+        "bone": 1,
+        "m_chenhui": 1,
+        "m_fu_huangzhi": 2,
+        "p_guyuan": 1,
+        "blood": 1,
+        "m_tongyou": 1,
+        "m_fu_yinzhu": 1,
+        "p_xisui": 1,
+        "t_chiyan": 1,
+        "a_huchen": 1,
+        "p_huiqi": 9
+      },
+      "giftItems": {
+        "herb": 4
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 36,
+      "seed": 1090668100,
+      "root": "中品",
+      "purity": 55,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 13,
+      "y30": 59,
+      "preDeath": 590,
+      "deathYear": 558,
+      "deathSpan": 558,
+      "spanAtDeath": 558,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 2,
+      "shijingRuns": 6,
+      "duels": 37,
+      "gifts": 1,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 558,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 13,
+        "30": 13,
+        "36": 13,
+        "46": 59,
+        "56": 59,
+        "66": 59,
+        "76": 65,
+        "86": 60,
+        "106": 74,
+        "126": 124,
+        "156": 131,
+        "196": 84,
+        "246": 135,
+        "306": 134,
+        "406": 372,
+        "506": 498
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 215,
+          "duel": 45,
+          "shijing": 190,
+          "market_work": 525,
+          "salary": 542,
+          "events": 12,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 16
+        },
+        "exp": {
+          "dan_mats": 34,
+          "fu_mats": 21,
+          "gifts": 2,
+          "debt": 52,
+          "shop_goods": 570,
+          "dsl_fine": 0,
+          "duel_loss": 120,
+          "mend": 0,
+          "events": 158,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 34,
+          "exp": 27
+        },
+        "26-45": {
+          "inc": 46,
+          "exp": 8
+        },
+        "46-79": {
+          "inc": 42,
+          "exp": 64
+        },
+        "80-199": {
+          "inc": 339,
+          "exp": 286
+        },
+        "200+": {
+          "inc": 1084,
+          "exp": 572
+        }
+      },
+      "firstAfford": {
+        "6": 23,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 43
+      },
+      "spanLog": {
+        "breakthrough_gain": 420,
+        "breakthrough_fail_loss": 0,
+        "pill_gain": 9,
+        "meng_loss": 0,
+        "events_gain": 5,
+        "events_loss": 0,
+        "actions_gain": 44,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 92,
+        "events": 165,
+        "ledgerEvents": 95,
+        "crafts": 16,
+        "craftSuccess": 14,
+        "craftFail": 2,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 40,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 1,
+        "duels": 37,
+        "duelWins": 9,
+        "duelLoses": 23,
+        "duelsFled": 5,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 2,
+        "breakthroughOK": 2,
+        "breakthroughFail": 0,
+        "pillsEaten": 2,
+        "pillSpanGain": 9,
+        "sellPillsCalls": 15,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 15,
+        "shopSellByItem": {
+          "p_huiqi": 1,
+          "p_guyuan": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 5,
+            "w": 5,
+            "l": 0,
+            "f": 0
+          },
+          "robber": {
+            "n": 9,
+            "w": 3,
+            "l": 6,
+            "f": 0
+          },
+          "mirror_self": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 11,
+            "w": 0,
+            "l": 10,
+            "f": 1
+          },
+          "beast_ape": {
+            "n": 2,
+            "w": 0,
+            "l": 2,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 9,
+            "w": 0,
+            "l": 5,
+            "f": 4
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 34,
+        "fu_mats": 21,
+        "gifts": 2,
+        "crafted": 75,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 8,
+        "t_quhan": 2,
+        "p_juling": 2,
+        "t_hushen": 1,
+        "p_ranxue": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_tongyou": 1,
+        "p_huiqi": 22,
+        "blood": 3,
+        "a_huchen": 1,
+        "t_jinzhong": 1,
+        "m_yuncao": 2,
+        "m_fu_huangzhi": 1,
+        "p_pojing": 1,
+        "hide": 1,
+        "m_chenhui": 3,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "t_chiyan": 1
+      },
+      "giftItems": {
+        "herb": 1
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 37,
+      "seed": 3745103861,
+      "root": "杂灵根",
+      "purity": 48,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 23,
+      "y30": 26,
+      "preDeath": 497,
+      "deathYear": 549,
+      "deathSpan": 547,
+      "spanAtDeath": 547,
+      "realm": 2,
+      "realmName": "金丹",
+      "crafts": 16,
+      "pillsEaten": 4,
+      "shijingRuns": 6,
+      "duels": 31,
+      "gifts": 3,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 549,
+      "curve": {
+        "16": 0,
+        "20": 2,
+        "26": 23,
+        "30": 23,
+        "36": 23,
+        "46": 26,
+        "56": 86,
+        "66": 86,
+        "76": 86,
+        "86": 122,
+        "106": 122,
+        "126": 66,
+        "156": 87,
+        "196": 126,
+        "246": 291,
+        "306": 394,
+        "406": 314,
+        "506": 409
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 228,
+          "duel": 30,
+          "shijing": 190,
+          "market_work": 429,
+          "salary": 572,
+          "events": 16,
+          "debt_back": 186,
+          "quests": 16,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 14,
+          "fu_mats": 19,
+          "gifts": 6,
+          "debt": 257,
+          "shop_goods": 427,
+          "dsl_fine": 0,
+          "duel_loss": 82,
+          "mend": 0,
+          "events": 371,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 35,
+          "exp": 18
+        },
+        "26-45": {
+          "inc": 10,
+          "exp": 7
+        },
+        "46-79": {
+          "inc": 52,
+          "exp": 24
+        },
+        "80-199": {
+          "inc": 314,
+          "exp": 250
+        },
+        "200+": {
+          "inc": 1256,
+          "exp": 877
+        }
+      },
+      "firstAfford": {
+        "6": 23,
+        "14": 23,
+        "24": 23,
+        "28": 23,
+        "48": 51
+      },
+      "spanLog": {
+        "breakthrough_gain": 443,
+        "breakthrough_fail_loss": -23,
+        "pill_gain": 36,
+        "meng_loss": -1,
+        "events_gain": 0,
+        "events_loss": -2,
+        "actions_gain": 14,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 68,
+        "events": 137,
+        "ledgerEvents": 74,
+        "crafts": 16,
+        "craftSuccess": 13,
+        "craftFail": 3,
+        "craftMengFail": 1,
+        "mengSpanLoss": 1,
+        "gathers": 0,
+        "shopBuys": 23,
+        "shopSells": 2,
+        "shopJuan": 3,
+        "gifts": 3,
+        "duels": 31,
+        "duelWins": 2,
+        "duelLoses": 24,
+        "duelsFled": 5,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 3,
+        "breakthroughOK": 2,
+        "breakthroughFail": 1,
+        "pillsEaten": 4,
+        "pillSpanGain": 36,
+        "sellPillsCalls": 11,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 11,
+        "shopSellByItem": {
+          "p_xisui": 1,
+          "p_pozhang": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 1,
+        "duelByFoe": {
+          "sect_mate": {
+            "n": 4,
+            "w": 2,
+            "l": 2,
+            "f": 0
+          },
+          "bounty_hunter": {
+            "n": 13,
+            "w": 0,
+            "l": 12,
+            "f": 1
+          },
+          "inner_demon": {
+            "n": 7,
+            "w": 0,
+            "l": 3,
+            "f": 4
+          },
+          "robber": {
+            "n": 4,
+            "w": 0,
+            "l": 4,
+            "f": 0
+          },
+          "beast_ape": {
+            "n": 3,
+            "w": 0,
+            "l": 3,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 14,
+        "fu_mats": 19,
+        "gifts": 6,
+        "crafted": 82,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 12,
+        "t_hushen": 1,
+        "p_pozhang": 1
+      },
+      "bought": {
+        "charm": 1,
+        "m_fu_huangzhi": 1,
+        "bone": 2,
+        "m_zhusha": 2,
+        "p_pojing": 1,
+        "t_chiyan": 1,
+        "m_han_sui": 1,
+        "a_huchen": 1,
+        "p_huiqi": 10,
+        "t_jinzhong": 1,
+        "p_xisui": 1,
+        "p_guyuan": 1
+      },
+      "giftItems": {
+        "herb": 3
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 38,
+      "seed": 2104572326,
+      "root": "中品",
+      "purity": 41,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 44,
+      "y30": 74,
+      "preDeath": 80,
+      "deathYear": 227,
+      "deathSpan": 227,
+      "spanAtDeath": 227,
+      "realm": 1,
+      "realmName": "筑基",
+      "crafts": 16,
+      "pillsEaten": 8,
+      "shijingRuns": 6,
+      "duels": 6,
+      "gifts": 2,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 227,
+      "curve": {
+        "16": 0,
+        "20": 13,
+        "26": 44,
+        "30": 56,
+        "36": 56,
+        "46": 74,
+        "56": 74,
+        "66": 58,
+        "76": 94,
+        "86": 94,
+        "106": 130,
+        "126": 130,
+        "156": 93,
+        "196": 75
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 81,
+          "duel": 32,
+          "shijing": 182,
+          "market_work": 36,
+          "salary": 228,
+          "events": 20,
+          "debt_back": 0,
+          "quests": 8,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 46,
+          "fu_mats": 28,
+          "gifts": 4,
+          "debt": 23,
+          "shop_goods": 268,
+          "dsl_fine": 0,
+          "duel_loss": 12,
+          "mend": 0,
+          "events": 130,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 31,
+          "exp": 19
+        },
+        "26-45": {
+          "inc": 44,
+          "exp": 0
+        },
+        "46-79": {
+          "inc": 68,
+          "exp": 66
+        },
+        "80-199": {
+          "inc": 346,
+          "exp": 329
+        },
+        "200+": {
+          "inc": 98,
+          "exp": 97
+        }
+      },
+      "firstAfford": {
+        "6": 19,
+        "14": 27,
+        "24": 27,
+        "28": 27,
+        "48": 43
+      },
+      "spanLog": {
+        "breakthrough_gain": 131,
+        "breakthrough_fail_loss": -57,
+        "pill_gain": 70,
+        "meng_loss": 0,
+        "events_gain": 3,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 15,
+        "events": 73,
+        "ledgerEvents": 18,
+        "crafts": 16,
+        "craftSuccess": 16,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 24,
+        "shopSells": 1,
+        "shopJuan": 3,
+        "gifts": 2,
+        "duels": 6,
+        "duelWins": 2,
+        "duelLoses": 4,
+        "duelsFled": 0,
+        "shijingRuns": 6,
+        "shijingTokens": 18,
+        "treasureBoxes": 6,
+        "breakthroughTry": 4,
+        "breakthroughOK": 1,
+        "breakthroughFail": 3,
+        "pillsEaten": 8,
+        "pillSpanGain": 70,
+        "sellPillsCalls": 5,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 5,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "bounty_hunter": {
+            "n": 4,
+            "w": 2,
+            "l": 2,
+            "f": 0
+          },
+          "inner_demon": {
+            "n": 2,
+            "w": 0,
+            "l": 2,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 46,
+        "fu_mats": 28,
+        "gifts": 4,
+        "crafted": 76,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 14,
+        "t_quhan": 1,
+        "p_ranxue": 1,
+        "t_jianyi": 1
+      },
+      "bought": {
+        "charm": 1,
+        "herb": 5,
+        "blood": 2,
+        "hide": 2,
+        "m_tongyou": 2,
+        "a_huchen": 1,
+        "m_han_sui": 2,
+        "p_xisui": 1,
+        "p_guyuan": 1,
+        "t_chiyan": 1,
+        "m_zhusha": 3,
+        "m_fu_yinzhu": 2,
+        "t_jinzhong": 1
+      },
+      "giftItems": {
+        "herb": 2
+      },
+      "guardHit": false,
+      "errors": []
+    },
+    {
+      "run": 39,
+      "seed": 464040791,
+      "root": "下品",
+      "purity": 34,
+      "element": "wood",
+      "startLingshi": 0,
+      "y10": 8,
+      "y30": 48,
+      "preDeath": 60,
+      "deathYear": 61,
+      "deathSpan": 58,
+      "spanAtDeath": 58,
+      "realm": 0,
+      "realmName": "练气",
+      "crafts": 3,
+      "pillsEaten": 0,
+      "shijingRuns": 1,
+      "duels": 1,
+      "gifts": 0,
+      "anomalyCount": 0,
+      "anomalies": [],
+      "ageAtDeath": 61,
+      "curve": {
+        "16": 0,
+        "20": 15,
+        "26": 8,
+        "30": 36,
+        "36": 48,
+        "46": 48
+      },
+      "flow": {
+        "inc": {
+          "sell_dan": 13,
+          "duel": 8,
+          "shijing": 32,
+          "market_work": 0,
+          "salary": 34,
+          "events": 6,
+          "debt_back": 0,
+          "quests": 0,
+          "other_in": 0
+        },
+        "exp": {
+          "dan_mats": 15,
+          "fu_mats": 6,
+          "gifts": 0,
+          "debt": 0,
+          "shop_goods": 0,
+          "dsl_fine": 0,
+          "duel_loss": 0,
+          "mend": 0,
+          "events": 12,
+          "other_out": 0
+        }
+      },
+      "bands": {
+        "16-25": {
+          "inc": 21,
+          "exp": 17
+        },
+        "26-45": {
+          "inc": 48,
+          "exp": 16
+        },
+        "46-79": {
+          "inc": 24,
+          "exp": 0
+        },
+        "80-199": {
+          "inc": 0,
+          "exp": 0
+        },
+        "200+": {
+          "inc": 0,
+          "exp": 0
+        }
+      },
+      "firstAfford": {
+        "6": 20,
+        "14": 20,
+        "24": 30,
+        "28": 30,
+        "48": 30
+      },
+      "spanLog": {
+        "breakthrough_gain": 0,
+        "breakthrough_fail_loss": -22,
+        "pill_gain": 0,
+        "meng_loss": 0,
+        "events_gain": 0,
+        "events_loss": 0,
+        "actions_gain": 0,
+        "actions_loss": 0,
+        "shijing_loss": 0,
+        "other_loss": 0,
+        "start": 80
+      },
+      "counts": {
+        "actions": 1,
+        "events": 10,
+        "ledgerEvents": 0,
+        "crafts": 3,
+        "craftSuccess": 3,
+        "craftFail": 0,
+        "craftMengFail": 0,
+        "mengSpanLoss": 0,
+        "gathers": 0,
+        "shopBuys": 6,
+        "shopSells": 1,
+        "shopJuan": 0,
+        "gifts": 0,
+        "duels": 1,
+        "duelWins": 1,
+        "duelLoses": 0,
+        "duelsFled": 0,
+        "shijingRuns": 1,
+        "shijingTokens": 3,
+        "treasureBoxes": 1,
+        "breakthroughTry": 2,
+        "breakthroughOK": 0,
+        "breakthroughFail": 2,
+        "pillsEaten": 0,
+        "pillSpanGain": 0,
+        "sellPillsCalls": 1,
+        "sellPillsGot": 0,
+        "sellDanActionAvail": 1,
+        "shopSellByItem": {
+          "p_huiqi": 1
+        },
+        "breaksTotals": 0,
+        "spanPenaltyEvents": 0,
+        "duelByFoe": {
+          "robber": {
+            "n": 1,
+            "w": 1,
+            "l": 0,
+            "f": 0
+          }
+        }
+      },
+      "itemValue": {
+        "dan_mats": 15,
+        "fu_mats": 6,
+        "gifts": 0,
+        "crafted": 12,
+        "sold": 0
+      },
+      "produced": {
+        "p_huiqi": 3
+      },
+      "bought": {
+        "herb": 4,
+        "charm": 1,
+        "m_tongyou": 1
+      },
+      "giftItems": {},
+      "guardHit": false,
+      "errors": []
+    }
+  ]
+}

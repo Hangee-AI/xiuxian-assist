@@ -92,6 +92,7 @@
     padding: 6px 14px; border: 1px solid var(--line); background: rgba(6,9,14,.5);
     color: rgba(240,224,190,.86); backdrop-filter: blur(6px); transition: .22s; }
   #btn-mind:hover { border-color: var(--gold-hi); color: #fff6e2; background: rgba(216,184,119,.12); }
+  #btn-book, #btn-mind, #btn-codex { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; box-sizing: border-box; }
   #mind-line { font-family: var(--sans); font-size: 10.5px; letter-spacing: .1em;
     color: rgba(226,216,196,.55); text-align: right; max-width: 300px; line-height: 1.7; }
   #mind-line b { color: rgba(240,224,190,.86); font-weight: 400; }
@@ -304,6 +305,7 @@
   /* 从舆图进来的全景页：左上角回舆图 */
   .back-map {
     position: fixed; left: 24px; top: 78px; z-index: 30;
+    display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
     font-family: var(--serif, serif); font-size: 14px; letter-spacing: .12em;
     color: #e8c98a; text-decoration: none;
     padding: 8px 16px; border-radius: 2px;
@@ -335,7 +337,7 @@
     color: #ece2cc; background: radial-gradient(circle at 50% 45%, #10141b, #05070b 70%);
   }
   .pano-missing span { font-size: 13px; letter-spacing: .08em; color: rgba(210,200,180,.6); }
-  .pano-missing a { font-size: 14px; color: #e8c98a; text-decoration: none; border-bottom: 1px solid rgba(232,201,138,.4); }
+  .pano-missing a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: #e8c98a; text-decoration: none; border-bottom: 1px solid rgba(232,201,138,.4); }
 
   /* 抽签老虎机 */
   .slot { display: flex; gap: 12px; justify-content: center; margin: 22px 0 14px; }

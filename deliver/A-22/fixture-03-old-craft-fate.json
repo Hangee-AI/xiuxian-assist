@@ -1,0 +1,757 @@
+{
+  "id": "03-old-craft-fate",
+  "era": "③ 有旧师承（craft/fateBank/fateUnlocked/契约）",
+  "note": "旧 craft.paths{ dan,fu } / known 5 张 / mats / made/failed/tries / adv / gift；fateBank=2、fateSpent=1、fateBaseBank=3、fateUnlocked.canjuan=1、fateCard=fuyuan；道侣 daoLv=f0；trial marks 与 bornAt 匹配。",
+  "storage": {
+    "lingxu.save.v1": {
+      "merit": 58,
+      "done": {
+        "gate": true,
+        "alchemy": true,
+        "sword": true
+      },
+      "spirit": {
+        "element": "fire",
+        "elementName": "火",
+        "subElement": "earth",
+        "subElementName": "土",
+        "purity": 60,
+        "gradeKey": "high",
+        "gradeName": "上品",
+        "gradeHp": 124,
+        "traits": [
+          {
+            "id": "qiyun",
+            "name": "气运",
+            "desc": "渡劫失败不散功（保底一次）"
+          }
+        ],
+        "roots": {
+          "metal": 8,
+          "wood": 12,
+          "water": 10,
+          "fire": 58,
+          "earth": 12
+        }
+      },
+      "sword": "duanshui",
+      "tribulation": null,
+      "life": {
+        "bornAt": 1700000000300,
+        "year": 42,
+        "span": 80,
+        "wu": 12,
+        "karma": 1,
+        "chronicle": [
+          {
+            "year": 16,
+            "kind": "deed",
+            "text": "第 16 年，你上了山。",
+            "npc": null
+          },
+          {
+            "year": 20,
+            "kind": "omen",
+            "text": "第 20 年，山门的雾散了一阵。",
+            "npc": null
+          },
+          {
+            "year": 30,
+            "kind": "deed",
+            "text": "第 30 年，你在丹房看了一下午火。",
+            "npc": "chen"
+          }
+        ],
+        "choices": [
+          {
+            "y": 30,
+            "id": "c_old",
+            "title": "旧事",
+            "t": "看了看",
+            "key": 0
+          }
+        ],
+        "npc": {
+          "shen": 2,
+          "chen": 1,
+          "nvzi": 1
+        },
+        "bag": {
+          "herb": 4,
+          "blood": 1,
+          "hide": 1,
+          "bone": 2,
+          "pill": 1,
+          "charm": 3,
+          "tally": 0,
+          "jade": 0,
+          "sword": "duanshui"
+        },
+        "lingshi": 17,
+        "dsl": {
+          "last": 24,
+          "due": 0,
+          "dueYear": 0,
+          "best": 2,
+          "done": 1
+        },
+        "seen": {
+          "y_borrow": 1,
+          "y_dog": 1
+        },
+        "met": {
+          "shen": 1,
+          "chen": 1
+        },
+        "evCount": 20,
+        "lastEv": 35,
+        "flags": {
+          "first_borrow": 1
+        },
+        "touched": {
+          "gate": 3,
+          "forest": 2,
+          "alchemy": 2
+        },
+        "world": {
+          "shen_inner": 1
+        },
+        "secludeCount": 2,
+        "pillsEaten": 0,
+        "pillGrade": "中品",
+        "story": {
+          "seen": {
+            "s02": 1
+          },
+          "flags": {
+            "resolve": "up"
+          }
+        },
+        "decade": 30,
+        "elder": null,
+        "disciple": null,
+        "exp": {
+          "last": -99,
+          "count": 0
+        },
+        "items": {
+          "p_huiqi": 2,
+          "t_zhenhun": 1,
+          "p_liaoshang": 1
+        },
+        "tribBoost": 0,
+        "guard": 1,
+        "secBonus": 0.3,
+        "secRisk": 0,
+        "expSave": 1,
+        "realm": 0,
+        "realmAt": 0,
+        "origin": "mountain",
+        "originAt": 16,
+        "run": null,
+        "fate": null,
+        "fateSkipped": 0,
+        "fateOthers": [],
+        "echoTopics": {},
+        "pathEchoAt": 0,
+        "mountain": {
+          "season": 1,
+          "seen": {
+            "m1": 1
+          },
+          "missedIds": {},
+          "missed": 0,
+          "lean": 0,
+          "saved": 0,
+          "legacy": "",
+          "at": 20
+        },
+        "way": "sword",
+        "wayAt": 22,
+        "trial": 7,
+        "grants": {
+          "sword": 3,
+          "abyss": 2,
+          "trial": 1
+        },
+        "trialAt": 0,
+        "lastTrialCardN": 0,
+        "seed": 20241217,
+        "worldReady": 1,
+        "folk": [
+          {
+            "id": "f0",
+            "name": "苏晚",
+            "gender": "女",
+            "arch": "kindred",
+            "archName": "同道",
+            "want": "一起把路走完",
+            "tell": "你们要走的是同一条路，只是她先走了几年。",
+            "age": 26,
+            "span": 180,
+            "realm": 1,
+            "bond": 6,
+            "lastBondYear": 58,
+            "state": "在山里",
+            "last": "",
+            "file": ""
+          }
+        ],
+        "debts": [
+          {
+            "a": "f0",
+            "b": "f0",
+            "what": "旧债"
+          }
+        ],
+        "clues": [],
+        "rumors": [],
+        "jiaziLog": {},
+        "jiaziOffset": 1,
+        "jiaziKnown": 0,
+        "tickYear": 36,
+        "rumorYear": 35,
+        "mount": null,
+        "daoLv": "f0",
+        "gender": "男",
+        "difficulty": "normal",
+        "diffApplied": 1,
+        "mind": [
+          {
+            "id": "newbie_start",
+            "got": 16,
+            "due": 24
+          }
+        ],
+        "mindCount": {},
+        "mindDone": {},
+        "mindLost": {},
+        "mindLock": -1,
+        "keepsakes": {
+          "dao_rope": {
+            "name": "结发绳",
+            "desc": "结契那天的旧物。绳子很旧了，没松。",
+            "year": 58,
+            "from": "苏晚"
+          }
+        },
+        "mindSeen": {},
+        "mindSnooze": {},
+        "mindLast": {},
+        "relicMemo": [],
+        "ledger": [],
+        "ledgerDone": {},
+        "ledgerLost": {},
+        "battle": {
+          "wins": 0,
+          "losses": 0,
+          "bestLayer": 0,
+          "lastAt": 0,
+          "seen": {}
+        },
+        "wounds": [],
+        "swordIntent": 0,
+        "dungeon": {
+          "runs": 0,
+          "deepest": 0,
+          "cleared": false,
+          "lastAt": 0,
+          "echoes": []
+        },
+        "injury": null,
+        "swordEcho": 0,
+        "echoNext": [],
+        "chapter": {
+          "n": 1,
+          "since": 16,
+          "done": {
+            "0": 1
+          },
+          "missed": {},
+          "introSeen": {}
+        },
+        "rival": null,
+        "people": {
+          "shen": {
+            "favor": 65,
+            "gifts": 1,
+            "giftYear": 30,
+            "talkYear": 40,
+            "joinYear": -1,
+            "met": true,
+            "lastLine": ""
+          }
+        },
+        "party": {
+          "ids": [],
+          "since": null,
+          "helpCount": 0
+        },
+        "pairEase": {},
+        "craft": {
+          "paths": {
+            "dan": {
+              "at": 21,
+              "teacher": "dan"
+            },
+            "fu": {
+              "at": 25,
+              "teacher": "fu"
+            }
+          },
+          "mats": {
+            "m_yuncao": 5,
+            "m_zhusha": 3,
+            "m_fu_huangzhi": 4,
+            "m_fu_langhao": 2
+          },
+          "known": {
+            "k_dan_1": 21,
+            "k_dan_2": 23,
+            "k_fu_1": 25,
+            "k_fu_2": 27,
+            "k_zhen_1": 29
+          },
+          "made": {
+            "dan": 3,
+            "fu": 2
+          },
+          "failed": {
+            "dan": 1,
+            "fu": 1
+          },
+          "tries": {
+            "dan": 4,
+            "fu": 3
+          },
+          "saw": {
+            "p_dan": 1,
+            "p_fu": 1
+          },
+          "adv": {
+            "p_jiaye": 30
+          },
+          "gift": {
+            "id": "t_zhenhun",
+            "name": "镇魂符",
+            "year": 25
+          }
+        },
+        "fateCard": "fuyuan",
+        "fateOffers": [
+          "fuyuan",
+          "jiangu",
+          "yaoren"
+        ],
+        "fatePickedAt": 16,
+        "fateCardSkipped": false,
+        "fateBank": 2,
+        "fateBaseBank": 3,
+        "fateSpent": 1,
+        "fateSeen": {
+          "fuyuan": 2,
+          "canjuan": 1,
+          "jiangu": 1
+        },
+        "fateUnlocked": {
+          "canjuan": 1
+        },
+        "fateActs": {
+          "ledger": 2,
+          "duel": 1
+        },
+        "fateLast": "fuyuan",
+        "itemQ": {
+          "p_huiqi": "上品",
+          "t_zhenhun": "中品",
+          "p_liaoshang": "下品"
+        },
+        "__legacy_probe": {
+          "era": 3,
+          "keep": true
+        }
+      },
+      "saveVersion": 2
+    },
+    "lingxu.codex.v1": {
+      "v": 2,
+      "cats": {
+        "people": {
+          "shen": 2,
+          "chen": 1,
+          "nvzi": 1
+        },
+        "close": {
+          "shen": 1
+        },
+        "sworn": {},
+        "beasts": {
+          "beast_01": 1
+        },
+        "recipes": {
+          "r_huiqi": 2,
+          "r_fu_pingan": 1
+        },
+        "adv": {
+          "p_jiaye": 1
+        },
+        "paths": {
+          "dan": 1,
+          "fu": 1
+        },
+        "mounts": {
+          "crane": 1
+        },
+        "endings": {
+          "stele": 1,
+          "back": 1
+        },
+        "minds": {
+          "newbie_start": 1
+        }
+      },
+      "seeds": {
+        "12345": 1,
+        "23456": 1
+      },
+      "finished": {
+        "12345": 1
+      },
+      "totalYears": 120,
+      "bondMax": {
+        "shen": 65
+      }
+    },
+    "lingxu.ach.v1": {
+      "v": 1,
+      "unlocked": {
+        "root": 1700000000001,
+        "first_event": 1700000000002,
+        "ledger": 1700000000003,
+        "sword": 1700000000004
+      },
+      "endings": {
+        "stele": 1
+      },
+      "seeds": {
+        "12345": 1
+      },
+      "ended": {
+        "12345": {
+          "year": 44,
+          "ending": "stele",
+          "dead": true
+        }
+      },
+      "codexSeeded": 1,
+      "stats": {
+        "lives": 1,
+        "deaths": 1,
+        "finished": 1,
+        "totalYears": 44,
+        "bestYear": 44,
+        "bestRank": 1
+      }
+    },
+    "lingxu.trial.marks.v1": {
+      "at": 1700000000300,
+      "marks": {
+        "sword": 3,
+        "abyss": 2,
+        "trial": 1
+      }
+    }
+  },
+  "allowedLoadChanges": [
+    {
+      "prefix": "life.people.shen",
+      "reason": "旧 npc 档位映射（若 override 保留则不变）"
+    },
+    {
+      "prefix": "life.people.chen",
+      "reason": "旧 npc 档位映射"
+    },
+    {
+      "prefix": "life.people.nvzi",
+      "reason": "旧 npc 档位映射"
+    },
+    {
+      "prefix": "life.rival",
+      "reason": "ensure 补周砚"
+    },
+    {
+      "prefix": "spirit.traits",
+      "reason": "fates.sync 幂等补命格天赋"
+    }
+  ],
+  "checks": [
+    {
+      "path": "state.life.craft.paths.dan.teacher",
+      "op": "eq",
+      "value": "dan",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.paths.fu.teacher",
+      "op": "eq",
+      "value": "fu",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.known.k_dan_1",
+      "op": "eq",
+      "value": 21,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.known.k_fu_2",
+      "op": "eq",
+      "value": 27,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.mats.m_yuncao",
+      "op": "eq",
+      "value": 5,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.made.dan",
+      "op": "gte",
+      "value": 3,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.failed.dan",
+      "op": "gte",
+      "value": 1,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.tries.fu",
+      "op": "gte",
+      "value": 3,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.adv.p_jiaye",
+      "op": "eq",
+      "value": 30,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.craft.gift.id",
+      "op": "eq",
+      "value": "t_zhenhun",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateCard",
+      "op": "eq",
+      "value": "fuyuan",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateBank",
+      "op": "eq",
+      "value": 2,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateBaseBank",
+      "op": "eq",
+      "value": 3,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateSpent",
+      "op": "eq",
+      "value": 1,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateUnlocked.canjuan",
+      "op": "eq",
+      "value": 1,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.fateSeen.fuyuan",
+      "op": "eq",
+      "value": 2,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.daoLv",
+      "op": "eq",
+      "value": "f0",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.keepsakes.dao_rope.year",
+      "op": "eq",
+      "value": 58,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.bag.charm",
+      "op": "gte",
+      "value": 3,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.itemQ.p_huiqi",
+      "op": "eq",
+      "value": "上品",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "codex.cats.people.shen",
+      "op": "gte",
+      "value": 2,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "codex.cats.recipes.r_huiqi",
+      "op": "gte",
+      "value": 2,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "codex.seeds.12345",
+      "op": "eq",
+      "value": 1,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "ach.unlocked.root",
+      "op": "truthy",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "ach.unlocked.ledger",
+      "op": "truthy",
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "trialMarks.marks.sword",
+      "op": "eq",
+      "value": 3,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    },
+    {
+      "path": "state.life.__legacy_probe.keep",
+      "op": "eq",
+      "value": true,
+      "phases": [
+        "load",
+        "settle",
+        "reload"
+      ]
+    }
+  ]
+}

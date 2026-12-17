@@ -1,0 +1,96 @@
+{
+  "card": "H-03",
+  "reviewed_by": "lingxu agent (visual inspection of final PNGs + contact-sheet.png)",
+  "date": "2026-12-17",
+  "criteria": {
+    "no_text": "无可读字/伪字/书法/符字/匾碑字",
+    "no_watermark": "无签名/水印/logo/印章/边框",
+    "dimensions_ok": "PNG/JPG = 卡面尺寸（场景 1920×1080，keyart 2560×1440）",
+    "palette_ok": "低照度 + design-tokens-v2 青绿/暗金等 token 色覆盖率达标",
+    "composition_ok": "主体与场景语义符合 H-01 主体描述（候选可放宽）",
+    "hud_safe_ok": "主体中区、四角压暗；keyart 左 40% 亮度 < 右侧 80%",
+    "clarity_ok": "1920 宽下主体线条清楚，无糊团/严重伪影"
+  },
+  "items": [
+    {
+      "id": "h03-gate", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "云海山门+长阶+暖灯石亭；山门位于右中，左侧暗部留 HUD；无字无水印"
+    },
+    {
+      "id": "h03-map", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "圣山全景+盘山长阶路线（偏山水全景而非精确 2D 舆图，地点间留白可叠热点）；无字无图标"
+    },
+    {
+      "id": "h03-plaza", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "青石广场+朱柱牌楼/大殿+暖金灯笼+云海；主体居中；无字"
+    },
+    {
+      "id": "h03-library", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "藏书阁深色书架+冷窗光+暖铜灯+案上空白书；书脊不可读；偏西洋书房但色调统一"
+    },
+    {
+      "id": "h03-forest", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "迷雾古松+土路+冷光柱；原图右下模型签名已由 8% 裁边去除；无字"
+    },
+    {
+      "id": "h03-alchemy", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "半开放丹房+青铜丹炉余烬白烟+药架云海；罐标无字；无人物"
+    },
+    {
+      "id": "h03-sword", "status": "candidate", 
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": false, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "候选-未入库：4 次重抽（seeds 4007/4107/4207/4307）均未稳定出「数十古剑插地+剑碑」主体（多为山峰/土丘裂地）；文件留 deliver/H-03/candidates/，正式清单不含；旧图回退 assets/pano/sword.jpg"
+    },
+    {
+      "id": "h03-realm", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "后山秘境洞窟+青绿幽光+水潭+藤蔓；无字无人物"
+    },
+    {
+      "id": "h03-tribulation", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "孤峰圆形石台+石塔+深青雷云+云海（seed 4209 重抽去掉人物）；无字无人物"
+    },
+    {
+      "id": "h03-fu", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "朱砂红峰+山脚小镇+青绿群山（未出石案/符纸细节，按「符山·朱砂崖」场景入库）；无书无字；按 item crop_frac=0.11 去边"
+    },
+    {
+      "id": "h03-zhen", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "圆形旧阵窟+顶缝冷光+低石台（地面几何阵纹未明显刻出，色调/安全区通过）；无字无人物"
+    },
+    {
+      "id": "h03-shop", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "百宝阁室内+木架素盒+柜台铜灯纸灯+夜窗；标签无字；无人物"
+    },
+    {
+      "id": "h03-cave", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "洞府石室+铜灯+陶罐木架+洞外青绿山雾；地面卷册无字；安静留白"
+    },
+    {
+      "id": "h03-keyart-a", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "山门云阶夜景+月+层峦；原图底部伪字与边框已由 8% 裁边去除；左 40% 后处理压暗留标题/菜单"
+    },
+    {
+      "id": "h03-keyart-b", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "残卷命簿+铜灯+青瓷罐+茶盏+搁笔；书页为空白横线无可读字（重抽 seed 4315 去掉正文）；左 40% 深暗留白；写实静物与绘本感略偏，但作为 keyart B 可用"
+    },
+    {
+      "id": "h03-keyart-c", "status": "admitted",
+      "checklist": {"no_text": true, "no_watermark": true, "dimensions_ok": true, "palette_ok": true, "composition_ok": true, "hud_safe_ok": true, "clarity_ok": true},
+      "note": "孤峰+雷云+青绿群山；左半云雾压暗留白；无字无人物（seed 4116 重抽去掉签名与边框）"
+    }
+  ]
+}

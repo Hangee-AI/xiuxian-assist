@@ -50,8 +50,17 @@ if (fs.existsSync(pfx)) {
   if (fs.existsSync(shareDir)) fs.copyFileSync(pfx, path.join(shareDir, 'pfx-lite.js'));
 }
 
-/* court 门指向 jindeng.html：由独立构建脚本产出小 HTML + 外链资源。 */
-await buildJindeng();
+/* court 门指向 jindeng.html：由独立构建脚本产出小 HTML + 外链资源。
+   根 jindeng.html（62MB 历史归档）缺失时明确跳过，不阻塞后山/剑狱构建；
+   jindeng.html 不在本次发布包内，补齐归档后重跑 npm run build:jindeng。 */
+const jindengLegacy = path.join(root, 'jindeng.html');
+let jindengBuilt = false;
+if (fs.existsSync(jindengLegacy)) {
+  await buildJindeng();
+  jindengBuilt = true;
+} else {
+  console.warn('! 跳过烬灯（jindeng.html）：根 jindeng.html 缺失，烬灯页面不在本次发布包内');
+}
 
 /* 素材：按大小 + 时间判断，避免每次整包重拷。 */
 function ensureFile(rel) {
@@ -101,4 +110,5 @@ ensureDir('abyss', new Set(['concept']));
 const kb = (f) => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(0);
 console.log(`✓ dist/backhill.html + backhill.js (${kb('backhill.js')} KB)`);
 console.log('✓ dist/dungeon.html');
-console.log('✓ dist/jindeng.html + dist-share/jindeng.html');
+if (jindengBuilt) console.log('✓ dist/jindeng.html + dist-share/jindeng.html');
+else console.log('· dist/jindeng.html 未生成（已知不含：缺根 jindeng.html）');

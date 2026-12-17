@@ -1,0 +1,15 @@
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/xiuxian-assist/petal3d.html'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/xiuxian-assist/scripts/build-petal3d.mjs:35:4
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/xiuxian-assist/petal3d.html'
+}
+
+Node.js v22.23.4
