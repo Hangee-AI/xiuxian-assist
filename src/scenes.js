@@ -2662,6 +2662,7 @@ function closePanel() {
     }
   }
   if (panelRoot.classList.contains('open')) sfx('close');
+  if (panelRoot.dataset.pid === 'heart') HEART_VIEW = null;
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
   panelRoot.dataset.pid = '';
@@ -2692,7 +2693,13 @@ function openPanel(id, arg) {
   }
   sfx(id === 'archive' ? 'archive' : 'open');
   // 死了就是死了：点哪儿都只会回到那一页；但命簿要能开，否则死了没法读档
-  if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements') return showDeath();
+  // I-04：大限/离山前的心魔问心也必须在死后的这一页里能打开。
+  if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements' && id !== 'heart') return showDeath();
+  // I-04：破境前先问心。门没开时不问；答过/跳过也不再拦。
+  if (id === 'breakthrough' && !(arg && arg._raw) && life.heartQuestionDue(state, 'break')) {
+    openPanel('heart', { placement: 'break', after: 'breakthrough' });
+    return;
+  }
   // 从心渊回来，进秘境面板时把挂账领掉；没有挂账就什么也不做
   if (id === 'realm') claimAbyssReward();
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
@@ -2741,6 +2748,7 @@ function openPanel(id, arg) {
     cast: typeof panelCast === 'function' ? panelCast : null,
     jiazi: typeof panelJiazi === 'function' ? panelJiazi : null,
     breakthrough: typeof panelBreakthrough === 'function' ? panelBreakthrough : null,
+    heart: typeof panelHeart === 'function' ? panelHeart : null,
     mount: typeof panelMount === 'function' ? panelMount : null,
     archive: typeof panelArchive === 'function' ? panelArchive : null,
     saves: typeof panelSaves === 'function' ? panelSaves : null,
@@ -2764,7 +2772,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'heart', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -2989,6 +2997,7 @@ function bindPanel(id, arg) {
   if (id === 'guide') bindGuide();
   if (id === 'jiazi') bindJiazi();
   if (id === 'breakthrough') bindBreakthrough();
+  if (id === 'heart') bindHeartDemon(arg);
   if (id === 'mount') bindMount();
   if (['bio', 'tribulation', 'seclude', 'realm'].includes(id)) bindItemUse(id);
   if (id === 'archive') bindArchive();
@@ -7514,8 +7523,15 @@ function downloadChronicle() {
 
 function showDeath() {
   const l = life.ensure(state);
+  const departed = !!life.flagOf(state, 'departed');
+  // I-04：大限 / 离山前各问一次。答完或跳过再走原来的结算；Esc 收起等于没答，下次再来。
+  const heartPlacement = departed ? 'leave' : 'death';
+  if (life.heartQuestionDue(state, heartPlacement)) {
+    openPanel('heart', { placement: heartPlacement, after: 'death' });
+    return;
+  }
   codex.finishLife(state); // 一世走完：按 seed 防重地累计年数，走哪条路都记
-  if (life.flagOf(state, 'departed')) {
+  if (departed) {
     life.recordEnding(state, 'out'); // 命簿记一笔：走出去的人，结局名录里得有他
     markEndingCg(l, 'ascend');
     save();
@@ -9508,6 +9524,7 @@ document.getElementById('btn-mount')?.addEventListener('click', () => openPanel(
 
 let JIAZI_VIEW = null;
 let BREAK_VIEW = null;
+let HEART_VIEW = null;
 
 function afterYears() {
   save();
@@ -10470,6 +10487,89 @@ function bindJiazi() {
   document.getElementById('jz-normal')?.addEventListener('click', () => {
     JIAZI_VIEW = null;
     openPanel('realm');
+  });
+}
+
+/* ------------------------------- I-04 心魔三问 ------------------------------- */
+function panelHeart(arg) {
+  const l = life.ensure(state);
+  const placement = (arg && arg.placement) || 'break';
+  const pname = life.HEART_PLACEMENTS[placement] || '心魔问';
+  if (HEART_VIEW && HEART_VIEW.placement === placement) {
+    const r = HEART_VIEW;
+    const q = r.question;
+    const tone = r.skipped ? 'skip' : ((r.option && r.option.result) || 'mid');
+    const label = r.skipped ? '未答' : tone === 'right' ? '答了' : tone === 'wrong' ? '答错' : '答偏';
+    const before = r.before || { heartDemon: l.heartDemon || 0, karma: l.karma || 0, span: l.span };
+    const after = r.after || { heartDemon: l.heartDemon || 0, karma: l.karma || 0, span: l.span };
+    const fx = [];
+    if (after.heartDemon !== before.heartDemon) fx.push(`心魔 ${before.heartDemon} → ${after.heartDemon}`);
+    if (after.karma !== before.karma) fx.push(`业 ${before.karma} → ${after.karma}`);
+    if (after.span !== before.span) fx.push(`寿元 ${before.span} → ${after.span}`);
+    if (!fx.length) fx.push('心魔未动');
+    return `<div class="panel-title">心魔问 · ${pname}</div>
+      <div class="hm-result ${tone}">
+        <div class="hm-res-kicker">${label}</div>
+        <div class="hm-res-q">${q ? q.q : ''}</div>
+        ${r.option ? `<div class="hm-res-a">你：${r.option.t}</div><div class="hm-res-note">${r.option.note || ''}</div>`
+          : `<div class="hm-res-note">${r.skipped ? '你把这一问按了下去。' : ''}</div>`}
+        <div class="hm-res-fx">${fx.join(' · ')}</div>
+      </div>
+      <button class="btn gold" id="hm-continue">继续</button>`;
+  }
+  const q = life.heartQuestionFor(state, placement);
+  if (!q) {
+    return `<div class="panel-title">心魔问 · ${pname}</div>
+      <div class="panel-text">这一问已经过去了。</div>
+      <button class="btn gold" id="hm-continue">继续</button>`;
+  }
+  const demon = Math.max(0, l.heartDemon || 0);
+  const opts = q.opts.map((o, i) => `<button class="hm-opt" data-heart-opt="${i}">
+      <span class="hm-opt-h"><b>${o.t}</b><em>${life.heartEffectText(state, o)}</em></span>
+    </button>`).join('');
+  return `<div class="panel-title">心魔问 · ${pname}</div>
+    <div class="panel-text" style="opacity:.55">第 ${l.year} 年 · 心魔 ${demon} · 业 ${l.karma || 0}</div>
+    <div class="ask-from">${q.from}</div>
+    <div class="ask-q">${q.q}</div>
+    <div class="hm-opts">${opts}</div>
+    <button class="btn ghost hm-skip" id="hm-skip">先不问（跳过）</button>
+    <div class="panel-text" style="opacity:.42;font-size:12px">三选一，答了会写进账本一行；跳过不扣东西，也不拦路。</div>`;
+}
+
+function bindHeartDemon(arg) {
+  const placement = (arg && arg.placement) || 'break';
+  const after = (arg && arg.after) || (placement === 'break' ? 'breakthrough' : 'death');
+  const finish = () => {
+    HEART_VIEW = null;
+    if (after === 'death') { showDeath(); return; }
+    openPanel(after);
+  };
+  document.getElementById('hm-continue')?.addEventListener('click', finish);
+  document.querySelectorAll('[data-heart-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const res = life.heartAnswer(state, placement, Number(btn.dataset.heartOpt));
+      if (!res.ok) {
+        toast(res.line || '这一问答不上了。');
+        openPanel('heart', { placement, after, _raw: 1 });
+        return;
+      }
+      HEART_VIEW = res;
+      save();
+      syncHud();
+      openPanel('heart', { placement, after, _raw: 1 });
+    });
+  });
+  document.getElementById('hm-skip')?.addEventListener('click', () => {
+    const res = life.heartSkip(state, placement);
+    if (!res.ok) {
+      toast(res.line || '这一问已经过去了。');
+      finish();
+      return;
+    }
+    HEART_VIEW = res;
+    save();
+    syncHud();
+    openPanel('heart', { placement, after, _raw: 1 });
   });
 }
 
