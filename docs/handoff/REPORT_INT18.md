@@ -120,4 +120,18 @@ b6f4458a7f02cc73ee90a759a984a3e4bda94163	refs/heads/deliver/P-28
 
 ## 6. 推送状态
 
-待推送（报告提交后执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`，非 force、不推 `main`；若遇 403 立即停手并生成 bundle）。
+**push 成功**（非 force、未推 `main`、未改版本号；token 仅通过临时 `GIT_ASKPASS` 进程环境提供，未落盘、未写入 remote URL / commit message / 报告 / 日志）。执行：
+
+```text
+git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   1b41295..83562d7  lingxu/integration -> lingxu/integration
+```
+
+推送后 `git ls-remote` 证明：
+
+```text
+83562d7812ca63486ef0bfdc4083d10b57913106	refs/heads/lingxu/integration
+```
+
+> 说明：上表为合流 + 报告提交 `83562d7` 推送后的实测输出；本报告 §6 的回填更新会形成紧随其后的提交并推送到同一分支，最终 HEAD 以再次执行 `git ls-remote` 为准。未遇 403，未生成 bundle。
