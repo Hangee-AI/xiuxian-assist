@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+/* L-02 授权台账自动校验：台账 JSON ↔ 包内 public/assets 文件
+ * 输出机器可读 JSON；一致率 = matched / (matched + missing + hash_mismatch + extra + size_mismatch + duplicates)
+ * 用法：node scripts/verify-rights-ledger.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const ROOT = process.cwd();
+const LEDGER_PATH = path.join(ROOT, 'docs/packaging/L-02-rights-ledger.json');
+const SCOPE = 'public/assets';
+
+const out = {
+  task: 'L-02',
+  generated_at: new Date().toISOString(),
+  ledger: path.relative(ROOT, LEDGER_PATH),
+  scope: `${SCOPE}/**`,
+  pass: false,
+};
+
+function sha256(abs) {
+  return crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
+}
+function exists(rel) {
+  return fs.existsSync(path.join(ROOT, rel));
+}
+function walk(dirRel) {
+  const abs = path.join(ROOT, dirRel);
+  if (!fs.existsSync(abs)) return [];
+  const files = [];
+  const walkRec = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkRec(p);
+      else if (ent.isFile()) files.push(path.relative(ROOT, p).split(path.sep).join('/'));
+    }
+  };
+  walkRec(abs);
+  return files.sort();
+}
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+}
+
+const ledger = readJson('docs/packaging/L-02-rights-ledger.json');
+const inPackage = (ledger.assets || []).filter((a) => a.status === 'in_package');
+const requiredFields = ['path', 'source', 'license', 'license_version', 'acquired_date', 'commercial_use', 'modifications', 'attribution', 'evidence', 'sha256', 'bytes'];
+
+const incomplete = [];
+const duplicates = [];
+const seen = new Set();
+const missingInPackage = [];
+const sizeMismatch = [];
+const hashMismatch = [];
+let matched = 0;
+
+for (const a of inPackage) {
+  const bad = requiredFields.filter((k) => a[k] === undefined || a[k] === null || a[k] === '');
+  if (bad.length) incomplete.push({ path: a.path || '(no path)', missing_fields: bad });
+  if (seen.has(a.path)) duplicates.push(a.path);
+  seen.add(a.path);
+  const abs = path.join(ROOT, a.path || '');
+  if (!a.path || !fs.existsSync(abs)) {
+    missingInPackage.push(a.path || '(no path)');
+    continue;
+  }
+  const st = fs.statSync(abs);
+  if (st.size !== a.bytes) sizeMismatch.push({ path: a.path, ledger: a.bytes, actual: st.size });
+  const h = sha256(abs);
+  if (h !== a.sha256) hashMismatch.push({ path: a.path, ledger: a.sha256, actual: h });
+  if (st.size === a.bytes && h === a.sha256) matched += 1;
+}
+
+const packageFiles = walk(SCOPE);
+const packageSet = new Set(packageFiles);
+const filesNotInLedger = packageFiles.filter((f) => !seen.has(f));
+const ledgerCount = inPackage.length;
+const mismatchedTotal = missingInPackage.length + sizeMismatch.length + hashMismatch.length + filesNotInLedger.length + duplicates.length;
+const denom = matched + mismatchedTotal;
+const rate = denom === 0 ? 0 : matched / denom;
+
+out.counts = {
+  package_files: packageFiles.length,
+  ledger_in_package_entries: ledgerCount,
+  matched,
+  missing_in_package: missingInPackage.length,
+  files_not_in_ledger: filesNotInLedger.length,
+  hash_mismatches: hashMismatch.length,
+  size_mismatches: sizeMismatch.length,
+  duplicates: duplicates.length,
+  incomplete_entries: incomplete.length,
+  package_bytes: packageFiles.reduce((s, f) => s + fs.statSync(path.join(ROOT, f)).size, 0),
+};
+out.consistency_rate = Number(rate.toFixed(6));
+out.consistency_percent = `${(rate * 100).toFixed(2)}%`;
+out.missing_in_package = missingInPackage;
+out.files_not_in_ledger = filesNotInLedger;
+out.hash_mismatches = hashMismatch;
+out.size_mismatches = sizeMismatch;
+out.duplicates = duplicates;
+out.incomplete_entries = incomplete;
+
+/* record_only（已移除 BGM）与禁用素材（SDXL-turbo） */
+const recordOnly = [];
+for (const r of ledger.record_only || []) {
+  const present = exists(r.path);
+  recordOnly.push({
+    id: r.id,
+    path: r.path,
+    expected_absent: true,
+    present,
+    ok: !present,
+    license: r.license,
+    blocker_if_restored: r.blocker_if_restored || null,
+  });
+}
+const bgmFiles = packageFiles.filter((f) => /\/voice\/bgm\//.test(f) && /\.(mp3|ogg|wav|m4a)$/i.test(f));
+const prohibitedFound = [];
+for (const p of ledger.prohibited || []) {
+  for (const pat of p.patterns || []) {
+    const re = new RegExp('^' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$', 'i');
+    for (const f of packageFiles) if (re.test(f)) prohibitedFound.push({ id: p.id, pattern: pat, file: f });
+  }
+}
+const bgmSrc = exists('src/bgm.js') ? fs.readFileSync(path.join(ROOT, 'src/bgm.js'), 'utf8') : '';
+out.record_only = {
+  entries: recordOnly,
+  all_absent: recordOnly.every((r) => r.ok),
+  bgm_audio_files_in_package: bgmFiles.length,
+  bgm_files: bgmFiles,
+  src_bgm_fallback_present: /function startSynth\(/.test(bgmSrc) && /startSynth\(\)/.test(bgmSrc),
+};
+out.prohibited = {
+  entries: (ledger.prohibited || []).map((p) => ({ id: p.id, status: p.status })),
+  files_found: prohibitedFound,
+  ok: prohibitedFound.length === 0,
+};
+
+/* 代码接线与凭证核对 */
+const fontsJs = exists('src/fonts.js') ? fs.readFileSync(path.join(ROOT, 'src/fonts.js'), 'utf8') : '';
+const shijing = exists('shijing.html') ? fs.readFileSync(path.join(ROOT, 'shijing.html'), 'utf8') : '';
+const ofl = exists('public/assets/fonts/LICENSE-NotoSerifSC.txt')
+  ? fs.readFileSync(path.join(ROOT, 'public/assets/fonts/LICENSE-NotoSerifSC.txt'), 'utf8')
+  : '';
+const publishSh = exists('scripts/publish.sh') ? fs.readFileSync(path.join(ROOT, 'scripts/publish.sh'), 'utf8') : '';
+const audioJs = exists('src/audio.js') ? fs.readFileSync(path.join(ROOT, 'src/audio.js'), 'utf8') : '';
+out.code_checks = {
+  src_fonts_face_present: /@font-face/.test(fontsJs),
+  src_fonts_url_points_to_package_file: /\.\/assets\/fonts\/NotoSerifSC-subset\.woff2/.test(fontsJs),
+  shijing_font_face_present: /@font-face/.test(shijing),
+  ofl_full_text_present: /SIL OPEN FONT LICENSE Version 1\.1/.test(ofl) && /Copyright 2012 Google Inc/.test(ofl),
+  publish_syncs_ofl_license: /LICENSE-NotoSerifSC\.txt/.test(publishSh),
+  audio_chest_file_sfx_wired: /chest:\s*'\.\/assets\/voice\/sfx\/chest_open\.mp3'/.test(audioJs),
+  package_font_license_exists: exists('public/assets/fonts/LICENSE-NotoSerifSC.txt'),
+};
+
+/* 与各来源 manifest 交叉核对 */
+const manifestChecks = { h03: { checked: 0, mismatch: [] }, h04x: { checked: 0, mismatch: [] }, h04c: { checked: 0, mismatch: [] }, h07: { checked: 0, mismatch: [] } };
+if (exists('deliver/H-03/manifest.json')) {
+  const m = readJson('deliver/H-03/manifest.json');
+  for (const it of m.images || []) {
+    for (const [file, exp] of [[it.file, it.sha256], [it.card_path, it.card_jpg_sha256]]) {
+      manifestChecks.h03.checked += 1;
+      if (!exists(file) || sha256(path.join(ROOT, file)) !== exp) manifestChecks.h03.mismatch.push(file);
+    }
+  }
+}
+if (exists('docs/art/gen/h04x/manifest.json')) {
+  const m = readJson('docs/art/gen/h04x/manifest.json');
+  for (const it of m.assets || []) {
+    manifestChecks.h04x.checked += 1;
+    if (!exists(it.final) || sha256(path.join(ROOT, it.final)) !== it.final_sha256) manifestChecks.h04x.mismatch.push(it.final);
+  }
+}
+if (exists('docs/art/gen/h04c/manifest.json')) {
+  const m = readJson('docs/art/gen/h04c/manifest.json');
+  for (const it of m.assets || []) {
+    if (!it.output || !it.output_sha256) continue;
+    manifestChecks.h04c.checked += 1;
+    if (!exists(it.output) || sha256(path.join(ROOT, it.output)) !== it.output_sha256) manifestChecks.h04c.mismatch.push(it.output);
+  }
+  /* 3 个图标 public 与 H-04C master 逐字节一致 */
+  const iconMap = {
+    'public/assets/npc/h04r/h04r-icon-pill.png': 'docs/art/gen/h04c/icon_pill.png',
+    'public/assets/npc/h04r/h04r-icon-talisman.png': 'docs/art/gen/h04c/icon_talisman.png',
+    'public/assets/npc/h04r/h04r-icon-sword.png': 'docs/art/gen/h04c/icon_sword_intent.png',
+  };
+  manifestChecks.h04c.icon_byte_equal = [];
+  for (const [pub, master] of Object.entries(iconMap)) {
+    const ok = exists(pub) && exists(master) && sha256(path.join(ROOT, pub)) === sha256(path.join(ROOT, master));
+    manifestChecks.h04c.icon_byte_equal.push({ public: pub, master, equal: ok });
+  }
+}
+/* H-07 台账列出的 7 个进包文件 sha256 锚点 */
+const h07Anchors = {
+  'public/assets/fonts/NotoSerifSC-subset.woff2': '6f4494c4f9677e8a1ce4370ab0f350be530b33071314b99d56fc1ed8ae6e8761',
+  'public/assets/fonts/LICENSE-NotoSerifSC.txt': '5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6',
+  'public/assets/textures/stone.jpg': 'c7b816c82de597675477094c8f5aa3276500a7ed5464156f37a8574ac9346e3a',
+  'public/assets/textures/wood.jpg': '149af0045766740e75f9e4ef20fb8de344d1b1a1f90f6b0d9c58470791a64771',
+  'public/assets/textures/paper.jpg': '513903a8925e105486da378af20ba898e7c9e43220f6cc3b035a028ec5e41f41',
+  'public/assets/textures/cloud.jpg': '2d408f8773ab22397fba5617cd2e74ad6bbced7ca07957d598306548e36c2d91',
+  'public/assets/voice/sfx/chest_open.mp3': 'baa1d592417834d8c986ffd85cda7d694ffb11bab8c133c5ca123fc93ddc705a',
+};
+for (const [f, exp] of Object.entries(h07Anchors)) {
+  manifestChecks.h07.checked += 1;
+  if (!exists(f) || sha256(path.join(ROOT, f)) !== exp) manifestChecks.h07.mismatch.push(f);
+}
+out.source_manifest_checks = manifestChecks;
+
+/* 根 assets 镜像 / 署名元数据（不计入 130 包内文件） */
+out.root_assets = {
+  gate_lite_mirror_exists: exists('assets/scenes/gate-lite.webp'),
+  gate_lite_mirror_sha_matches_public:
+    exists('assets/scenes/gate-lite.webp') && exists('public/assets/scenes/gate-lite.webp')
+      ? sha256(path.join(ROOT, 'assets/scenes/gate-lite.webp')) === sha256(path.join(ROOT, 'public/assets/scenes/gate-lite.webp'))
+      : false,
+  credits_md_exists: exists('assets/CREDITS.md'),
+};
+
+const sourceChecksOk =
+  manifestChecks.h03.mismatch.length === 0 &&
+  manifestChecks.h04x.mismatch.length === 0 &&
+  manifestChecks.h04c.mismatch.length === 0 &&
+  manifestChecks.h04c.icon_byte_equal.every((x) => x.equal) &&
+  manifestChecks.h07.mismatch.length === 0;
+
+out.pass =
+  missingInPackage.length === 0 &&
+  filesNotInLedger.length === 0 &&
+  hashMismatch.length === 0 &&
+  sizeMismatch.length === 0 &&
+  duplicates.length === 0 &&
+  incomplete.length === 0 &&
+  out.record_only.all_absent &&
+  out.record_only.bgm_audio_files_in_package === 0 &&
+  out.record_only.src_bgm_fallback_present &&
+  out.prohibited.ok &&
+  out.code_checks.src_fonts_face_present &&
+  out.code_checks.src_fonts_url_points_to_package_file &&
+  out.code_checks.shijing_font_face_present &&
+  out.code_checks.ofl_full_text_present &&
+  out.code_checks.publish_syncs_ofl_license &&
+  out.code_checks.audio_chest_file_sfx_wired &&
+  out.code_checks.package_font_license_exists &&
+  sourceChecksOk &&
+  out.root_assets.gate_lite_mirror_sha_matches_public;
+
+process.stdout.write(JSON.stringify(out, null, 2) + '\n');
+process.exit(out.pass ? 0 : 1);
