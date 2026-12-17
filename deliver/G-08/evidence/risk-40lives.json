@@ -1,0 +1,72 @@
+{
+  "lives": 40,
+  "checks": 1800,
+  "deadLocks": 0,
+  "badStates": 0,
+  "stats": {
+    "realm": {
+      "attempts": 552,
+      "success": 290,
+      "fail": 262,
+      "failCost": {
+        "extraYears": 286,
+        "span": 0,
+        "lingshi": 0,
+        "favor": 0,
+        "heartDemon": 212,
+        "karma": 0,
+        "ledger": 0,
+        "wounds": 21
+      },
+      "failWithCost": 262
+    },
+    "action": {
+      "attempts": 552,
+      "success": 408,
+      "fail": 144,
+      "failCost": {
+        "extraYears": 338,
+        "span": 0,
+        "lingshi": 78,
+        "favor": 0,
+        "heartDemon": 15,
+        "karma": 0,
+        "ledger": 0,
+        "wounds": 47
+      },
+      "failWithCost": 144
+    },
+    "favor": {
+      "attempts": 552,
+      "success": 263,
+      "fail": 289,
+      "failCost": {
+        "extraYears": 0,
+        "span": 0,
+        "lingshi": 987,
+        "favor": 2610,
+        "heartDemon": 0,
+        "karma": 0,
+        "ledger": 64,
+        "wounds": 0
+      },
+      "failWithCost": 289
+    },
+    "ledger": {
+      "attempts": 144,
+      "success": 72,
+      "fail": 72,
+      "failCost": {
+        "extraYears": 150,
+        "span": 0,
+        "lingshi": 188,
+        "favor": 0,
+        "heartDemon": 23,
+        "karma": 47,
+        "ledger": 0,
+        "wounds": 0
+      },
+      "failWithCost": 72
+    }
+  }
+}
