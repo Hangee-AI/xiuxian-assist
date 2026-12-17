@@ -80,7 +80,8 @@ for d in beasts npc pano scenes cg video voice hero; do
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
   mkdir -p "$dst"
-  (cd "$src" && find . -type f) | while read -r f; do
+  # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp 版本（H-03W/H-03）
+  (cd "$src" && find . -type f ! -name '*-v3.png' ! -name 'keyart-v3-*.png') | while read -r f; do
     if [ ! -f "$dst/$f" ]; then
       mkdir -p "$(dirname "$dst/$f")"
       cp "$src/$f" "$dst/$f"
