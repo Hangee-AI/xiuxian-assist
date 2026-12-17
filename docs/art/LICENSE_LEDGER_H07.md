@@ -3,6 +3,8 @@
 > 2026-12-17 · 卡号 H-07 · 分支 `deliver/H-07`（基于 `lingxu/integration` LX-INT10 实际尖端 `024baaf`，见 REPORT_H-07 §1）
 > 口径：只收可商用许可（CC0 或明确 CC-BY 4.0）；每项记录来源 URL、作者、许可证原文链接、下载日期、sha256 与用途。
 > 文件实体均在仓库 `public/assets/`（构建后进 `dist/assets/`）。**本台账不是法律意见**；上架前由 lead/法务复核署名与随包许可文本。
+>
+> **LX-INT11 许可复核处置（2026-12-17）**：§2 的 4 首 BGM 因授权口径存疑（Free Music Archive 曲目页标 CC BY 4.0，但 Purple Planet 自站 `/licences` 明确「To use our music to your game or app that you sell via any medium」需 Standard $8 授权，`/using-our-music` 仅免费允许 ≤5,000 份数字分发的游戏），已**从包内移除（4 个 mp3 不随仓库 / 可玩包分发），只保留本台账记录**；`src/bgm.js` 回到基线并继续走合成古琴回退。核验原文见 `docs/art/LICENSE_VERIFY.md`。
 
 ---
 
@@ -11,7 +13,7 @@
 | 项 | 数量 | 总字节 | 许可 | 状态 |
 |---|---:|---:|---|---|
 | 中文字体（Noto Serif SC 子集 woff2） | 1 + OFL 文本 | 1,502,314 B（1.43 MiB） | SIL OFL 1.1 | 已入库并接线 |
-| 循环 BGM（mp3） | 4 | 1,843,090 B（1.76 MiB） | **CC BY 4.0**（需署名） | 已入库并接线 |
+| 循环 BGM（mp3） | 4 | 1,843,090 B（1.76 MiB） | **CC BY 4.0**（需署名） | **LX-INT11 复核：已从包内移除，仅留台账（授权口径存疑）** |
 | 开箱音效（mp3） | 1 | 31,077 B（0.03 MiB） | CC0 1.0 | 已入库并接线 |
 | 贴图（石/木/纸/云 JPG） | 4 | 378,334 B（0.36 MiB） | CC0 1.0 | 已入库备用（未改 UI） |
 | 3D `.ply`/`.spz` | 0 | 0 | — | **无 CC0 来源，未采**（见 §5） |
@@ -40,8 +42,10 @@
 
 ---
 
-## 2. 环境音乐（优先级 2）— 4 首，全部 CC BY 4.0
+## 2. 环境音乐（优先级 2）— 4 首，全部 CC BY 4.0（**LX-INT11 已移除出包，仅留记录**）
 
+> **处置**：4 首 mp3 已从 `public/assets/voice/bgm/` 删除，不随仓库/可玩包分发；`assets/CREDITS.md` 对应署名段已删；`src/bgm.js` 恢复基线 `TRACKS=bgm-1..6`（均无文件，继续走合成古琴回退）。原因：Purple Planet 自站 `/licences` 要求「To use our music to your game or app that you sell via any medium」购买 Standard $8 授权，`/using-our-music` 免费范围限「A game whose distribution is limited to 5,000 or fewer digital copies」，与 FMA 曲目页 CC BY 4.0 标注冲突，按「宁可没音乐，不能带说不清的授权上架」处理。原文与核验见 `docs/art/LICENSE_VERIFY.md`。
+>
 > 统一来源：Free Music Archive / Purple Planet Music 专辑 **Eastern Horizons**（作者 Geoff Harvey）。逐首曲目页均显示 **CC BY 4.0**（页面内许可链接 `https://creativecommons.org/licenses/by/4.0/`）。
 > 处理：从原曲截取 46 秒循环段 + 4 秒等功率交叉淡化（首尾无缝衔接）、响度归一到约 −18 LUFS、重编码 80 kbps MP3；均为**改编**，已在 `assets/CREDITS.md` 与下表注明。
 > 可读署名段：`assets/CREDITS.md`（CC BY 4.0 要求）。

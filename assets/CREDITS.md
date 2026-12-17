@@ -2,26 +2,7 @@
 
 本文件收录本项目随包分发、需要署名的第三方素材。逐项来源、许可证原文链接、下载日期与 sha256 见 `docs/art/LICENSE_LEDGER_H07.md`。
 
-## 背景音乐（CC BY 4.0）
-
-本作使用以下四首音乐（作者：**Geoff Harvey / Purple Planet Music**，专辑 *Eastern Horizons*），
-依据 **Creative Commons Attribution 4.0 International（CC BY 4.0）** 许可使用：
-<https://creativecommons.org/licenses/by/4.0/>
-
-1. **“Oriental Skies”** — 来源：Free Music Archive
-   <https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/eastern-horizons/oriental-skies/>
-   改动：截取 46 秒片段，做 4 秒等功率交叉淡化以循环，响度归一，重编码为 80 kbps MP3。用于标题氛围 / 主曲库 / 秘境·雾林。
-2. **“The Rice Fields”** — 来源：Free Music Archive
-   <https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/eastern-horizons/the-rice-fields/>
-   改动：截取 46 秒片段，做 4 秒等功率交叉淡化以循环，响度归一，重编码为 80 kbps MP3。用于舆图 / 主曲库 / 秘境·药谷。
-3. **“Far Eastern Scenic Ambience”** — 来源：Free Music Archive
-   <https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/eastern-horizons/far-eastern-scenic-ambience/>
-   改动：截取 46 秒片段，做 4 秒等功率交叉淡化以循环，响度归一，重编码为 80 kbps MP3。用于后山秘境 / 主曲库 / 秘境·剑冢。
-4. **“Chinese Dragon”** — 来源：Free Music Archive
-   <https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/eastern-horizons/chinese-dragon/>
-   改动：截取 46 秒片段，做 4 秒等功率交叉淡化以循环，响度归一，重编码为 80 kbps MP3。用于渡劫 / 主曲库 / 秘境·雷泽。
-
-> CC BY 4.0 要求署名、标注许可并说明是否改动；以上即本项目对上述曲目的署名与改动说明。
+> 注（LX-INT11）：H-07 原拟入库的 4 首 Purple Planet / Geoff Harvey 环境音乐因授权口径存疑（FMA 标 CC BY 4.0，但 Purple Planet 自站条款要求售卖的游戏中商用须购买 Standard 授权），已从包内移除、不随包分发；核验记录仅保留在 `docs/art/LICENSE_VERIFY.md` 与 `docs/art/LICENSE_LEDGER_H07.md`。
 
 ## 字体
 
