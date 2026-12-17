@@ -39,4 +39,11 @@ grep -n "READY\|PENDING\|S0\|S1" docs/packaging/P-27-store-page-design.md | head
 
 ## 5. 推送与 ls-remote 证据
 
-@@PUSH_EVIDENCE@@
+- 交付内容提交（本地 `git rev-parse HEAD`）：`799ec49e627b32e208649d195fe1b52db5303fb8`
+- `git ls-remote origin refs/heads/deliver/P-27` 原始输出：
+
+```text
+799ec49e627b32e208649d195fe1b52db5303fb8	refs/heads/deliver/P-27
+```
+
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
