@@ -123,7 +123,7 @@ const SCENES = {
       { x: 28.5, y: 52, label: '炼丹房', act: 'alchemy', plaque: true },
       { x: 48.7, y: 41.8, label: '剑冢', act: 'sword', plaque: true },
       { x: 57.5, y: 22, label: '后山秘境', act: 'realm', plaque: true },
-      { x: 78, y: 13, label: '渡劫台', act: 'tribulation', plaque: true },
+      { x: 78, y: 18, label: '渡劫台', act: 'tribulation', plaque: true },
       { x: 9, y: 84, label: '外围迷雾森林', act: 'forest', plaque: true },
       { x: 88, y: 77, label: '洞府 · 你的地方', act: 'cave', plaque: true },
       { x: 60, y: 66, label: '宗门百宝阁', act: 'shop', plaque: true },
