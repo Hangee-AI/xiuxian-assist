@@ -196,4 +196,4 @@ ledger 尝试    9 · 成    5 / 败    4（成率 56%）· 失败有代价 4/4 
 
 ## 11. 推送状态
 
-**待推送**（报告提交后执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`，非 force；结果回填于本节）。
+**push 成功**。按约定执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`（非 force、不碰 `main`/`assist`；token 仅通过临时 askpass 进程环境提供，未落盘、未进日志、未写进 remote URL），退出码 0：`a5db027..9f7add2  lingxu/integration -> lingxu/integration`（合并提交 `8df1f17` + 报告提交 `9f7add2`）。随后 `git ls-remote` 核实远端 `refs/heads/lingxu/integration` = `9f7add28d31bf024272f205542ea8665f32b03be`（与本地一致；日志见 `/workspace/LX-INT16/push.log`、`ls-remote-after.txt`）。本段为推送后的报告状态回填提交，随分支再次推送（非 force）；最终远端 tip 以 `ls-remote-after.txt` 为准。
