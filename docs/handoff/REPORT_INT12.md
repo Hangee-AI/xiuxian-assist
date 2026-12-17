@@ -199,4 +199,4 @@
 - `tools/` 探针与 dist 盘点脚本
 - `SHA256SUMS.txt`、`push.log`、`ls-remote-after.txt`
 
-**push 状态：PUSH_PENDING**
+**push 状态：成功**。按约定执行 `git push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/lingxu/integration:refs/heads/lingxu/integration`（不 force、不碰 main；token 仅作为进程环境变量传给临时 askpass，脚本用后即删、未落盘、未进日志），退出码 0：`56e379d..ebc492e  lingxu/integration -> lingxu/integration`（合并终点 `23f7651` + 报告提交 `ebc492e`）。随后 `git ls-remote` 核实远端 `refs/heads/lingxu/integration` = `ebc492e188e5d2a42b6f1638753aefbf484fab15`（与本地一致；日志见交付目录 `push.log`、`ls-remote-after.txt`）。本段为推送后的报告状态回填提交，随分支再次推送；最终远端 tip 以 `ls-remote-after.txt` 为准。
