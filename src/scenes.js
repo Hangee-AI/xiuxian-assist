@@ -229,8 +229,6 @@ const SCENES = {
     ],
   },
 };
-const NAV = ['gate', 'map', 'plaza', 'alchemy', 'sword', 'realm', 'tribulation', 'library', 'forest', 'shop', 'fu', 'zhen'];
-
 /* ------------------------------- H-04R 立绘接入点 -------------------------------
  * H-04W 已把 H-04C 的 5 张头像（陈执事 / 守剑人 / 青梧 / 白棠 / 宗主）和 3 个图标
  * （丹药 / 符箓 / 剑意）落到 public/assets/npc/h04r/，命名 h04r-<key>.jpg / h04r-icon-<key>.png，
@@ -428,7 +426,7 @@ import {
   parseSaveJSON, exportSaveText, tryWriteSave, collectSidecars, mergeSidecars,
 } from './save-keys.js';
 import {
-  SLOT_COUNT, readVisibleSlots, writeVisibleSlots, createSaveDesk,
+  SLOT_COUNT, readVisibleSlots, writeVisibleSlots,
 } from './saves.js';
 import { audioLevels, subscribeAudioSettings, readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
 /* K-28：设置与无障碍统一到 src/settings.js，标题页 / 全景页 / 主体三处共用一份。 */
@@ -698,7 +696,6 @@ const bgImg = document.getElementById('bg-img');
 let bgLoadTok = 0;
 const spotsLayer = document.getElementById('spots');
 const youLayer = document.getElementById('you-layer');
-const navEl = document.getElementById('nav');
 const meritEl = document.getElementById('merit');
 const promptEl = document.getElementById('prompt');
 const toastEl = document.getElementById('toast');
@@ -774,7 +771,6 @@ const leftEl = document.getElementById('r-left');
 
 document.getElementById('btn-bio')?.addEventListener('click', () => openPanel('bio', 'self'));
 document.getElementById('btn-bag')?.addEventListener('click', () => openPanel('bio', 'bag'));
-document.getElementById('btn-seclude')?.addEventListener('click', () => openPanel('seclude'));
 document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('sect'));
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
@@ -787,7 +783,6 @@ document.getElementById('btn-yujian')?.addEventListener('click', () => {
 });
 document.getElementById('btn-codex')?.addEventListener('click', () => openPanel('codex'));
 document.getElementById('btn-achievements')?.addEventListener('click', () => openPanel('achievements'));
-document.getElementById('btn-travel')?.addEventListener('click', doTravel);
 
 /* 「更多」抽屉：次级入口收起来，画面上只留常用的五个。
    点外面、按 Esc、挑了一项，都收回去。 */
@@ -822,8 +817,6 @@ document.addEventListener('keydown', (e) => {
   if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
   if (panelRoot.classList.contains('open') || battleActive() || fogBusy) return;
   if (document.querySelector('.moment')) return;
-  const intro = document.getElementById('intro');
-  if (intro && intro.style.display !== 'none') return;
   const fr = document.getElementById('first-run');
   if (fr && !fr.hidden) return;
   if (act === 'map') {
@@ -1173,10 +1166,6 @@ function syncHud() {
       toast('你只剩十年了。这句话没有人对你说过，是你自己数出来的。');
     }
   }
-  navEl.querySelectorAll('button').forEach((b) => {
-    const id = b.dataset.id;
-    if (state.done[id]) b.classList.add('done');
-  });
   // 宗门（长老位/收徒）结了丹才出现。新人一进门不该撞见「你不够格」
   const sectBtn = document.getElementById('btn-sect');
   if (sectBtn) sectBtn.style.display = sect.elderOpen(state) ? '' : 'none';
@@ -1801,8 +1790,6 @@ document.addEventListener('keydown', (e) => {
   if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
   if (cardDuelOpen() || battleActive() || fogBusy || panelRoot.classList.contains('open')) return;
   if (document.querySelector('.moment')) return;
-  const intro = document.getElementById('intro');
-  if (intro && intro.style.display !== 'none') return;
   e.preventDefault();
   doYear();
 });
@@ -1962,24 +1949,6 @@ function openLightbox(url) {
   document.body.appendChild(ov);
 }
 
-function openGallery() {
-  if (!GALLERY || !GALLERY.length) return;
-  const cells = GALLERY.map(
-    (n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`
-  ).join('');
-  panelRoot.innerHTML = `<div class="panel wide">
-    <div class="panel-title">实机掠影 · 灵墟 3D 世界（${GALLERY.length} 张）</div>
-    <div class="panel-text" style="opacity:.6;margin:-6px 0 16px">这是 3D 版灵墟的实机画面（截图经水墨化处理）。与文字版并不是一个世界——但同一条修行路。</div>
-    <div class="gal-grid">${cells}</div>
-    <button class="btn ghost" data-close>收起（Esc）</button>
-  </div>`;
-  panelRoot.classList.add('open');
-  panelRoot.querySelector('[data-close]').addEventListener('click', closePanel);
-  panelRoot.querySelectorAll('.gal-cell').forEach((b) =>
-    b.addEventListener('click', () => openLightbox(`./assets/pano/${b.dataset.img}`))
-  );
-}
-
 /* 图鉴：剧情 CG（按解锁状态）+ 3D 版实机掠影，合成一个常驻入口。
  * CG 随玩家走过的路一张张解锁，没经历的只显示「？」，不剧透。 */
 const CG_LIST = [
@@ -2089,16 +2058,6 @@ function openCodex() {
     b.addEventListener('click', () => openLightbox(`./assets/pano/${b.dataset.img}`))
   );
 }
-
-/* 右下角浮动入口：文字版里也能翻 3D 版的实机画面 */
-(function injectGalleryBtn() {
-  if (document.getElementById('gal-btn')) return;
-  const b = document.createElement('button');
-  b.id = 'gal-btn';
-  b.textContent = '实机掠影';
-  b.addEventListener('click', openGallery);
-  document.body.appendChild(b);
-})();
 
 /* ------------------------------- 场景渲染 ------------------------------- */
 /* 首次进入每个场景时的一句环境旁白：只为氛围，不动任何逻辑 */
@@ -2298,7 +2257,6 @@ function renderScene(id, quiet = false) {
         (youLayer || spotsLayer).appendChild(me);
       }
     }
-    navEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
     stage.classList.remove('fading');
     syncHud();
     // 牌子宽度要等字体和布局都落定；先排一帧，再跟着字体加载补一次
@@ -2617,8 +2575,6 @@ document.addEventListener('keydown', (e) => {
   if (keyActionOf(e) !== 'cancel' || cardDuelOpen() || battleActive() || fogBusy) return;
   if (panelRoot.classList.contains('open')) return;
   if (document.querySelector('.moment')) return;
-  const intro = document.getElementById('intro');
-  if (intro && intro.style.display !== 'none') return;
   if (cur !== 'map') fogTo('map', '宗门 · 舆图');
 });
 
@@ -2869,12 +2825,10 @@ function openPanel(id, arg) {
     mind: typeof panelMind === 'function' ? panelMind : null,
     ledger: typeof panelLedger === 'function' ? panelLedger : null,
   person: typeof panelPerson === 'function' ? panelPerson : null,
-    cast: typeof panelCast === 'function' ? panelCast : null,
     jiazi: typeof panelJiazi === 'function' ? panelJiazi : null,
     breakthrough: typeof panelBreakthrough === 'function' ? panelBreakthrough : null,
     mount: typeof panelMount === 'function' ? panelMount : null,
     archive: typeof panelArchive === 'function' ? panelArchive : null,
-    saves: typeof panelSaves === 'function' ? panelSaves : null,
     codex: panelCodex,
     diag: panelDiag,
     achievements: typeof achievements.panelHtml === 'function' ? () => achievements.panelHtml() : null,
@@ -2895,7 +2849,7 @@ function openPanel(id, arg) {
   }
   const html = fn(arg);
   lastPanel = { id, arg };
-  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'saves', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
@@ -3123,7 +3077,6 @@ function bindPanel(id, arg) {
   if (id === 'mount') bindMount();
   if (['bio', 'tribulation', 'seclude', 'realm'].includes(id)) bindItemUse(id);
   if (id === 'archive') bindArchive();
-  if (id === 'saves') bindSaves();
   // 各岗位在「打开对应场景面板」时抽一位本世固定的人写进 state.cast：
   // 此前除丹房外，wander/elder/sword/library 等岗位都没有 2D 抽取入口，
   // 角色抽不到、人物栏看不到、人物志也就接不上。这里补齐后，岗位角色（含新接入的 19 位）
@@ -4246,12 +4199,6 @@ function bindSword() {
 }
 
 /* 秘境 · 推门之后是一张要走的地图：找齐信物，再走回门口 */
-const DEMONS = [
-  ['你走的时候，你母亲还在门口。她后来问了三年。', '你想起那个人已经不在了。'],
-  ['你欠一个人一句道谢。你一直知道是谁。', '你想起那年在雾里，你没有回头。'],
-  ['你偷过别人的东西。没人发现，你也没有还。', '你想起账上有一笔，你一直没看。'],
-];
-
 function realmNeed() {
   return life.ensure(state).bag.sword === 'duanshui' ? 2 : 3;
 }
@@ -4498,90 +4445,6 @@ function panelRealm() {
       </div>
     </details>`}
   `;
-}
-
-/* 心魔：符、护体、剑，最后才是拔剑。返回 win / flee / lose。 */
-async function resolveRealmDemon(n) {
-  const l = life.ensure(state);
-  if (l.bag.sword === 'wufeng') {
-    toast('你看不见它。它也不看你。');
-    return 'win';
-  }
-  if (l.bag.sword === 'fenxin') {
-    life.spend(state, 2);
-    life.log(state, 'omen', '你用焚心斩了一道心魔。剑烧的是自己。');
-    save();
-    syncHud();
-    toast('焚心出鞘。心魔散了，你折寿两年。');
-    if (life.isDead(state)) {
-      showDeath();
-      return 'lose';
-    }
-    return 'win';
-  }
-  // 为心魔专门炼的东西，就该在这里用掉：回环阵、镇心阵、镇魂符。
-  // 以前只有捡来的无名符和护身能免心魔，新体系炼的阵与符等于白炼——现在接上了。
-  const DEMON_BAN = ['a_huanhuan', 'a_zhenxin', 't_zhenhun'];
-  for (const id of DEMON_BAN) {
-    if (items.count(state, id) > 0) {
-      items.take(state, id, 1);
-      const nm = (items.BY_ID[id] || {}).name || '那样东西';
-      life.log(state, 'deed', `你把${nm}摆开。心魔走进来，走了三步，回到原处。`);
-      save();
-      syncHud();
-      showMoment('burn', '心魔散了', `${nm}耗尽了。它没有回答你的问题，只是走了。`);
-      return 'win';
-    }
-  }
-  if (life.takeItem(state, 'charm', 1)) {
-    life.log(state, 'deed', '一张符燃尽。心魔被挡在纸灰外面。');
-    save();
-    syncHud();
-    showMoment('burn', '符燃尽', '纸灰落在你脚边。心魔退开一步。');
-    return 'win';
-  }
-  // 身上带着护身的东西（镇魂符、替身符、固元丹）：先让它替你挡
-  if ((l.guard || 0) > 0) {
-    l.guard -= 1;
-    life.log(state, 'omen', '心魔撞上来的那一下，有什么东西替你碎了。');
-    save();
-    syncHud();
-    showMoment('crack', '碎了', '心魔撞上来的那一下，有什么东西替你碎了。');
-    return 'win';
-  }
-  // 心魔不掷骰子：它站在你面前，你自己拔剑。
-  const d = DEMONS[n % DEMONS.length];
-  const duelRes = await openCardDuel({
-    key: 'inner_demon',
-    trigger: 'demon',
-    title: '后山秘境 · 心魔',
-    text: d[0],
-    meta: { embedded: true, trigger: 'demon' },
-  });
-  const out = (duelRes && duelRes.outcome) || 'flee';
-  if (out === 'win') {
-    l.wu += 1;
-    life.log(state, 'omen', `心魔问：${d[0]} 你拔了剑。它散了。`);
-    save();
-    syncHud();
-    showMoment('burn', '心魔散了', '它没有答话。它只是散了。');
-    return 'win';
-  }
-  if (out === 'flee') {
-    life.spend(state, 5);
-    save();
-    syncHud();
-    toast('你从门里退出来。门在你身后合上。');
-    if (life.isDead(state)) showDeath();
-    return 'flee';
-  }
-  life.spend(state, 5);
-  life.log(state, 'omen', `心魔问：${d[0]} 你答不上来，也没打过它。折寿五年。`);
-  save();
-  syncHud();
-  toast('你被打退出来。折寿五年。');
-  if (life.isDead(state)) showDeath();
-  return 'lose';
 }
 
 function finishRealmRun(summary = {}) {
@@ -5828,7 +5691,6 @@ function panelBio(tab) {
       <button class="tab ${t === 'self' ? 'on' : ''}" data-tab="self">人物</button>
       <button class="tab ${t === 'bag' ? 'on' : ''}" data-tab="bag">储物袋</button>
       <button class="tab ${t === 'skill' ? 'on' : ''}" data-tab="skill">本事</button>
-      <button class="btn ghost codex-tab" data-codex>图鉴</button>
     </div>`;
   if (t === 'bag') {
     // 丹与符有自己的名字了，格子只留材料：否则同一个数字会出现两次
@@ -6256,8 +6118,6 @@ function bindBio(tab) {
   panelRoot.querySelectorAll('[data-bio-person]').forEach((b) =>
     b.addEventListener('click', () => openPanel('person', b.dataset.bioPerson))
   );
-  const codexBtn = panelRoot.querySelector('[data-codex]');
-  if (codexBtn) codexBtn.addEventListener('click', () => openCodex());
   panelRoot.querySelectorAll('[data-open-fate]').forEach((b) =>
     b.addEventListener('click', () => openPanel('fate'))
   );
@@ -8065,15 +7925,6 @@ function loop(ts) {
 }
 requestAnimationFrame(loop);
 
-// 底部导航
-for (const id of NAV) {
-  const b = document.createElement('button');
-  b.dataset.id = id;
-  b.innerHTML = `<b>${SCENES[id].name}</b><span>${SCENES[id].sub}</span>`;
-  b.addEventListener('click', () => renderScene(id));
-  navEl.appendChild(b);
-}
-
 const qsStart = new URLSearchParams(location.search).get('scene');
 const qsPanelEarly = new URLSearchParams(location.search).get('panel');
 // 刷新续玩：没带 ?scene / ?panel 的普通刷新，回到刷新前那一页；
@@ -8111,7 +7962,7 @@ const openQs = new URLSearchParams(location.search);
    ?scene=map 不算深链——那是全景页叩门入宗后的真实入口；新档从这里进来，
    开场三秒与「入门」都得照常走（A-12 P0-1：首启引导在真实入口永不触发）。 */
 const panelDeepLink =
-  !!qsPanelEarly || ['roll', 'cg', 'npc', 'intro'].some((k) => openQs.has(k));
+  !!qsPanelEarly || ['roll', 'cg', 'npc'].some((k) => openQs.has(k));
 let openSeen = false;
 try { openSeen = localStorage.getItem(OPEN_KEY) === '1'; } catch { /* 隐私模式忽略 */ }
 
@@ -8470,17 +8321,6 @@ const CAST_INFO = {
     story: ['你是在山道拐角撞见他的。他背着个破了口的包袱，说山上的雾比山下白。',
       '他不问你去哪儿，只说自己是路过的。'],
   },
-};
-
-const CAST_TAG_LINE = {
-  young: '年纪不大，做事却比同辈稳。',
-  mid: '正当壮年，话不多，手上都有活。',
-  old: '上了年纪，走路慢，看人很直。',
-  cold: '不太理人。你问三句，他答一句。',
-  gentle: '说话轻，做事总留半寸余地。',
-  sharp: '性子亮，笑起来声音比谁都大。',
-  rough: '手上全是粗活磨出来的茧。',
-  dark: '眼里像压着什么，从不提从前。',
 };
 
 /* 后山秘境是否随这一版一起发布：轻量版没有 backhill.html，
@@ -9071,9 +8911,6 @@ function panelArchive(tab) {
     ${textScaleHtml}
     ${contrastHtml}
     ${motionHtml}
-    <div class="bio-sec">存档 · 三档 / 自动备份 / 导出导入</div>
-    <div class="panel-text">手动存到三个档位，或从自动备份恢复；导出的纯 JSON 可换设备接回。坏档时开场会自动尝试备份与档位。</div>
-    <button class="btn ghost" data-open-saves="1">打开存档页（三档位 / 备份 / 导入导出）</button>
     ${settingsHtml}
     ${bgmPickHtml}
     ${soundHtml}
@@ -9442,7 +9279,6 @@ function bindGuide() {
 
 function bindArchive() {
   const refresh = (msg) => { ARCHIVE_VIEW = msg || ''; save(); openPanel('archive'); };
-  panelRoot.querySelectorAll('[data-open-saves]').forEach((b) => b.addEventListener('click', () => openPanel('saves')));
   panelRoot.querySelector('[data-diag-open]')?.addEventListener('click', () => openPanel('diag'));
   panelRoot.querySelector('[data-diag-export]')?.addEventListener('click', () => {
     const n = diagExport();
@@ -9814,24 +9650,6 @@ function bindArchive() {
       location.href = './scenes.html?scene=map';
     }
   });
-}
-
-/* K-27：存档台。标题页与这里共用 src/saves.js；三档位、自动备份、
-   导出导入、坏档恢复都在这一页，设置页只留一个入口。 */
-let SAVES_DESK = null;
-function panelSaves() {
-  SAVES_DESK = createSaveDesk({
-    getData: () => JSON.parse(JSON.stringify(state)),
-    ensure: (d) => life.ensure(d),
-    notify: (m) => toast(m),
-    reload: () => { location.href = './scenes.html?scene=map'; },
-  });
-  return `<div class="panel-title">存档 · 三档<span>自动备份 / 导出导入 / 坏档恢复</span></div>
-    <div id="sv-desk">${SAVES_DESK.html()}</div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
-}
-function bindSaves() {
-  if (SAVES_DESK) SAVES_DESK.bind(document.getElementById('sv-desk'));
 }
 
 /* ==================================================================
@@ -10343,38 +10161,6 @@ function renderPeopleRail() {
       openPanel('person', el.dataset.person);
     });
   });
-  box.querySelectorAll('[data-cast]').forEach((el) => {
-    el.addEventListener('click', () => openPanel('cast', el.dataset.cast));
-  });
-}
-
-function panelCast(role) {
-  const c = (state.cast || {})[role];
-  const info = CAST_INFO[role] || CAST_INFO.wander;
-  if (!c || !c.name) {
-    return `<div class="panel-title">${info.title}</div>
-      <div class="panel-text">这一处还空着。等你走进去，才有人。</div>
-      <button class="btn ghost" data-close>收起（Esc）</button>`;
-  }
-  const meta = NPC_POOL.find((n) => n.id === c.id) || {};
-  const tags = c.tags || meta.tags || [];
-  const tagLine = tags.map((t) => CAST_TAG_LINE[t]).filter(Boolean).slice(0, 2);
-  const art = c.file && c.file !== 'undefined'
-    ? `<img class="pp-art${portraitIsH04r(c.file) ? ' h04r' : ''}"${portraitAttrs(c.file, 'panel', '116px')} alt="${attrEsc(c.name)}" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
-    : `<div class="pp-art noart">${c.name.slice(0, 1)}</div>`;
-  const met = c.year ? `第一次见你时，你 ${c.year} 岁。` : '';
-  const lines = [...info.story, ...tagLine].filter(Boolean);
-  return `<div class="panel-title">${c.name}</div>
-    <div class="pp">
-      ${art}
-      <div class="pp-main">
-        <div class="pp-head"><b>${c.name}</b><span>${info.title}</span></div>
-        <div class="pp-bio">${lines.map((x) => `<p>${x}</p>`).join('')}
-          ${met ? `<p style="opacity:.55">${met}</p>` : ''}</div>
-        <div class="panel-text" style="opacity:.5;font-size:11.5px">他只是山上/路上的一员，还没有托你办过事。多走几趟，会再遇上。</div>
-      </div>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
 /* 第一次进山：把栏收起来，先把画留给人。
@@ -11364,89 +11150,10 @@ function bindMount() {
   }));
 }
 
-/* ------------------------------- 入场动画 ------------------------------- */
-// 素材：山门石阶·第一人称推进（豆包生成，水印已去掉，H.264 3MB）
-const introEl = document.getElementById('intro');
-const introVideo = document.getElementById('intro-video');
-const introSkip = document.getElementById('intro-skip');
-// 山门入口默认播放；其它场景深链不播。?intro=1 强制重看，?nointro=1 跳过。
-const introQs = new URLSearchParams(location.search);
-const INTRO_HERE =
-  introQs.get('intro') === '1' ||
-  (introQs.get('nointro') !== '1' &&
-    (introQs.get('scene') || 'gate') === 'gate' &&
-    !readSettings().skipIntro);
-let introDone = false;
-
-function endIntro() {
-  if (introDone || !introEl) return;
-  introDone = true;
-  introEl.classList.add('gone');
-  setTimeout(() => {
-    introEl.style.display = 'none';
-    if (introVideo) {
-      introVideo.pause();
-      introVideo.removeAttribute('src');
-      introVideo.load();
-    }
-  }, 950);
-  // G-05：进门之后摆开局三选一（首局由 _firstRunStart 接管，不重复弹）
-  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 300);
-}
-
-if (!introEl || !INTRO_HERE) {
-  if (introEl) introEl.style.display = 'none';
-  // G-05：没有片头时，进场稍等片刻再摆命格三选一（新开一世才弹；老档/深链不弹）
-  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
-} else {
-  introVideo.addEventListener('ended', endIntro);
-  introVideo.addEventListener('error', endIntro);
-  introEl.addEventListener('click', endIntro);
-  introSkip.addEventListener('click', (e) => {
-    e.stopPropagation();
-    endIntro();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (introDone) return;
-    if (e.code === 'Escape' || e.code === 'Space' || e.code === 'Enter') endIntro();
-  });
-  const p = introVideo.play();
-  if (p && p.catch) {
-    p.catch(() => {
-      // 浏览器禁止自动播放时，直接进入场景，别卡住用户
-      endIntro();
-    });
-  }
-  // 兜底：无论视频发生什么，最多 12 秒一定进入
-  setTimeout(endIntro, 12000);
-}
-
-if (!introEl || !INTRO_HERE) {
-  if (introEl) introEl.style.display = 'none';
-  // G-05：没有片头时，进场稍等片刻再摆命格三选一（新开一世才弹；老档/深链不弹）
-  if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
-} else {
-  introVideo.addEventListener('ended', endIntro);
-  introVideo.addEventListener('error', endIntro);
-  introEl.addEventListener('click', endIntro);
-  introSkip.addEventListener('click', (e) => {
-    e.stopPropagation();
-    endIntro();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (introDone) return;
-    if (e.code === 'Escape' || e.code === 'Space' || e.code === 'Enter') endIntro();
-  });
-  const p = introVideo.play();
-  if (p && p.catch) {
-    p.catch(() => {
-      // 浏览器禁止自动播放时，直接进入场景，别卡住用户
-      endIntro();
-    });
-  }
-  // 兜底：无论视频发生什么，最多 12 秒一定进入
-  setTimeout(endIntro, 12000);
-}
+/* ------------------------------- 入场动画 -------------------------------
+   2D 主游戏没有 #intro 覆盖层：序章视频在标题页与山门全景里。
+   G-05：进场稍等片刻再摆命格三选一（新开一世才弹；老档/深链不弹）。 */
+if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
 
 /* ------------------------------- 环境背景声 ------------------------------- */
 /* 浏览器要求用户先有一次手势才允许出声，所以第一次点屏幕/按键时才起。 */
