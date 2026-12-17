@@ -237,6 +237,11 @@ export function newLife() {
     realm: 0, // 破境达成的境界层级（道行也能自然到境界，取较高者）
     realmAt: 0, // 上一次破境的年份：新一层路线卡池开张，刚破境那两年给得勤
     heartDemon: 0, // 破境「强行」失败攒下的心魔：每点压低下一次成功率，也会招来心魔斗法。老档没有按 0 读
+    /* I-04 心魔三问：破境 / 大限 / 离山前各问一次，可答可跳过。
+       heartQ 记答过/跳过的结果；heartQPending 缓存已摆出来还没答的题；heartQUsed 记这一世出过的题组。 */
+    heartQ: {},
+    heartQPending: {},
+    heartQUsed: [],
     origin: null, // 出身：mountain / market / scholar / orphan。进门头一年定下，一世不改
     originAt: 0, // 择出身的年份
     /* 此生所求：十八岁那年立一次愿，{ key, due, stage, kind, target, resolved, doneYear, at }。
@@ -466,6 +471,15 @@ export function ensure(state) {
   // I-03：破境试炼的心魔计数。老档没有这一栏按 0 读；坏值收回 0..9。
   if (!Number.isFinite(+l.heartDemon)) l.heartDemon = 0;
   l.heartDemon = Math.max(0, Math.min(9, Math.round(+l.heartDemon)));
+  // I-04：心魔三问的留痕。老档没有这几栏就补空；坏值收回能用的样子。
+  if (!l.heartQ || typeof l.heartQ !== 'object' || Array.isArray(l.heartQ)) l.heartQ = {};
+  if (!l.heartQPending || typeof l.heartQPending !== 'object' || Array.isArray(l.heartQPending)) l.heartQPending = {};
+  if (!Array.isArray(l.heartQUsed)) l.heartQUsed = [];
+  l.heartQUsed = l.heartQUsed.filter((x) => typeof x === 'string').slice(-12);
+  for (const k of ['break', 'death', 'leave']) {
+    if (l.heartQ[k] && (typeof l.heartQ[k] !== 'object' || Array.isArray(l.heartQ[k]))) delete l.heartQ[k];
+    if (l.heartQPending[k] && (typeof l.heartQPending[k] !== 'object' || Array.isArray(l.heartQPending[k]))) delete l.heartQPending[k];
+  }
   if (l.hp !== undefined && l.hp !== null && !Number.isFinite(l.hp)) l.hp = null;
   if (!Array.isArray(l.chronicle)) l.chronicle = [];
   if (!Array.isArray(l.choices)) l.choices = [];
@@ -8099,6 +8113,9 @@ export function endingOf(state, ok) {
   // G-05 命格：在结局判词后面留一句这一世命格的落款
   const fateLine = fates.endingLine(state);
   if (fateLine) r.lines = [...r.lines, fateLine];
+  // I-04：心魔三问答过什么，结局判词里能翻回来。
+  const heartLine = heartEchoLine(state);
+  if (heartLine) r.lines = [...r.lines, heartLine];
   return r;
 }
 
@@ -9079,6 +9096,545 @@ export function breakthrough(state, modeId = 'steady') {
       ? `破入${next.name}。${next.note}`
       : `破入${next.name}。可那道小劫你只挨了一半——寿元只长到 ${l.span}，没有 ${next.span}。`,
   };
+}
+
+/* ---------------------------- I-04 心魔三问 ----------------------------
+ * 破境 / 大限 / 离山前各问一次。每题三选一，另给一个「先不问」。
+ * 题从这一世真发生过的事里长出来：账上欠着谁、哪年谁死了、哪年没回家。
+ * 答对心魔 −1（只减 1 点，不是一键清零），答错添心魔或折损，跳过不扣东西。
+ * 心魔的惩罚不另立一套：仍然走 breakDemonPenalty 的每点 −5%，上限 −20%。 */
+export const HEART_PLACEMENTS = {
+  break: '破境前',
+  death: '大限前',
+  leave: '离山前',
+};
+
+const hOpt = (t, note, dHeart, dKarma, dYears, result) => ({
+  t,
+  note,
+  dHeart: Number(dHeart) || 0,
+  dKarma: Number(dKarma) || 0,
+  dYears: Number(dYears) || 0,
+  result: result || 'mid',
+});
+
+/* 这一世能拿来问的具体事。没有的项就留空，题组自己会绕开。 */
+function heartCtx(state) {
+  const l = ensure(state);
+  const chron = Array.isArray(l.chronicle) ? l.chronicle : [];
+  const yearOf = (re) => {
+    for (let i = chron.length - 1; i >= 0; i -= 1) if (re.test(chron[i].text || '')) return chron[i].year;
+    return 0;
+  };
+  const npcLine = (id, name) => {
+    for (let i = chron.length - 1; i >= 0; i -= 1) {
+      if (chron[i].npc === id || (name && (chron[i].text || '').includes(name))) return chron[i];
+    }
+    return null;
+  };
+
+  const gone = [];
+  for (const id of Object.keys(NPCS)) {
+    if (!isGone(l, id)) continue;
+    const name = (NPCS[id] || {}).name || id;
+    const line = npcLine(id, name);
+    gone.push({
+      id, name,
+      year: line ? line.year : (Number(l.year) || START_YEAR),
+      how: id === 'laozu' ? '死了' : '下山了',
+      line: line ? line.text : '',
+    });
+  }
+  if (l.rival && l.rival.dead) {
+    const line = npcLine(RIVAL_ID, l.rival.name || '周砚');
+    gone.push({
+      id: RIVAL_ID, name: l.rival.name || '周砚',
+      year: Number(l.rival.leftYear) > 0 ? Number(l.rival.leftYear) : (line ? line.year : l.year),
+      how: '死了',
+      line: line ? line.text : '',
+    });
+  }
+  if (l.fate && l.fate.deathYear) {
+    const nm = (personDefOf(state, l.fate.id) || {}).name || '那个人';
+    gone.push({ id: l.fate.id, name: nm, year: Number(l.fate.deathYear), how: '死了', line: '' });
+  }
+  if (l.disciple && l.disciple.alive === false) {
+    gone.push({
+      id: l.disciple.id || 'disciple',
+      name: l.disciple.name || '徒弟',
+      year: Number(l.disciple.leftYear) || l.year,
+      how: '下山了', line: '',
+    });
+  }
+  for (const f of (l.folk || [])) {
+    if (f && f.state === '不在了') {
+      gone.push({ id: f.id, name: f.name || '同行的人', year: Number(f.deadYear) || l.year, how: '死了', line: f.tell || '' });
+    }
+  }
+  const seenGone = new Set();
+  const goneList = gone.filter((g) => {
+    const k = `${g.id}:${g.name}`;
+    if (seenGone.has(k)) return false;
+    seenGone.add(k);
+    return true;
+  });
+  const dead = goneList.filter((g) => g.how === '死了');
+
+  const kindName = (k) => (LEDGER_KINDS[k] || {}).name || '账';
+  const active = (l.ledger || []).slice().sort((a, b) => {
+    const oa = l.year >= a.due ? 0 : 1;
+    const ob = l.year >= b.due ? 0 : 1;
+    return oa - ob || (a.due - b.due) || (a.opened - b.opened);
+  });
+  let ledger = active[0] || null;
+  if (ledger) {
+    ledger = { ...ledger, kindName: kindName(ledger.kind), overdue: l.year >= ledger.due };
+  } else {
+    const lost = Object.values(l.ledgerLost || {}).filter((x) => x && x.name);
+    if (lost.length) {
+      const x = lost[lost.length - 1];
+      const kd = x.kind || 'favor';
+      ledger = {
+        id: 'lost', name: x.name, kind: kd, kindName: kindName(kd), amount: 1,
+        opened: Number(x.year) || l.year, due: Number(x.year) || l.year,
+        note: x.note || '', overdue: true,
+      };
+    }
+  }
+
+  const homeRows = chron.filter((c) => /家书|家里来信|家里的信|压在箱底|没有回去/.test(c.text || ''));
+  const homeLast = homeRows.length ? homeRows[homeRows.length - 1] : null;
+  const homeReturn = Number(l.flags && l.flags.q2_home_return) || 0;
+  const homeMoney = Number(l.flags && l.flags.q2_home_money) || 0;
+  const homeIgnore = !!(l.flags && l.flags.q2_home_ignore);
+  const oi = originInfo(state);
+  let homeLine;
+  if (homeIgnore) homeLine = '家里来信说爹的腿熬不过那个冬天。你把信压在箱底。';
+  else if (homeReturn) homeLine = '你下过一趟山，办了亲事，也送了爹。';
+  else if (homeMoney) homeLine = '家里来信要钱，你寄回去十块灵石，人没回去。';
+  else homeLine = `你 ${l.originAt || START_YEAR} 岁上山，籍贯那一栏再没添过新字。`;
+  const home = {
+    year: homeIgnore ? (homeLast ? homeLast.year : l.year) : (homeReturn || homeMoney || l.originAt || START_YEAR),
+    line: homeLine,
+    originName: oi ? oi.name : '山下',
+    ignore: homeIgnore,
+    returnYear: homeReturn,
+    moneyYear: homeMoney,
+  };
+
+  const evils = chron.filter((c) => c.kind === 'evil');
+  const evil = evils.length ? evils[evils.length - 1] : null;
+  const omens = chron.filter((c) => c.kind === 'omen' && !/心魔问/.test(c.text || ''));
+  const omen = omens.length ? omens[omens.length - 1] : null;
+
+  let person = null;
+  try {
+    const list = personList(state).filter((p) => p && p.seen && !p.gone);
+    if (list.length) {
+      const p = list.slice().sort((a, b) => (b.favor - a.favor) || String(a.id).localeCompare(String(b.id)))[0];
+      const rec = l.people[p.id] || {};
+      const joinYear = Number(rec.joinYear) >= 0 ? Number(rec.joinYear) : (Number(l.originAt) || START_YEAR);
+      const talkYear = Number(rec.talkYear) >= 0 ? Number(rec.talkYear) : joinYear;
+      person = { id: p.id, name: p.name, favor: Number(p.favor) || 0, title: p.title || '', talkYear, since: joinYear };
+    }
+  } catch { /* 人物表异常不影响问心 */ }
+
+  const sw = swordName(state);
+  const swordYear = sw ? (yearOf(new RegExp(sw)) || l.realmAt || l.originAt || START_YEAR) : (l.originAt || START_YEAR);
+  const bag = l.bag || {};
+  const bagN = ['herb', 'blood', 'hide', 'bone', 'pill', 'charm', 'tally', 'jade']
+    .reduce((n, k) => n + (Number(bag[k]) || 0), 0);
+
+  const rv = l.rival || null;
+  const rival = rv && rv.met
+    ? {
+      name: rv.name || '周砚',
+      dead: !!rv.dead,
+      leftYear: Number(rv.leftYear) > 0 ? Number(rv.leftYear) : l.year,
+      lastYear: Number(rv.lastYear) > 0 ? Number(rv.lastYear) : (l.originAt || START_YEAR),
+    }
+    : null;
+
+  const laozu = goneList.find((g) => g.id === 'laozu') || null;
+  const paperYear = yearOf(/烧纸|守台老人|孤峰/);
+  const origin = {
+    name: oi ? oi.name : '山门外',
+    has: !!oi,
+    at: Number(l.originAt) || START_YEAR,
+    line: oi ? oi.line : '你十六岁上山，籍贯那一栏空着。',
+  };
+
+  return {
+    l,
+    year: Number(l.year) || START_YEAR,
+    heartDemon: Number(l.heartDemon) || 0,
+    karma: Number(l.karma) || 0,
+    ledgerCount: (l.ledger || []).length,
+    gone: goneList, dead, ledger, home, evil, omen, person,
+    sword: sw, swordYear, bagN, rival, laozu, paperYear, origin,
+  };
+}
+
+/* 8–12 组随机题。每组都从 ctx 里拿这一世的具体人名 / 年份 / 金额 / 账目。
+   答对（right）固定只减 1 点心魔；答错（wrong）加心魔或折损；mid 是绕开，心魔不动。 */
+export const HEART_QUESTION_GROUPS = [
+  {
+    id: 'debt',
+    build(ctx) {
+      const d = ctx.ledger;
+      if (!d) return null;
+      return {
+        id: 'debt',
+        from: `第 ${d.opened} 年 · ${d.name} · ${d.kindName}${d.amount > 1 ? ` ×${d.amount}` : ''}${d.note ? ` · ${d.note}` : ''}`,
+        q: `第 ${d.opened} 年，${d.name}这笔${d.kindName}记上了账，${d.overdue ? `到第 ${ctx.year} 年还没清` : `写的是第 ${d.due} 年`}。今夜有人站在门外，问你还认不认。`,
+        opts: [
+          hOpt(`认下${d.name}这笔${d.kindName}`, '你在账上按了手印。门外的人没进来，脚步声往台阶下去了。', -1, 0, 1, 'right'),
+          hOpt(`说${d.name}记错了`, `${d.name}的名字在门外停了一会儿，脚步往山下去了。`, 1, 1, 0, 'wrong'),
+          hOpt('把门拴上', '门闩落下去。你在屋里坐到天亮，灯油烧干了。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'dead',
+    build(ctx) {
+      const d = ctx.dead[0];
+      if (!d) return null;
+      const tail = d.id === 'laozu' ? '孤峰下那堆纸没人再烧。' : '山道上少了一个人。';
+      const later = d.year < ctx.year ? `到第 ${ctx.year} 年，你才听见有人叫你。` : '那天夜里，你听见有人叫你。';
+      return {
+        id: 'dead',
+        from: d.line || `第 ${d.year} 年 · ${d.name}不在了。`,
+        q: `第 ${d.year} 年，${d.name}死了。${tail}${later}`,
+        opts: [
+          hOpt('把没说完的话说完', '你对着空处说了半句，后半句咽了回去。窗外风停了。', -1, 0, 1, 'right'),
+          hOpt('说死了就是死了', '你说完这句，屋里静得能听见灯芯响。', 1, 1, 0, 'wrong'),
+          hOpt('转身去忙别的', '你把手里的活计翻了一面，没再接话。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'home',
+    build(ctx) {
+      const h = ctx.home;
+      const later = ctx.year > h.year
+        ? (h.returnYear ? `回山以后到第 ${ctx.year} 年没再回去。` : `到第 ${ctx.year} 年，你没回去过。`)
+        : '';
+      return {
+        id: 'home',
+        from: `${h.originName} · 籍贯那一栏还写着你的名字。`,
+        q: `第 ${h.year} 年，${h.line}${later}`,
+        opts: [
+          hOpt('今年回去一趟', '你下山走了几个月，回来时鞋底磨薄了一层。', -1, 0, 1, 'right'),
+          hOpt('托人带话回去', '话带到了。带话的人回来时没提家里的事。', 0, 1, 0, 'mid'),
+          hOpt('说山上走不开', '你把这句写在纸上，写完没寄。', 1, 1, 0, 'wrong'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'evil',
+    build(ctx) {
+      const e = ctx.evil;
+      if (!e) return null;
+      return {
+        id: 'evil',
+        from: `账上那一行还留着：${e.text}`,
+        q: `第 ${e.year} 年，${String(e.text || '').replace(/[。！？]$/, '')} 这事没有第二个人知道。今夜有人在窗外咳了一声。`,
+        opts: [
+          hOpt('开门认下', '你开了门。门外的人没进来，只把名字记下了。', -1, 0, 1, 'right'),
+          hOpt('说不是自己', '你否认得很顺。那人笑了一下，走了。', 1, 1, 0, 'wrong'),
+          hOpt('关灯装睡', '窗外的影子站到后半夜才走。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'person',
+    build(ctx) {
+      const p = ctx.person;
+      if (!p) return null;
+      const gap = Math.max(0, ctx.year - p.talkYear);
+      const gapTxt = gap > 0 ? `到第 ${ctx.year} 年已经 ${gap} 年。` : '今年才说过。';
+      return {
+        id: 'person',
+        from: `${p.title || '同门'} · 亲疏 ${p.favor}`,
+        q: `${p.name}第 ${p.since} 年就在山上。你上次同${p.name}说话是第 ${p.talkYear} 年，${gapTxt}`,
+        opts: [
+          hOpt(`去敲${p.name}的门`, `门开了。${p.name}让你进屋，桌上茶是凉的。`, -1, 0, 1, 'right'),
+          hOpt(`让${p.name}先来找你`, '你把门虚掩着。到年底也没人敲。', 1, 1, 0, 'wrong'),
+          hOpt('从门前走过去', `你脚步没停。${p.name}在屋里咳了一声。`, 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'sword',
+    build(ctx) {
+      const sw = ctx.sword;
+      const q = sw
+        ? `第 ${ctx.swordYear} 年你从剑冢拔出了${sw}。到第 ${ctx.year} 年，剑鞘上的旧布换过两回。`
+        : `你袋里还剩 ${ctx.bagN} 件东西，第 ${ctx.origin.at} 年带上山的那只旧包袱皮已经磨破。`;
+      const from = sw ? `袋里那柄${sw}还在。` : '袋里没有剑。';
+      const opts = sw
+        ? [
+          hOpt(`把${sw}擦一遍`, '你擦到半夜，布上全是黑。', -1, 0, 1, 'right'),
+          hOpt('挂回墙上', '剑挂回墙上，碰了一下钉子。', 0, 1, 0, 'mid'),
+          hOpt('说它只是一块铁', '剑没响。你把它塞回袋底。', 1, 1, 0, 'wrong'),
+        ]
+        : [
+          hOpt('把东西归整一遍', '你一样一样摆开，又一样一样收回去。', -1, 0, 1, 'right'),
+          hOpt('塞回袋底', '袋口没系紧，夜里响了一声。', 0, 1, 0, 'mid'),
+          hOpt('说都是些破烂', '你把袋口一拢，踢到了床底下。', 1, 1, 0, 'wrong'),
+        ];
+      return { id: 'sword', from, q, opts };
+    },
+  },
+  {
+    id: 'rival',
+    build(ctx) {
+      const r = ctx.rival;
+      if (!r) return null;
+      return {
+        id: 'rival',
+        from: `第 ${ctx.origin.at} 年一起进的山门。`,
+        q: `周砚和你同年上山。第 ${r.leftYear} 年，${r.dead ? '他死在了山上' : '他还在剑冢练剑'}。你们上次说话是第 ${r.lastYear} 年。`,
+        opts: [
+          hOpt('去剑冢找他', '剑冢里只有磨剑声。你站了一会儿，走了。', -1, 0, 1, 'right'),
+          hOpt('说他走他的路', '你把这句话说给空处听。剑冢那边响了一声。', 1, 1, 0, 'wrong'),
+          hOpt('等他自己来', '你等到年底。剑冢那边一直有人磨剑。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'laozu',
+    build(ctx) {
+      const g = ctx.laozu;
+      if (!g) return null;
+      return {
+        id: 'laozu',
+        from: `第 ${g.year} 年 · ${g.line || '守台老人死了。'}`,
+        q: `第 ${g.year} 年，守台老人死了。孤峰下那堆纸没人再烧。${ctx.paperYear ? `你上一次去孤峰是第 ${ctx.paperYear} 年。` : '你一次也没去烧过。'}`,
+        opts: [
+          hOpt('去孤峰烧一张', '纸灰落在石台上，风一吹就散了。', -1, 0, 1, 'right'),
+          hOpt('说山上走不开', '你把纸钱压在箱底，到年底也没动。', 1, 1, 0, 'wrong'),
+          hOpt('托人捎去', '托的人回来说，孤峰上风太大，没点着。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'omen',
+    build(ctx) {
+      const o = ctx.omen;
+      if (!o) return null;
+      return {
+        id: 'omen',
+        from: `账上第 ${o.year} 年那一行。`,
+        q: `第 ${o.year} 年，${String(o.text || '').replace(/[。！？]$/, '')}。到第 ${ctx.year} 年，这事你一直没对人说过。`,
+        opts: [
+          hOpt('去找那个人问清', '你找到他，问了。他愣住，说：你真想知道？', -1, 0, 1, 'right'),
+          hOpt('当没听见', '你把这句从账上翻过去。纸背透出墨印。', 1, 1, 0, 'wrong'),
+          hOpt('记在纸上', '你写了半页，写到一半停了笔。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+  {
+    id: 'origin',
+    build(ctx) {
+      const o = ctx.origin;
+      const tail = ctx.heartDemon ? `心魔 ${ctx.heartDemon} 点还压在胸口。` : '你也没主动捎过话。';
+      const who = o.has ? `以${o.name}的身份` : '没写籍贯';
+      return {
+        id: 'origin',
+        from: o.line,
+        q: `第 ${o.at} 年你${who}上山。到第 ${ctx.year} 年，山下没人来问过你。${tail}`,
+        opts: [
+          hOpt('写封信回去', '你写了半页，托人带下山。', -1, 0, 1, 'right'),
+          hOpt('不写了', '你把笔搁回原处，墨在笔尖上干了。', 1, 1, 0, 'wrong'),
+          hOpt('托人带点东西', '你包了几块灵石，包布没系紧，路上掉了一块。', 0, 1, 0, 'mid'),
+        ],
+      };
+    },
+  },
+];
+
+/** 这一处落点眼下该不该问。破境只看门开没开，大限/离山看死没死、走没走。 */
+export function heartQuestionDue(state, placement) {
+  const l = ensure(state);
+  if (!HEART_PLACEMENTS[placement]) return false;
+  if (l.heartQ[placement]) return false;
+  if (placement === 'break') {
+    if (l.heartQPending.break) return true;
+    if (isDead(state)) return false;
+    return breakGate(state).ok === true;
+  }
+  if (placement === 'death') return isDead(state) && !flagOf(state, 'departed');
+  if (placement === 'leave') return !!flagOf(state, 'departed');
+  return false;
+}
+
+/** 抽这一处的题。已经答过/跳过的落点返回 null；同一次没答完之前重画不换题。 */
+export function heartQuestionFor(state, placement, rng = Math.random) {
+  const l = ensure(state);
+  if (!HEART_PLACEMENTS[placement]) return null;
+  if (l.heartQ[placement]) return null;
+  if (l.heartQPending[placement]) return l.heartQPending[placement];
+  const ctx = heartCtx(state);
+  const used = new Set(l.heartQUsed || []);
+  const built = [];
+  for (const g of HEART_QUESTION_GROUPS) {
+    let q = null;
+    try { q = g.build(ctx, placement); } catch { q = null; }
+    if (q && Array.isArray(q.opts) && q.opts.length === 3) built.push({ g, q });
+  }
+  if (!built.length) return null;
+  const fresh = built.filter((x) => !used.has(x.g.id));
+  const pool = fresh.length ? fresh : built;
+  const raw = typeof rng === 'function' ? Number(rng()) : Math.random();
+  const r = Number.isFinite(raw) ? Math.max(0, Math.min(0.999999, raw)) : 0;
+  const picked = pool[Math.floor(r * pool.length)];
+  const q = {
+    ...picked.q,
+    id: picked.g.id,
+    placement,
+    year: l.year,
+    opts: picked.q.opts.map((o, i) => ({ ...o, id: i })),
+  };
+  l.heartQPending[placement] = q;
+  return q;
+}
+
+/** 选项牌面上写的那行结果。大限/离山已死，折寿落成业，所以按当下局面写。 */
+export function heartEffectText(state, opt) {
+  const l = ensure(state);
+  if (!opt) return '';
+  const deadNow = isDead(state);
+  const dKarma = (Number(opt.dKarma) || 0) + (deadNow ? (Number(opt.dYears) || 0) : 0);
+  const parts = [];
+  if (opt.dHeart) parts.push(`心魔 ${opt.dHeart > 0 ? '+' : '−'}${Math.abs(opt.dHeart)}`);
+  if (dKarma) parts.push(`业 ${dKarma > 0 ? '+' : '−'}${Math.abs(dKarma)}`);
+  if (!deadNow && opt.dYears) parts.push(`寿 −${Math.abs(opt.dYears)} 年`);
+  return parts.join(' · ');
+}
+
+/** 答一题。只动 heartDemon / karma / 寿元三样小数值，不碰 I-03 的 −5%/点算法。 */
+export function heartAnswer(state, placement, optIndex) {
+  const l = ensure(state);
+  if (!HEART_PLACEMENTS[placement]) return { ok: false, code: 'placement', line: '没有这一处问心。' };
+  if (l.heartQ[placement]) return { ok: false, code: 'done', line: '这一问已经答过了。' };
+  const q = l.heartQPending[placement] || heartQuestionFor(state, placement);
+  if (!q) return { ok: false, code: 'no_question', line: '这一问问不出来。' };
+  const i = Math.max(0, Math.min(q.opts.length - 1, Math.floor(Number(optIndex) || 0)));
+  const opt = q.opts[i];
+  const before = {
+    heartDemon: l.heartDemon || 0,
+    karma: l.karma || 0,
+    span: l.span,
+    year: l.year,
+  };
+  const deadNow = l.year >= (l.span || 80);
+  const dHeart = Number(opt.dHeart) || 0;
+  const dYears = Math.max(0, Number(opt.dYears) || 0);
+  const dKarma = (Number(opt.dKarma) || 0) + (deadNow ? dYears : 0);
+  if (dHeart) l.heartDemon = Math.max(0, Math.min(9, Math.round((l.heartDemon || 0) + dHeart)));
+  if (dKarma) l.karma = Math.max(0, (l.karma || 0) + dKarma);
+  if (!deadNow && dYears) l.span = Math.max(l.year + 1, (l.span || 80) - dYears);
+  const after = {
+    heartDemon: l.heartDemon || 0,
+    karma: l.karma || 0,
+    span: l.span,
+    year: l.year,
+  };
+  const parts = [];
+  if (dHeart) parts.push(`心魔 ${dHeart > 0 ? '+' : '−'}${Math.abs(dHeart)}`);
+  if (dKarma) parts.push(`业 ${dKarma > 0 ? '+' : '−'}${Math.abs(dKarma)}`);
+  if (!deadNow && dYears) parts.push(`寿 −${dYears} 年`);
+  const effectText = parts.join(' · ');
+  const rec = {
+    id: q.id,
+    placement,
+    year: l.year,
+    optId: opt.id,
+    optText: opt.t,
+    result: opt.result || 'mid',
+    note: opt.note || '',
+    dHeart: after.heartDemon - before.heartDemon,
+    dKarma: after.karma - before.karma,
+    dYears: after.span - before.span,
+    skipped: false,
+  };
+  l.heartQ[placement] = rec;
+  delete l.heartQPending[placement];
+  if (!Array.isArray(l.heartQUsed)) l.heartQUsed = [];
+  if (!l.heartQUsed.includes(q.id)) l.heartQUsed.push(q.id);
+  if (l.heartQUsed.length > 12) l.heartQUsed = l.heartQUsed.slice(-12);
+  log(state, 'omen', `第 ${l.year} 年，${HEART_PLACEMENTS[placement]}，心魔问起。你答「${opt.t}」${effectText ? `（${effectText}）` : ''}。`);
+  l.choices.push({ y: l.year, id: `heart_${placement}`, title: '心魔三问', t: opt.t, key: 0 });
+  if (l.choices.length > 80) l.choices.splice(0, l.choices.length - 80);
+  l.story.flags[`heart_${placement}`] = l.year;
+  l.story.flags[`heart_${placement}_opt`] = opt.id;
+  l.story.flags[`heart_${placement}_result`] = rec.result;
+  if (placement === 'break') echoNext(state, `第 ${rec.year} 年那问，你还记得：${opt.t}。`);
+  return {
+    ok: true, skipped: false, placement, question: q, option: opt, record: rec,
+    before, after, effectText, line: opt.note,
+  };
+}
+
+/** 跳过：不扣任何东西，但这一处不再追问；记一笔留痕。 */
+export function heartSkip(state, placement) {
+  const l = ensure(state);
+  if (!HEART_PLACEMENTS[placement]) return { ok: false, code: 'placement', line: '没有这一处问心。' };
+  if (l.heartQ[placement]) return { ok: false, code: 'done', line: '这一问已经过去了。' };
+  const q = l.heartQPending[placement] || heartQuestionFor(state, placement);
+  const rec = {
+    id: q ? q.id : '',
+    placement,
+    year: l.year,
+    optId: null,
+    optText: '',
+    result: 'skip',
+    note: '',
+    dHeart: 0,
+    dKarma: 0,
+    dYears: 0,
+    skipped: true,
+  };
+  l.heartQ[placement] = rec;
+  delete l.heartQPending[placement];
+  if (q && q.id) {
+    if (!Array.isArray(l.heartQUsed)) l.heartQUsed = [];
+    if (!l.heartQUsed.includes(q.id)) l.heartQUsed.push(q.id);
+    if (l.heartQUsed.length > 12) l.heartQUsed = l.heartQUsed.slice(-12);
+  }
+  l.choices.push({ y: l.year, id: `heart_${placement}`, title: '心魔三问', t: '先不问', key: 0 });
+  if (l.choices.length > 80) l.choices.splice(0, l.choices.length - 80);
+  l.story.flags[`heart_${placement}`] = l.year;
+  l.story.flags[`heart_${placement}_result`] = 'skip';
+  log(state, 'omen', `第 ${l.year} 年，${HEART_PLACEMENTS[placement]}，心魔问起。你没有答。`);
+  return {
+    ok: true, skipped: true, placement, question: q, record: rec,
+    before: { heartDemon: l.heartDemon || 0, karma: l.karma || 0, span: l.span, year: l.year },
+    after: { heartDemon: l.heartDemon || 0, karma: l.karma || 0, span: l.span, year: l.year },
+    effectText: '', line: '你没答。',
+  };
+}
+
+/** 结局 / 命簿 / 回响可以引用的那一行：这一世三处问心答了什么。 */
+export function heartEchoLine(state) {
+  const l = ensure(state);
+  const rows = [];
+  for (const k of ['break', 'death', 'leave']) {
+    const r = l.heartQ && l.heartQ[k];
+    if (!r) continue;
+    if (r.skipped) rows.push(`${HEART_PLACEMENTS[k]}那问，你没答`);
+    else rows.push(`${HEART_PLACEMENTS[k]}你答「${r.optText}」`);
+  }
+  return rows.length ? `心魔三问：${rows.join('；')}。` : '';
 }
 
 /* ---------------------------- 同行者 / 道侣 / 坐骑 ---------------------------- */
