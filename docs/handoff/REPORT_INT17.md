@@ -193,4 +193,15 @@ firstLedger ≤18 40/40: PASS
 
 ## 8. 推送状态
 
-待推送（见推送后的回填记录）。
+**push 成功**。按约定执行 `git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration`（非 force、不碰 `main`/`assist`；token 仅通过临时 `GIT_ASKPASS` 进程环境提供，未落盘、未进 remote URL / commit message / 报告 / 日志），退出码 0：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   d213ef0..41cb00a  lingxu/integration -> lingxu/integration
+```
+
+- 推送前远端 tip：`d213ef063e28c068b44acbdf7ef698f918ab21d6`（LX-16）
+- 本次推送包含：合流提交 `f8d40a0`（W5-VF3）、`eb38999`（I-07）、报告提交 `41cb00a`
+- `git ls-remote origin refs/heads/lingxu/integration` 核对：`41cb00abb11df5a9acd0a1ad78ce8ac0a605751f`（与本地 HEAD 一致）
+- 日志：`/workspace/LX-INT17/push.log`、`/workspace/LX-INT17/ls-remote-after.txt`
+- 本段为推送后的报告状态回填提交，随分支再次推送（非 force）；最终远端 tip 以 `ls-remote-after.txt` 与本次 `git ls-remote` 输出为准（= 本地 HEAD）。
