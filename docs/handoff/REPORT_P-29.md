@@ -48,4 +48,4 @@ grep -n "^| 72-\|^| 24-\|^| 0-\|^| +48-" docs/packaging/P-29-launch-checklist.md
 37ed10b0ebf48326c3befee8443b57241335590e	refs/heads/deliver/P-29
 ```
 
-- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，最终分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
+- 说明：以上为交付内容提交；本报告回填证据为同分支后续 fast-forward 提交，当前分支 tip 以 `git ls-remote` 当前值为准（无 403，未走 bundle）。
