@@ -136,4 +136,23 @@
 
 ## 6. 推送证据
 
-见文末（提交后回填）。
+- 功能提交（代码 + 截图 + 本报告初稿）：`c16c9ee5948f0b929c0446e884935c26f546128b`
+- 本地 `git rev-parse HEAD`（功能提交时）：`c16c9ee5948f0b929c0446e884935c26f546128b`
+- `git push origin HEAD:refs/heads/deliver/J-01` 原始输出（exit 0）：
+
+```
+remote: 
+remote: Create a pull request for 'deliver/J-01' on GitHub by visiting:        
+remote:      https://github.com/Hangee-AI/xiuxian-assist/pull/new/deliver/J-01        
+remote: 
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      HEAD -> deliver/J-01
+```
+
+- `git ls-remote origin refs/heads/deliver/J-01` 原始输出：
+
+```
+c16c9ee5948f0b929c0446e884935c26f546128b	refs/heads/deliver/J-01
+```
+
+- 说明：随后仅追加一次 docs-only 报告回填提交（§6 证据 + `deliver/J-01/REPORT_J-01.md` 副本）并正常推送；代码内容以 `c16c9ee` 为准，分支最终 HEAD 以 `git ls-remote` 最新输出为准。
