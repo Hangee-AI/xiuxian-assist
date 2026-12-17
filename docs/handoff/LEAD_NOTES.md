@@ -1,4 +1,13 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 0.3.1 上线 + W5 首批合入（2026-12-17 10:58，lead）
+
+- **0.3.1 已上线**（`/` 标题 v0.3.1，`index-BTZe5bSe.js` / `index-CPny9rXW.css`；发布树 `fb93cd5`；镜像 `main`/`assist` = `5701160` 起）。`release-check` 全部通过（clean-dist-hashes 后 33/33）。
+- 合入（20 项，全收，见 `docs/handoff/receipts/R-W5B1-2026-12-17.md`）：LX-INT11（H-07 字体 OFL / 4 张 CC0 贴图 / 开箱音效；4 首存疑 BGM 已移除，BGM 文件 0）；**W5-C1a**（46 张事件卡补写 +13,545 汉字）；**W5-C1b**（42 条链开头 + 56 条最薄心事回响 +4,080 中文）；**I-03 破境试炼**（一屏 3 选 1、失败不清空、`heartDemon` 0..9；`test-breaking` 108 PASS）；**I-04 心魔三问**（破境/大限/离山三落点、三选一+跳过、咬住本世事实；`test-heartdemon` 85 PASS）；P-23..P-31 包装/商店物料；A-19R 审计；K-19W；SYNC-NUMBERS。
+- **节奏新口径（0.3.1）**：40 世中位 = 事件卡 **113** 张 / 字数 **29,827** / 纯读 **66 分钟**（p10 57.8 / p90 77.8）/ 含决策 **81 分钟**（p10 72.1 / p90 93.4）；实读口径 31,912 字 → 71 / 86 分；重复 6/4516 = 0.13%；空档年 0；决策点中位 168。旧「21,876 字 / 49 / 64」作废。数字口径仍 637/265/44/42+46/190/261,185。
+- A-19R 的 2 个 P1 合流收口已核实解决：①H-03 15 张新图已接入（`src/scenes.js:58/72/100/114/135/143` 等）；②J-00 入口已加（`index.html:301-303`）。
+- 测试全绿：breaking 108 / heartdemon 85 / ledger 222 / endings 41 / first-hour 88+WARN1 / actions 75 / alchemy 125 / duel 115 / save 15 / codex 80 / shijing 125 / economy 10 / fates 87 / a22f 3；validate ERROR 0 WARN 2。
+- 下一轮余项：G-11、J-01、I-01、F-05、F-06、G-07、G-08、H-06、H-03/H-04 验证、I-07、E-14..E-16（如未并）、P-21、W5-V 走查；P-23..P-29 里旧节奏数需在下一轮统一为 113/29,827/66/81。A-19R 其余 P2 项留待复验。
+
 ## 0.3.0 全量上线 + 发布踩坑（2026-12-17 09:47，lead）
 
 - 0.3.0 已上线（线上标题 v0.3.0，hash index-CzhXYK_N.js / index-CPny9rXW.css）：`/yujian`（云游 3D 御剑 J-00）、`/shijing`（后山五景 H-05）、`/petal2d`、`/dungeon`、主游戏 0.3.0 全量；`release-check` **33/33 全部通过**。
