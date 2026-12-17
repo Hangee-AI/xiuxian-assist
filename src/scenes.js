@@ -5120,6 +5120,16 @@ function panelTribulation() {
       dao < DAO_GATE ? ` · 还差 ${DAO_GATE - dao} 点` : ''
     }</div>
       <div class="panel-text" style="opacity:.45">你还剩 ${life.yearsLeft(state)} 年。做不完的。</div>
+      ${(() => {
+        const ol = life.endingOutlook(state);
+        if (!ol.pass) return '';
+        return `<div class="end-outlook">
+          <div class="eo-title">结局预判</div>
+          <div class="eo-row"><b>若此刻登台成功</b><span>「${ol.pass.title}」</span></div>
+          <div class="eo-row"><b>若雷没站住</b><span>「${ol.fail ? ol.fail.title : '雷'}」</span></div>
+          <div class="eo-note">方向由 52 岁「山底下有东西」的抉择、账本、业力与邪门道途决定；之后 69 岁守井 →「井」、74–75 岁接灯 →「灯」仍会覆盖它。</div>
+        </div>`;
+      })()}
       <button class="btn ghost" id="trib-mat">在台边捡雷劈过的木头（一年）</button>
       <button class="btn ghost" data-close>收起（Esc）</button>`;
   }
@@ -5175,6 +5185,9 @@ function panelTribulation() {
       ${TRIB.step === 0 && l.lineage && (l.lineage.ending || l.lineage.ledger)
         ? `<div class="panel-text" style="opacity:.5;margin-top:10px">上一世${l.lineage.ending ? `以「${l.lineage.ending.title}」收场` : '没有留下收场'}${l.lineage.ledger ? `，带走 ${l.lineage.ledger.due || 0} 笔账` : ''}。它不计这一世的问心，只在你答第一问时响一声。</div>`
         : ''}
+      ${TRIB.step === 0 && !l.flags.tribStarted
+        ? '<div class="ev-ending-note">答下第一问就算「上过台」：此后寿终不再落「传」结局；未答完三问离开，只会停在未竟。若想留传承，先按 Esc 收起。</div>'
+        : ''}
       <div class="ask-opts">${q.opts
         .map((o, i) => `<button class="btn ${i === 0 ? 'gold' : 'ghost'}" data-ans="${i}">${o.t}${
           o.cost ? `<span style="opacity:.5;font-size:11px;margin-left:10px">${o.cost}</span>` : ''
@@ -5198,6 +5211,16 @@ function panelTribulation() {
       ${qiyun ? '<br><span style="color:#f0d79a">「气运」在身：此劫失败不散功</span>' : ''}
     </div>
     <div class="panel-text" style="opacity:.55">你如今是${rank.name}之身，道行 ${life.daoOf(state)}。登台前，这一世攒下的都算你的底气。</div>
+    ${(() => {
+      const ol = life.endingOutlook(state);
+      if (!ol.pass) return '';
+      return `<div class="end-outlook">
+        <div class="eo-title">结局预判</div>
+        <div class="eo-row"><b>若雷散</b><span>「${ol.pass.title}」</span></div>
+        <div class="eo-row"><b>若雷落</b><span>「${ol.fail ? ol.fail.title : '雷'}」</span></div>
+        <div class="eo-note">若雷散：之后 69 岁守井 →「井」、74–75 岁接灯 →「灯」仍可改写；没还完的账、业力与邪门道途也会把「碑」改判。若雷落：即「雷」（余寿 ≥20 且未用过时可再登一次）。</div>
+      </div>`;
+    })()}
     ${life.alliesOf(state).length ? `<div class="panel-text" style="opacity:.62">台下站着：${life.alliesOf(state).join('、')}。他们没说话，但都在。</div>` : ''}
     ${life.huntOf(state) ? `<div class="panel-text" style="color:#c98b6a;opacity:.85">人群最后面站着一个你不认识的人。他手里拿着那张纸。名单上的那一行，算在你今天要还的东西里。</div>` : ''}
     ${itemList('tribulation')}
@@ -6849,9 +6872,18 @@ function bindSect() {
 /** 选项上能算出来的后果：拿一份存档副本把 fx 真跑一遍，再取前后差值。
     旧版只读 o.eff，可事件卡 592 个选项全是 fx，等于一个 chip 都挂不上；
     现在以预览为主，o.ledger / o.way 这类明写的标记仍保留。 */
-function optChips(o, st) {
+const ENDING_OPTION_CARDS = new Set([
+  's13_truth', 's17_well', 'q2_71_lastwatch', 's19_heir', 'q2_72_heir',
+  'q2_73_lastlight', 's18_last', 'gate',
+]);
+function optChips(o, st, card) {
   const out = [];
   const push = (s) => { if (s && !out.includes(s)) out.push(s); };
+  // G-07：结局抉择先亮结局，再把数值差写在后面——最后一两步不许黑箱。
+  if (card && ENDING_OPTION_CARDS.has(card.id) && st) {
+    const ep = life.endingOptionPreview(st, card, o);
+    if (ep && ep.title) out.unshift(`结局 →「${ep.title}」${ep.note ? ` · ${ep.note}` : ''}`);
+  }
   // 会记账的选择，先把话说明白：这不是当场结算完就没了的买卖
   if (o && o.ledger) push('记一笔账');
   // 只有某条路线才看得见的选项：先让人知道这一条为什么在这儿
@@ -6933,6 +6965,42 @@ function sceneHead(card) {
   const fb = meta.fallback ? ` data-fb="${meta.fallback}"` : '';
   return `<div class="ev-scene"><img src="${meta.thumb}${meta.thumb.includes('?') ? '&' : '?'}v=${ASSET_VER}"${srcset} alt="" loading="lazy" decoding="async"${fb}
     onerror="var f=this.dataset.fb;if(f&&this.src.indexOf(f)<0){this.removeAttribute('srcset');this.src=f+'?v=${ASSET_VER}';}else{this.onerror=null;this.parentNode.remove();}"><span>${SCENES[key].name}</span></div>`;
+}
+
+/* G-07：结局前后的可读提示。只读既有旗标，不改卡面与选项；
+   把「还差哪条线索」「这一选会落哪个结局」「之后还能不能改」写在卡上。 */
+function endingCardNote(card, l) {
+  if (!card) return '';
+  const f = (l.story && l.story.flags) || {};
+  const clue = (k, label) => `${f[k] ? '✓' : '·'} ${label}`;
+  const notes = [];
+  if (card.id === 's07_stele' || card.id === 's11_book' || card.id === 's12_cave') {
+    notes.push(`结局线索「还」：${clue('stele', '剑碑拓字')} ${clue('book', '抄册')} ${clue('cave', '问洞')}`);
+  }
+  if (card.id === 's13_truth') {
+    const ol = life.endingOutlook(state);
+    notes.push(`结局线索「还」：${clue('stele', '剑碑拓字')} ${clue('book', '抄册')} ${clue('cave', '问洞')}（三样齐了才出现「地脉能不能不填」）`);
+    if (ol.pass) notes.push(`这一步定方向：若登台成功 →「${ol.pass.title}」；若没站住 →「${ol.fail ? ol.fail.title : '雷'}」。之后 69 岁守井、74–75 岁接灯仍可改写。`);
+  }
+  if (card.id === 's17_well' || card.id === 'q2_71_lastwatch') {
+    notes.push('选「守下去」→ 结局「井」；此后 74–75 岁的灯仍可把井改成「灯」。');
+  }
+  if (card.id === 'q2_73_lastlight') {
+    notes.push('选「送到孤峰下」→ 结局「灯」；若这一步选了别的，75 岁「最后一夜」还可在留灯给守台老人时改接「灯」。');
+  }
+  if (card.id === 's18_last') {
+    notes.push('选「把最后一盏灯留给守台老人」→ 结局「灯」；这是最后一次改写，之后不会改判。');
+  }
+  if (card.id === 's19_heir' || card.id === 'q2_72_heir') {
+    notes.push((f.tribStarted || state.tribulation)
+      ? '你已上过台：选「写下来」不改判为「传」，只留一句话。'
+      : '选「写下来」→ 结局「传」；前提是从未登台，且有人接着活。');
+  }
+  if (card.id === 'gate') {
+    notes.push('选「走出去」→ 结局「出」，这一世到此为止；「转身回山」→ 门此生不再开。');
+  }
+  if (!notes.length) return '';
+  return `<div class="ev-ending-note">${notes.map((x) => `<div>${x}</div>`).join('')}</div>`;
 }
 
 /* 正文超出一屏时，底部渐隐；滚到底就把渐隐收掉。
@@ -7041,7 +7109,7 @@ function showEventCard(card, done, onCancel) {
   // 每个选项只预览一次：模板里会用到两回（判断有没有 / 拼出来）。
   // 美术验收入的 debug 卡不算账，也不该为此跑九次副本。
   const chips = card.debug ? opts.map(() => []) : opts.map((o) => {
-    const list = optChips(o, state);
+    const list = optChips(o, state, card);
     if (o.duel) list.push('斗法');
     return list;
   });
@@ -7058,6 +7126,7 @@ function showEventCard(card, done, onCancel) {
       <i class="lm-thread" aria-hidden="true"></i>
     </div>` : ''}
     <div class="ev-body lx-card-body">${shot}${bodyHtml}</div>
+    ${endingCardNote(card, lNow)}
     ${card.card === 'path' && card.path !== 'shu'
       ? `<div class="ev-legacy-note">旧法师承：学会后新法成算仍 +${card.path === 'zhen' ? '0%（阵法仍走此门）' : '4%'}，旧方保留可开；新法入口在炼丹房。</div>`
       : ''}
@@ -7951,13 +8020,10 @@ function loop(ts) {
       // 门后：化神、心事尽、道行到（gateInner 只查 life 自己的数据），
       // 命簿也录满四成——门开一次。要不要走出去，到地图上走动时那张卡会问你
       if (!life.flagOf(state, 'gateAsked') && !life.flagOf(state, 'gateClosed')
-        && !life.flagOf(state, 'gateOpen') && life.gateInner(state)) {
-        const t = codex.totals();
-        if (t.got / Math.max(1, t.all) >= life.gateCodexRatio(state)) {
-          life.setFlag(state, 'gateOpen');
-          life.log(state, 'omen', '后山最深处，有什么东西开了。山里没有第二个人听见。');
-          toast('后山深处，有什么东西开了。');
-        }
+        && !life.flagOf(state, 'gateOpen') && life.gateReady(state)) {
+        life.setFlag(state, 'gateOpen');
+        life.log(state, 'omen', '后山最深处，有什么东西开了。山里没有第二个人听见。');
+        toast('后山深处，有什么东西开了。');
       }
       // 回血不在这里手动加：vitals.hpOf() 里的 settleRegen 会按走过的年份结算，再 heal 一次就是双倍
       // 挂机也要有奇遇：沙漏翻过的这一年，照老规矩掷一张卡（45%，隔 2 年必出）。
@@ -9178,9 +9244,25 @@ function fateCodexSection() {
     </details>`;
 }
 
+/* G-07：十二结局图鉴（已见 / 未见 + 这一条的达成路径）。
+   数据只读 codex 已解锁的 endings 与 life.ENDING_GUIDE，不改百册旧册结构。 */
+function endingCodexSection() {
+  const got = life.ENDING_ORDER.filter((k) => codex.unlocked(state, 'endings', k)).length;
+  const cards = life.ENDING_ORDER.map((key) => {
+    const g = life.ENDING_GUIDE[key] || { name: key, path: '' };
+    const seen = codex.unlocked(state, 'endings', key);
+    return `<div class="end-cx-item${seen ? ' on' : ''}">
+      <div class="end-cx-head"><b>${fateEsc(g.name)}</b><span class="end-cx-badge">${seen ? '已见' : '未见'}</span></div>
+      <em>${seen ? fateEsc(g.path) : `线索：${fateEsc(g.path)}`}</em>
+    </div>`;
+  }).join('');
+  return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
+    <div class="end-cx-grid">${cards}</div>`;
+}
+
 function panelCodex() {
   codex.observe(state);
-  return `${codex.panelHtml(state)}${fateCodexSection()}`;
+  return `${codex.panelHtml(state)}${endingCodexSection()}${fateCodexSection()}`;
 }
 
 /* 诊断面板（K-15）：只读本机内存里的错误缓冲，不写存档。 */

@@ -141,7 +141,10 @@ export function applyEff(state, eff = {}) {
   }
   if (eff.learn) {
     const p = eff.learn;
-    const ok = learnPath(state, p, p);
+    // G-07：邪门机缘卡（eff.track==='dark'）拜的是山门外那位「xie」。
+    // 以前 teacher 传成 p，learnPath 会把刚写好的 track:'dark' 覆回 'orth'，
+    // 「魔」结局因此永远走不到；这里按 track 指定师父。
+    const ok = learnPath(state, p, eff.track === 'dark' ? 'xie' : p);
     if (ok) {
       life.log(state, 'deed', `第 ${life.ensure(state).year} 年，你拜入${PATH_NAMES[p] ? PATH_NAMES[p].name : p}门下。`);
     }
