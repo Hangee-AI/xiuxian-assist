@@ -7450,7 +7450,7 @@ export const STORY = [
     ],
   },
   {
-    id: 's06_zhao', at: 28, act: 2, sig: true, scene: 'plaza', art: 'a_01.png', who: '赵阈', goneOk: true,
+    id: 's06_zhao', at: 28, act: 2, sig: true, noStale: true, scene: 'plaza', art: 'a_01.png', who: '赵阈', goneOk: true,
     title: '赵阈不高兴',
     body: (s) => (isGone(ensure(s), 'zhao')
       ? '赵阈赢大比那年，把新剑横在膝盖上，说他们把他的名字记在册子上了。后来他走了，这句话你还记得。'
@@ -7603,7 +7603,8 @@ STORY.push(
   },
   {
     id: 's17_well', at: 69, act: 4, noStale: true, goneOk: true,
-    when: (s) => !!(s.tribulation && s.tribulation.ok) && (ensure(s).realm || 0) >= 1,
+    // 渡劫成功的人到 69 岁都该遇见这口井：境界不够也还有「守下去」这条路（S-06 B 列）。
+    when: (s) => !!(s.tribulation && s.tribulation.ok) && ((ensure(s).realm || 0) >= 1 || ensure(s).year >= 70),
     title: '井口的风',
     body: '后山那口井又开始冒白气了。掌门老了，站在井边要人扶。他没有看你，只说：「今年的名单，还没定。」',
     opts: [
@@ -8102,6 +8103,84 @@ export function endingOf(state, ok) {
   return r;
 }
 
+/* 十二结局的达成路径（只写既有字段/既有卡，给图鉴与结局前提示共用）。 */
+export const ENDING_ORDER = [
+  'stele', 'return', 'push', 'back', 'nameless', 'thunder',
+  'out', 'bound', 'well', 'lamp', 'demon', 'heir',
+];
+export const ENDING_GUIDE = {
+  stele: { name: '碑', path: '渡劫成功 + s13_truth 选「我上去」+ 账本干净' },
+  return: { name: '还', path: 's07 拓碑 + s11 照批注修 + s12 问洞 → s13_truth 选「地脉能不能不填」+ 渡劫成功' },
+  push: { name: '推', path: '见过赵阈（s06）→ s13_truth 选「换一个人上去」+ 渡劫成功' },
+  back: { name: '回', path: 's13_truth 选「我不去」+ 渡劫成功' },
+  nameless: { name: '无名', path: '渡劫成功，但始终没在 s13_truth 定下方向（resolve 未选）' },
+  thunder: { name: '雷', path: '渡劫失败，且再登台的机会已用完或余寿不足 20 年' },
+  out: { name: '出', path: '化神 + 道行 900 + 心事清空 + 图鉴达到门槛；后山门开时走出去' },
+  bound: { name: '账', path: '渡劫成功 + s13_truth 选「我上去」+ 账本不干净（推掉/过期/到期未清）' },
+  well: { name: '井', path: '渡劫成功 → 69 岁「井口的风」或 71 岁「井口无人」选「守下去」' },
+  lamp: { name: '灯', path: '渡劫成功 → 74 岁「最后一盏灯」送孤峰下，或 75 岁「最后一夜」把灯留给守台老人' },
+  demon: { name: '魔', path: '走邪门（丹/符/阵 track=dark）+ 业力 ≥6 + s13_truth 选「我上去」+ 渡劫成功' },
+  heir: { name: '传', path: '从未登台（未答三问）→ 寿终时留下传承（73 岁「写下来」/ 活着徒弟 / 情种生死之交）' },
+};
+
+/* 结局前预判：给渡劫台与最后一两步的卡片看。
+   before  = 还没上台时，若此刻收场会怎样（传 / 未竟 / 空）
+   pass    = 若此刻登台且雷散（按当前 resolve / 账 / 魔 / 井 / 灯）
+   fail    = 若此刻登台且雷落（雷） */
+export function endingOutlook(state) {
+  const l = ensure(state);
+  const f = l.story.flags || {};
+  const wrap = (e, when) => (e && e.key ? { key: e.key, title: e.title, when } : null);
+  if (f.departed) return { stage: 'out', current: wrap(endingOf(state, true), 'departed'), pass: null, fail: null };
+  if (state.tribulation) {
+    const ok = !!state.tribulation.ok;
+    return {
+      stage: ok ? 'passed' : 'failed',
+      current: wrap(endingOf(state, ok), ok ? 'passed' : 'failed'),
+      pass: null,
+      fail: null,
+    };
+  }
+  if (l.flags.tribStarted) return { stage: 'unfinished', current: null, pass: null, fail: null };
+  const h = heirEnding(state);
+  return {
+    stage: h ? 'heir' : 'before',
+    current: h ? { key: h.key, title: h.title, when: 'heir' } : null,
+    pass: wrap(endingOf(state, true), 'pass'),
+    fail: wrap(endingOf(state, false), 'fail'),
+  };
+}
+
+/* 单个选项会把结局推向哪里：只读既有字段；在副本上跑 fx（固定随机、不碰真档）。
+   仅对结局抉择卡返回；没改到结局旗标的选项返回 null，界面就不挂误导性的 chip。 */
+const ENDING_FLAG_KEYS = ['departed', 'resolve', 'well_guard', 'lamp_keeper', 'heir', 'stele', 'book', 'cave'];
+export function endingOptionPreview(state, card, opt) {
+  if (!state || !card || !opt) return null;
+  const after = cloneForPreview(state);
+  if (!after) return null;
+  if (typeof opt.fx === 'function') {
+    const saved = Math.random;
+    let x = PREVIEW_SEEDS[0];
+    Math.random = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+    previewDepth += 1;
+    try { opt.fx(after); } catch { return null; } finally { previewDepth -= 1; Math.random = saved; }
+  }
+  const fa = (after.life && after.life.story && after.life.story.flags) || {};
+  const fb = (state.life && state.life.story && state.life.story.flags) || {};
+  const changed = ENDING_FLAG_KEYS.some((k) => !!fa[k] !== !!fb[k]);
+  if (card.id !== 's13_truth' && !changed) return null;
+  const via = (e, note) => (e && e.key ? { key: e.key, title: e.title, note } : null);
+  if (fa.departed) return via(endingOf(after, true), '离山');
+  if (after.tribulation) {
+    const ok = !!after.tribulation.ok;
+    return via(endingOf(after, ok), ok ? '雷散' : '雷落');
+  }
+  if (after.life && after.life.flags && after.life.flags.tribStarted) return null;
+  const h = heirEnding(after);
+  if (h) return via(h, '未登台');
+  return via(endingOf(after, true), card.id === 's13_truth' ? '若登台成功' : '雷散后');
+}
+
 /* 账没清：推掉过 1 笔、拖过期 1 笔，或到期 2 笔。只读现有字段，不再二次扣数值。 */
 function dirtyOf(state) {
   const l = ensure(state);
@@ -8306,6 +8385,11 @@ export function heirEnding(state) {
    「上过台」用显式 tribStarted：答完三问、没点引雷，也算上过台，不再误判「传」。 */
 export function deathEnding(state) {
   const l = ensure(state);
+  // 门后走出去：与 showDeath 的「出」同源，让 settleDeath / 模拟器也能统一结算这一类。
+  if (l.story && l.story.flags && l.story.flags.departed) {
+    const e = endingOf(state, true);
+    return { kind: 'ending', stepped: false, key: e.key, title: e.title, lines: e.lines };
+  }
   const trib = state.tribulation;
   const stepped = !!(trib || l.flags.tribStarted);
   if (trib) {
@@ -8348,6 +8432,14 @@ export function gateInner(state) {
   return realmIndex(state) >= RANKS.length - 1
     && (l.mind || []).length === 0
     && daoOf(state) >= GATE_DAO;
+}
+
+/* 门后全条件：内层条件 + 旧册图鉴门槛。scenes.js 挂 gateOpen 前查这一处，
+   测试与模拟也能用同一口径验证「出」可达。 */
+export function gateReady(state) {
+  if (!gateInner(state)) return false;
+  const t = codex.totals();
+  return t.got / Math.max(1, t.all) >= gateCodexRatio(state);
 }
 
 export const GATE_CARD = {

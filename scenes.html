@@ -3426,6 +3426,27 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .panel .end-cg { margin: -18px -28px 10px; aspect-ratio: 16 / 7; max-height: 30vh; }
         .lx-final .end-cg { margin: -18px -22px 12px; aspect-ratio: 4 / 5; max-height: 34vh; }
       }
+
+      /* G-07 结局可读性：最后一两步的预判、线索与十二结局图鉴 */
+      .ev-ending-note { margin: 10px 0 4px; padding: 9px 12px; border-left: 2px solid rgba(216,184,119,.55); background: rgba(216,184,119,.07); font-size: 12px; line-height: 1.75; color: rgba(242,223,178,.86); }
+      .end-outlook { margin: 12px 0 6px; padding: 10px 12px; border: 1px solid rgba(216,184,119,.24); border-radius: 6px; background: rgba(216,184,119,.05); }
+      .end-outlook .eo-title { font-family: var(--serif); font-size: 12px; letter-spacing: .18em; color: #f2dfb2; margin-bottom: 6px; }
+      .end-outlook .eo-row { display: flex; gap: 8px; justify-content: space-between; font-size: 12.5px; line-height: 1.8; color: rgba(238,228,206,.86); }
+      .end-outlook .eo-row b { font-weight: 400; opacity: .62; }
+      .end-outlook .eo-note { margin-top: 6px; font-size: 11px; line-height: 1.7; opacity: .55; }
+      .end-cx-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 8px 0 14px; }
+      .end-cx-item { padding: 8px 10px; border: 1px solid rgba(216,184,119,.18); border-radius: 6px; background: rgba(20,24,32,.35); }
+      .end-cx-item.on { border-color: rgba(216,184,119,.48); background: rgba(216,184,119,.09); }
+      .end-cx-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+      .end-cx-head b { font-family: var(--serif); font-size: 15px; letter-spacing: .2em; color: #f2dfb2; font-weight: 400; }
+      .end-cx-badge { font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid rgba(216,184,119,.35); border-radius: 99px; color: rgba(242,223,178,.8); }
+      .end-cx-item:not(.on) .end-cx-badge { opacity: .5; }
+      .end-cx-item em { display: block; font-style: normal; font-size: 11.5px; line-height: 1.65; opacity: .66; }
+      @media (max-width: 640px) {
+        .end-cx-grid { grid-template-columns: 1fr; }
+        .ev-ending-note { font-size: 11.5px; }
+        .end-outlook .eo-row { font-size: 12px; }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
