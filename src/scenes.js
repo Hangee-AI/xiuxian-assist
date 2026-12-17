@@ -589,8 +589,7 @@ function writeGuide(g) {
    底栏与入门不再把新玩家支去藏经阁拜师，学手艺统一由 life.nextStep → 炼丹房。 */
 
 function guideWayDue() {
-  const g = readGuide();
-  if (g.skipped || g.done) return false;
+  // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「满二十岁补择路卡」的规则保底。
   const l = life.ensure(state);
   return !l.way && l.year >= 20;
 }
@@ -612,11 +611,11 @@ function guideSteps() {
       act: () => openPanel('bio', 'self') },
     { k: 'spirit', name: '测灵根', hint: '灵根定五行，后面的路都看它', done: !!state.spirit,
       act: () => openPanel('gate') },
-    { k: 'goal', name: '立下这一世的愿', hint: '这一辈子想求什么', done: !!(l.run && l.run.key), act: null },
+    { k: 'goal', name: '立下这一世的愿', hint: '十八岁那年，在结丹 / 报仇 / 护山 / 寻人里选一项', done: !!(l.run && l.run.key), act: null },
     { k: 'craft', name: '学一门手艺', hint: '丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留）',
       done: paths.length > 0 || didCraft,
       act: () => openPanel('alchemy') },
-    { k: 'ledger', name: '记下第一笔因果', hint: '欠与还，都会写回命簿', done: (l.ledger || []).length > 0,
+    { k: 'ledger', name: '记下第一笔因果', hint: '欠与还都会写回命簿；点「因果」能翻，第一笔多从别人开口开始', done: (l.ledger || []).length > 0,
       act: () => openPanel('ledger') },
     { k: 'fate', name: '遇见命里人', hint: '二十二岁后，有个人会来', done: !!l.fate, act: null },
     { k: 'way', name: '择一条路', hint: '剑 / 丹 / 符 / 体，拿命换一个方向', done: !!l.way,
@@ -654,15 +653,348 @@ function syncGuide() {
   }
 }
 
-/** 首启自动摊开一次「入门」；看过就只留在 HUD 上，不再拦路。 */
+/** 首启只记一次「看过入门」；F-05 起不再自动摊开模态面板，
+    下一步改由 HUD / 窄屏引导条常驻，避免和首小时引导层叠成两层弹窗。 */
 function guideAutoOpen() {
   const g = readGuide();
   if (g.seen) return;
   writeGuide({ ...g, seen: true, at: Date.now() });
   try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch { /* 忽略 */ }
-  setTimeout(() => {
-    if (!panelRoot.classList.contains('open')) openPanel('guide');
-  }, 800);
+  if (typeof syncHud === 'function') syncHud();
+}
+
+/* ------------------------------- F-05 · 首小时引导 -------------------------------
+   规则：同一时间只显示 1 个引导层（浮层 #hour-guide 或面板内一条 .hour-tip）；
+   浮层不挡操作区（卡片 pointer-events:none，只有按钮可点，面板/卡开着就收起）；
+   6 件事各一条一次性提示，关掉或自收后写 localStorage（lingxu.hour.v1），以后不再出现。 */
+const HOUR_KEY = 'lingxu.hour.v1';
+const HOUR_TIPS = {
+  actions: {
+    key: 'actions', title: '六行动',
+    text: '底栏六种年度行动各花一年：静修、游历、访友、营生、探秘境、休养。点开先看这一年能换来什么，再定。',
+  },
+  ledger: {
+    key: 'ledger', title: '因果账',
+    text: '账上每条都写着哪年到期：点「了结」拿问心，点「缓几年」往后推，点「推掉」业 +1、问心 −2%。到期后还有 12 年宽限。',
+  },
+  gift: {
+    key: 'gift', title: '人情 · 送礼',
+    text: '人物页里「赠礼」一年能送 3 回；他喜欢的在送礼区下面写着「喜」，送对亲疏 +6，不收的 −5。「说说话」一年一次，+2。',
+  },
+  break: {
+    key: 'break', title: '破境',
+    text: '道行到 80 就能冲筑基：先闭关 15 年，再选一张牌。稳破 80%，失败损 1 年；有丹选「以药助」加 15–20%；「强行」加 10%，失败损 3 年、心魔 +1。',
+  },
+  alchemy: {
+    key: 'alchemy', title: '丹道',
+    text: '炼丹房「疗伤丹」要 1 株草药，一炉一年：武火成算 86%，文火再加 8% 但品质降一档，失败损料。凑够 2 株可炼「回气丹」。',
+  },
+  yujian: {
+    key: 'yujian', title: '云游',
+    text: '舆图东边「御剑云游」能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。',
+  },
+};
+
+let hourCache = null;
+function readHour() {
+  if (hourCache) return hourCache;
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(HOUR_KEY) || 'null'); } catch { /* 隐私模式忽略 */ }
+  hourCache = {
+    v: 1,
+    done: o && o.done && typeof o.done === 'object' ? { ...o.done } : {},
+    introDone: !!(o && o.introDone),
+    earlyClosed: !!(o && o.earlyClosed),
+  };
+  return hourCache;
+}
+function writeHour(patch) {
+  const h = Object.assign({}, readHour(), patch);
+  hourCache = { v: 1, done: h.done || {}, introDone: !!h.introDone, earlyClosed: !!h.earlyClosed };
+  try {
+    localStorage.setItem(HOUR_KEY, JSON.stringify({
+      v: 1, done: hourCache.done, introDone: hourCache.introDone, earlyClosed: hourCache.earlyClosed,
+    }));
+  } catch { /* 隐私模式忽略 */ }
+}
+function hourDone(key) { return !!readHour().done[key]; }
+function hourMarkDone(key) {
+  const h = readHour();
+  if (h.done[key]) return;
+  writeHour({ done: { ...h.done, [key]: 1 } });
+}
+function resetHour() {
+  hourCache = { v: 1, done: {}, introDone: false, earlyClosed: false };
+  try { localStorage.removeItem(HOUR_KEY); } catch { /* 忽略 */ }
+}
+function hourIsFirstLife() {
+  try { return !life.readRelic(); } catch { return true; }
+}
+function hourMetCount() {
+  const l = life.ensure(state);
+  return Object.keys(l.met || {}).length;
+}
+
+function hourTipHtml(key) {
+  const tip = HOUR_TIPS[key];
+  if (!tip || hourDone(key)) return '';
+  return `<div class="hour-tip" data-hour-tip="${key}">
+    <div class="hour-tip-h"><b>新手指引 · ${tip.title}</b><button type="button" class="hour-tip-x" data-hour-tip-close="${key}" aria-label="关掉这条提示">×</button></div>
+    <div class="hour-tip-t">${tip.text}</div>
+  </div>`;
+}
+
+/* 面板内一次性提示：出现即留在当前面板；点 × 或离开面板后记「已看过」。 */
+function syncPanelHourTips() {
+  if (!panelRoot || !panelRoot.classList.contains('open')) return;
+  panelRoot.querySelectorAll('[data-hour-tip]').forEach((el) => {
+    const btn = el.querySelector('[data-hour-tip-close]');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      sfx('click');
+      hourMarkDone(el.dataset.hourTip);
+      el.remove();
+    });
+  });
+}
+function hourFlushPanelTips() {
+  if (!panelRoot) return;
+  panelRoot.querySelectorAll('[data-hour-tip]').forEach((el) => hourMarkDone(el.dataset.hourTip));
+}
+
+let hourFloatShownKey = '';
+let hourFloatDes = null;
+let hourTipTimer = 0;
+let hourPauseUntil = 0;
+let hourForceTip = '';
+
+function hourModalOpen() {
+  if (!panelRoot || panelRoot.classList.contains('open')) return true;
+  if (document.body.classList.contains('first-run') || document.body.classList.contains('opening')) return true;
+  for (const id of ['fate-pick', 'act-card', 'yujian-return']) {
+    const el = document.getElementById(id);
+    if (el && !el.hidden) return true;
+  }
+  if (typeof cardDuelOpen === 'function' && cardDuelOpen()) return true;
+  if (typeof battleActive === 'function' && battleActive()) return true;
+  return false;
+}
+
+function hourDueFloatTip() {
+  if (hourForceTip) return hourForceTip;
+  if (cur !== 'map') return null;
+  const l = life.ensure(state);
+  const h = readHour();
+  const has = (k) => !h.done[k];
+  const cap = life.daoCap(state);
+  const atCap = cap !== Infinity && life.daoOf(state) >= cap - 1;
+  const ledgerN = typeof life.ledgerSummary === 'function' ? (life.ledgerSummary(state).n || 0) : 0;
+  if (has('actions') && h.introDone && state.spirit) return 'actions';
+  if (has('ledger') && (ledgerN > 0 || l.year >= life.START_YEAR + 2)) return 'ledger';
+  if (has('break') && (atCap || l.year >= life.START_YEAR + 4)) return 'break';
+  if (has('alchemy') && (l.year >= life.START_YEAR + 1 || (l.bag.herb || 0) >= 1)) return 'alchemy';
+  if (has('gift') && (hourMetCount() >= 1 || l.year >= life.START_YEAR + 2)) return 'gift';
+  if (has('yujian') && l.year >= life.START_YEAR + 1) return 'yujian';
+  return null;
+}
+
+function hourDesiredFloat() {
+  const l = life.ensure(state);
+  const h = readHour();
+  if (l.year > life.START_YEAR && !h.introDone) { writeHour({ introDone: true }); h.introDone = true; }
+  if (l.year > life.START_YEAR + 2 && !h.earlyClosed) { writeHour({ earlyClosed: true }); h.earlyClosed = true; }
+  if (hourForceTip) return { mode: 'tip', key: hourForceTip };
+  // 已摆出来的那条提示先让人看完，不因为别的触发条件到了就悄悄换掉。
+  if (hourFloatDes && hourFloatDes.mode === 'tip' && !hourDone(hourFloatDes.key)) return hourFloatDes;
+  // 首世第一年先说清「这是一世的账本」，再让前三年目标条接上，最后才轮到六条一次性提示。
+  if (hourIsFirstLife() && l.year === life.START_YEAR && !h.introDone) return { mode: 'intro', key: 'intro' };
+  if (hourIsFirstLife() && l.year <= life.START_YEAR + 2 && !h.earlyClosed) return { mode: 'early3', key: 'early3' };
+  if (Date.now() >= hourPauseUntil) {
+    const tip = hourDueFloatTip();
+    if (tip) return { mode: 'tip', key: tip };
+  }
+  if (window.innerWidth <= 820) {
+    const g = readGuide();
+    if (!g.skipped) {
+      const step = guideSteps().find((s) => !s.done);
+      if (step) return { mode: 'next', key: 'next:' + step.k };
+    }
+  }
+  return null;
+}
+
+function hourFloatHtml(des) {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (des.mode === 'tip') {
+    const tip = HOUR_TIPS[des.key];
+    if (!tip) return '';
+    return `<div class="hg-card">
+      <div class="hg-head"><span class="hg-kicker">新手指引 · ${esc(tip.title)}</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
+      <div class="hg-text">${esc(tip.text)}</div>
+      <div class="hg-acts"><button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
+    </div>`;
+  }
+  if (des.mode === 'intro') {
+    let cta = '回舆图 · 开始第一年';
+    if (!state.spirit) cta = '去广场 · 测灵根';
+    else if (cur === 'map') {
+      const rec = life.recommendedAction ? life.recommendedAction(state) : null;
+      cta = rec ? (rec.id === 'travel' ? '第一步 · 游历一年' : `第一步 · ${rec.label}`) : '';
+    }
+    return `<div class="hg-card">
+      <div class="hg-head"><span class="hg-kicker">第一世 · 第一年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
+      <div class="hg-text">这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。</div>
+      <div class="hg-acts">${cta ? `<button class="hg-cta" id="hg-cta" type="button">${esc(cta)}</button>` : ''}<button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
+    </div>`;
+  }
+  if (des.mode === 'early3') {
+    return `<div class="hg-card">
+      <div class="hg-head"><span class="hg-kicker">第一段 · 前三年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
+      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年。</div>
+      <div class="hg-acts"><button class="hg-cta" id="hg-cta" type="button">看因果</button><button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
+    </div>`;
+  }
+  if (des.mode === 'next') {
+    const steps = guideSteps();
+    const doneN = steps.filter((s) => s.done).length;
+    const step = steps.find((s) => !s.done);
+    if (!step) return '';
+    return `<div class="hg-card">
+      <div class="hg-next-row">
+        <div><div class="hg-kicker">入门 ${doneN}/${steps.length} · 下一步</div><div class="hg-text">${esc(step.name)}${step.hint ? ` — ${esc(step.hint)}` : ''}</div></div>
+        <button class="hg-next-go" id="hg-cta" type="button">${step.act ? '带我去' : '看入门'}</button>
+      </div>
+    </div>`;
+  }
+  return '';
+}
+
+function positionHourGuide() {
+  const el = document.getElementById('hour-guide');
+  if (!el || el.hidden) return;
+  const vh = window.innerHeight;
+  let bottom = 96;
+  if (cur === 'map') {
+    const dock = document.getElementById('map-dock');
+    if (dock && !dock.hidden) {
+      const dockTop = dock.getBoundingClientRect().top;
+      let base = dockTop;
+      const goal = document.getElementById('life-goal');
+      if (goal && !goal.hidden) {
+        const gr = goal.getBoundingClientRect();
+        if (gr.top > vh * 0.45 && gr.top < dockTop) base = gr.top;
+      }
+      bottom = Math.max(10, Math.round(vh - base + 8));
+    }
+  } else {
+    const nav = document.getElementById('nav');
+    const nr = nav ? nav.getBoundingClientRect() : null;
+    if (nr && nr.width && nr.height) bottom = Math.max(10, Math.round(vh - nr.top + 6));
+  }
+  el.style.bottom = `${bottom}px`;
+}
+
+function dismissHourTip(key) {
+  if (key) hourMarkDone(key);
+  if (hourForceTip === key) hourForceTip = '';
+  clearTimeout(hourTipTimer);
+  hourTipTimer = 0;
+  hourFloatShownKey = '';
+  hourPauseUntil = Date.now() + 800;
+  syncHourGuide();
+  setTimeout(() => { hourPauseUntil = 0; syncHourGuide(); }, 820);
+}
+
+function renderHourFloat(des) {
+  const el = document.getElementById('hour-guide');
+  if (!el) return;
+  const html = hourFloatHtml(des);
+  if (!html) { el.hidden = true; return; }
+  el.innerHTML = html;
+  el.hidden = false;
+  const close = () => {
+    if (des.mode === 'tip') { dismissHourTip(des.key); return; }
+    if (des.mode === 'intro') { writeHour({ introDone: true }); hourFloatShownKey = ''; syncHud(); return; }
+    if (des.mode === 'early3') { writeHour({ earlyClosed: true }); hourFloatShownKey = ''; syncHud(); return; }
+  };
+  el.querySelector('#hg-x')?.addEventListener('click', close);
+  el.querySelector('#hg-ok')?.addEventListener('click', close);
+  el.querySelector('#hg-cta')?.addEventListener('click', () => {
+    if (des.mode === 'tip') { close(); return; }
+    if (des.mode === 'intro') {
+      if (!state.spirit) {
+        writeHour({ introDone: true });
+        hourFloatShownKey = '';
+        syncHud();
+        fogTo('plaza', '宗门广场 · 测灵根', true);
+        setTimeout(() => openPanel('gate'), 1200);
+        return;
+      }
+      if (cur !== 'map') { fogTo('map', '宗门 · 舆图'); return; }
+      const rec = life.recommendedAction ? life.recommendedAction(state) : null;
+      writeHour({ introDone: true });
+      hourFloatShownKey = '';
+      syncHud();
+      if (rec && rec.id) openAnnualAction(rec.id);
+      return;
+    }
+    if (des.mode === 'early3') {
+      writeHour({ earlyClosed: true });
+      hourFloatShownKey = '';
+      syncHud();
+      openPanel('ledger');
+      return;
+    }
+    if (des.mode === 'next') {
+      const step = guideSteps().find((s) => !s.done);
+      if (!step) return;
+      if (step.act) step.act();
+      else openPanel('guide');
+    }
+  });
+  positionHourGuide();
+}
+
+function syncHourGuide() {
+  const el = document.getElementById('hour-guide');
+  if (!el) return;
+  if (hourModalOpen()) {
+    el.hidden = true;
+    clearTimeout(hourTipTimer);
+    hourTipTimer = 0;
+    hourFloatShownKey = '';
+    hourFloatDes = null;
+    return;
+  }
+  const des = hourDesiredFloat();
+  if (!des) {
+    el.hidden = true;
+    clearTimeout(hourTipTimer);
+    hourTipTimer = 0;
+    hourFloatShownKey = '';
+    hourFloatDes = null;
+    return;
+  }
+  const sig = `${des.mode}:${des.key}:${cur}:${state && state.spirit ? 1 : 0}:${window.innerWidth <= 820 ? 'n' : 'w'}`;
+  if (sig !== hourFloatShownKey || el.hidden) {
+    hourFloatShownKey = sig;
+    hourFloatDes = des;
+    renderHourFloat(des);
+  }
+  el.hidden = false;
+  positionHourGuide();
+  if (des.mode === 'tip') {
+    if (!hourTipTimer) {
+      const k = des.key;
+      hourTipTimer = setTimeout(() => dismissHourTip(k), 14000);
+    }
+  } else {
+    clearTimeout(hourTipTimer);
+    hourTipTimer = 0;
+  }
 }
 
 /* 刷新续玩：state 只存数值，这一页看到哪儿另存一条。
@@ -1039,8 +1371,11 @@ function updateLifeGoalBar() {
   const bar = document.getElementById('life-goal');
   if (!bar) return;
   if (typeof life.actGoalInfo !== 'function') { bar.hidden = true; return; }
-  const evOpen = panelRoot.classList.contains('open') && !!panelRoot.querySelector('.ev-panel');
-  const show = !EMBED && (cur === 'map' || evOpen);
+  const panelOpen = panelRoot.classList.contains('open');
+  const evOpen = panelOpen && !!panelRoot.querySelector('.ev-panel');
+  // F-05：普通面板（人物/因果/炼丹/破境）打开时收起目标条，别压在面板和面板内提示上；
+  // 事件卡（.ev-panel）仍按 G-11 口径常驻在页顶。
+  const show = !EMBED && (evOpen || (!panelOpen && cur === 'map'));
   bar.hidden = !show;
   bar.classList.toggle('goal-ev', evOpen);
   // 窄屏舆图：底栏高度随按钮/内容变，把目标条直接放到底栏上方，别压住它
@@ -1117,7 +1452,7 @@ function closeActCard() {
   setTimeout(maybeShowActCard, 140);
 }
 document.getElementById('ac-ok')?.addEventListener('click', closeActCard);
-addEventListener('resize', () => { updateLifeGoalBar(); });
+addEventListener('resize', () => { updateLifeGoalBar(); syncHourGuide(); });
 document.addEventListener('keydown', (e) => {
   if (!actCardOpen) return;
   if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -1241,6 +1576,7 @@ function syncHud() {
   }
   updateLifeGoalBar();
   maybeShowActCard();
+  syncHourGuide();
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -1359,6 +1695,7 @@ function showYearChoice(done) {
       .join('')}</div>
   </div>`;
   panelRoot.classList.add('open');
+  syncHourGuide();
   sfx('card_in');
   panelRoot.querySelectorAll('[data-y]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -1418,6 +1755,7 @@ function openAnnualAction(actionId) {
     <div class="ev-keyhint">数字键 1–${opts.length} 选择 · ↑↓ 移动 · Esc 返回</div>
   </div>`;
   panelRoot.classList.add('open');
+  syncHourGuide();
   sfx('card_in');
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
   btns.forEach((b) => b.addEventListener('click', () => resolveAnnualOption(actionId, b.dataset.aopt)));
@@ -2782,6 +3120,7 @@ function closePanel() {
       save();
     }
   }
+  hourFlushPanelTips();
   if (panelRoot.classList.contains('open')) sfx('close');
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
@@ -2790,6 +3129,7 @@ function closePanel() {
   if (cancel) cancel();
   updateLifeGoalBar();
   maybeShowActCard();
+  syncHourGuide();
   // 嵌在全景页里：面板收起后，把覆盖层也交还给父页（等收起动画走完再报）
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
@@ -2808,6 +3148,7 @@ const darkOpen = () =>
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
 function openPanel(id, arg) {
+  hourFlushPanelTips();
   if (WEAK_BLOCK[id] && vitals.tooWeak(state) && !(arg && arg._raw)) {
     toast(`气血只剩 ${Math.round(vitals.hpRatio(state) * 100)}%：${WEAK_BLOCK[id]}先回口气。`);
     renderVitals();
@@ -2901,6 +3242,8 @@ function openPanel(id, arg) {
   panelRoot.classList.add('open');
   document.addEventListener('keydown', onEsc);
   bindPanel(id, arg);
+  syncPanelHourTips();
+  syncHourGuide();
 }
 
 function gain(id, n) {
@@ -3011,6 +3354,16 @@ function spiritCard(s) {
 
 const FACTIONS = { metal: '金锋一脉', wood: '木灵谷', water: '水镜峰', fire: '离火院', earth: '厚土堂' };
 
+/** 测灵根后的唯一方向提示：跟 life.nextStep 同源，愿未立时只说立愿与可选采药。 */
+function gateNextLine() {
+  const l = life.ensure(state);
+  if (!l.run || !l.run.key) {
+    return '下一步：十八岁那年立愿（结丹 / 报仇 / 护山 / 寻人）；想先备药，就往南去迷雾森林采药。';
+  }
+  const nx = life.nextStep(state);
+  const sub = nx.sub ? `（${nx.sub}）` : '';
+  return `下一步：${nx.label}${sub}。`;
+}
 function panelGate() {
   const l = life.ensure(state);
   const relic = life.readRelic();
@@ -3024,7 +3377,7 @@ function panelGate() {
       <div class="panel-text">石上余温未散，你的根骨已刻在册上。</div>
       ${spiritCard(s)}
       <div class="panel-text" style="opacity:.7">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
-      <div class="panel-text" style="opacity:.5">下一步：往南进迷雾森林。药够了，丹房才开得了炉。</div>
+      <div class="panel-text" style="opacity:.62">${gateNextLine()}</div>
       ${relicLine}
       <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
       ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
@@ -3970,6 +4323,7 @@ function alchPanelHtml(line, opts = {}) {
   return `<div class="alch-panel">
     ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
     <div class="panel-title">${opts.title || cfg.panel}<span>${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span></div>
+    ${hourTipHtml('alchemy')}
     ${body}
   </div>`;
 }
@@ -6677,6 +7031,7 @@ function showDecadeCard(dc, done) {
     <button class="btn gold" id="dec-go">继续走</button>
   </div>`;
   panelRoot.classList.add('open');
+  syncHourGuide();
   document.addEventListener('keydown', onEsc);
   const go = () => {
     panelRoot.classList.remove('open');
@@ -7132,7 +7487,7 @@ function showEventCard(card, done, onCancel) {
       : ''}
     ${fateOpt ? `<div class="ev-fate-note">命格 · ${fateDef ? fateDef.name : ''}：这一页多出一条只有你走得通的抉择。</div>` : ''}
     ${card.ledger ? '<div class="ev-tail ledger-tail">这一选会写回命簿。红线牵到你面前，躲得过今年，躲不过它的日子。</div>' : ''}
-    ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">沙漏从这一年走起：耽搁一分钟，这一世就少一年。</div>' : ''}
+    ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">沙漏在底栏一格一年：读卡时它停着，选完才走。</div>' : ''}
     ${voice ? `<div class="ev-tail">${voice.line}</div>` : ''}
     <div class="ev-opts lx-opts">${opts
       .map((o, i) => `<button class="btn ${o.fate ? 'gold' : i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}${o.fate ? ' fate-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
@@ -7147,6 +7502,7 @@ function showEventCard(card, done, onCancel) {
     }</div>
   </div>`;
   panelRoot.classList.add('open');
+  syncHourGuide();
   markScrollable(panelRoot.querySelector('.ev-body'));
   // 普通奇遇翻一页纸；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
   sfx(card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
@@ -8006,6 +8362,8 @@ function loop(ts) {
   const busy =
     document.hidden ||
     life.isDead(state) ||
+    // 首局身份层 / 第一笔已落：选人起名时沙漏停着，不折寿元（F-05 / A-16 P0-2）。
+    document.body.classList.contains('first-run') ||
     // 剑狱 iframe 开着时舆图也停：否则剑狱里的这一趟会被 drawEvent 抢先结算掉，回山就不再有 UI。
     !!dungeonFrame ||
     !!panelRoot.querySelector('.ev-panel') ||
@@ -8125,6 +8483,7 @@ function _openFirstRun() {
   const layer = document.getElementById('first-run');
   if (!layer) return false;
   document.body.classList.add('first-run');
+  syncHourGuide();
   layer.hidden = false;
   requestAnimationFrame(() => layer.classList.add('on'));
   firstRunPicked = '';
@@ -8196,6 +8555,7 @@ function renderFateOverlay() {
     </div>
   </div>`;
   el.hidden = false;
+  syncHourGuide();
   requestAnimationFrame(() => el.classList.add('on'));
   el.querySelectorAll('[data-fate-pick]').forEach((b) => b.addEventListener('click', () => {
     fatePickSel = b.dataset.fatePick;
@@ -8247,6 +8607,7 @@ function closeFateOverlay(chosen) {
   fatePickCtx = null;
   save();
   syncHud();
+  syncHourGuide();
   if (ctx && typeof ctx.onDone === 'function') ctx.onDone(chosen);
 }
 
@@ -8342,6 +8703,8 @@ function _firstRunToPlaza() {
 
 function _firstRunRelease() {
   document.body.classList.remove('first-run');
+  updateLifeGoalBar();
+  syncHourGuide();
 }
 // 首局两张卡都是「一次只问一件事」：Tab 也只在卡里走，别让焦点漏到被盖住的舆图上
 document.addEventListener('keydown', (e) => {
@@ -8548,6 +8911,25 @@ window.__guide = {
   sync: syncGuide,
   open: () => openPanel('guide'),
   wayDue: guideWayDue,
+};
+window.__hourGuide = {
+  tips: HOUR_TIPS,
+  read: readHour,
+  reset: () => { resetHour(); hourForceTip = ''; hourFloatShownKey = ''; syncHud(); },
+  show: (key) => {
+    if (!HOUR_TIPS[key]) return false;
+    const h = readHour();
+    if (h.done[key]) { const done = { ...h.done }; delete done[key]; writeHour({ done }); }
+    hourForceTip = key;
+    hourPauseUntil = 0;
+    hourFloatShownKey = '';
+    syncHourGuide();
+    return true;
+  },
+  dismiss: dismissHourTip,
+  markDone: hourMarkDone,
+  sync: syncHourGuide,
+  refresh: () => { syncHud(); syncHourGuide(); },
 };
 
 /* ==================================================================
@@ -9353,19 +9735,28 @@ function panelGuide() {
   const g = readGuide();
   const steps = guideSteps();
   const doneN = steps.filter((s) => s.done).length;
-  const stepRows = steps.map((s, i) => `<div class="craft-row guide-step"><div>
+  const firstKeys = ['who', 'spirit', 'goal'];
+  const firstSteps = steps.filter((s) => firstKeys.includes(s.k));
+  const restSteps = steps.filter((s) => !firstKeys.includes(s.k));
+  const firstDone = firstSteps.filter((s) => s.done).length;
+  const restDone = restSteps.filter((s) => s.done).length;
+  const rowOf = (s, i) => `<div class="craft-row guide-step"><div>
       <b>${s.done ? '✓ ' : `${i + 1}. `}${s.name}</b><em>${s.done ? '已经走过' : s.hint}</em>
     </div>${s.done ? '' : s.act
       ? `<button class="btn gold" data-guide-step-act="${s.k}">${s.k === 'way' ? '现在就选' : '带我去'}</button>`
-      : '<span class="panel-text" style="opacity:.42">等它自己来</span>'}</div>`).join('');
-  const guideHead = `<div class="panel-title" style="font-size:16px">首十分钟 · ${doneN}/${steps.length}</div>
-    <div class="panel-text" style="opacity:.72">不用一次做完，也不会拦着你。HUD 上的「入门」一直写着下一步；跳过了可以从这里重新开始。</div>
+      : '<span class="panel-text" style="opacity:.42">等它自己来</span>'}</div>`;
+  const stepRows = firstSteps.map(rowOf).join('');
+  const restRows = restSteps.map((s, i) => rowOf(s, firstSteps.length + i)).join('');
+  const guideHead = `<div class="panel-title" style="font-size:16px">第一段 · 先做这三件 <span style="display:inline;font-size:11px;letter-spacing:.08em;opacity:.6">${firstDone}/3</span></div>
+    <div class="panel-text" style="opacity:.72">不用一次做完，也不会拦着你。桌面上 HUD 的「入门」、窄屏底栏的下一步，一直写着当下该做什么；跳过了可以从这里重新开始。</div>
     ${stepRows}
+    <div class="panel-title" style="font-size:15px;margin-top:16px">这一世 · 随缘的事 <span style="display:inline;font-size:11px;letter-spacing:.08em;opacity:.6">${restDone}/${restSteps.length}</span></div>
+    ${restRows}
     <div class="panel-acts">
       ${g.skipped || g.done
         ? '<button class="btn gold" data-guide-restart="1">重新开始引导</button>'
         : '<button class="btn ghost" data-guide-skip="1">跳过引导</button>'}
-      ${g.done ? '<span class="panel-text" style="opacity:.5;align-self:center">七步都走过了，随时可以回看。</span>' : ''}
+      ${g.done ? '<span class="panel-text" style="opacity:.5;align-self:center">这些事都走过了，随时可以回看。</span>' : ''}
     </div>`;
   return `<div class="panel-title">入门 · 这一世怎么走</div>
     ${guideHead}
@@ -10535,6 +10926,7 @@ function panelPerson(id) {
   }</div>`;
 
   return `
+    ${hourTipHtml('gift')}
     <div class="pp-head">${art}<div style="flex:1;min-width:0">
       <div class="pp-title">${p.met ? p.name : '？？？'}</div>
       <div class="pp-role">${p.met ? `${d.title} · ${d.role}` : '还没打过照面'}</div>
@@ -10718,6 +11110,7 @@ function panelLedger() {
     ? `<div class="panel-text" style="opacity:.62;margin-top:10px">前世账：${pEnd ? `${pEnd.title || pEnd.key}收场` : '收场未记'}${plg ? ` · 带走 ${plg.due || 0} 笔${plg.names && plg.names.length ? `（${plg.names.join('、')}）` : ''}` : ''}${plg && plg.done ? ` · 清过 ${plg.done} 笔` : ''}。只作记认，不计这一世问心。</div>`
     : '';
   return `<div class="panel-title">因果<span>欠、恩、仇、约——到了日子，人和事自己会来</span></div>
+    ${hourTipHtml('ledger')}
     ${panelBanner('keyart-b', 132, '50% 56%')}
     ${viewHtml}
     ${prevLine}
@@ -10925,6 +11318,7 @@ function openHeartQuestion(point, onDone) {
     panelRoot.dataset.pid = 'heartq';
     panelRoot.innerHTML = `<div class="panel wide hq-panel">${heartQHtml(q, result)}</div>`;
     panelRoot.classList.add('open');
+    syncHourGuide();
     bindHeartQ(q, result, onDone, paint);
   };
   paint(null);
@@ -10974,6 +11368,7 @@ function panelBreakthrough() {
       </div>`
     : '';
   const head = `<div class="panel-title">破境 · ${now.name} → ${next.name}</div>
+    ${hourTipHtml('break')}
     <div class="panel-text">修为顶到了这一境的边。先选怎么破，闭关 ${next.cost} 年，外面照样在走。</div>
     <div class="panel-text bt-way" style="opacity:.55;font-size:12px">${wayBreak}</div>
     <div class="four" style="grid-template-columns:repeat(2,1fr)">
