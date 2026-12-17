@@ -1,0 +1,129 @@
+
+== Ⅰ. 数据 / 结构 ==
+PASS Ⅰ-1 对手 ≥12 个 · 16 个
+PASS Ⅰ-2 对手 id 唯一 · got=16
+PASS Ⅰ-3 卡面点名的对手都在表里 · 全在
+PASS Ⅰ-4 每个对手都有名字 / 副题 / 气血 / 攻击 / 套路 / 台词 / 胜负台词 · sect_mate sword_spirit sword_elder grudge_avenger robber bounty_hunter wandering_swordsman blood_cultivator beast_ape mountain_wolf realm_guardian tower_keeper inner_demon tribulation_guardian mirror_self bone_puppet
+PASS Ⅰ-5 每个对手套路都是合法动向
+PASS Ⅰ-6 六种招式 · got=["attack","guard","borrow","charm","pill","retreat"]
+PASS Ⅰ-7 六种招式都有名 / 副题 / 说明
+PASS Ⅰ-8 卡面五类触发点都有对手池
+PASS Ⅰ-9 五行用符都有定义
+PASS Ⅰ-10 回合上限 5 · got=5
+
+== Ⅱ. 状态机：六式 / 回合 / 胜率 / 可复现 ==
+PASS Ⅱ-1 开局第 1 回合 · got=1
+PASS Ⅱ-2 开局双方势 0 · got=0/0
+PASS Ⅱ-3 双方气血满值且 >0
+PASS Ⅱ-4 给出六个招式 · got=6
+PASS Ⅱ-5 符/丹带数量且可用
+PASS Ⅱ-6 拒招提示不含未定义字段
+PASS Ⅱ-7 攻命中扣敌气血 · 137→125
+PASS Ⅱ-8 攻后自己势 +8 · 8
+PASS Ⅱ-9 攻后进入下一回合（或已分胜负）
+PASS Ⅱ-10 返回日志句子
+PASS Ⅱ-11 守加护体 · shield=5
+PASS Ⅱ-12 守后势 +10 · 10
+PASS Ⅱ-13 守有日志
+PASS Ⅱ-14 借势涨势 · 21
+PASS Ⅱ-15 借势后下一剑有标记
+PASS Ⅱ-16 借势后的攻更重 · 18 > 12
+PASS Ⅱ-17 借势后标记被消耗
+PASS Ⅱ-18 用符消耗 1 张
+PASS Ⅱ-19 火符伤敌并点燃 · hp 152→134 burn=true
+PASS Ⅱ-20 没符时用符被拒 · 袋里没有符了。
+PASS Ⅱ-21 没符时按钮不可用
+PASS Ⅱ-22 服丹回血 · 40→69
+PASS Ⅱ-23 服丹消耗 1 颗
+PASS Ⅱ-24 没丹时按钮不可用
+PASS Ⅱ-25 退成功收盘 · flee
+PASS Ⅱ-26 已结束不能再出招
+PASS Ⅱ-27 退失败仍留在场
+PASS Ⅱ-28 退失败散 8 点势 · 0
+PASS Ⅱ-29 打空敌气血判胜 · win
+PASS Ⅱ-30 自己气血见底判负 · lose
+PASS Ⅱ-31 五回合封顶必分胜负 · win after 5 rounds
+PASS Ⅱ-32 不超过 5 回合 · rounds=5
+PASS Ⅱ-33 收场记结束回合 · 5
+PASS Ⅱ-34 胜率在 0–100 · 54
+PASS Ⅱ-35 敌血下降胜率上升 · 54%→75%
+PASS Ⅱ-36 已胜显示 100%
+PASS Ⅱ-37 已负显示 0%
+PASS Ⅱ-38 同种子同结果 · got={"over":"win","hp":85,"foe":0,"round":5,"log":14}
+PASS Ⅱ-39 一局能收场 · win
+
+== Ⅲ. 16 个对手都能打完（无卡死 / 无 NaN） ==
+PASS Ⅲ-1 16 个对手全部收场 · 平均 4.9 回合 · {"win":16,"lose":0,"flee":0}
+PASS Ⅲ-2 认真打（带符丹）大体能稳住 · {"win":16,"lose":0,"flee":0}
+PASS Ⅲ-3 单场回合数在 1–5 · 4.9
+PASS Ⅲ-4 40 场随机对打无卡死 / 无 NaN · 平均 3.3 回合
+PASS Ⅲ-5 乱打会有输有退，不是必胜 · {"win":14,"lose":4,"flee":22}
+
+== Ⅳ. life 落账：奖励 / 伤寿债仇 / 资源扣除 / 老档兼容 ==
+PASS Ⅳ-1 老档无 duel 字段自动补白纸 · {"runs":0,"wins":0,"losses":0,"fled":0,"lastAt":0,"lastFoe":"","seen":{}}
+PASS Ⅳ-2 坏值收回 0 / 对象 · {"runs":0,"wins":0,"losses":0,"fled":0,"lastAt":0,"seen":{},"lastFoe":""}
+PASS Ⅳ-3 档案读到名字 / 灵根 / 天赋
+PASS Ⅳ-4 档案读到符 / 丹（袋 + 有名丹） · 符2 丹3
+PASS Ⅳ-5 档案读到道行 / 剑意 / 境界序号 · dao=5 si=5 r=0
+PASS Ⅳ-6 按 id 开斗法 · got=sword_spirit
+PASS Ⅳ-7 触发点从对手 kind 推出 · got=sword
+PASS Ⅳ-8 按触发点开斗法 · got=tribulation_guardian
+PASS Ⅳ-9 旧事件 foe 翻成新对手 · got=robber/两个劫修
+PASS Ⅳ-10 斗法服丹入账前先扣在 duel 里
+PASS Ⅳ-11 打空收场 · win
+PASS Ⅳ-12 胜场战绩 +1
+PASS Ⅳ-13 胜场进 battle 战绩
+PASS Ⅳ-14 胜场奖励灵石 / 剑意 / 道行 · 灵石3 剑意1 道行5
+PASS Ⅳ-15 服丹扣掉 1 颗 · 0
+PASS Ⅳ-16 一年成本扣到年岁 · 17
+PASS Ⅳ-17 结算返回可读清单 · 丹 −1 / 灵石 +3 / 剑意 +1 / 道行 +5 / 寿元 -1 年
+PASS Ⅳ-18 写进命簿
+PASS Ⅳ-19 同一场重复结账不翻倍 · runs=1 灵石=3
+PASS Ⅳ-20 负场收场 · lose
+PASS Ⅳ-21 负场战绩 +1
+PASS Ⅳ-22 负场落旧伤 · 仇家留下的伤
+PASS Ⅳ-23 负场折寿元年 · 30→31
+PASS Ⅳ-24 负场挂上一笔仇账 · {"id":"duel_grudge_avenger_31_2","kind":"grudge"}
+PASS Ⅳ-25 负场清单有伤与寿元 · 寿元 -1 年 / 仇家留下的伤 / 账本多了一笔
+PASS Ⅳ-26 退场收场 · flee
+PASS Ⅳ-27 退场记 fled 且不记胜负 · {"runs":1,"wins":0,"losses":0,"fled":1,"lastAt":25,"lastFoe":"劫修","seen":{"robber":1}}
+PASS Ⅳ-28 退场按对手收退场费 · 寿元 -1 年
+PASS Ⅳ-29 嵌入事件只记战绩 + 剑意 · 胜1 意1
+PASS Ⅳ-30 嵌入事件不重复发对手奖励 · 灵石0 道行0
+PASS Ⅳ-31 嵌入事件仍返回清单
+PASS Ⅳ-32 有名丹计入可用丹 · 1
+PASS Ⅳ-33 收场后符与有名丹从袋里扣掉 · 符0 丹{}
+PASS Ⅳ-34 仇账回响仍能出卡 · lg_lg_test_grudge_0
+PASS Ⅳ-35 仇账卡多一条斗法选项 · 拔剑了断（斗法）
+PASS Ⅳ-36 斗法选项带胜/负/退三分支
+PASS Ⅳ-37 仇账斗法胜 → 账清 + 业减 · 账0 业1
+PASS Ⅳ-38 仇账斗法负 → 账仍挂着 + 落伤 · 账1 伤1
+
+== Ⅴ. 年度行动触发节拍 ==
+PASS Ⅴ-1 十九岁前不安排斗法 · got=null
+PASS Ⅴ-2 二十岁首世自然触发一次节拍 · {"trigger":"sect","opponentId":"mirror_self","name":"镜中我","title":"旧路 · 镜中人","text":"你照着水，镜里的人比你慢半拍。"}
+PASS Ⅴ-3 剑冢练剑优先给试剑 · {"trigger":"sword","opponentId":"sword_spirit","name":"剑冢剑灵","title":"剑冢试剑","text":"你在剑冢练到日落，碑后有人把剑横过来。"}
+PASS Ⅴ-4 刚打过四年内不再触发 · got=null
+PASS Ⅴ-5 间隔十年后再触发 · {"trigger":"road","opponentId":"robber","name":"劫修","title":"山道 · 拦路","text":"山道窄处，前面那个蹲下系鞋带，后面那个停在你半步之外。"}
+PASS Ⅴ-6 小玩法入口不占本年、不塞斗法
+PASS Ⅴ-7 noDuel 关掉斗法触发
+PASS Ⅴ-8 真实行动结算会带出 duel 触发 · mirror_self
+PASS Ⅴ-9 触发文案写清场合 · 旧路 · 镜中人：你照着水，镜里的人比你慢半拍。
+
+== Ⅵ. 首世自然模拟（只用 G-01 年度行动 + drawEvent） ==
+PASS Ⅵ 首世 seed 9001 自然遇到 ≥2 次斗法 · 6 场 · 对手 sect_mate、robber、beast_ape、inner_demon · 年岁 20,30,40,50,60,70 · 结局 {"win":5,"lose":1,"flee":0}
+PASS Ⅵ 首世 seed 9001 无异常 · clean
+PASS Ⅵ 首世 seed 9138 自然遇到 ≥2 次斗法 · 7 场 · 对手 beast_ape、sect_mate、grudge_avenger · 年岁 21,31,43,53,63 · 结局 {"win":5,"lose":2,"flee":0}
+PASS Ⅵ 首世 seed 9138 无异常 · clean
+PASS Ⅵ 首世 seed 9275 自然遇到 ≥2 次斗法 · 6 场 · 对手 beast_ape、robber、inner_demon、bounty_hunter · 年岁 20,31,41,52,62,72 · 结局 {"win":5,"lose":1,"flee":0}
+PASS Ⅵ 首世 seed 9275 无异常 · clean
+PASS Ⅵ 首世 seed 9412 自然遇到 ≥2 次斗法 · 8 场 · 对手 sect_mate、robber、beast_ape、bounty_hunter、inner_demon · 年岁 20,24,28,39,49,59,69,80 · 结局 {"win":8,"lose":0,"flee":0}
+PASS Ⅵ 首世 seed 9412 无异常 · clean
+PASS Ⅵ 首世 seed 9549 自然遇到 ≥2 次斗法 · 7 场 · 对手 sect_mate、inner_demon、beast_ape、bounty_hunter · 年岁 20,30,40,50,60,64,77 · 结局 {"win":4,"lose":3,"flee":0}
+PASS Ⅵ 首世 seed 9549 无异常 · clean
+PASS Ⅵ-1 五个种子都 ≥2 场 · 最少 6 场
+PASS Ⅵ-2 单场回合数在 1–5 · 均 4.7 回合（34 场）
+PASS Ⅵ-3 首世斗法有胜有负或能收场 · 胜27 负7
+PASS Ⅵ-4 首世见过的对手种类 ≥2 · sect_mate、robber、beast_ape、inner_demon、grudge_avenger、bounty_hunter
+
+===== 115 PASS / 0 FAIL =====

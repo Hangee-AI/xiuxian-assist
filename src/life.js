@@ -909,10 +909,10 @@ export const lingshiOf = (state) => ensure(state).lingshi || 0;
 
 /* 洞府维护（后期灵石出口）：不是自动扣钱，是玩家自己选的长期投入。
  * 疏浚灵脉 → 寿元 +1；每次维护比上一次贵一点，越修越知道钱花在哪。 */
-export const CAVE_KEEP_BASE = 60;
+export const CAVE_KEEP_BASE = 20;
 export function caveKeepCost(state) {
   const l = ensure(state);
-  return CAVE_KEEP_BASE + 40 * (l.caveKeep || 0) + 4 * (l.realm || 0);
+  return CAVE_KEEP_BASE + 10 * (l.caveKeep || 0) + 4 * (l.realm || 0);
 }
 export function maintainCave(state) {
   const l = ensure(state);
@@ -8398,21 +8398,22 @@ export const DIFFICULTIES = [
 export const diffOf = (state) => DIFFICULTIES.find((d) => d.k === ensure(state).difficulty) || DIFFICULTIES[1];
 
 /* dao 是这一重境界的「根基门槛」：道行不到，闭不开这一关。
-   寿元数字不动：二百、五百、九百、千五，是这一世真能活到的岁数。
-   修为高了，改的是「光阴」——见下面 YEAR_FLOW。 */
+   寿元每境只多给一百二十年：八十、二百、三百二、四百四、五百六。
+   破境仍延寿（活得久是正反馈），但原 +120/+300/+400/+600 的增量压平，
+   越往后相对收益越薄；光阴倍率也随之上去——见下面 YEAR_FLOW。 */
 export const REALMS = [
   { name: '练气', span: 80, cost: 0, risk: 0, dao: 0, tier: '外层', note: '寿八十，够走完一甲子。' },
   { name: '筑基', span: 200, cost: 15, risk: 0.12, dao: 80, tier: '中层', note: '寿二百，能等第二轮潮汐。' },
-  { name: '金丹', span: 500, cost: 30, risk: 0.20, dao: 180, tier: '内层', note: '寿五百，同辈多已作古。' },
-  { name: '元婴', span: 900, cost: 50, risk: 0.28, dao: 380, tier: '深处', note: '寿九百，山门换了三回人。' },
-  { name: '化神', span: 1500, cost: 80, risk: 0.35, dao: 560, tier: '门后', note: '寿千五，认得你的人都没了。' },
+  { name: '金丹', span: 320, cost: 30, risk: 0.20, dao: 180, tier: '内层', note: '寿三百二，同辈多已作古。' },
+  { name: '元婴', span: 440, cost: 50, risk: 0.28, dao: 380, tier: '深处', note: '寿四百四，山门换了三回人。' },
+  { name: '化神', span: 560, cost: 80, risk: 0.35, dao: 560, tier: '门后', note: '寿五百六，认得你的人都没了。' },
 ];
 
 /* 光阴：破境不削寿元，削的是「过日子」的时间。
  * 境界越高，一晃越是几年：沙漏、奇遇、跑腿、出门往返都按这一境的倍数流逝
  * （统一在 spend() 里乘）。破境闭关、洞府闭关这类按修行年数计价的事不叠这一层——
  * 想在深境攒道行，就得真的去闭关，而不是靠闲逛撞奇遇。
- * 「寿千五」仍是「寿千五」，但它不再等于一千五百次抉择；
+ * 「寿五百六」仍是「寿五百六」，但它不再等于五百六十次抉择；
  * 后面几境要的道行更多（380 / 560），奇遇却更费年头，这才是修为的代价。 */
 export const YEAR_FLOW = [1, 2, 3, 4, 5];
 export const yearFlowOf = (state) => YEAR_FLOW[realmIndex(state)] || 1;

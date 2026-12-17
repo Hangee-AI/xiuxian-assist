@@ -108,8 +108,8 @@ export function sell(state, id) {
 
 /* 柜底那几卷残本：阁子不摆在架上，问一句才拿。
  * 一卷换一悟，卷与卷不一样，价一卷比一卷贵——悟是能折成道行的，阁子不傻。 */
-export const JUAN_BASE = 24;
-export const JUAN_STEP = 16;
+export const JUAN_BASE = 16;
+export const JUAN_STEP = 8;
 export function juanPrice(state) {
   const l = ensure(state);
   return JUAN_BASE + JUAN_STEP * (l.juan || 0);
