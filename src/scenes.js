@@ -35,6 +35,10 @@ import { claimOuterReward, readOuterReward, WEEKLY_CAP } from './reward/index.js
 import { claimPetalReward, petalRewardSummary, petalEggProgress } from './petalReward.js';
 import { LEGAL_CONFIG } from './legal-config.js';
 import { legalSettingsHtml } from './legal.js';
+import {
+  readYujianSave, writeYujianSave, computeYujianClaim, commitYujianClaim,
+  yujianProgress, YUJIAN_LABELS, YUJIAN_ROUTE_NAMES,
+} from './yujian-bridge.js';
 
 /* 4399 这类 2D 平台上只发主游戏 + 剑狱，3D 后山/心渊不带。
    scripts/build-4399.mjs 会在生成的 scenes.html 里、加载模块前写
@@ -129,6 +133,7 @@ const SCENES = {
       { x: 60, y: 66, label: '宗门百宝阁', act: 'shop', plaque: true },
       { x: 15, y: 26, label: '符山 · 朱砂崖', act: 'fu', plaque: true },
       { x: 84, y: 40, label: '阵眼 · 旧阵窟', act: 'zhen', plaque: true },
+      { x: 92, y: 58, label: '御剑云游', act: 'yujian', plaque: true },
     ],
   },
   plaza: {
@@ -774,6 +779,10 @@ document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
   save();
   location.href = './shijing.html?from=scenes';
+});
+document.getElementById('btn-yujian')?.addEventListener('click', () => {
+  sfx('click');
+  openYujian('more');
 });
 document.getElementById('btn-codex')?.addEventListener('click', () => openPanel('codex'));
 document.getElementById('btn-achievements')?.addEventListener('click', () => openPanel('achievements'));
@@ -2458,6 +2467,11 @@ function onSpot(s, noFate) {
   // 后山三界门径：从这里直接进 3D 枢纽，不必先绕进秘境面板
   if (s.act === 'backhill') {
     openBackhill(true);
+    return;
+  }
+  // J-01 御剑云游：舆图上的明确入口；落地后把见闻与奖励带回主游戏。
+  if (s.act === 'yujian') {
+    openYujian('scenes');
     return;
   }
   // 后山：甲子开窗时，潮汐与宗门常设试炼是两条路；窗闭着只走得成后者
@@ -4288,6 +4302,10 @@ function panelRealm() {
   /* G-04 后山秘境寻物：入山几次、带回过什么，摆在秘境面板上；信物可带回这里换宝。 */
   const shj = life.shijingSummary(state);
   const shjLine = `后山秘境寻物：入山 ${shj.runs} 次${shj.cleared ? ` · 三信物齐 ${shj.cleared}` : ''} · 身上信物 ${l.bag.tally || 0}/3 · 长明灯 ${shj.lamps} · 心魔破 ${shj.demons} · 拾剑 ${shj.swords}${shj.active ? ' · 上一趟尚未收束' : ''}`;
+  /* J-01 御剑云游：三区与见闻进度都从 lingxu.yujian.v1 读，不进主档字段。 */
+  const yj = yujianProgress(readYujianSave());
+  const yjRoutes = yj.routes.map((r) => YUJIAN_ROUTE_NAMES[r] || r).join(' · ');
+  const yjLine = `御剑云游：见闻 ${yj.seenCount}/6 · 已飞 ${yj.routeCount}/3 区${yjRoutes ? `（${yjRoutes}）` : ''} · ${yj.pending ? '有落地奖励待领' : (yj.cgShown ? '落地过' : '尚未落地')}`;
   const title = `秘境 · ${life.realmName(state)}${state.done.realm ? ' · 再进一次' : ''}`;
   /* 后山四处试炼不是四个外挂小游戏：它们留下的印记会折进这一世的战力。
      这里把账摊开——练了什么、折了多少，玩家才知道回去练值不值。 */
@@ -4337,6 +4355,7 @@ function panelRealm() {
     </div>
     <div class="realm-links">
       <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
+      <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻（带回奖励）</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
       <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
@@ -4345,6 +4364,7 @@ function panelRealm() {
     </div>
     ${itemList('realm')}
     <div class="panel-text" style="opacity:.5;font-size:12px">${shjLine}</div>
+    <div class="panel-text" style="opacity:.5;font-size:12px">${yjLine}</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">每周最多带回灵石 ${WEEKLY_CAP.lingshi} · 悟 ${WEEKLY_CAP.wu}；本周已带回 灵石 ${aw.earnedLingshi} · 悟 ${aw.earnedWu}。</div>
     ${dungeonReady === false && petalReady === false ? '' : `<details class="bio-fold realm-appendix" id="realm-appendix">
       <summary><b>附录</b><span>剑狱残卷 · 风回原 2D（不在主线）</span><i>展开</i></summary>
@@ -4532,6 +4552,94 @@ function openBackhill(fromScene = false) {
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
   if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
   location.href = './shijing.html?from=scenes';
+}
+
+/* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
+ * 只写 sessionStorage 与 lingxu.yujian.v1（云游页写），不碰主存档字段。 */
+function openYujian(from = 'scenes') {
+  save();
+  try {
+    sessionStorage.setItem('lingxu.yujian.from', from);
+    sessionStorage.setItem('lingxu.yujian.return', location.pathname + location.search + location.hash);
+  } catch { /* 隐私模式忽略 */ }
+  const href = `./yujian.html?from=${encodeURIComponent(from)}`;
+  if (EMBED) {
+    try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
+    return;
+  }
+  location.href = href;
+}
+
+/* J-01 · 云游落地归来：读 lingxu.yujian.v1 的待领记录，按新见闻折成奖励，
+ * 走主游戏正常入口（灵石/道行/悟/编年史），不新增也不改写主档既有字段语义。 */
+function tryClaimYujianReturn() {
+  const yj = readYujianSave();
+  const claim = computeYujianClaim(yj);
+  if (!claim) return null;
+  const l = life.ensure(state);
+  let gotLingshi = 0;
+  let gotMerit = 0;
+  let gotWu = 0;
+  const labels = claim.fresh.map((id) => YUJIAN_LABELS[id] || id);
+  if (claim.fresh.length) {
+    if (claim.lingshi) gotLingshi = life.addLingshi(state, claim.lingshi);
+    if (claim.merit) gotMerit = life.gainMerit(state, claim.merit);
+    if (claim.wu) {
+      l.wu = (Number(l.wu) || 0) + claim.wu;
+      gotWu = claim.wu;
+    }
+    const bits = [];
+    if (gotLingshi) bits.push(`灵石 +${gotLingshi}`);
+    if (gotMerit) bits.push(`道行 +${gotMerit}`);
+    if (gotWu) bits.push(`悟 +${gotWu}`);
+    life.log(
+      state,
+      'deed',
+      `第 ${l.year} 年，你御剑云游归来，带回见闻「${labels.join('、')}」（${claim.seenCount}/6）${bits.length ? `，${bits.join('、')}` : ''}。`,
+    );
+  }
+  const next = commitYujianClaim(yj, claim);
+  writeYujianSave(next);
+  save();
+  syncHud();
+  return { ...claim, labels, gotLingshi, gotMerit, gotWu };
+}
+
+function showYujianReturn(info) {
+  const el = document.getElementById('yujian-return');
+  const escHtml = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (!el) {
+    if (info.labels.length) toast(`云游归来 · 见闻 ${info.labels.join('、')} · 已入游历账`);
+    return;
+  }
+  const body = document.getElementById('yr-body');
+  const routes = (info.routes || []).map((r) => YUJIAN_ROUTE_NAMES[r] || r).filter(Boolean);
+  const rewards = [];
+  if (info.gotLingshi) rewards.push(`灵石 +${info.gotLingshi}`);
+  if (info.gotMerit) rewards.push(`道行 +${info.gotMerit}`);
+  if (info.gotWu) rewards.push(`悟 +${info.gotWu}`);
+  if (body) {
+    body.innerHTML = `
+      <p class="yr-line">${info.labels.length ? `新录见闻：<b>${info.labels.map(escHtml).join('、')}</b>` : '这一程没有新的见闻。'}</p>
+      <p class="yr-line yr-dim">见闻册 ${info.seenCount}/6${routes.length ? ` · 已飞 ${routes.join(' · ')}` : ''}${info.broken ? ` · 破 ${info.broken}` : ''}</p>
+      <p class="yr-line yr-reward">${rewards.length ? `已入游历账：${rewards.join(' · ')}` : '未见新事，账上未添。'}</p>
+      <p class="yr-line yr-dim">这一笔已记进本世命簿，可在「因果 / 命簿」里翻到。</p>`;
+  }
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+  const close = () => {
+    el.classList.remove('show');
+    setTimeout(() => { el.hidden = true; }, 220);
+  };
+  const btn = document.getElementById('yr-close');
+  if (btn) btn.addEventListener('click', close, { once: true });
+  el.addEventListener('click', (e) => { if (e.target === el) close(); }, { once: true });
+}
+
+function claimYujianReturnOnBoot() {
+  const info = tryClaimYujianReturn();
+  if (info) setTimeout(() => showYujianReturn(info), 420);
+  return info;
 }
 
 /* 2D 剑狱不是另开一页：在同一页上盖一层 iframe。
@@ -4728,6 +4836,14 @@ function bindRealm() {
     shijingBtn.addEventListener('click', () => {
       save();
       location.href = './shijing.html?from=realm';
+    });
+  }
+  // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
+  const yujianBtn = document.getElementById('realm-yujian');
+  if (yujianBtn) {
+    yujianBtn.addEventListener('click', () => {
+      closePanel();
+      openYujian('realm');
     });
   }
   const tributeBtn = document.getElementById('realm-tribute');
@@ -7782,6 +7898,8 @@ const bootScene =
 const panelScene = qsPanelEarly && SCENES[qsPanelEarly] ? qsPanelEarly : 'map';
 const startId = qsStart || (qsPanelEarly ? panelScene : '') || bootScene || location.hash.replace('#', '');
 renderScene(SCENES[startId] ? startId : 'gate', !!qsPanelEarly);
+/* J-01：从云游落地回来（或从后山转回）时，把待领见闻与奖励结进这一世。 */
+setTimeout(() => { claimYujianReturnOnBoot(); }, 0);
 if (bootCard) {
   const found = [...(life.EVENTS || []), ...(life.STORY || [])].find((e) => e && e.id === bootCard);
   if (found) setTimeout(() => showEventCard(found), 520);
@@ -11015,7 +11133,7 @@ subscribeAudioSettings(() => {
 /* 整页跳场景前把进度落一次盘，回来接着放而不是从头。 */
 window.addEventListener('pagehide', () => { try { bgm.savePosition(); } catch { /* ignore */ } });
 // 心渊在新标签页里，关掉/切回来时领一次；没有挂账就是空操作
-window.addEventListener('focus', () => claimAbyssReward());
+window.addEventListener('focus', () => { claimAbyssReward(); claimYujianReturnOnBoot(); });
 
 /* 后山小游戏是同一份存档的另一个页面：它写进 localStorage 后，
    还开着的主页面必须把内存里的 state 换成磁盘上的新账，

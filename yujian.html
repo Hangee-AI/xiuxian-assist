@@ -280,6 +280,15 @@
   }
   .cg-hint { position: absolute; bottom: 34px; left: 0; right: 0; z-index: 4; text-align: center; font-size: 11.5px; letter-spacing: .28em; color: rgba(232,220,196,.72); animation: cgPulse 2s ease-in-out infinite; }
   @keyframes cgPulse { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+  .cg-actions { position: relative; z-index: 4; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .cg-btn {
+    min-height: 44px; padding: 10px 20px; border-radius: 5px; cursor: pointer;
+    background: rgba(8,12,18,.66); border: 1px solid rgba(201,168,106,.5); color: #f2e6c9;
+    font-size: 13px; letter-spacing: .14em;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .cg-btn.primary { background: rgba(201,168,106,.22); border-color: rgba(240,215,154,.86); color: #fff3d6; }
+  .cg-btn:hover { border-color: var(--gold-hi); color: #fff8e8; }
 
   /* ---------------- 加载遮罩 ---------------- */
   #loading {
@@ -291,6 +300,34 @@
   #loading .ld-title { font-size: 30px; letter-spacing: .32em; color: #f3e9d2; text-indent: .32em; }
   #loading .ld-sub { font-size: 11.5px; letter-spacing: .4em; color: var(--gold); text-indent: .4em; }
   #loading.error { color: #e6b3a7; font-size: 14px; letter-spacing: .08em; padding: 24px; text-align: center; }
+  .ld-error-msg { line-height: 1.8; }
+  .ld-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .ld-links a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 88px;
+    padding: 8px 14px; border-radius: 5px; border: 1px solid rgba(201,168,106,.45);
+    color: #f2e6c9; text-decoration: none; font-size: 12px; letter-spacing: .12em;
+    background: rgba(8,12,18,.55);
+  }
+  .ld-links a:hover { border-color: var(--gold-hi); color: #fff6e0; }
+
+  /* ---------------- 触控移动（390 无键盘也能前进） ---------------- */
+  #touch-pad {
+    display: none; position: fixed; left: 10px; bottom: 122px; z-index: 26;
+    flex-direction: column; gap: 6px; width: 156px;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  #touch-pad .tp-row { display: flex; gap: 6px; }
+  #touch-pad .tp-btn {
+    flex: 1 1 0; min-height: 44px; min-width: 44px; padding: 6px 4px; border-radius: 6px;
+    background: rgba(8,12,18,.68); border: 1px solid rgba(201,168,106,.4); color: #eadfc6;
+    font-size: 11.5px; letter-spacing: .04em; line-height: 1.1; cursor: pointer;
+    touch-action: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  #touch-pad .tp-btn.on { background: rgba(201,168,106,.26); border-color: rgba(240,215,154,.88); color: #fff3d6; }
+  #touch-pad .tp-main { flex: 1.4 1 0; font-size: 12.5px; }
+  @media (max-width: 760px), (pointer: coarse) {
+    #touch-pad { display: flex; }
+  }
 
   /* ---------------- 响应式（390×844 可操作、无横向滚动） ---------------- */
   @media (max-width: 760px) {
@@ -317,7 +354,7 @@
     .sk .sk-name { font-size: 9.5px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .sk.need .sk-name::after { content: ""; }
     .sk .sk-cd { font-size: 12px; }
-    #prompt { bottom: 148px; min-height: 44px; font-size: 11.5px; padding: 8px 12px; }
+    #prompt { bottom: 236px; min-height: 44px; font-size: 11.5px; padding: 8px 12px; }
     .j-close { min-height: 44px; min-width: 44px; }
     #toast { top: 84px; font-size: 11px; padding: 7px 12px; }
     #card { top: 156px; padding: 14px 16px; }
@@ -381,7 +418,7 @@
       <span class="hk">Space/C</span>升降 <span class="hk">拖动</span>转头 <span class="hk">1-5</span>术法
       <span class="hk">左键</span>九剑 <span class="hk">右键</span>斩空诀 <span class="hk">E</span>交互 <span class="hk">J</span>见闻册 <span class="hk">V</span>第一人称
     </span>
-    <span class="hint-m">拖动转向 · 点下方技能 · 靠近光点/落点后点提示</span>
+    <span class="hint-m">左下按钮前进/转向/升降/冲刺 · 拖动转头 · 点下方技能 · 靠近光点/落点后点提示</span>
   </div>
   <div id="skillbar">
     <div class="energy-wrap">
@@ -414,14 +451,38 @@
     <div class="cg-line"></div>
     <p class="cg-verse">云退三界门外，苔色上阶。<br />塔灯未熄，剑声在深处。</p>
     <div class="cg-seal">灵墟</div>
+    <div class="cg-actions">
+      <button class="cg-btn primary" id="cg-return" type="button">带见闻回宗门</button>
+      <button class="cg-btn" id="cg-shijing" type="button">入后山秘境</button>
+    </div>
   </div>
-  <div class="cg-hint">任意键 / 点击 进入</div>
+  <div class="cg-hint">任意键 / 点击 · 带见闻回主游戏</div>
+</div>
+
+<div id="touch-pad" aria-label="触控移动">
+  <div class="tp-row">
+    <button class="tp-btn" type="button" data-touch="left" aria-label="左转">◀ 左</button>
+    <button class="tp-btn tp-main" type="button" data-touch="fwd" aria-label="前进">▲ 前进</button>
+    <button class="tp-btn" type="button" data-touch="right" aria-label="右转">右 ▶</button>
+  </div>
+  <div class="tp-row">
+    <button class="tp-btn" type="button" data-touch="up" aria-label="上升">升</button>
+    <button class="tp-btn" type="button" data-touch="sprint" aria-label="风雷冲刺">冲刺</button>
+    <button class="tp-btn" type="button" data-touch="down" aria-label="下降">降</button>
+  </div>
 </div>
 
 <div id="loading">
   <div class="ld-title">灵墟 · 云游</div>
   <div class="ld-sub">御剑入山</div>
+  <div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>
 </div>
+<noscript>
+  <div style="position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 42%, #14222c 0%, #080d13 68%);color:#d9cba8;font-family:serif;text-align:center;padding:24px">
+    <div>云游需要启用 JavaScript 才能御剑入山。</div>
+    <div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>
+  </div>
+</noscript>
 
 <script src="./yujian.js"></script>
 </body>

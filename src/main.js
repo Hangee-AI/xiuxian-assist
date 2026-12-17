@@ -655,7 +655,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」与「剑狱残卷」收在本页附录，共用本机进度、不动命簿。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航 / 继续命途」进山门全景，再叩门入宗。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
           <div class="legal-btn-row">
@@ -668,12 +668,12 @@ function openAbout(opts = {}) {
         </div>
         <div class="set-row" style="display:block">
           <details class="about-appendix"${appendixOpen ? ' open' : ''}>
-            <summary><span class="sr-name">附录 · 独立小游戏</span><span class="sr-note">云游 · 御剑与剑狱残卷保留直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
+            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">云游 · 御剑已接入主游戏；剑狱残卷保留附录直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
             <div class="about-links">
-              <a class="btn ghost" id="about-yujian" href="./yujian.html">云游 · 御剑（附录）</a>
+              <a class="btn ghost" id="about-yujian" href="./yujian.html?from=index">云游 · 御剑（主游戏入口）</a>
               <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
             </div>
-            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可进后山秘境；剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）；二者进度分开记在本机，不动命簿。风回原仅保留直达 <code>./petal2d.html</code>。</p>
+            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可带见闻与奖励回主游戏，也可转入后山秘境；云游进度记在 <code>lingxu.yujian.v1</code>，见闻与奖励落地后按主游戏账本入账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。风回原仅保留直达 <code>./petal2d.html</code>。</p>
           </details>
         </div>
       </div>
@@ -837,7 +837,18 @@ function startFirstRun() {
   }, 200);
 }
 
-/* J-00E：首次进标题页提示一次「云游 · 御剑」已在附录；关掉或下次进入都不再出现。 */
+/* J-01：标题页主入口「云游 · 御剑」；进云游前记下来源，落地后可回主游戏领奖励。 */
+function openYujianFromTitle() {
+  try {
+    sessionStorage.setItem('lingxu.yujian.from', 'index');
+    sessionStorage.removeItem('lingxu.yujian.return');
+  } catch { /* 隐私模式忽略 */ }
+  introEl?.classList.add('gate-open');
+  flushSaveFromDisk();
+  window.setTimeout(() => { location.href = './yujian.html?from=index'; }, 240);
+}
+
+/* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */
 function setupYujianHint() {
   const hint = document.getElementById('title-yujian-hint');
   if (!hint) return;
@@ -848,7 +859,7 @@ function setupYujianHint() {
   try { localStorage.setItem(YUJIAN_HINT_KEY, '1'); } catch { /* 写不进就只在本页提示 */ }
   document.getElementById('title-yujian-open')?.addEventListener('click', () => {
     hint.hidden = true;
-    openAbout({ appendix: true });
+    openYujianFromTitle();
   });
   document.getElementById('title-yujian-close')?.addEventListener('click', () => {
     hint.hidden = true;
@@ -917,6 +928,8 @@ function boot() {
   /* 剑狱已降级为独立附录：不在标题页主入口露出，只有「说明 → 附录」与直达 URL 可进；
      剑狱自己的 lx_meta 与试炼印记照常记录，离开时可回到本页。 */
   /* 后山秘境：纯代码程序化的五处实景，独立成页；与主游戏共用同一份命簿。 */
+  /* J-01：云游 · 御剑正式接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进）。 */
+  document.getElementById('menu-yujian')?.addEventListener('click', openYujianFromTitle);
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
     introEl?.classList.add('gone');
     flushSaveFromDisk();
