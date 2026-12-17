@@ -125,4 +125,20 @@ node scripts/sim-endings.mjs --runs=40 --seed=20261216
 
 ### 7.1 远端证据（提交后回填）
 
-- 待提交回填。
+- 代码提交：`a7530cbc3a5e8300e79cd191e50c0d0ed1ed36c5`
+- `git push origin HEAD:refs/heads/deliver/A-26F`（exit 0）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+ * [new branch]      HEAD -> deliver/A-26F
+```
+
+- `git ls-remote origin refs/heads/deliver/A-26F refs/heads/main refs/heads/lingxu/integration`：
+
+```text
+a7530cbc3a5e8300e79cd191e50c0d0ed1ed36c5	refs/heads/deliver/A-26F
+1b4129572ae74523905ade29e45b7f68189b0ee3	refs/heads/lingxu/integration
+61f6ba98b37d4fbd47fbb7e33eb491914ab684ad	refs/heads/main
+```
+
+- 说明：只推 `deliver/A-26F`，`main` / `lingxu/integration` 未动；随后仅回填本节形成 docs-only 提交并推送，最终远端 HEAD 以 `git ls-remote` 复核为准。
