@@ -19,7 +19,8 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   entryPoints: [path.join(root, 'src/abyss/main.js')],
   outfile: path.join(dist, 'abyss.js'),
-  minify: false,
+  minify: true,
+  charset: 'utf8',
   sourcemap: false,
 });
 

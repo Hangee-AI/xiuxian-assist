@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-17T16:54:12.689Z",
+  "dist": "/tmp/lx-baseline/dist",
+  "results": {
+    "title": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "menu": true,
+      "art": {
+        "complete": true,
+        "w": 1440,
+        "h": 810
+      },
+      "consoleErrors": 2,
+      "uncaught": 0,
+      "failedRequests": 2,
+      "failedUrls": [
+        "/assets/video/intro-a-poster.jpg",
+        "/assets/gate-lite-CvrmtZB1.webp"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "shijing": {
+      "ok": true,
+      "title": "灵墟 · 后山秘境",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "yujian": {
+      "ok": true,
+      "title": "灵墟 · 云游",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "scenes": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "ready": true,
+      "consoleErrors": 20,
+      "uncaught": 0,
+      "failedRequests": 20,
+      "failedUrls": [
+        "/assets/hero/hero_face.png",
+        "/assets/scenes/resp/gate-v3-1440.jpg",
+        "/assets/scenes/gate.jpg",
+        "/assets/npc/b_01.png",
+        "/assets/npc/sword_keeper.png",
+        "/assets/npc/h04r/h04r-baitang-256.jpg",
+        "/assets/npc/c_04.png",
+        "/assets/npc/w_herb_girl.png",
+        "/assets/npc/h04r/h04r-nvzi-256.jpg",
+        "/assets/npc/d_01.png",
+        "/assets/npc/e_01.png",
+        "/assets/npc/b_09.png",
+        "/assets/npc/h04r/h04r-qingwu-256.jpg",
+        "/assets/npc/c_07.png",
+        "/assets/npc/c_08.png",
+        "/assets/npc/b_10.png",
+        "/assets/npc/a_09.png",
+        "/assets/npc/a_01.png",
+        "/assets/npc/h04r/h04r-chen-256.jpg",
+        "/assets/npc/h04r/h04r-zongzhu-256.jpg"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "_sw": {
+      "ready": true,
+      "keys": [
+        "lingxu-shell-v3"
+      ],
+      "entries": 37,
+      "hasPages": {
+        "/index.html": true,
+        "/scenes.html": true,
+        "/shijing.html": true,
+        "/yujian.html": true,
+        "/dungeon.html": true,
+        "/backhill.html": true
+      },
+      "hasKeyImage": true,
+      "controller": true
+    },
+    "_offline": true
+  }
+}

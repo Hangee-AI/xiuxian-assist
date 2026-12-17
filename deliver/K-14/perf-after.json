@@ -1,0 +1,452 @@
+{
+  "generatedAt": "2026-12-17T16:57:57.975Z",
+  "base": "local dist http server (no-store)",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 7,
+  "results": {
+    "title": {
+      "runs": 7,
+      "ok": 7,
+      "interactive": {
+        "median": 72,
+        "min": 37,
+        "max": 92,
+        "raw": [
+          76,
+          40,
+          92,
+          76,
+          72,
+          38,
+          37
+        ]
+      },
+      "fcp": {
+        "median": 0,
+        "raw": [
+          252,
+          0,
+          180,
+          196,
+          0,
+          0,
+          0
+        ]
+      },
+      "dcl": {
+        "median": 61,
+        "raw": [
+          61,
+          35,
+          70,
+          74,
+          70,
+          34,
+          35
+        ]
+      },
+      "load": {
+        "median": 133,
+        "raw": [
+          133,
+          104,
+          140,
+          142,
+          161,
+          97,
+          125
+        ]
+      },
+      "requests": {
+        "median": 6,
+        "raw": [
+          7,
+          7,
+          6,
+          6,
+          6,
+          7,
+          6
+        ]
+      },
+      "bytes": {
+        "median": 1813293,
+        "raw": [
+          1855918,
+          1855918,
+          1813293,
+          1813293,
+          1813293,
+          1855918,
+          1813293
+        ]
+      },
+      "failed": 7,
+      "errors": [
+        "404 http://127.0.0.1:43935/assets/video/intro-a-poster.jpg"
+      ],
+      "lastResources": [
+        {
+          "url": "/",
+          "status": 200,
+          "bytes": 23618
+        },
+        {
+          "url": "/assets/index-CPny9rXW.css",
+          "status": 200,
+          "bytes": 46798
+        },
+        {
+          "url": "/assets/gate-lite-CvrmtZB1.webp",
+          "status": 200,
+          "bytes": 163906
+        },
+        {
+          "url": "/assets/video/intro-a-poster.jpg",
+          "status": 404,
+          "bytes": 143
+        },
+        {
+          "url": "/assets/index-BTZe5bSe.js",
+          "status": 200,
+          "bytes": 80685
+        },
+        {
+          "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+          "status": 200,
+          "bytes": 1498143
+        },
+        {
+          "url": "/assets/scenes/resp/keyart-v3-a-1600.webp",
+          "status": 200,
+          "bytes": 42625
+        }
+      ]
+    },
+    "scenes": {
+      "runs": 7,
+      "ok": 7,
+      "interactive": {
+        "median": 144,
+        "min": 139,
+        "max": 178,
+        "raw": [
+          139,
+          178,
+          141,
+          152,
+          151,
+          144,
+          143
+        ]
+      },
+      "fcp": {
+        "median": 108,
+        "raw": [
+          112,
+          148,
+          92,
+          128,
+          108,
+          108,
+          108
+        ]
+      },
+      "dcl": {
+        "median": 128,
+        "raw": [
+          121,
+          149,
+          128,
+          133,
+          131,
+          126,
+          125
+        ]
+      },
+      "load": {
+        "median": 145,
+        "raw": [
+          138,
+          174,
+          145,
+          151,
+          151,
+          140,
+          143
+        ]
+      },
+      "requests": {
+        "median": 8,
+        "raw": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "bytes": {
+        "median": 2833257,
+        "raw": [
+          2833257,
+          2833257,
+          2833257,
+          2833257,
+          2833257,
+          2833257,
+          2833257
+        ]
+      },
+      "failed": 7,
+      "errors": [
+        "404 http://127.0.0.1:43935/assets/hero/hero_face.png"
+      ],
+      "lastResources": [
+        {
+          "url": "/scenes.html",
+          "status": 200,
+          "bytes": 241939
+        },
+        {
+          "url": "/scenes-mobile-fix.css",
+          "status": 200,
+          "bytes": 2563
+        },
+        {
+          "url": "/scenes.js?v=20261124",
+          "status": 200,
+          "bytes": 2588612
+        },
+        {
+          "url": "/assets/hero/hero_face.png",
+          "status": 404,
+          "bytes": 143
+        },
+        {
+          "url": "/dungeon.html",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/abyss.html",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/petal2d.html",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 0
+        }
+      ]
+    },
+    "yujian": {
+      "runs": 7,
+      "ok": 7,
+      "interactive": {
+        "median": 1540,
+        "min": 1509,
+        "max": 1887,
+        "raw": [
+          1567,
+          1509,
+          1887,
+          1540,
+          1549,
+          1513,
+          1537
+        ]
+      },
+      "fcp": {
+        "median": 88,
+        "raw": [
+          84,
+          88,
+          460,
+          84,
+          100,
+          92,
+          80
+        ]
+      },
+      "dcl": {
+        "median": 12537,
+        "raw": [
+          12537,
+          12559,
+          12788,
+          12458,
+          12367,
+          12356,
+          12539
+        ]
+      },
+      "load": {
+        "median": 12537,
+        "raw": [
+          12537,
+          12559,
+          12788,
+          12458,
+          12367,
+          12356,
+          12539
+        ]
+      },
+      "requests": {
+        "median": 3,
+        "raw": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "bytes": {
+        "median": 724760,
+        "raw": [
+          724760,
+          724760,
+          724760,
+          724760,
+          724760,
+          724760,
+          724760
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/yujian.html",
+          "status": 200,
+          "bytes": 23999
+        },
+        {
+          "url": "/assets/scenes/resp/realm-v3-960.jpg",
+          "status": 200,
+          "bytes": 44058
+        },
+        {
+          "url": "/yujian.js",
+          "status": 200,
+          "bytes": 656703
+        }
+      ]
+    },
+    "shijing": {
+      "runs": 7,
+      "ok": 7,
+      "interactive": {
+        "median": 1400,
+        "min": 1384,
+        "max": 1424,
+        "raw": [
+          1408,
+          1424,
+          1402,
+          1388,
+          1400,
+          1392,
+          1384
+        ]
+      },
+      "fcp": {
+        "median": 108,
+        "raw": [
+          140,
+          100,
+          120,
+          100,
+          120,
+          92,
+          108
+        ]
+      },
+      "dcl": {
+        "median": 5804,
+        "raw": [
+          5806,
+          5805,
+          5759,
+          5804,
+          5812,
+          5776,
+          5789
+        ]
+      },
+      "load": {
+        "median": 5804,
+        "raw": [
+          5806,
+          5805,
+          5759,
+          5804,
+          5812,
+          5776,
+          5789
+        ]
+      },
+      "requests": {
+        "median": 4,
+        "raw": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "bytes": {
+        "median": 3876419,
+        "raw": [
+          3876419,
+          3876419,
+          3876419,
+          3876419,
+          3876419,
+          3876419,
+          3876419
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 53426
+        },
+        {
+          "url": "/shijing.js",
+          "status": 200,
+          "bytes": 2280792
+        },
+        {
+          "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+          "status": 200,
+          "bytes": 1498143
+        },
+        {
+          "url": "/assets/scenes/resp/realm-v3-960.jpg",
+          "status": 200,
+          "bytes": 44058
+        }
+      ]
+    }
+  }
+}

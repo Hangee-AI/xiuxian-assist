@@ -22,6 +22,7 @@ const common = {
   target: ['es2020'],
   legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
+  charset: 'utf8',
   logLevel: 'warning',
 };
 

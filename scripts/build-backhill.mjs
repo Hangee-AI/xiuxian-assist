@@ -25,12 +25,13 @@ async function bundle(entry, outfile, minify) {
     entryPoints: [path.join(root, entry)],
     outfile: path.join(dist, outfile),
     minify,
+    charset: 'utf8',
     sourcemap: false,
     logLevel: 'warning',
   });
 }
 
-await bundle('src/backhill/main.js', 'backhill.js', false);
+await bundle('src/backhill/main.js', 'backhill.js', true);
 
 function copyHtml(src, dst, rewrite) {
   let html = fs.readFileSync(path.join(root, src), 'utf8');

@@ -13,19 +13,20 @@ const entry = path.join(root, 'src/secret-realm/main.js');
 const rootJs = path.join(root, 'secret-realm.bundle.js');
 const outJs = path.join(dist, 'secret-realm.js');
 
-await build({
+const common = {
   bundle: true,
   format: 'esm',
   target: ['es2020'],
   legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
   entryPoints: [entry],
-  outfile: rootJs,
-  minify: false,
+  charset: 'utf8',
   sourcemap: false,
   logLevel: 'warning',
-});
-fs.copyFileSync(rootJs, outJs);
+};
+// 根目录保留未压缩版便于调试；dist 用压缩版（K-14 首屏/包体收口）
+await build({ ...common, outfile: rootJs, minify: false });
+await build({ ...common, outfile: outJs, minify: true });
 
 const stamp = crypto.createHash('sha1').update(fs.readFileSync(outJs)).digest('hex').slice(0, 10);
 let html = fs.readFileSync(path.join(root, 'secret-realm.html'), 'utf8');
