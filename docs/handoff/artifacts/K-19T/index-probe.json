@@ -1,0 +1,77 @@
+[
+  {
+    "page": "index.html",
+    "url": "http://127.0.0.1:5399/index.html",
+    "consoleErrors": [],
+    "exceptions": [],
+    "logErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5399/assets/video/intro-a-poster.jpg",
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5399/assets/scenes/gate-v2.jpg"
+    ],
+    "httpErrors": [
+      {
+        "status": 404,
+        "url": "/assets/video/intro-a-poster.jpg",
+        "type": "Image"
+      },
+      {
+        "status": 404,
+        "url": "/assets/scenes/gate-v2.jpg",
+        "type": "Image"
+      }
+    ],
+    "failedRequests": [],
+    "mainStatus": 200,
+    "loadMs": 73,
+    "fcpMs": null,
+    "dclMs": null,
+    "result": {
+      "title": "灵墟 · 仙途",
+      "fcpMs": 192,
+      "dclMs": 68,
+      "loadMs": 69,
+      "domInteractiveMs": 66,
+      "hasCanvas": false,
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面板 建议全屏 · 键鼠 / 触屏 v0.2.1 · 存档",
+      "brokenImgs": [
+        "/assets/scenes/gate-v2.jpg"
+      ]
+    },
+    "eval": {
+      "title": "灵墟 · 仙途",
+      "readyState": "complete",
+      "href": "http://127.0.0.1:5399/index.html",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 192
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 192
+        }
+      ],
+      "fcp": 192,
+      "nav": {
+        "domInteractive": 66,
+        "dcl": 68,
+        "load": 69,
+        "duration": 69,
+        "responseStart": 3,
+        "transferSize": 17198
+      },
+      "bodyText": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 启航 FIRST RUN 启航 · 直接落第一笔；旧命簿从「继续命途」接上 后山秘境 命簿 存档 设置 说明 制作名单 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面板 建议全屏 · 键鼠 / 触屏 v0.2.1 · 存档",
+      "hasCanvas": false,
+      "scripts": [
+        "/assets/index-SKYkHkDu.js"
+      ],
+      "styles": [
+        "/assets/index-DcE9WfCo.css"
+      ],
+      "brokenImgs": [
+        "/assets/scenes/gate-v2.jpg"
+      ]
+    },
+    "wallMs": 2593
+  }
+]

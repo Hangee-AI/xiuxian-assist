@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>风回原</title>
-    <meta http-equiv="refresh" content="0; url=./dist/petal3d.html" />
-    <style>html,body{margin:0;height:100%;background:#cfe4ef}</style>
+    <title>灵墟 · 回主线</title>
+    <!-- 旧 3D 风回原入口已冻结下线，不再指向不存在的 dist/petal3d.html：直接接回主线。 -->
+    <meta http-equiv="refresh" content="0; url=./scenes.html?scene=realm" />
+    <style>html,body{margin:0;height:100%;background:#06090d;color:#e8c98a;font-family:serif;display:grid;place-items:center}</style>
   </head>
   <body>
+    <p>风回原旧页已并回主线，正在回到山门……<a href="./scenes.html?scene=realm" style="color:#f0d79a">若未自动跳转，点这里回主线</a></p>
     <script>
-      location.replace('./dist/petal3d.html' + location.search + location.hash);
+      location.replace('./scenes.html?scene=realm');
     </script>
   </body>
 </html>

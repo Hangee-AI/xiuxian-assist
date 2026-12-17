@@ -1,0 +1,317 @@
+{
+  "measuredAt": "2026-12-16T17:33:40.726Z",
+  "base": "http://127.0.0.1:8787",
+  "rows": [
+    {
+      "page": "title",
+      "label": "标题页",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 9,
+      "smallTapCount": 0,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": null,
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/title-390x844.jpg",
+      "errors": 0
+    },
+    {
+      "page": "scenes",
+      "label": "主游戏 HUD",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 33,
+      "smallTapCount": 0,
+      "offscreenCount": 11,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [],
+      "rects": {
+        "#vitalcard": {
+          "sel": "#vitalcard",
+          "x": 18,
+          "y": 126,
+          "w": 242,
+          "h": 105,
+          "right": 260,
+          "bottom": 231
+        },
+        "#hud": {
+          "sel": "#hud",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 124,
+          "right": 390,
+          "bottom": 124
+        },
+        "#hud-right": {
+          "sel": "#hud-right",
+          "x": 12,
+          "y": 46,
+          "w": 366,
+          "h": 70,
+          "right": 378,
+          "bottom": 116
+        },
+        "#hud-line": {
+          "sel": "#hud-line",
+          "x": 12,
+          "y": 46,
+          "w": 366,
+          "h": 20,
+          "right": 378,
+          "bottom": 66
+        },
+        "#hud-btns": {
+          "sel": "#hud-btns",
+          "x": 12,
+          "y": 72,
+          "w": 366,
+          "h": 44,
+          "right": 378,
+          "bottom": 116
+        },
+        "#hud-more": null,
+        "#btn-more": {
+          "sel": "#btn-more",
+          "x": 321,
+          "y": 72,
+          "w": 57,
+          "h": 44,
+          "right": 378,
+          "bottom": 116
+        },
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": {
+          "sel": "#people-rail",
+          "x": -168,
+          "y": 340,
+          "w": 169,
+          "h": 420,
+          "right": 1,
+          "bottom": 760
+        },
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": "shots/scenes-390x844.jpg",
+      "errors": 0
+    },
+    {
+      "page": "shijing",
+      "label": "后山秘境",
+      "viewport": "390x844",
+      "ready": true,
+      "timedOut": false,
+      "overflowX": 0,
+      "overflowY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "interactiveCount": 9,
+      "smallTapCount": 0,
+      "offscreenCount": 0,
+      "overlapCount": 0,
+      "overlaps": [],
+      "smallTapExamples": [],
+      "rects": {
+        "#vitalcard": null,
+        "#hud": {
+          "sel": "#hud",
+          "x": 255,
+          "y": 12,
+          "w": 122,
+          "h": 25,
+          "right": 377,
+          "bottom": 37
+        },
+        "#hud-right": null,
+        "#hud-line": null,
+        "#hud-btns": null,
+        "#hud-more": null,
+        "#btn-more": null,
+        "#btn-year": null,
+        "#dock-left": null,
+        "#dock-next": null,
+        "#vc-res": null,
+        "#people-rail": null,
+        "#map-dock": null,
+        "#opening": null,
+        "#first-run": null
+      },
+      "hasFirstRun": false,
+      "hasOpening": false,
+      "screenshot": null,
+      "errors": 0
+    }
+  ],
+  "details": [
+    {
+      "viewport": "390x844",
+      "page": "scenes",
+      "panelChecks": [
+        {
+          "opened": "#btn-bio",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-mind",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-ledger",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-bag",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        },
+        {
+          "opened": "#btn-more",
+          "docOverflowX": 0,
+          "panel": {
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "overflowX": 0
+          },
+          "hudMore": {
+            "visible": true,
+            "x": 240,
+            "y": 124,
+            "w": 138,
+            "h": 428,
+            "right": 378,
+            "bottom": 552,
+            "overflowX": 0
+          },
+          "bodyClass": "rail-closed"
+        }
+      ]
+    }
+  ]
+}

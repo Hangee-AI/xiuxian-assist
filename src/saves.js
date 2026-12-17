@@ -18,6 +18,7 @@ import {
   readCorrupt, clearCorrupt,
   parseSaveJSON, exportSaveText, tryWriteSave,
   readSlotStore, writeSlotStore,
+  collectSidecars, cleanSidecars, mergeSidecars,
 } from './save-keys.js';
 
 /* 玩家可见的档位数。存储层仍按 SLOT_MAX（9）清洗，兼容旧页面。 */
@@ -70,11 +71,14 @@ export function writeVisibleSlots(arr) {
       all[i] = null;
       continue;
     }
-    all[i] = {
+    const entry = {
       at: Number.isFinite(Number(e.at)) ? Number(e.at) : Date.now(),
       label: String(e.label || slotLabel(e.data)).slice(0, 80),
       data: e.data,
     };
+    const sidecars = cleanSidecars(e.sidecars);
+    if (Object.keys(sidecars).length) entry.sidecars = sidecars;
+    all[i] = entry;
   }
   return writeSlotStore(all, SLOT_MAX);
 }
@@ -85,7 +89,7 @@ export function saveCurrentToSlot(index, data) {
   if (!Number.isInteger(i) || i < 0 || i >= SLOT_COUNT) return { ok: false, error: '档位编号不对。' };
   if (!data || typeof data !== 'object') return { ok: false, error: '这一世还没有可存的命簿。' };
   const slots = readVisibleSlots();
-  slots[i] = { at: Date.now(), label: slotLabel(data), data };
+  slots[i] = { at: Date.now(), label: slotLabel(data), data, sidecars: collectSidecars() };
   return writeVisibleSlots(slots) ? { ok: true } : { ok: false, error: '档位写不进去，可能是存储空间不足。' };
 }
 
@@ -110,6 +114,7 @@ export function loadSlot(index, opts = {}) {
   try { backupCurrentSave('before-slot-load'); } catch { /* 备份失败不挡读档 */ }
   const w = tryWriteSave(parsed.data);
   if (!w.ok) return { ok: false, error: '写不进浏览器存储，当前这一世没有动。' };
+  mergeSidecars(slot.sidecars, parsed.data);
   return { ok: true, data: parsed.data };
 }
 
@@ -125,6 +130,7 @@ export function restoreBackup(index, opts = {}) {
   try { backupCurrentSave('before-backup-restore'); } catch { /* 备份失败不挡恢复 */ }
   const w = tryWriteSave(parsed.data);
   if (!w.ok) return { ok: false, error: '备份写不进主档，当前这一世没有动。' };
+  mergeSidecars(backup.sidecars, parsed.data);
   return { ok: true, data: parsed.data };
 }
 
@@ -138,6 +144,7 @@ export function importSaveText(text, opts = {}) {
   try { backupCurrentSave('before-import'); } catch { /* 备份失败不挡导入 */ }
   const w = tryWriteSave(parsed.data);
   if (!w.ok) return { ok: false, error: '写不进浏览器存储，可能是隐私模式或空间不足。' };
+  mergeSidecars(parsed.sidecars, parsed.data);
   return { ok: true, data: parsed.data };
 }
 
@@ -274,7 +281,7 @@ export function createSaveDesk(opts = {}) {
       <p class="sv-text">主档读不出来时，开场会先试自动备份，再试档位。备份最多 3 份，不会无限长。</p>
       ${backupRows}
       <div class="sv-sec">导出 / 导入 · JSON</div>
-      <p class="sv-text">导出的是这一世的纯 JSON；换设备或清缓存前存一份。导入前会先备份当前这一世。</p>
+      <p class="sv-text">导出的是这一世与百册/成就/遗泽/印记的 JSON；换设备或清缓存前存一份。导入前会先备份当前这一世，侧键按合并处理。</p>
       <div class="sv-acts">
         <button class="btn ghost" type="button" data-sv-download="1">下载 .json</button>
         <button class="btn ghost" type="button" data-sv-copy="1">复制 JSON</button>
