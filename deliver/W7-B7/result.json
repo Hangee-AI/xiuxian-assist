@@ -1,0 +1,1241 @@
+{
+  "card": "W7-B7",
+  "title": "移动端 390 全套适配",
+  "baseline": "lingxu/integration@d769fbb",
+  "dispatch_main": "b348172",
+  "date": "2026-12-19",
+  "checks": {
+    "before": {
+      "pass": 68,
+      "total": 91,
+      "states": {
+        "390x844-title": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 7,
+          "tinyCount": 25,
+          "textTotal": 33,
+          "touchTotal": 19,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-title-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 12,
+          "tinyCount": 25,
+          "textTotal": 33,
+          "touchTotal": 60,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-prologue": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 2,
+          "tinyCount": 25,
+          "textTotal": 34,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-first-run": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 2,
+          "tinyCount": 25,
+          "textTotal": 34,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": 17,
+            "dock-act": null,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-event-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 44,
+          "touchTotal": 10,
+          "keyFonts": {
+            "event-body": 17,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-long-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 42,
+          "touchTotal": 9,
+          "keyFonts": {
+            "event-body": 17,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-map": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 53,
+          "touchTotal": 30,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12.5,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-ledger": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 53,
+          "touchTotal": 61,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": 11.5,
+            "fr-goal": null,
+            "dock-act": 12.5,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-codex": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 331,
+          "tinyCount": 25,
+          "textTotal": 53,
+          "touchTotal": 379,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": 12,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12.5,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-bio": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 4,
+          "tinyCount": 25,
+          "textTotal": 53,
+          "touchTotal": 44,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12.5,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 4,
+          "tinyCount": 25,
+          "textTotal": 53,
+          "touchTotal": 79,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12.5,
+            "hud-btn": 11,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 28,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 9.5
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-title": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 7,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 19,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-title-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 12,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 60,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-prologue": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 3,
+          "tinyCount": 25,
+          "textTotal": 48,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-first-run": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 2,
+          "tinyCount": 25,
+          "textTotal": 47,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": 19,
+            "dock-act": null,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-event-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 41,
+          "touchTotal": 10,
+          "keyFonts": {
+            "event-body": 18,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-long-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 9,
+          "keyFonts": {
+            "event-body": 18,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-map": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 30,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-ledger": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 61,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": 11.5,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-codex": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 331,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 379,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": 12,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-bio": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 4,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 45,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 4,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 79,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 39,
+          "touchTotal": 11,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 11.5
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "844x390-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 39,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 11.5
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        }
+      }
+    },
+    "after": {
+      "pass": 91,
+      "total": 91,
+      "states": {
+        "390x844-title": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 34,
+          "touchTotal": 19,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-title-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 120,
+          "touchTotal": 60,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-prologue": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 63,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-first-run": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 62,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": 17,
+            "dock-act": null,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-event-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 65,
+          "touchTotal": 10,
+          "keyFonts": {
+            "event-body": 17,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-long-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 61,
+          "touchTotal": 9,
+          "keyFonts": {
+            "event-body": 17,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-map": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 85,
+          "touchTotal": 30,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-ledger": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 151,
+          "touchTotal": 61,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": 12,
+            "fr-goal": null,
+            "dock-act": 12,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-codex": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 515,
+          "touchTotal": 379,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": 12,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-bio": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 182,
+          "touchTotal": 44,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 257,
+          "touchTotal": 79,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 12,
+            "hud-btn": 12,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "390x844-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 32,
+          "touchTotal": 18,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 12
+          },
+          "rotateHint": {
+            "present": true,
+            "visible": true,
+            "text": "↻ 请横屏游玩 · 云游 御剑云游按横屏构图，旋转手机后视野更完整。 也可先竖屏试一试。 仍要竖屏游玩",
+            "dismiss": {
+              "w": 125,
+              "h": 44
+            }
+          }
+        },
+        "390x844-yujian-dismissed": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 0,
+          "textTotal": 28,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 12
+          },
+          "rotateHint": {
+            "present": true,
+            "visible": false,
+            "text": "↻ 请横屏游玩 · 云游 御剑云游按横屏构图，旋转手机后视野更完整。也可先竖屏试一试。 仍要竖屏游玩",
+            "dismiss": null
+          }
+        },
+        "1440x900-title": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 19,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-title-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 60,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-prologue": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 48,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-first-run": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 47,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": 19,
+            "dock-act": null,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-event-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 41,
+          "touchTotal": 10,
+          "keyFonts": {
+            "event-body": 18,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-long-card": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 43,
+          "touchTotal": 9,
+          "keyFonts": {
+            "event-body": 18,
+            "event-opt": 16,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-map": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 30,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-ledger": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 61,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": 11.5,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-codex": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 379,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": 12,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-bio": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 45,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-settings": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 62,
+          "touchTotal": 79,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": 17,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": 13,
+            "hud-btn": 12.5,
+            "yujian-skill": null
+          },
+          "rotateHint": {
+            "present": false,
+            "visible": false
+          }
+        },
+        "1440x900-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 39,
+          "touchTotal": 11,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 11.5
+          },
+          "rotateHint": {
+            "present": true,
+            "visible": false,
+            "text": "↻ 请横屏游玩 · 云游 御剑云游按横屏构图，旋转手机后视野更完整。也可先竖屏试一试。 仍要竖屏游玩",
+            "dismiss": null
+          }
+        },
+        "844x390-yujian": {
+          "overflowX": 0,
+          "contentOverflowCount": 0,
+          "smallCount": 0,
+          "tinyCount": 25,
+          "textTotal": 39,
+          "touchTotal": 17,
+          "keyFonts": {
+            "event-body": null,
+            "event-opt": null,
+            "panel-text": null,
+            "codex-item": null,
+            "ledger-act": null,
+            "fr-goal": null,
+            "dock-act": null,
+            "hud-btn": null,
+            "yujian-skill": 11.5
+          },
+          "rotateHint": {
+            "present": true,
+            "visible": false,
+            "text": "↻ 请横屏游玩 · 云游 御剑云游按横屏构图，旋转手机后视野更完整。也可先竖屏试一试。 仍要竖屏游玩",
+            "dismiss": null
+          }
+        }
+      }
+    }
+  },
+  "shots20": [
+    "01-title.png",
+    "02-title-settings.png",
+    "03-prologue.png",
+    "04-first-run.png",
+    "05-first-run-details.png",
+    "06-event-card-first.png",
+    "07-event-card-long.png",
+    "08-fate-pick.png",
+    "09-map.png",
+    "10-map-more.png",
+    "11-ledger.png",
+    "12-ledger-actions.png",
+    "13-codex.png",
+    "14-codex-detail.png",
+    "15-bio.png",
+    "16-bio-expression.png",
+    "17-settings.png",
+    "18-settings-scroll.png",
+    "19-yujian-hint.png",
+    "20-yujian-dismissed.png"
+  ],
+  "gates": {
+    "node_check": "checked=778 fail=0",
+    "validate_content": "ERROR 0 · WARN 2",
+    "test_first_hour": "PASS 88 · FAIL 0 · WARN 1",
+    "release_check": "全部通过 (exit 0)"
+  },
+  "extra_tests": {
+    "test_title_page": "PASS 31 · FAIL 0",
+    "test_yujian": "PASS 39 · FAIL 0",
+    "test_save": "PASS 15 · FAIL 0",
+    "test_first_card": "PASS 10 · FAIL 0 (390x844 19.5s)",
+    "test_sw_nav": "PASS 10 · FAIL 0"
+  },
+  "assets": "未新增图像/音频素材；B1/B2/B3/B4 资产只读；未涉及生图授权 BLOCKED/CLEAR 变更；B5 加载页未触碰"
+}

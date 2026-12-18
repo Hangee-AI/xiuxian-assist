@@ -2318,3 +2318,72 @@ html[data-contrast="high"] .title-item.primary .ti-cn,
 html[data-contrast="high"] .title-item.primary .ti-en {
   color: #000 !important;
 }
+
+/* ==========================================================================
+   W7-B7 · 标题页 / 设置面板 移动端 390 适配
+   触控 ≥44px、关键文字 ≥12px、底部合规区不遮主菜单
+   ========================================================================== */
+.title-legal button {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+}
+.hn-more,
+.hn-close { min-height: 44px; min-width: 44px; }
+.hn-close { width: 44px; }
+.legal-tab { min-height: 44px; }
+.legal-btn-row .btn { min-height: 44px; }
+#panel-root .set-key .btn,
+#set-kreset,
+#set-dreset { min-height: 44px; }
+#panel-root details > summary { min-height: 44px; display: flex; align-items: center; }
+
+@media (max-width: 700px) {
+  #intro .title-en { font-size: 12px !important; letter-spacing: .34em; }
+  #intro .title-quick { font-size: 12px !important; letter-spacing: .06em; line-height: 1.55; }
+  #intro .title-secondary button { font-size: 12px !important; }
+  #intro .title-meta,
+  #intro .title-meta span,
+  #intro #title-version,
+  #intro .title-legal,
+  #intro .title-legal button,
+  #intro .title-save .ts-label,
+  #intro .title-save .ts-text,
+  #intro .title-hint .th-open,
+  #intro .title-hint .th-close { font-size: 12px !important; }
+  #intro .title-legal { gap: 2px 8px; }
+  #intro .title-save .ts-label { padding: 1px 5px; }
+  .legal-age-badge { width: 66px; min-height: 58px; padding: 4px 2px; }
+  .legal-age-badge span { font-size: 12px !important; letter-spacing: .02em; }
+  .health-notice,
+  .health-notice .hn-label,
+  .health-notice .hn-text,
+  .health-notice .hn-more,
+  .health-notice .hn-close { font-size: 12px !important; }
+  .health-notice .hn-label { letter-spacing: .06em; }
+  .health-notice { gap: 8px; padding: 8px 8px 8px 10px; line-height: 1.55; }
+  #intro.has-health .title-shell {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #panel-root .set-row .sr-name { font-size: 14px !important; }
+  #panel-root .set-row .sr-note,
+  #panel-root .set-note,
+  #panel-root .set-key,
+  #panel-root .set-key .btn,
+  #panel-root .legal-btn-row .btn,
+  #panel-root .legal-inline > summary,
+  #panel-root .seg button,
+  #panel-root .legal-tab { font-size: 12px !important; }
+  #panel-root .legal-btn-row { gap: 6px; }
+  #panel-root .set-key { padding: 6px 8px; }
+}
+
+@media (max-width: 700px) {
+  #intro .title-item .ti-en { font-size: 12px !important; }
+  #intro .title-item { gap: 10px; }
+  #intro .title-legal { margin-top: 4px; }
+}
