@@ -1,0 +1,22 @@
+W7-TW · 首小时「文字墙」收敛 · 交付说明
+
+分支：deliver/W7-TW
+基线：lingxu/integration @ 19335383fdb61366472671c855639a2c9023ece4（INT25）
+代码/证据提交：925286b7a0e9f1db4ff484ded88463c268b305c3（feat(W7-TW): 首小时文字墙收敛 — 69 张长卡正文拆句 + 细看折叠 + 390 对照证据）
+报告：docs/handoff/REPORT_W7-TW.md（副本 deliver/W7-TW/REPORT_W7-TW.md）
+证据：docs/review/w7/TW/（字数 CSV + 390 改前/改后截图 + capture/expand JSON + 工具）
+推送：已 push origin deliver/W7-TW（push_rc=0）；未 push integration/main，未 force，未改路由/存档 key。
+
+应用方式：
+  git fetch origin deliver/W7-TW
+  git checkout deliver/W7-TW
+或：
+  git cherry-pick 925286b7a0e9f1db4ff484ded88463c268b305c3
+
+关键数字：
+  首小时池 659 张：>200 字 69 → 0；>300 字 45 → 0；可见正文中位 98 → 87；p90 217 → 144；max 681 → 200。
+  被编辑 69 张：可见正文中位 463 → 71；总字数 30222 → 30360（+138 = 69×「细看」标签，未删事实）。
+  sim-pace --runs=40：实读中位 29255 字/79 分 → 31003 字/83 分（未下降，+3.7 分钟）。
+  390×844 代表 12 张：改前 12/12 卡内滚动 → 改后 0/12；12/12 一屏内读完；pageErrors=0。
+门禁：validate-content ERROR 0 WARN 2；test-first-hour 88/0/1；test-endings 107/0；test-ledger 222/0；
+      check-chain OK；build:all exit 0；release:check 51 PASS/1 FAIL（基线既有 W7-E2 缺 out）。

@@ -157,5 +157,6 @@ node scripts/sim-pace.mjs --runs=40      → 实读中位 31003 字 → 纯阅�
 
 ## 10. 边界与推送
 
-- 未 push `lingxu/integration` / `main`，未 force；只推 `deliver/W7-TW`（或按 lead 指示交 bundle）。
+- 分支：`deliver/W7-TW`；基线 `19335383fdb61366472671c855639a2c9023ece4`；代码/证据提交 `925286b`（本报告回填提交紧随其后，不 force）。
+- 已 `git push origin refs/heads/deliver/W7-TW:refs/heads/deliver/W7-TW` 成功（`push_rc=0`，无 403）；未 push `lingxu/integration` / `main`，未 force。
 - token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token），未落盘、未入库；已清 `credential.helper`，用后即删。
