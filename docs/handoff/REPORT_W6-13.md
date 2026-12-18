@@ -78,4 +78,12 @@
 
 ## 推送与 git ls-remote 证明
 
-（推送后回填）
+- 分支：`deliver/W6-13`，已推送成功（非 403；未改 `main`）。
+- 首次推送（交付提交 `068c57680bf9dad63bde5000445020f7e33b8c61`）后 `git ls-remote` 实测输出：
+
+```text
+068c57680bf9dad63bde5000445020f7e33b8c61	refs/heads/deliver/W6-13
+df151f0733ffdf13dd9b0cf81448916da5b4fdef	refs/heads/main
+```
+
+- 说明：本报告回填后会有一次仅改报告的追加提交，远端 `deliver/W6-13` 会指向该追加提交；`main` 保持 `df151f0` 不变。token 仅通过临时 `GIT_ASKPASS` 使用，未写入仓库/脚本。
