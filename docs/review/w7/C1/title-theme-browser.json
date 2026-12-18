@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-18T16:54:10+0800",
+  "browser": "chromium (headless, playwright)",
+  "default_policy": {
+    "autoplay_allowed_by_flag": false,
+    "note": "Headless Chromium grants AudioContext autoplay regardless of flag; blocked-before-gesture path is covered by gesture listeners in code but not observable in this headless environment.",
+    "auto_started_without_gesture": true,
+    "states": {
+      "before_gesture": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.40726912021636963,
+        "currentTime": 0.82140589569161,
+        "rms": 0.02454831486627183,
+        "peak": 0.06452013552188873,
+        "error": ""
+      },
+      "after_click": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.5380544662475586,
+        "currentTime": 1.0419954648526077,
+        "rms": 0.039529494143701646,
+        "peak": 0.09487973898649216,
+        "error": ""
+      },
+      "after_1_4s": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.5950000286102295,
+        "currentTime": 2.449705215419501,
+        "rms": 0.03729377165433765,
+        "peak": 0.08218462020158768,
+        "error": ""
+      },
+      "bgm_off": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0,
+        "gain": 0,
+        "currentTime": 2.911201814058957,
+        "rms": 0,
+        "peak": 0,
+        "error": ""
+      },
+      "bgm_on": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.5950000286102295,
+        "currentTime": 3.221768707482993,
+        "rms": 0.04119732184198207,
+        "peak": 0.0952567607164383,
+        "error": ""
+      },
+      "muted": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0,
+        "gain": 0,
+        "currentTime": 3.700680272108843,
+        "rms": 0,
+        "peak": 0,
+        "error": ""
+      },
+      "unmuted": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.5950000286102295,
+        "currentTime": 4.002539682539683,
+        "rms": 0.039126236415760324,
+        "peak": 0.09911219775676727,
+        "error": ""
+      }
+    },
+    "checks": {
+      "loaded_on_start": true,
+      "duration_72s": true,
+      "plays_after_gesture": true,
+      "loop_flag_true": true,
+      "time_advances": true,
+      "bgm_off_silences": true,
+      "bgm_on_resumes": true,
+      "mute_silences": true,
+      "unmute_resumes": true,
+      "no_console_errors": true,
+      "audio_http_200_audio_ogg": true
+    },
+    "pass": true,
+    "errors": [],
+    "audio_responses": [
+      {
+        "url": "http://127.0.0.1:41649/assets/voice/bgm/theme-title-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      }
+    ]
+  },
+  "autoplay_allowed": {
+    "autoplay_allowed_by_flag": true,
+    "states": {
+      "after_load": {
+        "url": "./assets/voice/bgm/theme-title-01.ogg",
+        "loaded": true,
+        "duration": 72,
+        "started": true,
+        "loop": true,
+        "contextState": "running",
+        "level": 0.595,
+        "gain": 0.5497462749481201,
+        "currentTime": 1.1087528344671203,
+        "rms": 0.04366796427692141,
+        "peak": 0.0990980863571167,
+        "error": ""
+      }
+    },
+    "errors": [],
+    "audio_responses": [
+      {
+        "url": "http://127.0.0.1:41649/assets/voice/bgm/theme-title-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      }
+    ]
+  },
+  "pass": true
+}

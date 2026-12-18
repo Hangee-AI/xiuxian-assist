@@ -23,6 +23,7 @@ import {
 import { createSaveDesk } from './saves.js';
 import { readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
 import { sfx as playSfx } from './audio.js';
+import { startTitleTheme } from './title-theme.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
 import {
   QUALITY_NAMES, TEXT_SCALES, textScaleName, readSettings, writeSettings,
@@ -387,7 +388,7 @@ function openSettings() {
           ${toggle('sound', st.sound)}
         </div>
         <div class="set-row">
-          <div><span class="sr-name">背景音乐</span><span class="sr-note">舆图与秘境里的古风配乐</span></div>
+          <div><span class="sr-name">背景音乐</span><span class="sr-note">标题页主题曲、舆图与秘境里的古风配乐</span></div>
           ${toggle('bgm', st.bgm)}
         </div>
         <div class="set-row">
@@ -699,6 +700,7 @@ function openCredits() {
           <div><span>制作</span><b>${escapeLegalHtml(LEGAL_CONFIG.maker)}</b></div>
           <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
           <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
+          <div><span>主题曲</span><b>《入墟》· 项目程序化合成（W7-C1）</b></div>
           <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
           <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
@@ -1102,6 +1104,8 @@ function boot() {
   });
   setupMenuHoverSfx();
   setupTitleBackdrop();
+  /* W7-C1：标题页主题曲《入墟》（72 s 无缝循环，跟随音量/静音设置） */
+  startTitleTheme();
   setupYujianHint();
   const versionEl = document.getElementById('title-version');
   if (versionEl) versionEl.textContent = `${LEGAL_CONFIG.version} · 存档只留本机`;

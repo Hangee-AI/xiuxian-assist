@@ -144,6 +144,12 @@ for (const r of ledger.record_only || []) {
   });
 }
 const bgmFiles = packageFiles.filter((f) => /\/voice\/bgm\//.test(f) && /\.(mp3|ogg|wav|m4a)$/i.test(f));
+/* W7-C1 起允许项目自研/已清权的 BGM 进包，但每一首都必须在台账里状态 CLEAR；未登记/未清权仍判 FAIL。 */
+const ledgerByPath = new Map(inPackage.map((a) => [a.path, a]));
+const bgmUncleared = bgmFiles.filter((f) => {
+  const e = ledgerByPath.get(f);
+  return !e || e.clearance !== 'CLEAR';
+});
 const prohibitedFound = [];
 for (const p of ledger.prohibited || []) {
   for (const pat of p.patterns || []) {
@@ -157,6 +163,8 @@ out.record_only = {
   all_absent: recordOnly.every((r) => r.ok),
   bgm_audio_files_in_package: bgmFiles.length,
   bgm_files: bgmFiles,
+  bgm_files_all_ledger_cleared: bgmUncleared.length === 0,
+  bgm_files_uncleared: bgmUncleared,
   src_bgm_fallback_present: /function startSynth\(/.test(bgmSrc) && /startSynth\(\)/.test(bgmSrc),
 };
 out.prohibited = {
@@ -425,7 +433,7 @@ out.pass =
   incomplete.length === 0 &&
   out.clearance.ok &&
   out.record_only.all_absent &&
-  out.record_only.bgm_audio_files_in_package === 0 &&
+  out.record_only.bgm_files_all_ledger_cleared &&
   out.record_only.src_bgm_fallback_present &&
   out.prohibited.ok &&
   out.code_checks.src_fonts_face_present &&

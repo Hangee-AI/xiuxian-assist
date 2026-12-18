@@ -3,9 +3,10 @@
 > 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
 > **W7-B2 增补（2026-12-19）**：新增 `public/assets/cg/**` 60 个文件（30 张高光事件插画 × JPG/WebP，共 9,466,258 B），逐项已计入 JSON（190 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，60 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B2.md` 与 JSON `w7_b2` 段。
 > **W7-B3 增补（2026-12-19）**：新增 `public/assets/npc/w7/**` 16 个文件（12 人 + 阿蘅 4 表情，透明底 PNG8，共 2,677,888 B，单张最大 192,196 B ≤200KB）；逐项已计入 JSON（146 条）；因平台生图模型/条款未归档、raw 右下角「AI生成」标识按卡面裁除，16 条按 B1 同口径暂标 `clearance=BLOCKED`，待 lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B3.md` 与 JSON `w7_b3` 段。
+> **W7-C1 更新（2026-12-18）**：新增项目原创程序化主题曲 `public/assets/voice/bgm/theme-title-01.ogg`（1,010,858 B，72.0 s，Vorbis q5，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **131 文件 / 37,250,257 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §16、`docs/review/w7/C1/LICENSE.md`、`docs/handoff/REPORT_W7-C1.md`。
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
 > **W7-B1 增补（2026-12-18）**：新增 `public/assets/art/w7/**` 12 个文件（6 张主视觉 × JPG/WebP，共 3,263,982 B），逐项已计入 JSON（142 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，12 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B1.md` 与 JSON `w7_b1` 段。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 218 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 219 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
@@ -13,8 +14,8 @@
 
 ## 0. 一句话结论与一致率
 
-- **仓库包内运行素材 = `public/assets/**`，共 218 个文件 / 51,647,527 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 88 / 15,408,128 B）；台账逐项 218 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**130 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
-- **一致率：100.00%**（`matched=218`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **仓库包内运行素材 = `public/assets/**`，共 219 个文件 / 52,658,385 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 89 / 16,418,986 B）；台账逐项 219 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**131 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
+- **一致率：100.00%**（`matched=219`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
 - **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
 - **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
@@ -38,9 +39,10 @@
 | W7-B1 主视觉（3 张 × 16:9/9:16 × JPG/WebP） | 12 | 3,263,982 | `public/assets/art/w7/**` |
 | W7-B2 高光事件插画（30 张 × JPG/WebP） | 60 | 9,466,258 | `public/assets/cg/w7-e*.{jpg,webp}` |
 | W7-B3 立绘（12 人 + 阿蘅 4 表情 × 透明底 PNG8） | 16 | 2,677,888 | `public/assets/npc/w7/**` |
-| **包内合计** | **218** | **51,647,527** | `public/assets/**` |
+| W7-C1 主题曲（项目原创程序化合成） | 1 | 1,010,858 | `public/assets/voice/bgm/theme-title-01.ogg` |
+| **包内合计** | **219** | **52,658,385** | `public/assets/**` |
 
-> 不在 218 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
+> 不在 219 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
 
 ---
 
@@ -209,7 +211,7 @@
 
 ### 8.1 有台账（旧/新）无文件
 
-| 项 | 路径 | 处置 / 结论 |
+| 项 | 事实 | 依据 |
 |---|---|---|
 | H-07 的 4 首 Purple Planet BGM（记录已移除） | `public/assets/voice/bgm/bgm-1..4.mp3` | **有意不在包内**（LX-INT11 移除，仅留台账）；`record_only` 4 条；校验确认 0 存在 |
 | `src/bgm.js` 仍引用的 4 首无文件曲目 | `public/assets/voice/bgm/bgm-5.mp3`、`bgm-6.mp3`、`battle.mp3`、`ending.mp3` | 基线/包内无文件；代码走合成古琴回退；不属已授权素材；若要恢复需按 G-06 补授权 |
@@ -217,7 +219,7 @@
 | H-04C 苏持戒尺独立层（非包内） | `docs/art/gen/h04c/prop_su_law_ruler.png` | 只在 `docs/art/gen/h04c/`，**未进 public/**；H-04C manifest 自身标 `BLOCKED: 底图缺失`；不属包内资产 |
 | H-03 候选剑冢（未入库） | `deliver/H-03/candidates/h03-sword-v3-candidate.{png,jpg}` | 候选-未入库，不随包（manifest `status: candidate-not-admitted`） |
 | H-04 SDXL 参考产物 | `compare-sdxl-vs-ds8.png`、H-04 10 张草稿（远端 H-04/H-04R） | 禁止交付；当前 `public/` 0 命中；见 G-05 |
-| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 218 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
+| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 219 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
 
 ### 8.2 有文件无（旧）台账 → 本台账已补入
 
@@ -402,3 +404,67 @@ grep -rniE "sdxl|compare-sdxl" /tmp/publish-tree --exclude-dir=.git | wc -l
 - **授权状态**：与 B1 一致，平台生图模型权重/商用条款未由工具返回、无法归档，16 条均标 **`clearance=BLOCKED`**（不伪标 CLEAR）；须由 lead 补平台条款/模型信息与 Steam 预生成 AI 披露回执。若平台条款要求保留生成标识，需 lead 拍板（见 `docs/handoff/REPORT_W7-B3.md` 残留待拍板）。
 - **运行时落位**：`src/scenes.js` 顶部 W7-B3 触碰标注段 + `W7B3_PORTRAITS` 层；人物面板/事件卡/结局登场复用；阿蘅 4 表情仅内存态切换（不写存档、不改路由与存档 key）。未改 B1 `public/assets/art/w7/**`、A3 标题页 `index.html/src/main.js`。
 - **校验**：`node scripts/verify-rights-ledger.mjs` → `match 146/146`，`files_not_in_ledger=0`，`pass=true`，一致率 100.00%（结果副本 `docs/review/w7/B3/verify-rights-ledger.json`）。
+
+## 16. W7-C1 · 主题曲《入墟》授权登记与实测（2026-12-18）
+
+> 基线 `lingxu/integration @ 2d1fa4f` · 交付分支 `deliver/W7-C1` · 证据目录 `docs/review/w7/C1/` · 报告 `docs/handoff/REPORT_W7-C1.md`
+> 卡面：`docs/handoff/DISPATCH_W7_BRILLIANT.md` **W7-C1**（60–90 秒可循环、主题动机+回落、标题页+预告片使用、≤1.2 MB ogg/mp3、标题页可听/循环无缝/无爆音/授权齐）。
+
+### 16.1 结论与入账
+
+| 项 | 事实 | 依据 |
+|---|---|---|
+| 文件 | `public/assets/voice/bgm/theme-title-01.ogg` | 仓库路径 |
+| 大小 / 时长 | **1,010,858 B（987.2 KB）** ≤ 1.2 MB；解码 **72.000 s / 3,175,200 samples**（60–90 s 内） | `docs/review/w7/C1/measure.json`、`ffprobe.json` |
+| 格式 | Ogg Vorbis q5 / 44.1 kHz / 立体声 | `ffprobe.json` |
+| sha256 | `43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a` | `measure.json` / 台账 JSON |
+| 来源 | **项目自研程序化合成**（`scripts/make-theme-w7c1.py`，Python 3 + numpy 环形合成）；无外部采样、录音、曲库、AI 音乐素材 | 生成脚本 + `LICENSE.md` |
+| 授权 | **项目原创（著作权归项目方，随游戏发行）**；不要求第三方署名 | `docs/review/w7/C1/LICENSE.md` |
+| 口径 | `clearance=CLEAR`；已入 `L-02-rights-ledger.json`（131/131，一致率 100.00%） | `node scripts/verify-rights-ledger.mjs` |
+| 接线 | `src/title-theme.js`（WebAudio `decodeAudioData` + `AudioBufferSourceNode.loop=true`）；`src/main.js:startTitleTheme()`；跟随 `lingxu.settings.v1` / `lingxu.audio.v1` 的 `music` 通道 ×0.85 | 代码 + `title-theme-browser.json` |
+
+### 16.2 工具与条款（构建期，不随游戏运行时分发）
+
+| 工具 | 用途 | 许可 / 条款（可点来源） | 随包分发？ |
+|---|---|---|---|
+| Python 3（CPython） | 运行生成/实测脚本 | [PSF License 2.0](https://docs.python.org/3/license.html) | 否（仅构建期） |
+| NumPy | 波形合成、FFT 滤波/环形卷积、实测分析 | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) | 否（仅构建期；运行时不引 numpy） |
+| FFmpeg（系统命令） | 编码 Ogg Vorbis、ffprobe、ebur128 响度/真峰实测 | [FFmpeg Legal / LGPL-2.1+](https://ffmpeg.org/legal.html) | 否（仅构建期） |
+| libvorbis | Vorbis 编码器（经 FFmpeg 调用） | [Xiph BSD-3-Clause](https://www.xiph.org/licenses/bsd/license.html) | 否（仅构建期） |
+
+**原创边界**：合成器只使用代码生成的正弦/FM/噪声与固定随机种子（`20261218`），未读取任何外部音频文件、采样包、曲库、TTS 或生成式音乐模型；不存在需要署名或购买授权的第三方内容。音频成品本身是项目原创资产，对外可称「原创主题曲《入墟》（程序化合成）」。运行时不调用任何模型、不联网拉取音乐。
+
+### 16.3 实测摘要（完整输出见 `docs/review/w7/C1/measure.json`）
+
+| 指标 | 实测 | 验收 |
+|---|---|---|
+| 解码时长 | 72.000 s（3,175,200 samples） | 60–90 s ✅ |
+| 文件大小 | 1,010,858 B（987.2 KB） | ≤1.2 MB ✅ |
+| 响度 / 真峰 | 编码后解码实测 **−17.9 LUFS / −7.4 dBFS**（生成目标 −18.0 LUFS）；峰值采样 0.4266（−7.4 dBFS），削波样本 0 | 无爆音 ✅ |
+| 循环接缝 | 末样本→首样本步差 **0.00500**（全曲中位 0.00533，p99 0.02472，处于第 46.7 百分位）；二阶差 0.00535 ≤ 全曲 p99.9 0.00561；接缝 5 ms 高频（>6 kHz）仅 **+0.78 dB** | 循环无缝 ✅ |
+| 频谱 | 能量 83.2% 在 250–2000 Hz、16.6% 在 60–250 Hz；主峰 586.8 / 441.4 / 328.4 / 296.1 / 220.7 Hz（D5/A4/E4/D4/A3，D 宫五声） | 频谱图 `spectrum.png` |
+| 音乐结构 | 60 BPM × 18 小节 = 72 s：2 小节引子 → A 主题 → A′ 变奏 → B 展开（箫高音区）→ A″ 回落（古琴再现） | 动机构成见 §16.4 |
+
+### 16.4 结构与循环实现
+
+- 调式：D 宫五声（D E F# A B）；60 BPM，4/4，18 小节整。
+- 乐器：古琴式拨弦（加法合成 + 拨片噪声）、箫（正弦+气声+延迟颤音）、远钟（非谐分音）、低音 drone/暖垫、极弱山风底噪，无鼓。
+- 主题动机（A，8–24 s）：`D4–A4–F#4–E4 | D4–A3–E4–F#4 | A4–B4–A4–F#4–E4 | F#4–E4–D4`；A′（24–40 s）加花变奏；B（40–56 s）箫在高音区唱主题变体、古琴分解和弦托底；A″（56–72 s）古琴主题再现并渐疏，尾音绕回引子。
+- **无缝循环**：全部音符、钟声、混响与长音垫按 72 s（`L=3,175,200` 样本）**环形写入**；混响为 72 s 环形 FFT 卷积，音尾自动绕回开头；编码选 Ogg Vorbis（整文件无 MP3 帧边界伪影；对比实测见 `docs/review/w7/C1/README.md`）。
+
+### 16.5 接入与验证
+
+```bash
+# 重新生成主题曲（固定随机种子，可复现）
+python3 scripts/make-theme-w7c1.py
+# 实测（生成 measure.json / ffprobe.json / ebur128.txt / spectrum.png / waveform.png / loop-seam.png 并拷贝证据音频）
+python3 scripts/measure-theme-w7c1.py
+# 标题页播放浏览器验证（Chromium headless；需 LX_CHROMIUM 指向 Chrome 可执行文件）
+LX_CHROMIUM=/opt/google/chrome/chrome python3 docs/review/w7/C1/tools/test-title-theme.py
+# 授权台账与语法
+node --check src/title-theme.js && node --check src/main.js
+node scripts/verify-rights-ledger.mjs
+```
+
+- 播放验收：`title-theme-browser.json` 记录 72.0 s Buffer 解码、`loop=true`、播放中 `rms>0`、当前时间推进、关闭 BGM/静音归零并可恢复、资源 200 `audio/ogg`、0 console error；允许自动播放时无需点击即可起播（11 项默认 + autoplay 全 PASS）。
+- 已知限制：无头 Chromium 默认允许 AudioContext 起播，故「首次手势前挂起」分支未能在该环境实测（代码已在 `pointerdown/mousedown/touchstart/keydown/click` 绑定解锁）；旧版 Safari 若不解码 Ogg Vorbis，`decodeAudioData` 失败会静默跳过并保持 `error` 记录，不报错不挡页面（是否补 MP3/AAC 副本或交叉淡化见报告「残留待拍板」）。
