@@ -108,6 +108,15 @@ for d in beasts npc pano scenes cg video voice hero endings; do
     fi
   done
 done
+# W7-K1：用 dist 里已瘦身的资源（WebP / 重压 BGM / 剪掉的派生）覆盖发布目录，
+# 保证发布树与运行时引用一致（源目录 public/ 保留原始素材）。
+for d in scenes cg npc endings textures voice; do
+  if [ -d "$ROOT/dist/assets/$d" ]; then
+    rm -rf "$ROOT/dist-share/assets/$d"
+    mkdir -p "$ROOT/dist-share/assets/$d"
+    cp -r "$ROOT/dist/assets/$d/." "$ROOT/dist-share/assets/$d/"
+  fi
+done
 # K-16：清掉旧发布目录里可能残留的未引用场景源图 PNG
 find "$ROOT/dist-share/assets/scenes" -maxdepth 1 -name '*.png' -delete 2>/dev/null || true
 # W6-18 / P0-2：清掉 dist-share 里可能遗留的未授权音频（intro-amb 保留）

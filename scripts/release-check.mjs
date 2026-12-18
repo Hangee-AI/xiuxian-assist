@@ -130,15 +130,16 @@ if (exists('dist-share')) {
 
 // W6-18 / P0-3：结局 CG 白名单（W6-17 终审：publish.sh 第 5 步发布树白名单漏 endings，
 // dist 存在的 assets/endings/* 必须被拷贝，8 个文件）。
+/* W7-K1：结局 CG 统一转 WebP（8 张，内容/分辨率不变） */
 const ENDINGS_EXPECTED = [
-  'ending-ascend-v1.jpg',
-  'ending-ascend-v1-portrait.jpg',
-  'ending-passing-v1.jpg',
-  'ending-passing-v1-portrait.jpg',
-  'ending-fall-v1.jpg',
-  'ending-fall-v1-portrait.jpg',
-  'ending-retire-v1.jpg',
-  'ending-retire-v1-portrait.jpg',
+  'ending-ascend-v1.webp',
+  'ending-ascend-v1-portrait.webp',
+  'ending-passing-v1.webp',
+  'ending-passing-v1-portrait.webp',
+  'ending-fall-v1.webp',
+  'ending-fall-v1-portrait.webp',
+  'ending-retire-v1.webp',
+  'ending-retire-v1-portrait.webp',
 ];
 const endingsDir = 'dist/assets/endings';
 const endingsFiles = exists(endingsDir)
@@ -186,8 +187,13 @@ check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
     ? '11 个路径一致'
     : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
 
-// 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
-const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
+// 玩法逻辑在 scenes.js（W7-K1 起共享代码在 dist/chunks/*.js），灵根金光层等样式在 scenes.html，合并检查。
+const chunkDir = path.join(root, 'dist/chunks');
+const chunkText = exists('dist/chunks')
+  ? fs.readdirSync(chunkDir).filter((f) => /\.js$/.test(f))
+    .map((f) => { try { return fs.readFileSync(path.join(chunkDir, f), 'utf8'); } catch { return ''; } }).join('\n')
+  : '';
+const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${chunkText}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [
   ['命簿总览', '这一世的账'],
   ['命簿记忆点', 'memoryDebtHtml'],

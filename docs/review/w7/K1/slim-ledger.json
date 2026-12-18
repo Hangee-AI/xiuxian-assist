@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-12-19",
+  "baselineTotalBytes": 60549291,
+  "afterTotalBytes": 28647099,
+  "totalSavedBytes": 31902192,
+  "checkSumSavedBytes": 31902192,
+  "rows": [
+    {
+      "id": "cg",
+      "label": "W7-B2 插画 30 张（JPG+WebP → 只留 WebP）",
+      "beforeFiles": 60,
+      "beforeBytes": 9466258,
+      "afterFiles": 30,
+      "afterBytes": 4728526,
+      "savedBytes": 4737732,
+      "sharePct": 14.9
+    },
+    {
+      "id": "art_w7",
+      "label": "W7-B1 主视觉 6 组（JPG+WebP → 只留 WebP）",
+      "beforeFiles": 12,
+      "beforeBytes": 3263982,
+      "afterFiles": 6,
+      "afterBytes": 889644,
+      "savedBytes": 2374338,
+      "sharePct": 7.4
+    },
+    {
+      "id": "icons_w7",
+      "label": "W7-B4 图标派生 404 文件（运行时内联 SVG → dist 剪枝）",
+      "beforeFiles": 404,
+      "beforeBytes": 581772,
+      "afterFiles": 0,
+      "afterBytes": 0,
+      "savedBytes": 581772,
+      "sharePct": 1.8
+    },
+    {
+      "id": "npc_w7",
+      "label": "W7-B3 立绘 16 张（PNG8 → 无损 WebP）",
+      "beforeFiles": 16,
+      "beforeBytes": 2677888,
+      "afterFiles": 16,
+      "afterBytes": 2354958,
+      "savedBytes": 322930,
+      "sharePct": 1.0
+    },
+    {
+      "id": "bgm",
+      "label": "W7-C1/C2 BGM 5 首（Ogg Vorbis q6 → q3）",
+      "beforeFiles": 5,
+      "beforeBytes": 7673368,
+      "afterFiles": 5,
+      "afterBytes": 4184020,
+      "savedBytes": 3489348,
+      "sharePct": 10.9
+    },
+    {
+      "id": "scenes",
+      "label": "场景图 root+resp（JPG → WebP q84；keyart-v3-a 保留 JPG）",
+      "beforeFiles": 76,
+      "beforeBytes": 8612791,
+      "afterFiles": 72,
+      "afterBytes": 3772776,
+      "savedBytes": 4840015,
+      "sharePct": 15.2
+    },
+    {
+      "id": "endings",
+      "label": "结局 CG 8 张（JPG → WebP q84，同分辨率）",
+      "beforeFiles": 8,
+      "beforeBytes": 2547229,
+      "afterFiles": 8,
+      "afterBytes": 539380,
+      "savedBytes": 2007849,
+      "sharePct": 6.3
+    },
+    {
+      "id": "h04r",
+      "label": "H-04R 立绘 15 张 JPG→WebP + 9 张位图图标剪枝",
+      "beforeFiles": 24,
+      "beforeBytes": 754034,
+      "afterFiles": 15,
+      "afterBytes": 213664,
+      "savedBytes": 540370,
+      "sharePct": 1.7
+    },
+    {
+      "id": "textures",
+      "label": "贴图（未引用 stone/wood 剪枝）",
+      "beforeFiles": 4,
+      "beforeBytes": 378334,
+      "afterFiles": 2,
+      "afterBytes": 100133,
+      "savedBytes": 278201,
+      "sharePct": 0.9
+    },
+    {
+      "id": "debug_3dgs",
+      "label": "3DGS 调试/体验页 9 文件（walk/viewer/model/worker/html）",
+      "beforeFiles": 9,
+      "beforeBytes": 6295107,
+      "afterFiles": 0,
+      "afterBytes": 0,
+      "savedBytes": 6295107,
+      "sharePct": 19.7
+    },
+    {
+      "id": "petal_legacy",
+      "label": "遗留 petal-2d.js（无入口引用）",
+      "beforeFiles": 1,
+      "beforeBytes": 123118,
+      "afterFiles": 0,
+      "afterBytes": 0,
+      "savedBytes": 123118,
+      "sharePct": 0.4
+    },
+    {
+      "id": "js_split",
+      "label": "JS 多入口共享 chunk 去重（7 入口 + chunks）",
+      "beforeFiles": 7,
+      "beforeBytes": 11036912,
+      "afterFiles": 21,
+      "afterBytes": 4724756,
+      "savedBytes": 6312156,
+      "sharePct": 19.8
+    },
+    {
+      "id": "sfx",
+      "label": "SFX 25 条（未重压）",
+      "beforeFiles": 25,
+      "beforeBytes": 275428,
+      "afterFiles": 25,
+      "afterBytes": 275428,
+      "savedBytes": 0,
+      "sharePct": 0.0
+    },
+    {
+      "id": "fonts",
+      "label": "字体（未动）",
+      "beforeFiles": 2,
+      "beforeBytes": 1502314,
+      "afterFiles": 2,
+      "afterBytes": 1502314,
+      "savedBytes": 0,
+      "sharePct": 0.0
+    },
+    {
+      "id": "other",
+      "label": "其余（HTML/CSS/SW/pfx/主入口/hash 资源等）",
+      "beforeFiles": 21,
+      "beforeBytes": 5360756,
+      "afterFiles": 21,
+      "afterBytes": 5361500,
+      "savedBytes": -744,
+      "sharePct": -0.0
+    }
+  ]
+}

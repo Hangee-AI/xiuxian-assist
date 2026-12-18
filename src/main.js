@@ -919,14 +919,14 @@ function setupYujianHint() {
 const TITLE_EXTRA_FRAMES = [
   {
     id: 'yun',
-    webpSrcset: './assets/scenes/resp/keyart-v3-c-960.webp 960w, ./assets/scenes/resp/keyart-v3-c-1600.webp 1600w',
-    jpgSrcset: './assets/scenes/resp/keyart-v3-c-960.jpg 960w, ./assets/scenes/resp/keyart-v3-c-1600.jpg 1600w, ./assets/scenes/keyart-v3-c.jpg 2560w',
-    src: './assets/scenes/resp/keyart-v3-c-1600.jpg',
+    webpSrcset: './assets/scenes/resp/keyart-v3-c-960.webp 960w, ./assets/scenes/resp/keyart-v3-c-1600.webp 1600w, ./assets/scenes/keyart-v3-c.webp 2560w',
+    jpgSrcset: './assets/scenes/resp/keyart-v3-c-960.webp 960w, ./assets/scenes/resp/keyart-v3-c-1600.webp 1600w, ./assets/scenes/keyart-v3-c.webp 2560w',
+    src: './assets/scenes/resp/keyart-v3-c-1600.webp',
   },
   {
     id: 'back',
-    jpgSrcset: './assets/scenes/resp/forest-v3-640.jpg 640w, ./assets/scenes/resp/forest-v3-960.jpg 960w, ./assets/scenes/resp/forest-v3-1280.jpg 1280w, ./assets/scenes/resp/forest-v3-1440.jpg 1440w',
-    src: './assets/scenes/resp/forest-v3-1440.jpg',
+    jpgSrcset: './assets/scenes/resp/forest-v3-640.webp 640w, ./assets/scenes/resp/forest-v3-960.webp 960w, ./assets/scenes/resp/forest-v3-1280.webp 1280w, ./assets/scenes/resp/forest-v3-1440.webp 1440w',
+    src: './assets/scenes/resp/forest-v3-1440.webp',
   },
 ];
 
