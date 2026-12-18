@@ -386,12 +386,12 @@
     .brand-lx { font-size: 21px; }
     .brand-mod { font-size: 12px; }
     .brand-sub { display: none; }
-    #zone-pill { font-size: 10.5px; margin-top: 2px; padding: 4px 8px; }
+    #zone-pill { font-size: 12px; margin-top: 2px; padding: 4px 8px; }
     .top-right { align-items: stretch; flex: 1 1 100%; gap: 6px; }
-    .hud { align-self: flex-start; font-size: 10.5px; padding: 6px 8px; gap: 5px; }
-    .hud b { font-size: 11.5px; }
+    .hud { align-self: flex-start; font-size: 12px; padding: 6px 8px; gap: 5px; }
+    .hud b { font-size: 12px; }
     .top-actions { justify-content: flex-start; gap: 6px; }
-    .tbtn { min-height: 44px; min-width: 44px; padding: 0 10px; justify-content: center; font-size: 10.5px; letter-spacing: .06em; gap: 4px; }
+    .tbtn { min-height: 44px; min-width: 44px; padding: 0 9px; justify-content: center; font-size: 12px; letter-spacing: .04em; gap: 4px; }
     .tbtn .tb-n { display: none; }
     #hint { display: none; }
     #hint .hint-m { display: inline; }
@@ -401,16 +401,22 @@
     .energy-bar { max-width: none; flex: 1; }
     #skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
     .sk { min-width: 0; min-height: 44px; padding: 4px 2px; gap: 2px; border-radius: 5px; }
-    .sk .sk-key { font-size: 8px; padding: 0 3px; }
-    .sk .sk-name { font-size: 9.5px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .sk .sk-key { display: none; }
+    .sk .sk-name { font-size: 12px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .sk.need .sk-name::after { content: ""; }
     .sk .sk-cd { font-size: 12px; }
-    #prompt { bottom: 236px; min-height: 44px; font-size: 11.5px; padding: 8px 12px; }
-    .j-close { min-height: 44px; min-width: 44px; }
-    #toast { top: 84px; font-size: 11px; padding: 7px 12px; }
+    #skillbar .en-label { font-size: 12px; }
+    #prompt { bottom: 236px; min-height: 44px; font-size: 12px; padding: 8px 12px; }
+    #prompt .p-key { font-size: 12px; }
+    .j-close { min-height: 44px; min-width: 44px; font-size: 12px; }
+    #toast { top: 84px; font-size: 12px; padding: 7px 12px; }
     #card { top: 156px; padding: 14px 16px; }
+    #card-kicker { font-size: 12px; }
     #card-title { font-size: 18px; }
-    #card-text { font-size: 12px; }
+    #card-text { font-size: 13px; }
+    .j-prog, .j-mark { font-size: 12px; }
+    .cg-kicker { font-size: 12px; }
+    #touch-pad .tp-btn { font-size: 12px; }
     .j-panel { padding: 16px 14px; }
     .cg-title { letter-spacing: .12em; }
     .cg-hint { bottom: 22px; }
@@ -516,6 +522,33 @@
     .duel-actions { justify-content: stretch; }
     .duel-btn { flex: 1 1 0; min-width: 0; padding: 8px 10px; }
   }
+  /* ---------------- W7-B7：390 竖屏横屏提示 ---------------- */
+  #rotate-hint {
+    position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(4, 7, 11, .86);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  #rotate-hint[hidden] { display: none; }
+  .rh-card {
+    width: min(320px, 100%); padding: 22px 18px 18px; text-align: center; border-radius: 10px;
+    border: 1px solid rgba(201, 168, 106, .42);
+    background: linear-gradient(180deg, rgba(18, 24, 31, .98), rgba(8, 12, 18, .98));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .62);
+  }
+  .rh-icon {
+    width: 58px; height: 58px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201, 168, 106, .42); border-radius: 50%;
+    color: var(--gold-hi); font-size: 30px; line-height: 1;
+  }
+  .rh-title { margin: 0; font-size: 20px; letter-spacing: .16em; font-weight: 600; color: #f6ebd2; }
+  .rh-text { margin: 10px 0 16px; font-size: 14px; line-height: 1.8; letter-spacing: .06em; color: #cfc4a9; }
+  .rh-btn {
+    min-height: 44px; min-width: 44px; padding: 10px 18px; border-radius: 6px; cursor: pointer;
+    border: 1px solid rgba(201, 168, 106, .5); background: rgba(8, 12, 18, .72);
+    color: #f2e6c9; font-family: inherit; font-size: 13px; letter-spacing: .12em;
+  }
+  .rh-btn:hover { border-color: var(--gold-hi); color: #fff6e0; }
+  @media (prefers-reduced-motion: reduce) { .rh-icon { animation: none; } }
 </style>
 </head>
 <body>
@@ -646,6 +679,15 @@
   </div>
 </div>
 
+<div id="rotate-hint" role="dialog" aria-modal="false" aria-label="云游横屏提示" hidden>
+  <div class="rh-card">
+    <div class="rh-icon" aria-hidden="true">↻</div>
+    <h2 class="rh-title">请横屏游玩 · 云游</h2>
+    <p class="rh-text">御剑云游按横屏构图，旋转手机后视野更完整。<br />也可先竖屏试一试。</p>
+    <button class="rh-btn" id="rotate-hint-dismiss" type="button">仍要竖屏游玩</button>
+  </div>
+</div>
+
 <div id="loading" role="status" aria-live="polite" aria-label="正在进入云游">
   <div class="ld-art" aria-hidden="true">
     <picture>
@@ -698,5 +740,21 @@
 </noscript>
 
 <script src="./yujian.js"></script>
+<script>
+  /* W7-B7：竖屏窄屏给出横屏提示；仅本次页面内可关闭，不写存档 / 不改路由 */
+  (function () {
+    var el = document.getElementById('rotate-hint');
+    if (!el) return;
+    var mq = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-width: 760px)') : null;
+    var dismissed = false;
+    function sync() { el.hidden = dismissed || !(mq && mq.matches); }
+    var btn = document.getElementById('rotate-hint-dismiss');
+    if (btn) btn.addEventListener('click', function () { dismissed = true; sync(); });
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    window.addEventListener('orientationchange', sync);
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+</script>
 </body>
 </html>

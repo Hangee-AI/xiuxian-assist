@@ -88,3 +88,307 @@
     left: env(safe-area-inset-left, 0px);
   }
 }
+
+/* ==========================================================================
+   W7-B7 · 移动端 390 全套适配
+   触控目标 ≥44px / 关键正文与标签字号 ≥12px / 无横向滚动
+   ========================================================================== */
+
+/* --- 1) 触控目标：补齐 390 下仍 <44px 的按钮、折叠头与输入框 --- */
+.cx-item {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bh-main > div > button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+}
+details.legal-inline > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.fr-name input { min-height: 44px; }
+.fr-more > summary,
+.fp-more > summary,
+#first-run details > summary,
+#fate-pick details > summary,
+#panel-root details > summary { min-height: 44px; }
+.fr-more > summary,
+.fp-more > summary { display: flex; align-items: center; justify-content: center; }
+#hour-guide .hg-x {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#hour-guide .hg-ok { min-height: 44px; padding: 8px 16px; }
+#hour-guide .hg-cta { min-height: 44px; }
+#hour-guide .hg-next-go { min-height: 44px; }
+.fate-gitem .btn { min-height: 44px; }
+.bp-fate-btn { min-height: 44px; }
+
+/* --- 2) 移动端字号：可见文字 ≥12px（桌面版保持原有密排层级） --- */
+@media (max-width: 820px) {
+  /* HUD / 顶栏 / 资源 / 人物小卡 */
+  #hud-line,
+  #hud-line #r-age,
+  #hud-line #r-left,
+  #merit,
+  #hud-line #r-left.warn::after,
+  #hud-btns button,
+  #hud-btns button .mind-n,
+  #hud-right .vc-res .vcr,
+  #hud-right .vc-res .vcr em,
+  #hud-right .vc-res .vcr b,
+  #hud-more button,
+  .vc-sub,
+  .vc-sub i,
+  .vc-bot,
+  .vc-bot span b,
+  .vc-bot em {
+    font-size: 12px !important;
+  }
+  #hud-line { gap: 4px 10px; }
+  #hud-btns button { padding: 0 3px; letter-spacing: 0.02em; }
+  #hud-btns button .mind-n { min-width: 16px; line-height: 16px; padding: 0 2px; }
+  #hud-right .vc-res { gap: 2px 3px; }
+  #hud-right .vc-res .vcr { padding: 1px 4px; gap: 2px; letter-spacing: 0; }
+  body:has(#panel-root.open .lx-card) #hud-line,
+  body:has(#panel-root.open .lx-card) #hud-right .vcr,
+  body:has(#panel-root.open .lx-card) #hud-right .vcr b { font-size: 12px !important; }
+  body:has(#panel-root.open .lx-card) #hud-right .vcr { padding: 0 3px; }
+  body:has(#panel-root.open .lx-card) #hud-right .vc-res { flex-wrap: nowrap; gap: 2px 3px; }
+
+  /* 舆图底栏 / 下一步 / 目标条 */
+  .dock-act { font-size: 12px !important; }
+  .dock-act small,
+  #dock-next small,
+  #dock-next-go,
+  .dock-goal,
+  .dock-goal b,
+  #dock-guide,
+  #life-goal .lg-act,
+  #life-goal .lg-prog,
+  #life-goal .lg-left,
+  #life-goal .lg-reward,
+  #life-goal .lg-meta { font-size: 12px !important; }
+  .dock-card { gap: 6px; }
+
+  /* 人物栏 */
+  #people-rail,
+  .pr-head,
+  .pr-head em,
+  .pr-stat,
+  .pr-stat b,
+  #pr-events,
+  .pr-ev-title,
+  .pr-ev,
+  .pr-ev b,
+  .pr-ev span,
+  .pr-name,
+  .pr-sub,
+  .pr-badge,
+  .pr-foot,
+  #people-toggle { font-size: 12px !important; }
+  .pr-sub { margin-top: 1px; }
+
+  /* 首局 / 命格 / 引导 */
+  .fr-kicker,
+  .fr-sub,
+  .fr-note,
+  .fr-name,
+  .fr-more,
+  .fr-more-body p,
+  .fh-more,
+  .fp-kicker,
+  .fp-sub,
+  .fp-meta,
+  .fp-more,
+  .fp-more-note,
+  .fc-line,
+  .fc-good,
+  .fc-bad,
+  .fate-gitem .btn,
+  #hour-guide .hg-kicker,
+  #hour-guide .hg-text,
+  #hour-guide .hg-ok,
+  #hour-guide .hg-next-go,
+  .hour-tip-h b,
+  .hour-tip-t,
+  .hour-tip-x { font-size: 12px !important; }
+  .fp-actions .btn, .fate-actions .btn { min-height: 44px !important; }
+  .fp-compact .fate-card { min-height: 56px; }
+
+  /* 事件卡 */
+  .ev-kicker,
+  .ev-age,
+  .ev-age b,
+  .ev-chip,
+  .ev-note,
+  .ev-tail,
+  .ev-num,
+  .ev-keyhint,
+  .ev-years,
+  .ev-fate-note,
+  .ledger-mark .lm-kicker,
+  .ledger-mark .lm-row b,
+  .ledger-mark .lm-row span,
+  .ledger-close { font-size: 12px !important; }
+  .ev-num { line-height: 22px; }
+  .ev-panel .btn { font-size: 14px !important; }
+
+  /* 面板通用 */
+  .panel-title span,
+  .tab,
+  .craft-h,
+  .craft-row span,
+  .craft-row em,
+  .craft-row i,
+  .craft-row .btn,
+  .memory-debt .md-kicker,
+  .archive-hero .ah-kicker,
+  .archive-hero .ah-row b,
+  .archive-hero .ah-row span,
+  .sv-slot span,
+  .sv-confirm span,
+  .sv-text,
+  .sv-sec,
+  .lex-note { font-size: 12px !important; }
+  .craft-row .lg-acts .btn,
+  .craft-row .lg-acts-alt .btn { font-size: 12px !important; }
+  .panel .panel-text { font-size: calc(17px * var(--fs-k, 1)) !important; }
+  .panel .ev-body { font-size: calc(18px * var(--fs-k, 1)) !important; }
+  .panel .craft-row span { font-size: calc(13px * var(--fs-k, 1)) !important; }
+  .panel .craft-row em { font-size: calc(12.5px * var(--fs-k, 1)) !important; }
+
+  /* 图鉴 */
+  .cx-sec summary span,
+  .cx-sec summary em,
+  .cx-pbar,
+  .cx-pbar > span,
+  .cx-pbar > em,
+  .cx-total,
+  .cx-d-head em,
+  .cx-d-sub,
+  .cx-d-desc,
+  .cx-d-hint,
+  .cx-d-src,
+  .cx-group-title span,
+  .cx-item,
+  .end-cx-item em,
+  .end-cx-head span,
+  .end-cx-badge { font-size: 12px !important; }
+  .cx-grid { gap: 8px 6px; }
+  .cx-group-title { line-height: 1.5; }
+
+  /* 人物页 / 命簿 / 设置 */
+  .bh-sub,
+  .bh-bar,
+  .bh-bar em,
+  .bh-bar span,
+  .bh-tags span,
+  .bh-main > div > button,
+  .bh-main > div > span,
+  .bio-stats .bs b,
+  .bio-stats .bs span,
+  .br-chip,
+  .br-chip em,
+  .bpath-row,
+  .bp-k,
+  .bp-txt em,
+  .pb-badge,
+  .bio-empty,
+  .bio-fold > summary,
+  .bio-fold > summary span,
+  .bio-fold > summary i,
+  .bio-fold[open] > summary i::after,
+  .bio-sec-note,
+  #panel-root .sr-note,
+  #panel-root .legal-btn-row .btn,
+  #panel-root .set-row .sr-name,
+  #panel-root .set-row .sr-note,
+  #panel-root .set-key,
+  #panel-root .set-key .btn,
+  #panel-root .legal-inline > summary { font-size: 12px !important; }
+  .bh-main > div > button { padding: 4px 6px; }
+  .bh-tags span { padding: 2px 7px; }
+  .bio-stats .bs { padding: 7px 8px 6px; }
+  .bio-person { padding: 6px 6px; }
+}
+
+/* 长文案面板：390 下允许文字换行，不撑出横向滚动 */
+@media (max-width: 820px) {
+  .panel, .ev-panel, .fp-wrap, .fr-card, #panel-root .panel { overflow-x: hidden; }
+  .panel-title, .panel-text, .ev-body, .ev-tail, .ev-opts .btn,
+  .cx-sec summary, .cx-item, .bh-sub, .bio-path, .pr-name, .pr-sub {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .cx-item { white-space: normal; text-align: center; line-height: 1.35; }
+}
+
+/* W7-B7 补丁：首屏/人物页/命簿细项 */
+@media (max-width: 820px) {
+  .mc-who,
+  .mc-who i,
+  #people-list > div,
+  .risk-note,
+  .check-factors,
+  .check-reason,
+  .check-verdict,
+  .pp-role,
+  .pp-tags span,
+  .pp-bar small,
+  .pp-sec h4,
+  .pp-acts .btn,
+  .pp-gift,
+  .pp-mind,
+  .pp-line,
+  .yc-sub,
+  .yc-main em,
+  .yc-card .ev-chip,
+  .act-rec,
+  .yr-head span,
+  .yr-line,
+  .yr-foot,
+  .hour-tip-x,
+  .bh-bag { font-size: 12px !important; }
+  .bh-main > div[style*="display:flex"] { flex-wrap: wrap; gap: 4px 5px !important; }
+  .bh-main > div[style*="display:flex"] > span { white-space: nowrap; }
+  .people-empty { font-size: 12px !important; }
+}
+
+/* W7-B7 补丁 2：HUD 资源条单行铺满 + 人物卡让开 HUD */
+@media (max-width: 820px) {
+  #hud-right .vc-res { justify-content: flex-start; gap: 2px 2px; }
+  #hud-right .vc-res .vcr { padding: 1px 2px; gap: 1px; letter-spacing: 0; }
+  #hud-right .vc-res .vcr b { margin-left: 0; }
+  #hud-right .vc-res .w7-ico { width: 12px; height: 12px; }
+  .bh-main > div[style*="display:flex"] > span { flex: 0 0 100%; }
+}
+
+@media (max-width: 820px) {
+  /* HUD 底边实测 156px：人物卡下移留 8px 间隙，不再压住资源条 */
+  #vitalcard { top: calc(164px + env(safe-area-inset-top, 0px)); }
+}
+
+@media (max-width: 820px) {
+  /* 人物小卡压紧：下移让开 HUD 后仍不压住舆图首排热点 */
+  #vitalcard { top: calc(158px + env(safe-area-inset-top, 0px)); padding: 6px 10px; width: 214px; }
+  #vitalcard .vc-row { gap: 8px; }
+  #vc-avatar { width: 36px; height: 42px; }
+  #vitalcard .vc-name { font-size: 16px; }
+  #vitalcard .vc-sub { margin-top: 1px; }
+  #vitalcard .vc-hp { margin: 5px 0 3px; }
+  #vitalcard .vc-bot { line-height: 1.2; }
+}
