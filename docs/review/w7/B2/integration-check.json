@@ -1,0 +1,382 @@
+{
+  "task": "W7-B2",
+  "date": "2026-12-19",
+  "checks": {
+    "files": {
+      "pass": true,
+      "count_jpg": 30,
+      "count_webp": 30,
+      "max_jpg_bytes": 159631,
+      "max_webp_bytes": 159636,
+      "all_1280x720": true,
+      "all_review_copies_match": true,
+      "failed": []
+    },
+    "fallback": {
+      "pass": true,
+      "wrap": true,
+      "wrap_h": 200,
+      "pic_display": "none",
+      "bg": "radial-gradient(60% 80% at 22% 55%, rgba(79, 127, 120, 0.3), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 75% at 72% 42%, rgba(232, 201, 138, 0.15), rgba(0, 0, 0, 0) 68%), radial-gradient(45% 65% at 50% 85%, rgba(178, 59, 50, 0.12), rgba(0, 0, 0, 0) 70%), linear-gradient(160deg, rgb(11, 17, 20), rgb(5, 7, 12))"
+    },
+    "browser": {
+      "pass": true,
+      "loaded_count": 30,
+      "cg_404": [],
+      "failed": [],
+      "rows": [
+        {
+          "art_key": "w7-e1",
+          "via": "?cg=w7-e1",
+          "ok": true,
+          "wrap": {
+            "x": 441,
+            "y": 254.5,
+            "width": 560,
+            "height": 200,
+            "top": 254.5,
+            "right": 1001,
+            "bottom": 454.5,
+            "left": 441
+          },
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e1.webp?v=14",
+          "nw": 1280,
+          "nh": 720
+        },
+        {
+          "art_key": "w7-e2",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e2.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e3",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e3.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e4",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e4.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e5",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e5.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e6",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e6.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e7",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e7.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e8",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e8.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e9",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e9.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e10",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e10.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e11",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e11.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e12",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e12.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e13",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e13.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e14",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e14.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e15",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e15.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e16",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e16.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e17",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e17.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e18",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e18.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e19",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e19.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e20",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e20.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e21",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e21.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e22",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e22.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e23",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e23.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e24",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e24.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e25",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e25.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e26",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e26.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e27",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e27.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e28",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e28.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e29",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e29.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        },
+        {
+          "art_key": "w7-e30",
+          "via": "card.img",
+          "ok": true,
+          "src": "http://127.0.0.1:32915/assets/cg/w7-e30.webp?v=14",
+          "nw": 1280,
+          "nh": 720,
+          "complete": true,
+          "h": 200,
+          "ww": 560
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "screenshots": [
+    "event-card-1440-w7-e1.jpg",
+    "event-card-1440-w7-e12.jpg",
+    "event-card-1440-w7-e17.jpg",
+    "event-card-1440-w7-e20.jpg",
+    "event-card-1440-w7-e23.jpg",
+    "event-card-1440-w7-e26.jpg",
+    "event-card-1440-w7-e30.jpg",
+    "event-card-1440-w7-e7.jpg",
+    "event-card-390-w7-e20.jpg",
+    "fallback-ink-1440.jpg"
+  ],
+  "pass": true
+}

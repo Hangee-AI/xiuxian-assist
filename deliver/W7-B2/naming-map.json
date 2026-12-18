@@ -1,0 +1,337 @@
+{
+  "task": "W7-B2",
+  "naming_rule": "artKey / img field = w7-e{n}, n=1..30; runtime files = public/assets/cg/w7-e{n}.jpg + .webp",
+  "note_for_E1": "E1 的 30 张高光事件建议按 w7-e1..w7-e30 顺序配图（可用 img: 'w7-eN' 或 cg: 'w7-eN'）；若 E1 的 artKey 命名/编号顺序不同，只需按主题映射，文件可重命名或加映射表，不改画风。",
+  "assets": [
+    {
+      "art_key": "w7-e1",
+      "category": "山门",
+      "title_zh": "叩山门",
+      "moment_zh": "新入门的剑修跪在湿青石阶上，以掌贴门槛、扶剑而立，第一束天光穿云落向山门。",
+      "suggested_img_field": "w7-e1",
+      "files": [
+        "public/assets/cg/w7-e1.jpg",
+        "public/assets/cg/w7-e1.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e2",
+      "category": "山门",
+      "title_zh": "撞晨钟",
+      "moment_zh": "小弟子在钟楼拉绳撞钟，巨钟与晨光压在头顶，云海在脚下展开。",
+      "suggested_img_field": "w7-e2",
+      "files": [
+        "public/assets/cg/w7-e2.jpg",
+        "public/assets/cg/w7-e2.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e3",
+      "category": "山门",
+      "title_zh": "测灵石",
+      "moment_zh": "少年一掌按上测灵石碑，石纹自掌下亮起青金裂纹，广场人群远远围着。",
+      "suggested_img_field": "w7-e3",
+      "files": [
+        "public/assets/cg/w7-e3.jpg",
+        "public/assets/cg/w7-e3.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e4",
+      "category": "山门",
+      "title_zh": "屋檐罚跪",
+      "moment_zh": "雨夜长廊下，少年跪在积水石板上，头顶一盏纸灯把雨丝照成金线。",
+      "suggested_img_field": "w7-e4",
+      "files": [
+        "public/assets/cg/w7-e4.jpg",
+        "public/assets/cg/w7-e4.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e5",
+      "category": "山门",
+      "title_zh": "藏经阁夜读",
+      "moment_zh": "深夜藏经阁，少年在齐顶书架之间就一盏孤灯偷读旧卷，光只照亮侧脸与书页。",
+      "suggested_img_field": "w7-e5",
+      "files": [
+        "public/assets/cg/w7-e5.jpg",
+        "public/assets/cg/w7-e5.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e6",
+      "category": "山门",
+      "title_zh": "辞别山门",
+      "moment_zh": "弟子背着行囊在门槛前回头望最后一眼，山门剪影框住远处云路与长阶。",
+      "suggested_img_field": "w7-e6",
+      "files": [
+        "public/assets/cg/w7-e6.jpg",
+        "public/assets/cg/w7-e6.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e7",
+      "category": "剑冢",
+      "title_zh": "拔古剑",
+      "moment_zh": "浅水剑冢中，剑修双手握住一柄插在石中的古剑，冷光从崖缝落下，水花与红绸同时扬起。",
+      "suggested_img_field": "w7-e7",
+      "files": [
+        "public/assets/cg/w7-e7.jpg",
+        "public/assets/cg/w7-e7.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e8",
+      "category": "剑冢",
+      "title_zh": "万剑低鸣",
+      "moment_zh": "剑修立于万剑环阵中央，四周古剑齐齐向中心倾斜低鸣，天光自正上方压成光柱。",
+      "suggested_img_field": "w7-e8",
+      "files": [
+        "public/assets/cg/w7-e8.jpg",
+        "public/assets/cg/w7-e8.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e9",
+      "category": "剑冢",
+      "title_zh": "断剑重铸",
+      "moment_zh": "炉火旁老匠与弟子对锤重铸断剑，赤红火星沿对角线飞溅，暗青洞窟只亮一炉。",
+      "suggested_img_field": "w7-e9",
+      "files": [
+        "public/assets/cg/w7-e9.jpg",
+        "public/assets/cg/w7-e9.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e10",
+      "category": "剑冢",
+      "title_zh": "雾中剑灵",
+      "moment_zh": "弟子背对镜头面对雾中巨型剑灵，万剑悬空，一道冷光斜贯两者之间。",
+      "suggested_img_field": "w7-e10",
+      "files": [
+        "public/assets/cg/w7-e10.jpg",
+        "public/assets/cg/w7-e10.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e11",
+      "category": "剑冢",
+      "title_zh": "守剑婢点灯",
+      "moment_zh": "守剑婢侧身把一盏小灯放在剑碑前，一排排古剑向深处退去，暖光只照她手边。",
+      "suggested_img_field": "w7-e11",
+      "files": [
+        "public/assets/cg/w7-e11.jpg",
+        "public/assets/cg/w7-e11.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e12",
+      "category": "剑冢",
+      "title_zh": "雨中折剑",
+      "moment_zh": "暴雨里剑修举剑劈向巨石，剑身折断、红绳崩开，闪电把断片照成白色。",
+      "suggested_img_field": "w7-e12",
+      "files": [
+        "public/assets/cg/w7-e12.jpg",
+        "public/assets/cg/w7-e12.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e13",
+      "category": "后山",
+      "title_zh": "三界门开",
+      "moment_zh": "提灯弟子站在三拱石门之前，中央门洞渗出幽青雾光，石阶与群鸟被光勾出轮廓。",
+      "suggested_img_field": "w7-e13",
+      "files": [
+        "public/assets/cg/w7-e13.jpg",
+        "public/assets/cg/w7-e13.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e14",
+      "category": "后山",
+      "title_zh": "心渊塔垂降",
+      "moment_zh": "弟子沿铁链垂降塔侧深渊，手中孤灯在巨塔与黑崖之间晃出一团暖光。",
+      "suggested_img_field": "w7-e14",
+      "files": [
+        "public/assets/cg/w7-e14.jpg",
+        "public/assets/cg/w7-e14.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e15",
+      "category": "后山",
+      "title_zh": "黑潭照影",
+      "moment_zh": "弟子蹲在黑潭边伸手触水，水面倒影却不是自己，月光束落在倒影与水纹之间。",
+      "suggested_img_field": "w7-e15",
+      "files": [
+        "public/assets/cg/w7-e15.jpg",
+        "public/assets/cg/w7-e15.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e16",
+      "category": "后山",
+      "title_zh": "崖边灵草",
+      "moment_zh": "弟子在崖壁采到发光灵草，雾中巨蛇之影自右上盘起，一束光只照亮手中草叶。",
+      "suggested_img_field": "w7-e16",
+      "files": [
+        "public/assets/cg/w7-e16.jpg",
+        "public/assets/cg/w7-e16.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e17",
+      "category": "后山",
+      "title_zh": "旧阵眼启",
+      "moment_zh": "俯看圆形旧阵窟，弟子跪在阵心嵌入断剑，阵纹自中心亮起青金光线，顶缝冷光直落。",
+      "suggested_img_field": "w7-e17",
+      "files": [
+        "public/assets/cg/w7-e17.jpg",
+        "public/assets/cg/w7-e17.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e18",
+      "category": "后山",
+      "title_zh": "忘川放灯",
+      "moment_zh": "弟子站在木栈桥头放走一盏纸灯，黑河上漂满灯火，红绳在指间垂下。",
+      "suggested_img_field": "w7-e18",
+      "files": [
+        "public/assets/cg/w7-e18.jpg",
+        "public/assets/cg/w7-e18.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e19",
+      "category": "渡劫",
+      "title_zh": "雷云聚顶",
+      "moment_zh": "孤峰石台上剑修独立，剑插石缝，头顶雷云旋成巨涡，衣袍与残幡被狂风掀起。",
+      "suggested_img_field": "w7-e19",
+      "files": [
+        "public/assets/cg/w7-e19.jpg",
+        "public/assets/cg/w7-e19.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e20",
+      "category": "渡劫",
+      "title_zh": "第一道雷",
+      "moment_zh": "剑修腾空斜斩向落雷，白蓝电光把剑身与人影照成剪影，碎石与雨向四周炸开。",
+      "suggested_img_field": "w7-e20",
+      "files": [
+        "public/assets/cg/w7-e20.jpg",
+        "public/assets/cg/w7-e20.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e21",
+      "category": "渡劫",
+      "title_zh": "心魔镜",
+      "moment_zh": "剑修跪坐在浮空黑镜前，镜中映出另一个自己，红绳缠腕，一道冷光横贯两人之间。",
+      "suggested_img_field": "w7-e21",
+      "files": [
+        "public/assets/cg/w7-e21.jpg",
+        "public/assets/cg/w7-e21.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e22",
+      "category": "渡劫",
+      "title_zh": "同门护法",
+      "moment_zh": "数名同门持剑围成护法阵，阵心弟子盘坐，青金屏障挡住圈外落雷，雨夜暖灯一点。",
+      "suggested_img_field": "w7-e22",
+      "files": [
+        "public/assets/cg/w7-e22.jpg",
+        "public/assets/cg/w7-e22.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e23",
+      "category": "渡劫",
+      "title_zh": "丹炉挡雷",
+      "moment_zh": "剑修以铜丹炉高举挡雷，炉口喷出药雾与符光，一条雷柱被炉盖劈成两股。",
+      "suggested_img_field": "w7-e23",
+      "files": [
+        "public/assets/cg/w7-e23.jpg",
+        "public/assets/cg/w7-e23.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e24",
+      "category": "渡劫",
+      "title_zh": "剑开天门",
+      "moment_zh": "剑修御剑冲入云海之上，剑光劈开雷云露出巨门，金光与红绸自下而上贯穿画面。",
+      "suggested_img_field": "w7-e24",
+      "files": [
+        "public/assets/cg/w7-e24.jpg",
+        "public/assets/cg/w7-e24.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e25",
+      "category": "暮年",
+      "title_zh": "旧剑归鞘",
+      "moment_zh": "白发老者坐在廊下台阶，把旧剑缓缓推回鞘中，一道低斜暖光穿过庭院照亮尘与落叶。",
+      "suggested_img_field": "w7-e25",
+      "files": [
+        "public/assets/cg/w7-e25.jpg",
+        "public/assets/cg/w7-e25.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e26",
+      "category": "暮年",
+      "title_zh": "灯下命簿",
+      "moment_zh": "雨夜窗边，老者就一盏油灯在旧命簿上落笔，红线系在册角，窗缝漏进一道冷光。",
+      "suggested_img_field": "w7-e26",
+      "files": [
+        "public/assets/cg/w7-e26.jpg",
+        "public/assets/cg/w7-e26.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e27",
+      "category": "暮年",
+      "title_zh": "山巅望云",
+      "moment_zh": "老者拄杖立在崖边远望云海落日，身影很小，天光与云海把画面拉得很宽。",
+      "suggested_img_field": "w7-e27",
+      "files": [
+        "public/assets/cg/w7-e27.jpg",
+        "public/assets/cg/w7-e27.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e28",
+      "category": "暮年",
+      "title_zh": "松下对坐",
+      "moment_zh": "两老者在古松下石桌对坐，一人把旧信物与红线推过桌面，树隙暖光落在两人手间。",
+      "suggested_img_field": "w7-e28",
+      "files": [
+        "public/assets/cg/w7-e28.jpg",
+        "public/assets/cg/w7-e28.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e29",
+      "category": "暮年",
+      "title_zh": "树下坐化",
+      "moment_zh": "老者在古树洞中盘坐，身形化作墨蝶与光尘缓缓散开，顶上一束光柱与远处弟子剪影。",
+      "suggested_img_field": "w7-e29",
+      "files": [
+        "public/assets/cg/w7-e29.jpg",
+        "public/assets/cg/w7-e29.webp"
+      ]
+    },
+    {
+      "art_key": "w7-e30",
+      "category": "暮年",
+      "title_zh": "传灯",
+      "moment_zh": "山门雪夜，老者把一盏灯与一把旧剑交到年轻弟子手中，灯火在两人之间亮成唯一暖光。",
+      "suggested_img_field": "w7-e30",
+      "files": [
+        "public/assets/cg/w7-e30.jpg",
+        "public/assets/cg/w7-e30.webp"
+      ]
+    }
+  ]
+}

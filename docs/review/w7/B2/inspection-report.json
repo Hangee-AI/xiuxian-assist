@@ -1,0 +1,499 @@
+{
+  "task": "W7-B2",
+  "method": "逐张 visual inspection（contact-sheet-01..05 大图 + contact-sheet 总览）+ 程序化指标（亮度/中心-边缘比/锐度）",
+  "checks_common": {
+    "no_text_or_watermark": true,
+    "no_pseudo_glyphs": true,
+    "standalone_screenshot_moment": true,
+    "unique_composition": true,
+    "style_matches_W7_B1": true
+  },
+  "notes": "每张均包含人物姿态 + 环境 + 一束光/一个动作；构图类型覆盖跪拜/仰拍/俯拍/侧影/背影/径向/对称/对角动作/镜像/双人/内景/水景等，避免同构图换色。",
+  "assets": [
+    {
+      "art_key": "w7-e1",
+      "category_zh": "山门",
+      "title_zh": "叩山门",
+      "composition_type_zh": "Subject slightly left of center, a long diagonal stairway rising to the right, tall gate pillars framing the vertical light shaft.",
+      "visual_check": "PASS",
+      "note": "首图直接由 MATLAB/prompt 生成；跪姿+湿石阶+门缝天光，人物在左中、长阶向右上，独立截图成立。",
+      "metrics": {
+        "jpg_bytes": 158144,
+        "webp_bytes": 158226,
+        "jpg_quality": 44,
+        "webp_quality": 37,
+        "center_edge_ratio": 2.498,
+        "sharpness_proxy": 0.13037
+      }
+    },
+    {
+      "art_key": "w7-e2",
+      "category_zh": "山门",
+      "title_zh": "撞晨钟",
+      "composition_type_zh": "Bell dominates the upper right, the disciple is a small dark silhouette at lower left, ropes and roof beams create strong diagonals.",
+      "visual_check": "PASS",
+      "note": "低机位仰拍；拉绳撞钟，钟体占右上，晨光斜切，构图与 e1 完全不同。",
+      "metrics": {
+        "jpg_bytes": 159484,
+        "webp_bytes": 159206,
+        "jpg_quality": 67,
+        "webp_quality": 72,
+        "center_edge_ratio": 3.63,
+        "sharpness_proxy": 0.07761
+      }
+    },
+    {
+      "art_key": "w7-e3",
+      "category_zh": "山门",
+      "title_zh": "测灵石",
+      "composition_type_zh": "Stele vertical on the left third, the figure at center in profile, open misty plaza receding to the right.",
+      "visual_check": "PASS",
+      "note": "侧身按碑；左侧碑体竖向+右侧广场纵深，裂纹青金光为唯一亮源。",
+      "metrics": {
+        "jpg_bytes": 157723,
+        "webp_bytes": 156470,
+        "jpg_quality": 45,
+        "webp_quality": 36,
+        "center_edge_ratio": 1.903,
+        "sharpness_proxy": 0.1309
+      }
+    },
+    {
+      "art_key": "w7-e4",
+      "category_zh": "山门",
+      "title_zh": "屋檐罚跪",
+      "composition_type_zh": "Figure small in the lower-left quadrant, the corridor pillars receding diagonally to upper right, warm lantern light pooling below center.",
+      "visual_check": "PASS",
+      "note": "俯拍雨夜长廊；人物小、纸灯暖光把雨丝照成金线，画面中下暖区明确。",
+      "metrics": {
+        "jpg_bytes": 158096,
+        "webp_bytes": 157216,
+        "jpg_quality": 36,
+        "webp_quality": 31,
+        "center_edge_ratio": 2.481,
+        "sharpness_proxy": 0.14472
+      }
+    },
+    {
+      "art_key": "w7-e5",
+      "category_zh": "山门",
+      "title_zh": "藏经阁夜读",
+      "composition_type_zh": "Strong vertical shelves frame both sides, the figure and lamp sit low center-right, a tall ladder creates a vertical line on the left.",
+      "visual_check": "PASS",
+      "note": "内景书架垂线；孤灯只照手与侧脸，书页无字。",
+      "metrics": {
+        "jpg_bytes": 154394,
+        "webp_bytes": 158460,
+        "jpg_quality": 73,
+        "webp_quality": 82,
+        "center_edge_ratio": 1.939,
+        "sharpness_proxy": 0.05973
+      }
+    },
+    {
+      "art_key": "w7-e6",
+      "category_zh": "山门",
+      "title_zh": "辞别山门",
+      "composition_type_zh": "Deep arch framing with the figure at lower right of center, the winding stairway and valley opening toward the left distance.",
+      "visual_check": "PASS",
+      "note": "山门深框背影回望；人物右中、云路向左开口。",
+      "metrics": {
+        "jpg_bytes": 158100,
+        "webp_bytes": 159276,
+        "jpg_quality": 54,
+        "webp_quality": 52,
+        "center_edge_ratio": 3.122,
+        "sharpness_proxy": 0.10931
+      }
+    },
+    {
+      "art_key": "w7-e7",
+      "category_zh": "剑冢",
+      "title_zh": "拔古剑",
+      "composition_type_zh": "Low-angle wide shot, the blade running diagonally from lower left to center, the figure braced at center right, sword field receding into mist.",
+      "visual_check": "PASS",
+      "note": "低机位斜向拔剑；剑身对角线、水花与红绸同扬，动作感强。",
+      "metrics": {
+        "jpg_bytes": 158385,
+        "webp_bytes": 159298,
+        "jpg_quality": 47,
+        "webp_quality": 39,
+        "center_edge_ratio": 2.134,
+        "sharpness_proxy": 0.13407
+      }
+    },
+    {
+      "art_key": "w7-e8",
+      "category_zh": "剑冢",
+      "title_zh": "万剑低鸣",
+      "composition_type_zh": "Radial symmetry around the figure at center, a bright vertical light column, swords forming concentric rings across the wide frame.",
+      "visual_check": "PASS",
+      "note": "俯拍径向万剑环阵；中心人物+竖向冷光柱，构图类型独特。",
+      "metrics": {
+        "jpg_bytes": 158562,
+        "webp_bytes": 158746,
+        "jpg_quality": 44,
+        "webp_quality": 39,
+        "center_edge_ratio": 2.995,
+        "sharpness_proxy": 0.14145
+      }
+    },
+    {
+      "art_key": "w7-e9",
+      "category_zh": "剑冢",
+      "title_zh": "断剑重铸",
+      "composition_type_zh": "Side-on action staging, anvil and blade at center-left, hammer arm and sparks sweeping toward upper right, deep dark cave framing both sides.",
+      "visual_check": "PASS",
+      "note": "洞窟侧向打铁；炉火橙红火星对角线，暗青背景。",
+      "metrics": {
+        "jpg_bytes": 156549,
+        "webp_bytes": 159636,
+        "jpg_quality": 62,
+        "webp_quality": 68,
+        "center_edge_ratio": 2.798,
+        "sharpness_proxy": 0.08636
+      }
+    },
+    {
+      "art_key": "w7-e10",
+      "category_zh": "剑冢",
+      "title_zh": "雾中剑灵",
+      "composition_type_zh": "Foreground disciple silhouette at lower left, giant spirit filling the right-center, suspended swords leading the eye diagonally into depth.",
+      "visual_check": "PASS",
+      "note": "过肩背影看巨型剑灵；前景小剪影/右侧巨灵/斜向冷光，层次清楚。",
+      "metrics": {
+        "jpg_bytes": 159631,
+        "webp_bytes": 157316,
+        "jpg_quality": 47,
+        "webp_quality": 37,
+        "center_edge_ratio": 1.846,
+        "sharpness_proxy": 0.13361
+      }
+    },
+    {
+      "art_key": "w7-e11",
+      "category_zh": "剑冢",
+      "title_zh": "守剑婢点灯",
+      "composition_type_zh": "Side composition with the lantern low at left-center, the woman's silhouette center, sword rows receding diagonally to the right.",
+      "visual_check": "PASS",
+      "note": "守剑婢侧身放灯；暖光低处、剑碑队列向右后方退去。",
+      "metrics": {
+        "jpg_bytes": 159404,
+        "webp_bytes": 157398,
+        "jpg_quality": 67,
+        "webp_quality": 69,
+        "center_edge_ratio": 2.617,
+        "sharpness_proxy": 0.0794
+      }
+    },
+    {
+      "art_key": "w7-e12",
+      "category_zh": "剑冢",
+      "title_zh": "雨中折剑",
+      "composition_type_zh": "Strong diagonal from raised hands upper left to the impact point lower right, lightning burst at top left, broken blade fragments fanning across center.",
+      "visual_check": "PASS",
+      "note": "暴雨低机位折剑；闪电左上、断片向右下炸开，强对角动作。",
+      "metrics": {
+        "jpg_bytes": 157747,
+        "webp_bytes": 155930,
+        "jpg_quality": 37,
+        "webp_quality": 27,
+        "center_edge_ratio": 2.006,
+        "sharpness_proxy": 0.15398
+      }
+    },
+    {
+      "art_key": "w7-e13",
+      "category_zh": "后山",
+      "title_zh": "三界门开",
+      "composition_type_zh": "Near-symmetric gate architecture dominating the frame, figure small bottom-left of center, cold light pouring from the central arch toward the viewer.",
+      "visual_check": "PASS",
+      "note": "三拱石门正面构图；中央幽青门洞、提灯小人偏左下；红布条为素色无字（已重生去除伪字）。",
+      "metrics": {
+        "jpg_bytes": 159009,
+        "webp_bytes": 157128,
+        "jpg_quality": 67,
+        "webp_quality": 71,
+        "center_edge_ratio": 3.276,
+        "sharpness_proxy": 0.08143
+      }
+    },
+    {
+      "art_key": "w7-e14",
+      "category_zh": "后山",
+      "title_zh": "心渊塔垂降",
+      "composition_type_zh": "Pagoda mass on the right third, dark cliff wall on the left, the descending figure and swinging lantern near center with strong vertical chain lines.",
+      "visual_check": "PASS",
+      "note": "高塔/黑崖夹持的竖向垂降；铁链竖线+摆灯暖光，人物居中。",
+      "metrics": {
+        "jpg_bytes": 159246,
+        "webp_bytes": 156028,
+        "jpg_quality": 41,
+        "webp_quality": 31,
+        "center_edge_ratio": 2.378,
+        "sharpness_proxy": 0.14376
+      }
+    },
+    {
+      "art_key": "w7-e15",
+      "category_zh": "后山",
+      "title_zh": "黑潭照影",
+      "composition_type_zh": "Over-water composition, the reflection and moonlight patch centered, the crouching figure upper right, reeds framing lower left.",
+      "visual_check": "PASS",
+      "note": "贴水面低视；黑潭倒影/月束居中、人物蹲右岸，反光与波纹清晰。",
+      "metrics": {
+        "jpg_bytes": 157693,
+        "webp_bytes": 158158,
+        "jpg_quality": 55,
+        "webp_quality": 56,
+        "center_edge_ratio": 2.022,
+        "sharpness_proxy": 0.10252
+      }
+    },
+    {
+      "art_key": "w7-e16",
+      "category_zh": "后山",
+      "title_zh": "崖边灵草",
+      "composition_type_zh": "Strong diagonal rock ledge from lower left to upper right, herbal light at lower-left center, the serpent shadow looming upper right.",
+      "visual_check": "PASS",
+      "note": "崖壁对角线；左下采草人物、右上雾中蛇影，灵草光聚焦。",
+      "metrics": {
+        "jpg_bytes": 157881,
+        "webp_bytes": 155386,
+        "jpg_quality": 77,
+        "webp_quality": 80,
+        "center_edge_ratio": 1.912,
+        "sharpness_proxy": 0.05457
+      }
+    },
+    {
+      "art_key": "w7-e17",
+      "category_zh": "后山",
+      "title_zh": "旧阵眼启",
+      "composition_type_zh": "Top-down slightly tilted circular composition, array rings centered, figure small at center, vertical light beam anchoring the middle.",
+      "visual_check": "PASS",
+      "note": "俯看圆形阵窟；阵心人物+顶缝光柱，圆形径向构图。",
+      "metrics": {
+        "jpg_bytes": 156317,
+        "webp_bytes": 154816,
+        "jpg_quality": 69,
+        "webp_quality": 77,
+        "center_edge_ratio": 5.776,
+        "sharpness_proxy": 0.0842
+      }
+    },
+    {
+      "art_key": "w7-e18",
+      "category_zh": "后山",
+      "title_zh": "忘川放灯",
+      "composition_type_zh": "Pier entering diagonally from lower left, figure at left-center, river of lights sweeping across the right two thirds into misty depth.",
+      "visual_check": "PASS",
+      "note": "栈桥斜入左下；人物放灯、右侧黑河灯海延伸，宽景深。",
+      "metrics": {
+        "jpg_bytes": 157818,
+        "webp_bytes": 158652,
+        "jpg_quality": 42,
+        "webp_quality": 36,
+        "center_edge_ratio": 1.464,
+        "sharpness_proxy": 0.12788
+      }
+    },
+    {
+      "art_key": "w7-e19",
+      "category_zh": "渡劫",
+      "title_zh": "雷云聚顶",
+      "composition_type_zh": "Platform rim low in the foreground, figure small dead-center, the cloud vortex dominating the upper two thirds of the frame.",
+      "visual_check": "PASS",
+      "note": "孤峰低机位；中央小人+占据上 2/3 的雷云涡旋，压迫感强。",
+      "metrics": {
+        "jpg_bytes": 158128,
+        "webp_bytes": 157688,
+        "jpg_quality": 43,
+        "webp_quality": 33,
+        "center_edge_ratio": 2.155,
+        "sharpness_proxy": 0.14187
+      }
+    },
+    {
+      "art_key": "w7-e20",
+      "category_zh": "渡劫",
+      "title_zh": "第一道雷",
+      "composition_type_zh": "Diagonal clash from lower-left figure to upper-right lightning, bright impact point at center-right, debris radiating toward frame edges.",
+      "visual_check": "PASS",
+      "note": "腾空斜斩落雷；左下人影/右上雷柱，撞击白蓝高光与红绸反向飘动。",
+      "metrics": {
+        "jpg_bytes": 156405,
+        "webp_bytes": 157036,
+        "jpg_quality": 32,
+        "webp_quality": 22,
+        "center_edge_ratio": 1.905,
+        "sharpness_proxy": 0.1745
+      }
+    },
+    {
+      "art_key": "w7-e21",
+      "category_zh": "渡劫",
+      "title_zh": "心魔镜",
+      "composition_type_zh": "Two figures facing each other across a glowing mirror plane, left figure in shadow, right reflection rim-lit, horizontal light beam linking center.",
+      "visual_check": "PASS",
+      "note": "左右对坐式镜像；黑镜反射与横向冷光连接两人，情绪向。",
+      "metrics": {
+        "jpg_bytes": 158096,
+        "webp_bytes": 154906,
+        "jpg_quality": 72,
+        "webp_quality": 77,
+        "center_edge_ratio": 3.926,
+        "sharpness_proxy": 0.06745
+      }
+    },
+    {
+      "art_key": "w7-e22",
+      "category_zh": "渡劫",
+      "title_zh": "同门护法",
+      "composition_type_zh": "Circular staging around the central seated figure, lightning breaking outside the ring, barrier arc sweeping across the upper frame.",
+      "visual_check": "PASS",
+      "note": "圆形护法阵；四人环立+中央盘坐，青金屏障弧线与圈外雷击。",
+      "metrics": {
+        "jpg_bytes": 156918,
+        "webp_bytes": 157118,
+        "jpg_quality": 31,
+        "webp_quality": 21,
+        "center_edge_ratio": 1.997,
+        "sharpness_proxy": 0.17526
+      }
+    },
+    {
+      "art_key": "w7-e23",
+      "category_zh": "渡劫",
+      "title_zh": "丹炉挡雷",
+      "composition_type_zh": "Cauldron raised large in the right foreground, the cultivator braced low left, lightning splitting into a V above center.",
+      "visual_check": "PASS",
+      "note": "前景铜丹炉举起挡雷；炉口橙红、雷柱分叉 V 形，纸符为空白无字（已重生去伪字）。",
+      "metrics": {
+        "jpg_bytes": 157444,
+        "webp_bytes": 158056,
+        "jpg_quality": 28,
+        "webp_quality": 18,
+        "center_edge_ratio": 1.931,
+        "sharpness_proxy": 0.19791
+      }
+    },
+    {
+      "art_key": "w7-e24",
+      "category_zh": "渡劫",
+      "title_zh": "剑开天门",
+      "composition_type_zh": "Strong upward vertical composition, figure at lower center, sword-light arc curving toward the gate of light at upper center.",
+      "visual_check": "PASS",
+      "note": "仰视飞升；人物下中、剑光弧线指向上方天门，竖向构图。",
+      "metrics": {
+        "jpg_bytes": 159370,
+        "webp_bytes": 157584,
+        "jpg_quality": 34,
+        "webp_quality": 22,
+        "center_edge_ratio": 2.067,
+        "sharpness_proxy": 0.17928
+      }
+    },
+    {
+      "art_key": "w7-e25",
+      "category_zh": "暮年",
+      "title_zh": "旧剑归鞘",
+      "composition_type_zh": "Medium side composition, figure and sword at left-center, the warm beam crossing from right to left through drifting leaves.",
+      "visual_check": "PASS",
+      "note": "廊下侧景；老者收剑、右侧低斜暖光穿过落叶，安静收束。",
+      "metrics": {
+        "jpg_bytes": 156947,
+        "webp_bytes": 158600,
+        "jpg_quality": 48,
+        "webp_quality": 38,
+        "center_edge_ratio": 1.884,
+        "sharpness_proxy": 0.12371
+      }
+    },
+    {
+      "art_key": "w7-e26",
+      "category_zh": "暮年",
+      "title_zh": "灯下命簿",
+      "composition_type_zh": "Desk and lamp centered-right, figure left in soft shadow, window lattice forming a cool vertical frame on the right.",
+      "visual_check": "PASS",
+      "note": "窗边内景；雨窗冷光在右、油灯暖光在案，命簿页面空白无字（已重生去伪字）。",
+      "metrics": {
+        "jpg_bytes": 157021,
+        "webp_bytes": 158596,
+        "jpg_quality": 45,
+        "webp_quality": 43,
+        "center_edge_ratio": 2.462,
+        "sharpness_proxy": 0.12809
+      }
+    },
+    {
+      "art_key": "w7-e27",
+      "category_zh": "暮年",
+      "title_zh": "山巅望云",
+      "composition_type_zh": "Figure small in the lower-left third, cloud sea and setting sun filling the right two thirds, long horizon line across the frame.",
+      "visual_check": "PASS",
+      "note": "大远景崖边；人物小在左下、右侧云海落日与长地平线，暮年辽阔。",
+      "metrics": {
+        "jpg_bytes": 157627,
+        "webp_bytes": 157716,
+        "jpg_quality": 55,
+        "webp_quality": 53,
+        "center_edge_ratio": 2.276,
+        "sharpness_proxy": 0.10054
+      }
+    },
+    {
+      "art_key": "w7-e28",
+      "category_zh": "暮年",
+      "title_zh": "松下对坐",
+      "composition_type_zh": "Side-on staging with the two figures balanced left and right, stone table and token at center, pine boughs framing the top edge.",
+      "visual_check": "PASS",
+      "note": "古松下双人侧坐；石桌/信物/红线居中，松枝框顶，暖光落手。",
+      "metrics": {
+        "jpg_bytes": 159319,
+        "webp_bytes": 157958,
+        "jpg_quality": 40,
+        "webp_quality": 34,
+        "center_edge_ratio": 2.388,
+        "sharpness_proxy": 0.15373
+      }
+    },
+    {
+      "art_key": "w7-e29",
+      "category_zh": "暮年",
+      "title_zh": "树下坐化",
+      "composition_type_zh": "Centered vertical composition, seated figure at center, upward light beam and rising petals, small witness silhouettes at lower left and right edges.",
+      "visual_check": "PASS",
+      "note": "中央对称坐化；竖向光柱+墨蝶光尘上升，两侧弟子剪影。",
+      "metrics": {
+        "jpg_bytes": 156864,
+        "webp_bytes": 157682,
+        "jpg_quality": 60,
+        "webp_quality": 60,
+        "center_edge_ratio": 2.276,
+        "sharpness_proxy": 0.09623
+      }
+    },
+    {
+      "art_key": "w7-e30",
+      "category_zh": "暮年",
+      "title_zh": "传灯",
+      "composition_type_zh": "Profile two-shot facing each other across the center, lantern at the exact center of light, dark gate arch framing both figures.",
+      "visual_check": "PASS",
+      "note": "雪夜山门双人侧影；灯焰居中唯一暖光，红绳牵旧剑。",
+      "metrics": {
+        "jpg_bytes": 159410,
+        "webp_bytes": 158240,
+        "jpg_quality": 57,
+        "webp_quality": 62,
+        "center_edge_ratio": 2.966,
+        "sharpness_proxy": 0.0986
+      }
+    }
+  ],
+  "regenerated_for_no_glyphs": [
+    "w7-e13 (红布条去黑字) ",
+    "w7-e23 (纸符改空白无字)",
+    "w7-e26 (命簿/卷轴改空白无字)"
+  ]
+}

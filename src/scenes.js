@@ -7323,13 +7323,20 @@ function chipHtml(s) {
   return String(s).startsWith('剑意') ? `${iconHtml('sword', 14)}${s}` : s;
 }
 
-/* CG 横幅：assets/cg/<name>.jpg。只在主线/渡劫/结局这些重情绪处挂。
-   图没生成时 onerror 自摘——绝不会破图，也绝不会导致白屏或横向滚动。 */
+/* CG 横幅：assets/cg/<name>.jpg/.webp（W7-B2 高光事件插画）。只在主线/渡劫/结局/高光事件挂。
+   优先 WebP + JPG 兜底；缺图/加载失败时露出统一墨迹纹样底，不留白、不破版、不横向滚动。 */
 function cgBanner(name, h = 200) {
   if (!name) return '';
-  return `<img class="ev-cg" src="./assets/cg/${name}.jpg?v=${ASSET_VER}" alt="" loading="lazy"
-    style="display:block;width:calc(100% + 68px);height:${h}px;object-fit:cover;margin:-34px -34px 16px;border-radius:3px 3px 0 0"
-    onerror="this.remove()">`;
+  const base = String(name).trim().replace(/^.*\//, '').replace(/\.(jpe?g|webp)$/i, '');
+  if (!base) return '';
+  const ink = 'background:radial-gradient(60% 80% at 22% 55%,rgba(79,127,120,.30),transparent 70%),radial-gradient(55% 75% at 72% 42%,rgba(232,201,138,.15),transparent 68%),radial-gradient(45% 65% at 50% 85%,rgba(178,59,50,.12),transparent 70%),linear-gradient(160deg,#0b1114,#05070c)';
+  return `<div class="ev-cg-wrap" style="position:relative;width:calc(100% + 68px);height:${h}px;margin:-34px -34px 16px;border-radius:3px 3px 0 0;overflow:hidden;${ink}">
+    <picture style="display:block;width:100%;height:100%">
+      <source srcset="./assets/cg/${base}.webp?v=${ASSET_VER}" type="image/webp">
+      <img class="ev-cg" src="./assets/cg/${base}.jpg?v=${ASSET_VER}" alt="" loading="lazy" decoding="async"
+        style="display:block;width:100%;height:100%;object-fit:cover" onerror="this.closest('picture').style.display='none'">
+    </picture>
+  </div>`;
 }
 
 /* 场景头图：同一张地图、同一套图。卡上写了 scene 就用它，
@@ -7452,8 +7459,8 @@ function showEventCard(card, done, onCancel) {
     save();
   }
   // CG 横幅：主线十四幕按 id 自动派生文件名（s01_gate → assets/cg/s01_gate.jpg），
-  // 其余卡若写了 cg 字段也挂；没图自动消失。
-  const cgName = card.cg || (card.id && /^s\d{2}_/.test(card.id) ? card.id : null);
+  // 其余卡若写了 cg 或 img 字段（W7-E1/B2）也挂；缺图用统一墨迹纹样兜底。
+  const cgName = card.cg || card.img || (card.id && /^s\d{2}_/.test(card.id) ? card.id : null);
   // 这张 CG 被看到了——记进图鉴，命簿里能回看（不剧透未经历的）
   if (cgName) (lNow.cgSeen || (lNow.cgSeen = {}))[cgName] = 1;
   // 图库里的立绘：卡上写了 art 才出人像，没写的还是纯文字。
