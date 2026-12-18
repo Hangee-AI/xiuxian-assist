@@ -1,3 +1,9 @@
+/* ============================================================================
+ * W7-E2 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+ * 本卡只加十二结局「终章页」的静态落款 ENDING_CHAPTERS 与只读汇总 endingChapter()；
+ * 不改 endingOfBase / deathEnding / 结算判定，不改路由与存档 key。
+ * 回滚：删 ENDING_CHAPTERS 与 endingChapter()（scenes.js 会回退到旧结局页）。
+ * ========================================================================== */
 /* 灵墟 · 一世的账本（life 层）
  * ------------------------------------------------------------
  * 这一层只管"时间与代价"，不管画面。
@@ -8289,6 +8295,121 @@ export const ENDING_TALES = {
     epilogue: '你走后，山门照旧点名。名册上你那一页空着，旁边添的那行字没人去擦。后来有人照着那行字，把没走完的路走了一段。',
   },
 };
+
+/* 终章页（W7-E2）：十二结局各自的题字与「这一世留下了什么」。
+   scene/verdict/epilogue 仍读 ENDING_TALES；这里只补终章页的静态落款，
+   不改任何结局判定条件。 */
+export const ENDING_CHAPTERS = {
+  stele: {
+    seal: '碑', kicker: '终章 · 第七行',
+    inscription: '雷散了，山门多了一块碑。',
+    legacy: '碑上最下面那一行比上面六行都深。后来有人来拓字，拓到第七行，纸先破了。',
+  },
+  return: {
+    seal: '还', kicker: '终章 · 井口',
+    inscription: '一身道行，倒回井里。',
+    legacy: '井口多了一块青石，水从石缝里漫出来。第二年开春，广场石缝里长出草，扫地的老人没扫那一块。',
+  },
+  push: {
+    seal: '推', kicker: '终章 · 台下',
+    inscription: '台上换了赵阈，你在台下数到第七下。',
+    legacy: '内门那张桌子你坐了很多年，给的一杆新笔一直没削。每年腊月烧完纸就走，靴底沾着纸灰。',
+  },
+  back: {
+    seal: '回', kicker: '终章 · 山门',
+    inscription: '下山三年，又回到这道门。',
+    legacy: '扫帚换了三根柄，山门换了两回人。你下山那三年的事，从没跟人说过；碑上有你的名字。',
+  },
+  nameless: {
+    seal: '无名', kicker: '终章 · 丹房',
+    inscription: '雷散了，你不知道自己为什么还站着。',
+    legacy: '碑边刻了你的名字，很小。丹房照旧一年开三百炉，名册边角那个小字后来没人认出来。',
+  },
+  thunder: {
+    seal: '雷', kicker: '终章 · 焦痕',
+    inscription: '雷落下来，你写名字的时候手很稳。',
+    legacy: '台上那块焦痕，第二年春天被雨冲淡。山门照旧收人，今年满了，又收了三个。',
+  },
+  out: {
+    seal: '出', kicker: '终章 · 门外',
+    inscription: '门里没有路，也没有光；你回头看了一眼。',
+    legacy: '门在你身后合上，山还在原来的地方。你带走的东西不多：一柄剑，几件旧物，和一个不刻在碑上的名字。',
+  },
+  bound: {
+    seal: '账', kicker: '终章 · 空处',
+    inscription: '雷散了，山下有人在一笔一笔数你欠过谁。',
+    legacy: '碑上留了一块空，空处不刻字。后来有人问守碑的等谁，他没说；每年腊月你还是下山一趟。',
+  },
+  well: {
+    seal: '井', kicker: '终章 · 井台',
+    inscription: '你没有再上台，井口的白气一年比一年低。',
+    legacy: '你每年往井口石缝里塞一张纸，名册上那一页一直空着。有人问下面有什么，你说：有名字。',
+  },
+  lamp: {
+    seal: '灯', kicker: '终章 · 孤峰',
+    inscription: '守台老人把火钳留给你，柄被手磨细了一圈。',
+    legacy: '孤峰下的纸堆得比人高，你夜里点一盏，天亮前收灰。上台的人换了又换，没人问你叫什么。',
+  },
+  demon: {
+    seal: '魔', kicker: '终章 · 炉响',
+    inscription: '雷落到头顶三寸，拐了个弯。',
+    legacy: '丹房的炉子后来夜里又响过几夜，拆开看里头干干净净。你的名字留在碑上，像一道没干透的墨。',
+  },
+  heir: {
+    seal: '传', kicker: '终章 · 半亩药地',
+    inscription: '你死在腊月，徒弟把那半亩地翻了一遍。',
+    legacy: '名册上你那一页空着，徒弟在旁边添了一行：此人教过我握剑。后来有人在剑冢石头上看见你教过的那一式。',
+  },
+};
+
+/* 终章页只读汇总：题字 / 判词 / 底图 / 回响摘要 / 这一世留下了什么。
+   不改状态、不写存档、不碰结局判定；未知 key 返回 null。 */
+export function endingChapter(state, ending) {
+  const key = typeof ending === 'string' ? ending : (ending && ending.key);
+  if (!key || !ENDING_CHAPTERS[key]) return null;
+  const c = ENDING_CHAPTERS[key];
+  const t = ENDING_TALES[key] || {};
+  const l = ensure(state);
+  const vs = t.verdicts || [];
+  const verdict = (ending && typeof ending === 'object' && ending.verdict)
+    || (vs.length ? vs[Math.abs(Number(l.year) || 0) % vs.length] : '');
+  const rank = rankOf(state);
+  const way = l.way && WAYS[l.way] ? WAYS[l.way].name : '';
+  const doneLedgers = Object.keys(l.ledgerDone || {}).length;
+  const lostLedgers = Object.values(l.ledgerLost || {}).length;
+  const mindDone = Object.keys(l.mindDone || {}).length;
+  const recap = lifeRecap(state);
+  const choices = storyChoices(state);
+  const keeps = keepsakeList(state);
+  const lastChoice = choices.length ? choices[choices.length - 1] : '';
+  const legacy = [c.legacy];
+  if (recap.did.length) legacy.push(`做成的事：${recap.did[0]}`);
+  if (keeps.length) {
+    legacy.push(`留下的旧物：${keeps.slice(0, 3).map((k) => k.name).join('、')}${keeps.length > 3 ? ` 等 ${keeps.length} 件` : ''}`);
+  }
+  if (recap.left) legacy.push(`没做完的：${recap.left}`);
+  legacy.push('这一世的账，到这一页就算翻过去了。');
+  const echo = [
+    `第 ${l.year} 年 · ${rank.name} · 道行 ${daoOf(state)}${way ? ` · ${way}` : ''}`,
+    `了结心事 ${mindDone} 件 · 清账 ${doneLedgers} 笔${lostLedgers ? ` · 散账 ${lostLedgers} 笔` : ''} · 账上 ${(l.chronicle || []).length} 行`,
+    lastChoice ? `这一世的岔口：${lastChoice}` : '这一世没有在岔口留下记号。',
+  ];
+  return {
+    key,
+    title: (ending && typeof ending === 'object' && ending.title) || c.seal,
+    seal: c.seal,
+    kicker: c.kicker,
+    inscription: c.inscription,
+    verdict,
+    scene: t.scene || '',
+    sceneName: t.sceneName || '',
+    epilogue: (ending && typeof ending === 'object' && ending.epilogue) || t.epilogue || '',
+    legacyTitle: '这一世留下了什么',
+    legacy,
+    echoTitle: '回响摘要',
+    echo,
+  };
+}
 
 /* 把这一世的判词 / 尾声 / 尾景挂到结局对象上；未知 key 原样返回，旧档不炸。 */
 function attachEndingTale(state, r) {
