@@ -12,8 +12,9 @@
 ## 0. 给 lead 照抄发布单（最终数字）
 
 ```text
-最终代码/构建树：lingxu/integration @ f9178c9（合入 deliver/W7-CLEAN @ c21ede1）
-  基线 746dfc6 → f9178c9（--no-ff 合流；含 docs/handoff/REPORT_INT28.md 与 INT28 证据的后续 docs 提交不改变运行树）
+最终发布树：lingxu/integration @ 2d5c76b（远端实测 2d5c76bcdaa89ed0751fae258d0be52f5dca1f25）
+  基线 746dfc6 → f9178c9（--no-ff 合入 deliver/W7-CLEAN @ c21ede1）→ 2d5c76b（本报告 + INT28 证据）
+  其后仅有一笔回执回填 docs 提交，不改运行源码/构建/包/门禁；最终远端 tip 以 ls-remote-after.txt 为准
 最终可玩包：/workspace/lingxu-1.0.0-rc2-playable.zip
   sha256 = 63542a30d21648b3221722f38d9b3dda96aeb52d85d98bdc4753733642da6496
   bytes  = 22,154,052
@@ -144,4 +145,24 @@ well 26 · lamp 25 · heir 21 · nameless 13 · out 9 · demon 7 · none_none 7
 
 ## 8. 推送回执
 
-（待推送后回填）
+- 交付分支：`lingxu/integration`（基线 `746dfc6`）。
+- 提交链：`746dfc6 → f9178c9 (Merge W7-CLEAN) → 2d5c76b (报告 + INT28 证据)`。
+- 推送命令：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/lingxu/integration`（非 force；token 未写入仓库/报告/日志）。
+- 推送结果：**成功（PUSH_EXIT=0，非 403，未用 bundle）**
+  - 回执（`docs/review/w7/INT28/logs/push.log`）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   746dfc6..2d5c76b  HEAD -> lingxu/integration
+```
+
+- 推送后 `git ls-remote` 实测（`docs/review/w7/INT28/logs/ls-remote-after.txt`）：
+
+```text
+c21ede1a164fd65cfdb7b755bebfbd88c857c77c	refs/heads/deliver/W7-CLEAN
+2d5c76bcdaa89ed0751fae258d0be52f5dca1f25	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 仅 push `lingxu/integration`；未 push `main`（仍 `60b7e3a`）、未 force、未改 tag、未部署。
+- 回执回填提交紧随 `2d5c76b` 快进推送且仅改 `docs/handoff/REPORT_INT28.md` 与 `docs/review/w7/INT28/logs/`；最终远端 tip 以 `git ls-remote` 为准。
