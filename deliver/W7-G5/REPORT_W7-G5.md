@@ -161,4 +161,14 @@
 
 - 分支：`deliver/W7-G5`（基于 `lingxu/integration @ b00c2f2`）；未 push `integration`/`main`，未 force。
 - token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→env `LX_TOKEN`）使用；未写入仓库/脚本/报告/git config；完成后已删除临时脚本。
-- 推送状态：见 `deliver/W7-G5/manifest.txt` 与本节回填（首次提交 hash / push 结果 / `ls-remote` 实测）。
+- 首次提交：`c2ebff9bfdb33d484bce28049261044d7c2d0cf0`（`c2ebff9`）。
+- 推送：`git -c credential.helper= push origin refs/heads/deliver/W7-G5:refs/heads/deliver/W7-G5` → **exit 0**（非 403，未走 bundle）。
+- `git ls-remote` 实测：
+
+```text
+c2ebff9bfdb33d484bce28049261044d7c2d0cf0	refs/heads/deliver/W7-G5
+b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 本报告 §10 回填后有一次仅改报告/交付副本的快进提交；`integration` / `main` 保持 `b00c2f2` / `60b7e3a` 不变。
