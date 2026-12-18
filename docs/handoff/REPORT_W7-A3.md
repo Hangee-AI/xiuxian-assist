@@ -152,9 +152,25 @@ PASS menu-new 路由不变（scenes?first=1）
 3. **「启航」→「新开一世」**：按 A3 卡面改名，ID `#menu-new`、`scenes.html?first=1` 与门禁测试不变；`src/scenes.js` 注释里仍写「启航」属 A2 lane，本卡未碰。
 4. **动效策略**：`prefers-reduced-motion` / 设置「减少动效」时停在三帧首帧（山门）、不做慢推与呼吸；低画质只把轮换间隔从 7.2s 延到 9s。若希望减少动效下仍手动可切帧，可再加章节按钮交互。
 5. **既有首访健康游戏忠告浮层**：`src/legal.js` 逻辑未动，before/after 截图同样出现，不是本卡新增。
-6. **推送状态**：见 `docs/handoff/REPORT_W7-A3.md` 回填（仅推 `deliver/W7-A3`，不推 `integration` / `main`，未 force；若 403 走 bundle）。
+6. **推送状态**：已推 `deliver/W7-A3`（不推 `integration` / `main`，未 force）；证据见 §7。
 
 ## 6. 是否影响既有门禁
 
 - 不影响：`release-check` 全部通过（dist 首页仍引用 `gate-lite` 与 `keyart-v3-*` 5 项，文件均在 dist 落盘）；`test-sw-nav` 10/0；`test-yujian` 39/0；`test-save` 15/0；`validate-content` ERROR 0/WARN 2。
 - `dist/` 未提交、`node_modules` 未提交；构建产物中未引用的根目录生成 JS 已清理；未写入任何凭据。
+
+## 7. 推送与远端复核
+
+- 使用临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→`$LX_TOKEN` 仅进程环境变量，未写入 remote URL / `.git/config` / 报告 / 日志；`credential.helper` 已先清空）。
+- 仅推 `refs/heads/deliver/W7-A3`（未推 `lingxu/integration` / `main`，未 force）；首次推送成功：
+  `* [new branch] deliver/W7-A3 -> deliver/W7-A3`（`push_rc=0`）。
+- 代码提交：`4e7533327508baacfe2379785b984672bb352cc6`（父提交 `2d1fa4f`）；本段回填为紧随其后的 docs 提交，同一分支最终 tip 见 `docs/review/w7/A3/gates/push-ls-remote.log`。
+- `git ls-remote origin` 实测（代码提交推送后）：
+
+```text
+4e7533327508baacfe2379785b984672bb352cc6	refs/heads/deliver/W7-A3
+2d1fa4fec060c0daf404aae9ff39698c41dabf6d	refs/heads/lingxu/integration
+b3481726310f27e6ca13061634a942356891c92e	refs/heads/main
+```
+
+- `integration` / `main` 远端 tip 与基线一致，未被本卡移动。
