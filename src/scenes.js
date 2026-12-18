@@ -8555,22 +8555,32 @@ function renderFateOverlay() {
   }
   const bank = sum.bank || 0;
   const lives = Object.keys(sum.seen || {}).length ? 1 + Object.values(sum.seen || {}).reduce((a, n) => a + n, 0) : 0;
-  el.innerHTML = `<div class="fp-wrap" role="document">
+  el.innerHTML = `<div class="fp-wrap fp-compact" role="document">
     <div class="fp-head">
-      <div class="fp-kicker">${sum.firstLife ? '第 一 世 · 开 局 命 格' : `轮 回 第 ${lives || 2} 次 · 开 局 命 格`}</div>
+      <div class="fp-kicker">${sum.firstLife ? '开局命格' : `轮回第 ${lives || 2} 次 · 命格`}</div>
       <h2 class="fp-title">命格 · 三选一</h2>
-      <p class="fp-sub">一世一格：一条长处，一条短处。它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择——并接进斗法、丹道、后山寻物、账本与结局。${sum.firstLife ? '第一世推荐「福缘深厚」，不强制。' : ''}</p>
+      <p class="fp-sub">选一张，或先不选。</p>
     </div>
-    <div class="fp-grid">${offers.map((d) => fateCardHtml(d, {
-      selected: fatePickSel === d.id,
-      badge: d.id === life.FATE_RECOMMEND && sum.firstLife ? '首世推荐' : '',
-    })).join('')}</div>
+    <div class="fp-grid">${offers.map((d) => `<button type="button" class="fate-card${fatePickSel === d.id ? ' on' : ''}${d.tier === 'rare' ? ' rare' : ''}" data-fate-pick="${d.id}">
+      <span class="fc-glyph">${fateEsc(d.glyph)}</span>
+      <span class="fc-head"><b>${fateEsc(d.name)}</b>${d.recommended ? '<i class="fc-rec">推荐</i>' : ''}${d.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${d.id === life.FATE_RECOMMEND && sum.firstLife ? '<i class="fc-badge">首世推荐</i>' : ''}</span>
+    </button>`).join('')}</div>
+    <details class="fp-more">
+      <summary>细看三张</summary>
+      <div class="fp-more-body">${offers.map((d) => `<div class="fp-more-item">
+        <b>${fateEsc(d.name)}</b>
+        <p>${fateEsc(d.line || '')}</p>
+        <p class="ok">长 · ${fateEsc(d.good?.title || '')}：${fateEsc(d.good?.text || '')}</p>
+        <p class="bad">缺 · ${fateEsc(d.bad?.title || '')}：${fateEsc(d.bad?.text || '')}</p>
+      </div>`).join('')}</div>
+      <p class="fp-more-note">一世一格：它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择。不选也能玩：没有命格 = 原版数值，往后可在命簿里再定。</p>
+    </details>
     <div class="fp-meta">
-      <span>传承点 ${bank}${bank ? ` · 可换三张（每次 −${life.FATE_RULES.rerollCost}）` : ''}</span>
-      <span>不选也能玩：没有命格 = 原版数值，往后可在命簿里再定</span>
+      <span>传承点 ${bank}</span>
+      <span>不选也能玩</span>
     </div>
     <div class="fp-actions">
-      <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张（−${life.FATE_RULES.rerollCost} 传承点）</button>
+      <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张${bank >= life.FATE_RULES.rerollCost ? `（−${life.FATE_RULES.rerollCost}）` : ''}</button>
       <button class="btn ghost" type="button" data-fp-skip>先不选，按常人走</button>
       <button class="btn gold" type="button" data-fp-confirm ${fatePickSel ? '' : 'disabled'}>就定这个命格</button>
     </div>
@@ -8661,19 +8671,28 @@ function _firstRunStart() {
   } catch { /* 隐私模式忽略 */ }
   save();
   syncHud();
-  const begin = () => {
-    let card = null;
-    try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
-    if (!card) { _firstRunNext(); return; }
-    writeSession({ scene: cur, card: card.id });
-    showEventCard(
-      card,
-      () => { save(); syncHud(); _firstRunNext(); },
-      () => { _firstRunRelease(); },
-    );
+  // W7-A2：先把出身卡（首卡）交到玩家手里；命格三选一后置到首卡结算之后，
+  // 不再挡在「新开一世 → 第一张事件卡」之间。
+  const needFate = fatePromptDue();
+  const afterFirstCard = () => {
+    if (needFate && !life.fates.current(state) && !life.ensure(state).fateCardSkipped) {
+      openFatePick({ firstRun: true, onDone: () => { save(); syncHud(); _firstRunNext(); } });
+    } else {
+      _firstRunNext();
+    }
   };
-  if (fatePromptDue()) openFatePick({ firstRun: true, onDone: begin });
-  else begin();
+  let card = null;
+  try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
+  if (!card) { afterFirstCard(); return; }
+  writeSession({ scene: cur, card: card.id });
+  showEventCard(
+    card,
+    () => { save(); syncHud(); afterFirstCard(); },
+    () => {
+      if (needFate && fatePromptDue()) openFatePick({ firstRun: true, onDone: _firstRunRelease });
+      else _firstRunRelease();
+    },
+  );
 }
 
 function _firstRunNext() {
