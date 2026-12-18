@@ -1,0 +1,1477 @@
+{
+  "target": "W7-D2 云游斗法点",
+  "baseUrl": "http://127.0.0.1:4182",
+  "note": "无头 SwiftShader 3D 帧率低；时间轴用 __yujian.sim(1/30 固定步长) 推进，输入用真实键盘/鼠标事件。",
+  "scenarios": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "zones": [
+        {
+          "zone": "gate",
+          "duelId": "gate_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 山门试剑 · 三剑定胜",
+            "shown": true
+          },
+          "start": {
+            "phase": "prep",
+            "round": 1,
+            "total": 3,
+            "inWindow": false,
+            "progress": 0.05,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 100,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "gate_duel",
+            "zone": "gate",
+            "name": "山门试剑",
+            "insightId": "duel_gate",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "firstWindow": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.013888888888887502,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2017,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "gate_duel",
+            "zone": "gate",
+            "name": "山门试剑",
+            "insightId": "duel_gate",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "fail": {
+            "outcome": "lose",
+            "hits": 0,
+            "misses": 3,
+            "elapsedMs": 9600
+          },
+          "failUi": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflowX": false,
+            "panelRect": [
+              410,
+              657,
+              620,
+              225
+            ],
+            "panelAreaPct": 10.76,
+            "panelPointerEvents": "none",
+            "duelClass": "show result lose",
+            "reduced": "0",
+            "phase": "result",
+            "zone": "gate",
+            "roundText": "未中",
+            "cueText": "三剑中 0 剑",
+            "lineText": "守山石傀退开一线。石傀一臂扫空，风声擦着耳侧过去。",
+            "resTitle": "未中 · 可再战",
+            "resText": "这一场三剑只中 0 剑。守山石傀不追，原地等你再出剑。",
+            "reward": "未损见闻、未扣灵石 · 可原地重试",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": true,
+            "resultHidden": false,
+            "actionsHidden": false,
+            "retryText": "再战一场"
+          },
+          "retry": {
+            "phase": "prep",
+            "attempts": 2,
+            "box": {
+              "x": 859,
+              "y": 847,
+              "w": 96,
+              "h": 44
+            }
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "space",
+              "elapsedMs": 2183,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "space",
+              "elapsedMs": 5383,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "space",
+              "elapsedMs": 8583,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          },
+          "uiPrompt": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflowX": false,
+            "panelRect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "panelAreaPct": 0,
+            "panelPointerEvents": "none",
+            "duelClass": "",
+            "reduced": null,
+            "phase": null,
+            "zone": null,
+            "roundText": "第 1 / 3 剑",
+            "cueText": "凝势 · 看准破绽",
+            "lineText": "石傀举臂，剑脊上浮起一线金光。",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "",
+            "reward": "",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "0.4"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": false,
+            "resultHidden": true,
+            "actionsHidden": true,
+            "retryText": "再战一场"
+          },
+          "uiWindow": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflowX": false,
+            "panelRect": [
+              410,
+              673,
+              620,
+              209
+            ],
+            "panelAreaPct": 10,
+            "panelPointerEvents": "none",
+            "duelClass": "show window",
+            "reduced": "0",
+            "phase": "window",
+            "zone": "gate",
+            "roundText": "第 1 / 3 剑",
+            "cueText": "破绽 · 出剑！",
+            "lineText": "按 空格 / 左键 · 命中这一剑",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "",
+            "reward": "",
+            "aim": {
+              "animation": "none",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "duelCore",
+              "transform": "matrix(1.07424, 0, 0, 1.07424, 0, 0)",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": false,
+            "resultHidden": true,
+            "actionsHidden": true,
+            "retryText": "再战一场"
+          },
+          "uiWin": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflowX": false,
+            "panelRect": [
+              410,
+              657,
+              620,
+              225
+            ],
+            "panelAreaPct": 10.76,
+            "panelPointerEvents": "none",
+            "duelClass": "show result win",
+            "reduced": "0",
+            "phase": "result",
+            "zone": "gate",
+            "roundText": "胜",
+            "cueText": "三剑全中",
+            "lineText": "石傀收臂退开，山门风定。石阶云海让出一线，像在替你记下这一剑。",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "石傀收臂退开，山门风定。石阶云海让出一线，像在替你记下这一剑。",
+            "reward": "见闻「山门试剑」+1 · 灵石 +8",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": true,
+            "resultHidden": false,
+            "actionsHidden": false,
+            "retryText": "再战（不计新赏）"
+          }
+        },
+        {
+          "zone": "sword",
+          "duelId": "sword_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 剑冢引剑 · 三剑定胜",
+            "shown": true
+          },
+          "window": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.027777777777776264,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2033,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "sword_duel",
+            "zone": "sword",
+            "name": "剑冢引剑",
+            "insightId": "duel_sword",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "click",
+              "elapsedMs": 2483,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "click",
+              "elapsedMs": 5367,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "click",
+              "elapsedMs": 8517,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          }
+        },
+        {
+          "zone": "backhill",
+          "duelId": "backhill_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 三界问剑 · 三剑定胜",
+            "shown": true
+          },
+          "window": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.027777777777776264,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2033,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "backhill_duel",
+            "zone": "backhill",
+            "name": "三界问剑",
+            "insightId": "duel_backhill",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "click",
+              "elapsedMs": 2483,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "space",
+              "elapsedMs": 5417,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "click",
+              "elapsedMs": 8567,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          }
+        }
+      ],
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      },
+      "wins": {
+        "duel_gate": true,
+        "duel_sword": true,
+        "duel_backhill": true
+      },
+      "save": {
+        "v": 1,
+        "seen": {},
+        "cgShown": false,
+        "routes": [
+          "gate",
+          "sword",
+          "backhill"
+        ],
+        "best": {
+          "seen": 0,
+          "broken": 0,
+          "lastZone": "backhill"
+        },
+        "landing": null,
+        "claimed": "",
+        "claimedSeen": {},
+        "duelSeen": {
+          "duel_gate": true,
+          "duel_sword": true,
+          "duel_backhill": true
+        },
+        "trips": 0
+      },
+      "saveKeysTouched": [
+        "lingxu.yujian.v1"
+      ],
+      "mainSavePresent": null
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "zones": [
+        {
+          "zone": "gate",
+          "duelId": "gate_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 山门试剑 · 三剑定胜",
+            "shown": true
+          },
+          "start": {
+            "phase": "prep",
+            "round": 1,
+            "total": 3,
+            "inWindow": false,
+            "progress": 0.05,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 100,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "gate_duel",
+            "zone": "gate",
+            "name": "山门试剑",
+            "insightId": "duel_gate",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "firstWindow": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.013888888888887502,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2017,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "gate_duel",
+            "zone": "gate",
+            "name": "山门试剑",
+            "insightId": "duel_gate",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "fail": {
+            "outcome": "lose",
+            "hits": 0,
+            "misses": 3,
+            "elapsedMs": 9600
+          },
+          "failUi": {
+            "viewport": [
+              390,
+              844
+            ],
+            "scrollW": 390,
+            "innerW": 390,
+            "overflowX": false,
+            "panelRect": [
+              8,
+              621,
+              374,
+              213
+            ],
+            "panelAreaPct": 24.2,
+            "panelPointerEvents": "none",
+            "duelClass": "show result lose",
+            "reduced": "0",
+            "phase": "result",
+            "zone": "gate",
+            "roundText": "未中",
+            "cueText": "三剑中 0 剑",
+            "lineText": "守山石傀退开一线。石傀一臂扫空，风声擦着耳侧过去。",
+            "resTitle": "未中 · 可再战",
+            "resText": "这一场三剑只中 0 剑。守山石傀不追，原地等你再出剑。",
+            "reward": "未损见闻、未扣灵石 · 可原地重试",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": true,
+            "resultHidden": false,
+            "actionsHidden": false,
+            "retryText": "再战一场"
+          },
+          "retry": {
+            "phase": "prep",
+            "attempts": 2,
+            "box": {
+              "x": 106,
+              "y": 802,
+              "w": 170,
+              "h": 44
+            }
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "space",
+              "elapsedMs": 2183,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "space",
+              "elapsedMs": 5383,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "space",
+              "elapsedMs": 8583,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          },
+          "uiPrompt": {
+            "viewport": [
+              390,
+              844
+            ],
+            "scrollW": 390,
+            "innerW": 390,
+            "overflowX": false,
+            "panelRect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "panelAreaPct": 0,
+            "panelPointerEvents": "none",
+            "duelClass": "",
+            "reduced": null,
+            "phase": null,
+            "zone": null,
+            "roundText": "第 1 / 3 剑",
+            "cueText": "凝势 · 看准破绽",
+            "lineText": "石傀举臂，剑脊上浮起一线金光。",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "",
+            "reward": "",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "0.4"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": false,
+            "resultHidden": true,
+            "actionsHidden": true,
+            "retryText": "再战一场"
+          },
+          "uiWindow": {
+            "viewport": [
+              390,
+              844
+            ],
+            "scrollW": 390,
+            "innerW": 390,
+            "overflowX": false,
+            "panelRect": [
+              8,
+              657,
+              374,
+              177
+            ],
+            "panelAreaPct": 20.11,
+            "panelPointerEvents": "none",
+            "duelClass": "show window",
+            "reduced": "0",
+            "phase": "window",
+            "zone": "gate",
+            "roundText": "第 1 / 3 剑",
+            "cueText": "破绽 · 出剑！",
+            "lineText": "按 空格 / 左键 · 命中这一剑",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "",
+            "reward": "",
+            "aim": {
+              "animation": "none",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "duelCore",
+              "transform": "matrix(1.04124, 0, 0, 1.04124, 0, 0)",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": false,
+            "resultHidden": true,
+            "actionsHidden": true,
+            "retryText": "再战一场"
+          },
+          "uiWin": {
+            "viewport": [
+              390,
+              844
+            ],
+            "scrollW": 390,
+            "innerW": 390,
+            "overflowX": false,
+            "panelRect": [
+              8,
+              602,
+              374,
+              232
+            ],
+            "panelAreaPct": 26.35,
+            "panelPointerEvents": "none",
+            "duelClass": "show result win",
+            "reduced": "0",
+            "phase": "result",
+            "zone": "gate",
+            "roundText": "胜",
+            "cueText": "三剑全中",
+            "lineText": "石傀收臂退开，山门风定。石阶云海让出一线，像在替你记下这一剑。",
+            "resTitle": "胜 · 斗法见闻已录",
+            "resText": "石傀收臂退开，山门风定。石阶云海让出一线，像在替你记下这一剑。",
+            "reward": "见闻「山门试剑」+1 · 灵石 +8",
+            "aim": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "core": {
+              "animation": "none",
+              "transform": "none",
+              "transition": "0s",
+              "opacity": "1"
+            },
+            "keysHidden": true,
+            "resultHidden": false,
+            "actionsHidden": false,
+            "retryText": "再战（不计新赏）"
+          }
+        },
+        {
+          "zone": "sword",
+          "duelId": "sword_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 剑冢引剑 · 三剑定胜",
+            "shown": true
+          },
+          "window": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.027777777777776264,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2033,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "sword_duel",
+            "zone": "sword",
+            "name": "剑冢引剑",
+            "insightId": "duel_sword",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "click",
+              "elapsedMs": 2483,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "click",
+              "elapsedMs": 5367,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "click",
+              "elapsedMs": 8517,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          }
+        },
+        {
+          "zone": "backhill",
+          "duelId": "backhill_duel",
+          "prompt": {
+            "text": "空格云游斗法 · 三界问剑 · 三剑定胜",
+            "shown": true
+          },
+          "window": {
+            "phase": "window",
+            "round": 1,
+            "total": 3,
+            "inWindow": true,
+            "progress": 0.027777777777776264,
+            "hits": 0,
+            "misses": 0,
+            "whiffs": 0,
+            "outcome": null,
+            "attempts": 1,
+            "done": false,
+            "elapsedMs": 2033,
+            "reduced": false,
+            "hitFlash": 0,
+            "id": "backhill_duel",
+            "zone": "backhill",
+            "name": "三界问剑",
+            "insightId": "duel_backhill",
+            "firstWin": false,
+            "hitRounds": [
+              false,
+              false,
+              false
+            ],
+            "roundResults": [
+              "",
+              "",
+              ""
+            ],
+            "totalMs": 9600,
+            "prepMs": 2000,
+            "windowMs": 1200
+          },
+          "hits": [
+            {
+              "n": 1,
+              "input": "click",
+              "elapsedMs": 2483,
+              "round": 1,
+              "phase": "window",
+              "hits": 1,
+              "hitRounds": [
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "n": 2,
+              "input": "space",
+              "elapsedMs": 5417,
+              "round": 2,
+              "phase": "window",
+              "hits": 2,
+              "hitRounds": [
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "n": 3,
+              "input": "click",
+              "elapsedMs": 8567,
+              "round": 3,
+              "phase": "window",
+              "hits": 3,
+              "hitRounds": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "win": {
+            "outcome": "win",
+            "hits": 3,
+            "misses": 0,
+            "elapsedMs": 9600,
+            "firstWin": true
+          }
+        }
+      ],
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      },
+      "wins": {
+        "duel_gate": true,
+        "duel_sword": true,
+        "duel_backhill": true
+      },
+      "save": {
+        "v": 1,
+        "seen": {},
+        "cgShown": false,
+        "routes": [
+          "gate",
+          "sword",
+          "backhill"
+        ],
+        "best": {
+          "seen": 0,
+          "broken": 0,
+          "lastZone": "backhill"
+        },
+        "landing": null,
+        "claimed": "",
+        "claimedSeen": {},
+        "duelSeen": {
+          "duel_gate": true,
+          "duel_sword": true,
+          "duel_backhill": true
+        },
+        "trips": 0
+      },
+      "saveKeysTouched": [
+        "lingxu.yujian.v1"
+      ],
+      "mainSavePresent": null
+    }
+  ],
+  "degrade": {
+    "1440-reduced": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "prefs": {
+        "reduceMotion": true
+      },
+      "info": {
+        "n": 3,
+        "input": "space",
+        "elapsedMs": 8567,
+        "round": 3,
+        "phase": "window",
+        "hits": 3,
+        "hitRounds": [
+          true,
+          true,
+          true
+        ]
+      },
+      "final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": true
+      },
+      "ui": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollW": 1440,
+        "innerW": 1440,
+        "overflowX": false,
+        "panelRect": [
+          410,
+          673,
+          620,
+          209
+        ],
+        "panelAreaPct": 10,
+        "panelPointerEvents": "none",
+        "duelClass": "show reduced window",
+        "reduced": "1",
+        "phase": "window",
+        "zone": "gate",
+        "roundText": "第 1 / 3 剑",
+        "cueText": "破绽 · 出剑！",
+        "lineText": "按 空格 / 左键 · 命中这一剑",
+        "resTitle": "胜 · 斗法见闻已录",
+        "resText": "",
+        "reward": "",
+        "aim": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "core": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "keysHidden": false,
+        "resultHidden": true,
+        "actionsHidden": true,
+        "retryText": "再战一场"
+      },
+      "renderer": {
+        "pixelRatio": 1,
+        "shadow": true
+      },
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      }
+    },
+    "1440-low": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "prefs": {
+        "quality": "low"
+      },
+      "info": {
+        "n": 3,
+        "input": "space",
+        "elapsedMs": 8567,
+        "round": 3,
+        "phase": "window",
+        "hits": 3,
+        "hitRounds": [
+          true,
+          true,
+          true
+        ]
+      },
+      "final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": true
+      },
+      "ui": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollW": 1440,
+        "innerW": 1440,
+        "overflowX": false,
+        "panelRect": [
+          410,
+          673,
+          620,
+          209
+        ],
+        "panelAreaPct": 10,
+        "panelPointerEvents": "none",
+        "duelClass": "show reduced window",
+        "reduced": "1",
+        "phase": "window",
+        "zone": "gate",
+        "roundText": "第 1 / 3 剑",
+        "cueText": "破绽 · 出剑！",
+        "lineText": "按 空格 / 左键 · 命中这一剑",
+        "resTitle": "胜 · 斗法见闻已录",
+        "resText": "",
+        "reward": "",
+        "aim": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "core": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "keysHidden": false,
+        "resultHidden": true,
+        "actionsHidden": true,
+        "retryText": "再战一场"
+      },
+      "renderer": {
+        "pixelRatio": 0.7,
+        "shadow": false
+      },
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      }
+    },
+    "390-reduced": {
+      "viewport": [
+        390,
+        844
+      ],
+      "prefs": {
+        "reduceMotion": true
+      },
+      "info": {
+        "n": 3,
+        "input": "space",
+        "elapsedMs": 8567,
+        "round": 3,
+        "phase": "window",
+        "hits": 3,
+        "hitRounds": [
+          true,
+          true,
+          true
+        ]
+      },
+      "final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": true
+      },
+      "ui": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "panelRect": [
+          8,
+          657,
+          374,
+          177
+        ],
+        "panelAreaPct": 20.11,
+        "panelPointerEvents": "none",
+        "duelClass": "show reduced window",
+        "reduced": "1",
+        "phase": "window",
+        "zone": "gate",
+        "roundText": "第 1 / 3 剑",
+        "cueText": "破绽 · 出剑！",
+        "lineText": "按 空格 / 左键 · 命中这一剑",
+        "resTitle": "胜 · 斗法见闻已录",
+        "resText": "",
+        "reward": "",
+        "aim": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "core": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "keysHidden": false,
+        "resultHidden": true,
+        "actionsHidden": true,
+        "retryText": "再战一场"
+      },
+      "renderer": {
+        "pixelRatio": 1,
+        "shadow": false
+      },
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      }
+    },
+    "390-low": {
+      "viewport": [
+        390,
+        844
+      ],
+      "prefs": {
+        "quality": "low"
+      },
+      "info": {
+        "n": 3,
+        "input": "space",
+        "elapsedMs": 8567,
+        "round": 3,
+        "phase": "window",
+        "hits": 3,
+        "hitRounds": [
+          true,
+          true,
+          true
+        ]
+      },
+      "final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": true
+      },
+      "ui": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "panelRect": [
+          8,
+          657,
+          374,
+          177
+        ],
+        "panelAreaPct": 20.11,
+        "panelPointerEvents": "none",
+        "duelClass": "show reduced window",
+        "reduced": "1",
+        "phase": "window",
+        "zone": "gate",
+        "roundText": "第 1 / 3 剑",
+        "cueText": "破绽 · 出剑！",
+        "lineText": "按 空格 / 左键 · 命中这一剑",
+        "resTitle": "胜 · 斗法见闻已录",
+        "resText": "",
+        "reward": "",
+        "aim": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "core": {
+          "animation": "none",
+          "transform": "none",
+          "transition": "0s",
+          "opacity": "1"
+        },
+        "keysHidden": false,
+        "resultHidden": true,
+        "actionsHidden": true,
+        "retryText": "再战一场"
+      },
+      "renderer": {
+        "pixelRatio": 0.7,
+        "shadow": false
+      },
+      "rec": {
+        "pageerrors": [],
+        "consoleErrors": [],
+        "failed": []
+      }
+    }
+  },
+  "video": {
+    "1440": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "hits": [
+        {
+          "n": 1,
+          "mode": "space"
+        },
+        {
+          "n": 2,
+          "mode": "click"
+        },
+        {
+          "n": 3,
+          "mode": "space"
+        }
+      ],
+      "source": "/workspace/docs/review/w7/D2/videos/_raw/page@93834787566991c248f471aaa815afe4.webm",
+      "mp4": "/workspace/docs/review/w7/D2/videos/duel-d2-1440.mp4",
+      "rawDuration": 98.88,
+      "trim": {
+        "start": 39.38,
+        "duration": 59.5
+      },
+      "probe": {
+        "format": {
+          "duration": "59.480000",
+          "size": "5119149"
+        }
+      }
+    },
+    "390": {
+      "viewport": [
+        390,
+        844
+      ],
+      "hits": [
+        {
+          "n": 1,
+          "mode": "space"
+        },
+        {
+          "n": 2,
+          "mode": "click"
+        },
+        {
+          "n": 3,
+          "mode": "space"
+        }
+      ],
+      "source": "/workspace/docs/review/w7/D2/videos/_raw/page@89bc4974eb010530c2a8c8b214a34871.webm",
+      "mp4": "/workspace/docs/review/w7/D2/videos/duel-d2-390.mp4",
+      "rawDuration": 27.84,
+      "trim": {
+        "start": 0.0,
+        "duration": 27.84
+      },
+      "probe": {
+        "format": {
+          "duration": "27.840000",
+          "size": "1106059"
+        }
+      }
+    }
+  }
+}

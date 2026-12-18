@@ -1,0 +1,52 @@
+02fe400 feat(W7-D2): 云游斗法点三区各 1 个（空格/左键三剑 8–12 秒/见闻灵石/重试/降级）
+ docs/handoff/REPORT_W7-D2.md                  |  207 ++++
+ docs/review/w7/D2/1440-01-gate-approach.png   |  Bin 0 -> 1361653 bytes
+ docs/review/w7/D2/1440-02-gate-window.png     |  Bin 0 -> 1316328 bytes
+ docs/review/w7/D2/1440-03-gate-fail.png       |  Bin 0 -> 1299390 bytes
+ docs/review/w7/D2/1440-04-gate-win.png        |  Bin 0 -> 1316499 bytes
+ docs/review/w7/D2/1440-05-sword-window.png    |  Bin 0 -> 1115091 bytes
+ docs/review/w7/D2/1440-06-sword-win.png       |  Bin 0 -> 1114293 bytes
+ docs/review/w7/D2/1440-07-backhill-window.png |  Bin 0 -> 1263335 bytes
+ docs/review/w7/D2/1440-08-backhill-win.png    |  Bin 0 -> 1251113 bytes
+ docs/review/w7/D2/1440-low-window.png         |  Bin 0 -> 1247505 bytes
+ docs/review/w7/D2/1440-reduced-window.png     |  Bin 0 -> 1318062 bytes
+ docs/review/w7/D2/390-01-gate-approach.png    |  Bin 0 -> 343352 bytes
+ docs/review/w7/D2/390-02-gate-window.png      |  Bin 0 -> 333396 bytes
+ docs/review/w7/D2/390-03-gate-fail.png        |  Bin 0 -> 317525 bytes
+ docs/review/w7/D2/390-04-gate-win.png         |  Bin 0 -> 316499 bytes
+ docs/review/w7/D2/390-05-sword-window.png     |  Bin 0 -> 313220 bytes
+ docs/review/w7/D2/390-06-sword-win.png        |  Bin 0 -> 305295 bytes
+ docs/review/w7/D2/390-07-backhill-window.png  |  Bin 0 -> 313750 bytes
+ docs/review/w7/D2/390-08-backhill-win.png     |  Bin 0 -> 302354 bytes
+ docs/review/w7/D2/390-low-window.png          |  Bin 0 -> 330264 bytes
+ docs/review/w7/D2/390-reduced-window.png      |  Bin 0 -> 334332 bytes
+ docs/review/w7/D2/browser-evidence.json       | 1477 +++++++++++++++++++++++++
+ docs/review/w7/D2/capture.py                  |  415 +++++++
+ docs/review/w7/D2/logs/build-all.log          |  113 ++
+ docs/review/w7/D2/logs/check-chain.log        |   14 +
+ docs/review/w7/D2/logs/node-check-all.log     |    1 +
+ docs/review/w7/D2/logs/node-check.log         |    0
+ docs/review/w7/D2/logs/release-check.log      |   40 +
+ docs/review/w7/D2/logs/test-actions.log       |   93 ++
+ docs/review/w7/D2/logs/test-alchemy-feel.log  |   16 +
+ docs/review/w7/D2/logs/test-alchemy.log       |  141 +++
+ docs/review/w7/D2/logs/test-breaking-cine.log |  147 +++
+ docs/review/w7/D2/logs/test-breaking.log      |  121 ++
+ docs/review/w7/D2/logs/test-duel.log          |  217 ++++
+ docs/review/w7/D2/logs/test-endings.log       |  112 ++
+ docs/review/w7/D2/logs/test-fates.log         |  114 ++
+ docs/review/w7/D2/logs/test-first-hour.log    |  137 +++
+ docs/review/w7/D2/logs/test-save.log          |   17 +
+ docs/review/w7/D2/logs/test-yujian-duel.log   |   77 ++
+ docs/review/w7/D2/logs/test-yujian.log        |   49 +
+ docs/review/w7/D2/logs/validate-content.log   |   76 ++
+ docs/review/w7/D2/videos/duel-d2-1440.mp4     |  Bin 0 -> 5119149 bytes
+ docs/review/w7/D2/videos/duel-d2-390.mp4      |  Bin 0 -> 1106059 bytes
+ scripts/test-yujian-duel.mjs                  |  214 ++++
+ src/scenes.js                                 |   16 +-
+ src/yujian-bridge.js                          |   33 +-
+ src/yujian/duel.js                            |  201 ++++
+ src/yujian/main.js                            |  431 +++++++-
+ src/yujian/world.js                           |   23 +-
+ yujian.html                                   |  123 ++
+ 50 files changed, 4605 insertions(+), 20 deletions(-)
