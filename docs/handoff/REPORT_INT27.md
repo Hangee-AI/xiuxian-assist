@@ -123,6 +123,22 @@ kinds 12/12 · 合并最高 32/280 = 11.43%
 
 ## 8. 推送记录
 
-- 交付分支：`lingxu/integration`，基线 `d1b0f60`，合流 + S01 重拍提交见上。
-- 推送方式：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/lingxu/integration`（非 force；token 仅经临时 askpass，未写入仓库/报告）。
-- 状态：见下方回填。
+- 交付分支：`lingxu/integration`，基线 `d1b0f60`。
+- 提交链：`d1b0f60 → 6e01ec5 (Merge W7-CX) → dfb3a43 (Merge W7-SS) → e1f8090 (S01 重拍 + 证据) → f42a059 (报告)`。
+- 推送：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/lingxu/integration`（非 force；token 仅经临时 askpass，未写入仓库/报告/日志；用后删除临时脚本）→ **成功**（`PUSH_EXIT=0`，非 403，未用 bundle）。
+- 推送回执（`docs/review/w7/INT27/gates/push.log`）：
+
+```text
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   d1b0f60..f42a059  HEAD -> lingxu/integration
+```
+
+- 推送后 `git ls-remote` 实测（`docs/review/w7/INT27/gates/ls-remote-after.txt`）：
+
+```text
+94328d79d83101bf09b2ce0867e213906c22d0f3	refs/heads/deliver/W7-CX
+6bb0836b3be749982d1673ce10a6ff2d46bc04fb	refs/heads/deliver/W7-SS
+f42a059a0e9b549775b42cae59835249f8e22896	refs/heads/lingxu/integration
+```
+
+- 仅 push `lingxu/integration`；未 push `main`、未 force、未部署。回执后仅对报告与推送证据做一次快进追加提交。
