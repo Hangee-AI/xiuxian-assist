@@ -2507,6 +2507,26 @@
       html[data-motion="reduce"] #atmos,
       html[data-motion="reduce"] #stage::after { display: none !important; }
 
+      /* ---------------- K-11 无障碍：低画质 ----------------
+         src/settings.js 的 applyQuality 给 body 挂 .q-low；标题页 style.css 有同名规则，
+         主体页以前漏了，这里补齐：面板/热点/人物栏的动效与阴影按低档降级。 */
+      body.q-low *,
+      body.q-low *::before,
+      body.q-low *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      body.q-low .panel,
+      body.q-low .ev-panel,
+      body.q-low #map-dock .dock-card,
+      body.q-low .spot .lab { box-shadow: none; }
+      body.q-low .spot { animation: none; opacity: 1; filter: none; }
+      body.q-low .backdrop { backdrop-filter: none; }
+
       /* ---------------- K-28 无障碍：高对比度 ----------------
          只换颜色与描边，不动任何尺寸：正文纯白、面板纯黑、按钮描边加亮。
          深色底图上仍然靠半透明遮罩保证可读，但不再依赖低对比的灰金。 */

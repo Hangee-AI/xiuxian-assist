@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-18T03:09:29.400Z",
+  "browser": "Chrome headless / playwright-core",
+  "viewport": "1440x900",
+  "p0_01": {
+    "url": "http://127.0.0.1:8123/scenes.html?scene=map",
+    "year0": 16,
+    "before": {
+      "pid": "realm",
+      "open": true,
+      "title": "秘境 · 空殿之旧塔",
+      "hasGo": true,
+      "year": 16
+    },
+    "after": {
+      "year": 21,
+      "realmVisits": 1,
+      "realmRunActive": true,
+      "hasGo": false,
+      "pid": "realm",
+      "panelOpen": true,
+      "panelHasCells": 165
+    },
+    "yearDelta": 5,
+    "pageerrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "pass": true
+  },
+  "p0_02": {
+    "url": "http://127.0.0.1:8123/scenes.html?scene=forest",
+    "panel": {
+      "open": true,
+      "pid": "forest",
+      "title": "迷雾森林 · 循声深入",
+      "text": "迷雾森林 · 循声深入\n雾里什么都看不见，只能听。声音有三处，都有药。\n投入：两年。产出：药 1–3 株。走错一次，多耗一年。\n你没有丹。丹要药来炼。\n进林（两年） 收起（Esc）",
+      "year": 16
+    },
+    "round": {
+      "year": 18,
+      "open": true,
+      "title": "迷雾森林 · 第1次听声",
+      "dirs": 4,
+      "doneForest": false
+    },
+    "yearDeltaOnEnter": 2,
+    "pageerrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "pass": true
+  },
+  "p1_01": {
+    "low": {
+      "quality": "low",
+      "bodyClass": "q-low on-map rail-closed",
+      "htmlQuality": "low",
+      "panelAnimationDuration": "1e-05s",
+      "panelAnimationName": "pop",
+      "panelBoxShadow": "none",
+      "spotAnimationName": "none",
+      "spotAnimationDuration": "1e-05s",
+      "spotOpacity": "1",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    "normal": {
+      "quality": "auto",
+      "bodyClass": "on-map rail-closed",
+      "htmlQuality": "auto",
+      "panelAnimationDuration": "0.22s",
+      "panelAnimationName": "pop",
+      "panelBoxShadow": "rgba(0, 0, 0, 0.6) 0px 30px 80px 0px",
+      "spotAnimationName": "spotIn",
+      "spotAnimationDuration": "0.52s",
+      "spotOpacity": "1",
+      "pageerrors": [],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    "pass": true
+  },
+  "p1_02": {
+    "geom": {
+      "railOpen": true,
+      "rail": [
+        0,
+        170,
+        199,
+        816
+      ],
+      "spot": [
+        207,
+        707,
+        334,
+        753
+      ],
+      "center": [
+        271,
+        730
+      ],
+      "overlap": false,
+      "hitTag": "SPAN",
+      "hitText": "外围迷雾森林",
+      "hitInsideSpot": true,
+      "hitInsideRail": false
+    },
+    "clicked": true,
+    "clickError": null,
+    "afterClick": {
+      "scene": "forest",
+      "panelOpen": false,
+      "panelTitle": "",
+      "spots": [
+        "循声深入",
+        "界石 · 入者自慎"
+      ]
+    },
+    "pageerrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "pass": true
+  }
+}
