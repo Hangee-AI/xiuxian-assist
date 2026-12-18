@@ -5,9 +5,12 @@ import * as THREE from 'three';
 import { buildWorld, ROUTE_INFO, INSIGHT_DEFS, LANDING, WATER } from './world.js';
 import { Hero } from './hero.js';
 import { FX, Sound } from './fx.js';
+import {
+  YUJIAN_KEY, readYujianSave, writeYujianSave, markYujianLanding, appendYujianReturn,
+} from '../yujian-bridge.js';
 
 const BOOT_AT = performance.now();
-const SAVE_KEY = 'lingxu.yujian.v1';
+const SAVE_KEY = YUJIAN_KEY;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,22 +30,7 @@ const SKILL_ORDER = ['nine', 'slash', 'rain', 'seal', 'allsword'];
 /* ------------------------------------------------------------------ */
 /* 存档（只写 lingxu.yujian.v1；绝不碰 lingxu.save.v1）                 */
 /* ------------------------------------------------------------------ */
-function loadSave() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (raw && typeof raw === 'object' && raw.v === 1) {
-      return {
-        v: 1,
-        seen: raw.seen && typeof raw.seen === 'object' ? raw.seen : {},
-        cgShown: !!raw.cgShown,
-        routes: Array.isArray(raw.routes) ? raw.routes : [],
-        best: raw.best && typeof raw.best === 'object' ? raw.best : {},
-      };
-    }
-  } catch { /* ignore */ }
-  return { v: 1, seen: {}, cgShown: false, routes: [], best: {} };
-}
-const save = loadSave();
+let save = readYujianSave();
 function persistSave() {
   try {
     save.best = {
@@ -51,7 +39,7 @@ function persistSave() {
       broken: stats.broken,
       lastZone: state.zone,
     };
-    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    writeYujianSave(save);
   } catch { /* ignore */ }
 }
 
@@ -94,7 +82,11 @@ try {
 } catch (err) {
   console.error('[yujian] 初始化失败', err);
   const fail = $('loading');
-  if (fail) { fail.classList.add('error'); fail.textContent = '云游无法呈现：' + ((err && err.message) || err); }
+  if (fail) {
+    fail.classList.add('error');
+    fail.innerHTML = `<div class="ld-error-msg">云游无法呈现：${esc((err && err.message) || err)}</div>`
+      + '<div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>';
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -131,6 +123,7 @@ const cg = { active: false, phase: '', t: 0, from: new THREE.Vector3(), to: new 
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
 const keys = new Set();
+const touch = { fwd: false, left: false, right: false, up: false, down: false, sprint: false };
 const pending = [];
 const temps = [];
 
@@ -341,14 +334,36 @@ function beginLandingCG(force = false) {
   setPrompt(null);
   sound && sound.enable();
   sound && sound.land();
-  if (!save.routes.includes('backhill')) { save.routes.push('backhill'); persistSave(); }
+  if (!save.routes.includes('backhill')) { save.routes.push('backhill'); }
+  save = markYujianLanding(save, { routes: save.routes, broken: stats.broken });
+  persistSave();
   state.cgShown = true;
+}
+
+function savedReturnHref() {
+  let back = '';
+  try { back = sessionStorage.getItem('lingxu.yujian.return') || ''; } catch { /* ignore */ }
+  if (back && /(^|\/)scenes\.html(?:[?#]|$)/.test(back)) return appendYujianReturn(back);
+  const from = params.get('from') || '';
+  if (from === 'scenes' || from === 'realm' || from === 'more') {
+    return appendYujianReturn('./scenes.html?scene=map');
+  }
+  return './scenes.html?scene=map&yujian=return';
 }
 
 function goShijing() {
   if (cg.navigated) return;
   cg.navigated = true;
+  persistSave();
   window.location.href = './shijing.html?from=yujian';
+}
+
+/* 落地后回主游戏：把见闻与奖励带回去（主游戏读 lingxu.yujian.v1 结算）。 */
+function goMainReturn() {
+  if (cg.navigated) return;
+  cg.navigated = true;
+  persistSave();
+  window.location.href = savedReturnHref();
 }
 
 function updateCG(dt) {
@@ -383,7 +398,7 @@ function updateCG(dt) {
     return;
   }
   if (cg.phase === 'show') {
-    if (cg.t >= 3.0) goShijing();
+    if (cg.t >= 6.0) goMainReturn();
   }
 }
 function arrivalTitle() {
@@ -803,7 +818,7 @@ function toggleFirstPerson() {
 /* ------------------------------------------------------------------ */
 function pointerDown(e) {
   sound && sound.enable();
-  if (cg.active) { if (cg.phase === 'show') goShijing(); return; }
+  if (cg.active) { if (cg.phase === 'show') goMainReturn(); return; }
   const t = e.target;
   if (t && t.closest && (t.closest('button') || t.closest('a') || t.closest('#journal'))) return;
   if (e.pointerType === 'mouse' && e.button === 2) { cast('slash'); return; }
@@ -830,12 +845,12 @@ function pointerUp(e) {
   const dur = performance.now() - drag.startedAt;
   drag.active = false;
   drag.id = -1;
-  if (cg.active) { if (cg.phase === 'show') goShijing(); return; }
+  if (cg.active) { if (cg.phase === 'show') goMainReturn(); return; }
   if (!wasDrag && dur < 450 && e.pointerType === 'mouse' && drag.button === 0) cast('nine');
 }
 function onKeyDown(e) {
   if (cg.active) {
-    if (cg.phase === 'show') { e.preventDefault(); goShijing(); }
+    if (cg.phase === 'show') { e.preventDefault(); goMainReturn(); }
     return;
   }
   const code = e.code;
@@ -870,13 +885,13 @@ function updateMovement(dt) {
     player.turn = 0;
     return;
   }
-  const W = keys.has('KeyW') || keys.has('ArrowUp');
+  const W = keys.has('KeyW') || keys.has('ArrowUp') || touch.fwd;
   const S = keys.has('KeyS') || keys.has('ArrowDown');
-  const A = keys.has('KeyA') || keys.has('ArrowLeft');
-  const D = keys.has('KeyD') || keys.has('ArrowRight');
-  const Space = keys.has('Space');
-  const C = keys.has('KeyC');
-  const Shift = keys.has('ShiftLeft') || keys.has('ShiftRight');
+  const A = keys.has('KeyA') || keys.has('ArrowLeft') || touch.left;
+  const D = keys.has('KeyD') || keys.has('ArrowRight') || touch.right;
+  const Space = keys.has('Space') || touch.up;
+  const C = keys.has('KeyC') || touch.down;
+  const Shift = keys.has('ShiftLeft') || keys.has('ShiftRight') || touch.sprint;
 
   // 转向：A/D 左右转（同时轻微横移）
   const turnIn = (D ? 1 : 0) - (A ? 1 : 0);
@@ -1144,6 +1159,13 @@ const debug = {
   pause(v) { paused = !!v; return paused; },
   journal(v) { return toggleJournal(v == null ? !journalOpen : !!v); },
   interact() { return interact(); },
+  touch(name, on) {
+    if (!(name in touch)) return false;
+    touch[name] = on == null ? !touch[name] : !!on;
+    return touch[name];
+  },
+  returnHref() { return savedReturnHref(); },
+  goReturn() { goMainReturn(); return savedReturnHref(); },
   setEnergy(v) { player.energy = clamp(Number(v) || 0, 0, 100); return player.energy; },
   look(yaw, pitch) {
     if (yaw != null && Number.isFinite(Number(yaw))) player.yaw = Number(yaw);
@@ -1193,8 +1215,38 @@ function bindUI() {
   });
   $('btn-restart')?.addEventListener('click', () => resetAll());
   elPrompt?.addEventListener('click', (e) => { e.preventDefault(); interact(); });
-  elCg?.addEventListener('click', () => { if (cg.phase === 'show') goShijing(); });
+  elCg?.addEventListener('click', (e) => {
+    if (cg.phase !== 'show') return;
+    if (e.target && e.target.closest && e.target.closest('#cg-shijing')) { e.stopPropagation(); goShijing(); return; }
+    if (e.target && e.target.closest && e.target.closest('#cg-return')) { e.stopPropagation(); goMainReturn(); return; }
+    goMainReturn();
+  });
+  $('cg-shijing')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); goShijing(); });
+  $('cg-return')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); goMainReturn(); });
   elJournal?.addEventListener('click', (e) => { if (e.target === elJournal) toggleJournal(false); });
+  /* 触控移动：390 没有键盘也能前进/转向/升降/冲刺 */
+  document.querySelectorAll('#touch-pad [data-touch]').forEach((b) => {
+    const k = b.dataset.touch;
+    if (!(k in touch)) return;
+    const on = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sound && sound.enable();
+      touch[k] = true;
+      b.classList.add('on');
+      try { b.setPointerCapture && b.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+    const off = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      touch[k] = false;
+      b.classList.remove('on');
+    };
+    b.addEventListener('pointerdown', on);
+    b.addEventListener('pointerup', off);
+    b.addEventListener('pointercancel', off);
+    b.addEventListener('lostpointercapture', off);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
   const cgImg = elCgImg;
   if (cgImg) {
     cgImg.addEventListener('error', () => { cgImg.style.display = 'none'; });
@@ -1207,10 +1259,26 @@ function bindUI() {
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
-  window.addEventListener('blur', () => keys.clear());
+  window.addEventListener('blur', () => {
+    keys.clear();
+    for (const k of Object.keys(touch)) touch[k] = false;
+    document.querySelectorAll('#touch-pad .on').forEach((b) => b.classList.remove('on'));
+  });
   window.addEventListener('resize', onResize);
   window.addEventListener('pagehide', persistSave);
   document.addEventListener('visibilitychange', () => { if (document.hidden) persistSave(); });
+  applyReturnLinks();
+}
+
+function applyReturnLinks() {
+  let back = '';
+  try { back = sessionStorage.getItem('lingxu.yujian.return') || ''; } catch { /* ignore */ }
+  const mapBtn = $('btn-map');
+  if (mapBtn && back && /(^|\/)scenes\.html(?:[?#]|$)/.test(back)) {
+    mapBtn.setAttribute('href', back);
+  }
+  const titleBtn = $('btn-title');
+  if (titleBtn) titleBtn.setAttribute('href', './index.html');
 }
 function onResize() {
   if (!renderer || !camera) return;

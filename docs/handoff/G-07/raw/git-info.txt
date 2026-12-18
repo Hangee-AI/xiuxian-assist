@@ -1,0 +1,5 @@
+$ git ls-remote origin refs/heads/deliver/G-07
+932ac8b03d5827b23221e524725fff599a68fb97	refs/heads/deliver/G-07
+
+$ git rev-parse HEAD
+932ac8b03d5827b23221e524725fff599a68fb97

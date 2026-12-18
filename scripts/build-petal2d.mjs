@@ -22,6 +22,7 @@ const common = {
   legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
   entryPoints: [entry],
+  charset: 'utf8',
   sourcemap: false,
 };
 

@@ -1,0 +1,324 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "logErrors": [],
+  "httpErrors": [],
+  "failed": [],
+  "steps": {
+    "titleEntry": {
+      "text": "云游 · 御剑",
+      "x": 26,
+      "y": 372.734375,
+      "w": 88.515625,
+      "h": 44,
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "00-title": "/workspace/xiuxian-assist/deliver/J-01/shots/00-title-390.png",
+    "titleClick": {
+      "click": {
+        "ok": true,
+        "r": {
+          "x": 70.2578125,
+          "y": 394.734375,
+          "w": 88.515625,
+          "h": 44,
+          "vis": true
+        }
+      },
+      "navigated": true,
+      "href": "http://127.0.0.1:5299/yujian.html?from=index"
+    },
+    "mapEntry": {
+      "count": 13,
+      "yujian": {
+        "x": 62.5078125,
+        "y": 231.1875,
+        "w": 69.984375,
+        "h": 44,
+        "text": "御剑云游"
+      },
+      "scrollW": 390,
+      "innerW": 390,
+      "saveRaw": "{\"merit\":0,\"done\":{},\"spirit\":{\"element\":\"fire\",\"purity\":60,\"gradeKey\":\"up\",\"traits\":[]},\"sword\":null,\"tribulation\":null,\"life\":{\"year\":18,\"span\":80,\"gender\":\"男\",\"origin\":null,\"lingshi\":5,\"wu\":0,\"chronicle\":[{\"year\":18,\"kind\":\"deed\",\"text\":\"旧事一桩。\"}],\"bag\":{\"herb\":0,\"blood\":0,\"hide\":0,\"bone\":0,\"pill\":0,\"charm\":0,\"tally\":0,\"jade\":0,\"sword\":null},\"bornAt\":1797524851116,\"karma\":0,\"choices\":[],\"npc\":{},\"dsl\":{\"last\":16,\"due\":0,\"dueYear\":0,\"best\":0,\"done\":0},\"seen\":{},\"sideYear\":-1,\"sideTurn\":0,\"sideN\":0,\"met\":{},\"evCount\":0,\"lastEv\":16,\"flags\":{},\"touched\":{\"map\":1},\"world\":{},\"secludeCount\":0,\"pillsEaten\":0,\"pillGrade\":\"\",\"story\":{\"seen\":{},\"flags\":{}},\"decade\":15,\"elder\":null,\"disciple\":null,\"exp\":{\"last\":-99,\"count\":0},\"items\":{},\"alchemy\":{\"crafts\":0,\"byLine\":{\"dan\":0,\"fu\":0},\"made\":{},\"failed\":{},\"tries\":{}},\"shijing\":{\"runs\":0,\"cleared\":0,\"tokens\":0,\"lamps\":0,\"demons\":0,\"swords\":0,\"arrays\":0,\"extras\":0,\"best\":0,\"lastAt\":0,\"history\":[],\"run\":null},\"tribBoost\":0,\"guard\":0,\"secBonus\":0,\"secRisk\":0,\"expSave\":0,\"realm\":0,\"realmAt\":0,\"heartDemon\":0,\"originAt\":0,\"run\":null,\"fate\":null,\"fateSkipped\":0,\"fateOthers\":[],\"fateCard\":null,\"fateOffers\":[],\"fatePickedAt\":0,\"fateCardSkipped\":false,\"fateBank\":0,\"fateBaseBank\":0,\"fateSpent\":0,\"fateSeen\":{},\"fateUnlocked\":{},\"fateActs\":{},\"fateLast\":\"\",\"echoTopics\":{},\"pathEchoAt\":0,\"mountain\":{\"season\":0,\"seen\":{},\"missedIds\":{},\"missed\":0,\"lean\":0,\"saved\":0,\"legacy\":\"\",\"at\":0},\"way\":null,\"wayAt\":0,\"trial\":0,\"grants\":{\"sword\":0,\"abyss\":0,\"trial\":0},\"trialAt\":0,\"lastTrialCardN\":0,\"seed\":636044234,\"worldReady\":1,\"folk\":[{\"id\":\"f0\",\"name\":\"白十三\",\"gender\":\"男\",\"arch\":\"halftruth\",\"archName\":\"半真话的散修\",\"want\":\"看你怎么走\",\"tell\":\"他给的消息，十句里对七句。\",\"age\":21,\"span\":277,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n60.webp\"},{\"id\":\"f1\",\"name\":\"小满\",\"gender\":\"女\",\"arch\":\"mortal\",\"archName\":\"短寿的凡人\",\"want\":\"几年安稳\",\"tell\":\"她的年岁和你不是一种数法。\",\"age\":28,\"span\":55,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n77.webp\"},{\"id\":\"f2\",\"name\":\"云娘\",\"gender\":\"女\",\"arch\":\"kindred\",\"archName\":\"同道\",\"want\":\"一起把路走完\",\"tell\":\"你们要走的是同一条路，只是她先走了几年。\",\"age\":14,\"span\":185,\"realm\":2,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"b_10.png\"},{\"id\":\"f3\",\"name\":\"素问\",\"gender\":\"女\",\"arch\":\"seller\",\"archName\":\"卖符人\",\"want\":\"一笔人情\",\"tell\":\"她不催你还，也不走。\",\"age\":33,\"span\":289,\"realm\":0,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n79.webp\"},{\"id\":\"f4\",\"name\":\"阿蘅\",\"gender\":\"女\",\"arch\":\"child\",\"archName\":\"药童\",\"want\":\"有人教他\",\"tell\":\"她记得你随口说过的每一句。\",\"age\":30,\"span\":191,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n78.webp\"},{\"id\":\"f5\",\"name\":\"阿芜\",\"gender\":\"女\",\"arch\":\"rival\",\"archName\":\"同门竞争者\",\"want\":\"压你一头\",\"tell\":\"你进一层，她就换一柄剑。\",\"age\":41,\"span\":362,\"realm\":0,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n49.webp\"},{\"id\":\"f6\",\"name\":\"柳如眉\",\"gender\":\"女\",\"arch\":\"beggar\",\"archName\":\"求丹者\",\"want\":\"一颗丹\",\"tell\":\"她打听的是丹，不是你。\",\"age\":38,\"span\":376,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n53.webp\"}],\"debts\":[{\"a\":\"f3\",\"b\":\"f5\",\"what\":\"同门一场\"},{\"a\":\"f6\",\"b\":\"f5\",\"what\":\"有旧怨\"},{\"a\":\"f2\",\"b\":\"f4\",\"what\":\"有旧怨\"},{\"a\":\"f0\",\"b\":\"f3\",\"what\":\"师承相护\"}],\"clues\":[],\"rumors\":[{\"text\":\"广场的册子上，多了一个名字。\",\"truth\":true,\"checked\":false},{\"text\":\"有人在你闭关那几年，替你挡过一句话。\",\"truth\":true,\"checked\":false},{\"text\":\"丹房新管事不认得你的名字。\",\"truth\":true,\"checked\":false}],\"jiaziLog\":{},\"jiaziOffset\":0,\"jiaziKnown\":0,\"tickYear\":18,\"rumorYear\":18,\"mount\":null,\"daoLv\":null,\"difficulty\":\"normal\",\"diffApplied\":1,\"mind\":[{\"id\":\"newbie_start\",\"got\":16,\"due\":24}],\"mindCount\":{\"visit_map\":1},\"mindDone\":{},\"mindLost\":{},\"mindLock\":-1,\"keepsakes\":{},\"mindSeen\":{\"map\":18},\"mindSnooze\":{},\"mindLast\":{\"map\":\"baitang_map\"},\"relicMemo\":[],\"ledger\":[],\"ledgerDone\":{},\"ledgerLost\":{},\"battle\":{\"wins\":0,\"losses\":0,\"bestLayer\":0,\"lastAt\":0,\"seen\":{}},\"duel\":{\"runs\":0,\"wins\":0,\"losses\":0,\"fled\":0,\"lastAt\":0,\"lastFoe\":\"\",\"seen\":{}},\"wounds\":[],\"swordIntent\":0,\"dungeon\":{\"runs\":0,\"deepest\":0,\"cleared\":false,\"lastAt\":0,\"echoes\":[]},\"injury\":null,\"swordEcho\":0,\"echoNext\":[],\"chapter\":{\"n\":0,\"since\":16,\"done\":{},\"missed\":{},\"introSeen\":{}},\"rival\":{\"id\":\"zhouyan\",\"name\":\"周砚\",\"age\":16,\"span\":75,\"bond\":0,\"met\":0,\"wins\":0,\"losses\":0,\"dead\":false,\"stage\":0,\"power\":18,\"last\":\"\",\"lastYear\":-99,\"leftYear\":-1},\"people\":{\"chen\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"shen\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"nvzi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"laozu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"xiao\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"baitang\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"jiangyi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"peiqi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"fu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zhao\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"qingwu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zongzhu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"lib_clerk\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"measure_elder\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"dan_granny\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"swordmaid\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"lib_scribe\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"fu_shopgirl\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"steward\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"elder_su\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"herb_keeper\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"sweeper\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"smith\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"noble_lady\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"red_blade\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"painter\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"night_walker\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zhouyan\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f0\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f1\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f2\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f3\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f4\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f5\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f6\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"}},\"party\":{\"ids\":[],\"since\":null,\"helpCount\":0},\"pairEase\":{},\"seenCount\":{},\"lastRoad\":-99,\"hunt\":null,\"caveKeep\":0,\"faceVer\":1063904822,\"lastShuang\":-99,\"hp\":113,\"hpYear\":18,\"craft\":{\"paths\":{},\"mats\":{},\"known\":{},\"made\":{},\"saw\":{},\"failed\":{},\"tries\":{},\"adv\":{}}},\"saveVersion\":2,\"sentinel\":\"keep-me-J01\"}"
+    },
+    "01-map": "/workspace/xiuxian-assist/deliver/J-01/shots/01-map-390.png",
+    "mapClick": {
+      "click": {
+        "x": 97.5,
+        "y": 253.1875,
+        "w": 69.984375,
+        "h": 44
+      },
+      "navigated": true,
+      "href": "http://127.0.0.1:5299/yujian.html?from=scenes",
+      "atPoint": "DIV|灵墟 · 云游\n御剑入山\n回舆图\n回标题"
+    },
+    "yujianReady": {
+      "ready": true,
+      "href": "http://127.0.0.1:5299/yujian.html?from=scenes",
+      "state": {
+        "ready": true,
+        "zone": "gate",
+        "pos": [
+          0,
+          2.02,
+          48
+        ],
+        "yaw": 0,
+        "pitch": -0.06,
+        "speed": 0,
+        "energy": 100,
+        "sprinting": false,
+        "firstPerson": false,
+        "cooldowns": {
+          "nine": 0,
+          "slash": 0,
+          "rain": 0,
+          "seal": 0,
+          "allsword": 0
+        },
+        "destroyed": 0,
+        "broken": 0,
+        "breakablesTotal": 48,
+        "breakablesAlive": 48,
+        "seen": {},
+        "seenCount": 0,
+        "cgShown": false,
+        "cgPhase": "",
+        "fps": 0.6,
+        "loadMs": 1976,
+        "buildMs": 1204,
+        "landingDist": 75,
+        "journalOpen": false,
+        "paused": false,
+        "shadow": false,
+        "lastImpact": null
+      },
+      "touchPad": {
+        "display": "flex",
+        "fwd": {
+          "w": 56,
+          "h": 44,
+          "x": 60,
+          "y": 628
+        },
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "saveKeys": [
+        "lingxu.guide.seen",
+        "lingxu.opened",
+        "lingxu.yujian.v1",
+        "lingxu.save.v1",
+        "lingxu.save.backup.v1",
+        "lingxu.ach.v1",
+        "lingxu.session.v1",
+        "lingxu.trial.marks.v1",
+        "lingxu.codex.v1",
+        "lingxu.hint.yujian.v1",
+        "lingxu.guide.v2"
+      ],
+      "sentinelBefore": "{\"merit\":0,\"done\":{},\"spirit\":{\"element\":\"fire\",\"purity\":60,\"gradeKey\":\"up\",\"traits\":[]},\"sword\":null,\"tribulation\":null,\"life\":{\"year\":18,\"span\":80,\"gender\":\"男\",\"origin\":null,\"lingshi\":5,\"wu\":0,\"chronicle\":[{\"year\":18,\"kind\":\"deed\",\"text\":\"旧事一桩。\"}],\"bag\":{\"herb\":0,\"blood\":0,\"hide\":0,\"bone\":0,\"pill\":0,\"charm\":0,\"tally\":0,\"jade\":0,\"sword\":null},\"bornAt\":1797524851116,\"karma\":0,\"choices\":[],\"npc\":{},\"dsl\":{\"last\":16,\"due\":0,\"dueYear\":0,\"best\":0,\"done\":0},\"seen\":{},\"sideYear\":-1,\"sideTurn\":0,\"sideN\":0,\"met\":{},\"evCount\":0,\"lastEv\":16,\"flags\":{},\"touched\":{\"map\":1},\"world\":{},\"secludeCount\":0,\"pillsEaten\":0,\"pillGrade\":\"\",\"story\":{\"seen\":{},\"flags\":{}},\"decade\":15,\"elder\":null,\"disciple\":null,\"exp\":{\"last\":-99,\"count\":0},\"items\":{},\"alchemy\":{\"crafts\":0,\"byLine\":{\"dan\":0,\"fu\":0},\"made\":{},\"failed\":{},\"tries\":{}},\"shijing\":{\"runs\":0,\"cleared\":0,\"tokens\":0,\"lamps\":0,\"demons\":0,\"swords\":0,\"arrays\":0,\"extras\":0,\"best\":0,\"lastAt\":0,\"history\":[],\"run\":null},\"tribBoost\":0,\"guard\":0,\"secBonus\":0,\"secRisk\":0,\"expSave\":0,\"realm\":0,\"realmAt\":0,\"heartDemon\":0,\"originAt\":0,\"run\":null,\"fate\":null,\"fateSkipped\":0,\"fateOthers\":[],\"fateCard\":null,\"fateOffers\":[],\"fatePickedAt\":0,\"fateCardSkipped\":false,\"fateBank\":0,\"fateBaseBank\":0,\"fateSpent\":0,\"fateSeen\":{},\"fateUnlocked\":{},\"fateActs\":{},\"fateLast\":\"\",\"echoTopics\":{},\"pathEchoAt\":0,\"mountain\":{\"season\":0,\"seen\":{},\"missedIds\":{},\"missed\":0,\"lean\":0,\"saved\":0,\"legacy\":\"\",\"at\":0},\"way\":null,\"wayAt\":0,\"trial\":0,\"grants\":{\"sword\":0,\"abyss\":0,\"trial\":0},\"trialAt\":0,\"lastTrialCardN\":0,\"seed\":636044234,\"worldReady\":1,\"folk\":[{\"id\":\"f0\",\"name\":\"白十三\",\"gender\":\"男\",\"arch\":\"halftruth\",\"archName\":\"半真话的散修\",\"want\":\"看你怎么走\",\"tell\":\"他给的消息，十句里对七句。\",\"age\":21,\"span\":277,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n60.webp\"},{\"id\":\"f1\",\"name\":\"小满\",\"gender\":\"女\",\"arch\":\"mortal\",\"archName\":\"短寿的凡人\",\"want\":\"几年安稳\",\"tell\":\"她的年岁和你不是一种数法。\",\"age\":28,\"span\":55,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n77.webp\"},{\"id\":\"f2\",\"name\":\"云娘\",\"gender\":\"女\",\"arch\":\"kindred\",\"archName\":\"同道\",\"want\":\"一起把路走完\",\"tell\":\"你们要走的是同一条路，只是她先走了几年。\",\"age\":14,\"span\":185,\"realm\":2,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"b_10.png\"},{\"id\":\"f3\",\"name\":\"素问\",\"gender\":\"女\",\"arch\":\"seller\",\"archName\":\"卖符人\",\"want\":\"一笔人情\",\"tell\":\"她不催你还，也不走。\",\"age\":33,\"span\":289,\"realm\":0,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n79.webp\"},{\"id\":\"f4\",\"name\":\"阿蘅\",\"gender\":\"女\",\"arch\":\"child\",\"archName\":\"药童\",\"want\":\"有人教他\",\"tell\":\"她记得你随口说过的每一句。\",\"age\":30,\"span\":191,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n78.webp\"},{\"id\":\"f5\",\"name\":\"阿芜\",\"gender\":\"女\",\"arch\":\"rival\",\"archName\":\"同门竞争者\",\"want\":\"压你一头\",\"tell\":\"你进一层，她就换一柄剑。\",\"age\":41,\"span\":362,\"realm\":0,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n49.webp\"},{\"id\":\"f6\",\"name\":\"柳如眉\",\"gender\":\"女\",\"arch\":\"beggar\",\"archName\":\"求丹者\",\"want\":\"一颗丹\",\"tell\":\"她打听的是丹，不是你。\",\"age\":38,\"span\":376,\"realm\":1,\"bond\":0,\"lastBondYear\":0,\"state\":\"在山里\",\"last\":\"\",\"file\":\"n53.webp\"}],\"debts\":[{\"a\":\"f3\",\"b\":\"f5\",\"what\":\"同门一场\"},{\"a\":\"f6\",\"b\":\"f5\",\"what\":\"有旧怨\"},{\"a\":\"f2\",\"b\":\"f4\",\"what\":\"有旧怨\"},{\"a\":\"f0\",\"b\":\"f3\",\"what\":\"师承相护\"}],\"clues\":[],\"rumors\":[{\"text\":\"广场的册子上，多了一个名字。\",\"truth\":true,\"checked\":false},{\"text\":\"有人在你闭关那几年，替你挡过一句话。\",\"truth\":true,\"checked\":false},{\"text\":\"丹房新管事不认得你的名字。\",\"truth\":true,\"checked\":false}],\"jiaziLog\":{},\"jiaziOffset\":0,\"jiaziKnown\":0,\"tickYear\":18,\"rumorYear\":18,\"mount\":null,\"daoLv\":null,\"difficulty\":\"normal\",\"diffApplied\":1,\"mind\":[{\"id\":\"newbie_start\",\"got\":16,\"due\":24}],\"mindCount\":{\"visit_map\":1},\"mindDone\":{},\"mindLost\":{},\"mindLock\":-1,\"keepsakes\":{},\"mindSeen\":{\"map\":18},\"mindSnooze\":{},\"mindLast\":{\"map\":\"baitang_map\"},\"relicMemo\":[],\"ledger\":[],\"ledgerDone\":{},\"ledgerLost\":{},\"battle\":{\"wins\":0,\"losses\":0,\"bestLayer\":0,\"lastAt\":0,\"seen\":{}},\"duel\":{\"runs\":0,\"wins\":0,\"losses\":0,\"fled\":0,\"lastAt\":0,\"lastFoe\":\"\",\"seen\":{}},\"wounds\":[],\"swordIntent\":0,\"dungeon\":{\"runs\":0,\"deepest\":0,\"cleared\":false,\"lastAt\":0,\"echoes\":[]},\"injury\":null,\"swordEcho\":0,\"echoNext\":[],\"chapter\":{\"n\":0,\"since\":16,\"done\":{},\"missed\":{},\"introSeen\":{}},\"rival\":{\"id\":\"zhouyan\",\"name\":\"周砚\",\"age\":16,\"span\":75,\"bond\":0,\"met\":0,\"wins\":0,\"losses\":0,\"dead\":false,\"stage\":0,\"power\":18,\"last\":\"\",\"lastYear\":-99,\"leftYear\":-1},\"people\":{\"chen\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"shen\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"nvzi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"laozu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"xiao\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"baitang\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"jiangyi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"peiqi\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"fu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zhao\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"qingwu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zongzhu\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"lib_clerk\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"measure_elder\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"dan_granny\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"swordmaid\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"lib_scribe\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"fu_shopgirl\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"steward\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"elder_su\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"herb_keeper\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"sweeper\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"smith\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"noble_lady\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"red_blade\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"painter\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"night_walker\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"zhouyan\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f0\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f1\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f2\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f3\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f4\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f5\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"},\"f6\":{\"favor\":0,\"gifts\":0,\"giftYear\":-1,\"talkYear\":-1,\"joinYear\":-1,\"met\":false,\"lastLine\":\"\"}},\"party\":{\"ids\":[],\"since\":null,\"helpCount\":0},\"pairEase\":{},\"seenCount\":{},\"lastRoad\":-99,\"hunt\":null,\"caveKeep\":0,\"faceVer\":1063904822,\"lastShuang\":-99,\"hp\":113,\"hpYear\":18,\"craft\":{\"paths\":{},\"mats\":{},\"known\":{},\"made\":{},\"saw\":{},\"failed\":{},\"tries\":{},\"adv\":{}}},\"saveVersion\":2,\"sentinel\":\"keep-me-J01\",\"here\":{\"x\":92,\"y\":58,\"label\":\"御剑云游\"}}"
+    },
+    "02-yujian-gate": "/workspace/xiuxian-assist/deliver/J-01/shots/02-yujian-gate-390.png",
+    "touchForward": {
+      "pos0": [
+        0,
+        2.02,
+        48
+      ],
+      "onCls": true,
+      "mid": {
+        "pos": [
+          0,
+          3.03,
+          32.52
+        ],
+        "speed": 20.3
+      },
+      "offCls": false,
+      "moved": 15.479999999999997
+    },
+    "03-yujian-sword": "/workspace/xiuxian-assist/deliver/J-01/shots/03-yujian-sword-390.png",
+    "04-yujian-backhill": "/workspace/xiuxian-assist/deliver/J-01/shots/04-yujian-backhill-390.png",
+    "zones": {
+      "zones": {
+        "gate": {
+          "tp": {
+            "zone": "gate",
+            "pos": [
+              0,
+              10.35,
+              69
+            ]
+          },
+          "state": {
+            "zone": "gate",
+            "pos": [
+              0,
+              10.35,
+              69
+            ],
+            "energy": 100
+          }
+        },
+        "sword": {
+          "tp": {
+            "zone": "sword",
+            "pos": [
+              14,
+              12.43,
+              38
+            ]
+          },
+          "state": {
+            "zone": "sword",
+            "pos": [
+              14,
+              12.43,
+              38
+            ],
+            "energy": 100
+          }
+        },
+        "backhill": {
+          "tp": {
+            "zone": "backhill",
+            "pos": [
+              0,
+              14.7,
+              -22
+            ]
+          },
+          "state": {
+            "zone": "backhill",
+            "pos": [
+              0,
+              14.7,
+              -22
+            ],
+            "energy": 100
+          }
+        }
+      },
+      "skillState": {
+        "destroyed": 1,
+        "broken": 0,
+        "energy": 100
+      },
+      "spots": {
+        "gate_arch": true,
+        "giant_sword": true,
+        "three_gates": true
+      },
+      "seenState": {
+        "seen": {
+          "gate_arch": true,
+          "giant_sword": true,
+          "three_gates": true
+        },
+        "seenCount": 3,
+        "zone": "backhill"
+      }
+    },
+    "yujianSaveBeforeLanding": "{\"v\":1,\"seen\":{\"gate_arch\":true,\"giant_sword\":true,\"three_gates\":true},\"cgShown\":false,\"routes\":[\"gate\",\"sword\",\"backhill\"],\"best\":{\"seen\":3,\"broken\":0,\"lastZone\":\"backhill\"},\"landing\":null,\"claimed\":\"\",\"claimedSeen\":{},\"trips\":0}",
+    "sentinelDuringYujian": true,
+    "05-yujian-cg": "/workspace/xiuxian-assist/deliver/J-01/shots/05-yujian-cg-390.png",
+    "landing": {
+      "dive": {
+        "cgPhase": "dive",
+        "cgShown": true
+      },
+      "cg": {
+        "cgPhase": "show",
+        "cgShown": true,
+        "cgClass": "show",
+        "ret": {
+          "w": 130.921875,
+          "h": 44,
+          "text": "带见闻回宗门"
+        },
+        "shijing": {
+          "w": 116.109375,
+          "h": 44,
+          "text": "入后山秘境"
+        }
+      },
+      "yujianSave": "{\"v\":1,\"seen\":{\"gate_arch\":true,\"giant_sword\":true,\"three_gates\":true},\"cgShown\":true,\"routes\":[\"gate\",\"sword\",\"backhill\"],\"best\":{\"seen\":3,\"broken\":0,\"lastZone\":\"backhill\"},\"landing\":{\"id\":\"yj-mxrrxld5-h6bc\",\"at\":1797524930921,\"seen\":[\"gate_arch\",\"giant_sword\",\"three_gates\"],\"routes\":[\"gate\",\"sword\",\"backhill\"],\"broken\":0},\"claimed\":\"\",\"claimedSeen\":{},\"trips\":1}",
+      "sentinelStillSame": true
+    },
+    "06-return-reward": "/workspace/xiuxian-assist/deliver/J-01/shots/06-return-reward-390.png",
+    "return": {
+      "click": {
+        "ok": true,
+        "r": {
+          "x": 130.9453125,
+          "y": 553.5,
+          "w": 130.921875,
+          "h": 44,
+          "vis": true
+        }
+      },
+      "navigated": true,
+      "shown": true,
+      "info": {
+        "href": "http://127.0.0.1:5299/scenes.html?scene=map&yujian=return",
+        "shown": true,
+        "text": "新录见闻：山门牌坊、剑冢巨剑、三界门\n\n见闻册 3/6 · 已飞 山门 · 云阶 · 剑冢 · 万剑 · 后山 · 三界门\n\n已入游历账：灵石 +6 · 道行 +3 · 悟 +1\n\n这一笔已记进本世命簿，可在「因果 / 命簿」里翻到。",
+        "title": "带见闻回山",
+        "sentinel": "keep-me-J01",
+        "chronicle": [
+          {
+            "year": 18,
+            "kind": "deed",
+            "text": "旧事一桩。"
+          },
+          {
+            "year": 18,
+            "kind": "deed",
+            "text": "第 18 年，你御剑云游归来，带回见闻「山门牌坊、剑冢巨剑、三界门」（3/6），灵石 +6、道行 +3、悟 +1。",
+            "npc": null
+          }
+        ],
+        "lingshi": 11,
+        "wu": 1,
+        "claimed": "yj-mxrrxld5-h6bc",
+        "claimedSeen": {
+          "gate_arch": true,
+          "giant_sword": true,
+          "three_gates": true
+        },
+        "landingId": "yj-mxrrxld5-h6bc",
+        "scrollW": 390,
+        "innerW": 390
+      }
+    },
+    "realmPanel": {
+      "has": true,
+      "text": "御剑云游 · 三区见闻（带回奖励）",
+      "rect": {
+        "w": 194.390625,
+        "h": 44
+      },
+      "yjLine": "御剑云游：见闻 3/6 · 已飞 3/3 区（山门 · 云阶 · 剑冢 · 万剑 · 后山 · 三界门） · 落地过",
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "07-realm-panel": "/workspace/xiuxian-assist/deliver/J-01/shots/07-realm-panel-390.png",
+    "moreDrawer": {
+      "open": true,
+      "has": true,
+      "text": "御剑云游",
+      "rect": {
+        "w": 123.359375,
+        "h": 40
+      }
+    },
+    "08-more-drawer": "/workspace/xiuxian-assist/deliver/J-01/shots/08-more-drawer-390.png"
+  }
+}

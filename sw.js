@@ -144,7 +144,14 @@ async function cacheFirst(req) {
   const cache = await caches.open(CACHE_VERSION);
   const cached = await cache.match(req, { ignoreSearch: true });
   const network = fetch(req).then(async (res) => {
-    if (res && res.ok) await cache.put(req, res.clone());
+    if (res && res.ok) {
+      /* A-26F：调用方可能只读首块就取消流（Firefox 下 res.clone()/cache.put 会抛
+         NS_BASE_STREAM_CLOSED）。克隆/写入失败不能影响返回给页面的响应。 */
+      try {
+        const copy = res.clone();
+        cache.put(req, copy).catch(() => { /* ignore */ });
+      } catch (_) { /* ignore */ }
+    }
     return res;
   }).catch(() => null);
   if (cached) return cached;
@@ -188,6 +195,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* A-26F：no-store 探测（probeHtmlHead）直连网络，不经过 SW 缓存路径，
+     避免 Firefox 下被拦截流取消时报 NS_BASE_STREAM_CLOSED。 */
+  if (req.cache === 'no-store') return;
   if (req.mode === 'navigate') {
     event.respondWith(navigationFallback(req));
     return;

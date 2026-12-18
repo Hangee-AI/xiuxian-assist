@@ -82,8 +82,10 @@ for d in beasts npc pano scenes cg video voice hero; do
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
   mkdir -p "$dst"
-  # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp 版本（H-03W/H-03）
+  # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp（H-03W/H-03）
   (cd "$src" && find . -type f ! -name '*-v3.png' ! -name 'keyart-v3-*.png') | while read -r f; do
+    # K-16：scenes 下的 PNG 是源绘稿，运行时只用同名 JPG/WebP，不进发布包
+    if [ "$d" = "scenes" ] && [[ "$f" == *.png ]]; then continue; fi
     if [ ! -f "$dst/$f" ]; then
       mkdir -p "$(dirname "$dst/$f")"
       cp "$src/$f" "$dst/$f"
@@ -91,6 +93,8 @@ for d in beasts npc pano scenes cg video voice hero; do
     fi
   done
 done
+# K-16：清掉旧发布目录里可能残留的未引用场景源图 PNG
+find "$ROOT/dist-share/assets/scenes" -maxdepth 1 -name '*.png' -delete 2>/dev/null || true
 
 # 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。

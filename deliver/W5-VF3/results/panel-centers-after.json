@@ -1,0 +1,407 @@
+{
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "base": "http://127.0.0.1:8816",
+ "panels": [
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "SPAN.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.bs",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-bio-self",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.bag-grid",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.bag-slot",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-bio-bag",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 145,
+    "w": 374.4,
+    "h": 554.1
+   },
+   "panelCenterTop": "DIV.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-mind",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "SPAN.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel-text",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-ledger",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.craft-row",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "BUTTON.btn",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-guide",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.cx-pbar",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel-text",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-codex",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "EM.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.ach-row",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-achievements",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "SPAN.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.bio-sec",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-archive",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "B.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel-text",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-world",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.panel-text",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel-text",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-folk",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.bio-sec",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.bio-sec",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-sect",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 187.6,
+    "w": 374.4,
+    "h": 468.8
+   },
+   "panelCenterTop": "DIV.craft-row",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-mount",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.alch-gather-hint",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.alch-recipe",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-alchemy",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "BUTTON.btn",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.alch-recipe",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-fu",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 15.6,
+    "t": 242.1,
+    "w": 358.8,
+    "h": 359.8
+   },
+   "panelCenterTop": "DIV.panel",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "#panel-root",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-zhen",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 15.6,
+    "t": 101.3,
+    "w": 358.8,
+    "h": 641.4
+   },
+   "panelCenterTop": "SPAN.",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.panel",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-library",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.bio-sec",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "DIV.craft-row",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-shop",
+   "ok": true
+  },
+  {
+   "goPointerEvents": "none",
+   "goRect": {
+    "l": 324.2,
+    "t": 617.1,
+    "w": 44,
+    "h": 44
+   },
+   "panelRect": {
+    "l": 7.8,
+    "t": 101.3,
+    "w": 374.4,
+    "h": 641.4
+   },
+   "panelCenterTop": "DIV.sv-slot",
+   "panelCenterInsidePanel": true,
+   "goCenterTop": "P.sv-text",
+   "goCenterInsidePanelRoot": true,
+   "goSteals": false,
+   "state": "panel-saves",
+   "ok": true
+  }
+ ],
+ "passed": 18,
+ "total": 18
+}

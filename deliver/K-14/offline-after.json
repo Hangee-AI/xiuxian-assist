@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-17T16:58:38.661Z",
+  "dist": "/workspace/xiuxian-assist/dist",
+  "results": {
+    "title": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "menu": true,
+      "art": {
+        "complete": true,
+        "w": 1440,
+        "h": 810
+      },
+      "consoleErrors": 2,
+      "uncaught": 0,
+      "failedRequests": 2,
+      "failedUrls": [
+        "/assets/video/intro-a-poster.jpg",
+        "/assets/gate-lite-CvrmtZB1.webp"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "shijing": {
+      "ok": true,
+      "title": "灵墟 · 后山秘境",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "yujian": {
+      "ok": true,
+      "title": "灵墟 · 云游",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "scenes": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "ready": true,
+      "consoleErrors": 3,
+      "uncaught": 0,
+      "failedRequests": 3,
+      "failedUrls": [
+        "/assets/hero/hero_face.png",
+        "/assets/scenes/resp/gate-v3-1440.jpg",
+        "/assets/scenes/gate.jpg"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "_sw": {
+      "ready": true,
+      "keys": [
+        "lingxu-shell-v3"
+      ],
+      "entries": 37,
+      "hasPages": {
+        "/index.html": true,
+        "/scenes.html": true,
+        "/shijing.html": true,
+        "/yujian.html": true,
+        "/dungeon.html": true,
+        "/backhill.html": true
+      },
+      "hasKeyImage": true,
+      "controller": true
+    },
+    "_offline": true
+  }
+}

@@ -8,6 +8,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pruneDist } from './prune-dist.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -22,6 +23,10 @@ const common = {
   loader: { '.css': 'css' },
   legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
+  minify: true,
+  keepNames: true,
+  charset: 'utf8',
+  sourcemap: false,
 };
 
 await build({
@@ -121,6 +126,13 @@ function syncAssets(srcDir, dstDir) {
   }
 }
 syncAssets(path.join(root, 'public/assets'), path.join(dist, 'assets'));
+
+// K-16：syncAssets 会把 public/assets/scenes 的源绘稿 PNG 一并带入 dist；
+// 运行时不引用这些 PNG，构建末尾统一清掉（源文件仍留在 public/）。
+const pruned = pruneDist(dist);
+if (pruned.removed.length) {
+  console.log(`✓ 清理未引用场景 PNG ${pruned.removed.length} 个 · ${(pruned.bytes / 1048576).toFixed(2)} MB`);
+}
 
 const kb = (f) => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(0) + ' KB';
 console.log(`✓ dist/viewer.html(${kb('viewer.js')}) + dist/walk.html(${kb('walk.js')}) + dist/model.js(${kb('model.js')}) + workers`);

@@ -1,0 +1,50 @@
+
+== Ⅰ 存档隔离与结构 ==
+PASS 只写 lingxu.yujian.v1
+PASS 主存档原样不动 · got="{\"sentinel\":\"keep-me\",\"life\":{\"year\":18}}"
+PASS 云游键存在
+PASS 见闻保留
+PASS 坏 JSON 回退默认
+PASS 缺字段归一
+
+== Ⅱ 落地 → 主游戏结算（见闻 + 奖励） ==
+PASS 落地后有待领
+PASS 新见闻 3 条 · got=["gate_arch","giant_sword","three_gates"]
+PASS 奖励折算 · got=[6,3,1]
+PASS 主存档哨兵仍在
+PASS 编年史记了游历一行
+PASS 灵石到账 · lingshi=11
+PASS 悟到账 · wu=1
+PASS 领取标记写入云游键
+PASS 领取后不再重复待领
+PASS 重复进入不重复发奖
+PASS 云游键外主存档哨兵仍在
+PASS 二次落地待领存在
+PASS 二次落地无新见闻不发奖 · got=[0,0,0,0]
+PASS 只发新增见闻 · got=["gate_steps"]
+PASS 新增见闻奖励 · got=[2,1,0]
+
+== Ⅲ 返回原处 ==
+PASS 无来源回舆图 · got="./scenes.html?scene=map&yujian=return"
+PASS 舆图回原处 · got="./scenes.html?scene=map&yujian=return"
+PASS 秘境面板回原处 · got="./scenes.html?panel=realm&yujian=return"
+PASS 非 scenes 来源回舆图
+PASS 重复标记不叠加
+
+== Ⅳ 主游戏 / 云游接线静态检查 ==
+PASS 标题页有云游入口
+PASS 舆图有御剑云游热点
+PASS 舆图热点能进云游
+PASS 更多面板有御剑云游
+PASS 秘境面板有御剑云游
+PASS 进云游带 from=scenes
+PASS 云游落地可回主游戏
+PASS 云游落地可进后山（保留）
+PASS 云游只写 yujian 键
+PASS 主游戏有归来结算与面板
+PASS 390 触控前进存在
+PASS 首屏/返回兜底链接
+PASS 见闻定义与桥一致
+
+J-01 云游接入：PASS 39 · FAIL 0
+exit=0

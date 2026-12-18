@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* 结局 P0 回归（F-02）：D1 井/灯 T3 可达、D2 井灯互斥与顺序、D3「传」误判与重复图鉴。
+ * G-07 追加：E 十二结局逐条实卡可达、结局预判/选项提示（可读性）、图鉴十二项齐全。
  *
  * 用法：node scripts/test-endings.mjs
  * 依赖：只 import ../src/life.js 与 ../src/save-keys.js；用内存 localStorage 模拟图鉴，
@@ -14,6 +15,8 @@
  */
 import { readFileSync } from 'node:fs';
 import * as life from '../src/life.js';
+import * as craft from '../src/craft.js';
+import * as codex from '../src/codex.js';
 import { CODEX_KEY } from '../src/save-keys.js';
 
 /* ------------------------------- 内存 localStorage ------------------------------- */
@@ -62,10 +65,10 @@ function eq(name, got, want) {
 }
 
 /* ------------------------------- 夹具 ------------------------------- */
-const fresh = (year = 16) => {
+const fresh = (year = 16, span = 80) => {
   const s = { merit: 0, done: {}, spirit: null, sword: null, tribulation: null, life: life.newLife() };
   s.life.year = year;
-  s.life.span = 80;
+  s.life.span = span;
   life.ensure(s);
   return s;
 };
@@ -235,6 +238,259 @@ console.log('\n== D3. 「传」误判与重复图鉴 ==');
   ok('D3f 成功分支已移除 codex.record(endingOf(...))',
     !src.includes("codex.record(state, 'endings', life.endingOf(state, true).key)"));
   ok('D3f 大限页走 settleDeath', src.includes('life.settleDeath(state)'));
+}
+
+/* ================================================================ */
+console.log('\n== E. G-07 十二结局逐条实卡可达 ==');
+const storyNodeE = (id) => life.STORY.find((x) => x.id === id);
+const storyOptE = (id, needle) => {
+  const n = storyNodeE(id);
+  const o = n && n.opts.find((x) => (x.t || '').includes(needle));
+  if (!o) throw new Error(`找不到选项：${id} / ${needle}`);
+  return o;
+};
+const applyStoryE = (s, id, needle) => {
+  const n = storyNodeE(id);
+  const o = storyOptE(id, needle);
+  if (o.cond && !o.cond(s)) throw new Error(`条件不满足：${id} / ${needle}`);
+  life.applyOption(s, o, n);
+};
+const endKeyE = (d) => (d && (d.key || d.kind)) || null;
+
+{
+  // 1 碑：s13_truth「我上去」+ 渡劫成功 + 账净
+  resetStore();
+  const s = fresh(52);
+  s.tribulation = { ok: true, rate: 0.5 };
+  applyStoryE(s, 's13_truth', '我上去');
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E01 碑 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'stele');
+  eq('E01 碑写入图鉴', codexKeys(), ['stele']);
+}
+{
+  // 2 还：s07 拓碑 + s11 抄册 + s12 问洞 → s13「地脉能不能不填」
+  resetStore();
+  const s = fresh(31);
+  applyStoryE(s, 's07_stele', '拓下来');
+  s.life.year = 45;
+  applyStoryE(s, 's11_book', '照他写的路走');
+  s.life.year = 47;
+  applyStoryE(s, 's12_cave', '问他');
+  s.life.year = 52;
+  s.tribulation = { ok: true, rate: 0.5 };
+  const cutOpt = storyOptE('s13_truth', '地脉');
+  eq('E02 还 · 三线索齐备后选项出现', !cutOpt.cond || !!cutOpt.cond(s), true);
+  life.applyOption(s, cutOpt, storyNodeE('s13_truth'));
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E02 还 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'return');
+  eq('E02 还写入图鉴', codexKeys(), ['return']);
+}
+{
+  // 3 推：s06 认识赵阈 → s13「换一个人上去」
+  resetStore();
+  const s = fresh(28);
+  applyStoryE(s, 's06_zhao', '问他什么册子');
+  eq('E03 推 · 见过赵阈', !!s.life.met.zhao, true);
+  s.life.year = 52;
+  s.tribulation = { ok: true, rate: 0.5 };
+  const swapOpt = storyOptE('s13_truth', '换一个人');
+  eq('E03 推 · 选项出现', !swapOpt.cond || !!swapOpt.cond(s), true);
+  life.applyOption(s, swapOpt, storyNodeE('s13_truth'));
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E03 推 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'push');
+  eq('E03 推写入图鉴', codexKeys(), ['push']);
+}
+{
+  // 4 回：s13「我不去」+ 渡劫成功
+  resetStore();
+  const s = fresh(52);
+  s.tribulation = { ok: true, rate: 0.5 };
+  applyStoryE(s, 's13_truth', '我不去');
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E04 回 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'back');
+  eq('E04 回写入图鉴', codexKeys(), ['back']);
+}
+{
+  // 5 无名：渡劫成功但 resolve 始终未选
+  resetStore();
+  const s = fresh(80);
+  s.tribulation = { ok: true, rate: 0.5 };
+  const d = life.settleDeath(s);
+  eq('E05 无名 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'nameless');
+  eq('E05 无名写入图鉴', codexKeys(), ['nameless']);
+}
+{
+  // 6 雷：渡劫失败，重试用尽
+  resetStore();
+  const s = fresh(80);
+  s.tribulation = { ok: false, rate: 0.5 };
+  const d = life.settleDeath(s);
+  eq('E06 雷 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'thunder');
+  eq('E06 雷写入图鉴', codexKeys(), ['thunder']);
+}
+{
+  // 7 账：s13「我上去」+ 推掉一笔账
+  resetStore();
+  const s = fresh(52);
+  s.tribulation = { ok: true, rate: 0.5 };
+  applyStoryE(s, 's13_truth', '我上去');
+  life.ledgerAdd(s, { id: 'e_bound', chain: 'e_bound', kind: 'debt', who: 'shen', name: '沈三', amount: 1, due: 52, scene: 'any' });
+  life.ledgerAct(s, 'e_bound', 'refuse');
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E07 账 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'bound');
+  eq('E07 账写入图鉴', codexKeys(), ['bound']);
+}
+{
+  // 8 井：渡劫成功 + s17「守下去」
+  resetStore();
+  const s = fresh(69);
+  s.tribulation = { ok: true, rate: 0.5 };
+  s.life.realm = 1;
+  applyStoryE(s, 's17_well', '守下去');
+  eq('E08 井 · well_guard 写入', getStory(s, 'well_guard'), 1);
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E08 井 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'well');
+  eq('E08 井写入图鉴', codexKeys(), ['well']);
+}
+{
+  // 9 灯：渡劫成功 + s18「把最后一盏灯留给守台老人」
+  resetStore();
+  const s = fresh(75);
+  s.tribulation = { ok: true, rate: 0.5 };
+  applyStoryE(s, 's18_last', '守台老人');
+  eq('E09 灯 · lamp_keeper 写入', getStory(s, 'lamp_keeper'), 1);
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E09 灯 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'lamp');
+  eq('E09 灯写入图鉴', codexKeys(), ['lamp']);
+}
+{
+  // 10 魔：邪门卡学丹（track=dark）+ 业力 ≥6 + s13「我上去」+ 渡劫成功
+  resetStore();
+  const s = fresh(52);
+  s.spirit = { element: 'fire', gradeName: '中品', purity: 60, traits: [] };
+  s.life.karma = 2;
+  const darkCard = craft.drawPathCard(s, 'alchemy');
+  eq('E10 魔 · 邪门机缘卡出现', darkCard && darkCard.id, 'd_dan');
+  darkCard.opts[0].fx(s); // drawPathCard 已包成事件卡，直接走它的选项 fx
+  eq('E10 魔 · 丹道走邪门', craft.trackOf(s, 'dan'), 'dark');
+  life.karma(s, 3); // 邪门卡 +1 + 业力选项，凑到 ≥6
+  eq('E10 魔 · 业力达到门槛', s.life.karma >= 6, true);
+  s.tribulation = { ok: true, rate: 0.5 };
+  applyStoryE(s, 's13_truth', '我上去');
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E10 魔 · 实卡可达', d.kind === 'ending' ? d.key : d.kind, 'demon');
+  eq('E10 魔写入图鉴', codexKeys(), ['demon']);
+}
+{
+  // 11 传：从未登台 + s19「写下来」
+  resetStore();
+  const s = fresh(73);
+  applyStoryE(s, 's19_heir', '写下来');
+  eq('E11 传 · heir 写入', getStory(s, 'heir'), 1);
+  s.life.year = 80;
+  const d = life.settleDeath(s);
+  eq('E11 传 · 实卡可达', d.kind, 'heir');
+  eq('E11 传 · 结局 key', d.key, 'heir');
+  eq('E11 传写入图鉴', codexKeys(), ['heir']);
+}
+{
+  // 12 出：化神 + dao≥900 + 心事空 + 图鉴达标 → 门开 → GATE_CARD 走出去
+  resetStore();
+  const s = fresh(52, 1500);
+  s.life.realm = 4;
+  s.life.wu = 225; // 道行 = 悟 225×4 = 900
+  s.life.mind = [];
+  const need = life.gateCodexRatio(s);
+  for (const cat of Object.keys(codex.CATS)) {
+    if (cat === 'endings') continue;
+    for (const it of codex.CATS[cat].items) {
+      const t = codex.totals();
+      if (t.got / Math.max(1, t.all) >= need) break;
+      codex.record(s, cat, it.id);
+    }
+  }
+  const tt = codex.totals();
+  eq('E12 出 · 图鉴达到门槛', tt.got / Math.max(1, tt.all) >= need, true);
+  eq('E12 出 · gateInner 成立', life.gateInner(s), true);
+  eq('E12 出 · gateReady 成立', life.gateReady(s), true);
+  const walk = life.GATE_CARD.opts.find((o) => o.t === '走出去');
+  life.applyOption(s, walk, life.GATE_CARD);
+  eq('E12 出 · 走出去 departed', life.flagOf(s, 'departed'), 1);
+  eq('E12 出 · 这一世到此为止', life.isDead(s), true);
+  const d = life.settleDeath(s);
+  eq('E12 出 · settleDeath 可达', d.kind === 'ending' ? d.key : d.kind, 'out');
+  eq('E12 出写入图鉴', codexKeys(), ['out']);
+}
+{
+  // 十二类齐全 + 都有可读路径
+  const keys = [...life.ENDING_ORDER].sort();
+  eq('E13 结局 key 十二类', keys.length, 12);
+  eq('E13 每类都有达成路径', life.ENDING_ORDER.every((k) => life.ENDING_GUIDE[k] && life.ENDING_GUIDE[k].path), true);
+  eq('E13 图鉴结局十二项与判定一致', codex.CATS.endings.items.map((x) => x.id).sort(), keys);
+}
+
+console.log('\n== F. G-07 结局前可读（预判 / 选项提示 / 图鉴已见未见）==');
+{
+  const s = fresh(52);
+  s.life.story.flags.resolve = 'up';
+  const ol = life.endingOutlook(s);
+  eq('F01 未登台预判：雷散 → 碑', ol.pass && ol.pass.key, 'stele');
+  eq('F01 未登台预判：雷落 → 雷', ol.fail && ol.fail.key, 'thunder');
+
+  const p = fresh(52);
+  p.tribulation = { ok: true, rate: 0.5 };
+  p.life.story.flags.resolve = 'up';
+  const ol2 = life.endingOutlook(p);
+  eq('F02 已登台预判：当前 → 碑', ol2.current && ol2.current.key, 'stele');
+
+  const n = fresh(52, 1500);
+  n.life.realm = 4; n.life.wu = 225; n.life.mind = [];
+  n.life.flags.tribStarted = 1;
+  eq('F03 已答三问未引雷：预判为未竟', life.endingOutlook(n).stage, 'unfinished');
+}
+{
+  const s = fresh(52);
+  setStory(s, 'stele', 1); setStory(s, 'book', 1); setStory(s, 'cave', 1);
+  s.life.met.zhao = 1;
+  const n = storyNodeE('s13_truth');
+  const caseOf = (needle, want) => {
+    const o = n.opts.find((x) => (x.t || '').includes(needle));
+    const ep = life.endingOptionPreview(s, n, o);
+    eq(`F04 s13「${needle}」选项提示 → ${want}`, ep && ep.key, want);
+  };
+  caseOf('我上去', 'stele');
+  caseOf('换一个人', 'push');
+  caseOf('我不去', 'back');
+  caseOf('地脉', 'return');
+}
+{
+  const s17 = fresh(69); s17.tribulation = { ok: true, rate: 0.5 };
+  const o17 = storyOptE('s17_well', '守下去');
+  eq('F05 s17「守下去」选项提示 → 井', (life.endingOptionPreview(s17, storyNodeE('s17_well'), o17) || {}).key, 'well');
+  const s18 = fresh(75); s18.tribulation = { ok: true, rate: 0.5 };
+  const o18 = storyOptE('s18_last', '守台老人');
+  eq('F05 s18「接灯」选项提示 → 灯', (life.endingOptionPreview(s18, storyNodeE('s18_last'), o18) || {}).key, 'lamp');
+  const s19 = fresh(73);
+  const o19 = storyOptE('s19_heir', '写下来');
+  eq('F05 s19「写下来」选项提示 → 传', (life.endingOptionPreview(s19, storyNodeE('s19_heir'), o19) || {}).key, 'heir');
+  const sg = fresh(52);
+  const og = life.GATE_CARD.opts.find((o) => o.t === '走出去');
+  eq('F05 门后「走出去」选项提示 → 出', (life.endingOptionPreview(sg, life.GATE_CARD, og) || {}).key, 'out');
+}
+{
+  const src = readFileSync(new URL('../src/scenes.js', import.meta.url), 'utf8');
+  ok('F06 渡劫台/卡片显示结局预判', src.includes('life.endingOutlook(state)'));
+  ok('F06 选项带结局提示', src.includes('life.endingOptionPreview(st, card, o)'));
+  ok('F06 图鉴有十二结局已见/未见', src.includes('endingCodexSection') && src.includes("seen ? '已见' : '未见'"));
+  ok('F06 结局线索提示（还/井/灯/传/出）', src.includes('结局线索「还」') && src.includes('这一步定方向'));
 }
 
 /* ================================================================ */

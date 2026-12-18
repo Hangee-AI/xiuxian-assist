@@ -15,6 +15,14 @@ export const ANNUAL_ACTION_ORDER = ['seclude', 'travel', 'visit', 'work', 'explo
 
 const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
+/* G-08：高风险行动也走同一套检定——牌面先在 preview 写清成算与败果，
+   结算时用 api.riskCheck 真掷；旧行动的结果语义（失败损什么）不改，只把暗骰搬到台面上。 */
+const riskPct = (api, state, bias = 0) => {
+  try { return api.riskRate(state, 'action', { bias }).pct; } catch { return Math.round((0.80 + bias) * 100); }
+};
+const riskRun = (api, state, bias, label) => api.riskCheck(state, 'action', { bias, label });
+const riskLine = (chk) => `【检定·${chk.ok ? '成' : '败'}】成算 ${chk.pct}%（${chk.factorText}）· 掷 ${Math.round(chk.roll * 100)}`;
+
 export const ANNUAL_ACTIONS = {
   /* ------------------------------- 静修 ------------------------------- */
   seclude: {
@@ -189,17 +197,19 @@ export const ANNUAL_ACTIONS = {
       },
       {
         id: 'courier', label: '替人捎信 · 路活', order: 3,
-        preview: ({ flow }) => `耗 ${flow} 年 · 灵石 +${3 * flow}~${8 * flow} · 20% 亲疏 +2 · 15% 只拿一半`,
+        preview: ({ state, flow, api }) => `耗 ${flow} 年 · 灵石 +${3 * flow}~${8 * flow} · 20% 亲疏 +2 · 检定 成算 ${riskPct(api, state, 0.05)}% · 败：只拿一半脚钱 · 再折 ${flow} 年`,
         run: ({ state, flow, api }) => {
           const l = api.ensure(state);
           const pay = (3 + Math.floor(Math.random() * 6)) * flow;
-          if (Math.random() < 0.15) {
+          const chk = riskRun(api, state, 0.05, '替人捎信');
+          if (!chk.ok) {
             const half = Math.max(1, Math.floor(pay / 2));
             api.addLingshi(state, half);
-            api.log(state, 'omen', '你替人捎信，半路遇雨，信角湿了一截，只讨回一半脚钱。');
+            api.spend(state, flow, true);
+            api.log(state, 'omen', '你替人捎信，半路遇雨，信角湿了一截，只讨回一半脚钱，路上又耽搁了一年。');
             return {
               did: '你替人捎了一趟信，半路被雨截住。',
-              lines: ['信送到了，脚钱只讨回一半。'],
+              lines: ['信送到了，脚钱只讨回一半。', riskLine(chk)],
               tone: 'bad',
             };
           }
@@ -213,14 +223,14 @@ export const ANNUAL_ACTIONS = {
               api.log(state, 'bond', `你替${d.name}捎了一封信，顺路说了几句话。`, id);
               return {
                 did: `你替${d.name}捎了一趟信，顺路说了几句话。`,
-                lines: ['信不重，情分倒记下了。'],
+                lines: ['信不重，情分倒记下了。', riskLine(chk)],
               };
             }
           }
           api.log(state, 'deed', '你替人捎了一趟信，脚钱结得很利落。');
           return {
             did: '你替人捎了一趟信。',
-            lines: ['脚钱结得很利落。'],
+            lines: ['脚钱结得很利落。', riskLine(chk)],
           };
         },
       },
@@ -449,16 +459,20 @@ export const ANNUAL_ACTIONS = {
       },
       {
         id: 'oddjob', label: '坊市打杂', order: 4,
-        preview: ({ flow }) => `耗 ${flow} 年 · 灵石 +${2 * flow}~${5 * flow} · 15% 只拿一半`,
+        preview: ({ state, flow, api }) => `耗 ${flow} 年 · 灵石 +${2 * flow}~${5 * flow} · 检定 成算 ${riskPct(api, state, 0.05)}% · 败：只拿一半工钱 · 添旧伤 · 悟 −1`,
         run: ({ state, flow, api }) => {
           const pay = (2 + Math.floor(Math.random() * 4)) * flow;
-          if (Math.random() < 0.15) {
+          const chk = riskRun(api, state, 0.05, '坊市打杂');
+          if (!chk.ok) {
+            const l = api.ensure(state);
             const half = Math.max(1, Math.floor(pay / 2));
             api.addLingshi(state, half);
-            api.log(state, 'omen', '你在坊市打了一年杂，掌柜说活没干利索，扣了一半工钱。');
+            api.addWound(state, { name: '坊市砸伤', years: 1, pen: 0.08, note: '搬货时压了手。' });
+            l.wu = Math.max(0, (Number(l.wu) || 0) - 1);
+            api.log(state, 'omen', '你在坊市打了一年杂，掌柜说活没干利索，扣了一半工钱，手上还压出一道伤。');
             return {
               did: '你在坊市打了一年杂。',
-              lines: ['掌柜挑了半天刺，只给了一半工钱。'],
+              lines: ['掌柜挑了半天刺，只给了一半工钱。', riskLine(chk)],
               tone: 'bad',
             };
           }
@@ -466,21 +480,22 @@ export const ANNUAL_ACTIONS = {
           api.log(state, 'deed', '你在坊市打了一年杂，工钱结得很实在。');
           return {
             did: '你在坊市打了一年杂。',
-            lines: ['搬了一年的货，手上多了几道口子，钱倒是实在。'],
+            lines: ['搬了一年的货，手上多了几道口子，钱倒是实在。', riskLine(chk)],
           };
         },
       },
       {
         id: 'watch', label: '替人守一夜', order: 3,
-        preview: ({ flow }) => `耗 ${flow} 年 · 灵石 +${12 * flow} · 悟 +1 · 12% 出事（空手 · 再折 ${flow} 年）`,
+        preview: ({ state, flow, api }) => `耗 ${flow} 年 · 灵石 +${12 * flow} · 悟 +1 · 检定 成算 ${riskPct(api, state, 0.08)}% · 败：空手 · 再折 ${flow} 年`,
         run: ({ state, flow, api }) => {
           const l = api.ensure(state);
-          if (Math.random() < 0.12) {
+          const chk = riskRun(api, state, 0.08, '替人守夜');
+          if (!chk.ok) {
             api.spend(state, flow, true);
             api.log(state, 'omen', '守夜出了事。你在天亮前才回到屋里，什么也没剩下。');
             return {
               did: '你替人守了一夜，夜里有人来过。',
-              lines: ['你追出去，没追上。回来时天已经亮了，手里什么也没剩下。'],
+              lines: ['你追出去，没追上。回来时天已经亮了，手里什么也没剩下。', riskLine(chk)],
               tone: 'bad',
             };
           }
@@ -489,7 +504,7 @@ export const ANNUAL_ACTIONS = {
           api.log(state, 'deed', '你替人守了一夜。天亮时对方给了你报酬。');
           return {
             did: '你替人守了一夜。',
-            lines: ['天亮的时候你手里还是热的。'],
+            lines: ['天亮的时候你手里还是热的。', riskLine(chk)],
           };
         },
       },
@@ -510,35 +525,36 @@ export const ANNUAL_ACTIONS = {
     options: [
       {
         id: 'herb', label: '后山采药', order: 1,
-        preview: ({ flow }) => `耗 ${flow} 年 · 药 +${2 * flow} · 20% 遇袭（药 +${flow} · 受伤 · 再折 ${2 * flow} 年）`,
+        preview: ({ state, flow, api }) => `耗 ${flow} 年 · 药 +${flow}~${2 * flow} · 检定 成算 ${riskPct(api, state, 0)}% · 败：药 +${flow} · 受伤 · 再折 ${2 * flow} 年`,
         run: ({ state, flow, api }) => {
           const l = api.ensure(state);
-          const roll = Math.random();
-          if (roll < 0.20) {
+          const chk = riskRun(api, state, 0, '后山采药');
+          if (!chk.ok) {
             api.addItem(state, 'herb', 1 * flow);
             api.spend(state, 2 * flow, true);
             api.addWound(state, { name: '后山擦伤', years: 2, pen: 0.12, note: '石缝里挂的。' });
             api.log(state, 'omen', '后山采药时撞上了东西。你丢了两年，手里还攥着药。');
             return {
               did: '你在后山石缝里撞见一双眼睛，连滚带爬下了山。',
-              lines: ['药没白采，伤也没白受。'],
+              lines: ['药没白采，伤也没白受。', riskLine(chk)],
               tone: 'bad',
             };
           }
-          if (roll < 0.35) {
+          const roll = Math.random();
+          if (roll < 0.20) {
             api.addItem(state, 'herb', 1 * flow);
             l.wu += 1;
             api.log(state, 'deed', '你在后山转了半日，只找到一株药。');
             return {
               did: '你在后山转了半日，只找到一株药。',
-              lines: ['雾很重，石缝里的草比去年少。'],
+              lines: ['雾很重，石缝里的草比去年少。', riskLine(chk)],
             };
           }
           api.addItem(state, 'herb', 2 * flow);
           api.log(state, 'deed', '你在后山采了两株药。石缝里的草比去年少。');
           return {
             did: '你在后山采了两株药。',
-            lines: ['雾很重，你只采到两株。够一回炉了。'],
+            lines: ['雾很重，你只采到两株。够一回炉了。', riskLine(chk)],
           };
         },
       },
@@ -549,18 +565,20 @@ export const ANNUAL_ACTIONS = {
           const l = api.ensure(state);
           const full = (l.swordIntent || 0) >= 30;
           const rank = api.swordRankOf(state);
-          return `耗 ${flow} 年 · ${full ? '剑意已满' : `剑意 +${2 * flow}`} · 12% 受伤 · 剑阶「${rank.name}」`;
+          return `耗 ${flow} 年 · ${full ? '剑意已满' : `剑意 +${2 * flow}`} · 检定 成算 ${riskPct(api, state, 0.08)}% · 败：受伤 · 再折 1 年（剑意仍涨） · 剑阶「${rank.name}」`;
         },
         run: ({ state, flow, api }) => {
           const l = api.ensure(state);
           const before = l.swordIntent || 0;
           l.swordIntent = Math.min(30, before + 2 * flow);
-          if (Math.random() < 0.12) {
+          const chk = riskRun(api, state, 0.08, '剑冢练剑');
+          if (!chk.ok) {
             api.addWound(state, { name: '剑冢磨出来的伤', years: 1, pen: 0.12, note: '虎口裂了，握剑时疼。' });
-            api.log(state, 'omen', '你在剑冢练得太狠，虎口裂了。');
+            api.spend(state, 1, true);
+            api.log(state, 'omen', '你在剑冢练得太狠，虎口裂了，养伤又耽搁了一年。');
             return {
               did: '你在剑冢练了一年剑，练到天黑。',
-              lines: ['收剑的时候，虎口又开了。'],
+              lines: ['收剑的时候，虎口又开了。', riskLine(chk)],
               tone: 'bad',
             };
           }
@@ -569,7 +587,7 @@ export const ANNUAL_ACTIONS = {
             did: '你在剑冢练了一年剑。',
             lines: [(l.swordIntent || 0) > before
               ? '剑比去年顺手了。风从剑脊上过去，声音不一样。'
-              : '剑意到了顶。这一年练的，只是让自己别忘了怎么握剑。'],
+              : '剑意到了顶。这一年练的，只是让自己别忘了怎么握剑。', riskLine(chk)],
           };
         },
       },

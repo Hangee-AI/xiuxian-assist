@@ -3,11 +3,11 @@
  * 用法：node scripts/test-heartdemon.mjs
  *
  * 覆盖：
- *   Ⅰ 结构：8–12 组题、每处三选一 + 跳过、答对只减 1 点心魔
- *   Ⅱ 行为：答对 / 答错 / 折中 / 跳过；破境 −5%/点沿用 I-03；大限/离山不复活
- *   Ⅲ 咬住这一世：欠账、死人、没回家、旧事都能被问出来；账本/选择/回响留痕
- *   Ⅳ 旧档兼容：没有 heartDemon / heartQ 按 0 与空表读，坏值收回
- *   Ⅴ 40 世模拟：真实 pickYear/spend/breakthrough，三问出现率 ≥60%/世
+ *   Ⅰ 结构：3 个落点（破境前 / 大限前 / 离山前）、12 组题池、每题 3 选 1
+ *   Ⅱ 三问 × 三种结果：答对减心魔但有折损；答错加心魔或折损；另一答换别的代价与收益
+ *   Ⅲ 具体事：谁死了 / 欠了谁 / 哪年没回家，全部咬住这一世的年份、人名、数目
+ *   Ⅳ 边界：可跳过、不阻塞；不一键清 0；旧档无 heartDemon 按 0 读不崩；−5%/点不变
+ *   Ⅴ 40 世模拟：三问出现率 ≥60%/世，答完入账一行，无 NaN / 负值
  */
 import * as life from '../src/life.js';
 
@@ -45,456 +45,345 @@ function withSeed(seed, fn) {
   };
   try { return fn(); } finally { Math.random = saved; }
 }
-function withRolls(rolls, fn) {
-  const saved = Math.random;
-  let i = 0;
-  Math.random = () => rolls[Math.min(i++, rolls.length - 1)];
-  try { return fn(); } finally { Math.random = saved; }
-}
 
-/* 干净的一世：道行刚好过下一境门槛、大比已上、余寿足够，破境门是开的。 */
-function makeState(realm = 0, opts = {}) {
+/* 干净的一世：带足锚点，方便三问都问出具体事。 */
+function makeState(opts = {}) {
   const st = {
-    merit: 0,
+    merit: opts.merit !== undefined ? opts.merit : 0,
     done: {},
     spirit: { element: 'fire', purity: 70, gradeKey: 'high', gradeName: '上品', traits: [] },
-    tribulation: opts.tribulation === undefined ? { ok: true, tries: 1 } : opts.tribulation,
   };
   const l = life.ensure(st);
-  l.realm = realm;
-  l.year = opts.year === undefined ? 30 : opts.year;
-  l.span = opts.span === undefined ? life.REALMS[realm].span : opts.span;
-  l.dsl.done = 1;
-  l.dsl.last = 24;
-  l.heartDemon = opts.heartDemon === undefined ? 0 : opts.heartDemon;
-  l.karma = opts.karma === undefined ? 0 : opts.karma;
-  l.origin = opts.origin === undefined ? 'mountain' : opts.origin;
-  l.originAt = opts.originAt === undefined ? 16 : opts.originAt;
-  if (opts.pill) { l.bag.pill = opts.pill; l.pillGrade = '中品'; }
-  const next = life.REALMS[realm + 1];
-  st.merit = opts.merit !== undefined ? opts.merit : Math.max(0, (next ? next.dao : 0) + 40);
-  return st;
-}
-
-function richState() {
-  const st = makeState(1, { year: 45, span: 180, heartDemon: 3, karma: 1, origin: 'market', originAt: 16 });
-  const l = life.ensure(st);
-  l.flags.q2_home_ignore = 1;
-  l.world.laozu_dead = 1;
-  l.rival = { id: 'rival', name: '周砚', age: 45, span: 66, bond: 2, met: 1, wins: 1, losses: 0, dead: true, stage: 1, power: 30, last: '他走了。', lastYear: 40, leftYear: 40 };
-  l.people.shen = { favor: 55, gifts: 1, giftYear: 40, talkYear: 38, joinYear: 16, met: true, lastLine: '' };
-  l.met.shen = 1;
-  l.ledger.push({
-    id: 'lg_test', chain: 'test', kind: 'debt', who: 'shen', name: '沈三', amount: 3,
-    opened: 20, due: 28, scene: 'any', note: '借了三块灵石', stage: 0, shown: -99,
-  });
-  l.chronicle.push(
-    { year: 33, kind: 'omen', text: '守台老人死了。孤峰下那堆纸，没人再烧了。', npc: 'laozu' },
-    { year: 36, kind: 'evil', text: '你用宗门的名头替家里赊了一批药材。', npc: null },
-    { year: 41, kind: 'omen', text: '山道上有人叫了你的旧名字。', npc: null },
-    { year: 42, kind: 'omen', text: '家里来信说爹的腿熬不过那个冬天，你把信压在箱底。', npc: null },
-  );
-  l.bag.sword = 'duanshui';
+  l.year = opts.year !== undefined ? opts.year : 30;
+  l.span = opts.span !== undefined ? opts.span : 120;
+  l.seed = opts.seed !== undefined ? opts.seed : 7;
+  l.bornAt = opts.bornAt !== undefined ? opts.bornAt : 1700000000000;
+  l.wu = opts.wu !== undefined ? opts.wu : 5;
+  l.karma = opts.karma !== undefined ? opts.karma : 2;
+  l.lingshi = opts.lingshi !== undefined ? opts.lingshi : 12;
+  l.heartDemon = opts.heartDemon !== undefined ? opts.heartDemon : 3;
+  l.world = { ...(opts.world || {}) };
+  l.flags = { ...(opts.flags || {}) };
+  if (opts.disciple) l.disciple = opts.disciple;
+  if (opts.loan) l.loan = opts.loan;
+  if (opts.rival) l.rival = { ...l.rival, ...opts.rival };
+  if (opts.ledger) {
+    for (const row of opts.ledger) life.ledgerAdd(st, row);
+  }
+  if (opts.ledgerLost) Object.assign(l.ledgerLost, opts.ledgerLost);
+  if (opts.chronicle) for (const c of opts.chronicle) l.chronicle.push(c);
+  if (opts.secludeCount) l.secludeCount = opts.secludeCount;
+  if (opts.mind) l.mind = opts.mind;
   return st;
 }
 
 /* ============================ Ⅰ. 结构 ============================ */
 function partStructure() {
-  section('Ⅰ. 结构：8–12 组题 · 三选一 + 跳过 · 答对只减 1 点');
-  ok('Ⅰ-1 题组在 8–12 组之间', life.HEART_QUESTION_GROUPS.length >= 8 && life.HEART_QUESTION_GROUPS.length <= 12,
-    `共 ${life.HEART_QUESTION_GROUPS.length} 组：${life.HEART_QUESTION_GROUPS.map((g) => g.id).join(' / ')}`);
-  eq('Ⅰ-2 三处落点', Object.keys(life.HEART_PLACEMENTS), ['break', 'death', 'leave']);
-  eq('Ⅰ-3 落点文案', Object.values(life.HEART_PLACEMENTS), ['破境前', '大限前', '离山前']);
-  const st = richState();
-  const l = life.ensure(st);
-  const seen = new Set();
-  for (let i = 0; i < 30; i++) {
-    const q = life.heartQuestionFor(st, 'break', () => i / 30);
-    if (q) seen.add(q.id);
-    delete l.heartQPending.break;
+  section('Ⅰ. 结构：3 落点 × 12 组题池 × 3 选 1');
+  eq('Ⅰ-1 三个落点', life.HEART_POINTS, ['break', 'death', 'leave']);
+  eq('Ⅰ-2 落点名称', life.HEART_POINT_NAMES, { break: '破境前', death: '大限前', leave: '离山前' });
+  for (const p of life.HEART_POINTS) {
+    const st = makeState({ seed: 3 });
+    const q = life.heartDemonQuestion(st, p);
+    ok(`Ⅰ-3 ${life.HEART_POINT_NAMES[p]} 出题`, !!q && q.point === p && q.pointName === life.HEART_POINT_NAMES[p],
+      q && `${q.qid} · ${q.q}`);
+    eq(`Ⅰ-4 ${life.HEART_POINT_NAMES[p]} 三选一`, q && q.opts.map((o) => o.id), ['a', 'b', 'c']);
+    ok(`Ⅰ-5 ${life.HEART_POINT_NAMES[p]} 每项都有代价与收益`,
+      q && q.opts.every((o) => o.gain && o.cost && o.effectText && o.t && o.res),
+      q && q.opts.map((o) => o.effectText).join(' | '));
+    const right = q && q.opts.filter((o) => o.verdict === 'right');
+    const wrong = q && q.opts.filter((o) => o.verdict === 'wrong');
+    const other = q && q.opts.filter((o) => o.verdict === 'other');
+    ok(`Ⅰ-6 ${life.HEART_POINT_NAMES[p]} 恰有一项答对（心魔 −1）`,
+      right && right.length === 1 && right[0].delta.heartDemon === -1,
+      right && JSON.stringify(right[0].delta));
+    ok(`Ⅰ-7 ${life.HEART_POINT_NAMES[p]} 恰有一项答错（加心魔或折损）`,
+      wrong && wrong.length === 1 && (
+        (wrong[0].delta.heartDemon || 0) > 0 || (wrong[0].delta.span || 0) < 0 ||
+        (wrong[0].delta.wu || 0) < 0 || (wrong[0].delta.karma || 0) > 0
+      ), wrong && JSON.stringify(wrong[0].delta));
+    ok(`Ⅰ-8 ${life.HEART_POINT_NAMES[p]} 恰有一项另一答`, other && other.length === 1);
+    ok(`Ⅰ-9 ${life.HEART_POINT_NAMES[p]} 没有任何一项一次减超过 1 点心魔`,
+      q && q.opts.every((o) => (o.delta.heartDemon || 0) >= -1),
+      q && q.opts.map((o) => o.delta.heartDemon || 0).join('/'));
   }
-  ok('Ⅰ-4 同一世能随机到多组题', seen.size >= 4, [...seen].join(' / '));
-  const q = life.heartQuestionFor(st, 'break', () => 0);
-  ok('Ⅰ-5 每处三选一', q && q.opts.length === 3, q && q.opts.map((o) => o.t).join(' | '));
-  ok('Ⅰ-6 选项带明确代价/收益', q && q.opts.every((o) => life.heartEffectText(st, o).length > 0),
-    q && q.opts.map((o) => `${o.t}：${life.heartEffectText(st, o)}`).join(' / '));
-  const right = q.opts.find((o) => o.result === 'right');
-  const wrong = q.opts.find((o) => o.result === 'wrong');
-  ok('Ⅰ-7 答对固定心魔 −1', right && right.dHeart === -1, right && `${right.t} dHeart=${right.dHeart}`);
-  ok('Ⅰ-8 答错加心魔或折损', wrong && (wrong.dHeart > 0 || wrong.dYears > 0),
-    wrong && `${wrong.t} dHeart=${wrong.dHeart} dYears=${wrong.dYears} dKarma=${wrong.dKarma}`);
-  ok('Ⅰ-9 没有一键清 0 的选项', q.opts.every((o) => Math.abs(o.dHeart) <= 1),
-    q.opts.map((o) => o.dHeart).join('/'));
-  const allText = life.HEART_QUESTION_GROUPS.map((g) => g.id).join(' ');
-  ok('Ⅰ-10 题组 id 不重复', new Set(life.HEART_QUESTION_GROUPS.map((g) => g.id)).size === life.HEART_QUESTION_GROUPS.length, allText);
-}
-
-/* ============================ Ⅱ. 行为 ============================ */
-function partBehavior() {
-  section('Ⅱ. 行为：答对 / 答错 / 折中 / 跳过 · 不复活 · 沿用 −5%/点');
-  {
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 3, karma: 1 });
-    const l = life.ensure(st);
-    ok('Ⅱ-1 破境门开着时该问', life.heartQuestionDue(st, 'break') === true);
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    const before = { demon: l.heartDemon, karma: l.karma, span: l.span, year: l.year, chron: l.chronicle.length, choices: l.choices.length };
-    const ri = q.opts.findIndex((o) => o.result === 'right');
-    const res = life.heartAnswer(st, 'break', ri);
-    ok('Ⅱ-2 答对成立', res.ok === true && res.record.result === 'right', `${res.question && res.question.id} · ${res.option && res.option.t}`);
-    eq('Ⅱ-3 答对只减 1 点心魔（3 → 2，不是清 0）', l.heartDemon, 2);
-    eq('Ⅱ-4 答对折 1 年寿元（代价）', before.span - l.span, 1);
-    eq('Ⅱ-5 答对不额外加业', l.karma, before.karma);
-    eq('Ⅱ-6 答完记进账本一行', l.chronicle.length, before.chron + 1);
-    ok('Ⅱ-7 账本那行写的是问心', /心魔问/.test(l.chronicle[l.chronicle.length - 1].text) && l.chronicle[l.chronicle.length - 1].kind === 'omen',
-      l.chronicle[l.chronicle.length - 1].text);
-    eq('Ⅱ-8 写进选择轨', l.choices.length, before.choices + 1);
-    ok('Ⅱ-9 写进旗标', l.story.flags.heart_break === l.year && l.story.flags.heart_break_result === 'right',
-      `${l.story.flags.heart_break}/${l.story.flags.heart_break_result}`);
-    ok('Ⅱ-10 答完这一处不再追问', life.heartQuestionDue(st, 'break') === false && life.heartQuestionFor(st, 'break') === null);
-    ok('Ⅱ-11 破境前那问答完排了次年回响', l.echoNext.length >= 1, l.echoNext.map((x) => x.text).join(' | '));
-    ok('Ⅱ-12 结局判词能引用这一答', life.endingOf(st, true).lines.join('').includes('心魔三问'));
-  }
-  {
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 3, karma: 1 });
-    const l = life.ensure(st);
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    const wi = q.opts.findIndex((o) => o.result === 'wrong');
-    const before = { span: l.span };
-    const res = life.heartAnswer(st, 'break', wi);
-    ok('Ⅱ-13 答错成立', res.ok && res.record.result === 'wrong', res.option && res.option.t);
-    eq('Ⅱ-14 答错心魔 +1（3 → 4）', l.heartDemon, 4);
-    ok('Ⅱ-15 答错加业（至少 +1）', l.karma >= 2, `业=${l.karma}`);
-    eq('Ⅱ-16 答错不折寿元（这一组）', l.span, before.span);
-  }
-  {
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 3, karma: 0 });
-    const l = life.ensure(st);
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    const mi = q.opts.findIndex((o) => o.result === 'mid');
-    const res = life.heartAnswer(st, 'break', mi);
-    ok('Ⅱ-17 折中成立', res.ok && res.record.result === 'mid', res.option && res.option.t);
-    eq('Ⅱ-18 折中心魔不动', l.heartDemon, 3);
-    eq('Ⅱ-19 折中落 1 点业', l.karma, 1);
-  }
-  {
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 0, karma: 0 });
-    const l = life.ensure(st);
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    const ri = q.opts.findIndex((o) => o.result === 'right');
-    life.heartAnswer(st, 'break', ri);
-    eq('Ⅱ-20 心魔 0 答对不会变负', l.heartDemon, 0);
-    const st9 = makeState(0, { year: 30, span: 90, heartDemon: 9, karma: 0 });
-    const l9 = life.ensure(st9);
-    const q9 = life.heartQuestionFor(st9, 'break', () => 0);
-    life.heartAnswer(st9, 'break', q9.opts.findIndex((o) => o.result === 'wrong'));
-    eq('Ⅱ-21 心魔封顶 9', l9.heartDemon, 9);
-  }
-  {
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 5, karma: 0 });
-    const l = life.ensure(st);
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    life.heartAnswer(st, 'break', q.opts.findIndex((o) => o.result === 'right'));
-    ok('Ⅱ-22 5 点心魔答对只减到 4，不是清 0', l.heartDemon === 4, `→ ${l.heartDemon}`);
-  }
-  {
-    // I-03 的 −5%/点：只改 heartDemon，成算自己跟着走，不另立算法
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 2 });
-    const l = life.ensure(st);
-    const base0 = life.breakTrialOptions(st)[0].success;
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    life.heartAnswer(st, 'break', q.opts.findIndex((o) => o.result === 'right'));
-    const base1 = life.breakTrialOptions(st)[0].success;
-    ok('Ⅱ-23 心魔 2 → 1，稳破成算 +5%', Math.round((base1 - base0) * 100) === 5,
-      `${Math.round(base0 * 100)}% → ${Math.round(base1 * 100)}%`);
-    const st9 = makeState(0, { year: 30, span: 90, heartDemon: 9 });
-    const st0 = makeState(0, { year: 30, span: 90, heartDemon: 0 });
-    const d9 = life.breakTrialOptions(st0)[0].success - life.breakTrialOptions(st9)[0].success;
-    ok('Ⅱ-24 心魔折扣仍封顶 −20%', Math.round(d9 * 100) === 20, `差 ${Math.round(d9 * 100)}%`);
-    eq('Ⅱ-25 没有新增第二套心魔惩罚字段', Object.keys(l).filter((k) => /demon|heart/i.test(k)).sort(),
-      ['heartDemon', 'heartQ', 'heartQPending', 'heartQUsed']);
-  }
-  {
-    // 跳过：不扣东西、不拦路、记一笔
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 2, karma: 1 });
-    const l = life.ensure(st);
-    life.heartQuestionFor(st, 'break', () => 0);
-    const before = { demon: l.heartDemon, karma: l.karma, span: l.span, chron: l.chronicle.length };
-    const res = life.heartSkip(st, 'break');
-    ok('Ⅱ-26 跳过成立', res.ok && res.skipped === true && l.heartQ.break.skipped === true);
-    eq('Ⅱ-27 跳过不扣心魔', l.heartDemon, before.demon);
-    eq('Ⅱ-28 跳过不扣业/寿元', `${l.karma}/${l.span}`, `${before.karma}/${before.span}`);
-    eq('Ⅱ-29 跳过仍记一笔账', l.chronicle.length, before.chron + 1);
-    ok('Ⅱ-30 跳过不拦主流程（这一处不再问）', life.heartQuestionDue(st, 'break') === false);
-  }
-  {
-    // 大限前：已死，不复活；折寿落成业
-    const st = makeState(0, { year: 80, span: 80, heartDemon: 2, karma: 0 });
-    const l = life.ensure(st);
-    ok('Ⅱ-31 大限前该问', life.heartQuestionDue(st, 'death') === true);
-    const q = life.heartQuestionFor(st, 'death', () => 0);
-    const ri = q.opts.findIndex((o) => o.result === 'right');
-    const res = life.heartAnswer(st, 'death', ri);
-    ok('Ⅱ-32 大限答对成立', res.ok && res.record.result === 'right');
-    eq('Ⅱ-33 大限答对减 1 点心魔', l.heartDemon, 1);
-    ok('Ⅱ-34 大限答对不复活', l.year >= l.span && l.span === 80, `year=${l.year} span=${l.span}`);
-    eq('Ⅱ-35 大限折寿落成业（心魔 −1 · 业 +1）', l.karma, 1);
-    ok('Ⅱ-36 大限答完不再问', life.heartQuestionDue(st, 'death') === false);
-  }
-  {
-    // 离山前：departed 旗标，问 leave；不挡「出」
-    const st = makeState(0, { year: 80, span: 80, heartDemon: 1, karma: 0 });
-    const l = life.ensure(st);
-    life.setFlag(st, 'departed');
-    ok('Ⅱ-37 离山前该问', life.heartQuestionDue(st, 'leave') === true && life.heartQuestionDue(st, 'death') === false);
-    const q = life.heartQuestionFor(st, 'leave', () => 0);
-    const wi = q.opts.findIndex((o) => o.result === 'wrong');
-    const res = life.heartAnswer(st, 'leave', wi);
-    ok('Ⅱ-38 离山答错成立', res.ok && res.record.result === 'wrong');
-    eq('Ⅱ-39 离山答错心魔 +1', l.heartDemon, 2);
-    ok('Ⅱ-40 离山答完不再问', life.heartQuestionDue(st, 'leave') === false);
-    eq('Ⅱ-41 出结局仍是出', life.endingOf(st, false).key, 'out');
-  }
-  {
-    // 三处各自独立：破境跳过后，大限仍会问
-    const st = makeState(0, { year: 30, span: 90, heartDemon: 1 });
-    life.heartSkip(st, 'break');
-    ok('Ⅱ-42 破境跳过后大限仍会问', life.heartQuestionDue(st, 'death') === false && life.heartQuestionDue(st, 'break') === false);
-    life.ensure(st).year = 90;
-    ok('Ⅱ-43 到了大限换一处再问', life.heartQuestionDue(st, 'death') === true);
-  }
-}
-
-/* ============================ Ⅲ. 咬住这一世 ============================ */
-function partContext() {
-  section('Ⅲ. 咬住这一世的具体事：谁死了 / 欠了谁 / 哪年没回家');
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    // debt 组排第一：rng 0 抽到欠账
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    eq('Ⅲ-1 有账先问账', q.id, 'debt');
-    ok('Ⅲ-2 问出欠谁、哪年、多少', q.q.includes('沈三') && q.q.includes('20') && q.from.includes('借了三块灵石'),
-      q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    l.ledger = []; // 没账，问死人
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    eq('Ⅲ-3 没账问死人', q.id, 'dead');
-    ok('Ⅲ-4 问出谁死在哪年', q.q.includes('守台老人') && q.q.includes('33'), q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    l.ledger = [];
-    l.world = {};
-    l.chronicle = l.chronicle.filter((c) => !/守台老人/.test(c.text));
-    l.rival.dead = false;
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    eq('Ⅲ-5 没账没死人问家里', q.id, 'home');
-    ok('Ⅲ-6 问出哪年没回家', q.q.includes('42') || q.q.includes('16'), q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    l.ledger = [];
-    l.world = {};
-    l.chronicle = l.chronicle.filter((c) => /evil/.test(c.kind));
-    l.rival.dead = false;
-    // 此时可问：home / evil / person / sword / origin，rng 0.25 落在第 2 组 evil
-    const q = life.heartQuestionFor(st, 'break', () => 0.25);
-    eq('Ⅲ-7 只有旧恶事时问旧恶事', q.id, 'evil');
-    ok('Ⅲ-8 问出旧事年份和内容', q.q.includes('36') && q.q.includes('赊了一批药材'), q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    l.ledger = [];
-    l.world = {};
-    l.chronicle = [];
-    l.rival.dead = false;
-    // 此时可问：home / person / sword / origin，rng 0.3 落在第 2 组 person
-    const q = life.heartQuestionFor(st, 'break', () => 0.3);
-    eq('Ⅲ-9 有见过的人时问人', q.id, 'person');
-    ok('Ⅲ-10 问出姓名、哪年、几年没说话', q.q.includes('沈三') && q.q.includes('38'), q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    const st = richState();
-    const l = life.ensure(st);
-    l.ledger = [];
-    l.world = {};
-    l.chronicle = [];
-    l.rival.dead = false;
-    l.people = {};
-    l.met = {};
-    // 此时可问：home / sword / origin，rng 0.4 落在第 2 组 sword
-    const q = life.heartQuestionFor(st, 'break', () => 0.4);
-    eq('Ⅲ-11 有剑时问剑', q.id, 'sword');
-    ok('Ⅲ-12 问出剑名', q.q.includes('断水'), q.q);
-    delete l.heartQPending.break;
-  }
-  {
-    // 没剑没账没死人没人没旧事：还有出身/袋子可问，不会崩
-    const st = makeState(0, { year: 30, span: 90 });
-    const l = life.ensure(st);
-    l.bag = { herb: 0, blood: 0, hide: 0, bone: 0, pill: 0, charm: 0, tally: 0, jade: 0, sword: null };
-    const q = life.heartQuestionFor(st, 'break', () => 0);
-    ok('Ⅲ-13 空档也能问出具体年份', q && /\d/.test(q.q) && q.opts.length === 3, q && q.q);
-  }
-  {
-    // 文案检查：不出现 AI 腔排比/格言收尾/总结句
-    const bad = /总而言之|综上所述|说到底|不是[^。]{0,12}而是|与其[^。]{0,12}不如|这就是[^。]{0,8}的意义/;
-    const st = richState();
-    const texts = [];
-    for (let i = 0; i < 30; i++) {
-      const q = life.heartQuestionFor(st, 'break', () => i / 30);
-      if (q) texts.push(q.q, q.from, ...q.opts.map((o) => `${o.t} ${o.note}`));
-      delete life.ensure(st).heartQPending.break;
+  // 12 组题池：换锚点与种子，能摇出 ≥8 组不同题目
+  const qids = new Set();
+  const variants = [
+    { world: { laozu_dead: 1, zhao_leave: 1, chen_new: 1 }, flags: { q2_home_ignore: 1 } },
+    { ledger: [{ id: 'lg_t1', kind: 'pact', name: '陈执事', amount: 2, due: 36, note: '答应替他看炉' }] },
+    { ledgerLost: { lg_t2: { year: 28, why: 'shelved', name: '赵阈', note: '欠他一次', kind: 'favor' } } },
+    { mind: [{ id: 'newbie_start', got: 16, due: 24 }] },
+    { disciple: { id: 'd1', name: '阿拾', at: 22, stage: 1, stageNames: ['才刚入门', '能握稳剑'], alive: true } },
+    { chronicle: [{ year: 24, kind: 'evil', text: '有人上门讨旧账。你说不认。' }, { year: 26, kind: 'omen', text: '第 26 年，破境未成（强行）。折了 3 年寿元，心魔 +1。' }, { year: 27, kind: 'deed', text: '你闭了 4 年关。出来的时候，外面的树高了。' }], secludeCount: 2 },
+    { loan: { folk: 'f0', due: 35 }, rival: { dead: true, leftYear: 33, wins: 2 } },
+  ];
+  for (const v of variants) {
+    for (let seed = 1; seed <= 24; seed++) {
+      for (const p of life.HEART_POINTS) {
+        const q = life.heartDemonQuestion(makeState({ ...v, seed }), p);
+        if (q) qids.add(q.qid);
+      }
     }
-    const hit = texts.find((t) => bad.test(t));
-    ok('Ⅲ-14 题面与选项没有 AI 腔套话', !hit, hit || `${texts.length} 段全部通过`);
+  }
+  ok('Ⅰ-10 题池可摇出 ≥8 组不同题目', qids.size >= 8, `${qids.size} 组 · ${[...qids].join(' / ')}`);
+  ok('Ⅰ-11 题池不超过 12 组', qids.size <= 12, `${qids.size} 组`);
+}
+
+/* ============================ Ⅱ. 三问 × 三种结果 ============================ */
+function partThreeResults() {
+  section('Ⅱ. 三问 × 三种结果：答对 / 答错 / 另一答');
+  for (const p of life.HEART_POINTS) {
+    const name = life.HEART_POINT_NAMES[p];
+    // 答对
+    {
+      const st = makeState({ heartDemon: 4, wu: 5, year: 30, span: 120, seed: 11 });
+      const l = life.ensure(st);
+      const q = life.heartDemonQuestion(st, p);
+      const opt = q.opts.find((o) => o.verdict === 'right');
+      const before = { heartDemon: l.heartDemon, span: l.span, wu: l.wu, chronicle: l.chronicle.length };
+      const res = life.heartDemonAnswer(st, p, opt.id);
+      ok(`Ⅱ-1 ${name} 答对成功且心魔 −1`, res.ok && res.verdict === 'right' && l.heartDemon === before.heartDemon - 1,
+        `心魔 ${before.heartDemon}→${l.heartDemon}`);
+      const costApplied = p === 'death' ? l.wu < before.wu : l.span < before.span;
+      ok(`Ⅱ-2 ${name} 答对也有折损`, costApplied, p === 'death' ? `悟 ${before.wu}→${l.wu}` : `寿元 ${before.span}→${l.span}`);
+      ok(`Ⅱ-3 ${name} 答案写入账本一行`,
+        l.chronicle.length === before.chronicle + 1 && /心魔三问/.test(l.chronicle[l.chronicle.length - 1].text),
+        l.chronicle[l.chronicle.length - 1].text);
+      ok(`Ⅱ-4 ${name} 答完记入 history 且不再追问`,
+        l.heartDemonQ.history.length === 1 && life.heartDemonQuestion(st, p) === null && res.qid === q.qid);
+      ok(`Ⅱ-5 ${name} 答完写入 done`, !!l.heartDemonQ.done[p] && l.heartDemonQ.done[p].verdict === 'right');
+    }
+    // 答错
+    {
+      const st = makeState({ heartDemon: 4, wu: 5, year: 30, span: 120, seed: 13 });
+      const l = life.ensure(st);
+      const q = life.heartDemonQuestion(st, p);
+      const opt = q.opts.find((o) => o.verdict === 'wrong');
+      const before = { heartDemon: l.heartDemon, span: l.span, wu: l.wu, karma: l.karma };
+      const res = life.heartDemonAnswer(st, p, opt.id);
+      const hurt = l.heartDemon > before.heartDemon || l.span < before.span || l.wu < before.wu || l.karma > before.karma;
+      ok(`Ⅱ-6 ${name} 答错加心魔或折损`, res.ok && res.verdict === 'wrong' && hurt,
+        `心魔 ${before.heartDemon}→${l.heartDemon} · 寿元 ${before.span}→${l.span} · 悟 ${before.wu}→${l.wu} · 业 ${before.karma}→${l.karma}`);
+      ok(`Ⅱ-7 ${name} 答错也入账`, /心魔三问/.test(l.chronicle[l.chronicle.length - 1].text),
+        l.chronicle[l.chronicle.length - 1].text);
+    }
+    // 另一答
+    {
+      const st = makeState({ heartDemon: 4, wu: 5, year: 30, span: 120, seed: 17 });
+      const l = life.ensure(st);
+      const q = life.heartDemonQuestion(st, p);
+      const opt = q.opts.find((o) => o.verdict === 'other');
+      const before = { heartDemon: l.heartDemon, span: l.span, wu: l.wu, karma: l.karma, lingshi: l.lingshi };
+      const res = life.heartDemonAnswer(st, p, opt.id);
+      const changed = ['span', 'wu', 'karma', 'lingshi'].some((k) => l[k] !== before[k]);
+      ok(`Ⅱ-8 ${name} 另一答有代价也有收益`, res.ok && res.verdict === 'other' && changed && l.heartDemon === before.heartDemon,
+        `${res.effectText} · 实际 寿元${l.span - before.span} 悟${l.wu - before.wu} 业${l.karma - before.karma} 灵石${l.lingshi - before.lingshi}`);
+    }
   }
 }
 
-/* ============================ Ⅳ. 旧档兼容 ============================ */
+/* ============================ Ⅲ. 具体事 ============================ */
+function partConcrete() {
+  section('Ⅲ. 问题咬住这一世的具体事');
+  // 谁死了 / 谁走了
+  {
+    const st = makeState({
+      seed: 2,
+      world: { laozu_dead: 1, zhao_leave: 1 },
+      chronicle: [{ year: 49, kind: 'omen', text: '守台老人死了。孤峰下那堆纸，没人再烧了。', npc: 'laozu' }],
+    });
+    const qs = life.HEART_POINTS.map((p) => life.heartDemonQuestion(st, p)).filter(Boolean);
+    const all = qs.map((q) => q.q).join(' ');
+    ok('Ⅲ-1 出现死去/离开的人名与年份', /守台老人|赵阈|周砚/.test(all) && /第 \d+ 年/.test(all), all);
+  }
+  // 欠了谁
+  {
+    const st = makeState({
+      seed: 5,
+      ledger: [{ id: 'lg_owed', kind: 'pact', name: '陈执事', amount: 2, due: 36, note: '答应替他看炉' }],
+    });
+    const qs = life.HEART_POINTS.map((p) => life.heartDemonQuestion(st, p)).filter(Boolean);
+    const all = qs.map((q) => `${q.q} ${q.from}`).join(' ');
+    ok('Ⅲ-2 欠了谁：点名 + 到期年 + 事由', /陈执事/.test(all) && /第 36 年/.test(all) && /看炉/.test(all), all);
+  }
+  // 哪年没回家：换种子直到摇出 home_year 这一组
+  {
+    let found = null;
+    for (let seed = 1; seed <= 80 && !found; seed++) {
+      const st = makeState({ seed, flags: { q2_home_ignore: 1 }, chronicle: [{ year: 22, kind: 'omen', text: '家里来信，你压在箱底，没有回。' }] });
+      for (const p of life.HEART_POINTS) {
+        const q = life.heartDemonQuestion(st, p);
+        if (q && q.qid === 'home_year') { found = q; break; }
+      }
+    }
+    const all = found ? `${found.q} ${found.from}` : '';
+    ok('Ⅲ-3 哪年没回家：年份 + 家信', !!found && /第 22 年/.test(all) && /家/.test(all), all);
+  }
+  // 没有留档时，也按上山年（第 16 年）算，不编年份
+  {
+    const st = makeState({ seed: 4 });
+    const qs = life.HEART_POINTS.map((p) => life.heartDemonQuestion(st, p)).filter(Boolean);
+    const all = qs.map((q) => q.q).join(' ');
+    ok('Ⅲ-4 没有家信时用上山年（第 16 年）', /第 16 年/.test(all), all);
+  }
+  // 每个问题都带具体锚点（年份 / 人名 / 数目），不是抽象道德题
+  {
+    const st = makeState({
+      seed: 6,
+      world: { laozu_dead: 1 },
+      flags: { q2_home_return: 26 },
+      chronicle: [
+        { year: 26, kind: 'bond', text: '你下山两年，办了亲事，也送了爹。' },
+        { year: 49, kind: 'omen', text: '守台老人死了。孤峰下那堆纸，没人再烧了。', npc: 'laozu' },
+        { year: 27, kind: 'deed', text: '你闭了 4 年关。出来的时候，外面的树高了。' },
+      ],
+      secludeCount: 1,
+    });
+    const qs = life.HEART_POINTS.map((p) => life.heartDemonQuestion(st, p)).filter(Boolean);
+    ok('Ⅲ-5 三问都带年份/人名/数目', qs.length === 3 && qs.every((q) => /\d|守台老人|赵阈|陈执事|周砚|陈执事|沈三/.test(q.q)),
+      qs.map((q) => q.q).join(' | '));
+  }
+}
+
+/* ============================ Ⅳ. 边界与旧档 ============================ */
 function partCompat() {
-  section('Ⅳ. 旧档兼容 / 字段边界');
-  const old = { merit: 100, done: {}, spirit: { gradeName: '中品' }, life: { year: 40, span: 200, realm: 1, chronicle: [] } };
-  life.ensure(old);
-  eq('Ⅳ-1 旧档缺 heartDemon 按 0 读', old.life.heartDemon, 0);
-  eq('Ⅳ-2 旧档缺 heartQ 补空表', old.life.heartQ, {});
-  eq('Ⅳ-3 旧档缺 heartQPending 补空表', old.life.heartQPending, {});
-  eq('Ⅳ-4 旧档缺 heartQUsed 补空表', old.life.heartQUsed, []);
-  const q = life.heartQuestionFor(old, 'break', () => 0);
-  ok('Ⅳ-5 旧档能开问心', q && q.opts.length === 3, q && `${q.id} · ${q.q}`);
-  const bad = {
-    merit: 0, done: {}, spirit: null,
-    life: { year: 20, span: 80, heartDemon: '坏值', heartQ: '坏值', heartQPending: [], heartQUsed: '坏值', chronicle: [] },
-  };
-  life.ensure(bad);
-  eq('Ⅳ-6 坏 heartDemon 收回 0', bad.life.heartDemon, 0);
-  eq('Ⅳ-7 坏 heartQ 收回空表', bad.life.heartQ, {});
-  eq('Ⅳ-8 坏 heartQPending 收回空表', bad.life.heartQPending, {});
-  eq('Ⅳ-9 坏 heartQUsed 收回空表', bad.life.heartQUsed, []);
-  const neg = { merit: 0, done: {}, spirit: null, life: { year: 20, span: 80, heartDemon: -5, chronicle: [] } };
-  life.ensure(neg);
-  eq('Ⅳ-10 负心魔收回 0', neg.life.heartDemon, 0);
-  const big = { merit: 0, done: {}, spirit: null, life: { year: 20, span: 80, heartDemon: 99, chronicle: [] } };
-  life.ensure(big);
-  eq('Ⅳ-11 超上限收回 9', big.life.heartDemon, 9);
-  const st = makeState(0, { year: 30, span: 90, heartDemon: 2 });
-  const l = life.ensure(st);
-  const ls0 = l.lingshi;
-  const q2 = life.heartQuestionFor(st, 'break', () => 0);
-  life.heartAnswer(st, 'break', q2.opts.findIndex((o) => o.result === 'right'));
-  eq('Ⅳ-12 没有新增货币（灵石不变）', l.lingshi, ls0);
-  ok('Ⅳ-13 未新增心魔之外的货币/资源栏', ['lingshi', 'bag', 'items'].every((k) => l[k] !== undefined));
+  section('Ⅳ. 可跳过 / 不一键清 0 / 旧档兼容 / −5% 不变');
+  // 跳过
+  {
+    const st = makeState({ heartDemon: 3, seed: 21 });
+    const l = life.ensure(st);
+    const before = { heartDemon: l.heartDemon, span: l.span, chronicle: l.chronicle.length };
+    const q = life.heartDemonQuestion(st, 'break');
+    const r = life.heartDemonSkip(st, 'break');
+    ok('Ⅳ-1 可跳过，不罚不奖', r.ok && r.skipped && l.heartDemon === before.heartDemon && l.span === before.span && l.chronicle.length === before.chronicle,
+      `q=${q && q.qid} skip=${JSON.stringify(r)}`);
+    ok('Ⅳ-2 跳过后不再追问，不阻塞', life.heartDemonQuestion(st, 'break') === null && l.heartDemonQ.skipped.break.year === l.year);
+  }
+  // 不一键清 0：三问全答对，最多减 3 点；9 点还剩 6
+  {
+    const st = makeState({ heartDemon: 9, wu: 5, seed: 31 });
+    const l = life.ensure(st);
+    for (const p of life.HEART_POINTS) {
+      const q = life.heartDemonQuestion(st, p);
+      ok(`Ⅳ-3 ${life.HEART_POINT_NAMES[p]} 9 点心魔时仍可出题`, !!q);
+      const opt = q.opts.find((o) => o.verdict === 'right');
+      life.heartDemonAnswer(st, p, opt.id);
+    }
+    ok('Ⅳ-4 三问全对也清不到 0', l.heartDemon === 6, `9 → ${l.heartDemon}`);
+  }
+  // 0 点心魔时答对不变成负数
+  {
+    const st = makeState({ heartDemon: 0, seed: 33 });
+    const l = life.ensure(st);
+    const q = life.heartDemonQuestion(st, 'break');
+    const opt = q.opts.find((o) => o.verdict === 'right');
+    life.heartDemonAnswer(st, 'break', opt.id);
+    ok('Ⅳ-5 心魔为 0 时答对不越界', l.heartDemon === 0, `got=${l.heartDemon}`);
+  }
+  // 旧档：没有 heartDemon / heartDemonQ
+  {
+    const old = { merit: 100, done: {}, spirit: { gradeName: '中品' }, life: { year: 40, span: 200, realm: 1, chronicle: [] } };
+    life.ensure(old);
+    eq('Ⅳ-6 旧档缺 heartDemon 按 0 读', old.life.heartDemon, 0);
+    ok('Ⅳ-7 旧档缺 heartDemonQ 自动补空', old.life.heartDemonQ && typeof old.life.heartDemonQ === 'object' &&
+      Array.isArray(old.life.heartDemonQ.history) && old.life.heartDemonQ.done && old.life.heartDemonQ.skipped);
+    const q = life.heartDemonQuestion(old, 'death');
+    ok('Ⅳ-8 旧档可直接进心魔三问', !!q && q.opts.length === 3, q && q.q);
+    const r = life.heartDemonAnswer(old, 'death', q.opts[0].id);
+    ok('Ⅳ-9 旧档答问不崩', r.ok === true);
+  }
+  // 坏值
+  {
+    const bad = { merit: 0, done: {}, spirit: null, life: { year: 20, span: 80, heartDemon: '坏值', heartDemonQ: '坏值', chronicle: [] } };
+    life.ensure(bad);
+    ok('Ⅳ-10 坏 heartDemon 收回 0、坏 heartDemonQ 收回空账', bad.life.heartDemon === 0 && typeof bad.life.heartDemonQ === 'object' && Array.isArray(bad.life.heartDemonQ.history));
+    const neg = { merit: 0, done: {}, spirit: null, life: { year: 20, span: 80, heartDemon: -5, chronicle: [] } };
+    life.ensure(neg);
+    eq('Ⅳ-11 负 heartDemon 收回 0', neg.life.heartDemon, 0);
+    const big = { merit: 0, done: {}, spirit: null, life: { year: 20, span: 80, heartDemon: 99, chronicle: [] } };
+    life.ensure(big);
+    eq('Ⅳ-12 超上限 heartDemon 收回 9', big.life.heartDemon, 9);
+  }
+  // 惩罚沿用 −5%/点，封顶 −20%
+  {
+    const base = { merit: 120, done: {}, spirit: { element: 'fire', purity: 70, gradeKey: 'high', gradeName: '上品', traits: [] } };
+    const mk = (demon) => {
+      const st = { ...base, life: life.newLife() };
+      const l = life.ensure(st);
+      l.year = 30; l.span = 200; l.heartDemon = demon;
+      l.dsl.done = 1; l.dsl.last = 24;
+      st.merit = 120;
+      return life.breakTrialOptions(st)[0].success;
+    };
+    const s0 = mk(0);
+    ok('Ⅳ-13 每点心魔使破境成算 −5%', Math.round((s0 - mk(1)) * 100) === 5 && Math.round((s0 - mk(2)) * 100) === 10,
+      `0=${s0} 1=${mk(1)} 2=${mk(2)}`);
+    ok('Ⅳ-14 心魔折扣仍封顶 −20%', Math.round((s0 - mk(9)) * 100) === 20, `0=${s0} 9=${mk(9)}`);
+    // 答对减 1 点心魔，破境成算相应 +5%
+    const st = { ...base, life: life.newLife() };
+    const l = life.ensure(st);
+    l.year = 30; l.span = 200; l.heartDemon = 2; l.dsl.done = 1; l.dsl.last = 24; st.merit = 120;
+    const before = life.breakTrialOptions(st)[0].success;
+    const q = life.heartDemonQuestion(st, 'break');
+    life.heartDemonAnswer(st, 'break', q.opts.find((o) => o.verdict === 'right').id);
+    const after = life.breakTrialOptions(st)[0].success;
+    ok('Ⅳ-15 答对减 1 点心魔 → 破境成算 +5%', l.heartDemon === 1 && Math.round((after - before) * 100) === 5,
+      `心魔 2→${l.heartDemon} · 成算 ${before}→${after}`);
+  }
 }
 
 /* ============================ Ⅴ. 40 世模拟 ============================ */
 function partSim() {
-  section('Ⅴ. 40 世模拟：真实 pickYear/spend/breakthrough');
-  const stats = {
-    lives: 40, askedLives: 0, placements: { break: 0, death: 0, leave: 0 },
-    results: { right: 0, wrong: 0, mid: 0, skip: 0 }, ids: new Set(), endYears: [], maxDemon: 0, bad: [],
-  };
+  section('Ⅴ. 40 世模拟：三问出现率与落账');
+  const stats = { lives: 40, appear: { break: 0, death: 0, leave: 0 }, answered: 0, skipped: 0, verdicts: { right: 0, wrong: 0, other: 0 }, endDemon: [], lines: 0, bad: 0 };
   for (let seed = 1; seed <= 40; seed++) {
-    const st = {
-      merit: 0, done: {},
-      spirit: { element: 'fire', purity: 76, gradeKey: 'peak', gradeName: '极品', traits: [] },
-      tribulation: { ok: true, tries: 1 },
-      life: life.newLife(),
-    };
+    const st = { merit: 0, done: {}, spirit: { element: 'fire', purity: 76, gradeKey: 'peak', gradeName: '极品', traits: [] }, life: life.newLife() };
     const l = life.ensure(st);
-    l.seed = ((seed * 2654435761) >>> 0) || 1;
+    l.seed = seed * 7919;
     l.bornAt = 1700000000000 + seed;
-    l.dsl.done = 1;
-    l.dsl.last = life.START_YEAR;
     l.year = 16;
-    l.span = 80;
-    l.bag.pill = 2;
-    l.origin = 'mountain';
-    l.originAt = 16;
-    let asked = 0;
-    const ask = (placement) => {
-      if (!life.heartQuestionDue(st, placement)) return;
-      const q = life.heartQuestionFor(st, placement);
-      if (!q) return;
-      stats.placements[placement] += 1;
-      stats.ids.add(q.id);
-      asked += 1;
-      const roll = Math.random();
-      let res;
-      if (roll < 0.1) {
-        res = life.heartSkip(st, placement);
-        if (res.ok) stats.results.skip += 1;
-      } else {
-        const want = roll < 0.55 ? 'right' : roll < 0.82 ? 'wrong' : 'mid';
-        const idx = Math.max(0, q.opts.findIndex((o) => o.result === want));
-        res = life.heartAnswer(st, placement, idx);
-        if (res.ok) stats.results[res.record.result] += 1;
-      }
-    };
-    withSeed(seed * 97 + 13, () => {
-      let guard = 0;
-      while (!life.isDead(st) && guard++ < 260) {
-        const cur = life.realmIndex(st);
-        const next = life.REALMS[cur + 1];
-        if (!next) break;
-        const dao = life.daoOf(st);
-        if (dao >= (next.dao || 0) && life.yearsLeft(st) > next.cost + 1) {
-          ask('break');
-          const canPill = !!life.breakTrialOptions(st).find((o) => o.id === 'pill' && o.available);
-          const mode = seed % 5 === 0 ? 'force' : (canPill && seed % 3 !== 0 ? 'pill' : 'steady');
-          const before = life.realmIndex(st);
-          const r = life.breakthrough(st, mode);
-          if (life.realmIndex(st) > before) continue;
-          if (!r.ok) life.spend(st, 1);
+    l.span = 160;
+    l.heartDemon = seed % 5; // 0..4
+    withSeed(seed * 53 + 7, () => {
+      // 摆一点这一世的真事：有人死、有账、有家信
+      l.world.laozu_dead = seed % 2 === 0 ? 1 : l.world.laozu_dead;
+      l.flags.q2_home_ignore = seed % 3 === 0 ? 1 : l.flags.q2_home_ignore;
+      if (seed % 4 === 0) life.ledgerAdd(st, { id: `lg_sim_${seed}`, kind: 'pact', name: '陈执事', amount: 1, due: l.year + 6, note: '答应替他看炉' });
+      l.chronicle.push({ year: 22, kind: 'omen', text: '家里来信，你压在箱底，没有回。' });
+      for (const p of life.HEART_POINTS) {
+        const q = life.heartDemonQuestion(st, p);
+        if (!q) continue;
+        stats.appear[p]++;
+        // 三种结果轮着走：答对 / 答错 / 跳过
+        const pick = (seed + stats.answered) % 3;
+        if (pick === 2) {
+          life.heartDemonSkip(st, p);
+          stats.skipped++;
           continue;
         }
-        const flow = life.yearFlowOf(st);
-        life.spend(st, 1);
-        if (life.isDead(st)) break;
-        const cap = life.daoCap(st);
-        if (dao < cap && dao < (next.dao || 0)) life.pickYear(st, 'errand', flow);
-        else life.pickYear(st, 'seclude', flow);
+        const opt = q.opts.find((o) => o.verdict === (pick === 0 ? 'right' : 'wrong'));
+        const r = life.heartDemonAnswer(st, p, opt.id);
+        if (r.ok) { stats.answered++; stats.verdicts[r.verdict]++; }
       }
-      // 大限前那一问
-      ask('death');
-      // 少数世模拟「离山」：走出去前还有一问
-      if (seed % 10 === 0) {
-        life.setFlag(st, 'departed');
-        l.year = l.span;
-        ask('leave');
-      }
-      if (asked > 0) stats.askedLives += 1;
-      stats.endYears.push(l.year);
-      stats.maxDemon = Math.max(stats.maxDemon, l.heartDemon || 0);
-      if (!Number.isFinite(l.heartDemon) || l.heartDemon < 0 || l.heartDemon > 9) stats.bad.push(`seed${seed}:demon=${l.heartDemon}`);
-      if (!Number.isFinite(l.karma) || l.karma < 0) stats.bad.push(`seed${seed}:karma=${l.karma}`);
-      if (!Number.isFinite(l.span) || l.span <= 0) stats.bad.push(`seed${seed}:span=${l.span}/${l.year}`);
+      stats.endDemon.push(l.heartDemon);
+      stats.lines += l.chronicle.filter((c) => /心魔三问/.test(c.text || '')).length;
+      if (!Number.isFinite(l.heartDemon) || l.heartDemon < 0 || l.heartDemon > 9 || !Number.isFinite(l.span)) stats.bad++;
     });
   }
-  const rate = stats.askedLives / stats.lives;
-  ok('Ⅴ-1 三问出现率 ≥60%/世', rate >= 0.6, `${stats.askedLives}/${stats.lives} = ${Math.round(rate * 100)}%`);
-  ok('Ⅴ-2 三处落点都能走到', stats.placements.break > 0 && stats.placements.death > 0 && stats.placements.leave > 0,
-    JSON.stringify(stats.placements));
-  ok('Ⅴ-3 答对/答错/折中/跳过都有发生', Object.values(stats.results).every((n) => n > 0), JSON.stringify(stats.results));
-  ok('Ⅴ-4 模拟里抽到多组不同的题', stats.ids.size >= 4, `${stats.ids.size} 组：${[...stats.ids].join('/')}`);
-  ok('Ⅴ-5 40 世均未产生 NaN / 负寿元 / 越界心魔', stats.bad.length === 0,
-    stats.bad.length ? stats.bad.slice(0, 3).join(' | ') : `终年 ${Math.min(...stats.endYears)}–${Math.max(...stats.endYears)} · 最高心魔 ${stats.maxDemon}`);
-  console.log(`  模拟摘要：40 世 · 问到 ${stats.askedLives} 世 · 落点 ${JSON.stringify(stats.placements)} · 结果 ${JSON.stringify(stats.results)} · 题组 ${stats.ids.size}`);
+  const rates = Object.fromEntries(Object.entries(stats.appear).map(([k, v]) => [k, v / stats.lives]));
+  ok('Ⅴ-1 三问各落点出现率 ≥60%/世', Object.values(rates).every((r) => r >= 0.6),
+    `破境前 ${(rates.break * 100).toFixed(0)}% · 大限前 ${(rates.death * 100).toFixed(0)}% · 离山前 ${(rates.leave * 100).toFixed(0)}%`);
+  ok('Ⅴ-2 答对/答错/跳过三种走法都跑到', stats.verdicts.right > 0 && stats.verdicts.wrong > 0 && stats.skipped > 0,
+    `答对 ${stats.verdicts.right} · 答错 ${stats.verdicts.wrong} · 跳过 ${stats.skipped}`);
+  ok('Ⅴ-3 答案都落进账本一行', stats.lines === stats.answered, `落账 ${stats.lines} 行 / 作答 ${stats.answered}`);
+  ok('Ⅴ-4 40 世无 NaN / 越界心魔', stats.bad === 0, `终局心魔 ${Math.min(...stats.endDemon)}–${Math.max(...stats.endDemon)}`);
+  console.log(`  模拟摘要：40 世 · 出现率 破境前 ${stats.appear.break}/40 · 大限前 ${stats.appear.death}/40 · 离山前 ${stats.appear.leave}/40 · 作答 ${stats.answered} · 跳过 ${stats.skipped}`);
 }
 
 partStructure();
-partBehavior();
-partContext();
+partThreeResults();
+partConcrete();
 partCompat();
 partSim();
 

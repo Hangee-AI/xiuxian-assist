@@ -1,0 +1,113 @@
+== D1. 井 / 灯在 T3（死亡）可达 ==
+PASS D1a 52 岁成功页预览（未死） · got=stele want=stele
+PASS D1a 图鉴不在成功瞬间记账 · got=[] want=[]
+PASS D1b s17「守下去」写入 well_guard · got=1 want=1
+PASS D1b 80 岁大限落「井」 · got=well want=well
+PASS D1b 图鉴记到 well · got=["well"] want=["well"]
+PASS D1b 同一世只记一条 · got=1 want=1
+PASS D1c q2_73「送到孤峰下」写入 lamp_keeper · got=1 want=1
+PASS D1c 80 岁大限落「灯」 · got=lamp want=lamp
+PASS D1c 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+PASS D1d s18_last「接灯」在 80 岁落「灯」 · got=lamp want=lamp
+PASS D1d 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+
+== D2. 井 / 灯都可达、顺序不互吃 ==
+PASS D2a 只守井 → 井 · got=well want=well
+PASS D2b 只接灯 → 灯 · got=lamp want=lamp
+PASS D2c 69 岁先守井 · got=1 want=1
+PASS D2c 75 岁接灯后清掉井旗标 · got=undefined want=undefined
+PASS D2c 75 岁接灯后 lamp_keeper=1 · got=1 want=1
+PASS D2c 井后接灯 → 灯（不互吃） · got=lamp want=lamp
+PASS D2c 图鉴只记 lamp · got=["lamp"] want=["lamp"]
+PASS D2d 只守井时 s18「接灯」可见 · got=true want=true
+PASS D2d 已接灯时 s18「接灯」不再给出 · got=false want=false
+PASS D2e 旧档双旗标 → 灯优先 · got=lamp want=lamp
+
+== D3. 「传」误判与重复图鉴 ==
+PASS D3a 三问仍是 3 条 · got=3 want=3
+PASS D3a Q3「修」折 1 年 · got=1 want=1
+PASS D3b 没上过台 + heir → 传 · got=heir want=heir
+PASS D3b 图鉴记 heir · got=["heir"] want=["heir"]
+PASS D3c 答完三问未引雷 → 不算传 · got=unfinished want=unfinished
+PASS D3c 不写 heir 图鉴 · got=[] want=[]
+PASS D3d 同一世重复结算仍只记一条 · got=1 want=1
+PASS D3d 图鉴只有一个结局 key · got=["stele"] want=["stele"]
+PASS D3e 失败瞬间不写「雷」 · got=[] want=[]
+PASS D3e 重试成功只落最终结局 · got=stele want=stele
+PASS D3e 图鉴没有 thunder · got=undefined want=undefined
+PASS D3e 图鉴只记 stele · got=["stele"] want=["stele"]
+PASS D3f 失败分支已移除 codex.record(thunder)
+PASS D3f 成功分支已移除 codex.record(endingOf(...))
+PASS D3f 大限页走 settleDeath
+
+== E. G-07 十二结局逐条实卡可达 ==
+PASS E01 碑 · 实卡可达 · got=stele want=stele
+PASS E01 碑写入图鉴 · got=["stele"] want=["stele"]
+PASS E02 还 · 三线索齐备后选项出现 · got=true want=true
+PASS E02 还 · 实卡可达 · got=return want=return
+PASS E02 还写入图鉴 · got=["return"] want=["return"]
+PASS E03 推 · 见过赵阈 · got=true want=true
+PASS E03 推 · 选项出现 · got=true want=true
+PASS E03 推 · 实卡可达 · got=push want=push
+PASS E03 推写入图鉴 · got=["push"] want=["push"]
+PASS E04 回 · 实卡可达 · got=back want=back
+PASS E04 回写入图鉴 · got=["back"] want=["back"]
+PASS E05 无名 · 实卡可达 · got=nameless want=nameless
+PASS E05 无名写入图鉴 · got=["nameless"] want=["nameless"]
+PASS E06 雷 · 实卡可达 · got=thunder want=thunder
+PASS E06 雷写入图鉴 · got=["thunder"] want=["thunder"]
+PASS E07 账 · 实卡可达 · got=bound want=bound
+PASS E07 账写入图鉴 · got=["bound"] want=["bound"]
+PASS E08 井 · well_guard 写入 · got=1 want=1
+PASS E08 井 · 实卡可达 · got=well want=well
+PASS E08 井写入图鉴 · got=["well"] want=["well"]
+PASS E09 灯 · lamp_keeper 写入 · got=1 want=1
+PASS E09 灯 · 实卡可达 · got=lamp want=lamp
+PASS E09 灯写入图鉴 · got=["lamp"] want=["lamp"]
+PASS E10 魔 · 邪门机缘卡出现 · got=d_dan want=d_dan
+PASS E10 魔 · 丹道走邪门 · got=dark want=dark
+PASS E10 魔 · 业力达到门槛 · got=true want=true
+PASS E10 魔 · 实卡可达 · got=demon want=demon
+PASS E10 魔写入图鉴 · got=["demon"] want=["demon"]
+PASS E11 传 · heir 写入 · got=1 want=1
+PASS E11 传 · 实卡可达 · got=heir want=heir
+PASS E11 传 · 结局 key · got=heir want=heir
+PASS E11 传写入图鉴 · got=["heir"] want=["heir"]
+PASS E12 出 · 图鉴达到门槛 · got=true want=true
+PASS E12 出 · gateInner 成立 · got=true want=true
+PASS E12 出 · gateReady 成立 · got=true want=true
+PASS E12 出 · 走出去 departed · got=1 want=1
+PASS E12 出 · 这一世到此为止 · got=true want=true
+PASS E12 出 · settleDeath 可达 · got=out want=out
+PASS E12 出写入图鉴 · got=["out"] want=["out"]
+PASS E13 结局 key 十二类 · got=12 want=12
+PASS E13 每类都有达成路径 · got=true want=true
+PASS E13 图鉴结局十二项与判定一致 · got=["back","bound","demon","heir","lamp","nameless","out","push","return","stele","thunder","well"] want=["back","bound","demon","heir","lamp","nameless","out","push","return","stele","thunder","well"]
+
+== F. G-07 结局前可读（预判 / 选项提示 / 图鉴已见未见）==
+PASS F01 未登台预判：雷散 → 碑 · got=stele want=stele
+PASS F01 未登台预判：雷落 → 雷 · got=thunder want=thunder
+PASS F02 已登台预判：当前 → 碑 · got=stele want=stele
+PASS F03 已答三问未引雷：预判为未竟 · got=unfinished want=unfinished
+PASS F04 s13「我上去」选项提示 → stele · got=stele want=stele
+PASS F04 s13「换一个人」选项提示 → push · got=push want=push
+PASS F04 s13「我不去」选项提示 → back · got=back want=back
+PASS F04 s13「地脉」选项提示 → return · got=return want=return
+PASS F05 s17「守下去」选项提示 → 井 · got=well want=well
+PASS F05 s18「接灯」选项提示 → 灯 · got=lamp want=lamp
+PASS F05 s19「写下来」选项提示 → 传 · got=heir want=heir
+PASS F05 门后「走出去」选项提示 → 出 · got=out want=out
+PASS F06 渡劫台/卡片显示结局预判
+PASS F06 选项带结局提示
+PASS F06 图鉴有十二结局已见/未见
+PASS F06 结局线索提示（还/井/灯/传/出）
+
+== 旧档兼容 ==
+PASS O1 旧档无新字段 + heir → 传 · got=heir want=heir
+PASS O2 旧档渡过劫、无井灯 → 仍按 resolve 兜底 · got=ending want=ending
+PASS O2 兜底为无名 · got=nameless want=nameless
+PASS O3 旧档双旗标（灯更晚）→ 灯 · got=lamp want=lamp
+PASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null
+
+===== 99 PASS / 0 FAIL =====
+exit=0

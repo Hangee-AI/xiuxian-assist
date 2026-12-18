@@ -1,0 +1,464 @@
+{
+  "1440": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "errors": [],
+    "http404": [
+      [
+        404,
+        "http://127.0.0.1:8790/assets/video/intro-a-poster.jpg"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/bgm-3.mp3"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/cg/s01_gate.jpg?v=14"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/bgm-6.mp3"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/ending.mp3"
+      ]
+    ],
+    "steps": {
+      "title": {
+        "version": "v0.3.0 · 存档只留本机",
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "firstrun_identity": {
+        "visible": true,
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "fate_pick": {
+        "visible": true,
+        "confirm_visible": true
+      },
+      "first_card": {
+        "title": "你从哪儿来",
+        "opts": 5,
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "spirit": {
+        "text": "宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 火 火灵根 上品 · 主 火 · 副 土 · 本命法器 离火铃 炽烈、速成，宜炼 金 6 木 6 水 3 火 74 土 31 纯度 66 剑骨剑冢可拔「无锋」，剑意加成翻倍 炼丹火候"
+      },
+      "f05_guide": {
+        "visible": true,
+        "text": "第一世 · 第一年 | × | 这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。 | 回舆图 · 开始第一年 | 知道了",
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "map": {
+        "dock_visible": true,
+        "state": {
+          "year": 16,
+          "span": 84,
+          "ledger": [],
+          "seen": [],
+          "story": [],
+          "flags": {
+            "ch_o_pick": 16,
+            "ch_e_road_thief": 16
+          },
+          "spirit": true,
+          "origin": "mountain",
+          "gender": "男",
+          "name": "验收",
+          "hour": null
+        }
+      },
+      "advance_to_18": {
+        "log": [
+          {
+            "title": "山门只收三个人",
+            "year": 17,
+            "opts": [
+              "1 / 跪下，求一个名字（一年） / 寿元 −1 年 · 悟 +1",
+              "2 / 站着不动"
+            ]
+          },
+          {
+            "title": "炉边那碗药",
+            "year": 18,
+            "opts": [
+              "1 / 端起来喝了（欠一碗药钱） / 记一笔账 · 陈执事 亲疏 +4",
+              "2 / 摸出灵石付了（−3 灵石） / 道行 +6 · 灵石 −3 · 陈执事 亲疏 +8",
+              "3 / 说不必，我自己熬",
+              "4 / 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） / 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+            ]
+          },
+          {
+            "title": "看月亮",
+            "year": 18,
+            "opts": [
+              "1 / 站到月落 / 悟 +2",
+              "2 / 看一会儿就回房",
+              "3 / 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） / 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+            ]
+          }
+        ],
+        "state": {
+          "year": 18,
+          "span": 84,
+          "ledger": [
+            {
+              "id": "lg_med_chen",
+              "name": "陈执事",
+              "kind": "pact",
+              "due": 26
+            }
+          ],
+          "seen": [
+            "lg_med_open",
+            "y_moon"
+          ],
+          "story": [
+            "s01_gate"
+          ],
+          "flags": {
+            "ch_o_pick": 16,
+            "ch_e_road_thief": 16,
+            "proud": 1,
+            "ch_s01_gate": 17,
+            "ch_lg_med_open": 18,
+            "ch_y_moon": 18
+          },
+          "spirit": true,
+          "origin": "mountain",
+          "gender": "男",
+          "name": "验收",
+          "hour": "{\"v\":1,\"done\":{},\"introDone\":true,\"earlyClosed\":false}"
+        },
+        "first_ledger_shot": true
+      },
+      "ledger_panel": {
+        "open": 1,
+        "risk_buttons": [
+          {
+            "label": "抵偿检定（成算 47%）",
+            "disabled": true,
+            "title": "链上的旧事还没找上门：等回响卡来过，或到期之后再了。"
+          }
+        ],
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "g08_action_panel": {
+        "opts": [
+          "一 / 四处走走 · 见闻 / 耗 1 年 · 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 / 选它",
+          "二 / 下山换些东西 / 耗 1 年 · 灵石 +8~18 · 25% 丹 +1 · 25% 药 +2 / 选它",
+          "三 / 替人捎信 · 路活 / 耗 1 年 · 灵石 +3~8 · 20% 亲疏 +2 · 检定 成算 88% · 败：只拿一半脚钱 · 再折 1 年 / 选它"
+        ],
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "g08_result": {
+        "year_result_visible": true,
+        "text": "第 19 年 | 游历 · 替人捎信 · 路活 | 检定 · 成 成算 88%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+0% · 心魔+0%）· 掷 87 | 做了什么　你替人捎了一趟信。 | 得到什么　灵石 +4 | 付出什么　寿元 -1 年 | 脚钱结得很利落。 | 【检定·成】成算 88%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+0% · 心魔+0%）· 掷 87 | 点一下收起"
+      },
+      "j01_spot": {
+        "count": 1,
+        "visible": true
+      },
+      "j01_yujian": {
+        "url": "http://127.0.0.1:8790/yujian.html?from=scenes",
+        "zone": "壹 · 山门 · 云阶",
+        "seen": "0/6",
+        "loading": "done",
+        "scroll": [
+          1440,
+          1440
+        ]
+      },
+      "j01_return_href": "/scenes.html?first=1",
+      "j01_return": {
+        "url": "http://127.0.0.1:8790/scenes.html?first=1",
+        "return_dialog_visible": false,
+        "body": " |        |         御 剑 云 游 · 归 来 |         带见闻回山 |          |         收下 · 回舆图 |        |     "
+      },
+      "heart_question": {
+        "visible": true,
+        "title": "心魔三问 · 大限前 心事 · 先立住脚 · 自己 第 16 年你应下「先立住脚」，自己记着。说好第 24 年，今年第 84 年。 认。我去办。 心魔 −1 ·"
+      },
+      "ending": {
+        "title": "大限 · 碑",
+        "seal": "碑",
+        "scroll": [
+          1440,
+          1440
+        ],
+        "panel": [
+          790,
+          2238
+        ]
+      }
+    }
+  },
+  "390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "errors": [],
+    "http404": [
+      [
+        404,
+        "http://127.0.0.1:8790/assets/video/intro-a-poster.jpg"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/bgm-2.mp3"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/cg/s01_gate.jpg?v=14"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/hero/hero_face.png"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/bgm-1.mp3"
+      ],
+      [
+        404,
+        "http://127.0.0.1:8790/assets/voice/bgm/ending.mp3"
+      ]
+    ],
+    "steps": {
+      "title": {
+        "version": "v0.3.0 · 存档只留本机",
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "firstrun_identity": {
+        "visible": true,
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "fate_pick": {
+        "visible": true,
+        "confirm_visible": true
+      },
+      "first_card": {
+        "title": "你从哪儿来",
+        "opts": 5,
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "spirit": {
+        "text": "宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 木 灵根显影 木灵根 金光入命 · 一线登天 木灵根 极品 · 主 木 · 副 火 · 本命法器 青藤杖 生发、疗愈，宜丹 金 16 木 82 水 10 火 35 土 5 纯度 80"
+      },
+      "f05_guide": {
+        "visible": true,
+        "text": "第一世 · 第一年 | × | 这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。 | 回舆图 · 开始第一年 | 知道了",
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "map": {
+        "dock_visible": true,
+        "state": {
+          "year": 17,
+          "span": 84,
+          "ledger": [],
+          "seen": [],
+          "story": [
+            "s01_gate",
+            "q2_01_rice"
+          ],
+          "flags": {
+            "ch_o_pick": 16,
+            "proud": 1,
+            "ch_s01_gate": 16,
+            "ch_q2_01_rice": 17
+          },
+          "spirit": true,
+          "origin": "mountain",
+          "gender": "男",
+          "name": "验收",
+          "hour": "{\"v\":1,\"done\":{},\"introDone\":true,\"earlyClosed\":false}"
+        }
+      },
+      "advance_to_18": {
+        "log": [
+          {
+            "title": "炉边那碗药",
+            "year": 18,
+            "opts": [
+              "1 / 端起来喝了（欠一碗药钱） / 记一笔账 · 陈执事 亲疏 +4",
+              "2 / 摸出灵石付了（−3 灵石） / 道行 +6 · 灵石 −3 · 陈执事 亲疏 +8",
+              "3 / 说不必，我自己熬",
+              "4 / 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） / 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+            ]
+          },
+          {
+            "title": "家里的信",
+            "year": 18,
+            "opts": [
+              "1 / 回一封 / 悟 +1",
+              "2 / 不回",
+              "3 / 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） / 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+            ]
+          }
+        ],
+        "state": {
+          "year": 18,
+          "span": 84,
+          "ledger": [
+            {
+              "id": "lg_med_chen",
+              "name": "陈执事",
+              "kind": "pact",
+              "due": 26
+            }
+          ],
+          "seen": [
+            "lg_med_open",
+            "y_letter_home"
+          ],
+          "story": [
+            "s01_gate",
+            "q2_01_rice"
+          ],
+          "flags": {
+            "ch_o_pick": 16,
+            "proud": 1,
+            "ch_s01_gate": 16,
+            "ch_q2_01_rice": 17,
+            "ch_lg_med_open": 18,
+            "ch_y_letter_home": 18
+          },
+          "spirit": true,
+          "origin": "mountain",
+          "gender": "男",
+          "name": "验收",
+          "hour": "{\"v\":1,\"done\":{},\"introDone\":true,\"earlyClosed\":false}"
+        },
+        "first_ledger_shot": true
+      },
+      "ledger_panel": {
+        "open": 1,
+        "risk_buttons": [
+          {
+            "label": "抵偿检定（成算 46%）",
+            "disabled": true,
+            "title": "链上的旧事还没找上门：等回响卡来过，或到期之后再了。"
+          }
+        ],
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "g08_action_panel": {
+        "opts": [
+          "一 / 四处走走 · 见闻 / 耗 1 年 · 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 / 选它",
+          "二 / 下山换些东西 / 耗 1 年 · 灵石 +8~18 · 25% 丹 +1 · 25% 药 +2 / 选它",
+          "三 / 替人捎信 · 路活 / 耗 1 年 · 灵石 +3~8 · 20% 亲疏 +2 · 检定 成算 87% · 败：只拿一半脚钱 · 再折 1 年 / 选它"
+        ],
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "g08_result": {
+        "year_result_visible": true,
+        "text": "第 19 年 | 游历 · 替人捎信 · 路活 | 检定 · 成 成算 87%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+0% · 心魔+0%）· 掷 50 | 做了什么　你替人捎了一趟信。 | 得到什么　灵石 +4 | 付出什么　寿元 -1 年 | 脚钱结得很利落。 | 【检定·成】成算 87%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+0% · 心魔+0%）· 掷 50 | 点一下收起"
+      },
+      "j01_spot": {
+        "count": 1,
+        "visible": true
+      },
+      "j01_yujian": {
+        "url": "http://127.0.0.1:8790/yujian.html?from=scenes",
+        "zone": "壹 · 山门 · 云阶",
+        "seen": "0/6",
+        "loading": "done",
+        "scroll": [
+          390,
+          390
+        ]
+      },
+      "j01_return_href": "/scenes.html?first=1",
+      "j01_return": {
+        "url": "http://127.0.0.1:8790/scenes.html?first=1",
+        "return_dialog_visible": false,
+        "body": " |        |         御 剑 云 游 · 归 来 |         带见闻回山 |          |         收下 · 回舆图 |        |     "
+      },
+      "heart_question": {
+        "visible": true,
+        "title": "心魔三问 · 大限前 命簿 · 周砚 · 第 16 年同上山 第 16 年你和周砚同年进山。今年他 19 岁，你 84 岁。 认。我记着他。 心魔 −1 · 悟"
+      },
+      "ending": {
+        "title": "大限 · 碑",
+        "seal": "碑",
+        "scroll": [
+          390,
+          390
+        ],
+        "panel": [
+          774,
+          2672
+        ]
+      }
+    }
+  }
+}
