@@ -1,0 +1,96 @@
+{
+  "generatedBy": "deliver/W7-F4/gen-samples.mjs",
+  "baseSeed": 20261218,
+  "samples": [
+    {
+      "id": "sample-01",
+      "file": "sample-01-stele.json",
+      "label": "碑",
+      "ending": {
+        "key": "stele",
+        "title": "碑",
+        "verdict": "你走的那年，山门的石阶换了新的。碑没换。"
+      },
+      "route": "stele",
+      "runIndex": 1,
+      "seed": 2674696979,
+      "lifeNo": 3,
+      "age": 440,
+      "realm": "元婴",
+      "fate": "剑骨",
+      "ledger": {
+        "total": 36,
+        "active": 0,
+        "done": 31,
+        "lost": 5
+      },
+      "memorable": {
+        "title": "紫绶的差事",
+        "option": "去（−3 年）",
+        "year": 416
+      },
+      "bytes": 81367,
+      "sha256": "ade214d93f351a4311f5b785ce3dcb1cb032ee5407d1bc63c08aeb8342c496dc"
+    },
+    {
+      "id": "sample-02",
+      "file": "sample-02-thunder.json",
+      "label": "雷",
+      "ending": {
+        "key": "thunder",
+        "title": "雷",
+        "verdict": "你想起山门口那句「今年满了」。说这话的人，去年就不在了。"
+      },
+      "route": "thunder",
+      "runIndex": 6,
+      "seed": 3061973896,
+      "lifeNo": 7,
+      "age": 325,
+      "realm": "金丹",
+      "fate": "福缘深厚",
+      "ledger": {
+        "total": 28,
+        "active": 2,
+        "done": 20,
+        "lost": 6
+      },
+      "memorable": {
+        "title": "紫绶",
+        "option": "系上",
+        "year": 316
+      },
+      "bytes": 80116,
+      "sha256": "73d33303ae1ff7a4020e8ecd4b81323d609a4c31593469cc704f9306cf6b7174"
+    },
+    {
+      "id": "sample-03",
+      "file": "sample-03-heir.json",
+      "label": "传",
+      "ending": {
+        "key": "heir",
+        "title": "传",
+        "verdict": "名册上你那一页空着。徒弟在旁边添了一行：此人教过我握剑。"
+      },
+      "route": "heir",
+      "runIndex": 27,
+      "seed": 2970550029,
+      "lifeNo": 12,
+      "age": 88,
+      "realm": "练气",
+      "fate": "情种",
+      "ledger": {
+        "total": 20,
+        "active": 0,
+        "done": 18,
+        "lost": 2
+      },
+      "memorable": {
+        "title": "名册上那行",
+        "option": "让他自己划",
+        "year": 86
+      },
+      "bytes": 79853,
+      "sha256": "f978a21c75c8ed9fd09d73939b987815436cf9f5b7f19d3184d757011c474055"
+    }
+  ]
+}

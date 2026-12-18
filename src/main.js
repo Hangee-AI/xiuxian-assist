@@ -342,6 +342,40 @@ function openLedger() {
   });
 }
 
+/* W7-F4：标题页分享卡入口。只在当前命簿已经收场时生成；
+   模型层与 Canvas 层按需动态加载，不把主游戏数据包塞进标题页首屏。 */
+async function openShareCardFromTitle() {
+  const raw = readSaveRaw();
+  if (!raw || !raw.life) {
+    toast('此簿尚白，还没有可分享的结局。');
+    return;
+  }
+  const l = raw.life;
+  const ended = !!((l.flags && l.flags.endingRecorded) || (l.story && l.story.flags && l.story.flags.departed));
+  if (!ended) {
+    showPanel({
+      title: '分享卡',
+      body: '<p class="panel-text">这一世还没收场。走到结局页时，那里会生成这一世的分享卡。</p>',
+    });
+    return;
+  }
+  try {
+    const [{ buildShareCardModel }, { openShareCardDialog }] = await Promise.all([
+      import('./share-card-model.js'),
+      import('./share-card.js'),
+    ]);
+    const model = buildShareCardModel(raw);
+    if (!model.ending) {
+      toast('这一世没有留下结局，暂时生成不了分享卡。');
+      return;
+    }
+    openShareCardDialog(model, { notify: toast });
+  } catch (err) {
+    console.warn('分享卡没打开', err);
+    toast('分享卡没打开，稍后再试。');
+  }
+}
+
 /* K-27：三档位 / 自动备份 / 导出导入 / 坏档恢复，标题页与主体设置共用一份实现。 */
 function openSaves() {
   const desk = createSaveDesk({
@@ -939,6 +973,7 @@ function boot() {
     }, 380);
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
+  document.getElementById('menu-share')?.addEventListener('click', openShareCardFromTitle);
   document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', () => openAbout());

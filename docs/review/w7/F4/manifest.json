@@ -1,0 +1,523 @@
+{
+  "generatedBy": "deliver/W7-F4/export-cards.py",
+  "renderer": "src/share-card.js renderShareCardCanvas (Canvas 2D)",
+  "layouts": [
+    "stele",
+    "ledger",
+    "gate"
+  ],
+  "sizes": [
+    {
+      "id": "tall",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "story",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "card",
+      "width": 1080,
+      "height": 1350
+    }
+  ],
+  "cards": [
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "stele",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-01-stele-1080x1440.png",
+      "bytes": 1607773,
+      "sha256": "4b024143307d5fc9746acf32876032cc3a5adf9ace4cb1e351949bf1044d255b"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "stele",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-01-stele-1080x1920.png",
+      "bytes": 1892879,
+      "sha256": "bf072f5e796d4083358c4a36188a901b8a723d513fb81a2adb0d8d0eb3a7d0dc"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "stele",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-01-stele-1080x1350.png",
+      "bytes": 1561775,
+      "sha256": "583b9676d3e8d0236adfd7f05e0ce4ca7b32b5cf93fc9f2dabc97fe14e1b4ab0"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "ledger",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-01-ledger-1080x1440.png",
+      "bytes": 1502896,
+      "sha256": "560c38a30c77290800d9dfe5ffaec95292edb0deeb7ba24a7a26138c97508fe4"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "ledger",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-01-ledger-1080x1920.png",
+      "bytes": 1731761,
+      "sha256": "804ec690bf0b6ae2edeb4333d8ffa1644b777b1fff44885656f59da3121131c6"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "ledger",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-01-ledger-1080x1350.png",
+      "bytes": 1457719,
+      "sha256": "8685da59c9729d805f9bab3188e2601f0eabc437018e547806e57fa4339f9371"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "gate",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-01-gate-1080x1440.png",
+      "bytes": 1744889,
+      "sha256": "afb902f92b7d09652b8b7bbfaa6ea41a508e3cd5b3c31f30c69c2a2595f18ed9"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "gate",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-01-gate-1080x1920.png",
+      "bytes": 2046226,
+      "sha256": "f638c12b2169db7cf2232d3935da8c4a26fc3ef7a9f5dee24a61b0f48ef4b6eb"
+    },
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "layout": "gate",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-01-gate-1080x1350.png",
+      "bytes": 1679144,
+      "sha256": "3b91015c8afbe01ddcda28762adc4cb4755a005f4ae346487446239105a2c874"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "stele",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-02-stele-1080x1440.png",
+      "bytes": 1610233,
+      "sha256": "17fccb954110cd83ea954ef749747452ee8a71fb744588bd701e2dcd329e709a"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "stele",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-02-stele-1080x1920.png",
+      "bytes": 1896222,
+      "sha256": "789a09792e69ba9d93633ead8bb5d49f15d7155101491383dc5c995c692396b6"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "stele",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-02-stele-1080x1350.png",
+      "bytes": 1563795,
+      "sha256": "aec31bf63f5cd92b7bdfc19ad502e4c1872d436a2e75070bbed29750afde6de8"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "ledger",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-02-ledger-1080x1440.png",
+      "bytes": 1505749,
+      "sha256": "d719462833ddcb8c42de39ea7b6f9dcb8385df4b899b621e89de80db67f8e653"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "ledger",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-02-ledger-1080x1920.png",
+      "bytes": 1734140,
+      "sha256": "eb66e329a9697a0efa917c4eabb787698e177a2492294810122a0487a1a6e4b6"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "ledger",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-02-ledger-1080x1350.png",
+      "bytes": 1461054,
+      "sha256": "8d582ec5a4088792e94004b02d0c0d8a89eb01c670d45a0691234426c5026a0f"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "gate",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-02-gate-1080x1440.png",
+      "bytes": 1750605,
+      "sha256": "f426c73101393dc832f30db7f598fe243971f8d2bc6697d3eaf60c5d1e5e0b4c"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "gate",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-02-gate-1080x1920.png",
+      "bytes": 2053315,
+      "sha256": "b407c99049f8cc8cf31cebc5100e505fcd6ee6976b360ec5ffcfa04ba1891594"
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "layout": "gate",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-02-gate-1080x1350.png",
+      "bytes": 1685123,
+      "sha256": "fc7f6dc805f53653c614338c088eeb1052ab1832aaedacd80e70b5e8e2fb142a"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "stele",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-03-stele-1080x1440.png",
+      "bytes": 1614405,
+      "sha256": "b3039955b0d977a05ea05f7a9590cd61f9f04beb5cd33ecb3cc55dd29712bb37"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "stele",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-03-stele-1080x1920.png",
+      "bytes": 1901580,
+      "sha256": "2b0c750cf40446d95128abb625a1adbb2c5a27ff59031e62ea986ef2649295dc"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "stele",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-03-stele-1080x1350.png",
+      "bytes": 1568222,
+      "sha256": "bb10f43b2599af3abeea89d272ac61f52580cca8438f68a8b47612c0a94cf91b"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "ledger",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-03-ledger-1080x1440.png",
+      "bytes": 1508375,
+      "sha256": "724cfef04a689163d894717cf49fe2f46430f647b07eb9d16b24d2ca534db4bc"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "ledger",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-03-ledger-1080x1920.png",
+      "bytes": 1737844,
+      "sha256": "b4055e4d9852462a4e67c10b140820a10a0deca1cba90b751a04a70fe2f8d85d"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "ledger",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-03-ledger-1080x1350.png",
+      "bytes": 1464009,
+      "sha256": "996af01c6281f9e0ff52dade039f9b5947899b627179c6496234ed1c4e9f9420"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "gate",
+      "size": "tall",
+      "width": 1080,
+      "height": 1440,
+      "file": "cards/sample-03-gate-1080x1440.png",
+      "bytes": 1752348,
+      "sha256": "4793647c2ff6f12da79c8f18bba3c83f4fe9227b4a3d92ab3e15fe4ab32e2389"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "gate",
+      "size": "story",
+      "width": 1080,
+      "height": 1920,
+      "file": "cards/sample-03-gate-1080x1920.png",
+      "bytes": 2055787,
+      "sha256": "30109034b27bd11fac3a46eb3d906f53394bf5fb85bdf0938a7c4ad395efd063"
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "layout": "gate",
+      "size": "card",
+      "width": 1080,
+      "height": 1350,
+      "file": "cards/sample-03-gate-1080x1350.png",
+      "bytes": 1687534,
+      "sha256": "a2e65905b99e79c75ca5af85ad4a4ad204c14f3f919ca489c981a9e4d0a1529d"
+    }
+  ],
+  "screenshots": [
+    {
+      "sample": "sample-01",
+      "file": "screenshots/ending-sample-01-stele.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 648561,
+      "sha256": "fe6a3683aed74cda92ab130a22829d52a59b5e2e6b67e202960ee099c20e75f5"
+    },
+    {
+      "sample": "sample-01",
+      "file": "screenshots/ending-sample-01-stele-share-modal.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 385167,
+      "sha256": "19d6ce7658c5469e586810aac2a11b366e0cd731ce808132c5a8233d44e4827b"
+    },
+    {
+      "sample": "sample-02",
+      "file": "screenshots/ending-sample-02-thunder.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 677778,
+      "sha256": "24a18bc128c7888fd009b48892e4b806507e90d7eb1a761dffecd19820d8de34"
+    },
+    {
+      "sample": "sample-02",
+      "file": "screenshots/ending-sample-02-thunder-share-modal.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 384720,
+      "sha256": "3d91c17f5a503d8f64cf302afebd836f16cf4a79f5bf5de651529486b2ffba4d"
+    },
+    {
+      "sample": "sample-03",
+      "file": "screenshots/ending-sample-03-heir.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 646215,
+      "sha256": "7c891353da34598a0356b2e239cdf5bdc54cd102a8e872101d46a42b0c1b210f"
+    },
+    {
+      "sample": "sample-03",
+      "file": "screenshots/ending-sample-03-heir-share-modal.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 387214,
+      "sha256": "e0d402bc58837c6bdabc416afd69218d32acf333edae0f069faf13ae8748ddd7"
+    },
+    {
+      "sample": "sample-01",
+      "file": "screenshots/title-share-entry-button.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 1009585,
+      "sha256": "996c1964646f10c61774f1aa4f2b444c8e832616855fe3b6aaa84d0f5a523db2"
+    },
+    {
+      "sample": "sample-01",
+      "file": "screenshots/title-share-entry.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 400356,
+      "sha256": "390c8fd9ba9ffbcb134e029b67003a8bc178024987d7afc1684b2a2ff8264a09"
+    }
+  ],
+  "uiChecks": [
+    {
+      "sample": "sample-01",
+      "ending": "stele",
+      "initialSize": [
+        "1080",
+        "1440"
+      ],
+      "afterSwitchSize": [
+        "1080",
+        "1920"
+      ],
+      "boundaryNote": "分享卡只读取这一世已结算的公开字段：第几世、享年、境界、命格、结局与判词、因果账笔数、最难忘的一张卡。不读取、不显示、不上传任何账号、设备、联系方式或存档原文；图片和文案都在当前浏览器本机生成。",
+      "downloadName": "灵墟-分享卡-第3世-碑-1080x1920.png",
+      "copyStatus": "分享文案已复制。",
+      "pageErrors": []
+    },
+    {
+      "sample": "sample-02",
+      "ending": "thunder",
+      "initialSize": [
+        "1080",
+        "1440"
+      ],
+      "afterSwitchSize": [
+        "1080",
+        "1920"
+      ],
+      "boundaryNote": "分享卡只读取这一世已结算的公开字段：第几世、享年、境界、命格、结局与判词、因果账笔数、最难忘的一张卡。不读取、不显示、不上传任何账号、设备、联系方式或存档原文；图片和文案都在当前浏览器本机生成。",
+      "downloadName": "灵墟-分享卡-第7世-雷-1080x1920.png",
+      "copyStatus": "分享文案已复制。",
+      "pageErrors": []
+    },
+    {
+      "sample": "sample-03",
+      "ending": "heir",
+      "initialSize": [
+        "1080",
+        "1440"
+      ],
+      "afterSwitchSize": [
+        "1080",
+        "1920"
+      ],
+      "boundaryNote": "分享卡只读取这一世已结算的公开字段：第几世、享年、境界、命格、结局与判词、因果账笔数、最难忘的一张卡。不读取、不显示、不上传任何账号、设备、联系方式或存档原文；图片和文案都在当前浏览器本机生成。",
+      "downloadName": "灵墟-分享卡-第12世-传-1080x1920.png",
+      "copyStatus": "分享文案已复制。",
+      "pageErrors": []
+    },
+    {
+      "interface": "title",
+      "pageErrors": []
+    }
+  ],
+  "sampleModels": {
+    "sample-01": {
+      "lifeNo": 3,
+      "age": 440,
+      "realm": "元婴",
+      "fate": "剑骨",
+      "ending": {
+        "key": "stele",
+        "title": "碑",
+        "verdict": "你走的那年，山门的石阶换了新的。碑没换。"
+      },
+      "ledger": {
+        "total": 36,
+        "active": 0,
+        "done": 31,
+        "lost": 5
+      },
+      "memorable": {
+        "title": "紫绶的差事",
+        "option": "去（−3 年）",
+        "year": 416
+      },
+      "copyText": "灵墟 · 第 3 世\n享年 440 岁 · 元婴\n结局「碑」 · 命格「剑骨」\n因果账 36 笔\n最难忘的一张卡：《紫绶的差事》\n判词：你走的那年，山门的石阶换了新的。碑没换。"
+    },
+    "sample-02": {
+      "lifeNo": 7,
+      "age": 325,
+      "realm": "金丹",
+      "fate": "福缘深厚",
+      "ending": {
+        "key": "thunder",
+        "title": "雷",
+        "verdict": "你想起山门口那句「今年满了」。说这话的人，去年就不在了。"
+      },
+      "ledger": {
+        "total": 28,
+        "active": 2,
+        "done": 20,
+        "lost": 6
+      },
+      "memorable": {
+        "title": "紫绶",
+        "option": "系上",
+        "year": 316
+      },
+      "copyText": "灵墟 · 第 7 世\n享年 325 岁 · 金丹\n结局「雷」 · 命格「福缘深厚」\n因果账 28 笔\n最难忘的一张卡：《紫绶》\n判词：你想起山门口那句「今年满了」。说这话的人，去年就不在了。"
+    },
+    "sample-03": {
+      "lifeNo": 12,
+      "age": 88,
+      "realm": "练气",
+      "fate": "情种",
+      "ending": {
+        "key": "heir",
+        "title": "传",
+        "verdict": "名册上你那一页空着。徒弟在旁边添了一行：此人教过我握剑。"
+      },
+      "ledger": {
+        "total": 20,
+        "active": 0,
+        "done": 18,
+        "lost": 2
+      },
+      "memorable": {
+        "title": "名册上那行",
+        "option": "让他自己划",
+        "year": 86
+      },
+      "copyText": "灵墟 · 第 12 世\n享年 88 岁 · 练气\n结局「传」 · 命格「情种」\n因果账 20 笔\n最难忘的一张卡：《名册上那行》\n判词：名册上你那一页空着。徒弟在旁边添了一行：此人教过我握剑。"
+    }
+  },
+  "contactSheet": {
+    "file": "contact-sheet-1440.png",
+    "width": 1080,
+    "height": 1440,
+    "bytes": 1040387,
+    "sha256": "5e2229f747a6cf309eff81457feb46d38ffdc6edaa0baaa7932c6a6827645d02"
+  }
+}

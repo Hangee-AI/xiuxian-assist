@@ -21,6 +21,8 @@ import * as bgm from './bgm.js';
 import { installDiag, diagSummary, diagEntries, diagExport, diagClear } from './diag.js';
 installDiag();
 import * as codex from './codex.js';
+import { buildShareCardModel } from './share-card-model.js';
+import { openShareCardDialog } from './share-card.js';
 import * as achievements from './achievements.js';
 import * as shop from './data_shop.js';
 import * as dsl from './dsl.js';
@@ -8060,6 +8062,7 @@ function showDeparture() {
     <div class="panel-text" style="opacity:.5">门关上了。山还在那里，你不在了。</div></div>
     ${codexLifeBlock(state, '.62s')}
     <div class="end-sec" style="--d:.66s">
+      <button class="btn ghost" id="share-card">生成分享卡</button>
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
@@ -8067,6 +8070,10 @@ function showDeparture() {
   panelRoot.classList.add('open');
   bgm.playEnding();
   sfx('ending_ascend', true); // 门后·出：飞升动机
+  document.getElementById('share-card')?.addEventListener('click', () => {
+    const model = buildShareCardModel(state);
+    openShareCardDialog(model, { notify: toast });
+  });
   document.getElementById('save-chronicle')?.addEventListener('click', () => {
     sfx('page', true);
     downloadChronicle();
@@ -8327,6 +8334,7 @@ function showDeath() {
     })()}</div>
     ${codexLifeBlock(state, '.78s')}
     <div class="end-sec" style="--d:.86s">
+      <button class="btn ghost" id="share-card">生成分享卡</button>
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
@@ -8334,6 +8342,12 @@ function showDeath() {
   panelRoot.classList.add('open');
   bgm.playEnding();
   sfx(!ending ? 'ending_pass' : ending.key === 'thunder' || ending.key === 'demon' ? 'ending_fall' : 'ending_ascend', true);
+  document.getElementById('share-card')?.addEventListener('click', () => {
+    const fallbackTitle = heir ? '传' : ending ? ending.title : death.kind === 'unfinished' ? '未竟' : '大限';
+    const fallbackVerdict = heir || ending ? '' : body;
+    const model = buildShareCardModel(state, { fallbackEnding: { title: fallbackTitle, verdict: fallbackVerdict } });
+    openShareCardDialog(model, { notify: toast });
+  });
   document.getElementById('save-chronicle')?.addEventListener('click', () => {
     sfx('page', true);
     downloadChronicle();

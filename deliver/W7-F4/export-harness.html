@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <base href="/" />
+  <title>W7-F4 share card export harness</title>
+  <style>html,body{margin:0;background:#080c10;color:#e8c98a;font-family:sans-serif}</style>
+</head>
+<body>
+  <div id="status">loading…</div>
+  <script type="module">
+    import { ensureSerifFont } from '/src/fonts.js';
+    import { buildShareCardModel } from '/src/share-card-model.js';
+    import { renderShareCardCanvas, shareCopyText } from '/src/share-card.js';
+
+    ensureSerifFont();
+
+    function parseBundle(bundle) {
+      if (bundle && bundle.format === 'lingxu.save.bundle' && bundle.save) {
+        return { save: bundle.save, sidecars: bundle.sidecars || {} };
+      }
+      return { save: bundle, sidecars: {} };
+    }
+
+    window.__buildModel = (bundle, opts = {}) => {
+      localStorage.clear();
+      const { save, sidecars } = parseBundle(bundle);
+      for (const [k, v] of Object.entries(sidecars || {})) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ }
+      }
+      return buildShareCardModel(save, opts);
+    };
+
+    window.__renderDataUrl = (model, opts = {}) => {
+      const canvas = renderShareCardCanvas(model, opts);
+      return { dataUrl: canvas.toDataURL('image/png'), width: canvas.width, height: canvas.height };
+    };
+
+    window.__copyText = (model) => shareCopyText(model);
+
+    window.__ready = (async () => {
+      try { await document.fonts.load('40px "Lingxu Serif"'); } catch { /* ignore */ }
+      try { await document.fonts.ready; } catch { /* ignore */ }
+      document.getElementById('status').textContent = 'ready';
+      return true;
+    })();
+  </script>
+</body>
+</html>
