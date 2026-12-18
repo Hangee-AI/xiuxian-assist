@@ -200,4 +200,6 @@ SUMMARY: 17 PASS / 3 FAIL（含离线 4 项）
 ## 9. 交付与推送状态
 
 - 交付：`deliver/W7-G4/`（脚本、结果、manifest、README、SHA256SUMS）+ 证据 `docs/review/w7/G4/` + 本报告。
-- 推送：待回填（见 §10）。
+- 推送：`git push origin deliver/W7-G4:deliver/W7-G4` **exit 0**（token 仅经临时 `GIT_ASKPASS`，先清 `credential.helper`，未写入任何文件/报告/日志）。
+- `git ls-remote` 实测：`refs/heads/deliver/W7-G4` = `069df7553a745f6458e0c562d44f284ba5c0270d`（首推提交；本回执更新为追加提交，最终远端 hash 以 `git ls-remote` 为准）；`refs/heads/lingxu/integration` = `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`（未动）；`refs/heads/main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）。
+- 未 push `integration` / `main`，未 force；无 403，未走 bundle。
