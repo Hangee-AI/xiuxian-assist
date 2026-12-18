@@ -1,0 +1,70 @@
+{
+  "card": "W7-G4",
+  "title": "兼容 & 离线 & 触屏",
+  "generatedAt": "2026-12-18T19:37:41.564079+00:00",
+  "baseline": "lingxu/integration@b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845",
+  "branch": "deliver/W7-G4",
+  "dispatch": "main@b348172 docs/handoff/DISPATCH_W7_BRILLIANT.md G4",
+  "rulings": "docs/handoff/RULINGS_2026-12-18.md (含 R-18-08)",
+  "scope": "只读验收；未改 src/index.html/scenes.html/vite.config.js/sw.js/package.json；未 push integration/main；未 force",
+  "files": {
+    "deliver": [
+      "deliver/W7-G4/README.txt",
+      "deliver/W7-G4/audit_g4.py",
+      "deliver/W7-G4/results.json",
+      "deliver/W7-G4/manifest.json",
+      "deliver/W7-G4/SHA256SUMS.txt"
+    ],
+    "report": "docs/handoff/REPORT_W7-G4.md",
+    "evidence": [
+      "docs/review/w7/G4/g4-audit.json",
+      "docs/review/w7/G4/offline-first-screen.json",
+      "docs/review/w7/G4/gates/",
+      "docs/review/w7/G4/screenshots/"
+    ]
+  },
+  "commands": [
+    {
+      "cmd": "ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --no-audit --no-fund",
+      "exit": 0,
+      "note": "本地安装依赖以取得 dist；node_modules 不入库"
+    },
+    {
+      "cmd": "npm run build:all",
+      "exit": 0,
+      "note": "本地构建 dist（约 60MB）；dist 不入库；未运行 release-check/publish.sh/全量回归（避免与 G3 撞车）"
+    },
+    {
+      "cmd": "python3 deliver/W7-G4/audit_g4.py --dist dist --out docs/review/w7/G4",
+      "exit": 1,
+      "note": "脚本 exit 1 因 3 项检查未通过（edge/safari 环境缺口 + touch-44）；结果见 g4-audit.json"
+    },
+    {
+      "cmd": "node scripts/offline-check-k14.mjs --dist dist --browser /opt/google/chrome/chrome --json",
+      "exit": 0,
+      "note": "离线 SW 探针；title/scenes 有非关键资源失败（P2）"
+    },
+    {
+      "cmd": "node scripts/test-sw-nav.mjs --dist dist --browser /opt/google/chrome/chrome --json /tmp/g4-sw-nav.json",
+      "exit": 0,
+      "note": "10 PASS / 0 FAIL"
+    },
+    {
+      "cmd": "node --check sw.js && node --check scripts/offline-check-k14.mjs && node --check scripts/test-sw-nav.mjs",
+      "exit": 0,
+      "note": "语法检查通过"
+    }
+  ],
+  "summary": {
+    "checksTotal": 20,
+    "pass": 17,
+    "fail": 3,
+    "p0": 0,
+    "p1": 4,
+    "p2": 3
+  },
+  "push": {
+    "attempted": false,
+    "status": "待回填"
+  }
+}

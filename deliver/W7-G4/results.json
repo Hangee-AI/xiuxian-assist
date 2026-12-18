@@ -1,0 +1,461 @@
+{
+  "card": "W7-G4",
+  "title": "兼容 & 离线 & 触屏",
+  "baseline": "lingxu/integration@b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845",
+  "deliverBranch": "deliver/W7-G4",
+  "dispatch": "main@b348172 docs/handoff/DISPATCH_W7_BRILLIANT.md G4",
+  "rulings": "docs/handoff/RULINGS_2026-12-18.md（含 R-18-08）",
+  "generatedAt": "2026-12-18T19:37:28.874521+00:00",
+  "environment": {
+    "chromeVersion": "Google Chrome 157.0.8103.38",
+    "nodeVersion": "v22.23.4",
+    "pythonVersion": "Python 3.13.5"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "PASS",
+      "version": "Google Chrome 157.0.8103.38",
+      "smoke": {
+        "browser": "chrome",
+        "ok": true,
+        "steps": {
+          "titleLoaded": true,
+          "title": "灵墟 · 仙途",
+          "urlAfterNew": "http://127.0.0.1:44883/scenes.html?first=1",
+          "skippedIntro": true,
+          "identityVisible": true,
+          "firstCardVisible": true,
+          "firstCardTitle": "你从哪儿来",
+          "cardChoiceAccepted": true
+        },
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      }
+    },
+    "firefox": {
+      "status": "PASS",
+      "version": "151.0",
+      "smoke": {
+        "browser": "firefox",
+        "ok": true,
+        "steps": {
+          "titleLoaded": true,
+          "title": "灵墟 · 仙途",
+          "urlAfterNew": "http://127.0.0.1:44883/scenes.html?first=1",
+          "skippedIntro": true,
+          "identityVisible": true,
+          "firstCardVisible": true,
+          "firstCardTitle": "你从哪儿来",
+          "cardChoiceAccepted": true
+        },
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      }
+    },
+    "edge": {
+      "status": "NOT_TESTED",
+      "reason": "Linux 环境未安装 Microsoft Edge（探测路径：无）"
+    },
+    "safari": {
+      "status": "NOT_TESTED",
+      "reason": "Safari 仅随 macOS/iOS 提供；本机 Linux 无 Safari，无法做真 Safari 冒烟"
+    },
+    "webkit": {
+      "status": "NOT_TESTED",
+      "reason": "BrowserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libevent-2.1.so.7                                ║\n║     libgstgl-1.0.so.0                                ║\n║     libgstcodecparsers-1.0.so.0                      ║\n║     libavif.so.16                                    ║\n║     libmanette-0.2.so.0                              ║\n║     libwoff2dec.so.1.0.2                             ║\n╚══════════════════════════════════════════════════════╝"
+    }
+  },
+  "mobile390": {
+    "pagesChecked": 15,
+    "mainPagesChecked": 10,
+    "horizontalScrollPages": [],
+    "pagesWithSmallTargets": {
+      "title": 7,
+      "scenes-initial": 2,
+      "petal2d": 3,
+      "walk": 2,
+      "scenes-identity": 1
+    },
+    "mainPagesWithSmallTargets": {
+      "title": 7,
+      "scenes-initial": 2,
+      "petal2d": 3
+    },
+    "panelOverflow": [],
+    "panelSmallTargets": {
+      "title-settings": 12,
+      "title-ledger": 7,
+      "title-legal": 12
+    }
+  },
+  "keyboard": {
+    "titleTab": {
+      "totalVisible": 20,
+      "enabledFocusable": 19,
+      "reachableCount": 19,
+      "focusStyleMissing": []
+    },
+    "identityTab": {
+      "totalVisible": 4,
+      "enabledFocusable": 3,
+      "reachableCount": 3,
+      "focusStyleMissing": []
+    },
+    "firstCardTab": {
+      "totalVisible": 4,
+      "enabledFocusable": 4,
+      "reachableCount": 4,
+      "focusStyleMissing": []
+    },
+    "settingsOpenedByKeyboard": true,
+    "settingsClosedByEsc": true,
+    "introSkipReachedByTab": true,
+    "genderSelectedByKeyboard": true,
+    "nameTypedByKeyboard": true,
+    "cardChoiceByKeyboard": true
+  },
+  "offline": {
+    "offlineCheckK14": {
+      "title": {
+        "ok": true,
+        "title": "灵墟 · 仙途",
+        "menu": true,
+        "art": {
+          "complete": true,
+          "w": 1440,
+          "h": 810
+        },
+        "consoleErrors": 5,
+        "uncaught": 0,
+        "failedRequests": 5,
+        "failedUrls": [
+          "/assets/video/intro-a-poster.jpg",
+          "/assets/gate-lite-CvrmtZB1.webp",
+          "/assets/voice/bgm/theme-title-01.ogg",
+          "/assets/scenes/resp/keyart-v3-c-1600.webp",
+          "/assets/scenes/resp/forest-v3-1440.jpg"
+        ],
+        "errorSamples": [
+          "[log] Failed to load resource: net::ERR_FAILED",
+          "[log] Failed to load resource: net::ERR_FAILED",
+          "[log] Failed to load resource: net::ERR_FAILED",
+          "[log] Failed to load resource: net::ERR_FAILED",
+          "[log] Failed to load resource: net::ERR_FAILED"
+        ]
+      },
+      "shijing": {
+        "ok": true,
+        "title": "灵墟 · 后山秘境",
+        "ready": true,
+        "canvas": true,
+        "consoleErrors": 0,
+        "uncaught": 0,
+        "failedRequests": 0,
+        "failedUrls": [],
+        "errorSamples": []
+      },
+      "yujian": {
+        "ok": true,
+        "title": "灵墟 · 云游",
+        "ready": true,
+        "canvas": true,
+        "consoleErrors": 0,
+        "uncaught": 0,
+        "failedRequests": 0,
+        "failedUrls": [],
+        "errorSamples": []
+      },
+      "scenes": {
+        "ok": true,
+        "title": "灵墟 · 仙途",
+        "ready": true,
+        "consoleErrors": 8,
+        "uncaught": 0,
+        "failedRequests": 8,
+        "failedUrls": [
+          "/shijing.html",
+          "/abyss.html",
+          "/dungeon.html",
+          "/petal2d.html",
+          "/assets/npc/w7/aheng-jing.png",
+          "/assets/hero/hero_face.png",
+          "/assets/scenes/resp/gate-v3-1440.jpg",
+          "/assets/scenes/gate.jpg"
+        ],
+        "errorSamples": [
+          "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "[log] Failed to load resource: net::ERR_FAILED"
+        ]
+      },
+      "_sw": {
+        "ready": true,
+        "keys": [
+          "lingxu-shell-v4"
+        ],
+        "entries": 37,
+        "hasPages": {
+          "/index.html": true,
+          "/scenes.html": true,
+          "/shijing.html": true,
+          "/yujian.html": true,
+          "/dungeon.html": true,
+          "/backhill.html": true
+        },
+        "hasKeyImage": true,
+        "controller": true
+      },
+      "_offline": true
+    },
+    "coldFirstScreen": {
+      "swOnline": {
+        "ready": true,
+        "controller": true,
+        "keys": [
+          "lingxu-shell-v4"
+        ],
+        "entries": 37
+      },
+      "offlineCold": {
+        "ok": true,
+        "title": "灵墟 · 仙途",
+        "menu": true,
+        "menuVisible": true,
+        "art": {
+          "complete": true,
+          "w": 1440,
+          "h": 810
+        },
+        "swController": true,
+        "consoleErrors": 1,
+        "errorSamples": [
+          "Failed to load resource: net::ERR_FAILED"
+        ]
+      }
+    },
+    "swNav": {
+      "pass": 10,
+      "fail": 0,
+      "redirects": 20,
+      "viewport": "1440x900"
+    }
+  },
+  "summary": {
+    "checksTotal": 20,
+    "pass": 17,
+    "fail": 3,
+    "p0": 0,
+    "p1": 4,
+    "p2": 3
+  },
+  "checks": [
+    {
+      "id": "chrome-smoke",
+      "name": "Chrome 冒烟：标题→新开一世→首卡→选项",
+      "ok": true,
+      "detail": "{\"steps\": {\"titleLoaded\": true, \"identityVisible\": true, \"firstCardVisible\": true, \"cardChoiceAccepted\": true}, \"pageErrors\": 0, \"consoleErrors\": 1, \"httpErrors\": 1}"
+    },
+    {
+      "id": "firefox-smoke",
+      "name": "Firefox 冒烟：标题→新开一世→首卡→选项",
+      "ok": true,
+      "detail": "{\"steps\": {\"titleLoaded\": true, \"identityVisible\": true, \"firstCardVisible\": true, \"cardChoiceAccepted\": true}, \"pageErrors\": 0, \"consoleErrors\": 0, \"httpErrors\": 1}"
+    },
+    {
+      "id": "edge-smoke",
+      "name": "Edge 冒烟",
+      "ok": false,
+      "detail": "Linux 环境未安装 Microsoft Edge（探测路径：无）"
+    },
+    {
+      "id": "safari-smoke",
+      "name": "Safari 冒烟",
+      "ok": false,
+      "detail": "Safari 仅随 macOS/iOS 提供；本机 Linux 无 Safari，无法做真 Safari 冒烟"
+    },
+    {
+      "id": "390-no-hscroll",
+      "name": "390×844 无横向滚动（全部页面）",
+      "ok": true,
+      "detail": "checked=15 overflow=[] panels=[]"
+    },
+    {
+      "id": "touch-44",
+      "name": "390×844 触控目标 ≥44px（全部页面）",
+      "ok": false,
+      "detail": "small={'title': 7, 'scenes-initial': 2, 'petal2d': 3, 'walk': 2, 'scenes-identity': 1} panels={'title-settings': 12, 'title-ledger': 7, 'title-legal': 12}"
+    },
+    {
+      "id": "kbd-title-tab",
+      "name": "键盘：标题页 Tab 覆盖全部可见交互元素",
+      "ok": true,
+      "detail": "reachable=19/19 missing=[]"
+    },
+    {
+      "id": "kbd-title-focus-visible",
+      "name": "键盘：标题页焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-settings",
+      "name": "键盘：设置面板 Enter 打开 / Esc 关闭",
+      "ok": true,
+      "detail": "open=True close=True"
+    },
+    {
+      "id": "kbd-scenes-enter",
+      "name": "键盘：标题页 Enter 进入新开一世",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "kbd-identity-tab",
+      "name": "键盘：身份层 Tab 覆盖",
+      "ok": true,
+      "detail": "reachable=3/3 unreachable=[]"
+    },
+    {
+      "id": "kbd-identity-focus-visible",
+      "name": "键盘：身份层焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-identity-flow",
+      "name": "键盘：身份层可选性别/输入名字/启航",
+      "ok": true,
+      "detail": "gender=True name=True go=True"
+    },
+    {
+      "id": "kbd-firstcard-tab",
+      "name": "键盘：首卡 Tab 覆盖",
+      "ok": true,
+      "detail": "reachable=4/4 unreachable=[]"
+    },
+    {
+      "id": "kbd-firstcard-focus-visible",
+      "name": "键盘：首卡焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-firstcard-choice",
+      "name": "键盘：首卡选项 Enter 可选",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "offline-sw-first-screen",
+      "name": "离线 SW 首屏（标题页，Chrome 真断网）",
+      "ok": true,
+      "detail": "{\"sw\": {\"ready\": true, \"keys\": [\"lingxu-shell-v4\"], \"entries\": 37, \"hasPages\": {\"/index.html\": true, \"/scenes.html\": true, \"/shijing.html\": true, \"/yujian.html\": true, \"/dungeon.html\": true, \"/backhill.html\": true}, \"hasKeyImage\": true, \"controller\": true}, \"title\": {\"ok\": true, \"menu\": true, \"art\": {\"complete\": true, \"w\": 1440, \"h\": 810}, \"consoleErrors\": 5, \"uncaught\": 0, \"failedRequests\": 5, \"failedUrls\": [\"/assets/video/intro-a-poster.jpg\", \"/assets/gate-lite-CvrmtZB1.webp\", \"/assets/voice/bgm/theme-title-01.ogg\", \"/assets/scenes/resp/keyart-v3-c-1600.webp\", \"/assets/scenes/resp/forest-v3-1440.jpg\"]}, \"note\": \"首屏主视觉与主菜单可用；5 个非关键资源失败记 P2\"}"
+    },
+    {
+      "id": "offline-sw-cold-first-screen",
+      "name": "离线 SW 冷启动新页首屏（Chrome 真断网）",
+      "ok": true,
+      "detail": "{\"ok\": true, \"title\": \"灵墟 · 仙途\", \"menu\": true, \"menuVisible\": true, \"art\": {\"complete\": true, \"w\": 1440, \"h\": 810}, \"swController\": true, \"consoleErrors\": 1, \"errorSamples\": [\"Failed to load resource: net::ERR_FAILED\"]}"
+    },
+    {
+      "id": "offline-sw-nav",
+      "name": "SW 导航回归（test-sw-nav）",
+      "ok": true,
+      "detail": "pass=10 fail=0 redirects=20 viewport=1440x900"
+    },
+    {
+      "id": "offline-subpages",
+      "name": "离线核心子页（后山/云游/场景）",
+      "ok": true,
+      "detail": "{\"shijing\": {\"ok\": true, \"consoleErrors\": 0, \"failedRequests\": 0}, \"yujian\": {\"ok\": true, \"consoleErrors\": 0, \"failedRequests\": 0}, \"scenes\": {\"ok\": true, \"consoleErrors\": 8, \"failedRequests\": 8, \"failedUrls\": [\"/shijing.html\", \"/abyss.html\", \"/dungeon.html\", \"/petal2d.html\", \"/assets/npc/w7/aheng-jing.png\", \"/assets/hero/hero_face.png\", \"/assets/scenes/resp/gate-v3-1440.jpg\", \"/assets/scenes/gate.jpg\"]}, \"note\": \"scenes 离线可进入但 8 个资源失败记 P2\"}"
+    }
+  ],
+  "issues": [
+    {
+      "id": "G4-P1-1",
+      "severity": "P1",
+      "owner": "G4 / lead（环境）",
+      "title": "Edge / Safari 真机冒烟未完成（Linux 环境缺口）",
+      "detail": "本机 Linux 无 Microsoft Edge / Safari；Playwright WebKit 26.5 已下载但缺 libevent-2.1.so.7、libgstgl-1.0.so.0 等 6 个系统库无法启动。Chrome 157 与 Firefox 151 冒烟均 PASS；未把 Chromium 结果冒充 Edge/Safari。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → browsers.edge / browsers.safari / browsers.webkit"
+    },
+    {
+      "id": "G4-P1-2",
+      "severity": "P1",
+      "owner": "W7-A3（标题页）/ W7-B7（390 移动端）/ K-20R（合规横幅）",
+      "title": "标题页与面板触控目标 <44px（17 个元素）",
+      "detail": "标题页 7 个：底部合规 5 个高 40px（适龄提示 59×40、健康游戏忠告 59.3×40、用户协议 39.5×40、隐私政策 39.5×40、第三方授权 49.4×40），健康忠告「查看」36.6×40、关闭 36×36。设置面板 5 个按钮高 40px（适龄 12+ 70.3×40、健康忠告 69.7×40、用户协议 69.7×40、隐私政策 69.7×40、第三方授权 82.1×40）。合规面板 5 个 tab 高 40px（前 4 个 75.8×40、第三方授权 89.2×40）。主菜单/主按钮均 ≥44px（menu-new 高 66、副菜单高 44）。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → mobile390.pages.title / panels.title-settings / panels.title-legal；screenshots/390-title*.png"
+    },
+    {
+      "id": "G4-P1-3",
+      "severity": "P1",
+      "owner": "F-05 / A-16（首小时引导）+ K-04 / W7-A2（首局身份层）+ W7-B7（390 移动端）",
+      "title": "首局新手引导与身份层触控目标 <44px（3 个元素）",
+      "detail": "390×844：scenes 初始 hg-x 28×28、hg-ok 68×36；身份层 fr-name 输入框 190×40。首卡选项 4 个均 ≥44px。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → mobile390.pages[\"scenes-initial\"] / [\"scenes-identity\"]；screenshots/390-scenes-initial.png / 390-scenes-identity.png"
+    },
+    {
+      "id": "G4-P1-4",
+      "severity": "P1",
+      "owner": "W7-B7（390 移动端适配）/ petal2d 维护",
+      "title": "风回原 petal2d 在 390 下 HUD 整体缩放，触控目标仅 13–14px 高（3 个元素）",
+      "detail": "petal2d 使用 1280×720 逻辑舞台按视口缩放（390×844 下约 0.3047）：btn-start 49.8×14、btn-calm 47.7×14、btn-journal-start 21.1×13.4。无横向滚动，但触控高度远低于 44px。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → mobile390.pages.petal2d；screenshots/390-petal2d.png"
+    },
+    {
+      "id": "G4-P2-1",
+      "severity": "P2",
+      "owner": "K-19S / A-18F（SW 预缓存清单）+ W7-A3（三帧）+ W7-C1/C2（音频）+ W7-B2/B3（图片）",
+      "title": "离线首屏可用但非关键资源未预缓存，产生 console error（title 5 / scenes 8）",
+      "detail": "title 离线失败：/assets/video/intro-a-poster.jpg、/assets/gate-lite-CvrmtZB1.webp、/assets/voice/bgm/theme-title-01.ogg、/assets/scenes/resp/keyart-v3-c-1600.webp、/assets/scenes/resp/forest-v3-1440.jpg。scenes 离线失败：/shijing.html、/abyss.html、/dungeon.html、/petal2d.html、/assets/npc/w7/aheng-jing.png、/assets/hero/hero_face.png、/assets/scenes/resp/gate-v3-1440.jpg、/assets/scenes/gate.jpg。首屏主视觉 keyart-v3-a 已缓存（1440×810）且主菜单可用，离线首屏判定 PASS。",
+      "evidence": "docs/review/w7/G4/gates/offline-check-k14.json；offline-first-screen.json；screenshots/offline-title-cold-1440.png"
+    },
+    {
+      "id": "G4-P2-2",
+      "severity": "P2",
+      "owner": "W7-A1 / W7-A2 或资源包（待 lead 定）",
+      "title": "冒烟/离线存在既有 404：/assets/video/intro-a-poster.jpg",
+      "detail": "Chrome/Firefox 冒烟 httpErrors=1，均为该文件；本地 dist 中不存在（大视频/海报未入库）。非 G4 改动引入，需确认是否补图或预缓存。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → browsers.chrome.smoke.logs / browsers.firefox.smoke.logs"
+    },
+    {
+      "id": "G4-P2-3",
+      "severity": "P2",
+      "owner": "walk 维护（开发/调试页，非主流程）",
+      "title": "walk.html 2 个链接触控目标 <44px",
+      "detail": "390×844：高清版 36.3×13、打开静态全景版 84×17。属开发/调试页，不作为玩家主流程阻断。",
+      "evidence": "docs/review/w7/G4/g4-audit.json → mobile390.pages.walk"
+    }
+  ]
+}
