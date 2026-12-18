@@ -1,4 +1,12 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 1.0-rc 现状 + W7 派单「眼前一亮」（2026-12-18 17:05，lead）
+
+- **1.0-rc 代码**：`lingxu/integration@2d1fa4f`（W6-01..21 + 1.0-rc 闭环；团队沙箱包 20,686,955 B / sha256 `78678b51…`，`release:check` 39/39，`test-fates` 87/0，干净目录发布演练 exit 0）。**公开站此前仍 0.4.0**（`index-CKLlvKrh.js`）、发布树仍 `efbdd46`——**1.0-rc 上线、发布树重建、L-02 台账重生成是 lead 本轮待办**（SSH 大包 fetch 反复卡顿，正在处理；完成即回执）。
+- **拍板 R-18-08**（`docs/handoff/RULINGS_2026-12-18.md`）：文本 **322,508 字**（约 32 万，不再凑 324,488）；纯读对外用**实读口径 ~64 分**（同时披露 raw 59）；1.0-rc 接受 280 世 **11/12 + `out` 定向测试 PASS**，1.0 正式版必须 12/12（W7-E2 修）；`metrics:gate` 按此重算。
+- **W7 派单**：`docs/handoff/DISPATCH_W7_BRILLIANT.md` —— **46 卡 / 7 轨**（A 开场 7 · B 美术 8 · C 声音 5 · D 玩法 7 · E 名场面 7 · F 传播 7 · G 工程 5）；波 1（24h，18 卡）先做「开场/主视觉/音乐/名场面/手感」；波 2（+24–48h，22 卡）；波 3（+48–72h，5 卡）；§7 可直接转发话术；§1 质量判断（7.5/10 扎实 → 9/10 眼前一亮的六件事）。
+- W6 已并入：W6-01..21（含 W6-15 素材/去 BGM、W6-17 终审、W6-18/19/21 修复、W6-20 复验、W6-16 试玩包、W6-14 用户待填清单）。`docs/handoff/W6/USER-TO-FILL.md` 为用户待填总表（主体信息/定价/试玩名单/Steam/AI 回执）。
+- 用户侧仍待：**真人试玩 5 人**（唯一不可替代）；Steam 主体/定价/语言/发行日；`src/legal-config.js` 主体信息；AI 生成披露回执；生图素材（已恢复，用户/团队按 B1–B3 出）；主题曲/授权确认。
+
 ## 0.4.0 上线（Demo 候选）+ 第六轮派单「1.0-rc 收口」（2026-12-18 09:05，lead）
 
 - **0.4.0 已上线**：`https://xiuxian1-a10.pages.dev` 标题 v0.4.0，`index-CKLlvKrh.js` / `index-C8bpnKBU.css`；`/scenes.js` sha1 首 10 位 `2a5b840b2e` = 本地 dist；`/shijing.js` `712fa55886`、`/yujian.js` `ac55852aa9`；源 `main`/`assist` = **`d73fd8c`**（合并提交 `f2d84ea` 解 3 处冲突：`index.html` 取 theirs + 版本号改由 `legal-config` 读 package.json；`P-20` 取 theirs；`publish.sh` 合并 K-16 `scenes/*.png` 跳过与 `*-v3.png`/`keyart-v3-*.png` 排除）；发布树 `efbdd46`。
