@@ -151,5 +151,6 @@ node scripts/test-sw-nav.mjs      : PASS 10 · FAIL 0
 ## 6. 交付与推送记录
 
 - 分支：`deliver/W7-B7`（基线 `lingxu/integration@d769fbb`）
-- 代码 / 证据提交：见下方补登
-- 推送：见下方补登（token 仅经临时 `GIT_ASKPASS` 进程环境变量传入，未写入任何文件 / 报告 / `.git/config`，脚本用后即删）
+- 代码 / 证据提交：`cb11670`（`feat(W7-B7): 移动端 390 全套适配（触控≥44px / 字号≥12px / 云游横屏提示）`）；报告补登提交见其后一笔。
+- 推送：`git push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-B7:refs/heads/deliver/W7-B7` **成功**（无 403）；`ls-remote`：`deliver/W7-B7 = cb11670acc8a8729fb40e9375d109a4f8c823cd2`、`lingxu/integration = d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382`（未变）、`main = 60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未变）；未 push `lingxu/integration` / `main`，未 force。token 仅经临时 `GIT_ASKPASS` 进程环境变量传入，未写入任何文件 / 报告 / `.git/config`，脚本用后即删。
+- 回执日志：`docs/review/w7/B7/gates/push-ls-remote.log`。
