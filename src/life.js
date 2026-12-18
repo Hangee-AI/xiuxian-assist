@@ -102,6 +102,9 @@ import {
   duelWinChance as cardDuelWinChance, duelIntentView as cardDuelIntentView,
 } from './duel_cards.js';
 import {
+  createDuelV2, duelV2Actions, duelV2Choose, duelV2IntentView,
+} from './duel_v2.js';
+import {
   GOALS,
   GOAL_PICK,
   GOAL_CARDS,
@@ -1971,13 +1974,21 @@ export function startDuel(state, keyOrDef, opts = {}) {
   const trigger = opts.trigger
     || (keyStr && DUEL_TRIGGER_POOLS[keyStr] ? keyStr : '')
     || def.trigger || def.kind || 'manual';
-  const duel = createCardDuel(profile, def, {
-    trigger,
-    title: opts.title,
-    text: opts.text,
-    maxRounds: opts.maxRounds,
-    opponentId: def.id,
-  });
+  const useV2 = opts.mode === 'v2' || opts.v2 === true;
+  const duel = useV2
+    ? createDuelV2(profile, def, {
+      trigger,
+      title: opts.title,
+      text: opts.text,
+      opponentId: def.id,
+    })
+    : createCardDuel(profile, def, {
+      trigger,
+      title: opts.title,
+      text: opts.text,
+      maxRounds: opts.maxRounds,
+      opponentId: def.id,
+    });
   // G-05 命格：攻伐 / 暴击按命格改；把命格标在 duel 上，浮层与测试都看得见
   const badge = fates.duelBadge(state);
   if (badge) {
@@ -1990,13 +2001,15 @@ export function startDuel(state, keyOrDef, opts = {}) {
   return duel;
 }
 
-export const duelActions = (duel) => cardDuelActions(duel);
+export const duelActions = (duel) => (duel && duel.v === 2 ? duelV2Actions(duel) : cardDuelActions(duel));
 export const duelWinChance = (duel) => cardDuelWinChance(duel);
-export const duelIntentView = (duel) => cardDuelIntentView(duel);
+export const duelIntentView = (duel) => (duel && duel.v === 2 ? duelV2IntentView(duel) : cardDuelIntentView(duel));
 
 /** 出一式。只改 duel 对象，不碰 state；符/丹的消耗记在 duel.player 上，收场时一次扣清。 */
 export function duelStep(state, duel, actionId, opts = {}) {
-  return cardDuelChoose(duel, actionId, opts.rng || Math.random);
+  return duel && duel.v === 2
+    ? duelV2Choose(duel, actionId, opts.rng || Math.random)
+    : cardDuelChoose(duel, actionId, opts.rng || Math.random);
 }
 
 function consumeDuelResource(state, kind, n) {
@@ -2257,14 +2270,16 @@ export function duelSettleCard(state, duel, meta = {}) {
 }
 
 /** 年度行动里的斗法触发：先看这一项行动有没有专属场合，没到专属场合就按「十年一问」的节拍补。
- *  返回 { trigger, opponentId, title, text }，由 UI 在行动结算后打开斗法；不直接改档。 */
-export function duelOfferForAction(state, actionId, optionId = '') {
+ *  返回 { trigger, opponentId, title, text }，由 UI 在行动结算后打开斗法；不直接改档。
+ *  opts.mode === 'v2' 时走斗法 2.0 口径：首世 17–19 岁可遇（旧默认路径不变）。 */
+export function duelOfferForAction(state, actionId, optionId = '', opts = {}) {
+  const v2 = opts.mode === 'v2' || opts.v2 === true;
   const l = ensure(state);
-  if (l.year < 19) return null;
+  if (l.year < (v2 ? 17 : 19)) return null;
   const last = Number(l.duel && l.duel.lastAt) || 0;
   if (last && l.year - last < 4) return null;
   const first = !l.duel || !(l.duel.runs > 0);
-  const cadence = first ? l.year >= 20 : l.year - last >= 10;
+  const cadence = first ? l.year >= (v2 ? 17 : 20) : l.year - last >= 10;
   const make = (trigger, opponentId, title, text) => {
     const def = duelOpponentFor(state, opponentId);
     const tt = DUEL_TRIGGER_TEXT[trigger] || {};
@@ -2274,6 +2289,7 @@ export function duelOfferForAction(state, actionId, optionId = '') {
       name: def.name,
       title: title || tt.title || def.name,
       text: text || tt.text || def.taunt || '',
+      ...(v2 ? { mode: 'v2' } : {}),
     };
   };
   const roll = (chance) => cadence || Math.random() < chance;
@@ -13016,7 +13032,7 @@ export function resolveAction(state, actionId, optionId, opts = {}) {
     dead: false, check: check || null,
   };
   if (!opts.noDuel && !isDead(state)) {
-    const offer = duelOfferForAction(state, actionId, optionId);
+    const offer = duelOfferForAction(state, actionId, optionId, opts);
     if (offer) res.duel = offer;
   }
   return res;
