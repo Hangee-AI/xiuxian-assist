@@ -1,0 +1,125 @@
+{
+  "back": {
+    "file": "before/before-back-390x844.png",
+    "scene": "back",
+    "loadMs": 6246,
+    "quality": "high",
+    "render": {
+      "calls": 299,
+      "triangles": 20632,
+      "geometries": 299,
+      "textures": 20
+    },
+    "pointsOn": 2,
+    "player": {
+      "x": 0.6,
+      "z": 16,
+      "y": -0.12,
+      "yaw": 0.03,
+      "pitch": 0.11
+    },
+    "frame_ms": null,
+    "frame_deltas_ms": []
+  },
+  "abyss": {
+    "file": "before/before-abyss-390x844.png",
+    "scene": "abyss",
+    "loadMs": 6246,
+    "quality": "high",
+    "render": {
+      "calls": 186,
+      "triangles": 31460,
+      "geometries": 176,
+      "textures": 18
+    },
+    "pointsOn": 2,
+    "player": {
+      "x": 0.5,
+      "z": 12.9,
+      "y": 1.68,
+      "yaw": 0.03,
+      "pitch": 0.05
+    },
+    "frame_ms": null,
+    "frame_deltas_ms": []
+  },
+  "grove": {
+    "file": "before/before-grove-390x844.png",
+    "scene": "grove",
+    "loadMs": 6246,
+    "quality": "high",
+    "render": {
+      "calls": 197,
+      "triangles": 20554,
+      "geometries": 183,
+      "textures": 20
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.5,
+      "z": 11.6,
+      "y": 1.68,
+      "yaw": 0.03,
+      "pitch": 0.04
+    },
+    "frame_ms": null,
+    "frame_deltas_ms": []
+  },
+  "burn": {
+    "file": "before/before-burn-390x844.png",
+    "scene": "burn",
+    "loadMs": 6246,
+    "quality": "high",
+    "render": {
+      "calls": 168,
+      "triangles": 11034,
+      "geometries": 174,
+      "textures": 22
+    },
+    "pointsOn": 1,
+    "player": {
+      "x": 0.4,
+      "z": 10.8,
+      "y": 1.68,
+      "yaw": -0.04,
+      "pitch": 0.09
+    },
+    "frame_ms": null,
+    "frame_deltas_ms": []
+  },
+  "deep": {
+    "file": "before/before-deep-390x844.png",
+    "scene": "deep",
+    "loadMs": 6246,
+    "quality": "high",
+    "render": {
+      "calls": 194,
+      "triangles": 15784,
+      "geometries": 152,
+      "textures": 25
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.4,
+      "z": 11.6,
+      "y": 1.68,
+      "yaw": 0.02,
+      "pitch": 0.06
+    },
+    "frame_ms": null,
+    "frame_deltas_ms": []
+  },
+  "_meta": {
+    "tag": "before",
+    "viewport": [
+      390,
+      844
+    ],
+    "url": "http://127.0.0.1:5191/shijing.html?q=high",
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "elapsed_s": 72.4
+  }
+}
