@@ -1,4 +1,11 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 1.0-rc 上线（v1.0.0-rc.1）+ 第七轮派单「眼前一亮」（2026-12-18 17:20，lead）
+
+- **1.0-rc 已上线**：`https://xiuxian1-a10.pages.dev` 标题 `v1.0.0-rc.1`，`index-zR0I_6LY.js` / `index-C8bpnKBU.css`；`/scenes.js` 1,740,337B（sha1 `d3b60f4370`）；`/shijing.js` 1,545,581B；`/yujian.js` 661,141B；发布树 `2a80d3d`（`efbdd46..2a80d3d`）；源 `assist`：`7d3f583a`（合入 LX-19..22 = W6 收口：W6-17 三 P0 修复、发布日套件、1.0-rc 包）→ `84c29150`（package.json 1.0.0-rc.1）→ `22609636`（回执）→ `1dc7b0d8`（LX-19..22 docs 回放）。
+- **R-18-08 口径（lead 签字，已写入 `RULINGS_2026-12-18.md`）**：字数 **322,508**（约 32 万字；不再凑 324,488）；纯读对外用**实读 64 分**（同时披露 raw 59）；结局 1.0-rc 接受 `280 世 11/12 + out 定向测试 PASS`，**1.0 必须 12/12**（W7-E2 修）。R-18-06 数字沿用：687 / 265 / 44 / 42 / 46 / 54 / 190。
+- **W6 收口实际**：`test-fates` 87/0、`test-endings` 99/0、`test-first-hour` 88/0/1、`release:check` 39 项全过；发布树 11 个未授权音频已清、endings 8 张在树内；1.0-rc 包 20,686,955 B `sha256 78678b51…`（152 文件）；`metrics:gate` 22/25 为口径项（见 R-18-08）。W6-17/20 报告仅在 `deliver/W6-17`/`deliver/W6-20` 分支，未入 integration docs。
+- **第七轮派单**：`docs/handoff/DISPATCH_W7_BRILLIANT.md`（**46 张、7 轨**：V 视觉/开场 · M 声音 · P 玩法 · C 内容 · R 发行/试玩 · L 合规 · G 打磨；批次/验收/话术见文）。目标：1.0 前把「第一眼/第一分钟/前 30 分钟」做出眼前一亮；用户侧待办见 §8。
+
 ## 0.4.0 上线（Demo 候选）+ 第六轮派单「1.0-rc 收口」（2026-12-18 09:05，lead）
 
 - **0.4.0 已上线**：`https://xiuxian1-a10.pages.dev` 标题 v0.4.0，`index-CKLlvKrh.js` / `index-C8bpnKBU.css`；`/scenes.js` sha1 首 10 位 `2a5b840b2e` = 本地 dist；`/shijing.js` `712fa55886`、`/yujian.js` `ac55852aa9`；源 `main`/`assist` = **`d73fd8c`**（合并提交 `f2d84ea` 解 3 处冲突：`index.html` 取 theirs + 版本号改由 `legal-config` 读 package.json；`P-20` 取 theirs；`publish.sh` 合并 K-16 `scenes/*.png` 跳过与 `*-v3.png`/`keyart-v3-*.png` 排除）；发布树 `efbdd46`。
