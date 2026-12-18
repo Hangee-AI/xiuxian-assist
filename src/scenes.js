@@ -24,6 +24,9 @@
 /* W7-C3（2026-12-18）：关键音效接线——回响 echo / 账本结算 ledger_settle / 图鉴开启 codex_open /
  * 落笔 brush_write / 结局钟 ending_bell / 剑鸣 sword_ring / 人物说话 talk_tick；
  * 同一事件只保留一条主音效（面板重绘不重播 open、事件选项不叠 card_pick、破境/渡劫/落印不重复）。 */
+/* W7-C5（2026-12-19）：声音走查修复——斗法收场音 victory/defeat/flee 加 force，避免被同拍出招音
+ * 的 110ms 节流吞掉；制符成功统一走 alchemy_done（−16 LUFS 文件优先，缺失回退合成）。
+ * 不改路由、存档 key 与数值。 */
 /* 灵墟 · 图集版（2.5D）：一张 AI 场景图 + 视差 + 热点 + 2D 小游戏
  * 没有 three.js、没有点云，纯 DOM + CSS，加载快、画面稳、不晕。
  *
@@ -2556,7 +2559,7 @@ function openCardDuel(opts = {}) {
           const settle = life.duelSettleCard(state, duel, settleMeta);
           applyCardDuelHp(duel);
           cardDuelCtx.settle = settle;
-          sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee');
+          sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee', true);
           save();
           syncHud();
           renderCardDuel(duel, settle, hit);
@@ -5698,7 +5701,7 @@ function alchCommit() {
   alchReopen(line);
   alchLater(() => {
     if (ALCH.stage !== 'firing') return;
-    sfx(res.success ? (line === 'fu' ? 'fu_done' : 'alchemy_done') : 'alchemy_boom', true);
+    sfx(res.success ? 'alchemy_done' : 'alchemy_boom', true);
     alchBeat('result');
     ALCH.stage = 'result';
     if (panelRoot.classList.contains('open') && (panelRoot.dataset.pid === 'alchemy' || panelRoot.dataset.pid === 'fu')) alchReopen(line);

@@ -5,25 +5,29 @@
 > 版本：**v0.4.0**；**W6-15 复核 + W6-07 实测更新：2026-12-18（见下文与 §8）**。
 > 上游事实：`docs/art/LICENSE_LEDGER_H07.md`、`docs/art/LICENSE_VERIFY.md`、`assets/CREDITS.md`、`src/bgm.js`、`src/audio.js`、P-24 授权台账。
 > 性质：只写文档；不执行构建/发布。
+>
+> **W7-C5 现状同步（2026-12-19，优先于下文旧口径）**：仓库包内音频已不是 0 文件——`public/assets/voice/bgm/` 有 **5 首 Ogg**（`theme-title-01.ogg` 72.0 s 主题曲 + `bgm-{gate,main,backhill,tribulation}-01.ogg` 96/104/100/112 s 循环，全部项目原创程序化合成、L-02 `CLEAR`），`public/assets/voice/sfx/` 有 **24 条 `sfx-*.ogg`**（W7-C3，−16 LUFS）+ `chest_open.mp3`（CC0 1.0）；合计 **30 文件 / 7,948,796 B**。接线现状：标题页由 `src/title-theme.js` 播《入墟》（72 s 无缝循环）；主游戏/山门/后山/渡劫·结局由 `src/bgm.js` 的 `TRACKS` 按场景切（`scenes.js` / `pano.js` / `backhill/main.js` / `shijing.js`），`playEnding()` 切渡劫曲收束；首次手势解锁、循环用 `AudioBufferSourceNode.loopStart/loopEnd`、音量/静音走 `audio-bus.js`（music ×0.85），文件缺失/解码失败回退 `startSynth()` 古琴。`node scripts/verify-rights-ledger.mjs` = **651/651 · 100.00%**（音频条目全 `CLEAR`/CC0；88 条 BLOCKED 是 B1/B2/B3 图片）。云游（`yujian.html`）无文件 BGM（仅 W7-C3 文件音效 + 程序化环境声）；心渊仍程序化；旧 8 首遗留 BGM 只在旧发布树/线上，仓库包 0 命中（lead 重建发布树时处置）。**下文 §0/§3/§4/§5/§7/§9 已按现状同步；§1/§2 是 W5 历史规划存档，仅供追溯。**
 
-> **W6-15 复核更新（2026-12-18）**：仓库 `public/assets/voice/bgm/` 仍为 0；但发布树 `efbdd46` / 线上 `https://xiuxian1-a10.pages.dev` **实际有 8 首遗留 BGM（bgm-1..6 + battle + ending，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + `intro-a-full/b-full`**，全部 HTTP 200。来源为旧版剪映导出件/未知（不是 L-02 的 4 首 Purple Planet 46s 片段），无商用凭证 → **P0**。发行前必须由 lead 从发布树删除并重建发布，或由用户补授权；不得把现有遗留曲写成可用 BGM。详见 `L-02-rights-ledger.md §12`、`docs/handoff/REPORT_W6-15.md`。
+> **W6-15 复核更新（2026-12-18，历史快照；W7-C5 现状见顶部同步）**：当时仓库 `public/assets/voice/bgm/` 为 0；但发布树 `efbdd46` / 线上 `https://xiuxian1-a10.pages.dev` **实际有 8 首遗留 BGM（bgm-1..6 + battle + ending，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + `intro-a-full/b-full`**，全部 HTTP 200。来源为旧版剪映导出件/未知（不是 L-02 的 4 首 Purple Planet 46s 片段），无商用凭证 → **P0**。发行前必须由 lead 从发布树删除并重建发布，或由用户补授权；不得把现有遗留曲写成可用 BGM。详见 `L-02-rights-ledger.md §12`、`docs/handoff/REPORT_W6-15.md`。
 
 ---
 
 ## 0. 当前音频现状（先看事实）
 
-| 项 | 当前集成包 v0.4.0 事实 | 依据 |
+| 项 | 当前集成包事实（2026-12-19，`lingxu/integration@d769fbb`） | 依据 |
 |---|---|---|
-| BGM 文件数 | **仓库 0；发布树/线上 8（P0 遗留）** | 仓库 `public/assets/voice/bgm/` 无文件；发布树 `efbdd46` 有 8 首遗留（11.12 MiB，全部 200），见 L-02 §12 |
-| 已移除的 4 首 BGM | `bgm-1..4`（Purple Planet / Geoff Harvey，Eastern Horizons 专辑）**已从包内移除**，仅留台账记录 | `docs/art/LICENSE_VERIFY.md` §1；`LICENSE_LEDGER_H07.md` §2 |
-| 移除原因 | FMA 曲目页标 CC BY 4.0，但权利人自站 `/licences` 要求售卖游戏购买 Standard 授权（`/using-our-music` 免费范围限 ≤5,000 份数字分发），授权口径冲突 | 同上 |
-| 回退行为 | `src/bgm.js` 在 `bgm-1..6` 缺失时回退到 WebAudio 现场合成古琴；功能可用 | `src/bgm.js` |
-| 已入库音效 | `public/assets/voice/sfx/chest_open.mp3`（CC0 1.0，Oiboo，OpenGameArt） | P-24 §1 |
-| 程序化音效 | `src/audio.js`（界面/行动/剑击/落药/渡劫雷声/翻页等，WebAudio 合成）；后山/秘境/云游另有现场合成环境声 | `src/audio.js`、`src/shijing/audio.js`、`src/yujian/fx.js` |
-| 旧版剪映导出 BGM | **仓库包内 0；发布树/线上仍有 8 首（P0）**；历史来源凭证缺失，必须下线/补授权，不得对外称可商用 | P-24 §2；L-02 §12 |
-| 运行时 AI | 无；游戏内不调用任何模型 | P-02 §4-Q7 / P-04 §2 |
+| BGM 文件数（仓库包） | **5 首 Ogg**：主题曲 `theme-title-01.ogg`（72.0 s，1,010,858 B，q5） + `bgm-gate-01.ogg`（96 s 循环 / 100 s 文件，1,588,408 B） + `bgm-main-01.ogg`（104 s / 108 s，1,718,545 B） + `bgm-backhill-01.ogg`（100 s / 104 s，1,509,024 B） + `bgm-tribulation-01.ogg`（112 s / 116 s，1,846,533 B） | `public/assets/voice/bgm/`；`L-02-rights-ledger.md §16/§17`；`docs/review/w7/C1/C2/` |
+| 文件型 SFX | **24 条 `sfx-*.ogg`**（W7-C3，Ogg q4 / 44.1 kHz / 单声道，−16.1 ~ −15.9 LUFS，5,669–16,536 B）+ `chest_open.mp3`（CC0 1.0，31,077 B） | `public/assets/voice/sfx/`；`L-03-sfx-list.md §0.2`；`docs/review/w7/C3/` |
+| 音频合计 | **30 文件 / 7,948,796 B**（L-02 内全部 `CLEAR`/CC0；台账总计 651 条 = CLEAR 563 + BLOCKED 88（图片 88）） | `node scripts/verify-rights-ledger.mjs` |
+| 已移除的 4 首 BGM | `bgm-1..4`（Purple Planet / Geoff Harvey，Eastern Horizons 专辑）**已从包内移除**，仅留台账 `record_only` 记录 | `docs/art/LICENSE_VERIFY.md` §1；L-02 `record_only` |
+| 移除原因 | FMA 曲目页标 CC BY 4.0，但权利人自站 `/licences` 要求售卖游戏购买 Standard 授权；授权口径冲突 | 同上 |
+| 当前回退行为 | 文件在则播文件（`bgm.js` / `title-theme.js` / `audio.js` `FILE_SFX` / `yujian/fx.js`）；文件缺失/解码失败回退 `startSynth()` 古琴或 `SOUND` 合成配方；`audio.js` 钝化到「不报错、不哑掉交互」 | `src/bgm.js`、`src/title-theme.js`、`src/audio.js`、`src/yujian/fx.js` |
+| 已入库音效 | 24 条 W7-C3 文件音 + `chest_open.mp3`（CC0 1.0，Oiboo，OpenGameArt） | L-02 §16；`L-03-sfx-list.md` |
+| 程序化音效/环境 | `src/audio.js` 55 条 `SOUND` + 9 条 `combatSfx`（合成回退/非文件键）；云游 `src/yujian/fx.js`、后山五景 `src/shijing/audio.js`、心渊/秘境/风回原页面私有合成 | `L-03-sfx-list.md` |
+| 旧版剪映导出 BGM | **仓库包内 0；旧发布树/线上仍有 8 首遗留（P0，见 §8 历史快照）**；lead 重建发布树时移除，不得对外称可商用 | P-24 §2；L-02 §12 |
+| 运行时 AI | 无；游戏内不调用任何模型；BGM/SFX 为脚本程序化合成（`scripts/make-theme-w7c1.py` / `make-bgm-w7c2.py` / `make-sfx-w7c3.py`） | P-02 §4-Q7 / P-04 §2 |
 
-**红线**：本文规划的 10 段新曲全部为「新曲 · 来源待确认」，未采购/生成/落凭证前不得写成已授权、可商用；不把已移除的 4 首 BGM 列入在包素材或回退表。
+**红线**：不再把 W5 的 10 段规划写成「已交付」；当前以包内 5 首 BGM + 24 条 SFX 的事实为准。未落凭证的新素材仍不得进包；旧剪映遗留曲/未授权音频不得回流发行包。标题页现有文件 BGM（《入墟》），不再写「标题页无文件 BGM」，见 `docs/review/w7/C5/`。
 
 ---
 
@@ -101,59 +105,56 @@
 
 ---
 
-## 3. 接入映射（代码与页面）
+## 3. 接入映射（代码与页面，W7-C5 现状）
 
-| 目标场景 | 当前代码 / 现状（v0.4.0） | 规划曲目 | 接线方式 | 状态 |
+| 目标场景 | 当前代码 / 现状 | 曲目 | 接线方式 | 状态 |
 |---|---|---|---|---|
-| 标题页 | `index.html` 当前无文件 BGM；首次手势前不播 | `bgm-title`（P1）或静默 | 后续代码卡接入；视频 `muted` | 待接（P1） |
-| 山门 / 第 1 章 | `src/bgm.js` 随机曲库（`bgm-1..6` 文件缺失 → 古琴回退） | `bgm-gate` | `src/bgm.js` `TRACKS` / 章节映射 | 待接（P0） |
-| 内门 / 第二章 | 同上 | `bgm-inner` | 章节映射 | 待接（P0） |
-| 山底 / 第三章 | 同上；后山/秘境可复用 | `bgm-foot` | 章节映射 | 待接（P0） |
-| 井口 / 第四章 | 同上 | `bgm-well` | 章节映射 | 待接（P0） |
-| 斗法 / 试炼 | 当前 `battle.mp3` 缺失；`setMode` 可切模式 | `bgm-battle` | `src/bgm.js` `setMode('battle')` | 待接（P0） |
-| 渡劫台 | 当前随机/静默 + 程序雷声 | `bgm-trial` | 渡劫面板进入触达 | 待接（P0） |
-| 后山 / 秘境 | `src/shijing/audio.js` 程序化风声/磬；无文件 BGM | `bgm-secret` | 场景切换钩子叠加 | 待接（P0） |
-| 心渊 | 程序化环境声；无文件 BGM | `bgm-abyss`（P1） | 场景钩子 | 待接（P1） |
-| 大限 / 结局 | `bgm.playEnding()`；`ending.mp3` 缺失 | `bgm-ending` | 一次性播放；其余淡出让位 | 待接（P0） |
-| 云游 | `src/yujian/fx.js` 程序化音效/风声 | 不另配（环境声足够）或 `bgm-secret` 低音量 | 不抢主游戏口径 | 维持/待定 |
+| 标题页 | `index.html` + `src/main.js` 调 `startTitleTheme()`；首次手势解锁、72 s 无缝循环 | `theme-title-01.ogg`（《入墟》，W7-C1） | `src/title-theme.js`（WebAudio decode + `loop=true`） | **已接** |
+| 山门 / 第 1 章 | `panorama.html` / `src/pano.js` 首次手势起 `bgm.start({scene:'gate'})` | `bgm-gate-01.ogg` | `src/bgm.js` `TRACKS` / `panoBgmScene()`（后山/雾林→backhill、渡劫台→tribulation） | **已接**（W7-C2） |
+| 主游戏（舆图/事件/章节） | `scenes.html` / `src/scenes.js` 首次手势起 `kickBgm()`，默认 `main` | `bgm-main-01.ogg`（案上灯） | `src/bgm.js` `TRACKS` / `kickBgm()` | **已接**（W7-C2） |
+| 斗法 / 试炼 | 主游戏斗法使用 SFX（slash/duel_hit/victory/defeat 等）；BGM 保持主游戏曲；`setMode('battle')` 仍无调用点 | （`setMode('battle')` 映射第 4 首「渡劫」） | `bgm.setMode('battle')` 预留 | 未接 / 待定（见 C5 gaps） |
+| 渡劫台 / 大限 / 结局 | 进入渡劫面板 `bgm.setScene('tribulation')`；大限/离山 `bgm.playEnding()` 切渡劫曲收束循环 | `bgm-tribulation-01.ogg`（渡劫/结局） | `scenes.js` `openPanel('tribulation')` / `playEnding()`；`pano.js` 渡劫台映射 | **已接**（W7-C2） |
+| 后山 / 秘境 | `backhill.html`（`src/backhill/main.js`）与 `shijing.html`（`src/shijing.js`）首次手势起 `scene:'backhill'`；叠加程序化环境声/磬 | `bgm-backhill-01.ogg`（后山灯火） | `src/bgm.js` + `shijing/audio.js` | **已接**（W7-C2） |
+| 心渊 | 程序化环境声；无文件 BGM（`assets/music/tiyuan-01.mp3` 属旧发布树遗留，仓库包无） | 不另配（维持程序化） | 页面私有 | 维持现状 / 待定 |
+| 云游 | `src/yujian/fx.js` 五技能/拾取/见闻文件音 + 合成环境音；**无文件 BGM** | 未配 | 页面内 `Sound` | 缺口（C5 G-01） |
 | 剑狱附录 | 程序化音效；非本轮范围 | 不接 | 维持现状 | 不适用 |
 
-**现状核对**：`src/bgm.js` 的 `TRACKS = bgm-1..6`、`BATTLE='battle'`、`ENDING='ending'` 文件均缺失，实际走合成古琴回退；`public/assets/voice/sfx/chest_open.mp3` 在后山宝匣 `sfx('chest', true)` 播放（缺文件回退 `SOUND.chest`）。
+**现状核对**：`src/bgm.js` 的 `TRACKS = title/gate/main/backhill/tribulation` 文件均在包内（0 缺失）；标题页由 C1 `src/title-theme.js` 独立播《入墟》；`audio.js` `FILE_SFX` 映射 18 个键到 24 条文件中的对应文件（含 `chest_open.mp3`），其余键仍走 `SOUND` 合成配方；`src/yujian/fx.js` `SFX_FILES` 映射云游 8 个文件。`src/bgm.js` 保留 `startSynth()` 古琴回退。
 
 ---
 
-## 4. 音量 / 循环 / 文件规范
+## 4. 音量 / 循环 / 文件规范（按 W7-C1/C2/C3 落地口径更新）
 
-- **总线**：`src/audio-bus.js` 统一 `audioLevels()`（music/sfx/ambience 等）；`src/bgm.js` 用 `musicLevel() = music * 0.85`；新曲必须走同一 WebAudio 总线与增益淡入淡出，不直接操作 `element.volume` 规避静音/切换。
-- **格式**：MP3 112 kbps CBR（或同等级），44.1 kHz，立体声；单文件 ≤3 MB，曲库 ≤25 MB；统一响度约 −18 LUFS（待母带复核）。
-- **循环**：循环曲首尾在母带做 4 秒等功率交叉淡化，播放器按整文件循环（不靠 `ended` 硬重播）；循环点 `00:00.000 ↔ 文件末尾`；一次性曲（`bgm-ending`）4 秒起音、4 秒淡出。
-- **切换**：场景/章节切换 0.9 秒交叉淡出；大限时 `bgm-ending` 一次性抢占，其余 0.9 秒淡出让位，播完保持静默；同一年内不重复重播同一曲。
-- **设置**：音量档与静音跟随 `lingxu.settings.v1`；首次真实手势后起播（自动播放策略）；切后台暂停同一条音轨，回前台续播；无音频文件时不得报错。
-- **文件校验**：`node --check src/bgm.js`、`node --check src/audio.js`；`ffmpeg -v error -i <file> -f null -` 解码 0 错误；`sha256sum` 记入台账。
+- **总线**：`src/audio-bus.js` 统一 `audioLevels()`（`lingxu.settings.v1` + `lingxu.audio.v1`）；`src/bgm.js` / `src/title-theme.js` 用 `musicLevel() = music * 0.85`；文件音效走 `sfx` 通道；不直接操作 `element.volume` 规避静音/切换。
+- **格式（当前落地）**：BGM 为 Ogg Vorbis（主题曲 q5，4 首场景曲 q6，44.1 kHz 立体声）；SFX 为 Ogg Vorbis q4 / 44.1 kHz / 单声道（24 条，5,669–16,536 B）；`chest_open.mp3` CC0。单文件 ≤ 3 MB，BGM 5 首合计约 7.6 MB。
+- **响度**：主题曲实测 −17.9 LUFS；四首场景曲 −17.9 / −17.8 LUFS、真峰 ≤ −5.7 dBFS；24 条关键 SFX 统一 −16.1 ~ −15.9 LUFS、真峰 ≤ −1.3 dBTP、削波 0。
+- **循环**：主题曲 72 s 整文件循环；场景曲编码文件首尾各 2 s 环形 guard，`loopStart/loopEnd` 取整周期（见 `docs/review/w7/C2/loop-points.json`），`AudioBufferSourceNode.loop=true` + `loopStart/loopEnd`；接缝实测无爆音。
+- **切换**：`src/bgm.js` 场景切换 0.7–1.0 s 交叉淡入淡出；大限/离山 `playEnding()` 强制切第 4 首《渡劫》收束循环；同曲不重复重播；标题页 C1 使用独立解码/循环。
+- **设置**：音量/静音跟随 `lingxu.settings.v1` + `lingxu.audio.v1`；首次真实手势（pointerdown/mousedown/touchstart/keydown/click）解锁；切后台挂起/回前台续播；无音频文件/解码失败回退合成，不报错。
+- **文件校验**：`node --check src/bgm.js src/audio.js src/title-theme.js`；`ffmpeg -v error -i <file> -f null -` 解码 0 错误；`sha256sum` 记入 L-02 台账。
 
 ---
 
-## 5. 回退方案（现有可用音源复用表）
-
-> 当前包内**没有** BGM 文件；回退表只列当前实际可用/程序化的音源，不列已移除的 4 首 BGM，不列历史剪映曲。
+## 5. 回退方案（现有可用音源复用表，W7-C5 现状）
 
 | 层级 | 方案 | 具体音源 | 授权状态 | 何时用 |
 |---|---|---|---|---|
-| L1 | 新清权曲 | §1 的 10 段（采购/委托/合规 AI，凭证落盘 + P-24 A/B 裁决） | 待确认 | 发布正式版目标 |
-| L2 | 旧曲临时回退 | **无可用旧曲**（4 首已移除；旧剪映曲不在包内；均不得发布） | 不可用 | 不适用于公开发行 |
-| L3 | 程序化 / 自有回退 | ① `src/bgm.js` WebAudio 合成古琴（现网行为）；② `src/audio.js` 程序合成音效；③ `src/shijing/audio.js`、`src/yujian/fx.js` 程序化环境声；④ `public/assets/voice/sfx/chest_open.mp3`（CC0） | 自有代码 + CC0 | **当前版本默认回退** |
-| L4 | 静音 / 纯环境 | 关闭 BGM，只留程序化环境声与必要 SFX | 安全 | 出问题或用户关闭音乐时 |
+| L1 | 清权文件曲 | 包内 5 首 Ogg：`theme-title-01.ogg` + `bgm-{gate,main,backhill,tribulation}-01.ogg`（项目原创，L-02 CLEAR） | CLEAR | 当前默认（正常播放） |
+| L2 | 旧曲临时回退 | **无可用旧曲**（4 首 Purple Planet 已移除；旧剪映遗留仅在旧发布树待 lead 清理，不得回流） | 不可用 | 不适用 |
+| L3 | 程序化 / 自有回退 | ① `src/bgm.js` `startSynth()` 古琴（文件缺失/解码失败）；② `src/audio.js` WebAudio 合成（55 条 `SOUND` + 9 条 `combatSfx`）；③ `src/shijing/audio.js`、`src/yujian/fx.js` 程序化环境音；④ `chest_open.mp3`（CC0） | 自有代码 + CC0 | 文件缺失/旧浏览器/离线 |
+| L4 | 静音 / 纯环境 | 关闭 BGM，只留程序化环境声与必要 SFX | 安全 | 用户关闭音乐/出问题 |
 
 **现有可用音源复用表（按场景）**
 
 | 场景 | 当前可用 | 说明 |
 |---|---|---|
-| 标题页 | 静默（或用户手势后的合成古琴） | 无文件 BGM；标题页不自动播放 |
-| 主游戏（舆图/事件/章节） | 合成古琴回退（`src/bgm.js`） | 文件缺失自动触发 |
-| 斗法 / 丹道 / 渡劫 | 程序化 SFX（`src/audio.js`） | 雷声、剑击、落药、翻页等 |
-| 后山秘境 | `src/shijing/audio.js` 程序化风/磬 + `chest_open.mp3`（CC0） | 宝匣开箱；缺文件回退合成 |
-| 云游 | `src/yujian/fx.js` 程序化音效/风声 | 页面内「音效」开关 |
-| 大限 / 结局 | 程序化雷声/钟声 + 合成古琴 | 无 `ending.mp3` 不报错 |
+| 标题页 | `theme-title-01.ogg`（《入墟》，72 s 循环） | C1 `title-theme.js`；首次手势解锁；静音/音量跟总线 |
+| 主游戏（舆图/事件/章节） | `bgm-main-01.ogg`（案上灯，104 s 循环） | `src/bgm.js` `scene:'main'`；失败回退合成古琴 |
+| 山门全景 | `bgm-gate-01.ogg`（山门，96 s 循环） | `pano.js` `panoBgmScene()` |
+| 后山 / 秘境 | `bgm-backhill-01.ogg`（后山灯火，100 s 循环） + 程序化风/磬 | `backhill/main.js`、`shijing.js`、`shijing/audio.js` |
+| 渡劫 / 结局 | `bgm-tribulation-01.ogg`（渡劫，112 s 循环） + 雷/钟/落笔文件 SFX | 渡劫面板切曲；`playEnding()` 收束；`ending_bell`/`brush_write` |
+| 云游 | `src/yujian/fx.js` 五技能/拾取/见闻文件音 + 程序化环境声 | 无文件 BGM（C5 G-01） |
+| 斗法 / 丹道 | 文件 SFX（slash/duel_hit/victory/defeat/break_ok/alchemy_done 等）+ 合成回退 | 斗法 BGM 未接（`setMode('battle')` 0 调用） |
 
 ---
 
@@ -163,14 +164,16 @@
 
 ---
 
-## 7. 自检 / 核对
+## 7. 自检 / 核对（按现状）
 
 ```bash
-# 当前包内音频清单（预期：只有 1 个 sfx；BGM 0）
+# 当前包内音频清单（预期：5 首 BGM + 24 条 sfx Ogg + chest_open.mp3 = 30 文件）
 find public/assets/voice -type f | sort
 # 代码语法
-node --check src/bgm.js && node --check src/audio.js
-# 确认已移除 4 首不在包内
+node --check src/bgm.js && node --check src/audio.js && node --check src/title-theme.js
+# 授权台账：应 pass=true、matched 651/651、一致率 100.00%
+node scripts/verify-rights-ledger.mjs
+# 确认禁用旧音频不在包内
 test ! -e public/assets/voice/bgm/bgm-1.mp3 && test ! -e public/assets/voice/bgm/bgm-2.mp3 \
   && test ! -e public/assets/voice/bgm/bgm-3.mp3 && test ! -e public/assets/voice/bgm/bgm-4.mp3 && echo "BGM removed OK"
 ```
@@ -179,16 +182,16 @@ test ! -e public/assets/voice/bgm/bgm-1.mp3 && test ! -e public/assets/voice/bgm
 
 ---
 
-## 8. W6-07 复核（2026-12-18，0.4.0 实况）
+## 8. W6-07 复核（2026-12-18，0.4.0 历史快照；当前事实见顶部同步与 §0）
 
 > 依据：`REPORT_W6-07.md`、`L-03-sfx-list.md`、W6-15 的 `asset-receipts/audio/publish-tree-audio.json` 与线上逐文件探测。
-> 结论：**对外口径仍是「BGM 0 文件（仓库包）+ 程序化音景 + 合成古琴回退」；但发布树/线上存在遗留未授权音频，处置归 lead（见 REPORT_W6-07 两套方案），不能写成已授权。**
+> 结论（W6-07 当时快照；已被 W7-C1/C2/C5 更新，当前见顶部与 §0）：当时对外口径为「BGM 0 文件（仓库包）+ 程序化音景 + 合成古琴回退」；但旧发布树/线上存在遗留未授权音频，处置归 lead（见 REPORT_W6-07 两套方案），不能写成已授权。
 
 ### 8.1 事实核对（与 W6-15 一致）
 
 | 项 | 事实 | 依据 |
 |---|---|---|
-| 仓库基线 `public/assets/voice/bgm/` | **0 个音频文件** | `find public/assets/voice` |
+| 仓库基线 `public/assets/voice/bgm/` | W6-07 当时 **0 个**；W7-C5 现为 **5 首 Ogg（C1/C2，CLEAR）** | `find public/assets/voice` / 顶部同步 |
 | 发布树 `efbdd46` / 线上音频 | **13 个 mp3 / 15,249,207 B = 14.54 MiB**：8 首遗留 BGM（`bgm-1..6` + `battle` + `ending`，11,663,817 B = 11.12 MiB）+ `tiyuan-01` + `intro-a/b-full` + `intro-amb` + `chest_open` | W6-15 `publish-tree-audio.json`；W6-07 线上探测 |
 | P0 无授权音频 | 8 首 BGM（剪映导出遗留，无凭证）+ `tiyuan-01`（来源未知，与 `bgm-6` 同内容）+ `intro-a/b-full`（TTS 条款/生成记录缺失） | W6-15 §1；`REPORT_W6-07.md` §1 |
 | CLEAR 音频 | `intro-amb.mp3`（项目 `scripts/make-ambient.py` 合成）、`chest_open.mp3`（CC0 1.0 Oiboo） | W6-15；`L-03-sfx-list.md` §4 |
@@ -218,14 +221,15 @@ test ! -e public/assets/voice/bgm/bgm-1.mp3 && test ! -e public/assets/voice/bgm
 
 ### 8.4 与 L-03 对齐
 
-- 音效/环境音清单以 `docs/packaging/L-03-sfx-list.md` 为准：主合成 55 + 斗法 9 + 页面私有 + 12 项环境层；`chest_open.mp3` 为唯一文件型 SFX（CC0）；`intro-amb.mp3` 为唯一 CLEAR 文件型环境音。
-- 商店/媒体文案口径：**不得写「原创配乐 / 主题曲 / 全语音配音」**；可写「程序化音景与合成音效；曲库缺失时自动合成古琴；入场环境声为项目合成」；遗留 8 首 BGM 在处置前不得出现在任何对外物料。
+- 音效/环境音清单以 `docs/packaging/L-03-sfx-list.md` 为准：主合成 55 + 斗法 9 + 页面私有 + 12 项环境层 + W7-C3 **24 条文件型 SFX**；`chest_open.mp3` 为既有 CC0 文件。
+- 商店/媒体文案口径（W7-C5 更新）：可写「原创主题曲《入墟》与 4 首场景 BGM（项目原创程序化合成，L-02 CLEAR）、24 条关键音效 + 合成音景」；**不得写「全语音配音 / AI 生成音乐」**；旧发布树遗留 8 首 BGM 在 lead 清理前不得出现在任何对外物料。
 
 ---
 
-## 9. 残留 / 待 lead 定
+## 9. 残留 / 待 lead 定（W7-C5 更新）
 
-1. 10 段新曲全部未采购/生成/落凭证，当前保持 0 文件 BGM + 合成古琴回退。
-2. 标题页是否加 BGM、心渊是否独立曲目待 lead 定。
+1. 当前仓库包 5 首 BGM + 24 条 SFX 已清权入账（`verify-rights-ledger` 100%）；W5 的 10 段规划中未交付的旧曲名/旧文件名按历史规划存档，不再作为现状。
+2. 标题页已由《入墟》承担 BGM（不再写「无文件 BGM」）；心渊、云游是否另配 BGM 仍待 lead 定（C5 `G-01` 记云游缺口；心渊维持程序化）。
 3. Purple Planet 4 首保持移除事实；如 lead 后续购买 Standard 授权，需补凭证与授权范围后再评估重新入库。
-4. 旧剪映曲/其他历史音频凭证仍缺；未结清前不得回流发行包。
+4. 旧发布树/线上 8 首遗留 BGM（`bgm-1..6`、`battle`、`ending`）+ `tiyuan-01` + `intro-a/b-full` 的清理与重生成发布树台账仍归 lead；`intro-amb.mp3` 在仓库包内缺席（旧发布树/历史台账），需随发布树重建核对。
+5. 斗法 BGM（`setMode('battle')`）仍 0 调用点；当前斗法只换 SFX，不切曲——见 `docs/review/w7/C5/walkthrough-report.json` 的「还缺什么」。

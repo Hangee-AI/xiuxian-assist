@@ -1,0 +1,1286 @@
+{
+  "generated_at": "2026-12-19T02:43:47+0800",
+  "baseline": "lingxu/integration @ d769fbb",
+  "browser": "chromium headless (Playwright) · 1920x1080",
+  "touchpoints": [
+    {
+      "id": "T01",
+      "name": "标题页",
+      "expected": [
+        "theme-title-01.ogg（72s 无缝循环 BGM）",
+        "sfx-btn-click.ogg（菜单点击）"
+      ],
+      "observed": {
+        "theme": {
+          "url": "./assets/voice/bgm/theme-title-01.ogg",
+          "loaded": true,
+          "duration": 72,
+          "started": true,
+          "loop": true,
+          "contextState": "running",
+          "level": 0.595,
+          "gain": 0.5950000286102295,
+          "currentTime": 2.499047619047619,
+          "rms": 0.034441899646236195,
+          "peak": 0.08777612447738647,
+          "error": ""
+        },
+        "sfx_kinds": [
+          "click"
+        ],
+        "probe": {
+          "osc": 0,
+          "buf": 2,
+          "media": 0,
+          "mediaSrc": []
+        },
+        "voice_http": true
+      },
+      "heard": true,
+      "notes": "主题曲由 src/title-theme.js 播放；菜单 click 走 audio.js 文件音。"
+    },
+    {
+      "id": "T02",
+      "name": "开场·序章（入墟）",
+      "expected": [
+        "archive 卷轴",
+        "fog 雾",
+        "seal 落印",
+        "bell/omen 逐句点音"
+      ],
+      "observed": {
+        "prologue": {
+          "active": true,
+          "totalMs": 12500,
+          "lines": 6
+        },
+        "audio_debug": {
+          "ctx": "running",
+          "limit": 3,
+          "peakAmp": 0.003,
+          "live": {
+            "click": 1,
+            "flip": 0,
+            "settle": 1
+          },
+          "peak": {
+            "click": 1,
+            "flip": 1,
+            "settle": 1
+          },
+          "dropped": {
+            "click": 0,
+            "flip": 0,
+            "settle": 0
+          },
+          "files": {
+            "loaded": 18,
+            "loading": 0,
+            "failed": []
+          },
+          "last": [
+            {
+              "kind": "archive",
+              "group": "flip",
+              "at": 248
+            },
+            {
+              "kind": "fog",
+              "group": "settle",
+              "at": 450
+            },
+            {
+              "kind": "seal",
+              "group": "flip",
+              "at": 1090
+            },
+            {
+              "kind": "bell",
+              "group": "settle",
+              "at": 2590
+            },
+            {
+              "kind": "click",
+              "group": "click",
+              "at": 2907
+            }
+          ]
+        },
+        "sfx_kinds": [
+          "archive",
+          "fog",
+          "seal",
+          "bell",
+          "click"
+        ]
+      },
+      "heard": true,
+      "notes": "序章无独立 BGM/环境底声，只有 audio.js 合成点音；见「还缺什么」。"
+    },
+    {
+      "id": "T03",
+      "name": "首卡",
+      "expected": [
+        "事件卡落入音（seal/card_in/echo/thread 四选一）",
+        "主游戏 BGM（bgm-main-01.ogg）"
+      ],
+      "observed": {
+        "card_title": "你从哪儿来",
+        "sfx_kinds": [
+          "seal"
+        ],
+        "bgm": {
+          "running": true,
+          "track": "main",
+          "loaded": true,
+          "loop": true,
+          "rms": 0.0625,
+          "contextState": "running",
+          "url": "./assets/voice/bgm/bgm-main-01.ogg"
+        }
+      },
+      "heard": true,
+      "notes": "首卡 o_pick 走章首/seal 分支；主游戏 BGM 在首次指针手势后起播。"
+    },
+    {
+      "id": "T04",
+      "name": "山门全景",
+      "expected": [
+        "bgm-gate-01.ogg（山门 BGM）",
+        "山门环境音/旁白（若文件在包内）"
+      ],
+      "observed": {
+        "bgm": {
+          "running": true,
+          "track": "gate",
+          "loaded": true,
+          "loop": true,
+          "rms": 0.0707,
+          "contextState": "running",
+          "url": "./assets/voice/bgm/bgm-gate-01.ogg"
+        },
+        "probe": {
+          "osc": 0,
+          "buf": 1,
+          "media": 0,
+          "mediaSrc": []
+        }
+      },
+      "heard": true,
+      "notes": "山门 BGM 正常；intro-amb / intro-a-full / intro-b-full 不在当前仓库包内（L-02 台账为 BLOCKED/缺席），入场环境音与配音走缺省/字幕。"
+    },
+    {
+      "id": "T05",
+      "name": "试炼·斗法·剑冢",
+      "expected": [
+        "sword_ring（拔剑）",
+        "slash/talisman + duel_hit（出招/命中）",
+        "victory/defeat/flee（收场）"
+      ],
+      "observed": {
+        "sword_kinds": [
+          "good",
+          "sword_ring"
+        ],
+        "duel_kinds": [
+          "click",
+          "duel_hit",
+          "click",
+          "slash",
+          "duel_hit",
+          "click",
+          "click",
+          "victory"
+        ],
+        "duel_result": "胜"
+      },
+      "heard": true,
+      "notes": "C5 修复：斗法收场音加 force，避免被同拍出招音 110ms 节流吞掉。"
+    },
+    {
+      "id": "T06",
+      "name": "破境（成/败）",
+      "expected": [
+        "break_ok（破境成）",
+        "seal（落印）",
+        "break_fail（破境败）"
+      ],
+      "observed": {
+        "ok_kinds": [
+          "click",
+          "fog",
+          "ascend",
+          "break_ok",
+          "ascend",
+          "seal"
+        ],
+        "fail_kinds": [
+          "click",
+          "fog",
+          "ascend",
+          "break_fail"
+        ]
+      },
+      "heard": true,
+      "notes": "破境演出按 D5 节拍同时有 fog/ascend 等过场音；成/败主音与落印均响。"
+    },
+    {
+      "id": "T07",
+      "name": "回响",
+      "expected": [
+        "echo（sfx-echo.ogg）"
+      ],
+      "observed": {
+        "sfx_kinds": [
+          "echo"
+        ]
+      },
+      "heard": true,
+      "notes": "回响卡出现只响 echo 一条。"
+    },
+    {
+      "id": "T08",
+      "name": "账本（因果账）",
+      "expected": [
+        "ledger_settle（sfx-ledger-settle.ogg）"
+      ],
+      "observed": {
+        "sfx_kinds": [
+          "ledger_settle"
+        ]
+      },
+      "heard": true,
+      "notes": "因果账了结动作只响 ledger_settle。"
+    },
+    {
+      "id": "T09",
+      "name": "命簿·图鉴",
+      "expected": [
+        "archive（命簿纸页 sfx-paper-page.ogg）",
+        "codex_open（图鉴开启 sfx-codex-open.ogg）"
+      ],
+      "observed": {
+        "archive_kinds": [
+          "archive"
+        ],
+        "codex_kinds": [
+          "codex_open"
+        ]
+      },
+      "heard": true,
+      "notes": "命簿与图鉴各一条主音；面板内重绘不重播。"
+    },
+    {
+      "id": "T10",
+      "name": "人物对话",
+      "expected": [
+        "talk_tick（sfx-talk-tick.ogg）"
+      ],
+      "observed": {
+        "sfx_kinds": [
+          "talk_tick"
+        ]
+      },
+      "heard": true,
+      "notes": "人物面板「说说话」只响 talk_tick。"
+    },
+    {
+      "id": "T11",
+      "name": "丹道·制符",
+      "expected": [
+        "alchemy_done（成丹/成符成功，sfx-alchemy-done.ogg）",
+        "click/page/open 过程音"
+      ],
+      "observed": {
+        "dan_kinds": [
+          "click",
+          "click",
+          "click",
+          "open",
+          "click",
+          "seal",
+          "click",
+          "alchemy_done"
+        ],
+        "fu_kinds": [
+          "click",
+          "click",
+          "page",
+          "click",
+          "open",
+          "fu_start",
+          "seal",
+          "click",
+          "alchemy_done"
+        ]
+      },
+      "heard": true,
+      "notes": "C5 修复：制符成功与成丹统一走 alchemy_done（此前制符走合成 fu_done）。"
+    },
+    {
+      "id": "T12",
+      "name": "渡劫",
+      "expected": [
+        "trib_thunder（sfx-thunder.ogg）",
+        "bgm-tribulation-01.ogg（渡劫曲）"
+      ],
+      "observed": {
+        "sfx_kinds": [
+          "trib_thunder"
+        ],
+        "bgm": {
+          "running": true,
+          "track": "tribulation",
+          "scene": "tribulation",
+          "rms": 0.0409
+        }
+      },
+      "heard": true,
+      "notes": "渡劫只落一条雷；面板打开时切渡劫曲。"
+    },
+    {
+      "id": "T13",
+      "name": "云游（御剑）",
+      "expected": [
+        "五技能 yj_nine/slash/rain/seal/allsword",
+        "拾取 yj_pickup",
+        "见闻 yj_insight"
+      ],
+      "observed": {
+        "last": {
+          "nine": "yj_nine",
+          "slash": "yj_slash",
+          "rain": "yj_rain",
+          "seal": "yj_seal",
+          "allsword": "yj_allsword",
+          "pickup": "yj_pickup",
+          "insight": "yj_insight"
+        },
+        "loaded": [
+          "yj_nine",
+          "yj_slash",
+          "yj_rain",
+          "yj_allsword",
+          "yj_seal",
+          "yj_break",
+          "yj_pickup",
+          "yj_insight"
+        ],
+        "failed": [],
+        "context": "running",
+        "probe_before": {
+          "osc": 1,
+          "buf": 1,
+          "media": 0,
+          "mediaSrc": []
+        },
+        "probe_after": {
+          "osc": 1,
+          "buf": 9,
+          "media": 0,
+          "mediaSrc": []
+        },
+        "bgm_available": false
+      },
+      "heard": true,
+      "notes": "云游无文件 BGM（仅技能/拾取/见闻文件音 + 环境音效）；见「还缺什么」。"
+    },
+    {
+      "id": "T14",
+      "name": "后山（hub + 秘境）",
+      "expected": [
+        "bgm-backhill-01.ogg（后山曲）",
+        "后山环境底噪（ambience）",
+        "秘境磬音/气息（chime/breath）"
+      ],
+      "observed": {
+        "backhill": {
+          "bgm": {
+            "running": true,
+            "track": "backhill",
+            "loaded": true,
+            "loop": true,
+            "rms": 0.0769,
+            "contextState": "running",
+            "url": "./assets/voice/bgm/bgm-backhill-01.ogg"
+          },
+          "probe": {
+            "osc": 1,
+            "buf": 2,
+            "media": 0,
+            "mediaSrc": []
+          },
+          "sfx_last": [
+            "open"
+          ]
+        },
+        "shijing": {
+          "audio_on": true,
+          "probe_before": {
+            "osc": 0,
+            "buf": 1,
+            "media": 0,
+            "mediaSrc": []
+          },
+          "probe_after_toggle": {
+            "osc": 2,
+            "buf": 2,
+            "media": 0,
+            "mediaSrc": []
+          },
+          "probe_after_chime": {
+            "osc": 7,
+            "buf": 2,
+            "media": 0,
+            "mediaSrc": []
+          },
+          "bgm": {
+            "running": true,
+            "track": "backhill",
+            "loop": true,
+            "rms": 0.0824
+          }
+        }
+      },
+      "heard": true,
+      "notes": "后山 hub 与后山秘境均起后山曲；环境底噪/磬音为程序化合成（探头 osc/buf 计数增加）。"
+    },
+    {
+      "id": "T15",
+      "name": "结局（大限/离山）",
+      "expected": [
+        "ending_bell（sfx-ending-bell.ogg）",
+        "bgm-tribulation-01.ogg（playEnding 收束）",
+        "brush_write（抄录命世）"
+      ],
+      "observed": {
+        "death_kinds": [
+          "open",
+          "ending_bell"
+        ],
+        "brush_kinds": [
+          "brush_write"
+        ],
+        "bgm": {
+          "running": true,
+          "track": "tribulation",
+          "ending": true,
+          "rms": 0.0194
+        }
+      },
+      "heard": true,
+      "notes": "大限承接 ending_bell + 渡劫曲收束；抄录命世响 brush_write。"
+    }
+  ],
+  "audio_http": [
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/theme-title-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "title-prologue-firstcard",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-main-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-main-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "scenes",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-gate-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "panorama",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-nine.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-rain.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-slash.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-allsword.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-seal.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-break.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-insight.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "yujian",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-yj-pickup.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-backhill-01.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "backhill",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg"
+    },
+    {
+      "phase": "shijing",
+      "status": 200,
+      "url": "http://127.0.0.1:35811/assets/voice/bgm/bgm-backhill-01.ogg",
+      "content_type": "audio/ogg"
+    }
+  ],
+  "bad_http": [
+    {
+      "phase": "scenes",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/cg/trib_stage.webp?v=14"
+    },
+    {
+      "phase": "scenes",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/cg/s06_zhao.webp?v=14"
+    },
+    {
+      "phase": "panorama",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/pano/gate-sphere.jpg?v=13"
+    },
+    {
+      "phase": "panorama",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/pano/gate.jpg?v=13"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/mega/manifest.json"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/models/heromask-lite.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/tower.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/abyss/shade.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/beast-bone.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/abyss/boss.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/abyss/spider.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/hero.prev.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/hero-v1.glb"
+    },
+    {
+      "phase": "backhill",
+      "status": 404,
+      "url": "http://127.0.0.1:35811/assets/hero-char1.glb"
+    }
+  ],
+  "errors": {
+    "scenes": [
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "panorama": [
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "backhill": [
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ]
+  },
+  "notes": [
+    {
+      "main_bgm": {
+        "running": true,
+        "track": "main",
+        "loaded": true,
+        "loop": true,
+        "rms": 0.0355
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-01",
+      "level": "P1",
+      "item": "云游（yujian.html）无文件 BGM/环境底声",
+      "detail": "仅 5 技能/拾取/见闻文件音效（W7-C3）；C2 未给云游接 BGM，页面也无连续环境底声。"
+    },
+    {
+      "id": "G-02",
+      "level": "P1",
+      "item": "山门入场环境音/旁白文件不在当前仓库包内",
+      "detail": "panorama.html 引用 intro-amb.mp3 / intro-a-full.mp3 / intro-b-full.mp3；当前 public/assets/voice 无这些文件（L-02 中旁白为 BLOCKED/缺席，intro-amb 属历史发布树待 lead 重建时确认）。山门 BGM 正常。"
+    },
+    {
+      "id": "G-03",
+      "level": "P2",
+      "item": "序章（W7-A1）无 BGM/连续环境底声",
+      "detail": "只有 audio.js 合成点音（archive/fog/seal/bell/omen）；12.5s 画面下无单独铺底。是否加底声由 lead 与 A1/C2 口径定。"
+    },
+    {
+      "id": "G-04",
+      "level": "P2",
+      "item": "破境演出为多拍音而非单条",
+      "detail": "D5 break-cine 正常节奏依次 fog→ascend→break_ok→ascend→seal；与 C3「同一事件一条主音」口径不同，但属演出节拍设计；失败时 also fog→ascend→break_fail。建议 lead 确认是否保留 ascend omen。"
+    },
+    {
+      "id": "G-05",
+      "level": "P2",
+      "item": "本地 clone 缺基线素材（非本卡音频）",
+      "detail": "dist 构建包缺 hero_face.png / npc/b_01.png / assets/pano/gate*.jpg / 多个 .glb（W6-08/MISSING-ASSETS 既有）；3D 页截图/加载有 404，但不影响音频走查；本卡未补素材。"
+    },
+    {
+      "id": "G-06",
+      "level": "P2",
+      "item": "标题页开场 CG 仍为静音/无配音（旧 P-06 P0-4）",
+      "detail": "index.html opening-video muted，playOpening 只在 ?intro=1 时会走且当前包内无 intro-a/b.mp4；标题页主界面由 C1 主题曲承担声音。"
+    }
+  ],
+  "fixes": [
+    {
+      "file": "src/scenes.js",
+      "change": "斗法收场音 sfx(victory/defeat/flee, true) 加 force，避免被同拍出招音 110ms 节流吞掉",
+      "lines": "L11-13 / L2249"
+    },
+    {
+      "file": "src/scenes.js",
+      "change": "制符成功改为 alchemy_done（文件音优先），与成丹/制符统一口径",
+      "lines": "L11-13 / L5080"
+    }
+  ],
+  "summary": {
+    "touchpoints_total": 15,
+    "heard_true": 15,
+    "heard_false": 0,
+    "screenshots": [
+      "docs/review/w7/C5/shots/01-title.png",
+      "docs/review/w7/C5/shots/02-prologue.png",
+      "docs/review/w7/C5/shots/03-first-card.png",
+      "docs/review/w7/C5/shots/05a-sword.png",
+      "docs/review/w7/C5/shots/05b-duel.png",
+      "docs/review/w7/C5/shots/06-breakthrough.png",
+      "docs/review/w7/C5/shots/06b-break-fail.png",
+      "docs/review/w7/C5/shots/07-echo.png",
+      "docs/review/w7/C5/shots/08-ledger.png",
+      "docs/review/w7/C5/shots/09-codex.png",
+      "docs/review/w7/C5/shots/10-person.png",
+      "docs/review/w7/C5/shots/11a-alchemy.png",
+      "docs/review/w7/C5/shots/11b-fu.png",
+      "docs/review/w7/C5/shots/12-tribulation.png",
+      "docs/review/w7/C5/shots/15-ending.png"
+    ],
+    "audio_http_total": 105,
+    "audio_http_non_200": []
+  }
+}
