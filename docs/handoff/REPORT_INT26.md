@@ -156,3 +156,13 @@ FAIL（6）：content.events 755（目标 687）· content.ledger_openers 68（�
 2. B8F×K1 的 keyart 取舍在整合提交 `c05b0a0` 中采用 **WebP-only**（与 K1 报告“待 lead 定”一致，保包体 27.82 MiB 与 `release:check` 全绿）；若需兼容无 WebP 老浏览器，需另行拍板保留入口 JPG。
 3. `metrics:gate` 6 项 FAIL 全部如实保留；默认 40 世 10/12 与单 seed 22.5% 已披露，未手工调权重。
 4. 未 push `main`、未 force。
+
+## 6. 推送回执
+
+- 首次推送：`git -c credential.helper= push https://github.com/Hangee-AI/xiuxian-assist.git HEAD:refs/heads/lingxu/integration` → **`PUSH_RC=0`**，`1933538..aa2793b HEAD -> lingxu/integration`（非 force）。
+- 推送前后 `ls-remote` 实测：
+  - `refs/heads/lingxu/integration` = `aa2793bfef078e347ea999e69f514d94f3799522`
+  - `refs/heads/main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）
+  - `refs/heads/assist` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）
+- token 只经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token；先清 `credential.helper`），未写入 remote URL/仓库/报告；推送所用临时脚本在 `/tmp`，未落盘仓库。
+- 本段回执提交随后快进推送至 `lingxu/integration`，最终 tip 以远端 `ls-remote` 为准。
