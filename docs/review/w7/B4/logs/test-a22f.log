@@ -1,0 +1,5 @@
+PASS A 缺侧键：夹具 ⑤ 的 trial 6 / grants.sword 2 / grants.abyss 1 原值保留并补写侧键
+PASS B 导出升版带四侧键；导入合并而非覆盖；旧导出仍可导入；槽位/备份带侧键
+PASS C worldReady=1 且 folk=[] 不崩；TypeError 等关键错误不被 worldTick 吞成 warn
+
+===== 3 PASS / 0 FAIL =====

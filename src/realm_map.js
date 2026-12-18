@@ -14,6 +14,7 @@ import {
   ENCOUNTERS, FALLBACK_ENCOUNTER, nextEncounter, randomLoot, grantRewards,
 } from './realm_content.js';
 import { setCut, preload } from './realm_art.js';
+import { w7Icon } from './icons-w7.js';
 
 export const W = 15;
 export const H = 11;
@@ -722,7 +723,8 @@ function applyEffects(state, run, fx) {
 
 /* ------------------------------ 面板 ------------------------------ */
 
-const SYMBOL = { R: '✦', Q: '?', C: '匣', E: '门', B: '殿', H: '药' };
+/* W7-B4：原 ✦ / ? / 匣 / 门 / 殿 / 药 字形符号全部换成统一图标。 */
+const SYMBOL = { R: 'res-tally', Q: 'fate-fuyuan', C: 'res-material', E: 'act-travel', B: 'realm-huashen', H: 'res-herb' };
 
 function questOf(run) {
   if (run.bossDone) return { title: '内殿已破', text: '该看的都看了。回到「门」，把信物带出去。' };
@@ -804,7 +806,7 @@ function gridHTML(state, run) {
         if (inBossRoom(run, x, y)) cls += ' bossroom';
         if (!lit) cls += ' dim';
         if (danger.has(i) && lit) cls += ' danger';
-        if (SYMBOL[t]) text = `<span class="rm-glyph">${SYMBOL[t]}</span>`;
+        if (SYMBOL[t]) text = `<span class="rm-glyph">${w7Icon(SYMBOL[t], 22)}</span>`;
         else if (t === '.') {
           // 地面碎屑用位置哈希固定下来：同一趟里不会每走一步就换一张脸
           const h = (x * 31 + y * 17 + (run.startedYear || 0) * 7) % 97;
@@ -926,8 +928,8 @@ export function panel(state) {
       <aside class="rm-side">
         <div class="rm-log" data-rm-log>${run.log.map((x) => `<div>${x}</div>`).join('')}</div>
         <div class="rm-legend">
-          <div><b>✦</b> 信物 · <b>药</b> 灵草 · <b>?</b> 奇遇（只遇一次）</div>
-          <div><b>匣</b> 遗物 · <b>殿</b> 内殿 · <b>门</b> 出口</div>
+          <div>${w7Icon('res-tally', 14)} 信物 · ${w7Icon('res-herb', 14)} 灵草 · ${w7Icon('fate-fuyuan', 14)} 奇遇（只遇一次）</div>
+          <div>${w7Icon('res-material', 14)} 遗物 · ${w7Icon('realm-huashen', 14)} 内殿 · ${w7Icon('act-travel', 14)} 出口</div>
           <div class="rm-legend-dim">妖兽会走动。雾里只看得见身边一圈；殿门一开，全图都会醒。</div>
         </div>
       </aside>
@@ -1016,6 +1018,8 @@ function ensureStyles() {
     .rm-cell.here { box-shadow: inset 0 0 0 1px rgba(232,201,138,.28), inset 0 0 22px rgba(232,201,138,.12); }
     .rm-cell.danger::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(217,115,106,.2), transparent 68%); pointer-events: none; }
     .rm-glyph { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 72%; height: 72%; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,.58) 0, rgba(0,0,0,.3) 52%, transparent 72%); }
+    .rm-glyph .w7-ico { color: inherit; }
+    .rm-legend .w7-ico { vertical-align: -0.16em; }
     .rm-cell.relic .rm-glyph { color: #f2d9a3; text-shadow: 0 0 10px rgba(232,201,138,.85); animation: rmPulse 2.4s ease-in-out infinite; }
     .rm-cell.herb .rm-glyph { color: #9fd0a6; text-shadow: 0 0 8px rgba(143,192,154,.55); }
     .rm-cell.enc .rm-glyph { color: #d3c4f2; text-shadow: 0 0 10px rgba(182,168,216,.8); background: radial-gradient(circle, rgba(96,74,140,.42) 0, rgba(46,34,70,.18) 54%, transparent 74%); animation: rmEncPulse 2.4s ease-in-out infinite; }
