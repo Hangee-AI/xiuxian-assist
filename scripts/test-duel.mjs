@@ -17,6 +17,10 @@ import {
   DUEL_BY_ID, DUEL_OPPONENTS, DUEL_OPPONENT_ORDER, DUEL_ACTIONS, DUEL_TRIGGER_POOLS,
   DUEL_RULES, DUEL_CHARM,
 } from '../src/data_duel.js';
+import {
+  createDuelV2, duelV2Actions, duelV2Choose, duelV2IntentView,
+  DUEL_V2_ROUNDS, DUEL_V2_ACTIONS, DUEL_V2_OFFERS, DUEL_V2_SKILLS,
+} from '../src/duel_v2.js';
 
 let passN = 0;
 let failN = 0;
@@ -669,6 +673,429 @@ function partFirstLife() {
   ok('Ⅵ-4 首世见过的对手种类 ≥2', kinds.size >= 2, [...kinds].join('、'));
 }
 
+/* ============================ Ⅶ. 斗法 2.0 ============================ */
+function partV2Engine() {
+  section('Ⅶ. 斗法 2.0：3 回合 × 每回合 2 选 1（攻/守/术）');
+  const baseDuel = () => createDuelV2(mockProfile(), dummyFoe({ hp: 200, atk: 8, pattern: ['strike', 'guard', 'heavy', 'feint'] }), {});
+  {
+    const d = baseDuel();
+    eq('Ⅶ-1 2.0 回合上限 3', d.maxRounds, 3);
+    ok('Ⅶ-2 2.0 标记与旧版可区分', d.v === 2 && !d.v1, `v=${d.v}`);
+    eq('Ⅶ-3 2.0 开局第 1 回合', d.round, 1);
+    eq('Ⅶ-4 2.0 开局意图取套路第一式', d.foe.intent.type, 'strike');
+    eq('Ⅶ-5 2.0 常量回合数 3', DUEL_V2_ROUNDS, 3);
+    eq('Ⅶ-6 2.0 三式齐备', Object.keys(DUEL_V2_ACTIONS).sort(), ['attack', 'guard', 'skill']);
+    eq('Ⅶ-7 2.0 每回合固定二选一', DUEL_V2_OFFERS.map((x) => x.length), [2, 2, 2]);
+    eq('Ⅶ-8 2.0 三回合覆盖攻/守/术', [...new Set(DUEL_V2_OFFERS.flat())].sort(), ['attack', 'guard', 'skill']);
+    const seenIds = [];
+    let allTwo = true;
+    for (let r = 1; r <= 3; r++) {
+      const d2 = baseDuel();
+      d2.round = r;
+      d2.foe.intent = { type: ['strike', 'guard', 'heavy'][r - 1] };
+      const acts = duelV2Actions(d2);
+      if (acts.length !== 2 || new Set(acts.map((a) => a.id)).size !== 2) allTwo = false;
+      seenIds.push(...acts.map((a) => a.id));
+      ok(`Ⅶ-9.${r} 第 ${r} 回合恰好 2 个不同选项`, acts.length === 2 && new Set(acts.map((a) => a.id)).size === 2, acts.map((a) => a.id).join('/'));
+    }
+    ok('Ⅶ-10 2.0 每回合都是两选一', allTwo && seenIds.length === 6);
+    ok('Ⅶ-11 2.0 选项全在攻/守/术内', seenIds.every((id) => !!DUEL_V2_ACTIONS[id]), [...new Set(seenIds)].join(','));
+    const iv = duelV2IntentView(d);
+    ok('Ⅶ-12 2.0 明示敌方意图（名/提示/拆招）',
+      !!iv.name && !!iv.hint && !!iv.counterName && !!iv.counterHint && iv.counterAction === 'guard',
+      `${iv.name} · ${iv.counterHint}`);
+    ok('Ⅶ-13 2.0 意图带预计伤害', Number.isFinite(iv.power) && iv.power >= 0, iv.power);
+  }
+  {
+    const d = baseDuel();
+    const intents = [d.foe.intent.type];
+    d.round = 2; d.foe.intent = { type: d.foe.pattern[1] }; intents.push(d.foe.intent.type);
+    d.round = 3; d.foe.intent = { type: d.foe.pattern[2] }; intents.push(d.foe.intent.type);
+    eq('Ⅶ-14 2.0 三回合意图按套路推进', intents, ['strike', 'guard', 'heavy']);
+  }
+  /* 拆招：攻克蓄势 / 汲血，守克出招 / 重击，术克守势 / 虚招 */
+  {
+    const d = createDuelV2(mockProfile(), dummyFoe({ hp: 200, atk: 10, pattern: ['charge'] }), {});
+    const r = duelV2Choose(d, 'attack', prng(3));
+    ok('Ⅶ-15 攻克蓄势：判为拆招', r.ok && r.counter === true);
+    ok('Ⅶ-16 攻克蓄势：打断蓄势', d.foe.charged === false && d.foe.momentum === 0, `charged=${d.foe.charged} mom=${d.foe.momentum}`);
+    ok('Ⅶ-17 攻克蓄势：照常伤敌', d.foe.hp < 200, `hp=${d.foe.hp}`);
+  }
+  {
+    const d1 = createDuelV2(mockProfile({ hp: 120, hpMax: 120 }), dummyFoe({ hp: 500, atk: 10, pattern: ['heavy'] }), {});
+    const d2 = createDuelV2(mockProfile({ hp: 120, hpMax: 120 }), dummyFoe({ hp: 500, atk: 10, pattern: ['heavy'] }), {});
+    const r1 = duelV2Choose(d1, 'guard', prng(9));
+    duelV2Choose(d2, 'attack', prng(9));
+    ok('Ⅶ-18 守克重击：判为拆招', r1.ok && r1.counter === true);
+    ok('Ⅶ-19 守克重击：比硬吃更省血', (120 - d1.player.hp) < (120 - d2.player.hp), `守掉${120 - d1.player.hp} / 攻掉${120 - d2.player.hp}`);
+    ok('Ⅶ-20 守克重击：顺手反击', d1.foe.hp < d1.foe.hpMax, `foe=${d1.foe.hp}/${d1.foe.hpMax}`);
+    ok('Ⅶ-21 守克重击：护体先挡', d1.player.shield >= 0 && d1.player.hp > 0, `hp=${d1.player.hp} shield=${d1.player.shield}`);
+  }
+  {
+    const d = createDuelV2(mockProfile({ element: 'metal' }), dummyFoe({ hp: 200, atk: 1, pattern: ['guard'] }), {});
+    d.round = 2;
+    d.foe.intent = { type: 'guard' };
+    const r = duelV2Choose(d, 'skill', prng(4));
+    ok('Ⅶ-22 术克守势：判为拆招', r.ok && r.counter === true);
+    ok('Ⅶ-23 术克守势：照常伤敌', d.foe.hp < 200, `hp=${d.foe.hp}`);
+    ok('Ⅶ-24 术克守势：对方没能再护体', d.foe.shield === 0, d.foe.shield);
+  }
+  {
+    const d = createDuelV2(mockProfile(), dummyFoe({ hp: 200, atk: 10, pattern: ['feint'] }), {});
+    d.round = 2;
+    d.foe.intent = { type: 'feint' };
+    const r = duelV2Choose(d, 'skill', prng(5));
+    ok('Ⅶ-25 术克虚招：判为拆招', r.ok && r.counter === true);
+    ok('Ⅶ-26 术克虚招：势不被削', d.player.momentum === 5, d.player.momentum);
+  }
+  {
+    const d = createDuelV2(mockProfile(), dummyFoe({ hp: 200, atk: 10, pattern: ['drain'] }), {});
+    const r = duelV2Choose(d, 'attack', prng(6));
+    ok('Ⅶ-27 攻克汲血：判为拆招', r.ok && r.counter === true);
+    ok('Ⅶ-28 攻克汲血：对方没回上气', d.foe.hp < 200, `foe=${d.foe.hp}`);
+  }
+  /* 五行术法各有其效 */
+  {
+    const cases = [
+      ['metal', '庚金剑诀', 'pierce'],
+      ['wood', '青木回春', 'heal'],
+      ['water', '玄水护身', 'shield'],
+      ['fire', '离火灼心', 'burn'],
+      ['earth', '厚土镇岳', 'guard'],
+    ];
+    for (const [elem, name, kind] of cases) {
+      ok(`Ⅶ-29.${elem} 五行术式定义`, DUEL_V2_SKILLS[elem] && DUEL_V2_SKILLS[elem].name === name && DUEL_V2_SKILLS[elem].kind === kind);
+    }
+    const mk = (elem, extra = {}) => {
+      const d = createDuelV2(mockProfile({ element: elem, ...extra }), dummyFoe({ hp: 200, atk: 1, pattern: ['strike'] }), {});
+      d.round = 2;
+      d.foe.intent = { type: 'strike' };
+      return d;
+    };
+    {
+      const d = mk('metal');
+      d.foe.shield = 12;
+      duelV2Choose(d, 'skill', prng(7));
+      ok('Ⅶ-30 金术破护体', d.foe.shield === 12 && d.foe.hp < 200, `shield=${d.foe.shield} hp=${d.foe.hp}`);
+    }
+    {
+      const d = mk('wood', { hp: 40, hpMax: 120 });
+      duelV2Choose(d, 'skill', prng(7));
+      ok('Ⅶ-31 木术回气血', d.player.hp > 40, d.player.hp);
+    }
+    {
+      const d = mk('water');
+      duelV2Choose(d, 'skill', prng(7));
+      ok('Ⅶ-32 水术凝护体', d.player.shield > 0, d.player.shield);
+    }
+    {
+      const d = mk('fire');
+      duelV2Choose(d, 'skill', prng(7));
+      ok('Ⅶ-33 火术留灼烧', !!d.foe.burn && d.foe.burn.turns >= 1, d.foe.burn && d.foe.burn.turns);
+    }
+    {
+      const d = mk('earth');
+      duelV2Choose(d, 'skill', prng(7));
+      ok('Ⅶ-34 土术厚护体', d.player.shield > 0, d.player.shield);
+    }
+  }
+  /* 3 回合定胜负 / 边界 */
+  {
+    const d = createDuelV2(mockProfile({ hp: 9999, hpMax: 9999 }), dummyFoe({ hp: 9999, atk: 1, pattern: ['strike'] }), {});
+    let rounds = 0;
+    while (!d.over && rounds < 6) {
+      const acts = duelV2Actions(d);
+      duelV2Choose(d, acts[0].id, prng(rounds + 11));
+      rounds += 1;
+    }
+    ok('Ⅶ-35 2.0 三回合封顶必分胜负', d.over === 'win' || d.over === 'lose', `${d.over} after ${rounds}`);
+    ok('Ⅶ-36 2.0 不超过 3 回合', rounds <= 3, `rounds=${rounds}`);
+    ok('Ⅶ-37 2.0 收场记结束回合', d.endedRound >= 1 && d.endedRound <= 3, d.endedRound);
+  }
+  {
+    const d = baseDuel();
+    d.foe.hp = 1;
+    const r = duelV2Choose(d, 'attack', prng(4));
+    ok('Ⅶ-38 2.0 打空敌气血判胜', r.ok && r.finished && d.over === 'win', d.over);
+  }
+  {
+    const d = createDuelV2(mockProfile({ hp: 1, hpMax: 1 }), dummyFoe({ hp: 9999, atk: 999, pattern: ['strike'] }), {});
+    const r = duelV2Choose(d, 'attack', prng(4));
+    ok('Ⅶ-39 2.0 自己气血见底判负', r.ok && r.finished && d.over === 'lose', d.over);
+  }
+  {
+    const d = baseDuel();
+    const r = duelV2Choose(d, 'skill', prng(4));
+    ok('Ⅶ-40 2.0 未提供的招式被拒', r.ok === false && /二选一/.test(r.error || ''), r.error);
+    ok('Ⅶ-41 2.0 被拒后仍留场', !d.over && d.round === 1);
+  }
+  {
+    const d = baseDuel();
+    const r = duelV2Choose(d, 'retreat', () => 0);
+    ok('Ⅶ-42 2.0 退场仍可用', r.ok && r.finished && d.over === 'flee', d.over);
+    const d2 = baseDuel();
+    const r2 = duelV2Choose(d2, 'retreat', () => 0.999);
+    ok('Ⅶ-43 2.0 退失败仍留在场', r2.ok && !r2.finished && !d2.over, d2.over);
+  }
+  {
+    const d = createDuelV2(mockProfile({ charm: 0, pill: 0 }), dummyFoe({ hp: 200, atk: 1, pattern: ['strike'] }), {});
+    let allAvail = true;
+    for (let r = 1; r <= 3; r++) {
+      d.round = r;
+      const acts = duelV2Actions(d);
+      if (acts.length !== 2 || acts.some((a) => !a.available || a.count != null)) allAvail = false;
+    }
+    ok('Ⅶ-44 2.0 无符无丹也永远两式可选（保底）', allAvail);
+  }
+  {
+    const play = (seed) => {
+      const d = createDuelV2(mockProfile(), DUEL_BY_ID.inner_demon, {});
+      const rng = prng(seed);
+      let n = 0;
+      while (!d.over && n < 8) {
+        const acts = duelV2Actions(d);
+        duelV2Choose(d, acts[n % acts.length].id, rng);
+        n += 1;
+      }
+      return { over: d.over, hp: d.player.hp, foe: d.foe.hp, round: d.round, log: d.log.length };
+    };
+    const a = play(77);
+    const b = play(77);
+    eq('Ⅶ-45 2.0 同种子同结果', a, b);
+    ok('Ⅶ-46 2.0 一局能收场', !!a.over, a.over);
+  }
+  {
+    const prof = mockProfile({ dao: 60, swordIntent: 6, purity: 64, hp: 126, hpMax: 126, charm: 1, pill: 1 });
+    let allOk = true;
+    let totalRounds = 0;
+    const outcomes = { win: 0, lose: 0, flee: 0 };
+    for (const def of DUEL_OPPONENTS) {
+      const d = createDuelV2(prof, def, { trigger: def.kind });
+      const rng = prng(def.id.length * 97 + 13);
+      let n = 0;
+      while (!d.over && n < 8) {
+        const acts = duelV2Actions(d);
+        const pick = acts.find((a) => a.counter) || acts[0];
+        const r = duelV2Choose(d, pick.id, rng);
+        if (!r.ok) { allOk = false; fail(`Ⅶ 对手 ${def.id} 出招被拒`, r.error); break; }
+        n += 1;
+      }
+      if (!d.over) { allOk = false; fail(`Ⅶ 对手 ${def.id} 卡死`, `${n} 回合未收场`); }
+      else {
+        outcomes[d.over] = (outcomes[d.over] || 0) + 1;
+        totalRounds += d.endedRound || d.round;
+      }
+      if (d.round > 4 || !Number.isFinite(d.player.hp) || !Number.isFinite(d.foe.hp)) {
+        allOk = false; fail(`Ⅶ 对手 ${def.id} 有限性`, `${d.round}/${d.player.hp}/${d.foe.hp}`);
+      }
+    }
+    ok('Ⅶ-47 2.0 十六对手三回合内全部收场', allOk, `均 ${(totalRounds / DUEL_OPPONENTS.length).toFixed(1)} 回合 · ${JSON.stringify(outcomes)}`);
+    ok('Ⅶ-48 2.0 认真拆招大体能稳住', outcomes.win >= 8, JSON.stringify(outcomes));
+    ok('Ⅶ-49 2.0 单场回合数 1–3', totalRounds / DUEL_OPPONENTS.length >= 1 && totalRounds / DUEL_OPPONENTS.length <= 3,
+      (totalRounds / DUEL_OPPONENTS.length).toFixed(1));
+  }
+  {
+    let randomBad = 0;
+    let randomRounds = 0;
+    const randomOutcomes = { win: 0, lose: 0, flee: 0 };
+    for (let i = 0; i < 40; i++) {
+      const def = DUEL_OPPONENTS[i % DUEL_OPPONENTS.length];
+      const p = mockProfile({
+        hp: 70 + (i * 7) % 60, hpMax: 120, dao: (i * 13) % 200, swordIntent: i % 25,
+        rankIdx: i % 5, purity: (i * 11) % 100, element: ['metal', 'wood', 'water', 'fire', 'earth'][i % 5],
+        charm: i % 3, pill: i % 2, qiyun: i % 7 === 0, jiangu: i % 5 === 0,
+      });
+      const d = createDuelV2(p, def, {});
+      const rng = prng(1000 + i * 31);
+      let n = 0;
+      while (!d.over && n < 8) {
+        const acts = duelV2Actions(d);
+        const a = acts[Math.floor(rng() * acts.length)];
+        const r = duelV2Choose(d, a.id, rng);
+        if (!r.ok) randomBad += 1;
+        n += 1;
+      }
+      randomRounds += d.endedRound || d.round;
+      if (d.over) randomOutcomes[d.over] = (randomOutcomes[d.over] || 0) + 1;
+      if (!d.over || !Number.isFinite(d.player.hp) || !Number.isFinite(d.foe.hp) || d.round > 4) randomBad += 1;
+    }
+    ok('Ⅶ-50 2.0 四十场随机无卡死 / 无 NaN', randomBad === 0, `均 ${(randomRounds / 40).toFixed(1)} 回合`);
+    ok('Ⅶ-51 2.0 乱打会有输有赢', randomOutcomes.win > 0 && randomOutcomes.lose > 0, JSON.stringify(randomOutcomes));
+  }
+}
+
+/* ============================ Ⅷ. 2.0 接线 ============================ */
+function partV2Integration() {
+  section('Ⅷ. 斗法 2.0 接线：模式 / 落账 / 首世 17–19 岁可遇');
+  {
+    const st = makeState(14);
+    const dl = life.startDuel(st, 'sect_mate');
+    ok('Ⅷ-1 默认仍是旧 5 回合六式（兼容既有 115）', dl.maxRounds === 5 && life.duelActions(dl).length === 6 && !dl.v,
+      `maxRounds=${dl.maxRounds} acts=${life.duelActions(dl).length}`);
+    const dv = life.startDuel(st, 'sect_mate', { mode: 'v2' });
+    ok('Ⅷ-2 mode=v2 开三回合二选一', dv.v === 2 && dv.maxRounds === 3 && life.duelActions(dv).length === 2,
+      `maxRounds=${dv.maxRounds} acts=${life.duelActions(dv).length}`);
+    ok('Ⅷ-3 2.0 意图视图走 v2', !!life.duelIntentView(dv).counterName, life.duelIntentView(dv).counterHint);
+  }
+  {
+    const st = makeState(7);
+    const l = life.ensure(st);
+    l.lingshi = 0;
+    l.swordIntent = 0;
+    l.bag.pill = 0;
+    l.bag.charm = 0;
+    const d = life.startDuel(st, 'sect_mate', { mode: 'v2', profileOverrides: { hp: 80, hpMax: 120 } });
+    d.foe.hp = 1;
+    const r = life.duelStep(st, d, 'attack', { rng: prng(1) });
+    ok('Ⅷ-4 2.0 打空收场', r.ok && r.finished && d.over === 'win', d.over);
+    const res = life.duelSettleCard(st, d, { costYears: 1 });
+    ok('Ⅷ-5 2.0 胜场奖励照旧', l.lingshi === 3 && l.swordIntent === 1 && st.merit >= 5 && l.duel.wins === 1 && l.battle.wins === 1,
+      `灵石${l.lingshi} 剑意${l.swordIntent} 道行${st.merit}`);
+    ok('Ⅷ-6 2.0 胜场清单可读', res.ok && res.bits.some((b) => /剑意/.test(b)), res.bits.join(' / '));
+  }
+  {
+    const st = makeState(8);
+    const l = life.ensure(st);
+    l.lingshi = 7;
+    l.swordIntent = 3;
+    l.bag.herb = 2;
+    l.ledger = [];
+    l.wounds = [];
+    l.year = 30;
+    l.span = 80;
+    const d = life.startDuel(st, 'grudge_avenger', { mode: 'v2' });
+    d.player.hp = 1;
+    d.player.hpMax = 1;
+    d.player.shield = 0;
+    d.foe.hp = 9999;
+    d.foe.hpMax = 9999;
+    d.foe.atk = 999;
+    d.foe.pattern = ['heavy'];
+    d.foe.intent = { type: 'heavy' };
+    const r = life.duelStep(st, d, 'attack', { rng: prng(2) });
+    ok('Ⅷ-7 2.0 负场收场', r.ok && r.finished && d.over === 'lose', d.over);
+    const y0 = l.year;
+    life.duelSettleCard(st, d, {});
+    ok('Ⅷ-8 2.0 负场落旧伤 / 折寿 / 挂账', l.wounds.length >= 1 && l.year > y0 && l.ledger.length === 1 && l.ledger[0].kind === 'grudge',
+      `伤${l.wounds.length} 年${y0}→${l.year} 账${l.ledger.length}`);
+    ok('Ⅷ-9 2.0 失败不清空已有进度', l.lingshi === 7 && l.swordIntent === 3 && l.bag.herb === 2 && l.duel.losses === 1,
+      `灵石${l.lingshi} 剑意${l.swordIntent} 草${l.bag.herb}`);
+  }
+  {
+    const mk = (year) => {
+      const st = makeState(21);
+      life.ensure(st).year = year;
+      return st;
+    };
+    eq('Ⅷ-10 2.0 十六岁不触发', life.duelOfferForAction(mk(16), 'travel', 'wander', { mode: 'v2' }), null);
+    const off17 = life.duelOfferForAction(mk(17), 'travel', 'wander', { mode: 'v2' });
+    ok('Ⅷ-11 2.0 十七岁可遇', !!off17 && off17.mode === 'v2' && !!off17.opponentId, off17 && `${off17.trigger}/${off17.opponentId}`);
+    const off18 = life.duelOfferForAction(mk(18), 'rest', 'sleep', { mode: 'v2' });
+    const off19 = life.duelOfferForAction(mk(19), 'rest', 'sleep', { mode: 'v2' });
+    ok('Ⅷ-12 2.0 十八、十九岁可遇', !!off18 && !!off19, `${off18 && off18.trigger}/${off19 && off19.trigger}`);
+    eq('Ⅷ-13 旧口径十八岁仍不触发（默认路径不变）', life.duelOfferForAction(mk(18), 'travel', 'wander'), null);
+  }
+  {
+    const st = makeState(31);
+    const l = life.ensure(st);
+    l.year = 16;
+    const r = life.resolveAction(st, 'rest', 'sleep', { mode: 'v2' });
+    ok('Ⅷ-14 2.0 首次年度行动十七岁自然遇到', r.ok && !!r.duel && l.year === 17 && r.duel.mode === 'v2',
+      `year=${l.year} duel=${r.duel && r.duel.opponentId}`);
+  }
+  {
+    const seeds = [9001, 9138, 9275, 9412, 9549];
+    for (const seed of seeds) {
+      const r = simulateFirstLifeV2(seed);
+      const annualFirst = r.annualYears.filter((y) => y >= 17 && y <= 19);
+      ok(`Ⅷ 2.0 首世 seed ${seed} 17–19 岁遇到斗法`, annualFirst.length >= 1,
+        `年岁 ${r.annualYears.join(',')} · ${r.duels} 场 · 对手 ${[...r.opponents].join('、')}`);
+      ok(`Ⅷ 2.0 首世 seed ${seed} 无异常`, r.errors.length === 0, r.errors.join(';') || 'clean');
+    }
+    const rows = seeds.map(simulateFirstLifeV2);
+    const minDuels = Math.min(...rows.map((r) => r.duels));
+    const allRounds = rows.flatMap((r) => r.rounds);
+    const avg = allRounds.reduce((a, b) => a + b, 0) / Math.max(1, allRounds.length);
+    ok('Ⅷ-15 2.0 首世五个种子都 ≥2 场', minDuels >= 2, `最少 ${minDuels} 场`);
+    ok('Ⅷ-16 2.0 首世单场回合数 1–3', allRounds.every((x) => x >= 1 && x <= 3), `均 ${avg.toFixed(1)} 回合（${allRounds.length} 场）`);
+    ok('Ⅷ-17 2.0 首世能收场', allRounds.length > 0 && rows.every((r) => r.errors.length === 0));
+  }
+}
+
+function simulateFirstLifeV2(seed) {
+  return withSeed(seed, () => {
+    const st = makeState(seed);
+    const l = life.ensure(st);
+    l.hpYear = l.year;
+    const rec = { seed, duels: 0, offers: 0, outcomes: { win: 0, lose: 0, flee: 0 }, opponents: new Set(), rounds: [], annualYears: [], errors: [] };
+    const playDuel = (key, opts) => {
+      const d = life.startDuel(st, key, { ...(opts || {}), mode: 'v2' });
+      let guard = 0;
+      while (!d.over && guard < 8) {
+        const acts = life.duelActions(d).filter((a) => a.available);
+        const pick = acts.find((a) => a.counter) || acts[0];
+        const r = life.duelStep(st, d, pick.id);
+        if (!r.ok) rec.errors.push(`step:${r.error}`);
+        guard += 1;
+      }
+      if (!d.over) rec.errors.push('duel stuck');
+      life.duelSettleCard(st, d, { embedded: !!opts.embedded, trigger: d.trigger });
+      const hpAfter = Math.max(1, Math.min(vitals.hpMax(st), Math.round(d.player.hp)));
+      const beforeHp = l.hp == null ? hpAfter : l.hp;
+      if (hpAfter > beforeHp) vitals.heal(st, hpAfter - beforeHp);
+      else if (hpAfter < beforeHp) vitals.hurt(st, beforeHp - hpAfter, '斗法');
+      l.hpYear = l.year;
+      rec.duels += 1;
+      rec.opponents.add(d.foe.id);
+      rec.rounds.push(d.endedRound || d.round);
+      if (d.over) rec.outcomes[d.over] = (rec.outcomes[d.over] || 0) + 1;
+      return { d };
+    };
+    const handleCard = (card) => {
+      if (!card) return;
+      const opts = (card.opts || []).filter((o) => !o.cond || o.cond(st));
+      if (!opts.length) return;
+      const opt = opts[Math.floor(Math.random() * opts.length)];
+      if (opt.duel) {
+        rec.offers += 1;
+        const dr = playDuel('legacy', { legacyFoe: opt.duel.foe, embedded: true, trigger: 'event' });
+        const out = dr.d.outcome || 'flee';
+        const br = opt.duel[out] || opt.duel.flee || {};
+        if (br.fx) br.fx(st);
+      } else {
+        life.applyOption(st, opt, card);
+      }
+      life.takeSpent();
+    };
+    let guard = 0;
+    while (!life.isDead(st) && l.year < l.span && guard < 240) {
+      guard += 1;
+      vitals.hpOf(st);
+      const actions = [...life.ANNUAL_ACTION_ORDER];
+      const actionId = actions[Math.floor(Math.random() * actions.length)];
+      const opts = life.actionOptions(st, actionId).filter((o) => !o.entry);
+      if (!opts.length) continue;
+      const opt = opts[Math.floor(Math.random() * opts.length)];
+      const res = life.resolveAction(st, actionId, opt.id, { mode: 'v2' });
+      if (res.ok && res.duel) {
+        rec.offers += 1;
+        rec.annualYears.push(l.year);
+        playDuel(res.duel.opponentId, { trigger: res.duel.trigger, embedded: false });
+      }
+      if (res.ok && res.eventPool) {
+        life.takeSpent();
+        handleCard(life.drawEvent(st, 'map'));
+      } else if (res.ok) {
+        life.takeSpent();
+      }
+      if (Math.random() < 0.55) handleCard(life.drawEvent(st, 'map'));
+    }
+    rec.endYear = l.year;
+    rec.state = st;
+    return rec;
+  });
+}
+
 /* ============================ 跑 ============================ */
 partStructure();
 partEngine();
@@ -676,6 +1103,8 @@ partOpponents();
 partLife();
 partTriggers();
 partFirstLife();
+partV2Engine();
+partV2Integration();
 
 console.log(`\n===== ${passN} PASS / ${failN} FAIL =====`);
 if (failN) {

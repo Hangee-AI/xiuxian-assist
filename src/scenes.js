@@ -1889,7 +1889,7 @@ function showSideBeat(scene, next) {
 function resolveAnnualOption(actionId, optionId) {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const mark = outcomeMark();
-  const res = life.resolveAction(state, actionId, optionId);
+  const res = life.resolveAction(state, actionId, optionId, { mode: 'v2' });
   if (!res.ok) {
     toast(res.error || '这件事眼下做不成。');
     return;
@@ -1967,8 +1967,8 @@ function resolveAnnualOption(actionId, optionId) {
   showSideBeat(sideScene, afterAction);
 }
 
-/* ------------------------------- G-02 · 试炼·斗法 -------------------------------
- * 3–5 回合轻量卡牌斗法：攻 / 守 / 借势 / 用符 / 服丹 / 退。
+/* ------------------------------- G-02 / W7-D1 · 试炼·斗法 -------------------------------
+ * 斗法 2.0：3 回合 × 每回合 2 选 1（攻 / 守 / 术），明示敌方意图，出招拆招。
  * 和旧 #duel 浮层（宗门大比 / 旧心魔）并存；这一层只接 G-02 的触发：
  * 年度行动、剑冢试剑、后山寻物、渡劫试炼、仇账到期与路上高光事件。 */
 let cardDuelCtx = null;
@@ -2007,6 +2007,7 @@ function applyCardDuelHp(duel) {
 
 function renderCardDuel(duel, settle, hit) {
   const layer = ensureCardDuelLayer();
+  const v2 = duel.v === 2;
   const p = duel.player;
   const f = duel.foe;
   const hitFoeCls = hit && hit.foe ? ' hit' : '';
@@ -2024,11 +2025,18 @@ function renderCardDuel(duel, settle, hit) {
       <button class="btn gold cd-close" data-cd-close>收起</button>
     </div>` : '';
   const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
+  const intentBlock = v2
+    ? `<div class="cd-intent-box">
+        <div class="cd-intent-title">敌方意图 · ${duelEsc(intent.name)}${intent.power ? ` <span>约 ${intent.power}</span>` : ''}</div>
+        <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
+        <div class="cd-intent-counter">拆招：<b>${duelEsc(intent.counterName)}</b> ${duelEsc(intent.counterHint || '')}</div>
+      </div>`
+    : `<div class="cd-intent-hint">${duelEsc(intent.hint)}</div>`;
   layer.innerHTML = `<div class="cd-wrap">
     <div class="cd-panel">
       <div class="cd-head">
         <div>
-          <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合</div>
+          <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合${v2 ? ' · 出招拆招' : ''}</div>
           <div class="cd-sub">${duelEsc(duel.text || '')}</div>
         </div>
         <div class="cd-chance" title="按双方气血、护体与势估算">
@@ -2041,7 +2049,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, f.momentum))}%"></i></div><em>${Math.round(f.momentum)}</em></div>
           <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent">动向 · ${duelEsc(intent.name)}</span></div>
-          <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
+          ${intentBlock}
         </div>
         <div class="cd-vs" aria-hidden="true">对</div>
         <div class="cd-side cd-me${hitMeCls}">
@@ -2053,12 +2061,12 @@ function renderCardDuel(duel, settle, hit) {
         </div>
       </div>
       <div class="cd-log" id="cd-log">${logHTML}</div>
-      ${resultBlock || `<div class="cd-actions">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
+      ${resultBlock || `<div class="cd-actions${v2 ? ' v2' : ''}">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}${a.counter ? ' counter' : ''}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
         <i>${i + 1}</i><b>${a.id === 'attack' ? iconHtml('sword', 18) : ''}${duelEsc(a.name)}</b><span>${a.id === 'attack' ? `${iconHtml('sword', 12)}${duelEsc(a.sub)}` : duelEsc(a.sub)}</span>
         <small>${duelEsc(a.detail)}</small>
-        ${a.count != null ? `<em>×${a.count}</em>` : ''}
+        ${a.count != null ? `<em>×${a.count}</em>` : ''}${a.counter ? '<em class="cd-counter">拆招</em>' : ''}
       </button>`).join('')}</div>`}
-      <div class="cd-hint">${settle ? '这一场已经收场。' : '数字键 1–6 出招 · Esc 退'}</div>
+      <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? '数字键 1–2 出招 · 每回合二选一 · Esc 退' : '数字键 1–6 出招 · Esc 退')}</div>
     </div>
   </div>`;
   layer.classList.add('on');
@@ -2078,6 +2086,7 @@ function openCardDuel(opts = {}) {
     legacyFoe,
     profile: duelProfileNow(),
     opponentId,
+    mode: 'v2',
   });
   if (!duel) {
     toast('这一场斗法没摆起来。');
@@ -2089,11 +2098,13 @@ function openCardDuel(opts = {}) {
   return new Promise((resolve) => {
     cardDuelCtx = { duel, resolve, settle: null };
     let escArmed = false;
+    let busyAct = false;
     const finishUp = () => {
       const ctx = cardDuelCtx;
       cardDuelCtx = null;
+      busyAct = false;
       window.removeEventListener('keydown', onKey, true);
-      layer.classList.remove('on');
+      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash');
       layer.innerHTML = '';
       document.body.classList.remove('in-card-duel');
       save();
@@ -2101,29 +2112,52 @@ function openCardDuel(opts = {}) {
       resolve(ctx ? { outcome: ctx.duel.over, duel: ctx.duel, settle: ctx.settle } : null);
     };
     const act = (actionId) => {
-      if (!cardDuelCtx || cardDuelCtx.duel.over) return;
+      if (!cardDuelCtx || cardDuelCtx.duel.over || busyAct) return;
       escArmed = false;
-      const meBefore = duel.player.hp;
-      const foeBefore = duel.foe.hp;
-      const r = life.duelStep(state, duel, actionId);
-      if (!r || !r.ok) {
-        toast((r && r.error) || '这一式使不出来。');
+      const run = () => {
+        busyAct = false;
+        if (!cardDuelCtx || cardDuelCtx.duel.over) return;
+        const meBefore = duel.player.hp;
+        const foeBefore = duel.foe.hp;
+        const r = life.duelStep(state, duel, actionId);
+        if (!r || !r.ok) {
+          toast((r && r.error) || '这一式使不出来。');
+          return;
+        }
+        const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
+        if (r.counter) {
+          layer.classList.remove('cd-counter-flash');
+          void layer.offsetWidth;
+          layer.classList.add('cd-counter-flash');
+          setTimeout(() => layer.classList.remove('cd-counter-flash'), 520);
+        }
+        sfx(actionId === 'attack' ? 'slash' : actionId === 'skill' ? 'talisman' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
+        if (hit.foe) sfx('duel_hit', true);
+        if (r.finished) {
+          const settle = life.duelSettleCard(state, duel, settleMeta);
+          applyCardDuelHp(duel);
+          cardDuelCtx.settle = settle;
+          sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee');
+          save();
+          syncHud();
+          renderCardDuel(duel, settle, hit);
+        } else {
+          renderCardDuel(duel, null, hit);
+        }
+      };
+      if (duel.v === 2) {
+        // 2.0 出招留一拍：先压住按钮，再翻出拆招与对手应手，手感不抢话。
+        busyAct = true;
+        layer.querySelectorAll('[data-cd]').forEach((b) => { b.disabled = true; });
+        layer.classList.add('cd-resolving');
+        sfx('click');
+        setTimeout(() => {
+          layer.classList.remove('cd-resolving');
+          run();
+        }, 360);
         return;
       }
-      const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
-      sfx(actionId === 'attack' ? 'slash' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
-      if (hit.foe) sfx('duel_hit', true);
-      if (r.finished) {
-        const settle = life.duelSettleCard(state, duel, settleMeta);
-        applyCardDuelHp(duel);
-        cardDuelCtx.settle = settle;
-        sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee');
-        save();
-        syncHud();
-        renderCardDuel(duel, settle, hit);
-      } else {
-        renderCardDuel(duel, null, hit);
-      }
+      run();
     };
     const onKey = (e) => {
       if (!cardDuelCtx) return;
@@ -2153,9 +2187,10 @@ function openCardDuel(opts = {}) {
         e.stopPropagation();
         e.stopImmediatePropagation();
         const n = Number(e.key);
-        if (n >= 1 && n <= 6) {
+        const acts = life.duelActions(duel);
+        if (n >= 1 && n <= acts.length) {
           e.preventDefault();
-          const a = life.duelActions(duel)[n - 1];
+          const a = acts[n - 1];
           if (a && a.available) act(a.id);
         }
       } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) {
@@ -4594,7 +4629,7 @@ function panelSword() {
     <div class="panel-text" style="opacity:.62">${rankLine}</div>
     ${cards}
     ${picked ? '<button class="btn gold" id="sword-duel">剑冢试剑 · 斗法（一年）</button>' : ''}
-    ${picked ? '<div class="panel-text" style="opacity:.46;font-size:12px">试剑会用卡牌斗法打一场：攻 / 守 / 借势 / 用符 / 服丹 / 退。胜了涨剑意，输了落伤。</div>' : ''}
+    ${picked ? '<div class="panel-text" style="opacity:.46;font-size:12px">试剑会用斗法 2.0 打三回合：每回合在攻 / 守 / 术里二选一，看敌方意图拆招。胜了涨剑意，输了落伤。</div>' : ''}
     <button class="btn ghost" id="sword-mat">在剑冢石缝里翻找（一年）</button>
     ${darkOpen() ? '<button class="btn ghost" id="sword-dark">在碑下刨些不该刨的（一年）</button>' : ''}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
@@ -4628,7 +4663,7 @@ function bindSword() {
     });
   });
   // 论剑：一场一年。赢了涨剑意与名声，输了落一处旧伤。
-  // G-02：走新卡牌斗法（攻/守/借势/用符/服丹/退），对手轮换剑冢剑灵 / 同门 / 守碑人。
+  // G-02 / W7-D1：走斗法 2.0（三回合、每回合攻/守/术二选一），对手轮换剑冢剑灵 / 同门 / 守碑人。
   const duelBtn = document.getElementById('sword-duel');
   if (duelBtn) {
     duelBtn.addEventListener('click', async () => {
