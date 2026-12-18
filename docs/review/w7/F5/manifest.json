@@ -1,0 +1,1038 @@
+{
+  "card": "W7-F5",
+  "result": "PASS",
+  "checks_summary": {
+    "passed": 156,
+    "total": 156,
+    "result": "PASS"
+  },
+  "zip": {
+    "path": "deliver/W7-F5/lingxu-1.0-rc-playable.zip",
+    "bytes": 57156216,
+    "sha256": "96afb3ea0dee1daaea73ef91d712f2f9e2b41ff9bdaa9396f834fb9975a60d57",
+    "entries": 581,
+    "files": 539
+  },
+  "source": {
+    "repo": "Hangee-AI/xiuxian-little-game-",
+    "commit": "2a80d3d4ccf5fa39e6a6a0bdb9bc6792ca1b80da",
+    "subject": "chore(release): 1.0.0-rc.1 — W6 收口（12 项修复/门禁 + 1.0-rc 包）",
+    "entry_js": "assets/index-zR0I_6LY.js",
+    "scenes_js_sha1": "d3b60f4370a4460d7d431f81a192b3f87760b45b",
+    "title_display_version": "v0.4.0",
+    "note": "title footer still displays v0.4.0 (known display issue); build string is 1.0.0-rc.1"
+  },
+  "pruned": {
+    "count": 217,
+    "files": [
+      "_headers",
+      "assets/beasts/bear.jpg",
+      "assets/beasts/serpent.jpg",
+      "assets/beasts/spider.jpg",
+      "assets/beasts/toad.jpg",
+      "assets/dungeon/bgart/stage_0.jpg",
+      "assets/dungeon/bgart/stage_1.jpg",
+      "assets/dungeon/bgart/stage_2.jpg",
+      "assets/dungeon/bgart/stage_3.jpg",
+      "assets/dungeon/bgart/stage_4.jpg",
+      "assets/dungeon/cg/cg_end.jpg",
+      "assets/dungeon/cg/cg_prologue.jpg",
+      "assets/dungeon/cg/cg_s2.jpg",
+      "assets/dungeon/cg/cg_s3.jpg",
+      "assets/dungeon/cg/cg_s4.jpg",
+      "assets/dungeon/hero3_graded/blade/atk1.png",
+      "assets/dungeon/hero3_graded/blade/atk2.png",
+      "assets/dungeon/hero3_graded/blade/atk3.png",
+      "assets/dungeon/hero3_graded/blade/block.png",
+      "assets/dungeon/hero3_graded/blade/cast.png",
+      "assets/dungeon/hero3_graded/blade/dead.png",
+      "assets/dungeon/hero3_graded/blade/dodge.png",
+      "assets/dungeon/hero3_graded/blade/fall.png",
+      "assets/dungeon/hero3_graded/blade/hurt.png",
+      "assets/dungeon/hero3_graded/blade/idle.png",
+      "assets/dungeon/hero3_graded/blade/jump.png",
+      "assets/dungeon/hero3_graded/blade/run.png",
+      "assets/dungeon/hero3_graded/spear/atk1.png",
+      "assets/dungeon/hero3_graded/spear/atk2.png",
+      "assets/dungeon/hero3_graded/spear/atk3.png",
+      "assets/dungeon/hero3_graded/spear/block.png",
+      "assets/dungeon/hero3_graded/spear/cast.png",
+      "assets/dungeon/hero3_graded/spear/dead.png",
+      "assets/dungeon/hero3_graded/spear/dodge.png",
+      "assets/dungeon/hero3_graded/spear/fall.png",
+      "assets/dungeon/hero3_graded/spear/hurt.png",
+      "assets/dungeon/hero3_graded/spear/idle.png",
+      "assets/dungeon/hero3_graded/spear/jump.png",
+      "assets/dungeon/hero3_graded/spear/run.png",
+      "assets/dungeon/hero3_graded/sword/atk1.png",
+      "assets/dungeon/hero3_graded/sword/atk2.png",
+      "assets/dungeon/hero3_graded/sword/atk3.png",
+      "assets/dungeon/hero3_graded/sword/block.png",
+      "assets/dungeon/hero3_graded/sword/cast.png",
+      "assets/dungeon/hero3_graded/sword/dead.png",
+      "assets/dungeon/hero3_graded/sword/dodge.png",
+      "assets/dungeon/hero3_graded/sword/fall.png",
+      "assets/dungeon/hero3_graded/sword/hurt.png",
+      "assets/dungeon/hero3_graded/sword/idle.png",
+      "assets/dungeon/hero3_graded/sword/jump.png",
+      "assets/dungeon/hero3_graded/sword/run.png",
+      "assets/dungeon/hero3_meowa/_batch/blade_atk1_poll/job_166ca4a67ae843a1aefd1e37ffdc76ae/edited.png",
+      "assets/dungeon/hero3_meowa/_batch/blade_atk1_poll/job_166ca4a67ae843a1aefd1e37ffdc76ae/final_outputs.json",
+      "assets/dungeon/hero3_meowa/_batch/blade_idle_poll/job_f1ca4f3e277d4dfa9697e32bddb6abb7/edited.png",
+      "assets/dungeon/hero3_meowa/_batch/blade_idle_poll/job_f1ca4f3e277d4dfa9697e32bddb6abb7/final_outputs.json",
+      "assets/dungeon/hero3_meowa/_batch/blade_run_poll/job_34cdd87528a749299c8dbba4fc2c1c71/edited.png",
+      "assets/dungeon/hero3_meowa/_batch/blade_run_poll/job_34cdd87528a749299c8dbba4fc2c1c71/final_outputs.json",
+      "assets/dungeon/hero3_meowa/_batch/sword_jump_poll/job_e431695e16af4254af36e84e2eec5fae/edited.png",
+      "assets/dungeon/hero3_meowa/_batch/sword_jump_poll/job_e431695e16af4254af36e84e2eec5fae/final_outputs.json",
+      "assets/dungeon/hero3_meowa/_meta.json",
+      "assets/dungeon/hero3_meowa/blade_atk1.png",
+      "assets/dungeon/hero3_meowa/blade_idle.png",
+      "assets/dungeon/hero3_meowa/blade_jump.png",
+      "assets/dungeon/hero3_meowa/blade_run.png",
+      "assets/dungeon/hero3_meowa/spear_atk1.png",
+      "assets/dungeon/hero3_meowa/spear_idle.png",
+      "assets/dungeon/hero3_meowa/spear_jump.png",
+      "assets/dungeon/hero3_meowa/spear_run.png",
+      "assets/dungeon/hero3_meowa/sword_atk1.png",
+      "assets/dungeon/hero3_meowa/sword_jump.png",
+      "assets/dungeon/xianxia/art/blade.jpg",
+      "assets/dungeon/xianxia/art/spear.jpg",
+      "assets/dungeon/xianxia/art/sword.jpg",
+      "assets/dungeon/xianxia/backgrounds/bg_far_01_00.png",
+      "assets/dungeon/xianxia/backgrounds/bg_far_01_02.png",
+      "assets/dungeon/xianxia/backgrounds/bg_far_01_03.png",
+      "assets/dungeon/xianxia/backgrounds/bg_mid_01_00.png",
+      "assets/dungeon/xianxia/backgrounds/bg_mid_01_03.png",
+      "assets/dungeon/xianxia/backgrounds/bg_mid_02_01.png",
+      "assets/dungeon/xianxia/backgrounds/bg_mid_02_04.png",
+      "assets/dungeon/xianxia/backgrounds/bg_near_01_02.png",
+      "assets/dungeon/xianxia/backgrounds/bg_near_02_00.png",
+      "assets/dungeon/xianxia/backgrounds/bg_near_02_01.png",
+      "assets/dungeon/xianxia/backgrounds/bg_near_02_03.png",
+      "assets/dungeon/xianxia/boss/attack_a.png",
+      "assets/dungeon/xianxia/boss/attack_b.png",
+      "assets/dungeon/xianxia/boss/death.png",
+      "assets/dungeon/xianxia/boss/hurt.png",
+      "assets/dungeon/xianxia/boss/idle.png",
+      "assets/dungeon/xianxia/boss/move.png",
+      "assets/dungeon/xianxia/boss/special.png",
+      "assets/dungeon/xianxia/bossbg_0.jpg",
+      "assets/dungeon/xianxia/bossbg_1.jpg",
+      "assets/dungeon/xianxia/bossbg_2.jpg",
+      "assets/dungeon/xianxia/bossbg_3.jpg",
+      "assets/dungeon/xianxia/enemies/golem_attack.png",
+      "assets/dungeon/xianxia/enemies/golem_death.png",
+      "assets/dungeon/xianxia/enemies/golem_hurt.png",
+      "assets/dungeon/xianxia/enemies/golem_idle.png",
+      "assets/dungeon/xianxia/enemies/golem_move.png",
+      "assets/dungeon/xianxia/enemies/jiangshi_attack.png",
+      "assets/dungeon/xianxia/enemies/jiangshi_death.png",
+      "assets/dungeon/xianxia/enemies/jiangshi_hurt.png",
+      "assets/dungeon/xianxia/enemies/jiangshi_idle.png",
+      "assets/dungeon/xianxia/enemies/jiangshi_move.png",
+      "assets/dungeon/xianxia/enemies/skeleton_attack.png",
+      "assets/dungeon/xianxia/enemies/skeleton_death.png",
+      "assets/dungeon/xianxia/enemies/skeleton_hurt.png",
+      "assets/dungeon/xianxia/enemies/skeleton_idle.png",
+      "assets/dungeon/xianxia/enemies/skeleton_move.png",
+      "assets/dungeon/xianxia/fx/ink_splash.png",
+      "assets/dungeon/xianxia/fx/mirror_shatter.png",
+      "assets/dungeon/xianxia/fx/moon_arc.png",
+      "assets/dungeon/xianxia/fx/sword_qi.png",
+      "assets/dungeon/xianxia/fx/tribulation.png",
+      "assets/dungeon/xianxia/hero/atk1.png",
+      "assets/dungeon/xianxia/hero/atk2.png",
+      "assets/dungeon/xianxia/hero/atk3.png",
+      "assets/dungeon/xianxia/hero/block.png",
+      "assets/dungeon/xianxia/hero/cast.png",
+      "assets/dungeon/xianxia/hero/dead.png",
+      "assets/dungeon/xianxia/hero/dodge.png",
+      "assets/dungeon/xianxia/hero/fall.png",
+      "assets/dungeon/xianxia/hero/hurt.png",
+      "assets/dungeon/xianxia/hero/idle.png",
+      "assets/dungeon/xianxia/hero/jump.png",
+      "assets/dungeon/xianxia/hero/run.png",
+      "assets/dungeon/xianxia/hero3/blade/atk1.png",
+      "assets/dungeon/xianxia/hero3/blade/dead.png",
+      "assets/dungeon/xianxia/hero3/blade/hurt.png",
+      "assets/dungeon/xianxia/hero3/blade/idle.png",
+      "assets/dungeon/xianxia/hero3/blade/run.png",
+      "assets/dungeon/xianxia/hero3/spear/atk1.png",
+      "assets/dungeon/xianxia/hero3/spear/dead.png",
+      "assets/dungeon/xianxia/hero3/spear/hurt.png",
+      "assets/dungeon/xianxia/hero3/spear/idle.png",
+      "assets/dungeon/xianxia/hero3/spear/run.png",
+      "assets/dungeon/xianxia/hero3/sword/atk1.png",
+      "assets/dungeon/xianxia/hero3/sword/atk2.png",
+      "assets/dungeon/xianxia/hero3/sword/atk3.png",
+      "assets/dungeon/xianxia/hero3/sword/block.png",
+      "assets/dungeon/xianxia/hero3/sword/cast.png",
+      "assets/dungeon/xianxia/hero3/sword/dead.png",
+      "assets/dungeon/xianxia/hero3/sword/dodge.png",
+      "assets/dungeon/xianxia/hero3/sword/fall.png",
+      "assets/dungeon/xianxia/hero3/sword/hurt.png",
+      "assets/dungeon/xianxia/hero3/sword/idle.png",
+      "assets/dungeon/xianxia/hero3/sword/jump.png",
+      "assets/dungeon/xianxia/hero3/sword/run.png",
+      "assets/dungeon/xianxia/hero_c/blade/atk1.png",
+      "assets/dungeon/xianxia/hero_c/blade/atk2.png",
+      "assets/dungeon/xianxia/hero_c/blade/atk3.png",
+      "assets/dungeon/xianxia/hero_c/blade/block.png",
+      "assets/dungeon/xianxia/hero_c/blade/cast.png",
+      "assets/dungeon/xianxia/hero_c/blade/dead.png",
+      "assets/dungeon/xianxia/hero_c/blade/dodge.png",
+      "assets/dungeon/xianxia/hero_c/blade/fall.png",
+      "assets/dungeon/xianxia/hero_c/blade/hurt.png",
+      "assets/dungeon/xianxia/hero_c/blade/idle.png",
+      "assets/dungeon/xianxia/hero_c/blade/jump.png",
+      "assets/dungeon/xianxia/hero_c/blade/run.png",
+      "assets/dungeon/xianxia/hero_c/spear/atk1.png",
+      "assets/dungeon/xianxia/hero_c/spear/atk2.png",
+      "assets/dungeon/xianxia/hero_c/spear/atk3.png",
+      "assets/dungeon/xianxia/hero_c/spear/block.png",
+      "assets/dungeon/xianxia/hero_c/spear/cast.png",
+      "assets/dungeon/xianxia/hero_c/spear/dead.png",
+      "assets/dungeon/xianxia/hero_c/spear/dodge.png",
+      "assets/dungeon/xianxia/hero_c/spear/fall.png",
+      "assets/dungeon/xianxia/hero_c/spear/hurt.png",
+      "assets/dungeon/xianxia/hero_c/spear/idle.png",
+      "assets/dungeon/xianxia/hero_c/spear/jump.png",
+      "assets/dungeon/xianxia/hero_c/spear/run.png",
+      "assets/dungeon/xianxia/hero_c/sword/atk1.png",
+      "assets/dungeon/xianxia/hero_c/sword/atk2.png",
+      "assets/dungeon/xianxia/hero_c/sword/atk3.png",
+      "assets/dungeon/xianxia/hero_c/sword/block.png",
+      "assets/dungeon/xianxia/hero_c/sword/cast.png",
+      "assets/dungeon/xianxia/hero_c/sword/dead.png",
+      "assets/dungeon/xianxia/hero_c/sword/dodge.png",
+      "assets/dungeon/xianxia/hero_c/sword/fall.png",
+      "assets/dungeon/xianxia/hero_c/sword/hurt.png",
+      "assets/dungeon/xianxia/hero_c/sword/idle.png",
+      "assets/dungeon/xianxia/hero_c/sword/jump.png",
+      "assets/dungeon/xianxia/hero_c/sword/run.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M2.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_body_M3.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M2.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_ground_top_M3.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_L.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M2.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_M3.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_top_R.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_L.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_M.png",
+      "assets/dungeon/xianxia/terrain/tr_xianxia_set_bluestone_platform_under_R.png",
+      "assets/gate-lite-DLIx-RSd.webp",
+      "assets/index-9OEnxzXc.js",
+      "assets/index-BFqThhdu.js",
+      "assets/index-BTZe5bSe.js",
+      "assets/index-C9hBSr40.css",
+      "assets/index-CKLlvKrh.js",
+      "assets/index-CPny9rXW.css",
+      "assets/index-CzhXYK_N.js",
+      "assets/index-K3gwI_Uh.js",
+      "assets/index-UVBcRXZk.js",
+      "assets/pano/forest7.jpg",
+      "assets/scenes/gate-lite.webp",
+      "assets/scenes/gate-v2.jpg",
+      "assets/scenes/plaza-sky.jpg",
+      "assets/scenes/sect-map.jpg",
+      "assets/scenes/sect-map2.jpg",
+      "assets/video/intro-b-poster.jpg",
+      "assets/video/intro-poster.jpg"
+    ]
+  },
+  "ai_disclosure": [
+    "本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。",
+    "文本：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。",
+    "图像：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。",
+    "音频：背景音乐与部分环境音为 AI / 程序化生成或素材处理；开场旁白为语音合成（TTS），不含真人配音，也不含对真人声音的克隆。",
+    "视频：开场动画为 AI 生成视频，经剪辑与画幅处理。",
+    "3D：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。",
+    "以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。"
+  ],
+  "checks": [
+    {
+      "ok": true,
+      "label": "legal-config aiDisclosure 7 条",
+      "detail": "7"
+    },
+    {
+      "ok": true,
+      "label": "zip 存在",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip ≤60MB (60,000,000 B)",
+      "detail": "57156216 B"
+    },
+    {
+      "ok": true,
+      "label": "zip sha256 可读",
+      "detail": "96afb3ea0dee"
+    },
+    {
+      "ok": true,
+      "label": "zip 完整性 testzip 通过",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/README.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/OFFLINE.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/FEEDBACK.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/feedback-template.csv",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/start.py",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/start.bat",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/index.html",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/scenes.html",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/scenes.js",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/assets/index-zR0I_6LY.js",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 含 lingxu-1.0-rc-playable/THIRD_PARTY_LICENSES.txt",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无 source map",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无 .git",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无 node_modules",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-1.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-2.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-3.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-4.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-5.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/bgm-6.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/battle.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/bgm/ending.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/music/tiyuan-01.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/intro-a-full.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 无禁用音频 assets/voice/intro-b-full.mp3",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip scenes.js sha1 = 线上 1.0-rc 指纹",
+      "detail": "d3b60f4370a4460d7d431f81a192b3f87760b45b"
+    },
+    {
+      "ok": true,
+      "label": "zip index.html 引用 1.0-rc 入口",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip 说明无凭据",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip README 严格 5 行",
+      "detail": "5"
+    },
+    {
+      "ok": true,
+      "label": "README 写明真人试玩 0/5 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "README 写明 88 条 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "zip README 与交付副本一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "本作在开发中使用了生成式 AI 工具"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "文本：事件卡、人物对话与叙述文本由生"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "图像：场景全景、舆图、事件 CG、人"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "音频：背景音乐与部分环境音为 AI "
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "视频：开场动画为 AI 生成视频，经"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "3D：后山秘境五景的场景、贴图与音效"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含 AI 披露原文",
+      "detail": "以上内容不涉及对在世艺术家具体作品的"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 88 条 `BLOCKED`",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 322,508",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 约 32 万字",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 64 分",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 raw 59",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 117 卡",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 280 世 11/12",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 12/12",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 v0.4.0",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 含口径/合规 index-zR0I_6LY.js",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 卡住",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 原话",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 再玩意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 推荐意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 NPS",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 含字段 分钟",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 标注 0/5 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "feedback-template.csv 1 表头 + 5 行",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "feedback-template P01 状态 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "feedback-template P02 状态 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "feedback-template P03 状态 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "feedback-template P04 状态 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "feedback-template P05 状态 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "start.py 语法可编译",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本标 15 分钟",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本含 9 分钟自由玩",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本标明不剧透",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本标注 0/5 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 飞升",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 坐化",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 渡劫三问",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 十二结局",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 账本到期",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 回响链",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 阿蘅",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 沈三",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 青梧",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 白棠",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 小满",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 裴七",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 周砚",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 赵阈",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 绛衣",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "主持脚本无剧透词 陈执事",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 卡点",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 原话",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 再玩意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 推荐意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 NPS",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 试玩时长",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "观察表含 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 卡点",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 原话",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 再玩意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 推荐意愿",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 NPS",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "回收模板含 时长",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 01-host-script-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 01-host-script-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 02-observe-sheet.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 02-observe-sheet.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 03-feedback-form.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 03-feedback-form.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 04-recovery-template.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 04-recovery-template.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 04-summary-template.csv",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 04-summary-template.csv",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本存在 05-consent-and-privacy-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host 副本与 P-21-v3 一致 05-consent-and-privacy-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "本作在开发中使用了生成式 AI 工具"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "文本：事件卡、人物对话与叙述文本由生"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "图像：场景全景、舆图、事件 CG、人"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "音频：背景音乐与部分环境音为 AI "
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "视频：开场动画为 AI 生成视频，经"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "3D：后山秘境五景的场景、贴图与音效"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 AI 披露原文",
+      "detail": "以上内容不涉及对在世艺术家具体作品的"
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 88 条 `BLOCKED`",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 322,508",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 约 32 万字",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 64 分",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 raw 59",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 117 卡",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 280 世 11/12",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 12/12",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 P-21-v3/01-host-script-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 主文档含 lingxu-1.0-rc-playable.zip",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/01-host-script-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/02-observe-sheet.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/03-feedback-form.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/04-recovery-template.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/04-summary-template.csv",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 链接目标存在 P-21-v3/05-consent-and-privacy-15min.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "旧口径数字（事件数 / 旧字数）0 命中",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "旧口径数字 0 命中",
+      "detail": "已扫描 P-21 / P-21-v3 / deliver / 证据 / 报告"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "本作在开发中使用了生成式 AI 工具"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "文本：事件卡、人物对话与叙述文本由生"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "图像：场景全景、舆图、事件 CG、人"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "音频：背景音乐与部分环境音为 AI "
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "视频：开场动画为 AI 生成视频，经"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "3D：后山秘境五景的场景、贴图与音效"
+    },
+    {
+      "ok": true,
+      "label": "报告含 AI 披露原文",
+      "detail": "以上内容不涉及对在世艺术家具体作品的"
+    },
+    {
+      "ok": true,
+      "label": "报告含 88 条",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "报告含 BLOCKED",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "报告含 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "报告含 R-18-08",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "报告无旧口径数字",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "报告无凭据",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "交付物无凭据扫描完成",
+      "detail": ""
+    }
+  ]
+}
