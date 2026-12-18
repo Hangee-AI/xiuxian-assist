@@ -124,5 +124,6 @@ node scripts/verify-rights-ledger.mjs > docs/review/w7/C3/verify-rights-ledger.j
 
 ## 8. 交付与推送状态
 
-- 本地交付分支：`deliver/W7-C3`（基于 `lingxu/integration @ 2d1fa4f`）。
-- push 状态：见文末回填（仅尝试 push `deliver/W7-C3`；不 push `integration`/`main`；403 立即停手并走 bundle）。
+- 本地交付分支：`deliver/W7-C3`（基于 `lingxu/integration @ 2d1fa4f`）；提交 `c715401`。
+- push 状态：**已推送成功** `refs/heads/deliver/W7-C3` → `https://github.com/Hangee-AI/xiuxian-assist.git`（`* [new branch] deliver/W7-C3 -> deliver/W7-C3`，exit 0）；未 push `integration` / `main`；未 force；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`），用后已删除脚本，未写入任何文件/报告/`.git/config`/日志。
+- 远端交付分支：`origin/deliver/W7-C3` @ `c715401`（本回填提交后为新的 `deliver/W7-C3` HEAD；未 force）。
