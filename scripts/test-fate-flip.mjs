@@ -225,6 +225,7 @@ try {
       return { cardId: session && session.card || '', title: el?.querySelector('.ev-title')?.innerText?.trim() || '' };
     })()`);
     const fateBeforeCard = await evalJs("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()");
+    await waitFor("!document.getElementById('ink-wash')?.classList.contains('on')", 3000, 15);
     await clickSel('#panel-root [data-ev]');
     if (!(await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000))) {
       throw new Error(`${vp.id}: 首卡结算未出现`);

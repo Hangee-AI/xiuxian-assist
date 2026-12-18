@@ -275,6 +275,7 @@ try {
     let fateAfterCard = false;
     let fateExpandDelta = 0;
     if (!fateVisible) {
+      await waitFor("!document.getElementById('ink-wash')?.classList.contains('on')", 3000);
       await click('[data-ev]');
       await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000);
       await click('#ev-next');

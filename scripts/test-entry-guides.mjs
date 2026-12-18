@@ -84,7 +84,8 @@ section('Ⅱ 接线与既有入口');
   ok('不新增独立入口页（复用既有 openBackhill/openYujian）',
     !/location\.href\s*=\s*['"]\.\/[^'"]*(backhill|entry|guide)[^'"]*\.html/.test(guideMod) &&
     !/src\/entry-guides\.js[\s\S]*location\.href/.test(guideMod) &&
-    /location\.href = '\.\/shijing\.html\?from=scenes'/.test(scenesJs) &&
+    (/location\.href = '\.\/shijing\.html\?from=scenes'/.test(scenesJs) ||
+      /transitionTo\('\.\/shijing\.html\?from=scenes', 'backhill'\)/.test(scenesJs)) &&
     /yujian\.html\?from=\$\{encodeURIComponent\(from\)\}/.test(scenesJs));
   ok('不新增/不改存档 key（模块不读写存储，沿用 lingxu.hour.v1）',
     !/localStorage|sessionStorage/.test(guideMod) &&
