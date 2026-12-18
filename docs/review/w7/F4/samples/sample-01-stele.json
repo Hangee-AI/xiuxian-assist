@@ -1,0 +1,3120 @@
+{
+  "format": "lingxu.save.bundle",
+  "exportVersion": 2,
+  "save": {
+    "merit": 558,
+    "done": {
+      "gate": true,
+      "forest": true,
+      "sword": true,
+      "realm": true,
+      "library": true,
+      "alchemy": true
+    },
+    "spirit": {
+      "element": "water",
+      "elementName": "水",
+      "elementColor": "#8ab6d9",
+      "subElement": "wood",
+      "subElementName": "木",
+      "roots": {
+        "metal": 12,
+        "fire": 17,
+        "earth": 9,
+        "water": 88,
+        "wood": 37
+      },
+      "purity": 90,
+      "gradeKey": "heaven",
+      "gradeName": "天灵根",
+      "gradeTone": "#f7e9c0",
+      "gradeHp": 155,
+      "traits": [
+        {
+          "id": "shenshi",
+          "name": "神识",
+          "desc": "秘境开局自动点破一件信物"
+        },
+        {
+          "id": "tipo",
+          "name": "体魄",
+          "desc": "渡劫成功率 +10%"
+        },
+        {
+          "id": "jiangu",
+          "name": "剑骨",
+          "desc": "剑冢可拔「无锋」，剑意加成翻倍",
+          "fate": "jiangu"
+        }
+      ],
+      "rootName": "水天灵根",
+      "at": 1797610803999
+    },
+    "sword": null,
+    "tribulation": {
+      "ok": true,
+      "rate": 0.75,
+      "retried": false
+    },
+    "life": {
+      "bornAt": 1797610803999,
+      "year": 440,
+      "span": 440,
+      "wu": 47,
+      "karma": 0,
+      "chronicle": [
+        {
+          "year": 240,
+          "kind": "omen",
+          "text": "你答应小满的事，最后没做成。",
+          "npc": "xiao"
+        },
+        {
+          "year": 240,
+          "kind": "omen",
+          "text": "你答应小满的事，最后没做成。",
+          "npc": "xiao"
+        },
+        {
+          "year": 240,
+          "kind": "deed",
+          "text": "丹房起火，你冲进去抢出一炉丹。",
+          "npc": null
+        },
+        {
+          "year": 240,
+          "kind": "deed",
+          "text": "你找执法长老把借出去的2块灵石收了回来。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 240,
+          "kind": "deed",
+          "text": "你和哑剑客说好的事，提前办了。",
+          "npc": "w_08"
+        },
+        {
+          "year": 244,
+          "kind": "deed",
+          "text": "你在「井口」这一章该做的事，做成了。（道行 +40 · 悟 +2）",
+          "npc": null
+        },
+        {
+          "year": 244,
+          "kind": "bond",
+          "text": "白棠托你一件事：剑鞘裂了。",
+          "npc": "baitang"
+        },
+        {
+          "year": 244,
+          "kind": "omen",
+          "text": "路口那盏灯，你挪到了屋檐下。",
+          "npc": "w_03"
+        },
+        {
+          "year": 244,
+          "kind": "deed",
+          "text": "有人向你借十年。你没借。",
+          "npc": null
+        },
+        {
+          "year": 248,
+          "kind": "omen",
+          "text": "说书人这件事，记进账里了：说书人照着你的样子编了一段书。",
+          "npc": "w_06"
+        },
+        {
+          "year": 248,
+          "kind": "bond",
+          "text": "师父把他的旧剑给了你。剑鞘上有一道旧划痕。",
+          "npc": null
+        },
+        {
+          "year": 260,
+          "kind": "omen",
+          "text": "你答应白棠的事，最后没做成。",
+          "npc": "baitang"
+        },
+        {
+          "year": 260,
+          "kind": "bond",
+          "text": "青梧托你一件事：苦不苦。",
+          "npc": "qingwu"
+        },
+        {
+          "year": 260,
+          "kind": "omen",
+          "text": "说书人这件事，记进账里了：说书人记着你说「由他们讲」。",
+          "npc": "w_06"
+        },
+        {
+          "year": 260,
+          "kind": "omen",
+          "text": "你见过一座旧山门。第二年再去，雾没有退。",
+          "npc": null
+        },
+        {
+          "year": 264,
+          "kind": "omen",
+          "text": "盲厨子这件事，记进账里了：你欠盲厨子一顿饭。",
+          "npc": "w_09"
+        },
+        {
+          "year": 264,
+          "kind": "bond",
+          "text": "徒弟第一次独立把事办成了。你说：下回还你去。",
+          "npc": null
+        },
+        {
+          "year": 268,
+          "kind": "omen",
+          "text": "陈执事让你下山送一趟钱，你问他那是谁家。",
+          "npc": "chen"
+        },
+        {
+          "year": 268,
+          "kind": "omen",
+          "text": "你的钱袋被人开了，丢了 31 枚灵石。你没有声张。",
+          "npc": null
+        },
+        {
+          "year": 272,
+          "kind": "omen",
+          "text": "你答应青梧的事，最后没做成。",
+          "npc": "qingwu"
+        },
+        {
+          "year": 272,
+          "kind": "bond",
+          "text": "undefined托你一件事：裂了的戒尺。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 272,
+          "kind": "omen",
+          "text": "陈执事从后山捎回半页火候纸，上面只有火候，没有名字。",
+          "npc": null
+        },
+        {
+          "year": 272,
+          "kind": "deed",
+          "text": "你找盲厨子把借出去的2块灵石收了回来。",
+          "npc": "w_09"
+        },
+        {
+          "year": 276,
+          "kind": "deed",
+          "text": "冬天溪边，你把青梧的手从水里拉出来。",
+          "npc": "qingwu"
+        },
+        {
+          "year": 276,
+          "kind": "deed",
+          "text": "同门捎回一壶酒，你们在檐下喝到月出。",
+          "npc": null
+        },
+        {
+          "year": 280,
+          "kind": "deed",
+          "text": "后山那炉封了几年，你上去劈了一捆柴，把它烧热了一次。"
+        },
+        {
+          "year": 280,
+          "kind": "omen",
+          "text": "你给后山那口封了的炉子烧了最后一次火。"
+        },
+        {
+          "year": 280,
+          "kind": "deed",
+          "text": "隔壁炉炸了。你把人拖了出来。",
+          "npc": null
+        },
+        {
+          "year": 284,
+          "kind": "omen",
+          "text": "你答应elder_03的事，最后没做成。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 284,
+          "kind": "bond",
+          "text": "你自己托你一件事：拔一次。",
+          "npc": null
+        },
+        {
+          "year": 284,
+          "kind": "bond",
+          "text": "你在执事房认下那笔「请托代考」，替一个外门孩子把名册腾干净。",
+          "npc": "zhao"
+        },
+        {
+          "year": 284,
+          "kind": "omen",
+          "text": "赵阈这件事，记进账里了：你在执事房认下「请托代考」，替赵阈保的那个孩子腾清了名册。",
+          "npc": "zhao"
+        },
+        {
+          "year": 284,
+          "kind": "omen",
+          "text": "夜里剑冢有声。你伏在地上数到十七。",
+          "npc": null
+        },
+        {
+          "year": 288,
+          "kind": "omen",
+          "text": "赵阈走了。你在执事房认下「请托代考」，替赵阈保的那个孩子腾清了名册，也就没人来收了。",
+          "npc": "zhao"
+        },
+        {
+          "year": 288,
+          "kind": "bond",
+          "text": "绛衣托你一件事：那口井。",
+          "npc": "jiangyi"
+        },
+        {
+          "year": 288,
+          "kind": "bond",
+          "text": "陈执事把一炉废丹记成炉耗，把药柜少的两味写成鼠耗。",
+          "npc": "chen"
+        },
+        {
+          "year": 288,
+          "kind": "omen",
+          "text": "陈执事这件事，记进账里了：陈执事把一炉废丹记在自己名下，把药柜少的两味写成鼠耗。",
+          "npc": "chen"
+        },
+        {
+          "year": 288,
+          "kind": "bond",
+          "text": "山门口一个散修向你要丹。你给了。他说：我会记住。",
+          "npc": null
+        },
+        {
+          "year": 292,
+          "kind": "omen",
+          "text": "陈执事走了。陈执事把一炉废丹记在自己名下，把药柜少的两味写成鼠耗，也就没人来收了。",
+          "npc": "chen"
+        },
+        {
+          "year": 300,
+          "kind": "omen",
+          "text": "你答应绛衣的事，最后没做成。",
+          "npc": "jiangyi"
+        },
+        {
+          "year": 300,
+          "kind": "omen",
+          "text": "你答应自己的事，最后没做成。",
+          "npc": null
+        },
+        {
+          "year": 300,
+          "kind": "bond",
+          "text": "裴七托你一件事：界石那棵树。",
+          "npc": "peiqi"
+        },
+        {
+          "year": 300,
+          "kind": "bond",
+          "text": "值夜私放人入山，执法长老把这一笔记成察看，保人写了她的名字。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 300,
+          "kind": "omen",
+          "text": "执法长老这件事，记进账里了：执法长老把该记的一笔过压成察看，保单的保人一栏写了她的名字。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 300,
+          "kind": "omen",
+          "text": "青梧说你腿上有旧伤。你说没有。",
+          "npc": null
+        },
+        {
+          "year": 304,
+          "kind": "omen",
+          "text": "说书人这件事，记进账里了：你只给说书人讲了能讲的那半截。",
+          "npc": "w_06"
+        },
+        {
+          "year": 304,
+          "kind": "deed",
+          "text": "路边有孩子哭。你给他指了个方向。",
+          "npc": null
+        },
+        {
+          "year": 304,
+          "kind": "deed",
+          "text": "你和执法长老说好的事，提前办了。",
+          "npc": "elder_03"
+        },
+        {
+          "year": 308,
+          "kind": "omen",
+          "text": "盲厨子这件事，记进账里了：你问盲厨子为什么不自己下山送那锅菜。",
+          "npc": "w_09"
+        },
+        {
+          "year": 312,
+          "kind": "omen",
+          "text": "你答应裴七的事，最后没做成。",
+          "npc": "peiqi"
+        },
+        {
+          "year": 312,
+          "kind": "omen",
+          "text": "有人半夜敲你的门。你跟着脚印走到丹房后面，脚印断了。",
+          "npc": null
+        },
+        {
+          "year": 312,
+          "kind": "deed",
+          "text": "你和说书人说好的事，提前办了。",
+          "npc": "w_06"
+        },
+        {
+          "year": 312,
+          "kind": "deed",
+          "text": "你和盲厨子说好的事，提前办了。",
+          "npc": "w_09"
+        },
+        {
+          "year": 316,
+          "kind": "bond",
+          "text": "undefined托你一件事：书里的你。",
+          "npc": "w_06"
+        },
+        {
+          "year": 316,
+          "kind": "deed",
+          "text": "同门调走那年，你开了他捎来的酒，把半壶倒在他常坐的台阶上。"
+        },
+        {
+          "year": 316,
+          "kind": "deed",
+          "text": "执事要领来的少年，你没有收。",
+          "npc": null
+        },
+        {
+          "year": 320,
+          "kind": "omen",
+          "text": "魔道女子这件事，记进账里了：你雇了一辆拉炭的车，把魔道女子送出山口。",
+          "npc": "w_07"
+        },
+        {
+          "year": 320,
+          "kind": "deed",
+          "text": "旧册子上有别人的批注，你没信。",
+          "npc": null
+        },
+        {
+          "year": 324,
+          "kind": "bond",
+          "text": "你没跪拜师，只问掌门能不能说不。他给了你主殿后门的钥匙。",
+          "npc": "zongzhu"
+        },
+        {
+          "year": 324,
+          "kind": "omen",
+          "text": "掌门这件事，记进账里了：你没有行拜师礼，却接下了主殿后门的钥匙和那份差事。",
+          "npc": "zongzhu"
+        },
+        {
+          "year": 328,
+          "kind": "omen",
+          "text": "你答应w_06的事，最后没做成。",
+          "npc": "w_06"
+        },
+        {
+          "year": 328,
+          "kind": "deed",
+          "text": "你炼的丹被同门抢了名，你找执事说清楚了。名字添得比他的小。",
+          "npc": null
+        },
+        {
+          "year": 328,
+          "kind": "deed",
+          "text": "你和魔道女子说好的事，提前办了。",
+          "npc": "w_07"
+        },
+        {
+          "year": 332,
+          "kind": "omen",
+          "text": "一柄无名的旧剑插在剑冢风口，你说不是你的。",
+          "npc": "swordmaid"
+        },
+        {
+          "year": 332,
+          "kind": "deed",
+          "text": "哑剑客刻下「别学我」。你在背面刻了「已经学了」。",
+          "npc": null
+        },
+        {
+          "year": 332,
+          "kind": "deed",
+          "text": "你和掌门说好的事，提前办了。",
+          "npc": "zongzhu"
+        },
+        {
+          "year": 336,
+          "kind": "bond",
+          "text": "你问红姑渗水的东头那间给谁，她让你自己定。",
+          "npc": "steward"
+        },
+        {
+          "year": 336,
+          "kind": "omen",
+          "text": "红姑这件事，记进账里了：红姑把西厢的房册交给你分，渗水那间给谁，她没给答案。",
+          "npc": "steward"
+        },
+        {
+          "year": 336,
+          "kind": "omen",
+          "text": "你开始按梦里的字，找后山那道门。",
+          "npc": null
+        },
+        {
+          "year": 348,
+          "kind": "deed",
+          "text": "房册上那个「伯」你没改，带人去户籍房开了证明。",
+          "npc": "steward"
+        },
+        {
+          "year": 348,
+          "kind": "omen",
+          "text": "红姑这件事，记进账里了：房册上那个写错的字你没动，红姑看着你带人走了三趟户籍房。",
+          "npc": "steward"
+        },
+        {
+          "year": 348,
+          "kind": "bond",
+          "text": "同门借走你一株药。他说下月还。",
+          "npc": null
+        },
+        {
+          "year": 352,
+          "kind": "bond",
+          "text": "青梧托你一件事：空篮子。",
+          "npc": "qingwu"
+        },
+        {
+          "year": 352,
+          "kind": "omen",
+          "text": "藏经阁的老执事让你抄经，你说接不了。",
+          "npc": "lib_clerk"
+        },
+        {
+          "year": 352,
+          "kind": "deed",
+          "text": "你在山脚喝了一碗热水。阿婆的儿子上山三十年，没下来过。",
+          "npc": null
+        },
+        {
+          "year": 356,
+          "kind": "deed",
+          "text": "内门换锁，你替红姑核完房册、在末页画了押。",
+          "npc": "steward"
+        },
+        {
+          "year": 356,
+          "kind": "deed",
+          "text": "雨里有个妇人抱着孩子求丹，你把山门关上了。",
+          "npc": null
+        },
+        {
+          "year": 360,
+          "kind": "omen",
+          "text": "你答应青梧的事，最后没做成。",
+          "npc": "qingwu"
+        },
+        {
+          "year": 360,
+          "kind": "omen",
+          "text": "执尺长老把尺递给你，让你念，你放了回去。",
+          "npc": "measure_elder"
+        },
+        {
+          "year": 360,
+          "kind": "deed",
+          "text": "裴七在广场上拦你，你侧身让开了。",
+          "npc": "peiqi"
+        },
+        {
+          "year": 364,
+          "kind": "bond",
+          "text": "你只肯帮工，不肯在药圃竹牌上写名字。",
+          "npc": "dan_granny"
+        },
+        {
+          "year": 364,
+          "kind": "omen",
+          "text": "丹房婆婆这件事，记进账里了：你答应春分前后去药圃帮三天工，名字没写。",
+          "npc": "dan_granny"
+        },
+        {
+          "year": 364,
+          "kind": "deed",
+          "text": "有人说抄经是为了记住。你说是。",
+          "npc": null
+        },
+        {
+          "year": 368,
+          "kind": "bond",
+          "text": "你陪抄书人去执事房报了缺页，老执事扣了她三个月月钱。",
+          "npc": "lib_scribe"
+        },
+        {
+          "year": 368,
+          "kind": "omen",
+          "text": "抄书人这件事，记进账里了：你陪抄书人去执事房报了缺页，她记着这笔，说往后有事先找你。",
+          "npc": "lib_scribe"
+        },
+        {
+          "year": 368,
+          "kind": "bond",
+          "text": "当年那个讨丹的散修回来了。他还了一颗更好的丹，说两清了。",
+          "npc": null
+        },
+        {
+          "year": 368,
+          "kind": "deed",
+          "text": "你向丹房婆婆开了口，这份人情换成了 4 块灵石。",
+          "npc": "dan_granny"
+        },
+        {
+          "year": 372,
+          "kind": "bond",
+          "text": "那个女子托你一件事：太紧了。",
+          "npc": "nvzi"
+        },
+        {
+          "year": 372,
+          "kind": "deed",
+          "text": "台脚那三截雷击木，你按价买下，留在台上。",
+          "npc": "laozu"
+        },
+        {
+          "year": 372,
+          "kind": "omen",
+          "text": "守台老人这件事，记进账里了：你花四块灵石买下三截雷击木，留在了台上。",
+          "npc": "laozu"
+        },
+        {
+          "year": 372,
+          "kind": "bond",
+          "text": "剑冢里那个女子说：拔得动的，都不该拔。",
+          "npc": "nvzi"
+        },
+        {
+          "year": 376,
+          "kind": "omen",
+          "text": "守台老人走了。你花四块灵石买下三截雷击木，留在了台上，也就没人来收了。",
+          "npc": "laozu"
+        },
+        {
+          "year": 376,
+          "kind": "bond",
+          "text": "你自己托你一件事：差的那几步。",
+          "npc": null
+        },
+        {
+          "year": 376,
+          "kind": "deed",
+          "text": "你替抄书人写了回信，认下抄错的字，二百文药钱由她赔。",
+          "npc": "lib_scribe"
+        },
+        {
+          "year": 376,
+          "kind": "omen",
+          "text": "抄书人这件事，记进账里了：你替抄书人代笔写了认错的回信，她说往后有事一定先找你。",
+          "npc": "lib_scribe"
+        },
+        {
+          "year": 376,
+          "kind": "omen",
+          "text": "雾里有只狐狸问你它像不像人。你说：像。",
+          "npc": null
+        },
+        {
+          "year": 388,
+          "kind": "omen",
+          "text": "你答应自己的事，最后没做成。",
+          "npc": null
+        },
+        {
+          "year": 388,
+          "kind": "omen",
+          "text": "你答应那个女子的事，最后没做成。",
+          "npc": "nvzi"
+        },
+        {
+          "year": 388,
+          "kind": "omen",
+          "text": "抄书人要把底本带出阁换页，你把布包放回了桌上。",
+          "npc": "lib_scribe"
+        },
+        {
+          "year": 388,
+          "kind": "deed",
+          "text": "雨后，你把药圃边的野药摘干净了。",
+          "npc": null
+        },
+        {
+          "year": 392,
+          "kind": "bond",
+          "text": "undefined托你一件事：少一颗珠子。",
+          "npc": "w_13"
+        },
+        {
+          "year": 392,
+          "kind": "omen",
+          "text": "周砚这件事，记进账里了：你给周砚买了一筐炭，两个人对抄名册。",
+          "npc": "zhouyan"
+        },
+        {
+          "year": 392,
+          "kind": "omen",
+          "text": "道比台上，你给裴七留了半招。他赢了，赢得不痛快。",
+          "npc": "peiqi"
+        },
+        {
+          "year": 396,
+          "kind": "omen",
+          "text": "山脚阿婆这件事，记进账里了：你替阿婆守摊，把茶价提到了五文，连戴孝的也收了。",
+          "npc": "w_03"
+        },
+        {
+          "year": 396,
+          "kind": "deed",
+          "text": "你把一封来路不明的信烧了。",
+          "npc": null
+        },
+        {
+          "year": 400,
+          "kind": "bond",
+          "text": "白棠托你一件事：赢来的酒。",
+          "npc": "baitang"
+        },
+        {
+          "year": 400,
+          "kind": "bond",
+          "text": "试锋那天，你把周砚的剑还了回去，用自己的上台。",
+          "npc": "zhouyan"
+        },
+        {
+          "year": 400,
+          "kind": "omen",
+          "text": "周砚这件事，记进账里了：试锋那天，你用自己的剑上台。",
+          "npc": "zhouyan"
+        },
+        {
+          "year": 400,
+          "kind": "deed",
+          "text": "你系上了宗门的紫绶。从此山上让路的人多了。",
+          "npc": null
+        },
+        {
+          "year": 404,
+          "kind": "omen",
+          "text": "你答应w_13的事，最后没做成。",
+          "npc": "w_13"
+        },
+        {
+          "year": 404,
+          "kind": "bond",
+          "text": "霜降那几天，你陪阿婆把老周的碗摆了七天。",
+          "npc": "w_03"
+        },
+        {
+          "year": 404,
+          "kind": "omen",
+          "text": "山脚阿婆这件事，记进账里了：霜降那七天，你陪阿婆守着一只空碗。",
+          "npc": "w_03"
+        },
+        {
+          "year": 404,
+          "kind": "omen",
+          "text": "经卷里夹着一封没写完的信。你读完，烧了。",
+          "npc": null
+        },
+        {
+          "year": 408,
+          "kind": "deed",
+          "text": "你在雾林里替小满喊来了人。",
+          "npc": "xiao"
+        },
+        {
+          "year": 408,
+          "kind": "deed",
+          "text": "丹房起火，你在门外一趟一趟递水。",
+          "npc": null
+        },
+        {
+          "year": 408,
+          "kind": "deed",
+          "text": "你向周砚开了口，这份人情换成了 4 块灵石。",
+          "npc": "zhouyan"
+        },
+        {
+          "year": 412,
+          "kind": "omen",
+          "text": "你答应白棠的事，最后没做成。",
+          "npc": "baitang"
+        },
+        {
+          "year": 412,
+          "kind": "omen",
+          "text": "裴七这件事，记进账里了：裴七认为你在执事面前驳了他的面子。",
+          "npc": "peiqi"
+        },
+        {
+          "year": 412,
+          "kind": "omen",
+          "text": "剑修师姐说：别人磨的剑，使着不顺手。",
+          "npc": null
+        },
+        {
+          "year": 412,
+          "kind": "deed",
+          "text": "你向山脚阿婆开了口，这份人情换成了 4 块灵石。",
+          "npc": "w_03"
+        },
+        {
+          "year": 416,
+          "kind": "bond",
+          "text": "undefined托你一件事：摘面具的时候。",
+          "npc": "w_14"
+        },
+        {
+          "year": 428,
+          "kind": "omen",
+          "text": "你答应w_14的事，最后没做成。",
+          "npc": "w_14"
+        },
+        {
+          "year": 428,
+          "kind": "deed",
+          "text": "你在北边的灵田盯了三年，带回四十枚灵石。",
+          "npc": null
+        },
+        {
+          "year": 428,
+          "kind": "omen",
+          "text": "那只狐狸穿上了人。你说它像人。它留下了一枚玉牌。",
+          "npc": null
+        },
+        {
+          "year": 428,
+          "kind": "deed",
+          "text": "你登门给裴七赔了礼，那口气算揭过去了。",
+          "npc": "peiqi"
+        }
+      ],
+      "choices": [
+        {
+          "y": 159,
+          "id": "lg_lg_daihua_lv_02_0",
+          "title": "回话的人",
+          "t": "把布包原样带回去",
+          "key": 1
+        },
+        {
+          "y": 159,
+          "id": "e_poison",
+          "title": "认错的草",
+          "t": "硬扛",
+          "key": 0
+        },
+        {
+          "y": 162,
+          "id": "lg_qizhi_open",
+          "title": "没署名的契",
+          "t": "收进袖子",
+          "key": 1
+        },
+        {
+          "y": 162,
+          "id": "e_daoke",
+          "title": "赌一把刀",
+          "t": "不赌，问他刀从哪来",
+          "key": 0
+        },
+        {
+          "y": 165,
+          "id": "lg_fuzhang_open",
+          "title": "一叠赊条",
+          "t": "一张一张替他认",
+          "key": 1
+        },
+        {
+          "y": 165,
+          "id": "m_home",
+          "title": "一封家书",
+          "t": "回去一趟（−2 年）",
+          "key": 1
+        },
+        {
+          "y": 224,
+          "id": "lg_baoshu_open",
+          "title": "一纸保书",
+          "t": "让她签",
+          "key": 1
+        },
+        {
+          "y": 224,
+          "id": "m_stall",
+          "title": "旧货摊",
+          "t": "买那枚玉（−18 灵石）",
+          "key": 1
+        },
+        {
+          "y": 228,
+          "id": "lg_jiuan_open",
+          "title": "旧案翻出来",
+          "t": "说实话，那晚她一个人",
+          "key": 1
+        },
+        {
+          "y": 228,
+          "id": "e_hc1",
+          "title": "废纸堆的最底下",
+          "t": "把那页纸收进袖子",
+          "key": 1
+        },
+        {
+          "y": 232,
+          "id": "lg_yajian_open",
+          "title": "押在你这儿的剑",
+          "t": "把剑收下",
+          "key": 1
+        },
+        {
+          "y": 232,
+          "id": "e_fire",
+          "title": "丹房起火",
+          "t": "冲进去（−2 年）",
+          "key": 0
+        },
+        {
+          "y": 244,
+          "id": "lg_liudeng_open",
+          "title": "路口那盏灯",
+          "t": "把灯挪到屋檐下",
+          "key": 1
+        },
+        {
+          "y": 244,
+          "id": "e_borrow",
+          "title": "借年",
+          "t": "不借",
+          "key": 0
+        },
+        {
+          "y": 248,
+          "id": "lg_huaben_open",
+          "title": "照你的样子讲",
+          "t": "让他照着讲",
+          "key": 1
+        },
+        {
+          "y": 248,
+          "id": "m_gold_gift",
+          "title": "师父的旧剑",
+          "t": "收下，拜谢",
+          "key": 1
+        },
+        {
+          "y": 260,
+          "id": "lg_lg_huaben_w_06_0",
+          "title": "书里的那个人",
+          "t": "由他们讲",
+          "key": 1
+        },
+        {
+          "y": 260,
+          "id": "e_oldgate",
+          "title": "不属于宗门的旧山门",
+          "t": "记下位置就走",
+          "key": 1
+        },
+        {
+          "y": 264,
+          "id": "lg_yifan_open",
+          "title": "记你账上的一顿",
+          "t": "认下这一顿",
+          "key": 1
+        },
+        {
+          "y": 264,
+          "id": "e_disc1",
+          "title": "徒弟第一次顶了你的事",
+          "t": "「下回还你去」",
+          "key": 1
+        },
+        {
+          "y": 268,
+          "id": "lg_fuxu_open",
+          "title": "每年一趟",
+          "t": "问他那是谁家",
+          "key": 1
+        },
+        {
+          "y": 268,
+          "id": "e_theft",
+          "title": "袋空了",
+          "t": "认下这口气",
+          "key": 0
+        },
+        {
+          "y": 272,
+          "id": "lg_lg_huaben_w_06_2_1",
+          "title": "撕下来的那页",
+          "t": "收下那页",
+          "key": 1
+        },
+        {
+          "y": 272,
+          "id": "d_chen_letter",
+          "title": "后山捎回来的半页纸",
+          "t": "收进册子",
+          "key": 1
+        },
+        {
+          "y": 276,
+          "id": "lg_dongshou_open",
+          "title": "冬天的手",
+          "t": "把手从水里拉出来",
+          "key": 1
+        },
+        {
+          "y": 276,
+          "id": "d_wine",
+          "title": "捎回来的酒",
+          "t": "请他进来喝一杯",
+          "key": 1
+        },
+        {
+          "y": 280,
+          "id": "c_chen_furnace",
+          "title": "后山那炉封了",
+          "t": "劈一捆柴，把炉烧热一次",
+          "key": 1
+        },
+        {
+          "y": 280,
+          "id": "e_burn",
+          "title": "炉子炸了",
+          "t": "冲进去把人拖出来",
+          "key": 0
+        },
+        {
+          "y": 284,
+          "id": "lg_dingming_open",
+          "title": "补额签",
+          "t": "认下，签具结（−4 灵石）",
+          "key": 1
+        },
+        {
+          "y": 284,
+          "id": "e_sword_night",
+          "title": "剑在夜里响",
+          "t": "伏地听",
+          "key": 0
+        },
+        {
+          "y": 288,
+          "id": "lg_yazhang_open",
+          "title": "炉册上那两格",
+          "t": "站着看他写完",
+          "key": 1
+        },
+        {
+          "y": 288,
+          "id": "e_beggar",
+          "title": "讨饭的散修",
+          "t": "给他一颗丹",
+          "key": 0
+        },
+        {
+          "y": 300,
+          "id": "lg_pojie_open",
+          "title": "过册上那一笔",
+          "t": "站着看她写完",
+          "key": 1
+        },
+        {
+          "y": 300,
+          "id": "e_qw",
+          "title": "溪边的人",
+          "t": "说：没有",
+          "key": 0
+        },
+        {
+          "y": 304,
+          "id": "lg_gaikou_open",
+          "title": "书里那半截",
+          "t": "只说能说的那半截",
+          "key": 1
+        },
+        {
+          "y": 304,
+          "id": "e_child_road",
+          "title": "谁家的孩子",
+          "t": "指个方向",
+          "key": 0
+        },
+        {
+          "y": 308,
+          "id": "lg_liuhua_open",
+          "title": "锅底那份稠的",
+          "t": "问他为什么不自己去",
+          "key": 1
+        },
+        {
+          "y": 308,
+          "id": "e_knock",
+          "title": "半夜的敲门声",
+          "t": "跟着脚印走",
+          "key": 0
+        },
+        {
+          "y": 316,
+          "id": "c_wine_open",
+          "title": "封口的泥裂了",
+          "t": "开了，自己喝",
+          "key": 1
+        },
+        {
+          "y": 316,
+          "id": "m_disciple",
+          "title": "记名弟子",
+          "t": "让执事再找别人",
+          "key": 1
+        },
+        {
+          "y": 320,
+          "id": "lg_wailu_open",
+          "title": "歪路",
+          "t": "去山下雇一辆车送她走（−3 灵石）",
+          "key": 1
+        },
+        {
+          "y": 320,
+          "id": "e_dust",
+          "title": "尘埃里的批注",
+          "t": "不信他，合上",
+          "key": 0
+        },
+        {
+          "y": 324,
+          "id": "lg_baishi_open",
+          "title": "拜师",
+          "t": "不跪，问拜师以后能不能说不",
+          "key": 1
+        },
+        {
+          "y": 324,
+          "id": "m_sect_credit",
+          "title": "署名",
+          "t": "找执事说清楚（−1 年）",
+          "key": 1
+        },
+        {
+          "y": 332,
+          "id": "lg_oldblade_open",
+          "title": "旧剑",
+          "t": "说这剑不是我的",
+          "key": 1
+        },
+        {
+          "y": 332,
+          "id": "e_mute_sword",
+          "title": "不说话的人",
+          "t": "在石头背面刻一句",
+          "key": 0
+        },
+        {
+          "y": 336,
+          "id": "lg_roomkey_open",
+          "title": "差事",
+          "t": "先问一句：渗水那间给谁",
+          "key": 1
+        },
+        {
+          "y": 336,
+          "id": "e_hc2",
+          "title": "字在梦里排成了句子",
+          "t": "按梦里那道门去找",
+          "key": 1
+        },
+        {
+          "y": 348,
+          "id": "lg_lg_roomkey_steward_0",
+          "title": "人情",
+          "t": "不动册子，带他去户籍房开证明",
+          "key": 1
+        },
+        {
+          "y": 348,
+          "id": "e_betray",
+          "title": "同门来借",
+          "t": "借给他",
+          "key": 0
+        },
+        {
+          "y": 352,
+          "id": "lg_inkcopy_open",
+          "title": "抄经",
+          "t": "说这活我接不了",
+          "key": 1
+        },
+        {
+          "y": 352,
+          "id": "e_aunt_gate",
+          "title": "一碗热水",
+          "t": "喝完，陪她坐一会儿",
+          "key": 0
+        },
+        {
+          "y": 356,
+          "id": "lg_lg_roomkey_steward_2_1",
+          "title": "内门",
+          "t": "一行一行核完，替她在末页画押",
+          "key": 1
+        },
+        {
+          "y": 356,
+          "id": "m_gold_rain",
+          "title": "雨里求丹的人",
+          "t": "关上山门",
+          "key": 1
+        },
+        {
+          "y": 360,
+          "id": "lg_lingce_open",
+          "title": "测灵",
+          "t": "把尺递回去",
+          "key": 1
+        },
+        {
+          "y": 360,
+          "id": "e_pq1",
+          "title": "外门的裴七",
+          "t": "侧身让开",
+          "key": 1
+        },
+        {
+          "y": 364,
+          "id": "lg_yaopu_open",
+          "title": "药圃",
+          "t": "说名字不写，工可以帮",
+          "key": 1
+        },
+        {
+          "y": 364,
+          "id": "e_offer",
+          "title": "抄经的人",
+          "t": "为了记住",
+          "key": 0
+        },
+        {
+          "y": 368,
+          "id": "lg_libscribe_open",
+          "title": "抄书",
+          "t": "陪她去执事房，把缺页先报上去",
+          "key": 1
+        },
+        {
+          "y": 368,
+          "id": "e_beggar_2",
+          "title": "那个散修",
+          "t": "认他",
+          "key": 0
+        },
+        {
+          "y": 372,
+          "id": "lg_taimu_open",
+          "title": "台前",
+          "t": "数四块灵石给他，木头留下（−4 灵石）",
+          "key": 1
+        },
+        {
+          "y": 372,
+          "id": "e_nvzi",
+          "title": "剑冢里的人",
+          "t": "是",
+          "key": 0
+        },
+        {
+          "y": 376,
+          "id": "lg_lg_libscribe_lib_scribe_0",
+          "title": "代笔",
+          "t": "照实回：抄错了，药钱由她赔",
+          "key": 1
+        },
+        {
+          "y": 376,
+          "id": "e_fox",
+          "title": "你看我像人吗",
+          "t": "像",
+          "key": 0
+        },
+        {
+          "y": 388,
+          "id": "lg_lg_libscribe_lib_scribe_2_1",
+          "title": "偷书",
+          "t": "把布包放回桌上，让她自己还回去",
+          "key": 1
+        },
+        {
+          "y": 388,
+          "id": "e_garden",
+          "title": "雨后",
+          "t": "全摘了",
+          "key": 0
+        },
+        {
+          "y": 392,
+          "id": "lg_tongmen_open",
+          "title": "同门",
+          "t": "买一筐炭分他一半（−2 灵石）",
+          "key": 1
+        },
+        {
+          "y": 392,
+          "id": "e_pq2",
+          "title": "道比抽到裴七",
+          "t": "收着打，给他留半招",
+          "key": 1
+        },
+        {
+          "y": 396,
+          "id": "lg_chatan_open",
+          "title": "茶摊",
+          "t": "守摊，把三文提到五文",
+          "key": 1
+        },
+        {
+          "y": 396,
+          "id": "e_letter",
+          "title": "一封退信",
+          "t": "烧了",
+          "key": 1
+        },
+        {
+          "y": 400,
+          "id": "lg_lg_tongmen_zhouyan_0",
+          "title": "对手",
+          "t": "把剑还他，用自己的",
+          "key": 1
+        },
+        {
+          "y": 400,
+          "id": "m_gold_seal",
+          "title": "紫绶",
+          "t": "系上",
+          "key": 1
+        },
+        {
+          "y": 404,
+          "id": "lg_lg_chatan_w_03_0",
+          "title": "等人",
+          "t": "陪她把碗摆到霜降过完",
+          "key": 1
+        },
+        {
+          "y": 404,
+          "id": "e_lib_letter",
+          "title": "夹在经里的一封信",
+          "t": "读完，烧掉",
+          "key": 0
+        },
+        {
+          "y": 408,
+          "id": "lg_save_open",
+          "title": "雾林里有人喊",
+          "t": "回去喊人",
+          "key": 1
+        },
+        {
+          "y": 408,
+          "id": "m_gold_fire",
+          "title": "丹房起火",
+          "t": "喊人，退到门外接应",
+          "key": 1
+        },
+        {
+          "y": 412,
+          "id": "lg_grudge_open",
+          "title": "剑冢外的裴七",
+          "t": "当众把话说开",
+          "key": 1
+        },
+        {
+          "y": 412,
+          "id": "e_sis_sword",
+          "title": "磨剑的师姐",
+          "t": "问她为什么自己磨",
+          "key": 0
+        },
+        {
+          "y": 416,
+          "id": "m_seal_duty",
+          "title": "紫绶的差事",
+          "t": "去（−3 年）",
+          "key": 1
+        },
+        {
+          "y": 428,
+          "id": "e_fox_2",
+          "title": "它穿上人了",
+          "t": "「像。」",
+          "key": 0
+        }
+      ],
+      "npc": {
+        "chen": 1,
+        "shen": 2,
+        "w_07": 0,
+        "zhao": 1,
+        "night_walker": 0,
+        "nvzi": 0,
+        "zhouyan": 1,
+        "elder_03": 1,
+        "fu": 0,
+        "steward": 2,
+        "elder_su": 0,
+        "w_04": 0,
+        "d_gu": 0,
+        "mai": 0,
+        "w_08": 0,
+        "peiqi": 0,
+        "xiao": 0,
+        "jiangyi": 1,
+        "lv_02": 1,
+        "lv_04": 0,
+        "w_03": 0,
+        "w_06": 1,
+        "baitang": 0,
+        "w_09": 0,
+        "qingwu": 0,
+        "zongzhu": 0,
+        "swordmaid": 0,
+        "lib_clerk": 0,
+        "measure_elder": 0,
+        "dan_granny": 0,
+        "lib_scribe": 0,
+        "laozu": 0,
+        "w_13": 0,
+        "w_14": 0
+      },
+      "bag": {
+        "herb": 15,
+        "blood": 0,
+        "hide": 0,
+        "bone": 0,
+        "pill": 1,
+        "charm": 2,
+        "tally": 2,
+        "jade": 3,
+        "sword": "duanshui10"
+      },
+      "lingshi": 201,
+      "dsl": {
+        "last": 224,
+        "due": 0,
+        "dueYear": 177,
+        "best": 1,
+        "done": 1,
+        "poked": 0
+      },
+      "seen": {
+        "e_luck": 1,
+        "e_purse": 1,
+        "wx_sword_1": 1,
+        "a2e_cave_water": 1,
+        "wx_sword_2": 1,
+        "a2e13_aijiu_parcel": 1,
+        "wx_sword_3": 1,
+        "a2e12_relic_bowl": 1,
+        "lg_lend_open": 1,
+        "e_accuse": 1,
+        "e_dream_snow": 1,
+        "w_sword_2": 1,
+        "ch1_coal": 1,
+        "a2e12_scattered_slip": 1,
+        "m_stone": 1,
+        "a2e13_suchi_two_statements": 1,
+        "e_stone": 1,
+        "e_dog": 1,
+        "e_charm": 1,
+        "e_grave": 1,
+        "e_disc2": 1,
+        "e_charm_2": 1,
+        "e_sword_stone": 1,
+        "d_zhao_sash": 1,
+        "ch2_rub": 1,
+        "e_cliff": 1,
+        "ch3_boy": 1,
+        "e_door": 1,
+        "ch4_tea": 1,
+        "e_bell_seven": 1,
+        "lg_med_open": 1,
+        "e_mo_ke": 1,
+        "lg_night_open": 1,
+        "e_rival": 1,
+        "e_bell": 1,
+        "lg_sweep_open": 1,
+        "e_rob": 1,
+        "lg_shicheng_open": 1,
+        "e_crane": 1,
+        "lg_daihua_open": 1,
+        "e_jy1": 1,
+        "e_poison": 1,
+        "lg_qizhi_open": 1,
+        "e_daoke": 1,
+        "lg_fuzhang_open": 1,
+        "m_home": 1,
+        "lg_baoshu_open": 1,
+        "m_stall": 1,
+        "lg_jiuan_open": 1,
+        "e_hc1": 1,
+        "lg_yajian_open": 1,
+        "e_fire": 1,
+        "lg_liudeng_open": 1,
+        "e_borrow": 1,
+        "lg_huaben_open": 1,
+        "m_gold_gift": 1,
+        "e_oldgate": 1,
+        "lg_yifan_open": 1,
+        "e_disc1": 1,
+        "lg_fuxu_open": 1,
+        "e_theft": 1,
+        "d_chen_letter": 1,
+        "lg_dongshou_open": 1,
+        "d_wine": 1,
+        "c_chen_furnace": 1,
+        "e_burn": 1,
+        "lg_dingming_open": 1,
+        "e_sword_night": 1,
+        "lg_yazhang_open": 1,
+        "e_beggar": 1,
+        "lg_pojie_open": 1,
+        "e_qw": 1,
+        "lg_gaikou_open": 1,
+        "e_child_road": 1,
+        "lg_liuhua_open": 1,
+        "e_knock": 1,
+        "c_wine_open": 1,
+        "m_disciple": 1,
+        "lg_wailu_open": 1,
+        "e_dust": 1,
+        "lg_baishi_open": 1,
+        "m_sect_credit": 1,
+        "lg_oldblade_open": 1,
+        "e_mute_sword": 1,
+        "lg_roomkey_open": 1,
+        "e_hc2": 1,
+        "e_betray": 1,
+        "lg_inkcopy_open": 1,
+        "e_aunt_gate": 1,
+        "m_gold_rain": 1,
+        "lg_lingce_open": 1,
+        "e_pq1": 1,
+        "lg_yaopu_open": 1,
+        "e_offer": 1,
+        "lg_libscribe_open": 1,
+        "e_beggar_2": 1,
+        "lg_taimu_open": 1,
+        "e_nvzi": 1,
+        "e_fox": 1,
+        "e_garden": 1,
+        "lg_tongmen_open": 1,
+        "e_pq2": 1,
+        "lg_chatan_open": 1,
+        "e_letter": 1,
+        "m_gold_seal": 1,
+        "e_lib_letter": 1,
+        "lg_save_open": 1,
+        "m_gold_fire": 1,
+        "lg_grudge_open": 1,
+        "e_sis_sword": 1,
+        "m_seal_duty": 1,
+        "e_fox_2": 1
+      },
+      "sideYear": 428,
+      "sideTurn": 62,
+      "sideN": 62,
+      "met": {
+        "chen": 1,
+        "shen": 1,
+        "w_07": 1,
+        "zhao": 1,
+        "fu": 1,
+        "night_walker": 1,
+        "nvzi": 1,
+        "elder_03": 1,
+        "d_gu": 1,
+        "w_04": 1,
+        "steward": 1,
+        "elder_su": 1,
+        "zhouyan": 1,
+        "mai": 1,
+        "w_08": 1,
+        "peiqi": 1,
+        "xiao": 1,
+        "jiangyi": 1,
+        "lv_02": 1,
+        "lv_04": 1,
+        "baitang": 1,
+        "w_03": 1,
+        "w_06": 1,
+        "qingwu": 1,
+        "w_09": 1,
+        "zongzhu": 1,
+        "swordmaid": 1,
+        "lib_clerk": 1,
+        "measure_elder": 1,
+        "dan_granny": 1,
+        "lib_scribe": 1,
+        "laozu": 1,
+        "w_13": 1,
+        "w_14": 1
+      },
+      "evCount": 148,
+      "lastEv": 428,
+      "flags": {
+        "pillEaten": 1,
+        "pillUsed": "中品",
+        "tribStarted": 1,
+        "endingRecorded": 1
+      },
+      "touched": {},
+      "world": {
+        "shen_inner": 1,
+        "zhao_leave": 1,
+        "chen_new": 1,
+        "laozu_dead": 1,
+        "sect_thin": 1,
+        "forgot_name": 1
+      },
+      "secludeCount": 0,
+      "pillsEaten": 0,
+      "pillGrade": "中品",
+      "story": {
+        "seen": {
+          "s01_gate": 1,
+          "q2_01_rice": 1,
+          "s02_broom": 1,
+          "q2_02_wall": 1,
+          "s03_refuse": 1,
+          "q2_54_water": 1,
+          "q2_04_letter": 1,
+          "q2_55_dog": 1,
+          "s05_oldman": 1,
+          "s06_zhao": 1,
+          "s07_stele": 1,
+          "q2_10_innerdoor": 1,
+          "s08_chen": 1,
+          "q2_12_errand": 1,
+          "q2_60_pill": 1,
+          "q2_62_fire": 1,
+          "q2_19_stolen": 1,
+          "s10_paper": 1,
+          "s11_book": 1,
+          "q2_20_descent": 1,
+          "s12_cave": 1,
+          "q2_63_shift": 1,
+          "q2_22_trade": 1,
+          "q2_23_disciple": 1,
+          "q2_64_oldcase": 1,
+          "q2_65_mirror": 1,
+          "s13_truth": 1,
+          "s14_night": 1,
+          "s19_heir": 1,
+          "s18_last": 1,
+          "s17_well": 1
+        },
+        "flags": {
+          "proud": 1,
+          "ch_s01_gate": 16,
+          "ch_o_pick": 16,
+          "ch_q2_01_rice": 19,
+          "broom": 1,
+          "ch_s02_broom": 19,
+          "ch_goal_pick": 19,
+          "ch_e_luck": 19,
+          "q2_wall_carved": 21,
+          "ch_q2_02_wall": 21,
+          "swordfirst": 1,
+          "ch_s03_refuse": 21,
+          "ch_w_pick": 21,
+          "ch_e_purse": 21,
+          "q2_water_paid": 1,
+          "ch_q2_54_water": 27,
+          "q2_home_money": 27,
+          "ch_q2_04_letter": 27,
+          "wx_sword_1": 27,
+          "ch_wx_sword_1": 27,
+          "a2e_cave_waterc": 27,
+          "ch_a2e_cave_water": 27,
+          "book2": 1,
+          "ch_s06_zhao": 49,
+          "ch_s07_stele": 49,
+          "wx_sword_2": 49,
+          "ch_wx_sword_2": 49,
+          "ch_a2e13_aijiu_parcel": 49,
+          "q2_sword_told": 51,
+          "ch_q2_19_stolen": 51,
+          "bookclosed": 1,
+          "ch_s11_book": 51,
+          "wx_sword_3": 51,
+          "ch_wx_sword_3": 51,
+          "ch_a2e12_relic_bowl": 51,
+          "q2_well_first": 53,
+          "ch_q2_20_descent": 53,
+          "ch_s12_cave": 53,
+          "ch_lg_lend_open": 53,
+          "ch_e_accuse": 53,
+          "q2_well_answered": 1,
+          "ch_q2_63_shift": 55,
+          "q2_well_trade": 57,
+          "ch_q2_22_trade": 57,
+          "ch_e_dream_snow": 57,
+          "ch_w_sword_2": 57,
+          "q2_took_disciple": 59,
+          "ch_q2_23_disciple": 59,
+          "q2_case_testify": 1,
+          "ch_q2_64_oldcase": 59,
+          "ch_ch1_coal": 59,
+          "ch_a2e12_scattered_slip": 59,
+          "q2_mirror_asked": 1,
+          "ch_q2_65_mirror": 61,
+          "resolve": "up",
+          "ch_s13_truth": 61,
+          "ch_m_stone": 61,
+          "ch_a2e13_suchi_two_statements": 61,
+          "ch_s14_night": 93,
+          "ch_s19_heir": 93,
+          "ch_e_stone": 93,
+          "ch_e_dog": 96,
+          "last_none": 1,
+          "ch_s18_last": 99,
+          "ch_e_charm": 99,
+          "ch_e_grave": 99,
+          "ch_e_disc2": 114,
+          "ch_e_charm_2": 114,
+          "well_walk": 1,
+          "ch_s17_well": 117,
+          "ch_e_sword_stone": 117,
+          "d_zhao_sash": 117,
+          "ch_d_zhao_sash": 117,
+          "ch_ch2_rub": 120,
+          "ch_e_cliff": 120,
+          "ch_ch3_boy": 129,
+          "ch_e_door": 129,
+          "ch_ch4_tea": 132,
+          "ch_e_bell_seven": 132,
+          "ch_lg_med_open": 135,
+          "ch_e_mo_ke": 135,
+          "ch_lg_night_open": 138,
+          "ch_e_rival": 138,
+          "ch_lg_lg_boy_step_coin_0": 141,
+          "bell_seen": 141,
+          "ch_e_bell": 141,
+          "ch_lg_sweep_open": 144,
+          "ch_e_rob": 144,
+          "ch_lg_shicheng_open": 147,
+          "ch_e_crane": 147,
+          "ch_lg_daihua_open": 150,
+          "ch_e_jy1": 150,
+          "ch_lg_lg_daihua_lv_02_0": 159,
+          "ch_e_poison": 159,
+          "ch_lg_qizhi_open": 162,
+          "ch_e_daoke": 162,
+          "ch_lg_fuzhang_open": 165,
+          "ch_m_home": 165,
+          "ch_lg_baoshu_open": 224,
+          "ch_m_stall": 224,
+          "ch_lg_jiuan_open": 228,
+          "hc_keep": 1,
+          "ch_e_hc1": 228,
+          "ch_lg_yajian_open": 232,
+          "ch_e_fire": 232,
+          "ch_lg_liudeng_open": 244,
+          "ch_e_borrow": 244,
+          "ch_lg_huaben_open": 248,
+          "ch_m_gold_gift": 248,
+          "ch_lg_lg_huaben_w_06_0": 260,
+          "ch_e_oldgate": 260,
+          "ch_lg_yifan_open": 264,
+          "ch_e_disc1": 264,
+          "ch_lg_fuxu_open": 268,
+          "ch_e_theft": 268,
+          "ch_lg_lg_huaben_w_06_2_1": 272,
+          "d_chen_letter": 272,
+          "ch_d_chen_letter": 272,
+          "ch_lg_dongshou_open": 276,
+          "d_wine": 276,
+          "ch_d_wine": 276,
+          "ch_c_chen_furnace": 280,
+          "ch_e_burn": 280,
+          "ch_lg_dingming_open": 284,
+          "ch_e_sword_night": 284,
+          "ch_lg_yazhang_open": 288,
+          "ch_e_beggar": 288,
+          "ch_lg_pojie_open": 300,
+          "ch_e_qw": 300,
+          "ch_lg_gaikou_open": 304,
+          "ch_e_child_road": 304,
+          "ch_lg_liuhua_open": 308,
+          "ch_e_knock": 308,
+          "ch_c_wine_open": 316,
+          "ch_m_disciple": 316,
+          "ch_lg_wailu_open": 320,
+          "ch_e_dust": 320,
+          "ch_lg_baishi_open": 324,
+          "ch_m_sect_credit": 324,
+          "ch_lg_oldblade_open": 332,
+          "ch_e_mute_sword": 332,
+          "ch_lg_roomkey_open": 336,
+          "hc_seek": 1,
+          "ch_e_hc2": 336,
+          "ch_lg_lg_roomkey_steward_0": 348,
+          "ch_e_betray": 348,
+          "ch_lg_inkcopy_open": 352,
+          "ch_e_aunt_gate": 352,
+          "ch_lg_lg_roomkey_steward_2_1": 356,
+          "ch_m_gold_rain": 356,
+          "ch_lg_lingce_open": 360,
+          "pq_met": 1,
+          "ch_e_pq1": 360,
+          "ch_lg_yaopu_open": 364,
+          "ch_e_offer": 364,
+          "ch_lg_libscribe_open": 368,
+          "ch_e_beggar_2": 368,
+          "ch_lg_taimu_open": 372,
+          "ch_e_nvzi": 372,
+          "ch_lg_lg_libscribe_lib_scribe_0": 376,
+          "ch_e_fox": 376,
+          "ch_lg_lg_libscribe_lib_scribe_2_1": 388,
+          "ch_e_garden": 388,
+          "ch_lg_tongmen_open": 392,
+          "pq_over": 1,
+          "pq_soft": 1,
+          "ch_e_pq2": 392,
+          "ch_lg_chatan_open": 396,
+          "ch_e_letter": 396,
+          "ch_lg_lg_tongmen_zhouyan_0": 400,
+          "gold_seal": 400,
+          "ch_m_gold_seal": 400,
+          "ch_lg_lg_chatan_w_03_0": 404,
+          "ch_e_lib_letter": 404,
+          "ch_lg_save_open": 408,
+          "ch_m_gold_fire": 408,
+          "ch_lg_grudge_open": 412,
+          "ch_e_sis_sword": 412,
+          "ch_m_seal_duty": 416,
+          "ch_e_fox_2": 428
+        }
+      },
+      "decade": 15,
+      "elder": null,
+      "disciple": {
+        "id": "d_gu",
+        "name": "顾青",
+        "at": 59,
+        "stage": 3,
+        "stageNames": [
+          "入门那天领的旧袍，他洗了三遍，还是灰的。",
+          "他在后山开了半亩地，种的都是药。长得比丹峰的慢。",
+          "他筑基那天没告诉人，第二天照旧去浇地。",
+          "你走不动了。他每天来一趟，把药煎好放在桌上，坐一会儿就走。"
+        ],
+        "alive": true,
+        "need": 0,
+        "seen": {}
+      },
+      "exp": {
+        "last": -99,
+        "count": 0
+      },
+      "items": {},
+      "alchemy": {
+        "crafts": 0,
+        "byLine": {
+          "dan": 0,
+          "fu": 0
+        },
+        "made": {},
+        "failed": {},
+        "tries": {}
+      },
+      "shijing": {
+        "runs": 0,
+        "cleared": 0,
+        "tokens": 0,
+        "lamps": 0,
+        "demons": 0,
+        "swords": 0,
+        "arrays": 0,
+        "extras": 0,
+        "best": 0,
+        "lastAt": 0,
+        "history": [],
+        "run": null
+      },
+      "tribBoost": 0,
+      "guard": 0,
+      "secBonus": 0.2,
+      "secRisk": 0,
+      "expSave": 0,
+      "realm": 3,
+      "realmAt": 224,
+      "heartDemon": 0,
+      "heartDemonQ": {
+        "done": {},
+        "skipped": {},
+        "history": []
+      },
+      "origin": "mountain",
+      "originAt": 16,
+      "run": {
+        "key": "jindan",
+        "due": 50,
+        "stage": 0,
+        "kind": "",
+        "target": "",
+        "resolved": null,
+        "doneYear": 0,
+        "at": 19
+      },
+      "fate": null,
+      "fateSkipped": 0,
+      "fateOthers": [],
+      "fateCard": "jiangu",
+      "fateOffers": [
+        "jiangu",
+        "fuyuan",
+        "qingzhong"
+      ],
+      "fatePickedAt": 16,
+      "fateCardSkipped": false,
+      "fateBank": 0,
+      "fateBaseBank": 0,
+      "fateSpent": 0,
+      "fateSeen": {
+        "jiangu": 1
+      },
+      "fateUnlocked": {},
+      "fateActs": {},
+      "fateLast": "",
+      "echoTopics": {},
+      "pathEchoAt": 0,
+      "mountain": {
+        "season": 0,
+        "seen": {},
+        "missedIds": {},
+        "missed": 0,
+        "lean": 0,
+        "saved": 0,
+        "legacy": "",
+        "at": 0
+      },
+      "way": "sword",
+      "wayAt": 21,
+      "trial": 0,
+      "grants": {
+        "sword": 0,
+        "abyss": 0,
+        "trial": 0
+      },
+      "trialAt": 0,
+      "lastTrialCardN": 0,
+      "seed": 2674696979,
+      "worldReady": 1,
+      "folk": [
+        {
+          "id": "f0",
+          "name": "秦乙",
+          "gender": "男",
+          "arch": "keeper",
+          "archName": "守秘者",
+          "want": "有人接手",
+          "tell": "他知道门开在哪一年，但只说半句。",
+          "age": 417,
+          "span": 417,
+          "realm": 1,
+          "bond": 2,
+          "lastBondYear": 428,
+          "state": "不在了",
+          "last": "秦乙有八年没见你了。",
+          "file": "n52.webp"
+        },
+        {
+          "id": "f1",
+          "name": "陆九",
+          "gender": "男",
+          "arch": "benefactor",
+          "archName": "旧恩人",
+          "want": "一句还",
+          "tell": "他从不提那件事，但每年都在。",
+          "age": 263,
+          "span": 261,
+          "realm": 1,
+          "bond": 0,
+          "lastBondYear": 0,
+          "state": "不在了",
+          "last": "陆九在丹房露了一面，没找你。",
+          "file": "n51.webp"
+        },
+        {
+          "id": "f2",
+          "name": "陈执事",
+          "gender": "男",
+          "arch": "rival",
+          "archName": "同门竞争者",
+          "want": "压你一头",
+          "tell": "你进一层，他就换一柄剑。",
+          "age": 148,
+          "span": 147,
+          "realm": 2,
+          "bond": 0,
+          "lastBondYear": 0,
+          "state": "不在了",
+          "last": "陈执事在广场露了一面，没找你。",
+          "file": "n62.webp"
+        },
+        {
+          "id": "f3",
+          "name": "柳如眉",
+          "gender": "女",
+          "arch": "admirer",
+          "archName": "追慕者",
+          "want": "离你近一点",
+          "tell": "你走到哪儿，总有人比你早到一步。",
+          "age": 146,
+          "span": 144,
+          "realm": 2,
+          "bond": 0,
+          "lastBondYear": 0,
+          "state": "不在了",
+          "last": "柳如眉在藏经阁露了一面，没找你。",
+          "file": "n80.webp"
+        },
+        {
+          "id": "f4",
+          "name": "药罗",
+          "gender": "男",
+          "arch": "seizer",
+          "archName": "夺舍者",
+          "want": "你的身子",
+          "tell": "他问过你寿元，不止一次。",
+          "age": 329,
+          "span": 328,
+          "realm": 2,
+          "bond": 0,
+          "lastBondYear": 336,
+          "state": "不在了",
+          "last": "药罗在藏经阁露了一面，没找你。",
+          "file": "n71.webp"
+        },
+        {
+          "id": "f5",
+          "name": "小满",
+          "gender": "女",
+          "arch": "beggar",
+          "archName": "求丹者",
+          "want": "一颗丹",
+          "tell": "她打听的是丹，不是你。",
+          "age": 166,
+          "span": 165,
+          "realm": 0,
+          "bond": 0,
+          "lastBondYear": 0,
+          "state": "不在了",
+          "last": "小满在山道露了一面，没找你。",
+          "file": "n59.webp"
+        },
+        {
+          "id": "f6",
+          "name": "白十三",
+          "gender": "男",
+          "arch": "swordmad",
+          "archName": "剑痴",
+          "want": "一柄配得上的剑",
+          "tell": "他看剑的时间比看人长。",
+          "age": 159,
+          "span": 158,
+          "realm": 1,
+          "bond": 6,
+          "lastBondYear": 138,
+          "state": "不在了",
+          "last": "白十三替你挡了一句闲话。",
+          "file": "n48.webp"
+        }
+      ],
+      "debts": [
+        {
+          "a": "f3",
+          "b": "f0",
+          "what": "夺过一处机缘"
+        },
+        {
+          "a": "f2",
+          "b": "f5",
+          "what": "有旧怨"
+        },
+        {
+          "a": "f6",
+          "b": "f4",
+          "what": "有旧怨"
+        },
+        {
+          "a": "f6",
+          "b": "f2",
+          "what": "有旧怨"
+        }
+      ],
+      "clues": [
+        "第 412 年 · 秦乙替你挡了一句闲话。",
+        "第 404 年 · 秦乙替你挡了一句闲话。",
+        "第 396 年 · 秦乙替你挡了一句闲话。",
+        "第 368 年 · 秦乙在藏经阁露了一面，没找你。",
+        "第 360 年 · 秦乙在山道露了一面，没找你。",
+        "第 352 年 · 秦乙在广场露了一面，没找你。",
+        "第 348 年 · 秦乙在广场露了一面，没找你。",
+        "第 336 年 · 药罗在藏经阁露了一面，没找你。",
+        "第 332 年 · 药罗在藏经阁露了一面，没找你。",
+        "第 324 年 · 药罗替你挡了一句闲话。",
+        "第 316 年 · 药罗替你挡了一句闲话。",
+        "第 304 年 · 秦乙在山道露了一面，没找你。"
+      ],
+      "rumors": [
+        {
+          "text": "卖符的人说，这一甲子的门开在偏处。",
+          "truth": true,
+          "checked": false
+        },
+        {
+          "text": "藏经阁最里那卷残经，被人翻过。",
+          "truth": false,
+          "checked": false
+        },
+        {
+          "text": "藏经阁最里那卷残经，被人翻过。",
+          "truth": true,
+          "checked": false
+        }
+      ],
+      "jiaziLog": {
+        "j19_taken": 1,
+        "j79_taken": 1,
+        "j139_taken": 1,
+        "j199_taken": 1,
+        "j259_taken": 1,
+        "j319_taken": 1,
+        "j379_taken": 1
+      },
+      "jiaziOffset": -1,
+      "jiaziKnown": 0,
+      "tickYear": 440,
+      "rumorYear": 440,
+      "mount": null,
+      "daoLv": null,
+      "gender": "未定",
+      "difficulty": "normal",
+      "diffApplied": 1,
+      "mind": [],
+      "mindCount": {},
+      "mindDone": {
+        "mx_jiangyi_pin": 150
+      },
+      "mindLost": {
+        "sect_copy": {
+          "year": 27,
+          "why": "failed"
+        },
+        "newbie_start": {
+          "year": 27,
+          "why": "failed"
+        },
+        "mx2_w07_cloth": {
+          "year": 43,
+          "why": "failed"
+        },
+        "self_sea": {
+          "year": 43,
+          "why": "failed"
+        },
+        "mx_self_herb_years": {
+          "year": 43,
+          "why": "failed"
+        },
+        "mx_self_scroll": {
+          "year": 55,
+          "why": "failed"
+        },
+        "mx2_fu_fake": {
+          "year": 59,
+          "why": "failed"
+        },
+        "mx_fu_stall": {
+          "year": 61,
+          "why": "failed"
+        },
+        "mx_self_teabowl": {
+          "year": 93,
+          "why": "failed"
+        },
+        "mx2_w04_cake": {
+          "year": 93,
+          "why": "failed"
+        },
+        "fu_charm": {
+          "year": 93,
+          "why": "failed"
+        },
+        "mx4_fu_close": {
+          "year": 111,
+          "why": "failed"
+        },
+        "mx_self_steadyhand": {
+          "year": 120,
+          "why": "failed"
+        },
+        "mx2_w08_whet": {
+          "year": 129,
+          "why": "failed"
+        },
+        "mx_shen_plaque": {
+          "year": 147,
+          "why": "failed"
+        },
+        "nvzi_sword": {
+          "year": 159,
+          "why": "failed"
+        },
+        "mx_xiao_dregs": {
+          "year": 159,
+          "why": "failed"
+        },
+        "mx_self_dark": {
+          "year": 224,
+          "why": "failed"
+        },
+        "shen_plaza": {
+          "year": 232,
+          "why": "failed"
+        },
+        "mx_xiao_thunder": {
+          "year": 240,
+          "why": "failed"
+        },
+        "mx_xiao_wrongname": {
+          "year": 240,
+          "why": "failed"
+        },
+        "mx_baitang_scabbard": {
+          "year": 260,
+          "why": "failed"
+        },
+        "mx_qingwu_soup": {
+          "year": 272,
+          "why": "failed"
+        },
+        "mx2_elder_rule": {
+          "year": 284,
+          "why": "failed"
+        },
+        "mx_jiangyi_well": {
+          "year": 300,
+          "why": "failed"
+        },
+        "mx_self_pull": {
+          "year": 300,
+          "why": "failed"
+        },
+        "mx_peiqi_tree": {
+          "year": 312,
+          "why": "failed"
+        },
+        "mx2_w06_book": {
+          "year": 328,
+          "why": "failed"
+        },
+        "mx_qingwu_basket": {
+          "year": 360,
+          "why": "failed"
+        },
+        "mx_self_steps": {
+          "year": 388,
+          "why": "failed"
+        },
+        "mx_nvzi_grip": {
+          "year": 388,
+          "why": "failed"
+        },
+        "mx2_w13_bead": {
+          "year": 404,
+          "why": "failed"
+        },
+        "mx_baitang_wine": {
+          "year": 412,
+          "why": "failed"
+        },
+        "mx2_w14_mask": {
+          "year": 428,
+          "why": "failed"
+        }
+      },
+      "mindLock": 43,
+      "keepsakes": {
+        "disc_belt": {
+          "name": "徒弟的束带",
+          "desc": "出师那天，他把自己的旧束带留在了院子里。",
+          "year": 114,
+          "from": "顾青"
+        },
+        "d_zhao_sash": {
+          "name": "石阶上捡的剑穗",
+          "desc": "赵阈下山时落在石阶上的。他没回来取。",
+          "year": 117,
+          "from": "赵阈"
+        },
+        "storyteller_page": {
+          "name": "说书人的手稿一页",
+          "desc": "半页他的字，半页你的话。纸很脆。",
+          "year": 272,
+          "from": "说书人"
+        },
+        "d_chen_page": {
+          "name": "半页火候纸",
+          "desc": "陈执事后山捎回来的。字很硬，最后一行没写称呼，谁也没说留给谁。",
+          "year": 272,
+          "from": "陈执事"
+        }
+      },
+      "mindSeen": {
+        "gate": 165,
+        "realm": 416,
+        "library": 228,
+        "map": 392,
+        "plaza": 400,
+        "alchemy": 232,
+        "sword": 412,
+        "forest": 388
+      },
+      "mindSnooze": {},
+      "mindLast": {
+        "gate": "mx_self_dark",
+        "realm": "mx2_w14_mask",
+        "library": "mx_xiao_wrongname",
+        "map": "mx2_w13_bead",
+        "plaza": "mx_baitang_wine",
+        "alchemy": "mx_xiao_thunder",
+        "sword": "mx_nvzi_row3",
+        "forest": "xiao_herb"
+      },
+      "relicMemo": [],
+      "ledger": [],
+      "ledgerDone": {
+        "lg_lend_shen": 59,
+        "lg_disciple": 96,
+        "lg_coal_sun_give": 96,
+        "lg_rub_old_name": 135,
+        "lg_tea_granny_drink": 138,
+        "lg_boy_step_coin": 141,
+        "lg_sweep_xiao": 150,
+        "lg_daihua_lv_02": 159,
+        "lg_daihua_lv_02_2": 171,
+        "lg_qizhi_jiangyi": 171,
+        "lg_fuzhang_fu": 171,
+        "lg_baoshu_elder_03": 240,
+        "lg_yajian_w_08": 240,
+        "lg_huaben_w_06": 260,
+        "lg_huaben_w_06_2": 272,
+        "lg_yifan_w_09": 272,
+        "lg_pojie_elder_03": 304,
+        "lg_gaikou_w_06": 312,
+        "lg_liuhua_w_09": 312,
+        "lg_wailu_w_07": 328,
+        "lg_baishi_zongzhu": 332,
+        "lg_roomkey_steward": 348,
+        "lg_roomkey_steward_2": 356,
+        "lg_yaopu_dan_granny": 368,
+        "lg_libscribe_lib_scribe": 376,
+        "lg_libscribe_lib_scribe_2": 388,
+        "lg_tongmen_zhouyan": 400,
+        "lg_chatan_w_03": 404,
+        "lg_tongmen_zhouyan_2": 408,
+        "lg_chatan_w_03_2": 412,
+        "lg_grudge_peiqi": 428
+      },
+      "ledgerLost": {
+        "lg_med_chen": {
+          "year": 138,
+          "why": "shelved",
+          "name": "陈执事",
+          "note": "欠陈执事一碗药钱，说好炼出一炉丹再还",
+          "kind": "pact"
+        },
+        "lg_shicheng_zhao": {
+          "year": 150,
+          "why": "shelved",
+          "name": "赵阈",
+          "note": "你替赵阈去听那一堂课，回来学给他听",
+          "kind": "pact"
+        },
+        "lg_dingming_zhao": {
+          "year": 288,
+          "why": "shelved",
+          "name": "赵阈",
+          "note": "你在执事房认下「请托代考」，替赵阈保的那个孩子腾清了名册",
+          "kind": "favor"
+        },
+        "lg_yazhang_chen": {
+          "year": 292,
+          "why": "shelved",
+          "name": "陈执事",
+          "note": "陈执事把一炉废丹记在自己名下，把药柜少的两味写成鼠耗",
+          "kind": "pact"
+        },
+        "lg_taimu_laozu": {
+          "year": 376,
+          "why": "shelved",
+          "name": "守台老人",
+          "note": "你花四块灵石买下三截雷击木，留在了台上",
+          "kind": "favor"
+        }
+      },
+      "battle": {
+        "wins": 0,
+        "losses": 0,
+        "bestLayer": 0,
+        "lastAt": 0,
+        "seen": {}
+      },
+      "duel": {
+        "runs": 0,
+        "wins": 0,
+        "losses": 0,
+        "fled": 0,
+        "lastAt": 0,
+        "lastFoe": "",
+        "seen": {}
+      },
+      "wounds": [],
+      "swordIntent": 7,
+      "dungeon": {
+        "runs": 0,
+        "deepest": 0,
+        "cleared": false,
+        "lastAt": 0,
+        "echoes": []
+      },
+      "injury": null,
+      "swordEcho": 0,
+      "echoNext": [],
+      "chapter": {
+        "n": 3,
+        "since": 228,
+        "done": {
+          "2": 99,
+          "3": 244
+        },
+        "missed": {
+          "0": 49,
+          "1": 96
+        },
+        "introSeen": {}
+      },
+      "rival": {
+        "id": "zhouyan",
+        "name": "周砚",
+        "age": 440,
+        "span": 80,
+        "bond": 0,
+        "met": 0,
+        "wins": 0,
+        "losses": 0,
+        "dead": true,
+        "stage": 0,
+        "power": 119,
+        "last": "周砚没能走到最后。剑还插在剑冢，没人去拔。",
+        "lastYear": -99,
+        "leftYear": 80
+      },
+      "people": {
+        "chen": {
+          "favor": 34,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "shen": {
+          "favor": 42,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_07": {
+          "favor": 10,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "zhao": {
+          "favor": 28,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "night_walker": {
+          "favor": 6,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "nvzi": {
+          "favor": 12,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "zhouyan": {
+          "favor": 17,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "elder_03": {
+          "favor": 15,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "fu": {
+          "favor": 9,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "steward": {
+          "favor": 41,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "elder_su": {
+          "favor": 6,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_04": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "d_gu": {
+          "favor": 2,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "mai": {
+          "favor": 8,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_08": {
+          "favor": 10,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "peiqi": {
+          "favor": 3,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "xiao": {
+          "favor": 4,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "jiangyi": {
+          "favor": 19,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "lv_02": {
+          "favor": 23,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "lv_04": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": false,
+          "lastLine": ""
+        },
+        "w_03": {
+          "favor": 13,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_06": {
+          "favor": 29,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "baitang": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_09": {
+          "favor": 12,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "qingwu": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "zongzhu": {
+          "favor": 11,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "swordmaid": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": false,
+          "lastLine": ""
+        },
+        "lib_clerk": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": false,
+          "lastLine": ""
+        },
+        "measure_elder": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": false,
+          "lastLine": ""
+        },
+        "dan_granny": {
+          "favor": 8,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "lib_scribe": {
+          "favor": 14,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "laozu": {
+          "favor": 9,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_13": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        },
+        "w_14": {
+          "favor": 0,
+          "gifts": 0,
+          "giftYear": -1,
+          "talkYear": -1,
+          "joinYear": -1,
+          "met": true,
+          "lastLine": ""
+        }
+      },
+      "party": {
+        "ids": [],
+        "since": null,
+        "helpCount": 0
+      },
+      "pairEase": {},
+      "seenCount": {
+        "e_luck": 1,
+        "e_purse": 1,
+        "wx_sword_1": 1,
+        "a2e_cave_water": 1,
+        "wx_sword_2": 1,
+        "a2e13_aijiu_parcel": 1,
+        "wx_sword_3": 1,
+        "a2e12_relic_bowl": 1,
+        "lg_lend_open": 1,
+        "e_accuse": 1,
+        "e_dream_snow": 1,
+        "w_sword_2": 1,
+        "ch1_coal": 1,
+        "a2e12_scattered_slip": 1,
+        "m_stone": 1,
+        "a2e13_suchi_two_statements": 1,
+        "e_stone": 1,
+        "e_dog": 1,
+        "e_charm": 1,
+        "e_grave": 1,
+        "e_disc2": 1,
+        "e_charm_2": 1,
+        "e_sword_stone": 1,
+        "d_zhao_sash": 1,
+        "ch2_rub": 1,
+        "e_cliff": 1,
+        "ch3_boy": 1,
+        "e_door": 1,
+        "ch4_tea": 1,
+        "e_bell_seven": 1,
+        "lg_med_open": 1,
+        "e_mo_ke": 1,
+        "lg_night_open": 1,
+        "e_rival": 1,
+        "e_bell": 1,
+        "lg_sweep_open": 1,
+        "e_rob": 1,
+        "lg_shicheng_open": 1,
+        "e_crane": 1,
+        "lg_daihua_open": 1,
+        "e_jy1": 1,
+        "e_poison": 1,
+        "lg_qizhi_open": 1,
+        "e_daoke": 1,
+        "lg_fuzhang_open": 1,
+        "m_home": 1,
+        "lg_baoshu_open": 1,
+        "m_stall": 1,
+        "lg_jiuan_open": 1,
+        "e_hc1": 1,
+        "lg_yajian_open": 1,
+        "e_fire": 1,
+        "lg_liudeng_open": 1,
+        "e_borrow": 1,
+        "lg_huaben_open": 1,
+        "m_gold_gift": 1,
+        "e_oldgate": 1,
+        "lg_yifan_open": 1,
+        "e_disc1": 1,
+        "lg_fuxu_open": 1,
+        "e_theft": 1,
+        "d_chen_letter": 1,
+        "lg_dongshou_open": 1,
+        "d_wine": 1,
+        "c_chen_furnace": 1,
+        "e_burn": 1,
+        "lg_dingming_open": 1,
+        "e_sword_night": 1,
+        "lg_yazhang_open": 1,
+        "e_beggar": 1,
+        "lg_pojie_open": 1,
+        "e_qw": 1,
+        "lg_gaikou_open": 1,
+        "e_child_road": 1,
+        "lg_liuhua_open": 1,
+        "e_knock": 1,
+        "c_wine_open": 1,
+        "m_disciple": 1,
+        "lg_wailu_open": 1,
+        "e_dust": 1,
+        "lg_baishi_open": 1,
+        "m_sect_credit": 1,
+        "lg_oldblade_open": 1,
+        "e_mute_sword": 1,
+        "lg_roomkey_open": 1,
+        "e_hc2": 1,
+        "e_betray": 1,
+        "lg_inkcopy_open": 1,
+        "e_aunt_gate": 1,
+        "m_gold_rain": 1,
+        "lg_lingce_open": 1,
+        "e_pq1": 1,
+        "lg_yaopu_open": 1,
+        "e_offer": 1,
+        "lg_libscribe_open": 1,
+        "e_beggar_2": 1,
+        "lg_taimu_open": 1,
+        "e_nvzi": 1,
+        "e_fox": 1,
+        "e_garden": 1,
+        "lg_tongmen_open": 1,
+        "e_pq2": 1,
+        "lg_chatan_open": 1,
+        "e_letter": 1,
+        "m_gold_seal": 1,
+        "e_lib_letter": 1,
+        "lg_save_open": 1,
+        "m_gold_fire": 1,
+        "lg_grudge_open": 1,
+        "e_sis_sword": 1,
+        "m_seal_duty": 1,
+        "e_fox_2": 1
+      },
+      "lastRoad": -99,
+      "hunt": null,
+      "caveKeep": 0,
+      "faceVer": 1063904822,
+      "lastShuang": -99,
+      "craft": {
+        "paths": {},
+        "mats": {},
+        "known": {},
+        "made": {},
+        "saw": {},
+        "failed": {},
+        "tries": {},
+        "adv": {}
+      },
+      "drawN": 63,
+      "seenYear": {
+        "e_luck": 19,
+        "e_purse": 21,
+        "wx_sword_1": 27,
+        "a2e_cave_water": 27,
+        "wx_sword_2": 49,
+        "a2e13_aijiu_parcel": 49,
+        "wx_sword_3": 51,
+        "a2e12_relic_bowl": 51,
+        "lg_lend_open": 53,
+        "e_accuse": 53,
+        "e_dream_snow": 57,
+        "w_sword_2": 57,
+        "ch1_coal": 59,
+        "a2e12_scattered_slip": 59,
+        "m_stone": 61,
+        "a2e13_suchi_two_statements": 61,
+        "e_stone": 93,
+        "e_dog": 96,
+        "e_charm": 99,
+        "e_grave": 99,
+        "e_disc2": 114,
+        "e_charm_2": 114,
+        "e_sword_stone": 117,
+        "d_zhao_sash": 117,
+        "ch2_rub": 120,
+        "e_cliff": 120,
+        "ch3_boy": 129,
+        "e_door": 129,
+        "ch4_tea": 132,
+        "e_bell_seven": 132,
+        "lg_med_open": 135,
+        "e_mo_ke": 135,
+        "lg_night_open": 138,
+        "e_rival": 138,
+        "e_bell": 141,
+        "lg_sweep_open": 144,
+        "e_rob": 144,
+        "lg_shicheng_open": 147,
+        "e_crane": 147,
+        "lg_daihua_open": 150,
+        "e_jy1": 150,
+        "e_poison": 159,
+        "lg_qizhi_open": 162,
+        "e_daoke": 162,
+        "lg_fuzhang_open": 165,
+        "m_home": 165,
+        "lg_baoshu_open": 224,
+        "m_stall": 224,
+        "lg_jiuan_open": 228,
+        "e_hc1": 228,
+        "lg_yajian_open": 232,
+        "e_fire": 232,
+        "lg_liudeng_open": 244,
+        "e_borrow": 244,
+        "lg_huaben_open": 248,
+        "m_gold_gift": 248,
+        "e_oldgate": 260,
+        "lg_yifan_open": 264,
+        "e_disc1": 264,
+        "lg_fuxu_open": 268,
+        "e_theft": 268,
+        "d_chen_letter": 272,
+        "lg_dongshou_open": 276,
+        "d_wine": 276,
+        "c_chen_furnace": 280,
+        "e_burn": 280,
+        "lg_dingming_open": 284,
+        "e_sword_night": 284,
+        "lg_yazhang_open": 288,
+        "e_beggar": 288,
+        "lg_pojie_open": 300,
+        "e_qw": 300,
+        "lg_gaikou_open": 304,
+        "e_child_road": 304,
+        "lg_liuhua_open": 308,
+        "e_knock": 308,
+        "c_wine_open": 316,
+        "m_disciple": 316,
+        "lg_wailu_open": 320,
+        "e_dust": 320,
+        "lg_baishi_open": 324,
+        "m_sect_credit": 324,
+        "lg_oldblade_open": 332,
+        "e_mute_sword": 332,
+        "lg_roomkey_open": 336,
+        "e_hc2": 336,
+        "e_betray": 348,
+        "lg_inkcopy_open": 352,
+        "e_aunt_gate": 352,
+        "m_gold_rain": 356,
+        "lg_lingce_open": 360,
+        "e_pq1": 360,
+        "lg_yaopu_open": 364,
+        "e_offer": 364,
+        "lg_libscribe_open": 368,
+        "e_beggar_2": 368,
+        "lg_taimu_open": 372,
+        "e_nvzi": 372,
+        "e_fox": 376,
+        "e_garden": 388,
+        "lg_tongmen_open": 392,
+        "e_pq2": 392,
+        "lg_chatan_open": 396,
+        "e_letter": 396,
+        "m_gold_seal": 400,
+        "e_lib_letter": 404,
+        "lg_save_open": 408,
+        "m_gold_fire": 408,
+        "lg_grudge_open": 412,
+        "e_sis_sword": 412,
+        "m_seal_duty": 416,
+        "e_fox_2": 428
+      },
+      "secRun": 0,
+      "lastNewAt": 428,
+      "lastSalaryYear": 440,
+      "sawSlice": 51,
+      "openerAt": 412,
+      "dailyAt": 117,
+      "dailyN": 6,
+      "openerRot": 13,
+      "chainAt": 416,
+      "chainN": 3
+    }
+  },
+  "sidecars": {
+    "lingxu.codex.v1": {
+      "v": 2,
+      "cats": {
+        "people": {
+          "chen": 5,
+          "shen": 8,
+          "zhao": 3,
+          "night_walker": 1,
+          "nvzi": 4,
+          "elder_03": 5,
+          "steward": 4,
+          "elder_su": 1,
+          "peiqi": 3,
+          "xiao": 4,
+          "jiangyi": 4,
+          "lv_02": 3,
+          "fu": 2,
+          "w_08": 2,
+          "w_06": 6,
+          "w_09": 3,
+          "qingwu": 1,
+          "w_07": 2,
+          "zongzhu": 2,
+          "dan_granny": 2,
+          "lib_scribe": 3,
+          "laozu": 1,
+          "w_03": 2
+        },
+        "minds": {
+          "mx_jiangyi_pin": 1
+        },
+        "endings": {
+          "stele": 1
+        }
+      },
+      "seeds": {
+        "2674696979": 1,
+        "sample_prev_1": 1,
+        "sample_prev_2": 1
+      },
+      "lifeNew": {
+        "2674696979": {
+          "people:chen": 1,
+          "people:shen": 1,
+          "people:zhao": 1,
+          "people:night_walker": 1,
+          "people:nvzi": 1,
+          "people:elder_03": 1,
+          "people:steward": 1,
+          "people:elder_su": 1,
+          "people:peiqi": 1,
+          "people:xiao": 1,
+          "people:jiangyi": 1,
+          "minds:mx_jiangyi_pin": 1,
+          "people:lv_02": 1,
+          "people:fu": 1,
+          "people:w_08": 1,
+          "people:w_06": 1,
+          "people:w_09": 1,
+          "people:qingwu": 1,
+          "people:w_07": 1,
+          "people:zongzhu": 1,
+          "people:dan_granny": 1,
+          "people:lib_scribe": 1,
+          "people:laozu": 1,
+          "people:w_03": 1,
+          "endings:stele": 1
+        }
+      },
+      "bondMax": {
+        "chen": 34,
+        "shen": 42,
+        "zhao": 28,
+        "night_walker": 6,
+        "nvzi": 17,
+        "elder_03": 15,
+        "steward": 41,
+        "elder_su": 6,
+        "peiqi": 8,
+        "xiao": 9,
+        "jiangyi": 24,
+        "lv_02": 23,
+        "fu": 9,
+        "w_08": 10,
+        "w_06": 34,
+        "w_09": 12,
+        "qingwu": 4,
+        "w_07": 10,
+        "zongzhu": 11,
+        "dan_granny": 8,
+        "lib_scribe": 20,
+        "laozu": 9,
+        "w_03": 13
+      },
+      "finished": {
+        "2674696979": 1
+      },
+      "totalYears": 440
+    }
+  }
+}
