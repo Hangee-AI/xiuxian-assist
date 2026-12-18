@@ -77,8 +77,8 @@ for (const f of ['灵墟.html', 'scenes.html', 'scenes.js']) copyFile(f);
 for (const f of ['hero.glb', 'gate.glb', 'alchemy.glb', 'sword.glb', 'realm.glb', 'tribulation.glb']) {
   copyFile(`assets/${f}`);
 }
-// 标题背景 / 场景插画 / 立绘 / 全景 / 序章视频
-for (const d of ['scenes', 'pano', 'cg', 'hero', 'npc', 'video', 'voice', 'music', 'hdri']) {
+// 标题背景 / 场景插画 / 立绘 / 全景 / 序章视频 / 结局 CG
+for (const d of ['scenes', 'pano', 'cg', 'hero', 'npc', 'video', 'voice', 'music', 'hdri', 'endings']) {
   copyDir(`assets/${d}`);
 }
 // 3D 天空全景（只在 manifest 里引用的那一张，不整目录拷 137 MB）
