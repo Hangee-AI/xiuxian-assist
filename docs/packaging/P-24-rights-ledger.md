@@ -2,13 +2,13 @@
 
 > W5 重对齐版 · 2026-12-17 · 卡 P-24（`docs/handoff/TASKS_WAVE4.md`）
 > 基线：`main = 5e6c969`；交付分支 `deliver/P-24`，合入 `origin/lingxu/integration`（`56e379d`，含 LX-INT11 许可复核与 BGM 处置）。
-> 当前版本：**v0.3.0**。
+> 当前版本：**v0.4.0**。
 > 事实源：`docs/art/LICENSE_LEDGER_H07.md`、`docs/art/LICENSE_VERIFY.md`、`assets/CREDITS.md`、`src/bgm.js`、`src/audio.js`、`src/fonts.js`、`public/assets/`、`package.json`。
 > 性质：文档（不做法律意见）；不把未确认写成已确认；不把已移除素材写成在包素材。
 
 ---
 
-## 0. 结论先看（当前集成包 v0.3.0 的音频 / 字体 / 贴图实况）
+## 0. 结论先看（当前集成包 v0.4.0 的音频 / 字体 / 贴图实况）
 
 | 资产 | 是否在包内 | 来源 | 许可 | 可否商用 | 是否需署名 | 依据 |
 |---|---|---|---|---|---|---|

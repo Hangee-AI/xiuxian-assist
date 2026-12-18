@@ -2,7 +2,7 @@
 
 > W5 重对齐版 · 2026-12-17 · 卡 P-28（`docs/handoff/TASKS_WAVE4.md`）
 > 基线：`main = 5e6c969`；交付分支 `deliver/P-28`，包含 `origin/lingxu/integration`（`56e379d`）。
-> 版本：**v0.3.0**。
+> 版本：**v0.4.0**。
 > 上游事实：`docs/art/LICENSE_LEDGER_H07.md`、`docs/art/LICENSE_VERIFY.md`、`assets/CREDITS.md`、`src/bgm.js`、`src/audio.js`、P-24 授权台账。
 > 性质：只写文档；不执行构建/发布。
 
@@ -10,7 +10,7 @@
 
 ## 0. 当前音频现状（先看事实）
 
-| 项 | 当前集成包 v0.3.0 事实 | 依据 |
+| 项 | 当前集成包 v0.4.0 事实 | 依据 |
 |---|---|---|
 | BGM 文件数 | **0** | `public/assets/voice/bgm/` 无文件；`dist` 清单 BGM 0 |
 | 已移除的 4 首 BGM | `bgm-1..4`（Purple Planet / Geoff Harvey，Eastern Horizons 专辑）**已从包内移除**，仅留台账记录 | `docs/art/LICENSE_VERIFY.md` §1；`LICENSE_LEDGER_H07.md` §2 |
@@ -101,7 +101,7 @@
 
 ## 3. 接入映射（代码与页面）
 
-| 目标场景 | 当前代码 / 现状（v0.3.0） | 规划曲目 | 接线方式 | 状态 |
+| 目标场景 | 当前代码 / 现状（v0.4.0） | 规划曲目 | 接线方式 | 状态 |
 |---|---|---|---|---|
 | 标题页 | `index.html` 当前无文件 BGM；首次手势前不播 | `bgm-title`（P1）或静默 | 后续代码卡接入；视频 `muted` | 待接（P1） |
 | 山门 / 第 1 章 | `src/bgm.js` 随机曲库（`bgm-1..6` 文件缺失 → 古琴回退） | `bgm-gate` | `src/bgm.js` `TRACKS` / 章节映射 | 待接（P0） |
