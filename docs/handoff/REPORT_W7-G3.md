@@ -206,7 +206,21 @@
   - `logs/`：`npm-ci.log/.rc`、`build-all.log/.rc`、`perf-k14-1440.err/.rc`、`perf-vp-*.err/.rc`、`perf-g3.log/.rc`、`measure-bundle.log`
   - `tools/`：`perf-k14-vp.mjs`（视口版 perf-k14 + 云游首帧打点）、`perf-g3.py`（4G/事件卡/FPS/内存）、`measure-bundle.mjs`（包体/SW 预缓存）
 - 交付镜像：`deliver/W7-G3/`（本报告 + `manifest.txt` + `SHA256SUMS.txt`）
-- 共享目录 bundle（若需 lead 离线取）：`/trae/shared/agv2_f15dc815ec75bb45107e3bf6787ec4890bc54a10/W7-G3/W7-G3.bundle`（推送受阻/403 时按约定降级；本次同时尝试 `deliver/W7-G3` 分支，结果见回填节）
+- 共享目录 bundle（若需 lead 离线取）：`/trae/shared/agv2_f15dc815ec75bb45107e3bf6787ec4890bc54a10/W7-G3/W7-G3.bundle`（本次推送未遇 403，非必需；分支远端已 Verify，见 §7.1）
+
+### 7.1 远端证据（回填）
+
+- 代码/报告提交：`2418eca08250485e6e3e19329fc818ea2e6d0bc8`（`git rev-parse HEAD`）
+- `git push origin HEAD:refs/heads/deliver/W7-G3`（exit 0）：`* [new branch] HEAD -> deliver/W7-G3`
+- `git ls-remote origin refs/heads/deliver/W7-G3 refs/heads/main refs/heads/lingxu/integration`（`logs/push-ls-remote.txt`）：
+
+```text
+2418eca08250485e6e3e19329fc818ea2e6d0bc8	refs/heads/deliver/W7-G3
+b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 说明：只推 `deliver/W7-G3`，`main` / `lingxu/integration` 未动，未 force；随后文档回填形成 docs-only 提交并推送，最终远端 HEAD 以 `git ls-remote` 复核为准。
 
 ---
 
