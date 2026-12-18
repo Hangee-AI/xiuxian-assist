@@ -23,6 +23,23 @@ const DAY = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate
 const STAGE = path.join(root, 'out', '灵墟-local');
 const ZIP = path.join(root, 'out', `灵墟-local-${DAY}.zip`);
 
+// W6-21 / P0-2：与 scripts/publish.sh 的 FORBIDDEN_AUDIO 保持一致；
+// 无商用授权凭证的遗留音频不得进本地包，intro-amb.mp3 保留。
+const FORBIDDEN_AUDIO = [
+  'assets/voice/bgm/bgm-1.mp3',
+  'assets/voice/bgm/bgm-2.mp3',
+  'assets/voice/bgm/bgm-3.mp3',
+  'assets/voice/bgm/bgm-4.mp3',
+  'assets/voice/bgm/bgm-5.mp3',
+  'assets/voice/bgm/bgm-6.mp3',
+  'assets/voice/bgm/battle.mp3',
+  'assets/voice/bgm/ending.mp3',
+  'assets/music/tiyuan-01.mp3',
+  'assets/voice/intro-a-full.mp3',
+  'assets/voice/intro-b-full.mp3',
+];
+const forbiddenAudio = new Set(FORBIDDEN_AUDIO);
+
 const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
 
 /* ------------------------------------------------------------------ *
@@ -45,6 +62,7 @@ const stat = { files: 0, bytes: 0 };
 const missing = [];
 
 function copyFile(rel) {
+  if (forbiddenAudio.has(rel)) return;
   const src = path.join(DIST, rel);
   const dst = path.join(STAGE, 'dist', rel);
   if (!fs.existsSync(src)) {
@@ -65,6 +83,7 @@ function copyDir(rel) {
   }
   for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
     const sub = rel + '/' + ent.name;
+    if (forbiddenAudio.has(sub)) continue;
     if (ent.isDirectory()) copyDir(sub);
     else if (ent.isFile()) copyFile(sub);
   }
@@ -77,8 +96,8 @@ for (const f of ['灵墟.html', 'scenes.html', 'scenes.js']) copyFile(f);
 for (const f of ['hero.glb', 'gate.glb', 'alchemy.glb', 'sword.glb', 'realm.glb', 'tribulation.glb']) {
   copyFile(`assets/${f}`);
 }
-// 标题背景 / 场景插画 / 立绘 / 全景 / 序章视频
-for (const d of ['scenes', 'pano', 'cg', 'hero', 'npc', 'video', 'voice', 'music', 'hdri']) {
+// 标题背景 / 场景插画 / 立绘 / 全景 / 序章视频 / 结局 CG
+for (const d of ['scenes', 'pano', 'cg', 'hero', 'npc', 'video', 'voice', 'music', 'hdri', 'endings']) {
   copyDir(`assets/${d}`);
 }
 // 3D 天空全景（只在 manifest 里引用的那一张，不整目录拷 137 MB）

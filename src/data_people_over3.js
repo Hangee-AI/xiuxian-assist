@@ -1,6 +1,6 @@
 /* 灵墟 · 人物深化覆盖包3（协作者内容区：N-11 守剑人 nvzi / 守台老人 laozu / 沈红绡 lv_02）；lead 只做接线，勿改 data_people.js 其它部分）
  *
- * 本文件**只覆盖**已有  人物的字段，不新增人物、不新增 id：
+ * 本文件**只覆盖**已有人物的字段，不新增人物、不新增 id：
  *   export const PEOPLE_OVER3 = {
  *     '<people id>': {
  *       bioExtra: [{ at: 40, text: '…' }, { at: 70, text: '…' }],   // 追加小传（按 at 排序；at>=35 不重复）

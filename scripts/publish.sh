@@ -12,6 +12,10 @@ ROOT="$(pwd)"
 
 MSG="${1:-同步最新构建产物}"
 
+# W6-18 / P0-2：无商用授权凭证的遗留音频（W6-15 判 BLOCKED），不得进入 dist-share 或发布树。
+# intro-amb.mp3 为项目脚本合成（scripts/make-ambient.py），保留。
+FORBIDDEN_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3 assets/voice/intro-a-full.mp3 assets/voice/intro-b-full.mp3"
+
 # 并发保护：两个 AI 不能同时发布，否则会互相覆盖构建产物。
 # 用 mkdir 的原子性做锁；锁超过 10 分钟视为残留，自动清掉。
 LOCK="$ROOT/../.publish.lock"
@@ -53,6 +57,8 @@ if [ -f scripts/build-petal2d.mjs ]; then
 fi
 
 echo "[3/5] 同步 dist-share（页面 + 素材）"
+# W6-21：干净工作区没有 dist-share，先建目录再拷贝（否则 cp 直接 exit 1）
+mkdir -p "$ROOT/dist-share"
 cp dist/scenes.html dist/scenes.js dist/panorama.html dist/pano.js dist-share/
 cp dist-share/panorama.html dist-share/index.html
 # A-18F：主游戏移动端补丁样式 + 网页版离线 SW + 剑狱 pixelfx
@@ -75,15 +81,24 @@ if [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ]; then
   cp -f "$FONT_SRC/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
   [ -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" ] && cp -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
 fi
+# W6-15：第三方许可全文随发布树分发（根目录 + dist-share）
+[ -f "$ROOT/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/THIRD_PARTY_LICENSES.txt" "$ROOT/dist-share/"
 # 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
 # 用 cp -r 整目录覆盖会把线上体积撑大四倍
-for d in beasts npc pano scenes cg video voice hero; do
+# W6-15：补 endings（H-04X 8 张结局 CG；此前白名单遗漏导致发布树/线上缺失）
+for d in beasts npc pano scenes cg video voice hero endings; do
   src="public/assets/$d"
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
   mkdir -p "$dst"
   # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp（H-03W/H-03）
   (cd "$src" && find . -type f ! -name '*-v3.png' ! -name 'keyart-v3-*.png') | while read -r f; do
+    # W6-18 / P0-2：未授权音频不进入 dist-share（intro-amb 保留）
+    rel="$d/${f#./}"
+    case "$rel" in
+      voice/bgm/bgm-[1-6].mp3|voice/bgm/battle.mp3|voice/bgm/ending.mp3|voice/intro-a-full.mp3|voice/intro-b-full.mp3|music/tiyuan-01.mp3)
+        continue ;;
+    esac
     # K-16：scenes 下的 PNG 是源绘稿，运行时只用同名 JPG/WebP，不进发布包
     if [ "$d" = "scenes" ] && [[ "$f" == *.png ]]; then continue; fi
     if [ ! -f "$dst/$f" ]; then
@@ -95,9 +110,12 @@ for d in beasts npc pano scenes cg video voice hero; do
 done
 # K-16：清掉旧发布目录里可能残留的未引用场景源图 PNG
 find "$ROOT/dist-share/assets/scenes" -maxdepth 1 -name '*.png' -delete 2>/dev/null || true
+# W6-18 / P0-2：清掉 dist-share 里可能遗留的未授权音频（intro-amb 保留）
+for f in $FORBIDDEN_AUDIO; do rm -f "$ROOT/dist-share/$f"; done
 
 # 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
+mkdir -p "$ROOT/dist-share/assets/scenes"
 cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"
 
 # H-03W 起首页主视觉是 keyart-v3-a：旧发布目录里已有同名文件，
@@ -179,6 +197,7 @@ cp -f "$ROOT/dist/index.html" "$PORT/index.html"
 cp -f "$ROOT/dist-share/scenes.html" "$ROOT/dist-share/panorama.html" \
       "$ROOT/dist-share/scenes.js" "$ROOT/dist-share/pano.js" "$ROOT/dist-share/robots.txt" \
       "$ROOT/dist-share/app-version.json" "$PORT/" 2>/dev/null || true
+[ -f "$ROOT/dist-share/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/dist-share/THIRD_PARTY_LICENSES.txt" "$PORT/"
 # A-18F：移动端补丁样式 / 离线 SW / pfx-lite.js 必须落在站点根目录（与 scenes.html / dungeon.html 同层）
 for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
   for d in "$ROOT/dist-share" "$ROOT/dist"; do
@@ -207,9 +226,12 @@ grep -oE '(src|href)="\./assets/[^"]+"' "$ROOT/dist/index.html" |
 [ -f "$ROOT/dist/dungeon.html" ] && cp -f "$ROOT/dist/dungeon.html" "$PORT/dungeon.html"
 [ -f "$ROOT/_headers" ] && cp -f "$ROOT/_headers" "$PORT/"
 mkdir -p "$PORT/assets"
-for d in npc beasts pano scenes cg video voice music fonts hero; do
+# W6-18 / P0-3：白名单补 endings（H-04X 8 张结局 CG；此前遗漏导致线上全部 SPA 回退）
+for d in npc beasts pano scenes cg video voice music fonts hero endings; do
   [ -d "$ROOT/dist-share/assets/$d" ] && cp -r "$ROOT/dist-share/assets/$d" "$PORT/assets/"
 done
+# W6-18 / P0-2：远端基底可能残留未授权音频，显式删除（intro-amb 保留）
+for f in $FORBIDDEN_AUDIO; do rm -f "$PORT/$f"; done
 # 剑狱素材从 dist/ 取（build-viewer-test 已同步 public/assets 全部，含重绘的 hero3_graded/hero3_meowa）。
 # dist-share/assets/dungeon 是旧版且缺重绘，不能用。
 if [ -d "$ROOT/dist/assets/dungeon" ]; then
@@ -223,6 +245,32 @@ rm -f "$PORT/assets/cg/PROMPTS.txt"
 # 3D 彩蛋页用的 abyss 批次属于另一路 3D 工作，体量大且由 3D 单独处理，
 # 不随本发布上线（沿用「发布目录不放大件 3D」的策略）。
 find "$PORT/assets/pano" -name 'abyss-*' -delete 2>/dev/null || true
+
+# W6-18 / P0-2：发布树禁止残留未授权音频（release-day-check / verify-rights-ledger --strict 同口径）
+FORBIDDEN_LEFT=""
+for f in $FORBIDDEN_AUDIO; do
+  if [ -e "$PORT/$f" ]; then FORBIDDEN_LEFT="$FORBIDDEN_LEFT $f"; fi
+done
+if [ -n "$FORBIDDEN_LEFT" ]; then
+  echo "  [阻断] 发布树仍含未授权音频（P0-2），已中止：" >&2
+  for f in $FORBIDDEN_LEFT; do echo "    $f" >&2; done
+  exit 1
+fi
+# W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（8 个文件）
+if [ -d "$ROOT/dist/assets/endings" ]; then
+  ENDING_TOTAL=0
+  ENDING_MISSING=""
+  for f in "$ROOT/dist/assets/endings"/*; do
+    [ -f "$f" ] || continue
+    ENDING_TOTAL=$((ENDING_TOTAL + 1))
+    b="$(basename "$f")"
+    if [ ! -f "$PORT/assets/endings/$b" ]; then ENDING_MISSING="$ENDING_MISSING assets/endings/$b"; fi
+  done
+  if [ "$ENDING_TOTAL" -ne 8 ] || [ -n "$ENDING_MISSING" ]; then
+    echo "  [阻断] 结局 CG 拷贝不完整（dist=$ENDING_TOTAL/8，缺失：${ENDING_MISSING:-无}）" >&2
+    exit 1
+  fi
+fi
 du -sh "$PORT"
 git add -A
 git diff --cached --quiet && echo "  没有改动" || git commit -q -m "$MSG"

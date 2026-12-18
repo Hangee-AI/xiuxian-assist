@@ -128,6 +128,64 @@ if (exists('dist-share')) {
     'dist-share 未生成（发布阶段显式覆盖同步）');
 }
 
+// W6-18 / P0-3：结局 CG 白名单（W6-17 终审：publish.sh 第 5 步发布树白名单漏 endings，
+// dist 存在的 assets/endings/* 必须被拷贝，8 个文件）。
+const ENDINGS_EXPECTED = [
+  'ending-ascend-v1.jpg',
+  'ending-ascend-v1-portrait.jpg',
+  'ending-passing-v1.jpg',
+  'ending-passing-v1-portrait.jpg',
+  'ending-fall-v1.jpg',
+  'ending-fall-v1-portrait.jpg',
+  'ending-retire-v1.jpg',
+  'ending-retire-v1-portrait.jpg',
+];
+const endingsDir = 'dist/assets/endings';
+const endingsFiles = exists(endingsDir)
+  ? fs.readdirSync(path.join(root, endingsDir)).filter((f) => fs.statSync(path.join(root, endingsDir, f)).isFile()).sort()
+  : [];
+const endingsMissing = ENDINGS_EXPECTED.filter((f) => !endingsFiles.includes(f));
+const endingsExtra = endingsFiles.filter((f) => !ENDINGS_EXPECTED.includes(f));
+check('dist/assets/endings 结局 CG 齐全（8 个文件）',
+  endingsFiles.length === 8 && endingsMissing.length === 0 && endingsExtra.length === 0,
+  endingsFiles.length
+    ? `${endingsFiles.length} 个${endingsMissing.length ? `，缺：${endingsMissing.join(', ')}` : ''}${endingsExtra.length ? `，多：${endingsExtra.join(', ')}` : ''}`
+    : 'dist/assets/endings 缺失');
+
+const shareLoop = publish.match(/for d in ([^;]+); do\s*\n\s*src="public\/assets\/\$d"/);
+const portLoop = publish.match(/mkdir -p "\$PORT\/assets"\s*\n(?:# [^\n]*\n)*for d in ([^;]+); do/);
+const loopHas = (m, d) => !!m && m[1].split(/\s+/).includes(d);
+check('publish.sh dist-share 白名单含 endings', loopHas(shareLoop, 'endings'));
+check('publish.sh 第 5 步发布树白名单含 endings（dist 的 8 张结局 CG 必须被拷贝）',
+  loopHas(portLoop, 'endings'));
+if (exists('dist-share/assets/endings')) {
+  const shareEndings = fs.readdirSync(path.join(root, 'dist-share/assets/endings'));
+  const missingShare = endingsFiles.filter((f) => !shareEndings.includes(f));
+  check('发布目录 endings 覆盖 dist 全部结局 CG（8 个文件）',
+    endingsFiles.length === 8 && missingShare.length === 0,
+    missingShare.length ? `缺少：${missingShare.join(', ')}` : `${shareEndings.length} 个`);
+}
+const packSrc = read('scripts/pack.mjs');
+const packDirs = packSrc.match(/for \(const d of \[([^\]]+)\]\) \{\s*\n\s*copyDir\(`assets\/\$\{d\}`\)/);
+check('pack.mjs 打包目录包含 endings', !!packDirs && /'endings'/.test(packDirs[1]));
+
+// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（11 个路径）
+const publishForbiddenMatch = publish.match(/^FORBIDDEN_AUDIO="([^"]+)"/m);
+const publishForbidden = publishForbiddenMatch
+  ? publishForbiddenMatch[1].trim().split(/\s+/).sort()
+  : [];
+const packForbiddenMatch = packSrc.match(/const FORBIDDEN_AUDIO = \[([\s\S]*?)\];/);
+const packForbidden = packForbiddenMatch
+  ? [...packForbiddenMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]).sort()
+  : [];
+const forbiddenDiff = [...new Set([...publishForbidden, ...packForbidden])]
+  .filter((f) => !publishForbidden.includes(f) || !packForbidden.includes(f));
+check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
+  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0,
+  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0
+    ? '11 个路径一致'
+    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+
 // 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
 const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [

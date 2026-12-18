@@ -419,6 +419,43 @@ function markEndingCg(l, family) {
   (l.cgSeen || (l.cgSeen = {}))[`ending_${family}`] = 1;
 }
 
+/* W6-05：十二结局各配一张既有场景图做「尾景」，与四族 CG 叠用，不新增素材。
+   路径全部指向 public/assets/scenes/ 里已存在的 v3 图；缺图自摘，不留空框。 */
+const ENDING_SCENE_ART = {
+  tribulation: { img: './assets/scenes/tribulation-v3.jpg', oldImg: './assets/scenes/tribulation.jpg', label: '渡劫台' },
+  realm: { img: './assets/scenes/realm-v3.jpg', oldImg: './assets/pano/realm.jpg', label: '后山井口' },
+  plaza: { img: './assets/scenes/plaza-v3.jpg', oldImg: './assets/scenes/plaza.jpg', label: '宗门广场' },
+  gate: { img: './assets/scenes/gate-v3.jpg', oldImg: './assets/scenes/gate.jpg', label: '山门' },
+  alchemy: { img: './assets/scenes/alchemy-v3.jpg', oldImg: './assets/scenes/alchemy.jpg', label: '丹房' },
+  library: { img: './assets/scenes/library-v3.jpg', oldImg: './assets/pano/library.jpg', label: '藏经阁' },
+  forest: { img: './assets/scenes/forest-v3.jpg', oldImg: './assets/pano/forest.jpg', label: '后山' },
+  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg', label: '孤峰雷云' },
+  'keyart-a': { img: './assets/scenes/keyart-v3-a.jpg', label: '山外云海' },
+  'keyart-b': { img: './assets/scenes/keyart-v3-b.jpg', label: '灯下旧册' },
+};
+function endingSceneStrip(sceneId) {
+  const art = sceneId && ENDING_SCENE_ART[sceneId];
+  if (!art) return '';
+  const meta = sceneArtMeta(art);
+  const srcset = meta.thumbSet ? ` srcset="${meta.thumbSet}" sizes="(max-width: 640px) 92vw, 560px"` : '';
+  return `<figure class="end-scene" data-ending-scene="${attrEsc(sceneId)}">
+    <img src="${meta.thumb}?v=${ASSET_VER}"${srcset} alt="" loading="lazy" decoding="async" onerror="var f=this.closest('figure');if(f)f.remove();">
+    <figcaption>尾景 · ${attrEsc(art.label || '')}</figcaption>
+  </figure>`;
+}
+/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。 */
+function endingTaleHtml(e, compact = false) {
+  if (!e || !e.key) return '';
+  const parts = [];
+  if (e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
+  if (!compact) {
+    const strip = endingSceneStrip(e.scene);
+    if (strip) parts.push(strip);
+  }
+  if (e.epilogue) parts.push(`<div class="end-after"><b>后日谈</b><p>${attrEsc(e.epilogue)}</p></div>`);
+  return parts.length ? `<div class="end-tale">${parts.join('')}</div>` : '';
+}
+
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
   SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
@@ -587,17 +624,61 @@ function writeGuide(g) {
    底栏与入门不再把新玩家支去藏经阁拜师，学手艺统一由 life.nextStep → 炼丹房。 */
 
 function guideWayDue() {
-  // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「满二十岁补择路卡」的规则保底。
-  const l = life.ensure(state);
-  return !l.way && l.year >= 20;
+  // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「年岁推进后补择路卡」的规则保底。
+  // 口径统一在 life.wayPickDue()：十八岁后、还没择路。
+  return life.wayPickDue(state);
 }
-function guideWayCard(after) {
+
+/* 择路兜底唯一入口（W6-06F）：
+   - 不再只挂在沙漏 loop 上；年度行动 / 折年 / 挂机 / 面板 / 引导跳过都走这里；
+   - 正在开卡、面板、斗法、开场、命格层时不抢（不打断正在进行的卡）；
+   - 同一时间只弹一张（wayCardOpen），玩家已择路立即放行。 */
+let wayCardOpen = false;
+let wayGateTimer = 0;
+
+function guideWayCard(after, onCancel) {
+  if (wayCardOpen) return;
+  wayCardOpen = true;
   showEventCard(life.WAY_PICK, () => {
+    wayCardOpen = false;
     save();
     syncHud();
     if (life.isDead(state)) { showDeath(); return; }
     if (typeof after === 'function') after();
+  }, () => {
+    wayCardOpen = false;
+    if (typeof onCancel === 'function') onCancel();
   });
+}
+
+function settleWayDue(after) {
+  if (wayCardOpen || life.isDead(state) || !guideWayDue()) {
+    if (typeof after === 'function') after();
+    return;
+  }
+  guideWayCard(after);
+}
+
+function wayUiBusy() {
+  if (panelRoot.classList.contains('open')) return true;
+  if (cardDuelOpen() || battleActive() || fogBusy) return true;
+  if (document.body.classList.contains('first-run') || document.body.classList.contains('opening')) return true;
+  const fateEl = document.getElementById('fate-pick');
+  if (fateEl && !fateEl.hidden) return true;
+  const actEl = document.getElementById('act-card');
+  if (actEl && !actEl.hidden) return true;
+  if (document.querySelector('.moment')) return true;
+  return false;
+}
+
+function scheduleWayDue() {
+  if (wayGateTimer || wayCardOpen) return;
+  wayGateTimer = setTimeout(() => {
+    wayGateTimer = 0;
+    if (wayCardOpen || life.isDead(state) || !guideWayDue()) return;
+    if (wayUiBusy()) return;
+    settleWayDue();
+  }, 0);
 }
 
 function guideSteps() {
@@ -851,7 +932,7 @@ function hourFloatHtml(des) {
   if (des.mode === 'early3') {
     return `<div class="hg-card">
       <div class="hg-head"><span class="hg-kicker">第一段 · 前三年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
-      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年。</div>
+      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年；丹房陈执事端来的那碗药若喝下，也会记成一笔。</div>
       <div class="hg-acts"><button class="hg-cta" id="hg-cta" type="button">看因果</button><button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
     </div>`;
   }
@@ -1566,6 +1647,7 @@ function syncHud() {
   updateLifeGoalBar();
   maybeShowActCard();
   syncHourGuide();
+  scheduleWayDue();
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -1705,6 +1787,7 @@ function showYearChoice(done) {
         showYearResult(life.ensure(state).year, titles[b.dataset.y] || '这一年', r.lines);
       }
       if (done) done();
+      scheduleWayDue();
     });
   });
 }
@@ -1843,6 +1926,7 @@ function resolveAnnualOption(actionId, optionId) {
   const showFeedback = () => {
     showYearResult(year, title, lines);
     dslNudge();
+    scheduleWayDue();
   };
   const afterAction = () => {
     if (!res.duel) return showFeedback();
@@ -2121,6 +2205,7 @@ function doYear() {
   showSideBeat('map', () => {
     toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
     dslNudge();
+    scheduleWayDue();
   });
 }
 
@@ -2367,9 +2452,17 @@ function openCodex() {
       <span class="cg-end-badge">已见</span>
     </button>`;
   }).join('');
+  const familyLegend = `<div class="end-cg-legend">${ENDING_CG_KEYS.map((fam) => {
+    const names = life.ENDING_ORDER
+      .filter((k) => ENDING_FAMILY[k] === fam)
+      .map((k) => (life.ENDING_GUIDE[k] && life.ENDING_GUIDE[k].name) || k)
+      .join(' · ');
+    return `<span><b>${attrEsc(ENDING_CGS.families[fam].label)}</b>${attrEsc(names)}</span>`;
+  }).join('')}</div>`;
   const endingCgSection = `<div style="margin:6px 0 4px">
     <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">CG · 结局四族（已见 ${endSeenCount}/${ENDING_CG_KEYS.length}）</div>
     <div class="end-cg-grid">${endCells}</div>
+    ${familyLegend}
   </div>`;
   const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
   panelRoot.innerHTML = `<div class="panel wide">
@@ -2460,6 +2553,13 @@ function clampSpotLabels() {
   }
   const dockEl = document.getElementById('map-dock');
   const dockTop = dockEl && !dockEl.hidden ? dockEl.getBoundingClientRect().top : null;
+  // 左侧人物栏展开时压住舆图边缘的热点（1440×900 下的「外围迷雾森林」）：
+  // 用栏宽当右边界，不依赖过渡中的 transform；栏收起后下一轮复位。
+  const railEl = document.getElementById('people-rail');
+  const railOpen = !!(railEl && !document.body.classList.contains('rail-closed') &&
+    !document.body.classList.contains('embed'));
+  const railBox = railOpen ? railEl.getBoundingClientRect() : null;
+  const railRight = railOpen ? Math.max(railEl.offsetWidth, railBox.right) : 0;
   const placed = [];
   for (const el of spotsLayer.querySelectorAll('.spot')) {
     if (el.style.display === 'none') continue;
@@ -2486,6 +2586,18 @@ function clampSpotLabels() {
         if (hit) dy = hit.top - 6 - r.bottom;
         if (dy >= 0) break;
         el.style.marginTop = `${Math.round((parseFloat(el.style.marginTop) || 0) + dy)}px`;
+      }
+    }
+    // 被左侧人物栏压住的：整块往右让开，不改变原来的落点
+    if (railRight) {
+      const r = el.getBoundingClientRect();
+      if (r.left < railRight && r.right > 0 && r.top < railBox.bottom && r.bottom > railBox.top) {
+        const dx = Math.round(railRight + 8 - r.left);
+        if (el.classList.contains('plaque')) {
+          el.style.marginLeft = `${Math.round((parseFloat(el.style.marginLeft) || 0) + dx)}px`;
+        } else {
+          lab.style.marginLeft = `${Math.round((parseFloat(lab.style.marginLeft) || 0) + dx)}px`;
+        }
       }
     }
     placed.push(el.getBoundingClientRect());
@@ -3088,6 +3200,9 @@ function closePanel() {
   updateLifeGoalBar();
   maybeShowActCard();
   syncHourGuide();
+  // 面板里花掉年头后（闭关 / 抄经 / 走错路 / 渡劫三问…），收起面板时补上择路兜底；
+  // Esc 撤销卡片的这一下不追着弹（cancel 非空）。
+  if (!cancel) scheduleWayDue();
   // 嵌在全景页里：面板收起后，把覆盖层也交还给父页（等收起动画走完再报）
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
@@ -3102,6 +3217,11 @@ const darkOpen = () =>
   craft.trackOf(state, 'dan') === 'dark' ||
   craft.trackOf(state, 'fu') === 'dark' ||
   craft.trackOf(state, 'zhen') === 'dark';
+
+/* 学过丹的人（craft 的丹途师承）不止会看火：认得药味，也闻得出秘境里哪一格是空的。
+   G-03 重写丹房时把这三行辅助函数一起删了，秘境与迷雾森林却还在调；补回丹道等级的唯一来源。 */
+const danLevel = () => (craft.hasPath(state, 'dan') ? 1 : 0);
+const lieOdds = () => (danLevel() ? 0.12 : 0.25);
 
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
@@ -5259,15 +5379,23 @@ function bindRealm() {
         toast(`气血只剩 ${Math.round(vitals.hpRatio(state) * 100)}%：先在门外把气养回来。`);
         return;
       }
-      life.spend(state, 5);
       const l = life.ensure(state);
+      // 先把门推开再扣五年：start 抛错时年份不能被先划掉（W6-09F P0-01）
+      let run;
+      try {
+        run = realmMap.start(state, {
+          scent: !!danLevel(),
+          insight: !!effects(state.spirit).realmHint,
+        });
+      } catch (err) {
+        state.realmRun = null;
+        throw err;
+      }
+      life.spend(state, 5);
       // 每推一次门，后山就是另一条路：名字跟着次数走
       l.realmVisits = (l.realmVisits || 0) + 1;
+      if (run) run.startedYear = l.year;
       life.log(state, 'deed', `第 ${l.year} 年，你推开了秘境的门。门后是${life.realmName(state)}。`);
-      realmMap.start(state, {
-        scent: !!danLevel(),
-        insight: !!effects(state.spirit).realmHint,
-      });
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
@@ -5331,6 +5459,7 @@ function panelTribulation() {
     return `${endingBanner(failFam, true)}
       <div class="panel-title">渡劫台 · ${end.title}</div>
       <div class="end-lines">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
+      ${endingTaleHtml(end, true)}
       <div class="panel-text" style="opacity:.55;margin-top:16px">雷落了。你还在，台上的灰也还在。这一世的劫，到这里就过去了——不会有人再问你第三遍。</div>
       <div class="tb-merit" style="margin-top:12px">道行 ${life.daoOf(state)} · 当年算出 ${(
       state.tribulation.rate * 100
@@ -5724,13 +5853,14 @@ function panelForest() {
 }
 function forestStart() {
   const l = life.ensure(state);
+  const lie = Math.random() < lieOdds();
   life.spend(state, 2);
   life.log(state, 'deed', `第 ${l.year} 年，你进了迷雾森林。`);
   FOREST.phase = 'round';
   FOREST.round = 0;
   FOREST.got = 0;
   FOREST.dir = DIRS[Math.floor(Math.random() * 4)].key;
-  FOREST.lie = Math.random() < lieOdds();
+  FOREST.lie = lie;
   if (FOREST.lie) {
     const idx = DIRS.findIndex((x) => x.key === FOREST.dir);
     FOREST.dir = DIRS[(idx + 1 + Math.floor(Math.random() * 3)) % 4].key;
@@ -7488,12 +7618,15 @@ function showEventCard(card, done, onCancel) {
               closePanel();
               if (life.isDead(state)) return showDeath();
               done && done();
+              scheduleWayDue();
             });
             return;
           }
           closePanel();
           if (life.isDead(state)) return showDeath();
           done && done();
+          // 选项里折了年（spend）也走同一道择路兜底：卡收完、当前流程走完再补，不打断正在读的卡。
+          scheduleWayDue();
         };
         if (cardEl) {
           cardEl.classList.add('lx-card-out');
@@ -7895,6 +8028,7 @@ function showDeparture() {
     <div class="end-sec" style="--d:0s">
     <div class="ev-body lx-card-body">${e.lines[0]}</div>
     ${e.lines.slice(1).map((x) => `<div class="panel-text" style="opacity:.72;margin-top:10px">${x}</div>`).join('')}</div>
+    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e)}</div>
     <div class="end-sec" style="--d:.1s"><div class="bio-line">${life.bioLine(state)}</div></div>
     ${endingCastBlock(state)}
     ${
@@ -8119,7 +8253,8 @@ function showDeath() {
     ${
       heir || ending
         ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">${heir ? '传' : ending.title}</div>
-            <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div></div>`
+            <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div>
+            ${endingTaleHtml(heir || ending)}</div>`
         : ''
     }
     ${!ending && (life.actOf(state).n < 4 || !l.story.seen.s13_truth)
@@ -8301,16 +8436,12 @@ function loop(ts) {
         showEventCard(ev, () => {
           save();
           syncHud();
-          // K-13 / A-12 P0-2：主线排在择路之前，择路能拖到 58 岁。
-          // 引导没被跳过、人已满 20 岁还没择路时，看完这一年的卡先补一张择路卡；
-          // 原卡照常结算，不丢内容，也不改 life.js 的抽卡顺序。
-          if (ev.id !== 'w_pick' && guideWayDue()) guideWayCard(finishYear);
-          else finishYear();
+          if (life.isDead(state)) return showDeath();
+          // 看完这一年的卡再补择路；原卡照常结算，不丢内容。
+          settleWayDue(finishYear);
         });
-      } else if (guideWayDue()) {
-        guideWayCard(finishYear);
       } else {
-        finishYear();
+        settleWayDue(finishYear);
       }
     }
   }
@@ -9379,7 +9510,7 @@ function panelArchive(tab) {
     <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
-    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
+    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿、设置与图鉴/成就等记录只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
     ${legalSettingsHtml()}`;
   return `<style>
       /* 504px 这类窄屏：回山四行结算不挤成一条，标签单列、正文整段换行 */
@@ -9548,12 +9679,20 @@ function fateCodexSection() {
    数据只读 codex 已解锁的 endings 与 life.ENDING_GUIDE，不改百册旧册结构。 */
 function endingCodexSection() {
   const got = life.ENDING_ORDER.filter((k) => codex.unlocked(state, 'endings', k)).length;
+  const defs = {};
+  for (const it of codex.CATS.endings.items) defs[it.id] = it;
   const cards = life.ENDING_ORDER.map((key) => {
     const g = life.ENDING_GUIDE[key] || { name: key, path: '' };
+    const it = defs[key] || {};
+    const tale = life.ENDING_TALES && life.ENDING_TALES[key];
+    const verdict = tale && tale.verdicts && tale.verdicts[0];
     const seen = codex.unlocked(state, 'endings', key);
+    const hint = it.hint || g.path || '';
     return `<div class="end-cx-item${seen ? ' on' : ''}">
       <div class="end-cx-head"><b>${fateEsc(g.name)}</b><span class="end-cx-badge">${seen ? '已见' : '未见'}</span></div>
-      <em>${seen ? fateEsc(g.path) : `线索：${fateEsc(g.path)}`}</em>
+      <em>${seen ? fateEsc(it.desc || g.path) : `线索：${fateEsc(hint)}`}</em>
+      ${seen && verdict ? `<span class="end-cx-verdict">判词：${fateEsc(verdict)}</span>` : ''}
+      ${seen ? `<span class="end-cx-path">达成：${fateEsc(hint)}</span>` : ''}
     </div>`;
   }).join('');
   return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
@@ -10637,6 +10776,9 @@ function setRailClosed(closed, remember) {
     railPref = closed ? '1' : '0';
     try { localStorage.setItem('lingxu.rail.closed', railPref); } catch { /* 隐私模式忽略 */ }
   }
+  // 栏开合会改变舆图边缘热点的可点范围；过渡结束后再排一次
+  requestAnimationFrame(clampSpotLabels);
+  setTimeout(clampSpotLabels, 230);
 }
 setRailClosed(railPref !== '0', false);
 railButton?.addEventListener('click', () =>

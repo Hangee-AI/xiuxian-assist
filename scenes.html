@@ -579,6 +579,12 @@
       @media (min-width: 821px) { #dock-guide { display: none; } }
       #hud-btns button.more[aria-expanded="true"] {
         border-style: solid; border-color: rgba(232, 201, 138, 0.75); color: #ffe6a8; }
+      /* W6-08F：更多抽屉打开时，「打开的面板 > 引导提示」。
+         #hud 是 z6 叠层，子层 #hud-more 的 z20 出不去，会被 z14 的 #hour-guide 压住；
+         打开抽屉时只把引导层临时降到 z5 并关掉其按钮的指针命中，不改 display、不动引导状态，
+         关掉抽屉后层级/可点性原样恢复，引导仍按原节奏出现且只出现一次。 */
+      body:has(#hud-more:not([hidden])) #hour-guide { z-index: 5; }
+      body:has(#hud-more:not([hidden])) #hour-guide button { pointer-events: none; }
       #hud-more { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
         min-width: 122px; padding: 7px; display: flex; flex-direction: column; gap: 2px;
         border-radius: 10px;
@@ -1030,6 +1036,25 @@
       .end-lines p { font-size: 14px; line-height: 2.2; letter-spacing: 0.06em;
         color: rgba(235, 225, 205, 0.86); margin: 0 0 6px; }
       .end-lines p:first-child { color: #f2dfb2; }
+      /* W6-05：结局页的判词 / 尾景 / 后日谈（图鉴与渡劫雷落定局页共用） */
+      .end-tale { margin-top: 14px; }
+      .end-verdict { margin: 12px 0 0; padding: 10px 12px; border-left: 2px solid rgba(232,201,138,.55);
+        background: rgba(232,201,138,.06); color: #f2dfb2; font-family: var(--serif, "Songti SC", serif);
+        font-size: 13.5px; line-height: 1.95; letter-spacing: .06em; }
+      .end-verdict span { display: inline-block; margin-right: 10px; padding: 0 4px; border: 1px solid rgba(232,201,138,.4);
+        font-size: 10px; letter-spacing: .22em; color: rgba(242,223,178,.72); vertical-align: 1px; }
+      .end-scene { position: relative; margin: 14px 0 0; border-radius: 4px; overflow: hidden;
+        border: 1px solid rgba(232,201,138,.18); background: #080c12; }
+      .end-scene img { display: block; width: 100%; height: 128px; object-fit: cover; opacity: .82; filter: saturate(.82); }
+      .end-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(180deg, rgba(6,9,14,0) 35%, rgba(6,9,14,.78) 100%); }
+      .end-scene figcaption { position: absolute; left: 12px; bottom: 8px; z-index: 1;
+        font-family: var(--serif, "Songti SC", serif); font-size: 11px; letter-spacing: .18em; color: rgba(242,223,178,.82); }
+      .end-after { margin: 14px 0 0; padding: 12px 14px; border: 1px solid rgba(232,201,138,.14);
+        border-radius: 4px; background: rgba(10,14,20,.42); }
+      .end-after b { display: block; font-family: var(--serif, "Songti SC", serif); font-weight: 400;
+        font-size: 11px; letter-spacing: .28em; color: rgba(232,201,138,.7); margin-bottom: 6px; }
+      .end-after p { margin: 0; font-size: 13px; line-height: 1.95; letter-spacing: .05em; color: rgba(235,225,205,.82); }
 
       /* 手工：制符 / 布阵 */
       .craft { margin-top: 18px; border-top: 1px solid rgba(232, 201, 138, 0.14); padding-top: 14px; }
@@ -2482,6 +2507,26 @@
       html[data-motion="reduce"] #atmos,
       html[data-motion="reduce"] #stage::after { display: none !important; }
 
+      /* ---------------- K-11 无障碍：低画质 ----------------
+         src/settings.js 的 applyQuality 给 body 挂 .q-low；标题页 style.css 有同名规则，
+         主体页以前漏了，这里补齐：面板/热点/人物栏的动效与阴影按低档降级。 */
+      body.q-low *,
+      body.q-low *::before,
+      body.q-low *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      body.q-low .panel,
+      body.q-low .ev-panel,
+      body.q-low #map-dock .dock-card,
+      body.q-low .spot .lab { box-shadow: none; }
+      body.q-low .spot { animation: none; opacity: 1; filter: none; }
+      body.q-low .backdrop { backdrop-filter: none; }
+
       /* ---------------- K-28 无障碍：高对比度 ----------------
          只换颜色与描边，不动任何尺寸：正文纯白、面板纯黑、按钮描边加亮。
          深色底图上仍然靠半透明遮罩保证可读，但不再依赖低对比的灰金。 */
@@ -3121,6 +3166,11 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
           white-space: nowrap;
         }
       }
+      /* W6-02：641–1180 宽（768 / 820 / 1100 中屏）下「宗门广场 · 测灵根」与「宗门百宝阁」
+         木牌边缘相交；只把宗门广场上移 16px，桌面与 390 布局不变。 */
+      @media (min-width: 641px) and (max-width: 1180px) {
+        #spots[data-scene="map"] .spot.plaque:nth-child(2) { margin-top: -16px; }
+      }
 
       /* H-04W：H-04C 立绘 / 图标接入（白底头像收成旧纸色，缩略图不抢面板；图标失败露字形占位） */
       img.h04r { image-rendering: auto; background: #efe2c4;
@@ -3198,6 +3248,8 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         border-radius: 2px; background: rgba(5,8,12,.72); border: 1px solid rgba(232,201,138,.38);
         color: #f0d9a8; font-family: var(--serif, "Songti SC", serif); font-size: 10px;
         letter-spacing: .12em; line-height: 1.4; }
+      .end-cg-legend { display: grid; gap: 4px; margin: 0 0 10px; font-size: 10.5px; line-height: 1.6; color: rgba(226,217,200,.55); }
+      .end-cg-legend b { display: inline-block; min-width: 8em; margin-right: 8px; font-weight: 400; color: rgba(232,201,138,.75); }
       @media (max-width: 640px) {
         .end-cg { aspect-ratio: 4 / 5; }
         .lx-final .end-cg { margin: -24px -22px 14px; }
@@ -3756,10 +3808,13 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .end-cx-badge { font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid rgba(216,184,119,.35); border-radius: 99px; color: rgba(242,223,178,.8); }
       .end-cx-item:not(.on) .end-cx-badge { opacity: .5; }
       .end-cx-item em { display: block; font-style: normal; font-size: 11.5px; line-height: 1.65; opacity: .66; }
+      .end-cx-verdict { display: block; margin-top: 5px; font-size: 11px; line-height: 1.6; color: rgba(242,223,178,.82); }
+      .end-cx-path { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.55; opacity: .5; }
       @media (max-width: 640px) {
         .end-cx-grid { grid-template-columns: 1fr; }
         .ev-ending-note { font-size: 11.5px; }
         .end-outlook .eo-row { font-size: 12px; }
+        .end-scene img { height: 96px; }
       }
 
       /* ---------------- F-05 · 首小时引导 ----------------
@@ -4020,7 +4075,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       <div class="pr-stat" id="pr-stat"></div>
       <div class="pr-events" id="pr-events"></div>
       <div id="people-list"></div>
-      <div class="pr-foot">点一个人，看看他是谁</div>
+      <div class="pr-foot">点一个人，看看是谁</div>
     </aside>
     <script>
   if (new URLSearchParams(location.search).get('from') === 'backhill') {

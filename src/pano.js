@@ -23,7 +23,7 @@ import { sfx as sharedSfx } from './audio.js';
 
 const qs = new URLSearchParams(location.search);
 import { SAVE_KEY, SETTINGS_KEY, SLOTS_KEY, SAVE_VERSION, migrateSave, flushSaveFromDisk } from './save-keys.js';
-import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings } from './audio-bus.js';
+import { AUDIO_DEFAULTS, audioLevels, saveAudioSettings, readAudioPrefs, saveAudioPrefs, subscribeAudioSettings } from './audio-bus.js';
 /* K-28：全景页也吃同一份字号 / 高对比度 / 减少动效设置。 */
 import {
   readSettings as readSharedSettings, applyAccessibility, applyTextScale,
@@ -1840,7 +1840,7 @@ function inIntro() {
 }
 
 function ambientStart() {
-  if (settings.sound === false) return;
+  if (settings.sound === false || audioLevels().sfx <= 0) return;
   if (!inIntro()) return;
   if (!ambArmed) {   // 等第一次交互再真正出声
     const arm = () => {
@@ -1861,6 +1861,13 @@ function ambientStart() {
   } catch { /* 没这个文件就静音开场 */ }
 }
 function ambientStop() { try { if (amb) amb.pause(); } catch { /* ignore */ } }
+
+/* 设置变化（总音量/音效音量/静音/旁白）时，正在播的环境声与旁白立刻跟随。 */
+subscribeAudioSettings(() => {
+  const lv = audioLevels();
+  if (amb) amb.volume = Math.min(1, 0.55 * lv.sfx);
+  if (voicing) voicing.volume = Math.min(1, lv.sfx);
+});
 
 function hush() {
   try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
@@ -2447,6 +2454,7 @@ let bookConfirm = '';
 
 function openBook(note) {
   const st = readSettingsNow();
+  const ap = readAudioPrefs();
   const cur = readSave();
   const lf = lifeEnsure(cur);
   const left = Math.max(0, lf.span - lf.year);
@@ -2495,8 +2503,12 @@ function openBook(note) {
       <div class="bk-act"><button class="btn" data-vol="-" data-volume="musicVolume">小</button><button class="btn" data-vol="+" data-volume="musicVolume">大</button></div>
     </div>
     <div class="bk-row">
-      <div class="bk-name">音效音量 · ${st.sfxVolume}%<span class="bk-sub">合成音、旁白与环境声</span></div>
+      <div class="bk-name">音效音量 · ${ap.volume}%<span class="bk-sub">合成音、旁白与环境声；独立存 lingxu.audio.v1，默认 60</span></div>
       <div class="bk-act"><button class="btn" data-vol="-" data-volume="sfxVolume">小</button><button class="btn" data-vol="+" data-volume="sfxVolume">大</button></div>
+    </div>
+    <div class="bk-row">
+      <div class="bk-name">静音 · ${ap.muted ? '开' : '关'}<span class="bk-sub">一键收掉全部合成音</span></div>
+      <div class="bk-act"><button class="btn${ap.muted ? ' gold' : ''}" data-audio-mute>${ap.muted ? '开' : '关'}</button></div>
     </div>
     <div class="bk-row">
       <div class="bk-name">音效<span class="bk-sub">面板、结算的合成音</span></div>
@@ -2635,14 +2647,26 @@ function openBook(note) {
   }));
   const VOL_LABELS = { volume: '总音量', musicVolume: '音乐音量', sfxVolume: '音效音量' };
   panelBody.querySelectorAll('[data-vol]').forEach((b) => b.addEventListener('click', () => {
-    const s = readSettingsNow();
     const key = b.dataset.volume || 'volume';
-    s[key] = Math.max(0, Math.min(100, (Number(s[key]) || 0) + (b.dataset.vol === '+' ? 25 : -25)));
+    const delta = b.dataset.vol === '+' ? 25 : -25;
+    if (key === 'sfxVolume') {
+      const p = readAudioPrefs();
+      const next = saveAudioPrefs({ volume: Math.max(0, Math.min(100, p.volume + delta)) });
+      openBook(`${VOL_LABELS[key]}：${next.volume}%。`);
+      return;
+    }
+    const s = readSettingsNow();
+    s[key] = Math.max(0, Math.min(100, (Number(s[key]) || 0) + delta));
     writeSettingsNow(s);
     if (audioLevels().music <= 0) bgm.stop();
     else if (!bgm.playing()) kickBgm();
     openBook(`${VOL_LABELS[key]}：${s[key]}%。`);
   }));
+  panelBody.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
+    const p = readAudioPrefs();
+    const next = saveAudioPrefs({ muted: !p.muted });
+    openBook(`静音：${next.muted ? '开' : '关'}。`);
+  });
   panelBody.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => {
     const s = readSettingsNow();
     const k = b.dataset.toggle;
