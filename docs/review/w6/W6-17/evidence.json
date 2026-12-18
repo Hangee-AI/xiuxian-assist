@@ -1,0 +1,894 @@
+{
+  "node_check": "checked=751 fail=0",
+  "validate_content": "exit=0 ERROR 0 WARN 2",
+  "check_chain": "exit=0 OK",
+  "build_all": "exit=0",
+  "release_check": "exit=0 33 PASS / 0 FAIL",
+  "dist": {
+    "files": 151,
+    "bytes": 34409683,
+    "endings_files": 8
+  },
+  "tests": {
+    "test-a22f": "3 PASS / 0 FAIL",
+    "test-actions": "75 PASS / 0 FAIL",
+    "test-alchemy": "125 PASS / 0 FAIL",
+    "test-breaking": "108 PASS / 0 FAIL",
+    "test-codex": "80 PASS / 0 FAIL",
+    "test-duel": "115 PASS / 0 FAIL",
+    "test-economy": "10 PASS / 0 FAIL",
+    "test-endings": "99 PASS / 0 FAIL",
+    "test-fates": "86 PASS / 1 FAIL (Ⅻ-2)",
+    "test-first-hour": "88 PASS / 0 FAIL / 1 WARN",
+    "test-goals": "41 PASS / 0 FAIL",
+    "test-heartdemon": "75 PASS / 0 FAIL",
+    "test-ledger": "222 PASS / 0 FAIL",
+    "test-probe-html": "6 PASS / 0 FAIL",
+    "test-risk": "97 PASS / 0 FAIL",
+    "test-save": "15 PASS / 0 FAIL",
+    "test-shijing": "125 PASS / 0 FAIL",
+    "test-sw-nav": "10 PASS / 0 FAIL",
+    "test-way-fallback": "21 PASS / 0 FAIL",
+    "test-yujian": "39 PASS / 0 FAIL"
+  },
+  "metrics_gate": {
+    "exit": 1,
+    "hard_passed": 22,
+    "hard_total": 25,
+    "hard_failed": [
+      {
+        "id": "content.data_cjk_chars",
+        "label": "data_*.js 中文字符数",
+        "value": 322508,
+        "target": 324488,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "pace.pure_minutes",
+        "label": "40 世纯读分钟（中位）",
+        "value": 59,
+        "target": [
+          60,
+          90
+        ],
+        "op": "range",
+        "note": ""
+      },
+      {
+        "id": "r1802.multi_seed_280.kinds",
+        "label": "280 世（7 seed）结局类数",
+        "value": 11,
+        "target": 12,
+        "op": "==",
+        "note": ""
+      }
+    ],
+    "content": {
+      "events": 687,
+      "minds": 265,
+      "people": 44,
+      "people_order": 27,
+      "npcs": 11,
+      "ledger_openers": 42,
+      "echo_chains": 46,
+      "story_chapters": 4,
+      "story_nodes": 54,
+      "codex_total": 244,
+      "codex_dedup": 190,
+      "data_cjk_chars": 322508
+    },
+    "pace40": {
+      "median_cards": 117,
+      "pure_minutes": 59,
+      "incl_decision_minutes": 74,
+      "visible_pure_minutes": 64,
+      "visible_incl_decision_minutes": 79,
+      "repeat_rate_pct": 0.26,
+      "blank_years": 0
+    },
+    "reach": {
+      "events_covered": 147,
+      "events_total": 687,
+      "events_coverage_pct": 21.4,
+      "openers_covered": 42,
+      "openers_total": 42,
+      "openers_coverage_pct": 100,
+      "minds_called": 109,
+      "minds_total": 265
+    },
+    "rare": {
+      "cards": 50,
+      "coverage_40_pct": 100,
+      "coverage_300_pct": 100,
+      "mean_300_pct": 34.7
+    },
+    "endings_default_40": {
+      "seed": 20261216,
+      "runs": 40,
+      "kinds": 11,
+      "kinds_expected": 12,
+      "missing": [
+        "out"
+      ],
+      "counts": {
+        "thunder": 7,
+        "bound": 10,
+        "stele": 4,
+        "return": 2,
+        "push": 3,
+        "back": 2,
+        "well": 3,
+        "lamp": 2,
+        "demon": 1,
+        "none_unfinished": 1,
+        "heir": 3,
+        "nameless": 2
+      },
+      "none_total": 1,
+      "error": null
+    },
+    "endings_280": {
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        100,
+        999
+      ],
+      "runs_per_seed": 40,
+      "runs_total": 280,
+      "kinds": 11,
+      "kinds_expected": 12,
+      "missing": [
+        "out"
+      ],
+      "counts": {
+        "stele": 42,
+        "return": 19,
+        "push": 19,
+        "back": 20,
+        "nameless": 12,
+        "thunder": 35,
+        "out": 0,
+        "bound": 66,
+        "well": 18,
+        "lamp": 12,
+        "demon": 6,
+        "heir": 21
+      },
+      "none_total": 10,
+      "shares_pct": {
+        "stele": 15,
+        "return": 6.8,
+        "push": 6.8,
+        "back": 7.1,
+        "nameless": 4.3,
+        "thunder": 12.5,
+        "out": 0,
+        "bound": 23.6,
+        "well": 6.4,
+        "lamp": 4.3,
+        "demon": 2.1,
+        "heir": 7.5
+      },
+      "max_share_pct": 23.6,
+      "max_share_per_seed_pct": 30,
+      "per_seed": [
+        {
+          "seed": 1,
+          "kinds": 11,
+          "max_share_pct": 30,
+          "error": null
+        },
+        {
+          "seed": 2,
+          "kinds": 11,
+          "max_share_pct": 22.5,
+          "error": null
+        },
+        {
+          "seed": 3,
+          "kinds": 11,
+          "max_share_pct": 22.5,
+          "error": null
+        },
+        {
+          "seed": 4,
+          "kinds": 11,
+          "max_share_pct": 27.5,
+          "error": null
+        },
+        {
+          "seed": 5,
+          "kinds": 10,
+          "max_share_pct": 25,
+          "error": null
+        },
+        {
+          "seed": 100,
+          "kinds": 11,
+          "max_share_pct": 22.5,
+          "error": null
+        },
+        {
+          "seed": 999,
+          "kinds": 11,
+          "max_share_pct": 22.5,
+          "error": null
+        }
+      ],
+      "error": null
+    },
+    "advisory_failed": [
+      {
+        "id": "r1806.median_cards",
+        "label": "R-18-06 参照 · 中位卡数",
+        "value": 117,
+        "target": 118,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.pure_minutes",
+        "label": "R-18-06 参照 · 纯读分钟",
+        "value": 59,
+        "target": 65,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.incl_decision_minutes",
+        "label": "R-18-06 参照 · 含决策分钟",
+        "value": 74,
+        "target": 81,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_pure_minutes",
+        "label": "R-18-06 参照 · 实读纯读",
+        "value": 64,
+        "target": 71,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_incl_decision_minutes",
+        "label": "R-18-06 参照 · 实读含决策",
+        "value": 79,
+        "target": 87,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.repeat_rate_pct",
+        "label": "R-18-06 参照 · 重复率 %",
+        "value": 0.26,
+        "target": 0.13,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "reach.events_coverage_pct",
+        "label": "300 世全部事件卡覆盖率 %",
+        "value": 21.4,
+        "target": 100,
+        "op": "==",
+        "note": "卡面目标 100%；life 口径 300 世实测 147/687（21.4%），缺 540 张；F-01 已记录 3000 世仍有 383/588 未出现，W6-03 只读不改排期，保留目标值不凑数，列待 lead 拍板"
+      }
+    ]
+  },
+  "live_probe": {
+    "online": "0.4.0 index-CKLlvKrh.js / index-C8bpnKBU.css / scenes sha1 2a5b840b2e / sw lingxu-shell-v3",
+    "audio_200_audio_mpeg": [
+      "bgm-1",
+      "bgm-2",
+      "bgm-3",
+      "bgm-4",
+      "bgm-5",
+      "bgm-6",
+      "battle",
+      "ending",
+      "tiyuan-01",
+      "intro-a-full",
+      "intro-b-full",
+      "intro-amb"
+    ],
+    "endings": "assets/endings/ending-ascend-v1.jpg -> 200 text/html 23726 (SPA fallback)",
+    "third_party": "THIRD_PARTY_LICENSES.txt -> 200 text/html 23726 (SPA fallback)"
+  },
+  "candidate_zip": {
+    "status": "BLOCKED_absent_in_sandbox",
+    "search": "find / -name lingxu-1.0.0-rc-playable.zip -> 0",
+    "reported_sha256": "10f4e675e616136dc1e6dab5229f40f92755e5018da884b24ff84c4af1959422",
+    "reported_bytes": 20664945
+  },
+  "walk": {
+    "steps": {
+      "title": {
+        "version": "v0.4.0 · 存档只留本机",
+        "newBtn": true,
+        "shijing": true,
+        "yujian": true,
+        "innerW": 1440,
+        "scrollW": 1440
+      },
+      "fate": {
+        "cards": 3,
+        "confirm": true
+      },
+      "firstCard": {
+        "title": "你从哪儿来",
+        "kicker": "出身 · 进门",
+        "year": 16,
+        "opts": [
+          "山里人家 · 种地出身",
+          "镇上商户 · 铺子出身",
+          "没落的书香 · 读书出身",
+          "无姓孤儿 · 被捡回来的",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ],
+        "innerW": 1440,
+        "scrollW": 1440
+      },
+      "firstLedgerCard": {
+        "id": "lg_med_open",
+        "title": "炉边那碗药",
+        "year": 57,
+        "opts": [
+          "端起来喝了（欠一碗药钱）",
+          "摸出灵石付了（−3 灵石）",
+          "说不必，我自己熬",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ],
+        "innerW": 1440,
+        "scrollW": 1440
+      },
+      "ledgerAfter": {
+        "year": 57,
+        "ledgerIds": [
+          "lg_rub_old_rub",
+          "lg_boy_step_carry",
+          "lg_tea_granny_drink",
+          "lg_med_chen"
+        ],
+        "ledgerCount": 4
+      },
+      "walk": {
+        "cardCount": 40,
+        "cardsFirst": [
+          {
+            "id": "s01_gate",
+            "title": "山门只收三个人",
+            "year": 17,
+            "opts": 2
+          },
+          {
+            "id": "e_child_road",
+            "title": "谁家的孩子",
+            "year": 18,
+            "opts": 4
+          },
+          {
+            "id": "w_pick",
+            "title": "你要往哪边用力",
+            "year": 19,
+            "opts": 5
+          },
+          {
+            "id": "wx_sword_1",
+            "title": "卷刃",
+            "year": 20,
+            "opts": 3
+          },
+          {
+            "id": "e_theft",
+            "title": "袋空了",
+            "year": 21,
+            "opts": 3
+          },
+          {
+            "id": "wx_sword_2",
+            "title": "剑鞘里的沙",
+            "year": 23,
+            "opts": 4
+          },
+          {
+            "id": "y_wine",
+            "title": "酒后的话",
+            "year": 24,
+            "opts": 3
+          },
+          {
+            "id": "wx_sword_3",
+            "title": "门在雾里",
+            "year": 25,
+            "opts": 3
+          },
+          {
+            "id": "a2e2_two_roads",
+            "title": "近的那条",
+            "year": 26,
+            "opts": 4
+          },
+          {
+            "id": "goal_pick",
+            "title": "你这辈子，想求什么",
+            "year": 28,
+            "opts": 5
+          },
+          {
+            "id": "a2e14_third_shoe",
+            "title": "多出来的一只草鞋",
+            "year": 28,
+            "opts": 3
+          },
+          {
+            "id": "lg_lend_open",
+            "title": "六块灵石",
+            "year": 29,
+            "opts": 3
+          }
+        ],
+        "ledgerHit": true,
+        "finalState": {
+          "year": 57,
+          "way": "sword",
+          "wayAt": 19,
+          "onMap": false,
+          "innerW": 1440,
+          "scrollW": 1440
+        }
+      },
+      "yujian": {
+        "title": "灵墟 · 云游",
+        "hasCanvas": true,
+        "skills": 5,
+        "innerW": 1440,
+        "scrollW": 1440
+      },
+      "shijing": {
+        "title": "灵墟 · 后山秘境",
+        "hasCanvas": true,
+        "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 道行 182 · 练气 · 年 57 寻 入山寻物 入山 0 · 信物 1 卷 观景录 0/20 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山",
+        "innerW": 1440,
+        "scrollW": 1440
+      },
+      "p0RealmGo": {
+        "preYear": 57,
+        "realmGoPresent": true,
+        "afterYear": 62,
+        "yearDelta": 5,
+        "realmActive": true,
+        "panelOpen": true,
+        "panelText": "终审 练气 · 战力 116 气血 119/119 信物 0/3 · 奇遇 0/4 · 斩妖 0 · 步 0 · 灵石 13 × 找齐信物 还差 3 件。信物会"
+      },
+      "p0Forest": {
+        "click": {
+          "clicked": false
+        },
+        "panelOpen": false,
+        "title": "",
+        "text": ""
+      },
+      "ending": {
+        "heartQ": true,
+        "title": "大限 · 碑",
+        "seal": "碑",
+        "verdict": "判词雷散了。碑上添了一行，刻得比上面那六行都深。",
+        "epilogue": "后日谈 碑立了三年，有人来拓字。拓到第七行，纸破了，那人把破的那张也带走了。",
+        "tail": true,
+        "cg": "./assets/endings/ending-ascend-v1.jpg?v=14",
+        "innerW": 1440,
+        "scrollW": 1440
+      }
+    },
+    "pageErrors": [],
+    "consoleErrorCount": 343,
+    "httpErrorCount": 343,
+    "httpErrorTop": [
+      [
+        "404 npc/b_01.png",
+        98
+      ],
+      [
+        "404 npc/n49.webp",
+        81
+      ],
+      [
+        "404 npc/sword_girl.png",
+        74
+      ],
+      [
+        "404 npc/a_10.png",
+        47
+      ],
+      [
+        "404 npc/b_08.png",
+        15
+      ],
+      [
+        "404 hero/hero_face.png",
+        7
+      ],
+      [
+        "404 npc/c_07.png",
+        2
+      ],
+      [
+        "404 voice/bgm/bgm-4.mp3",
+        2
+      ],
+      [
+        "404 video/intro-a-poster.jpg",
+        1
+      ],
+      [
+        "404 cg/s01_gate.jpg",
+        1
+      ],
+      [
+        "404 voice/bgm/bgm-5.mp3",
+        1
+      ],
+      [
+        "404 cg/ch1_coal.jpg",
+        1
+      ]
+    ],
+    "requestFailed": [
+      {
+        "url": "http://127.0.0.1:4181/assets/voice/bgm/bgm-5.mp3",
+        "err": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "walk_390": {
+    "steps": {
+      "title": {
+        "version": "v0.4.0 · 存档只留本机",
+        "newBtn": true,
+        "shijing": true,
+        "yujian": true,
+        "innerW": 390,
+        "scrollW": 390
+      },
+      "fate": {
+        "cards": 3,
+        "confirm": true
+      },
+      "firstCard": {
+        "title": "你从哪儿来",
+        "kicker": "出身 · 进门",
+        "year": 16,
+        "opts": [
+          "山里人家 · 种地出身",
+          "镇上商户 · 铺子出身",
+          "没落的书香 · 读书出身",
+          "无姓孤儿 · 被捡回来的",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ],
+        "innerW": 390,
+        "scrollW": 390
+      },
+      "firstLedgerCard": {
+        "id": "lg_med_open",
+        "title": "炉边那碗药",
+        "year": 56,
+        "opts": [
+          "端起来喝了（欠一碗药钱）",
+          "摸出灵石付了（−3 灵石）",
+          "说不必，我自己熬",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ],
+        "innerW": 390,
+        "scrollW": 390
+      },
+      "ledgerAfter": {
+        "year": 56,
+        "ledgerIds": [
+          "lg_rub_old_rub",
+          "lg_boy_step_carry",
+          "lg_tea_granny_drink",
+          "lg_med_chen"
+        ],
+        "ledgerCount": 4
+      },
+      "walk": {
+        "cardCount": 38,
+        "cardsFirst": [
+          {
+            "id": "s01_gate",
+            "title": "山门只收三个人",
+            "year": 17,
+            "opts": 2
+          },
+          {
+            "id": "e_zhenxiu",
+            "title": "缺一块骨",
+            "year": 18,
+            "opts": 2
+          },
+          {
+            "id": "w_pick",
+            "title": "你要往哪边用力",
+            "year": 18,
+            "opts": 5
+          },
+          {
+            "id": "wx_sword_1",
+            "title": "卷刃",
+            "year": 19,
+            "opts": 3
+          },
+          {
+            "id": "e_purse",
+            "title": "钱袋",
+            "year": 20,
+            "opts": 4
+          },
+          {
+            "id": "wx_sword_2",
+            "title": "剑鞘里的沙",
+            "year": 22,
+            "opts": 4
+          },
+          {
+            "id": "y_borrow",
+            "title": "同门来借药",
+            "year": 23,
+            "opts": 3
+          },
+          {
+            "id": "wx_sword_3",
+            "title": "门在雾里",
+            "year": 24,
+            "opts": 3
+          },
+          {
+            "id": "e_betray",
+            "title": "同门来借",
+            "year": 25,
+            "opts": 4
+          },
+          {
+            "id": "goal_pick",
+            "title": "你这辈子，想求什么",
+            "year": 26,
+            "opts": 5
+          },
+          {
+            "id": "a2e13_guqing_shortcut",
+            "title": "不画近道",
+            "year": 26,
+            "opts": 4
+          },
+          {
+            "id": "lg_lend_open",
+            "title": "六块灵石",
+            "year": 28,
+            "opts": 4
+          }
+        ],
+        "ledgerHit": true,
+        "finalState": {
+          "year": 56,
+          "way": "sword",
+          "wayAt": 18,
+          "onMap": false,
+          "innerW": 390,
+          "scrollW": 390
+        }
+      },
+      "yujian": {
+        "title": "灵墟 · 云游",
+        "hasCanvas": true,
+        "skills": 5,
+        "innerW": 390,
+        "scrollW": 390
+      },
+      "shijing": {
+        "title": "灵墟 · 后山秘境",
+        "hasCanvas": true,
+        "bodyText": "灵墟 后山秘境 LINGXU · 后山秘境 道行 171 · 练气 · 年 56 寻 入山寻物 卷 观景录 音 音息 · 关 舆 回舆图 归 回标题 三界门径 · 三道门 古松 · 山坳 石阶 · 云海 山风 · 旧径 第 壹 景 后山 ·",
+        "innerW": 390,
+        "scrollW": 390
+      },
+      "p0RealmGo": {
+        "preYear": 56,
+        "realmGoPresent": true,
+        "afterYear": 61,
+        "yearDelta": 5,
+        "realmActive": true,
+        "panelOpen": true,
+        "panelText": "终审 练气 · 战力 112 气血 148/148 信物 0/3 · 奇遇 0/4 · 斩妖 0 · 步 0 · 灵石 8 × 找齐信物 ? 门 药 门在你身后"
+      },
+      "p0Forest": {
+        "click": {
+          "clicked": false
+        },
+        "panelOpen": false,
+        "title": "",
+        "text": ""
+      },
+      "ending": {
+        "heartQ": true,
+        "title": "大限 · 碑",
+        "seal": "碑",
+        "verdict": "判词雷散了。碑上添了一行，刻得比上面那六行都深。",
+        "epilogue": "后日谈 碑立了三年，有人来拓字。拓到第七行，纸破了，那人把破的那张也带走了。",
+        "tail": true,
+        "cg": "./assets/endings/ending-ascend-v1.jpg?v=14",
+        "innerW": 390,
+        "scrollW": 390
+      }
+    },
+    "pageErrors": [],
+    "consoleErrorCount": 340,
+    "httpErrorCount": 340,
+    "httpErrorTop": [
+      [
+        "404 npc/b_01.png",
+        98
+      ],
+      [
+        "404 npc/c_08.png",
+        88
+      ],
+      [
+        "404 npc/n60.webp",
+        78
+      ],
+      [
+        "404 npc/a_10.png",
+        49
+      ],
+      [
+        "404 hero/hero_face.png",
+        7
+      ],
+      [
+        "404 npc/b_10.png",
+        2
+      ],
+      [
+        "404 voice/bgm/bgm-2.mp3",
+        2
+      ],
+      [
+        "404 video/intro-a-poster.jpg",
+        1
+      ],
+      [
+        "404 cg/s01_gate.jpg",
+        1
+      ],
+      [
+        "404 cg/ch1_coal.jpg",
+        1
+      ],
+      [
+        "404 cg/ch2_rub.jpg",
+        1
+      ],
+      [
+        "404 cg/ch3_boy.jpg",
+        1
+      ]
+    ],
+    "requestFailed": [
+      {
+        "url": "http://127.0.0.1:4181/assets/voice/bgm/bgm-2.mp3",
+        "err": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:4181/assets/voice/bgm/ending.mp3",
+        "err": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "extra": {
+    "390_drawer_z": {
+      "guideExists": true,
+      "before": "14",
+      "after": "5",
+      "btnPointer": null,
+      "ctaPointer": null,
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "390_errors": [],
+    "forest_panel": {
+      "open": true,
+      "pid": "forest",
+      "title": "迷雾森林 · 循声深入",
+      "text": "迷雾森林 · 循声深入 雾里什么都看不见，只能听。声音有三处，都有药。 投入：两年。产出：药 1–3 株。走错一次，多耗一年。 你没有丹。丹要药来炼。 进林（两年） 收起（Esc）",
+      "hasEnter": true,
+      "buttons": [
+        "进林（两年）",
+        "收起（Esc）"
+      ],
+      "innerW": 390,
+      "scrollW": 390
+    },
+    "overlap": {
+      "768x1024": {
+        "spots": 13,
+        "overlaps": [
+          {
+            "a": "山门 · 出宗门（你在这里）",
+            "b": "外围迷雾森林",
+            "ox": 102.3,
+            "oy": 35.6,
+            "area": 3644.8
+          }
+        ],
+        "innerW": 768,
+        "scrollW": 768,
+        "pageErrors": []
+      },
+      "820x1180": {
+        "spots": 13,
+        "overlaps": [],
+        "innerW": 820,
+        "scrollW": 820,
+        "pageErrors": []
+      },
+      "1100x800": {
+        "spots": 13,
+        "overlaps": [
+          {
+            "a": "山门 · 出宗门（你在这里）",
+            "b": "外围迷雾森林",
+            "ox": 71.2,
+            "oy": 9.6,
+            "area": 683.5
+          }
+        ],
+        "innerW": 1100,
+        "scrollW": 1100,
+        "pageErrors": []
+      }
+    }
+  },
+  "label_scan": {
+    "768x1024": {
+      "n": 13,
+      "overlaps": [
+        {
+          "a": "山门 · 出宗门（你在这里）",
+          "b": "外围迷雾森林",
+          "ox": 102.3,
+          "oy": 35.6,
+          "area": 3644.8
+        }
+      ],
+      "innerW": 768,
+      "scrollW": 768
+    },
+    "820x1180": {
+      "n": 13,
+      "overlaps": [],
+      "innerW": 820,
+      "scrollW": 820
+    },
+    "1100x800": {
+      "n": 13,
+      "overlaps": [
+        {
+          "a": "山门 · 出宗门（你在这里）",
+          "b": "外围迷雾森林",
+          "ox": 71.2,
+          "oy": 9.6,
+          "area": 683.5
+        }
+      ],
+      "innerW": 1100,
+      "scrollW": 1100
+    }
+  },
+  "perf_local": "title 106ms / scenes 152ms (runs=3, local dist, 404 from snapshot missing media)"
+}
