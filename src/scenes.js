@@ -7,6 +7,7 @@ import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED }
 import * as life from './life.js';
 import { duel } from './duel.js';
 import { sfx as playSfx } from './audio.js';
+import { runPrologue } from './prologue.js';
 import { drawRoad } from './data_road.js';
 import { WAY_FLAVOR } from './data_wayflavor.js';
 import { NPC_POOL, pickNpc } from './npc_pool.js';
@@ -8791,8 +8792,12 @@ if (!openSeen && !panelDeepLink && !FIRST_RUN) {
   document.addEventListener('keydown', endOpening, { once: true });
 }
 
-// 首局直达：标题页「启航」进来时，开场直接由 _openFirstRun 接管（不演旧三秒开场）。
-if (FIRST_RUN) setTimeout(() => _openFirstRun(), 60);
+// 首局直达：标题页「启航」进来时，先播 W7-A1 序章，再交由 _openFirstRun 接管（不演旧三秒开场）。
+if (FIRST_RUN) {
+  const enterFirstRun = () => setTimeout(() => _openFirstRun(), 60);
+  if (EMBED) enterFirstRun();
+  else runPrologue({ onDone: enterFirstRun });
+}
 // ?guide=1：随时把「入门」摊开重看（与「更多 → 入门」同一页）。
 if (openQs.get('guide') === '1') setTimeout(() => openPanel('guide'), 420);
 
