@@ -1,0 +1,1168 @@
+{
+  "card": "W7-J00",
+  "title": "云游 J-00 三机位（山门 / 剑冢 / 后山）",
+  "baseline": "lingxu/integration @ b00c2f2",
+  "dispatchDoc": "docs/handoff/DISPATCH_W7_BRILLIANT.md @ main b348172（B5 卡）",
+  "generatedAt": "2026-12-19 04:05:38",
+  "hotFiles": {
+    "src/yujian/main.js": "顶部 W7-J00 标注；仅新增 shotMode 分支/输入接管/debug 口，不改路由与存档 key",
+    "yujian.html": "顶部 W7-J00 标注；新增机位按钮/机位条/色调叠加层",
+    "src/yujian/shots.js": "新增（三机位参数与粒子/环境导演）",
+    "scripts/test-w7-j00.mjs": "新增（64 项静态验收）"
+  },
+  "shots": [
+    {
+      "id": "gate",
+      "title": "山门 · 云阶",
+      "camera": {
+        "pos": [
+          1,
+          4.6,
+          57.5
+        ],
+        "target": [
+          -0.4,
+          7.5,
+          41.6
+        ],
+        "fov": 48
+      },
+      "portrait": {
+        "pos": [
+          1.6,
+          5,
+          68
+        ],
+        "target": [
+          -0.3,
+          7.7,
+          41.6
+        ],
+        "fov": 60
+      },
+      "env": {
+        "exposure": 1.16,
+        "fogColor": "#c7d4cc",
+        "fogDensity": 0.0044,
+        "background": "#5f716c",
+        "sunColor": "#ffd2a0",
+        "sunIntensity": 2.75,
+        "sunOff": [
+          52,
+          40,
+          36
+        ],
+        "hemiSky": "#d6e6e8",
+        "hemiGround": "#4a4334",
+        "hemiIntensity": 1.02,
+        "sky": {
+          "top": "#102a3b",
+          "mid": "#355c6c",
+          "horizon": "#f0cfa0",
+          "bottom": "#5f716c",
+          "sunDir": [
+            0.56,
+            0.15,
+            -0.62
+          ],
+          "sunColor": "#ffd49a",
+          "sunGlow": 1.15,
+          "sunPow": 10,
+          "cloudColor": "#a7c0c2",
+          "cloudDark": "#3f5a63",
+          "cloudWarm": "#ffd3a0",
+          "cloudAmt": 0.58,
+          "cloudScale": 1.25,
+          "stars": 0.12,
+          "horizonBand": 0.46
+        }
+      },
+      "mist": [
+        {
+          "count": 8,
+          "x": [
+            -10,
+            10
+          ],
+          "y": [
+            0.6,
+            3.4
+          ],
+          "z": [
+            39,
+            54
+          ],
+          "size": [
+            16,
+            30
+          ],
+          "color": "#e6d7b8",
+          "opacity": 0.1,
+          "seed": 31
+        }
+      ],
+      "motes": [
+        {
+          "count": 84,
+          "center": [
+            0,
+            6,
+            42
+          ],
+          "area": {
+            "x": [
+              -13,
+              13
+            ],
+            "y": [
+              -5,
+              10
+            ],
+            "z": [
+              -10,
+              10
+            ]
+          },
+          "color": 16767392,
+          "size": 0.2,
+          "opacity": 0.85,
+          "speed": 0.35,
+          "rise": 0.12,
+          "seed": 41
+        }
+      ]
+    },
+    {
+      "id": "sword",
+      "title": "剑冢 · 万剑",
+      "camera": {
+        "pos": [
+          6.5,
+          8.5,
+          30
+        ],
+        "target": [
+          14,
+          23,
+          -14
+        ],
+        "fov": 55
+      },
+      "portrait": {
+        "pos": [
+          8,
+          10.5,
+          33
+        ],
+        "target": [
+          14,
+          24,
+          -14
+        ],
+        "fov": 60
+      },
+      "env": {
+        "exposure": 1.06,
+        "fogColor": "#9db7bd",
+        "fogDensity": 0.0062,
+        "background": "#3e5158",
+        "sunColor": "#d6e8ef",
+        "sunIntensity": 2,
+        "sunOff": [
+          40,
+          44,
+          -30
+        ],
+        "hemiSky": "#c2dce6",
+        "hemiGround": "#2c3a40",
+        "hemiIntensity": 1.05,
+        "sky": {
+          "top": "#0b1e2e",
+          "mid": "#284658",
+          "horizon": "#d8b58a",
+          "bottom": "#3e5158",
+          "sunDir": [
+            0.42,
+            0.2,
+            -0.68
+          ],
+          "sunColor": "#ffd2a0",
+          "sunGlow": 0.78,
+          "sunPow": 11,
+          "cloudColor": "#7f99a2",
+          "cloudDark": "#2a3f4a",
+          "cloudWarm": "#e6c39a",
+          "cloudAmt": 0.62,
+          "cloudScale": 1.3,
+          "stars": 0.3,
+          "horizonBand": 0.4
+        }
+      },
+      "mist": [
+        {
+          "count": 10,
+          "x": [
+            -12,
+            12
+          ],
+          "y": [
+            0.6,
+            4.2
+          ],
+          "z": [
+            -22,
+            2
+          ],
+          "size": [
+            20,
+            34
+          ],
+          "color": "#bfd6dc",
+          "opacity": 0.11,
+          "seed": 57
+        }
+      ],
+      "motes": [
+        {
+          "count": 90,
+          "center": [
+            14,
+            16,
+            -14
+          ],
+          "area": {
+            "x": [
+              -18,
+              18
+            ],
+            "y": [
+              -12,
+              20
+            ],
+            "z": [
+              -16,
+              14
+            ]
+          },
+          "color": 12576498,
+          "size": 0.22,
+          "opacity": 0.8,
+          "speed": 0.45,
+          "rise": 0.2,
+          "seed": 67
+        },
+        {
+          "count": 34,
+          "center": [
+            14,
+            3,
+            -13
+          ],
+          "area": {
+            "x": [
+              -10,
+              10
+            ],
+            "y": [
+              -1,
+              4
+            ],
+            "z": [
+              -8,
+              8
+            ]
+          },
+          "color": 16761466,
+          "size": 0.24,
+          "opacity": 0.8,
+          "speed": 0.4,
+          "rise": 0.18,
+          "seed": 71
+        }
+      ]
+    },
+    {
+      "id": "backhill",
+      "title": "后山 · 三界门",
+      "camera": {
+        "pos": [
+          2.5,
+          8,
+          -20.5
+        ],
+        "target": [
+          -0.3,
+          5.8,
+          -45
+        ],
+        "fov": 52
+      },
+      "portrait": {
+        "pos": [
+          2.2,
+          8.6,
+          -15.5
+        ],
+        "target": [
+          -0.2,
+          6.6,
+          -45
+        ],
+        "fov": 77
+      },
+      "env": {
+        "exposure": 1.08,
+        "fogColor": "#8ea9ac",
+        "fogDensity": 0.0072,
+        "background": "#22383d",
+        "sunColor": "#bcd6e0",
+        "sunIntensity": 1.8,
+        "sunOff": [
+          -34,
+          34,
+          18
+        ],
+        "hemiSky": "#8fc0cc",
+        "hemiGround": "#24343a",
+        "hemiIntensity": 1.12,
+        "sky": {
+          "top": "#071824",
+          "mid": "#1d3d4a",
+          "horizon": "#c79b6c",
+          "bottom": "#22383d",
+          "sunDir": [
+            -0.45,
+            0.16,
+            -0.62
+          ],
+          "sunColor": "#ffd0a0",
+          "sunGlow": 0.9,
+          "sunPow": 10,
+          "cloudColor": "#6d8f98",
+          "cloudDark": "#1f333b",
+          "cloudWarm": "#e8b98a",
+          "cloudAmt": 0.55,
+          "cloudScale": 1.3,
+          "stars": 0.45,
+          "horizonBand": 0.34
+        }
+      },
+      "mist": [
+        {
+          "count": 10,
+          "x": [
+            -18,
+            18
+          ],
+          "y": [
+            -1.5,
+            4
+          ],
+          "z": [
+            -66,
+            -40
+          ],
+          "size": [
+            22,
+            38
+          ],
+          "color": "#b8d8dc",
+          "opacity": 0.14,
+          "seed": 81
+        },
+        {
+          "count": 6,
+          "x": [
+            -12,
+            12
+          ],
+          "y": [
+            2,
+            5
+          ],
+          "z": [
+            -43,
+            -30
+          ],
+          "size": [
+            16,
+            28
+          ],
+          "color": "#cfe2de",
+          "opacity": 0.09,
+          "seed": 83
+        }
+      ],
+      "motes": [
+        {
+          "count": 52,
+          "center": [
+            0,
+            5,
+            -41
+          ],
+          "area": {
+            "x": [
+              -14,
+              14
+            ],
+            "y": [
+              -4,
+              7
+            ],
+            "z": [
+              -8,
+              4
+            ]
+          },
+          "color": 10479836,
+          "size": 0.2,
+          "opacity": 0.8,
+          "speed": 0.4,
+          "rise": 0.16,
+          "seed": 87
+        },
+        {
+          "count": 42,
+          "center": [
+            0,
+            12,
+            -56
+          ],
+          "area": {
+            "x": [
+              -10,
+              10
+            ],
+            "y": [
+              -6,
+              12
+            ],
+            "z": [
+              -10,
+              6
+            ]
+          },
+          "color": 16763274,
+          "size": 0.22,
+          "opacity": 0.85,
+          "speed": 0.4,
+          "rise": 0.18,
+          "seed": 89
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "build-all": {
+      "file": "docs/review/w7/J00/logs/build-all.log",
+      "tail": [
+        "> node scripts/build-viewer-test.mjs",
+        "✓ 清理未引用场景 PNG 15 个 · 21.38 MB",
+        "✓ dist/viewer.html(1888 KB) + dist/walk.html(1912 KB) + dist/model.js(565 KB) + workers"
+      ]
+    },
+    "check-chain": {
+      "file": "docs/review/w7/J00/logs/check-chain.log",
+      "tail": [
+        "回山双消费 → {\"first\":true,\"second\":false,\"runs\":1,\"added\":2,\"swordLines\":1,\"echoes\":1}",
+        "回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。",
+        "OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）"
+      ]
+    },
+    "node-check": {
+      "file": "docs/review/w7/J00/logs/node-check.log",
+      "tail": [
+        "node --check exit=0"
+      ]
+    },
+    "release-check": {
+      "file": "docs/review/w7/J00/logs/release-check.log",
+      "tail": [
+        "PASS 构建含 账本问心",
+        "PASS 构建含 因果操作按钮",
+        "全部通过"
+      ]
+    },
+    "test-first-hour": {
+      "file": "docs/review/w7/J00/logs/test-first-hour.log",
+      "tail": [
+        "PASS 88 · FAIL 0 · WARN 1",
+        "WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠",
+        "首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。"
+      ]
+    },
+    "test-w7-j00": {
+      "file": "docs/review/w7/J00/logs/test-w7-j00.log",
+      "tail": [
+        "PASS 三机位数据可从 getShot 查询",
+        "PASS shots.js 不改存档/不写 localStorage",
+        "W7-J00 三机位：PASS 64 · FAIL 0"
+      ]
+    },
+    "test-yujian": {
+      "file": "docs/review/w7/J00/logs/test-yujian.log",
+      "tail": [
+        "PASS 首屏/返回兜底链接",
+        "PASS 见闻定义与桥一致",
+        "J-01 云游接入：PASS 39 · FAIL 0"
+      ]
+    },
+    "validate-content": {
+      "file": "docs/review/w7/J00/logs/validate-content.log",
+      "tail": [
+        "汇总：ERROR 0 · WARN 2",
+        "全绿：内容校验通过（退出码 0）",
+        "================================================================"
+      ]
+    }
+  },
+  "gateSummary": {
+    "test-yujian": "PASS 39 · FAIL 0",
+    "test-w7-j00": "PASS 64 · FAIL 0",
+    "validate-content": "ERROR 0 · WARN 2",
+    "test-first-hour": "PASS 88 · FAIL 0 · WARN 1",
+    "check-chain": "OK",
+    "build:all": "exit 0",
+    "release:check": "exit 0",
+    "test-yujian-duel": "BLOCKED/N/A：基线 b00c2f2 无 scripts/test-yujian-duel.mjs（属 deliver/W7-D2 @ 02fe400，未合并）",
+    "browser-functional": "390/1440 契约全过（机位进/出、切换、环境还原、键盘交还、落点回山、仅 lingxu.yujian.v1、无报错）；auto_intro 2.3s 后自动退出"
+  },
+  "browser": {
+    "static": {
+      "1440x900": {
+        "softwareFps": {
+          "fps": 1.4,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "loadMs": 15998,
+          "buildMs": 1636
+        },
+        "restore": {
+          "shot": "",
+          "bodyClass": "",
+          "fog": [
+            "#aebfbb",
+            0.0055
+          ],
+          "exposure": 1.133,
+          "fov": 60,
+          "sim30Ms": 10.4,
+          "simStepMs": 0.347,
+          "shotSim": {
+            "zone": "gate",
+            "pos": [
+              0,
+              2.02,
+              48
+            ],
+            "energy": 100
+          }
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        },
+        "shots": {
+          "gate": {
+            "camera": {
+              "pos": [
+                1,
+                4.6,
+                57.5
+              ],
+              "fov": 48,
+              "target": [
+                -0.4,
+                7.5,
+                41.6
+              ]
+            },
+            "env": {
+              "exposure": 1.16,
+              "fogColor": "#c7d4cc",
+              "fogDensity": 0.0044,
+              "background": "#5f716c",
+              "sunColor": "#ffd2a0",
+              "sunIntensity": 2.75,
+              "sunOffset": [
+                52,
+                40,
+                36
+              ],
+              "hemiSky": "#d6e6e8",
+              "hemiGround": "#4a4334",
+              "hemiIntensity": 1.02,
+              "sky": {
+                "top": "#102a3b",
+                "mid": "#355c6c",
+                "horizon": "#f0cfa0",
+                "bottom": "#5f716c",
+                "sunGlow": 1.15,
+                "cloudAmt": 0.58,
+                "stars": 0.12
+              }
+            },
+            "renderInfo": {
+              "calls": 428,
+              "triangles": 184682,
+              "points": 184,
+              "geometries": 314,
+              "textures": 46
+            }
+          },
+          "sword": {
+            "camera": {
+              "pos": [
+                6.5,
+                8.5,
+                30
+              ],
+              "fov": 55,
+              "target": [
+                14,
+                23,
+                -14
+              ]
+            },
+            "env": {
+              "exposure": 1.06,
+              "fogColor": "#9db7bd",
+              "fogDensity": 0.0062,
+              "background": "#3e5158",
+              "sunColor": "#d6e8ef",
+              "sunIntensity": 2,
+              "sunOffset": [
+                40,
+                44,
+                -30
+              ],
+              "hemiSky": "#c2dce6",
+              "hemiGround": "#2c3a40",
+              "hemiIntensity": 1.05,
+              "sky": {
+                "top": "#0b1e2e",
+                "mid": "#284658",
+                "horizon": "#d8b58a",
+                "bottom": "#3e5158",
+                "sunGlow": 0.78,
+                "cloudAmt": 0.62,
+                "stars": 0.3
+              }
+            },
+            "renderInfo": {
+              "calls": 340,
+              "triangles": 166718,
+              "points": 224,
+              "geometries": 316,
+              "textures": 46
+            }
+          },
+          "backhill": {
+            "camera": {
+              "pos": [
+                2.5,
+                8,
+                -20.5
+              ],
+              "fov": 52,
+              "target": [
+                -0.3,
+                5.8,
+                -45
+              ]
+            },
+            "env": {
+              "exposure": 1.08,
+              "fogColor": "#8ea9ac",
+              "fogDensity": 0.0072,
+              "background": "#22383d",
+              "sunColor": "#bcd6e0",
+              "sunIntensity": 1.8,
+              "sunOffset": [
+                -34,
+                34,
+                18
+              ],
+              "hemiSky": "#8fc0cc",
+              "hemiGround": "#24343a",
+              "hemiIntensity": 1.12,
+              "sky": {
+                "top": "#071824",
+                "mid": "#1d3d4a",
+                "horizon": "#c79b6c",
+                "bottom": "#22383d",
+                "sunGlow": 0.9,
+                "cloudAmt": 0.55,
+                "stars": 0.45
+              }
+            },
+            "renderInfo": {
+              "calls": 220,
+              "triangles": 117214,
+              "points": 194,
+              "geometries": 318,
+              "textures": 46
+            }
+          }
+        },
+        "uiShot": {
+          "camera": {
+            "pos": [
+              1,
+              4.6,
+              57.5
+            ],
+            "fov": 48,
+            "target": [
+              -0.4,
+              7.5,
+              41.6
+            ]
+          },
+          "state": {
+            "shot": "gate",
+            "zone": "gate",
+            "shotClean": false,
+            "bodyClass": "shot-on",
+            "dataShot": "gate"
+          }
+        }
+      },
+      "390x844": {
+        "softwareFps": {
+          "fps": 1.2,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "loadMs": 11998,
+          "buildMs": 1561
+        },
+        "restore": {
+          "shot": "",
+          "bodyClass": "",
+          "fog": [
+            "#aebfbb",
+            0.0055
+          ],
+          "exposure": 1.133,
+          "fov": 60,
+          "sim30Ms": 7.7,
+          "simStepMs": 0.257,
+          "shotSim": {
+            "zone": "gate",
+            "pos": [
+              0,
+              2.02,
+              48
+            ],
+            "energy": 100
+          }
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        },
+        "shots": {
+          "gate": {
+            "camera": {
+              "pos": [
+                1.6,
+                5,
+                68
+              ],
+              "fov": 60,
+              "target": [
+                -0.3,
+                7.7,
+                41.6
+              ]
+            },
+            "env": {
+              "exposure": 1.16,
+              "fogColor": "#c7d4cc",
+              "fogDensity": 0.0044,
+              "background": "#5f716c",
+              "sunColor": "#ffd2a0",
+              "sunIntensity": 2.75,
+              "sunOffset": [
+                52,
+                40,
+                36
+              ],
+              "hemiSky": "#d6e6e8",
+              "hemiGround": "#4a4334",
+              "hemiIntensity": 1.02,
+              "sky": {
+                "top": "#102a3b",
+                "mid": "#355c6c",
+                "horizon": "#f0cfa0",
+                "bottom": "#5f716c",
+                "sunGlow": 1.15,
+                "cloudAmt": 0.58,
+                "stars": 0.12
+              }
+            },
+            "renderInfo": {
+              "calls": 374,
+              "triangles": 181776,
+              "points": 92,
+              "geometries": 270,
+              "textures": 37
+            }
+          },
+          "sword": {
+            "camera": {
+              "pos": [
+                8,
+                10.5,
+                33
+              ],
+              "fov": 60,
+              "target": [
+                14,
+                24,
+                -14
+              ]
+            },
+            "env": {
+              "exposure": 1.06,
+              "fogColor": "#9db7bd",
+              "fogDensity": 0.0062,
+              "background": "#3e5158",
+              "sunColor": "#d6e8ef",
+              "sunIntensity": 2,
+              "sunOffset": [
+                40,
+                44,
+                -30
+              ],
+              "hemiSky": "#c2dce6",
+              "hemiGround": "#2c3a40",
+              "hemiIntensity": 1.05,
+              "sky": {
+                "top": "#0b1e2e",
+                "mid": "#284658",
+                "horizon": "#d8b58a",
+                "bottom": "#3e5158",
+                "sunGlow": 0.78,
+                "cloudAmt": 0.62,
+                "stars": 0.3
+              }
+            },
+            "renderInfo": {
+              "calls": 239,
+              "triangles": 159304,
+              "points": 112,
+              "geometries": 286,
+              "textures": 38
+            }
+          },
+          "backhill": {
+            "camera": {
+              "pos": [
+                2.2,
+                8.6,
+                -15.5
+              ],
+              "fov": 77,
+              "target": [
+                -0.2,
+                6.6,
+                -45
+              ]
+            },
+            "env": {
+              "exposure": 1.08,
+              "fogColor": "#8ea9ac",
+              "fogDensity": 0.0072,
+              "background": "#22383d",
+              "sunColor": "#bcd6e0",
+              "sunIntensity": 1.8,
+              "sunOffset": [
+                -34,
+                34,
+                18
+              ],
+              "hemiSky": "#8fc0cc",
+              "hemiGround": "#24343a",
+              "hemiIntensity": 1.12,
+              "sky": {
+                "top": "#071824",
+                "mid": "#1d3d4a",
+                "horizon": "#c79b6c",
+                "bottom": "#22383d",
+                "sunGlow": 0.9,
+                "cloudAmt": 0.55,
+                "stars": 0.45
+              }
+            },
+            "renderInfo": {
+              "calls": 195,
+              "triangles": 117026,
+              "points": 97,
+              "geometries": 288,
+              "textures": 38
+            }
+          }
+        },
+        "uiShot": {
+          "camera": {
+            "pos": [
+              1.6,
+              5,
+              68
+            ],
+            "fov": 60,
+            "target": [
+              -0.3,
+              7.7,
+              41.6
+            ]
+          },
+          "state": {
+            "shot": "gate",
+            "zone": "gate",
+            "shotClean": false,
+            "bodyClass": "shot-on",
+            "dataShot": "gate"
+          }
+        }
+      }
+    },
+    "keyart1920": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "softwareFps": {
+        "fps": 0.7,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "loadMs": 21807,
+        "buildMs": 2956
+      },
+      "errors": {
+        "page": [],
+        "console": []
+      },
+      "shots": {
+        "gate": {
+          "camera": {
+            "pos": [
+              1,
+              4.6,
+              57.5
+            ],
+            "fov": 48,
+            "target": [
+              -0.4,
+              7.5,
+              41.6
+            ]
+          },
+          "renderInfo": {
+            "calls": 434,
+            "triangles": 184988,
+            "points": 184,
+            "geometries": 314,
+            "textures": 46
+          }
+        },
+        "sword": {
+          "camera": {
+            "pos": [
+              6.5,
+              8.5,
+              30
+            ],
+            "fov": 55,
+            "target": [
+              14,
+              23,
+              -14
+            ]
+          },
+          "renderInfo": {
+            "calls": 342,
+            "triangles": 166800,
+            "points": 224,
+            "geometries": 316,
+            "textures": 46
+          }
+        },
+        "backhill": {
+          "camera": {
+            "pos": [
+              2.5,
+              8,
+              -20.5
+            ],
+            "fov": 52,
+            "target": [
+              -0.3,
+              5.8,
+              -45
+            ]
+          },
+          "renderInfo": {
+            "calls": 222,
+            "triangles": 117296,
+            "points": 194,
+            "geometries": 318,
+            "textures": 46
+          }
+        }
+      }
+    },
+    "videos": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "video": "/workspace/repo/docs/review/w7/J00/videos/1440-j00.mp4",
+        "trimSec": 18.18,
+        "steps": [
+          {
+            "step": "enter-gate",
+            "state": "gate"
+          },
+          {
+            "step": "switch-sword",
+            "state": "sword"
+          },
+          {
+            "step": "switch-backhill",
+            "state": "backhill"
+          },
+          {
+            "step": "exit",
+            "state": ""
+          },
+          {
+            "step": "fly",
+            "pos": [
+              0,
+              2.02,
+              48
+            ]
+          },
+          {
+            "step": "p-enter",
+            "state": "gate"
+          },
+          {
+            "step": "arrow-next",
+            "state": "sword"
+          },
+          {
+            "step": "esc-exit",
+            "state": ""
+          }
+        ],
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "video": "/workspace/repo/docs/review/w7/J00/videos/390-j00.mp4",
+        "trimSec": 13.93,
+        "steps": [
+          {
+            "step": "enter-gate",
+            "state": "gate"
+          },
+          {
+            "step": "switch-sword",
+            "state": "sword"
+          },
+          {
+            "step": "switch-backhill",
+            "state": "backhill"
+          },
+          {
+            "step": "exit",
+            "state": ""
+          },
+          {
+            "step": "fly",
+            "pos": [
+              0,
+              2.02,
+              47.83
+            ]
+          },
+          {
+            "step": "p-enter",
+            "state": "gate"
+          },
+          {
+            "step": "arrow-next",
+            "state": "sword"
+          },
+          {
+            "step": "esc-exit",
+            "state": ""
+          }
+        ],
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      }
+    ],
+    "functional": {
+      "file": "docs/review/w7/J00/logs/browser-functional.json"
+    }
+  },
+  "performance": {
+    "verdict": "真机 FPS ≥45 / 首帧 ≤2.5s：BLOCKED（本沙箱无 GPU，WebGL 由 SwiftShader 软渲染）",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareFps": {
+      "1440x900": 1.4,
+      "390x844": 1.2,
+      "1920x1080": 0.7
+    },
+    "loadMs": {
+      "1440x900": 15998,
+      "390x844": 11998,
+      "1920x1080": 21807
+    },
+    "buildMs": {
+      "1440x900": 1636,
+      "390x844": 1561,
+      "1920x1080": 2956
+    },
+    "cpuSimStepMs": {
+      "1440x900": 0.347,
+      "390x844": 0.257
+    },
+    "budgetNote": "45fps=22.2ms/帧；本卡纯 JS 逻辑步进 0.26–0.35ms/帧（不含 GPU 光栅），渲染统计见 browser.static.*.shots.*.renderInfo（draw calls ≤428、triangles ≤184,682 @1440）"
+  },
+  "evidence": {
+    "dir": "docs/review/w7/J00",
+    "screenshots1440": [
+      "docs/review/w7/J00/1440/1440-01-gate.png",
+      "docs/review/w7/J00/1440/1440-02-sword.png",
+      "docs/review/w7/J00/1440/1440-03-backhill.png"
+    ],
+    "screenshots390": [
+      "docs/review/w7/J00/390/390-01-gate.png",
+      "docs/review/w7/J00/390/390-02-sword.png",
+      "docs/review/w7/J00/390/390-03-backhill.png"
+    ],
+    "screenshots1920": [
+      "docs/review/w7/J00/1920/1920-01-gate.png",
+      "docs/review/w7/J00/1920/1920-02-sword.png",
+      "docs/review/w7/J00/1920/1920-03-backhill.png"
+    ],
+    "videos": [
+      "/workspace/repo/docs/review/w7/J00/videos/1440-j00.mp4",
+      "/workspace/repo/docs/review/w7/J00/videos/390-j00.mp4"
+    ],
+    "functionalJson": "docs/review/w7/J00/logs/browser-functional.json",
+    "logsDir": "docs/review/w7/J00/logs/"
+  }
+}

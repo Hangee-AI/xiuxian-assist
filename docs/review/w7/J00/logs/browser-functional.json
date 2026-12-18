@@ -1,0 +1,216 @@
+{
+  "390": {
+    "base": {
+      "shot": "",
+      "fog": [
+        "aebfbb",
+        0.0055
+      ],
+      "exp": 1.133,
+      "hud": "flex",
+      "btnShot": true,
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "ui_gate": {
+      "shot": "gate",
+      "body": "shot-on",
+      "shotUi": "block",
+      "cap": "山门 · 云阶",
+      "fog": [
+        "c7d4cc",
+        0.0044
+      ],
+      "exp": 1.16,
+      "fov": 60,
+      "scrollW": 390,
+      "innerW": 390,
+      "active": [
+        "gate"
+      ]
+    },
+    "ui_sword": {
+      "shot": "sword",
+      "cap": "剑冢 · 万剑",
+      "fog": [
+        "9db7bd",
+        0.0062
+      ],
+      "exp": 1.06,
+      "pos": [
+        8,
+        10.5,
+        33
+      ],
+      "fov": 60,
+      "active": [
+        "sword"
+      ]
+    },
+    "ui_backhill": {
+      "shot": "backhill",
+      "cap": "后山 · 三界门",
+      "fog": [
+        "8ea9ac",
+        0.0072
+      ],
+      "exp": 1.08,
+      "active": [
+        "backhill"
+      ]
+    },
+    "exited": {
+      "shot": "",
+      "body": "",
+      "top": "flex",
+      "fog": [
+        "aebfbb",
+        0.0055
+      ],
+      "exp": 1.133,
+      "fov": 60
+    },
+    "p_enter": "gate",
+    "arrow_next": "sword",
+    "esc_exit": {
+      "shot": "",
+      "fov": 60
+    },
+    "w_exit": "",
+    "w_move": {
+      "zone": "gate",
+      "pos": [
+        0,
+        2.02,
+        45.79
+      ],
+      "energy": 100
+    },
+    "landing": {
+      "cgPhase": "show",
+      "shot": "",
+      "links": [
+        true,
+        true
+      ],
+      "saveKeys": [
+        "lingxu.yujian.v1"
+      ],
+      "zone": "backhill"
+    },
+    "errors": []
+  },
+  "1440": {
+    "base": {
+      "shot": "",
+      "fog": [
+        "aebfbb",
+        0.0055
+      ],
+      "exp": 1.133,
+      "hud": "flex",
+      "btnShot": true,
+      "scrollW": 1440,
+      "innerW": 1440
+    },
+    "ui_gate": {
+      "shot": "gate",
+      "body": "shot-on",
+      "shotUi": "block",
+      "cap": "山门 · 云阶",
+      "fog": [
+        "c7d4cc",
+        0.0044
+      ],
+      "exp": 1.16,
+      "fov": 60,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "active": [
+        "gate"
+      ]
+    },
+    "ui_sword": {
+      "shot": "sword",
+      "cap": "剑冢 · 万剑",
+      "fog": [
+        "9db7bd",
+        0.0062
+      ],
+      "exp": 1.06,
+      "pos": [
+        6.5,
+        8.5,
+        30
+      ],
+      "fov": 55,
+      "active": [
+        "sword"
+      ]
+    },
+    "ui_backhill": {
+      "shot": "backhill",
+      "cap": "后山 · 三界门",
+      "fog": [
+        "8ea9ac",
+        0.0072
+      ],
+      "exp": 1.08,
+      "active": [
+        "backhill"
+      ]
+    },
+    "exited": {
+      "shot": "",
+      "body": "",
+      "top": "flex",
+      "fog": [
+        "aebfbb",
+        0.0055
+      ],
+      "exp": 1.133,
+      "fov": 60
+    },
+    "p_enter": "gate",
+    "arrow_next": "sword",
+    "esc_exit": {
+      "shot": "",
+      "fov": 60
+    },
+    "w_exit": "",
+    "w_move": {
+      "zone": "gate",
+      "pos": [
+        0,
+        2.02,
+        46.02
+      ],
+      "energy": 100
+    },
+    "landing": {
+      "cgPhase": "show",
+      "shot": "",
+      "links": [
+        true,
+        true
+      ],
+      "saveKeys": [
+        "lingxu.yujian.v1"
+      ],
+      "zone": "backhill"
+    },
+    "errors": []
+  },
+  "auto_intro": {
+    "intro": {
+      "shot": "gate",
+      "auto": true,
+      "body": "shot-on"
+    },
+    "after2_6s": {
+      "shot": "",
+      "auto": false,
+      "top": "flex"
+    }
+  }
+}
