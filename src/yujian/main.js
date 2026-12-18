@@ -1,5 +1,7 @@
 /* W7-C3（2026-12-18）：五技能各一条 sound.skill(id)；破坏 sound.breakObj；拾取 sound.pickup；
  * 见闻录展开 sound.insight；同一技能不再叠 whoosh / impact 第二条音效；debug.audio() 暴露实测状态。 */
+/* W7-D2（2026-12-19）：三区各 1 个云游斗法点——按提示（空格/左键）命中 3 次（8–12 秒）；
+ * 成功 +斗法见闻/灵石，失败可原地重试；reduceMotion/低画质走静态降级；不改移动/技能主循环。 */
 /* 《灵墟 · 云游》入口：renderer / scene / 主循环 / 输入 / 相机 / 5 技能 / 地形与建筑破坏 /
  * 见闻 6 点 / 落地 CG / 存档 lingxu.yujian.v1 / 调试 API window.__yujian。
  * 不改主游戏任何文件；独立页面 yujian.html。 */
@@ -10,6 +12,10 @@ import { FX, Sound } from './fx.js';
 import {
   YUJIAN_KEY, readYujianSave, writeYujianSave, markYujianLanding, appendYujianReturn,
 } from '../yujian-bridge.js';
+import {
+  YUJIAN_DUELS, DUEL_ROUNDS, DUEL_PREP_MS, DUEL_WINDOW_MS, DUEL_TOTAL_MS,
+  createDuelState, duelTap, duelStep, duelRetry, duelRoundInfo,
+} from './duel.js';
 
 const BOOT_AT = performance.now();
 const SAVE_KEY = YUJIAN_KEY;
@@ -57,18 +63,19 @@ let renderer, scene, camera, world, fx, hero, sound;
 let shadowOn = false;
 let booted = false;
 let loadMs = 0;
+const INIT_PREFS = duelPrefs(); // W7-D2：低画质/减少动效在首帧即生效
 
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: false, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile && !INIT_PREFS.lowQ, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.03;
-  shadowOn = wantShadow && !isMobile;
+  shadowOn = wantShadow && !isMobile && !INIT_PREFS.lowQ;
   renderer.shadowMap.enabled = shadowOn;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, INIT_PREFS.lowQ ? 0.7 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
   scene = new THREE.Scene();
@@ -114,7 +121,20 @@ let paused = false;
 let journalOpen = false;
 let nearPoint = null;
 let nearLanding = false;
+let nearDuel = null;
 let promptAction = null;
+/* W7-D2：斗法状态（独立于移动/技能主循环；active 时只接管 空格/左键 输入）。 */
+const duel = {
+  active: false,
+  state: null,
+  def: null,
+  finished: false,
+  firstWin: false,
+  note: '',
+  noteUntil: 0,
+  viewSig: '',
+};
+
 let cardTimer = 0;
 let toastTimer = 0;
 let shakeAmp = 0;
@@ -135,6 +155,7 @@ const state = {
   destroyed: 0, broken: 0, breakablesTotal: 0, breakablesAlive: 0,
   seen: {}, seenCount: 0, cgShown: !!save.cgShown, cgPhase: '', fps: 60, loadMs: 0, buildMs: 0,
   landingDist: 0, journalOpen: false, paused: false, shadow: shadowOn, lastImpact: null,
+  duelActive: false, duelId: '', duelRound: 0, duelHits: 0, duelOutcome: null, duelWins: [],
 };
 
 /* ------------------------------------------------------------------ */
@@ -160,6 +181,23 @@ const elCgFade = $('cg-fade');
 const elCgImg = $('cg-img');
 const elSkillbar = $('skillbar');
 const elAudioTxt = $('audio-txt');
+const elDuel = $('duel');
+const elDuelZone = $('duel-zone');
+const elDuelRound = $('duel-round');
+const elDuelName = $('duel-name');
+const elDuelFoe = $('duel-foe');
+const elDuelRing = $('duel-ring');
+const elDuelCue = $('duel-cue');
+const elDuelLine = $('duel-line');
+const elDuelPips = $('duel-pips');
+const elDuelKeys = $('duel-keys');
+const elDuelResult = $('duel-result');
+const elDuelResTitle = $('duel-res-title');
+const elDuelResText = $('duel-res-text');
+const elDuelResReward = $('duel-res-reward');
+const elDuelActions = $('duel-actions');
+const elDuelRetry = $('duel-retry');
+const elDuelExit = $('duel-exit');
 let skillBtns = {};
 
 function buildSkillbar() {
@@ -174,7 +212,7 @@ function buildSkillbar() {
   skillBtns = {};
   for (const b of host.querySelectorAll('.sk')) {
     skillBtns[b.dataset.skill] = b;
-    b.addEventListener('click', (e) => { e.preventDefault(); sound && sound.enable(); cast(b.dataset.skill); });
+    b.addEventListener('click', (e) => { e.preventDefault(); if (duel.active) return; sound && sound.enable(); cast(b.dataset.skill); });
   }
 }
 
@@ -211,14 +249,23 @@ function updateHud(force = false) {
 function renderJournal() {
   if (!elJList) return;
   const seenCount = INSIGHT_DEFS.reduce((n, d) => n + (save.seen[d.id] ? 1 : 0), 0);
-  elJProg.textContent = `已得 ${seenCount} / ${INSIGHT_DEFS.length}`;
-  elJList.innerHTML = INSIGHT_DEFS.map((d) => {
+  const duelWon = YUJIAN_DUELS.reduce((n, d) => n + (save.duelSeen && save.duelSeen[d.insightId] ? 1 : 0), 0);
+  elJProg.textContent = `已得 ${seenCount} / ${INSIGHT_DEFS.length} · 斗法 ${duelWon} / ${YUJIAN_DUELS.length}`;
+  const insightHtml = INSIGHT_DEFS.map((d) => {
     const got = !!save.seen[d.id];
     return `<div class="j-item ${got ? 'got' : ''}">
       <div class="j-mark">${got ? '见' : '隐'}</div>
       <div class="j-body"><div class="j-label">${esc(d.label)}</div><div class="j-text">${got ? esc(d.text) : '尚在云山之中，未曾见到。'}</div></div>
     </div>`;
   }).join('');
+  const duelHtml = YUJIAN_DUELS.map((d) => {
+    const got = !!(save.duelSeen && save.duelSeen[d.insightId]);
+    return `<div class="j-item j-duel ${got ? 'got' : ''}">
+      <div class="j-mark">${got ? '胜' : '剑'}</div>
+      <div class="j-body"><div class="j-label">${esc(d.insightLabel)} · ${esc(d.name)}</div><div class="j-text">${got ? esc(d.insightText) : `在${esc(zoneInfo(d.zone).name)}寻见${esc(d.name)}，三剑全中可得此录。`}</div></div>
+    </div>`;
+  }).join('');
+  elJList.innerHTML = `${insightHtml}<div class="j-sub">斗法见闻 · 三区各一</div>${duelHtml}`;
 }
 
 function toggleJournal(force = null) {
@@ -249,15 +296,265 @@ function showCard(title, text) {
   cardTimer = setTimeout(() => elCard.classList.remove('show'), 2800);
 }
 
-function setPrompt(text, action) {
+function setPrompt(text, action, key = 'E') {
   promptAction = action || null;
   if (!text) {
     elPrompt.classList.remove('show');
     elPrompt.textContent = '';
     return;
   }
-  elPrompt.innerHTML = `<span class="p-key">E</span><span>${esc(text)}</span>`;
+  const wide = String(key).length > 1 ? ' wide' : '';
+  elPrompt.innerHTML = `<span class="p-key${wide}">${esc(key)}</span><span>${esc(text)}</span>`;
   elPrompt.classList.add('show');
+}
+
+/* ------------------------------------------------------------------ */
+/* W7-D2 · 云游斗法点（三区各 1 个；不改移动/技能主循环）              */
+/* ------------------------------------------------------------------ */
+function duelPrefs() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {}; } catch { /* ignore */ }
+  let sysReduce = false;
+  try {
+    sysReduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch { /* ignore */ }
+  const reduceMotion = !!(s.reduceMotion || sysReduce || params.get('reduce') === '1');
+  const lowQ = !!(s.quality === 'low' || params.get('low') === '1');
+  return { reduceMotion, lowQ, reduced: reduceMotion || lowQ };
+}
+
+function duelPointList() { return world && world.duels ? world.duels : []; }
+function duelPointById(id) { return duelPointList().find((p) => p.duel === id) || null; }
+function duelDefById(id) {
+  return YUJIAN_DUELS.find((d) => d.id === id || d.zone === id || d.insightId === id) || null;
+}
+
+function applyDuelView(force = false) {
+  if (!elDuel) return;
+  if (!duel.active || !duel.state || !duel.def) {
+    if (elDuel.classList.contains('show')) {
+      elDuel.classList.remove('show', 'prep', 'window', 'result', 'win', 'lose', 'hit', 'reduced');
+    }
+    return;
+  }
+  const st = duel.state, def = duel.def;
+  const info = duelRoundInfo(st);
+  const reduced = !!(st.reduceMotion || st.lowQ);
+  const noteOn = !!(duel.note && performance.now() < duel.noteUntil);
+  const sig = [info.phase, info.round, info.hits, info.misses, info.outcome, reduced, duel.firstWin, info.attempts, noteOn].join('|');
+  const changed = force || sig !== duel.viewSig;
+  duel.viewSig = sig;
+
+  elDuel.classList.add('show');
+  elDuel.classList.toggle('reduced', reduced);
+  elDuel.classList.toggle('prep', info.phase === 'prep');
+  elDuel.classList.toggle('window', info.phase === 'window');
+  elDuel.classList.toggle('result', info.phase === 'result');
+  elDuel.classList.toggle('win', info.outcome === 'win');
+  elDuel.classList.toggle('lose', info.outcome === 'lose');
+  elDuel.classList.toggle('hit', st.hitFlash > 0.02);
+  elDuel.dataset.phase = info.phase;
+  elDuel.dataset.zone = def.zone;
+  elDuel.dataset.reduced = reduced ? '1' : '0';
+  if (elDuelRing) elDuelRing.style.setProperty('--p', (info.phase === 'prep' ? info.progress : 1).toFixed(3));
+
+  if (!changed) return;
+  const zn = zoneInfo(def.zone);
+  if (elDuelZone) elDuelZone.textContent = `${zn.ch} · ${zn.name}`;
+  if (elDuelName) elDuelName.textContent = def.name;
+  if (elDuelFoe) elDuelFoe.textContent = `对 · ${def.foe}`;
+  if (elDuelPips && (!elDuelPips.children.length || force)) {
+    elDuelPips.innerHTML = Array.from({ length: DUEL_ROUNDS }, (_, i) => `<span class="duel-pip" data-i="${i}"></span>`).join('');
+  }
+  if (info.phase === 'result') {
+    if (elDuelRound) elDuelRound.textContent = info.outcome === 'win' ? '胜' : '未中';
+    if (elDuelCue) elDuelCue.textContent = info.outcome === 'win' ? '三剑全中' : `三剑中 ${info.hits} 剑`;
+    if (elDuelLine) elDuelLine.textContent = info.outcome === 'win' ? def.insightText : `${def.foe}退开一线。${def.lines.miss}`;
+    if (elDuelKeys) elDuelKeys.hidden = true;
+    if (elDuelResult) elDuelResult.hidden = false;
+    if (elDuelActions) elDuelActions.hidden = false;
+    if (elDuelResTitle) {
+      elDuelResTitle.textContent = info.outcome === 'win'
+        ? (duel.firstWin ? '胜 · 斗法见闻已录' : '胜 · 再战已无新赏')
+        : '未中 · 可再战';
+    }
+    if (elDuelResText) {
+      elDuelResText.textContent = info.outcome === 'win'
+        ? def.insightText
+        : `这一场三剑只中 ${info.hits} 剑。${def.foe}不追，原地等你再出剑。`;
+    }
+    if (elDuelResReward) {
+      elDuelResReward.textContent = info.outcome === 'win'
+        ? (duel.firstWin ? `见闻「${def.insightLabel}」+1 · 灵石 +${def.lingshi}` : `见闻「${def.insightLabel}」已在册 · 本次不计新赏`)
+        : '未损见闻、未扣灵石 · 可原地重试';
+    }
+    if (elDuelRetry) elDuelRetry.textContent = info.outcome === 'win' ? '再战（不计新赏）' : '再战一场';
+  } else {
+    if (elDuelRound) elDuelRound.textContent = `第 ${info.round} / ${DUEL_ROUNDS} 剑`;
+    if (elDuelCue) elDuelCue.textContent = info.inWindow ? '破绽 · 出剑！' : '凝势 · 看准破绽';
+    if (elDuelLine) {
+      elDuelLine.textContent = info.inWindow
+        ? '按 空格 / 左键 · 命中这一剑'
+        : (noteOn ? duel.note : def.lines.prep);
+    }
+    if (elDuelKeys) elDuelKeys.hidden = false;
+    if (elDuelResult) elDuelResult.hidden = true;
+    if (elDuelActions) elDuelActions.hidden = true;
+  }
+  if (elDuelPips) {
+    for (const pip of elDuelPips.querySelectorAll('.duel-pip')) {
+      const i = Number(pip.dataset.i);
+      pip.classList.toggle('hit', !!st.hitRounds[i]);
+      pip.classList.toggle('miss', st.roundResults[i] === 'miss');
+      pip.classList.toggle('current', info.phase !== 'result' && i === st.round);
+    }
+  }
+}
+
+function startDuel(def, retry = false) {
+  if (!def || !ready || cg.active || journalOpen) return false;
+  if (duel.active && !retry) return false;
+  if (duel.active && retry) return retryDuel();
+  const prefs = duelPrefs();
+  duel.active = true;
+  duel.def = def;
+  duel.state = createDuelState(def, { reduceMotion: prefs.reduceMotion, lowQ: prefs.lowQ });
+  duel.finished = false;
+  duel.firstWin = false;
+  duel.note = '';
+  duel.noteUntil = 0;
+  duel.viewSig = '';
+  // 清掉移动输入与拖拽态（不碰 updateMovement / cast 主循环）
+  keys.clear();
+  for (const k of Object.keys(touch)) touch[k] = false;
+  document.querySelectorAll('#touch-pad .on').forEach((b) => b.classList.remove('on'));
+  drag.active = false;
+  drag.id = -1;
+  nearPoint = null;
+  nearDuel = null;
+  nearLanding = false;
+  setPrompt(null);
+  document.body.classList.add('duel-on');
+  if (elDuelPips) {
+    elDuelPips.innerHTML = Array.from({ length: DUEL_ROUNDS }, (_, i) => `<span class="duel-pip" data-i="${i}"></span>`).join('');
+  }
+  if (elDuelResult) elDuelResult.hidden = true;
+  if (elDuelActions) elDuelActions.hidden = true;
+  if (elDuelKeys) elDuelKeys.hidden = false;
+  applyDuelView(true);
+  sound && sound.enable();
+  sound && sound.chime();
+  syncState();
+  return true;
+}
+
+function retryDuel() {
+  if (!duel.active || !duel.state || !duel.def) return false;
+  duel.state = duelRetry(duel.state);
+  duel.finished = false;
+  duel.firstWin = false;
+  duel.note = '';
+  duel.noteUntil = 0;
+  duel.viewSig = '';
+  elDuel && elDuel.classList.remove('win', 'lose', 'hit');
+  applyDuelView(true);
+  sound && sound.enable();
+  sound && sound.seal();
+  syncState();
+  return true;
+}
+
+function closeDuel(showInsight = true) {
+  if (!duel.active) return false;
+  const def = duel.def;
+  const won = duel.finished && duel.state && duel.state.outcome === 'win';
+  duel.active = false;
+  duel.state = null;
+  duel.def = null;
+  duel.finished = false;
+  duel.firstWin = false;
+  duel.note = '';
+  duel.viewSig = '';
+  document.body.classList.remove('duel-on');
+  elDuel && elDuel.classList.remove('show', 'prep', 'window', 'result', 'win', 'lose', 'hit', 'reduced');
+  if (won && def && showInsight) showCard(def.insightLabel, def.insightText);
+  updateInteraction();
+  updateHud(true);
+  syncState();
+  return true;
+}
+
+function onDuelFinished() {
+  const st = duel.state, def = duel.def;
+  if (!st || !def) return;
+  duel.finished = true;
+  const reduced = !!(st.reduceMotion || st.lowQ);
+  if (st.outcome === 'win') {
+    const first = !(save.duelSeen && save.duelSeen[def.insightId]);
+    duel.firstWin = first;
+    if (!save.duelSeen) save.duelSeen = {};
+    if (first) save.duelSeen[def.insightId] = true;
+    persistSave();
+    sound && sound.enable();
+    sound && (first ? sound.pickup() : sound.chime());
+    if (!reduced && world) {
+      const pt = duelPointById(def.id);
+      if (pt) {
+        const gy = world.terrain.heightAt(pt.pos.x, pt.pos.z);
+        fx.ring(pt.pos.x, gy + 0.25, pt.pos.z, { r0: 1, r1: 11, dur: 0.7, alpha: 0.75, color: 0xffe2a8 });
+        fx.flash(pt.pos.x, gy + 2.4, pt.pos.z, { size: 12, dur: 0.3, alpha: 0.65, color: 0xfff0d0 });
+        fx.burst(pt.pos.x, gy + 1.6, pt.pos.z, { count: 18, speed: 10, up: 8, size: 3.6, color: [1, 0.87, 0.6], life: 0.8 });
+      }
+    }
+    renderJournal();
+    updateHud(true);
+  } else {
+    sound && sound.enable();
+    sound && sound.boom(0.25);
+  }
+  applyDuelView(true);
+  syncState();
+}
+
+function updateDuel(dt) {
+  if (!duel.active || !duel.state) return;
+  const wasDone = duel.state.done;
+  duelStep(duel.state, dt * 1000);
+  if (!wasDone && duel.state.done && !duel.finished) onDuelFinished();
+  applyDuelView(false);
+}
+
+function duelPress() {
+  if (!duel.active || !duel.state || !duel.def) return false;
+  const st = duel.state, def = duel.def;
+  if (st.phase === 'result') {
+    if (st.outcome === 'lose') return retryDuel();
+    return closeDuel();
+  }
+  sound && sound.enable();
+  const r = duelTap(st);
+  const reduced = !!(st.reduceMotion || st.lowQ);
+  if (r.ok) {
+    sound && (reduced ? sound.clink() : sound.slash());
+    duel.note = '';
+    if (!reduced && world) {
+      const pt = duelPointById(def.id);
+      if (pt) {
+        const gy = world.terrain.heightAt(pt.pos.x, pt.pos.z);
+        fx.ring(pt.pos.x, gy + 0.2, pt.pos.z, { r0: 0.5, r1: 4.6, dur: 0.36, alpha: 0.7, color: def.color });
+        fx.flash(pt.pos.x, pt.pos.y - 0.5, pt.pos.z, { size: 6, dur: 0.2, alpha: 0.7, color: 0xfff1d4 });
+        fx.burst(pt.pos.x, pt.pos.y - 0.4, pt.pos.z, { count: 7, speed: 7, up: 5, size: 3.2, color: [1, 0.88, 0.68], life: 0.45 });
+        shakeAmp = Math.max(shakeAmp, 0.22);
+      }
+    }
+  } else {
+    sound && sound.clink();
+    duel.note = def.lines.miss;
+    duel.noteUntil = performance.now() + 900;
+  }
+  applyDuelView(true);
+  syncState();
+  return r.ok;
 }
 
 /* ------------------------------------------------------------------ */
@@ -802,10 +1099,11 @@ function updatePending() {
 /* 交互                                                                */
 /* ------------------------------------------------------------------ */
 function interact() {
-  if (cg.active || !ready) return false;
+  if (cg.active || !ready || duel.active) return false;
   sound && sound.enable();
   if (nearPoint) return collectPoint(nearPoint);
   if (nearLanding) { beginLandingCG(); return true; }
+  if (nearDuel) { const d = duelDefById(nearDuel.duel); return startDuel(d); }
   return false;
 }
 function toggleFirstPerson() {
@@ -821,6 +1119,14 @@ function toggleFirstPerson() {
 /* ------------------------------------------------------------------ */
 function pointerDown(e) {
   sound && sound.enable();
+  if (duel.active) {
+    const t = e.target;
+    if (t && t.closest && t.closest('button')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    duelPress();
+    return;
+  }
   if (cg.active) { if (cg.phase === 'show') goMainReturn(); return; }
   const t = e.target;
   if (t && t.closest && (t.closest('button') || t.closest('a') || t.closest('#journal'))) return;
@@ -834,6 +1140,7 @@ function pointerDown(e) {
 }
 const drag = { active: false, id: -1, x: 0, y: 0, moved: 0, startedAt: 0, button: 0 };
 function pointerMove(e) {
+  if (duel.active) return;
   if (!drag.active || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.x = e.clientX; drag.y = e.clientY;
@@ -843,6 +1150,7 @@ function pointerMove(e) {
   player.pitch = clamp(player.pitch - dy * sens * 0.82, -0.95, 0.72);
 }
 function pointerUp(e) {
+  if (duel.active) { drag.active = false; drag.id = -1; return; }
   if (!drag.active || e.pointerId !== drag.id) return;
   const wasDrag = drag.moved > 6;
   const dur = performance.now() - drag.startedAt;
@@ -852,6 +1160,20 @@ function pointerUp(e) {
   if (!wasDrag && dur < 450 && e.pointerType === 'mouse' && drag.button === 0) cast('nine');
 }
 function onKeyDown(e) {
+  if (duel.active) {
+    const code = e.code;
+    if (code === 'Space') {
+      e.preventDefault();
+      if (!e.repeat) duelPress();
+      return;
+    }
+    if (code === 'Escape') {
+      e.preventDefault();
+      if (!e.repeat) closeDuel(false);
+      return;
+    }
+    return;
+  }
   if (cg.active) {
     if (cg.phase === 'show') { e.preventDefault(); goMainReturn(); }
     return;
@@ -860,6 +1182,11 @@ function onKeyDown(e) {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
   if (e.repeat) { return; }
   sound && sound.enable();
+  // 站在斗法点提示前，空格也可直接开战（优先于升降）
+  if (code === 'Space' && nearDuel && !nearPoint && !nearLanding) {
+    const d = duelDefById(nearDuel.duel) || nearDuel.duelDef;
+    if (d && startDuel(d)) return;
+  }
   keys.add(code);
   if (code === 'Digit1') cast('nine');
   else if (code === 'Digit2') cast('slash');
@@ -958,7 +1285,10 @@ function updateCooldowns(dt) {
 }
 
 function updateInteraction() {
-  if (!ready || cg.active) { setPrompt(null); nearPoint = null; nearLanding = false; return; }
+  if (!ready || cg.active || duel.active) {
+    setPrompt(null); nearPoint = null; nearLanding = false; nearDuel = null;
+    return;
+  }
   let best = null, bestD = 999;
   for (const p of pointList()) {
     if (save.seen[p.id]) continue;
@@ -971,9 +1301,20 @@ function updateInteraction() {
   const ld = Math.hypot(ldx, ldz);
   state.landingDist = ld;
   nearLanding = ld < LANDING.r;
+  let bestDuel = null, bestDuelD = 999;
+  for (const p of duelPointList()) {
+    const dx = p.pos.x - player.pos.x, dy = p.pos.y - player.pos.y, dz = p.pos.z - player.pos.z;
+    const hd = Math.hypot(dx, dz);
+    if (hd < 7.2 && Math.abs(dy) < 14 && hd < bestDuelD) { bestDuel = p; bestDuelD = hd; }
+  }
+  nearDuel = bestDuel;
   if (best) setPrompt(`收集见闻 · ${best.label}`, () => collectPoint(best));
   else if (nearLanding) setPrompt('落地 · 进后山秘境', () => beginLandingCG());
-  else setPrompt(null);
+  else if (bestDuel) {
+    const d = duelDefById(bestDuel.duel) || bestDuel.duelDef;
+    const won = !!(save.duelSeen && d && save.duelSeen[d.insightId]);
+    setPrompt(`云游斗法 · ${d ? d.name : bestDuel.label}${won ? ' · 已胜可再战' : ' · 三剑定胜'}`, () => startDuel(d), '空格');
+  } else setPrompt(null);
 }
 
 function updateCamera(dt) {
@@ -1028,6 +1369,12 @@ function syncState() {
   state.cgShown = !!save.cgShown;
   state.cgPhase = cg.phase;
   state.lastImpact = lastImpact ? { ...lastImpact } : null;
+  state.duelActive = !!duel.active;
+  state.duelId = duel.active && duel.def ? duel.def.id : '';
+  state.duelRound = duel.active && duel.state ? (duel.state.phase === 'result' ? DUEL_ROUNDS : duel.state.round + 1) : 0;
+  state.duelHits = duel.active && duel.state ? duel.state.hits : 0;
+  state.duelOutcome = duel.active && duel.state ? duel.state.outcome : null;
+  state.duelWins = Object.keys(save.duelSeen || {}).filter((k) => save.duelSeen[k]);
   state.fps = +fpsCurrent.toFixed(1);
   state.loadMs = loadMs;
   if (window.__yujian) { window.__yujian.fps = +fpsCurrent.toFixed(1); }
@@ -1069,6 +1416,7 @@ function frame(now) {
     fx.update(dt, camera);
     updateTemps(dt);
     updatePending();
+    if (duel.active) updateDuel(dt);
     updateCamera(dt);
     updateInteraction();
   }
@@ -1092,6 +1440,7 @@ function frame(now) {
 /* ------------------------------------------------------------------ */
 function resetAll() {
   if (!world) return false;
+  if (duel.active) closeDuel(false);
   world.resetWorld();
   stats.broken = 0; stats.craters = 0;
   for (const id of SKILL_ORDER) cds[id] = 0;
@@ -1163,6 +1512,58 @@ const debug = {
   journal(v) { return toggleJournal(v == null ? !journalOpen : !!v); },
   audio() { return sound ? sound.debugState() : null; },
   interact() { return interact(); },
+  duelInfo() {
+    if (!duel.active || !duel.state || !duel.def) return null;
+    const info = duelRoundInfo(duel.state);
+    return {
+      ...info,
+      id: duel.def.id,
+      zone: duel.def.zone,
+      name: duel.def.name,
+      insightId: duel.def.insightId,
+      firstWin: duel.firstWin,
+      hitRounds: duel.state.hitRounds.slice(),
+      roundResults: duel.state.roundResults.slice(),
+      totalMs: DUEL_TOTAL_MS,
+      prepMs: DUEL_PREP_MS,
+      windowMs: DUEL_WINDOW_MS,
+    };
+  },
+  duelPoints() {
+    return duelPointList().map((p) => ({
+      id: p.duel,
+      zone: p.zone,
+      pos: [+p.pos.x.toFixed(2), +p.pos.y.toFixed(2), +p.pos.z.toFixed(2)],
+      name: p.duelDef ? p.duelDef.name : p.label,
+      won: !!(save.duelSeen && p.duelDef && save.duelSeen[p.duelDef.insightId]),
+    }));
+  },
+  duelWins() { return { ...(save.duelSeen || {}) }; },
+  startDuel(id) {
+    const d = duelDefById(id);
+    return d ? startDuel(d) : false;
+  },
+  duelHit() { return duelPress(); },
+  duelRetry() { return retryDuel(); },
+  closeDuel() { return closeDuel(false); },
+  gotoDuel(id) {
+    if (!world) return null;
+    const d = duelDefById(id);
+    const pt = duelPointList().find((p) => p.duel === (d ? d.id : id));
+    if (!d || !pt) return null;
+    if (duel.active) closeDuel(false);
+    const px = pt.pos.x, pz = pt.pos.z + 5.2;
+    player.pos.set(px, world.terrain.heightAt(px, pz) + 1.35, pz);
+    player.yaw = 0; player.pitch = -0.04; player.speed = 0; player.vy = 0;
+    zone = d.zone;
+    cg.active = false; cg.phase = '';
+    if (!save.routes.includes(zone)) { save.routes.push(zone); persistSave(); }
+    snapCamera();
+    updateHud(true);
+    updateInteraction();
+    syncState();
+    return { id: d.id, zone, pos: state.pos, prompt: elPrompt ? elPrompt.textContent : '' };
+  },
   touch(name, on) {
     if (!(name in touch)) return false;
     touch[name] = on == null ? !touch[name] : !!on;
@@ -1194,6 +1595,7 @@ const debug = {
       fx.update(1 / 30, camera);
       updateTemps(1 / 30);
       updatePending();
+      if (duel.active) updateDuel(1 / 30);
       updateCamera(1 / 30);
       updateInteraction();
     }
@@ -1209,7 +1611,7 @@ const debug = {
 /* ------------------------------------------------------------------ */
 function bindUI() {
   buildSkillbar();
-  $('btn-journal')?.addEventListener('click', () => { toggleJournal(); });
+  $('btn-journal')?.addEventListener('click', () => { if (duel.active) return; toggleJournal(); });
   $('btn-journal-close')?.addEventListener('click', () => toggleJournal(false));
   $('btn-audio')?.addEventListener('click', () => {
     sound && sound.enable();
@@ -1219,6 +1621,9 @@ function bindUI() {
   });
   $('btn-restart')?.addEventListener('click', () => resetAll());
   elPrompt?.addEventListener('click', (e) => { e.preventDefault(); interact(); });
+  elDuelRetry?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); retryDuel(); });
+  elDuelExit?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeDuel(); });
+  elDuel?.addEventListener('contextmenu', (e) => e.preventDefault());
   elCg?.addEventListener('click', (e) => {
     if (cg.phase !== 'show') return;
     if (e.target && e.target.closest && e.target.closest('#cg-shijing')) { e.stopPropagation(); goShijing(); return; }
@@ -1288,7 +1693,7 @@ function onResize() {
   if (!renderer || !camera) return;
   const w = window.innerWidth, h = window.innerHeight;
   isMobile = w <= 760 || COARSE;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, duelPrefs().lowQ ? 0.7 : 1.5));
   renderer.setSize(w, h, false);
   camera.aspect = w / Math.max(1, h);
   camera.updateProjectionMatrix();

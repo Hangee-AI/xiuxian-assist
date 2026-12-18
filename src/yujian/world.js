@@ -7,6 +7,7 @@ import { clamp, lerp, smoothstep, fbm, makeRng, getBase } from '../shijing/tex.j
 import * as K from '../shijing/kit.js';
 import * as P from '../shijing/props.js';
 import * as FX from '../shijing/fx.js';
+import { YUJIAN_DUELS } from './duel.js';
 
 export const ROUTE_INFO = [
   { id: 'gate', ch: '壹', name: '山门 · 云阶', sub: '石阶自云里下来，人自石阶上进去。' },
@@ -997,6 +998,26 @@ export function buildWorld({ renderer, scene, camera, mobile = false, shadow = t
     return p;
   });
 
+  /* W7-D2：三区各 1 个斗法点（不并入见闻光点列表，单独由 duels 管理）。 */
+  const duels = YUJIAN_DUELS.map((d, i) => {
+    const gy = T(d.spot.x, d.spot.z);
+    const p = FX.addLightPoint(ctx, S, {
+      id: d.id,
+      label: d.name,
+      x: d.spot.x,
+      y: gy + (d.spot.y || 3),
+      z: d.spot.z,
+      color: d.color,
+      phase: i * 1.3 + 0.4,
+    });
+    ctx.points.pop(); // 斗法点不属于 6 条探索见闻
+    p.zone = d.zone;
+    p.duel = d.id;
+    p.duelDef = d;
+    p.groundY = gy;
+    return p;
+  });
+
   function update(dt, time, cam, player) {
     for (const fn of ctx.anims) fn(time);
     grass.uTime.value = time;
@@ -1105,7 +1126,7 @@ export function buildWorld({ renderer, scene, camera, mobile = false, shadow = t
   };
 
   return {
-    scene: S, ctx, terrain, grass, env, spawn, teleports, points, breakables, giantRef,
+    scene: S, ctx, terrain, grass, env, spawn, teleports, points, duels, breakables, giantRef,
     landing: back.landing, water: WATER, waterMesh: back.water, tower: back.tower,
     timings,
     update, damageAt, damageLine, resetWorld,

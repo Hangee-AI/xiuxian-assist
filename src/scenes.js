@@ -1,4 +1,9 @@
 /* ============================================================================
+ * W7-D2 标注段（碰热文件 · 2026-12-19）：云游斗法见闻/灵石归来结算——
+ *   仅 tryClaimYujianReturn / showYujianReturn 合并 claim.duelFresh / claim.duelLingshi；
+ *   未改路由、存档 key、主游戏数值公式与既有 6 条见闻折算。
+ * ============================================================================ */
+/* ============================================================================
  * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
  * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
  * 阿蘅 4 表情切换（人物面板 · 仅内存态，不写存档）、人物面板/事件卡/结局登场复用。
@@ -5722,9 +5727,11 @@ function tryClaimYujianReturn() {
   let gotLingshi = 0;
   let gotMerit = 0;
   let gotWu = 0;
-  const labels = claim.fresh.map((id) => YUJIAN_LABELS[id] || id);
-  if (claim.fresh.length) {
-    if (claim.lingshi) gotLingshi = life.addLingshi(state, claim.lingshi);
+  const duelFresh = Array.isArray(claim.duelFresh) ? claim.duelFresh : [];
+  const labels = [...claim.fresh, ...duelFresh].map((id) => YUJIAN_LABELS[id] || id);
+  const totalLingshi = (claim.lingshi || 0) + (claim.duelLingshi || 0);
+  if (claim.fresh.length || duelFresh.length) {
+    if (totalLingshi) gotLingshi = life.addLingshi(state, totalLingshi);
     if (claim.merit) gotMerit = life.gainMerit(state, claim.merit);
     if (claim.wu) {
       l.wu = (Number(l.wu) || 0) + claim.wu;
@@ -5734,10 +5741,11 @@ function tryClaimYujianReturn() {
     if (gotLingshi) bits.push(`灵石 +${gotLingshi}`);
     if (gotMerit) bits.push(`道行 +${gotMerit}`);
     if (gotWu) bits.push(`悟 +${gotWu}`);
+    const source = duelFresh.length && claim.fresh.length ? '见闻与斗法见闻' : duelFresh.length ? '斗法见闻' : '见闻';
     life.log(
       state,
       'deed',
-      `第 ${l.year} 年，你御剑云游归来，带回见闻「${labels.join('、')}」（${claim.seenCount}/6）${bits.length ? `，${bits.join('、')}` : ''}。`,
+      `第 ${l.year} 年，你御剑云游归来，带回${source}「${labels.join('、')}」（${claim.seenCount}/6）${bits.length ? `，${bits.join('、')}` : ''}。`,
     );
   }
   const next = commitYujianClaim(yj, claim);
