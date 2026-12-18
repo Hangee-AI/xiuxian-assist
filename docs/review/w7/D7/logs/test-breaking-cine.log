@@ -1,0 +1,147 @@
+
+== Ⅰ. 四境编排表 ==
+PASS Ⅰ-1 四段 · got=4
+PASS Ⅰ-2 练气→筑基 目标境界 · got=1
+PASS Ⅰ-3 练气→筑基 天地异象母题 · got=dawn
+PASS Ⅰ-4 练气→筑基 有天地异象文案 · 云开见山，晨光落阶
+PASS Ⅰ-5 练气→筑基 有人物姿态（成功/失败） · rise/kneel
+PASS Ⅰ-6 练气→筑基 有文案落款与印 · 灵墟 · 岁在{year} · 筑基初成 · 筑基/未成
+PASS Ⅰ-7 练气→筑基 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"ascend","impact":"break_ok","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 练气→筑基 背景复用既有场景素材 · ./assets/scenes/cave-v3.jpg + ./assets/scenes/keyart-v3-a.jpg
+PASS Ⅰ-2 筑基→金丹 目标境界 · got=2
+PASS Ⅰ-3 筑基→金丹 天地异象母题 · got=thunder
+PASS Ⅰ-4 筑基→金丹 有天地异象文案 · 雷云聚顶，丹光冲霄
+PASS Ⅰ-5 筑基→金丹 有人物姿态（成功/失败） · point/kneel
+PASS Ⅰ-6 筑基→金丹 有文案落款与印 · 灵墟 · 岁在{year} · 金丹初结 · 金丹/未成
+PASS Ⅰ-7 筑基→金丹 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"trib_thunder","impact":"break_ok","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 筑基→金丹 背景复用既有场景素材 · ./assets/scenes/tribulation-v3.jpg + ./assets/scenes/keyart-v3-c.jpg
+PASS Ⅰ-2 金丹→元婴 目标境界 · got=3
+PASS Ⅰ-3 金丹→元婴 天地异象母题 · got=demon
+PASS Ⅰ-4 金丹→元婴 有天地异象文案 · 心魔叩关，婴火照夜
+PASS Ⅰ-5 金丹→元婴 有人物姿态（成功/失败） · stand/kneel
+PASS Ⅰ-6 金丹→元婴 有文案落款与印 · 灵墟 · 岁在{year} · 元婴出窍 · 元婴/未成
+PASS Ⅰ-7 金丹→元婴 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"heart","impact":"trib_thunder","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 金丹→元婴 背景复用既有场景素材 · ./assets/scenes/realm-v3.jpg + ./assets/scenes/keyart-v3-c.jpg
+PASS Ⅰ-2 元婴→化神 目标境界 · got=4
+PASS Ⅰ-3 元婴→化神 天地异象母题 · got=sword
+PASS Ⅰ-4 元婴→化神 有天地异象文案 · 剑光裂云，神与道合
+PASS Ⅰ-5 元婴→化神 有人物姿态（成功/失败） · ascend/kneel
+PASS Ⅰ-6 元婴→化神 有文案落款与印 · 灵墟 · 岁在{year} · 化神合道 · 化神/未成
+PASS Ⅰ-7 元婴→化神 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"slash","impact":"ascend","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 元婴→化神 背景复用既有场景素材 · ./assets/scenes/keyart-v3-a.jpg + ./assets/scenes/keyart-v3-c.jpg
+
+== Ⅱ. 时长与遮挡上限 ==
+PASS Ⅱ-1 硬上限 5 秒 · got=5000
+PASS Ⅱ-2 可跳过
+PASS Ⅱ-3 练气→筑基 成功 时长 3–5 秒 · 4000ms
+PASS Ⅱ-4 练气→筑基 成功 遮挡不超过上限 · 4000ms
+PASS Ⅱ-5 练气→筑基 成功 可跳过 · got=true
+PASS Ⅱ-6 练气→筑基 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 练气→筑基 成功 末拍时间 = 总时长 · got=4000
+PASS Ⅱ-8 练气→筑基 成功 节拍有序且不超总时长 · enter@0 omen@200 impact@720 title@1200 line@1840 gains@2400 seal@2960 close@4000
+PASS Ⅱ-9 练气→筑基 成功 落款含年份 · 灵墟 · 岁在37 · 筑基初成
+PASS Ⅱ-3 练气→筑基 失败 时长 3–5 秒 · 4400ms
+PASS Ⅱ-4 练气→筑基 失败 遮挡不超过上限 · 4400ms
+PASS Ⅱ-5 练气→筑基 失败 可跳过 · got=true
+PASS Ⅱ-6 练气→筑基 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 练气→筑基 失败 末拍时间 = 总时长 · got=4400
+PASS Ⅱ-8 练气→筑基 失败 节拍有序且不超总时长 · enter@0 omen@220 impact@792 title@1320 line@2024 gains@2640 seal@3256 close@4400
+PASS Ⅱ-9 练气→筑基 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 筑基→金丹 成功 时长 3–5 秒 · 4300ms
+PASS Ⅱ-4 筑基→金丹 成功 遮挡不超过上限 · 4300ms
+PASS Ⅱ-5 筑基→金丹 成功 可跳过 · got=true
+PASS Ⅱ-6 筑基→金丹 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 筑基→金丹 成功 末拍时间 = 总时长 · got=4300
+PASS Ⅱ-8 筑基→金丹 成功 节拍有序且不超总时长 · enter@0 omen@215 impact@774 title@1290 line@1978 gains@2580 seal@3182 close@4300
+PASS Ⅱ-9 筑基→金丹 成功 落款含年份 · 灵墟 · 岁在37 · 金丹初结
+PASS Ⅱ-3 筑基→金丹 失败 时长 3–5 秒 · 4700ms
+PASS Ⅱ-4 筑基→金丹 失败 遮挡不超过上限 · 4700ms
+PASS Ⅱ-5 筑基→金丹 失败 可跳过 · got=true
+PASS Ⅱ-6 筑基→金丹 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 筑基→金丹 失败 末拍时间 = 总时长 · got=4700
+PASS Ⅱ-8 筑基→金丹 失败 节拍有序且不超总时长 · enter@0 omen@235 impact@846 title@1410 line@2162 gains@2820 seal@3478 close@4700
+PASS Ⅱ-9 筑基→金丹 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 金丹→元婴 成功 时长 3–5 秒 · 4500ms
+PASS Ⅱ-4 金丹→元婴 成功 遮挡不超过上限 · 4500ms
+PASS Ⅱ-5 金丹→元婴 成功 可跳过 · got=true
+PASS Ⅱ-6 金丹→元婴 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 金丹→元婴 成功 末拍时间 = 总时长 · got=4500
+PASS Ⅱ-8 金丹→元婴 成功 节拍有序且不超总时长 · enter@0 omen@225 impact@810 title@1350 line@2070 gains@2700 seal@3330 close@4500
+PASS Ⅱ-9 金丹→元婴 成功 落款含年份 · 灵墟 · 岁在37 · 元婴出窍
+PASS Ⅱ-3 金丹→元婴 失败 时长 3–5 秒 · 4800ms
+PASS Ⅱ-4 金丹→元婴 失败 遮挡不超过上限 · 4800ms
+PASS Ⅱ-5 金丹→元婴 失败 可跳过 · got=true
+PASS Ⅱ-6 金丹→元婴 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 金丹→元婴 失败 末拍时间 = 总时长 · got=4800
+PASS Ⅱ-8 金丹→元婴 失败 节拍有序且不超总时长 · enter@0 omen@240 impact@864 title@1440 line@2208 gains@2880 seal@3552 close@4800
+PASS Ⅱ-9 金丹→元婴 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 元婴→化神 成功 时长 3–5 秒 · 4600ms
+PASS Ⅱ-4 元婴→化神 成功 遮挡不超过上限 · 4600ms
+PASS Ⅱ-5 元婴→化神 成功 可跳过 · got=true
+PASS Ⅱ-6 元婴→化神 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 元婴→化神 成功 末拍时间 = 总时长 · got=4600
+PASS Ⅱ-8 元婴→化神 成功 节拍有序且不超总时长 · enter@0 omen@230 impact@828 title@1380 line@2116 gains@2760 seal@3404 close@4600
+PASS Ⅱ-9 元婴→化神 成功 落款含年份 · 灵墟 · 岁在37 · 化神合道
+PASS Ⅱ-3 元婴→化神 失败 时长 3–5 秒 · 4800ms
+PASS Ⅱ-4 元婴→化神 失败 遮挡不超过上限 · 4800ms
+PASS Ⅱ-5 元婴→化神 失败 可跳过 · got=true
+PASS Ⅱ-6 元婴→化神 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 元婴→化神 失败 末拍时间 = 总时长 · got=4800
+PASS Ⅱ-8 元婴→化神 失败 节拍有序且不超总时长 · enter@0 omen@240 impact@864 title@1440 line@2208 gains@2880 seal@3552 close@4800
+PASS Ⅱ-9 元婴→化神 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+
+== Ⅲ. reduceMotion / 低画质降级 ==
+PASS Ⅲ-1 练气→筑基 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 练气→筑基 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 练气→筑基 reduceMotion 仍在 3–5 秒内 · 3000ms
+PASS Ⅲ-4 练气→筑基 reduceMotion 信息等效（异象/落款/印/姿态都在） · 云开见山，晨光落阶 · 灵墟 · 岁在50 · 筑基初成 · 筑基 · rise
+PASS Ⅲ-5 练气→筑基 reduceMotion 只留轻音与停顿 · enter@0 impact@180 seal@900 close@3000
+PASS Ⅲ-1 练气→筑基 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 练气→筑基 低画质 不闪白 · flash=false
+PASS Ⅲ-3 练气→筑基 低画质 仍在 3–5 秒内 · 3000ms
+PASS Ⅲ-4 练气→筑基 低画质 信息等效（异象/落款/印/姿态都在） · 云开见山，晨光落阶 · 灵墟 · 岁在50 · 筑基初成 · 筑基 · rise
+PASS Ⅲ-5 练气→筑基 低画质 只留轻音与停顿 · enter@0 impact@180 seal@900 close@3000
+PASS Ⅲ-1 筑基→金丹 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 筑基→金丹 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 筑基→金丹 reduceMotion 仍在 3–5 秒内 · 3100ms
+PASS Ⅲ-4 筑基→金丹 reduceMotion 信息等效（异象/落款/印/姿态都在） · 雷云聚顶，丹光冲霄 · 灵墟 · 岁在50 · 金丹初结 · 金丹 · point
+PASS Ⅲ-5 筑基→金丹 reduceMotion 只留轻音与停顿 · enter@0 impact@186 seal@930 close@3100
+PASS Ⅲ-1 筑基→金丹 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 筑基→金丹 低画质 不闪白 · flash=false
+PASS Ⅲ-3 筑基→金丹 低画质 仍在 3–5 秒内 · 3100ms
+PASS Ⅲ-4 筑基→金丹 低画质 信息等效（异象/落款/印/姿态都在） · 雷云聚顶，丹光冲霄 · 灵墟 · 岁在50 · 金丹初结 · 金丹 · point
+PASS Ⅲ-5 筑基→金丹 低画质 只留轻音与停顿 · enter@0 impact@186 seal@930 close@3100
+PASS Ⅲ-1 金丹→元婴 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 金丹→元婴 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 金丹→元婴 reduceMotion 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 金丹→元婴 reduceMotion 信息等效（异象/落款/印/姿态都在） · 心魔叩关，婴火照夜 · 灵墟 · 岁在50 · 元婴出窍 · 元婴 · stand
+PASS Ⅲ-5 金丹→元婴 reduceMotion 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 金丹→元婴 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 金丹→元婴 低画质 不闪白 · flash=false
+PASS Ⅲ-3 金丹→元婴 低画质 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 金丹→元婴 低画质 信息等效（异象/落款/印/姿态都在） · 心魔叩关，婴火照夜 · 灵墟 · 岁在50 · 元婴出窍 · 元婴 · stand
+PASS Ⅲ-5 金丹→元婴 低画质 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 元婴→化神 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 元婴→化神 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 元婴→化神 reduceMotion 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 元婴→化神 reduceMotion 信息等效（异象/落款/印/姿态都在） · 剑光裂云，神与道合 · 灵墟 · 岁在50 · 化神合道 · 化神 · ascend
+PASS Ⅲ-5 元婴→化神 reduceMotion 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 元婴→化神 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 元婴→化神 低画质 不闪白 · flash=false
+PASS Ⅲ-3 元婴→化神 低画质 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 元婴→化神 低画质 信息等效（异象/落款/印/姿态都在） · 剑光裂云，神与道合 · 灵墟 · 岁在50 · 化神合道 · 化神 · ascend
+PASS Ⅲ-5 元婴→化神 低画质 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+
+== Ⅳ. 闪白开关 ==
+PASS Ⅳ-1 flash=false 时 plan.flash=false · got=false
+PASS Ⅳ-2 flash=false 仍走正常演出时长 · 4300ms
+PASS Ⅳ-3 设置默认开闪白 · got=true
+PASS Ⅳ-4 读到默认设置 flash=true · got=true
+
+== Ⅴ. 调用点不写死时长 ==
+PASS Ⅴ-1 playBreak 调用点存在
+PASS Ⅴ-2 playBreak 不含 setTimeout / 写死时长 · function playBreak(opts, done) { if (typeof document === 'undefined') return done && done(); const ok = !!(opts && opts.ok); // W7-A5 破境墨幕：盖
+PASS Ⅴ-3 playBreak 委托演出层
+PASS Ⅴ-4 演出层硬上限常量存在
+
+===== 135 PASS / 0 FAIL =====

@@ -1,0 +1,647 @@
+{
+  "target": "W7-D7 玩法可达性验证",
+  "baseUrl": "http://127.0.0.1:4197",
+  "note": "D1/D3/D5 在 dist/scenes.html；D2 在 dist/yujian.html（无头 SwiftShader 下云游时间轴用 __yujian.sim 推进，输入走真实键鼠）。",
+  "viewports": {
+    "1440x900": {
+      "d1": {
+        "panel": {
+          "rect": [
+            260,
+            182,
+            920,
+            537
+          ],
+          "areaPct": 38.08,
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "kicker": "有人来试剑 · 第 1 / 3 回合 · 出招拆招",
+        "buttons": [
+          "attack",
+          "guard"
+        ],
+        "round2": "有人来试剑 · 第 2 / 3 回合 · 出招拆招",
+        "result": "胜 你收剑。对方退了一步，抱拳。 灵石 +3 剑意 +1 道行 +5 收起",
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d3": {
+        "panel": {
+          "rect": [
+            280,
+            215,
+            880,
+            469
+          ],
+          "areaPct": 31.86,
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "heatToFirebarMs": 2116.3,
+        "stageText": "成丹率 +8%，品质降一档；失败只损一半材料，不炸炉。",
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "blockMsAttr": 4000,
+        "reduced": "0",
+        "low": "0",
+        "flash": "on",
+        "scrollW": 1440,
+        "innerW": 1440,
+        "measuredBlockMs": 4000.8,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5_reduced": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "blockMsAttr": 3000,
+        "reduced": "1",
+        "low": "0",
+        "flash": "off",
+        "scrollW": 1440,
+        "innerW": 1440,
+        "measuredBlockMs": 2997.1,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5_low": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "blockMsAttr": 3000,
+        "reduced": "0",
+        "low": "1",
+        "flash": "off",
+        "scrollW": 1440,
+        "innerW": 1440,
+        "measuredBlockMs": 2998.2,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 10,
+          "panelRect": [
+            410,
+            673,
+            620,
+            209
+          ],
+          "reduced": "0",
+          "phase": "window",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 10.76,
+          "panelRect": [
+            410,
+            657,
+            620,
+            225
+          ],
+          "reduced": "0",
+          "phase": "result",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": false
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2_reduced": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 10,
+          "panelRect": [
+            410,
+            673,
+            620,
+            209
+          ],
+          "reduced": "1",
+          "phase": "window",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 10.76,
+          "panelRect": [
+            410,
+            657,
+            620,
+            225
+          ],
+          "reduced": "1",
+          "phase": "result",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": true
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2_low": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 10,
+          "panelRect": [
+            410,
+            673,
+            620,
+            209
+          ],
+          "reduced": "1",
+          "phase": "window",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 10.76,
+          "panelRect": [
+            410,
+            657,
+            620,
+            225
+          ],
+          "reduced": "1",
+          "phase": "result",
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": true
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      }
+    },
+    "390x844": {
+      "d1": {
+        "panel": {
+          "rect": [
+            8,
+            8,
+            374,
+            656
+          ],
+          "areaPct": 74.59,
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "kicker": "有人来试剑 · 第 1 / 3 回合 · 出招拆招",
+        "buttons": [
+          "attack",
+          "guard"
+        ],
+        "round2": "有人来试剑 · 第 2 / 3 回合 · 出招拆招",
+        "result": "胜 你收剑。对方退了一步，抱拳。 灵石 +3 剑意 +1 道行 +5 收起",
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d3": {
+        "panel": {
+          "rect": [
+            8,
+            207,
+            374,
+            429
+          ],
+          "areaPct": 48.83,
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "heatToFirebarMs": 1692.5,
+        "stageText": "成丹率 +8%，品质降一档；失败只损一半材料，不炸炉。",
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "blockMsAttr": 4000,
+        "reduced": "0",
+        "low": "0",
+        "flash": "on",
+        "scrollW": 390,
+        "innerW": 390,
+        "measuredBlockMs": 4000.0,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5_reduced": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "blockMsAttr": 3000,
+        "reduced": "1",
+        "low": "0",
+        "flash": "off",
+        "scrollW": 390,
+        "innerW": 390,
+        "measuredBlockMs": 2996.7,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d5_low": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "blockMsAttr": 3000,
+        "reduced": "0",
+        "low": "1",
+        "flash": "off",
+        "scrollW": 390,
+        "innerW": 390,
+        "measuredBlockMs": 2998.3,
+        "withinCap": true,
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 20.11,
+          "panelRect": [
+            8,
+            657,
+            374,
+            177
+          ],
+          "reduced": "0",
+          "phase": "window",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 26.35,
+          "panelRect": [
+            8,
+            602,
+            374,
+            232
+          ],
+          "reduced": "0",
+          "phase": "result",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": false
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2_reduced": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 20.11,
+          "panelRect": [
+            8,
+            657,
+            374,
+            177
+          ],
+          "reduced": "1",
+          "phase": "window",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 26.35,
+          "panelRect": [
+            8,
+            602,
+            374,
+            232
+          ],
+          "reduced": "1",
+          "phase": "result",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": true
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      },
+      "d2_low": {
+        "duelId": "gate_duel",
+        "zone": "gate",
+        "uiWindow": {
+          "panelAreaPct": 20.11,
+          "panelRect": [
+            8,
+            657,
+            374,
+            177
+          ],
+          "reduced": "1",
+          "phase": "window",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "uiWin": {
+          "panelAreaPct": 26.35,
+          "panelRect": [
+            8,
+            602,
+            374,
+            232
+          ],
+          "reduced": "1",
+          "phase": "result",
+          "scrollW": 390,
+          "innerW": 390,
+          "overflowX": false
+        },
+        "hits": [
+          {
+            "n": 1,
+            "mode": "space",
+            "elapsedMs": 2583,
+            "hits": 1,
+            "phase": "window"
+          },
+          {
+            "n": 2,
+            "mode": "click",
+            "elapsedMs": 5383,
+            "hits": 2,
+            "phase": "window"
+          },
+          {
+            "n": 3,
+            "mode": "space",
+            "elapsedMs": 8583,
+            "hits": 3,
+            "phase": "window"
+          }
+        ],
+        "final": {
+          "outcome": "win",
+          "hits": 3,
+          "misses": 0,
+          "elapsedMs": 9600,
+          "reduced": true
+        },
+        "errors": {
+          "page": [],
+          "console": []
+        }
+      }
+    }
+  },
+  "videos": {
+    "1440x900": {
+      "file": "videos/D7-reach-1440-d2.mp4",
+      "steps": [
+        "D1",
+        "D3",
+        "D5",
+        "D2"
+      ],
+      "rawDuration": 80.88,
+      "trim": {
+        "start": 21.38,
+        "duration": 59.5
+      },
+      "probe": {
+        "format": {
+          "duration": "59.480000",
+          "size": "1636961"
+        }
+      },
+      "errors": {
+        "page": [],
+        "console": []
+      }
+    },
+    "390x844": {
+      "file": "videos/D7-reach-390.mp4",
+      "steps": [
+        "D1",
+        "D3",
+        "D5",
+        "D2"
+      ],
+      "rawDuration": 33.92,
+      "trim": {
+        "start": 0.0,
+        "duration": 33.92
+      },
+      "probe": {
+        "format": {
+          "duration": "33.920000",
+          "size": "739283"
+        }
+      },
+      "errors": {
+        "page": [],
+        "console": []
+      }
+    },
+    "1440x900-scenes": {
+      "file": "videos/D7-reach-1440-scenes.mp4",
+      "rawDuration": 14.6,
+      "probe": {
+        "format": {
+          "duration": "14.600000",
+          "size": "960285"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+capture 1440x900
+  d1 ok
+  d3 ok
+  d5 ok
+  d5_reduced ok
+  d5_low ok
+  d2 ok
+  d2_reduced ok
+  d2_low ok
+  video 1440x900
+capture 390x844
+  d1 ok
+  d3 ok
+  d5 ok
+  d5_reduced ok
+  d5_low ok
+  d2 ok
+  d2_reduced ok
+  d2_low ok
+  video 390x844
+{
+  "viewports": {
+    "1440x900": {
+      "d1PanelPct": 38.08,
+      "d3HeatMs": 2116.3,
+      "d5BlockMs": 4000.8,
+      "d5ReducedBlockMs": 2997.1,
+      "d5LowBlockMs": 2998.2,
+      "d2WindowPct": 10,
+      "d2Final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": false
+      },
+      "d2ReducedPct": 10,
+      "d2LowPct": 10
+    },
+    "390x844": {
+      "d1PanelPct": 74.59,
+      "d3HeatMs": 1692.5,
+      "d5BlockMs": 4000.0,
+      "d5ReducedBlockMs": 2996.7,
+      "d5LowBlockMs": 2998.3,
+      "d2WindowPct": 20.11,
+      "d2Final": {
+        "outcome": "win",
+        "hits": 3,
+        "misses": 0,
+        "elapsedMs": 9600,
+        "reduced": false
+      },
+      "d2ReducedPct": 20.11,
+      "d2LowPct": 20.11
+    }
+  },
+  "videos": {
+    "1440x900": {
+      "file": "videos/D7-reach-1440.mp4",
+      "rawDuration": 80.88,
+      "trim": {
+        "start": 21.38,
+        "duration": 59.5
+      }
+    },
+    "390x844": {
+      "file": "videos/D7-reach-390.mp4",
+      "rawDuration": 33.92,
+      "trim": {
+        "start": 0.0,
+        "duration": 33.92
+      }
+    }
+  }
+}

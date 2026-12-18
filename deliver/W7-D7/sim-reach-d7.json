@@ -1,0 +1,1427 @@
+{
+  "tool": "sim-reach-d7.mjs",
+  "runs": 40,
+  "seed": 9001,
+  "policy": "guided",
+  "window": {
+    "from": 16,
+    "to": 22
+  },
+  "thresholds": {
+    "d1": 0.85,
+    "d3": 0.85,
+    "d5": 0.85,
+    "d2": 0.8
+  },
+  "rates": {
+    "d1": 1,
+    "d3": 1,
+    "d5": 0.95,
+    "d2": 1
+  },
+  "hit": {
+    "d1": 40,
+    "d3": 40,
+    "d5": 38,
+    "d2": 40
+  },
+  "years": {
+    "d1": "18–18",
+    "d3": "16–16",
+    "d5": "21–22",
+    "d2": "18–18"
+  },
+  "errors": [],
+  "rows": [
+    {
+      "seed": 9001,
+      "endYear": 37,
+      "endDao": 97,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 92,
+        "success": false,
+        "code": "failed"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 9138,
+      "endYear": 36,
+      "endDao": 84,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 9275,
+      "endYear": 23,
+      "endDao": 84,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": false,
+        "recipe": "r_liaoshang"
+      },
+      "d5": null,
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 2,
+      "errors": []
+    },
+    {
+      "seed": 9412,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 82,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 9549,
+      "endYear": 37,
+      "endDao": 94,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": false,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 81,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 2,
+      "errors": []
+    },
+    {
+      "seed": 9686,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 9823,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 9960,
+      "endYear": 36,
+      "endDao": 84,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10097,
+      "endYear": 37,
+      "endDao": 96,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 91,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10234,
+      "endYear": 37,
+      "endDao": 94,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 89,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10371,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10508,
+      "endYear": 36,
+      "endDao": 82,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 82,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10645,
+      "endYear": 37,
+      "endDao": 100,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 90,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10782,
+      "endYear": 37,
+      "endDao": 95,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 91,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 10919,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11056,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11193,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11330,
+      "endYear": 37,
+      "endDao": 87,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 83,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11467,
+      "endYear": 37,
+      "endDao": 94,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 90,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11604,
+      "endYear": 37,
+      "endDao": 96,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11741,
+      "endYear": 37,
+      "endDao": 88,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 11878,
+      "endYear": 37,
+      "endDao": 88,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": false,
+        "code": "failed"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12015,
+      "endYear": 37,
+      "endDao": 100,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 92,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12152,
+      "endYear": 36,
+      "endDao": 82,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 82,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12289,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12426,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12563,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12700,
+      "endYear": 37,
+      "endDao": 84,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12837,
+      "endYear": 37,
+      "endDao": 98,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 93,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 12974,
+      "endYear": 37,
+      "endDao": 92,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 88,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13111,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13248,
+      "endYear": 23,
+      "endDao": 94,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": false,
+        "recipe": "r_liaoshang"
+      },
+      "d5": null,
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 2,
+      "errors": []
+    },
+    {
+      "seed": 13385,
+      "endYear": 37,
+      "endDao": 97,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 87,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13522,
+      "endYear": 37,
+      "endDao": 88,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": false,
+        "code": "failed"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13659,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13796,
+      "endYear": 37,
+      "endDao": 88,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 13933,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 14070,
+      "endYear": 37,
+      "endDao": 88,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 84,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 14207,
+      "endYear": 37,
+      "endDao": 94,
+      "dslAt": 22,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 22,
+        "dao": 90,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    },
+    {
+      "seed": 14344,
+      "endYear": 36,
+      "endDao": 80,
+      "dslAt": null,
+      "d1": {
+        "y": 18,
+        "opponent": "robber",
+        "trigger": "grudge"
+      },
+      "d3": {
+        "y": 16,
+        "success": true,
+        "recipe": "r_liaoshang"
+      },
+      "d5": {
+        "y": 21,
+        "dao": 80,
+        "success": true,
+        "code": "ok"
+      },
+      "d2": {
+        "y": 18,
+        "zones": 3,
+        "wins": 3,
+        "ms": [
+          9600,
+          9600,
+          9600
+        ],
+        "allOk": true
+      },
+      "alchAttempts": 1,
+      "errors": []
+    }
+  ]
+}
