@@ -1030,6 +1030,25 @@
       .end-lines p { font-size: 14px; line-height: 2.2; letter-spacing: 0.06em;
         color: rgba(235, 225, 205, 0.86); margin: 0 0 6px; }
       .end-lines p:first-child { color: #f2dfb2; }
+      /* W6-05：结局页的判词 / 尾景 / 后日谈（图鉴与渡劫雷落定局页共用） */
+      .end-tale { margin-top: 14px; }
+      .end-verdict { margin: 12px 0 0; padding: 10px 12px; border-left: 2px solid rgba(232,201,138,.55);
+        background: rgba(232,201,138,.06); color: #f2dfb2; font-family: var(--serif, "Songti SC", serif);
+        font-size: 13.5px; line-height: 1.95; letter-spacing: .06em; }
+      .end-verdict span { display: inline-block; margin-right: 10px; padding: 0 4px; border: 1px solid rgba(232,201,138,.4);
+        font-size: 10px; letter-spacing: .22em; color: rgba(242,223,178,.72); vertical-align: 1px; }
+      .end-scene { position: relative; margin: 14px 0 0; border-radius: 4px; overflow: hidden;
+        border: 1px solid rgba(232,201,138,.18); background: #080c12; }
+      .end-scene img { display: block; width: 100%; height: 128px; object-fit: cover; opacity: .82; filter: saturate(.82); }
+      .end-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(180deg, rgba(6,9,14,0) 35%, rgba(6,9,14,.78) 100%); }
+      .end-scene figcaption { position: absolute; left: 12px; bottom: 8px; z-index: 1;
+        font-family: var(--serif, "Songti SC", serif); font-size: 11px; letter-spacing: .18em; color: rgba(242,223,178,.82); }
+      .end-after { margin: 14px 0 0; padding: 12px 14px; border: 1px solid rgba(232,201,138,.14);
+        border-radius: 4px; background: rgba(10,14,20,.42); }
+      .end-after b { display: block; font-family: var(--serif, "Songti SC", serif); font-weight: 400;
+        font-size: 11px; letter-spacing: .28em; color: rgba(232,201,138,.7); margin-bottom: 6px; }
+      .end-after p { margin: 0; font-size: 13px; line-height: 1.95; letter-spacing: .05em; color: rgba(235,225,205,.82); }
 
       /* 手工：制符 / 布阵 */
       .craft { margin-top: 18px; border-top: 1px solid rgba(232, 201, 138, 0.14); padding-top: 14px; }
@@ -3203,6 +3222,8 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         border-radius: 2px; background: rgba(5,8,12,.72); border: 1px solid rgba(232,201,138,.38);
         color: #f0d9a8; font-family: var(--serif, "Songti SC", serif); font-size: 10px;
         letter-spacing: .12em; line-height: 1.4; }
+      .end-cg-legend { display: grid; gap: 4px; margin: 0 0 10px; font-size: 10.5px; line-height: 1.6; color: rgba(226,217,200,.55); }
+      .end-cg-legend b { display: inline-block; min-width: 8em; margin-right: 8px; font-weight: 400; color: rgba(232,201,138,.75); }
       @media (max-width: 640px) {
         .end-cg { aspect-ratio: 4 / 5; }
         .lx-final .end-cg { margin: -24px -22px 14px; }
@@ -3761,10 +3782,13 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .end-cx-badge { font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid rgba(216,184,119,.35); border-radius: 99px; color: rgba(242,223,178,.8); }
       .end-cx-item:not(.on) .end-cx-badge { opacity: .5; }
       .end-cx-item em { display: block; font-style: normal; font-size: 11.5px; line-height: 1.65; opacity: .66; }
+      .end-cx-verdict { display: block; margin-top: 5px; font-size: 11px; line-height: 1.6; color: rgba(242,223,178,.82); }
+      .end-cx-path { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.55; opacity: .5; }
       @media (max-width: 640px) {
         .end-cx-grid { grid-template-columns: 1fr; }
         .ev-ending-note { font-size: 11.5px; }
         .end-outlook .eo-row { font-size: 12px; }
+        .end-scene img { height: 96px; }
       }
 
       /* ---------------- F-05 · 首小时引导 ----------------

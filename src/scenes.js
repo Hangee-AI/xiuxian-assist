@@ -419,6 +419,43 @@ function markEndingCg(l, family) {
   (l.cgSeen || (l.cgSeen = {}))[`ending_${family}`] = 1;
 }
 
+/* W6-05：十二结局各配一张既有场景图做「尾景」，与四族 CG 叠用，不新增素材。
+   路径全部指向 public/assets/scenes/ 里已存在的 v3 图；缺图自摘，不留空框。 */
+const ENDING_SCENE_ART = {
+  tribulation: { img: './assets/scenes/tribulation-v3.jpg', oldImg: './assets/scenes/tribulation.jpg', label: '渡劫台' },
+  realm: { img: './assets/scenes/realm-v3.jpg', oldImg: './assets/pano/realm.jpg', label: '后山井口' },
+  plaza: { img: './assets/scenes/plaza-v3.jpg', oldImg: './assets/scenes/plaza.jpg', label: '宗门广场' },
+  gate: { img: './assets/scenes/gate-v3.jpg', oldImg: './assets/scenes/gate.jpg', label: '山门' },
+  alchemy: { img: './assets/scenes/alchemy-v3.jpg', oldImg: './assets/scenes/alchemy.jpg', label: '丹房' },
+  library: { img: './assets/scenes/library-v3.jpg', oldImg: './assets/pano/library.jpg', label: '藏经阁' },
+  forest: { img: './assets/scenes/forest-v3.jpg', oldImg: './assets/pano/forest.jpg', label: '后山' },
+  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg', label: '孤峰雷云' },
+  'keyart-a': { img: './assets/scenes/keyart-v3-a.jpg', label: '山外云海' },
+  'keyart-b': { img: './assets/scenes/keyart-v3-b.jpg', label: '灯下旧册' },
+};
+function endingSceneStrip(sceneId) {
+  const art = sceneId && ENDING_SCENE_ART[sceneId];
+  if (!art) return '';
+  const meta = sceneArtMeta(art);
+  const srcset = meta.thumbSet ? ` srcset="${meta.thumbSet}" sizes="(max-width: 640px) 92vw, 560px"` : '';
+  return `<figure class="end-scene" data-ending-scene="${attrEsc(sceneId)}">
+    <img src="${meta.thumb}?v=${ASSET_VER}"${srcset} alt="" loading="lazy" decoding="async" onerror="var f=this.closest('figure');if(f)f.remove();">
+    <figcaption>尾景 · ${attrEsc(art.label || '')}</figcaption>
+  </figure>`;
+}
+/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。 */
+function endingTaleHtml(e, compact = false) {
+  if (!e || !e.key) return '';
+  const parts = [];
+  if (e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
+  if (!compact) {
+    const strip = endingSceneStrip(e.scene);
+    if (strip) parts.push(strip);
+  }
+  if (e.epilogue) parts.push(`<div class="end-after"><b>后日谈</b><p>${attrEsc(e.epilogue)}</p></div>`);
+  return parts.length ? `<div class="end-tale">${parts.join('')}</div>` : '';
+}
+
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
 import {
   SAVE_KEY, SETTINGS_KEY, SESSION_KEY, SAVE_VERSION, SLOT_MAX, BACKUP_MAX, migrateSave,
@@ -2367,9 +2404,17 @@ function openCodex() {
       <span class="cg-end-badge">已见</span>
     </button>`;
   }).join('');
+  const familyLegend = `<div class="end-cg-legend">${ENDING_CG_KEYS.map((fam) => {
+    const names = life.ENDING_ORDER
+      .filter((k) => ENDING_FAMILY[k] === fam)
+      .map((k) => (life.ENDING_GUIDE[k] && life.ENDING_GUIDE[k].name) || k)
+      .join(' · ');
+    return `<span><b>${attrEsc(ENDING_CGS.families[fam].label)}</b>${attrEsc(names)}</span>`;
+  }).join('')}</div>`;
   const endingCgSection = `<div style="margin:6px 0 4px">
     <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">CG · 结局四族（已见 ${endSeenCount}/${ENDING_CG_KEYS.length}）</div>
     <div class="end-cg-grid">${endCells}</div>
+    ${familyLegend}
   </div>`;
   const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
   panelRoot.innerHTML = `<div class="panel wide">
@@ -5331,6 +5376,7 @@ function panelTribulation() {
     return `${endingBanner(failFam, true)}
       <div class="panel-title">渡劫台 · ${end.title}</div>
       <div class="end-lines">${end.lines.map((x) => `<p>${x}</p>`).join('')}</div>
+      ${endingTaleHtml(end, true)}
       <div class="panel-text" style="opacity:.55;margin-top:16px">雷落了。你还在，台上的灰也还在。这一世的劫，到这里就过去了——不会有人再问你第三遍。</div>
       <div class="tb-merit" style="margin-top:12px">道行 ${life.daoOf(state)} · 当年算出 ${(
       state.tribulation.rate * 100
@@ -7895,6 +7941,7 @@ function showDeparture() {
     <div class="end-sec" style="--d:0s">
     <div class="ev-body lx-card-body">${e.lines[0]}</div>
     ${e.lines.slice(1).map((x) => `<div class="panel-text" style="opacity:.72;margin-top:10px">${x}</div>`).join('')}</div>
+    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e)}</div>
     <div class="end-sec" style="--d:.1s"><div class="bio-line">${life.bioLine(state)}</div></div>
     ${endingCastBlock(state)}
     ${
@@ -8119,7 +8166,8 @@ function showDeath() {
     ${
       heir || ending
         ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">${heir ? '传' : ending.title}</div>
-            <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div></div>`
+            <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div>
+            ${endingTaleHtml(heir || ending)}</div>`
         : ''
     }
     ${!ending && (life.actOf(state).n < 4 || !l.story.seen.s13_truth)
@@ -9548,12 +9596,20 @@ function fateCodexSection() {
    数据只读 codex 已解锁的 endings 与 life.ENDING_GUIDE，不改百册旧册结构。 */
 function endingCodexSection() {
   const got = life.ENDING_ORDER.filter((k) => codex.unlocked(state, 'endings', k)).length;
+  const defs = {};
+  for (const it of codex.CATS.endings.items) defs[it.id] = it;
   const cards = life.ENDING_ORDER.map((key) => {
     const g = life.ENDING_GUIDE[key] || { name: key, path: '' };
+    const it = defs[key] || {};
+    const tale = life.ENDING_TALES && life.ENDING_TALES[key];
+    const verdict = tale && tale.verdicts && tale.verdicts[0];
     const seen = codex.unlocked(state, 'endings', key);
+    const hint = it.hint || g.path || '';
     return `<div class="end-cx-item${seen ? ' on' : ''}">
       <div class="end-cx-head"><b>${fateEsc(g.name)}</b><span class="end-cx-badge">${seen ? '已见' : '未见'}</span></div>
-      <em>${seen ? fateEsc(g.path) : `线索：${fateEsc(g.path)}`}</em>
+      <em>${seen ? fateEsc(it.desc || g.path) : `线索：${fateEsc(hint)}`}</em>
+      ${seen && verdict ? `<span class="end-cx-verdict">判词：${fateEsc(verdict)}</span>` : ''}
+      ${seen ? `<span class="end-cx-path">达成：${fateEsc(hint)}</span>` : ''}
     </div>`;
   }).join('');
   return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>

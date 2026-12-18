@@ -8149,6 +8149,133 @@ export function endingOf(state, ok) {
   // G-05 命格：在结局判词后面留一句这一世命格的落款
   const fateLine = fates.endingLine(state);
   if (fateLine) r.lines = [...r.lines, fateLine];
+  return attachEndingTale(state, r);
+}
+
+/* 十二结局的判词与尾声（S-06 §3 定稿；判词按年份三选一，旧 4 行判词不动）。
+   scene 指向既有场景图，呈现层拼尾景；不改任何结局判定条件。 */
+export const ENDING_TALES = {
+  stele: {
+    scene: 'tribulation', sceneName: '渡劫台',
+    verdicts: [
+      '雷散了。碑上添了一行，刻得比上面那六行都深。',
+      '后来有人来拓字，拓到最下面一行，纸总是先破。',
+      '你走的那年，山门的石阶换了新的。碑没换。',
+    ],
+    epilogue: '碑立了三年，有人来拓字。拓到第七行，纸破了，那人把破的那张也带走了。',
+  },
+  return: {
+    scene: 'realm', sceneName: '后山井口',
+    verdicts: [
+      '剑插在井口，道行一滴一滴倒回去。井水漫上来，是温的。',
+      '第二年开春，广场的石缝里长草，扫地的老人没扫那一块。',
+      '你没有飞升，山也没有枯。这笔账，两边都不记。',
+    ],
+    epilogue: '井口后来压了一块青石。水从石缝里漫出来，没人去堵。山门照旧收人，每年都有人问起井底下的事。',
+  },
+  push: {
+    scene: 'plaza', sceneName: '宗门广场',
+    verdicts: [
+      '台上站着赵阈。你在台下数到第七下，雷才停。',
+      '内门给了你一张桌子、一杆笔。笔尖是新的，你一直没削。',
+      '每年腊月你去烧纸，烧完就走。有一年你多站了一会儿。',
+    ],
+    epilogue: '内门那张桌子你坐了很多年。每年腊月烧完纸就下山，靴底沾着纸灰。赵阈的名字，后来没人再提。',
+  },
+  back: {
+    scene: 'gate', sceneName: '山门',
+    verdicts: [
+      '你下山走过一次。走到第三年，自己回来了。',
+      '扫帚还在墙角，只是换了个人拿。没人问你这些年去了哪。',
+      '碑上有你的名字。山门里有两个人，还记得你原来的样子。',
+    ],
+    epilogue: '你又扫了几年台阶。帚柄换了三根，山门换了两回人。下山那三年的事，你从没跟人说过。',
+  },
+  nameless: {
+    scene: 'alchemy', sceneName: '丹房',
+    verdicts: [
+      '雷散了。你不知道自己为什么还站着。',
+      '碑上刻了你的名字，很小，在边上。刻完那人就走了。',
+      '一年三百炉丹。到死你也没弄清，另外那两百九十七炉填了什么。',
+    ],
+    epilogue: '你走后，丹房照旧一年开三百炉。名册边角那个小字，墨淡了，后来对账的人没认出来。',
+  },
+  thunder: {
+    scene: 'keyart-c', sceneName: '孤峰雷云',
+    verdicts: [
+      '雷落下来时，你想起的不是道，也不是剑。',
+      '你想起山门口那句「今年满了」。说这话的人，去年就不在了。',
+      '你写名字的时候手很稳。只是写得小了一点。',
+    ],
+    epilogue: '台上那块焦痕，第二年春天被雨冲淡了。山门照旧开门，今年满了，又收了三个。那一夜没人写进册子。',
+  },
+  out: {
+    scene: 'keyart-a', sceneName: '山外云海',
+    verdicts: [
+      '门里没有路，也没有光。你回头看了一眼：井、碑、墙角的扫帚。',
+      '都在，都没动。你迈过去，雾往两边让了让。',
+      '碑上没有你的名字。走出去的人，不算死在这座山上。',
+    ],
+    epilogue: '门在你身后合上。山还在原来的地方，云比里头低一些。你往前走，没有回头去数那些年。',
+  },
+  bound: {
+    scene: 'library', sceneName: '藏经阁',
+    verdicts: [
+      '雷散了。你站在台上，听见山下有人一笔一笔数你欠过谁。',
+      '碑上刻了你的名字，旁边留了一块空。空处不刻字，留给没还的账。',
+      '后来很多年，你每年腊月下山一趟。去了谁家，你不说。',
+    ],
+    epilogue: '碑上那块空，一直没刻。后来有个年轻人问起，守碑的说：等人的。等谁，他没说。每年腊月，你还是下山一趟。',
+  },
+  well: {
+    scene: 'forest', sceneName: '后山',
+    verdicts: [
+      '你没有再上台。井口的白气一年比一年低，你每年往石缝里塞一张纸。',
+      '山门换了三任掌门。名册上你那一页，一直空着。',
+      '有人问下面有什么。你说：有名字。他等你往下说，你没有。',
+    ],
+    epilogue: '井台上的纸被风翻过几回，你重新压好。名册换过三本，你那一页还是空的。井水一直没干。',
+  },
+  lamp: {
+    scene: 'keyart-b', sceneName: '灯下旧册',
+    verdicts: [
+      '守台老人走的那年，把火钳留给了你。柄被他握细了一圈。',
+      '你开始数纸。数到第七个名字，停下来，念了一遍。',
+      '后来上台的人不认识你。他们只知道台边有个烧纸的，纸不够自己带。',
+    ],
+    epilogue: '孤峰下的纸堆得比人高。你每天夜里点一盏，天亮前收灰。上台的人换了又换，没人问你叫什么。',
+  },
+  demon: {
+    scene: 'alchemy', sceneName: '丹房',
+    verdicts: [
+      '雷落到头顶三寸，拐了个弯。你听见云里有人「咦」了一声。',
+      '碑上刻了你的名字。刻字的人第二天病了，说不记得刻过。',
+      '山门没赶你走。只是从那年起，丹房的炉子夜里总自己响。',
+    ],
+    epilogue: '丹房的炉子后来又响过几夜。山门请人来修，拆开看，里头干干净净。你的名字留在碑上，像一道没干透的墨。',
+  },
+  heir: {
+    scene: 'forest', sceneName: '半亩药地',
+    verdicts: [
+      '你死在腊月。徒弟把你那半亩地翻了一遍，种上去年留下的药种。',
+      '名册上你那一页空着。徒弟在旁边添了一行：此人教过我握剑。',
+      '山门没给你立碑。后来有人在剑冢的石头上，看见你教过的那一式。',
+    ],
+    epilogue: '你走后，山门照旧点名。名册上你那一页空着，旁边添的那行字没人去擦。后来有人照着那行字，把没走完的路走了一段。',
+  },
+};
+
+/* 把这一世的判词 / 尾声 / 尾景挂到结局对象上；未知 key 原样返回，旧档不炸。 */
+function attachEndingTale(state, r) {
+  if (!r || !r.key) return r;
+  const t = ENDING_TALES[r.key];
+  if (!t) return r;
+  const l = ensure(state);
+  const vs = t.verdicts || [];
+  r.verdict = vs.length ? vs[Math.abs(Number(l.year) || 0) % vs.length] : '';
+  r.epilogue = t.epilogue || '';
+  r.scene = t.scene || '';
+  r.sceneName = t.sceneName || '';
   return r;
 }
 
@@ -8425,7 +8552,7 @@ export function heirEnding(state) {
   }
   const fateLine = fates.endingLine(state);
   if (fateLine) lines.push(fateLine);
-  return { key: 'heir', title: '传', lines };
+  return attachEndingTale(state, { key: 'heir', title: '传', lines });
 }
 
 /* 大限落定（T3）：结局在生命结束这一刻才结算。
@@ -8437,28 +8564,32 @@ export function deathEnding(state) {
   // 门后走出去：与 showDeath 的「出」同源，让 settleDeath / 模拟器也能统一结算这一类。
   if (l.story && l.story.flags && l.story.flags.departed) {
     const e = endingOf(state, true);
-    return { kind: 'ending', stepped: false, key: e.key, title: e.title, lines: e.lines };
+    return { kind: 'ending', stepped: false, key: e.key, title: e.title, lines: e.lines, verdict: e.verdict, epilogue: e.epilogue, scene: e.scene, sceneName: e.sceneName };
   }
   const trib = state.tribulation;
   const stepped = !!(trib || l.flags.tribStarted);
   if (trib) {
     const e = endingOf(state, !!trib.ok);
-    return { kind: 'ending', stepped: true, key: e.key, title: e.title, lines: e.lines };
+    return { kind: 'ending', stepped: true, key: e.key, title: e.title, lines: e.lines, verdict: e.verdict, epilogue: e.epilogue, scene: e.scene, sceneName: e.sceneName };
   }
   if (stepped) return { kind: 'unfinished', stepped: true, key: null, title: '', lines: [] };
   const h = heirEnding(state);
-  if (h) return { kind: 'heir', stepped: false, key: h.key, title: h.title, lines: h.lines };
+  if (h) return { kind: 'heir', stepped: false, key: h.key, title: h.title, lines: h.lines, verdict: h.verdict, epilogue: h.epilogue, scene: h.scene, sceneName: h.sceneName };
   return { kind: 'none', stepped: false, key: null, title: '', lines: [] };
 }
 
 /* 同一世只往图鉴记一次结局。旧档没有 endingRecorded：
-   若旧版本已在成功页记过，死亡时可能再补一条最终结局，见 REPORT_F-02「旧档兼容」。 */
+   若旧版本已在成功页记过，死亡时可能再补一条最终结局，见 REPORT_F-02「旧档兼容」。
+   旧档若旗标已置、百册里却查不到这一条（例如换了设备只导回主档 / 清过图鉴），
+   这里按同一条 key 自愈补记，避免「打了但图鉴没条目」。 */
 export function recordEnding(state, key) {
   const l = ensure(state);
-  if (!key || l.flags.endingRecorded) return false;
+  if (!key) return false;
+  const had = !!l.flags.endingRecorded;
+  if (had && codex.unlocked(state, 'endings', key)) return false;
   codex.record(state, 'endings', key);
   l.flags.endingRecorded = 1;
-  return true;
+  return !had;
 }
 
 /* 大限页与图鉴共用的一次结算。 */
