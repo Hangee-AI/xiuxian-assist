@@ -1,0 +1,4028 @@
+{
+  "label": "before",
+  "generatedAt": "2026-12-18T19:57:34.060279+00:00",
+  "dist": "/tmp/dist-before",
+  "thresholdPx": 44.0,
+  "viewport390": "390x844",
+  "states": {
+    "title": {
+      "screenshot": "screenshots/390-title.png",
+      "targets": [
+        {
+          "selector": ".title-legal button",
+          "rect": {
+            "x": 28,
+            "y": 666.2,
+            "w": 59,
+            "h": 40,
+            "right": 87,
+            "bottom": 706.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 57.5,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "left",
+              "x": 30,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "right",
+              "x": 85,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "top",
+              "x": 57.5,
+              "y": 668.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 57.5,
+              "y": 704.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 38,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 77,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 38,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            },
+            {
+              "name": "br",
+              "x": 77,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "title-legal-age",
+                "cls": "",
+                "text": "适龄提示 12+"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "9.5px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.48)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.48)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "title-legal-age",
+            "cls": "",
+            "text": "适龄提示 12+"
+          }
+        },
+        {
+          "selector": ".title-legal button",
+          "rect": {
+            "x": 96,
+            "y": 666.2,
+            "w": 59.3,
+            "h": 40,
+            "right": 155.3,
+            "bottom": 706.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 125.6,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "left",
+              "x": 98,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "right",
+              "x": 153.3,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "top",
+              "x": 125.6,
+              "y": 668.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 125.6,
+              "y": 704.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 106,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 145.3,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 106,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            },
+            {
+              "name": "br",
+              "x": 145.3,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "健康游戏忠告"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "9.5px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.48)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.48)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "健康游戏忠告"
+          }
+        },
+        {
+          "selector": ".title-legal button",
+          "rect": {
+            "x": 164.3,
+            "y": 666.2,
+            "w": 39.5,
+            "h": 40,
+            "right": 203.8,
+            "bottom": 706.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 184,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "left",
+              "x": 166.3,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "right",
+              "x": 201.8,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "top",
+              "x": 184,
+              "y": 668.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 184,
+              "y": 704.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 174.2,
+              "y": 676.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 193.9,
+              "y": 676.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 174.2,
+              "y": 696.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "br",
+              "x": 193.9,
+              "y": 696.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "用户协议"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "9.5px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.48)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.48)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "用户协议"
+          }
+        },
+        {
+          "selector": ".title-legal button",
+          "rect": {
+            "x": 212.8,
+            "y": 666.2,
+            "w": 39.5,
+            "h": 40,
+            "right": 252.3,
+            "bottom": 706.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 232.6,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "left",
+              "x": 214.8,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "right",
+              "x": 250.3,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "top",
+              "x": 232.6,
+              "y": 668.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 232.6,
+              "y": 704.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 222.7,
+              "y": 676.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 242.5,
+              "y": 676.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 222.7,
+              "y": 696.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "br",
+              "x": 242.5,
+              "y": 696.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "隐私政策"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "9.5px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.48)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.48)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "隐私政策"
+          }
+        },
+        {
+          "selector": ".title-legal button",
+          "rect": {
+            "x": 261.3,
+            "y": 666.2,
+            "w": 49.4,
+            "h": 40,
+            "right": 310.8,
+            "bottom": 706.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 286,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "left",
+              "x": 263.3,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "right",
+              "x": 308.8,
+              "y": 686.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "top",
+              "x": 286,
+              "y": 668.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 286,
+              "y": 704.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 271.3,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 300.8,
+              "y": 676.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 271.3,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "br",
+              "x": 300.8,
+              "y": 696.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "",
+                "text": "第三方授权"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "9.5px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.48)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.48)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "第三方授权"
+          }
+        },
+        {
+          "selector": ".hn-more",
+          "rect": {
+            "x": 290.4,
+            "y": 764,
+            "w": 36.6,
+            "h": 40,
+            "right": 327,
+            "bottom": 804
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 308.7,
+              "y": 784,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "left",
+              "x": 292.4,
+              "y": 784,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "right",
+              "x": 325,
+              "y": 784,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "top",
+              "x": 308.7,
+              "y": 766,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 308.7,
+              "y": 802,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 299.5,
+              "y": 773.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 317.8,
+              "y": 773.2,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 299.5,
+              "y": 794.8,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            },
+            {
+              "name": "br",
+              "x": 317.8,
+              "y": 794.8,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-more",
+                "text": "查看"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11px",
+            "fontWeight": "400",
+            "color": "rgba(232, 201, 138, 0.78)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(232, 201, 138, 0.78)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-more",
+            "text": "查看"
+          }
+        },
+        {
+          "selector": ".hn-close",
+          "rect": {
+            "x": 333,
+            "y": 764,
+            "w": 36,
+            "h": 36,
+            "right": 369,
+            "bottom": 800
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 351,
+              "y": 782,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "left",
+              "x": 335,
+              "y": 782,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "right",
+              "x": 367,
+              "y": 782,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "top",
+              "x": 351,
+              "y": 766,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 351,
+              "y": 798,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 342,
+              "y": 773,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 360,
+              "y": 773,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 342,
+              "y": 791,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            },
+            {
+              "name": "br",
+              "x": 360,
+              "y": 791,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "hn-close",
+                "text": "×"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "color": "rgba(232, 201, 138, 0.78)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(232, 201, 138, 0.78)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-close",
+            "text": "×"
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-title.png"
+    },
+    "title-settings": {
+      "screenshot": "screenshots/390-title-settings.png",
+      "targets": [
+        {
+          "selector": "#panel-root .legal-btn-row .btn",
+          "rect": {
+            "x": 33,
+            "y": 306.3,
+            "w": 70.3,
+            "h": 40,
+            "right": 103.3,
+            "bottom": 346.3
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 68.1,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "left",
+              "x": 35,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "right",
+              "x": 101.3,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "top",
+              "x": 68.1,
+              "y": 308.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 68.1,
+              "y": 344.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 43,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 93.3,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 43,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            },
+            {
+              "name": "br",
+              "x": 93.3,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "适龄 12+"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(141, 138, 131)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(141, 138, 131)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "适龄 12+"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-btn-row .btn",
+          "rect": {
+            "x": 109.3,
+            "y": 306.3,
+            "w": 69.7,
+            "h": 40,
+            "right": 178.9,
+            "bottom": 346.3
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 144.1,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "left",
+              "x": 111.3,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "right",
+              "x": 176.9,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "top",
+              "x": 144.1,
+              "y": 308.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 144.1,
+              "y": 344.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 119.3,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 168.9,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 119.3,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "br",
+              "x": 168.9,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "健康忠告"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(141, 138, 131)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(141, 138, 131)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "健康忠告"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-btn-row .btn",
+          "rect": {
+            "x": 184.9,
+            "y": 306.3,
+            "w": 69.7,
+            "h": 40,
+            "right": 254.6,
+            "bottom": 346.3
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 219.8,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "left",
+              "x": 186.9,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "right",
+              "x": 252.6,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "top",
+              "x": 219.8,
+              "y": 308.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 219.8,
+              "y": 344.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 194.9,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 244.6,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 194.9,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "br",
+              "x": 244.6,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "用户协议"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(141, 138, 131)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(141, 138, 131)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "用户协议"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-btn-row .btn",
+          "rect": {
+            "x": 260.6,
+            "y": 306.3,
+            "w": 69.7,
+            "h": 40,
+            "right": 330.3,
+            "bottom": 346.3
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 295.5,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "left",
+              "x": 262.6,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "right",
+              "x": 328.3,
+              "y": 326.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "top",
+              "x": 295.5,
+              "y": 308.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 295.5,
+              "y": 344.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 270.6,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 320.3,
+              "y": 316.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 270.6,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "br",
+              "x": 320.3,
+              "y": 336.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "隐私政策"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(141, 138, 131)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(141, 138, 131)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "隐私政策"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-btn-row .btn",
+          "rect": {
+            "x": 33,
+            "y": 352.3,
+            "w": 82.1,
+            "h": 40,
+            "right": 115.1,
+            "bottom": 392.3
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 74.1,
+              "y": 372.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "left",
+              "x": 35,
+              "y": 372.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "right",
+              "x": 113.1,
+              "y": 372.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "top",
+              "x": 74.1,
+              "y": 354.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 74.1,
+              "y": 390.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 43,
+              "y": 362.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 105.1,
+              "y": 362.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 43,
+              "y": 382.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "br",
+              "x": 105.1,
+              "y": 382.3,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "btn ghost",
+                "text": "第三方授权"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(141, 138, 131)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(141, 138, 131)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "第三方授权"
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-title-settings.png"
+    },
+    "title-legal": {
+      "screenshot": "screenshots/390-title-legal.png",
+      "targets": [
+        {
+          "selector": "#panel-root .legal-tab",
+          "rect": {
+            "x": 33,
+            "y": 253.6,
+            "w": 75.8,
+            "h": 40,
+            "right": 108.8,
+            "bottom": 293.6
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 70.9,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "left",
+              "x": 35,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "right",
+              "x": 106.8,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "top",
+              "x": 70.9,
+              "y": 255.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 70.9,
+              "y": 291.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 43,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 98.8,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 43,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            },
+            {
+              "name": "br",
+              "x": 98.8,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab on",
+                "text": "适龄提示"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgb(247, 227, 182)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(247, 227, 182)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab on",
+            "text": "适龄提示"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-tab",
+          "rect": {
+            "x": 112.8,
+            "y": 253.6,
+            "w": 75.8,
+            "h": 40,
+            "right": 188.5,
+            "bottom": 293.6
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 150.6,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "left",
+              "x": 114.8,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "right",
+              "x": 186.5,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "top",
+              "x": 150.6,
+              "y": 255.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 150.6,
+              "y": 291.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 122.8,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 178.5,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 122.8,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            },
+            {
+              "name": "br",
+              "x": 178.5,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "健康忠告"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.55)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.55)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "健康忠告"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-tab",
+          "rect": {
+            "x": 192.5,
+            "y": 253.6,
+            "w": 75.8,
+            "h": 40,
+            "right": 268.3,
+            "bottom": 293.6
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 230.4,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "left",
+              "x": 194.5,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "right",
+              "x": 266.3,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "top",
+              "x": 230.4,
+              "y": 255.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 230.4,
+              "y": 291.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 202.5,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 258.3,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 202.5,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            },
+            {
+              "name": "br",
+              "x": 258.3,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "用户协议"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.55)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.55)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "用户协议"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-tab",
+          "rect": {
+            "x": 272.3,
+            "y": 253.6,
+            "w": 75.8,
+            "h": 40,
+            "right": 348.1,
+            "bottom": 293.6
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 310.2,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "left",
+              "x": 274.3,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "right",
+              "x": 346.1,
+              "y": 273.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "top",
+              "x": 310.2,
+              "y": 255.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 310.2,
+              "y": 291.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 282.3,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 338.1,
+              "y": 263.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 282.3,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            },
+            {
+              "name": "br",
+              "x": 338.1,
+              "y": 283.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "隐私政策"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.55)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.55)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "隐私政策"
+          }
+        },
+        {
+          "selector": "#panel-root .legal-tab",
+          "rect": {
+            "x": 33,
+            "y": 297.6,
+            "w": 89.2,
+            "h": 40,
+            "right": 122.2,
+            "bottom": 337.6
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 77.6,
+              "y": 317.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "left",
+              "x": 35,
+              "y": 317.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "right",
+              "x": 120.2,
+              "y": 317.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "top",
+              "x": 77.6,
+              "y": 299.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 77.6,
+              "y": 335.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 43,
+              "y": 307.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 112.2,
+              "y": 307.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 43,
+              "y": 327.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            },
+            {
+              "name": "br",
+              "x": 112.2,
+              "y": 327.6,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "",
+                "cls": "legal-tab",
+                "text": "第三方授权"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgba(217, 211, 198, 0.55)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(217, 211, 198, 0.55)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "第三方授权"
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-title-legal.png"
+    },
+    "scenes-initial": {
+      "screenshot": "screenshots/390-scenes-initial.png",
+      "targets": [
+        {
+          "selector": "#hg-x",
+          "rect": {
+            "x": 339,
+            "y": 614.7,
+            "w": 28,
+            "h": 28,
+            "right": 367,
+            "bottom": 642.7
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 353,
+              "y": 628.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "left",
+              "x": 341,
+              "y": 628.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "right",
+              "x": 365,
+              "y": 628.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "top",
+              "x": 353,
+              "y": 616.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 353,
+              "y": 640.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 346,
+              "y": 621.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 360,
+              "y": 621.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 346,
+              "y": 635.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            },
+            {
+              "name": "br",
+              "x": 360,
+              "y": 635.7,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-x",
+                "cls": "hg-x",
+                "text": "×"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "color": "rgba(232, 201, 138, 0.7)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(232, 201, 138, 0.7)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "hg-x",
+            "cls": "hg-x",
+            "text": "×"
+          }
+        },
+        {
+          "selector": "#hg-ok",
+          "rect": {
+            "x": 299,
+            "y": 697,
+            "w": 68,
+            "h": 36,
+            "right": 367,
+            "bottom": 733
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 333,
+              "y": 715,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "left",
+              "x": 301,
+              "y": 715,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "right",
+              "x": 365,
+              "y": 715,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "top",
+              "x": 333,
+              "y": 699,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 333,
+              "y": 731,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 308,
+              "y": 706,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 358,
+              "y": 706,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 308,
+              "y": 724,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            },
+            {
+              "name": "br",
+              "x": 358,
+              "y": 724,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "hg-ok",
+                "cls": "hg-ok",
+                "text": "知道了"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgb(232, 201, 138)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(232, 201, 138)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "hg-ok",
+            "cls": "hg-ok",
+            "text": "知道了"
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-scenes-initial.png"
+    },
+    "scenes-identity": {
+      "screenshot": "screenshots/390-scenes-identity.png",
+      "targets": [
+        {
+          "selector": "#fr-name",
+          "rect": {
+            "x": 117.6,
+            "y": 447.2,
+            "w": 190,
+            "h": 40,
+            "right": 307.6,
+            "bottom": 487.2
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 212.6,
+              "y": 467.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "left",
+              "x": 119.6,
+              "y": 467.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "right",
+              "x": 305.6,
+              "y": 467.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "top",
+              "x": 212.6,
+              "y": 449.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 212.6,
+              "y": 485.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "tl",
+              "x": 127.6,
+              "y": 457.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "tr",
+              "x": 297.6,
+              "y": 457.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "bl",
+              "x": 127.6,
+              "y": 477.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            },
+            {
+              "name": "br",
+              "x": 297.6,
+              "y": 477.2,
+              "ok": true,
+              "hit": {
+                "tag": "INPUT",
+                "id": "fr-name",
+                "cls": "",
+                "text": ""
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "color": "rgb(240, 224, 190)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(240, 224, 190)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "INPUT",
+            "id": "fr-name",
+            "cls": "",
+            "text": ""
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-scenes-identity.png"
+    },
+    "petal2d": {
+      "screenshot": "screenshots/390-petal2d.png",
+      "targets": [
+        {
+          "selector": "#btn-start",
+          "rect": {
+            "x": 25.6,
+            "y": 417,
+            "w": 49.8,
+            "h": 14,
+            "right": 75.4,
+            "bottom": 431
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 50.5,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "left",
+              "x": 27.6,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "right",
+              "x": 73.4,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "top",
+              "x": 50.5,
+              "y": 419,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 50.5,
+              "y": 429,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 29.1,
+              "y": 420.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 71.9,
+              "y": 420.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 29.1,
+              "y": 427.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            },
+            {
+              "name": "br",
+              "x": 71.9,
+              "y": 427.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-start",
+                "cls": "btn solid",
+                "text": "御风一趟 九十息"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "13.5px",
+            "fontWeight": "600",
+            "color": "rgb(32, 26, 16)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(32, 26, 16)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "btn-start",
+            "cls": "btn solid",
+            "text": "御风一趟 九十息"
+          }
+        },
+        {
+          "selector": "#btn-calm",
+          "rect": {
+            "x": 79,
+            "y": 417,
+            "w": 47.7,
+            "h": 14,
+            "right": 126.7,
+            "bottom": 431
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 102.8,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "left",
+              "x": 81,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "right",
+              "x": 124.7,
+              "y": 424,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "top",
+              "x": 102.8,
+              "y": 419,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 102.8,
+              "y": 429,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 82.5,
+              "y": 420.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 123.2,
+              "y": 420.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 82.5,
+              "y": 427.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            },
+            {
+              "name": "br",
+              "x": 123.2,
+              "y": 427.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-calm",
+                "cls": "btn ghost",
+                "text": "闲飞 · 不记账"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "13.5px",
+            "fontWeight": "400",
+            "color": "rgb(246, 231, 196)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(246, 231, 196)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "btn-calm",
+            "cls": "btn ghost",
+            "text": "闲飞 · 不记账"
+          }
+        },
+        {
+          "selector": "#btn-journal-start",
+          "rect": {
+            "x": 25.6,
+            "y": 437.1,
+            "w": 21.1,
+            "h": 13.4,
+            "right": 46.7,
+            "bottom": 450.5
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 36.1,
+              "y": 443.8,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "left",
+              "x": 27.6,
+              "y": 443.8,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "right",
+              "x": 44.7,
+              "y": 443.8,
+              "ok": true,
+              "hit": {
+                "tag": "SPAN",
+                "id": "start-eggs",
+                "cls": "",
+                "text": "0/6"
+              }
+            },
+            {
+              "name": "top",
+              "x": 36.1,
+              "y": 439.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 36.1,
+              "y": 448.5,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 28.9,
+              "y": 440.4,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 43.3,
+              "y": 440.4,
+              "ok": true,
+              "hit": {
+                "tag": "SPAN",
+                "id": "start-eggs",
+                "cls": "",
+                "text": "0/6"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 28.9,
+              "y": 447.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            },
+            {
+              "name": "br",
+              "x": 43.3,
+              "y": 447.1,
+              "ok": true,
+              "hit": {
+                "tag": "BUTTON",
+                "id": "btn-journal-start",
+                "cls": "quiet",
+                "text": "见闻录 0/6"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "color": "rgba(232, 201, 138, 0.82)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgba(232, 201, 138, 0.82)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "BUTTON",
+            "id": "btn-journal-start",
+            "cls": "quiet",
+            "text": "见闻录 0/6"
+          }
+        }
+      ],
+      "overlaps": [],
+      "shot1440": "screenshots/1440-petal2d.png"
+    },
+    "walk": {
+      "screenshot": "screenshots/390-walk.png",
+      "targets": [
+        {
+          "selector": "#slow a",
+          "rect": {
+            "x": 265,
+            "y": 776.4,
+            "w": 36.3,
+            "h": 13,
+            "right": 301.3,
+            "bottom": 789.4
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 283.2,
+              "y": 782.9,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            },
+            {
+              "name": "left",
+              "x": 267,
+              "y": 782.9,
+              "ok": false,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "right",
+              "x": 299.3,
+              "y": 782.9,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            },
+            {
+              "name": "top",
+              "x": 283.2,
+              "y": 778.4,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 283.2,
+              "y": 787.4,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 268.3,
+              "y": 779.7,
+              "ok": false,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 298.1,
+              "y": 779.7,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 268.3,
+              "y": 786.2,
+              "ok": false,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "br",
+              "x": 298.1,
+              "y": 786.2,
+              "ok": false,
+              "hit": {
+                "tag": "DIV",
+                "id": "fallback",
+                "cls": "",
+                "text": "3DGS 加载失败：The compressed"
+              }
+            }
+          ],
+          "allProbeHit": false,
+          "visual": {
+            "fontSize": "11px",
+            "fontWeight": "400",
+            "color": "rgb(232, 201, 138)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(232, 201, 138)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "高清版"
+          }
+        },
+        {
+          "selector": "#fallback a",
+          "rect": {
+            "x": 187,
+            "y": 773,
+            "w": 84,
+            "h": 17,
+            "right": 271,
+            "bottom": 790
+          },
+          "pass44": false,
+          "probes": [
+            {
+              "name": "center",
+              "x": 229,
+              "y": 781.5,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "left",
+              "x": 189,
+              "y": 781.5,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "right",
+              "x": 269,
+              "y": 781.5,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "top",
+              "x": 229,
+              "y": 775,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "bottom",
+              "x": 229,
+              "y": 788,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "tl",
+              "x": 191.3,
+              "y": 777.3,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "tr",
+              "x": 266.8,
+              "y": 777.3,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "bl",
+              "x": 191.3,
+              "y": 785.8,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            },
+            {
+              "name": "br",
+              "x": 266.8,
+              "y": 785.8,
+              "ok": true,
+              "hit": {
+                "tag": "A",
+                "id": "",
+                "cls": "",
+                "text": "打开静态全景版"
+              }
+            }
+          ],
+          "allProbeHit": true,
+          "visual": {
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "color": "rgb(158, 158, 255)",
+            "beforeContent": "none",
+            "beforeHeight": "auto",
+            "beforeWidth": "auto",
+            "beforeBorderColor": "rgb(158, 158, 255)",
+            "beforeBackground": "rgba(0, 0, 0, 0)"
+          },
+          "desc": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "打开静态全景版"
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "target": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "高清版"
+          },
+          "other": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "打开静态全景版"
+          },
+          "overlapW": 6,
+          "overlapH": 13,
+          "area": 78
+        },
+        {
+          "target": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "打开静态全景版"
+          },
+          "other": {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "高清版"
+          },
+          "overlapW": 6,
+          "overlapH": 13,
+          "area": 78
+        }
+      ],
+      "shot1440": "screenshots/1440-walk.png"
+    }
+  },
+  "summary": {
+    "targets": 25,
+    "pass44": 0,
+    "fail44": 25,
+    "probeAllOk": 24,
+    "probeFail": 1,
+    "overlapPairs": 2
+  },
+  "smallTargets": [
+    {
+      "state": "title",
+      "selector": ".title-legal button",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "title-legal-age",
+        "cls": "",
+        "text": "适龄提示 12+"
+      },
+      "rect": {
+        "x": 28,
+        "y": 666.2,
+        "w": 59,
+        "h": 40,
+        "right": 87,
+        "bottom": 706.2
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".title-legal button",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "text": "健康游戏忠告"
+      },
+      "rect": {
+        "x": 96,
+        "y": 666.2,
+        "w": 59.3,
+        "h": 40,
+        "right": 155.3,
+        "bottom": 706.2
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".title-legal button",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "text": "用户协议"
+      },
+      "rect": {
+        "x": 164.3,
+        "y": 666.2,
+        "w": 39.5,
+        "h": 40,
+        "right": 203.8,
+        "bottom": 706.2
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".title-legal button",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "text": "隐私政策"
+      },
+      "rect": {
+        "x": 212.8,
+        "y": 666.2,
+        "w": 39.5,
+        "h": 40,
+        "right": 252.3,
+        "bottom": 706.2
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".title-legal button",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "text": "第三方授权"
+      },
+      "rect": {
+        "x": 261.3,
+        "y": 666.2,
+        "w": 49.4,
+        "h": 40,
+        "right": 310.8,
+        "bottom": 706.2
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".hn-more",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "hn-more",
+        "text": "查看"
+      },
+      "rect": {
+        "x": 290.4,
+        "y": 764,
+        "w": 36.6,
+        "h": 40,
+        "right": 327,
+        "bottom": 804
+      }
+    },
+    {
+      "state": "title",
+      "selector": ".hn-close",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "hn-close",
+        "text": "×"
+      },
+      "rect": {
+        "x": 333,
+        "y": 764,
+        "w": 36,
+        "h": 36,
+        "right": 369,
+        "bottom": 800
+      }
+    },
+    {
+      "state": "title-settings",
+      "selector": "#panel-root .legal-btn-row .btn",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn ghost",
+        "text": "适龄 12+"
+      },
+      "rect": {
+        "x": 33,
+        "y": 306.3,
+        "w": 70.3,
+        "h": 40,
+        "right": 103.3,
+        "bottom": 346.3
+      }
+    },
+    {
+      "state": "title-settings",
+      "selector": "#panel-root .legal-btn-row .btn",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn ghost",
+        "text": "健康忠告"
+      },
+      "rect": {
+        "x": 109.3,
+        "y": 306.3,
+        "w": 69.7,
+        "h": 40,
+        "right": 178.9,
+        "bottom": 346.3
+      }
+    },
+    {
+      "state": "title-settings",
+      "selector": "#panel-root .legal-btn-row .btn",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn ghost",
+        "text": "用户协议"
+      },
+      "rect": {
+        "x": 184.9,
+        "y": 306.3,
+        "w": 69.7,
+        "h": 40,
+        "right": 254.6,
+        "bottom": 346.3
+      }
+    },
+    {
+      "state": "title-settings",
+      "selector": "#panel-root .legal-btn-row .btn",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn ghost",
+        "text": "隐私政策"
+      },
+      "rect": {
+        "x": 260.6,
+        "y": 306.3,
+        "w": 69.7,
+        "h": 40,
+        "right": 330.3,
+        "bottom": 346.3
+      }
+    },
+    {
+      "state": "title-settings",
+      "selector": "#panel-root .legal-btn-row .btn",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn ghost",
+        "text": "第三方授权"
+      },
+      "rect": {
+        "x": 33,
+        "y": 352.3,
+        "w": 82.1,
+        "h": 40,
+        "right": 115.1,
+        "bottom": 392.3
+      }
+    },
+    {
+      "state": "title-legal",
+      "selector": "#panel-root .legal-tab",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "legal-tab on",
+        "text": "适龄提示"
+      },
+      "rect": {
+        "x": 33,
+        "y": 253.6,
+        "w": 75.8,
+        "h": 40,
+        "right": 108.8,
+        "bottom": 293.6
+      }
+    },
+    {
+      "state": "title-legal",
+      "selector": "#panel-root .legal-tab",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "legal-tab",
+        "text": "健康忠告"
+      },
+      "rect": {
+        "x": 112.8,
+        "y": 253.6,
+        "w": 75.8,
+        "h": 40,
+        "right": 188.5,
+        "bottom": 293.6
+      }
+    },
+    {
+      "state": "title-legal",
+      "selector": "#panel-root .legal-tab",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "legal-tab",
+        "text": "用户协议"
+      },
+      "rect": {
+        "x": 192.5,
+        "y": 253.6,
+        "w": 75.8,
+        "h": 40,
+        "right": 268.3,
+        "bottom": 293.6
+      }
+    },
+    {
+      "state": "title-legal",
+      "selector": "#panel-root .legal-tab",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "legal-tab",
+        "text": "隐私政策"
+      },
+      "rect": {
+        "x": 272.3,
+        "y": 253.6,
+        "w": 75.8,
+        "h": 40,
+        "right": 348.1,
+        "bottom": 293.6
+      }
+    },
+    {
+      "state": "title-legal",
+      "selector": "#panel-root .legal-tab",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "legal-tab",
+        "text": "第三方授权"
+      },
+      "rect": {
+        "x": 33,
+        "y": 297.6,
+        "w": 89.2,
+        "h": 40,
+        "right": 122.2,
+        "bottom": 337.6
+      }
+    },
+    {
+      "state": "scenes-initial",
+      "selector": "#hg-x",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "hg-x",
+        "cls": "hg-x",
+        "text": "×"
+      },
+      "rect": {
+        "x": 339,
+        "y": 614.7,
+        "w": 28,
+        "h": 28,
+        "right": 367,
+        "bottom": 642.7
+      }
+    },
+    {
+      "state": "scenes-initial",
+      "selector": "#hg-ok",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "hg-ok",
+        "cls": "hg-ok",
+        "text": "知道了"
+      },
+      "rect": {
+        "x": 299,
+        "y": 697,
+        "w": 68,
+        "h": 36,
+        "right": 367,
+        "bottom": 733
+      }
+    },
+    {
+      "state": "scenes-identity",
+      "selector": "#fr-name",
+      "desc": {
+        "tag": "INPUT",
+        "id": "fr-name",
+        "cls": "",
+        "text": ""
+      },
+      "rect": {
+        "x": 117.6,
+        "y": 447.2,
+        "w": 190,
+        "h": 40,
+        "right": 307.6,
+        "bottom": 487.2
+      }
+    },
+    {
+      "state": "petal2d",
+      "selector": "#btn-start",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "btn-start",
+        "cls": "btn solid",
+        "text": "御风一趟 九十息"
+      },
+      "rect": {
+        "x": 25.6,
+        "y": 417,
+        "w": 49.8,
+        "h": 14,
+        "right": 75.4,
+        "bottom": 431
+      }
+    },
+    {
+      "state": "petal2d",
+      "selector": "#btn-calm",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "btn-calm",
+        "cls": "btn ghost",
+        "text": "闲飞 · 不记账"
+      },
+      "rect": {
+        "x": 79,
+        "y": 417,
+        "w": 47.7,
+        "h": 14,
+        "right": 126.7,
+        "bottom": 431
+      }
+    },
+    {
+      "state": "petal2d",
+      "selector": "#btn-journal-start",
+      "desc": {
+        "tag": "BUTTON",
+        "id": "btn-journal-start",
+        "cls": "quiet",
+        "text": "见闻录 0/6"
+      },
+      "rect": {
+        "x": 25.6,
+        "y": 437.1,
+        "w": 21.1,
+        "h": 13.4,
+        "right": 46.7,
+        "bottom": 450.5
+      }
+    },
+    {
+      "state": "walk",
+      "selector": "#slow a",
+      "desc": {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "text": "高清版"
+      },
+      "rect": {
+        "x": 265,
+        "y": 776.4,
+        "w": 36.3,
+        "h": 13,
+        "right": 301.3,
+        "bottom": 789.4
+      }
+    },
+    {
+      "state": "walk",
+      "selector": "#fallback a",
+      "desc": {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "text": "打开静态全景版"
+      },
+      "rect": {
+        "x": 187,
+        "y": 773,
+        "w": 84,
+        "h": 17,
+        "right": 271,
+        "bottom": 790
+      }
+    }
+  ]
+}
