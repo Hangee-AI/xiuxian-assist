@@ -117,4 +117,6 @@ node scripts/test-breaking-cine.mjs      # 135 PASS / 0 FAIL
 ## 8. 交付与推送状态
 
 - 本地交付分支：`deliver/W7-C5`（基于 `lingxu/integration @ d769fbb`）；交付内容：`deliver/W7-C5/`（报告副本 + manifest + 证据 JSON/脚本副本）。
-- push 状态：见下条回填（首次提交后回填远端 hash）。
+- 主提交：`47bfb4b0115f464e24756d152bb5162e5fff47cd`（`feat(W7-C5): 声音走查 15 触点 + 修复斗法收场/制符音 + 同步音频口径文档`）。
+- push 状态：**已推送成功** `refs/heads/deliver/W7-C5` → `https://github.com/Hangee-AI/xiuxian-assist.git`（`* [new branch] deliver/W7-C5 -> deliver/W7-C5`，exit 0）；未 push `integration` / `main`；未 force；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`），未写入任何文件/报告/`.git/config`/日志。
+- 远端交付分支：`origin/deliver/W7-C5` @ `47bfb4b0115f464e24756d152bb5162e5fff47cd`（本回填提交后为新的 `deliver/W7-C5` HEAD；非 force）。
