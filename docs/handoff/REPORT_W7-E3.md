@@ -244,4 +244,4 @@ $ node scripts/metrics-content.mjs --gate --json=/tmp/metrics-e3.json --md=/tmp/
 
 - 交付分支：`deliver/W7-E3`（基于 `lingxu/integration @ b00c2f2`；不推 integration/main、不 force）
 - 证据目录：`docs/review/w7/E3/`
-- 推送后 ls-remote hash：见交付回执（本报告随分支提交）
+- 首推提交：`2d53ae0b6232efd09c121f223fc525cccec0b42c`（`git ls-remote origin refs/heads/deliver/W7-E3` 已核对；本报告回填 hash 后另有一条快进提交，最终 HEAD 以 ls-remote 为准）
