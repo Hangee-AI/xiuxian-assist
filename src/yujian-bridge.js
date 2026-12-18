@@ -5,6 +5,8 @@
  * 纯函数 + 可注入 storage，Node 测试无需 DOM。
  */
 
+import { YUJIAN_DUELS } from './yujian/duel.js';
+
 export const YUJIAN_KEY = 'lingxu.yujian.v1';
 
 /* 与 src/yujian/world.js 的 INSIGHT_DEFS 一一对应（顺序即见闻册顺序）。 */
@@ -17,7 +19,12 @@ export const YUJIAN_INSIGHTS = [
   { id: 'heart_tower', label: '心渊塔', zone: 'backhill' },
 ];
 
-export const YUJIAN_LABELS = Object.fromEntries(YUJIAN_INSIGHTS.map((d) => [d.id, d.label]));
+/* W7-D2：三区斗法见闻（与 6 条探索见闻分开记，主册仍 6 条；胜利首次 +灵石）。 */
+export const YUJIAN_DUEL_INSIGHTS = YUJIAN_DUELS.map((d) => ({
+  id: d.insightId, label: d.insightLabel, zone: d.zone, lingshi: d.lingshi,
+}));
+
+export const YUJIAN_LABELS = Object.fromEntries([...YUJIAN_INSIGHTS, ...YUJIAN_DUEL_INSIGHTS].map((d) => [d.id, d.label]));
 
 export const YUJIAN_ROUTE_NAMES = {
   gate: '山门 · 云阶',
@@ -42,12 +49,18 @@ export function normalizeYujianSave(raw) {
     landing: null,
     claimed: '',
     claimedSeen: {},
+    duelSeen: {},
     trips: 0,
   };
   if (!isObj(raw)) return out;
   if (isObj(raw.seen)) {
     for (const [k, v] of Object.entries(raw.seen)) {
       if (!SAFE_SKIP.has(k) && v) out.seen[k] = true;
+    }
+  }
+  if (isObj(raw.duelSeen)) {
+    for (const [k, v] of Object.entries(raw.duelSeen)) {
+      if (!SAFE_SKIP.has(k) && v) out.duelSeen[k] = true;
     }
   }
   out.cgShown = !!raw.cgShown;
@@ -62,6 +75,7 @@ export function normalizeYujianSave(raw) {
       seen: Array.isArray(raw.landing.seen) ? raw.landing.seen.filter((x) => typeof x === 'string') : [],
       routes: Array.isArray(raw.landing.routes) ? raw.landing.routes.filter((x) => typeof x === 'string') : [],
       broken: Math.max(0, Math.round(Number(raw.landing.broken) || 0)),
+      duel: Array.isArray(raw.landing.duel) ? raw.landing.duel.filter((x) => typeof x === 'string') : [],
     };
   }
   out.claimed = typeof raw.claimed === 'string' ? raw.claimed : '';
@@ -98,6 +112,11 @@ export function yujianSeenList(save) {
   return YUJIAN_INSIGHTS.filter((d) => s.seen[d.id]).map((d) => d.id);
 }
 
+export function yujianDuelSeenList(save) {
+  const s = normalizeYujianSave(save);
+  return YUJIAN_DUEL_INSIGHTS.filter((d) => s.duelSeen[d.id]).map((d) => d.id);
+}
+
 export function yujianProgress(save) {
   const s = normalizeYujianSave(save);
   const seen = yujianSeenList(s);
@@ -124,6 +143,7 @@ export function markYujianLanding(save, meta = {}) {
     seen: yujianSeenList(out),
     routes: (Array.isArray(meta.routes) ? meta.routes : out.routes).filter((x) => typeof x === 'string').slice(0, 8),
     broken: Math.max(0, Math.round(Number(meta.broken) || 0)),
+    duel: yujianDuelSeenList(out),
   };
   out.trips = (out.trips || 0) + 1;
   out.cgShown = true;
@@ -138,6 +158,13 @@ export function computeYujianClaim(save) {
   const allSeen = yujianSeenList(s);
   const fresh = allSeen.filter((id) => !s.claimedSeen[id]);
   const n = fresh.length;
+  const duelLanding = Array.isArray(s.landing.duel) ? s.landing.duel : [];
+  const duelFresh = YUJIAN_DUEL_INSIGHTS
+    .filter((d) => duelLanding.includes(d.id) && !s.claimedSeen[d.id])
+    .map((d) => d.id);
+  const duelLingshi = YUJIAN_DUEL_INSIGHTS
+    .filter((d) => duelFresh.includes(d.id))
+    .reduce((sum, d) => sum + d.lingshi, 0);
   return {
     id: s.landing.id,
     fresh,
@@ -148,6 +175,8 @@ export function computeYujianClaim(save) {
     lingshi: n * 2,
     merit: Math.min(6, n),
     wu: n >= 3 ? 1 : 0,
+    duelFresh,
+    duelLingshi,
   };
 }
 
@@ -155,7 +184,7 @@ export function commitYujianClaim(save, claim) {
   const out = normalizeYujianSave(save);
   if (!claim || !claim.id) return out;
   out.claimed = claim.id;
-  for (const id of claim.fresh || []) {
+  for (const id of [...(claim.fresh || []), ...(claim.duelFresh || [])]) {
     if (!SAFE_SKIP.has(id)) out.claimedSeen[id] = true;
   }
   return out;
