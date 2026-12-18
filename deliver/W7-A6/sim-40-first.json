@@ -1,0 +1,2094 @@
+{
+  "tool": "sim-first-hour.mjs",
+  "runs": 40,
+  "policy": "first",
+  "window": {
+    "from": 16,
+    "to": 22
+  },
+  "beats": {
+    "echo": {
+      "name": "回响/旧事",
+      "hit": 40,
+      "rate": 100,
+      "first": "20–20",
+      "median": 20,
+      "guided": 40,
+      "natural": 0,
+      "fallback": 0,
+      "via": [
+        "echo_bond2_19",
+        "echo_omen2_18",
+        "echo_omen_18",
+        "echo_bond3_19",
+        "echo_bond2_17",
+        "echo_bond3_17",
+        "echo_omen3_18",
+        "echo_bond_18"
+      ]
+    },
+    "reunion": {
+      "name": "人物重逢",
+      "hit": 40,
+      "rate": 100,
+      "first": "19–19",
+      "median": 19,
+      "guided": 40,
+      "natural": 0,
+      "fallback": 40,
+      "via": [
+        "n_chen"
+      ]
+    },
+    "ledger": {
+      "name": "账本选择",
+      "hit": 40,
+      "rate": 100,
+      "first": "18–18",
+      "median": 18,
+      "guided": 40,
+      "natural": 0,
+      "fallback": 0,
+      "via": [
+        "lg_med_open"
+      ]
+    },
+    "trial": {
+      "name": "试炼/破境",
+      "hit": 40,
+      "rate": 100,
+      "first": "22–22",
+      "median": 22,
+      "guided": 0,
+      "natural": 40,
+      "fallback": 0,
+      "via": [
+        "dsl_due"
+      ]
+    },
+    "highlight": {
+      "name": "本世高光卡",
+      "hit": 40,
+      "rate": 100,
+      "first": "22–22",
+      "median": 22,
+      "guided": 40,
+      "natural": 0,
+      "fallback": 0,
+      "via": [
+        "a2e15_gate_knock",
+        "a2e15_gate_step",
+        "a2e15_gate_roster",
+        "a2e15_gate_porridge",
+        "a2e15_gate_ink_pool",
+        "a2e15_gate_frost_bell"
+      ]
+    }
+  },
+  "allHit": 40,
+  "avgGuideN": 4,
+  "maxGuideN": 4,
+  "fallbackReunion": 0,
+  "rows": [
+    {
+      "seed": 9001,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 9138,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 9275,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 9412,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 9549,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 9686,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 9823,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond3_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond3_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 9960,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 10097,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_ink_pool",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_ink_pool*"
+      ]
+    },
+    {
+      "seed": 10234,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond3_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond3_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 10371,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 10508,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 10645,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond3_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond3_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 10782,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_frost_bell",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_frost_bell*"
+      ]
+    },
+    {
+      "seed": 10919,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 11056,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_frost_bell",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_frost_bell*"
+      ]
+    },
+    {
+      "seed": 11193,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 11330,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 11467,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_ink_pool",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_ink_pool*"
+      ]
+    },
+    {
+      "seed": 11604,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 11741,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_ink_pool",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_ink_pool*"
+      ]
+    },
+    {
+      "seed": 11878,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_frost_bell",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_frost_bell*"
+      ]
+    },
+    {
+      "seed": 12015,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_frost_bell",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_frost_bell*"
+      ]
+    },
+    {
+      "seed": 12152,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 12289,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond3_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond3_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 12426,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 12563,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_frost_bell",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_frost_bell*"
+      ]
+    },
+    {
+      "seed": 12700,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 12837,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen2_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen2_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 12974,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_knock",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_knock*"
+      ]
+    },
+    {
+      "seed": 13111,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 13248,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 13385,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 13522,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_19",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_19*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 13659,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond2_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond2_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 13796,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_porridge",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_porridge*"
+      ]
+    },
+    {
+      "seed": 13933,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_ink_pool",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_ink_pool*"
+      ]
+    },
+    {
+      "seed": 14070,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_roster",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_roster*"
+      ]
+    },
+    {
+      "seed": 14207,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_bond_17",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_step",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_bond_17*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_step*"
+      ]
+    },
+    {
+      "seed": 14344,
+      "endYear": 23,
+      "hitN": 5,
+      "hit": {
+        "echo": {
+          "y": 20,
+          "via": "echo_omen3_18",
+          "guided": true,
+          "source": "guide"
+        },
+        "reunion": {
+          "y": 19,
+          "via": "n_chen",
+          "guided": true,
+          "source": "guide"
+        },
+        "ledger": {
+          "y": 18,
+          "via": "lg_med_open",
+          "guided": true,
+          "source": "guide"
+        },
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": {
+          "y": 22,
+          "via": "a2e15_gate_ink_pool",
+          "guided": true,
+          "source": "guide"
+        }
+      },
+      "guideN": 4,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:lg_med_open*",
+        "19:goal_pick",
+        "19:n_chen*",
+        "20:w_pick",
+        "20:echo_omen3_18*",
+        "21:wx_sword_1",
+        "22:a2e15_gate_ink_pool*"
+      ]
+    }
+  ]
+}

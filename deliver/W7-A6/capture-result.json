@@ -1,0 +1,382 @@
+{
+  "urlPort": 54693,
+  "viewports": {
+    "1440x900": {
+      "known404": [
+        "/assets/cg/s01_gate.webp?v=14",
+        "/assets/npc/b_09.png"
+      ],
+      "viewport": "1440x900",
+      "url": "http://127.0.0.1:54693/scenes.html?first=1&yearms=1800",
+      "reachedAge": 23,
+      "captured": {
+        "echo": {
+          "file": "1440x900-02-echo.png",
+          "age": 17,
+          "title": "同一个地方",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 17,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 1,
+            "fhGuide_echo": 17
+          }
+        },
+        "ledger": {
+          "file": "1440x900-01-ledger.png",
+          "age": 18,
+          "title": "炉边那碗药",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 18,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 2,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "copy",
+              "mend",
+              "visit"
+            ],
+            "fhGuide_ledger": 18
+          }
+        },
+        "reunion": {
+          "file": "1440x900-03-reunion.png",
+          "age": 19,
+          "title": "陈执事的算盘",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 19,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 3,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "errand",
+              "gather",
+              "seclude"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19
+          }
+        },
+        "highlight": {
+          "file": "1440x900-04-highlight.png",
+          "age": 20,
+          "title": "锅底最后一勺",
+          "kicker": "山门 · 伙房",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 20,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 4,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "teach",
+              "watch",
+              "trade"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19,
+            "fhGuide_highlight": 20
+          }
+        },
+        "trial": {
+          "file": "1440x900-06-trial.png",
+          "age": 23,
+          "title": "宗门大比 · 第 22 年",
+          "overflowX": 0,
+          "dslDue": 1,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 21,
+            "fhGuideNYear": 0,
+            "fhEchoDone": 17,
+            "fhGuideN": 4,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "gather",
+              "sleep",
+              "teach"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19,
+            "fhGuide_highlight": 20,
+            "fhTrialAt": 22
+          }
+        }
+      },
+      "allCaptured": true,
+      "seenTitles": [
+        "你从哪儿来",
+        "山门只收三个人",
+        "同一个地方",
+        "你这辈子，想求什么",
+        "你要往哪边用力",
+        "炉边那碗药",
+        "卷刃",
+        "陈执事的算盘",
+        "剑鞘里的沙",
+        "锅底最后一勺",
+        "门在雾里",
+        "不说话的人"
+      ],
+      "final": {
+        "age": 23,
+        "spirit": true,
+        "dsl": {
+          "last": 16,
+          "due": 1,
+          "dueYear": 22,
+          "best": 0,
+          "done": 0,
+          "poked": 1
+        },
+        "realm": 0,
+        "flags": {
+          "hintTime": 1,
+          "fhGuideAt": 21,
+          "fhGuideNYear": 0,
+          "fhEchoDone": 17,
+          "fhGuideN": 4,
+          "fhGuide_echo": 17,
+          "lastChoices": [
+            "gather",
+            "sleep",
+            "teach"
+          ],
+          "fhGuide_ledger": 18,
+          "fhReunionDone": 19,
+          "fhReunionVia": "n_chen",
+          "fhGuide_reunion": 19,
+          "fhGuide_highlight": 20,
+          "fhTrialAt": 22
+        },
+        "seen": [
+          "echo_omen2_16",
+          "lg_med_open",
+          "a2e15_gate_porridge"
+        ],
+        "overflowX": 0
+      },
+      "video": "videos/first-hour-1440x900.webm",
+      "videoBytes": 3190567,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "badResponses": [],
+      "overflowOk": true
+    },
+    "390x844": {
+      "known404": [
+        "/assets/cg/s01_gate.webp?v=14",
+        "/assets/npc/n50.webp"
+      ],
+      "viewport": "390x844",
+      "url": "http://127.0.0.1:54693/scenes.html?first=1&yearms=1800",
+      "reachedAge": 22,
+      "captured": {
+        "echo": {
+          "file": "390x844-02-echo.png",
+          "age": 17,
+          "title": "又梦见",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 17,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 1,
+            "fhGuide_echo": 17
+          }
+        },
+        "ledger": {
+          "file": "390x844-01-ledger.png",
+          "age": 18,
+          "title": "炉边那碗药",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 18,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 2,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "trade",
+              "seclude",
+              "watch"
+            ],
+            "fhGuide_ledger": 18
+          }
+        },
+        "reunion": {
+          "file": "390x844-03-reunion.png",
+          "age": 19,
+          "title": "陈执事的算盘",
+          "kicker": "路上",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 19,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 3,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "sleep",
+              "gather",
+              "copy"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19
+          }
+        },
+        "highlight": {
+          "file": "390x844-04-highlight.png",
+          "age": 20,
+          "title": "池底的玉扣",
+          "kicker": "山门 · 洗砚池",
+          "overflowX": 0,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 20,
+            "fhGuideNYear": 1,
+            "fhEchoDone": 17,
+            "fhGuideN": 4,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "teach",
+              "mend",
+              "watch"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19,
+            "fhGuide_highlight": 20
+          }
+        },
+        "trial": {
+          "file": "390x844-06-trial.png",
+          "age": 22,
+          "title": "宗门大比 · 第 22 年",
+          "overflowX": 0,
+          "dslDue": 1,
+          "flags": {
+            "hintTime": 1,
+            "fhGuideAt": 22,
+            "fhGuideNYear": 0,
+            "fhEchoDone": 17,
+            "fhGuideN": 4,
+            "fhGuide_echo": 17,
+            "lastChoices": [
+              "errand",
+              "gather",
+              "seclude"
+            ],
+            "fhGuide_ledger": 18,
+            "fhReunionDone": 19,
+            "fhReunionVia": "n_chen",
+            "fhGuide_reunion": 19,
+            "fhGuide_highlight": 20,
+            "fhTrialAt": 22
+          }
+        }
+      },
+      "allCaptured": true,
+      "seenTitles": [
+        "你从哪儿来",
+        "山门只收三个人",
+        "又梦见",
+        "你这辈子，想求什么",
+        "你要往哪边用力",
+        "炉边那碗药",
+        "卷刃",
+        "陈执事的算盘",
+        "剑鞘里的沙",
+        "池底的玉扣",
+        "门在雾里",
+        "同门堵在道上",
+        "这一世，谁与你有关",
+        "同门来借药"
+      ],
+      "final": {
+        "age": 22,
+        "spirit": true,
+        "dsl": {
+          "last": 16,
+          "due": 1,
+          "dueYear": 22,
+          "best": 0,
+          "done": 0,
+          "poked": 1
+        },
+        "realm": 0,
+        "flags": {
+          "hintTime": 1,
+          "fhGuideAt": 22,
+          "fhGuideNYear": 0,
+          "fhEchoDone": 17,
+          "fhGuideN": 4,
+          "fhGuide_echo": 17,
+          "lastChoices": [
+            "errand",
+            "gather",
+            "seclude"
+          ],
+          "fhGuide_ledger": 18,
+          "fhReunionDone": 19,
+          "fhReunionVia": "n_chen",
+          "fhGuide_reunion": 19,
+          "fhGuide_highlight": 20,
+          "fhTrialAt": 22
+        },
+        "seen": [
+          "echo_omen_16",
+          "lg_med_open",
+          "a2e15_gate_ink_pool"
+        ],
+        "overflowX": 0
+      },
+      "video": "videos/first-hour-390x844.webm",
+      "videoBytes": 3375963,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "badResponses": [],
+      "overflowOk": true
+    }
+  },
+  "pass": 2,
+  "fail": 0
+}
