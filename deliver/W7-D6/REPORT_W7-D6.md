@@ -154,5 +154,11 @@ assertions 13/13 = true（两视口引导出现/可关/CTA/云游 18 岁/自收/
 ## 7. 推送回执
 
 - 分支：`deliver/W7-D6`（只 push 本分支；未 push `main` / `integration`；未 force）
-- commit：待回填（见下方追加提交）
-- `ls-remote`：待回填
+- 代码/报告/证据提交：`6dcd8721bb01b71eed982f5ab20295087f8f4651`（`6dcd872 feat(W7-D6): 后山/云游入口前置（16岁宗门广场后山引导/18岁云游提示/更多常驻入口）`）
+- 交付收尾提交：本回填 docs 提交（随后快进，最终 tip 以 `ls-remote` 为准）
+- 推送命令：`GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=<临时脚本> LINGXU_TOKEN=<token> git -c credential.helper= push -u origin deliver/W7-D6` → exit 0（`* [new branch] deliver/W7-D6 -> deliver/W7-D6`）
+- `ls-remote` 实测（推送后）：
+  - `refs/heads/deliver/W7-D6` = `6dcd8721bb01b71eed982f5ab20295087f8f4651`（随后由本回填 docs 提交快进）
+  - `refs/heads/lingxu/integration` = `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`（基线用 `d769fbb`；未由本卡改动）
+  - `refs/heads/main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（D6 派单文读自 `main@b348172`；未由本卡改动）
+- 未触发 403；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token）使用，已清 `credential.helper`，未写入报告/日志/remote。
