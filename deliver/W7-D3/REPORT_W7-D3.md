@@ -189,6 +189,10 @@ $ node docs/review/w7/D3/tools/feeltest.mjs --width 390 --height 844
 ## 7. 交付与推送记录
 
 - 分支：`deliver/W7-D3`（基线 `lingxu/integration` @ `2d1fa4f`）
-- 提交：待回填
-- 推送：待回填（403 则回退 bundle）
+- 代码/证据提交：`8e9e5e7`（`feat(W7-D3): 丹道/制符手感 — 投料/火候条/一笔画/开炉/差一点`）
+- 推送：`git push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-D3:refs/heads/deliver/W7-D3` 成功（无 403，未走 bundle；未 push `integration`/`main`；token 仅经临时 `GIT_ASKPASS` 传入，未写入仓库/报告/`.git/config`，用后删除）。
+- `ls-remote` 回读（2026-12-18）：
+  - `8e9e5e7d0d532bbb7ae9adceec903c11521d9b55 refs/heads/deliver/W7-D3`
+  - `2d1fa4fec060c0daf404aae9ff39698c41dabf6d refs/heads/lingxu/integration`（未动）
+  - `b3481726310f27e6ca13061634a942356891c92e refs/heads/main`（未动）
 - 交付目录：`deliver/W7-D3/`（报告副本 + `scripts/test-alchemy-feel.mjs` + `docs/review/w7/D3/` 证据副本）；证据源目录：`docs/review/w7/D3/`。
