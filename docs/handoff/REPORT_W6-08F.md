@@ -79,4 +79,6 @@
 
 ## 6. 提交与推送记录
 
-- （待回填：commit hash / push 结果）
+- 修复提交：`88f0d2a`（`fix(W6-08F): 更多抽屉打开时引导层让位（390 图鉴/成就/命簿可点）`）
+- 推送：`deliver/W6-08F` → `origin/deliver/W6-08F` 成功（exit 0；`* [new branch] deliver/W6-08F -> deliver/W6-08F`），未推 `main`、未 force push；token 仅通过临时 `GIT_ASKPASS` + 进程环境变量使用，未写入仓库/报告/remote URL。
+- 本报告回填提交：见 `git log deliver/W6-08F -1`。
