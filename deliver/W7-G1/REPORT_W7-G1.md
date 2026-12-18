@@ -30,7 +30,7 @@
 | 6 | 误推 main | `git log --format='%h %ad %an %s' --date=short b348172..origin/main`；`git ls-tree -r --name-only origin/main -- docs/handoff/REPORT_W7-* docs/review/w7` | 0 | main 仍 `60b7e3a`，仅 5 条 lead/codebuddy docs/release 提交；main 树无 W7 报告/证据；46/46 W7 分支均非 main 祖先（`ancestors_of_main=0`） |
 | 7 | force 检查 | 扫描 46 分支变更 blob 934 个 + 47 报告中的 `git push ... (--force|force-with-lease|-f)`/强制推送；分支历史线性 | 0 | 无 W7 卡 force 推送证据；命中 3 处均已定性：B8F 的 `scripts/publish.sh` 为基线既有发布脚本 `git push -f ... HEAD:main`（B8F 未改 push 段）；另 2 处为 G1 审计报告/证据自述；`force-audit.txt` |
 | 8 | token/凭据落盘 | 扫描 934 个变更文本/SVG blob + 47 份报告 + 663 commit message + 46 分支文件名 + remote/config | 0 | 全部 0 命中；remote URL 为无凭据 HTTPS；local config 无 credential.helper；`token-scan.txt` |
-| 9 | 不实报（已推 hash） | 提取 47 份报告 7–40 位 hash，`git rev-parse --verify <h>^{commit}` + `git merge-base --is-ancestor <h> origin/<branch>`；ls-remote vs origin 引用对比 | 0 | 73 个本分支/local 提交 hash 全部解析且为 tip/祖先，**0 problem**；450 个其它分支/基线/合入/外部交叉引用单列；46/46 分支远端 tip 与 ls-remote 一致；未发现「已推但远端无分支/不符」；缺口仅回执未回填（§4 P2） |
+| 9 | 不实报（已推 hash） | 提取 47 份报告 7–40 位 hash，`git rev-parse --verify <h>^{commit}` + `git merge-base --is-ancestor <h> origin/<branch>`；ls-remote vs origin 引用对比 | 0 | 73 个本分支/local 提交 hash 全部解析且为 tip/祖先，**0 problem**；150 个其它分支/基线/合入/外部交叉引用单列；46/46 分支远端 tip 与 ls-remote 一致；未发现「已推但远端无分支/不符」；缺口仅回执未回填（§4 P2） |
 | 10 | 热点文件标注 | 对比 44 分支 `diff base..tip` 与报告顶部/正文；见 `card-matrix.tsv` `hot_*` 列 | 0 | 触达热文件的分支中，报告顶部未标（或全文未提）：`B2/B4/C1/C2/C4/E6/F4`（P2，§4）；`E3` 报告头已写「顶部标注段/W7-E3 标注」；A7、A1/A2/A3/A4/A5/A6/D1–D7/E1/E2/E7/B5/C5 等已标注 |
 | 11 | A5 事故核对 | `git ls-remote ... refs/heads/deliver/W7-A5`；`git cat-file -t 93eeb5a`；`git merge-base --is-ancestor 93eeb5a origin/lingxu/integration`；`git show --no-patch 2729edd` | 0 | 远端无 `deliver/W7-A5`；bundle 提交 `93eeb5a` 已由 `2729edd`（父 `d769fbb`+`93eeb5a`）合入 integration；A5 报告/证据/交付目录均已入 integration；见 `a5-incident-audit.txt` |
 | 12 | 本卡自检 | `node --check scripts/release-check.mjs scripts/validate-content.mjs`；`python3 docs/review/w7/G1/tools/audit_w7_g1.py` | 0 | 均通过（`g1-selftest.txt` / `audit-tool-run.log`）；本卡未改 JS；仅新增 docs/交付镜像（见 §8） |
@@ -126,8 +126,8 @@
 
 ## 5. 热点文件标注专项
 
-- 触达热文件（`src/life.js` / `src/scenes.js` / `scenes.html` / `src/main.js` / `index.html`）的卡共 25 张。
-- 报告顶部/正文清楚标注并给出文件+行号：A1、A2、A3、A4、A5、A6、A7、B3、B5、C3、C5、D1、D2、D3、D4、D5、D6、D7、E1、E2、E3、E4、E5、E7；**顶部标注缺失**：B2、B4、C1、C2、C4、E6、F4（P2）。
+- 44 个分支中触达热文件（`src/life.js` / `src/scenes.js` / `scenes.html` / `src/main.js` / `index.html`）的卡共 29 张；另 A5（bundle 补合）同样触达 `scenes.html`/`src/scenes.js` 并在报告顶部标注。
+- 报告顶部/正文清楚标注并给出文件+行号：A1、A2、A3、A4、A6、A7、B3、B5、C3、C5、D1、D2、D3、D4、D5、D6、D7、E1、E2、E3、E4、E5、E7（及 A5）；**顶部标注缺失**：B2、B4、C1、C2、C4、E6、F4（P2；B3/C3 为正文+源码顶部标注，计通过）。
 - 两条单写 lane：`src/life.js`（A6/D1/E1/E2/E3/E4/E5/E6 等）与 `src/scenes.js`（A1/A2/A4/A6/A7/B2/B3/B4/B5/C2/C3/C4/C5/D1–D7/E2/E3/E7/F4 等）；本审计只核对标注与基线，未替 lead 重排单写队列。合流后 integration 已显示各卡改动共存（lead LX-INT25 报告记录）。
 
 ## 6. 不实报与 A5 事故核对

@@ -8,7 +8,7 @@ W7-A6	P0	deliver/W7-A6	d277558acf45d047a651a4bc5a8facddadd4730c	d769fbb	N	NO	已
 W7-A7	P0	deliver/W7-A7	49cb23cae9b232b289348c1db12dd9b9d4e89ef0	b00c2f2	N	NO	已交付待合	1	0	70	0	ls-remote+hash	index.html,scenes.html,src/scenes.js	Y	Y	-
 W7-B1	P0	deliver/W7-B1	9547e87f31bb73059e2fa8c538c9bd987f3f1cbd	2d1fa4f	N	YES	已合 integration	1	1	16	16	ls-remote+hash	-	-	Y	-
 W7-B2	P0	deliver/W7-B2	1853a6a81a9bcb9d80d10726edca4884978695bc	2d1fa4f	N	YES	已合 integration	1	1	83	83	none	src/scenes.js	body	Y	P2: 报告无推送回执/ls-remote hash; P2: 热文件 src/scenes.js 仅正文备注、顶部未标注; P2: deliver/W7-B2/__pycache__ 2 个 .pyc 入库（已进 integration）
-W7-B3	P0	deliver/W7-B3	c3bd8aa4be7ca7c7d9d9df7d4f0aa177fe26e68c	2d1fa4f	N	YES	已合 integration	1	1	61	61	none	src/scenes.js	body	Y	P2: 报告无推送回执/ls-remote hash
+W7-B3	P0	deliver/W7-B3	c3bd8aa4be7ca7c7d9d9df7d4f0aa177fe26e68c	2d1fa4f	N	YES	已合 integration	1	1	61	61	none	src/scenes.js	Y(body)	Y	P2: 报告无推送回执/ls-remote hash
 W7-B4	P1	deliver/W7-B4	6551f14ca7021c08155acd37c7597d73986855c9	2d1fa4f	N	YES	已合 integration	1	1	49	49	none	scenes.html,src/scenes.js	N	Y	P2: 报告无推送回执/ls-remote hash; P2: 触及 scenes.html/src/scenes.js 但报告未标热文件
 W7-B5	P0	deliver/W7-B5	66baf56e68eb7f8743e200b5ca146791c9949ef2	2d1fa4f	N	YES	已合 integration	1	1	41	41	none	index.html,scenes.html,src/main.js,src/scenes.js	Y	N	P2(已合 6255f04): 分支新增 12 个与 deliver/W7-B1 同 blob 的 key art 文件，与报告「未改 B1 文件/素材」不符；内容一致无冲突; P2: 报告无推送回执/ls-remote hash
 W7-B6	P1	assistant/W7-B6	7fecced97ea38112ef0a3ab81742ea2ef68c8838	2d1fa4f	N	YES	已合 integration	1	1	40	40	none	-	-	Y	P2: 分支名 assistant/W7-B6 非 deliver/W7-B6（已由 lead 于 9e7f56a 合入，报告如实写明）; P2: 报告无推送回执/ls-remote hash
@@ -16,7 +16,7 @@ W7-B7	P1	deliver/W7-B7	b73dcb2cde40dffdc72dae695e6ab29212b094a8	d769fbb	N	YES	�
 W7-B8	P0	deliver/W7-B8	763adcf0d43a258fcfda859d71fe68e96479372d	d769fbb	N	YES	已合 integration	1	1	48	48	ls-remote+hash	-	-	Y	-
 W7-C1	P0	deliver/W7-C1	4170b23804125c7450c96aad21a0e6d310ca7b0c	2d1fa4f	N	YES	已合 integration	1	1	14	14	none	src/main.js	N	Y	P2: 报告无推送回执/ls-remote hash; P2: 触及 src/main.js 未标热文件
 W7-C2	P0	deliver/W7-C2	9f2538a3b40515b606eb5522137d10e5b3cdbe59	2d1fa4f	Y	YES	已合 integration	1	1	36	36	none	src/main.js,src/scenes.js	N	Y	P2: 基分支为 deliver/W7-C1（夹带 C1 提交，报告已披露；已按序合入）; P2: 报告无推送回执/ls-remote hash; P2: 触及 src/scenes.js/src/main.js 但报告未标热文件
-W7-C3	P1	deliver/W7-C3	901cae1277aa1e99eee24fccc65147bdd0cb7990	2d1fa4f	N	YES	已合 integration	1	1	73	73	hash-only	src/scenes.js	body	Y	P2: 仅有短 hash、无 ls-remote 原始回执
+W7-C3	P1	deliver/W7-C3	901cae1277aa1e99eee24fccc65147bdd0cb7990	2d1fa4f	N	YES	已合 integration	1	1	73	73	hash-only	src/scenes.js	Y(body)	Y	P2: 仅有短 hash、无 ls-remote 原始回执
 W7-C4	P1	deliver/W7-C4	588430c4d3f4bed29f3ddc10096d4a380ce4863d	d769fbb	N	YES	已合 integration	1	1	20	20	hash-only	scenes.html,src/scenes.js	N	Y	P2: 报告仅有短 hash、无 ls-remote 原始回执; P2: 触及 scenes.html/src/scenes.js 但报告未标热文件
 W7-C5	P1	deliver/W7-C5	b29d3b3face21a49051902b7170934907f2b1665	d769fbb	N	YES	已合 integration	1	1	28	28	hash-only	src/scenes.js	Y	Y	P2: 报告仅有短 hash、无 ls-remote 原始回执
 W7-D1	P0	deliver/W7-D1	195c7d0fef287dadfe97bc9e61f361d88325601a	2d1fa4f	N	YES	已合 integration	1	1	15	15	ls-remote+hash	scenes.html,src/life.js,src/scenes.js	Y	Y	-
