@@ -138,4 +138,16 @@
 
 ## 8. 推送记录
 
-（推送回执待回填）
+- 交付分支：`deliver/W7-SS`，基于 `lingxu/integration @ 19335383fdb61366472671c855639a2c9023ece4`。
+- 功能提交：`338e9083f0bbff3dc90227bc7f7142cf5842e334`（`feat(W7-SS): 商店图 0.4.0 → 1.0.0-rc.1 实机重拍（24 张重拍 + 4 组 W7 新增 + 36 张验收）`）。
+- 推送：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-SS`（Username=`x-access-token`，Password 仅经临时 `GIT_ASKPASS`；未写入 remote URL / `.git/config` / 报告 / 日志；用后删除临时脚本）→ **成功**（`PUSH_RC=0`，非 403，未用 bundle）。
+- `git ls-remote` 实测（推送后）：
+
+```text
+338e9083f0bbff3dc90227bc7f7142cf5842e334	refs/heads/deliver/W7-SS
+19335383fdb61366472671c855639a2c9023ece4	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 推送目标：仅 `deliver/W7-SS`；**未 push `integration` / `main`**，未 force，未部署。
+- 回执后本报告/交付镜像有 1 次仅改报告与 SHA256SUMS 的追加提交（不 force，快进推送）。
