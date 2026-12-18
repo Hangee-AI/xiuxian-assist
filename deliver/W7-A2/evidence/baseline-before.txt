@@ -1,0 +1,15 @@
+# 基线 lingxu/integration @ 2d1fa4f，改动前实跑（node scripts/test-first-card.mjs）
+FAIL 1440x900 首卡 ≤30s · 89.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+FAIL 1440x900 开局每屏 ≤80 字 · identity=91字 · fate=421字
+PASS 1440x900 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 1440x900 无 JS pageError · 0
+[1440x900] first-card playerSec = 89.5s
+[1440x900] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→首局身份层"},{"t":20.3,"sec":14.1,"kind":"identity_read","label":"首局身份层阅读","chars":91},{"t":26.3,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":88.5,"sec":62.1,"kind":"fate_read","label":"命格三选一阅读与决定","chars":421},{"t":89.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+FAIL 390x844 首卡 ≤30s · 89.6s（o_pick · 你从哪儿来）· 目标 ≤20s
+FAIL 390x844 开局每屏 ≤80 字 · identity=91字 · fate=422字
+PASS 390x844 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 390x844 无 JS pageError · 0
+[390x844] first-card playerSec = 89.6s
+[390x844] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→首局身份层"},{"t":20.3,"sec":14.1,"kind":"identity_read","label":"首局身份层阅读","chars":91},{"t":26.3,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":88.6,"sec":62.3,"kind":"fate_read","label":"命格三选一阅读与决定","chars":422},{"t":89.6,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+================ 汇总 ================
+PASS 4 · FAIL 4
