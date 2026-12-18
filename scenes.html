@@ -386,6 +386,22 @@
       .realm-link:hover { color: #e8c98a; }
       .realm-link:hover::after { border-bottom-color: rgba(232,201,138,.5); }
 
+      /* W7-A7：测灵根面板的操作区固定在卡底（≤820 宽时结果卡可滚动，主按钮不再掉到首屏外）；
+         所有按钮至少 44px 触控高度。 */
+      .gate-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+      .gate-acts .btn { margin: 0; min-height: 44px; }
+      @media (max-width: 820px) {
+        #panel-root[data-pid="gate"] .panel { padding-bottom: 0; }
+        #panel-root[data-pid="gate"] .gate-acts {
+          position: sticky; bottom: 0; z-index: 3;
+          flex-direction: column; align-items: stretch;
+          margin: 12px -28px 0; padding: 14px 28px 16px;
+          background: rgba(8,11,17,.99);
+          box-shadow: 0 -12px 18px rgba(8,11,17,.95);
+        }
+        #panel-root[data-pid="gate"] .gate-acts .btn { width: 100%; }
+      }
+
       .spirit-card { position: relative; overflow: hidden; isolation: isolate;
         margin-top: 16px; padding: 16px 18px; border-radius: 10px;
         background: rgba(255,255,255,0.035); border: 1px solid rgba(232,201,138,.18); }

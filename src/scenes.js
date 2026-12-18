@@ -1094,9 +1094,10 @@ function renderHourFloat(des) {
   const el = document.getElementById('hour-guide');
   if (!el) return;
   const html = hourFloatHtml(des);
-  if (!html) { el.hidden = true; return; }
+  if (!html) { el.hidden = true; delete el.dataset.mode; return; }
   el.innerHTML = html;
   el.hidden = false;
+  el.dataset.mode = des.mode || '';
   const close = () => {
     if (des.mode === 'tip') { dismissHourTip(des.key); return; }
     if (des.mode === 'intro') { writeHour({ introDone: true }); hourFloatShownKey = ''; syncHud(); return; }
@@ -1145,6 +1146,7 @@ function syncHourGuide() {
   if (!el) return;
   if (hourModalOpen()) {
     el.hidden = true;
+    delete el.dataset.mode;
     clearTimeout(hourTipTimer);
     hourTipTimer = 0;
     hourFloatShownKey = '';
@@ -1154,6 +1156,7 @@ function syncHourGuide() {
   const des = hourDesiredFloat();
   if (!des) {
     el.hidden = true;
+    delete el.dataset.mode;
     clearTimeout(hourTipTimer);
     hourTipTimer = 0;
     hourFloatShownKey = '';
@@ -3886,17 +3889,21 @@ function panelGate() {
       <div class="panel-text" style="opacity:.7">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
       <div class="panel-text" style="opacity:.62">${gateNextLine()}</div>
       ${relicLine}
-      <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
-      ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
-      <button class="btn ghost" data-close>收起（Esc）</button>`;
+      <div class="gate-acts">
+        <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
+        ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
+        <button class="btn ghost" data-close>收起（Esc）</button>
+      </div>`;
   }
   return `<div class="panel-title">宗门广场 · 测灵根</div>
     <div class="panel-text">广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。</div>
     <div class="panel-text" style="opacity:.62">测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住。</div>
     <div class="panel-text" style="opacity:.5">你今年 ${l.year} 岁。寿元八十。山上的人都以为还有很多年。</div>
     ${relicLine}
-    <button class="btn gold" id="roll">按手于石上</button>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    <div class="gate-acts">
+      <button class="btn gold" id="roll">按手于石上</button>
+      <button class="btn ghost" data-close>收起（Esc）</button>
+    </div>`;
 }
 function bindPanel(id, arg) {
   panelRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closePanel));
@@ -9418,6 +9425,11 @@ function loop(ts) {
     life.isDead(state) ||
     // 首局身份层 / 第一笔已落：选人起名时沙漏停着，不折寿元（F-05 / A-16 P0-2）。
     document.body.classList.contains('first-run') ||
+    // W7-A7：序章 / 开场三秒 / 首年引导（「回舆图 · 开始第一年」）都是不可操作的读画面，
+    // 沙漏不该在读者眼前偷跑（否则 12.5s 序章吃掉首年 21%，加速/慢机还会越过 START_YEAR 让命格失效）。
+    document.body.classList.contains('prologue-on') ||
+    document.body.classList.contains('opening') ||
+    !!document.getElementById('hour-guide') && document.getElementById('hour-guide').dataset.mode === 'intro' ||
     // 剑狱 iframe 开着时舆图也停：否则剑狱里的这一趟会被 drawEvent 抢先结算掉，回山就不再有 UI。
     !!dungeonFrame ||
     !!panelRoot.querySelector('.ev-panel') ||
