@@ -1,0 +1,472 @@
+{
+  "task": "W7-F2",
+  "doc": "docs/packaging/P-27-store-page-2.0.md",
+  "total": 86,
+  "pass": 86,
+  "fail": 0,
+  "short_desc_lengths": [
+    24,
+    29,
+    27
+  ],
+  "tags": [
+    "叙事",
+    "剧情丰富",
+    "选择导向",
+    "多结局",
+    "修仙",
+    "角色扮演",
+    "文字冒险",
+    "时间管理",
+    "资源管理",
+    "独立",
+    "单人",
+    "水墨",
+    "风格化",
+    "氛围",
+    "重玩价值",
+    "角色培养",
+    "哲理",
+    "国产",
+    "情感",
+    "卡牌战斗"
+  ],
+  "screenshot_counts": {
+    "1920": 10,
+    "390": 3
+  },
+  "capsule_count": 7,
+  "banned_word_hits": {},
+  "checks": [
+    {
+      "name": "short_desc_1_<=30",
+      "ok": true,
+      "detail": "24 chars"
+    },
+    {
+      "name": "short_desc_1_in_doc",
+      "ok": true,
+      "detail": "十六岁上山，一年做一件事；欠下的账，雷落时来问。"
+    },
+    {
+      "name": "short_desc_2_<=30",
+      "ok": true,
+      "detail": "29 chars"
+    },
+    {
+      "name": "short_desc_2_in_doc",
+      "ok": true,
+      "detail": "一年一格，炼丹、制符、访友都要花年；欠账到期会自己找上门。"
+    },
+    {
+      "name": "short_desc_3_<=30",
+      "ok": true,
+      "detail": "27 chars"
+    },
+    {
+      "name": "short_desc_3_in_doc",
+      "ok": true,
+      "detail": "修仙叙事 RPG：寿元是一年的格子，每个选择都记进命簿。"
+    },
+    {
+      "name": "number_717_present",
+      "ok": true,
+      "detail": "717"
+    },
+    {
+      "name": "number_265_present",
+      "ok": true,
+      "detail": "265"
+    },
+    {
+      "name": "number_44_present",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "number_42_present",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "name": "number_46_present",
+      "ok": true,
+      "detail": "46"
+    },
+    {
+      "name": "number_244_present",
+      "ok": true,
+      "detail": "244"
+    },
+    {
+      "name": "number_190_present",
+      "ok": true,
+      "detail": "190"
+    },
+    {
+      "name": "number_322,508_present",
+      "ok": true,
+      "detail": "322,508"
+    },
+    {
+      "name": "number_64_present",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "name": "number_59_present",
+      "ok": true,
+      "detail": "59"
+    },
+    {
+      "name": "number_117_present",
+      "ok": true,
+      "detail": "117"
+    },
+    {
+      "name": "number_79_present",
+      "ok": true,
+      "detail": "79"
+    },
+    {
+      "name": "number_74_present",
+      "ok": true,
+      "detail": "74"
+    },
+    {
+      "name": "number_12_present",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "r18_08_events_717",
+      "ok": true,
+      "detail": "717 + E1"
+    },
+    {
+      "name": "r18_08_words_322508",
+      "ok": true,
+      "detail": "322,508"
+    },
+    {
+      "name": "compliance_AI 生成内容披露",
+      "ok": true,
+      "detail": "AI 生成内容披露"
+    },
+    {
+      "name": "compliance_88 条 `BLOCKE",
+      "ok": true,
+      "detail": "88 条 `BLOCKED`"
+    },
+    {
+      "name": "compliance_真人试玩 0/5",
+      "ok": true,
+      "detail": "真人试玩 0/5"
+    },
+    {
+      "name": "compliance_游戏运行时不调用任何 A",
+      "ok": true,
+      "detail": "游戏运行时不调用任何 AI 模型"
+    },
+    {
+      "name": "compliance_不含真人配音，也不含对真",
+      "ok": true,
+      "detail": "不含真人配音，也不含对真人声音的克隆"
+    },
+    {
+      "name": "compliance_280 世 11/12",
+      "ok": true,
+      "detail": "280 世 11/12"
+    },
+    {
+      "name": "compliance_12/12",
+      "ok": true,
+      "detail": "12/12"
+    },
+    {
+      "name": "playtest_0_of_5",
+      "ok": true,
+      "detail": "0/5"
+    },
+    {
+      "name": "blocked_88_breakdown",
+      "ok": true,
+      "detail": "12+60+16"
+    },
+    {
+      "name": "tags_20",
+      "ok": true,
+      "detail": "20 tags"
+    },
+    {
+      "name": "features_5",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "no_old_event_number_in_doc",
+      "ok": true,
+      "detail": "doc"
+    },
+    {
+      "name": "no_old_word_number_in_doc",
+      "ok": true,
+      "detail": "doc"
+    },
+    {
+      "name": "no_old_event_number_in_readme",
+      "ok": true,
+      "detail": "README"
+    },
+    {
+      "name": "no_old_word_number_in_readme",
+      "ok": true,
+      "detail": "README"
+    },
+    {
+      "name": "no_ai_taste_words",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "readme_717",
+      "ok": true,
+      "detail": "README 717"
+    },
+    {
+      "name": "readme_322508",
+      "ok": true,
+      "detail": "README 322,508"
+    },
+    {
+      "name": "readme_0_5",
+      "ok": true,
+      "detail": "README 0/5"
+    },
+    {
+      "name": "readme_88_blocked",
+      "ok": true,
+      "detail": "README 88 BLOCKED"
+    },
+    {
+      "name": "screenshots_total_13",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "screenshots_1920_10",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "screenshots_390_3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "shot_w7f2-s03-event-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s03-event-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s03-event-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s03-event-390x844.png",
+      "ok": true,
+      "detail": "390x844 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s03-event-390x844.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s03-event-390x844.png"
+    },
+    {
+      "name": "shot_w7f2-s02-map-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s02-map-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s02-map-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s05-echo-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s05-echo-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s05-echo-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s04-ledger-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s04-ledger-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s04-ledger-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s14-trib-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s14-trib-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s14-trib-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s14-trib-390x844.png",
+      "ok": true,
+      "detail": "390x844 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s14-trib-390x844.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s14-trib-390x844.png"
+    },
+    {
+      "name": "shot_w7f2-s06-fate-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s06-fate-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s06-fate-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s07-duel-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s07-duel-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s07-duel-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s08-craft-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s08-craft-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s08-craft-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s09-yujian-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s09-yujian-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s09-yujian-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s01-title-1920x1080.png",
+      "ok": true,
+      "detail": "1920x1080 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s01-title-1920x1080.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s01-title-1920x1080.png"
+    },
+    {
+      "name": "shot_w7f2-s01-title-390x844.png",
+      "ok": true,
+      "detail": "390x844 errs=0"
+    },
+    {
+      "name": "shot_w7f2-s01-title-390x844.png_deliver_copy",
+      "ok": true,
+      "detail": "w7f2-s01-title-390x844.png"
+    },
+    {
+      "name": "capsule_7",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "capsule_capsule_main_1232x706.png",
+      "ok": true,
+      "detail": "1232x706 1717992B"
+    },
+    {
+      "name": "capsule_capsule_main_1232x706.png_deliver_copy",
+      "ok": true,
+      "detail": "capsule_main_1232x706.png"
+    },
+    {
+      "name": "capsule_capsule_header_920x430.png",
+      "ok": true,
+      "detail": "920x430 814099B"
+    },
+    {
+      "name": "capsule_capsule_header_920x430.png_deliver_copy",
+      "ok": true,
+      "detail": "capsule_header_920x430.png"
+    },
+    {
+      "name": "capsule_capsule_small_462x174.png",
+      "ok": true,
+      "detail": "462x174 167947B"
+    },
+    {
+      "name": "capsule_capsule_small_462x174.png_deliver_copy",
+      "ok": true,
+      "detail": "capsule_small_462x174.png"
+    },
+    {
+      "name": "capsule_capsule_library_600x900.png",
+      "ok": true,
+      "detail": "600x900 963837B"
+    },
+    {
+      "name": "capsule_capsule_library_600x900.png_deliver_copy",
+      "ok": true,
+      "detail": "capsule_library_600x900.png"
+    },
+    {
+      "name": "capsule_hero_library_3840x1240.png",
+      "ok": true,
+      "detail": "3840x1240 7220674B"
+    },
+    {
+      "name": "capsule_hero_library_3840x1240.png_deliver_copy",
+      "ok": true,
+      "detail": "hero_library_3840x1240.png"
+    },
+    {
+      "name": "capsule_logo_library_1280x720.png",
+      "ok": true,
+      "detail": "1280x720 18723B"
+    },
+    {
+      "name": "capsule_logo_library_1280x720.png_deliver_copy",
+      "ok": true,
+      "detail": "logo_library_1280x720.png"
+    },
+    {
+      "name": "capsule_icon_community_184x184.png",
+      "ok": true,
+      "detail": "184x184 5172B"
+    },
+    {
+      "name": "capsule_icon_community_184x184.png_deliver_copy",
+      "ok": true,
+      "detail": "icon_community_184x184.png"
+    }
+  ]
+}
