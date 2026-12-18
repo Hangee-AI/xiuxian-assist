@@ -1,0 +1,1878 @@
+{
+  "generatedAt": "2026-12-18T21:47:38.253Z",
+  "tag": "baseline",
+  "dist": "/workspace/dist",
+  "summary": {
+    "card_art_unique": 36,
+    "card_cg_unique": 35,
+    "codex_cg_unique": 28,
+    "npc_pool_art_unique": 73,
+    "gallery_pano_unique": 66,
+    "fixed_refs_unique": 22,
+    "total_unique": 260
+  },
+  "missing": {
+    "card_art": [
+      {
+        "key": "assets/npc/a_02.png",
+        "count": 1,
+        "where": [
+          "people:elder_su:苏持"
+        ]
+      },
+      {
+        "key": "assets/npc/a_05.png",
+        "count": 1,
+        "where": [
+          "people:steward:红姑"
+        ]
+      },
+      {
+        "key": "assets/npc/a_09.png",
+        "count": 3,
+        "where": [
+          "people:laozu:守台老人",
+          "n_laozu",
+          "s05_oldman"
+        ]
+      },
+      {
+        "key": "assets/npc/a_10.png",
+        "count": 1,
+        "where": [
+          "people:herb_keeper:姜蘅"
+        ]
+      },
+      {
+        "key": "assets/npc/b_02.png",
+        "count": 2,
+        "where": [
+          "people:fu_shopgirl:符摊小妹",
+          "n_fu"
+        ]
+      },
+      {
+        "key": "assets/npc/b_07.png",
+        "count": 1,
+        "where": [
+          "people:fu:卖符的人"
+        ]
+      },
+      {
+        "key": "assets/npc/b_08.png",
+        "count": 3,
+        "where": [
+          "people:sweeper:阿拾",
+          "n_xiao",
+          "n_xiao3"
+        ]
+      },
+      {
+        "key": "assets/npc/b_09.png",
+        "count": 3,
+        "where": [
+          "people:smith:石大壮",
+          "e_mute_sword",
+          "n_zhao"
+        ]
+      },
+      {
+        "key": "assets/npc/b_10.png",
+        "count": 1,
+        "where": [
+          "e_zhenxiu"
+        ]
+      },
+      {
+        "key": "assets/npc/c_06.png",
+        "count": 1,
+        "where": [
+          "people:noble_lady:洛清"
+        ]
+      },
+      {
+        "key": "assets/npc/c_07.png",
+        "count": 2,
+        "where": [
+          "people:red_blade:宋绫",
+          "e_daoke"
+        ]
+      },
+      {
+        "key": "assets/npc/c_08.png",
+        "count": 2,
+        "where": [
+          "people:painter:顾青",
+          "e_shuzhai"
+        ]
+      },
+      {
+        "key": "assets/npc/c_09.png",
+        "count": 1,
+        "where": [
+          "people:night_walker:阿九"
+        ]
+      },
+      {
+        "key": "assets/npc/d_01.png",
+        "count": 1,
+        "where": [
+          "e_mo_ke"
+        ]
+      },
+      {
+        "key": "assets/npc/dan_old_woman.png",
+        "count": 1,
+        "where": [
+          "people:dan_granny:丹房婆婆"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_elder_sister.png",
+        "count": 1,
+        "where": [
+          "people:lv_04:师叔"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_mingyan.png",
+        "count": 1,
+        "where": [
+          "people:lv_02:沈红绡"
+        ]
+      },
+      {
+        "key": "assets/npc/e_01.png",
+        "count": 1,
+        "where": [
+          "e_aunt_gate"
+        ]
+      },
+      {
+        "key": "assets/npc/elder_measure.png",
+        "count": 1,
+        "where": [
+          "people:measure_elder:执尺长老"
+        ]
+      },
+      {
+        "key": "assets/npc/elder_woman.png",
+        "count": 1,
+        "where": [
+          "people:elder_03:执法长老"
+        ]
+      },
+      {
+        "key": "assets/npc/lib_young_scholar.png",
+        "count": 1,
+        "where": [
+          "people:lib_scribe:抄书人"
+        ]
+      },
+      {
+        "key": "assets/npc/sword_keeper.png",
+        "count": 4,
+        "where": [
+          "dg_keeper_1",
+          "dg_keeper_2",
+          "dg_keeper_3",
+          "dg_back_0"
+        ]
+      },
+      {
+        "key": "assets/npc/w_blind_cook.png",
+        "count": 1,
+        "where": [
+          "people:w_09:盲厨子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_caravan_woman.png",
+        "count": 1,
+        "where": [
+          "people:w_13:商队女子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_child_ghost.png",
+        "count": 1,
+        "where": [
+          "people:w_10:小童"
+        ]
+      },
+      {
+        "key": "assets/npc/w_demon_boy.png",
+        "count": 1,
+        "where": [
+          "people:w_11:妖修少年"
+        ]
+      },
+      {
+        "key": "assets/npc/w_demon_woman.png",
+        "count": 1,
+        "where": [
+          "people:w_07:魔道女子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_farm_woman.png",
+        "count": 1,
+        "where": [
+          "people:w_04:农妇"
+        ]
+      },
+      {
+        "key": "assets/npc/w_mask_man.png",
+        "count": 1,
+        "where": [
+          "people:w_14:面具客"
+        ]
+      },
+      {
+        "key": "assets/npc/w_monk.png",
+        "count": 1,
+        "where": [
+          "people:w_15:游方僧"
+        ]
+      },
+      {
+        "key": "assets/npc/w_mute_swordsman.png",
+        "count": 1,
+        "where": [
+          "people:w_08:哑剑客"
+        ]
+      },
+      {
+        "key": "assets/npc/w_old_priest.png",
+        "count": 1,
+        "where": [
+          "people:w_12:游方老道"
+        ]
+      },
+      {
+        "key": "assets/npc/w_old_tea.png",
+        "count": 1,
+        "where": [
+          "people:w_03:山脚阿婆"
+        ]
+      },
+      {
+        "key": "assets/npc/w_rogue_cultivator.png",
+        "count": 1,
+        "where": [
+          "people:w_05:落魄散修"
+        ]
+      },
+      {
+        "key": "assets/npc/w_storyteller.png",
+        "count": 1,
+        "where": [
+          "people:w_06:说书人"
+        ]
+      },
+      {
+        "key": "assets/npc/w_young_boy.png",
+        "count": 1,
+        "where": [
+          "people:w_01:小弟子"
+        ]
+      }
+    ],
+    "card_cg": [
+      {
+        "key": "assets/cg/ch1_coal.webp",
+        "count": 1,
+        "where": [
+          "ch1_coal"
+        ]
+      },
+      {
+        "key": "assets/cg/ch2_rub.webp",
+        "count": 1,
+        "where": [
+          "ch2_rub"
+        ]
+      },
+      {
+        "key": "assets/cg/ch3_boy.webp",
+        "count": 1,
+        "where": [
+          "ch3_boy"
+        ]
+      },
+      {
+        "key": "assets/cg/ch4_tea.webp",
+        "count": 1,
+        "where": [
+          "ch4_tea"
+        ]
+      },
+      {
+        "key": "assets/cg/s01_gate.webp",
+        "count": 1,
+        "where": [
+          "s01_gate"
+        ]
+      },
+      {
+        "key": "assets/cg/s02_broom.webp",
+        "count": 1,
+        "where": [
+          "s02_broom"
+        ]
+      },
+      {
+        "key": "assets/cg/s03_refuse.webp",
+        "count": 1,
+        "where": [
+          "s03_refuse"
+        ]
+      },
+      {
+        "key": "assets/cg/s04_bigmeet.webp",
+        "count": 1,
+        "where": [
+          "s04_bigmeet"
+        ]
+      },
+      {
+        "key": "assets/cg/s05_oldman.webp",
+        "count": 1,
+        "where": [
+          "s05_oldman"
+        ]
+      },
+      {
+        "key": "assets/cg/s06_zhao.webp",
+        "count": 1,
+        "where": [
+          "s06_zhao"
+        ]
+      },
+      {
+        "key": "assets/cg/s07_stele.webp",
+        "count": 1,
+        "where": [
+          "s07_stele"
+        ]
+      },
+      {
+        "key": "assets/cg/s08_chen.webp",
+        "count": 1,
+        "where": [
+          "s08_chen"
+        ]
+      },
+      {
+        "key": "assets/cg/s09_seventh.webp",
+        "count": 1,
+        "where": [
+          "s09_seventh"
+        ]
+      },
+      {
+        "key": "assets/cg/s10_paper.webp",
+        "count": 1,
+        "where": [
+          "s10_paper"
+        ]
+      },
+      {
+        "key": "assets/cg/s11_book.webp",
+        "count": 1,
+        "where": [
+          "s11_book"
+        ]
+      },
+      {
+        "key": "assets/cg/s12_cave.webp",
+        "count": 1,
+        "where": [
+          "s12_cave"
+        ]
+      },
+      {
+        "key": "assets/cg/s13_truth.webp",
+        "count": 1,
+        "where": [
+          "s13_truth"
+        ]
+      },
+      {
+        "key": "assets/cg/s14_night.webp",
+        "count": 1,
+        "where": [
+          "s14_night"
+        ]
+      },
+      {
+        "key": "assets/cg/s15_after.webp",
+        "count": 1,
+        "where": [
+          "s15_after"
+        ]
+      },
+      {
+        "key": "assets/cg/s16_names.webp",
+        "count": 1,
+        "where": [
+          "s16_names"
+        ]
+      },
+      {
+        "key": "assets/cg/s17_well.webp",
+        "count": 1,
+        "where": [
+          "s17_well"
+        ]
+      },
+      {
+        "key": "assets/cg/s18_last.webp",
+        "count": 1,
+        "where": [
+          "s18_last"
+        ]
+      },
+      {
+        "key": "assets/cg/s19_heir.webp",
+        "count": 1,
+        "where": [
+          "s19_heir"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-baitang.webp",
+        "count": 1,
+        "where": [
+          "w75_baitang"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-jiangheng.webp",
+        "count": 1,
+        "where": [
+          "w75_jiangheng"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-jiangyi.webp",
+        "count": 1,
+        "where": [
+          "w75_jiangyi"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-libclerk.webp",
+        "count": 1,
+        "where": [
+          "w75_libclerk"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-peiqi.webp",
+        "count": 1,
+        "where": [
+          "w75_peiqi"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-qingwu.webp",
+        "count": 1,
+        "where": [
+          "w75_qingwu"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-shen.webp",
+        "count": 1,
+        "where": [
+          "w75_shen"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-swordmaid.webp",
+        "count": 1,
+        "where": [
+          "w75_swordmaid"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-xiao.webp",
+        "count": 1,
+        "where": [
+          "w75_xiao"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-zhao.webp",
+        "count": 1,
+        "where": [
+          "w75_zhao"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-zhouyan.webp",
+        "count": 1,
+        "where": [
+          "w75_zhouyan"
+        ]
+      },
+      {
+        "key": "assets/cg/w7-e5-zongzhu.webp",
+        "count": 1,
+        "where": [
+          "w75_zongzhu"
+        ]
+      }
+    ],
+    "derived_cg": [],
+    "codex_cg": [
+      {
+        "key": "assets/cg/ch1_coal.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/ch2_rub.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/ch3_boy.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/ch4_tea.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/death.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_back.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_nameless.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_out.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_push.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_return.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_stele.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/end_thunder.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s01_gate.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s02_broom.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s03_refuse.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s04_bigmeet.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s05_oldman.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s06_zhao.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s07_stele.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s08_chen.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s09_seventh.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s10_paper.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s11_book.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s12_cave.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s13_truth.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/s14_night.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/trib_q.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      },
+      {
+        "key": "assets/cg/trib_stage.webp",
+        "count": 1,
+        "where": [
+          "CG_LIST"
+        ]
+      }
+    ],
+    "npc_pool_art": [
+      {
+        "key": "assets/npc/a_02.png",
+        "count": 1,
+        "where": [
+          "a02:执法长老"
+        ]
+      },
+      {
+        "key": "assets/npc/a_05.png",
+        "count": 1,
+        "where": [
+          "a05:掌事姑姑"
+        ]
+      },
+      {
+        "key": "assets/npc/a_09.png",
+        "count": 1,
+        "where": [
+          "a09:赤足老道"
+        ]
+      },
+      {
+        "key": "assets/npc/a_10.png",
+        "count": 1,
+        "where": [
+          "a10:药庐仙子"
+        ]
+      },
+      {
+        "key": "assets/npc/b_02.png",
+        "count": 1,
+        "where": [
+          "b02:符纸丫头"
+        ]
+      },
+      {
+        "key": "assets/npc/b_07.png",
+        "count": 1,
+        "where": [
+          "b07:符修弟子"
+        ]
+      },
+      {
+        "key": "assets/npc/b_08.png",
+        "count": 1,
+        "where": [
+          "b08:洒扫女童"
+        ]
+      },
+      {
+        "key": "assets/npc/b_09.png",
+        "count": 1,
+        "where": [
+          "b09:体修师兄"
+        ]
+      },
+      {
+        "key": "assets/npc/b_10.png",
+        "count": 1,
+        "where": [
+          "b10:阵修师姐"
+        ]
+      },
+      {
+        "key": "assets/npc/c_06.png",
+        "count": 1,
+        "where": [
+          "c06:师叔"
+        ]
+      },
+      {
+        "key": "assets/npc/c_07.png",
+        "count": 1,
+        "where": [
+          "c07:赭衣刀客"
+        ]
+      },
+      {
+        "key": "assets/npc/c_08.png",
+        "count": 1,
+        "where": [
+          "c08:书斋女子"
+        ]
+      },
+      {
+        "key": "assets/npc/c_09.png",
+        "count": 1,
+        "where": [
+          "c09:蒙面客"
+        ]
+      },
+      {
+        "key": "assets/npc/c_10.png",
+        "count": 1,
+        "where": [
+          "c10:紫衣夫人"
+        ]
+      },
+      {
+        "key": "assets/npc/d_01.png",
+        "count": 1,
+        "where": [
+          "d01:魔道客"
+        ]
+      },
+      {
+        "key": "assets/npc/dan_mid_man.png",
+        "count": 1,
+        "where": [
+          "dan_03:火候师兄"
+        ]
+      },
+      {
+        "key": "assets/npc/dan_old_woman.png",
+        "count": 1,
+        "where": [
+          "dan_02:柳婆婆"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_elder_sister.png",
+        "count": 1,
+        "where": [
+          "lv_04:师叔"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_mingyan.png",
+        "count": 1,
+        "where": [
+          "lv_02:沈红绡"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_swordgirl.png",
+        "count": 1,
+        "where": [
+          "lv_03:白棠"
+        ]
+      },
+      {
+        "key": "assets/npc/dao_lv_wenrou.png",
+        "count": 1,
+        "where": [
+          "lv_01:青梧"
+        ]
+      },
+      {
+        "key": "assets/npc/e_01.png",
+        "count": 1,
+        "where": [
+          "e01:山脚阿婆"
+        ]
+      },
+      {
+        "key": "assets/npc/elder_measure.png",
+        "count": 1,
+        "where": [
+          "elder_02:测灵长老"
+        ]
+      },
+      {
+        "key": "assets/npc/elder_woman.png",
+        "count": 1,
+        "where": [
+          "elder_03:执法长老"
+        ]
+      },
+      {
+        "key": "assets/npc/lib_young_scholar.png",
+        "count": 1,
+        "where": [
+          "lib_02:抄书弟子"
+        ]
+      },
+      {
+        "key": "assets/npc/n48.webp",
+        "count": 1,
+        "where": [
+          "n48:玄袍客"
+        ]
+      },
+      {
+        "key": "assets/npc/n49.webp",
+        "count": 1,
+        "where": [
+          "n49:紫衣娘子"
+        ]
+      },
+      {
+        "key": "assets/npc/n50.webp",
+        "count": 1,
+        "where": [
+          "n50:兜帽老道"
+        ]
+      },
+      {
+        "key": "assets/npc/n51.webp",
+        "count": 1,
+        "where": [
+          "n51:散发翁"
+        ]
+      },
+      {
+        "key": "assets/npc/n52.webp",
+        "count": 1,
+        "where": [
+          "n52:捧炉翁"
+        ]
+      },
+      {
+        "key": "assets/npc/n53.webp",
+        "count": 1,
+        "where": [
+          "n53:红衣娘子"
+        ]
+      },
+      {
+        "key": "assets/npc/n54.webp",
+        "count": 1,
+        "where": [
+          "n54:青面笠客"
+        ]
+      },
+      {
+        "key": "assets/npc/n55.webp",
+        "count": 1,
+        "where": [
+          "n55:白衣剑侍"
+        ]
+      },
+      {
+        "key": "assets/npc/n56.webp",
+        "count": 1,
+        "where": [
+          "n56:斋堂婆子"
+        ]
+      },
+      {
+        "key": "assets/npc/n57.webp",
+        "count": 1,
+        "where": [
+          "n57:抱筒小童"
+        ]
+      },
+      {
+        "key": "assets/npc/n58.webp",
+        "count": 1,
+        "where": [
+          "n58:樵夫"
+        ]
+      },
+      {
+        "key": "assets/npc/n59.webp",
+        "count": 1,
+        "where": [
+          "n59:提篮丫头"
+        ]
+      },
+      {
+        "key": "assets/npc/n60.webp",
+        "count": 1,
+        "where": [
+          "n60:提灯客"
+        ]
+      },
+      {
+        "key": "assets/npc/n61.webp",
+        "count": 1,
+        "where": [
+          "n61:挑担脚夫"
+        ]
+      },
+      {
+        "key": "assets/npc/n62.webp",
+        "count": 1,
+        "where": [
+          "n62:背笈书生"
+        ]
+      },
+      {
+        "key": "assets/npc/n63.webp",
+        "count": 1,
+        "where": [
+          "n63:布衣少年"
+        ]
+      },
+      {
+        "key": "assets/npc/n64.webp",
+        "count": 1,
+        "where": [
+          "n64:灰袍管事"
+        ]
+      },
+      {
+        "key": "assets/npc/n65.webp",
+        "count": 1,
+        "where": [
+          "n65:负薪老翁"
+        ]
+      },
+      {
+        "key": "assets/npc/n66.webp",
+        "count": 1,
+        "where": [
+          "n66:合十老僧"
+        ]
+      },
+      {
+        "key": "assets/npc/n67.webp",
+        "count": 1,
+        "where": [
+          "n67:皮甲少年"
+        ]
+      },
+      {
+        "key": "assets/npc/n68.webp",
+        "count": 1,
+        "where": [
+          "n68:紫发仙子"
+        ]
+      },
+      {
+        "key": "assets/npc/n69.webp",
+        "count": 1,
+        "where": [
+          "n69:雾中女子"
+        ]
+      },
+      {
+        "key": "assets/npc/n70.webp",
+        "count": 1,
+        "where": [
+          "n70:抱琴客"
+        ]
+      },
+      {
+        "key": "assets/npc/n71.webp",
+        "count": 1,
+        "where": [
+          "n71:黑衣剑客"
+        ]
+      },
+      {
+        "key": "assets/npc/n72.webp",
+        "count": 1,
+        "where": [
+          "n72:蓝袍剑修"
+        ]
+      },
+      {
+        "key": "assets/npc/n73.webp",
+        "count": 1,
+        "where": [
+          "n73:胖炉工"
+        ]
+      },
+      {
+        "key": "assets/npc/n74.webp",
+        "count": 1,
+        "where": [
+          "n74:采药童子"
+        ]
+      },
+      {
+        "key": "assets/npc/n75.webp",
+        "count": 1,
+        "where": [
+          "n75:披裘客"
+        ]
+      },
+      {
+        "key": "assets/npc/n76.webp",
+        "count": 1,
+        "where": [
+          "n76:拄杖翁"
+        ]
+      },
+      {
+        "key": "assets/npc/n77.webp",
+        "count": 1,
+        "where": [
+          "n77:粉衣娘子"
+        ]
+      },
+      {
+        "key": "assets/npc/n78.webp",
+        "count": 1,
+        "where": [
+          "n78:灰衣女修"
+        ]
+      },
+      {
+        "key": "assets/npc/n79.webp",
+        "count": 1,
+        "where": [
+          "n79:黄衣琵琶"
+        ]
+      },
+      {
+        "key": "assets/npc/n80.webp",
+        "count": 1,
+        "where": [
+          "n80:白衣琵琶"
+        ]
+      },
+      {
+        "key": "assets/npc/sword_keeper.png",
+        "count": 1,
+        "where": [
+          "sword_01:守剑人"
+        ]
+      },
+      {
+        "key": "assets/npc/w_blind_cook.png",
+        "count": 1,
+        "where": [
+          "w_09:盲厨子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_caravan_woman.png",
+        "count": 1,
+        "where": [
+          "w_13:商队女子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_child_ghost.png",
+        "count": 1,
+        "where": [
+          "w_10:小童"
+        ]
+      },
+      {
+        "key": "assets/npc/w_demon_boy.png",
+        "count": 1,
+        "where": [
+          "w_11:妖修少年"
+        ]
+      },
+      {
+        "key": "assets/npc/w_demon_woman.png",
+        "count": 1,
+        "where": [
+          "w_07:魔道女子"
+        ]
+      },
+      {
+        "key": "assets/npc/w_farm_woman.png",
+        "count": 1,
+        "where": [
+          "w_04:农妇"
+        ]
+      },
+      {
+        "key": "assets/npc/w_mask_man.png",
+        "count": 1,
+        "where": [
+          "w_14:面具客"
+        ]
+      },
+      {
+        "key": "assets/npc/w_monk.png",
+        "count": 1,
+        "where": [
+          "w_15:游方僧"
+        ]
+      },
+      {
+        "key": "assets/npc/w_mute_swordsman.png",
+        "count": 1,
+        "where": [
+          "w_08:哑剑客"
+        ]
+      },
+      {
+        "key": "assets/npc/w_old_priest.png",
+        "count": 1,
+        "where": [
+          "w_12:游方老道"
+        ]
+      },
+      {
+        "key": "assets/npc/w_old_tea.png",
+        "count": 1,
+        "where": [
+          "w_03:山脚阿婆"
+        ]
+      },
+      {
+        "key": "assets/npc/w_rogue_cultivator.png",
+        "count": 1,
+        "where": [
+          "w_05:落魄散修"
+        ]
+      },
+      {
+        "key": "assets/npc/w_storyteller.png",
+        "count": 1,
+        "where": [
+          "w_06:说书人"
+        ]
+      },
+      {
+        "key": "assets/npc/w_young_boy.png",
+        "count": 1,
+        "where": [
+          "w_01:小弟子"
+        ]
+      }
+    ],
+    "gallery_pano": [
+      {
+        "key": "assets/pano/abyss-bloom",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-boss-diag",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-boss-glb",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-boss-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-buff",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-claim-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat-feel",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat4",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat5",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat6",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat7",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat8",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-combat9",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-deep-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-deep-test2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-deep-test3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-difficulty-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-dom",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-entry-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-entry-test2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-final-combat",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-final-regression",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-flow-end",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-flow-end2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-flow-end3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-full-flow-check",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-full-flow-check2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-full-flow-check3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-glb-combat",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-glb-full",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-glb-full2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-glb-world",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-hero",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-inspect-boss",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-inspect-enemy",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-inspect-enemy2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-inspect-gate",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-inspect-gate2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-menu",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-menu-diff",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-menu2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-menu3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile-combat2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile-glb",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile-menu",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-mobile4",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-perf",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-perf-glb",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-pose-check",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-reward-test",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-scene-stats",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-skills",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-skills-glb",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-skills2",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-skills3",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-skills4",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-telegraph",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-ui",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/abyss-world",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      },
+      {
+        "key": "assets/pano/realm8",
+        "count": 1,
+        "where": [
+          "GALLERY"
+        ]
+      }
+    ],
+    "fixed_refs": [
+      {
+        "key": "assets/hero/hero_face.png",
+        "count": 7,
+        "where": [
+          "src/scenes.js#16",
+          "src/scenes.js#17",
+          "src/scenes.js#25",
+          "src/scenes.js#27",
+          "src/scenes.js#28",
+          "src/realm_map.js#31",
+          "src/realm_map.js#35"
+        ]
+      },
+      {
+        "key": "assets/hero/hero_idle_hd.png",
+        "count": 1,
+        "where": [
+          "src/realm_battle.js#39"
+        ]
+      },
+      {
+        "key": "assets/hero/hero_idle.png",
+        "count": 3,
+        "where": [
+          "src/realm_map.js#29",
+          "src/realm_map.js#32",
+          "src/realm_map.js#36"
+        ]
+      },
+      {
+        "key": "assets/hero/hero_run.png",
+        "count": 3,
+        "where": [
+          "src/realm_map.js#30",
+          "src/realm_map.js#33",
+          "src/realm_map.js#37"
+        ]
+      },
+      {
+        "key": "assets/pano/alchemy.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#9"
+        ]
+      },
+      {
+        "key": "assets/pano/cave.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#26"
+        ]
+      },
+      {
+        "key": "assets/pano/forest.jpg",
+        "count": 2,
+        "where": [
+          "src/scenes.js#8",
+          "src/scenes.js#24"
+        ]
+      },
+      {
+        "key": "assets/pano/fu.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#13"
+        ]
+      },
+      {
+        "key": "assets/pano/gate-sphere.jpg",
+        "count": 1,
+        "where": [
+          "src/realm_map.js#34"
+        ]
+      },
+      {
+        "key": "assets/pano/library.jpg",
+        "count": 2,
+        "where": [
+          "src/scenes.js#7",
+          "src/scenes.js#23"
+        ]
+      },
+      {
+        "key": "assets/pano/realm.jpg",
+        "count": 3,
+        "where": [
+          "src/scenes.js#11",
+          "src/scenes.js#19",
+          "src/realm_battle.js#38"
+        ]
+      },
+      {
+        "key": "assets/pano/shop.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#15"
+        ]
+      },
+      {
+        "key": "assets/pano/sword.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#10"
+        ]
+      },
+      {
+        "key": "assets/pano/zhen.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#14"
+        ]
+      },
+      {
+        "key": "assets/scenes/alchemy.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#22"
+        ]
+      },
+      {
+        "key": "assets/scenes/gate.jpg",
+        "count": 2,
+        "where": [
+          "src/scenes.js#4",
+          "src/scenes.js#21"
+        ]
+      },
+      {
+        "key": "assets/scenes/plaza.jpg",
+        "count": 2,
+        "where": [
+          "src/scenes.js#6",
+          "src/scenes.js#20"
+        ]
+      },
+      {
+        "key": "assets/scenes/sect-map-hi.jpg",
+        "count": 1,
+        "where": [
+          "src/scenes.js#5"
+        ]
+      },
+      {
+        "key": "assets/scenes/tribulation.jpg",
+        "count": 2,
+        "where": [
+          "src/scenes.js#12",
+          "src/scenes.js#18"
+        ]
+      },
+      {
+        "key": "assets/video/intro-a-poster.jpg",
+        "count": 1,
+        "where": [
+          "index.html#1"
+        ]
+      },
+      {
+        "key": "assets/video/intro-a.mp4",
+        "count": 1,
+        "where": [
+          "src/main.js#2"
+        ]
+      },
+      {
+        "key": "assets/video/intro-b.mp4",
+        "count": 1,
+        "where": [
+          "src/main.js#3"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1662 @@
+{
+  "summary": {
+    "runs": 40,
+    "seedBase": 20261216,
+    "cards": {
+      "median": 129,
+      "p10": 121,
+      "p90": 131,
+      "min": 117,
+      "max": 137,
+      "mean": 127.2,
+      "mainMedian": 65,
+      "sideMedian": 64
+    },
+    "dedup": {
+      "totalCards": 5087,
+      "uniquePerLifeMedian": 128,
+      "repeatTotal": 2,
+      "repeatRatePct": 0.04,
+      "dedupRatePct": 99.96,
+      "sideCards": 2523,
+      "sideRepeat": 0,
+      "distinctAcrossLives": 548
+    },
+    "blankYears": 0,
+    "decisions": {
+      "cardDecisionsMedian": 128,
+      "multiChoiceMedian": 127,
+      "yearActionsMedian": 64,
+      "totalPerLifeMedian": 192
+    },
+    "text": {
+      "densityCharsMedian": 34728,
+      "densityCharsMean": 34631.1,
+      "densityCharsTotal": 1385242,
+      "visibleCharsMedian": 36139,
+      "visibleCharsMean": 36312,
+      "pureMinutesMedian": 77,
+      "pureMinutesP10": 69.7,
+      "pureMinutesP90": 83.5,
+      "inclDecisionMinutesMedian": 95,
+      "inclDecisionMinutesP10": 86.7,
+      "inclDecisionMinutesP90": 100.7,
+      "visiblePureMinutesMedian": 80,
+      "visibleInclDecisionMinutesMedian": 98
+    },
+    "items": {
+      "title": 26548,
+      "body": 993186,
+      "opts": 143844,
+      "res": 221664
+    },
+    "categories": {
+      "story": 209,
+      "pick": 80,
+      "ledger": 1871,
+      "way": 319,
+      "other": 813,
+      "mid": 1124,
+      "daily": 593,
+      "chain": 78
+    }
+  },
+  "lives": [
+    {
+      "run": 0,
+      "seed": 20261216,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 33634,
+      "visChars": 34733,
+      "rawParts": {
+        "title": 690,
+        "body": 23611,
+        "opts": 3606,
+        "res": 5727
+      },
+      "visParts": {
+        "title": 690,
+        "body": 24710,
+        "opts": 3606,
+        "res": 5727
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 51,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 13,
+        "chain": 1
+      }
+    },
+    {
+      "run": 1,
+      "seed": 2674696977,
+      "end": 82,
+      "loops": 64,
+      "main": 64,
+      "side": 63,
+      "cards": 127,
+      "unique": 127,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 126,
+      "multiChoice": 122,
+      "yearActions": 63,
+      "chars": 32829,
+      "visChars": 34197,
+      "rawParts": {
+        "title": 678,
+        "body": 23177,
+        "opts": 3509,
+        "res": 5465
+      },
+      "visParts": {
+        "title": 678,
+        "body": 24545,
+        "opts": 3509,
+        "res": 5465
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 52,
+        "way": 8,
+        "other": 16,
+        "mid": 28,
+        "daily": 16
+      }
+    },
+    {
+      "run": 2,
+      "seed": 1034165442,
+      "end": 80,
+      "loops": 61,
+      "main": 61,
+      "side": 60,
+      "cards": 121,
+      "unique": 121,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 120,
+      "multiChoice": 118,
+      "yearActions": 60,
+      "chars": 29955,
+      "visChars": 32254,
+      "rawParts": {
+        "title": 644,
+        "body": 20866,
+        "opts": 3294,
+        "res": 5151
+      },
+      "visParts": {
+        "title": 644,
+        "body": 23165,
+        "opts": 3294,
+        "res": 5151
+      },
+      "cats": {
+        "story": 6,
+        "pick": 2,
+        "ledger": 44,
+        "way": 8,
+        "other": 19,
+        "mid": 28,
+        "daily": 13,
+        "chain": 1
+      }
+    },
+    {
+      "run": 3,
+      "seed": 3688601203,
+      "end": 80,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 122,
+      "yearActions": 62,
+      "chars": 33595,
+      "visChars": 34479,
+      "rawParts": {
+        "title": 637,
+        "body": 24085,
+        "opts": 3591,
+        "res": 5282
+      },
+      "visParts": {
+        "title": 637,
+        "body": 24969,
+        "opts": 3591,
+        "res": 5282
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 48,
+        "way": 8,
+        "other": 19,
+        "mid": 26,
+        "daily": 14,
+        "chain": 3
+      }
+    },
+    {
+      "run": 4,
+      "seed": 2048069668,
+      "end": 86,
+      "loops": 69,
+      "main": 69,
+      "side": 68,
+      "cards": 137,
+      "unique": 137,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 136,
+      "multiChoice": 136,
+      "yearActions": 68,
+      "chars": 35198,
+      "visChars": 37020,
+      "rawParts": {
+        "title": 722,
+        "body": 24772,
+        "opts": 3749,
+        "res": 5955
+      },
+      "visParts": {
+        "title": 722,
+        "body": 26594,
+        "opts": 3749,
+        "res": 5955
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 52,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 19,
+        "chain": 2
+      }
+    },
+    {
+      "run": 5,
+      "seed": 407538133,
+      "end": 80,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 123,
+      "yearActions": 62,
+      "chars": 33081,
+      "visChars": 34641,
+      "rawParts": {
+        "title": 658,
+        "body": 23712,
+        "opts": 3477,
+        "res": 5234
+      },
+      "visParts": {
+        "title": 658,
+        "body": 25272,
+        "opts": 3477,
+        "res": 5234
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 44,
+        "way": 8,
+        "other": 22,
+        "mid": 28,
+        "daily": 14,
+        "chain": 2
+      }
+    },
+    {
+      "run": 6,
+      "seed": 3061973894,
+      "end": 83,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 124,
+      "yearActions": 62,
+      "chars": 36197,
+      "visChars": 37747,
+      "rawParts": {
+        "title": 665,
+        "body": 26770,
+        "opts": 3389,
+        "res": 5373
+      },
+      "visParts": {
+        "title": 665,
+        "body": 28320,
+        "opts": 3389,
+        "res": 5373
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 43,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 15,
+        "chain": 3
+      }
+    },
+    {
+      "run": 7,
+      "seed": 1421442359,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 127,
+      "yearActions": 64,
+      "chars": 34181,
+      "visChars": 35741,
+      "rawParts": {
+        "title": 700,
+        "body": 24486,
+        "opts": 3546,
+        "res": 5449
+      },
+      "visParts": {
+        "title": 700,
+        "body": 26046,
+        "opts": 3546,
+        "res": 5449
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 46,
+        "way": 8,
+        "other": 19,
+        "mid": 30,
+        "daily": 14,
+        "chain": 5
+      }
+    },
+    {
+      "run": 8,
+      "seed": 4075878120,
+      "end": 85,
+      "loops": 68,
+      "main": 68,
+      "side": 67,
+      "cards": 135,
+      "unique": 135,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 134,
+      "multiChoice": 134,
+      "yearActions": 67,
+      "chars": 36946,
+      "visChars": 38045,
+      "rawParts": {
+        "title": 694,
+        "body": 26483,
+        "opts": 3881,
+        "res": 5888
+      },
+      "visParts": {
+        "title": 694,
+        "body": 27582,
+        "opts": 3881,
+        "res": 5888
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 50,
+        "way": 8,
+        "other": 19,
+        "mid": 30,
+        "daily": 18,
+        "chain": 3
+      }
+    },
+    {
+      "run": 9,
+      "seed": 2435346585,
+      "end": 80,
+      "loops": 61,
+      "main": 61,
+      "side": 60,
+      "cards": 121,
+      "unique": 121,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 120,
+      "multiChoice": 116,
+      "yearActions": 60,
+      "chars": 32422,
+      "visChars": 33698,
+      "rawParts": {
+        "title": 613,
+        "body": 23292,
+        "opts": 3324,
+        "res": 5193
+      },
+      "visParts": {
+        "title": 613,
+        "body": 24568,
+        "opts": 3324,
+        "res": 5193
+      },
+      "cats": {
+        "story": 6,
+        "pick": 2,
+        "ledger": 41,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 13,
+        "chain": 2
+      }
+    },
+    {
+      "run": 10,
+      "seed": 794815050,
+      "end": 82,
+      "loops": 64,
+      "main": 64,
+      "side": 63,
+      "cards": 127,
+      "unique": 127,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 126,
+      "multiChoice": 126,
+      "yearActions": 63,
+      "chars": 35541,
+      "visChars": 36640,
+      "rawParts": {
+        "title": 650,
+        "body": 25543,
+        "opts": 3750,
+        "res": 5598
+      },
+      "visParts": {
+        "title": 650,
+        "body": 26642,
+        "opts": 3750,
+        "res": 5598
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 45,
+        "way": 8,
+        "other": 22,
+        "mid": 29,
+        "daily": 15,
+        "chain": 1
+      }
+    },
+    {
+      "run": 11,
+      "seed": 3449250811,
+      "end": 85,
+      "loops": 66,
+      "main": 66,
+      "side": 65,
+      "cards": 131,
+      "unique": 131,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 130,
+      "multiChoice": 130,
+      "yearActions": 65,
+      "chars": 34530,
+      "visChars": 35629,
+      "rawParts": {
+        "title": 671,
+        "body": 24359,
+        "opts": 3908,
+        "res": 5592
+      },
+      "visParts": {
+        "title": 671,
+        "body": 25458,
+        "opts": 3908,
+        "res": 5592
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 50,
+        "way": 8,
+        "other": 19,
+        "mid": 28,
+        "daily": 17,
+        "chain": 2
+      }
+    },
+    {
+      "run": 12,
+      "seed": 1808719276,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 35245,
+      "visChars": 36344,
+      "rawParts": {
+        "title": 665,
+        "body": 25124,
+        "opts": 3770,
+        "res": 5686
+      },
+      "visParts": {
+        "title": 665,
+        "body": 26223,
+        "opts": 3770,
+        "res": 5686
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 46,
+        "way": 8,
+        "other": 22,
+        "mid": 29,
+        "daily": 15,
+        "chain": 2
+      }
+    },
+    {
+      "run": 13,
+      "seed": 168187741,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 37597,
+      "visChars": 38696,
+      "rawParts": {
+        "title": 702,
+        "body": 27398,
+        "opts": 3696,
+        "res": 5801
+      },
+      "visParts": {
+        "title": 702,
+        "body": 28497,
+        "opts": 3696,
+        "res": 5801
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 48,
+        "way": 8,
+        "other": 20,
+        "mid": 29,
+        "daily": 14,
+        "chain": 3
+      }
+    },
+    {
+      "run": 14,
+      "seed": 2822623502,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 37720,
+      "visChars": 40590,
+      "rawParts": {
+        "title": 641,
+        "body": 27378,
+        "opts": 3771,
+        "res": 5930
+      },
+      "visParts": {
+        "title": 641,
+        "body": 30248,
+        "opts": 3771,
+        "res": 5930
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 21,
+        "mid": 30,
+        "daily": 14
+      }
+    },
+    {
+      "run": 15,
+      "seed": 1182091967,
+      "end": 80,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 123,
+      "yearActions": 62,
+      "chars": 31802,
+      "visChars": 32691,
+      "rawParts": {
+        "title": 650,
+        "body": 22147,
+        "opts": 3633,
+        "res": 5372
+      },
+      "visParts": {
+        "title": 650,
+        "body": 23036,
+        "opts": 3633,
+        "res": 5372
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 20,
+        "mid": 27,
+        "daily": 13,
+        "chain": 1
+      }
+    },
+    {
+      "run": 16,
+      "seed": 3836527728,
+      "end": 82,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 123,
+      "yearActions": 62,
+      "chars": 33845,
+      "visChars": 35446,
+      "rawParts": {
+        "title": 652,
+        "body": 24473,
+        "opts": 3436,
+        "res": 5284
+      },
+      "visParts": {
+        "title": 652,
+        "body": 26074,
+        "opts": 3436,
+        "res": 5284
+      },
+      "cats": {
+        "story": 6,
+        "pick": 2,
+        "ledger": 42,
+        "way": 8,
+        "other": 20,
+        "mid": 28,
+        "daily": 16,
+        "chain": 3
+      }
+    },
+    {
+      "run": 17,
+      "seed": 2195996193,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 38730,
+      "visChars": 41838,
+      "rawParts": {
+        "title": 650,
+        "body": 28115,
+        "opts": 3862,
+        "res": 6103
+      },
+      "visParts": {
+        "title": 650,
+        "body": 31223,
+        "opts": 3862,
+        "res": 6103
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 15,
+        "chain": 1
+      }
+    },
+    {
+      "run": 18,
+      "seed": 555464658,
+      "end": 84,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 127,
+      "dup": 2,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 127,
+      "yearActions": 64,
+      "chars": 33441,
+      "visChars": 35280,
+      "rawParts": {
+        "title": 689,
+        "body": 23709,
+        "opts": 3614,
+        "res": 5429
+      },
+      "visParts": {
+        "title": 689,
+        "body": 25548,
+        "opts": 3614,
+        "res": 5429
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 51,
+        "way": 7,
+        "other": 19,
+        "mid": 27,
+        "daily": 17,
+        "chain": 1
+      }
+    },
+    {
+      "run": 19,
+      "seed": 3209900419,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 127,
+      "yearActions": 64,
+      "chars": 33419,
+      "visChars": 35477,
+      "rawParts": {
+        "title": 696,
+        "body": 23465,
+        "opts": 3584,
+        "res": 5674
+      },
+      "visParts": {
+        "title": 696,
+        "body": 25523,
+        "opts": 3584,
+        "res": 5674
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 46,
+        "way": 8,
+        "other": 22,
+        "mid": 29,
+        "daily": 15,
+        "chain": 2
+      }
+    },
+    {
+      "run": 20,
+      "seed": 1569368884,
+      "end": 80,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 122,
+      "yearActions": 62,
+      "chars": 36657,
+      "visChars": 37546,
+      "rawParts": {
+        "title": 609,
+        "body": 26980,
+        "opts": 3726,
+        "res": 5342
+      },
+      "visParts": {
+        "title": 609,
+        "body": 27869,
+        "opts": 3726,
+        "res": 5342
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 18,
+        "mid": 29,
+        "daily": 14
+      }
+    },
+    {
+      "run": 21,
+      "seed": 4223804645,
+      "end": 85,
+      "loops": 66,
+      "main": 66,
+      "side": 65,
+      "cards": 131,
+      "unique": 131,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 130,
+      "multiChoice": 129,
+      "yearActions": 65,
+      "chars": 34591,
+      "visChars": 35954,
+      "rawParts": {
+        "title": 706,
+        "body": 24552,
+        "opts": 3615,
+        "res": 5718
+      },
+      "visParts": {
+        "title": 706,
+        "body": 25915,
+        "opts": 3615,
+        "res": 5718
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 20,
+        "mid": 27,
+        "daily": 18,
+        "chain": 2
+      }
+    },
+    {
+      "run": 22,
+      "seed": 2583273110,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 35329,
+      "visChars": 37384,
+      "rawParts": {
+        "title": 694,
+        "body": 25377,
+        "opts": 3570,
+        "res": 5688
+      },
+      "visParts": {
+        "title": 694,
+        "body": 27432,
+        "opts": 3570,
+        "res": 5688
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 47,
+        "way": 8,
+        "other": 21,
+        "mid": 29,
+        "daily": 15,
+        "chain": 2
+      }
+    },
+    {
+      "run": 23,
+      "seed": 942741575,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 35212,
+      "visChars": 36311,
+      "rawParts": {
+        "title": 652,
+        "body": 25198,
+        "opts": 3762,
+        "res": 5600
+      },
+      "visParts": {
+        "title": 652,
+        "body": 26297,
+        "opts": 3762,
+        "res": 5600
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 47,
+        "way": 8,
+        "other": 23,
+        "mid": 28,
+        "daily": 15,
+        "chain": 1
+      }
+    },
+    {
+      "run": 24,
+      "seed": 3597177336,
+      "end": 82,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 123,
+      "yearActions": 62,
+      "chars": 36424,
+      "visChars": 38591,
+      "rawParts": {
+        "title": 633,
+        "body": 26330,
+        "opts": 3528,
+        "res": 5933
+      },
+      "visParts": {
+        "title": 633,
+        "body": 28497,
+        "opts": 3528,
+        "res": 5933
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 42,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 15,
+        "chain": 4
+      }
+    },
+    {
+      "run": 25,
+      "seed": 1956645801,
+      "end": 80,
+      "loops": 59,
+      "main": 59,
+      "side": 58,
+      "cards": 117,
+      "unique": 117,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 116,
+      "multiChoice": 115,
+      "yearActions": 58,
+      "chars": 28642,
+      "visChars": 29746,
+      "rawParts": {
+        "title": 627,
+        "body": 19628,
+        "opts": 3261,
+        "res": 5126
+      },
+      "visParts": {
+        "title": 627,
+        "body": 20732,
+        "opts": 3261,
+        "res": 5126
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 44,
+        "way": 8,
+        "other": 18,
+        "mid": 26,
+        "daily": 11,
+        "chain": 3
+      }
+    },
+    {
+      "run": 26,
+      "seed": 316114266,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 127,
+      "yearActions": 64,
+      "chars": 36867,
+      "visChars": 39737,
+      "rawParts": {
+        "title": 653,
+        "body": 26660,
+        "opts": 3726,
+        "res": 5828
+      },
+      "visParts": {
+        "title": 653,
+        "body": 29530,
+        "opts": 3726,
+        "res": 5828
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 47,
+        "way": 8,
+        "other": 23,
+        "mid": 28,
+        "daily": 15,
+        "chain": 1
+      }
+    },
+    {
+      "run": 27,
+      "seed": 2970550027,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 35036,
+      "visChars": 37229,
+      "rawParts": {
+        "title": 697,
+        "body": 25226,
+        "opts": 3597,
+        "res": 5516
+      },
+      "visParts": {
+        "title": 697,
+        "body": 27419,
+        "opts": 3597,
+        "res": 5516
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 48,
+        "way": 8,
+        "other": 22,
+        "mid": 28,
+        "daily": 15,
+        "chain": 1
+      }
+    },
+    {
+      "run": 28,
+      "seed": 1330018492,
+      "end": 85,
+      "loops": 68,
+      "main": 68,
+      "side": 67,
+      "cards": 135,
+      "unique": 135,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 134,
+      "multiChoice": 133,
+      "yearActions": 67,
+      "chars": 36315,
+      "visChars": 38591,
+      "rawParts": {
+        "title": 708,
+        "body": 26167,
+        "opts": 3665,
+        "res": 5775
+      },
+      "visParts": {
+        "title": 708,
+        "body": 28443,
+        "opts": 3665,
+        "res": 5775
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 22,
+        "mid": 29,
+        "daily": 17,
+        "chain": 3
+      }
+    },
+    {
+      "run": 29,
+      "seed": 3984454253,
+      "end": 84,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 123,
+      "yearActions": 62,
+      "chars": 32811,
+      "visChars": 34399,
+      "rawParts": {
+        "title": 666,
+        "body": 23440,
+        "opts": 3452,
+        "res": 5253
+      },
+      "visParts": {
+        "title": 666,
+        "body": 25028,
+        "opts": 3452,
+        "res": 5253
+      },
+      "cats": {
+        "story": 7,
+        "pick": 2,
+        "ledger": 44,
+        "way": 8,
+        "other": 20,
+        "mid": 28,
+        "daily": 14,
+        "chain": 2
+      }
+    },
+    {
+      "run": 30,
+      "seed": 2343922718,
+      "end": 81,
+      "loops": 61,
+      "main": 61,
+      "side": 59,
+      "cards": 120,
+      "unique": 120,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 119,
+      "multiChoice": 118,
+      "yearActions": 60,
+      "chars": 32460,
+      "visChars": 33876,
+      "rawParts": {
+        "title": 633,
+        "body": 23132,
+        "opts": 3474,
+        "res": 5221
+      },
+      "visParts": {
+        "title": 633,
+        "body": 24548,
+        "opts": 3474,
+        "res": 5221
+      },
+      "cats": {
+        "story": 7,
+        "pick": 2,
+        "ledger": 44,
+        "way": 8,
+        "other": 18,
+        "mid": 28,
+        "daily": 11,
+        "chain": 2
+      }
+    },
+    {
+      "run": 31,
+      "seed": 703391183,
+      "end": 80,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 122,
+      "yearActions": 62,
+      "chars": 37886,
+      "visChars": 41510,
+      "rawParts": {
+        "title": 610,
+        "body": 28015,
+        "opts": 3666,
+        "res": 5595
+      },
+      "visParts": {
+        "title": 610,
+        "body": 31639,
+        "opts": 3666,
+        "res": 5595
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 46,
+        "way": 8,
+        "other": 20,
+        "mid": 28,
+        "daily": 14,
+        "chain": 2
+      }
+    },
+    {
+      "run": 32,
+      "seed": 3357826944,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 127,
+      "yearActions": 64,
+      "chars": 36062,
+      "visChars": 37742,
+      "rawParts": {
+        "title": 688,
+        "body": 26355,
+        "opts": 3502,
+        "res": 5517
+      },
+      "visParts": {
+        "title": 688,
+        "body": 28035,
+        "opts": 3502,
+        "res": 5517
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 45,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 16,
+        "chain": 4
+      }
+    },
+    {
+      "run": 33,
+      "seed": 1717295409,
+      "end": 82,
+      "loops": 61,
+      "main": 61,
+      "side": 60,
+      "cards": 121,
+      "unique": 121,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 120,
+      "multiChoice": 120,
+      "yearActions": 60,
+      "chars": 31074,
+      "visChars": 32786,
+      "rawParts": {
+        "title": 622,
+        "body": 21947,
+        "opts": 3356,
+        "res": 5149
+      },
+      "visParts": {
+        "title": 622,
+        "body": 23659,
+        "opts": 3356,
+        "res": 5149
+      },
+      "cats": {
+        "story": 7,
+        "pick": 2,
+        "ledger": 42,
+        "way": 8,
+        "other": 22,
+        "mid": 27,
+        "daily": 12,
+        "chain": 1
+      }
+    },
+    {
+      "run": 34,
+      "seed": 76763874,
+      "end": 82,
+      "loops": 63,
+      "main": 63,
+      "side": 62,
+      "cards": 125,
+      "unique": 125,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 124,
+      "multiChoice": 122,
+      "yearActions": 62,
+      "chars": 34071,
+      "visChars": 35966,
+      "rawParts": {
+        "title": 651,
+        "body": 24799,
+        "opts": 3490,
+        "res": 5131
+      },
+      "visParts": {
+        "title": 651,
+        "body": 26694,
+        "opts": 3490,
+        "res": 5131
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 45,
+        "way": 8,
+        "other": 20,
+        "mid": 28,
+        "daily": 15,
+        "chain": 2
+      }
+    },
+    {
+      "run": 35,
+      "seed": 2731199635,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 39102,
+      "visChars": 41540,
+      "rawParts": {
+        "title": 654,
+        "body": 28882,
+        "opts": 3761,
+        "res": 5805
+      },
+      "visParts": {
+        "title": 654,
+        "body": 31320,
+        "opts": 3761,
+        "res": 5805
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 48,
+        "way": 8,
+        "other": 20,
+        "mid": 28,
+        "daily": 15,
+        "chain": 3
+      }
+    },
+    {
+      "run": 36,
+      "seed": 1090668100,
+      "end": 80,
+      "loops": 61,
+      "main": 61,
+      "side": 60,
+      "cards": 121,
+      "unique": 121,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 120,
+      "multiChoice": 118,
+      "yearActions": 60,
+      "chars": 36297,
+      "visChars": 37716,
+      "rawParts": {
+        "title": 637,
+        "body": 26652,
+        "opts": 3357,
+        "res": 5651
+      },
+      "visParts": {
+        "title": 637,
+        "body": 28071,
+        "opts": 3357,
+        "res": 5651
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 40,
+        "way": 8,
+        "other": 21,
+        "mid": 28,
+        "daily": 13,
+        "chain": 4
+      }
+    },
+    {
+      "run": 37,
+      "seed": 3745103861,
+      "end": 85,
+      "loops": 66,
+      "main": 66,
+      "side": 65,
+      "cards": 131,
+      "unique": 131,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 130,
+      "multiChoice": 130,
+      "yearActions": 65,
+      "chars": 34864,
+      "visChars": 37049,
+      "rawParts": {
+        "title": 683,
+        "body": 25024,
+        "opts": 3580,
+        "res": 5577
+      },
+      "visParts": {
+        "title": 683,
+        "body": 27209,
+        "opts": 3580,
+        "res": 5577
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 49,
+        "way": 8,
+        "other": 19,
+        "mid": 28,
+        "daily": 18,
+        "chain": 2
+      }
+    },
+    {
+      "run": 38,
+      "seed": 2104572326,
+      "end": 83,
+      "loops": 64,
+      "main": 64,
+      "side": 63,
+      "cards": 127,
+      "unique": 127,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 126,
+      "multiChoice": 125,
+      "yearActions": 63,
+      "chars": 31383,
+      "visChars": 32272,
+      "rawParts": {
+        "title": 675,
+        "body": 21668,
+        "opts": 3621,
+        "res": 5419
+      },
+      "visParts": {
+        "title": 675,
+        "body": 22557,
+        "opts": 3621,
+        "res": 5419
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 52,
+        "way": 8,
+        "other": 17,
+        "mid": 27,
+        "daily": 16
+      }
+    },
+    {
+      "run": 39,
+      "seed": 464040791,
+      "end": 82,
+      "loops": 65,
+      "main": 65,
+      "side": 64,
+      "cards": 129,
+      "unique": 129,
+      "dup": 0,
+      "sideDup": 0,
+      "blank": 0,
+      "decisions": 128,
+      "multiChoice": 128,
+      "yearActions": 64,
+      "chars": 34251,
+      "visChars": 35350,
+      "rawParts": {
+        "title": 683,
+        "body": 24189,
+        "opts": 3745,
+        "res": 5634
+      },
+      "visParts": {
+        "title": 683,
+        "body": 25288,
+        "opts": 3745,
+        "res": 5634
+      },
+      "cats": {
+        "story": 5,
+        "pick": 2,
+        "ledger": 48,
+        "way": 8,
+        "other": 23,
+        "mid": 28,
+        "daily": 14,
+        "chain": 1
+      }
+    }
+  ]
+}
