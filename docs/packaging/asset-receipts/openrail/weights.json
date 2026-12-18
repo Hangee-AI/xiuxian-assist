@@ -1,0 +1,106 @@
+{
+  "queried_at": "2026-12-18",
+  "source": "hf-mirror.com API (Hugging Face Hub mirror; direct huggingface.co TLS unreachable from this environment)",
+  "note": "只记录官方仓库 revision 与 LFS sha256；模型权重本体不进入仓库、不随包分发。report_h04r_prefix_checks 将 docs/handoff/REPORT_H-04R.md §1 记录的 4 个文件大小/哈希前 16 位与官方 API 返回值逐项比对。",
+  "models": {
+    "Lykon/dreamshaper-8": {
+      "revision": "a7e52b98680b1ba8ff7bce97c7f9f2e2e5337917",
+      "license": "creativeml-openrail-m",
+      "api_url": "https://hf-mirror.com/api/models/Lykon/dreamshaper-8?blobs=true",
+      "model_card_url": "https://huggingface.co/Lykon/dreamshaper-8",
+      "weight_files": [
+        {
+          "path": "safety_checker/model.fp16.safetensors",
+          "bytes": 608016280,
+          "sha256": "57ecdfa243b170f9b4cb3eefaf0f64552ef78fc0bf0eb1c5b9675308447184f6"
+        },
+        {
+          "path": "safety_checker/model.safetensors",
+          "bytes": 1215979664,
+          "sha256": "fb351a5ded815c3ff744968ad9c6b218d071b9d313d04f35e813b84b4c0ffde8"
+        },
+        {
+          "path": "text_encoder/model.fp16.safetensors",
+          "bytes": 246144152,
+          "sha256": "fda1f312e49f667179f53878e6ac717d8f37d6119cc5adb76fba88895b94d0a7"
+        },
+        {
+          "path": "text_encoder/model.safetensors",
+          "bytes": 492265168,
+          "sha256": "5cd76eb3ed326974cfd66795384e890742dfdb5a80f5f4e4cb1547d51ec75d86"
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 1719125304,
+          "sha256": "ac0a7f112b9485d3e0c492fad89891ba82c60d7b09653bf5083b5a2b592828f3"
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.safetensors",
+          "bytes": 3438167536,
+          "sha256": "89b54dc332757e6fff8caef7399e8061833d7d668d42fdbcc02b3e366921c5a6"
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 167335342,
+          "sha256": "ff38c7ec66a4ae76f466a3ade876522bff4fea8add1981cc433f518666cea33d"
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 334643268,
+          "sha256": "a02c00c3ec17e99528f0ce53bcc508729ce9f9d3e653eb1cbc99a5da0030446f"
+        }
+      ]
+    },
+    "latent-consistency/lcm-lora-sdv1-5": {
+      "revision": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+      "license": "openrail++",
+      "api_url": "https://hf-mirror.com/api/models/latent-consistency/lcm-lora-sdv1-5?blobs=true",
+      "model_card_url": "https://huggingface.co/latent-consistency/lcm-lora-sdv1-5",
+      "weight_files": [
+        {
+          "path": "pytorch_lora_weights.safetensors",
+          "bytes": 134621556,
+          "sha256": "8f90d840e075ff588a58e22c6586e2ae9a6f7922996ee6649a7f01072333afe4"
+        }
+      ]
+    }
+  },
+  "report_h04r_prefix_checks": [
+    {
+      "model": "Lykon/dreamshaper-8",
+      "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+      "expected_bytes": 1719125304,
+      "actual_bytes": 1719125304,
+      "expected_sha256_prefix16": "ac0a7f112b9485d3",
+      "actual_sha256_prefix16": "ac0a7f112b9485d3",
+      "match": true
+    },
+    {
+      "model": "Lykon/dreamshaper-8",
+      "path": "text_encoder/model.fp16.safetensors",
+      "expected_bytes": 246144152,
+      "actual_bytes": 246144152,
+      "expected_sha256_prefix16": "fda1f312e49f6671",
+      "actual_sha256_prefix16": "fda1f312e49f6671",
+      "match": true
+    },
+    {
+      "model": "Lykon/dreamshaper-8",
+      "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+      "expected_bytes": 167335342,
+      "actual_bytes": 167335342,
+      "expected_sha256_prefix16": "ff38c7ec66a4ae76",
+      "actual_sha256_prefix16": "ff38c7ec66a4ae76",
+      "match": true
+    },
+    {
+      "model": "latent-consistency/lcm-lora-sdv1-5",
+      "path": "pytorch_lora_weights.safetensors",
+      "expected_bytes": 134621556,
+      "actual_bytes": 134621556,
+      "expected_sha256_prefix16": "8f90d840e075ff58",
+      "actual_sha256_prefix16": "8f90d840e075ff58",
+      "match": true
+    }
+  ]
+}
