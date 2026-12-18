@@ -134,3 +134,12 @@ $ node scripts/validate-content.mjs
 3. **极小刷新窗口**：首卡结算完、命格尚未选时若立刻刷新，现有 `?first=1` untouched 判定不会重开首局漏斗，命格可在命簿里再定；是否需要补一条首局兜底，待 lead 定。
 4. **`test-first-hour` WARN Ⅲ-7**（陈执事记忆点自然排期不可靠）为既有 WARN，与 W7-A2 无关，按原口径保留。
 5. 未跑 `release:check` / `publish.sh` / 未部署；按约定不 push `integration` / `main`。
+
+---
+
+## 7. 交付与推送记录
+
+- 分支：`deliver/W7-A2`（基线 `lingxu/integration` @ `2d1fa4f`）
+- 代码/证据提交：`f5fc923`（`feat(W7-A2): 首卡 ≤30s — 压缩开局两屏文字墙 + 命格后置 + test-first-card`）
+- 推送：`git push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-A2:refs/heads/deliver/W7-A2` 成功（无 403；未 push `integration` / `main`；token 仅经临时 `GIT_ASKPASS` 进程环境变量传入，未写入任何文件 / 报告 / `.git/config`，脚本用后即删）。
+- 交付目录：`deliver/W7-A2/`（报告副本 + `scripts/test-first-card.mjs` + 证据副本）；证据源目录：`docs/review/w7/A2/`。
