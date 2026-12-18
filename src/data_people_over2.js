@@ -1,6 +1,6 @@
 /* 灵墟 · 人物深化覆盖包2（协作者内容区：N-10 卖符的人 fu / 赵阈 zhao / 陈执事 chen）；lead 只做接线，勿改 data_people.js 其它部分）
  *
- * 本文件**只覆盖**已有  人物的字段，不新增人物、不新增 id：
+ * 本文件**只覆盖**已有人物的字段，不新增人物、不新增 id：
  *   export const PEOPLE_OVER2 = {
  *     '<people id>': {
  *       bioExtra: [{ at: 40, text: '…' }, { at: 70, text: '…' }],   // 追加小传（按 at 排序；at>=35 不重复）

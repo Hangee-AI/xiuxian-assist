@@ -62,7 +62,7 @@ const RESOLVE_ELSE = {
   cut: '你会问出那句「地脉能不能不填」，然后把一身道行倒回井里。',
 };
 
-/* 同一世里每次算出来的「另一条路」要是同一條：
+/* 同一世里每次算出来的「另一条路」要是同一条：
  * 不能大限页和人物页各说一条，玩家会以为山里有两条没走的路。 */
 function altOf(l, keys, chosen, salt) {
   const rest = keys.filter((k) => k !== chosen);
