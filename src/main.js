@@ -9,9 +9,10 @@ import {
 } from './legal.js';
 
 /* ------------------------------------------------------------------ *
- *  灵墟 · 标题页
- *  旧 3D 广场已删：这里只负责「启航 / 继续命途」和命簿、设置、名单。
- *  「启航」按 K-04 直接进 2D 主游戏首局（不播序章、不经山门全景）；
+ *  灵墟 · 标题页（W7-A3 标题页 2.0）
+ *  三帧主视觉（山门 / 云游 / 后山）慢推交叉淡入；标题与副标呼吸；八项菜单 + hover 音效。
+ *  旧 3D 广场已删：这里只负责「继续命途 / 新开一世」和云游、后山、命簿、设置、说明、名单。
+ *  「新开一世」按 K-04 直接进 2D 主游戏首局（不播序章、不经山门全景）；
  *  「继续命途」读旧档进 panorama.html（序章视频与山门全景），叩门入宗后再进 2D 主体。
  * ------------------------------------------------------------------ */
 
@@ -270,9 +271,10 @@ function openLedger() {
           <p class="le-title">此簿尚白</p>
           <p class="le-words">命簿不替你写。新开一世，从测灵根那一笔起，才算有了字。</p>
         </div>
-        <div class="panel-acts"><button class="btn ghost" id="ledger-import" type="button">接回命簿</button></div>`,
+        <div class="panel-acts"><button class="btn ghost" id="ledger-import" type="button">接回命簿</button><button class="btn ghost" id="ledger-saves" type="button">存档 · 三档</button></div>`,
       mount(body) {
         body.querySelector('#ledger-import')?.addEventListener('click', () => openTransfer('import'));
+        body.querySelector('#ledger-saves')?.addEventListener('click', openSaves);
       },
     });
     return;
@@ -334,10 +336,12 @@ function openLedger() {
       <div class="panel-acts">
         <button class="btn ghost" id="ledger-export" type="button">带走命簿</button>
         <button class="btn ghost" id="ledger-import" type="button">接回命簿</button>
+        <button class="btn ghost" id="ledger-saves" type="button">存档 · 三档</button>
       </div>`,
     mount(body) {
       body.querySelector('#ledger-export')?.addEventListener('click', () => openTransfer('export'));
       body.querySelector('#ledger-import')?.addEventListener('click', () => openTransfer('import'));
+      body.querySelector('#ledger-saves')?.addEventListener('click', openSaves);
     },
   });
 }
@@ -656,7 +660,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只存命簿（含槽位与自动备份）、设置、图鉴/成就等本地记录；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
           <div class="legal-btn-row">
@@ -827,8 +831,8 @@ function enter() {
   }, 620);
 }
 
-/* ---------------------------- 启航 ---------------------------- */
-/* 首屏「启航」不再绕全景页：清掉旧命簿（有旧档时先确认），
+/* ---------------------------- 新开一世 ---------------------------- */
+/* 首屏「新开一世」不再绕全景页：清掉旧命簿（有旧档时先确认），
    直接进 scenes 的首局漏斗，第一笔由 _openFirstRun 接着落。 */
 function startFirstRun() {
   try { sessionStorage.removeItem('lingxu.autostart'); } catch {}
@@ -865,6 +869,154 @@ function setupYujianHint() {
   document.getElementById('title-yujian-close')?.addEventListener('click', () => {
     hint.hidden = true;
   });
+}
+
+/* ---------------------------- 标题页 2.0（W7-A3） ----------------------------
+   首帧「山门」已由 index.html 内联脚本立刻挂载；这里延迟挂载「云游 / 后山」两帧，
+   每 7.2 秒交叉淡入并重新起慢推（9.2s ease-out），全程不碰路由与存档 key。
+   B1 主视觉（public/assets/art/w7/）到位后，把下面对应的 webp/jpg 路径替换即可。 */
+const TITLE_EXTRA_FRAMES = [
+  {
+    id: 'yun',
+    webpSrcset: './assets/scenes/resp/keyart-v3-c-960.webp 960w, ./assets/scenes/resp/keyart-v3-c-1600.webp 1600w',
+    jpgSrcset: './assets/scenes/resp/keyart-v3-c-960.jpg 960w, ./assets/scenes/resp/keyart-v3-c-1600.jpg 1600w, ./assets/scenes/keyart-v3-c.jpg 2560w',
+    src: './assets/scenes/resp/keyart-v3-c-1600.jpg',
+  },
+  {
+    id: 'back',
+    jpgSrcset: './assets/scenes/resp/forest-v3-640.jpg 640w, ./assets/scenes/resp/forest-v3-960.jpg 960w, ./assets/scenes/resp/forest-v3-1280.jpg 1280w, ./assets/scenes/resp/forest-v3-1440.jpg 1440w',
+    src: './assets/scenes/resp/forest-v3-1440.jpg',
+  },
+];
+
+let titleHoverPlays = 0;
+
+function buildTitleFrame(def) {
+  const frame = document.createElement('div');
+  frame.className = 'tb-frame';
+  frame.id = `tb-${def.id}`;
+  frame.dataset.frame = def.id;
+  const pic = document.createElement('picture');
+  if (def.webpSrcset) {
+    const webp = document.createElement('source');
+    webp.type = 'image/webp';
+    webp.sizes = '100vw';
+    webp.srcset = def.webpSrcset;
+    pic.appendChild(webp);
+  }
+  const img = document.createElement('img');
+  img.width = 2560;
+  img.height = 1440;
+  img.alt = '';
+  img.decoding = 'async';
+  img.sizes = '100vw';
+  if (def.jpgSrcset) img.srcset = def.jpgSrcset;
+  img.src = def.src;
+  pic.appendChild(img);
+  frame.appendChild(pic);
+  return frame;
+}
+
+function setupTitleBackdrop() {
+  const bg = document.getElementById('title-bg');
+  if (!bg) return;
+  const frameList = () => [...bg.querySelectorAll('.tb-frame')];
+  const dots = [...document.querySelectorAll('#title-scenes span')];
+  const prefersReduce = () =>
+    document.documentElement.dataset.motion === 'reduce' ||
+    !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let idx = 0;
+  let timer = null;
+  let mounted = false;
+
+  const setScene = (i) => {
+    const list = frameList();
+    if (!list.length) return;
+    idx = ((i % list.length) + list.length) % list.length;
+    list.forEach((f, k) => {
+      if (k === idx) {
+        f.classList.remove('active');
+        void f.offsetWidth; /* 重起慢推 */
+        f.classList.add('on', 'active');
+      } else {
+        f.classList.remove('on', 'active');
+      }
+    });
+    const id = list[idx].dataset.frame;
+    dots.forEach((d) => d.classList.toggle('on', d.dataset.scene === id));
+  };
+
+  const canCycle = () =>
+    frameList().length > 1 && !prefersReduce() && !document.hidden &&
+    !introEl?.classList.contains('gate-open') && !introEl?.classList.contains('gone');
+
+  const schedule = () => {
+    clearTimeout(timer);
+    if (!canCycle()) return;
+    const ms = readSettings().quality === 'low' ? 9000 : 7200;
+    timer = window.setTimeout(() => {
+      if (canCycle()) setScene(idx + 1);
+      schedule();
+    }, ms);
+  };
+
+  const mountRest = () => {
+    if (mounted) return;
+    mounted = true;
+    for (const def of TITLE_EXTRA_FRAMES) {
+      if (!bg.querySelector(`.tb-frame[data-frame="${def.id}"]`)) bg.appendChild(buildTitleFrame(def));
+    }
+    if (!prefersReduce()) {
+      setScene(0);
+      schedule();
+    }
+  };
+
+  /* 等首帧落定（或 1.2 秒兜底）再拉第二、三帧，不和首屏抢带宽。 */
+  const gateImg = bg.querySelector('.tb-frame[data-frame="gate"] img');
+  if (gateImg) {
+    const kick = () => window.setTimeout(mountRest, 260);
+    if (gateImg.complete && gateImg.naturalWidth) kick();
+    else {
+      gateImg.addEventListener('load', kick, { once: true });
+      gateImg.addEventListener('error', kick, { once: true });
+      window.setTimeout(kick, 1200);
+    }
+  } else {
+    window.setTimeout(mountRest, 300);
+  }
+  document.addEventListener('visibilitychange', schedule);
+
+  /* 诊断口：给验收脚本读当前帧与切换次数（不参与玩法 / 存档）。 */
+  window.__titleA3 = {
+    version: '2.0',
+    get frames() { return frameList().map((f) => f.dataset.frame); },
+    get active() { return frameList()[idx]?.dataset.frame || 'gate'; },
+    get cyclable() { return canCycle(); },
+    next() { setScene(idx + 1); schedule(); },
+    hoverPlays() { return titleHoverPlays; },
+  };
+}
+
+/* hover 音效：只挂菜单按钮；触屏不触发；音频引擎在首次真实手势后才建 AudioContext。 */
+function setupMenuHoverSfx() {
+  const buttons = [...document.querySelectorAll('#intro .title-item, #intro .title-secondary button')];
+  let lastAt = 0;
+  const ping = (btn) => {
+    if (btn.disabled) return;
+    const now = performance.now();
+    if (now - lastAt < 80) return;
+    lastAt = now;
+    titleHoverPlays += 1;
+    playSfx('open');
+  };
+  for (const btn of buttons) {
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      ping(btn);
+    });
+    btn.addEventListener('focus', () => ping(btn));
+  }
 }
 
 /* ---------------------------- 启动 ---------------------------- */
@@ -939,7 +1091,6 @@ function boot() {
     }, 380);
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
-  document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', () => openAbout());
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
@@ -949,6 +1100,8 @@ function boot() {
     if (!btn || btn.disabled) return;
     playSfx('click');
   });
+  setupMenuHoverSfx();
+  setupTitleBackdrop();
   setupYujianHint();
   const versionEl = document.getElementById('title-version');
   if (versionEl) versionEl.textContent = `${LEGAL_CONFIG.version} · 存档只留本机`;
@@ -962,6 +1115,12 @@ function boot() {
     e.preventDefault();
     openLegal(btn.dataset.legalOpen || 'age');
   });
+
+  /* 兼容旧链接：保留 ?from=（abyss / backhill / yujian / index…）、?intro=1、?nointro=1
+     与 #auto / lingxu.autostart 的原行为；只记录来源，不改 URL、不拦旧入口。 */
+  const bootQs = new URLSearchParams(location.search);
+  const from = bootQs.get('from');
+  if (from) document.documentElement.dataset.from = from;
 
   let autostart = false;
   try {
