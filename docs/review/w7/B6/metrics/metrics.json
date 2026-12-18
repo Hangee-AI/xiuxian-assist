@@ -1,0 +1,638 @@
+{
+  "1440x900": {
+    "back": {
+      "before": {
+        "mean_luma": 0.2043,
+        "rms_contrast": 0.1693,
+        "shadow_clip_ratio": 0.00053,
+        "highlight_clip_ratio": 0.0037,
+        "mean_saturation": 0.0406,
+        "warm_light_area_ratio": 0.1068,
+        "laplacian_var": 0.00967
+      },
+      "after": {
+        "mean_luma": 0.2553,
+        "rms_contrast": 0.1779,
+        "shadow_clip_ratio": 0.0,
+        "highlight_clip_ratio": 0.00324,
+        "mean_saturation": 0.0413,
+        "warm_light_area_ratio": 0.2127,
+        "laplacian_var": 0.0093
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 18.754,
+        "changed_pixel_ratio_gt8": 0.575
+      },
+      "render_before": {
+        "calls": 413,
+        "triangles": 24090,
+        "geometries": 366,
+        "textures": 20
+      },
+      "render_after": {
+        "calls": 411,
+        "triangles": 23562,
+        "geometries": 364,
+        "textures": 20
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.6,
+        "z": 16,
+        "y": -0.12,
+        "yaw": 0.03,
+        "pitch": 0.11
+      },
+      "player_after": {
+        "x": 0.6,
+        "z": 15,
+        "y": -0.16,
+        "yaw": 0.03,
+        "pitch": 0.14
+      },
+      "loadMs_before": 11991,
+      "loadMs_after": 8923
+    },
+    "abyss": {
+      "before": {
+        "mean_luma": 0.1931,
+        "rms_contrast": 0.1517,
+        "shadow_clip_ratio": 0.0,
+        "highlight_clip_ratio": 0.00101,
+        "mean_saturation": 0.0217,
+        "warm_light_area_ratio": 0.0314,
+        "laplacian_var": 0.00846
+      },
+      "after": {
+        "mean_luma": 0.2225,
+        "rms_contrast": 0.1863,
+        "shadow_clip_ratio": 0.00018,
+        "highlight_clip_ratio": 0.00292,
+        "mean_saturation": 0.0223,
+        "warm_light_area_ratio": 0.0346,
+        "laplacian_var": 0.00856
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 25.815,
+        "changed_pixel_ratio_gt8": 0.5809
+      },
+      "render_before": {
+        "calls": 209,
+        "triangles": 33552,
+        "geometries": 182,
+        "textures": 18
+      },
+      "render_after": {
+        "calls": 230,
+        "triangles": 34438,
+        "geometries": 190,
+        "textures": 18
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.5,
+        "z": 12.9,
+        "y": 1.68,
+        "yaw": 0.03,
+        "pitch": 0.05
+      },
+      "player_after": {
+        "x": 0.5,
+        "z": 13.6,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.16
+      },
+      "loadMs_before": 11991,
+      "loadMs_after": 8923
+    },
+    "grove": {
+      "before": {
+        "mean_luma": 0.2572,
+        "rms_contrast": 0.2402,
+        "shadow_clip_ratio": 0.00464,
+        "highlight_clip_ratio": 4e-05,
+        "mean_saturation": 0.0233,
+        "warm_light_area_ratio": 0.0428,
+        "laplacian_var": 0.01441
+      },
+      "after": {
+        "mean_luma": 0.2811,
+        "rms_contrast": 0.2536,
+        "shadow_clip_ratio": 0.00074,
+        "highlight_clip_ratio": 3e-05,
+        "mean_saturation": 0.0262,
+        "warm_light_area_ratio": 0.0564,
+        "laplacian_var": 0.0141
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 19.075,
+        "changed_pixel_ratio_gt8": 0.471
+      },
+      "render_before": {
+        "calls": 248,
+        "triangles": 24354,
+        "geometries": 203,
+        "textures": 20
+      },
+      "render_after": {
+        "calls": 266,
+        "triangles": 24942,
+        "geometries": 211,
+        "textures": 20
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.5,
+        "z": 11.6,
+        "y": 1.68,
+        "yaw": 0.03,
+        "pitch": 0.04
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 12.2,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.06
+      },
+      "loadMs_before": 11991,
+      "loadMs_after": 8923
+    },
+    "burn": {
+      "before": {
+        "mean_luma": 0.171,
+        "rms_contrast": 0.1461,
+        "shadow_clip_ratio": 0.0,
+        "highlight_clip_ratio": 0.00104,
+        "mean_saturation": 0.068,
+        "warm_light_area_ratio": 0.1635,
+        "laplacian_var": 0.00849
+      },
+      "after": {
+        "mean_luma": 0.1883,
+        "rms_contrast": 0.1604,
+        "shadow_clip_ratio": 0.01302,
+        "highlight_clip_ratio": 0.00076,
+        "mean_saturation": 0.0779,
+        "warm_light_area_ratio": 0.2494,
+        "laplacian_var": 0.00835
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 16.431,
+        "changed_pixel_ratio_gt8": 0.4724
+      },
+      "render_before": {
+        "calls": 374,
+        "triangles": 23080,
+        "geometries": 311,
+        "textures": 22
+      },
+      "render_after": {
+        "calls": 371,
+        "triangles": 22868,
+        "geometries": 306,
+        "textures": 22
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.4,
+        "z": 10.8,
+        "y": 1.68,
+        "yaw": -0.04,
+        "pitch": 0.09
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 10.4,
+        "y": 1.64,
+        "yaw": -0.04,
+        "pitch": 0.15
+      },
+      "loadMs_before": 11991,
+      "loadMs_after": 8923
+    },
+    "deep": {
+      "before": {
+        "mean_luma": 0.1951,
+        "rms_contrast": 0.149,
+        "shadow_clip_ratio": 0.00052,
+        "highlight_clip_ratio": 0.00039,
+        "mean_saturation": 0.0236,
+        "warm_light_area_ratio": 0.0637,
+        "laplacian_var": 0.00987
+      },
+      "after": {
+        "mean_luma": 0.2546,
+        "rms_contrast": 0.1674,
+        "shadow_clip_ratio": 5e-05,
+        "highlight_clip_ratio": 3e-05,
+        "mean_saturation": 0.0241,
+        "warm_light_area_ratio": 0.0684,
+        "laplacian_var": 0.00955
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 19.596,
+        "changed_pixel_ratio_gt8": 0.6492
+      },
+      "render_before": {
+        "calls": 282,
+        "triangles": 23966,
+        "geometries": 209,
+        "textures": 25
+      },
+      "render_after": {
+        "calls": 300,
+        "triangles": 24130,
+        "geometries": 217,
+        "textures": 25
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.4,
+        "z": 11.6,
+        "y": 1.68,
+        "yaw": 0.02,
+        "pitch": 0.06
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 10.8,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.1
+      },
+      "loadMs_before": 11991,
+      "loadMs_after": 8923
+    }
+  },
+  "390x844": {
+    "back": {
+      "before": {
+        "mean_luma": 0.2665,
+        "rms_contrast": 0.2069,
+        "shadow_clip_ratio": 0.00209,
+        "highlight_clip_ratio": 0.00224,
+        "mean_saturation": 0.045,
+        "warm_light_area_ratio": 0.0678,
+        "laplacian_var": 0.01871
+      },
+      "after": {
+        "mean_luma": 0.3122,
+        "rms_contrast": 0.2019,
+        "shadow_clip_ratio": 0.0,
+        "highlight_clip_ratio": 0.00084,
+        "mean_saturation": 0.043,
+        "warm_light_area_ratio": 0.1602,
+        "laplacian_var": 0.01689
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 16.676,
+        "changed_pixel_ratio_gt8": 0.5241
+      },
+      "render_before": {
+        "calls": 299,
+        "triangles": 20632,
+        "geometries": 299,
+        "textures": 20
+      },
+      "render_after": {
+        "calls": 280,
+        "triangles": 17710,
+        "geometries": 275,
+        "textures": 20
+      },
+      "points_on_before": 2,
+      "points_on_after": 2,
+      "player_before": {
+        "x": 0.6,
+        "z": 16,
+        "y": -0.12,
+        "yaw": 0.03,
+        "pitch": 0.11
+      },
+      "player_after": {
+        "x": 0.6,
+        "z": 15,
+        "y": -0.16,
+        "yaw": 0.03,
+        "pitch": 0.14
+      },
+      "loadMs_before": 6246,
+      "loadMs_after": 5422
+    },
+    "abyss": {
+      "before": {
+        "mean_luma": 0.2596,
+        "rms_contrast": 0.1951,
+        "shadow_clip_ratio": 5e-05,
+        "highlight_clip_ratio": 0.00427,
+        "mean_saturation": 0.0294,
+        "warm_light_area_ratio": 0.0643,
+        "laplacian_var": 0.01995
+      },
+      "after": {
+        "mean_luma": 0.314,
+        "rms_contrast": 0.2258,
+        "shadow_clip_ratio": 0.0001,
+        "highlight_clip_ratio": 0.00564,
+        "mean_saturation": 0.0304,
+        "warm_light_area_ratio": 0.0585,
+        "laplacian_var": 0.01954
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 32.909,
+        "changed_pixel_ratio_gt8": 0.6197
+      },
+      "render_before": {
+        "calls": 186,
+        "triangles": 31460,
+        "geometries": 176,
+        "textures": 18
+      },
+      "render_after": {
+        "calls": 202,
+        "triangles": 31558,
+        "geometries": 182,
+        "textures": 18
+      },
+      "points_on_before": 2,
+      "points_on_after": 2,
+      "player_before": {
+        "x": 0.5,
+        "z": 12.9,
+        "y": 1.68,
+        "yaw": 0.03,
+        "pitch": 0.05
+      },
+      "player_after": {
+        "x": 0.5,
+        "z": 13.6,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.16
+      },
+      "loadMs_before": 6246,
+      "loadMs_after": 5422
+    },
+    "grove": {
+      "before": {
+        "mean_luma": 0.2561,
+        "rms_contrast": 0.2461,
+        "shadow_clip_ratio": 0.00723,
+        "highlight_clip_ratio": 0.0,
+        "mean_saturation": 0.0229,
+        "warm_light_area_ratio": 0.0413,
+        "laplacian_var": 0.0257
+      },
+      "after": {
+        "mean_luma": 0.2784,
+        "rms_contrast": 0.255,
+        "shadow_clip_ratio": 0.00292,
+        "highlight_clip_ratio": 0.0,
+        "mean_saturation": 0.0249,
+        "warm_light_area_ratio": 0.0558,
+        "laplacian_var": 0.02537
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 15.421,
+        "changed_pixel_ratio_gt8": 0.459
+      },
+      "render_before": {
+        "calls": 197,
+        "triangles": 20554,
+        "geometries": 183,
+        "textures": 20
+      },
+      "render_after": {
+        "calls": 220,
+        "triangles": 20876,
+        "geometries": 192,
+        "textures": 20
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.5,
+        "z": 11.6,
+        "y": 1.68,
+        "yaw": 0.03,
+        "pitch": 0.04
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 12.2,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.06
+      },
+      "loadMs_before": 6246,
+      "loadMs_after": 5422
+    },
+    "burn": {
+      "before": {
+        "mean_luma": 0.1855,
+        "rms_contrast": 0.1538,
+        "shadow_clip_ratio": 0.001,
+        "highlight_clip_ratio": 0.00113,
+        "mean_saturation": 0.0893,
+        "warm_light_area_ratio": 0.1978,
+        "laplacian_var": 0.01869
+      },
+      "after": {
+        "mean_luma": 0.211,
+        "rms_contrast": 0.166,
+        "shadow_clip_ratio": 0.00021,
+        "highlight_clip_ratio": 0.00103,
+        "mean_saturation": 0.1028,
+        "warm_light_area_ratio": 0.3109,
+        "laplacian_var": 0.01793
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 17.309,
+        "changed_pixel_ratio_gt8": 0.4947
+      },
+      "render_before": {
+        "calls": 168,
+        "triangles": 11034,
+        "geometries": 174,
+        "textures": 22
+      },
+      "render_after": {
+        "calls": 178,
+        "triangles": 11120,
+        "geometries": 177,
+        "textures": 22
+      },
+      "points_on_before": 1,
+      "points_on_after": 1,
+      "player_before": {
+        "x": 0.4,
+        "z": 10.8,
+        "y": 1.68,
+        "yaw": -0.04,
+        "pitch": 0.09
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 10.4,
+        "y": 1.64,
+        "yaw": -0.04,
+        "pitch": 0.15
+      },
+      "loadMs_before": 6246,
+      "loadMs_after": 5422
+    },
+    "deep": {
+      "before": {
+        "mean_luma": 0.2566,
+        "rms_contrast": 0.1744,
+        "shadow_clip_ratio": 0.00189,
+        "highlight_clip_ratio": 0.0,
+        "mean_saturation": 0.0319,
+        "warm_light_area_ratio": 0.1527,
+        "laplacian_var": 0.02293
+      },
+      "after": {
+        "mean_luma": 0.3068,
+        "rms_contrast": 0.1914,
+        "shadow_clip_ratio": 0.00214,
+        "highlight_clip_ratio": 0.0,
+        "mean_saturation": 0.0307,
+        "warm_light_area_ratio": 0.1411,
+        "laplacian_var": 0.02163
+      },
+      "diff": {
+        "mean_abs_diff_0_255": 19.166,
+        "changed_pixel_ratio_gt8": 0.5559
+      },
+      "render_before": {
+        "calls": 194,
+        "triangles": 15784,
+        "geometries": 152,
+        "textures": 25
+      },
+      "render_after": {
+        "calls": 203,
+        "triangles": 15880,
+        "geometries": 156,
+        "textures": 24
+      },
+      "points_on_before": 4,
+      "points_on_after": 4,
+      "player_before": {
+        "x": 0.4,
+        "z": 11.6,
+        "y": 1.68,
+        "yaw": 0.02,
+        "pitch": 0.06
+      },
+      "player_after": {
+        "x": 0.4,
+        "z": 10.8,
+        "y": 1.66,
+        "yaw": 0.02,
+        "pitch": 0.1
+      },
+      "loadMs_before": 6246,
+      "loadMs_after": 5422
+    }
+  },
+  "frame_bench_1440": {
+    "back": {
+      "before_frame_ms": 4516.5,
+      "after_frame_ms": 5344.2,
+      "before_render": {
+        "calls": 413,
+        "triangles": 24090,
+        "geometries": 366,
+        "textures": 20
+      },
+      "after_render": {
+        "calls": 411,
+        "triangles": 23562,
+        "geometries": 364,
+        "textures": 20
+      },
+      "before_loadMs": 8596,
+      "after_loadMs": 12297
+    },
+    "abyss": {
+      "before_frame_ms": 4294.3,
+      "after_frame_ms": 3083.2,
+      "before_render": {
+        "calls": 209,
+        "triangles": 33552,
+        "geometries": 182,
+        "textures": 18
+      },
+      "after_render": {
+        "calls": 230,
+        "triangles": 34438,
+        "geometries": 190,
+        "textures": 18
+      },
+      "before_loadMs": 8596,
+      "after_loadMs": 12297
+    },
+    "grove": {
+      "before_frame_ms": 6927.5,
+      "after_frame_ms": 7433.0,
+      "before_render": {
+        "calls": 248,
+        "triangles": 24354,
+        "geometries": 203,
+        "textures": 20
+      },
+      "after_render": {
+        "calls": 266,
+        "triangles": 24942,
+        "geometries": 211,
+        "textures": 20
+      },
+      "before_loadMs": 8596,
+      "after_loadMs": 12297
+    },
+    "burn": {
+      "before_frame_ms": 4738.7,
+      "after_frame_ms": 5038.7,
+      "before_render": {
+        "calls": 374,
+        "triangles": 23080,
+        "geometries": 311,
+        "textures": 22
+      },
+      "after_render": {
+        "calls": 371,
+        "triangles": 22868,
+        "geometries": 306,
+        "textures": 22
+      },
+      "before_loadMs": 8596,
+      "after_loadMs": 12297
+    },
+    "deep": {
+      "before_frame_ms": 5555.3,
+      "after_frame_ms": 5927.5,
+      "before_render": {
+        "calls": 282,
+        "triangles": 23966,
+        "geometries": 209,
+        "textures": 25
+      },
+      "after_render": {
+        "calls": 300,
+        "triangles": 24130,
+        "geometries": 217,
+        "textures": 25
+      },
+      "before_loadMs": 8596,
+      "after_loadMs": 12297
+    }
+  }
+}

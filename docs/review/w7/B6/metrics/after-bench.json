@@ -1,0 +1,145 @@
+{
+  "back": {
+    "file": "bench-after3/after-back-1440x900.png",
+    "scene": "back",
+    "loadMs": 12297,
+    "quality": "high",
+    "render": {
+      "calls": 411,
+      "triangles": 23562,
+      "geometries": 364,
+      "textures": 20
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.6,
+      "z": 15,
+      "y": -0.16,
+      "yaw": 0.03,
+      "pitch": 0.14
+    },
+    "frame_ms": 5344.2,
+    "frame_deltas_ms": [
+      5366.5,
+      5333.1,
+      5333.1
+    ]
+  },
+  "abyss": {
+    "file": "bench-after3/after-abyss-1440x900.png",
+    "scene": "abyss",
+    "loadMs": 12297,
+    "quality": "high",
+    "render": {
+      "calls": 230,
+      "triangles": 34438,
+      "geometries": 190,
+      "textures": 18
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.5,
+      "z": 13.6,
+      "y": 1.66,
+      "yaw": 0.02,
+      "pitch": 0.16
+    },
+    "frame_ms": 3083.2,
+    "frame_deltas_ms": [
+      116.7,
+      8982.9,
+      150.0
+    ]
+  },
+  "grove": {
+    "file": "bench-after3/after-grove-1440x900.png",
+    "scene": "grove",
+    "loadMs": 12297,
+    "quality": "high",
+    "render": {
+      "calls": 266,
+      "triangles": 24942,
+      "geometries": 211,
+      "textures": 20
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.4,
+      "z": 12.2,
+      "y": 1.66,
+      "yaw": 0.02,
+      "pitch": 0.06
+    },
+    "frame_ms": 7433.0,
+    "frame_deltas_ms": [
+      7449.7,
+      7466.3,
+      7383.1
+    ]
+  },
+  "burn": {
+    "file": "bench-after3/after-burn-1440x900.png",
+    "scene": "burn",
+    "loadMs": 12297,
+    "quality": "high",
+    "render": {
+      "calls": 371,
+      "triangles": 22868,
+      "geometries": 306,
+      "textures": 22
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.4,
+      "z": 10.4,
+      "y": 1.64,
+      "yaw": -0.04,
+      "pitch": 0.15
+    },
+    "frame_ms": 5038.7,
+    "frame_deltas_ms": [
+      5033.1,
+      5016.5,
+      5066.4
+    ]
+  },
+  "deep": {
+    "file": "bench-after3/after-deep-1440x900.png",
+    "scene": "deep",
+    "loadMs": 12297,
+    "quality": "high",
+    "render": {
+      "calls": 300,
+      "triangles": 24130,
+      "geometries": 217,
+      "textures": 25
+    },
+    "pointsOn": 4,
+    "player": {
+      "x": 0.4,
+      "z": 10.8,
+      "y": 1.66,
+      "yaw": 0.02,
+      "pitch": 0.1
+    },
+    "frame_ms": 5927.5,
+    "frame_deltas_ms": [
+      5866.4,
+      5966.5,
+      5949.7
+    ]
+  },
+  "_meta": {
+    "tag": "after",
+    "viewport": [
+      1440,
+      900
+    ],
+    "url": "http://127.0.0.1:5191/shijing.html?q=high",
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "elapsed_s": 243.6
+  }
+}

@@ -1,0 +1,564 @@
+diff --git a/src/shijing.js b/src/shijing.js
+index 6557b70..6fda7e6 100644
+--- a/src/shijing.js
++++ b/src/shijing.js
+@@ -57,11 +57,11 @@ const BUILDERS = {
+ 
+ /* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；rim 轮廓光 [色, 强, 偏移]；exp 曝光 */
+ const LIGHTS = {
+-  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.28], sun: ['#ffd0a0', 3.0, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.55, [18, 18, -22]], exp: 1.04 },
+-  abyss: { hemi: ['#9cbcc6', '#35443f', 1.2], sun: ['#e8eedc', 2.3, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.6, [-14, 14, -20]], exp: 1.09 },
+-  grove: { hemi: ['#a8c0b8', '#33443a', 1.2], sun: ['#f0e2c2', 2.4, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.5, [16, 20, -18]], exp: 1.08 },
+-  burn: { hemi: ['#94a0bc', '#3c3228', 0.94], sun: ['#ffbe88', 2.0, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.65, [16, 14, -20]], exp: 1.07 },
+-  deep: { hemi: ['#b4cccc', '#3e4a40', 1.24], sun: ['#ffe2bc', 2.65, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.55, [-16, 18, -20]], exp: 1.06 },
++  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.22], sun: ['#ffd0a0', 3.2, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.62, [18, 18, -22]], exp: 1.08 },
++  abyss: { hemi: ['#9cbcc6', '#35443f', 1.14], sun: ['#e8eedc', 2.5, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.68, [-14, 14, -20]], exp: 1.12 },
++  grove: { hemi: ['#a8c0b8', '#33443a', 1.15], sun: ['#f0e2c2', 2.6, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.58, [16, 20, -18]], exp: 1.1 },
++  burn: { hemi: ['#94a0bc', '#3c3228', 0.9], sun: ['#ffbe88', 2.1, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.75, [16, 14, -20]], exp: 1.1 },
++  deep: { hemi: ['#b4cccc', '#3e4a40', 1.18], sun: ['#ffe2bc', 2.85, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.65, [-16, 18, -20]], exp: 1.1 },
+ };
+ 
+ const POINT_MAP = new Map(ALL_POINTS.map((p) => [p.id, p]));
+diff --git a/src/shijing/backmount.js b/src/shijing/backmount.js
+index da46794..1222468 100644
+--- a/src/shijing/backmount.js
++++ b/src/shijing/backmount.js
+@@ -8,7 +8,7 @@ import {
+   addRoof, addStoneLamp, addLantern, addPlaque, addPine, addBroadTree, addRock, addStepFlight,
+   addRailing, addSword, addChain, addGlowSprite,
+ } from './kit.js';
+-import { addSky, addMountainRing, addMist, addCloudSea, addSmoke, addMotes, addWater, addWaterfall, addLightPoint, addBaguaArray, addPoint } from './fx.js';
++import { addSky, addMountainRing, addMist, addCloudSea, addSmoke, addMotes, addWater, addWaterfall, addLightPoint, addLightShaft, addBaguaArray, addPoint } from './fx.js';
+ import { addStele, addLingzhi } from './props.js';
+ 
+ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+@@ -95,13 +95,14 @@ function waygate(ctx, S, o) {
+ export function buildBack(ctx) {
+   const S = ctx.scene;
+   const b = getBase();
+-  const slab = std(ctx, 'bk_slab', { map: b.slab, color: 0xa7b0aa, roughness: 0.9, metalness: 0.03 });
+-  const slabD = std(ctx, 'bk_slab2', { map: b.slab, color: 0x828d88, roughness: 0.92, metalness: 0.02 });
++  // B6：雨后石面略降粗糙度，让门灯与天光在石阶/山坳上留下湿光
++  const slab = std(ctx, 'bk_slab', { map: b.slab, color: 0xa7b0aa, roughness: 0.74, metalness: 0.07 });
++  const slabD = std(ctx, 'bk_slab2', { map: b.slab, color: 0x828d88, roughness: 0.8, metalness: 0.05 });
+   const cliff = matCliff(ctx, 0x75837f, 'bk_cliff');
+   const stone = matStone(ctx, 0x9fa9a2, 'bk_stone');
+   const stoneD = matStone(ctx, 0x8a948e, 'bk_stone_d');
+   const gold = matGold(ctx);
+-  S.fog = new THREE.FogExp2(new THREE.Color('#a5c0c6'), 0.0090);
++  S.fog = new THREE.FogExp2(new THREE.Color('#a9c4cb'), 0.0102);
+ 
+   addSky(ctx, {
+     top: '#1d3a52', mid: '#4f7c8b', horizon: '#f4d2a6', bottom: '#8ea6aa',
+@@ -115,10 +116,12 @@ export function buildBack(ctx) {
+   // 云海（山坳之外，门后与两侧）
+   addCloudSea(ctx, S, {
+     y: -4.4, spread: 6, rMin: 15, rMax: 80, count: 32, size: [15, 36], color: '#eff1e7', opacity: 0.6, seed: 9,
+-    plane: { y: -5.9, size: 420, opacity: 0.58, color: '#e8ede2' }, order: -4, drift: 3.4,
++    plane: { y: -5.9, size: 420, opacity: 0.64, color: '#e8ede2' }, order: -4, drift: 3.4,
+   });
+   addMist(ctx, S, { count: 12, x: [-20, 20], y: [-1.6, 2.2], z: [-17, -9], size: [10, 22], color: '#eef0e7', opacity: 0.18, seed: 12, drift: [1.6, 0.5], order: 21 });
+-  addMist(ctx, S, { count: 6, x: [-7, 7], y: [0.4, 2.0], z: [8, 15], size: [7, 13], color: '#eef0e8', opacity: 0.12, seed: 15, drift: [1.2, 0.4], order: 22 });
++  addMist(ctx, S, { count: 6, x: [-7, 7], y: [0.4, 2.0], z: [8, 15], size: [7, 13], color: '#eef0e8', opacity: 0.14, seed: 15, drift: [1.2, 0.4], order: 22 });
++  // B6：阶前贴地薄雾，压住石阶与灯脚的硬边
++  addMist(ctx, S, { count: 9, x: [-8, 8], y: [-1.55, -0.7], z: [9.5, 15.2], size: [6, 12], color: '#e6ece4', opacity: 0.15, seed: 17, drift: [1.0, 0.3], order: 22 });
+ 
+   // 近处崖峰
+   rock(ctx, S, -15.6, 5.2, -15.5, 8.8, 14.5, 8.6, { color: 0x83999a, detail: 3 });
+@@ -162,9 +165,9 @@ export function buildBack(ctx) {
+   addRailing(ctx, S, { x0: 8.55, z0: 8.8, x1: 8.55, z1: -0.8, y: 0, h: 0.95, mat: stone, postEvery: 1.8 });
+ 
+   // 三界门径：左心渊 / 中剑狱 / 右烬灯
+-  waygate(ctx, S, { x: -6.2, y: 0, z: -6.2, ry: 0.44, s: 0.9, text: '心渊', accent: 0x8fd8d2, h: 4.05, light: 26, lightDist: 12, phase: 1.4, roofW: 5.3 });
+-  waygate(ctx, S, { x: 0, y: 0, z: -7.3, ry: 0, s: 1.02, text: '剑狱', accent: 0xcfdcf4, h: 4.2, light: 38, lightDist: 15, phase: 2.6, roofW: 5.9, roofD: 2.5 });
+-  waygate(ctx, S, { x: 6.2, y: 0, z: -6.2, ry: -0.44, s: 0.9, text: '烬灯', accent: 0xffb266, h: 4.05, light: 30, lightDist: 13, phase: 0.7, roofW: 5.3 });
++  waygate(ctx, S, { x: -6.2, y: 0, z: -6.2, ry: 0.44, s: 0.9, text: '心渊', accent: 0x8fd8d2, h: 4.05, light: 31, lightDist: 13, phase: 1.4, roofW: 5.3 });
++  waygate(ctx, S, { x: 0, y: 0, z: -7.3, ry: 0, s: 1.02, text: '剑狱', accent: 0xcfdcf4, h: 4.2, light: 45, lightDist: 16, phase: 2.6, roofW: 5.9, roofD: 2.5 });
++  waygate(ctx, S, { x: 6.2, y: 0, z: -6.2, ry: -0.44, s: 0.9, text: '烬灯', accent: 0xffb266, h: 4.05, light: 35, lightDist: 14, phase: 0.7, roofW: 5.3 });
+   // 中门额外一道冷光晕，衬出「剑狱」的压场
+   glowAt(ctx, S, 0, 2.6, -4.6, 0xcfe0ff, 6.2, 0.18, { pulse: 0.12, phase: 2.2 });
+ 
+@@ -173,7 +176,7 @@ export function buildBack(ctx) {
+   lamp(ctx, S, 3.4, -1.8, 14.6, { s: 1.02, ry: -0.2 });
+   lamp(ctx, S, -4.4, 0, 7.9, { s: 1.0, ry: 0.2 });
+   lamp(ctx, S, 4.4, 0, 7.9, { s: 1.0, ry: -0.2 });
+-  for (const [lx, lz, li, ph] of [[-3.4, 15.1, 13, 0.2], [3.4, 15.1, 13, 1.3], [-4.4, 8.4, 12, 2.1], [4.4, 8.4, 12, 3.0]]) {
++  for (const [lx, lz, li, ph] of [[-3.4, 15.1, 15, 0.2], [3.4, 15.1, 15, 1.3], [-4.4, 8.4, 14, 2.1], [4.4, 8.4, 14, 3.0]]) {
+     addPoint(ctx, S, { x: lx, y: 1.3, z: lz, color: 0xffc27a, intensity: li, distance: 11, flicker: 0.12, phase: ph });
+   }
+ 
+@@ -193,6 +196,10 @@ export function buildBack(ctx) {
+     rock(ctx, S, rx, ry, rz, sx, sy, sz, { color: 0x6e7c79, seed: sd, shadow: sd < 23 });
+   }
+ 
++  // B6：三界门径光柱 + 晨光斜束
++  addLightShaft(ctx, S, { x: -6.2, y: 0.1, z: -5.7, height: 7.4, rTop: 0.5, rBottom: 1.5, color: '#8fd8d2', opacity: 0.11, seed: 1.1, order: 4 });
++  addLightShaft(ctx, S, { x: 0.0, y: 0.1, z: -6.7, height: 8.0, rTop: 0.55, rBottom: 1.7, color: '#cfdcf4', opacity: 0.115, seed: 2.3, order: 4 });
++  addLightShaft(ctx, S, { x: 6.2, y: 0.1, z: -5.7, height: 7.4, rTop: 0.5, rBottom: 1.5, color: '#ffb266', opacity: 0.11, seed: 3.7, order: 4 });
+   // 光点
+   const L = ctx.labels;
+   addLightPoint(ctx, S, { id: 'sj_back_1', label: L['sj_back_1'], x: 0, y: 1.62, z: -4.3, phase: 0.3, color: '#d8e4ff' });
+@@ -203,9 +210,9 @@ export function buildBack(ctx) {
+   addMotes(ctx, S, { count: 34, area: { x: [-9, 9], y: [0.5, 5.0], z: [-8, 9] }, color: 0xfff0cc, size: 0.07, opacity: 0.7, speed: 0.26, rise: 0.18, seed: 31, twinkle: 0.8, order: 21 });
+ 
+   ctx.layout = {
+-    spawn: [0.6, 16.0],
+-    look: [0.0, 2.5, -7.0],
+-    eye: 1.68,
++    spawn: [0.6, 15.0],
++    look: [0.0, 3.0, -7.0],
++    eye: 1.64,
+     groundY: (x, z) => gy(z),
+     clamp: (x, z, ox, oz) => {
+       z = clamp(z, -5.0, 17.5);
+@@ -245,7 +252,7 @@ export function buildAbyss(ctx) {
+   const iron = matIron(ctx);
+   const gold = matGold(ctx);
+   const wood = matWood(ctx, 0x40332a, 'ab_wood');
+-  S.fog = new THREE.FogExp2(new THREE.Color('#849c9a'), 0.0124);
++  S.fog = new THREE.FogExp2(new THREE.Color('#8ba6a4'), 0.0132);
+ 
+   addSky(ctx, {
+     top: '#11283a', mid: '#3a5e6b', horizon: '#dfe2cc', bottom: '#54696a',
+@@ -281,7 +288,7 @@ export function buildAbyss(ctx) {
+ 
+   // 潭水 + 塔与小岛
+   put(S, boxGeo(30, 2.2, 22, [8, 6]), cliff, { y: -1.9, z: -2.2 });
+-  addWater(ctx, S, { x: 0, y: -0.42, z: -1.8, w: 27, d: 18.5, ry: 0, deep: '#081e26', shallow: '#1e4a50', sky: '#a3c2be', opacity: 0.9, speed: 0.34, ripple: 0.85 });
++  addWater(ctx, S, { x: 0, y: -0.42, z: -1.8, w: 27, d: 18.5, ry: 0, deep: '#04151c', shallow: '#18434a', sky: '#93b4af', opacity: 0.94, speed: 0.4, ripple: 1.05, warm: '#ffb870', warmAmt: 0.82 });
+   // 小岛
+   rock(ctx, S, 0, -1.25, -7.6, 6.6, 2.0, 6.0, { color: 0x3e4d4d, detail: 3 });
+   rock(ctx, S, -2.6, -0.5, -5.9, 2.0, 1.1, 1.8, { color: 0x455554, detail: 2 });
+@@ -324,10 +331,10 @@ export function buildAbyss(ctx) {
+   put(TW, new THREE.SphereGeometry(0.15, 10, 8), gold, { y: 12.86 });
+   glowAt(ctx, TW, 0, 11.4, 0.1, 0xffc27a, 7.0, 0.46, { pulse: 0.18, phase: 0.5 });
+   glowAt(ctx, TW, 0, 11.4, 0.2, 0xffdca8, 2.6, 0.8, { pulse: 0.1, phase: 1.1 });
+-  addPoint(ctx, S, { x: 0, y: 11.9, z: -7.2, color: 0xffb466, intensity: 46, distance: 26, flicker: 0.15, phase: 0.6 });
+-  addPoint(ctx, S, { x: 0, y: 4.2, z: -4.3, color: 0xffbc74, intensity: 16, distance: 10, flicker: 0.14, phase: 2.0 });
++  addPoint(ctx, S, { x: 0, y: 11.9, z: -7.2, color: 0xffb466, intensity: 54, distance: 28, flicker: 0.15, phase: 0.6 });
++  addPoint(ctx, S, { x: 0, y: 4.2, z: -4.3, color: 0xffbc74, intensity: 20, distance: 11, flicker: 0.14, phase: 2.0 });
+   // 塔身冷补光（让石塔棱线可读）
+-  addPoint(ctx, S, { x: -4.6, y: 7.0, z: -0.8, color: 0xa8c8d4, intensity: 22, distance: 18, flicker: 0, phase: 0 });
++  addPoint(ctx, S, { x: -4.6, y: 7.0, z: -0.8, color: 0xa8c8d4, intensity: 26, distance: 19, flicker: 0, phase: 0 });
+ 
+   // 岸柱 + 铁索入渊
+   for (const [px, pz, ph] of [[-6.6, 7.2, 2.5], [6.6, 7.2, 2.5], [-5.3, 1.0, 2.8], [5.3, 1.0, 2.8]]) {
+@@ -354,10 +361,10 @@ export function buildAbyss(ctx) {
+   put(LP, boxGeo(1.0, 0.13, 0.14), wood, { x: 0.42, y: 2.82, cast: ctx.shadow });
+   put(LP, boxGeo(0.2, 0.5, 0.2), stoneD, { y: 0.2, cast: ctx.shadow });
+   addLantern(ctx, LP, { x: 0.72, y: 2.3, z: 0.02, s: 0.86, hang: 0.52, color: 0xffb968, glow: 1 });
+-  addPoint(ctx, S, { x: -3.8, y: 2.4, z: 11.4, color: 0xffb162, intensity: 17, distance: 11, flicker: 0.16, phase: 0.4 });
++  addPoint(ctx, S, { x: -3.8, y: 2.4, z: 11.4, color: 0xffb162, intensity: 20, distance: 12, flicker: 0.16, phase: 0.4 });
+   addPoint(ctx, S, { x: -5.1, y: 1.5, z: 9.2, color: 0xffc27a, intensity: 12, distance: 10, flicker: 0.12, phase: 2.4 });
+   addPoint(ctx, S, { x: 5.2, y: 1.5, z: 9.0, color: 0xffc27a, intensity: 12, distance: 10, flicker: 0.12, phase: 1.4 });
+-  addPoint(ctx, S, { x: 0.5, y: 2.6, z: 11.6, color: 0xffd2a0, intensity: 17, distance: 12, flicker: 0.08, phase: 0.9 });
++  addPoint(ctx, S, { x: 0.5, y: 2.6, z: 11.6, color: 0xffd2a0, intensity: 20, distance: 13, flicker: 0.08, phase: 0.9 });
+   addPoint(ctx, S, { x: 0.0, y: 2.8, z: 14.2, color: 0xffc98a, intensity: 12, distance: 9, flicker: 0.06, phase: 1.7 });
+ 
+   // 岸树与前景松
+@@ -382,8 +389,25 @@ export function buildAbyss(ctx) {
+     rock(ctx, S, rx, -0.42, rz, sx, sy, sz, { color: 0x3e4e4e, seed: Math.round(rx * 9 + rz * 3), detail: 2 });
+   }
+   // 雾与水汽
+-  addMist(ctx, S, { count: 14, x: [-10, 10], y: [0.1, 2.6], z: [-9, 5.6], size: [7, 15], color: '#c4d2ce', opacity: 0.17, seed: 47, drift: [1.1, 0.3], order: 22 });
+-  addMist(ctx, S, { count: 9, x: [-13, 13], y: [1.6, 5.0], z: [-15, -8], size: [13, 25], color: '#b6c8c4', opacity: 0.26, seed: 49, drift: [1.3, 0.4], order: 23 });
++  addMist(ctx, S, { count: 14, x: [-10, 10], y: [0.1, 2.6], z: [-9, 5.6], size: [7, 15], color: '#c4d2ce', opacity: 0.2, seed: 47, drift: [1.1, 0.3], order: 22 });
++  addMist(ctx, S, { count: 9, x: [-13, 13], y: [1.6, 5.0], z: [-15, -8], size: [13, 25], color: '#b6c8c4', opacity: 0.3, seed: 49, drift: [1.3, 0.4], order: 23 });
++  // B6：贴水薄雾 + 塔顶光柱 / 月光斜束 / 灯影倒影带
++  addMist(ctx, S, { count: 10, x: [-10, 10], y: [-0.35, 0.85], z: [-7, 5], size: [7, 14], color: '#d2dedb', opacity: 0.19, seed: 52, drift: [1.0, 0.25], order: 22 });
++  addLightShaft(ctx, S, { x: 0, y: 11.4, z: -7.2, height: 15, rTop: 0.35, rBottom: 2.3, color: '#ffc27a', opacity: 0.125, seed: 7.1, order: 4 });
++  addLightShaft(ctx, S, { x: -5.4, y: 1.0, z: -2.0, height: 17, rTop: 1.1, rBottom: 3.4, color: '#cfe0e6', opacity: 0.052, tilt: -0.2, tiltZ: 0.34, seed: 8.3, order: 3 });
++  addLightShaft(ctx, S, { x: 4.8, y: 1.0, z: -4.0, height: 16, rTop: 1.0, rBottom: 3.0, color: '#d8e8e8', opacity: 0.042, tilt: 0.22, tiltZ: -0.3, seed: 9.5, order: 3 });
++  {
++    const b2 = getBase();
++    const streak = (key, x, z, w, h, color, op) => {
++      const m = basic(ctx, key, { map: b2.beam, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
++      const pl = put(S, planeGeo(w, h), m, { x, y: -0.405, z, rx: -PI / 2, order: 2 });
++      ctx.anims.push((t) => { m.opacity = op * (0.82 + 0.18 * Math.sin(t * 0.9 + x)); });
++      return pl;
++    };
++    streak('ab_streak_warm', 0, -1.6, 3.8, 11.5, 0xffb870, 0.78);
++    streak('ab_streak_left', -4.4, 3.6, 1.8, 5.4, 0xffc27a, 0.5);
++    streak('ab_streak_right', 4.5, 3.8, 1.8, 5.2, 0xffc27a, 0.48);
++  }
+   addMist(ctx, S, { count: 6, x: [-7, 7], y: [0.2, 1.6], z: [7, 13], size: [6, 12], color: '#d2dcd6', opacity: 0.13, seed: 51, drift: [1.0, 0.3], order: 22 });
+   // 水萤 / 冷尘
+   addMotes(ctx, S, { count: 28, area: { x: [-8, 8], y: [0.2, 2.6], z: [-6, 6] }, color: 0xbfe4dc, size: 0.1, opacity: 0.72, speed: 0.26, rise: 0.16, seed: 53, twinkle: 0.9, order: 21 });
+@@ -396,9 +420,9 @@ export function buildAbyss(ctx) {
+   addLightPoint(ctx, S, { id: 'sj_abyss_4', label: L['sj_abyss_4'], x: -2.6, y: 1.34, z: 8.4, phase: 3.9, color: '#ffe2b6' });
+ 
+   ctx.layout = {
+-    spawn: [0.5, 12.9],
+-    look: [0.0, 2.7, -6.8],
+-    eye: 1.68,
++    spawn: [0.5, 13.6],
++    look: [0.0, 5.0, -6.8],
++    eye: 1.66,
+     groundY: () => 0,
+     clamp: (x, z, ox, oz) => {
+       z = clamp(z, 4.65, 14.0);
+@@ -437,7 +461,7 @@ export function buildGrove(ctx) {
+   const stone = matStone(ctx, 0x8a938c, 'gr_stone');
+   const bark = std(ctx, 'gr_bark', { map: b.bark, color: 0x4a4038, roughness: 0.96, metalness: 0.02 });
+   const bone = std(ctx, 'gr_bone', { color: 0xd9d3bd, roughness: 0.86, metalness: 0.02 });
+-  S.fog = new THREE.FogExp2(new THREE.Color('#8ea29e'), 0.0228);
++  S.fog = new THREE.FogExp2(new THREE.Color('#90a6a0'), 0.0215);
+ 
+   addSky(ctx, {
+     top: '#1c333c', mid: '#436062', horizon: '#cbc5a8', bottom: '#6d7d72',
+@@ -484,16 +508,16 @@ export function buildGrove(ctx) {
+   put(SH, boxGeo(1.36, 0.16, 1.0), stone, { y: 1.54, cast: ctx.shadow });
+   addRoof(ctx, SH, { x: 0, y: 1.62, z: 0, w: 1.9, d: 1.5, h: 0.5, rw: 1.2, lift: 0.3, tileColor: '#3d4a4a', ridgeColor: '#1e2626', gold: false, tileScale: 1.0, shadow: ctx.shadow });
+   glowAt(ctx, SH, 0, 1.0, 0.5, 0xffd08a, 1.6, 0.3, { pulse: 0.14, phase: 0.8 });
+-  addPoint(ctx, S, { x: 1.9, y: 1.2, z: -5.8, color: 0xffc27a, intensity: 7, distance: 6, flicker: 0.12, phase: 0.8 });
++  addPoint(ctx, S, { x: 1.9, y: 1.2, z: -5.8, color: 0xffc27a, intensity: 10, distance: 7, flicker: 0.12, phase: 0.8 });
+ 
+   // 石灯
+   lamp(ctx, S, -2.3, 0, 8.6, { s: 0.98, glow: 0.92, ry: 0.2 });
+   lamp(ctx, S, 2.6, 0, 5.7, { s: 0.96, glow: 0.9, ry: -0.2 });
+   lamp(ctx, S, -2.2, 0, -4.6, { s: 0.92, glow: 0.82, ry: 0.1 });
+-  addPoint(ctx, S, { x: -2.3, y: 1.9, z: 8.6, color: 0xffc27a, intensity: 14, distance: 11, flicker: 0.12, phase: 0.3 });
+-  addPoint(ctx, S, { x: 2.6, y: 1.9, z: 5.7, color: 0xffc27a, intensity: 12, distance: 10, flicker: 0.12, phase: 1.5 });
+-  addPoint(ctx, S, { x: -2.2, y: 1.8, z: -4.6, color: 0xffc27a, intensity: 8, distance: 9, flicker: 0.12, phase: 2.7 });
+-  addPoint(ctx, S, { x: 0.3, y: 2.6, z: 10.6, color: 0xffcf9a, intensity: 14, distance: 11, flicker: 0.08, phase: 0.9 });
++  addPoint(ctx, S, { x: -2.3, y: 1.9, z: 8.6, color: 0xffc27a, intensity: 17, distance: 12, flicker: 0.12, phase: 0.3 });
++  addPoint(ctx, S, { x: 2.6, y: 1.9, z: 5.7, color: 0xffc27a, intensity: 15, distance: 11, flicker: 0.12, phase: 1.5 });
++  addPoint(ctx, S, { x: -2.2, y: 1.8, z: -4.6, color: 0xffc27a, intensity: 11, distance: 10, flicker: 0.12, phase: 2.7 });
++  addPoint(ctx, S, { x: 0.3, y: 2.6, z: 10.6, color: 0xffcf9a, intensity: 16, distance: 12, flicker: 0.08, phase: 0.9 });
+ 
+   // 树林：古道两侧留空，老树与枯骨树留空
+   const treeList = [
+@@ -554,9 +578,17 @@ export function buildGrove(ctx) {
+   addMotes(ctx, S, { count: 26, area: { x: [-7.5, 8.0], y: [0.3, 3.2], z: [-7.5, 11.5] }, color: 0xd8eea0, size: 0.12, opacity: 0.72, speed: 0.32, rise: 0.24, seed: 63, twinkle: 0.9, order: 21 });
+   addMotes(ctx, S, { count: 14, area: { x: [-4, 6], y: [0.3, 2.2], z: [-1.4, 3.4] }, color: 0xcfe8e0, size: 0.1, opacity: 0.62, speed: 0.3, rise: 0.28, seed: 65, twinkle: 0.85, order: 21 });
+   // 雾带
+-  addMist(ctx, S, { count: 16, x: [-10, 10], y: [0.2, 2.9], z: [-7, 9], size: [8, 17], color: '#c9d3cd', opacity: 0.21, seed: 67, drift: [1.5, 0.5], order: 22 });
+-  addMist(ctx, S, { count: 10, x: [-12, 12], y: [1.2, 4.8], z: [-13, -5], size: [12, 24], color: '#bcc9c4', opacity: 0.27, seed: 69, drift: [1.4, 0.5], order: 23 });
+-  addMist(ctx, S, { count: 7, x: [-6, 8], y: [0.2, 1.8], z: [0.2, 5.0], size: [6, 11], color: '#d3dcd6', opacity: 0.17, seed: 71, drift: [1.2, 0.5], order: 22 });
++  addMist(ctx, S, { count: 16, x: [-10, 10], y: [0.2, 2.9], z: [-7, 9], size: [8, 17], color: '#c9d3cd', opacity: 0.24, seed: 67, drift: [1.5, 0.5], order: 22 });
++  addMist(ctx, S, { count: 10, x: [-12, 12], y: [1.2, 4.8], z: [-13, -5], size: [12, 24], color: '#bcc9c4', opacity: 0.3, seed: 69, drift: [1.4, 0.5], order: 23 });
++  addMist(ctx, S, { count: 7, x: [-6, 8], y: [0.2, 1.8], z: [0.2, 5.0], size: [6, 11], color: '#d3dcd6', opacity: 0.19, seed: 71, drift: [1.2, 0.5], order: 22 });
++  // B6：贴地雾带 + 树隙光柱 + 古道积水
++  addMist(ctx, S, { count: 10, x: [-9, 9], y: [0.1, 0.95], z: [1.5, 11.5], size: [6, 13], color: '#d6dfd8', opacity: 0.2, seed: 73, drift: [1.1, 0.35], order: 22 });
++  addLightShaft(ctx, S, { x: -4.4, y: 0.1, z: -1.8, height: 15, rTop: 1.0, rBottom: 3.0, color: '#e8f0d0', opacity: 0.07, tilt: 0.18, tiltZ: 0.3, seed: 11.2, order: 3 });
++  addLightShaft(ctx, S, { x: 2.4, y: 0.1, z: -0.2, height: 14, rTop: 0.9, rBottom: 2.7, color: '#dcead8', opacity: 0.065, tilt: 0.16, tiltZ: -0.26, seed: 12.4, order: 3 });
++  addLightShaft(ctx, S, { x: 1.9, y: 0.5, z: -6.1, height: 6.4, rTop: 0.35, rBottom: 1.35, color: '#ffd08a', opacity: 0.125, seed: 14.8, order: 4 });
++  addWater(ctx, S, { x: 1.55, y: 0.005, z: 9.1, w: 1.8, d: 1.1, deep: '#26362f', shallow: '#557066', sky: '#c8d8cc', opacity: 0.58, speed: 0.2, ripple: 0.55, warm: '#ffc27a', warmAmt: 0.42 });
++  addWater(ctx, S, { x: -0.75, y: 0.005, z: 6.3, w: 1.6, d: 1.0, deep: '#26362f', shallow: '#557066', sky: '#c8d8cc', opacity: 0.55, speed: 0.18, ripple: 0.5, warm: '#ffc27a', warmAmt: 0.38 });
++  addWater(ctx, S, { x: 1.45, y: 0.005, z: 3.1, w: 1.5, d: 0.95, deep: '#26362f', shallow: '#557066', sky: '#c8d8cc', opacity: 0.52, speed: 0.18, ripple: 0.5, warm: '#ffc27a', warmAmt: 0.34 });
+ 
+   const L = ctx.labels;
+   addLightPoint(ctx, S, { id: 'sj_grove_1', label: L['sj_grove_1'], x: 0.7, y: 1.34, z: 4.7, phase: 0.4, color: '#d8e8e2' });
+@@ -565,9 +597,9 @@ export function buildGrove(ctx) {
+   addLightPoint(ctx, S, { id: 'sj_grove_4', label: L['sj_grove_4'], x: 1.35, y: 1.34, z: -2.9, phase: 3.8, color: '#ffe29a' });
+ 
+   ctx.layout = {
+-    spawn: [0.5, 11.6],
+-    look: [0.1, 2.35, -3.4],
+-    eye: 1.68,
++    spawn: [0.4, 12.2],
++    look: [0.15, 2.55, -3.4],
++    eye: 1.66,
+     groundY: () => 0,
+     clamp: (x, z) => [clamp(x, -7.6, 8.0), clamp(z, -8.2, 12.4)],
+     colliders,
+@@ -592,7 +624,7 @@ export function buildBurn(ctx) {
+   const wood = matWood(ctx, 0x3c2e24, 'bn_wood');
+   const ember = std(ctx, 'bn_ember', { color: 0xffa050, emissive: 0xff7a2a, emissiveIntensity: 2.6, roughness: 0.6, metalness: 0 });
+   const flame = std(ctx, 'bn_flame', { color: 0xffe0a8, emissive: 0xffc070, emissiveIntensity: 3.2, roughness: 0.5, metalness: 0 });
+-  S.fog = new THREE.FogExp2(new THREE.Color('#8a8078'), 0.0092);
++  S.fog = new THREE.FogExp2(new THREE.Color('#93847a'), 0.0105);
+ 
+   addSky(ctx, {
+     top: '#0f1d32', mid: '#2e3e56', horizon: '#d89a66', bottom: '#4a4038',
+@@ -655,8 +687,8 @@ export function buildBurn(ctx) {
+   put(LT, new THREE.SphereGeometry(0.13, 10, 8), gold, { y: 8.94 });
+   glowAt(ctx, LT, 0, 7.5, 0.1, 0xffc27a, 9.0, 0.5, { pulse: 0.18, phase: 0.4 });
+   glowAt(ctx, LT, 0, 7.6, 0.2, 0xffe0b0, 3.4, 0.84, { pulse: 0.1, phase: 1.0 });
+-  addPoint(ctx, S, { x: 1.8, y: 8.4, z: -6.0, color: 0xffb060, intensity: 52, distance: 28, flicker: 0.17, phase: 0.5 });
+-  addPoint(ctx, S, { x: 1.8, y: 3.4, z: -3.2, color: 0xffb870, intensity: 24, distance: 12, flicker: 0.12, phase: 1.9 });
++  addPoint(ctx, S, { x: 1.8, y: 8.4, z: -6.0, color: 0xffb060, intensity: 58, distance: 30, flicker: 0.17, phase: 0.5 });
++  addPoint(ctx, S, { x: 1.8, y: 3.4, z: -3.2, color: 0xffb870, intensity: 28, distance: 13, flicker: 0.12, phase: 1.9 });
+ 
+   // 灯芯 · 不灭：右侧一盏高脚灯烛
+   const CD = group(S, 4.7, 0, 2.8, 0.2);
+@@ -666,9 +698,9 @@ export function buildBurn(ctx) {
+   put(CD, cylGeo(0.17, 0.21, 1.0, 10), std(ctx, 'bn_candle', { color: 0xe6d6b4, roughness: 0.8, metalness: 0, emissive: 0x6a4a2a, emissiveIntensity: 0.5 }), { y: 1.36, cast: ctx.shadow });
+   put(CD, new THREE.SphereGeometry(0.13, 10, 8), flame, { y: 1.98, s: [1, 1.7, 1] });
+   put(CD, new THREE.ConeGeometry(0.08, 0.3, 8), flame, { y: 2.02 });
+-  glowAt(ctx, CD, 0, 2.02, 0, 0xffd08a, 3.4, 0.56, { pulse: 0.22, phase: 0.2 });
+-  glowAt(ctx, CD, 0, 2.02, 0, 0xfff0cc, 1.1, 0.9, { pulse: 0.12, phase: 0.8 });
+-  addPoint(ctx, S, { x: 4.7, y: 2.3, z: 3.0, color: 0xffc078, intensity: 15, distance: 9, flicker: 0.2, phase: 0.8 });
++  glowAt(ctx, CD, 0, 2.02, 0, 0xffd08a, 2.7, 0.44, { pulse: 0.22, phase: 0.2 });
++  glowAt(ctx, CD, 0, 2.02, 0, 0xfff0cc, 0.9, 0.76, { pulse: 0.12, phase: 0.8 });
++  addPoint(ctx, S, { x: 4.7, y: 2.3, z: 3.0, color: 0xffc078, intensity: 13, distance: 9, flicker: 0.2, phase: 0.8 });
+ 
+   // 余烬 · 未冷：左侧灰堆与火盆
+   const EM = group(S, -4.7, 0, 2.6, 0.4);
+@@ -750,7 +782,14 @@ export function buildBurn(ctx) {
+   // 低雾（灯海与台前）
+   addMist(ctx, S, { count: 10, x: [9, 24], y: [-0.8, 1.6], z: [-11, 10], size: [10, 20], color: '#c8b8a8', opacity: 0.16, seed: 87, drift: [1.2, 0.4], order: 23 });
+   addMist(ctx, S, { count: 8, x: [-9, 9], y: [0.2, 1.8], z: [2, 11], size: [8, 15], color: '#c6b4a2', opacity: 0.1, seed: 89, drift: [1.0, 0.3], order: 22 });
+-  addMist(ctx, S, { count: 8, x: [-12, 12], y: [2.0, 5.4], z: [-16, -8], size: [14, 26], color: '#a89a8e', opacity: 0.2, seed: 91, drift: [1.3, 0.4], order: 23 });
++  addMist(ctx, S, { count: 8, x: [-12, 12], y: [2.0, 5.4], z: [-16, -8], size: [14, 26], color: '#a89a8e', opacity: 0.24, seed: 91, drift: [1.3, 0.4], order: 23 });
++  // B6：暖雾低层 + 灯台光柱 / 灯海暖束 + 台面余温积水
++  addMist(ctx, S, { count: 9, x: [-8, 14], y: [-0.3, 1.3], z: [-5, 9], size: [7, 15], color: '#d0a888', opacity: 0.16, seed: 93, drift: [1.1, 0.3], order: 22 });
++  addLightShaft(ctx, S, { x: 1.8, y: 7.6, z: -6.0, height: 13, rTop: 0.4, rBottom: 2.6, color: '#ffbe7a', opacity: 0.13, seed: 15.1, order: 4 });
++  addLightShaft(ctx, S, { x: 11.4, y: 0.2, z: -1.4, height: 10, rTop: 1.1, rBottom: 2.8, color: '#ffb266', opacity: 0.068, tilt: 0.18, tiltZ: -0.24, seed: 16.3, order: 3 });
++  addLightShaft(ctx, S, { x: -3.8, y: 0.2, z: 2.6, height: 9, rTop: 0.8, rBottom: 2.2, color: '#ff9a4a', opacity: 0.06, tilt: -0.14, tiltZ: 0.2, seed: 17.5, order: 3 });
++  addWater(ctx, S, { x: -2.6, y: 0.018, z: 8.4, w: 2.4, d: 1.4, deep: '#3a2a20', shallow: '#6a4a32', sky: '#e0a070', opacity: 0.62, speed: 0.18, ripple: 0.5, warm: '#ffb060', warmAmt: 0.66 });
++  addWater(ctx, S, { x: 3.8, y: 0.018, z: 7.4, w: 2.2, d: 1.3, deep: '#3a2a20', shallow: '#6a4a32', sky: '#e0a070', opacity: 0.6, speed: 0.18, ripple: 0.5, warm: '#ffb060', warmAmt: 0.62 });
+ 
+   const L = ctx.labels;
+   addLightPoint(ctx, S, { id: 'sj_burn_1', label: L['sj_burn_1'], x: 1.6, y: 1.4, z: -1.5, phase: 0.4, color: '#ffe0b0' });
+@@ -759,9 +798,9 @@ export function buildBurn(ctx) {
+   addLightPoint(ctx, S, { id: 'sj_burn_4', label: L['sj_burn_4'], x: 6.5, y: 1.34, z: 2.1, phase: 3.9, color: '#ffd49a' });
+ 
+   ctx.layout = {
+-    spawn: [0.4, 10.8],
+-    look: [1.1, 3.2, -5.6],
+-    eye: 1.68,
++    spawn: [0.4, 10.4],
++    look: [1.1, 4.0, -5.6],
++    eye: 1.64,
+     groundY: () => 0,
+     clamp: (x, z) => [clamp(x, -8.2, 8.4), clamp(z, -1.6, 11.4)],
+     colliders: [
+@@ -788,8 +827,8 @@ export function buildDeep(ctx) {
+   const gold = matGold(ctx);
+   const steel = matSteel(ctx);
+   const bronze = matBronze(ctx);
+-  const rune = std(ctx, 'dp_rune', { color: 0xd2e6dc, emissive: 0x9fd0c0, emissiveIntensity: 1.8, roughness: 0.5, metalness: 0 });
+-  S.fog = new THREE.FogExp2(new THREE.Color('#8ea39c'), 0.0102);
++  const rune = std(ctx, 'dp_rune', { color: 0xd2e6dc, emissive: 0x9fd0c0, emissiveIntensity: 2.4, roughness: 0.5, metalness: 0 });
++  S.fog = new THREE.FogExp2(new THREE.Color('#93aaa2'), 0.0115);
+ 
+   addSky(ctx, {
+     top: '#1e3340', mid: '#4a6470', horizon: '#d8c6a2', bottom: '#6a7a72',
+@@ -845,7 +884,7 @@ export function buildDeep(ctx) {
+     }
+   }
+   // 阵眼：无字碑（新碑、空字）
+-  addBaguaArray(ctx, S, { x: 0, y: 0.06, z: -5.2, size: 9.6, opacity: 0.22, spin: 0.02, pulse: 0.18, tone: '#cfe4da', tone2: '#7fae9f' });
++  addBaguaArray(ctx, S, { x: 0, y: 0.06, z: -5.2, size: 9.6, opacity: 0.34, spin: 0.02, pulse: 0.18, tone: '#cfe4da', tone2: '#7fae9f' });
+   const ST = group(S, 0, 0, -6.0);
+   put(ST, boxGeo(2.9, 0.56, 1.9), stoneD, { y: 0.28, recv: true, cast: ctx.shadow });
+   put(ST, boxGeo(2.3, 0.34, 1.3), stone, { y: 0.72, recv: true, cast: ctx.shadow });
+@@ -857,7 +896,7 @@ export function buildDeep(ctx) {
+   put(ST, boxGeo(1.94, 0.08, 0.09), gold, { y: 4.06, z: 0.22 });
+   glowAt(ctx, ST, 0, 2.2, 0.5, 0xcfe4d8, 3.6, 0.2, { pulse: 0.12, phase: 0.5 });
+   glowAt(ctx, ST, 0, 0.9, 0.5, 0xb8dcd0, 2.4, 0.18, { pulse: 0.14, phase: 1.3 });
+-  addPoint(ctx, S, { x: 0.2, y: 2.6, z: -4.2, color: 0xcfe2d8, intensity: 15, distance: 9, flicker: 0.05, phase: 0.4 });
++  addPoint(ctx, S, { x: 0.2, y: 2.6, z: -4.2, color: 0xcfe2d8, intensity: 20, distance: 10, flicker: 0.05, phase: 0.4 });
+   colliders.push({ x: 0, z: -6.0, r: 1.55 });
+   // 半截剑 · 未出
+   rock(ctx, S, -2.6, 0.22, -4.35, 1.55, 0.95, 1.25, { color: 0x5e6b67, seed: 671, detail: 2, shadow: true, ry: 0.4 });
+@@ -866,7 +905,7 @@ export function buildDeep(ctx) {
+   put(S, boxGeo(0.15, 0.05, 1.15), steel, { x: -3.55, y: 0.1, z: -3.3, ry: 0.62, rz: 0.07, cast: ctx.shadow });
+   put(S, boxGeo(0.34, 0.08, 0.1), bronze, { x: -2.99, y: 0.12, z: -2.78, ry: 0.62, rz: 0.1 });
+   glowAt(ctx, S, -2.6, 1.5, -4.1, 0xd8e8e0, 1.9, 0.24, { pulse: 0.16, phase: 2.0 });
+-  addPoint(ctx, S, { x: -2.6, y: 1.6, z: -3.6, color: 0xcfe0d8, intensity: 9, distance: 7, flicker: 0.08, phase: 2.0 });
++  addPoint(ctx, S, { x: -2.6, y: 1.6, z: -3.6, color: 0xcfe0d8, intensity: 12, distance: 8, flicker: 0.08, phase: 2.0 });
+   colliders.push({ x: -2.6, z: -4.35, r: 1.0 });
+ 
+   // 隐蔽山坳小石门（左后，半藏在树影里，门内一点暖光）
+@@ -880,10 +919,10 @@ export function buildDeep(ctx) {
+   lamp(ctx, S, -2.9, 0, 6.9, { s: 1.0, glow: 0.95, ry: 0.2 });
+   lamp(ctx, S, 2.9, 0, 6.9, { s: 1.0, glow: 0.95, ry: -0.2 });
+   lamp(ctx, S, -7.4, 0, -8.0, { s: 0.9, glow: 0.82, ry: 0.1 });
+-  addPoint(ctx, S, { x: -2.9, y: 1.9, z: 6.9, color: 0xffc27a, intensity: 13, distance: 11, flicker: 0.12, phase: 0.5 });
+-  addPoint(ctx, S, { x: 2.9, y: 1.9, z: 6.9, color: 0xffc27a, intensity: 13, distance: 11, flicker: 0.12, phase: 1.7 });
+-  addPoint(ctx, S, { x: -7.4, y: 1.8, z: -8.0, color: 0xffc27a, intensity: 9, distance: 8, flicker: 0.12, phase: 2.9 });
+-  addPoint(ctx, S, { x: 0.4, y: 2.6, z: 10.8, color: 0xffcf9a, intensity: 13, distance: 11, flicker: 0.08, phase: 0.9 });
++  addPoint(ctx, S, { x: -2.9, y: 1.9, z: 6.9, color: 0xffc27a, intensity: 16, distance: 12, flicker: 0.12, phase: 0.5 });
++  addPoint(ctx, S, { x: 2.9, y: 1.9, z: 6.9, color: 0xffc27a, intensity: 16, distance: 12, flicker: 0.12, phase: 1.7 });
++  addPoint(ctx, S, { x: -7.4, y: 1.8, z: -8.0, color: 0xffc27a, intensity: 12, distance: 9, flicker: 0.12, phase: 2.9 });
++  addPoint(ctx, S, { x: 0.4, y: 2.6, z: 10.8, color: 0xffcf9a, intensity: 15, distance: 12, flicker: 0.08, phase: 0.9 });
+   colliders.push({ x: -2.9, z: 6.9, r: 0.44 }, { x: 2.9, z: 6.9, r: 0.44 }, { x: -7.4, z: -8.0, r: 0.42 });
+ 
+   // 围合古松与杂树
+@@ -924,9 +963,20 @@ export function buildDeep(ctx) {
+   addMotes(ctx, S, { count: 18, area: { x: [-6, 6], y: [0.4, 3.0], z: [-4, 10] }, color: 0xffe2b0, size: 0.08, opacity: 0.64, speed: 0.25, rise: 0.2, seed: 95, twinkle: 0.8, order: 21 });
+   addMotes(ctx, S, { count: 12, area: { x: [-7.4, -4.8], y: [0.3, 2.2], z: [-8.4, -6.2] }, color: 0x9fe6c8, size: 0.11, opacity: 0.8, speed: 0.26, rise: 0.2, seed: 97, twinkle: 0.86, order: 21 });
+   // 雾
+-  addMist(ctx, S, { count: 13, x: [-10, 10], y: [0.2, 2.8], z: [-9, 8], size: [8, 16], color: '#c6d6cc', opacity: 0.16, seed: 99, drift: [1.3, 0.4], order: 22 });
+-  addMist(ctx, S, { count: 9, x: [-11, 11], y: [1.4, 4.2], z: [-14, -7], size: [13, 24], color: '#b8cac4', opacity: 0.24, seed: 101, drift: [1.4, 0.4], order: 23 });
+-  addMist(ctx, S, { count: 6, x: [-6, 7], y: [0.2, 1.6], z: [1.0, 7.0], size: [6, 11], color: '#d2dcd6', opacity: 0.13, seed: 103, drift: [1.1, 0.3], order: 22 });
++  addMist(ctx, S, { count: 13, x: [-10, 10], y: [0.2, 2.8], z: [-9, 8], size: [8, 16], color: '#c6d6cc', opacity: 0.2, seed: 99, drift: [1.3, 0.4], order: 22 });
++  addMist(ctx, S, { count: 9, x: [-11, 11], y: [1.4, 4.2], z: [-14, -7], size: [13, 24], color: '#b8cac4', opacity: 0.28, seed: 101, drift: [1.4, 0.4], order: 23 });
++  addMist(ctx, S, { count: 6, x: [-6, 7], y: [0.2, 1.6], z: [1.0, 7.0], size: [6, 11], color: '#d2dcd6', opacity: 0.15, seed: 103, drift: [1.1, 0.3], order: 22 });
++  // B6：阵内贴地雾 + 月光斜束 / 无字碑冷光柱 / 石纹光柱 + 阵心浅水
++  addMist(ctx, S, { count: 10, x: [-8, 8], y: [0.1, 1.0], z: [-8, 3], size: [6, 12], color: '#d4e2da', opacity: 0.18, seed: 105, drift: [1.0, 0.3], order: 22 });
++  addLightShaft(ctx, S, { x: -5.0, y: 0.2, z: -2.4, height: 17, rTop: 1.1, rBottom: 3.4, color: '#d8e8e4', opacity: 0.052, tilt: -0.2, tiltZ: 0.32, seed: 21.1, order: 3 });
++  addLightShaft(ctx, S, { x: 0, y: 0.6, z: -5.7, height: 10.5, rTop: 0.45, rBottom: 1.8, color: '#cfe8dc', opacity: 0.12, seed: 23.5, order: 4 });
++  for (const idx of [1, 5, 6, 8]) {
++    const [sx, sz, hh] = stonePos[idx];
++    addLightShaft(ctx, S, { x: sx, y: 0.2, z: sz, height: hh * 1.25, rTop: 0.16, rBottom: 0.62, color: '#bfe6d4', opacity: 0.07, seed: 30 + sx * 0.3, order: 3 });
++  }
++  addLightShaft(ctx, S, { x: -7.1, y: 0.2, z: -5.9, height: 6.2, rTop: 0.32, rBottom: 1.25, color: '#ffc98a', opacity: 0.12, seed: 24.7, order: 4 });
++  addWater(ctx, S, { x: 0.25, y: 0.02, z: -2.7, w: 3.2, d: 2.1, deep: '#1c2a28', shallow: '#3c5a54', sky: '#cfe0d8', opacity: 0.6, speed: 0.18, ripple: 0.55, warm: '#bfe6d4', warmAmt: 0.5 });
++  addWater(ctx, S, { x: -4.9, y: 0.02, z: -1.9, w: 1.9, d: 1.2, deep: '#1c2a28', shallow: '#3c5a54', sky: '#cfe0d8', opacity: 0.55, speed: 0.16, ripple: 0.5, warm: '#ffc98a', warmAmt: 0.36 });
+ 
+   const L = ctx.labels;
+   addLightPoint(ctx, S, { id: 'sj_deep_1', label: L['sj_deep_1'], x: 2.4, y: 1.34, z: 2.7, phase: 0.4, color: '#d8e8dc' });
+@@ -935,9 +985,9 @@ export function buildDeep(ctx) {
+   addLightPoint(ctx, S, { id: 'sj_deep_4', label: L['sj_deep_4'], x: -5.3, y: 1.34, z: -4.7, phase: 3.9, color: '#bfe6d4' });
+ 
+   ctx.layout = {
+-    spawn: [0.4, 11.6],
+-    look: [0.0, 2.7, -6.0],
+-    eye: 1.68,
++    spawn: [0.4, 10.8],
++    look: [0.0, 3.3, -6.0],
++    eye: 1.66,
+     groundY: () => 0,
+     clamp: (x, z) => [clamp(x, -8.0, 8.0), clamp(z, -7.6, 12.4)],
+     colliders,
+diff --git a/src/shijing/fx.js b/src/shijing/fx.js
+index bfc65a2..349013e 100644
+--- a/src/shijing/fx.js
++++ b/src/shijing/fx.js
+@@ -334,8 +334,8 @@ void main() {
+   gl_Position = projectionMatrix * mv;
+ }`;
+ const WATER_FRAG = `
+-uniform float uTime, uOpacity, uSpeed, uRipple, uFogDensity;
+-uniform vec3 uDeep, uShallow, uSky, uFog;
++uniform float uTime, uOpacity, uSpeed, uRipple, uFogDensity, uWarmAmt;
++uniform vec3 uDeep, uShallow, uSky, uFog, uWarm;
+ varying vec2 vUv; varying float vDist; varying vec3 vWorld;
+ float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+ float vnoise(vec2 p) {
+@@ -357,7 +357,11 @@ void main() {
+   col = mix(col, uSky * 0.92, clamp(fres * 0.42 * uRipple + 0.05, 0.0, 0.55));
+   float sp = smoothstep(0.64, 0.9, fbm(p * 3.4 + vec2(t * 0.5, -t * 0.4) + 8.0));
+   float glint = smoothstep(0.84, 0.99, fbm(p * 5.6 + vec2(-t * 0.42, t * 0.28) + 17.0));
+-  col += uSky * (sp * 0.55 + glint * 0.35) * uRipple;
++  // B6：细碎星芒高光 + 近灯暖色倒影带，让水面有层次而不是一整块平色
++  float glint2 = smoothstep(0.88, 0.995, fbm(p * 8.6 + vec2(t * 0.55, t * 0.37) + 29.0));
++  float warmBand = smoothstep(0.52, 0.88, fbm(p * 1.7 + vec2(t * 0.16, 0.0) + 31.0));
++  col += uSky * (sp * 0.55 + glint * 0.4 + glint2 * 0.55) * uRipple;
++  col += uWarm * warmBand * uWarmAmt * (0.55 + 0.45 * fres);
+   float f = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);
+   col = mix(col, uFog, f);
+   gl_FragColor = vec4(col, uOpacity);
+@@ -369,6 +373,7 @@ export function addWater(ctx, parent, o = {}) {
+   const {
+     x = 0, y = 0.02, z = 0, w = 10, d = 8, ry = 0,
+     deep = '#12343a', shallow = '#3f6f72', sky = '#b6cfc8', opacity = 0.86, speed = 0.6, ripple = 1,
++    warm = '#ffb266', warmAmt = 0,
+   } = o;
+   const fog = ctx.scene.fog;
+   const mat = new THREE.ShaderMaterial({
+@@ -380,6 +385,8 @@ export function addWater(ctx, parent, o = {}) {
+       uDeep: { value: new THREE.Color(deep) },
+       uShallow: { value: new THREE.Color(shallow) },
+       uSky: { value: new THREE.Color(sky) },
++      uWarm: { value: new THREE.Color(warm) },
++      uWarmAmt: { value: warmAmt },
+       uFog: { value: fog ? fog.color : new THREE.Color('#9aadae') },
+       uFogDensity: { value: fog && fog.isFogExp2 ? fog.density : 0.01 },
+     },
+@@ -455,6 +462,65 @@ export function addWaterfall(ctx, parent, o = {}) {
+   return mesh;
+ }
+ 
++/* ------------------------------ 体积光柱（B6） ------------------------------ */
++const SHAFT_VERT = `
++varying vec2 vUv; varying float vDist;
++void main() {
++  vUv = uv;
++  vec4 mv = modelViewMatrix * vec4(position, 1.0);
++  vDist = -mv.z;
++  gl_Position = projectionMatrix * mv;
++}`;
++const SHAFT_FRAG = `
++uniform float uTime, uOpacity, uSeed, uFogDensity, uFlip;
++uniform vec3 uColor, uFog;
++varying vec2 vUv; varying float vDist;
++float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
++float vnoise(vec2 p) {
++  vec2 i = floor(p), f = fract(p);
++  f = f * f * (3.0 - 2.0 * f);
++  float a = hash21(i), b = hash21(i + vec2(1.0, 0.0)), c = hash21(i + vec2(0.0, 1.0)), d = hash21(i + vec2(1.0, 1.0));
++  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
++}
++void main() {
++  float y = mix(vUv.y, 1.0 - vUv.y, uFlip);
++  float edge = smoothstep(0.0, 0.34, vUv.x) * smoothstep(1.0, 0.66, vUv.x);
++  float vert = smoothstep(0.0, 0.26, y) * smoothstep(1.0, 0.46, y);
++  float n = 0.76 + 0.24 * vnoise(vec2(vUv.x * 3.4 + uSeed, y * 2.4 - uTime * 0.045 + uSeed));
++  float f = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);
++  float a = edge * vert * n * uOpacity * (1.0 - 0.72 * f);
++  gl_FragColor = vec4(uColor, a);
++}`;
++
++export function addLightShaft(ctx, parent, o = {}) {
++  const {
++    x = 0, y = 0, z = 0, height = 8, rTop = 0.45, rBottom = 1.4, color = '#ffe2b0',
++    opacity = 0.16, tilt = 0, tiltZ = 0, seed = 1, order = 4, flip = false,
++  } = o;
++  const fog = ctx.scene.fog;
++  const mat = new THREE.ShaderMaterial({
++    uniforms: {
++      uTime: { value: 0 }, uOpacity: { value: opacity }, uSeed: { value: seed },
++      uFlip: { value: flip ? 1 : 0 },
++      uColor: { value: new THREE.Color(color) },
++      uFog: { value: fog ? fog.color : new THREE.Color('#9aadae') },
++      uFogDensity: { value: fog && fog.isFogExp2 ? fog.density : 0.01 },
++    },
++    vertexShader: SHAFT_VERT, fragmentShader: SHAFT_FRAG,
++    transparent: true, depthWrite: false, side: THREE.FrontSide,
++    blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
++  });
++  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, height, 12, 1, true), mat);
++  mesh.position.set(x, y + height / 2, z);
++  mesh.rotation.x = tilt;
++  mesh.rotation.z = tiltZ;
++  mesh.renderOrder = order;
++  mesh.frustumCulled = false;
++  parent.add(mesh);
++  ctx.anims.push((t) => { mat.uniforms.uTime.value = t; });
++  return mesh;
++}
++
+ /* ------------------------------ 光点 ------------------------------ */
+ export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b2', phase = 0, beam = true } = {}) {
+   const b = getBase();
+@@ -468,12 +534,12 @@ export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b
+     root.add(sp);
+     return { sp, m };
+   };
+-  const glow = mkSprite('glow', col, 0.62, 1.5, 1.5, 7);
+-  const star = mkSprite('star', new THREE.Color('#fff3d6'), 0.8, 1.35, 1.35, 8);
+-  const core = mkSprite('glow', new THREE.Color('#fff9ec'), 0.95, 0.5, 0.5, 9);
++  const glow = mkSprite('glow', col, 0.52, 1.32, 1.32, 7);
++  const star = mkSprite('star', new THREE.Color('#fff3d6'), 0.66, 1.12, 1.12, 8);
++  const core = mkSprite('glow', new THREE.Color('#fff9ec'), 0.8, 0.42, 0.42, 9);
+   let beamSp = null;
+   if (beam) {
+-    beamSp = mkSprite('beam', col, 0.42, 0.75, 3.4, 6);
++    beamSp = mkSprite('beam', col, 0.52, 0.92, 4.2, 6);
+     beamSp.sp.center.set(0.5, 0.08);
+     beamSp.sp.position.y = 0.0;
+   }
+@@ -490,13 +556,13 @@ export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b
+     const bob = Math.sin(t * 1.05 + phase) * 0.11;
+     root.position.y = baseY + bob;
+     const breathe = 0.5 + 0.5 * Math.sin(t * 1.55 + phase * 1.7);
+-    glow.m.opacity = 0.5 + 0.24 * breathe;
+-    glow.sp.scale.setScalar(1.4 + 0.28 * breathe);
+-    star.m.opacity = 0.55 + 0.4 * breathe;
+-    star.sp.scale.setScalar(1.15 + 0.45 * breathe);
++    glow.m.opacity = 0.42 + 0.22 * breathe;
++    glow.sp.scale.setScalar(1.22 + 0.24 * breathe);
++    star.m.opacity = 0.48 + 0.34 * breathe;
++    star.sp.scale.setScalar(0.98 + 0.36 * breathe);
+     star.sp.material.rotation = t * 0.22 + phase;
+-    core.m.opacity = 0.8 + 0.2 * breathe;
+-    if (beamSp) beamSp.m.opacity = 0.3 + 0.16 * breathe;
++    core.m.opacity = 0.68 + 0.18 * breathe;
++    if (beamSp) beamSp.m.opacity = 0.4 + 0.2 * breathe;
+     ringMat.opacity = 0.2 + 0.14 * breathe;
+     ring.scale.setScalar(0.9 + 0.14 * breathe);
+   });

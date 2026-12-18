@@ -1,0 +1,43 @@
+$ node --check src/shijing.js src/shijing/fx.js src/shijing/backmount.js
+NODE_CHECK_OK
+
+$ node scripts/validate-content.mjs
+   chatan     新格式  回响 2 张
+
+================================================================
+汇总：ERROR 0 · WARN 2
+全绿：内容校验通过（退出码 0）
+================================================================
+
+$ node scripts/test-first-hour.mjs
+PASS Ⅳ-3 跑完 Math.random 已还原 · function random() { [native code] }
+
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。
+
+$ node scripts/check-chain.mjs
+回山双消费 → {"first":true,"second":false,"runs":1,"added":2,"swordLines":1,"echoes":1}
+回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。
+OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+
+$ node scripts/test-shijing.mjs
+PASS Ⅷ-5 同种子结果可复现 · got=[3,null,12,4]
+PASS Ⅷ-6 今日风顺不是写死一条路 · abyss/deep/burn
+
+===== 125 PASS / 0 FAIL =====
+
+$ npm run build:all
+EXIT 0（完整日志见 logs/build-all.log）
+
+> lingxu-xianxia@0.4.0 build:viewer
+> node scripts/build-viewer-test.mjs
+
+✓ 清理未引用场景 PNG 15 个 · 21.38 MB
+✓ dist/viewer.html(1888 KB) + dist/walk.html(1912 KB) + dist/model.js(565 KB) + workers
+
+$ node scripts/release-check.mjs
+EXIT 0 · PASS 38 / FAIL 0
+
+全部通过

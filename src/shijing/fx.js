@@ -334,8 +334,8 @@ void main() {
   gl_Position = projectionMatrix * mv;
 }`;
 const WATER_FRAG = `
-uniform float uTime, uOpacity, uSpeed, uRipple, uFogDensity;
-uniform vec3 uDeep, uShallow, uSky, uFog;
+uniform float uTime, uOpacity, uSpeed, uRipple, uFogDensity, uWarmAmt;
+uniform vec3 uDeep, uShallow, uSky, uFog, uWarm;
 varying vec2 vUv; varying float vDist; varying vec3 vWorld;
 float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vnoise(vec2 p) {
@@ -357,7 +357,11 @@ void main() {
   col = mix(col, uSky * 0.92, clamp(fres * 0.42 * uRipple + 0.05, 0.0, 0.55));
   float sp = smoothstep(0.64, 0.9, fbm(p * 3.4 + vec2(t * 0.5, -t * 0.4) + 8.0));
   float glint = smoothstep(0.84, 0.99, fbm(p * 5.6 + vec2(-t * 0.42, t * 0.28) + 17.0));
-  col += uSky * (sp * 0.55 + glint * 0.35) * uRipple;
+  // B6：细碎星芒高光 + 近灯暖色倒影带，让水面有层次而不是一整块平色
+  float glint2 = smoothstep(0.88, 0.995, fbm(p * 8.6 + vec2(t * 0.55, t * 0.37) + 29.0));
+  float warmBand = smoothstep(0.52, 0.88, fbm(p * 1.7 + vec2(t * 0.16, 0.0) + 31.0));
+  col += uSky * (sp * 0.55 + glint * 0.4 + glint2 * 0.55) * uRipple;
+  col += uWarm * warmBand * uWarmAmt * (0.55 + 0.45 * fres);
   float f = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);
   col = mix(col, uFog, f);
   gl_FragColor = vec4(col, uOpacity);
@@ -369,6 +373,7 @@ export function addWater(ctx, parent, o = {}) {
   const {
     x = 0, y = 0.02, z = 0, w = 10, d = 8, ry = 0,
     deep = '#12343a', shallow = '#3f6f72', sky = '#b6cfc8', opacity = 0.86, speed = 0.6, ripple = 1,
+    warm = '#ffb266', warmAmt = 0,
   } = o;
   const fog = ctx.scene.fog;
   const mat = new THREE.ShaderMaterial({
@@ -380,6 +385,8 @@ export function addWater(ctx, parent, o = {}) {
       uDeep: { value: new THREE.Color(deep) },
       uShallow: { value: new THREE.Color(shallow) },
       uSky: { value: new THREE.Color(sky) },
+      uWarm: { value: new THREE.Color(warm) },
+      uWarmAmt: { value: warmAmt },
       uFog: { value: fog ? fog.color : new THREE.Color('#9aadae') },
       uFogDensity: { value: fog && fog.isFogExp2 ? fog.density : 0.01 },
     },
@@ -455,6 +462,65 @@ export function addWaterfall(ctx, parent, o = {}) {
   return mesh;
 }
 
+/* ------------------------------ 体积光柱（B6） ------------------------------ */
+const SHAFT_VERT = `
+varying vec2 vUv; varying float vDist;
+void main() {
+  vUv = uv;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vDist = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const SHAFT_FRAG = `
+uniform float uTime, uOpacity, uSeed, uFogDensity, uFlip;
+uniform vec3 uColor, uFog;
+varying vec2 vUv; varying float vDist;
+float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i), b = hash21(i + vec2(1.0, 0.0)), c = hash21(i + vec2(0.0, 1.0)), d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+void main() {
+  float y = mix(vUv.y, 1.0 - vUv.y, uFlip);
+  float edge = smoothstep(0.0, 0.34, vUv.x) * smoothstep(1.0, 0.66, vUv.x);
+  float vert = smoothstep(0.0, 0.26, y) * smoothstep(1.0, 0.46, y);
+  float n = 0.76 + 0.24 * vnoise(vec2(vUv.x * 3.4 + uSeed, y * 2.4 - uTime * 0.045 + uSeed));
+  float f = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);
+  float a = edge * vert * n * uOpacity * (1.0 - 0.72 * f);
+  gl_FragColor = vec4(uColor, a);
+}`;
+
+export function addLightShaft(ctx, parent, o = {}) {
+  const {
+    x = 0, y = 0, z = 0, height = 8, rTop = 0.45, rBottom = 1.4, color = '#ffe2b0',
+    opacity = 0.16, tilt = 0, tiltZ = 0, seed = 1, order = 4, flip = false,
+  } = o;
+  const fog = ctx.scene.fog;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 }, uOpacity: { value: opacity }, uSeed: { value: seed },
+      uFlip: { value: flip ? 1 : 0 },
+      uColor: { value: new THREE.Color(color) },
+      uFog: { value: fog ? fog.color : new THREE.Color('#9aadae') },
+      uFogDensity: { value: fog && fog.isFogExp2 ? fog.density : 0.01 },
+    },
+    vertexShader: SHAFT_VERT, fragmentShader: SHAFT_FRAG,
+    transparent: true, depthWrite: false, side: THREE.FrontSide,
+    blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
+  });
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, height, 12, 1, true), mat);
+  mesh.position.set(x, y + height / 2, z);
+  mesh.rotation.x = tilt;
+  mesh.rotation.z = tiltZ;
+  mesh.renderOrder = order;
+  mesh.frustumCulled = false;
+  parent.add(mesh);
+  ctx.anims.push((t) => { mat.uniforms.uTime.value = t; });
+  return mesh;
+}
+
 /* ------------------------------ 光点 ------------------------------ */
 export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b2', phase = 0, beam = true } = {}) {
   const b = getBase();
@@ -468,12 +534,12 @@ export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b
     root.add(sp);
     return { sp, m };
   };
-  const glow = mkSprite('glow', col, 0.62, 1.5, 1.5, 7);
-  const star = mkSprite('star', new THREE.Color('#fff3d6'), 0.8, 1.35, 1.35, 8);
-  const core = mkSprite('glow', new THREE.Color('#fff9ec'), 0.95, 0.5, 0.5, 9);
+  const glow = mkSprite('glow', col, 0.52, 1.32, 1.32, 7);
+  const star = mkSprite('star', new THREE.Color('#fff3d6'), 0.66, 1.12, 1.12, 8);
+  const core = mkSprite('glow', new THREE.Color('#fff9ec'), 0.8, 0.42, 0.42, 9);
   let beamSp = null;
   if (beam) {
-    beamSp = mkSprite('beam', col, 0.42, 0.75, 3.4, 6);
+    beamSp = mkSprite('beam', col, 0.52, 0.92, 4.2, 6);
     beamSp.sp.center.set(0.5, 0.08);
     beamSp.sp.position.y = 0.0;
   }
@@ -490,13 +556,13 @@ export function addLightPoint(ctx, parent, { id, label, x, y, z, color = '#ffe4b
     const bob = Math.sin(t * 1.05 + phase) * 0.11;
     root.position.y = baseY + bob;
     const breathe = 0.5 + 0.5 * Math.sin(t * 1.55 + phase * 1.7);
-    glow.m.opacity = 0.5 + 0.24 * breathe;
-    glow.sp.scale.setScalar(1.4 + 0.28 * breathe);
-    star.m.opacity = 0.55 + 0.4 * breathe;
-    star.sp.scale.setScalar(1.15 + 0.45 * breathe);
+    glow.m.opacity = 0.42 + 0.22 * breathe;
+    glow.sp.scale.setScalar(1.22 + 0.24 * breathe);
+    star.m.opacity = 0.48 + 0.34 * breathe;
+    star.sp.scale.setScalar(0.98 + 0.36 * breathe);
     star.sp.material.rotation = t * 0.22 + phase;
-    core.m.opacity = 0.8 + 0.2 * breathe;
-    if (beamSp) beamSp.m.opacity = 0.3 + 0.16 * breathe;
+    core.m.opacity = 0.68 + 0.18 * breathe;
+    if (beamSp) beamSp.m.opacity = 0.4 + 0.2 * breathe;
     ringMat.opacity = 0.2 + 0.14 * breathe;
     ring.scale.setScalar(0.9 + 0.14 * breathe);
   });
