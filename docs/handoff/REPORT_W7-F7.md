@@ -196,8 +196,9 @@ F2 store-page/manifest、F3 landing/loop、F4 sample card 按分支 blob sha256 
 
 ---
 
-## 7. 交付分支与推送
+## 7. 交付分支与推送回执
 
-- 本地分支：`deliver/W7-F7`（基于 `lingxu/integration@d769fbb`）；未 push `integration`/`main`；未 force。
-- 推送记录：见本次交付回执（推送后回填）。
-- 推送失败时按任务要求走 bundle 交付。
+- 交付分支：`deliver/W7-F7`（基于 `lingxu/integration@d769fbb`）。
+- 功能提交：`2d3842284215c7e0e47dce745b68508404e385b1`（`feat(W7-F7): 1.0 发布清单 + 干净目录构建/发布演练与证据`）。
+- 远端核对：`git ls-remote origin refs/heads/deliver/W7-F7` → `2d3842284215c7e0e47dce745b68508404e385b1`（首次推送一致；本报回执提交随后快进推送）。
+- 未 push `integration` / `main`；未 force；`publish.sh` 演练只写本地 bare 仓库；凭据只经临时 `GIT_ASKPASS`（Username→`x-access-token`、Password→临时 token，先清 `credential.helper`），未写入 remote URL、`.git/config`、报告或日志。
