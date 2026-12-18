@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-/* W6-12 商店素材包校验：
-   - 28 张线上 v0.4.0 实机图：命名/尺寸/大小/SHA-256/manifest
-   - P-27 只引用 v0.4.0 新图，R-18-06 口径齐全，旧口径（637/588 等）不作对外数字
+/* W7-SS 商店素材包校验（沿用 V1 34 项结构，扩展到 36 张 + W7 新增 S15–S18）：
+   - 36 张实机图：命名/尺寸/大小/SHA-256/manifest
+     · S01 + S02–S08 + S10–S14 + S15–S18 = v1.0.0-rc.1 1920×1080 / 390×844
+     · S09 = 保留 W6-12 v0.4.0 1440×900 / 390×844
+   - manifest 36 条唯一 + sha256/version/console_errors=0/overflow_x=false/source_url
+   - P-27-store-page-design 36 条截图链接全部存在且版本匹配，R-18-06 口径齐全
    - capsule 规格与生图 brief 完整；capsule 成品若尚未出图则标 PENDING（不伪造）
    用法：node docs/packaging/store-assets/tools/check-store-assets.mjs */
 import fs from 'fs';
@@ -19,23 +22,21 @@ const P27 = path.join(PKG, 'P-27-store-page-design.md');
 const SPEC = path.join(ASSETS, 'CAPSULE-ASSETS-SPEC.md');
 const BRIEF = path.join(ASSETS, 'CAPSULE-GEN-BRIEF.md');
 
-const versionOf = (id) => (id === 'S01' ? 'v1.0.0-rc.1' : 'v0.4.0');
-const TARGETS = [
-  ['S01', 'title', 1920, 1080], ['S01', 'title', 390, 844],
-  ['S02', 'map', 1440, 900], ['S02', 'map', 390, 844],
-  ['S03', 'event', 1440, 900], ['S03', 'event', 390, 844],
-  ['S04', 'ledger', 1440, 900], ['S04', 'ledger', 390, 844],
-  ['S05', 'echo', 1440, 900], ['S05', 'echo', 390, 844],
-  ['S06', 'fate', 1440, 900], ['S06', 'fate', 390, 844],
-  ['S07', 'duel', 1440, 900], ['S07', 'duel', 390, 844],
-  ['S08', 'craft', 1440, 900], ['S08', 'craft', 390, 844],
-  ['S09', 'yujian', 1440, 900], ['S09', 'yujian', 390, 844],
-  ['S10', 'backhill', 1440, 900], ['S10', 'backhill', 390, 844],
-  ['S11', 'ending', 1440, 900], ['S11', 'ending', 390, 844],
-  ['S12', 'codex', 1440, 900], ['S12', 'codex', 390, 844],
-  ['S13', 'people', 1440, 900], ['S13', 'people', 390, 844],
-  ['S14', 'trib', 1440, 900], ['S14', 'trib', 390, 844],
-];
+const KEPT_LEGACY = new Set(['S09']);
+const versionOf = (id) => (KEPT_LEGACY.has(id) ? 'v0.4.0' : 'v1.0.0-rc.1');
+const desktopSizeOf = (id) => (KEPT_LEGACY.has(id) ? [1440, 900] : [1920, 1080]);
+const TARGETS = [];
+for (let i = 1; i <= 18; i++) {
+  const id = `S${String(i).padStart(2, '0')}`;
+  const [w, h] = desktopSizeOf(id);
+  TARGETS.push([id, w, h], [id, 390, 844]);
+}
+const SLUGS = {
+  S01: 'title', S02: 'map', S03: 'event', S04: 'ledger', S05: 'echo', S06: 'fate',
+  S07: 'duel', S08: 'craft', S09: 'yujian', S10: 'backhill', S11: 'ending',
+  S12: 'codex', S13: 'people', S14: 'trib', S15: 'fateflip', S16: 'annualcards',
+  S17: 'breakcine', S18: 'endingchapter',
+};
 const CAPSULES = [
   ['C-01', 'Main Capsule', 1232, 706, 'capsule_main_1232x706.png'],
   ['C-02', 'Small Capsule', 462, 174, 'capsule_small_462x174.png'],
@@ -59,9 +60,10 @@ function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
-// 1) screenshot files
-for (const [id, slug, w, h] of TARGETS) {
+// 1) screenshot files (36)
+for (const [id, w, h] of TARGETS) {
   const ver = versionOf(id);
+  const slug = SLUGS[id];
   const name = `p20-${id.toLowerCase()}-${slug}-${ver}-${w}x${h}.png`;
   const f = path.join(SHOTS, name);
   if (!fs.existsSync(f)) { fail(`missing screenshot ${name}`); continue; }
@@ -74,16 +76,31 @@ for (const [id, slug, w, h] of TARGETS) {
   pass(`${id} ${w}x${h} ${name}`);
 }
 
+// 1b) 旧 v0.4.0 图不应残留（S09 保留除外）
+for (const id of Object.keys(SLUGS)) {
+  if (KEPT_LEGACY.has(id)) continue;
+  const slug = SLUGS[id];
+  for (const oldName of fs.readdirSync(SHOTS)) {
+    if (oldName.startsWith(`p20-${id.toLowerCase()}-${slug}-v0.4.0-`)) {
+      fail(`stale v0.4.0 screenshot still present: ${oldName}`);
+    }
+  }
+}
+pass('no stale v0.4.0 screenshots except kept S09');
+
 // 2) manifest
 let manifest = null;
 if (!fs.existsSync(MANIFEST)) fail('missing capture-manifest.json');
 else {
   manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
-  if (manifest.total !== 28) fail(`manifest total ${manifest.total} != 28`);
-  else pass('manifest total 28');
+  if (manifest.total !== 36) fail(`manifest total ${manifest.total} != 36`);
+  else pass('manifest total 36');
   if (manifest.version !== 'v1.0.0-rc.1') fail(`manifest version ${manifest.version}`);
+  else pass('manifest version v1.0.0-rc.1');
   if (manifest.legacy_version !== 'v0.4.0') fail(`manifest legacy_version ${manifest.legacy_version}`);
+  else pass('manifest legacy_version v0.4.0');
   if (!/^https:\/\/xiuxian1-a10\.pages\.dev/.test(manifest.base || '')) fail(`manifest base ${manifest.base}`);
+  else pass('manifest base recorded');
   const seen = new Set();
   for (const e of manifest.screenshots || []) {
     const key = `${e.id}@${e.viewport}`; seen.add(key);
@@ -92,13 +109,16 @@ else {
     if (sha256(f) !== e.sha256) fail(`manifest sha mismatch ${e.file}`);
     if (e.version !== versionOf(e.id)) fail(`entry version ${e.id}@${e.viewport}=${e.version}`);
     if (e.console_errors !== 0) fail(`console errors ${e.id}@${e.viewport}=${e.console_errors}`);
+    if (e.overflow_x !== false) fail(`horizontal overflow ${e.id}@${e.viewport}=${e.overflow_x}`);
+    if (!(e.scroll_width <= e.inner_width)) fail(`scroll width ${e.id}@${e.viewport}=${e.scroll_width}/${e.inner_width}`);
     const srcOk = /^https:\/\/xiuxian1-a10\.pages\.dev/.test(e.source_url || '')
-      || (e.id === 'S01' && /^http:\/\/127\.0\.0\.1:\d+\//.test(e.source_url || ''));
+      || /^http:\/\/127\.0\.0\.1:\d+\//.test(e.source_url || '');
     if (!srcOk) fail(`source url ${e.id}@${e.viewport}`);
-    if ((e.warnings || []).some((x) => /overflow/i.test(x))) fail(`horizontal overflow ${e.id}@${e.viewport}`);
+    if ((e.warnings || []).some((x) => /overflow/i.test(x))) fail(`warning overflow ${e.id}@${e.viewport}`);
+    if (!e.repro_path) fail(`missing repro_path ${e.id}@${e.viewport}`);
   }
-  if (seen.size !== 28) fail(`manifest unique entries ${seen.size} != 28`);
-  else pass('manifest 28 entries unique + sha256/source/console verified');
+  if (seen.size !== 36) fail(`manifest unique entries ${seen.size} != 36`);
+  else pass('manifest 36 entries unique + sha256/version/console/overflow/repro verified');
 }
 
 // 3) P-27 link / copy checks
@@ -106,13 +126,14 @@ if (!fs.existsSync(P27)) fail('missing P-27');
 else {
   const t = fs.readFileSync(P27, 'utf8');
   const links = [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).filter((s) => s.includes('screenshots/'));
-  if (links.length !== 28) fail(`P-27 screenshot links ${links.length} != 28`);
-  else pass('P-27 has 28 screenshot links');
+  if (links.length !== 36) fail(`P-27 screenshot links ${links.length} != 36`);
+  else pass('P-27 has 36 screenshot links');
   for (const l of links) {
     if (l.includes('v0.3.0')) fail(`P-27 still links old screenshot: ${l}`);
     const target = path.resolve(PKG, l);
     if (!fs.existsSync(target)) fail(`P-27 broken link: ${l}`);
-    const want = /s01-title/.test(l) ? 'v1.0.0-rc.1' : 'v0.4.0';
+    const isS09 = /s09-yujian/.test(l);
+    const want = isS09 ? 'v0.4.0' : 'v1.0.0-rc.1';
     if (!l.includes(want)) fail(`P-27 link missing ${want}: ${l}`);
   }
   for (const line of t.split(/\r?\n/)) {
@@ -173,10 +194,10 @@ for (const [id, label, w, h, name] of CAPSULES) {
 }
 if (present === 0) {
   if (!specText.includes('PENDING_USER_ART')) fail('capsule pending status not documented');
-  else console.log(`PENDING capsule art: 0/7 present (expected for W6-12; spec + brief delivered, user-side generation pending)`);
+  else console.log(`PENDING capsule art: 0/7 present (expected; spec + brief delivered, user-side generation pending)`);
 } else if (present < 7) {
   console.log(`PENDING capsule art: ${present}/7 present`);
 }
 
-console.log(`\nW6-12 store assets check: ${ok} OK, ${bad} FAIL -> ${bad === 0 ? 'PASS' : 'FAIL'}`);
+console.log(`\nW7-SS store assets check: ${ok} OK, ${bad} FAIL -> ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);
