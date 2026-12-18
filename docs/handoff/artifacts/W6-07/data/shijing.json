@@ -1,0 +1,87 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T03:07:43.724Z",
+  "tests": {
+    "shijing": {
+      "ready": true,
+      "beforeToggle": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterToggleOn": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 2,
+              "buf": 1,
+              "gains": [
+                0,
+                0,
+                0,
+                0.8,
+                0.75,
+                0.22,
+                0.3,
+                0.006,
+                0.55
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 2,
+          "bufferStarts": 1,
+          "errors": []
+        },
+        "txt": "音息 · 开",
+        "globalAudio": {
+          "volume": 0,
+          "muted": true
+        }
+      },
+      "afterToggleDefault": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 2,
+              "buf": 1,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.75,
+                0.22,
+                0.3,
+                0.006,
+                0.55
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 2,
+          "bufferStarts": 1,
+          "errors": []
+        },
+        "txt": "音息 · 开"
+      },
+      "diagnostics": {
+        "consoleErrors": [],
+        "exceptions": [],
+        "netFails": []
+      }
+    }
+  }
+}

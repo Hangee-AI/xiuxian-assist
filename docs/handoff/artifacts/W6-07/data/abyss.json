@@ -1,0 +1,129 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T02:55:33.247Z",
+  "tests": {
+    "abyss": {
+      "ready": true,
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterStart": {
+        "state": "playing",
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 6,
+              "buf": 1,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.34,
+                1,
+                0.055,
+                0.55,
+                0.3,
+                0.12,
+                0.18,
+                0.09,
+                0.0001,
+                0.14,
+                0.0001,
+                0.12
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/music/tiyuan-01.mp3",
+              "paused": false,
+              "volume": 0.002,
+              "loop": true,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": null
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/music/battle.mp3",
+              "paused": false,
+              "volume": 0.001,
+              "loop": true,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": null
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/music/tiyuan-01.mp3",
+              "ok": null,
+              "err": ""
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/music/battle.mp3",
+              "ok": null,
+              "err": ""
+            }
+          ],
+          "speech": [],
+          "oscStarts": 6,
+          "bufferStarts": 1,
+          "errors": []
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/hero.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/shade.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/sword.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/spider.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/boss.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/pillar-a.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/gate.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/banner.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/lantern.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/stele.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/shade.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/boss.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/sword.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/spider.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/gate.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/pillar-a.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/banner.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/lantern.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/stele.glb"
+        ]
+      }
+    }
+  }
+}

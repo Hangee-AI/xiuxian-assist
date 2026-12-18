@@ -1,0 +1,379 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T03:07:01.706Z",
+  "tests": {
+    "title": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "settingsText": "×\n设置\n合规与授权\n适龄提示 12+ · 健康游戏忠告 · 用户协议 · 隐私政策 · 第三方素材与字体授权\n适龄 12+\n健康忠告\n用户协议\n隐私政策\n第三方授权\n音效\n面板、结算与剑狱的合成音\n开\n背景音乐\n舆图与秘境里的古风配乐\n开\n总音量 · 70%\n音乐和音效一起调；拖动即时生效\n音乐音量 · 100%\n日常曲、战斗曲与结束语\n音效音量 · 60%\n程序化音景；独立存 lingxu.audio.v1，默认 60\n静音 · 关\n一键收掉全部合成音\n关\n字号 · 标准\n标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局\n标准\n大\n特大\n高对比度\n正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局\n关\n减少动效\n热点浮现、卡片落入、呼吸光与过场淡入全部停掉；只留换图\n关\n画质\n自动跟随帧率；低档关掉大部分界面动效\n自动\n高\n中\n低\n键位 · 主要操作\n点右边那枚键，再按一个新键；N 静修、方向键与 Tab 留给系统，Esc 始终能收面板\n确认 / 继续\nEnter\n返回 / 取消\nEsc\n交互 / 推进\n空格\n舆图\nM\n人物\nC\n背包\nB\n破境\nK\n恢复默认\n键位 · 数字选卡\n默认主键盘 1–9 与小键盘 1–9 都能选；改了一颗，就按这一组来，最多 9 颗\n1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n9\n9\n恢复 1–9\n",
+      "afterRanges": {
+        "settings": {
+          "sound": true,
+          "bgm": true,
+          "volume": 35,
+          "musicVolume": 40,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "standard",
+          "reduceMotion": false,
+          "highContrast": false,
+          "keymap": {},
+          "digits": null
+        },
+        "audio": {
+          "volume": 25,
+          "muted": false
+        },
+        "labels": [
+          "合规与授权",
+          "音效",
+          "背景音乐",
+          "总音量 · 35%",
+          "音乐音量 · 40%",
+          "音效音量 · 25%",
+          "静音 · 关",
+          "字号 · 标准",
+          "高对比度",
+          "减少动效",
+          "画质",
+          "键位 · 主要操作",
+          "键位 · 数字选卡",
+          "全屏"
+        ]
+      },
+      "afterReloadBeforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "reloadedUi": {
+        "volume": "35",
+        "music": "40",
+        "sfx": "25",
+        "labels": [
+          "合规与授权",
+          "音效",
+          "背景音乐",
+          "总音量 · 35%",
+          "音乐音量 · 40%",
+          "音效音量 · 25%",
+          "静音 · 关",
+          "字号 · 标准",
+          "高对比度",
+          "减少动效",
+          "画质",
+          "键位 · 主要操作",
+          "键位 · 数字选卡",
+          "全屏"
+        ]
+      },
+      "afterGesture": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 2,
+            "buf": 0,
+            "gains": [
+              0.35,
+              0.4,
+              0.25,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06
+            ]
+          }
+        ],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 2,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterClickSfx": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 3,
+            "buf": 0,
+            "gains": [
+              0.35,
+              0.4,
+              0.25,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06
+            ]
+          }
+        ],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 3,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterMute": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 3,
+              "buf": 0,
+              "gains": [
+                0,
+                0,
+                0,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 3,
+          "bufferStarts": 0,
+          "errors": []
+        },
+        "audio": {
+          "volume": 25,
+          "muted": true
+        },
+        "label": "静音 · 开"
+      },
+      "mutedClickDelta": 0,
+      "afterUnmute": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 5,
+            "buf": 1,
+            "gains": [
+              0.35,
+              0.4,
+              0.25,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.12,
+              0.0001,
+              0.12,
+              0.0001,
+              0.03
+            ]
+          }
+        ],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 5,
+        "bufferStarts": 1,
+        "errors": []
+      },
+      "newTab": {
+        "settings": {
+          "sound": true,
+          "bgm": true,
+          "volume": 35,
+          "musicVolume": 40,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "standard",
+          "reduceMotion": false,
+          "highContrast": false,
+          "keymap": {},
+          "digits": null
+        },
+        "audio": {
+          "volume": 25,
+          "muted": false
+        },
+        "menu": true
+      },
+      "reduceMotion": {
+        "motion": "reduce",
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 6,
+              "buf": 1,
+              "gains": [
+                0.35,
+                0.4,
+                0.25,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 6,
+          "bufferStarts": 1,
+          "errors": []
+        },
+        "toggle": "开"
+      },
+      "reduceMotionClickDelta": 1,
+      "systemReduceMotion": {
+        "motion": "reduce",
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 1,
+              "buf": 0,
+              "gains": [
+                0.35,
+                0.4,
+                0.25,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 1,
+          "bufferStarts": 0,
+          "errors": []
+        }
+      },
+      "corruptStorage": {
+        "volume": "70",
+        "music": "100",
+        "sfx": "60",
+        "labels": [
+          "合规与授权",
+          "音效",
+          "背景音乐",
+          "总音量 · 70%",
+          "音乐音量 · 100%",
+          "音效音量 · 60%",
+          "静音 · 关",
+          "字号 · 标准",
+          "高对比度",
+          "减少动效",
+          "画质",
+          "键位 · 主要操作",
+          "键位 · 数字选卡",
+          "全屏"
+        ],
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 1,
+              "buf": 0,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 1,
+          "bufferStarts": 0,
+          "errors": []
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg",
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg",
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg",
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg"
+        ]
+      }
+    }
+  }
+}

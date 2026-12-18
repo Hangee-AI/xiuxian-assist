@@ -1,0 +1,262 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T03:09:48.655Z",
+  "tests": {
+    "mobile": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "titleSettings": {
+        "open": true,
+        "overflow": 0,
+        "hasControls": true,
+        "activation": {
+          "active": true,
+          "been": true
+        },
+        "touchPoints": 5,
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 1,
+              "buf": 0,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 1,
+          "bufferStarts": 0,
+          "errors": []
+        }
+      },
+      "titleAfterMouse": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 2,
+            "buf": 0,
+            "gains": [
+              0.7,
+              1,
+              0.6,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06
+            ]
+          }
+        ],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 2,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "scenesSettings": {
+        "open": true,
+        "overflow": 0,
+        "hasControls": true,
+        "activation": {
+          "active": true,
+          "been": true
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 3,
+              "buf": 2,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 5,
+              "gains": [
+                0.5133,
+                0.66,
+                0.42,
+                0.1889,
+                0.1614,
+                0.11,
+                0.1649,
+                0.1999
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-1.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-1.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [],
+          "oscStarts": 3,
+          "bufferStarts": 7,
+          "errors": []
+        }
+      },
+      "scenesAfterMouse": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 5,
+            "buf": 3,
+            "gains": [
+              0.7,
+              1,
+              0.6,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.12,
+              0.0001,
+              0.12,
+              0.0001,
+              0.03
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": 2,
+            "state": "running",
+            "osc": 0,
+            "buf": 6,
+            "gains": [
+              0.6079,
+              0.66,
+              0.42,
+              0.1889,
+              0.1614,
+              0.11,
+              0.1649,
+              0.1999,
+              0.1589
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-1.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          }
+        ],
+        "plays": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-1.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          }
+        ],
+        "speech": [],
+        "oscStarts": 5,
+        "bufferStarts": 9,
+        "errors": []
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg",
+          "404 http://127.0.0.1:5391/assets/hero/hero_face.png",
+          "404 http://127.0.0.1:5391/assets/voice/bgm/bgm-1.mp3"
+        ]
+      }
+    }
+  }
+}

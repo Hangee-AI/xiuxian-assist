@@ -7,6 +7,7 @@
 > 本文不改代码、不碰素材、不碰 token/keystore。
 
 > **W6-15 复核更新（2026-12-18，优先于下文旧行）**：仓库 `public/assets/voice/bgm/` 为 0，但**发布树 `efbdd46` / 线上实际有 8 首遗留 BGM（bgm-1..6 + battle + ending，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + `intro-a-full/b-full`**，全部 HTTP 200；来源为旧版剪映导出件/未知（不是 L-02 的 4 首 Purple Planet 46s 片段），无商用凭证 → **P0**；`tiyuan-01` 与 `bgm-6` 同音频内容（相关 0.987）。`intro-amb.mp3` 确认为 `scripts/make-ambient.py` 项目内合成。发行前必须由 lead 从发布树删除 8 首 BGM + `tiyuan-01` 并重建发布（或用户补授权）；旁白补 TTS 条款或替换/移除。详见 `L-02-rights-ledger.md §12`、`docs/handoff/REPORT_W6-15.md`。
+> **W6-07 复核（2026-12-18，0.4.0，实测口径）**：音频现状以 `docs/packaging/L-03-sfx-list.md`（55 主合成 + 9 斗法 + 页面私有 + 12 环境层）与 `docs/handoff/REPORT_W6-07.md` 为准；与 W6-15 一致，发布树/线上仍有 8 首遗留 BGM（11.12 MiB）+ `tiyuan-01` + `intro-a/b-full` 待 lead 处置；`battle.mp3` 的 `setMode` 仍 0 调用点；旁白移除后当前只回退字幕（fallback 文本为空）。
 
 ---
 

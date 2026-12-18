@@ -1,5 +1,6 @@
 // 《灵墟 · 实景》程序化环境音：山风底噪 + 发现光点时的磬/铃。默认关闭，点「音」才开。
 // 全部 WebAudio 现场合成，不加载任何音频文件。
+import { createAudioBus } from '../audio-bus.js';
 
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
 
@@ -11,6 +12,7 @@ function hashStr(s) {
 
 export function createAudio() {
   let ac = null;
+  let bus = null;
   let master = null;
   let windGain = null;
   let on = false;
@@ -21,9 +23,11 @@ export function createAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     try { ac = new AC(); } catch { ac = null; return; }
+    /* 音量/静音统一走主游戏总线（lingxu.settings.v1 + lingxu.audio.v1）。 */
+    bus = createAudioBus(ac);
     master = ac.createGain();
     master.gain.value = 0.0001;
-    master.connect(ac.destination);
+    master.connect(bus.sfx);
 
     // 风：2 秒白噪 → 低频隆隆 + 中频风声，两个慢 LFO 让风有起伏
     const len = Math.floor(ac.sampleRate * 2);

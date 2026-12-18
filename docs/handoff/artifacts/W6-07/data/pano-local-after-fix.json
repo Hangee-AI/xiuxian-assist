@@ -1,0 +1,396 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T03:06:12.582Z",
+  "tests": {
+    "pano": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "hasSkip": true,
+      "afterGesture": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              0.7,
+              1,
+              0.6,
+              0.8,
+              0.3,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": 2,
+            "state": "running",
+            "osc": 0,
+            "buf": 5,
+            "gains": [
+              0.4238,
+              0.66,
+              0.42,
+              0.1622,
+              0.163,
+              0.11,
+              0.1881,
+              0.1641
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+            "paused": true,
+            "volume": 0.231,
+            "loop": true,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+            "paused": true,
+            "volume": 0.42,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          }
+        ],
+        "plays": [
+          {
+            "src": "http://127.0.0.1:5391/assets/video/intro-a.mp4",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          },
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          }
+        ],
+        "speech": [
+          {
+            "text": "",
+            "lang": "zh-CN"
+          },
+          {
+            "text": "",
+            "lang": "zh-CN"
+          }
+        ],
+        "oscStarts": 0,
+        "bufferStarts": 5,
+        "errors": []
+      },
+      "hasBook": true,
+      "bookText": "命簿存 档 与 设 置\n无名 · 练气 · 道行 0\n今年 16 岁 · 寿元剩 64 年 · 账本 0 行\n存档槽位\n槽位 1 · 空\n还没存过\n存入\n槽位 2 · 空\n还没存过\n存入\n槽位 3 · 空\n还没存过\n存入\n槽位 4 · 空\n还没存过\n存入\n槽位 5 · 空\n还没存过\n存入\n槽位 6 · 空\n还没存过\n存入\n槽位 7 · 空\n还没存过\n存入\n槽位 8 · 空\n还没存过\n存入\n槽位 9 · 空\n还没存过\n存入\n导出与导入\n下载 .json\n复制存档\n从文件导入\n导入这段 JSON\n声音\n背景音乐 · 随机\n随机：每次进场挑一首；斗法与结束语单算\n换一首\n总音量 · 70%\n音乐和音效一起调\n小\n大\n音乐音量 · 100%\n日常曲、战斗曲与结束语\n小\n大\n音效音量 · 60%\n合成音、旁白与环境声；独立存 lingxu.audio.v1，默认 60\n小\n大\n静音 · 关\n一键收掉全部合成音\n关\n音效\n面板、结算的合成音\n开\n背景音乐\n关掉就只剩风声\n开\n显示与无障碍\n字号 · 标准\n标准 / 大 / 特大；只换字，不动布局\n标准\n大\n特大\n高对比度\n正文纯白、面板纯黑、描边加亮\n关\n减少动效\n停掉雾、呼吸光与过场淡入\n关\n这一世\n重入轮回（清空存档）\n收起（Esc）",
+      "afterSfxDown": {
+        "settings": {},
+        "audio": {
+          "volume": 35,
+          "muted": false
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                0.7,
+                1,
+                0.35,
+                0.8,
+                0.3,
+                1
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 5,
+              "gains": [
+                0.6729,
+                0.66,
+                0.42,
+                0.1622,
+                0.163,
+                0.11,
+                0.1881,
+                0.1641
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "paused": true,
+              "volume": 0.135,
+              "loop": true,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+              "paused": true,
+              "volume": 0.42,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/video/intro-a.mp4",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [
+            {
+              "text": "",
+              "lang": "zh-CN"
+            },
+            {
+              "text": "",
+              "lang": "zh-CN"
+            }
+          ],
+          "oscStarts": 0,
+          "bufferStarts": 5,
+          "errors": []
+        },
+        "bookText": "命簿存 档 与 设 置\n音效音量：35%。\n无名 · 练气 · 道行 0\n今年 16 岁 · 寿元剩 64 年 · 账本 0 行\n存档槽位\n槽位 1 · 空\n还没存过\n存入\n槽位 2 · 空\n还没存过\n存入\n槽位 3 · 空\n还没存过\n存入\n槽位 4 · 空\n还没存过\n存入\n槽位 5 · 空\n还没存过\n存入\n槽位 6 · 空\n还没存过\n存入\n槽位 7 · 空\n还没存过\n存入\n槽位 8 · 空\n还没存过\n存入\n槽位 9 · 空\n还没存过\n存入\n导出与导入\n下载 .json\n复制存档\n从文件导入\n导入这段 JSON\n声音\n背景音乐 · 随机\n随机：每次进场挑一首；斗法与结束语单算\n换一首\n总音量 · 70%\n音乐和音效一起调\n小\n大\n音乐音量 · 100%\n日常曲、战斗曲与结束语\n小\n大\n音效音量 · 35%\n合成音、旁白与环境声；独立存 lingxu.audio.v1，默认 60\n小\n大\n静音 · 关\n一键收掉全部合成音\n关\n音效\n面板、结算的合成音\n开\n背景音乐\n关掉就只剩风声\n开\n显示与无障碍\n字号 · 标准\n标准 / 大 / 特大；只换字，不动布局\n标准\n大\n特大\n高对比度\n正文纯"
+      },
+      "afterMute": {
+        "audio": {
+          "volume": 35,
+          "muted": true
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                0,
+                0,
+                0,
+                0.8,
+                0.3,
+                1
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 6,
+              "gains": [
+                0.1504,
+                0.66,
+                0.42,
+                0.1622,
+                0.163,
+                0.11,
+                0.1881,
+                0.1641,
+                0.1857
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "paused": true,
+              "volume": 0,
+              "loop": true,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+              "paused": true,
+              "volume": 0.42,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/video/intro-a.mp4",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            },
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [
+            {
+              "text": "",
+              "lang": "zh-CN"
+            },
+            {
+              "text": "",
+              "lang": "zh-CN"
+            }
+          ],
+          "oscStarts": 0,
+          "bufferStarts": 6,
+          "errors": []
+        },
+        "bookText": "命簿存 档 与 设 置\n静音：开。\n无名 · 练气 · 道行 0\n今年 16 岁 · 寿元剩 64 年 · 账本 0 行\n存档槽位\n槽位 1 · 空\n还没存过\n存入\n槽位 2 · 空\n还没存过\n存入\n槽位 3 · 空\n还没存过\n存入\n槽位 4 · 空\n还没存过\n存入\n槽位 5 · 空\n还没存过\n存入\n槽位 6 · 空\n还没存过\n存入\n槽位 7 · 空\n还没存过\n存入\n槽位 8 · 空\n还没存过\n存入\n槽位 9 · 空\n还没存过\n存入\n导出与导入\n下载 .json\n复制存档\n从文件导入\n导入这段 JSON\n声音\n背景"
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg",
+          "404 http://127.0.0.1:5391/assets/pano/gate-sphere.jpg?v=13",
+          "404 http://127.0.0.1:5391/assets/pano/gate.jpg?v=13",
+          "404 http://127.0.0.1:5391/assets/video/intro-a.mp4",
+          "404 http://127.0.0.1:5391/assets/voice/intro-amb.mp3",
+          "404 http://127.0.0.1:5391/assets/voice/intro-a-full.mp3",
+          "404 http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3"
+        ]
+      }
+    }
+  }
+}
