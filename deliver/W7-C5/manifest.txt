@@ -1,0 +1,31 @@
+W7-C5 · 声音走查（15 触点 / 证据 15 张 / 缺口清单）
+基线：lingxu/integration @ d769fbb
+分支：deliver/W7-C5
+
+改动：
+- src/scenes.js（热文件：顶部 W7-C5 标注 L11-13；斗法收场音 force L2249；制符成功 alchemy_done L5080）
+- docs/packaging/P-28-audio-plan.md（W7-C5 现状同步）
+- docs/packaging/P-06-audio-voice.md（W7-C5 现状同步）
+- docs/handoff/REPORT_W7-C5.md
+- docs/review/w7/C5/**（walkthrough-report.json、shots/15 张 1920x1080、tools/walkthrough.py、logs/**）
+- deliver/W7-C5/**（本目录）
+
+证据（主目录 docs/review/w7/C5/）：
+- walkthrough-report.json（15/15 heard；105/105 audio HTTP 200；gaps/fixes）
+- shots/01-title.png、02-prologue.png、03-first-card.png、05a-sword.png、05b-duel.png、
+  06-breakthrough.png、06b-break-fail.png、07-echo.png、08-ledger.png、09-codex.png、
+  10-person.png、11a-alchemy.png、11b-fu.png、12-tribulation.png、15-ending.png（均 1920x1080）
+- tools/walkthrough.py（复跑：python3 docs/review/w7/C5/tools/walkthrough.py）
+- logs/（build-all / node-check / validate-content / test-first-hour / check-chain /
+  verify-rights-ledger.json / release-check / test-duel / test-alchemy / test-breaking-cine / walkthrough）
+- deliver/W7-C5/evidence/ 内含 5 张主证据截图副本 + walkthrough-report.json
+
+门禁结果：
+- node --check: OK
+- validate-content: ERROR 0 · WARN 2
+- test-first-hour: 88 PASS / 0 FAIL / 1 WARN（既有 Ⅲ-7）
+- check-chain: exit 0
+- build:all: exit 0
+- release:check: 全部通过 exit 0
+- verify-rights-ledger: pass=true · 651/651 · 100.00%
+- test-duel 199/0 · test-alchemy 125/0 · test-breaking-cine 135/0
