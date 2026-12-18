@@ -1,0 +1,69 @@
+PASS cardIn 出现墨幕+题字 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS cardIn 0.62s 后自动收 · {'exists': True, 'on': False, 'out': False, 'css': False, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS 事件卡已打开 · 1
+PASS 墨幕期间按 2 直接选中第二项（不挡键盘） · 已录
+测试 · 一页
+键盘不挡测试
+数字键应在墨幕里也能直接选。
+2
+选二
+已录 · 十六岁　第二选落定。
+继续
+按 回车 / 空格 也行
+PASS cardOut 收合墨幕+落账 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落账', 'line': '这一页翻过去，账还在。', 'kicker': '一 页'}
+PASS cardOut 后事件卡已收 · 
+PASS 跳过前墨幕在 · 
+PASS 按键立即跳过墨幕（卡仍在） · {'exists': True, 'on': False, 'out': False, 'css': False, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS backhillOut 入山墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '入山', 'line': '雾从石缝里漫出来，山路在脚下换了颜色。', 'kicker': '后 山 秘 境'}
+PASS 后山页已跳转 · http://127.0.0.1:8765/shijing.html?from=scenes
+PASS backhillIn 出山墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '出山', 'line': '山还在身后，灯在舆图上亮着。', 'kicker': '后 山 秘 境'}
+PASS backhillIn 1s 后收 · 
+PASS yujianOut 御剑墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '御剑', 'line': '云在脚下，路在风里。', 'kicker': '御 剑 云 游'}
+PASS 云游页已跳转 · http://127.0.0.1:8765/yujian.html?from=more
+PASS yujianIn 落地墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落地', 'line': '剑收了，云还在袖子里。', 'kicker': '御 剑 云 游'}
+PASS break 破境墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '破境', 'line': '骨节里响了一声，像冰河开了一道缝。', 'kicker': '洞 府'}
+PASS break 墨幕后字卡在 · 
+PASS trib 渡劫墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '渡劫', 'line': '云压下来，台上只剩你和天。', 'kicker': '渡 劫 台'}
+PASS trib 墨幕后雷云字卡在 · 
+PASS death 大限墨幕 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '终', 'line': '灯还亮着，油只剩一夜。', 'kicker': '命 簿'}
+PASS death 墨幕后大限页在 · 
+PASS 1440 hold backhillOut 题字=入山 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '入山', 'line': '雾从石缝里漫出来，山路在脚下换了颜色。', 'kicker': '后 山 秘 境'}
+PASS 1440 inkOff backhillOut 已收 · 
+PASS 1440 hold backhillIn 题字=出山 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '出山', 'line': '山还在身后，灯在舆图上亮着。', 'kicker': '后 山 秘 境'}
+PASS 1440 inkOff backhillIn 已收 · 
+PASS 1440 hold yujianOut 题字=御剑 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '御剑', 'line': '云在脚下，路在风里。', 'kicker': '御 剑 云 游'}
+PASS 1440 inkOff yujianOut 已收 · 
+PASS 1440 hold yujianIn 题字=落地 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落地', 'line': '剑收了，云还在袖子里。', 'kicker': '御 剑 云 游'}
+PASS 1440 inkOff yujianIn 已收 · 
+PASS 1440 hold cardIn 题字=事至 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS 1440 inkOff cardIn 已收 · 
+PASS 1440 hold cardOut 题字=落账 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落账', 'line': '这一页翻过去，账还在。', 'kicker': '一 页'}
+PASS 1440 inkOff cardOut 已收 · 
+PASS 1440 hold break 题字=破境 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '破境', 'line': '骨节里响了一声，像冰河开了一道缝。', 'kicker': '洞 府'}
+PASS 1440 inkOff break 已收 · 
+PASS 1440 hold trib 题字=渡劫 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '渡劫', 'line': '云压下来，台上只剩你和天。', 'kicker': '渡 劫 台'}
+PASS 1440 inkOff trib 已收 · 
+PASS 1440 hold death 题字=大限 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '大限', 'line': '灯还亮着，油只剩一夜。', 'kicker': '命 簿'}
+PASS 1440 inkOff death 已收 · 
+PASS 390 hold backhillOut 题字=入山 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '入山', 'line': '雾从石缝里漫出来，山路在脚下换了颜色。', 'kicker': '后 山 秘 境'}
+PASS 390 inkOff backhillOut 已收 · 
+PASS 390 hold backhillIn 题字=出山 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '出山', 'line': '山还在身后，灯在舆图上亮着。', 'kicker': '后 山 秘 境'}
+PASS 390 inkOff backhillIn 已收 · 
+PASS 390 hold yujianOut 题字=御剑 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '御剑', 'line': '云在脚下，路在风里。', 'kicker': '御 剑 云 游'}
+PASS 390 inkOff yujianOut 已收 · 
+PASS 390 hold yujianIn 题字=落地 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落地', 'line': '剑收了，云还在袖子里。', 'kicker': '御 剑 云 游'}
+PASS 390 inkOff yujianIn 已收 · 
+PASS 390 hold cardIn 题字=事至 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS 390 inkOff cardIn 已收 · 
+PASS 390 hold cardOut 题字=落账 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '落账', 'line': '这一页翻过去，账还在。', 'kicker': '一 页'}
+PASS 390 inkOff cardOut 已收 · 
+PASS 390 hold break 题字=破境 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '破境', 'line': '骨节里响了一声，像冰河开了一道缝。', 'kicker': '洞 府'}
+PASS 390 inkOff break 已收 · 
+PASS 390 hold trib 题字=渡劫 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '渡劫', 'line': '云压下来，台上只剩你和天。', 'kicker': '渡 劫 台'}
+PASS 390 inkOff trib 已收 · 
+PASS 390 hold death 题字=大限 · {'exists': True, 'on': True, 'out': False, 'css': False, 'title': '大限', 'line': '灯还亮着，油只剩一夜。', 'kicker': '命 簿'}
+PASS 390 inkOff death 已收 · 
+PASS reduceMotion 降级：墨幕不演 · {'exists': True, 'on': False, 'out': False, 'css': False, 'title': '', 'line': '', 'kicker': ''}
+PASS 无 Canvas 降级：css-only 墨幕+题字 · {'exists': True, 'on': True, 'out': False, 'css': True, 'title': '事至', 'line': '纸上落下一笔，命就拐了个弯。', 'kicker': '一 页'}
+PASS 无 JS 运行时错误 · []
+SUMMARY 60 / 60

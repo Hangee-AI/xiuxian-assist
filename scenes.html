@@ -277,6 +277,62 @@
           radial-gradient(ellipse at 50% 20%, rgba(232, 238, 243, 0.55), rgba(232, 238, 243, 0) 60%); }
       #fog.in { opacity: 1; }
 
+      /* ---------------- W7-A5 水墨过场 ----------------
+         7 处：后山进出 / 云游进出 / 事件卡出现 / 事件卡收合 / 破境 / 渡劫 / 大限。
+         0.6–1.2s 墨迹 + 题字 + 题句 + 音效；激活时接管鼠标点击用于「跳过」
+         （不误触底下按钮），不抢焦点、不 preventDefault（不挡键盘）；
+         任意键 / 点击立即跳过。降级：减少动效直接不演；无 Canvas 走 .css-only 纯 CSS 墨幕；EMBED 不演。 */
+      #ink-wash { position: fixed; inset: 0; z-index: 100; pointer-events: none;
+        visibility: hidden; opacity: 0; overflow: hidden; contain: strict;
+        --ink-dur: 900ms; transition: opacity 140ms ease; }
+      #ink-wash.on { visibility: visible; opacity: 1; pointer-events: auto; cursor: pointer; }
+      #ink-wash.out { opacity: 0; }
+      #ink-wash .ink-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #ink-wash .ink-veil { position: absolute; inset: 0; pointer-events: none;
+        background:
+          radial-gradient(120% 90% at 50% 46%, rgba(5,8,11,0) 0%, rgba(5,8,11,.34) 58%, rgba(4,6,9,.78) 100%),
+          linear-gradient(180deg, rgba(4,7,10,.22), rgba(3,5,8,.46)); }
+      #ink-wash .ink-copy { position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center; padding: 0 24px;
+        color: #f5e7c6; font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+        opacity: 0; transform: translateY(10px) scale(.985);
+        transition: opacity 180ms ease, transform 240ms ease; }
+      #ink-wash.on .ink-copy { opacity: 1; transform: none; }
+      #ink-wash.out .ink-copy { opacity: 0; transform: translateY(-6px) scale(1.01); }
+      #ink-wash .ink-kicker { font-size: 11px; letter-spacing: .52em; padding-left: .52em;
+        color: rgba(232,201,138,.66); margin-bottom: 18px; }
+      #ink-wash .ink-title { font-size: clamp(54px, 9vw, 108px); line-height: 1; letter-spacing: .18em;
+        padding-left: .18em; color: #f6ead0;
+        text-shadow: 0 2px 30px rgba(0,0,0,.78), 0 0 46px rgba(201,168,106,.18); }
+      #ink-wash .ink-rule { width: 64px; height: 1px; margin: 22px 0 16px;
+        background: linear-gradient(90deg, transparent, rgba(232,201,138,.72), transparent); }
+      #ink-wash .ink-line { max-width: min(560px, 86vw); font-size: clamp(13px, 1.5vw, 17px);
+        line-height: 1.9; letter-spacing: .16em; color: rgba(238,226,202,.88);
+        text-shadow: 0 1px 14px rgba(0,0,0,.82); }
+      #ink-wash .ink-seal { position: absolute; right: max(28px, 5vw); bottom: max(30px, 6vh);
+        width: 42px; height: 42px; display: grid; place-items: center;
+        border: 2px solid rgba(190,68,56,.82); border-radius: 3px;
+        color: rgba(226,102,86,.92); font-size: 20px; line-height: 1; transform: rotate(6deg);
+        box-shadow: inset 0 0 0 1px rgba(190,68,56,.16); }
+      /* 无 Canvas 降级：纯 CSS 墨幕（题字 / 题句照常显示） */
+      #ink-wash.css-only .ink-canvas { display: none; }
+      #ink-wash.css-only .ink-veil { animation: inkCssVeil var(--ink-dur) ease both; }
+      @keyframes inkCssVeil {
+        0% { opacity: 0; transform: scale(1.12); }
+        32% { opacity: 1; transform: scale(1); }
+        62% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(.98); }
+      }
+      @media (max-width: 640px) {
+        #ink-wash .ink-title { font-size: clamp(46px, 16vw, 76px); }
+        #ink-wash .ink-line { font-size: 13px; letter-spacing: .12em; }
+        #ink-wash .ink-seal { width: 34px; height: 34px; font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #ink-wash { display: none !important; }
+      }
+      html[data-motion="reduce"] #ink-wash { display: none !important; }
+
       /* ---------------- 面板 ---------------- */
       #panel-root { position: fixed; inset: 0; z-index: 9; display: none;
         align-items: center; justify-content: center; background: rgba(3, 5, 9, 0.6); }
@@ -4047,6 +4103,18 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       </div>
     </div>
     <div id="fog" aria-hidden="true"></div>
+    <!-- W7-A5 水墨过场：7 处（后山/云游进出、事件卡出现/收合、破境、渡劫、大限） -->
+    <div id="ink-wash" aria-hidden="true">
+      <canvas class="ink-canvas"></canvas>
+      <div class="ink-veil"></div>
+      <div class="ink-copy">
+        <div class="ink-kicker"></div>
+        <div class="ink-title"></div>
+        <div class="ink-rule"></div>
+        <div class="ink-line"></div>
+        <div class="ink-seal">墟</div>
+      </div>
+    </div>
 
 
     <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
