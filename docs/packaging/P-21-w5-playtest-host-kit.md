@@ -1,5 +1,7 @@
 # P-21（W5）· 《灵墟》真人试玩主持包（5 人版）
 
+> **【历史参考 · 已被取代】** 本文件是 W5 的 15 分钟版主持包，仅作历史查阅；当前执行以 `docs/packaging/P-21-playtest-kit.md`（v2，0.4.0，30/60 分钟版）为准。两份关系与包内清单见主文档 §0、§2.6。
+
 > 卡号 P-21（W5 第 1 批）· 2026-12-17 · 执行者：包装助手
 > 依据：`docs/handoff/DISPATCH_W5_VISIBLE.md` §1.4 + P-21 卡；`docs/packaging/P-16-playtest-plan.md`；`docs/packaging/P-01-product-truth.md`。
 > 适用：**用户自行组织的 5 位真人**（可含 1 位非玩家），由用户担任主持/记录；本包只交材料，不代替用户组织，也不代替真人试玩。

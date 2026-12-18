@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灵墟 · 试玩记录表 v2（可填写 / 可打印）</title>
+<style>
+  :root { --ink: #1c1a16; --muted: #5d574c; --line: #b9b1a2; --bg: #f7f4ec; --paper: #fffdf8; --accent: #6b4f1d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: "Noto Serif SC", "Songti SC", "SimSun", "Microsoft YaHei", serif; font-size: 14px; line-height: 1.6; }
+  .page { max-width: 920px; margin: 16px auto; background: var(--paper); padding: 24px 28px; box-shadow: 0 1px 8px rgba(0,0,0,.12); }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .08em; }
+  h2 { font-size: 16px; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 14px; margin: 14px 0 6px; }
+  .sub { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .local-tip { background: #fff3d6; border: 1px solid #d8b56a; padding: 8px 10px; font-size: 12.5px; margin: 10px 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 10px; background: #f1ebdd; border: 1px solid var(--line); }
+  button, .file-btn { font: inherit; font-size: 13px; padding: 7px 12px; border: 1px solid var(--accent); background: #fffdf8; color: var(--accent); border-radius: 3px; cursor: pointer; }
+  button:hover, .file-btn:hover { background: #f3e8cf; }
+  button.primary { background: var(--accent); color: #fff; }
+  button.danger { border-color: #8b2e2e; color: #8b2e2e; }
+  .file-btn input { display: none; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+  .field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .field > span { font-size: 12px; color: var(--muted); }
+  input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+    font: inherit; font-size: 13px; color: var(--ink); background: #fff; border: 0; border-bottom: 1px solid var(--line); padding: 4px 2px; width: 100%;
+  }
+  textarea { border: 1px solid var(--line); padding: 6px; min-height: 46px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #d8b56a; outline-offset: 1px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  .checks label { display: inline-flex; align-items: center; gap: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 12.5px; }
+  th, td { border: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+  th { background: #f1ebdd; font-weight: 600; text-align: left; }
+  td input[type="text"], td textarea, td select { border-bottom: 0; background: transparent; padding: 2px; }
+  td textarea { border: 0; min-height: 34px; }
+  .score { display: flex; align-items: center; gap: 8px; }
+  .score input { width: 70px; }
+  .note { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .three { display: grid; gap: 8px; }
+  .three .field > span { font-size: 12.5px; color: var(--ink); }
+  .footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 720px) { .grid, .grid-3 { grid-template-columns: 1fr; } .page { padding: 16px; } }
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    html, body { background: #fff; }
+    body { font-size: 11.5px; line-height: 1.45; }
+    .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .no-print { display: none !important; }
+    h1 { font-size: 18px; }
+    h2 { font-size: 13.5px; margin: 12px 0 6px; }
+    input, select, textarea { border-bottom: 1px solid #999 !important; }
+    textarea { border: 1px solid #999 !important; }
+    table { font-size: 11px; }
+    th, td { padding: 3px 4px; }
+    .page-break { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>《灵墟》试玩记录表 v2</h1>
+  <p class="sub">5 人首轮 · 线上 0.4.0 · 每人 1 份 · 主持人内部用（玩家不填观察栏）</p>
+  <div class="local-tip no-print">
+    <strong>数据只留本机：</strong>本页不联网、不上传。填写内容保存在本机浏览器 <code>localStorage</code>（键 <code>lingxu.playtest.v2.records</code>）；请用“保存本机”并定期“导出 JSON”备份。清浏览器数据/换设备会丢失本页记录。
+  </div>
+
+  <div class="toolbar no-print">
+    <label class="field" style="flex-direction:row;align-items:center;gap:6px;">
+      <span style="white-space:nowrap;">当前编号</span>
+      <select id="record-id" style="width:90px;">
+        <option value="P01">P01</option>
+        <option value="P02">P02</option>
+        <option value="P03">P03</option>
+        <option value="P04">P04</option>
+        <option value="P05">P05</option>
+      </select>
+    </label>
+    <button type="button" class="primary" id="btn-save">保存本机</button>
+    <button type="button" id="btn-export-json">导出 JSON</button>
+    <button type="button" id="btn-export-csv">导出 CSV</button>
+    <label class="file-btn">导入 JSON<input type="file" id="file-import" accept="application/json,.json"></label>
+    <button type="button" id="btn-print">打印</button>
+    <button type="button" class="danger" id="btn-clear">清空当前</button>
+    <span id="status" class="note" style="margin:0;align-self:center;"></span>
+  </div>
+
+  <form id="record-form" autocomplete="off">
+    <h2>A. 基本信息</h2>
+    <div class="grid">
+      <label class="field"><span>玩家编号</span><input type="text" id="f-id" readonly></label>
+      <label class="field"><span>日期 / 场次</span><input type="text" id="f-date" placeholder="____年__月__日 / 第__场"></label>
+      <label class="field"><span>场次类型</span>
+        <select id="f-session-type">
+          <option value="">请选择</option>
+          <option value="30分钟版">30 分钟版（玩 20 + 访 8）</option>
+          <option value="60分钟版">60 分钟版（玩 45 + 访 12）</option>
+          <option value="其他">其他</option>
+        </select>
+      </label>
+      <label class="field"><span>页面版本号（当场核对，应为 v0.4.0；不一致先停）</span><input type="text" id="f-version" placeholder="v0.4.0"></label>
+      <label class="field"><span>设备</span>
+        <select id="f-device"><option value="">请选择</option><option>笔记本</option><option>台式</option><option>其他</option></select>
+      </label>
+      <label class="field"><span>视口（宽×高）</span><input type="text" id="f-viewport" placeholder="1440×900 / 1920×1080"></label>
+      <label class="field"><span>浏览器</span>
+        <select id="f-browser"><option value="">请选择</option><option>Chrome</option><option>Edge</option><option>其他</option></select>
+      </label>
+      <label class="field"><span>同类游戏经验</span>
+        <select id="f-exp"><option value="">请选择</option><option>经常</option><option>偶尔</option><option>很少</option><option>没有</option></select>
+      </label>
+      <label class="field"><span>自由玩开始 / 结束</span><input type="text" id="f-play-time" placeholder="开始 __:__ / 结束 __:__"></label>
+      <label class="field"><span>T0（第一次点击启航）</span><input type="text" id="f-t0" placeholder="__:__"></label>
+      <label class="field"><span>主持人</span><input type="text" id="f-host"></label>
+      <div class="field"><span>同意与授权（勾选）</span>
+        <div class="checks">
+          <label><input type="checkbox" id="f-consent"> 参加同意已签（匿名）</label>
+          <label><input type="checkbox" id="f-rec-consent"> 录屏/截图已另签</label>
+          <label><input type="checkbox" id="f-audio-consent"> 录音已另签</label>
+          <label><input type="checkbox" id="f-no-rec"> 不同意录屏/录音（仅文字）</label>
+        </div>
+      </div>
+    </div>
+
+    <h2>B. 必填结果（5 项核心）</h2>
+    <div class="grid-3">
+      <label class="field"><span>首卡时间（分）</span><input type="number" id="f-first-min" min="0" step="1" placeholder="分"></label>
+      <label class="field"><span>首卡时间（秒）</span><input type="number" id="f-first-sec" min="0" max="59" step="1" placeholder="秒"></label>
+      <label class="field"><span>首卡类型 / 未触发</span><input type="text" id="f-first-type" placeholder="出身卡 / 事件卡 / 未触发"></label>
+      <label class="field"><span>卡点总数（次）</span><input type="number" id="f-card-total" min="0" step="1"></label>
+      <label class="field"><span>L1 犹豫（次）</span><input type="number" id="f-l1" min="0" step="1"></label>
+      <label class="field"><span>L2 求助（次）</span><input type="number" id="f-l2" min="0" step="1"></label>
+      <label class="field"><span>L3 放弃（次）</span><input type="number" id="f-l3" min="0" step="1"></label>
+      <label class="field"><span>放弃点（时间 / 画面步骤）</span><input type="text" id="f-abandon-where" placeholder="未放弃（时间到/走完）或 __:__ / 步骤"></label>
+      <label class="field"><span>放弃原因 / 原话</span><input type="text" id="f-abandon-quote" placeholder="玩家主动 / 技术 / 原话"></label>
+      <label class="field"><span>结局（渡劫/大限/其他/未达）</span><input type="text" id="f-ending" placeholder="未达"></label>
+      <label class="field"><span>未达时停在哪</span><input type="text" id="f-stop-where" placeholder="如：第 3 张事件卡 / 测灵根前"></label>
+      <label class="field"><span>愿不愿意再来一局</span>
+        <select id="f-replay">
+          <option value="">请选择</option>
+          <option>会</option><option>可能</option><option>不会</option><option>已经开了</option>
+        </select>
+      </label>
+      <label class="field"><span>界面主观分（0–10）</span><input type="number" id="f-ui-score" min="0" max="10" step="1"></label>
+      <label class="field"><span>文本主观分（0–10）</span><input type="number" id="f-text-score" min="0" max="10" step="1"></label>
+    </div>
+    <div class="grid" style="margin-top:8px;">
+      <label class="field"><span>补充：经历事件卡数（张）</span><input type="number" id="f-cards-count" min="0" step="1"></label>
+      <label class="field"><span>补充：首次落账 T_a / 首次到期 T_b / 一世结束 T_c</span><input type="text" id="f-timestamps" placeholder="T_a __:__ / T_b __:__ / T_c __:__（未触发/未达）"></label>
+      <label class="field"><span>提问 Q / 提示 H1 / H2（次）</span><input type="text" id="f-qh" placeholder="Q__ / H1__ / H2__"></label>
+      <div class="field"><span>跳过行为</span>
+        <div class="checks">
+          <label><input type="checkbox" id="f-skip-none"> 无</label>
+          <label><input type="checkbox" id="f-skip-anim"> 动画</label>
+          <label><input type="checkbox" id="f-skip-narr"> 旁白</label>
+          <label><input type="checkbox" id="f-skip-desc"> 说明</label>
+          <label><input type="checkbox" id="f-skip-card"> 事件卡</label>
+        </div>
+      </div>
+    </div>
+
+    <h2>C. 卡点记录（至少记最高的 3 个）</h2>
+    <p class="note">等级：0 顺｜1 犹豫（停 &gt;5 秒自己解决）｜2 求助（看主持人/出声问/乱点 &gt;30 秒）｜3 放弃（跳过、绕开、说“算了”）。同一段多个卡点记最高级。</p>
+    <table>
+      <thead><tr><th style="width:44px;">#</th><th style="width:84px;">分钟:秒</th><th style="width:150px;">画面/步骤</th><th style="width:64px;">等级</th><th>行为/原话（逐字）</th><th style="width:82px;">导致放弃</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><input type="text" data-cp="1-time"></td><td><input type="text" data-cp="1-screen"></td><td><select data-cp="1-level"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select></td><td><textarea data-cp="1-note"></textarea></td><td><select data-cp="1-abandon"><option value=""></option><option>是</option><option>否</option></select></td></tr>
+        <tr><td>2</td><td><input type="text" data-cp="2-time"></td><td><input type="text" data-cp="2-screen"></td><td><select data-cp="2-level"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select></td><td><textarea data-cp="2-note"></textarea></td><td><select data-cp="2-abandon"><option value=""></option><option>是</option><option>否</option></select></td></tr>
+        <tr><td>3</td><td><input type="text" data-cp="3-time"></td><td><input type="text" data-cp="3-screen"></td><td><select data-cp="3-level"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select></td><td><textarea data-cp="3-note"></textarea></td><td><select data-cp="3-abandon"><option value=""></option><option>是</option><option>否</option></select></td></tr>
+        <tr><td>4</td><td><input type="text" data-cp="4-time"></td><td><input type="text" data-cp="4-screen"></td><td><select data-cp="4-level"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select></td><td><textarea data-cp="4-note"></textarea></td><td><select data-cp="4-abandon"><option value=""></option><option>是</option><option>否</option></select></td></tr>
+        <tr><td>5</td><td><input type="text" data-cp="5-time"></td><td><input type="text" data-cp="5-screen"></td><td><select data-cp="5-level"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select></td><td><textarea data-cp="5-note"></textarea></td><td><select data-cp="5-abandon"><option value=""></option><option>是</option><option>否</option></select></td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. 过程速记（只记行为与原话）</h2>
+    <table>
+      <thead><tr><th style="width:90px;">时间段</th><th>玩家做了什么（只记动作）</th><th>原话（逐字）</th><th style="width:72px;">情绪 +/0/−/−−</th></tr></thead>
+      <tbody>
+        <tr><td>0–2 分</td><td><textarea data-ps="0-2-act"></textarea></td><td><textarea data-ps="0-2-quote"></textarea></td><td><input type="text" data-ps="0-2-mood"></td></tr>
+        <tr><td>2–10 分</td><td><textarea data-ps="2-10-act"></textarea></td><td><textarea data-ps="2-10-quote"></textarea></td><td><input type="text" data-ps="2-10-mood"></td></tr>
+        <tr><td>10–20 分</td><td><textarea data-ps="10-20-act"></textarea></td><td><textarea data-ps="10-20-quote"></textarea></td><td><input type="text" data-ps="10-20-mood"></td></tr>
+        <tr><td>20–30 分</td><td><textarea data-ps="20-30-act"></textarea></td><td><textarea data-ps="20-30-quote"></textarea></td><td><input type="text" data-ps="20-30-mood"></td></tr>
+        <tr><td>30–45 分</td><td><textarea data-ps="30-45-act"></textarea></td><td><textarea data-ps="30-45-quote"></textarea></td><td><input type="text" data-ps="30-45-mood"></td></tr>
+        <tr><td>45 分–结束</td><td><textarea data-ps="45-end-act"></textarea></td><td><textarea data-ps="45-end-quote"></textarea></td><td><input type="text" data-ps="45-end-mood"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+    <h2>E. 结束访谈 5 问（逐字问；原话记录）</h2>
+    <div class="three">
+      <label class="field"><span>Q1 用一句话告诉朋友，这是个什么游戏？</span><textarea id="f-q1"></textarea></label>
+      <label class="field"><span>Q2 刚才玩的时候，你什么时候知道下一步该做什么？什么时候不知道？</span><textarea id="f-q2"></textarea></label>
+      <label class="field"><span>Q3 有没有哪一刻你想关掉，或者卡住了？当时屏幕上是什么？</span><textarea id="f-q3"></textarea></label>
+      <label class="field"><span>Q4 你记得哪一张卡、哪个人或哪一笔账？账回来的时候你怎么想？</span><textarea id="f-q4"></textarea></label>
+      <label class="field"><span>Q5 这一世结束/时间到，你还想再开一局吗？为什么？如果只能改一件事，你改什么？</span><textarea id="f-q5"></textarea></label>
+    </div>
+
+    <h2>F. 自评原因与速记</h2>
+    <div class="grid">
+      <label class="field"><span>界面分原因</span><input type="text" id="f-ui-reason"></label>
+      <label class="field"><span>文本分原因</span><input type="text" id="f-text-reason"></label>
+      <label class="field"><span>推荐意愿（0–10，可选）</span><input type="number" id="f-nps" min="0" max="10" step="1"></label>
+      <label class="field"><span>会推荐给谁（可选）</span><input type="text" id="f-recommend"></label>
+    </div>
+    <div class="three" style="margin-top:8px;">
+      <label class="field"><span>最大的卡点</span><input type="text" id="f-note-max"></label>
+      <label class="field"><span>最亮的一刻</span><input type="text" id="f-note-best"></label>
+      <label class="field"><span>最该记住的一句原话</span><input type="text" id="f-note-quote"></label>
+    </div>
+
+    <h2>G. 有效性与备注</h2>
+    <div class="grid">
+      <label class="field"><span>是否有效</span>
+        <select id="f-valid"><option value="">请选择</option><option>有效</option><option>无效</option></select>
+      </label>
+      <label class="field"><span>无效/异常原因</span><input type="text" id="f-invalid-reason" placeholder="中途退出 / 设备故障 / 版本不一致 / 违规提示 / 其他"></label>
+      <label class="field"><span>缺失项（不补、不猜）</span><input type="text" id="f-missing" placeholder="缺失（原因）"></label>
+      <label class="field"><span>备注</span><input type="text" id="f-notes"></label>
+    </div>
+  </form>
+
+  <div class="footer">
+    有效性建议口径（待 lead 定）：完成参加同意 + 实际自由玩 ≥10 分钟 + 记录表至少一份可用 = 有效；无效场次单列原因，不计入 5 人分母。<br>
+    本页只在本机运行；导出文件也保存在本机。原始记录/录屏/同意书不要上传公共网盘或提交到仓库。
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "lingxu.playtest.v2.records";
+  var idSelect = document.getElementById("record-id");
+  var form = document.getElementById("record-form");
+  var statusEl = document.getElementById("status");
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var el = $(id); return el ? el.value.trim() : ""; }
+  function setVal(id, v) { var el = $(id); if (el) el.value = (v === undefined || v === null) ? "" : String(v); }
+  function checked(id) { var el = $(id); return !!(el && el.checked); }
+  function setChecked(id, v) { var el = $(id); if (el) el.checked = !!v; }
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ""; }
+  function allData() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function saveAll(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); return true; }
+    catch (e) { setStatus("保存失败：浏览器禁用了本机存储"); return false; }
+  }
+  function numOrEmpty(id) {
+    var v = val(id);
+    return v === "" ? "" : Number(v);
+  }
+
+  function collect() {
+    var rec = {
+      id: val("f-id"),
+      date: val("f-date"),
+      sessionType: val("f-session-type"),
+      version: val("f-version"),
+      device: val("f-device"),
+      viewport: val("f-viewport"),
+      browser: val("f-browser"),
+      exp: val("f-exp"),
+      playTime: val("f-play-time"),
+      t0: val("f-t0"),
+      host: val("f-host"),
+      consent: checked("f-consent"),
+      recConsent: checked("f-rec-consent"),
+      audioConsent: checked("f-audio-consent"),
+      noRec: checked("f-no-rec"),
+      firstCardMin: numOrEmpty("f-first-min"),
+      firstCardSec: numOrEmpty("f-first-sec"),
+      firstCardType: val("f-first-type"),
+      cardPointsTotal: numOrEmpty("f-card-total"),
+      l1: numOrEmpty("f-l1"),
+      l2: numOrEmpty("f-l2"),
+      l3: numOrEmpty("f-l3"),
+      abandonWhere: val("f-abandon-where"),
+      abandonQuote: val("f-abandon-quote"),
+      ending: val("f-ending"),
+      stopWhere: val("f-stop-where"),
+      replay: val("f-replay"),
+      uiScore: numOrEmpty("f-ui-score"),
+      textScore: numOrEmpty("f-text-score"),
+      cardsCount: numOrEmpty("f-cards-count"),
+      timestamps: val("f-timestamps"),
+      qh: val("f-qh"),
+      skips: {
+        none: checked("f-skip-none"),
+        anim: checked("f-skip-anim"),
+        narr: checked("f-skip-narr"),
+        desc: checked("f-skip-desc"),
+        card: checked("f-skip-card")
+      },
+      cardPoints: [],
+      processNotes: {},
+      q1: val("f-q1"), q2: val("f-q2"), q3: val("f-q3"), q4: val("f-q4"), q5: val("f-q5"),
+      uiReason: val("f-ui-reason"),
+      textReason: val("f-text-reason"),
+      nps: numOrEmpty("f-nps"),
+      recommend: val("f-recommend"),
+      noteMax: val("f-note-max"),
+      noteBest: val("f-note-best"),
+      noteQuote: val("f-note-quote"),
+      valid: val("f-valid"),
+      invalidReason: val("f-invalid-reason"),
+      missing: val("f-missing"),
+      notes: val("f-notes"),
+      updatedAt: new Date().toISOString()
+    };
+    var cpNodes = document.querySelectorAll("[data-cp]");
+    var cpMap = {};
+    cpNodes.forEach(function (el) {
+      var key = el.getAttribute("data-cp");
+      cpMap[key] = (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT") ? el.value.trim() : "";
+    });
+    for (var i = 1; i <= 5; i++) {
+      rec.cardPoints.push({
+        time: cpMap[i + "-time"] || "",
+        screen: cpMap[i + "-screen"] || "",
+        level: cpMap[i + "-level"] || "",
+        note: cpMap[i + "-note"] || "",
+        abandon: cpMap[i + "-abandon"] || ""
+      });
+    }
+    var psNodes = document.querySelectorAll("[data-ps]");
+    psNodes.forEach(function (el) {
+      rec.processNotes[el.getAttribute("data-ps")] = el.value.trim();
+    });
+    return rec;
+  }
+
+  function apply(rec) {
+    if (!rec) rec = {};
+    setVal("f-id", idSelect.value);
+    var map = {
+      "f-date": "date", "f-session-type": "sessionType", "f-version": "version",
+      "f-device": "device", "f-viewport": "viewport", "f-browser": "browser",
+      "f-exp": "exp", "f-play-time": "playTime", "f-t0": "t0", "f-host": "host",
+      "f-first-min": "firstCardMin", "f-first-sec": "firstCardSec", "f-first-type": "firstCardType",
+      "f-card-total": "cardPointsTotal", "f-l1": "l1", "f-l2": "l2", "f-l3": "l3",
+      "f-abandon-where": "abandonWhere", "f-abandon-quote": "abandonQuote",
+      "f-ending": "ending", "f-stop-where": "stopWhere", "f-replay": "replay",
+      "f-ui-score": "uiScore", "f-text-score": "textScore", "f-cards-count": "cardsCount",
+      "f-timestamps": "timestamps", "f-qh": "qh",
+      "f-q1": "q1", "f-q2": "q2", "f-q3": "q3", "f-q4": "q4", "f-q5": "q5",
+      "f-ui-reason": "uiReason", "f-text-reason": "textReason", "f-nps": "nps",
+      "f-recommend": "recommend", "f-note-max": "noteMax", "f-note-best": "noteBest",
+      "f-note-quote": "noteQuote", "f-valid": "valid", "f-invalid-reason": "invalidReason",
+      "f-missing": "missing", "f-notes": "notes"
+    };
+    Object.keys(map).forEach(function (id) { setVal(id, rec[map[id]]); });
+    setChecked("f-consent", rec.consent);
+    setChecked("f-rec-consent", rec.recConsent);
+    setChecked("f-audio-consent", rec.audioConsent);
+    setChecked("f-no-rec", rec.noRec);
+    var skips = rec.skips || {};
+    setChecked("f-skip-none", skips.none);
+    setChecked("f-skip-anim", skips.anim);
+    setChecked("f-skip-narr", skips.narr);
+    setChecked("f-skip-desc", skips.desc);
+    setChecked("f-skip-card", skips.card);
+    var cps = rec.cardPoints || [];
+    for (var i = 1; i <= 5; i++) {
+      var cp = cps[i - 1] || {};
+      setCp(i + "-time", cp.time);
+      setCp(i + "-screen", cp.screen);
+      setCp(i + "-level", cp.level);
+      setCp(i + "-note", cp.note);
+      setCp(i + "-abandon", cp.abandon);
+    }
+    var ps = rec.processNotes || {};
+    document.querySelectorAll("[data-ps]").forEach(function (el) {
+      el.value = ps[el.getAttribute("data-ps")] || "";
+    });
+    setStatus(rec.updatedAt ? ("已载入 " + idSelect.value + "（上次保存 " + rec.updatedAt.slice(0, 19).replace("T", " ") + "）") : ("当前 " + idSelect.value + "：无已保存记录"));
+  }
+  function setCp(key, v) {
+    var el = document.querySelector('[data-cp="' + key + '"]');
+    if (el) el.value = (v === undefined || v === null) ? "" : String(v);
+  }
+
+  function recomputeTotal() {
+    var l1 = Number(val("f-l1") || 0), l2 = Number(val("f-l2") || 0), l3 = Number(val("f-l3") || 0);
+    if (val("f-l1") !== "" || val("f-l2") !== "" || val("f-l3") !== "") {
+      setVal("f-card-total", l1 + l2 + l3);
+    }
+  }
+  ["f-l1", "f-l2", "f-l3"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("input", recomputeTotal);
+  });
+
+  function loadCurrent() {
+    var data = allData();
+    apply(data[idSelect.value] || null);
+  }
+  idSelect.addEventListener("change", loadCurrent);
+
+  $("btn-save").addEventListener("click", function () {
+    var rec = collect();
+    if (!rec.id) { setStatus("缺少编号"); return; }
+    var data = allData();
+    data[rec.id] = rec;
+    if (saveAll(data)) setStatus("已保存 " + rec.id + " 到本机（" + new Date().toLocaleTimeString() + "）");
+  });
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 100);
+  }
+  function dateStamp() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+
+  $("btn-export-json").addEventListener("click", function () {
+    var data = allData();
+    var payload = { schema: "lingxu.playtest.v2", exportedAt: new Date().toISOString(), records: data };
+    download("lingxu-playtest-records-" + dateStamp() + ".json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    setStatus("已导出 JSON（" + Object.keys(data).length + " 条记录）");
+  });
+
+  function csvCell(v) {
+    var s = (v === undefined || v === null) ? "" : String(v);
+    return '"' + s.replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
+  }
+  $("btn-export-csv").addEventListener("click", function () {
+    var data = allData();
+    var ids = Object.keys(data).sort();
+    var headers = ["编号","日期/场次","场次类型","版本号","设备","视口","浏览器","同类经验","首卡时间(分:秒)","首卡类型","卡点总数","L1","L2","L3","放弃点","放弃原话","结局","停在哪","愿再来一局","界面分","文本分","Q1","Q2","Q3","Q4","Q5","最大卡点","最亮一刻","原话","有效性","无效原因","缺失项","备注"];
+    var rows = [headers.map(csvCell).join(",")];
+    ids.forEach(function (id) {
+      var r = data[id] || {};
+      var fc = (r.firstCardMin !== "" && r.firstCardMin !== undefined ? r.firstCardMin : "") + ":" + (r.firstCardSec !== "" && r.firstCardSec !== undefined ? r.firstCardSec : "");
+      rows.push([
+        r.id || id, r.date, r.sessionType, r.version, r.device, r.viewport, r.browser, r.exp,
+        fc, r.firstCardType, r.cardPointsTotal, r.l1, r.l2, r.l3,
+        r.abandonWhere, r.abandonQuote, r.ending, r.stopWhere, r.replay, r.uiScore, r.textScore,
+        r.q1, r.q2, r.q3, r.q4, r.q5, r.noteMax, r.noteBest, r.noteQuote,
+        r.valid, r.invalidReason, r.missing, r.notes
+      ].map(csvCell).join(","));
+    });
+    download("lingxu-playtest-records-" + dateStamp() + ".csv", "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+    setStatus("已导出 CSV（" + ids.length + " 条记录）");
+  });
+
+  $("file-import").addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var incoming = parsed && parsed.records ? parsed.records : parsed;
+        if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) throw new Error("格式不对");
+        var data = allData();
+        Object.keys(incoming).forEach(function (k) { data[k] = incoming[k]; });
+        if (saveAll(data)) { loadCurrent(); setStatus("已导入 " + Object.keys(incoming).length + " 条记录到本机"); }
+      } catch (e) {
+        setStatus("导入失败：不是有效的 JSON 记录文件");
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  $("btn-print").addEventListener("click", function () { window.print(); });
+
+  $("btn-clear").addEventListener("click", function () {
+    var id = idSelect.value;
+    if (!window.confirm("清空 " + id + " 的本机记录？此操作不可撤销。")) return;
+    var data = allData();
+    delete data[id];
+    saveAll(data);
+    form.reset();
+    apply(null);
+    setStatus("已清空 " + id);
+  });
+
+  loadCurrent();
+})();
+</script>
+</body>
+</html>
