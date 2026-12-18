@@ -1,0 +1,344 @@
+{
+  "main": {
+    "label": "main",
+    "skippedGuide": false,
+    "way": "sword",
+    "wayAt": 18,
+    "finalYear": 21,
+    "guideWayDue": false,
+    "cards": [
+      {
+        "index": 1,
+        "id": "o_pick",
+        "title": "你从哪儿来",
+        "kicker": "出身 · 进门",
+        "age": "十六岁",
+        "year": 16,
+        "options": [
+          "山里人家 · 种地出身",
+          "镇上商户 · 铺子出身",
+          "没落的书香 · 读书出身",
+          "无姓孤儿 · 被捡回来的",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "s01_gate",
+        "title": "山门只收三个人",
+        "kicker": "第一幕 · 山门之外",
+        "age": "十七岁",
+        "year": 17,
+        "options": [
+          "跪下，求一个名字（一年）",
+          "站着不动"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "goal_pick",
+        "title": "你这辈子，想求什么",
+        "kicker": "此生所求 · 立愿",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "结丹 · 求一个长生",
+          "报仇 · 求一个了断",
+          "护山 · 求一个守住",
+          "寻人 · 求一个重逢",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "y_shoe",
+        "title": "换一双鞋",
+        "kicker": "路上",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "凑合穿",
+          "自己缝",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "w_pick",
+        "title": "你要往哪边用力",
+        "kicker": "修行路线 · 择路",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "剑修 · 把命交给剑",
+          "丹修 · 以炉火换命",
+          "符修 · 把命押在纸上",
+          "体修 · 把身子练成器",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 6,
+        "id": "e_rival",
+        "title": "同门堵在道上",
+        "kicker": "路上",
+        "age": "十九岁",
+        "year": 19,
+        "options": [
+          "较一场",
+          "让他一步",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 7,
+        "id": "wx_sword_1",
+        "title": "卷刃",
+        "kicker": "修行路线 · 剑修 · 卷刃",
+        "age": "二十岁",
+        "year": 20,
+        "options": [
+          "磨一夜，把豁口留着（−1 年）",
+          "拿去问守剑人（−1 年）",
+          "把剑还回去，只记下剑形"
+        ]
+      },
+      {
+        "index": 8,
+        "id": "y_stone",
+        "title": "山道上的石头",
+        "kicker": "路上",
+        "age": "二十岁",
+        "year": 20,
+        "options": [
+          "搬开",
+          "绕过去",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      }
+    ],
+    "wPickSeen": true,
+    "wPickCount": 1,
+    "wPickShots": [
+      {
+        "file": "main-w-pick-18.png",
+        "year": 18,
+        "title": "你要往哪边用力"
+      }
+    ],
+    "actions": [
+      {
+        "year": 16,
+        "action": "action",
+        "kicker": "第 16 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      },
+      {
+        "year": 17,
+        "action": "action",
+        "kicker": "第 17 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      },
+      {
+        "year": 18,
+        "action": "action",
+        "kicker": "第 18 年 · 年度行动 · 道行 · 闭关",
+        "option": "seclude",
+        "label": "闭关打坐"
+      },
+      {
+        "year": 19,
+        "action": "action",
+        "kicker": "第 19 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      }
+    ],
+    "notes": [
+      "w_pick appeared at year 18"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "pageErrors": [],
+    "wallSec": 22.5
+  },
+  "skippedGuide": {
+    "label": "skipped",
+    "skippedGuide": true,
+    "way": "sword",
+    "wayAt": 18,
+    "finalYear": 21,
+    "guideWayDue": false,
+    "cards": [
+      {
+        "index": 1,
+        "id": "o_pick",
+        "title": "你从哪儿来",
+        "kicker": "出身 · 进门",
+        "age": "十六岁",
+        "year": 16,
+        "options": [
+          "山里人家 · 种地出身",
+          "镇上商户 · 铺子出身",
+          "没落的书香 · 读书出身",
+          "无姓孤儿 · 被捡回来的",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "s01_gate",
+        "title": "山门只收三个人",
+        "kicker": "第一幕 · 山门之外",
+        "age": "十七岁",
+        "year": 17,
+        "options": [
+          "跪下，求一个名字（一年）",
+          "站着不动"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "goal_pick",
+        "title": "你这辈子，想求什么",
+        "kicker": "此生所求 · 立愿",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "结丹 · 求一个长生",
+          "报仇 · 求一个了断",
+          "护山 · 求一个守住",
+          "寻人 · 求一个重逢",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "y_noodle",
+        "title": "山下的一碗面",
+        "kicker": "路上",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "吃完多留一文",
+          "一文不剩地吃完",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "w_pick",
+        "title": "你要往哪边用力",
+        "kicker": "修行路线 · 择路",
+        "age": "十八岁",
+        "year": 18,
+        "options": [
+          "剑修 · 把命交给剑",
+          "丹修 · 以炉火换命",
+          "符修 · 把命押在纸上",
+          "体修 · 把身子练成器",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 6,
+        "id": "e_dream",
+        "title": "梦见自己在台上",
+        "kicker": "路上",
+        "age": "十九岁",
+        "year": 19,
+        "options": [
+          "接着睡（一年）",
+          "坐起来等天亮",
+          "去问守台老人（−1 年）",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      },
+      {
+        "index": 7,
+        "id": "wx_sword_1",
+        "title": "卷刃",
+        "kicker": "修行路线 · 剑修 · 卷刃",
+        "age": "二十岁",
+        "year": 20,
+        "options": [
+          "磨一夜，把豁口留着（−1 年）",
+          "拿去问守剑人（−1 年）",
+          "把剑还回去，只记下剑形"
+        ]
+      },
+      {
+        "index": 8,
+        "id": "c_noodle_back",
+        "title": "面还是那碗面",
+        "kicker": "路上",
+        "age": "二十岁",
+        "year": 20,
+        "options": [
+          "吃完，把钱压在碗底",
+          "跟他坐下喝一碗",
+          "顺福缘走（−1 年 · 灵石 +12 · 悟 +1）"
+        ]
+      }
+    ],
+    "wPickSeen": true,
+    "wPickCount": 1,
+    "wPickShots": [
+      {
+        "file": "skipped-w-pick-18.png",
+        "year": 18,
+        "title": "你要往哪边用力"
+      }
+    ],
+    "actions": [
+      {
+        "year": 16,
+        "action": "action",
+        "kicker": "第 16 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      },
+      {
+        "year": 17,
+        "action": "action",
+        "kicker": "第 17 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      },
+      {
+        "year": 18,
+        "action": "action",
+        "kicker": "第 18 年 · 年度行动 · 道行 · 闭关",
+        "option": "seclude",
+        "label": "闭关打坐"
+      },
+      {
+        "year": 19,
+        "action": "action",
+        "kicker": "第 19 年 · 年度行动 · 事件 · 机缘 · 见闻",
+        "option": "wander",
+        "label": "四处走走 · 见闻"
+      }
+    ],
+    "notes": [
+      "w_pick appeared at year 18"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "pageErrors": [],
+    "wallSec": 22.6
+  }
+}

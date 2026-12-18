@@ -651,6 +651,14 @@ export function ensure(state) {
 
 export const yearsLeft = (state) => Math.max(0, ensure(state).span - ensure(state).year);
 
+/* 择路保底：十八岁以后，只要还没选路，任何「年岁推进」结算完都该补一张 w_pick。
+   口径只在这里算一次——UI 的 guideWayDue / 兜底卡都读它，别再各自写年份条件。 */
+export const WAY_DUE_YEAR = 18;
+export function wayPickDue(state) {
+  const l = ensure(state);
+  return !l.way && l.year >= WAY_DUE_YEAR;
+}
+
 /* 这段时间一共过了几年：UI 层取走做「寿元 −N」特效。
    攒在模块变量里，UI 来取（takeSpent）才清零——一次操作折多年也只飘一条。 */
 let spentPend = 0;
@@ -5736,20 +5744,29 @@ export function drawEvent(state, sceneId, force = false) {
     return ORIGIN_PICK;
   }
 
-  // 0.01) 第一笔账：进山门后前三年内必有一次开链机会（W5-V P0-2）。
-  //       最早的开头卡 18 岁起；排在 18 岁立愿之前，免得被必答卡挤到二十多岁。
-  //       只提前第一次，后续仍由 0.66 的账本排期负责。
-  if (l.year >= 18 && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
-    const firstOpen = ledgerOpenerFor(state, sceneId);
-    if (firstOpen) return firstOpen;
-  }
-
   // 0) 此生所求：十八岁那年只问一次，先于择路与主线。
   //    Esc 关掉不算数——下一次还会问。这是这一世的重心，不是随手翻过的一页。
   if (!l.run && l.year >= 18 && l.year <= 40) {
     l.evCount += 1;
     l.lastEv = l.year;
     return GOAL_PICK;
+  }
+
+  // 0.01) 择路：十八岁以后，只要还没选，就一定会撞上。
+  //       原先排在 0.25，被日常 / 链 / 故人 / 章节 / 账本 / 主线 / 年景年年挤掉；
+  //       路不是随机数，是这一世的方向，任何年岁推进后的下一次抽卡都得先给这条路。
+  if (wayPickDue(state)) {
+    l.evCount += 1;
+    l.lastEv = l.year;
+    return WAY_PICK;
+  }
+
+  // 0.01b) 第一笔账：进山门后前三年内必有一次开链机会（W5-V P0-2）。
+  //        最早的开头卡 18 岁起；立愿与择路之后、其它必见卡之前，免得被挤到二十多岁。
+  //        只提前第一次，后续仍由 0.66 的账本排期负责。
+  if (l.year >= 18 && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
+    const firstOpen = ledgerOpenerFor(state, sceneId);
+    if (firstOpen) return firstOpen;
   }
 
   // 0.02) 命里人：二十二岁以后认一个人。不是每一年都问，认一次就够；
@@ -5959,15 +5976,6 @@ export function drawEvent(state, sceneId, force = false) {
     l.evCount += 1;
     l.lastEv = l.year;
     return GATE_CARD;
-  }
-
-  // 0.25) 择路：十八岁以后，只要还没选，就一定会撞上。
-  //       路不是随机数，是四个方向里挑一个；不选，后面的路线卡一张都不开。
-  //       排在名单与账本之前——十八岁的人先认路，再认仇。
-  if (!l.way && l.year >= 18) {
-    l.evCount += 1;
-    l.lastEv = l.year;
-    return WAY_PICK;
   }
 
   // 0.6) 名单：业够重的人，纸会自己找上门
