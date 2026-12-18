@@ -139,4 +139,15 @@ B1 142 (CLEAR 130 / BLOCKED 12) · B2 190 (130 / 60) · B3 146 (130 / 16) → �
 
 ## 7. 推送记录
 
-（提交与推送后回填：分支 `deliver/W7-F2`、commit hash、`git ls-remote` 结果；若 403 则停手走 bundle 并如实记录。）
+- 交付分支：`deliver/W7-F2`（基于 `lingxu/integration@2d1fa4f`）。
+- 提交：`5a3ac0dc37ce9d1183b12e43aaeafe7c499ea81c`（`feat(W7-F2): 商店页 2.0 — 短/长描述、10+3 截图、胶囊/头图、20 标签、AI/授权/试玩合规披露`）。
+- 推送：`git -c credential.helper= push origin deliver/W7-F2:refs/heads/deliver/W7-F2`（token 仅经临时 `GIT_ASKPASS`，推送后已删除）→ **成功**（非 403，未用 bundle）。
+- `git ls-remote` 实测：
+
+```text
+5a3ac0dc37ce9d1183b12e43aaeafe7c499ea81c	refs/heads/deliver/W7-F2
+2d1fa4fec060c0daf404aae9ff39698c41dabf6d	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 本报告 §7 回填后会有一次仅改报告的快进追加提交；未 push `main` / `lingxu/integration`，未 force。
