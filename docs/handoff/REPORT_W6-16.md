@@ -2,6 +2,7 @@
 
 - 日期：2026-12-18
 - 分支：`deliver/W6-16`
+- 交付提交：`f71f2b7`（`docs(W6-16): 试玩执行包 v2…`）；已 `git push -u origin deliver/W6-16`，`git ls-remote` 核对远端 tip 为 `f71f2b7f51ccc91d1a20ead85595a0365feb0aaa`（本行回填提交紧随其后，不影响包内容）。
 - 基线：`origin/main` = `d73fd8c`（文档提交 `df151f0`；`package.json` 版本 `0.4.0`）
 - 任务卡：`docs/handoff/DISPATCH_W6_1_0RC.md` §4.2 W6-16；拍板 `docs/handoff/RULINGS_2026-12-18.md`；`LEAD_NOTES.md` 顶部。
 - 性质：只写文档与可填写模板；**未改源码、未跑 build-*/vite/release-check/publish.sh、未部署、未 push main**。
