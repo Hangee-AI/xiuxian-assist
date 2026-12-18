@@ -1,0 +1,13 @@
+W7-G5 · 合规收口审计（只核不改）
+基线：lingxu/integration@b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+分支：deliver/W7-G5
+结论：compliance_pass=false（--strict exit 1）；源包 651/651 100%（CLEAR 563 / BLOCKED 88）；发布树台账仍指 0.4.0 efbdd46；线上 1.0-rc 仍有禁用音频经 CDN 缓存返回 audio/mpeg。
+
+交付：
+- docs/handoff/REPORT_W7-G5.md
+- docs/review/w7/G5/（README.md、commands.log、verify-*.json、publish-tree-diff-2a80d3d.json、l02-inventory.json、live-probe.txt、release-check-rights-audit.md、g2-overlap.md、steam-ai-disclosure-draft.md）
+- deliver/W7-G5/（本目录：报告副本、关键 JSON、live-probe.txt、草稿、commands.log、manifest.txt、SHA256SUMS.txt）
+
+未改既有源码/台账/门禁/发布树/线上；未 push integration/main；未 force。
+
+首次提交：c2ebff9bfdb33d484bce28049261044d7c2d0cf0（deliver/W7-G5，已推远端，push exit 0；ls-remote 同 hash）

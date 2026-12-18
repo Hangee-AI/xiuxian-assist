@@ -1,0 +1,51 @@
+# W7-G5 commands & exit codes (2026-12-18 UTC / 2026-12-19 Asia/Shanghai)
+# repo: /workspace/lingxu
+# env: Node v22.23.4, Python 3.13.5, git 2.47.3
+# token: only via temporary GIT_ASKPASS (env LX_TOKEN), not written to repo/logs/config
+
+git fetch origin main lingxu/integration                 # rc=0
+git rev-parse b348172 origin/main                        # b348172 / 60b7e3a; b348172 is ancestor of 60b7e3a (merge-base --is-ancestor rc=0)
+git checkout -B lingxu/integration b00c2f2               # rc=0; HEAD=b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+
+node --check scripts/verify-rights-ledger.mjs            # rc=0
+node --check scripts/release-check.mjs                   # rc=0
+
+node scripts/verify-rights-ledger.mjs > /tmp/vrl-nonstrict.json
+# rc=0; pass=true; consistency=100.00%; compliance_pass=false
+
+node scripts/verify-rights-ledger.mjs --strict > /tmp/vrl-baseline.json
+# rc=1; pass=true; consistency=100.00%; compliance_pass=false
+# open_blockers=G-04, G-06, G-08; p0_audio_files_in_publish_tree=11
+
+node scripts/verify-rights-ledger.mjs --strict --publish-tree /tmp/pt-efb > /tmp/vrl-efb.json
+# rc=1; pass=false; compliance_pass=false
+# tree=efbdd46a7f1e293e99862fe0fa92d02efb710552 (0.4.0)
+# forbidden_publish_audio found=11; publish_tree: total=751 matched=751 100.00% ok=false
+# third_party_present=false; endings_present=false; p0_count=11
+
+node scripts/verify-rights-ledger.mjs --strict --publish-tree /tmp/pt-rc > /tmp/vrl-rc.json
+# rc=1; pass=false; compliance_pass=false
+# tree=2a80d3d4ccf5fa39e6a6a0bdb9bc6792ca1b80da (1.0.0-rc.1)
+# forbidden_publish_audio found=0 ok=true; third_party_present=true; endings_present=true; sdxl_hits=[]
+# publish_tree vs stale ledger (efbdd46): total=750 matched=733 95.57%
+# missing_in_tree=11; not_in_ledger=10; hash_mismatches=7; size_mismatches=6; ok=false
+# remaining BLOCKED entries from old ledger in tree = 236
+
+node scripts/release-check.mjs
+# rc=1; FAIL yujian.js 存在（先跑 build-yujian）; FAIL dist 首页缺失（先跑 vite build）
+# baseline release-check has 38 checks, 0 verify-rights/compliance rights assertions
+
+grep -n -E 'verify-rights|compliance_pass|L-02-rights-ledger|rights|授权台账' scripts/release-check.mjs
+# rc=1 (no match)
+git show origin/deliver/W7-G2:scripts/release-check.mjs | grep -n -E 'verify-rights|compliance_pass|L-02-rights-ledger|rights|授权台账'
+# rc=0; only line 290: const ledger = jread('docs/packaging/L-02-rights-ledger.json');
+
+# live probes (curl -sS -m 15 -D - -o /dev/null https://xiuxian1-a10.pages.dev/<path>)
+# direct: 10/11 forbidden audio still 200 audio/mpeg via cf-cache-status HIT (age ~61k-64k s)
+# bgm-1..6, battle, ending, tiyuan-01, intro-a-full; intro-b-full intermittent (1/3 audio, then text/html)
+# cache-busted (?nocache=20261219g5): forbidden audio -> 200 text/html (SPA fallback), endings/THIRD_PARTY still real 200
+# W7 new assets (theme-title-01.ogg, bgm-gate-01.ogg, sfx-btn-click.ogg) -> 200 text/html (not in 1.0-rc deploy)
+# live scenes.js sha1=d3b60f4370a4460d7d431f81a192b3f87760b45b (2,653,157 B), index hash index-zR0I_6LY.js
+
+# publish-tree diff helper (read-only): node /tmp/g5/publish-tree-diff.mjs
+# actual=750; missing=11; notIn=10; hash=7; size=6; remainingBlocked=236

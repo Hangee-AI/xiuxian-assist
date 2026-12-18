@@ -1,0 +1,88 @@
+{
+  "tree": "/tmp/pt-rc",
+  "tree_commit": "2a80d3d4ccf5fa39e6a6a0bdb9bc6792ca1b80da",
+  "ledger_release_commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+  "actual_files": 750,
+  "matched_old_ledger": 733,
+  "missing_in_tree": [
+    "assets/music/tiyuan-01.mp3",
+    "assets/voice/bgm/battle.mp3",
+    "assets/voice/bgm/bgm-1.mp3",
+    "assets/voice/bgm/bgm-2.mp3",
+    "assets/voice/bgm/bgm-3.mp3",
+    "assets/voice/bgm/bgm-4.mp3",
+    "assets/voice/bgm/bgm-5.mp3",
+    "assets/voice/bgm/bgm-6.mp3",
+    "assets/voice/bgm/ending.mp3",
+    "assets/voice/intro-a-full.mp3",
+    "assets/voice/intro-b-full.mp3"
+  ],
+  "not_in_ledger": [
+    "THIRD_PARTY_LICENSES.txt",
+    "assets/endings/ending-ascend-v1-portrait.jpg",
+    "assets/endings/ending-ascend-v1.jpg",
+    "assets/endings/ending-fall-v1-portrait.jpg",
+    "assets/endings/ending-fall-v1.jpg",
+    "assets/endings/ending-passing-v1-portrait.jpg",
+    "assets/endings/ending-passing-v1.jpg",
+    "assets/endings/ending-retire-v1-portrait.jpg",
+    "assets/endings/ending-retire-v1.jpg",
+    "assets/index-zR0I_6LY.js"
+  ],
+  "hash_mismatches": [
+    "index.html",
+    "pano.js",
+    "scenes.html",
+    "scenes.js",
+    "shijing.js",
+    "sw.js",
+    "yujian.js"
+  ],
+  "size_mismatches": [
+    {
+      "path": "pano.js",
+      "ledger": 2288762,
+      "actual": 2289682
+    },
+    {
+      "path": "scenes.html",
+      "ledger": 265153,
+      "actual": 269349
+    },
+    {
+      "path": "scenes.js",
+      "ledger": 2649209,
+      "actual": 2653157
+    },
+    {
+      "path": "shijing.js",
+      "ledger": 2292941,
+      "actual": 2288646
+    },
+    {
+      "path": "sw.js",
+      "ledger": 6690,
+      "actual": 7493
+    },
+    {
+      "path": "yujian.js",
+      "ledger": 660817,
+      "actual": 662208
+    }
+  ],
+  "remaining_blocked_from_old_ledger": 236,
+  "remaining_blocked_categories": {
+    "legacy_beasts_ai": 25,
+    "legacy_cg_ai": 28,
+    "dungeon_meowa_cg_bg": 20,
+    "dungeon_top_unknown": 2,
+    "dungeon_meowa": 19,
+    "dungeon_hero_sheets": 14,
+    "legacy_gate_ai": 2,
+    "legacy_hero": 6,
+    "legacy_npc_ai": 85,
+    "legacy_pano_ai": 22,
+    "legacy_scene_ai": 8,
+    "legacy_video_ai": 5
+  }
+}
