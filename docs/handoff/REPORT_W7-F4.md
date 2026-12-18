@@ -206,3 +206,12 @@ UI 实测（`manifest.json` `uiChecks`）：三份样本弹窗初始尺寸 `1080
 - 新增按钮在结局页/门后·出底部，沿用既有 `.btn` 样式；标题页按钮沿用 `.title-secondary` 按钮样式。
 - 弹窗样式由 `share-card.js` 运行时注入 `<style id="lx-share-card-style">`，不影响既有页面首屏样式；标题页动态 import 不增加首屏数据包。
 - 未改 F1/F2/B1/B2 产物；未 push `integration`/`main`；未 force。
+
+
+---
+
+## 10. 推送回执
+
+- 交付分支：`deliver/W7-F4`（基于 `lingxu/integration@2d1fa4f`）
+- 提交：`cca8e6539047c3f736ba7caf7c647a87bcd8066d`（`feat(W7-F4): 结局分享卡 — 3 版式 × 3 真实存档 × 3 尺寸 + 结局/标题页入口`）
+- 远端核对：`git ls-remote origin refs/heads/deliver/W7-F4` → `cca8e6539047c3f736ba7caf7c647a87bcd8066d`（一致；未 push `integration`/`main`，未 force）
