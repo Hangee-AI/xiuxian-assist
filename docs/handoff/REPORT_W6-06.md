@@ -392,10 +392,7 @@ node scripts/sim-events.mjs 40                        # 0.80 次/年、64.0 次/
 
 ### 10.4 远端证据
 
-- 分支：`deliver/W6-06`（基线 `df151f0`）；提交：`3cce901a1ade2d9e049557fa31fa31cad1cf23dc`
-- 推送：`git push -u origin deliver/W6-06` 成功（新建分支，无 403）
-- `git ls-remote origin refs/heads/deliver/W6-06`：
-
-```text
-3cce901a1ade2d9e049557fa31fa31cad1cf23dc	refs/heads/deliver/W6-06
-```
+- 分支：`deliver/W6-06`（基线 `df151f0`）
+- 内容提交：`3cce901a1ade2d9e049557fa31fa31cad1cf23dc`（报告 + 证据）；回填提交：`35ebca1cc3af131afc7828cf17ba318d40ef4df3`（本节 docs 回填）
+- 推送：`git push -u origin deliver/W6-06` 成功（新建分支，无 403；未 push `main`）
+- 远端 HEAD 以 `git ls-remote origin refs/heads/deliver/W6-06` 为准（回填时实测为 `35ebca1cc3af131afc7828cf17ba318d40ef4df3`，之后仅多本次文档措辞提交）
