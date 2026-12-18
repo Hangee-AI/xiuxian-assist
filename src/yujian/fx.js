@@ -1,6 +1,7 @@
 /* 《灵墟 · 云游》特效与声音：粒子 / 烟尘 / 碎块 / 冲击环 / 闪光 / 光柱 / 斩线 + WebAudio 合成音。
  * 全部纯代码：Points 着色器粒子、InstancedMesh 碎块、Canvas 贴图；不加载任何外部素材。 */
 import * as THREE from 'three';
+import { audioLevels, subscribeAudioSettings } from '../audio-bus.js';
 
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas');
@@ -502,17 +503,28 @@ export class Sound {
     this.on = true;
     this.master = null;
     this.noiseBuf = null;
+    this._unsub = null;
+  }
+  /* 统一走全局音量/静音：0.5 是本页音色 trim，再乘 audioLevels().sfx。 */
+  _applyGain() {
+    if (!this.master) return;
+    this.master.gain.value = this.on ? 0.5 * audioLevels().sfx : 0;
   }
   enable() {
     if (!this.on) return;
     try {
-      if (this.ac) { this.ac.resume && this.ac.resume(); return; }
+      if (this.ac) {
+        if (this.ac.state === 'suspended' && this.ac.resume) this.ac.resume();
+        this._applyGain();
+        return;
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       this.ac = new AC();
       this.master = this.ac.createGain();
-      this.master.gain.value = 0.5;
+      this.master.gain.value = 0.5 * audioLevels().sfx;
       this.master.connect(this.ac.destination);
+      this._unsub = subscribeAudioSettings(() => this._applyGain());
       const len = Math.floor(this.ac.sampleRate * 1.2);
       const buf = this.ac.createBuffer(1, len, this.ac.sampleRate);
       const d = buf.getChannelData(0);
@@ -522,7 +534,7 @@ export class Sound {
   }
   toggle() {
     this.on = !this.on;
-    if (this.master) this.master.gain.value = this.on ? 0.5 : 0;
+    this._applyGain();
     if (this.on) this.enable();
     return this.on;
   }

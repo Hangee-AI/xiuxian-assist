@@ -1,0 +1,61 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T02:59:43.171Z",
+  "tests": {
+    "touch": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterTap": {
+        "open": true,
+        "overflow": 0,
+        "activation": {
+          "active": true,
+          "been": true
+        },
+        "touchPoints": 5,
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "suspended",
+              "osc": 1,
+              "buf": 0,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 1,
+          "bufferStarts": 0,
+          "errors": []
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/video/intro-a-poster.jpg"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T02:45:51.196Z",
+  "tests": {
+    "scenes": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": [
+          "[object Event]"
+        ]
+      },
+      "settingsTabOpened": true,
+      "settingsText": "命簿 · 设置\n命簿\n设置\n字号 · 标准\n标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局\n标准\n大\n特大\n高对比度 · 关\n正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局\n关\n减少动效 · 关\n热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身\n关\n跳过入场视频\n性别仍会在进门时选；只省掉两段视频\n关\n音效\n面板、结算、穿雾的合成音，不加载外部素材\n开\n背景音乐\n古风配乐垫在底下；斗法换战斗曲，大限放结束语\n开\n旁白配音\n入场时把旁白念出来（用系统语音，低沉）\n开\n背景音乐 · 随机\n随机：进场挑一首，播完自动接下一首；斗法与结束语不在此列\n换一首\n总音量 · 70%\n音乐和音效一起调；点一下换一档\n调总音量\n音乐音量 · 100%\n日常曲、战斗曲与结束语\n调音乐\n音效音量 · 60%\n程序化音景；独立存 lingxu.audio.v1，默认 60\n静音 · 关\n试听\n画质 · 自动\n自动跟随帧率；低档关掉大部分界面动效\n自动\n高\n中\n低\n键位 · 主要操作\n点右边那枚键，再按一个新键。N 静修、方向键与 Tab 留给系统；Esc 始终能收面板。\n确认 / 继续\n默认 Enter\nEnter\n返回 / 取消\n默认 Esc\nEsc\n交互 / 推进\n默认 空格\n空格\n舆图\n默认 M\nM\n人物\n默认 C\nC\n背包\n默认 B\nB\n破境\n默认 K\nK\n恢复默认键位\n键位 · 数字选卡\n默认主键盘 1–9 与小键盘 1–9 都能选；改了一颗，就按你改的这一组来，最多 9 颗。\n1 · 1\n2 · 2\n3 · 3\n4 · 4\n5 · 5\n6 ·",
+      "afterGesture": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 3,
+            "buf": 2,
+            "gains": [
+              0.7,
+              1,
+              0.6,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": 2,
+            "state": "running",
+            "osc": 0,
+            "buf": 6,
+            "gains": [
+              0.6211,
+              0.66,
+              0.42,
+              0.1761,
+              0.151,
+              0.11,
+              0.1665,
+              0.172,
+              0.195
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          }
+        ],
+        "plays": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          }
+        ],
+        "speech": [],
+        "oscStarts": 3,
+        "bufferStarts": 8,
+        "errors": [
+          "[object Event]"
+        ]
+      },
+      "afterVolumeClicks": {
+        "settings": {
+          "sound": true,
+          "bgm": true,
+          "volume": 50,
+          "musicVolume": 25,
+          "sfxVolume": 100,
+          "skipIntro": false,
+          "noNarration": false,
+          "voiceNarration": true,
+          "bgmPick": "random",
+          "difficulty": "normal",
+          "quality": "auto",
+          "textScale": "standard",
+          "reduceMotion": false,
+          "highContrast": false,
+          "keymap": {},
+          "digits": null
+        },
+        "audio": {
+          "volume": 40,
+          "muted": false
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 9,
+              "buf": 3,
+              "gains": [
+                0.5,
+                0.25,
+                0.4,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0002,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 7,
+              "gains": [
+                0.3478,
+                0.66,
+                0.42,
+                0.1761,
+                0.151,
+                0.11,
+                0.1665,
+                0.172,
+                0.195,
+                0.1535
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [],
+          "oscStarts": 9,
+          "bufferStarts": 10,
+          "errors": [
+            "[object Event]"
+          ]
+        }
+      },
+      "afterExactLevels": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 9,
+            "buf": 3,
+            "gains": [
+              0.5,
+              0.3,
+              0.4,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.12,
+              0.0001,
+              0.12,
+              0.0001,
+              0.03,
+              0.0002,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": 2,
+            "state": "running",
+            "osc": 0,
+            "buf": 7,
+            "gains": [
+              0.2262,
+              0.66,
+              0.42,
+              0.1761,
+              0.151,
+              0.11,
+              0.1665,
+              0.172,
+              0.195,
+              0.1535
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          }
+        ],
+        "plays": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          }
+        ],
+        "speech": [],
+        "oscStarts": 9,
+        "bufferStarts": 10,
+        "errors": [
+          "[object Event]"
+        ]
+      },
+      "afterMute": {
+        "audio": {
+          "volume": 40,
+          "muted": true
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 9,
+              "buf": 3,
+              "gains": [
+                0,
+                0,
+                0,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0002,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 8,
+              "gains": [
+                0.0058,
+                0.66,
+                0.42,
+                0.1761,
+                0.151,
+                0.11,
+                0.1665,
+                0.172,
+                0.195,
+                0.1535,
+                0.1586
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [],
+          "oscStarts": 9,
+          "bufferStarts": 11,
+          "errors": [
+            "[object Event]"
+          ]
+        }
+      },
+      "mutedClickDelta": 0,
+      "afterUnmute": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 11,
+            "buf": 4,
+            "gains": [
+              0.5,
+              0.3,
+              0.4,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.06,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.04,
+              0.0001,
+              0.08,
+              0.0001,
+              0.12,
+              0.0001,
+              0.12,
+              0.0001,
+              0.03,
+              0.0002,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.06,
+              0.0001,
+              0.12,
+              0.0001,
+              0.12,
+              0.0001,
+              0.03
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": 2,
+            "state": "running",
+            "osc": 0,
+            "buf": 9,
+            "gains": [
+              0.2043,
+              0.66,
+              0.42,
+              0.1761,
+              0.151,
+              0.11,
+              0.1665,
+              0.172,
+              0.195,
+              0.1535,
+              0.1586,
+              0.1865
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 0,
+            "currentTime": 0,
+            "error": 4
+          }
+        ],
+        "plays": [
+          {
+            "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+            "ok": false,
+            "err": "NotSupportedError: Failed to load because no supported source was found."
+          }
+        ],
+        "speech": [],
+        "oscStarts": 11,
+        "bufferStarts": 13,
+        "errors": [
+          "[object Event]"
+        ]
+      },
+      "reduceMotion": {
+        "motion": "reduce",
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 12,
+              "buf": 5,
+              "gains": [
+                0.5,
+                0.3,
+                0.4,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0002,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 10,
+              "gains": [
+                0.2172,
+                0.66,
+                0.42,
+                0.1761,
+                0.151,
+                0.11,
+                0.1665,
+                0.172,
+                0.195,
+                0.1535,
+                0.1586,
+                0.1865,
+                0.1816
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [],
+          "oscStarts": 12,
+          "bufferStarts": 15,
+          "errors": [
+            "[object Event]"
+          ]
+        }
+      },
+      "hiddenState": true,
+      "background": {
+        "hidden": true,
+        "bufferDelta": 1,
+        "oscDelta": 0
+      },
+      "foreground": {
+        "hidden": false,
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 12,
+              "buf": 5,
+              "gains": [
+                0.5,
+                0.3,
+                0.4,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.06,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0002,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.06,
+                0.0001,
+                0.12,
+                0.0001,
+                0.12,
+                0.0001,
+                0.03,
+                0.0001,
+                0.04,
+                0.0001,
+                0.08
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": 2,
+              "state": "running",
+              "osc": 0,
+              "buf": 15,
+              "gains": [
+                0.22,
+                0.66,
+                0.42,
+                0.1761,
+                0.151,
+                0.11,
+                0.1665,
+                0.172,
+                0.195,
+                0.1535,
+                0.1586,
+                0.1865,
+                0.1816,
+                0.1576,
+                0.1602,
+                0.1912,
+                0.177,
+                0.11
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 0,
+              "currentTime": 0,
+              "error": 4
+            }
+          ],
+          "plays": [
+            {
+              "src": "http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+              "ok": false,
+              "err": "NotSupportedError: Failed to load because no supported source was found."
+            }
+          ],
+          "speech": [],
+          "oscStarts": 12,
+          "bufferStarts": 20,
+          "errors": [
+            "[object Event]"
+          ]
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/hero/hero_face.png",
+          "404 http://127.0.0.1:5391/assets/voice/bgm/bgm-6.mp3",
+          "failed net::ERR_ABORTED 12599.14"
+        ]
+      }
+    }
+  }
+}

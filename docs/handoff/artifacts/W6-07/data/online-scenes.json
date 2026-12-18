@@ -1,0 +1,303 @@
+{
+  "base": "https://xiuxian1-a10.pages.dev",
+  "at": "2026-12-18T02:59:05.414Z",
+  "tests": {
+    "online": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterGesture": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 1,
+            "buf": 1,
+            "gains": [
+              0.7,
+              1,
+              0.6,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.14,
+              0.0001,
+              0.06
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0.595
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 4,
+            "currentTime": 1.6,
+            "error": null
+          }
+        ],
+        "plays": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "ok": true,
+            "err": ""
+          }
+        ],
+        "speech": [],
+        "oscStarts": 1,
+        "bufferStarts": 1,
+        "errors": []
+      },
+      "audios": [
+        {
+          "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+          "paused": false,
+          "volume": 1,
+          "loop": false,
+          "readyState": 4,
+          "currentTime": 1.6,
+          "error": null
+        }
+      ],
+      "afterLevels": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "gains": [
+              0.5,
+              0.3,
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "gains": [
+              1,
+              0.1275
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 4,
+            "currentTime": 2.5,
+            "error": null
+          }
+        ]
+      },
+      "afterMute": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "gains": [
+              0,
+              0,
+              0,
+              0.8
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "gains": [
+              1,
+              0
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 4,
+            "currentTime": 3.4,
+            "error": null
+          }
+        ]
+      },
+      "afterUnmute": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "gains": [
+              0.5,
+              0.3,
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "gains": [
+              1,
+              0.1275
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "paused": false,
+            "volume": 1,
+            "loop": false,
+            "readyState": 4,
+            "currentTime": 4.3,
+            "error": null
+          }
+        ]
+      },
+      "hiddenState": true,
+      "hiddenSnap": {
+        "contexts": [
+          {
+            "id": 0,
+            "state": "running",
+            "osc": 1,
+            "buf": 1,
+            "gains": [
+              0.5,
+              0.3,
+              0.6,
+              0.8,
+              0.3,
+              1,
+              0.0001,
+              0.14,
+              0.0001,
+              0.06
+            ]
+          },
+          {
+            "id": 1,
+            "state": "running",
+            "osc": 0,
+            "buf": 0,
+            "gains": [
+              1,
+              0.1275
+            ]
+          }
+        ],
+        "audios": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "paused": true,
+            "volume": 1,
+            "loop": false,
+            "readyState": 4,
+            "currentTime": 4.3,
+            "error": null
+          }
+        ],
+        "plays": [
+          {
+            "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+            "ok": true,
+            "err": ""
+          }
+        ],
+        "speech": [],
+        "oscStarts": 1,
+        "bufferStarts": 1,
+        "errors": []
+      },
+      "foreground": {
+        "hidden": false,
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 1,
+              "buf": 1,
+              "gains": [
+                0.5,
+                0.3,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.14,
+                0.0001,
+                0.06
+              ]
+            },
+            {
+              "id": 1,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                1,
+                0.1275
+              ]
+            }
+          ],
+          "audios": [
+            {
+              "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+              "paused": false,
+              "volume": 1,
+              "loop": false,
+              "readyState": 4,
+              "currentTime": 5.8,
+              "error": null
+            }
+          ],
+          "plays": [
+            {
+              "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+              "ok": true,
+              "err": ""
+            },
+            {
+              "src": "https://xiuxian1-a10.pages.dev/assets/voice/bgm/bgm-1.mp3",
+              "ok": true,
+              "err": ""
+            }
+          ],
+          "speech": [],
+          "oscStarts": 1,
+          "bufferStarts": 1,
+          "errors": []
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [],
+        "exceptions": [],
+        "netFails": []
+      }
+    }
+  }
+}

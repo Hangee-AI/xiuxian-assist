@@ -1,0 +1,166 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T02:57:07.322Z",
+  "tests": {
+    "backhill": {
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "woke": true,
+      "afterWake": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 3,
+              "buf": 1,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.3,
+                0.0001,
+                0.28,
+                0.0001,
+                0.22,
+                0.0001,
+                0.1
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 3,
+          "bufferStarts": 1,
+          "errors": []
+        },
+        "btn": "声 · 开",
+        "veil": "gone"
+      },
+      "afterSoundOff": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 3,
+              "buf": 1,
+              "gains": [
+                0,
+                0,
+                0,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.3,
+                0.0001,
+                0.28,
+                0.0001,
+                0.22,
+                0.0001,
+                0.1
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 3,
+          "bufferStarts": 1,
+          "errors": []
+        },
+        "btn": "声 · 静",
+        "settings": {
+          "sound": false,
+          "bgm": true,
+          "volume": 70,
+          "musicVolume": 100,
+          "sfxVolume": 100
+        }
+      },
+      "afterSoundOn": {
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 7,
+              "buf": 3,
+              "gains": [
+                0.7,
+                1,
+                0.6,
+                0.8,
+                0.3,
+                1,
+                0.0001,
+                0.3,
+                0.0001,
+                0.28,
+                0.0001,
+                0.22,
+                0.0001,
+                0.1,
+                0.55,
+                0.05,
+                0.016,
+                80,
+                0,
+                0.012,
+                0.0001,
+                0.06
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 7,
+          "bufferStarts": 3,
+          "errors": []
+        },
+        "btn": "声 · 开"
+      },
+      "diagnostics": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "exceptions": [],
+        "netFails": [
+          "404 http://127.0.0.1:5391/assets/mega/manifest.json",
+          "404 http://127.0.0.1:5391/assets/models/heromask-lite.glb",
+          "404 http://127.0.0.1:5391/assets/tower.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/shade.glb",
+          "404 http://127.0.0.1:5391/assets/beast-bone.glb",
+          "404 http://127.0.0.1:5391/assets/hero-v1.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/spider.glb",
+          "404 http://127.0.0.1:5391/assets/abyss/boss.glb",
+          "404 http://127.0.0.1:5391/assets/hero-char1.glb",
+          "404 http://127.0.0.1:5391/assets/hero.prev.glb"
+        ]
+      }
+    }
+  }
+}

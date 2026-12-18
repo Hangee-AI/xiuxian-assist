@@ -59,6 +59,7 @@ let convolver = null;
 let timer = null;
 let nextBeatTime = 0;
 let pos = 0;
+let synthParked = false;   // 合成回退切后台时暂停调度，回前台从当前时间接上
 
 const BPM = 52;
 const SPB = 60 / BPM;
@@ -90,7 +91,7 @@ const ROLLS = [
 const BASS = [[0, 'D2'], [12, 'A2'], [24, 'D2'], [36, 'A2']];
 
 function ctxNow() {
-  if (ac.state === 'suspended') ac.resume();
+  if (!synthParked && ac.state === 'suspended') ac.resume();
   return ac.currentTime;
 }
 
@@ -138,7 +139,7 @@ function pluck(freq, when, dur, vel, bright) {
 }
 
 function schedule() {
-  if (!running || !ac) return;
+  if (!running || !ac || synthParked) return;
   const now = ctxNow();
   const horizon = now + 1.5;
   let guard = 0;
@@ -211,6 +212,7 @@ function startSynth() {
   /* 山风与远钟只在入场动画里，进游戏之后留白给曲子本身 */
 
   running = true;
+  synthParked = false;
   pos = 0;
   nextBeatTime = ac.currentTime + 0.35;
   schedule();
@@ -643,7 +645,23 @@ if (typeof document !== 'undefined' && document.addEventListener) {
       saveSession();
       const a = mode === 'battle' ? battleA : peaceA;
       if (a && !a.paused) { parked = a; pauseIt(a); }
+      /* 合成回退没有 <audio> 可暂停：停掉调度并挂起 AudioContext，
+         回前台再按当前时间续上，避免后台继续排音。 */
+      if (!a && running && ac) {
+        synthParked = true;
+        clearTimeout(timer);
+        timer = null;
+        try { if (ac.state === 'running') ac.suspend(); } catch { /* ignore */ }
+      }
       return;
+    }
+    if (synthParked) {
+      synthParked = false;
+      if (running && ac) {
+        try { if (ac.state === 'suspended') ac.resume(); } catch { /* ignore */ }
+        nextBeatTime = ac.currentTime + 0.08;
+        schedule();
+      }
     }
     if (!parked) return;
     const a = parked;
