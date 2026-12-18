@@ -72,6 +72,7 @@ import * as LX22 from '../src/data_ledger_ext22.js';
 import * as LX23 from '../src/data_ledger_ext23.js';
 import * as LX24 from '../src/data_ledger_ext24.js';
 import * as LX25 from '../src/data_ledger_ext25.js';
+import * as LX26 from '../src/data_ledger_ext26.js';
 
 const JSON_OUT = process.argv.includes('--json');
 const VERBOSE = process.argv.includes('--verbose');
@@ -656,6 +657,7 @@ section('扩展包接线 / id 前缀', () => {
     ['src/data_ledger_ext23.js', LX23],
     ['src/data_ledger_ext24.js', LX24],
     ['src/data_ledger_ext25.js', LX25],
+    ['src/data_ledger_ext26.js', LX26],
   ];
   let extOpeners = 0;
   let extChains = 0;

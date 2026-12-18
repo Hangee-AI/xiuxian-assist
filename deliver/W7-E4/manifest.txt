@@ -1,0 +1,26 @@
+W7-E4 delivery manifest
+branch: deliver/W7-E4
+base: lingxu/integration@2d1fa4f
+chains: 14 (46->60); cards: 44 (14 openers + 30 returns); bodyCJK: 6056
+shots: 88 (44 cards x 1440/390)
+
+cards.json
+cards.md
+data_ledger_ext26.js
+manifest.txt
+occurrence-300.txt
+occurrence-40.txt
+REPORT_W7-E4.md
+SELFTEST.txt
+shoot-result.json
+
+sha256:
+ac8b3d46eba401b47c5e5a3e664f246fbd89caea32377982994bee2ec01e98db  cards.json
+7321fb0cc3571e0e634391d6386a7088cd31b699c634c0d9e5dc5447516bcf20  cards.md
+263b07196dc02d86e1604c7ab14e9beac83c39b6bce643ef65eb7702f8107075  data_ledger_ext26.js
+662fcd0778a92b6354d110b2fee7ffd58311304bf21c4e35207c2a9bcd8e5b21  manifest.txt
+90ec670c3f6b26f9d65d1e3c8e3a34a44cee7c0336ec4fc1598871a90fa9d19f  occurrence-300.txt
+43419c7a1f6e96aac10d342b15ffecf4731ef33347d143b34ff96ebaadb58e99  occurrence-40.txt
+ede594b8eb8c16cb1cd8c6c9bf25dbe8289b34b7ff32dd566fca9a53a4d118bd  REPORT_W7-E4.md
+c3694304115ace367663e6fe2c5d55c016c5ac342261d34bea6b056abd41cea2  SELFTEST.txt
+37dfb04fc6b640deb3ebf48f804b6ec9a88cbd575c946f174bf76cb6d5728371  shoot-result.json
