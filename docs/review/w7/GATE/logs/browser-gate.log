@@ -1,0 +1,35 @@
+[1440] walk fatal=None footer=v1.0.0-rc.1 · 存档只留本机 firstCardMs=14611 ledger=True codexTitle=百册 · 跨世图鉴 第 2 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+[390] walk fatal=None footer=v1.0.0-rc.1 · 存档只留本机 firstCardMs=14624 ledger=True codexTitle=百册 · 跨世图鉴 第 2 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+{
+  "result": "PASS",
+  "checks": {
+    "1440.footer_version": true,
+    "1440.first_card_30s": true,
+    "1440.no_walk_page_errors": true,
+    "1440.no_walk_h_overflow": true,
+    "1440.fate_flip": true,
+    "1440.annual_cards": true,
+    "1440.first_ledger": true,
+    "1440.ending_chapter": true,
+    "1440.breakthrough": true,
+    "1440.codex_numbers_244_190_73": true,
+    "1440.codex_no_317_263_331_277": true,
+    "1440.codex_no_errors": true,
+    "1440.codex_no_overflow": true,
+    "390.footer_version": true,
+    "390.first_card_30s": true,
+    "390.no_walk_page_errors": true,
+    "390.no_walk_h_overflow": true,
+    "390.fate_flip": true,
+    "390.annual_cards": true,
+    "390.first_ledger": true,
+    "390.ending_chapter": true,
+    "390.breakthrough": true,
+    "390.codex_numbers_244_190_73": true,
+    "390.codex_no_317_263_331_277": true,
+    "390.codex_no_errors": true,
+    "390.codex_no_overflow": true
+  },
+  "out": "/workspace/lingxu/docs/review/w7/GATE/json/browser-gate.json"
+}
+EXIT=0

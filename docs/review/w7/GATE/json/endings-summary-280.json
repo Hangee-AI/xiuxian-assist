@@ -1,0 +1,215 @@
+{
+  "per_seed": [
+    {
+      "seed": 1,
+      "runs": 40,
+      "kinds": 11,
+      "missing": [
+        "demon"
+      ],
+      "max_key": "thunder",
+      "max_n": 9,
+      "max_pct": 22.5,
+      "none": 2,
+      "counts": {
+        "stele": 4,
+        "thunder": 9,
+        "bound": 4,
+        "return": 3,
+        "push": 3,
+        "back": 4,
+        "well": 3,
+        "lamp": 3,
+        "none_none": 2,
+        "heir": 3,
+        "nameless": 1,
+        "out": 1
+      }
+    },
+    {
+      "seed": 2,
+      "runs": 40,
+      "kinds": 12,
+      "missing": [],
+      "max_key": "thunder",
+      "max_n": 6,
+      "max_pct": 15.0,
+      "none": 1,
+      "counts": {
+        "bound": 6,
+        "stele": 2,
+        "thunder": 6,
+        "return": 3,
+        "push": 3,
+        "back": 4,
+        "well": 4,
+        "lamp": 3,
+        "demon": 1,
+        "none_none": 1,
+        "heir": 3,
+        "nameless": 2,
+        "out": 2
+      }
+    },
+    {
+      "seed": 3,
+      "runs": 40,
+      "kinds": 12,
+      "missing": [],
+      "max_key": "return",
+      "max_n": 4,
+      "max_pct": 10.0,
+      "none": 1,
+      "counts": {
+        "stele": 3,
+        "thunder": 4,
+        "bound": 4,
+        "return": 4,
+        "push": 4,
+        "back": 4,
+        "well": 4,
+        "lamp": 4,
+        "none_none": 1,
+        "demon": 1,
+        "heir": 3,
+        "nameless": 2,
+        "out": 2
+      }
+    },
+    {
+      "seed": 4,
+      "runs": 40,
+      "kinds": 12,
+      "missing": [],
+      "max_key": "stele",
+      "max_n": 7,
+      "max_pct": 17.5,
+      "none": 0,
+      "counts": {
+        "stele": 7,
+        "bound": 3,
+        "return": 4,
+        "push": 4,
+        "back": 4,
+        "well": 4,
+        "lamp": 4,
+        "thunder": 3,
+        "demon": 1,
+        "heir": 3,
+        "nameless": 2,
+        "out": 1
+      }
+    },
+    {
+      "seed": 5,
+      "runs": 40,
+      "kinds": 11,
+      "missing": [
+        "out"
+      ],
+      "max_key": "stele",
+      "max_n": 7,
+      "max_pct": 17.5,
+      "none": 1,
+      "counts": {
+        "stele": 7,
+        "thunder": 3,
+        "bound": 4,
+        "return": 4,
+        "push": 3,
+        "back": 4,
+        "well": 4,
+        "lamp": 3,
+        "none_none": 1,
+        "demon": 2,
+        "heir": 3,
+        "nameless": 2
+      }
+    },
+    {
+      "seed": 100,
+      "runs": 40,
+      "kinds": 11,
+      "missing": [
+        "demon"
+      ],
+      "max_key": "bound",
+      "max_n": 5,
+      "max_pct": 12.5,
+      "none": 2,
+      "counts": {
+        "stele": 3,
+        "bound": 5,
+        "return": 4,
+        "push": 3,
+        "thunder": 4,
+        "back": 4,
+        "well": 4,
+        "lamp": 4,
+        "none_none": 2,
+        "heir": 3,
+        "nameless": 2,
+        "out": 2
+      }
+    },
+    {
+      "seed": 999,
+      "runs": 40,
+      "kinds": 12,
+      "missing": [],
+      "max_key": "bound",
+      "max_n": 6,
+      "max_pct": 15.0,
+      "none": 0,
+      "counts": {
+        "stele": 5,
+        "bound": 6,
+        "return": 4,
+        "push": 4,
+        "back": 3,
+        "thunder": 3,
+        "well": 3,
+        "lamp": 4,
+        "demon": 2,
+        "heir": 3,
+        "nameless": 2,
+        "out": 1
+      }
+    }
+  ],
+  "total": 280,
+  "merged_counts": {
+    "stele": 31,
+    "return": 26,
+    "push": 24,
+    "back": 27,
+    "nameless": 13,
+    "thunder": 32,
+    "out": 9,
+    "bound": 32,
+    "well": 26,
+    "lamp": 25,
+    "demon": 7,
+    "heir": 21
+  },
+  "merged_shares": {
+    "stele": 11.07,
+    "return": 9.29,
+    "push": 8.57,
+    "back": 9.64,
+    "nameless": 4.64,
+    "thunder": 11.43,
+    "out": 3.21,
+    "bound": 11.43,
+    "well": 9.29,
+    "lamp": 8.93,
+    "demon": 2.5,
+    "heir": 7.5
+  },
+  "merged_kinds": 12,
+  "missing": [],
+  "merged_max_key": "thunder",
+  "merged_max_pct": 11.43,
+  "none_total": 7,
+  "max_single_seed_pct": 22.5
+}

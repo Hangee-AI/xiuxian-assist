@@ -1,0 +1,2651 @@
+{
+  "schema": "lingxu.w7-gate.occurrence/1",
+  "generated_at": "2026-12-18T21:10:44.231Z",
+  "method": "scripts/metrics-content.mjs onePaceLife 同口径；300 世 seed base 20261216，前 40 世为 40 世口径",
+  "runs": {
+    "n40": 40,
+    "n300": 300
+  },
+  "event_pool_total": 755,
+  "all_events": {
+    "cards_seen_40": 320,
+    "cards_seen_300": 389,
+    "total": 755,
+    "coverage_40_pct": 42.4,
+    "coverage_300_pct": 51.5
+  },
+  "batches": [
+    {
+      "key": "rare",
+      "label": "R-18-01 稀有层（E-14/15/16）",
+      "source": "data_events_ext12/13/14.js",
+      "cards": 50,
+      "matched_unique_ids": 50,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 42,
+        "rate40_min_pct": 15,
+        "rate40_max_pct": 60,
+        "rate40_ge60_count": 1,
+        "rate40_ge60_pct": 2,
+        "rate300_mean_pct": 42.1,
+        "rate300_min_pct": 33.7,
+        "rate300_max_pct": 48.7,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 50,
+        "cards_total": 50,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 50,
+        "cards_total": 50,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "a2e12_yaopu_seed",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 122,
+          "rate300_pct": 40.7
+        },
+        {
+          "id": "a2e12_lib_erratum",
+          "count40": 18,
+          "rate40_pct": 45,
+          "count300": 128,
+          "rate300_pct": 42.7
+        },
+        {
+          "id": "a2e12_teastall_slab",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 132,
+          "rate300_pct": 44
+        },
+        {
+          "id": "a2e12_sword_slip",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 137,
+          "rate300_pct": 45.7
+        },
+        {
+          "id": "a2e12_relic_cloth",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 140,
+          "rate300_pct": 46.7
+        },
+        {
+          "id": "a2e12_prior_account",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 128,
+          "rate300_pct": 42.7
+        },
+        {
+          "id": "a2e12_marks_hot_water",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 131,
+          "rate300_pct": 43.7
+        },
+        {
+          "id": "a2e12_fate_backside",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 146,
+          "rate300_pct": 48.7
+        },
+        {
+          "id": "a2e12_mind_margin",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 124,
+          "rate300_pct": 41.3
+        },
+        {
+          "id": "a2e12_heir_hammer",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 109,
+          "rate300_pct": 36.3
+        },
+        {
+          "id": "a2e12_scattered_slip",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 111,
+          "rate300_pct": 37
+        },
+        {
+          "id": "a2e12_crossroad_arrow",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 135,
+          "rate300_pct": 45
+        },
+        {
+          "id": "a2e12_fate_ledger",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 127,
+          "rate300_pct": 42.3
+        },
+        {
+          "id": "a2e12_relic_bowl",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 123,
+          "rate300_pct": 41
+        },
+        {
+          "id": "a2e12_unspoken_debt",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 128,
+          "rate300_pct": 42.7
+        },
+        {
+          "id": "a2e12_kitchen_step",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 135,
+          "rate300_pct": 45
+        },
+        {
+          "id": "a2e13_shiji_jar",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 116,
+          "rate300_pct": 38.7
+        },
+        {
+          "id": "a2e13_shiji_wet_shoes",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 113,
+          "rate300_pct": 37.7
+        },
+        {
+          "id": "a2e13_shida_water_bucket",
+          "count40": 18,
+          "rate40_pct": 45,
+          "count300": 130,
+          "rate300_pct": 43.3
+        },
+        {
+          "id": "a2e13_shida_broken_sword",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 123,
+          "rate300_pct": 41
+        },
+        {
+          "id": "a2e13_luoqing_visitor_slip",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 121,
+          "rate300_pct": 40.3
+        },
+        {
+          "id": "a2e13_luoqing_old_thing",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 105,
+          "rate300_pct": 35
+        },
+        {
+          "id": "a2e13_songling_bend",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 127,
+          "rate300_pct": 42.3
+        },
+        {
+          "id": "a2e13_songling_axle",
+          "count40": 24,
+          "rate40_pct": 60,
+          "count300": 132,
+          "rate300_pct": 44
+        },
+        {
+          "id": "a2e13_guqing_cloth_fold",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 136,
+          "rate300_pct": 45.3
+        },
+        {
+          "id": "a2e13_guqing_shortcut",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 131,
+          "rate300_pct": 43.7
+        },
+        {
+          "id": "a2e13_aijiu_parcel",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 120,
+          "rate300_pct": 40
+        },
+        {
+          "id": "a2e13_aijiu_two_nights",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 131,
+          "rate300_pct": 43.7
+        },
+        {
+          "id": "a2e13_suchi_two_statements",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 124,
+          "rate300_pct": 41.3
+        },
+        {
+          "id": "a2e13_suchi_ruler_ink",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 114,
+          "rate300_pct": 38
+        },
+        {
+          "id": "a2e13_jiangheng_three_leaves",
+          "count40": 18,
+          "rate40_pct": 45,
+          "count300": 142,
+          "rate300_pct": 47.3
+        },
+        {
+          "id": "a2e13_jiangheng_seed_bag",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 123,
+          "rate300_pct": 41
+        },
+        {
+          "id": "a2e13_luoqing_suchi_registers",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 128,
+          "rate300_pct": 42.7
+        },
+        {
+          "id": "a2e13_guqing_aijiu_night_road",
+          "count40": 21,
+          "rate40_pct": 52.5,
+          "count300": 129,
+          "rate300_pct": 43
+        },
+        {
+          "id": "a2e14_cloud_tassel",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 123,
+          "rate300_pct": 41
+        },
+        {
+          "id": "a2e14_cloud_map_corner",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 129,
+          "rate300_pct": 43
+        },
+        {
+          "id": "a2e14_cloud_wind_line",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 128,
+          "rate300_pct": 42.7
+        },
+        {
+          "id": "a2e14_backhill_stone_lamp",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 138,
+          "rate300_pct": 46
+        },
+        {
+          "id": "a2e14_backhill_iron_ring",
+          "count40": 18,
+          "rate40_pct": 45,
+          "count300": 138,
+          "rate300_pct": 46
+        },
+        {
+          "id": "a2e14_backhill_echo",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 120,
+          "rate300_pct": 40
+        },
+        {
+          "id": "a2e14_codex_blank_page",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 101,
+          "rate300_pct": 33.7
+        },
+        {
+          "id": "a2e14_codex_tracks",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 109,
+          "rate300_pct": 36.3
+        },
+        {
+          "id": "a2e14_double_coin",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 137,
+          "rate300_pct": 45.7
+        },
+        {
+          "id": "a2e14_rain_prescription",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 117,
+          "rate300_pct": 39
+        },
+        {
+          "id": "a2e14_extra_shadow",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 111,
+          "rate300_pct": 37
+        },
+        {
+          "id": "a2e14_well_bell",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 130,
+          "rate300_pct": 43.3
+        },
+        {
+          "id": "a2e14_moss_face",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 120,
+          "rate300_pct": 40
+        },
+        {
+          "id": "a2e14_third_shoe",
+          "count40": 19,
+          "rate40_pct": 47.5,
+          "count300": 135,
+          "rate300_pct": 45
+        },
+        {
+          "id": "a2e14_night_bloom",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 146,
+          "rate300_pct": 48.7
+        },
+        {
+          "id": "a2e14_cloud_song",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 133,
+          "rate300_pct": 44.3
+        }
+      ]
+    },
+    {
+      "key": "W7-E1",
+      "label": "W7-E1 高光事件 30 张",
+      "source": "data_events_ext15.js",
+      "cards": 30,
+      "matched_unique_ids": 30,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 16.4,
+        "rate40_min_pct": 2.5,
+        "rate40_max_pct": 40,
+        "rate40_ge60_count": 0,
+        "rate40_ge60_pct": 0,
+        "rate300_mean_pct": 16.9,
+        "rate300_min_pct": 7,
+        "rate300_max_pct": 37,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 30,
+        "cards_total": 30,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 30,
+        "cards_total": 30,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "a2e15_gate_roster",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 111,
+          "rate300_pct": 37
+        },
+        {
+          "id": "a2e15_gate_porridge",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 89,
+          "rate300_pct": 29.7
+        },
+        {
+          "id": "a2e15_gate_frost_bell",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 100,
+          "rate300_pct": 33.3
+        },
+        {
+          "id": "a2e15_gate_knock",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 49,
+          "rate300_pct": 16.3
+        },
+        {
+          "id": "a2e15_gate_step",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 79,
+          "rate300_pct": 26.3
+        },
+        {
+          "id": "a2e15_gate_ink_pool",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 93,
+          "rate300_pct": 31
+        },
+        {
+          "id": "a2e15_sword_name",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 49,
+          "rate300_pct": 16.3
+        },
+        {
+          "id": "a2e15_sword_rubbing",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 47,
+          "rate300_pct": 15.7
+        },
+        {
+          "id": "a2e15_sword_bury",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 42,
+          "rate300_pct": 14
+        },
+        {
+          "id": "a2e15_sword_stone_hand",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 48,
+          "rate300_pct": 16
+        },
+        {
+          "id": "a2e15_sword_rain",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 41,
+          "rate300_pct": 13.7
+        },
+        {
+          "id": "a2e15_sword_night_song",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 42,
+          "rate300_pct": 14
+        },
+        {
+          "id": "a2e15_sword_splinter",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 51,
+          "rate300_pct": 17
+        },
+        {
+          "id": "a2e15_hill_well",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 45,
+          "rate300_pct": 15
+        },
+        {
+          "id": "a2e15_hill_cliff_herb",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 38,
+          "rate300_pct": 12.7
+        },
+        {
+          "id": "a2e15_hill_lantern",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 53,
+          "rate300_pct": 17.7
+        },
+        {
+          "id": "a2e15_hill_stone_room",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 44,
+          "rate300_pct": 14.7
+        },
+        {
+          "id": "a2e15_hill_pool",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 45,
+          "rate300_pct": 15
+        },
+        {
+          "id": "a2e15_hill_flute",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 40,
+          "rate300_pct": 13.3
+        },
+        {
+          "id": "a2e15_trib_side_bolt",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 29,
+          "rate300_pct": 9.7
+        },
+        {
+          "id": "a2e15_trib_half_incense",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 42,
+          "rate300_pct": 14
+        },
+        {
+          "id": "a2e15_trib_thunder_self",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 52,
+          "rate300_pct": 17.3
+        },
+        {
+          "id": "a2e15_trib_lend_sword",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 33,
+          "rate300_pct": 11
+        },
+        {
+          "id": "a2e15_trib_crack",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 50,
+          "rate300_pct": 16.7
+        },
+        {
+          "id": "a2e15_trib_rain_pool",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 48,
+          "rate300_pct": 16
+        },
+        {
+          "id": "a2e15_old_sweeper",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 36,
+          "rate300_pct": 12
+        },
+        {
+          "id": "a2e15_old_sword",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 34,
+          "rate300_pct": 11.3
+        },
+        {
+          "id": "a2e15_old_papers",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 38,
+          "rate300_pct": 12.7
+        },
+        {
+          "id": "a2e15_old_tea",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 21,
+          "rate300_pct": 7
+        },
+        {
+          "id": "a2e15_old_blank_page",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 32,
+          "rate300_pct": 10.7
+        }
+      ]
+    },
+    {
+      "key": "W7-E4",
+      "label": "W7-E4 新回响链 14 条 44 张",
+      "source": "data_ledger_ext26.js",
+      "cards": 44,
+      "matched_unique_ids": 29,
+      "unresolved_expected": 15,
+      "single_card": {
+        "rate40_mean_pct": 17.1,
+        "rate40_min_pct": 10,
+        "rate40_max_pct": 22.5,
+        "rate40_ge60_count": 0,
+        "rate40_ge60_pct": 0,
+        "rate300_mean_pct": 15.1,
+        "rate300_min_pct": 8,
+        "rate300_max_pct": 20.7,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 29,
+        "cards_total": 44,
+        "card_coverage_pct": 65.9,
+        "lives_with_any": 16,
+        "life_coverage_pct": 40,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 29,
+        "cards_total": 44,
+        "card_coverage_pct": 65.9,
+        "lives_with_any": 120,
+        "life_coverage_pct": 40,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "lg_jiezhi_open",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 62,
+          "rate300_pct": 20.7
+        },
+        {
+          "id": "lg_tiepeng_open",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 61,
+          "rate300_pct": 20.3
+        },
+        {
+          "id": "lg_yusan_open",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 56,
+          "rate300_pct": 18.7
+        },
+        {
+          "id": "lg_zhiye_open",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 56,
+          "rate300_pct": 18.7
+        },
+        {
+          "id": "lg_mingtie_open",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 58,
+          "rate300_pct": 19.3
+        },
+        {
+          "id": "lg_biaogi_open",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 57,
+          "rate300_pct": 19
+        },
+        {
+          "id": "lg_shiqing_open",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 52,
+          "rate300_pct": 17.3
+        },
+        {
+          "id": "lg_muxia_open",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 50,
+          "rate300_pct": 16.7
+        },
+        {
+          "id": "lg_zhusha_open",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 53,
+          "rate300_pct": 17.7
+        },
+        {
+          "id": "lg_duanyu_open",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 46,
+          "rate300_pct": 15.3
+        },
+        {
+          "id": "lg_luhui_open",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 39,
+          "rate300_pct": 13
+        },
+        {
+          "id": "lg_shaishu_open",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 45,
+          "rate300_pct": 15
+        },
+        {
+          "id": "lg_muchi_open",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 50,
+          "rate300_pct": 16.7
+        },
+        {
+          "id": "lg_fenli_open",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 45,
+          "rate300_pct": 15
+        },
+        {
+          "id": "lg_lg_fenli_steward_0",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 39,
+          "rate300_pct": 13
+        },
+        {
+          "id": "lg_lg_fenli_steward_2_1",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 34,
+          "rate300_pct": 11.3
+        },
+        {
+          "id": "lg_lg_zhusha_fu_shopgirl_0",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 39,
+          "rate300_pct": 13
+        },
+        {
+          "id": "lg_lg_zhusha_fu_shopgirl_2_1",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 37,
+          "rate300_pct": 12.3
+        },
+        {
+          "id": "lg_lg_luhui_dan_granny_0",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 28,
+          "rate300_pct": 9.3
+        },
+        {
+          "id": "lg_lg_luhui_dan_granny_2_1",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 24,
+          "rate300_pct": 8
+        },
+        {
+          "id": "lg_lg_muchi_measure_elder_0",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 35,
+          "rate300_pct": 11.7
+        },
+        {
+          "id": "lg_lg_muchi_measure_elder_2_1",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 30,
+          "rate300_pct": 10
+        },
+        {
+          "id": "lg_lg_mingtie_noble_lady_0",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 51,
+          "rate300_pct": 17
+        },
+        {
+          "id": "lg_lg_mingtie_noble_lady_2_1",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 41,
+          "rate300_pct": 13.7
+        },
+        {
+          "id": "lg_lg_shiqing_painter_0",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 43,
+          "rate300_pct": 14.3
+        },
+        {
+          "id": "lg_lg_shiqing_painter_2_1",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 42,
+          "rate300_pct": 14
+        },
+        {
+          "id": "lg_lg_shiqing_painter_3_2",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 35,
+          "rate300_pct": 11.7
+        },
+        {
+          "id": "lg_lg_jiezhi_herb_keeper_0",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 54,
+          "rate300_pct": 18
+        },
+        {
+          "id": "lg_lg_jiezhi_herb_keeper_2_1",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 48,
+          "rate300_pct": 16
+        }
+      ]
+    },
+    {
+      "key": "W7-E5",
+      "label": "W7-E5 核心 12 人 48 张",
+      "source": "data_ledger_ext27.js + data_events_ext16.js",
+      "cards": 48,
+      "matched_unique_ids": 48,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 63.5,
+        "rate40_min_pct": 20,
+        "rate40_max_pct": 100,
+        "rate40_ge60_count": 29,
+        "rate40_ge60_pct": 60.42,
+        "rate300_mean_pct": 64.1,
+        "rate300_min_pct": 24.7,
+        "rate300_max_pct": 100,
+        "rate300_ge60_count": 24
+      },
+      "batch_coverage_40": {
+        "cards_seen": 48,
+        "cards_total": 48,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 48,
+        "cards_total": 48,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "lg_e5shen_open",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 85,
+          "rate300_pct": 28.3
+        },
+        {
+          "id": "lg_e5qingwu_open",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 119,
+          "rate300_pct": 39.7
+        },
+        {
+          "id": "lg_e5baitang_open",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 180,
+          "rate300_pct": 60
+        },
+        {
+          "id": "lg_e5xiao_open",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 273,
+          "rate300_pct": 91
+        },
+        {
+          "id": "lg_e5peiqi_open",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 139,
+          "rate300_pct": 46.3
+        },
+        {
+          "id": "lg_e5zhouyan_open",
+          "count40": 39,
+          "rate40_pct": 97.5,
+          "count300": 297,
+          "rate300_pct": 99
+        },
+        {
+          "id": "lg_e5zhao_open",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_e5jiangyi_open",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 90,
+          "rate300_pct": 30
+        },
+        {
+          "id": "lg_e5swordmaid_open",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 106,
+          "rate300_pct": 35.3
+        },
+        {
+          "id": "lg_e5libclerk_open",
+          "count40": 26,
+          "rate40_pct": 65,
+          "count300": 196,
+          "rate300_pct": 65.3
+        },
+        {
+          "id": "lg_e5zongzhu_open",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 149,
+          "rate300_pct": 49.7
+        },
+        {
+          "id": "lg_e5jiangheng_open",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 176,
+          "rate300_pct": 58.7
+        },
+        {
+          "id": "lg_lg_e5zhao_zhao_0",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_lg_e5zhao_zhao_2_1",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_lg_e5zhouyan_zhouyan_0",
+          "count40": 39,
+          "rate40_pct": 97.5,
+          "count300": 297,
+          "rate300_pct": 99
+        },
+        {
+          "id": "lg_lg_e5zhouyan_zhouyan_2_1",
+          "count40": 39,
+          "rate40_pct": 97.5,
+          "count300": 296,
+          "rate300_pct": 98.7
+        },
+        {
+          "id": "lg_lg_e5jiangheng_herb_keeper_0",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 173,
+          "rate300_pct": 57.7
+        },
+        {
+          "id": "lg_lg_e5jiangheng_herb_keeper_2_1",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 168,
+          "rate300_pct": 56
+        },
+        {
+          "id": "lg_lg_e5qingwu_qingwu_0",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 115,
+          "rate300_pct": 38.3
+        },
+        {
+          "id": "lg_lg_e5shen_shen_0",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 81,
+          "rate300_pct": 27
+        },
+        {
+          "id": "lg_lg_e5qingwu_qingwu_2_1",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 112,
+          "rate300_pct": 37.3
+        },
+        {
+          "id": "lg_lg_e5shen_shen_2_1",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 80,
+          "rate300_pct": 26.7
+        },
+        {
+          "id": "lg_lg_e5zongzhu_zongzhu_0",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 149,
+          "rate300_pct": 49.7
+        },
+        {
+          "id": "lg_lg_e5zongzhu_zongzhu_2_1",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 144,
+          "rate300_pct": 48
+        },
+        {
+          "id": "lg_lg_e5baitang_baitang_0",
+          "count40": 24,
+          "rate40_pct": 60,
+          "count300": 178,
+          "rate300_pct": 59.3
+        },
+        {
+          "id": "lg_lg_e5xiao_xiao_0",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 273,
+          "rate300_pct": 91
+        },
+        {
+          "id": "lg_lg_e5baitang_baitang_2_1",
+          "count40": 24,
+          "rate40_pct": 60,
+          "count300": 175,
+          "rate300_pct": 58.3
+        },
+        {
+          "id": "lg_lg_e5peiqi_peiqi_0",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 137,
+          "rate300_pct": 45.7
+        },
+        {
+          "id": "lg_lg_e5jiangyi_jiangyi_0",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 79,
+          "rate300_pct": 26.3
+        },
+        {
+          "id": "lg_lg_e5xiao_xiao_2_1",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 273,
+          "rate300_pct": 91
+        },
+        {
+          "id": "lg_lg_e5peiqi_peiqi_2_1",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 131,
+          "rate300_pct": 43.7
+        },
+        {
+          "id": "lg_lg_e5jiangyi_jiangyi_2_1",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 74,
+          "rate300_pct": 24.7
+        },
+        {
+          "id": "lg_lg_e5swordmaid_swordmaid_0",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 97,
+          "rate300_pct": 32.3
+        },
+        {
+          "id": "lg_lg_e5libclerk_lib_clerk_0",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 193,
+          "rate300_pct": 64.3
+        },
+        {
+          "id": "lg_lg_e5swordmaid_swordmaid_2_1",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 92,
+          "rate300_pct": 30.7
+        },
+        {
+          "id": "lg_lg_e5libclerk_lib_clerk_2_1",
+          "count40": 24,
+          "rate40_pct": 60,
+          "count300": 189,
+          "rate300_pct": 63
+        },
+        {
+          "id": "w75_shen",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 285,
+          "rate300_pct": 95
+        },
+        {
+          "id": "w75_qingwu",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 277,
+          "rate300_pct": 92.3
+        },
+        {
+          "id": "w75_baitang",
+          "count40": 37,
+          "rate40_pct": 92.5,
+          "count300": 275,
+          "rate300_pct": 91.7
+        },
+        {
+          "id": "w75_xiao",
+          "count40": 24,
+          "rate40_pct": 60,
+          "count300": 208,
+          "rate300_pct": 69.3
+        },
+        {
+          "id": "w75_peiqi",
+          "count40": 36,
+          "rate40_pct": 90,
+          "count300": 273,
+          "rate300_pct": 91
+        },
+        {
+          "id": "w75_zhouyan",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 176,
+          "rate300_pct": 58.7
+        },
+        {
+          "id": "w75_zhao",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 286,
+          "rate300_pct": 95.3
+        },
+        {
+          "id": "w75_jiangyi",
+          "count40": 32,
+          "rate40_pct": 80,
+          "count300": 244,
+          "rate300_pct": 81.3
+        },
+        {
+          "id": "w75_swordmaid",
+          "count40": 36,
+          "rate40_pct": 90,
+          "count300": 248,
+          "rate300_pct": 82.7
+        },
+        {
+          "id": "w75_libclerk",
+          "count40": 33,
+          "rate40_pct": 82.5,
+          "count300": 256,
+          "rate300_pct": 85.3
+        },
+        {
+          "id": "w75_zongzhu",
+          "count40": 31,
+          "rate40_pct": 77.5,
+          "count300": 256,
+          "rate300_pct": 85.3
+        },
+        {
+          "id": "w75_jiangheng",
+          "count40": 34,
+          "rate40_pct": 85,
+          "count300": 237,
+          "rate300_pct": 79
+        }
+      ]
+    }
+  ],
+  "batches_ledger_first": [
+    {
+      "key": "rare",
+      "label": "R-18-01 稀有层（E-14/15/16）",
+      "source": "data_events_ext12/13/14.js",
+      "cards": 50,
+      "matched_unique_ids": 50,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 31.9,
+        "rate40_min_pct": 17.5,
+        "rate40_max_pct": 50,
+        "rate40_ge60_count": 0,
+        "rate40_ge60_pct": 0,
+        "rate300_mean_pct": 32.4,
+        "rate300_min_pct": 25,
+        "rate300_max_pct": 38.7,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 50,
+        "cards_total": 50,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 50,
+        "cards_total": 50,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "a2e12_yaopu_seed",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 112,
+          "rate300_pct": 37.3
+        },
+        {
+          "id": "a2e12_lib_erratum",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 100,
+          "rate300_pct": 33.3
+        },
+        {
+          "id": "a2e12_teastall_slab",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 87,
+          "rate300_pct": 29
+        },
+        {
+          "id": "a2e12_sword_slip",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 105,
+          "rate300_pct": 35
+        },
+        {
+          "id": "a2e12_relic_cloth",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 87,
+          "rate300_pct": 29
+        },
+        {
+          "id": "a2e12_prior_account",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 116,
+          "rate300_pct": 38.7
+        },
+        {
+          "id": "a2e12_marks_hot_water",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 97,
+          "rate300_pct": 32.3
+        },
+        {
+          "id": "a2e12_fate_backside",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 90,
+          "rate300_pct": 30
+        },
+        {
+          "id": "a2e12_mind_margin",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 95,
+          "rate300_pct": 31.7
+        },
+        {
+          "id": "a2e12_heir_hammer",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 94,
+          "rate300_pct": 31.3
+        },
+        {
+          "id": "a2e12_scattered_slip",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 89,
+          "rate300_pct": 29.7
+        },
+        {
+          "id": "a2e12_crossroad_arrow",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 106,
+          "rate300_pct": 35.3
+        },
+        {
+          "id": "a2e12_fate_ledger",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 87,
+          "rate300_pct": 29
+        },
+        {
+          "id": "a2e12_relic_bowl",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 115,
+          "rate300_pct": 38.3
+        },
+        {
+          "id": "a2e12_unspoken_debt",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 102,
+          "rate300_pct": 34
+        },
+        {
+          "id": "a2e12_kitchen_step",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 92,
+          "rate300_pct": 30.7
+        },
+        {
+          "id": "a2e13_shiji_jar",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 93,
+          "rate300_pct": 31
+        },
+        {
+          "id": "a2e13_shiji_wet_shoes",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "a2e13_shida_water_bucket",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 98,
+          "rate300_pct": 32.7
+        },
+        {
+          "id": "a2e13_shida_broken_sword",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 88,
+          "rate300_pct": 29.3
+        },
+        {
+          "id": "a2e13_luoqing_visitor_slip",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 85,
+          "rate300_pct": 28.3
+        },
+        {
+          "id": "a2e13_luoqing_old_thing",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 101,
+          "rate300_pct": 33.7
+        },
+        {
+          "id": "a2e13_songling_bend",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 82,
+          "rate300_pct": 27.3
+        },
+        {
+          "id": "a2e13_songling_axle",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 102,
+          "rate300_pct": 34
+        },
+        {
+          "id": "a2e13_guqing_cloth_fold",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 96,
+          "rate300_pct": 32
+        },
+        {
+          "id": "a2e13_guqing_shortcut",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "a2e13_aijiu_parcel",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "a2e13_aijiu_two_nights",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 96,
+          "rate300_pct": 32
+        },
+        {
+          "id": "a2e13_suchi_two_statements",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 108,
+          "rate300_pct": 36
+        },
+        {
+          "id": "a2e13_suchi_ruler_ink",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 103,
+          "rate300_pct": 34.3
+        },
+        {
+          "id": "a2e13_jiangheng_three_leaves",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "a2e13_jiangheng_seed_bag",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 101,
+          "rate300_pct": 33.7
+        },
+        {
+          "id": "a2e13_luoqing_suchi_registers",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 101,
+          "rate300_pct": 33.7
+        },
+        {
+          "id": "a2e13_guqing_aijiu_night_road",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 97,
+          "rate300_pct": 32.3
+        },
+        {
+          "id": "a2e14_cloud_tassel",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 101,
+          "rate300_pct": 33.7
+        },
+        {
+          "id": "a2e14_cloud_map_corner",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 87,
+          "rate300_pct": 29
+        },
+        {
+          "id": "a2e14_cloud_wind_line",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 112,
+          "rate300_pct": 37.3
+        },
+        {
+          "id": "a2e14_backhill_stone_lamp",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 104,
+          "rate300_pct": 34.7
+        },
+        {
+          "id": "a2e14_backhill_iron_ring",
+          "count40": 20,
+          "rate40_pct": 50,
+          "count300": 107,
+          "rate300_pct": 35.7
+        },
+        {
+          "id": "a2e14_backhill_echo",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 94,
+          "rate300_pct": 31.3
+        },
+        {
+          "id": "a2e14_codex_blank_page",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 78,
+          "rate300_pct": 26
+        },
+        {
+          "id": "a2e14_codex_tracks",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 110,
+          "rate300_pct": 36.7
+        },
+        {
+          "id": "a2e14_double_coin",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 104,
+          "rate300_pct": 34.7
+        },
+        {
+          "id": "a2e14_rain_prescription",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 97,
+          "rate300_pct": 32.3
+        },
+        {
+          "id": "a2e14_extra_shadow",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 75,
+          "rate300_pct": 25
+        },
+        {
+          "id": "a2e14_well_bell",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "a2e14_moss_face",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 82,
+          "rate300_pct": 27.3
+        },
+        {
+          "id": "a2e14_third_shoe",
+          "count40": 18,
+          "rate40_pct": 45,
+          "count300": 100,
+          "rate300_pct": 33.3
+        },
+        {
+          "id": "a2e14_night_bloom",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 92,
+          "rate300_pct": 30.7
+        },
+        {
+          "id": "a2e14_cloud_song",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 95,
+          "rate300_pct": 31.7
+        }
+      ]
+    },
+    {
+      "key": "W7-E1",
+      "label": "W7-E1 高光事件 30 张",
+      "source": "data_events_ext15.js",
+      "cards": 30,
+      "matched_unique_ids": 30,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 13.3,
+        "rate40_min_pct": 2.5,
+        "rate40_max_pct": 35,
+        "rate40_ge60_count": 0,
+        "rate40_ge60_pct": 0,
+        "rate300_mean_pct": 11.9,
+        "rate300_min_pct": 4.3,
+        "rate300_max_pct": 34,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 30,
+        "cards_total": 30,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 30,
+        "cards_total": 30,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "a2e15_gate_roster",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 102,
+          "rate300_pct": 34
+        },
+        {
+          "id": "a2e15_gate_porridge",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 72,
+          "rate300_pct": 24
+        },
+        {
+          "id": "a2e15_gate_frost_bell",
+          "count40": 11,
+          "rate40_pct": 27.5,
+          "count300": 87,
+          "rate300_pct": 29
+        },
+        {
+          "id": "a2e15_gate_knock",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 35,
+          "rate300_pct": 11.7
+        },
+        {
+          "id": "a2e15_gate_step",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 74,
+          "rate300_pct": 24.7
+        },
+        {
+          "id": "a2e15_gate_ink_pool",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 81,
+          "rate300_pct": 27
+        },
+        {
+          "id": "a2e15_sword_name",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 25,
+          "rate300_pct": 8.3
+        },
+        {
+          "id": "a2e15_sword_rubbing",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 32,
+          "rate300_pct": 10.7
+        },
+        {
+          "id": "a2e15_sword_bury",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 30,
+          "rate300_pct": 10
+        },
+        {
+          "id": "a2e15_sword_stone_hand",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 20,
+          "rate300_pct": 6.7
+        },
+        {
+          "id": "a2e15_sword_rain",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 36,
+          "rate300_pct": 12
+        },
+        {
+          "id": "a2e15_sword_night_song",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 35,
+          "rate300_pct": 11.7
+        },
+        {
+          "id": "a2e15_sword_splinter",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 36,
+          "rate300_pct": 12
+        },
+        {
+          "id": "a2e15_hill_well",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 25,
+          "rate300_pct": 8.3
+        },
+        {
+          "id": "a2e15_hill_cliff_herb",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 25,
+          "rate300_pct": 8.3
+        },
+        {
+          "id": "a2e15_hill_lantern",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 38,
+          "rate300_pct": 12.7
+        },
+        {
+          "id": "a2e15_hill_stone_room",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 39,
+          "rate300_pct": 13
+        },
+        {
+          "id": "a2e15_hill_pool",
+          "count40": 7,
+          "rate40_pct": 17.5,
+          "count300": 28,
+          "rate300_pct": 9.3
+        },
+        {
+          "id": "a2e15_hill_flute",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 22,
+          "rate300_pct": 7.3
+        },
+        {
+          "id": "a2e15_trib_side_bolt",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 22,
+          "rate300_pct": 7.3
+        },
+        {
+          "id": "a2e15_trib_half_incense",
+          "count40": 6,
+          "rate40_pct": 15,
+          "count300": 33,
+          "rate300_pct": 11
+        },
+        {
+          "id": "a2e15_trib_thunder_self",
+          "count40": 8,
+          "rate40_pct": 20,
+          "count300": 21,
+          "rate300_pct": 7
+        },
+        {
+          "id": "a2e15_trib_lend_sword",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 23,
+          "rate300_pct": 7.7
+        },
+        {
+          "id": "a2e15_trib_crack",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 24,
+          "rate300_pct": 8
+        },
+        {
+          "id": "a2e15_trib_rain_pool",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 19,
+          "rate300_pct": 6.3
+        },
+        {
+          "id": "a2e15_old_sweeper",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 21,
+          "rate300_pct": 7
+        },
+        {
+          "id": "a2e15_old_sword",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 16,
+          "rate300_pct": 5.3
+        },
+        {
+          "id": "a2e15_old_papers",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 17,
+          "rate300_pct": 5.7
+        },
+        {
+          "id": "a2e15_old_tea",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 13,
+          "rate300_pct": 4.3
+        },
+        {
+          "id": "a2e15_old_blank_page",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 20,
+          "rate300_pct": 6.7
+        }
+      ]
+    },
+    {
+      "key": "W7-E4",
+      "label": "W7-E4 新回响链 14 条 44 张",
+      "source": "data_ledger_ext26.js",
+      "cards": 44,
+      "matched_unique_ids": 44,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 1.6,
+        "rate40_min_pct": 0,
+        "rate40_max_pct": 10,
+        "rate40_ge60_count": 0,
+        "rate40_ge60_pct": 0,
+        "rate300_mean_pct": 1.6,
+        "rate300_min_pct": 0,
+        "rate300_max_pct": 4.3,
+        "rate300_ge60_count": 0
+      },
+      "batch_coverage_40": {
+        "cards_seen": 18,
+        "cards_total": 44,
+        "card_coverage_pct": 40.9,
+        "lives_with_any": 9,
+        "life_coverage_pct": 22.5,
+        "missing_ids": [
+          "lg_biaogi_open",
+          "lg_shiqing_open",
+          "lg_muxia_open",
+          "lg_zhusha_open",
+          "lg_duanyu_open",
+          "lg_lg_zhusha_fu_shopgirl_0",
+          "lg_lg_zhusha_fu_shopgirl_2_1",
+          "lg_lg_luhui_dan_granny_2_1",
+          "lg_lg_mingtie_noble_lady_0",
+          "lg_lg_mingtie_noble_lady_2_1",
+          "lg_lg_shiqing_painter_0",
+          "lg_lg_shiqing_painter_2_1",
+          "lg_lg_shiqing_painter_3_2",
+          "lg_lg_jiezhi_herb_keeper_0",
+          "lg_lg_jiezhi_herb_keeper_2_1",
+          "lg_lg_duanyu_zongzhu_0",
+          "lg_lg_duanyu_zongzhu_2_1",
+          "lg_lg_biaogi_red_blade_0",
+          "lg_lg_biaogi_red_blade_2_1",
+          "lg_lg_tiepeng_smith_2_1",
+          "lg_lg_zhiye_elder_su_2_1",
+          "lg_lg_muxia_night_walker_0",
+          "lg_lg_muxia_night_walker_2_1",
+          "lg_lg_zhiye_elder_su_3_2",
+          "lg_lg_shaishu_lib_clerk_0",
+          "lg_lg_shaishu_lib_clerk_2_1"
+        ]
+      },
+      "coverage_300": {
+        "cards_seen": 41,
+        "cards_total": 44,
+        "card_coverage_pct": 93.2,
+        "lives_with_any": 64,
+        "life_coverage_pct": 21.3,
+        "missing_ids": [
+          "lg_lg_zhusha_fu_shopgirl_2_1",
+          "lg_lg_jiezhi_herb_keeper_0",
+          "lg_lg_jiezhi_herb_keeper_2_1"
+        ]
+      },
+      "per_card_40": [
+        {
+          "id": "lg_jiezhi_open",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 4,
+          "rate300_pct": 1.3
+        },
+        {
+          "id": "lg_tiepeng_open",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_yusan_open",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_zhiye_open",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 9,
+          "rate300_pct": 3
+        },
+        {
+          "id": "lg_mingtie_open",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_biaogi_open",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 7,
+          "rate300_pct": 2.3
+        },
+        {
+          "id": "lg_shiqing_open",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_muxia_open",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 9,
+          "rate300_pct": 3
+        },
+        {
+          "id": "lg_zhusha_open",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_duanyu_open",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 10,
+          "rate300_pct": 3.3
+        },
+        {
+          "id": "lg_luhui_open",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 9,
+          "rate300_pct": 3
+        },
+        {
+          "id": "lg_shaishu_open",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 8,
+          "rate300_pct": 2.7
+        },
+        {
+          "id": "lg_muchi_open",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 10,
+          "rate300_pct": 3.3
+        },
+        {
+          "id": "lg_fenli_open",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 13,
+          "rate300_pct": 4.3
+        },
+        {
+          "id": "lg_lg_fenli_steward_0",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 7,
+          "rate300_pct": 2.3
+        },
+        {
+          "id": "lg_lg_fenli_steward_2_1",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 5,
+          "rate300_pct": 1.7
+        },
+        {
+          "id": "lg_lg_zhusha_fu_shopgirl_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_zhusha_fu_shopgirl_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 0,
+          "rate300_pct": 0
+        },
+        {
+          "id": "lg_lg_luhui_dan_granny_0",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_luhui_dan_granny_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_muchi_measure_elder_0",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 6,
+          "rate300_pct": 2
+        },
+        {
+          "id": "lg_lg_muchi_measure_elder_2_1",
+          "count40": 2,
+          "rate40_pct": 5,
+          "count300": 4,
+          "rate300_pct": 1.3
+        },
+        {
+          "id": "lg_lg_mingtie_noble_lady_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 4,
+          "rate300_pct": 1.3
+        },
+        {
+          "id": "lg_lg_mingtie_noble_lady_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_shiqing_painter_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_shiqing_painter_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 1,
+          "rate300_pct": 0.3
+        },
+        {
+          "id": "lg_lg_shiqing_painter_3_2",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 1,
+          "rate300_pct": 0.3
+        },
+        {
+          "id": "lg_lg_jiezhi_herb_keeper_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 0,
+          "rate300_pct": 0
+        },
+        {
+          "id": "lg_lg_jiezhi_herb_keeper_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 0,
+          "rate300_pct": 0
+        },
+        {
+          "id": "lg_lg_tiepeng_smith_0",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 6,
+          "rate300_pct": 2
+        },
+        {
+          "id": "lg_lg_zhiye_elder_su_0",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 7,
+          "rate300_pct": 2.3
+        },
+        {
+          "id": "lg_lg_yusan_sweeper_0",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_yusan_sweeper_2_1",
+          "count40": 1,
+          "rate40_pct": 2.5,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_duanyu_zongzhu_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 5,
+          "rate300_pct": 1.7
+        },
+        {
+          "id": "lg_lg_duanyu_zongzhu_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 4,
+          "rate300_pct": 1.3
+        },
+        {
+          "id": "lg_lg_biaogi_red_blade_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 4,
+          "rate300_pct": 1.3
+        },
+        {
+          "id": "lg_lg_biaogi_red_blade_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_tiepeng_smith_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_zhiye_elder_su_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 5,
+          "rate300_pct": 1.7
+        },
+        {
+          "id": "lg_lg_muxia_night_walker_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_muxia_night_walker_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_zhiye_elder_su_3_2",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 3,
+          "rate300_pct": 1
+        },
+        {
+          "id": "lg_lg_shaishu_lib_clerk_0",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 2,
+          "rate300_pct": 0.7
+        },
+        {
+          "id": "lg_lg_shaishu_lib_clerk_2_1",
+          "count40": 0,
+          "rate40_pct": 0,
+          "count300": 1,
+          "rate300_pct": 0.3
+        }
+      ]
+    },
+    {
+      "key": "W7-E5",
+      "label": "W7-E5 核心 12 人 48 张",
+      "source": "data_ledger_ext27.js + data_events_ext16.js",
+      "cards": 48,
+      "matched_unique_ids": 48,
+      "unresolved_expected": 0,
+      "single_card": {
+        "rate40_mean_pct": 49.7,
+        "rate40_min_pct": 7.5,
+        "rate40_max_pct": 100,
+        "rate40_ge60_count": 20,
+        "rate40_ge60_pct": 41.67,
+        "rate300_mean_pct": 48.9,
+        "rate300_min_pct": 5,
+        "rate300_max_pct": 100,
+        "rate300_ge60_count": 20
+      },
+      "batch_coverage_40": {
+        "cards_seen": 48,
+        "cards_total": 48,
+        "card_coverage_pct": 100,
+        "lives_with_any": 40,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "coverage_300": {
+        "cards_seen": 48,
+        "cards_total": 48,
+        "card_coverage_pct": 100,
+        "lives_with_any": 300,
+        "life_coverage_pct": 100,
+        "missing_ids": []
+      },
+      "per_card_40": [
+        {
+          "id": "lg_e5shen_open",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 21,
+          "rate300_pct": 7
+        },
+        {
+          "id": "lg_e5qingwu_open",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 32,
+          "rate300_pct": 10.7
+        },
+        {
+          "id": "lg_e5baitang_open",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 115,
+          "rate300_pct": 38.3
+        },
+        {
+          "id": "lg_e5xiao_open",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 286,
+          "rate300_pct": 95.3
+        },
+        {
+          "id": "lg_e5peiqi_open",
+          "count40": 10,
+          "rate40_pct": 25,
+          "count300": 52,
+          "rate300_pct": 17.3
+        },
+        {
+          "id": "lg_e5zhouyan_open",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 296,
+          "rate300_pct": 98.7
+        },
+        {
+          "id": "lg_e5zhao_open",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_e5jiangyi_open",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 32,
+          "rate300_pct": 10.7
+        },
+        {
+          "id": "lg_e5swordmaid_open",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 46,
+          "rate300_pct": 15.3
+        },
+        {
+          "id": "lg_e5libclerk_open",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 144,
+          "rate300_pct": 48
+        },
+        {
+          "id": "lg_e5zongzhu_open",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 103,
+          "rate300_pct": 34.3
+        },
+        {
+          "id": "lg_e5jiangheng_open",
+          "count40": 15,
+          "rate40_pct": 37.5,
+          "count300": 110,
+          "rate300_pct": 36.7
+        },
+        {
+          "id": "lg_lg_e5zhao_zhao_0",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_lg_e5zhao_zhao_2_1",
+          "count40": 40,
+          "rate40_pct": 100,
+          "count300": 300,
+          "rate300_pct": 100
+        },
+        {
+          "id": "lg_lg_e5zhouyan_zhouyan_0",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 296,
+          "rate300_pct": 98.7
+        },
+        {
+          "id": "lg_lg_e5zhouyan_zhouyan_2_1",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 296,
+          "rate300_pct": 98.7
+        },
+        {
+          "id": "lg_lg_e5jiangheng_herb_keeper_0",
+          "count40": 14,
+          "rate40_pct": 35,
+          "count300": 102,
+          "rate300_pct": 34
+        },
+        {
+          "id": "lg_lg_e5jiangheng_herb_keeper_2_1",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 88,
+          "rate300_pct": 29.3
+        },
+        {
+          "id": "lg_lg_e5qingwu_qingwu_0",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 29,
+          "rate300_pct": 9.7
+        },
+        {
+          "id": "lg_lg_e5shen_shen_0",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 19,
+          "rate300_pct": 6.3
+        },
+        {
+          "id": "lg_lg_e5qingwu_qingwu_2_1",
+          "count40": 4,
+          "rate40_pct": 10,
+          "count300": 26,
+          "rate300_pct": 8.7
+        },
+        {
+          "id": "lg_lg_e5shen_shen_2_1",
+          "count40": 3,
+          "rate40_pct": 7.5,
+          "count300": 15,
+          "rate300_pct": 5
+        },
+        {
+          "id": "lg_lg_e5zongzhu_zongzhu_0",
+          "count40": 13,
+          "rate40_pct": 32.5,
+          "count300": 99,
+          "rate300_pct": 33
+        },
+        {
+          "id": "lg_lg_e5zongzhu_zongzhu_2_1",
+          "count40": 12,
+          "rate40_pct": 30,
+          "count300": 84,
+          "rate300_pct": 28
+        },
+        {
+          "id": "lg_lg_e5baitang_baitang_0",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 113,
+          "rate300_pct": 37.7
+        },
+        {
+          "id": "lg_lg_e5xiao_xiao_0",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 286,
+          "rate300_pct": 95.3
+        },
+        {
+          "id": "lg_lg_e5baitang_baitang_2_1",
+          "count40": 16,
+          "rate40_pct": 40,
+          "count300": 112,
+          "rate300_pct": 37.3
+        },
+        {
+          "id": "lg_lg_e5peiqi_peiqi_0",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 51,
+          "rate300_pct": 17
+        },
+        {
+          "id": "lg_lg_e5jiangyi_jiangyi_0",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 32,
+          "rate300_pct": 10.7
+        },
+        {
+          "id": "lg_lg_e5xiao_xiao_2_1",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 285,
+          "rate300_pct": 95
+        },
+        {
+          "id": "lg_lg_e5peiqi_peiqi_2_1",
+          "count40": 9,
+          "rate40_pct": 22.5,
+          "count300": 49,
+          "rate300_pct": 16.3
+        },
+        {
+          "id": "lg_lg_e5jiangyi_jiangyi_2_1",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 31,
+          "rate300_pct": 10.3
+        },
+        {
+          "id": "lg_lg_e5swordmaid_swordmaid_0",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 45,
+          "rate300_pct": 15
+        },
+        {
+          "id": "lg_lg_e5libclerk_lib_clerk_0",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 143,
+          "rate300_pct": 47.7
+        },
+        {
+          "id": "lg_lg_e5swordmaid_swordmaid_2_1",
+          "count40": 5,
+          "rate40_pct": 12.5,
+          "count300": 39,
+          "rate300_pct": 13
+        },
+        {
+          "id": "lg_lg_e5libclerk_lib_clerk_2_1",
+          "count40": 17,
+          "rate40_pct": 42.5,
+          "count300": 135,
+          "rate300_pct": 45
+        },
+        {
+          "id": "w75_shen",
+          "count40": 30,
+          "rate40_pct": 75,
+          "count300": 216,
+          "rate300_pct": 72
+        },
+        {
+          "id": "w75_qingwu",
+          "count40": 27,
+          "rate40_pct": 67.5,
+          "count300": 211,
+          "rate300_pct": 70.3
+        },
+        {
+          "id": "w75_baitang",
+          "count40": 30,
+          "rate40_pct": 75,
+          "count300": 217,
+          "rate300_pct": 72.3
+        },
+        {
+          "id": "w75_xiao",
+          "count40": 26,
+          "rate40_pct": 65,
+          "count300": 184,
+          "rate300_pct": 61.3
+        },
+        {
+          "id": "w75_peiqi",
+          "count40": 27,
+          "rate40_pct": 67.5,
+          "count300": 226,
+          "rate300_pct": 75.3
+        },
+        {
+          "id": "w75_zhouyan",
+          "count40": 22,
+          "rate40_pct": 55,
+          "count300": 167,
+          "rate300_pct": 55.7
+        },
+        {
+          "id": "w75_zhao",
+          "count40": 38,
+          "rate40_pct": 95,
+          "count300": 286,
+          "rate300_pct": 95.3
+        },
+        {
+          "id": "w75_jiangyi",
+          "count40": 30,
+          "rate40_pct": 75,
+          "count300": 216,
+          "rate300_pct": 72
+        },
+        {
+          "id": "w75_swordmaid",
+          "count40": 29,
+          "rate40_pct": 72.5,
+          "count300": 219,
+          "rate300_pct": 73
+        },
+        {
+          "id": "w75_libclerk",
+          "count40": 25,
+          "rate40_pct": 62.5,
+          "count300": 194,
+          "rate300_pct": 64.7
+        },
+        {
+          "id": "w75_zongzhu",
+          "count40": 28,
+          "rate40_pct": 70,
+          "count300": 181,
+          "rate300_pct": 60.3
+        },
+        {
+          "id": "w75_jiangheng",
+          "count40": 32,
+          "rate40_pct": 80,
+          "count300": 208,
+          "rate300_pct": 69.3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+{
+  "generatedAt": "2026-12-19T05:26:29+0800",
+  "packageRoot": "/tmp/gate-pkg/lingxu-1.0.0-rc2-playable",
+  "server": {
+    "cmd": "python3 start.py --no-open --port 4177",
+    "base": "http://127.0.0.1:4177"
+  },
+  "viewports": {
+    "1440": {
+      "size": [
+        1440,
+        900
+      ],
+      "walk": {
+        "viewport": "1440x900",
+        "steps": {
+          "title": {
+            "footer": "v1.0.0-rc.1 · 存档只留本机",
+            "versionOk": true,
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/01-title-footer-1440.png",
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 404 (File not found)",
+              "Failed to load resource: the server responded with a status of 404 (File not found)"
+            ],
+            "badResponses": [
+              {
+                "status": 404,
+                "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+              },
+              {
+                "status": 404,
+                "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+              }
+            ]
+          },
+          "identity": {
+            "msAfterClick": 14077,
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/02-first-run-1440.png"
+          },
+          "first_card": {
+            "msFromTitleClick": 14611,
+            "secondsFromTitleClick": 14.61,
+            "within30s": true,
+            "title": "你从哪儿来",
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/03-first-card-1440.png"
+          },
+          "fate_flip": {
+            "visible": true,
+            "cards": [
+              "命 缘 福缘深厚 推荐 首世推荐",
+              "运 慧 早慧",
+              "劫 修 苦修者"
+            ],
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/04-fate-flip-1440.png"
+          },
+          "first_run_next": {
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "text": "第 一 笔 · 已 落 你从哪儿来，已经写进命簿了。 下一步只做一件事：去宗门广场，把手按在测灵石上。 去广场 · 测灵根 测出的灵根，决定你往后能走哪条路"
+          },
+          "map": {
+            "reached": true,
+            "scene": "",
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            }
+          },
+          "annual_cards": {
+            "open": true,
+            "cardCount": 3,
+            "title": "今年怎么过",
+            "cards": [
+              "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+              "二 营生 营生 · 替宗门跑腿 替宗门做事、接些差事，换灵石与材料。 · 3 种做法 收益 道行 +8 · 灵石 +6 风险 若道行封顶只算空忙；不伤身 耗时 耗 1 年 · 寿元 -1 年 点选",
+              "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年 点选"
+            ],
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/05-annual-cards-1440.png"
+          },
+          "annual_confirm": {
+            "open": true,
+            "text": "第 17 年 · 年度行动 2.0 · 确认 这一年会失去什么 历练 游历 · 四处走走 · 见闻 失了 寿元 -1 年（第 17 年 → 第 18 年；余寿 61 → 60） 光阴 这一年只做这一件事，别的行动都要往后推 换来的 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 仍要担的 路活少给；不伤身、不致死 再想想 · 返回三张卡 换一种做法",
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/05b-annual-confirm-1440.png"
+          },
+          "first_ledger": {
+            "found": true,
+            "title": "铜匠铺的焊炭",
+            "age": "二十七岁",
+            "opts": [
+              "1 拿两块灵石去铜匠铺取回 道行 +9 · 赵阈 亲疏 +12",
+              "2 帮他把镇纸挪到下一张纸 道行 +7 · 赵阈 亲疏 +10",
+              "3 说补角太贵，先压着断砖 赵阈 亲疏 −2"
+            ],
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/06-first-ledger-1440.png"
+          },
+          "ledger_panel": {
+            "open": true,
+            "title": "因果\n欠、恩、仇、约——到了日子，人和事自己会来",
+            "text": "因果 欠、恩、仇、约——到了日子，人和事自己会来 新手指引 · 因果账 × 账上每条都写着哪年到期：点「了结」拿问心，点「缓几年」往后推，点「推掉」业 +1、问心 −2%。到期后还有 12 年宽限。 账上还挂着 2 条，其中 1 条已经到期；这一世了结 1 条。到期的那几条，会先找上你。 账本问心：+1%（已计入渡劫率） · 清账 1 笔 每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉；普通账还能转（转成别类 / 转给别人）、托人代还（信得过的人：同行者或亲疏 ≥ 30）、以命抵（折寿：",
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/07-ledger-panel-1440.png"
+          },
+          "ledger_probe_log": [
+            {
+              "step": 2,
+              "title": "你要往哪边用力",
+              "age": "十八岁",
+              "isLedger": false
+            },
+            {
+              "step": 4,
+              "title": "卷刃",
+              "age": "十九岁",
+              "isLedger": false
+            },
+            {
+              "step": 5,
+              "title": "陈执事的算盘",
+              "age": "二十岁",
+              "isLedger": false
+            },
+            {
+              "step": 7,
+              "title": "剑鞘里的沙",
+              "age": "二十一岁",
+              "isLedger": false
+            },
+            {
+              "step": 8,
+              "title": "他记着",
+              "age": "二十二岁",
+              "isLedger": false
+            },
+            {
+              "step": 10,
+              "title": "门在雾里",
+              "age": "二十三岁",
+              "isLedger": false
+            },
+            {
+              "step": 11,
+              "title": "缺角的铜镇纸",
+              "age": "二十四岁",
+              "isLedger": false
+            },
+            {
+              "step": 13,
+              "title": "这一世，谁与你有关",
+              "age": "二十五岁",
+              "isLedger": false
+            },
+            {
+              "step": 14,
+              "title": "山雨",
+              "age": "二十五岁",
+              "isLedger": false
+            },
+            {
+              "step": 16,
+              "title": "铜匠铺的焊炭",
+              "age": "二十七岁",
+              "isLedger": true
+            }
+          ],
+          "ending": {
+            "exists": true,
+            "chapterKey": "stele",
+            "hasInscription": true,
+            "hasVerdict": true,
+            "hasScene": true,
+            "hasLegacy": true,
+            "hasEcho": true,
+            "hasShare": true,
+            "title": "大限 · 碑",
+            "overflowX": false,
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflow": {
+              "scrollW": 1440,
+              "innerW": 1440,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/08-ending-page-1440.png",
+            "chapterShot": "/workspace/lingxu/docs/review/w7/GATE/shots/08b-ending-chapter-1440.png"
+          }
+        },
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "badResponses": [
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/cg/s01_gate.webp?v=14"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/n61.webp"
+            }
+          ],
+          "externalRequests": []
+        }
+      },
+      "breakthrough": {
+        "viewport": "1440x900",
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [],
+          "badResponses": [],
+          "externalRequests": []
+        },
+        "breakthrough": {
+          "opened": true,
+          "overlay": {
+            "cls": "bc-motif-dawn on omen-on impact-on",
+            "realm": "zhuji",
+            "motif": "dawn",
+            "mode": "steady",
+            "title": "筑基",
+            "omen": "天 地 异 象 · 云开见山，晨光落阶",
+            "line": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+            "inscription": "灵墟 · 岁在30 · 筑基初成 筑基",
+            "seal": "筑基",
+            "skipVisible": true
+          },
+          "overflow": {
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflow": false
+          },
+          "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/09-breakthrough-cine-1440.png",
+          "closed": true
+        }
+      },
+      "codex": {
+        "viewport": "1440x900",
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [],
+          "badResponses": [],
+          "externalRequests": []
+        },
+        "codex": {
+          "title": "百册 · 跨世图鉴 第 2 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+          "pbars": [
+            "旧册 13 / 244 · 去重 12 / 190",
+            "新玩法 8 / 73 · 独立计数"
+          ],
+          "total": "口径：旧册明细 244 项；去重 190 项（众生 / 知己 / 生死之交共用 27 人，只计一次；其余分类按条目计）。新玩法 73 项单列，不并入旧册、不计前世余泽与门后。",
+          "groups": [
+            "旧册 · 十类 244 项 · 去重 190",
+            "新玩法 · 六类 73 项 · G-02 斗法 / G-03 丹符 / G-04 后山",
+            "结局 · 十二类 G-07 · 与旧册「结局」同一组 12 项 · 已见 1 / 12",
+            "命格 · 十四项单列 G-05 · 已见 0 / 14 · 不计入旧册 244 / 去重 190"
+          ],
+          "sections": [
+            {
+              "sec": "people",
+              "label": "众生",
+              "count": "3 / 27"
+            },
+            {
+              "sec": "close",
+              "label": "知己",
+              "count": "1 / 27"
+            },
+            {
+              "sec": "sworn",
+              "label": "生死之交",
+              "count": "0 / 27"
+            },
+            {
+              "sec": "beasts",
+              "label": "百妖",
+              "count": "2 / 10"
+            },
+            {
+              "sec": "recipes",
+              "label": "方术",
+              "count": "2 / 36"
+            },
+            {
+              "sec": "adv",
+              "label": "残页",
+              "count": "0 / 5"
+            },
+            {
+              "sec": "paths",
+              "label": "道途",
+              "count": "2 / 4"
+            },
+            {
+              "sec": "mounts",
+              "label": "坐骑",
+              "count": "0 / 3"
+            },
+            {
+              "sec": "endings",
+              "label": "结局",
+              "count": "1 / 12"
+            },
+            {
+              "sec": "minds",
+              "label": "心事",
+              "count": "2 / 93"
+            },
+            {
+              "sec": "duel",
+              "label": "斗法对手",
+              "count": "2 / 16"
+            },
+            {
+              "sec": "g3_recipe",
+              "label": "丹符方",
+              "count": "2 / 16"
+            },
+            {
+              "sec": "g3_product",
+              "label": "丹符产物",
+              "count": "1 / 16"
+            },
+            {
+              "sec": "scenery",
+              "label": "后山观景",
+              "count": "1 / 20"
+            },
+            {
+              "sec": "relics",
+              "label": "后山信物",
+              "count": "1 / 4"
+            },
+            {
+              "sec": "treasure",
+              "label": "后山宝匣",
+              "count": "1 / 1"
+            },
+            {
+              "sec": "fates",
+              "label": "命格",
+              "count": "0 / 14"
+            }
+          ],
+          "overflowX": false,
+          "scrollW": 1440,
+          "innerW": 1440,
+          "overflow": {
+            "scrollW": 1440,
+            "innerW": 1440,
+            "overflow": false
+          },
+          "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/10-codex-1440.png",
+          "groupsShot": "/workspace/lingxu/docs/review/w7/GATE/shots/10b-codex-groups-1440.png"
+        }
+      }
+    },
+    "390": {
+      "size": [
+        390,
+        844
+      ],
+      "walk": {
+        "viewport": "390x844",
+        "steps": {
+          "title": {
+            "footer": "v1.0.0-rc.1 · 存档只留本机",
+            "versionOk": true,
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/01-title-footer-390.png",
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 404 (File not found)",
+              "Failed to load resource: the server responded with a status of 404 (File not found)"
+            ],
+            "badResponses": [
+              {
+                "status": 404,
+                "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+              },
+              {
+                "status": 404,
+                "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+              }
+            ]
+          },
+          "identity": {
+            "msAfterClick": 14226,
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/02-first-run-390.png"
+          },
+          "first_card": {
+            "msFromTitleClick": 14624,
+            "secondsFromTitleClick": 14.62,
+            "within30s": true,
+            "title": "你从哪儿来",
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/03-first-card-390.png"
+          },
+          "fate_flip": {
+            "visible": true,
+            "cards": [
+              "命 缘 福缘深厚 推荐 首世推荐",
+              "运 丹 丹心",
+              "劫 煞 天煞孤星"
+            ],
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/04-fate-flip-390.png"
+          },
+          "first_run_next": {
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "text": "第 一 笔 · 已 落 你从哪儿来，已经写进命簿了。 下一步只做一件事：去宗门广场，把手按在测灵石上。 去广场 · 测灵根 测出的灵根，决定你往后能走哪条路"
+          },
+          "map": {
+            "reached": true,
+            "scene": "",
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            }
+          },
+          "annual_cards": {
+            "open": true,
+            "cardCount": 3,
+            "title": "今年怎么过",
+            "cards": [
+              "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年",
+              "二 营生 营生 · 替宗门跑腿 替宗门做事、接些差事，换灵石与材料。 · 3 种做法 收益 道行 +8 · 灵石 +6 风险 若道行封顶只算空忙；不伤身 耗时 耗 1 年 · 寿元 -1 年",
+              "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年"
+            ],
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/05-annual-cards-390.png"
+          },
+          "annual_confirm": {
+            "open": true,
+            "text": "第 17 年 · 年度行动 2.0 · 确认 这一年会失去什么 历练 游历 · 四处走走 · 见闻 失了 寿元 -1 年（第 17 年 → 第 18 年；余寿 67 → 66） 光阴 这一年只做这一件事，别的行动都要往后推 换来的 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 仍要担的 路活少给；不伤身、不致死 再想想 · 返回三张卡 换一种做法",
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/05b-annual-confirm-390.png"
+          },
+          "first_ledger": {
+            "found": true,
+            "title": "铜匠铺的焊炭",
+            "age": "二十八岁",
+            "opts": [
+              "1 拿两块灵石去铜匠铺取回 道行 +8 · 赵阈 亲疏 +12",
+              "2 帮他把镇纸挪到下一张纸 道行 +6 · 赵阈 亲疏 +10",
+              "3 说补角太贵，先压着断砖 赵阈 亲疏 −2"
+            ],
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/06-first-ledger-390.png"
+          },
+          "ledger_panel": {
+            "open": true,
+            "title": "因果\n欠、恩、仇、约——到了日子，人和事自己会来",
+            "text": "因果 欠、恩、仇、约——到了日子，人和事自己会来 新手指引 · 因果账 × 账上每条都写着哪年到期：点「了结」拿问心，点「缓几年」往后推，点「推掉」业 +1、问心 −2%。到期后还有 12 年宽限。 账上还挂着 2 条，其中 1 条已经到期；这一世了结 1 条。到期的那几条，会先找上你。 账本问心：+1%（已计入渡劫率） · 清账 1 笔 每条账下面都能动手：了结（按类给价/收获）· 以物抵 · 缓几年 · 推掉；普通账还能转（转成别类 / 转给别人）、托人代还（信得过的人：同行者或亲疏 ≥ 30）、以命抵（折寿：",
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/07-ledger-panel-390.png"
+          },
+          "ledger_probe_log": [
+            {
+              "step": 5,
+              "title": "陈执事的算盘",
+              "age": "二十岁",
+              "isLedger": false
+            },
+            {
+              "step": 7,
+              "title": "剑鞘里的沙",
+              "age": "二十一岁",
+              "isLedger": false
+            },
+            {
+              "step": 8,
+              "title": "又梦见",
+              "age": "二十二岁",
+              "isLedger": false
+            },
+            {
+              "step": 10,
+              "title": "门在雾里",
+              "age": "二十三岁",
+              "isLedger": false
+            },
+            {
+              "step": 11,
+              "title": "缺角的铜镇纸",
+              "age": "二十四岁",
+              "isLedger": false
+            },
+            {
+              "step": 13,
+              "title": "这一世，谁与你有关",
+              "age": "二十五岁",
+              "isLedger": false
+            },
+            {
+              "step": 14,
+              "title": "一条不会叫的狗",
+              "age": "二十五岁",
+              "isLedger": false
+            },
+            {
+              "step": 16,
+              "title": "同一年进山的人",
+              "age": "二十六岁",
+              "isLedger": false
+            },
+            {
+              "step": 17,
+              "title": "山后那条白线",
+              "age": "二十六岁",
+              "isLedger": false
+            },
+            {
+              "step": 19,
+              "title": "铜匠铺的焊炭",
+              "age": "二十八岁",
+              "isLedger": true
+            }
+          ],
+          "ending": {
+            "exists": true,
+            "chapterKey": "stele",
+            "hasInscription": true,
+            "hasVerdict": true,
+            "hasScene": true,
+            "hasLegacy": true,
+            "hasEcho": true,
+            "hasShare": true,
+            "title": "大限 · 碑",
+            "overflowX": false,
+            "scrollW": 390,
+            "innerW": 390,
+            "overflow": {
+              "scrollW": 390,
+              "innerW": 390,
+              "overflow": false
+            },
+            "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/08-ending-page-390.png",
+            "chapterShot": "/workspace/lingxu/docs/review/w7/GATE/shots/08b-ending-chapter-390.png"
+          }
+        },
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "badResponses": [
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/video/intro-a-poster.jpg"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/cg/s01_gate.webp?v=14"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/cg/w7-e5-zhao.webp?v=14"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            },
+            {
+              "status": 404,
+              "url": "http://127.0.0.1:4177/assets/npc/d_01.png"
+            }
+          ],
+          "externalRequests": []
+        }
+      },
+      "breakthrough": {
+        "viewport": "390x844",
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [],
+          "badResponses": [],
+          "externalRequests": []
+        },
+        "breakthrough": {
+          "opened": true,
+          "overlay": {
+            "cls": "bc-motif-dawn on omen-on impact-on",
+            "realm": "zhuji",
+            "motif": "dawn",
+            "mode": "steady",
+            "title": "筑基",
+            "omen": "天 地 异 象 · 云开见山，晨光落阶",
+            "line": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+            "inscription": "灵墟 · 岁在30 · 筑基初成 筑基",
+            "seal": "筑基",
+            "skipVisible": true
+          },
+          "overflow": {
+            "scrollW": 390,
+            "innerW": 390,
+            "overflow": false
+          },
+          "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/09-breakthrough-cine-390.png",
+          "closed": true
+        }
+      },
+      "codex": {
+        "viewport": "390x844",
+        "errors": {
+          "pageErrors": [],
+          "consoleErrors": [],
+          "consoleErrorsAll": [],
+          "badResponses": [],
+          "externalRequests": []
+        },
+        "codex": {
+          "title": "百册 · 跨世图鉴 第 2 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+          "pbars": [
+            "旧册 13 / 244 · 去重 12 / 190",
+            "新玩法 8 / 73 · 独立计数"
+          ],
+          "total": "口径：旧册明细 244 项；去重 190 项（众生 / 知己 / 生死之交共用 27 人，只计一次；其余分类按条目计）。新玩法 73 项单列，不并入旧册、不计前世余泽与门后。",
+          "groups": [
+            "旧册 · 十类 244 项 · 去重 190",
+            "新玩法 · 六类 73 项 · G-02 斗法 / G-03 丹符 / G-04 后山",
+            "结局 · 十二类 G-07 · 与旧册「结局」同一组 12 项 · 已见 1 / 12",
+            "命格 · 十四项单列 G-05 · 已见 0 / 14 · 不计入旧册 244 / 去重 190"
+          ],
+          "sections": [
+            {
+              "sec": "people",
+              "label": "众生",
+              "count": "3 / 27"
+            },
+            {
+              "sec": "close",
+              "label": "知己",
+              "count": "1 / 27"
+            },
+            {
+              "sec": "sworn",
+              "label": "生死之交",
+              "count": "0 / 27"
+            },
+            {
+              "sec": "beasts",
+              "label": "百妖",
+              "count": "2 / 10"
+            },
+            {
+              "sec": "recipes",
+              "label": "方术",
+              "count": "2 / 36"
+            },
+            {
+              "sec": "adv",
+              "label": "残页",
+              "count": "0 / 5"
+            },
+            {
+              "sec": "paths",
+              "label": "道途",
+              "count": "2 / 4"
+            },
+            {
+              "sec": "mounts",
+              "label": "坐骑",
+              "count": "0 / 3"
+            },
+            {
+              "sec": "endings",
+              "label": "结局",
+              "count": "1 / 12"
+            },
+            {
+              "sec": "minds",
+              "label": "心事",
+              "count": "2 / 93"
+            },
+            {
+              "sec": "duel",
+              "label": "斗法对手",
+              "count": "2 / 16"
+            },
+            {
+              "sec": "g3_recipe",
+              "label": "丹符方",
+              "count": "2 / 16"
+            },
+            {
+              "sec": "g3_product",
+              "label": "丹符产物",
+              "count": "1 / 16"
+            },
+            {
+              "sec": "scenery",
+              "label": "后山观景",
+              "count": "1 / 20"
+            },
+            {
+              "sec": "relics",
+              "label": "后山信物",
+              "count": "1 / 4"
+            },
+            {
+              "sec": "treasure",
+              "label": "后山宝匣",
+              "count": "1 / 1"
+            },
+            {
+              "sec": "fates",
+              "label": "命格",
+              "count": "0 / 14"
+            }
+          ],
+          "overflowX": false,
+          "scrollW": 390,
+          "innerW": 390,
+          "overflow": {
+            "scrollW": 390,
+            "innerW": 390,
+            "overflow": false
+          },
+          "shot": "/workspace/lingxu/docs/review/w7/GATE/shots/10-codex-390.png",
+          "groupsShot": "/workspace/lingxu/docs/review/w7/GATE/shots/10b-codex-groups-390.png"
+        }
+      }
+    }
+  },
+  "checks": {
+    "1440.footer_version": true,
+    "1440.first_card_30s": true,
+    "1440.no_walk_page_errors": true,
+    "1440.no_walk_h_overflow": true,
+    "1440.fate_flip": true,
+    "1440.annual_cards": true,
+    "1440.first_ledger": true,
+    "1440.ending_chapter": true,
+    "1440.breakthrough": true,
+    "1440.codex_numbers_244_190_73": true,
+    "1440.codex_no_317_263_331_277": true,
+    "1440.codex_no_errors": true,
+    "1440.codex_no_overflow": true,
+    "390.footer_version": true,
+    "390.first_card_30s": true,
+    "390.no_walk_page_errors": true,
+    "390.no_walk_h_overflow": true,
+    "390.fate_flip": true,
+    "390.annual_cards": true,
+    "390.first_ledger": true,
+    "390.ending_chapter": true,
+    "390.breakthrough": true,
+    "390.codex_numbers_244_190_73": true,
+    "390.codex_no_317_263_331_277": true,
+    "390.codex_no_errors": true,
+    "390.codex_no_overflow": true
+  },
+  "result": "PASS"
+}

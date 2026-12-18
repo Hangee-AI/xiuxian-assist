@@ -1,0 +1,1162 @@
+{
+  "package": "lingxu-1.0.0-rc2-playable.zip",
+  "top_level": "lingxu-1.0.0-rc2-playable",
+  "file_count": 230,
+  "uncompressed_bytes": 29186000,
+  "source_commit": "746dfc62f9389c81746b8a730dacdd4da16f9138",
+  "source_branch": "lingxu/integration",
+  "source_version": "1.0.0-rc.1",
+  "generated_at": "2026-12-19T05:26:59+08:00",
+  "files": [
+    {
+      "path": "lingxu-1.0.0-rc2-playable/feedback-template.csv",
+      "bytes": 547,
+      "sha256": "65df6f5244089c4a9c472ddf298707d852518fdef836f20938f52df601a77884"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/backhill.html",
+      "bytes": 61158,
+      "sha256": "8a1114d03e365955b26853fc32483abf3cd459aac973c0ad6dfd275bf2985f8e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/src/abyss/outerReward.js",
+      "bytes": 311,
+      "sha256": "c0f23db78e2890179425c2fdbd2cd58de33e279aa0222012f5a740493aed4d9c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/dungeon.html",
+      "bytes": 1472953,
+      "sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/index.html",
+      "bytes": 33380,
+      "sha256": "e72b3593a0c3b28f7417a6bcfeb114fdf1580aabff9e2b80ec394d4b25573bed"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/yujian.html",
+      "bytes": 50210,
+      "sha256": "29afeb52f3b8d855a91a746d71445c24a6593ba79990b550372d7778cc884f01"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/abyss.html",
+      "bytes": 43526,
+      "sha256": "b9d95fa7fd02b278117e3a08f1598e4aca02536b24577aaf6eda8ba8e55bb880"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-KOFV3FZD.js",
+      "bytes": 71036,
+      "sha256": "79982c1e85e9b509884a2e284734711d2be40ba981beb0ef0a28ff461cd45063"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-FMPLDUQ5.js",
+      "bytes": 476,
+      "sha256": "ebba45ba54f5cbfbf3e055a27a947b656d9ee3599e19a50050111ad1a9a95fbc"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-UWFI2BLS.js",
+      "bytes": 2559,
+      "sha256": "507204838bb4efc4ea4f16e82aa7efa4a444e833ca8002284703722d330755d9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-DHG37K6L.js",
+      "bytes": 15293,
+      "sha256": "51a4f53872b5136c89374d3fd2f4ebb2d02ac16dc8f0bd918d82f34b0ba0176e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-D744GVGT.js",
+      "bytes": 47826,
+      "sha256": "36430fbcd68599a0051ee29ce33ad6b77f0dc65fa5f0c19b9b5b152bc6dd3ccf"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-HB2UMKL7.js",
+      "bytes": 2229792,
+      "sha256": "0247baec0730b7e3750ab47f9f2332a0a0f378ac651eacfb26f1393060ebca7e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-P52XLPVZ.js",
+      "bytes": 3867,
+      "sha256": "5eec3fb2e0c72c0f56f8debf110af757e5a52c026809757b215a2f772a11cf47"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-H7OVUBXZ.js",
+      "bytes": 7542,
+      "sha256": "f108b9d713a62a019fb32802422dd4c0f9344dbbb1b22e6081fb661476bf1eca"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-DOPJZSJA.js",
+      "bytes": 11949,
+      "sha256": "e5f2cd2fee40137d0a6c9c12e411f7461ee5b0bba78ca5e464ee4b1d550bdd43"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-5Y6ZQNXM.js",
+      "bytes": 59722,
+      "sha256": "5daf1bad5f0b49fa02ab924e1737944ffc03db3fd2b13e709d413f29969c6481"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-CPQGRCOT.js",
+      "bytes": 706034,
+      "sha256": "32925c1db1e4c16e77ca5d507d739125d18ca895751be369c260d61d6d6c5f67"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-PUQRAPUK.js",
+      "bytes": 527,
+      "sha256": "d1ce66034ba84f643551692ee2a571affa65930327d68527c724d498d0391be4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-CQMZA4ZY.js",
+      "bytes": 475,
+      "sha256": "5205300063567c73bd8177f16a9c30cae7edde19641f80b4ea18338c62690260"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-U5IOYRG6.js",
+      "bytes": 22534,
+      "sha256": "238e37fca5f1a04eec48f84a80bce595ff3b23c5d014fb64a1f5bdeaf99f73ec"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/chunks/chunk-4LI2GMBP.js",
+      "bytes": 59281,
+      "sha256": "c40c77f3919dc8a69e401221161c413add999be3a62d0d486feb870d834ad136"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/sw.js",
+      "bytes": 7895,
+      "sha256": "7d701bb7adabb9c26abdfa509494ca3232d763eff1150844d3992c0e6fbe4525"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/scenes.html",
+      "bytes": 338600,
+      "sha256": "91ce3313deb775b4b35385b565be95434dfea9f039f4730116132bdc932508e2"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/secret-realm.html",
+      "bytes": 24886,
+      "sha256": "470f1a52315ba7d0b7e6ca46e6f479be5b8ea09a6fdf776951a03eb0604a9850"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/panorama.html",
+      "bytes": 50267,
+      "sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/scenes-mobile-fix.css",
+      "bytes": 10584,
+      "sha256": "a6e0407a8a5e6f6eff92cc230dba5e4e005acafd848ecfd6185e183519697154"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/pfx-lite.js",
+      "bytes": 1143335,
+      "sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/backhill.js",
+      "bytes": 240475,
+      "sha256": "f8545bcd4d342817ca6a0072fe7b7c8aaad2c049bdaf2efb522998d31412bf95"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/petal2d.js",
+      "bytes": 75575,
+      "sha256": "87bf836832c7f36ae30126561688d0d5e2d4c47b0e5f10d6d109085802eaeb58"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/fonts/NotoSerifSC-subset.woff2",
+      "bytes": 1497964,
+      "sha256": "6f4494c4f9677e8a1ce4370ab0f350be530b33071314b99d56fc1ed8ae6e8761"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/fonts/LICENSE-NotoSerifSC.txt",
+      "bytes": 4350,
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/textures/paper.jpg",
+      "bytes": 44483,
+      "sha256": "513903a8925e105486da378af20ba898e7c9e43220f6cc3b035a028ec5e41f41"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/textures/cloud.jpg",
+      "bytes": 55650,
+      "sha256": "2d408f8773ab22397fba5617cd2e74ad6bbced7ca07957d598306548e36c2d91"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/index-B-9Cjs8w.css",
+      "bytes": 56124,
+      "sha256": "5022581ea2847d56175522cece6489e46377c5646c1914d468e91ea692fdc498"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/bgm/bgm-gate-01.ogg",
+      "bytes": 816827,
+      "sha256": "328e6633f75579d94f19260434f5a32a1984c680269db7f36c1d3151fd4c15c3"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "bytes": 997902,
+      "sha256": "84daf43d5b035ea008710e387c0c8d6fcfe47cd6e05541ba753f5d79966d4eb0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/bgm/bgm-main-01.ogg",
+      "bytes": 888608,
+      "sha256": "ef131aa4fceb34b909c04d529e25eacfdf3df672e7289f13ffb9ade50d73ec18"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/bgm/theme-title-01.ogg",
+      "bytes": 644295,
+      "sha256": "15cc9a24a8a208f4083e7a809f1cb8cea0cc3c5573f9d6e4b9b257b46ed6320e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/bgm/bgm-backhill-01.ogg",
+      "bytes": 836388,
+      "sha256": "93a27ce9d6741432e79f88db8d5005ab7d761ef9fd706f2c2dfc324c958cdd5f"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-break-fail.ogg",
+      "bytes": 8383,
+      "sha256": "b17799965f9dc3f14a1c392ef82e2e7a1038297567749b42b729f65fce37aa02"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-echo.ogg",
+      "bytes": 11678,
+      "sha256": "79e95eccf5ab9293942ebe74def72d07a4901478ec1c3cb98e092660e02aa397"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-ending-bell.ogg",
+      "bytes": 12299,
+      "sha256": "7e7c5b26dd88b1c868c2e85703b27fd32e78e5638a5db1e2b4f08f5453f48876"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-slash.ogg",
+      "bytes": 9031,
+      "sha256": "6e0c1b67d2ab0b0f507ef96c88454296f377ab3302c2282c05409f0b72c84203"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-sword-ring.ogg",
+      "bytes": 13136,
+      "sha256": "b1b27e4d16a19a8de3c147e8ea818b922ea67b2717794709ca3f9d1c9b9e57c9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-rain.ogg",
+      "bytes": 16304,
+      "sha256": "8b802e29cdf065bbff02529ef948f8917ef1d6525280b0c7e2c473abce7ac4d8"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-insight.ogg",
+      "bytes": 11190,
+      "sha256": "82f17e00aa265ea441e9ef589b80e4221f95287c04b2ee10ce807af1b3a90f90"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-codex-open.ogg",
+      "bytes": 10811,
+      "sha256": "9575cdfd23bfd4a68349e8d239931f1491632e0bd4349c3110351b31c58a6463"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-card-flip.ogg",
+      "bytes": 7229,
+      "sha256": "f7421698c46e1237810edfb822fda3111555486ebd1f308e3dd4b51a93167a2a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "bytes": 9023,
+      "sha256": "97dffadfd270533528fa5d5672b64bfeb8e882630e90e769708cea763ca325ce"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-allsword.ogg",
+      "bytes": 16536,
+      "sha256": "0766758c53f232989d8be7d2ba2dd53a28168c6a5c59e9c561e3bf51b7862e06"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-break-ok.ogg",
+      "bytes": 14395,
+      "sha256": "7979d37420bd00e81c5a8c851cf3e98046ad2df6cc744f3b923ad5d8dd2e535c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-brush-write.ogg",
+      "bytes": 8436,
+      "sha256": "950bd5906fb93cc97a0ad5383c229a19d1e336e12cf0654cc04d681dd4b5e279"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-fail.ogg",
+      "bytes": 7282,
+      "sha256": "9ca5d34a058b916fb4fc142def37ce4dbfa636eb7bb04960fe5ec42819b443c0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-break.ogg",
+      "bytes": 9066,
+      "sha256": "b2e7c4b27655357d007c9afcf55255de9981f3f7621797ad629087b8868aedf4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-btn-click.ogg",
+      "bytes": 6645,
+      "sha256": "5c94d6e7682a3f04761a2ed5b0d16ebff21fa56a10d9815bdc2021535365bdaf"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-thunder.ogg",
+      "bytes": 11998,
+      "sha256": "071d8ccd3b3e25ffd7a797175ba86d9a5df8b920fadaca6dda620e14d7dd5510"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "bytes": 6113,
+      "sha256": "3baa66e852e37b6048d5c5c42607671b02b6bc2a1b0e3864e439ac2fe251eae4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-talk-tick.ogg",
+      "bytes": 5669,
+      "sha256": "bb26dddb6e1656cff54a87081daa2f1f89cffb3746b12a77dcf6623638b4a536"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-paper-page.ogg",
+      "bytes": 8564,
+      "sha256": "05c010ad14565e12c49f10f46ab149a46704f21d7dd8b0aebf3cfd57284b922c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-seal.ogg",
+      "bytes": 12221,
+      "sha256": "0312acaa614071f927a644a3d33eb3e3cf19e8b143a31801e573abdc81be3943"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-nine.ogg",
+      "bytes": 7856,
+      "sha256": "0f7577e5ba07e83c67a980b7ba3144622268bb4ebd24b857f0b359ee8e12a958"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/chest_open.mp3",
+      "bytes": 31077,
+      "sha256": "baa1d592417834d8c986ffd85cda7d694ffb11bab8c133c5ca123fc93ddc705a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "bytes": 11785,
+      "sha256": "83cdf7c7ea3aa335792daa3b2a9623fabe5f63cfe3f57aaaaf6d08f44aa999e1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/voice/sfx/sfx-yj-pickup.ogg",
+      "bytes": 8701,
+      "sha256": "ad14ea001913e8c6a9c01f736faf60cfbee2c6f29d31fb512381eeafddbccacb"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e27.webp",
+      "bytes": 157716,
+      "sha256": "e96e9b9d1c08d8e1496077213cfc3cc62bbb75f75e2596941d4434384b1d56ce"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e15.webp",
+      "bytes": 158158,
+      "sha256": "a3669dfa47fdf24d4d479ea1ce2c474cb61eb82a89893cb18a5689c95a73129a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e5.webp",
+      "bytes": 158460,
+      "sha256": "2c6cf412c578def36fa60649059f2ac8bd113be1228d9c726e1ee587ef2e1ad6"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e28.webp",
+      "bytes": 157958,
+      "sha256": "19ffcc2b5b0d5dc3acb071c215ce2607fe222f5c8d8fb0735c7e3882fc3134ac"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e17.webp",
+      "bytes": 154816,
+      "sha256": "817c161b3308f9af50a294f51c9931ea05d5ed3d77d9c6fad34446b0853a64e9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e18.webp",
+      "bytes": 158652,
+      "sha256": "82c752c37a8e225707471fee8374a3ca082da6bc1b6502fd78693858610d1b05"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e24.webp",
+      "bytes": 157584,
+      "sha256": "ecc4877b14443d7fbbb1a64f36f4f15d226384a02b92683e3cf250428f0e6cf4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e22.webp",
+      "bytes": 157118,
+      "sha256": "7fd6079a1e86ad41506d1a54f306aab8d19dcd5bf7e56228539899948303dc7c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e20.webp",
+      "bytes": 157036,
+      "sha256": "bf487cb88b0f498c869997c299585291c2f84334aaa208ec00b7b603180ea4f2"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e19.webp",
+      "bytes": 157688,
+      "sha256": "e783bb9b2aaba2226aa34a7178fc1f8a3211a92153fb63ceb4deef14bc048ec7"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e26.webp",
+      "bytes": 158596,
+      "sha256": "1f3c4d78032c22102b9c9e4e0ff6e6cca4450dd34b942c8786d7da695bcc33f3"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e30.webp",
+      "bytes": 158240,
+      "sha256": "435ae0d6abcb997aad2a850f5ef3be798a0f73e4e4e5d8bf509f9b1fb21a4472"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e29.webp",
+      "bytes": 157682,
+      "sha256": "5b85acb5dfa1289889e3c7a96d2199e5814375ee99fd4f9ea2ba96e2a6f0b074"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e10.webp",
+      "bytes": 157316,
+      "sha256": "2a3c409bfd5554a9dc74e6631b4bba1a9c93a160689bedb8a7fae3618b111ea0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e21.webp",
+      "bytes": 154906,
+      "sha256": "ba01446dee606509b5ec0a28340b3ec8b1f93c6bafbd47c57fe89dd4c4c9a1c0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e3.webp",
+      "bytes": 156470,
+      "sha256": "f3d07426fa9757662982d7603651b10deaa3984e895a6866018762d31fee69e6"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e1.webp",
+      "bytes": 158226,
+      "sha256": "628e70fc5d9a6151c02cba9af697ff317877c545d350999fbc041a98aef1e771"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e7.webp",
+      "bytes": 159298,
+      "sha256": "287e585c297eb9bd7330e63cafc78c084b9b379d3f37440305205f40cefe9a5b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e9.webp",
+      "bytes": 159636,
+      "sha256": "4e13678a93677e91d8e91727f4dcf7b9c67ad0ffa9ac49fcb42222886b615537"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e2.webp",
+      "bytes": 159206,
+      "sha256": "3f28c8ae4ac5d166ef42fad4391348ed6c7147100d29c1ac7e73aa7ef7838a99"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e16.webp",
+      "bytes": 155386,
+      "sha256": "e0b50db6c3ccc6dcb9b99dd13e7ea5c0ccabb556d6108ac6c47869f5b945bdf1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e25.webp",
+      "bytes": 158600,
+      "sha256": "39c8c34065b2bcd76af5e08ac8f9a91c1852220557b59abde1eac4b415ddeab1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e23.webp",
+      "bytes": 158056,
+      "sha256": "a7e9cd1588d4ee11a092944121b2f3927a11d2685e14c2b5ae6ddf41228ef892"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e6.webp",
+      "bytes": 159276,
+      "sha256": "c686d90531b417b0306607a831d0bbc615059c03b9b273a2a1d533659acbd078"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e8.webp",
+      "bytes": 158746,
+      "sha256": "ad23dfcc1fe93547646a4e6f8f51841d504344bb595cb707e644b78f4d710dc0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e11.webp",
+      "bytes": 157398,
+      "sha256": "c0d75c91f332b08c94e973ddd76186052231d051b62d1911b1b7422b41888696"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e14.webp",
+      "bytes": 156028,
+      "sha256": "1e19768a4b8bf989c0fcc4a5db521b1e5dd055375f1fc4f963cfe045161826e1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e13.webp",
+      "bytes": 157128,
+      "sha256": "cefd627838038ca796a91fb0b6fc1b7db8a3cf980697ba7e6df093cfca308d0d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e4.webp",
+      "bytes": 157216,
+      "sha256": "271e9ba5218505d4866ef1a5213071810d2c654bf15fae380119df306c76e358"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/cg/w7-e12.webp",
+      "bytes": 155930,
+      "sha256": "4b5bbffb921a3cc015b3eb726d436f1d75830b1730b872e41d0965e7bb812b47"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/share-card-model-BftslabT.js",
+      "bytes": 1871964,
+      "sha256": "f41535a54a1af4bc590e62b169ff62116b8213c45b6a1203d23c916b68816e2c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/share-card-DKqUF-0a.js",
+      "bytes": 23214,
+      "sha256": "249c61a4ce2db436771aa1bb68c52b09fd77361b078edbf6d4f53c6ee5e1e039"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/gate-lite-CvrmtZB1.webp",
+      "bytes": 163728,
+      "sha256": "0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/jiangyi.webp",
+      "bytes": 155664,
+      "sha256": "b77bbd62c0e17301431b43423278b146c668f74055b7b2dc88fa4d6e61d3d68c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/aheng.webp",
+      "bytes": 165634,
+      "sha256": "72b712fd91ffa9aa930a84c67d6cb131614f3b9ca4fa4bd8c7d48790a3f095e8"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/aheng-jing.webp",
+      "bytes": 171282,
+      "sha256": "3b77c207812bef2b82ae5bf5dc549407d2519e87bb11062f92b70623f56269fa"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/aheng-shang.webp",
+      "bytes": 150302,
+      "sha256": "22560009ec4da3c9c0a5a072d34295fb5cc94fe4fc597d32c5b8204b81544181"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/qingwu.webp",
+      "bytes": 161914,
+      "sha256": "e54f1c1161f86dc865ebf938e3849762d518082d240fdfd1075f048c863bbc03"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/peiqi.webp",
+      "bytes": 131754,
+      "sha256": "ebfac55a94d71d9a12a06bc7b6e77d5e3acd422a469ccd9f96d20a9b711ed1a9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/lib_clerk.webp",
+      "bytes": 119456,
+      "sha256": "6a41200a67669a512157ac09078504d74dfb82fef75c8d0079ee9a6e12156065"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/zongzhu.webp",
+      "bytes": 120026,
+      "sha256": "062ae97d80edc0268a028d8b67733535e046098be8ccf4cff1c41c1a60b686da"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/aheng-jue.webp",
+      "bytes": 149872,
+      "sha256": "0f3db80217de12151fb49ad81cdb75ac6e0d6bdef30afe2cb57d610227100b0c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/zhaoyu.webp",
+      "bytes": 160872,
+      "sha256": "b50b75ad7a423487ef48d60b1af88070a4118789f0726695c34e3f157475a81d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/xiaoman.webp",
+      "bytes": 116248,
+      "sha256": "19f59aa3e40771374495591a9cc6a7ca5182a8dc2a787adb21996d59d5c1e618"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/aheng-xiao.webp",
+      "bytes": 166482,
+      "sha256": "c162d959c73eca238d9ed55cb191792a98ad11ba42117a1e53ae4c257896cc00"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/baitang.webp",
+      "bytes": 147658,
+      "sha256": "22519954474e6e59c56c2ddd7e6f1731358bbdd7d383a2a5ac334dbee3ddb4a9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/swordmaid.webp",
+      "bytes": 154508,
+      "sha256": "4cd42aa570ede92772e70a3149e338e29ba7beebd3891e8227ade0b870aed894"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/shen.webp",
+      "bytes": 122966,
+      "sha256": "0235936332c05c5b361503864f310a683d0034bab6466e845afb03439b6b6d94"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/w7/zhouyan.webp",
+      "bytes": 160320,
+      "sha256": "01154d95ca5206f70bc3722b0c530a9168b8f3744eeefdcd739ecbc9f8cb05a8"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-baitang-256.webp",
+      "bytes": 8384,
+      "sha256": "2483e548ea8e4e62eea072283b7032c12dc22aa642f86b96f6be0adcedfc43ad"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-zongzhu-40.webp",
+      "bytes": 728,
+      "sha256": "b23c74e5a3aef51f00da563be98e5e5ea5c25b5739bac376ad6df1f90068ca39"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-zongzhu-256.webp",
+      "bytes": 6224,
+      "sha256": "ea6d7756be7e61615db1804b66fb99e7214248f4822bd55ce67f21d50dcb666e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-baitang-40.webp",
+      "bytes": 800,
+      "sha256": "a591842d97fe3f08a31511da95d01e40863f0665698ad381bbc28053ca922a2c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-qingwu-40.webp",
+      "bytes": 684,
+      "sha256": "d33f3175be8a5426ccc4a4872477a218de3698dbd6525450344b9dadd041bff1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-nvzi-40.webp",
+      "bytes": 736,
+      "sha256": "699a2adc2d6695fb5cac0574a95d57842b98e0c967b0f57eefd09db330bba946"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-chen-256.webp",
+      "bytes": 7566,
+      "sha256": "fa4737f56e67a1ac4112c69a49769eb69e69fe0bfc39d5a9d929edd74753b042"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-qingwu.webp",
+      "bytes": 39702,
+      "sha256": "ac613c4b9129a356d63fad8349ecd9920d4830cd7ff342d5a375cb9bfc2ac2d4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-baitang.webp",
+      "bytes": 41480,
+      "sha256": "f09f0018b4d4143395d916f7ff0bd740c5e12001f7cef8cba781e28e4d7ed0a9"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-nvzi.webp",
+      "bytes": 27190,
+      "sha256": "9cb83a84156825d050a71ac7bccaf36ec496c19fccffb9cd09b3404abbdceecf"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-chen.webp",
+      "bytes": 37366,
+      "sha256": "6e1f21476eaecc9f0230c27e2d3d7d4022d7245bb40fa7e51725da8f31dcba27"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-qingwu-256.webp",
+      "bytes": 8252,
+      "sha256": "08d1bffc8f484522634131729ba4692c3f98a29d7ebe2be7d1bf454dc153dc2e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-zongzhu.webp",
+      "bytes": 27460,
+      "sha256": "7c1535b20c5f15006e021a8b0fa837a3222f893e2fe5d78b35bdce94f8454b4c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-nvzi-256.webp",
+      "bytes": 6358,
+      "sha256": "28ceb629f60b619d800af0970f37b52313a4e8f9fc8eee5bf679d9405de75cce"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/npc/h04r/h04r-chen-40.webp",
+      "bytes": 734,
+      "sha256": "23cbdadf008e885311a03641cf3e4ccfb9b31db94920a7c90b4438eba571543e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-backhill-16x9.webp",
+      "bytes": 148882,
+      "sha256": "403f6fd81e8a93b93adc1ffebf31dfc684979f6145406b2aa62de7a644ab553b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-yujian-9x16.webp",
+      "bytes": 147204,
+      "sha256": "d0eb90e3475a26ab5b14f5cef481a891ff7d0f6d74a1914d6bf55ed6660fd528"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-backhill-9x16.webp",
+      "bytes": 147024,
+      "sha256": "b3dc9766f43449c0842ef0ef15c69db9496f3ccdc04f42c20a8f827965227f48"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-title-9x16.webp",
+      "bytes": 149960,
+      "sha256": "0f407c834c6f1c8d7a5edb2870469e6629bc508b56e3f608171b6fd8abd645e3"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-yujian-16x9.webp",
+      "bytes": 147982,
+      "sha256": "7c0d10a2949cd64531c46c7b8e9efad2b33dcaa7bdf91c4a8e57ba669acaa41e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/art/w7/keyart-title-16x9.webp",
+      "bytes": 148592,
+      "sha256": "b836be4474d73f6f4ff984b5f72af647a626295a79f2e73c5f14ff7d3120d916"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-ascend-v1.webp",
+      "bytes": 56912,
+      "sha256": "de4e742fbadc1bf1b26d238da06ceacb63c9613df7841f2cfed30e3c05ecf437"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-retire-v1-portrait.webp",
+      "bytes": 74372,
+      "sha256": "cd117c7b985fb51150d6dd71585e2b2ac9199baedf43a151b78717e2b1a13cd5"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-passing-v1.webp",
+      "bytes": 65800,
+      "sha256": "a5b60aebfbac520fd2658b27ff8b3bb53b0cdfd0e28b9b1dd4e0d7893f2abb25"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-fall-v1-portrait.webp",
+      "bytes": 77954,
+      "sha256": "e8b743378ab12c1311b1925f96c7d7f74f43fa8e15c59386f7936fbefcf75e47"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-ascend-v1-portrait.webp",
+      "bytes": 57696,
+      "sha256": "07da4da2743bf0aa72b8aca7ab354ddc875b287d7e704430f0e288547bfa6025"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-retire-v1.webp",
+      "bytes": 69766,
+      "sha256": "cad40101a8f8bc6a42791d1a9323f446333d91a1fd38e962dd99adb9f82bbf17"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-passing-v1-portrait.webp",
+      "bytes": 57178,
+      "sha256": "1a62414b6262167c7e0df1bbc17c1acc96beb2690fdc98927be221dbb8b750f3"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/endings/ending-fall-v1.webp",
+      "bytes": 79702,
+      "sha256": "b0957124ee9263d7ea429a6ea88cb0570ffafe92b509b0c2c1caaac95cc8c756"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/index-D2QucCYV.js",
+      "bytes": 110490,
+      "sha256": "08ab953fa19419870644ac62923451caf2b5988d5542ae06a3fcc059c0dec78a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/fu-v3.webp",
+      "bytes": 80830,
+      "sha256": "bdfa5069a99cb4b2b1a5a77b409b314157f2a7977c0c3df2a6f1a1a1d1c2b2f3"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/zhen-v3.webp",
+      "bytes": 78984,
+      "sha256": "629a93d1a15981f06d7d066e25a410048b9bdd2fae86c7f0f97f111e260e3776"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/keyart-v3-c.webp",
+      "bytes": 99630,
+      "sha256": "20aea4b40e76e17c30b8cd7b4909809c54411a34e086c5082865ad7e392310d1"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/library-v3.webp",
+      "bytes": 78926,
+      "sha256": "9c74e7d786426e2e84cd5e0468c5f9d2f9748ff3cf169025a4261febd5178fc8"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/tribulation-v3.webp",
+      "bytes": 74266,
+      "sha256": "3d246e444789f1c7414526b013844c150e4618fcf9c6523be465bd1d8fb68052"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/alchemy-v3-640.webp",
+      "bytes": 17224,
+      "sha256": "c230177d580596492bbf8b654357756c5baaa8056b1bee613ff57a8458d28758"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/zhen-v3-640.webp",
+      "bytes": 16062,
+      "sha256": "2f7e84f062329e76490d3254c21f05a582c7f6bdf3b5c8a6c17c55b59233392c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-c-1600.webp",
+      "bytes": 43934,
+      "sha256": "57b1559a555a1c06bc0758f9f1f4feee8c174797c9e4db7ef3c00615cddff038"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/gate-v3-1440.webp",
+      "bytes": 44954,
+      "sha256": "d4ab09740a5bc0a6ab503c1f8dd77be51574d3a1ad0e836158390d13dd67628f"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/sect-map-v3-640.webp",
+      "bytes": 22686,
+      "sha256": "4c074b471c83e33c59f7db9993287162ff0cdd16c5ab433bcfe3073f210d4b8e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-c-960.webp",
+      "bytes": 21500,
+      "sha256": "3d784079582f4f043cc8ffbfeeece368131cc778cd65fa6b88c91bb691f4ccaa"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/alchemy-v3-1280.webp",
+      "bytes": 43110,
+      "sha256": "4a9280b49673c9fe0178cd409be1ded96c5c454543cc4e609611f33862ad074c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/sect-map-v3-1440.webp",
+      "bytes": 73982,
+      "sha256": "6e777d0517f1fa52ec0ed2567964e08a708e2e70011ca7978746e43bd3aa767c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/plaza-v3-640.webp",
+      "bytes": 18512,
+      "sha256": "626cba71f5d7562db926b468e24765c5ce138ccfc540befb407f3ab8ea3ff9bd"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/zhen-v3-1280.webp",
+      "bytes": 41460,
+      "sha256": "da173f5eed2652d1cb36edcc497fe64f22f345b376087b85bace5091462f28aa"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/sect-map-v3-1280.webp",
+      "bytes": 62112,
+      "sha256": "a7f2032dac00f9f1c24d8c8aa48e95e514ae3487ac2d88c5a9186e3b432f2979"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/fu-v3-960.webp",
+      "bytes": 25360,
+      "sha256": "ad08b3d01a7b50f5c9866d588837f4d3972c3ddcf8e12406bbeff50dfa8dc253"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/forest-v3-1440.webp",
+      "bytes": 53870,
+      "sha256": "12aef9daba0ca1e3c43d08c5ce1ad842526071e4052b355c2bd87cd4aa197a24"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/alchemy-v3-960.webp",
+      "bytes": 28914,
+      "sha256": "577ce40dfbcfa5bc7d58b6d71f152bbf909848cf5e91aa0a80faf36d99bd9e36"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/gate-v3-1280.webp",
+      "bytes": 37658,
+      "sha256": "6a57644dd52bfd52c6ee63a6f2cff737bf56057440f68aa05df15c7fd056206e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "bytes": 104034,
+      "sha256": "3e57ea53c170f21a968ee0c42379614fc58773645edef5075342ff5951754cfc"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/plaza-v3-1440.webp",
+      "bytes": 55746,
+      "sha256": "032a9bd5232b2ccea6e31f6bdee5079bc1ee53922bbfa3ae8daaf852e299b9a8"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/shop-v3-640.webp",
+      "bytes": 12516,
+      "sha256": "4adf304632bf215aaa5607bf6333686a19547c4723165e32e1f6c17be1bd1a2f"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/cave-v3-1440.webp",
+      "bytes": 57184,
+      "sha256": "72b042837d56eea7bac414639273cdca25a79cde10fa516408088226d6961caf"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/library-v3-1440.webp",
+      "bytes": 49268,
+      "sha256": "1b8236e0eb90ee717f3b673a741b0f6966e4fa047b5155475496af29ece716d7"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/tribulation-v3-960.webp",
+      "bytes": 25368,
+      "sha256": "55e14da2e657282cb96a85a108730950667fe72b6cec3585e6d8ac412e25542b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/realm-v3-1280.webp",
+      "bytes": 33432,
+      "sha256": "b342166fe480484290ca9bfb47557035ef00f1dff141e4334efdd51341fefd21"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/forest-v3-960.webp",
+      "bytes": 32072,
+      "sha256": "6bcf52f3900c94b919d198e85986f9659784f3d23c34dd09e802cc04cc643788"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/forest-v3-640.webp",
+      "bytes": 19224,
+      "sha256": "43d84eaa2910f3ee0f55a120e2de9d41b54ca52fb91118de4f801a0cbf9f68f2"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/library-v3-960.webp",
+      "bytes": 28100,
+      "sha256": "d3831f96202598d2fb63ee56f7d161af7b21608e48e4b533cdbde93e7db786ab"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/shop-v3-1280.webp",
+      "bytes": 29452,
+      "sha256": "579914189e5e9f52e435af22c585608630e40d95417714941fc832d038ee16db"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/cave-v3-960.webp",
+      "bytes": 29654,
+      "sha256": "9aaedf518f1d0b7d5ad15b0afa691139a618c3627bd677d68bfa74c8a4e0dc30"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/zhen-v3-1440.webp",
+      "bytes": 50286,
+      "sha256": "5b88653c190271527dfb744a8dc772d214e4fe491ce0da03b8937274982ecd3e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/gate-v3-640.webp",
+      "bytes": 14228,
+      "sha256": "140d366eb576787b98f2821ed5c9c16c45dc0426b68974678cc7b2ec296f9f86"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/realm-v3-960.webp",
+      "bytes": 22924,
+      "sha256": "4ace6137477548be9714e770b55051241e960c5d947af854caec64d033436567"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/plaza-v3-960.webp",
+      "bytes": 30318,
+      "sha256": "fa878fdbb3551b2ab9f23a4139ff6e333ae6b7f613505f4833a9776a1f75dcd4"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/zhen-v3-960.webp",
+      "bytes": 28170,
+      "sha256": "b423783eaba8ea4b78f2e5f4bc34a0ab0ab446b682546647fa1ec887093cce49"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-a-1600.webp",
+      "bytes": 42448,
+      "sha256": "a5d8b5a4c6c4302377b1e5cae4ca235363354f96d39d97e9dbe355c2f35073be"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/gate-v3-960.webp",
+      "bytes": 24976,
+      "sha256": "9d72260bd364613396220501bab572f4d04e357a53ff2af9b7ac7c13c54974a6"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/sect-map-v3-960.webp",
+      "bytes": 41814,
+      "sha256": "f0169d760fa525a1fcdd32a0bc55856946dfb8419a7bb98ddc570f8a85cd48aa"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-b-1600.webp",
+      "bytes": 33244,
+      "sha256": "94a11afe68056e150829587eece1956e7988428c23f4e9d7f4a95cd2760d1209"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/shop-v3-960.webp",
+      "bytes": 20424,
+      "sha256": "4d3c33b35d74098508526e5bd342b1d39506915ad411fc8f768808574454bd96"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/fu-v3-640.webp",
+      "bytes": 14016,
+      "sha256": "6111e68a080b318a5b10c2ecf5df56793361ca219f4f520b888e0be650fce591"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/fu-v3-1280.webp",
+      "bytes": 38440,
+      "sha256": "c4ae31a871f9ad30b6b14491258216f0684dcf3c7af4843f18067a10f17bc97b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/realm-v3-640.webp",
+      "bytes": 13154,
+      "sha256": "4b620053bf0d3f53254d1913af4c9dcc3dcb826356a91c6b4f287bea138092f0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/cave-v3-1280.webp",
+      "bytes": 46648,
+      "sha256": "751fa067ffd026152fd73cba3986c4550098bc0395298d70a720b4d58692489d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/alchemy-v3-1440.webp",
+      "bytes": 51220,
+      "sha256": "c4d2220e835d25b4ea267ef99fb2ab9356587d4b06252fe8aa179f037801e766"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/plaza-v3-1280.webp",
+      "bytes": 45508,
+      "sha256": "d5f8bdc8e4fa97f0c9e31e2231ba5c24df5891a4523ea40635cd18d28631b7f0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-a-960.webp",
+      "bytes": 22266,
+      "sha256": "2f02a27dbea02d5480bfe83d28a942671d8a557150250c179052d8bac5410584"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/shop-v3-1440.webp",
+      "bytes": 35330,
+      "sha256": "a7362fdb90e7aa834f442ccbaa4b12a3c25b4738638b460511c8b9d2a4c6777f"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-a-960.jpg",
+      "bytes": 46914,
+      "sha256": "bc01433d181826c7b960234b08d540bbb1fcf1e4ed437de20754c992f318ab2a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/tribulation-v3-1440.webp",
+      "bytes": 46708,
+      "sha256": "ab7e7915e22399421a9de5c2e6b55107ace3652d6c11baee3f08da5245dca334"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/library-v3-640.webp",
+      "bytes": 15868,
+      "sha256": "cb8f754d977f3ba7c6c3b17b6d22389c5bc2cbe795ac14a941282b62c27c323b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/library-v3-1280.webp",
+      "bytes": 42436,
+      "sha256": "45d5b11453b991ff575943938ba0fd84580ecd90ff1d25bb5220e2f925f4105e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/tribulation-v3-1280.webp",
+      "bytes": 38890,
+      "sha256": "86e39f16a69a08c3a535be52b1371ae9f3c41c7b1af1c287d38b0c1acd801d11"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/keyart-v3-b-960.webp",
+      "bytes": 15990,
+      "sha256": "370b85facb18a13be3c66b37259c8c78c0a40e33c07ad020f1e867c71dd6bc4b"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/tribulation-v3-640.webp",
+      "bytes": 14128,
+      "sha256": "13a0139ef7de8029d62b35d8cf9c2823d434c016328a652b6e3088cd2e30bb5a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/cave-v3-640.webp",
+      "bytes": 14214,
+      "sha256": "22e46810acfacfa61aaad2bfbfff41e5010ee03a737cb552bcd6d9515236459c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/fu-v3-1440.webp",
+      "bytes": 46572,
+      "sha256": "bd1bb015f48a8db5230f5ca8fe58d461d303061817e2f963698af255679f25d2"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/realm-v3-1440.webp",
+      "bytes": 40330,
+      "sha256": "19110a82061567423eb347eec7bf9af5e8822dc751843853c5a2a937bf6d3b96"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/resp/forest-v3-1280.webp",
+      "bytes": 45986,
+      "sha256": "2bb490604f769ffa563a22594c01979eaefe66bd07935c0e5412704cfd86f386"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/alchemy-v3.webp",
+      "bytes": 87268,
+      "sha256": "9d86948cd6e4b0f8210c0eccffbb6a680d8ad32fd818972197bcf11eddff991d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/cave-v3.webp",
+      "bytes": 92592,
+      "sha256": "cfd8b60c9c75ff9265d77f1e42c6745e1608078ec1153e14c9cad3e3c67e436e"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/gate-v3.webp",
+      "bytes": 73278,
+      "sha256": "243a0094f3b70bceb7ac5ae42046d8d4b28af7742734aa40086d5ac41a956787"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/gate-lite.webp",
+      "bytes": 163728,
+      "sha256": "0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/sect-map-v3.webp",
+      "bytes": 113530,
+      "sha256": "597817b0865b0d438976098aeab0a7562331998e25499897c288a8552e461ba5"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/keyart-v3-a.jpg",
+      "bytes": 461926,
+      "sha256": "8cfdc605e5a6f7938b29d1326c47b78e59ab2a903b9f595cfacff352fe9f2103"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/keyart-v3-b.webp",
+      "bytes": 89508,
+      "sha256": "c0b6e210c0bd7ee3a2b8b624a951a21bc6eb0cbc6ab89a77a792783c563a1f12"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/plaza-v3.webp",
+      "bytes": 94964,
+      "sha256": "6f1c9b707c4e933a86909c9f9c892c40943d70ab802c0dc1495c62682f5d1fcd"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/shop-v3.webp",
+      "bytes": 59068,
+      "sha256": "a5c46ffc74ab1780379e2d52766242ecb42d2eae40cc56783de72d89b4c79809"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/forest-v3.webp",
+      "bytes": 85942,
+      "sha256": "837e235860be104c802b6d818227d4fc782d779578fd0a376a244bbebee29ac5"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/assets/scenes/realm-v3.webp",
+      "bytes": 67498,
+      "sha256": "000f348b2ad8ed3415e3ede686fba6167e8ed55ae3a69258b61346f9441d91ad"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/shijing.html",
+      "bytes": 53249,
+      "sha256": "3ec61bd76b33b1f841428e12f36cfe648b0b2e350c3638f810673f80a0b3da8c"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/sfx.js",
+      "bytes": 879,
+      "sha256": "d2500c4c99be6a85d9eb233e036ccc4acc96516921af071915ed4187efef3a9d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/scenes.js",
+      "bytes": 730393,
+      "sha256": "c79f8c24231760393958ef52b0a9e164a37e73464b238545a26f680c9c6b39f5"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/abyss.js",
+      "bytes": 241182,
+      "sha256": "49fce497ae712cfdf6f2a33ae59b2554eb4c5259a9cc2535727d67dd47368777"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/pano.js",
+      "bytes": 80933,
+      "sha256": "49fc9a863ab9d390161a295653070caee14784373d6bc30ad5b83e2b85339bac"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/petal2d.html",
+      "bytes": 27370,
+      "sha256": "8be71e66641bb499cfc486b152074c88a690ad44307280ad835356020408ad4d"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/shijing.js",
+      "bytes": 121368,
+      "sha256": "f39b8753a72b5ac388b2d6cf055bacfc599aab3c33fd4c4ef4432d11f16730cc"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/secret-realm.js",
+      "bytes": 220748,
+      "sha256": "0736e85be0a4e8060096d59a05bc60d4914f0d0b0d7ee9f553978d0ed27ccf29"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/dist/yujian.js",
+      "bytes": 114686,
+      "sha256": "db7fcdeff32b109eeecb17e74a25eccb027e40f5363e122ae5cd4910cf60b759"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/FEEDBACK.md",
+      "bytes": 2409,
+      "sha256": "c6ea192921ad83c6947674a7e7562ca258985c8f34f9e7953e5ee29965d78f04"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/OFFLINE.md",
+      "bytes": 7279,
+      "sha256": "8ed5afb0aaf3fa7f09b223d3e6404e6481e1d763ab1ef216eb6a30aa7efa0de0"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/start.bat",
+      "bytes": 411,
+      "sha256": "fa977147b901725e87a6862142c2c03d3ec2441c397c8f492927750c8ab03c7a"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/START.md",
+      "bytes": 4381,
+      "sha256": "92fc833ebceb265b68f72e375ca4ca3d37bf35fc2cd7a359b86bff865d71ea24"
+    },
+    {
+      "path": "lingxu-1.0.0-rc2-playable/start.py",
+      "bytes": 1734,
+      "sha256": "b9d1579d67c0893d825d59120331cd72251614454666d61a3847772293fa2ff3"
+    }
+  ]
+}

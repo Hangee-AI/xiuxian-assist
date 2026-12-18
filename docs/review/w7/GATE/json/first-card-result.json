@@ -1,0 +1,56 @@
+{
+  "pass": 10,
+  "fail": 0,
+  "results": [
+    {
+      "name": "1440x900 首卡 ≤30s",
+      "ok": true,
+      "detail": "19.5s（o_pick · 你从哪儿来）· 目标 ≤20s"
+    },
+    {
+      "name": "1440x900 开局每屏 ≤80 字",
+      "ok": true,
+      "detail": "identity=32字 · fate=62字(首卡后)"
+    },
+    {
+      "name": "1440x900 命格浮层在首卡之后且「细看」可展开",
+      "ok": true,
+      "detail": "fateAfterCard=true fate=62字 展开后+348字"
+    },
+    {
+      "name": "1440x900 第一张事件卡是出身卡 o_pick",
+      "ok": true,
+      "detail": "card=o_pick title=你从哪儿来"
+    },
+    {
+      "name": "1440x900 无 JS pageError",
+      "ok": true,
+      "detail": "0 · steps=[{\"t\":5,\"sec\":5,\"kind\":\"title\",\"label\":\"标题页阅读与点启航\"},{\"t\":6.2,\"sec\":1.2,\"kind\":\"transition\",\"label\":\"标题→首局身份层\"},{\"t\":12.5,\"sec\":6.3,\"kind\":\"identity_read\",\"label\":\"首局身份层阅读\",\"chars\":32},{\"t\":18.5,\"sec\":6,\"kind\":\"identity_input\",\"label\":\"选身份与起名\"},{\"t\":19.5,\"sec\":1,\"kind\":\"transition\",\"label\":\"落第一笔→第一张卡\"}]"
+    },
+    {
+      "name": "390x844 首卡 ≤30s",
+      "ok": true,
+      "detail": "19.5s（o_pick · 你从哪儿来）· 目标 ≤20s"
+    },
+    {
+      "name": "390x844 开局每屏 ≤80 字",
+      "ok": true,
+      "detail": "identity=32字 · fate=62字(首卡后)"
+    },
+    {
+      "name": "390x844 命格浮层在首卡之后且「细看」可展开",
+      "ok": true,
+      "detail": "fateAfterCard=true fate=62字 展开后+336字"
+    },
+    {
+      "name": "390x844 第一张事件卡是出身卡 o_pick",
+      "ok": true,
+      "detail": "card=o_pick title=你从哪儿来"
+    },
+    {
+      "name": "390x844 无 JS pageError",
+      "ok": true,
+      "detail": "0 · steps=[{\"t\":5,\"sec\":5,\"kind\":\"title\",\"label\":\"标题页阅读与点启航\"},{\"t\":6.2,\"sec\":1.2,\"kind\":\"transition\",\"label\":\"标题→首局身份层\"},{\"t\":12.5,\"sec\":6.3,\"kind\":\"identity_read\",\"label\":\"首局身份层阅读\",\"chars\":32},{\"t\":18.5,\"sec\":6,\"kind\":\"identity_input\",\"label\":\"选身份与起名\"},{\"t\":19.5,\"sec\":1,\"kind\":\"transition\",\"label\":\"落第一笔→第一张卡\"}]"
+    }
+  ]
+}
