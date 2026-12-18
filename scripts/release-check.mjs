@@ -169,6 +169,23 @@ const packSrc = read('scripts/pack.mjs');
 const packDirs = packSrc.match(/for \(const d of \[([^\]]+)\]\) \{\s*\n\s*copyDir\(`assets\/\$\{d\}`\)/);
 check('pack.mjs 打包目录包含 endings', !!packDirs && /'endings'/.test(packDirs[1]));
 
+// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（11 个路径）
+const publishForbiddenMatch = publish.match(/^FORBIDDEN_AUDIO="([^"]+)"/m);
+const publishForbidden = publishForbiddenMatch
+  ? publishForbiddenMatch[1].trim().split(/\s+/).sort()
+  : [];
+const packForbiddenMatch = packSrc.match(/const FORBIDDEN_AUDIO = \[([\s\S]*?)\];/);
+const packForbidden = packForbiddenMatch
+  ? [...packForbiddenMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]).sort()
+  : [];
+const forbiddenDiff = [...new Set([...publishForbidden, ...packForbidden])]
+  .filter((f) => !publishForbidden.includes(f) || !packForbidden.includes(f));
+check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
+  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0,
+  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0
+    ? '11 个路径一致'
+    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+
 // 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
 const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [
