@@ -131,6 +131,10 @@ def main():
     for p in files:
         key = p.relative_to(ROOT).as_posix()
         size = p.stat().st_size
+        # H-03W：keyart 源图与发布目录必须逐字节一致（release-check 校验），不参与瘦身重编码
+        if p.name.startswith("keyart-"):
+            stats["skip"] += 1
+            continue
         if not args.force and done.get(key, {}).get("out") == size:
             stats["skip"] += 1
             continue

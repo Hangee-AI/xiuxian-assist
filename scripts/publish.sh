@@ -82,7 +82,8 @@ for d in beasts npc pano scenes cg video voice hero; do
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
   mkdir -p "$dst"
-  (cd "$src" && find . -type f) | while read -r f; do
+  # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp（H-03W/H-03）
+  (cd "$src" && find . -type f ! -name '*-v3.png' ! -name 'keyart-v3-*.png') | while read -r f; do
     # K-16：scenes 下的 PNG 是源绘稿，运行时只用同名 JPG/WebP，不进发布包
     if [ "$d" = "scenes" ] && [[ "$f" == *.png ]]; then continue; fi
     if [ ! -f "$dst/$f" ]; then
@@ -186,7 +187,8 @@ for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
 done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
-for f in shijing.html shijing.js petal2d.html petal2d.js; do
+# 云游页 yujian.html/yujian.js 同样要在根目录（此前遗漏，线上 /yujian.html 会落到 SPA 回退页）
+for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js; do
   [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
 done
 # 只同步 Vite index.html 真正引用的 assets。

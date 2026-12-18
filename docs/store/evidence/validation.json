@@ -1,0 +1,106 @@
+{
+  "task": "P-31",
+  "checked_at": "2026-12-17",
+  "ok": true,
+  "fails": [],
+  "checks": {
+    "banned_visible_text": [],
+    "ai_disclosure_items": 7,
+    "ai_disclosure_missing": [],
+    "images": [
+      {
+        "file": "img/SC-02-map-actions-1440x900.png",
+        "bytes": 1341599,
+        "sha256": "e6b97e03c08e3652fcd41a0152b97ce09e6993d8af63483a4a37c3f031527fb2"
+      },
+      {
+        "file": "img/SC-03-annual-action-1440x900.png",
+        "bytes": 781884,
+        "sha256": "83908baea2c8e5571885f1308a4589b34e71c67f37040048c872d13775b76694"
+      },
+      {
+        "file": "img/SC-04-event-card-1440x900.png",
+        "bytes": 852440,
+        "sha256": "f1997a2b67298d8c611939e0a6e1eef00e2584bfa964f05ebdaf9465001ea617"
+      },
+      {
+        "file": "img/SC-05-card-duel-1440x900.png",
+        "bytes": 477987,
+        "sha256": "fc0c717c2e8e009ae14577f3f4deb7588ea12d0692e5a5378bc3e9a42da34a6f"
+      },
+      {
+        "file": "img/SC-06-alchemy-heat-1440x900.png",
+        "bytes": 646629,
+        "sha256": "6877a21fcf8550059bd90272e15586beb6f24bfe2435ccdfe48b74f0fdfa64d9"
+      },
+      {
+        "file": "img/SC-06M-alchemy-heat-390x844.png",
+        "bytes": 166105,
+        "sha256": "c1b7c35068f4cebe587c08e18f9b9c1839a36e35255d5aebd1d5e3efd0094ef7"
+      },
+      {
+        "file": "img/SC-07-codex-263-1440x900.png",
+        "bytes": 603010,
+        "sha256": "007319efb2a4b46b8abe55279f36ced359dc57f1f03d44e04259577193e5a16d"
+      },
+      {
+        "file": "img/SC-08-yujian-gate-1440x900.png",
+        "bytes": 1296975,
+        "sha256": "30b7c885af33ae52dbb36762bb421e077e89b9661cb80742205c5805c7f4b64c"
+      },
+      {
+        "file": "img/SC-09-yujian-sword-1440x900.png",
+        "bytes": 1350020,
+        "sha256": "800e8886efae0167eb98a96ca6901869b7b683063b59b7c12d4e6d3163edf07f"
+      },
+      {
+        "file": "img/SC-10-yujian-backhill-1440x900.png",
+        "bytes": 1335316,
+        "sha256": "0877be14a4bd23bef281ef4524fb327f5846a2222b9701927f18edd4a910d073"
+      },
+      {
+        "file": "img/keyart.jpg",
+        "bytes": 461926,
+        "sha256": "8cfdc605e5a6f7938b29d1326c47b78e59ab2a903b9f595cfacff352fe9f2103"
+      }
+    ],
+    "image_count": 11,
+    "external_resources": [],
+    "viewports": {
+      "1440": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "scrollHeight": 6857,
+        "overflowingElements": [],
+        "networkRequests": 12,
+        "nonLocalRequests": [],
+        "images": 11,
+        "incompleteImages": [],
+        "jsErrors": [],
+        "screenshot": "docs/store/evidence/landing-1440.png"
+      },
+      "390": {
+        "viewport": [
+          390,
+          844
+        ],
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 9603,
+        "overflowingElements": [],
+        "networkRequests": 12,
+        "nonLocalRequests": [],
+        "images": 11,
+        "incompleteImages": [],
+        "jsErrors": [],
+        "screenshot": "docs/store/evidence/landing-390.png"
+      }
+    }
+  }
+}

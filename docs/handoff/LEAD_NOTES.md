@@ -1,4 +1,35 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 0.4.0 上线（Demo 候选）+ 第六轮派单「1.0-rc 收口」（2026-12-18 09:05，lead）
+
+- **0.4.0 已上线**：`https://xiuxian1-a10.pages.dev` 标题 v0.4.0，`index-CKLlvKrh.js` / `index-C8bpnKBU.css`；`/scenes.js` sha1 首 10 位 `2a5b840b2e` = 本地 dist；`/shijing.js` `712fa55886`、`/yujian.js` `ac55852aa9`；源 `main`/`assist` = **`d73fd8c`**（合并提交 `f2d84ea` 解 3 处冲突：`index.html` 取 theirs + 版本号改由 `legal-config` 读 package.json；`P-20` 取 theirs；`publish.sh` 合并 K-16 `scenes/*.png` 跳过与 `*-v3.png`/`keyart-v3-*.png` 排除）；发布树 `efbdd46`。
+- 上一轮（W5）已全部落地：G-07/G-08/G-11、F-05/F-06、I-01/I-04/I-07、J-01、K-14、L-02、A-26F、E-14/15/16、P-20/P-23..P-31、W5-VF1/2/3、GATE-040。`deliver/W5-V` 不合（被 VF + GATE-040 覆盖）。
+- **唯一口径（R-18-06）**：事件卡 **687** · 心事 **265** · 人物 **44**（栏 27 / NPCS 11）· 账本开头 **42** · 回响链 **46** · 主线 4 章 54 节点 · 图鉴 10 类 244 / 去重 **190** · `data_*.js` 中文 **324,488** 字；40 世（seed 20261216）中位 **118 卡** / 纯读 **65 分** / 含决策 **81 分**（实读 31,978 字 → 71 / 87）；重复 0.13%；空档年 0。**旧的 637 / 261,185 / 113 / 66 / 81 是 0.3.1 口径，已作废**。
+- 测试全绿：validate ERROR 0 WARN 2；ledger 222 / endings 99 / first-hour 88+WARN1 / breaking 108 / heartdemon 75 / risk 97 / goals / actions 75 / alchemy 125 / duel 115 / save 15 / codex 80 / shijing 125 / yujian 39 / economy 10 / fates / probe-html 6；`release-check` 全部通过；`build:all` 28s exit 0。
+- 拍板 `docs/handoff/RULINGS_2026-12-18.md`：R-18-01 新卡出现率分层（常规层 40 世单卡 ≥60%；稀有层 E-14/15/16 = 300 世覆盖 100% + 300 世均值 ≥30% + 40 世覆盖 100%）；R-18-02 十二结局 = 280 世（7 seed）12/12，默认 seed 40 世 10/12 不保底；R-18-03 WARN Ⅲ-7 accepted；R-18-04 P2 清理归 W6-02；R-18-05 GATE-040 FAIL 去向；R-18-07 W6 边界（不加新系统；云游只验修）。
+- **W6 派单**：`docs/handoff/DISPATCH_W6_1_0RC.md` —— 17 张卡（立即 8：W6-01/02/03/06/08/09/10/11；第二波 8：W6-04/05/07/12/13/14/15/16；终审 W6-17）+ 1.0-rc Gate 表 + §6 可转发话术 + §7 用户侧待办。回执见 `docs/handoff/receipts/R-W5B2-2026-12-18.md`。
+- 待用户：把 W6 §6 话术转给团队助手；**真人试玩 5 人**（唯一不可替代）；`src/legal-config.js` 主体信息；定价/语言/Steam；生图素材（用户侧，lead 不参与）。团队三悬项的结论：G-01 推送恢复（已成功）；数字统一见 R-18-06；图像由用户侧恢复。
+- 已知遗留（归 W6-02/04/05/07/10/12）：`app-version.json` 旧值；木牌中屏重叠；`audit-act2` 旧阈值；WARN Ⅲ-7；P-18 旧版号；README/P-01 旧数。
+
+## 0.3.1 上线 + W5 首批合入（2026-12-17 10:58，lead）
+
+- **0.3.1 已上线**（`/` 标题 v0.3.1，`index-BTZe5bSe.js` / `index-CPny9rXW.css`；发布树 `fb93cd5`；镜像 `main`/`assist` 与私有 `assist` = `e71c790`）。`release-check` 全部通过（clean-dist-hashes 后 33/33）。
+- 合入（20 项，全收，见 `docs/handoff/receipts/R-W5B1-2026-12-17.md`）：LX-INT11（H-07 字体 OFL / 4 张 CC0 贴图 / 开箱音效；4 首存疑 BGM 已移除，BGM 文件 0）；**W5-C1a**（46 张事件卡补写 +13,545 汉字）；**W5-C1b**（42 条链开头 + 56 条最薄心事回响 +4,080 中文）；**I-03 破境试炼**（一屏 3 选 1、失败不清空、`heartDemon` 0..9；`test-breaking` 108 PASS）；**I-04 心魔三问**（破境/大限/离山三落点、三选一+跳过、咬住本世事实；`test-heartdemon` 85 PASS）；P-23..P-31 包装/商店物料；A-19R 审计；K-19W；SYNC-NUMBERS。
+- **节奏新口径（0.3.1）**：40 世中位 = 事件卡 **113** 张 / 字数 **29,827** / 纯读 **66 分钟**（p10 57.8 / p90 77.8）/ 含决策 **81 分钟**（p10 72.1 / p90 93.4）；实读口径 31,912 字 → 71 / 86 分；重复 6/4516 = 0.13%；空档年 0；决策点中位 168。旧「21,876 字 / 49 / 64」作废。数字口径仍 637/265/44/42+46/190/261,185。
+- A-19R 的 2 个 P1 合流收口已核实解决：①H-03 15 张新图已接入（`src/scenes.js:58/72/100/114/135/143` 等）；②J-00 入口已加（`index.html:301-303`）。
+- 测试全绿：breaking 108 / heartdemon 85 / ledger 222 / endings 41 / first-hour 88+WARN1 / actions 75 / alchemy 125 / duel 115 / save 15 / codex 80 / shijing 125 / economy 10 / fates 87 / a22f 3；validate ERROR 0 WARN 2。
+- 下一轮余项：G-11、J-01、I-01、F-05、F-06、G-07、G-08、H-06、H-03/H-04 验证、I-07、E-14..E-16（如未并）、P-21、W5-V 走查；P-23..P-29 里旧节奏数需在下一轮统一为 113/29,827/66/81。A-19R 其余 P2 项留待复验。
+
+## 0.3.0 全量上线 + 发布踩坑（2026-12-17 09:47，lead）
+
+- 0.3.0 已上线（线上标题 v0.3.0，hash index-CzhXYK_N.js / index-CPny9rXW.css）：`/yujian`（云游 3D 御剑 J-00）、`/shijing`（后山五景 H-05）、`/petal2d`、`/dungeon`、主游戏 0.3.0 全量；`release-check` **33/33 全部通过**。
+- 线上发布树（xiuxian-little-game-.git main）= `cda890d`；镜像源 main/assist = `834a5e6`；私有源 assist 推送仍 403/挂起，不阻塞。
+- 本轮发布四个坑（团队助手/lead 以后都要注意）：
+  1. `publish.sh` [5/5] 根目录拷贝循环原来漏了 `yujian.html yujian.js` → 线上 `/yujian.html` 落到 SPA 回退页；已补入循环。
+  2. `public/assets/scenes/*-v3.png` + `keyart-v3-*.png`（15 张、约 21MB）是源图母版、页面不引用，会被 publish 拷贝进发布树导致 push 失败；`publish.sh` 已排除（`! -name '*-v3.png' ! -name 'keyart-v3-*.png'`）。
+  3. `scripts/slim-release.py` 会把 `keyart-v3-{a,b,c}.jpg` 重编码（461926→294438B），与 release-check「发布目录 keyart 与 public 逐字节一致」冲突；已让 slim 跳过 `keyart-*` 并恢复源图。
+  4. 推送失败时（Broken pipe / 403）先查增量体积（未引用大图/源图），瘦身后重试；发布树 push 走 `ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-little-game-.git HEAD:main`，重试循环最多 4 次；团队助手那边 403 仍按 R-16-03：新 PAT 或 bundle/format-patch 兜底。
+- 待用户：把 DISPATCH_W5_VISIBLE.md 转发给团队助手（W5 V 轨：把 0.3.0 这几天存下的内容变成玩家看得见的改动）；真人试玩 ≥5 由用户组织；Lux3D 生图用户侧已恢复、lead 不参与。
+
 
 ## W5：0.3.0 上线 + 第五轮派单「让改动看得见」（12-17 09:14）
 

@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灵墟 · 一世的账本</title>
+<meta name="description" content="修仙人生叙事 RPG：一年一格走完一世，丹道制符四档火候，御剑游山。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306080e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c98a' font-family='serif'%3E墟%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #06080e;
+    --ink-2: #0a0e15;
+    --panel: rgba(12, 17, 24, 0.78);
+    --panel-solid: #0c1118;
+    --line: rgba(232, 201, 138, 0.16);
+    --line-strong: rgba(232, 201, 138, 0.3);
+    --gold: #e8c98a;
+    --gold-bright: #f4dca8;
+    --gold-dim: #b99a5f;
+    --text: #dfe6ec;
+    --muted: #93a3ae;
+    --faint: #6c7c88;
+    --teal: #6b9aa2;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --wrap: 1180px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 82% -8%, rgba(61, 107, 115, 0.16), transparent 62%),
+      radial-gradient(900px 520px at 8% 24%, rgba(120, 103, 68, 0.08), transparent 60%),
+      var(--ink);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { display: block; height: auto; }
+  a { color: inherit; }
+  .nw { white-space: nowrap; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+  ::selection { background: rgba(232, 201, 138, 0.28); color: #fff; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--gold);
+    color: #1a1408;
+    font-size: 14px;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .wrap {
+    width: min(var(--wrap), calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  /* ---------- 顶部导航 ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(6, 8, 14, 0.84);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 64px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand strong {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .brand span {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-age {
+    flex: none;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 首屏 ---------- */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(820px, calc(100vh - 64px));
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 46%;
+    opacity: 0.94;
+    filter: saturate(0.94) contrast(1.03);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(6, 8, 14, 0.95) 0%, rgba(6, 8, 14, 0.78) 34%, rgba(6, 8, 14, 0.22) 66%, rgba(6, 8, 14, 0.58) 100%),
+      linear-gradient(0deg, rgba(6, 8, 14, 0.97) 0%, rgba(6, 8, 14, 0) 34%, rgba(6, 8, 14, 0.42) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 92px 0 84px;
+  }
+  .hero-copy { max-width: 660px; }
+
+  .eyebrow {
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--gold-dim);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    flex: none;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(76px, 9.4vw, 132px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    text-shadow: 0 4px 36px rgba(0, 0, 0, 0.55);
+  }
+  .hero-sub {
+    margin: 14px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 28px);
+    letter-spacing: 0.36em;
+    color: var(--text);
+    opacity: 0.92;
+  }
+  .hero-line {
+    margin: 28px 0 0;
+    max-width: 600px;
+    text-wrap: pretty;
+    font-size: clamp(16px, 1.45vw, 19px);
+    line-height: 1.9;
+    color: #cfd8e0;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 26px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(180deg, #f0d59c, #d9b877);
+    color: #1b1407;
+    box-shadow: 0 12px 30px rgba(232, 201, 138, 0.16);
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #f8e2b4, #e3c486); }
+  .btn-ghost {
+    background: rgba(8, 12, 18, 0.62);
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .btn[disabled], .btn.is-disabled {
+    cursor: default;
+    opacity: 0.82;
+  }
+  .btn[disabled]:hover { transform: none; border-color: var(--line-strong); color: var(--text); }
+  .btn-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+    opacity: 0.72;
+  }
+  .hero-note {
+    margin: 16px 0 0;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .hero-note a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: rgba(232, 201, 138, 0.4);
+    text-underline-offset: 3px;
+  }
+  .hero-note a:hover { color: var(--gold-bright); }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-meta li {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 3px 10px;
+    border: 1px solid rgba(232, 201, 138, 0.14);
+    border-radius: 3px;
+    background: rgba(8, 12, 18, 0.42);
+  }
+
+  /* ---------- 通用区块 ---------- */
+  section { position: relative; }
+  .section-pad { padding: 104px 0; border-bottom: 1px solid var(--line); }
+  .kicker {
+    margin: 0 0 16px;
+    font-size: 11.5px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    text-wrap: balance;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .lead {
+    margin: 22px 0 0;
+    text-wrap: pretty;
+    font-size: 16.5px;
+    line-height: 1.95;
+    color: #c8d2da;
+  }
+  .facts {
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .facts li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.82em;
+    width: 7px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+  .facts b { color: var(--text); font-weight: 600; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .feature-grid.reverse { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+  .feature-copy h2 { font-size: clamp(28px, 3.1vw, 42px); }
+
+  .feature-index {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--faint);
+  }
+
+  /* 截图框 */
+  .media-stack { display: grid; gap: 30px; min-width: 0; }
+  .shot { margin: 0; min-width: 0; }
+  .shot-frame {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #080c12;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.46);
+  }
+  .shot-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+  .shot-frame img { width: 100%; }
+  .shot figcaption {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+  .shot figcaption::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 1px;
+    margin-top: 0.78em;
+    background: var(--gold-dim);
+  }
+
+  /* 丹道：桌面 + 移动端 */
+  .media-stack .mobile-proof {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 24px;
+    align-items: end;
+  }
+  .phone-frame {
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 5px;
+    background: #070a0f;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  .phone-frame img { width: 100%; border-radius: 13px; }
+  .mobile-note {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+  .mobile-note strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  /* 御剑：三图横排 */
+  .feature-wide .lead { max-width: 840px; }
+  .feature-wide .facts { margin-top: 20px; }
+  .route-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  /* ---------- 内容体量 ---------- */
+  .numbers {
+    padding: 70px 0;
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(17, 24, 33, 0.72), rgba(8, 11, 17, 0.35));
+  }
+  .numbers-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .numbers h2 { font-size: clamp(24px, 2.5vw, 34px); }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 34px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stat {
+    padding: 26px 18px;
+    background: #0a0e15;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--gold-bright);
+    letter-spacing: 0.02em;
+  }
+  .stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .source {
+    margin: 18px 0 0;
+    font-size: 12px;
+    color: var(--faint);
+    line-height: 1.7;
+  }
+
+  /* ---------- 这一年你做什么 ---------- */
+  .year {
+    padding: 104px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .year-inner {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 54px 48px;
+    background:
+      radial-gradient(700px 360px at 88% 0%, rgba(61, 107, 115, 0.12), transparent 65%),
+      linear-gradient(180deg, rgba(13, 18, 26, 0.9), rgba(8, 11, 17, 0.86));
+  }
+  .year-head { max-width: 720px; }
+  .year-head .lead { margin-top: 16px; font-size: 15.5px; }
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .action {
+    padding: 22px 16px 20px;
+    border: 1px solid rgba(232, 201, 138, 0.13);
+    border-radius: 10px;
+    background: rgba(7, 10, 16, 0.55);
+    text-align: center;
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .action:hover {
+    border-color: var(--line-strong);
+    background: rgba(13, 19, 27, 0.72);
+    transform: translateY(-2px);
+  }
+  .action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--gold);
+    background: rgba(232, 201, 138, 0.05);
+  }
+  .action-icon svg { width: 20px; height: 20px; }
+  .action h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--text);
+  }
+  .action p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .year-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .panel {
+    padding: 30px 28px;
+    border: 1px solid rgba(232, 201, 138, 0.13);
+    border-radius: 12px;
+    background: rgba(7, 10, 16, 0.5);
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .panel h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .panel .tag {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+  }
+  .chip-group { margin-top: 20px; }
+  .chip-label {
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: var(--faint);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    padding: 4px 11px;
+    border: 1px solid rgba(232, 201, 138, 0.16);
+    border-radius: 4px;
+    background: rgba(232, 201, 138, 0.035);
+    font-size: 12.5px;
+    color: #c6d0d8;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .panel-foot {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(232, 201, 138, 0.14);
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .route-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 11px;
+  }
+  .route-list li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 11px 14px;
+    border: 1px solid rgba(232, 201, 138, 0.12);
+    border-radius: 8px;
+    background: rgba(232, 201, 138, 0.025);
+  }
+  .route-list em {
+    font-style: normal;
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--gold-dim);
+  }
+  .route-list b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .route-list span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ---------- 更多实机画面 ---------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 38px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .site-foot {
+    padding: 78px 0 36px;
+    background: #04060a;
+    border-top: 1px solid var(--line);
+  }
+  .foot-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .foot-title h2 { font-size: clamp(26px, 2.8vw, 38px); }
+  .foot-brandline {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 48px;
+    padding: 38px 0 34px;
+  }
+  .foot-col h3 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .foot-col h3 + p { margin-top: 0; }
+  .foot-col p, .foot-col li {
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+  .foot-col p { margin: 0 0 10px; }
+  .ai-disclosure { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .ai-disclosure li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .ai-disclosure li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 5px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+  .rights-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .rights-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .rights-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 5px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+  .rights-list b { color: #c8d2da; font-weight: 600; }
+  .foot-side { display: grid; gap: 30px; }
+  .version-block {
+    margin-top: 4px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(10, 14, 21, 0.6);
+  }
+  .version-block p { margin: 0; }
+  .version-block p + p { margin-top: 6px; }
+  .sha {
+    display: inline;
+    font-size: 11.5px;
+    color: #b9c5ce;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+  .age-line {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--gold);
+  }
+  .foot-bottom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px 30px;
+    flex-wrap: wrap;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .foot-bottom p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--faint);
+  }
+  .foot-bottom p:last-child { max-width: 640px; text-align: right; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 1020px) {
+    .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .action-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feature-grid, .feature-grid.reverse { gap: 38px; }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .section-pad { padding: 76px 0; }
+    .feature-grid, .feature-grid.reverse {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+    }
+    .feature-grid.reverse .feature-media { order: 2; }
+    .feature-grid.reverse .feature-copy { order: 1; }
+    .route-gallery, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .year-split { grid-template-columns: minmax(0, 1fr); }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .foot-bottom p:last-child { text-align: left; }
+  }
+
+  @media (max-width: 760px) {
+    .wrap { width: min(var(--wrap), calc(100% - 32px)); }
+    .hero { min-height: auto; }
+    .hero-bg { object-position: 58% 42%; opacity: 0.8; }
+    .hero::after {
+      background:
+        linear-gradient(180deg, rgba(6, 8, 14, 0.74) 0%, rgba(6, 8, 14, 0.58) 38%, rgba(6, 8, 14, 0.92) 100%);
+    }
+    .hero-inner { padding: 78px 0 62px; }
+    .hero-line { font-size: 15.5px; }
+    .year { padding: 72px 0; }
+    .year-inner { padding: 34px 22px; }
+    .numbers { padding: 54px 0; }
+    .site-foot { padding: 58px 0 30px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 15px; }
+    .brand span { display: none; }
+    .hero h1 { letter-spacing: 0.16em; }
+    .hero-sub { letter-spacing: 0.28em; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; }
+    .hero-meta { gap: 6px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .route-gallery, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    .media-stack .mobile-proof {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .panel { padding: 24px 18px; }
+    .year-inner { padding: 28px 16px; }
+    .chip { white-space: normal; }
+    .shot figcaption { font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="灵墟 · 回到顶部">
+      <strong>灵墟</strong>
+      <span>一世的账本</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#actions">年度行动</a></li>
+      <li><a href="#alchemy">丹道制符</a></li>
+      <li><a href="#yujian">御剑云游</a></li>
+      <li><a href="#year">这一年</a></li>
+      <li><a href="#disclosure">披露</a></li>
+    </ul>
+    <span class="nav-age">12+ 适龄提示</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="img/keyart.jpg" alt="水墨山门与云海主视觉" width="2560" height="1440">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">修仙人生叙事 RPG · 单机 · 离线 · 简体中文</p>
+        <h1>灵墟</h1>
+        <p class="hero-sub">一世的账本</p>
+        <p class="hero-line">你十六岁上山修仙，一年只能做一件事；每件事都花寿元、都记进<span class="nw">命簿</span>，欠下的账会在雷落那天<span class="nw">被问出来</span>。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download-note">下载试玩包 <span class="btn-tag">待发布</span></a>
+          <button class="btn btn-ghost" type="button" disabled>加入愿望单 <span class="btn-tag">未上线</span></button>
+        </div>
+        <p class="hero-note" id="download-note">试玩包尚未发布（仓库当前无 Demo 构建）；可先在线试玩网页版 <a href="https://xiuxian1-a10.pages.dev/" target="_blank" rel="noopener noreferrer">xiuxian1-a10.pages.dev</a>。<br>Steam 愿望单入口未上线，本页仅作占位。当前版本 v0.2.1。</p>
+        <ul class="hero-meta" aria-label="游戏要点">
+          <li>v0.2.1</li>
+          <li>12+ 适龄提示</li>
+          <li>无账号 · 无内购 · 无广告</li>
+          <li>存档只留本机</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卖点 01 -->
+  <section class="section-pad" id="actions">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-index">01</span>
+        <p class="kicker">年度行动</p>
+        <h2>一年一格，<br>六种年度行动</h2>
+        <p class="lead">静修、游历、访友、营生、探秘境、休养——一年只够做一件；每项行动至多三选一，选前写清「耗 1 年 · 得什么 · 险什么」。</p>
+        <ul class="facts">
+          <li><b>寿元</b>是所有事情的共同成本</li>
+          <li>每年一次行动，<b>至多三选一</b></li>
+          <li>舆图 <b>13 处去处</b>，选前写明代价</li>
+        </ul>
+      </div>
+      <div class="feature-media media-stack">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-02-map-actions-1440x900.png" alt="舆图界面与六种年度行动底栏" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>舆图与年岁寿元 HUD；底栏为静修 / 游历 / 访友 / 营生 / 探秘境 / 休养六种年度行动。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-03-annual-action-1440x900.png" alt="年度行动游历的三选一面板" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>年度行动「游历」三选一：每项写明耗 1 年、所得与风险。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卖点 02 -->
+  <section class="section-pad" id="alchemy">
+    <div class="wrap feature-grid reverse">
+      <div class="feature-media media-stack">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-06-alchemy-heat-1440x900.png" alt="丹道疗伤丹四档火候面板" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>炼丹房 · 丹道「疗伤丹」四档火候：文火 / 武火 / 猛火 / 三煨，成功率、品质、耗时与失败代价同屏可见。</figcaption>
+        </figure>
+        <div class="mobile-proof">
+          <div class="phone-frame">
+            <img src="img/SC-06M-alchemy-heat-390x844.png" alt="390 宽移动端四档火候界面" width="390" height="844" loading="lazy">
+          </div>
+          <p class="mobile-note"><strong>390 宽移动端</strong>四张火候卡一屏读完，无横向溢出。点开开炉前，成功率、品质、耗时和失败代价都写在明面上。</p>
+        </div>
+      </div>
+      <div class="feature-copy">
+        <span class="feature-index">02</span>
+        <p class="kicker">丹道制符</p>
+        <h2>丹道制符：<span class="nw">16 张方子，</span><span class="nw">4 档火候</span></h2>
+        <p class="lead">丹道 9 方、制符 7 方，共 16 张方子、16 种产物；文火求稳、武火走中、猛火赌品质、三煨多花一年换品质；开炉前就能看到成功率、品质、耗时和失败代价（例如猛火失败会炸炉受伤并折寿 1 年）。</p>
+        <ul class="facts">
+          <li><b>16 方</b> = 丹道 9 + 制符 7，16 种产物</li>
+          <li><b>4 档火候</b>：文火 / 武火 / 猛火 / 三煨</li>
+          <li>每世开炉上限 <b>16 炉</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卖点 03 -->
+  <section class="section-pad feature-wide" id="yujian">
+    <div class="wrap">
+      <div class="feature-copy">
+        <span class="feature-index">03</span>
+        <p class="kicker">御剑云游</p>
+        <h2>御剑云游：一图三程</h2>
+        <p class="lead">一张山水图上三段可玩地标——山门·云阶、剑冢·万剑、后山·三界门；可御剑飞行、放五招、砸出地形坑与碎块、收 6 处见闻，飞到后山落点还能进秘境。</p>
+        <ul class="facts">
+          <li>独立存档，<b>不与主命簿混用</b></li>
+          <li>三处地标、五招、6 处见闻</li>
+        </ul>
+      </div>
+      <div class="route-gallery">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-08-yujian-gate-1440x900.png" alt="御剑云游山门云阶场景" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>山门 · 云阶：牌坊、石阶、石狮与云海。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-09-yujian-sword-1440x900.png" alt="御剑云游剑冢万剑场景" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>剑冢 · 万剑：折剑、铁索、碑林与剑阵石台。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-10-yujian-backhill-1440x900.png" alt="御剑云游后山三界门场景" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>后山 · 三界门：塔与深潭瀑布，落点可进后山秘境。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 内容体量 -->
+  <section class="numbers" aria-label="内容体量">
+    <div class="wrap">
+      <div class="numbers-head">
+        <div>
+          <p class="kicker">内容体量</p>
+          <h2>一世的账本，不止一页</h2>
+        </div>
+        <p class="source">数字来自 v0.2.1 集成分支 4be3f11 实测（2026-12-17）；首发仅简体中文。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>637</b><span>事件卡</span></div>
+        <div class="stat"><b>265</b><span>心事</span></div>
+        <div class="stat"><b>44</b><span>人物</span></div>
+        <div class="stat"><b>54</b><span>主线节点（4 章）</span></div>
+        <div class="stat"><b>263</b><span>百册收录（去重）</span></div>
+        <div class="stat"><b>12</b><span>类终局</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 这一年你做什么 -->
+  <section class="year" id="year">
+    <div class="wrap">
+      <div class="year-inner">
+        <div class="year-head">
+          <p class="kicker">系统一览</p>
+          <h2>这一年，你做什么</h2>
+          <p class="lead">一年只够做一件事。六种年度行动、16 方丹符、一图三程，取舍都写在选之前。</p>
+        </div>
+
+        <div class="action-grid">
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            </span>
+            <h3>静修</h3>
+            <p>闭关、涨道行</p>
+          </article>
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z"/></svg>
+            </span>
+            <h3>游历</h3>
+            <p>事件、机缘、见闻</p>
+          </article>
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.4-3.1 2.6-5 5.5-5s5.1 1.9 5.5 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8"/><path d="M17.3 14.9c2 .7 3.1 2.4 3.3 4.6"/></svg>
+            </span>
+            <h3>访友</h3>
+            <p>人物、心事、好感</p>
+          </article>
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="0.8"/></svg>
+            </span>
+            <h3>营生</h3>
+            <p>灵石、材料、丹符</p>
+          </article>
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 6-10 4.2 6.4L16 11l5 8H3Z"/><path d="m7.2 12.5 1.8 1.3 1.8-2.1"/></svg>
+            </span>
+            <h3>探秘境</h3>
+            <p>后山、剑冢、秘境</p>
+          </article>
+          <article class="action">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h4l2-4 3.2 8 2.3-6 1.5 2h5"/></svg>
+            </span>
+            <h3>休养</h3>
+            <p>气血、旧伤、寿元</p>
+          </article>
+        </div>
+
+        <div class="year-split">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>16 方丹符</h3>
+              <span class="tag">丹道 9 · 制符 7</span>
+            </div>
+            <div class="chip-group">
+              <p class="chip-label">丹道 9 方</p>
+              <div class="chips">
+                <span class="chip">疗伤丹</span>
+                <span class="chip">回气丹</span>
+                <span class="chip">聚灵丹</span>
+                <span class="chip">洗髓丹</span>
+                <span class="chip">燃血丹</span>
+                <span class="chip">剑意丹</span>
+                <span class="chip">破障丹</span>
+                <span class="chip">渡劫丹</span>
+                <span class="chip">续命丹</span>
+              </div>
+            </div>
+            <div class="chip-group">
+              <p class="chip-label">制符 7 方</p>
+              <div class="chips">
+                <span class="chip">护身符</span>
+                <span class="chip">驱寒符</span>
+                <span class="chip">剑意符</span>
+                <span class="chip">换灵石符</span>
+                <span class="chip">镇魂符</span>
+                <span class="chip">隐遁符</span>
+                <span class="chip">替身符</span>
+              </div>
+            </div>
+            <p class="panel-foot">四档火候：文火 · 武火 · 猛火 · 三煨；每世开炉上限 16 炉。</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>一图三程</h3>
+              <span class="tag">御剑云游</span>
+            </div>
+            <ul class="route-list">
+              <li>
+                <em>01</em>
+                <div><b>山门 · 云阶</b><span>牌坊、石阶与云海</span></div>
+              </li>
+              <li>
+                <em>02</em>
+                <div><b>剑冢 · 万剑</b><span>折剑、铁索与碑林</span></div>
+              </li>
+              <li>
+                <em>03</em>
+                <div><b>后山 · 三界门</b><span>塔、深潭瀑布与秘境入口</span></div>
+              </li>
+            </ul>
+            <p class="panel-foot">可御剑飞行、放五招、砸出地形坑与碎块、收 6 处见闻；进度独立保存。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 更多实机画面 -->
+  <section class="section-pad" id="gallery">
+    <div class="wrap">
+      <div class="year-head">
+        <p class="kicker">更多实机画面</p>
+        <h2>不止于此</h2>
+        <p class="lead">事件卡、卡牌斗法与跨世图鉴，也都是当前版本可玩的内容。</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-04-event-card-1440x900.png" alt="事件卡你从哪儿来及选项代价" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>事件卡「你从哪儿来」：5 个选项写明寿元代价与落籍结果。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-05-card-duel-1440x900.png" alt="卡牌斗法第 3 回合界面" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>卡牌斗法：3–5 回合，攻 / 守 / 借势 / 用符 / 服丹 / 退；16 个对手，气血、势与胜率可见。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/SC-07-codex-263-1440x900.png" alt="百册跨世图鉴界面" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>百册 · 跨世图鉴：全册 317 项，按名称去重 263 项，跨世保留。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="disclosure">
+  <div class="wrap">
+    <div class="foot-title">
+      <div>
+        <p class="kicker">合规与披露</p>
+        <h2>该说清楚的，写在明面上</h2>
+      </div>
+      <p class="foot-brandline">灵墟 · 一世的账本</p>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h3>AI 生成内容披露</h3>
+        <p>本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。</p>
+        <ul class="ai-disclosure">
+          <li>文本：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。</li>
+          <li>图像：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。</li>
+          <li>音频：背景音乐与部分环境音为 AI / 程序化生成或素材处理；开场旁白为语音合成（TTS），不含真人配音，也不含对真人声音的克隆。</li>
+          <li>视频：开场动画为 AI 生成视频，经剪辑与画幅处理。</li>
+          <li>3D：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。</li>
+          <li>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。</li>
+        </ul>
+      </div>
+
+      <div class="foot-side">
+        <div class="foot-col">
+          <h3>素材与授权</h3>
+          <ul class="rights-list">
+            <li><b>场景与主视觉</b>：DreamShaper-8（CreativeML OpenRAIL-M）+ LCM LoRA（openrail++）本地生成，不分发模型权重。</li>
+            <li><b>游戏内组件</b>：Noto Serif SC 子集（SIL Open Font License 1.1）；three.js 0.170.0（MIT）；pixelfx（MIT）。</li>
+            <li><b>待补项</b>：音频、视频、TTS、部分 3D 资产等授权仍按 K-20R / A-21 台账逐项核对，不声明素材授权已全部完成。</li>
+            <li><b>本页</b>：纯静态单文件，不加载第三方字体、图床或统计脚本；所有图片均为本地副本。</li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>适龄提示</h3>
+          <p>本作含打斗、生死与旧伤情节，建议 12 周岁以上玩家游玩。<span class="age-line">12+</span></p>
+          <h3>版本与构建</h3>
+          <div class="version-block">
+            <p>版本 <b>v0.2.1</b> · 游戏构建 SHA</p>
+            <p><code class="sha">7fcf2f61dcf49d03cddcb49729a9476d78be7859</code></p>
+            <p>截图采集自 <code class="sha">4be3f1157eda96382092f9823501378e466faa23</code>（2026-12-17）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2026 灵墟项目组 · 单机 · 离线 · 简体中文 · 12+</p>
+      <p>本页为发行前展示稿；价格、发售日、运营主体与平台信息待定，未公布发行商或平台合作关系。</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

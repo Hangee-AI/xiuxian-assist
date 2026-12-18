@@ -1,0 +1,440 @@
+{
+  "merit": 68,
+  "done": {
+    "gate": 1,
+    "plaza": 1,
+    "forest": 1,
+    "library": 1,
+    "alchemy": 1,
+    "sword": 1,
+    "fu": 1,
+    "map": 1
+  },
+  "spirit": {
+    "element": "water",
+    "elementName": "水",
+    "elementColor": "#8ab6d9",
+    "subElement": "wood",
+    "subElementName": "木",
+    "roots": {
+      "metal": 9,
+      "fire": 10,
+      "earth": 14,
+      "water": 78,
+      "wood": 33
+    },
+    "purity": 73,
+    "gradeKey": "high",
+    "gradeName": "上品",
+    "gradeTone": "#dcd0a6",
+    "gradeHp": 124,
+    "traits": [
+      {
+        "id": "shenshi",
+        "name": "神识",
+        "desc": "秘境开局自动点破一件信物"
+      }
+    ],
+    "rootName": "水灵根",
+    "at": 1797451204696
+  },
+  "sword": null,
+  "tribulation": null,
+  "life": {
+    "bornAt": 1797451204696,
+    "year": 42,
+    "span": 80,
+    "wu": 1,
+    "karma": 1,
+    "chronicle": [
+      {
+        "year": 18,
+        "kind": "deed",
+        "text": "你在测灵石上按了手印。"
+      },
+      {
+        "year": 22,
+        "kind": "deed",
+        "text": "你拜入丹峰，学会一炉丹。"
+      },
+      {
+        "year": 42,
+        "kind": "deed",
+        "text": "师父把《文火诀》传给了你。他说：这一门，别拿去换钱。",
+        "npc": null
+      },
+      {
+        "year": 42,
+        "kind": "deed",
+        "text": "师父把《一笔成符》传给了你。他说：这一门，别拿去换钱。",
+        "npc": null
+      },
+      {
+        "year": 42,
+        "kind": "omen",
+        "text": "陈执事这件事，记进账里了：一碗药。",
+        "npc": "chen"
+      },
+      {
+        "year": 42,
+        "kind": "omen",
+        "text": "裴七这件事，记进账里了：守一夜。",
+        "npc": "peiqi"
+      },
+      {
+        "year": 42,
+        "kind": "omen",
+        "text": "王二这件事，记进账里了：借了两块灵石。",
+        "npc": "wang"
+      }
+    ],
+    "choices": [],
+    "npc": {},
+    "bag": {
+      "herb": 4,
+      "blood": 0,
+      "hide": 0,
+      "bone": 0,
+      "pill": 2,
+      "charm": 3,
+      "tally": 1,
+      "jade": 1,
+      "sword": null
+    },
+    "lingshi": 24,
+    "dsl": {
+      "last": 16,
+      "due": 0,
+      "dueYear": 0,
+      "best": 0,
+      "done": 0
+    },
+    "seen": {
+      "s01": 1,
+      "s08_chen": 1
+    },
+    "met": {
+      "chen": 1,
+      "peiqi": 1
+    },
+    "evCount": 0,
+    "lastEv": 16,
+    "flags": {
+      "old_fu_done": 1,
+      "hint_time": 1
+    },
+    "touched": {
+      "gate": 2,
+      "plaza": 2,
+      "library": 2,
+      "forest": 2,
+      "alchemy": 2,
+      "sword": 1,
+      "fu": 1,
+      "map": 2
+    },
+    "world": {},
+    "secludeCount": 0,
+    "pillsEaten": 0,
+    "pillGrade": "中品",
+    "story": {
+      "seen": {},
+      "flags": {}
+    },
+    "decade": 15,
+    "elder": null,
+    "disciple": null,
+    "exp": {
+      "last": -99,
+      "count": 0
+    },
+    "items": {
+      "p_huiqi": 2,
+      "t_zhenhun": 1
+    },
+    "tribBoost": 0,
+    "guard": 0,
+    "secBonus": 0,
+    "secRisk": 0,
+    "expSave": 0,
+    "realm": 0,
+    "realmAt": 0,
+    "origin": "mountain",
+    "originAt": 17,
+    "run": null,
+    "fate": null,
+    "fateSkipped": 0,
+    "fateOthers": [],
+    "echoTopics": {},
+    "pathEchoAt": 0,
+    "mountain": {
+      "season": 0,
+      "seen": {},
+      "missedIds": {},
+      "missed": 0,
+      "lean": 0,
+      "saved": 0,
+      "legacy": "",
+      "at": 0
+    },
+    "way": "dan",
+    "wayAt": 22,
+    "trial": 0,
+    "grants": {
+      "sword": 0,
+      "abyss": 0,
+      "trial": 0
+    },
+    "trialAt": 0,
+    "lastTrialCardN": 0,
+    "seed": 0,
+    "worldReady": 0,
+    "folk": [],
+    "debts": [],
+    "clues": [],
+    "rumors": [],
+    "jiaziLog": {},
+    "jiaziKnown": 0,
+    "rumorYear": -1,
+    "mount": null,
+    "daoLv": null,
+    "gender": "女",
+    "difficulty": "normal",
+    "diffApplied": 0,
+    "mind": [],
+    "mindCount": {
+      "plaza": 1,
+      "forest": 1
+    },
+    "mindDone": {
+      "newbie_start": 19
+    },
+    "mindLost": {},
+    "mindLock": -1,
+    "keepsakes": {},
+    "mindSeen": {},
+    "mindSnooze": {},
+    "mindLast": {},
+    "relicMemo": [],
+    "ledger": [
+      {
+        "id": "lg_med_chen",
+        "chain": "med",
+        "kind": "favor",
+        "who": "chen",
+        "name": "陈执事",
+        "amount": 1,
+        "opened": 30,
+        "due": 48,
+        "scene": "alchemy",
+        "note": "一碗药",
+        "stage": 0,
+        "branch": null,
+        "shown": -99
+      },
+      {
+        "id": "lg_night_peiqi",
+        "chain": "night",
+        "kind": "pact",
+        "who": "peiqi",
+        "name": "裴七",
+        "amount": 1,
+        "opened": 32,
+        "due": 50,
+        "scene": "plaza",
+        "note": "守一夜",
+        "stage": 0,
+        "branch": null,
+        "shown": -99
+      },
+      {
+        "id": "lg_debt_test",
+        "chain": "debt",
+        "kind": "debt",
+        "who": "wang",
+        "name": "王二",
+        "amount": 2,
+        "opened": 34,
+        "due": 42,
+        "scene": "map",
+        "note": "借了两块灵石",
+        "stage": 0,
+        "branch": null,
+        "shown": -99
+      }
+    ],
+    "ledgerDone": {
+      "lg_old_done": 38
+    },
+    "ledgerLost": {
+      "lg_old_lost": {
+        "year": 39,
+        "why": "lost",
+        "name": "旧人",
+        "note": "没等到",
+        "kind": "pact"
+      }
+    },
+    "battle": {
+      "wins": 0,
+      "losses": 0,
+      "bestLayer": 0,
+      "lastAt": 0,
+      "seen": {}
+    },
+    "wounds": [],
+    "swordIntent": 0,
+    "dungeon": {
+      "runs": 0,
+      "deepest": 0,
+      "cleared": false,
+      "lastAt": 0,
+      "echoes": []
+    },
+    "injury": null,
+    "swordEcho": 0,
+    "echoNext": [],
+    "chapter": {
+      "n": 0,
+      "since": 16,
+      "done": {},
+      "missed": {},
+      "introSeen": {}
+    },
+    "rival": {
+      "id": "zhouyan",
+      "name": "周砚",
+      "age": 16,
+      "span": 75,
+      "bond": 0,
+      "met": 0,
+      "wins": 0,
+      "losses": 0,
+      "dead": false,
+      "stage": 0,
+      "power": 18,
+      "last": "",
+      "lastYear": -99,
+      "leftYear": -1
+    },
+    "people": {
+      "chen": {
+        "favor": 42,
+        "met": true
+      },
+      "peiqi": {
+        "favor": 36,
+        "met": true
+      }
+    },
+    "party": {
+      "ids": [],
+      "since": null,
+      "helpCount": 0
+    },
+    "pairEase": {},
+    "seenCount": {},
+    "lastRoad": -99,
+    "hunt": null,
+    "name": "旧档",
+    "fateCard": "fuyuan",
+    "fateBank": 2,
+    "fateBaseBank": 2,
+    "fateSpent": 1,
+    "fateUnlocked": {
+      "canjuan": true
+    },
+    "craft": {
+      "paths": {
+        "dan": {
+          "at": 42,
+          "teacher": "dan",
+          "track": "orth"
+        },
+        "fu": {
+          "at": 42,
+          "teacher": "fu",
+          "track": "orth"
+        }
+      },
+      "mats": {
+        "m_yuncao": 6,
+        "m_zhusha": 3,
+        "m_chenhui": 2,
+        "m_tongyou": 2,
+        "m_fu_huangzhi": 5,
+        "m_fu_langhao": 2,
+        "m_fu_yinzhu": 3
+      },
+      "known": {
+        "r_huiqi": 30,
+        "r_ninglu": 32,
+        "r_quhan": 35,
+        "r_fu_pingan": 33,
+        "r_fu_zhenhun": 36,
+        "k_dan_1": 20,
+        "k_fu_1": 21
+      },
+      "made": {
+        "dan": 3,
+        "fu": 2
+      },
+      "saw": {},
+      "failed": {
+        "dan": 3,
+        "fu": 2
+      },
+      "tries": {
+        "dan": 6,
+        "fu": 4
+      },
+      "adv": {},
+      "gift": {
+        "id": "yibi",
+        "name": "一笔成符",
+        "year": 42
+      }
+    },
+    "arts": {
+      "wenhuo": {
+        "tier": 1,
+        "year": 42,
+        "from": "sect"
+      },
+      "yibi": {
+        "tier": 1,
+        "year": 42,
+        "from": "sect"
+      }
+    },
+    "artFrag": 0,
+    "artBonus": {
+      "seclude": 0,
+      "trib": 0.02,
+      "power": 0,
+      "hp": 0,
+      "regen": 1,
+      "pillSpan": 1,
+      "pen": 1,
+      "fire": 1,
+      "craft": 0.12,
+      "n": 2
+    },
+    "fuOld": {
+      "done": 1,
+      "ink": 12,
+      "strokes": 7
+    },
+    "craftOld": {
+      "dan": {
+        "made": 3,
+        "fails": 3
+      },
+      "fu": {
+        "made": 2,
+        "fails": 2
+      }
+    }
+  },
+  "saveVersion": 1
+}

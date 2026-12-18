@@ -1,0 +1,50 @@
+== D1. 井 / 灯在 T3（死亡）可达 ==
+PASS D1a 52 岁成功页预览（未死） · got=stele want=stele
+PASS D1a 图鉴不在成功瞬间记账 · got=[] want=[]
+PASS D1b s17「守下去」写入 well_guard · got=1 want=1
+PASS D1b 80 岁大限落「井」 · got=well want=well
+PASS D1b 图鉴记到 well · got=["well"] want=["well"]
+PASS D1b 同一世只记一条 · got=1 want=1
+PASS D1c q2_73「送到孤峰下」写入 lamp_keeper · got=1 want=1
+PASS D1c 80 岁大限落「灯」 · got=lamp want=lamp
+PASS D1c 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+PASS D1d s18_last「接灯」在 80 岁落「灯」 · got=lamp want=lamp
+PASS D1d 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+
+== D2. 井 / 灯都可达、顺序不互吃 ==
+PASS D2a 只守井 → 井 · got=well want=well
+PASS D2b 只接灯 → 灯 · got=lamp want=lamp
+PASS D2c 69 岁先守井 · got=1 want=1
+PASS D2c 75 岁接灯后清掉井旗标 · got=undefined want=undefined
+PASS D2c 75 岁接灯后 lamp_keeper=1 · got=1 want=1
+PASS D2c 井后接灯 → 灯（不互吃） · got=lamp want=lamp
+PASS D2c 图鉴只记 lamp · got=["lamp"] want=["lamp"]
+PASS D2d 只守井时 s18「接灯」可见 · got=true want=true
+PASS D2d 已接灯时 s18「接灯」不再给出 · got=false want=false
+PASS D2e 旧档双旗标 → 灯优先 · got=lamp want=lamp
+
+== D3. 「传」误判与重复图鉴 ==
+PASS D3a 三问仍是 3 条 · got=3 want=3
+PASS D3a Q3「修」折 1 年 · got=1 want=1
+PASS D3b 没上过台 + heir → 传 · got=heir want=heir
+PASS D3b 图鉴记 heir · got=["heir"] want=["heir"]
+PASS D3c 答完三问未引雷 → 不算传 · got=unfinished want=unfinished
+PASS D3c 不写 heir 图鉴 · got=[] want=[]
+PASS D3d 同一世重复结算仍只记一条 · got=1 want=1
+PASS D3d 图鉴只有一个结局 key · got=["stele"] want=["stele"]
+PASS D3e 失败瞬间不写「雷」 · got=[] want=[]
+PASS D3e 重试成功只落最终结局 · got=stele want=stele
+PASS D3e 图鉴没有 thunder · got=undefined want=undefined
+PASS D3e 图鉴只记 stele · got=["stele"] want=["stele"]
+PASS D3f 失败分支已移除 codex.record(thunder)
+PASS D3f 成功分支已移除 codex.record(endingOf(...))
+PASS D3f 大限页走 settleDeath
+
+== 旧档兼容 ==
+PASS O1 旧档无新字段 + heir → 传 · got=heir want=heir
+PASS O2 旧档渡过劫、无井灯 → 仍按 resolve 兜底 · got=ending want=ending
+PASS O2 兜底为无名 · got=nameless want=nameless
+PASS O3 旧档双旗标（灯更晚）→ 灯 · got=lamp want=lamp
+PASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null
+
+===== 41 PASS / 0 FAIL =====
