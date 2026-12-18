@@ -149,6 +149,7 @@ python3 deliver/W7-G4/audit_g4.py --dist dist --out docs/review/w7/G4F/g4-audit-
 ## 9. 推送状态
 
 - 分支：`deliver/W7-G4F`（基于 `deliver/W7-G4 @ 41d9da4`）。
+- 推送：`git push origin HEAD:refs/heads/deliver/W7-G4F` **exit 0**（首推提交 `643e9868793f6a2a26bcee4ea346be76b034a31c`）；无 403，未走 bundle。
 - 推送方式：token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token），先清 `credential.helper`；未写入任何文件/报告/日志。
-- 待推送回执回填（本行由后续 docs 回执提交更新）：`PENDING`。
-- 未 push `lingxu/integration` / `main`，未 force。
+- `git ls-remote` 实测（首推后）：`refs/heads/deliver/W7-G4F` = `643e9868793f6a2a26bcee4ea346be76b034a31c`；`refs/heads/main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）；`refs/heads/lingxu/integration` = `19335383fdb61366472671c855639a2c9023ece4`（并行 INT25 合波推进，本卡未 push 该分支，基线仍为 `b00c2f2`）。
+- 本报告/回执为追加提交；最终远端 hash 以 `git ls-remote` 为准。未 push `lingxu/integration` / `main`，未 force。
