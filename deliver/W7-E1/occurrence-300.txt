@@ -1,0 +1,6 @@
+RUNS=300 PREFIX=a2e15 totalCards=30
+livesWithAny=300/300 (100.0%) perLife median=7 max=15
+batchCoverage=30/30 (100%) meanCardPct=24.1%
+top: a2e15_sword_bury:100/300(33%) a2e15_sword_stone_hand:95/300(32%) a2e15_gate_roster:91/300(30%) a2e15_sword_splinter:91/300(30%) a2e15_gate_frost_bell:87/300(29%) a2e15_hill_stone_room:86/300(29%) a2e15_gate_step:85/300(28%) a2e15_sword_rubbing:85/300(28%) a2e15_gate_ink_pool:83/300(28%) a2e15_hill_pool:78/300(26%)
+bottom: a2e15_hill_lantern:67(22%) a2e15_trib_crack:64(21%) a2e15_trib_rain_pool:63(21%) a2e15_trib_side_bolt:61(20%) a2e15_gate_knock:59(20%) a2e15_old_sweeper:50(17%) a2e15_old_blank_page:49(16%) a2e15_old_tea:49(16%) a2e15_old_sword:47(16%) a2e15_old_papers:44(15%)
+cards >=60%: 0/30; >=50%: 0/30; >=15%: 29/30; >=1: 30/30

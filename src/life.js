@@ -90,6 +90,7 @@ import { EVENTS_EXT11 } from './data_events_ext11.js';
 import { EVENTS_EXT12 } from './data_events_ext12.js';
 import { EVENTS_EXT13 } from './data_events_ext13.js';
 import { EVENTS_EXT14 } from './data_events_ext14.js';
+import { EVENTS_EXT15 } from './data_events_ext15.js';
 import { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK, wayPassive, bindWayHelpers } from './data_way.js';
 import { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS } from './data_origin.js';
 import { SPIRIT_CARDS } from './data_spirit.js';
@@ -5653,7 +5654,7 @@ EVENTS.push(...RIVAL_CARDS);
 EVENTS.push(...TRIAL);
 EVENTS.push(...ACT2);
 // 事件扩展池（E-02/E-03/E-04）：多助手并行写入各自 ext 文件
-EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3, ...EVENTS_EXT4, ...EVENTS_EXT5, ...EVENTS_EXT6, ...EVENTS_EXT7, ...EVENTS_EXT8, ...EVENTS_EXT9, ...EVENTS_EXT10, ...EVENTS_EXT11, ...EVENTS_EXT12, ...EVENTS_EXT13, ...EVENTS_EXT14);
+EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3, ...EVENTS_EXT4, ...EVENTS_EXT5, ...EVENTS_EXT6, ...EVENTS_EXT7, ...EVENTS_EXT8, ...EVENTS_EXT9, ...EVENTS_EXT10, ...EVENTS_EXT11, ...EVENTS_EXT12, ...EVENTS_EXT13, ...EVENTS_EXT14, ...EVENTS_EXT15);
 // 出身与灵根：进门时定下的两件事，往后几十年会自己找上来。
 EVENTS.push(...ORIGIN_CARDS);
 EVENTS.push(...SPIRIT_CARDS);
