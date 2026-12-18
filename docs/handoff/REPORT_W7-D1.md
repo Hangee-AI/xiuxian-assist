@@ -135,4 +135,8 @@ pageerror：0
 4. **「自动保底」实现口径**：本次按「失败不清空 + 两式永远可用（攻/守/术不耗资源）+ 三回合必分胜负 + 原有命格/福缘/护身符保底照旧」实现；未新增自动服丹/自动回血类新机制。
 5. **P-30 截图脚本**：`docs/packaging/P-30-assets/scripts/capture_p30_shots.py` 的 SC-05 仍按旧「5 回合 / 6 按钮 / data-cd=attack」取景，不在 D1 范围，未改；后续重出商店截图时需同步为 2.0 二选一。
 6. **未做**：D3 丹符手感、D5 破境演出、D2/D4/D6/D7 均未碰；未改内容数字口径（仍按 R-18-08）、未改版本号/路由/存档 key、未推 `integration`/`main`。
-7. **推送状态**：见文末回填（按任务要求「403 走 bundle」；未 force）。
+7. **推送状态**：`deliver/W7-D1` 已推送成功（未 force、未推 `integration`/`main`）。
+   - `git push origin refs/heads/deliver/W7-D1:refs/heads/deliver/W7-D1` → `push_rc=0`（`* [new branch] deliver/W7-D1 -> deliver/W7-D1`）
+   - `ls-remote` 实测：`deliver/W7-D1` = 首次交付提交 `02f6abd20c06e7dd3bbb8e8feffac99c72efbea2`（本回填文档提交随后快进，最终 tip 以 `ls-remote` 为准）
+   - 同步核对：`lingxu/integration` 仍 `2d1fa4fec060c0daf404aae9ff39698c41dabf6d`、`main` 仍 `b3481726310f27e6ca13061634a942356891c92e`（均未动）
+   - 未触发 403；token 仅用于临时 `GIT_ASKPASS`，未写入 remote/报告/日志，脚本已清理。
