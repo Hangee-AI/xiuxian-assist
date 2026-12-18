@@ -1,0 +1,58 @@
+{
+  "home": {
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [
+      {
+        "url": "http://127.0.0.1:4175/assets/intro-a-poster-WOjvnT3s.jpg",
+        "status": 404
+      }
+    ],
+    "requests": 7
+  },
+  "scenes": {
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [
+      {
+        "url": "http://127.0.0.1:4175/abyss.html",
+        "status": 404
+      }
+    ],
+    "requests": 9
+  },
+  "dungeon": {
+    "console_errors": [],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [],
+    "requests": 84
+  },
+  "shijing": {
+    "console_errors": [],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [],
+    "requests": 4
+  },
+  "yujian": {
+    "console_errors": [],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [],
+    "requests": 3
+  },
+  "petal2d": {
+    "console_errors": [],
+    "page_errors": [],
+    "failed": [],
+    "bad_status": [],
+    "requests": 3
+  }
+}
