@@ -1099,6 +1099,7 @@ export function dslFinish(state, won, total) {
   l.dsl.last = l.year;
   l.dsl.done = (l.dsl.done || 0) + 1;
   if (won > (l.dsl.best || 0)) l.dsl.best = won;
+  if (!l.flags.fhTrialDone) l.flags.fhTrialDone = l.year;
 }
 
 /* 丹不是无限的：第一颗续六年，之后一颗比一颗少——身子已经有了，就不缺了。
@@ -4429,6 +4430,242 @@ export function echoCardFor(state, { due = false } = {}) {
   return forms[Math.floor(Math.random() * forms.length)](c);
 }
 
+/* ===== W7-A6 · 首小时「惊喜点」自然引导（16–22 岁窗口） =====
+ * 目标：第一次游玩的 6 年内，稳定遇到 5 类惊喜时刻。只补位，不改命理：
+ * 不新增随机权重、不改判定/数值/结局；只在骨架卡（主线/章节/账本/立愿/择路/
+ * 山门年景）让路之后，把本来就有、但排期可能被挤掉的卡按截止年补到面前。
+ * 所有状态都放在既有 l.flags / l.seen 里，不新增 life 顶层字段。
+ * 口径（报告同表）：
+ *   ① 回响/旧事 echo       17–22 岁 · 1 槽 · 每世 ≤1 · 用既有 ECHOES 模板
+ *   ② 人物重逢 reunion     18–22 岁 · 1 槽 · 每世 ≤1 · 既有再遇卡 e_*_2；窗口内用同一具名人物再出场 n_chen/n_shen
+ *   ③ 账本选择 ledger      18–22 岁 · 1 槽 · 每世 ≤1 · 既有 LEDGER_OPENERS
+ *   ④ 试炼/破境 trial      22 岁 · 0 槽 · 年度大比点名（世界钟，不靠抽卡）
+ *   ⑤ 本世高光卡 highlight 20–22 岁 · 1 槽 · 每世 ≤1 · 既有 a2e15_* 高光池
+ * 遮挡上限：每世最多 4 个引导位；同一年最多 2 槽（主拍/余拍各 1）；不占骨架卡。 */
+export const FIRST_HOUR_GUIDE = {
+  from: 16,
+  to: 22,
+  maxPerYear: 2,
+  maxPerLife: 4,
+  items: {
+    echo: {
+      name: '回响/旧事', from: 17, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；只在骨架卡让路后补位', fallback: '旧事不足 2 年时用既有 ECHOES 模板，仍以旧事回望卡出现',
+    },
+    reunion: {
+      name: '人物重逢', from: 18, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；同一年只出一次', fallback: '若自然已见 e_charm/e_fox/e_lib_letter/e_beggar，优先出既有再遇卡 e_*_2；否则出同一具名人物再出场 n_chen（lg_med_open 之后）/ n_shen（既有故人卡），不新造内容',
+    },
+    ledger: {
+      name: '账本选择', from: 18, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；不抢账本到期/主线', fallback: '既有 LEDGER_OPENERS（18 岁首笔，按年龄与场景取第一条可开的）',
+    },
+    trial: {
+      name: '试炼/破境', from: 22, to: 22, duration: '名册递到面前（面板 1 次，不占抽卡槽）',
+      occlusion: '0 抽卡槽（年度大比点名）', fallback: '未测灵根/大比不开时不伪造；breakGate 可达则破境，否则顺延 28 岁下一届（窗口内如实记未命中）',
+    },
+    highlight: {
+      name: '本世高光卡', from: 20, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；不抢骨架卡', fallback: '只从既有 a2e15_* 池取当前年龄可点的卡；无卡则空过，不写假卡',
+    },
+  },
+};
+
+const FH_ECHO_RE = /^(?:echo_(?:evil|bond|omen)\d?_|echo_(?:origin|way|goal|resolve|road)_|lg_lg_|fh_echo_)/;
+const FH_REUNION_RETURN_RE = /^(?:e_(?:charm|fox|beggar|lib_letter)_2|rv_meet_2|n_xiao3|a2_old_rival|c_herb_return|c_cat_again|c_zhao_bar|n_shen2|n_chen2|n_zhao2|n_nvzi2|n_laozu2)$/;
+const FH_REUNION_PAIRS = [
+  { seed: 'e_charm', ret: 'e_charm_2' },
+  { seed: 'e_fox', ret: 'e_fox_2' },
+  { seed: 'e_lib_letter', ret: 'e_lib_letter_2' },
+  { seed: 'e_beggar', ret: 'e_beggar_2' },
+];
+const FH_LEDGER_IDS = new Set(LEDGER_OPENERS.map((e) => e && e.id).filter(Boolean));
+
+function fhEventById(id) {
+  return EVENTS.find((e) => e && e.id === id)
+    || NPCCARDS.find((e) => e && e.id === id)
+    || null;
+}
+
+function fhRawStatus(state) {
+  const l = ensure(state);
+  const keys = Object.keys(l.seen || {});
+  const echoKey = keys.find((id) => FH_ECHO_RE.test(id)) || (l.flags.fhEchoDone ? 'fh_echo' : null);
+  const ledgerKey = keys.find((id) => FH_LEDGER_IDS.has(id) || /^lg_lg_/.test(id))
+    || ((l.ledger && l.ledger.length) || Object.keys(l.ledgerDone || {}).length || Object.keys(l.ledgerLost || {}).length ? 'ledger' : null);
+  const reunionKey = keys.find((id) => FH_REUNION_RETURN_RE.test(id))
+    || (l.flags.fhReunionDone ? (l.flags.fhReunionVia || 'reunion') : null)
+    || (l.flags.fhReunionFallback ? 'n_shen' : null);
+  const trialKey = (l.realm || 0) > 0 ? 'breakthrough'
+    : (l.flags.fhTrialDone || (l.dsl && l.dsl.done)) ? 'dsl'
+      : (l.flags.fhTrialAt || (l.dsl && l.dsl.due)) ? 'dsl_due'
+        : (l.trial || 0) > 0 ? 'trial' : null;
+  const highlightKey = keys.find((id) => id.startsWith('a2e15_')) || null;
+  const seedSeen = FH_REUNION_PAIRS.find((p) => l.seen[p.seed]);
+  return {
+    echo: { hit: !!echoKey, via: echoKey },
+    reunion: { hit: !!reunionKey, via: reunionKey, seed: seedSeen ? seedSeen.seed : (l.flags.fhReunionSeed || null), fallback: !!l.flags.fhReunionFallback },
+    ledger: { hit: !!ledgerKey, via: ledgerKey },
+    trial: { hit: !!trialKey, via: trialKey },
+    highlight: { hit: !!highlightKey, via: highlightKey },
+  };
+}
+
+/** 只读快照：首小时 5 个惊喜点当前命中情况（给 sim-first-hour / 报告 / UI 共用）。 */
+export function firstHourStatus(state) {
+  const l = ensure(state);
+  const items = fhRawStatus(state);
+  return {
+    year: l.year,
+    window: { from: FIRST_HOUR_GUIDE.from, to: FIRST_HOUR_GUIDE.to },
+    items,
+    hitN: ['echo', 'reunion', 'ledger', 'trial', 'highlight'].filter((k) => items[k].hit).length,
+    allHit: ['echo', 'reunion', 'ledger', 'trial', 'highlight'].every((k) => items[k].hit),
+  };
+}
+
+function fhMarkGuide(l, card, key) {
+  const id = card.id;
+  if (!l.seen[id]) l.lastNewAt = l.year;
+  l.seen[id] = 1;
+  l.seenYear = l.seenYear || {};
+  l.seenYear[id] = l.year;
+  l.seenCount = l.seenCount || {};
+  l.seenCount[id] = (l.seenCount[id] || 0) + 1;
+  l.flags.fhGuideN = (Number(l.flags.fhGuideN) || 0) + 1;
+  l.flags[`fhGuide_${key}`] = l.year;
+}
+
+function firstHourLedgerCard(state, sceneId) {
+  const l = ensure(state);
+  const seenN = LEDGER_OPENERS.filter((e) => l.seen[e.id]).length;
+  if (seenN >= LEDGER_OPENERS.length) return null;
+  if ((l.ledger || []).length >= 8) return null;
+  const due = 18 + seenN * LEDGER_OPENER_GAP;
+  if (l.year < due) return null;
+  const open = LEDGER_OPENERS.filter((e) => !l.seen[e.id] && (!e.ageMin || l.year >= e.ageMin));
+  if (!open.length) return null;
+  const fit = open.filter((e) => e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId);
+  const card = (fit.length ? fit : open).slice().sort((a, b) => (a.ageMin || 0) - (b.ageMin || 0))[0];
+  if (!card) return null;
+  l.openerAt = l.year;
+  return sceneId ? { ...card, scene: sceneId } : card;
+}
+
+function firstHourEchoCard(state) {
+  const l = ensure(state);
+  if (l.year < 17 || l.year > 22) return null;
+  if (l.flags.fhEchoDone || Number(l.echoAt) === l.year) return null;
+  if (!Array.isArray(l.chronicle) || !l.chronicle.length) return null;
+  const fresh = (c) => c && !c.echoed && c.year < l.year;
+  const kinds = ['evil', 'bond', 'omen'].filter((k) => l.chronicle.some((c) => fresh(c) && c.kind === k));
+  let k = 'omen';
+  let c = null;
+  if (kinds.length) {
+    k = kinds[Math.floor(Math.random() * kinds.length)];
+    const list = l.chronicle.filter((x) => fresh(x) && x.kind === k);
+    c = list[Math.floor(Math.random() * list.length)] || null;
+  } else {
+    const any = l.chronicle.filter(fresh);
+    c = any[Math.floor(Math.random() * any.length)] || null;
+  }
+  if (!c) return null;
+  const forms = ECHOES[k] || ECHOES.omen;
+  if (!forms || !forms.length) return null;
+  c.echoed = 1;
+  l.echoAt = l.year;
+  l.flags.fhEchoDone = l.year;
+  return forms[Math.floor(Math.random() * forms.length)](c);
+}
+
+function firstHourReunionCard(state, sceneId) {
+  const l = ensure(state);
+  // 1) 自然已经露过面的卖符人/狐/旧信/散修：直接出既有「再遇」卡 e_*_2（跨年才算重逢）
+  for (const p of FH_REUNION_PAIRS) {
+    if (!l.seen[p.seed] || l.seen[p.ret]) continue;
+    const sy = (l.seenYear && l.seenYear[p.seed]) || l.flags.fhReunionSeedAt || l.year;
+    if (l.year <= sy) continue;
+    const c = fhEventById(p.ret);
+    if (!c) continue;
+    if (c.cond) { try { if (!c.cond(state)) continue; } catch { continue; } }
+    if (namesGone(l, c)) continue;
+    l.flags.fhReunionDone = l.year;
+    l.flags.fhReunionPair = `${p.seed}>${p.ret}`;
+    l.flags.fhReunionVia = p.ret;
+    return sceneId ? { ...c, scene: sceneId } : c;
+  }
+  // 2) 单槽既有「同一具名人物再出场」：lg_med_open 之后陈执事（n_chen）；不行就沈三（n_shen）
+  //    不新造内容、不改判定；只把本来排不上的人物卡按首小时窗口递到面前。
+  const cands = ['n_chen', 'n_shen', 'n_zhao', 'n_laozu', 'n_nvzi'];
+  for (const id of cands) {
+    if (l.seen[id]) continue;
+    if (id === 'n_chen' && !l.seen.lg_med_open) continue; // 陈执事要先在炉边那碗药里露过面
+    const c = fhEventById(id);
+    if (!c) continue;
+    if (c.cond) { try { if (!c.cond(state)) continue; } catch { continue; } }
+    if (namesGone(l, c)) continue;
+    l.flags.fhReunionDone = l.year;
+    l.flags.fhReunionVia = id;
+    return sceneId ? { ...c, scene: sceneId } : c;
+  }
+  return null;
+}
+
+function firstHourHighlightCard(state, sceneId) {
+  const l = ensure(state);
+  if (l.year < 20 || l.year > 22) return null;
+  const pool = EVENTS.filter((e) => e && /^a2e15_/.test(e.id || '')
+    && !l.seen[e.id] && !e.debug
+    && (!e.ageMin || l.year >= e.ageMin)
+    && (!e.ageMax || l.year <= e.ageMax)
+    && (!e.cond || e.cond(state))
+    && !namesGone(l, e)
+    && (!e.scenes || e.scenes.includes(ANY) || e.scenes.includes(sceneId)));
+  if (!pool.length) return null;
+  return (fates.weightedPick && fates.weightedPick(state, pool)) || pool[0];
+}
+
+function firstHourGuideFor(state, sceneId) {
+  const l = ensure(state);
+  const G = FIRST_HOUR_GUIDE;
+  const y = l.year;
+  if (!l.origin || y < G.from || y > G.to) return null;
+  if (l.flags.fhGuideOff) return null; // 仅供 A6 模拟对照（--no-guide），正式流程不写
+  if (Number(l.flags.fhGuideAt) === y && Number(l.flags.fhGuideNYear) >= G.maxPerYear) return null;
+  if (Number(l.flags.fhGuideAt) !== y) {
+    l.flags.fhGuideAt = y;
+    l.flags.fhGuideNYear = 0;
+  }
+  if ((Number(l.flags.fhGuideN) || 0) >= G.maxPerLife) return null;
+  const st = fhRawStatus(state);
+  const tryOne = (key, fn) => {
+    if ((Number(l.flags.fhGuideN) || 0) >= G.maxPerLife) return null;
+    const card = fn();
+    if (!card || !card.id) return null;
+    fhMarkGuide(l, card, key);
+    l.flags.fhGuideNYear = (Number(l.flags.fhGuideNYear) || 0) + 1;
+    return card;
+  };
+  // 截止顺序：账本 18 → 人物重逢 18 → 回响 17 → 高光 20；最晚 22 岁全部落位
+  if (!st.ledger.hit && y >= G.items.ledger.from) {
+    const c = tryOne('ledger', () => firstHourLedgerCard(state, sceneId));
+    if (c) return c;
+  }
+  if (!st.reunion.hit && y >= G.items.reunion.from) {
+    const c = tryOne('reunion', () => firstHourReunionCard(state, sceneId));
+    if (c) return c;
+  }
+  if (!st.echo.hit && y >= G.items.echo.from) {
+    const c = tryOne('echo', () => firstHourEchoCard(state));
+    if (c) return c;
+  }
+  if (!st.highlight.hit && y >= G.items.highlight.from) {
+    const c = tryOne('highlight', () => firstHourHighlightCard(state, sceneId));
+    if (c) return c;
+  }
+  return null;
+}
+
 /* 有名字的人：只在特定地方出现，只出现一次。他们记得你。 */
 export const NPCCARDS = [
   {
@@ -6165,6 +6402,17 @@ export function drawEvent(state, sceneId, force = false) {
     if (own.length && (!seenAny || Math.random() < 0.72)) card = pick(own);
   }
 
+  // 0.866) W7-A6 首小时自然引导：骨架卡都让完路后，16–22 岁缺哪类惊喜点就补哪类。
+  //        只补既有内容，不改抽卡权重/判定；年度遮挡上限见 FIRST_HOUR_GUIDE。
+  if (!card) {
+    const fhCard = firstHourGuideFor(state, sceneId);
+    if (fhCard) {
+      l.evCount += 1;
+      l.lastEv = l.year;
+      return sceneId ? { ...fhCard, scene: sceneId } : fhCard;
+    }
+  }
+
   // 0.85+) 第二幕：二十六到七十五岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
@@ -6392,6 +6640,18 @@ export function drawSideEvent(state, sceneId) {
   const scene = sceneId || 'map';
   if (isDead(state)) return null;
   if (l.sideYear === l.year) return null; // 一年只补一拍
+  // W7-A6：首小时惊喜点引导优先占余拍位（17 岁起，仍是一年只补一拍；骨架卡在主拍先走）
+  if (l.origin) {
+    const fhCard = firstHourGuideFor(state, sceneId);
+    if (fhCard) {
+      l.sideYear = l.year;
+      l.sideN = (Number(l.sideN) || 0) + 1;
+      l.evCount += 1;
+      l.lastEv = l.year;
+      if (fhCard.trial) l.lastTrialCardN = l.drawN || 0;
+      return scene ? { ...fhCard, scene } : fhCard;
+    }
+  }
   if (l.year < 18 || !l.origin) return null; // 出身前后先让主拍把开头讲完
   const midOpen = l.year >= 26 && l.year <= 76;
   const isSkeleton = (e) => {
@@ -9607,6 +9867,7 @@ export function breakthrough(state, modeId = 'steady') {
   }
   l.realm = cur + 1;
   l.realmAt = l.year; // 破境这一年，路线的新一层卡池开张
+  if (!l.flags.fhBreakAt) l.flags.fhBreakAt = l.year;
   // 到境必须渡小劫：不是台上那一道雷，它只问「这副身子装不装得下这一境的寿元」。
   // 过了拿全额；不过则境界照旧，寿元只长到区间中点——面板上那句文案就是这么来的。
   const half = Math.round((REALMS[cur].span + next.span) / 2);
@@ -11132,6 +11393,7 @@ export function annualTick(state) {
     l.dsl.due = 1;
     l.dsl.dueYear = l.year;
     l.dsl.poked = 0;
+    if (!l.flags.fhTrialAt) l.flags.fhTrialAt = l.year;
     out.push('宗门大比：执事房把你的名字贴上了墙');
   }
   // 月俸：每五年一领。地位不是虚名，执事房认这个

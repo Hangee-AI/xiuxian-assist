@@ -2065,6 +2065,9 @@ function showYearChoice(done) {
       }
       if (done) done();
       scheduleWayDue();
+      // W7-A6：年牌收起后再点名一次——原先 dslNudge() 紧跟在 showYearChoice() 后，
+      // 年牌还开着，大比到期会被面板判成「手上正开着别的东西」而吞掉；这里补一次。
+      dslNudge();
     });
   });
 }
