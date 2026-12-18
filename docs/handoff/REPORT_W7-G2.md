@@ -268,3 +268,12 @@
 - `evidence/sim-pace-40.json` / `sim-pace-300.json`；`evidence/test-first-card-baseline.json`。
 - `evidence/branch-state.tsv`、`evidence/w7-branch-matrix.tsv`、`evidence/ls-remote-w7.txt`。
 - `evidence/logs/`：`node-check-all.log`、`build-all.log`、`npm-ci.log`、`release-check-baseline.log`、`release-check-g2.log`、`metrics-gate*.log`、全部 `test-*.log`、`validate-content.log`、`verify-rights-ledger*.log`、`sim-*.log`、`density-report.log`、`audit-act2.log`、`wave2-{A6,E4,E5}-*.log`。
+
+---
+
+## 10. 推送状态与交付
+
+- 推送命令：临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token；仅进程环境变量，未写入文件/remote URL/`.git/config`；`credential.helper` 清空）执行 `git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-G2` → **成功（rc=0，非 403，无需 bundle）**。
+- 远端实测：`git ls-remote origin refs/heads/deliver/W7-G2` → `fbb3b08b55716a4f13c00972f8973150ab35fb1e`（与本地 HEAD 一致；回填本段后的文档提交为快进追加，最终 tip 以 `ls-remote` 为准）。
+- 未 push `main` / `lingxu/integration`；未 force；未部署。
+- 交付副本：`deliver/W7-G2/REPORT_W7-G2.md`（与本报告同文）、`deliver/W7-G2/manifest.txt`、`deliver/W7-G2/SHA256SUMS.txt`。
