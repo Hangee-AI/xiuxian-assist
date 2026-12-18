@@ -4270,12 +4270,8 @@ function spiritCard(s) {
 
 const FACTIONS = { metal: '金锋一脉', wood: '木灵谷', water: '水镜峰', fire: '离火院', earth: '厚土堂' };
 
-/** 测灵根后的唯一方向提示：跟 life.nextStep 同源，愿未立时只说立愿与可选采药。 */
+/** 测灵根后的唯一方向提示：一律读 life.nextStep，与底栏/HUD 入门同源。 */
 function gateNextLine() {
-  const l = life.ensure(state);
-  if (!l.run || !l.run.key) {
-    return '下一步：十八岁那年立愿（结丹 / 报仇 / 护山 / 寻人）；想先备药，就往南去迷雾森林采药。';
-  }
   const nx = life.nextStep(state);
   const sub = nx.sub ? `（${nx.sub}）` : '';
   return `下一步：${nx.label}${sub}。`;

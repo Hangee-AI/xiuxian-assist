@@ -1,0 +1,54 @@
+PASS 修复1 首账兜底在 life.js
+PASS 修复2 回声独立卡位在 life.js
+PASS 修复3 灵根后下一步在 life.js
+PASS 修复3 gateNextLine 统一读 nextStep
+PASS 未改存档 key / 路由
+PASS 场景 01-first-card 有记录
+PASS 01-first-card 录屏存在且 ≤60s · 18.48s
+PASS 01-first-card 录屏 sha256 一致
+PASS 01-first-card 无 pageError · []
+PASS 场景 02-first-ledger 有记录
+PASS 02-first-ledger 录屏存在且 ≤60s · 8.28s
+PASS 02-first-ledger 录屏 sha256 一致
+PASS 02-first-ledger 无 pageError · []
+PASS 场景 03-first-echo 有记录
+PASS 03-first-echo 录屏存在且 ≤60s · 7.76s
+PASS 03-first-echo 录屏 sha256 一致
+PASS 03-first-echo 无 pageError · []
+PASS 场景 04-first-breakthrough 有记录
+PASS 04-first-breakthrough 录屏存在且 ≤60s · 9.64s
+PASS 04-first-breakthrough 录屏 sha256 一致
+PASS 04-first-breakthrough 无 pageError · []
+PASS 场景 05-ending 有记录
+PASS 05-ending 录屏存在且 ≤60s · 5.68s
+PASS 05-ending 录屏 sha256 一致
+PASS 05-ending 无 pageError · []
+PASS 场景截图 ≥18 张 · 20 张
+PASS 截图均为 1440×900
+PASS 冷启动时长 ≥590s · 600.3s
+PASS 冷启动里程碑 firstcard · 3.4
+PASS 冷启动里程碑 firstledger · 45.3
+PASS 冷启动里程碑 firstecho_ledger · 248.6
+PASS 冷启动里程碑 firstbreak · 70.0
+PASS 冷启动无 pageError · []
+PASS 回归 test-first-hour · PASS 88 · FAIL 0
+PASS 回归 test-goals · PASS 41 · FAIL 0
+PASS 回归 test-way-fallback · PASS 21 · FAIL 0
+PASS 回归 test-fates · 87 PASS / 0 FAIL
+PASS 回归 test-actions · 75 PASS / 0 FAIL
+PASS 回归 test-endings · 99 PASS / 0 FAIL
+PASS 回归 test-ledger · 222 PASS / 0 FAIL
+PASS 回归 test-breaking · 108 PASS / 0 FAIL
+PASS validate-content ERROR 0
+PASS check-chain 通过
+PASS node --check 通过
+PASS 探针 旧事回望 12/12
+PASS 探针 世界回声 12/12
+PASS 报告存在
+PASS 报告不拼跨口径数字（717/322,508）
+PASS 报告含 3 个劝退点
+PASS deliver 报告副本
+PASS deliver manifest
+PASS deliver SHA256SUMS
+
+W7-F6 verify: PASS 52/52

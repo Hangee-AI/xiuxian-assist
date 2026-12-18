@@ -1,0 +1,137 @@
+
+== Ⅰ. 结构接线（三个记忆点 / 回响表 / 开场状态） ==
+PASS Ⅰ-1 开局年岁 16 · got=16
+PASS Ⅰ-2 开局寿元上限 80 · got=80
+PASS Ⅰ-3 开局寿元剩 64 · got=64
+PASS Ⅰ-4 开局境界练气 · got=练气
+PASS Ⅰ-5 开局道行 0 · got=0
+PASS Ⅰ-6 开局灵石 0 · got=0
+PASS Ⅰ-7 开局因果为空 · got=0
+PASS Ⅰ-8 开局心事 1 条（先立住脚） · got=1
+PASS Ⅰ-9 开局 HUD 文案无 NaN/undefined · 
+PASS Ⅰ-10 19 岁一定摆出 ch1_coal · ch1_coal
+PASS Ⅰ-11 ch1_coal 三个选项 · got=3
+PASS Ⅰ-12 ch1_coal 第一项带真实 fx（会写账） · got=function
+PASS Ⅰ-13 ch1_coal 选项 0 是「把炭留给他」 · 把炭留给他
+PASS Ⅰ-14 lg_med_open 在 LEDGER_OPENERS 里 · ageMin=18 ageMax=60
+PASS Ⅰ-15 lg_med_open 丹房可开（scenes 含 alchemy） · alchemy/map/gate
+PASS Ⅰ-16 lg_med_open 选项 0 记账 · 端起来喝了（欠一碗药钱）
+PASS Ⅰ-17 med 回响表有两幕 · 2
+PASS Ⅰ-18 med 第一幕标题是「陈执事把账本翻到那一页」 · 陈执事把账本翻到那一页
+PASS Ⅰ-19 lg_night_open 在 LEDGER_OPENERS 里 · ageMin=20
+PASS Ⅰ-20 lg_night_open 林子可开（scenes 含 forest） · forest/map/gate
+PASS Ⅰ-21 night 回响表两幕：来还 / 旧铜钱 · 裴七来还那一夜 → 裴七的一枚旧铜钱
+PASS Ⅰ-22 炭房回响按 give/promise/take 分岔 · 三段正文互不相同
+PASS Ⅰ-23 give 支正文写「一包炭」与「老孙」 · 十二年过去，炭房的老孙让人捎来一包炭，旧布裹着。「他说那年冬至，您把最后一块让给
+PASS Ⅰ-24 主线第一幕是 s01_gate · s01_gate@16
+PASS Ⅰ-25 主线第一幕在 16 岁 · got=16
+PASS Ⅰ-26 首张卡先问出身（o_pick） · got=o_pick
+PASS Ⅰ-27 o_pick 至少一个可点选项 · 山里人家 · 种地出身
+PASS Ⅰ-28 选完出身，下一年是主线入口 · s01_gate
+PASS Ⅰ-29 出身已定（origin 非空） · mountain
+
+== Ⅱ-1. 主线入口（真实 drawEvent 顺序） ==
+PASS Ⅱ-1 头几次抽卡内出现主线幕 · o_pick@16 → s01_gate@16
+PASS Ⅱ-2 s01_gate 已记入 story.seen · s01_gate
+PASS Ⅱ-3 主线入口在 16–18 岁之间 · 首幕@16
+PASS Ⅱ-4 换章卡按境界推进（练气仍是第 1 章） · 章号 0
+
+== Ⅱ-2. 记忆点一：第一章炭房回响（ch1_coal → lg_coal_sun_give → 一包炭） ==
+PASS Ⅱ-5 19 岁拿到 ch1_coal · Y19 ch1_coal
+PASS Ⅱ-6 选项 0 写下 lg_coal_sun_give · kind=favor amount=1
+PASS Ⅱ-7 账期 12 年（19 → 31） · got=31
+PASS Ⅱ-8 炭账挂在山门（gate） · got=gate
+PASS Ⅱ-9 31 岁账本回响是 lg_lg_coal_sun_give_0 · got=lg_lg_coal_sun_give_0
+PASS Ⅱ-10 回响正文是「一包炭」这一支 · 十二年过去，炭房的老孙让人捎来一包炭，旧布裹着。「他说那年冬至，您把最后一块让给了他。」捎话…
+PASS Ⅱ-11 回响卡带因果样式与账主名 · 炭房老孙 / 恩
+PASS Ⅱ-12 了结后离账 · 剩 0 条
+PASS Ⅱ-13 ledgerDone 记下 lg_coal_sun_give · Y31
+PASS Ⅱ-14 功德按真账累加（开头 +8、收炭 +4） · merit=12
+
+== Ⅱ-3. 记忆点二：陈执事的一碗药（lg_med_open → lg_med_chen → 账本/旧药盒） ==
+PASS Ⅱ-15 22 岁丹房开出 lg_med_open · Y22 lg_med_open
+PASS Ⅱ-16 开头卡挂丹房头图 · got=alchemy
+PASS Ⅱ-17 开头卡三个选项 · 3
+PASS Ⅱ-18 付灵石那一项：没钱不可点（cond 真实生效） · got=false
+PASS Ⅱ-19 选项 0 写下 lg_med_chen（约 · 欠陈执事一碗药） · kind=pact stage=0
+PASS Ⅱ-20 账期 8 年（22 → 30） · got=30
+PASS Ⅱ-21 药账挂在丹房（alchemy） · got=alchemy
+PASS Ⅱ-22 30 岁陈执事还在山上（41 岁才离场） · chen_new=false
+PASS Ⅱ-23 30 岁账本回响是 lg_lg_med_chen_0 · got=lg_lg_med_chen_0
+PASS Ⅱ-24 回响卡标题与 med 第一幕一致 · 陈执事把账本翻到那一页
+PASS Ⅱ-25 持丹前「递上一炉丹」不可点 · got=false
+PASS Ⅱ-26 持丹后同一选项可点 · got=true
+PASS Ⅱ-27 第一幕结清，续账 lg_med_chen_2 挂上 · done=30
+PASS Ⅱ-28 第二幕回响仍在 41 岁之前 · Y40
+PASS Ⅱ-29 第二幕是「陈执事留下一只旧药盒」 · 陈执事留下一只旧药盒
+PASS Ⅱ-30 陈执事这条链在离山前走完（没被搁账） · lost=无
+
+== Ⅱ-4. 记忆点三：裴七替他守一夜（lg_night_open → 来还 → 旧铜钱） ==
+PASS Ⅱ-31 22 岁林子开出 lg_night_open · Y22 lg_night_open
+PASS Ⅱ-32 开头卡挂林子头图 · got=forest
+PASS Ⅱ-33 选项 0 写下 lg_night_peiqi（恩 · 他说回来还） · kind=favor amount=1
+PASS Ⅱ-34 守夜花掉 1 年（选项里的 spend 真的走） · got=23
+PASS Ⅱ-35 账期 6 年（23 → 29） · got=29
+PASS Ⅱ-36 恩账挂在林子（forest） · got=forest
+PASS Ⅱ-37 第一幕「裴七来还那一夜」 · got=lg_lg_night_peiqi_0
+PASS Ⅱ-38 标题对得上夜链第一幕 · 裴七来还那一夜
+PASS Ⅱ-39 第一幕结清 + 续账 lg_night_peiqi_2 挂上 · done=29 / 续账 due=39
+PASS Ⅱ-40 续账再等 10 年 · got=10
+PASS Ⅱ-41 没有误接裴七的仇账（grudge） · night ≠ grudge
+PASS Ⅱ-42 第二幕是「裴七的一枚旧铜钱」 · 裴七的一枚旧铜钱
+PASS Ⅱ-43 夜链两笔都了结 · done=lg_night_peiqi,lg_night_peiqi_2
+PASS Ⅱ-44 推回铜钱得功德 +12 · merit=20
+
+== Ⅱ-5. 跳岁合法性（S-12 §5.2：不能只把 year 改成 31） ==
+PASS Ⅱ-45 跳岁后年岁按真年推进 · 16 → 41
+PASS Ⅱ-46 41 岁陈执事离场被世界钟记下 · world.chen_new=true
+PASS Ⅱ-47 离场后 namesGone 拦掉写着他名字的卡 · namesGone=true
+PASS Ⅱ-48 人走了的账被搁账（ledgerLost.shelved） · shelved@41
+PASS Ⅱ-49 章结算跟着跳岁跑（章号/进度是数） · 章号 0 · 自 16 年
+
+== Ⅲ. 自然首世切片（12 个种子 × 2 次抽卡/年，上限 60 年 = 前 60 分钟纯沙漏） ==
+口径：每年 1 次沙漏抽卡 + 每年 DRAWS−1 次转场/静修抽卡；选卡策略＝有记账选项就接账，否则第一个可点项。
+PASS Ⅲ-1 全程 HUD 关键状态合法（无 NaN / 越界 / 账目不一致） · 12 世逐拍校验通过
+PASS Ⅲ-2 每世都撞上主线入口 · 首幕 17–17 岁
+PASS Ⅲ-3 首次回响 ≥90% 世间面（100%） · 首次 29–31 岁
+PASS Ⅲ-4 每世至少开出一笔账 · 账面 12–30 笔
+PASS Ⅲ-5 单世见过 ≥20 张不同事件卡（D-3 目标是 45） · distinct 48–78 · 中位 66
+
+逐世观测：seed | 年岁 | 卡数/不同 | 主线首幕 | 首次回响 | ch1_coal | med | night | 账(开/了/失)
+9001 | 16→77 | 70/70 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 29/21/3
+9138 | 16→76 | 72/72 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 28/22/3
+9275 | 16→78 | 66/66 | s01_gate@17 | 账本回响@30 | 28 | 32 | 21 | 23/18/1
+9412 | 16→76 | 48/48 | s01_gate@17 | 账本回响@29 | 42 | 64 | 65 | 12/9/1
+9549 | 16→77 | 60/59 | s01_gate@17 | 账本回响@31 | 27 | 21 | 30 | 26/18/1
+9686 | 16→76 | 68/68 | s01_gate@17 | 账本回响@30 | 28 | 31 | 32 | 27/20/3
+9823 | 16→76 | 64/64 | s01_gate@17 | 账本回响@31 | 28 | 35 | 37 | 25/19/2
+9960 | 16→76 | 66/66 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 26/21/2
+10097 | 16→77 | 78/78 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 30/23/4
+10234 | 16→76 | 60/60 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 23/13/3
+10371 | 16→76 | 66/66 | s01_gate@17 | 账本回响@30 | 28 | 32 | 21 | 28/19/2
+10508 | 16→79 | 62/62 | s01_gate@17 | 账本回响@29 | 27 | 27 | 32 | 21/16/1
+
+三个记忆点命中：ch1_coal 12/12（100%，首见 27–42 岁）；lg_med_open 12/12（100%，首见 21–64 岁，中位 27）；lg_night_open 12/12（100%，首见 21–65 岁，中位 31）
+med 账在 41 岁陈执事离山后被搁账：12/12 世；开链晚于 33 岁（注定赶不上 41 岁前的回响）：2/12 世
+PASS Ⅲ-6 炭房记忆点 ≥80% 世界面（100%） · 首见 27–42 岁
+WARN Ⅲ-7 陈执事记忆点在自然排期里不可靠 · 100% 世见到开头，其中 12 世在 41 岁离山后被搁账；开场年岁 21–64
+PASS Ⅲ-8 裴七记忆点 ≥80% 世界面（100%） · 首见 21–65 岁
+首次回响类型：账本回响 12
+
+抽卡次数/年 | ch1_coal | med 首见(中位) | night 首见(中位) | 首次回响中位 | med 搁账
+1 次 | 6/6 | 6/6 (55) | 6/6 (59) | 30 岁 | 6 世
+2 次 | 6/6 | 6/6 (29) | 6/6 (31) | 30 岁 | 6 世
+3 次 | 6/6 | 6/6 (19) | 6/6 (30) | 29 岁 | 6 世
+
+结论：ch1_coal 在 1–3 次抽卡/年都见得到（首见 27–42 岁）；lg_med_open / lg_night_open 只在抽卡次数最多的口径下才稳定（1 次/年：med 6/6、night 6/6，首见中位 55 / 59 岁）。
+按 S-12 §8.2：自然首世切片里三个记忆点不能同时落在前 20–30 分钟；Demo 需 K-18 的导演跳岁，正式版要不要提排期属 D-1/D-3，交 lead 定（本脚本只报不改）。
+
+== Ⅳ. 可复现性（同 seed 两次跑必须一模一样） ==
+PASS Ⅳ-1 同 seed 两次结果一致 · 76|64|64|27|27|31|lg_lg_lend_shen_0@29|17|lg_med_chen:shelved,lg_taimu_laozu:shelved
+PASS Ⅳ-2 换 seed 结果不同（随机数真的在起作用） · 777 ≠ 778
+PASS Ⅳ-3 跑完 Math.random 已还原 · function random() { [native code] }
+
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。

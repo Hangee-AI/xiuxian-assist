@@ -1,0 +1,77 @@
+[
+ {
+  "name": "01-first-card",
+  "duration_sec": 17.8,
+  "page_errors": [],
+  "bad_responses": [
+   [
+    404,
+    "http://127.0.0.1:4221/assets/video/intro-a-poster.jpg"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4221/assets/video/intro-a-poster.jpg"
+   ]
+  ],
+  "staging": "none（全冷启动）",
+  "video": "videos/01-first-card.mp4",
+  "video_sec": 18.48,
+  "video_bytes": 1250666,
+  "video_sha256": "575299621565be4b0526e2312a6d1bb31b4b2795aa1707b33fa4cc8f4a6bee07"
+ },
+ {
+  "name": "02-first-ledger",
+  "duration_sec": 8.29,
+  "page_errors": [],
+  "bad_responses": [],
+  "staging": "注入第 20 年（游历→第 21 年触发首账）：{'year': 20, 'dao': 0, 'ledger': 0}",
+  "video": "videos/02-first-ledger.mp4",
+  "video_sec": 8.28,
+  "video_bytes": 736837,
+  "video_sha256": "5fa2762cdec4b89e747ade467bf5ba32fd47eea69f4ffc368b03e23411887293"
+ },
+ {
+  "name": "03-first-echo",
+  "duration_sec": 7.4,
+  "page_errors": [],
+  "bad_responses": [],
+  "staging": "注入第 35 年 + 一条到期账（due=30）：{'year': 35, 'dao': 0, 'ledger': 1}",
+  "video": "videos/03-first-echo.mp4",
+  "video_sec": 7.76,
+  "video_bytes": 635195,
+  "video_sha256": "f6b72db43f2fee4769fe74b828fc03653a9b3a80138a61f19343ced963f689e0"
+ },
+ {
+  "name": "03b-old-echo",
+  "duration_sec": 5.07,
+  "page_errors": [],
+  "bad_responses": [],
+  "staging": "注入第 31 年 + 一条 20 岁旧事 omen：{'year': 31, 'dao': 0, 'ledger': 0}",
+  "video": "videos/03b-old-echo.mp4",
+  "video_sec": 5.8,
+  "video_bytes": 426243,
+  "video_sha256": "9bdbbae3893c5472e80366d435f820ab64571acdc42c350ad01ada2f1d336fc1"
+ },
+ {
+  "name": "04-first-breakthrough",
+  "duration_sec": 9.56,
+  "page_errors": [],
+  "bad_responses": [],
+  "staging": "注入第 30 年 / 道行 80；Math.random=0.01 固定必成演示演出：{'year': 30, 'dao': 80, 'ledger': 0}",
+  "video": "videos/04-first-breakthrough.mp4",
+  "video_sec": 9.64,
+  "video_bytes": 608422,
+  "video_sha256": "869efc78945a6ca774ee7b098208e2b64024fdec59fced7768a1a2840296b3e4"
+ },
+ {
+  "name": "05-ending",
+  "duration_sec": 6.28,
+  "page_errors": [],
+  "bad_responses": [],
+  "staging": "注入第 120 年 / 渡劫成功旗标 / resolve=up 后调用 window.__scene.death()：{'year': 120, 'dao': 200, 'ledger': 0}",
+  "video": "videos/05-ending.mp4",
+  "video_sec": 5.68,
+  "video_bytes": 385713,
+  "video_sha256": "7c754abd3b9e2ab2a3f3b58c2d2cc394a397bd57810dade7e6381292473efbe9"
+ }
+]
