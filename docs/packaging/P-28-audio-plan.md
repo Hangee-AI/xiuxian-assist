@@ -6,19 +6,21 @@
 > 上游事实：`docs/art/LICENSE_LEDGER_H07.md`、`docs/art/LICENSE_VERIFY.md`、`assets/CREDITS.md`、`src/bgm.js`、`src/audio.js`、P-24 授权台账。
 > 性质：只写文档；不执行构建/发布。
 
+> **W6-15 复核更新（2026-12-18）**：仓库 `public/assets/voice/bgm/` 仍为 0；但发布树 `efbdd46` / 线上 `https://xiuxian1-a10.pages.dev` **实际有 8 首遗留 BGM（bgm-1..6 + battle + ending，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + `intro-a-full/b-full`**，全部 HTTP 200。来源为旧版剪映导出件/未知（不是 L-02 的 4 首 Purple Planet 46s 片段），无商用凭证 → **P0**。发行前必须由 lead 从发布树删除并重建发布，或由用户补授权；不得把现有遗留曲写成可用 BGM。详见 `L-02-rights-ledger.md §12`、`docs/handoff/REPORT_W6-15.md`。
+
 ---
 
 ## 0. 当前音频现状（先看事实）
 
 | 项 | 当前集成包 v0.3.0 事实 | 依据 |
 |---|---|---|
-| BGM 文件数 | **0** | `public/assets/voice/bgm/` 无文件；`dist` 清单 BGM 0 |
+| BGM 文件数 | **仓库 0；发布树/线上 8（P0 遗留）** | 仓库 `public/assets/voice/bgm/` 无文件；发布树 `efbdd46` 有 8 首遗留（11.12 MiB，全部 200），见 L-02 §12 |
 | 已移除的 4 首 BGM | `bgm-1..4`（Purple Planet / Geoff Harvey，Eastern Horizons 专辑）**已从包内移除**，仅留台账记录 | `docs/art/LICENSE_VERIFY.md` §1；`LICENSE_LEDGER_H07.md` §2 |
 | 移除原因 | FMA 曲目页标 CC BY 4.0，但权利人自站 `/licences` 要求售卖游戏购买 Standard 授权（`/using-our-music` 免费范围限 ≤5,000 份数字分发），授权口径冲突 | 同上 |
 | 回退行为 | `src/bgm.js` 在 `bgm-1..6` 缺失时回退到 WebAudio 现场合成古琴；功能可用 | `src/bgm.js` |
 | 已入库音效 | `public/assets/voice/sfx/chest_open.mp3`（CC0 1.0，Oiboo，OpenGameArt） | P-24 §1 |
 | 程序化音效 | `src/audio.js`（界面/行动/剑击/落药/渡劫雷声/翻页等，WebAudio 合成）；后山/秘境/云游另有现场合成环境声 | `src/audio.js`、`src/shijing/audio.js`、`src/yujian/fx.js` |
-| 旧版剪映导出 BGM | **不在当前包内**；历史来源凭证缺失，不得进发行包或对外称可商用 | P-24 §2 |
+| 旧版剪映导出 BGM | **仓库包内 0；发布树/线上仍有 8 首（P0）**；历史来源凭证缺失，必须下线/补授权，不得对外称可商用 | P-24 §2；L-02 §12 |
 | 运行时 AI | 无；游戏内不调用任何模型 | P-02 §4-Q7 / P-04 §2 |
 
 **红线**：本文规划的 10 段新曲全部为「新曲 · 来源待确认」，未采购/生成/落凭证前不得写成已授权、可商用；不把已移除的 4 首 BGM 列入在包素材或回退表。

@@ -6,6 +6,11 @@
 > 事实源：`docs/art/LICENSE_LEDGER_H07.md`、`docs/art/LICENSE_VERIFY.md`、`assets/CREDITS.md`、`src/bgm.js`、`src/audio.js`、`src/fonts.js`、`public/assets/`、`package.json`。
 > 性质：文档（不做法律意见）；不把未确认写成已确认；不把已移除素材写成在包素材。
 
+> **W6-15 复核更新（2026-12-18，优先于下文旧行）**：
+> - 仓库 `public/assets/**` 130 文件仍 100% 一致；但**发布树 `efbdd46` / 线上实际有 8 首遗留 BGM（bgm-1..6 + battle + ending，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + 2 段整段旁白（intro-a-full/b-full）**，全部 HTTP 200。来源按仓库证据为旧版剪映导出件（非 L-02 的 4 首 Purple Planet 46s 片段；音频相关性 <0.06），均无商用凭证 → **P0，必须下线或补授权**。详见 `L-02-rights-ledger.md §12`、`docs/handoff/REPORT_W6-15.md`。
+> - **G-01 OpenRAIL 取证 PASS**（全文/模型卡/权重 sha256 已归档 `docs/packaging/asset-receipts/openrail/`）；**G-02 PASS**（`THIRD_PARTY_LICENSES.txt` 已生成并接入 `publish.sh`，待 lead 重建发布带入发布树）；**G-04 Steam AI 披露回执 BLOCKED**（缺回执，需用户/lead 提交）；**G-08 法务/lead 签收 BLOCKED**。
+> - 发布树逐文件台账：`L-02-publish-tree-ledger.json`（751 文件 100% 有状态：CLEAR 504 / BLOCKED 247，含 11 个 P0 音频）。H-04X 8 张结局 CG 此前未同步（`publish.sh` 白名单漏 `endings`），已补脚本待 lead 重建。
+
 ---
 
 ## 0. 结论先看（当前集成包 v0.3.0 的音频 / 字体 / 贴图实况）
@@ -19,7 +24,7 @@
 | 贴图 `cloud.jpg` | **是** | Poly Haven `kloofendal_48d_partly_cloudy_puresky` 云区裁切（Greg Zaal / Jarod Guest） | **CC0 1.0** | 是 | 不要求 | 同上 |
 | 开箱音效 `chest_open.mp3` | **是** | OpenGameArt `open-chest-sfx`（Oiboo） | **CC0 1.0** | 是 | 不要求 | `LICENSE_VERIFY.md` §4 |
 | 环境音乐 `bgm-1..4.mp3`（4 首） | **否，已从包内移除** | Free Music Archive / Purple Planet（Geoff Harvey，Eastern Horizons 专辑） | FMA 标 CC BY 4.0，但权利人自站要求售卖游戏购买 Standard 授权，口径冲突 | **不确认可直接商用** | — | `LICENSE_VERIFY.md` §1；`LICENSE_LEDGER_H07.md` §2 |
-| 包内 BGM 文件总数 | **0** | — | — | — | — | `dist` 清单 0 个 BGM；`src/bgm.js` 回退合成古琴 |
+| 包内 BGM 文件总数 | **仓库 0 / 发布树 8（P0 遗留）** | — | 发布树遗留件无授权凭证 | **不能商用** | — | `L-02-rights-ledger.md §12`；`L-02-publish-tree-ledger.json` |
 
 > **关键事实（已执行）**：LX-INT11 已删除 `public/assets/voice/bgm/bgm-1..4.mp3`（4 个文件共 1,843,090 B），不进入 `dist/` 与可玩包；`assets/CREDITS.md` 已删除其 CC BY 署名段；`src/bgm.js` 恢复 `TRACKS = bgm-1..6`（文件缺失时走合成古琴回退）。**本台账不再把这 4 首列为在包素材**，只保留移除与核验记录。
 
@@ -49,7 +54,7 @@
 | `bgm-2.mp3`（The Rice Fields） | **已从包内移除** | 同上 | 原 sha256 `f83f3f60…ed36` 仅留档 |
 | `bgm-3.mp3`（Far Eastern Scenic Ambience） | **已从包内移除** | 同上 | 原 sha256 `34f14d0d…ef24` 仅留档 |
 | `bgm-4.mp3`（Chinese Dragon） | **已从包内移除** | 同上 | 原 sha256 `97c3a1b8…1753` 仅留档 |
-| 旧版剪映导出 BGM（`bgm-1..6` / `battle` / `ending` 等历史引用） | **不在当前集成包内（包内 BGM 文件 0）** | 历史来源凭证缺失；当前 `public/assets/voice/bgm/` 无文件，`src/bgm.js` 缺失即回退合成古琴 | 历史风险登记沿用 `A-21-rights-ledger.md` / 旧 P-24；**未结清前不得进发行包，也不得用于对外宣传** |
+| 旧版剪映导出 BGM（`bgm-1..6` / `battle` / `ending` 等历史引用） | **仓库 `public/assets/voice/bgm/` 0 文件；但发布树 `efbdd46`/线上仍有 8 首（11.12 MiB）** | 历史来源凭证缺失；发布树 2026-11-28 提交遗留；`src/bgm.js` 缺失即回退合成古琴 | **P0**：未结清前不得留在发布树/不得对外宣传；由 lead 删除并重建发布（详见 L-02 §12） |
 | 心渊/剑狱旧曲（如存在） | **不在当前集成包内** | 无来源凭证；未进入本轮新增素材 | 沿用 A-21 未确认状态；不得进商店/预告片 |
 
 **包内音频现状**：BGM 文件 **0**；音效文件 **1**（`chest_open.mp3` CC0）；界面/行动/斗法/雷声/翻页等主要由 `src/audio.js` WebAudio 程序合成（项目自有）；`src/bgm.js` 在文件缺失时现场合成古琴（项目自有）。
@@ -64,7 +69,7 @@
 | 3D 资产（后山 hub / 秘境四图 GLB 等） | 部分为 AI 3D 生成工具产出；后山秘境五景为代码程序化生成（无外部模型/贴图/音频） | 程序化五景：干净；第三方/生成 GLB：**待补凭证** | 后山五景可写「代码程序化生成」；其他 GLB 不单独作授权宣称 | `P-04` §1.2；`src/shijing.js` 文件头 |
 | 开场视频 / 旁白 TTS | AI 生成视频 + TTS；凭证待用户归档 | **待补凭证** | 按 P-02/P-04 披露；保留「不含真人配音、不含对真人声音的克隆」 | `P-04` §1.4/§1.5 |
 | 文本与数据（`src/data_*.js` 等） | 项目自有数据文件；文本为 AI 辅助起草后人工逐条改写审校 | 项目自有；按 P-02 披露 AI 辅助 | 可对外引用权威数字与文本 | `P-02` §4-Q7；`P-04` §2 |
-| 代码依赖 `three` ^0.170.0 | `package.json`；3D 页面使用 | **MIT** | 随包附 MIT 声明 | `package.json`；`P-04` §3 |
+| 代码依赖 `three` ^0.170.0 / `pixelfx` | `package.json`；3D 页面 / 剑狱特效 | **MIT** | 已随包提供全文：`THIRD_PARTY_LICENSES.txt`（W6-15） | `package.json`；`THIRD_PARTY_LICENSES.txt`；`P-04` §3 |
 | 构建依赖 `vite` / `esbuild` | `package.json` devDependencies | **MIT**（仅构建期） | 不进运行包 | `P-04` §3 |
 | `@manycore/aholo-*` / `@manycore/aholo-viewer` | 资产/3DGS 工具链；主游戏运行包不依赖 | **未确认**（开发期；建议 `walk.html` / `viewer.html` 不进发行包） | 不对外宣称已授权；不作为商店主视觉 | `P-04` §3 |
 | Electron / Electron Builder（桌面壳） | `package.json` devDependencies | MIT（如随包需附声明） | 桌面版未验收出包前不写已发布 | `P-04` §3 |
@@ -118,8 +123,9 @@ grep -n "TRACKS\|回退\|合成" src/bgm.js | head
 ## 6. 未决项（待 lead / 用户）
 
 1. 旧 A-21 中仍挂起的 AI 图、视频、TTS、GLB、Aholo SDK 等凭证需用户/lead 补齐或按降级处置；未结清前不得对外称已授权。
-2. 若 lead 决定购买 Purple Planet Standard 授权，需要把付款凭证与授权范围（含发行介质、份数、署名格式）归档后再决定是否重新入库；当前事实仍是**包内不包含这 4 首**。
-3. 新 BGM 采购/生成按 P-28 执行，凭证落盘前不写入发行包。
+2. 若 lead 决定购买 Purple Planet Standard 授权，需要把付款凭证与授权范围（含发行介质、份数、署名格式）归档后再决定是否重新入库；当前事实仍是**仓库不包含这 4 首**，且发布树 8 首遗留 BGM 也不是这 4 首（见 L-02 §12）。
+3. 新 BGM 采购/生成按 P-28 执行，凭证落盘前不写入发行包；**W6-15 新增 P0：发布树遗留 8 首 BGM + tiyuan-01 + 2 段整段旁白须先下线/补证**。
+4. **W6-15 待用户/lead**：Steamworks AI 披露表单提交回执（G-04）、OpenRAIL 与 AI 披露文本法务/lead 签收（G-08）、发布树删除 BGM 并重建发布（G-06）。
 
 ---
 

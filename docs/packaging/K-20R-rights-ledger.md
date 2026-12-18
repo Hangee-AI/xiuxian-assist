@@ -4,6 +4,12 @@
 > 口径来源：仓库代码、`docs/handoff/REPORT_H-03.md`、`REPORT_H-03W.md`、`docs/art/H-03-scenes-refresh.md`、共享盘 `H-04/REPORT_H-04.md`、`H-04R/REPORT_H-04R.md`、`docs/packaging/P-04-assets-ai-legal.md`、`docs/packaging/A-21-rights-ledger.md`。
 > 只列可核对的事实与许可文本结论，**不做法律意见**；未确认项不写成「已清」。
 
+> **W6-15 复核更新（2026-12-18，优先于下文旧行）**：
+> - **发布树/线上音频 P0**：发布树 `efbdd46` 与线上有 8 首遗留 BGM（11.12 MiB）+ `tiyuan-01` + 2 段整段旁白，来源为旧版剪映导出件/未知，无商用凭证；不是 L-02 的 4 首 Purple Planet 46s 片段。必须下线或补授权（`L-02-rights-ledger.md §12`）。
+> - **G-01 PASS**：OpenRAIL-M/++ 全文、模型卡、HF 官方权重 sha256 已归档 `docs/packaging/asset-receipts/openrail/`；**G-02 PASS**：`THIRD_PARTY_LICENSES.txt` 已生成并接入 `publish.sh`（发布树待重建）；**G-04 BLOCKED**：Steamworks AI 披露回执仍缺（用户/lead）；**G-08 BLOCKED**：法务/lead 签收。
+> - **发布树逐文件台账**：`L-02-publish-tree-ledger.json` 751 文件 100% 有状态（CLEAR 504 / BLOCKED 247）；旧 NPC/CG/全景/妖兽/视频/Meowa 剑狱等仍为 P1 未确认；H-04X 8 张结局 CG 此前未同步，已补 `publish.sh` 待重建。
+> - **字体/贴图/音效/图标/插画**：基线 130 文件 100% 一致；H-03/H-04C/H-04X OpenRAIL 凭证已补；3 图标为纯手写 SVG；SDXL 基线/发布树 0 命中。
+
 ---
 
 ## 0. 一句话结论
@@ -97,13 +103,13 @@
 
 | 资产 | 代码引用 / 位置 | 来源（可点） | 许可 | 状态 / 需补 |
 |---|---|---|---|---|
-| Noto Serif SC 子集 `NotoSerifSC-subset.woff2` | `src/fonts.js:9` 指向 `./assets/fonts/NotoSerifSC-subset.woff2` | Noto Serif SC（Google/Adobe） | **SIL Open Font License 1.1**（`https://scripts.sil.org/OFL`） | 代码注释引用 `assets/fonts/LICENSE-NotoSerifSC.txt`（`src/fonts.js:2`），但基线快照 `public/` 只有 `assets/scenes/`，**未见字体文件与 OFL 文本**；需在完整工作区确认随包路径、保留 OFL 全文/版权行；子集化是否触发保留字体名（RFN）待用户/法务确认。 |
-| three.js `0.170.0` | `package.json` 依赖；后山秘境/3D 渲染 | `https://github.com/mrdoob/three.js` | **MIT** | 随包需附 MIT 许可声明。 |
-| pixelfx | `dungeon.html` 内嵌（`dungeon.html:15008` 起有 MIT 注释）；`scripts/build-pixelfx.mjs` | `https://github.com/patch-gg/pixelfx` | **MIT** | `dungeon.html` 目前只有一行注释，缺完整 MIT 文本与版权行；需 `THIRD_PARTY_LICENSES.txt` 收录。 |
-| Vite / esbuild | `package.json` devDependencies | `https://vitejs.dev/`、`https://esbuild.github.io/` | **MIT** | 仅构建期，不进运行包。 |
-| `@manycore/aholo-*` | `package.json`；asset/lux3d/world/viewer | `https://www.npmjs.com/org/manycore` | `package-lock.json` 记录 **MIT**（5 包） | 用于资产生成脚本与独立技术演示页（`walk.html`/`viewer.html` 等）；P-04/A-21 曾标「许可待确认」——以 lockfile MIT 记录为准仍需用户复核再分发条款；主玩法运行时不调用。 |
+| Noto Serif SC 子集 `NotoSerifSC-subset.woff2` | `src/fonts.js:9` 指向 `./assets/fonts/NotoSerifSC-subset.woff2` | Noto Serif SC（Google/Adobe） | **SIL Open Font License 1.1**（`https://scripts.sil.org/OFL`） | W6-15：基线已有 `public/assets/fonts/`（woff2 1,497,964 B + OFL 全文 4,350 B），逐字节核对通过；`@font-face` 实际存在；OFL 全文随包。 |
+| three.js `0.170.0` | `package.json` 依赖；后山秘境/3D 渲染 | `https://github.com/mrdoob/three.js` | **MIT** | W6-15：MIT 全文与版权行已入 `THIRD_PARTY_LICENSES.txt`（待 lead 重建发布带入发布树）。 |
+| pixelfx | `dungeon.html` 内嵌（`dungeon.html:15008` 起有 MIT 注释）；`scripts/build-pixelfx.mjs` | `https://github.com/patch-gg/pixelfx` | **MIT** | W6-15：`vendor/pixelfx/LICENSE` 全文已入 `THIRD_PARTY_LICENSES.txt`。 |
+| Vite / esbuild | `package.json` devDependencies | `https://vitejs.dev/`、`https://esbuild.github.io/` | **MIT** | 仅构建期，不进运行包；全文已入 `THIRD_PARTY_LICENSES.txt`。 |
+| `@manycore/aholo-*` | `package.json`；asset/lux3d/world/viewer | `https://www.npmjs.com/org/manycore` | `package-lock.json` 记录 **MIT**（5 包；上游全文未归档） | 用于资产生成脚本与独立技术演示页（`walk.html`/`viewer.html` 等）；当前发布树不含 walk/viewer；主玩法运行时不调用。 |
 | 后山秘境五景 | `src/shijing/` | 纯代码 three.js 程序化几何/贴图/天空/水面/粒子/音效 | 原创代码（three.js MIT） | 无外部模型/贴图/音频，可对外写「纯代码 3D」。 |
-| 音频 / 视频 / GLB / Fab / Meowa / TTS | 见 `A-21-rights-ledger.md`、`A-21-user-provided-list.md` | 剪映导出、豆包/即梦、Aholo、Fab/Megascans、Meowa、TTS | **多数未确认** | **不得写「全部已获商用授权」**；逐项按 `K-20R-user-checklist.md §2` 补凭证；拿不到就替换/停用。 |
+| 音频 / 视频 / GLB / Fab / Meowa / TTS | 见 `A-21-rights-ledger.md`、`A-21-user-provided-list.md`、`L-02-publish-tree-ledger.json` | 剪映导出、豆包/即梦、Aholo、Fab/Megascans、Meowa、TTS | **多数未确认；发布树遗留 8 首 BGM + tiyuan-01 + 2 段旁白为 P0** | **不得写「全部已获商用授权」「BGM 已清权」**；逐项补凭证；发布树遗留 BGM 由 lead 下线/用户补授权；拿不到就替换/停用。 |
 
 ---
 

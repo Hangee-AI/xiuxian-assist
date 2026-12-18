@@ -75,9 +75,12 @@ if [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ]; then
   cp -f "$FONT_SRC/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
   [ -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" ] && cp -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
 fi
+# W6-15：第三方许可全文随发布树分发（根目录 + dist-share）
+[ -f "$ROOT/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/THIRD_PARTY_LICENSES.txt" "$ROOT/dist-share/"
 # 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
 # 用 cp -r 整目录覆盖会把线上体积撑大四倍
-for d in beasts npc pano scenes cg video voice hero; do
+# W6-15：补 endings（H-04X 8 张结局 CG；此前白名单遗漏导致发布树/线上缺失）
+for d in beasts npc pano scenes cg video voice hero endings; do
   src="public/assets/$d"
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
@@ -179,6 +182,7 @@ cp -f "$ROOT/dist/index.html" "$PORT/index.html"
 cp -f "$ROOT/dist-share/scenes.html" "$ROOT/dist-share/panorama.html" \
       "$ROOT/dist-share/scenes.js" "$ROOT/dist-share/pano.js" "$ROOT/dist-share/robots.txt" \
       "$ROOT/dist-share/app-version.json" "$PORT/" 2>/dev/null || true
+[ -f "$ROOT/dist-share/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/dist-share/THIRD_PARTY_LICENSES.txt" "$PORT/"
 # A-18F：移动端补丁样式 / 离线 SW / pfx-lite.js 必须落在站点根目录（与 scenes.html / dungeon.html 同层）
 for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
   for d in "$ROOT/dist-share" "$ROOT/dist"; do

@@ -1,0 +1,1088 @@
+{
+  "meta": {
+    "task": "H-04R 商用可上架底模重出（DreamShaper-8 + LCM LoRA）",
+    "date": "2026-12-17",
+    "branch": "deliver/H-04R",
+    "baseline": "deliver/H-04 @ f3d4575",
+    "channel": "local CPU diffusion (DreamShaper-8 + LCM LoRA, H-03 verified)",
+    "model": "Lykon/dreamshaper-8 (fp16 diffusers, fp32 on CPU)",
+    "lora": "latent-consistency/lcm-lora-sdv1-5 (pytorch_lora_weights.safetensors, fused)",
+    "model_license": "creativeml-openrail-m (CreativeML OpenRAIL-M; commercial use permitted subject to use restrictions)",
+    "lora_license": "openrail++ (HF model card; H-03 report wrote MIT — corrected here)",
+    "pipeline": "StableDiffusionPipeline + LCMScheduler",
+    "steps": 6,
+    "guidance_scale": 1.5,
+    "size_in": [
+      512,
+      512
+    ],
+    "size_out": [
+      1024,
+      1024
+    ],
+    "upscale": "2x Lanczos",
+    "style_direction": "H-01 暗潮绘本 × 有限色块 × 粗轮廓的东方修仙调性（非写实）",
+    "qa_table": "single_subject/2 + composition_complete/2 + no_multi_face/2 + prop_correct/2 + background_usable/2 + no_frame_text/2 + no_hand_deformity/2 = 14",
+    "script": "scripts/art/gen-local-h04r.py",
+    "reference_only": "docs/art/gen/h04/* (SDXL-turbo, Stability Non-Commercial — NOT shippable)",
+    "total_candidates_generated_all_rounds": 80,
+    "rejected_seeds_all_rounds": 70,
+    "rounds": [
+      "r0/test prompt tuning: portrait_chen_danfeng 12 seeds",
+      "r1 first full round: 4 seeds per 10 assets + 4 su_law bonus",
+      "pass2: qingwu 4, baitang/pill/talisman/sword/zongzhu/su_law 24 seeds"
+    ],
+    "pass2": "round1 并排评审后重做最差 2 张（qingwu、icon_talisman→实际连同 icon_pill/icon_sword_intent/baitang/zongzhu 及 bonus su_law 一并重抽更严格提示词）；结果：6 个重做资产均未超过首轮最佳，最终保留首轮最佳种子（qingwu 8304 经裁边去框）。",
+    "oom_840": "DreamShaper-8 + LCM 6 步 840×1120 单张在本机 OOM exit 137（第 3 次实测 OOM），BLOCKED。",
+    "honest_verdict": "商用许可通道打通；10 张均为商用底模产物，但质量未达最终售卖标准（0 张可直接上架；5 张头像/半身可作草稿，3 图标/1 CG/1 场景不建议入库）。"
+  },
+  "assets": [
+    {
+      "id": "portrait_chen_danfeng",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：丹房 陈执事（elder_danfeng，丹峰长老）",
+      "file": "portrait_chen_danfeng.png",
+      "cutout": false,
+      "prompt": "flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a kind old man with long white beard holding a palm-leaf fan, brow scar, gray topknot with wooden pin, ochre patched robe, plain pure white background, no frame, no text",
+      "seed": 8121,
+      "candidates": [
+        {
+          "seed": 8101,
+          "gen_s": 53.42,
+          "selected": false
+        },
+        {
+          "seed": 8102,
+          "gen_s": 56.99,
+          "selected": false
+        },
+        {
+          "seed": 8103,
+          "gen_s": 58.7,
+          "selected": false
+        },
+        {
+          "seed": 8104,
+          "gen_s": 59.55,
+          "selected": false
+        },
+        {
+          "seed": 8111,
+          "gen_s": 57.71,
+          "selected": false
+        },
+        {
+          "seed": 8112,
+          "gen_s": 58.89,
+          "selected": false
+        },
+        {
+          "seed": 8113,
+          "gen_s": 59.57,
+          "selected": false
+        },
+        {
+          "seed": 8114,
+          "gen_s": 59.6,
+          "selected": false
+        },
+        {
+          "seed": 8121,
+          "gen_s": 54.78,
+          "selected": true
+        },
+        {
+          "seed": 8122,
+          "gen_s": 57.38,
+          "selected": false
+        },
+        {
+          "seed": 8123,
+          "gen_s": 57.21,
+          "selected": false
+        },
+        {
+          "seed": 8124,
+          "gen_s": 56.38,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "post": "portrait_white",
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "扁平矢量+粗黑轮廓成立；手持竹骨扇（非棕榈蒲扇），眉骨旧疤未画出，袍为黄黑非赭褐补丁袍；灰底经 portrait_white 清理为纯白。"
+      },
+      "gen_s": 54.78,
+      "prompt_tokens": 66,
+      "candidate_count_all_rounds": 12,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r0",
+          "prompt": "flat 2D vector illustration, bold ink outline, cel-shaded flat color blocks, Chinese xianxia, bust portrait of a kind weathered old man, brow scar, gray topknot with wooden pin, ochre patched robe, holding a large palm-leaf fan, isolated on plain pure white background, no scenery, no frame, no text",
+          "seeds": [
+            8101,
+            8102,
+            8103,
+            8104
+          ],
+          "outcome": "reject: 半写实油画感、无扇、灰底/纸框"
+        },
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, cel-shaded flat color blocks, Chinese xianxia, bust portrait of a kind weathered old man, brow scar, gray topknot with wooden pin, ochre patched robe, holding a large palm-leaf fan, isolated on plain pure white background, no scenery, no frame, no text",
+          "seeds": [
+            8111,
+            8112,
+            8113,
+            8114
+          ],
+          "outcome": "style improved (8112/8113 flat white-ish) but no fan; 8111/8114 round medallion"
+        },
+        {
+          "round": "r2",
+          "prompt": "flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a kind old man with long white beard holding a palm-leaf fan, brow scar, gray topknot with wooden pin, ochre patched robe, plain pure white background, no frame, no text",
+          "seeds": [
+            8121,
+            8122,
+            8123,
+            8124
+          ],
+          "outcome": "select 8121: holds bamboo-slat fan, flat bold outline, no frame; 8122-8124 medallion"
+        }
+      ]
+    },
+    {
+      "id": "portrait_sword_keeper",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：剑冢 守剑人（sword_keeper，沉默中年剑客）",
+      "file": "portrait_sword_keeper.png",
+      "cutout": false,
+      "prompt": "flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a cold middle-aged swordsman with stubble, rough black robe, cloth-wrapped broken sword on his back, plain pure white background, no frame, no text",
+      "seed": 8201,
+      "candidates": [
+        {
+          "seed": 8201,
+          "gen_s": 57.23,
+          "selected": true
+        },
+        {
+          "seed": 8202,
+          "gen_s": 57.4,
+          "selected": false
+        },
+        {
+          "seed": 8203,
+          "gen_s": 59.31,
+          "selected": false
+        },
+        {
+          "seed": 8204,
+          "gen_s": 59.35,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "post": "portrait_white",
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 13,
+        "max": 14,
+        "notes": "黑披风/胡茬/冷峻气质成立；背后露出直剑柄，非裹布断剑；灰底清理为纯白；无手部露出。"
+      },
+      "gen_s": 57.23,
+      "prompt_tokens": 60,
+      "candidate_count_all_rounds": 4,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a cold middle-aged swordsman with stubble, rough black robe, cloth-wrapped broken sword on his back, plain pure white background, no frame, no text",
+          "seeds": [
+            8201,
+            8202,
+            8203,
+            8204
+          ],
+          "outcome": "select 8201: cloak + sword hilt on back; 8202 fake seal/text, 8203 circle, 8204 front sword"
+        }
+      ]
+    },
+    {
+      "id": "portrait_qingwu",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：道侣候选 青梧（dao_lv_wenrou / c_01，温柔型）",
+      "file": "portrait_qingwu.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, plain pure white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a gentle young woman in long-sleeved pale teal hanfu, jade hairpin, holding an open paper scroll in both hands, no circle, no border, no frame, no text",
+      "seed": 8304,
+      "candidates": [
+        {
+          "seed": 8301,
+          "gen_s": 55.97,
+          "selected": false
+        },
+        {
+          "seed": 8302,
+          "gen_s": 58.74,
+          "selected": false
+        },
+        {
+          "seed": 8303,
+          "gen_s": 57.93,
+          "selected": false
+        },
+        {
+          "seed": 8304,
+          "gen_s": 58.11,
+          "selected": true
+        },
+        {
+          "seed": 8311,
+          "gen_s": 58.39,
+          "selected": false
+        },
+        {
+          "seed": 8312,
+          "gen_s": 59.66,
+          "selected": false
+        },
+        {
+          "seed": 8313,
+          "gen_s": 59.37,
+          "selected": false
+        },
+        {
+          "seed": 8314,
+          "gen_s": 59.07,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "circle, oval, round frame, medallion, border, ornate frame, flowers, leaves, plants, phone",
+      "post": "portrait_white",
+      "crop_frac": 0.06,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 2,
+        "no_frame_text": 1,
+        "no_hand_deformity": 2,
+        "total": 12,
+        "max": 14,
+        "notes": "seed 8304 原图带绿色矩形边框；裁边 6% + portrait_white 去框去底为纯白；素青汉服/发髻/玉簪成立；手持白色纸页（非展开经卷），纸面有细线伪字风险（no_frame_text 扣 1）。"
+      },
+      "gen_s": 58.11,
+      "prompt_tokens": 63,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, cel-shaded flat color blocks, Chinese xianxia, waist-up of a gentle young woman, pale teal long-sleeved hanfu, white jade hairpin, holding an unrolled paper scroll in her hands, isolated on plain pure white background, no scenery, no frame, no text",
+          "seeds": [
+            8301,
+            8302,
+            8303,
+            8304
+          ],
+          "outcome": "all 4 circular/rectangular frames; 8304 has border+paper, selected as base"
+        },
+        {
+          "round": "pass2",
+          "prompt": "die-cut sticker, plain pure white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a gentle young woman in long-sleeved pale teal hanfu, jade hairpin, holding an open paper scroll in both hands, no circle, no border, no frame, no text",
+          "seeds": [
+            8311,
+            8312,
+            8313,
+            8314
+          ],
+          "outcome": "still 4/4 circular medallion; 8313 fake text; reject all; keep 8304 with 6% crop + white cleanup"
+        }
+      ]
+    },
+    {
+      "id": "portrait_baitang",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：剑修 白棠（dao_lv_swordgirl / c_03，清冷剑侍）",
+      "file": "portrait_baitang.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a cold young swordswoman, high ponytail, white martial robe, long sword hilt on her back, hand on sword hilt, no frame, no text",
+      "seed": 8402,
+      "candidates": [
+        {
+          "seed": 8401,
+          "gen_s": 58.36,
+          "selected": false
+        },
+        {
+          "seed": 8402,
+          "gen_s": 58.96,
+          "selected": true
+        },
+        {
+          "seed": 8403,
+          "gen_s": 59.33,
+          "selected": false
+        },
+        {
+          "seed": 8404,
+          "gen_s": 58.99,
+          "selected": false
+        },
+        {
+          "seed": 8411,
+          "gen_s": 56.34,
+          "selected": false
+        },
+        {
+          "seed": 8412,
+          "gen_s": 56.64,
+          "selected": false
+        },
+        {
+          "seed": 8413,
+          "gen_s": 57.35,
+          "selected": false
+        },
+        {
+          "seed": 8414,
+          "gen_s": 54.51,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "circle, oval, round frame, medallion, border, scenery, gradient background",
+      "post": "portrait_white",
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 0,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 12,
+        "max": 14,
+        "notes": "白底干净、高马尾白衣成立；未画出背后长剑（prop 0）；无手部露出；灰底清理为纯白。"
+      },
+      "gen_s": 58.96,
+      "prompt_tokens": 57,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, cel-shaded flat color blocks, Chinese xianxia, bust portrait of a cold young swordswoman, high ponytail, plain white martial robe, a long sword strapped on her back, isolated on plain pure white background, no scenery, no frame, no text",
+          "seeds": [
+            8401,
+            8402,
+            8403,
+            8404
+          ],
+          "outcome": "8401 circle; 8402 clean white bg but no sword; 8403/8404 no sword; select 8402"
+        },
+        {
+          "round": "pass2",
+          "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a cold young swordswoman, high ponytail, white martial robe, long sword hilt on her back, hand on sword hilt, no frame, no text",
+          "seeds": [
+            8411,
+            8412,
+            8413,
+            8414
+          ],
+          "outcome": "8411 sword hilt but circle; 8412/8414 black ring; 8413 clean no sword; keep r1 8402"
+        }
+      ]
+    },
+    {
+      "id": "icon_pill",
+      "type": "icon",
+      "usage": "UI/道具图标：丹药（丹道/物品栏）",
+      "file": "icon_pill.png",
+      "cutout": true,
+      "prompt": "simple 2D hand-drawn illustration of one small round golden medicine pill with soft green glow, thick black ink outline, flat cel shading, muted gold and teal, isolated on pure white background, single object, no frame, no text",
+      "seed": 8604,
+      "candidates": [
+        {
+          "seed": 8601,
+          "gen_s": 59.45,
+          "selected": false
+        },
+        {
+          "seed": 8602,
+          "gen_s": 59.45,
+          "selected": false
+        },
+        {
+          "seed": 8603,
+          "gen_s": 59.6,
+          "selected": false
+        },
+        {
+          "seed": 8604,
+          "gen_s": 59.79,
+          "selected": true
+        },
+        {
+          "seed": 8611,
+          "gen_s": 57.01,
+          "selected": false
+        },
+        {
+          "seed": 8612,
+          "gen_s": 58.86,
+          "selected": false
+        },
+        {
+          "seed": 8613,
+          "gen_s": 59.25,
+          "selected": false
+        },
+        {
+          "seed": 8614,
+          "gen_s": 59.18,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "3d, glossy, ring, circle, emblem, logo, geometric, abstract, stand, shadow, gradient background, paper texture, border, frame, capsule, dish, bowl",
+      "post": null,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 1,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 0,
+        "no_frame_text": 0,
+        "no_hand_deformity": 2,
+        "total": 8,
+        "max": 14,
+        "notes": "退而选 round1 seed 8604：金+青玉球体但立在小金座上、带圆形底/外环，3D 质感非扁平粗轮廓；无法干净抠成透明单物件（背景/圆环扣分）。"
+      },
+      "gen_s": 59.79,
+      "prompt_tokens": 45,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat minimalist vector icon, one round golden pill sphere with soft jade glow, bold ink outline, muted gold and teal colors, centered on pure white background, one object only, no dish, no frame, no text",
+          "seeds": [
+            8601,
+            8602,
+            8603,
+            8604
+          ],
+          "outcome": "3D abstract logo/rings; 8604 golden ball with stand, least bad"
+        },
+        {
+          "round": "pass2",
+          "prompt": "simple 2D hand-drawn illustration of one small round golden medicine pill with soft green glow, thick black ink outline, flat cel shading, muted gold and teal, isolated on pure white background, single object, no frame, no text",
+          "seeds": [
+            8611,
+            8612,
+            8613,
+            8614
+          ],
+          "outcome": "4/4 concentric rings/logos/3D, worse; keep r1 8604"
+        }
+      ]
+    },
+    {
+      "id": "icon_talisman",
+      "type": "icon",
+      "usage": "UI/道具图标：符箓（制符/物品栏）",
+      "file": "icon_talisman.png",
+      "cutout": true,
+      "prompt": "simple 2D hand-drawn illustration of one vertical strip of yellow paper with torn edges and red cinnabar brush scribbles, thick black ink outline, flat cel shading, isolated on pure white background, single object, no border, no frame, no text",
+      "seed": 8701,
+      "candidates": [
+        {
+          "seed": 8701,
+          "gen_s": 59.5,
+          "selected": true
+        },
+        {
+          "seed": 8702,
+          "gen_s": 59.01,
+          "selected": false
+        },
+        {
+          "seed": 8703,
+          "gen_s": 58.87,
+          "selected": false
+        },
+        {
+          "seed": 8704,
+          "gen_s": 59.49,
+          "selected": false
+        },
+        {
+          "seed": 8711,
+          "gen_s": 59.47,
+          "selected": false
+        },
+        {
+          "seed": 8712,
+          "gen_s": 59.59,
+          "selected": false
+        },
+        {
+          "seed": 8713,
+          "gen_s": 59.48,
+          "selected": false
+        },
+        {
+          "seed": 8714,
+          "gen_s": 59.66,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "circle, ring, emblem, logo, symbol, character, letters, text, calligraphy, 3d, glossy, shadow, gradient background, paper texture, border, frame",
+      "post": null,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 0,
+        "background_usable": 1,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 11,
+        "max": 14,
+        "notes": "退而选 round1 seed 8701：仅是纸面上一笔红色符形，不是黄色长条符纸（prop 0），有投影/纸纹非纯白；无框无字。pass-2 4 张全为抽象红黑黄纸卷/展开书页伪字，均弃。"
+      },
+      "gen_s": 59.5,
+      "prompt_tokens": 50,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat minimalist vector icon, one vertical yellow paper talisman with abstract red cinnabar brush marks, bold ink outline, muted colors, centered on pure white background, one object only, no border, no letters, no frame, no text",
+          "seeds": [
+            8701,
+            8702,
+            8703,
+            8704
+          ],
+          "outcome": "all wrong: 8701 red sigil on paper, 8702/8703 rings, 8704 fake Chinese character; pick 8701 least bad"
+        },
+        {
+          "round": "pass2",
+          "prompt": "simple 2D hand-drawn illustration of one vertical strip of yellow paper with torn edges and red cinnabar brush scribbles, thick black ink outline, flat cel shading, isolated on pure white background, single object, no border, no frame, no text",
+          "seeds": [
+            8711,
+            8712,
+            8713,
+            8714
+          ],
+          "outcome": "4/4 abstract paper rolls/book with fake text; reject; keep r1 8701"
+        }
+      ]
+    },
+    {
+      "id": "icon_sword_intent",
+      "type": "icon",
+      "usage": "UI/道具图标：剑意（剑道/修行进度）",
+      "file": "icon_sword_intent.png",
+      "cutout": true,
+      "prompt": "simple 2D hand-drawn illustration of one vertical jade-green straight sword with dark gold hilt, thick black ink outline, flat cel shading, muted teal and dark gold, isolated on pure white background, single object, no ornament, no frame, no text",
+      "seed": 8801,
+      "candidates": [
+        {
+          "seed": 8801,
+          "gen_s": 59.17,
+          "selected": true
+        },
+        {
+          "seed": 8802,
+          "gen_s": 55.06,
+          "selected": false
+        },
+        {
+          "seed": 8803,
+          "gen_s": 57.78,
+          "selected": false
+        },
+        {
+          "seed": 8804,
+          "gen_s": 57.65,
+          "selected": false
+        },
+        {
+          "seed": 8811,
+          "gen_s": 59.64,
+          "selected": false
+        },
+        {
+          "seed": 8812,
+          "gen_s": 59.66,
+          "selected": false
+        },
+        {
+          "seed": 8813,
+          "gen_s": 59.54,
+          "selected": false
+        },
+        {
+          "seed": 8814,
+          "gen_s": 59.25,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "3d, glossy, ring, circle, emblem, logo, slash, abstract, shadow, gradient background, paper texture, border, frame, ornament",
+      "post": null,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 1,
+        "background_usable": 1,
+        "no_frame_text": 0,
+        "no_hand_deformity": 2,
+        "total": 10,
+        "max": 14,
+        "notes": "退而选 round1 seed 8801：青玉直剑+墨青剑意斩痕，但整图套在粗黑圆环内（frame 0），3D/渐变质感非扁平透明图标；无字。"
+      },
+      "gen_s": 59.17,
+      "prompt_tokens": 50,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat minimalist vector icon, one vertical jade-green sword with dark gold hilt, bold ink outline, muted teal and dark gold, centered on pure white background, one object only, no ornament, no border, no frame, no text",
+          "seeds": [
+            8801,
+            8802,
+            8803,
+            8804
+          ],
+          "outcome": "all have rings/circles; 8801 sword+slash inside black ring least bad"
+        },
+        {
+          "round": "pass2",
+          "prompt": "simple 2D hand-drawn illustration of one vertical jade-green straight sword with dark gold hilt, thick black ink outline, flat cel shading, muted teal and dark gold, isolated on pure white background, single object, no ornament, no frame, no text",
+          "seeds": [
+            8811,
+            8812,
+            8813,
+            8814
+          ],
+          "outcome": "still rings except 8813 crossed 3D swords; reject; keep r1 8801"
+        }
+      ]
+    },
+    {
+      "id": "cg_ending_ledger",
+      "type": "ending_cg",
+      "usage": "结局 CG 草稿（可替换）：合卷·轮回结局（卷轴合上/红线打结/山门暖灯）",
+      "file": "cg_ending_ledger.png",
+      "cutout": false,
+      "prompt": "flat 2D storybook illustration, bold ink outlines, muted color blocks, dark tide xianxia ending CG, full moon over ancient mountain gate and empty stone steps, red thread tied between two broken sword hilts, lit bronze lantern, drifting ash, teal and dark gold, no people, no writing, no frame",
+      "seed": 8901,
+      "candidates": [
+        {
+          "seed": 8901,
+          "gen_s": 58.32,
+          "selected": true
+        },
+        {
+          "seed": 8902,
+          "gen_s": 58.29,
+          "selected": false
+        },
+        {
+          "seed": 8903,
+          "gen_s": 56.67,
+          "selected": false
+        },
+        {
+          "seed": 8904,
+          "gen_s": 56.07,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "post": null,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 0,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 12,
+        "max": 14,
+        "notes": "满月/山门/石阶/铜灯成立、无人物无字；红线与两截断剑剑柄未画出（prop 0）；风格漂移为厚涂夜景区，非扁平粗轮廓绘本。"
+      },
+      "gen_s": 58.32,
+      "prompt_tokens": 66,
+      "candidate_count_all_rounds": 4,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D storybook illustration, bold ink outlines, muted color blocks, dark tide xianxia ending CG, full moon over ancient mountain gate and empty stone steps, red thread tied between two broken sword hilts, lit bronze lantern, drifting ash, teal and dark gold, no people, no writing, no frame",
+          "seeds": [
+            8901,
+            8902,
+            8903,
+            8904
+          ],
+          "outcome": "8903 circle; 8901 select (moon/gate/steps/lanterns, no red thread/broken hilts, style drift)"
+        }
+      ]
+    },
+    {
+      "id": "scene_gate",
+      "type": "scene",
+      "usage": "场景插图草稿（可替换）：云海山门（标题/山门场景）",
+      "file": "scene_gate.png",
+      "cutout": false,
+      "prompt": "flat 2D storybook illustration, bold ink outlines, muted color blocks, ancient stone mountain gate above cloud sea at dusk, weathered pillars, warm lanterns, ink pine branch, layered teal peaks, muted teal and dark gold, no people, no text, no frame",
+      "seed": 9001,
+      "candidates": [
+        {
+          "seed": 9001,
+          "gen_s": 55.5,
+          "selected": true
+        },
+        {
+          "seed": 9002,
+          "gen_s": 57.36,
+          "selected": false
+        },
+        {
+          "seed": 9003,
+          "gen_s": 56.0,
+          "selected": false
+        },
+        {
+          "seed": 9004,
+          "gen_s": 57.27,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "post": null,
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 0,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 12,
+        "max": 14,
+        "notes": "石山门/暮色云雾成立、无人物无字；暖灯/松枝/云海层次未画出（prop 0）；风格偏 3D 氛围图，非扁平粗轮廓绘本。"
+      },
+      "gen_s": 55.5,
+      "prompt_tokens": 56,
+      "candidate_count_all_rounds": 4,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D storybook illustration, bold ink outlines, muted color blocks, ancient stone mountain gate above cloud sea at dusk, weathered pillars, warm lanterns, ink pine branch, layered teal peaks, muted teal and dark gold, no people, no text, no frame",
+          "seeds": [
+            9001,
+            9002,
+            9003,
+            9004
+          ],
+          "outcome": "9002/9004 frames; 9001 select (arch gate in mist, no lanterns/pine, style drift)"
+        }
+      ]
+    },
+    {
+      "id": "portrait_zongzhu",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：宗主（zongzhu，玄黑金纹宗主袍，沉稳威压）",
+      "file": "portrait_zongzhu.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of one middle-aged man wearing a green jade pendant on chest, short black beard, dark charcoal robe with gold trim, no halo, no frame, no text",
+      "seed": 8503,
+      "candidates": [
+        {
+          "seed": 8501,
+          "gen_s": 54.56,
+          "selected": false
+        },
+        {
+          "seed": 8502,
+          "gen_s": 56.57,
+          "selected": false
+        },
+        {
+          "seed": 8503,
+          "gen_s": 58.55,
+          "selected": true
+        },
+        {
+          "seed": 8504,
+          "gen_s": 59.67,
+          "selected": false
+        },
+        {
+          "seed": 8511,
+          "gen_s": 56.38,
+          "selected": false
+        },
+        {
+          "seed": 8512,
+          "gen_s": 57.47,
+          "selected": false
+        },
+        {
+          "seed": 8513,
+          "gen_s": 59.65,
+          "selected": false
+        },
+        {
+          "seed": 8514,
+          "gen_s": 59.38,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 512,
+      "height": 512,
+      "negative_extra": "halo, gold ring, circle, medallion, frame, border, scenery, gradient background",
+      "post": "portrait_white",
+      "qa": {
+        "single_subject": 2,
+        "composition_complete": 2,
+        "no_multi_face": 2,
+        "prop_correct": 0,
+        "background_usable": 2,
+        "no_frame_text": 2,
+        "no_hand_deformity": 2,
+        "total": 12,
+        "max": 14,
+        "notes": "玄黑金纹袍、短须、沉稳中年成立，无佛光/圆环；玉坠未画出（prop 0，round1 seed 8502 有玉坠但带金圆环，未采用）；灰底清理为纯白。"
+      },
+      "gen_s": 58.55,
+      "prompt_tokens": 66,
+      "candidate_count_all_rounds": 8,
+      "size_in": [
+        512,
+        512
+      ],
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, cel-shaded flat color blocks, Chinese xianxia, bust portrait of one middle-aged man, short black beard, dark charcoal robe with gold trim, a green jade pendant hanging at chest, serious calm expression, isolated on plain pure white background, no halo, no frame, no text",
+          "seeds": [
+            8501,
+            8502,
+            8503,
+            8504
+          ],
+          "outcome": "8501 gold halo; 8502 jade pendant visible but gold medallion frame; 8503 clean white bg no pendant; select 8503"
+        },
+        {
+          "round": "pass2",
+          "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of one middle-aged man wearing a green jade pendant on chest, short black beard, dark charcoal robe with gold trim, no halo, no frame, no text",
+          "seeds": [
+            8511,
+            8512,
+            8513,
+            8514
+          ],
+          "outcome": "4/4 dark green/black background, no clean jade pendant (8514 gold necklace); keep r1 8503"
+        }
+      ]
+    }
+  ],
+  "bonus_assets": [
+    {
+      "id": "portrait_su_law",
+      "type": "portrait",
+      "usage": "NPC 立绘/头像：执法长老/戒律堂首座 苏持（a_02 / elder_woman）",
+      "file": "portrait_su_law.png",
+      "cutout": false,
+      "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a stern woman in her forties, high bun, wooden hairpin, teal-black robe with dark red trim, holding a long flat wooden ruler, no frame, no text",
+      "seed": null,
+      "candidates": [
+        {
+          "seed": 9101,
+          "gen_s": 57.68,
+          "selected": false
+        },
+        {
+          "seed": 9102,
+          "gen_s": 57.1,
+          "selected": false
+        },
+        {
+          "seed": 9103,
+          "gen_s": 58.16,
+          "selected": false
+        },
+        {
+          "seed": 9104,
+          "gen_s": 58.93,
+          "selected": false
+        },
+        {
+          "seed": 9111,
+          "gen_s": 59.58,
+          "selected": false
+        },
+        {
+          "seed": 9112,
+          "gen_s": 59.39,
+          "selected": false
+        },
+        {
+          "seed": 9113,
+          "gen_s": 59.55,
+          "selected": false
+        },
+        {
+          "seed": 9114,
+          "gen_s": 58.84,
+          "selected": false
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.8,
+      "width": 512,
+      "height": 512,
+      "dropped": true,
+      "bonus_attempt": true,
+      "note": "H-04 中整卡放弃；H-04R 追加 4 种子重试（戒尺道具），不计入 10 张主清单",
+      "negative_extra": "circle, oval, round frame, medallion, border, scenery, brush, pen",
+      "prompt_history": [
+        {
+          "round": "r1",
+          "prompt": "flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a stern woman in her forties, high bun with wooden hairpin, deep teal-black robe with dark red trim, holding a flat wooden ruler, plain pure white background, no frame, no text",
+          "seeds": [
+            9101,
+            9102,
+            9103,
+            9104
+          ],
+          "outcome": "4/4 no ruler; 9102/9104 medallion; still not usable"
+        },
+        {
+          "round": "pass2",
+          "prompt": "die-cut sticker, plain white background, flat 2D vector illustration, bold ink outline, flat color blocks, Chinese xianxia, waist-up of a stern woman in her forties, high bun, wooden hairpin, teal-black robe with dark red trim, holding a long flat wooden ruler, no frame, no text",
+          "seeds": [
+            9111,
+            9112,
+            9113,
+            9114
+          ],
+          "outcome": "4/4 no ruler again, looks 20s not 40s; 戒尺仍失败，维持不纳入 10 张"
+        }
+      ],
+      "qa": {
+        "selected": false,
+        "notes": "8/8 种子未画出戒尺（ruler），且 9102/9104 带圆框、9112/9114 带拱框；不纳入 10 张。"
+      },
+      "drop_reason": "两轮 8 种子均未画出戒尺（木尺），部分带圆框/拱框，人物偏年轻；不拿废图凑数，维持 H-04 的放弃结论。"
+    },
+    {
+      "id": "fullbody_baitang_840",
+      "type": "portrait",
+      "usage": "BLOCKED 验证样张：840×1120 全身立绘（无 GPU / 内存上限）",
+      "file": "fullbody_baitang_840.png",
+      "cutout": false,
+      "prompt": "full body illustration, flat 2D vector, bold ink outline, flat color blocks, Chinese xianxia, full body standing pose of a cold young swordswoman, high ponytail, plain white martial robe, long sword on her back, plain pure white background, no frame, no text",
+      "seed": 9201,
+      "candidates": [
+        {
+          "seed": 9201
+        }
+      ],
+      "steps": 6,
+      "guidance": 1.5,
+      "width": 840,
+      "height": 1120,
+      "dropped": true,
+      "bonus_attempt": true,
+      "note": "840×1120 全身像 6 步 LCM 在本机 CPU/10GB 内存被 OOM SIGKILL（exit 137），无输出；BLOCKED，见报告 §6。",
+      "oom_exit": 137
+    }
+  ]
+}
