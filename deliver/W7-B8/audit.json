@@ -1,0 +1,1146 @@
+{
+  "task": "W7-B8",
+  "date": "2026-12-19",
+  "baseline": "lingxu/integration @ d769fbb",
+  "total_rows": 58,
+  "severity_counts": {
+    "P0": 9,
+    "P1": 25,
+    "P2": 24
+  },
+  "category_counts": {
+    "标题页还旧素材": 9,
+    "旧场景 v3": 12,
+    "旧 NPC/图标残留": 24,
+    "旧结局 CG v1": 8,
+    "W7-B2 源分辨率不足": 1,
+    "W7-B3 透明底源尺寸": 1,
+    "历史截图尺寸不统一": 1,
+    "云游 3D 低模风格": 1,
+    "后山五景程序化风格": 1
+  },
+  "b5_b6_b7_remote_status": "git ls-remote origin --heads 未发现 deliver/W7-B5 / W7-B6 / W7-B7 分支（2026-12-19 核对）",
+  "rows": [
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-960.webp",
+      "format": "WEBP",
+      "bytes": 22266,
+      "dimensions": [
+        960,
+        540
+      ],
+      "mean_lum": 0.2016,
+      "contrast_std": 0.1435,
+      "mean_sat": 0.6206,
+      "edge_mean_lum": 0.1294,
+      "center_edge_ratio": 2.539,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-1600.webp",
+      "format": "WEBP",
+      "bytes": 42448,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "mean_lum": 0.2017,
+      "contrast_std": 0.1435,
+      "mean_sat": 0.6187,
+      "edge_mean_lum": 0.1292,
+      "center_edge_ratio": 2.543,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "format": "JPEG",
+      "bytes": 104034,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "mean_lum": 0.2013,
+      "contrast_std": 0.1437,
+      "mean_sat": 0.6139,
+      "edge_mean_lum": 0.1288,
+      "center_edge_ratio": 2.547,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-a.jpg",
+      "format": "JPEG",
+      "bytes": 461926,
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "mean_lum": 0.2013,
+      "contrast_std": 0.1439,
+      "mean_sat": 0.6158,
+      "edge_mean_lum": 0.1289,
+      "center_edge_ratio": 2.547,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-c-960.webp",
+      "format": "WEBP",
+      "bytes": 18258,
+      "dimensions": [
+        960,
+        540
+      ],
+      "mean_lum": 0.1909,
+      "contrast_std": 0.156,
+      "mean_sat": 0.6418,
+      "edge_mean_lum": 0.1296,
+      "center_edge_ratio": 1.883,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-c-960.jpg",
+      "format": "JPEG",
+      "bytes": 41252,
+      "dimensions": [
+        960,
+        540
+      ],
+      "mean_lum": 0.1905,
+      "contrast_std": 0.1562,
+      "mean_sat": 0.6368,
+      "edge_mean_lum": 0.1293,
+      "center_edge_ratio": 1.884,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-c.jpg",
+      "format": "JPEG",
+      "bytes": 436315,
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "mean_lum": 0.1905,
+      "contrast_std": 0.1563,
+      "mean_sat": 0.6386,
+      "edge_mean_lum": 0.1292,
+      "center_edge_ratio": 1.886,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/resp/forest-v3-1440.jpg",
+      "format": "JPEG",
+      "bytes": 105510,
+      "dimensions": [
+        1440,
+        810
+      ],
+      "mean_lum": 0.2868,
+      "contrast_std": 0.2294,
+      "mean_sat": 0.4554,
+      "edge_mean_lum": 0.2071,
+      "center_edge_ratio": 1.93,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/forest-v3.jpg",
+      "format": "JPEG",
+      "bytes": 286077,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2868,
+      "contrast_std": 0.2294,
+      "mean_sat": 0.4542,
+      "edge_mean_lum": 0.2068,
+      "center_edge_ratio": 1.932,
+      "issue": "还旧：标题页三帧仍用 H-03 keyart-v3-a/c / forest-v3（A3 待接 B1 主视觉）",
+      "severity": "P0",
+      "b8_action": "B8 不改 A3/index；清单登记，待 lead 合入后按 A3 残留项 ① 替换为 B1 keyart",
+      "owner": "W7-A3 / lead",
+      "category": "标题页还旧素材"
+    },
+    {
+      "path": "public/assets/scenes/alchemy-v3.jpg",
+      "format": "JPEG",
+      "bytes": 301638,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.1403,
+      "contrast_std": 0.1236,
+      "mean_sat": 0.6744,
+      "edge_mean_lum": 0.1175,
+      "center_edge_ratio": 1.246,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/cave-v3.jpg",
+      "format": "JPEG",
+      "bytes": 298898,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2524,
+      "contrast_std": 0.1563,
+      "mean_sat": 0.649,
+      "edge_mean_lum": 0.2084,
+      "center_edge_ratio": 1.499,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/forest-v3.jpg",
+      "format": "JPEG",
+      "bytes": 286077,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2868,
+      "contrast_std": 0.2294,
+      "mean_sat": 0.4542,
+      "edge_mean_lum": 0.2068,
+      "center_edge_ratio": 1.932,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/fu-v3.jpg",
+      "format": "JPEG",
+      "bytes": 288753,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2928,
+      "contrast_std": 0.203,
+      "mean_sat": 0.6321,
+      "edge_mean_lum": 0.2374,
+      "center_edge_ratio": 1.44,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/gate-v3.jpg",
+      "format": "JPEG",
+      "bytes": 275399,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2003,
+      "contrast_std": 0.1352,
+      "mean_sat": 0.712,
+      "edge_mean_lum": 0.1418,
+      "center_edge_ratio": 1.72,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/library-v3.jpg",
+      "format": "JPEG",
+      "bytes": 284227,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.132,
+      "contrast_std": 0.1817,
+      "mean_sat": 0.2957,
+      "edge_mean_lum": 0.1453,
+      "center_edge_ratio": 0.611,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/plaza-v3.jpg",
+      "format": "JPEG",
+      "bytes": 311869,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.1764,
+      "contrast_std": 0.1584,
+      "mean_sat": 0.6311,
+      "edge_mean_lum": 0.1343,
+      "center_edge_ratio": 1.699,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/realm-v3.jpg",
+      "format": "JPEG",
+      "bytes": 267818,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2014,
+      "contrast_std": 0.1605,
+      "mean_sat": 0.7593,
+      "edge_mean_lum": 0.1219,
+      "center_edge_ratio": 2.515,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/sect-map-v3.jpg",
+      "format": "JPEG",
+      "bytes": 332499,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2539,
+      "contrast_std": 0.1722,
+      "mean_sat": 0.596,
+      "edge_mean_lum": 0.224,
+      "center_edge_ratio": 1.106,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/shop-v3.jpg",
+      "format": "JPEG",
+      "bytes": 264494,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.1315,
+      "contrast_std": 0.2162,
+      "mean_sat": 0.6375,
+      "edge_mean_lum": 0.0687,
+      "center_edge_ratio": 3.324,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/tribulation-v3.jpg",
+      "format": "JPEG",
+      "bytes": 268389,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.1861,
+      "contrast_std": 0.1569,
+      "mean_sat": 0.6438,
+      "edge_mean_lum": 0.1317,
+      "center_edge_ratio": 1.887,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/scenes/zhen-v3.jpg",
+      "format": "JPEG",
+      "bytes": 270848,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.1327,
+      "contrast_std": 0.1306,
+      "mean_sat": 0.6844,
+      "edge_mean_lum": 0.131,
+      "center_edge_ratio": 0.945,
+      "issue": "旧画风：H-03 亮调厚涂/高饱和，与 W7-B1/B2 暗墨青+颗粒不一致；B8 仅选 4 张压暗入图库，游戏内未替换",
+      "severity": "P1",
+      "b8_action": "B8 图库对所选 4 张统一压暗；全量替换需 B5/B6 或后续美术卡",
+      "owner": "W7-B5/B6",
+      "category": "旧场景 v3"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-baitang-256.jpg",
+      "format": "JPEG",
+      "bytes": 13401,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.6909,
+      "contrast_std": 0.4166,
+      "mean_sat": 0.1651,
+      "edge_mean_lum": 0.7498,
+      "center_edge_ratio": 0.983,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-baitang-40.jpg",
+      "format": "JPEG",
+      "bytes": 1075,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.6859,
+      "contrast_std": 0.3839,
+      "mean_sat": 0.1368,
+      "edge_mean_lum": 0.7418,
+      "center_edge_ratio": 0.985,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-baitang.jpg",
+      "format": "JPEG",
+      "bytes": 104547,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.6922,
+      "contrast_std": 0.4212,
+      "mean_sat": 0.1645,
+      "edge_mean_lum": 0.7518,
+      "center_edge_ratio": 0.983,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-chen-256.jpg",
+      "format": "JPEG",
+      "bytes": 12028,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.7801,
+      "contrast_std": 0.306,
+      "mean_sat": 0.1215,
+      "edge_mean_lum": 0.8038,
+      "center_edge_ratio": 1.048,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-chen-40.jpg",
+      "format": "JPEG",
+      "bytes": 1050,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.7754,
+      "contrast_std": 0.2873,
+      "mean_sat": 0.1393,
+      "edge_mean_lum": 0.7977,
+      "center_edge_ratio": 1.048,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-chen.jpg",
+      "format": "JPEG",
+      "bytes": 92611,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.7811,
+      "contrast_std": 0.3084,
+      "mean_sat": 0.1145,
+      "edge_mean_lum": 0.8052,
+      "center_edge_ratio": 1.048,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-pill-256.png",
+      "format": "PNG",
+      "bytes": 17073,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.1358,
+      "contrast_std": 0.251,
+      "mean_sat": 0.1749,
+      "edge_mean_lum": 0.0,
+      "center_edge_ratio": 505425.572,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-pill-40.png",
+      "format": "PNG",
+      "bytes": 1824,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.1404,
+      "contrast_std": 0.2482,
+      "mean_sat": 0.2355,
+      "edge_mean_lum": 0.0,
+      "center_edge_ratio": 510013.58,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-pill.png",
+      "format": "PNG",
+      "bytes": 47231,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.1355,
+      "contrast_std": 0.2515,
+      "mean_sat": 0.1713,
+      "edge_mean_lum": 0.0,
+      "center_edge_ratio": 505118.847,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-sword-256.png",
+      "format": "PNG",
+      "bytes": 25883,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.0544,
+      "contrast_std": 0.1617,
+      "mean_sat": 0.087,
+      "edge_mean_lum": 0.0,
+      "center_edge_ratio": 180819.511,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-sword-40.png",
+      "format": "PNG",
+      "bytes": 1977,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.0665,
+      "contrast_std": 0.169,
+      "mean_sat": 0.1406,
+      "edge_mean_lum": 0.0021,
+      "center_edge_ratio": 94.956,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-sword.png",
+      "format": "PNG",
+      "bytes": 79522,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.0539,
+      "contrast_std": 0.1631,
+      "mean_sat": 0.0825,
+      "edge_mean_lum": 0.0,
+      "center_edge_ratio": 179848.194,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-talisman-256.png",
+      "format": "PNG",
+      "bytes": 16482,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.163,
+      "contrast_std": 0.2967,
+      "mean_sat": 0.1663,
+      "edge_mean_lum": 0.0009,
+      "center_edge_ratio": 546.361,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-talisman-40.png",
+      "format": "PNG",
+      "bytes": 1575,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.1675,
+      "contrast_std": 0.2936,
+      "mean_sat": 0.2198,
+      "edge_mean_lum": 0.0007,
+      "center_edge_ratio": 697.453,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-icon-talisman.png",
+      "format": "PNG",
+      "bytes": 47252,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.1627,
+      "contrast_std": 0.2975,
+      "mean_sat": 0.1624,
+      "edge_mean_lum": 0.0007,
+      "center_edge_ratio": 679.101,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-nvzi-256.jpg",
+      "format": "JPEG",
+      "bytes": 11132,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.6806,
+      "contrast_std": 0.4381,
+      "mean_sat": 0.1148,
+      "edge_mean_lum": 0.8214,
+      "center_edge_ratio": 0.629,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-nvzi-40.jpg",
+      "format": "JPEG",
+      "bytes": 1101,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.6783,
+      "contrast_std": 0.4086,
+      "mean_sat": 0.1495,
+      "edge_mean_lum": 0.8127,
+      "center_edge_ratio": 0.637,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-nvzi.jpg",
+      "format": "JPEG",
+      "bytes": 75631,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.6807,
+      "contrast_std": 0.4419,
+      "mean_sat": 0.0846,
+      "edge_mean_lum": 0.8229,
+      "center_edge_ratio": 0.628,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-qingwu-256.jpg",
+      "format": "JPEG",
+      "bytes": 12706,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.7316,
+      "contrast_std": 0.3383,
+      "mean_sat": 0.2475,
+      "edge_mean_lum": 0.8128,
+      "center_edge_ratio": 0.716,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-qingwu-40.jpg",
+      "format": "JPEG",
+      "bytes": 1025,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.7279,
+      "contrast_std": 0.3162,
+      "mean_sat": 0.2204,
+      "edge_mean_lum": 0.8071,
+      "center_edge_ratio": 0.715,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-qingwu.jpg",
+      "format": "JPEG",
+      "bytes": 99341,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.7324,
+      "contrast_std": 0.3414,
+      "mean_sat": 0.2379,
+      "edge_mean_lum": 0.8136,
+      "center_edge_ratio": 0.716,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-zongzhu-256.jpg",
+      "format": "JPEG",
+      "bytes": 10997,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mean_lum": 0.5727,
+      "contrast_std": 0.4593,
+      "mean_sat": 0.3835,
+      "edge_mean_lum": 0.7674,
+      "center_edge_ratio": 0.418,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-zongzhu-40.jpg",
+      "format": "JPEG",
+      "bytes": 1079,
+      "dimensions": [
+        40,
+        40
+      ],
+      "mean_lum": 0.5725,
+      "contrast_std": 0.4384,
+      "mean_sat": 0.3108,
+      "edge_mean_lum": 0.7586,
+      "center_edge_ratio": 0.428,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/npc/h04r/h04r-zongzhu.jpg",
+      "format": "JPEG",
+      "bytes": 77491,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_lum": 0.5723,
+      "contrast_std": 0.4619,
+      "mean_sat": 0.3939,
+      "edge_mean_lum": 0.7689,
+      "center_edge_ratio": 0.415,
+      "issue": "旧人物/旧图标：h04r 1024/256/40 方形旧画风；主界面已接 W7-B3/B4，但旧文件仍在包内",
+      "severity": "P2",
+      "b8_action": "B8 不改/不删；保留台账引用，清理归 B4/lead",
+      "owner": "W7-B4 / lead",
+      "category": "旧 NPC/图标残留"
+    },
+    {
+      "path": "public/assets/endings/ending-ascend-v1-portrait.jpg",
+      "format": "JPEG",
+      "bytes": 309950,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mean_lum": 0.3889,
+      "contrast_std": 0.2304,
+      "mean_sat": 0.3102,
+      "edge_mean_lum": 0.3446,
+      "center_edge_ratio": 1.278,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-ascend-v1.jpg",
+      "format": "JPEG",
+      "bytes": 303742,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.3143,
+      "contrast_std": 0.2589,
+      "mean_sat": 0.4685,
+      "edge_mean_lum": 0.2638,
+      "center_edge_ratio": 1.241,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-fall-v1-portrait.jpg",
+      "format": "JPEG",
+      "bytes": 328195,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mean_lum": 0.2062,
+      "contrast_std": 0.1499,
+      "mean_sat": 0.3053,
+      "edge_mean_lum": 0.2146,
+      "center_edge_ratio": 0.914,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-fall-v1.jpg",
+      "format": "JPEG",
+      "bytes": 328422,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.3257,
+      "contrast_std": 0.175,
+      "mean_sat": 0.2458,
+      "edge_mean_lum": 0.2922,
+      "center_edge_ratio": 1.206,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-passing-v1-portrait.jpg",
+      "format": "JPEG",
+      "bytes": 305985,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mean_lum": 0.2243,
+      "contrast_std": 0.1265,
+      "mean_sat": 0.316,
+      "edge_mean_lum": 0.2001,
+      "center_edge_ratio": 1.074,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-passing-v1.jpg",
+      "format": "JPEG",
+      "bytes": 311826,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.2611,
+      "contrast_std": 0.21,
+      "mean_sat": 0.2444,
+      "edge_mean_lum": 0.1836,
+      "center_edge_ratio": 2.086,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-retire-v1-portrait.jpg",
+      "format": "JPEG",
+      "bytes": 331033,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mean_lum": 0.1971,
+      "contrast_std": 0.1434,
+      "mean_sat": 0.5589,
+      "edge_mean_lum": 0.1796,
+      "center_edge_ratio": 1.226,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/endings/ending-retire-v1.jpg",
+      "format": "JPEG",
+      "bytes": 328076,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum": 0.129,
+      "contrast_std": 0.1136,
+      "mean_sat": 0.729,
+      "edge_mean_lum": 0.0916,
+      "center_edge_ratio": 2.069,
+      "issue": "旧结局 CG v1：画风/色调与 W7-B1/B2 同批不一致（未进 B8 图库）",
+      "severity": "P1",
+      "b8_action": "B8 不改；如需统一，另开美术卡重制结局 CG",
+      "owner": "lead",
+      "category": "旧结局 CG v1"
+    },
+    {
+      "path": "public/assets/cg/w7-e1..e30.jpg",
+      "category": "W7-B2 源分辨率不足",
+      "count": 30,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes_total": 4737732,
+      "bytes_min": 154394,
+      "bytes_max": 159631,
+      "mean_lum_range": [
+        0.072,
+        0.4316
+      ],
+      "mean_sat_range": [
+        0.1658,
+        0.5163
+      ],
+      "issue": "B2 按事件卡 1280×720 交付；B8 图库需 1920×1080，放大 1.5× 会损失锐度",
+      "severity": "P1",
+      "b8_action": "B8 选 6 张 Lanczos 放大到 1920×1080 并记录锐度代理 before/after；根治需 B2 原始 2560×1440 raw 重出",
+      "owner": "W7-B2 / lead"
+    },
+    {
+      "path": "public/assets/npc/w7/*.png",
+      "category": "W7-B3 透明底源尺寸",
+      "count": 16,
+      "dimensions": [
+        768,
+        1024
+      ],
+      "bytes_total": 2677888,
+      "bytes_min": 129142,
+      "bytes_max": 192196,
+      "mean_lum_range": [
+        0.0891,
+        0.3463
+      ],
+      "mean_sat_range": [
+        0.0393,
+        0.2126
+      ],
+      "issue": "源为 768×1024 透明底角色 PNG，不能直接铺满 1920×1080 横幅；需统一背景合成",
+      "severity": "P1",
+      "b8_action": "B8 选 5 张合成到统一暗墨青旧纸底（1920×1080）再压暗；源文件只读未改",
+      "owner": "W7-B3 / W7-B8"
+    },
+    {
+      "path": "docs/review/w6/W6-09 + docs/review/yujian",
+      "category": "历史截图尺寸不统一",
+      "count": 88,
+      "dimension_counts": {
+        "1440x900": 66,
+        "1280x720": 9,
+        "390x844": 8,
+        "768x1024": 3,
+        "1024x640": 2
+      },
+      "issue": "历史 UI/云游截图混用 1440×900 / 1280×720 / 390×844 等尺寸，不能直接作为 1920×1080 对外图",
+      "severity": "P1",
+      "b8_action": "B8 按 1920×1080 重拍 6 张 UI + 3 张云游 + 3 张后山；旧截图保留为历史证据",
+      "owner": "W7-B8"
+    },
+    {
+      "path": "deliver/W7-B8/sources/yujian-gate.jpg, deliver/W7-B8/sources/yujian-sword.jpg, deliver/W7-B8/sources/yujian-backhill.jpg",
+      "category": "云游 3D 低模风格",
+      "count": 3,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum_range": [
+        0.2536,
+        0.3256
+      ],
+      "mean_sat_range": [
+        0.223,
+        0.2521
+      ],
+      "contrast_range": [
+        0.1291,
+        0.1841
+      ],
+      "issue": "低模/程序化 3D 与 B1/B2 水墨插画存在画风差（B5/B6 如已更新机位/质感，图库需替换）",
+      "severity": "P1",
+      "b8_action": "B8 用统一压暗/去饱和/颗粒/暗角拉近色调并记录 before/after 指标；未改 3D 代码",
+      "owner": "W7-B5/B6"
+    },
+    {
+      "path": "deliver/W7-B8/sources/shijing-back.jpg, deliver/W7-B8/sources/shijing-abyss.jpg, deliver/W7-B8/sources/shijing-grove.jpg",
+      "category": "后山五景程序化风格",
+      "count": 3,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mean_lum_range": [
+        0.1925,
+        0.2556
+      ],
+      "mean_sat_range": [
+        0.1242,
+        0.2153
+      ],
+      "contrast_range": [
+        0.15,
+        0.2377
+      ],
+      "issue": "低模/程序化 3D 与 B1/B2 水墨插画存在画风差（B5/B6 如已更新机位/质感，图库需替换）",
+      "severity": "P1",
+      "b8_action": "B8 用统一压暗/去饱和/颗粒/暗角拉近色调并记录 before/after 指标；未改 3D 代码",
+      "owner": "W7-B5/B6"
+    }
+  ]
+}
