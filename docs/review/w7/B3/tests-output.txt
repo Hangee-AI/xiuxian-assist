@@ -1,0 +1,15 @@
+== node --check src/scenes.js ==
+OK
+== verify-rights-ledger ==
+{"pass": true, "counts": {"package_files": 146, "ledger_in_package_entries": 146, "matched": 146, "missing_in_package": 0, "files_not_in_ledger": 0, "hash_mismatches": 0, "size_mismatches": 0, "duplicates": 0, "incomplete_entries": 0, "package_bytes": 38917287}, "consistency_percent": "100.00%"}
+== test-save ==
+
+===== 15 PASS / 0 FAIL =====
+== test-probe-html ==
+
+6 PASS / 0 FAIL
+== test-first-hour ==
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。

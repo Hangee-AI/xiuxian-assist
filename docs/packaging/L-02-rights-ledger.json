@@ -5,7 +5,7 @@
   "package_scope": [
     "public/assets/**"
   ],
-  "scope_note": "包内运行素材 = public/assets/**（共 130 个文件，由 Vite/publish 复制到 dist/assets/**）。根 assets/scenes/gate-lite.webp 是构建源镜像（与 public 同名同 sha256），assets/CREDITS.md 是署名元数据，均不重复计数。",
+  "scope_note": "包内运行素材 = public/assets/**（共 146 个文件，含 W7-B3 新增 16 张透明底立绘；由 Vite/publish 复制到 dist/assets/**）。根 assets/scenes/gate-lite.webp 是构建源镜像（与 public 同名同 sha256），assets/CREDITS.md 是署名元数据，均不重复计数。",
   "fields_note": "缺凭证项标 BLOCKED；BGM 4 首为 record_only（已从包内移除，不计入一致率）；SDXL-turbo 仅参考，禁止进入交付。",
   "assets": [
     {
@@ -2350,6 +2350,342 @@
         1920
       ],
       "clearance": "CLEAR"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/aheng.png",
+      "bytes": 184001,
+      "sha256": "df7b96fcfbb4e10649be58ddded7b8df8b34a4a4f8ab96207438970b9cb87576",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "人物面板 / 事件卡 / 名场面复用：阿蘅基础立绘（主角，默认表情静；面板头像 HUD/命簿）",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/shen.png",
+      "bytes": 136495,
+      "sha256": "8ff2bb9c748b1fdd705e656b274107e3d92d11f4d6f94bb2ad67421a1e7a8f53",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "沈三 · 同期外门立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/qingwu.png",
+      "bytes": 182074,
+      "sha256": "7bc0aaad0b559d2beedc4bb029f2e244e0295df03192cd35375c44063ac6a405",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "青梧 · 溪边散修立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/baitang.png",
+      "bytes": 171417,
+      "sha256": "6e22696645f49f5fffab3490447fb51ffc6c653649dffe4b80e745fbfc83d815",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "白棠 · 剑修立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/xiaoman.png",
+      "bytes": 129142,
+      "sha256": "479ee358103f322217adc4cc8b6e9ae33de746cc2caf80e742b7b5ac941ba3d9",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "小满 · 丹房药童立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/peiqi.png",
+      "bytes": 152023,
+      "sha256": "155e2b303a24ffa7c5842b15f66c84ba527942e2ad8435801b76857ba6e49d6a",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "裴七 · 外门杂役立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/zhouyan.png",
+      "bytes": 182474,
+      "sha256": "808d543793894f93c4924b2e532d20c9c4518d4e33787a1ce25c99d1416937c9",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "周砚 · 同期剑冢立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/zhaoyu.png",
+      "bytes": 185026,
+      "sha256": "090bb0e0bde4baac8b0f0e09646cda881a7f9e2f562fd258c2528ca11c58a893",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "赵阈 · 内门立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/jiangyi.png",
+      "bytes": 181528,
+      "sha256": "b3d073b8e302268a377f93616c49f33be16fd4ad09d576444e8ef6859c4f4b93",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "绛衣 · 魔道立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/swordmaid.png",
+      "bytes": 175651,
+      "sha256": "18d72c02c3762252c6a80d28dd0a9e7f6217588a55a918c88e18fc2e69a6bb55",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "守剑婢 · 守冢立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/lib_clerk.png",
+      "bytes": 139029,
+      "sha256": "a6ccba230cb072ddd6098392969513667c107ecc18d82968b4c5de13f7e3b893",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "老执事 · 藏经阁立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/zongzhu.png",
+      "bytes": 140012,
+      "sha256": "e68598876f8906e088b33c36c0ddea29bbf03039edd55781ece7f108a7953d60",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "宗主 · 掌门立绘：人物面板 / 事件卡 / 结局登场复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/aheng-jing.png",
+      "bytes": 192196,
+      "sha256": "6168ea8d7d95a9e2124d2dbbea0b2ae4b6c05038ad457e50c86bb58841ef2ef0",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "阿蘅四表情之一（静）：人物面板立绘表情切换 / 事件卡 / 名场面复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/aheng-xiao.png",
+      "bytes": 187712,
+      "sha256": "6b70db0df535609834b9051fb59bf049b9393ef9766afd1e960f7455a1d94528",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "阿蘅四表情之一（笑）：人物面板立绘表情切换 / 事件卡 / 名场面复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/aheng-shang.png",
+      "bytes": 169849,
+      "sha256": "f24670f410fe616ffb0f1d40201a89b6fd57650cbbced641512c7992fd382424",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "阿蘅四表情之一（伤）：人物面板立绘表情切换 / 事件卡 / 名场面复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
+    },
+    {
+      "group": "w7_b3",
+      "path": "public/assets/npc/w7/aheng-jue.png",
+      "bytes": 169259,
+      "sha256": "469c133be26f425cc453a45024cc644b92d9d26649db948a3b644221cedf2a13",
+      "status": "in_package",
+      "source": "W7-B3 平台文生图 GenerateImage（2026-12-19）+ deliver/W7-B3/process_w7_b3.py 后处理（纸白抠透明 / 去角标 / PNG8 量化）；原始 prompt/尺寸/原始文件 sha256 见 deliver/W7-B3/prompts.json；模型/种子未由工具返回",
+      "license": "AI 生成输出（平台生图工具；模型权重与平台商用条款待归档确认）",
+      "license_version": "pending-confirmation",
+      "acquired_date": "2026-12-19",
+      "commercial_use": "待确认（AI 生成预生成内容；按 B1 同口径标 BLOCKED，不宣称已获商用授权）",
+      "modifications": "原始 1680×2240 平台输出（四表情来自 1680×2240 2×2 分镜单格）→裁底部 200px 去右下角「AI生成」标识→中性纸白漫水抠底+轮廓 36px 白度软 alpha+透明底重排 768×1024→PNG8 调色板量化（≤200KB/张）",
+      "attribution": "无第三方素材；须保留 Steam 预生成 AI 披露；若平台条款要求保留生成标识，需 lead 拍板替换（见 REPORT_W7-B3 残留待拍板）",
+      "evidence": "deliver/W7-B3/prompts.json; deliver/W7-B3/process_w7_b3.py; deliver/W7-B3/output-manifest.json; docs/review/w7/B3/verify-report.json",
+      "usage": "阿蘅四表情之一（决）：人物面板立绘表情切换 / 事件卡 / 名场面复用",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "clearance": "BLOCKED"
     }
   ],
   "record_only": [

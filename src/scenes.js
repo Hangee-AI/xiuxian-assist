@@ -1,3 +1,10 @@
+/* ============================================================================
+ * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
+ * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
+ * 阿蘅 4 表情切换（人物面板 · 仅内存态，不写存档）、人物面板/事件卡/结局登场复用。
+ * 不改路由、不改存档 key、不改数值；原 H-04R / 旧立绘回退链保持。
+ * 回滚：删除 W7B3_PORTRAITS 段、移除 portrait* 与 heroFace* 的 hint 参数、删 w7 目录。
+ * ========================================================================== */
 /* 灵墟 · 图集版（2.5D）：一张 AI 场景图 + 视差 + 热点 + 2D 小游戏
  * 没有 three.js、没有点云，纯 DOM + CSS，加载快、画面稳、不晕。
  */
@@ -266,6 +273,66 @@ const H04R_ART_MAP = {};
 for (const [key, slot] of Object.entries(H04R_PORTRAITS.slots)) {
   for (const a of slot.art || []) H04R_ART_MAP[a] = key;
 }
+/* ------------------------------- W7-B3 立绘层 -------------------------------
+ * 12 人立绘 + 阿蘅四表情落在 public/assets/npc/w7/，统一 768×1024 透明底 PNG8
+ * （≤200KB/张）。单档复用，不另造 256/40 派生；列表/卡片/面板按 URL 缓存复用。
+ * 命名：aheng / shen / qingwu / baitang / xiaoman / peiqi / zhouyan / zhaoyu /
+ *       jiangyi / swordmaid / lib_clerk / zongzhu + aheng-{jing,xiao,shang,jue}.png。
+ * 周砚与沈三在旧数据里共用 art=b_01.png，故按人物 id/姓名 hint 优先区分。 */
+const W7B3_PORTRAITS = {
+  dir: './assets/npc/w7/',
+  ext: '.png',
+  ready: true,
+  files: {
+    aheng: 'aheng', shen: 'shen', qingwu: 'qingwu', baitang: 'baitang',
+    xiaoman: 'xiaoman', peiqi: 'peiqi', zhouyan: 'zhouyan', zhaoyu: 'zhaoyu',
+    jiangyi: 'jiangyi', swordmaid: 'swordmaid', lib_clerk: 'lib_clerk', zongzhu: 'zongzhu',
+    'aheng-jing': 'aheng-jing', 'aheng-xiao': 'aheng-xiao',
+    'aheng-shang': 'aheng-shang', 'aheng-jue': 'aheng-jue',
+  },
+  artMap: {
+    'b_01.png': 'shen',
+    'c_01.png': 'qingwu',
+    'c_03.png': 'baitang',
+    'w_herb_girl.png': 'xiaoman',
+    'b_05.png': 'peiqi',
+    'a_01.png': 'zhaoyu',
+    'c_04.png': 'jiangyi',
+    'sword_girl.png': 'swordmaid',
+    'lib_old_clerk.png': 'lib_clerk',
+    'zongzhu.png': 'zongzhu',
+    'aheng.png': 'aheng',
+    'aheng-jing.png': 'aheng-jing',
+    'aheng-xiao.png': 'aheng-xiao',
+    'aheng-shang.png': 'aheng-shang',
+    'aheng-jue.png': 'aheng-jue',
+  },
+  hintMap: { zhouyan: 'zhouyan', '周砚': 'zhouyan' },
+  heroExpr: { jing: 'aheng-jing', xiao: 'aheng-xiao', shang: 'aheng-shang', jue: 'aheng-jue' },
+};
+let heroExpr = 'jing';
+function w7b3Key(art, hint = '') {
+  if (!W7B3_PORTRAITS.ready) return '';
+  const h = String(hint || '').trim();
+  if (h && W7B3_PORTRAITS.hintMap[h]) return W7B3_PORTRAITS.hintMap[h];
+  if (art && W7B3_PORTRAITS.files[art]) return art;
+  return W7B3_PORTRAITS.artMap[art] || '';
+}
+function w7b3SlotUrl(key) {
+  if (!key || !W7B3_PORTRAITS.ready || !W7B3_PORTRAITS.files[key]) return '';
+  return `${W7B3_PORTRAITS.dir}${W7B3_PORTRAITS.files[key]}${W7B3_PORTRAITS.ext}`;
+}
+function w7b3HeroUrl(expr = heroExpr) {
+  const key = W7B3_PORTRAITS.heroExpr[expr] || W7B3_PORTRAITS.heroExpr.jing;
+  return w7b3SlotUrl(key);
+}
+function w7b3HeroExprBar() {
+  if (!W7B3_PORTRAITS.ready) return '';
+  const items = [['jing', '静'], ['xiao', '笑'], ['shang', '伤'], ['jue', '决']];
+  return `<div style="display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11px;letter-spacing:.1em;color:rgba(232,201,138,.65)">
+    <span>立绘表情</span>${items.map(([k, label]) => `<button type="button" data-hero-expr="${k}" style="padding:2px 9px;border-radius:999px;border:1px solid rgba(232,201,138,.28);background:${k === heroExpr ? 'rgba(232,201,138,.18)' : 'transparent'};color:${k === heroExpr ? '#f5e7c6' : 'rgba(232,201,138,.72)'};font-size:11px;line-height:1.5;cursor:pointer">${label}</button>`).join('')}
+  </div>`;
+}
 function h04rSlotUrl(key, size = 1024) {
   const slot = H04R_PORTRAITS.slots[key];
   if (!slot || !H04R_PORTRAITS.ready || !slot.file) return '';
@@ -276,8 +343,11 @@ function h04rSlotSrcset(key) {
   if (!h04rSlotUrl(key, 1024)) return '';
   return H04R_PORTRAITS.sizes.map((w) => `${h04rSlotUrl(key, w)} ${w}w`).join(', ');
 }
-function portraitUrl(art, size = 1024) {
+function portraitUrl(art, size = 1024, hint = '') {
   if (!art) return '';
+  const w7 = w7b3Key(art, hint);
+  const w7url = w7 ? w7b3SlotUrl(w7) : '';
+  if (w7url) return w7url;
   if (H04R_PORTRAITS.ready) {
     const key = H04R_ART_MAP[art];
     const url = key ? h04rSlotUrl(key, size) : '';
@@ -285,27 +355,37 @@ function portraitUrl(art, size = 1024) {
   }
   return `./assets/npc/${art}`;
 }
-function portraitSrcset(art) {
-  if (!art || !H04R_PORTRAITS.ready) return '';
+function portraitSrcset(art, hint = '') {
+  if (!art || w7b3Key(art, hint) || !H04R_PORTRAITS.ready) return '';
   const key = H04R_ART_MAP[art];
   return key ? h04rSlotSrcset(key) : '';
 }
-function portraitIsH04r(art) {
-  if (!art || !H04R_PORTRAITS.ready) return false;
+function portraitIsH04r(art, hint = '') {
+  if (!art) return false;
+  const w7 = w7b3Key(art, hint);
+  if (w7 && w7b3SlotUrl(w7)) return true;
+  if (!H04R_PORTRAITS.ready) return false;
   const key = H04R_ART_MAP[art];
   return !!(key && h04rSlotUrl(key, 1024));
 }
-function portraitFbAttr(art) {
-  if (!art || !H04R_PORTRAITS.ready) return '';
+function portraitFbAttr(art, hint = '') {
+  if (!art) return '';
+  const w7 = w7b3Key(art, hint);
+  if (w7) {
+    const key = H04R_PORTRAITS.ready ? H04R_ART_MAP[art] : '';
+    const fb = key && h04rSlotUrl(key, 1024) ? h04rSlotUrl(key, 1024) : `./assets/npc/${art}`;
+    return ` data-fb="${fb}"`;
+  }
+  if (!H04R_PORTRAITS.ready) return '';
   const key = H04R_ART_MAP[art];
   return key && h04rSlotUrl(key, 1024) ? ` data-fb="./assets/npc/${art}"` : '';
 }
 /* tier：panel=面板原图 1024；list=列表 256；thumb=40px 缩略图；card=事件卡立绘位（256 起步） */
-function portraitAttrs(art, tier = 'list', sizes = '') {
+function portraitAttrs(art, tier = 'list', sizes = '', hint = '') {
   const width = tier === 'panel' ? 1024 : tier === 'thumb' ? 40 : 256;
-  const set = portraitSrcset(art);
+  const set = portraitSrcset(art, hint);
   const sz = sizes || (tier === 'panel' ? '116px' : tier === 'thumb' ? '40px' : '128px');
-  return ` src="${portraitUrl(art, width)}"${set ? ` srcset="${set}" sizes="${sz}"` : ''}${portraitFbAttr(art)} loading="lazy" decoding="async"`;
+  return ` src="${portraitUrl(art, width, hint)}"${set ? ` srcset="${set}" sizes="${sz}"` : ''}${portraitFbAttr(art, hint)} loading="lazy" decoding="async"`;
 }
 function h04rIconUrl(name, size = 1024) {
   const it = H04R_ICONS.items[name];
@@ -328,11 +408,11 @@ function iconHtml(name, size = 24, cls = '') {
     : '';
   return `<span class="lx-ico${cls ? ` ${cls}` : ''}" style="width:${size}px;height:${size}px" data-icon="${name}" title="${it.label}" aria-hidden="true">${img}<i>${it.glyph}</i></span>`;
 }
-function heroFaceUrl() {
-  return h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
+function heroFaceUrl(expr = heroExpr) {
+  return w7b3HeroUrl(expr) || h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
 }
-function heroFaceHasH04r() {
-  return !!h04rSlotUrl('hero', 256);
+function heroFaceHasH04r(expr = heroExpr) {
+  return !!w7b3HeroUrl(expr) || !!h04rSlotUrl('hero', 256);
 }
 /* 立绘失败：先回旧图；没有旧图就交给现有占位（keepPlaceholder 只摘图，其余替换成首字占位）。 */
 if (typeof window !== 'undefined') {
@@ -6377,7 +6457,7 @@ function panelBio(tab) {
           if (pp.inParty) badges.push('<i class="pb-badge party">同行</i>');
           if (pp.gone) badges.push('<i class="pb-badge gray">走</i>');
           const face = pp.art
-            ? `<img${portraitIsH04r(pp.art) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px')} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
+            ? `<img${portraitIsH04r(pp.art, pp.id) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px', pp.id)} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
             : pp.name.slice(0, 1);
           const titleNow = pp.gone ? '已不在山上' : (pp.title || pp.role || '');
           return `<button class="bio-person${pp.gone ? ' gone' : ''}" type="button" data-bio-person="${pp.id}">
@@ -6494,7 +6574,7 @@ function panelBio(tab) {
   const pathHtml = pathRows.map(([k, v]) => `<div class="bpath-row"><span class="bp-k">${k}</span><span class="bp-v">${v}</span></div>`).join('');
   return `<div class="panel-title">人物<span>这一世现在的样子，和身上带着的东西</span></div>${tabs}
     <div class="bio-hero">
-      <div class="bh-avatar"><img${heroFaceHasH04r() ? ' class="h04r"' : ''} src="${heroFaceUrl()}"${heroFaceHasH04r() ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" loading="lazy" decoding="async" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
+      <div class="bh-avatar"><img${heroFaceHasH04r(heroExpr) ? ' class="h04r"' : ''} src="${heroFaceUrl(heroExpr)}"${heroFaceHasH04r(heroExpr) ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" loading="lazy" decoding="async" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
       <div class="bh-main">
         <div class="bh-top">
           <div class="bh-id">
@@ -6508,6 +6588,7 @@ function panelBio(tab) {
           <div class="bh-bar"><span>寿元</span><i><b style="width:${Math.min(100, (life.yearsLeft(state) / l.span) * 100).toFixed(1)}%;background:linear-gradient(90deg,#c9a86a55,#c9a86a)"></b></i><em>${life.yearsLeft(state)}/${l.span}</em></div>
         </div>
         <div class="bh-line">${life.bioLine(state)}</div>
+        ${w7b3HeroExprBar()}
         <div class="bh-tags">
           <span>${l.gender === 'f' ? '女' : l.gender === 'm' ? '男' : '未定'} · ${l.year} 岁</span>
           <span>${rootTag}</span>
@@ -6618,6 +6699,22 @@ function spiritCardMini() {
 
 function bindBio(tab) {
   const l = life.ensure(state);
+  panelRoot.querySelectorAll('[data-hero-expr]').forEach((b) =>
+    b.addEventListener('click', () => {
+      heroExpr = W7B3_PORTRAITS.heroExpr[b.dataset.heroExpr] ? b.dataset.heroExpr : 'jing';
+      const im = panelRoot.querySelector('.bh-avatar img');
+      if (im) {
+        im.removeAttribute('srcset');
+        im.src = heroFaceUrl(heroExpr);
+        im.dataset.fb = './assets/hero/hero_face.png';
+      }
+      panelRoot.querySelectorAll('[data-hero-expr]').forEach((x) => {
+        const on = x.dataset.heroExpr === heroExpr;
+        x.style.background = on ? 'rgba(232,201,138,.18)' : 'transparent';
+        x.style.color = on ? '#f5e7c6' : 'rgba(232,201,138,.72)';
+      });
+    })
+  );
   panelRoot.querySelectorAll('[data-tab]').forEach((b) =>
     b.addEventListener('click', () => openPanel('bio', b.dataset.tab))
   );
@@ -7459,15 +7556,17 @@ function showEventCard(card, done, onCancel) {
   // 缺图不再整块删掉留一片白：先垫「立绘暂缺」的墨色占位，图到了再淡入。
   const shot = card.art
     ? (() => {
-        preloadArt(card.art);
+        const artHint = card.who || card.pid || card.id || '';
+        preloadArt(card.art, artHint);
         const initial = String(card.who || card.title || '？').trim().slice(0, 1);
+        const hasW7 = !!w7b3Key(card.art, artHint);
         return `<div style="float:right;width:128px;margin:2px 0 10px 14px;text-align:center">
         <div style="position:relative;width:128px;height:172px;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,rgba(232,201,138,.16),rgba(8,12,20,.92));border:1px solid rgba(232,201,138,.24);box-shadow:0 6px 18px rgba(0,0,0,.5)">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(232,201,138,.55)">
+          ${hasW7 ? '' : `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(232,201,138,.55)">
             <b style="font-family:var(--serif);font-size:36px;font-weight:400;opacity:.8">${initial}</b>
             <em style="font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.7">立绘暂缺</em>
-          </div>
-          <img${portraitIsH04r(card.art) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px')} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
+          </div>`}
+          <img${portraitIsH04r(card.art, artHint) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px', artHint)} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
         </div>
         ${card.who ? `<div style="font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.18em">${card.who}</div>` : ''}
       </div>`;
@@ -7996,7 +8095,7 @@ function endingCastBlock(st) {
   let cast = [];
   try {
     cast = life.personList(st)
-      .filter((p) => p && p.seen && p.art && portraitIsH04r(p.art))
+      .filter((p) => p && p.seen && p.art && portraitIsH04r(p.art, p.id))
       .sort((a, b) => (b.favor || 0) - (a.favor || 0))
       .slice(0, 3);
   } catch { cast = []; }
@@ -8004,7 +8103,7 @@ function endingCastBlock(st) {
   return `<div class="end-cast">
     <div class="end-cast-label">见过的人</div>
     <div class="end-cast-row">${cast
-      .map((p) => `<figure class="end-cast-item"><img class="h04r"${portraitAttrs(p.art, 'list', '72px')} alt="${attrEsc(p.name)}" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)"><figcaption>${attrEsc(p.name)}</figcaption></figure>`)
+      .map((p) => `<figure class="end-cast-item"><img class="h04r"${portraitAttrs(p.art, 'list', '72px', p.id)} alt="${attrEsc(p.name)}" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)"><figcaption>${attrEsc(p.name)}</figcaption></figure>`)
       .join('')}</div>
   </div>`;
 }
@@ -8997,10 +9096,10 @@ function sfx(kind, force = false) {
 /* 立绘按需加载：只在事件卡真正打开时拉这一张（K-14 去掉启动后 1.2s 预取 30 张非首屏立绘）。
    缺图时卡上的墨色占位兜底，不会出现一块空白。 */
 const artPreloadCache = new Map();
-function preloadArt(name) {
+function preloadArt(name, hint = '') {
   if (!name || artPreloadCache.has(name)) return;
   const img = new Image();
-  img.src = portraitUrl(name, 256);
+  img.src = portraitUrl(name, 256, hint);
   artPreloadCache.set(name, img);
 }
 
@@ -10350,7 +10449,7 @@ function panelFolk() {
     const wait = isDao ? life.shuangWait(state) : 0;
     const shuangGain = 6 + 2 * Math.max(0, life.RANKS.indexOf(life.rankOf(state)));
     const face = f.file
-      ? `<img${portraitIsH04r(f.file) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px')} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
+      ? `<img${portraitIsH04r(f.file, f.id) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px', f.id)} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
       : '';
     return `<div class="craft-row"><div>
       ${face}<b>${f.name} · ${f.gender}${isDao ? ' · 道侣' : ''}${alive ? '' : ' · ' + f.state}</b>
@@ -10721,7 +10820,7 @@ function renderPeopleRail() {
     .map(([role, c]) => {
       const info = CAST_INFO[role] || CAST_INFO.wander;
       const face = c.file
-        ? `<img class="pr-face${portraitIsH04r(c.file) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px')} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
+        ? `<img class="pr-face${portraitIsH04r(c.file, c.pid || c.id) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px', c.pid || c.id)} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${c.name.slice(0, 1)}</div>`;
       return `<div class="pr-item" data-person="${c.pid || c.id}">${face}
         <div class="pr-txt"><div class="pr-name">${c.name}</div>
@@ -10742,7 +10841,7 @@ function renderPeopleRail() {
       }
       const badge = badges.join('');
       const face = p.art
-        ? `<img class="pr-face${portraitIsH04r(p.art) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+        ? `<img class="pr-face${portraitIsH04r(p.art, p.id) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${p.name.slice(0, 1)}</div>`;
       const cls = ['pr-item', p.gone ? 'gone' : '',
         (p.ready || p.active.length) ? 'hot' : ''].filter(Boolean).join(' ');
@@ -10814,7 +10913,7 @@ function panelPerson(id) {
   }).join('');
   const tags = (d.traits || []).map((t) => `<span>${t}</span>`).join('');
   const art = d.art
-    ? `<img class="pp-art${portraitIsH04r(d.art) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+    ? `<img class="pp-art${portraitIsH04r(d.art, p.id) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${p.name.slice(0, 1)}</div>`;
   const tierNote = p.gone ? '他已不在山上' : (next ? `离「${next.name}」还差 ${next.at - p.favor} 分` : '已经不必再近了');
   // 周砚不归固定人物志管：他的近况由 rivalTick 每年写一次，这里只读
