@@ -1,0 +1,735 @@
+{
+  "viewport_390": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=map",
+    "w": 390,
+    "h": 844,
+    "scrollW": 390,
+    "bodyCls": "on-map",
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": false,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": {
+      "text": "入门 5/7 · 学一门手艺",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "vis": false
+    },
+    "hourGuide": {
+      "text": "入门 5/7 · 下一步 | 学一门手艺 — 丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留） | 带我去",
+      "rect": {
+        "x": 10,
+        "y": 448,
+        "w": 370,
+        "h": 79
+      },
+      "btns": [
+        {
+          "id": "hg-cta",
+          "t": "带我去",
+          "rect": {
+            "x": 297,
+            "y": 465,
+            "w": 70,
+            "h": 44
+          }
+        }
+      ]
+    },
+    "dock": {
+      "rect": {
+        "x": 8,
+        "y": 614,
+        "w": 374,
+        "h": 220
+      },
+      "btns": [
+        {
+          "id": "dock-next-go",
+          "act": "",
+          "t": "去",
+          "rect": {
+            "x": 324,
+            "y": 623,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "seclude",
+          "t": "静修 道行",
+          "rect": {
+            "x": 13,
+            "y": 687,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "travel",
+          "t": "游历 机缘",
+          "rect": {
+            "x": 105,
+            "y": 687,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "visit",
+          "t": "访友 人物",
+          "rect": {
+            "x": 197,
+            "y": 687,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "work",
+          "t": "营生 灵石",
+          "rect": {
+            "x": 289,
+            "y": 687,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "explore",
+          "t": "探秘境 秘境",
+          "rect": {
+            "x": 13,
+            "y": 735,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "rest",
+          "t": "休养 气血",
+          "rect": {
+            "x": 105,
+            "y": 735,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-break",
+          "act": "",
+          "t": "破境 冲关",
+          "rect": {
+            "x": 197,
+            "y": 735,
+            "w": 88,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-guide",
+          "act": "",
+          "t": "入门 5/7",
+          "rect": {
+            "x": 8,
+            "y": 790,
+            "w": 374,
+            "h": 44
+          }
+        }
+      ],
+      "guideBtn": {
+        "hidden": false,
+        "text": "入门 5/7",
+        "rect": {
+          "x": 8,
+          "y": 790,
+          "w": 374,
+          "h": 44
+        }
+      }
+    },
+    "panelOpen": false,
+    "panelTitle": "",
+    "card": "",
+    "evTitle": "",
+    "evNext": false,
+    "evOpts": 0,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "viewport_768": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=map",
+    "w": 768,
+    "h": 1024,
+    "scrollW": 768,
+    "bodyCls": "on-map",
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": false,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": {
+      "text": "入门 5/7 · 学一门手艺",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "vis": false
+    },
+    "hourGuide": {
+      "text": "入门 5/7 · 下一步 | 学一门手艺 — 丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留） | 带我去",
+      "rect": {
+        "x": 10,
+        "y": 625,
+        "w": 748,
+        "h": 65
+      },
+      "btns": [
+        {
+          "id": "hg-cta",
+          "t": "带我去",
+          "rect": {
+            "x": 675,
+            "y": 635,
+            "w": 70,
+            "h": 44
+          }
+        }
+      ]
+    },
+    "dock": {
+      "rect": {
+        "x": 8,
+        "y": 794,
+        "w": 752,
+        "h": 220
+      },
+      "btns": [
+        {
+          "id": "dock-next-go",
+          "act": "",
+          "t": "去",
+          "rect": {
+            "x": 702,
+            "y": 803,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "seclude",
+          "t": "静修 道行",
+          "rect": {
+            "x": 13,
+            "y": 867,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "travel",
+          "t": "游历 机缘",
+          "rect": {
+            "x": 200,
+            "y": 867,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "visit",
+          "t": "访友 人物",
+          "rect": {
+            "x": 386,
+            "y": 867,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "work",
+          "t": "营生 灵石",
+          "rect": {
+            "x": 573,
+            "y": 867,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "explore",
+          "t": "探秘境 秘境",
+          "rect": {
+            "x": 13,
+            "y": 915,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "rest",
+          "t": "休养 气血",
+          "rect": {
+            "x": 200,
+            "y": 915,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-break",
+          "act": "",
+          "t": "破境 冲关",
+          "rect": {
+            "x": 386,
+            "y": 915,
+            "w": 183,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-guide",
+          "act": "",
+          "t": "入门 5/7",
+          "rect": {
+            "x": 8,
+            "y": 970,
+            "w": 752,
+            "h": 44
+          }
+        }
+      ],
+      "guideBtn": {
+        "hidden": false,
+        "text": "入门 5/7",
+        "rect": {
+          "x": 8,
+          "y": 970,
+          "w": 752,
+          "h": 44
+        }
+      }
+    },
+    "panelOpen": false,
+    "panelTitle": "",
+    "card": "",
+    "evTitle": "",
+    "evNext": false,
+    "evOpts": 0,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "viewport_820": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=map",
+    "w": 820,
+    "h": 1180,
+    "scrollW": 820,
+    "bodyCls": "on-map",
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": false,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": {
+      "text": "入门 5/7 · 学一门手艺",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "vis": false
+    },
+    "hourGuide": {
+      "text": "入门 5/7 · 下一步 | 学一门手艺 — 丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留） | 带我去",
+      "rect": {
+        "x": 10,
+        "y": 788,
+        "w": 800,
+        "h": 65
+      },
+      "btns": [
+        {
+          "id": "hg-cta",
+          "t": "带我去",
+          "rect": {
+            "x": 727,
+            "y": 798,
+            "w": 70,
+            "h": 44
+          }
+        }
+      ]
+    },
+    "dock": {
+      "rect": {
+        "x": 8,
+        "y": 950,
+        "w": 804,
+        "h": 220
+      },
+      "btns": [
+        {
+          "id": "dock-next-go",
+          "act": "",
+          "t": "去",
+          "rect": {
+            "x": 754,
+            "y": 959,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "seclude",
+          "t": "静修 道行",
+          "rect": {
+            "x": 13,
+            "y": 1023,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "travel",
+          "t": "游历 机缘",
+          "rect": {
+            "x": 213,
+            "y": 1023,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "visit",
+          "t": "访友 人物",
+          "rect": {
+            "x": 412,
+            "y": 1023,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "work",
+          "t": "营生 灵石",
+          "rect": {
+            "x": 612,
+            "y": 1023,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "explore",
+          "t": "探秘境 秘境",
+          "rect": {
+            "x": 13,
+            "y": 1071,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "act": "rest",
+          "t": "休养 气血",
+          "rect": {
+            "x": 213,
+            "y": 1071,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-break",
+          "act": "",
+          "t": "破境 冲关",
+          "rect": {
+            "x": 412,
+            "y": 1071,
+            "w": 196,
+            "h": 44
+          }
+        },
+        {
+          "id": "dock-guide",
+          "act": "",
+          "t": "入门 5/7",
+          "rect": {
+            "x": 8,
+            "y": 1126,
+            "w": 804,
+            "h": 44
+          }
+        }
+      ],
+      "guideBtn": {
+        "hidden": false,
+        "text": "入门 5/7",
+        "rect": {
+          "x": 8,
+          "y": 1126,
+          "w": 804,
+          "h": 44
+        }
+      }
+    },
+    "panelOpen": false,
+    "panelTitle": "",
+    "card": "",
+    "evTitle": "",
+    "evNext": false,
+    "evOpts": 0,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "mobile390_cta": "带我去",
+  "mobile390_after_cta": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=map",
+    "w": 390,
+    "h": 844,
+    "scrollW": 390,
+    "bodyCls": "on-map",
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": false,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": {
+      "text": "入门 5/7 · 学一门手艺",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "vis": false
+    },
+    "hourGuide": null,
+    "dock": null,
+    "panelOpen": true,
+    "panelTitle": "炼丹房 · 丹道",
+    "card": "",
+    "evTitle": "",
+    "evNext": false,
+    "evOpts": 0,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "viewport_390_gate": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=gate",
+    "w": 390,
+    "h": 844,
+    "scrollW": 390,
+    "bodyCls": "",
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": false,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": {
+      "text": "入门 5/7 · 学一门手艺",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "vis": false
+    },
+    "hourGuide": {
+      "text": "入门 5/7 · 下一步 | 学一门手艺 — 丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留） | 带我去",
+      "rect": {
+        "x": 10,
+        "y": 669,
+        "w": 370,
+        "h": 79
+      },
+      "btns": [
+        {
+          "id": "hg-cta",
+          "t": "带我去",
+          "rect": {
+            "x": 297,
+            "y": 686,
+            "w": 70,
+            "h": 44
+          }
+        }
+      ]
+    },
+    "dock": null,
+    "panelOpen": false,
+    "panelTitle": "",
+    "card": "",
+    "evTitle": "",
+    "evNext": false,
+    "evOpts": 0,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "mainSaveYear": 52,
+  "skip_before": {
+    "year": 52,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": true,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": null,
+    "hourGuide": null,
+    "wayDue": true
+  },
+  "skip_active_actions": [
+    {
+      "cards": [
+        "lg_save_open",
+        "a2e9_road_grave"
+      ]
+    }
+  ],
+  "skip_after": {
+    "year": 55,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": true,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": null,
+    "hourGuide": null,
+    "wayDue": true
+  },
+  "skip_idle_wpick": {
+    "url": "https://xiuxian1-a10.pages.dev/scenes?scene=map&yearms=300",
+    "w": 1214,
+    "h": 772,
+    "scrollW": 1214,
+    "bodyCls": "on-map",
+    "year": 56,
+    "way": null,
+    "guide": {
+      "v": 2,
+      "skipped": true,
+      "done": false,
+      "seen": false,
+      "step": "craft",
+      "at": 1797558791863
+    },
+    "guideStep": null,
+    "hourGuide": null,
+    "dock": null,
+    "panelOpen": true,
+    "panelTitle": "你要往哪边用力",
+    "card": "w_pick",
+    "evTitle": "你要往哪边用力",
+    "evNext": false,
+    "evOpts": 5,
+    "actionOpts": 0,
+    "overlayAct": null
+  },
+  "skip_idle_seq": [
+    "lg_lg_boy_step_pass_0"
+  ],
+  "skip_idle_found": true,
+  "identity_pause": {
+    "firstRunVisible": true,
+    "y0": {
+      "year": 16,
+      "firstRun": true,
+      "panel": false
+    },
+    "y1": {
+      "year": 16,
+      "firstRun": true,
+      "panel": false
+    },
+    "paused": true
+  },
+  "identity_pause_after_go": {
+    "y2": {
+      "year": 16,
+      "firstRun": true,
+      "panel": false
+    },
+    "y3": {
+      "year": 16,
+      "firstRun": true,
+      "panel": false
+    },
+    "paused": true
+  },
+  "card_pause": {
+    "y4": {
+      "year": 16,
+      "firstRun": true,
+      "panel": true
+    },
+    "y5": {
+      "year": 16,
+      "firstRun": true,
+      "panel": true
+    },
+    "paused": true,
+    "hasEvent": true
+  },
+  "errors": []
+}
