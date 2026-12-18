@@ -1,4 +1,5 @@
 /* 灵墟 · 设置与无障碍（K-28）
+ * W7-D5 标注段：仅新增 flash 字段（破境演出闪白开关，沿用同一 SETTINGS_KEY，不改 key）。
  * ------------------------------------------------------------------
  * 标题页、山门全景页、2D 主体共用同一份设置，存在 lingxu.settings.v1。
  * 本模块只做三件事：
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   quality: 'auto',
   textScale: 'standard',
   reduceMotion: false,
+  flash: true, // W7-D5：破境演出闪白开关（默认开；关掉后不闪白）
   highContrast: false,
   keymap: {},
   digits: null,
@@ -106,6 +108,7 @@ export function readSettings() {
   const st = Object.assign({}, DEFAULT_SETTINGS, raw);
   st.textScale = normalizeTextScale(st.textScale);
   st.reduceMotion = !!st.reduceMotion;
+  st.flash = st.flash !== false;
   st.highContrast = !!st.highContrast;
   if (!st.keymap || typeof st.keymap !== 'object' || Array.isArray(st.keymap)) st.keymap = {};
   if (st.digits != null && !Array.isArray(st.digits)) st.digits = null;

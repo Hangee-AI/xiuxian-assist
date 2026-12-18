@@ -1,7 +1,14 @@
 /* 灵墟 · 图集版（2.5D）：一张 AI 场景图 + 视差 + 热点 + 2D 小游戏
  * 没有 three.js、没有点云，纯 DOM + CSS，加载快、画面稳、不晕。
+ *
+ * W7-D5 标注段（碰热文件）：
+ *   - 顶部新增 break-cine 演出层接线；
+ *   - 破境演出改走 src/break-cine.js（调用点不再写死时长）；
+ *   - 设置面板新增「破境闪白」开关；
+ *   未改破境判定、路由与存档 key。
  */
 import { ensureSerifFont } from './fonts.js';
+import { playBreakthroughCine } from './break-cine.js';
 ensureSerifFont();
 import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED } from './spirit.js';
 import * as life from './life.js';
@@ -9398,6 +9405,9 @@ function panelArchive(tab) {
   const motionHtml = `<div class="craft-row"><div>
       <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
     </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
+  const flashHtml = `<div class="craft-row"><div>
+      <b>破境闪白 · ${st.flash === false ? '关' : '开'}</b><span>关掉后破境演出不再闪白；减少动效 / 低画质也会自动跳过闪白</span>
+    </div><button class="btn ${st.flash === false ? 'ghost' : 'gold'}" data-flash-toggle="1">${st.flash === false ? '关' : '开'}</button></div>`;
   const km = readKeymap();
   const dk = readDigitKeys() || DEFAULT_DIGITS;
   const keymapHtml = `<div class="bio-sec">键位 · 主要操作</div>
@@ -9494,6 +9504,7 @@ function panelArchive(tab) {
     ${textScaleHtml}
     ${contrastHtml}
     ${motionHtml}
+    ${flashHtml}
     ${settingsHtml}
     ${bgmPickHtml}
     ${soundHtml}
@@ -10092,6 +10103,13 @@ function bindArchive() {
     applyReduceMotion(st.reduceMotion);
     refresh(st.reduceMotion ? '已关掉非必要动效。' : '动效已恢复。');
     panelRoot.querySelector('[data-motion-toggle]')?.focus({ preventScroll: true });
+  });
+  panelRoot.querySelector('[data-flash-toggle]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.flash = st.flash === false;
+    writeSettings(st);
+    refresh(st.flash === false ? '破境闪白已关。' : '破境闪白已开。');
+    panelRoot.querySelector('[data-flash-toggle]')?.focus({ preventScroll: true });
   });
   panelRoot.querySelectorAll('[data-kbind]').forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.kbind;
@@ -11432,64 +11450,12 @@ function panelBreakthrough() {
     <div class="panel-text bt-foot" style="opacity:.42;font-size:12px">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
-/* 破境那一下：闭关出来，字先浮出来。
-   闭关折掉的年份会先在场景上飘一句「寿元 −N 年」，字卡上来之前收干净。 */
+/* 破境那一下：闭关出来，交给可复用的破境演出层。
+   时长、节拍、天地异象、人物姿态、降级都在 src/break-cine.js；这里只传结果与文案。 */
 function playBreak(opts, done) {
-  if (typeof document === 'undefined') return done && done();
-  const ok = !!(opts && opts.ok);
-  const gains = (opts && opts.gains) || [];
-  const title = (opts && opts.title) || '';
-  const kicker = (opts && opts.kicker) || (ok ? '出 关' : '出 关 · 未 成');
-  const line = (opts && opts.line) || '';
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
-  document.querySelectorAll('.lifefx-num, .lifefx-vig').forEach((x) => x.remove());
-  document.getElementById('toast')?.classList.remove('show');
-  const el = document.createElement('div');
-  el.id = 'break-cine';
-  if (!ok) el.classList.add('fail');
-  el.innerHTML = `<div class="bc-flash"></div>
-    <div class="bc-kicker">${kicker}</div>
-    <div class="bc-rank">${title}</div>
-    ${line ? `<div class="bc-line">${line}</div>` : ''}
-    <div class="bc-gains">${gains
-      .map((g) => `<div class="bc-gain">${g[0]}<b>${g[1]}</b></div>`)
-      .join('')}</div>
-    <div class="bc-hint">点一下继续</div>`;
-  document.body.appendChild(el);
-  requestAnimationFrame(() => el.classList.add('on'));
-  const flash = el.querySelector('.bc-flash');
-  // 破境是骨节里那一声脆响，不是天雷：雷留给渡劫台，两处不该同一种动静。
-  const bang = () => {
-    flash.classList.remove('on');
-    void flash.offsetWidth;
-    flash.classList.add('on');
-    sfx(ok ? 'break_ok' : 'break_fail', true);
-  };
-  setTimeout(bang, 240);
-  setTimeout(() => {
-    el.querySelector('.bc-rank')?.classList.add('on');
-    if (ok) sfx('ascend', true);
-  }, 420);
-  setTimeout(bang, 700);
-  setTimeout(() => el.querySelector('.bc-line')?.classList.add('on'), 760);
-  setTimeout(() => el.querySelector('.bc-gains')?.classList.add('on'), 980);
-  let closed = false;
-  const shut = () => {
-    if (closed) return;
-    closed = true;
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 520);
-    done && done();
-  };
-  setTimeout(shut, ok ? 3400 : 4400);
-  el.addEventListener('click', shut);
-  document.addEventListener('keydown', function once(e) {
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-      document.removeEventListener('keydown', once);
-      shut();
-    }
-  });
+  return playBreakthroughCine(opts, done);
 }
 
 /* 渡劫那一下：雷云压下来，先闪两下，再落字。
@@ -11689,6 +11655,8 @@ function bindBreakthrough() {
         rank: life.rankOf(state).name,
         span: life.ensure(state).span,
         hp: vitals.hpMax(state),
+        realm: life.realmIndex(state),
+        year: life.ensure(state).year,
       };
       const res = life.breakthrough(state, mode);
       if (!res.ok && res.code !== 'failed') {
@@ -11712,7 +11680,20 @@ function bindBreakthrough() {
         if (res.modeName) gains.push(['破法', res.modeName]);
         if (res.pillUsed) gains.push(['服丹', `${res.pillUsed.quality}${res.pillUsed.name}`]);
         if (!gains.length) gains.push(['修为', '又深了一层']);
-        playBreak({ ok: true, title: res.rankAfter || after.rank, kicker: '出 关', gains }, () => openPanel('breakthrough'));
+        playBreak({
+          ok: true,
+          realmBefore: before.realm,
+          year: before.year,
+          mode: res.mode,
+          modeName: res.modeName,
+          successPct: res.successPct,
+          heartDemon: res.heartDemon,
+          title: res.rankAfter || after.rank,
+          kicker: '出 关',
+          line: res.line,
+          gains,
+          settings: readSettings(),
+        }, () => openPanel('breakthrough'));
         return;
       }
       const gains = [];
@@ -11720,7 +11701,20 @@ function bindBreakthrough() {
       if (res.lossYears) gains.push(['寿元', `−${res.lossYears} 年（剩 ${life.yearsLeft(state)} 年）`]);
       if (res.heartDemonGain) gains.push(['心魔', `+${res.heartDemonGain}（共 ${res.heartDemon}）`]);
       if (res.pillUsed) gains.push(['丹', `${res.pillUsed.quality}${res.pillUsed.name} · 已服`]);
-      playBreak({ ok: false, title: '未成', kicker: '出 关 · 未 成', line: res.line, gains }, () => openPanel('breakthrough'));
+      playBreak({
+        ok: false,
+        realmBefore: before.realm,
+        year: before.year,
+        mode: res.mode,
+        modeName: res.modeName,
+        successPct: res.successPct,
+        heartDemon: res.heartDemon,
+        title: '未成',
+        kicker: '出 关 · 未 成',
+        line: res.line,
+        gains,
+        settings: readSettings(),
+      }, () => openPanel('breakthrough'));
     });
   });
   document.querySelectorAll('[data-goto]').forEach((b) => {

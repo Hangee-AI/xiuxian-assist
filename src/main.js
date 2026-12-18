@@ -1,3 +1,4 @@
+/* W7-D5 标注段（碰热文件）：仅标题页设置新增「破境闪白」开关（沿用 lingxu.settings.v1），未改路由/存档 key。 */
 import './style.css';
 import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
@@ -417,6 +418,10 @@ function openSettings() {
         <div class="set-row">
           <div><span class="sr-name">减少动效</span><span class="sr-note">热点浮现、卡片落入、呼吸光与过场淡入全部停掉；只留换图</span></div>
           ${toggle('reduceMotion', st.reduceMotion)}
+        </div>
+        <div class="set-row">
+          <div><span class="sr-name">破境闪白</span><span class="sr-note">关掉后破境演出不再闪白；减少动效 / 低画质也会自动跳过闪白</span></div>
+          ${toggle('flash', st.flash !== false)}
         </div>
         <div class="set-row">
           <div><span class="sr-name">画质</span><span class="sr-note">自动跟随帧率；低档关掉大部分界面动效</span></div>
