@@ -389,3 +389,13 @@ node scripts/sim-events.mjs 40                        # 0.80 次/年、64.0 次/
 6. **0.3.1 before 截图**：仓库仅 P-20 v0.3.0 旧图；若验收强制 0.3.1 before/after，需要 lead 提供旧发布树补拍。
 
 > 本卡只核不改；不改 `main`、不 push `main`。
+
+### 10.4 远端证据
+
+- 分支：`deliver/W6-06`（基线 `df151f0`）；提交：`3cce901a1ade2d9e049557fa31fa31cad1cf23dc`
+- 推送：`git push -u origin deliver/W6-06` 成功（新建分支，无 403）
+- `git ls-remote origin refs/heads/deliver/W6-06`：
+
+```text
+3cce901a1ade2d9e049557fa31fa31cad1cf23dc	refs/heads/deliver/W6-06
+```
