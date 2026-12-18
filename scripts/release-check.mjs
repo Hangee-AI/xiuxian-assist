@@ -32,6 +32,32 @@ if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
 if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
+// W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
+// 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
+const EXPECTED_VERSION = '1.0.0-rc.1';
+const pkgVersion = JSON.parse(read('package.json')).version;
+check('package.json 版本 = 1.0.0-rc.1', pkgVersion === EXPECTED_VERSION, pkgVersion);
+const legalSrc = read('src/legal-config.js');
+check('legal-config 版本读取 package.json',
+  /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
+const licenseHead = read('THIRD_PARTY_LICENSES.txt').split('\n').slice(0, 4).join('\n');
+check('THIRD_PARTY_LICENSES 版本与 package.json 一致', licenseHead.includes(`版本：${pkgVersion}`),
+  licenseHead.split('\n')[2] || '未找到版本行');
+const appVersion = JSON.parse(read('app-version.json'));
+check('app-version.json Web 口径与 package.json 一致',
+  appVersion.webVersion === pkgVersion && Number.isInteger(appVersion.version),
+  `webVersion=${appVersion.webVersion} / Android 旧包序号=${appVersion.version}`);
+if (js && exists(`dist/assets/${js[1]}`)) {
+  const entry = read(`dist/assets/${js[1]}`);
+  check('构建入口内嵌当前版本', entry.includes(`"${pkgVersion}"`), js[1]);
+  check('构建入口无旧版本 0.4.0 残留', !entry.includes('"0.4.0"'));
+}
+if (exists('dist/scenes.js')) {
+  const scenesJs = read('dist/scenes.js');
+  check('主游戏 scenes.js 内嵌当前版本', scenesJs.includes(pkgVersion));
+  check('主游戏 scenes.js 无旧版本 0.4.0 残留', !scenesJs.includes('0.4.0'));
+}
+
 // 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
 const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
 const pubBuf = fs.existsSync(pubLite) ? fs.readFileSync(pubLite) : null;
