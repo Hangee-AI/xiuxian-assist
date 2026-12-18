@@ -144,4 +144,5 @@ $ node scripts/validate-content.mjs
 - 分支：`deliver/W7-A4`（基线 `deliver/W7-A2` @ `ed3f7f1`）
 - 代码/证据提交：`53987c7`（`feat(W7-A4): 命格翻牌 — 发牌/翻面/墨迹朱砂落定 + 输入锁与减少动效降级`）
 - 交付目录：`deliver/W7-A4/`（报告副本 + `scripts/test-fate-flip.mjs` + `evidence/` 证据副本）；证据源目录：`docs/review/w7/A4/`
-- 推送：`git push` `deliver/W7-A4`（临时 `GIT_ASKPASS`，未写入凭据；未 push `integration` / `main`；成功与 ls-remote hash 见下条回填）
+- 推送：`git push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-A4:refs/heads/deliver/W7-A4` 成功（无 403，无需走 bundle；未 push `integration` / `main`；未 force；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`、Password→token，先清 `credential.helper`）传入，用后脚本即删，未写入仓库/报告）。
+- 远端核对：`git ls-remote https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-A4` → `4fa6cb5d1c1e5bdaf0570fe663a7eb7024b6c553 refs/heads/deliver/W7-A4`（本报告回填后 tip 为后续 docs 提交）。
