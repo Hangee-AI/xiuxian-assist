@@ -1,6 +1,6 @@
 # REPORT W7-V1 · 版本标识统一到 1.0.0-rc.1 + 重拍 S01 对外截图
 
-> 日期：2026-12-19 · 基线：`lingxu/integration @ b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`（开工时 `git ls-remote` 仍为 `b00c2f2`，与派单一致）
+> 日期：2026-12-19 · 基线：`lingxu/integration @ b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`（开工时 `git ls-remote` 实测为 `b00c2f2`，与派单一致；完工推送时远端已因 INT25 并行合流推进到 `1933538` — 试合并 `origin/lingxu/integration` 无冲突，自动合并 README / release-check / src/main.js，本分支仍按派单基线交付，未改基线、未 push integration）
 > 工作分支：`deliver/W7-V1` · 交付：`deliver/W7-V1/` · 证据：`docs/review/w7/V1/`
 > 纪律：未改玩法/路由/存档 key；未动 F5 已交付 57MB 试玩包；未 push `integration`/`main`；未 force；未部署。
 
@@ -207,5 +207,17 @@ origin/main:package.json -> "version": "1.0.0-rc.1"
 ## 9. 推送记录
 
 - 交付分支：`deliver/W7-V1`，基于 `lingxu/integration @ b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`。
-- 提交：见下方推送回填（token 仅经临时 `GIT_ASKPASS`，Username=`x-access-token`，Password 仅进程环境；使用前已清 credential.helper；不写入 remote URL / 报告 / 日志）。
+- 功能提交：`493dd15ce5300abcfafc8603b3f5434883b8563f`（`feat(W7-V1): 版本统一 1.0.0-rc.1 + S01 标题页重拍（1920×1080 / 390×844）`）。
+- 推送：`git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-V1`（token 仅经临时 `GIT_ASKPASS`，Username=`x-access-token`，Password 仅进程环境；不写入 remote URL / `.git/config` / 报告 / 日志；推送后临时 askpass 已删除）→ **成功**（非 403，未用 bundle）。
+- 回执后本报告有 1 次仅改报告/交付镜像的追加提交（不 force）。
+- `git ls-remote` 实测（推送后）：
+
+```text
+493dd15ce5300abcfafc8603b3f5434883b8563f	refs/heads/deliver/W7-V1
+19335383fdb61366472671c855639a2c9023ece4	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 基线变化说明：开工时 `integration=b00c2f2`；推送时远端已推进到 `1933538`（LX-INT25 并行合流）。在临时 worktree 试合并 `origin/lingxu/integration` 返回 `MERGE_EXIT=0`（自动合并 README.md / scripts/release-check.mjs / src/main.js，无冲突；未提交），因此 lead 可直接合流。
+- 共享 bundle：`/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/W7-V1/W7-V1.bundle`（分支范围 `b00c2f2..deliver/W7-V1`，sha256 见同目录 `.sha256`）。
 - 推送目标：仅 `deliver/W7-V1`；**未 push `integration` / `main`**，未 force，未部署。
