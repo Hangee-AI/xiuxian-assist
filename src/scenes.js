@@ -8530,9 +8530,49 @@ function _openFirstRun() {
 
 /* ------------------------------- G-05 · 命格三选一浮层 -------------------------------
  * 开局（首局 / 重入轮回）先摆三张命格：一长一短，推荐但不强制。
- * 选完或跳过都继续原来的开场；点「先不选」这一世不再自动弹，命簿/图鉴仍可回来定。 */
+ * 选完或跳过都继续原来的开场；点「跳过」这一世不再自动弹，命簿/图鉴仍可回来定。
+ * W7-A4（翻牌演出）：发牌（命/运/劫三张背面）→ 逐张翻面 → 墨迹铺底 + 朱砂「定」落印。
+ * 只动演出层：选择/刷新/跳过/判定与存档 key 均未改。输入锁 1780ms（卡面限值 10s 内），
+ * 减少动效（motionReduced）时跳过整段演出与锁，直接落定。 */
 let fatePickCtx = null;
 let fatePickSel = '';
+const FATE_ROLES = ['命', '运', '劫'];
+const FATE_FLIP = Object.freeze({
+  dealMs: 380,
+  dealStagger: 110,
+  flipDelay: 540,
+  flipMs: 640,
+  flipStagger: 130,
+  sealDelay: 1160,
+  sealMs: 360,
+  explainAt: 1460,
+  lockMs: 1780,
+  limitMs: 10000, // 卡面限值：10 秒内完成
+});
+let fateAnimTimers = [];
+let fateAnimGen = 0;
+let fatePickLocked = false;
+
+function clearFateAnim() {
+  fateAnimGen += 1;
+  for (const t of fateAnimTimers) clearTimeout(t);
+  fateAnimTimers = [];
+  fatePickLocked = false;
+}
+
+function fateSetLocked(el, locked) {
+  fatePickLocked = locked;
+  if (!el) return;
+  el.classList.toggle('fp-locking', locked);
+  const wrap = el.querySelector('.fp-wrap');
+  if (wrap) wrap.setAttribute('aria-busy', locked ? 'true' : 'false');
+  el.querySelectorAll('.fp-grid, .fp-actions').forEach((n) => { n.toggleAttribute('inert', locked); });
+}
+
+function fateExplainOf(offers, id) {
+  const d = (offers || []).find((x) => x.id === id);
+  return d && d.line ? d.line : '';
+}
 
 function fatePromptDue() {
   if (EMBED) return false;
@@ -8548,6 +8588,7 @@ function fatePromptDue() {
 function renderFateOverlay() {
   const el = document.getElementById('fate-pick');
   if (!el) return;
+  clearFateAnim();
   const sum = life.fates.summary(state);
   const offers = life.fates.offers(state);
   const ids = offers.map((f) => f.id);
@@ -8556,16 +8597,36 @@ function renderFateOverlay() {
   }
   const bank = sum.bank || 0;
   const lives = Object.keys(sum.seen || {}).length ? 1 + Object.values(sum.seen || {}).reduce((a, n) => a + n, 0) : 0;
-  el.innerHTML = `<div class="fp-wrap fp-compact" role="document">
+  const reduced = motionReduced();
+  const gen = fateAnimGen;
+  const explainNow = () => {
+    const p = el.querySelector('.fp-explain');
+    if (p) p.textContent = fateExplainOf(offers, fatePickSel);
+  };
+  el.innerHTML = `<div class="fp-wrap fp-compact fp-flip${reduced ? ' fp-settled' : ''}" role="document" aria-busy="${reduced ? 'false' : 'true'}">
     <div class="fp-head">
       <div class="fp-kicker">${sum.firstLife ? '开局命格' : `轮回第 ${lives || 2} 次 · 命格`}</div>
       <h2 class="fp-title">命格 · 三选一</h2>
-      <p class="fp-sub">选一张，或先不选。</p>
+      <p class="fp-sub">这一世，你打算怎么活</p>
     </div>
-    <div class="fp-grid">${offers.map((d) => `<button type="button" class="fate-card${fatePickSel === d.id ? ' on' : ''}${d.tier === 'rare' ? ' rare' : ''}" data-fate-pick="${d.id}">
-      <span class="fc-glyph">${fateEsc(d.glyph)}</span>
-      <span class="fc-head"><b>${fateEsc(d.name)}</b>${d.recommended ? '<i class="fc-rec">推荐</i>' : ''}${d.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${d.id === life.FATE_RECOMMEND && sum.firstLife ? '<i class="fc-badge">首世推荐</i>' : ''}</span>
-    </button>`).join('')}</div>
+    <div class="fp-board">
+      <div class="fp-deck" aria-hidden="true"></div>
+      <div class="fp-inkwash" aria-hidden="true"></div>
+      <div class="fp-grid">${offers.map((d, i) => `<div class="fp-slot" style="--i:${i};--tilt:${i - 1}deg">
+        <button type="button" class="fate-card fp-card${fatePickSel === d.id ? ' on' : ''}${d.tier === 'rare' ? ' rare' : ''}" data-fate-pick="${d.id}" aria-pressed="${fatePickSel === d.id}">
+          <span class="fc-inner">
+            <span class="fc-face fc-back" aria-hidden="true"><span class="fc-role">${FATE_ROLES[i] || ''}</span></span>
+            <span class="fc-face fc-front" data-role="${FATE_ROLES[i] || ''}">
+              <span class="fc-glyph">${fateEsc(d.glyph)}</span>
+              <span class="fc-head"><b>${fateEsc(d.name)}</b>${d.recommended ? '<i class="fc-rec">推荐</i>' : ''}${d.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${d.id === life.FATE_RECOMMEND && sum.firstLife ? '<i class="fc-badge">首世推荐</i>' : ''}</span>
+              <span class="fc-seal" data-seal="定" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+      </div>`).join('')}</div>
+      <div class="fp-inkline" aria-hidden="true"></div>
+    </div>
+    <p class="fp-explain" aria-live="polite"></p>
     <details class="fp-more">
       <summary>细看三张</summary>
       <div class="fp-more-body">${offers.map((d) => `<div class="fp-more-item">
@@ -8577,31 +8638,70 @@ function renderFateOverlay() {
       <p class="fp-more-note">一世一格：它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择。不选也能玩：没有命格 = 原版数值，往后可在命簿里再定。</p>
     </details>
     <div class="fp-meta">
-      <span>传承点 ${bank}</span>
-      <span>不选也能玩</span>
+      ${bank > 0 ? `<span>传承点 ${bank}</span>` : ''}
+      <span class="fp-meta-skip">跳过也能回看</span>
     </div>
     <div class="fp-actions">
       <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张${bank >= life.FATE_RULES.rerollCost ? `（−${life.FATE_RULES.rerollCost}）` : ''}</button>
-      <button class="btn ghost" type="button" data-fp-skip>先不选，按常人走</button>
+      <button class="btn ghost" type="button" data-fp-skip title="先不选，按常人走；跳过之后可在命簿里回看再定">跳过</button>
       <button class="btn gold" type="button" data-fp-confirm ${fatePickSel ? '' : 'disabled'}>就定这个命格</button>
     </div>
   </div>`;
   el.hidden = false;
   syncHourGuide();
-  requestAnimationFrame(() => el.classList.add('on'));
+  const wrap = el.querySelector('.fp-wrap');
+  if (reduced) {
+    explainNow();
+    el.dataset.flip = 'reduced';
+    el.dataset.flipStart = String(Math.round(performance.now()));
+    el.dataset.flipLockMs = '0';
+    requestAnimationFrame(() => el.classList.add('on'));
+  } else {
+    el.dataset.flip = 'playing';
+    el.dataset.flipStart = String(Math.round(performance.now()));
+    fateSetLocked(el, true);
+    const at = (ms, fn) => {
+      fateAnimTimers.push(setTimeout(() => { if (gen === fateAnimGen) fn(); }, ms));
+    };
+    at(140, () => sfx('page'));
+    at(320, () => sfx('page'));
+    at(FATE_FLIP.flipDelay, () => sfx('page'));
+    at(FATE_FLIP.sealDelay, () => sfx('seal'));
+    at(FATE_FLIP.explainAt, explainNow);
+    const lockMs = Math.min(FATE_FLIP.lockMs, FATE_FLIP.limitMs);
+    at(lockMs, () => {
+      fateSetLocked(el, false);
+      wrap?.classList.remove('fp-playing');
+      wrap?.classList.add('fp-settled');
+      el.dataset.flip = 'settled';
+      el.dataset.flipLockMs = String(Math.round(performance.now() - Number(el.dataset.flipStart || 0)));
+      explainNow();
+    });
+    requestAnimationFrame(() => {
+      el.classList.add('on');
+      if (gen === fateAnimGen) wrap?.classList.add('fp-playing');
+    });
+  }
   el.querySelectorAll('[data-fate-pick]').forEach((b) => b.addEventListener('click', () => {
+    if (fatePickLocked) return;
     fatePickSel = b.dataset.fatePick;
-    el.querySelectorAll('[data-fate-pick]').forEach((x) => x.classList.toggle('on', x.dataset.fatePick === fatePickSel));
+    el.querySelectorAll('[data-fate-pick]').forEach((x) => {
+      const on = x.dataset.fatePick === fatePickSel;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    explainNow();
     sfx('click');
   }));
   el.querySelector('[data-fp-confirm]')?.addEventListener('click', () => {
-    if (!fatePickSel) return;
+    if (fatePickLocked || !fatePickSel) return;
     const r = life.fates.chooseFate(state, fatePickSel);
     if (!r.ok) { toast(r.why || '没定下来。'); return; }
     closeFateOverlay(true);
     toast(`命格已定 · ${r.fate.name} · ${r.fate.good.title} / ${r.fate.bad.title}`, 3000);
   });
   el.querySelector('[data-fp-reroll]')?.addEventListener('click', () => {
+    if (fatePickLocked) return;
     const r = life.fates.rollFates(state, { reroll: true });
     if (!r.ok) { toast(r.why || '刷新不了。'); return; }
     fatePickSel = '';
@@ -8611,9 +8711,10 @@ function renderFateOverlay() {
     toast('三张命格换过了。');
   });
   el.querySelector('[data-fp-skip]')?.addEventListener('click', () => {
+    if (fatePickLocked) return;
     life.fates.skipFate(state);
     closeFateOverlay(false);
-    toast('命格未定，往后可在命簿里再选。');
+    toast('命格未定，跳过也可在命簿里回看再定。');
   });
 }
 
@@ -8629,11 +8730,15 @@ function openFatePick(opts = {}) {
 }
 
 function closeFateOverlay(chosen) {
+  clearFateAnim();
   const el = document.getElementById('fate-pick');
   if (el) {
     el.classList.remove('on');
     el.hidden = true;
     el.innerHTML = '';
+    delete el.dataset.flip;
+    delete el.dataset.flipStart;
+    delete el.dataset.flipLockMs;
   }
   const ctx = fatePickCtx;
   fatePickCtx = null;

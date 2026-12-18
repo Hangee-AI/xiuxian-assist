@@ -1,0 +1,206 @@
+{
+  "pass": 31,
+  "fail": 0,
+  "limitSec": 10,
+  "results": [
+    {
+      "name": "1440x900 首卡仍是 o_pick 且命格翻牌在首卡之后",
+      "ok": true,
+      "detail": "card=o_pick fateBeforeCard=false"
+    },
+    {
+      "name": "1440x900 翻牌三张为 命/运/劫",
+      "ok": true,
+      "detail": "roles=命/运/劫 cards=3"
+    },
+    {
+      "name": "1440x900 翻面有 3D 旋转终态",
+      "ok": true,
+      "detail": "transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1"
+    },
+    {
+      "name": "1440x900 发牌后进入翻牌演出（非纯淡入）",
+      "ok": true,
+      "detail": "flip=playing→settled class=true"
+    },
+    {
+      "name": "1440x900 翻牌期间输入锁生效且拍住误点",
+      "ok": true,
+      "detail": "busy=true inert=true/true click=fuyuan→fuyuan"
+    },
+    {
+      "name": "1440x900 落定后解锁且朱砂印可见",
+      "ok": true,
+      "detail": "busy=false sealOpacity=1"
+    },
+    {
+      "name": "1440x900 一句白话解释来自选中命格",
+      "ok": true,
+      "detail": "on=fuyuan explain=你从小运气不坏。山里人也这么说。"
+    },
+    {
+      "name": "1440x900 题眼「这一世，你打算怎么活」在屏",
+      "ok": true,
+      "detail": "这一世，你打算怎么活"
+    },
+    {
+      "name": "1440x900 输入锁按卡面限值（≤10s）且实测有重量",
+      "ok": true,
+      "detail": "lockMs=1781（上限 10000ms）"
+    },
+    {
+      "name": "1440x900 落定后首屏可見文字 ≤80 字",
+      "ok": true,
+      "detail": "78字"
+    },
+    {
+      "name": "1440x900 点选另一张牌：朱砂印与解释随之切换",
+      "ok": true,
+      "detail": "on=shoucai explain=一文钱掰两半花，落进袋里就不肯再出来。"
+    },
+    {
+      "name": "1440x900 10 秒内完成一次选择并落定",
+      "ok": true,
+      "detail": "chooseMs=4906ms（含截图/校验；上限 10000ms）fateCard=shoucai"
+    },
+    {
+      "name": "1440x900 命格后进入「第一笔已落」且无 JS pageError",
+      "ok": true,
+      "detail": "next=true errors=0"
+    },
+    {
+      "name": "390x844 首卡仍是 o_pick 且命格翻牌在首卡之后",
+      "ok": true,
+      "detail": "card=o_pick fateBeforeCard=false"
+    },
+    {
+      "name": "390x844 翻牌三张为 命/运/劫",
+      "ok": true,
+      "detail": "roles=命/运/劫 cards=3"
+    },
+    {
+      "name": "390x844 翻面有 3D 旋转终态",
+      "ok": true,
+      "detail": "transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1"
+    },
+    {
+      "name": "390x844 发牌后进入翻牌演出（非纯淡入）",
+      "ok": true,
+      "detail": "flip=playing→settled class=true"
+    },
+    {
+      "name": "390x844 翻牌期间输入锁生效且拍住误点",
+      "ok": true,
+      "detail": "busy=true inert=true/true click=fuyuan→fuyuan"
+    },
+    {
+      "name": "390x844 落定后解锁且朱砂印可见",
+      "ok": true,
+      "detail": "busy=false sealOpacity=1"
+    },
+    {
+      "name": "390x844 一句白话解释来自选中命格",
+      "ok": true,
+      "detail": "on=fuyuan explain=你从小运气不坏。山里人也这么说。"
+    },
+    {
+      "name": "390x844 题眼「这一世，你打算怎么活」在屏",
+      "ok": true,
+      "detail": "这一世，你打算怎么活"
+    },
+    {
+      "name": "390x844 输入锁按卡面限值（≤10s）且实测有重量",
+      "ok": true,
+      "detail": "lockMs=1781（上限 10000ms）"
+    },
+    {
+      "name": "390x844 落定后首屏可見文字 ≤80 字",
+      "ok": true,
+      "detail": "78字"
+    },
+    {
+      "name": "390x844 点选另一张牌：朱砂印与解释随之切换",
+      "ok": true,
+      "detail": "on=kuxiu explain=别人一年当一年过，你一年当两年坐。"
+    },
+    {
+      "name": "390x844 10 秒内完成一次选择并落定",
+      "ok": true,
+      "detail": "chooseMs=3942ms（含截图/校验；上限 10000ms）fateCard=kuxiu"
+    },
+    {
+      "name": "390x844 命格后进入「第一笔已落」且无 JS pageError",
+      "ok": true,
+      "detail": "next=true errors=0"
+    },
+    {
+      "name": "1440x900 reduced 减少动效：跳过翻牌动画且不锁输入",
+      "ok": true,
+      "detail": "motion=reduce flip=reduced lockMs=0 busy=false inert=false/false"
+    },
+    {
+      "name": "1440x900 reduced 立即落定：解释到手、无运行中动画、立即可点确认",
+      "ok": true,
+      "detail": "running>10ms=0 animNames=none explain=你从小运气不坏。山里人也这么说。 chosen=yaoren"
+    },
+    {
+      "name": "1440x900 reduced 无 JS pageError",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看三张并定下",
+      "ok": true,
+      "detail": "gate=true skip=true reviewCards=3 picked=fuyuan"
+    },
+    {
+      "name": "1440x900 跳过回看无 JS pageError",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "timings": [
+    {
+      "viewport": "1440x900",
+      "reduced": false,
+      "flipStartPerfMs": 1229,
+      "lockMs": 1781,
+      "settleWallMs": 1940,
+      "totalToChooseMs": 4906,
+      "visibleTextChars": 78,
+      "chosenFate": "shoucai",
+      "prompt": "这一世，你打算怎么活",
+      "explain": "你从小运气不坏。山里人也这么说。",
+      "roles": [
+        "命",
+        "运",
+        "劫"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "reduced": false,
+      "flipStartPerfMs": 932,
+      "lockMs": 1781,
+      "settleWallMs": 1932,
+      "totalToChooseMs": 3942,
+      "visibleTextChars": 78,
+      "chosenFate": "kuxiu",
+      "prompt": "这一世，你打算怎么活",
+      "explain": "你从小运气不坏。山里人也这么说。",
+      "roles": [
+        "命",
+        "运",
+        "劫"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "reduced": true,
+      "flip": "reduced",
+      "lockMs": 0,
+      "runningAnimations": 0,
+      "chosenFate": "yaoren"
+    }
+  ]
+}
