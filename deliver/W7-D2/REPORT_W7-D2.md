@@ -202,6 +202,12 @@ test-yujian-duel：W7-D2 云游斗法 PASS 63 · FAIL 0
 
 ## 8. 交付与推送状态
 
-- 代码/报告/证据提交：`待回填`（本报告随 `deliver/W7-D2` 提交）
-- 推送：见 `deliver/W7-D2/HANDOFF.txt` 与回填记录；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token），已清 `credential.helper`，脚本已清理，未写入报告/日志/remote。
-- 交付目录：`deliver/W7-D2/`（报告副本、`browser-evidence.json`、`capture.py`、`shots/`、`videos/`、`logs/`、`diffstat.txt`、`git-log.txt`、`SHA256SUMS.txt`、`HANDOFF.txt`）。
+- 代码/报告/证据提交：`02fe400fb458479268eac00da3f43e7ee0614557`（`feat(W7-D2)`）
+- 交付目录提交：`6aeea0d34eae95d8ac67dda72bb410818ea65079`（`docs(W7-D2)`，含报告副本/截图/录屏/校验和/HANDOFF）
+- 推送命令：`GH_TEMP_TOKEN=<token> GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin refs/heads/deliver/W7-D2:refs/heads/deliver/W7-D2` → `push_rc=0`（`* [new branch] deliver/W7-D2 -> deliver/W7-D2`）
+- `ls-remote` 实测（推送后）：
+  - `deliver/W7-D2` = `6aeea0d34eae95d8ac67dda72bb410818ea65079`（本回填提交随后快进，最终 tip 以 `ls-remote` 为准）
+  - `lingxu/integration` = `d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382`（未动）
+  - `main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动；D2 派单文读自 `main@b348172`）
+- 未触发 403；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token）使用，已清 `credential.helper`，脚本已清理，未写入报告/日志/remote。
+- 交付目录：`deliver/W7-D2/`（报告副本、`browser-evidence.json`、`capture.py`、`shots/`、`videos/`、`logs/`、`scripts/`、`diffstat.txt`、`git-log.txt`、`SHA256SUMS.txt`、`HANDOFF.txt`）。

@@ -40,5 +40,11 @@ W7-D2 · 云游斗法点（三区各 1 个）· 交付说明
 
 未做/边界：未回退或重写 D1/D3/D5；未改 src/life.js / scenes.html / src/main.js；未改路由/存档 key/版本号；
            只写 lingxu.yujian.v1（duelSeen 在该键内部）；未推 integration/main、未 force。
-推送状态：待推送（提交后回填）。
-凭据：token 仅经临时 GIT_ASKPASS（Username→x-access-token，Password→token）使用，已清 credential.helper；不写入报告/日志/remote，脚本将清理。
+推送结果（2026-12-19）：
+  命令：GH_TEMP_TOKEN=<token> GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin refs/heads/deliver/W7-D2:refs/heads/deliver/W7-D2
+  结果：push_rc=0（* [new branch] deliver/W7-D2 -> deliver/W7-D2）
+  ls-remote 实测（推送后）：deliver/W7-D2 = 6aeea0d34eae95d8ac67dda72bb410818ea65079
+                            lingxu/integration = d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382（未动）
+                            main = 60b7e3abd7e160971e56ede01dc412d49b8c5a16（未动；派单文 main@b348172）
+  说明：本回填提交随后快进 deliver/W7-D2，最终 tip 以 ls-remote 为准；未触发 403。
+凭据：token 仅经临时 GIT_ASKPASS（Username→x-access-token，Password→token）使用，已清 credential.helper；未写入报告/日志/remote，脚本已清理。
