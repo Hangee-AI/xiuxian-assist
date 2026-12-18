@@ -127,7 +127,8 @@ PASS 60 / FAIL 0
 ## 7. 交付与推送
 
 - 分支：`deliver/W7-E7`（基线 `lingxu/integration@b00c2f2`）。
-- 推送：见本文件末尾回填（成功记录 commit hash / `ls-remote`；若 403 立即停手并放共享盘 bundle）。
+- 推送：`git -c credential.helper= -c core.askPass=/tmp/git-askpass.sh push https://github.com/Hangee-AI/xiuxian-assist.git HEAD:refs/heads/deliver/W7-E7` **成功**（未 force；未返回 403，无需走 bundle）。`ls-remote` 实测：`489a35a66ddf993f7c2c1a6b11f126ff5dcabb66 refs/heads/deliver/W7-E7`；`lingxu/integration` 仍 `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`，`main` 仍 `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（本卡未改主线/整合分支）。内容+报告+证据提交：`489a35a6`（116 files changed）；本段回执为紧随其后的 docs 提交。
+- 推送后已删除临时 `GIT_ASKPASS` 脚本，token 未写入报告、`.git/config` 或磁盘日志。
 - 未 push `integration`/`main`，未 force，未改路由/存档 key；token 只经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token；先清 credential.helper；用后删除）。
 
 ## 8. 复跑命令
