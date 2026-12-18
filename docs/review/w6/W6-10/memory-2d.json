@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-18T01:46:55.542Z",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "runsPerTarget": 3,
+  "method": "CDP Runtime.getHeapUsage after 2x HeapProfiler.collectGarbage; fresh profile per run; headless Chrome with --disable-gpu --enable-unsafe-swiftshader",
+  "results": {
+    "title": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 659084,
+        "min": 659084,
+        "max": 659084,
+        "raw": [
+          659084,
+          659084,
+          659084
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          1572864,
+          1572864,
+          1572864
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          659084,
+          659084,
+          659084
+        ]
+      },
+      "raw": [
+        {
+          "target": "title",
+          "ok": true,
+          "wallMs": 2838,
+          "usedJSHeapSize": 659084,
+          "totalJSHeapSize": 1572864,
+          "embedderHeapUsedSize": 1328064,
+          "backingStorageSize": 76339,
+          "metricsJSHeapUsedSize": 659084,
+          "metricsJSHeapTotalSize": 1572864,
+          "info": {
+            "href": "http://127.0.0.1:34355/",
+            "domNodes": 106,
+            "bodyClass": "title-mode",
+            "perfMemory": {
+              "usedJSHeapSize": 747123,
+              "totalJSHeapSize": 1055283
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/video/intro-a-poster.jpg"
+          ]
+        },
+        {
+          "target": "title",
+          "ok": true,
+          "wallMs": 2857,
+          "usedJSHeapSize": 659084,
+          "totalJSHeapSize": 1572864,
+          "embedderHeapUsedSize": 1296448,
+          "backingStorageSize": 76339,
+          "metricsJSHeapUsedSize": 659084,
+          "metricsJSHeapTotalSize": 1572864,
+          "info": {
+            "href": "http://127.0.0.1:34355/",
+            "domNodes": 106,
+            "bodyClass": "title-mode",
+            "perfMemory": {
+              "usedJSHeapSize": 747123,
+              "totalJSHeapSize": 1055283
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/video/intro-a-poster.jpg"
+          ]
+        },
+        {
+          "target": "title",
+          "ok": true,
+          "wallMs": 2756,
+          "usedJSHeapSize": 659084,
+          "totalJSHeapSize": 1572864,
+          "embedderHeapUsedSize": 1281088,
+          "backingStorageSize": 76339,
+          "metricsJSHeapUsedSize": 659084,
+          "metricsJSHeapTotalSize": 1572864,
+          "info": {
+            "href": "http://127.0.0.1:34355/",
+            "domNodes": 106,
+            "bodyClass": "title-mode",
+            "perfMemory": {
+              "usedJSHeapSize": 747123,
+              "totalJSHeapSize": 1055283
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/video/intro-a-poster.jpg"
+          ]
+        }
+      ]
+    },
+    "map": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 5606784,
+        "min": 5605604,
+        "max": 5631420,
+        "raw": [
+          5606784,
+          5605604,
+          5631420
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          6148096,
+          6410240,
+          6410240
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          5606784,
+          5605604,
+          5631420
+        ]
+      },
+      "raw": [
+        {
+          "target": "map",
+          "ok": true,
+          "wallMs": 5201,
+          "usedJSHeapSize": 5606784,
+          "totalJSHeapSize": 6148096,
+          "embedderHeapUsedSize": 3106056,
+          "backingStorageSize": 5601916,
+          "metricsJSHeapUsedSize": 5606784,
+          "metricsJSHeapTotalSize": 6148096,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 321,
+            "bodyClass": "on-map rail-closed",
+            "perfMemory": {
+              "usedJSHeapSize": 11214908,
+              "totalJSHeapSize": 11582076
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            }
+          },
+          "setup": true,
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-3.mp3"
+          ]
+        },
+        {
+          "target": "map",
+          "ok": true,
+          "wallMs": 5094,
+          "usedJSHeapSize": 5605604,
+          "totalJSHeapSize": 6410240,
+          "embedderHeapUsedSize": 3100272,
+          "backingStorageSize": 5601892,
+          "metricsJSHeapUsedSize": 5605604,
+          "metricsJSHeapTotalSize": 6410240,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 321,
+            "bodyClass": "on-map rail-closed",
+            "perfMemory": {
+              "usedJSHeapSize": 11213704,
+              "totalJSHeapSize": 11524708
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            }
+          },
+          "setup": true,
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-2.mp3"
+          ]
+        },
+        {
+          "target": "map",
+          "ok": true,
+          "wallMs": 5218,
+          "usedJSHeapSize": 5631420,
+          "totalJSHeapSize": 6410240,
+          "embedderHeapUsedSize": 3162784,
+          "backingStorageSize": 5601895,
+          "metricsJSHeapUsedSize": 5631420,
+          "metricsJSHeapTotalSize": 6410240,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 321,
+            "bodyClass": "on-map rail-closed",
+            "perfMemory": {
+              "usedJSHeapSize": 11239523,
+              "totalJSHeapSize": 11709031
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            }
+          },
+          "setup": true,
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-5.mp3"
+          ]
+        }
+      ]
+    },
+    "duel": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 5444944,
+        "min": 5413324,
+        "max": 5445968,
+        "raw": [
+          5444944,
+          5445968,
+          5413324
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          6672384,
+          6410240,
+          6410240
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          5444944,
+          5445968,
+          5413324
+        ]
+      },
+      "raw": [
+        {
+          "target": "duel",
+          "ok": true,
+          "wallMs": 4636,
+          "usedJSHeapSize": 5444944,
+          "totalJSHeapSize": 6672384,
+          "embedderHeapUsedSize": 3247960,
+          "backingStorageSize": 5705251,
+          "metricsJSHeapUsedSize": 5444944,
+          "metricsJSHeapTotalSize": 6672384,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 422,
+            "bodyClass": "on-map rail-closed in-card-duel",
+            "perfMemory": {
+              "usedJSHeapSize": 11156367,
+              "totalJSHeapSize": 11648547
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            },
+            "duelOpen": true
+          },
+          "setup": "opened",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-1.mp3"
+          ]
+        },
+        {
+          "target": "duel",
+          "ok": true,
+          "wallMs": 4615,
+          "usedJSHeapSize": 5445968,
+          "totalJSHeapSize": 6410240,
+          "embedderHeapUsedSize": 3237000,
+          "backingStorageSize": 5625118,
+          "metricsJSHeapUsedSize": 5445968,
+          "metricsJSHeapTotalSize": 6410240,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 422,
+            "bodyClass": "on-map rail-closed in-card-duel",
+            "perfMemory": {
+              "usedJSHeapSize": 11077258,
+              "totalJSHeapSize": 11506974
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            },
+            "duelOpen": true
+          },
+          "setup": "opened",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-5.mp3"
+          ]
+        },
+        {
+          "target": "duel",
+          "ok": true,
+          "wallMs": 4634,
+          "usedJSHeapSize": 5413324,
+          "totalJSHeapSize": 6410240,
+          "embedderHeapUsedSize": 3237296,
+          "backingStorageSize": 5625118,
+          "metricsJSHeapUsedSize": 5413324,
+          "metricsJSHeapTotalSize": 6410240,
+          "info": {
+            "href": "http://127.0.0.1:34355/scenes.html?scene=map",
+            "domNodes": 422,
+            "bodyClass": "on-map rail-closed in-card-duel",
+            "perfMemory": {
+              "usedJSHeapSize": 11044614,
+              "totalJSHeapSize": 11461918
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            },
+            "duelOpen": true
+          },
+          "setup": "opened",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/hero/hero_face.png",
+            "404 http://127.0.0.1:34355/assets/voice/bgm/bgm-1.mp3"
+          ]
+        }
+      ]
+    },
+    "battle": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 6396068,
+        "min": 6144004,
+        "max": 6865512,
+        "raw": [
+          6396068,
+          6865512,
+          6144004
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          8912896,
+          8650752,
+          8912896
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          6618816,
+          7027192,
+          6274452
+        ]
+      },
+      "raw": [
+        {
+          "target": "battle",
+          "ok": true,
+          "wallMs": 6949,
+          "usedJSHeapSize": 6396068,
+          "totalJSHeapSize": 8912896,
+          "embedderHeapUsedSize": 3856408,
+          "backingStorageSize": 8853165,
+          "metricsJSHeapUsedSize": 6618816,
+          "metricsJSHeapTotalSize": 8912896,
+          "info": {
+            "href": "http://127.0.0.1:34355/dungeon.html?test=1",
+            "domNodes": 24,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 15615787,
+              "totalJSHeapSize": 17757935
+            },
+            "battle": {
+              "mode": "play",
+              "st": "hurt",
+              "stT": 0.083,
+              "atkBuf": 0,
+              "combo": 0,
+              "onGround": false,
+              "x": 546,
+              "hp": 57,
+              "hpMax": 130,
+              "wPickT": 0,
+              "fps": 11,
+              "runT": 4.68
+            }
+          },
+          "setup": "started; postAfter={\"stage\":0,\"tag\":\"试探\",\"kind\":\"line\",\"focus\":956,\"player\":596,\"foes\":3,\"list\":[\"crawler@836x94\",\"blade@1026x136\",\"snowpup@1216x84\"]}",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.mp4",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.mp4"
+          ]
+        },
+        {
+          "target": "battle",
+          "ok": true,
+          "wallMs": 6893,
+          "usedJSHeapSize": 6865512,
+          "totalJSHeapSize": 8650752,
+          "embedderHeapUsedSize": 3647832,
+          "backingStorageSize": 7820839,
+          "metricsJSHeapUsedSize": 7027192,
+          "metricsJSHeapTotalSize": 8650752,
+          "info": {
+            "href": "http://127.0.0.1:34355/dungeon.html?test=1",
+            "domNodes": 24,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 14628541,
+              "totalJSHeapSize": 16729705
+            },
+            "battle": {
+              "mode": "play",
+              "st": "hurt",
+              "stT": 0.133,
+              "atkBuf": 0,
+              "combo": 0,
+              "onGround": false,
+              "x": 552,
+              "hp": 57,
+              "hpMax": 130,
+              "wPickT": 0,
+              "fps": 11,
+              "runT": 4.68
+            }
+          },
+          "setup": "started; postAfter={\"stage\":0,\"tag\":\"试探\",\"kind\":\"line\",\"focus\":956,\"player\":596,\"foes\":3,\"list\":[\"crawler@836x94\",\"blade@1026x136\",\"snowpup@1216x84\"]}",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.mp4",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.mp4"
+          ]
+        },
+        {
+          "target": "battle",
+          "ok": true,
+          "wallMs": 6863,
+          "usedJSHeapSize": 6144004,
+          "totalJSHeapSize": 8912896,
+          "embedderHeapUsedSize": 3863400,
+          "backingStorageSize": 8591051,
+          "metricsJSHeapUsedSize": 6274452,
+          "metricsJSHeapTotalSize": 8912896,
+          "info": {
+            "href": "http://127.0.0.1:34355/dungeon.html?test=1",
+            "domNodes": 24,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 15424421,
+              "totalJSHeapSize": 17164045
+            },
+            "battle": {
+              "mode": "play",
+              "st": "hurt",
+              "stT": 0.067,
+              "atkBuf": 0,
+              "combo": 0,
+              "onGround": false,
+              "x": 543,
+              "hp": 57,
+              "hpMax": 130,
+              "wPickT": 0,
+              "fps": 11,
+              "runT": 4.72
+            }
+          },
+          "setup": "started; postAfter={\"stage\":0,\"tag\":\"试探\",\"kind\":\"line\",\"focus\":956,\"player\":596,\"foes\":3,\"list\":[\"crawler@836x94\",\"blade@1026x136\",\"snowpup@1216x84\"]}",
+          "errors": [],
+          "failedReqs": [
+            "404 http://127.0.0.1:34355/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/xianxia/manifest.json",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.webp",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.jpg",
+            "404 http://127.0.0.1:34355/assets/dungeon/cg/cg_prologue.mp4",
+            "404 http://127.0.0.1:34355/public/assets/dungeon/cg/cg_prologue.mp4"
+          ]
+        }
+      ]
+    }
+  }
+}

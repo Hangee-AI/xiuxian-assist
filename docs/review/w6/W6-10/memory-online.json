@@ -1,0 +1,323 @@
+{
+  "generatedAt": "2026-12-18T02:05:22.106Z",
+  "browser": "/opt/google/chrome/chrome",
+  "base": "online",
+  "viewport": "1440x900",
+  "runsPerTarget": 1,
+  "method": "CDP Runtime.getHeapUsage after 2x HeapProfiler.collectGarbage; fresh profile per run; headless Chrome with --disable-gpu --enable-unsafe-swiftshader",
+  "results": {
+    "title": {
+      "runs": 1,
+      "ok": 1,
+      "usedJSHeapBytes": {
+        "median": 659092,
+        "min": 659092,
+        "max": 659092,
+        "raw": [
+          659092
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          1572864
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          659092
+        ]
+      },
+      "raw": [
+        {
+          "target": "title",
+          "ok": true,
+          "wallMs": 3657,
+          "usedJSHeapSize": 659092,
+          "totalJSHeapSize": 1572864,
+          "embedderHeapUsedSize": 1322560,
+          "backingStorageSize": 76355,
+          "metricsJSHeapUsedSize": 659092,
+          "metricsJSHeapTotalSize": 1572864,
+          "info": {
+            "href": "https://xiuxian1-a10.pages.dev/",
+            "domNodes": 106,
+            "bodyClass": "title-mode",
+            "perfMemory": {
+              "usedJSHeapSize": 747147,
+              "totalJSHeapSize": 1055299
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    },
+    "map": {
+      "runs": 1,
+      "ok": 1,
+      "usedJSHeapBytes": {
+        "median": 5563876,
+        "min": 5563876,
+        "max": 5563876,
+        "raw": [
+          5563876
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          6148096
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          5563876
+        ]
+      },
+      "raw": [
+        {
+          "target": "map",
+          "ok": true,
+          "wallMs": 7004,
+          "usedJSHeapSize": 5563876,
+          "totalJSHeapSize": 6148096,
+          "embedderHeapUsedSize": 3123928,
+          "backingStorageSize": 5601810,
+          "metricsJSHeapUsedSize": 5563876,
+          "metricsJSHeapTotalSize": 6148096,
+          "info": {
+            "href": "https://xiuxian1-a10.pages.dev/scenes?scene=map",
+            "domNodes": 322,
+            "bodyClass": "on-map rail-closed",
+            "perfMemory": {
+              "usedJSHeapSize": 11171894,
+              "totalJSHeapSize": 11647506
+            },
+            "scene": {
+              "panelOpen": false,
+              "spots": 13
+            }
+          },
+          "setup": true,
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    },
+    "yujian": {
+      "runs": 1,
+      "ok": 1,
+      "usedJSHeapBytes": {
+        "median": 9301324,
+        "min": 9301324,
+        "max": 9301324,
+        "raw": [
+          9301324
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          9961472
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          9910720
+        ]
+      },
+      "raw": [
+        {
+          "target": "yujian",
+          "ok": true,
+          "wallMs": 57862,
+          "usedJSHeapSize": 9301324,
+          "totalJSHeapSize": 9961472,
+          "embedderHeapUsedSize": 2805000,
+          "backingStorageSize": 11167416,
+          "metricsJSHeapUsedSize": 9910720,
+          "metricsJSHeapTotalSize": 10223616,
+          "info": {
+            "href": "https://xiuxian1-a10.pages.dev/yujian",
+            "domNodes": 158,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 20135940,
+              "totalJSHeapSize": 20866744
+            },
+            "yujian": {
+              "ready": true,
+              "state": {
+                "ready": true,
+                "zone": "gate",
+                "pos": [
+                  0,
+                  2.02,
+                  48
+                ],
+                "yaw": 0,
+                "pitch": -0.06,
+                "speed": 0,
+                "energy": 100,
+                "sprinting": false,
+                "firstPerson": false,
+                "cooldowns": {
+                  "nine": 0,
+                  "slash": 0,
+                  "rain": 0,
+                  "seal": 0,
+                  "allsword": 0
+                },
+                "destroyed": 0,
+                "broken": 0,
+                "breakablesTotal": 48,
+                "breakablesAlive": 48,
+                "seen": {},
+                "seenCount": 0,
+                "cgShown": false,
+                "cgPhase": "",
+                "fps": 0.2,
+                "loadMs": 2372,
+                "buildMs": 1327,
+                "landingDist": 75,
+                "journalOpen": false,
+                "paused": false,
+                "shadow": true,
+                "lastImpact": null
+              },
+              "fps": 0.2
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    },
+    "shijing": {
+      "runs": 1,
+      "ok": 1,
+      "usedJSHeapBytes": {
+        "median": 7756096,
+        "min": 7756096,
+        "max": 7756096,
+        "raw": [
+          7756096
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          8388608
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          7756096
+        ]
+      },
+      "raw": [
+        {
+          "target": "shijing",
+          "ok": true,
+          "wallMs": 54029,
+          "usedJSHeapSize": 7756096,
+          "totalJSHeapSize": 8388608,
+          "embedderHeapUsedSize": 1929184,
+          "backingStorageSize": 3010215,
+          "metricsJSHeapUsedSize": 7756096,
+          "metricsJSHeapTotalSize": 8388608,
+          "info": {
+            "href": "https://xiuxian1-a10.pages.dev/shijing#back",
+            "domNodes": 168,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 11069487,
+              "totalJSHeapSize": 11660967
+            },
+            "shijing": {
+              "scene": "back",
+              "ready": true,
+              "quality": "high",
+              "render": {
+                "calls": 413,
+                "triangles": 24090,
+                "geometries": 366,
+                "textures": 20
+              },
+              "player": {
+                "x": 0.6,
+                "z": 16,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              }
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    },
+    "battle": {
+      "runs": 1,
+      "ok": 1,
+      "usedJSHeapBytes": {
+        "median": 6498756,
+        "min": 6498756,
+        "max": 6498756,
+        "raw": [
+          6498756
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          7602176
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          5702696
+        ]
+      },
+      "raw": [
+        {
+          "target": "battle",
+          "ok": true,
+          "wallMs": 8758,
+          "usedJSHeapSize": 6498756,
+          "totalJSHeapSize": 7602176,
+          "embedderHeapUsedSize": 3252920,
+          "backingStorageSize": 7805412,
+          "metricsJSHeapUsedSize": 5702696,
+          "metricsJSHeapTotalSize": 7864320,
+          "info": {
+            "href": "https://xiuxian1-a10.pages.dev/dungeon?test=1",
+            "domNodes": 24,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 13565828,
+              "totalJSHeapSize": 16546364
+            },
+            "battle": {
+              "mode": "play",
+              "st": "hurt",
+              "stT": 0.1,
+              "atkBuf": 0,
+              "combo": 0,
+              "onGround": false,
+              "x": 548,
+              "hp": 57,
+              "hpMax": 130,
+              "wPickT": 0,
+              "fps": 10,
+              "runT": 3.8
+            }
+          },
+          "setup": "started; postAfter={\"stage\":0,\"tag\":\"试探\",\"kind\":\"line\",\"focus\":956,\"player\":596,\"foes\":3,\"list\":[\"crawler@836x94\",\"blade@1026x136\",\"snowpup@1216x84\"]}",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    }
+  }
+}
