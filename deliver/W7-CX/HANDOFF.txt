@@ -1,0 +1,26 @@
+W7-CX · 图鉴数字口径统一（deliver/W7-CX）
+
+基线：lingxu/integration @ 1933538
+交付：docs/handoff/REPORT_W7-CX.md / docs/review/w7/CX/ / deliver/W7-CX/
+
+改动（仅这些）：
+- src/codex.js（口径注释 / totals() 去掉旧册+新玩法合计去重混算 / 面板改口径行；新玩法标「独立计数」）
+- src/scenes.js（热文件：命格去掉 331/277、结局标明与旧册结局同一组 12 项）
+- src/achievements.js（codexCombinedGot 仅作已收条数，不设合计分母）
+- scripts/metrics-content.mjs（补充披露改分开：旧册 244/190 + 新玩法 73 单列）
+- scripts/test-codex.mjs（断言随口径更新，仍 80 条）
+- docs/handoff/REPORT_W7-CX.md
+- docs/review/w7/CX/（改前/改后 1440+390 截图、display.json、tools、logs）
+- deliver/W7-CX/（本交付目录）
+
+口径：旧册 10 类 / 明细 244 / 去重 190（只折叠众生/知己/生死之交共用 27 人；
+      不跨分类按 id 去重）；新玩法 6 类 / 73 项独立计数，不并入旧册、不计余泽与门后；
+      不再展示旧册+新玩法合计 317/263 与命格混算 331/277；退役/未知 id 不计入在用计数。
+      （具体口径待 lead 确认，见 REPORT §0/§7）
+不改：路由、存档 key、条目内容、解锁条件、src/life.js、src/data_*.js、scripts/release-check.mjs、publish.sh；未 push integration/main、未 force、未部署。
+archive.js：当前基线不存在，无计数逻辑可改。
+
+门禁：test-codex 80 PASS / 0 FAIL；test-first-hour 88 / 0 / 1；validate-content ERROR 0 WARN 2；
+      check-chain exit 0；build:all exit 0；release:check 51 PASS / 1 FAIL（唯一 FAIL 为基线既有
+      12 结局读 G2 历史 evidence 11/12，与 REPORT_INT25.md:153 一致）；assert-numbers 74 PASS / 0 FAIL。
+证据：before/ after/ 各 8 张截图 + display.json；logs/ 全部原始输出；tools/ 可复跑采集与断言脚本。

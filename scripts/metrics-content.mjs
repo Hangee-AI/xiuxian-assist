@@ -209,8 +209,8 @@ const content = {
   codex_categories: Object.keys(codex.CATS || {}).length,
   codex_total: codexTotals.all,
   codex_dedup: codexTotals.baseDedupAll,
-  codex_combined_total: codexTotals.combinedAll,
-  codex_combined_dedup: codexTotals.dedupAll,
+  codex_play_categories: Object.keys(codex.GAMEPLAY_CATS || {}).length,
+  codex_play_total: codexTotals.playAll,
   data_cjk_chars: cjk.chars,
   data_files: cjk.files,
 };
@@ -769,7 +769,7 @@ function renderMd(rep) {
     L.push(`| ${label} | ${val} | ${tgt} | ${val - tgt >= 0 ? '+' : ''}${val - tgt} | ${val === tgt ? 'PASS' : 'FAIL'} |`);
   }
   L.push('');
-  L.push(`> 补充披露：图鉴全册（旧册 + 新玩法）${rep.content.codex_combined_total} / 去重 ${rep.content.codex_combined_dedup}；data 文件数 ${rep.content.data_files}。`);
+  L.push(`> 补充披露：图鉴旧册 10 类 ${rep.content.codex_total} / 去重 ${rep.content.codex_dedup}；新玩法 ${rep.content.codex_play_categories} 类 ${rep.content.codex_play_total} 项单列（不计入旧册、不计余泽与门后）；data 文件数 ${rep.content.data_files}。`);
   L.push('');
   L.push('## 2. 节奏（40 世，seed 20261216）');
   L.push('');

@@ -11264,7 +11264,7 @@ function fateCodexSection() {
     const cur = l.fateCard === id;
     return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${w7FateIcon(id, 13)}${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
   }).join('');
-  return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 与 G-10 合计 331 / 277</span></div>
+  return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 不计入旧册 244 / 去重 190</span></div>
     <details class="cx-sec" data-cx-sec="fates" open>
       <summary>${w7Icon('fate-qingzhong', 16)}<b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
       <div class="cx-cbar" role="img" aria-label="命格进度 ${got} / ${life.FATE_ORDER.length}"><i style="width:${Math.round((got / life.FATE_ORDER.length) * 100)}%"></i></div>
@@ -11293,7 +11293,7 @@ function endingCodexSection() {
       ${seen ? `<span class="end-cx-path">达成：${fateEsc(hint)}</span>` : ''}
     </div>`;
   }).join('');
-  return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
+  return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 与旧册「结局」同一组 ${life.ENDING_ORDER.length} 项 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
     <div class="end-cx-grid">${cards}</div>`;
 }
 

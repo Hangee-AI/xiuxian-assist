@@ -1,0 +1,54 @@
+PASS yujian.html 存在
+PASS yujian.js 存在 · 1227 KB
+PASS dist 首页使用 hash JS · index-Ddrb--s6.js
+PASS dist 首页使用 hash CSS · index-BXquSC3b.css
+PASS dist 首页引用轻量动态背景 · gate-lite-CvrmtZB1.webp
+PASS hash JS 文件存在
+PASS hash CSS 文件存在
+PASS hash WebP 文件存在
+PASS public gate-lite 存在且为 WebP · 163728 B
+PASS publish.sh 显式覆盖同步 gate-lite
+PASS 发布目录 gate-lite 与 public 同步 · dist-share 未生成（发布阶段显式覆盖同步）
+PASS dist 首页引用主视觉 keyart · 5 项（WebP 2 / JPG 3）
+PASS 首页主视觉文件存在（防 404） · 5 项均在 dist 落盘
+PASS public 主视觉源文件完整且为有效图片 · 5 项
+PASS dist 无历史 hash 产物
+PASS publish.sh 复制 dist 首页
+PASS publish.sh 不同步 dist-share 首页
+PASS publish.sh 按 index 引用同步资源
+PASS publish.sh 不拷贝历史 hash 通配
+PASS publish.sh 显式覆盖同步 keyart · 5 项
+PASS 发布目录 keyart 与 public 同步 · dist-share 未生成（发布阶段显式覆盖同步）
+PASS dist/assets/endings 结局 CG 齐全（8 个文件） · 8 个
+PASS publish.sh dist-share 白名单含 endings
+PASS publish.sh 第 5 步发布树白名单含 endings（dist 的 8 张结局 CG 必须被拷贝）
+PASS pack.mjs 打包目录包含 endings
+PASS pack.mjs 与 publish.sh 禁止音频清单一致（11 个） · 11 个路径一致
+PASS 构建含 命簿总览
+PASS 构建含 命簿记忆点
+PASS 构建含 命簿多账显示
+PASS 构建含 裴七欠一夜因果链
+PASS 构建含 灵根金光层
+PASS 构建含 拔剑字卡
+PASS 构建含 剑狱回山字卡
+PASS 构建含 精通礼字卡
+PASS 构建含 系统卡四年保底
+PASS 构建含 因果账可操作
+PASS 构建含 账本问心
+PASS 构建含 因果操作按钮
+PASS 首卡 ≤30s 测试脚本存在
+PASS 首卡 ≤30s 验收结果（1440/390 两视口） · PASS 10 / FAIL 0 · 1440x900 首卡 ≤30s=19.5s / 390x844 首卡 ≤30s=19.5s
+PASS 分享卡生成（模块 + 3 版式/3 样本/3 尺寸 PNG） · modules=true · cards=27 · 1080x1350=true
+PASS 60s 预告片成片（横 1920×1080 + 竖 1080×1920，各 ≤40MB） · deliver/W7-F1/lingxu-trailer-60s-1920x1080.mp4 + deliver/W7-F1/lingxu-trailer-60s-1080x1920.mp4
+PASS 预告片封面（横 1920×1080 + 竖 1080×1920） · deliver/W7-F1/cover-1920x1080.jpg + deliver/W7-F1/cover-1080x1920.jpg
+PASS 对外图库 ≥30 张（含 ≥3 张竖图） · jpg/png=33（竖图 3）· 目标 ≥30 张（W7-B8 30 张，当前 W7-gallery 仅 B1 主视觉）
+PASS BGM 授权登记（主题曲 1 + 场景 BGM 4 全 CLEAR） · ledger=5 / CLEAR=5 · src/bgm.js=true
+PASS 40/300 世节奏证据（空档年 0、重复 ≤2%、含 40/300 两档） · 40世中位 119 卡/重复 0.21% · 300世中位 118 卡/重复 0.29%
+FAIL 12 结局（test-endings + 280 世 7 seed 12/12） · 280 世 11/12 · 缺 out（W7-E2）
+PASS D1 试炼斗法 2.0 测试（test-duel） · scripts/test-duel.mjs + src/duel_v2.js
+PASS D3 丹道/制符手感测试（test-alchemy-feel + test-alchemy） · feel=true · alchemy=true
+PASS D5 破境试炼演出测试（test-breaking-cine + test-breaking） · cine=true · breaking=true
+PASS 1920×1080 截图数 ≥10 · 115 张（实际 1920×1080，不含 contact-sheet/keyart/watermark）· 目标 ≥10
+PASS metrics:gate 按 R-18-08（322,508 字 / 实读门槛 / R-18-08 标注） · scripts/metrics-content.mjs 含 R-18-08 / 322508 / 实读门槛
+
+1 项失败

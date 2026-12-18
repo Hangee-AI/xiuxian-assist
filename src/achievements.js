@@ -376,7 +376,8 @@ function buildFacts(state, p) {
     sjBox,
     codexBaseGot: num(ct.baseGot),
     codexPlayGot: num(ct.playGot),
-    codexCombinedGot: num(ct.combinedGot),
+    // 仅“已收条数”展示用：旧册与新玩法分开计数，不设合计分母
+    codexCombinedGot: num(ct.baseGot) + num(ct.playGot),
     stats: {
       lives: Math.max(1, Object.keys(p.seeds || {}).length),
       deaths: num(p.stats && p.stats.deaths),

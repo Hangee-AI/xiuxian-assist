@@ -1,0 +1,11 @@
+# W7-CX 命令与结果（原始日志见 logs/）
+node --check src/codex.js src/scenes.js src/achievements.js scripts/metrics-content.mjs scripts/test-codex.mjs   # exit 0
+node scripts/test-codex.mjs                # 80 PASS / 0 FAIL
+node scripts/test-first-hour.mjs           # PASS 88 / FAIL 0 / WARN 1（既有 Ⅲ-7）
+node scripts/validate-content.mjs          # ERROR 0 / WARN 2
+node scripts/check-chain.mjs               # exit 0
+npm run build:all                          # exit 0
+node scripts/release-check.mjs             # 51 PASS / 1 FAIL（基线既有 12 结局 G2 历史 evidence）
+python3 docs/review/w7/CX/tools/capture_codex.py before   # before 8 张 + display.json
+python3 docs/review/w7/CX/tools/capture_codex.py after    # after 8 张 + display.json
+node docs/review/w7/CX/tools/assert_numbers.mjs           # 74 PASS / 0 FAIL
