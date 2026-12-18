@@ -1,3 +1,6 @@
+/* W7-C4（2026-12-18）：移动端（粗指针/触屏）BGM 输出上限 70%（安全音量）；文件缺失/解码失败
+ * 缓存失败结果并保持 startSynth 合成古琴回退（playing() 计入 synth，不再反复重拉）；诊断口补
+ * unlocked/safeScale/failedTracks。未改 C1 主题曲、C2 音频文件、路由与存档 key。 */
 /* 灵墟 · 场景 BGM（W7-C2）
  * ------------------------------------------------------------------
  * 四首场景曲（与 W7-C1 主题曲《入墟》同一调性 / 配器 / 授权流程）：
@@ -22,6 +25,20 @@ const FADE_IN_MS = 1000;
 const FADE_OUT_MS = 800;
 const MASTER_FADE_MS = 200;
 const SESSION_KEY = 'lingxu.bgm.v2';
+const MOBILE_SAFE_SCALE = 0.7;
+
+function mobileAudioDevice() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(pointer: coarse)').matches) return true;
+    if (typeof navigator !== 'undefined' && Number(navigator.maxTouchPoints) > 0) return true;
+  } catch { /* 忽略环境差异 */ }
+  return false;
+}
+
+function mobileSafeScale() {
+  return mobileAudioDevice() ? MOBILE_SAFE_SCALE : 1;
+}
 
 export const TRACKS = Object.freeze({
   title: { file: 'theme-title-01.ogg', label: '入墟（标题）', loopStart: 0, loopEnd: 72.0, duration: 72.0 },
@@ -42,6 +59,7 @@ let timeData = null;
 let active = null;          // { name, source, gain, loopStart, loopEnd, startedAt, offset }
 let fading = [];            // 正在淡出的旧曲
 const buffers = new Map();  // name -> { buffer } | { promise }
+const failedBuffers = new Map(); // name -> 最近一次缺失/解码失败原因（会话内不重复重拉）
 const errors = [];
 const history = [];
 
@@ -82,12 +100,12 @@ const SYNTH_MELODY = [
 
 /* 兼容旧诊断口：musicLevel / setLevel 仍保留。 */
 export function musicLevel() {
-  return audioLevels().music * 0.85;
+  return audioLevels().music * 0.85 * mobileSafeScale();
 }
 
 function musicTarget() {
   const lv = audioLevels().music;
-  return lv <= 0 ? 0 : Math.min(1, lv * 0.85);
+  return lv <= 0 ? 0 : Math.min(1, lv * 0.85 * mobileSafeScale());
 }
 
 function now() {
@@ -213,6 +231,7 @@ function writeSessionRaw(o) {
 async function loadBuffer(name) {
   const tr = TRACKS[name];
   if (!tr) throw new Error(`unknown track ${name}`);
+  if (failedBuffers.has(name)) throw new Error(failedBuffers.get(name));
   const hit = buffers.get(name);
   if (hit && hit.buffer) return hit.buffer;
   if (hit && hit.promise) return hit.promise;
@@ -238,6 +257,7 @@ async function loadBuffer(name) {
     return await promise;
   } catch (e) {
     buffers.delete(name);
+    failedBuffers.set(name, String(e && e.message ? e.message : e));
     throw e;
   }
 }
@@ -291,12 +311,20 @@ async function switchTo(name, opts = {}) {
     return true;
   }
   const token = ++switchToken;
+  const priorFail = failedBuffers.has(name);
   let buf;
   try {
     buf = await loadBuffer(name);
   } catch (e) {
-    saveError(e);
-    history.push({ at: Date.now(), event: 'load_failed', track: name, error: lastError });
+    if (!priorFail) {
+      saveError(e);
+      history.push({ at: Date.now(), event: 'load_failed', track: name, error: lastError });
+      if (history.length > 20) history.shift();
+    }
+    if (active) {
+      retireEntry(active, 300);
+      active = null;
+    }
     startSynth();
     return false;
   }
@@ -343,8 +371,10 @@ function applyLevel() {
       try { ctx.resume().catch(() => {}); } catch { /* ignore */ }
     }
     if (!active && wanted) {
-      const name = resolveTrackName();
-      switchTo(name).catch(() => {});
+      if (!synth) {
+        const name = resolveTrackName();
+        switchTo(name).catch(() => {});
+      }
     } else if (active) {
       rampGain(active.gain, 1, 250);
     }
@@ -594,7 +624,7 @@ export function setLevel(l = musicLevel()) {
   rampMaster(target, 0.2);
 }
 
-export function playing() { return running && !!active; }
+export function playing() { return running && (!!active || !!synth); }
 export function isEnding() { return ending; }
 export function trackCount() { return SCENE_TRACKS.length; }
 export function currentScene() { return scene || sceneFromLocation(); }
@@ -623,6 +653,11 @@ export function debugState() {
   const pos = active ? currentOffset(active.name) : 0;
   return {
     running,
+    playing: playing(),
+    unlocked: gestureSeen,
+    mobile: mobileAudioDevice(),
+    safeScale: mobileSafeScale(),
+    failedTracks: [...failedBuffers.keys()],
     mode,
     ending,
     scene: currentScene(),

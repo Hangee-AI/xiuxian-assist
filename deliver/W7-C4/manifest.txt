@@ -1,0 +1,37 @@
+W7-C4 · 音画与无障碍兜底
+基线：lingxu/integration @ d769fbb（C1 主题曲 / C2 四首 BGM / C3 二十四音效已合入）
+卡面：docs/handoff/DISPATCH_W7_BRILLIANT.md W7-C4
+口径：docs/handoff/RULINGS_2026-12-18.md（含 R-18-08）
+
+改动（4 个文件，+138/-27）：
+- src/audio.js    减少动效音效 0.6 / 移动端安全限幅 0.7 / 回退计数与诊断口
+- src/bgm.js      移动端安全限幅 0.7 / 失败缓存 / playing 计入 synth / 诊断口
+- src/scenes.js   reduceMotion 下 renderScene / fogTo 无过场 / 设置文案
+- scenes.html     顶部 W7-C4 标注（沿用既有 K-11 减少动效 CSS）
+
+证据（docs/review/w7/C4/）：
+- c4-report.json（38 checks，全 PASS）
+- test-c4.log、tools/test-c4.py
+- live/*.png（1920×1080 桌面 8 张 + 390×844 移动端 1 张）
+- gates/{node-check,validate-content,test-first-hour,check-chain,build-all,release-check}.log
+- verify-rights-ledger.json（651/651，100%）
+- README.md
+
+交付目录本文件：
+- REPORT_W7-C4.md（与 docs/handoff/REPORT_W7-C4.md 相同）
+- c4-report.json、test-c4.py、diffstat.txt、SHA256SUMS.txt
+
+验收：
+- test-c4.py：38 PASS / 0 FAIL（解锁 / 移动端 0.7 / reduceMotion 0.6+无过场 / 音量静音记忆 / 缺失 404 / 解码失败）
+- node --check：ALL_SYNTAX_OK
+- validate-content：ERROR 0 · WARN 2
+- test-first-hour：PASS 88 · FAIL 0 · WARN 1
+- check-chain：exit 0
+- build:all：exit 0
+- release:check：exit 0（全部通过）
+- verify-rights-ledger：pass=true · 651/651 · 100.00%（无新增音频）
+
+边界：未改 C1/C2/C3 音频文件与 L-02 台账；未改路由/存档 key；未 push integration/main；未 force。
+
+提交/推送：
+- deliver/W7-C4 提交 3c9c0c3（已推 origin/deliver/W7-C4，未 force；未动 integration/main）

@@ -1,3 +1,6 @@
+/* W7-C4（2026-12-18）：音画与无障碍兜底——renderScene / fogTo 在 reduceMotion 下直接换画面不等过场；
+ * 设置文案补「减少动效时音效压低 60%」「移动端最高 70%」；音频解锁/合成回退仍由 audio.js/bgm.js 承担。
+ * 未改路由、存档 key、数值与 C1/C2/C3 音频文件。 */
 /* ============================================================================
  * W7-D2 标注段（碰热文件 · 2026-12-19）：云游斗法见闻/灵石归来结算——
  *   仅 tryClaimYujianReturn / showYujianReturn 合并 claim.duelFresh / claim.duelLingshi；
@@ -3376,6 +3379,7 @@ function renderScene(id, quiet = false) {
   pushZ = 0;
   // W7-B5：换景改由 playSceneTransition 的墨迹到站盖住，这里立即落 DOM，
   // 不再先压暗 #bg 再等 260ms（旧「盖黑再淡出」观感）。
+  // W7-C4：减少动效时不过场——这里本身不再挂 .fading、不等 260ms，直接换好这一屏。
   stage.classList.remove('fading');
   {
     const tint = ageTint();
@@ -3855,6 +3859,7 @@ function fogTo(targetId, tip, skipEvent) {
   if (tip) toastText(tip);
   // W7-B5：到站墨迹换景（目的地场景图 + 地名题字），0.76s / 轻量 0.30s /
   // 减少动效 0ms；点击或按键立即跳过，不挡键盘、不超过 1.2s 卡面上限。
+  // W7-C4：减少动效时 playSceneTransition 直接 onSwap/onDone，过场不演但换图照走。
   const sc = SCENES[targetId] || {};
   const meta = sceneArtMeta(sc);
   const mode = detectMode();
@@ -10869,7 +10874,7 @@ function panelArchive(tab) {
     </div><button class="btn ghost" data-bgmpick="1">换一首</button></div>`;
   const soundHtml = `
     <div class="craft-row"><div>
-      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；点一下换一档</span>
+      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；移动端最高限幅 70%（安全音量）</span>
     </div><button class="btn ghost" data-volume="volume">调总音量</button></div>
     <div class="craft-row"><div>
       <b>音乐音量 · ${st.musicVolume}%</b><span>日常曲、战斗曲与结束语</span>
@@ -10903,7 +10908,7 @@ function panelArchive(tab) {
       <b>高对比度 · ${st.highContrast ? '开' : '关'}</b><span>正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局</span>
     </div><button class="btn ${st.highContrast ? 'gold' : 'ghost'}" data-contrast-toggle="1">${st.highContrast ? '开' : '关'}</button></div>`;
   const motionHtml = `<div class="craft-row"><div>
-      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
+      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉，仅留换图本身；音效同时压低到 60%</span>
     </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
   const flashHtml = `<div class="craft-row"><div>
       <b>破境闪白 · ${st.flash === false ? '关' : '开'}</b><span>关掉后破境演出不再闪白；减少动效 / 低画质也会自动跳过闪白</span>
