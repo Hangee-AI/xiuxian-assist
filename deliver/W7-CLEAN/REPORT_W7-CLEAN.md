@@ -177,4 +177,14 @@
 ## 6. 推送与交付方式
 
 - 交付分支：`deliver/W7-CLEAN`（基于 `lingxu/integration @ 746dfc6`）；只 push 该分支，不 push `lingxu/integration`/`main`、不 force。
-- 推送记录：见下方回填 / `deliver/W7-CLEAN/HANDOFF.txt`。
+- 命令：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-CLEAN`（token 仅在临时 askpass 进程环境变量使用，脚本已删，未写入仓库/报告/日志）。
+- 结果：**成功（PUSH_RC=0）**，`* [new branch] HEAD -> deliver/W7-CLEAN`；提交 `a6f1ec831b72e2246ac64419383b649093e0851d`。
+- push 后 `git ls-remote` 实测（`docs/review/w7/CLEAN/logs/ls-remote-after.txt`）：
+
+```text
+a6f1ec831b72e2246ac64419383b649093e0851d	refs/heads/deliver/W7-CLEAN
+746dfc62f9389c81746b8a730dacdd4da16f9138	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 未 push `lingxu/integration`/`main`、未 force、未部署；推送回执后仅对报告/HANDOFF/SHA256SUMS 做一次快进追加提交。

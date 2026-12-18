@@ -12,4 +12,6 @@ W7-CLEAN · 终审三项技术缺口收尾
 
 门禁：test-first-hour 88/0/1；test-endings 107/0；test-codex 80/0；test-first-card 10/0；280 世 12/12；稀有层 40/300 覆盖 100/100、300 世均值 42.1%；sim-pace 中位 129（>=118）；validate-content ERROR 0 WARN 2；check-chain 0；build:all 0（dist 224 文件/29,170,390 B）；release:check 60/0；metrics:gate 如实 18/24 PASS / 6 FAIL（未改阈值）。
 
-推送：见 REPORT_W7-CLEAN.md §6 与下方回填。
+推送：成功（PUSH_RC=0，非 403）。deliver/W7-CLEAN @ a6f1ec831b72e2246ac64419383b649093e0851d；
+      未 push lingxu/integration（746dfc6）/ main（60b7e3a），未 force，未部署；token 仅临时 GIT_ASKPASS，脚本已删。
+      回执：docs/review/w7/CLEAN/logs/push.log、logs/ls-remote-after.txt。
