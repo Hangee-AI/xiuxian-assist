@@ -202,4 +202,12 @@ PASS 33 / FAIL 0
 
 - 分支：`deliver/W6-06F`
 - 基线：`deliver/W6-05` @ `1771c29`
-- 推送：待回填（仅临时 `GIT_ASKPASS` 分别返回 Username/Password，token 未写入任何文件/报告/`.git/config`）
+- 代码/测试/证据提交：`448e2fce21dc75a63df358f4572dadb04d5e490f`
+- 推送：`git push -u origin deliver/W6-06F` 成功（无 403）；token 仅经临时 `GIT_ASKPASS` 进程环境变量传入，未写入任何文件/报告/`.git/config`。
+- `git ls-remote` 原始输出（回填时远端 = 代码提交 `448e2fc`）：
+
+```text
+448e2fce21dc75a63df358f4572dadb04d5e490f	refs/heads/deliver/W6-06F
+```
+
+- 说明：随后仅追加上面本节回填（docs-only）再推一次；代码/测试/截图未变。远端分支：`https://github.com/Hangee-AI/xiuxian-assist/tree/deliver/W6-06F`。
