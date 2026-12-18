@@ -1,0 +1,108 @@
+{
+  "id": "tribulation",
+  "title": "渡劫",
+  "scene": "scenes.html / pano.js 渡劫面板与大限/结局（playEnding/setMode）",
+  "usage": "紧张（低音脉冲/雷云涌动）→ 开阔（云开分解和弦）→ 收束（主题回归）",
+  "loop_point": "编码文件内循环区 [2.052041 s, 114.052041 s)（AudioBufferSourceNode loopStart/loopEnd；首尾各 2.0 s 编码 guard，112.000 s 整周期）",
+  "file": "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+  "sha256": "f3992c18696c6b83439a85fb6028c1c32b8426e947772a7c7701141fb1e4faab",
+  "bytes": 1846533,
+  "size_kb": 1803.25,
+  "file_duration_s": 116.0,
+  "decoded_duration_s": 112.0,
+  "decoded_samples": 4939200,
+  "guard_s": 2.0,
+  "loop_start_s": 2.052041,
+  "loop_end_s": 114.052041,
+  "sample_rate": 44100,
+  "channels": 2,
+  "duration_ok_90_120": true,
+  "peak_linear": 0.502142,
+  "peak_dbfs": -5.983,
+  "rms_dbfs": -20.083,
+  "clipped_samples_ge_0_999": 0,
+  "true_peak_dbfs": -6.0,
+  "integrated_lufs": -17.9,
+  "lra_lu": 8.0,
+  "loop_boundary": {
+    "seam": "last_sample -> first_sample",
+    "boundary_step": 1.2e-05,
+    "adjacent_step_median": 0.004829,
+    "adjacent_step_p99": 0.024111,
+    "adjacent_step_p999": 0.032939,
+    "adjacent_step_max": 0.057412,
+    "boundary_step_percentile": 0.001,
+    "d2_seam_max": 0.000277,
+    "d2_all_p999": 0.006827,
+    "d2_ratio_to_p999": 0.041,
+    "rms_tail_100ms": 0.023998,
+    "rms_head_100ms": 0.022797,
+    "rms_head_tail_ratio_db": -0.446,
+    "hf_6k_rms_seam_5ms": 6.75e-06,
+    "hf_6k_rms_all": 0.00025813,
+    "hf_seam_to_all_db": -31.651
+  },
+  "spectrum": {
+    "method": "8192-pt Hann frames, hop 4096, averaged power spectrum (loop region)",
+    "spectral_centroid_hz": 377.54,
+    "band_energy_percent": {
+      "0-60Hz": 0.033,
+      "60-250Hz": 41.263,
+      "250-2000Hz": 58.441,
+      "2000-8000Hz": 0.263,
+      "8000-22050Hz": 0.0
+    },
+    "top_peaks_hz": [
+      {
+        "hz": 586.78,
+        "rel_db": 0.0
+      },
+      {
+        "hz": 145.35,
+        "rel_db": -0.92
+      },
+      {
+        "hz": 441.43,
+        "rel_db": -1.78
+      },
+      {
+        "hz": 371.45,
+        "rel_db": -2.62
+      },
+      {
+        "hz": 107.67,
+        "rel_db": -3.63
+      },
+      {
+        "hz": 220.72,
+        "rel_db": -3.64
+      },
+      {
+        "hz": 247.63,
+        "rel_db": -6.53
+      },
+      {
+        "hz": 656.76,
+        "rel_db": -6.97
+      },
+      {
+        "hz": 296.08,
+        "rel_db": -7.32
+      },
+      {
+        "hz": 495.26,
+        "rel_db": -8.57
+      }
+    ]
+  },
+  "checks": {
+    "duration_90_120": true,
+    "no_clipping": true,
+    "true_peak_le_minus1dbfs": true,
+    "loudness_same_standard_c1_minus17_9": true,
+    "loop_boundary_within_p99": true,
+    "loop_d2_within_3x_p999": true,
+    "seam_hf_no_spike_under_3db": true,
+    "seam_rms_within_3db": true
+  }
+}

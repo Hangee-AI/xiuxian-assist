@@ -32,6 +32,7 @@ import {
   ambienceSync,
 } from '../audio.js';
 import { readAudioSettings, saveAudioSettings } from '../audio-bus.js';
+import * as bgm from '../bgm.js';
 import { QUALITY_TIERS, createEnvController } from '../render/quality.js';
 
 /* ------------------------------ 基础 ------------------------------ */
@@ -10637,9 +10638,14 @@ let stepDist = 0;
 let nearSpot = null;
 const keys = { w: false, a: false, s: false, d: false, shift: false };
 
-/* 浏览器要求先有用户手势才允许出声：第一次按键/点击时把底噪建起来。 */
+/* 浏览器要求先有用户手势才允许出声：第一次按键/点击时把底噪与 W7-C2 后山曲建起来。 */
 let audioAwake = false;
+let bgmKicked = false;
 function wakeAudio() {
+  if (!bgmKicked) {
+    bgmKicked = true;
+    try { bgm.start({ scene: 'backhill' }); } catch { /* ignore */ }
+  }
   if (audioAwake) return;
   audioAwake = ambienceInit();
 }

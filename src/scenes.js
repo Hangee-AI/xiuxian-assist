@@ -3290,6 +3290,7 @@ function closePanel() {
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
   panelRoot.dataset.pid = '';
+  if (bgm.currentScene() === 'tribulation' && !bgm.isEnding()) bgm.setScene('main');
   document.removeEventListener('keydown', onEsc);
   if (cancel) cancel();
   updateLifeGoalBar();
@@ -3358,6 +3359,8 @@ function openPanel(id, arg) {
     ALCH.note = null;
   }
   panelRoot.dataset.pid = id;
+  if (id === 'tribulation') bgm.setScene('tribulation');
+  else if (bgm.currentScene() === 'tribulation' && !bgm.isEnding()) bgm.setScene('main');
   // 上台之前，欠下的话得先说完
   if (id === 'tribulation' && !(arg && arg._raw) && life.nextBeat(state)) {
     drainStory(() => openPanel(id, { _raw: 1 }));
@@ -9605,10 +9608,10 @@ function panelArchive(tab) {
   ].map((o) => `<div class="craft-row"><div>
       <b>${o.name}</b><span>${o.note}</span>
     </div><button class="btn ${st[o.k] ? 'gold' : 'ghost'}" data-setting="${o.k}">${st[o.k] ? '开' : '关'}</button></div>`).join('');
-  const PICK_NAMES = ['曲目一', '曲目二', '曲目三', '曲目四', '曲目五', '曲目六'];
-  const pickName = (p) => (p === 'random' || p === undefined ? '随机' : PICK_NAMES[Number(p)] || '随机');
+  const PICK_NAMES = bgm.TRACK_LABELS || ['山门', '案上灯（主游戏）', '后山灯火', '渡劫'];
+  const pickName = (p) => (p === 'random' || p === undefined ? '自动（按场景）' : PICK_NAMES[Number(p)] || '自动');
   const bgmPickHtml = `<div class="craft-row"><div>
-      <b>背景音乐 · ${pickName(st.bgmPick)}</b><span>随机：进场挑一首，播完自动接下一首；斗法与结束语不在此列</span>
+      <b>背景音乐 · ${pickName(st.bgmPick)}</b><span>按场景自动切换（山门/主游戏/后山/渡劫·结局）；「换一首」可临时指定</span>
     </div><button class="btn ghost" data-bgmpick="1">换一首</button></div>`;
   const soundHtml = `
     <div class="craft-row"><div>
@@ -12032,21 +12035,17 @@ function bindMount() {
 if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
 
 /* ------------------------------- 环境背景声 ------------------------------- */
-/* 浏览器要求用户先有一次手势才允许出声，所以第一次点屏幕/按键时才起。 */
-let bgmStarted = false;
+/* 浏览器要求用户先有一次手势才允许出声，所以第一次点屏幕/按键时才起。
+   W7-C2：场景曲由 bgm.js 按页面/场景切换；首次触摸也会起播（移动端）。 */
 function kickBgm() {
-  if (bgmStarted || bgm.playing()) return;
-  const lv = audioLevels();
-  if (lv.music <= 0) return;
+  if (bgm.playing()) return;
+  if (audioLevels().music <= 0) return;
   let st;
   try { st = readSettings(); } catch { return; }
-  bgmStarted = bgm.start({ pick: st.bgmPick || 'random' });
-  if (bgmStarted) {
-    window.removeEventListener('pointerdown', kickBgm);
-    window.removeEventListener('keydown', kickBgm);
-  }
+  bgm.start({ pick: st.bgmPick || 'random' });
 }
 window.addEventListener('pointerdown', kickBgm);
+window.addEventListener('touchstart', kickBgm, { passive: true });
 window.addEventListener('keydown', kickBgm);
 /* 进场时是静音、后来在设置里把音乐音量调上来：同一次点击就是手势，
    立刻把曲子接上，不用等下一次点屏幕。 */
