@@ -123,3 +123,9 @@
 - `sys`（出身/灵根/愿/路线首件，46 张）与 `dun`（剑狱，19 张）在 `reachability life` 300 世仍 0 覆盖；如需继续抬覆盖，建议下一轮单独评估「出身/灵根/愿首件」的触发口，不要继续挤 0.045 槽位（会拉长首世时长）。
 - 实读含决策中位 92 分已接近 70–95 分上限；若合入 E4/E5 后时长继续上探，建议先回调 `CATS` 中段权重或把 0.045 上限 6 拍降为 5 拍，再复跑 `sim-pace`。
 - E4/E5 尚未合入 `d769fbb`；合流后事件池变大，需由 lead 在同一命令下重测覆盖/重复/时长并统一 R-18-08 口径数字。
+
+## 7. 推送回执
+
+- 分支：`deliver/W7-E6`（基于 `lingxu/integration@d769fbb`）；首推提交 `0d50d5466079b8f29ad9ddf0c9abe888cad05093`，`git ls-remote origin refs/heads/deliver/W7-E6` 返回同 hash。
+- 未 push `integration` / `main`，未 force，未改路由/存档 key；凭据仅经临时 `GIT_ASKPASS` 使用后删除，未写入仓库。
+
