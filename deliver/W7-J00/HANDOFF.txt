@@ -1,0 +1,8 @@
+W7-J00 · 云游 J-00 三机位（山门 / 剑冢 / 后山）
+基线：lingxu/integration@b00c2f2；交付分支：deliver/W7-J00
+交付：src/yujian/shots.js（三机位镜头/光照/雾/粒子/色调导演）、src/yujian/main.js 机位模式入口与冲突保护、yujian.html 机位按钮/机位条/色调叠加层；未重复实现加载页/过场（B5 既有），未改路由与存档 key。
+入口：顶栏「机位 P」/ P 键 / ?shot=gate|sword|backhill（?ui=0 纯主视觉，?nointro=1 关开场机位）；机位中 ←→/1-3 切换、H 隐 UI、Esc/任意移动键交还操控。
+证据：docs/review/w7/J00/（1440/390 截图、1920×5、1440/390 录屏、capture.json、logs/、browser-functional.json）
+验收：test-yujian 39 PASS；test-w7-j00 64 PASS；validate ERROR 0·WARN 2；test-first-hour 88/0/1；check-chain OK；build:all exit 0；release:check exit 0；浏览器功能回归 390/1440 无报错、落点/回山/存档 key 未变；test-yujian-duel 基线无脚本（属未合并 deliver/W7-D2）。
+性能：真机 FPS≥45 / 首帧≤2.5s BLOCKED（本沙箱 SwiftShader 软渲染，无 GPU），替代指标：JS 逻辑 0.26–0.35ms/帧、draw calls ≤428、triangles ≤184,682@1440。
+未 push integration/main、未 force。

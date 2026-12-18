@@ -1,0 +1,10 @@
+# force push 扫描（最终刷新）
+# 扫描范围：46 分支变更文本/SVG blob 934 个 + 47 份报告；
+# 模式：git push ... (--force|force-with-lease| -f ) / 强制推送。
+changed_blobs_scanned=934 hits=3（均非 W7 卡分支 force 推送证据）:
+  1) B8F: scripts/publish.sh — 基线既有发布脚本的 `git push -f ... HEAD:main`（用于发布树推送；B8F diff 仅新增 16 行素材拷贝/白名单，未改 push 段）
+  2) G1: docs/handoff/REPORT_W7-G1.md + deliver 镜像 — 审计规则描述自身（非命令/未执行）
+  3) G1: docs/review/w7/G1/force-audit.txt + deliver 镜像 — 本文件自身
+reports_scanned=47（除 G1 自述外命中 0）
+branch_history_check: 46/46 远端 W7 分支为线性提交（feat/证据 + 可选 docs 回填；A5 bundle 历史亦线性）+ lead 合并提交，未见重写/强制覆盖迹象；报告均声明未 force。
+结论：未发现 W7 卡 force push 证据；远端现有 refs 与本地 origin/* 完全一致（46/46）。

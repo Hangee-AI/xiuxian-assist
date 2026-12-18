@@ -1,0 +1,42 @@
+## Baseline commit
+b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+b00c2f2 docs(LX-INT24-A5): 补合报告、冲突解法、门禁与 A5 实机回归证据
+
+## package.json version
+4:  "version": "0.4.0",
+
+## src/legal-config.js version source
+11- * 版本号统一从 package.json 读取，标题页 / 说明 / 设置不再各自硬编码。
+12- */
+13:import pkg from '../package.json' with { type: 'json' };
+14-
+15-export const LEGAL_PLACEHOLDER = 'TODO(用户填写)';
+16-
+17-export const LEGAL_CONFIG = Object.freeze({
+18:  version: `v${pkg.version}`,
+19-  effectiveDate: LEGAL_PLACEHOLDER,
+20-  operator: Object.freeze({
+
+## src/main.js version surfaces
+698:        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 ${escapeLegalHtml(LEGAL_CONFIG.version)} · 制作：${escapeLegalHtml(LEGAL_CONFIG.maker)}</span></div></div>
+1152:  if (versionEl) versionEl.textContent = `${LEGAL_CONFIG.version} · 存档只留本机`;
+
+## src/scenes.js version surface
+10670:    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿、设置与图鉴/成就等记录只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
+
+## index.html footer placeholder
+480:              <span id="title-version"></span>
+
+## app-version.json
+{
+  "version": 10,
+  "url": "https://github.com/Hangee-AI/xiuxian-little-game-/releases/download/app-v10/app-bundle.zip",
+  "note": "Android 旧包（与 Web 版本号无关）：新增33张人物立绘（随机不撞脸）；人物栏滚动条暗色；舆图「你在这里」跟随实际位置",
+  "at": "2026-11-09T14:05:13.422Z"
+}
+## THIRD_PARTY_LICENSES.txt line 3
+灵墟 · 第三方组件与许可声明（THIRD_PARTY_LICENSES）
+============================================================
+版本：0.4.0（2026-12-18）
+适用范围：当前仓库与发布树中随游戏运行/分发的第三方代码与字体。
+说明：

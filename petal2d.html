@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- W7-G4F 标注段（碰热点文件）：仅扩窄屏缩放舞台下 3 个入口的透明命中区（视觉尺寸不变）；未改玩法/路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -196,6 +197,54 @@
         padding: 6px 2px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
       }
       .quiet:hover { color: var(--gold2); border-color: var(--gold); }
+      /* W7-G4F：桌面/非紧凑态保持原 flex 排版；紧凑态由下方规则接管视觉层 */
+      .q-vis { display: contents; }
+      /* W7-G4F：窄屏缩放舞台下把 3 个入口的命中区抬到 ≥44 屏幕像素；
+         视觉按钮仍保持原 1280×720 逻辑尺寸（伪元素/内层 .q-vis 承载视觉）。 */
+      #hud.lx-compact-hit { --lx-hit-min: 144px; }
+      #hud.lx-compact-hit #scr-start #btn-start,
+      #hud.lx-compact-hit #scr-start #btn-calm {
+        position: relative; isolation: isolate;
+        min-height: var(--lx-hit-min);
+        margin-top: calc(46px - var(--lx-hit-min));
+        padding: calc(var(--lx-hit-min) - 34px) 26px 12px 28px;
+        border-color: transparent; background: transparent; box-shadow: none;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      #hud.lx-compact-hit #scr-start #btn-start::before,
+      #hud.lx-compact-hit #scr-start #btn-calm::before {
+        content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 46px;
+        border: 1px solid rgba(232, 201, 138, .42); border-radius: 2px;
+        background: rgba(8, 12, 17, .42); z-index: -1; pointer-events: none;
+        -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      }
+      #hud.lx-compact-hit #scr-start #btn-start::before {
+        border-color: rgba(255, 246, 220, .6);
+        background: linear-gradient(180deg, #f7e8c4, #e2c186);
+        box-shadow: 0 8px 26px rgba(0, 0, 0, .35), 0 0 20px rgba(232, 201, 138, .18);
+      }
+      #hud.lx-compact-hit #scr-start #btn-start:hover::before {
+        background: linear-gradient(180deg, #fff3d6, #ecd0a0);
+      }
+      #hud.lx-compact-hit #scr-start #btn-calm:hover::before {
+        border-color: var(--gold); background: rgba(232, 201, 138, .12);
+      }
+      #hud.lx-compact-hit #scr-start #btn-journal-start {
+        position: relative; display: inline-flex; align-items: flex-start; justify-content: center;
+        min-width: var(--lx-hit-min); min-height: var(--lx-hit-min);
+        margin-left: calc((var(--lx-journal-w, 69px) - var(--lx-hit-min)) / 2);
+        margin-right: calc((var(--lx-journal-w, 69px) - var(--lx-hit-min)) / 2);
+        margin-bottom: calc(var(--lx-journal-h, 44px) - var(--lx-hit-min));
+        padding: 0; border: 0; background: none;
+      }
+      #hud.lx-compact-hit #scr-start #btn-journal-start .q-vis {
+        display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+        padding: 6px 2px; border-bottom: 1px solid rgba(232, 201, 138, .28);
+        font-size: 11.5px; letter-spacing: .2em; color: rgba(232, 201, 138, .82);
+      }
+      #hud.lx-compact-hit #scr-start #btn-journal-start:hover .q-vis {
+        color: var(--gold2); border-color: var(--gold);
+      }
       .start-links { display: flex; align-items: center; gap: 26px; margin-top: 20px; }
       .start-note {
         margin: 22px 0 0; font-size: 11px; line-height: 1.9; letter-spacing: 0.08em;
@@ -363,7 +412,7 @@
             <button id="btn-calm" class="btn ghost" type="button">闲飞 · 不记账</button>
           </div>
           <div class="start-links">
-            <button id="btn-journal-start" class="quiet" type="button">见闻录 <span id="start-eggs">0/6</span></button>
+            <button id="btn-journal-start" class="quiet" type="button"><span class="q-vis">见闻录 <span id="start-eggs">0/6</span></span></button>
             <span class="start-keys" style="font-size:10.5px;letter-spacing:.14em;color:rgba(226,217,200,.42)">W·S 升降 · 空格借风 · J 见闻 · Q 落风</span>
           </div>
           <div id="start-best">第一次来。风不认人，也不赶人。</div>

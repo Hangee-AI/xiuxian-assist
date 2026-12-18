@@ -1,0 +1,12 @@
+task=W7-G3
+branch=deliver/W7-G3
+baseline=lingxu/integration@b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+dispatch=main@b348172 (fetched main@60b7e3a; G3 text identical)
+rulings=R-18-06 / R-18-08 (performance-only; no content/口径 changes)
+report=docs/handoff/REPORT_W7-G3.md
+evidence=docs/review/w7/G3/
+changed=docs/handoff/REPORT_W7-G3.md, docs/review/w7/G3/**, deliver/W7-G3/**
+checks=npm ci,build:all,perf-k14 1440 (5 runs),perf-k14-vp 1440/1920/390,perf-g3 (4G/event/fps/memory),measure-bundle
+targets=首屏≤3s,云游首帧≤2.5s,事件卡切换≤100ms,FPS≥45(1440中端),桌面内存≤600MB,web包体≤30MB
+result=首屏本地PASS/4G-gzip PASS; 云游首帧PASS(软渲染); 事件卡渲染PASS/端到端FAIL(口径待lead定); 2D FPS PASS/3D不可判定(无GPU); 内存FAIL(本环境PSS超600MB); 包体FAIL(57.74MiB)
+push=ok (non-403) deliver/W7-G3 @ 2418eca08250485e6e3e19329fc818ea2e6d0bc8

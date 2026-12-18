@@ -1,0 +1,432 @@
+{
+  "note": "W7-CAL 归因矩阵：关 E4/E5/E6 的接入/排期影响；pace/rare 为同口径 300 世探针（前 40 世即 pace40、50 张稀有层），endings 为 7 seed × 40 = 280 世 sim-endings。noE5sched 保留 E5 数据在池中、仅令 e5ArcCardFor 返回 null 关闭 E5 专属排期。",
+  "rows": {
+    "FULL": {
+      "pace40": {
+        "medianCards": 103,
+        "meanCards": "103.3",
+        "pureMin": "63.0",
+        "visPureMin": "65.0",
+        "repeatPct": "0.15",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 46,
+        "cov300": 50,
+        "mean40": 6,
+        "mean300": 5.9,
+        "min300": 3.7,
+        "max300": 10
+      },
+      "endings280": {
+        "kinds": 10,
+        "out": 0,
+        "demon": 0,
+        "none": 21,
+        "maxPct": 16.1,
+        "counts": {
+          "stele": 32,
+          "thunder": 45,
+          "bound": 27,
+          "return": 24,
+          "push": 23,
+          "back": 27,
+          "well": 22,
+          "lamp": 24,
+          "none_none": 21,
+          "heir": 21,
+          "nameless": 14
+        }
+      }
+    },
+    "noE4": {
+      "pace40": {
+        "medianCards": 103,
+        "meanCards": "104.2",
+        "pureMin": "63.0",
+        "visPureMin": "66.0",
+        "repeatPct": "0.14",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 46,
+        "cov300": 50,
+        "mean40": 6,
+        "mean300": 6,
+        "min300": 3.7,
+        "max300": 9.3
+      },
+      "endings280": {
+        "kinds": 11,
+        "out": 0,
+        "demon": 2,
+        "none": 21,
+        "maxPct": 15,
+        "counts": {
+          "thunder": 42,
+          "stele": 33,
+          "bound": 27,
+          "return": 23,
+          "push": 25,
+          "back": 26,
+          "well": 24,
+          "lamp": 23,
+          "none_none": 21,
+          "demon": 2,
+          "heir": 21,
+          "nameless": 13
+        }
+      }
+    },
+    "noE5": {
+      "pace40": {
+        "medianCards": 119,
+        "meanCards": "117.4",
+        "pureMin": "65.0",
+        "visPureMin": "70.0",
+        "repeatPct": "0.23",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 26.9,
+        "mean300": 28.1,
+        "min300": 21.7,
+        "max300": 37.7
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 5,
+        "demon": 8,
+        "none": 4,
+        "maxPct": 12.9,
+        "counts": {
+          "bound": 33,
+          "stele": 26,
+          "thunder": 36,
+          "return": 26,
+          "push": 27,
+          "back": 27,
+          "well": 27,
+          "lamp": 26,
+          "demon": 8,
+          "none_none": 4,
+          "heir": 21,
+          "nameless": 14,
+          "out": 5
+        }
+      }
+    },
+    "noE6": {
+      "pace40": {
+        "medianCards": 98,
+        "meanCards": "99.4",
+        "pureMin": "59.0",
+        "visPureMin": "61.0",
+        "repeatPct": "0.08",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 34,
+        "cov300": 50,
+        "mean40": 2.9,
+        "mean300": 2.3,
+        "min300": 0.7,
+        "max300": 5.7
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 1,
+        "demon": 1,
+        "none": 18,
+        "maxPct": 17.9,
+        "counts": {
+          "stele": 37,
+          "bound": 21,
+          "return": 26,
+          "thunder": 50,
+          "push": 22,
+          "back": 26,
+          "well": 23,
+          "lamp": 23,
+          "none_none": 18,
+          "heir": 21,
+          "nameless": 11,
+          "demon": 1,
+          "out": 1
+        }
+      }
+    },
+    "E6only": {
+      "pace40": {
+        "medianCards": 121,
+        "meanCards": "119.8",
+        "pureMin": "70.0",
+        "visPureMin": "76.0",
+        "repeatPct": "0.15",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 30.4,
+        "mean300": 30.8,
+        "min300": 24,
+        "max300": 41.7
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 6,
+        "demon": 9,
+        "none": 5,
+        "maxPct": 12.1,
+        "counts": {
+          "bound": 34,
+          "stele": 28,
+          "thunder": 33,
+          "return": 26,
+          "push": 27,
+          "back": 27,
+          "well": 25,
+          "lamp": 26,
+          "demon": 9,
+          "heir": 21,
+          "nameless": 13,
+          "out": 6,
+          "none_none": 5
+        }
+      }
+    },
+    "E5only": {
+      "pace40": {
+        "medianCards": 99,
+        "meanCards": "99.4",
+        "pureMin": "60.0",
+        "visPureMin": "62.0",
+        "repeatPct": "0.08",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 33,
+        "cov300": 50,
+        "mean40": 2.9,
+        "mean300": 2.3,
+        "min300": 0.7,
+        "max300": 4.7
+      },
+      "endings280": {
+        "kinds": 11,
+        "out": 0,
+        "demon": 3,
+        "none": 16,
+        "maxPct": 13.9,
+        "counts": {
+          "stele": 39,
+          "bound": 22,
+          "return": 27,
+          "thunder": 35,
+          "push": 26,
+          "back": 27,
+          "well": 28,
+          "lamp": 22,
+          "demon": 3,
+          "none_none": 16,
+          "heir": 21,
+          "nameless": 14
+        }
+      }
+    },
+    "E4only": {
+      "pace40": {
+        "medianCards": 117,
+        "meanCards": "116.0",
+        "pureMin": "65.0",
+        "visPureMin": "70.0",
+        "repeatPct": "0.22",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 22,
+        "mean300": 22.6,
+        "min300": 16,
+        "max300": 29.3
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 11,
+        "demon": 11,
+        "none": 3,
+        "maxPct": 11.8,
+        "counts": {
+          "stele": 33,
+          "thunder": 29,
+          "bound": 28,
+          "return": 26,
+          "push": 28,
+          "back": 25,
+          "well": 26,
+          "lamp": 27,
+          "demon": 11,
+          "heir": 21,
+          "nameless": 12,
+          "out": 11,
+          "none_none": 3
+        }
+      }
+    },
+    "none": {
+      "pace40": {
+        "medianCards": 119,
+        "meanCards": "117.5",
+        "pureMin": "66.0",
+        "visPureMin": "72.0",
+        "repeatPct": "0.21",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 24.1,
+        "mean300": 24.6,
+        "min300": 18.3,
+        "max300": 30.3
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 10,
+        "demon": 13,
+        "none": 2,
+        "maxPct": 11.1,
+        "counts": {
+          "thunder": 31,
+          "stele": 31,
+          "bound": 31,
+          "return": 26,
+          "push": 25,
+          "none_none": 2,
+          "back": 24,
+          "well": 25,
+          "lamp": 27,
+          "demon": 13,
+          "heir": 21,
+          "nameless": 14,
+          "out": 10
+        }
+      }
+    },
+    "noE5sched": {
+      "pace40": {
+        "medianCards": 121,
+        "meanCards": "118.6",
+        "pureMin": "77.0",
+        "visPureMin": "81.0",
+        "repeatPct": "0.23",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 19.8,
+        "mean300": 20.4,
+        "min300": 12.3,
+        "max300": 26
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 8,
+        "demon": 6,
+        "none": 9,
+        "maxPct": 11.8,
+        "counts": {
+          "thunder": 24,
+          "bound": 33,
+          "stele": 32,
+          "return": 27,
+          "push": 26,
+          "back": 28,
+          "well": 26,
+          "lamp": 26,
+          "demon": 6,
+          "none_none": 9,
+          "heir": 21,
+          "nameless": 14,
+          "out": 8
+        }
+      }
+    },
+    "final_noRareWeight": {
+      "pace40": {
+        "medianCards": 124,
+        "meanCards": "122.2",
+        "pureMin": "76.0",
+        "visPureMin": "78.0",
+        "repeatPct": "0.00",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 26.6,
+        "mean300": 27.3,
+        "min300": 19,
+        "max300": 33.3
+      },
+      "endings280": "not-run"
+    },
+    "final_W7CAL": {
+      "pace40": {
+        "medianCards": 123,
+        "meanCards": "122.4",
+        "pureMin": "71.0",
+        "visPureMin": "73.0",
+        "repeatPct": "0.00",
+        "blank": 0
+      },
+      "rare": {
+        "cards": 50,
+        "cov40": 50,
+        "cov300": 50,
+        "mean40": 41.2,
+        "mean300": 40.7,
+        "min300": 29.3,
+        "max300": 48
+      },
+      "endings280": {
+        "kinds": 12,
+        "out": 3,
+        "demon": 5,
+        "none": 11,
+        "maxPct": 13.9,
+        "counts": {
+          "bound": 39,
+          "stele": 28,
+          "return": 27,
+          "push": 28,
+          "back": 26,
+          "well": 23,
+          "thunder": 30,
+          "lamp": 26,
+          "demon": 5,
+          "heir": 21,
+          "nameless": 13,
+          "none_none": 10,
+          "out": 3,
+          "none_unfinished": 1
+        }
+      }
+    }
+  }
+}

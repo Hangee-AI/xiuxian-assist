@@ -1,3 +1,4 @@
+/* W7-G4F 标注段（碰热点文件）：applyCanvasSize 仅补窄屏命中区变量/紧凑类；未改玩法、路由、存档 key。 */
 /* 风回原 · 主循环
  * 低空掠过花甸与海崖，不为赢，只为把这一口气松开。
  *
@@ -99,6 +100,17 @@ function applyCanvasSize() {
   hud.style.height = H + 'px';
   hud.style.transformOrigin = '0 0';
   hud.style.transform = `translate(${view.ox}px, ${view.oy}px) scale(${view.scale})`;
+  /* W7-G4F：窄屏缩放时把 3 个入口的命中区抬到 ≥44 屏幕像素（视觉尺寸不变） */
+  const hitMin = 44 / view.scale + 0.5;
+  hud.style.setProperty('--lx-hit-min', hitMin.toFixed(3) + 'px');
+  hud.classList.toggle('lx-compact-hit', hitMin > 46.5);
+  if (hud.classList.contains('lx-compact-hit')) {
+    const jVis = document.querySelector('#btn-journal-start .q-vis');
+    if (jVis) {
+      hud.style.setProperty('--lx-journal-w', jVis.offsetWidth + 'px');
+      hud.style.setProperty('--lx-journal-h', jVis.offsetHeight + 'px');
+    }
+  }
   world.resize(W, H);
 }
 

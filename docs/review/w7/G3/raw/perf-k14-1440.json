@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-12-18T18:42:59.204Z",
+  "base": "local dist http server (no-store)",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 5,
+  "results": {
+    "title": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 275,
+        "min": 224,
+        "max": 347,
+        "raw": [
+          275,
+          224,
+          313,
+          347,
+          245
+        ]
+      },
+      "fcp": {
+        "median": 80,
+        "raw": [
+          100,
+          0,
+          80,
+          216,
+          0
+        ]
+      },
+      "dcl": {
+        "median": 266,
+        "raw": [
+          266,
+          209,
+          306,
+          298,
+          235
+        ]
+      },
+      "load": {
+        "median": 352,
+        "raw": [
+          352,
+          297,
+          380,
+          397,
+          311
+        ]
+      },
+      "requests": {
+        "median": 10,
+        "raw": [
+          10,
+          8,
+          10,
+          10,
+          10
+        ]
+      },
+      "bytes": {
+        "median": 3037615,
+        "raw": [
+          3037615,
+          2896136,
+          3037615,
+          3037615,
+          3037615
+        ]
+      },
+      "failed": 5,
+      "errors": [
+        "404 http://127.0.0.1:44363/assets/video/intro-a-poster.jpg"
+      ],
+      "lastResources": [
+        {
+          "url": "/",
+          "status": 200,
+          "bytes": 33025
+        },
+        {
+          "url": "/assets/index-C8bpnKBU.css",
+          "status": 200,
+          "bytes": 52979
+        },
+        {
+          "url": "/assets/video/intro-a-poster.jpg",
+          "status": 404,
+          "bytes": 143
+        },
+        {
+          "url": "/assets/gate-lite-CvrmtZB1.webp",
+          "status": 200,
+          "bytes": 163906
+        },
+        {
+          "url": "/assets/index-CKKHFe_A.js",
+          "status": 200,
+          "bytes": 94264
+        },
+        {
+          "url": "/assets/scenes/resp/keyart-v3-a-1600.webp",
+          "status": 200,
+          "bytes": 42625
+        },
+        {
+          "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+          "status": 200,
+          "bytes": 1498143
+        },
+        {
+          "url": "/assets/voice/bgm/theme-title-01.ogg",
+          "status": 200,
+          "bytes": 1011051
+        },
+        {
+          "url": "/assets/scenes/resp/keyart-v3-c-1600.webp",
+          "status": 200,
+          "bytes": 35791
+        },
+        {
+          "url": "/assets/scenes/resp/forest-v3-1440.jpg",
+          "status": 200,
+          "bytes": 105688
+        }
+      ]
+    },
+    "scenes": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 170,
+        "min": 159,
+        "max": 192,
+        "raw": [
+          192,
+          159,
+          170,
+          173,
+          167
+        ]
+      },
+      "fcp": {
+        "median": 136,
+        "raw": [
+          140,
+          108,
+          124,
+          152,
+          136
+        ]
+      },
+      "dcl": {
+        "median": 147,
+        "raw": [
+          168,
+          136,
+          147,
+          148,
+          146
+        ]
+      },
+      "load": {
+        "median": 167,
+        "raw": [
+          185,
+          152,
+          169,
+          167,
+          166
+        ]
+      },
+      "requests": {
+        "median": 8,
+        "raw": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "bytes": {
+        "median": 3493050,
+        "raw": [
+          3493050,
+          3439624,
+          4966196,
+          3493050,
+          3493050
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/scenes.html",
+          "status": 200,
+          "bytes": 317128
+        },
+        {
+          "url": "/scenes-mobile-fix.css",
+          "status": 200,
+          "bytes": 2478
+        },
+        {
+          "url": "/scenes.js?v=20261124",
+          "status": 200,
+          "bytes": 2859360
+        },
+        {
+          "url": "/assets/npc/w7/aheng-jing.png",
+          "status": 200,
+          "bytes": 192373
+        },
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 53426
+        },
+        {
+          "url": "/abyss.html",
+          "status": 200,
+          "bytes": 43717
+        },
+        {
+          "url": "/dungeon.html",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/petal2d.html",
+          "status": 200,
+          "bytes": 24568
+        }
+      ]
+    },
+    "yujian": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 1486,
+        "min": 1469,
+        "max": 1512,
+        "raw": [
+          1469,
+          1512,
+          1483,
+          1511,
+          1486
+        ]
+      },
+      "fcp": {
+        "median": 84,
+        "raw": [
+          80,
+          84,
+          84,
+          96,
+          88
+        ]
+      },
+      "dcl": {
+        "median": 12046,
+        "raw": [
+          12023,
+          12201,
+          12046,
+          12000,
+          12310
+        ]
+      },
+      "load": {
+        "median": 12046,
+        "raw": [
+          12023,
+          12201,
+          12046,
+          12000,
+          12310
+        ]
+      },
+      "requests": {
+        "median": 3,
+        "raw": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "bytes": {
+        "median": 736074,
+        "raw": [
+          736074,
+          736074,
+          736074,
+          736074,
+          736074
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/yujian.html",
+          "status": 200,
+          "bytes": 27724
+        },
+        {
+          "url": "/assets/scenes/resp/realm-v3-960.jpg",
+          "status": 200,
+          "bytes": 44058
+        },
+        {
+          "url": "/yujian.js",
+          "status": 200,
+          "bytes": 664292
+        }
+      ]
+    },
+    "shijing": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 1402,
+        "min": 1379,
+        "max": 1464,
+        "raw": [
+          1417,
+          1464,
+          1381,
+          1379,
+          1402
+        ]
+      },
+      "fcp": {
+        "median": 116,
+        "raw": [
+          116,
+          136,
+          112,
+          108,
+          120
+        ]
+      },
+      "dcl": {
+        "median": 5775,
+        "raw": [
+          5775,
+          5835,
+          5713,
+          5760,
+          5790
+        ]
+      },
+      "load": {
+        "median": 5775,
+        "raw": [
+          5775,
+          5835,
+          5713,
+          5760,
+          5790
+        ]
+      },
+      "requests": {
+        "median": 4,
+        "raw": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "bytes": {
+        "median": 3996774,
+        "raw": [
+          3996774,
+          3996774,
+          3996774,
+          3996774,
+          3996774
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 53426
+        },
+        {
+          "url": "/shijing.js",
+          "status": 200,
+          "bytes": 2401147
+        },
+        {
+          "url": "/assets/fonts/NotoSerifSC-subset.woff2",
+          "status": 200,
+          "bytes": 1498143
+        },
+        {
+          "url": "/assets/scenes/resp/realm-v3-960.jpg",
+          "status": 200,
+          "bytes": 44058
+        }
+      ]
+    }
+  }
+}

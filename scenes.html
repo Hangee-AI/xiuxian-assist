@@ -7,6 +7,7 @@
 <!-- W7-D5 标注段（碰热文件）：本页只新增破境演出样式段与闪白开关样式；未改路由/存档 key。 -->
 <!-- W7-D6 标注段（碰热文件）：本页只新增面板内后山引导的按钮样式 .hour-tip-acts/.hour-tip-go；未改路由/存档 key。 -->
 <!-- W7-B5 触碰标注：新增真实进度加载页 #lx-boot（山门主视觉 + 墨迹到站）；移除进场整屏黑幕 stageIn；场景切换改走 src/w7b5.js 的墨迹换景；路由与存档 key 未改。 -->
+<!-- W7-G4F 标注段（碰热文件）：仅扩首局引导/身份层触控命中区（命中区 44px、视觉尺寸不变）；未改路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -246,10 +247,15 @@
       .fr-name { display: flex; align-items: center; justify-content: center; gap: 9px;
         margin: 12px 0 0; font-size: 11.5px; letter-spacing: .14em;
         color: rgba(217, 211, 198, .52); }
-      .fr-name input { width: min(190px, 52vw); min-height: 40px; box-sizing: border-box;
-        padding: 7px 11px; font-family: inherit; font-size: 14px; letter-spacing: .08em;
-        color: #f0e0be; background: rgba(10, 12, 16, .52);
-        border: 1px solid rgba(232, 201, 138, .2); border-radius: 8px; }
+      /* W7-G4F：输入框命中区 44 高，视觉 40 高由 .fr-name-box 保持 */
+      .fr-name-box { position: relative; display: inline-flex; align-items: center;
+        justify-content: center; width: min(190px, 52vw); height: 40px; box-sizing: border-box;
+        background: rgba(10, 12, 16, .52); border: 1px solid rgba(232, 201, 138, .2);
+        border-radius: 8px; }
+      .fr-name input { width: calc(100% + 2px); height: 44px; min-height: 44px; margin: 0 -1px;
+        box-sizing: border-box; padding: 10px 12px; font-family: inherit; font-size: 14px;
+        letter-spacing: .08em; color: #f0e0be; background: transparent;
+        border: 0; border-radius: 8px; }
       .fr-name input::placeholder { color: rgba(217, 211, 198, .28); }
       .fr-go { min-height: 48px; margin-top: 18px; padding: 12px 34px; cursor: pointer;
         font-family: inherit; font-size: 15px; letter-spacing: .2em; color: #14181f;
@@ -390,6 +396,22 @@
         border-bottom: 1px dashed rgba(226,217,200,.18); pointer-events: none; }
       .realm-link:hover { color: #e8c98a; }
       .realm-link:hover::after { border-bottom-color: rgba(232,201,138,.5); }
+
+      /* W7-A7：测灵根面板的操作区固定在卡底（≤820 宽时结果卡可滚动，主按钮不再掉到首屏外）；
+         所有按钮至少 44px 触控高度。 */
+      .gate-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+      .gate-acts .btn { margin: 0; min-height: 44px; }
+      @media (max-width: 820px) {
+        #panel-root[data-pid="gate"] .panel { padding-bottom: 0; }
+        #panel-root[data-pid="gate"] .gate-acts {
+          position: sticky; bottom: 0; z-index: 3;
+          flex-direction: column; align-items: stretch;
+          margin: 12px -28px 0; padding: 14px 28px 16px;
+          background: rgba(8,11,17,.99);
+          box-shadow: 0 -12px 18px rgba(8,11,17,.95);
+        }
+        #panel-root[data-pid="gate"] .gate-acts .btn { width: 100%; }
+      }
 
       .spirit-card { position: relative; overflow: hidden; isolation: isolate;
         margin-top: 16px; padding: 16px 18px; border-radius: 10px;
@@ -4437,8 +4459,10 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       #hour-guide button { pointer-events: auto; }
       #hour-guide .hg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       #hour-guide .hg-kicker { font-size: 10.5px; letter-spacing: .2em; color: rgba(232, 201, 138, .82); }
+      /* W7-G4F：× 视觉 28×28，透明命中区 44×44（四边外扩 8px，布局占位不变） */
       #hour-guide .hg-x { border: 0; background: transparent; color: rgba(232, 201, 138, .7); cursor: pointer;
-        min-width: 28px; min-height: 28px; font-size: 16px; line-height: 1; padding: 0; }
+        width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: -8px;
+        font-size: 16px; line-height: 1; padding: 0; }
       #hour-guide .hg-x:hover { color: #ffe6a8; }
       #hour-guide .hg-text { margin-top: 3px; font-size: 12.5px; line-height: 1.72; letter-spacing: .03em;
         color: rgba(240, 232, 216, .92); }
@@ -4448,10 +4472,16 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         background: linear-gradient(180deg, #f3dcac, #ddba7c);
         box-shadow: 0 0 0 1px rgba(255, 236, 192, .35), 0 0 18px rgba(243, 220, 172, .28); }
       #hour-guide .hg-cta:hover { filter: brightness(1.06); }
-      #hour-guide .hg-ok { min-height: 36px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      /* W7-G4F：知道了吗：元素 44 高，::before 保持原 36 高描边，视觉不变 */
+      #hour-guide .hg-ok { position: relative; isolation: isolate;
+        min-height: 44px; margin: -4px 0; padding: 6px 14px; border-radius: 999px; cursor: pointer;
         font-family: inherit; font-size: 11.5px; letter-spacing: .1em; color: #e8c98a;
-        background: transparent; border: 1px solid rgba(232, 201, 138, .42); }
-      #hour-guide .hg-ok:hover { border-color: rgba(240, 214, 158, .85); color: #ffecc4; }
+        background: transparent; border: 1px solid transparent; }
+      #hour-guide .hg-ok::before { content: ""; position: absolute; left: -1px; right: -1px;
+        top: 3px; bottom: 3px; border: 1px solid rgba(232, 201, 138, .42);
+        border-radius: 999px; background: transparent; z-index: -1; pointer-events: none; }
+      #hour-guide .hg-ok:hover { border-color: transparent; color: #ffecc4; }
+      #hour-guide .hg-ok:hover::before { border-color: rgba(240, 214, 158, .85); }
       #hour-guide .hg-next-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       #hour-guide .hg-next-go { min-height: 40px; min-width: 64px; padding: 0 14px; border-radius: 999px;
         cursor: pointer; font-family: inherit; font-size: 12px; color: #14181f; border: 0;
@@ -4809,7 +4839,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
           <button type="button" data-fr-gender="女">少女</button>
         </div>
         <label class="fr-name" for="fr-name">名字
-          <input id="fr-name" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="留空则无名" />
+          <span class="fr-name-box"><input id="fr-name" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="留空则无名" /></span>
         </label>
         <button class="fr-go" id="first-run-go" type="button" disabled>启航·落第一笔</button>
         <details class="fr-more">

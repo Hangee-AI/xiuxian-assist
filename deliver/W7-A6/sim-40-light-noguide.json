@@ -1,0 +1,1401 @@
+{
+  "tool": "sim-first-hour.mjs",
+  "runs": 40,
+  "policy": "light",
+  "window": {
+    "from": 16,
+    "to": 22
+  },
+  "beats": {
+    "echo": {
+      "name": "回响/旧事",
+      "hit": 0,
+      "rate": 0,
+      "first": "—",
+      "median": null,
+      "guided": 0,
+      "natural": 0,
+      "fallback": 0,
+      "via": []
+    },
+    "reunion": {
+      "name": "人物重逢",
+      "hit": 1,
+      "rate": 2.5,
+      "first": "22–22",
+      "median": 22,
+      "guided": 0,
+      "natural": 1,
+      "fallback": 0,
+      "via": [
+        "e_charm_2"
+      ]
+    },
+    "ledger": {
+      "name": "账本选择",
+      "hit": 0,
+      "rate": 0,
+      "first": "—",
+      "median": null,
+      "guided": 0,
+      "natural": 0,
+      "fallback": 0,
+      "via": []
+    },
+    "trial": {
+      "name": "试炼/破境",
+      "hit": 40,
+      "rate": 100,
+      "first": "22–22",
+      "median": 22,
+      "guided": 0,
+      "natural": 40,
+      "fallback": 0,
+      "via": [
+        "dsl_due"
+      ]
+    },
+    "highlight": {
+      "name": "本世高光卡",
+      "hit": 0,
+      "rate": 0,
+      "first": "—",
+      "median": null,
+      "guided": 0,
+      "natural": 0,
+      "fallback": 0,
+      "via": []
+    }
+  },
+  "allHit": 0,
+  "avgGuideN": 0,
+  "maxGuideN": 0,
+  "fallbackReunion": 0,
+  "rows": [
+    {
+      "seed": 9001,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_ledger",
+        "19:w_pick",
+        "19:e_betray",
+        "20:wx_sword_1",
+        "20:e_grave",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:e_rob"
+      ]
+    },
+    {
+      "seed": 9138,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_fire",
+        "19:w_pick",
+        "19:e_zhenxiu",
+        "20:wx_sword_1",
+        "20:e_borrow",
+        "21:wx_sword_2",
+        "21:y_sweep",
+        "22:wx_sword_3",
+        "22:y_snow"
+      ]
+    },
+    {
+      "seed": 9275,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_rob",
+        "19:w_pick",
+        "19:e_bell",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_wager",
+        "22:wx_sword_3",
+        "22:e_crane"
+      ]
+    },
+    {
+      "seed": 9412,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_grave",
+        "19:w_pick",
+        "19:y_moon",
+        "20:wx_sword_1",
+        "20:e_charm",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:e_bell_seven"
+      ]
+    },
+    {
+      "seed": 9549,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_borrow",
+        "19:w_pick",
+        "19:y_cat",
+        "20:wx_sword_1",
+        "20:e_dream_snow",
+        "21:wx_sword_2",
+        "21:y_incense",
+        "22:wx_sword_3",
+        "22:y_oldman"
+      ]
+    },
+    {
+      "seed": 9686,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_door",
+        "19:w_pick",
+        "19:e_charm",
+        "20:wx_sword_1",
+        "20:e13_alc_broken_hoe",
+        "21:wx_sword_2",
+        "21:e_grave",
+        "22:wx_sword_3",
+        "22:e_purse"
+      ]
+    },
+    {
+      "seed": 9823,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_sword_night",
+        "19:w_pick",
+        "19:y_whittle",
+        "20:wx_sword_1",
+        "20:e_notice",
+        "21:wx_sword_2",
+        "21:e_child_road",
+        "22:wx_sword_3",
+        "22:y_shoe"
+      ]
+    },
+    {
+      "seed": 9960,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_rob",
+        "19:w_pick",
+        "19:e_dream_snow",
+        "20:wx_sword_1",
+        "20:y_moon",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:e_charm"
+      ]
+    },
+    {
+      "seed": 10097,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_crane",
+        "19:w_pick",
+        "19:y_chicken",
+        "20:wx_sword_1",
+        "20:y_stone",
+        "21:wx_sword_2",
+        "21:y_whittle",
+        "22:wx_sword_3",
+        "22:e_dream"
+      ]
+    },
+    {
+      "seed": 10234,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_fire",
+        "19:w_pick",
+        "19:e_cliff",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_charm",
+        "22:wx_sword_3",
+        "22:y_moon"
+      ]
+    },
+    {
+      "seed": 10371,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_rain",
+        "19:w_pick",
+        "19:y_moon",
+        "20:wx_sword_1",
+        "20:e_grave",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:e_dream"
+      ]
+    },
+    {
+      "seed": 10508,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_crane",
+        "19:w_pick",
+        "19:e_cliff",
+        "20:wx_sword_1",
+        "20:e_star",
+        "21:wx_sword_2",
+        "21:y_letter_home",
+        "22:wx_sword_3",
+        "22:y_oldman"
+      ]
+    },
+    {
+      "seed": 10645,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_shoe",
+        "19:w_pick",
+        "19:e_charm",
+        "20:wx_sword_1",
+        "20:e13_alc_broken_hoe",
+        "21:wx_sword_2",
+        "21:e_dog",
+        "22:wx_sword_3",
+        "22:e_crane"
+      ]
+    },
+    {
+      "seed": 10782,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_whittle",
+        "19:w_pick",
+        "19:e_dream",
+        "20:wx_sword_1",
+        "20:e_dream_snow",
+        "21:wx_sword_2",
+        "21:y_river",
+        "22:wx_sword_3",
+        "22:e_cliff"
+      ]
+    },
+    {
+      "seed": 10919,
+      "endYear": 23,
+      "hitN": 2,
+      "hit": {
+        "echo": null,
+        "reunion": {
+          "y": 22,
+          "via": "e_charm_2",
+          "guided": false,
+          "source": "natural"
+        },
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_charm",
+        "19:w_pick",
+        "19:e_betray",
+        "20:wx_sword_1",
+        "20:y_rain",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:e_charm_2"
+      ]
+    },
+    {
+      "seed": 11056,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_dream",
+        "19:w_pick",
+        "19:e_child_road",
+        "20:wx_sword_1",
+        "20:e_charm",
+        "21:wx_sword_2",
+        "21:y_snow",
+        "22:wx_sword_3",
+        "22:e_rob"
+      ]
+    },
+    {
+      "seed": 11193,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_garden",
+        "19:w_pick",
+        "19:y_chicken",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_rob",
+        "22:wx_sword_3",
+        "22:e_crane"
+      ]
+    },
+    {
+      "seed": 11330,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_wine",
+        "19:w_pick",
+        "19:e_rob",
+        "20:wx_sword_1",
+        "20:e_cliff",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:y_moon"
+      ]
+    },
+    {
+      "seed": 11467,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_fire",
+        "19:w_pick",
+        "19:e_grave",
+        "20:wx_sword_1",
+        "20:e_charm",
+        "21:wx_sword_2",
+        "21:e_dream_snow",
+        "22:wx_sword_3",
+        "22:e_wh_yak"
+      ]
+    },
+    {
+      "seed": 11604,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_cliff",
+        "19:w_pick",
+        "19:y_snow",
+        "20:wx_sword_1",
+        "20:e13_alc_broken_hoe",
+        "21:wx_sword_2",
+        "21:e_purse",
+        "22:wx_sword_3",
+        "22:e_nameless"
+      ]
+    },
+    {
+      "seed": 11741,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_cliff",
+        "19:w_pick",
+        "19:y_noodle",
+        "20:wx_sword_1",
+        "20:e_zhenxiu",
+        "21:wx_sword_2",
+        "21:y_river",
+        "22:wx_sword_3",
+        "22:y_shoe"
+      ]
+    },
+    {
+      "seed": 11878,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_offer",
+        "19:w_pick",
+        "19:e_dog",
+        "20:wx_sword_1",
+        "20:y_whittle",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:y_sweep"
+      ]
+    },
+    {
+      "seed": 12015,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_porridge",
+        "19:w_pick",
+        "19:e_child_road",
+        "20:wx_sword_1",
+        "20:e_bt1",
+        "21:wx_sword_2",
+        "21:y_letter_home",
+        "22:wx_sword_3",
+        "22:e_burn"
+      ]
+    },
+    {
+      "seed": 12152,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_rob",
+        "19:w_pick",
+        "19:e_bell_seven",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_dog",
+        "22:wx_sword_3",
+        "22:y_stone"
+      ]
+    },
+    {
+      "seed": 12289,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_whittle",
+        "19:w_pick",
+        "19:e_grave",
+        "20:wx_sword_1",
+        "20:e_rob",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:e_pq1"
+      ]
+    },
+    {
+      "seed": 12426,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_rain",
+        "19:w_pick",
+        "19:e_grave",
+        "20:wx_sword_1",
+        "20:e_aunt_gate",
+        "21:wx_sword_2",
+        "21:e_cliff",
+        "22:wx_sword_3",
+        "22:y_whittle"
+      ]
+    },
+    {
+      "seed": 12563,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_grave",
+        "19:w_pick",
+        "19:e_rob",
+        "20:wx_sword_1",
+        "20:e13_alc_broken_hoe",
+        "21:wx_sword_2",
+        "21:e_daoke",
+        "22:wx_sword_3",
+        "22:y_cat"
+      ]
+    },
+    {
+      "seed": 12700,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_cliff",
+        "19:w_pick",
+        "19:y_shoe",
+        "20:wx_sword_1",
+        "20:y_sweep",
+        "21:wx_sword_2",
+        "21:y_stone",
+        "22:wx_sword_3",
+        "22:e_charm"
+      ]
+    },
+    {
+      "seed": 12837,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_dream",
+        "19:w_pick",
+        "19:e_purse",
+        "20:wx_sword_1",
+        "20:y_rain",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:e_letter"
+      ]
+    },
+    {
+      "seed": 12974,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_shoe",
+        "19:w_pick",
+        "19:e_teach",
+        "20:wx_sword_1",
+        "20:y_river",
+        "21:wx_sword_2",
+        "21:e_dog",
+        "22:wx_sword_3",
+        "22:e_betray"
+      ]
+    },
+    {
+      "seed": 13111,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_moon",
+        "19:w_pick",
+        "19:e_wine",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_purse",
+        "22:wx_sword_3",
+        "22:e_charm"
+      ]
+    },
+    {
+      "seed": 13248,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_incense",
+        "19:w_pick",
+        "19:e_door",
+        "20:wx_sword_1",
+        "20:e_dog",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:e_betray"
+      ]
+    },
+    {
+      "seed": 13385,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_stone",
+        "19:w_pick",
+        "19:e_sis_sword",
+        "20:wx_sword_1",
+        "20:e_pq1",
+        "21:wx_sword_2",
+        "21:y_incense",
+        "22:wx_sword_3",
+        "22:e_garden"
+      ]
+    },
+    {
+      "seed": 13522,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_crane",
+        "19:w_pick",
+        "19:y_fire",
+        "20:wx_sword_1",
+        "20:e13_alc_broken_hoe",
+        "21:wx_sword_2",
+        "21:e_child_road",
+        "22:wx_sword_3",
+        "22:e_dream"
+      ]
+    },
+    {
+      "seed": 13659,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_purse",
+        "19:w_pick",
+        "19:e_luck",
+        "20:wx_sword_1",
+        "20:e_dog",
+        "21:wx_sword_2",
+        "21:y_frost",
+        "22:wx_sword_3",
+        "22:e_hc1"
+      ]
+    },
+    {
+      "seed": 13796,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_whisper",
+        "19:w_pick",
+        "19:e_garden",
+        "20:wx_sword_1",
+        "20:e_mo_ke",
+        "21:wx_sword_2",
+        "21:e13_sword_whetstone",
+        "22:wx_sword_3",
+        "22:y_snow"
+      ]
+    },
+    {
+      "seed": 13933,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_letter",
+        "19:w_pick",
+        "19:e_wine",
+        "20:wx_sword_1",
+        "20:e_borrow",
+        "21:wx_sword_2",
+        "21:e_hc1",
+        "22:wx_sword_3",
+        "22:e_accuse"
+      ]
+    },
+    {
+      "seed": 14070,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_shoe",
+        "19:w_pick",
+        "19:e_wine",
+        "20:wx_sword_1",
+        "20:e13_sword_whetstone",
+        "21:wx_sword_2",
+        "21:e_child_road",
+        "22:wx_sword_3",
+        "22:y_water"
+      ]
+    },
+    {
+      "seed": 14207,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:y_thunder",
+        "19:w_pick",
+        "19:e_fox",
+        "20:wx_sword_1",
+        "20:e_crane",
+        "21:wx_sword_2",
+        "21:e13_alc_broken_hoe",
+        "22:wx_sword_3",
+        "22:y_snow"
+      ]
+    },
+    {
+      "seed": 14344,
+      "endYear": 23,
+      "hitN": 1,
+      "hit": {
+        "echo": null,
+        "reunion": null,
+        "ledger": null,
+        "trial": {
+          "y": 22,
+          "via": "dsl_due",
+          "guided": false,
+          "source": "natural"
+        },
+        "highlight": null
+      },
+      "guideN": 0,
+      "fallbackReunion": false,
+      "cards": [
+        "16:o_pick",
+        "17:s01_gate",
+        "18:goal_pick",
+        "18:e_charm",
+        "19:w_pick",
+        "19:e_dog",
+        "20:wx_sword_1",
+        "20:e_hc1",
+        "21:wx_sword_2",
+        "21:e_pq1",
+        "22:wx_sword_3",
+        "22:y_seed"
+      ]
+    }
+  ]
+}

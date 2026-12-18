@@ -4,9 +4,17 @@
  * 周砚是跟你同年进山的那个人。他会老、会走在前面、也会死。
  * 他不在 PEOPLE 里——他是这一世才有的，所以单独一条线。
  */
-import {
-  ensure, addFavor, log, spend, gainMerit, addLingshi, ledgerAdd,
-} from './life.js';
+/* W7-K1：不再直接 import life.js（会与 life.js 形成循环依赖，分 chunk 后触发
+   RIVAL_CARDS 初始化顺序问题）；改由 life.js 注入 helper（同 data_way.js 的 bindWayHelpers 口径）。 */
+let _LIFE = null;
+export function bindChapterHelpers(h) { _LIFE = h; }
+const ensure = (...a) => _LIFE.ensure(...a);
+const addFavor = (...a) => _LIFE.addFavor(...a);
+const log = (...a) => _LIFE.log(...a);
+const spend = (...a) => _LIFE.spend(...a);
+const gainMerit = (...a) => _LIFE.gainMerit(...a);
+const addLingshi = (...a) => _LIFE.addLingshi(...a);
+const ledgerAdd = (...a) => _LIFE.ledgerAdd(...a);
 
 export const RIVAL_ID = 'zhouyan';
 

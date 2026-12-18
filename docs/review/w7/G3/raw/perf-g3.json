@@ -1,0 +1,689 @@
+{
+  "generatedAt": "2026-12-19T03:12:33+0800",
+  "base": "http://127.0.0.1:41079",
+  "browser": "/opt/google/chrome/chrome",
+  "method": "Playwright Chromium + local dist static server (no-store, cache disabled, fresh context per run); ready time via performance.now() injected at document start",
+  "viewports": [
+    "1440x900",
+    "1920x1080",
+    "390x844"
+  ],
+  "throttle_4g": {
+    "1440x900|title|raw": {
+      "runs": 3,
+      "interactive": {
+        "median": 647,
+        "min": 641,
+        "max": 854,
+        "raw": [
+          854,
+          647,
+          641
+        ]
+      },
+      "fcp": {
+        "median": 460,
+        "min": 452,
+        "max": 540,
+        "raw": [
+          460,
+          452,
+          540
+        ]
+      },
+      "dcl": {
+        "median": 643,
+        "min": 629,
+        "max": 822,
+        "raw": [
+          822,
+          643,
+          629
+        ]
+      },
+      "load": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "raw": [
+          0,
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "median": 7,
+        "min": 7,
+        "max": 7,
+        "raw": [
+          7,
+          7,
+          7
+        ]
+      },
+      "bytes": {
+        "median": 223021,
+        "min": 223021,
+        "max": 386916,
+        "raw": [
+          386916,
+          223021,
+          223021
+        ]
+      },
+      "wallMs": {
+        "median": 789,
+        "min": 768,
+        "max": 1012,
+        "raw": [
+          1012,
+          789,
+          768
+        ]
+      },
+      "failed": 3,
+      "errors": [
+        "404 http://127.0.0.1:41079/assets/video/intro-a-poster.jpg",
+        "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "1440x900|title|gzip": {
+      "runs": 3,
+      "interactive": {
+        "median": 253,
+        "min": 252,
+        "max": 272,
+        "raw": [
+          272,
+          252,
+          253
+        ]
+      },
+      "fcp": {
+        "median": 176,
+        "min": 168,
+        "max": 180,
+        "raw": [
+          168,
+          180,
+          176
+        ]
+      },
+      "dcl": {
+        "median": 251,
+        "min": 251,
+        "max": 260,
+        "raw": [
+          260,
+          251,
+          251
+        ]
+      },
+      "load": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "raw": [
+          0,
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "median": 7,
+        "min": 7,
+        "max": 7,
+        "raw": [
+          7,
+          7,
+          7
+        ]
+      },
+      "bytes": {
+        "median": 53740,
+        "min": 53740,
+        "max": 96354,
+        "raw": [
+          96354,
+          53740,
+          53740
+        ]
+      },
+      "wallMs": {
+        "median": 394,
+        "min": 380,
+        "max": 404,
+        "raw": [
+          404,
+          394,
+          380
+        ]
+      },
+      "failed": 3,
+      "errors": [
+        "404 http://127.0.0.1:36777/assets/video/intro-a-poster.jpg",
+        "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "1440x900|scenes|raw": {
+      "runs": 3,
+      "interactive": {
+        "median": 6225,
+        "min": 6213,
+        "max": 6237,
+        "raw": [
+          6213,
+          6225,
+          6237
+        ]
+      },
+      "fcp": {
+        "median": 708,
+        "min": 704,
+        "max": 708,
+        "raw": [
+          704,
+          708,
+          708
+        ]
+      },
+      "dcl": {
+        "median": 6199,
+        "min": 6186,
+        "max": 6213,
+        "raw": [
+          6186,
+          6199,
+          6213
+        ]
+      },
+      "load": {
+        "median": 6225,
+        "min": 6213,
+        "max": 6238,
+        "raw": [
+          6213,
+          6225,
+          6238
+        ]
+      },
+      "requests": {
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "raw": [
+          8,
+          8,
+          8
+        ]
+      },
+      "bytes": {
+        "median": 3178933,
+        "min": 3178933,
+        "max": 3178933,
+        "raw": [
+          3178933,
+          3178933,
+          3178933
+        ]
+      },
+      "wallMs": {
+        "median": 6389,
+        "min": 6385,
+        "max": 6398,
+        "raw": [
+          6389,
+          6385,
+          6398
+        ]
+      },
+      "failed": 0,
+      "errors": []
+    },
+    "1440x900|scenes|gzip": {
+      "runs": 3,
+      "interactive": {
+        "median": 2213,
+        "min": 2208,
+        "max": 2313,
+        "raw": [
+          2313,
+          2213,
+          2208
+        ]
+      },
+      "fcp": {
+        "median": 244,
+        "min": 244,
+        "max": 252,
+        "raw": [
+          252,
+          244,
+          244
+        ]
+      },
+      "dcl": {
+        "median": 2194,
+        "min": 2188,
+        "max": 2295,
+        "raw": [
+          2295,
+          2194,
+          2188
+        ]
+      },
+      "load": {
+        "median": 2213,
+        "min": 2209,
+        "max": 2313,
+        "raw": [
+          2313,
+          2213,
+          2209
+        ]
+      },
+      "requests": {
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "raw": [
+          8,
+          8,
+          8
+        ]
+      },
+      "bytes": {
+        "median": 1085250,
+        "min": 1085250,
+        "max": 1085250,
+        "raw": [
+          1085250,
+          1085250,
+          1085250
+        ]
+      },
+      "wallMs": {
+        "median": 2344,
+        "min": 2340,
+        "max": 2467,
+        "raw": [
+          2467,
+          2344,
+          2340
+        ]
+      },
+      "failed": 0,
+      "errors": []
+    }
+  },
+  "event_switch": {
+    "1440x900": {
+      "normal": {
+        "runs": 4,
+        "samples": [
+          {
+            "buildSyncMs": 19.5,
+            "resultRenderMs": 226.1,
+            "nextCardMs": 495,
+            "inkEndMs": 1337.3,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 6,
+            "resultRenderMs": 9.7,
+            "nextCardMs": 496.4,
+            "inkEndMs": 1388.7,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 7,
+            "resultRenderMs": 10.1,
+            "nextCardMs": 505.5,
+            "inkEndMs": 1358.8,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 6.9,
+            "resultRenderMs": 10.1,
+            "nextCardMs": 515.8,
+            "inkEndMs": 1348.9,
+            "inkSeen": true
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 7.0,
+          "resultRenderMs": 10.1,
+          "nextCardMs": 500.9,
+          "inkEndMs": 1353.8
+        }
+      },
+      "reduceMotion": {
+        "runs": 2,
+        "samples": [
+          {
+            "buildSyncMs": 14.1,
+            "resultRenderMs": 33.1,
+            "nextCardMs": 480.1,
+            "inkEndMs": 480.3,
+            "inkSeen": false
+          },
+          {
+            "buildSyncMs": 5.4,
+            "resultRenderMs": 12.3,
+            "nextCardMs": 480.2,
+            "inkEndMs": 480.4,
+            "inkSeen": false
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 9.8,
+          "resultRenderMs": 22.7,
+          "nextCardMs": 480.1,
+          "inkEndMs": 480.4
+        }
+      }
+    },
+    "1920x1080": {
+      "normal": {
+        "runs": 4,
+        "samples": [
+          {
+            "buildSyncMs": 18.6,
+            "resultRenderMs": 34.8,
+            "nextCardMs": 506.2,
+            "inkEndMs": 1364.9,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 6.5,
+            "resultRenderMs": 26.9,
+            "nextCardMs": 527.4,
+            "inkEndMs": 1410.1,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 7.4,
+            "resultRenderMs": 10.1,
+            "nextCardMs": 480.9,
+            "inkEndMs": 1424.4,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 6.2,
+            "resultRenderMs": 10.4,
+            "nextCardMs": 572.3,
+            "inkEndMs": 1433,
+            "inkSeen": true
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 7.0,
+          "resultRenderMs": 18.6,
+          "nextCardMs": 516.8,
+          "inkEndMs": 1417.2
+        }
+      },
+      "reduceMotion": {
+        "runs": 2,
+        "samples": [
+          {
+            "buildSyncMs": 18.1,
+            "resultRenderMs": 35.3,
+            "nextCardMs": 480.2,
+            "inkEndMs": 480.3,
+            "inkSeen": false
+          },
+          {
+            "buildSyncMs": 5.3,
+            "resultRenderMs": 12.4,
+            "nextCardMs": 480,
+            "inkEndMs": 480.2,
+            "inkSeen": false
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 11.7,
+          "resultRenderMs": 23.8,
+          "nextCardMs": 480.1,
+          "inkEndMs": 480.2
+        }
+      }
+    },
+    "390x844": {
+      "normal": {
+        "runs": 4,
+        "samples": [
+          {
+            "buildSyncMs": 17,
+            "resultRenderMs": 32.9,
+            "nextCardMs": 496,
+            "inkEndMs": 1289.5,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 6.9,
+            "resultRenderMs": 10,
+            "nextCardMs": 484.9,
+            "inkEndMs": 1271.3,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 7.8,
+            "resultRenderMs": 11.1,
+            "nextCardMs": 485.1,
+            "inkEndMs": 1280.9,
+            "inkSeen": true
+          },
+          {
+            "buildSyncMs": 7.4,
+            "resultRenderMs": 11.3,
+            "nextCardMs": 495.7,
+            "inkEndMs": 1292.8,
+            "inkSeen": true
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 7.6,
+          "resultRenderMs": 11.2,
+          "nextCardMs": 490.4,
+          "inkEndMs": 1285.2
+        }
+      },
+      "reduceMotion": {
+        "runs": 2,
+        "samples": [
+          {
+            "buildSyncMs": 23.9,
+            "resultRenderMs": 37.6,
+            "nextCardMs": 487.8,
+            "inkEndMs": 487.9,
+            "inkSeen": false
+          },
+          {
+            "buildSyncMs": 9.1,
+            "resultRenderMs": 16.3,
+            "nextCardMs": 488.2,
+            "inkEndMs": 488.4,
+            "inkSeen": false
+          }
+        ],
+        "errors": [],
+        "medians": {
+          "buildSyncMs": 16.5,
+          "resultRenderMs": 27.0,
+          "nextCardMs": 488.0,
+          "inkEndMs": 488.1
+        }
+      }
+    }
+  },
+  "fps": {
+    "1440x900": {
+      "eventCard2d": {
+        "fps": 54.22,
+        "frames": 272,
+        "sec": 5.02,
+        "p99Ms": 50
+      },
+      "yujian3d": {
+        "fps": 0.23,
+        "frames": 2,
+        "sec": 8.88,
+        "p99Ms": null,
+        "canvas": "1440x900",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "fpsHud": 0.2,
+        "renderInfo": {
+          "calls": 439,
+          "triangles": 185266
+        }
+      },
+      "shijing3d": {
+        "fps": 0.22,
+        "frames": 2,
+        "sec": 9.05,
+        "p99Ms": null,
+        "canvas": "1440x900",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "1920x1080": {
+      "eventCard2d": {
+        "fps": 51.03,
+        "frames": 256,
+        "sec": 5.02,
+        "p99Ms": 66.7
+      }
+    },
+    "390x844": {
+      "eventCard2d": {
+        "fps": 60,
+        "frames": 301,
+        "sec": 5.02,
+        "p99Ms": 16.8
+      },
+      "yujian3d": {
+        "fps": 1.22,
+        "frames": 7,
+        "sec": 5.73,
+        "p99Ms": 850,
+        "canvas": "390x844",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "fpsHud": 1.3,
+        "renderInfo": {
+          "calls": 331,
+          "triangles": 180354
+        }
+      }
+    }
+  },
+  "memory": {
+    "1440x900": {
+      "title": {
+        "rssMb": 1030.1,
+        "pssMb": 668.8,
+        "procs": 11,
+        "jsHeapBytes": 1387504,
+        "jsHeapMb": 1.32,
+        "perfMemoryUsed": 1493750
+      },
+      "scenes_map": {
+        "rssMb": 1137.0,
+        "pssMb": 730.1,
+        "procs": 11,
+        "jsHeapBytes": 6107724,
+        "jsHeapMb": 5.82,
+        "perfMemoryUsed": 8023846
+      },
+      "yujian": {
+        "rssMb": 1202.0,
+        "pssMb": 817.8,
+        "procs": 11,
+        "jsHeapBytes": 10362272,
+        "jsHeapMb": 9.88,
+        "perfMemoryUsed": 21988404
+      },
+      "shijing": {
+        "rssMb": 1111.9,
+        "pssMb": 696.8,
+        "procs": 11,
+        "jsHeapBytes": 10011588,
+        "jsHeapMb": 9.55,
+        "perfMemoryUsed": 13371402
+      }
+    },
+    "1920x1080": {
+      "title": {
+        "rssMb": 1120.8,
+        "pssMb": 717.3,
+        "procs": 11,
+        "jsHeapBytes": 1387528,
+        "jsHeapMb": 1.32,
+        "perfMemoryUsed": 1493774
+      },
+      "scenes_map": {
+        "rssMb": 1201.3,
+        "pssMb": 760.8,
+        "procs": 11,
+        "jsHeapBytes": 6089908,
+        "jsHeapMb": 5.81,
+        "perfMemoryUsed": 8022654
+      },
+      "yujian": {
+        "rssMb": 1241.5,
+        "pssMb": 821.3,
+        "procs": 11,
+        "jsHeapBytes": 10385888,
+        "jsHeapMb": 9.9,
+        "perfMemoryUsed": 22065048
+      },
+      "shijing": {
+        "rssMb": 1070.3,
+        "pssMb": 729.8,
+        "procs": 11,
+        "jsHeapBytes": 10002656,
+        "jsHeapMb": 9.54,
+        "perfMemoryUsed": 13394182
+      }
+    },
+    "390x844": {
+      "title": {
+        "rssMb": 853.2,
+        "pssMb": 576.4,
+        "procs": 11,
+        "jsHeapBytes": 1387476,
+        "jsHeapMb": 1.32,
+        "perfMemoryUsed": 1493722
+      },
+      "scenes_map": {
+        "rssMb": 883.1,
+        "pssMb": 567.0,
+        "procs": 11,
+        "jsHeapBytes": 6221128,
+        "jsHeapMb": 5.93,
+        "perfMemoryUsed": 8136052
+      },
+      "yujian": {
+        "rssMb": 1044.7,
+        "pssMb": 708.8,
+        "procs": 11,
+        "jsHeapBytes": 9860920,
+        "jsHeapMb": 9.4,
+        "perfMemoryUsed": 21495876
+      },
+      "shijing": {
+        "rssMb": 1006.7,
+        "pssMb": 664.0,
+        "procs": 11,
+        "jsHeapBytes": 9519828,
+        "jsHeapMb": 9.08,
+        "perfMemoryUsed": 12852266
+      }
+    }
+  }
+}

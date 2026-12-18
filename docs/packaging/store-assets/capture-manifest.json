@@ -1,6 +1,6 @@
 {
   "task": "W6-12",
-  "version": "v0.4.0",
+  "version": "v1.0.0-rc.1",
   "base": "https://xiuxian1-a10.pages.dev",
   "generated_at": "2026-12-18T10:54:00+08:00",
   "live_fingerprint": {
@@ -19,28 +19,28 @@
       "id": "S01",
       "slug": "title",
       "caption": "十六岁上山，一世的账本",
-      "viewport": "1440",
-      "width": 1440,
-      "height": 900,
-      "file": "p20-s01-title-v0.4.0-1440x900.png",
-      "path": "docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png",
-      "bytes": 939049,
-      "sha256": "95a9739a7baf07a704b46dbb97ee8eeb74c4573729bc70032862f3d89ee62d87",
-      "version": "v0.4.0",
-      "source_url": "https://xiuxian1-a10.pages.dev/index.html",
+      "viewport": "1920",
+      "width": 1920,
+      "height": 1080,
+      "file": "p20-s01-title-v1.0.0-rc.1-1920x1080.png",
+      "path": "docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png",
+      "bytes": 1286902,
+      "sha256": "279805d7c9888c530c222a5a89837589976ffc5951b8e384b3401980048b1a0d",
+      "version": "v1.0.0-rc.1",
+      "source_url": "http://127.0.0.1:8765/index.html",
       "page": "标题页（index.html）",
       "state": "none",
-      "repro_path": "https://xiuxian1-a10.pages.dev/index.html → 写入演示存档 none → 关闭目标/首小时提示 → 截图",
+      "repro_path": "本地 1.0.0-rc.1 构建 dist/index.html → 空存档 → 关闭目标/首小时提示 → 截图",
       "console_errors": 0,
       "warnings": [],
-      "captured_at": "2026-12-18T10:44:38+08:00",
+      "captured_at": "2026-12-19T03:43:56+08:00",
       "live_fingerprint": {
-        "base": "https://xiuxian1-a10.pages.dev",
-        "entry_js": "index-CKLlvKrh.js",
+        "base": "http://127.0.0.1:8765 (local dist)",
+        "entry_js": "index-jr-ZK16H.js",
         "entry_css": "index-C8bpnKBU.css",
-        "scenes_js_sha1": "2a5b840b2e0f9f3240cf648008ffe8bf1e53bf59",
-        "entry_js_has_0.4.0": true,
-        "title_version_v0.4.0": true
+        "package_version": "1.0.0-rc.1",
+        "title_version": "v1.0.0-rc.1",
+        "note": "W7-V1 本地 1.0.0-rc.1 构建重拍；线上尚未部署"
       }
     },
     {
@@ -50,25 +50,25 @@
       "viewport": "390",
       "width": 390,
       "height": 844,
-      "file": "p20-s01-title-v0.4.0-390x844.png",
-      "path": "docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png",
-      "bytes": 233924,
-      "sha256": "77f363d3ffbce541ead0178bebc881c38da657aca6f491db4660f3a374c5bb1d",
-      "version": "v0.4.0",
-      "source_url": "https://xiuxian1-a10.pages.dev/index.html",
+      "file": "p20-s01-title-v1.0.0-rc.1-390x844.png",
+      "path": "docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-390x844.png",
+      "bytes": 280243,
+      "sha256": "052c47902d82a1ab2356b9c4f8ac990868fbad294d1a29c25a365326f6ba8e47",
+      "version": "v1.0.0-rc.1",
+      "source_url": "http://127.0.0.1:8765/index.html",
       "page": "标题页（index.html）",
       "state": "none",
-      "repro_path": "https://xiuxian1-a10.pages.dev/index.html → 写入演示存档 none → 关闭目标/首小时提示 → 截图",
+      "repro_path": "本地 1.0.0-rc.1 构建 dist/index.html → 空存档 → 关闭目标/首小时提示 → 截图",
       "console_errors": 0,
       "warnings": [],
-      "captured_at": "2026-12-18T10:44:45+08:00",
+      "captured_at": "2026-12-19T03:44:19+08:00",
       "live_fingerprint": {
-        "base": "https://xiuxian1-a10.pages.dev",
-        "entry_js": "index-CKLlvKrh.js",
+        "base": "http://127.0.0.1:8765 (local dist)",
+        "entry_js": "index-jr-ZK16H.js",
         "entry_css": "index-C8bpnKBU.css",
-        "scenes_js_sha1": "2a5b840b2e0f9f3240cf648008ffe8bf1e53bf59",
-        "entry_js_has_0.4.0": true,
-        "title_version_v0.4.0": true
+        "package_version": "1.0.0-rc.1",
+        "title_version": "v1.0.0-rc.1",
+        "note": "W7-V1 本地 1.0.0-rc.1 构建重拍；线上尚未部署"
       }
     },
     {
@@ -815,5 +815,18 @@
         "title_version_v0.4.0": true
       }
     }
-  ]
+  ],
+  "legacy_version": "v0.4.0",
+  "version_scope": "S01 标题页已按 W7-V1 本地 1.0.0-rc.1 构建重拍（1920×1080 / 390×844）；其余 26 张为 W6-12 线上 v0.4.0 实机，保留待 lead 决定是否在 1.0 合流后统一重拍。",
+  "updated_at": "2026-12-19T03:44:19+08:00",
+  "w7_v1": {
+    "task": "W7-V1",
+    "s01_version": "v1.0.0-rc.1",
+    "s01_base": "http://127.0.0.1:8765 (local dist built from deliver/W7-V1)",
+    "s01_files": [
+      "p20-s01-title-v1.0.0-rc.1-1920x1080.png",
+      "p20-s01-title-v1.0.0-rc.1-390x844.png"
+    ],
+    "note": "S01 由空存档本地构建重拍；页面页脚、说明、设置均显示 v1.0.0-rc.1。"
+  }
 }

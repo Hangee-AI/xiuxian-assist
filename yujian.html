@@ -1,5 +1,6 @@
 <!doctype html>
 <!-- W7-B5 触碰标注：云游加载页 #loading 升级为 B1 云游主视觉 + 真实进度条（world 分阶段/字体/主视觉/首帧），支持轻量版；路由与存档 key 未改。 -->
+<!-- W7-J00 触碰标注：新增三机位模式（山门/剑冢/后山）——机位条/色调叠加层/顶栏「机位」入口；不改路由与存档 key。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -37,6 +38,70 @@
     background: linear-gradient(to top, rgba(4,7,11,.9) 0%, rgba(4,7,11,.5) 40%, rgba(4,7,11,0) 100%); }
   #vignette { position: fixed; inset: 0; z-index: 5; pointer-events: none;
     background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(3,5,8,.34) 84%, rgba(3,5,8,.58) 100%); }
+
+  /* ---------------- W7-J00 三机位：色调叠加 + 机位条 ---------------- */
+  #shot-grade { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    transition: opacity .55s ease; }
+  body.shot-on #shot-grade { opacity: 1; }
+  body[data-shot="gate"] #shot-grade {
+    background:
+      radial-gradient(58% 52% at 78% 18%, rgba(255,203,130,.20), rgba(255,203,130,0) 66%),
+      radial-gradient(54% 56% at 12% 82%, rgba(18,66,80,.28), rgba(18,66,80,0) 72%),
+      linear-gradient(180deg, rgba(5,12,18,.12), rgba(5,10,14,.22));
+  }
+  body[data-shot="sword"] #shot-grade {
+    background:
+      radial-gradient(58% 54% at 22% 20%, rgba(118,196,226,.20), rgba(118,196,226,0) 68%),
+      radial-gradient(50% 52% at 82% 74%, rgba(255,160,92,.14), rgba(255,160,92,0) 70%),
+      linear-gradient(180deg, rgba(5,11,18,.16), rgba(4,9,14,.26));
+  }
+  body[data-shot="backhill"] #shot-grade {
+    background:
+      radial-gradient(58% 56% at 16% 34%, rgba(26,118,128,.24), rgba(26,118,128,0) 70%),
+      radial-gradient(56% 54% at 54% 72%, rgba(255,168,88,.17), rgba(255,168,88,0) 70%),
+      linear-gradient(180deg, rgba(3,10,16,.16), rgba(3,8,12,.30));
+  }
+  body.shot-on #top, body.shot-on #bottom, body.shot-on #touch-pad, body.shot-on #prompt,
+  body.shot-on #toast, body.shot-on #card, body.shot-on #scrim-top, body.shot-on #scrim-bottom,
+  body.shot-on #vignette { display: none !important; }
+  #shot-ui { position: fixed; inset: 0; z-index: 36; pointer-events: none; display: none; }
+  body.shot-on #shot-ui { display: block; }
+  body.shot-clean #shot-ui { display: none !important; }
+  .shot-cap { position: absolute; left: clamp(20px, 4vw, 46px); bottom: clamp(26px, 5vh, 52px);
+    max-width: min(520px, 82vw); pointer-events: none;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 42px rgba(0,0,0,.55); }
+  .shot-kicker { font-size: 11px; letter-spacing: .42em; color: rgba(240,215,154,.9); text-indent: .42em; }
+  .shot-title { margin-top: 10px; font-size: clamp(28px, 3.6vw, 46px); font-weight: 600; letter-spacing: .18em;
+    color: #fbf1d8; text-indent: .18em; line-height: 1.08; }
+  .shot-sub { margin-top: 10px; font-size: clamp(11.5px, 1.2vw, 14px); letter-spacing: .16em; color: rgba(236,225,204,.86); line-height: 1.8; }
+  .shot-rail { position: absolute; right: clamp(18px, 3vw, 40px); bottom: clamp(22px, 4vh, 42px);
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+  .shot-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; min-width: 44px; padding: 8px 13px; border-radius: 5px; cursor: pointer;
+    background: rgba(8,12,18,.66); border: 1px solid rgba(201,168,106,.42); color: #e9dcc0;
+    font-size: 12px; letter-spacing: .12em; line-height: 1;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .shot-btn:hover { border-color: rgba(240,215,154,.82); color: #fff6e0; }
+  .shot-btn.on { border-color: rgba(240,215,154,.92); color: #fff3d6; background: rgba(201,168,106,.2);
+    box-shadow: 0 0 18px rgba(201,168,106,.16); }
+  .shot-btn .shot-n { font-size: 10px; color: var(--gold); letter-spacing: .04em; }
+  .shot-exit { border-color: rgba(201,168,106,.28); color: #cfc4a9; }
+  @media (max-width: 760px) {
+    .shot-cap { left: 14px; right: 14px; bottom: 118px; max-width: none; }
+    .shot-title { font-size: clamp(24px, 7.6vw, 34px); letter-spacing: .12em; text-indent: .12em; }
+    .shot-kicker { font-size: 10px; letter-spacing: .28em; text-indent: .28em; }
+    .shot-sub { font-size: 11.5px; letter-spacing: .08em; }
+    .shot-rail { left: 10px; right: 10px; bottom: 14px; justify-content: center; gap: 5px; }
+    .shot-btn { padding: 7px 9px; font-size: 11.5px; letter-spacing: .06em; gap: 3px; }
+    .shot-btn .shot-n { display: none; }
+  }
+  @media (max-height: 620px) and (min-width: 761px) {
+    .shot-cap { bottom: 20px; }
+    .shot-rail { bottom: 18px; }
+  }
 
   /* ---------------- 顶栏 ---------------- */
   #top {
@@ -556,6 +621,7 @@
 <div id="scrim-top"></div>
 <div id="scrim-bottom"></div>
 <div id="vignette"></div>
+<div id="shot-grade" aria-hidden="true"></div>
 
 <header id="top">
   <div class="brand">
@@ -574,6 +640,7 @@
       <span>破</span><b id="hud-broken">0</b>
     </div>
     <nav class="top-actions" aria-label="页面操作">
+      <button class="tbtn" id="btn-shot" type="button">机位 <span class="tb-n">P</span></button>
       <button class="tbtn" id="btn-journal" type="button">见闻册 <span class="tb-n">J</span></button>
       <button class="tbtn" id="btn-audio" type="button">音效 <span class="tb-n" id="audio-txt">开</span></button>
       <a class="tbtn" id="btn-map" href="./scenes.html?scene=map" title="回舆图">回舆图</a>
@@ -623,7 +690,7 @@
     <span class="hint-d">
       <span class="hk">W/S</span>前行·减速 <span class="hk">A/D</span>转向 <span class="hk">Shift</span>风雷冲刺
       <span class="hk">Space/C</span>升降 <span class="hk">拖动</span>转头 <span class="hk">1-5</span>术法
-      <span class="hk">左键</span>九剑 <span class="hk">右键</span>斩空诀 <span class="hk">E</span>交互 <span class="hk">J</span>见闻册 <span class="hk">V</span>第一人称
+      <span class="hk">左键</span>九剑 <span class="hk">右键</span>斩空诀 <span class="hk">E</span>交互 <span class="hk">J</span>见闻册 <span class="hk">V</span>第一人称 <span class="hk">P</span>机位
     </span>
     <span class="hint-m">左下按钮前进/转向/升降/冲刺 · 拖动转头 · 点下方技能 · 靠近光点/落点后点提示</span>
   </div>
@@ -650,7 +717,7 @@
 
 <div id="cg-fade"></div>
 <div id="cg" role="dialog" aria-modal="true" aria-label="后山秘境入场">
-  <div class="cg-art"><img id="cg-img" src="./assets/scenes/resp/realm-v3-960.jpg" alt="" /></div>
+  <div class="cg-art"><img id="cg-img" src="./assets/scenes/resp/realm-v3-960.webp" alt="" /></div>
   <div class="cg-veil"></div>
   <div class="cg-text">
     <div class="cg-kicker">灵墟 · 后山</div>
@@ -688,6 +755,19 @@
   </div>
 </div>
 
+<div id="shot-ui" aria-label="云游机位">
+  <div class="shot-cap">
+    <div class="shot-kicker" id="shot-kicker">机位 01 / 03 · 山门</div>
+    <div class="shot-title" id="shot-title">山门 · 云阶</div>
+    <div class="shot-sub" id="shot-sub">石阶自云里下来，人自石阶上进去。</div>
+  </div>
+  <div class="shot-rail" role="group" aria-label="选择机位">
+    <button class="shot-btn" type="button" data-shot="gate" aria-pressed="false"><span class="shot-n">壹</span>山门</button>
+    <button class="shot-btn" type="button" data-shot="sword" aria-pressed="false"><span class="shot-n">贰</span>剑冢</button>
+    <button class="shot-btn" type="button" data-shot="backhill" aria-pressed="false"><span class="shot-n">叁</span>后山</button>
+    <button class="shot-btn shot-exit" type="button" id="btn-shot-exit">退出机位 <span class="shot-n">P</span></button>
+  </div>
+
 <div id="loading" role="status" aria-live="polite" aria-label="正在进入云游">
   <div class="ld-art" aria-hidden="true">
     <picture>
@@ -711,6 +791,9 @@
     <div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>
   </div>
 </div>
+
+</div>
+
 <script>
   /* W7-B5：弱网 / 低画质 / 减少动效 → 第一帧前切轻量版，不下载云游主视觉。 */
   (function () {

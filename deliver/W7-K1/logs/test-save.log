@@ -1,0 +1,17 @@
+PASS A1 坏数据 migrateSave 返回 null
+PASS A2 跨版本：v1 升到 v2，v99 保留
+PASS A3 缺 life 但有 spirit 仍算可读；life 不是对象则拒绝
+PASS A4 导入 JSON：BOM/坏 JSON/缺字段
+PASS A5 自动备份上限 3 份，新的在前
+PASS A6 坏主档 + 有效备份：自动恢复、留底、未知字段不丢
+PASS A7 没有备份时从槽位恢复
+PASS A8 坏档且无可恢复：主键移除、留底、返回 corrupt
+PASS A9 配额满：先清自动备份再写主档
+PASS A10 配额仍不够：返回失败，旧主档不被破坏
+PASS A11 导出后再导入：年岁与未知字段保留
+PASS A12 外部写入同步：flushSaveFromDisk 只补版本，不吞外部数据
+PASS A13 槽位清洗：最多 9 个，坏项变空，合法项保留
+PASS A14 单份存档超过备份上限时只留 1 份，不无限长
+PASS A15 损坏留底可清掉；备份可单删
+
+===== 15 PASS / 0 FAIL =====

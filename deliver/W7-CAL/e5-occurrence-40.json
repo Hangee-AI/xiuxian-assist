@@ -1,0 +1,464 @@
+{
+  "runs": 40,
+  "totalCards": 48,
+  "openers": 12,
+  "returns": 24,
+  "nameScenes": 12,
+  "livesWithAny": 40,
+  "livesWithAnyPct": 100,
+  "coverage": 48,
+  "coveragePct": 100,
+  "meanCardPct": 84.3,
+  "perLifeMedian": 41,
+  "perLifeMax": 45,
+  "cardsOver80": 31,
+  "cardsOver60": 43,
+  "personRows": [
+    {
+      "person": "shen",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 35,
+      "livesWithAnyPct": 87.5,
+      "openerPct": 87.5,
+      "namePct": 87.5,
+      "return1Pct": 87.5,
+      "return2Pct": 87.5,
+      "metPct": 100,
+      "allFourPct": 87.5
+    },
+    {
+      "person": "qingwu",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 35,
+      "livesWithAnyPct": 87.5,
+      "openerPct": 87.5,
+      "namePct": 75,
+      "return1Pct": 87.5,
+      "return2Pct": 87.5,
+      "metPct": 100,
+      "allFourPct": 75
+    },
+    {
+      "person": "baitang",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 39,
+      "livesWithAnyPct": 97.5,
+      "openerPct": 95,
+      "namePct": 97.5,
+      "return1Pct": 95,
+      "return2Pct": 95,
+      "metPct": 100,
+      "allFourPct": 95
+    },
+    {
+      "person": "xiao",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 40,
+      "livesWithAnyPct": 100,
+      "openerPct": 100,
+      "namePct": 85,
+      "return1Pct": 100,
+      "return2Pct": 100,
+      "metPct": 100,
+      "allFourPct": 85
+    },
+    {
+      "person": "peiqi",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 37,
+      "livesWithAnyPct": 92.5,
+      "openerPct": 92.5,
+      "namePct": 87.5,
+      "return1Pct": 92.5,
+      "return2Pct": 92.5,
+      "metPct": 100,
+      "allFourPct": 87.5
+    },
+    {
+      "person": "zhouyan",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 40,
+      "livesWithAnyPct": 100,
+      "openerPct": 100,
+      "namePct": 47.5,
+      "return1Pct": 100,
+      "return2Pct": 100,
+      "metPct": 100,
+      "allFourPct": 47.5
+    },
+    {
+      "person": "zhao",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 40,
+      "livesWithAnyPct": 100,
+      "openerPct": 100,
+      "namePct": 100,
+      "return1Pct": 100,
+      "return2Pct": 100,
+      "metPct": 100,
+      "allFourPct": 100
+    },
+    {
+      "person": "jiangyi",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 34,
+      "livesWithAnyPct": 85,
+      "openerPct": 60,
+      "namePct": 85,
+      "return1Pct": 57.5,
+      "return2Pct": 57.5,
+      "metPct": 97.5,
+      "allFourPct": 57.5
+    },
+    {
+      "person": "swordmaid",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 31,
+      "livesWithAnyPct": 77.5,
+      "openerPct": 77.5,
+      "namePct": 77.5,
+      "return1Pct": 77.5,
+      "return2Pct": 75,
+      "metPct": 100,
+      "allFourPct": 75
+    },
+    {
+      "person": "lib_clerk",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 30,
+      "livesWithAnyPct": 75,
+      "openerPct": 75,
+      "namePct": 67.5,
+      "return1Pct": 75,
+      "return2Pct": 70,
+      "metPct": 100,
+      "allFourPct": 67.5
+    },
+    {
+      "person": "zongzhu",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 28,
+      "livesWithAnyPct": 70,
+      "openerPct": 60,
+      "namePct": 70,
+      "return1Pct": 57.5,
+      "return2Pct": 52.5,
+      "metPct": 97.5,
+      "allFourPct": 52.5
+    },
+    {
+      "person": "herb_keeper",
+      "cards": 4,
+      "cardsSeen": 4,
+      "livesWithAnyCard": 40,
+      "livesWithAnyPct": 100,
+      "openerPct": 100,
+      "namePct": 85,
+      "return1Pct": 100,
+      "return2Pct": 100,
+      "metPct": 100,
+      "allFourPct": 85
+    }
+  ],
+  "rows": [
+    {
+      "key": "lg_e5shen_open",
+      "person": "shen",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "lg_e5qingwu_open",
+      "person": "qingwu",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "lg_e5baitang_open",
+      "person": "baitang",
+      "n": 38,
+      "pct": 95
+    },
+    {
+      "key": "lg_e5xiao_open",
+      "person": "xiao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "lg_e5peiqi_open",
+      "person": "peiqi",
+      "n": 37,
+      "pct": 92.5
+    },
+    {
+      "key": "lg_e5zhouyan_open",
+      "person": "zhouyan",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "lg_e5zhao_open",
+      "person": "zhao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "lg_e5jiangyi_open",
+      "person": "jiangyi",
+      "n": 24,
+      "pct": 60
+    },
+    {
+      "key": "lg_e5swordmaid_open",
+      "person": "swordmaid",
+      "n": 31,
+      "pct": 77.5
+    },
+    {
+      "key": "lg_e5libclerk_open",
+      "person": "lib_clerk",
+      "n": 30,
+      "pct": 75
+    },
+    {
+      "key": "lg_e5zongzhu_open",
+      "person": "zongzhu",
+      "n": 24,
+      "pct": 60
+    },
+    {
+      "key": "lg_e5jiangheng_open",
+      "person": "herb_keeper",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5shen#1",
+      "person": "shen",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "e5shen#2",
+      "person": "shen",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "e5qingwu#1",
+      "person": "qingwu",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "e5qingwu#2",
+      "person": "qingwu",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "e5baitang#1",
+      "person": "baitang",
+      "n": 38,
+      "pct": 95
+    },
+    {
+      "key": "e5baitang#2",
+      "person": "baitang",
+      "n": 38,
+      "pct": 95
+    },
+    {
+      "key": "e5xiao#1",
+      "person": "xiao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5xiao#2",
+      "person": "xiao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5peiqi#1",
+      "person": "peiqi",
+      "n": 37,
+      "pct": 92.5
+    },
+    {
+      "key": "e5peiqi#2",
+      "person": "peiqi",
+      "n": 37,
+      "pct": 92.5
+    },
+    {
+      "key": "e5zhouyan#1",
+      "person": "zhouyan",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5zhouyan#2",
+      "person": "zhouyan",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5zhao#1",
+      "person": "zhao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5zhao#2",
+      "person": "zhao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5jiangyi#1",
+      "person": "jiangyi",
+      "n": 23,
+      "pct": 57.5
+    },
+    {
+      "key": "e5jiangyi#2",
+      "person": "jiangyi",
+      "n": 23,
+      "pct": 57.5
+    },
+    {
+      "key": "e5swordmaid#1",
+      "person": "swordmaid",
+      "n": 31,
+      "pct": 77.5
+    },
+    {
+      "key": "e5swordmaid#2",
+      "person": "swordmaid",
+      "n": 30,
+      "pct": 75
+    },
+    {
+      "key": "e5libclerk#1",
+      "person": "lib_clerk",
+      "n": 30,
+      "pct": 75
+    },
+    {
+      "key": "e5libclerk#2",
+      "person": "lib_clerk",
+      "n": 28,
+      "pct": 70
+    },
+    {
+      "key": "e5zongzhu#1",
+      "person": "zongzhu",
+      "n": 23,
+      "pct": 57.5
+    },
+    {
+      "key": "e5zongzhu#2",
+      "person": "zongzhu",
+      "n": 21,
+      "pct": 52.5
+    },
+    {
+      "key": "e5jiangheng#1",
+      "person": "herb_keeper",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "e5jiangheng#2",
+      "person": "herb_keeper",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "w75_shen",
+      "person": "shen",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "w75_qingwu",
+      "person": "qingwu",
+      "n": 30,
+      "pct": 75
+    },
+    {
+      "key": "w75_baitang",
+      "person": "baitang",
+      "n": 39,
+      "pct": 97.5
+    },
+    {
+      "key": "w75_xiao",
+      "person": "xiao",
+      "n": 34,
+      "pct": 85
+    },
+    {
+      "key": "w75_peiqi",
+      "person": "peiqi",
+      "n": 35,
+      "pct": 87.5
+    },
+    {
+      "key": "w75_zhouyan",
+      "person": "zhouyan",
+      "n": 19,
+      "pct": 47.5
+    },
+    {
+      "key": "w75_zhao",
+      "person": "zhao",
+      "n": 40,
+      "pct": 100
+    },
+    {
+      "key": "w75_jiangyi",
+      "person": "jiangyi",
+      "n": 34,
+      "pct": 85
+    },
+    {
+      "key": "w75_swordmaid",
+      "person": "swordmaid",
+      "n": 31,
+      "pct": 77.5
+    },
+    {
+      "key": "w75_libclerk",
+      "person": "lib_clerk",
+      "n": 27,
+      "pct": 67.5
+    },
+    {
+      "key": "w75_zongzhu",
+      "person": "zongzhu",
+      "n": 28,
+      "pct": 70
+    },
+    {
+      "key": "w75_jiangheng",
+      "person": "herb_keeper",
+      "n": 34,
+      "pct": 85
+    }
+  ]
+}

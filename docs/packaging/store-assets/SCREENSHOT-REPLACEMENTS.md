@@ -6,8 +6,8 @@
 
 | 编号 | 画面 | 卖点短句（≤20字） | 旧图（v0.3.0，已停用） | 新图（v0.4.0，P-27 现行） | 状态 / 备注 |
 |---|---|---|---|---|---|
-| S01 | title | 十六岁上山，一世的账本 | `docs/review/P-20/p20-s01-title-v0.3.0-1440x900.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png` | 已替换；标题页重拍为全新存档（无旧档继续进度），页脚 v0.4.0 |
-| S01 | title | 十六岁上山，一世的账本 | `docs/review/P-20/p20-s01-title-v0.3.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png` | 已替换 |
+| S01 | title | 十六岁上山，一世的账本 | `docs/review/P-20/p20-s01-title-v0.3.0-1440x900.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png` | 2026-12-19 W7-V1 已替换：全新存档，1920×1080，页脚 `v1.0.0-rc.1` |
+| S01 | title | 十六岁上山，一世的账本 | `docs/review/P-20/p20-s01-title-v0.3.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-390x844.png` | 2026-12-19 W7-V1 已替换：390×844，页脚 `v1.0.0-rc.1` |
 | S02 | map | 一年一格，六种行动花同一份寿元 | `docs/review/P-20/p20-s02-map-v0.3.0-1440x900.png` | `docs/packaging/store-assets/screenshots/p20-s02-map-v0.4.0-1440x900.png` | 已替换 |
 | S02 | map | 一年一格，六种行动花同一份寿元 | `docs/review/P-20/p20-s02-map-v0.3.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s02-map-v0.4.0-390x844.png` | 已替换 |
 | S03 | event | 每个选择都写进命簿 | `docs/review/P-20/p20-s03-event-v0.3.0-1440x900.png` | `docs/packaging/store-assets/screenshots/p20-s03-event-v0.4.0-1440x900.png` | 已替换；事件卡仍取 `lg_med_open`（炉边那碗药），UI 按 0.4.0 线上版 |
@@ -37,7 +37,7 @@
 
 ## 备注
 
-- **S01**：标题页重拍为全新存档（无旧档继续进度），页脚 v0.4.0
+- **S01**：2026-12-19 W7-V1 按本地 1.0.0-rc.1 构建重拍（1920×1080 / 390×844），全新存档，页脚 `v1.0.0-rc.1`；旧 v0.4.0 S01 已移除
 - **S05**：旧图陈执事账卡 → 新图裴七「一枚旧铜钱」第二幕回响（线上 0.4.0 立绘裁切问题规避，见 REPORT_W6-12）
 - **S11**：旧图有结局 CG（本地预览）→ 线上 0.4.0 缺 `assets/endings`，新图为大限落款占位；CG 资源补齐后必须重拍
 - **S12**：旧图含 317/263 新玩法合计 → 新图滚动到「旧册·十类 244/去重190」，对外只露 R-18-06 口径

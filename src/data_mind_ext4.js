@@ -9,7 +9,7 @@
  *
  * 本包分两块：
  *   A. M-05 主体 16 条：70 岁后、渡劫前，放下 / 托付 / 见最后一面（`when` 同时判 `!s.tribulation`）。
- *   B. 额外产出 12 条：30 岁前「提前响」，不属于 M-05 卡面，单独放在文件末尾，lead 可另行验收。
+ *   B. 额外产出 12 条：早年「提前响」（W7-E3 把窗口由 30 岁放宽到 60 岁），不属于 M-05 卡面，单独放在文件末尾。
  */
 export const MINDS_EXT4 = [
   /* ================= M-05 主体：70 岁后 / 渡劫前 16 条（放下 / 托付 / 见最后一面） ================= */
@@ -289,7 +289,7 @@ export const MINDS_EXT4 = [
     due: 7,
     hint: '舆图 · 山道口',
     weight: 6,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 卖符的人 · 烧了房子 ---------------- */
@@ -305,7 +305,7 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '藏经阁 · 制符一张',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 小弟子 · 冒名 ---------------- */
@@ -321,7 +321,7 @@ export const MINDS_EXT4 = [
     due: 7,
     hint: '宗门广场 · 名册架',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 妖修少年 · 妖血 ---------------- */
@@ -337,7 +337,7 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '迷雾森林 · 雾里',
     weight: 6,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ================= 以下 8 条续写（同一手感） ================= */
@@ -355,7 +355,7 @@ export const MINDS_EXT4 = [
     due: 9,
     hint: '剑冢 · 看剑柄',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 游方老道 · 活不过三十 ---------------- */
@@ -371,7 +371,7 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '舆图 · 山道卦摊',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 面具客 · 带出来的东西 ---------------- */
@@ -387,7 +387,7 @@ export const MINDS_EXT4 = [
     due: 9,
     hint: '后山秘境 · 门口',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 陈执事 · 吃死人的丹 ---------------- */
@@ -403,7 +403,7 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '丹房 · 开一炉',
     weight: 6,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 游方僧 · 命债 ---------------- */
@@ -419,7 +419,7 @@ export const MINDS_EXT4 = [
     due: 9,
     hint: '山门 · 路口',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 师叔 · 名字旁边的字 ---------------- */
@@ -435,7 +435,7 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '藏经阁 · 抄一页',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 落魄散修 · 下手重 ---------------- */
@@ -451,7 +451,7 @@ export const MINDS_EXT4 = [
     due: 7,
     hint: '宗门广场 · 斗一场',
     weight: 6,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 
   /* ---------------- 商队女子 · 不该拿的货 ---------------- */
@@ -467,6 +467,6 @@ export const MINDS_EXT4 = [
     due: 8,
     hint: '舆图 · 山道货队',
     weight: 5,
-    when: (l) => l.year >= 18 && l.year <= 30,
+    when: (l) => l.year >= 18 && l.year <= 60,
   },
 ];

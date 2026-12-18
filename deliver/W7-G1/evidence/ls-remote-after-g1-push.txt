@@ -1,0 +1,54 @@
+# snapshot: post-G1-first-push, 2026-12-19T03:48:33+08:00 (Asia/Shanghai)
+$ git -c credential.helper= ls-remote --heads origin 'refs/heads/deliver/W7-*' 'refs/heads/assistant/W7-*' 'refs/heads/lingxu/integration' 'refs/heads/main'
+8a94b02b34d27fcfaf3f30d0859830263181790f	refs/heads/assistant/W7-A1
+7fecced97ea38112ef0a3ab81742ea2ef68c8838	refs/heads/assistant/W7-B6
+4b3da654d41f44b11e3c1bc916b230cd4233c201	refs/heads/assistant/W7-E1
+047f4a35395c8ac6d4028cb0612b1a0d40fcdccc	refs/heads/assistant/W7-E2
+ed3f7f1a7e7b238aaef661b5b243ca3ee85c162e	refs/heads/deliver/W7-A2
+be5381930c340335570fff8a8fc37b5683cec827	refs/heads/deliver/W7-A3
+e0c8aa1856fc4221b81e111110592dbadc67c5ad	refs/heads/deliver/W7-A4
+d277558acf45d047a651a4bc5a8facddadd4730c	refs/heads/deliver/W7-A6
+49cb23cae9b232b289348c1db12dd9b9d4e89ef0	refs/heads/deliver/W7-A7
+9547e87f31bb73059e2fa8c538c9bd987f3f1cbd	refs/heads/deliver/W7-B1
+1853a6a81a9bcb9d80d10726edca4884978695bc	refs/heads/deliver/W7-B2
+c3bd8aa4be7ca7c7d9d9df7d4f0aa177fe26e68c	refs/heads/deliver/W7-B3
+6551f14ca7021c08155acd37c7597d73986855c9	refs/heads/deliver/W7-B4
+66baf56e68eb7f8743e200b5ca146791c9949ef2	refs/heads/deliver/W7-B5
+b73dcb2cde40dffdc72dae695e6ab29212b094a8	refs/heads/deliver/W7-B7
+763adcf0d43a258fcfda859d71fe68e96479372d	refs/heads/deliver/W7-B8
+7a81c51b73155948d94efc885b3b2ae8e2e325b1	refs/heads/deliver/W7-B8F
+4170b23804125c7450c96aad21a0e6d310ca7b0c	refs/heads/deliver/W7-C1
+9f2538a3b40515b606eb5522137d10e5b3cdbe59	refs/heads/deliver/W7-C2
+901cae1277aa1e99eee24fccc65147bdd0cb7990	refs/heads/deliver/W7-C3
+588430c4d3f4bed29f3ddc10096d4a380ce4863d	refs/heads/deliver/W7-C4
+b29d3b3face21a49051902b7170934907f2b1665	refs/heads/deliver/W7-C5
+195c7d0fef287dadfe97bc9e61f361d88325601a	refs/heads/deliver/W7-D1
+e4f9dd87e6b63bd435973911b614a834be866a1e	refs/heads/deliver/W7-D2
+b8b0c28d03f79a3f7eed62064caac5fe19471486	refs/heads/deliver/W7-D3
+1b39ddd8a85df2502dc792068995f9756e6888bb	refs/heads/deliver/W7-D4
+1f9a2b58b1046eb8a038cd7afef155630e67f4b0	refs/heads/deliver/W7-D5
+a208e5767c37732e1cf59c36d1ad7003cc4832cf	refs/heads/deliver/W7-D6
+0ba47dc016f2fc5dd8dbec9fcdb93e9478f9e1b3	refs/heads/deliver/W7-D7
+a55e10c9e2eecb000a3f9ab43ac7f2031c16b2cc	refs/heads/deliver/W7-E3
+a4a7f3c6367255aa78378e11d5f259913178144f	refs/heads/deliver/W7-E4
+f1b1dbcbfc344cdbe6addfd330525c2d9a94bba7	refs/heads/deliver/W7-E5
+b0f51d6ccb3b782722031e30003c5fd1d66ca4b3	refs/heads/deliver/W7-E6
+78d5f7a1a6eac9b045a83e649f5dcf6cf7f02cb3	refs/heads/deliver/W7-E7
+80fa0d3f798b58bedd8751a465ae2ed7e1360e29	refs/heads/deliver/W7-F1
+b84b42ab0def1058d99ee9a01cbfd0468240953a	refs/heads/deliver/W7-F2
+8d83b4d5c4c9cadb5ff74b341dfeb1b22f4af3cb	refs/heads/deliver/W7-F3
+475f8a6795c95ea4f4e22e9365a37ee0afbdc02b	refs/heads/deliver/W7-F4
+d6a8d7ef292b97b7e676364c91840d20e4ec3e8a	refs/heads/deliver/W7-F5
+252bae526d4bc6bf4a049f4d7c36d3a27db3842e	refs/heads/deliver/W7-F7
+561346c401929f0f6379fa125dae6b23ae094999	refs/heads/deliver/W7-G1
+9f526397083969759bb4a0d0b18a8fc06a6a67c4	refs/heads/deliver/W7-G2
+ca673bd87bee048e5a8530cbf89aa2591b0cbbf1	refs/heads/deliver/W7-G3
+41d9da4d224b55621dc6848208a95cbd69998164	refs/heads/deliver/W7-G4
+818b4a30528a572734e9c29ec6fe30530f564725	refs/heads/deliver/W7-G5
+3be531e7031ab44c43733e6ce52a87cdb7b70575	refs/heads/deliver/W7-V1
+19335383fdb61366472671c855639a2c9023ece4	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+EXIT=0
+$ git -c credential.helper= ls-remote --heads origin refs/heads/deliver/W7-G1
+561346c401929f0f6379fa125dae6b23ae094999	refs/heads/deliver/W7-G1
+EXIT=0

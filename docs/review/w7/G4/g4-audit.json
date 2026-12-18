@@ -1,0 +1,2899 @@
+{
+  "generatedAt": "2026-12-18T19:33:29.743603+00:00",
+  "base": "http://127.0.0.1:44883",
+  "dist": "/workspace/lingxu/dist",
+  "baseline": {
+    "head": "b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845",
+    "branch": "deliver/W7-G4"
+  },
+  "environment": {
+    "chromeVersion": "Google Chrome 157.0.8103.38",
+    "nodeVersion": "v22.23.4",
+    "pythonVersion": "Python 3.13.5"
+  },
+  "browsers": {
+    "chrome": {
+      "version": "Google Chrome 157.0.8103.38",
+      "smoke": {
+        "browser": "chrome",
+        "ok": true,
+        "steps": {
+          "titleLoaded": true,
+          "title": "灵墟 · 仙途",
+          "urlAfterNew": "http://127.0.0.1:44883/scenes.html?first=1",
+          "skippedIntro": true,
+          "identityVisible": true,
+          "firstCardVisible": true,
+          "firstCardTitle": "你从哪儿来",
+          "cardChoiceAccepted": true
+        },
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      }
+    },
+    "firefox": {
+      "version": "151.0",
+      "smoke": {
+        "browser": "firefox",
+        "ok": true,
+        "steps": {
+          "titleLoaded": true,
+          "title": "灵墟 · 仙途",
+          "urlAfterNew": "http://127.0.0.1:44883/scenes.html?first=1",
+          "skippedIntro": true,
+          "identityVisible": true,
+          "firstCardVisible": true,
+          "firstCardTitle": "你从哪儿来",
+          "cardChoiceAccepted": true
+        },
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      }
+    },
+    "edge": {
+      "status": "NOT_TESTED",
+      "reason": "Linux 环境未安装 Microsoft Edge（探测路径：无）"
+    },
+    "safari": {
+      "status": "NOT_TESTED",
+      "reason": "Safari 仅随 macOS/iOS 提供；本机 Linux 无 Safari，无法做真 Safari 冒烟"
+    },
+    "webkit": {
+      "status": "NOT_TESTED",
+      "reason": "BrowserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libevent-2.1.so.7                                ║\n║     libgstgl-1.0.so.0                                ║\n║     libgstcodecparsers-1.0.so.0                      ║\n║     libavif.so.16                                    ║\n║     libmanette-0.2.so.0                              ║\n║     libwoff2dec.so.1.0.2                             ║\n╚══════════════════════════════════════════════════════╝"
+    }
+  },
+  "mobile390": {
+    "viewport": "390x844",
+    "thresholdPx": 44,
+    "pages": {
+      "title": {
+        "path": "/",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 6,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "tb-gate",
+            "cls": "tb-frame on active",
+            "left": -48,
+            "right": 433,
+            "w": 481,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -48,
+            "right": 433,
+            "w": 481,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "title-bg-motion ready",
+            "left": -34,
+            "right": 423,
+            "w": 457,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "title-bg",
+            "cls": "title-bg",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          }
+        ],
+        "interactiveCount": 20,
+        "smallCount": 7,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "title-legal-age",
+            "cls": "",
+            "text": "适龄提示 12+",
+            "w": 59,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "健康游戏忠告",
+            "w": 59.3,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "用户协议",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "隐私政策",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "第三方授权",
+            "w": 49.4,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-more",
+            "text": "查看",
+            "w": 36.6,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-close",
+            "text": "×",
+            "w": 36,
+            "h": 36,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "scenes-initial": {
+        "path": "/scenes.html?first=1",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 25,
+        "overflow": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -13,
+            "right": 2703,
+            "w": 2717,
+            "pos": "static"
+          },
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "b",
+            "left": -88,
+            "right": 496,
+            "w": 583,
+            "pos": "absolute"
+          },
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "",
+            "left": -85,
+            "right": 475,
+            "w": 561,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "lx-pg-mist",
+            "left": -66,
+            "right": 445,
+            "w": 510,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "bg",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "bg-img",
+            "cls": "ready",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "PICTURE",
+            "id": "",
+            "cls": "lx-pg-art",
+            "left": -13,
+            "right": 401,
+            "w": 414,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "",
+            "left": -180,
+            "right": -12,
+            "w": 168,
+            "pos": "static"
+          },
+          {
+            "tag": "B",
+            "id": "",
+            "cls": "",
+            "left": -151,
+            "right": -14,
+            "w": 137,
+            "pos": "static"
+          },
+          {
+            "tag": "EM",
+            "id": "pr-party",
+            "cls": "",
+            "left": -67,
+            "right": -24,
+            "w": 43,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev-title",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev now",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          }
+        ],
+        "interactiveCount": 4,
+        "smallCount": 2,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "hg-x",
+            "cls": "hg-x",
+            "text": "×",
+            "w": 28,
+            "h": 28,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "hg-ok",
+            "cls": "hg-ok",
+            "text": "知道了",
+            "w": 68,
+            "h": 36,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      },
+      "shijing": {
+        "path": "/shijing.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 后山秘境",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 4,
+        "overflow": [
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "lp-in",
+            "left": -48,
+            "right": 48,
+            "w": 96,
+            "pos": "absolute"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "lp-in",
+            "left": -48,
+            "right": 48,
+            "w": 96,
+            "pos": "absolute"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "lp-dot",
+            "left": -9,
+            "right": 9,
+            "w": 18,
+            "pos": "absolute"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "lp-dot",
+            "left": -9,
+            "right": 9,
+            "w": 18,
+            "pos": "absolute"
+          }
+        ],
+        "interactiveCount": 10,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      },
+      "yujian": {
+        "path": "/yujian.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 云游",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 17,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      },
+      "backhill": {
+        "path": "/backhill.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 后山秘境",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 20,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-inner",
+            "left": 950,
+            "right": 1090,
+            "w": 140,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-sub",
+            "left": 950,
+            "right": 1090,
+            "w": 140,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-name",
+            "left": 995,
+            "right": 1045,
+            "w": 51,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-glyph",
+            "left": 1005,
+            "right": 1035,
+            "w": 30,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-inner",
+            "left": 827,
+            "right": 932,
+            "w": 105,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-sub",
+            "left": 827,
+            "right": 932,
+            "w": 105,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-name",
+            "left": 854,
+            "right": 905,
+            "w": 51,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-glyph",
+            "left": 865,
+            "right": 895,
+            "w": 30,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-inner",
+            "left": 544,
+            "right": 649,
+            "w": 105,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-sub",
+            "left": 544,
+            "right": 649,
+            "w": 105,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-name",
+            "left": 571,
+            "right": 622,
+            "w": 51,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "wl-glyph",
+            "left": 582,
+            "right": 612,
+            "w": 30,
+            "pos": "static"
+          }
+        ],
+        "interactiveCount": 8,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 10,
+          "pageErrors": 0,
+          "httpErrors": 10,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/mega/manifest.json"
+            },
+            {
+              "status": 404,
+              "url": "/assets/models/heromask-lite.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/tower.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/shade.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/spider.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/beast-bone.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/boss.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/hero.prev.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/hero-char1.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/hero-v1.glb"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "dungeon": {
+        "path": "/dungeon.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "秘境 · 剑狱",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 0,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 6,
+          "pageErrors": 0,
+          "httpErrors": 6,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/dungeon/xianxia/manifest.json"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/xianxia/manifest.json"
+            },
+            {
+              "status": 404,
+              "url": "/assets/dungeon/cg/cg_prologue.webp"
+            },
+            {
+              "status": 404,
+              "url": "/assets/dungeon/cg/cg_prologue.jpg"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/cg/cg_prologue.webp"
+            },
+            {
+              "status": 404,
+              "url": "/public/assets/dungeon/cg/cg_prologue.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "panorama": {
+        "path": "/panorama.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 山门",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 7,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "spot mid unseen",
+            "left": -3,
+            "right": 92,
+            "w": 95,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "spot mid unseen",
+            "left": -131,
+            "right": -36,
+            "w": 95,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "dot",
+            "left": -90,
+            "right": -77,
+            "w": 13,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "spot mid",
+            "left": -263,
+            "right": -167,
+            "w": 95,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "dot",
+            "left": -222,
+            "right": -209,
+            "w": 13,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "spot far unseen",
+            "left": -420,
+            "right": -325,
+            "w": 95,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "dot",
+            "left": -379,
+            "right": -366,
+            "w": 13,
+            "pos": "static"
+          }
+        ],
+        "interactiveCount": 4,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 3,
+          "pageErrors": 0,
+          "httpErrors": 3,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            },
+            {
+              "status": 404,
+              "url": "/assets/pano/gate-sphere.jpg?v=13"
+            },
+            {
+              "status": 404,
+              "url": "/assets/pano/gate.jpg?v=13"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "abyss": {
+        "path": "/abyss.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 心渊",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 3,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 10,
+          "pageErrors": 0,
+          "httpErrors": 10,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/hero.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/shade.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/sword.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/boss.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/spider.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/gate.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/banner.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/pillar-a.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/stele.glb"
+            },
+            {
+              "status": 404,
+              "url": "/assets/abyss/lantern.glb"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "secret-realm": {
+        "path": "/secret-realm.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 后山秘境",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 1,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/models/heromask-lite.glb"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "petal2d": {
+        "path": "/petal2d.html",
+        "kind": "main",
+        "loaded": true,
+        "title": "灵墟 · 风回原",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 3,
+        "smallCount": 3,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "btn-start",
+            "cls": "btn solid",
+            "text": "御风一趟 九十息",
+            "w": 49.8,
+            "h": 14,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-calm",
+            "cls": "btn ghost",
+            "text": "闲飞 · 不记账",
+            "w": 47.7,
+            "h": 14,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-journal-start",
+            "cls": "quiet",
+            "text": "见闻录 0/6",
+            "w": 21.1,
+            "h": 13.4,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      },
+      "walk": {
+        "path": "/walk.html",
+        "kind": "dev",
+        "loaded": true,
+        "title": "灵墟 · 行走（Aholo Viewer 3DGS）",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 1,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "hint",
+            "cls": "",
+            "left": -106,
+            "right": 496,
+            "w": 601,
+            "pos": "fixed"
+          }
+        ],
+        "interactiveCount": 3,
+        "smallCount": 2,
+        "smallTargets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "高清版",
+            "w": 36.3,
+            "h": 13,
+            "disabled": false
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "打开静态全景版",
+            "w": 84,
+            "h": 17,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 2,
+          "pageErrors": 0,
+          "httpErrors": 2,
+          "failedRequests": 2,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "TypeError: The compressed data was not valid: incorrect header check."
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.spz"
+            },
+            {
+              "status": 404,
+              "url": "/sort-wasm/sort.js"
+            }
+          ],
+          "failedSamples": [
+            {
+              "url": "/sort-wasm/sort.js",
+              "failure": "net::ERR_ABORTED"
+            },
+            {
+              "url": "/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.spz",
+              "failure": "net::ERR_ABORTED"
+            }
+          ]
+        }
+      },
+      "model": {
+        "path": "/model.html",
+        "kind": "dev",
+        "loaded": true,
+        "title": "模型检视",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 0,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 2,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/tower.glb"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "viewer": {
+        "path": "/viewer.html",
+        "kind": "dev",
+        "loaded": true,
+        "title": "Aholo Viewer · 灵墟 3DGS 测试",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 0,
+        "overflow": [],
+        "interactiveCount": 1,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 2,
+          "pageErrors": 0,
+          "httpErrors": 2,
+          "failedRequests": 1,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Error: Stream ended unexpectedly\n    at ByteStreamCursor.readUntil (http://127.0.0.1:44883/splat-worker.js:1587:11)\n    at async PlyFile.read (http://127.0.0.1:44883/splat-worker.js:2340:45)\n    at async Promise.all (index 0)\n    at async readSplatFiles (http://127.0.0.1:44883/splat-worker.js:6456:3)\n    at async self.onmessage (http://127.0.0.1:44883/splat-worker.js:6620:5)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/world/3FO4K4RLFN2C/3FO4K4RLFN2C.ply"
+            },
+            {
+              "status": 404,
+              "url": "/sort-wasm/sort.js"
+            }
+          ],
+          "failedSamples": [
+            {
+              "url": "/sort-wasm/sort.js",
+              "failure": "net::ERR_ABORTED"
+            }
+          ]
+        }
+      },
+      "scenes-identity": {
+        "path": "/scenes.html?first=1",
+        "stage": "scenes-identity",
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 22,
+        "overflow": [
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "b",
+            "left": -88,
+            "right": 496,
+            "w": 583,
+            "pos": "absolute"
+          },
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "",
+            "left": -85,
+            "right": 475,
+            "w": 561,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "bg",
+            "cls": "",
+            "left": -29,
+            "right": 417,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "bg-img",
+            "cls": "ready",
+            "left": -29,
+            "right": 417,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "",
+            "left": -180,
+            "right": -12,
+            "w": 168,
+            "pos": "static"
+          },
+          {
+            "tag": "B",
+            "id": "",
+            "cls": "",
+            "left": -151,
+            "right": -14,
+            "w": 137,
+            "pos": "static"
+          },
+          {
+            "tag": "EM",
+            "id": "pr-party",
+            "cls": "",
+            "left": -67,
+            "right": -24,
+            "w": 43,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev-title",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev now",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev soon",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "B",
+            "id": "",
+            "cls": "",
+            "left": -72,
+            "right": -24,
+            "w": 48,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          }
+        ],
+        "interactiveCount": 4,
+        "smallCount": 1,
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "id": "fr-name",
+            "cls": "",
+            "text": "",
+            "w": 190,
+            "h": 40,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      },
+      "scenes-firstcard": {
+        "path": "/scenes.html?first=1",
+        "stage": "scenes-firstcard",
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 22,
+        "overflow": [
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "b",
+            "left": -88,
+            "right": 496,
+            "w": 583,
+            "pos": "absolute"
+          },
+          {
+            "tag": "I",
+            "id": "",
+            "cls": "",
+            "left": -85,
+            "right": 475,
+            "w": 561,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "bg",
+            "cls": "",
+            "left": -29,
+            "right": 417,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "bg-img",
+            "cls": "ready",
+            "left": -29,
+            "right": 417,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "",
+            "left": -180,
+            "right": -12,
+            "w": 168,
+            "pos": "static"
+          },
+          {
+            "tag": "B",
+            "id": "",
+            "cls": "",
+            "left": -151,
+            "right": -14,
+            "w": 137,
+            "pos": "static"
+          },
+          {
+            "tag": "EM",
+            "id": "pr-party",
+            "cls": "",
+            "left": -67,
+            "right": -24,
+            "w": 43,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev-title",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev now",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev soon",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          },
+          {
+            "tag": "B",
+            "id": "",
+            "cls": "",
+            "left": -72,
+            "right": -24,
+            "w": 48,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pr-ev",
+            "left": -168,
+            "right": -24,
+            "w": 144,
+            "pos": "static"
+          }
+        ],
+        "interactiveCount": 4,
+        "smallCount": 0,
+        "smallTargets": [],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "httpErrors": 0,
+          "failedRequests": 0,
+          "consoleSamples": [],
+          "pageErrorSamples": [],
+          "httpSamples": [],
+          "failedSamples": []
+        }
+      }
+    },
+    "summary": {
+      "pagesChecked": 15,
+      "mainPagesChecked": 10,
+      "horizontalScrollPages": [],
+      "pagesWithSmallTargets": {
+        "title": 7,
+        "scenes-initial": 2,
+        "petal2d": 3,
+        "walk": 2,
+        "scenes-identity": 1
+      },
+      "mainPagesWithSmallTargets": {
+        "title": 7,
+        "scenes-initial": 2,
+        "petal2d": 3
+      },
+      "panelOverflow": [],
+      "panelSmallTargets": {
+        "title-settings": 12,
+        "title-ledger": 7,
+        "title-legal": 12
+      }
+    },
+    "panels": {
+      "title-settings": {
+        "path": "/",
+        "panel": "title-settings",
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 6,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "tb-gate",
+            "cls": "tb-frame on active",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "title-bg-motion ready",
+            "left": -34,
+            "right": 423,
+            "w": 457,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "title-bg",
+            "cls": "title-bg",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          }
+        ],
+        "interactiveCount": 59,
+        "smallCount": 12,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "title-legal-age",
+            "cls": "",
+            "text": "适龄提示 12+",
+            "w": 59,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "健康游戏忠告",
+            "w": 59.3,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "用户协议",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "隐私政策",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "第三方授权",
+            "w": 49.4,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-more",
+            "text": "查看",
+            "w": 36.6,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-close",
+            "text": "×",
+            "w": 36,
+            "h": 36,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "适龄 12+",
+            "w": 70.3,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "健康忠告",
+            "w": 69.7,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "用户协议",
+            "w": 69.7,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "隐私政策",
+            "w": 69.7,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn ghost",
+            "text": "第三方授权",
+            "w": 82.1,
+            "h": 40,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "title-ledger": {
+        "path": "/",
+        "panel": "title-ledger",
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 6,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "tb-gate",
+            "cls": "tb-frame on active",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "title-bg-motion ready",
+            "left": -34,
+            "right": 423,
+            "w": 457,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "title-bg",
+            "cls": "title-bg",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          }
+        ],
+        "interactiveCount": 22,
+        "smallCount": 7,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "title-legal-age",
+            "cls": "",
+            "text": "适龄提示 12+",
+            "w": 59,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "健康游戏忠告",
+            "w": 59.3,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "用户协议",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "隐私政策",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "第三方授权",
+            "w": 49.4,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-more",
+            "text": "查看",
+            "w": 36.6,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-close",
+            "text": "×",
+            "w": 36,
+            "h": 36,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      },
+      "title-legal": {
+        "path": "/",
+        "panel": "title-legal",
+        "title": "灵墟 · 仙途",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "scrollHeight": 844,
+        "overflowCount": 6,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "id": "tb-gate",
+            "cls": "tb-frame on active",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -49,
+            "right": 434,
+            "w": 483,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "title-bg-motion ready",
+            "left": -34,
+            "right": 423,
+            "w": 457,
+            "pos": "absolute"
+          },
+          {
+            "tag": "DIV",
+            "id": "title-bg",
+            "cls": "title-bg",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "",
+            "left": -28,
+            "right": 418,
+            "w": 446,
+            "pos": "absolute"
+          }
+        ],
+        "interactiveCount": 24,
+        "smallCount": 12,
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "id": "title-legal-age",
+            "cls": "",
+            "text": "适龄提示 12+",
+            "w": 59,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "健康游戏忠告",
+            "w": 59.3,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "用户协议",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "隐私政策",
+            "w": 39.5,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "",
+            "text": "第三方授权",
+            "w": 49.4,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-more",
+            "text": "查看",
+            "w": 36.6,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "hn-close",
+            "text": "×",
+            "w": 36,
+            "h": 36,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab on",
+            "text": "适龄提示",
+            "w": 75.8,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "健康忠告",
+            "w": 75.8,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "用户协议",
+            "w": 75.8,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "隐私政策",
+            "w": 75.8,
+            "h": 40,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "legal-tab",
+            "text": "第三方授权",
+            "w": 89.2,
+            "h": 40,
+            "disabled": false
+          }
+        ],
+        "horizontalScroll": false,
+        "logs": {
+          "consoleErrors": 1,
+          "pageErrors": 0,
+          "httpErrors": 1,
+          "failedRequests": 0,
+          "consoleSamples": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "pageErrorSamples": [],
+          "httpSamples": [
+            {
+              "status": 404,
+              "url": "/assets/video/intro-a-poster.jpg"
+            }
+          ],
+          "failedSamples": []
+        }
+      }
+    }
+  },
+  "keyboard": {
+    "titleLoadOk": true,
+    "titleTab": {
+      "totalVisible": 20,
+      "enabledFocusable": 19,
+      "reachableCount": 19,
+      "reachable": [
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "menu-new",
+          "cls": "title-item primary",
+          "text": "新开一世 NEW LIFE",
+          "w": 400,
+          "h": 66,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 2,
+          "tag": "BUTTON",
+          "id": "menu-yujian",
+          "cls": "",
+          "text": "云游",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 3,
+          "tag": "BUTTON",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 4,
+          "tag": "BUTTON",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 5,
+          "tag": "BUTTON",
+          "id": "menu-share",
+          "cls": "",
+          "text": "分享卡",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 6,
+          "tag": "BUTTON",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 7,
+          "tag": "BUTTON",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 8,
+          "tag": "BUTTON",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 9,
+          "tag": "BUTTON",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 130.7,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 10,
+          "tag": "BUTTON",
+          "id": "title-yujian-open",
+          "cls": "th-open",
+          "text": "云游 · 御剑已接入主游戏 · 点此御剑入山",
+          "w": 409,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 11,
+          "tag": "BUTTON",
+          "id": "title-yujian-close",
+          "cls": "th-close",
+          "text": "×",
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 12,
+          "tag": "BUTTON",
+          "id": "title-legal-age",
+          "cls": "",
+          "text": "适龄提示 12+",
+          "w": 63.7,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 13,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "健康游戏忠告",
+          "w": 63.6,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 14,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "用户协议",
+          "w": 42.4,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 15,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "隐私政策",
+          "w": 42.4,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 16,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "第三方授权",
+          "w": 53,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 17,
+          "tag": "BUTTON",
+          "id": "legal-age-badge",
+          "cls": "legal-age-badge",
+          "text": "12+ 适龄提示",
+          "w": 54,
+          "h": 54,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 18,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "hn-more",
+          "text": "查看",
+          "w": 36.6,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 19,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "hn-close",
+          "text": "×",
+          "w": 40,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        }
+      ],
+      "unreachable": [
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "menu-continue",
+          "cls": "title-item",
+          "text": "继续命途 CONTINUE",
+          "w": 400,
+          "h": 62,
+          "disabled": true,
+          "tabIndex": 0,
+          "focusableByDesign": false
+        }
+      ],
+      "focusStyleMissing": [],
+      "tabSequence": [
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "menu-new",
+          "cls": "title-item primary",
+          "text": "新开一世 NEW LIFE",
+          "w": 400,
+          "h": 66
+        },
+        {
+          "idx": 2,
+          "tag": "BUTTON",
+          "id": "menu-yujian",
+          "cls": "",
+          "text": "云游",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 3,
+          "tag": "BUTTON",
+          "id": "menu-shijing",
+          "cls": "",
+          "text": "后山秘境",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 4,
+          "tag": "BUTTON",
+          "id": "menu-ledger",
+          "cls": "",
+          "text": "命簿",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 5,
+          "tag": "BUTTON",
+          "id": "menu-share",
+          "cls": "",
+          "text": "分享卡",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 6,
+          "tag": "BUTTON",
+          "id": "menu-saves",
+          "cls": "",
+          "text": "存档",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 7,
+          "tag": "BUTTON",
+          "id": "menu-settings",
+          "cls": "",
+          "text": "设置",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 8,
+          "tag": "BUTTON",
+          "id": "menu-about",
+          "cls": "",
+          "text": "说明",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 9,
+          "tag": "BUTTON",
+          "id": "menu-credits",
+          "cls": "",
+          "text": "制作名单",
+          "w": 131,
+          "h": 44
+        },
+        {
+          "idx": 10,
+          "tag": "BUTTON",
+          "id": "title-yujian-open",
+          "cls": "th-open",
+          "text": "云游 · 御剑已接入主游戏 · 点此御剑入山",
+          "w": 409,
+          "h": 44
+        },
+        {
+          "idx": 11,
+          "tag": "BUTTON",
+          "id": "title-yujian-close",
+          "cls": "th-close",
+          "text": "×",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "idx": 12,
+          "tag": "BUTTON",
+          "id": "title-legal-age",
+          "cls": "",
+          "text": "适龄提示 12+",
+          "w": 64,
+          "h": 40
+        },
+        {
+          "idx": 13,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "健康游戏忠告",
+          "w": 64,
+          "h": 40
+        },
+        {
+          "idx": 14,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "用户协议",
+          "w": 42,
+          "h": 40
+        },
+        {
+          "idx": 15,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "隐私政策",
+          "w": 42,
+          "h": 40
+        },
+        {
+          "idx": 16,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "第三方授权",
+          "w": 53,
+          "h": 40
+        },
+        {
+          "idx": 17,
+          "tag": "BUTTON",
+          "id": "legal-age-badge",
+          "cls": "legal-age-badge",
+          "text": "12+ 适龄提示",
+          "w": 54,
+          "h": 54
+        },
+        {
+          "idx": 18,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "hn-more",
+          "text": "查看",
+          "w": 37,
+          "h": 40
+        },
+        {
+          "idx": 19,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "hn-close",
+          "text": "×",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "body": true
+        }
+      ]
+    },
+    "settingsOpenedByKeyboard": true,
+    "settingsClosedByEsc": true,
+    "enteredScenesByKeyboard": true,
+    "introSkipReachedByTab": true,
+    "introSkippedByKeyboard": true,
+    "identityTab": {
+      "totalVisible": 4,
+      "enabledFocusable": 3,
+      "reachableCount": 3,
+      "reachable": [
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 80.8,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 80.8,
+          "h": 44,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        }
+      ],
+      "unreachable": [
+        {
+          "idx": 3,
+          "tag": "BUTTON",
+          "id": "first-run-go",
+          "cls": "fr-go",
+          "text": "启航·落第一笔",
+          "w": 183.9,
+          "h": 45,
+          "disabled": true,
+          "tabIndex": 0,
+          "focusableByDesign": false
+        }
+      ],
+      "focusStyleMissing": [],
+      "tabSequence": [
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少年",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "",
+          "text": "少女",
+          "w": 81,
+          "h": 44
+        },
+        {
+          "idx": 2,
+          "tag": "INPUT",
+          "id": "fr-name",
+          "cls": "",
+          "text": "",
+          "w": 190,
+          "h": 40
+        }
+      ]
+    },
+    "genderSelectedByKeyboard": true,
+    "nameTypedByKeyboard": true,
+    "firstRunGoEnabled": true,
+    "firstCardVisible": true,
+    "firstCardTab": {
+      "totalVisible": 4,
+      "enabledFocusable": 4,
+      "reachableCount": 4,
+      "reachable": [
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn gold lx-opt",
+          "text": "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家",
+          "w": 492,
+          "h": 50,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · ",
+          "w": 492,
+          "h": 50,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 2,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · ",
+          "w": 492,
+          "h": 72.4,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        },
+        {
+          "idx": 3,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿",
+          "w": 492,
+          "h": 50,
+          "disabled": false,
+          "tabIndex": 0,
+          "focusStyleChanged": true
+        }
+      ],
+      "unreachable": [],
+      "focusStyleMissing": [],
+      "tabSequence": [
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn gold lx-opt",
+          "text": "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家",
+          "w": 492,
+          "h": 50
+        },
+        {
+          "idx": 1,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · ",
+          "w": 492,
+          "h": 50
+        },
+        {
+          "idx": 2,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · ",
+          "w": 492,
+          "h": 72
+        },
+        {
+          "idx": 3,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn ghost lx-opt",
+          "text": "4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿",
+          "w": 492,
+          "h": 50
+        },
+        {
+          "idx": 0,
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "btn gold lx-opt",
+          "text": "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家",
+          "w": 492,
+          "h": 50
+        }
+      ]
+    },
+    "cardChoiceByKeyboard": true,
+    "logs": {
+      "consoleErrors": 1,
+      "pageErrors": 0,
+      "httpErrors": 1,
+      "failedRequests": 0,
+      "consoleSamples": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "pageErrorSamples": [],
+      "httpSamples": [
+        {
+          "status": 404,
+          "url": "/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "failedSamples": []
+    }
+  },
+  "checks": [
+    {
+      "id": "chrome-smoke",
+      "name": "Chrome 冒烟：标题→新开一世→首卡→选项",
+      "ok": true,
+      "detail": "{\"steps\": {\"titleLoaded\": true, \"identityVisible\": true, \"firstCardVisible\": true, \"cardChoiceAccepted\": true}, \"pageErrors\": 0, \"consoleErrors\": 1, \"httpErrors\": 1}"
+    },
+    {
+      "id": "firefox-smoke",
+      "name": "Firefox 冒烟：标题→新开一世→首卡→选项",
+      "ok": true,
+      "detail": "{\"steps\": {\"titleLoaded\": true, \"identityVisible\": true, \"firstCardVisible\": true, \"cardChoiceAccepted\": true}, \"pageErrors\": 0, \"consoleErrors\": 0, \"httpErrors\": 1}"
+    },
+    {
+      "id": "edge-smoke",
+      "name": "Edge 冒烟",
+      "ok": false,
+      "detail": "Linux 环境未安装 Microsoft Edge（探测路径：无）"
+    },
+    {
+      "id": "safari-smoke",
+      "name": "Safari 冒烟",
+      "ok": false,
+      "detail": "Safari 仅随 macOS/iOS 提供；本机 Linux 无 Safari，无法做真 Safari 冒烟"
+    },
+    {
+      "id": "390-no-hscroll",
+      "name": "390×844 无横向滚动（全部页面）",
+      "ok": true,
+      "detail": "checked=15 overflow=[] panels=[]"
+    },
+    {
+      "id": "touch-44",
+      "name": "390×844 触控目标 ≥44px（全部页面）",
+      "ok": false,
+      "detail": "small={'title': 7, 'scenes-initial': 2, 'petal2d': 3, 'walk': 2, 'scenes-identity': 1} panels={'title-settings': 12, 'title-ledger': 7, 'title-legal': 12}"
+    },
+    {
+      "id": "kbd-title-tab",
+      "name": "键盘：标题页 Tab 覆盖全部可见交互元素",
+      "ok": true,
+      "detail": "reachable=19/19 missing=[]"
+    },
+    {
+      "id": "kbd-title-focus-visible",
+      "name": "键盘：标题页焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-settings",
+      "name": "键盘：设置面板 Enter 打开 / Esc 关闭",
+      "ok": true,
+      "detail": "open=True close=True"
+    },
+    {
+      "id": "kbd-scenes-enter",
+      "name": "键盘：标题页 Enter 进入新开一世",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "kbd-identity-tab",
+      "name": "键盘：身份层 Tab 覆盖",
+      "ok": true,
+      "detail": "reachable=3/3 unreachable=[]"
+    },
+    {
+      "id": "kbd-identity-focus-visible",
+      "name": "键盘：身份层焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-identity-flow",
+      "name": "键盘：身份层可选性别/输入名字/启航",
+      "ok": true,
+      "detail": "gender=True name=True go=True"
+    },
+    {
+      "id": "kbd-firstcard-tab",
+      "name": "键盘：首卡 Tab 覆盖",
+      "ok": true,
+      "detail": "reachable=4/4 unreachable=[]"
+    },
+    {
+      "id": "kbd-firstcard-focus-visible",
+      "name": "键盘：首卡焦点样式可见",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "kbd-firstcard-choice",
+      "name": "键盘：首卡选项 Enter 可选",
+      "ok": true,
+      "detail": "True"
+    }
+  ],
+  "elapsedSec": 159.5
+}

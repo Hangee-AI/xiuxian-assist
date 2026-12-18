@@ -1,0 +1,426 @@
+{
+ "card": "W7-F6",
+ "branch": "deliver/W7-F6",
+ "base": "lingxu/integration@b00c2f2",
+ "fixes": [
+  {
+   "id": "churn-1",
+   "title": "首账延迟（27–30 岁 → 21 岁）",
+   "file": "src/life.js:5704-5711",
+   "before": "baseline 60s/180s bot first ledger at year 27 / 30",
+   "after": "coldstart first ledger at year 21 (t=45.3s)"
+  },
+  {
+   "id": "churn-2",
+   "title": "旧事回望 / 世界回声饥饿（0/12 → 12/12）",
+   "file": "src/life.js:5798-5826",
+   "before": "probe baseline 0/12 old echo in 80y; echoAt=0",
+   "after": "probe firstEcho 12/12 30-31; firstWorld 12/12 32-34; coldstart old echo at year 58"
+  },
+  {
+   "id": "churn-3",
+   "title": "测灵根后下一步三处冲突 → 统一等十八岁立愿",
+   "file": "src/life.js:13130-13143; src/scenes.js:3864-3869",
+   "before": "gateNextLine 立愿/采药 + HUD 立愿 + dock 去炼丹房",
+   "after": "three places all 等十八岁立愿"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "01-first-card",
+   "duration_sec": 17.8,
+   "page_errors": [],
+   "bad_responses": [
+    [
+     404,
+     "http://127.0.0.1:4221/assets/video/intro-a-poster.jpg"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4221/assets/video/intro-a-poster.jpg"
+    ]
+   ],
+   "staging": "none（全冷启动）",
+   "video": "videos/01-first-card.mp4",
+   "video_sec": 18.48,
+   "video_bytes": 1250666,
+   "video_sha256": "575299621565be4b0526e2312a6d1bb31b4b2795aa1707b33fa4cc8f4a6bee07"
+  },
+  {
+   "name": "02-first-ledger",
+   "duration_sec": 8.29,
+   "page_errors": [],
+   "bad_responses": [],
+   "staging": "注入第 20 年（游历→第 21 年触发首账）：{'year': 20, 'dao': 0, 'ledger': 0}",
+   "video": "videos/02-first-ledger.mp4",
+   "video_sec": 8.28,
+   "video_bytes": 736837,
+   "video_sha256": "5fa2762cdec4b89e747ade467bf5ba32fd47eea69f4ffc368b03e23411887293"
+  },
+  {
+   "name": "03-first-echo",
+   "duration_sec": 7.4,
+   "page_errors": [],
+   "bad_responses": [],
+   "staging": "注入第 35 年 + 一条到期账（due=30）：{'year': 35, 'dao': 0, 'ledger': 1}",
+   "video": "videos/03-first-echo.mp4",
+   "video_sec": 7.76,
+   "video_bytes": 635195,
+   "video_sha256": "f6b72db43f2fee4769fe74b828fc03653a9b3a80138a61f19343ced963f689e0"
+  },
+  {
+   "name": "03b-old-echo",
+   "duration_sec": 5.07,
+   "page_errors": [],
+   "bad_responses": [],
+   "staging": "注入第 31 年 + 一条 20 岁旧事 omen：{'year': 31, 'dao': 0, 'ledger': 0}",
+   "video": "videos/03b-old-echo.mp4",
+   "video_sec": 5.8,
+   "video_bytes": 426243,
+   "video_sha256": "9bdbbae3893c5472e80366d435f820ab64571acdc42c350ad01ada2f1d336fc1"
+  },
+  {
+   "name": "04-first-breakthrough",
+   "duration_sec": 9.56,
+   "page_errors": [],
+   "bad_responses": [],
+   "staging": "注入第 30 年 / 道行 80；Math.random=0.01 固定必成演示演出：{'year': 30, 'dao': 80, 'ledger': 0}",
+   "video": "videos/04-first-breakthrough.mp4",
+   "video_sec": 9.64,
+   "video_bytes": 608422,
+   "video_sha256": "869efc78945a6ca774ee7b098208e2b64024fdec59fced7768a1a2840296b3e4"
+  },
+  {
+   "name": "05-ending",
+   "duration_sec": 6.28,
+   "page_errors": [],
+   "bad_responses": [],
+   "staging": "注入第 120 年 / 渡劫成功旗标 / resolve=up 后调用 window.__scene.death()：{'year': 120, 'dao': 200, 'ledger': 0}",
+   "video": "videos/05-ending.mp4",
+   "video_sec": 5.68,
+   "video_bytes": 385713,
+   "video_sha256": "7c754abd3b9e2ab2a3f3b58c2d2cc394a397bd57810dade7e6381292473efbe9"
+  }
+ ],
+ "coldstart": {
+  "duration_sec": 600.3,
+  "milestones": {
+   "firstcard": {
+    "t": 3.4,
+    "kind": "milestone",
+    "name": "firstcard",
+    "state": {
+     "year": 16,
+     "span": 80,
+     "realm": 0,
+     "merit": 0,
+     "wu": 0,
+     "karma": 0,
+     "dao": 0,
+     "ledger": 0,
+     "ledgerIds": [],
+     "chron": 0,
+     "echoAt": 0,
+     "freshEcho": 0,
+     "seen": 0,
+     "origin": null,
+     "spirit": null,
+     "fate": null,
+     "way": null
+    }
+   },
+   "firstledger": {
+    "t": 45.3,
+    "kind": "milestone",
+    "name": "firstledger",
+    "state": {
+     "year": 21,
+     "span": 84,
+     "realm": 0,
+     "merit": 18,
+     "wu": 4,
+     "karma": 1,
+     "dao": 29,
+     "ledger": 1,
+     "ledgerIds": [
+      "lg_lend_shen"
+     ],
+     "chron": 16,
+     "echoAt": 0,
+     "freshEcho": 4,
+     "seen": 4,
+     "origin": "mountain",
+     "spirit": "water",
+     "fate": "fuyuan",
+     "way": "sword"
+    }
+   },
+   "firstecho_ledger": {
+    "t": 248.6,
+    "kind": "milestone",
+    "name": "firstecho_ledger",
+    "state": {
+     "year": 140,
+     "span": 208,
+     "realm": 1,
+     "merit": 173,
+     "wu": 49,
+     "karma": 11,
+     "dao": 321,
+     "ledger": 0,
+     "ledgerIds": [],
+     "chron": 120,
+     "echoAt": 134,
+     "freshEcho": 44,
+     "seen": 41,
+     "origin": "mountain",
+     "spirit": "water",
+     "fate": "fuyuan",
+     "way": "sword"
+    },
+    "panel": "山门 · 冬至前夜 140岁 最后一块炭 债 找 上 门 · 账 谁来了 那个人 欠的是哪一笔 最后一块炭 冬至前夜，炭房的炭只剩最后一块。老孙把炭夹到你炉边，自己屋里没生火。你说你那边还有，他说：「熬一夜就过去了。」他咳了两声，把门带上了。炭夹子上沾着黑灰，门缝里透出一点冷气，老孙的咳嗽在廊上散了一阵，屋里那盏灯没点。门板合上后，屋里那点炭火光从缝里透出来，又慢慢暗下去。 命格 · 福缘深厚：这一页多出一条只有你走得通的抉择。 这一选会写回命簿。红线牵到你面前，躲得过今年，"
+   },
+   "firstecho_old": {
+    "t": 111.2,
+    "kind": "milestone",
+    "name": "firstecho_old",
+    "state": {
+     "year": 58,
+     "span": 203,
+     "realm": 1,
+     "merit": 83,
+     "wu": 26,
+     "karma": 6,
+     "dao": 157,
+     "ledger": 0,
+     "ledgerIds": [],
+     "chron": 63,
+     "echoAt": 58,
+     "freshEcho": 22,
+     "seen": 17,
+     "origin": "mountain",
+     "spirit": "water",
+     "fate": "fuyuan",
+     "way": "sword"
+    }
+   },
+   "firstbreak": {
+    "t": 70.0,
+    "kind": "milestone",
+    "name": "firstbreak",
+    "state": {
+     "year": 40,
+     "span": 203,
+     "realm": 1,
+     "merit": 69,
+     "wu": 9,
+     "karma": 1,
+     "dao": 100,
+     "ledger": 1,
+     "ledgerIds": [
+      "lg_lend_shen"
+     ],
+     "chron": 38,
+     "echoAt": 0,
+     "freshEcho": 9,
+     "seen": 10,
+     "origin": "mountain",
+     "spirit": "water",
+     "fate": "fuyuan",
+     "way": "sword"
+    }
+   },
+   "ending": {
+    "t": 393.2,
+    "kind": "milestone",
+    "name": "ending",
+    "state": {
+     "year": 208,
+     "span": 208,
+     "realm": 1,
+     "merit": 250,
+     "wu": 76,
+     "karma": 9,
+     "dao": 522,
+     "ledger": 1,
+     "ledgerIds": [
+      "lg_night_peiqi"
+     ],
+     "chron": 127,
+     "echoAt": 198,
+     "freshEcho": 49,
+     "seen": 71,
+     "origin": "mountain",
+     "spirit": "water",
+     "fate": "fuyuan",
+     "way": "sword"
+    }
+   }
+  },
+  "final_state": {
+   "year": 20,
+   "span": 96,
+   "realm": 0,
+   "merit": 2,
+   "wu": 9,
+   "karma": 0,
+   "dao": 38,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 12,
+   "echoAt": 0,
+   "freshEcho": 2,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": null,
+   "way": "sword"
+  },
+  "actions": 381,
+  "page_errors": [],
+  "bad_responses": [
+   [
+    404,
+    "http://127.0.0.1:4224/assets/video/intro-a-poster.jpg"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/video/intro-a-poster.jpg"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/cg/s01_gate.webp?v=14"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/d_01.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/d_01.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4224/assets/npc/c_09.png"
+   ]
+  ]
+ },
+ "tests": {
+  "test-first-hour": {
+   "exists": true,
+   "tail": "================ 汇总 ================\nPASS 88 · FAIL 0 · WARN 1\nWARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠\n首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。"
+  },
+  "test-goals": {
+   "exists": true,
+   "tail": "\n================ 汇总 ================\nPASS 41 · FAIL 0\n五幕目标验收通过。"
+  },
+  "test-way-fallback": {
+   "exists": true,
+   "tail": "\n================ 汇总 ================\nPASS 21 · FAIL 0\nW6-06F 择路保底验收通过。"
+  },
+  "test-fates": {
+   "exists": true,
+   "tail": "PASS Ⅻ-2 同种子下不同命格撞见的事件序列不同 · 首个差异 @7：剑骨=a2e8_tofu_rope / 药人=rv_meet · 前 6 张：剑骨=o_pick>goal_pick>w_pick>wx_sword_1>lg_lend_open>fate_pick / 药人=o_pick>goal_pick>w_pick>wx_sword_1>lg_lend_open>fate_pick\n\n===== 87 PASS / 0 FAIL =====\n命格验收通过。"
+  },
+  "test-actions": {
+   "exists": true,
+   "tail": "\n================ 汇总 ================\n===== 75 PASS / 0 FAIL =====\n年度行动验收通过。"
+  },
+  "test-endings": {
+   "exists": true,
+   "tail": "PASS O3 旧档双旗标（灯更晚）→ 灯 · got=lamp want=lamp\nPASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null\n\n===== 99 PASS / 0 FAIL ====="
+  },
+  "test-ledger": {
+   "exists": true,
+   "tail": "PASS L15 情转手后 who=青梧 · got=qingwu want=qingwu\nPASS L15b 转手不算清账 · got=0 want=0\n\n===== 222 PASS / 0 FAIL ====="
+  },
+  "test-breaking": {
+   "exists": true,
+   "tail": "PASS Ⅴ-3 40 世均未产生 NaN / 负寿元 · 终年 197–441\n  模拟摘要：40 世 · 尝试 231 · 成功 128 · 失败 103 · 终境分布 练气/筑基/金丹/元婴/化神 = 0/1/6/17/16\n\n===== 108 PASS / 0 FAIL ====="
+  },
+  "test-save": {
+   "exists": true,
+   "tail": "PASS A14 单份存档超过备份上限时只留 1 份，不无限长\nPASS A15 损坏留底可清掉；备份可单删\n\n===== 15 PASS / 0 FAIL ====="
+  },
+  "test-alchemy": {
+   "exists": true,
+   "tail": "PASS Ⅶ-3 首世炉次区间 · 最少 3 · 最多 3\nPASS Ⅶ-4 第 16 炉后第 17 炉被拦 · got=[16,0]\n\n===== 125 PASS / 0 FAIL ====="
+  },
+  "test-shijing": {
+   "exists": true,
+   "tail": "PASS Ⅷ-5 同种子结果可复现 · got=[3,null,12,4]\nPASS Ⅷ-6 今日风顺不是写死一条路 · abyss/deep/burn\n\n===== 125 PASS / 0 FAIL ====="
+  },
+  "test-yujian": {
+   "exists": true,
+   "tail": "PASS 首屏/返回兜底链接\nPASS 见闻定义与桥一致\n\nJ-01 云游接入：PASS 39 · FAIL 0"
+  },
+  "test-codex": {
+   "exists": true,
+   "tail": "PASS Ⅶ-9 成就 observe 二次不重复提示 · got=0\nPASS Ⅶ-10 K-26 既有成就未回归（root / first_year / age20） · root,first_year,age20\n\n===== 80 PASS / 0 FAIL ====="
+  },
+  "validate-content": {
+   "exists": true,
+   "tail": "================================================================\n汇总：ERROR 0 · WARN 2\n全绿：内容校验通过（退出码 0）\n================================================================"
+  },
+  "check-chain": {
+   "exists": true,
+   "tail": "OK 了了就消失\n回山双消费 → {\"first\":true,\"second\":false,\"runs\":1,\"added\":2,\"swordLines\":1,\"echoes\":1}\n回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。\nOK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）"
+  }
+ }
+}

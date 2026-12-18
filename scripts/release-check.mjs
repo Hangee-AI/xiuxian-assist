@@ -32,6 +32,32 @@ if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
 if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
+// W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
+// 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
+const EXPECTED_VERSION = '1.0.0-rc.1';
+const pkgVersion = JSON.parse(read('package.json')).version;
+check('package.json 版本 = 1.0.0-rc.1', pkgVersion === EXPECTED_VERSION, pkgVersion);
+const legalSrc = read('src/legal-config.js');
+check('legal-config 版本读取 package.json',
+  /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
+const licenseHead = read('THIRD_PARTY_LICENSES.txt').split('\n').slice(0, 4).join('\n');
+check('THIRD_PARTY_LICENSES 版本与 package.json 一致', licenseHead.includes(`版本：${pkgVersion}`),
+  licenseHead.split('\n')[2] || '未找到版本行');
+const appVersion = JSON.parse(read('app-version.json'));
+check('app-version.json Web 口径与 package.json 一致',
+  appVersion.webVersion === pkgVersion && Number.isInteger(appVersion.version),
+  `webVersion=${appVersion.webVersion} / Android 旧包序号=${appVersion.version}`);
+if (js && exists(`dist/assets/${js[1]}`)) {
+  const entry = read(`dist/assets/${js[1]}`);
+  check('构建入口内嵌当前版本', entry.includes(`"${pkgVersion}"`), js[1]);
+  check('构建入口无旧版本 0.4.0 残留', !entry.includes('"0.4.0"'));
+}
+if (exists('dist/scenes.js')) {
+  const scenesJs = read('dist/scenes.js');
+  check('主游戏 scenes.js 内嵌当前版本', scenesJs.includes(pkgVersion));
+  check('主游戏 scenes.js 无旧版本 0.4.0 残留', !scenesJs.includes('0.4.0'));
+}
+
 // 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
 const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
 const pubBuf = fs.existsSync(pubLite) ? fs.readFileSync(pubLite) : null;
@@ -54,16 +80,17 @@ if (fs.existsSync(shareLite)) {
   check('发布目录 gate-lite 与 public 同步', pubIsWebp, 'dist-share 未生成（发布阶段显式覆盖同步）');
 }
 
-// H-03W 起首页主视觉改为 keyart-v3-a（WebP + JPG 兜底，响应式多档）。
+// W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/）；
+// W7-K1 包体瘦身只留 WebP（JPG 双份不进 dist），兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
 // 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
 const keyartRefs = [...new Set(
-  [...index.matchAll(/\.\/assets\/scenes\/(?:resp\/)?keyart-v3-[a-z0-9-]+\.(?:webp|jpg)/gi)]
+  [...index.matchAll(/\.\/assets\/(?:art\/w7\/|scenes\/(?:resp\/)?)keyart-[a-z0-9-]+\.(?:webp|jpg)/gi)]
     .map((m) => m[0]),
 )];
 const keyartWebp = keyartRefs.filter((p) => /\.webp$/i.test(p)).length;
 const keyartJpg = keyartRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
 check('dist 首页引用主视觉 keyart',
-  keyartRefs.length > 0 && keyartWebp > 0 && keyartJpg > 0,
+  keyartRefs.length > 0 && keyartWebp > 0,
   keyartRefs.length ? `${keyartRefs.length} 项（WebP ${keyartWebp} / JPG ${keyartJpg}）` : '未找到');
 
 const imageOk = (p) => {
@@ -80,7 +107,20 @@ check('首页主视觉文件存在（防 404）',
   keyartRefs.length ? (missingKeyart.length ? `缺失/坏图：${missingKeyart.join(', ')}` : `${keyartRefs.length} 项均在 dist 落盘`) : '无引用');
 
 // 标题主视觉源文件（publish.sh 显式覆盖 + 发布目录同步校验共用）
+// W7-B8F：标题页三帧已接 B1 keyart；旧 H-03 keyart-v3-a 仍被序章/破境演出引用，保留校验。
 const KEYART_SOURCES = [
+  'assets/art/w7/keyart-title-16x9.webp',
+  'assets/art/w7/keyart-title-16x9.jpg',
+  'assets/art/w7/keyart-title-9x16.webp',
+  'assets/art/w7/keyart-title-9x16.jpg',
+  'assets/art/w7/keyart-yujian-16x9.webp',
+  'assets/art/w7/keyart-yujian-16x9.jpg',
+  'assets/art/w7/keyart-yujian-9x16.webp',
+  'assets/art/w7/keyart-yujian-9x16.jpg',
+  'assets/art/w7/keyart-backhill-16x9.webp',
+  'assets/art/w7/keyart-backhill-16x9.jpg',
+  'assets/art/w7/keyart-backhill-9x16.webp',
+  'assets/art/w7/keyart-backhill-9x16.jpg',
   'assets/scenes/resp/keyart-v3-a-960.webp',
   'assets/scenes/resp/keyart-v3-a-1600.webp',
   'assets/scenes/resp/keyart-v3-a-960.jpg',
@@ -130,15 +170,16 @@ if (exists('dist-share')) {
 
 // W6-18 / P0-3：结局 CG 白名单（W6-17 终审：publish.sh 第 5 步发布树白名单漏 endings，
 // dist 存在的 assets/endings/* 必须被拷贝，8 个文件）。
+/* W7-K1：结局 CG 统一转 WebP（8 张，内容/分辨率不变） */
 const ENDINGS_EXPECTED = [
-  'ending-ascend-v1.jpg',
-  'ending-ascend-v1-portrait.jpg',
-  'ending-passing-v1.jpg',
-  'ending-passing-v1-portrait.jpg',
-  'ending-fall-v1.jpg',
-  'ending-fall-v1-portrait.jpg',
-  'ending-retire-v1.jpg',
-  'ending-retire-v1-portrait.jpg',
+  'ending-ascend-v1.webp',
+  'ending-ascend-v1-portrait.webp',
+  'ending-passing-v1.webp',
+  'ending-passing-v1-portrait.webp',
+  'ending-fall-v1.webp',
+  'ending-fall-v1-portrait.webp',
+  'ending-retire-v1.webp',
+  'ending-retire-v1-portrait.webp',
 ];
 const endingsDir = 'dist/assets/endings';
 const endingsFiles = exists(endingsDir)
@@ -186,8 +227,13 @@ check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
     ? '11 个路径一致'
     : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
 
-// 玩法逻辑在 scenes.js，灵根金光层等样式在 scenes.html，两处合并检查。
-const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
+// 玩法逻辑在 scenes.js（W7-K1 起共享代码在 dist/chunks/*.js），灵根金光层等样式在 scenes.html，合并检查。
+const chunkDir = path.join(root, 'dist/chunks');
+const chunkText = exists('dist/chunks')
+  ? fs.readdirSync(chunkDir).filter((f) => /\.js$/.test(f))
+    .map((f) => { try { return fs.readFileSync(path.join(chunkDir, f), 'utf8'); } catch { return ''; } }).join('\n')
+  : '';
+const scenes = `${exists('dist/scenes.js') ? read('dist/scenes.js') : ''}\n${chunkText}\n${exists('dist/scenes.html') ? read('dist/scenes.html') : ''}`;
 for (const [name, needle] of [
   ['命簿总览', '这一世的账'],
   ['命簿记忆点', 'memoryDebtHtml'],

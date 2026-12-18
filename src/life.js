@@ -1,8 +1,19 @@
 /* ============================================================================
+ * W7-CAL 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 1933538）
+ * 本卡只调排期权重：余拍 E5 让拍份额（1/4 轮）+ E5 名场面不再压主线前 +
+ * 稀有层（E-14/15/16）在中段池加权；不改结局判定/单卡文本/卡面数值/WAY_PICK。
+ * 回滚：删下方 RARE_LAYER_RE/pickRareWith 与三处调用、恢复 ORDER/0.6 块与 e5Turn 条件。
+ * ========================================================================== */
+/* ============================================================================
  * W7-E2 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
  * 本卡只加十二结局「终章页」的静态落款 ENDING_CHAPTERS 与只读汇总 endingChapter()；
  * 不改 endingOfBase / deathEnding / 结算判定，不改路由与存档 key。
  * 回滚：删 ENDING_CHAPTERS 与 endingChapter()（scenes.js 会回退到旧结局页）。
+ * W7-E3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+ * 本卡只改心事排期：四类均衡加权抽样（散事/链式/末段/三途·邪门）、前 3 年自然引导、
+ * 链式续篇改走场景「叫住」（after 由硬门禁改为权重优先）、「未了之事」提醒所需字段。
+ * 不改事件卡/账本/回响判定，不改路由与存档 key；旧存档缺字段由 ensure 补默认。
+ * 回滚：移除 mindCategory/mindGuide* 段，恢复 mindSceneCall 排序与 mindFinish 的 next 自动挂载。
  * ========================================================================== */
 /* 灵墟 · 一世的账本（life 层）
  * ------------------------------------------------------------
@@ -77,7 +88,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
     LEDGER_RETURNS[_k] = [...(LEDGER_RETURNS[_k] || []), ...(_extMap[_k] || [])];
   }
 }
-import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
+import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine, bindChapterHelpers } from './data_chapters.js';
 import { ACT_GOALS, actGoalInfo, actGoalsTick, actCardFor, markActCardShown } from './act_goals.js';
 import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
 import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
@@ -528,6 +539,7 @@ export function ensure(state) {
   if (!l.mindSeen || typeof l.mindSeen !== 'object') l.mindSeen = {};
   if (!l.mindSnooze || typeof l.mindSnooze !== 'object') l.mindSnooze = {};
   if (!l.mindLast || typeof l.mindLast !== 'object') l.mindLast = {};
+  if (!l.mindCalled || typeof l.mindCalled !== 'object') l.mindCalled = {};
   if (!Array.isArray(l.relicMemo)) l.relicMemo = [];
   if (!Array.isArray(l.ledger)) l.ledger = [];
   if (!l.ledgerDone || typeof l.ledgerDone !== 'object') l.ledgerDone = {};
@@ -1093,6 +1105,7 @@ export function dslFinish(state, won, total) {
   l.dsl.last = l.year;
   l.dsl.done = (l.dsl.done || 0) + 1;
   if (won > (l.dsl.best || 0)) l.dsl.best = won;
+  if (!l.flags.fhTrialDone) l.flags.fhTrialDone = l.year;
 }
 
 /* 丹不是无限的：第一颗续六年，之后一颗比一颗少——身子已经有了，就不缺了。
@@ -4423,6 +4436,242 @@ export function echoCardFor(state, { due = false } = {}) {
   return forms[Math.floor(Math.random() * forms.length)](c);
 }
 
+/* ===== W7-A6 · 首小时「惊喜点」自然引导（16–22 岁窗口） =====
+ * 目标：第一次游玩的 6 年内，稳定遇到 5 类惊喜时刻。只补位，不改命理：
+ * 不新增随机权重、不改判定/数值/结局；只在骨架卡（主线/章节/账本/立愿/择路/
+ * 山门年景）让路之后，把本来就有、但排期可能被挤掉的卡按截止年补到面前。
+ * 所有状态都放在既有 l.flags / l.seen 里，不新增 life 顶层字段。
+ * 口径（报告同表）：
+ *   ① 回响/旧事 echo       17–22 岁 · 1 槽 · 每世 ≤1 · 用既有 ECHOES 模板
+ *   ② 人物重逢 reunion     18–22 岁 · 1 槽 · 每世 ≤1 · 既有再遇卡 e_*_2；窗口内用同一具名人物再出场 n_chen/n_shen
+ *   ③ 账本选择 ledger      18–22 岁 · 1 槽 · 每世 ≤1 · 既有 LEDGER_OPENERS
+ *   ④ 试炼/破境 trial      22 岁 · 0 槽 · 年度大比点名（世界钟，不靠抽卡）
+ *   ⑤ 本世高光卡 highlight 20–22 岁 · 1 槽 · 每世 ≤1 · 既有 a2e15_* 高光池
+ * 遮挡上限：每世最多 4 个引导位；同一年最多 2 槽（主拍/余拍各 1）；不占骨架卡。 */
+export const FIRST_HOUR_GUIDE = {
+  from: 16,
+  to: 22,
+  maxPerYear: 2,
+  maxPerLife: 4,
+  items: {
+    echo: {
+      name: '回响/旧事', from: 17, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；只在骨架卡让路后补位', fallback: '旧事不足 2 年时用既有 ECHOES 模板，仍以旧事回望卡出现',
+    },
+    reunion: {
+      name: '人物重逢', from: 18, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；同一年只出一次', fallback: '若自然已见 e_charm/e_fox/e_lib_letter/e_beggar，优先出既有再遇卡 e_*_2；否则出同一具名人物再出场 n_chen（lg_med_open 之后）/ n_shen（既有故人卡），不新造内容',
+    },
+    ledger: {
+      name: '账本选择', from: 18, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；不抢账本到期/主线', fallback: '既有 LEDGER_OPENERS（18 岁首笔，按年龄与场景取第一条可开的）',
+    },
+    trial: {
+      name: '试炼/破境', from: 22, to: 22, duration: '名册递到面前（面板 1 次，不占抽卡槽）',
+      occlusion: '0 抽卡槽（年度大比点名）', fallback: '未测灵根/大比不开时不伪造；breakGate 可达则破境，否则顺延 28 岁下一届（窗口内如实记未命中）',
+    },
+    highlight: {
+      name: '本世高光卡', from: 20, to: 22, duration: '1 抽卡槽（不额外耗年）',
+      occlusion: '每世 ≤1 槽；不抢骨架卡', fallback: '只从既有 a2e15_* 池取当前年龄可点的卡；无卡则空过，不写假卡',
+    },
+  },
+};
+
+const FH_ECHO_RE = /^(?:echo_(?:evil|bond|omen)\d?_|echo_(?:origin|way|goal|resolve|road)_|lg_lg_|fh_echo_)/;
+const FH_REUNION_RETURN_RE = /^(?:e_(?:charm|fox|beggar|lib_letter)_2|rv_meet_2|n_xiao3|a2_old_rival|c_herb_return|c_cat_again|c_zhao_bar|n_shen2|n_chen2|n_zhao2|n_nvzi2|n_laozu2)$/;
+const FH_REUNION_PAIRS = [
+  { seed: 'e_charm', ret: 'e_charm_2' },
+  { seed: 'e_fox', ret: 'e_fox_2' },
+  { seed: 'e_lib_letter', ret: 'e_lib_letter_2' },
+  { seed: 'e_beggar', ret: 'e_beggar_2' },
+];
+const FH_LEDGER_IDS = new Set(LEDGER_OPENERS.map((e) => e && e.id).filter(Boolean));
+
+function fhEventById(id) {
+  return EVENTS.find((e) => e && e.id === id)
+    || NPCCARDS.find((e) => e && e.id === id)
+    || null;
+}
+
+function fhRawStatus(state) {
+  const l = ensure(state);
+  const keys = Object.keys(l.seen || {});
+  const echoKey = keys.find((id) => FH_ECHO_RE.test(id)) || (l.flags.fhEchoDone ? 'fh_echo' : null);
+  const ledgerKey = keys.find((id) => FH_LEDGER_IDS.has(id) || /^lg_lg_/.test(id))
+    || ((l.ledger && l.ledger.length) || Object.keys(l.ledgerDone || {}).length || Object.keys(l.ledgerLost || {}).length ? 'ledger' : null);
+  const reunionKey = keys.find((id) => FH_REUNION_RETURN_RE.test(id))
+    || (l.flags.fhReunionDone ? (l.flags.fhReunionVia || 'reunion') : null)
+    || (l.flags.fhReunionFallback ? 'n_shen' : null);
+  const trialKey = (l.realm || 0) > 0 ? 'breakthrough'
+    : (l.flags.fhTrialDone || (l.dsl && l.dsl.done)) ? 'dsl'
+      : (l.flags.fhTrialAt || (l.dsl && l.dsl.due)) ? 'dsl_due'
+        : (l.trial || 0) > 0 ? 'trial' : null;
+  const highlightKey = keys.find((id) => id.startsWith('a2e15_')) || null;
+  const seedSeen = FH_REUNION_PAIRS.find((p) => l.seen[p.seed]);
+  return {
+    echo: { hit: !!echoKey, via: echoKey },
+    reunion: { hit: !!reunionKey, via: reunionKey, seed: seedSeen ? seedSeen.seed : (l.flags.fhReunionSeed || null), fallback: !!l.flags.fhReunionFallback },
+    ledger: { hit: !!ledgerKey, via: ledgerKey },
+    trial: { hit: !!trialKey, via: trialKey },
+    highlight: { hit: !!highlightKey, via: highlightKey },
+  };
+}
+
+/** 只读快照：首小时 5 个惊喜点当前命中情况（给 sim-first-hour / 报告 / UI 共用）。 */
+export function firstHourStatus(state) {
+  const l = ensure(state);
+  const items = fhRawStatus(state);
+  return {
+    year: l.year,
+    window: { from: FIRST_HOUR_GUIDE.from, to: FIRST_HOUR_GUIDE.to },
+    items,
+    hitN: ['echo', 'reunion', 'ledger', 'trial', 'highlight'].filter((k) => items[k].hit).length,
+    allHit: ['echo', 'reunion', 'ledger', 'trial', 'highlight'].every((k) => items[k].hit),
+  };
+}
+
+function fhMarkGuide(l, card, key) {
+  const id = card.id;
+  if (!l.seen[id]) l.lastNewAt = l.year;
+  l.seen[id] = 1;
+  l.seenYear = l.seenYear || {};
+  l.seenYear[id] = l.year;
+  l.seenCount = l.seenCount || {};
+  l.seenCount[id] = (l.seenCount[id] || 0) + 1;
+  l.flags.fhGuideN = (Number(l.flags.fhGuideN) || 0) + 1;
+  l.flags[`fhGuide_${key}`] = l.year;
+}
+
+function firstHourLedgerCard(state, sceneId) {
+  const l = ensure(state);
+  const seenN = LEDGER_OPENERS.filter((e) => l.seen[e.id]).length;
+  if (seenN >= LEDGER_OPENERS.length) return null;
+  if ((l.ledger || []).length >= 8) return null;
+  const due = 18 + seenN * LEDGER_OPENER_GAP;
+  if (l.year < due) return null;
+  const open = LEDGER_OPENERS.filter((e) => !l.seen[e.id] && (!e.ageMin || l.year >= e.ageMin));
+  if (!open.length) return null;
+  const fit = open.filter((e) => e.scenes.includes(ANY) || e.scenes.includes(sceneId) || !sceneId);
+  const card = (fit.length ? fit : open).slice().sort((a, b) => (a.ageMin || 0) - (b.ageMin || 0))[0];
+  if (!card) return null;
+  l.openerAt = l.year;
+  return sceneId ? { ...card, scene: sceneId } : card;
+}
+
+function firstHourEchoCard(state) {
+  const l = ensure(state);
+  if (l.year < 17 || l.year > 22) return null;
+  if (l.flags.fhEchoDone || Number(l.echoAt) === l.year) return null;
+  if (!Array.isArray(l.chronicle) || !l.chronicle.length) return null;
+  const fresh = (c) => c && !c.echoed && c.year < l.year;
+  const kinds = ['evil', 'bond', 'omen'].filter((k) => l.chronicle.some((c) => fresh(c) && c.kind === k));
+  let k = 'omen';
+  let c = null;
+  if (kinds.length) {
+    k = kinds[Math.floor(Math.random() * kinds.length)];
+    const list = l.chronicle.filter((x) => fresh(x) && x.kind === k);
+    c = list[Math.floor(Math.random() * list.length)] || null;
+  } else {
+    const any = l.chronicle.filter(fresh);
+    c = any[Math.floor(Math.random() * any.length)] || null;
+  }
+  if (!c) return null;
+  const forms = ECHOES[k] || ECHOES.omen;
+  if (!forms || !forms.length) return null;
+  c.echoed = 1;
+  l.echoAt = l.year;
+  l.flags.fhEchoDone = l.year;
+  return forms[Math.floor(Math.random() * forms.length)](c);
+}
+
+function firstHourReunionCard(state, sceneId) {
+  const l = ensure(state);
+  // 1) 自然已经露过面的卖符人/狐/旧信/散修：直接出既有「再遇」卡 e_*_2（跨年才算重逢）
+  for (const p of FH_REUNION_PAIRS) {
+    if (!l.seen[p.seed] || l.seen[p.ret]) continue;
+    const sy = (l.seenYear && l.seenYear[p.seed]) || l.flags.fhReunionSeedAt || l.year;
+    if (l.year <= sy) continue;
+    const c = fhEventById(p.ret);
+    if (!c) continue;
+    if (c.cond) { try { if (!c.cond(state)) continue; } catch { continue; } }
+    if (namesGone(l, c)) continue;
+    l.flags.fhReunionDone = l.year;
+    l.flags.fhReunionPair = `${p.seed}>${p.ret}`;
+    l.flags.fhReunionVia = p.ret;
+    return sceneId ? { ...c, scene: sceneId } : c;
+  }
+  // 2) 单槽既有「同一具名人物再出场」：lg_med_open 之后陈执事（n_chen）；不行就沈三（n_shen）
+  //    不新造内容、不改判定；只把本来排不上的人物卡按首小时窗口递到面前。
+  const cands = ['n_chen', 'n_shen', 'n_zhao', 'n_laozu', 'n_nvzi'];
+  for (const id of cands) {
+    if (l.seen[id]) continue;
+    if (id === 'n_chen' && !l.seen.lg_med_open) continue; // 陈执事要先在炉边那碗药里露过面
+    const c = fhEventById(id);
+    if (!c) continue;
+    if (c.cond) { try { if (!c.cond(state)) continue; } catch { continue; } }
+    if (namesGone(l, c)) continue;
+    l.flags.fhReunionDone = l.year;
+    l.flags.fhReunionVia = id;
+    return sceneId ? { ...c, scene: sceneId } : c;
+  }
+  return null;
+}
+
+function firstHourHighlightCard(state, sceneId) {
+  const l = ensure(state);
+  if (l.year < 20 || l.year > 22) return null;
+  const pool = EVENTS.filter((e) => e && /^a2e15_/.test(e.id || '')
+    && !l.seen[e.id] && !e.debug
+    && (!e.ageMin || l.year >= e.ageMin)
+    && (!e.ageMax || l.year <= e.ageMax)
+    && (!e.cond || e.cond(state))
+    && !namesGone(l, e)
+    && (!e.scenes || e.scenes.includes(ANY) || e.scenes.includes(sceneId)));
+  if (!pool.length) return null;
+  return (fates.weightedPick && fates.weightedPick(state, pool)) || pool[0];
+}
+
+function firstHourGuideFor(state, sceneId) {
+  const l = ensure(state);
+  const G = FIRST_HOUR_GUIDE;
+  const y = l.year;
+  if (!l.origin || y < G.from || y > G.to) return null;
+  if (l.flags.fhGuideOff) return null; // 仅供 A6 模拟对照（--no-guide），正式流程不写
+  if (Number(l.flags.fhGuideAt) === y && Number(l.flags.fhGuideNYear) >= G.maxPerYear) return null;
+  if (Number(l.flags.fhGuideAt) !== y) {
+    l.flags.fhGuideAt = y;
+    l.flags.fhGuideNYear = 0;
+  }
+  if ((Number(l.flags.fhGuideN) || 0) >= G.maxPerLife) return null;
+  const st = fhRawStatus(state);
+  const tryOne = (key, fn) => {
+    if ((Number(l.flags.fhGuideN) || 0) >= G.maxPerLife) return null;
+    const card = fn();
+    if (!card || !card.id) return null;
+    fhMarkGuide(l, card, key);
+    l.flags.fhGuideNYear = (Number(l.flags.fhGuideNYear) || 0) + 1;
+    return card;
+  };
+  // 截止顺序：账本 18 → 人物重逢 18 → 回响 17 → 高光 20；最晚 22 岁全部落位
+  if (!st.ledger.hit && y >= G.items.ledger.from) {
+    const c = tryOne('ledger', () => firstHourLedgerCard(state, sceneId));
+    if (c) return c;
+  }
+  if (!st.reunion.hit && y >= G.items.reunion.from) {
+    const c = tryOne('reunion', () => firstHourReunionCard(state, sceneId));
+    if (c) return c;
+  }
+  if (!st.echo.hit && y >= G.items.echo.from) {
+    const c = tryOne('echo', () => firstHourEchoCard(state));
+    if (c) return c;
+  }
+  if (!st.highlight.hit && y >= G.items.highlight.from) {
+    const c = tryOne('highlight', () => firstHourHighlightCard(state, sceneId));
+    if (c) return c;
+  }
+  return null;
+}
+
 /* 有名字的人：只在特定地方出现，只出现一次。他们记得你。 */
 export const NPCCARDS = [
   {
@@ -5659,6 +5908,7 @@ EVENTS.push(...CHAIN2);
 EVENTS.push(...DAOX);
 // 因果三链的开头：借出去、救下来、结下仇。回响不在这里，到期由 ledgerEventFor 给。
 EVENTS.push(...LEDGER_OPENERS);
+bindChapterHelpers({ ensure, addFavor, log, spend, gainMerit, addLingshi, ledgerAdd });
 EVENTS.push(...RIVAL_CARDS);
 // 后山见闻：只有这一世在门径里走到过某一层，才开得出对应的卡。
 EVENTS.push(...TRIAL);
@@ -5726,6 +5976,16 @@ function e5ArcCardFor(state, sceneId, onlyName = false) {
   return cand[0];
 }
 
+// W7-CAL 稀有层加权：E-14/15/16（a2e12/13/14，50 张）在中段池内加权抽取，
+// 不改单卡文本/数值，只提高未见稀有卡先露面的机会。
+const RARE_LAYER_RE = /^a2e1[234]_/;
+const pickRareWith = (state, arr, p = 0.6) => {
+  if (!arr || !arr.length) return null;
+  const rare = arr.filter((e) => RARE_LAYER_RE.test(e.id || ''));
+  if (rare.length && Math.random() < p) return fates.weightedPick(state, rare);
+  return fates.weightedPick(state, arr);
+};
+
 export function drawEvent(state, sceneId, force = false) {
   const l = ensure(state);
   syncDungeon(state); // 剑狱回山：有没接收的记录就先落账
@@ -5758,9 +6018,19 @@ export function drawEvent(state, sceneId, force = false) {
     (!e.ageMax || l.year <= e.ageMax);
   // G-05 命格权重：没选命格时与原来完全同一套均匀抽；选了才按命格偏置
   const pick = (arr) => (arr.length ? fates.weightedPick(state, arr) : null);
+  const pickRare = (arr, p = 0.6) => pickRareWith(state, arr, p);
   // 0.9) 系统兜底：文本里点名的人已经下山/不在了，这张卡就不该再发。
   //      例：陈执事四十一岁调去后山，之后任何写着他名字的卡都不再出现。
   const clean = (e) => !namesGone(l, e);
+
+  // 0.005a) 首账兜底：进山门后最迟 21 岁前给一次开链机会（W7-F6）。
+  //        单抽卡/年时，18–20 岁的 wx_ 择路链卡会把 0.01b 的必见首账挤到
+  //        27–30 岁；这里在切片池之前补一道 21 岁的兜底，18–20 岁仍按原顺序
+  //        （立愿/择路/第一笔账），不改变双抽卡模拟里的既有节奏。
+  if (l.year >= 21 && !wayPickDue(state) && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
+    const firstOpen = ledgerOpenerFor(state, sceneId);
+    if (firstOpen) return firstOpen;
+  }
 
   // 0.005) 切片内容优先：择路链 / 剑狱因果链到期后，不能永远排在主线后面。
   //        主线几乎年年有话（50 世实测：三条新链 0 次），这里每次只放一张，
@@ -5845,6 +6115,32 @@ export function drawEvent(state, sceneId, force = false) {
   if (l.year >= 18 && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
     const firstOpen = ledgerOpenerFor(state, sceneId);
     if (firstOpen) return firstOpen;
+  }
+
+  // 0.01c) 旧事回望 / 世界回声：到期后再等两年仍被主线/章节挤掉，就给独立卡位。
+  //        W7-F6：A-16 P1-6 实测旧事回望、世界回声在整世都可能 0 次；这里只保
+  //        「已到期 + 宽限两年」的那一拍。主线、章节、命里人、愿、账本仍先走；
+  //        十八岁前的出身/立愿/择路与第一笔账也先走（本段排在其后）。
+  {
+    const anyLedgerDue = (l.ledger || []).some((e) => l.year >= e.due && e.shown !== l.year);
+    const lastOld = Number(l.echoAt) || 18;
+    if (!anyLedgerDue && l.year >= lastOld + ECHO_GAP + 2) {
+      const oldDue = echoCardFor(state, { due: true });
+      if (oldDue) {
+        l.evCount += 1;
+        l.lastEv = l.year;
+        return oldDue;
+      }
+    }
+    const worldDueAt = l.pathEchoAt ? Number(l.pathEchoAt) + PATH_ECHO_GAP + 2 : 32;
+    if (!anyLedgerDue && l.year >= worldDueAt) {
+      const worldDue = worldEchoFor(state, { due: true });
+      if (worldDue) {
+        l.evCount += 1;
+        l.lastEv = l.year;
+        return worldDue;
+      }
+    }
   }
 
   // 0.02) 命里人：二十二岁以后认一个人。不是每一年都问，认一次就够；
@@ -5965,7 +6261,7 @@ export function drawEvent(state, sceneId, force = false) {
         pool = avail.filter((e) => cat(e) === want);
       }
       if (pool.length) {
-        const c = pick(pool);
+        const c = pickRare(pool);
         l.seen[c.id] = 1;
         l.seenYear[c.id] = l.year;
         l.seenCount[c.id] = (l.seenCount[c.id] || 0) + 1;
@@ -5990,21 +6286,8 @@ export function drawEvent(state, sceneId, force = false) {
   const opener = ledgerOpenerFor(state, sceneId);
   if (opener) return opener;
 
-  // 0.6) W7-E5 名场面（12 张）：每人一张，一世只来一次。排在主线前只占 12 拍，
-  //       初见/共事/了结由 E5 账本与余拍补，不动主线判定与账本到期。
-  {
-    const e5Card = e5ArcCardFor(state, sceneId, true);
-    if (e5Card) {
-      const wasNew = !l.seen[e5Card.id];
-      l.seen[e5Card.id] = 1;
-      l.seenYear[e5Card.id] = l.year;
-      l.seenCount[e5Card.id] = (l.seenCount[e5Card.id] || 0) + 1;
-      if (wasNew) l.lastNewAt = l.year;
-      l.evCount += 1;
-      l.lastEv = l.year;
-      return sceneId ? { ...e5Card, scene: sceneId } : e5Card;
-    }
-  }
+  // 0.6) W7-CAL：E5 名场面不再整块压在主线前，改由余拍 1/4 份额与 0.655 共享让拍；
+  //       主线与账本正常先行，避免 12 张名场面把主线推高龄后放大光阴倍率。
 
   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
   const beat = nextBeat(state);
@@ -6159,6 +6442,17 @@ export function drawEvent(state, sceneId, force = false) {
     if (own.length && (!seenAny || Math.random() < 0.72)) card = pick(own);
   }
 
+  // 0.866) W7-A6 首小时自然引导：骨架卡都让完路后，16–22 岁缺哪类惊喜点就补哪类。
+  //        只补既有内容，不改抽卡权重/判定；年度遮挡上限见 FIRST_HOUR_GUIDE。
+  if (!card) {
+    const fhCard = firstHourGuideFor(state, sceneId);
+    if (fhCard) {
+      l.evCount += 1;
+      l.lastEv = l.year;
+      return sceneId ? { ...fhCard, scene: sceneId } : fhCard;
+    }
+  }
+
   // 0.85+) 第二幕：二十六到七十五岁，主线、章节、山门、愿、命里人、出身/灵根
   //        的第一件都让开之后，剩下的年份先给中段的小事，再轮到路线/试炼/整池。
   //        它们是这一世的中段血肉，不该排在一整池骰子后面等运气。
@@ -6168,7 +6462,7 @@ export function drawEvent(state, sceneId, force = false) {
     const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
     // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
     const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
-    if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pick(midPool);
+    if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pickRare(midPool);
   }
 
   // 0.86) 普通奇遇的抽签门：第一次必出；之后每 2 年必出，其余 45%。
@@ -6386,6 +6680,18 @@ export function drawSideEvent(state, sceneId) {
   const scene = sceneId || 'map';
   if (isDead(state)) return null;
   if (l.sideYear === l.year) return null; // 一年只补一拍
+  // W7-A6：首小时惊喜点引导优先占余拍位（17 岁起，仍是一年只补一拍；骨架卡在主拍先走）
+  if (l.origin) {
+    const fhCard = firstHourGuideFor(state, sceneId);
+    if (fhCard) {
+      l.sideYear = l.year;
+      l.sideN = (Number(l.sideN) || 0) + 1;
+      l.evCount += 1;
+      l.lastEv = l.year;
+      if (fhCard.trial) l.lastTrialCardN = l.drawN || 0;
+      return scene ? { ...fhCard, scene } : fhCard;
+    }
+  }
   if (l.year < 18 || !l.origin) return null; // 出身前后先让主拍把开头讲完
   const midOpen = l.year >= 26 && l.year <= 76;
   const isSkeleton = (e) => {
@@ -6445,20 +6751,22 @@ export function drawSideEvent(state, sceneId) {
     if (e.chain || e.seq > 1 || /_2$/.test(id)) return 'chain';
     return 'other';
   };
-  const ORDER = ['mid', 'daily', 'chain', 'other'];
+  const ORDER = ['mid', 'daily', 'mid', 'other', 'chain'];
   /* W7-E5 核心 12 人弧线：余拍专用排期（只用既有 l.seen / l.ledger，不新增存档字段）。
-     双数年给 1 张未见过的初遇/名场面（先关窗的优先），单数年给 1 张到期的 E5 回响；
+     W7-CAL 把 E5 余拍份额收为每 4 个余拍让 1 拍（到期回响优先，其次未见初遇/名场面），
+     其余 3 拍交还中段/日常/续篇/其它轮转，避免 E5 独占余拍把稀有层与卡数摊薄；
      主拍仍照常抽卡，余拍只在没人先给过时补位。 */
   let card = null;
-  if (l.year >= 18) {
+  const e5Turn = l.year >= 18 && ((Number(l.sideTurn) || 0) % 4 === 0);
+  if (e5Turn) {
     const e5Due = (l.ledger || []).some((e) => {
       if (!String(e.chain || '').startsWith('e5')) return false;
       if (l.year < e.due || e.shown === l.year) return false;
       return e.scene === ANY || e.scene === scene || !sceneId || l.year >= e.due + 2;
     });
     if (e5Due) card = ledgerEventFor(state, sceneId, 'e5');
+    if (!card) card = e5ArcCardFor(state, sceneId);
   }
-  if (!card) card = e5ArcCardFor(state, sceneId);
   if (!card) {
     const avail = EVENTS.filter(fitsSide);
     if (!avail.length) return null;
@@ -6470,7 +6778,7 @@ export function drawSideEvent(state, sceneId) {
       if (hit.length) { chosen = hit; break; }
     }
     if (!chosen.length) return null;
-    card = fates.weightedPick(state, chosen);
+    card = pickRareWith(state, chosen);
   }
   if (!card) return null;
   l.seen[card.id] = 1;
@@ -7596,7 +7904,7 @@ export const STORY = [
   {
     id: 's01_gate', at: 16, act: 1, sig: true, scene: 'gate',
     title: '山门只收三个人',
-    body: '执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。他手里的笔杆已经磨得发亮，纸角压着一块旧镇纸，山门外还有几个少年探头往里看，谁也不敢进来。镇纸缺了一角，底下压着半张发黄的旧名册，风一翻，露出前一年那三个名字，墨迹都淡了。执事把笔尖在砚沿上磕了磕，一小滴墨落在纸边。最前面那个少年的鞋底已经磨破，鞋尖在石阶上蹭了一下。他往前迈了半步，又缩回去，手一直攥着衣角。',
+    body: '执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。他手里的笔杆已经磨得发亮，纸角压着一块旧镇纸，山门外还有几个少年探头往里看，谁也不敢进来。<details class="bio-fold"><summary style="min-height:0;padding:7px 10px">细看</summary><div class="bf-body">镇纸缺了一角，底下压着半张发黄的旧名册，风一翻，露出前一年那三个名字，墨迹都淡了。执事把笔尖在砚沿上磕了磕，一小滴墨落在纸边。最前面那个少年的鞋底已经磨破，鞋尖在石阶上蹭了一下。他往前迈了半步，又缩回去，手一直攥着衣角。</div></details>',
     opts: [
       { t: '跪下，求一个名字（一年）', res: '他低头看了你很久，把笔递过来：「自己写。写小一点。」你接过笔，手有点抖，写了三遍才把名字写全。',
         fx: (s) => { spend(s, 1); setFlag(s, 'kneel'); ensure(s).wu += 1; log(s, 'deed', '你在山门口跪了一年，换来一个「外门」的名分。'); } },
@@ -9601,6 +9909,7 @@ export function breakthrough(state, modeId = 'steady') {
   }
   l.realm = cur + 1;
   l.realmAt = l.year; // 破境这一年，路线的新一层卡池开张
+  if (!l.flags.fhBreakAt) l.flags.fhBreakAt = l.year;
   // 到境必须渡小劫：不是台上那一道雷，它只问「这副身子装不装得下这一境的寿元」。
   // 过了拿全额；不过则境界照旧，寿元只长到区间中点——面板上那句文案就是这么来的。
   const half = Math.round((REALMS[cur].span + next.span) / 2);
@@ -11126,6 +11435,7 @@ export function annualTick(state) {
     l.dsl.due = 1;
     l.dsl.dueYear = l.year;
     l.dsl.poked = 0;
+    if (!l.flags.fhTrialAt) l.flags.fhTrialAt = l.year;
     out.push('宗门大比：执事房把你的名字贴上了墙');
   }
   // 月俸：每五年一领。地位不是虚名，执事房认这个
@@ -12062,6 +12372,22 @@ export function mindTick(state) {
       out.push(`「${def.title}」没能了结。`);
     }
   }
+  // W7-E3：前 3 年必给 2–3 件自然引导卡（newbie_start 开局已给；不够 2 件时补一件 starter）
+  if (l.year <= START_YEAR + 2) {
+    const haveN = (l.mind || []).length + Object.keys(l.mindDone || {}).length + Object.keys(l.mindLost || {}).length;
+    if (haveN < 2 && l.mind.length < MIND_MAX) {
+      const starter = ['newbie_start', 'sect_copy', 'self_sea', 'mx_self_scroll', 'mx_self_herb_years']
+        .map((id) => MIND_BY_ID[id])
+        .find((d) => d && !l.mindDone[d.id] && !l.mindLost[d.id] && !l.mind.some((m) => m.id === d.id)
+          && (!d.when || d.when(l, state)) && (!d.npc || !isGone(l, d.npc)));
+      if (starter) {
+        l.mind.push({ id: starter.id, got: l.year, due: l.year + (starter.due || 8) });
+        l.mindCalled[starter.id] = l.year;
+        log(state, 'bond', `你自己记下一件事：${starter.title}。`, starter.npc || null);
+        out.push(`心上多了一件事：${starter.title}`);
+      }
+    }
+  }
   if (l.mind.length < MIND_MAX && l.mindLock < l.year) {
     // 有 scene 的事由"走到那里被人叫住"接取，不在这儿凭空落到心上
     const cand = MINDS.filter((d) => !d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
@@ -12127,21 +12453,9 @@ export function mindFinish(state, id) {
     keepsake = k.name;
     log(state, 'deed', `你收下了${k.name}。`, def.npc || null);
   }
-  // 一件事了了，下一件才会浮上来
+  // 一件事了了，下一件仍走场景「叫住」接取：不再自动塞到心上。
+  // 这样链条不会绕过叫住、也不会一口气占满心事位。
   let nextTitle = '';
-  if (def.next) {
-    const nx = MIND_BY_ID[def.next];
-    if (nx && !l.mindDone[def.next] && !l.mindLost[def.next]
-      && !l.mind.some((x) => x.id === def.next) && l.mind.length < MIND_MAX
-      // 与 mindTick 候选口径一致：托付的人（含双人线另一位）已离场，就别再挂上去
-      && (!nx.npc || !isGone(l, nx.npc))
-      && !(nx.party || []).some((x) => isGone(l, x))) {
-      l.mind.push({ id: def.next, got: l.year, due: l.year + (nx.due || 8) });
-      const who = nx.npc ? (NPCS[nx.npc] || {}).name : '你自己';
-      log(state, 'bond', `${who}又提起一件事：${nx.title}。`, nx.npc || null);
-      nextTitle = nx.title;
-    }
-  }
   return {
     ok: true, text: pay.log || '这件事，算了了。',
     merit: pay.merit || 0, bond: pay.bond || 0, next: nextTitle, keepsake, pairLine,
@@ -12175,6 +12489,41 @@ export function mindLostInfo(state, id) {
 /* ---------------- 走到那儿，他叫住你 ----------------
  * 链式的事不按年凭空落到心上：你在广场、丹房、剑冢露面，
  * 那个人才会开口。一年同一个地方只开一次口，免得烦。 */
+/** 心事四类（W7-E3）：散事 / 链式旧账 / 末段 / 三途·邪门。
+ *  分类只用于「叫住」时的均衡抽样，不写存档、不改卡面。 */
+export const MIND_CATS = ['daily', 'chain', 'late', 'path'];
+export function mindCategory(d) {
+  if (!d) return 'daily';
+  const src = d.when ? String(d.when) : '';
+  if (/hasOrth|hasDark/.test(src)) return 'path';
+  if (/year\s*>=\s*(60|70)|span|yearsLeft/.test(src)) return 'late';
+  if (d.chain || d.after || d.next) return 'chain';
+  return 'daily';
+}
+/** 前件已了、已失约/搁下、被叫住过，或本来就是新起一头（step 1）——算「顺理成章」。
+ *  W7-E3：after 不再做硬门禁（深链会在半路锁死），只做抽样权重（见 mindSceneCall）。 */
+function mindAfterSatisfied(l, d) {
+  if (!d || !d.after) return true;
+  if ((l.mindDone && l.mindDone[d.after]) || (l.mindLost && l.mindLost[d.after])) return true;
+  if (l.mindCalled && l.mindCalled[d.after]) return true;
+  if (d.step === 1) return true;
+  return false;
+}
+function mindAfterOk() { return true; }
+function mindCatServed(l) {
+  const out = { daily: 0, chain: 0, late: 0, path: 0 };
+  const bump = (id) => {
+    const d = MIND_BY_ID[id];
+    if (!d) return;
+    const c = mindCategory(d);
+    out[c] = (out[c] || 0) + 1;
+  };
+  for (const id of Object.keys(l.mindDone || {})) bump(id);
+  for (const id of Object.keys(l.mindLost || {})) bump(id);
+  for (const m of l.mind || []) bump(m.id);
+  return out;
+}
+
 export function mindSceneCall(state, scene) {
   const l = ensure(state);
   if (!scene) return null;
@@ -12202,7 +12551,7 @@ export function mindSceneCall(state, scene) {
   const cand = MINDS.filter((d) => d.scene === scene
     && !l.mindDone[d.id] && !l.mindLost[d.id]
     && !l.mind.some((m) => m.id === d.id)
-    && (!d.after || l.mindDone[d.after])
+    && mindAfterOk(l, d)
     && (!d.when || d.when(l, state))
     && (!d.npc || !isGone(l, d.npc))
     && !(l.mindSnooze[d.id] > l.year) // 说了「先记着」的，先放几年
@@ -12210,17 +12559,33 @@ export function mindSceneCall(state, scene) {
     .sort((a, b) => (b.weight || 0) - (a.weight || 0));
 
   if (cand.length) {
-    // 不再总是同一个：上一回在这儿叫住你的事先让一让；还有别的可接，就按权重抽一件。
-    // 用 Math.random，刷新一次换个人，别让同一个人每次都守在原地。
+    // 四类均衡加权抽样：先在当前场景可接的四类里挑「这一世欠得最多」的一类，
+    // 类内再按压平后的权重抽（权重仍有分量，但不让高权卡把低权卡永久挤掉）。
+    // 上一回在这儿叫住你的事先让一让；用 Math.random，刷新一次换个人。
     const lastId = l.mindLast[scene];
     let pool = cand.filter((x) => x.id !== lastId);
     if (!pool.length) pool = cand;
-    const wsum = pool.reduce((n, x) => n + Math.max(1, x.weight || 1), 0);
+    const groups = {};
+    for (const x of pool) {
+      const c = mindCategory(x);
+      (groups[c] = groups[c] || []).push(x);
+    }
+    const served = mindCatServed(l);
+    const cats = Object.keys(groups);
+    const minServed = Math.min(...cats.map((c) => served[c] || 0));
+    const tied = cats.filter((c) => (served[c] || 0) === minServed);
+    const cat = tied[Math.floor(Math.random() * tied.length)] || cats[0];
+    const catPool = groups[cat];
+    const wOf = (x) => (1 + (Math.max(1, x.weight || 1) - 1) * 0.08)
+      * (mindAfterSatisfied(l, x) ? 3 : 1)
+      * (l.mindCalled && l.mindCalled[x.id] ? 0.15 : 1);
+    const wsum = catPool.reduce((n, x) => n + wOf(x), 0);
     let roll = Math.random() * wsum;
-    let d = pool[pool.length - 1];
-    for (const x of pool) { roll -= Math.max(1, x.weight || 1); if (roll <= 0) { d = x; break; } }
+    let d = catPool[catPool.length - 1];
+    for (const x of catPool) { roll -= wOf(x); if (roll <= 0) { d = x; break; } }
     l.mindSeen[scene] = l.year;
     l.mindLast[scene] = d.id;
+    l.mindCalled[d.id] = l.year;
     const who = d.party
       ? { name: partyNames(state, d).join('、'), role: '两个人的事' }
       : d.npc ? (NPCS[d.npc] || { name: d.npc, role: '' }) : { name: '自己', role: '答应过自己的事' };
@@ -12238,9 +12603,12 @@ export function mindSceneCall(state, scene) {
     const short = !partyReady(state, d);
     const miss = short ? partyMissing(state, d).map((x) => personDefOf(state, x).name).join('、') : '';
     l.mindSeen[scene] = l.year;
+    const leftN = mindLeft(state, hang);
+    const dueTxt = leftN <= 0 ? '今年到期' : `只剩 ${leftN} 年`;
     return {
       kind: 'hint', id: hang.id, def: d, who, title: d.title,
-      line: short ? `那件事得两个人一起了结。还差${miss}。` : `${who.name}没提那件事，只往你这边看了一眼。`,
+      line: short ? `那件事得两个人一起了结。还差${miss}。`
+        : `${who.name}没提那件事，只往你这边看了一眼。${leftN <= 2 ? `（${dueTxt}）` : ''}`,
     };
   }
   return null;
@@ -12252,7 +12620,7 @@ export function mindOffer(state, id) {
   const d = mindDef(id);
   if (!d || l.mindDone[id] || l.mindLost[id] || l.mind.some((m) => m.id === id)) return false;
   if (l.mind.length >= MIND_MAX) return false;
-  if (d.after && !l.mindDone[d.after]) return false;
+  if (d.after && !mindAfterOk(l, d)) return false;
   if (!partyReady(state, d)) return false; // 人没齐，这话接不下来
   l.mind.push({ id, got: l.year, due: l.year + (d.due || 8) });
   const who = d.npc ? (NPCS[d.npc] || {}).name : '你自己';
@@ -13332,6 +13700,20 @@ export function nextStep(state) {
   // 底栏几千年都是「去藏经阁学一门手艺」，破境和渡劫那句永远轮不到。
   if (!state.spirit) return go('去广场测灵根', '灵根定了，路才有数', { panel: 'gate' });
 
+  // 3.1 灵根已测、愿未立：先过完这几年，十八岁去广场立愿。
+  //     W7-F6：原先这里直接落到 4.5「去炼丹房学一门手艺」，与测灵根页、
+  //     HUD 入门「立下这一世的愿」三处指向互相打架（A-16 P1-4）。
+  if (!l.run || !l.run.key) {
+    const ready = l.year >= 18;
+    return go(
+      ready ? '去广场立愿' : '等十八岁立愿',
+      ready
+        ? '下一张卡就会问你（结丹 / 报仇 / 护山 / 寻人）'
+        : '结丹 / 报仇 / 护山 / 寻人 · 想先备药可去迷雾森林采药',
+      { scene: 'map' }
+    );
+  }
+
   // 3.6 门后：化神不是到顶，是站到了门口。把通关条件写在指引里，最后一条路
   if (realmIndex(state) >= RANKS.length - 1) {
     if (minds.length) {
@@ -13423,7 +13805,7 @@ export function nextStep(state) {
   if (minds.length < MIND_MAX) {
     const offer = MINDS.filter((d) => d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
       && !minds.some((m) => m.id === d.id)
-      && (!d.after || l.mindDone[d.after])
+      && mindAfterOk(l, d)
       && (!d.when || d.when(l, state))
       && (!d.npc || !isGone(l, d.npc))
       && partyReady(state, d))

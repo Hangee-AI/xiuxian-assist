@@ -1,0 +1,74 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    100,
+    999
+  ],
+  "runsTotal": 280,
+  "kinds": 12,
+  "counts": {
+    "bound": 39,
+    "stele": 28,
+    "return": 27,
+    "push": 28,
+    "back": 26,
+    "well": 23,
+    "thunder": 30,
+    "lamp": 26,
+    "demon": 5,
+    "heir": 21,
+    "nameless": 13,
+    "none_none": 10,
+    "out": 3,
+    "none_unfinished": 1
+  },
+  "combinedMaxPct": 13.9,
+  "perSeed": [
+    {
+      "seed": 1,
+      "maxSharePct": 15,
+      "out": 0,
+      "demon": 2
+    },
+    {
+      "seed": 2,
+      "maxSharePct": 12.5,
+      "out": 0,
+      "demon": 0
+    },
+    {
+      "seed": 3,
+      "maxSharePct": 15,
+      "out": 1,
+      "demon": 1
+    },
+    {
+      "seed": 4,
+      "maxSharePct": 15,
+      "out": 0,
+      "demon": 1
+    },
+    {
+      "seed": 5,
+      "maxSharePct": 12.5,
+      "out": 1,
+      "demon": 1
+    },
+    {
+      "seed": 100,
+      "maxSharePct": 15,
+      "out": 1,
+      "demon": 0
+    },
+    {
+      "seed": 999,
+      "maxSharePct": 15,
+      "out": 0,
+      "demon": 0
+    }
+  ]
+}

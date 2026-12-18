@@ -1,0 +1,138 @@
+{
+  "card": "W7-G4F",
+  "title": "G4 触控 <44px 清单归零",
+  "generatedAt": "2026-12-18T20:09:57.856361+00:00",
+  "baseline": "lingxu/integration@b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845",
+  "basedOn": "deliver/W7-G4@41d9da4d224b55621dc6848208a95cbd69998164",
+  "branch": "deliver/W7-G4F",
+  "scope": "仅外扩命中区，不改视觉尺寸；未改路由与存档 key；未 push integration/main；未 force。",
+  "summary": {
+    "g4List": 25,
+    "fixed": 23,
+    "residual": 2,
+    "mainFlow": {
+      "before": 23,
+      "after": 0
+    },
+    "allPages": {
+      "before": 25,
+      "after": 2
+    },
+    "verify": {
+      "targets": 25,
+      "pass44": 23,
+      "fail44": 2,
+      "probeAllOk": 24,
+      "probeFail": 1,
+      "overlapPairs": 2
+    },
+    "beforeAfterVerify": {
+      "before": {
+        "targets": 25,
+        "pass44": 0,
+        "fail44": 25,
+        "probeAllOk": 24,
+        "probeFail": 1,
+        "overlapPairs": 2
+      },
+      "after": {
+        "targets": 25,
+        "pass44": 23,
+        "fail44": 2,
+        "probeAllOk": 24,
+        "probeFail": 1,
+        "overlapPairs": 2
+      }
+    },
+    "g4Audit": {
+      "before": {
+        "pagesWithSmallTargets": {
+          "title": 7,
+          "scenes-initial": 2,
+          "petal2d": 3,
+          "walk": 2,
+          "scenes-identity": 1
+        },
+        "panelSmallTargets": {
+          "title-settings": 12,
+          "title-ledger": 7,
+          "title-legal": 12
+        }
+      },
+      "after": {
+        "pagesWithSmallTargets": {
+          "walk": 2
+        },
+        "panelSmallTargets": {}
+      }
+    }
+  },
+  "files": {
+    "deliver": [
+      "deliver/W7-G4F/README.txt",
+      "deliver/W7-G4F/verify_g4f.py",
+      "deliver/W7-G4F/results.json",
+      "deliver/W7-G4F/manifest.json",
+      "deliver/W7-G4F/SHA256SUMS.txt"
+    ],
+    "report": "docs/handoff/REPORT_W7-G4F.md",
+    "evidence": [
+      "docs/review/w7/G4F/before/",
+      "docs/review/w7/G4F/after/",
+      "docs/review/w7/G4F/gates/"
+    ]
+  },
+  "commands": [
+    {
+      "cmd": "npm run build:all",
+      "exit": 0,
+      "log": "docs/review/w7/G4F/gates/build-all.log"
+    },
+    {
+      "cmd": "python3 deliver/W7-G4F/verify_g4f.py --dist dist --out docs/review/w7/G4F/after --label after",
+      "exit": 0,
+      "log": "docs/review/w7/G4F/after/g4f-measure.json"
+    },
+    {
+      "cmd": "python3 deliver/W7-G4/audit_g4.py --dist dist --out docs/review/w7/G4F/g4-audit-after",
+      "exit": 1,
+      "note": "3 FAIL = Edge/Safari 环境缺口 + walk 开发页 2 处 P2 保留；主流程 0",
+      "log": "docs/review/w7/G4F/gates/g4-audit-after.log"
+    },
+    {
+      "cmd": "node scripts/validate-content.mjs",
+      "exit": 0,
+      "note": "ERROR 0 · WARN 2"
+    },
+    {
+      "cmd": "node scripts/test-title-page.mjs",
+      "exit": 0,
+      "note": "31 PASS / 0 FAIL"
+    },
+    {
+      "cmd": "node scripts/test-first-hour.mjs",
+      "exit": 0,
+      "note": "88 PASS / 0 FAIL / 1 WARN"
+    },
+    {
+      "cmd": "node scripts/check-chain.mjs",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run release:check",
+      "exit": 0
+    }
+  ],
+  "push": {
+    "attempted": true,
+    "status": "PUSHED",
+    "branch": "deliver/W7-G4F",
+    "firstPushCommit": "643e9868793f6a2a26bcee4ea346be76b034a31c",
+    "lsRemote": {
+      "deliver/W7-G4F": "643e9868793f6a2a26bcee4ea346be76b034a31c",
+      "lingxu/integration": "19335383fdb61366472671c855639a2c9023ece4",
+      "main": "60b7e3abd7e160971e56ede01dc412d49b8c5a16"
+    },
+    "note": "未 push integration/main，未 force；token 仅经临时 GIT_ASKPASS，未写入文件/日志；回执为追加提交"
+  }
+}

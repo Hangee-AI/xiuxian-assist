@@ -1,0 +1,70 @@
+{
+  "task": "W7-B8F",
+  "baseline": "lingxu/integration @ b00c2f2",
+  "branch": "deliver/W7-B8F",
+  "scope": "标题页三帧接 B1 主视觉（只换引用，不改图/不改时序/不改路由与存档 key）+ B8 一致性 P0 收口",
+  "p0": {
+    "audit_source": "origin/deliver/W7-B8:docs/review/w7/B8/consistency-audit.json",
+    "p0_count": 9,
+    "still_present_at_baseline": 9,
+    "title_page_refs_before": 8,
+    "title_page_refs_after": 0,
+    "detail": "docs/review/w7/B8F/p0-verification.md",
+    "other_owner_note": "9/9 P0 owner 均为 W7-A3 / lead；无 A4/B5/B7 卡面 P0；forest-v3.jpg 非标题页引用（旧场景 P1，归 B5/B6），保留未删。"
+  },
+  "changes": {
+    "index.html": [
+      "L2 顶部 W7-B8F 标注段",
+      "L38 主视觉注释",
+      "L396-L436 首帧山门改引 B1 keyart-title 横/竖 WebP/JPG"
+    ],
+    "src/main.js": [
+      "L2 顶部 W7-B8F 标注段",
+      "L918-L938 TITLE_EXTRA_FRAMES 云游/后山改引 B1",
+      "L941-L975 buildTitleFrame 增加竖版 source 与 1920×1080 尺寸"
+    ],
+    "scripts/release-check.mjs": [
+      "L57-L63 keyart 引用正则纳入 assets/art/w7",
+      "L84-L102 KEYART_SOURCES 纳入 B1 12 文件（旧 keyart-v3-a 5 文件保留校验）"
+    ],
+    "scripts/publish.sh": [
+      "L89 dist-share 目录白名单含 art",
+      "L129-L142 显式覆盖同步 B1 12 文件",
+      "L238 发布树白名单含 art"
+    ]
+  },
+  "b1_assets": {
+    "files": 12,
+    "sha256_unchanged": true,
+    "horizontal": "1920×1080",
+    "vertical": "1080×1920",
+    "note": "只换引用，未重新生成/重编码/改动任何 B1 图"
+  },
+  "timing_unchanged": {
+    "crossfade_ms": 1900,
+    "slow_push_s": 9.2,
+    "cycle_ms": 7200,
+    "low_quality_cycle_ms": 9000,
+    "verified_by": "deliver/W7-B8F/verify_w7_b8f.mjs"
+  },
+  "gates": {
+    "node_check": "checked=776 fail=0",
+    "validate_content": "ERROR 0 · WARN 2",
+    "test_title_page": "PASS 31 · FAIL 0",
+    "test_first_hour": "PASS 88 · FAIL 0 · WARN 1",
+    "check_chain": "exit 0 · 全部 OK",
+    "build_all": "exit 0",
+    "release_check": "38 PASS · 全部通过",
+    "verify_w7_b8f": "PASS 12 · FAIL 0"
+  },
+  "screenshots": {
+    "before_1920": "docs/review/w7/B8F/before-1920x1080.png",
+    "after_1920": "docs/review/w7/B8F/after-1920x1080.png",
+    "after_1920_yun": "docs/review/w7/B8F/after-1920x1080-frame-yun.png",
+    "after_1920_back": "docs/review/w7/B8F/after-1920x1080-frame-back.png",
+    "after_390": "docs/review/w7/B8F/after-390x844.png"
+  },
+  "evidence_dir": "docs/review/w7/B8F/",
+  "report": "docs/handoff/REPORT_W7-B8F.md",
+  "push": "未推 integration / main，未 force"
+}
