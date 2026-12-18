@@ -136,6 +136,7 @@ PASS 6 · FAIL 0（5 项 40/40 + 五项全中 40/40）
 - 卡面交付：`docs/handoff/W7/A6.md`
 - 证据：`docs/review/w7/A6/`（`shots/` 10 张、`videos/` 2 段、`capture-result.json`、`capture-first-hour.py`、`sim-40-*.json`、`logs/` 全部自检输出）
 - 交付副本：`deliver/W7-A6/`（`REPORT_W7-A6.md`、`A6.md`、`sim-first-hour.mjs`、`manifest.txt`）
+- 远端交付分支：`deliver/W7-A6` 已推 origin，`ls-remote` 实测 `499f0768f9a07420d89031e85c68b9b48b7fd650`（本报告回填提交再推一次后以分支最新 HEAD 为准；未 push `integration`/`main`，未 force）。
 - 复跑：
   - `node scripts/sim-first-hour.mjs --runs=40 --policy=light`
   - `node scripts/test-first-hour.mjs --runs=12 --draws=2`
