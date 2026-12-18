@@ -126,8 +126,12 @@ m-faq.png  m-hero.png  SHA256SUMS.txt  validation.json
 
 ## 7. Push 状态与共享交付
 
-- 单次 push 尝试与结果见本节（提交后执行；若 403 立即停手，不重试，改走 bundle）。
-- 共享目录（本 agent scope）：`/trae/shared/agv2_4b4b9800d4a28307567ff33a00866025daa5eb15/W7-F3/`（bundle + 报告 + 主文档 + 证据摘要 + SHA256SUMS；具体见该目录 `HANDOFF.txt`）。
+- 已推 `deliver/W7-F3` 到 `https://github.com/Hangee-AI/xiuxian-assist.git`（单次 push，未 force，未推 `integration` / `main`）：
+  - 交付提交：`63b72fee2d3aac77c43c4d0eda04b58b618d9852`（`docs(W7-F3): landing page 2.0 + silent loop + evidence`）
+  - `git ls-remote ... refs/heads/deliver/W7-F3` → `63b72fee2d3aac77c43c4d0eda04b58b618d9852	refs/heads/deliver/W7-F3`
+  - 未出现 403；本报告状态更新作为后续文档提交（非 force）推送。
+- token 只经临时 `GIT_ASKPASS`（Username → `x-access-token`，Password → token，先清 `credential.helper`）传入；未写入任何文件、报告、`.git/config` 或日志。
+- 共享交付目录：`/trae/shared/agv2_4b4b9800d4a28307567ff33a00866025daa5eb15/W7-F3/`（`REPORT_W7-F3.md`、`P-31-landing-2.0.md`、`landing.html`、`validation.json`、`manifest.json`、`SHA256SUMS.txt`、`HANDOFF.txt`）。
 
 ---
 
