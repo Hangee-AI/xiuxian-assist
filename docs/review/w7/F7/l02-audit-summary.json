@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-18T18:35:25.894457+00:00",
+  "source_ledger": {
+    "path": "docs/packaging/L-02-rights-ledger.json",
+    "entries": 651,
+    "clearance": {
+      "CLEAR": 563,
+      "BLOCKED": 88
+    },
+    "blocked_by_group": {
+      "w7_b1": 12,
+      "w7_b2": 60,
+      "w7_b3": 16
+    },
+    "verify_exit": 0,
+    "pass": true,
+    "consistency_percent": "100.00%",
+    "counts": {
+      "package_files": 651,
+      "ledger_in_package_entries": 651,
+      "matched": 651,
+      "missing_in_package": 0,
+      "files_not_in_ledger": 0,
+      "hash_mismatches": 0,
+      "size_mismatches": 0,
+      "duplicates": 0,
+      "incomplete_entries": 0,
+      "package_bytes": 60147018
+    },
+    "strict_exit": 1,
+    "compliance_pass": false,
+    "open_blockers": [
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED"
+      }
+    ],
+    "steam_ai_disclosure_status": "BLOCKED",
+    "record_only_all_absent": true,
+    "bgm_files_all_ledger_cleared": true
+  },
+  "publish_tree_snapshot": {
+    "ledger_path": "docs/packaging/L-02-publish-tree-ledger.json",
+    "release_commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+    "files": 751,
+    "clearance": {
+      "CLEAR": 504,
+      "BLOCKED": 247,
+      "REMOVED": 0
+    },
+    "verify_against_rehearsal_tree": {
+      "exit": 1,
+      "consistency_percent": "12.80%",
+      "counts": {
+        "total": 236,
+        "matched": 112,
+        "missing_in_tree": 630,
+        "not_in_ledger": 115,
+        "hash_mismatches": 9,
+        "size_mismatches": 9,
+        "invalid_status": 0,
+        "unknown_category": 0
+      },
+      "forbidden_audio_found": []
+    }
+  },
+  "rehearsal_tree_temp_ledger": {
+    "note": "临时重算，未覆盖正式台账；脚本对基线命中项统一返回 CLEAR，未继承源台账 clearance；h04x 重编码未豁免",
+    "files": 236,
+    "clearance": {
+      "CLEAR": 228,
+      "BLOCKED": 8,
+      "REMOVED": 0
+    },
+    "blocked_files": [
+      {
+        "path": "assets/endings/ending-ascend-v1-portrait.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-ascend-v1.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-fall-v1-portrait.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-fall-v1.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-passing-v1-portrait.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-passing-v1.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-retire-v1-portrait.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      },
+      {
+        "path": "assets/endings/ending-retire-v1.jpg",
+        "status": "baseline_hash_or_size_mismatch"
+      }
+    ]
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "task": "L-02",
+  "generated_at": "2026-12-18T18:35:19.375Z",
+  "ledger": "docs/packaging/L-02-rights-ledger.json",
+  "scope": "public/assets/**",
+  "pass": false,
+  "counts": {
+    "package_files": 651,
+    "ledger_in_package_entries": 651,
+    "matched": 651,
+    "missing_in_package": 0,
+    "files_not_in_ledger": 0,
+    "hash_mismatches": 0,
+    "size_mismatches": 0,
+    "duplicates": 0,
+    "incomplete_entries": 0,
+    "package_bytes": 60147018
+  },
+  "consistency_rate": 1,
+  "consistency_percent": "100.00%",
+  "missing_in_package": [],
+  "files_not_in_ledger": [],
+  "hash_mismatches": [],
+  "size_mismatches": [],
+  "duplicates": [],
+  "incomplete_entries": [],
+  "record_only": {
+    "entries": [
+      {
+        "id": "bgm-bgm-1",
+        "path": "public/assets/voice/bgm/bgm-1.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-2",
+        "path": "public/assets/voice/bgm/bgm-2.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-3",
+        "path": "public/assets/voice/bgm/bgm-3.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-4",
+        "path": "public/assets/voice/bgm/bgm-4.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      }
+    ],
+    "all_absent": true,
+    "bgm_audio_files_in_package": 5,
+    "bgm_files": [
+      "public/assets/voice/bgm/bgm-backhill-01.ogg",
+      "public/assets/voice/bgm/bgm-gate-01.ogg",
+      "public/assets/voice/bgm/bgm-main-01.ogg",
+      "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "public/assets/voice/bgm/theme-title-01.ogg"
+    ],
+    "bgm_files_all_ledger_cleared": true,
+    "bgm_files_uncleared": [],
+    "src_bgm_fallback_present": true
+  },
+  "prohibited": {
+    "entries": [
+      {
+        "id": "sdxl-turbo-h04",
+        "status": "prohibited_not_in_package"
+      }
+    ],
+    "files_found": [],
+    "ok": true
+  },
+  "code_checks": {
+    "src_fonts_face_present": true,
+    "src_fonts_url_points_to_package_file": true,
+    "shijing_font_face_present": true,
+    "ofl_full_text_present": true,
+    "publish_syncs_ofl_license": true,
+    "audio_chest_file_sfx_wired": true,
+    "package_font_license_exists": true
+  },
+  "source_manifest_checks": {
+    "h03": {
+      "checked": 30,
+      "mismatch": []
+    },
+    "h04x": {
+      "checked": 8,
+      "mismatch": []
+    },
+    "h04c": {
+      "checked": 9,
+      "mismatch": [],
+      "icon_byte_equal": [
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-pill.png",
+          "master": "docs/art/gen/h04c/icon_pill.png",
+          "equal": true
+        },
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-talisman.png",
+          "master": "docs/art/gen/h04c/icon_talisman.png",
+          "equal": true
+        },
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-sword.png",
+          "master": "docs/art/gen/h04c/icon_sword_intent.png",
+          "equal": true
+        }
+      ]
+    },
+    "h07": {
+      "checked": 7,
+      "mismatch": []
+    }
+  },
+  "root_assets": {
+    "gate_lite_mirror_exists": true,
+    "gate_lite_mirror_sha_matches_public": true,
+    "credits_md_exists": true
+  },
+  "clearance": {
+    "valid_values": [
+      "CLEAR",
+      "BLOCKED",
+      "REMOVED"
+    ],
+    "baseline_assets_clear": 563,
+    "record_only_removed": 4,
+    "invalid": [],
+    "ok": true
+  },
+  "third_party_licenses": {
+    "path": "THIRD_PARTY_LICENSES.txt",
+    "exists": true,
+    "bytes": 12180,
+    "sha256": "c3de4d5e2f03cc9f0e55232dd2c0298cfe362e3ca09acd0b69de7eeb268b8715",
+    "contains_three_mit": true,
+    "contains_pixelfx_mit": true,
+    "contains_noto_ofl": true,
+    "contains_vite_mit": true,
+    "contains_esbuild_mit": true,
+    "publish_sh_syncs": true,
+    "ledger_sha_matches": true,
+    "ok": true
+  },
+  "openrail_receipts": {
+    "dir": "docs/packaging/asset-receipts/openrail",
+    "openrail_m_full": true,
+    "openrail_pp_m_full": true,
+    "dreamshaper_card_license": true,
+    "lcm_card_license": true,
+    "weights_prefix_checks_all_match": true,
+    "h04r_archive_present": true,
+    "ok": true
+  },
+  "forbidden_publish_audio": {
+    "paths": [
+      "assets/voice/bgm/bgm-1.mp3",
+      "assets/voice/bgm/bgm-2.mp3",
+      "assets/voice/bgm/bgm-3.mp3",
+      "assets/voice/bgm/bgm-4.mp3",
+      "assets/voice/bgm/bgm-5.mp3",
+      "assets/voice/bgm/bgm-6.mp3",
+      "assets/voice/bgm/battle.mp3",
+      "assets/voice/bgm/ending.mp3",
+      "assets/music/tiyuan-01.mp3",
+      "assets/voice/intro-a-full.mp3",
+      "assets/voice/intro-b-full.mp3"
+    ],
+    "tree": "/tmp/w7f7-rehearsal/published-tree",
+    "found": [],
+    "ok": true
+  },
+  "publish_tree": {
+    "tree": "/tmp/w7f7-rehearsal/published-tree",
+    "ledger": "docs/packaging/L-02-publish-tree-ledger.json",
+    "release_commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+    "counts": {
+      "total": 236,
+      "matched": 112,
+      "missing_in_tree": 630,
+      "not_in_ledger": 115,
+      "hash_mismatches": 9,
+      "size_mismatches": 9,
+      "invalid_status": 0,
+      "unknown_category": 0
+    },
+    "consistency_percent": "12.80%",
+    "clearance": {
+      "CLEAR": 504,
+      "BLOCKED": 247,
+      "REMOVED": 0
+    },
+    "p0_count": 11,
+    "p0_files": [
+      {
+        "path": "assets/music/tiyuan-01.mp3",
+        "bytes": 2620021,
+        "status": "P0_unknown_music_source"
+      },
+      {
+        "path": "assets/voice/bgm/battle.mp3",
+        "bytes": 985292,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-1.mp3",
+        "bytes": 1453004,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-2.mp3",
+        "bytes": 2212172,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-3.mp3",
+        "bytes": 1738988,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-4.mp3",
+        "bytes": 1474604,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-5.mp3",
+        "bytes": 743948,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-6.mp3",
+        "bytes": 2620021,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/bgm/ending.mp3",
+        "bytes": 435788,
+        "status": "P0_legacy_bgm_unlicensed"
+      },
+      {
+        "path": "assets/voice/intro-a-full.mp3",
+        "bytes": 69371,
+        "status": "P0_or_P1_tts_terms_missing"
+      },
+      {
+        "path": "assets/voice/intro-b-full.mp3",
+        "bytes": 96251,
+        "status": "P0_or_P1_tts_terms_missing"
+      }
+    ],
+    "audio_files": 31,
+    "sdxl_hits": [],
+    "third_party_present": true,
+    "endings_present": true,
+    "baseline_not_in_tree": [
+      {
+        "path": "public/assets/textures/stone.jpg",
+        "publish_path": "assets/textures/stone.jpg",
+        "group": "texture",
+        "bytes": 139346,
+        "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+      },
+      {
+        "path": "public/assets/textures/wood.jpg",
+        "publish_path": "assets/textures/wood.jpg",
+        "group": "texture",
+        "bytes": 138855,
+        "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+      },
+      {
+        "path": "public/assets/textures/paper.jpg",
+        "publish_path": "assets/textures/paper.jpg",
+        "group": "texture",
+        "bytes": 44483,
+        "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+      },
+      {
+        "path": "public/assets/textures/cloud.jpg",
+        "publish_path": "assets/textures/cloud.jpg",
+        "group": "texture",
+        "bytes": 55650,
+        "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+      },
+      {
+        "path": "public/assets/scenes/gate-v3.png",
+        "publish_path": "assets/scenes/gate-v3.png",
+        "group": "h03_scene",
+        "bytes": 1315958,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/sect-map-v3.png",
+        "publish_path": "assets/scenes/sect-map-v3.png",
+        "group": "h03_scene",
+        "bytes": 1299506,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/plaza-v3.png",
+        "publish_path": "assets/scenes/plaza-v3.png",
+        "group": "h03_scene",
+        "bytes": 1238891,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/library-v3.png",
+        "publish_path": "assets/scenes/library-v3.png",
+        "group": "h03_scene",
+        "bytes": 1486495,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/forest-v3.png",
+        "publish_path": "assets/scenes/forest-v3.png",
+        "group": "h03_scene",
+        "bytes": 1368006,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/alchemy-v3.png",
+        "publish_path": "assets/scenes/alchemy-v3.png",
+        "group": "h03_scene",
+        "bytes": 1377394,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/realm-v3.png",
+        "publish_path": "assets/scenes/realm-v3.png",
+        "group": "h03_scene",
+        "bytes": 1396781,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/tribulation-v3.png",
+        "publish_path": "assets/scenes/tribulation-v3.png",
+        "group": "h03_scene",
+        "bytes": 1210632,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/fu-v3.png",
+        "publish_path": "assets/scenes/fu-v3.png",
+        "group": "h03_scene",
+        "bytes": 973499,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/zhen-v3.png",
+        "publish_path": "assets/scenes/zhen-v3.png",
+        "group": "h03_scene",
+        "bytes": 1570020,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/shop-v3.png",
+        "publish_path": "assets/scenes/shop-v3.png",
+        "group": "h03_scene",
+        "bytes": 1473347,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/cave-v3.png",
+        "publish_path": "assets/scenes/cave-v3.png",
+        "group": "h03_scene",
+        "bytes": 1260795,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/keyart-v3-a.png",
+        "publish_path": "assets/scenes/keyart-v3-a.png",
+        "group": "h03_scene",
+        "bytes": 2166315,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/keyart-v3-b.png",
+        "publish_path": "assets/scenes/keyart-v3-b.png",
+        "group": "h03_scene",
+        "bytes": 2155462,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/scenes/keyart-v3-c.png",
+        "publish_path": "assets/scenes/keyart-v3-c.png",
+        "group": "h03_scene",
+        "bytes": 2120519,
+        "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+      },
+      {
+        "path": "public/assets/endings/ending-ascend-v1.jpg",
+        "publish_path": "assets/endings/ending-ascend-v1.jpg",
+        "group": "h04x",
+        "bytes": 303742,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-ascend-v1-portrait.jpg",
+        "publish_path": "assets/endings/ending-ascend-v1-portrait.jpg",
+        "group": "h04x",
+        "bytes": 309950,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-passing-v1.jpg",
+        "publish_path": "assets/endings/ending-passing-v1.jpg",
+        "group": "h04x",
+        "bytes": 311826,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-passing-v1-portrait.jpg",
+        "publish_path": "assets/endings/ending-passing-v1-portrait.jpg",
+        "group": "h04x",
+        "bytes": 305985,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-fall-v1.jpg",
+        "publish_path": "assets/endings/ending-fall-v1.jpg",
+        "group": "h04x",
+        "bytes": 328422,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-fall-v1-portrait.jpg",
+        "publish_path": "assets/endings/ending-fall-v1-portrait.jpg",
+        "group": "h04x",
+        "bytes": 328195,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-retire-v1.jpg",
+        "publish_path": "assets/endings/ending-retire-v1.jpg",
+        "group": "h04x",
+        "bytes": 328076,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      },
+      {
+        "path": "public/assets/endings/ending-retire-v1-portrait.jpg",
+        "publish_path": "assets/endings/ending-retire-v1-portrait.jpg",
+        "group": "h04x",
+        "bytes": 331033,
+        "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+      }
+    ],
+    "missing_required_files": [
+      {
+        "path": "THIRD_PARTY_LICENSES.txt",
+        "status": "BLOCKED",
+        "reason": "发布树 efbdd46 根目录无该文件（线上 /THIRD_PARTY_LICENSES.txt 返回 SPA HTML 而非文本）",
+        "disposition": "仓库已生成 THIRD_PARTY_LICENSES.txt 并接入 scripts/publish.sh；需 lead 重建发布后核对"
+      },
+      {
+        "path": "assets/endings/*",
+        "status": "BLOCKED",
+        "reason": "H-04X 8 张结局 CG 未同步到发布树（publish.sh 白名单漏 endings）；线上请求返回 SPA HTML",
+        "disposition": "scripts/publish.sh 已补 endings；需 lead 重建发布后核对"
+      }
+    ],
+    "forbidden_audio_found": [],
+    "ok": false
+  },
+  "w6_15": {
+    "blockers": [
+      {
+        "id": "G-01",
+        "name": "OpenRAIL 许可全文/模型卡/权重取证",
+        "status": "PASS"
+      },
+      {
+        "id": "G-02",
+        "name": "THIRD_PARTY_LICENSES.txt 随包",
+        "status": "PASS"
+      },
+      {
+        "id": "G-03",
+        "name": "H-04C 底图/提示词凭证归档",
+        "status": "PASS"
+      },
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-05",
+        "name": "SDXL-turbo 红线发布门禁",
+        "status": "PASS"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-07",
+        "name": "CC0/字体原始凭证快照归档",
+        "status": "PASS"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED"
+      }
+    ],
+    "open_blockers": [
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED"
+      }
+    ],
+    "p0_audio_files_in_publish_tree": [
+      "assets/music/tiyuan-01.mp3",
+      "assets/voice/bgm/battle.mp3",
+      "assets/voice/bgm/bgm-1.mp3",
+      "assets/voice/bgm/bgm-2.mp3",
+      "assets/voice/bgm/bgm-3.mp3",
+      "assets/voice/bgm/bgm-4.mp3",
+      "assets/voice/bgm/bgm-5.mp3",
+      "assets/voice/bgm/bgm-6.mp3",
+      "assets/voice/bgm/ending.mp3",
+      "assets/voice/intro-a-full.mp3",
+      "assets/voice/intro-b-full.mp3"
+    ],
+    "steam_ai_disclosure_status": "BLOCKED",
+    "compliance_pass": false
+  }
+}
+PUBLISH_TREE_CHECK_EXIT=1

@@ -1,0 +1,177 @@
+{
+  "task": "W7-F7",
+  "generated_at": "2026-12-18T18:35:09.645368+00:00",
+  "source": {
+    "root": "/workspace",
+    "root_head": "d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382",
+    "root_dirty": true,
+    "node": "v22.23.4",
+    "npm": "10.9.9"
+  },
+  "rehearsal": {
+    "work_dir": "/tmp/w7f7-rehearsal",
+    "local_publish_repo": "/tmp/w7f7-rehearsal/publish.git",
+    "publish_head": "ba9a590d14d4503f0db5f84abb44656e9e119514",
+    "publish_commit_subject": "rehearsal W7-F7 clean publish"
+  },
+  "steps": {
+    "build_all": {
+      "exit": 0,
+      "log": "/workspace/docs/review/w7/F7/build-all.log"
+    },
+    "release_check": {
+      "exit": 0,
+      "log": "/workspace/docs/review/w7/F7/release-check.log",
+      "pass_lines": 38,
+      "fail_lines": 0
+    },
+    "publish": {
+      "exit": 0,
+      "log": "/workspace/docs/review/w7/F7/publish.log"
+    }
+  },
+  "dist": {
+    "files": 674,
+    "bytes": 60537079
+  },
+  "published_tree": {
+    "files": 236,
+    "bytes": 42514867,
+    "endings_count": 8,
+    "endings": [
+      "ending-ascend-v1-portrait.jpg",
+      "ending-ascend-v1.jpg",
+      "ending-fall-v1-portrait.jpg",
+      "ending-fall-v1.jpg",
+      "ending-passing-v1-portrait.jpg",
+      "ending-passing-v1.jpg",
+      "ending-retire-v1-portrait.jpg",
+      "ending-retire-v1.jpg"
+    ],
+    "forbidden_audio_absent": {
+      "assets/voice/bgm/bgm-1.mp3": true,
+      "assets/voice/bgm/bgm-2.mp3": true,
+      "assets/voice/bgm/bgm-3.mp3": true,
+      "assets/voice/bgm/bgm-4.mp3": true,
+      "assets/voice/bgm/bgm-5.mp3": true,
+      "assets/voice/bgm/bgm-6.mp3": true,
+      "assets/voice/bgm/battle.mp3": true,
+      "assets/voice/bgm/ending.mp3": true,
+      "assets/music/tiyuan-01.mp3": true,
+      "assets/voice/intro-a-full.mp3": true,
+      "assets/voice/intro-b-full.mp3": true
+    },
+    "forbidden_audio_all_absent": true,
+    "keep_files_present": {
+      "assets/voice/intro-amb.mp3": true,
+      "assets/voice/sfx/chest_open.mp3": true
+    },
+    "keep_files_all_present": true
+  },
+  "key_hashes": {
+    "index.html": {
+      "dist_bytes": 32834,
+      "dist_sha256": "d1df53190c47479354feb22f4b0397650c89821ca2d4ee583e14add4fb87cbc8",
+      "published_sha256": "d1df53190c47479354feb22f4b0397650c89821ca2d4ee583e14add4fb87cbc8",
+      "match": true
+    },
+    "scenes.js": {
+      "dist_bytes": 2851294,
+      "dist_sha256": "e970dbf795fe301483415bbe8ee40f92e821ac416ddc19b37b1e5ba67d3ac057",
+      "published_sha256": "e970dbf795fe301483415bbe8ee40f92e821ac416ddc19b37b1e5ba67d3ac057",
+      "match": true
+    },
+    "scenes.html": {
+      "dist_bytes": 312591,
+      "dist_sha256": "5815f3866ec2c910ab8dabe11f7e2a655a7745999b6b12c58496479f96a9b2d9",
+      "published_sha256": "5815f3866ec2c910ab8dabe11f7e2a655a7745999b6b12c58496479f96a9b2d9",
+      "match": true
+    },
+    "pano.js": {
+      "dist_bytes": 2399547,
+      "dist_sha256": "60ea11437097fced848a7b847bbec95d5d9d419b95d2541a16cddd53c0187ddb",
+      "published_sha256": "60ea11437097fced848a7b847bbec95d5d9d419b95d2541a16cddd53c0187ddb",
+      "match": true
+    },
+    "panorama.html": {
+      "dist_bytes": 50267,
+      "dist_sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
+      "published_sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
+      "match": true
+    },
+    "shijing.js": {
+      "dist_bytes": 2400948,
+      "dist_sha256": "2abcf42d3bbc58685b2513e01ce279d6e8464034eee29ff0365c29e147de95a8",
+      "published_sha256": "2abcf42d3bbc58685b2513e01ce279d6e8464034eee29ff0365c29e147de95a8",
+      "match": true
+    },
+    "shijing.html": {
+      "dist_bytes": 53235,
+      "dist_sha256": "b6c883f69c58fecf9fc74226e5341451d6a4ac7a629b4e450e8a5f7682e6d0c8",
+      "published_sha256": "b6c883f69c58fecf9fc74226e5341451d6a4ac7a629b4e450e8a5f7682e6d0c8",
+      "match": true
+    },
+    "yujian.js": {
+      "dist_bytes": 664094,
+      "dist_sha256": "8ee8d485a346dbe9c9113169623285e40304100c1a208943a83008a8a2ef420a",
+      "published_sha256": "8ee8d485a346dbe9c9113169623285e40304100c1a208943a83008a8a2ef420a",
+      "match": true
+    },
+    "yujian.html": {
+      "dist_bytes": 27533,
+      "dist_sha256": "3fb9e6bbbaf49c0b9bdcc5f7b594f276ffd62f76e96d4584a6002b097535bb09",
+      "published_sha256": "3fb9e6bbbaf49c0b9bdcc5f7b594f276ffd62f76e96d4584a6002b097535bb09",
+      "match": true
+    },
+    "petal2d.js": {
+      "dist_bytes": 75236,
+      "dist_sha256": "64c6b69528b213ac97a7434cfdb2dfcf22e878db4ccb32953b998811ca17ab02",
+      "published_sha256": "64c6b69528b213ac97a7434cfdb2dfcf22e878db4ccb32953b998811ca17ab02",
+      "match": true
+    },
+    "dungeon.html": {
+      "dist_bytes": 1472953,
+      "dist_sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
+      "published_sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
+      "match": true
+    },
+    "sw.js": {
+      "dist_bytes": 7493,
+      "dist_sha256": "d65b6693ff5dcb1dbe3417e5a1a978260976d790b4668ddf00cb35f292828e76",
+      "published_sha256": "d65b6693ff5dcb1dbe3417e5a1a978260976d790b4668ddf00cb35f292828e76",
+      "match": true
+    },
+    "pfx-lite.js": {
+      "dist_bytes": 1143335,
+      "dist_sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2",
+      "published_sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2",
+      "match": true
+    },
+    "assets/index-CKKHFe_A.js": {
+      "dist_bytes": 94067,
+      "dist_sha256": "b18a565ce19fb03285affc6a028e79923767d6b18251da69338f15ecf3ecb82a"
+    },
+    "assets/index-C8bpnKBU.css": {
+      "dist_bytes": 52789,
+      "dist_sha256": "b3462cdf289579f366246fc039645513401b1ceb3ee58b9fd3b22def355feeeb"
+    },
+    "assets/gate-lite-CvrmtZB1.webp": {
+      "dist_bytes": 163728,
+      "dist_sha256": "0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c"
+    }
+  },
+  "publish_log_tail": [
+    "40M\tdist-share",
+    "[4/5] 准备发布目录",
+    "  首次拉取远端基底（第 1 次 · SSH）",
+    "[5/5] 推送发布仓库（先合入对方最新，再叠加本次构建，避免互相覆盖）",
+    "  远端基底与本地一致（7e235a13），跳过 fetch 与 reset",
+    "42M\t/tmp/w7f7-rehearsal/build/../.publish-tree",
+    "  尝试 SSH 推送（ssh.github.com:443）",
+    "To file:///tmp/w7f7-rehearsal/publish.git",
+    "   7e235a1..ba9a590  HEAD -> main",
+    "完成。Cloudflare Pages 约 1 分钟后生效：https://xiuxian1-a10.pages.dev/",
+    "",
+    "PUBLISH_EXIT=0"
+  ]
+}

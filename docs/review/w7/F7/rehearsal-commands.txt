@@ -1,0 +1,71 @@
+W7-F7 clean-directory rehearsal · reproducible commands
+=======================================================
+Date (Asia/Shanghai): 2026-12-19
+Source tree: /workspace @ d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382 + W7-F7 deliverables
+Node: v22.23.4 / npm: 10.9.9
+Network: not used for publish/deploy (local bare repo only; real remote untouched)
+Secrets: dummy .publish-token only; no real token/keystore read
+
+1) Dependencies (not committed)
+   ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+
+2) Clean rehearsal (reproducible script)
+   bash deliver/W7-F7/rehearsal.sh --out docs/review/w7/F7
+
+   The script:
+   - copies the worktree to /tmp/w7f7-rehearsal/build excluding
+     .git, node_modules, dist, dist-share, out, release,
+     .trae-html-share-packages, .publish-token
+   - symlinks /workspace/node_modules into the clean copy
+   - creates a local bare repo /tmp/w7f7-rehearsal/publish.git with a seed
+     main containing 11 forbidden audio placeholders + intro-amb + chest_open
+     + old index.html
+   - writes /tmp/w7f7-rehearsal/gitconfig rewriting publish.sh's hard-coded
+     release URLs to file:///tmp/w7f7-rehearsal/publish.git:
+       ssh://git@ssh.github.com:443/Hangee-AI/xiuxian-little-game-.git
+       https://x-access-token:rehearsal-dummy-token@github.com/Hangee-AI/xiuxian-little-game-.git
+   - writes dummy .publish-token = "rehearsal-dummy-token"
+   - runs:
+       npm run build:all
+       node scripts/release-check.mjs
+       bash scripts/publish.sh "rehearsal W7-F7 clean publish"
+   - archives the local bare HEAD into /tmp/w7f7-rehearsal/published-tree
+     and emits rehearsal-summary.json with key artifact sha256 values
+
+3) Equivalent manual commands inside the clean copy
+   npm run build:all
+   node scripts/release-check.mjs
+   export GIT_CONFIG_NOSYSTEM=1
+   export GIT_CONFIG_GLOBAL=/tmp/w7f7-rehearsal/gitconfig
+   export GIT_TERMINAL_PROMPT=0
+   bash scripts/publish.sh "rehearsal W7-F7 clean publish"
+
+Results (observed in this run)
+------------------------------
+build:all      exit 0; dist 674 files / 60,537,079 bytes
+release-check  exit 0; 38 PASS / 0 FAIL (baseline pre-W7-G2 gate)
+publish        exit 0; local bare HEAD ba9a590d14d4503f0db5f84abb44656e9e119514
+               publish tree 236 files / 42,514,867 bytes
+               11 forbidden audio files ABSENT
+               8 ending CG files PRESENT
+               intro-amb.mp3 + sfx/chest_open.mp3 PRESENT
+               dist key files byte-identical to published tree (see rehearsal-summary.json)
+
+4) L-02 verification (workspace)
+   node scripts/verify-rights-ledger.mjs > docs/review/w7/F7/verify-rights-ledger.json
+   # exit 0, pass=true, 651/651 = 100.00%, CLEAR 563 / BLOCKED 88
+
+   node scripts/verify-rights-ledger.mjs --strict > docs/review/w7/F7/verify-rights-ledger-strict.json 2>&1
+   # exit 1, compliance_pass=false (G-04 / G-06 / G-08 BLOCKED)
+
+   node scripts/verify-rights-ledger.mjs --publish-tree /tmp/w7f7-rehearsal/published-tree \
+     > docs/review/w7/F7/verify-rights-ledger-publish-tree.json 2>&1
+   # exit 1, published tree differs from old efbdd46 snapshot ledger
+   # forbidden_audio found=[] ok=true
+
+5) Honest scope statement
+   This rehearsal proves build + baseline gate + publish mechanism only.
+   It does NOT push the real publish repo, does NOT deploy to Cloudflare Pages,
+   and does NOT approve content/legal/release. See W7-release-checklist.md §13
+   for blockers (88 BLOCKED, G-04/G-06/G-08, real playtest 0/5, metrics:gate,
+   W7-G2 gate 47 PASS / 5 FAIL pending merges, version mismatch, legal TODO).
