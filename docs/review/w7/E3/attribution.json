@@ -1,0 +1,2045 @@
+{
+  "note": "before=baseline b00c2f2 (after 硬门禁 done); after=W7-E3 (after 软权重 + 四类均衡 + 场景补全)",
+  "before": {
+    "called": 109,
+    "never": 156,
+    "total": 265,
+    "byReason": {
+      "metric_no_scene": 5,
+      "called_not_done": 41,
+      "reached_via_next_not_counted": 41,
+      "sim_scene_not_visited": 23,
+      "when_never_satisfied": 17,
+      "npc_gone": 2,
+      "party_not_ready": 1,
+      "eligible_lost_competition": 26
+    },
+    "details": [
+      {
+        "id": "newbie_start",
+        "scene": null,
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "metric_no_scene",
+        "root": "newbie_start"
+      },
+      {
+        "id": "sect_copy",
+        "scene": null,
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "metric_no_scene",
+        "root": "sect_copy"
+      },
+      {
+        "id": "self_sea",
+        "scene": null,
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 20",
+        "reason": "metric_no_scene",
+        "root": "self_sea"
+      },
+      {
+        "id": "chen_brew",
+        "scene": "alchemy",
+        "chain": "chen",
+        "step": 2,
+        "after": "chen_herb",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "chen_pill",
+        "scene": "alchemy",
+        "chain": "chen",
+        "step": 3,
+        "after": "chen_brew",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "chen_last",
+        "scene": "alchemy",
+        "chain": "chen",
+        "step": 4,
+        "after": "chen_pill",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "shen_break",
+        "scene": "plaza",
+        "chain": "shen",
+        "step": 2,
+        "after": "shen_plaza",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_break"
+      },
+      {
+        "id": "shen_farewell",
+        "scene": "plaza",
+        "chain": "shen",
+        "step": 3,
+        "after": "shen_break",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_farewell"
+      },
+      {
+        "id": "shen_letter",
+        "scene": "plaza",
+        "chain": "shen",
+        "step": 4,
+        "after": "shen_farewell",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "shen_down",
+        "scene": "plaza",
+        "chain": "shen",
+        "step": 5,
+        "after": "shen_letter",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "nvzi_duel",
+        "scene": "sword",
+        "chain": "nvzi",
+        "step": 2,
+        "after": "nvzi_sword",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "nvzi_name",
+        "scene": "sword",
+        "chain": "nvzi",
+        "step": 3,
+        "after": "nvzi_duel",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "nvzi_last",
+        "scene": "sword",
+        "chain": "nvzi",
+        "step": 4,
+        "after": "nvzi_name",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "nvzi_flat",
+        "scene": "sword",
+        "chain": "nvzi",
+        "step": 5,
+        "after": "nvzi_last",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "laozu_paper",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 1,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_paper"
+      },
+      {
+        "id": "laozu_pill",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 2,
+        "after": "laozu_paper",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_pill"
+      },
+      {
+        "id": "laozu_names",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 3,
+        "after": "laozu_pill",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_names"
+      },
+      {
+        "id": "laozu_last",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 4,
+        "after": "laozu_names",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_last"
+      },
+      {
+        "id": "baitang_sword",
+        "scene": "sword",
+        "chain": "baitang",
+        "step": 2,
+        "after": "baitang_duel",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "baitang_last",
+        "scene": "plaza",
+        "chain": "baitang",
+        "step": 3,
+        "after": "baitang_sword",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "jiangyi_jade",
+        "scene": "realm",
+        "chain": "jiangyi",
+        "step": 2,
+        "after": "jiangyi_tally",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "jiangyi_jade"
+      },
+      {
+        "id": "jiangyi_last",
+        "scene": "realm",
+        "chain": "jiangyi",
+        "step": 3,
+        "after": "jiangyi_jade",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "jiangyi_last"
+      },
+      {
+        "id": "jiangyi_seal",
+        "scene": "realm",
+        "chain": "jiangyi",
+        "step": 4,
+        "after": "jiangyi_last",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "jiangyi_seal"
+      },
+      {
+        "id": "fu_blood",
+        "scene": "library",
+        "chain": "fu",
+        "step": 2,
+        "after": "fu_charm",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_blood"
+      },
+      {
+        "id": "fu_last",
+        "scene": "library",
+        "chain": "fu",
+        "step": 3,
+        "after": "fu_blood",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "fu_half",
+        "scene": "library",
+        "chain": "fu",
+        "step": 4,
+        "after": "fu_last",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "zhao_word",
+        "scene": "plaza",
+        "chain": "zhao",
+        "step": 1,
+        "after": null,
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "zhao_copy",
+        "scene": "library",
+        "chain": "zhao",
+        "step": 2,
+        "after": "zhao_word",
+        "when": null,
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "zhao_last",
+        "scene": "plaza",
+        "chain": "zhao",
+        "step": 3,
+        "after": "zhao_copy",
+        "when": null,
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "zhao_newstele",
+        "scene": "plaza",
+        "chain": "zhao",
+        "step": 4,
+        "after": "zhao_last",
+        "when": null,
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "pair_stove",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "npc_gone",
+        "root": "pair_stove"
+      },
+      {
+        "id": "pair_charm",
+        "scene": "library",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "party_not_ready",
+        "root": "pair_charm"
+      },
+      {
+        "id": "pair_names",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "pair_names"
+      },
+      {
+        "id": "qingwu_sea",
+        "scene": "map",
+        "chain": "qingwu",
+        "step": 2,
+        "after": "qingwu_basket",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "qingwu_sea"
+      },
+      {
+        "id": "qingwu_last",
+        "scene": "map",
+        "chain": "qingwu",
+        "step": 3,
+        "after": "qingwu_sea",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "qingwu_last"
+      },
+      {
+        "id": "qingwu_shore",
+        "scene": "map",
+        "chain": "qingwu",
+        "step": 4,
+        "after": "qingwu_last",
+        "when": null,
+        "reason": "reached_via_next_not_counted",
+        "root": "qingwu_shore"
+      },
+      {
+        "id": "chen_after",
+        "scene": "map",
+        "chain": "chen",
+        "step": 5,
+        "after": "chen_last",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "baitang_after",
+        "scene": "plaza",
+        "chain": "baitang",
+        "step": 4,
+        "after": "baitang_last",
+        "when": null,
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "laozu_after",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 5,
+        "after": "laozu_last",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_after"
+      },
+      {
+        "id": "mx_zhao_steps",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "mx_zhao_steps"
+      },
+      {
+        "id": "mx_zhao_page",
+        "scene": "library",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "mx_zhao_page"
+      },
+      {
+        "id": "mx_laozu_step",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_step"
+      },
+      {
+        "id": "mx_laozu_palm",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_palm"
+      },
+      {
+        "id": "mx_self_watch",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_self_watch"
+      },
+      {
+        "id": "mx_self_scroll",
+        "scene": null,
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "metric_no_scene",
+        "root": "mx_self_scroll"
+      },
+      {
+        "id": "mx_self_herb_years",
+        "scene": null,
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "metric_no_scene",
+        "root": "mx_self_herb_years"
+      },
+      {
+        "id": "mx_chen_ash",
+        "scene": "alchemy",
+        "chain": "chenfire",
+        "step": 1,
+        "after": "chen_last",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx_chen_lid",
+        "scene": "map",
+        "chain": "chenfire",
+        "step": 2,
+        "after": "mx_chen_ash",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx_nvzi_count",
+        "scene": "sword",
+        "chain": "nvzirest",
+        "step": 1,
+        "after": "nvzi_flat",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx_nvzi_leave",
+        "scene": "sword",
+        "chain": "nvzirest",
+        "step": 2,
+        "after": "mx_nvzi_count",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx_laozu_eyes",
+        "scene": "tribulation",
+        "chain": "laozurest",
+        "step": 1,
+        "after": "laozu_last",
+        "when": "(l) => l.year >= 40",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_eyes"
+      },
+      {
+        "id": "mx_laozu_wait",
+        "scene": "tribulation",
+        "chain": "laozurest",
+        "step": 2,
+        "after": "mx_laozu_eyes",
+        "when": "(l) => l.year >= 45",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_wait"
+      },
+      {
+        "id": "mx_xiao_ledger",
+        "scene": "forest",
+        "chain": "xiaopatch",
+        "step": 1,
+        "after": "xiao_name",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx_xiao_share",
+        "scene": "forest",
+        "chain": "xiaopatch",
+        "step": 2,
+        "after": "mx_xiao_ledger",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx_baitanginn_wine",
+        "scene": "map",
+        "chain": "baitanginn",
+        "step": 1,
+        "after": "baitang_after",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx_baitang_guest",
+        "scene": "plaza",
+        "chain": "baitanginn",
+        "step": 2,
+        "after": "mx_baitanginn_wine",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx_peiqi_stone",
+        "scene": "forest",
+        "chain": "peiqiwest",
+        "step": 1,
+        "after": "peiqi_border",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx_peiqi_flint",
+        "scene": "forest",
+        "chain": "peiqiwest",
+        "step": 2,
+        "after": "mx_peiqi_stone",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx_fu_tally",
+        "scene": "library",
+        "chain": "futally",
+        "step": 1,
+        "after": "fu_half",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "mx_fu_last",
+        "scene": "library",
+        "chain": "futally",
+        "step": 2,
+        "after": "mx_fu_tally",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "mx_zhao_night",
+        "scene": "plaza",
+        "chain": "zhaoste",
+        "step": 1,
+        "after": "zhao_newstele",
+        "when": "(l) => l.year >= 40",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx_zhao_erase",
+        "scene": "plaza",
+        "chain": "zhaoste",
+        "step": 2,
+        "after": "mx_zhao_night",
+        "when": "(l) => l.year >= 45",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx_qingwu_sand",
+        "scene": "map",
+        "chain": "qingwusand",
+        "step": 1,
+        "after": "qingwu_shore",
+        "when": "(l) => l.year >= 40",
+        "reason": "eligible_lost_competition",
+        "root": "mx_qingwu_sand"
+      },
+      {
+        "id": "mx_shen_sheath",
+        "scene": "plaza",
+        "chain": "shenback",
+        "step": 1,
+        "after": "shen_down",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx_shen_roll",
+        "scene": "library",
+        "chain": "shenback",
+        "step": 2,
+        "after": "mx_shen_sheath",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx_self_bury",
+        "scene": "map",
+        "chain": "selflater",
+        "step": 2,
+        "after": "mx_self_ledger",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "mx_self_bury"
+      },
+      {
+        "id": "mx_pair_lamp",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": "pair_names",
+        "when": "(l) => l.year >= 40",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_pair_lamp"
+      },
+      {
+        "id": "mx_pair_fire",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": "pair_stove",
+        "when": "(l) => l.year >= 40",
+        "reason": "npc_gone",
+        "root": "pair_stove"
+      },
+      {
+        "id": "mx2_zhao_call",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "eligible_lost_competition",
+        "root": "mx2_zhao_call"
+      },
+      {
+        "id": "mx3_shen_lodging",
+        "scene": "map",
+        "chain": "sheninn",
+        "step": 1,
+        "after": "mx_shen_roll",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx3_shen_sheath",
+        "scene": "map",
+        "chain": "sheninn",
+        "step": 2,
+        "after": "mx3_shen_lodging",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx3_nvzi_owner",
+        "scene": "sword",
+        "chain": "nvzihilt",
+        "step": 1,
+        "after": "mx_nvzi_leave",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx3_nvzi_trial",
+        "scene": "sword",
+        "chain": "nvzihilt",
+        "step": 2,
+        "after": "mx3_nvzi_owner",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx3_xiao_deadroot",
+        "scene": "forest",
+        "chain": "xiaoroot",
+        "step": 1,
+        "after": "mx_xiao_share",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx3_xiao_makeup",
+        "scene": "forest",
+        "chain": "xiaoroot",
+        "step": 2,
+        "after": "mx3_xiao_deadroot",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx3_qingwu_door",
+        "scene": "map",
+        "chain": "qingwushell",
+        "step": 1,
+        "after": "mx_qingwu_sand",
+        "when": "(l) => l.year >= 40",
+        "reason": "eligible_lost_competition",
+        "root": "mx_qingwu_sand"
+      },
+      {
+        "id": "mx3_qingwu_half",
+        "scene": "map",
+        "chain": "qingwushell",
+        "step": 2,
+        "after": "mx3_qingwu_door",
+        "when": "(l) => l.year >= 45",
+        "reason": "eligible_lost_competition",
+        "root": "mx_qingwu_sand"
+      },
+      {
+        "id": "mx3_jiangyi_ransom",
+        "scene": "realm",
+        "chain": "jiangyijade",
+        "step": 1,
+        "after": "mx_jiangyi_return",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "mx_jiangyi_return"
+      },
+      {
+        "id": "mx3_jiangyi_balance",
+        "scene": "realm",
+        "chain": "jiangyijade",
+        "step": 2,
+        "after": "mx3_jiangyi_ransom",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "mx_jiangyi_return"
+      },
+      {
+        "id": "mx3_elder_wood",
+        "scene": "forest",
+        "chain": "elderruler",
+        "step": 1,
+        "after": "mx2_elder_rule",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "mx2_elder_rule"
+      },
+      {
+        "id": "mx3_elder_ruler",
+        "scene": "plaza",
+        "chain": "elderruler",
+        "step": 2,
+        "after": "mx3_elder_wood",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "mx2_elder_rule"
+      },
+      {
+        "id": "mx3_lv04_name",
+        "scene": "map",
+        "chain": "lv04badge",
+        "step": 2,
+        "after": "mx3_lv04_number",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "mx3_lv04_name"
+      },
+      {
+        "id": "mx3_lv02_wall",
+        "scene": "plaza",
+        "chain": "lv02interest",
+        "step": 1,
+        "after": "mx2_lv02_slip",
+        "when": "(l) => l.year >= 40",
+        "reason": "eligible_lost_competition",
+        "root": "mx3_lv02_wall"
+      },
+      {
+        "id": "mx3_lv02_interest",
+        "scene": "map",
+        "chain": "lv02interest",
+        "step": 2,
+        "after": "mx3_lv02_wall",
+        "when": "(l) => l.year >= 45",
+        "reason": "eligible_lost_competition",
+        "root": "mx3_lv02_wall"
+      },
+      {
+        "id": "mx3_w09_meal",
+        "scene": "map",
+        "chain": "w09pot",
+        "step": 2,
+        "after": "mx3_w09_pot",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "mx3_w09_meal"
+      },
+      {
+        "id": "mx3_w12_wait",
+        "scene": "gate",
+        "chain": "w12hex",
+        "step": 2,
+        "after": "mx3_w12_wrong",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "mx3_w12_wrong"
+      },
+      {
+        "id": "mx4_elder_hang",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l, s) => l.year >= 70 && !s.tribulation",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_elder_hang"
+      },
+      {
+        "id": "mx4_w01_roster",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l, s) => l.year >= 70 && !s.tribulation",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w01_roster"
+      },
+      {
+        "id": "mx4_herb_trial",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_herb_trial"
+      },
+      {
+        "id": "mx4_w01_alias",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w01_alias"
+      },
+      {
+        "id": "mx4_w11_blood",
+        "scene": "forest",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w11_blood"
+      },
+      {
+        "id": "mx4_w12_thirty",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w12_thirty"
+      },
+      {
+        "id": "mx4_chen_pill",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_chen_pill"
+      },
+      {
+        "id": "mx4_w15_debt",
+        "scene": "gate",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "when_never_satisfied",
+        "root": "mx4_w15_debt"
+      },
+      {
+        "id": "mx4_lv04_mark",
+        "scene": "library",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_lv04_mark"
+      },
+      {
+        "id": "mx4_w05_heavy",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 30",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w05_heavy"
+      },
+      {
+        "id": "mx5_zongzhu_name_page",
+        "scene": "plaza",
+        "chain": "zongzhupage",
+        "step": 1,
+        "after": "mx_shen_roll",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx5_dan_granny_dregs",
+        "scene": "alchemy",
+        "chain": "dandregs",
+        "step": 1,
+        "after": "chen_brew",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx5_measure_old_verdict",
+        "scene": "plaza",
+        "chain": "measureverdict",
+        "step": 1,
+        "after": "zhao_copy",
+        "when": "(l) => l.year >= 25",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx5_swordmaid_name_tags",
+        "scene": "sword",
+        "chain": "swordmaidtags",
+        "step": 1,
+        "after": "mx_nvzi_count",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx5_fu_shopgirl_wet_tally",
+        "scene": "plaza",
+        "chain": "fushopgirlpaper",
+        "step": 1,
+        "after": "mx_fu_tally",
+        "when": "(l) => l.year >= 30",
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "mx5_fu_interest",
+        "scene": "library",
+        "chain": "furepay",
+        "step": 1,
+        "after": "mx_fu_tally",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "mx5_w04_new_cake",
+        "scene": "map",
+        "chain": "w04cake",
+        "step": 1,
+        "after": "mx2_w04_cake",
+        "when": "(l) => l.year >= 40",
+        "reason": "eligible_lost_competition",
+        "root": "mx5_w04_new_cake"
+      },
+      {
+        "id": "mx5_shen_sheath_cord",
+        "scene": "map",
+        "chain": "shencord",
+        "step": 1,
+        "after": "mx3_shen_sheath",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx5_xiao_seed_labels",
+        "scene": "forest",
+        "chain": "xiaolabels",
+        "step": 1,
+        "after": "mx3_xiao_makeup",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx5_baitang_whetstone",
+        "scene": "plaza",
+        "chain": "baitangstone",
+        "step": 1,
+        "after": "baitang_after",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx5_qingwu_jar_sand",
+        "scene": "map",
+        "chain": "qingwujar",
+        "step": 1,
+        "after": "mx3_qingwu_half",
+        "when": "(l) => l.year >= 45",
+        "reason": "eligible_lost_competition",
+        "root": "mx_qingwu_sand"
+      },
+      {
+        "id": "mx5_jiangyi_tile_mark",
+        "scene": "realm",
+        "chain": "jiangyitile",
+        "step": 1,
+        "after": "mx3_jiangyi_balance",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "mx_jiangyi_return"
+      },
+      {
+        "id": "mx5_peiqi_straw_shoes",
+        "scene": "forest",
+        "chain": "peiqishoes",
+        "step": 1,
+        "after": "mx_peiqi_flint",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx6_xiao_winter_mat",
+        "scene": "forest",
+        "chain": "xiaowinter",
+        "step": 1,
+        "after": "xiao_name",
+        "when": "(l) => l.year >= 30",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx6_xiao_ginger",
+        "scene": "forest",
+        "chain": "xiaoginger",
+        "step": 1,
+        "after": "mx_xiao_share",
+        "when": "(l) => l.year >= 35",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx6_shen_wine",
+        "scene": "plaza",
+        "chain": "shenwine",
+        "step": 1,
+        "after": "mx3_shen_sheath",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx6_shen_latebook",
+        "scene": "library",
+        "chain": "shenbook",
+        "step": 1,
+        "after": "mx_shen_roll",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx6_qingwu_net",
+        "scene": "map",
+        "chain": "qingwunet",
+        "step": 1,
+        "after": "mx3_qingwu_half",
+        "when": "(l) => l.year >= 45",
+        "reason": "eligible_lost_competition",
+        "root": "mx_qingwu_sand"
+      },
+      {
+        "id": "mx6_qingwu_reed",
+        "scene": "map",
+        "chain": "qingwureed",
+        "step": 1,
+        "after": "qingwu_shore",
+        "when": "(l) => l.year >= 35",
+        "reason": "eligible_lost_competition",
+        "root": "mx6_qingwu_reed"
+      },
+      {
+        "id": "mx6_baitang_wrap",
+        "scene": "plaza",
+        "chain": "baitangwrap",
+        "step": 1,
+        "after": "baitang_after",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx6_baitang_name",
+        "scene": "plaza",
+        "chain": "baitangname",
+        "step": 1,
+        "after": "mx_baitang_guest",
+        "when": "(l) => l.year >= 50",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx6_peiqi_lantern",
+        "scene": "forest",
+        "chain": "peiqilantern",
+        "step": 1,
+        "after": "mx_peiqi_flint",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx6_peiqi_water",
+        "scene": "forest",
+        "chain": "peiqwater",
+        "step": 1,
+        "after": "peiqi_border",
+        "when": "(l) => l.year >= 30",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx6_jiangyi_robe",
+        "scene": "realm",
+        "chain": "jiangyirobe",
+        "step": 1,
+        "after": "mx3_jiangyi_balance",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "mx_jiangyi_return"
+      },
+      {
+        "id": "mx6_zhao_book",
+        "scene": "library",
+        "chain": "zhaobook",
+        "step": 1,
+        "after": "zhao_copy",
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx6_zhao_blade",
+        "scene": "sword",
+        "chain": "zhaoblade",
+        "step": 1,
+        "after": "zhao_last",
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx6_chen_drawer",
+        "scene": "alchemy",
+        "chain": "chendrawer",
+        "step": 1,
+        "after": "chen_last",
+        "when": "(l) => l.year >= 20 && l.year <= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx6_chen_spoon",
+        "scene": "alchemy",
+        "chain": "chenspoon",
+        "step": 1,
+        "after": "chen_pill",
+        "when": "(l) => l.year >= 20 && l.year <= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx6_lv02_expired",
+        "scene": "plaza",
+        "chain": "lv02expired",
+        "step": 1,
+        "after": "mx3_lv02_interest",
+        "when": "(l) => l.year >= 50",
+        "reason": "eligible_lost_competition",
+        "root": "mx3_lv02_wall"
+      },
+      {
+        "id": "mx6_lv02_owed",
+        "scene": "plaza",
+        "chain": "lv02owed",
+        "step": 1,
+        "after": "mx3_lv02_interest",
+        "when": "(l) => l.year >= 55",
+        "reason": "eligible_lost_competition",
+        "root": "mx3_lv02_wall"
+      },
+      {
+        "id": "mx7_shen_next_page",
+        "scene": "plaza",
+        "chain": "shennextpage",
+        "step": 1,
+        "after": "mx3_shen_sheath",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx7_xiao_teach",
+        "scene": "forest",
+        "chain": "xiaoteach",
+        "step": 1,
+        "after": "xiao_name",
+        "when": "(l) => l.year >= 35",
+        "reason": "called_not_done",
+        "root": "xiao_name"
+      },
+      {
+        "id": "mx7_qingwu_letter",
+        "scene": "map",
+        "chain": "qingwuletter",
+        "step": 1,
+        "after": "qingwu_shore",
+        "when": "(l) => l.year >= 40",
+        "reason": "eligible_lost_competition",
+        "root": "mx7_qingwu_letter"
+      },
+      {
+        "id": "mx7_baitang_address",
+        "scene": "sword",
+        "chain": "baitangaddress",
+        "step": 1,
+        "after": "baitang_after",
+        "when": "(l) => l.year >= 40",
+        "reason": "called_not_done",
+        "root": "baitang_duel"
+      },
+      {
+        "id": "mx7_peiqi_names",
+        "scene": "forest",
+        "chain": "peiqinames",
+        "step": 1,
+        "after": "mx_peiqi_flint",
+        "when": "(l) => l.year >= 45",
+        "reason": "called_not_done",
+        "root": "peiqi_border"
+      },
+      {
+        "id": "mx7_zhao_print",
+        "scene": "plaza",
+        "chain": "zhaoprint",
+        "step": 1,
+        "after": "zhao_word",
+        "when": "(l) => !!l.met.zhao",
+        "reason": "when_never_satisfied",
+        "root": "zhao_word"
+      },
+      {
+        "id": "mx7_chen_blank",
+        "scene": "alchemy",
+        "chain": "chenblank",
+        "step": 1,
+        "after": "chen_last",
+        "when": "(l) => l.year >= 20 && l.year <= 40",
+        "reason": "called_not_done",
+        "root": "chen_herb"
+      },
+      {
+        "id": "mx7_lv02_lastline",
+        "scene": "plaza",
+        "chain": "lv02lastline",
+        "step": 1,
+        "after": "mx3_lv02_interest",
+        "when": "(l) => l.year >= 45",
+        "reason": "eligible_lost_competition",
+        "root": "mx3_lv02_wall"
+      },
+      {
+        "id": "mx7_laozu_next",
+        "scene": "tribulation",
+        "chain": "laozunext",
+        "step": 1,
+        "after": "laozu_paper",
+        "when": "(l) => l.year >= 25 && l.year <= 48",
+        "reason": "sim_scene_not_visited",
+        "root": "mx7_laozu_next"
+      },
+      {
+        "id": "mx7_self_relic",
+        "scene": "map",
+        "chain": "selfrelic",
+        "step": 1,
+        "after": "mx_self_roofs",
+        "when": "(l) => (l.relicMemo || []).length > 0",
+        "reason": "when_never_satisfied",
+        "root": "mx7_self_relic"
+      },
+      {
+        "id": "mx7_libclerk_prior",
+        "scene": "library",
+        "chain": "libclerkprior",
+        "step": 1,
+        "after": "mx2_lv04_cover",
+        "when": "(l) => !!(l.lineage && l.lineage.from)",
+        "reason": "when_never_satisfied",
+        "root": "mx7_libclerk_prior"
+      },
+      {
+        "id": "mx7_chen_relic",
+        "scene": "alchemy",
+        "chain": "chenrelic",
+        "step": 1,
+        "after": "mx_chen_leaf",
+        "when": "(l) => l.year >= 20 && l.year <= 40 && (l.relicMemo || []).length > 0",
+        "reason": "called_not_done",
+        "root": "mx_chen_leaf"
+      },
+      {
+        "id": "mx7_nvzi_wind",
+        "scene": "sword",
+        "chain": "nvziwind",
+        "step": 1,
+        "after": "mx_nvzi_count",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "nvzi_duel"
+      },
+      {
+        "id": "mx7_fu_hand",
+        "scene": "library",
+        "chain": "fuhand",
+        "step": 1,
+        "after": "mx_fu_tally",
+        "when": "(l) => l.year >= 40",
+        "reason": "reached_via_next_not_counted",
+        "root": "fu_last"
+      },
+      {
+        "id": "mx7_zongzhu_seal",
+        "scene": "plaza",
+        "chain": "zongzhusel",
+        "step": 1,
+        "after": "mx_shen_roll",
+        "when": "(l) => l.year >= 45",
+        "reason": "reached_via_next_not_counted",
+        "root": "shen_letter"
+      },
+      {
+        "id": "mx8_lv04_badge",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 60 && (l.span || 80) - l.year <= 3",
+        "reason": "eligible_lost_competition",
+        "root": "mx8_lv04_badge"
+      },
+      {
+        "id": "mx8_w05_apology",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 60 && (l.span || 80) - l.year <= 3",
+        "reason": "eligible_lost_competition",
+        "root": "mx8_w05_apology"
+      },
+      {
+        "id": "mx8_w09_salt",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l, s) => l.year >= 70 && !s.tribulation",
+        "reason": "eligible_lost_competition",
+        "root": "mx8_w09_salt"
+      },
+      {
+        "id": "mx9_fu_edge",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_edge"
+      },
+      {
+        "id": "mx9_fu_cinnabar",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_cinnabar"
+      },
+      {
+        "id": "mx9_fu_waste",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_waste"
+      },
+      {
+        "id": "mx9_fu_ash",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_ash"
+      },
+      {
+        "id": "mx9_zhen_corner",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_corner"
+      },
+      {
+        "id": "mx9_zhen_magnet",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_magnet"
+      },
+      {
+        "id": "mx9_zhen_seat",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_seat"
+      },
+      {
+        "id": "mx9_zhen_paint",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_paint"
+      },
+      {
+        "id": "mx9_dark_step",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_dark_step"
+      },
+      {
+        "id": "mx9_dark_lamp",
+        "scene": "realm",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "when_never_satisfied",
+        "root": "mx9_dark_lamp"
+      },
+      {
+        "id": "mx9_dark_name",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_dark_name"
+      },
+      {
+        "id": "mx9_dark_price",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "when_never_satisfied",
+        "root": "mx9_dark_price"
+      }
+    ]
+  },
+  "after": {
+    "called": 220,
+    "never": 45,
+    "total": 265,
+    "byReason": {
+      "other": 2,
+      "sim_scene_not_visited": 23,
+      "npc_gone": 7,
+      "party_not_ready": 1,
+      "eligible_lost_competition": 8,
+      "when_never_satisfied": 4
+    },
+    "details": [
+      {
+        "id": "newbie_start",
+        "scene": "gate",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "other",
+        "root": "newbie_start"
+      },
+      {
+        "id": "laozu_paper",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 1,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_paper"
+      },
+      {
+        "id": "laozu_pill",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 2,
+        "after": "laozu_paper",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_pill"
+      },
+      {
+        "id": "laozu_names",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 3,
+        "after": "laozu_pill",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_names"
+      },
+      {
+        "id": "laozu_last",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 4,
+        "after": "laozu_names",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_last"
+      },
+      {
+        "id": "zhao_last",
+        "scene": "plaza",
+        "chain": "zhao",
+        "step": 3,
+        "after": "zhao_copy",
+        "when": null,
+        "reason": "npc_gone",
+        "root": "zhao_last"
+      },
+      {
+        "id": "pair_stove",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "npc_gone",
+        "root": "pair_stove"
+      },
+      {
+        "id": "pair_charm",
+        "scene": "library",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "party_not_ready",
+        "root": "pair_charm"
+      },
+      {
+        "id": "pair_names",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "pair_names"
+      },
+      {
+        "id": "laozu_after",
+        "scene": "tribulation",
+        "chain": "laozu",
+        "step": 5,
+        "after": "laozu_last",
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "laozu_after"
+      },
+      {
+        "id": "mx_zhao_steps",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => !!l.met.zhao || l.year >= 20",
+        "reason": "eligible_lost_competition",
+        "root": "mx_zhao_steps"
+      },
+      {
+        "id": "mx_chen_leaf",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "eligible_lost_competition",
+        "root": "mx_chen_leaf"
+      },
+      {
+        "id": "mx_laozu_step",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_step"
+      },
+      {
+        "id": "mx_laozu_palm",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_palm"
+      },
+      {
+        "id": "mx_self_watch",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "sim_scene_not_visited",
+        "root": "mx_self_watch"
+      },
+      {
+        "id": "mx_chen_ash",
+        "scene": "alchemy",
+        "chain": "chenfire",
+        "step": 1,
+        "after": "chen_last",
+        "when": "(l) => l.year >= 40",
+        "reason": "npc_gone",
+        "root": "mx_chen_ash"
+      },
+      {
+        "id": "mx_chen_lid",
+        "scene": "map",
+        "chain": "chenfire",
+        "step": 2,
+        "after": "mx_chen_ash",
+        "when": "(l) => l.year >= 40",
+        "reason": "npc_gone",
+        "root": "mx_chen_ash"
+      },
+      {
+        "id": "mx_laozu_eyes",
+        "scene": "tribulation",
+        "chain": "laozurest",
+        "step": 1,
+        "after": "laozu_last",
+        "when": "(l) => l.year >= 40",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_eyes"
+      },
+      {
+        "id": "mx_laozu_wait",
+        "scene": "tribulation",
+        "chain": "laozurest",
+        "step": 2,
+        "after": "mx_laozu_eyes",
+        "when": "(l) => l.year >= 45",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_laozu_wait"
+      },
+      {
+        "id": "mx_zhao_night",
+        "scene": "plaza",
+        "chain": "zhaoste",
+        "step": 1,
+        "after": "zhao_newstele",
+        "when": "(l) => l.year >= 40",
+        "reason": "npc_gone",
+        "root": "mx_zhao_night"
+      },
+      {
+        "id": "mx_zhao_erase",
+        "scene": "plaza",
+        "chain": "zhaoste",
+        "step": 2,
+        "after": "mx_zhao_night",
+        "when": "(l) => l.year >= 45",
+        "reason": "npc_gone",
+        "root": "mx_zhao_night"
+      },
+      {
+        "id": "mx_pair_lamp",
+        "scene": "tribulation",
+        "chain": null,
+        "step": null,
+        "after": "pair_names",
+        "when": "(l) => l.year >= 40",
+        "reason": "sim_scene_not_visited",
+        "root": "mx_pair_lamp"
+      },
+      {
+        "id": "mx_pair_fire",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": "pair_stove",
+        "when": "(l) => l.year >= 40",
+        "reason": "npc_gone",
+        "root": "pair_stove"
+      },
+      {
+        "id": "mx2_zhao_call",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": null,
+        "reason": "eligible_lost_competition",
+        "root": "mx2_zhao_call"
+      },
+      {
+        "id": "mx4_elder_hang",
+        "scene": "plaza",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l, s) => l.year >= 70 && !s.tribulation",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_elder_hang"
+      },
+      {
+        "id": "mx4_herb_trial",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 60",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_herb_trial"
+      },
+      {
+        "id": "mx4_w12_thirty",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 60",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w12_thirty"
+      },
+      {
+        "id": "mx4_chen_pill",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 60",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_chen_pill"
+      },
+      {
+        "id": "mx4_w13_goods",
+        "scene": "map",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => l.year >= 18 && l.year <= 60",
+        "reason": "eligible_lost_competition",
+        "root": "mx4_w13_goods"
+      },
+      {
+        "id": "mx7_laozu_next",
+        "scene": "tribulation",
+        "chain": "laozunext",
+        "step": 1,
+        "after": "laozu_paper",
+        "when": "(l) => l.year >= 25 && l.year <= 48",
+        "reason": "sim_scene_not_visited",
+        "root": "mx7_laozu_next"
+      },
+      {
+        "id": "mx7_self_relic",
+        "scene": "map",
+        "chain": "selfrelic",
+        "step": 1,
+        "after": "mx_self_roofs",
+        "when": "(l) => (l.relicMemo || []).length > 0",
+        "reason": "when_never_satisfied",
+        "root": "mx7_self_relic"
+      },
+      {
+        "id": "mx7_libclerk_prior",
+        "scene": "library",
+        "chain": "libclerkprior",
+        "step": 1,
+        "after": "mx2_lv04_cover",
+        "when": "(l) => !!(l.lineage && l.lineage.from)",
+        "reason": "when_never_satisfied",
+        "root": "mx7_libclerk_prior"
+      },
+      {
+        "id": "mx7_chen_relic",
+        "scene": "alchemy",
+        "chain": "chenrelic",
+        "step": 1,
+        "after": "mx_chen_leaf",
+        "when": "(l) => l.year >= 20 && l.year <= 40 && (l.relicMemo || []).length > 0",
+        "reason": "other",
+        "root": "mx7_chen_relic"
+      },
+      {
+        "id": "mx9_fu_edge",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_edge"
+      },
+      {
+        "id": "mx9_fu_cinnabar",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_cinnabar"
+      },
+      {
+        "id": "mx9_fu_waste",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_waste"
+      },
+      {
+        "id": "mx9_fu_ash",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'fu')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_fu_ash"
+      },
+      {
+        "id": "mx9_zhen_corner",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_corner"
+      },
+      {
+        "id": "mx9_zhen_magnet",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_magnet"
+      },
+      {
+        "id": "mx9_zhen_seat",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_seat"
+      },
+      {
+        "id": "mx9_zhen_paint",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasOrth(l, 'zhen')",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_zhen_paint"
+      },
+      {
+        "id": "mx9_dark_step",
+        "scene": "zhen",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_dark_step"
+      },
+      {
+        "id": "mx9_dark_lamp",
+        "scene": "realm",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "when_never_satisfied",
+        "root": "mx9_dark_lamp"
+      },
+      {
+        "id": "mx9_dark_name",
+        "scene": "fu",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "sim_scene_not_visited",
+        "root": "mx9_dark_name"
+      },
+      {
+        "id": "mx9_dark_price",
+        "scene": "alchemy",
+        "chain": null,
+        "step": null,
+        "after": null,
+        "when": "(l) => hasDark(l)",
+        "reason": "when_never_satisfied",
+        "root": "mx9_dark_price"
+      }
+    ]
+  }
+}

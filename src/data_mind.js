@@ -78,6 +78,7 @@ export const MINDS = [
     pay: { merit: 10, log: '三件事都做完了。你把药揣进袖子里，忽然觉得自己算是进了这道门。袖口里沾着药泥，你低头闻了闻，手上的土还没洗。' },
     due: 8,
     hint: '广场 → 迷雾森林 · 采药',
+    scene: 'gate',
     weight: 20,
   },
   {
@@ -89,6 +90,7 @@ export const MINDS = [
     pay: { merit: 12, log: '五卷抄完，你的手腕酸了三天。执事收走时说：「字比上回稳。」' },
     due: 8,
     hint: '藏经阁 · 抄经',
+    scene: 'library',
     weight: 5,
   },
   {
@@ -100,6 +102,7 @@ export const MINDS = [
     pay: { merit: 8, log: '你在山门外的坡上站了一会儿。远处没有海，只有雾。也算看过了。坡上的石头被露水打湿，你鞋底沾了一点青苔。' },
     due: 12,
     hint: '舆图 · 山门',
+    scene: 'map',
     weight: 3,
     when: (l) => l.year >= 20,
   },
@@ -691,7 +694,7 @@ export const MINDS = [
     due: 7,
     hint: '舆图 · 宗门广场',
     weight: 5,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
     next: 'zhao_copy',
   },
   {
@@ -1044,7 +1047,7 @@ export const MINDS = [
     hint: '宗门广场',
     scene: 'plaza',
     weight: 5,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
   },
   {
     id: 'mx_fu_stall',
@@ -1071,7 +1074,7 @@ export const MINDS = [
     hint: '藏经阁 · 抄经',
     scene: 'library',
     weight: 6,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
   },
   {
     id: 'mx_xiao_wrongname',
@@ -1367,6 +1370,7 @@ export const MINDS = [
     pay: { merit: 6, log: '三卷抄完，装订起来塞进箱底。你后来翻过一次，字迹比现在生。箱底的樟木味钻进纸里，翻页时手指有点涩。' },
     due: 10,
     hint: '藏经阁 · 抄三卷',
+    scene: 'library',
     weight: 3,
   },
   {
@@ -1378,6 +1382,7 @@ export const MINDS = [
     pay: { merit: 5, log: '最底下那包是三年前的，颜色比新的深。你闻了闻，还有味。你把三包药并排摆回桌上，纸角用石头压住。' },
     due: 9,
     hint: '采三株药回来排',
+    scene: 'alchemy',
     weight: 4,
   },
 ];

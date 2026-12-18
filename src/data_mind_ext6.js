@@ -277,7 +277,7 @@ export const MINDS_EXT6 = [
     due: 7,
     hint: '藏经阁 · 还一本册子',
     weight: 5,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
   },
 
   /* ---------------- 赵阈 · 没开刃的剑（接「他把名字补上了」，须在 33 岁离场前） ---------------- */
@@ -296,7 +296,7 @@ export const MINDS_EXT6 = [
     due: 8,
     hint: '剑冢 · 东边第三排',
     weight: 5,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
   },
 
   /* ---------------- 陈执事 · 抽屉上的字（接「一本火候手记」，须在 41 岁换人前） ---------------- */
