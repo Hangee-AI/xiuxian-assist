@@ -341,4 +341,6 @@ node docs/review/w6/W6-10/scripts/soak-memory.mjs --duration 600 --sample 30000 
 
 - 分支：`deliver/W6-10`；不推 `main`，不改 `main`。
 - 推送方式：临时 `GIT_ASKPASS` 提供 token（不写入 remote URL / 文件 / 提交信息）。
-- 结果：见文末推送回填（`git push` 成功 / 403 即停手并交 bundle）。
+- 证据/报告首次提交：`e194fc457ca0d6ca34d835f89d44f19b7afdf3e8`（`docs(W6-10): 性能/包体/内存独立复测报告与原始证据`）。
+- `git push -u origin deliver/W6-10` **成功**（`* [new branch] deliver/W6-10 -> deliver/W6-10`），无 403、未生成 bundle。
+- `git ls-remote origin refs/heads/deliver/W6-10` 核对：`e194fc457ca0d6ca34d835f89d44f19b7afdf3e8`（与本地证据提交一致）；本段回填形成紧随其后的 docs 提交并再次推送到同一分支，最终远端 tip 以再次 `git ls-remote` 为准（= 本地 HEAD）。
