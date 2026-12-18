@@ -30,7 +30,7 @@ export const NPC_POOL = [
   { id: 'lib_02', file: 'lib_young_scholar.png', name: '抄书弟子', role: 'library', tags: ['young', 'gentle'], art: true, gender: 'f', age: 'young' },
 
   // ---------- 宗门长老（测灵根 / 主持） ----------
-  { id: 'elder_01', file: 'zongzhu.png', name: '宗主', role: 'elder', tags: ['mid', 'cold'], gender: 'm', age: 'mid' , art: true },
+  { id: 'elder_01', file: 'zongzhu.png', name: '掌门', role: 'elder', tags: ['mid', 'cold'], gender: 'm', age: 'mid' , art: true },
   { id: 'elder_02', file: 'elder_measure.png', name: '测灵长老', role: 'elder', tags: ['old', 'cold'], art: true, gender: 'm', age: 'old' },
   { id: 'elder_03', file: 'elder_woman.png', name: '执法长老', role: 'elder', tags: ['mid', 'cold', 'sharp'], gender: 'f', age: 'mid', art: true },
 
@@ -64,7 +64,7 @@ export const NPC_POOL = [
   { id: 'a09', file: 'a_09.png', name: '赤足老道', role: 'wander', tags: ['old', 'gentle'], gender: 'm', age: 'old' , art: true },
   { id: 'a10', file: 'a_10.png', name: '药庐仙子', role: 'wander', tags: ['young', 'gentle'], gender: 'f', age: 'young' , art: true },
   { id: 'lib01', file: 'lib_old_clerk.png', name: '抄经老执事', role: 'library', tags: ['old', 'gentle'], gender: 'm', age: 'old' , art: true },
-  { id: 'zz', file: 'zongzhu.png', name: '宗主', role: 'elder', tags: ['mid', 'cold'], gender: 'm', age: 'mid' , art: true },
+  { id: 'zz', file: 'zongzhu.png', name: '掌门', role: 'elder', tags: ['mid', 'cold'], gender: 'm', age: 'mid' , art: true },
   { id: 'e01', file: 'e_01.png', name: '山脚阿婆', role: 'wander', tags: ['old', 'gentle'], gender: 'f', age: 'old' , art: true },
   { id: 'd01', file: 'd_01.png', name: '魔道客', role: 'wander', tags: ['mid', 'dark', 'cold'], gender: 'm', age: 'mid' , art: true },
   { id: 'b01', file: 'b_01.png', name: '背剑少年', role: 'wander', tags: ['young', 'cold'], gender: 'm', age: 'young' , art: true },
