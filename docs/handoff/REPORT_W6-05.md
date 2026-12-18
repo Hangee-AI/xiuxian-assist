@@ -200,5 +200,13 @@ $ node /tmp/w6-05-selfcheck.mjs（临时断言，未入库）
 
 - 分支：`deliver/W6-05`
 - 代码/截图提交：`fe2fc8d0a1869a16ae63a947fd295070d2b1cd36`
-- 报告提交：见本节末回填（docs-only）
-- 推送：见下方回填（以 `git ls-remote` 为准；403 则立即停手改交 bundle，不报假 push）
+- 报告提交：`d2b6aecab046342249b312a838c767cabfe6a738`（docs-only）
+- 推送：`git push origin deliver/W6-05:refs/heads/deliver/W6-05` 成功（无 403）；token 仅经临时 `GIT_ASKPASS` 进程环境变量传入，未写入任何文件/报告/`.git/config`。
+- `git ls-remote` 原始输出（回填时远端 = 报告提交 `d2b6aec`）：
+
+```text
+d2b6aecab046342249b312a838c767cabfe6a738	refs/heads/deliver/W6-05
+```
+
+- 本地 `git rev-parse HEAD` 原始输出（回填时）：`d2b6aecab046342249b312a838c767cabfe6a738`
+- 说明：上述为本次推送的提交；随后仅追加上面本节回填（docs-only）再推一次，代码/截图/测试未变。远端分支：`https://github.com/Hangee-AI/xiuxian-assist/tree/deliver/W6-05`。
