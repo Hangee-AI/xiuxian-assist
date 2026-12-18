@@ -266,4 +266,12 @@ NODE_USE_ENV_PROXY=1 node docs/review/w6/W6-01/scripts/compare_online.mjs
 - 分支：`deliver/W6-01`（基于 `origin/main` `df151f0`，源码基线 `d73fd8c`）
 - 未改源码：`git diff --stat origin/main -- src scenes.html index.html package.json scripts` 应为空。
 - 新增文件：`docs/handoff/REPORT_W6-01.md`、`docs/review/w6/W6-01/*`（截图/证据/复跑脚本）。
-- 推送与 commit 记录：见提交后回填（`git ls-remote origin refs/heads/deliver/W6-01` 原始输出另附）；若 403 则停手留 bundle，不报假 push。
+- 交付 commit（源码 + 报告 + 截图/证据）：`b15da11e979f8215a894579ca11f88f70227fe67`
+- 推送结果：**成功**（`deliver/W6-01 -> deliver/W6-01`，EXIT 0；未推 `main`/`assist`）。`git ls-remote origin refs/heads/deliver/W6-01` 原始输出：
+
+```text
+b15da11e979f8215a894579ca11f88f70227fe67	refs/heads/deliver/W6-01
+```
+
+- token 仅走临时 `GIT_ASKPASS`，未写入仓库、报告或日志，用后已删除；remote URL 保持无 token。
+- 上表为「报告 + 截图/证据 + 脚本」提交 `b15da11` 的远端核对；之后仅回填本节交付记录（docs 提交），源码与证据内容不变。
