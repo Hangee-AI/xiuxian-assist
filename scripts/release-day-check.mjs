@@ -807,6 +807,8 @@ async function main() {
     if (st === 'FAIL' && !blocking) return 'WARN';
     return st;
   };
+  const displayPhase = (r) =>
+    phaseArg === 'all' ? r.phases[0] : r.phases.find((p) => phaseSet.has(p)) || r.phases[0];
   if (opts.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
@@ -818,7 +820,7 @@ async function main() {
     for (const r of results) {
       const tag = statusTag(r.status, r.blocking);
       const mark = r.blocking ? '★' : ' ';
-      console.log(`[${tag.padEnd(6)}] ${PHASE_LABEL[r.phases[0]] || r.phases[0]} · ${r.id} ${mark} ${r.title}`);
+      console.log(`[${tag.padEnd(6)}] ${PHASE_LABEL[displayPhase(r)] || displayPhase(r)} · ${r.id} ${mark} ${r.title}`);
       if (r.detail) console.log(`         ${r.detail}`);
     }
     console.log('');
@@ -874,7 +876,7 @@ async function main() {
     for (const r of results) {
       const tag = statusTag(r.status, r.blocking);
       L.push(
-        `| ${PHASE_LABEL[r.phases[0]]} | ${r.id} | ${r.blocking ? '★' : '—'} | ${tag} | ${r.title} | ${r.owner} | ${String(r.detail || '').replace(/\|/g, '\\|')} |`,
+        `| ${PHASE_LABEL[displayPhase(r)]} | ${r.id} | ${r.blocking ? '★' : '—'} | ${tag} | ${r.title} | ${r.owner} | ${String(r.detail || '').replace(/\|/g, '\\|')} |`,
       );
     }
     L.push('');
