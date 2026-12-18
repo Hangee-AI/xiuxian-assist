@@ -1,0 +1,1060 @@
+{
+  "url": "http://127.0.0.1:8777/scenes.html",
+  "viewports": {
+    "1440": {
+      "size": [
+        1440,
+        900
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        "404 http://127.0.0.1:8777/abyss.html",
+        "404 http://127.0.0.1:8777/dungeon.html",
+        "404 http://127.0.0.1:8777/shijing.html",
+        "404 http://127.0.0.1:8777/petal2d.html"
+      ],
+      "cg404": [],
+      "cards": [
+        {
+          "id": "a2e15_gate_roster",
+          "ok": true,
+          "title": "名册上那道墨",
+          "kicker": "山门 · 执事房",
+          "opts": [
+            "替他作保三年（−1 年）",
+            "按规矩，送他下山",
+            "拿两块灵石打点（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/01-a2e15_gate_roster-1440.jpg"
+        },
+        {
+          "id": "a2e15_gate_porridge",
+          "ok": true,
+          "title": "锅底最后一勺",
+          "kicker": "山门 · 伙房",
+          "opts": [
+            "把粥让给那孩子（−1 年）",
+            "自己喝完，替他补张饼（灵石 −1）",
+            "放下碗，说自己不饿"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/02-a2e15_gate_porridge-1440.jpg"
+        },
+        {
+          "id": "a2e15_gate_frost_bell",
+          "ok": true,
+          "title": "霜冻的钟绳",
+          "kicker": "山门 · 钟楼",
+          "opts": [
+            "咬开冰绳，按点撞钟（−1 年）",
+            "拿灵石买炭化冰（灵石 −2）",
+            "不管，让钟自己响"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/03-a2e15_gate_frost_bell-1440.jpg"
+        },
+        {
+          "id": "a2e15_gate_knock",
+          "ok": true,
+          "title": "门缝外的布鞋",
+          "kicker": "山门 · 雪夜",
+          "opts": [
+            "开门让她进来烤火（−1 年）",
+            "门缝塞两个热馒（灵石 −1）",
+            "报给值夜执事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/04-a2e15_gate_knock-1440.jpg"
+        },
+        {
+          "id": "a2e15_gate_step",
+          "ok": true,
+          "title": "第九百级上的铜钱",
+          "kicker": "山门 · 石阶",
+          "opts": [
+            "陪他把槽填平（−1 年）",
+            "由他凿，自己跨过去",
+            "把槽里的铜钱收走（灵石 +2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/05-a2e15_gate_step-1440.jpg"
+        },
+        {
+          "id": "a2e15_gate_ink_pool",
+          "ok": true,
+          "title": "池底的玉扣",
+          "kicker": "山门 · 洗砚池",
+          "opts": [
+            "下池把玉扣摸出来（−1 年）",
+            "收拢笔头埋在老树下",
+            "掏玉扣去当铺（灵石 +3）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/06-a2e15_gate_ink_pool-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_name",
+          "ok": true,
+          "title": "剑脊上两个字",
+          "kicker": "剑冢 · 乱剑坡",
+          "opts": [
+            "拔出来，给它取名（−1 年）",
+            "把土重新盖上",
+            "交给看冢人处置"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/07-a2e15_sword_name-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_rubbing",
+          "ok": true,
+          "title": "拓纸上多出的字",
+          "kicker": "剑冢 · 断碑",
+          "opts": [
+            "把拓纸烧了",
+            "收进袖里带回去（−1 年）",
+            "拿给老吏看"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/08-a2e15_sword_rubbing-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_bury",
+          "ok": true,
+          "title": "剑鞘里的信",
+          "kicker": "剑冢 · 无主剑",
+          "opts": [
+            "花一年埋剑（−1 年）",
+            "卖剑留信（灵石 +4）",
+            "下山送信（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/09-a2e15_sword_bury-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_stone_hand",
+          "ok": true,
+          "title": "石上五个指印",
+          "kicker": "剑冢 · 磨剑石",
+          "opts": [
+            "替她磨半宿剑（−1 年）",
+            "放下炭就走",
+            "问石上是谁的手印"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/10-a2e15_sword_stone_hand-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_rain",
+          "ok": true,
+          "title": "雨里换剑",
+          "kicker": "剑冢 · 剑架",
+          "opts": [
+            "换新剑，替旧剑上油（−1 年）",
+            "把新剑让给那弟子",
+            "扯油布把剑架盖上"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/11-a2e15_sword_rain-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_night_song",
+          "ok": true,
+          "title": "剑鸣三声",
+          "kicker": "剑冢 · 夜半",
+          "opts": [
+            "伸手接剑（−1 年）",
+            "退后一步看它落回",
+            "用旧鞘把它压回去"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/12-a2e15_sword_night_song-1440.jpg"
+        },
+        {
+          "id": "a2e15_sword_splinter",
+          "ok": true,
+          "title": "断口上的旧缺口",
+          "kicker": "剑冢 · 铁棚",
+          "opts": [
+            "付灵石修成短刃（灵石 −3）",
+            "给铁匠搭三天炉（−1 年）",
+            "把断剑留在铁棚"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/13-a2e15_sword_splinter-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_well",
+          "ok": true,
+          "title": "井里敲了三下",
+          "kicker": "后山 · 废井",
+          "opts": [
+            "系绳下井（−1 年）",
+            "往井里扔块石头",
+            "搬磨盘盖住井口"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/14-a2e15_hill_well-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_cliff_herb",
+          "ok": true,
+          "title": "崖缝里那株药",
+          "kicker": "后山 · 断崖",
+          "opts": [
+            "自己系绳下去（−1 年）",
+            "把绳让给他拉",
+            "只掐三片叶留根"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/15-a2e15_hill_cliff_herb-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_lantern",
+          "ok": true,
+          "title": "七步外的灯笼",
+          "kicker": "后山 · 雾林",
+          "opts": [
+            "跟着走七步（−1 年）",
+            "吹灭自己的灯站住",
+            "掰半块饼扔过去"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/16-a2e15_hill_lantern-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_stone_room",
+          "ok": true,
+          "title": "半块干粮",
+          "kicker": "后山 · 石室",
+          "opts": [
+            "把枯骨埋了（−1 年）",
+            "拿干粮和铜钱（灵石 +2）",
+            "把欠条带回山门"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 733,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/17-a2e15_hill_stone_room-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_pool",
+          "ok": true,
+          "title": "水里的左手",
+          "kicker": "后山 · 深潭",
+          "opts": [
+            "伸手触水（−1 年）",
+            "拿剑搅碎倒影",
+            "舀一筒水带回"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/18-a2e15_hill_pool-1440.jpg"
+        },
+        {
+          "id": "a2e15_hill_flute",
+          "ok": true,
+          "title": "只吹一半的笛子",
+          "kicker": "后山 · 断崖",
+          "opts": [
+            "把下半句哼完（−1 年）",
+            "朝崖下喊一声",
+            "记下谱子回山问人"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/19-a2e15_hill_flute-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_side_bolt",
+          "ok": true,
+          "title": "第一道雷劈歪了",
+          "kicker": "渡劫台 · 雷云",
+          "opts": [
+            "替他上台阶引雷（−1 年）",
+            "守香炉续三炷香",
+            "退到台下不沾雷"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/20-a2e15_trib_side_bolt-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_half_incense",
+          "ok": true,
+          "title": "半炷香",
+          "kicker": "渡劫台 · 香案",
+          "opts": [
+            "守到香烧完（−1 年）",
+            "把香掐灭半截",
+            "把册子带走"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/21-a2e15_trib_half_incense-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_thunder_self",
+          "ok": true,
+          "title": "雷光里的人",
+          "kicker": "渡劫台 · 心魔",
+          "opts": [
+            "拔剑劈过去（−1 年）",
+            "闭眼受这一道雷",
+            "开口问他名字"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/22-a2e15_trib_thunder_self-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_lend_sword",
+          "ok": true,
+          "title": "借你一剑引雷",
+          "kicker": "渡劫台 · 台下",
+          "opts": [
+            "把剑借他引雷（−1 年）",
+            "收灵石替他引雷（灵石 +3）",
+            "不借，让他自己想法"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/23-a2e15_trib_lend_sword-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_crack",
+          "ok": true,
+          "title": "石缝里的指骨",
+          "kicker": "渡劫台 · 台基",
+          "opts": [
+            "收好指骨再填缝（−1 年）",
+            "把铁戒取下来留着",
+            "让石匠照规矩填了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/24-a2e15_trib_crack-1440.jpg"
+        },
+        {
+          "id": "a2e15_trib_rain_pool",
+          "ok": true,
+          "title": "水洼里的雷",
+          "kicker": "渡劫台 · 雨夜",
+          "opts": [
+            "站到水洼里（−1 年）",
+            "拿瓢舀干水洼",
+            "转身走开"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/25-a2e15_trib_rain_pool-1440.jpg"
+        },
+        {
+          "id": "a2e15_old_sweeper",
+          "ok": true,
+          "title": "竹帚上的字",
+          "kicker": "暮年 · 山门石阶",
+          "opts": [
+            "陪他扫完这一段（−1 年）",
+            "讲一句当年的事",
+            "把旧竹帚留在阶上"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/26-a2e15_old_sweeper-1440.jpg"
+        },
+        {
+          "id": "a2e15_old_sword",
+          "ok": true,
+          "title": "锈住的剑",
+          "kicker": "暮年 · 剑冢",
+          "opts": [
+            "拿油浸三天再拔（−1 年）",
+            "让剑留在鞘里",
+            "连鞘埋进剑冢"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/27-a2e15_old_sword-1440.jpg"
+        },
+        {
+          "id": "a2e15_old_papers",
+          "ok": true,
+          "title": "没烧完的纸",
+          "kicker": "暮年 · 渡劫台",
+          "opts": [
+            "把剩下的纸烧完（−1 年）",
+            "收起写你名字的那张",
+            "带回山门交给掌事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 766,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/28-a2e15_old_papers-1440.jpg"
+        },
+        {
+          "id": "a2e15_old_tea",
+          "ok": true,
+          "title": "碗底两枚钱",
+          "kicker": "暮年 · 山脚茶摊",
+          "opts": [
+            "喝干茶收下铜钱（−1 年）",
+            "把铜钱还给她",
+            "花两块灵石买碗（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/29-a2e15_old_tea-1440.jpg"
+        },
+        {
+          "id": "a2e15_old_blank_page",
+          "ok": true,
+          "title": "最后一页空白",
+          "kicker": "暮年 · 灯下",
+          "opts": [
+            "在空页写一个字（−1 年）",
+            "把命簿合上不再写",
+            "撕下空页烧了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 196,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/30-a2e15_old_blank_page-1440.jpg"
+        }
+      ]
+    },
+    "390": {
+      "size": [
+        390,
+        844
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        "404 http://127.0.0.1:8777/shijing.html",
+        "404 http://127.0.0.1:8777/abyss.html",
+        "404 http://127.0.0.1:8777/dungeon.html",
+        "404 http://127.0.0.1:8777/petal2d.html"
+      ],
+      "cg404": [],
+      "cards": [
+        {
+          "id": "a2e15_gate_roster",
+          "ok": true,
+          "title": "名册上那道墨",
+          "kicker": "山门 · 执事房",
+          "opts": [
+            "替他作保三年（−1 年）",
+            "按规矩，送他下山",
+            "拿两块灵石打点（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 136,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/01-a2e15_gate_roster-390.jpg"
+        },
+        {
+          "id": "a2e15_gate_porridge",
+          "ok": true,
+          "title": "锅底最后一勺",
+          "kicker": "山门 · 伙房",
+          "opts": [
+            "把粥让给那孩子（−1 年）",
+            "自己喝完，替他补张饼（灵石 −1）",
+            "放下碗，说自己不饿"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/02-a2e15_gate_porridge-390.jpg"
+        },
+        {
+          "id": "a2e15_gate_frost_bell",
+          "ok": true,
+          "title": "霜冻的钟绳",
+          "kicker": "山门 · 钟楼",
+          "opts": [
+            "咬开冰绳，按点撞钟（−1 年）",
+            "拿灵石买炭化冰（灵石 −2）",
+            "不管，让钟自己响"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/03-a2e15_gate_frost_bell-390.jpg"
+        },
+        {
+          "id": "a2e15_gate_knock",
+          "ok": true,
+          "title": "门缝外的布鞋",
+          "kicker": "山门 · 雪夜",
+          "opts": [
+            "开门让她进来烤火（−1 年）",
+            "门缝塞两个热馒（灵石 −1）",
+            "报给值夜执事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 969,
+          "bodyClientH": 123,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/04-a2e15_gate_knock-390.jpg"
+        },
+        {
+          "id": "a2e15_gate_step",
+          "ok": true,
+          "title": "第九百级上的铜钱",
+          "kicker": "山门 · 石阶",
+          "opts": [
+            "陪他把槽填平（−1 年）",
+            "由他凿，自己跨过去",
+            "把槽里的铜钱收走（灵石 +2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/05-a2e15_gate_step-390.jpg"
+        },
+        {
+          "id": "a2e15_gate_ink_pool",
+          "ok": true,
+          "title": "池底的玉扣",
+          "kicker": "山门 · 洗砚池",
+          "opts": [
+            "下池把玉扣摸出来（−1 年）",
+            "收拢笔头埋在老树下",
+            "掏玉扣去当铺（灵石 +3）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 969,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/06-a2e15_gate_ink_pool-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_name",
+          "ok": true,
+          "title": "剑脊上两个字",
+          "kicker": "剑冢 · 乱剑坡",
+          "opts": [
+            "拔出来，给它取名（−1 年）",
+            "把土重新盖上",
+            "交给看冢人处置"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 969,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/07-a2e15_sword_name-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_rubbing",
+          "ok": true,
+          "title": "拓纸上多出的字",
+          "kicker": "剑冢 · 断碑",
+          "opts": [
+            "把拓纸烧了",
+            "收进袖里带回去（−1 年）",
+            "拿给老吏看"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/08-a2e15_sword_rubbing-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_bury",
+          "ok": true,
+          "title": "剑鞘里的信",
+          "kicker": "剑冢 · 无主剑",
+          "opts": [
+            "花一年埋剑（−1 年）",
+            "卖剑留信（灵石 +4）",
+            "下山送信（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 123,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/09-a2e15_sword_bury-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_stone_hand",
+          "ok": true,
+          "title": "石上五个指印",
+          "kicker": "剑冢 · 磨剑石",
+          "opts": [
+            "替她磨半宿剑（−1 年）",
+            "放下炭就走",
+            "问石上是谁的手印"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/10-a2e15_sword_stone_hand-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_rain",
+          "ok": true,
+          "title": "雨里换剑",
+          "kicker": "剑冢 · 剑架",
+          "opts": [
+            "换新剑，替旧剑上油（−1 年）",
+            "把新剑让给那弟子",
+            "扯油布把剑架盖上"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/11-a2e15_sword_rain-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_night_song",
+          "ok": true,
+          "title": "剑鸣三声",
+          "kicker": "剑冢 · 夜半",
+          "opts": [
+            "伸手接剑（−1 年）",
+            "退后一步看它落回",
+            "用旧鞘把它压回去"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/12-a2e15_sword_night_song-390.jpg"
+        },
+        {
+          "id": "a2e15_sword_splinter",
+          "ok": true,
+          "title": "断口上的旧缺口",
+          "kicker": "剑冢 · 铁棚",
+          "opts": [
+            "付灵石修成短刃（灵石 −3）",
+            "给铁匠搭三天炉（−1 年）",
+            "把断剑留在铁棚"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 969,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/13-a2e15_sword_splinter-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_well",
+          "ok": true,
+          "title": "井里敲了三下",
+          "kicker": "后山 · 废井",
+          "opts": [
+            "系绳下井（−1 年）",
+            "往井里扔块石头",
+            "搬磨盘盖住井口"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1066,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/14-a2e15_hill_well-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_cliff_herb",
+          "ok": true,
+          "title": "崖缝里那株药",
+          "kicker": "后山 · 断崖",
+          "opts": [
+            "自己系绳下去（−1 年）",
+            "把绳让给他拉",
+            "只掐三片叶留根"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 969,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/15-a2e15_hill_cliff_herb-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_lantern",
+          "ok": true,
+          "title": "七步外的灯笼",
+          "kicker": "后山 · 雾林",
+          "opts": [
+            "跟着走七步（−1 年）",
+            "吹灭自己的灯站住",
+            "掰半块饼扔过去"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 169,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/16-a2e15_hill_lantern-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_stone_room",
+          "ok": true,
+          "title": "半块干粮",
+          "kicker": "后山 · 石室",
+          "opts": [
+            "把枯骨埋了（−1 年）",
+            "拿干粮和铜钱（灵石 +2）",
+            "把欠条带回山门"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/17-a2e15_hill_stone_room-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_pool",
+          "ok": true,
+          "title": "水里的左手",
+          "kicker": "后山 · 深潭",
+          "opts": [
+            "伸手触水（−1 年）",
+            "拿剑搅碎倒影",
+            "舀一筒水带回"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 192,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/18-a2e15_hill_pool-390.jpg"
+        },
+        {
+          "id": "a2e15_hill_flute",
+          "ok": true,
+          "title": "只吹一半的笛子",
+          "kicker": "后山 · 断崖",
+          "opts": [
+            "把下半句哼完（−1 年）",
+            "朝崖下喊一声",
+            "记下谱子回山问人"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/19-a2e15_hill_flute-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_side_bolt",
+          "ok": true,
+          "title": "第一道雷劈歪了",
+          "kicker": "渡劫台 · 雷云",
+          "opts": [
+            "替他上台阶引雷（−1 年）",
+            "守香炉续三炷香",
+            "退到台下不沾雷"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/20-a2e15_trib_side_bolt-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_half_incense",
+          "ok": true,
+          "title": "半炷香",
+          "kicker": "渡劫台 · 香案",
+          "opts": [
+            "守到香烧完（−1 年）",
+            "把香掐灭半截",
+            "把册子带走"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/21-a2e15_trib_half_incense-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_thunder_self",
+          "ok": true,
+          "title": "雷光里的人",
+          "kicker": "渡劫台 · 心魔",
+          "opts": [
+            "拔剑劈过去（−1 年）",
+            "闭眼受这一道雷",
+            "开口问他名字"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/22-a2e15_trib_thunder_self-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_lend_sword",
+          "ok": true,
+          "title": "借你一剑引雷",
+          "kicker": "渡劫台 · 台下",
+          "opts": [
+            "把剑借他引雷（−1 年）",
+            "收灵石替他引雷（灵石 +3）",
+            "不借，让他自己想法"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1066,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/23-a2e15_trib_lend_sword-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_crack",
+          "ok": true,
+          "title": "石缝里的指骨",
+          "kicker": "渡劫台 · 台基",
+          "opts": [
+            "收好指骨再填缝（−1 年）",
+            "把铁戒取下来留着",
+            "让石匠照规矩填了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1001,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/24-a2e15_trib_crack-390.jpg"
+        },
+        {
+          "id": "a2e15_trib_rain_pool",
+          "ok": true,
+          "title": "水洼里的雷",
+          "kicker": "渡劫台 · 雨夜",
+          "opts": [
+            "站到水洼里（−1 年）",
+            "拿瓢舀干水洼",
+            "转身走开"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1066,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/25-a2e15_trib_rain_pool-390.jpg"
+        },
+        {
+          "id": "a2e15_old_sweeper",
+          "ok": true,
+          "title": "竹帚上的字",
+          "kicker": "暮年 · 山门石阶",
+          "opts": [
+            "陪他扫完这一段（−1 年）",
+            "讲一句当年的事",
+            "把旧竹帚留在阶上"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 192,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/26-a2e15_old_sweeper-390.jpg"
+        },
+        {
+          "id": "a2e15_old_sword",
+          "ok": true,
+          "title": "锈住的剑",
+          "kicker": "暮年 · 剑冢",
+          "opts": [
+            "拿油浸三天再拔（−1 年）",
+            "让剑留在鞘里",
+            "连鞘埋进剑冢"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 146,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/27-a2e15_old_sword-390.jpg"
+        },
+        {
+          "id": "a2e15_old_papers",
+          "ok": true,
+          "title": "没烧完的纸",
+          "kicker": "暮年 · 渡劫台",
+          "opts": [
+            "把剩下的纸烧完（−1 年）",
+            "收起写你名字的那张",
+            "带回山门交给掌事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 170,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/28-a2e15_old_papers-390.jpg"
+        },
+        {
+          "id": "a2e15_old_tea",
+          "ok": true,
+          "title": "碗底两枚钱",
+          "kicker": "暮年 · 山脚茶摊",
+          "opts": [
+            "喝干茶收下铜钱（−1 年）",
+            "把铜钱还给她",
+            "花两块灵石买碗（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1066,
+          "bodyClientH": 147,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/29-a2e15_old_tea-390.jpg"
+        },
+        {
+          "id": "a2e15_old_blank_page",
+          "ok": true,
+          "title": "最后一页空白",
+          "kicker": "暮年 · 灯下",
+          "opts": [
+            "在空页写一个字（−1 年）",
+            "把命簿合上不再写",
+            "撕下空页烧了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1034,
+          "bodyClientH": 169,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E7/shots/30-a2e15_old_blank_page-390.jpg"
+        }
+      ]
+    }
+  },
+  "pass": 60,
+  "fail": 0,
+  "issues": []
+}

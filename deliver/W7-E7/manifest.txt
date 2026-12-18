@@ -1,0 +1,42 @@
+W7-E7 · 内容 QA · 交付清单
+==============================
+
+repo            https://github.com/Hangee-AI/xiuxian-assist.git
+branch          deliver/W7-E7
+base            lingxu/integration@b00c2f2
+dispatch        main@b348172 docs/handoff/DISPATCH_W7_BRILLIANT.md §3 W7-E7
+date            2026-12-19
+
+交付内容
+--------
+REPORT_W7-E7.md                     报告（与 docs/handoff/REPORT_W7-E7.md 同副本）
+SELFTEST.txt                        自检原始输出汇总（门禁/审计/截图/出现率）
+qa-matrix.md                        134 项逐项 QA 矩阵（E1 30 / E4 44 / E5 48 / 结局页 12）
+qa-fixes.md                         人工抽查与 30 处 E1 修复 + 8 处 E4/E5 补丁明细
+cards.json                          E1 修后 30 张卡面（bodyCJK 15522 / 501–551）
+ids.json                            E1 截图用 ids/年龄
+shoot-result.json                   60 张 1440/390 实机截图验收结果
+occurrence-e1-40.txt / -300.txt     E1 40/300 世出现率
+occurrence-e4-40.txt / -300.txt     E4 14 链 40/300 世出现率（就绪分支只读复跑）
+occurrence-e5-40.txt / -300.txt     E5 12 人 48 张 40/300 世出现率（就绪分支只读复跑）
+patches/W7-E4-qa-fixes.patch        E4 3 处 QA 补丁（在 deliver/W7-E4 工作树 apply --check 通过）
+patches/W7-E5-qa-fixes.patch        E5 5 处 QA 补丁（在 deliver/W7-E5 工作树 apply --check 通过）
+
+证据路径（仓库内）
+------------------
+docs/handoff/REPORT_W7-E7.md
+docs/review/w7/E7/                  本卡完整证据（含 shots/ 60 张、logs/、tools/、各 JSON/MD）
+
+门禁（本分支）
+--------------
+validate-content   ERROR 0 · WARN 2
+test-first-hour    88 PASS / 0 FAIL / 1 WARN
+test-endings       99 PASS / 0 FAIL
+test-ledger        222 PASS / 0 FAIL
+check-chain        exit 0
+audit-cards        30/30 PASS（E1，修后 issues=0）
+
+边界
+----
+仅改 src/data_events_ext15.js 文本（24 行 / 30 处）；未改 life.js/scenes.js/scripts/路由/存档 key；
+未新增字段/人物/物品/修为来源；未 push integration/main；未 force；未重复 E1/E4/E5 内容；E7 无新增桥段。
