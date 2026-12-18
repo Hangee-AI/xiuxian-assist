@@ -158,3 +158,11 @@ python3 docs/review/w7/A1/tools/verify-a1.py --root dist --out docs/review/w7/A1
 3. **离线纸纹**：`assets/textures/paper.jpg` 未在 `sw.js` 的 `KEY_IMAGES` 里；离线首局主视觉正常（已预缓存），纸纹可能退回暗青底。是否把 `paper.jpg` 加入 SW 预缓存，待 lead 定。
 4. **标题页文案**：当前基线按钮仍叫「启航」；按 A3 边界未改标题页。序章挂钩在 `?first=1` 上，A3 把按钮改成「新开一世」或调整标题页后仍生效。
 5. **A2 衔接**：序章 12.5s 计入「新开一世 → 第一张卡」总时长；本次脚本自动交接时第一张卡在 17.8–18.1s（≤ A2 的 20s 目标），但首卡本身的速度/文字墙压缩仍归 A2，本卡未改 `_firstRunStart` 与事件卡节奏。
+
+## 9. 交付与推送
+
+- 分支：`assistant/W7-A1`（基线 `lingxu/integration@2d1fa4f`）
+- 代码+证据提交：`a121429dcde7e4c4a113f616100aece66d5e8d74`（`a121429`）
+- 推送：`git -c credential.helper= push origin HEAD:refs/heads/assistant/W7-A1` **成功**（未 force；临时 `GIT_ASKPASS` 已删除，token 未落盘）；`ls-remote` 实测 `a121429dcde7e4c4a113f616100aece66d5e8d74 refs/heads/assistant/W7-A1`；`lingxu/integration` 仍 `2d1fa4f`，`main` 仍 `b348172`。
+- 本报告回填提交为紧随 `a121429` 的 docs 提交（见远端分支 tip）。
+- 备用 bundle（共享盘）：`/trae/shared/agv2_e15135d0fa62c74c826e680ef039b5451927c42d/W7-A1/W7-A1.bundle`（基于 `2d1fa4f` 的增量，sha256 `947535bd89d4b6d3941bb42e6e407e9d9c656b357af28b4a62db1882b7f4654d`）。
