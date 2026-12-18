@@ -1,0 +1,385 @@
+{
+  "generatedAt": "2026-12-18T16:52:48+0800",
+  "root": "/tmp/a1-serve",
+  "commit": "2d1fa4f",
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "prologueMs": 800,
+      "firstChoiceMs": 13765,
+      "firstCardMs": 18140,
+      "within31s": true,
+      "within31sIdeal": true,
+      "prologueGone": true,
+      "firstRunOn": true,
+      "genderBtnH": 44,
+      "horizontalOverflow": 0,
+      "audio": {
+        "ctx": "running",
+        "limit": 3,
+        "peakAmp": 0,
+        "live": {
+          "click": 0,
+          "flip": 0,
+          "settle": 0
+        },
+        "peak": {
+          "click": 0,
+          "flip": 1,
+          "settle": 1
+        },
+        "dropped": {
+          "click": 0,
+          "flip": 0,
+          "settle": 0
+        },
+        "last": [
+          {
+            "kind": "archive",
+            "group": "flip",
+            "at": 420
+          },
+          {
+            "kind": "fog",
+            "group": "settle",
+            "at": 643
+          },
+          {
+            "kind": "seal",
+            "group": "flip",
+            "at": 1280
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 2780
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 4230
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 5680
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 7130
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 8580
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 10030
+          },
+          {
+            "kind": "seal",
+            "group": "flip",
+            "at": 11330
+          }
+        ]
+      },
+      "audioCues": [
+        "archive",
+        "fog",
+        "seal",
+        "bell",
+        "omen",
+        "bell",
+        "omen",
+        "bell",
+        "omen",
+        "seal"
+      ],
+      "handoff": {
+        "firstRunNext": false,
+        "panelOpen": true,
+        "card": true,
+        "cardTitle": "你从哪儿来"
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "known404": [
+        "/assets/hero/hero_face.png",
+        "/assets/video/intro-a-poster.jpg"
+      ],
+      "unexpectedBad": []
+    },
+    {
+      "viewport": "390x844",
+      "prologueMs": 648,
+      "firstChoiceMs": 13616,
+      "firstCardMs": 17774,
+      "within31s": true,
+      "within31sIdeal": true,
+      "prologueGone": true,
+      "firstRunOn": true,
+      "genderBtnH": 44,
+      "horizontalOverflow": 0,
+      "audio": {
+        "ctx": "running",
+        "limit": 3,
+        "peakAmp": 0,
+        "live": {
+          "click": 0,
+          "flip": 0,
+          "settle": 0
+        },
+        "peak": {
+          "click": 0,
+          "flip": 1,
+          "settle": 1
+        },
+        "dropped": {
+          "click": 0,
+          "flip": 0,
+          "settle": 0
+        },
+        "last": [
+          {
+            "kind": "archive",
+            "group": "flip",
+            "at": 429
+          },
+          {
+            "kind": "fog",
+            "group": "settle",
+            "at": 648
+          },
+          {
+            "kind": "seal",
+            "group": "flip",
+            "at": 1288
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 2788
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 4238
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 5688
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 7138
+          },
+          {
+            "kind": "bell",
+            "group": "settle",
+            "at": 8589
+          },
+          {
+            "kind": "omen",
+            "group": "settle",
+            "at": 10038
+          },
+          {
+            "kind": "seal",
+            "group": "flip",
+            "at": 11338
+          }
+        ]
+      },
+      "audioCues": [
+        "archive",
+        "fog",
+        "seal",
+        "bell",
+        "omen",
+        "bell",
+        "omen",
+        "bell",
+        "omen",
+        "seal"
+      ],
+      "handoff": {
+        "firstRunNext": false,
+        "panelOpen": true,
+        "card": true,
+        "cardTitle": "你从哪儿来"
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "known404": [
+        "/assets/hero/hero_face.png",
+        "/assets/video/intro-a-poster.jpg"
+      ],
+      "unexpectedBad": []
+    }
+  ],
+  "guards": {
+    "skipButton": {
+      "firstChoiceMs": 2244,
+      "prologueGone": true,
+      "pageErrors": []
+    },
+    "skipEsc": {
+      "firstChoiceMs": 2032,
+      "prologueGone": true,
+      "pageErrors": []
+    },
+    "reduceMotion": {
+      "reduced": true,
+      "firstChoiceMs": 2566,
+      "prologueGone": true,
+      "pageErrors": []
+    },
+    "nointro": {
+      "prologueSeen": false,
+      "firstRun": true,
+      "pageErrors": []
+    }
+  },
+  "recording": {
+    "recording": "docs/review/w7/A1/prologue-flow-1440.mp4",
+    "recordingBytes": 2103871,
+    "durationSec": 40.24,
+    "pageErrors": []
+  },
+  "checks": [
+    {
+      "name": "first choice <=31s @1440x900",
+      "pass": true,
+      "detail": "13765ms"
+    },
+    {
+      "name": "no JS pageerror @1440x900",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "prologue removed @1440x900",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "first-run on @1440x900",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow @1440x900",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "touch target >=44px @1440x900",
+      "pass": true,
+      "detail": "44px"
+    },
+    {
+      "name": "audio cues played @1440x900",
+      "pass": true,
+      "detail": "archive,fog,seal,bell,omen,bell,omen,bell,omen,seal"
+    },
+    {
+      "name": "first card handoff @1440x900",
+      "pass": true,
+      "detail": "{'firstRunNext': False, 'panelOpen': True, 'card': True, 'cardTitle': '你从哪儿来'}"
+    },
+    {
+      "name": "no unexpected 4xx/5xx @1440x900",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "first choice <=31s @390x844",
+      "pass": true,
+      "detail": "13616ms"
+    },
+    {
+      "name": "no JS pageerror @390x844",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "prologue removed @390x844",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "first-run on @390x844",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow @390x844",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "touch target >=44px @390x844",
+      "pass": true,
+      "detail": "44px"
+    },
+    {
+      "name": "audio cues played @390x844",
+      "pass": true,
+      "detail": "archive,fog,seal,bell,omen,bell,omen,bell,omen,seal"
+    },
+    {
+      "name": "first card handoff @390x844",
+      "pass": true,
+      "detail": "{'firstRunNext': False, 'panelOpen': True, 'card': True, 'cardTitle': '你从哪儿来'}"
+    },
+    {
+      "name": "no unexpected 4xx/5xx @390x844",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "skip button works",
+      "pass": true,
+      "detail": "{'firstChoiceMs': 2244, 'prologueGone': True, 'pageErrors': []}"
+    },
+    {
+      "name": "Esc skips",
+      "pass": true,
+      "detail": "{'firstChoiceMs': 2032, 'prologueGone': True, 'pageErrors': []}"
+    },
+    {
+      "name": "reduceMotion short version",
+      "pass": true,
+      "detail": "{'reduced': True, 'firstChoiceMs': 2566, 'prologueGone': True, 'pageErrors': []}"
+    },
+    {
+      "name": "?nointro=1 bypasses prologue",
+      "pass": true,
+      "detail": "{'prologueSeen': False, 'firstRun': True, 'pageErrors': []}"
+    },
+    {
+      "name": "recording exists <=60s",
+      "pass": true,
+      "detail": "{'recording': 'docs/review/w7/A1/prologue-flow-1440.mp4', 'recordingBytes': 2103871, 'durationSec': 40.24, 'pageErrors': []}"
+    }
+  ],
+  "summary": {
+    "pass": 23,
+    "fail": 0
+  }
+}

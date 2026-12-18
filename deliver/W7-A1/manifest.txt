@@ -1,0 +1,19 @@
+W7-A1 · 序章 30 秒「入墟」
+基线：lingxu/integration@2d1fa4f
+分支：assistant/W7-A1
+
+改动：
+- src/prologue.js（新增）
+- src/scenes.js（热文件：L9 import；L8795-L8800 首局启动挂钩）
+- docs/handoff/REPORT_W7-A1.md
+
+证据：
+- docs/review/w7/A1/a1-result.json
+- docs/review/w7/A1/a1-result-bundle.json
+- docs/review/w7/A1/SELFTEST.txt
+- docs/review/w7/A1/shots/*.png（1440x900 / 390x844）
+- docs/review/w7/A1/prologue-flow-1440.mp4（40.24s）
+- docs/review/w7/A1/tools/verify-a1.py
+
+验收：verify-a1.py 23 PASS / 0 FAIL（1440 首选项 13.77s、390 13.62s；pageerror 0）；bundle 22 PASS / 0 FAIL。
+提交：a121429dcde7e4c4a113f616100aece66d5e8d74（assistant/W7-A1，已推远端）
