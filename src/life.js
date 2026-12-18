@@ -52,6 +52,7 @@ import { LEDGER_OPENERS_EXT22, LEDGER_RETURNS_EXT22 } from './data_ledger_ext22.
 import { LEDGER_OPENERS_EXT23, LEDGER_RETURNS_EXT23 } from './data_ledger_ext23.js';
 import { LEDGER_OPENERS_EXT24, LEDGER_RETURNS_EXT24 } from './data_ledger_ext24.js';
 import { LEDGER_OPENERS_EXT25, LEDGER_RETURNS_EXT25 } from './data_ledger_ext25.js';
+import { LEDGER_OPENERS_EXT27, LEDGER_RETURNS_EXT27 } from './data_ledger_ext27.js';
 
 /* 协作者扩展包并入总表：lead 只接线，新链写进对应 ext 文件即可生效（多助手并行版：每个 C 卡一个 ext 文件）
  *   ext  → C-01 守剑人 nvzi / 守台老人 laozu     ext2 → C-02 沈三 shen / 白棠 baitang
@@ -60,8 +61,8 @@ import { LEDGER_OPENERS_EXT25, LEDGER_RETURNS_EXT25 } from './data_ledger_ext25.
  *   ext7 → C-07 哑剑客 w_08 / 山脚阿婆 w_03      ext8 → C-08 说书人 w_06 / 盲厨子 w_09
  *   ext9 → C-09 陈执事 chen 第二链 / 青梧 qingwu 第二链
  */
-const _LEDGER_EXT_OPENERS = [LEDGER_OPENERS_EXT, LEDGER_OPENERS_EXT2, LEDGER_OPENERS_EXT3, LEDGER_OPENERS_EXT4, LEDGER_OPENERS_EXT5, LEDGER_OPENERS_EXT6, LEDGER_OPENERS_EXT7, LEDGER_OPENERS_EXT8, LEDGER_OPENERS_EXT9, LEDGER_OPENERS_EXT10, LEDGER_OPENERS_EXT11, LEDGER_OPENERS_EXT12, LEDGER_OPENERS_EXT13, LEDGER_OPENERS_EXT14, LEDGER_OPENERS_EXT15, LEDGER_OPENERS_EXT16, LEDGER_OPENERS_EXT17, LEDGER_OPENERS_EXT18, LEDGER_OPENERS_EXT19, LEDGER_OPENERS_EXT20, LEDGER_OPENERS_EXT21, LEDGER_OPENERS_EXT22, LEDGER_OPENERS_EXT23, LEDGER_OPENERS_EXT24, LEDGER_OPENERS_EXT25];
-const _LEDGER_EXT_RETURNS = [LEDGER_RETURNS_EXT, LEDGER_RETURNS_EXT2, LEDGER_RETURNS_EXT3, LEDGER_RETURNS_EXT4, LEDGER_RETURNS_EXT5, LEDGER_RETURNS_EXT6, LEDGER_RETURNS_EXT7, LEDGER_RETURNS_EXT8, LEDGER_RETURNS_EXT9, LEDGER_RETURNS_EXT10, LEDGER_RETURNS_EXT11, LEDGER_RETURNS_EXT12, LEDGER_RETURNS_EXT13, LEDGER_RETURNS_EXT14, LEDGER_RETURNS_EXT15, LEDGER_RETURNS_EXT16, LEDGER_RETURNS_EXT17, LEDGER_RETURNS_EXT18, LEDGER_RETURNS_EXT19, LEDGER_RETURNS_EXT20, LEDGER_RETURNS_EXT21, LEDGER_RETURNS_EXT22, LEDGER_RETURNS_EXT23, LEDGER_RETURNS_EXT24, LEDGER_RETURNS_EXT25];
+const _LEDGER_EXT_OPENERS = [LEDGER_OPENERS_EXT, LEDGER_OPENERS_EXT2, LEDGER_OPENERS_EXT3, LEDGER_OPENERS_EXT4, LEDGER_OPENERS_EXT5, LEDGER_OPENERS_EXT6, LEDGER_OPENERS_EXT7, LEDGER_OPENERS_EXT8, LEDGER_OPENERS_EXT9, LEDGER_OPENERS_EXT10, LEDGER_OPENERS_EXT11, LEDGER_OPENERS_EXT12, LEDGER_OPENERS_EXT13, LEDGER_OPENERS_EXT14, LEDGER_OPENERS_EXT15, LEDGER_OPENERS_EXT16, LEDGER_OPENERS_EXT17, LEDGER_OPENERS_EXT18, LEDGER_OPENERS_EXT19, LEDGER_OPENERS_EXT20, LEDGER_OPENERS_EXT21, LEDGER_OPENERS_EXT22, LEDGER_OPENERS_EXT23, LEDGER_OPENERS_EXT24, LEDGER_OPENERS_EXT25, LEDGER_OPENERS_EXT27];
+const _LEDGER_EXT_RETURNS = [LEDGER_RETURNS_EXT, LEDGER_RETURNS_EXT2, LEDGER_RETURNS_EXT3, LEDGER_RETURNS_EXT4, LEDGER_RETURNS_EXT5, LEDGER_RETURNS_EXT6, LEDGER_RETURNS_EXT7, LEDGER_RETURNS_EXT8, LEDGER_RETURNS_EXT9, LEDGER_RETURNS_EXT10, LEDGER_RETURNS_EXT11, LEDGER_RETURNS_EXT12, LEDGER_RETURNS_EXT13, LEDGER_RETURNS_EXT14, LEDGER_RETURNS_EXT15, LEDGER_RETURNS_EXT16, LEDGER_RETURNS_EXT17, LEDGER_RETURNS_EXT18, LEDGER_RETURNS_EXT19, LEDGER_RETURNS_EXT20, LEDGER_RETURNS_EXT21, LEDGER_RETURNS_EXT22, LEDGER_RETURNS_EXT23, LEDGER_RETURNS_EXT24, LEDGER_RETURNS_EXT25, LEDGER_RETURNS_EXT27];
 const LEDGER_OPENERS = [...LEDGER_OPENERS_BASE, ..._LEDGER_EXT_OPENERS.flat()];
 const LEDGER_RETURNS = { ...LEDGER_RETURNS_BASE };
 for (const _extMap of _LEDGER_EXT_RETURNS) {
@@ -91,6 +92,7 @@ import { EVENTS_EXT12 } from './data_events_ext12.js';
 import { EVENTS_EXT13 } from './data_events_ext13.js';
 import { EVENTS_EXT14 } from './data_events_ext14.js';
 import { EVENTS_EXT15 } from './data_events_ext15.js';
+import { EVENTS_EXT16 } from './data_events_ext16.js';
 import { WAYS, WAY_ORDER, WAY_CARDS, WAY_PICK, wayPassive, bindWayHelpers } from './data_way.js';
 import { ORIGINS, ORIGIN_PICK, ORIGIN_CARDS } from './data_origin.js';
 import { SPIRIT_CARDS } from './data_spirit.js';
@@ -5414,7 +5416,7 @@ export function ledgerAct(state, id, act) {
 
 
 /** 到期的那一条，做成一张能直接弹的卡：正文与选项都从 LEDGER_RETURNS 取 */
-export function ledgerEventFor(state, sceneId) {
+export function ledgerEventFor(state, sceneId, preferPrefix = '') {
   const l = ensure(state);
   if (!l.ledger || !l.ledger.length) return null;
   const ready = l.ledger
@@ -5425,7 +5427,8 @@ export function ledgerEventFor(state, sceneId) {
     })
     .sort((a, b) => (a.due - b.due) || (a.opened - b.opened));
   if (!ready.length) return null;
-  const e = ready[0];
+  const pref = preferPrefix ? ready.find((x) => String(x.chain || '').startsWith(preferPrefix)) : null;
+  const e = pref || ready[0];
   // 分岔账：只取这一支的回响。老链的回响没有 branch，filter 后仍是原表。
   const list = (LEDGER_RETURNS[e.chain] || []).filter((c) => !c.branch || c.branch === e.branch);
   if (!list.length) return null;
@@ -5654,7 +5657,7 @@ EVENTS.push(...RIVAL_CARDS);
 EVENTS.push(...TRIAL);
 EVENTS.push(...ACT2);
 // 事件扩展池（E-02/E-03/E-04）：多助手并行写入各自 ext 文件
-EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3, ...EVENTS_EXT4, ...EVENTS_EXT5, ...EVENTS_EXT6, ...EVENTS_EXT7, ...EVENTS_EXT8, ...EVENTS_EXT9, ...EVENTS_EXT10, ...EVENTS_EXT11, ...EVENTS_EXT12, ...EVENTS_EXT13, ...EVENTS_EXT14, ...EVENTS_EXT15);
+EVENTS.push(...EVENTS_EXT, ...EVENTS_EXT2, ...EVENTS_EXT3, ...EVENTS_EXT4, ...EVENTS_EXT5, ...EVENTS_EXT6, ...EVENTS_EXT7, ...EVENTS_EXT8, ...EVENTS_EXT9, ...EVENTS_EXT10, ...EVENTS_EXT11, ...EVENTS_EXT12, ...EVENTS_EXT13, ...EVENTS_EXT14, ...EVENTS_EXT15, ...EVENTS_EXT16);
 // 出身与灵根：进门时定下的两件事，往后几十年会自己找上来。
 EVENTS.push(...ORIGIN_CARDS);
 EVENTS.push(...SPIRIT_CARDS);
@@ -5664,6 +5667,57 @@ EVENTS.push(...GOAL_CARDS);
 // data_way.js 不直接 import 这些 helper（会形成循环依赖），由这里注入。
 bindWayHelpers({ ensure, bond, gainMerit, spend, addItem, addLingshi, spendLingshi, addWound, notePill, dungeonEcho, injuryOf, healDungeonInjury });
 EVENTS.push(...WAY_CARDS);
+
+function e5PersonKey(id) {
+  const s = String(id || '');
+  if (s.startsWith('w75_')) return s.slice(4);
+  const m = /^lg_e5([a-z0-9]+)_open$/.exec(s);
+  return m ? m[1] : '';
+}
+
+/* W7-E5：初遇（lg_e5*_open）与名场面（w75_*）的共享选卡口；只用既有 seen/年龄/cond。 */
+function e5ArcCardFor(state, sceneId, onlyName = false) {
+  const l = ensure(state);
+  if (l.year < 18) return null;
+  const scene = sceneId || 'map';
+  const isE5 = (id) => (onlyName ? id.startsWith('w75_') : (id.startsWith('w75_') || /^lg_e5[a-z0-9]+_open$/.test(id)));
+  const seenByPerson = {};
+  for (const e of EVENTS) {
+    const id = e.id || '';
+    if (!l.seen[id] || !isE5(id)) continue;
+    const p = e5PersonKey(id);
+    if (p) seenByPerson[p] = (seenByPerson[p] || 0) + 1;
+  }
+  const cand = EVENTS.filter((e) => {
+    const id = e.id || '';
+    if (!isE5(id) || l.seen[id]) return false;
+    if (e.ageMin && l.year < e.ageMin) return false;
+    if (e.ageMax && l.year > e.ageMax) return false;
+    const scenes = e.scenes || [e.scene || 'map'];
+    if (!scenes.includes(ANY) && !scenes.includes(scene)) return false;
+    if (e.cond) { try { if (!e.cond(state)) return false; } catch { return false; } }
+    return !namesGone(l, e);
+  });
+  if (!cand.length) return null;
+  const keyOf = (e) => {
+    const id = String(e.id || '');
+    const p = e5PersonKey(id);
+    return [
+      e.ageMax && e.ageMax - l.year <= 6 ? 0 : 1,
+      seenByPerson[p] || 0,
+      id.startsWith('w75_') ? 1 : 0,
+      e.ageMax || 999,
+      e.ageMin || 0,
+      id,
+    ];
+  };
+  cand.sort((a, b) => {
+    const ka = keyOf(a), kb = keyOf(b);
+    for (let i = 0; i < 5; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i];
+    return String(ka[5]).localeCompare(String(kb[5]));
+  });
+  return cand[0];
+}
 
 export function drawEvent(state, sceneId, force = false) {
   const l = ensure(state);
@@ -5912,6 +5966,22 @@ export function drawEvent(state, sceneId, force = false) {
   const opener = ledgerOpenerFor(state, sceneId);
   if (opener) return opener;
 
+  // 0.6) W7-E5 名场面（12 张）：每人一张，一世只来一次。排在主线前只占 12 拍，
+  //       初见/共事/了结由 E5 账本与余拍补，不动主线判定与账本到期。
+  {
+    const e5Card = e5ArcCardFor(state, sceneId, true);
+    if (e5Card) {
+      const wasNew = !l.seen[e5Card.id];
+      l.seen[e5Card.id] = 1;
+      l.seenYear[e5Card.id] = l.year;
+      l.seenCount[e5Card.id] = (l.seenCount[e5Card.id] || 0) + 1;
+      if (wasNew) l.lastNewAt = l.year;
+      l.evCount += 1;
+      l.lastEv = l.year;
+      return sceneId ? { ...e5Card, scene: sceneId } : e5Card;
+    }
+  }
+
   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
   const beat = nextBeat(state);
   if (beat) {
@@ -6018,6 +6088,22 @@ export function drawEvent(state, sceneId, force = false) {
     l.evCount += 1;
     l.lastEv = l.year;
     return dueCard;
+  }
+
+  // 0.655) W7-E5 核心 12 人弧线：主线与账本到期都让开时，把没见过的初遇/名场面摆出来。
+  //         只在既有无架骨年份补位，不动主线幕 / 账本 / 判定。
+  {
+    const e5Card = e5ArcCardFor(state, sceneId);
+    if (e5Card) {
+      const wasNew = !l.seen[e5Card.id];
+      l.seen[e5Card.id] = 1;
+      l.seenYear[e5Card.id] = l.year;
+      l.seenCount[e5Card.id] = (l.seenCount[e5Card.id] || 0) + 1;
+      if (wasNew) l.lastNewAt = l.year;
+      l.evCount += 1;
+      l.lastEv = l.year;
+      return sceneId ? { ...e5Card, scene: sceneId } : e5Card;
+    }
   }
 
   // 0.5) 机缘由 craft.drawPathCard 在转场时给（同一件事不做两处）
@@ -6336,17 +6422,32 @@ export function drawSideEvent(state, sceneId) {
     return 'other';
   };
   const ORDER = ['mid', 'daily', 'chain', 'other'];
-  const avail = EVENTS.filter(fitsSide);
-  if (!avail.length) return null;
-  const turn = (Number(l.sideTurn) || 0) % ORDER.length;
-  let chosen = [];
-  for (let k = 0; k < ORDER.length; k++) {
-    const kind = ORDER[(turn + k) % ORDER.length];
-    const hit = avail.filter((e) => poolOf(e) === kind);
-    if (hit.length) { chosen = hit; break; }
+  /* W7-E5 核心 12 人弧线：余拍专用排期（只用既有 l.seen / l.ledger，不新增存档字段）。
+     双数年给 1 张未见过的初遇/名场面（先关窗的优先），单数年给 1 张到期的 E5 回响；
+     主拍仍照常抽卡，余拍只在没人先给过时补位。 */
+  let card = null;
+  if (l.year >= 18) {
+    const e5Due = (l.ledger || []).some((e) => {
+      if (!String(e.chain || '').startsWith('e5')) return false;
+      if (l.year < e.due || e.shown === l.year) return false;
+      return e.scene === ANY || e.scene === scene || !sceneId || l.year >= e.due + 2;
+    });
+    if (e5Due) card = ledgerEventFor(state, sceneId, 'e5');
   }
-  if (!chosen.length) return null;
-  const card = fates.weightedPick(state, chosen);
+  if (!card) card = e5ArcCardFor(state, sceneId);
+  if (!card) {
+    const avail = EVENTS.filter(fitsSide);
+    if (!avail.length) return null;
+    const turn = (Number(l.sideTurn) || 0) % ORDER.length;
+    let chosen = [];
+    for (let k = 0; k < ORDER.length; k++) {
+      const kind = ORDER[(turn + k) % ORDER.length];
+      const hit = avail.filter((e) => poolOf(e) === kind);
+      if (hit.length) { chosen = hit; break; }
+    }
+    if (!chosen.length) return null;
+    card = fates.weightedPick(state, chosen);
+  }
   if (!card) return null;
   l.seen[card.id] = 1;
   l.seenYear = l.seenYear || {};

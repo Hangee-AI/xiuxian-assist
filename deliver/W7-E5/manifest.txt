@@ -1,0 +1,31 @@
+W7-E5 delivery manifest
+branch: deliver/W7-E5
+base: lingxu/integration@d769fbb
+people: 12; chains: 12; cards: 48 (12 openers + 24 returns + 12 nameScenes); nameBodyCJK: 6422; chainBodyCJK: 4188
+shots: 96 (48 cards x 1440/390)
+
+files:
+  - REPORT_W7-E5.md
+  - SELFTEST.txt
+  - cards.json
+  - cards.md
+  - data_events_ext16.js
+  - data_ledger_ext27.js
+  - occurrence-300.json
+  - occurrence-300.txt
+  - occurrence-40.json
+  - occurrence-40.txt
+  - shoot-result.json
+
+sha256:
+8fb67222c69e3b1ee207f6b35e7178cff84ab4e805c29346e9efb179862eff01  REPORT_W7-E5.md
+eb4913bdef54f8535a2a9882012b17447497bf96465cd0789fc12e7ec78c9034  SELFTEST.txt
+6b7a3fa5a5f8fcf825bcfd562c585ac1bc40e8b275fe723eb03bdce4ecd155f4  cards.json
+11f232d7239ec2eb0562d86b3595dcefe834e5e609a89cc0f6659a022b54ebbc  cards.md
+aef634ea33b7bd84adeeeae7688d966c4a793cca82f8bca8c49fe349404847d6  data_events_ext16.js
+434bcd9914a7390014d755096644fde6d346d5ed9f036690fa106caeca8a0025  data_ledger_ext27.js
+bdd0177231ebcb164380567d3ec548129c230eb37ac98bbb910fc2e5c159625c  occurrence-300.json
+e6a159716e26cab05dfac60b3d3f8f34138a752998e8213c383e01bea872eb61  occurrence-300.txt
+3dc0ed79f9706d9ede1199faa5682ed2968e16b108b3ab503b12a0166cf41317  occurrence-40.json
+d99956deafc4150ed677cfdf8b5a984f2c3289e0f22d38c73c2e12f461bb177c  occurrence-40.txt
+6909c67848837e9aa00bd90d303673b6d10ff045ebc01b6af99b28a1ec91aee1  shoot-result.json
