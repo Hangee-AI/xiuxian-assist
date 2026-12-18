@@ -57,6 +57,8 @@ if [ -f scripts/build-petal2d.mjs ]; then
 fi
 
 echo "[3/5] 同步 dist-share（页面 + 素材）"
+# W6-21：干净工作区没有 dist-share，先建目录再拷贝（否则 cp 直接 exit 1）
+mkdir -p "$ROOT/dist-share"
 cp dist/scenes.html dist/scenes.js dist/panorama.html dist/pano.js dist-share/
 cp dist-share/panorama.html dist-share/index.html
 # A-18F：主游戏移动端补丁样式 + 网页版离线 SW + 剑狱 pixelfx
@@ -113,6 +115,7 @@ for f in $FORBIDDEN_AUDIO; do rm -f "$ROOT/dist-share/$f"; done
 
 # 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
+mkdir -p "$ROOT/dist-share/assets/scenes"
 cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"
 
 # H-03W 起首页主视觉是 keyart-v3-a：旧发布目录里已有同名文件，
