@@ -1,0 +1,26 @@
+rollback 计划（DRY-RUN · 不 push）
+  发布仓库 : https://github.com/Hangee-AI/xiuxian-little-game-.git
+  远端 main: efbdd46a7f1e293e99862fe0fa92d02efb710552
+  拉取发布仓库元数据（partial clone，无 blobs，只读）…
+  当前提交 : efbdd46a7f1e293e99862fe0fa92d02efb710552
+  目标快照 : fb93cd5b14ede29edd3092c0d501c61a6dde8429
+  恢复后树 : 38bf1ec587f608a2231e03efced8a31fff986985（与当前树 不同）
+  文件差异 : 13 个路径（不拉取大文件，仅树级统计）
+    D	assets/index-C8bpnKBU.css
+    D	assets/index-CKLlvKrh.js
+    M	index.html
+    M	pano.js
+    M	petal2d.html
+    M	petal2d.js
+    M	scenes-mobile-fix.css
+    M	scenes.html
+    M	scenes.js
+    M	shijing.js
+    M	sw.js
+    M	yujian.html
+    … 其余 1 项
+  候选提交 : c38d9283dbf394b5d969d1b170917773615e71f3
+  推送引用 : c38d9283dbf394b5d969d1b170917773615e71f3:refs/heads/main（快进，无 force）
+  DRY-RUN：未执行 push；远端 main 仍为 efbdd46a7f1e293e99862fe0fa92d02efb710552（未变）
+  实际回滚：去掉 --dry-run 后重跑本命令。
+rollback_dryrun_rc=0

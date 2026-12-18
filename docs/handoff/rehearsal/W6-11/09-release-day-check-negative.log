@@ -1,0 +1,62 @@
+灵墟 W6-11 发布日检查（P-29 可执行版）· 2026-12-18T01:55:32.534Z
+仓库: deliver/W6-11 @ c3f2852aebbb · Node v22.23.4 · 阶段: pre-1h · strict=false
+线上: https://xiuxian1-a10.pages.dev/ · 快照: ../tmp/bad-snapshot.json
+
+── 自动项 ──
+[PASS  ] 发布前 1h · ENV-01   Node 版本 >= 18（可运行本脚本）
+         v22.23.4
+[PASS  ] 发布前 1h · REPO-01 ★ Git 仓库/分支/HEAD 可读并留档
+         branch=deliver/W6-11 head=c3f2852aebbb
+[PASS  ] 发布前 1h · REPO-02 ★ 工作区干净（git status --porcelain 为空）
+         工作区无未提交/未跟踪改动
+[PASS  ] 发布前 1h · REPO-03 ★ 源码基线与快照记录一致（source_main 是当前 HEAD 祖先）
+         source_main=d73fd8cfc4f9 是 HEAD 祖先（HEAD=c3f2852aebbb）
+[PASS  ] 发布前 1h · SECRETS-01 ★ 密钥/隐私扫描：无 token、keystore、私钥、.publish-token 入库
+         扫描 2527 个文件，0 处命中
+[PASS  ] 发布前 1h · VERSION-01 ★ 版本号一致：package.json 版本 = 快照/期望版本；legal-config 读取 package.json
+         package.json=0.4.0 = 快照 0.4.0；legal-config 读取 pkg.version；app-version.json 为 Android 旧包（R-18-04）
+[PASS  ] 发布前 1h · SYNTAX-01 ★ 语法校验：node --check 全部 src/*.js
+         143 个 src/*.js 全部通过 node --check
+[PASS  ] 发布前 1h · CONTENT-01 ★ 内容校验：validate-content ERROR 0（WARN 记录）
+         汇总：ERROR 0 · WARN 2
+[SKIP  ] 发布前 1h · TESTS-01 ★ 回归门禁：test-* + check-chain 全过（FAIL 0）
+         按 --skip-tests 跳过；24h 内必须至少完整跑过一次
+[SKIP  ] 发布前 1h · DIST-01 ★ 构建产物就绪：dist 首页/hash 资源/关键子页齐全（需 lead 完整工作区）
+         轻量 clone 缺少 dist/index.html（无素材与构建产物）；不算通过，须在 lead 完整工作区跑 `npm run build:all` 后复跑本项
+[PASS  ] 发布前 1h · PUBLISH-01 ★ 发布链静态检查：publish.sh 锁/无硬编码 token；回滚脚本与发布日脚本存在；发布锁空闲
+         publish.sh 关键约束齐全；回滚/发布日脚本存在；无发布锁占用
+[PASS  ] 发布前 1h · ROLLBACK-01 ★ 回滚快照有效：源码/发布树 head+previous/线上 hash 齐全且未过期
+         ../tmp/bad-snapshot.json · head=efbdd46a previous=fb93cd5b · 0.25h 前
+[FAIL  ] 发布前 1h · ONLINE-01 ★ 线上健康与一致性：首页/资源/关键 JS sha1/子页 200；版本一致；与快照逐项一致
+         与快照不一致 1 项：scenes_js.sha1(2a5b840b2e0f≠000000000000)
+
+── 手填项（负责人占位 / 验证命令或观察点 / 不通过动作）──
+[MANUAL] 发布前 1h · 1H-01 ★ Go 确认：T-24h 阻断项全绿，发布范围冻结
+         负责人: R-LEAD · P-29 0-01 / 72-25 · 验证/观察: 24h 签核记录 + `node scripts/release-day-check.mjs --phase pre-1h` 无阻断 FAIL · 不通过: 任一红 → 不发布
+[MANUAL] 发布前 1h · 1H-02 ★ 工作区干净、发布源 commit 记录
+         负责人: R-BUILD · P-29 72-03 / 24-01 · 验证/观察: 自动 `REPO-02`；`git status --short; git rev-parse HEAD` · 不通过: 清理或切回目标提交
+[MANUAL] 发布前 1h · 1H-03 ★ 发布前快照最新（源码/发布树/线上 hash）且 dry-run 通过
+         负责人: R-PLAT · P-29 72-20 / 72-22 · 验证/观察: `node scripts/rollback-publish.mjs snapshot --out docs/packaging/release-snapshots/<date>-<ver>-live.json`；`... rollback --snapshot <file> --dry-run` · 不通过: 无可用快照/演练不通 → 不发布
+[MANUAL] 发布前 1h · 1H-04 ★ 线上基线健康且与快照一致（回滚点可信）
+         负责人: R-TECH · P-29 72-20 · 验证/观察: 自动 `ONLINE-01`；`node scripts/rollback-publish.mjs probe --snapshot <file>` · 不通过: 基线异常先查因，不叠加发布
+[MANUAL] 发布前 1h · 1H-05   候选构建产物可发布（dist 完整、hash 资源存在）
+         负责人: R-BUILD · P-29 24-02 / 24-03 · 验证/观察: 自动 `DIST-01`（需 lead 完整工作区）；`npm run release:check` · 不通过: 失败不发布
+[MANUAL] 发布前 1h · 1H-06 ★ 发布锁空闲（无他人发布；旧锁 >10 分钟由脚本自动清）
+         负责人: R-BUILD · P-09 §1 · 验证/观察: 自动 `PUBLISH-01`；`ls -la ../.publish.lock`（不得手删他人锁） · 不通过: 等待/重试，不抢锁
+[MANUAL] 发布前 1h · 1H-07   公告待发（已审计、未提前泄露）+ 社群/媒体时点对齐
+         负责人: R-COMM · P-29 0-07 · 验证/观察: 定时/草稿确认；对照 24-08 审计记录 · 不通过: 未确认不发
+[MANUAL] 发布前 1h · 1H-08 ★ 值守与回滚执行人在线（R-LEAD/R-BUILD/R-TECH/R-CS）
+         负责人: R-LEAD · P-29 24-09 · 验证/观察: 内部群 @ 确认 + 电话可达；值守排班表在手 · 不通过: 缺位补位或延期
+[MANUAL] 发布前 1h · 1H-09 ★ 发布命令与提交说明就绪
+         负责人: R-BUILD · P-09 §5.1 · 验证/观察: `bash scripts/publish.sh "release: v0.4.x — <一句话>"`（[1/5]..[5/5] 全过） · 不通过: 命令/分支不符先改，不盲发
+[MANUAL] 发布前 1h · 1H-10   灰度/预览决策确认（CF Pages 无原生百分比灰度；preview 分支预发或直接全量）
+         负责人: R-PLAT · W6-11 灰度方案 · 验证/观察: 对照 `docs/packaging/GRAY-RELEASE.md`；如需预发按其中「灰度 1 步」执行 · 不通过: 按 lead 决策执行；无 preview 条件则直接全量并加强发布后 1h 值守
+[MANUAL] 发布前 1h · 1H-11   客服/退款/已知问题模板在手
+         负责人: R-CS · P-29 24-10 / 24-11 · 验证/观察: 打开 P-22/P-26 模板与 24-11 清单 · 不通过: 未就绪不发公告
+[MANUAL] 发布前 1h · 1H-12 ★ 红线复查：不 force push main、不提交 token/keystore、不手工删发布锁
+         负责人: R-BUILD · P-29 §1 红线 · 验证/观察: 自动 `SECRETS-01` + 人工复核发布命令 · 不通过: 违规则停手，由 lead 决策
+
+汇总: 自动 PASS=10 FAIL(阻断)=1 WARN(非阻断)=0 SKIP=2 / 13；手填 PASS=0 FAIL=0 N/A=0 MANUAL=12 / 12
+失败项语义：FAIL(★)=阻断不得发布/公告，已上线走回滚；WARN=记录由 lead 定；SKIP=不算通过，须完整工作区复跑；MANUAL=待责任人勾选；--strict 下 SKIP/未勾选 MANUAL/非阻断 FAIL 均视为不通过。
+判定：No-Go / 不可发布（阻断 FAIL 1 项）
+negative_exit=1
