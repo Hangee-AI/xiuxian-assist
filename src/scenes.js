@@ -1291,7 +1291,7 @@ document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
   save();
-  location.href = './shijing.html?from=scenes';
+  inkNavigate('./shijing.html?from=scenes', 'backhillOut');
 });
 document.getElementById('btn-yujian')?.addEventListener('click', () => {
   sfx('click');
@@ -2400,6 +2400,284 @@ function showMoment(kind, title, line, done) {
   el.addEventListener('click', end);
 }
 
+/* ============================ W7-A5 水墨过场 ============================
+ * 7 处：后山进出 / 云游进出 / 事件卡出现 / 事件卡收合 / 破境 / 渡劫 / 大限。
+ * 每处：0.6–1.2s 墨迹 + 题字 + 一句题句 + 音效；全屏墨幕峰值不透明度 ≤0.94，
+ * 遮挡 ≤1.0s；激活时接管鼠标点击用于「跳过」（不误触底下按钮），
+ * 不抢焦点、不 preventDefault（不挡键盘）；任意键 / 点击立即跳过。
+ * 降级：减少动效 / EMBED / document.hidden 直接不演；
+ * 无 Canvas 走 .css-only 纯 CSS 墨幕；重复触发先收上一场再开新场。
+ * 取证：window.__scene.ink(key, { hold: true })、window.__scene.inkOff()。 */
+const INK_SCENES = {
+  backhillOut: { kicker: '后 山 秘 境', title: '入山', line: '雾从石缝里漫出来，山路在脚下换了颜色。', dur: 900, sfx: 'fog' },
+  backhillIn: { kicker: '后 山 秘 境', title: '出山', line: '山还在身后，灯在舆图上亮着。', dur: 900, sfx: 'fog' },
+  yujianOut: { kicker: '御 剑 云 游', title: '御剑', line: '云在脚下，路在风里。', dur: 900, sfx: 'fog' },
+  yujianIn: { kicker: '御 剑 云 游', title: '落地', line: '剑收了，云还在袖子里。', dur: 900, sfx: 'fog' },
+  cardIn: { kicker: '一 页', title: '事至', line: '纸上落下一笔，命就拐了个弯。', dur: 620, sfx: 'page' },
+  cardOut: { kicker: '一 页', title: '落账', line: '这一页翻过去，账还在。', dur: 620, sfx: 'page' },
+  break: { kicker: '洞 府', title: '破境', line: '骨节里响了一声，像冰河开了一道缝。', dur: 900, sfx: 'page' },
+  trib: { kicker: '渡 劫 台', title: '渡劫', line: '云压下来，台上只剩你和天。', dur: 900, sfx: 'fog' },
+  death: { kicker: '命 簿', title: '大限', line: '灯还亮着，油只剩一夜。', dur: 1000, sfx: 'bell' },
+};
+const INK_DEATH_LINE = {
+  ascend: '雷散了。你站在台上，没有倒。',
+  passing: '灯还亮着，油只剩一夜。',
+  fall: '剑断在石阶上，风从断口吹过去。',
+  retire: '山脚下有一扇窗，黄昏时亮着。',
+};
+const INK_RET_KEY = 'lingxu.ink.ret';
+let inkActive = null;
+let inkSeq = 0;
+
+function inkElOf() {
+  let el = document.getElementById('ink-wash');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'ink-wash';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  }
+  if (!el.querySelector('.ink-copy')) {
+    el.innerHTML = `<canvas class="ink-canvas"></canvas><div class="ink-veil"></div>
+      <div class="ink-copy"><div class="ink-kicker"></div><div class="ink-title"></div>
+      <div class="ink-rule"></div><div class="ink-line"></div><div class="ink-seal">墟</div></div>`;
+  }
+  if (!el.querySelector('.ink-canvas')) {
+    const cv = document.createElement('canvas');
+    cv.className = 'ink-canvas';
+    el.insertBefore(cv, el.firstChild);
+  }
+  if (!el.querySelector('.ink-veil')) {
+    const v = document.createElement('div');
+    v.className = 'ink-veil';
+    el.insertBefore(v, el.querySelector('.ink-copy'));
+  }
+  return el;
+}
+
+/* 每个点位固定种子：同一处过场每次墨形一致，便于截图复核。 */
+function inkBlobs(key, w, h) {
+  let seed = 2166136261;
+  for (let i = 0; i < key.length; i++) seed = Math.imul(seed ^ key.charCodeAt(i), 16777619) >>> 0;
+  const rng = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const maxR = Math.hypot(w, h) * 0.62;
+  const list = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      list.push({
+        x: ((c + 0.5 + (rng() - 0.5) * 0.7) / 4) * w,
+        y: ((r + 0.5 + (rng() - 0.5) * 0.7) / 3) * h,
+        r: maxR * (0.42 + rng() * 0.26),
+        a: 0.72 + rng() * 0.22,
+        delay: rng() * 0.16,
+        tone: 0,
+      });
+    }
+  }
+  for (let i = 0; i < 9; i++) {
+    list.push({
+      x: rng() * w,
+      y: rng() * h,
+      r: maxR * (0.2 + rng() * 0.24),
+      a: 0.16 + rng() * 0.14,
+      delay: 0.04 + rng() * 0.18,
+      tone: 1,
+    });
+  }
+  for (let i = 0; i < 10; i++) {
+    const ang = rng() * Math.PI * 2;
+    const dist = maxR * (0.22 + rng() * 0.5);
+    list.push({
+      x: w / 2 + Math.cos(ang) * dist,
+      y: h / 2 + Math.sin(ang) * dist,
+      r: 8 + rng() * 26,
+      a: 0.55 + rng() * 0.3,
+      delay: 0.02 + rng() * 0.22,
+      tone: 0,
+    });
+  }
+  return list;
+}
+
+function inkPaint(ctx, w, h, blobs, p) {
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeIn = (x) => x * x;
+  ctx.clearRect(0, 0, w, h);
+  const cover = p < 0.4 ? easeOut(clamp01(p / 0.4)) : 1;
+  const fade = p > 0.6 ? 1 - easeIn(clamp01((p - 0.6) / 0.4)) : 1;
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.fillStyle = `rgba(5,8,12,${(0.56 * cover).toFixed(3)})`;
+  ctx.fillRect(0, 0, w, h);
+  for (const b of blobs) {
+    const q = easeOut(clamp01((p - b.delay) / Math.max(0.12, 0.46 - b.delay)));
+    if (q <= 0) continue;
+    const rr = Math.max(1, b.r * q);
+    const g = ctx.createRadialGradient(b.x, b.y, rr * 0.12, b.x, b.y, rr);
+    if (b.tone === 1) {
+      g.addColorStop(0, `rgba(128,170,160,${(b.a * q).toFixed(3)})`);
+      g.addColorStop(0.55, `rgba(72,104,100,${(b.a * 0.55 * q).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(40,60,62,0)');
+    } else {
+      g.addColorStop(0, `rgba(3,6,9,${(b.a * q).toFixed(3)})`);
+      g.addColorStop(0.62, `rgba(7,12,16,${(b.a * 0.78 * q).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(8,13,18,0)');
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, rr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // 题字背后一圈淡墨圆相（留一道口），像落笔前先掭了一下墨
+  const enso = clamp01((p - 0.04) / 0.34);
+  if (enso > 0) {
+    ctx.save();
+    ctx.translate(w / 2, h * 0.47);
+    ctx.strokeStyle = `rgba(226,214,186,${(0.12 * enso * cover).toFixed(3)})`;
+    ctx.lineWidth = Math.max(5, Math.min(w, h) * 0.016);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, h) * 0.3, -1.15, Math.PI * 1.68);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(190,214,206,${(0.06 * enso * cover).toFixed(3)})`;
+    ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.006);
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, h) * 0.315, -0.7, Math.PI * 1.35);
+    ctx.stroke();
+    ctx.restore();
+  }
+  // 一笔横扫的飞白：让画面像墨扫过去，而不是单纯压暗
+  const sweep = clamp01((p - 0.02) / 0.36);
+  if (sweep > 0) {
+    ctx.save();
+    ctx.globalAlpha = fade * (0.34 * (1 - sweep * 0.4));
+    ctx.strokeStyle = 'rgba(150,186,176,0.16)';
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const y0 = h * (0.22 + i * 0.27);
+      ctx.lineWidth = Math.max(18, h * (0.035 + i * 0.012));
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.08, y0 + h * 0.1);
+      ctx.bezierCurveTo(w * 0.28, y0 - h * 0.16, w * 0.62, y0 + h * 0.16, w * 1.08, y0 - h * 0.08);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const ring = clamp01((p - 0.06) / 0.34);
+  if (ring > 0 && ring < 1) {
+    ctx.strokeStyle = `rgba(190,214,206,${(0.12 * (1 - ring) * cover).toFixed(3)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h / 2, Math.min(w, h) * (0.18 + ring * 0.62), Math.min(w, h) * (0.12 + ring * 0.44), -0.18, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function inkTransition(key, opts = {}) {
+  const spec = INK_SCENES[key] || INK_SCENES.cardIn;
+  const done = typeof opts.done === 'function' ? opts.done : null;
+  if (typeof document === 'undefined' || !document.body) { done && done(); return; }
+  const dur = Math.max(0, Math.min(1200, Number(opts.dur != null ? opts.dur : spec.dur) || 0));
+  if (EMBED || motionReduced() || dur <= 0 || document.hidden || opts.skip) { done && done(); return; }
+  if (inkActive) inkActive.finish(true);
+  const token = ++inkSeq;
+  const el = inkElOf();
+  const setText = (sel, v) => { const n = el.querySelector(sel); if (n) n.textContent = v || ''; };
+  setText('.ink-kicker', opts.kicker != null ? opts.kicker : spec.kicker);
+  setText('.ink-title', opts.title != null ? opts.title : spec.title);
+  setText('.ink-line', opts.line != null ? opts.line : spec.line);
+  el.style.setProperty('--ink-dur', `${dur}ms`);
+  el.classList.remove('out', 'css-only');
+  void el.offsetWidth;
+  const canvas = el.querySelector('.ink-canvas');
+  let ctx = null;
+  try { ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null; } catch { ctx = null; }
+  if (!ctx) el.classList.add('css-only');
+  let w = 0;
+  let h = 0;
+  if (ctx) {
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    w = window.innerWidth || 1440;
+    h = window.innerHeight || 900;
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const blobs = ctx ? inkBlobs(key, w, h) : null;
+  const start = performance.now();
+  let raf = 0;
+  let finished = false;
+  let offKey = null;
+  const finish = (force) => {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    if (offKey) {
+      window.removeEventListener('keydown', offKey, true);
+      window.removeEventListener('pointerdown', offKey, true);
+      offKey = null;
+    }
+    if (force) el.classList.remove('on', 'out');
+    else el.classList.add('out');
+    const clear = () => {
+      if (inkActive) return;
+      el.classList.remove('on', 'out', 'css-only');
+    };
+    setTimeout(clear, force ? 0 : 160);
+    if (inkActive && inkActive.token === token) inkActive = null;
+    done && done();
+  };
+  offKey = (e) => {
+    if (e && e.type === 'keydown' && (e.repeat || e.altKey || e.ctrlKey || e.metaKey)) return;
+    finish(true); // 不 preventDefault、不 stopPropagation：键继续交给底下的卡 / 面板
+  };
+  inkActive = { token, finish };
+  el.classList.add('on');
+  window.addEventListener('keydown', offKey, true);
+  window.addEventListener('pointerdown', offKey, true);
+  if (opts.hold) {
+    if (ctx) inkPaint(ctx, w, h, blobs, 0.44);
+    return;
+  }
+  sfx(spec.sfx || 'page', true);
+  const loop = (now) => {
+    if (finished) return;
+    const t = Math.min(1, (now - start) / dur);
+    if (ctx) inkPaint(ctx, w, h, blobs, t);
+    if (t >= 1) { finish(false); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+
+/* 离场过场：先演墨幕，再跳页；跳过 / 减少动效 / EMBED 都立即跳。 */
+function inkNavigate(url, key, opts = {}) {
+  if (EMBED) { location.href = url; return; }
+  try {
+    sessionStorage.setItem(INK_RET_KEY, key === 'backhillOut' ? 'backhill' : key === 'yujianOut' ? 'yujian' : '');
+  } catch { /* 隐私模式忽略 */ }
+  inkTransition(key, { ...opts, done: () => { location.href = url; } });
+}
+
+function readInkReturn() {
+  let ret = '';
+  try {
+    ret = sessionStorage.getItem(INK_RET_KEY) || '';
+    sessionStorage.removeItem(INK_RET_KEY);
+  } catch { /* 隐私模式忽略 */ }
+  if (!ret) return '';
+  const q = new URLSearchParams(location.search);
+  if (q.get('newlife') === '1' || q.get('intro') === '1' || q.get('first') === '1') return '';
+  return ret === 'yujian' ? 'yujianIn' : 'backhillIn';
+}
+
 function toast(msg, ms = 1800) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
@@ -3311,6 +3589,9 @@ function closePanel() {
   // 斗法盖在最上面：这时候 Esc / 点外面都不该把秘境面板收走
   if (battleActive()) return;
   if (sessionCache && sessionCache.card) writeSession({ card: '' });
+  // W7-A5：Esc / 点外面收掉事件卡时也走一次「落账」墨幕（选完点继续的路径在 go() 里触发）
+  const wasEvCard = !!panelRoot.querySelector('.ev-panel');
+  const wasCardOut = !!panelRoot.querySelector('.lx-card-out');
   caveMeditateStop();
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const cancel = cardCancel;
@@ -3334,6 +3615,7 @@ function closePanel() {
   }
   hourFlushPanelTips();
   if (panelRoot.classList.contains('open')) sfx('close');
+  if (wasEvCard && !wasCardOut && panelRoot.classList.contains('open')) inkTransition('cardOut');
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
   panelRoot.dataset.pid = '';
@@ -5693,7 +5975,7 @@ function openBackhill(fromScene = false) {
   // 纯代码 3D「后山秘境」（五景）+ 观景录：和舆图、命簿同一份存档。旧的 backhill.html 已不在线上。
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
   if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
-  location.href = './shijing.html?from=scenes';
+  inkNavigate('./shijing.html?from=scenes', 'backhillOut');
 }
 
 /* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
@@ -5709,7 +5991,7 @@ function openYujian(from = 'scenes') {
     try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
     return;
   }
-  location.href = href;
+  inkNavigate(href, 'yujianOut');
 }
 
 /* J-01 · 云游落地归来：读 lingxu.yujian.v1 的待领记录，按新见闻折成奖励，
@@ -5989,7 +6271,7 @@ function bindRealm() {
   if (shijingBtn) {
     shijingBtn.addEventListener('click', () => {
       save();
-      location.href = './shijing.html?from=realm';
+      inkNavigate('./shijing.html?from=realm', 'backhillOut');
     });
   }
   // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
@@ -8236,6 +8518,19 @@ function showEventCard(card, done, onCancel) {
   markScrollable(panelRoot.querySelector('.ev-body'));
   // 普通奇遇翻一页纸；回响卡用远钟；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
   sfx(card.echoYear ? 'echo' : card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
+  // W7-A5 事件卡出现：0.62s 水墨 + 题字（换章/债至/命数/事至），任意键立即跳过且不挡键。
+  if (!card.debug) {
+    inkTransition(
+      'cardIn',
+      card.chapterIntro
+        ? { title: '换章', line: '翻过这一页，山门又老了一年。' }
+        : card.ledger
+        ? { title: '债至', line: '躲得过今年，躲不过它的日子。' }
+        : card.sig
+        ? { title: '命数', line: '有些事不是巧合。' }
+        : {}
+    );
+  }
   panelRoot.querySelectorAll('[data-ev]').forEach((b) => {
     b.addEventListener('click', async () => {
       if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
@@ -8334,6 +8629,7 @@ function showEventCard(card, done, onCancel) {
         };
         if (cardEl) {
           cardEl.classList.add('lx-card-out');
+          if (!card.debug) inkTransition('cardOut'); // W7-A5 事件卡收合：与退场同帧
           setTimeout(finish, 470);
         } else finish();
       };
@@ -8772,6 +9068,7 @@ function showDeparture() {
   panelRoot.classList.add('open');
   bgm.playEnding();
   sfx('ending_bell', true); // 门后·出：结局钟
+  inkTransition('death', { title: '出', line: '门关上了。山还在那里，你不在了。' }); // W7-A5 大限/离山墨幕
   document.getElementById('share-card')?.addEventListener('click', () => {
     const model = buildShareCardModel(state);
     openShareCardDialog(model, { notify: toast });
@@ -9045,6 +9342,11 @@ function showDeath() {
   panelRoot.classList.add('open');
   bgm.playEnding();
   sfx('ending_bell', true);
+  // W7-A5 大限：题字用这一世的落款（终/传/飞升/归隐…），题句取四族结局句
+  inkTransition('death', {
+    title: seal,
+    line: heir ? '有人接着活。' : (INK_DEATH_LINE[deathCgFam] || '这一世，到这里。'),
+  });
   document.getElementById('share-card')?.addEventListener('click', () => {
     const fallbackTitle = heir ? '传' : ending ? ending.title : death.kind === 'unfinished' ? '未竟' : '大限';
     const fallbackVerdict = heir || ending ? '' : body;
@@ -9189,6 +9491,11 @@ const bootScene =
 const panelScene = qsPanelEarly && SCENES[qsPanelEarly] ? qsPanelEarly : 'map';
 const startId = qsStart || (qsPanelEarly ? panelScene : '') || bootScene || location.hash.replace('#', '');
 renderScene(SCENES[startId] ? startId : 'gate', !!qsPanelEarly);
+/* W7-A5 出后山 / 出云游：从子页回到主游戏时补一场入画墨幕（离场时记的 session 标记）。 */
+{
+  const inkBack = readInkReturn();
+  if (inkBack) setTimeout(() => inkTransition(inkBack), 0);
+}
 /* J-01：从云游落地回来（或从后山转回）时，把待领见闻与奖励结进这一世。 */
 setTimeout(() => { claimYujianReturnOnBoot(); }, 0);
 if (bootCard) {
@@ -9791,7 +10098,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state), ink: (key, opts) => inkTransition(key, opts), inkOff: () => { if (inkActive) inkActive.finish(true); }, breakCine: playBreak, tribCine: playTrib };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
@@ -12294,6 +12601,13 @@ function panelBreakthrough() {
 /* 破境那一下：闭关出来，交给可复用的破境演出层。
    时长、节拍、天地异象、人物姿态、降级都在 src/break-cine.js；这里只传结果与文案。 */
 function playBreak(opts, done) {
+  if (typeof document === 'undefined') return done && done();
+  const ok = !!(opts && opts.ok);
+  // W7-A5 破境墨幕：盖在字卡上 0.9s 再散，任意键 / 点击同时跳过墨幕与字卡。
+  inkTransition('break', {
+    title: '破境',
+    line: ok ? '骨节里响了一声，像冰河开了一道缝。' : '门没开。你把这一关记在了身上。',
+  });
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
   return playBreakthroughCine(opts, done);
@@ -12437,6 +12751,8 @@ function playSwordReveal(sw, done) {
 
 function playTrib(kind, title, line, stats, done) {
   if (typeof document === 'undefined' || !document.body) return done && done();
+  // W7-A5 渡劫墨幕：盖在雷云字卡上 0.9s 再散，任意键 / 点击同时跳过。
+  inkTransition('trib', { title: '渡劫', line: '云压下来，台上只剩你和天。' });
   // 三种旧提示会飘在这张字卡上面：扣寿元的飘字/泛红、右上角的 toast。先收干净。
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
