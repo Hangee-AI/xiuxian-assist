@@ -1,12 +1,15 @@
-=== refs ===
+=== refs (audit start baseline was b00c2f2; remote advanced during audit by LX-INT25) ===
 $ git rev-parse origin/lingxu/integration origin/main b348172
-b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+19335383fdb61366472671c855639a2c9023ece4
 60b7e3abd7e160971e56ede01dc412d49b8c5a16
 b3481726310f27e6ca13061634a942356891c92e
 EXIT=0
 
 === integration first-parent non-merge commits after 2d1fa4f (expect lead-only) ===
 $ git log --first-parent --no-merges --format='%h %ad %an %s' --date=short 2d1fa4f..origin/lingxu/integration
+1933538 2026-12-19 trae-solo-agent [origin=trae_team] docs(LX-INT25): 回填 push 回执与远端 ls-remote
+f62fcaf 2026-12-19 trae-solo-agent [origin=trae_team] docs(LX-INT25): 合流报告、冲突解法、门禁/构建/metrics 与 rc2 包体记录
+c407809 2026-12-19 trae-solo-agent [origin=trae_team] test(LX-INT25): 适配 A5 墨幕与 B5 到站过场后的入口引导/首卡/命格断言
 b00c2f2 2026-12-19 trae-solo-agent docs(LX-INT24-A5): 补合报告、冲突解法、门禁与 A5 实机回归证据
 d769fbb 2026-12-19 trae-solo-agent docs(LX-INT23): 合流报告、冲突解法、门禁与可玩包记录
 fc6abfb 2026-12-19 trae-solo-agent test(LX-INT23): 适配合流后标题页八项副菜单与 W7-A1 序章跳过
@@ -26,12 +29,34 @@ EXIT=0
 $ git ls-tree -r --name-only origin/main -- docs/handoff/REPORT_W7-* docs/review/w7
 EXIT=0
 
-=== any W7 branch ancestor of main? (expect all rc=1) ===
-checked=38 ancestors_of_main=0
+=== any remote W7 branch ancestor of main? (expect all rc=1) ===
+checked=46 ancestors_of_main=0
 EXIT=0
 
 === integration first-parent merges after 2d1fa4f ===
 $ git log --first-parent --merges --format='%h %s' 2d1fa4f..origin/lingxu/integration
+fdcf568 Merge deliver/W7-G5: 合规收口
+86cf60f Merge deliver/W7-G2: 门禁升级
+128474b Merge deliver/W7-F7
+c2b47b3 Merge deliver/W7-F5
+fb95ea3 Merge deliver/W7-F3
+3f28afb Merge deliver/W7-F2
+4038887 Merge deliver/W7-F1
+2120967 Merge deliver/W7-E7: 内容 QA 134 项矩阵
+f08ec74 Merge deliver/W7-E6: 抽卡平衡与覆盖
+f02272d Merge deliver/W7-E5: 核心 12 人弧线 48 卡
+930299c Merge deliver/W7-E4: 回响链 46→60
+f4992f8 Merge assistant/W7-E2: out 路线 280 世可达 + 终章页 12 结局留世内容
+26c5f4a Merge deliver/W7-C5: 声音走查 15 触点
+9ad7477 Merge deliver/W7-C4
+369dbfd Merge deliver/W7-B8
+f51ccff Merge deliver/W7-B7
+9e7f56a Merge assistant/W7-B6
+6255f04 Merge deliver/W7-B5
+642e3e2 Merge deliver/W7-D6
+72399b0 Merge deliver/W7-D4
+53116f6 Merge deliver/W7-D7: 40 世玩法可达性验证
+d5214f1 Merge deliver/W7-D2: 云游斗法点三区各 1 个
 2729edd Merge deliver/W7-A5: 水墨过场 7 处（冲突两侧保留）
 afcc227 Merge remote-tracking branch 'origin/deliver/W7-F4' into lingxu/integration
 b990353 Merge remote-tracking branch 'origin/assistant/W7-E1' into lingxu/integration

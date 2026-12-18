@@ -6,49 +6,49 @@ A3	P0	deliver/W7-A3	YES	2d1fa4f	-	N	1	21	report_integ=1 ev_integ=21
 A4	P1	deliver/W7-A4	YES	2d1fa4f	W7-A2	Y	1	16	report_integ=1 ev_integ=16
 A5	P1	(bundle->2729edd)	YES	-	-	N	1	65	remote branch absent; merged via 2729edd
 A6	P0	deliver/W7-A6	NO	d769fbb	-	N	1	28	report_integ=0 ev_integ=0
-A7	P0	-	NO	-	-	-	0	0	MISSING
+A7	P0	deliver/W7-A7	NO	b00c2f2	-	N	1	70	report_integ=0 ev_integ=0
 B1	P0	deliver/W7-B1	YES	2d1fa4f	-	N	1	16	report_integ=1 ev_integ=16
 B2	P0	deliver/W7-B2	YES	2d1fa4f	-	N	1	83	report_integ=1 ev_integ=83
 B3	P0	deliver/W7-B3	YES	2d1fa4f	-	N	1	61	report_integ=1 ev_integ=61
 B4	P1	deliver/W7-B4	YES	2d1fa4f	-	N	1	49	report_integ=1 ev_integ=49
-B5	P0	deliver/W7-B5	NO	2d1fa4f	-	N	1	41	report_integ=0 ev_integ=0
-B6	P1	assistant/W7-B6	NO	2d1fa4f	-	N	1	40	report_integ=0 ev_integ=0
-B7	P1	deliver/W7-B7	NO	d769fbb	-	N	1	83	report_integ=0 ev_integ=0
-B8	P0	deliver/W7-B8	NO	d769fbb	-	N	1	48	report_integ=0 ev_integ=0
+B5	P0	deliver/W7-B5	YES	2d1fa4f	-	N	1	41	report_integ=1 ev_integ=41
+B6	P1	assistant/W7-B6	YES	2d1fa4f	-	N	1	40	report_integ=1 ev_integ=40
+B7	P1	deliver/W7-B7	YES	d769fbb	-	N	1	83	report_integ=1 ev_integ=83
+B8	P0	deliver/W7-B8	YES	d769fbb	-	N	1	48	report_integ=1 ev_integ=48
 C1	P0	deliver/W7-C1	YES	2d1fa4f	-	N	1	14	report_integ=1 ev_integ=14
 C2	P0	deliver/W7-C2	YES	2d1fa4f	W7-C1	Y	1	36	report_integ=1 ev_integ=36
 C3	P1	deliver/W7-C3	YES	2d1fa4f	-	N	1	73	report_integ=1 ev_integ=73
-C4	P1	deliver/W7-C4	NO	d769fbb	-	N	1	20	report_integ=0 ev_integ=0
-C5	P1	deliver/W7-C5	NO	d769fbb	-	N	1	28	report_integ=0 ev_integ=0
+C4	P1	deliver/W7-C4	YES	d769fbb	-	N	1	20	report_integ=1 ev_integ=20
+C5	P1	deliver/W7-C5	YES	d769fbb	-	N	1	28	report_integ=1 ev_integ=28
 D1	P0	deliver/W7-D1	YES	2d1fa4f	-	N	1	15	report_integ=1 ev_integ=15
-D2	P1	deliver/W7-D2	NO	d769fbb	-	N	1	42	report_integ=0 ev_integ=0
+D2	P1	deliver/W7-D2	YES	d769fbb	-	N	1	42	report_integ=1 ev_integ=42
 D3	P1	deliver/W7-D3	YES	2d1fa4f	-	N	1	20	report_integ=1 ev_integ=20
-D4	P1	deliver/W7-D4	NO	d769fbb	-	N	1	43	report_integ=0 ev_integ=0
+D4	P1	deliver/W7-D4	YES	d769fbb	-	N	1	43	report_integ=1 ev_integ=43
 D5	P0	deliver/W7-D5	YES	2d1fa4f	-	N	1	24	report_integ=1 ev_integ=24
-D6	P1	deliver/W7-D6	NO	d769fbb	-	N	1	30	report_integ=0 ev_integ=0
-D7	P0	deliver/W7-D7	NO	b00c2f2	W7-D2	Y	1	65	report_integ=0 ev_integ=0
+D6	P1	deliver/W7-D6	YES	d769fbb	-	N	1	30	report_integ=1 ev_integ=30
+D7	P0	deliver/W7-D7	YES	b00c2f2	W7-D2	Y	1	65	report_integ=1 ev_integ=65
 E1	P0	assistant/W7-E1	YES	2d1fa4f	-	N	1	79	report_integ=1 ev_integ=79
-E2	P0	assistant/W7-E2	NO	b00c2f2	-	N	1	70	report_integ=0 ev_integ=0
-E3	P0	-	NO	-	-	-	0	0	MISSING
-E4	P1	deliver/W7-E4	NO	2d1fa4f	-	N	1	108	report_integ=0 ev_integ=0
-E5	P1	deliver/W7-E5	NO	d769fbb	-	N	1	116	report_integ=0 ev_integ=0
-E6	P1	deliver/W7-E6	NO	d769fbb	-	N	1	32	report_integ=0 ev_integ=0
-E7	P1	deliver/W7-E7	NO	b00c2f2	-	N	1	98	report_integ=0 ev_integ=0
-F1	P0	deliver/W7-F1	NO	2d1fa4f	-	N	1	30	report_integ=0 ev_integ=0
-F2	P0	deliver/W7-F2	NO	2d1fa4f	-	N	1	25	report_integ=0 ev_integ=0
-F3	P1	deliver/W7-F3	NO	d769fbb	-	N	1	8	report_integ=0 ev_integ=0
+E2	P0	assistant/W7-E2	YES	b00c2f2	-	N	1	70	report_integ=1 ev_integ=70
+E3	P0	deliver/W7-E3	NO	b00c2f2	-	N	1	32	report_integ=0 ev_integ=0
+E4	P1	deliver/W7-E4	YES	2d1fa4f	-	N	1	108	report_integ=1 ev_integ=108
+E5	P1	deliver/W7-E5	YES	d769fbb	-	N	1	116	report_integ=1 ev_integ=116
+E6	P1	deliver/W7-E6	YES	d769fbb	-	N	1	32	report_integ=1 ev_integ=32
+E7	P1	deliver/W7-E7	YES	b00c2f2	-	N	1	98	report_integ=1 ev_integ=98
+F1	P0	deliver/W7-F1	YES	2d1fa4f	-	N	1	30	report_integ=1 ev_integ=30
+F2	P0	deliver/W7-F2	YES	2d1fa4f	-	N	1	25	report_integ=1 ev_integ=25
+F3	P1	deliver/W7-F3	YES	d769fbb	-	N	1	8	report_integ=1 ev_integ=8
 F4	P0	deliver/W7-F4	YES	2d1fa4f	-	N	1	42	report_integ=1 ev_integ=42
-F5	P0	deliver/W7-F5	NO	d769fbb	-	N	1	8	report_integ=0 ev_integ=0
+F5	P0	deliver/W7-F5	YES	d769fbb	-	N	1	8	report_integ=1 ev_integ=8
 F6	P1	-	NO	-	-	-	0	0	MISSING
-F7	P0	deliver/W7-F7	NO	d769fbb	-	N	1	11	report_integ=0 ev_integ=0
-G1	P0	-	NO	-	-	-	0	0	MISSING
-G2	P0	deliver/W7-G2	NO	d769fbb	-	N	1	80	report_integ=0 ev_integ=0
-G3	P1	-	NO	-	-	-	0	0	MISSING
-G4	P1	-	NO	-	-	-	0	0	MISSING
-G5	P0	-	NO	-	-	-	0	0	MISSING
+F7	P0	deliver/W7-F7	YES	d769fbb	-	N	1	11	report_integ=1 ev_integ=11
+G1	P0	deliver/W7-G1	NO	b00c2f2	-	N	1	13	report_integ=0 ev_integ=0
+G2	P0	deliver/W7-G2	YES	d769fbb	-	N	1	80	report_integ=1 ev_integ=80
+G3	P1	deliver/W7-G3	NO	b00c2f2	-	N	1	27	report_integ=0 ev_integ=0
+G4	P1	deliver/W7-G4	NO	b00c2f2	-	N	1	36	report_integ=0 ev_integ=0
+G5	P0	deliver/W7-G5	YES	b00c2f2	-	N	1	12	report_integ=1 ev_integ=12
 
-SUMMARY existing_branches=38 report_or_evidence_missing=[] base_not_on_integration_first_parent=[]
-MISSING_CARDS=A7,E3,F6,G1,G3,G4,G5
+SUMMARY existing_branches=44 report_or_evidence_missing=[] base_not_on_integration_first_parent=[]
+MISSING_CARDS=F6
 ASSISTANT_BRANCHES=A1,B6,E1,E2
 STACKED_BRANCHES=A4,C2,D7
 EXIT=0
