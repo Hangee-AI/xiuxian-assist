@@ -1,8 +1,8 @@
-# P-21 · 《灵墟》真人试玩执行包 v3（15 分钟首轮 / W7-F5）
+# P-21 · 《灵墟》真人试玩执行包 v3（15 分钟首轮 / W7-PK 重打）
 
-> 版本：v3 · 2026-12-19 · W7-F5（P0，F 传播/包装轨）
+> 版本：v3 · 2026-12-19 · W7-F5 起草 / W7-PK 重打（P0，F 传播/包装轨）
 > 适用：用户自行组织的 5 位没玩过《灵墟》的真人，每人 15 分钟（自由玩 9 分钟 + 访谈/反馈 3 分钟 + 缓冲 3 分钟）。
-> 试玩版本：线上 1.0-rc <https://xiuxian1-a10.pages.dev/>；离线包 `lingxu-1.0-rc-playable.zip`（交付在 `deliver/W7-F5/`）。
+> 试玩版本：离线包 `lingxu-1.0.0-rc2-playable.zip`（**v1.0.0-rc.1**，交付在 `deliver/W7-PK/`）；线上 <https://xiuxian1-a10.pages.dev/> 可能仍为旧构建，本轮以离线包为准。
 > 当前状态：**真人试玩 0/5（BLOCKED）**；AI 不冒充真人、不造数据、不代填。
 > 关系：本文件是 **P-21 唯一主文档**；`docs/packaging/P-21-v3/` 是本次 15 分钟执行模板；`docs/packaging/P-21-v2/`（30/60 分钟版）与 `docs/packaging/P-21-w5-playtest-host-kit.md` 保留为历史参考，不再作为本轮执行依据。
 
@@ -14,7 +14,7 @@
 
 | 项 | 文件 | 用途 |
 |---|---|---|
-| 离线试玩包 | `deliver/W7-F5/lingxu-1.0-rc-playable.zip` | 解压即用；含 5 行 README、离线说明、反馈表、空白模板；≤60MB |
+| 离线试玩包 | `deliver/W7-PK/lingxu-1.0.0-rc2-playable.zip` | **22,162,423 B / 230 文件**（= 224 个 `dist/` 文件 + `START.md`、`OFFLINE.md`、`FEEDBACK.md`、`feedback-template.csv`、`start.py`、`start.bat`）；sha256 `312be61bfe649f718638b98a4137389d8f82bdc8bc3cae2c7f1a45ab23a975c5`；≤60MB；解压后运行 `python3 start.py` |
 | 15 分钟主持脚本（不剧透） | [`P-21-v3/01-host-script-15min.md`](P-21-v3/01-host-script-15min.md) | 邀请话术、开场逐字稿、15 分钟时间轴、5 问、不剧透清单、提示规则 |
 | 观察表 | [`P-21-v3/02-observe-sheet.md`](P-21-v3/02-observe-sheet.md) | 卡点 / 原话 / 再玩意愿 / 推荐意愿 / NPS / 时长 / 有效性 |
 | 玩家反馈表 | [`P-21-v3/03-feedback-form.md`](P-21-v3/03-feedback-form.md)（包内为 `FEEDBACK.md`） | 玩家自填：卡点、原话、再玩、推荐、NPS、主观分 |
@@ -27,24 +27,22 @@
 | 缺口 | 现状 | 谁来做 |
 |---|---|---|
 | **5 名真人** | **0/5（BLOCKED）** | 用户组织；AI 不冒充、不造数据 |
-| 页面版本显示不一致 | 线上 1.0-rc 与离线包标题页页脚仍显示 `v0.4.0`（构建包内版本字符串为 1.0.0-rc.1，已知显示问题） | 测前记录实际显示值；正式发布前由 lead 统一修复或重拍 |
+| 线上站同步 | 线上 <https://xiuxian1-a10.pages.dev/> 可能仍为旧构建，本轮未复验；离线包页脚已实测 `v1.0.0-rc.1` | 试玩以离线包为准；若必须用线上版，当场核对页脚 `v1.0.0-rc.1` 与入口指纹，不一致先停 |
 | 年龄门槛 / 报酬 / 保存期 / 联系人 | 待用户/lead 定 | 用户/lead |
 | 主持与记录 | 可一人兼任，或一人主持 + 一人记录 | 用户/lead |
-| W7 波 1 内容是否进入下一次试玩包 | 当前离线包镜像线上 1.0-rc（W6 收口）；W7 分支尚未合入该线上构建 | lead 决定是否用合流后构建重打 |
 
-> **数据空缺声明**：截至本文件写入，W7-F5 收到真人原始记录 **0/5**，没有任何真人时长、卡点、原话、评分或结论。未收齐前，汇总表、指标、结论、Go/No-Go 一律 `BLOCKED`，不计算、不推断、不代填。
+> **数据空缺声明**：截至本文件写入，W7-PK 收到真人原始记录 **0/5**，没有任何真人时长、卡点、原话、评分或结论。未收齐前，汇总表、指标、结论、Go/No-Go 一律 `BLOCKED`，不计算、不推断、不代填。
 
 ---
 
 ## 1. 口径与合规（必读，不隐去）
 
-### 1.1 数字口径（只用 R-18-08）
+### 1.1 数字口径（LX-INT26 复验，对应本包 1.0.0-rc.1 构建）
 
-- 文本：`src/data_*.js` 中文 **322,508 字**（对外“约 32 万字”）。
-- 纯读时长：对外用**实读口径 ~64 分**，同时披露 raw 59 分。
-- 单世体量：40 世中位 **117 卡**。
-- 结局：**1.0-rc 接受“280 世 11/12 + out 定向测试 PASS”**；**1.0 正式版必须 12/12**。
-- 本包不写旧口径事件数或旧字数；对外文档、说明与报告统一使用以上口径。
+- 文本：`src/data_*.js` 中文 **385,679 字**（实测；对外发布口径待 lead 按 P-01 统一）。
+- 节奏：40 世模拟中位 **129 卡**；纯读 **77 分**（实读 80 分）；含决策 **95 分**（实读 98 分）；重复 0.04%；空档年 0。
+- 结局：**280 世（7 seed × 40）12/12**；默认 seed 40 世 10/12（缺 out、demon，如实披露）。
+- 以上来自 `docs/handoff/REPORT_INT26.md` 复验；本包不写旧口径事件数或旧字数。
 
 ### 1.2 AI 预生成披露（`src/legal-config.js` 原文，不改写）
 
@@ -83,7 +81,7 @@
 | 14:30–15:00 | 核对记录；停录屏；收尾；清无痕窗口 | `02-observe-sheet.md` |
 
 - 5 个匿名编号：`P01`–`P05`，按签到顺序；不收集真实姓名。
-- 主持脚本、观察表、回收模板只给主持人，不发给玩家；发给玩家的只有 README、离线说明和反馈表。
+- 主持脚本、观察表、回收模板只给主持人，不发给玩家；发给玩家的只有 `START.md`、`OFFLINE.md` 和 `FEEDBACK.md`（含 `feedback-template.csv`）。
 - 15 分钟场走不到结局是常态：观察表“结局”栏写 `未达`，并写清停在哪、为什么停（时间到/玩家主动/技术故障）。
 
 ---
@@ -93,26 +91,26 @@
 ### 3.1 包内文件
 
 ```text
-lingxu-1.0-rc-playable/
-  README.md               5 行：启动方式、线上地址、离线说明入口、反馈表、隐私声明
+lingxu-1.0.0-rc2-playable/
+  START.md                启动说明：解压、启动、怎么玩、排障
   OFFLINE.md              离线启动、浏览器要求、已知限制、AI 披露、授权与数字口径
   FEEDBACK.md             玩家反馈表（同 P-21-v3/03-feedback-form.md）
   feedback-template.csv   5 行空白回收模板（P01–P05，状态 BLOCKED）
-  start.py / start.bat    本机静态服务器（Python 3；不要求玩家装 Node）
-  index.html / scenes.html / ... / assets/   线上 1.0-rc 静态构建产物
+  start.py / start.bat    本机静态服务器（Python 3，服务 dist/；不要求玩家装 Node）
+  dist/                   224 个运行文件（index.html / scenes.html / assets/ ...）
 ```
 
-### 3.2 线上版（首选）
+### 3.2 线上版（本轮未复验）
 
-打开 <https://xiuxian1-a10.pages.dev/>。2026-12-19 核对：HTTP 200，入口 JS `assets/index-zR0I_6LY.js`，`scenes.js` sha1 `d3b60f4370a4460d7d431f81a192b3f87760b45b`。测前以实际打开为准；打不开或白屏先停，联系 lead。
+<https://xiuxian1-a10.pages.dev/> 可能仍为旧构建（本轮未重验）。若必须使用线上版，测前必须当场核对页脚显示 `v1.0.0-rc.1`、入口为 `assets/index-D2QucCYV.js`、`scenes.js` sha1 为 `729881089df440913cdd5836549e5750dc2b00a4`；不一致则改用离线包或先停并联系 lead，不混样本。
 
-### 3.3 离线包（备选）
+### 3.3 离线包（本轮首选）
 
-1. 解压 `lingxu-1.0-rc-playable.zip`。
-2. 主持人进入解压目录，运行 `python3 start.py`（Windows 可双击 `start.bat`；没有 Python 就用任意静态服务器指向该目录）。
-3. 浏览器打开 <http://127.0.0.1:4173/>；不要直接双击 `index.html`（`file://` 会限制模块与离线缓存）。
+1. 解压 `lingxu-1.0.0-rc2-playable.zip`。
+2. 主持人进入解压目录 `lingxu-1.0.0-rc2-playable/`，运行 `python3 start.py`（Windows 可双击 `start.bat`；没有 Python 时进入 `dist/` 用任意静态服务器）。
+3. 浏览器打开 <http://127.0.0.1:4173/>；不要直接双击 `dist/index.html`（`file://` 会限制模块与离线缓存）。
 4. 玩家不需要安装 Node、npm 或 Python；准备动作由主持人完成。
-5. 测前记录页面显示的版本号；离线包与线上版指纹一致（同一 `index-zR0I_6LY.js` / `scenes.js`），不要混用旧包（例如 0.3.0 包）。
+5. 测前记录页面显示的版本号（应为 `v1.0.0-rc.1`）；离线包指纹为 `assets/index-D2QucCYV.js`、`scenes.js` sha1 `729881089df440913cdd5836549e5750dc2b00a4`（224 个 `dist/` 文件 / 29,169,087 B），不要混用旧包。
 
 ---
 
@@ -139,15 +137,15 @@ lingxu-1.0-rc-playable/
 
 ## 6. 可执行发布步骤（按顺序做）
 
-1. **测前 1 天**：解压 `lingxu-1.0-rc-playable.zip`，运行 `python3 start.py`，确认首页可加载；核对 `sha256` 与 `deliver/W7-F5/manifest.json` 一致。
-2. **测前 30 分钟**：确认线上 <https://xiuxian1-a10.pages.dev/> 可打开，入口为 `assets/index-zR0I_6LY.js`；如线上与离线包任一异常，先停测并联系 lead。
+1. **测前 1 天**：解压 `lingxu-1.0.0-rc2-playable.zip`，运行 `python3 start.py`，确认首页可加载且页脚为 `v1.0.0-rc.1`；核对 `sha256` `312be61bfe649f718638b98a4137389d8f82bdc8bc3cae2c7f1a45ab23a975c5` 与 `deliver/W7-PK/manifest.json` 一致。
+2. **测前 30 分钟**：确认本机离线包 <http://127.0.0.1:4173/> 可打开；如使用线上 <https://xiuxian1-a10.pages.dev/>，先核对页脚 `v1.0.0-rc.1` 与入口指纹，任一异常先停测并联系 lead。
 3. **打印材料**：每人 1 份知情同意、可选录屏授权、观察表、反馈表；主持人另备 1 份主持脚本。
 4. **执行 15 分钟场**：按 `01-host-script-15min.md` 时间轴；计时从玩家第一次点击开始；只记行为与原话。
 5. **当场回收**：核对观察表必填字段（时长、卡点、原话、再玩意愿、推荐意愿、NPS）；让玩家确认反馈表无真实姓名。
 6. **会后 24 小时内**：按编号归档原始材料；做匿名检查；未满 5 人前不填写汇总表。
 7. **收齐 5 份后**：填 `04-summary-template.csv` 与 `04-recovery-template.md` 一页结论；把状态从 `BLOCKED` 改为“已回收”；报告写有效 n、缺失项、版本号与局限。
 8. **交 lead**：只交去标识汇总与结论；由 lead 决定返修 owner、是否复测、是否进入 1.0 发布清单。
-9. **正式发布前**：lead 重打正式包后，把新包 `sha256`/指纹回填到本文件 §0.1 与 `deliver/W7-F5/manifest.json`；同步 `README.md`/商店页口径（只用 R-18-08）。
+9. **正式发布前**：lead 若再重打正式包，把新包 `sha256`/指纹回填到本文件 §0.1 与 `deliver/W7-PK/manifest.json`；同步 `START.md`/商店页口径（只用 lead 最新口径）。
 
 ---
 
@@ -156,7 +154,7 @@ lingxu-1.0-rc-playable/
 | 能说 | 依据 |
 |---|---|
 | 真人试玩执行材料已就绪；当前真人记录 0/5，BLOCKED | 本文件 §0、`P-21-v3/04-recovery-template.md` |
-| 离线包是线上 1.0-rc 的静态镜像，入口 `index-zR0I_6LY.js`，`scenes.js` sha1 `d3b60f43…` | 本包构建记录与 `deliver/W7-F5/manifest.json` |
+| 离线包由 `lingxu/integration@d1b0f60`（LX-INT26）构建，版本 `v1.0.0-rc.1`，入口 `assets/index-D2QucCYV.js`，`scenes.js` sha1 `72988108…` | `deliver/W7-PK/pack-meta.json`、`deliver/W7-PK/manifest.json`、`docs/review/w7/PK/offline-smoke.json` |
 | W7 新增素材 88 条 BLOCKED | `docs/packaging/L-02-rights-ledger.md` 与各 W7 分支报告 |
 | 本场 5 人中 N 人…… | 只有收到真人记录并汇总后才能写 |
 
@@ -166,14 +164,14 @@ lingxu-1.0-rc-playable/
 | 首世完成率 80% 所以发售没问题 | 5 人只做方向判断；Go/No-Go 由 lead 结合其他证据定 |
 | 全部素材已获商用授权 / BGM 已清权 | 88 条 BLOCKED 未清；W6-15 发布树台账另有历史 BLOCKED 待处置 |
 | 游戏已上 Steam / 有发行商 / 开放世界 / 联机 / 多语言 | 均不成立；本作是简体中文单机离线游戏 |
-| 离线包已包含 W7 波 1 全部新内容 | 当前离线包镜像线上 1.0-rc（W6 收口）；W7 分支需 lead 合流后重打 |
+| 线上站已是 1.0.0-rc.1 | 本轮未复验线上站；只对离线包做了页脚/首卡/破境/年度行动验证，线上需当场核对 |
 
 ---
 
 ## 8. 待 lead / 用户拍板
 
-1. **正式试玩包构建**：是否等 W7 波 1 合流后由 lead 重打 `lingxu-1.0-rc-playable.zip`；如重打，回填新 sha256 与指纹。
-2. **版本显示**：线上/离线包标题页页脚仍显示 `v0.4.0`（构建包内版本为 1.0.0-rc.1）；正式发布前修复还是以指纹核对。
+1. **线上站同步**：线上 <https://xiuxian1-a10.pages.dev/> 是否同步到 1.0.0-rc.1，由 lead 决定并复验；未同步前试玩用离线包。
+2. **对外数字口径**：本包 OFFLINE/P-21 按 LX-INT26 复验写 385,679 字 / 129 卡 / 12/12；`P-01` 仍为旧版，正式对外前由 lead 统一。
 3. **年龄门槛**：维持 18+ 还是放宽（放宽需监护人同意）。
 4. **报酬 / 答谢 / 保存期**：是否提供、金额/形式、90 天是否可接受。
 5. **主持与记录**：一人兼任或两人分工。

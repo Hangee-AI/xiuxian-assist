@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-19T04:50:02+0800",
+  "packageRoot": "/workspace/tmp/pk-extract/lingxu-1.0.0-rc2-playable",
+  "server": {
+    "cmd": "python3 start.py --no-open --port 4173",
+    "base": "http://127.0.0.1:4173"
+  },
+  "titleAndFirstCard": {
+    "titleVersionText": "v1.0.0-rc.1 · 存档只留本机",
+    "titleVersionOk": true,
+    "prologueStartMs": 1036,
+    "firstChoiceMs": 13978,
+    "firstCardMs": 14873,
+    "firstCardWithin30s": true,
+    "firstCardTitle": "你从哪儿来",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "externalRequests": [],
+    "badResponses": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:4173/assets/video/intro-a-poster.jpg"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:4173/assets/video/intro-a-poster.jpg"
+      }
+    ]
+  },
+  "breakthrough": {
+    "breakPanelOpened": true,
+    "breakthroughCineOpened": true,
+    "breakthroughOverlay": {
+      "cls": "bc-motif-dawn on omen-on impact-on",
+      "realm": "zhuji",
+      "motif": "dawn",
+      "mode": "steady",
+      "title": "筑基",
+      "omen": "天 地 异 象 · 云开见山，晨光落阶",
+      "line": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+      "inscription": "灵墟 · 岁在30 · 筑基初成 筑基",
+      "seal": "筑基",
+      "skipVisible": true
+    },
+    "breakthroughClosed": true,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "externalRequests": [],
+    "badResponses": []
+  },
+  "annualCards": {
+    "annualCardsOpened": true,
+    "annualHand": {
+      "open": true,
+      "title": "今年怎么过",
+      "cardCount": 3,
+      "cards": [
+        "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+        "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选",
+        "三 营生 营生 · 替宗门跑腿 替宗门做事、接些差事，换灵石与材料。 · 3 种做法 收益 道行 +8 · 灵石 +6 风险 若道行封顶只算空忙；不伤身 耗时 耗 1 年 · 寿元 -1 年 点选"
+      ],
+      "panelText": "第 22 年 · 年度行动 2.0 · 三张行动卡 二十二岁 今年怎么过 按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。 一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选 二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选 三 营生 营生 · 替宗门跑腿 替宗门做事、接些差事，换灵石与材料。 · 3 种做法 收益 道行 +8 · 灵石 +6 风险 若道行封顶只算空忙；不伤身 耗时 耗 1 年 · 寿元 -1 年 点选 底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。 数字键 1–3 选卡 · ↑↓ 移动 · Esc 返回"
+    },
+    "annualConfirmOpened": true,
+    "annualConfirm": {
+      "open": true,
+      "text": "第 22 年 · 年度行动 2.0 · 确认 这一年会失去什么 历练 游历 · 四处走走 · 见闻 失了 寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57） 光阴 这一年只做这一件事，别的行动都要往后推 换来的 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 仍要担的 路活少给；不伤身、不致死 再想想 · 返回三张卡 换一种做法 就这一年，去做（寿元 -1 年） Enter 确认 · Esc 返回"
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "externalRequests": [],
+    "badResponses": []
+  },
+  "checks": {
+    "footerVersion": true,
+    "firstCardWithin30s": true,
+    "breakthroughCine": true,
+    "annualCards": true,
+    "noPageErrors": true,
+    "noExternalRequests": true
+  },
+  "result": "PASS"
+}

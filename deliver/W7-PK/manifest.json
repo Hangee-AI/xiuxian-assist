@@ -1,0 +1,357 @@
+{
+  "card": "W7-PK",
+  "result": "PASS",
+  "checks_summary": {
+    "passed": 62,
+    "total": 62,
+    "result": "PASS"
+  },
+  "checks": [
+    {
+      "ok": true,
+      "label": "zip 存在",
+      "detail": "/workspace/xiuxian-assist/deliver/W7-PK/lingxu-1.0.0-rc2-playable.zip"
+    },
+    {
+      "ok": true,
+      "label": "zip ≤60MB (60,000,000 B)",
+      "detail": "22162423 B"
+    },
+    {
+      "ok": true,
+      "label": "pack-meta zip_bytes 一致",
+      "detail": "22162423"
+    },
+    {
+      "ok": true,
+      "label": "pack-meta zip_sha256 一致",
+      "detail": "312be61bfe649f718638b98a4137389d8f82bdc8bc3cae2c7f1a45ab23a975c5"
+    },
+    {
+      "ok": true,
+      "label": "zip 完整性 testzip 通过",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "包内文件数 = 230",
+      "detail": "230"
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 START.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 OFFLINE.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 FEEDBACK.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 feedback-template.csv",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 start.py",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层文件 start.bat",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "顶层 dist/index.html",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "包内 dist 文件数 = 224",
+      "detail": "224"
+    },
+    {
+      "ok": true,
+      "label": "包内 dist 解压字节 = 29,169,087",
+      "detail": "29169087"
+    },
+    {
+      "ok": true,
+      "label": "无源码/.git/node_modules/source map/token",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "zip 条目数一致",
+      "detail": "250"
+    },
+    {
+      "ok": true,
+      "label": "解压 dist 文件清单与工作区 dist 一致",
+      "detail": "ws=224 ex=224"
+    },
+    {
+      "ok": true,
+      "label": "解压 dist 与工作区 dist 逐字节一致",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "包内顶层交付文件与 deliver/W7-PK 源文件一致",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "工作区 dist 文件数 = 224",
+      "detail": "224"
+    },
+    {
+      "ok": true,
+      "label": "入口 assets/index-D2QucCYV.js 存在",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "入口 JS 含 1.0.0-rc.1",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "构建产物无 0.4.0 残留",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "pack-meta entry_js",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "FEEDBACK.md 与 P-21-v3/03 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/01-host-script-15min.md 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/02-observe-sheet.md 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/03-feedback-form.md 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/04-recovery-template.md 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/04-summary-template.csv 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "host/05-consent-and-privacy-15min.md 与 P-21-v3 一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 引用新包名",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 引用新包大小",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 引用新 sha256",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 引用新版本号",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 引用 deliver/W7-PK",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21 无旧包名/sha/大小残留",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21-v3 引用新包与版本",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21-v3 无旧包名残留",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "P-21-v3 无旧包大小/sha 残留",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "legal-config aiDisclosure 7 条",
+      "detail": "7"
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE.md 逐条包含 AI 披露原文",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "START.md 含版本 v1.0.0-rc.1",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "OFFLINE 保留 88 BLOCKED / 0/5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke.json result=PASS",
+      "detail": "PASS"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check footerVersion",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check firstCardWithin30s",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check breakthroughCine",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check annualCards",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check noPageErrors",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "offline-smoke check noExternalRequests",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "label": "页脚显示 v1.0.0-rc.1",
+      "detail": "v1.0.0-rc.1 · 存档只留本机"
+    },
+    {
+      "ok": true,
+      "label": "首卡 ≤30s",
+      "detail": "14873"
+    },
+    {
+      "ok": true,
+      "label": "破境演出打开",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "年度行动卡打开",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "证据截图 footer-version-1440.png",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "证据截图 first-card-1440.png",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "证据截图 breakthrough-cine-1440.png",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "证据截图 annual-cards-1440.png",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "REPORT_W7-PK.md 存在",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "旧 BLOCKED.md 已移除",
+      "detail": ""
+    }
+  ],
+  "zip": {
+    "path": "deliver/W7-PK/lingxu-1.0.0-rc2-playable.zip",
+    "bytes": 22162423,
+    "sha256": "312be61bfe649f718638b98a4137389d8f82bdc8bc3cae2c7f1a45ab23a975c5",
+    "entries": 250,
+    "files": 230,
+    "dist_files": 224,
+    "dist_bytes": 29169087,
+    "top_level": "lingxu-1.0.0-rc2-playable"
+  },
+  "source": {
+    "repo": "Hangee-AI/xiuxian-assist",
+    "branch": "lingxu/integration",
+    "commit": "d1b0f603636fb71a881a57131248ee90150ea3e9",
+    "subject": "docs(LX-INT26): 回填 push 回执与远端 tip",
+    "version": "1.0.0-rc.1",
+    "entry_js": "assets/index-D2QucCYV.js",
+    "entry_js_sha1": "9bc29ad45de99064b45a8ec9408a47096f502e4a",
+    "scenes_js_sha1": "729881089df440913cdd5836549e5750dc2b00a4"
+  },
+  "browser_smoke": {
+    "result": "PASS",
+    "checks": {
+      "footerVersion": true,
+      "firstCardWithin30s": true,
+      "breakthroughCine": true,
+      "annualCards": true,
+      "noPageErrors": true,
+      "noExternalRequests": true
+    },
+    "titleVersionText": "v1.0.0-rc.1 · 存档只留本机",
+    "firstCardMs": 14873,
+    "firstCardTitle": "你从哪儿来",
+    "breakthroughTitle": "筑基",
+    "annualCards": 3
+  }
+}

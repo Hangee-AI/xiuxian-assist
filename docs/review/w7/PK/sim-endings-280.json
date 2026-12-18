@@ -4,22 +4,23 @@
   "runs_per_seed": 40,
   "runs_total": 280,
   "counts": {
-    "stele": 32,
-    "bound": 27,
-    "thunder": 45,
-    "return": 24,
-    "push": 23,
+    "stele": 31,
+    "bound": 32,
+    "return": 26,
+    "push": 24,
     "back": 27,
-    "well": 22,
-    "lamp": 24,
-    "none_none": 21,
+    "well": 26,
+    "lamp": 25,
+    "thunder": 32,
+    "demon": 7,
     "heir": 21,
-    "nameless": 14,
-    "out": 0,
-    "demon": 0
+    "nameless": 13,
+    "out": 9,
+    "none_none": 7
   },
-  "kinds_present": 10,
+  "kinds_present": 12,
   "kinds_expected": 12,
-  "missing": ["out", "demon"],
-  "result": "FAIL_NOT_12_OF_12"
+  "missing": [],
+  "max_share_pct": 11.43,
+  "result": "PASS_12_OF_12"
 }
