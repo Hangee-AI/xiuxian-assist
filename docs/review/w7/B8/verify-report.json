@@ -1,0 +1,106 @@
+{
+  "task": "W7-B8",
+  "baseline": "lingxu/integration @ d769fbb",
+  "pass": true,
+  "pass_count": 19,
+  "check_count": 19,
+  "fail_count": 0,
+  "errors": [],
+  "checks": [
+    {
+      "name": "gallery manifest 保留 B1 assets=6",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "B1 主视觉文件/Gallery 副本未被改写",
+      "ok": true,
+      "detail": "6 assets × 2 formats unchanged"
+    },
+    {
+      "name": "横向 1920×1080 条目 = 30",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "竖版 1080×1920 条目 = 3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "分类覆盖 主视觉3/场景4/CG6/人物5/UI6/云游3/后山3",
+      "ok": true,
+      "detail": "{'主视觉': 3, '场景': 4, 'CG': 6, '人物': 5, 'UI': 6, '云游': 3, '后山': 3}"
+    },
+    {
+      "name": "30 张横图文件存在/规格/哈希/体积",
+      "ok": true,
+      "detail": "JPG sum=11,634,402 max=399,594; WebP sum=6,026,888 max=219,578"
+    },
+    {
+      "name": "竖版 3 张文件 1080×1920 且哈希一致",
+      "ok": true,
+      "detail": "3×jpg/webp ok"
+    },
+    {
+      "name": "逐张 before/after 指标完整",
+      "ok": true,
+      "detail": "30 rows"
+    },
+    {
+      "name": "新增 27 张 + 复用 B1 3 张",
+      "ok": true,
+      "detail": "new=27 reuse=3"
+    },
+    {
+      "name": "证据文件齐全",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "before/after 截图 1440×900 + 390×844",
+      "ok": true,
+      "detail": "[('before-1440x900.png', (1440, 900)), ('after-1440x900.png', (1440, 900)), ('before-390x844.png', (390, 844)), ('after-390x844.png', (390, 844))]"
+    },
+    {
+      "name": "预览页图片全载且无横向溢出",
+      "ok": true,
+      "detail": "[('gallery-before.html', [1440, 900], 30, 30, 0), ('gallery-after.html', [1440, 900], 33, 33, 0), ('gallery-before.html', [390, 844], 30, 30, 0), ('gallery-after.html', [390, 844], 33, 33, 0), ('audit.html', [1440, 900], 0, 0, 0), ('audit.html', [390, 844], 0, 0, 0)]"
+    },
+    {
+      "name": "还旧/不统一清单非空且带指标",
+      "ok": true,
+      "detail": "rows=58"
+    },
+    {
+      "name": "走查 md 存在且含要点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery README 含 B8 增补/F1-F2-F3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REPORT_W7-B8.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "L-02 授权台账 100% 一致（651/651，未改 public）",
+      "ok": true,
+      "detail": "rc=0 counts={'package_files': 651, 'ledger_in_package_entries': 651, 'matched': 651, 'missing_in_package': 0, 'files_not_in_ledger': 0, 'hash_mismatches': 0, 'size_mismatches': 0, 'duplicates': 0, 'incomplete_entries': 0, 'package_bytes': 60147018}"
+    },
+    {
+      "name": "未改热文件/路由/存档 key/public",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "已改文件仅 B8 交付范围（tracked）",
+      "ok": true,
+      "detail": "changed=2: ['docs/packaging/W7-gallery/README.md', 'docs/packaging/W7-gallery/manifest.json']"
+    }
+  ]
+}

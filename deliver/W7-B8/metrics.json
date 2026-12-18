@@ -1,0 +1,1591 @@
+{
+  "task": "W7-B8",
+  "date": "2026-12-19",
+  "baseline": "lingxu/integration @ d769fbb",
+  "note": "before=统一处理前（源图或合成底）；after=1920×1080 统一压暗后；指标含尺寸/体积/均值亮度/对比度/饱和度/边缘亮度/中心边缘比/锐度代理",
+  "summary": {
+    "task": "W7-B8",
+    "date": "2026-12-19",
+    "baseline": "lingxu/integration @ d769fbb",
+    "horizontal_count": 30,
+    "vertical_count": 3,
+    "new_files_horizontal": 27,
+    "reused_b1_horizontal": 3,
+    "source_summary": "主视觉 3（B1 复用）+ 场景 4 + CG 6 + 人物 5 + UI 6 + 云游 3 + 后山 3 = 30；竖版 3（B1 复用）",
+    "formats": {
+      "jpg": "1920×1080 ≤400,000 B",
+      "webp": "1920×1080 ≤220,000 B",
+      "vertical": "1080×1920（B1 既有）"
+    },
+    "categories": {
+      "主视觉": {
+        "count": 3,
+        "jpg_bytes": 1194267,
+        "webp_bytes": 445456
+      },
+      "场景": {
+        "count": 4,
+        "jpg_bytes": 1557743,
+        "webp_bytes": 850900
+      },
+      "CG": {
+        "count": 6,
+        "jpg_bytes": 2380710,
+        "webp_bytes": 1310298
+      },
+      "人物": {
+        "count": 5,
+        "jpg_bytes": 1943380,
+        "webp_bytes": 1066224
+      },
+      "UI": {
+        "count": 6,
+        "jpg_bytes": 2232948,
+        "webp_bytes": 1108664
+      },
+      "云游": {
+        "count": 3,
+        "jpg_bytes": 1170705,
+        "webp_bytes": 616656
+      },
+      "后山": {
+        "count": 3,
+        "jpg_bytes": 1154649,
+        "webp_bytes": 628690
+      }
+    },
+    "clearance_counts": {
+      "BLOCKED": 20,
+      "CLEAR": 10
+    },
+    "license_note": "生图拿不到平台条款的 W7-B1/B2/B3 衍生图按 B1 口径标 BLOCKED；不伪标 CLEAR。UI 实机截图保守标 BLOCKED；纯代码 3D（云游/后山）与基线 H-03 场景标 CLEAR 并在条目内注明依据。"
+  },
+  "horizontal": [
+    {
+      "id": "gallery-01",
+      "slug": "01-keyart-title",
+      "category": "主视觉",
+      "title": "标题 · 山门云阶 + 剑修背影 + 云海",
+      "kind": "b1_reuse",
+      "source": "public/assets/art/w7/keyart-title-16x9.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 398345,
+      "webp_bytes": 148592,
+      "jpg_quality": null,
+      "webp_quality": null,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.3366,
+          "contrast_std": 0.2859,
+          "mean_sat": 0.2873,
+          "edge_mean_lum": 0.3123,
+          "center_mean_lum": 0.3978,
+          "center_edge_ratio": 1.274,
+          "sharpness_proxy": 0.11455
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.3366,
+          "contrast_std": 0.2859,
+          "mean_sat": 0.2873,
+          "edge_mean_lum": 0.3123,
+          "center_mean_lum": 0.3978,
+          "center_edge_ratio": 1.274,
+          "sharpness_proxy": 0.11455
+        }
+      },
+      "deltas": null
+    },
+    {
+      "id": "gallery-02",
+      "slug": "02-keyart-yujian",
+      "category": "主视觉",
+      "title": "云游 · 御剑穿云 + 巨构",
+      "kind": "b1_reuse",
+      "source": "public/assets/art/w7/keyart-yujian-16x9.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 397289,
+      "webp_bytes": 147982,
+      "jpg_quality": null,
+      "webp_quality": null,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2464,
+          "contrast_std": 0.1706,
+          "mean_sat": 0.4676,
+          "edge_mean_lum": 0.1553,
+          "center_mean_lum": 0.3566,
+          "center_edge_ratio": 2.296,
+          "sharpness_proxy": 0.0883
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2464,
+          "contrast_std": 0.1706,
+          "mean_sat": 0.4676,
+          "edge_mean_lum": 0.1553,
+          "center_mean_lum": 0.3566,
+          "center_edge_ratio": 2.296,
+          "sharpness_proxy": 0.0883
+        }
+      },
+      "deltas": null
+    },
+    {
+      "id": "gallery-03",
+      "slug": "03-keyart-backhill",
+      "category": "主视觉",
+      "title": "后山 · 三界门 + 心渊塔",
+      "kind": "b1_reuse",
+      "source": "public/assets/art/w7/keyart-backhill-16x9.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 398633,
+      "webp_bytes": 148882,
+      "jpg_quality": null,
+      "webp_quality": null,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2923,
+          "contrast_std": 0.2488,
+          "mean_sat": 0.4236,
+          "edge_mean_lum": 0.2063,
+          "center_mean_lum": 0.434,
+          "center_edge_ratio": 2.104,
+          "sharpness_proxy": 0.11714
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2923,
+          "contrast_std": 0.2488,
+          "mean_sat": 0.4236,
+          "edge_mean_lum": 0.2063,
+          "center_mean_lum": 0.434,
+          "center_edge_ratio": 2.104,
+          "sharpness_proxy": 0.11714
+        }
+      },
+      "deltas": null
+    },
+    {
+      "id": "gallery-04",
+      "slug": "04-scene-gate",
+      "category": "场景",
+      "title": "场景 · 山门",
+      "kind": "scene",
+      "source": "public/assets/scenes/gate-v3.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 377390,
+      "webp_bytes": 207678,
+      "jpg_quality": 87,
+      "webp_quality": 82,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2003,
+          "contrast_std": 0.1352,
+          "mean_sat": 0.712,
+          "edge_mean_lum": 0.1418,
+          "center_mean_lum": 0.2439,
+          "center_edge_ratio": 1.72,
+          "sharpness_proxy": 0.01298
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1419,
+          "contrast_std": 0.1149,
+          "mean_sat": 0.6522,
+          "edge_mean_lum": 0.0862,
+          "center_mean_lum": 0.1862,
+          "center_edge_ratio": 2.16,
+          "sharpness_proxy": 0.03529
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0584,
+        "mean_lum_pct": -29.2,
+        "contrast_delta": -0.0203,
+        "mean_sat_delta": -0.0598,
+        "center_edge_ratio": 2.16,
+        "sharpness_delta_pct": 171.9
+      }
+    },
+    {
+      "id": "gallery-05",
+      "slug": "05-scene-plaza",
+      "category": "场景",
+      "title": "场景 · 宗门广场",
+      "kind": "scene",
+      "source": "public/assets/scenes/plaza-v3.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 399594,
+      "webp_bytes": 209946,
+      "jpg_quality": 87,
+      "webp_quality": 82,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1764,
+          "contrast_std": 0.1584,
+          "mean_sat": 0.6311,
+          "edge_mean_lum": 0.1343,
+          "center_mean_lum": 0.2282,
+          "center_edge_ratio": 1.699,
+          "sharpness_proxy": 0.01667
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1257,
+          "contrast_std": 0.1385,
+          "mean_sat": 0.5841,
+          "edge_mean_lum": 0.0775,
+          "center_mean_lum": 0.1836,
+          "center_edge_ratio": 2.367,
+          "sharpness_proxy": 0.0371
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0507,
+        "mean_lum_pct": -28.7,
+        "contrast_delta": -0.0199,
+        "mean_sat_delta": -0.047,
+        "center_edge_ratio": 2.367,
+        "sharpness_delta_pct": 122.6
+      }
+    },
+    {
+      "id": "gallery-06",
+      "slug": "06-scene-library",
+      "category": "场景",
+      "title": "场景 · 藏经阁",
+      "kind": "scene",
+      "source": "public/assets/scenes/library-v3.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 386715,
+      "webp_bytes": 214294,
+      "jpg_quality": 88,
+      "webp_quality": 84,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.132,
+          "contrast_std": 0.1817,
+          "mean_sat": 0.2957,
+          "edge_mean_lum": 0.1453,
+          "center_mean_lum": 0.0888,
+          "center_edge_ratio": 0.611,
+          "sharpness_proxy": 0.01723
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0946,
+          "contrast_std": 0.1448,
+          "mean_sat": 0.3341,
+          "edge_mean_lum": 0.0939,
+          "center_mean_lum": 0.0698,
+          "center_edge_ratio": 0.743,
+          "sharpness_proxy": 0.03431
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0374,
+        "mean_lum_pct": -28.3,
+        "contrast_delta": -0.0369,
+        "mean_sat_delta": 0.0384,
+        "center_edge_ratio": 0.743,
+        "sharpness_delta_pct": 99.1
+      }
+    },
+    {
+      "id": "gallery-07",
+      "slug": "07-scene-tribulation",
+      "category": "场景",
+      "title": "场景 · 渡劫台",
+      "kind": "scene",
+      "source": "public/assets/scenes/tribulation-v3.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 394044,
+      "webp_bytes": 218982,
+      "jpg_quality": 88,
+      "webp_quality": 83,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1861,
+          "contrast_std": 0.1569,
+          "mean_sat": 0.6438,
+          "edge_mean_lum": 0.1317,
+          "center_mean_lum": 0.2485,
+          "center_edge_ratio": 1.887,
+          "sharpness_proxy": 0.01462
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1326,
+          "contrast_std": 0.135,
+          "mean_sat": 0.5869,
+          "edge_mean_lum": 0.0805,
+          "center_mean_lum": 0.1927,
+          "center_edge_ratio": 2.395,
+          "sharpness_proxy": 0.03536
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0535,
+        "mean_lum_pct": -28.7,
+        "contrast_delta": -0.0219,
+        "mean_sat_delta": -0.0569,
+        "center_edge_ratio": 2.395,
+        "sharpness_delta_pct": 141.9
+      }
+    },
+    {
+      "id": "gallery-08",
+      "slug": "08-cg-e1",
+      "category": "CG",
+      "title": "CG · 山门 · 叩山门",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e1.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 395514,
+      "webp_bytes": 217518,
+      "jpg_quality": 66,
+      "webp_quality": 28,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.328,
+          "contrast_std": 0.2992,
+          "mean_sat": 0.2535,
+          "edge_mean_lum": 0.1917,
+          "center_mean_lum": 0.5227,
+          "center_edge_ratio": 2.726,
+          "sharpness_proxy": 0.0893
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.3076,
+          "contrast_std": 0.2997,
+          "mean_sat": 0.2912,
+          "edge_mean_lum": 0.1641,
+          "center_mean_lum": 0.5085,
+          "center_edge_ratio": 3.1,
+          "sharpness_proxy": 0.1022
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0204,
+        "mean_lum_pct": -6.2,
+        "contrast_delta": 0.0005,
+        "mean_sat_delta": 0.0377,
+        "center_edge_ratio": 3.1,
+        "sharpness_delta_pct": 14.4
+      }
+    },
+    {
+      "id": "gallery-09",
+      "slug": "09-cg-e7",
+      "category": "CG",
+      "title": "CG · 剑冢 · 拔古剑",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e7.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 393676,
+      "webp_bytes": 218828,
+      "jpg_quality": 67,
+      "webp_quality": 29,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2147,
+          "contrast_std": 0.227,
+          "mean_sat": 0.3193,
+          "edge_mean_lum": 0.1404,
+          "center_mean_lum": 0.3215,
+          "center_edge_ratio": 2.289,
+          "sharpness_proxy": 0.09069
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1985,
+          "contrast_std": 0.2224,
+          "mean_sat": 0.3895,
+          "edge_mean_lum": 0.122,
+          "center_mean_lum": 0.3058,
+          "center_edge_ratio": 2.507,
+          "sharpness_proxy": 0.10431
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0162,
+        "mean_lum_pct": -7.5,
+        "contrast_delta": -0.0046,
+        "mean_sat_delta": 0.0702,
+        "center_edge_ratio": 2.507,
+        "sharpness_delta_pct": 15.0
+      }
+    },
+    {
+      "id": "gallery-10",
+      "slug": "10-cg-e13",
+      "category": "CG",
+      "title": "CG · 后山 · 三界门开",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e13.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 399124,
+      "webp_bytes": 219008,
+      "jpg_quality": 80,
+      "webp_quality": 61,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1122,
+          "contrast_std": 0.1411,
+          "mean_sat": 0.3794,
+          "edge_mean_lum": 0.0529,
+          "center_mean_lum": 0.2004,
+          "center_edge_ratio": 3.791,
+          "sharpness_proxy": 0.05504
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1051,
+          "contrast_std": 0.1369,
+          "mean_sat": 0.4779,
+          "edge_mean_lum": 0.047,
+          "center_mean_lum": 0.1893,
+          "center_edge_ratio": 4.028,
+          "sharpness_proxy": 0.06374
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0071,
+        "mean_lum_pct": -6.3,
+        "contrast_delta": -0.0042,
+        "mean_sat_delta": 0.0985,
+        "center_edge_ratio": 4.028,
+        "sharpness_delta_pct": 15.8
+      }
+    },
+    {
+      "id": "gallery-11",
+      "slug": "11-cg-e19",
+      "category": "CG",
+      "title": "CG · 渡劫 · 雷云聚顶",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e19.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 399051,
+      "webp_bytes": 216770,
+      "jpg_quality": 65,
+      "webp_quality": 25,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2301,
+          "contrast_std": 0.224,
+          "mean_sat": 0.3161,
+          "edge_mean_lum": 0.1461,
+          "center_mean_lum": 0.3216,
+          "center_edge_ratio": 2.201,
+          "sharpness_proxy": 0.09629
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2117,
+          "contrast_std": 0.2206,
+          "mean_sat": 0.3645,
+          "edge_mean_lum": 0.1243,
+          "center_mean_lum": 0.3059,
+          "center_edge_ratio": 2.46,
+          "sharpness_proxy": 0.11086
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0184,
+        "mean_lum_pct": -8.0,
+        "contrast_delta": -0.0034,
+        "mean_sat_delta": 0.0484,
+        "center_edge_ratio": 2.46,
+        "sharpness_delta_pct": 15.1
+      }
+    },
+    {
+      "id": "gallery-12",
+      "slug": "12-cg-e24",
+      "category": "CG",
+      "title": "CG · 渡劫 · 剑开天门",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e24.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 396712,
+      "webp_bytes": 218596,
+      "jpg_quality": 55,
+      "webp_quality": 16,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.278,
+          "contrast_std": 0.2403,
+          "mean_sat": 0.3013,
+          "edge_mean_lum": 0.1787,
+          "center_mean_lum": 0.407,
+          "center_edge_ratio": 2.278,
+          "sharpness_proxy": 0.12193
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2567,
+          "contrast_std": 0.2434,
+          "mean_sat": 0.336,
+          "edge_mean_lum": 0.1525,
+          "center_mean_lum": 0.3901,
+          "center_edge_ratio": 2.558,
+          "sharpness_proxy": 0.13898
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0213,
+        "mean_lum_pct": -7.7,
+        "contrast_delta": 0.0031,
+        "mean_sat_delta": 0.0347,
+        "center_edge_ratio": 2.558,
+        "sharpness_delta_pct": 14.0
+      }
+    },
+    {
+      "id": "gallery-13",
+      "slug": "13-cg-e30",
+      "category": "CG",
+      "title": "CG · 暮年 · 传灯",
+      "kind": "cg",
+      "source": "public/assets/cg/w7-e30.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 396633,
+      "webp_bytes": 219578,
+      "jpg_quality": 75,
+      "webp_quality": 47,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1679,
+          "contrast_std": 0.1874,
+          "mean_sat": 0.4285,
+          "edge_mean_lum": 0.0877,
+          "center_mean_lum": 0.2647,
+          "center_edge_ratio": 3.02,
+          "sharpness_proxy": 0.0675
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1559,
+          "contrast_std": 0.185,
+          "mean_sat": 0.4885,
+          "edge_mean_lum": 0.0761,
+          "center_mean_lum": 0.2537,
+          "center_edge_ratio": 3.336,
+          "sharpness_proxy": 0.07852
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.012,
+        "mean_lum_pct": -7.1,
+        "contrast_delta": -0.0024,
+        "mean_sat_delta": 0.06,
+        "center_edge_ratio": 3.336,
+        "sharpness_delta_pct": 16.3
+      }
+    },
+    {
+      "id": "gallery-14",
+      "slug": "14-char-aheng",
+      "category": "人物",
+      "title": "人物 · 阿蘅（静）",
+      "kind": "char",
+      "source": "public/assets/npc/w7/aheng-jing.png",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 386322,
+      "webp_bytes": 210896,
+      "jpg_quality": 87,
+      "webp_quality": 82,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2321,
+          "contrast_std": 0.1623,
+          "mean_sat": 0.2908,
+          "edge_mean_lum": 0.1846,
+          "center_mean_lum": 0.3347,
+          "center_edge_ratio": 1.813,
+          "sharpness_proxy": 0.02175
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2024,
+          "contrast_std": 0.1689,
+          "mean_sat": 0.2953,
+          "edge_mean_lum": 0.1415,
+          "center_mean_lum": 0.3171,
+          "center_edge_ratio": 2.24,
+          "sharpness_proxy": 0.04544
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0297,
+        "mean_lum_pct": -12.8,
+        "contrast_delta": 0.0066,
+        "mean_sat_delta": 0.0045,
+        "center_edge_ratio": 2.24,
+        "sharpness_delta_pct": 108.9
+      }
+    },
+    {
+      "id": "gallery-15",
+      "slug": "15-char-shen",
+      "category": "人物",
+      "title": "人物 · 沈三",
+      "kind": "char",
+      "source": "public/assets/npc/w7/shen.png",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 391383,
+      "webp_bytes": 213668,
+      "jpg_quality": 85,
+      "webp_quality": 79,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2421,
+          "contrast_std": 0.1581,
+          "mean_sat": 0.2907,
+          "edge_mean_lum": 0.18,
+          "center_mean_lum": 0.3435,
+          "center_edge_ratio": 1.908,
+          "sharpness_proxy": 0.02951
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2127,
+          "contrast_std": 0.1693,
+          "mean_sat": 0.2933,
+          "edge_mean_lum": 0.1381,
+          "center_mean_lum": 0.3249,
+          "center_edge_ratio": 2.352,
+          "sharpness_proxy": 0.05795
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0294,
+        "mean_lum_pct": -12.1,
+        "contrast_delta": 0.0112,
+        "mean_sat_delta": 0.0026,
+        "center_edge_ratio": 2.352,
+        "sharpness_delta_pct": 96.4
+      }
+    },
+    {
+      "id": "gallery-16",
+      "slug": "16-char-qingwu",
+      "category": "人物",
+      "title": "人物 · 青梧",
+      "kind": "char",
+      "source": "public/assets/npc/w7/qingwu.png",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 390610,
+      "webp_bytes": 217216,
+      "jpg_quality": 87,
+      "webp_quality": 82,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.272,
+          "contrast_std": 0.2123,
+          "mean_sat": 0.2827,
+          "edge_mean_lum": 0.2027,
+          "center_mean_lum": 0.3949,
+          "center_edge_ratio": 1.948,
+          "sharpness_proxy": 0.02412
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2401,
+          "contrast_std": 0.2162,
+          "mean_sat": 0.2817,
+          "edge_mean_lum": 0.1592,
+          "center_mean_lum": 0.371,
+          "center_edge_ratio": 2.331,
+          "sharpness_proxy": 0.04997
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0319,
+        "mean_lum_pct": -11.7,
+        "contrast_delta": 0.0039,
+        "mean_sat_delta": -0.001,
+        "center_edge_ratio": 2.331,
+        "sharpness_delta_pct": 107.2
+      }
+    },
+    {
+      "id": "gallery-17",
+      "slug": "17-char-baitang",
+      "category": "人物",
+      "title": "人物 · 白棠",
+      "kind": "char",
+      "source": "public/assets/npc/w7/baitang.png",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 383744,
+      "webp_bytes": 211290,
+      "jpg_quality": 87,
+      "webp_quality": 82,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2686,
+          "contrast_std": 0.2279,
+          "mean_sat": 0.277,
+          "edge_mean_lum": 0.2009,
+          "center_mean_lum": 0.3672,
+          "center_edge_ratio": 1.828,
+          "sharpness_proxy": 0.02436
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2375,
+          "contrast_std": 0.2303,
+          "mean_sat": 0.2818,
+          "edge_mean_lum": 0.1575,
+          "center_mean_lum": 0.3464,
+          "center_edge_ratio": 2.2,
+          "sharpness_proxy": 0.04948
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0311,
+        "mean_lum_pct": -11.6,
+        "contrast_delta": 0.0024,
+        "mean_sat_delta": 0.0048,
+        "center_edge_ratio": 2.2,
+        "sharpness_delta_pct": 103.1
+      }
+    },
+    {
+      "id": "gallery-18",
+      "slug": "18-char-zhouyan",
+      "category": "人物",
+      "title": "人物 · 周砚",
+      "kind": "char",
+      "source": "public/assets/npc/w7/zhouyan.png",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 391321,
+      "webp_bytes": 213154,
+      "jpg_quality": 88,
+      "webp_quality": 83,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2027,
+          "contrast_std": 0.1011,
+          "mean_sat": 0.3349,
+          "edge_mean_lum": 0.1693,
+          "center_mean_lum": 0.2675,
+          "center_edge_ratio": 1.58,
+          "sharpness_proxy": 0.01896
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1742,
+          "contrast_std": 0.1105,
+          "mean_sat": 0.3319,
+          "edge_mean_lum": 0.1288,
+          "center_mean_lum": 0.2492,
+          "center_edge_ratio": 1.935,
+          "sharpness_proxy": 0.04175
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0285,
+        "mean_lum_pct": -14.1,
+        "contrast_delta": 0.0094,
+        "mean_sat_delta": -0.003,
+        "center_edge_ratio": 1.935,
+        "sharpness_delta_pct": 120.2
+      }
+    },
+    {
+      "id": "gallery-19",
+      "slug": "19-ui-map",
+      "category": "UI",
+      "title": "UI · 舆图",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-map.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 373886,
+      "webp_bytes": 191434,
+      "jpg_quality": 93,
+      "webp_quality": 92,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2127,
+          "contrast_std": 0.1652,
+          "mean_sat": 0.5793,
+          "edge_mean_lum": 0.1661,
+          "center_mean_lum": 0.2414,
+          "center_edge_ratio": 1.453,
+          "sharpness_proxy": 0.01884
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.203,
+          "contrast_std": 0.1608,
+          "mean_sat": 0.5943,
+          "edge_mean_lum": 0.1526,
+          "center_mean_lum": 0.2354,
+          "center_edge_ratio": 1.542,
+          "sharpness_proxy": 0.02196
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0097,
+        "mean_lum_pct": -4.6,
+        "contrast_delta": -0.0044,
+        "mean_sat_delta": 0.015,
+        "center_edge_ratio": 1.542,
+        "sharpness_delta_pct": 16.6
+      }
+    },
+    {
+      "id": "gallery-20",
+      "slug": "20-ui-fate",
+      "category": "UI",
+      "title": "UI · 命格三选一",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-fate.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 380836,
+      "webp_bytes": 187884,
+      "jpg_quality": 95,
+      "webp_quality": 95,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1006,
+          "contrast_std": 0.0896,
+          "mean_sat": 0.5268,
+          "edge_mean_lum": 0.0821,
+          "center_mean_lum": 0.1188,
+          "center_edge_ratio": 1.446,
+          "sharpness_proxy": 0.01667
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0981,
+          "contrast_std": 0.0928,
+          "mean_sat": 0.5603,
+          "edge_mean_lum": 0.0768,
+          "center_mean_lum": 0.12,
+          "center_edge_ratio": 1.562,
+          "sharpness_proxy": 0.02159
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0025,
+        "mean_lum_pct": -2.5,
+        "contrast_delta": 0.0032,
+        "mean_sat_delta": 0.0335,
+        "center_edge_ratio": 1.562,
+        "sharpness_delta_pct": 29.5
+      }
+    },
+    {
+      "id": "gallery-21",
+      "slug": "21-ui-codex",
+      "category": "UI",
+      "title": "UI · 百册图鉴",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-codex.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 363242,
+      "webp_bytes": 171368,
+      "jpg_quality": 95,
+      "webp_quality": 95,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0892,
+          "contrast_std": 0.0645,
+          "mean_sat": 0.5156,
+          "edge_mean_lum": 0.0781,
+          "center_mean_lum": 0.0846,
+          "center_edge_ratio": 1.084,
+          "sharpness_proxy": 0.01399
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0869,
+          "contrast_std": 0.0644,
+          "mean_sat": 0.5526,
+          "edge_mean_lum": 0.0732,
+          "center_mean_lum": 0.0856,
+          "center_edge_ratio": 1.17,
+          "sharpness_proxy": 0.01859
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0023,
+        "mean_lum_pct": -2.6,
+        "contrast_delta": -0.0001,
+        "mean_sat_delta": 0.037,
+        "center_edge_ratio": 1.17,
+        "sharpness_delta_pct": 32.9
+      }
+    },
+    {
+      "id": "gallery-22",
+      "slug": "22-ui-ledger",
+      "category": "UI",
+      "title": "UI · 因果账",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-ledger.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 377049,
+      "webp_bytes": 193716,
+      "jpg_quality": 95,
+      "webp_quality": 95,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0955,
+          "contrast_std": 0.0882,
+          "mean_sat": 0.5168,
+          "edge_mean_lum": 0.0778,
+          "center_mean_lum": 0.1005,
+          "center_edge_ratio": 1.291,
+          "sharpness_proxy": 0.01533
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.0932,
+          "contrast_std": 0.0891,
+          "mean_sat": 0.5534,
+          "edge_mean_lum": 0.0729,
+          "center_mean_lum": 0.1018,
+          "center_edge_ratio": 1.397,
+          "sharpness_proxy": 0.02004
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0023,
+        "mean_lum_pct": -2.4,
+        "contrast_delta": 0.0009,
+        "mean_sat_delta": 0.0366,
+        "center_edge_ratio": 1.397,
+        "sharpness_delta_pct": 30.7
+      }
+    },
+    {
+      "id": "gallery-23",
+      "slug": "23-ui-bio",
+      "category": "UI",
+      "title": "UI · 人物/本事",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-bio.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 360545,
+      "webp_bytes": 165802,
+      "jpg_quality": 95,
+      "webp_quality": 95,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.098,
+          "contrast_std": 0.0938,
+          "mean_sat": 0.5009,
+          "edge_mean_lum": 0.0778,
+          "center_mean_lum": 0.1021,
+          "center_edge_ratio": 1.312,
+          "sharpness_proxy": 0.01289
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.096,
+          "contrast_std": 0.0974,
+          "mean_sat": 0.5379,
+          "edge_mean_lum": 0.0729,
+          "center_mean_lum": 0.103,
+          "center_edge_ratio": 1.413,
+          "sharpness_proxy": 0.01746
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.002,
+        "mean_lum_pct": -2.0,
+        "contrast_delta": 0.0036,
+        "mean_sat_delta": 0.037,
+        "center_edge_ratio": 1.413,
+        "sharpness_delta_pct": 35.5
+      }
+    },
+    {
+      "id": "gallery-24",
+      "slug": "24-ui-event-card",
+      "category": "UI",
+      "title": "UI · 名场面事件卡",
+      "kind": "ui",
+      "source": "deliver/W7-B8/sources/ui-event-card.jpg",
+      "clearance": "BLOCKED",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 377390,
+      "webp_bytes": 198460,
+      "jpg_quality": 95,
+      "webp_quality": 95,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1061,
+          "contrast_std": 0.0921,
+          "mean_sat": 0.5458,
+          "edge_mean_lum": 0.0789,
+          "center_mean_lum": 0.1367,
+          "center_edge_ratio": 1.733,
+          "sharpness_proxy": 0.01391
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.103,
+          "contrast_std": 0.0903,
+          "mean_sat": 0.5692,
+          "edge_mean_lum": 0.0739,
+          "center_mean_lum": 0.1353,
+          "center_edge_ratio": 1.831,
+          "sharpness_proxy": 0.01787
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0031,
+        "mean_lum_pct": -2.9,
+        "contrast_delta": -0.0018,
+        "mean_sat_delta": 0.0234,
+        "center_edge_ratio": 1.831,
+        "sharpness_delta_pct": 28.5
+      }
+    },
+    {
+      "id": "gallery-25",
+      "slug": "25-yujian-gate",
+      "category": "云游",
+      "title": "云游 · 山门 · 云阶",
+      "kind": "yujian",
+      "source": "deliver/W7-B8/sources/yujian-gate.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 389410,
+      "webp_bytes": 205402,
+      "jpg_quality": 81,
+      "webp_quality": 75,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.3163,
+          "contrast_std": 0.1841,
+          "mean_sat": 0.2521,
+          "edge_mean_lum": 0.2456,
+          "center_mean_lum": 0.3631,
+          "center_edge_ratio": 1.478,
+          "sharpness_proxy": 0.03007
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2215,
+          "contrast_std": 0.1568,
+          "mean_sat": 0.2478,
+          "edge_mean_lum": 0.1466,
+          "center_mean_lum": 0.2754,
+          "center_edge_ratio": 1.879,
+          "sharpness_proxy": 0.0533
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0948,
+        "mean_lum_pct": -30.0,
+        "contrast_delta": -0.0273,
+        "mean_sat_delta": -0.0043,
+        "center_edge_ratio": 1.879,
+        "sharpness_delta_pct": 77.3
+      }
+    },
+    {
+      "id": "gallery-26",
+      "slug": "26-yujian-sword",
+      "category": "云游",
+      "title": "云游 · 剑冢 · 万剑",
+      "kind": "yujian",
+      "source": "deliver/W7-B8/sources/yujian-sword.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 392661,
+      "webp_bytes": 209746,
+      "jpg_quality": 83,
+      "webp_quality": 77,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.3256,
+          "contrast_std": 0.184,
+          "mean_sat": 0.237,
+          "edge_mean_lum": 0.2439,
+          "center_mean_lum": 0.3901,
+          "center_edge_ratio": 1.6,
+          "sharpness_proxy": 0.02481
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2292,
+          "contrast_std": 0.1603,
+          "mean_sat": 0.2353,
+          "edge_mean_lum": 0.1451,
+          "center_mean_lum": 0.2961,
+          "center_edge_ratio": 2.04,
+          "sharpness_proxy": 0.04933
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0964,
+        "mean_lum_pct": -29.6,
+        "contrast_delta": -0.0237,
+        "mean_sat_delta": -0.0017,
+        "center_edge_ratio": 2.04,
+        "sharpness_delta_pct": 98.8
+      }
+    },
+    {
+      "id": "gallery-27",
+      "slug": "27-yujian-backhill",
+      "category": "云游",
+      "title": "云游 · 后山 · 三界门",
+      "kind": "yujian",
+      "source": "deliver/W7-B8/sources/yujian-backhill.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 388634,
+      "webp_bytes": 201508,
+      "jpg_quality": 86,
+      "webp_quality": 81,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2536,
+          "contrast_std": 0.1291,
+          "mean_sat": 0.223,
+          "edge_mean_lum": 0.19,
+          "center_mean_lum": 0.3254,
+          "center_edge_ratio": 1.713,
+          "sharpness_proxy": 0.01924
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1705,
+          "contrast_std": 0.1079,
+          "mean_sat": 0.2324,
+          "edge_mean_lum": 0.1072,
+          "center_mean_lum": 0.2398,
+          "center_edge_ratio": 2.236,
+          "sharpness_proxy": 0.04102
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0831,
+        "mean_lum_pct": -32.8,
+        "contrast_delta": -0.0212,
+        "mean_sat_delta": 0.0094,
+        "center_edge_ratio": 2.236,
+        "sharpness_delta_pct": 113.2
+      }
+    },
+    {
+      "id": "gallery-28",
+      "slug": "28-shijing-back",
+      "category": "后山",
+      "title": "后山 · 山坳 · 三界门径",
+      "kind": "shijing",
+      "source": "deliver/W7-B8/sources/shijing-back.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 387799,
+      "webp_bytes": 212322,
+      "jpg_quality": 88,
+      "webp_quality": 86,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2038,
+          "contrast_std": 0.1659,
+          "mean_sat": 0.2153,
+          "edge_mean_lum": 0.13,
+          "center_mean_lum": 0.2994,
+          "center_edge_ratio": 2.303,
+          "sharpness_proxy": 0.01825
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1677,
+          "contrast_std": 0.1585,
+          "mean_sat": 0.2269,
+          "edge_mean_lum": 0.0927,
+          "center_mean_lum": 0.2617,
+          "center_edge_ratio": 2.824,
+          "sharpness_proxy": 0.03392
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0361,
+        "mean_lum_pct": -17.7,
+        "contrast_delta": -0.0074,
+        "mean_sat_delta": 0.0116,
+        "center_edge_ratio": 2.824,
+        "sharpness_delta_pct": 85.9
+      }
+    },
+    {
+      "id": "gallery-29",
+      "slug": "29-shijing-abyss",
+      "category": "后山",
+      "title": "后山 · 心渊 · 守塔人",
+      "kind": "shijing",
+      "source": "deliver/W7-B8/sources/shijing-abyss.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 385624,
+      "webp_bytes": 199810,
+      "jpg_quality": 91,
+      "webp_quality": 88,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.1925,
+          "contrast_std": 0.15,
+          "mean_sat": 0.1242,
+          "edge_mean_lum": 0.1256,
+          "center_mean_lum": 0.2833,
+          "center_edge_ratio": 2.255,
+          "sharpness_proxy": 0.01041
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.157,
+          "contrast_std": 0.1393,
+          "mean_sat": 0.1676,
+          "edge_mean_lum": 0.0904,
+          "center_mean_lum": 0.2445,
+          "center_edge_ratio": 2.705,
+          "sharpness_proxy": 0.02701
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0355,
+        "mean_lum_pct": -18.4,
+        "contrast_delta": -0.0107,
+        "mean_sat_delta": 0.0434,
+        "center_edge_ratio": 2.705,
+        "sharpness_delta_pct": 159.5
+      }
+    },
+    {
+      "id": "gallery-30",
+      "slug": "30-shijing-grove",
+      "category": "后山",
+      "title": "后山 · 雾林 · 听雾",
+      "kind": "shijing",
+      "source": "deliver/W7-B8/sources/shijing-grove.jpg",
+      "clearance": "CLEAR",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 381226,
+      "webp_bytes": 216558,
+      "jpg_quality": 89,
+      "webp_quality": 87,
+      "metrics": {
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2556,
+          "contrast_std": 0.2377,
+          "mean_sat": 0.1717,
+          "edge_mean_lum": 0.1219,
+          "center_mean_lum": 0.4984,
+          "center_edge_ratio": 4.087,
+          "sharpness_proxy": 0.01473
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "mean_lum": 0.2172,
+          "contrast_std": 0.2198,
+          "mean_sat": 0.2088,
+          "edge_mean_lum": 0.0913,
+          "center_mean_lum": 0.4427,
+          "center_edge_ratio": 4.847,
+          "sharpness_proxy": 0.03323
+        }
+      },
+      "deltas": {
+        "mean_lum_delta": -0.0384,
+        "mean_lum_pct": -15.0,
+        "contrast_delta": -0.0179,
+        "mean_sat_delta": 0.0371,
+        "center_edge_ratio": 4.847,
+        "sharpness_delta_pct": 125.6
+      }
+    }
+  ],
+  "vertical": [
+    {
+      "id": "gallery-v01",
+      "title": "主视觉竖版 · 标题",
+      "file_jpg": "docs/packaging/W7-gallery/keyart-title-9x16.jpg",
+      "file_webp": "docs/packaging/W7-gallery/keyart-title-9x16.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 398075,
+      "webp_bytes": 149960,
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "mean_lum": 0.2845,
+        "contrast_std": 0.2681,
+        "mean_sat": 0.2572,
+        "edge_mean_lum": 0.1884,
+        "center_mean_lum": 0.4256,
+        "center_edge_ratio": 2.258,
+        "sharpness_proxy": 0.10107
+      },
+      "clearance": "BLOCKED",
+      "note": "沿用 W7-B1（不改不重做）"
+    },
+    {
+      "id": "gallery-v02",
+      "title": "主视觉竖版 · 云游",
+      "file_jpg": "docs/packaging/W7-gallery/keyart-yujian-9x16.jpg",
+      "file_webp": "docs/packaging/W7-gallery/keyart-yujian-9x16.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 394622,
+      "webp_bytes": 147204,
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "mean_lum": 0.2514,
+        "contrast_std": 0.1927,
+        "mean_sat": 0.5611,
+        "edge_mean_lum": 0.1774,
+        "center_mean_lum": 0.3607,
+        "center_edge_ratio": 2.033,
+        "sharpness_proxy": 0.08987
+      },
+      "clearance": "BLOCKED",
+      "note": "沿用 W7-B1（不改不重做）"
+    },
+    {
+      "id": "gallery-v03",
+      "title": "主视觉竖版 · 后山",
+      "file_jpg": "docs/packaging/W7-gallery/keyart-backhill-9x16.jpg",
+      "file_webp": "docs/packaging/W7-gallery/keyart-backhill-9x16.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 387374,
+      "webp_bytes": 147024,
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "mean_lum": 0.183,
+        "contrast_std": 0.2101,
+        "mean_sat": 0.5682,
+        "edge_mean_lum": 0.0962,
+        "center_mean_lum": 0.3094,
+        "center_edge_ratio": 3.217,
+        "sharpness_proxy": 0.0714
+      },
+      "clearance": "BLOCKED",
+      "note": "沿用 W7-B1（不改不重做）"
+    }
+  ]
+}
