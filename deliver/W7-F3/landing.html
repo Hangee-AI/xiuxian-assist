@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵墟 · 一世的账本</title>
+<meta name="description" content="《灵墟》修仙人生叙事 RPG：一年一格，账本会到期。717 张事件卡、322,508 中文字、12 类终局；可在线试玩 1.0-rc。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06080e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306080e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c98a' font-family='serif'%3E墟%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #06080e;
+    --ink-2: #0a0e15;
+    --panel: rgba(12, 17, 24, 0.82);
+    --panel-solid: #0c1118;
+    --line: rgba(232, 201, 138, 0.16);
+    --line-strong: rgba(232, 201, 138, 0.32);
+    --gold: #e8c98a;
+    --gold-bright: #f4dca8;
+    --gold-dim: #b99a5f;
+    --text: #dfe6ec;
+    --muted: #93a3ae;
+    --faint: #6c7c88;
+    --teal: #6b9aa2;
+    --danger: #d98b7a;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --wrap: 1160px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; background: var(--ink); }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 560px at 82% -8%, rgba(61, 107, 115, 0.16), transparent 62%),
+      radial-gradient(860px 480px at 8% 22%, rgba(120, 103, 68, 0.08), transparent 60%),
+      var(--ink);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { display: block; height: auto; max-width: 100%; }
+  a { color: inherit; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+
+  ::selection { background: rgba(232, 201, 138, 0.28); color: #fff; }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    padding: 10px 16px; background: var(--gold); color: #1a1408; font-size: 14px;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .wrap { width: min(var(--wrap), calc(100% - 48px)); margin-inline: auto; }
+
+  /* ---------- 顶部导航 ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6, 8, 14, 0.86);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    min-height: 64px;
+  }
+  .brand {
+    display: inline-flex; align-items: baseline; gap: 12px;
+    text-decoration: none; white-space: nowrap;
+  }
+  .brand strong {
+    font-family: var(--serif); font-size: 21px; font-weight: 700;
+    letter-spacing: 0.2em; color: var(--gold);
+  }
+  .brand span { font-size: 12px; letter-spacing: 0.22em; color: var(--muted); }
+  .nav-links {
+    display: flex; align-items: center; gap: 22px;
+    list-style: none; margin: 0; padding: 0;
+  }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.1em; color: var(--muted);
+    text-decoration: none; white-space: nowrap; transition: color 0.18s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-age {
+    flex: none; font-size: 11px; letter-spacing: 0.08em; color: var(--gold);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 按钮 ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 11px 20px; border-radius: 3px;
+    font-family: var(--sans); font-size: 14px; letter-spacing: 0.08em;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #efd7a4, #d9b474);
+    color: #1a1408; border-color: rgba(255, 255, 255, 0.16); font-weight: 600;
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #f7e3b7, #e4c184); }
+  .btn-ghost {
+    color: var(--gold); border-color: var(--line-strong); background: rgba(8, 11, 17, 0.5);
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(232, 201, 138, 0.08); }
+  .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .btn-tag {
+    font-size: 10px; letter-spacing: 0.06em; padding: 2px 6px;
+    border-radius: 2px; border: 1px solid currentColor; opacity: 0.85;
+  }
+
+  /* ---------- 首屏 ---------- */
+  .hero {
+    position: relative; overflow: hidden; min-height: min(760px, calc(100vh - 64px));
+    display: flex; align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-video, .hero-fallback {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .hero-fallback { display: none; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(4, 6, 10, 0.97) 0%, rgba(4, 6, 10, 0.88) 46%, rgba(4, 6, 10, 0.42) 82%, rgba(4, 6, 10, 0.56) 100%),
+      linear-gradient(180deg, rgba(4, 6, 10, 0.28), rgba(4, 6, 10, 0.82));
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; padding: 72px 0 64px; }
+  .hero-copy { max-width: 660px; }
+  .eyebrow {
+    margin: 0; font-size: 12px; letter-spacing: 0.24em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 12px 0 0; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(48px, 7vw, 84px); line-height: 1.08;
+    letter-spacing: 0.16em; color: var(--gold-bright);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  }
+  .hero-sub {
+    margin: 8px 0 0; font-family: var(--serif); font-size: clamp(17px, 2.2vw, 22px);
+    letter-spacing: 0.3em; color: var(--gold);
+  }
+  .hero-line {
+    margin: 22px 0 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.85;
+    color: #eef2f5; max-width: 34em;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .hero-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); max-width: 46em; }
+  .hero-note a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none;
+    margin: 18px 0 0; padding: 0; font-size: 12px; letter-spacing: 0.06em; color: var(--muted);
+  }
+  .hero-meta li { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta li::before { content: ""; width: 4px; height: 4px; background: var(--gold-dim); transform: rotate(45deg); }
+  .hero-media-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    margin-top: 22px; font-size: 11.5px; letter-spacing: 0.06em; color: var(--faint);
+  }
+  .motion-btn {
+    min-height: 44px; padding: 0 12px; border: 1px solid var(--line);
+    border-radius: 3px; background: rgba(6, 8, 14, 0.55); color: var(--muted);
+    font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.08em; cursor: pointer;
+  }
+  .motion-btn:hover { color: var(--gold); border-color: var(--line-strong); }
+
+  /* ---------- 通用区块 ---------- */
+  .section-pad { padding: 76px 0; }
+  .kicker {
+    margin: 0 0 8px; font-size: 11.5px; letter-spacing: 0.26em;
+    color: var(--gold-dim); text-transform: uppercase;
+  }
+  h2 {
+    margin: 0; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; letter-spacing: 0.06em;
+    color: var(--gold-bright);
+  }
+  .lead { margin: 14px 0 0; color: var(--muted); font-size: 15.5px; max-width: 48em; }
+  .source { margin: 0; font-size: 12px; line-height: 1.7; color: var(--faint); max-width: 34em; }
+
+  /* ---------- 三卖点 ---------- */
+  .pillars { background: linear-gradient(180deg, rgba(10, 14, 21, 0.4), rgba(6, 8, 14, 0)); }
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .pillar {
+    position: relative; padding: 24px 22px 22px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  }
+  .pillar-index {
+    display: inline-block; font-family: var(--serif); font-size: 12px;
+    letter-spacing: 0.18em; color: var(--gold-dim); border: 1px solid var(--line);
+    padding: 2px 8px; border-radius: 2px;
+  }
+  .pillar h3 {
+    margin: 14px 0 0; font-family: var(--serif); font-size: 21px; line-height: 1.4;
+    letter-spacing: 0.04em; color: var(--gold-bright);
+  }
+  .pillar p { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+  .pillar ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .pillar li { position: relative; padding-left: 14px; font-size: 13.5px; color: var(--text); }
+  .pillar li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 1px; background: var(--gold-dim); }
+
+  /* ---------- 内容体量 ---------- */
+  .numbers {
+    border-block: 1px solid var(--line);
+    background: rgba(8, 11, 17, 0.66);
+    padding: 46px 0;
+  }
+  .numbers-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px; margin-top: 22px;
+  }
+  .stat {
+    padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 3px;
+    background: rgba(12, 17, 24, 0.56);
+  }
+  .stat b {
+    display: block; font-family: var(--serif); font-size: 27px; line-height: 1.2;
+    color: var(--gold-bright); letter-spacing: 0.02em;
+  }
+  .stat span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- 画廊 ---------- */
+  .gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px; margin-top: 26px;
+  }
+  .shot { margin: 0; }
+  .shot-frame {
+    border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+    background: #05070b; aspect-ratio: 16 / 9;
+  }
+  .shot-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .shot figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .shot figcaption b { color: var(--text); font-weight: 600; }
+
+  /* ---------- 移动端实拍 ---------- */
+  .mobile-proof {
+    display: flex; align-items: flex-start; gap: 26px; flex-wrap: wrap;
+    margin-top: 30px; padding: 22px; border: 1px solid var(--line);
+    border-radius: 4px; background: var(--panel);
+  }
+  .phone-row { display: flex; gap: 14px; flex: none; }
+  .phone-frame {
+    width: 168px; border: 1px solid var(--line-strong); border-radius: 10px;
+    overflow: hidden; background: #05070b;
+  }
+  .phone-frame img { width: 100%; height: auto; }
+  .mobile-copy { flex: 1 1 300px; min-width: 0; }
+  .mobile-copy h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 19px; color: var(--gold-bright); }
+  .mobile-copy p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- 玩法 3 步 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; counter-reset: step; }
+  .step {
+    padding: 22px 20px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--panel); position: relative;
+  }
+  .step-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong);
+    font-family: var(--serif); font-size: 13px; color: var(--gold);
+  }
+  .step h3 { margin: 12px 0 0; font-family: var(--serif); font-size: 18px; color: var(--gold-bright); }
+  .step p { margin: 9px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- 分享卡 ---------- */
+  .share-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; max-width: 720px; }
+  .share-grid figure { margin: 0; }
+  .share-grid img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  .share-grid figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ---------- 试玩 CTA ---------- */
+  .cta-panel {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px;
+    padding: 30px 28px; border: 1px solid var(--line-strong); border-radius: 4px;
+    background:
+      radial-gradient(520px 220px at 88% 0%, rgba(107, 154, 162, 0.14), transparent 65%),
+      rgba(12, 17, 24, 0.86);
+  }
+  .cta-panel h2 { margin-top: 4px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .cta-note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .cta-note a { color: var(--gold); }
+  .status-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .status-list li { font-size: 13px; color: var(--muted); padding-left: 14px; position: relative; }
+  .status-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 1px; background: var(--gold-dim); }
+  .status-list b { color: var(--text); font-weight: 600; }
+  .status-side h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; color: var(--gold-bright); }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { margin-top: 24px; border-top: 1px solid var(--line); }
+  details.faq {
+    border-bottom: 1px solid var(--line); padding: 16px 0;
+  }
+  details.faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; list-style: none; font-family: var(--serif);
+    font-size: 17px; color: var(--text); min-height: 44px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+"; flex: none; width: 24px; text-align: center;
+    color: var(--gold); font-family: var(--sans); font-size: 18px; line-height: 1;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq .faq-body { padding: 8px 0 4px; font-size: 13.8px; color: var(--muted); }
+  details.faq .faq-body p { margin: 0 0 8px; }
+  details.faq .faq-body p:last-child { margin-bottom: 0; }
+  details.faq .faq-body ul { margin: 8px 0 0; padding-left: 18px; }
+  details.faq .faq-body li { margin: 4px 0; }
+  details.faq .faq-body b { color: var(--text); }
+  .faq-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .faq-table th, .faq-table td { text-align: left; padding: 7px 10px; border: 1px solid var(--line); vertical-align: top; }
+  .faq-table th { color: var(--gold); font-weight: 600; background: rgba(232, 201, 138, 0.05); }
+  .status-flag {
+    display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 2px;
+    border: 1px solid rgba(217, 139, 122, 0.45); color: var(--danger);
+    font-size: 11px; letter-spacing: 0.05em; vertical-align: 1px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .site-foot { border-top: 1px solid var(--line); background: #05070b; padding: 56px 0 34px; }
+  .foot-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .foot-brandline { margin: 0; font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; color: var(--gold-dim); }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; margin-top: 26px; }
+  .foot-col h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 15.5px; color: var(--gold); }
+  .foot-col p { margin: 0 0 8px; font-size: 12.8px; color: var(--muted); }
+  .foot-col ul { margin: 0; padding-left: 17px; font-size: 12.8px; color: var(--muted); }
+  .foot-col li { margin: 4px 0; }
+  .foot-col b { color: var(--text); font-weight: 600; }
+  .foot-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .version-block p { margin: 0 0 5px; font-size: 12.5px; color: var(--muted); }
+  .version-block code { color: var(--gold-dim); }
+  .age-line { color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .foot-bottom {
+    display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--faint);
+  }
+  .foot-bottom p { margin: 0; max-width: 66em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .hero-video { display: none; }
+    .hero-fallback { display: block; }
+    .motion-btn { display: none; }
+  }
+
+  @media (max-width: 980px) {
+    .pillar-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cta-panel { grid-template-columns: minmax(0, 1fr); }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .hero-inner { padding: 54px 0 46px; }
+    .section-pad { padding: 52px 0; }
+    .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    .foot-side { grid-template-columns: minmax(0, 1fr); }
+    .wrap { width: min(var(--wrap), calc(100% - 32px)); }
+  }
+
+  @media (max-width: 520px) {
+    .brand span { display: none; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .phone-frame { width: 132px; }
+    .mobile-proof { padding: 16px; }
+    .cta-panel { padding: 22px 18px; }
+    .share-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .share-grid figcaption { font-size: 10.5px; }
+    .stat-grid { gap: 10px; }
+    .stat b { font-size: 23px; }
+    .faq-table th, .faq-table td { padding: 6px 7px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="灵墟 · 回到顶部">
+      <strong>灵墟</strong>
+      <span>一世的账本</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#pillars">三卖点</a></li>
+      <li><a href="#gallery">截图 8 张</a></li>
+      <li><a href="#how">玩法 3 步</a></li>
+      <li><a href="#play">试玩</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#disclosure">披露</a></li>
+    </ul>
+    <span class="nav-age">12+ 适龄提示</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 首屏：静音循环 + 一句话钩子 + CTA -->
+  <section class="hero" id="top" aria-label="首屏">
+    <video class="hero-video" id="hero-video" poster="img/keyart-title-16x9.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+      <source src="media/landing-loop-1080p.mp4" type="video/mp4">
+    </video>
+    <img class="hero-fallback" src="img/keyart-title-16x9.webp" alt="水墨山门与云海主视觉" width="1920" height="1080">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">修仙人生叙事 RPG · 单机 · 离线 · 简体中文 · 12+</p>
+        <h1>灵墟</h1>
+        <p class="hero-sub">一世的账本</p>
+        <p class="hero-line">十六岁上山，一年只够做一件事；欠下的账写在命簿上，到期会带着旧物找上门。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://xiuxian1-a10.pages.dev/" target="_blank" rel="noopener noreferrer">打开网页试玩 · 1.0-rc</a>
+          <a class="btn btn-ghost" href="#gallery">看 8 张实机截图</a>
+        </div>
+        <p class="hero-note">当前可在线试玩 1.0-rc 网页版。试玩包 <code>lingxu-1.0-rc-playable.zip</code> 尚未发布（W7-F5 制作中）；Steam 商店页与愿望单入口未上线，本页不放虚构链接。</p>
+        <ul class="hero-meta" aria-label="游戏要点">
+          <li>717 张事件卡</li>
+          <li>322,508 中文字（约 32 万）</li>
+          <li>12 类终局</li>
+          <li>无账号 · 无联机 · 无内购 · 无广告 · 无遥测</li>
+          <li>存档只留本机</li>
+        </ul>
+        <div class="hero-media-bar">
+          <span>首屏为 15–20 秒静音循环：1.0-rc 实机画面静帧剪辑（2026-12-19 线上实拍，非录屏）；F1 预告片到位后可替换。</span>
+          <button class="motion-btn" id="motion-toggle" type="button" aria-pressed="false">暂停动效</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三卖点 -->
+  <section class="section-pad pillars" id="pillars">
+    <div class="wrap">
+      <p class="kicker">三卖点</p>
+      <h2>账本、寿元、下一世</h2>
+      <p class="lead">下面三件事决定了这一世怎么过，也决定了账上留下什么。</p>
+      <div class="pillar-grid">
+        <article class="pillar">
+          <span class="pillar-index">01</span>
+          <h3>欠下的账，记着年份</h3>
+          <p>借出去的三块灵石、陈执事炉边那碗药、裴七的一枚旧铜钱，都会在因果账上写明欠谁、多少、哪年到期。</p>
+          <ul>
+            <li>到期变成回响卡，带着当年的物件和原话找上门</li>
+            <li>可以了结、以物抵、缓几年或推掉；普通账还能转、托人代还、以命抵、背业清账</li>
+            <li>推掉扣问心；问心直接算进渡劫率</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="pillar-index">02</span>
+          <h3>一年一格，寿元是成本</h3>
+          <p>静修、游历、访友、营生、探秘境、休养共用一份寿元；炼丹从炉次里扣，制符要消耗符料，访友只涨亲疏。</p>
+          <ul>
+            <li>试炼斗法 3 回合，每回合 2 选 1（攻 / 守 / 术），敌方意图明示</li>
+            <li>炼丹看火候条停绿区；制符一笔画；每世开炉上限 16 炉</li>
+            <li>破境三选一：稳破 80% / 以药助 / 强行；失败不清空进度</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="pillar-index">03</span>
+          <h3>大限之后，进下一世</h3>
+          <p>渡劫成或不成，都会进大限页：写这一世停在第几章、账上还剩几笔、判词是什么。</p>
+          <ul>
+            <li>12 类终局；下一世换一种活法，图鉴、残念与旧物跟着走</li>
+            <li>后山五景 20 处观景点；云游御剑三段路、6 处见闻；12 人立绘、40 枚图标</li>
+            <li>结局页可生成本机分享卡（碑帖 / 命簿 / 山门三版式），不上传存档</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 内容体量（R-18-08 口径） -->
+  <section class="numbers" id="numbers" aria-label="内容体量">
+    <div class="wrap">
+      <div class="numbers-head">
+        <div>
+          <p class="kicker">内容体量（R-18-08 口径）</p>
+          <h2>717 张事件卡，322,508 中文字</h2>
+        </div>
+        <p class="source">数字来源：R-18-08（2026-12-18 签字）+ E1 新增 30 张高光事件（合计 717）；截图来源：1.0-rc 线上实拍（W7-F2，2026-12-19）；基线 lingxu/integration@d769fbb。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>717</b><span>事件卡（含 30 张高光事件）</span></div>
+        <div class="stat"><b>265</b><span>心事</span></div>
+        <div class="stat"><b>44</b><span>人物（人物栏 27 / NPCS 11）</span></div>
+        <div class="stat"><b>42 + 46</b><span>账本开头 42 张 + 回响链 46 条</span></div>
+        <div class="stat"><b>54</b><span>主线节点（4 章）</span></div>
+        <div class="stat"><b>244 · 190</b><span>图鉴 244 项（去重 190 项）</span></div>
+        <div class="stat"><b>322,508</b><span>中文字（<code>src/data_*.js</code>，约 32 万字）</span></div>
+        <div class="stat"><b>12</b><span>类终局</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 截图画廊 8 张 -->
+  <section class="section-pad" id="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <p class="kicker">实机画面</p>
+          <h2>截图画廊 8 张</h2>
+          <p class="lead">1920×1080，1.0-rc 线上实拍；由 W7-F2 采集，无调试层、无合成界面。</p>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s03-event-1920x1080.png" alt="事件卡炉边那碗药与四个选项" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>选择落账 · 炉边那碗药</b>：选项写明「欠一碗药钱」「摸出灵石付了 −3 灵石」「说不必，我自己熬」「顺路捎一程 −1 年 · 灵石 +12」。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s02-map-1920x1080.png" alt="舆图与六种年度行动底栏" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>一年一格 · 舆图</b>：宗门广场、藏经阁、炼丹房、剑冢、渡劫台、符山、阵眼、洞府、后山秘境、迷雾森林；底栏为六种年度行动。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s05-echo-1920x1080.png" alt="到期回响事件卡裴七的一枚旧铜钱" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>到期回响 · 裴七的一枚旧铜钱</b>：账上的年份到了，旧物与旧话被翻出来重新问一遍。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s04-ledger-1920x1080.png" alt="因果账面板与处置选项" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>因果账 · 可处置</b>：欠谁、多少、哪年到期逐笔列出，可了结、以物抵、缓几年、推掉，也能转、托人代还、以命抵、背业清账。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s14-trib-1920x1080.png" alt="渡劫三问面板" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>渡劫三问</b>：你怕死吗、你悔过吗、你还修吗；问题引用这一世写下过的年份和原话。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s06-fate-1920x1080.png" alt="开局命格三选一翻牌界面" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>开局命格 · 三选一</b>：命 / 运 / 劫三张牌翻面，每张一句白话解释；可跳过，之后在命簿回看。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s07-duel-1920x1080.png" alt="试炼斗法三回合界面" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>试炼斗法</b>：3 回合，每回合 2 选 1（攻 / 守 / 术），敌方意图明示；失败不清空进度。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="img/w7f2-s08-craft-1920x1080.png" alt="丹道制符面板与四档火候" width="1920" height="1080" loading="lazy">
+          </div>
+          <figcaption><b>丹道制符</b>：文火 / 武火 / 猛火 / 三煨四档火候；成功率、品质、耗时与失败代价写在同一屏。</figcaption>
+        </figure>
+      </div>
+
+      <div class="mobile-proof" aria-label="移动端实拍">
+        <div class="phone-row">
+          <div class="phone-frame">
+            <img src="img/w7f2-s03-event-390x844.png" alt="390 宽移动端事件卡实拍" width="390" height="844" loading="lazy">
+          </div>
+          <div class="phone-frame">
+            <img src="img/w7f2-s14-trib-390x844.png" alt="390 宽移动端渡劫三问实拍" width="390" height="844" loading="lazy">
+          </div>
+        </div>
+        <div class="mobile-copy">
+          <h3>390×844 移动端</h3>
+          <p>事件卡与渡劫三问在 390 宽下无横向滚动，选项与正文一屏可读；触控目标不小于 44px。桌面键鼠是主操作方式，移动端为适配支持；本页同样按 390 宽排版验收。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 玩法 3 步 -->
+  <section class="section-pad" id="how">
+    <div class="wrap">
+      <p class="kicker">玩法 3 步</p>
+      <h2>从上山到下一世</h2>
+      <div class="steps">
+        <article class="step">
+          <span class="step-no">1</span>
+          <h3>测灵根，翻命格</h3>
+          <p>十六岁上山测灵根；三张命格牌（命 / 运 / 劫）翻面，每张一句白话解释。十秒内选一张，也可以跳过，之后在命簿里回看。</p>
+        </article>
+        <article class="step">
+          <span class="step-no">2</span>
+          <h3>每年选一件事，落一笔账</h3>
+          <p>在舆图上选去处或闭关，耗掉一年。事件卡 2–3 选 1，每项写清耗时、所得与风险；欠账记下对象、数目和到期年份。斗法、炼丹、制符、破境都在这一年里完成。</p>
+        </article>
+        <article class="step">
+          <span class="step-no">3</span>
+          <h3>渡劫三问，结算大限</h3>
+          <p>雷按账本与旧话问三句：你怕死吗、你悔过吗、你还修吗；回答改渡劫率与大限判词。成或不成都会进大限页，这一世收进命簿，下一世带着图鉴、残念与旧物重来。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:34px">
+        <p class="kicker">结局分享卡（W7-F4）</p>
+        <p class="lead" style="margin-top:6px">结局页与大限页可生成分享卡：碑帖 / 命簿 / 山门三版式，由本机 Canvas 绘制，只在本机下载，不上传存档或个人信息。</p>
+        <div class="share-grid">
+          <figure>
+            <img src="img/sample-01-stele-1080x1350.png" alt="第 3 世结局碑分享卡样本" width="1080" height="1350" loading="lazy">
+            <figcaption>碑帖版式 · 样本（第 3 世 / 结局「碑」）</figcaption>
+          </figure>
+          <figure>
+            <img src="img/sample-02-stele-1080x1350.png" alt="第 7 世结局雷分享卡样本" width="1080" height="1350" loading="lazy">
+            <figcaption>碑帖版式 · 样本（第 7 世 / 结局「雷」）</figcaption>
+          </figure>
+          <figure>
+            <img src="img/sample-03-stele-1080x1350.png" alt="第 12 世结局传分享卡样本" width="1080" height="1350" loading="lazy">
+            <figcaption>碑帖版式 · 样本（第 12 世 / 结局「传」）</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 试玩 CTA -->
+  <section class="section-pad" id="play" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <p class="kicker">试玩 CTA</p>
+          <h2>现在可玩：网页版 1.0-rc</h2>
+          <p class="lead">不用注册，打开即玩；进度只存在本机浏览器。试玩包压缩包还在制作中，Steam 页未上线。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://xiuxian1-a10.pages.dev/" target="_blank" rel="noopener noreferrer">打开网页试玩 · 1.0-rc</a>
+            <a class="btn btn-ghost" href="/">同站游戏首页（/）</a>
+            <button class="btn btn-ghost" type="button" disabled>Steam 愿望单 <span class="btn-tag">未上线</span></button>
+          </div>
+          <p class="cta-note">试玩包 <code>lingxu-1.0-rc-playable.zip</code> 尚未发布（W7-F5 制作中）；本页不提供虚构下载地址。真人试玩 <b>0/5</b>，尚无 5 位真人的原始记录。</p>
+        </div>
+        <div class="status-side">
+          <h3>版本与状态</h3>
+          <ul class="status-list">
+            <li><b>1.0-rc 候选</b>：线上网页版已可玩（entry <code>index-zR0I_6LY.js</code>，scenes.js sha1 <code>d3b60f4370…</code>）。</li>
+            <li><b>单机 · 离线 · 简体中文 · 12+</b>：无账号、无联机、无内购、无广告、无遥测。</li>
+            <li><b>授权未清完</b>：W7 新增 88 条 BLOCKED；真人试玩 0/5；AI 披露与授权细节见 FAQ。</li>
+            <li><b>价格 / 发售日 / 主体 / 发行商</b>：均待 lead 定，本页不写发行商关系。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-pad" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2>时长 / 结局 / AI / 授权 / 配置</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>单世时长？</summary>
+          <div class="faq-body">
+            <p>40 世模拟中位 <b>117 张事件卡</b>；纯读对外用<b>实读口径约 64 分钟</b>（同时披露 raw 59 分钟），含决策实读约 <b>79 分钟</b>（raw 74 分钟）。</p>
+            <p>这些是 40 世模拟数据（R-18-08），不是真人试玩统计；真人试玩当前 <b>0/5</b>。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>有多少结局？现在都能走到吗？</summary>
+          <div class="faq-body">
+            <p>12 类终局：<b>碑 / 还 / 推 / 回 / 无名 / 雷 / 出 / 账 / 井 / 灯 / 魔 / 传</b>。大限页写这一世停在哪一章、账上还剩几笔没清，并给出判词；结局页可生成本机分享卡。</p>
+            <p>1.0-rc 已知覆盖事实（R-18-08）：<b>280 世（7 seed）11/12 +「出」定向测试 PASS</b>；<b>1.0 正式版必须 12/12</b>（W7-E2 修复中）。本页不把 11/12 写成 12/12。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>AI 生成内容怎么披露？</summary>
+          <div class="faq-body">
+            <p>本作在开发中使用生成式 AI 工具，<b>全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型</b>：</p>
+            <ul>
+              <li><b>文本</b>：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。</li>
+              <li><b>图像</b>：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。</li>
+              <li><b>音频</b>：背景音乐与部分环境音为 AI / 程序化生成或素材处理；开场旁白为语音合成（TTS），不含真人配音，也不含对真人声音的克隆。</li>
+              <li><b>视频</b>：开场动画为 AI 生成视频，经剪辑与画幅处理。</li>
+              <li><b>3D</b>：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。</li>
+            </ul>
+            <p>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘同属预生成 AI 图像，平台条款与生成记录尚未归档，L-02 标 <b>BLOCKED</b>。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>素材授权都清完了吗？</summary>
+          <div class="faq-body">
+            <p><b>没有全部清完，不宣称全部素材已获商用授权，也不写 BGM 已清权。</b></p>
+            <ul>
+              <li>基线 L-02：包内素材 <b>130 条 CLEAR</b>。</li>
+              <li>W7 新增：<b>88 条 BLOCKED</b>（B1 主视觉 12 + B2 高光事件插画 60 + B3 立绘与表情 16）；合入后包内台账为 218 条（130 CLEAR + 88 BLOCKED）。</li>
+              <li>W6-15 发布树台账另有 <b>247 条 BLOCKED</b>（发布树 efbdd46 历史口径，含 11 个 P0 音频文件），仍需 lead 处置。</li>
+              <li>W7 的 88 条 BLOCKED 在 Steam AI 披露回执（G-04）与法务签收前保持 BLOCKED。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>配置要求是什么？</summary>
+          <div class="faq-body">
+            <p>桌面端需求为<b>暂定值</b>，待 K-02 桌面壳实测回填：</p>
+            <table class="faq-table">
+              <thead><tr><th>项目</th><th>最低</th><th>推荐</th></tr></thead>
+              <tbody>
+                <tr><td>操作系统</td><td>Windows 10 64 位</td><td>Windows 11 64 位</td></tr>
+                <tr><td>处理器</td><td>双核 2.0 GHz</td><td>四核 2.5 GHz 以上</td></tr>
+                <tr><td>内存</td><td>4 GB</td><td>8 GB</td></tr>
+                <tr><td>显卡</td><td>支持 WebGL2 的集成显卡</td><td>独显或较新集显（后山 3D 场景更稳）</td></tr>
+                <tr><td>存储</td><td>2 GB 可用空间（暂定）</td><td>2 GB（建议 SSD）</td></tr>
+                <tr><td>其他</td><td>键盘鼠标；支持 16:9</td><td>1920×1080 及以上</td></tr>
+              </tbody>
+            </table>
+            <p>网页版可在桌面浏览器直接运行；390 宽移动端已做适配，但不是主操作方式，不做多语言承诺。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>有人试玩过吗？数据是真的吗？</summary>
+          <div class="faq-body">
+            <p><span class="status-flag">BLOCKED</span><b>真人试玩 0/5</b>：P-21 主持包与反馈表已就绪，但尚未收到 5 位真人的原始记录。</p>
+            <p>本页不编造玩家反馈、推荐率、NPS 或试玩时长；真人试玩完成前，不写「已验证好玩」。此项仍是 1.0-rc Gate 第 8 项的阻断点。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="disclosure">
+  <div class="wrap">
+    <div class="foot-title">
+      <div>
+        <p class="kicker">合规与披露</p>
+        <h2>AI 预生成披露、授权与发布状态</h2>
+      </div>
+      <p class="foot-brandline">灵墟 · 一世的账本</p>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h3>AI 生成内容披露（预生成）</h3>
+        <p>本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。</p>
+        <ul>
+          <li>文本：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。</li>
+          <li>图像：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。</li>
+          <li>音频：背景音乐与部分环境音为 AI / 程序化生成或素材处理；开场旁白为语音合成（TTS），不含真人配音，也不含对真人声音的克隆。</li>
+          <li>视频：开场动画为 AI 生成视频，经剪辑与画幅处理。</li>
+          <li>3D：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。</li>
+          <li>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。</li>
+        </ul>
+        <p style="margin-top:10px">W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘为预生成 AI 图像，平台条款与生成记录未归档，L-02 标 <b>BLOCKED</b>；Steam AI 披露回执（G-04）待补。</p>
+      </div>
+
+      <div class="foot-side">
+        <div class="foot-col">
+          <h3>素材与授权</h3>
+          <ul>
+            <li><b>基线 L-02</b>：130 条 CLEAR。</li>
+            <li><b>W7 新增</b>：88 条 BLOCKED（B1 12 + B2 60 + B3 16）；发布树台账另有 247 条 BLOCKED（历史口径）。</li>
+            <li><b>结论</b>：不宣称全部素材已获商用授权，不写 BGM 已清权；待 AI 披露回执与法务签收。</li>
+            <li><b>本页</b>：静态页面，图片与视频均为本地文件，不加载第三方字体、图床或统计脚本。</li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>适龄提示</h3>
+          <p>本作含打斗、生死与旧伤情节，建议 12 周岁以上玩家游玩。<span class="age-line">12+</span></p>
+          <h3>版本与构建</h3>
+          <div class="version-block">
+            <p>版本：<b>1.0-rc 候选</b>（编号待 lead 统一；基线 <code>lingxu/integration@d769fbb</code>）</p>
+            <p>截图：1.0-rc 线上实拍（W7-F2，2026-12-19；entry <code>index-zR0I_6LY.js</code>，scenes.js sha1 <code>d3b60f4370…</code>）</p>
+            <p>首屏循环：15–20 秒静音静帧剪辑（<code>media/landing-loop-1080p.mp4</code>，无音轨）；F1 预告片到位后替换</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2026 灵墟项目组 · 单机 · 离线 · 简体中文 · 12+</p>
+      <p>本页为发行前展示稿，未上 Steam；价格、折扣、发售日、上线地区、运营主体、发行商与联系邮箱均为「待 lead 定」，未公布任何发行商或平台合作关系。真人试玩 0/5；W7 新增素材 88 条 BLOCKED。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var video = document.getElementById('hero-video');
+  var btn = document.getElementById('motion-toggle');
+  if (!video || !btn) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync() {
+    var paused = video.paused;
+    btn.textContent = paused ? '播放动效' : '暂停动效';
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  }
+  if (reduce) {
+    video.pause();
+    video.removeAttribute('autoplay');
+  }
+  btn.addEventListener('click', function () {
+    if (video.paused) {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } else {
+      video.pause();
+    }
+    setTimeout(sync, 0);
+  });
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('loadeddata', sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>
