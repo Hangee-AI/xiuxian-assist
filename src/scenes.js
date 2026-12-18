@@ -1,3 +1,6 @@
+/* W7-C4（2026-12-18）：音画与无障碍兜底——renderScene / fogTo 在 reduceMotion 下直接换画面不等过场；
+ * 设置文案补「减少动效时音效压低 60%」「移动端最高 70%」；音频解锁/合成回退仍由 audio.js/bgm.js 承担。
+ * 未改路由、存档 key、数值与 C1/C2/C3 音频文件。 */
 /* ============================================================================
  * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
  * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
@@ -2786,8 +2789,10 @@ function renderScene(id, quiet = false) {
   }
   pushTarget = 0;
   pushZ = 0;
-  stage.classList.add('fading');
-  setTimeout(() => {
+  /* W7-C4：减少动效时不过场——不挂 .fading、不等 260ms，直接换好这一屏。 */
+  const sceneMotionOff = motionReduced();
+  if (!sceneMotionOff) stage.classList.add('fading');
+  const swapScene = () => {
     const tint = ageTint();
     bg.style.filter = tint.filter;
     if (tint.band !== lastAgeBand) {
@@ -2863,7 +2868,9 @@ function renderScene(id, quiet = false) {
         toast(SCENE_INTRO[id]);
       }
     }
-  }, 260);
+  };
+  if (sceneMotionOff) swapScene();
+  else setTimeout(swapScene, 260);
 }
 
 /* H-03W：场景背景异步换图。占位渐变立刻可见，图好了再淡入；
@@ -3252,15 +3259,23 @@ function fogTo(targetId, tip, skipEvent) {
   fogEl.classList.add('in');
   if (tip) toastText(tip);
   // 减少动效：过场不演，换图这一步本身照走（不然会卡在原地）
-  const hold = motionReduced() ? 40 : 900;
-  const fade = motionReduced() ? 20 : 420;
-  setTimeout(() => {
+  const reducedGo = motionReduced();
+  const hold = reducedGo ? 0 : 900;
+  const fade = reducedGo ? 0 : 420;
+  const swapFog = () => {
     renderScene(targetId);
-    setTimeout(() => {
+    if (reducedGo) {
       fogEl.classList.remove('in');
       fogBusy = false;
-    }, fade);
-  }, hold);
+    } else {
+      setTimeout(() => {
+        fogEl.classList.remove('in');
+        fogBusy = false;
+      }, fade);
+    }
+  };
+  if (reducedGo) swapFog();
+  else setTimeout(swapFog, hold);
 }
 function toastText(msg) {
   promptEl.textContent = msg;
@@ -10208,7 +10223,7 @@ function panelArchive(tab) {
     </div><button class="btn ghost" data-bgmpick="1">换一首</button></div>`;
   const soundHtml = `
     <div class="craft-row"><div>
-      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；点一下换一档</span>
+      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；移动端最高限幅 70%（安全音量）</span>
     </div><button class="btn ghost" data-volume="volume">调总音量</button></div>
     <div class="craft-row"><div>
       <b>音乐音量 · ${st.musicVolume}%</b><span>日常曲、战斗曲与结束语</span>
@@ -10242,7 +10257,7 @@ function panelArchive(tab) {
       <b>高对比度 · ${st.highContrast ? '开' : '关'}</b><span>正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局</span>
     </div><button class="btn ${st.highContrast ? 'gold' : 'ghost'}" data-contrast-toggle="1">${st.highContrast ? '开' : '关'}</button></div>`;
   const motionHtml = `<div class="craft-row"><div>
-      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
+      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉，仅留换图本身；音效同时压低到 60%</span>
     </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
   const flashHtml = `<div class="craft-row"><div>
       <b>破境闪白 · ${st.flash === false ? '关' : '开'}</b><span>关掉后破境演出不再闪白；减少动效 / 低画质也会自动跳过闪白</span>

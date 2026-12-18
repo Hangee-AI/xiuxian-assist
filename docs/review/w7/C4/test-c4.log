@@ -1,0 +1,41 @@
+PASS A1 手势前 audio.js 未解锁且未建 AudioContext · unlocked=False ctx=none
+PASS A2 手势前 bgm 未建 AudioContext 且无输出 · ctx=none rms=0
+PASS A3 首次手势后 audio.js 解锁并 running · ctx=running
+PASS A4 首次手势后 bgm 起播并出声（loop） · track=main rms=0.0861
+PASS A5 SFX 文件加载并出声 · loaded=18 peak=0.674
+PASS A6 常规过场/停顿计时对照（非 reduceMotion） · render=286ms fog=1333.6ms moment=621ms
+PASS A7 桌面场景无 JS 异常 · pageErrors=0 console=0
+PASS B1 移动端手势前未解锁 · unlocked=False
+PASS B2 移动端首次触摸解锁并出声 · track=main rms=0.009
+PASS B3 移动端识别与安全限幅 0.7 · mobile=True safeScale=0.7
+PASS B4 同设置下移动端 BGM 电平约为桌面 0.7 倍 · level des=0.85 mob=0.595 ratio=0.7
+PASS B5 同设置下移动端 SFX 峰值明显低于桌面 · peak des=0.674 mob=0.486 ratio=0.721
+PASS B6 390×844 设置面板无横向溢出 · scrollW=390 innerW=390
+PASS B7 移动端场景无 JS 异常 · pageErrors=0 console=0
+PASS C1 html[data-motion=reduce] 已应用 · htmlMotion=reduce
+PASS C2 CSS 动画/过渡压到 1ms、#stage::after 隐藏 · bgT=0.001s fogT=0.001s spotA=0.001s stageAfter=none
+PASS C3 renderScene 在 reduceMotion 下同步换画面（无 260ms 过场） · sync=True ms=29.7 normal=286ms
+PASS C4 fogTo 在 reduceMotion 下无过场（≤60ms 完成） · ms=12 normal=1333.6ms
+PASS C5 showMoment 在 reduceMotion 下不留停顿/演出层 · ms=0.1 hasEl=False normal=621ms
+PASS C6 reduceMotion 下音效缩放 0.6 · motionScale=0.6 outputScale=0.6
+PASS C7 reduceMotion 下实测 SFX 峰值低于常规 · peak des=0.674 reduced=0.417 ratio=0.619
+PASS C8 设置面板文案写明减少动效时音效压低 60%
+PASS C9 reduceMotion 场景无 JS 异常 · pageErrors=0 console=0
+PASS D1 静音即时生效（BGM masterGain→0）且写入 lingxu.audio.v1 · muted=True masterGain=0
+PASS D2 音量滑杆/档位写入原键（音乐 50 / 音效 35） · musicVolume=50 sfxVolume=35
+PASS D3 减少动效开关即时生效并写入设置 · reduceMotion=True html=reduce
+PASS D4 刷新后设置与偏好仍保留（记忆） · local={'volume': 35, 'muted': True} html=reduce
+PASS D5 刷新后静音继续生效；取消静音后 BGM 恢复出声 · mutedGain=0 unmutedGain=0.425
+PASS D6 刷新后面板显示记忆值（音乐 50% / 音效 35% / 减少动效 开 / 静音 开）
+PASS D7 音量/静音场景无 JS 异常 · pageErrors=0 console=0
+PASS E 音频缺失(404)1 SFX 文件全部失败并回退合成配方出声 · failed=18 fallbackPlays=1 peak=0.05
+PASS E 音频缺失(404)2 BGM 回退 startSynth 古琴并出声 · synthFallback=True rms=0.007 failedTracks=['main']
+PASS E 音频缺失(404)3 界面仍可操作（图鉴面板正常打开） · open=True textLen=1501
+PASS E 音频缺失(404)4 无 JS 异常（故障符合预期） · pageErrors=0 unexpectedConsole=0 expectedAudio404=19
+PASS F 解码失败(200非音频)1 SFX 文件全部失败并回退合成配方出声 · failed=18 fallbackPlays=1 peak=0.05
+PASS F 解码失败(200非音频)2 BGM 回退 startSynth 古琴并出声 · synthFallback=True rms=0.0033 failedTracks=['main']
+PASS F 解码失败(200非音频)3 界面仍可操作（图鉴面板正常打开） · open=True textLen=1501
+PASS F 解码失败(200非音频)4 无 JS 异常（故障符合预期） · pageErrors=0 unexpectedConsole=0 expectedAudio404=0
+
+SUMMARY {"pass": 38, "fail": 0, "total": 38, "ok": true}
+PASS= True

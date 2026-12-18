@@ -1,0 +1,268 @@
+{
+  "task": "L-02",
+  "generated_at": "2026-12-18T18:22:25.336Z",
+  "ledger": "docs/packaging/L-02-rights-ledger.json",
+  "scope": "public/assets/**",
+  "pass": true,
+  "counts": {
+    "package_files": 651,
+    "ledger_in_package_entries": 651,
+    "matched": 651,
+    "missing_in_package": 0,
+    "files_not_in_ledger": 0,
+    "hash_mismatches": 0,
+    "size_mismatches": 0,
+    "duplicates": 0,
+    "incomplete_entries": 0,
+    "package_bytes": 60147018
+  },
+  "consistency_rate": 1,
+  "consistency_percent": "100.00%",
+  "missing_in_package": [],
+  "files_not_in_ledger": [],
+  "hash_mismatches": [],
+  "size_mismatches": [],
+  "duplicates": [],
+  "incomplete_entries": [],
+  "record_only": {
+    "entries": [
+      {
+        "id": "bgm-bgm-1",
+        "path": "public/assets/voice/bgm/bgm-1.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-2",
+        "path": "public/assets/voice/bgm/bgm-2.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-3",
+        "path": "public/assets/voice/bgm/bgm-3.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      },
+      {
+        "id": "bgm-bgm-4",
+        "path": "public/assets/voice/bgm/bgm-4.mp3",
+        "expected_absent": true,
+        "present": false,
+        "ok": true,
+        "license": "记录为 CC BY 4.0（FMA 曲目页），但权利人自站条款要求售卖游戏购买 Standard $8 授权；口径冲突",
+        "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      }
+    ],
+    "all_absent": true,
+    "bgm_audio_files_in_package": 5,
+    "bgm_files": [
+      "public/assets/voice/bgm/bgm-backhill-01.ogg",
+      "public/assets/voice/bgm/bgm-gate-01.ogg",
+      "public/assets/voice/bgm/bgm-main-01.ogg",
+      "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "public/assets/voice/bgm/theme-title-01.ogg"
+    ],
+    "bgm_files_all_ledger_cleared": true,
+    "bgm_files_uncleared": [],
+    "src_bgm_fallback_present": true
+  },
+  "prohibited": {
+    "entries": [
+      {
+        "id": "sdxl-turbo-h04",
+        "status": "prohibited_not_in_package"
+      }
+    ],
+    "files_found": [],
+    "ok": true
+  },
+  "code_checks": {
+    "src_fonts_face_present": true,
+    "src_fonts_url_points_to_package_file": true,
+    "shijing_font_face_present": true,
+    "ofl_full_text_present": true,
+    "publish_syncs_ofl_license": true,
+    "audio_chest_file_sfx_wired": true,
+    "package_font_license_exists": true
+  },
+  "source_manifest_checks": {
+    "h03": {
+      "checked": 30,
+      "mismatch": []
+    },
+    "h04x": {
+      "checked": 8,
+      "mismatch": []
+    },
+    "h04c": {
+      "checked": 9,
+      "mismatch": [],
+      "icon_byte_equal": [
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-pill.png",
+          "master": "docs/art/gen/h04c/icon_pill.png",
+          "equal": true
+        },
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-talisman.png",
+          "master": "docs/art/gen/h04c/icon_talisman.png",
+          "equal": true
+        },
+        {
+          "public": "public/assets/npc/h04r/h04r-icon-sword.png",
+          "master": "docs/art/gen/h04c/icon_sword_intent.png",
+          "equal": true
+        }
+      ]
+    },
+    "h07": {
+      "checked": 7,
+      "mismatch": []
+    }
+  },
+  "root_assets": {
+    "gate_lite_mirror_exists": true,
+    "gate_lite_mirror_sha_matches_public": true,
+    "credits_md_exists": true
+  },
+  "clearance": {
+    "valid_values": [
+      "CLEAR",
+      "BLOCKED",
+      "REMOVED"
+    ],
+    "baseline_assets_clear": 563,
+    "record_only_removed": 4,
+    "invalid": [],
+    "ok": true
+  },
+  "third_party_licenses": {
+    "path": "THIRD_PARTY_LICENSES.txt",
+    "exists": true,
+    "bytes": 12180,
+    "sha256": "c3de4d5e2f03cc9f0e55232dd2c0298cfe362e3ca09acd0b69de7eeb268b8715",
+    "contains_three_mit": true,
+    "contains_pixelfx_mit": true,
+    "contains_noto_ofl": true,
+    "contains_vite_mit": true,
+    "contains_esbuild_mit": true,
+    "publish_sh_syncs": true,
+    "ledger_sha_matches": true,
+    "ok": true
+  },
+  "openrail_receipts": {
+    "dir": "docs/packaging/asset-receipts/openrail",
+    "openrail_m_full": true,
+    "openrail_pp_m_full": true,
+    "dreamshaper_card_license": true,
+    "lcm_card_license": true,
+    "weights_prefix_checks_all_match": true,
+    "h04r_archive_present": true,
+    "ok": true
+  },
+  "forbidden_publish_audio": {
+    "paths": [
+      "assets/voice/bgm/bgm-1.mp3",
+      "assets/voice/bgm/bgm-2.mp3",
+      "assets/voice/bgm/bgm-3.mp3",
+      "assets/voice/bgm/bgm-4.mp3",
+      "assets/voice/bgm/bgm-5.mp3",
+      "assets/voice/bgm/bgm-6.mp3",
+      "assets/voice/bgm/battle.mp3",
+      "assets/voice/bgm/ending.mp3",
+      "assets/music/tiyuan-01.mp3",
+      "assets/voice/intro-a-full.mp3",
+      "assets/voice/intro-b-full.mp3"
+    ],
+    "tree": null,
+    "found": [],
+    "ok": true
+  },
+  "publish_tree": null,
+  "w6_15": {
+    "blockers": [
+      {
+        "id": "G-01",
+        "name": "OpenRAIL 许可全文/模型卡/权重取证",
+        "status": "PASS"
+      },
+      {
+        "id": "G-02",
+        "name": "THIRD_PARTY_LICENSES.txt 随包",
+        "status": "PASS"
+      },
+      {
+        "id": "G-03",
+        "name": "H-04C 底图/提示词凭证归档",
+        "status": "PASS"
+      },
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-05",
+        "name": "SDXL-turbo 红线发布门禁",
+        "status": "PASS"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-07",
+        "name": "CC0/字体原始凭证快照归档",
+        "status": "PASS"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED"
+      }
+    ],
+    "open_blockers": [
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED"
+      }
+    ],
+    "p0_audio_files_in_publish_tree": [
+      "assets/music/tiyuan-01.mp3",
+      "assets/voice/bgm/battle.mp3",
+      "assets/voice/bgm/bgm-1.mp3",
+      "assets/voice/bgm/bgm-2.mp3",
+      "assets/voice/bgm/bgm-3.mp3",
+      "assets/voice/bgm/bgm-4.mp3",
+      "assets/voice/bgm/bgm-5.mp3",
+      "assets/voice/bgm/bgm-6.mp3",
+      "assets/voice/bgm/ending.mp3",
+      "assets/voice/intro-a-full.mp3",
+      "assets/voice/intro-b-full.mp3"
+    ],
+    "steam_ai_disclosure_status": "BLOCKED",
+    "compliance_pass": false
+  }
+}

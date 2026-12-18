@@ -1,3 +1,6 @@
+/* W7-C4（2026-12-18）：无障碍兜底——首次手势解锁沿用既有 arm；reduceMotion 时音效压低到 60%，
+ * 移动端输出上限 70%（安全音量）；文件缺失/解码失败全部回退 SOUND 合成并计数；诊断口补 unlocked/
+ * motionScale/safeScale/fallbackPlays。未改路由、存档 key、音量总线与 C1/C2/C3 音频文件。 */
 /* W7-C3（2026-12-18）：新增 24 条文件型关键音效映射（FILE_SFX，统一 −16 LUFS），
  * 预载/解码失败/未加载完自动回退既有 SOUND 合成配方；新增 brush_write / ledger_settle /
  * echo / sword_ring / ending_bell / talk_tick / codex_open 回退配方与 __lxAudioDebug 诊断口。 */
@@ -14,7 +17,7 @@
  *   - 金属与钟声走一条轻混响，空间感一致。
  */
 
-import { audioLevels, createAudioBus } from './audio-bus.js';
+import { audioLevels, createAudioBus, subscribeAudioSettings } from './audio-bus.js';
 
 let ctx = null;
 let bus = null;
@@ -23,8 +26,47 @@ let revBus = null;
 let sfxAnalyser = null;
 let noiseBuf = null;
 let lastAt = 0;
+let bedUnsub = null;
 /* H-06：首载不建 AudioContext；只有真实手势（或显式 initAudio）之后才放行。 */
 let gestureSeen = false;
+
+/* W7-C4：减少动效时音效压低；移动端（粗指针/触屏）限制最大输出，避免耳机与扬声器过响。 */
+const MOTION_SFX_SCALE = 0.6;
+const MOBILE_SAFE_SCALE = 0.7;
+
+function motionReducedNow() {
+  try {
+    if (typeof document !== 'undefined' && document.documentElement
+      && document.documentElement.dataset.motion === 'reduce') return true;
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch { return false; }
+}
+
+function mobileAudioDevice() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(pointer: coarse)').matches) return true;
+    if (typeof navigator !== 'undefined' && Number(navigator.maxTouchPoints) > 0) return true;
+  } catch { /* 忽略环境差异 */ }
+  return false;
+}
+
+function sfxOutputScale() {
+  return (motionReducedNow() ? MOTION_SFX_SCALE : 1) * (mobileAudioDevice() ? MOBILE_SAFE_SCALE : 1);
+}
+
+export function audioAccessibility() {
+  const motion = motionReducedNow();
+  const mobile = mobileAudioDevice();
+  return {
+    motionReduced: motion,
+    mobile,
+    motionScale: motion ? MOTION_SFX_SCALE : 1,
+    safeScale: mobile ? MOBILE_SAFE_SCALE : 1,
+    outputScale: (motion ? MOTION_SFX_SCALE : 1) * (mobile ? MOBILE_SAFE_SCALE : 1),
+  };
+}
 
 function makeNoise(c) {
   /* 4.5s：结局动机与长雷都要铺得比一次点击久得多 */
@@ -68,6 +110,7 @@ function ensure() {
     if (!AC) return false;
     ctx = new AC();
     bus = createAudioBus(ctx);
+    if (!bedUnsub) bedUnsub = subscribeAudioSettings(() => { applyBed(); });
     if (ctx.state === 'suspended') { try { ctx.resume().catch(() => {}); } catch { /* ignore */ } }
     master = ctx.createGain();
     master.gain.value = 0.8;
@@ -222,10 +265,19 @@ export function audioDebug() {
     sfxAnalyser.getFloatTimeDomainData(buf);
     for (let i = 0; i < buf.length; i += 1) peakAmp = Math.max(peakAmp, Math.abs(buf[i]));
   }
+  const acc = audioAccessibility();
   return {
     ctx: ctx ? ctx.state : 'none',
+    unlocked: gestureSeen,
+    motionReduced: acc.motionReduced,
+    mobile: acc.mobile,
+    motionScale: acc.motionScale,
+    safeScale: acc.safeScale,
+    outputScale: acc.outputScale,
     limit: GROUP_LIMIT,
     peakAmp: Math.round(peakAmp * 1000) / 1000,
+    filePlays: filePlayed,
+    fallbackPlays: fallbackPlays,
     live: { click: live.click.length, flip: live.flip.length, settle: live.settle.length },
     peak: { ...peak },
     dropped: { ...dropped },
@@ -623,7 +675,7 @@ const bed = {
 };
 
 function bedLevel() {
-  return audioLevels().sfx > 0 ? 0.55 : 0;
+  return audioLevels().sfx > 0 ? 0.55 * sfxOutputScale() : 0;
 }
 
 function applyBed() {
@@ -725,8 +777,9 @@ function bedTick() {
   if (!ctx || bed.mode !== 'rain' || audioLevels().sfx <= 0) return;
   if (Math.random() > 0.42) return;
   const f = 1100 + Math.random() * 900;
-  tone(f, 0.1, 'sine', 0.011, f * 0.55, { atk: 0.002, send: 0.22 });
-  tone(f * 1.5, 0.05, 'sine', 0.005, f, { atk: 0.001, send: 0.16 });
+  const k = sfxOutputScale();
+  tone(f, 0.1, 'sine', 0.011 * k, f * 0.55, { atk: 0.002, send: 0.22 });
+  tone(f * 1.5, 0.05, 'sine', 0.005 * k, f, { atk: 0.001, send: 0.16 });
 }
 
 /** 切换底噪形态：'dawn' | 'rain' */
@@ -743,7 +796,7 @@ export function ambienceSync() {
 /** 脚步：按速度和地面给踩地声；雨天再叠一层浅水 */
 export function ambienceStep(speed = 1, surface = 'stone') {
   if (!ctx || !bed.on || audioLevels().sfx <= 0) return;
-  const v = Math.min(1, 0.3 + speed / 6);
+  const v = Math.min(1, 0.3 + speed / 6) * sfxOutputScale();
   const j = 0.95 + Math.random() * 0.1;
   if (surface === 'grass') {
     /* 草地：高频的沙沙，低频只留一点踩实的闷响。 */
@@ -783,6 +836,8 @@ const FILE_SFX = {
 const fileBuffers = new Map();
 const fileLoading = new Set();
 const fileFailed = new Set();
+let filePlayed = 0;
+let fallbackPlays = 0;
 
 function loadFileSfx(kind) {
   const src = FILE_SFX[kind];
@@ -817,7 +872,7 @@ function playFileSfx(kind, pan, group) {
     const src = ctx.createBufferSource();
     src.buffer = buf;
     const g = ctx.createGain();
-    g.gain.value = 1;
+    g.gain.value = sfxOutputScale();
     src.connect(g);
     let head = g;
     if (Math.abs(pan) > 0.004 && ctx.createStereoPanner) {
@@ -838,6 +893,7 @@ function playFileSfx(kind, pan, group) {
     }
     src.start(t);
     src.stop(t + buf.duration + 0.02);
+    filePlayed += 1;
     return true;
   } catch {
     return false;
@@ -862,10 +918,11 @@ export function sfx(kind, force = false, pan = 0) {
   if (recent.length > 40) recent.shift();
   const p = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
   if (FILE_SFX[kind] && playFileSfx(kind, p, group)) return;
+  if (FILE_SFX[kind]) fallbackPlays += 1;
   pendingPan = p;
   curVoice = group ? { end: 0, stops: [] } : null;
   try {
-    recipe(1);
+    recipe(sfxOutputScale());
   } catch {
     /* 音频不可用就静音 */
   } finally {
@@ -885,7 +942,7 @@ const COMBAT_GAIN = 0.4;
 
 function combatLevel(gain) {
   if (audioLevels().sfx <= 0) return 0;
-  return COMBAT_GAIN * Math.max(0, Math.min(2, Number(gain) || 1));
+  return COMBAT_GAIN * Math.max(0, Math.min(2, Number(gain) || 1)) * sfxOutputScale();
 }
 
 /** 供 sfx.js 兼容层调用；不套 sfx() 的 110ms 节流，斗法连击照常出声。 */
@@ -952,8 +1009,10 @@ export function initAudio() {
   return ensure();
 }
 if (typeof window !== 'undefined') {
-  /* 诊断口：页面可直接读文件加载/并发/峰值状态（W7-C3 实测用）。 */
+  /* 诊断口：页面可直接读文件加载/并发/峰值状态（W7-C3/C4 实测用）。 */
   window.__lxAudioDebug = audioDebug;
+  window.__lxAudioDebug.sfx = (kind, force = true, pan = 0) => { sfx(kind, force, pan); return audioDebug(); };
+  window.__lxAudioDebug.unlock = unlock;
   const arm = () => {
     gestureSeen = true;
     ensure();
