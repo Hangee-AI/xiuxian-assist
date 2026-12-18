@@ -1,0 +1,435 @@
+{
+  "viewport": "390x844",
+  "pass": 34,
+  "fail": 0,
+  "danSuccess": {
+    "stagesMs": {
+      "selectRecipe": 403,
+      "feedStage": 583,
+      "heatStage": 984,
+      "fireReveal": 625,
+      "total": 2991,
+      "holdMs": 689,
+      "clicks": 5
+    },
+    "timeline": [
+      {
+        "t": 767.2,
+        "stage": "idle",
+        "result": null,
+        "beats": null
+      },
+      {
+        "t": 1290.8,
+        "stage": "feed",
+        "result": null,
+        "beats": {
+          "pick": 0
+        }
+      },
+      {
+        "t": 2048,
+        "stage": "heat",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 187.4,
+          "feedDone": 763.2,
+          "heatStart": 763.2
+        }
+      },
+      {
+        "t": 3032.6,
+        "stage": "fire",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 187.4,
+          "feedDone": 763.2,
+          "heatStart": 763.2,
+          "heatStop": 1525,
+          "fireReady": 1748.2
+        }
+      },
+      {
+        "t": 3128.4,
+        "stage": "firing",
+        "result": {
+          "ok": true,
+          "quality": "中品",
+          "nearMiss": false,
+          "chancePct": 91,
+          "rollPct": 1,
+          "marginPct": 90
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 187.4,
+          "feedDone": 763.2,
+          "heatStart": 763.2,
+          "heatStop": 1525,
+          "fireReady": 1748.2,
+          "fireStart": 1819.9
+        }
+      },
+      {
+        "t": 3753,
+        "stage": "result",
+        "result": {
+          "ok": true,
+          "quality": "中品",
+          "nearMiss": false,
+          "chancePct": 91,
+          "rollPct": 1,
+          "marginPct": 90
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 187.4,
+          "feedDone": 763.2,
+          "heatStart": 763.2,
+          "heatStop": 1525,
+          "fireReady": 1748.2,
+          "fireStart": 1819.9,
+          "result": 2469
+        }
+      }
+    ],
+    "hold": {
+      "posAtRelease": 63.4857,
+      "holdMs": 689
+    },
+    "gestures": [
+      {
+        "t": 820.5,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold"
+      },
+      {
+        "t": 1277.6,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold alch-craft-btn"
+      },
+      {
+        "t": 1465.1,
+        "tag": "BUTTON",
+        "id": "alch-feed-btn",
+        "cls": "btn gold alch-stage-btn"
+      },
+      {
+        "t": 2114.8,
+        "tag": "DIV",
+        "id": "alch-firebar",
+        "cls": "alch-firebar"
+      },
+      {
+        "t": 3097.6,
+        "tag": "BUTTON",
+        "id": "alch-fire-btn",
+        "cls": "btn gold alch-stage-btn"
+      }
+    ],
+    "dom": {
+      "ok": true,
+      "quality": "中品",
+      "n": 2,
+      "chancePct": 91,
+      "rollPct": 1,
+      "marginPct": 90,
+      "nearMiss": false
+    },
+    "text": "成 开炉成了 · 疗伤丹 三煨 · 成算 91% · 落在 1% · 耗 2 年 火候 · 正中 · 稳 90 分 丹 疗伤丹 中品 ×2 火候多逼出一件 丹成，色褐。你捏开一点，药香是草根晒透了的味道。 可用：随时可用 · 百宝阁收 8 灵石 此生开炉 1/16（余 15）"
+  },
+  "danNearMiss": {
+    "stagesMs": {
+      "selectRecipe": 72,
+      "feedStage": 576,
+      "heatStage": 966,
+      "fireReveal": 631,
+      "total": 2556,
+      "holdMs": 688,
+      "clicks": 5
+    },
+    "timeline": [
+      {
+        "t": 6369.4,
+        "stage": "idle",
+        "result": null,
+        "beats": null
+      },
+      {
+        "t": 6514.5,
+        "stage": "feed",
+        "result": null,
+        "beats": {
+          "pick": 0
+        }
+      },
+      {
+        "t": 7269.3,
+        "stage": "heat",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 186.6,
+          "feedDone": 761.1,
+          "heatStart": 761.1
+        }
+      },
+      {
+        "t": 8234.3,
+        "stage": "fire",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 186.6,
+          "feedDone": 761.1,
+          "heatStart": 761.1,
+          "heatStop": 1501.1,
+          "fireReady": 1726.8
+        }
+      },
+      {
+        "t": 8300.3,
+        "stage": "firing",
+        "result": {
+          "ok": false,
+          "quality": null,
+          "nearMiss": true,
+          "chancePct": 86,
+          "rollPct": 90,
+          "marginPct": 4
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 186.6,
+          "feedDone": 761.1,
+          "heatStart": 761.1,
+          "heatStop": 1501.1,
+          "fireReady": 1726.8,
+          "fireStart": 1780.3
+        }
+      },
+      {
+        "t": 8920.4,
+        "stage": "result",
+        "result": {
+          "ok": false,
+          "quality": null,
+          "nearMiss": true,
+          "chancePct": 86,
+          "rollPct": 90,
+          "marginPct": 4
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 186.6,
+          "feedDone": 761.1,
+          "heatStart": 761.1,
+          "heatStop": 1501.1,
+          "fireReady": 1726.8,
+          "fireStart": 1780.3,
+          "result": 2412.6
+        }
+      }
+    ],
+    "hold": {
+      "posAtRelease": 63.4952,
+      "holdMs": 688
+    },
+    "gestures": [
+      {
+        "t": 6432.9,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold"
+      },
+      {
+        "t": 6500.2,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold alch-craft-btn"
+      },
+      {
+        "t": 6687.3,
+        "tag": "BUTTON",
+        "id": "alch-feed-btn",
+        "cls": "btn gold alch-stage-btn"
+      },
+      {
+        "t": 7316.9,
+        "tag": "DIV",
+        "id": "alch-firebar",
+        "cls": "alch-firebar"
+      },
+      {
+        "t": 8281.4,
+        "tag": "BUTTON",
+        "id": "alch-fire-btn",
+        "cls": "btn gold alch-stage-btn"
+      }
+    ],
+    "dom": {
+      "ok": false,
+      "quality": null,
+      "n": 0,
+      "chancePct": 86,
+      "rollPct": 90,
+      "marginPct": 4,
+      "nearMiss": true
+    },
+    "text": "败 开炉没成 · 疗伤丹 武火 · 成算 86% · 落在 90% · 耗 1 年 差一点 火候 · 正中 · 成算 86% · 这一手落在 90% · 差 4 分 炉里已经起了丹香，再稳半息就成了。 火没压住，炉盖自己弹开了。 草汁在炉底焦成一层黑。刮下来，只剩苦味。 材料：药 −1 此生开炉 1/16（余 15）"
+  },
+  "fuSuccess": {
+    "stagesMs": {
+      "selectRecipe": 58,
+      "feedStage": 779,
+      "strokeStage": 1124,
+      "fireReveal": 625,
+      "total": 2887,
+      "drawMs": 680,
+      "clicks": 5
+    },
+    "timeline": [
+      {
+        "t": 13003.2,
+        "stage": "idle",
+        "result": null,
+        "beats": null
+      },
+      {
+        "t": 13130.8,
+        "stage": "feed",
+        "result": null,
+        "beats": {
+          "pick": 0
+        }
+      },
+      {
+        "t": 14066.8,
+        "stage": "stroke",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 168.9,
+          "feedDone": 932.1,
+          "strokeStart": 932.1
+        }
+      },
+      {
+        "t": 15186.4,
+        "stage": "fire",
+        "result": null,
+        "beats": {
+          "pick": 0,
+          "feedStart": 168.9,
+          "feedDone": 932.1,
+          "strokeStart": 1235,
+          "strokeDone": 1879.9,
+          "fireReady": 2062.2
+        }
+      },
+      {
+        "t": 15264.5,
+        "stage": "firing",
+        "result": {
+          "ok": true,
+          "quality": "下品",
+          "nearMiss": false,
+          "chancePct": 84,
+          "rollPct": 1,
+          "marginPct": 83
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 168.9,
+          "feedDone": 932.1,
+          "strokeStart": 1235,
+          "strokeDone": 1879.9,
+          "fireReady": 2062.2,
+          "fireStart": 2133.1
+        }
+      },
+      {
+        "t": 15884.4,
+        "stage": "result",
+        "result": {
+          "ok": true,
+          "quality": "下品",
+          "nearMiss": false,
+          "chancePct": 84,
+          "rollPct": 1,
+          "marginPct": 83
+        },
+        "beats": {
+          "pick": 0,
+          "feedStart": 168.9,
+          "feedDone": 932.1,
+          "strokeStart": 1235,
+          "strokeDone": 1879.9,
+          "fireReady": 2062.2,
+          "fireStart": 2133.1,
+          "result": 2762.6
+        }
+      }
+    ],
+    "gestures": [
+      {
+        "t": 13050.6,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold"
+      },
+      {
+        "t": 13114.6,
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn gold alch-craft-btn"
+      },
+      {
+        "t": 13283.3,
+        "tag": "BUTTON",
+        "id": "alch-feed-btn",
+        "cls": "btn gold alch-stage-btn"
+      },
+      {
+        "t": 14350.2,
+        "tag": "circle",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "t": 15248.3,
+        "tag": "BUTTON",
+        "id": "alch-fire-btn",
+        "cls": "btn gold alch-stage-btn"
+      }
+    ],
+    "trace": {
+      "points": 41,
+      "drawMs": 680
+    },
+    "feel": {
+      "hit": true,
+      "pct": 100,
+      "avg": 1.1,
+      "maxOff": 2.2,
+      "grade": "一笔贯通"
+    },
+    "dom": {
+      "ok": true,
+      "quality": "下品",
+      "n": 2,
+      "chancePct": 84,
+      "rollPct": 1,
+      "marginPct": 83
+    },
+    "text": "成 落笔成了 · 护身符 武火 · 成算 84% · 落在 1% · 耗 1 年 笔意 · 一笔贯通 · 稳 83 分 符 护身符 下品 ×2 火候多逼出一件 符成。边角压着一道粗笔，收进袖里，心里稳了些。 可用：随时可用 · 百宝阁收 7 灵石 此生开炉 1/16（余 15）"
+  },
+  "missRetry": {
+    "danMissText": "差 火候偏了半分 · 疗伤丹 文火 · 成算 94% · 还没开炉 差一点 · 松手早了（落在 10%，绿区 52–78%）。 火候还在手里，再蓄一次——料一点没动。",
+    "fuMissText": "差 一笔没落成 · 护身符 武火 · 成算 84% · 还没开炉 差一点 · 笔已经走到 31%，最后一截没接上。 手记住这一笔，再落一次——纸和朱砂都还在。"
+  }
+}

@@ -3314,6 +3314,7 @@ function closePanel() {
   }
   if (FU.phase === 'go') { cancelAnimationFrame(FU.raf); FU.raf = 0; FU.phase = 'idle'; } // 纸铺了不收笔，药就白磨了
   if (ZHEN.phase === 'go') { cancelAnimationFrame(ZHEN.raf); ZHEN.raf = 0; ZHEN.phase = 'idle'; }
+  alchCancelFeel(); // W7-D3：关面板就收掉手感动画/计时与 pointer 监听
   if (panelRoot.dataset.pid === 'dsl') {
     const D = dsl.cur();
     if (D) {
@@ -3359,6 +3360,7 @@ const lieOdds = () => (danLevel() ? 0.12 : 0.25);
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
 function openPanel(id, arg) {
+  if (id !== 'alchemy' && id !== 'fu') alchCancelFeel(); // W7-D3：切去别处就收掉丹符手感计时
   hourFlushPanelTips();
   if (WEAK_BLOCK[id] && vitals.tooWeak(state) && !(arg && arg._raw)) {
     toast(`气血只剩 ${Math.round(vitals.hpRatio(state) * 100)}%：${WEAK_BLOCK[id]}先回口气。`);
@@ -3388,14 +3390,14 @@ function openPanel(id, arg) {
   // 面板内部重绘（选方/开炉/结果）不打断手头这炉。
   if (id === 'alchemy' && prevPid !== 'alchemy') {
     ALCH.tab = 'dan';
+    alchResetFlow();
     ALCH.recipeId = null;
-    ALCH.result = null;
     ALCH.note = null;
   }
   if (id === 'fu' && prevPid !== 'fu') {
     ALCH.tab = 'fu';
+    alchResetFlow();
     ALCH.recipeId = null;
-    ALCH.result = null;
     ALCH.note = null;
   }
   panelRoot.dataset.pid = id;
@@ -4307,7 +4309,78 @@ const ZHEN_CFG = {
  * 炼丹房从「一键」变可玩：选方 → 投料 → 选火候（文火/武火/猛火/三煨）→ 成 / 败。
  * 规则与数据全在 alchemy.js / data_recipes.js；这里只负责把选择、成算、代价写清。
  * 两条线同在一屏两个页签：丹道（炼丹）/ 制符（画符），共用丹匣与开炉次数上限。 */
-const ALCH = { tab: 'dan', recipeId: null, result: null };
+/* W7-D3 · 丹道 / 制符手感：选方 → 投料 → 火候/一笔 → 开炉 → 成丹/成符。
+   规则与成败仍只走 alchemy.craft（成算/产出/代价不变）；这里只加投料、火候、开炉的节奏与手感。
+   小游戏失误可原地重试，不扣料不扣年；只有点「开炉」那一瞬才真正结算。 */
+const ALCH = { tab: 'dan', recipeId: null, result: null, note: null, stage: 'idle', heatId: null, feel: null };
+const ALCH_FEEL = {
+  timers: [], raf: 0, cleanup: null,
+  holding: false, dragging: false,
+  zoneLeft: 52, zoneWidth: 26,
+};
+const ALCH_STROKE_D = 'M 42 150 C 96 42 168 190 232 96 S 326 38 378 122';
+
+function alchPid() {
+  return panelRoot.dataset.pid === 'fu' ? 'fu' : 'alchemy';
+}
+function alchCancelFeel() {
+  for (const id of ALCH_FEEL.timers) clearTimeout(id);
+  ALCH_FEEL.timers = [];
+  if (ALCH_FEEL.raf) { cancelAnimationFrame(ALCH_FEEL.raf); ALCH_FEEL.raf = 0; }
+  if (ALCH_FEEL.cleanup) {
+    try { ALCH_FEEL.cleanup(); } catch { /* ignore */ }
+    ALCH_FEEL.cleanup = null;
+  }
+  ALCH_FEEL.holding = false;
+  ALCH_FEEL.dragging = false;
+}
+function alchResetFlow(keepResult = false) {
+  alchCancelFeel();
+  ALCH.stage = 'idle';
+  ALCH.heatId = null;
+  ALCH.feel = null;
+  if (!keepResult) ALCH.result = null;
+}
+function alchLater(fn, ms) {
+  const id = setTimeout(() => {
+    ALCH_FEEL.timers = ALCH_FEEL.timers.filter((x) => x !== id);
+    fn();
+  }, ms);
+  ALCH_FEEL.timers.push(id);
+  return id;
+}
+function alchBeat(name) {
+  if (!ALCH.feel) return;
+  ALCH.feel.beats = ALCH.feel.beats || {};
+  ALCH.feel.beats[name] = Math.round((performance.now() - ALCH.feel.t0) * 10) / 10;
+}
+function alchReopen(line) {
+  openPanel(alchPid());
+}
+function alchReduceMotion() {
+  return document.documentElement.dataset.motion === 'reduce'
+    || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function alchStepsHtml(line, active) {
+  const steps = [
+    ['feed', '投料'],
+    [line === 'fu' ? 'stroke' : 'heat', line === 'fu' ? '一笔' : '火候'],
+    ['fire', line === 'fu' ? '落笔' : '开炉'],
+    ['result', line === 'fu' ? '成符' : '成丹'],
+  ];
+  const idx = steps.findIndex((s) => s[0] === active);
+  return `<div class="alch-steps" aria-hidden="true">${steps.map(([k, nm], i) =>
+    `<span class="alch-step${i === idx ? ' on' : i < idx ? ' done' : ''}">${nm}</span>`).join('<i>·</i>')}</div>`;
+}
+function alchHeatInfo(line) {
+  const r = alchemy.RECIPE_BY_ID[ALCH.recipeId];
+  if (!r) return null;
+  const h = alchemy.HEAT_BY_ID[ALCH.heatId] || alchemy.HEAT_BY_ID.wu;
+  const p = alchemy.successParts(state, r, h.id);
+  const q = alchemy.qualityFor(state, r, h.id);
+  const years = alchYears((r.years || 1) + (h.extraYears || 0));
+  return { r, h, p, q, years, cfg: alchemy.RECIPE_LINES[r.line] || alchemy.RECIPE_LINES.dan };
+}
 
 /** 真实耗时：高境一闭千年，按光阴倍数折算，面板上写的和扣的得是同一个数。 */
 function alchYears(base) {
@@ -4477,7 +4550,7 @@ function alchHeatView(line) {
         <span>失败：${alchFailLine(h)}</span>
       </div>
       <div class="alch-heat-desc">${h.desc}</div>
-      <button class="btn gold alch-craft-btn" data-alch-craft="${h.id}">${h.name} · ${cfg.verb}</button>
+      <button class="btn gold alch-craft-btn" data-alch-craft="${h.id}">${h.name} · ${r.line === 'fu' ? '铺纸' : '起火'}</button>
     </div>`;
   }).join('');
   return `<div class="alch-head-row">
@@ -4490,8 +4563,151 @@ function alchHeatView(line) {
       <div class="alch-need">${recipeMats}<span class="alch-years">耗 ${alchYears(r.years || 1)} 年</span></div>
       <div class="alch-formula">成算：方 ${parts.basePct}%${parts.heat ? ` · 火候 ${parts.heat > 0 ? '+' : ''}${Math.round(parts.heat * 100)}%` : ''}${parts.mastery ? ` · 熟手 +${Math.round(parts.mastery * 100)}%` : ''}${parts.path ? ` · 师承 +${Math.round(parts.path * 100)}%` : ''}${parts.spirit ? ` · 灵根/天赋 +${Math.round(parts.spirit * 100)}%` : ''}${parts.karma ? ` · 业 ${Math.round(parts.karma * 100)}%` : ''}（各火候另加/减）</div>
     </div>
+    <div class="alch-heat-hint">${r.line === 'fu'
+      ? '选一档火候起步：入料后按住石案，顺朱砂轨迹一笔画到底，再落笔成符。'
+      : '选一档火候起步：入料后按住炉门蓄火，停在绿区松手定火，再开炉。'}</div>
     <div class="bio-sec alch-heat-title">选火候（一炉只走一档）</div>
     <div class="alch-heat-grid">${heatCards}</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+/* W7-D3：投料 / 火候 / 一笔 / 开炉各占一段，节奏、停顿与音效分开。 */
+function alchFeedView(line, info) {
+  const { r, h, p } = info;
+  const need = alchemy.needDetail(state, r);
+  const chips = need.map((x, i) =>
+    `<span class="alch-feed-mat" style="--i:${i}"><b>${x.name}</b><em>×${x.need}</em></span>`).join('');
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">投料不耗年 · 开炉才结算</span>
+    </div>
+    ${alchStepsHtml(r.line, 'feed')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-feed-stage">
+        <div class="alch-furnace${r.line === 'fu' ? ' fu' : ''}" aria-hidden="true"><i></i><b>${r.line === 'fu' ? '纸' : '炉'}</b></div>
+        <div class="alch-feed-mats">${chips}</div>
+      </div>
+      <div class="alch-stage-line" id="alch-feed-tip">${r.line === 'fu' ? '纸铺平了，朱砂在砚里慢慢化开。' : '药摆上炉沿，炉底还冷着。'}</div>
+      <button class="btn gold alch-stage-btn" id="alch-feed-btn">${r.line === 'fu' ? '铺纸 · 投料' : '投料入炉'}</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchHeatGameView(line, info) {
+  const { r, h, p, q } = info;
+  const zl = ALCH_FEEL.zoneLeft;
+  const zw = ALCH_FEEL.zoneWidth;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">绿区松手 · 不耗年</span>
+    </div>
+    ${alchStepsHtml('dan', 'heat')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stage-line">${h.desc}</div>
+      <div class="alch-fire-wrap">
+        <div class="alch-firebar" id="alch-firebar" role="application" aria-label="按住蓄火，绿区松手定火">
+          <div class="alch-fire-fill" id="alch-fire-fill"></div>
+          <div class="alch-fire-zone" style="left:${zl}%;width:${zw}%"></div>
+          <div class="alch-fire-marker" id="alch-fire-marker" style="left:0%"></div>
+        </div>
+        <div class="alch-fire-tip" id="alch-fire-tip">按住炉门蓄火，指针进绿区后松手定火。</div>
+      </div>
+      <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchStrokeView(line, info) {
+  const { r, h, p, q } = info;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">一笔到底 · 不耗年</span>
+    </div>
+    ${alchStepsHtml('fu', 'stroke')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stroke-wrap">
+        <svg class="alch-stroke-svg" id="alch-stroke-svg" viewBox="0 0 420 220" preserveAspectRatio="none" role="application" aria-label="按住笔锋起点，顺着朱砂轨迹一笔画到底">
+          <path class="alch-stroke-guide" d="${ALCH_STROKE_D}" />
+          <path class="alch-stroke-ink" id="alch-stroke-ink" d="${ALCH_STROKE_D}" />
+          <circle class="alch-stroke-start" cx="42" cy="150" r="6" />
+          <circle class="alch-stroke-end" cx="378" cy="122" r="6" />
+          <circle class="alch-stroke-dot" id="alch-stroke-dot" cx="42" cy="150" r="5" />
+        </svg>
+        <div class="alch-stroke-tip" id="alch-stroke-tip">按住笔锋起点，顺着墨线拖到终点；松早了会断笔。</div>
+      </div>
+      <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchMissView(line, info) {
+  const { r, h, p } = info;
+  const miss = line === 'fu' ? (ALCH.feel && ALCH.feel.stroke) : (ALCH.feel && ALCH.feel.heat);
+  const title = line === 'fu' ? '一笔没落成' : '火候偏了半分';
+  const detail = line === 'fu'
+    ? (miss && miss.side === 'short'
+      ? `差一点 · 笔已经走到 ${miss.pct}%，最后一截没接上。`
+      : '差一点 · 笔锋滑出了朱砂线。')
+    : `差一点 · 松手${miss && miss.side === '早' ? '早了' : '晚了'}（落在 ${miss ? miss.pos : 0}%，绿区 ${ALCH_FEEL.zoneLeft}–${ALCH_FEEL.zoneLeft + ALCH_FEEL.zoneWidth}%）。`;
+  const art = line === 'fu'
+    ? `<div class="alch-stroke-wrap alch-stroke-miss"><svg class="alch-stroke-svg" viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="alch-stroke-guide" d="${ALCH_STROKE_D}" />
+        <path class="alch-stroke-ink" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${Math.max(0, Math.min(100, 100 - (miss && miss.pct ? miss.pct : 0)))}" d="${ALCH_STROKE_D}" />
+        <circle class="alch-stroke-start" cx="42" cy="150" r="6" /><circle class="alch-stroke-end" cx="378" cy="122" r="6" />
+      </svg></div>`
+    : `<div class="alch-fire-wrap alch-fire-miss"><div class="alch-firebar"><div class="alch-fire-fill" style="width:${miss ? miss.pos : 0}%"></div><div class="alch-fire-zone" style="left:${ALCH_FEEL.zoneLeft}%;width:${ALCH_FEEL.zoneWidth}%"></div><div class="alch-fire-marker" style="left:${miss ? miss.pos : 0}%"></div></div></div>`;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">不耗料 · 不耗年</span>
+    </div>
+    ${alchStepsHtml(line, line === 'fu' ? 'stroke' : 'heat')}
+    <div class="alch-result bad alch-miss-card">
+      <div class="alch-res-seal">差</div>
+      <div class="alch-res-title">${title} · ${r.name}</div>
+      <div class="alch-res-sub">${h.name} · 成算 ${p.pct}% · 还没开炉</div>
+      ${art}
+      <div class="alch-res-msg">${detail}</div>
+      <div class="alch-near-sub">${line === 'fu' ? '手记住这一笔，再落一次——纸和朱砂都还在。' : '火候还在手里，再蓄一次——料一点没动。'}</div>
+    </div>
+    <div class="alch-res-acts">
+      <button class="btn gold" id="alch-retry-feel">${line === 'fu' ? '再落一笔' : '再蓄一次'}</button>
+      <button class="btn ghost" data-alch-back>换一张方子</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchFireView(line, info) {
+  const { r, h, p, q, years, cfg } = info;
+  const feel = line === 'fu' ? (ALCH.feel && ALCH.feel.stroke) : (ALCH.feel && ALCH.feel.heat);
+  const feelTxt = line === 'fu'
+    ? `一笔 · ${(feel && feel.grade) || '已落定'}`
+    : `火候 · ${(feel && feel.grade) || '已定住'}`;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">开炉才结算</span>
+    </div>
+    ${alchStepsHtml(line, 'fire')}
+    <div class="alch-selected alch-stage-card alch-ready-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stage-line">${feelTxt} · 品质 → ${q} · 耗 ${years} 年</div>
+      <div class="alch-fire-ready${line === 'fu' ? ' fu' : ''}" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="alch-stage-line">点下去才掷成算：失败按「${alchFailLine(h)}」收代价。</div>
+      <button class="btn gold alch-stage-btn" id="alch-fire-btn">${line === 'fu' ? `${cfg.verb}成符` : '开炉'}</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchFiringView(line, info) {
+  const { r, h, years } = info;
+  return `${alchStepsHtml(line, 'fire')}
+    <div class="alch-selected alch-stage-card alch-firing-card${line === 'fu' ? ' fu' : ''}">
+      <div class="alch-sel-title"><b>${line === 'fu' ? '落笔 · ' : '开炉 · '}${r.name}</b><span class="alch-tier">${h.name}</span><em>${years} 年</em></div>
+      <div class="alch-firing-art" aria-hidden="true"><i></i><i></i><i></i><b>${line === 'fu' ? '符' : '丹'}</b></div>
+      <div class="alch-stage-line">${line === 'fu' ? '笔锋落纸，朱砂顺着纹路走……' : '炉火转旺，炉盖轻轻响了一声……'}</div>
+    </div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
@@ -4499,6 +4715,7 @@ function alchResultView(line) {
   const res = ALCH.result;
   if (!res) return alchListView(line);
   const ok = res.success;
+  const near = !ok && res.nearMiss;
   const l = life.ensure(state);
   const lost = Object.entries(res.paid || {})
     .map(([id, n]) => {
@@ -4508,12 +4725,32 @@ function alchResultView(line) {
   const cfg = alchemy.RECIPE_LINES[res.line] || alchemy.RECIPE_LINES.dan;
   const gotItem = ok ? items.BY_ID[res.itemId] : null;
   const price = ok ? shop.sellPrice(res.itemId) : 0;
-  return `<div class="alch-result ${ok ? 'ok' : 'bad'}">
+  const feel = ALCH.feel || {};
+  const feelTxt = res.line === 'fu'
+    ? `笔意 · ${(feel.stroke && feel.stroke.grade) || '一笔落定'}`
+    : `火候 · ${(feel.heat && feel.heat.grade) || '火候定住'}`;
+  const rollPct = res.rollPct != null ? res.rollPct : null;
+  const nearHtml = !ok ? `<div class="alch-near${near ? ' close' : ''}">
+      <span class="alch-near-stamp">${near ? '差一点' : '未成'}</span>
+      <div class="alch-roll" aria-hidden="true">
+        <i class="alch-roll-track">
+          <b style="left:${Math.max(0, Math.min(100, res.chancePct))}%"></b>
+          <em style="left:${Math.max(0, Math.min(100, rollPct || 0))}%"></em>
+        </i>
+      </div>
+      <div class="alch-near-line"><span class="alch-near-feel">${feelTxt}</span> · <b>成算 ${res.chancePct}% · 这一手落在 ${rollPct != null ? rollPct : '—'}%</b>${res.marginPct != null ? ` · 差 ${res.marginPct} 分` : ''}</div>
+      <div class="alch-near-sub">${near
+        ? (res.line === 'fu' ? '符已成了大半，最后一笔没收住——手记住这一下，再来。' : '炉里已经起了丹香，再稳半息就成了。')
+        : (res.line === 'fu' ? '笔意还差一截；换张符方，或换一档火候再试。' : '火候还差一截；换一档火候，或再稳一稳手。')}</div>
+    </div>` : '';
+  return `<div class="alch-result ${ok ? 'ok' : 'bad'}${ok && res.quality ? ` q-${res.quality}` : ''}${near ? ' near' : ''}">
       <div class="alch-res-seal">${ok ? '成' : '败'}</div>
       <div class="alch-res-title">${ok ? `${cfg.verb}成了` : `${cfg.verb}没成`} · ${res.recipeName}</div>
-      <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}% · 耗 ${res.years} 年</div>
+      <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}%${rollPct != null ? ` · 落在 ${rollPct}%` : ''} · 耗 ${res.years} 年</div>
+      ${ok ? `<div class="alch-res-feel">${feelTxt}${res.marginPct != null ? ` · 稳 ${res.marginPct} 分` : ''}</div>` : ''}
       ${ok ? `<div class="alch-res-get">${iconHtml(alchIconOf(res.itemId), 32)}<b>${res.itemName}</b><span class="alch-q q-${res.quality}">${res.quality}</span><em>×${res.n}</em>${alchSwordMarks(res.itemId)}${res.extra ? '<i>火候多逼出一件</i>' : ''}</div>` : ''}
-      <div class="alch-res-msg">${res.msg}</div>
+      ${nearHtml}
+      <div class="alch-res-msg">${res.msg}${!ok && res.failText && res.failText !== res.msg ? `<br><span class="alch-res-failnote">${res.failText}</span>` : ''}</div>
       <div class="alch-res-lines">
         ${ok ? '' : `<span>材料：${lost || '—'}</span>`}
         ${ok && gotItem ? `<span>可用：${alchWhereText(gotItem.where || ['any'])} · 百宝阁收 ${price} 灵石</span>` : ''}
@@ -4532,7 +4769,17 @@ function alchResultView(line) {
 function alchPanelHtml(line, opts = {}) {
   const ln = line === 'fu' ? 'fu' : 'dan';
   const cfg = alchemy.RECIPE_LINES[ln];
-  const body = ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln));
+  const info = alchHeatInfo(ln);
+  const inFlow = info && ALCH.stage && ALCH.stage !== 'idle' && ALCH.stage !== 'result';
+  const body = inFlow
+    ? (ALCH.stage === 'feed' ? alchFeedView(ln, info)
+      : ALCH.stage === 'heat' ? alchHeatGameView(ln, info)
+      : ALCH.stage === 'stroke' ? alchStrokeView(ln, info)
+      : ALCH.stage === 'miss' ? alchMissView(ln, info)
+      : ALCH.stage === 'fire' ? alchFireView(ln, info)
+      : ALCH.stage === 'firing' ? alchFiringView(ln, info)
+      : alchListView(ln))
+    : (ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln)));
   return `<div class="alch-panel">
     ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
     <div class="panel-title">${opts.title || cfg.panel}<span>${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span></div>
@@ -4544,7 +4791,7 @@ function alchPanelHtml(line, opts = {}) {
 function panelAlchemy(arg) {
   const want = arg === 'fu' || arg === 'dan' ? arg
     : (arg && typeof arg === 'object' && (arg.tab === 'fu' || arg.tab === 'dan') ? arg.tab : null);
-  if (want) { ALCH.tab = want; ALCH.recipeId = null; ALCH.result = null; }
+  if (want) { ALCH.tab = want; alchResetFlow(); ALCH.recipeId = null; }
   const line = ALCH.tab === 'fu' ? 'fu' : 'dan';
   return alchPanelHtml(line);
 }
@@ -4559,7 +4806,274 @@ function panelFu() {
   return alchPanelHtml('fu', { title: '符山 · 制符台', note });
 }
 
+function alchStartFeedDrop() {
+  const info = alchHeatInfo();
+  if (!info || ALCH.stage !== 'feed') return;
+  const { r } = info;
+  const line = r.line;
+  const count = Math.max(1, Object.keys(r.need || {}).length);
+  alchBeat('feedStart');
+  sfx(line === 'fu' ? 'page' : 'click', true);
+  for (let i = 1; i < count; i++) alchLater(() => { if (ALCH.stage === 'feed') sfx('click', true); }, 150 * i);
+  const stageEl = panelRoot.querySelector('.alch-feed-stage');
+  const btn = document.getElementById('alch-feed-btn');
+  const tip = document.getElementById('alch-feed-tip');
+  if (stageEl) stageEl.classList.add('feeding');
+  if (btn) { btn.disabled = true; btn.textContent = line === 'fu' ? '铺纸中…' : '入炉中…'; }
+  if (tip) tip.textContent = line === 'fu' ? '纸铺开了，朱砂在砚里化开……' : '药落进炉心，炉底先亮了一点……';
+  const ms = alchReduceMotion() ? 120 : 380 + 190 * count;
+  alchLater(() => {
+    if (ALCH.stage !== 'feed') return;
+    if (ALCH.feel) ALCH.feel.feed = { count, ms };
+    alchBeat('feedDone');
+    ALCH.stage = line === 'fu' ? 'stroke' : 'heat';
+    alchBeat(ALCH.stage + 'Start');
+    sfx('open', true);
+    alchReopen(line);
+  }, ms);
+}
+
+function bindAlchHeatBar(bar) {
+  const marker = document.getElementById('alch-fire-marker');
+  const fill = document.getElementById('alch-fire-fill');
+  const tip = document.getElementById('alch-fire-tip');
+  const zl = ALCH_FEEL.zoneLeft;
+  const zw = ALCH_FEEL.zoneWidth;
+  let pos = 0;
+  let dir = 1;
+  let holding = false;
+  let raf = 0;
+  let lastT = 0;
+  const paint = () => {
+    if (marker) marker.style.left = pos + '%';
+    if (fill) fill.style.width = pos + '%';
+  };
+  const step = (t) => {
+    if (!holding) { raf = 0; return; }
+    if (!lastT) lastT = t;
+    const dt = Math.min(50, t - lastT);
+    lastT = t;
+    pos += (100 / (alchReduceMotion() ? 260 : 1050)) * dt * dir;
+    if (pos >= 100) { pos = 100; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    paint();
+    raf = requestAnimationFrame(step);
+    ALCH_FEEL.raf = raf;
+  };
+  const down = (e) => {
+    e.preventDefault?.();
+    if (ALCH.stage !== 'heat' || holding) return;
+    holding = true;
+    ALCH_FEEL.holding = true;
+    pos = 0;
+    dir = 1;
+    lastT = 0;
+    bar.classList.add('holding');
+    if (tip) tip.textContent = '火起来了……看准绿区，松手定火。';
+    paint();
+    sfx('click', true);
+    try { bar.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(step);
+    ALCH_FEEL.raf = raf;
+  };
+  const up = () => {
+    if (!holding) return;
+    holding = false;
+    ALCH_FEEL.holding = false;
+    bar.classList.remove('holding');
+    if (raf) { cancelAnimationFrame(raf); raf = 0; ALCH_FEEL.raf = 0; }
+    if (ALCH.stage !== 'heat' || !ALCH.feel) return;
+    const hit = pos >= zl && pos <= zl + zw;
+    const center = zl + zw / 2;
+    const acc = hit ? Math.max(0, 1 - Math.abs(pos - center) / (zw / 2)) : 0;
+    alchBeat('heatStop');
+    if (hit) {
+      const grade = acc >= 0.62 ? '正中' : '正好';
+      ALCH.feel.heat = { hit: true, pos: Math.round(pos), acc: Math.round(acc * 100) / 100, grade };
+      sfx('seal', true);
+      if (tip) tip.textContent = `火候定住 · ${grade}`;
+      bar.classList.add('hit');
+      ALCH_FEEL.cleanup?.();
+      ALCH_FEEL.cleanup = null;
+      alchLater(() => {
+        if (ALCH.stage !== 'heat') return;
+        ALCH.stage = 'fire';
+        alchBeat('fireReady');
+        alchReopen('dan');
+      }, alchReduceMotion() ? 80 : 220);
+    } else {
+      ALCH.feel.heat = { hit: false, pos: Math.round(pos), side: pos < zl ? '早' : '晚' };
+      sfx('bad', true);
+      ALCH.stage = 'miss';
+      alchBeat('heatMiss');
+      ALCH_FEEL.cleanup?.();
+      ALCH_FEEL.cleanup = null;
+      alchReopen('dan');
+    }
+  };
+  bar.addEventListener('pointerdown', down);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  ALCH_FEEL.cleanup = () => {
+    if (raf) cancelAnimationFrame(raf);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+}
+
+function bindAlchStroke(svg) {
+  const path = svg.querySelector('.alch-stroke-guide');
+  const ink = document.getElementById('alch-stroke-ink');
+  const dot = document.getElementById('alch-stroke-dot');
+  const tip = document.getElementById('alch-stroke-tip');
+  if (!path) return;
+  const len = path.getTotalLength ? path.getTotalLength() : 1000;
+  if (ink) {
+    ink.style.strokeDasharray = `${len}`;
+    ink.style.strokeDashoffset = `${len}`;
+  }
+  const N = 100;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    try { pts.push(path.getPointAtLength(len * i / N)); } catch { pts.push({ x: 42, y: 150 }); }
+  }
+  let idx = 0;
+  let tracing = false;
+  let maxOff = 0;
+  let sumOff = 0;
+  let offN = 0;
+  const toSvg = (e) => {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * 420,
+      y: ((e.clientY - rect.top) / rect.height) * 220,
+    };
+  };
+  const paint = () => {
+    const p = pts[idx];
+    if (ink) ink.style.strokeDashoffset = `${len * (1 - idx / N)}`;
+    if (dot && p) { dot.setAttribute('cx', String(Math.round(p.x * 10) / 10)); dot.setAttribute('cy', String(Math.round(p.y * 10) / 10)); }
+    if (tip) tip.textContent = `一笔 · ${Math.round((idx / N) * 100)}%`;
+  };
+  const cleanup = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    ALCH_FEEL.cleanup = null;
+  };
+  const finish = (why) => {
+    if (!tracing) return;
+    tracing = false;
+    ALCH_FEEL.dragging = false;
+    svg.classList.remove('tracing');
+    cleanup();
+    if (!ALCH.feel) return;
+    const pct = Math.round((idx / N) * 100);
+    if (!why && idx >= N - 3) {
+      const avg = offN ? sumOff / offN : 40;
+      const grade = avg <= 9 ? '一笔贯通' : avg <= 20 ? '笔意圆融' : '笔锋略滞';
+      ALCH.feel.stroke = { hit: true, pct: 100, avg: Math.round(avg * 10) / 10, maxOff: Math.round(maxOff * 10) / 10, grade };
+      alchBeat('strokeDone');
+      sfx('seal', true);
+      if (tip) tip.textContent = `一笔收住 · ${grade}`;
+      alchLater(() => {
+        if (ALCH.stage !== 'stroke') return;
+        ALCH.stage = 'fire';
+        alchBeat('fireReady');
+        alchReopen('fu');
+      }, alchReduceMotion() ? 80 : 180);
+      return;
+    }
+    ALCH.feel.stroke = { hit: false, pct, side: why || 'short', avg: Math.round((offN ? sumOff / offN : 40) * 10) / 10 };
+    alchBeat('strokeMiss');
+    sfx('bad', true);
+    ALCH.stage = 'miss';
+    alchReopen('fu');
+  };
+  const move = (e) => {
+    if (!tracing) return;
+    const p = toSvg(e);
+    let best = idx;
+    let bestD = Infinity;
+    for (let i = Math.max(0, idx - 3); i <= N; i++) {
+      const q = pts[i];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    maxOff = Math.max(maxOff, bestD);
+    sumOff += bestD;
+    offN += 1;
+    if (bestD > 66) return finish('off');
+    if (best > idx && best - idx <= 26) {
+      idx = best;
+      paint();
+      if (idx >= N - 3) return finish();
+    }
+  };
+  const up = () => finish('short');
+  const down = (e) => {
+    e.preventDefault?.();
+    if (ALCH.stage !== 'stroke' || tracing) return;
+    const p = toSvg(e);
+    const d0 = Math.hypot(p.x - pts[0].x, p.y - pts[0].y);
+    if (d0 > 56) {
+      if (tip) tip.textContent = '笔要从朱砂线的起点落下。';
+      return;
+    }
+    tracing = true;
+    ALCH_FEEL.dragging = true;
+    idx = 0;
+    maxOff = 0;
+    sumOff = 0;
+    offN = 0;
+    svg.classList.add('tracing');
+    paint();
+    sfx('fu_start', true);
+    alchBeat('strokeStart');
+    try { svg.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
+  };
+  svg.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  ALCH_FEEL.cleanup = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+}
+
+function alchCommit() {
+  const info = alchHeatInfo();
+  if (!info || ALCH.stage !== 'fire') return;
+  const { r } = info;
+  const line = r.line;
+  const gate = alchemy.canCraft(state, r.id, ALCH.heatId);
+  if (!gate.ok) { toast(gate.why || '开不了炉。'); alchResetFlow(); alchReopen(line); return; }
+  ALCH.stage = 'firing';
+  alchBeat('fireStart');
+  const res = alchemy.craft(state, r.id, ALCH.heatId);
+  if (!res.ok) { toast(res.why || '开不了炉。'); alchResetFlow(); alchReopen(line); return; }
+  ALCH.result = res;
+  if (res.success) gain('alchemy', 22, true);
+  save();
+  syncHud();
+  if (life.isDead(state)) { showDeath(); return; }
+  // W7-C3：成丹 / 炸炉只响一条（结果音），不再叠开炉起手音。
+  alchReopen(line);
+  alchLater(() => {
+    if (ALCH.stage !== 'firing') return;
+    sfx(res.success ? (line === 'fu' ? 'fu_done' : 'alchemy_done') : 'alchemy_boom', true);
+    alchBeat('result');
+    ALCH.stage = 'result';
+    if (panelRoot.classList.contains('open') && (panelRoot.dataset.pid === 'alchemy' || panelRoot.dataset.pid === 'fu')) alchReopen(line);
+  }, alchReduceMotion() ? 160 : 620);
+}
+
 function bindAlchemy() {
+  alchCancelFeel();
   const pid = panelRoot.dataset.pid === 'fu' ? 'fu' : 'alchemy';
   const reopen = () => openPanel(pid);
   panelRoot.querySelectorAll('[data-g12-old-craft]').forEach((b) => {
@@ -4591,28 +5105,29 @@ function bindAlchemy() {
     b.addEventListener('click', () => {
       const want = b.dataset.alchTab === 'fu' ? 'fu' : 'dan';
       ALCH.tab = want;
+      alchResetFlow();
       ALCH.recipeId = null;
-      ALCH.result = null;
       if (pid === 'fu' && want === 'dan') { openPanel('alchemy', 'dan'); return; }
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-pick]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       ALCH.recipeId = b.dataset.alchPick;
-      ALCH.result = null;
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-back]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       ALCH.recipeId = null;
-      ALCH.result = null;
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-gather]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       const r = alchemy.gather(state, b.dataset.alchGather);
       save();
       syncHud();
@@ -4624,27 +5139,43 @@ function bindAlchemy() {
   panelRoot.querySelectorAll('[data-alch-craft]').forEach((b) => {
     b.addEventListener('click', () => {
       const recipe = alchemy.RECIPE_BY_ID[ALCH.recipeId] || {};
+      const heatId = b.dataset.alchCraft;
+      const gate = alchemy.canCraft(state, ALCH.recipeId, heatId);
+      if (!gate.ok) return toast(gate.why || '开不了炉。');
       const line = recipe.line || (ALCH.tab === 'fu' ? 'fu' : 'dan');
-      const r = alchemy.craft(state, ALCH.recipeId, b.dataset.alchCraft);
-      if (!r.ok) return toast(r.why || '开不了炉。');
-      // 成丹 / 炸炉只响一条：成丹是暖五声，炸炉是闷响；不再叠开炉起手音。
-      if (r.success) {
-        gain('alchemy', 22, true);
-        sfx(line === 'fu' ? 'fu_done' : 'alchemy_done', true);
-      } else {
-        sfx('alchemy_boom', true);
-      }
-      ALCH.result = r;
-      save();
-      syncHud();
-      if (life.isDead(state)) return showDeath();
-      reopen();
+      alchResetFlow();
+      ALCH.heatId = heatId;
+      ALCH.stage = 'feed';
+      ALCH.feel = { line, heatId, t0: performance.now(), beats: { pick: 0 }, feed: null, heat: null, stroke: null };
+      alchReopen(line);
     });
   });
+  const feedBtn = document.getElementById('alch-feed-btn');
+  if (feedBtn) feedBtn.addEventListener('click', () => alchStartFeedDrop());
+  const firebar = document.getElementById('alch-firebar');
+  if (firebar) bindAlchHeatBar(firebar);
+  const strokeSvg = document.getElementById('alch-stroke-svg');
+  if (strokeSvg) bindAlchStroke(strokeSvg);
+  const fireBtn = document.getElementById('alch-fire-btn');
+  if (fireBtn) fireBtn.addEventListener('click', () => alchCommit());
+  const retryFeel = document.getElementById('alch-retry-feel');
+  if (retryFeel) {
+    retryFeel.addEventListener('click', () => {
+      if (!ALCH.feel) return;
+      const info = alchHeatInfo();
+      if (!info) return;
+      const line = info.r.line;
+      alchCancelFeel();
+      if (line === 'fu') ALCH.feel.stroke = null; else ALCH.feel.heat = null;
+      ALCH.stage = line === 'fu' ? 'stroke' : 'heat';
+      alchBeat(ALCH.stage + 'Start');
+      alchReopen(line);
+    });
+  }
   const again = document.getElementById('alch-again');
   if (again) {
     again.addEventListener('click', () => {
-      ALCH.result = null;
+      alchResetFlow();
       ALCH.recipeId = null;
       reopen();
     });
@@ -4652,7 +5183,7 @@ function bindAlchemy() {
   const toBag = document.getElementById('alch-to-bag');
   if (toBag) {
     toBag.addEventListener('click', () => {
-      ALCH.result = null;
+      alchResetFlow();
       ALCH.recipeId = null;
       openPanel('bio', 'bag');
     });
@@ -9239,7 +9770,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
