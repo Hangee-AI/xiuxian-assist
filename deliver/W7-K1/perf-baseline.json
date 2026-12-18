@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-18T20:10:02.520Z",
+  "base": "local dist http server (no-store)",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 3,
+  "results": {
+    "scenes": {
+      "runs": 3,
+      "ok": 3,
+      "interactive": {
+        "median": 313,
+        "min": 153,
+        "max": 325,
+        "raw": [
+          313,
+          325,
+          153
+        ]
+      },
+      "fcp": {
+        "median": 256,
+        "raw": [
+          264,
+          256,
+          128
+        ]
+      },
+      "dcl": {
+        "median": 273,
+        "raw": [
+          273,
+          291,
+          124
+        ]
+      },
+      "load": {
+        "median": 311,
+        "raw": [
+          311,
+          326,
+          148
+        ]
+      },
+      "requests": {
+        "median": 8,
+        "raw": [
+          8,
+          8,
+          8
+        ]
+      },
+      "bytes": {
+        "median": 3493050,
+        "raw": [
+          3493050,
+          3493050,
+          3493050
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/scenes.html",
+          "status": 200,
+          "bytes": 317128
+        },
+        {
+          "url": "/scenes-mobile-fix.css",
+          "status": 200,
+          "bytes": 2478
+        },
+        {
+          "url": "/scenes.js?v=20261124",
+          "status": 200,
+          "bytes": 2859360
+        },
+        {
+          "url": "/assets/npc/w7/aheng-jing.png",
+          "status": 200,
+          "bytes": 192373
+        },
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 53426
+        },
+        {
+          "url": "/abyss.html",
+          "status": 200,
+          "bytes": 43717
+        },
+        {
+          "url": "/petal2d.html",
+          "status": 200,
+          "bytes": 24568
+        },
+        {
+          "url": "/dungeon.html",
+          "status": 200,
+          "bytes": 0
+        }
+      ]
+    }
+  }
+}

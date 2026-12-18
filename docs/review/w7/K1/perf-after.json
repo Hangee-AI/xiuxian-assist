@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-18T20:10:01.965Z",
+  "base": "local dist http server (no-store)",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 3,
+  "results": {
+    "scenes": {
+      "runs": 3,
+      "ok": 3,
+      "interactive": {
+        "median": 302,
+        "min": 273,
+        "max": 380,
+        "raw": [
+          273,
+          302,
+          380
+        ]
+      },
+      "fcp": {
+        "median": 224,
+        "raw": [
+          228,
+          116,
+          224
+        ]
+      },
+      "dcl": {
+        "median": 236,
+        "raw": [
+          236,
+          215,
+          356
+        ]
+      },
+      "load": {
+        "median": 297,
+        "raw": [
+          271,
+          297,
+          381
+        ]
+      },
+      "requests": {
+        "median": 17,
+        "raw": [
+          17,
+          18,
+          17
+        ]
+      },
+      "bytes": {
+        "median": 3513458,
+        "raw": [
+          3513458,
+          3558589,
+          3513458
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/scenes.html",
+          "status": 200,
+          "bytes": 317128
+        },
+        {
+          "url": "/scenes-mobile-fix.css",
+          "status": 200,
+          "bytes": 2478
+        },
+        {
+          "url": "/scenes.js?v=20261124",
+          "status": 200,
+          "bytes": 711875
+        },
+        {
+          "url": "/chunks/chunk-KALNPOUF.js",
+          "status": 200,
+          "bytes": 3882
+        },
+        {
+          "url": "/chunks/chunk-HZFK4BLF.js",
+          "status": 200,
+          "bytes": 21582
+        },
+        {
+          "url": "/chunks/chunk-P52XLPVZ.js",
+          "status": 200,
+          "bytes": 4063
+        },
+        {
+          "url": "/chunks/chunk-Q2BMJBMH.js",
+          "status": 200,
+          "bytes": 59478
+        },
+        {
+          "url": "/chunks/chunk-EWQSTT4J.js",
+          "status": 200,
+          "bytes": 47469
+        },
+        {
+          "url": "/chunks/chunk-FMPLDUQ5.js",
+          "status": 200,
+          "bytes": 671
+        },
+        {
+          "url": "/chunks/chunk-UWFI2BLS.js",
+          "status": 200,
+          "bytes": 2755
+        },
+        {
+          "url": "/chunks/chunk-DOPJZSJA.js",
+          "status": 200,
+          "bytes": 12146
+        },
+        {
+          "url": "/chunks/chunk-B2OV6XJV.js",
+          "status": 200,
+          "bytes": 2036746
+        },
+        {
+          "url": "/assets/npc/w7/aheng-jing.webp",
+          "status": 200,
+          "bytes": 171460
+        },
+        {
+          "url": "/shijing.html",
+          "status": 200,
+          "bytes": 53440
+        },
+        {
+          "url": "/abyss.html",
+          "status": 200,
+          "bytes": 43717
+        },
+        {
+          "url": "/petal2d.html",
+          "status": 200,
+          "bytes": 24568
+        },
+        {
+          "url": "/dungeon.html",
+          "status": 200,
+          "bytes": 0
+        }
+      ]
+    }
+  }
+}

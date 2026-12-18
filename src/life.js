@@ -82,7 +82,7 @@ for (const _extMap of _LEDGER_EXT_RETURNS) {
     LEDGER_RETURNS[_k] = [...(LEDGER_RETURNS[_k] || []), ...(_extMap[_k] || [])];
   }
 }
-import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine } from './data_chapters.js';
+import { CHAPTERS, RIVAL_ID, RIVAL_DEF, RIVAL_CARDS, CHAPTER_CARDS, chapterLine, bindChapterHelpers } from './data_chapters.js';
 import { ACT_GOALS, actGoalInfo, actGoalsTick, actCardFor, markActCardShown } from './act_goals.js';
 import { ANNUAL_ACTIONS, ANNUAL_ACTION_ORDER } from './data_actions.js';
 import { OUTPUT_NAMES as RECIPE_OUTPUT_NAMES } from './data_recipes.js';
@@ -5902,6 +5902,7 @@ EVENTS.push(...CHAIN2);
 EVENTS.push(...DAOX);
 // 因果三链的开头：借出去、救下来、结下仇。回响不在这里，到期由 ledgerEventFor 给。
 EVENTS.push(...LEDGER_OPENERS);
+bindChapterHelpers({ ensure, addFavor, log, spend, gainMerit, addLingshi, ledgerAdd });
 EVENTS.push(...RIVAL_CARDS);
 // 后山见闻：只有这一世在门径里走到过某一层，才开得出对应的卡。
 EVENTS.push(...TRIAL);

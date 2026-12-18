@@ -112,7 +112,7 @@ const openingEl = $('opening');
       openingEl.style.backgroundPosition = 'center';
     } catch { /* ignore */ }
   };
-  img.src = './assets/scenes/resp/realm-v3-960.jpg';
+  img.src = './assets/scenes/resp/realm-v3-960.webp';
 })();
 const fallbackEl = $('fallback');
 const hudDao = $('hud-dao');

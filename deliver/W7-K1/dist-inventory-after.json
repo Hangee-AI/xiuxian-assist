@@ -1,0 +1,901 @@
+{
+  "generatedAt": "2026-12-19",
+  "baseline": "lingxu/integration@b00c2f2",
+  "note": "W7-K1 改后 dist（干净 build:all 产物）",
+  "files": 223,
+  "totalBytes": 28647099,
+  "items": [
+    {
+      "file": "abyss.html",
+      "bytes": 43526
+    },
+    {
+      "file": "abyss.js",
+      "bytes": 241182
+    },
+    {
+      "file": "assets/art/w7/keyart-backhill-16x9.webp",
+      "bytes": 148882
+    },
+    {
+      "file": "assets/art/w7/keyart-backhill-9x16.webp",
+      "bytes": 147024
+    },
+    {
+      "file": "assets/art/w7/keyart-title-16x9.webp",
+      "bytes": 148592
+    },
+    {
+      "file": "assets/art/w7/keyart-title-9x16.webp",
+      "bytes": 149960
+    },
+    {
+      "file": "assets/art/w7/keyart-yujian-16x9.webp",
+      "bytes": 147982
+    },
+    {
+      "file": "assets/art/w7/keyart-yujian-9x16.webp",
+      "bytes": 147204
+    },
+    {
+      "file": "assets/cg/w7-e1.webp",
+      "bytes": 158226
+    },
+    {
+      "file": "assets/cg/w7-e10.webp",
+      "bytes": 157316
+    },
+    {
+      "file": "assets/cg/w7-e11.webp",
+      "bytes": 157398
+    },
+    {
+      "file": "assets/cg/w7-e12.webp",
+      "bytes": 155930
+    },
+    {
+      "file": "assets/cg/w7-e13.webp",
+      "bytes": 157128
+    },
+    {
+      "file": "assets/cg/w7-e14.webp",
+      "bytes": 156028
+    },
+    {
+      "file": "assets/cg/w7-e15.webp",
+      "bytes": 158158
+    },
+    {
+      "file": "assets/cg/w7-e16.webp",
+      "bytes": 155386
+    },
+    {
+      "file": "assets/cg/w7-e17.webp",
+      "bytes": 154816
+    },
+    {
+      "file": "assets/cg/w7-e18.webp",
+      "bytes": 158652
+    },
+    {
+      "file": "assets/cg/w7-e19.webp",
+      "bytes": 157688
+    },
+    {
+      "file": "assets/cg/w7-e2.webp",
+      "bytes": 159206
+    },
+    {
+      "file": "assets/cg/w7-e20.webp",
+      "bytes": 157036
+    },
+    {
+      "file": "assets/cg/w7-e21.webp",
+      "bytes": 154906
+    },
+    {
+      "file": "assets/cg/w7-e22.webp",
+      "bytes": 157118
+    },
+    {
+      "file": "assets/cg/w7-e23.webp",
+      "bytes": 158056
+    },
+    {
+      "file": "assets/cg/w7-e24.webp",
+      "bytes": 157584
+    },
+    {
+      "file": "assets/cg/w7-e25.webp",
+      "bytes": 158600
+    },
+    {
+      "file": "assets/cg/w7-e26.webp",
+      "bytes": 158596
+    },
+    {
+      "file": "assets/cg/w7-e27.webp",
+      "bytes": 157716
+    },
+    {
+      "file": "assets/cg/w7-e28.webp",
+      "bytes": 157958
+    },
+    {
+      "file": "assets/cg/w7-e29.webp",
+      "bytes": 157682
+    },
+    {
+      "file": "assets/cg/w7-e3.webp",
+      "bytes": 156470
+    },
+    {
+      "file": "assets/cg/w7-e30.webp",
+      "bytes": 158240
+    },
+    {
+      "file": "assets/cg/w7-e4.webp",
+      "bytes": 157216
+    },
+    {
+      "file": "assets/cg/w7-e5.webp",
+      "bytes": 158460
+    },
+    {
+      "file": "assets/cg/w7-e6.webp",
+      "bytes": 159276
+    },
+    {
+      "file": "assets/cg/w7-e7.webp",
+      "bytes": 159298
+    },
+    {
+      "file": "assets/cg/w7-e8.webp",
+      "bytes": 158746
+    },
+    {
+      "file": "assets/cg/w7-e9.webp",
+      "bytes": 159636
+    },
+    {
+      "file": "assets/endings/ending-ascend-v1-portrait.webp",
+      "bytes": 57696
+    },
+    {
+      "file": "assets/endings/ending-ascend-v1.webp",
+      "bytes": 56912
+    },
+    {
+      "file": "assets/endings/ending-fall-v1-portrait.webp",
+      "bytes": 77954
+    },
+    {
+      "file": "assets/endings/ending-fall-v1.webp",
+      "bytes": 79702
+    },
+    {
+      "file": "assets/endings/ending-passing-v1-portrait.webp",
+      "bytes": 57178
+    },
+    {
+      "file": "assets/endings/ending-passing-v1.webp",
+      "bytes": 65800
+    },
+    {
+      "file": "assets/endings/ending-retire-v1-portrait.webp",
+      "bytes": 74372
+    },
+    {
+      "file": "assets/endings/ending-retire-v1.webp",
+      "bytes": 69766
+    },
+    {
+      "file": "assets/fonts/LICENSE-NotoSerifSC.txt",
+      "bytes": 4350
+    },
+    {
+      "file": "assets/fonts/NotoSerifSC-subset.woff2",
+      "bytes": 1497964
+    },
+    {
+      "file": "assets/gate-lite-CvrmtZB1.webp",
+      "bytes": 163728
+    },
+    {
+      "file": "assets/index-C8bpnKBU.css",
+      "bytes": 52789
+    },
+    {
+      "file": "assets/index-Cir1YPoC.js",
+      "bytes": 94116
+    },
+    {
+      "file": "assets/npc/h04r/h04r-baitang-256.webp",
+      "bytes": 8384
+    },
+    {
+      "file": "assets/npc/h04r/h04r-baitang-40.webp",
+      "bytes": 800
+    },
+    {
+      "file": "assets/npc/h04r/h04r-baitang.webp",
+      "bytes": 41480
+    },
+    {
+      "file": "assets/npc/h04r/h04r-chen-256.webp",
+      "bytes": 7566
+    },
+    {
+      "file": "assets/npc/h04r/h04r-chen-40.webp",
+      "bytes": 734
+    },
+    {
+      "file": "assets/npc/h04r/h04r-chen.webp",
+      "bytes": 37366
+    },
+    {
+      "file": "assets/npc/h04r/h04r-nvzi-256.webp",
+      "bytes": 6358
+    },
+    {
+      "file": "assets/npc/h04r/h04r-nvzi-40.webp",
+      "bytes": 736
+    },
+    {
+      "file": "assets/npc/h04r/h04r-nvzi.webp",
+      "bytes": 27190
+    },
+    {
+      "file": "assets/npc/h04r/h04r-qingwu-256.webp",
+      "bytes": 8252
+    },
+    {
+      "file": "assets/npc/h04r/h04r-qingwu-40.webp",
+      "bytes": 684
+    },
+    {
+      "file": "assets/npc/h04r/h04r-qingwu.webp",
+      "bytes": 39702
+    },
+    {
+      "file": "assets/npc/h04r/h04r-zongzhu-256.webp",
+      "bytes": 6224
+    },
+    {
+      "file": "assets/npc/h04r/h04r-zongzhu-40.webp",
+      "bytes": 728
+    },
+    {
+      "file": "assets/npc/h04r/h04r-zongzhu.webp",
+      "bytes": 27460
+    },
+    {
+      "file": "assets/npc/w7/aheng-jing.webp",
+      "bytes": 171282
+    },
+    {
+      "file": "assets/npc/w7/aheng-jue.webp",
+      "bytes": 149872
+    },
+    {
+      "file": "assets/npc/w7/aheng-shang.webp",
+      "bytes": 150302
+    },
+    {
+      "file": "assets/npc/w7/aheng-xiao.webp",
+      "bytes": 166482
+    },
+    {
+      "file": "assets/npc/w7/aheng.webp",
+      "bytes": 165634
+    },
+    {
+      "file": "assets/npc/w7/baitang.webp",
+      "bytes": 147658
+    },
+    {
+      "file": "assets/npc/w7/jiangyi.webp",
+      "bytes": 155664
+    },
+    {
+      "file": "assets/npc/w7/lib_clerk.webp",
+      "bytes": 119456
+    },
+    {
+      "file": "assets/npc/w7/peiqi.webp",
+      "bytes": 131754
+    },
+    {
+      "file": "assets/npc/w7/qingwu.webp",
+      "bytes": 161914
+    },
+    {
+      "file": "assets/npc/w7/shen.webp",
+      "bytes": 122966
+    },
+    {
+      "file": "assets/npc/w7/swordmaid.webp",
+      "bytes": 154508
+    },
+    {
+      "file": "assets/npc/w7/xiaoman.webp",
+      "bytes": 116248
+    },
+    {
+      "file": "assets/npc/w7/zhaoyu.webp",
+      "bytes": 160872
+    },
+    {
+      "file": "assets/npc/w7/zhouyan.webp",
+      "bytes": 160320
+    },
+    {
+      "file": "assets/npc/w7/zongzhu.webp",
+      "bytes": 120026
+    },
+    {
+      "file": "assets/scenes/alchemy-v3.webp",
+      "bytes": 87268
+    },
+    {
+      "file": "assets/scenes/cave-v3.webp",
+      "bytes": 92592
+    },
+    {
+      "file": "assets/scenes/forest-v3.webp",
+      "bytes": 85942
+    },
+    {
+      "file": "assets/scenes/fu-v3.webp",
+      "bytes": 80830
+    },
+    {
+      "file": "assets/scenes/gate-lite.webp",
+      "bytes": 163728
+    },
+    {
+      "file": "assets/scenes/gate-v3.webp",
+      "bytes": 73278
+    },
+    {
+      "file": "assets/scenes/keyart-v3-a.jpg",
+      "bytes": 461926
+    },
+    {
+      "file": "assets/scenes/keyart-v3-b.webp",
+      "bytes": 89508
+    },
+    {
+      "file": "assets/scenes/keyart-v3-c.webp",
+      "bytes": 99630
+    },
+    {
+      "file": "assets/scenes/library-v3.webp",
+      "bytes": 78926
+    },
+    {
+      "file": "assets/scenes/plaza-v3.webp",
+      "bytes": 94964
+    },
+    {
+      "file": "assets/scenes/realm-v3.webp",
+      "bytes": 67498
+    },
+    {
+      "file": "assets/scenes/resp/alchemy-v3-1280.webp",
+      "bytes": 43110
+    },
+    {
+      "file": "assets/scenes/resp/alchemy-v3-1440.webp",
+      "bytes": 51220
+    },
+    {
+      "file": "assets/scenes/resp/alchemy-v3-640.webp",
+      "bytes": 17224
+    },
+    {
+      "file": "assets/scenes/resp/alchemy-v3-960.webp",
+      "bytes": 28914
+    },
+    {
+      "file": "assets/scenes/resp/cave-v3-1280.webp",
+      "bytes": 46648
+    },
+    {
+      "file": "assets/scenes/resp/cave-v3-1440.webp",
+      "bytes": 57184
+    },
+    {
+      "file": "assets/scenes/resp/cave-v3-640.webp",
+      "bytes": 14214
+    },
+    {
+      "file": "assets/scenes/resp/cave-v3-960.webp",
+      "bytes": 29654
+    },
+    {
+      "file": "assets/scenes/resp/forest-v3-1280.webp",
+      "bytes": 45986
+    },
+    {
+      "file": "assets/scenes/resp/forest-v3-1440.webp",
+      "bytes": 53870
+    },
+    {
+      "file": "assets/scenes/resp/forest-v3-640.webp",
+      "bytes": 19224
+    },
+    {
+      "file": "assets/scenes/resp/forest-v3-960.webp",
+      "bytes": 32072
+    },
+    {
+      "file": "assets/scenes/resp/fu-v3-1280.webp",
+      "bytes": 38440
+    },
+    {
+      "file": "assets/scenes/resp/fu-v3-1440.webp",
+      "bytes": 46572
+    },
+    {
+      "file": "assets/scenes/resp/fu-v3-640.webp",
+      "bytes": 14016
+    },
+    {
+      "file": "assets/scenes/resp/fu-v3-960.webp",
+      "bytes": 25360
+    },
+    {
+      "file": "assets/scenes/resp/gate-v3-1280.webp",
+      "bytes": 37658
+    },
+    {
+      "file": "assets/scenes/resp/gate-v3-1440.webp",
+      "bytes": 44954
+    },
+    {
+      "file": "assets/scenes/resp/gate-v3-640.webp",
+      "bytes": 14228
+    },
+    {
+      "file": "assets/scenes/resp/gate-v3-960.webp",
+      "bytes": 24976
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "bytes": 104034
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-a-1600.webp",
+      "bytes": 42448
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-a-960.jpg",
+      "bytes": 46914
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-a-960.webp",
+      "bytes": 22266
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-b-1600.webp",
+      "bytes": 33244
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-b-960.webp",
+      "bytes": 15990
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-c-1600.webp",
+      "bytes": 43934
+    },
+    {
+      "file": "assets/scenes/resp/keyart-v3-c-960.webp",
+      "bytes": 21500
+    },
+    {
+      "file": "assets/scenes/resp/library-v3-1280.webp",
+      "bytes": 42436
+    },
+    {
+      "file": "assets/scenes/resp/library-v3-1440.webp",
+      "bytes": 49268
+    },
+    {
+      "file": "assets/scenes/resp/library-v3-640.webp",
+      "bytes": 15868
+    },
+    {
+      "file": "assets/scenes/resp/library-v3-960.webp",
+      "bytes": 28100
+    },
+    {
+      "file": "assets/scenes/resp/plaza-v3-1280.webp",
+      "bytes": 45508
+    },
+    {
+      "file": "assets/scenes/resp/plaza-v3-1440.webp",
+      "bytes": 55746
+    },
+    {
+      "file": "assets/scenes/resp/plaza-v3-640.webp",
+      "bytes": 18512
+    },
+    {
+      "file": "assets/scenes/resp/plaza-v3-960.webp",
+      "bytes": 30318
+    },
+    {
+      "file": "assets/scenes/resp/realm-v3-1280.webp",
+      "bytes": 33432
+    },
+    {
+      "file": "assets/scenes/resp/realm-v3-1440.webp",
+      "bytes": 40330
+    },
+    {
+      "file": "assets/scenes/resp/realm-v3-640.webp",
+      "bytes": 13154
+    },
+    {
+      "file": "assets/scenes/resp/realm-v3-960.webp",
+      "bytes": 22924
+    },
+    {
+      "file": "assets/scenes/resp/sect-map-v3-1280.webp",
+      "bytes": 62112
+    },
+    {
+      "file": "assets/scenes/resp/sect-map-v3-1440.webp",
+      "bytes": 73982
+    },
+    {
+      "file": "assets/scenes/resp/sect-map-v3-640.webp",
+      "bytes": 22686
+    },
+    {
+      "file": "assets/scenes/resp/sect-map-v3-960.webp",
+      "bytes": 41814
+    },
+    {
+      "file": "assets/scenes/resp/shop-v3-1280.webp",
+      "bytes": 29452
+    },
+    {
+      "file": "assets/scenes/resp/shop-v3-1440.webp",
+      "bytes": 35330
+    },
+    {
+      "file": "assets/scenes/resp/shop-v3-640.webp",
+      "bytes": 12516
+    },
+    {
+      "file": "assets/scenes/resp/shop-v3-960.webp",
+      "bytes": 20424
+    },
+    {
+      "file": "assets/scenes/resp/tribulation-v3-1280.webp",
+      "bytes": 38890
+    },
+    {
+      "file": "assets/scenes/resp/tribulation-v3-1440.webp",
+      "bytes": 46708
+    },
+    {
+      "file": "assets/scenes/resp/tribulation-v3-640.webp",
+      "bytes": 14128
+    },
+    {
+      "file": "assets/scenes/resp/tribulation-v3-960.webp",
+      "bytes": 25368
+    },
+    {
+      "file": "assets/scenes/resp/zhen-v3-1280.webp",
+      "bytes": 41460
+    },
+    {
+      "file": "assets/scenes/resp/zhen-v3-1440.webp",
+      "bytes": 50286
+    },
+    {
+      "file": "assets/scenes/resp/zhen-v3-640.webp",
+      "bytes": 16062
+    },
+    {
+      "file": "assets/scenes/resp/zhen-v3-960.webp",
+      "bytes": 28170
+    },
+    {
+      "file": "assets/scenes/sect-map-v3.webp",
+      "bytes": 113530
+    },
+    {
+      "file": "assets/scenes/shop-v3.webp",
+      "bytes": 59068
+    },
+    {
+      "file": "assets/scenes/tribulation-v3.webp",
+      "bytes": 74266
+    },
+    {
+      "file": "assets/scenes/zhen-v3.webp",
+      "bytes": 78984
+    },
+    {
+      "file": "assets/share-card-DKqUF-0a.js",
+      "bytes": 23214
+    },
+    {
+      "file": "assets/share-card-model-BAgbAi9_.js",
+      "bytes": 1695793
+    },
+    {
+      "file": "assets/textures/cloud.jpg",
+      "bytes": 55650
+    },
+    {
+      "file": "assets/textures/paper.jpg",
+      "bytes": 44483
+    },
+    {
+      "file": "assets/voice/bgm/bgm-backhill-01.ogg",
+      "bytes": 836388
+    },
+    {
+      "file": "assets/voice/bgm/bgm-gate-01.ogg",
+      "bytes": 816827
+    },
+    {
+      "file": "assets/voice/bgm/bgm-main-01.ogg",
+      "bytes": 888608
+    },
+    {
+      "file": "assets/voice/bgm/bgm-tribulation-01.ogg",
+      "bytes": 997902
+    },
+    {
+      "file": "assets/voice/bgm/theme-title-01.ogg",
+      "bytes": 644295
+    },
+    {
+      "file": "assets/voice/sfx/chest_open.mp3",
+      "bytes": 31077
+    },
+    {
+      "file": "assets/voice/sfx/sfx-alchemy-done.ogg",
+      "bytes": 11785
+    },
+    {
+      "file": "assets/voice/sfx/sfx-break-fail.ogg",
+      "bytes": 8383
+    },
+    {
+      "file": "assets/voice/sfx/sfx-break-ok.ogg",
+      "bytes": 14395
+    },
+    {
+      "file": "assets/voice/sfx/sfx-brush-write.ogg",
+      "bytes": 8436
+    },
+    {
+      "file": "assets/voice/sfx/sfx-btn-click.ogg",
+      "bytes": 6645
+    },
+    {
+      "file": "assets/voice/sfx/sfx-card-flip.ogg",
+      "bytes": 7229
+    },
+    {
+      "file": "assets/voice/sfx/sfx-codex-open.ogg",
+      "bytes": 10811
+    },
+    {
+      "file": "assets/voice/sfx/sfx-echo.ogg",
+      "bytes": 11678
+    },
+    {
+      "file": "assets/voice/sfx/sfx-ending-bell.ogg",
+      "bytes": 12299
+    },
+    {
+      "file": "assets/voice/sfx/sfx-fail.ogg",
+      "bytes": 7282
+    },
+    {
+      "file": "assets/voice/sfx/sfx-ledger-settle.ogg",
+      "bytes": 9023
+    },
+    {
+      "file": "assets/voice/sfx/sfx-paper-page.ogg",
+      "bytes": 8564
+    },
+    {
+      "file": "assets/voice/sfx/sfx-seal-stamp.ogg",
+      "bytes": 6113
+    },
+    {
+      "file": "assets/voice/sfx/sfx-sword-ring.ogg",
+      "bytes": 13136
+    },
+    {
+      "file": "assets/voice/sfx/sfx-talk-tick.ogg",
+      "bytes": 5669
+    },
+    {
+      "file": "assets/voice/sfx/sfx-thunder.ogg",
+      "bytes": 11998
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-allsword.ogg",
+      "bytes": 16536
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-break.ogg",
+      "bytes": 9066
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-insight.ogg",
+      "bytes": 11190
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-nine.ogg",
+      "bytes": 7856
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-pickup.ogg",
+      "bytes": 8701
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-rain.ogg",
+      "bytes": 16304
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-seal.ogg",
+      "bytes": 12221
+    },
+    {
+      "file": "assets/voice/sfx/sfx-yj-slash.ogg",
+      "bytes": 9031
+    },
+    {
+      "file": "backhill.html",
+      "bytes": 55371
+    },
+    {
+      "file": "backhill.js",
+      "bytes": 238822
+    },
+    {
+      "file": "chunks/chunk-B2OV6XJV.js",
+      "bytes": 2036547
+    },
+    {
+      "file": "chunks/chunk-CPQGRCOT.js",
+      "bytes": 706034
+    },
+    {
+      "file": "chunks/chunk-CQMZA4ZY.js",
+      "bytes": 475
+    },
+    {
+      "file": "chunks/chunk-DOPJZSJA.js",
+      "bytes": 11949
+    },
+    {
+      "file": "chunks/chunk-EWQSTT4J.js",
+      "bytes": 47272
+    },
+    {
+      "file": "chunks/chunk-FMPLDUQ5.js",
+      "bytes": 476
+    },
+    {
+      "file": "chunks/chunk-G4QWXWMR.js",
+      "bytes": 57422
+    },
+    {
+      "file": "chunks/chunk-HZFK4BLF.js",
+      "bytes": 21385
+    },
+    {
+      "file": "chunks/chunk-KALNPOUF.js",
+      "bytes": 3686
+    },
+    {
+      "file": "chunks/chunk-KOFV3FZD.js",
+      "bytes": 71036
+    },
+    {
+      "file": "chunks/chunk-P52XLPVZ.js",
+      "bytes": 3867
+    },
+    {
+      "file": "chunks/chunk-PUQRAPUK.js",
+      "bytes": 527
+    },
+    {
+      "file": "chunks/chunk-Q2BMJBMH.js",
+      "bytes": 59281
+    },
+    {
+      "file": "chunks/chunk-UWFI2BLS.js",
+      "bytes": 2559
+    },
+    {
+      "file": "dungeon.html",
+      "bytes": 1472953
+    },
+    {
+      "file": "index.html",
+      "bytes": 32834
+    },
+    {
+      "file": "pano.js",
+      "bytes": 80933
+    },
+    {
+      "file": "panorama.html",
+      "bytes": 50267
+    },
+    {
+      "file": "petal2d.html",
+      "bytes": 24377
+    },
+    {
+      "file": "petal2d.js",
+      "bytes": 75236
+    },
+    {
+      "file": "pfx-lite.js",
+      "bytes": 1143335
+    },
+    {
+      "file": "scenes-mobile-fix.css",
+      "bytes": 2289
+    },
+    {
+      "file": "scenes.html",
+      "bytes": 316936
+    },
+    {
+      "file": "scenes.js",
+      "bytes": 711677
+    },
+    {
+      "file": "secret-realm.html",
+      "bytes": 24886
+    },
+    {
+      "file": "secret-realm.js",
+      "bytes": 220748
+    },
+    {
+      "file": "sfx.js",
+      "bytes": 879
+    },
+    {
+      "file": "shijing.html",
+      "bytes": 53249
+    },
+    {
+      "file": "shijing.js",
+      "bytes": 117428
+    },
+    {
+      "file": "src/abyss/outerReward.js",
+      "bytes": 311
+    },
+    {
+      "file": "sw.js",
+      "bytes": 7863
+    },
+    {
+      "file": "yujian.html",
+      "bytes": 27548
+    },
+    {
+      "file": "yujian.js",
+      "bytes": 91450
+    }
+  ]
+}

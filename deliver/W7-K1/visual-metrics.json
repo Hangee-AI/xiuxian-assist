@@ -1,0 +1,139 @@
+{
+  "pairs": 13,
+  "rows": [
+    {
+      "name": "01-title-desktop",
+      "width": 1440,
+      "height": 900,
+      "psnr": 48.82,
+      "ssim": 0.996,
+      "mae": 0.377,
+      "beforeBytes": 104923,
+      "afterBytes": 105209
+    },
+    {
+      "name": "02-title-mobile",
+      "width": 390,
+      "height": 844,
+      "psnr": 52.9,
+      "ssim": 0.999,
+      "mae": 0.169,
+      "beforeBytes": 50555,
+      "afterBytes": 50513
+    },
+    {
+      "name": "03-first-card",
+      "width": 1440,
+      "height": 900,
+      "psnr": 46.39,
+      "ssim": 0.9919,
+      "mae": 0.538,
+      "beforeBytes": 103473,
+      "afterBytes": 97527
+    },
+    {
+      "name": "04-scene-map",
+      "width": 1440,
+      "height": 900,
+      "psnr": 31.1,
+      "ssim": 0.9676,
+      "mae": 1.703,
+      "beforeBytes": 189095,
+      "afterBytes": 179742
+    },
+    {
+      "name": "05-event-card-cg",
+      "width": 1440,
+      "height": 900,
+      "psnr": 42.18,
+      "ssim": 0.9909,
+      "mae": 0.496,
+      "beforeBytes": 147962,
+      "afterBytes": 144611
+    },
+    {
+      "name": "06-event-card-portrait",
+      "width": 1440,
+      "height": 900,
+      "psnr": 49.85,
+      "ssim": 0.9963,
+      "mae": 0.405,
+      "beforeBytes": 137657,
+      "afterBytes": 135101
+    },
+    {
+      "name": "07-codex-cg",
+      "width": 1440,
+      "height": 900,
+      "psnr": 51.19,
+      "ssim": 0.9975,
+      "mae": 0.284,
+      "beforeBytes": 115651,
+      "afterBytes": 114157
+    },
+    {
+      "name": "08-bio-self",
+      "width": 1440,
+      "height": 900,
+      "psnr": 52.07,
+      "ssim": 0.9977,
+      "mae": 0.244,
+      "beforeBytes": 124658,
+      "afterBytes": 123163
+    },
+    {
+      "name": "09-person-qingwu",
+      "width": 1440,
+      "height": 900,
+      "psnr": 52.1,
+      "ssim": 0.9977,
+      "mae": 0.243,
+      "beforeBytes": 119464,
+      "afterBytes": 118094
+    },
+    {
+      "name": "10-death-ending",
+      "width": 1440,
+      "height": 900,
+      "psnr": 45.97,
+      "ssim": 0.9943,
+      "mae": 0.369,
+      "beforeBytes": 105257,
+      "afterBytes": 103144
+    },
+    {
+      "name": "11-share-card",
+      "width": 1440,
+      "height": 900,
+      "psnr": 66.0,
+      "ssim": 0.9999,
+      "mae": 0.013,
+      "beforeBytes": 70187,
+      "afterBytes": 70202
+    },
+    {
+      "name": "12-panel-archive",
+      "width": 1440,
+      "height": 900,
+      "psnr": 52.11,
+      "ssim": 0.9976,
+      "mae": 0.243,
+      "beforeBytes": 116984,
+      "afterBytes": 115446
+    },
+    {
+      "name": "13-scene-forest",
+      "width": 1440,
+      "height": 900,
+      "psnr": 33.44,
+      "ssim": 0.982,
+      "mae": 1.239,
+      "beforeBytes": 147747,
+      "afterBytes": 138945
+    }
+  ],
+  "avgPsnr": 48.01,
+  "minPsnr": 31.1,
+  "avgSsim": 0.993,
+  "minSsim": 0.9676
+}
