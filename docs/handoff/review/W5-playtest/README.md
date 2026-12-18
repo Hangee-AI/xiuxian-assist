@@ -1,5 +1,7 @@
 # W5 真人试玩 · 回收整理模板（P-16 / P-21）
 
+> **【历史参考 · 已被取代】** 本文件是 W5 回收模板；当前执行以 `docs/packaging/P-21-v2/05-recovery-and-analysis.md` 为准，主文档 `docs/packaging/P-21-playtest-kit.md`。
+
 > 2026-12-17 · 包装助手 · 对应 `docs/handoff/DISPATCH_W5_VISIBLE.md` §1.4 / P-21 卡 / P-16
 > 配套主持材料：`docs/packaging/P-21-w5-playtest-host-kit.md`
 > 用途：用户自行组织 5 位真人试玩后，把 5 份记录汇总成一张表。
