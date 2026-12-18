@@ -1,0 +1,33 @@
+PASS 1440x900 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 1440x900 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 1440x900 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 1440x900 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 1440x900 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 1440x900 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 1440x900 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 1440x900 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 1440x900 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1781（上限 10000ms）
+PASS 1440x900 落定后首屏可見文字 ≤80 字 · 78字
+PASS 1440x900 点选另一张牌：朱砂印与解释随之切换 · on=shoucai explain=一文钱掰两半花，落进袋里就不肯再出来。
+PASS 1440x900 10 秒内完成一次选择并落定 · chooseMs=6690ms（含截图/校验；上限 10000ms）fateCard=shoucai
+PASS 1440x900 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 390x844 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 390x844 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 390x844 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 390x844 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 390x844 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 390x844 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 390x844 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 390x844 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 390x844 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1780（上限 10000ms）
+PASS 390x844 落定后首屏可見文字 ≤80 字 · 78字
+PASS 390x844 点选另一张牌：朱砂印与解释随之切换 · on=zaohui explain=别人还在认字，你已经会替先生改错。
+PASS 390x844 10 秒内完成一次选择并落定 · chooseMs=4291ms（含截图/校验；上限 10000ms）fateCard=zaohui
+PASS 390x844 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 1440x900 reduced 减少动效：跳过翻牌动画且不锁输入 · motion=reduce flip=reduced lockMs=0 busy=false inert=false/false
+PASS 1440x900 reduced 立即落定：解释到手、无运行中动画、立即可点确认 · running>10ms=0 animNames=none explain=你从小运气不坏。山里人也这么说。 chosen=jiangu
+PASS 1440x900 reduced 无 JS pageError · 0
+PASS 1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看三张并定下 · gate=true skip=true reviewCards=3 picked=fuyuan
+PASS 1440x900 跳过回看无 JS pageError · 0
+================ 汇总 ================
+PASS 31 · FAIL 0
