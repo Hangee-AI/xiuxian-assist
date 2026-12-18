@@ -146,9 +146,9 @@ PASS 96 / FAIL 0
 ## 8. 交付 / 推送
 
 - 分支：`deliver/W7-E5`（基线 `lingxu/integration@d769fbb`）
-- 内容 + 报告 + 证据提交：见本分支 tip（`git log -1 --oneline`）；未 push `integration`/`main`，未 force。
-- 推送记录：`git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-E5`（token 只经临时 `GIT_ASKPASS`：Username→`x-access-token`、Password→token；先清 credential.helper；脚本已删除，未落盘/未写入 remote）。（最终回执见 `deliver/W7-E5/manifest.txt` 与本分支最后一次 docs 提交）
-- 备用 bundle（若 403 / 网络失败时走）：`/trae/shared/agv2_3674c8469421401743c759d62e1518eeee668f22/W7-E5/W7-E5.bundle`。
+- 内容 + 报告 + 证据提交：`37ae6023eee58ebdf72e4640280cfdf3162b3e56`（`37ae602`）；本段回执为紧随其后的 docs 提交（分支 tip）。
+- 推送记录：`git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-E5` **成功**（未 force；token 只经临时 `GIT_ASKPASS`：Username→`x-access-token`、Password→token；先清 credential.helper；脚本已删除，未落盘/未写入 remote）；`ls-remote` 实测：`37ae6023eee58ebdf72e4640280cfdf3162b3e56 refs/heads/deliver/W7-E5`；`lingxu/integration` 仍 `d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382`，`main` 仍 `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（本卡未改主线/整合分支）。
+- 备用 bundle（共享盘，基 `d769fbb` 增量）：`/trae/shared/agv2_3674c8469421401743c759d62e1518eeee668f22/W7-E5/W7-E5.bundle`，7.2MB，sha256 `0985a902c35c241741165ac74df7d3ffc1e561bb0fc5e2342ab2643a94f875b8`。
 - 未改路由/存档 key/版本号；未运行 `build-*` / `vite` / `release-check` / `publish.sh`。
 
 ## 9. 复跑命令
