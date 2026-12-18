@@ -1,0 +1,101 @@
+{
+  "file": "public/assets/voice/bgm/theme-title-01.ogg",
+  "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+  "bytes": 1010858,
+  "size_kb": 987.17,
+  "size_limit_bytes": 1200000,
+  "size_ok": true,
+  "decoded_duration_s": 72.0,
+  "decoded_samples": 3175200,
+  "sample_rate": 44100,
+  "channels": 2,
+  "duration_ok_60_90": true,
+  "peak_linear": 0.426653,
+  "peak_dbfs": -7.399,
+  "rms_dbfs": -20.32,
+  "clipped_samples_ge_0_999": 0,
+  "true_peak_dbfs": -7.4,
+  "integrated_lufs": -17.9,
+  "lra_lu": 7.0,
+  "loop_boundary": {
+    "seam": "last_sample -> first_sample",
+    "boundary_step": 0.005002,
+    "adjacent_step_median": 0.00533,
+    "adjacent_step_p99": 0.024718,
+    "adjacent_step_p999": 0.032637,
+    "adjacent_step_max": 0.044805,
+    "boundary_step_percentile": 46.704,
+    "d2_seam_max": 0.005352,
+    "d2_all_p999": 0.005614,
+    "d2_ratio_to_p999": 0.953,
+    "rms_tail_100ms": 0.034881,
+    "rms_head_100ms": 0.029497,
+    "rms_head_tail_ratio_db": -1.456,
+    "hf_6k_rms_seam_5ms": 0.00014096,
+    "hf_6k_rms_all": 0.0001288,
+    "hf_seam_to_all_db": 0.784
+  },
+  "spectrum": {
+    "method": "8192-pt Hann frames, hop 4096, averaged power spectrum (full decoded MP3)",
+    "spectral_centroid_hz": 431.76,
+    "band_energy_percent": {
+      "0-60Hz": 0.006,
+      "60-250Hz": 16.575,
+      "250-2000Hz": 83.155,
+      "2000-8000Hz": 0.263,
+      "8000-22050Hz": 0.0
+    },
+    "top_peaks_hz": [
+      {
+        "hz": 586.78,
+        "rel_db": 0.0
+      },
+      {
+        "hz": 441.43,
+        "rel_db": -1.39
+      },
+      {
+        "hz": 328.38,
+        "rel_db": -2.13
+      },
+      {
+        "hz": 296.08,
+        "rel_db": -4.42
+      },
+      {
+        "hz": 220.72,
+        "rel_db": -5.75
+      },
+      {
+        "hz": 495.26,
+        "rel_db": -6.67
+      },
+      {
+        "hz": 371.45,
+        "rel_db": -8.6
+      },
+      {
+        "hz": 183.03,
+        "rel_db": -8.76
+      },
+      {
+        "hz": 662.15,
+        "rel_db": -8.92
+      },
+      {
+        "hz": 145.35,
+        "rel_db": -9.95
+      }
+    ]
+  },
+  "checks": {
+    "duration_60_90": true,
+    "size_le_1_2mb": true,
+    "no_clipping": true,
+    "true_peak_le_minus1dbfs": true,
+    "loop_boundary_within_p99": true,
+    "loop_d2_within_3x_p999": true,
+    "seam_hf_no_spike_under_3db": true,
+    "seam_rms_within_3db": true
+  }
+}

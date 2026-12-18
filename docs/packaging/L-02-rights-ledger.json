@@ -5,7 +5,7 @@
   "package_scope": [
     "public/assets/**"
   ],
-  "scope_note": "包内运行素材 = public/assets/**（共 130 个文件，由 Vite/publish 复制到 dist/assets/**）。根 assets/scenes/gate-lite.webp 是构建源镜像（与 public 同名同 sha256），assets/CREDITS.md 是署名元数据，均不重复计数。",
+  "scope_note": "包内运行素材 = public/assets/**（W6-15 基线 130 个文件；W7-C1 新增主题曲 1 个后共 131 个，由 Vite/publish 复制到 dist/assets/**）。根 assets/scenes/gate-lite.webp 是构建源镜像（与 public 同名同 sha256），assets/CREDITS.md 是署名元数据，均不重复计数。",
   "fields_note": "缺凭证项标 BLOCKED；BGM 4 首为 record_only（已从包内移除，不计入一致率）；SDXL-turbo 仅参考，禁止进入交付。",
   "assets": [
     {
@@ -2350,6 +2350,24 @@
         1920
       ],
       "clearance": "CLEAR"
+    },
+    {
+      "group": "bgm",
+      "path": "public/assets/voice/bgm/theme-title-01.ogg",
+      "bytes": 1010858,
+      "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+      "status": "in_package",
+      "source": "项目自研程序化合成（W7-C1 主题曲《入墟》）：scripts/make-theme-w7c1.py（Python 3 + numpy，加法拨弦/箫/远钟/低音垫 + 72 s 环形合成与环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C1 原创）",
+      "acquired_date": "2026-12-18",
+      "commercial_use": "可商用（项目自有原创）",
+      "modifications": "72.000 s / 44.1 kHz / 立体声 / Vorbis q5；D 宫五声 60 BPM；环形写入 + 环形混响，整文件无缝循环；-17.9 LUFS，真峰 -7.4 dBFS（编码后解码实测）；ffmpeg libvorbis 编码",
+      "attribution": "不要求第三方署名；标题页制作名单已列「主题曲《入墟》· 项目程序化合成（W7-C1）」",
+      "evidence": "scripts/make-theme-w7c1.py; docs/review/w7/C1/theme-title-01.ogg; docs/review/w7/C1/measure.json; docs/review/w7/C1/ffprobe.json; docs/review/w7/C1/ebur128.txt; docs/review/w7/C1/LICENSE.md",
+      "usage": "标题页主题曲循环播放（src/title-theme.js；src/main.js:startTitleTheme）；供 W7-F1 预告片复用",
+      "tools_terms": "构建期工具：Python 3（PSF-2.0）、numpy（BSD-3-Clause）、ffmpeg（LGPL-2.1+）、libvorbis（BSD-3-Clause）；均不随游戏运行时分发；条款链接见 docs/review/w7/C1/LICENSE.md",
+      "clearance": "CLEAR"
     }
   ],
   "record_only": [
@@ -3192,5 +3210,20 @@
       "blocked_at": "素材实体不在本镜像/发布树，无法逐件核验",
       "evidence": "docs/packaging/A-21-rights-ledger.md §3.2/§6; docs/34-asset-inventory.md; scripts/publish.sh:114-115"
     }
+  },
+  "w7_c1": {
+    "date": "2026-12-18",
+    "task": "W7-C1 主题曲《入墟》",
+    "file": "public/assets/voice/bgm/theme-title-01.ogg",
+    "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+    "bytes": 1010858,
+    "duration_s": 72.0,
+    "format": "Ogg Vorbis q5 / 44.1 kHz / stereo",
+    "loudness_lufs": -17.9,
+    "true_peak_dbfs": -7.4,
+    "loop": "72.000 s 整文件循环；环形写入 + 环形混响；解码后首尾步差 0.0050 ≤ 全曲 p99 0.0247，接缝 HF +0.78 dB",
+    "license": "项目原创程序化合成（无第三方采样）；L-02 CLEAR",
+    "evidence_dir": "docs/review/w7/C1/",
+    "report": "docs/handoff/REPORT_W7-C1.md"
   }
 }

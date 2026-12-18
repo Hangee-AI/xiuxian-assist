@@ -1,0 +1,25 @@
+{
+  "master": "/tmp/theme-final.wav (seed 20261218, target -18.0 LUFS)",
+  "ogg_q5": {
+    "bytes": 1010858,
+    "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+    "decoded_duration_s": 72.0,
+    "boundary_step": 0.005002,
+    "boundary_step_percentile": 46.7,
+    "d2_seam_max": 0.005352,
+    "d2_all_p999": 0.005614,
+    "d2_ratio_to_p999": 0.95,
+    "hf_6k_seam_to_all_db": 0.78
+  },
+  "mp3_96k_cbr": {
+    "bytes": 864906,
+    "sha256": "d9932e5c46f3b8cb296371291f7b653ef9b2aa1fb7f94d254c50ef9e92a9248b",
+    "decoded_duration_s": 72.0,
+    "boundary_step": 0.0026,
+    "boundary_step_percentile": 21.5,
+    "d2_seam_max": 0.028603,
+    "d2_all_p999": 0.005345,
+    "d2_ratio_to_p999": 5.35,
+    "hf_6k_seam_to_all_db": 17.95
+  }
+}
