@@ -1,0 +1,13 @@
+W7-F1 verification
+- Final duration 60.000s, 30fps, 1800 frames both orientations.
+- Horizontal: 1920x1080 H.264 + AAC 48k stereo + mov_text zh(default)/en.
+- Vertical: 1080x1920 H.264 + AAC 48k stereo + mov_text zh(default)/en.
+- Sizes: H 27,368,473 bytes (<40MB), V 24,119,890 bytes (<40MB).
+- First 3s: B1 山门主视觉 + baked bilingual hook (你只有一辈子。/ You only get one life.). No opening logo.
+- First duel/breakthrough before 8s: S02 duel starts at 00:03.20s.
+- Ending + title at end: S13 ending page 00:50.00-00:54.40; S14 slogan; S15 end title/fade 00:57.60-01:00.00.
+- Only one ending shown (大限·雷), no 12-ending list/spoilers.
+- Audio: C1 theme-title-01 + C2 bgm-main-01 + C2 bgm-tribulation-01 + C3 SFX (no placeholder audio).
+- Live source verified as v0.4.0 on 2026-12-19 (see live_version_check.txt); all gameplay shots label "实机 v0.4.0" in film.
+- Scripted state injection / staged UI shots are flagged per shot in shotlist CSV/MD and in-film label 存档布景.
+- Low-res upscales: horizontal 3D 960x540->1920x1080; vertical UI/3D 630x1120->1080x1920; noted in film labels + shotlists.
