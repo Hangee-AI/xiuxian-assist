@@ -1,4 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 0.4.0 上线（Demo 候选）+ 第六轮派单「1.0-rc 收口」（2026-12-18 09:05，lead）
+
+- **0.4.0 已上线**：`https://xiuxian1-a10.pages.dev` 标题 v0.4.0，`index-CKLlvKrh.js` / `index-C8bpnKBU.css`；`/scenes.js` sha1 首 10 位 `2a5b840b2e` = 本地 dist；`/shijing.js` `712fa55886`、`/yujian.js` `ac55852aa9`；源 `main`/`assist` = **`d73fd8c`**（合并提交 `f2d84ea` 解 3 处冲突：`index.html` 取 theirs + 版本号改由 `legal-config` 读 package.json；`P-20` 取 theirs；`publish.sh` 合并 K-16 `scenes/*.png` 跳过与 `*-v3.png`/`keyart-v3-*.png` 排除）；发布树 `efbdd46`。
+- 上一轮（W5）已全部落地：G-07/G-08/G-11、F-05/F-06、I-01/I-04/I-07、J-01、K-14、L-02、A-26F、E-14/15/16、P-20/P-23..P-31、W5-VF1/2/3、GATE-040。`deliver/W5-V` 不合（被 VF + GATE-040 覆盖）。
+- **唯一口径（R-18-06）**：事件卡 **687** · 心事 **265** · 人物 **44**（栏 27 / NPCS 11）· 账本开头 **42** · 回响链 **46** · 主线 4 章 54 节点 · 图鉴 10 类 244 / 去重 **190** · `data_*.js` 中文 **324,488** 字；40 世（seed 20261216）中位 **118 卡** / 纯读 **65 分** / 含决策 **81 分**（实读 31,978 字 → 71 / 87）；重复 0.13%；空档年 0。**旧的 637 / 261,185 / 113 / 66 / 81 是 0.3.1 口径，已作废**。
+- 测试全绿：validate ERROR 0 WARN 2；ledger 222 / endings 99 / first-hour 88+WARN1 / breaking 108 / heartdemon 75 / risk 97 / goals / actions 75 / alchemy 125 / duel 115 / save 15 / codex 80 / shijing 125 / yujian 39 / economy 10 / fates / probe-html 6；`release-check` 全部通过；`build:all` 28s exit 0。
+- 拍板 `docs/handoff/RULINGS_2026-12-18.md`：R-18-01 新卡出现率分层（常规层 40 世单卡 ≥60%；稀有层 E-14/15/16 = 300 世覆盖 100% + 300 世均值 ≥30% + 40 世覆盖 100%）；R-18-02 十二结局 = 280 世（7 seed）12/12，默认 seed 40 世 10/12 不保底；R-18-03 WARN Ⅲ-7 accepted；R-18-04 P2 清理归 W6-02；R-18-05 GATE-040 FAIL 去向；R-18-07 W6 边界（不加新系统；云游只验修）。
+- **W6 派单**：`docs/handoff/DISPATCH_W6_1_0RC.md` —— 17 张卡（立即 8：W6-01/02/03/06/08/09/10/11；第二波 8：W6-04/05/07/12/13/14/15/16；终审 W6-17）+ 1.0-rc Gate 表 + §6 可转发话术 + §7 用户侧待办。回执见 `docs/handoff/receipts/R-W5B2-2026-12-18.md`。
+- 待用户：把 W6 §6 话术转给团队助手；**真人试玩 5 人**（唯一不可替代）；`src/legal-config.js` 主体信息；定价/语言/Steam；生图素材（用户侧，lead 不参与）。团队三悬项的结论：G-01 推送恢复（已成功）；数字统一见 R-18-06；图像由用户侧恢复。
+- 已知遗留（归 W6-02/04/05/07/10/12）：`app-version.json` 旧值；木牌中屏重叠；`audit-act2` 旧阈值；WARN Ⅲ-7；P-18 旧版号；README/P-01 旧数。
+
 ## 0.3.1 上线 + W5 首批合入（2026-12-17 10:58，lead）
 
 - **0.3.1 已上线**（`/` 标题 v0.3.1，`index-BTZe5bSe.js` / `index-CPny9rXW.css`；发布树 `fb93cd5`；镜像 `main`/`assist` 与私有 `assist` = `e71c790`）。`release-check` 全部通过（clean-dist-hashes 后 33/33）。
