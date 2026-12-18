@@ -284,5 +284,15 @@ Console error / 资源：
 ## 6. 推送记录
 
 - 交付分支：`deliver/W7-GATE`（基于 `lingxu/integration@746dfc6`）；只 push 该分支，不 push `main`、不 force。
-- 命令：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-GATE`（token 仅经临时 askpass，未写入仓库/报告/日志）。
-- 结果：见 `docs/review/w7/GATE/logs/push.log` 与 `ls-remote-after.txt`（推送后回填）。
+- 命令：`GIT_ASKPASS=<临时脚本> git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-GATE`（token 仅经临时 askpass，未写入仓库/报告/日志；先清 `credential.helper`）。
+- 推送结果：**成功（PUSH_EXIT=0，非 403）**，`* [new branch] HEAD -> deliver/W7-GATE`；提交 `a973e4b3dc38c78f213a39d49fe230139ada1907`。
+- 推送后 `git ls-remote` 实测（`logs/ls-remote-after.txt`）：
+
+```text
+a973e4b3dc38c78f213a39d49fe230139ada1907	refs/heads/deliver/W7-GATE
+746dfc62f9389c81746b8a730dacdd4da16f9138	refs/heads/lingxu/integration
+60b7e3abd7e160971e56ede01dc412d49b8c5a16	refs/heads/main
+```
+
+- 未 push `main`、未改 `lingxu/integration`、未 force、未部署。推送回执后仅对报告与 push 证据做一次快进追加提交。
+- 临时 askpass 脚本已删除；仓库与报告中无 token。
