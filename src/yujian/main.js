@@ -1,3 +1,5 @@
+/* W7-C3（2026-12-18）：五技能各一条 sound.skill(id)；破坏 sound.breakObj；拾取 sound.pickup；
+ * 见闻录展开 sound.insight；同一技能不再叠 whoosh / impact 第二条音效；debug.audio() 暴露实测状态。 */
 /* 《灵墟 · 云游》入口：renderer / scene / 主循环 / 输入 / 相机 / 5 技能 / 地形与建筑破坏 /
  * 见闻 6 点 / 落地 CG / 存档 lingxu.yujian.v1 / 调试 API window.__yujian。
  * 不改主游戏任何文件；独立页面 yujian.html。 */
@@ -221,7 +223,11 @@ function renderJournal() {
 
 function toggleJournal(force = null) {
   journalOpen = force === null ? !journalOpen : !!force;
-  if (journalOpen) renderJournal();
+  if (journalOpen) {
+    renderJournal();
+    sound && sound.enable();
+    sound && sound.insight();
+  }
   updateHud(true);
   return journalOpen;
 }
@@ -307,7 +313,7 @@ function collectPoint(p) {
   save.seen[p.id] = true;
   p.root.visible = false;
   persistSave();
-  sound && sound.collect();
+  sound && sound.pickup();
   showCard(p.label, p.text || '');
   updateHud(true);
   setPrompt(null);
@@ -465,7 +471,7 @@ function applyEvents(ev, px, py, pz) {
       });
       fx.dustAt(c.x, gy, c.z, { count: 10, size: 14, spread: 2.4 });
       fx.ring(c.x, gy + 0.15, c.z, { r0: 0.6, r1: 5.2, dur: 0.45, alpha: 0.6, color: 0xffe6c0 });
-      if (b.kind === 'chain') { sound.clink(); sound.whoosh(); } else { sound.boom(0.35); sound.clink(); }
+      sound.breakObj(false);
       stats.broken++;
     } else if (e.type === 'hit') {
       fx.debrisAt(c.x, c.y, c.z, { count: 4, speed: 5, size: 0.3, up: 5 });
@@ -478,7 +484,7 @@ function applyEvents(ev, px, py, pz) {
       fx.dustAt(c.x, Math.max(gy, py), c.z, { count: 16, size: 22, spread: 4 });
       fx.flash(c.x, c.y, c.z, { size: 14, dur: 0.4, alpha: 0.8 });
       fx.ring(c.x, Math.max(gy, py) + 0.2, c.z, { r0: 1, r1: 12, dur: 0.7, alpha: 0.7, color: 0xffd8a0 });
-      sound.boom(1.1); sound.thunder();
+      sound.breakObj(true);
       stats.broken++;
     }
   }
@@ -635,7 +641,7 @@ function cast(id) {
     fx.flash(p.x, p.y + 1, p.z, { size: 4.5, dur: 0.2, color: 0xeaf6ff });
     fx.ring(p.x, p.y + 0.15, p.z, { r0: 0.4, r1: 4.2, dur: 0.34, alpha: 0.7, color: 0xcfeaff });
     fx.burst(p.x, p.y + 0.6, p.z, { count: 10, speed: 7, size: 4, color: [0.72, 0.9, 1] });
-    sound.slash();
+    sound.skill('nine');
     void imp;
     return true;
   }
@@ -672,7 +678,7 @@ function cast(id) {
       const x = ax + dx * len * u, z = az + dz * len * u;
       fx.burst(x, yAt(x, z) + 0.6, z, { count: 4, speed: 5, up: 4, size: 3.4, color: [0.75, 0.92, 1], life: 0.5 });
     }
-    sound.slash(); sound.whoosh();
+    sound.skill('slash');
     shakeAmp = Math.max(shakeAmp, 0.35);
     return true;
   }
@@ -680,7 +686,7 @@ function cast(id) {
   if (id === 'rain') {
     const cx = aim.x, cz = aim.z;
     fx.ring(cx, aim.y + 0.2, cz, { r0: 1, r1: 15, dur: 0.8, alpha: 0.35, color: 0xbfe4ff });
-    sound.rain(); sound.whoosh();
+    sound.skill('rain');
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
       const rr = Math.sqrt((i + 0.5) / 12) * 13.5;
@@ -696,7 +702,6 @@ function cast(id) {
         fx.flash(cp.x, gy + 1.4, cp.z, { size: 6, dur: 0.22, alpha: 0.8, color: 0xdff4ff });
         fx.ring(cp.x, gy + 0.18, cp.z, { r0: 0.6, r1: 6, dur: 0.45, alpha: 0.65, color: 0xcfeaff });
         fx.burst(cp.x, gy + 0.8, cp.z, { count: 8, speed: 7, up: 5, size: 4, color: [0.74, 0.9, 1], life: 0.5 });
-        sound.clink();
         shakeAmp = Math.max(shakeAmp, 0.2);
       });
     }
@@ -711,7 +716,7 @@ function cast(id) {
     scene.add(seal);
     fx.ring(tx, gy + 0.3, tz, { r0: 4, r1: 14, dur: 0.55, alpha: 0.5, color: 0xffd18a });
     fx.flash(tx, gy + 3, tz, { size: 12, dur: 0.2, alpha: 0.5, color: 0xffe2b0 });
-    sound.seal(); sound.whoosh();
+    sound.skill('seal');
     addTemp(seal, 0.55, (u) => {
       seal.position.set(tx, y0 + (gy + 1.5 - y0) * (u * u), tz);
       seal.rotation.y = u * 1.6;
@@ -732,7 +737,7 @@ function cast(id) {
     scene.add(sword);
     fx.ring(tx, gy + 0.3, tz, { r0: 6, r1: 22, dur: 0.6, alpha: 0.55, color: 0xffd9a0 });
     fx.flash(tx, gy + 8, tz, { size: 20, dur: 0.3, alpha: 0.6, color: 0xffe8c0 });
-    sound.thunder(); sound.whoosh();
+    sound.skill('allsword');
     addTemp(sword, 0.6, (u) => {
       const e = u * u;
       sword.position.set(tx, y0 + (gy + 10 - y0) * e, tz);
@@ -756,7 +761,6 @@ function sealImpact(tx, tz) {
   fx.beam(tx, gy + 1, gy + 18, tz, { w: 2.2, dur: 0.42, alpha: 0.6, color: 0xffe0a8 });
   fx.burst(tx, gy + 1.5, tz, { count: 28, speed: 16, up: 10, size: 4.2, color: [1, 0.82, 0.5], life: 0.9 });
   fx.burst(tx, gy + 1.2, tz, { count: 12, speed: 9, up: 5, size: 3, color: [1, 0.95, 0.8], life: 0.6 });
-  sound.boom(1.5);
   shakeAmp = Math.max(shakeAmp, 1.8);
   persistSave();
 }
@@ -779,7 +783,6 @@ function allSwordImpact(tx, tz) {
   fx.beam(tx, gy + 2, gy + 30, tz, { w: 1.6, dur: 0.4, alpha: 0.9, color: 0xffffff });
   fx.burst(tx, gy + 2, tz, { count: 42, speed: 22, up: 14, size: 4.6, color: [1, 0.84, 0.55], life: 1.1 });
   fx.burst(tx, gy + 1, tz, { count: 18, speed: 12, up: 19, size: 3.4, color: [1, 0.97, 0.86], life: 0.9 });
-  sound.thunder(); sound.boom(1.8);
   shakeAmp = Math.max(shakeAmp, 2.6);
   persistSave();
 }
@@ -1158,6 +1161,7 @@ const debug = {
   firstPerson(v) { if (!!v !== player.firstPerson) toggleFirstPerson(); return player.firstPerson; },
   pause(v) { paused = !!v; return paused; },
   journal(v) { return toggleJournal(v == null ? !journalOpen : !!v); },
+  audio() { return sound ? sound.debugState() : null; },
   interact() { return interact(); },
   touch(name, on) {
     if (!(name in touch)) return false;

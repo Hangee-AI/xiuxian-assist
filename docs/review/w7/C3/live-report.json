@@ -1,0 +1,578 @@
+{
+  "pass": true,
+  "scenes": [
+    {
+      "name": "01-btn-click",
+      "expect": "click",
+      "new_kinds": [
+        "click"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "02-codex-open",
+      "expect": "codex_open",
+      "new_kinds": [
+        "codex_open"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "03-card-flip",
+      "expect": "card_in",
+      "new_kinds": [
+        "card_in"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "04-card-result",
+      "expect": "bad",
+      "new_kinds": [
+        "bad"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "05-echo",
+      "expect": "echo",
+      "new_kinds": [
+        "echo"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "06-paper-page-archive",
+      "expect": "archive",
+      "new_kinds": [
+        "archive"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "07-talk-tick",
+      "expect": "talk_tick",
+      "new_kinds": [
+        "talk_tick"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "08-ledger-settle",
+      "expect": "ledger_settle",
+      "new_kinds": [
+        "ledger_settle"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "09-break-ok",
+      "expect": "break_ok",
+      "new_kinds": [
+        "break_ok"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "10-break-fail",
+      "expect": "break_fail",
+      "new_kinds": [
+        "break_fail"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "13-alchemy-done",
+      "expect": "alchemy_done",
+      "new_kinds": [
+        "alchemy_done"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "11-ending-bell",
+      "expect": "ending_bell",
+      "new_kinds": [
+        "open",
+        "ending_bell"
+      ],
+      "ok": true,
+      "single_sound": false,
+      "files_loaded": 18,
+      "files_failed": []
+    },
+    {
+      "name": "12-brush-write",
+      "expect": "brush_write",
+      "new_kinds": [
+        "brush_write"
+      ],
+      "ok": true,
+      "single_sound": true,
+      "files_loaded": 18,
+      "files_failed": []
+    }
+  ],
+  "yujian": [
+    {
+      "name": "14-yj-nine",
+      "expect": "yj_nine",
+      "last": "yj_nine",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "15-yj-slash",
+      "expect": "yj_slash",
+      "last": "yj_slash",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "16-yj-rain",
+      "expect": "yj_rain",
+      "last": "yj_rain",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "17-yj-seal",
+      "expect": "yj_seal",
+      "last": "yj_seal",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "18-yj-allsword",
+      "expect": "yj_allsword",
+      "last": "yj_allsword",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "19-yj-pickup",
+      "expect": "yj_pickup",
+      "last": "yj_pickup",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    },
+    {
+      "name": "20-yj-insight",
+      "expect": "yj_insight",
+      "last": "yj_insight",
+      "ok": true,
+      "loaded": [
+        "yj_slash",
+        "yj_seal",
+        "yj_break",
+        "yj_nine",
+        "yj_rain",
+        "yj_allsword",
+        "yj_insight",
+        "yj_pickup"
+      ],
+      "failed": []
+    }
+  ],
+  "fallback": {
+    "name": "21-fallback",
+    "files_failed": [
+      "click",
+      "page",
+      "archive",
+      "card_in",
+      "brush_write",
+      "seal",
+      "echo",
+      "ledger_settle",
+      "break_ok",
+      "break_fail",
+      "trib_thunder",
+      "sword_ring",
+      "ending_bell",
+      "talk_tick",
+      "alchemy_done",
+      "bad",
+      "codex_open"
+    ],
+    "files_loaded": 1,
+    "last_after_codex": "codex_open",
+    "ok": true
+  },
+  "errors": [],
+  "audio_responses": [
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "audio/ogg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/bgm/ending.mp3",
+      "content_type": "audio/mpeg",
+      "phase": "scenes"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-slash.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-nine.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-seal.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-rain.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-allsword.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-break.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-pickup.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-yj-insight.ogg",
+      "content_type": "audio/ogg",
+      "phase": "yujian"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/chest_open.mp3",
+      "content_type": "audio/mpeg",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-btn-click.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-card-flip.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-paper-page.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-brush-write.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-echo.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-break-ok.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-break-fail.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-thunder.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-sword-ring.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-ending-bell.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-talk-tick.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-fail.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:37741/assets/voice/sfx/sfx-codex-open.ogg",
+      "content_type": "text/plain",
+      "phase": "fallback"
+    }
+  ],
+  "bad_responses": [],
+  "summary": {
+    "scenes_ok": 13,
+    "scenes_total": 13,
+    "yujian_ok": 7,
+    "yujian_total": 7,
+    "fallback_ok": true,
+    "console_errors": 0,
+    "sfx_audio_responses_ok": true
+  }
+}

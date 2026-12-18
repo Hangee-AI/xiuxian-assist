@@ -5,9 +5,10 @@
 > **W7-B3 增补（2026-12-19）**：新增 `public/assets/npc/w7/**` 16 个文件（12 人 + 阿蘅 4 表情，透明底 PNG8，共 2,677,888 B，单张最大 192,196 B ≤200KB）；逐项已计入 JSON（146 条）；因平台生图模型/条款未归档、raw 右下角「AI生成」标识按卡面裁除，16 条按 B1 同口径暂标 `clearance=BLOCKED`，待 lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B3.md` 与 JSON `w7_b3` 段。
 > **W7-C1 更新（2026-12-18）**：新增项目原创程序化主题曲 `public/assets/voice/bgm/theme-title-01.ogg`（1,010,858 B，72.0 s，Vorbis q5，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **131 文件 / 37,250,257 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §16、`docs/review/w7/C1/LICENSE.md`、`docs/handoff/REPORT_W7-C1.md`。
 > **W7-C2 更新（2026-12-18）**：新增 4 首项目原创场景 BGM（`public/assets/voice/bgm/bgm-{gate,main,backhill,tribulation}-01.ogg`，1,509,024–1,846,533 B，96/104/100/112 s 循环，Vorbis q6，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **135 文件 / 43,912,767 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §17、`docs/review/w7/C2/LICENSE.md`、`docs/handoff/REPORT_W7-C2.md`。
+> **W7-C3 更新（2026-12-18）**：新增 24 条项目原创程序化关键音效 `public/assets/voice/sfx/sfx-*.ogg`（5,669–16,536 B，0.50–2.45 s，Ogg Vorbis q4 / 44.1 kHz / 单声道，实测 −16.1 ~ −15.9 LUFS、真峰 ≤ −1.3 dBTP、削波 0，`clearance=CLEAR`，无第三方采样/曲库/AI 素材）；包内素材 **154 文件 / 36,483,750 B**，`verify-rights-ledger` 一致率 100%。生成/实测/映射见 §16、`docs/review/w7/C3/`、`docs/handoff/REPORT_W7-C3.md`。
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
 > **W7-B1 增补（2026-12-18）**：新增 `public/assets/art/w7/**` 12 个文件（6 张主视觉 × JPG/WebP，共 3,263,982 B），逐项已计入 JSON（142 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，12 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B1.md` 与 JSON `w7_b1` 段。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 223 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 247 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
@@ -15,8 +16,8 @@
 
 ## 0. 一句话结论与一致率
 
-- **仓库包内运行素材 = `public/assets/**`，共 223 个文件 / 59,320,895 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 92 / 22,070,638 B）；台账逐项 223 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**135 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
-- **一致率：100.00%**（`matched=223`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **仓库包内运行素材 = `public/assets/**`，共 247 个文件 / 59,565,246 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 117 / 23,325,847 B）；台账逐项 247 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**159 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
+- **一致率：100.00%**（`matched=247`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
 - **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
 - **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
@@ -31,7 +32,7 @@
 |---|---:|---:|---|
 | 字体（woff2 + OFL 文本） | 2 | 1,502,314 | `public/assets/fonts/**` |
 | CC0 贴图 | 4 | 378,334 | `public/assets/textures/**` |
-| CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/**` |
+| CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/chest_open.mp3` |
 | H-03 场景/主视觉（15 PNG + 15 JPG） | 30 | 27,174,551 | `public/assets/scenes/*-v3.{png,jpg}`、`keyart-v3-{a,b,c}.{png,jpg}` |
 | H-03 响应式派生 | `public/assets/scenes/resp/*` **60 个** | K-20R/P-04/A-21 只列 15 张源图/卡面或提「60 张派生」，未逐文件列 | 全部 60 条入 JSON（同源同许可） |
 | H-03 派生 `gate-lite.webp` | 1 | 163,728 | `public/assets/scenes/gate-lite.webp` |
@@ -42,9 +43,10 @@
 | W7-B3 立绘（12 人 + 阿蘅 4 表情 × 透明底 PNG8） | 16 | 2,677,888 | `public/assets/npc/w7/**` |
 | W7-C1 主题曲（项目原创程序化合成） | 1 | 1,010,858 | `public/assets/voice/bgm/theme-title-01.ogg` |
 | W7-C2 场景 BGM（项目原创程序化合成） | 4 | 6,662,510 | `public/assets/voice/bgm/bgm-{gate,main,backhill,tribulation}-01.ogg` |
-| **包内合计** | **223** | **59,320,895** | `public/assets/**` |
+| W7-C3 关键音效（项目原创程序化合成） | 24 | 244,351 | `public/assets/voice/sfx/sfx-*.ogg` |
+| **包内合计** | **247** | **59,565,246** | `public/assets/**` |
 
-> 不在 223 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
+> 不在 247 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
 
 ---
 
@@ -101,23 +103,23 @@
 
 ### 4.1 15 张逐项
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---:|---|---:|---|---|---|---|
-| 1 | `ascend` 飞升 / 破境成功 | 横屏 | `ending-ascend-v1.jpg` | 4421 | 1920×1080 | `6b3f9192…63adf` | `in_package` |
-| 2 | `ascend` 飞升 / 破境成功 | 竖屏 | `ending-ascend-v1-portrait.jpg` | 4423 | 1080×1920 | `5e3fcd92…4e2e6` | `in_package` |
-| 3 | `passing` 寿尽坐化 | 横屏 | `ending-passing-v1.jpg` | 4431 | 1920×1080 | `3ae0c78b…3d8a` | `in_package` |
-| 4 | `passing` 寿尽坐化 | 竖屏 | `ending-passing-v1-portrait.jpg` | 4433 | 1080×1920 | `d6ffcfa1…14d57` | `in_package` |
-| 5 | `fall` 陨落 / 身死道消 | 横屏 | `ending-fall-v1.jpg` | 4441 | 1920×1080 | `5e6db187…73cbf` | `in_package` |
-| 6 | `fall` 陨落 / 身死道消 | 竖屏 | `ending-fall-v1-portrait.jpg` | 4443 | 1080×1920 | `9349fd0d…6bf2` | `in_package` |
-| 7 | `retire` 归隐 / 寻常一世 | 横屏 | `ending-retire-v1.jpg` | 4455 | 1920×1080 | `2ceca1ff…70b0` | `in_package` |
-| 8 | `retire` 归隐 / 寻常一世 | 竖屏 | `ending-retire-v1-portrait.jpg` | 4463 | 1080×1920 | `9b8108aa…d735` | `in_package` |
-| 9 | `h03-fu` 符山·朱砂崖 | 4210 | `public/assets/scenes/fu-v3.png` | `fu-v3.jpg` | `fu-v3-{640,960,1280,1440}.jpg` | `in_package` |
-| 10 | `h03-zhen` 阵眼·旧阵窟 | 4011 | `public/assets/scenes/zhen-v3.png` | `zhen-v3.jpg` | `zhen-v3-{640,960,1280,1440}.jpg` | `in_package` |
-| 11 | `h03-shop` 百宝阁 | 4012 | `public/assets/scenes/shop-v3.png` | `shop-v3.jpg` | `shop-v3-{640,960,1280,1440}.jpg` | `in_package` |
-| 12 | `h03-cave` 洞府 | 4013 | `public/assets/scenes/cave-v3.png` | `cave-v3.jpg` | `cave-v3-{640,960,1280,1440}.jpg` | `in_package` |
-| 13 | `h03-keyart-a` 标题 A·山门云阶 | 4114 | `public/assets/scenes/keyart-v3-a.png` | `keyart-v3-a.jpg` | `keyart-v3-a-{960,1600}.{jpg,webp}` | `in_package` |
-| 14 | `h03-keyart-b` 标题 B·残卷命簿 | 4315 | `public/assets/scenes/keyart-v3-b.png` | `keyart-v3-b.jpg` | `keyart-v3-b-{960,1600}.{jpg,webp}` | `in_package` |
-| 15 | `h03-keyart-c` 标题 C·孤峰渡劫台 | 4116 | `public/assets/scenes/keyart-v3-c.png` | `keyart-v3-c.jpg` | `keyart-v3-c-{960,1600}.{jpg,webp}` | `in_package` |
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单轻点（`click`） | 0.50 s | -16.0 LUFS | -2.1 dBTP | 0 | 6,645 | `5c94d6e7682a3f04` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 翻牌/事件卡落入（`card_in`） | 0.58 s | -16.0 LUFS | -3.1 dBTP | 0 | 7,229 | `f7421698c46e1237` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`） | 0.62 s | -16.0 LUFS | -1.5 dBTP | 0 | 8,564 | `05c010ad14565e12` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/抄录命簿（`brush_write`） | 0.70 s | -16.1 LUFS | -2.8 dBTP | 0 | 8,436 | `950bd5906fb93cc9` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡（`seal`） | 0.72 s | -16.0 LUFS | -1.9 dBTP | 0 | 6,113 | `3baa66e852e37b60` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`） | 1.02 s | -16.0 LUFS | -2.7 dBTP | 0 | 9,023 | `97dffadfd2705335` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡（`echo`） | 1.65 s | -15.9 LUFS | -5.6 dBTP | 0 | 11,678 | `79e95eccf5ab9293` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境成（`break_ok`） | 1.42 s | -16.0 LUFS | -3.8 dBTP | 0 | 14,395 | `7979d37420bd00e8` |
+| 9 | `break_fail` | `sfx-break-fail.ogg` | 破境败（`break_fail`） | 1.25 s | -16.0 LUFS | -2.5 dBTP | 0 | 8,383 | `b17799965f9dc3f1` |
+| 10 | `trib_thunder` | `sfx-thunder.ogg` | 雷劫/渡劫落雷（`trib_thunder`） | 1.85 s | -16.1 LUFS | -2.2 dBTP | 0 | 11,998 | `071d8ccd3b3e25ff` |
+| 11 | `sword_ring` | `sfx-sword-ring.ogg` | 剑鸣/剑冢拔剑（`sword_ring`） | 1.25 s | -16.1 LUFS | -4.2 dBTP | 0 | 13,136 | `b1b27e4d16a19a8d` |
+| 12 | `yj_nine` | `sfx-yj-nine.ogg` | 云游技能 1 九剑 | 0.74 s | -16.1 LUFS | -2.2 dBTP | 0 | 7,856 | `0f7577e5ba07e83c` |
+| 13 | `yj_slash` | `sfx-yj-slash.ogg` | 云游技能 2 斩空诀 | 0.84 s | -16.0 LUFS | -1.3 dBTP | 0 | 9,031 | `6e0c1b67d2ab0b0f` |
+| 14 | `yj_rain` | `sfx-yj-rain.ogg` | 云游技能 3 七十二剑 | 1.45 s | -16.1 LUFS | -4.1 dBTP | 0 | 16,304 | `8b802e29cdf065bb` |
+| 15 | `yj_seal` | `sfx-yj-seal.ogg` | 云游技能 4 翻天印 | 1.52 s | -16.0 LUFS | -3.5 dBTP | 0 | 12,221 | `0312acaa614071f9` |
 
 - `resp/` 共 **60** 个派生文件（12 场景×4 尺寸=48 + 3 keyart×4=12），逐文件路径/sha256 见 `L-02-rights-ledger.json`；同源同许可。
 - `public/assets/scenes/gate-lite.webp`（1 个，派生）：来源 `gate-v3.jpg`（sha256 `b62f803a…`）+ `scripts/gen-gate-lite.py`，改动为 720×405 / 24 帧循环 WebP（163,728 B）；凭证 `docs/handoff/REPORT_K-19T.md`、`docs/handoff/REPORT_K-19V.md`；同许可 DreamShaper-8 OpenRAIL-M + LCM openrail++。**旧台账（K-20R/P-04/A-21）未列此文件，本台账已补入。**
@@ -136,16 +138,16 @@
 - **凭证位置**：`docs/art/gen/h04c/manifest.json`（8 套 master sha256、base_sha256、SVG 路径）；`scripts/art/build-h04c.py`；`scripts/art/verify-h04c.mjs`；`docs/handoff/REPORT_H-04C.md`；`docs/handoff/REPORT_H-04W.md`；底图/提示词凭证在远端分支 `origin/deliver/H-04R @ dd66ff6`（5 张底图 sha256 已与 H-04C manifest `base_sha256` 逐一核对一致；`REPORT_H-04R.md` 记录模型权重 sha256 前 16 位）。
 - **状态**：`in_package` 已核对（24 文件）；**底图/提示词凭证只存在于远端分支，未随基线落盘 → 见 §7 G-03（P1 归档缺口）**。H-04C manifest 标注苏持戒尺 `prop_su_law_ruler.png` 为 `BLOCKED: 底图缺失`，该文件只在 `docs/art/gen/h04c/`，**未进 `public/`、不随包**。
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---:|---|---|---|---|---:|---|---|
-| 1 | `ascend` 飞升 / 破境成功 | 横屏 | `ending-ascend-v1.jpg` | 4421 | 1920×1080 | `6b3f9192…63adf` | `in_package` |
-| 2 | `ascend` 飞升 / 破境成功 | 竖屏 | `ending-ascend-v1-portrait.jpg` | 4423 | 1080×1920 | `5e3fcd92…4e2e6` | `in_package` |
-| 3 | `passing` 寿尽坐化 | 横屏 | `ending-passing-v1.jpg` | 4431 | 1920×1080 | `3ae0c78b…3d8a` | `in_package` |
-| 4 | `passing` 寿尽坐化 | 竖屏 | `ending-passing-v1-portrait.jpg` | 4433 | 1080×1920 | `d6ffcfa1…14d57` | `in_package` |
-| 5 | `fall` 陨落 / 身死道消 | 横屏 | `ending-fall-v1.jpg` | 4441 | 1920×1080 | `5e6db187…73cbf` | `in_package` |
-| 6 | `fall` 陨落 / 身死道消 | 竖屏 | `ending-fall-v1-portrait.jpg` | 4443 | 1080×1920 | `9349fd0d…6bf2` | `in_package` |
-| 7 | `retire` 归隐 / 寻常一世 | 横屏 | `ending-retire-v1.jpg` | 4455 | 1920×1080 | `2ceca1ff…70b0` | `in_package` |
-| 8 | `retire` 归隐 / 寻常一世 | 竖屏 | `ending-retire-v1-portrait.jpg` | 4463 | 1080×1920 | `9b8108aa…d735` | `in_package` |
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单轻点（`click`） | 0.50 s | -16.0 LUFS | -2.1 dBTP | 0 | 6,645 | `5c94d6e7682a3f04` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 翻牌/事件卡落入（`card_in`） | 0.58 s | -16.0 LUFS | -3.1 dBTP | 0 | 7,229 | `f7421698c46e1237` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`） | 0.62 s | -16.0 LUFS | -1.5 dBTP | 0 | 8,564 | `05c010ad14565e12` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/抄录命簿（`brush_write`） | 0.70 s | -16.1 LUFS | -2.8 dBTP | 0 | 8,436 | `950bd5906fb93cc9` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡（`seal`） | 0.72 s | -16.0 LUFS | -1.9 dBTP | 0 | 6,113 | `3baa66e852e37b60` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`） | 1.02 s | -16.0 LUFS | -2.7 dBTP | 0 | 9,023 | `97dffadfd2705335` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡（`echo`） | 1.65 s | -15.9 LUFS | -5.6 dBTP | 0 | 11,678 | `79e95eccf5ab9293` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境成（`break_ok`） | 1.42 s | -16.0 LUFS | -3.8 dBTP | 0 | 14,395 | `7979d37420bd00e8` |
 
 > `docs/art/gen/h04c/portrait_sword_keeper.png` 在包内对应 `h04r-nvzi.jpg`（H-04W 接入说明 + 像素比对确认）；3 个图标 1024 PNG 与 H-04C master **逐字节一致**（校验脚本已查）。
 
@@ -163,16 +165,16 @@
 - **凭证位置**：`docs/art/gen/h04x/manifest.json`（8 张 final/sha/seed/prompt/负词/后处理）；`docs/art/gen/h04x/run-log.json`；`scripts/art/build-h04x.py`；`scripts/art/verify-h04x.mjs`；`docs/handoff/REPORT_H-04X.md`。
 - **状态**：`in_package` 已核对（8 文件 sha256 全部与 manifest 一致）；模型许可全文/权重取证见 §7 G-01。
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---:|---|---|---|---:|---|---|---|
-| 1 | `ascend` 飞升 / 破境成功 | 横屏 | `ending-ascend-v1.jpg` | 4421 | 1920×1080 | `6b3f9192…63adf` | `in_package` |
-| 2 | `ascend` 飞升 / 破境成功 | 竖屏 | `ending-ascend-v1-portrait.jpg` | 4423 | 1080×1920 | `5e3fcd92…4e2e6` | `in_package` |
-| 3 | `passing` 寿尽坐化 | 横屏 | `ending-passing-v1.jpg` | 4431 | 1920×1080 | `3ae0c78b…3d8a` | `in_package` |
-| 4 | `passing` 寿尽坐化 | 竖屏 | `ending-passing-v1-portrait.jpg` | 4433 | 1080×1920 | `d6ffcfa1…14d57` | `in_package` |
-| 5 | `fall` 陨落 / 身死道消 | 横屏 | `ending-fall-v1.jpg` | 4441 | 1920×1080 | `5e6db187…73cbf` | `in_package` |
-| 6 | `fall` 陨落 / 身死道消 | 竖屏 | `ending-fall-v1-portrait.jpg` | 4443 | 1080×1920 | `9349fd0d…6bf2` | `in_package` |
-| 7 | `retire` 归隐 / 寻常一世 | 横屏 | `ending-retire-v1.jpg` | 4455 | 1920×1080 | `2ceca1ff…70b0` | `in_package` |
-| 8 | `retire` 归隐 / 寻常一世 | 竖屏 | `ending-retire-v1-portrait.jpg` | 4463 | 1080×1920 | `9b8108aa…d735` | `in_package` |
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单轻点（`click`） | 0.50 s | -16.0 LUFS | -2.1 dBTP | 0 | 6,645 | `5c94d6e7682a3f04` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 翻牌/事件卡落入（`card_in`） | 0.58 s | -16.0 LUFS | -3.1 dBTP | 0 | 7,229 | `f7421698c46e1237` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`） | 0.62 s | -16.0 LUFS | -1.5 dBTP | 0 | 8,564 | `05c010ad14565e12` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/抄录命簿（`brush_write`） | 0.70 s | -16.1 LUFS | -2.8 dBTP | 0 | 8,436 | `950bd5906fb93cc9` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡（`seal`） | 0.72 s | -16.0 LUFS | -1.9 dBTP | 0 | 6,113 | `3baa66e852e37b60` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`） | 1.02 s | -16.0 LUFS | -2.7 dBTP | 0 | 9,023 | `97dffadfd2705335` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡（`echo`） | 1.65 s | -15.9 LUFS | -5.6 dBTP | 0 | 11,678 | `79e95eccf5ab9293` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境成（`break_ok`） | 1.42 s | -16.0 LUFS | -3.8 dBTP | 0 | 14,395 | `7979d37420bd00e8` |
 
 ---
 
@@ -182,7 +184,7 @@
 
 ### P0 · 阻断级
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---|---|---|---|---|---|
 | G-01 | BLOCKED | **PASS** | 归档 `CreativeML-OpenRAIL-M.txt`（14,385 B）与 `CreativeML-OpenRAIL++-M.txt`（14,206 B）全文、两份模型卡、`weights.json`；HF 官方 API 的 4 个权重文件大小/sha256 前 16 位与 `REPORT_H-04R.md §1` **全部一致** | P2：H-04R 仅记 16 位前缀；H-03/H-04X 未各自记录权重完整哈希；如要运行级强证明，由 lead/用户在有权重的机器补 `sha256sum` |
 | G-02 | BLOCKED | **PASS** | 新建根目录 `THIRD_PARTY_LICENSES.txt`（three.js 0.170.0 MIT、pixelfx MIT、Noto Serif SC OFL 1.1、Vite 5.4.21 MIT、esbuild 0.28.2 MIT 全文）；`scripts/publish.sh` 已同步到 `dist-share/` 与发布树根 | 发布树 `efbdd46` 尚未含该文件（线上请求返回 SPA HTML）；需 lead 合入并重建发布后复验 |
@@ -191,7 +193,7 @@
 
 ### P1 · 上架前应补 / 凭证归档
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---|---|---|---|---|---|
 | G-03 | P1 未归档 | **PASS** | 归档 `asset-receipts/h04r/prompts.json`（36,999 B）、`REPORT_H-04R.md`（22,179 B）、`base-sha256.txt`（5 张底图 sha256 与 H-04C manifest 一致） | 图片本体仍在 `origin/deliver/H-04R @ dd66ff6`；若清理该分支需另行保存图片 |
 | G-06 | 当前不阻断 | **BLOCKED（P0）** | 发布树 `efbdd46`/线上存在 8 首遗留 BGM + `tiyuan-01` + 2 段整段旁白，均无商用凭证（见 §12） | lead 执行发布树删除并重建发布；用户提供授权凭证或确认移除 |
@@ -200,7 +202,7 @@
 
 ### P2 · 记录 / 加固项
 
-| # | 项 | 现状 | 建议 |
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
 |---|---|---|---|
 | G-09 | 根 `assets/scenes/gate-lite.webp` 双份 | 与 `public/assets/scenes/gate-lite.webp` 同 sha256；Vite 构建用根文件、发布用 public 源 | 保持同步；可由校验脚本查同 sha（已纳入输出） |
 | G-10 | 旧文档口径同步 | `K-20R-rights-ledger.md`、`P-04-assets-ai-legal.md`、`A-21-rights-ledger.md`、`docs/art/H-03-scenes-refresh.md`、`docs/art/gen/h04x/manifest.json`、`README.md §10` 仍有旧状态（无字体、H-04R 未合入、LCM=MIT、BGM 8 首、其余素材尚在整理） | 由 lead/后续卡按本台账回填；对外商店页/README 声明以本台账与 P-02/P-04 AI 披露为准 |
@@ -221,7 +223,7 @@
 | H-04C 苏持戒尺独立层（非包内） | `docs/art/gen/h04c/prop_su_law_ruler.png` | 只在 `docs/art/gen/h04c/`，**未进 public/**；H-04C manifest 自身标 `BLOCKED: 底图缺失`；不属包内资产 |
 | H-03 候选剑冢（未入库） | `deliver/H-03/candidates/h03-sword-v3-candidate.{png,jpg}` | 候选-未入库，不随包（manifest `status: candidate-not-admitted`） |
 | H-04 SDXL 参考产物 | `compare-sdxl-vs-ds8.png`、H-04 10 张草稿（远端 H-04/H-04R） | 禁止交付；当前 `public/` 0 命中；见 G-05 |
-| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 223 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
+| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 247 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
 
 ### 8.2 有文件无（旧）台账 → 本台账已补入
 
@@ -499,4 +501,60 @@ python3 scripts/make-bgm-w7c2.py           # 生成 4 首 + 自动选循环点�
 python3 scripts/measure-bgm-w7c2.py        # 每首 measure.json / ffprobe / ebur128 / 频谱 / 波形 / loop-seam.png
 LX_CHROMIUM=/opt/google/chrome/chrome python3 docs/review/w7/C2/tools/test-bgm.py   # 浏览器播放/切场景/静音/移动端
 node scripts/verify-rights-ledger.mjs      # 135/135 pass:true
+```
+
+## 16. W7-C3 关键音效 24 条（项目原创程序化合成）
+
+- **范围**：24 条独立音效文件，落 `public/assets/voice/sfx/sfx-*.ogg`（与既有 CC0 `chest_open.mp3` 并存；`src/audio.js` 的 `FILE_SFX` 按 key 映射，文件缺失/解码失败自动回退 `SOUND` 既有合成配方）。
+- **来源 / 原创边界**：全部为项目自研程序化合成（`scripts/make-sfx-w7c3.py`，Python 3 + numpy，固定随机种子；无任何外部采样、录音、曲库或 AI 音乐素材）。音色语汇与 W7-C1《入墟》/ W7-C2 四首场景 BGM 一致：D 宫五声（D E F# A B）、木/石/铜质感、正弦+三角+滤波噪声，不用方波/锯齿。
+- **格式 / 响度**：Ogg Vorbis q4 / 44.1 kHz / 单声道；目标 −16 LUFS（EBU R128 integrated），实测 **−16.1 ~ −15.9 LUFS**；真峰 **−5.6 ~ −1.3 dBTP**；削波样本 **0**；大小 **5,669–16,536 B**（均 ≤ 60 KB/条）；合计 **244,351 B**。
+- **授权**：项目原创（著作权归项目方，随游戏发行）；`clearance=CLEAR`；不要求第三方署名。构建期工具 Python 3（PSF-2.0）、numpy（BSD-3-Clause）、ffmpeg（LGPL-2.1+）、libvorbis（BSD-3-Clause）均不随游戏运行时分发；条款链接见 `docs/review/w7/C3/LICENSE.md`。
+- **证据**：`docs/review/w7/C3/measure.json`（逐条时长/采样峰值/真峰/LUFS/削波/大小/sha256/checks）、`ebur128.txt`、`audio/`（逐字节副本）、`waveforms/`、`generation.json`、`verify-rights-ledger.json`、`LICENSE.md`、`README.md`、`live/`（浏览器实测截图与 0 console error 记录）。
+
+### 16.1 逐条清单
+
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
+|---:|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单轻点（`click`） | 0.50 s | -16.0 LUFS | -2.1 dBTP | 0 | 6,645 | `5c94d6e7682a3f04` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 翻牌/事件卡落入（`card_in`） | 0.58 s | -16.0 LUFS | -3.1 dBTP | 0 | 7,229 | `f7421698c46e1237` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`） | 0.62 s | -16.0 LUFS | -1.5 dBTP | 0 | 8,564 | `05c010ad14565e12` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/抄录命簿（`brush_write`） | 0.70 s | -16.1 LUFS | -2.8 dBTP | 0 | 8,436 | `950bd5906fb93cc9` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡（`seal`） | 0.72 s | -16.0 LUFS | -1.9 dBTP | 0 | 6,113 | `3baa66e852e37b60` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`） | 1.02 s | -16.0 LUFS | -2.7 dBTP | 0 | 9,023 | `97dffadfd2705335` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡（`echo`） | 1.65 s | -15.9 LUFS | -5.6 dBTP | 0 | 11,678 | `79e95eccf5ab9293` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境成（`break_ok`） | 1.42 s | -16.0 LUFS | -3.8 dBTP | 0 | 14,395 | `7979d37420bd00e8` |
+| 9 | `break_fail` | `sfx-break-fail.ogg` | 破境败（`break_fail`） | 1.25 s | -16.0 LUFS | -2.5 dBTP | 0 | 8,383 | `b17799965f9dc3f1` |
+| 10 | `trib_thunder` | `sfx-thunder.ogg` | 雷劫/渡劫落雷（`trib_thunder`） | 1.85 s | -16.1 LUFS | -2.2 dBTP | 0 | 11,998 | `071d8ccd3b3e25ff` |
+| 11 | `sword_ring` | `sfx-sword-ring.ogg` | 剑鸣/剑冢拔剑（`sword_ring`） | 1.25 s | -16.1 LUFS | -4.2 dBTP | 0 | 13,136 | `b1b27e4d16a19a8d` |
+| 12 | `yj_nine` | `sfx-yj-nine.ogg` | 云游技能 1 九剑 | 0.74 s | -16.1 LUFS | -2.2 dBTP | 0 | 7,856 | `0f7577e5ba07e83c` |
+| 13 | `yj_slash` | `sfx-yj-slash.ogg` | 云游技能 2 斩空诀 | 0.84 s | -16.0 LUFS | -1.3 dBTP | 0 | 9,031 | `6e0c1b67d2ab0b0f` |
+| 14 | `yj_rain` | `sfx-yj-rain.ogg` | 云游技能 3 七十二剑 | 1.45 s | -16.1 LUFS | -4.1 dBTP | 0 | 16,304 | `8b802e29cdf065bb` |
+| 15 | `yj_seal` | `sfx-yj-seal.ogg` | 云游技能 4 翻天印 | 1.52 s | -16.0 LUFS | -3.5 dBTP | 0 | 12,221 | `0312acaa614071f9` |
+| 16 | `yj_allsword` | `sfx-yj-allsword.ogg` | 云游技能 5 万剑归一 | 2.05 s | -16.0 LUFS | -3.2 dBTP | 0 | 16,536 | `0766758c53f23298` |
+| 17 | `yj_break` | `sfx-yj-break.ogg` | 破坏/可破坏物与巨构（`breakObj`） | 0.92 s | -16.1 LUFS | -1.7 dBTP | 0 | 9,066 | `b2e7c4b27655357d` |
+| 18 | `yj_pickup` | `sfx-yj-pickup.ogg` | 拾取/收集见闻光点（`pickup`） | 0.82 s | -16.0 LUFS | -4.7 dBTP | 0 | 8,701 | `ad14ea001913e8c6` |
+| 19 | `yj_insight` | `sfx-yj-insight.ogg` | 见闻录展开（`insight`） | 1.12 s | -16.0 LUFS | -5.2 dBTP | 0 | 11,190 | `82f17e00aa265ea4` |
+| 20 | `ending_bell` | `sfx-ending-bell.ogg` | 结局钟/大限与离山（`ending_bell`） | 2.45 s | -16.1 LUFS | -3.9 dBTP | 0 | 12,299 | `7e7c5b26dd88b1c8` |
+| 21 | `talk_tick` | `sfx-talk-tick.ogg` | 人物说话「嗒」/闲聊（`talk_tick`） | 0.50 s | -16.1 LUFS | -1.7 dBTP | 0 | 5,669 | `bb26dddb6e1656cf` |
+| 22 | `alchemy_done` | `sfx-alchemy-done.ogg` | 成丹/制符成功（`alchemy_done`） | 1.15 s | -15.9 LUFS | -5.2 dBTP | 0 | 11,785 | `83cdf7c7ea3aa335` |
+| 23 | `fail` | `sfx-fail.ogg` | 失败/通用负向结算（`bad`） | 0.95 s | -16.1 LUFS | -2.6 dBTP | 0 | 7,282 | `9ca5d34a058b916f` |
+| 24 | `codex_open` | `sfx-codex-open.ogg` | 图鉴/百册开启（`codex_open`） | 1.02 s | -16.0 LUFS | -4.8 dBTP | 0 | 10,811 | `9575cdfd23bfd4a6` |
+
+> 完整 sha256、采样峰值、RMS、ffprobe 字段见 `docs/review/w7/C3/measure.json`（24/24 `ok=true`）。上表 sha256 为前 16 位，完整 64 位以 JSON 为准。
+
+### 16.2 复跑命令
+
+```bash
+# 1) 生成 24 条音效（固定种子；覆盖 public/assets/voice/sfx/sfx-*.ogg）
+python3 scripts/make-sfx-w7c3.py
+
+# 2) 实测并刷新证据（measure.json / ebur128.txt / audio/ / waveforms/）
+python3 scripts/measure-sfx-w7c3.py
+
+# 3) 台账校验（应为 exit 0；154/154；一致率 100.00%）
+node scripts/verify-rights-ledger.mjs > docs/review/w7/C3/verify-rights-ledger.json
+
+# 4) 语法检查
+node --check src/audio.js && node --check src/scenes.js \
+  && node --check src/yujian/fx.js && node --check src/yujian/main.js
 ```

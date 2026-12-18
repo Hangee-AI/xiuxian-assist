@@ -5,6 +5,9 @@
  * 不改路由、不改存档 key、不改数值；原 H-04R / 旧立绘回退链保持。
  * 回滚：删除 W7B3_PORTRAITS 段、移除 portrait* 与 heroFace* 的 hint 参数、删 w7 目录。
  * ========================================================================== */
+/* W7-C3（2026-12-18）：关键音效接线——回响 echo / 账本结算 ledger_settle / 图鉴开启 codex_open /
+ * 落笔 brush_write / 结局钟 ending_bell / 剑鸣 sword_ring / 人物说话 talk_tick；
+ * 同一事件只保留一条主音效（面板重绘不重播 open、事件选项不叠 card_pick、破境/渡劫/落印不重复）。 */
 /* 灵墟 · 图集版（2.5D）：一张 AI 场景图 + 视差 + 热点 + 2D 小游戏
  * 没有 three.js、没有点云，纯 DOM + CSS，加载快、画面稳、不晕。
  */
@@ -1865,7 +1868,6 @@ function showYearChoice(done) {
   sfx('card_in');
   panelRoot.querySelectorAll('[data-y]').forEach((b) => {
     b.addEventListener('click', () => {
-      sfx('card_pick', true);
       const mark = outcomeMark();
       const flow = life.yearFlowOf(state);
       // 年份已在沙漏那一格按此境光阴倍数流逝（loop 的 life.spend）；这里结算「这一年做了什么」，
@@ -1993,8 +1995,8 @@ function resolveAnnualOption(actionId, optionId) {
     seclude: 'act_seclude', travel: 'act_travel', visit: 'act_visit',
     work: 'act_work', explore: 'act_explore', rest: 'act_rest',
   };
-  sfx(ACT_SFX[actionId] || 'card_pick', true);
   if (res.entry) {
+    sfx(ACT_SFX[actionId] || 'card_pick', true);
     closePanel();
     const e = res.entry;
     if (e.panel) openPanel(e.panel);
@@ -3328,7 +3330,11 @@ function openPanel(id, arg) {
     renderVitals();
     return;
   }
-  sfx(id === 'archive' ? 'archive' : 'open');
+  const prevPid = panelRoot.dataset.pid;
+  // 面板内重绘（结算/翻页/换标签）不重复播打开音，免得和结果音抢戏；
+  // 只有从关闭状态或别的面板切进来才响一下「开」。
+  const reopening = panelRoot.classList.contains('open') && prevPid === id;
+  if (!reopening) sfx(id === 'archive' ? 'archive' : id === 'codex' ? 'codex_open' : 'open');
   // 死了就是死了：点哪儿都只会回到那一页；但命簿要能开，否则死了没法读档
   if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements') return showDeath();
   // I-04：破境前先问一句心魔三问；可跳过，不挡三选一。
@@ -3342,7 +3348,6 @@ function openPanel(id, arg) {
   // 从心渊回来，进秘境面板时把挂账领掉；没有挂账就什么也不做
   if (id === 'realm') claimAbyssReward();
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
-  const prevPid = panelRoot.dataset.pid;
   if (id === 'archive' && prevPid !== 'archive') LEDGER_PAGE = 0;
   // G-03/G-12：从别处进炼丹房/符山制符台，回到该线第一屏；
   // 面板内部重绘（选方/开炉/结果）不打断手头这炉。
@@ -3420,11 +3425,11 @@ function openPanel(id, arg) {
   syncHourGuide();
 }
 
-function gain(id, n) {
+function gain(id, n, quiet = false) {
   if (state.done[id]) return;
   state.done[id] = true;
   giveMerit(n);
-  sfx('good', true);
+  if (!quiet) sfx('good', true);
   save();
   syncHud();
 }
@@ -4587,12 +4592,12 @@ function bindAlchemy() {
       const line = recipe.line || (ALCH.tab === 'fu' ? 'fu' : 'dan');
       const r = alchemy.craft(state, ALCH.recipeId, b.dataset.alchCraft);
       if (!r.ok) return toast(r.why || '开不了炉。');
-      sfx(line === 'fu' ? 'fu_start' : 'alchemy_start', true);
+      // 成丹 / 炸炉只响一条：成丹是暖五声，炸炉是闷响；不再叠开炉起手音。
       if (r.success) {
-        gain('alchemy', 22);
-        setTimeout(() => sfx(line === 'fu' ? 'fu_done' : 'alchemy_done', true), line === 'fu' ? 260 : 320);
+        gain('alchemy', 22, true);
+        sfx(line === 'fu' ? 'fu_done' : 'alchemy_done', true);
       } else {
-        setTimeout(() => sfx('alchemy_boom', true), line === 'fu' ? 240 : 300);
+        sfx('alchemy_boom', true);
       }
       ALCH.result = r;
       save();
@@ -7654,11 +7659,10 @@ function showEventCard(card, done, onCancel) {
   panelRoot.classList.add('open');
   syncHourGuide();
   markScrollable(panelRoot.querySelector('.ev-body'));
-  // 普通奇遇翻一页纸；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
-  sfx(card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
+  // 普通奇遇翻一页纸；回响卡用远钟；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
+  sfx(card.echoYear ? 'echo' : card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
   panelRoot.querySelectorAll('[data-ev]').forEach((b) => {
     b.addEventListener('click', async () => {
-      sfx('card_pick', true);
       if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
       cardCancel = null;
       if (card.id) writeSession({ card: '' });
@@ -8191,9 +8195,10 @@ function showDeparture() {
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx('ending_ascend', true); // 门后·出：飞升动机
-  document.getElementById('save-chronicle')?.addEventListener('click', () => {
-    sfx('page', true);
+  sfx('ending_bell', true); // 门后·出：结局钟
+  document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx('brush_write', true);
     downloadChronicle();
   });
   document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
@@ -8458,9 +8463,10 @@ function showDeath() {
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx(!ending ? 'ending_pass' : ending.key === 'thunder' || ending.key === 'demon' ? 'ending_fall' : 'ending_ascend', true);
-  document.getElementById('save-chronicle')?.addEventListener('click', () => {
-    sfx('page', true);
+  sfx('ending_bell', true);
+  document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx('brush_write', true);
     downloadChronicle();
   });
   document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
@@ -10161,6 +10167,7 @@ function bindArchive() {
   }));
   panelRoot.querySelectorAll('[data-ledger-page]').forEach((b) => b.addEventListener('click', () => {
     if (b.disabled) return;
+    sfx('page', true);
     LEDGER_PAGE = Math.max(0, Number(b.dataset.ledgerPage) || 0);
     openPanel('archive', 'save');
   }));
@@ -11255,7 +11262,8 @@ function bindPerson(id) {
       else if (a === 'together') r = life.doTogether(state, id);
       if (!r) return;
       PERSON_VIEW = `${r.text}${r.delta ? `　<span style="opacity:.55">亲疏 ${r.delta > 0 ? '+' : ''}${r.delta}</span>` : ''}${crossNote(r)}${r.back ? `<br>${r.back}` : ''}${r.banter ? `<br><span class="pp-banter">${r.banter}</span>` : ''}`;
-      if (r.ok && a === 'invite') sfx('good', true);
+      if (r.ok && a === 'talk') sfx('talk_tick', true);
+      else if (r.ok && a === 'invite') sfx('good', true);
       const inviteToast = `${r.name || '他'}与你同行${r.mood && r.tone !== 'plain' ? ` · ${r.mood}` : ''}`;
       toast(r.ok ? (a === 'invite' ? inviteToast : a === 'together' ? `同他走了一趟：${r.mindTitle || ''}` : r.text.slice(0, 22)) : r.text);
       save();
@@ -11400,7 +11408,7 @@ function bindLedger() {
     const r = life.ledgerAct(state, b.dataset.lgId, b.dataset.lgAct);
     save();
     syncHud();
-    sfx(r.check ? (r.check.ok ? 'good' : 'bad') : (r.ok ? 'page' : 'bad'), true);
+    sfx(r.check ? (r.check.ok ? 'good' : 'bad') : (r.ok ? 'ledger_settle' : 'bad'), true);
     toast(r.msg);
     if (r.check) LEDGER_VIEW = checkCardHtml(r.check, r.res);
     if (r.ok) openPanel('ledger');
@@ -11713,18 +11721,18 @@ function playBreak(opts, done) {
   requestAnimationFrame(() => el.classList.add('on'));
   const flash = el.querySelector('.bc-flash');
   // 破境是骨节里那一声脆响，不是天雷：雷留给渡劫台，两处不该同一种动静。
-  const bang = () => {
+  // 一次破境只响一条：成/败由音色区分，不再叠 ascend，也不重复第二响。
+  sfx(ok ? 'break_ok' : 'break_fail', true);
+  const flashOn = () => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx(ok ? 'break_ok' : 'break_fail', true);
   };
-  setTimeout(bang, 240);
+  setTimeout(flashOn, 240);
   setTimeout(() => {
     el.querySelector('.bc-rank')?.classList.add('on');
-    if (ok) sfx('ascend', true);
   }, 420);
-  setTimeout(bang, 700);
+  setTimeout(flashOn, 700);
   setTimeout(() => el.querySelector('.bc-line')?.classList.add('on'), 760);
   setTimeout(() => el.querySelector('.bc-gains')?.classList.add('on'), 980);
   let closed = false;
@@ -11764,12 +11772,12 @@ function playCraftMasteryReveal(gift) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('seal', true);
   const flash = el.querySelector('.tc-flash');
   [180, 540].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 280);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 640);
@@ -11808,12 +11816,12 @@ function playDungeonReturn(got, loot, done) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('seal', true);
   const flash = el.querySelector('.tc-flash');
   [200, 560].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 300);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 660);
@@ -11853,12 +11861,12 @@ function playSwordReveal(sw, done) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('sword_ring', true);
   const flash = el.querySelector('.tc-flash');
   [160, 520].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 260);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 620);
@@ -11904,11 +11912,12 @@ function playTrib(kind, title, line, stats, done) {
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
   const flash = el.querySelector('.tc-flash');
+  // 一次渡劫只落一条雷：落雷声立刻起，两闪只走天光，不叠第二条雷声。
+  sfx('trib_thunder', true);
   const bang = (d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('trib_thunder', true);
   }, d);
   bang(180);
   bang(620);
