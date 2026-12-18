@@ -1,0 +1,20 @@
+W7-CAL SELFTEST (基线 lingxu/integration @ 1933538 · 分支 deliver/W7-CAL)
+=====================================================================
+node --check src/life.js                         exit 0  NODE_CHECK_OK
+node scripts/test-endings.mjs                    exit 0  107 PASS / 0 FAIL
+node scripts/sim-endings.mjs --runs=40 (default) exit 0  11/12（缺 out；demon=1，披露）
+7 seed × 40 = 280 世 sim-endings                    exit 0  12/12；out=3 demon=5；合并最高 13.9%；单 seed 最高 15%
+node scripts/test-first-hour.mjs                 exit 0  88 PASS / 0 FAIL / 1 WARN（既有 Ⅲ-7）
+node scripts/test-fates.mjs                      exit 0  87 PASS / 0 FAIL
+node scripts/test-ledger.mjs                     exit 0  222 PASS / 0 FAIL
+node scripts/validate-content.mjs                exit 0  ERROR 0 · WARN 2
+node scripts/check-chain.mjs                     exit 0  OK 剑狱账只多一行、runs 只 +1
+node scripts/sim-pace.mjs --runs=40              exit 0  中位 123 卡 / 纯读 71 分 / 含决策 87 / 实读 73·89 / 重复 0% / 空档 0
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm run build:all exit 0 全子构建成功
+node scripts/release-check.mjs                   exit 0  52 PASS / 0 FAIL
+node scripts/metrics-content.mjs --gate          exit 1  20/24 硬门槛 PASS（4 FAIL 为内容量/字数口径，未改阈值）
+  - rare 40世覆盖 100% / 300世覆盖 100% / 300世均值 40.7%（目标 >=30）PASS
+  - 280世 kinds 12/12 PASS
+  - pace 40世 中位123 / 纯读71 / 含决策87 / 实读73 / 实读含决策89 / 重复0% / 空档0 PASS
+  - FAIL: content.events 755(==687) / content.ledger_openers 68(==42) / content.echo_chains 72(==46) / content.data_cjk_chars 385508(==322508)
+E5 出现率 40 世（同 E5 工具口径）: 批次 48/48=100%, 单卡均值 84.3%, 最低 w75_zhouyan 47.5%

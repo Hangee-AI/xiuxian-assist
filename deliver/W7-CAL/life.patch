@@ -1,0 +1,117 @@
+diff --git a/src/life.js b/src/life.js
+index 4e1c5ec..7717b29 100644
+--- a/src/life.js
++++ b/src/life.js
+@@ -1,3 +1,9 @@
++/* ============================================================================
++ * W7-CAL 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 1933538）
++ * 本卡只调排期权重：余拍 E5 让拍份额（1/4 轮）+ E5 名场面不再压主线前 +
++ * 稀有层（E-14/15/16）在中段池加权；不改结局判定/单卡文本/卡面数值/WAY_PICK。
++ * 回滚：删下方 RARE_LAYER_RE/pickRareWith 与三处调用、恢复 ORDER/0.6 块与 e5Turn 条件。
++ * ========================================================================== */
+ /* ============================================================================
+  * W7-E2 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+  * 本卡只加十二结局「终章页」的静态落款 ENDING_CHAPTERS 与只读汇总 endingChapter()；
+@@ -5726,6 +5732,16 @@ function e5ArcCardFor(state, sceneId, onlyName = false) {
+   return cand[0];
+ }
+ 
++// W7-CAL 稀有层加权：E-14/15/16（a2e12/13/14，50 张）在中段池内加权抽取，
++// 不改单卡文本/数值，只提高未见稀有卡先露面的机会。
++const RARE_LAYER_RE = /^a2e1[234]_/;
++const pickRareWith = (state, arr, p = 0.6) => {
++  if (!arr || !arr.length) return null;
++  const rare = arr.filter((e) => RARE_LAYER_RE.test(e.id || ''));
++  if (rare.length && Math.random() < p) return fates.weightedPick(state, rare);
++  return fates.weightedPick(state, arr);
++};
++
+ export function drawEvent(state, sceneId, force = false) {
+   const l = ensure(state);
+   syncDungeon(state); // 剑狱回山：有没接收的记录就先落账
+@@ -5758,6 +5774,7 @@ export function drawEvent(state, sceneId, force = false) {
+     (!e.ageMax || l.year <= e.ageMax);
+   // G-05 命格权重：没选命格时与原来完全同一套均匀抽；选了才按命格偏置
+   const pick = (arr) => (arr.length ? fates.weightedPick(state, arr) : null);
++  const pickRare = (arr, p = 0.6) => pickRareWith(state, arr, p);
+   // 0.9) 系统兜底：文本里点名的人已经下山/不在了，这张卡就不该再发。
+   //      例：陈执事四十一岁调去后山，之后任何写着他名字的卡都不再出现。
+   const clean = (e) => !namesGone(l, e);
+@@ -5965,7 +5982,7 @@ export function drawEvent(state, sceneId, force = false) {
+         pool = avail.filter((e) => cat(e) === want);
+       }
+       if (pool.length) {
+-        const c = pick(pool);
++        const c = pickRare(pool);
+         l.seen[c.id] = 1;
+         l.seenYear[c.id] = l.year;
+         l.seenCount[c.id] = (l.seenCount[c.id] || 0) + 1;
+@@ -5990,21 +6007,8 @@ export function drawEvent(state, sceneId, force = false) {
+   const opener = ledgerOpenerFor(state, sceneId);
+   if (opener) return opener;
+ 
+-  // 0.6) W7-E5 名场面（12 张）：每人一张，一世只来一次。排在主线前只占 12 拍，
+-  //       初见/共事/了结由 E5 账本与余拍补，不动主线判定与账本到期。
+-  {
+-    const e5Card = e5ArcCardFor(state, sceneId, true);
+-    if (e5Card) {
+-      const wasNew = !l.seen[e5Card.id];
+-      l.seen[e5Card.id] = 1;
+-      l.seenYear[e5Card.id] = l.year;
+-      l.seenCount[e5Card.id] = (l.seenCount[e5Card.id] || 0) + 1;
+-      if (wasNew) l.lastNewAt = l.year;
+-      l.evCount += 1;
+-      l.lastEv = l.year;
+-      return sceneId ? { ...e5Card, scene: sceneId } : e5Card;
+-    }
+-  }
++  // 0.6) W7-CAL：E5 名场面不再整块压在主线前，改由余拍 1/4 份额与 0.655 共享让拍；
++  //       主线与账本正常先行，避免 12 张名场面把主线推高龄后放大光阴倍率。
+ 
+   // 0) 主线优先：该来的那一幕，不掷骰子。命不是随机数。
+   const beat = nextBeat(state);
+@@ -6168,7 +6172,7 @@ export function drawEvent(state, sceneId, force = false) {
+     const midPool = EVENTS.filter((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && fits(e) && clean(e));
+     // A2 是这一世的中段血肉：第一件不掷骰子，之后才回到 55%。E-11 的 a2e*（30–55 岁）同池。
+     const seenA2 = EVENTS.some((e) => (e.id.startsWith('a2_') || e.id.startsWith('a2e')) && l.seen[e.id]);
+-    if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pick(midPool);
++    if (midPool.length && (!seenA2 || Math.random() < 0.55)) card = pickRare(midPool);
+   }
+ 
+   // 0.86) 普通奇遇的抽签门：第一次必出；之后每 2 年必出，其余 45%。
+@@ -6445,20 +6449,22 @@ export function drawSideEvent(state, sceneId) {
+     if (e.chain || e.seq > 1 || /_2$/.test(id)) return 'chain';
+     return 'other';
+   };
+-  const ORDER = ['mid', 'daily', 'chain', 'other'];
++  const ORDER = ['mid', 'daily', 'mid', 'other', 'chain'];
+   /* W7-E5 核心 12 人弧线：余拍专用排期（只用既有 l.seen / l.ledger，不新增存档字段）。
+-     双数年给 1 张未见过的初遇/名场面（先关窗的优先），单数年给 1 张到期的 E5 回响；
++     W7-CAL 把 E5 余拍份额收为每 4 个余拍让 1 拍（到期回响优先，其次未见初遇/名场面），
++     其余 3 拍交还中段/日常/续篇/其它轮转，避免 E5 独占余拍把稀有层与卡数摊薄；
+      主拍仍照常抽卡，余拍只在没人先给过时补位。 */
+   let card = null;
+-  if (l.year >= 18) {
++  const e5Turn = l.year >= 18 && ((Number(l.sideTurn) || 0) % 4 === 0);
++  if (e5Turn) {
+     const e5Due = (l.ledger || []).some((e) => {
+       if (!String(e.chain || '').startsWith('e5')) return false;
+       if (l.year < e.due || e.shown === l.year) return false;
+       return e.scene === ANY || e.scene === scene || !sceneId || l.year >= e.due + 2;
+     });
+     if (e5Due) card = ledgerEventFor(state, sceneId, 'e5');
++    if (!card) card = e5ArcCardFor(state, sceneId);
+   }
+-  if (!card) card = e5ArcCardFor(state, sceneId);
+   if (!card) {
+     const avail = EVENTS.filter(fitsSide);
+     if (!avail.length) return null;
+@@ -6470,7 +6476,7 @@ export function drawSideEvent(state, sceneId) {
+       if (hit.length) { chosen = hit; break; }
+     }
+     if (!chosen.length) return null;
+-    card = fates.weightedPick(state, chosen);
++    card = pickRareWith(state, chosen);
+   }
+   if (!card) return null;
+   l.seen[card.id] = 1;
