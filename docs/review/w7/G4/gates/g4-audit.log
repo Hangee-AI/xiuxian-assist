@@ -1,0 +1,19 @@
+W7-G4 audit written: /workspace/lingxu/docs/review/w7/G4/g4-audit.json
+baseline={'head': 'b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845', 'branch': 'deliver/W7-G4'} elapsed=159.5s
+PASS chrome-smoke · Chrome 冒烟：标题→新开一世→首卡→选项 · {"steps": {"titleLoaded": true, "identityVisible": true, "firstCardVisible": true, "cardChoiceAccepted": true}, "pageErrors": 0, "consoleErrors": 1, "httpErrors": 1}
+PASS firefox-smoke · Firefox 冒烟：标题→新开一世→首卡→选项 · {"steps": {"titleLoaded": true, "identityVisible": true, "firstCardVisible": true, "cardChoiceAccepted": true}, "pageErrors": 0, "consoleErrors": 0, "httpErrors": 1}
+FAIL edge-smoke · Edge 冒烟 · Linux 环境未安装 Microsoft Edge（探测路径：无）
+FAIL safari-smoke · Safari 冒烟 · Safari 仅随 macOS/iOS 提供；本机 Linux 无 Safari，无法做真 Safari 冒烟
+PASS 390-no-hscroll · 390×844 无横向滚动（全部页面） · checked=15 overflow=[] panels=[]
+FAIL touch-44 · 390×844 触控目标 ≥44px（全部页面） · small={'title': 7, 'scenes-initial': 2, 'petal2d': 3, 'walk': 2, 'scenes-identity': 1} panels={'title-settings': 12, 'title-ledger': 7, 'title-legal': 12}
+PASS kbd-title-tab · 键盘：标题页 Tab 覆盖全部可见交互元素 · reachable=19/19 missing=[]
+PASS kbd-title-focus-visible · 键盘：标题页焦点样式可见 · missing=[]
+PASS kbd-settings · 键盘：设置面板 Enter 打开 / Esc 关闭 · open=True close=True
+PASS kbd-scenes-enter · 键盘：标题页 Enter 进入新开一世 · True
+PASS kbd-identity-tab · 键盘：身份层 Tab 覆盖 · reachable=3/3 unreachable=[]
+PASS kbd-identity-focus-visible · 键盘：身份层焦点样式可见 · missing=[]
+PASS kbd-identity-flow · 键盘：身份层可选性别/输入名字/启航 · gender=True name=True go=True
+PASS kbd-firstcard-tab · 键盘：首卡 Tab 覆盖 · reachable=4/4 unreachable=[]
+PASS kbd-firstcard-focus-visible · 键盘：首卡焦点样式可见 · missing=[]
+PASS kbd-firstcard-choice · 键盘：首卡选项 Enter 可选 · True
+SUMMARY: 13 PASS / 3 FAIL

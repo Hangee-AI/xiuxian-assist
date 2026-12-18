@@ -1,0 +1,29 @@
+{
+  "base": "http://127.0.0.1:45013",
+  "steps": {
+    "swOnline": {
+      "ready": true,
+      "controller": true,
+      "keys": [
+        "lingxu-shell-v4"
+      ],
+      "entries": 37
+    },
+    "offlineCold": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "menu": true,
+      "menuVisible": true,
+      "art": {
+        "complete": true,
+        "w": 1440,
+        "h": 810
+      },
+      "swController": true,
+      "consoleErrors": 1,
+      "errorSamples": [
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    }
+  }
+}

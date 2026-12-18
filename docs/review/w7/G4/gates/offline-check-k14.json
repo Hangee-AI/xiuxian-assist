@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-18T19:19:44.583Z",
+  "dist": "/workspace/lingxu/dist",
+  "results": {
+    "title": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "menu": true,
+      "art": {
+        "complete": true,
+        "w": 1440,
+        "h": 810
+      },
+      "consoleErrors": 5,
+      "uncaught": 0,
+      "failedRequests": 5,
+      "failedUrls": [
+        "/assets/video/intro-a-poster.jpg",
+        "/assets/gate-lite-CvrmtZB1.webp",
+        "/assets/voice/bgm/theme-title-01.ogg",
+        "/assets/scenes/resp/keyart-v3-c-1600.webp",
+        "/assets/scenes/resp/forest-v3-1440.jpg"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "shijing": {
+      "ok": true,
+      "title": "灵墟 · 后山秘境",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "yujian": {
+      "ok": true,
+      "title": "灵墟 · 云游",
+      "ready": true,
+      "canvas": true,
+      "consoleErrors": 0,
+      "uncaught": 0,
+      "failedRequests": 0,
+      "failedUrls": [],
+      "errorSamples": []
+    },
+    "scenes": {
+      "ok": true,
+      "title": "灵墟 · 仙途",
+      "ready": true,
+      "consoleErrors": 8,
+      "uncaught": 0,
+      "failedRequests": 8,
+      "failedUrls": [
+        "/shijing.html",
+        "/abyss.html",
+        "/dungeon.html",
+        "/petal2d.html",
+        "/assets/npc/w7/aheng-jing.png",
+        "/assets/hero/hero_face.png",
+        "/assets/scenes/resp/gate-v3-1440.jpg",
+        "/assets/scenes/gate.jpg"
+      ],
+      "errorSamples": [
+        "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+        "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+        "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+        "[log] Failed to load resource: net::ERR_EMPTY_RESPONSE",
+        "[log] Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "_sw": {
+      "ready": true,
+      "keys": [
+        "lingxu-shell-v4"
+      ],
+      "entries": 37,
+      "hasPages": {
+        "/index.html": true,
+        "/scenes.html": true,
+        "/shijing.html": true,
+        "/yujian.html": true,
+        "/dungeon.html": true,
+        "/backhill.html": true
+      },
+      "hasKeyImage": true,
+      "controller": true
+    },
+    "_offline": true
+  }
+}
