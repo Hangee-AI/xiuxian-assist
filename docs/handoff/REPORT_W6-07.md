@@ -409,5 +409,15 @@ release-check: 33 PASS / 0 FAIL「全部通过」
 ## 10. 提交与 push 证据
 
 - 本地分支：`deliver/W6-07`（基线 `df151f0`）
-- 交付提交：见文末 `git log -1` / push 记录（提交信息：`fix(W6-07): 音频收口——音频总表/两套方案/混音口径/设置实测与 P1 修复`）
-- push 结果：见本文件末尾回填（403 则停手并交 bundle，不重试）。
+- 交付提交：`f29acc718de8bf91f77a48d86fd244a5acdaf29c`（`fix(W6-07): 音频收口——音频总表/两套方案/混音口径/设置实测与 P1 修复`）
+- push 结果：**成功**（首次尝试即成功，未遇 403；未推 `main`、未 force、未改 remote URL；token 仅临时 `GIT_ASKPASS`，未写入任何文件/日志/报告）
+  ```text
+  To https://github.com/Hangee-AI/xiuxian-assist.git
+   * [new branch]      deliver/W6-07 -> deliver/W6-07
+  分支 'deliver/W6-07' 设置为跟踪 'origin/deliver/W6-07'。
+  ```
+- `git ls-remote origin deliver/W6-07` 实测输出：
+  ```text
+  f29acc718de8bf91f77a48d86fd244a5acdaf29c	refs/heads/deliver/W6-07
+  ```
+- 后续仅回填本报告 push 证据的 docs-only 提交会再次非 force 推送；最终远端头以 `git ls-remote` 为准（见下条回填）。
