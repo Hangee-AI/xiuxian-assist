@@ -1,0 +1,69 @@
+# W7-E4 SELFTEST · 基线 lingxu/integration@2d1fa4f
+
+## node --check
+NODE_CHECK_OK
+
+## validate-content
+事件 701 · 心事 265 · 账本开头 56 · 回响链 60 · 人物 44
+   [PASS] 60 项 · 开头 56 张 / 回响 60 链 · three-act 49 · legacy-single 4 · branched 7 · 错误 0 · 提示 1
+   [PASS] 56 项 · 模拟 56 条 / 101 个开头选项 · 错误 0 · 提示 0
+汇总：ERROR 0 · WARN 2
+
+## test-first-hour
+
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。
+
+## test-endings
+PASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null
+
+===== 99 PASS / 0 FAIL =====
+
+## check-chain
+OK 了了就消失
+回山双消费 → {"first":true,"second":false,"runs":1,"added":2,"swordLines":1,"echoes":1}
+回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。
+OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+
+## test-ledger
+PASS L15b 转手不算清账 · got=0 want=0
+
+===== 222 PASS / 0 FAIL =====
+
+## audit-cards
+chains=14 cards=44 openers=14 returns=30 bodyCJK=6056
+returnsByChain={"jiezhi":2,"tiepeng":2,"yusan":2,"zhiye":3,"mingtie":2,"biaogi":2,"shiqing":3,"muxia":2,"zhusha":2,"duanyu":2,"luhui":2,"shaishu":2,"muchi":2,"fenli":2}
+孤链3年内≥2回响: 14/14
+issues=0 NONE
+PASS ALL · audit-cards
+
+## occurrence 40
+RUNS=40 chains=14 openers=14 returnCards=30
+livesWithOpener=11/40 (27.5%) livesWithReturn=10/40 (25%) perLifeEchoMedian=0
+openerCoverage=11/14 (78.6%) meanOpenerPct=4.6%
+returnChainCoverage=9/14 (64.3%) meanReturnPct=2.5%
+首世前3年(16-18)≥2条新链回响: 0/40 (0%)
+首个新链开头后3年内≥2条回响: 0/40 (0%)
+首世任一3年窗口≥2条不同新链回响: 0/40 (0%)
+单链开头后3年内收齐2幕: 0/40 (0%)
+openers: jiezhi:3/40(7.5%) tiepeng:1/40(2.5%) yusan:3/40(7.5%) zhiye:3/40(7.5%) mingtie:4/40(10%) biaogi:4/40(10%) shiqing:4/40(10%) muxia:0/40(0%) zhusha:0/40(0%) duanyu:1/40(2.5%) luhui:1/40(2.5%) shaishu:1/40(2.5%) muchi:1/40(2.5%) fenli:0/40(0%)
+returns: jiezhi:2/40(5%) tiepeng:1/40(2.5%) yusan:2/40(5%) zhiye:2/40(5%) mingtie:3/40(7.5%) biaogi:1/40(2.5%) shiqing:1/40(2.5%) muxia:0/40(0%) zhusha:0/40(0%) duanyu:1/40(2.5%) luhui:1/40(2.5%) shaishu:0/40(0%) muchi:0/40(0%) fenli:0/40(0%)
+
+## occurrence 300
+RUNS=300 chains=14 openers=14 returnCards=30
+livesWithOpener=96/300 (32%) livesWithReturn=77/300 (25.7%) perLifeEchoMedian=0
+openerCoverage=14/14 (100%) meanOpenerPct=4.7%
+returnChainCoverage=14/14 (100%) meanReturnPct=2.6%
+首世前3年(16-18)≥2条新链回响: 0/300 (0%)
+首个新链开头后3年内≥2条回响: 0/300 (0%)
+首世任一3年窗口≥2条不同新链回响: 2/300 (0.7%)
+单链开头后3年内收齐2幕: 0/300 (0%)
+openers: jiezhi:36/300(12%) tiepeng:10/300(3.3%) yusan:10/300(3.3%) zhiye:12/300(4%) mingtie:14/300(4.7%) biaogi:12/300(4%) shiqing:15/300(5%) muxia:11/300(3.7%) zhusha:12/300(4%) duanyu:12/300(4%) luhui:14/300(4.7%) shaishu:16/300(5.3%) muchi:13/300(4.3%) fenli:11/300(3.7%)
+returns: jiezhi:19/300(6.3%) tiepeng:3/300(1%) yusan:6/300(2%) zhiye:9/300(3%) mingtie:7/300(2.3%) biaogi:5/300(1.7%) shiqing:9/300(3%) muxia:6/300(2%) zhusha:7/300(2.3%) duanyu:7/300(2.3%) luhui:10/300(3.3%) shaishu:7/300(2.3%) muchi:8/300(2.7%) fenli:5/300(1.7%)
+
+## shoot-cards
+PASS 88 / FAIL 0
+1440: pageErrors=0 httpErrors=69
+390: pageErrors=0 httpErrors=69
