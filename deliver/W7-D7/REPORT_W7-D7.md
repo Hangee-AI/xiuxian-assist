@@ -182,5 +182,12 @@ $ node scripts/release-check.mjs
 ## 8. 交付与推送状态
 
 - 分支：`deliver/W7-D7`（基线 `lingxu/integration@b00c2f2`）
-- 前置合入：`origin/deliver/W7-D2`（原提交 `02fe400`、`6aeea0d`、`e4f9dd8`，未改写）
-- 待回填：推送后写入本节的提交 hash / `ls-remote` / 403 状态（见 `deliver/W7-D7/HANDOFF.txt`）。
+- 前置合入提交：`46bbd61`（Merge `origin/deliver/W7-D2`，原提交 `02fe400`、`6aeea0d`、`e4f9dd8`，未改写/未回退）
+- 代码/报告/证据提交：`50d3da0`（`feat(W7-D7): 40 世玩法可达性验证（D1/D3/D5 首世 6 年 + D2 18 岁后）+ 两视口证据`）
+- 推送命令（临时 `GIT_ASKPASS`，先清 `credential.helper`；不 force；token 未写入仓库/报告/remote/日志，用后删除）：
+  - `git push origin refs/heads/deliver/W7-D7:refs/heads/deliver/W7-D7` → `rc=0`（`* [new branch] deliver/W7-D7 -> deliver/W7-D7`，无 403，未走 bundle）
+- `ls-remote` 回读（2026-12-19，推送后）：
+  - `deliver/W7-D7` = `50d3da05a202fe51a99beec9231b96345a0f72c5`（回执提交随后快进；最终 tip 以 `ls-remote` 为准）
+  - `lingxu/integration` = `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`（未动）
+  - `main` = `60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）
+- 未 push `integration`/`main`、未 force；未提交 `node_modules/`、`dist/`、`release/`；交付目录 `deliver/W7-D7/`（报告副本、脚本、证据、`HANDOFF.txt`、`SHA256SUMS.txt`）。

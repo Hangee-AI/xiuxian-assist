@@ -1,0 +1,235 @@
+ deliver/W7-D2/HANDOFF.txt                          |   50 +
+ deliver/W7-D2/REPORT_W7-D2.md                      |  213 +++
+ deliver/W7-D2/SHA256SUMS.txt                       |   47 +
+ deliver/W7-D2/browser-evidence.json                | 1477 ++++++++++++++++++++
+ deliver/W7-D2/capture.py                           |  415 ++++++
+ deliver/W7-D2/diffstat.txt                         |   52 +
+ deliver/W7-D2/git-log.txt                          |    5 +
+ deliver/W7-D2/logs/build-all.log                   |  113 ++
+ deliver/W7-D2/logs/check-chain.log                 |   14 +
+ deliver/W7-D2/logs/node-check-all.log              |    1 +
+ deliver/W7-D2/logs/node-check.log                  |    0
+ deliver/W7-D2/logs/release-check.log               |   40 +
+ deliver/W7-D2/logs/test-actions.log                |   93 ++
+ deliver/W7-D2/logs/test-alchemy-feel.log           |   16 +
+ deliver/W7-D2/logs/test-alchemy.log                |  141 ++
+ deliver/W7-D2/logs/test-breaking-cine.log          |  147 ++
+ deliver/W7-D2/logs/test-breaking.log               |  121 ++
+ deliver/W7-D2/logs/test-duel.log                   |  217 +++
+ deliver/W7-D2/logs/test-endings.log                |  112 ++
+ deliver/W7-D2/logs/test-fates.log                  |  114 ++
+ deliver/W7-D2/logs/test-first-hour.log             |  137 ++
+ deliver/W7-D2/logs/test-save.log                   |   17 +
+ deliver/W7-D2/logs/test-yujian-duel.log            |   77 +
+ deliver/W7-D2/logs/test-yujian.log                 |   49 +
+ deliver/W7-D2/logs/validate-content.log            |   76 +
+ deliver/W7-D2/scripts/test-yujian-duel.mjs         |  214 +++
+ deliver/W7-D2/shots/1440-01-gate-approach.png      |  Bin 0 -> 1361653 bytes
+ deliver/W7-D2/shots/1440-02-gate-window.png        |  Bin 0 -> 1316328 bytes
+ deliver/W7-D2/shots/1440-03-gate-fail.png          |  Bin 0 -> 1299390 bytes
+ deliver/W7-D2/shots/1440-04-gate-win.png           |  Bin 0 -> 1316499 bytes
+ deliver/W7-D2/shots/1440-05-sword-window.png       |  Bin 0 -> 1115091 bytes
+ deliver/W7-D2/shots/1440-06-sword-win.png          |  Bin 0 -> 1114293 bytes
+ deliver/W7-D2/shots/1440-07-backhill-window.png    |  Bin 0 -> 1263335 bytes
+ deliver/W7-D2/shots/1440-08-backhill-win.png       |  Bin 0 -> 1251113 bytes
+ deliver/W7-D2/shots/1440-low-window.png            |  Bin 0 -> 1247505 bytes
+ deliver/W7-D2/shots/1440-reduced-window.png        |  Bin 0 -> 1318062 bytes
+ deliver/W7-D2/shots/390-01-gate-approach.png       |  Bin 0 -> 343352 bytes
+ deliver/W7-D2/shots/390-02-gate-window.png         |  Bin 0 -> 333396 bytes
+ deliver/W7-D2/shots/390-03-gate-fail.png           |  Bin 0 -> 317525 bytes
+ deliver/W7-D2/shots/390-04-gate-win.png            |  Bin 0 -> 316499 bytes
+ deliver/W7-D2/shots/390-05-sword-window.png        |  Bin 0 -> 313220 bytes
+ deliver/W7-D2/shots/390-06-sword-win.png           |  Bin 0 -> 305295 bytes
+ deliver/W7-D2/shots/390-07-backhill-window.png     |  Bin 0 -> 313750 bytes
+ deliver/W7-D2/shots/390-08-backhill-win.png        |  Bin 0 -> 302354 bytes
+ deliver/W7-D2/shots/390-low-window.png             |  Bin 0 -> 330264 bytes
+ deliver/W7-D2/shots/390-reduced-window.png         |  Bin 0 -> 334332 bytes
+ deliver/W7-D2/videos/duel-d2-1440.mp4              |  Bin 0 -> 5119149 bytes
+ deliver/W7-D2/videos/duel-d2-390.mp4               |  Bin 0 -> 1106059 bytes
+ deliver/W7-D7/REPORT_W7-D7.md                      |  186 +++
+ deliver/W7-D7/W7-D7.md                             |   33 +
+ deliver/W7-D7/browser-evidence.json                |  647 +++++++++
+ deliver/W7-D7/capture.py                           |  557 ++++++++
+ deliver/W7-D7/logs/build-all.log                   |  113 ++
+ deliver/W7-D7/logs/capture.log                     |   76 +
+ deliver/W7-D7/logs/check-chain.log                 |   14 +
+ deliver/W7-D7/logs/node-check.log                  |    1 +
+ deliver/W7-D7/logs/release-check.log               |   40 +
+ deliver/W7-D7/logs/sim-reach-d7-random.log         |   58 +
+ deliver/W7-D7/logs/sim-reach-d7.log                |   57 +
+ deliver/W7-D7/logs/test-actions.log                |   93 ++
+ deliver/W7-D7/logs/test-alchemy-feel.log           |   16 +
+ deliver/W7-D7/logs/test-alchemy.log                |  141 ++
+ deliver/W7-D7/logs/test-breaking-cine.log          |  147 ++
+ deliver/W7-D7/logs/test-breaking.log               |  121 ++
+ deliver/W7-D7/logs/test-duel.log                   |  217 +++
+ deliver/W7-D7/logs/test-endings.log                |  112 ++
+ deliver/W7-D7/logs/test-fates.log                  |  114 ++
+ deliver/W7-D7/logs/test-first-hour.log             |  137 ++
+ deliver/W7-D7/logs/test-save.log                   |   17 +
+ deliver/W7-D7/logs/test-yujian-duel.log            |   77 +
+ deliver/W7-D7/logs/test-yujian.log                 |   49 +
+ deliver/W7-D7/logs/validate-content.log            |   76 +
+ deliver/W7-D7/scripts/sim-reach-d7.mjs             |  367 +++++
+ deliver/W7-D7/shots/1440-d1-duel-result.png        |  Bin 0 -> 356274 bytes
+ deliver/W7-D7/shots/1440-d1-duel-round2.png        |  Bin 0 -> 416508 bytes
+ deliver/W7-D7/shots/1440-d1-duel-start.png         |  Bin 0 -> 407287 bytes
+ deliver/W7-D7/shots/1440-d2-duel-approach.png      |  Bin 0 -> 1362445 bytes
+ deliver/W7-D7/shots/1440-d2-duel-low-approach.png  |  Bin 0 -> 1289599 bytes
+ deliver/W7-D7/shots/1440-d2-duel-low-win.png       |  Bin 0 -> 1231140 bytes
+ deliver/W7-D7/shots/1440-d2-duel-low-window.png    |  Bin 0 -> 1245846 bytes
+ .../W7-D7/shots/1440-d2-duel-reduced-approach.png  |  Bin 0 -> 1362445 bytes
+ deliver/W7-D7/shots/1440-d2-duel-reduced-win.png   |  Bin 0 -> 1302735 bytes
+ .../W7-D7/shots/1440-d2-duel-reduced-window.png    |  Bin 0 -> 1316919 bytes
+ deliver/W7-D7/shots/1440-d2-duel-win.png           |  Bin 0 -> 1315527 bytes
+ deliver/W7-D7/shots/1440-d2-duel-window.png        |  Bin 0 -> 1317221 bytes
+ deliver/W7-D7/shots/1440-d3-alchemy-firebar.png    |  Bin 0 -> 536775 bytes
+ deliver/W7-D7/shots/1440-d3-alchemy-heat.png       |  Bin 0 -> 521993 bytes
+ deliver/W7-D7/shots/1440-d3-alchemy-list.png       |  Bin 0 -> 492044 bytes
+ deliver/W7-D7/shots/1440-d5-break-cine.png         |  Bin 0 -> 990231 bytes
+ deliver/W7-D7/shots/1440-d5-break-low.png          |  Bin 0 -> 954499 bytes
+ deliver/W7-D7/shots/1440-d5-break-panel.png        |  Bin 0 -> 506262 bytes
+ deliver/W7-D7/shots/1440-d5-break-reduced.png      |  Bin 0 -> 954499 bytes
+ deliver/W7-D7/shots/390-d1-duel-result.png         |  Bin 0 -> 87206 bytes
+ deliver/W7-D7/shots/390-d1-duel-round2.png         |  Bin 0 -> 96669 bytes
+ deliver/W7-D7/shots/390-d1-duel-start.png          |  Bin 0 -> 88443 bytes
+ deliver/W7-D7/shots/390-d2-duel-approach.png       |  Bin 0 -> 344026 bytes
+ deliver/W7-D7/shots/390-d2-duel-low-approach.png   |  Bin 0 -> 338411 bytes
+ deliver/W7-D7/shots/390-d2-duel-low-win.png        |  Bin 0 -> 307812 bytes
+ deliver/W7-D7/shots/390-d2-duel-low-window.png     |  Bin 0 -> 329488 bytes
+ .../W7-D7/shots/390-d2-duel-reduced-approach.png   |  Bin 0 -> 344026 bytes
+ deliver/W7-D7/shots/390-d2-duel-reduced-win.png    |  Bin 0 -> 313922 bytes
+ deliver/W7-D7/shots/390-d2-duel-reduced-window.png |  Bin 0 -> 333640 bytes
+ deliver/W7-D7/shots/390-d2-duel-win.png            |  Bin 0 -> 320616 bytes
+ deliver/W7-D7/shots/390-d2-duel-window.png         |  Bin 0 -> 333918 bytes
+ deliver/W7-D7/shots/390-d3-alchemy-firebar.png     |  Bin 0 -> 145839 bytes
+ deliver/W7-D7/shots/390-d3-alchemy-heat.png        |  Bin 0 -> 154725 bytes
+ deliver/W7-D7/shots/390-d3-alchemy-list.png        |  Bin 0 -> 132004 bytes
+ deliver/W7-D7/shots/390-d5-break-cine.png          |  Bin 0 -> 298739 bytes
+ deliver/W7-D7/shots/390-d5-break-low.png           |  Bin 0 -> 277141 bytes
+ deliver/W7-D7/shots/390-d5-break-panel.png         |  Bin 0 -> 140187 bytes
+ deliver/W7-D7/shots/390-d5-break-reduced.png       |  Bin 0 -> 277141 bytes
+ deliver/W7-D7/sim-reach-d7-random.json             | 1082 ++++++++++++++
+ deliver/W7-D7/sim-reach-d7.json                    | 1427 +++++++++++++++++++
+ deliver/W7-D7/videos/D7-reach-1440-d2.mp4          |  Bin 0 -> 1636961 bytes
+ deliver/W7-D7/videos/D7-reach-1440-scenes.mp4      |  Bin 0 -> 960285 bytes
+ deliver/W7-D7/videos/D7-reach-390.mp4              |  Bin 0 -> 739283 bytes
+ docs/handoff/REPORT_W7-D2.md                       |  213 +++
+ docs/handoff/REPORT_W7-D7.md                       |  186 +++
+ docs/handoff/W7/D7.md                              |   33 +
+ docs/review/w7/D2/1440-01-gate-approach.png        |  Bin 0 -> 1361653 bytes
+ docs/review/w7/D2/1440-02-gate-window.png          |  Bin 0 -> 1316328 bytes
+ docs/review/w7/D2/1440-03-gate-fail.png            |  Bin 0 -> 1299390 bytes
+ docs/review/w7/D2/1440-04-gate-win.png             |  Bin 0 -> 1316499 bytes
+ docs/review/w7/D2/1440-05-sword-window.png         |  Bin 0 -> 1115091 bytes
+ docs/review/w7/D2/1440-06-sword-win.png            |  Bin 0 -> 1114293 bytes
+ docs/review/w7/D2/1440-07-backhill-window.png      |  Bin 0 -> 1263335 bytes
+ docs/review/w7/D2/1440-08-backhill-win.png         |  Bin 0 -> 1251113 bytes
+ docs/review/w7/D2/1440-low-window.png              |  Bin 0 -> 1247505 bytes
+ docs/review/w7/D2/1440-reduced-window.png          |  Bin 0 -> 1318062 bytes
+ docs/review/w7/D2/390-01-gate-approach.png         |  Bin 0 -> 343352 bytes
+ docs/review/w7/D2/390-02-gate-window.png           |  Bin 0 -> 333396 bytes
+ docs/review/w7/D2/390-03-gate-fail.png             |  Bin 0 -> 317525 bytes
+ docs/review/w7/D2/390-04-gate-win.png              |  Bin 0 -> 316499 bytes
+ docs/review/w7/D2/390-05-sword-window.png          |  Bin 0 -> 313220 bytes
+ docs/review/w7/D2/390-06-sword-win.png             |  Bin 0 -> 305295 bytes
+ docs/review/w7/D2/390-07-backhill-window.png       |  Bin 0 -> 313750 bytes
+ docs/review/w7/D2/390-08-backhill-win.png          |  Bin 0 -> 302354 bytes
+ docs/review/w7/D2/390-low-window.png               |  Bin 0 -> 330264 bytes
+ docs/review/w7/D2/390-reduced-window.png           |  Bin 0 -> 334332 bytes
+ docs/review/w7/D2/browser-evidence.json            | 1477 ++++++++++++++++++++
+ docs/review/w7/D2/capture.py                       |  415 ++++++
+ docs/review/w7/D2/logs/build-all.log               |  113 ++
+ docs/review/w7/D2/logs/check-chain.log             |   14 +
+ docs/review/w7/D2/logs/node-check-all.log          |    1 +
+ docs/review/w7/D2/logs/node-check.log              |    0
+ docs/review/w7/D2/logs/release-check.log           |   40 +
+ docs/review/w7/D2/logs/test-actions.log            |   93 ++
+ docs/review/w7/D2/logs/test-alchemy-feel.log       |   16 +
+ docs/review/w7/D2/logs/test-alchemy.log            |  141 ++
+ docs/review/w7/D2/logs/test-breaking-cine.log      |  147 ++
+ docs/review/w7/D2/logs/test-breaking.log           |  121 ++
+ docs/review/w7/D2/logs/test-duel.log               |  217 +++
+ docs/review/w7/D2/logs/test-endings.log            |  112 ++
+ docs/review/w7/D2/logs/test-fates.log              |  114 ++
+ docs/review/w7/D2/logs/test-first-hour.log         |  137 ++
+ docs/review/w7/D2/logs/test-save.log               |   17 +
+ docs/review/w7/D2/logs/test-yujian-duel.log        |   77 +
+ docs/review/w7/D2/logs/test-yujian.log             |   49 +
+ docs/review/w7/D2/logs/validate-content.log        |   76 +
+ docs/review/w7/D2/videos/duel-d2-1440.mp4          |  Bin 0 -> 5119149 bytes
+ docs/review/w7/D2/videos/duel-d2-390.mp4           |  Bin 0 -> 1106059 bytes
+ docs/review/w7/D7/browser-evidence.json            |  647 +++++++++
+ docs/review/w7/D7/capture.py                       |  557 ++++++++
+ docs/review/w7/D7/logs/build-all.log               |  113 ++
+ docs/review/w7/D7/logs/capture.log                 |   76 +
+ docs/review/w7/D7/logs/check-chain.log             |   14 +
+ docs/review/w7/D7/logs/node-check.log              |    1 +
+ docs/review/w7/D7/logs/release-check.log           |   40 +
+ docs/review/w7/D7/logs/sim-reach-d7-random.log     |   58 +
+ docs/review/w7/D7/logs/sim-reach-d7.log            |   57 +
+ docs/review/w7/D7/logs/test-actions.log            |   93 ++
+ docs/review/w7/D7/logs/test-alchemy-feel.log       |   16 +
+ docs/review/w7/D7/logs/test-alchemy.log            |  141 ++
+ docs/review/w7/D7/logs/test-breaking-cine.log      |  147 ++
+ docs/review/w7/D7/logs/test-breaking.log           |  121 ++
+ docs/review/w7/D7/logs/test-duel.log               |  217 +++
+ docs/review/w7/D7/logs/test-endings.log            |  112 ++
+ docs/review/w7/D7/logs/test-fates.log              |  114 ++
+ docs/review/w7/D7/logs/test-first-hour.log         |  137 ++
+ docs/review/w7/D7/logs/test-save.log               |   17 +
+ docs/review/w7/D7/logs/test-yujian-duel.log        |   77 +
+ docs/review/w7/D7/logs/test-yujian.log             |   49 +
+ docs/review/w7/D7/logs/validate-content.log        |   76 +
+ docs/review/w7/D7/shots/1440-d1-duel-result.png    |  Bin 0 -> 356274 bytes
+ docs/review/w7/D7/shots/1440-d1-duel-round2.png    |  Bin 0 -> 416508 bytes
+ docs/review/w7/D7/shots/1440-d1-duel-start.png     |  Bin 0 -> 407287 bytes
+ docs/review/w7/D7/shots/1440-d2-duel-approach.png  |  Bin 0 -> 1362445 bytes
+ .../w7/D7/shots/1440-d2-duel-low-approach.png      |  Bin 0 -> 1289599 bytes
+ docs/review/w7/D7/shots/1440-d2-duel-low-win.png   |  Bin 0 -> 1231140 bytes
+ .../review/w7/D7/shots/1440-d2-duel-low-window.png |  Bin 0 -> 1245846 bytes
+ .../w7/D7/shots/1440-d2-duel-reduced-approach.png  |  Bin 0 -> 1362445 bytes
+ .../w7/D7/shots/1440-d2-duel-reduced-win.png       |  Bin 0 -> 1302735 bytes
+ .../w7/D7/shots/1440-d2-duel-reduced-window.png    |  Bin 0 -> 1316919 bytes
+ docs/review/w7/D7/shots/1440-d2-duel-win.png       |  Bin 0 -> 1315527 bytes
+ docs/review/w7/D7/shots/1440-d2-duel-window.png    |  Bin 0 -> 1317221 bytes
+ .../review/w7/D7/shots/1440-d3-alchemy-firebar.png |  Bin 0 -> 536775 bytes
+ docs/review/w7/D7/shots/1440-d3-alchemy-heat.png   |  Bin 0 -> 521993 bytes
+ docs/review/w7/D7/shots/1440-d3-alchemy-list.png   |  Bin 0 -> 492044 bytes
+ docs/review/w7/D7/shots/1440-d5-break-cine.png     |  Bin 0 -> 990231 bytes
+ docs/review/w7/D7/shots/1440-d5-break-low.png      |  Bin 0 -> 954499 bytes
+ docs/review/w7/D7/shots/1440-d5-break-panel.png    |  Bin 0 -> 506262 bytes
+ docs/review/w7/D7/shots/1440-d5-break-reduced.png  |  Bin 0 -> 954499 bytes
+ docs/review/w7/D7/shots/390-d1-duel-result.png     |  Bin 0 -> 87206 bytes
+ docs/review/w7/D7/shots/390-d1-duel-round2.png     |  Bin 0 -> 96669 bytes
+ docs/review/w7/D7/shots/390-d1-duel-start.png      |  Bin 0 -> 88443 bytes
+ docs/review/w7/D7/shots/390-d2-duel-approach.png   |  Bin 0 -> 344026 bytes
+ .../w7/D7/shots/390-d2-duel-low-approach.png       |  Bin 0 -> 338411 bytes
+ docs/review/w7/D7/shots/390-d2-duel-low-win.png    |  Bin 0 -> 307812 bytes
+ docs/review/w7/D7/shots/390-d2-duel-low-window.png |  Bin 0 -> 329488 bytes
+ .../w7/D7/shots/390-d2-duel-reduced-approach.png   |  Bin 0 -> 344026 bytes
+ .../review/w7/D7/shots/390-d2-duel-reduced-win.png |  Bin 0 -> 313922 bytes
+ .../w7/D7/shots/390-d2-duel-reduced-window.png     |  Bin 0 -> 333640 bytes
+ docs/review/w7/D7/shots/390-d2-duel-win.png        |  Bin 0 -> 320616 bytes
+ docs/review/w7/D7/shots/390-d2-duel-window.png     |  Bin 0 -> 333918 bytes
+ docs/review/w7/D7/shots/390-d3-alchemy-firebar.png |  Bin 0 -> 145839 bytes
+ docs/review/w7/D7/shots/390-d3-alchemy-heat.png    |  Bin 0 -> 154725 bytes
+ docs/review/w7/D7/shots/390-d3-alchemy-list.png    |  Bin 0 -> 132004 bytes
+ docs/review/w7/D7/shots/390-d5-break-cine.png      |  Bin 0 -> 298739 bytes
+ docs/review/w7/D7/shots/390-d5-break-low.png       |  Bin 0 -> 277141 bytes
+ docs/review/w7/D7/shots/390-d5-break-panel.png     |  Bin 0 -> 140187 bytes
+ docs/review/w7/D7/shots/390-d5-break-reduced.png   |  Bin 0 -> 277141 bytes
+ docs/review/w7/D7/sim-reach-d7-random.json         | 1082 ++++++++++++++
+ docs/review/w7/D7/sim-reach-d7.json                | 1427 +++++++++++++++++++
+ docs/review/w7/D7/videos/D7-reach-1440-d2.mp4      |  Bin 0 -> 1636961 bytes
+ docs/review/w7/D7/videos/D7-reach-1440-scenes.mp4  |  Bin 0 -> 960285 bytes
+ docs/review/w7/D7/videos/D7-reach-390.mp4          |  Bin 0 -> 739283 bytes
+ scripts/sim-reach-d7.mjs                           |  367 +++++
+ scripts/test-yujian-duel.mjs                       |  214 +++
+ src/scenes.js                                      |   16 +-
+ src/yujian-bridge.js                               |   33 +-
+ src/yujian/duel.js                                 |  201 +++
+ src/yujian/main.js                                 |  431 +++++-
+ src/yujian/world.js                                |   23 +-
+ yujian.html                                        |  123 ++
+ 234 files changed, 20519 insertions(+), 20 deletions(-)

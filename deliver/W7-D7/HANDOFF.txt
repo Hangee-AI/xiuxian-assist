@@ -1,0 +1,36 @@
+W7-D7 · 玩法可达性验证 · 交付说明
+==================================================
+日期：2026-12-19（Asia/Shanghai）
+基线：lingxu/integration@b00c2f2
+派单：main@b348172 docs/handoff/DISPATCH_W7_BRILLIANT.md D7 + RULINGS_2026-12-18（含 R-18-08）
+分支：deliver/W7-D7
+
+提交：
+- 46bbd61  Merge deliver/W7-D2 into deliver/W7-D7: D2 reachability prerequisite (unchanged)
+- 50d3da0  feat(W7-D7): 40 世玩法可达性验证（D1/D3/D5 首世 6 年 + D2 18 岁后）+ 两视口证据
+- 回执提交：git log -1（本文件所在提交）
+
+结果（40 世，首世 16–22 岁窗口，policy=guided，seed 9001+137·i）：
+- D1 斗法 2.0：40/40 = 100.0%（阈值 85%）· 首见 18 岁
+- D3 丹符手感：40/40 = 100.0%（阈值 85%）· 首见 16 岁
+- D5 破境试炼：38/40 = 95.0%（阈值 85%）· 首见 21–22 岁
+- D2 云游斗法点（18 岁后）：40/40 = 100.0%（阈值 80%）· 首见 18 岁 · 三剑 9600ms
+- 随机乱点对照组：D1 40/40、D2 40/40、D3 0/40、D5 1/40（如实披露；D3/D5 依赖按开局指引走）
+
+证据：
+- docs/review/w7/D7/（shots 38 张 1440/390、videos 3 段、browser-evidence.json、sim-reach-d7*.json、logs 19 份）
+- deliver/W7-D7/（本目录副本：REPORT_W7-D7.md、W7-D7.md、scripts/、shots/、videos/、logs/、diffstat.txt、git-log.txt、SHA256SUMS.txt）
+
+门禁：node --check PASS；validate-content ERROR 0 · WARN 2；test-first-hour 88/0/1；
+test-endings 99/0；check-chain OK；build:all exit 0；release:check 全部通过；
+test-duel 199/0；test-alchemy 125/0；test-alchemy-feel 14/0；test-breaking 108/0；
+test-breaking-cine 135/0；test-yujian 39/0；test-yujian-duel 63/0；test-actions 75/0；
+test-fates 87/0；test-save 15/0；sim-reach-d7 7 PASS / 0 FAIL。
+
+推送：
+- git push origin refs/heads/deliver/W7-D7:refs/heads/deliver/W7-D7 → rc=0（* [new branch]）
+- 无 403，未走 bundle；未 force；未 push integration/main
+- ls-remote（推送后）：deliver/W7-D7 = 50d3da05a202fe51a99beec9231b96345a0f72c5（回执提交随后快进，最终 tip 以 ls-remote 为准）
+- lingxu/integration = b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845（未动）
+- main = 60b7e3abd7e160971e56ede01dc412d49b8c5a16（未动）
+- token 仅经临时 GIT_ASKPASS（Username→x-access-token，Password→token）使用，先清 credential.helper；未写入仓库/报告/remote/日志，脚本已清理。
