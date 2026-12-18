@@ -1,3 +1,5 @@
+/* W7-J00 触碰标注：新增三机位模式（山门/剑冢/后山）——镜头构图 + 逐机位光照/雾/粒子/色调，
+ * 可用 P/顶栏「机位」/ ?shot=gate|sword|backhill 进出；不改移动/技能/落点/回山流程，不改路由与存档 key。 */
 /* W7-C3（2026-12-18）：五技能各一条 sound.skill(id)；破坏 sound.breakObj；拾取 sound.pickup；
  * 见闻录展开 sound.insight；同一技能不再叠 whoosh / impact 第二条音效；debug.audio() 暴露实测状态。 */
 /* 《灵墟 · 云游》入口：renderer / scene / 主循环 / 输入 / 相机 / 5 技能 / 地形与建筑破坏 /
@@ -7,6 +9,7 @@ import * as THREE from 'three';
 import { buildWorld, ROUTE_INFO, INSIGHT_DEFS, LANDING, WATER } from './world.js';
 import { Hero } from './hero.js';
 import { FX, Sound } from './fx.js';
+import { SHOTS, getShot, createShotDirector } from './shots.js';
 import {
   YUJIAN_KEY, readYujianSave, writeYujianSave, markYujianLanding, appendYujianReturn,
 } from '../yujian-bridge.js';
@@ -121,6 +124,24 @@ let shakeAmp = 0;
 let ready = false;
 let gated = false;
 
+/* W7-J00：三机位状态（独立于移动/技能/落地 CG；退出即还原环境与相机） */
+let shotDirector = null;
+let shotMode = null;          // null | 'gate' | 'sword' | 'backhill'
+let shotAuto = false;
+let shotAutoTimer = 0;
+let shotClean = false;
+let shotStartedAt = 0;
+let shotBlend = 1;
+let shotFromFov = 60;
+let shotExitFov = 0;
+let shotExitAt = 0;
+const BASE_FOV = 60;
+const SHOT_BLEND_MS = 720;
+const shotFromPos = new THREE.Vector3();
+const shotFromLook = new THREE.Vector3();
+const _shotPos = new THREE.Vector3();
+const _shotLook = new THREE.Vector3();
+
 const cg = { active: false, phase: '', t: 0, from: new THREE.Vector3(), to: new THREE.Vector3(), navigated: false };
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
@@ -135,6 +156,7 @@ const state = {
   destroyed: 0, broken: 0, breakablesTotal: 0, breakablesAlive: 0,
   seen: {}, seenCount: 0, cgShown: !!save.cgShown, cgPhase: '', fps: 60, loadMs: 0, buildMs: 0,
   landingDist: 0, journalOpen: false, paused: false, shadow: shadowOn, lastImpact: null,
+  shot: '', shotAuto: false, shotClean: false,
 };
 
 /* ------------------------------------------------------------------ */
@@ -160,6 +182,7 @@ const elCgFade = $('cg-fade');
 const elCgImg = $('cg-img');
 const elSkillbar = $('skillbar');
 const elAudioTxt = $('audio-txt');
+const elShotUi = $('shot-ui');
 let skillBtns = {};
 
 function buildSkillbar() {
@@ -305,6 +328,118 @@ function snapCamera() {
 }
 
 /* ------------------------------------------------------------------ */
+/* W7-J00 · 三机位（山门 / 剑冢 / 后山）                                */
+/* ------------------------------------------------------------------ */
+function currentShotCam(def) {
+  const portrait = window.innerWidth <= 760 || window.innerHeight > window.innerWidth * 1.15;
+  return (portrait && def.portrait) ? def.portrait : def.camera;
+}
+
+function updateShotUi(def) {
+  if (!elShotUi) return;
+  if (elShotUi.querySelectorAll('[data-shot]').length) {
+    elShotUi.querySelectorAll('[data-shot]').forEach((b) => {
+      const on = !!def && b.dataset.shot === def.id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (!def) return;
+  const k = $('shot-kicker'), t = $('shot-title'), s = $('shot-sub');
+  if (k) k.textContent = def.kicker;
+  if (t) t.textContent = def.title;
+  if (s) s.textContent = def.sub;
+}
+
+function armShotAuto(ms = 2300) {
+  clearTimeout(shotAutoTimer);
+  shotAutoTimer = setTimeout(() => {
+    if (shotMode && shotAuto) exitShot();
+  }, ms);
+}
+
+function enterShot(id, opts = {}) {
+  if (!world || !renderer) return false;
+  const def = getShot(id);
+  if (!def) return false;
+  if (cg.active && !opts.force) return false;
+  if (journalOpen) toggleJournal(false);
+  if (shotMode === id && !opts.force) {
+    updateShotUi(def);
+    return true;
+  }
+  const now = performance.now();
+  shotFromPos.copy(camera.position);
+  shotFromLook.copy(camLook);
+  shotFromFov = camera.fov;
+  shotMode = id;
+  shotStartedAt = now;
+  shotBlend = opts.instant ? 1 : 0;
+  shotAuto = !!opts.auto;
+  shotClean = opts.clean != null ? !!opts.clean : (params.get('ui') === '0' || params.get('clean') === '1');
+  shotExitFov = 0;
+  keys.clear();
+  drag.active = false;
+  drag.id = -1;
+  if (!shotDirector) shotDirector = createShotDirector({ world, renderer, scene });
+  if (shotDirector) shotDirector.apply(id);
+  document.body.dataset.shot = id;
+  document.body.classList.add('shot-on');
+  document.body.classList.toggle('shot-clean', shotClean);
+  updateShotUi(def);
+  setPrompt(null);
+  clearTimeout(shotAutoTimer);
+  shotAutoTimer = 0;
+  if (shotAuto && !opts.hold) armShotAuto(opts.duration || 2300);
+  if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+  if (opts.instant) {
+    if (shotDirector) shotDirector.setFocus(def, 0);
+    updateCamera(0);
+  }
+  syncState();
+  return true;
+}
+
+function exitShot(opts = {}) {
+  if (!shotMode) return false;
+  clearTimeout(shotAutoTimer);
+  shotAutoTimer = 0;
+  const now = performance.now();
+  const fromFov = camera.fov;
+  shotMode = null;
+  shotAuto = false;
+  shotClean = false;
+  if (shotDirector) shotDirector.restore();
+  document.body.classList.remove('shot-on', 'shot-clean');
+  delete document.body.dataset.shot;
+  updateShotUi(null);
+  if (opts.instant) {
+    camera.fov = BASE_FOV;
+    camera.updateProjectionMatrix();
+    shotExitFov = 0;
+  } else {
+    shotExitFov = fromFov;
+    shotExitAt = now;
+  }
+  if (renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+  syncState();
+  return true;
+}
+
+function cycleShot(dir) {
+  if (!shotMode) return false;
+  const idx = Math.max(0, SHOTS.findIndex((s) => s.id === shotMode));
+  const next = SHOTS[(idx + dir + SHOTS.length) % SHOTS.length];
+  return enterShot(next.id, { force: true, instant: false, clean: shotClean });
+}
+
+function toggleShotForZone() {
+  if (shotMode) return exitShot();
+  const id = getShot(zone) ? zone : 'gate';
+  return enterShot(id, { instant: false });
+}
+
+/* ------------------------------------------------------------------ */
 /* 见闻 / 落地                                                         */
 /* ------------------------------------------------------------------ */
 function pointList() { return world ? world.points : []; }
@@ -323,6 +458,7 @@ function collectPoint(p) {
 function beginLandingCG(force = false) {
   if (cg.active || !ready) return;
   if (!force && cg.phase) return;
+  if (shotMode) exitShot({ instant: true });
   cg.active = true;
   cg.phase = 'dive';
   cg.t = 0;
@@ -823,7 +959,8 @@ function pointerDown(e) {
   sound && sound.enable();
   if (cg.active) { if (cg.phase === 'show') goMainReturn(); return; }
   const t = e.target;
-  if (t && t.closest && (t.closest('button') || t.closest('a') || t.closest('#journal'))) return;
+  if (t && t.closest && (t.closest('button') || t.closest('a') || t.closest('#journal') || t.closest('#shot-ui'))) return;
+  if (shotMode) { exitShot({ instant: true }); return; }
   if (e.pointerType === 'mouse' && e.button === 2) { cast('slash'); return; }
   drag.active = true;
   drag.id = e.pointerId;
@@ -860,6 +997,25 @@ function onKeyDown(e) {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
   if (e.repeat) { return; }
   sound && sound.enable();
+  if (shotMode) {
+    if (code === 'KeyP' || code === 'Escape') { e.preventDefault(); exitShot(); return; }
+    if (code === 'KeyH') {
+      shotClean = !shotClean;
+      document.body.classList.toggle('shot-clean', shotClean);
+      syncState();
+      return;
+    }
+    if (code === 'ArrowLeft') { cycleShot(-1); return; }
+    if (code === 'ArrowRight') { cycleShot(1); return; }
+    if (code === 'Digit1') { enterShot('gate', { force: true, instant: false, clean: shotClean }); return; }
+    if (code === 'Digit2') { enterShot('sword', { force: true, instant: false, clean: shotClean }); return; }
+    if (code === 'Digit3') { enterShot('backhill', { force: true, instant: false, clean: shotClean }); return; }
+    // 其余按键：立刻交还操控，并按原逻辑处理（W/A/S/D/Space/C/技能/E…）
+    exitShot({ instant: true });
+  }
+  if (code === 'KeyP') {
+    if (toggleShotForZone()) return;
+  }
   keys.add(code);
   if (code === 'Digit1') cast('nine');
   else if (code === 'Digit2') cast('slash');
@@ -978,6 +1134,32 @@ function updateInteraction() {
 
 function updateCamera(dt) {
   let desiredPos = new THREE.Vector3(), desiredLook = new THREE.Vector3();
+  if (shotMode) {
+    const def = getShot(shotMode);
+    const cfg = currentShotCam(def);
+    _shotPos.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    _shotLook.set(cfg.target[0], cfg.target[1], cfg.target[2]);
+    const now = performance.now();
+    if (shotBlend < 1) {
+      shotBlend = Math.min(1, (now - shotStartedAt) / SHOT_BLEND_MS);
+    }
+    const u = shotBlend;
+    const e = u * u * (3 - 2 * u);
+    if (u < 1) {
+      camera.position.lerpVectors(shotFromPos, _shotPos, e);
+      camLook.lerpVectors(shotFromLook, _shotLook, e);
+      const fov = shotFromFov + (cfg.fov - shotFromFov) * e;
+      if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    } else {
+      camera.position.copy(_shotPos);
+      camLook.copy(_shotLook);
+      if (camera.fov !== cfg.fov) { camera.fov = cfg.fov; camera.updateProjectionMatrix(); }
+    }
+    camPos.copy(camera.position);
+    camera.lookAt(camLook);
+    camera.updateMatrixWorld();
+    return;
+  }
   if (cg.active && cg.phase === 'dive') {
     // 俯冲镜头：拉远一点看人物坠向落点
     computeCamDesired(desiredPos, desiredLook);
@@ -993,6 +1175,13 @@ function updateCamera(dt) {
     camLook.lerp(desiredLook, k);
     camera.position.copy(camPos);
     camera.lookAt(camLook);
+  }
+  if (shotExitFov > 0) {
+    const u = Math.min(1, (performance.now() - shotExitAt) / 620);
+    const e = u * u * (3 - 2 * u);
+    const fov = shotExitFov + (BASE_FOV - shotExitFov) * e;
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    if (u >= 1) shotExitFov = 0;
   }
   if (shakeAmp > 0.002) {
     const s = shakeAmp * 0.18;
@@ -1030,6 +1219,9 @@ function syncState() {
   state.lastImpact = lastImpact ? { ...lastImpact } : null;
   state.fps = +fpsCurrent.toFixed(1);
   state.loadMs = loadMs;
+  state.shot = shotMode || '';
+  state.shotAuto = shotAuto;
+  state.shotClean = shotClean;
   if (window.__yujian) { window.__yujian.fps = +fpsCurrent.toFixed(1); }
 }
 
@@ -1052,25 +1244,40 @@ function frame(now) {
   elapsed += dt;
   if (!ready) return;
   if (!paused) {
-    if (cg.active) updateCG(dt);
-    else {
-      updateMovement(dt);
-      updateCooldowns(dt);
+    if (shotMode) {
+      hero.update(dt, elapsed, {
+        pos: player.pos, yaw: player.yaw, pitch: player.pitch, roll: 0,
+        speed: 0, sprint: false, trailOn: false, trailColor: null, turn: 0,
+      });
+      if (player.firstPerson) hero.root.visible = false;
+      world.update(dt, elapsed, camera, player.pos);
+      if (shotDirector) shotDirector.setFocus(getShot(shotMode), dt);
+      fx.update(dt, camera);
+      updateTemps(dt);
+      updatePending();
+      updateCamera(dt);
+      setPrompt(null);
+    } else {
+      if (cg.active) updateCG(dt);
+      else {
+        updateMovement(dt);
+        updateCooldowns(dt);
+      }
+      hero.update(dt, elapsed, {
+        pos: player.pos, yaw: player.yaw, pitch: player.pitch, roll: player.roll,
+        speed: player.speed, sprint: player.sprint,
+        trailOn: player.sprint || Math.abs(player.speed) > 3,
+        trailColor: player.sprint ? 'gold' : null,
+        turn: player.turn,
+      });
+      if (player.firstPerson) hero.root.visible = false;
+      world.update(dt, elapsed, camera, player.pos);
+      fx.update(dt, camera);
+      updateTemps(dt);
+      updatePending();
+      updateCamera(dt);
+      updateInteraction();
     }
-    hero.update(dt, elapsed, {
-      pos: player.pos, yaw: player.yaw, pitch: player.pitch, roll: player.roll,
-      speed: player.speed, sprint: player.sprint,
-      trailOn: player.sprint || Math.abs(player.speed) > 3,
-      trailColor: player.sprint ? 'gold' : null,
-      turn: player.turn,
-    });
-    if (player.firstPerson) hero.root.visible = false;
-    world.update(dt, elapsed, camera, player.pos);
-    fx.update(dt, camera);
-    updateTemps(dt);
-    updatePending();
-    updateCamera(dt);
-    updateInteraction();
   }
   // 阴影图按角色移动节流刷新（静止/缓冲时不重画 1024 阴影图）
   if (shadowOn) {
@@ -1092,6 +1299,7 @@ function frame(now) {
 /* ------------------------------------------------------------------ */
 function resetAll() {
   if (!world) return false;
+  if (shotMode) exitShot({ instant: true });
   world.resetWorld();
   stats.broken = 0; stats.craters = 0;
   for (const id of SKILL_ORDER) cds[id] = 0;
@@ -1125,6 +1333,7 @@ const debug = {
   _renderer: null,
   teleport(z) {
     if (!world) return null;
+    if (shotMode) exitShot({ instant: true });
     const key = (z === 'sword' || z === 'backhill' || z === 'gate') ? z : 'gate';
     const t = world.teleports[key];
     if (!t) return null;
@@ -1140,6 +1349,7 @@ const debug = {
     return { zone, pos: state.pos };
   },
   cast(skill) {
+    if (shotMode) exitShot({ instant: true });
     if (skill === 'allsword' && player.energy < 99.5) player.energy = 100;
     return cast(skill);
   },
@@ -1152,17 +1362,35 @@ const debug = {
   },
   landNow() {
     if (!world) return false;
+    if (shotMode) exitShot({ instant: true });
     const d = Math.hypot(player.pos.x - LANDING.x, player.pos.z - LANDING.z);
     if (d > 40) { placeAt({ x: 0, y: 13, z: -18, yaw: 0, pitch: -0.2 }); snapCamera(); }
     beginLandingCG(true);
     return true;
   },
   reset() { return resetAll(); },
-  firstPerson(v) { if (!!v !== player.firstPerson) toggleFirstPerson(); return player.firstPerson; },
+  firstPerson(v) { if (shotMode) exitShot({ instant: true }); if (!!v !== player.firstPerson) toggleFirstPerson(); return player.firstPerson; },
   pause(v) { paused = !!v; return paused; },
-  journal(v) { return toggleJournal(v == null ? !journalOpen : !!v); },
+  journal(v) { if (shotMode) exitShot({ instant: true }); return toggleJournal(v == null ? !journalOpen : !!v); },
   audio() { return sound ? sound.debugState() : null; },
   interact() { return interact(); },
+  shots() {
+    return SHOTS.map((s) => ({
+      id: s.id, index: s.index, zone: s.zone, kicker: s.kicker, title: s.title, sub: s.sub,
+      camera: s.camera, portrait: s.portrait, lightFocus: s.lightFocus, env: s.env, mist: s.mist, motes: s.motes,
+    }));
+  },
+  shot(id, opts = {}) {
+    if (!id) return { active: shotMode || '', def: shotMode ? getShot(shotMode) : null };
+    const ok = enterShot(id, { force: true, instant: opts.instant !== false, clean: opts.clean });
+    if (!ok) return false;
+    const cfg = currentShotCam(getShot(shotMode));
+    return {
+      active: shotMode, zone, clean: shotClean,
+      camera: { pos: camera.position.toArray().map((v) => +v.toFixed(2)), fov: +camera.fov.toFixed(1), target: cfg.target },
+    };
+  },
+  shotExit() { exitShot({ instant: true }); return { active: shotMode || '' }; },
   touch(name, on) {
     if (!(name in touch)) return false;
     touch[name] = on == null ? !touch[name] : !!on;
@@ -1172,6 +1400,7 @@ const debug = {
   goReturn() { goMainReturn(); return savedReturnHref(); },
   setEnergy(v) { player.energy = clamp(Number(v) || 0, 0, 100); return player.energy; },
   look(yaw, pitch) {
+    if (shotMode) exitShot({ instant: true });
     if (yaw != null && Number.isFinite(Number(yaw))) player.yaw = Number(yaw);
     if (pitch != null && Number.isFinite(Number(pitch))) player.pitch = clamp(Number(pitch), -0.95, 0.72);
     snapCamera();
@@ -1179,6 +1408,7 @@ const debug = {
   },
   sim(seconds, opts = {}) {
     // 无头测试用：以固定步长推进运动/冷却（不渲染），返回状态摘要
+    if (shotMode) exitShot({ instant: true });
     const steps = Math.max(1, Math.round((Number(seconds) || 1) * 30));
     for (let i = 0; i < steps; i++) {
       elapsed += 1 / 30;
@@ -1218,6 +1448,23 @@ function bindUI() {
     $('btn-audio')?.classList.toggle('on', on);
   });
   $('btn-restart')?.addEventListener('click', () => resetAll());
+  $('btn-shot')?.addEventListener('click', () => {
+    sound && sound.enable();
+    toggleShotForZone();
+  });
+  elShotUi?.querySelectorAll('[data-shot]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sound && sound.enable();
+      enterShot(b.dataset.shot, { force: true, instant: false, clean: shotClean });
+    });
+  });
+  $('btn-shot-exit')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    exitShot();
+  });
   elPrompt?.addEventListener('click', (e) => { e.preventDefault(); interact(); });
   elCg?.addEventListener('click', (e) => {
     if (cg.phase !== 'show') return;
@@ -1314,6 +1561,16 @@ function boot() {
   state.ready = true;
   debug.buildMs = Math.round(performance.now() - BOOT_AT);
   state.buildMs = debug.buildMs;
+  /* W7-J00：三机位入口。?shot=gate|sword|backhill 直接进对应机位；
+   * 普通进入先给 2.3s 山门初始机位（任意按键/点击即交还操控，?nointro=1 可关）。 */
+  shotDirector = createShotDirector({ world, renderer, scene });
+  const shotParam = params.get('shot');
+  const cleanParam = params.get('ui') === '0' || params.get('clean') === '1';
+  if (shotParam && getShot(shotParam)) {
+    enterShot(shotParam, { instant: true, clean: cleanParam });
+  } else if (!params.has('shot') && !params.has('nointro')) {
+    enterShot('gate', { auto: true, instant: true, hold: true });
+  }
   requestAnimationFrame((t) => {
     lastT = t;
     frame(t);
@@ -1323,6 +1580,7 @@ function boot() {
     elLoading?.classList.add('done');
     state.fps = +fpsEma.toFixed(1);
     state.breakablesTotal = world.breakables.length;
+    if (shotMode && shotAuto && !shotAutoTimer) armShotAuto(2300);
   });
 }
 
