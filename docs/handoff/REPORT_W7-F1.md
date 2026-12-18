@@ -144,4 +144,5 @@
 ## 9. 分支与推送
 
 - 分支：`deliver/W7-F1`，基于 `lingxu/integration@2d1fa4f`；未改 `main`/`lingxu/integration`，未 force。
-- 推送记录：见本报告提交后的 `git ls-remote origin deliver/W7-F1`（不 push integration/main）。
+- 提交：`a9783dd feat(W7-F1): 60s trailer (1920x1080 + 1080x1920), subtitles, shotlists, evidence`（基于 `2d1fa4f`）。
+- 推送：`deliver/W7-F1 -> origin/deliver/W7-F1` 已成功（新建分支，fast-forward，无 force）；未 push `main` / `lingxu/integration`，未触发 403。
