@@ -1,0 +1,113 @@
+# W7-E6 自检原始输出（2026-12-19，基线 lingxu/integration@d769fbb，分支 deliver/W7-E6）
+# 所有命令在 /workspace 根目录执行；原始日志在 docs/review/w7/E6/logs/
+
+$ node --check src/life.js && echo NODE_CHECK_OK
+NODE_CHECK_OK
+
+$ node scripts/validate-content.mjs
+汇总：ERROR 0 · WARN 2
+全绿：内容校验通过（退出码 0）
+
+$ node scripts/test-first-hour.mjs
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。
+exit 0
+
+$ node scripts/test-fates.mjs
+===== 87 PASS / 0 FAIL =====
+命格验收通过。
+exit 0
+
+$ node scripts/test-endings.mjs
+===== 99 PASS / 0 FAIL =====
+exit 0
+
+$ node scripts/test-ledger.mjs
+===== 222 PASS / 0 FAIL =====
+exit 0
+
+$ node scripts/check-chain.mjs
+OK 了了就消失
+回山双消费 → {"first":true,"second":false,"runs":1,"added":2,"swordLines":1,"echoes":1}
+回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。
+OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+exit 0（完整输出 docs/review/w7/E6/logs/check-chain.log）
+
+$ node docs/review/w7/E1/tools/audit-cards.mjs
+cards=30 groups={"山门":6,"剑冢":7,"后山":6,"渡劫":6,"暮年":5} bodyCJK=15506 (500–551) totalCJK=21903 (699–772)
+issues=0 NONE
+PASS 30 / 30 · card checks ALL PASS
+exit 0
+
+$ node scripts/test-duel.mjs
+===== 199 PASS / 0 FAIL =====
+exit 0
+
+$ node scripts/test-goals.mjs
+PASS 41 · FAIL 0
+五幕目标验收通过。
+exit 0
+
+$ node scripts/test-way-fallback.mjs
+PASS 21 · FAIL 0
+W6-06F 择路保底验收通过。
+exit 0
+
+# ---------- 节奏 / 覆盖（改前 → 改后，同一 seed base 20261216）----------
+$ node scripts/sim-pace.mjs --runs=40
+改前：
+每世事件卡：中位 119 · p10 108 · p90 124 · min 103 · max 125 · mean 117.5
+去重：每世唯一中位 119 · 40 世共抽 4700 张，重复 10 张（重复卡占比 0.21% / 去重率 99.79%）
+空档年合计：0（40 世）
+时长：纯阅读中位 66 分；含决策 82 分；实读 72/88 分
+改后：
+每世事件卡：中位 121 · p10 106 · p90 125 · min 103 · max 131 · mean 119.8
+去重：每世唯一中位 120 · 40 世共抽 4792 张，重复 7 张（重复卡占比 0.15% / 去重率 99.85%）
+空档年合计：0（40 世）
+时长：纯阅读中位 70 分（p10 60.3 / p90 81.9）；含决策 86 分；实读 76/92 分
+分类（改后 40 世合计）：ledger=1491 mid=1199 daily=902 other=475 way=320 story=247 pick=80 chain=78
+
+$ node scripts/sim-pace.mjs --runs=300
+改前：
+每世事件卡：中位 118 · p10 108 · p90 125 · min 96 · max 133 · mean 117.3
+去重：每世唯一中位 117 · 300 世共抽 35184 张，重复 103 张（重复卡占比 0.29% / 去重率 99.71%）
+跨 300 世见过的不同卡 id：463 张
+空档年合计：0（300 世）
+改后：
+每世事件卡：中位 121 · p10 110 · p90 125 · min 99 · max 135 · mean 120
+去重：每世唯一中位 121 · 300 世共抽 35989 张，重复 47 张（重复卡占比 0.13% / 去重率 99.87%）
+跨 300 世见过的不同卡 id：500 张
+空档年合计：0（300 世）
+
+$ Date.now=()=>1700000000000; node scripts/reachability-report.mjs --runs=300 --seed=20261216 --mode=life --breakLeft=20
+改前：
+事件未出现 570 张 → 覆盖 147/717 = 20.5%
+不可达链开头 0 条；lg_med_open 270/300 = 90.0%
+改后：
+事件未出现 459 张（非排他 415 张）→ 覆盖 258/717 = 36.0%
+不可达链开头 0 条；链开头首见 p50=26 max=64；lg_med_open 275/300 = 91.7%
+未破境 med 开链 91.7% · 回响世 99.3% · 单世卡 p50=37（未改）
+
+$ node docs/review/w7/E6/tools/occurrence-all.mjs 40 --json=docs/review/w7/E6/occurrence-40.json --txt=docs/review/w7/E6/occurrence-40.txt
+RUNS=40 SEED_BASE=20261216 events=717
+事件池覆盖：342/717 = 47.7% · 单卡均值 13% · 每世不同卡中位 120（103–131）
+前缀覆盖：a2e*:49/181 e:60/96 a2_ext:23/54 sys:1/46 a2e_:6/45 lg:42/42 c:12/33 a2e15:30/30 y:19/25 m:12/22 e13:8/21 e12:16/20 dun:0/19 a2e13:18/18 a2e12:16/16 a2e14:16/16 d:4/10 a2_:3/10 wx:3/9 rv:4/4
+
+$ node docs/review/w7/E6/tools/occurrence-all.mjs 300 --json=docs/review/w7/E6/occurrence-300.json --txt=docs/review/w7/E6/occurrence-300.txt
+RUNS=300 SEED_BASE=20261216 events=717
+事件池覆盖：436/717 = 60.8% · 单卡均值 13% · 每世不同卡中位 121（99–135）
+前缀覆盖：a2e*:101/181 e:73/96 a2_ext:35/54 sys:1/46 a2e_:15/45 lg:42/42 c:13/33 a2e15:30/30 y:20/25 m:13/22 e13:8/21 e12:16/20 dun:0/19 a2e13:18/18 a2e12:16/16 a2e14:16/16 d:5/10 a2_:7/10 wx:3/9 rv:4/4
+
+$ node scripts/metrics-content.mjs --json=docs/review/w7/E6/logs/metrics-after.json --md=docs/review/w7/E6/logs/metrics-after.md
+内容量：事件 717 · 心事 265 · 人物 44 · 开篇 42 · 回响链 46 · 主线 54 · 图鉴去重 190 · data 中文 346716
+节奏 40 世：中位 121 卡 · 纯读 70 分 · 含决策 86 分（实读 76/92）· 重复 0.15% · 空档年 0
+可达性 300 世：事件 258/717（36%）· 开篇 42/42（100%）· 心事叫住 117/265
+出现率 R-18-01：常规层 24/666（3.6%，披露）· 稀有层 40 世覆盖 100% / 300 世覆盖 100% / 300 世均值 30.8%
+结局 R-18-02：默认 40 世 11/12（披露）· 280 世 11/12
+硬门槛：22/25 PASS；3 项 FAIL 为基线/口径项：
+  content.events：717（目标 ==687，R-18-08 待 lead 按实测重发口径）
+  content.data_cjk_chars：346716（目标 ==324488，R-18-08 待 lead 按实测重发口径）
+  r1802.multi_seed_280.kinds：11（目标 ==12，R-18-08 接受 1.0-rc 280 世 11/12 + out 定向 PASS）
+（改前硬门槛 21/25 PASS：除上述 3 项外，r1801.rare.mean_300_pct=24.6 < 30 也 FAIL；本次已抬到 30.8 转 PASS。）

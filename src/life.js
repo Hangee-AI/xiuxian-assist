@@ -5937,16 +5937,33 @@ export function drawEvent(state, sceneId, force = false) {
     }
   }
 
-  // 0.045) 日常轮换：主线、择路链、章节、山门年景几乎年年占满抽卡槽位，
-  //        写好的日常事件（e_/m_/d_）整世里一张都露不出来（六十四世实测 0 张）。
-  //        每隔三年，在主线之前让一张日常卡，主线晚一年照常补上——
-  //        口径同 0.04 周砚：什么都不删，只是让一拍。一世最多六张，别把骨架打散。
+  // 0.045) 事件轮换让一拍：主线、择路链、章节、山门年景几乎年年占满抽卡槽位，
+  //        中段（a2*/a2e*）、日常（e_/m_/d_/y_）、续篇、其它在整世里轮不到。
+  //        每隔三年在主线之前让一张，一世最多六张（中段 3 拍 / 日常 1 拍 / 其它 1 拍，
+  //        缺池顺延到下一池）；只发这一世没见过的新卡，不新增存档字段（沿用 dailyAt/dailyN）。
   if (l.year >= 20) {
     const lastDaily = l.dailyAt || 0;
     const dailyN = l.dailyN || 0;
     if (l.year - lastDaily >= 3 && dailyN < 6) {
-      const pool = EVENTS.filter((e) =>
-        /^(e_|m_|d_)/.test(e.id) && fits(e) && clean(e));
+      const SYS_RE = /^(s\d|q2_|ch\d|lg_|wx_|dg_|dc_|ts_|rv_|o_|sp_|g_|w_|lineage_|goal_pick|fate_pick|w_pick|o_pick)/;
+      const isBone = (e) =>
+        !e || e.debug || e.sig || e.act || e.chapterIntro || e.card || e.pick || e.wayPick || e.originPick || e.goalPick ||
+        e.origin || e.spirit || e.goal || e.way ||
+        SYS_RE.test(e.id || '') || /_pick$/.test(e.id || '');
+      const cat = (e) => {
+        const id = e.id || '';
+        if (/^a2_|^a2e/.test(id)) return 'mid';
+        if (/^(e_|m_|d_|y_)/.test(id) || e.early) return 'daily';
+        if (e.chain || e.seq > 1 || /_2$/.test(id)) return 'chain';
+        return 'other';
+      };
+      const CATS = ['mid', 'daily', 'mid', 'other', 'mid'];
+      const avail = EVENTS.filter((e) => fits(e) && clean(e) && !isBone(e) && !l.seen[e.id]);
+      let pool = [];
+      for (let k = 0; k < CATS.length && !pool.length; k++) {
+        const want = CATS[(dailyN + k) % CATS.length];
+        pool = avail.filter((e) => cat(e) === want);
+      }
       if (pool.length) {
         const c = pick(pool);
         l.seen[c.id] = 1;
