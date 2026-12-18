@@ -1,0 +1,232 @@
+{
+  "task": "W7-B8F",
+  "baseline": "lingxu/integration @ b00c2f2",
+  "audit_source": "origin/deliver/W7-B8:docs/review/w7/B8/consistency-audit.json",
+  "p0_count": 9,
+  "still_present_at_baseline": 9,
+  "title_page_refs_before": 8,
+  "title_page_refs_after": 0,
+  "rows": [
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-960.webp",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [
+          411
+        ],
+        "src/main.js": []
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/prologue.js:271:        <source type=\"image/webp\" srcset=\"./assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w\" sizes=\"100vw\" />",
+        "sw.js:48:  './assets/scenes/resp/keyart-v3-a-960.webp',"
+      ],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-1600.webp",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [
+          411
+        ],
+        "src/main.js": []
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/prologue.js:271:        <source type=\"image/webp\" srcset=\"./assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w\" sizes=\"100vw\" />",
+        "sw.js:49:  './assets/scenes/resp/keyart-v3-a-1600.webp',"
+      ],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-a-1600.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [
+          419,
+          420
+        ],
+        "src/main.js": []
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/prologue.js:272:        <img src=\"./assets/scenes/resp/keyart-v3-a-1600.jpg\" srcset=\"./assets/scenes/resp/keyart-v3-a-960.jpg 960w, ./assets/scenes/resp/keyart-v3-a-1600.jpg 1600w\" sizes=\"100vw\" width=\"2560\" height=\"1440\" alt=\"\" decoding=\"async\" />",
+        "sw.js:51:  './assets/scenes/resp/keyart-v3-a-1600.jpg',"
+      ],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-a.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [
+          419
+        ],
+        "src/main.js": []
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/break-cine.js:53:    omenBg: './assets/scenes/keyart-v3-a.jpg',",
+        "src/break-cine.js:109:    bg: './assets/scenes/keyart-v3-a.jpg',",
+        "src/scenes.js:536:  'keyart-a': { img: './assets/scenes/keyart-v3-a.jpg', label: '山外云海' },",
+        "sw.js:52:  './assets/scenes/keyart-v3-a.jpg',"
+      ],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-c-960.webp",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [],
+        "src/main.js": [
+          922
+        ]
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/resp/keyart-v3-c-960.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [],
+        "src/main.js": [
+          923
+        ]
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/keyart-v3-c.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [],
+        "src/main.js": [
+          923
+        ]
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/break-cine.js:72:    omenBg: './assets/scenes/keyart-v3-c.jpg',",
+        "src/break-cine.js:91:    omenBg: './assets/scenes/keyart-v3-c.jpg',",
+        "src/break-cine.js:110:    omenBg: './assets/scenes/keyart-v3-c.jpg',",
+        "src/scenes.js:535:  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg', label: '孤峰雷云' },",
+        "src/scenes.js:3208:  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg' },"
+      ],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/resp/forest-v3-1440.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [],
+        "src/main.js": [
+          928,
+          929
+        ]
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [],
+      "status": "fixed-title-page-reference",
+      "action": "标题页引用已替换为 B1 keyart（旧文件保留不删）",
+      "owner": "W7-A3 / lead（本卡 W7-B8F 换引用）"
+    },
+    {
+      "path": "public/assets/scenes/forest-v3.jpg",
+      "severity": "P0",
+      "category": "标题页还旧素材",
+      "owner_in_b8": "W7-A3 / lead",
+      "exists_at_baseline": true,
+      "exists_now": true,
+      "baseline_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "after_title_refs": {
+        "index.html": [],
+        "src/main.js": []
+      },
+      "still_referenced_elsewhere": [
+        "src/scenes.js:191:    name: '迷雾森林', sub: '采药', img: './assets/scenes/forest-v3.jpg',",
+        "src/scenes.js:534:  forest: { img: './assets/scenes/forest-v3.jpg', oldImg: './assets/pano/forest.jpg', label: '后山' },"
+      ],
+      "status": "not-title-page-reference",
+      "action": "标题页未直接引用该文件；保留原文件，旧场景引用属 P1（B5/B6）",
+      "owner": "W7-B5/B6（旧场景 P1）；文件保留"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- W7-B8F 标注段（碰热文件）：标题页首帧主视觉由 H-03 keyart-v3-a 换为 B1 keyart-title-16x9（只换引用，未改三帧时序/路由/存档 key）。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -34,7 +35,7 @@
         .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
         .title-rail { display: none; }
       }
-      /* H-03W：标题主视觉走 keyart-v3-a，按视口给 srcset；图未到先垫暗青渐变 */
+      /* W7-B8F：标题主视觉已接 B1 keyart-title-16x9（1920×1080 WebP/JPG）；图未到先垫暗青渐变 */
       .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
       .title-bg img { opacity: 0; transition: opacity 520ms ease; }
       .title-bg img.ready { opacity: 1; }
@@ -395,8 +396,7 @@
           <script>
             /* W7-A3 标题页 2.0：第一帧「山门」在解析到这里时立刻挂载，不等 load / 字体 / 模块脚本，
                保证首屏 ≤1.5 秒可见；云游 / 后山两帧由 main.js 稍后挂载并开始慢推交叉淡入。
-               keyart-v3-a 仍是首帧（960w / 1600w / 2560w，WebP 优先、JPG 兜底）；B1 新主视觉到位后
-               在 main.js 的 TITLE_EXTRA_FRAMES / 此处首帧配置替换即可。 */
+               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920，WebP 优先、JPG 兜底）。 */
             (function () {
               var host = document.getElementById('title-bg');
               if (!host) return;
@@ -405,19 +405,30 @@
               frame.id = 'tb-gate';
               frame.dataset.frame = 'gate';
               var pic = document.createElement('picture');
+              var portraitWebp = document.createElement('source');
+              portraitWebp.media = '(orientation: portrait)';
+              portraitWebp.type = 'image/webp';
+              portraitWebp.sizes = '100vw';
+              portraitWebp.srcset = './assets/art/w7/keyart-title-9x16.webp 1080w';
+              var portraitJpg = document.createElement('source');
+              portraitJpg.media = '(orientation: portrait)';
+              portraitJpg.sizes = '100vw';
+              portraitJpg.srcset = './assets/art/w7/keyart-title-9x16.jpg 1080w';
               var webp = document.createElement('source');
               webp.type = 'image/webp';
               webp.sizes = '100vw';
-              webp.srcset = './assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w';
+              webp.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
               var img = document.createElement('img');
-              img.width = 2560;
-              img.height = 1440;
+              img.width = 1920;
+              img.height = 1080;
               img.alt = '';
               img.decoding = 'async';
               img.fetchPriority = 'high';
               img.sizes = '100vw';
-              img.srcset = './assets/scenes/resp/keyart-v3-a-960.jpg 960w, ./assets/scenes/resp/keyart-v3-a-1600.jpg 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w';
-              img.src = './assets/scenes/resp/keyart-v3-a-1600.jpg';
+              img.srcset = './assets/art/w7/keyart-title-16x9.jpg 1920w';
+              img.src = './assets/art/w7/keyart-title-16x9.jpg';
+              pic.appendChild(portraitWebp);
+              pic.appendChild(portraitJpg);
               pic.appendChild(webp);
               pic.appendChild(img);
               frame.appendChild(pic);

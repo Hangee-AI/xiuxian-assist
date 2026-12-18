@@ -1,0 +1,15 @@
+PASS B1 主视觉 12 文件存在且 sha256 未变 · 12/12
+PASS B1 主视觉尺寸 1920×1080 / 1080×1920 · 12/12
+PASS 标题页代码不再引用旧 H-03 keyart-v3 / forest-v3 · 0 处
+PASS 标题页三帧已引用 B1 横/竖 12 条路径 · 12/12
+PASS 三帧时序未改（1900ms 淡入 / 9.2s 慢推 / 7200ms 轮换）
+PASS 热文件顶部标注（index.html / src/main.js）
+PASS release-check 识别 B1 keyart 路径
+PASS publish.sh 显式覆盖同步 12 个 B1 文件 · 12/12
+PASS P0 核实记录：9 条 / 基线均存在 / 标题页旧引用 8→0 · 9 条 · before 8 → after 0
+PASS before/after 截图齐全且尺寸正确（1920×1080 + 390×844） · 5/5
+PASS test-title-page 证据：31 PASS / 0 FAIL · 31 PASS / 0 FAIL
+PASS P0 旧文件 9 个保留未删（只换引用） · 9/9
+
+================ 汇总 ================
+PASS 12 · FAIL 0
