@@ -3,13 +3,13 @@
  * 用法：node scripts/test-codex.mjs
  *
  * 口径（不许悄悄改总数）：
- *   - 旧册 10 类 / 244 项 / 去重 190 项原样保留；
+ *   - 旧册 10 类 / 244 项 / 去重 190 项原样保留（去重只折叠共用 27 人）；
  *   - G-02 斗法 16 / G-03 丹符方 16 / G-03 丹符产物 16 /
- *     G-04 后山观景 20 / 信物 4 / 宝匣 1 = 新玩法 73 项单列；
- *   - 全册 317 项，去重后 263 项。
+ *     G-04 后山观景 20 / 信物 4 / 宝匣 1 = 新玩法 73 项独立计数；
+ *   - 旧册与新玩法分开计数，不再给合计/去重混算；退役/未知 id 不计入。
  *
  * 覆盖：
- *   Ⅰ 条目数与去重：旧册 244/190、新玩法 73、全册 317/263
+ *   Ⅰ 条目数与去重：旧册 244/190、新玩法 73 独立计数、退役/未知 id 不计入
  *   Ⅱ 分类：旧册 10 类 + 新玩法 6 类；每类名称/说明/进度/提示齐全
  *   Ⅲ ID 对齐：与 G-02 data_duel / G-03 data_recipes / G-04 shijing 数据逐项一致
  *   Ⅳ 解锁条件：observe 从 life.duel / life.alchemy / life.obs / life.shijing / chronicle 反推；幂等
@@ -114,9 +114,23 @@ function partCounts() {
     duel: 16, g3_recipe: 16, g3_product: 16, scenery: 20, relics: 4, treasure: 1,
   });
   eq('Ⅰ-8 新玩法总数 = 73', t0.playAll, 73);
-  eq('Ⅰ-9 全册 = 317 / 去重 263', [t0.combinedAll, t0.dedupAll], [317, 263]);
-  eq('Ⅰ-10 旧册 + 新玩法 = 全册', t0.baseAll + t0.playAll, t0.combinedAll);
-  eq('Ⅰ-11 旧册去重 + 新玩法 = 去重全册', t0.baseDedupAll + t0.playAll, t0.dedupAll);
+  ok('Ⅰ-9 totals 不再提供旧册+新玩法合计/去重混算字段', !('combinedAll' in t0) && !('dedupAll' in t0));
+  resetLS();
+  writeCodex({
+    v: 2,
+    cats: {
+      people: { chen: 1, ghost_person: 1 },
+      close: { chen: 1 },
+      beasts: { beast_01: 1, beast_99: 1 },
+      retired_cat: { old_thing: 1 },
+    },
+    seeds: {},
+  });
+  const tRet = codex.totals();
+  eq('Ⅰ-10 退役/未知 id 与未知分类不计入在用计数',
+    [tRet.got, tRet.all, tRet.baseDedupGot, tRet.baseDedupAll, tRet.playAll],
+    [3, 244, 2, 190, 73]);
+  eq('Ⅰ-11 旧册去重 + 新玩法 = 独立统计（不再混算）', [t0.baseDedupAll, t0.playAll], [190, 73]);
 }
 
 /* ============================ Ⅱ. 分类 ============================ */
@@ -139,7 +153,9 @@ function partCats() {
   ok('Ⅱ-5 面板显示旧册 10 类口径', html.includes('旧册 10 类 244 项（去重 190）'));
   ok('Ⅱ-6 面板显示新玩法 6 类 73 项单列', html.includes('新玩法 6 类 73 项单列'));
   ok('Ⅱ-7 面板分组标题：旧册 / 新玩法', html.includes('旧册 · 十类') && html.includes('新玩法 · 六类'));
-  ok('Ⅱ-8 面板含全册合计 317 / 去重 263', html.includes('全册合计 0 / 317') && html.includes('去重后 0 / 263'));
+  ok('Ⅱ-8 面板不再显示 317/263 合计，且写清去重口径',
+    !html.includes('317') && !html.includes('263') &&
+    html.includes('只计一次') && html.includes('新玩法 73 项单列'));
   ok('Ⅱ-9 面板列出新玩法分类', ['斗法对手', '丹符方', '丹符产物', '后山观景', '后山信物', '后山宝匣'].every((x) => html.includes(x)));
   ok('Ⅱ-10 条目是可点击按钮且未解锁显示 ???', html.includes('data-cx-cat="duel"') && html.includes('>???</button>'));
 }
@@ -317,7 +333,8 @@ function partMeta() {
   // 坏档兜底
   resetLS();
   LS.setItem(CODEX_KEY, '{bad json');
-  eq('Ⅵ-8 坏档回到空册', codex.totals().combinedGot, 0);
+  const tBad = codex.totals();
+  eq('Ⅵ-8 坏档回到空册', [tBad.baseGot, tBad.playGot], [0, 0]);
 
   // 本世新收集：按 seed 隔离
   resetLS();
