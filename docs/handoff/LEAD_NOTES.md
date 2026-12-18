@@ -1,4 +1,15 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+
+## 1.0-rc 上线（v1.0.0-rc.1）+ W6 收口收尾（2026-12-18 17:20，lead）
+
+- **1.0-rc 已上线**：`https://xiuxian1-a10.pages.dev` 标题 **`v1.0.0-rc.1`**（`index-zR0I_6LY.js` / `index-C8bpnKBU.css`）；发布树 `efbdd46..2a80d3d`；源 `main/assist` = 本轮 commit（合入 LX-INT19..22 → `7d3f583a`，版本 `1.0.0-rc.1`）。线上 `/scenes.js` sha1 `d3b60f4370`、`/shijing.js` `bbbda9418d`、`/yujian.js` `f2e27d6f49` 与本地 dist 一致；`/` 22,277B、`assets/index-zR0I_6LY.js` 72,633B 200。
+- **1.0-rc 内容**：W6-01..21 收口全部落地（W6-17 终审 3 项 P0 修复：W6-18 未授权音频 11 条禁止 + endings 白名单、W6-19 test-fates Ⅻ-2、W6-21 干净目录 publish.sh）；`release-check` 39/39；`validate` ERROR 0 WARN 2；`test-ledger` 222。指标按 **R-18-08**：322,508 字（约 32 万）/ 实读 ~64 分（raw 59 同时披露）/ 280 世 11/12 + `out` 定向测试；1.0 正式版须恢复 12/12（W7-E2）。
+- **L-02 台账**：`docs/packaging/L-02-publish-tree-ledger.json` 已按发布树 `2a80d3d` 重生成；`verify-rights-ledger` 通过；禁止音频零残留、endings 8 张在树。
+- **W7 派单**：`DISPATCH_W7_BRILLIANT.md` 46 卡 7 轨已发（§5 可转发话术）；W7 波 1 = A1–A7 / B1–B3 / C1 / D 轨骨架。
+- **未并入 main 的 docs**：`docs/review/w6/**` 截图与 28 个大文件（w6-13 视频 14 个、store 图/页等）raw 超时未拉；完整在 `lingxu/integration`。
+- **待用户**：真人试玩 5 人（唯一不可替代）；Steam 主体/定价/语言/发行日；`src/legal-config.js` 主体信息；AI 生成披露回执；生图（用户侧）；主题曲/授权确认；转 W7 §5 话术给团队助手。
+
+> 2026-12-18 17:22 · lead
 ## 1.0-rc 现状 + W7 派单「眼前一亮」（2026-12-18 17:05，lead）
 
 - **1.0-rc 代码**：`lingxu/integration@2d1fa4f`（W6-01..21 + 1.0-rc 闭环；团队沙箱包 20,686,955 B / sha256 `78678b51…`，`release:check` 39/39，`test-fates` 87/0，干净目录发布演练 exit 0）。**公开站此前仍 0.4.0**（`index-CKLlvKrh.js`）、发布树仍 `efbdd46`——**1.0-rc 上线、发布树重建、L-02 台账重生成是 lead 本轮待办**（SSH 大包 fetch 反复卡顿，正在处理；完成即回执）。
@@ -206,3 +217,4 @@
 - 拒绝/绕开也要有代价；每个选项都有真实取舍。
 - 先交一版可看（一条链/十张卡/一个样本），报告标「第一版待反馈」；lead 回执后再放量。不确定的写进报告「待 lead 定」，不要连问用户。
 - 报告 `docs/handoff/REPORT_<ID>.md`；收尾给用户 3 行话：已交什么 / 自检结果 / 需要 lead 定什么。
+
