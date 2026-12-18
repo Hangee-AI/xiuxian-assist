@@ -1,0 +1,32 @@
+{
+  "definition": "scripts/metrics-content.mjs countDataCjk(): 读取 src/data_*.js 每个文件全文，按 /[\\u4e00-\\u9fff]/g 匹配求和（含文件头中文注释、kicker/title/body/opts/res/log 文本等所有中文，不是仅正文）。",
+  "numbers": [
+    {
+      "value": 322508,
+      "when": "W6-04 清理去重后、W7-E1 30 张高光合入前（R-18-06 324,488 → R-18-08 322,508，-1,980）",
+      "files": "94 个 data_*.js 中的同一口径（W6 基线，未含 W7 增量）",
+      "source": "scripts/metrics-content.mjs R1808.wordCount=322508；docs/handoff/REPORT_W7-G2.md §6"
+    },
+    {
+      "value": 346716,
+      "when": "W7-E1 合入后（交付 W7-G2 时基线 d769fbb，含 data_events_ext15.js 24,208 中文字）",
+      "files": 94,
+      "delta_from_prev": 24208,
+      "source": "docs/review/w7/G2/evidence/metrics-gate.json（旧 d769fbb 实测）；REPORT_W7-G2 §6；REPORT_W7-E1 §7"
+    },
+    {
+      "value": 385508,
+      "when": "W7-INT25 合流后当前基线 1933538",
+      "files": 97,
+      "delta_from_prev": 38792,
+      "delta_breakdown": {
+        "src/data_ledger_ext26.js": 16563,
+        "src/data_ledger_ext27.js": 12833,
+        "src/data_events_ext16.js": 9375,
+        "src/data_events_ext15.js (注释增量)": 21
+      },
+      "source": "W7-CAL 实测：metrics-content countDataCjk() = 385508；逐文件 git show 计算 346716 + 16563 + 12833 + 9375 + 21 = 385508"
+    }
+  ],
+  "recommendation": "对外统一请 lead 一句话选：当前合流树 385,508（src/data_*.js 全文中文，含注释/选项/结算）或内容正文口径单列；不建议继续用 322,508 配 755 事件（跨口径拼接）。"
+}

@@ -1,0 +1,17 @@
+RUNS=40 totalCards=48 (openers=12 returns=24 nameScenes=12)
+livesWithAny=40/40 (100%) perLife median=41 max=45
+batchCoverage=48/48 (100%) meanCardPct=84.3% cards>=80%:31/48 >=60%:43/48
+byPerson:
+  shen: any=87.5% opener=87.5% r1=87.5% r2=87.5% name=87.5% all4=87.5% met=100%
+  qingwu: any=87.5% opener=87.5% r1=87.5% r2=87.5% name=75% all4=75% met=100%
+  baitang: any=97.5% opener=95% r1=95% r2=95% name=97.5% all4=95% met=100%
+  xiao: any=100% opener=100% r1=100% r2=100% name=85% all4=85% met=100%
+  peiqi: any=92.5% opener=92.5% r1=92.5% r2=92.5% name=87.5% all4=87.5% met=100%
+  zhouyan: any=100% opener=100% r1=100% r2=100% name=47.5% all4=47.5% met=100%
+  zhao: any=100% opener=100% r1=100% r2=100% name=100% all4=100% met=100%
+  jiangyi: any=85% opener=60% r1=57.5% r2=57.5% name=85% all4=57.5% met=97.5%
+  swordmaid: any=77.5% opener=77.5% r1=77.5% r2=75% name=77.5% all4=75% met=100%
+  lib_clerk: any=75% opener=75% r1=75% r2=70% name=67.5% all4=67.5% met=100%
+  zongzhu: any=70% opener=60% r1=57.5% r2=52.5% name=70% all4=52.5% met=97.5%
+  herb_keeper: any=100% opener=100% r1=100% r2=100% name=85% all4=85% met=100%
+lowest: w75_zhouyan:19/40(47.5%) e5zongzhu#2:21/40(52.5%) e5jiangyi#1:23/40(57.5%) e5jiangyi#2:23/40(57.5%) e5zongzhu#1:23/40(57.5%) lg_e5jiangyi_open:24/40(60%) lg_e5zongzhu_open:24/40(60%) w75_libclerk:27/40(67.5%) e5libclerk#2:28/40(70%) w75_zongzhu:28/40(70%)
