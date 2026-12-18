@@ -147,5 +147,6 @@ npm run release:check
 
 - 分支：`deliver/W7-A7`，基线 `lingxu/integration@b00c2f2`。
 - 交付目录：`deliver/W7-A7/`（本报告副本 + `manifest.txt` + `walkthrough-result.json` / `scan-1920-result.json` / `logs/` / `tools/` / `baseline-before.txt`；**截图与录屏完整证据在 `docs/review/w7/A7/`**）。
-- 代码提交：_待回填_。
-- 推送：_待回填_（仅推 `deliver/W7-A7`；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token），先清 `credential.helper`，脚本用后删除；403 即停手走 bundle）。
+- 代码/证据提交：`993c99c`（`993c99cad315fbbb486ce00bf945576d3075cca2`，`feat(W7-A7): 开场/首小时独立走查 — 沙漏暂停/标题文案/390测灵根操作区 + 两视口与1920证据`）。
+- 推送：`GIT_ASKPASS=<临时脚本> git push origin refs/heads/deliver/W7-A7:refs/heads/deliver/W7-A7` 成功（`push_rc=0`，无 403）；`ls-remote`：`993c99cad315fbbb486ce00bf945576d3075cca2	refs/heads/deliver/W7-A7`。未 push `integration` / `main`、未 force、未改版本号；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token），推送前已清 `credential.helper`，脚本用后即删。
+- 本报告回填提交（docs）紧随其后推送到同一分支 `deliver/W7-A7`（不 force）；最终远端 HEAD 以 `git ls-remote origin refs/heads/deliver/W7-A7` 为准。
