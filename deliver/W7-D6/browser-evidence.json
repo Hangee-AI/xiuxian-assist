@@ -1,0 +1,1794 @@
+{
+  "generatedAt": "2026-12-19 03:02:47",
+  "base": "http://127.0.0.1:4196",
+  "scenarios": {
+    "plaza": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "plaza-backhill-guide",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 206.7
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 449,
+          "y": 178,
+          "w": 542,
+          "h": 139,
+          "top": 178,
+          "bottom": 317,
+          "left": 449,
+          "right": 991,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 420,
+          "y": 72,
+          "w": 600,
+          "h": 756,
+          "top": 72,
+          "bottom": 828,
+          "left": 420,
+          "right": 1020,
+          "animationName": "pop",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 464,
+          "y": 270,
+          "w": 72,
+          "h": 36,
+          "top": 270,
+          "bottom": 306,
+          "left": 464,
+          "right": 536,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "closeTiming": {
+          "closeMs": 1,
+          "tipGone": true
+        },
+        "doneAfterClose": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1,
+          "backhill": 1
+        },
+        "tipOnReopen": 0,
+        "dueAfterClose": {
+          "backhill": false,
+          "yujian": false
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "plaza-backhill-guide",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 45
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 45,
+          "y": 207,
+          "w": 301,
+          "h": 190,
+          "top": 207,
+          "bottom": 397,
+          "left": 45,
+          "right": 345,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 16,
+          "y": 101,
+          "w": 359,
+          "h": 641,
+          "top": 101,
+          "bottom": 743,
+          "left": 16,
+          "right": 374,
+          "animationName": "pop",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 60,
+          "y": 342,
+          "w": 74,
+          "h": 44,
+          "top": 342,
+          "bottom": 386,
+          "left": 60,
+          "right": 134,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "closeTiming": {
+          "closeMs": 0.6,
+          "tipGone": true
+        },
+        "doneAfterClose": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1,
+          "backhill": 1
+        },
+        "tipOnReopen": 0,
+        "dueAfterClose": {
+          "backhill": false,
+          "yujian": false
+        }
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "plaza-guide-cta",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 36.8
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 449,
+          "y": 178,
+          "w": 542,
+          "h": 139,
+          "top": 178,
+          "bottom": 317,
+          "left": 449,
+          "right": 991,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 420,
+          "y": 72,
+          "w": 600,
+          "h": 756,
+          "top": 72,
+          "bottom": 828,
+          "left": 420,
+          "right": 1020,
+          "animationName": "pop",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 464,
+          "y": 270,
+          "w": 72,
+          "h": 36,
+          "top": 270,
+          "bottom": 306,
+          "left": 464,
+          "right": 536,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "ctaTiming": {
+          "clickMs": 3.7,
+          "done": {
+            "actions": 1,
+            "ledger": 1,
+            "gift": 1,
+            "break": 1,
+            "alchemy": 1,
+            "yujian": 1,
+            "backhill": 1
+          }
+        },
+        "ctaUrl": "http://127.0.0.1:4196/shijing.html?from=scenes",
+        "ctaDone": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1,
+          "backhill": 1
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "plaza-guide-cta",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 32.5
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 45,
+          "y": 207,
+          "w": 301,
+          "h": 190,
+          "top": 207,
+          "bottom": 397,
+          "left": 45,
+          "right": 345,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 16,
+          "y": 101,
+          "w": 359,
+          "h": 641,
+          "top": 101,
+          "bottom": 743,
+          "left": 16,
+          "right": 374,
+          "animationName": "pop",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 60,
+          "y": 342,
+          "w": 74,
+          "h": 44,
+          "top": 342,
+          "bottom": 386,
+          "left": 60,
+          "right": 134,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "ctaTiming": {
+          "clickMs": 4.2,
+          "done": {
+            "actions": 1,
+            "ledger": 1,
+            "gift": 1,
+            "break": 1,
+            "alchemy": 1,
+            "yujian": 1,
+            "backhill": 1
+          }
+        },
+        "ctaUrl": "http://127.0.0.1:4196/shijing.html?from=scenes",
+        "ctaDone": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1,
+          "backhill": 1
+        }
+      }
+    ],
+    "cloud": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "cloud-hint-18",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "appearMs": 274.9
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 360,
+          "y": 759,
+          "w": 720,
+          "h": 131,
+          "top": 759,
+          "bottom": 890,
+          "left": 360,
+          "right": 1080,
+          "animationName": "none",
+          "transitionDuration": "0.6s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 453,
+          "y": 704,
+          "w": 68,
+          "h": 36,
+          "top": 704,
+          "bottom": 740,
+          "left": 453,
+          "right": 521,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 959,
+          "y": 623,
+          "w": 28,
+          "h": 28,
+          "top": 623,
+          "bottom": 651,
+          "left": 959,
+          "right": 987,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 5.96,
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "underlyingAtCenter": {
+          "tag": "DIV",
+          "id": "spots",
+          "cls": ""
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "closeTiming": {
+          "closeMs": 23.6,
+          "hidden": true
+        },
+        "doneAfterClose": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "backhill": 1,
+          "yujian": 1
+        },
+        "tipAfterRefresh": 0,
+        "dueAfterClose": {
+          "backhill": false,
+          "yujian": false
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "cloud-hint-18",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "appearMs": 281.2
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 8,
+          "y": 664,
+          "w": 374,
+          "h": 170,
+          "top": 664,
+          "bottom": 834,
+          "left": 8,
+          "right": 382,
+          "animationName": "none",
+          "transitionDuration": "0.6s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 23,
+          "y": 504,
+          "w": 68,
+          "h": 36,
+          "top": 504,
+          "bottom": 540,
+          "left": 23,
+          "right": 91,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 339,
+          "y": 406,
+          "w": 28,
+          "h": 28,
+          "top": 406,
+          "bottom": 434,
+          "left": 339,
+          "right": 367,
+          "animationName": "none",
+          "transitionDuration": "0s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 17.42,
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "underlyingAtCenter": {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "lab"
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "closeTiming": {
+          "closeMs": 21.2,
+          "hidden": true
+        },
+        "doneAfterClose": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "backhill": 1,
+          "yujian": 1
+        },
+        "tipAfterRefresh": 0,
+        "dueAfterClose": {
+          "backhill": false,
+          "yujian": false
+        }
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "cloud-hint-autodismiss",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "appearMs": 286,
+          "autoDismissMs": 14024.2
+        },
+        "tip": {
+          "text": "舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。",
+          "autoDismissed": true
+        },
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "pageErrors": [],
+        "consoleErrors": [],
+        "tipAfterAutoDismiss": 0,
+        "doneAfterAuto": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "backhill": 1,
+          "yujian": 1
+        }
+      }
+    ],
+    "more": [
+      {
+        "drawer": {
+          "rect": [
+            1257,
+            145,
+            157,
+            428
+          ],
+          "scrollH": 426,
+          "clientH": 426
+        },
+        "shijing": {
+          "text": "后山秘境 · 寻物",
+          "visible": true,
+          "rect": [
+            1265,
+            337,
+            141,
+            44
+          ]
+        },
+        "yujian": {
+          "text": "御剑云游",
+          "visible": true,
+          "rect": [
+            1265,
+            383,
+            141,
+            44
+          ]
+        },
+        "allIds": [
+          "btn-guide",
+          "btn-world",
+          "btn-folk",
+          "btn-sect",
+          "btn-mount",
+          "btn-shijing",
+          "btn-yujian",
+          "btn-codex",
+          "btn-achievements",
+          "btn-archive"
+        ],
+        "viewport": [
+          1440,
+          900
+        ],
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "drawer": {
+          "rect": [
+            221,
+            182,
+            157,
+            428
+          ],
+          "scrollH": 426,
+          "clientH": 426
+        },
+        "shijing": {
+          "text": "后山秘境 · 寻物",
+          "visible": true,
+          "rect": [
+            229,
+            374,
+            141,
+            44
+          ]
+        },
+        "yujian": {
+          "text": "御剑云游",
+          "visible": true,
+          "rect": [
+            229,
+            420,
+            141,
+            44
+          ]
+        },
+        "allIds": [
+          "btn-guide",
+          "btn-world",
+          "btn-folk",
+          "btn-sect",
+          "btn-mount",
+          "btn-shijing",
+          "btn-yujian",
+          "btn-codex",
+          "btn-achievements",
+          "btn-archive"
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    ],
+    "nav": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "button": "btn-yujian",
+        "url": "http://127.0.0.1:4196/yujian.html?from=more",
+        "ok": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "button": "btn-shijing",
+        "url": "http://127.0.0.1:4196/shijing.html?from=scenes",
+        "ok": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "button": "btn-yujian",
+        "url": "http://127.0.0.1:4196/yujian.html?from=more",
+        "ok": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "button": "btn-shijing",
+        "url": "http://127.0.0.1:4196/shijing.html?from=scenes",
+        "ok": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    ],
+    "reduced": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "plaza-guide-reduced",
+        "settings": {
+          "reduceMotion": true,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 31.3
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 449,
+          "y": 178,
+          "w": 542,
+          "h": 139,
+          "top": 178,
+          "bottom": 317,
+          "left": 449,
+          "right": 991,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 420,
+          "y": 72,
+          "w": 600,
+          "h": 756,
+          "top": 72,
+          "bottom": 828,
+          "left": 420,
+          "right": 1020,
+          "animationName": "pop",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 464,
+          "y": 270,
+          "w": 72,
+          "h": 36,
+          "top": 270,
+          "bottom": 306,
+          "left": 464,
+          "right": 536,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "reduce",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "cloud-hint-reduced",
+        "settings": {
+          "reduceMotion": true,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "appearMs": 275.3
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 360,
+          "y": 759,
+          "w": 720,
+          "h": 131,
+          "top": 759,
+          "bottom": 890,
+          "left": 360,
+          "right": 1080,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 453,
+          "y": 704,
+          "w": 68,
+          "h": 36,
+          "top": 704,
+          "bottom": 740,
+          "left": 453,
+          "right": 521,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 959,
+          "y": 623,
+          "w": 28,
+          "h": 28,
+          "top": 623,
+          "bottom": 651,
+          "left": 959,
+          "right": 987,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 5.96,
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "reduce",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "underlyingAtCenter": {
+          "tag": "DIV",
+          "id": "spots",
+          "cls": ""
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "plaza-guide-reduced",
+        "settings": {
+          "reduceMotion": true,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "clickMs": 37.6
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 45,
+          "y": 207,
+          "w": 301,
+          "h": 190,
+          "top": 207,
+          "bottom": 397,
+          "left": 45,
+          "right": 345,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 16,
+          "y": 101,
+          "w": 359,
+          "h": 641,
+          "top": 101,
+          "bottom": 743,
+          "left": 16,
+          "right": 374,
+          "animationName": "pop",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 60,
+          "y": 342,
+          "w": 74,
+          "h": 44,
+          "top": 342,
+          "bottom": 386,
+          "left": 60,
+          "right": 134,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "rail-closed",
+          "htmlMotion": "reduce",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "cloud-hint-reduced",
+        "settings": {
+          "reduceMotion": true,
+          "quality": "high"
+        },
+        "appearTiming": {
+          "appearMs": 293.5
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 8,
+          "y": 664,
+          "w": 374,
+          "h": 170,
+          "top": 664,
+          "bottom": 834,
+          "left": 8,
+          "right": 382,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 23,
+          "y": 504,
+          "w": 68,
+          "h": 36,
+          "top": 504,
+          "bottom": 540,
+          "left": 23,
+          "right": 91,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 339,
+          "y": 406,
+          "w": 28,
+          "h": 28,
+          "top": 406,
+          "bottom": 434,
+          "left": 339,
+          "right": 367,
+          "animationName": "none",
+          "transitionDuration": "0.001s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 17.42,
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "on-map rail-closed",
+          "htmlMotion": "reduce",
+          "htmlContrast": "",
+          "qualityRoot": "high"
+        },
+        "underlyingAtCenter": {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "lab"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    ],
+    "low": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "plaza-guide-low",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "low"
+        },
+        "appearTiming": {
+          "clickMs": 29
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 449,
+          "y": 178,
+          "w": 542,
+          "h": 139,
+          "top": 178,
+          "bottom": 317,
+          "left": 449,
+          "right": 991,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 420,
+          "y": 72,
+          "w": 600,
+          "h": 756,
+          "top": 72,
+          "bottom": 828,
+          "left": 420,
+          "right": 1020,
+          "animationName": "pop",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 464,
+          "y": 270,
+          "w": 72,
+          "h": 36,
+          "top": 270,
+          "bottom": 306,
+          "left": 464,
+          "right": 536,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "q-low rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "low"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "scenario": "cloud-hint-low",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "low"
+        },
+        "appearTiming": {
+          "appearMs": 274.6
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 440,
+          "y": 613,
+          "w": 560,
+          "h": 138,
+          "top": 613,
+          "bottom": 751,
+          "left": 440,
+          "right": 1000,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 360,
+          "y": 759,
+          "w": 720,
+          "h": 131,
+          "top": 759,
+          "bottom": 890,
+          "left": 360,
+          "right": 1080,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 453,
+          "y": 704,
+          "w": 68,
+          "h": 36,
+          "top": 704,
+          "bottom": 740,
+          "left": 453,
+          "right": 521,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 959,
+          "y": 623,
+          "w": 28,
+          "h": 28,
+          "top": 623,
+          "bottom": 651,
+          "left": 959,
+          "right": 987,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 5.96,
+        "doc": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyCls": "q-low on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "low"
+        },
+        "underlyingAtCenter": {
+          "tag": "DIV",
+          "id": "spots",
+          "cls": ""
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "plaza-guide-low",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "low"
+        },
+        "appearTiming": {
+          "clickMs": 34.3
+        },
+        "tip": {
+          "text": "新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山",
+          "html": "\n    <div class=\"hour-tip-h\"><b>新手指引 · 后山</b><button type=\"button\" class=\"hour-tip-x\" data-hour-tip-close=\"backhill\" aria-label=\"关掉这条提示\" data-bound=\"1\">×</button></div>\n    <div class=\"hour-tip-t\">宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。</div>\n    <div class=\"hour-tip-acts\"><button type=\"button\" class=\"hour-tip-go\" data-hour-tip-go=\"backhill\" data-bound=\"1\">去后山</button></div>\n  ",
+          "closeBtn": true,
+          "goBtn": "去后山"
+        },
+        "tipRect": {
+          "x": 45,
+          "y": 207,
+          "w": 301,
+          "h": 190,
+          "top": 207,
+          "bottom": 397,
+          "left": 45,
+          "right": 345,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "panelRect": {
+          "x": 16,
+          "y": 101,
+          "w": 359,
+          "h": 641,
+          "top": 101,
+          "bottom": 743,
+          "left": 16,
+          "right": 374,
+          "animationName": "pop",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "goRect": {
+          "x": 60,
+          "y": 342,
+          "w": 74,
+          "h": 44,
+          "top": 342,
+          "bottom": 386,
+          "left": 60,
+          "right": 134,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "q-low rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "low"
+        },
+        "doneAfterShow": {
+          "actions": 1,
+          "ledger": 1,
+          "gift": 1,
+          "break": 1,
+          "alchemy": 1,
+          "yujian": 1
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "scenario": "cloud-hint-low",
+        "settings": {
+          "reduceMotion": false,
+          "quality": "low"
+        },
+        "appearTiming": {
+          "appearMs": 283.4
+        },
+        "tip": {
+          "text": "新手指引 · 云游 × 舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。 知道了",
+          "html": "\n      <div class=\"hg-head\"><span class=\"hg-kicker\">新手指引 · 云游</span><button class=\"hg-x\" id=\"hg-x\" type=\"button\" aria-label=\"关掉这条提示\">×</button></div>\n      <div class=\"hg-text\">舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。</div>\n      <div class=\"hg-acts\"><button class=\"hg-ok\" id=\"hg-ok\" type=\"button\">知道了</button></div>\n    ",
+          "closeBtn": false,
+          "goBtn": ""
+        },
+        "guideRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "cardRect": {
+          "x": 10,
+          "y": 396,
+          "w": 370,
+          "h": 155,
+          "top": 396,
+          "bottom": 551,
+          "left": 10,
+          "right": 380,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "none",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "dockRect": {
+          "x": 8,
+          "y": 664,
+          "w": 374,
+          "h": 170,
+          "top": 664,
+          "bottom": 834,
+          "left": 8,
+          "right": 382,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "okBtn": {
+          "x": 23,
+          "y": 504,
+          "w": 68,
+          "h": 36,
+          "top": 504,
+          "bottom": 540,
+          "left": 23,
+          "right": 91,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "xBtn": {
+          "x": 339,
+          "y": 406,
+          "w": 28,
+          "h": 28,
+          "top": 406,
+          "bottom": 434,
+          "left": 339,
+          "right": 367,
+          "animationName": "none",
+          "transitionDuration": "1e-05s",
+          "pointerEvents": "auto",
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "overlapDockPx": 0,
+        "coveragePct": 17.42,
+        "doc": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 844,
+          "bodyCls": "q-low on-map rail-closed",
+          "htmlMotion": "",
+          "htmlContrast": "",
+          "qualityRoot": "low"
+        },
+        "underlyingAtCenter": {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "lab"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    ]
+  },
+  "videos": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "videos/1440-d6-flow.mp4",
+      "bytes": 643089,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "file": "videos/390-d6-flow.mp4",
+      "bytes": 238343,
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "assertions": {
+    "plazaGuideAppearsBothViewports": true,
+    "plazaGuideCloseableOnceOnly": true,
+    "plazaCtaNavigatesAndMarksDone": true,
+    "cloudHintOnlyAt18": true,
+    "cloudHintDismissOnce": true,
+    "cloudAutoDismissTarget": true,
+    "moreEntriesAlwaysPresent": true,
+    "moreEntriesNavigate": true,
+    "cloudDoesNotOverlapDock": true,
+    "noHorizontalOverflow": true,
+    "noPageErrors": true,
+    "reducedMotionStaticVisible": true,
+    "lowQualityStaticVisible": true
+  }
+}
