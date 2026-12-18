@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v3';
+const CACHE_VERSION = 'lingxu-shell-v4';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [
@@ -64,9 +64,25 @@ async function putIfOk(cache, url, res) {
   }
 }
 
+/* W6-01F：Cloudflare 会把 `*.html` 308 重定向到无后缀路径。浏览器禁止把
+   redirected=true 的响应直接交给 navigation 请求（会 net::ERR_FAILED），
+   所以跟随重定向拿到最终响应后重新包一层普通 Response，去掉 redirected 标记；
+   重定向响应写进缓存前也必须先清洗，否则离线从缓存取出的仍会触发同样错误。 */
+function cleanResponse(res) {
+  if (!res || !res.redirected) return res;
+  const headers = new Headers(res.headers);
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
 async function precacheUrl(cache, url) {
   try {
-    const res = await fetch(url, { cache: 'reload' });
+    const res = cleanResponse(await fetch(url, { cache: 'reload' }));
     if (res && res.ok) {
       await putIfOk(cache, url, res);
       return res;
@@ -160,20 +176,21 @@ async function cacheFirst(req) {
 }
 
 async function cachedPage(cache, name) {
-  return (await cache.match('./' + name)) || (await cache.match('/' + name)) || null;
+  const res = (await cache.match('./' + name)) || (await cache.match('/' + name)) || null;
+  return cleanResponse(res);
 }
 
 async function navigationFallback(req) {
   const cache = await caches.open(CACHE_VERSION);
   try {
-    const res = await fetch(req);
+    const res = cleanResponse(await fetch(req));
     if (res && res.ok) {
       await cache.put(req, res.clone());
       return res;
     }
   } catch (_) { /* offline */ }
   notifyOffline();
-  const direct = await cache.match(req, { ignoreSearch: true });
+  const direct = cleanResponse(await cache.match(req, { ignoreSearch: true }));
   if (direct) return direct;
   const url = new URL(req.url);
   const p = url.pathname.replace(/^\/+/, '');
@@ -187,7 +204,9 @@ async function navigationFallback(req) {
       if (page) return page;
     }
   }
-  return (await cachedPage(cache, 'index.html')) || (await cache.match('./')) || Response.error();
+  return (await cachedPage(cache, 'index.html'))
+    || cleanResponse(await cache.match('./'))
+    || Response.error();
 }
 
 self.addEventListener('fetch', (event) => {
