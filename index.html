@@ -36,7 +36,7 @@
         .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
         .title-rail { display: none; }
       }
-      /* W7-B8F：标题主视觉已接 B1 keyart-title-16x9（1920×1080 WebP/JPG）；图未到先垫暗青渐变 */
+      /* W7-B8F：标题主视觉已接 B1 keyart-title-16x9（1920×1080 WebP）；图未到先垫暗青渐变 */
       .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
       .title-bg img { opacity: 0; transition: opacity 520ms ease; }
       .title-bg img.ready { opacity: 1; }
@@ -397,7 +397,7 @@
           <script>
             /* W7-A3 标题页 2.0：第一帧「山门」在解析到这里时立刻挂载，不等 load / 字体 / 模块脚本，
                保证首屏 ≤1.5 秒可见；云游 / 后山两帧由 main.js 稍后挂载并开始慢推交叉淡入。
-               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920，WebP 优先、JPG 兜底）。 */
+               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
             (function () {
               var host = document.getElementById('title-bg');
               if (!host) return;
@@ -411,10 +411,6 @@
               portraitWebp.type = 'image/webp';
               portraitWebp.sizes = '100vw';
               portraitWebp.srcset = './assets/art/w7/keyart-title-9x16.webp 1080w';
-              var portraitJpg = document.createElement('source');
-              portraitJpg.media = '(orientation: portrait)';
-              portraitJpg.sizes = '100vw';
-              portraitJpg.srcset = './assets/art/w7/keyart-title-9x16.jpg 1080w';
               var webp = document.createElement('source');
               webp.type = 'image/webp';
               webp.sizes = '100vw';
@@ -426,10 +422,9 @@
               img.decoding = 'async';
               img.fetchPriority = 'high';
               img.sizes = '100vw';
-              img.srcset = './assets/art/w7/keyart-title-16x9.jpg 1920w';
-              img.src = './assets/art/w7/keyart-title-16x9.jpg';
+              img.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
+              img.src = './assets/art/w7/keyart-title-16x9.webp';
               pic.appendChild(portraitWebp);
-              pic.appendChild(portraitJpg);
               pic.appendChild(webp);
               pic.appendChild(img);
               frame.appendChild(pic);

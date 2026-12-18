@@ -915,23 +915,19 @@ function setupYujianHint() {
 /* ---------------------------- 标题页 2.0（W7-A3） ----------------------------
    首帧「山门」已由 index.html 内联脚本立刻挂载；这里延迟挂载「云游 / 后山」两帧，
    每 7.2 秒交叉淡入并重新起慢推（9.2s ease-out），全程不碰路由与存档 key。
-   W7-B8F：云游/后山两帧已接 B1 主视觉（public/assets/art/w7/，横 1920×1080 / 竖 1080×1920 WebP/JPG）。 */
+   W7-B8F：云游/后山两帧已接 B1 主视觉（public/assets/art/w7/，横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
 const TITLE_EXTRA_FRAMES = [
   {
     id: 'yun',
     portraitWebp: './assets/art/w7/keyart-yujian-9x16.webp 1080w',
-    portraitJpg: './assets/art/w7/keyart-yujian-9x16.jpg 1080w',
     webpSrcset: './assets/art/w7/keyart-yujian-16x9.webp 1920w',
-    jpgSrcset: './assets/art/w7/keyart-yujian-16x9.jpg 1920w',
-    src: './assets/art/w7/keyart-yujian-16x9.jpg',
+    src: './assets/art/w7/keyart-yujian-16x9.webp',
   },
   {
     id: 'back',
     portraitWebp: './assets/art/w7/keyart-backhill-9x16.webp 1080w',
-    portraitJpg: './assets/art/w7/keyart-backhill-9x16.jpg 1080w',
     webpSrcset: './assets/art/w7/keyart-backhill-16x9.webp 1920w',
-    jpgSrcset: './assets/art/w7/keyart-backhill-16x9.jpg 1920w',
-    src: './assets/art/w7/keyart-backhill-16x9.jpg',
+    src: './assets/art/w7/keyart-backhill-16x9.webp',
   },
 ];
 

@@ -80,8 +80,8 @@ if (fs.existsSync(shareLite)) {
   check('发布目录 gate-lite 与 public 同步', pubIsWebp, 'dist-share 未生成（发布阶段显式覆盖同步）');
 }
 
-// W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/，WebP + JPG 兜底）；
-// 兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
+// W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/）；
+// W7-K1 包体瘦身只留 WebP（JPG 双份不进 dist），兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
 // 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
 const keyartRefs = [...new Set(
   [...index.matchAll(/\.\/assets\/(?:art\/w7\/|scenes\/(?:resp\/)?)keyart-[a-z0-9-]+\.(?:webp|jpg)/gi)]
@@ -90,7 +90,7 @@ const keyartRefs = [...new Set(
 const keyartWebp = keyartRefs.filter((p) => /\.webp$/i.test(p)).length;
 const keyartJpg = keyartRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
 check('dist 首页引用主视觉 keyart',
-  keyartRefs.length > 0 && keyartWebp > 0 && keyartJpg > 0,
+  keyartRefs.length > 0 && keyartWebp > 0,
   keyartRefs.length ? `${keyartRefs.length} 项（WebP ${keyartWebp} / JPG ${keyartJpg}）` : '未找到');
 
 const imageOk = (p) => {
