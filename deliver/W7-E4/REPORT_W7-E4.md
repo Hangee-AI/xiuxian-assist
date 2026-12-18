@@ -131,8 +131,9 @@ PASS 88 / FAIL 0
 ## 8. 交付与推送
 
 - 分支：`deliver/W7-E4`（基于 `lingxu/integration@2d1fa4f`；未加 `assistant/` 前缀）。
-- 待回填：内容+证据提交 hash、推送后 `ls-remote` 实测 hash。
-- 未 push `integration` / `main`，未 force，未改路由/存档 key/版本号；token 只经临时 `GIT_ASKPASS`（`x-access-token` + token），已删除，未落盘。
+- 内容+证据提交：`6d657d8f1e631ca5812f6b3ff66ecca7314ef684`（`6d657d8`，121 files changed / 16700 insertions）；本段回填为紧随其后的 docs 提交。
+- 推送：`git -c credential.helper= push origin HEAD:refs/heads/deliver/W7-E4` **成功**（未 force）；`ls-remote` 实测：`6d657d8f1e631ca5812f6b3ff66ecca7314ef684 refs/heads/deliver/W7-E4`。未 push `main`（仍 `60b7e3a`；`b348172` 为其祖先，DISPATCH/RULINGS 由该提交读取）或 `lingxu/integration`（推送前后未由本卡改动；`ls-remote` 当时为 `d769fbb`，本卡基线仍按派单 `2d1fa4f`）。
+- 未 force，未改路由/存档 key/版本号；token 只经临时 `GIT_ASKPASS`（`x-access-token` + token），已删除，未落盘。推送未返回 403，无需走 bundle。
 
 ## 9. 复跑命令
 
