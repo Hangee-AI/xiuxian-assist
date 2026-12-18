@@ -653,7 +653,7 @@ function openAbout(opts = {}) {
       <div class="set-rows">
         <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 ${escapeLegalHtml(LEGAL_CONFIG.version)} · 制作：${escapeLegalHtml(LEGAL_CONFIG.maker)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">存档</span><span class="sr-note">只写在本机浏览器，不上传。换设备或清缓存前，去「命簿 → 带走命簿」存一份 JSON，到新设备「接回命簿」。</span></div></div>
-        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只留一份「命簿」和一条「设置」；完整说明见「隐私政策」。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只存命簿（含槽位与自动备份）、设置、图鉴/成就等本地记录；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「启航」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
