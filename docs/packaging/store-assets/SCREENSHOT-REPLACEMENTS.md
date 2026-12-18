@@ -1,12 +1,12 @@
-# W7-SS 截图替换清单（v0.4.0 → v1.0.0-rc.1 实机）
+# W7-SS + LX-INT27 截图替换清单（v0.4.0 → v1.0.0-rc.1 实机）
 
-> 2026-12-19 · 基线 `lingxu/integration @ 1933538` · 本地 `1.0.0-rc.1` 构建实拍
-> 共 36 张：S01（W7-V1 重拍）+ S02–S08 / S10–S14（本卡重拍）+ S15–S18（W7 新增）；S09 保留 v0.4.0。
+> 2026-12-19 · W7-SS 基线 `lingxu/integration @ 1933538` · LX-INT27 合入 CX+SS（含 B8F）后重拍 S01 · 本地 `1.0.0-rc.1` 构建实拍
+> 共 36 张：S01（LX-INT27 按 B1 主视觉重拍）+ S02–S08 / S10–S14（W7-SS 重拍）+ S15–S18（W7 新增）；S09 保留 v0.4.0。
 > 旧 v0.4.0 文件已从 `screenshots/` 移除（S09 除外），历史版本可从 git 历史取回。
 
 | 编号 | 画面 | 卖点短句（≤20字） | 旧图（v0.4.0） | 新图（v1.0.0-rc.1，现行） | 状态 / 备注 |
 |---|---|---|---|---|---|
-| S01 | title | 十六岁上山，一世的账本 | `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png` / `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png` / `p20-s01-title-v1.0.0-rc.1-390x844.png` | W7-V1 已替换；本卡保留（附注：B8F 未合，仍为旧主视觉） |
+| S01 | title | 十六岁上山，一世的账本 | `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png` / `docs/packaging/store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png` / `p20-s01-title-v1.0.0-rc.1-390x844.png` | LX-INT27 合入 B8F 后重拍（首帧 B1 `keyart-title-16x9 / 9x16` WebP）；1920×1080 / 390×844；console 0、无横向溢出 |
 | S02 | map | 一年一格，六种行动花同一份寿元 | `docs/packaging/store-assets/screenshots/p20-s02-map-v0.4.0-1440x900.png` / `docs/packaging/store-assets/screenshots/p20-s02-map-v0.4.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s02-map-v1.0.0-rc.1-1920x1080.png` / `p20-s02-map-v1.0.0-rc.1-390x844.png` | 已替换；1920×1080 / 390×844；console 0、无横向溢出 |
 | S03 | event | 每个选择都写进命簿 | `docs/packaging/store-assets/screenshots/p20-s03-event-v0.4.0-1440x900.png` / `docs/packaging/store-assets/screenshots/p20-s03-event-v0.4.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s03-event-v1.0.0-rc.1-1920x1080.png` / `p20-s03-event-v1.0.0-rc.1-390x844.png` | 已替换；1920×1080 / 390×844；console 0、无横向溢出 |
 | S04 | ledger | 欠恩仇约都记到期年 | `docs/packaging/store-assets/screenshots/p20-s04-ledger-v0.4.0-1440x900.png` / `docs/packaging/store-assets/screenshots/p20-s04-ledger-v0.4.0-390x844.png` | `docs/packaging/store-assets/screenshots/p20-s04-ledger-v1.0.0-rc.1-1920x1080.png` / `p20-s04-ledger-v1.0.0-rc.1-390x844.png` | 已替换；1920×1080 / 390×844；console 0、无横向溢出 |
@@ -30,12 +30,12 @@
 - 替换：**24 张**（S02–S08 / S10–S14，12 画面 × 2 分辨率）
 - 新增：**8 张**（S15–S18，4 画面 × 2 分辨率）
 - 保留：**2 张**（S09 v0.4.0 1440×900 / 390×844）
-- S01：**2 张**（W7-V1 重拍 v1.0.0-rc.1，本卡保留并标注 B8F 待办）
+- S01：**2 张**（LX-INT27 合入 B8F 后重拍 v1.0.0-rc.1，首帧 B1 新主视觉）
 - 全部：**36 张**；console error 0；390 无横向溢出；截图未加数字标注。
 
 ## 备注
 
-- **S01**：W7-V1 已按本地 1.0.0-rc.1 重拍；但 baseline 未合 `deliver/W7-B8F`，标题页仍为旧 `keyart-v3-a/c/forest-v3`，待 lead 合 B8F 后重拍。
+- **S01**：W7-V1 旧版受 baseline 未合 `deliver/W7-B8F` 影响为旧主视觉（`keyart-v3-a/c/forest-v3`）；LX-INT27 合入 CX+SS 后在含 B8F 的主线构建重拍，1920×1080 首帧 `keyart-title-16x9.webp`、390×844 首帧 `keyart-title-9x16.webp`。
 - **S02–S08 / S11–S14**：均因旧图含 W7-B3 旧 HUD 头像 / 旧立绘、W7-B4 旧图标、W7-E2 旧大限页等而重拍；判定见 `docs/review/w7/SS/judgment-table.md`。
 - **S09**：独立云游 3D 页无 W7 改动，保留原图避免无谓工时。
 - **S10**：W7-B6 后山五景光照/机位升级，必须重拍。

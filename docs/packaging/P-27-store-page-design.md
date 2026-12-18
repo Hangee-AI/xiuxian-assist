@@ -1,8 +1,8 @@
 # P-27 · 商店页视觉设计（分区 / 首屏卖点 / 截图顺序 / 胶囊与头图）
 
-> W6-12 重拍对齐版 · 2026-12-18 · 卡 W6-12；**2026-12-19 W7-SS 重拍对齐（基线 `lingxu/integration @ 1933538`，交付 `deliver/W7-SS`）**。
-> 版本：**v1.0.0-rc.1**（本地构建 `dist/` 实拍）；S01（W7-V1）+ S02–S08 / S10–S14（W7-SS）+ S15–S18（W7 新增）为 1920×1080 / 390×844；S09 保留线上 v0.4.0 1440×900 / 390×844。
-> 标题页 B1 主视觉注记：baseline 未合 `deliver/W7-B8F`，标题页仍引旧 `keyart-v3-a/c/forest-v3`；本卡按“不改 src/”未合 B8F，S01 保留 V1 实拍并标待办。
+> W6-12 重拍对齐版 · 2026-12-18 · 卡 W6-12；**2026-12-19 W7-SS 重拍对齐（基线 `lingxu/integration @ 1933538`，交付 `deliver/W7-SS`）**；**LX-INT27 合入 CX+SS（含 B8F）后重拍 S01**。
+> 版本：**v1.0.0-rc.1**（本地构建 `dist/` 实拍）；S01（LX-INT27 按 B1 新主视觉重拍）+ S02–S08 / S10–S14（W7-SS）+ S15–S18（W7 新增）为 1920×1080 / 390×844；S09 保留线上 v0.4.0 1440×900 / 390×844。
+> 标题页 B1 主视觉注记：LX-INT27 已在含 `deliver/W7-B8F` 的主线重拍 S01；首帧为 B1 `keyart-title-16x9 / 9x16` WebP，无旧 `keyart-v3` 残留。
 > 文案与数字口径：R-18-06（唯一对外口径）；AI 披露与 P-02 §4-Q7 / P-04 §2 一致。
 > 胶囊规格与生图 brief：`store-assets/CAPSULE-ASSETS-SPEC.md`、`store-assets/CAPSULE-GEN-BRIEF.md`。
 > 实机图清单、复现路径与替换清单：`store-assets/SCREENSHOTS.md`、`store-assets/SCREENSHOT-REPLACEMENTS.md`、`store-assets/capture-manifest.json`。
@@ -130,8 +130,8 @@
 
 ## 3. 截图顺序（18 个画面 / 36 张，全部 READY）
 
-> 商店媒体带展示顺序按此表；S01（W7-V1）与 S02–S08 / S10–S14（W7-SS）及 S15–S18（W7 新增）均为本地 `1.0.0-rc.1` 构建 1920×1080 / 390×844 实拍；S09 保留 W6-12 线上 v0.4.0 1440×900 / 390×844。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
-> 复现入口：`docs/review/w7/SS/tools/capture_w7ss.py` + `store-assets/tools/make-states.mjs`；逐图路径/哈希/console/390 溢出见 `store-assets/SCREENSHOTS.md` 与 `capture-manifest.json`；判定表见 `docs/review/w7/SS/judgment-table.md`。
+> 商店媒体带展示顺序按此表；S01（LX-INT27 按 B8F/B1 重拍）与 S02–S08 / S10–S14（W7-SS）及 S15–S18（W7 新增）均为本地 `1.0.0-rc.1` 构建 1920×1080 / 390×844 实拍；S09 保留 W6-12 线上 v0.4.0 1440×900 / 390×844。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
+> 复现入口：`docs/review/w7/SS/tools/capture_w7ss.py`（S02–S18）、`docs/review/w7/INT27/tools/capture_s01_b8f.py`（S01）+ `store-assets/tools/make-states.mjs`；逐图路径/哈希/console/390 溢出见 `store-assets/SCREENSHOTS.md` 与 `capture-manifest.json`；判定表见 `docs/review/w7/SS/judgment-table.md`。
 
 | 顺位 | 编号 | 卖点 / 画面 | 1920×1080（S09 为 1440×900） | 390×844 | 状态 |
 |---:|---|---|---|---|---|
@@ -158,7 +158,7 @@
 
 **本次重拍注记**：
 - 24 张必须重拍：旧图含 W7-B3 旧 HUD 头像/旧立绘、W7-B4 旧图标、W7-B6 旧后山光照、W7-E2 旧大限页；S09 无 W7 改动保留（省 2 张工时）。
-- S01：W7-V1 已重拍为 1920×1080 / 390×844（页脚 `v1.0.0-rc.1`）；因 baseline 未合 `deliver/W7-B8F`，标题页仍为旧主视觉，待 B8F 合入后重拍。
+- S01：LX-INT27 合入 `deliver/W7-B8F` 后重拍为 1920×1080 / 390×844（页脚 `v1.0.0-rc.1`）；1920×1080 首帧 `keyart-title-16x9.webp`、390×844 首帧 `keyart-title-9x16.webp`，无 `keyart-v3` 残留。
 - S05：W7 新事件会抢占抽卡，复拍脚本在内存里标记非 `lg_` 事件已见，走回 `lg_night_due_1`（裴七旧铜钱）。
 - S11：本地构建已含 `assets/endings/*` 与 W7-E2 终章页；S11 拍大限页顶部，S18 另拍终章页留世内容。
 - S12：滚动到「旧册 · 十类 244 项 · 去重 190」段落；画面内数字为 UI 原样，未加标注。
@@ -231,7 +231,7 @@
 | 槽位 | 资产 | 尺寸 | 状态 | 交付责任 |
 |---|---|---|---|---|
 | A1–A7 | 胶囊 / 头图 / 小胶囊 / 库胶囊 / Hero / Logo / 社区图标 | 见 §4 | **PENDING（规格已交；成品待用户侧出图）** | 用户侧出图；规格见 `store-assets/CAPSULE-ASSETS-SPEC.md` |
-| S01–S18 | 18 个画面实机截图（36 张；S09 保留 1440×900+390） | 1920×1080 / 390×844（S09 1440×900 / 390×844） | **READY（S01+S02–S08+S10–S14+S15–S18=v1.0.0-rc.1；S09=v0.4.0）** | W6-12/W7-V1/W7-SS；路径 `docs/packaging/store-assets/screenshots/` |
+| S01–S18 | 18 个画面实机截图（36 张；S09 保留 1440×900+390） | 1920×1080 / 390×844（S09 1440×900 / 390×844） | **READY（S01+S02–S08+S10–S14+S15–S18=v1.0.0-rc.1；S09=v0.4.0）** | W6-12/W7-V1/W7-SS/LX-INT27（S01 按 B8F/B1 重拍）；路径 `docs/packaging/store-assets/screenshots/` |
 | T0 | 预告片 78s + 3 条短视频 | 见 P-23 | **PENDING** | P-23 分镜已定；录屏待拍 |
 | C1 | 短/长描述、标签、定价占位、AI 披露 | 文本 | **READY** | P-02/P-20；数字按 R-18-06 |
 | — | 截图脚本、状态生成器与校验脚本 | 脚本 | **READY** | `store-assets/tools/make-states.mjs`、`capture-live-shots.py`、`check-store-assets.mjs` |
@@ -246,7 +246,7 @@
 - [x] 胶囊/头图/库资产尺寸、构图、文案层、PSD/SVG 需求与生图 brief 定稿；与 P-20/L-02 同一套锚点。
 - [x] W7 新增 4 组（A4 命格翻牌 / D4 年度行动卡 / D5 破境演出 / E2 结局终章页）已补拍 1920×1080+390。
 - [ ] 胶囊、头图、库资产美术成品（PENDING，用户侧出图；W6-12 不交 AI 图/成品）。
-- [ ] S01 标题页 B1 主视觉：待 lead 合 `deliver/W7-B8F` 后重拍（当前 baseline 未合）。
+- [x] S01 标题页 B1 主视觉：LX-INT27 已合入 `deliver/W7-B8F` 后按同路径重拍（1920×1080 / 390×844）。
 - [ ] 预告片成片（PENDING，待 P-23 录屏）。
 - [x] AI 披露与 P-02 §4-Q7 / P-04 §2 一致；禁用词自检通过。
 
@@ -255,7 +255,7 @@
 ## 7. 重置 / 待 lead 定
 
 1. 胶囊、头图、Hero、Logo、社区图标成品待用户侧出图；来源若是 AI 生成，须按 P-02 §4-Q7 / P-04 §2 留档并纳入披露。
-2. **S01 / B8F**：baseline `1933538` 未合 `deliver/W7-B8F`，标题页仍用旧 `keyart-v3-a/c/forest-v3`；合入 B8F 后需按同路径重拍 S01（1920×1080 / 390×844）。
+2. **S01 / B8F**：LX-INT27 已合入 `deliver/W7-B8F` 并重拍 S01（1920×1080 / 390×844），首帧为 B1 `keyart-title` WebP，此待办已关闭。
 3. **数字口径**：截图未加数字标注；S12 画面内仍为当前 UI 数字（244/190 等），对外数字口径以 R-18-06 / R-18-08 统一结论为准，待 lead 拍板后如有变化再重拍。
 4. **S09**：保留 v0.4.0 旧图；若后续 B4 扩展到 3D 页或 B1 接入 yujian 加载后的画面，需重拍。
 5. EA/1.0 版本结构、价格、日期、地区、联系方式与发行主体待 lead 拍板。

@@ -291,8 +291,8 @@
 > 交付：`deliver/W7-SS`；报告：`docs/handoff/REPORT_W7-SS.md`；证据：`docs/review/w7/SS/`；清单：`docs/packaging/store-assets/SCREENSHOTS.md`、`capture-manifest.json`。
 
 - **版本**：本地 `package.json = 1.0.0-rc.1` 构建 `dist/` 实拍；36 张（18 画面 × 1920×1080 / 390×844；S09 保留 W6-12 线上 v0.4.0 1440×900 / 390×844），全部 console error = 0、390 无横向溢出、截图未加数字标注。
-- **逐张判定**：26 张 W6-12 旧图中 24 张必须重拍（S02–S08 / S10–S14），2 张保留（S09）；S01 沿用 W7-V1 重拍并标注 B8F 待办。判定表：`docs/review/w7/SS/judgment-table.md`。
+- **逐张判定**：26 张 W6-12 旧图中 24 张必须重拍（S02–S08 / S10–S14），2 张保留（S09）；S01 在 LX-INT27 合入 B8F 后已按 B1 新主视觉重拍。判定表：`docs/review/w7/SS/judgment-table.md`。
 - **W7 新增 4 组（8 张）**：S15 命格翻牌（A4）、S16 年度行动卡（D4）、S17 破境演出（D5）、S18 结局终章页（E2），均为 1920×1080 / 390×844 实拍。
-- **B1 标题主视觉**：baseline 未合 `deliver/W7-B8F`，标题页仍引旧 `keyart-v3-a/c/forest-v3`；本卡遵守“不改 src/”未合 B8F，S01 画面仍为旧主视觉，待 lead 合入后重拍。
+- **B1 标题主视觉**：W7-SS 执行时 baseline 未合 `deliver/W7-B8F`；LX-INT27 已合入 B8F 并重拍 S01，1920×1080 首帧 `keyart-title-16x9.webp`、390×844 首帧 `keyart-title-9x16.webp`。
 - **数字口径**：截图内未加任何数字标注；S12 等画面内数字为当前 UI 原样，对外口径统一结论仍待 lead 拍板。
 - **本页 §4 的 W7-F2 截图位**：继续保留为 F2 交付历史；主商店截图以 `store-assets/screenshots/` 的 W7-SS 1.0.0-rc.1 36 张为准（S09 除外），两者不冲突。

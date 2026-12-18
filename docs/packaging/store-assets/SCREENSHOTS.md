@@ -1,23 +1,29 @@
-# 商店实机图清单（W7-SS · 1.0.0-rc.1 实机重拍）
+# 商店实机图清单（W7-SS + LX-INT27 · 1.0.0-rc.1 实机重拍）
 
 > 2026-12-19 W7-SS：基线 `lingxu/integration @ 1933538`，本地 `package.json=1.0.0-rc.1` 构建 `dist/` 实拍。
-> 共 **18 个画面 × 2 分辨率 = 36 张**：S01（W7-V1 重拍）+ S02–S08 / S10–S14（本卡重拍）+ S15–S18（W7 新增）为 `v1.0.0-rc.1` 1920×1080 / 390×844；S09 云游页无 W7 改动，保留 W6-12 线上 `v0.4.0` 1440×900 / 390×844。
-> 抓拍脚本：`docs/review/w7/SS/tools/capture_w7ss.py`；合法演示存档：`docs/packaging/store-assets/tools/make-states.mjs`；机器可读清单：`capture-manifest.json`；判定表：`docs/review/w7/SS/judgment-table.md`。
+> 2026-12-19 LX-INT27：合入 `deliver/W7-CX` 与 `deliver/W7-SS` 后，在含 B8F 的主线上重拍 S01 标题页（首帧 B1 新主视觉 `keyart-title-16x9 / 9x16` WebP），1920×1080 / 390×844。
+> 共 **18 个画面 × 2 分辨率 = 36 张**：S01（LX-INT27 重拍）+ S02–S08 / S10–S14（W7-SS 重拍）+ S15–S18（W7 新增）为 `v1.0.0-rc.1` 1920×1080 / 390×844；S09 云游页无 W7 改动，保留 W6-12 线上 `v0.4.0` 1440×900 / 390×844。
+> 抓拍脚本：`docs/review/w7/SS/tools/capture_w7ss.py`（S02–S18）、`docs/review/w7/INT27/tools/capture_s01_b8f.py`（S01）；合法演示存档：`docs/packaging/store-assets/tools/make-states.mjs`；机器可读清单：`capture-manifest.json`；判定表：`docs/review/w7/SS/judgment-table.md`。
 > 全部 36 张 console error = 0、390 宽 `scrollWidth <= innerWidth`（无横向溢出）；截图内未添加任何数字标注。
 
 ## 构建指纹（本地 1.0.0-rc.1）
 
-- 构建：`http://127.0.0.1:8765 (local dist built from deliver/W7-SS @ integration 1933538)`
-- package.json：`1.0.0-rc.1`
-- 入口 JS：`index-C0j6k8cN.js`；入口 CSS：`index-BXquSC3b.css`
-- `dist/scenes.js` SHA-1：`f502cd7dcc981b5c058ed3f208ff893c35a783b4`（3071777 bytes）
-- 清单生成时间：2026-12-19T04:20:23+08:00
+- S02–S18 构建（W7-SS）：`http://127.0.0.1:8765 (local dist built from deliver/W7-SS @ integration 1933538)`
+  - 入口 JS：`index-C0j6k8cN.js`；入口 CSS：`index-BXquSC3b.css`
+  - `dist/scenes.js` SHA-1：`f502cd7dcc981b5c058ed3f208ff893c35a783b4`（3071777 bytes）
+  - 清单生成时间：2026-12-19T04:20:23+08:00
+- S01 重拍构建（LX-INT27，合 CX + SS，含 B8F）：`http://127.0.0.1:8765 (local dist built from lingxu/integration @ INT27 merge)`
+  - package.json：`1.0.0-rc.1`
+  - 入口 JS：`index-D2QucCYV.js`；入口 CSS：`index-B-9Cjs8w.css`
+  - `dist/scenes.js` SHA-1：`5a3f1a00bf2937f8e8185aff3bbd47f014b1bfe2`（730393 bytes）
+  - 首帧实测：1920×1080 → `keyart-title-16x9.webp`；390×844 → `keyart-title-9x16.webp`（无 `keyart-v3` 残留）
+  - 截拍时间：2026-12-19T04:48:37+08:00 / 04:48:44+08:00
 
 ## 逐张判定表（26 张 W6-12 旧图）
 
 | 编号 | 画面 | 判定 | 依据（仓库事实） | 处理 |
 |---|---|---|---|---|
-| S01 | 标题页 | 保留 V1 重拍（附注） | W7-V1 已重拍为 v1.0.0-rc.1 1920×1080/390×844；**但 baseline 1933538 未合 `deliver/W7-B8F`，标题页仍引旧 `keyart-v3-a/c/forest-v3`**，V1 S01 画面为旧主视觉；本卡按“不改 src/”未合 B8F，待 lead 合 B8F 后重拍 | 保留 V1 两张；报告标注待办 |
+| S01 | 标题页 | LX-INT27 已按 B8F 重拍 | W7-V1 旧 S01 受 baseline 未合 `deliver/W7-B8F` 影响为旧主视觉（`keyart-v3-a/c/forest-v3`）；LX-INT27 合入 CX+SS 后在含 B8F 的主线构建重拍，首帧为 B1 `keyart-title-16x9 / 9x16` WebP | 重拍 1920/390（替换 V1 旧主视觉两张） |
 | S02 | 舆图六行动 | 必须重拍 | HUD 主角头像已换 B3 `aheng-jing.png`；顶栏/底栏图标换 B4；底栏新增 D4「行动卡·三张」入口；旧图全部可见 | 重拍 1920/390 |
 | S03 | 事件卡 | 必须重拍 | HUD 主角头像 B3 + 顶栏/底栏图标 B4；旧图可见 | 重拍 1920/390 |
 | S04 | 因果账 | 必须重拍 | HUD 主角头像 B3 + 图标 B4；因果账分栏/账行新增 B4 `w7-ledger-*` 图标 | 重拍 1920/390 |
@@ -36,13 +42,13 @@
 | S17 | 破境演出（D5） | W7 新增 | D5 四境破境演出；补拍证据 | 新增 1920/390 |
 | S18 | 结局终章页（E2） | W7 新增 | E2 终章页留世内容；补拍证据 | 新增 1920/390 |
 
-> 结论：26 张旧图中 **24 张必须重拍**（S02–S08 / S10–S14），**2 张保留**（S09）；另 S01 已由 W7-V1 重拍，但受 B8F 未合影响仍为旧主视觉，已标待办。
+> 结论：26 张旧图中 **24 张必须重拍**（S02–S08 / S10–S14），**2 张保留**（S09）；另 S01 已由 W7-V1 重拍并在 LX-INT27 合入 B8F 后按 B1 新主视觉再次重拍。
 
 ## 画面与复现路径（18 个画面 / 36 张）
 
 | 编号 | 画面 | 卖点短句（≤20字） | 页面 / 入口 | 演示存档 | 1920×1080（S09 为 1440×900） | 390×844 | console errors | 390 溢出 | 复现路径 |
 |---|---|---|---|---|---|---|---|---|---|
-| S01 | title | 十六岁上山，一世的账本 | 标题页（index.html） | `none` | `p20-s01-title-v1.0.0-rc.1-1920x1080.png`<br>1286902 B | `p20-s01-title-v1.0.0-rc.1-390x844.png`<br>280243 B | 0 / 0 | False / False | 本地 1.0.0-rc.1 构建 dist/index.html → 空存档 → 关闭目标/首小时提示 → 截图 |
+| S01 | title | 十六岁上山，一世的账本 | 标题页（index.html） | `none` | `p20-s01-title-v1.0.0-rc.1-1920x1080.png`<br>2326546 B | `p20-s01-title-v1.0.0-rc.1-390x844.png`<br>371737 B | 0 / 0 | False / False | 本地 1.0.0-rc.1 构建（已合 B8F）dist/index.html → 空存档 → 关闭目标/首小时提示 → 截图 |
 | S02 | map | 一年一格，六种行动花同一份寿元 | 舆图 · 六行动（scenes.html?scene=map） | `mid` | `p20-s02-map-v1.0.0-rc.1-1920x1080.png`<br>2071591 B | `p20-s02-map-v1.0.0-rc.1-390x844.png`<br>302507 B | 0 / 0 | False / False | 本地 1.0.0-rc.1 构建 dist/scenes.html?scene=map → 写入演示存档 mid → 关闭目标/首小时提示 → 截图 |
 | S03 | event | 每个选择都写进命簿 | 事件卡 · lg_med_open（scenes.html?scene=alchemy） | `mid` | `p20-s03-event-v1.0.0-rc.1-1920x1080.png`<br>1255390 B | `p20-s03-event-v1.0.0-rc.1-390x844.png`<br>195998 B | 0 / 0 | False / False | 本地 1.0.0-rc.1 构建 dist/scenes.html?scene=alchemy → 写入演示存档 mid → 关闭目标/首小时提示 → 执行复拍脚本 prepare → 截图 |
 | S04 | ledger | 欠恩仇约都记到期年 | 因果账（scenes.html?panel=ledger） | `mid` | `p20-s04-ledger-v1.0.0-rc.1-1920x1080.png`<br>1145826 B | `p20-s04-ledger-v1.0.0-rc.1-390x844.png`<br>201602 B | 0 / 0 | False / False | 本地 1.0.0-rc.1 构建 dist/scenes.html?panel=ledger → 写入演示存档 mid → 关闭目标/首小时提示 → 截图 |
@@ -65,8 +71,8 @@
 
 | 文件 | 尺寸 | 大小 | SHA-256 | console 错误 | 390 横向溢出 | 备注 |
 |---|---|---|---|---|---|---|
-| `p20-s01-title-v1.0.0-rc.1-1920x1080.png` | 1920×1080 | 1286902 B | `279805d7c9888c53…` | 0 | False | keep-v1 |
-| `p20-s01-title-v1.0.0-rc.1-390x844.png` | 390×844 | 280243 B | `052c47902d82a1ab…` | 0 | False | keep-v1 |
+| `p20-s01-title-v1.0.0-rc.1-1920x1080.png` | 1920×1080 | 2326546 B | `6b1539dcd464c7b9…` | 0 | False | reshoot-b8f（B1 keyart-title-16x9） |
+| `p20-s01-title-v1.0.0-rc.1-390x844.png` | 390×844 | 371737 B | `07d24dcb460f147a…` | 0 | False | reshoot-b8f（B1 keyart-title-9x16） |
 | `p20-s02-map-v1.0.0-rc.1-1920x1080.png` | 1920×1080 | 2071591 B | `84c729127039620e…` | 0 | False | reshoot |
 | `p20-s02-map-v1.0.0-rc.1-390x844.png` | 390×844 | 302507 B | `637bfa00eb5c2cec…` | 0 | False | reshoot |
 | `p20-s03-event-v1.0.0-rc.1-1920x1080.png` | 1920×1080 | 1255390 B | `b7661a5812682f00…` | 0 | False | reshoot |
@@ -112,6 +118,8 @@ npm run build:all
 node docs/packaging/store-assets/tools/make-states.mjs /tmp/w7ss-states
 # 2) 一键重拍（1920×1080 / 390×844）
 python3 docs/review/w7/SS/tools/capture_w7ss.py
+# 2b) LX-INT27：含 B8F 的构建重拍 S01（1920×1080 / 390×844）
+python3 docs/review/w7/INT27/tools/capture_s01_b8f.py
 # 3) 校验
 python3 docs/review/w7/SS/tools/capture_w7ss.py --verify
 node docs/packaging/store-assets/tools/check-store-assets.mjs
@@ -119,7 +127,7 @@ node docs/packaging/store-assets/tools/check-store-assets.mjs
 
 ## 本次重拍说明与已知问题
 
-- **B1 标题主视觉 / B8F**：baseline `lingxu/integration @ 1933538` 未包含 `deliver/W7-B8F`（标题页三帧接 B1 主视觉），`index.html` / `src/main.js` 仍引用旧 `keyart-v3-a/c` / `forest-v3`。本卡遵守“不改 src/”，未合并 B8F；S01 沿用 W7-V1 重拍图（画面为旧主视觉），待 lead 合入 B8F 后需重拍 S01。
+- **B1 标题主视觉 / B8F**：W7-SS 执行时 baseline `1933538` 未包含 `deliver/W7-B8F`，当时 S01 沿用 W7-V1 旧主视觉图；LX-INT27 已在合入 CX+SS 的主线（B8F 已在基线）按 B1 新主视觉重拍 S01，1920×1080 首帧 `keyart-title-16x9.webp`、390×844 首帧 `keyart-title-9x16.webp`，无 `keyart-v3` 残留。
 - **S09 保留**：`yujian.html` 独立 3D 页没有 W7-B3/B4/B6/D4/D5/E2/A4 改动，故保留 W6-12 v0.4.0 1440×900 / 390×844；其余 26 张中的 24 张重拍。
 - **S05 回响**：W7 新事件（如 `w75_zhouyan`）会抢在到期回响前抽到；复拍脚本在内存里把非 `lg_` 事件标为已见，让 `draw('map', true)` 走回 `lg_night_due_1`（裴七旧铜钱），不改存档 key / 判定。
 - **S17 破境演出**：`#break-cine` 4.0s 自动关闭，脚本在点击「稳破」后约 2.85s 截当前帧（未快进、未合成）。
