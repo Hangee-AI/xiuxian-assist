@@ -216,6 +216,6 @@ PASS 52/52（详见 `docs/review/w7/F6/verify-output.txt`）
 ## 10. 推送回执
 
 - 交付分支：`deliver/W7-F6`（基于 `lingxu/integration@b00c2f2`）
-- 功能提交：__PUSH_COMMIT__
-- 远端核对：`git ls-remote origin refs/heads/deliver/W7-F6` → __LS_REMOTE__
+- 功能提交：`94d230e4b4d76de765df7c969060acb9b544c4af`（`feat(W7-F6): 5 场景录屏 + 3 个劝退点修复 + 冷启动 10 分钟自测`）
+- 远端核对：`git ls-remote origin refs/heads/deliver/W7-F6` → `94d230e4b4d76de765df7c969060acb9b544c4af`（首次推送一致；本报告回执提交随后快进推送）
 - 未 push `integration` / `main`；未 force；token 仅经临时 `GIT_ASKPASS`（Username=`x-access-token`，Password=进程环境变量）传入，未写入 remote URL、`.git/config`、报告或日志。
