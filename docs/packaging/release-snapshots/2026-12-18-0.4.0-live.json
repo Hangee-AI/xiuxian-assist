@@ -1,0 +1,170 @@
+{
+  "schema": "lingxu.release-snapshot.v1",
+  "recorded_at": "2026-12-18T01:41:04.498Z",
+  "recorded_at_cst": "2026-12-18T09:41:04+08:00",
+  "version": "0.4.0",
+  "source": {
+    "repo": "Hangee-AI/xiuxian-assist",
+    "branches": "main / assist",
+    "source_ref": "commit:d73fd8c",
+    "source_main": "d73fd8cfc4f91020f631a4ac49a45dc3ad93f4ec",
+    "origin_main_head": "df151f0733ffdf13dd9b0cf81448916da5b4fdef",
+    "working_branch": "deliver/W6-11",
+    "working_head": "df151f0733ffdf13dd9b0cf81448916da5b4fdef",
+    "note": "线上产物对应源码 d73fd8cf；origin/main 当前为 df151f07（仅追加文档/派单时属正常，需在报告说明）"
+  },
+  "release_tree": {
+    "remote": "https://github.com/Hangee-AI/xiuxian-little-game-.git",
+    "branch": "main",
+    "head": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+    "previous": "fb93cd5b14ede29edd3092c0d501c61a6dde8429",
+    "recent": [
+      {
+        "commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+        "date": "2026-12-18T08:51:17+08:00",
+        "subject": "chore(release): 0.4.0 — W5 收口（内容/玩法/视听/包装/云游/门禁）"
+      },
+      {
+        "commit": "fb93cd5b14ede29edd3092c0d501c61a6dde8429",
+        "date": "2026-12-17T10:36:56+08:00",
+        "subject": "chore(release): 0.3.1 — W5 首批：+2 万字补写 · 破境试炼/心魔三问 · 包装物料与审计合入"
+      },
+      {
+        "commit": "cda890dd0b5eeb19ec576099b76c7fb0900b88a4",
+        "date": "2026-12-17T09:46:11+08:00",
+        "subject": "chore(release): 0.3.0 — 补 yujian.html/yujian.js；keyart 源图恢复为 public 原样（release-check 同步）"
+      },
+      {
+        "commit": "b5e896bbbdd9cc27b0c5dbfad0f3b29dcb3b1bb2",
+        "date": "2026-12-17T09:24:26+08:00",
+        "subject": "chore(release): 0.3.0 发布瘦身：剔除未引用源图（*-v3.png/keyart-v3-*.png，约 -21MB）"
+      },
+      {
+        "commit": "354ffcbb931c0ab1ab1b3a8f550b0309ab6bdb1b",
+        "date": "2026-12-17T09:13:33+08:00",
+        "subject": "chore(release): 0.3.0 — 合入 lingxu/integration（云游 J-00 / G 玩法 / H 视听 / 素材兜底 / 合规）"
+      },
+      {
+        "commit": "4266f236913e84cea3ceb45369a5f24741dc3622",
+        "date": "2026-12-16T22:10:32+08:00",
+        "subject": "chore(release): 0.2.1 — K 轨全合入（成就/三档存档/设置无障碍）+ F 轨修复 + I 轨派单"
+      },
+      {
+        "commit": "9fc8ab8859b4ea9bdcf0b197aeaaa72549053b1f",
+        "date": "2026-12-16T12:32:23+08:00",
+        "subject": "chore(release): 0.2.0 — W3 内容 41 卡 + K 轨 11 卡 + K-17 账本二阶段"
+      },
+      {
+        "commit": "7947bab5e3e32d4acac91ceea4bd43b3def4afc1",
+        "date": "2026-12-15T15:43:07+08:00",
+        "subject": "feat(账本2.0): K-01 收尾—老档账迁移/到期日钳制/NaN 防护/结局串词/面板路标 + 149 Node 用例；版本口径 0.1.0"
+      }
+    ],
+    "rollback_command": "node scripts/rollback-publish.mjs rollback --to fb93cd5b14ede29edd3092c0d501c61a6dde8429 --dry-run"
+  },
+  "online": {
+    "url": "https://xiuxian1-a10.pages.dev/",
+    "probed_at": "2026-12-18T01:40:48.744Z",
+    "expected_version": "0.4.0",
+    "http_status": 200,
+    "server": "cloudflare",
+    "final_url": "https://xiuxian1-a10.pages.dev/",
+    "index_html_bytes": 23726,
+    "index_js": "index-CKLlvKrh.js",
+    "index_css": "index-C8bpnKBU.css",
+    "index_js_status": 200,
+    "index_css_status": 200,
+    "index_js_sha1": "c22b8a716ae55492b1d1635f085c38e17e677f81",
+    "index_css_sha1": "778d5873cd17e624928c18cddff3348ca92e24cf",
+    "index_js_sha256": "f5cfbd82aae41742fad319ef7c54b658f70287bf43e55a0b1b0ee7ce1c586cc0",
+    "index_css_sha256": "b3462cdf289579f366246fc039645513401b1ceb3ee58b9fd3b22def355feeeb",
+    "version_match": true,
+    "pages": {
+      "scenes.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/scenes",
+        "bytes": 265153,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      },
+      "shijing.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/shijing",
+        "bytes": 53235,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      },
+      "yujian.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/yujian",
+        "bytes": 27533,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      },
+      "petal2d.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/petal2d",
+        "bytes": 24377,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      },
+      "dungeon.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/dungeon",
+        "bytes": 1472953,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      },
+      "panorama.html": {
+        "status": 200,
+        "final_url": "https://xiuxian1-a10.pages.dev/panorama",
+        "bytes": 50267,
+        "content_type": "text/html; charset=utf-8",
+        "looks_html": true,
+        "same_as_home": false
+      }
+    },
+    "assets": {},
+    "app_version_json": {
+      "status": 200,
+      "bytes": 288,
+      "version": 10,
+      "note": "Android 旧包（与 Web 版本号无关，见 R-18-04）"
+    },
+    "error": null,
+    "scenes_js": {
+      "status": 200,
+      "bytes": 2649209,
+      "sha1": "2a5b840b2e0f9f3240cf648008ffe8bf1e53bf59",
+      "sha1_10": "2a5b840b2e",
+      "content_type": "application/javascript",
+      "looks_html": false
+    },
+    "shijing_js": {
+      "status": 200,
+      "bytes": 2292941,
+      "sha1": "712fa5588658e16621300479350784349bd3ba2c",
+      "sha1_10": "712fa55886",
+      "content_type": "application/javascript",
+      "looks_html": false
+    },
+    "yujian_js": {
+      "status": 200,
+      "bytes": 660817,
+      "sha1": "ac55852aa9bd13428ab8743d76da4be1f93b66c8",
+      "sha1_10": "ac55852aa9",
+      "content_type": "application/javascript",
+      "looks_html": false
+    }
+  },
+  "recommendation": {
+    "verify_now": "node scripts/rollback-publish.mjs probe --snapshot <本文件>",
+    "rollback_previous_dry_run": "node scripts/rollback-publish.mjs rollback --snapshot <本文件> --dry-run",
+    "rollback_previous_push": "node scripts/rollback-publish.mjs rollback --snapshot <本文件>"
+  }
+}
