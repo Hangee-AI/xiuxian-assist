@@ -225,7 +225,11 @@ FAIL（7）：
 
 - 本地集成分支 `lingxu/integration`：基线 `b00c2f2`，合入 22 个 `--no-ff` 合并提交 + 3 个合流测试断言适配 + 本报告。
 - 未 push `main`、未 force、未改版本号（`package.json` 仍 `0.4.0`）；token 只经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token；先清 `credential.helper`），脚本已删除，未落盘/未写入 remote URL。
-- 推送 `lingxu/integration` 的结果与最终 `ls-remote` hash 见本报告末尾回填提交。
+- 推送回执：
+  - `git -c credential.helper= push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration` → **`PUSH_RC=0`**，`b00c2f2..f62fcaf lingxu/integration -> lingxu/integration`（非 force）。
+  - 推送后 `ls-remote` 实测：`lingxu/integration = f62fcafba6606db4e1d1b5df04150d030afb7f5c`；`main = 60b7e3abd7e160971e56ede01dc412d49b8c5a16`（未动）。
+  - `.git/config` 无 `credential.helper` 残留；临时 askpass 已删除。
+  - 本段回填的 docs 提交紧随 `f62fcaf` 快进推送，最终 tip 以远端 `ls-remote` 为准。
 
 ---
 
