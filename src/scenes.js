@@ -851,7 +851,7 @@ function hourFloatHtml(des) {
   if (des.mode === 'early3') {
     return `<div class="hg-card">
       <div class="hg-head"><span class="hg-kicker">第一段 · 前三年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
-      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年。</div>
+      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年；丹房陈执事端来的那碗药若喝下，也会记成一笔。</div>
       <div class="hg-acts"><button class="hg-cta" id="hg-cta" type="button">看因果</button><button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
     </div>`;
   }
@@ -9379,7 +9379,7 @@ function panelArchive(tab) {
     <div class="panel-text" style="opacity:.42">设置在山门入场与舆图之间共用，改完即时生效，也存在本机这一份设置里。</div>
     ${diffHtml}
     <div class="bio-sec">说明</div>
-    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿与设置只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
+    <div class="panel-text" style="opacity:.55">网页版 ${LEGAL_CONFIG.version} · 制作：${LEGAL_CONFIG.maker}。没有账号，不采集个人信息，不投广告；命簿、设置与图鉴/成就等记录只写在本机浏览器。想换台机器接着走，用上面「下载 .json」带走这一世，在新机器上「从文件导入」。</div>
     ${legalSettingsHtml()}`;
   return `<style>
       /* 504px 这类窄屏：回山四行结算不挤成一条，标签单列、正文整段换行 */

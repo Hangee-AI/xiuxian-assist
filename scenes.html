@@ -3121,6 +3121,11 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
           white-space: nowrap;
         }
       }
+      /* W6-02：641–1180 宽（768 / 820 / 1100 中屏）下「宗门广场 · 测灵根」与「宗门百宝阁」
+         木牌边缘相交；只把宗门广场上移 16px，桌面与 390 布局不变。 */
+      @media (min-width: 641px) and (max-width: 1180px) {
+        #spots[data-scene="map"] .spot.plaque:nth-child(2) { margin-top: -16px; }
+      }
 
       /* H-04W：H-04C 立绘 / 图标接入（白底头像收成旧纸色，缩略图不抢面板；图标失败露字形占位） */
       img.h04r { image-rendering: auto; background: #efe2c4;
