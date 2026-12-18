@@ -1,0 +1,44 @@
+W7-D2 · 云游斗法点（三区各 1 个）· 交付说明
+
+分支：deliver/W7-D2
+基线：lingxu/integration @ d769fbb（波 1 已合入：D1/D3/D5 保留）
+派单：main @ b348172（DISPATCH_W7_BRILLIANT.md D2 卡面）+ RULINGS_2026-12-18（含 R-18-08）
+代码/报告/证据提交：02fe400fb458479268eac00da3f43e7ee0614557（feat W7-D2）
+
+交付内容：
+  REPORT_W7-D2.md          报告（含热文件顶部标注、规则/时间轴、遮挡上限与降级实测、门禁、证据清单）
+  browser-evidence.json    两视口真实键盘/鼠标实测（3 区/失败重试/降级/遮挡占比/录屏探针）
+  capture.py               可复跑采集脚本（真实 Chromium + 截图 + 录屏 + JSON；无头慢帧用内置 sim 推时间轴）
+  shots/                   1440×900 与 390×844 截图各 10 张
+  videos/                  duel-d2-1440.mp4（59.48s / 5.12MB）、duel-d2-390.mp4（27.84s / 1.11MB）
+  logs/                    门禁与回归日志（node-check-all 491/0、validate、first-hour、endings、chain、build、release、专项）
+  scripts/                 test-yujian-duel.mjs（63/0）
+  diffstat.txt / git-log.txt / SHA256SUMS.txt
+
+仓库内同源：
+  docs/handoff/REPORT_W7-D2.md
+  docs/review/w7/D2/
+  src/yujian/duel.js（新增）
+  src/yujian/main.js · src/yujian/world.js · src/yujian-bridge.js · yujian.html
+  src/scenes.js（热文件，仅 L1-7 标注与 L5729-5755 归来结算合并）
+  scripts/test-yujian-duel.mjs
+
+门禁摘要（代码提交 02fe400fb458479268eac00da3f43e7ee0614557）：
+  node --check：变更文件全过；全仓 tracked JS/MJS 491/491
+  validate-content：ERROR 0 · WARN 2
+  test-first-hour：88 PASS / 0 FAIL / 1 WARN（既有 Ⅲ-7）
+  test-endings：99 PASS / 0 FAIL
+  check-chain：OK
+  build:all：exit 0
+  release:check：全部通过（exit 0）
+  test-yujian：39 PASS / 0 FAIL（未降）
+  test-yujian-duel：63 PASS / 0 FAIL
+  回归：test-duel 199/0、test-alchemy 125/0、test-alchemy-feel 14/0、test-breaking 108/0、
+        test-breaking-cine 135/0、test-actions 75/0、test-fates 87/0、test-save 15/0
+  实测：三区各 3 剑胜/9600ms；未中 0 剑/9600ms 可重试；遮挡上限 30%，实测 1440 最大 10.76%、390 最大 26.35%；
+        reduceMotion/低画质均静态降级且 9600ms 不变（低画质 pixelRatio=0.7、shadow=false）；pageerror 0、404 0、横向溢出 0。
+
+未做/边界：未回退或重写 D1/D3/D5；未改 src/life.js / scenes.html / src/main.js；未改路由/存档 key/版本号；
+           只写 lingxu.yujian.v1（duelSeen 在该键内部）；未推 integration/main、未 force。
+推送状态：待推送（提交后回填）。
+凭据：token 仅经临时 GIT_ASKPASS（Username→x-access-token，Password→token）使用，已清 credential.helper；不写入报告/日志/remote，脚本将清理。
