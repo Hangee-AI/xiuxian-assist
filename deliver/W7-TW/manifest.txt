@@ -1,0 +1,17 @@
+W7-TW 交付清单
+- REPORT_W7-TW.md              报告副本
+- SELFTEST.txt                 自检原始输出节选
+- body-lengths-before.csv      首小时池 659 张改前正文字数（含 >200/>300 标记）
+- body-lengths-after.csv       首小时池 659 张改后正文字数（可见/折叠/总）
+- long-cards-before-after.csv  69 张 >200 长卡逐张改前/改后对照
+- distribution.csv             字数区间分布
+- capture-before-390.json      390×844 代表 12 张改前单屏度量
+- capture-after-390.json       390×844 代表 12 张改后单屏度量
+- all69-capture-after-390.json 390×844 全 69 张改后单屏度量
+证据目录（仓库内）：docs/review/w7/TW/
+  - body-lengths-*.csv / distribution.csv / long-cards-before-after.csv
+  - before/390/*.png（12 张）
+  - after/390/*.png（12 张 + expanded-a2e15_gate_roster.png）
+  - after/390/{capture,all69-capture,expand-check}.json
+  - tools/{measure-lengths.mjs,capture.py}
+  - SELFTEST.txt
