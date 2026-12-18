@@ -197,9 +197,9 @@ PASS 24 / FAIL 0
 
 - 分支：`assistant/W7-E2`（基线 `lingxu/integration@b00c2f2`）
 - 代码+证据提交：`c2f1692`（`feat(W7-E2): out 路线 280 世可达 + 终章页 12 结局留世内容 + 证据`）
-- 报告+交付提交：见下方回填（本提交之后）。
-- 推送：见下方回填（`git -c credential.helper= push origin HEAD:refs/heads/assistant/W7-E2`，token 只经临时 `GIT_ASKPASS`，未落盘/未写入 remote）；`lingxu/integration` 保持 `b00c2f2`，`main` 未动。
-- 备用 bundle：见共享盘 `W7-E2/`（如推送 403 则只走 bundle）。
+- 报告+交付提交：`82ab0f9`（`docs(W7-E2): 报告、交付与自检汇总`）；本段回填为紧随其后的 docs 提交（分支 tip）。
+- 推送：`git -c credential.helper= push origin HEAD:refs/heads/assistant/W7-E2` **成功**（未 force；token 只经临时 `GIT_ASKPASS`，未落盘/未写入 remote）；`ls-remote` 实测：`82ab0f911d9c32dd38a7baf29c5329ba8fd372db refs/heads/assistant/W7-E2`；`lingxu/integration` 仍 `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845`，`main` 仍 `60b7e3abd7e160971e56ede01dc412d49b8c5a16`。
+- 备用 bundle：共享盘 `/trae/shared/agv2_5dbbfa59293aa09707061bb1278d46233fc4af9b/W7-E2/W7-E2.bundle`（分支 tip 的增量，sha256 以共享盘文件实测为准）。
 
 ## 9. 复跑命令
 
