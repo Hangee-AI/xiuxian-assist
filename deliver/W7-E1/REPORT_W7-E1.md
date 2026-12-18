@@ -164,7 +164,7 @@ PASS 60 / FAIL 0
 - 分支：`assistant/W7-E1`（基线 `lingxu/integration@2d1fa4f`）
 - 内容+证据提交：`0b0978aad17afca81e7eb0dd8564525cc98ed527`（`0b0978a`）；报告与 `deliver/W7-E1/` 提交：`104fb4d32479b75f2f09c72fb6a3b2b16fa2bc10`（`104fb4d`）；本段回填为紧随其后的 docs 提交（分支 tip）。
 - 推送：`git -c credential.helper= push origin HEAD:refs/heads/assistant/W7-E1` **成功**（未 force；token 只经临时 `GIT_ASKPASS`，已删除，未落盘/未写入 remote）；`ls-remote` 实测：`104fb4d32479b75f2f09c72fb6a3b2b16fa2bc10 refs/heads/assistant/W7-E1`；`lingxu/integration` 仍 `2d1fa4f`，`main` 仍 `60b7e3a`（本卡未动 `b348172` 之外任何主线文件）。
-- 备用 bundle（共享盘）：`/trae/shared/agv2_e15135d0fa62c74c826e680ef039b5451927c42d/W7-E1/W7-E1.bundle`（基于 `2d1fa4f` 的增量，sha256 `fc05c0758802ba1668ed4d701c7070fd5900f804bc02fa8ae91aeb949cbb4fbb`）。
+- 备用 bundle（共享盘）：`/trae/shared/agv2_e15135d0fa62c74c826e680ef039b5451927c42d/W7-E1/W7-E1.bundle`（基于 `2d1fa4f` 的增量；sha256 以共享盘最终文件实测为准）。
 - 未推 `integration` / `main`，未 force，未改路由/存档 key/版本号，未跑 `build-*` / `vite` / `release-check` / `publish.sh`。
 
 ## 9. 复跑命令
