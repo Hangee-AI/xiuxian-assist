@@ -188,5 +188,6 @@ $ unzip -Z1 deliver/W7-F5/lingxu-1.0-rc-playable.zip | ...  # 见 docs/review/w7
 ## 9. 推送回执
 
 - 交付分支：`deliver/W7-F5`（基于 `lingxu/integration@d769fbb`）
-- 功能提交：待推送后回填
-- 远端核对：待推送后回填（以 `git ls-remote origin refs/heads/deliver/W7-F5` 为准）
+- 功能提交：`de949577058c0bbf87a3feee722f07ca86fe7ddb`（`feat(W7-F5): 1.0-rc 试玩包 + 15 分钟主持脚本 / 观察表 / 回收模板`）
+- 远端核对：`git ls-remote origin refs/heads/deliver/W7-F5` → `de949577058c0bbf87a3feee722f07ca86fe7ddb`（首次推送一致；本报告回执提交随后快进推送）
+- 未 push `integration` / `main`；未 force；凭据只经临时 `GIT_ASKPASS`（Username/Password 仅进程环境变量），未写入 remote URL、`.git/config`、报告或日志。
