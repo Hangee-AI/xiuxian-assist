@@ -1,5 +1,6 @@
 <!doctype html>
 <!-- W7-D5 标注段（碰热文件）：本页只新增破境演出样式段与闪白开关样式；未改路由/存档 key。 -->
+<!-- W7-D6 标注段（碰热文件）：本页只新增面板内后山引导的按钮样式 .hour-tip-acts/.hour-tip-go；未改路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -4314,6 +4315,13 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         min-width: 28px; min-height: 28px; font-size: 16px; line-height: 1; padding: 0; }
       .hour-tip-x:hover { color: #ffe6a8; }
       .hour-tip-t { font-size: 12.5px; line-height: 1.72; color: rgba(240, 232, 216, .92); }
+      /* W7-D6：面板内引导的可选行动按钮（后山引导「去后山」）；纯静态，不动效 */
+      .hour-tip-acts { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+      .hour-tip-go { min-height: 36px; padding: 6px 16px; border-radius: 999px; cursor: pointer;
+        font-family: inherit; font-size: 12px; letter-spacing: .12em; color: #14181f; border: 0;
+        background: linear-gradient(180deg, #f3dcac, #ddba7c); }
+      .hour-tip-go:hover { filter: brightness(1.06); }
+      @media (max-width: 820px) { .hour-tip-go { min-height: 44px; font-size: 12.5px; } }
       /* 首年第一个行动：推荐行动按钮再亮一档，不用找 */
       .dock-act.recommend { animation: hourCtaPulse 2.2s ease-in-out infinite; }
       @keyframes hourCtaPulse {

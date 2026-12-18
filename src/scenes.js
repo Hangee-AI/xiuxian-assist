@@ -16,8 +16,15 @@
  *   - 破境演出改走 src/break-cine.js（调用点不再写死时长）；
  *   - 设置面板新增「破境闪白」开关；
  *   未改破境判定、路由与存档 key。
+ *
+ * W7-D6 标注段（碰热文件）：
+ *   - 16 岁起在宗门广场（测灵根后）挂 1 次后山引导 .hour-tip（可关/可去后山）；
+ *   - 18 岁起在舆图挂 1 次云游提示（沿用 HOUR_TIPS.yujian，14 秒自收）；
+ *   - 「更多」抽屉既有的后山秘境/御剑云游入口保持常驻、不设年龄门槛；
+ *   引导已读状态复用 lingxu.hour.v1 的 done 表，不新增/不改存档 key、不改路由。
  */
 import { ensureSerifFont } from './fonts.js';
+import { BACKHILL_GUIDE, YUJIAN_HINT, backhillGuideDue, yujianHintDue, entryGuideFlags } from './entry-guides.js';
 import { playBreakthroughCine } from './break-cine.js';
 ensureSerifFont();
 import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED } from './spirit.js';
@@ -872,8 +879,11 @@ const HOUR_TIPS = {
     text: '炼丹房「疗伤丹」要 1 株草药，一炉一年：武火成算 86%，文火再加 8% 但品质降一档，失败损料。凑够 2 株可炼「回气丹」。',
   },
   yujian: {
-    key: 'yujian', title: '云游',
-    text: '舆图东边「御剑云游」能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。',
+    key: YUJIAN_HINT.key, title: YUJIAN_HINT.title, text: YUJIAN_HINT.text,
+  },
+  /* W7-D6：只在宗门广场面板内用 hourTipHtml 出现，不进舆情浮层队列。 */
+  backhill: {
+    key: BACKHILL_GUIDE.key, title: BACKHILL_GUIDE.title, text: BACKHILL_GUIDE.text, cta: BACKHILL_GUIDE.cta,
   },
 };
 
@@ -920,9 +930,13 @@ function hourMetCount() {
 function hourTipHtml(key) {
   const tip = HOUR_TIPS[key];
   if (!tip || hourDone(key)) return '';
+  const cta = tip.cta
+    ? `<div class="hour-tip-acts"><button type="button" class="hour-tip-go" data-hour-tip-go="${key}">${tip.cta}</button></div>`
+    : '';
   return `<div class="hour-tip" data-hour-tip="${key}">
     <div class="hour-tip-h"><b>新手指引 · ${tip.title}</b><button type="button" class="hour-tip-x" data-hour-tip-close="${key}" aria-label="关掉这条提示">×</button></div>
     <div class="hour-tip-t">${tip.text}</div>
+    ${cta}
   </div>`;
 }
 
@@ -931,15 +945,29 @@ function syncPanelHourTips() {
   if (!panelRoot || !panelRoot.classList.contains('open')) return;
   panelRoot.querySelectorAll('[data-hour-tip]').forEach((el) => {
     const btn = el.querySelector('[data-hour-tip-close]');
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      sfx('click');
-      hourMarkDone(el.dataset.hourTip);
-      el.remove();
-    });
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        sfx('click');
+        hourMarkDone(el.dataset.hourTip);
+        el.remove();
+      });
+    }
+    const go = el.querySelector('[data-hour-tip-go]');
+    if (go && !go.dataset.bound) {
+      go.dataset.bound = '1';
+      go.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        sfx('click');
+        const key = go.dataset.hourTipGo;
+        hourMarkDone(key);
+        if (key === BACKHILL_GUIDE.key) { closePanel(); openBackhill(true); }
+        else if (key === YUJIAN_HINT.key) { closePanel(); openYujian('guide'); }
+      });
+    }
   });
 }
 function hourFlushPanelTips() {
@@ -979,7 +1007,7 @@ function hourDueFloatTip() {
   if (has('break') && (atCap || l.year >= life.START_YEAR + 4)) return 'break';
   if (has('alchemy') && (l.year >= life.START_YEAR + 1 || (l.bag.herb || 0) >= 1)) return 'alchemy';
   if (has('gift') && (hourMetCount() >= 1 || l.year >= life.START_YEAR + 2)) return 'gift';
-  if (has('yujian') && l.year >= life.START_YEAR + 1) return 'yujian';
+  if (has('yujian') && yujianHintDue({ year: l.year, done: h.done })) return 'yujian';
   return null;
 }
 
@@ -3600,6 +3628,7 @@ function panelGate() {
     const s = state.spirit;
     return `<div class="panel-title">宗门广场 · 测灵根</div>
       <div class="panel-text">石上余温未散，你的根骨已刻在册上。</div>
+      ${backhillGuideDue({ year: l.year, done: readHour().done, hasSpirit: !!(state.spirit && state.spirit.purity) }) ? hourTipHtml(BACKHILL_GUIDE.key) : ''}
       ${spiritCard(s)}
       <div class="panel-text" style="opacity:.7">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
       <div class="panel-text" style="opacity:.62">${gateNextLine()}</div>
@@ -9817,6 +9846,20 @@ window.__hourGuide = {
   markDone: hourMarkDone,
   sync: syncHourGuide,
   refresh: () => { syncHud(); syncHourGuide(); },
+};
+/* W7-D6：给实机验收/回归读两条入口引导的当前状态（只读，不写存档）。 */
+window.__entryGuides = {
+  backhill: BACKHILL_GUIDE,
+  yujian: YUJIAN_HINT,
+  flags: () => entryGuideFlags(readHour().done),
+  due: () => {
+    const l = life.ensure(state);
+    const h = readHour();
+    return {
+      backhill: backhillGuideDue({ year: l.year, done: h.done, hasSpirit: !!(state.spirit && state.spirit.purity) }),
+      yujian: yujianHintDue({ year: l.year, done: h.done }),
+    };
+  },
 };
 
 /* ==================================================================

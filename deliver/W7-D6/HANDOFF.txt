@@ -1,0 +1,19 @@
+W7-D6 · 后山/云游入口前置（deliver/W7-D6）
+
+基线：lingxu/integration @ d769fbb
+依据：main @ b348172 · DISPATCH_W7_BRILLIANT.md D6 卡面 + RULINGS_2026-12-18（含 R-18-08）
+
+改文件（仅这些）：
+- src/entry-guides.js（新增，纯规则/文案）
+- src/scenes.js（热文件：顶部 W7-D6 标注段；16 岁后山引导 / 18 岁云游提示 / __entryGuides）
+- scenes.html（热文件：顶部 W7-D6 标注段；.hour-tip-acts/.hour-tip-go 样式）
+- scripts/test-entry-guides.mjs（新增专项测试，30 断言）
+- docs/handoff/REPORT_W7-D6.md + docs/review/w7/D6/（证据）
+- deliver/W7-D6/（本交付目录：报告副本/截图/录屏/日志/校验和）
+
+不改：路由、存档 key（复用 lingxu.hour.v1 的 done.backhill / done.yujian）、src/life.js、src/data_*.js、src/main.js、index.html、package.json；不新增独立入口页；不碰 D1/D2/D3/D4/D5。
+
+合并：由 lead 合入 lingxu/integration；冲突时两侧保留。
+回滚：删 src/entry-guides.js、scripts/test-entry-guides.mjs；src/scenes.js 删 W7-D6 标注段/引入/HOUR_TIPS.backhill/hour-tip-go 绑定/yujianHintDue 调用/panelGate 引导/__entryGuides；scenes.html 删 W7-D6 注释与 .hour-tip-acts/.hour-tip-go 样式。
+
+自检：node --check / test-entry-guides 30/0 / test-first-hour 88/0/1 / test-endings 99/0 / validate-content 0 ERROR 2 WARN / check-chain exit 0 / test-yujian 39/0 / build:all exit 0 / release:check 38 PASS 0 FAIL；证据见 REPORT_W7-D6.md §4。
