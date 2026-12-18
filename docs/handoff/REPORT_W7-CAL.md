@@ -168,3 +168,10 @@ for s in 1 2 3 4 5 100 999; do node scripts/sim-endings.mjs --runs=40 --seed=$s;
 node scripts/metrics-content.mjs --gate --json=docs/review/w7/CAL/evidence/metrics-gate.json --md=docs/review/w7/CAL/evidence/metrics-gate.md
 ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm run build:all && node scripts/release-check.mjs
 ```
+
+## 8. 推送回执
+
+- 分支：`deliver/W7-CAL`（基线 `lingxu/integration @ 1933538`）
+- 提交：`0629108bf46729bd28511091a78252b6c454d6ed`（`0629108`）
+- 推送：`git -c credential.helper= -c core.askPass=<临时脚本> push origin HEAD:refs/heads/deliver/W7-CAL` 成功（未 force；token 仅经临时 `GIT_ASKPASS`，已删除、未写入仓库/remote）。
+- `git ls-remote origin refs/heads/deliver/W7-CAL` 实测：`0629108bf46729bd28511091a78252b6c454d6ed refs/heads/deliver/W7-CAL`。未 push `integration` / `main`。
