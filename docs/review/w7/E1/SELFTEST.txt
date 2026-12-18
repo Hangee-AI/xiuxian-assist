@@ -1,0 +1,72 @@
+== W7-E1 SELFTEST 2026-12-18T16:34:20Z ==
+baseline: 2d1fa4fec060c0daf404aae9ff39698c41dabf6d
+
+$ node --check src/data_events_ext15.js && node --check src/life.js && node --check scripts/validate-content.mjs
+NODE_CHECK_OK
+
+$ node scripts/validate-content.mjs
+exit=0
+事件 717 · 心事 265 · 账本开头 42 · 回响链 46 · 人物 44
+   [PASS] 717 项 · id 唯一 717 / 标题重复 1 · 错误 0 · 提示 1
+   [PASS] 265 项 · id 唯一 265 · 错误 0 · 提示 0
+   [PASS] 44 项 · PEOPLE_ORDER 27 人 / NPCS 11 人 · 错误 0 · 提示 0
+   [PASS] 46 项 · 开头 42 张 / 回响 46 链 · three-act 37 · legacy-single 4 · branched 5 · 错误 0 · 提示 1
+   [PASS] 42 项 · 模拟 42 条 / 73 个开头选项 · 错误 0 · 提示 0
+   [PASS] 68 项 · ext 开头 34 / ext 链 34 · 错误 0 · 提示 0
+   [PASS] 2302 项 · 扫描 2302 个 fx · 硬上限 {"favor":20,"merit":30,"lingshi":100,"spendLingshi":100,"span":5,"trib":0.1,"intent":10,"wu":5} · 错误 0 · 提示 0
+   [WARN] EVENTS — 标题重复 2 次：「丹房起火」
+   [WARN] LEDGER_RETURNS.med — 第一幕只有 1 个选项挂第二笔（brief 建议 ≥2）
+汇总：ERROR 0 · WARN 2
+
+$ node scripts/test-first-hour.mjs
+exit=0
+
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。
+
+$ node scripts/test-endings.mjs
+exit=0
+PASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null
+
+===== 99 PASS / 0 FAIL =====
+
+$ node scripts/check-chain.mjs
+exit=0
+回山新行 → bond|你自己托你一件事：抄满五卷。 / deed|你从剑狱回来，门在身后合上。这一趟走到了第 2 层，有些东西留在了身上。带回来的是剑意 +1、下一关闭关 +2%、一层的回声。
+OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+
+$ node docs/review/w7/E1/tools/audit-cards.mjs --json=docs/review/w7/E1/cards.json --md=docs/review/w7/E1/cards.md
+cards=30 groups={"山门":6,"剑冢":7,"后山":6,"渡劫":6,"暮年":5} bodyCJK=15506 (500–551) totalCJK=21903 (699–772)
+issues=0 NONE
+PASS 30 / 30 · card checks ALL PASS
+
+$ node docs/review/w7/E1/tools/occurrence.mjs 40 a2e15 --json=docs/review/w7/E1/occurrence-40.json
+RUNS=40 PREFIX=a2e15 totalCards=30
+livesWithAny=40/40 (100.0%) perLife median=8 max=15
+batchCoverage=30/30 (100%) meanCardPct=26.9%
+top: a2e15_gate_ink_pool:18/40(45%) a2e15_sword_splinter:17/40(43%) a2e15_hill_stone_room:16/40(40%) a2e15_sword_bury:16/40(40%) a2e15_trib_crack:16/40(40%) a2e15_gate_frost_bell:14/40(35%) a2e15_gate_step:14/40(35%) a2e15_hill_well:13/40(33%) a2e15_trib_side_bolt:13/40(33%) a2e15_gate_knock:12/40(30%)
+bottom: a2e15_old_papers:9(23%) a2e15_trib_lend_sword:9(23%) a2e15_hill_pool:8(20%) a2e15_sword_name:8(20%) a2e15_trib_half_incense:8(20%) a2e15_gate_porridge:7(18%) a2e15_old_blank_page:6(15%) a2e15_old_sweeper:6(15%) a2e15_old_tea:4(10%) a2e15_old_sword:3(8%)
+cards >=60%: 0/30; >=50%: 0/30; >=15%: 28/30; >=1: 30/30
+
+$ node docs/review/w7/E1/tools/occurrence.mjs 300 a2e15 --json=docs/review/w7/E1/occurrence-300.json
+RUNS=300 PREFIX=a2e15 totalCards=30
+livesWithAny=300/300 (100.0%) perLife median=7 max=15
+batchCoverage=30/30 (100%) meanCardPct=24.1%
+top: a2e15_sword_bury:100/300(33%) a2e15_sword_stone_hand:95/300(32%) a2e15_gate_roster:91/300(30%) a2e15_sword_splinter:91/300(30%) a2e15_gate_frost_bell:87/300(29%) a2e15_hill_stone_room:86/300(29%) a2e15_gate_step:85/300(28%) a2e15_sword_rubbing:85/300(28%) a2e15_gate_ink_pool:83/300(28%) a2e15_hill_pool:78/300(26%)
+bottom: a2e15_hill_lantern:67(22%) a2e15_trib_crack:64(21%) a2e15_trib_rain_pool:63(21%) a2e15_trib_side_bolt:61(20%) a2e15_gate_knock:59(20%) a2e15_old_sweeper:50(17%) a2e15_old_blank_page:49(16%) a2e15_old_tea:49(16%) a2e15_old_sword:47(16%) a2e15_old_papers:44(15%)
+cards >=60%: 0/30; >=50%: 0/30; >=15%: 29/30; >=1: 30/30
+
+$ node scripts/sim-events.mjs 40
+exit=0
+一生 80 年平均 0.80 次/年，共 64.0 次
+样本（每世次数）: 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
+事件种类 3，最多：w_pick×1600 o_pick×480 goal_pick×480
+
+$ python3 docs/review/w7/E1/tools/shoot_cards.py --url http://127.0.0.1:8765/scenes.html --ids /tmp/w7e1-ids.json --out docs/review/w7/E1
+PASS 60 / FAIL 0
+1440: pageErrors=0 cg404=30 extraHttpErrors=5
+390: pageErrors=0 cg404=30 extraHttpErrors=5
+
+注：仓库自带 scripts/audit-gated-cards.mjs 状态固定 l.year=30，渡劫/暮年 11 张按年龄窗本就晚于 30 岁（19/30 PASS），非卡面失败；按各自年龄窗的条件自检见上 audit-cards.mjs 30/30。
