@@ -1,0 +1,1143 @@
+{
+  "capturedAt": "2026-12-19 02:49:58",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "01-dock",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          640,
+          667
+        ],
+        "panelCoveragePct": 32.9,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "340",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年 点选"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 407.6,
+        "handRevealMs": 380.1,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          640,
+          427
+        ],
+        "panelCoveragePct": 21.1,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "180",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 407.6,
+        "handRevealMs": 380.1,
+        "confirmSwapToReadyMs": 324.0,
+        "confirmRevealMs": 289.7,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": [
+          {
+            "name": "d4ConfirmIn",
+            "duration": 180,
+            "delay": 0,
+            "playState": "finished"
+          }
+        ]
+      },
+      "degradedExpected": false,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "02-hand-confirm",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          640,
+          667
+        ],
+        "panelCoveragePct": 32.9,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "340",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年 点选"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 448.0,
+        "handRevealMs": 430.5,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          640,
+          427
+        ],
+        "panelCoveragePct": 21.1,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "180",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 448.0,
+        "handRevealMs": 430.5,
+        "confirmSwapToReadyMs": 306.5,
+        "confirmRevealMs": 273.1,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": [
+          {
+            "name": "d4ConfirmIn",
+            "duration": 180,
+            "delay": 0,
+            "playState": "finished"
+          }
+        ]
+      },
+      "degradedExpected": false,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "execute": {
+        "yearBefore": 22,
+        "yearAfter": 23,
+        "delta": 1,
+        "panelClosed": true,
+        "yearResultShown": false,
+        "eventCardShown": true
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "03-high-realm",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          640,
+          667
+        ],
+        "panelCoveragePct": 32.9,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "340",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +6~18 或 药 +3/悟 +3 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 3 年 · 寿元 -3 年 点选",
+          "二 修炼 静修 · 闭关打坐 关起门来，把这一年坐成道行。 · 3 种做法 收益 悟 +3 · 17% 得残章 风险 不伤身、不致死；只是少一年 耗时 耗 3 年 · 寿元 -3 年 点选",
+          "三 探后山 探秘境 · 后山采药 险处才有真东西：后山采药、剑冢练剑、秘境探门。 · 3 种做法 收益 药 +3~6 风险 检定 成算 92% · 败：药 +3 · 受伤 · 再折 6 年 耗时 耗 3 年 · 寿元 -3 年 点选"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "修炼",
+          "探后山"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 473.9,
+        "handRevealMs": 451.4,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          640,
+          427
+        ],
+        "panelCoveragePct": 21.1,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "180",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -3 年（第 60 年 → 第 63 年；余寿 263 → 260）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -3 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 473.9,
+        "handRevealMs": 451.4,
+        "confirmSwapToReadyMs": 300.9,
+        "confirmRevealMs": 260.7,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": [
+          {
+            "name": "d4ConfirmIn",
+            "duration": 180,
+            "delay": 0,
+            "playState": "finished"
+          }
+        ]
+      },
+      "degradedExpected": false,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "04-action-confirm",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high"
+      },
+      "metrics": {
+        "panelRect": [
+          640,
+          375
+        ],
+        "panelCoveragePct": 18.5,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "180",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 30 年 → 第 31 年；余寿 50 → 49）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "修炼"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": null,
+        "handRevealMs": null,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": 275.9,
+        "cardAnims": null,
+        "confirmAnims": [
+          {
+            "name": "d4ConfirmIn",
+            "duration": 180,
+            "delay": 0,
+            "playState": "finished"
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "05-reduced",
+      "settings": {
+        "reduceMotion": true,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          640,
+          667
+        ],
+        "panelCoveragePct": 32.9,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年 点选"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 19.1,
+        "handRevealMs": 0.7,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          640,
+          427
+        ],
+        "panelCoveragePct": 21.1,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 19.1,
+        "handRevealMs": 0.7,
+        "confirmSwapToReadyMs": 28.8,
+        "confirmRevealMs": 0.1,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": []
+      },
+      "degradedExpected": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "06-low-quality",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "low"
+      },
+      "hand": {
+        "panelRect": [
+          640,
+          667
+        ],
+        "panelCoveragePct": 32.9,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年 点选",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年 点选"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 22.0,
+        "handRevealMs": 0.9,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          640,
+          427
+        ],
+        "panelCoveragePct": 21.1,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 22.0,
+        "handRevealMs": 0.9,
+        "confirmSwapToReadyMs": 32.3,
+        "confirmRevealMs": 0.0,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": []
+      },
+      "degradedExpected": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "01-hand-confirm",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          367,
+          641
+        ],
+        "panelCoveragePct": 71.4,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "340",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 396.7,
+        "handRevealMs": 381.1,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          367,
+          523
+        ],
+        "panelCoveragePct": 58.3,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "0",
+        "readyMsAttr": "180",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 396.7,
+        "handRevealMs": 381.1,
+        "confirmSwapToReadyMs": 208.9,
+        "confirmRevealMs": 196.2,
+        "cardAnims": [
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 0,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 60,
+              "playState": "finished"
+            }
+          ],
+          [
+            {
+              "name": "d4CardIn",
+              "duration": 220,
+              "delay": 120,
+              "playState": "finished"
+            }
+          ]
+        ],
+        "confirmAnims": [
+          {
+            "name": "d4ConfirmIn",
+            "duration": 180,
+            "delay": 0,
+            "playState": "finished"
+          }
+        ]
+      },
+      "degradedExpected": false,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "execute": {
+        "yearBefore": 22,
+        "yearAfter": 23,
+        "delta": 1,
+        "panelClosed": true,
+        "yearResultShown": false,
+        "eventCardShown": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "02-reduced",
+      "settings": {
+        "reduceMotion": true,
+        "quality": "high"
+      },
+      "hand": {
+        "panelRect": [
+          367,
+          641
+        ],
+        "panelCoveragePct": 71.4,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 15.9,
+        "handRevealMs": 0.0,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          367,
+          523
+        ],
+        "panelCoveragePct": 58.3,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 15.9,
+        "handRevealMs": 0.0,
+        "confirmSwapToReadyMs": 10.9,
+        "confirmRevealMs": 0.0,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": []
+      },
+      "degradedExpected": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "03-low-quality",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "low"
+      },
+      "hand": {
+        "panelRect": [
+          367,
+          641
+        ],
+        "panelCoveragePct": 71.4,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "hand",
+        "cards": 3,
+        "cardsText": [
+          "一 历练 游历 · 四处走走 · 见闻 推荐 走出山门，路上自有机缘。 · 3 种做法 收益 灵石 +2~6 或 药 +1/悟 +1 · 触发路上事件 风险 路活少给；不伤身、不致死 耗时 耗 1 年 · 寿元 -1 年",
+          "二 休养 休养 · 养伤调息 这一年什么也不争，把身子和心养回来。 · 3 种做法 收益 气血回半 · 养好一处旧伤（有伤时） · 悟 +1 风险 无伤身之险；只是少一年 耗时 耗 1 年 · 寿元 -1 年",
+          "三 访友 访友 · 去访一个人 山门里的人都认得你，走一趟，关系就近一点。 · 3 种做法 收益 亲疏 +2 · 有牵挂时优先去看他 风险 无人可访时只带回一点小东西 耗时 耗 1 年 · 寿元 -1 年"
+        ],
+        "title": "今年怎么过",
+        "confirmVisible": false,
+        "lossTexts": [],
+        "buttons": [],
+        "tagTexts": [
+          "历练",
+          "休养",
+          "访友"
+        ],
+        "miniLabels": [
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时",
+          "收益",
+          "风险",
+          "耗时"
+        ],
+        "handOpenToReadyMs": 15.8,
+        "handRevealMs": 0.2,
+        "confirmSwapToReadyMs": null,
+        "confirmRevealMs": null,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": null
+      },
+      "confirm": {
+        "panelRect": [
+          367,
+          523
+        ],
+        "panelCoveragePct": 58.3,
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "overflowX": false,
+        "degradedAttr": "1",
+        "readyMsAttr": "0",
+        "mode": "confirm",
+        "cards": 0,
+        "cardsText": [],
+        "title": "这一年会失去什么",
+        "confirmVisible": true,
+        "lossTexts": [
+          "寿元 -1 年（第 22 年 → 第 23 年；余寿 58 → 57）",
+          "光阴 这一年只做这一件事，别的行动都要往后推"
+        ],
+        "buttons": [
+          "再想想 · 返回三张卡",
+          "换一种做法",
+          "就这一年，去做（寿元 -1 年）"
+        ],
+        "tagTexts": [
+          "历练"
+        ],
+        "miniLabels": [],
+        "handOpenToReadyMs": 15.8,
+        "handRevealMs": 0.2,
+        "confirmSwapToReadyMs": 12.3,
+        "confirmRevealMs": 0.1,
+        "cardAnims": [
+          [],
+          [],
+          []
+        ],
+        "confirmAnims": []
+      },
+      "degradedExpected": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "videos": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "videos/1440-annual-cards-flow.mp4",
+      "steps": [
+        {
+          "yearAfter": 23
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "file": "videos/390-annual-cards-flow.mp4",
+      "steps": [
+        {
+          "yearAfter": 23
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ]
+}
