@@ -1,0 +1,250 @@
+{
+ "baseline-before-fix-60s.json": {
+  "milestones": [
+   {
+    "t": 2.7,
+    "kind": "milestone",
+    "name": "firstcard",
+    "state": {
+     "year": 16,
+     "span": 80,
+     "realm": 0,
+     "dao": null,
+     "merit": 0,
+     "ledger": 0,
+     "ledgerIds": [],
+     "chron": 0,
+     "echoAt": 0,
+     "seen": 0,
+     "origin": null,
+     "spirit": null,
+     "fate": null,
+     "way": null,
+     "dead": false,
+     "hp": null
+    }
+   },
+   {
+    "t": 32.2,
+    "kind": "milestone",
+    "name": "firstledger",
+    "state": {
+     "year": 27,
+     "span": 84,
+     "realm": 0,
+     "dao": null,
+     "merit": 15,
+     "ledger": 1,
+     "ledgerIds": [
+      "lg_lend_shen"
+     ],
+     "chron": 28,
+     "echoAt": 0,
+     "seen": 8,
+     "origin": "mountain",
+     "spirit": "fire",
+     "fate": "fuyuan",
+     "way": "sword",
+     "dead": false,
+     "hp": null
+    },
+    "panel": "已录 路上 六块灵石 沈三在广场边等你，鞋上全是泥。他张了几次嘴，才说：山下家里出了事，想借六块灵石。他说三年，最多六年，一定还。沈三鞋帮裂了口，里面塞着干草，手指在衣角上蹭了半天。道旁有人收摊，木轮碾过石板，他往旁边让了半步，又把右手缩回袖里，一直没抬头。广场边的石阶上落着一层细灰，他靴尖在灰里蹭出一道印。远处丹房的钟敲了一声，他抬头看了你一眼，等你答话。 1 借他六块 记一笔账 · 灵石 −6"
+   }
+  ],
+  "end": {
+   "t": 60.3,
+   "kind": "end",
+   "state": {
+    "year": 52,
+    "span": 84,
+    "realm": 0,
+    "dao": null,
+    "merit": 52,
+    "ledger": 1,
+    "ledgerIds": [
+     "lg_lend_shen"
+    ],
+    "chron": 59,
+    "echoAt": 0,
+    "seen": 19,
+    "origin": "mountain",
+    "spirit": "fire",
+    "fate": "fuyuan",
+    "way": "sword",
+    "dead": false,
+    "hp": null
+   },
+   "errs": [],
+   "bad": [
+    [
+     404,
+     "http://127.0.0.1:4201/assets/video/intro-a-poster.jpg"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/video/intro-a-poster.jpg"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/cg/s01_gate.webp?v=14"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/c_07.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/c_07.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/a_05.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/a_05.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/a_05.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/a_05.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4201/assets/npc/a_05.png"
+    ]
+   ],
+   "actions": 111
+  }
+ },
+ "baseline-before-fix-180s.json": {
+  "milestones": [
+   {
+    "t": 2.9,
+    "kind": "milestone",
+    "name": "firstcard",
+    "state": {
+     "year": 16,
+     "span": 80,
+     "realm": 0,
+     "merit": 0,
+     "wu": 0,
+     "karma": 0,
+     "dao": 0,
+     "ledger": 0,
+     "ledgerIds": [],
+     "chron": 0,
+     "echoAt": 0,
+     "seen": 0,
+     "origin": null,
+     "spirit": null,
+     "fate": null,
+     "way": null,
+     "dead": false,
+     "hp": null
+    }
+   },
+   {
+    "t": 36.1,
+    "kind": "milestone",
+    "name": "firstledger",
+    "state": {
+     "year": 30,
+     "span": 84,
+     "realm": 0,
+     "merit": 17,
+     "wu": 11,
+     "karma": 0,
+     "dao": 61,
+     "ledger": 1,
+     "ledgerIds": [
+      "lg_lend_shen"
+     ],
+     "chron": 32,
+     "echoAt": 0,
+     "seen": 9,
+     "origin": "mountain",
+     "spirit": "earth",
+     "fate": "fuyuan",
+     "way": "sword",
+     "dead": false,
+     "hp": null
+    },
+    "panel": "已录 路上 六块灵石 沈三在广场边等你，鞋上全是泥。他张了几次嘴，才说：山下家里出了事，想借六块灵石。他说三年，最多六年，一定还。沈三鞋帮裂了口，里面塞着干草，手指在衣角上蹭了半天。道旁有人收摊，木轮碾过石板，他往旁边让了半步，又把右手缩回袖里，一直没抬头。广场边的石阶上落着一层细灰，他靴尖在灰里蹭出一道印。远处丹房的钟敲了一声，他抬头看了你一眼，等你答话。 1 借他六块 记一笔账 · 灵石 −6"
+   }
+  ],
+  "end": {
+   "t": 180.2,
+   "kind": "end",
+   "state": {
+    "year": 47,
+    "span": 84,
+    "realm": 0,
+    "merit": 51,
+    "wu": 17,
+    "karma": 2,
+    "dao": 112,
+    "ledger": 1,
+    "ledgerIds": [
+     "lg_lend_shen_2"
+    ],
+    "chron": 52,
+    "echoAt": 0,
+    "seen": 16,
+    "origin": "mountain",
+    "spirit": "earth",
+    "fate": "fuyuan",
+    "way": "sword",
+    "dead": false,
+    "hp": null
+   },
+   "errs": [],
+   "bad": [
+    [
+     404,
+     "http://127.0.0.1:4202/assets/video/intro-a-poster.jpg"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/video/intro-a-poster.jpg"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/cg/s01_gate.webp?v=14"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/e_01.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/e_01.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/c_08.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/c_08.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/c_08.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/c_08.png"
+    ],
+    [
+     404,
+     "http://127.0.0.1:4202/assets/npc/c_08.png"
+    ]
+   ],
+   "actions": 93
+  }
+ }
+}

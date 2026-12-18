@@ -1,0 +1,3538 @@
+[
+ {
+  "t": 0.0,
+  "kind": "start"
+ },
+ {
+  "t": 1.1,
+  "kind": "action",
+  "name": "pick_gender",
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 1.4,
+  "kind": "action",
+  "name": "fill_name",
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 1.8,
+  "kind": "action",
+  "name": "start_run",
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 2.7,
+  "kind": "milestone",
+  "name": "firstcard",
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 2.8,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card sig",
+   "kicker": "出身 · 进门",
+   "title": "你从哪儿来",
+   "opts": [
+    "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家",
+    "2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户",
+    "3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香",
+    "4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿"
+   ]
+  },
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 3.1,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 16,
+   "span": 80,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 0,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": null,
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 3.4,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 1,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 4.2,
+  "kind": "action",
+  "name": "confirm_fate",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 1,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 5.3,
+  "kind": "action",
+  "name": "confirm_fate",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 1,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 6.3,
+  "kind": "action",
+  "name": "confirm_fate",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 1,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": null,
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 6.7,
+  "kind": "action",
+  "name": "firstrun_next",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 2,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 8.6,
+  "kind": "action",
+  "name": "roll_spirit",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 0,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 2,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": null,
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 9.0,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 3,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 9.4,
+  "kind": "action",
+  "name": "hg_cta",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 3,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 9.7,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card sig",
+   "kicker": "第一幕 · 山门之外",
+   "title": "山门只收三个人",
+   "opts": [
+    "1 跪下，求一个名字（一年） 寿元 −1 年 · 悟 +1",
+    "2 站着不动"
+   ]
+  },
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 3,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 10.2,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 16,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 3,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 10.6,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 17,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 5,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 11.3,
+  "kind": "action",
+  "name": "hg_cta",
+  "state": {
+   "year": 17,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 5,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 11.7,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 17,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 5,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 12.1,
+  "kind": "action",
+  "name": "dock_travel",
+  "state": {
+   "year": 17,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 5,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 12.4,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 17,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 5,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 12.9,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card sig",
+   "kicker": "此生所求 · 立愿",
+   "title": "你这辈子，想求什么",
+   "opts": [
+    "1 结丹 · 求一个长生",
+    "2 报仇 · 求一个了断 剑意 +1",
+    "3 护山 · 求一个守住 道行 +4",
+    "4 寻人 · 求一个重逢 悟 +1",
+    "5 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 7,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 13.5,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 7,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 13.9,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 8,
+   "echoAt": 0,
+   "seen": 0,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 14.7,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "檐下躲雨",
+   "opts": [
+    "1 帮她把担子挪进来 药 ×2",
+    "2 站着看雨 悟 +1",
+    "3 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 8,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 14.7,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 8,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 15.1,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 9,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 15.8,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 9,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 16.9,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 9,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 17.9,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 9,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 18.3,
+  "kind": "action",
+  "name": "cd_close",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 10,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 18.7,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card sig",
+   "kicker": "修行路线 · 择路",
+   "title": "你要往哪边用力",
+   "opts": [
+    "1 剑修 · 把命交给剑 剑意 +2 · 闭关 +20% · 择定剑修",
+    "2 丹修 · 以炉火换命 闭关 +50% · 药 ×2 · 择定丹修",
+    "3 符修 · 把命押在纸上 渡劫 +2% · 符 ×1 · 择定符修",
+    "4 体修 · 把身子练成器 寿元 +2 年 · 择定体修",
+    "5 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 10,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 18.7,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 10,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": null,
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 19.1,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 11,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 19.8,
+  "kind": "action",
+  "name": "hg_ok",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 11,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 20.2,
+  "kind": "action",
+  "name": "dock_travel",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 11,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 20.6,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 18,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 11,
+   "echoAt": 0,
+   "seen": 1,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 21.0,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "修行路线 · 剑修 · 卷刃",
+   "title": "卷刃",
+   "opts": [
+    "1 磨一夜，把豁口留着（−1 年） 寿元 −1 年 · 悟 +1",
+    "2 拿去问守剑人（−1 年） 寿元 −1 年 · 道行 +6",
+    "3 把剑还回去，只记下剑形 道行 +4 · 灵石 +6"
+   ]
+  },
+  "state": {
+   "year": 19,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 12,
+   "echoAt": 0,
+   "seen": 2,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 21.0,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 19,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 12,
+   "echoAt": 0,
+   "seen": 2,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 21.3,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 20,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 13,
+   "echoAt": 0,
+   "seen": 2,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 22.1,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "雨里的老修士",
+   "opts": [
+    "1 陪他站到雨停（−1 年） 寿元 −1 年 · 悟 +1",
+    "2 把伞留给他 道行 +2",
+    "3 请他回洞府喝口热的（−1 年） 寿元 −1 年 · 道行 +2 · 悟 +1",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 20,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 13,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 22.1,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 20,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 13,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 22.5,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 21,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 14,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 23.3,
+  "kind": "action",
+  "name": "hg_ok",
+  "state": {
+   "year": 21,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 14,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 23.6,
+  "kind": "action",
+  "name": "dock_travel",
+  "state": {
+   "year": 21,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 14,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 24.0,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 21,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 14,
+   "echoAt": 0,
+   "seen": 3,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 24.4,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "修行路线 · 剑修 · 鞘中沙",
+   "title": "剑鞘里的沙",
+   "opts": [
+    "1 顺着沙找上去（−1 年） 寿元 −1 年 · 悟 +1",
+    "2 把沙送进丹房（−1 年） 寿元 −1 年 · 道行 +4 · 灵石 +6",
+    "3 倒掉，不再想 道行 +5 · 悟 +1",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 22,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 15,
+   "echoAt": 0,
+   "seen": 4,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 24.4,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 22,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 15,
+   "echoAt": 0,
+   "seen": 4,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 24.8,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 16,
+   "echoAt": 0,
+   "seen": 4,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 25.5,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "山道上的符",
+   "opts": [
+    "1 换一张（−3 药） 药 −3 · 符 ×1",
+    "2 不换",
+    "3 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 16,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 25.5,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 16,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 25.9,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 17,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 26.7,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 17,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 27.1,
+  "kind": "action",
+  "name": "hg_ok",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 17,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 27.4,
+  "kind": "action",
+  "name": "dock_travel",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 17,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 27.8,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 23,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 17,
+   "echoAt": 0,
+   "seen": 5,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 28.3,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "修行路线 · 剑修 · 门前",
+   "title": "门在雾里",
+   "opts": [
+    "1 说来还一剑（−1 年） 寿元 −1 年 · 悟 +1",
+    "2 说只是来看看（−1 年） 寿元 −1 年 · 道行 +8 · 灵石 +4",
+    "3 不说话，把剑横在膝上 道行 +4 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 24,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 19,
+   "echoAt": 0,
+   "seen": 6,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 28.3,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 24,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 19,
+   "echoAt": 0,
+   "seen": 6,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 28.7,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 25,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 22,
+   "echoAt": 0,
+   "seen": 6,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 29.5,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "赌一把刀",
+   "opts": [
+    "1 赌（一年） 寿元 −1 年 · 悟 +1",
+    "2 不赌，问他刀从哪来 悟 +1",
+    "3 不押兽皮，押一把（检定） 检定 成算 85% · 败：折 1 年 · 灵石 −3",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 25,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 22,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 29.5,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 25,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 22,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 29.9,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 26,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 26,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 30.7,
+  "kind": "action",
+  "name": "hg_ok",
+  "state": {
+   "year": 26,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 26,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 31.0,
+  "kind": "action",
+  "name": "dock_travel",
+  "state": {
+   "year": 26,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 26,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 31.4,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 26,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 26,
+   "echoAt": 0,
+   "seen": 7,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 31.8,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card sig",
+   "kicker": "路上",
+   "title": "六块灵石",
+   "opts": [
+    "1 借他六块 记一笔账 · 灵石 −6",
+    "2 把手里的都给他 记一笔账 · 灵石 −15 · 沈三 亲疏 +4",
+    "3 说手头也紧 沈三 亲疏 −6",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 27,
+   "echoAt": 0,
+   "seen": 8,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 31.8,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 0,
+   "ledgerIds": [],
+   "chron": 27,
+   "echoAt": 0,
+   "seen": 8,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 32.2,
+  "kind": "milestone",
+  "name": "firstledger",
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 28,
+   "echoAt": 0,
+   "seen": 8,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  },
+  "panel": "已录 路上 六块灵石 沈三在广场边等你，鞋上全是泥。他张了几次嘴，才说：山下家里出了事，想借六块灵石。他说三年，最多六年，一定还。沈三鞋帮裂了口，里面塞着干草，手指在衣角上蹭了半天。道旁有人收摊，木轮碾过石板，他往旁边让了半步，又把右手缩回袖里，一直没抬头。广场边的石阶上落着一层细灰，他靴尖在灰里蹭出一道印。远处丹房的钟敲了一声，他抬头看了你一眼，等你答话。 1 借他六块 记一笔账 · 灵石 −6"
+ },
+ {
+  "t": 32.2,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 28,
+   "echoAt": 0,
+   "seen": 8,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 32.9,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "第二幕 · 山道",
+   "title": "翻了的板车",
+   "opts": [
+    "1 帮他把车扶起来（−1 年） 寿元 −1 年 · 道行 +6",
+    "2 下沟帮他捡谷子（−1 年） 寿元 −1 年 · 道行 +4 · 灵石 +2",
+    "3 搭把手就赶路 道行 +2",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 28,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 32.9,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 27,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 15,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 28,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 33.3,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 28,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 30,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 34.0,
+  "kind": "action",
+  "name": "hg_ok",
+  "state": {
+   "year": 28,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 30,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 34.4,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 28,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 30,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 34.8,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 28,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 30,
+   "echoAt": 0,
+   "seen": 9,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 35.1,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "借年",
+   "opts": [
+    "1 借（−10 年） 寿元 −10 年 · 业 +1 · 玉 ×1",
+    "2 不借",
+    "3 只借他三年，赌他真还（检定） 检定 成算 54% · 败：折 6 年 · 心魔 +1",
+    "4 分一份福（亲疏 +6 · 道行 +2） 命格 · 福缘深厚 · 道行 +2 · 沈三 亲疏 +6"
+   ]
+  },
+  "state": {
+   "year": 29,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 31,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 35.2,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 29,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 31,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 35.5,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 35,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 36.3,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 35,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 37.3,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 35,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 38.4,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 21,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 35,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 38.8,
+  "kind": "action",
+  "name": "cd_close",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 36,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 39.2,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 36,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 39.5,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 36,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 39.9,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 39,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 36,
+   "echoAt": 0,
+   "seen": 10,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 40.3,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "第四幕 · 散账册",
+   "title": "最后一页划掉的名字",
+   "opts": [
+    "1 照旧数把钱补上（灵石 −3） 道行 +3 · 灵石 −3 · 红姑 亲疏 +5",
+    "2 把那一页撕下来带走（−1 年） 寿元 −1 年",
+    "3 让她连册子一起锁回柜里 悟 +1",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 40,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 38,
+   "echoAt": 0,
+   "seen": 11,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 40.3,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 40,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 26,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 38,
+   "echoAt": 0,
+   "seen": 11,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 40.7,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 40,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 29,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 39,
+   "echoAt": 0,
+   "seen": 11,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 41.4,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 40,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 29,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 39,
+   "echoAt": 0,
+   "seen": 11,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 41.8,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 40,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 29,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 39,
+   "echoAt": 0,
+   "seen": 11,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 42.2,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "第四幕 · 后山雾林",
+   "title": "没名字的石灯",
+   "opts": [
+    "1 把石灯记进百册（−1 年） 寿元 −1 年 · 道行 +2",
+    "2 倒掉灯罩里的雨水（灵石 −1） 灵石 −1 · 符 ×1",
+    "3 把香灰拨开看看 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 41,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 29,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 41,
+   "echoAt": 0,
+   "seen": 12,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 42.2,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 41,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 29,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 41,
+   "echoAt": 0,
+   "seen": 12,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 42.6,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 42,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 31,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 42,
+   "echoAt": 0,
+   "seen": 12,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 43.3,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 42,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 31,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 42,
+   "echoAt": 0,
+   "seen": 12,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 43.7,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 42,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 31,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 42,
+   "echoAt": 0,
+   "seen": 12,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 44.1,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "山门 · 执事房",
+   "title": "名册上那道墨",
+   "opts": [
+    "1 替他作保三年（−1 年） 寿元 −1 年 · 道行 +3",
+    "2 按规矩，送他下山",
+    "3 拿两块灵石打点（灵石 −2） 灵石 −2",
+    "4 分一份福（亲疏 +6 · 道行 +2） 命格 · 福缘深厚 · 道行 +2 · 沈三 亲疏 +6"
+   ]
+  },
+  "state": {
+   "year": 43,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 31,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 43,
+   "echoAt": 0,
+   "seen": 13,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 44.1,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 43,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 31,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 43,
+   "echoAt": 0,
+   "seen": 13,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 44.5,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 44,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 44,
+   "echoAt": 0,
+   "seen": 13,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 45.2,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 44,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 44,
+   "echoAt": 0,
+   "seen": 13,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 45.6,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 44,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 44,
+   "echoAt": 0,
+   "seen": 13,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 46.0,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "卖符人回来了",
+   "opts": [
+    "1 把符给他看 符 ×2 · mai 亲疏 +8 · 苏娘 交情 +1",
+    "2 说丢了",
+    "3 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 45,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 46.0,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 45,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 46.4,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 46,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 47.1,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 46,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 47.5,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 46,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 47.9,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 45,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 46,
+   "echoAt": 0,
+   "seen": 14,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 48.2,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "第二幕 · 江雾",
+   "title": "雾里的缆绳",
+   "opts": [
+    "1 在岸边敲锣（−1 年） 寿元 −1 年 · 道行 +6",
+    "2 跟着等（−1 年） 寿元 −1 年 · 道行 +2 · 悟 +1",
+    "3 上船试试 道行 +1 · 业 +1",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 46,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 47,
+   "echoAt": 0,
+   "seen": 15,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 48.3,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 46,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 34,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 47,
+   "echoAt": 0,
+   "seen": 15,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 48.6,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 47,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 49,
+   "echoAt": 0,
+   "seen": 15,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 49.4,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 47,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 49,
+   "echoAt": 0,
+   "seen": 15,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 49.7,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 47,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 49,
+   "echoAt": 0,
+   "seen": 15,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 50.1,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "后山 · 废井",
+   "title": "井里敲了三下",
+   "opts": [
+    "1 系绳下井（−1 年） 寿元 −1 年 · 悟 +1",
+    "2 往井里扔块石头",
+    "3 搬磨盘盖住井口 道行 +2",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 48,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 50,
+   "echoAt": 0,
+   "seen": 16,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 50.2,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 48,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 50,
+   "echoAt": 0,
+   "seen": 16,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 50.6,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 49,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 52,
+   "echoAt": 0,
+   "seen": 16,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 51.3,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 49,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 52,
+   "echoAt": 0,
+   "seen": 16,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 51.7,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 49,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 52,
+   "echoAt": 0,
+   "seen": 16,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 52.1,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "第五幕 · 交灯",
+   "title": "最后一勺油",
+   "opts": [
+    "1 把最后一点滴完，交勺 道行 +4",
+    "2 连勺一起给他，说再来看看（−1 年） 寿元 −1 年 · 道行 +3",
+    "3 不交，说再添一年 道行 +1",
+    "4 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 53,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 52.1,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 40,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 53,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 52.4,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 44,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 54,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 53.2,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 44,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 54,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 54.3,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 44,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 54,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 55.3,
+  "kind": "action",
+  "name": "cd_act",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 44,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 54,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 55.7,
+  "kind": "action",
+  "name": "cd_close",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 55,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 56.1,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 55,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 56.5,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 50,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 55,
+   "echoAt": 0,
+   "seen": 17,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 56.9,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "路上",
+   "title": "梦见自己死了",
+   "opts": [
+    "1 醒来记下 悟 +1",
+    "2 接着睡",
+    "3 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚 · 寿元 −1 年 · 灵石 +12 · 悟 +1"
+   ]
+  },
+  "state": {
+   "year": 51,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 56,
+   "echoAt": 0,
+   "seen": 18,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 56.9,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 51,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 56,
+   "echoAt": 0,
+   "seen": 18,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 57.3,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 51,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 57,
+   "echoAt": 0,
+   "seen": 18,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 58.0,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 51,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 57,
+   "echoAt": 0,
+   "seen": 18,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 58.4,
+  "kind": "action",
+  "name": "annual_opt",
+  "state": {
+   "year": 51,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 57,
+   "echoAt": 0,
+   "seen": 18,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 58.8,
+  "kind": "card",
+  "info": {
+   "cls": "panel ev-panel ev-enter lx-card",
+   "kicker": "游历 · 渡口",
+   "title": "船家涨价",
+   "opts": [
+    "1 照付（灵石 −3） 道行 +2",
+    "2 跟他讲价（−1 年） 寿元 −1 年 · 道行 +1 · 悟 +1",
+    "3 绕远走陆路（−1 年） 寿元 −1 年 · 道行 +3"
+   ]
+  },
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 58,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 58.8,
+  "kind": "action",
+  "name": "pick_ev",
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 50,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 58,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 59.2,
+  "kind": "action",
+  "name": "ev_next",
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 52,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 59,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 59.9,
+  "kind": "action",
+  "name": "close_panel",
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 52,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 59,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 60.3,
+  "kind": "action",
+  "name": "dock_seclude",
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 52,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 59,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  }
+ },
+ {
+  "t": 60.3,
+  "kind": "end",
+  "state": {
+   "year": 52,
+   "span": 84,
+   "realm": 0,
+   "dao": null,
+   "merit": 52,
+   "ledger": 1,
+   "ledgerIds": [
+    "lg_lend_shen"
+   ],
+   "chron": 59,
+   "echoAt": 0,
+   "seen": 19,
+   "origin": "mountain",
+   "spirit": "fire",
+   "fate": "fuyuan",
+   "way": "sword",
+   "dead": false,
+   "hp": null
+  },
+  "errs": [],
+  "bad": [
+   [
+    404,
+    "http://127.0.0.1:4201/assets/video/intro-a-poster.jpg"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/video/intro-a-poster.jpg"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/cg/s01_gate.webp?v=14"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/c_07.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/c_07.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/a_05.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/a_05.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/a_05.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/a_05.png"
+   ],
+   [
+    404,
+    "http://127.0.0.1:4201/assets/npc/a_05.png"
+   ]
+  ],
+  "actions": 111
+ }
+]

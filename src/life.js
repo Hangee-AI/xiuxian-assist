@@ -5701,6 +5701,15 @@ export function drawEvent(state, sceneId, force = false) {
   //      例：陈执事四十一岁调去后山，之后任何写着他名字的卡都不再出现。
   const clean = (e) => !namesGone(l, e);
 
+  // 0.005a) 首账兜底：进山门后最迟 21 岁前给一次开链机会（W7-F6）。
+  //        单抽卡/年时，18–20 岁的 wx_ 择路链卡会把 0.01b 的必见首账挤到
+  //        27–30 岁；这里在切片池之前补一道 21 岁的兜底，18–20 岁仍按原顺序
+  //        （立愿/择路/第一笔账），不改变双抽卡模拟里的既有节奏。
+  if (l.year >= 21 && !wayPickDue(state) && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
+    const firstOpen = ledgerOpenerFor(state, sceneId);
+    if (firstOpen) return firstOpen;
+  }
+
   // 0.005) 切片内容优先：择路链 / 剑狱因果链到期后，不能永远排在主线后面。
   //        主线几乎年年有话（50 世实测：三条新链 0 次），这里每次只放一张，
   //        顺序是「刚回山的剑狱后事 → 择路链」；不加条件、不改任何现有卡。
@@ -5784,6 +5793,32 @@ export function drawEvent(state, sceneId, force = false) {
   if (l.year >= 18 && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
     const firstOpen = ledgerOpenerFor(state, sceneId);
     if (firstOpen) return firstOpen;
+  }
+
+  // 0.01c) 旧事回望 / 世界回声：到期后再等两年仍被主线/章节挤掉，就给独立卡位。
+  //        W7-F6：A-16 P1-6 实测旧事回望、世界回声在整世都可能 0 次；这里只保
+  //        「已到期 + 宽限两年」的那一拍。主线、章节、命里人、愿、账本仍先走；
+  //        十八岁前的出身/立愿/择路与第一笔账也先走（本段排在其后）。
+  {
+    const anyLedgerDue = (l.ledger || []).some((e) => l.year >= e.due && e.shown !== l.year);
+    const lastOld = Number(l.echoAt) || 18;
+    if (!anyLedgerDue && l.year >= lastOld + ECHO_GAP + 2) {
+      const oldDue = echoCardFor(state, { due: true });
+      if (oldDue) {
+        l.evCount += 1;
+        l.lastEv = l.year;
+        return oldDue;
+      }
+    }
+    const worldDueAt = l.pathEchoAt ? Number(l.pathEchoAt) + PATH_ECHO_GAP + 2 : 32;
+    if (!anyLedgerDue && l.year >= worldDueAt) {
+      const worldDue = worldEchoFor(state, { due: true });
+      if (worldDue) {
+        l.evCount += 1;
+        l.lastEv = l.year;
+        return worldDue;
+      }
+    }
   }
 
   // 0.02) 命里人：二十二岁以后认一个人。不是每一年都问，认一次就够；
@@ -13091,6 +13126,20 @@ export function nextStep(state) {
   // 它们以前横在所有指引前面，玩家只要没进过藏经阁，
   // 底栏几千年都是「去藏经阁学一门手艺」，破境和渡劫那句永远轮不到。
   if (!state.spirit) return go('去广场测灵根', '灵根定了，路才有数', { panel: 'gate' });
+
+  // 3.1 灵根已测、愿未立：先过完这几年，十八岁去广场立愿。
+  //     W7-F6：原先这里直接落到 4.5「去炼丹房学一门手艺」，与测灵根页、
+  //     HUD 入门「立下这一世的愿」三处指向互相打架（A-16 P1-4）。
+  if (!l.run || !l.run.key) {
+    const ready = l.year >= 18;
+    return go(
+      ready ? '去广场立愿' : '等十八岁立愿',
+      ready
+        ? '下一张卡就会问你（结丹 / 报仇 / 护山 / 寻人）'
+        : '结丹 / 报仇 / 护山 / 寻人 · 想先备药可去迷雾森林采药',
+      { scene: 'map' }
+    );
+  }
 
   // 3.6 门后：化神不是到顶，是站到了门口。把通关条件写在指引里，最后一条路
   if (realmIndex(state) >= RANKS.length - 1) {
