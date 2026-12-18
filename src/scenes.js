@@ -624,17 +624,61 @@ function writeGuide(g) {
    底栏与入门不再把新玩家支去藏经阁拜师，学手艺统一由 life.nextStep → 炼丹房。 */
 
 function guideWayDue() {
-  // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「满二十岁补择路卡」的规则保底。
-  const l = life.ensure(state);
-  return !l.way && l.year >= 20;
+  // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「年岁推进后补择路卡」的规则保底。
+  // 口径统一在 life.wayPickDue()：十八岁后、还没择路。
+  return life.wayPickDue(state);
 }
-function guideWayCard(after) {
+
+/* 择路兜底唯一入口（W6-06F）：
+   - 不再只挂在沙漏 loop 上；年度行动 / 折年 / 挂机 / 面板 / 引导跳过都走这里；
+   - 正在开卡、面板、斗法、开场、命格层时不抢（不打断正在进行的卡）；
+   - 同一时间只弹一张（wayCardOpen），玩家已择路立即放行。 */
+let wayCardOpen = false;
+let wayGateTimer = 0;
+
+function guideWayCard(after, onCancel) {
+  if (wayCardOpen) return;
+  wayCardOpen = true;
   showEventCard(life.WAY_PICK, () => {
+    wayCardOpen = false;
     save();
     syncHud();
     if (life.isDead(state)) { showDeath(); return; }
     if (typeof after === 'function') after();
+  }, () => {
+    wayCardOpen = false;
+    if (typeof onCancel === 'function') onCancel();
   });
+}
+
+function settleWayDue(after) {
+  if (wayCardOpen || life.isDead(state) || !guideWayDue()) {
+    if (typeof after === 'function') after();
+    return;
+  }
+  guideWayCard(after);
+}
+
+function wayUiBusy() {
+  if (panelRoot.classList.contains('open')) return true;
+  if (cardDuelOpen() || battleActive() || fogBusy) return true;
+  if (document.body.classList.contains('first-run') || document.body.classList.contains('opening')) return true;
+  const fateEl = document.getElementById('fate-pick');
+  if (fateEl && !fateEl.hidden) return true;
+  const actEl = document.getElementById('act-card');
+  if (actEl && !actEl.hidden) return true;
+  if (document.querySelector('.moment')) return true;
+  return false;
+}
+
+function scheduleWayDue() {
+  if (wayGateTimer || wayCardOpen) return;
+  wayGateTimer = setTimeout(() => {
+    wayGateTimer = 0;
+    if (wayCardOpen || life.isDead(state) || !guideWayDue()) return;
+    if (wayUiBusy()) return;
+    settleWayDue();
+  }, 0);
 }
 
 function guideSteps() {
@@ -1603,6 +1647,7 @@ function syncHud() {
   updateLifeGoalBar();
   maybeShowActCard();
   syncHourGuide();
+  scheduleWayDue();
 }
 
 /* 舆图底栏：你现在是什么境界、还剩几年、渡劫前还差哪几件、下一步去哪 */
@@ -1742,6 +1787,7 @@ function showYearChoice(done) {
         showYearResult(life.ensure(state).year, titles[b.dataset.y] || '这一年', r.lines);
       }
       if (done) done();
+      scheduleWayDue();
     });
   });
 }
@@ -1880,6 +1926,7 @@ function resolveAnnualOption(actionId, optionId) {
   const showFeedback = () => {
     showYearResult(year, title, lines);
     dslNudge();
+    scheduleWayDue();
   };
   const afterAction = () => {
     if (!res.duel) return showFeedback();
@@ -2158,6 +2205,7 @@ function doYear() {
   showSideBeat('map', () => {
     toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
     dslNudge();
+    scheduleWayDue();
   });
 }
 
@@ -3133,6 +3181,9 @@ function closePanel() {
   updateLifeGoalBar();
   maybeShowActCard();
   syncHourGuide();
+  // 面板里花掉年头后（闭关 / 抄经 / 走错路 / 渡劫三问…），收起面板时补上择路兜底；
+  // Esc 撤销卡片的这一下不追着弹（cancel 非空）。
+  if (!cancel) scheduleWayDue();
   // 嵌在全景页里：面板收起后，把覆盖层也交还给父页（等收起动画走完再报）
   if (EMBED) setTimeout(() => { if (!panelRoot.classList.contains('open')) notifyEmbedClose(); }, 260);
 }
@@ -7534,12 +7585,15 @@ function showEventCard(card, done, onCancel) {
               closePanel();
               if (life.isDead(state)) return showDeath();
               done && done();
+              scheduleWayDue();
             });
             return;
           }
           closePanel();
           if (life.isDead(state)) return showDeath();
           done && done();
+          // 选项里折了年（spend）也走同一道择路兜底：卡收完、当前流程走完再补，不打断正在读的卡。
+          scheduleWayDue();
         };
         if (cardEl) {
           cardEl.classList.add('lx-card-out');
@@ -8349,16 +8403,12 @@ function loop(ts) {
         showEventCard(ev, () => {
           save();
           syncHud();
-          // K-13 / A-12 P0-2：主线排在择路之前，择路能拖到 58 岁。
-          // 引导没被跳过、人已满 20 岁还没择路时，看完这一年的卡先补一张择路卡；
-          // 原卡照常结算，不丢内容，也不改 life.js 的抽卡顺序。
-          if (ev.id !== 'w_pick' && guideWayDue()) guideWayCard(finishYear);
-          else finishYear();
+          if (life.isDead(state)) return showDeath();
+          // 看完这一年的卡再补择路；原卡照常结算，不丢内容。
+          settleWayDue(finishYear);
         });
-      } else if (guideWayDue()) {
-        guideWayCard(finishYear);
       } else {
-        finishYear();
+        settleWayDue(finishYear);
       }
     }
   }
