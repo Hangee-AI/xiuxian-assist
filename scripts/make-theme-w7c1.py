@@ -6,25 +6,24 @@
   - 结构：2 小节引子 → A 主题 → A' 变奏 → B 展开 → A'' 回落（主题动机 + 回落）
   - 音色：古琴式拨弦（加法合成）、箫（气声正弦）、远钟（非谐分音）、低音气垫、远混响
   - 所有音尾/混响/长音垫均按 72 s 环形写入（wrap-around），循环点首尾同相连续
-  - 输出 public/assets/voice/bgm/theme-title-01.ogg，44.1 kHz / 立体声 / Vorbis q5（~104 kbps），≤1.2 MB
+  - 输出 public/assets/voice/bgm/theme-title-01.ogg，44.1 kHz / 立体声 / Vorbis q5，≤1.2 MB
 
 复跑：
   python3 scripts/make-theme-w7c1.py
-（依赖：Python 3 + numpy；编码用系统 ffmpeg/libmp3lame。两者均不随游戏运行时分发。）
+（依赖：Python 3 + numpy；编码用系统 ffmpeg/libvorbis。两者均不随游戏运行时分发。）
+合成器/响度/编码共用 scripts/lingxu_synth.py（与 W7-C2 四首场景 BGM 同一套流程）。
 """
 import os
-import re
-import shutil
 import sys
-import subprocess
-import tempfile
-import wave
 
 import numpy as np
 
-SR = 44100
-BPM = 60.0
-BEAT = 60.0 / BPM
+import lingxu_synth as synth
+from lingxu_synth import (
+    BEAT, NOTE, SR, add_wrap, bell, circular_convolve, circular_noise_band,
+    encode_track, make_reverb_ir, note_events, pad_chord, pluck, stereo_add, xiao,
+)
+
 BARS = 18
 DUR = BARS * 4 * BEAT          # 72.0 s
 L = int(round(SR * DUR))       # 3,175,200 samples
@@ -32,168 +31,8 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'voice',
 TARGET_LUFS = -18.0
 MAX_TRUE_PEAK_DB = -1.0
 
-# D 宫五声：D E F# A B
-NOTE = {
-    'D2': 73.4162, 'A2': 110.0000, 'B2': 123.4708,
-    'D3': 146.8324, 'E3': 164.8138, 'F#3': 184.9972, 'A3': 220.0000, 'B3': 246.9417,
-    'D4': 293.6648, 'E4': 329.6276, 'F#4': 369.9944, 'A4': 440.0000, 'B4': 493.8833,
-    'D5': 587.3295, 'E5': 659.2551, 'F#5': 739.9888, 'A5': 880.0000,
-}
-
-rng = np.random.default_rng(20261218)
-
-
-def add_wrap(buf, sig, start_sec, gain=1.0):
-    """把 sig 环形叠加到 buf（模 L），保证循环点连续。"""
-    n = len(sig)
-    if n <= 0:
-        return
-    s = int(round(start_sec * SR)) % L
-    sig = sig * gain
-    first = min(n, L - s)
-    buf[s:s + first] += sig[:first]
-    pos = first
-    while pos < n:                 # 极长音尾绕回开头
-        take = min(n - pos, L)
-        buf[:take] += sig[pos:pos + take]
-        pos += take
-
-
-def pan_gains(pan):
-    """pan ∈ [-1, 1]；线性声像，保留中置能量。"""
-    p = float(np.clip(pan, -1, 1))
-    return (1.0 - 0.55 * max(0.0, p), 1.0 + 0.55 * min(0.0, p))
-
-
-def stereo_add(Lb, Rb, sig, start_sec, gain=1.0, pan=0.0):
-    gl, gr = pan_gains(pan)
-    add_wrap(Lb, sig, start_sec, gain * gl)
-    add_wrap(Rb, sig, start_sec, gain * gr)
-
-
-def pluck(freq, dur, vel=1.0, bright=1.0):
-    """古琴式拨弦：加法合成 + 极短拨片噪声，高次泛音更快衰减。"""
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    out = np.zeros(n)
-    base_tau = 2.55 * (220.0 / max(freq, 55.0)) ** 0.22
-    for k in range(1, 13):
-        fk = freq * k * (1.0 + 0.00038 * k * k)
-        if fk > 9500:
-            break
-        amp = (1.0 / (k ** 1.16)) * (0.92 + 0.08 * rng.random())
-        if k > 4:
-            amp *= bright
-        tau = base_tau / (1.0 + 0.42 * (k - 1))
-        phase = rng.uniform(0, 2 * np.pi)
-        out += amp * np.sin(2 * np.pi * fk * t + phase) * np.exp(-t / tau)
-    # 拨片起音：4ms 起音 + 短噪声
-    atk = 0.004
-    env = np.clip(t / atk, 0, 1) * np.exp(-t / (base_tau * 1.05))
-    out *= env
-    click_n = min(n, int(SR * 0.018))
-    if click_n > 0:
-        click = rng.standard_normal(click_n) * np.exp(-np.arange(click_n) / (SR * 0.0035))
-        out[:click_n] += click * 0.08 * bright
-    # 轻共鸣低通（一去高频刺）
-    out = np.fft.irfft(np.fft.rfft(out) / np.sqrt(1.0 + (np.fft.rfftfreq(n, 1 / SR) / 3900.0) ** 4), n)
-    fade = min(n, int(SR * 0.05))
-    out[-fade:] *= np.linspace(1, 0, fade)
-    peak = np.max(np.abs(out)) + 1e-12
-    return out / peak * vel
-
-
-def xiao(freq, dur, vel=1.0, breath=0.16):
-    """箫：基音+弱泛音+气声，延迟进入的轻颤音。"""
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    vib_onset = 0.28
-    vib_env = np.clip((t - vib_onset) / 0.45, 0, 1)
-    vib = 1.0 + 0.0032 * vib_env * np.sin(2 * np.pi * 4.7 * t + rng.uniform(0, 2 * np.pi))
-    scoop = 1.0 - 0.012 * np.exp(-t / 0.06)          # 起音轻滑入
-    f = freq * vib * scoop
-    phase = 2 * np.pi * np.cumsum(f) / SR
-    tone = np.sin(phase) + 0.16 * np.sin(2 * phase + 0.4) + 0.065 * np.sin(3 * phase + 0.9)
-    # 气声：带通噪声随包络走
-    noise = rng.standard_normal(n)
-    X = np.fft.rfft(noise)
-    fr = np.fft.rfftfreq(n, 1 / SR)
-    band = np.exp(-0.5 * ((np.log(np.maximum(fr, 1.0)) - np.log(max(900.0, freq * 3.2))) / 0.55) ** 2)
-    air = np.fft.irfft(X * band, n)
-    air = air / (np.max(np.abs(air)) + 1e-12)
-    atk = np.clip(t / 0.12, 0, 1)
-    rel = np.clip((dur - t) / 0.28, 0, 1)
-    env = atk * rel * (0.85 + 0.15 * np.sin(2 * np.pi * 0.23 * t + 0.6) ** 2)
-    out = (tone + air * breath) * env
-    peak = np.max(np.abs(out)) + 1e-12
-    return out / peak * vel
-
-
-def bell(freq, dur, vel=1.0):
-    """远钟：非谐分音，慢起音、长尾。"""
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    ratios = [1.0, 2.0, 2.76, 3.74, 5.42, 6.8]
-    amps = [1.0, 0.42, 0.26, 0.16, 0.09, 0.05]
-    taus = [4.6, 3.9, 2.9, 2.1, 1.5, 1.0]
-    out = np.zeros(n)
-    for r, a, tau in zip(ratios, amps, taus):
-        out += a * np.sin(2 * np.pi * freq * r * t + rng.uniform(0, 2 * np.pi)) * np.exp(-t / tau)
-    out *= np.clip(t / 0.018, 0, 1)
-    out = np.fft.irfft(np.fft.rfft(out) / np.sqrt(1.0 + (np.fft.rfftfreq(n, 1 / SR) / 2200.0) ** 4), n)
-    fade = min(n, int(SR * 0.35))
-    out[-fade:] *= np.linspace(1, 0, fade)
-    peak = np.max(np.abs(out)) + 1e-12
-    return out / peak * vel
-
-
-def pad_chord(notes, dur, vel=1.0):
-    """暖低音垫：正弦+弱 2/3 次泛音，慢起慢收。"""
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    out = np.zeros(n)
-    for i, freq in enumerate(notes):
-        ph = rng.uniform(0, 2 * np.pi)
-        det = 1.0 + (i - len(notes) / 2) * 0.0007
-        w = 2 * np.pi * freq * det * t + ph
-        out += np.sin(w) + 0.22 * np.sin(2 * w + 0.3) + 0.07 * np.sin(3 * w + 0.8)
-    atk = np.clip(t / 1.6, 0, 1)
-    rel = np.clip((dur - t) / 2.0, 0, 1)
-    env = np.sin(0.5 * np.pi * atk) ** 1.5 * np.sin(0.5 * np.pi * rel) ** 1.5
-    out *= env / max(1, len(notes))
-    return out * vel
-
-
-def circular_noise_band(n, lo, hi, seed):
-    r = np.random.default_rng(seed)
-    x = r.standard_normal(n)
-    X = np.fft.rfft(x)
-    fr = np.fft.rfftfreq(n, 1 / SR)
-    mask = np.exp(-0.5 * ((np.log(np.maximum(fr, 1.0)) - np.log(np.sqrt(lo * hi))) / (0.5 * np.log(hi / lo))) ** 2)
-    y = np.fft.irfft(X * mask, n)
-    return y / (np.max(np.abs(y)) + 1e-12)
-
-
-def circular_convolve(x, ir):
-    n = len(x)
-    return np.fft.irfft(np.fft.rfft(x) * np.fft.rfft(ir, n), n)
-
-
-def make_reverb_ir(seconds, decay, seed, cutoff):
-    n = int(SR * seconds)
-    r = np.random.default_rng(seed)
-    t = np.arange(n) / SR
-    ir = r.standard_normal(n) * np.exp(-t / decay)
-    X = np.fft.rfft(ir)
-    fr = np.fft.rfftfreq(n, 1 / SR)
-    ir = np.fft.irfft(X / np.sqrt(1.0 + (fr / cutoff) ** 4), n)
-    ir[:int(SR * 0.012)] *= 0.2           # 预延迟（弱）
-    ir /= np.sqrt(np.sum(ir ** 2)) + 1e-12
-    return ir
-
-
-def note_events(section_start, events):
-    return [(section_start + b * BEAT, n, d, v) for b, n, d, v in events]
+synth.seed(20261218)
+rng = synth.rng
 
 
 # 主题 A（4 小节 = 16 拍，8–24 s）
@@ -329,77 +168,22 @@ wetR = circular_convolve(Rdry, irR)
 Lmix = Ldry * 0.80 + wetL * 0.36
 Rmix = Rdry * 0.80 + wetR * 0.36
 
-# ── 7. 环形总线处理：30Hz 高通 + 峰值归一（−1.2 dBFS）──
-for ch in (Lmix, Rmix):
-    X = np.fft.rfft(ch)
-    fr = np.fft.rfftfreq(L, 1 / SR)
-    hp = fr / np.sqrt(fr ** 2 + 28.0 ** 2)
-    ch[:] = np.fft.irfft(X * hp, L)
-peak = max(np.max(np.abs(Lmix)), np.max(np.abs(Rmix))) + 1e-12
-target_peak = 10 ** (-1.2 / 20)       # ≈ 0.87096
-g = target_peak / peak
-Lmix *= g
-Rmix *= g
-
-# 轻柔软限幅（只碰极小概率峰值，不改循环周期）
-Lmix = np.tanh(Lmix * 1.02) / 1.02
-Rmix = np.tanh(Rmix * 1.02) / 1.02
-peak = max(np.max(np.abs(Lmix)), np.max(np.abs(Rmix)))
-if peak > 0:
-    Lmix *= target_peak / peak * 0.999
-    Rmix *= target_peak / peak * 0.999
-
-def write_wav(path, l, r):
-    pcm = np.clip(np.stack([l, r], axis=1), -1.0, 1.0)
-    pcm16 = (pcm * 32767.0).round().astype(np.int16)
-    with wave.open(path, 'wb') as f:
-        f.setnchannels(2)
-        f.setsampwidth(2)
-        f.setframerate(SR)
-        f.writeframes(pcm16.tobytes())
-
-
-def measure_ebur128(path):
-    r = subprocess.run(
-        ['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-filter_complex', 'ebur128=peak=true', '-f', 'null', '-'],
-        capture_output=True, text=True, check=True,
-    )
-    txt = r.stderr
-    m_i = re.findall(r'I:\s*(-?\d+(?:\.\d+)?)\s*LUFS', txt)
-    m_p = re.findall(r'Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS', txt)
-    return float(m_i[-1]), float(m_p[-1])
-
+# ── 7. 环形总线处理：30Hz 高通 + 峰值归一（−1.2 dBFS）+ 轻软限幅 ──
+Lmix, Rmix = synth.master_to_target(Lmix, Rmix)
 
 out_abs = os.path.abspath(OUT)
-os.makedirs(os.path.dirname(out_abs), exist_ok=True)
-with tempfile.TemporaryDirectory(prefix='lx-theme-') as td:
-    wav_path = os.path.join(td, 'theme.wav')
-    write_wav(wav_path, Lmix, Rmix)
-    lufs0, tp0 = measure_ebur128(wav_path)
-    gain_db = TARGET_LUFS - lufs0
-    if tp0 + gain_db > MAX_TRUE_PEAK_DB:
-        gain_db = MAX_TRUE_PEAK_DB - tp0
-    g2 = 10 ** (gain_db / 20.0)
-    Lmix *= g2
-    Rmix *= g2
-    write_wav(wav_path, Lmix, Rmix)
-    lufs1, tp1 = measure_ebur128(wav_path)
-    wav_out = None
-    if '--wav' in sys.argv:
-        wav_out = sys.argv[sys.argv.index('--wav') + 1]
-        os.makedirs(os.path.dirname(os.path.abspath(wav_out)), exist_ok=True)
-        shutil.copyfile(wav_path, wav_out)
-    cmd = [
-        'ffmpeg', '-y', '-loglevel', 'error', '-i', wav_path,
-        '-fflags', '+bitexact',
-        '-map_metadata', '-1',
-        '-metadata', 'title=灵墟 · 入墟',
-        '-metadata', 'artist=灵墟项目组',
-        '-metadata', 'comment=W7-C1 original procedural theme, 72s seamless loop, D gong pentatonic',
-        '-codec:a', 'libvorbis', '-q:a', '5', '-ar', '44100', '-ac', '2', '-flags:a', '+bitexact',
-        out_abs,
-    ]
-    subprocess.run(cmd, check=True)
+wav_out = None
+if '--wav' in sys.argv:
+    wav_out = sys.argv[sys.argv.index('--wav') + 1]
+lufs1, tp1 = encode_track(
+    Lmix, Rmix, out_abs,
+    {
+        'title': '灵墟 · 入墟',
+        'artist': '灵墟项目组',
+        'comment': 'W7-C1 original procedural theme, 72s seamless loop, D gong pentatonic',
+    },
+    wav_save=wav_out, target_lufs=TARGET_LUFS, max_true_peak_db=MAX_TRUE_PEAK_DB,
+)
 
 size = os.path.getsize(out_abs)
 print(f'wrote {out_abs}')

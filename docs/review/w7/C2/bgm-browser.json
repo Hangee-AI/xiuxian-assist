@@ -1,0 +1,750 @@
+{
+  "generated_at": "2026-12-18T17:23:16+0800",
+  "browser": "chromium (headless, playwright)",
+  "desktop": {
+    "tracks": {
+      "gate": {
+        "state": {
+          "running": true,
+          "mode": "peace",
+          "ending": false,
+          "scene": "gate",
+          "track": "gate",
+          "targetTrack": "gate",
+          "pick": "random",
+          "url": "./assets/voice/bgm/bgm-gate-01.ogg",
+          "loaded": true,
+          "duration": 100,
+          "loop": true,
+          "loopStart": 2.195057,
+          "loopEnd": 98.195057,
+          "loopDuration": 96,
+          "currentTime": 1.559,
+          "contextState": "running",
+          "level": 0.595,
+          "masterGain": 0.595,
+          "activeGain": 1,
+          "rms": 0.0759,
+          "peak": 0.16,
+          "errors": [],
+          "history": [
+            {
+              "at": 1797585787423,
+              "event": "play",
+              "track": "gate",
+              "pos": 0
+            }
+          ],
+          "voices": [
+            {
+              "name": "gate",
+              "gain": 1,
+              "pos": 1.6
+            }
+          ],
+          "synthFallback": false
+        },
+        "advanced_s": 1.219
+      },
+      "main": {
+        "state": {
+          "running": true,
+          "mode": "peace",
+          "ending": false,
+          "scene": "main",
+          "track": "main",
+          "targetTrack": "main",
+          "pick": "random",
+          "url": "./assets/voice/bgm/bgm-main-01.ogg",
+          "loaded": true,
+          "duration": 108,
+          "loop": true,
+          "loopStart": 2.211995,
+          "loopEnd": 106.211995,
+          "loopDuration": 104,
+          "currentTime": 1.219,
+          "contextState": "running",
+          "level": 0.595,
+          "masterGain": 0.595,
+          "activeGain": 1,
+          "rms": 0.0508,
+          "peak": 0.1155,
+          "errors": [],
+          "history": [
+            {
+              "at": 1797585787423,
+              "event": "play",
+              "track": "gate",
+              "pos": 0
+            },
+            {
+              "at": 1797585789175,
+              "event": "play",
+              "track": "main",
+              "pos": 0
+            }
+          ],
+          "voices": [
+            {
+              "name": "main",
+              "gain": 1,
+              "pos": 1.2
+            }
+          ],
+          "synthFallback": false
+        },
+        "advanced_s": 1.21
+      },
+      "backhill": {
+        "state": {
+          "running": true,
+          "mode": "peace",
+          "ending": false,
+          "scene": "backhill",
+          "track": "backhill",
+          "targetTrack": "backhill",
+          "pick": "random",
+          "url": "./assets/voice/bgm/bgm-backhill-01.ogg",
+          "loaded": true,
+          "duration": 104,
+          "loop": true,
+          "loopStart": 2.332177,
+          "loopEnd": 102.332177,
+          "loopDuration": 100,
+          "currentTime": 1.222,
+          "contextState": "running",
+          "level": 0.595,
+          "masterGain": 0.595,
+          "activeGain": 1,
+          "rms": 0.0604,
+          "peak": 0.1315,
+          "errors": [],
+          "history": [
+            {
+              "at": 1797585787423,
+              "event": "play",
+              "track": "gate",
+              "pos": 0
+            },
+            {
+              "at": 1797585789175,
+              "event": "play",
+              "track": "main",
+              "pos": 0
+            },
+            {
+              "at": 1797585790577,
+              "event": "play",
+              "track": "backhill",
+              "pos": 0
+            }
+          ],
+          "voices": [
+            {
+              "name": "backhill",
+              "gain": 1,
+              "pos": 1.2
+            }
+          ],
+          "synthFallback": false
+        },
+        "advanced_s": 1.222
+      },
+      "tribulation": {
+        "state": {
+          "running": true,
+          "mode": "peace",
+          "ending": false,
+          "scene": "tribulation",
+          "track": "tribulation",
+          "targetTrack": "tribulation",
+          "pick": "random",
+          "url": "./assets/voice/bgm/bgm-tribulation-01.ogg",
+          "loaded": true,
+          "duration": 116,
+          "loop": true,
+          "loopStart": 2.052041,
+          "loopEnd": 114.052041,
+          "loopDuration": 112,
+          "currentTime": 1.21,
+          "contextState": "running",
+          "level": 0.595,
+          "masterGain": 0.595,
+          "activeGain": 1,
+          "rms": 0.0417,
+          "peak": 0.0996,
+          "errors": [],
+          "history": [
+            {
+              "at": 1797585787423,
+              "event": "play",
+              "track": "gate",
+              "pos": 0
+            },
+            {
+              "at": 1797585789175,
+              "event": "play",
+              "track": "main",
+              "pos": 0
+            },
+            {
+              "at": 1797585790577,
+              "event": "play",
+              "track": "backhill",
+              "pos": 0
+            },
+            {
+              "at": 1797585792030,
+              "event": "play",
+              "track": "tribulation",
+              "pos": 0
+            }
+          ],
+          "voices": [
+            {
+              "name": "tribulation",
+              "gain": 1,
+              "pos": 1.2
+            }
+          ],
+          "synthFallback": false
+        },
+        "advanced_s": 1.21
+      }
+    },
+    "errors": [],
+    "audio_responses": [
+      {
+        "url": "http://127.0.0.1:40015/assets/voice/bgm/bgm-gate-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:40015/assets/voice/bgm/bgm-main-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:40015/assets/voice/bgm/bgm-backhill-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:40015/assets/voice/bgm/bgm-tribulation-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      }
+    ],
+    "initial": {
+      "running": true,
+      "mode": "peace",
+      "ending": false,
+      "scene": "gate",
+      "track": "gate",
+      "targetTrack": "gate",
+      "pick": "random",
+      "url": "./assets/voice/bgm/bgm-gate-01.ogg",
+      "loaded": true,
+      "duration": 100,
+      "loop": true,
+      "loopStart": 2.195057,
+      "loopEnd": 98.195057,
+      "loopDuration": 96,
+      "currentTime": 0.34,
+      "contextState": "running",
+      "level": 0.595,
+      "masterGain": 0.595,
+      "activeGain": 0.34,
+      "rms": 0.0044,
+      "peak": 0.0137,
+      "errors": [],
+      "history": [
+        {
+          "at": 1797585787423,
+          "event": "play",
+          "track": "gate",
+          "pos": 0
+        }
+      ],
+      "voices": [
+        {
+          "name": "gate",
+          "gain": 0.34,
+          "pos": 0.3
+        }
+      ],
+      "synthFallback": false
+    },
+    "checks": {
+      "gate_loaded_duration": true,
+      "gate_loop_region_matches": true,
+      "gate_loop_flag": true,
+      "gate_audible": true,
+      "gate_advances": true,
+      "gate_no_error": true,
+      "main_loaded_duration": true,
+      "main_loop_region_matches": true,
+      "main_loop_flag": true,
+      "main_audible": true,
+      "main_advances": true,
+      "main_no_error": true,
+      "backhill_loaded_duration": true,
+      "backhill_loop_region_matches": true,
+      "backhill_loop_flag": true,
+      "backhill_audible": true,
+      "backhill_advances": true,
+      "backhill_no_error": true,
+      "tribulation_loaded_duration": true,
+      "tribulation_loop_region_matches": true,
+      "tribulation_loop_flag": true,
+      "tribulation_audible": true,
+      "tribulation_advances": true,
+      "tribulation_no_error": true,
+      "scene_switch_to_main": true,
+      "no_voice_pileup": true,
+      "ending_uses_tribulation": true,
+      "bgm_off_silences": true,
+      "bgm_on_resumes": true,
+      "mute_silences": true,
+      "unmute_resumes": true,
+      "audio_http_200": true,
+      "no_console_errors": true
+    },
+    "pass": true,
+    "states": {
+      "bgm_off": {
+        "running": true,
+        "mode": "peace",
+        "ending": false,
+        "scene": "main",
+        "track": "main",
+        "targetTrack": "main",
+        "pick": "random",
+        "url": "./assets/voice/bgm/bgm-main-01.ogg",
+        "loaded": true,
+        "duration": 108,
+        "loop": true,
+        "loopStart": 2.211995,
+        "loopEnd": 106.211995,
+        "loopDuration": 104,
+        "currentTime": 0.311,
+        "contextState": "running",
+        "level": 0,
+        "masterGain": 0,
+        "activeGain": 0.311,
+        "rms": 0,
+        "peak": 0,
+        "errors": [],
+        "history": [
+          {
+            "at": 1797585787423,
+            "event": "play",
+            "track": "gate",
+            "pos": 0
+          },
+          {
+            "at": 1797585789175,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585790577,
+            "event": "play",
+            "track": "backhill",
+            "pos": 0
+          },
+          {
+            "at": 1797585792030,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585793250,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585794268,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585794271,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          }
+        ],
+        "voices": [
+          {
+            "name": "main",
+            "gain": 0.311,
+            "pos": 0.3
+          },
+          {
+            "name": "main",
+            "gain": 0.612,
+            "pos": 1.3
+          },
+          {
+            "name": "tribulation",
+            "gain": 0,
+            "pos": 0.3
+          }
+        ],
+        "synthFallback": false
+      },
+      "bgm_on": {
+        "running": true,
+        "mode": "peace",
+        "ending": false,
+        "scene": "main",
+        "track": "main",
+        "targetTrack": "main",
+        "pick": "random",
+        "url": "./assets/voice/bgm/bgm-main-01.ogg",
+        "loaded": true,
+        "duration": 108,
+        "loop": true,
+        "loopStart": 2.211995,
+        "loopEnd": 106.211995,
+        "loopDuration": 104,
+        "currentTime": 0.47,
+        "contextState": "running",
+        "level": 0.595,
+        "masterGain": 0.475,
+        "activeGain": 0.751,
+        "rms": 0.0187,
+        "peak": 0.0587,
+        "errors": [],
+        "history": [
+          {
+            "at": 1797585787423,
+            "event": "play",
+            "track": "gate",
+            "pos": 0
+          },
+          {
+            "at": 1797585789175,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585790577,
+            "event": "play",
+            "track": "backhill",
+            "pos": 0
+          },
+          {
+            "at": 1797585792030,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585793250,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585794268,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585794271,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          }
+        ],
+        "voices": [
+          {
+            "name": "main",
+            "gain": 0.751,
+            "pos": 0.5
+          },
+          {
+            "name": "main",
+            "gain": 0.412,
+            "pos": 1.5
+          },
+          {
+            "name": "tribulation",
+            "gain": 0,
+            "pos": 0.5
+          }
+        ],
+        "synthFallback": false
+      },
+      "muted": {
+        "running": true,
+        "mode": "peace",
+        "ending": false,
+        "scene": "main",
+        "track": "main",
+        "targetTrack": "main",
+        "pick": "random",
+        "url": "./assets/voice/bgm/bgm-main-01.ogg",
+        "loaded": true,
+        "duration": 108,
+        "loop": true,
+        "loopStart": 2.211995,
+        "loopEnd": 106.211995,
+        "loopDuration": 104,
+        "currentTime": 0.781,
+        "contextState": "running",
+        "level": 0,
+        "masterGain": 0,
+        "activeGain": 1,
+        "rms": 0,
+        "peak": 0,
+        "errors": [],
+        "history": [
+          {
+            "at": 1797585787423,
+            "event": "play",
+            "track": "gate",
+            "pos": 0
+          },
+          {
+            "at": 1797585789175,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585790577,
+            "event": "play",
+            "track": "backhill",
+            "pos": 0
+          },
+          {
+            "at": 1797585792030,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585793250,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585794268,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585794271,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          }
+        ],
+        "voices": [
+          {
+            "name": "main",
+            "gain": 1,
+            "pos": 0.8
+          },
+          {
+            "name": "main",
+            "gain": 0.024,
+            "pos": 1.8
+          },
+          {
+            "name": "tribulation",
+            "gain": 0,
+            "pos": 0.8
+          }
+        ],
+        "synthFallback": false
+      },
+      "unmuted": {
+        "running": true,
+        "mode": "peace",
+        "ending": false,
+        "scene": "main",
+        "track": "main",
+        "targetTrack": "main",
+        "pick": "random",
+        "url": "./assets/voice/bgm/bgm-main-01.ogg",
+        "loaded": true,
+        "duration": 108,
+        "loop": true,
+        "loopStart": 2.211995,
+        "loopEnd": 106.211995,
+        "loopDuration": 104,
+        "currentTime": 0.94,
+        "contextState": "running",
+        "level": 0.595,
+        "masterGain": 0.475,
+        "activeGain": 1,
+        "rms": 0.0308,
+        "peak": 0.0724,
+        "errors": [],
+        "history": [
+          {
+            "at": 1797585787423,
+            "event": "play",
+            "track": "gate",
+            "pos": 0
+          },
+          {
+            "at": 1797585789175,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585790577,
+            "event": "play",
+            "track": "backhill",
+            "pos": 0
+          },
+          {
+            "at": 1797585792030,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585793250,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          },
+          {
+            "at": 1797585794268,
+            "event": "play",
+            "track": "tribulation",
+            "pos": 0
+          },
+          {
+            "at": 1797585794271,
+            "event": "play",
+            "track": "main",
+            "pos": 0
+          }
+        ],
+        "voices": [
+          {
+            "name": "main",
+            "gain": 1,
+            "pos": 0.9
+          }
+        ],
+        "synthFallback": false
+      }
+    }
+  },
+  "mobile": {
+    "errors": [],
+    "audio_responses": [
+      {
+        "url": "http://127.0.0.1:40015/assets/voice/bgm/bgm-backhill-01.ogg",
+        "status": 200,
+        "content_type": "audio/ogg"
+      }
+    ],
+    "before": {
+      "running": true,
+      "mode": "peace",
+      "ending": false,
+      "scene": "backhill",
+      "track": "backhill",
+      "targetTrack": "backhill",
+      "pick": "random",
+      "url": "./assets/voice/bgm/bgm-backhill-01.ogg",
+      "loaded": true,
+      "duration": 104,
+      "loop": true,
+      "loopStart": 2.332177,
+      "loopEnd": 102.332177,
+      "loopDuration": 100,
+      "currentTime": 0.122,
+      "contextState": "running",
+      "level": 0.595,
+      "masterGain": 0.595,
+      "activeGain": 0.122,
+      "rms": 0.0041,
+      "peak": 0.011,
+      "errors": [],
+      "history": [
+        {
+          "at": 1797585795606,
+          "event": "play",
+          "track": "backhill",
+          "pos": 0
+        }
+      ],
+      "voices": [
+        {
+          "name": "backhill",
+          "gain": 0.122,
+          "pos": 0.1
+        }
+      ],
+      "synthFallback": false
+    },
+    "after": {
+      "running": true,
+      "mode": "peace",
+      "ending": false,
+      "scene": "backhill",
+      "track": "backhill",
+      "targetTrack": "backhill",
+      "pick": "random",
+      "url": "./assets/voice/bgm/bgm-backhill-01.ogg",
+      "loaded": true,
+      "duration": 104,
+      "loop": true,
+      "loopStart": 2.332177,
+      "loopEnd": 102.332177,
+      "loopDuration": 100,
+      "currentTime": 0.981,
+      "contextState": "running",
+      "level": 0.595,
+      "masterGain": 0.595,
+      "activeGain": 1,
+      "rms": 0.0481,
+      "peak": 0.1236,
+      "errors": [],
+      "history": [
+        {
+          "at": 1797585795606,
+          "event": "play",
+          "track": "backhill",
+          "pos": 0
+        }
+      ],
+      "voices": [
+        {
+          "name": "backhill",
+          "gain": 1,
+          "pos": 1
+        }
+      ],
+      "synthFallback": false
+    },
+    "checks": {
+      "mobile_loaded_before_gesture": true,
+      "mobile_plays_after_touch": true,
+      "mobile_time_advances": true,
+      "mobile_scene_backhill": true,
+      "mobile_no_console_errors": true
+    },
+    "pass": true
+  },
+  "pass": true
+}

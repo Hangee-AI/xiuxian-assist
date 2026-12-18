@@ -1,0 +1,108 @@
+{
+  "id": "backhill",
+  "title": "后山灯火",
+  "scene": "backhill.html / shijing.html（后山秘境 3D 与五景）",
+  "usage": "后山幽深 + 远处灯火双音主题，低音区古琴与长笛",
+  "loop_point": "编码文件内循环区 [2.332177 s, 102.332177 s)（AudioBufferSourceNode loopStart/loopEnd；首尾各 2.0 s 编码 guard，100.000 s 整周期）",
+  "file": "public/assets/voice/bgm/bgm-backhill-01.ogg",
+  "sha256": "2b701ee8aaab903b7551d9229410160ef24a2fbb906273a4d7f0f2b52dc3f1a4",
+  "bytes": 1509024,
+  "size_kb": 1473.66,
+  "file_duration_s": 104.0,
+  "decoded_duration_s": 100.0,
+  "decoded_samples": 4410000,
+  "guard_s": 2.0,
+  "loop_start_s": 2.332177,
+  "loop_end_s": 102.332177,
+  "sample_rate": 44100,
+  "channels": 2,
+  "duration_ok_90_120": true,
+  "peak_linear": 0.448756,
+  "peak_dbfs": -6.96,
+  "rms_dbfs": -19.909,
+  "clipped_samples_ge_0_999": 0,
+  "true_peak_dbfs": -7.0,
+  "integrated_lufs": -17.9,
+  "lra_lu": 4.9,
+  "loop_boundary": {
+    "seam": "last_sample -> first_sample",
+    "boundary_step": 0.000426,
+    "adjacent_step_median": 0.004046,
+    "adjacent_step_p99": 0.014615,
+    "adjacent_step_p999": 0.02001,
+    "adjacent_step_max": 0.033192,
+    "boundary_step_percentile": 1.431,
+    "d2_seam_max": 0.000387,
+    "d2_all_p999": 0.003862,
+    "d2_ratio_to_p999": 0.1,
+    "rms_tail_100ms": 0.071572,
+    "rms_head_100ms": 0.071661,
+    "rms_head_tail_ratio_db": 0.011,
+    "hf_6k_rms_seam_5ms": 5.23e-06,
+    "hf_6k_rms_all": 2.035e-05,
+    "hf_seam_to_all_db": -11.81
+  },
+  "spectrum": {
+    "method": "8192-pt Hann frames, hop 4096, averaged power spectrum (loop region)",
+    "spectral_centroid_hz": 254.96,
+    "band_energy_percent": {
+      "0-60Hz": 0.021,
+      "60-250Hz": 53.91,
+      "250-2000Hz": 46.0,
+      "2000-8000Hz": 0.069,
+      "8000-22050Hz": 0.0
+    },
+    "top_peaks_hz": [
+      {
+        "hz": 296.08,
+        "rel_db": 0.0
+      },
+      {
+        "hz": 145.35,
+        "rel_db": -2.29
+      },
+      {
+        "hz": 220.72,
+        "rel_db": -2.77
+      },
+      {
+        "hz": 371.45,
+        "rel_db": -4.44
+      },
+      {
+        "hz": 123.82,
+        "rel_db": -5.79
+      },
+      {
+        "hz": 247.63,
+        "rel_db": -5.94
+      },
+      {
+        "hz": 183.03,
+        "rel_db": -6.95
+      },
+      {
+        "hz": 75.37,
+        "rel_db": -7.24
+      },
+      {
+        "hz": 107.67,
+        "rel_db": -7.4
+      },
+      {
+        "hz": 328.38,
+        "rel_db": -8.2
+      }
+    ]
+  },
+  "checks": {
+    "duration_90_120": true,
+    "no_clipping": true,
+    "true_peak_le_minus1dbfs": true,
+    "loudness_same_standard_c1_minus17_9": true,
+    "loop_boundary_within_p99": true,
+    "loop_d2_within_3x_p999": true,
+    "seam_hf_no_spike_under_3db": true,
+    "seam_rms_within_3db": true
+  }
+}

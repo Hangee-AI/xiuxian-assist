@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="/" />
+  <link rel="icon" href="data:," />
+  <title>W7-C2 · 场景 BGM 播放验证</title>
+  <style>
+    body { margin: 0; padding: 48px; background: #080b10; color: #f2dfb2; font: 16px/1.7 serif; }
+    h1 { font-size: 24px; font-weight: 400; letter-spacing: .12em; }
+    button { padding: 12px 22px; background: #1a2330; color: #f2dfb2; border: 1px solid #e8c98a66; cursor: pointer; }
+    pre { margin-top: 24px; padding: 16px; background: #0e141d; border: 1px solid #233041; max-width: 960px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>灵墟 · 场景 BGM 验证（W7-C2）</h1>
+  <button id="gesture" type="button">点击 / 触摸解锁音频</button>
+  <pre id="out">booting…</pre>
+  <script type="module">
+    import * as bgm from '/src/bgm.js';
+    import { saveAudioPrefs, saveAudioSettings } from '/src/audio-bus.js';
+
+    window.__bgm = {
+      start: bgm.start,
+      stop: bgm.stop,
+      setScene: bgm.setScene,
+      setMode: bgm.setMode,
+      playEnding: bgm.playEnding,
+      setPick: bgm.setPick,
+      state: bgm.debugState,
+      tracks: bgm.TRACKS,
+      bgm(on) { saveAudioSettings({ bgm: on }); },
+      mute(on) { saveAudioPrefs({ muted: on }); },
+      unmute() { saveAudioPrefs({ muted: false }); },
+      reset() {
+        saveAudioSettings({ bgm: true, sound: true, volume: 70, musicVolume: 100 });
+        saveAudioPrefs({ muted: false, volume: 60 });
+      },
+    };
+    window.__bgm.reset();
+    window.__bgmReady = true;
+
+    setInterval(() => {
+      document.getElementById('out').textContent = JSON.stringify(bgm.debugState(), null, 2);
+    }, 300);
+  </script>
+</body>
+</html>

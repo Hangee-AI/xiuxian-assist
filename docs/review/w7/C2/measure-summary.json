@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gate",
+    "file": "public/assets/voice/bgm/bgm-gate-01.ogg",
+    "sha256": "cc86d357679989da57032e8bbc3d3534e7fe323c8cc6c9a749270ea6b123bae3",
+    "bytes": 1588408,
+    "duration_s": 96.0,
+    "file_duration_s": 100.0,
+    "loop_start_s": 2.195057,
+    "loop_end_s": 98.195057,
+    "lufs": -17.9,
+    "true_peak_dbfs": -6.0,
+    "loop_ratio_d2": 0.034,
+    "loop_hf_db": -23.972,
+    "checks": {
+      "duration_90_120": true,
+      "no_clipping": true,
+      "true_peak_le_minus1dbfs": true,
+      "loudness_same_standard_c1_minus17_9": true,
+      "loop_boundary_within_p99": true,
+      "loop_d2_within_3x_p999": true,
+      "seam_hf_no_spike_under_3db": true,
+      "seam_rms_within_3db": true
+    }
+  },
+  {
+    "id": "main",
+    "file": "public/assets/voice/bgm/bgm-main-01.ogg",
+    "sha256": "c7681c4171b8f2c15690037b55796dc9d46168e027c4aaa643b24155cce8dbde",
+    "bytes": 1718545,
+    "duration_s": 104.0,
+    "file_duration_s": 108.0,
+    "loop_start_s": 2.211995,
+    "loop_end_s": 106.211995,
+    "lufs": -17.8,
+    "true_peak_dbfs": -5.7,
+    "loop_ratio_d2": 0.09,
+    "loop_hf_db": -22.058,
+    "checks": {
+      "duration_90_120": true,
+      "no_clipping": true,
+      "true_peak_le_minus1dbfs": true,
+      "loudness_same_standard_c1_minus17_9": true,
+      "loop_boundary_within_p99": true,
+      "loop_d2_within_3x_p999": true,
+      "seam_hf_no_spike_under_3db": true,
+      "seam_rms_within_3db": true
+    }
+  },
+  {
+    "id": "backhill",
+    "file": "public/assets/voice/bgm/bgm-backhill-01.ogg",
+    "sha256": "2b701ee8aaab903b7551d9229410160ef24a2fbb906273a4d7f0f2b52dc3f1a4",
+    "bytes": 1509024,
+    "duration_s": 100.0,
+    "file_duration_s": 104.0,
+    "loop_start_s": 2.332177,
+    "loop_end_s": 102.332177,
+    "lufs": -17.9,
+    "true_peak_dbfs": -7.0,
+    "loop_ratio_d2": 0.1,
+    "loop_hf_db": -11.81,
+    "checks": {
+      "duration_90_120": true,
+      "no_clipping": true,
+      "true_peak_le_minus1dbfs": true,
+      "loudness_same_standard_c1_minus17_9": true,
+      "loop_boundary_within_p99": true,
+      "loop_d2_within_3x_p999": true,
+      "seam_hf_no_spike_under_3db": true,
+      "seam_rms_within_3db": true
+    }
+  },
+  {
+    "id": "tribulation",
+    "file": "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+    "sha256": "f3992c18696c6b83439a85fb6028c1c32b8426e947772a7c7701141fb1e4faab",
+    "bytes": 1846533,
+    "duration_s": 112.0,
+    "file_duration_s": 116.0,
+    "loop_start_s": 2.052041,
+    "loop_end_s": 114.052041,
+    "lufs": -17.9,
+    "true_peak_dbfs": -6.0,
+    "loop_ratio_d2": 0.041,
+    "loop_hf_db": -31.651,
+    "checks": {
+      "duration_90_120": true,
+      "no_clipping": true,
+      "true_peak_le_minus1dbfs": true,
+      "loudness_same_standard_c1_minus17_9": true,
+      "loop_boundary_within_p99": true,
+      "loop_d2_within_3x_p999": true,
+      "seam_hf_no_spike_under_3db": true,
+      "seam_rms_within_3db": true
+    }
+  }
+]

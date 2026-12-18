@@ -1,0 +1,108 @@
+{
+  "id": "gate",
+  "title": "山门",
+  "scene": "panorama.html（山门全景，pano.js）",
+  "usage": "山门/舆图/开场之后的静远底色；与 C1 主题曲同为 D 宫五声 60 BPM 语汇",
+  "loop_point": "编码文件内循环区 [2.195057 s, 98.195057 s)（AudioBufferSourceNode loopStart/loopEnd；首尾各 2.0 s 编码 guard，96.000 s 整周期）",
+  "file": "public/assets/voice/bgm/bgm-gate-01.ogg",
+  "sha256": "cc86d357679989da57032e8bbc3d3534e7fe323c8cc6c9a749270ea6b123bae3",
+  "bytes": 1588408,
+  "size_kb": 1551.18,
+  "file_duration_s": 100.0,
+  "decoded_duration_s": 96.0,
+  "decoded_samples": 4233600,
+  "guard_s": 2.0,
+  "loop_start_s": 2.195057,
+  "loop_end_s": 98.195057,
+  "sample_rate": 44100,
+  "channels": 2,
+  "duration_ok_90_120": true,
+  "peak_linear": 0.498312,
+  "peak_dbfs": -6.05,
+  "rms_dbfs": -20.176,
+  "clipped_samples_ge_0_999": 0,
+  "true_peak_dbfs": -6.0,
+  "integrated_lufs": -17.9,
+  "lra_lu": 7.2,
+  "loop_boundary": {
+    "seam": "last_sample -> first_sample",
+    "boundary_step": 0.000201,
+    "adjacent_step_median": 0.004893,
+    "adjacent_step_p99": 0.024004,
+    "adjacent_step_p999": 0.033289,
+    "adjacent_step_max": 0.051538,
+    "boundary_step_percentile": 0.204,
+    "d2_seam_max": 0.000187,
+    "d2_all_p999": 0.005471,
+    "d2_ratio_to_p999": 0.034,
+    "rms_tail_100ms": 0.019561,
+    "rms_head_100ms": 0.020694,
+    "rms_head_tail_ratio_db": 0.489,
+    "hf_6k_rms_seam_5ms": 6.5e-06,
+    "hf_6k_rms_all": 0.00010266,
+    "hf_seam_to_all_db": -23.972
+  },
+  "spectrum": {
+    "method": "8192-pt Hann frames, hop 4096, averaged power spectrum (loop region)",
+    "spectral_centroid_hz": 391.8,
+    "band_energy_percent": {
+      "0-60Hz": 0.005,
+      "60-250Hz": 17.254,
+      "250-2000Hz": 82.5,
+      "2000-8000Hz": 0.241,
+      "8000-22050Hz": 0.0
+    },
+    "top_peaks_hz": [
+      {
+        "hz": 296.08,
+        "rel_db": 0.0
+      },
+      {
+        "hz": 586.78,
+        "rel_db": -0.39
+      },
+      {
+        "hz": 328.38,
+        "rel_db": -1.07
+      },
+      {
+        "hz": 371.45,
+        "rel_db": -1.42
+      },
+      {
+        "hz": 220.72,
+        "rel_db": -2.97
+      },
+      {
+        "hz": 441.43,
+        "rel_db": -5.55
+      },
+      {
+        "hz": 123.82,
+        "rel_db": -8.01
+      },
+      {
+        "hz": 247.63,
+        "rel_db": -8.42
+      },
+      {
+        "hz": 495.26,
+        "rel_db": -8.58
+      },
+      {
+        "hz": 662.15,
+        "rel_db": -11.21
+      }
+    ]
+  },
+  "checks": {
+    "duration_90_120": true,
+    "no_clipping": true,
+    "true_peak_le_minus1dbfs": true,
+    "loudness_same_standard_c1_minus17_9": true,
+    "loop_boundary_within_p99": true,
+    "loop_d2_within_3x_p999": true,
+    "seam_hf_no_spike_under_3db": true,
+    "seam_rms_within_3db": true
+  }
+}

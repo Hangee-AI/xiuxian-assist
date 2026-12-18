@@ -15,6 +15,7 @@ import * as life from './life.js';
 import { SAVE_KEY } from './save-keys.js';
 import { SHARED_TEX } from './shijing/tex.js';
 import { createAudio } from './shijing/audio.js';
+import * as bgm from './bgm.js';
 import * as explore from './shijing/explore.js';
 import * as vitals from './vitals.js';
 import { EXPLORE_SCENES, SHIJING_RULES } from './shijing/explore_data.js';
@@ -167,6 +168,17 @@ const keys = new Set();
 const joy = { x: 0, y: 0 };
 const walk = { active: false, p: null, tx: 0, tz: 0, t: 0, stuck: 0 };
 const audio = createAudio();
+/* W7-C2：后山场景 BGM，首次交互后起播（移动端触摸也认）；音量/静音沿用全局设置。 */
+let bgmKicked = false;
+function kickBgm() {
+  if (bgmKicked) return;
+  bgmKicked = true;
+  try { bgm.start({ scene: 'backhill' }); } catch { /* ignore */ }
+}
+window.addEventListener('pointerdown', kickBgm, { capture: true, passive: true });
+window.addEventListener('touchstart', kickBgm, { capture: true, passive: true });
+window.addEventListener('keydown', kickBgm, { capture: true });
+
 const swMap = new Map();
 const clock = { last: 0 };
 const _v = new THREE.Vector3();

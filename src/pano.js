@@ -2011,14 +2011,21 @@ function endIntro() {
   scheduleMeet();
 }
 
-/* 进场起 BGM（浏览器要手势，第一次点屏幕/按键补启动） */
+/* 进场起 BGM（浏览器要手势，第一次点屏幕/按键补启动）。
+   W7-C2：山门/广场/藏经阁→山门；后山/雾林→后山；渡劫台→渡劫。 */
+function panoBgmScene() {
+  if (PANO === 'tribulation') return 'tribulation';
+  if (PANO === 'forest' || PANO === 'realm' || PANO === 'realm-2') return 'backhill';
+  return 'gate';
+}
 function kickBgm() {
   if (inIntro()) return;   // 入场只留环境音与旁白，CG 结束后再起日常曲
   if (bgm.playing()) return;
   if (audioLevels().music <= 0) return;
-  bgm.start({ pick: settings.bgmPick || 'random' });
+  bgm.start({ scene: panoBgmScene(), pick: settings.bgmPick || 'random' });
 }
 window.addEventListener('pointerdown', kickBgm);
+window.addEventListener('touchstart', kickBgm, { passive: true });
 window.addEventListener('keydown', kickBgm);
 
 /* 随机奇遇：进入一个地点后，有一定概率遇到一个从图库里随机抽的路人 */
@@ -2281,7 +2288,7 @@ const DEFAULT_SETTINGS = {
   difficulty: 'normal', textScale: 'standard', reduceMotion: false, highContrast: false,
   ...AUDIO_DEFAULTS,
 };
-const PICK_NAMES = ['曲目一', '曲目二', '曲目三', '曲目四', '曲目五'];
+const PICK_NAMES = bgm.TRACK_LABELS || ['山门', '案上灯（主游戏）', '后山灯火', '渡劫'];
 const PANO_CHEERS = [
   '这一世到这里为止了。别灰心——山还在，石阶还在，月亮也还在。下一世，从第零年重新走。',
   '死不是结束，是存档。你攒下的每一分悟性，轮回都替你记着。',
@@ -2301,7 +2308,7 @@ function readSettingsNow() {
 function writeSettingsNow(o) {
   settings = saveAudioSettings(o);
 }
-function pickName(p) { return p === 'random' || p === undefined ? '随机' : PICK_NAMES[Number(p)] || '随机'; }
+function pickName(p) { return p === 'random' || p === undefined ? '自动（按场景）' : PICK_NAMES[Number(p)] || '自动'; }
 function readSlots() {
   try {
     const a = JSON.parse(localStorage.getItem(SLOTS_KEY) || '[]');
@@ -2491,7 +2498,7 @@ function openBook(note) {
     <div class="row" style="margin-top:10px"><button class="btn" id="bk-import">导入这段 JSON</button></div>
     <div class="bk-sec">声音</div>
     <div class="bk-row">
-      <div class="bk-name">背景音乐 · ${pickName(st.bgmPick)}<span class="bk-sub">随机：每次进场挑一首；斗法与结束语单算</span></div>
+      <div class="bk-name">背景音乐 · ${pickName(st.bgmPick)}<span class="bk-sub">按场景自动（山门/主游戏/后山/渡劫·结局）；可临时指定</span></div>
       <div class="bk-act"><button class="btn" data-bgm-pick>换一首</button></div>
     </div>
     <div class="bk-row">
