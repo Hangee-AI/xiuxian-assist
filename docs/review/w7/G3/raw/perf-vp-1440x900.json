@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-12-18T19:11:07.293Z",
+  "base": "local dist http server (no-store)",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 3,
+  "results": {
+    "yujianFrame": {
+      "runs": 3,
+      "ok": 3,
+      "interactive": {
+        "median": 2347,
+        "min": 2335,
+        "max": 2367,
+        "raw": [
+          2367,
+          2347,
+          2335
+        ]
+      },
+      "fcp": {
+        "median": 88,
+        "raw": [
+          96,
+          88,
+          76
+        ]
+      },
+      "dcl": {
+        "median": 8554,
+        "raw": [
+          8554,
+          8566,
+          8486
+        ]
+      },
+      "load": {
+        "median": 8554,
+        "raw": [
+          8554,
+          8566,
+          8486
+        ]
+      },
+      "yujianBuildMs": {
+        "median": 1296,
+        "raw": [
+          1299,
+          1296,
+          1293
+        ]
+      },
+      "yujianLoadMs": {
+        "median": 2286,
+        "raw": [
+          2295,
+          2282,
+          2286
+        ]
+      },
+      "requests": {
+        "median": 3,
+        "raw": [
+          3,
+          3,
+          3
+        ]
+      },
+      "bytes": {
+        "median": 736074,
+        "raw": [
+          736074,
+          736074,
+          736074
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/yujian.html",
+          "status": 200,
+          "bytes": 27724
+        },
+        {
+          "url": "/assets/scenes/resp/realm-v3-960.jpg",
+          "status": 200,
+          "bytes": 44058
+        },
+        {
+          "url": "/yujian.js",
+          "status": 200,
+          "bytes": 664292
+        }
+      ]
+    }
+  }
+}

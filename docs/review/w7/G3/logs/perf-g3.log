@@ -1,0 +1,57 @@
+[2/5] 4G simulation first-screen ...
+  4G raw   1440x900 title interactive median=647
+  4G raw   1440x900 title fcp median=460
+  4G raw   1440x900 title dcl median=643
+  4G raw   1440x900 title load median=0
+  4G raw   1440x900 title requests median=7
+  4G raw   1440x900 title bytes median=223021
+  4G raw   1440x900 title wallMs median=789
+  4G gzip  1440x900 title interactive median=253
+  4G gzip  1440x900 title fcp median=176
+  4G gzip  1440x900 title dcl median=251
+  4G gzip  1440x900 title load median=0
+  4G gzip  1440x900 title requests median=7
+  4G gzip  1440x900 title bytes median=53740
+  4G gzip  1440x900 title wallMs median=394
+  4G raw   1440x900 scenes interactive median=6225
+  4G raw   1440x900 scenes fcp median=708
+  4G raw   1440x900 scenes dcl median=6199
+  4G raw   1440x900 scenes load median=6225
+  4G raw   1440x900 scenes requests median=8
+  4G raw   1440x900 scenes bytes median=3178933
+  4G raw   1440x900 scenes wallMs median=6389
+  4G gzip  1440x900 scenes interactive median=2213
+  4G gzip  1440x900 scenes fcp median=244
+  4G gzip  1440x900 scenes dcl median=2194
+  4G gzip  1440x900 scenes load median=2213
+  4G gzip  1440x900 scenes requests median=8
+  4G gzip  1440x900 scenes bytes median=1085250
+  4G gzip  1440x900 scenes wallMs median=2344
+[3/5] event-card switch ...
+  1440x900 normal: build=7.0ms result=10.1ms nextCard=500.9ms inkEnd=1353.8ms
+  1440x900 reduceMotion: build=9.8ms result=22.7ms nextCard=480.1ms inkEnd=480.4ms
+  1920x1080 normal: build=7.0ms result=18.6ms nextCard=516.8ms inkEnd=1417.2ms
+  1920x1080 reduceMotion: build=11.7ms result=23.8ms nextCard=480.1ms inkEnd=480.2ms
+  390x844 normal: build=7.6ms result=11.2ms nextCard=490.4ms inkEnd=1285.2ms
+  390x844 reduceMotion: build=16.5ms result=27.0ms nextCard=488.0ms inkEnd=488.1ms
+[4/5] FPS (SwiftShader) ...
+  2D eventCard 1440x900: {'fps': 54.22, 'frames': 272, 'sec': 5.02, 'p99Ms': 50}
+  2D eventCard 1920x1080: {'fps': 51.03, 'frames': 256, 'sec': 5.02, 'p99Ms': 66.7}
+  2D eventCard 390x844: {'fps': 60, 'frames': 301, 'sec': 5.02, 'p99Ms': 16.8}
+  3D yujian 1440x900: {'fps': 0.23, 'frames': 2, 'sec': 8.88, 'p99Ms': None} info={'canvas': '1440x900', 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'fpsHud': 0.2, 'renderInfo': {'calls': 439, 'triangles': 185266}}
+  3D yujian 390x844: {'fps': 1.22, 'frames': 7, 'sec': 5.73, 'p99Ms': 850} info={'canvas': '390x844', 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'fpsHud': 1.3, 'renderInfo': {'calls': 331, 'triangles': 180354}}
+  3D shijing 1440x900: {'fps': 0.22, 'frames': 2, 'sec': 9.05, 'p99Ms': None} info={'canvas': '1440x900', 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'}
+[5/5] desktop memory (RSS/PSS + JS heap) ...
+  mem 1440x900 title: rss=1030.1MB pss=668.8MB procs=11 heap=1.32MB
+  mem 1440x900 scenes_map: rss=1137.0MB pss=730.1MB procs=11 heap=5.82MB
+  mem 1440x900 yujian: rss=1202.0MB pss=817.8MB procs=11 heap=9.88MB
+  mem 1440x900 shijing: rss=1111.9MB pss=696.8MB procs=11 heap=9.55MB
+  mem 1920x1080 title: rss=1120.8MB pss=717.3MB procs=11 heap=1.32MB
+  mem 1920x1080 scenes_map: rss=1201.3MB pss=760.8MB procs=11 heap=5.81MB
+  mem 1920x1080 yujian: rss=1241.5MB pss=821.3MB procs=11 heap=9.9MB
+  mem 1920x1080 shijing: rss=1070.3MB pss=729.8MB procs=11 heap=9.54MB
+  mem 390x844 title: rss=853.2MB pss=576.4MB procs=11 heap=1.32MB
+  mem 390x844 scenes_map: rss=883.1MB pss=567.0MB procs=11 heap=5.93MB
+  mem 390x844 yujian: rss=1044.7MB pss=708.8MB procs=11 heap=9.4MB
+  mem 390x844 shijing: rss=1006.7MB pss=664.0MB procs=11 heap=9.08MB
+written docs/review/w7/G3/raw/perf-g3.json
