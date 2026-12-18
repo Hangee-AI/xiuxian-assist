@@ -1,0 +1,55 @@
+W7-TW 自检原始输出（节选）
+================================================================
+[改前 基线 1933538]
+node scripts/validate-content.mjs
+  汇总：ERROR 0 · WARN 2
+node scripts/test-first-hour.mjs
+  PASS 88 · FAIL 0 · WARN 1
+node scripts/test-endings.mjs
+  ===== 107 PASS / 0 FAIL =====
+node scripts/test-ledger.mjs
+  ===== 222 PASS / 0 FAIL =====
+node scripts/check-chain.mjs
+  OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+npm run build:all
+  exit 0
+npm run release:check
+  51 PASS / 1 FAIL · FAIL 12 结局（test-endings + 280 世 7 seed 12/12） · 280 世 11/12 · 缺 out（W7-E2）
+node scripts/sim-pace.mjs --runs=40
+  字数（实读口径，函数正文代入）：中位 29255 字 → 纯阅读 65 分钟 · 含决策 79 分钟
+  40 世 VIS_CHARS 中位 29254.5 · VIS_INCL_MIN 中位 78.8
+
+[改后]
+node --check（26 个改动文件）
+  NODE_CHECK_OK
+node scripts/validate-content.mjs
+  汇总：ERROR 0 · WARN 2
+node scripts/test-first-hour.mjs
+  PASS 88 · FAIL 0 · WARN 1
+node scripts/test-endings.mjs
+  ===== 107 PASS / 0 FAIL =====
+node scripts/test-ledger.mjs
+  ===== 222 PASS / 0 FAIL =====
+node scripts/check-chain.mjs
+  OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+npm run build:all
+  exit 0
+npm run release:check
+  51 PASS / 1 FAIL · FAIL 12 结局（test-endings + 280 世 7 seed 12/12） · 280 世 11/12 · 缺 out（W7-E2）
+node scripts/sim-pace.mjs --runs=40
+  字数（实读口径，函数正文代入）：中位 31003 字 → 纯阅读 69 分钟 · 含决策 83 分钟
+  40 世 VIS_CHARS 中位 31002.5 · VIS_INCL_MIN 中位 82.5
+
+[首小时卡池字数测量]
+改前 659 张：可见正文中位 98 · p90 217 · max 681 · >200 69 · >300 45
+改后 659 张：可见正文中位 87 · p90 144 · max 200 · >200 0 · >300 0
+被编辑 69 张：可见正文中位 463 → 71 · p90 592 → 87 · max 681 → 95
+69 张总字数（含折叠）：30222 → 30360（+138 = 69×「细看」2 字；原事实未删）
+A7 9 张首小时实读卡正文：改前 [203,154,150,133,129,128,122,104,79] 中位 129
+                          改后 [154,150,133,129,128,122,104,93,79] 中位 128
+
+[390 视口截图对照（12 张代表卡）]
+改前：12/12 卡内滚动 · bodyVisible 中位 483 · fits 12/12 · pageErrors 0
+改后：0/12 卡内滚动 · bodyVisible 中位 76 · fits 12/12 · pageErrors 0
+全 69 张改后：50/69 无卡内滚动；19 张为 CG+多选项名场面/高光，正文主体 36–70 字，仍需轻滚
+细看展开验证：a2e15_gate_roster open=true textLen=583；lg_yaopu_open open=true textLen=681；pageErrors 0
