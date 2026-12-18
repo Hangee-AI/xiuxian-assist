@@ -209,5 +209,8 @@ python3 deliver/W7-B8/verify_w7_b8.py
 
 ## 11. 推送记录
 
-- 基线 `deliver/W7-B8` 自 `origin/lingxu/integration @ d769fbb` 切出；不推 `integration`/`main`，不 force；token 仅经临时 `GIT_ASKPASS`（已清理）。
-- 推送结果：见下方回填。
+- 基线 `deliver/W7-B8` 自 `origin/lingxu/integration @ d769fbb` 切出；不推 `integration`/`main`，不 force；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→token；先清 `credential.helper`；未写入任何文件/报告/`.git/config`/日志；推送后已删除临时脚本）。
+- 已推 `deliver/W7-B8` 到 `https://github.com/Hangee-AI/xiuxian-assist.git`：
+  - 交付提交：`65c32342d986f51ed00d92efb683efcb13981cd5`（`feat(W7-B8): 对外图库 30 张 + 视觉一致性走查 + before/after 证据`）
+  - `git ls-remote origin refs/heads/deliver/W7-B8` → `65c32342d986f51ed00d92efb683efcb13981cd5	refs/heads/deliver/W7-B8`
+  - 未出现 403；本报告回填作为后续非 force 文档提交推送。
