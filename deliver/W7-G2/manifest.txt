@@ -1,0 +1,11 @@
+task=W7-G2
+branch=deliver/W7-G2
+baseline=lingxu/integration@d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382
+dispatch=main@b348172 (fetched main@60b7e3a)
+rulings=R-18-06 / R-18-08
+report=docs/handoff/REPORT_W7-G2.md
+evidence=docs/review/w7/G2/
+changed=scripts/release-check.mjs, scripts/metrics-content.mjs
+checks=syntax,validate-content,test-* (all),sim-pace 40/300,density-report,sim-life-300,sim-danger-300,build:all,release-check,metrics:gate,verify-rights-ledger,verify-rights-ledger --strict,wave2 worktree tests
+gate_summary=docs/review/w7/G2/evidence/gate-summary.tsv
+push=ok (non-403)

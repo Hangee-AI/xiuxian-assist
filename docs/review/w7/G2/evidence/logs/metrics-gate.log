@@ -1,0 +1,23 @@
+[metrics-content] 跑 300 世节奏/出现率模拟（前 40 世即 40 世口径）...
+[metrics-content] 跑 300 世可达性（scripts/reachability-report.mjs life 口径）...
+[metrics-content] 跑结局模拟（默认 40 世 + 7 seed × 40 世 = 280 世）...
+== 灵墟 1.0 内容指标门禁（W6-03）==
+基线：deliver/W7-G2 @ d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382 · package 0.4.0
+内容量：事件 717 · 心事 265 · 人物 44（栏 27/NPCS 11）· 开篇 42 · 回响链 46 · 主线 4 章 54 节点 · 图鉴 10 类 244/去重 190 · data 中文 346716
+节奏 40 世：中位 119 卡 · 纯读 66 分 · 含决策 82 分（实读 72/88）· 重复 0.21% · 空档年 0
+可达性 300 世：事件 147/717（20.5%，目标 100% 未达/披露）· 开篇 42/42（100%）· 心事叫住 109/265（未叫住 156，披露）
+出现率 R-18-01：常规层 29/666（4.4%，披露）· 稀有层 40 世覆盖 100% / 300 世覆盖 100% / 300 世均值 24.6%
+结局 R-18-02：默认 40 世 10/12（披露）· 280 世 11/12（单 seed 最高单类 27.5%）
+硬门槛：FAIL（21/25）
+  FAIL content.events：717（目标 ==687）
+  FAIL content.data_cjk_chars：346716（目标 ==324488）
+  FAIL r1801.rare.mean_300_pct：24.6（目标 >=30）
+  FAIL r1802.multi_seed_280.kinds：11（目标 ==12）
+  披露未达 r1806.median_cards：119（目标 ==118）
+  披露未达 r1806.pure_minutes：66（目标 ==65）
+  披露未达 r1806.incl_decision_minutes：82（目标 ==81）
+  披露未达 r1806.visible_pure_minutes：72（目标 ==71）
+  披露未达 r1806.visible_incl_decision_minutes：88（目标 ==87）
+  披露未达 r1806.repeat_rate_pct：0.21（目标 ==0.13）
+  披露未达 reach.events_coverage_pct：20.5（目标 ==100）
+输出：docs/review/w7/G2/evidence/metrics-gate.json · docs/review/w7/G2/evidence/metrics-gate.md

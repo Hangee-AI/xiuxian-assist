@@ -4,7 +4,9 @@
  * 一次输出 JSON + Markdown 人读摘要；--gate 时任一「硬门槛」越界退出码 1。
  *
  * 口径来源：
- *   - 内容量 / 节奏 / 唯一对外数字：R-18-06（0.4.0 口径；旧 588 / 637 两套已作废）
+ *   - 内容量 / 节奏：R-18-08（lead 2026-12-18 签字；取代 R-18-06 中与之冲突的字数/纯读时长项）
+ *     字数按 322,508；纯读门槛按实读 ≥60 分、含决策中位 ≥70 分（raw 只披露，不再以 raw 59 判 FAIL）
+ *   - 其余沿用 R-18-06（事件/心事/人物/开篇/回响链/主线/图鉴；旧 588 / 637 两套已作废）
  *   - 新卡出现率分层：R-18-01（常规层 40 世单卡 ≥60% 达标率披露；
  *     稀有层 E-14/15/16 = 300 世覆盖 100% + 300 世均值 ≥30% + 40 世覆盖 100%）
  *   - 十二结局：R-18-02（1.0 指标 = 280 世 / 7 seed 12/12；默认 seed 40 世 10/12 不保底，同时披露）
@@ -54,6 +56,14 @@ if (has('help') || argv.includes('-h')) {
 }
 
 /* ------------------------------ 常量（R-18-06） ------------------------------ */
+/* R-18-08（取代 R-18-06 中与之冲突的字数/纯读时长项；其余沿用 R-18-06） */
+const R1808 = {
+  wordCount: 322508,
+  legacyWordCountR1806: 324488,
+  pureReadPolicy: '实读 ≥60 分、含决策中位 ≥70 分；raw 仅披露，不再以 raw 59 判 FAIL',
+  endingsPolicy: '1.0-rc 接受 280 世 11/12 + out 定向测试 PASS；1.0 正式版必须 12/12（W7-E2）',
+};
+
 const R1806 = {
   events: 687,
   minds: 265,
@@ -67,7 +77,7 @@ const R1806 = {
   codexCategories: 10,
   codexTotal: 244,
   codexDedup: 190,
-  dataCjkChars: 324488,
+  dataCjkChars: 322508, // R-18-08 取代 R-18-06 的 324,488
   pace40: {
     medianCards: 118,
     pureMinutes: 65,
@@ -605,7 +615,7 @@ function addGate(id, group, label, value, target, op, hard, scope, note = '') {
 }
 
 /* 6.1 R-18-06 内容量（±0） */
-addGate('content.events', 'content', '事件卡数', content.events, R1806.events, '==', true, 'R-18-06');
+addGate('content.events', 'content', '事件卡数', content.events, R1806.events, '==', true, 'R-18-08 / R-18-06', 'R-18-08 其余沿用 687；W7-E1 新增 30 高光后实测 717，新口径待 lead 再发');
 addGate('content.minds', 'content', '心事数', content.minds, R1806.minds, '==', true, 'R-18-06');
 addGate('content.people', 'content', '人物数', content.people, R1806.people, '==', true, 'R-18-06');
 addGate('content.people_order', 'content', '人物栏（PEOPLE_ORDER）', content.people_order, R1806.peopleOrder, '==', true, 'R-18-06');
@@ -617,14 +627,14 @@ addGate('content.story_nodes', 'content', '主线节点（STORY）', content.sto
 addGate('content.codex_categories', 'content', '图鉴类别数', content.codex_categories, R1806.codexCategories, '==', true, 'R-18-06');
 addGate('content.codex_total', 'content', '图鉴旧册总数', content.codex_total, R1806.codexTotal, '==', true, 'R-18-06');
 addGate('content.codex_dedup', 'content', '图鉴旧册去重', content.codex_dedup, R1806.codexDedup, '==', true, 'R-18-06');
-addGate('content.data_cjk_chars', 'content', 'data_*.js 中文字符数', content.data_cjk_chars, R1806.dataCjkChars, '==', true, 'R-18-06');
+addGate('content.data_cjk_chars', 'content', 'data_*.js 中文字符数', content.data_cjk_chars, R1808.wordCount, '==', true, 'R-18-08', `R-18-08 为 ${R1808.wordCount}（不再凑 R-18-06 的 ${R1808.legacyWordCountR1806}）；W7-E1 新增 30 高光后实测 ${content.data_cjk_chars}`);
 
 /* 6.2 节奏（卡面硬门槛 + R-18-06 参照） */
 addGate('pace.median_cards', 'pace', '40 世中位卡数', pace40.median_cards, PACE_LIMITS.medianCardsMin, '>=', true, 'DISPATCH_W6-03');
-addGate('pace.pure_minutes', 'pace', '40 世纯读分钟（中位）', pace40.pure_minutes, PACE_LIMITS.pureMinutes, 'range', true, 'DISPATCH_W6-03');
+addGate('pace.pure_minutes', 'pace', '40 世纯读分钟（中位，raw）', pace40.pure_minutes, PACE_LIMITS.pureMinutes, 'range', false, 'R-18-08', 'R-18-08：raw 只披露，不再以 raw 59 判 FAIL；门槛按实读 ≥60 / 含决策中位 ≥70');
 addGate('pace.incl_decision_minutes', 'pace', '40 世含决策分钟（中位）', pace40.incl_decision_minutes, PACE_LIMITS.inclDecisionMinutes, 'range', true, 'DISPATCH_W6-03');
-addGate('pace.visible_pure_minutes', 'pace', '40 世实读纯读分钟（中位）', pace40.visible_pure_minutes, PACE_LIMITS.visiblePureMinutes, 'range', true, 'R-18-06');
-addGate('pace.visible_incl_decision_minutes', 'pace', '40 世实读含决策分钟（中位）', pace40.visible_incl_decision_minutes, PACE_LIMITS.visibleInclDecisionMinutes, 'range', true, 'R-18-06');
+addGate('pace.visible_pure_minutes', 'pace', '40 世实读纯读分钟（中位）', pace40.visible_pure_minutes, PACE_LIMITS.visiblePureMinutes, 'range', true, 'R-18-08');
+addGate('pace.visible_incl_decision_minutes', 'pace', '40 世实读含决策分钟（中位）', pace40.visible_incl_decision_minutes, PACE_LIMITS.visibleInclDecisionMinutes, 'range', true, 'R-18-08');
 addGate('pace.repeat_rate_pct', 'pace', '40 世重复率 %', pace40.repeat_rate_pct, PACE_LIMITS.repeatRatePctMax, '<=', true, 'DISPATCH_W6-03');
 addGate('pace.blank_years', 'pace', '40 世空档年', pace40.blank_years, PACE_LIMITS.blankYears, '==', true, 'DISPATCH_W6-03');
 /* R-18-06 精确参照：只披露是否与 0.4.0 口径一致，不替代卡面区间门槛 */
@@ -659,7 +669,7 @@ addGate(
 );
 
 /* 6.5 R-18-02 十二结局 */
-addGate('r1802.multi_seed_280.kinds', 'endings', '280 世（7 seed）结局类数', endings.multi_seed_280.kinds, 12, '==', true, 'R-18-02');
+addGate('r1802.multi_seed_280.kinds', 'endings', '280 世（7 seed）结局类数', endings.multi_seed_280.kinds, 12, '==', true, 'R-18-02 / R-18-08', 'R-18-08：1.0-rc 接受 11/12 + out 定向测试 PASS；本门禁按 1.0 正式版要求 12/12（W7-E2 修复 out 可达性）');
 addGate(
   'r1802.default_40.kinds', 'endings', '默认 seed 40 世结局类数（披露）',
   endings.default_40.kinds, '—', 'disclose', false, 'R-18-02',
@@ -675,7 +685,7 @@ const report = {
   schema: 'lingxu.metrics-content/1',
   generated_at: new Date().toISOString(),
   baseline: { ...gitInfo(), package_version: pkg.version },
-  targets: { source: 'R-18-06', note: '旧 588 / 637 两套口径已作废，不参与断言', r1806: R1806 },
+  targets: { source: 'R-18-08', note: 'R-18-08 取代 R-18-06 中与之冲突的字数/纯读时长项；旧 588 / 637 两套口径已作废，不参与断言', r1806: R1806, r1808: R1808 },
   content,
   pace: { forty_lives: pace40, three_hundred_lives: pace300 },
   reachability: reach,
@@ -723,11 +733,11 @@ function renderMd(rep) {
   const rr = rep.reachability;
   const occ = rep.occurrence.r1801;
   const end = rep.endings.r1802;
-  L.push('# 灵墟 · 1.0 内容指标门禁输出（W6-03）');
+  L.push('# 灵墟 · 1.0 内容指标门禁输出（W6-03 / R-18-08）');
   L.push('');
   L.push(`- 生成时间：${rep.generated_at}`);
   L.push(`- 基线：\`${rep.baseline.branch}\` @ \`${rep.baseline.commit}\` · package.json \`${rep.baseline.package_version}\``);
-  L.push(`- 口径：R-18-06（内容量/节奏唯一对外数字；旧 588 / 637 两套作废）、R-18-01（新卡出现率分层）、R-18-02（十二结局）`);
+  L.push(`- 口径：R-18-08（取代 R-18-06 的字数/纯读时长项；旧 588 / 637 两套作废）、R-18-06（其余内容量）、R-18-01（新卡出现率分层）、R-18-02（十二结局）`);
   L.push(`- 硬门槛：**${rep.summary.ok ? 'PASS' : 'FAIL'}**（${rep.summary.hard_passed}/${rep.summary.hard_total} 通过）`);
   if (rep.summary.hard_failed.length) {
     L.push(`- 硬门槛未过：${rep.summary.hard_failed.map((g) => `\`${g.id}\`=${g.value}（目标 ${g.op}${fmtVal(g.target)}）`).join('；')}`);
@@ -736,7 +746,7 @@ function renderMd(rep) {
     L.push(`- 披露项未达卡面目标：${rep.summary.advisory_failed.map((g) => `\`${g.id}\`=${g.value}（目标 ${g.op}${fmtVal(g.target)}）`).join('；')}（不计入 --gate 退出码，见报告待拍板）`);
   }
   L.push('');
-  L.push('## 1. 内容量（R-18-06，硬门槛 ±0）');
+  L.push('## 1. 内容量（R-18-08 / R-18-06，硬门槛 ±0）');
   L.push('');
   L.push('| 指标 | 实测 | 目标 | 差 | 状态 |');
   L.push('|---|---:|---:|---:|---|');
@@ -753,7 +763,7 @@ function renderMd(rep) {
     ['图鉴类别数', rep.content.codex_categories, R1806.codexCategories],
     ['图鉴旧册总数', rep.content.codex_total, R1806.codexTotal],
     ['图鉴旧册去重', rep.content.codex_dedup, R1806.codexDedup],
-    ['data_*.js 中文字符数', rep.content.data_cjk_chars, R1806.dataCjkChars],
+    ['data_*.js 中文字符数', rep.content.data_cjk_chars, R1808.wordCount],
   ];
   for (const [label, val, tgt] of contentRows) {
     L.push(`| ${label} | ${val} | ${tgt} | ${val - tgt >= 0 ? '+' : ''}${val - tgt} | ${val === tgt ? 'PASS' : 'FAIL'} |`);
@@ -763,10 +773,10 @@ function renderMd(rep) {
   L.push('');
   L.push('## 2. 节奏（40 世，seed 20261216）');
   L.push('');
-  L.push('| 指标 | 实测 | 卡面门槛 | R-18-06 参照 | 状态 |');
+  L.push('| 指标 | 实测 | 卡面门槛 | R-18-08 / R-18-06 参照 | 状态 |');
   L.push('|---|---:|---|---:|---|');
   L.push(`| 中位卡数 | ${p.median_cards}（p10 ${p.p10_cards} / p90 ${p.p90_cards}） | ≥${PACE_LIMITS.medianCardsMin} | ${R1806.pace40.medianCards} | ${p.median_cards >= PACE_LIMITS.medianCardsMin ? 'PASS' : 'FAIL'} |`);
-  L.push(`| 纯读分钟（中位） | ${p.pure_minutes} | ${PACE_LIMITS.pureMinutes[0]}–${PACE_LIMITS.pureMinutes[1]} | ${R1806.pace40.pureMinutes} | ${p.pure_minutes >= 60 && p.pure_minutes <= 90 ? 'PASS' : 'FAIL'} |`);
+  L.push(`| 纯读分钟（中位，raw） | ${p.pure_minutes} | 仅披露（R-18-08） | ${R1806.pace40.pureMinutes} | ${p.pure_minutes >= 60 && p.pure_minutes <= 90 ? 'PASS（披露）' : 'FAIL（披露）'} |`);
   L.push(`| 含决策分钟（中位） | ${p.incl_decision_minutes} | ${PACE_LIMITS.inclDecisionMinutes[0]}–${PACE_LIMITS.inclDecisionMinutes[1]} | ${R1806.pace40.inclDecisionMinutes} | ${p.incl_decision_minutes >= 70 && p.incl_decision_minutes <= 95 ? 'PASS' : 'FAIL'} |`);
   L.push(`| 实读纯读分钟（中位） | ${p.visible_pure_minutes} | ${PACE_LIMITS.visiblePureMinutes[0]}–${PACE_LIMITS.visiblePureMinutes[1]} | ${R1806.pace40.visiblePureMinutes} | ${p.visible_pure_minutes >= 60 && p.visible_pure_minutes <= 90 ? 'PASS' : 'FAIL'} |`);
   L.push(`| 实读含决策分钟（中位） | ${p.visible_incl_decision_minutes} | ${PACE_LIMITS.visibleInclDecisionMinutes[0]}–${PACE_LIMITS.visibleInclDecisionMinutes[1]} | ${R1806.pace40.visibleInclDecisionMinutes} | ${p.visible_incl_decision_minutes >= 70 && p.visible_incl_decision_minutes <= 95 ? 'PASS' : 'FAIL'} |`);
@@ -831,7 +841,7 @@ const md = renderMd(report);
 fs.writeFileSync(mdPath, md);
 
 /* ------------------------------ 9. 控制台摘要 + 退出码 ------------------------------ */
-console.log('== 灵墟 1.0 内容指标门禁（W6-03）==');
+console.log('== 灵墟 1.0 内容指标门禁（W6-03 / R-18-08）==');
 console.log(`基线：${report.baseline.branch} @ ${report.baseline.commit} · package ${report.baseline.package_version}`);
 console.log(`内容量：事件 ${content.events} · 心事 ${content.minds} · 人物 ${content.people}（栏 ${content.people_order}/NPCS ${content.npcs}）· 开篇 ${content.ledger_openers} · 回响链 ${content.echo_chains} · 主线 ${content.story_chapters} 章 ${content.story_nodes} 节点 · 图鉴 ${content.codex_categories} 类 ${content.codex_total}/去重 ${content.codex_dedup} · data 中文 ${content.data_cjk_chars}`);
 console.log(`节奏 40 世：中位 ${pace40.median_cards} 卡 · 纯读 ${pace40.pure_minutes} 分 · 含决策 ${pace40.incl_decision_minutes} 分（实读 ${pace40.visible_pure_minutes}/${pace40.visible_incl_decision_minutes}）· 重复 ${pace40.repeat_rate_pct}% · 空档年 ${pace40.blank_years}`);
