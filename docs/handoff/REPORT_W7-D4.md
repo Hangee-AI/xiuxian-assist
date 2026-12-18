@@ -255,5 +255,10 @@ python3 docs/review/w7/D4/capture.py
 
 - 分支：`deliver/W7-D4`（基线 `lingxu/integration` @ `d769fbb`）
 - 交付目录：`deliver/W7-D4/`（本报告副本 + `scripts/test-annual-cards.mjs` + `evidence/` 证据副本）
-- 推送：`git push origin refs/heads/deliver/W7-D4:refs/heads/deliver/W7-D4`（临时 `GIT_ASKPASS`，`x-access-token` / token；先清 `credential.helper`；用后删除脚本并 unset 环境变量；token 未落盘/未写入报告/未改 `.git/config`）
-- 推送结果与 `ls-remote` 回读：见提交后回填段（本文件随回执提交快进推送；未推 `integration` / `main`，未 force）。
+- 代码/报告/证据提交：`ea120657cf2c173426e4437b9483065b0049d429`（`feat(W7-D4): 年度行动 2.0 — 每年三张行动卡/收益风险耗时/失去确认页`）
+- 推送：`git -c credential.helper= push https://github.com/Hangee-AI/xiuxian-assist.git refs/heads/deliver/W7-D4:refs/heads/deliver/W7-D4`（临时 `GIT_ASKPASS`，Username→`x-access-token` / Password→token；先清 `credential.helper`；用后删除脚本并 unset 环境变量；token 未落盘/未写入报告/未改 `.git/config`）
+- 推送结果：`push_rc=0` · `* [new branch] deliver/W7-D4 -> deliver/W7-D4`（无 403，未走 bundle；未 force；未推 `integration` / `main`）
+- `ls-remote` 回读（2026-12-19，推送后）：
+  - `ea120657cf2c173426e4437b9483065b0049d429  refs/heads/deliver/W7-D4`（本卡交付提交；其后仅回填本节文字，快进推送）
+  - `b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845  refs/heads/lingxu/integration`（本卡未触碰；任务指定基线为 `d769fbb`，远端并行推进）
+  - `60b7e3abd7e160971e56ede01dc412d49b8c5a16  refs/heads/main`（本卡未触碰；派单文读自 `b348172`）
