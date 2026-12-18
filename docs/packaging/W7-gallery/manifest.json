@@ -1,0 +1,145 @@
+{
+  "task": "W7-B1",
+  "date": "2026-12-18",
+  "baseline": "lingxu/integration @ 2d1fa4f",
+  "direction": "暗黑古风 / 墨色与朱砂 / 胶片颗粒 / 旧纸纤维 / 无 AI 平滑渐变",
+  "assets": {
+    "title-16x9": {
+      "output": "keyart-title-16x9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 398345,
+      "jpg_quality": 60,
+      "jpg_sha256": "de94ae61e6c90332669e4cd34c7566b977268ee26668f491419a250102b12d0d",
+      "webp_bytes": 148592,
+      "webp_quality": 26,
+      "webp_sha256": "b836be4474d73f6f4ff984b5f72af647a626295a79f2e73c5f14ff7d3120d916",
+      "raw": "/tmp/w7b1/raw/title-16x9.jpg",
+      "raw_dimensions": [
+        2560,
+        1440
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "标题页 2.0（W7-A3）首屏三帧之一（山门云阶）+ 开场 30 秒（W7-A1）主视觉底图；商店头图/社媒备选",
+      "placement": "全屏背景 1920×1080（object-fit: cover / background-size: cover）；左侧 0–46% 已压暗，叠标题「灵墟」与主菜单；4:3/16:10 居中裁切保留右侧山门",
+      "how": "优先 <picture> WebP（≤150KB）+ JPG 兜底（≤400KB）；不烘焙文字；可由 W7-A3 三帧慢推/交叉淡入"
+    },
+    "title-9x16": {
+      "output": "keyart-title-9x16",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 398075,
+      "jpg_quality": 68,
+      "jpg_sha256": "d0c31e217f44874385d075bfb9f68a6a2c5df808fb86bff11dd0653abf19fcc8",
+      "webp_bytes": 149960,
+      "webp_quality": 38,
+      "webp_sha256": "0f407c834c6f1c8d7a5edb2870469e6629bc508b56e3f608171b6fd8abd645e3",
+      "raw": "/tmp/w7b1/raw/title-9x16.jpg",
+      "raw_dimensions": [
+        1440,
+        2560
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "标题页/开场竖屏（移动端 390×844 全屏背景与竖版海报）；社媒竖图备选",
+      "placement": "1080×1920（9:16）全屏竖幅；顶部 0–26% 已压暗叠标题，底部 0–6% 压暗留给按钮/安全区",
+      "how": "移动端首屏/竖版传播用，独立构图（非 16:9 中心裁切）；<picture> WebP + JPG"
+    },
+    "yujian-16x9": {
+      "output": "keyart-yujian-16x9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 397289,
+      "jpg_quality": 70,
+      "jpg_sha256": "5aea9729fdfb9117c49c149887e8ab029b1c63541312c665bc0dcbffdc099799",
+      "webp_bytes": 147982,
+      "webp_quality": 46,
+      "webp_sha256": "7c0d10a2949cd64531c46c7b8e9efad2b33dcaa7bdf91c4a8e57ba669acaa41e",
+      "raw": "/tmp/w7b1/raw/yujian-16x9.jpg",
+      "raw_dimensions": [
+        2560,
+        1440
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "标题页三帧之一（云游）+ 云游入口/加载页背景（配合 W7-B5 机位/加载页）；商店图库/胶囊备选",
+      "placement": "1920×1080 背景（cover）；左侧 0–42% 已压暗放置入口文案/返回；主体御剑与巨构在右中",
+      "how": "云游加载页可叠加载进度条于底部暗区；标题页三帧交叉淡入；WebP + JPG"
+    },
+    "yujian-9x16": {
+      "output": "keyart-yujian-9x16",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 394622,
+      "jpg_quality": 69,
+      "jpg_sha256": "64946887d7b6bd39b39e435fe4ccd0255e028231587f95524226dc7ca8abe695",
+      "webp_bytes": 147204,
+      "webp_quality": 42,
+      "webp_sha256": "d0eb90e3475a26ab5b14f5cef481a891ff7d0f6d74a1914d6bf55ed6660fd528",
+      "raw": "/tmp/w7b1/raw/yujian-9x16.jpg",
+      "raw_dimensions": [
+        1440,
+        2560
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "云游竖屏入口/加载页（移动端）与竖版海报；标题页移动端三帧之一",
+      "placement": "1080×1920 竖幅；顶部 0–16% 与底部 0–12% 已压暗留标题/进度/按钮",
+      "how": "独立竖构图（御剑在下半、巨构在上半）；WebP + JPG"
+    },
+    "backhill-16x9": {
+      "output": "keyart-backhill-16x9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "jpg_bytes": 398633,
+      "jpg_quality": 61,
+      "jpg_sha256": "6b3bb88ebabd04e07bd7e0f17a65ed9794beac8424e921b5080ba11c56e9fcb0",
+      "webp_bytes": 148882,
+      "webp_quality": 28,
+      "webp_sha256": "403f6fd81e8a93b93adc1ffebf31dfc684979f6145406b2aa62de7a644ab553b",
+      "raw": "/tmp/w7b1/raw/backhill-16x9.jpg",
+      "raw_dimensions": [
+        2560,
+        1440
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "标题页三帧之一（后山）+ 后山秘境入口/加载页/过场底图（配合 W7-B6）；商店图库备选",
+      "placement": "1920×1080 背景（cover）；左侧 0–42% 已压暗放置入口文案/返回；三界门与心渊塔居中右",
+      "how": "后山入口/加载页可叠标题与进入按钮于左侧暗区；标题页三帧交叉淡入；WebP + JPG"
+    },
+    "backhill-9x16": {
+      "output": "keyart-backhill-9x16",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "jpg_bytes": 387374,
+      "jpg_quality": 76,
+      "jpg_sha256": "aada8a4653eda567f4a52fee424253dd685882f57acc58ff60410ac8832fb98f",
+      "webp_bytes": 147024,
+      "webp_quality": 62,
+      "webp_sha256": "b3dc9766f43449c0842ef0ef15c69db9496f3ccdc04f42c20a8f827965227f48",
+      "raw": "/tmp/w7b1/raw/backhill-9x16.jpg",
+      "raw_dimensions": [
+        1440,
+        2560
+      ],
+      "crop_note": "底部 9% 裁去平台「AI生成」标识 + 按画幅裁边后缩放",
+      "usage": "后山竖屏入口/加载页（移动端）与竖版海报；标题页移动端三帧之一",
+      "placement": "1080×1920 竖幅；顶部 0–16% 与底部 0–12% 已压暗留标题/按钮",
+      "how": "独立竖构图（石阶人影在下、三界门/塔居中）；WebP + JPG"
+    }
+  },
+  "constraints": {
+    "jpg_max_bytes": 400000,
+    "webp_max_bytes": 150000,
+    "text_or_watermark": false
+  }
+}

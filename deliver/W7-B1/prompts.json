@@ -1,0 +1,59 @@
+{
+  "task": "W7-B1",
+  "date": "2026-12-18",
+  "baseline": "lingxu/integration @ 2d1fa4f",
+  "generator": "GenerateImage platform text-to-image tool (tool did not return model/seed; generation call date 2026-12-18)",
+  "generation_note": "Raw outputs carry a small bottom-right platform badge ('AI生成'); process_w7_b1.py crops the bottom 9% to remove it per no-watermark card requirement. Raw files are kept outside the repo and not committed. Downstream: dark antique ink/cinnabar grade + paper fiber + film grain + dust done locally by process_w7_b1.py with fixed seeds.",
+  "assets": {
+    "title-16x9": {
+      "purpose_zh": "标题主视觉 16:9：山门云阶 + 剑修背影 + 云海；左 35% 压暗留标题/菜单",
+      "prompt": "Game title key art, 16:9 wide cinematic illustration for a dark Chinese xianxia roguelike. A lone sword cultivator in a tattered dark robe stands seen from behind on a long craggy bluestone stairway, ascending through a sea of pale mist toward a massive ancient mountain gate (stone paifang with triple upturned eaves) perched on a cliff at right-center. Deep ink-black night, muted deep teal-green mountain silhouettes, sparse cinnabar-red accents on worn gate pillars and a thin crimson ribbon on the sword, one warm lantern glowing amber under the eaves, distant layered peaks fading into dark cloud sea, faint cold moon. Style: dark antique Chinese ink-wash painting blended with rough etching and woodblock print, dry brush strokes, bleeding ink edges, coarse old paper fibers, visible pigment granulation, fine analog film grain, subtle cinnabar speckles, matte low-saturation palette, chiaroscuro, no smooth airbrushed gradients, no glossy digital rendering. Composition keeps the left 35% dark and quiet for title overlay, subject at right-center. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "2560x1440",
+      "raw_file": "/tmp/w7b1/raw/title-16x9.jpg (not committed; contains platform badge)",
+      "raw_bytes": 951645,
+      "raw_sha256": "11ef156a576b97163a7f05b67e2af42052e056afdb124934c1931ca6253f068d"
+    },
+    "title-9x16": {
+      "purpose_zh": "标题主视觉 9:16 竖版：同山门云阶/剑修背影/云海，顶部压暗留标题",
+      "prompt": "Game title key art, 9:16 vertical composition for mobile splash screen and vertical poster of a dark Chinese xianxia roguelike. A lone sword cultivator in a tattered ink-black robe seen from behind stands on a steep broken bluestone stairway winding upward through a sea of pale mist toward a massive ancient stone mountain gate (paifang with triple upturned eaves) on a cliff in the upper third. Deep ink-black night, muted deep teal-green mountain silhouettes, sparse cinnabar-red accents on worn gate pillars and a thin crimson ribbon streaming from the sword, one small warm amber lantern glowing under the eaves, distant mountain peaks fading into dark cloud sea, faint cold moon. Style: dark antique Chinese ink-wash painting with rough etching and woodblock print texture, dry brush strokes, bleeding ink edges, coarse old paper fibers, visible pigment granulation, fine analog film grain, subtle cinnabar speckles, matte low-saturation palette, strong chiaroscuro, no smooth airbrushed gradients, no glossy digital rendering. Keep upper 20 percent dark and quiet for title overlay; subject centered. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "1440x2560",
+      "raw_file": "/tmp/w7b1/raw/title-9x16.jpg (not committed; contains platform badge)",
+      "raw_bytes": 764771,
+      "raw_sha256": "891c117936405f0b9617a0fabbd28fa1bfaad69f7baedca0e41ddeb5c72b5a0b"
+    },
+    "yujian-16x9": {
+      "purpose_zh": "云游主视觉 16:9：御剑穿云 + 巨构（断环/悬桥/塔群巨构）",
+      "prompt": "Game key art, 16:9 wide cinematic illustration for the cloud-travel mode of a dark Chinese xianxia roguelike. A solitary sword cultivator in flowing dark robes rides a huge ancient bronze sword, seen from behind and slightly below, cutting diagonally through a vast night cloud sea. Colossal ruined structures loom ahead in the mist: a gigantic broken stone ring gate, a suspended ancient bridge and the silhouette of a towering pagoda-like colossus half-lost in clouds, tiny warm amber lantern lights along the ruins, a long thin cinnabar-red ribbon trailing from the flying sword. Deep ink-black and muted teal-green palette, dark mountain spires below the clouds, faint cold moonlight, sparse cinnabar red. Style: dark antique Chinese ink-wash painting with rough etching and woodblock print texture, dry brush, bleeding ink, coarse old paper fibers, pigment granulation, fine analog film grain, matte low-saturation, dramatic scale and depth, no smooth airbrushed gradients, no glossy digital rendering. Subject at right-center, left 30 percent darker and calmer. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "2560x1440",
+      "raw_file": "/tmp/w7b1/raw/yujian-16x9.jpg (not committed; contains platform badge)",
+      "raw_bytes": 773934,
+      "raw_sha256": "f30b2af0e155753aca03beaa6fa3d27d06585bdd89a88fb8538d36732320b419"
+    },
+    "yujian-9x16": {
+      "purpose_zh": "云游主视觉 9:16 竖版：御剑穿云 + 巨构，顶部压暗留标题",
+      "prompt": "Game key art, 9:16 vertical composition for the cloud-travel mode of a dark Chinese xianxia roguelike, used as mobile splash screen and vertical poster. A solitary sword cultivator in flowing dark robes rides a huge ancient bronze sword, seen from behind and slightly below, ascending diagonally through a vast night cloud sea toward colossal ruined structures looming in the upper half: a gigantic broken stone ring gate, a suspended ancient bridge and the silhouette of a towering pagoda-like colossus half-lost in clouds, tiny warm amber lantern lights along the ruins, a long thin cinnabar-red ribbon trailing from the flying sword. Deep ink-black and muted teal-green palette, dark mountain spires below the clouds, faint cold moonlight, sparse cinnabar red. Style: dark antique Chinese ink-wash painting with rough etching and woodblock print texture, dry brush, bleeding ink, coarse old paper fibers, pigment granulation, fine analog film grain, matte low-saturation, dramatic scale and depth, no smooth airbrushed gradients, no glossy digital rendering. Keep top 18 percent dark and calm for title overlay; subject at center-right. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "1440x2560",
+      "raw_file": "/tmp/w7b1/raw/yujian-9x16.jpg (not committed; contains platform badge)",
+      "raw_bytes": 764402,
+      "raw_sha256": "401766f52323fc2a09063425d5341e9e03262546a1e923894474f6265ed9e19c"
+    },
+    "backhill-16x9": {
+      "purpose_zh": "后山主视觉 16:9：三界门（三门石坊）+ 心渊塔（悬于黑潭/深渊）",
+      "prompt": "Game key art, 16:9 wide cinematic illustration for the hidden back-mountain realm of a dark Chinese xianxia roguelike. Deep in a shadowed mountain ravine stands a colossal ancient Three Realms Gate with three carved stone archways overgrown with dark moss and weathered reliefs, and beside it an impossibly tall tiered tower, the Heart Abyss Pagoda, rising from a black still pool and descending into the abyss, its eaves hung with sparse cinnabar-red lanterns and a few warm amber lamps. Pale mist drifts over dark rocks and twisted pines, a narrow stone path and tiny distant figure with a lantern approach the gate, cinnabar-red threads and faded talisman strips hang from the stone. Deep ink-black, muted teal-green, antique bronze, cinnabar red and warm amber accents only, faint cold moonlight. Style: dark antique Chinese ink-wash painting with rough etching and woodblock print texture, dry brush strokes, bleeding ink edges, coarse old paper fibers, pigment granulation, fine analog film grain, matte low-saturation, ominous but beautiful, no smooth airbrushed gradients, no glossy digital rendering. Subject at center-right, left 30 percent dark quiet mist. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "2560x1440",
+      "raw_file": "/tmp/w7b1/raw/backhill-16x9.jpg (not committed; contains platform badge)",
+      "raw_bytes": 899023,
+      "raw_sha256": "9bcc418bfe78568b7cf46d4aa53838009fc3a4b97cba86296def5e9b06c08dc5"
+    },
+    "backhill-9x16": {
+      "purpose_zh": "后山主视觉 9:16 竖版：三界门 + 心渊塔，顶部压暗留标题",
+      "prompt": "Game key art, 9:16 vertical composition for the hidden back-mountain realm of a dark Chinese xianxia roguelike, used as mobile splash screen and vertical poster. Deep in a shadowed mountain ravine stands a colossal ancient Three Realms Gate with three carved stone archways overgrown with dark moss and weathered reliefs, and beside it an impossibly tall tiered tower, the Heart Abyss Pagoda, rising from a black still pool and descending into the abyss, its eaves hung with sparse cinnabar-red lanterns and a few warm amber lamps. Pale mist drifts over dark rocks and twisted pines in the foreground, a narrow stone path and a tiny distant figure with a lantern approach the gate, cinnabar-red threads and faded talisman strips hang from the stone. Deep ink-black, muted teal-green, antique bronze, cinnabar red and warm amber accents only, faint cold moonlight. Style: dark antique Chinese ink-wash painting with rough etching and woodblock print texture, dry brush strokes, bleeding ink edges, coarse old paper fibers, pigment granulation, fine analog film grain, matte low-saturation, ominous but beautiful, no smooth airbrushed gradients, no glossy digital rendering. Keep top 18 percent dark and quiet for title overlay; subject centered. No text, no letters, no calligraphy, no seal, no watermark, no logo, no frame, no UI.",
+      "requested_size": "1440x2560",
+      "raw_file": "/tmp/w7b1/raw/backhill-9x16.jpg (not committed; contains platform badge)",
+      "raw_bytes": 629759,
+      "raw_sha256": "0862eb59a86a22d4aec49729c5a433dcdaa15cfed5b5c82d0c649f566ce6057d"
+    }
+  },
+  "postprocess_script": "deliver/W7-B1/process_w7_b1.py",
+  "rerun_postprocess": "python3 deliver/W7-B1/process_w7_b1.py --src /path/to/raw-dir"
+}

@@ -1,0 +1,615 @@
+{
+  "task": "W7-B1",
+  "check_count": 121,
+  "pass_count": 121,
+  "fail_count": 0,
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "manifest has 6 assets",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "prompts has 6 assets",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "manifest entry keyart-title-16x9",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-title-16x9.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-title-16x9.jpg copies byte-equal",
+      "ok": true,
+      "detail": "398345/398345/398345"
+    },
+    {
+      "name": "keyart-title-16x9.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-title-16x9.jpg <= 400000B",
+      "ok": true,
+      "detail": "398345 B"
+    },
+    {
+      "name": "keyart-title-16x9.jpg dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-title-16x9.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=398345 sha=de94ae61e6c9"
+    },
+    {
+      "name": "keyart-title-16x9.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-title-16x9.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=398345/de94ae61e6c9"
+    },
+    {
+      "name": "keyart-title-16x9.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-title-16x9.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-title-16x9.webp copies byte-equal",
+      "ok": true,
+      "detail": "148592/148592/148592"
+    },
+    {
+      "name": "keyart-title-16x9.webp magic",
+      "ok": true,
+      "detail": "524946466844020057454250"
+    },
+    {
+      "name": "keyart-title-16x9.webp <= 150000B",
+      "ok": true,
+      "detail": "148592 B"
+    },
+    {
+      "name": "keyart-title-16x9.webp dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-title-16x9.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=148592 sha=b836be4474d7"
+    },
+    {
+      "name": "keyart-title-16x9.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-title-16x9.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=148592/b836be4474d7"
+    },
+    {
+      "name": "keyart-title-16x9.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "manifest entry keyart-title-9x16",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-title-9x16.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-title-9x16.jpg copies byte-equal",
+      "ok": true,
+      "detail": "398075/398075/398075"
+    },
+    {
+      "name": "keyart-title-9x16.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-title-9x16.jpg <= 400000B",
+      "ok": true,
+      "detail": "398075 B"
+    },
+    {
+      "name": "keyart-title-9x16.jpg dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-title-9x16.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=398075 sha=d0c31e217f44"
+    },
+    {
+      "name": "keyart-title-9x16.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-title-9x16.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=398075/d0c31e217f44"
+    },
+    {
+      "name": "keyart-title-9x16.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-title-9x16.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-title-9x16.webp copies byte-equal",
+      "ok": true,
+      "detail": "149960/149960/149960"
+    },
+    {
+      "name": "keyart-title-9x16.webp magic",
+      "ok": true,
+      "detail": "52494646c049020057454250"
+    },
+    {
+      "name": "keyart-title-9x16.webp <= 150000B",
+      "ok": true,
+      "detail": "149960 B"
+    },
+    {
+      "name": "keyart-title-9x16.webp dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-title-9x16.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=149960 sha=0f407c834c6f"
+    },
+    {
+      "name": "keyart-title-9x16.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-title-9x16.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=149960/0f407c834c6f"
+    },
+    {
+      "name": "keyart-title-9x16.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "manifest entry keyart-yujian-16x9",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg copies byte-equal",
+      "ok": true,
+      "detail": "397289/397289/397289"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg <= 400000B",
+      "ok": true,
+      "detail": "397289 B"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=397289 sha=5aea9729fdfb"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=397289/5aea9729fdfb"
+    },
+    {
+      "name": "keyart-yujian-16x9.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp copies byte-equal",
+      "ok": true,
+      "detail": "147982/147982/147982"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp magic",
+      "ok": true,
+      "detail": "524946460642020057454250"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp <= 150000B",
+      "ok": true,
+      "detail": "147982 B"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=147982 sha=7c0d10a2949c"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=147982/7c0d10a2949c"
+    },
+    {
+      "name": "keyart-yujian-16x9.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "manifest entry keyart-yujian-9x16",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg copies byte-equal",
+      "ok": true,
+      "detail": "394622/394622/394622"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg <= 400000B",
+      "ok": true,
+      "detail": "394622 B"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=394622 sha=64946887d7b6"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=394622/64946887d7b6"
+    },
+    {
+      "name": "keyart-yujian-9x16.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp copies byte-equal",
+      "ok": true,
+      "detail": "147204/147204/147204"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp magic",
+      "ok": true,
+      "detail": "52494646fc3e020057454250"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp <= 150000B",
+      "ok": true,
+      "detail": "147204 B"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=147204 sha=d0eb90e3475a"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=147204/d0eb90e3475a"
+    },
+    {
+      "name": "keyart-yujian-9x16.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "manifest entry keyart-backhill-16x9",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg copies byte-equal",
+      "ok": true,
+      "detail": "398633/398633/398633"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg <= 400000B",
+      "ok": true,
+      "detail": "398633 B"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=398633 sha=6b3bb88ebabd"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=398633/6b3bb88ebabd"
+    },
+    {
+      "name": "keyart-backhill-16x9.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp copies byte-equal",
+      "ok": true,
+      "detail": "148882/148882/148882"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp magic",
+      "ok": true,
+      "detail": "524946468a45020057454250"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp <= 150000B",
+      "ok": true,
+      "detail": "148882 B"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp dimensions 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=148882 sha=403f6fd81e8a"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=148882/403f6fd81e8a"
+    },
+    {
+      "name": "keyart-backhill-16x9.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "manifest entry keyart-backhill-9x16",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg copies byte-equal",
+      "ok": true,
+      "detail": "387374/387374/387374"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg magic",
+      "ok": true,
+      "detail": "ffd8ffe000104a4649460001"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg <= 400000B",
+      "ok": true,
+      "detail": "387374 B"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=387374 sha=aada8a4653ed"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=387374/aada8a4653ed"
+    },
+    {
+      "name": "keyart-backhill-9x16.jpg L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp exists (art/gallery/review)",
+      "ok": true,
+      "detail": "art=True gallery=True review=True"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp copies byte-equal",
+      "ok": true,
+      "detail": "147024/147024/147024"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp magic",
+      "ok": true,
+      "detail": "52494646483e020057454250"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp <= 150000B",
+      "ok": true,
+      "detail": "147024 B"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp dimensions 1080x1920",
+      "ok": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp manifest bytes/sha",
+      "ok": true,
+      "detail": "bytes=147024 sha=b3dc9766f434"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp in L-02 ledger",
+      "ok": true,
+      "detail": "missing"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp L-02 bytes/sha match ledger",
+      "ok": true,
+      "detail": "ledger=147024/b3dc9766f434"
+    },
+    {
+      "name": "keyart-backhill-9x16.webp L-02 clearance valid",
+      "ok": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "contact-sheet.png 1920x1080",
+      "ok": true,
+      "detail": "(1920, 1080)"
+    },
+    {
+      "name": "corners-watermark-check.png exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prompts contain 6 prompts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery README exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report exists",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
