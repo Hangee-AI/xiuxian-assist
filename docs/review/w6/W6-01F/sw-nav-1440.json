@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-12-18T02:37:20.883Z",
+  "dist": "/workspace/xiuxian-assist/dist",
+  "viewport": "1440x900",
+  "redirects": [
+    {
+      "from": "/scenes.html",
+      "to": "/scenes"
+    },
+    {
+      "from": "/index.html",
+      "to": "/"
+    },
+    {
+      "from": "/panorama.html",
+      "to": "/panorama"
+    },
+    {
+      "from": "/shijing.html",
+      "to": "/shijing"
+    },
+    {
+      "from": "/yujian.html",
+      "to": "/yujian"
+    },
+    {
+      "from": "/dungeon.html",
+      "to": "/dungeon"
+    },
+    {
+      "from": "/backhill.html",
+      "to": "/backhill"
+    },
+    {
+      "from": "/petal2d.html",
+      "to": "/petal2d"
+    },
+    {
+      "from": "/abyss.html",
+      "to": "/abyss"
+    },
+    {
+      "from": "/secret-realm.html",
+      "to": "/secret-realm"
+    },
+    {
+      "from": "/viewer.html",
+      "to": "/viewer"
+    },
+    {
+      "from": "/walk.html",
+      "to": "/walk"
+    },
+    {
+      "from": "/model.html",
+      "to": "/model"
+    },
+    {
+      "from": "/scenes.html?first=1",
+      "to": "/scenes?first=1"
+    },
+    {
+      "from": "/shijing.html",
+      "to": "/shijing"
+    },
+    {
+      "from": "/abyss.html",
+      "to": "/abyss"
+    },
+    {
+      "from": "/dungeon.html",
+      "to": "/dungeon"
+    },
+    {
+      "from": "/petal2d.html",
+      "to": "/petal2d"
+    },
+    {
+      "from": "/scenes.html?first=1",
+      "to": "/scenes?first=1"
+    },
+    {
+      "from": "/shijing.html",
+      "to": "/shijing"
+    }
+  ],
+  "redirectCount": 23,
+  "pass": 10,
+  "fail": 0,
+  "results": [
+    {
+      "name": "首访标题页加载 + SW ready + controller",
+      "ok": true,
+      "detail": "title=true ready=true controller=true"
+    },
+    {
+      "name": "首访等 SW ready 3 秒后点「启航」进入场景页",
+      "ok": true,
+      "detail": "click=clicked href=http://127.0.0.1:43741/scenes.html?first=1 sceneReady=true firstRunOn=true failedDocs=0"
+    },
+    {
+      "name": "刷新标题页后点「启航」进入场景页",
+      "ok": true,
+      "detail": "title=true controller=true click=clicked+confirm href=http://127.0.0.1:43741/scenes.html?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "核心页缓存存在且非 redirected 响应",
+      "ok": true,
+      "detail": "cache=lingxu-shell-v4 entries=41 scenes={\"status\":200,\"redirected\":false} index={\"status\":200,\"redirected\":false}"
+    },
+    {
+      "name": "离线直进标题页",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/ title=灵墟 · 仙途 failedDocs=0"
+    },
+    {
+      "name": "离线直进核心页 /scenes.html?first=1",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/scenes.html?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "离线直进核心页无后缀 /scenes?first=1",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/scenes?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "离线直进后山秘境 /shijing.html?from=index",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/shijing.html?from=index#back title=灵墟 · 后山秘境 failedDocs=0"
+    },
+    {
+      "name": "离线直进云游御剑 /yujian.html?from=index",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/yujian.html?from=index title=灵墟 · 云游 failedDocs=0"
+    },
+    {
+      "name": "离线直进剑狱 /dungeon.html?from=index",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:43741/dungeon.html?from=index title=秘境 · 剑狱 failedDocs=0"
+    }
+  ]
+}
