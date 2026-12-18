@@ -1,6 +1,7 @@
 /* W7-D5 标注段（碰热文件）：仅标题页设置新增「破境闪白」开关（沿用 lingxu.settings.v1），未改路由/存档 key。 */
 /* W7-B5 触碰标注：标题页离页改走 src/w7b5.js 的到站过场（目的地主视觉 + 墨迹题字，
  * 0.76s / 轻量 0.32s / 减少动效 0ms，可点击或按键立即跳过）；路由与存档 key 未改。 */
+/* W7-B8F 标注段（碰热文件）：标题页云游/后山两帧主视觉由旧 H-03 keyart-v3-c / forest-v3 换为 B1 keyart-yujian-16x9 / keyart-backhill-16x9（只换引用，未改 7.2s 交叉淡入/9.2s 慢推/路由/存档 key）。 */
 import './style.css';
 import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
@@ -913,18 +914,23 @@ function setupYujianHint() {
 /* ---------------------------- 标题页 2.0（W7-A3） ----------------------------
    首帧「山门」已由 index.html 内联脚本立刻挂载；这里延迟挂载「云游 / 后山」两帧，
    每 7.2 秒交叉淡入并重新起慢推（9.2s ease-out），全程不碰路由与存档 key。
-   B1 主视觉（public/assets/art/w7/）到位后，把下面对应的 webp/jpg 路径替换即可。 */
+   W7-B8F：云游/后山两帧已接 B1 主视觉（public/assets/art/w7/，横 1920×1080 / 竖 1080×1920 WebP/JPG）。 */
 const TITLE_EXTRA_FRAMES = [
   {
     id: 'yun',
-    webpSrcset: './assets/scenes/resp/keyart-v3-c-960.webp 960w, ./assets/scenes/resp/keyart-v3-c-1600.webp 1600w',
-    jpgSrcset: './assets/scenes/resp/keyart-v3-c-960.jpg 960w, ./assets/scenes/resp/keyart-v3-c-1600.jpg 1600w, ./assets/scenes/keyart-v3-c.jpg 2560w',
-    src: './assets/scenes/resp/keyart-v3-c-1600.jpg',
+    portraitWebp: './assets/art/w7/keyart-yujian-9x16.webp 1080w',
+    portraitJpg: './assets/art/w7/keyart-yujian-9x16.jpg 1080w',
+    webpSrcset: './assets/art/w7/keyart-yujian-16x9.webp 1920w',
+    jpgSrcset: './assets/art/w7/keyart-yujian-16x9.jpg 1920w',
+    src: './assets/art/w7/keyart-yujian-16x9.jpg',
   },
   {
     id: 'back',
-    jpgSrcset: './assets/scenes/resp/forest-v3-640.jpg 640w, ./assets/scenes/resp/forest-v3-960.jpg 960w, ./assets/scenes/resp/forest-v3-1280.jpg 1280w, ./assets/scenes/resp/forest-v3-1440.jpg 1440w',
-    src: './assets/scenes/resp/forest-v3-1440.jpg',
+    portraitWebp: './assets/art/w7/keyart-backhill-9x16.webp 1080w',
+    portraitJpg: './assets/art/w7/keyart-backhill-9x16.jpg 1080w',
+    webpSrcset: './assets/art/w7/keyart-backhill-16x9.webp 1920w',
+    jpgSrcset: './assets/art/w7/keyart-backhill-16x9.jpg 1920w',
+    src: './assets/art/w7/keyart-backhill-16x9.jpg',
   },
 ];
 
@@ -936,6 +942,21 @@ function buildTitleFrame(def) {
   frame.id = `tb-${def.id}`;
   frame.dataset.frame = def.id;
   const pic = document.createElement('picture');
+  if (def.portraitWebp) {
+    const pw = document.createElement('source');
+    pw.media = '(orientation: portrait)';
+    pw.type = 'image/webp';
+    pw.sizes = '100vw';
+    pw.srcset = def.portraitWebp;
+    pic.appendChild(pw);
+  }
+  if (def.portraitJpg) {
+    const pj = document.createElement('source');
+    pj.media = '(orientation: portrait)';
+    pj.sizes = '100vw';
+    pj.srcset = def.portraitJpg;
+    pic.appendChild(pj);
+  }
   if (def.webpSrcset) {
     const webp = document.createElement('source');
     webp.type = 'image/webp';
@@ -944,8 +965,8 @@ function buildTitleFrame(def) {
     pic.appendChild(webp);
   }
   const img = document.createElement('img');
-  img.width = 2560;
-  img.height = 1440;
+  img.width = 1920;
+  img.height = 1080;
   img.alt = '';
   img.decoding = 'async';
   img.sizes = '100vw';

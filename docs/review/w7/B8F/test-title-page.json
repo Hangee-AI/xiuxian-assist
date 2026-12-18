@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-18T19:32:23.443Z",
+  "base": "http://127.0.0.1:44841",
+  "pass": 31,
+  "fail": 0,
+  "results": [
+    {
+      "name": "1440 首屏可见 ≤1.5s",
+      "ok": true,
+      "note": "FCP 432ms"
+    },
+    {
+      "name": "1440 标题「灵墟」可见",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 三帧挂载（gate/yun/back）",
+      "ok": true,
+      "note": "gate,yun,back"
+    },
+    {
+      "name": "1440 三帧图片均加载",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 首帧为山门且章节指示同步",
+      "ok": true,
+      "note": "壹 · 山门"
+    },
+    {
+      "name": "1440 菜单=继续命途/新开一世 + 八项副菜单",
+      "ok": true,
+      "note": "继续命途/新开一世 | 云游/后山秘境/命簿/分享卡/存档/设置/说明/制作名单"
+    },
+    {
+      "name": "1440 无横向滚动",
+      "ok": true,
+      "note": "1440/1440"
+    },
+    {
+      "name": "1440 标题/副标/帧慢推有动画",
+      "ok": true,
+      "note": "titleBreath/titleSubBreath/titleFramePush"
+    },
+    {
+      "name": "三帧自动交叉淡入（7.2s 轮换）",
+      "ok": true,
+      "note": "gate → yun"
+    },
+    {
+      "name": "同一时刻仅一帧 on/active",
+      "ok": true,
+      "note": "[{\"id\":\"gate\",\"on\":false,\"active\":false},{\"id\":\"yun\",\"on\":true,\"active\":true},{\"id\":\"back\",\"on\":false,\"active\":false}]"
+    },
+    {
+      "name": "第三帧后山可切换且指示同步",
+      "ok": true,
+      "note": "back/叁 · 后山"
+    },
+    {
+      "name": "hover 菜单触发音效（hoverPlays +1）",
+      "ok": true,
+      "note": "0 → 1"
+    },
+    {
+      "name": "命簿面板可开且含「存档 · 三档」入口",
+      "ok": true,
+      "note": "命簿 → 存档 · 三档 → closed=true"
+    },
+    {
+      "name": "设置面板可开",
+      "ok": true,
+      "note": "设置"
+    },
+    {
+      "name": "说明面板可开",
+      "ok": true,
+      "note": "说明"
+    },
+    {
+      "name": "制作名单面板可开",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "1440 无 JS 异常",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 无资源 404（除已知缺视频）",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 首屏可见 ≤1.5s",
+      "ok": true,
+      "note": "FCP 320ms"
+    },
+    {
+      "name": "390 三帧挂载",
+      "ok": true,
+      "note": "gate,yun,back"
+    },
+    {
+      "name": "390 无横向滚动",
+      "ok": true,
+      "note": "390/390"
+    },
+    {
+      "name": "390 触控目标 ≥44px（副菜单 / 主按钮）",
+      "ok": true,
+      "note": "sec>44 main>58"
+    },
+    {
+      "name": "390 主按钮对比度（深字 + 金底）",
+      "ok": true,
+      "note": "rgb(27, 20, 10)"
+    },
+    {
+      "name": "390 无 JS 异常",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸",
+      "ok": true,
+      "note": "{\"active\":\"gate\",\"cyclable\":false,\"titleAnim\":\"none\",\"frameAnim\":\"none\",\"activeLater\":\"gate\"}"
+    },
+    {
+      "name": "?from=yujian 兼容：页面正常且记录来源",
+      "ok": true,
+      "note": "data-from=yujian"
+    },
+    {
+      "name": "?intro=1 旧链接可打开标题页",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "#auto 旧链接仍自动进入 panorama.html",
+      "ok": true,
+      "note": "/panorama.html"
+    },
+    {
+      "name": "menu-yujian 路由不变（yujian?from=index）",
+      "ok": true,
+      "note": "http://127.0.0.1:44841/yujian.html?from=index"
+    },
+    {
+      "name": "menu-shijing 路由不变（shijing?from=index）",
+      "ok": true,
+      "note": "http://127.0.0.1:44841/shijing.html?from=index"
+    },
+    {
+      "name": "menu-new 路由不变（scenes?first=1）",
+      "ok": true,
+      "note": "http://127.0.0.1:44841/scenes.html?first=1"
+    }
+  ],
+  "summary": {
+    "desktop": {
+      "fcp": 432,
+      "titleVisible": true,
+      "titleText": "灵墟",
+      "menu": [
+        "继续命途",
+        "新开一世"
+      ],
+      "secondary": [
+        "云游",
+        "后山秘境",
+        "命簿",
+        "分享卡",
+        "存档",
+        "设置",
+        "说明",
+        "制作名单"
+      ],
+      "frames": [
+        "gate",
+        "yun",
+        "back"
+      ],
+      "active": "gate",
+      "sceneOn": "壹 · 山门",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "hasSavesMenu": true,
+      "titleAnim": "titleBreath",
+      "frameAnim": "titleFramePush",
+      "subtitleAnim": "titleSubBreath",
+      "bgReady": true
+    },
+    "mobile": {
+      "fcp": 320,
+      "frames": [
+        "gate",
+        "yun",
+        "back"
+      ],
+      "scrollW": 390,
+      "innerW": 390,
+      "minBtnH": 44,
+      "titleFs": "58.5px",
+      "sceneHidden": true,
+      "menu": [
+        58,
+        64
+      ],
+      "primaryTextColor": "rgb(27, 20, 10)",
+      "primaryBg": "linear-gradient(rgb(247, 227, 182), rgb(215, 180, 117))"
+    }
+  }
+}

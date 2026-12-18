@@ -86,7 +86,7 @@ fi
 # 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
 # 用 cp -r 整目录覆盖会把线上体积撑大四倍
 # W6-15：补 endings（H-04X 8 张结局 CG；此前白名单遗漏导致发布树/线上缺失）
-for d in beasts npc pano scenes cg video voice hero endings; do
+for d in beasts npc pano scenes cg art video voice hero endings; do
   src="public/assets/$d"
   dst="dist-share/assets/$d"
   [ -d "$src" ] || continue
@@ -126,6 +126,20 @@ cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.webp" "$ROOT/dist-share/
 cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-960.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-960.jpg"
 cp -f "$ROOT/public/assets/scenes/resp/keyart-v3-a-1600.jpg" "$ROOT/dist-share/assets/scenes/resp/keyart-v3-a-1600.jpg"
 cp -f "$ROOT/public/assets/scenes/keyart-v3-a.jpg" "$ROOT/dist-share/assets/scenes/keyart-v3-a.jpg"
+# W7-B8F：标题页三帧接 B1 keyart（public/assets/art/w7/），旧发布目录同样必须显式覆盖同步。
+mkdir -p "$ROOT/dist-share/assets/art/w7"
+cp -f "$ROOT/public/assets/art/w7/keyart-title-16x9.webp" "$ROOT/dist-share/assets/art/w7/keyart-title-16x9.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-title-16x9.jpg" "$ROOT/dist-share/assets/art/w7/keyart-title-16x9.jpg"
+cp -f "$ROOT/public/assets/art/w7/keyart-title-9x16.webp" "$ROOT/dist-share/assets/art/w7/keyart-title-9x16.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-title-9x16.jpg" "$ROOT/dist-share/assets/art/w7/keyart-title-9x16.jpg"
+cp -f "$ROOT/public/assets/art/w7/keyart-yujian-16x9.webp" "$ROOT/dist-share/assets/art/w7/keyart-yujian-16x9.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-yujian-16x9.jpg" "$ROOT/dist-share/assets/art/w7/keyart-yujian-16x9.jpg"
+cp -f "$ROOT/public/assets/art/w7/keyart-yujian-9x16.webp" "$ROOT/dist-share/assets/art/w7/keyart-yujian-9x16.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-yujian-9x16.jpg" "$ROOT/dist-share/assets/art/w7/keyart-yujian-9x16.jpg"
+cp -f "$ROOT/public/assets/art/w7/keyart-backhill-16x9.webp" "$ROOT/dist-share/assets/art/w7/keyart-backhill-16x9.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-backhill-16x9.jpg" "$ROOT/dist-share/assets/art/w7/keyart-backhill-16x9.jpg"
+cp -f "$ROOT/public/assets/art/w7/keyart-backhill-9x16.webp" "$ROOT/dist-share/assets/art/w7/keyart-backhill-9x16.webp"
+cp -f "$ROOT/public/assets/art/w7/keyart-backhill-9x16.jpg" "$ROOT/dist-share/assets/art/w7/keyart-backhill-9x16.jpg"
 
 # 发布目录里不放大件：world 点云 + glb 只有一个 3D 彩蛋页用得上，
 # 但它们会让每次 push 都超时（历史上就是这么把仓库撑到 200MB+ 的）。
@@ -227,7 +241,7 @@ grep -oE '(src|href)="\./assets/[^"]+"' "$ROOT/dist/index.html" |
 [ -f "$ROOT/_headers" ] && cp -f "$ROOT/_headers" "$PORT/"
 mkdir -p "$PORT/assets"
 # W6-18 / P0-3：白名单补 endings（H-04X 8 张结局 CG；此前遗漏导致线上全部 SPA 回退）
-for d in npc beasts pano scenes cg video voice music fonts hero endings; do
+for d in npc beasts pano scenes cg art video voice music fonts hero endings; do
   [ -d "$ROOT/dist-share/assets/$d" ] && cp -r "$ROOT/dist-share/assets/$d" "$PORT/assets/"
 done
 # W6-18 / P0-2：远端基底可能残留未授权音频，显式删除（intro-amb 保留）

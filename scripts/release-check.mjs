@@ -54,10 +54,11 @@ if (fs.existsSync(shareLite)) {
   check('发布目录 gate-lite 与 public 同步', pubIsWebp, 'dist-share 未生成（发布阶段显式覆盖同步）');
 }
 
-// H-03W 起首页主视觉改为 keyart-v3-a（WebP + JPG 兜底，响应式多档）。
+// W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/，WebP + JPG 兜底）；
+// 兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
 // 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
 const keyartRefs = [...new Set(
-  [...index.matchAll(/\.\/assets\/scenes\/(?:resp\/)?keyart-v3-[a-z0-9-]+\.(?:webp|jpg)/gi)]
+  [...index.matchAll(/\.\/assets\/(?:art\/w7\/|scenes\/(?:resp\/)?)keyart-[a-z0-9-]+\.(?:webp|jpg)/gi)]
     .map((m) => m[0]),
 )];
 const keyartWebp = keyartRefs.filter((p) => /\.webp$/i.test(p)).length;
@@ -80,7 +81,20 @@ check('首页主视觉文件存在（防 404）',
   keyartRefs.length ? (missingKeyart.length ? `缺失/坏图：${missingKeyart.join(', ')}` : `${keyartRefs.length} 项均在 dist 落盘`) : '无引用');
 
 // 标题主视觉源文件（publish.sh 显式覆盖 + 发布目录同步校验共用）
+// W7-B8F：标题页三帧已接 B1 keyart；旧 H-03 keyart-v3-a 仍被序章/破境演出引用，保留校验。
 const KEYART_SOURCES = [
+  'assets/art/w7/keyart-title-16x9.webp',
+  'assets/art/w7/keyart-title-16x9.jpg',
+  'assets/art/w7/keyart-title-9x16.webp',
+  'assets/art/w7/keyart-title-9x16.jpg',
+  'assets/art/w7/keyart-yujian-16x9.webp',
+  'assets/art/w7/keyart-yujian-16x9.jpg',
+  'assets/art/w7/keyart-yujian-9x16.webp',
+  'assets/art/w7/keyart-yujian-9x16.jpg',
+  'assets/art/w7/keyart-backhill-16x9.webp',
+  'assets/art/w7/keyart-backhill-16x9.jpg',
+  'assets/art/w7/keyart-backhill-9x16.webp',
+  'assets/art/w7/keyart-backhill-9x16.jpg',
   'assets/scenes/resp/keyart-v3-a-960.webp',
   'assets/scenes/resp/keyart-v3-a-1600.webp',
   'assets/scenes/resp/keyart-v3-a-960.jpg',
