@@ -1,0 +1,224 @@
+{
+  "task": "W7-B3 12 人立绘 + 阿蘅 4 表情",
+  "generated": "2026-12-19",
+  "tool": "GenerateImage (platform text-to-image)",
+  "model": "未由工具返回（模型/权重/商用条款待归档）",
+  "seed": "未由工具返回",
+  "raw_size": [
+    1680,
+    2240
+  ],
+  "note": "raw 不入库；原始输出右下角带「AI生成」标识，后处理先裁除再抠透明底。",
+  "rejected_variants": [
+    {
+      "raw_file": "zhaoyu.jpg",
+      "reason": "手部多指畸形，弃用；改用 zhaoyu_v2.jpg"
+    },
+    {
+      "raw_file": "jiangyi.jpg",
+      "reason": "面部偏中性、半块玉不明确，弃用；改用 jiangyi_v2.jpg"
+    },
+    {
+      "raw_file": "xiaoman.jpg",
+      "reason": "画风偏水彩动漫、不够暗黑墨线，弃用；改用 xiaoman_v2.jpg"
+    },
+    {
+      "raw_file": "aheng-jing.jpg",
+      "reason": "早期单张低发髻试稿；四表情统一改用 aheng-sheet.jpg 分镜，单张只留作 raw 比对"
+    }
+  ],
+  "items": [
+    {
+      "key": "aheng",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. A-Heng, a 19-year-old Chinese female outer-sect disciple: slender build, oval face, clear brown eyes, calm steady neutral expression with lips closed and relaxed brows, black hair gathered in a high bun tied with a thin cinnabar-red ribbon whose long tails hang beside her neck, loose strands framing her face, wearing a plain dark ink-teal disciple robe with a faded cinnabar-red collar and a worn bamboo scroll tube at her waist, one hand resting on the bamboo tube, faint ink stain on her fingertips, no jewelry. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "aheng_base.jpg",
+      "raw_bytes": 730559,
+      "raw_sha256": "1f52601b615e19975654b8345d8169e24aec9ce2497ef68a59f3df0e2a50ca12",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "shen",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Shen San, a 27-year-old Chinese male outer-sect disciple: lean broad-shouldered build, weathered face with light stubble, lazy half-smile, sleepy clever eyes, messy dark hair tied in a low loose ponytail with a worn cloth strip, faded grey-brown short outer-disciple robe over a dark undershirt, sleeves pushed up showing calloused forearms, a long sword still in its white-worn cloth-wrapped scabbard slung diagonally across his back, a plain wine gourd tied at his waist, a frayed sword tassel on his wrist. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "shen.jpg",
+      "raw_bytes": 914177,
+      "raw_sha256": "263ddf66e34f4f59d1e233c4b0b84700d94d053f0b1f36da952c395aae51c31f",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "qingwu",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Qingwu, a 21-year-old Chinese female stream-side recluse cultivator: slender gentle build, soft oval face, calm downcast eyes with a faint warm smile, long black hair in a low loose bun pinned with a single white jade hairpin, pale celadon-teal gauze robe with wide sleeves over a cream inner robe, holding a half-full woven bamboo herb basket with fresh herbs and a rolled old scroll against her waist, hands slightly red from cold stream water, damp hem, no jewelry other than the jade pin. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "qingwu.jpg",
+      "raw_bytes": 658580,
+      "raw_sha256": "0f510e12e4c644e0b800e020df900f03f69d4862b273f076743a987403659e01",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "baitang",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Baitang, a 22-year-old Chinese female sword cultivator: athletic upright build, sharp bright eyes, firm closed mouth, confident direct gaze, black hair in a high ponytail tied with a dark teal band, wearing an off-white cream narrow-sleeve martial robe with dark ink-teal sash and a worn leather forearm bracer, a long straight sword with an old cracked scabbard bound in copper wire slung across her back, her right hand wrapped in old linen bandage resting on the sword hilt, a faded cinnabar-red sword tassel at her wrist. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "baitang.jpg",
+      "raw_bytes": 713494,
+      "raw_sha256": "a6abe9509951dbf162e355171764c91acd1b3bc770bf7ecff56e077a0b698a95",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "xiaoman",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Xiaoman, a 15-year-old Chinese girl medicine apprentice: short small wiry frame, round plain peasant face with freckles and a dark soil smudge on one cheek, narrow bright ink-drawn eyes, wide unguarded shy grin showing a chipped tooth, black hair in two short messy braids tied with brown cloth strips, wearing an earthy brown patched short tunic with rolled-up sleeves and a stained herb apron, carrying a woven bamboo herb basket on her back and holding a bundle of wild herbs against her chest with both small rough hands, soil under her nails. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, NOT big-eyed moe, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "xiaoman_v2.jpg",
+      "raw_bytes": 955222,
+      "raw_sha256": "289d3749c41fae936412dc0236d2f209683709789b78a88e6c2289abc85a6e33",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "peiqi",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Peiqi, a 30-year-old Chinese male outer-sect handyman: sturdy lean weathered build, tanned lined face with short stubble, honest crooked smile, short black hair tied with a dark cloth band, wearing a patched grey-brown short jacket with rope belt and a straw rain cape draped over his shoulders, a bamboo carrying pole resting across one shoulder with two herb bundles and a cloth bundle, a small warm paper lantern tied at his waist, coarse chapped hands, frayed straw sandals visible at bottom. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "peiqi.jpg",
+      "raw_bytes": 936060,
+      "raw_sha256": "9c6754394f1a92030e641e4928d34f8051d5000bbde43f1bc687649db0afb41f",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "zhouyan",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Zhou Yan, a 20-year-old Chinese male sword disciple: lean tall, sharp clean-shaven face, cool reserved expression, intense steady eyes, black hair in a neat high topknot secured with a simple dark wood pin, dark indigo-blue narrow-sleeve sword disciple robe with subdued silver-grey trim and a neat sash, holding a polished straight sword upright beside him with a cloth-wrapped hilt, pale calloused sword hand, no stubble, upright disciplined posture. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "zhouyan.jpg",
+      "raw_bytes": 678142,
+      "raw_sha256": "f7f4ae1ef6f2a68bd0f6aa2428329af5eb13f1e915a489734316ff074850b586",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "zhaoyu",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Zhao Yu, a 24-year-old Chinese male inner-sect disciple: thin gaunt pale face with tired dark circles, slightly stooped shoulders, quiet downcast wary eyes, reserved lips, black hair tied low with a faded grey-blue cloth strip, neat dark slate-blue inner-disciple robe with faded grey trim, holding one closed old thread-bound book against his chest with his right hand clearly drawn with exactly five fingers visibly gripping the book, fingertips stained black with ink, his left arm hanging straight down with the hand hidden inside the wide sleeve, a white mourning cord knotted around his right wrist. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hand with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "zhaoyu_v2.jpg",
+      "raw_bytes": 634360,
+      "raw_sha256": "5539a97b64db2f6e56fbc2e5829cec079ed6313f0eb21d0167ad1e5f200f8d87",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "jiangyi",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Jiang Yi, a 27-year-old Chinese woman of the demonic path: tall slender graceful build, clearly feminine sharp mature face with high cheekbones, dark cinnabar-red lips, cool mocking half-smile, appraising half-lidded eyes, long loose black hair half-tied with a tarnished silver hairpin and dark red ribbon, wearing an asymmetrical black robe with deep cinnabar-red layered collar and wide sleeves and subtle dark silver embroidery, long dark nails, her right hand elegantly holding half of a broken white jade disc with a visibly jagged broken edge, fingers clearly five, poised and dangerous. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hand with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "jiangyi_v2.jpg",
+      "raw_bytes": 698731,
+      "raw_sha256": "43c9ebe451c5facb985e450e4375c2e4aab16d19ed964e7250199e6a0df5fd53",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "swordmaid",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Sword Tomb Keeper Maid, a 22-year-old Chinese female sword-tomb attendant: lean weathered build, terse unsmiling face, wind-chapped cheeks, sharp watchful eyes, black hair in a tight low bun tied with a plain grey cloth strip, a few windblown strands across her face, coarse dark grey-blue servant robe with patched cuffs and dust on sleeves, holding a nameless sheathed sword vertically with both hands in front of her, a grey polishing rag tucked into her sash, chapped calloused hands, no jewelry. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "swordmaid.jpg",
+      "raw_bytes": 636164,
+      "raw_sha256": "17fadbcd5ab08ab54bbc86e5b9da8f4ad51453f284df75a874738a5a946d3e7c",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "lib_clerk",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Old Library Clerk, a 70-year-old Chinese male keeper of a sect scripture pavilion: thin stooped frame, bald crown with white hair at the sides tied in a small bun with a wooden pin, long grey-white beard, deep ink-drawn wrinkles, kind weary clouded eyes, wearing a faded old indigo-blue robe with dark ink stains on the cuffs, holding a thick worn thread-bound book against his chest with one clearly drawn hand of five fingers, fingertips stained black with ink, a rolled scroll tucked under his other arm. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "lib_clerk.jpg",
+      "raw_bytes": 834448,
+      "raw_sha256": "f7b6b844f9ada4860a391b70ef724b6511297d7d5e0a1f1c654c97f04a24f581",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "zongzhu",
+      "prompt": "[PURPOSE]: Character portrait asset for a dark Chinese xianxia game, used in character panel, event cards, and story key scenes at 1440px and 390px UI sizes. Half-body waist-up portrait, three-quarter view facing viewer. Sect Master, a 48-year-old Chinese male sect leader: tall upright imposing build, strong clean-featured face with a short neat black beard and grey at the temples, calm stern piercing eyes, black hair in a high topknot secured with a dark antique-gold crown pin, wearing a formal black robe with subtle antique-gold cloud-pattern trim and a deep cinnabar-red inner collar, broad shoulders, both hands clasped behind his back, a pale green jade sect token hanging at his waist on a red cord, dignified weathered presence. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "zongzhu.jpg",
+      "raw_bytes": 450505,
+      "raw_sha256": "30d21085e2d235c6c6fbc25c0e49c0b7c06fadd915dfaa929b85289019af6caf",
+      "raw_size": [
+        1680,
+        2240
+      ]
+    },
+    {
+      "key": "aheng-jing",
+      "prompt": "[PURPOSE]: Character expression sheet asset for a dark Chinese xianxia game, four separate half-body portraits of the same heroine for emotional expression states in character panel and story scenes. Exactly 2 columns by 2 rows, four separate portraits of the SAME 19-year-old Chinese female outer-sect disciple A-Heng, identical face, identical black hair loosely tied in a high bun with a thin cinnabar-red cord, identical plain dark ink-teal disciple robe with faded cinnabar-red collar and waist sash, identical worn bamboo scroll tube at waist, identical framing waist-up three-quarter view, identical lighting. Top-left: calm neutral expression, level gaze, lips closed, brows relaxed, shoulders steady. Top-right: warm genuine smile with eyes crinkled, head tilted slightly, shoulders relaxed, one hand lightly touching her collar. Bottom-left: grief and hurt, brows drawn upward, eyes wet and reddened, lips pressed together, head lowered, one hand clutching the front of her robe. Bottom-right: fierce resolve, jaw set, brows sharp and lowered, steady cold eyes, leaning slightly forward, chin lifted, cinnabar hair cord and collar sharp in wind. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "aheng-sheet.jpg",
+      "raw_bytes": 742645,
+      "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+      "raw_size": [
+        1680,
+        2240
+      ],
+      "sheet_cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "aheng-xiao",
+      "prompt": "[PURPOSE]: Character expression sheet asset for a dark Chinese xianxia game, four separate half-body portraits of the same heroine for emotional expression states in character panel and story scenes. Exactly 2 columns by 2 rows, four separate portraits of the SAME 19-year-old Chinese female outer-sect disciple A-Heng, identical face, identical black hair loosely tied in a high bun with a thin cinnabar-red cord, identical plain dark ink-teal disciple robe with faded cinnabar-red collar and waist sash, identical worn bamboo scroll tube at waist, identical framing waist-up three-quarter view, identical lighting. Top-left: calm neutral expression, level gaze, lips closed, brows relaxed, shoulders steady. Top-right: warm genuine smile with eyes crinkled, head tilted slightly, shoulders relaxed, one hand lightly touching her collar. Bottom-left: grief and hurt, brows drawn upward, eyes wet and reddened, lips pressed together, head lowered, one hand clutching the front of her robe. Bottom-right: fierce resolve, jaw set, brows sharp and lowered, steady cold eyes, leaning slightly forward, chin lifted, cinnabar hair cord and collar sharp in wind. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "aheng-sheet.jpg",
+      "raw_bytes": 742645,
+      "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+      "raw_size": [
+        1680,
+        2240
+      ],
+      "sheet_cell": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "aheng-shang",
+      "prompt": "[PURPOSE]: Character expression sheet asset for a dark Chinese xianxia game, four separate half-body portraits of the same heroine for emotional expression states in character panel and story scenes. Exactly 2 columns by 2 rows, four separate portraits of the SAME 19-year-old Chinese female outer-sect disciple A-Heng, identical face, identical black hair loosely tied in a high bun with a thin cinnabar-red cord, identical plain dark ink-teal disciple robe with faded cinnabar-red collar and waist sash, identical worn bamboo scroll tube at waist, identical framing waist-up three-quarter view, identical lighting. Top-left: calm neutral expression, level gaze, lips closed, brows relaxed, shoulders steady. Top-right: warm genuine smile with eyes crinkled, head tilted slightly, shoulders relaxed, one hand lightly touching her collar. Bottom-left: grief and hurt, brows drawn upward, eyes wet and reddened, lips pressed together, head lowered, one hand clutching the front of her robe. Bottom-right: fierce resolve, jaw set, brows sharp and lowered, steady cold eyes, leaning slightly forward, chin lifted, cinnabar hair cord and collar sharp in wind. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "aheng-sheet.jpg",
+      "raw_bytes": 742645,
+      "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+      "raw_size": [
+        1680,
+        2240
+      ],
+      "sheet_cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "key": "aheng-jue",
+      "prompt": "[PURPOSE]: Character expression sheet asset for a dark Chinese xianxia game, four separate half-body portraits of the same heroine for emotional expression states in character panel and story scenes. Exactly 2 columns by 2 rows, four separate portraits of the SAME 19-year-old Chinese female outer-sect disciple A-Heng, identical face, identical black hair loosely tied in a high bun with a thin cinnabar-red cord, identical plain dark ink-teal disciple robe with faded cinnabar-red collar and waist sash, identical worn bamboo scroll tube at waist, identical framing waist-up three-quarter view, identical lighting. Top-left: calm neutral expression, level gaze, lips closed, brows relaxed, shoulders steady. Top-right: warm genuine smile with eyes crinkled, head tilted slightly, shoulders relaxed, one hand lightly touching her collar. Bottom-left: grief and hurt, brows drawn upward, eyes wet and reddened, lips pressed together, head lowered, one hand clutching the front of her robe. Bottom-right: fierce resolve, jaw set, brows sharp and lowered, steady cold eyes, leaning slightly forward, chin lifted, cinnabar hair cord and collar sharp in wind. Art style: dark antique Chinese ink-wash painting blended with rough woodblock etching, bold dry-brush ink linework, visible brush strokes, hand-inked face with expressive realistic eyes, subtle skin texture and fine lines, natural East Asian features, anatomically correct hands with drawn knuckles, limited palette of ink black, muted teal-green, cinnabar red, old paper beige and warm amber accents only, deep chiaroscuro, matte low saturation, coarse old paper fibers, subtle cinnabar speckles, fine analog film grain, NOT airbrushed, NOT plastic skin, NOT glossy 3D render, NOT anime, no smooth gradient. Isolated single figure with clean dark ink contour on a flat uniform pure white background, no scenery, no shadow on background, no text, no calligraphy, no seal, no watermark, no logo, no frame. Subject fills upper 80 percent of frame, bottom 12 percent empty white background.",
+      "raw_file": "aheng-sheet.jpg",
+      "raw_bytes": 742645,
+      "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+      "raw_size": [
+        1680,
+        2240
+      ],
+      "sheet_cell": [
+        1,
+        1
+      ]
+    }
+  ]
+}

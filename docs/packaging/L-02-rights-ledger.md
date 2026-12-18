@@ -2,9 +2,10 @@
 
 > 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
 > **W7-B2 增补（2026-12-19）**：新增 `public/assets/cg/**` 60 个文件（30 张高光事件插画 × JPG/WebP，共 9,466,258 B），逐项已计入 JSON（190 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，60 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B2.md` 与 JSON `w7_b2` 段。
+> **W7-B3 增补（2026-12-19）**：新增 `public/assets/npc/w7/**` 16 个文件（12 人 + 阿蘅 4 表情，透明底 PNG8，共 2,677,888 B，单张最大 192,196 B ≤200KB）；逐项已计入 JSON（146 条）；因平台生图模型/条款未归档、raw 右下角「AI生成」标识按卡面裁除，16 条按 B1 同口径暂标 `clearance=BLOCKED`，待 lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B3.md` 与 JSON `w7_b3` 段。
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
 > **W7-B1 增补（2026-12-18）**：新增 `public/assets/art/w7/**` 12 个文件（6 张主视觉 × JPG/WebP，共 3,263,982 B），逐项已计入 JSON（142 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，12 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B1.md` 与 JSON `w7_b1` 段。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 202 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 218 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
@@ -12,8 +13,8 @@
 
 ## 0. 一句话结论与一致率
 
-- **仓库包内运行素材 = `public/assets/**`，共 202 个文件 / 48,969,639 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 72 / 12,730,240 B）；台账逐项 202 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**130 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
-- **一致率：100.00%**（`matched=202`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **仓库包内运行素材 = `public/assets/**`，共 218 个文件 / 51,647,527 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 88 / 15,408,128 B）；台账逐项 218 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**130 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
+- **一致率：100.00%**（`matched=218`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
 - **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
 - **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
@@ -36,9 +37,10 @@
 | H-04X 结局 CG（4 族 × 横/竖） | 8 | 2,547,229 | `public/assets/endings/**` |
 | W7-B1 主视觉（3 张 × 16:9/9:16 × JPG/WebP） | 12 | 3,263,982 | `public/assets/art/w7/**` |
 | W7-B2 高光事件插画（30 张 × JPG/WebP） | 60 | 9,466,258 | `public/assets/cg/w7-e*.{jpg,webp}` |
-| **包内合计** | **202** | **48,969,639** | `public/assets/**` |
+| W7-B3 立绘（12 人 + 阿蘅 4 表情 × 透明底 PNG8） | 16 | 2,677,888 | `public/assets/npc/w7/**` |
+| **包内合计** | **218** | **51,647,527** | `public/assets/**` |
 
-> 不在 202 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
+> 不在 218 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
 
 ---
 
@@ -215,7 +217,7 @@
 | H-04C 苏持戒尺独立层（非包内） | `docs/art/gen/h04c/prop_su_law_ruler.png` | 只在 `docs/art/gen/h04c/`，**未进 public/**；H-04C manifest 自身标 `BLOCKED: 底图缺失`；不属包内资产 |
 | H-03 候选剑冢（未入库） | `deliver/H-03/candidates/h03-sword-v3-candidate.{png,jpg}` | 候选-未入库，不随包（manifest `status: candidate-not-admitted`） |
 | H-04 SDXL 参考产物 | `compare-sdxl-vs-ds8.png`、H-04 10 张草稿（远端 H-04/H-04R） | 禁止交付；当前 `public/` 0 命中；见 G-05 |
-| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 202 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
+| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 218 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
 
 ### 8.2 有文件无（旧）台账 → 本台账已补入
 
@@ -392,3 +394,11 @@ curl -sS -o /dev/null -w 'THIRD_PARTY %{http_code} %{content_type} %{size_downlo
 grep -rniE "sdxl|compare-sdxl" public assets 2>/dev/null | wc -l
 grep -rniE "sdxl|compare-sdxl" /tmp/publish-tree --exclude-dir=.git | wc -l
 ```
+
+## 16. W7-B3 立绘增补（2026-12-19）
+
+- **新增包内文件**：`public/assets/npc/w7/` 共 16 张透明底 PNG8（768×1024，单张 129,142–192,196 B，合计 2,677,888 B）：12 人立绘（阿蘅 `aheng.png`、沈三、青梧、白棠、小满、裴七、周砚、赵阈、绛衣、守剑婢、老执事、宗主）+ 阿蘅四表情（`aheng-jing/xiao/shang/jue.png`）。逐文件字节/尺寸/sha256 见 `deliver/W7-B3/output-manifest.json`。
+- **生成与改动**：平台文生图 GenerateImage（2026-12-19）；原始 1680×2240 输出右下角带「AI生成」标识，已按 B1 同口径在抠底前裁除（单张裁底部 200px；四表情来自 1680×2240 2×2 分镜单格，裁顶部分格线 20px + 底部 190px）；随后中性纸白漫水抠底 + 轮廓 36px 白度软 alpha + 透明底重排 + PNG8 调色板量化（≤200KB）。原始 raw 不入库，prompt/原始哈希见 `deliver/W7-B3/prompts.json`。
+- **授权状态**：与 B1 一致，平台生图模型权重/商用条款未由工具返回、无法归档，16 条均标 **`clearance=BLOCKED`**（不伪标 CLEAR）；须由 lead 补平台条款/模型信息与 Steam 预生成 AI 披露回执。若平台条款要求保留生成标识，需 lead 拍板（见 `docs/handoff/REPORT_W7-B3.md` 残留待拍板）。
+- **运行时落位**：`src/scenes.js` 顶部 W7-B3 触碰标注段 + `W7B3_PORTRAITS` 层；人物面板/事件卡/结局登场复用；阿蘅 4 表情仅内存态切换（不写存档、不改路由与存档 key）。未改 B1 `public/assets/art/w7/**`、A3 标题页 `index.html/src/main.js`。
+- **校验**：`node scripts/verify-rights-ledger.mjs` → `match 146/146`，`files_not_in_ledger=0`，`pass=true`，一致率 100.00%（结果副本 `docs/review/w7/B3/verify-rights-ledger.json`）。

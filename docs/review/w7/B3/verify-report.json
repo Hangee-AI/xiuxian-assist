@@ -1,0 +1,1539 @@
+{
+  "task": "W7-B3",
+  "baseline": "2d1fa4f",
+  "checks": {
+    "assets": {
+      "count": 16,
+      "total_bytes": 2677888,
+      "max_bytes": 192196,
+      "min_bytes": 129142,
+      "items": [
+        {
+          "key": "aheng",
+          "file": "public/assets/npc/w7/aheng.png",
+          "bytes": 184001,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4904,
+          "partial_alpha_ratio": 0.0086,
+          "sha256": "df7b96fcfbb4e10649be58ddded7b8df8b34a4a4f8ab96207438970b9cb87576",
+          "claims": {
+            "key": "aheng",
+            "char": "阿蘅",
+            "expr": "静",
+            "label": "阿蘅 · 静（基础立绘）",
+            "raw_file": "aheng_base.jpg",
+            "raw_sha256": "1f52601b615e19975654b8345d8169e24aec9ce2497ef68a59f3df0e2a50ca12",
+            "path": "public/assets/npc/w7/aheng.png",
+            "review": "docs/review/w7/B3/aheng.png",
+            "bytes": 184001,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "df7b96fcfbb4e10649be58ddded7b8df8b34a4a4f8ab96207438970b9cb87576",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                64,
+                0,
+                1647,
+                2040
+              ],
+              "placed": [
+                20,
+                86,
+                728,
+                938
+              ],
+              "scale": 0.4599,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "shen",
+          "file": "public/assets/npc/w7/shen.png",
+          "bytes": 136495,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4336,
+          "partial_alpha_ratio": 0.0102,
+          "sha256": "8ff2bb9c748b1fdd705e656b274107e3d92d11f4d6f94bb2ad67421a1e7a8f53",
+          "claims": {
+            "key": "shen",
+            "char": "沈三",
+            "expr": null,
+            "label": "沈三 · 同期外门",
+            "raw_file": "shen.jpg",
+            "raw_sha256": "263ddf66e34f4f59d1e233c4b0b84700d94d053f0b1f36da952c395aae51c31f",
+            "path": "public/assets/npc/w7/shen.png",
+            "review": "docs/review/w7/B3/shen.png",
+            "bytes": 136495,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 96,
+            "sha256": "8ff2bb9c748b1fdd705e656b274107e3d92d11f4d6f94bb2ad67421a1e7a8f53",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                33,
+                0,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                122,
+                728,
+                902
+              ],
+              "scale": 0.442,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "qingwu",
+          "file": "public/assets/npc/w7/qingwu.png",
+          "bytes": 182074,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4711,
+          "partial_alpha_ratio": 0.0114,
+          "sha256": "7bc0aaad0b559d2beedc4bb029f2e244e0295df03192cd35375c44063ac6a405",
+          "claims": {
+            "key": "qingwu",
+            "char": "青梧",
+            "expr": null,
+            "label": "青梧 · 溪边散修",
+            "raw_file": "qingwu.jpg",
+            "raw_sha256": "0f510e12e4c644e0b800e020df900f03f69d4862b273f076743a987403659e01",
+            "path": "public/assets/npc/w7/qingwu.png",
+            "review": "docs/review/w7/B3/qingwu.png",
+            "bytes": 182074,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "7bc0aaad0b559d2beedc4bb029f2e244e0295df03192cd35375c44063ac6a405",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                38,
+                62,
+                1560,
+                2040
+              ],
+              "placed": [
+                20,
+                78,
+                728,
+                946
+              ],
+              "scale": 0.4783,
+              "protect_boxes": [
+                [
+                  1100,
+                  80,
+                  1340,
+                  330
+                ]
+              ],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "baitang",
+          "file": "public/assets/npc/w7/baitang.png",
+          "bytes": 171417,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4594,
+          "partial_alpha_ratio": 0.0163,
+          "sha256": "6e22696645f49f5fffab3490447fb51ffc6c653649dffe4b80e745fbfc83d815",
+          "claims": {
+            "key": "baitang",
+            "char": "白棠",
+            "expr": null,
+            "label": "白棠 · 剑修",
+            "raw_file": "baitang.jpg",
+            "raw_sha256": "a6abe9509951dbf162e355171764c91acd1b3bc770bf7ecff56e077a0b698a95",
+            "path": "public/assets/npc/w7/baitang.png",
+            "review": "docs/review/w7/B3/baitang.png",
+            "bytes": 171417,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "6e22696645f49f5fffab3490447fb51ffc6c653649dffe4b80e745fbfc83d815",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                32,
+                0,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                123,
+                728,
+                901
+              ],
+              "scale": 0.4417,
+              "protect_boxes": [],
+              "bg_strict_neutral": true
+            }
+          }
+        },
+        {
+          "key": "xiaoman",
+          "file": "public/assets/npc/w7/xiaoman.png",
+          "bytes": 129142,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4056,
+          "partial_alpha_ratio": 0.0097,
+          "sha256": "479ee358103f322217adc4cc8b6e9ae33de746cc2caf80e742b7b5ac941ba3d9",
+          "claims": {
+            "key": "xiaoman",
+            "char": "小满",
+            "expr": null,
+            "label": "小满 · 丹房药童",
+            "raw_file": "xiaoman_v2.jpg",
+            "raw_sha256": "289d3749c41fae936412dc0236d2f209683709789b78a88e6c2289abc85a6e33",
+            "path": "public/assets/npc/w7/xiaoman.png",
+            "review": "docs/review/w7/B3/xiaoman.png",
+            "bytes": 129142,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 96,
+            "sha256": "479ee358103f322217adc4cc8b6e9ae33de746cc2caf80e742b7b5ac941ba3d9",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                85,
+                6,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                96,
+                728,
+                928
+              ],
+              "scale": 0.4564,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "peiqi",
+          "file": "public/assets/npc/w7/peiqi.png",
+          "bytes": 152023,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4727,
+          "partial_alpha_ratio": 0.0088,
+          "sha256": "155e2b303a24ffa7c5842b15f66c84ba527942e2ad8435801b76857ba6e49d6a",
+          "claims": {
+            "key": "peiqi",
+            "char": "裴七",
+            "expr": null,
+            "label": "裴七 · 外门杂役",
+            "raw_file": "peiqi.jpg",
+            "raw_sha256": "9c6754394f1a92030e641e4928d34f8051d5000bbde43f1bc687649db0afb41f",
+            "path": "public/assets/npc/w7/peiqi.png",
+            "review": "docs/review/w7/B3/peiqi.png",
+            "bytes": 152023,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 96,
+            "sha256": "155e2b303a24ffa7c5842b15f66c84ba527942e2ad8435801b76857ba6e49d6a",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                0,
+                0,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                140,
+                728,
+                884
+              ],
+              "scale": 0.4333,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "zhouyan",
+          "file": "public/assets/npc/w7/zhouyan.png",
+          "bytes": 182474,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.5187,
+          "partial_alpha_ratio": 0.0078,
+          "sha256": "808d543793894f93c4924b2e532d20c9c4518d4e33787a1ce25c99d1416937c9",
+          "claims": {
+            "key": "zhouyan",
+            "char": "周砚",
+            "expr": null,
+            "label": "周砚 · 同期剑冢",
+            "raw_file": "zhouyan.jpg",
+            "raw_sha256": "f7f4ae1ef6f2a68bd0f6aa2428329af5eb13f1e915a489734316ff074850b586",
+            "path": "public/assets/npc/w7/zhouyan.png",
+            "review": "docs/review/w7/B3/zhouyan.png",
+            "bytes": 182474,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "808d543793894f93c4924b2e532d20c9c4518d4e33787a1ce25c99d1416937c9",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                45,
+                38,
+                1636,
+                2040
+              ],
+              "placed": [
+                20,
+                108,
+                728,
+                916
+              ],
+              "scale": 0.4576,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "zhaoyu",
+          "file": "public/assets/npc/w7/zhaoyu.png",
+          "bytes": 185026,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4497,
+          "partial_alpha_ratio": 0.0063,
+          "sha256": "090bb0e0bde4baac8b0f0e09646cda881a7f9e2f562fd258c2528ca11c58a893",
+          "claims": {
+            "key": "zhaoyu",
+            "char": "赵阈",
+            "expr": null,
+            "label": "赵阈 · 内门",
+            "raw_file": "zhaoyu_v2.jpg",
+            "raw_sha256": "5539a97b64db2f6e56fbc2e5829cec079ed6313f0eb21d0167ad1e5f200f8d87",
+            "path": "public/assets/npc/w7/zhaoyu.png",
+            "review": "docs/review/w7/B3/zhaoyu.png",
+            "bytes": 185026,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "090bb0e0bde4baac8b0f0e09646cda881a7f9e2f562fd258c2528ca11c58a893",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                86,
+                2,
+                1668,
+                2040
+              ],
+              "placed": [
+                20,
+                86,
+                728,
+                938
+              ],
+              "scale": 0.4602,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "jiangyi",
+          "file": "public/assets/npc/w7/jiangyi.png",
+          "bytes": 181528,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4556,
+          "partial_alpha_ratio": 0.0112,
+          "sha256": "b3d073b8e302268a377f93616c49f33be16fd4ad09d576444e8ef6859c4f4b93",
+          "claims": {
+            "key": "jiangyi",
+            "char": "绛衣",
+            "expr": null,
+            "label": "绛衣 · 魔道",
+            "raw_file": "jiangyi_v2.jpg",
+            "raw_sha256": "43c9ebe451c5facb985e450e4375c2e4aab16d19ed964e7250199e6a0df5fd53",
+            "path": "public/assets/npc/w7/jiangyi.png",
+            "review": "docs/review/w7/B3/jiangyi.png",
+            "bytes": 181528,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "b3d073b8e302268a377f93616c49f33be16fd4ad09d576444e8ef6859c4f4b93",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                0,
+                0,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                140,
+                728,
+                884
+              ],
+              "scale": 0.4333,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "swordmaid",
+          "file": "public/assets/npc/w7/swordmaid.png",
+          "bytes": 175651,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.5267,
+          "partial_alpha_ratio": 0.0088,
+          "sha256": "18d72c02c3762252c6a80d28dd0a9e7f6217588a55a918c88e18fc2e69a6bb55",
+          "claims": {
+            "key": "swordmaid",
+            "char": "守剑婢",
+            "expr": null,
+            "label": "守剑婢 · 守冢",
+            "raw_file": "swordmaid.jpg",
+            "raw_sha256": "17fadbcd5ab08ab54bbc86e5b9da8f4ad51453f284df75a874738a5a946d3e7c",
+            "path": "public/assets/npc/w7/swordmaid.png",
+            "review": "docs/review/w7/B3/swordmaid.png",
+            "bytes": 175651,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "18d72c02c3762252c6a80d28dd0a9e7f6217588a55a918c88e18fc2e69a6bb55",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                70,
+                0,
+                1680,
+                2040
+              ],
+              "placed": [
+                20,
+                102,
+                728,
+                922
+              ],
+              "scale": 0.4522,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "lib_clerk",
+          "file": "public/assets/npc/w7/lib_clerk.png",
+          "bytes": 139029,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4578,
+          "partial_alpha_ratio": 0.0066,
+          "sha256": "a6ccba230cb072ddd6098392969513667c107ecc18d82968b4c5de13f7e3b893",
+          "claims": {
+            "key": "lib_clerk",
+            "char": "老执事",
+            "expr": null,
+            "label": "老执事 · 藏经阁",
+            "raw_file": "lib_clerk.jpg",
+            "raw_sha256": "f7b6b844f9ada4860a391b70ef724b6511297d7d5e0a1f1c654c97f04a24f581",
+            "path": "public/assets/npc/w7/lib_clerk.png",
+            "review": "docs/review/w7/B3/lib_clerk.png",
+            "bytes": 139029,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 96,
+            "sha256": "a6ccba230cb072ddd6098392969513667c107ecc18d82968b4c5de13f7e3b893",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                0,
+                36,
+                1664,
+                2040
+              ],
+              "placed": [
+                20,
+                147,
+                728,
+                877
+              ],
+              "scale": 0.4375,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "zongzhu",
+          "file": "public/assets/npc/w7/zongzhu.png",
+          "bytes": 140012,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4516,
+          "partial_alpha_ratio": 0.0076,
+          "sha256": "e68598876f8906e088b33c36c0ddea29bbf03039edd55781ece7f108a7953d60",
+          "claims": {
+            "key": "zongzhu",
+            "char": "宗主",
+            "expr": null,
+            "label": "宗主 · 掌门",
+            "raw_file": "zongzhu.jpg",
+            "raw_sha256": "30d21085e2d235c6c6fbc25c0e49c0b7c06fadd915dfaa929b85289019af6caf",
+            "path": "public/assets/npc/w7/zongzhu.png",
+            "review": "docs/review/w7/B3/zongzhu.png",
+            "bytes": 140012,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "e68598876f8906e088b33c36c0ddea29bbf03039edd55781ece7f108a7953d60",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                1680,
+                2040
+              ],
+              "figure_bbox": [
+                73,
+                34,
+                1479,
+                2040
+              ],
+              "placed": [
+                34,
+                26,
+                699,
+                998
+              ],
+              "scale": 0.4975,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "aheng-jing",
+          "file": "public/assets/npc/w7/aheng-jing.png",
+          "bytes": 192196,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.3888,
+          "partial_alpha_ratio": 0.0241,
+          "sha256": "6168ea8d7d95a9e2124d2dbbea0b2ae4b6c05038ad457e50c86bb58841ef2ef0",
+          "claims": {
+            "key": "aheng-jing",
+            "char": "阿蘅",
+            "expr": "静",
+            "label": "阿蘅 · 静",
+            "raw_file": "aheng-sheet.jpg",
+            "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+            "path": "public/assets/npc/w7/aheng-jing.png",
+            "review": "docs/review/w7/B3/aheng-jing.png",
+            "bytes": 192196,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "6168ea8d7d95a9e2124d2dbbea0b2ae4b6c05038ad457e50c86bb58841ef2ef0",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                840,
+                910
+              ],
+              "figure_bbox": [
+                76,
+                0,
+                733,
+                910
+              ],
+              "placed": [
+                23,
+                26,
+                721,
+                998
+              ],
+              "scale": 1.0967,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "aheng-xiao",
+          "file": "public/assets/npc/w7/aheng-xiao.png",
+          "bytes": 187712,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4295,
+          "partial_alpha_ratio": 0.0283,
+          "sha256": "6b70db0df535609834b9051fb59bf049b9393ef9766afd1e960f7455a1d94528",
+          "claims": {
+            "key": "aheng-xiao",
+            "char": "阿蘅",
+            "expr": "笑",
+            "label": "阿蘅 · 笑",
+            "raw_file": "aheng-sheet.jpg",
+            "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+            "path": "public/assets/npc/w7/aheng-xiao.png",
+            "review": "docs/review/w7/B3/aheng-xiao.png",
+            "bytes": 187712,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "6b70db0df535609834b9051fb59bf049b9393ef9766afd1e960f7455a1d94528",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                840,
+                910
+              ],
+              "figure_bbox": [
+                49,
+                0,
+                744,
+                910
+              ],
+              "placed": [
+                20,
+                71,
+                728,
+                953
+              ],
+              "scale": 1.0475,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "aheng-shang",
+          "file": "public/assets/npc/w7/aheng-shang.png",
+          "bytes": 169849,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.4795,
+          "partial_alpha_ratio": 0.0224,
+          "sha256": "f24670f410fe616ffb0f1d40201a89b6fd57650cbbced641512c7992fd382424",
+          "claims": {
+            "key": "aheng-shang",
+            "char": "阿蘅",
+            "expr": "伤",
+            "label": "阿蘅 · 伤",
+            "raw_file": "aheng-sheet.jpg",
+            "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+            "path": "public/assets/npc/w7/aheng-shang.png",
+            "review": "docs/review/w7/B3/aheng-shang.png",
+            "bytes": 169849,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "f24670f410fe616ffb0f1d40201a89b6fd57650cbbced641512c7992fd382424",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                840,
+                910
+              ],
+              "figure_bbox": [
+                65,
+                27,
+                752,
+                910
+              ],
+              "placed": [
+                20,
+                88,
+                728,
+                936
+              ],
+              "scale": 1.0597,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        },
+        {
+          "key": "aheng-jue",
+          "file": "public/assets/npc/w7/aheng-jue.png",
+          "bytes": 169259,
+          "dimensions": [
+            768,
+            1024
+          ],
+          "format": "PNG",
+          "mode": "P",
+          "has_transparency": true,
+          "transparent_ratio": 0.5338,
+          "partial_alpha_ratio": 0.029,
+          "sha256": "469c133be26f425cc453a45024cc644b92d9d26649db948a3b644221cedf2a13",
+          "claims": {
+            "key": "aheng-jue",
+            "char": "阿蘅",
+            "expr": "决",
+            "label": "阿蘅 · 决",
+            "raw_file": "aheng-sheet.jpg",
+            "raw_sha256": "936f8740d9d0159750cfd520fa37dbc9cef5f9f7735632b6655b2db4169baa76",
+            "path": "public/assets/npc/w7/aheng-jue.png",
+            "review": "docs/review/w7/B3/aheng-jue.png",
+            "bytes": 169259,
+            "dimensions": [
+              768,
+              1024
+            ],
+            "palette_colors": 128,
+            "sha256": "469c133be26f425cc453a45024cc644b92d9d26649db948a3b644221cedf2a13",
+            "transparent": true,
+            "process": {
+              "src_cropped": [
+                840,
+                910
+              ],
+              "figure_bbox": [
+                79,
+                32,
+                819,
+                910
+              ],
+              "placed": [
+                20,
+                160,
+                728,
+                864
+              ],
+              "scale": 0.9838,
+              "protect_boxes": [],
+              "bg_strict_neutral": false
+            }
+          }
+        }
+      ]
+    },
+    "code": {
+      "hot_header_banner": true,
+      "W7B3_PORTRAITS_block": true,
+      "hero_expr_bar": true,
+      "zhouyan_hint": true,
+      "all_16_keys": true,
+      "event_card_no_placeholder_for_w7": true
+    },
+    "forbidden_paths_changed": [],
+    "changed_files_head": [
+      "docs/packaging/L-02-rights-ledger.json",
+      "docs/packaging/L-02-rights-ledger.md",
+      "src/scenes.js"
+    ],
+    "rights_ledger": {
+      "rc": 0,
+      "counts": {
+        "package_files": 146,
+        "ledger_in_package_entries": 146,
+        "matched": 146,
+        "missing_in_package": 0,
+        "files_not_in_ledger": 0,
+        "hash_mismatches": 0,
+        "size_mismatches": 0,
+        "duplicates": 0,
+        "incomplete_entries": 0,
+        "package_bytes": 38917287
+      },
+      "pass": true
+    },
+    "ledger_w7_b3": {
+      "count": 16,
+      "clearance": [
+        "BLOCKED"
+      ]
+    },
+    "screens": {
+      "records": 38,
+      "required_pairs": 32,
+      "pairs_ok": 32,
+      "rows": [
+        {
+          "viewport": 1440,
+          "asset": "aheng",
+          "shot": "docs/review/w7/B3/screens/1440/eventcard-aheng.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "shen",
+          "shot": "docs/review/w7/B3/screens/1440/person-shen.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/shen.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "qingwu",
+          "shot": "docs/review/w7/B3/screens/1440/person-qingwu.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/qingwu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "baitang",
+          "shot": "docs/review/w7/B3/screens/1440/person-baitang.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/baitang.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "xiaoman",
+          "shot": "docs/review/w7/B3/screens/1440/person-xiaoman.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/xiaoman.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "peiqi",
+          "shot": "docs/review/w7/B3/screens/1440/person-peiqi.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/peiqi.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "zhouyan",
+          "shot": "docs/review/w7/B3/screens/1440/person-zhouyan.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zhouyan.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "zhaoyu",
+          "shot": "docs/review/w7/B3/screens/1440/person-zhaoyu.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zhaoyu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "jiangyi",
+          "shot": "docs/review/w7/B3/screens/1440/person-jiangyi.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/jiangyi.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "swordmaid",
+          "shot": "docs/review/w7/B3/screens/1440/person-swordmaid.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/swordmaid.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "lib_clerk",
+          "shot": "docs/review/w7/B3/screens/1440/person-lib_clerk.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/lib_clerk.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "zongzhu",
+          "shot": "docs/review/w7/B3/screens/1440/person-zongzhu.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zongzhu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "aheng-jing",
+          "shot": "docs/review/w7/B3/screens/1440/eventcard-aheng-jing.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-jing.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "aheng-xiao",
+          "shot": "docs/review/w7/B3/screens/1440/eventcard-aheng-xiao.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-xiao.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "aheng-shang",
+          "shot": "docs/review/w7/B3/screens/1440/eventcard-aheng-shang.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-shang.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 1440,
+          "asset": "aheng-jue",
+          "shot": "docs/review/w7/B3/screens/1440/eventcard-aheng-jue.png",
+          "shot_size": [
+            1440,
+            900
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-jue.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "aheng",
+          "shot": "docs/review/w7/B3/screens/390/eventcard-aheng.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "shen",
+          "shot": "docs/review/w7/B3/screens/390/person-shen.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/shen.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "qingwu",
+          "shot": "docs/review/w7/B3/screens/390/person-qingwu.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/qingwu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "baitang",
+          "shot": "docs/review/w7/B3/screens/390/person-baitang.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/baitang.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "xiaoman",
+          "shot": "docs/review/w7/B3/screens/390/person-xiaoman.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/xiaoman.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "peiqi",
+          "shot": "docs/review/w7/B3/screens/390/person-peiqi.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/peiqi.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "zhouyan",
+          "shot": "docs/review/w7/B3/screens/390/person-zhouyan.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zhouyan.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "zhaoyu",
+          "shot": "docs/review/w7/B3/screens/390/person-zhaoyu.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zhaoyu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "jiangyi",
+          "shot": "docs/review/w7/B3/screens/390/person-jiangyi.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/jiangyi.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "swordmaid",
+          "shot": "docs/review/w7/B3/screens/390/person-swordmaid.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/swordmaid.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "lib_clerk",
+          "shot": "docs/review/w7/B3/screens/390/person-lib_clerk.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/lib_clerk.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "zongzhu",
+          "shot": "docs/review/w7/B3/screens/390/person-zongzhu.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            118,
+            154
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/zongzhu.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "aheng-jing",
+          "shot": "docs/review/w7/B3/screens/390/eventcard-aheng-jing.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-jing.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "aheng-xiao",
+          "shot": "docs/review/w7/B3/screens/390/eventcard-aheng-xiao.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-xiao.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "aheng-shang",
+          "shot": "docs/review/w7/B3/screens/390/eventcard-aheng-shang.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-shang.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        },
+        {
+          "viewport": 390,
+          "asset": "aheng-jue",
+          "shot": "docs/review/w7/B3/screens/390/eventcard-aheng-jue.png",
+          "shot_size": [
+            390,
+            844
+          ],
+          "display_size": [
+            128,
+            172
+          ],
+          "src": "http://127.0.0.1:5174/assets/npc/w7/aheng-jue.png",
+          "natural": [
+            768,
+            1024
+          ],
+          "placeholder": false
+        }
+      ]
+    }
+  },
+  "warnings": [],
+  "errors": [],
+  "pass": true
+}
