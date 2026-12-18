@@ -1,0 +1,596 @@
+{
+  "task": "W7-F3",
+  "title": "落地页 2.0 验证",
+  "baseline": "lingxu/integration@d769fbb",
+  "generated_at": "2026-12-19T01:46:29+08:00",
+  "page": "docs/store/landing.html",
+  "served_url": "http://127.0.0.1:39663/landing.html",
+  "video": {
+    "file": "docs/store/media/landing-loop-1080p.mp4",
+    "bytes": 1963410,
+    "sha256": "c008490320a69778b711aaff32802c36b4de6a16640c5e1f546561c5fa1da94f",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "17.541667",
+        "size": "1963410"
+      }
+    }
+  },
+  "viewports": [
+    {
+      "name": "1440",
+      "checks": {
+        "scrollWidth_le_viewport": true,
+        "no_overflow_elements": true,
+        "all_images_loaded": true,
+        "gallery_count_8": true,
+        "pillars_count_3": true,
+        "steps_count_3": true,
+        "faq_count_6": true,
+        "faq_topics": true,
+        "video_duration_15_20": true,
+        "video_muted_loop_playsinline": true,
+        "no_console_errors": true,
+        "no_page_errors": true,
+        "no_failed_requests": true,
+        "no_external_requests": true,
+        "required_copy_present": true,
+        "ai_disclosure_matches_legal_config": true,
+        "no_legacy_numbers": true,
+        "play_cta_live_url": true,
+        "root_route_link": true,
+        "reduced_motion_shows_fallback": true,
+        "motion_toggle_works": true
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "missing_copy": [],
+      "ai_disclosure_missing": [],
+      "legacy_hits": {
+        "event_legacy": 0,
+        "chars_legacy": 0,
+        "event_legacy_prev": 0,
+        "chars_legacy_prev": 0
+      },
+      "metrics": {
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "scrollWidth": 1440,
+        "scrollHeight": 6809,
+        "overflowElements": [],
+        "images": [
+          {
+            "src": "img/keyart-title-16x9.webp",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s02-map-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s05-echo-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s04-ledger-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s14-trib-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s06-fate-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s07-duel-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s08-craft-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/w7f2-s14-trib-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/sample-01-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-02-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-03-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          }
+        ],
+        "brokenImages": [],
+        "galleryCount": 8,
+        "galleryImages": [
+          "img/w7f2-s03-event-1920x1080.png",
+          "img/w7f2-s02-map-1920x1080.png",
+          "img/w7f2-s05-echo-1920x1080.png",
+          "img/w7f2-s04-ledger-1920x1080.png",
+          "img/w7f2-s14-trib-1920x1080.png",
+          "img/w7f2-s06-fate-1920x1080.png",
+          "img/w7f2-s07-duel-1920x1080.png",
+          "img/w7f2-s08-craft-1920x1080.png"
+        ],
+        "pillarCount": 3,
+        "stepCount": 3,
+        "faqCount": 6,
+        "faqSummaries": [
+          "单世时长？",
+          "有多少结局？现在都能走到吗？",
+          "AI 生成内容怎么披露？",
+          "素材授权都清完了吗？",
+          "配置要求是什么？",
+          "有人试玩过吗？数据是真的吗？"
+        ],
+        "video": {
+          "duration": 17.541667,
+          "paused": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true,
+          "readyState": 4,
+          "poster": "img/keyart-title-16x9.webp",
+          "src": "media/landing-loop-1080p.mp4",
+          "display": "block"
+        },
+        "motionButton": {
+          "text": "暂停动效",
+          "pressed": "false"
+        },
+        "fallbackDisplay": "none",
+        "playHref": "https://xiuxian1-a10.pages.dev/",
+        "rootLink": "/",
+        "reducedMotion": {
+          "videoDisplay": "none",
+          "videoPaused": true,
+          "fallbackDisplay": "block",
+          "buttonDisplay": "none"
+        },
+        "motionToggle": {
+          "pausedAfterFirstClick": true,
+          "pausedAfterSecondClick": false
+        }
+      }
+    },
+    {
+      "name": "390",
+      "checks": {
+        "scrollWidth_le_viewport": true,
+        "no_overflow_elements": true,
+        "all_images_loaded": true,
+        "gallery_count_8": true,
+        "pillars_count_3": true,
+        "steps_count_3": true,
+        "faq_count_6": true,
+        "faq_topics": true,
+        "video_duration_15_20": true,
+        "video_muted_loop_playsinline": true,
+        "no_console_errors": true,
+        "no_page_errors": true,
+        "no_failed_requests": true,
+        "no_external_requests": true,
+        "required_copy_present": true,
+        "ai_disclosure_matches_legal_config": true,
+        "no_legacy_numbers": true,
+        "play_cta_live_url": true,
+        "root_route_link": true
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "missing_copy": [],
+      "ai_disclosure_missing": [],
+      "legacy_hits": {
+        "event_legacy": 0,
+        "chars_legacy": 0,
+        "event_legacy_prev": 0,
+        "chars_legacy_prev": 0
+      },
+      "metrics": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "scrollWidth": 390,
+        "scrollHeight": 10176,
+        "overflowElements": [],
+        "images": [
+          {
+            "src": "img/keyart-title-16x9.webp",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s02-map-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s05-echo-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s04-ledger-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s14-trib-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s06-fate-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s07-duel-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s08-craft-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/w7f2-s14-trib-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/sample-01-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-02-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-03-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          }
+        ],
+        "brokenImages": [],
+        "galleryCount": 8,
+        "galleryImages": [
+          "img/w7f2-s03-event-1920x1080.png",
+          "img/w7f2-s02-map-1920x1080.png",
+          "img/w7f2-s05-echo-1920x1080.png",
+          "img/w7f2-s04-ledger-1920x1080.png",
+          "img/w7f2-s14-trib-1920x1080.png",
+          "img/w7f2-s06-fate-1920x1080.png",
+          "img/w7f2-s07-duel-1920x1080.png",
+          "img/w7f2-s08-craft-1920x1080.png"
+        ],
+        "pillarCount": 3,
+        "stepCount": 3,
+        "faqCount": 6,
+        "faqSummaries": [
+          "单世时长？",
+          "有多少结局？现在都能走到吗？",
+          "AI 生成内容怎么披露？",
+          "素材授权都清完了吗？",
+          "配置要求是什么？",
+          "有人试玩过吗？数据是真的吗？"
+        ],
+        "video": {
+          "duration": 17.541667,
+          "paused": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true,
+          "readyState": 4,
+          "poster": "img/keyart-title-16x9.webp",
+          "src": "media/landing-loop-1080p.mp4",
+          "display": "block"
+        },
+        "motionButton": {
+          "text": "暂停动效",
+          "pressed": "false"
+        },
+        "fallbackDisplay": "none",
+        "playHref": "https://xiuxian1-a10.pages.dev/",
+        "rootLink": "/"
+      }
+    },
+    {
+      "name": "1920",
+      "checks": {
+        "scrollWidth_le_viewport": true,
+        "no_overflow_elements": true,
+        "all_images_loaded": true,
+        "gallery_count_8": true,
+        "pillars_count_3": true,
+        "steps_count_3": true,
+        "faq_count_6": true,
+        "faq_topics": true,
+        "video_duration_15_20": true,
+        "video_muted_loop_playsinline": true,
+        "no_console_errors": true,
+        "no_page_errors": true,
+        "no_failed_requests": true,
+        "no_external_requests": true,
+        "required_copy_present": true,
+        "ai_disclosure_matches_legal_config": true,
+        "no_legacy_numbers": true,
+        "play_cta_live_url": true,
+        "root_route_link": true
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "missing_copy": [],
+      "ai_disclosure_missing": [],
+      "legacy_hits": {
+        "event_legacy": 0,
+        "chars_legacy": 0,
+        "event_legacy_prev": 0,
+        "chars_legacy_prev": 0
+      },
+      "metrics": {
+        "viewport": {
+          "w": 1920,
+          "h": 1080
+        },
+        "scrollWidth": 1920,
+        "scrollHeight": 6809,
+        "overflowElements": [],
+        "images": [
+          {
+            "src": "img/keyart-title-16x9.webp",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s02-map-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s05-echo-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s04-ledger-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s14-trib-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s06-fate-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s07-duel-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s08-craft-1920x1080.png",
+            "ok": true,
+            "w": 1920,
+            "h": 1080
+          },
+          {
+            "src": "img/w7f2-s03-event-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/w7f2-s14-trib-390x844.png",
+            "ok": true,
+            "w": 390,
+            "h": 844
+          },
+          {
+            "src": "img/sample-01-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-02-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          },
+          {
+            "src": "img/sample-03-stele-1080x1350.png",
+            "ok": true,
+            "w": 1080,
+            "h": 1350
+          }
+        ],
+        "brokenImages": [],
+        "galleryCount": 8,
+        "galleryImages": [
+          "img/w7f2-s03-event-1920x1080.png",
+          "img/w7f2-s02-map-1920x1080.png",
+          "img/w7f2-s05-echo-1920x1080.png",
+          "img/w7f2-s04-ledger-1920x1080.png",
+          "img/w7f2-s14-trib-1920x1080.png",
+          "img/w7f2-s06-fate-1920x1080.png",
+          "img/w7f2-s07-duel-1920x1080.png",
+          "img/w7f2-s08-craft-1920x1080.png"
+        ],
+        "pillarCount": 3,
+        "stepCount": 3,
+        "faqCount": 6,
+        "faqSummaries": [
+          "单世时长？",
+          "有多少结局？现在都能走到吗？",
+          "AI 生成内容怎么披露？",
+          "素材授权都清完了吗？",
+          "配置要求是什么？",
+          "有人试玩过吗？数据是真的吗？"
+        ],
+        "video": {
+          "duration": 17.541667,
+          "paused": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true,
+          "readyState": 4,
+          "poster": "img/keyart-title-16x9.webp",
+          "src": "media/landing-loop-1080p.mp4",
+          "display": "block"
+        },
+        "motionButton": {
+          "text": "暂停动效",
+          "pressed": "false"
+        },
+        "fallbackDisplay": "none",
+        "playHref": "https://xiuxian1-a10.pages.dev/",
+        "rootLink": "/"
+      }
+    }
+  ],
+  "evidence_files": [
+    {
+      "file": "landing-1440.png",
+      "bytes": 3587583,
+      "sha256": "bf3e5a63f3cd57750d5314c70107ccfce31e942db7a4e241efe4196781240c5c"
+    },
+    {
+      "file": "landing-390.png",
+      "bytes": 1710254,
+      "sha256": "7e709c34f970239a6e9c3effb80c895037bf98f5ad4c4c746bdd039fbaa1a910"
+    },
+    {
+      "file": "hero-1920x1080.png",
+      "bytes": 1370514,
+      "sha256": "1d4c50d9edf0390f3144b4fe9b73f827c1529d0b1b647c7ae6d840700b30a83f"
+    },
+    {
+      "file": "faq-open-1440.png",
+      "bytes": 195049,
+      "sha256": "2e7fc7f38763202f1f4433fee3c5ed7d7b65b48172a8d77a7b6552fe267c6b31"
+    },
+    {
+      "file": "m-hero.png",
+      "bytes": 324278,
+      "sha256": "b1ad9f9f2fcab6e037eae3ac00aa8cfa96e452669b411b17ed44607759d84f40"
+    },
+    {
+      "file": "m-faq.png",
+      "bytes": 60557,
+      "sha256": "2c871e58b4868efd9243ad7936ca45e2b34090d82e021bda0c0476603804d4d4"
+    }
+  ],
+  "summary": {
+    "passed": 61,
+    "total": 61,
+    "failed": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "task": "W7-F3",
+  "title": "落地页 2.0",
+  "date": "2026-12-19",
+  "baseline": "lingxu/integration@d769fbb",
+  "branch": "deliver/W7-F3",
+  "sources": {
+    "dispatch": "main@b348172 docs/handoff/DISPATCH_W7_BRILLIANT.md F3",
+    "rulings": "docs/handoff/RULINGS_2026-12-18.md R-18-08",
+    "f2_store": "deliver/W7-F2 @ b84b42a",
+    "f4_share_card": "deliver/W7-F4 @ 475f8a6 (merged in baseline)",
+    "f1_trailer": "not present at packaging time; hero loop is still-frame edit, replace when F1 arrives",
+    "gallery": "docs/packaging/W7-gallery (W7-B1 keyart)"
+  },
+  "gallery_8": [
+    {
+      "order": 1,
+      "file": "img/w7f2-s03-event-1920x1080.png",
+      "source": "W7-F2 S03",
+      "caption": "选择落账 · 炉边那碗药"
+    },
+    {
+      "order": 2,
+      "file": "img/w7f2-s02-map-1920x1080.png",
+      "source": "W7-F2 S02",
+      "caption": "一年一格 · 舆图"
+    },
+    {
+      "order": 3,
+      "file": "img/w7f2-s05-echo-1920x1080.png",
+      "source": "W7-F2 S05",
+      "caption": "到期回响 · 裴七的一枚旧铜钱"
+    },
+    {
+      "order": 4,
+      "file": "img/w7f2-s04-ledger-1920x1080.png",
+      "source": "W7-F2 S04",
+      "caption": "因果账 · 可处置"
+    },
+    {
+      "order": 5,
+      "file": "img/w7f2-s14-trib-1920x1080.png",
+      "source": "W7-F2 S14",
+      "caption": "渡劫三问"
+    },
+    {
+      "order": 6,
+      "file": "img/w7f2-s06-fate-1920x1080.png",
+      "source": "W7-F2 S06",
+      "caption": "开局命格 · 三选一"
+    },
+    {
+      "order": 7,
+      "file": "img/w7f2-s07-duel-1920x1080.png",
+      "source": "W7-F2 S07",
+      "caption": "试炼斗法"
+    },
+    {
+      "order": 8,
+      "file": "img/w7f2-s08-craft-1920x1080.png",
+      "source": "W7-F2 S08",
+      "caption": "丹道制符"
+    }
+  ],
+  "mobile_390": [
+    "img/w7f2-s03-event-390x844.png",
+    "img/w7f2-s14-trib-390x844.png"
+  ],
+  "share_cards": [
+    "img/sample-01-stele-1080x1350.png",
+    "img/sample-02-stele-1080x1350.png",
+    "img/sample-03-stele-1080x1350.png"
+  ],
+  "video": {
+    "file": "media/landing-loop-1080p.mp4",
+    "duration_s": 17.541667,
+    "resolution": "1280x720",
+    "codec": "h264",
+    "audio_stream": false,
+    "kind": "silent still-frame edit (slow push + crossfade) of real 1.0-rc captures; not screen recording"
+  },
+  "compliance": {
+    "ai_disclosure": "7 lines match src/legal-config.js aiDisclosure (pre-generated; no runtime AI model)",
+    "rights_baseline_clear": 130,
+    "w7_blocked": {
+      "total": 88,
+      "B1": 12,
+      "B2": 60,
+      "B3": 16
+    },
+    "release_tree_blocked_legacy": 247,
+    "human_playtest": "0/5 BLOCKED",
+    "unlicensed_claims": "not written (no all-licensed / BGM cleared / proven fun)"
+  },
+  "numbers_r18_08": {
+    "events": 717,
+    "minds": 265,
+    "people": 44,
+    "people_roster": 27,
+    "npcs": 11,
+    "opening_cards": 42,
+    "echo_chains": 46,
+    "main_nodes": 54,
+    "codex": 244,
+    "codex_unique": 190,
+    "chinese_chars": 322508,
+    "median_cards_40lives": 117,
+    "reading_actual_min": 64,
+    "reading_raw_min": 59,
+    "with_decisions_actual_min": 79,
+    "with_decisions_raw_min": 74,
+    "endings": 12,
+    "endings_coverage_rc": "280 lives 11/12 + targeted out PASS"
+  },
+  "verification": {
+    "command": "python3 deliver/W7-F3/verify_f3.py",
+    "summary": {
+      "passed": 61,
+      "total": 61,
+      "failed": []
+    },
+    "evidence_dir": "docs/review/w7/F3"
+  },
+  "files": [
+    {
+      "path": "P-31-landing-2.0.md",
+      "bytes": 42391,
+      "sha256": "444243b2a7e8dd19a70ccc1fe124e09488c110a22685f2cd3bc4da588f4a1fcf"
+    },
+    {
+      "path": "REPORT_W7-F3.md",
+      "bytes": 12112,
+      "sha256": "79d39fa37ef575b7966b15bf1e2c3e089462fe4e44b6db46154c72ba5769568c"
+    },
+    {
+      "path": "build-loop.py",
+      "bytes": 3768,
+      "sha256": "c0f8e629c7fcc9fca380ea299b50343a54ca0fc7d6ce305a0fad89525b3ed3f4"
+    },
+    {
+      "path": "img/keyart-title-16x9.jpg",
+      "bytes": 398345,
+      "sha256": "de94ae61e6c90332669e4cd34c7566b977268ee26668f491419a250102b12d0d"
+    },
+    {
+      "path": "img/keyart-title-16x9.webp",
+      "bytes": 148592,
+      "sha256": "b836be4474d73f6f4ff984b5f72af647a626295a79f2e73c5f14ff7d3120d916"
+    },
+    {
+      "path": "img/sample-01-stele-1080x1350.png",
+      "bytes": 1561775,
+      "sha256": "583b9676d3e8d0236adfd7f05e0ce4ca7b32b5cf93fc9f2dabc97fe14e1b4ab0"
+    },
+    {
+      "path": "img/sample-02-stele-1080x1350.png",
+      "bytes": 1563795,
+      "sha256": "aec31bf63f5cd92b7bdfc19ad502e4c1872d436a2e75070bbed29750afde6de8"
+    },
+    {
+      "path": "img/sample-03-stele-1080x1350.png",
+      "bytes": 1568222,
+      "sha256": "bb10f43b2599af3abeea89d272ac61f52580cca8438f68a8b47612c0a94cf91b"
+    },
+    {
+      "path": "img/w7f2-s02-map-1920x1080.png",
+      "bytes": 2132583,
+      "sha256": "0e37317317d149170217a560a941a88fc722427e9b827b6a715c61c25a7ae821"
+    },
+    {
+      "path": "img/w7f2-s03-event-1920x1080.png",
+      "bytes": 1307011,
+      "sha256": "3a41948f98094e2b4aff7cad34759c764c1e8146eb94eccc15911d66e4ea002c"
+    },
+    {
+      "path": "img/w7f2-s03-event-390x844.png",
+      "bytes": 195507,
+      "sha256": "65981d72a20bac04dd3ef1bd34032aa817616b213a78b1ba41f64b5643ba531c"
+    },
+    {
+      "path": "img/w7f2-s04-ledger-1920x1080.png",
+      "bytes": 1175434,
+      "sha256": "227c28fe98763ff176133d9e76565d32416d9bbb79c5634c60191883868587fe"
+    },
+    {
+      "path": "img/w7f2-s05-echo-1920x1080.png",
+      "bytes": 1458419,
+      "sha256": "185d4c0efbe714209b4494f474b6225ac23ce0e3cae57fad0b2948193d6a61f9"
+    },
+    {
+      "path": "img/w7f2-s06-fate-1920x1080.png",
+      "bytes": 1282550,
+      "sha256": "7c805d569e2a5e96111932c1a545eb7d135ca89571471b00d7d838dbabc6f68f"
+    },
+    {
+      "path": "img/w7f2-s07-duel-1920x1080.png",
+      "bytes": 747646,
+      "sha256": "16839b3dc8c9f8cabb1036bffa4f238bf532d8baf3434bb5030915901157a17e"
+    },
+    {
+      "path": "img/w7f2-s08-craft-1920x1080.png",
+      "bytes": 957652,
+      "sha256": "2cdcce20968df229b8383e26a00f05bca21ced7c5b63482e20525f9c1fef523a"
+    },
+    {
+      "path": "img/w7f2-s14-trib-1920x1080.png",
+      "bytes": 1245993,
+      "sha256": "5f8519cf943ecfd05f918ffdc782e1a008b06f1b7546a53038e9cba203f286a7"
+    },
+    {
+      "path": "img/w7f2-s14-trib-390x844.png",
+      "bytes": 212353,
+      "sha256": "85937da22f1f465f597ea84519d555f4b9ce86e3915d6b03136f6a9a55de7a2b"
+    },
+    {
+      "path": "landing.html",
+      "bytes": 43152,
+      "sha256": "08732ad2b1f6901b25e9681ea33dc5709aa7b422c656a5a8f92922e9eb975966"
+    },
+    {
+      "path": "media/landing-loop-1080p.mp4",
+      "bytes": 1963410,
+      "sha256": "c008490320a69778b711aaff32802c36b4de6a16640c5e1f546561c5fa1da94f"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 16334,
+      "sha256": "285dd33aca0f2f48e218b9c40aa5b523dc4077e6a2412c7745f2ef976cace9aa"
+    },
+    {
+      "path": "verify_f3.py",
+      "bytes": 14414,
+      "sha256": "cbf35bb3a7514b274f3d775dc36680ff04f24cfdef496736cefa07f4207d3e5f"
+    }
+  ]
+}
