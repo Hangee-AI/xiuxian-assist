@@ -156,6 +156,14 @@ node scripts/verify-rights-ledger.mjs > docs/review/w7/B1/rights-ledger-verify.j
 
 ## 8. 推送与 git 记录
 
-- 分支：`deliver/W7-B1`（基于 `lingxu/integration@2d1fa4f`），提交见下节；未推 `main`/`lingxu/integration`，未 force。
-- token 仅通过临时 `GIT_ASKPASS`（`x-access-token` + 提供的 PAT）使用；未写入仓库/脚本/git config；推送后删除临时文件。
-- 推送结果与 `git ls-remote` 实测输出见本报告末尾回填段（若推送被 403 拒绝，则按约定在共享盘交 `W7-B1.bundle` 并记录路径）。
+- 分支：`deliver/W7-B1`（基于 `lingxu/integration@2d1fa4f`）；未推 `main`/`lingxu/integration`，未 force。
+- token 仅通过临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→提供的 PAT；每次 `git -c credential.helper=`）使用；未写入仓库/脚本/git config；推送完成后已删除临时文件。
+- **推送成功（非 403，未用 bundle）**：首次交付提交 `cdf96d952778aa978265405bf229d7dbda24821a` 推送到 `origin/deliver/W7-B1`（exit 0）。`git ls-remote` 实测输出：
+
+```text
+cdf96d952778aa978265405bf229d7dbda24821a	refs/heads/deliver/W7-B1
+2d1fa4fec060c0daf404aae9ff39698c41dabf6d	refs/heads/lingxu/integration
+b3481726310f27e6ca13061634a942356891c92e	refs/heads/main
+```
+
+- 本报告 §8 回填后会有一次仅改报告的快进追加提交；`main` / `lingxu/integration` 保持 `b348172` / `2d1fa4f` 不变。
