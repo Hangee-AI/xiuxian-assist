@@ -1,16 +1,16 @@
 # P-18 · Demo 内容清单 / CHANGELOG v0.4 / 版本号规范
 
-> 卡号 P-18（第 3 波）· 2026-12-15 · 2026-12-18 W6-02 同步 0.4.0 事实
+> 卡号 P-18（第 3 波）· 2026-12-15 · 2026-12-18 W6-02 同步 0.4.0 事实 · 2026-12-19 W7-V1 同步 1.0.0-rc.1 版本口径
 > 上游：`P-02-steam-page.md`（商店口径）、`P-05-market-pricing.md` §4、`P-09-launch-runbook.md`（发布链）、`P-15-consistency.md`（历史版本结论）
-> 本文只保留 0.4.0 已上线事实（`https://xiuxian1-a10.pages.dev`，源码 `d73fd8c`），不写未做项、不写内部卡号、不承诺日期。
+> 本文保留 0.4.0 已上线历史事实与 v0.4 CHANGELOG，并已按 W7-V1 同步当前版本口径为 `1.0.0-rc.1`（标题页页脚/说明面板显示 `v1.0.0-rc.1`）；不写未做项、不写内部卡号、不承诺日期。
 
 ---
 
 ## 0. 一页结论
 
 - **Demo 边界一句话**：**完整的一世（从 16 岁上山到渡劫或大限）+ 第二世前 10 分钟的传承钩子**；四章、54 个主线节点全在，12 类终局全在。
-- **当前版本**：网页试玩版 0.4.0（`package.json` 唯一真源，`src/legal-config.js` 读取，标题页显示 `v0.4.0 · 存档只留本机`）。
-- **版本号口径**：`package.json` 0.4.0＝唯一真源；标题页/说明/设置从 `src/legal-config.js` 读取；`app-version.json` 的整数 10 是 **Android 旧包（与 Web 版本号无关）**；商店版本未创建。
+- **当前版本**：1.0.0-rc.1（`package.json` 唯一真源，`src/legal-config.js` 读取，标题页显示 `v1.0.0-rc.1 · 存档只留本机`）。
+- **版本号口径**：`package.json` 1.0.0-rc.1＝唯一真源；标题页页脚/说明面板/主游戏命簿说明从 `src/legal-config.js` 读取；`app-version.json` 的整数 10 是 **Android 旧包（与 Web 版本号无关）**，另记 `webVersion: 1.0.0-rc.1` 对齐 Web 版本；商店版本未创建。
 
 ---
 
@@ -81,22 +81,22 @@
 
 | 位置 | 现在 | 语义 | 谁改 |
 |---|---|---|---|
-| `package.json` | `"version": "0.4.0"` | **唯一真源**：源码版本 | 发版时改这一处 |
-| `src/legal-config.js` → 标题页/说明/设置 | `v0.4.0`（运行时读取 `package.json`） | 玩家可见版本 | 自动跟随，不再硬编码 |
-| `app-version.json` | `"version": 10` + `url: .../app-v10/app-bundle.zip` | **Android 旧包（与 Web 版本号无关）**；整数安装包序号 | 旧包退役后不再维护 |
+| `package.json` | `"version": "1.0.0-rc.1"` | **唯一真源**：源码版本 | 发版时改这一处 |
+| `src/legal-config.js` → 标题页/说明/主游戏命簿说明 | `v1.0.0-rc.1`（运行时读取 `package.json`） | 玩家可见版本 | 自动跟随，不再硬编码 |
+| `app-version.json` | `"version": 10`、`webVersion: 1.0.0-rc.1` + `url: .../app-v10/app-bundle.zip` | **Android 旧包（与 Web 版本号无关）**；整数安装包序号 | 旧包退役后不再维护 |
 | 商店版本 | **未创建** | 上架时填写的商店版本号 | lead 在后台填 |
 
 ### 3.2 四条规则
 
-1. **语义版本只认 `package.json`**：`MAJOR.MINOR.PATCH`；当前 `0.4.0`。
-2. **标题页跟源码版本**：标题页/说明/设置从 `src/legal-config.js` 读取 `package.json`，不各自硬编码。
+1. **语义版本只认 `package.json`**：`MAJOR.MINOR.PATCH[-rc.N]`；当前 `1.0.0-rc.1`。
+2. **标题页跟源码版本**：标题页页脚/说明面板/主游戏命簿说明从 `src/legal-config.js` 读取 `package.json`，不各自硬编码。
 3. **Android 旧包序号是另一套**：`app-version.json.version` 是整数，与 Web 语义版本没有换算关系；该文件已注明「Android 旧包（与 Web 版本号无关）」。
 4. **商店版本以语义版本为准**：未创建前不对外写商店版本号。
 
 ### 3.3 发版 bump 清单
 
 - [ ] 改 `package.json` 的 `version`（真源）。
-- [ ] 确认 `src/legal-config.js` 读取到的版本与 `package.json` 一致；标题页/说明/设置实测显示新版本。
+- [ ] 确认 `src/legal-config.js` 读取到的版本与 `package.json` 一致；标题页页脚/说明面板实测显示新版本。
 - [ ] 若重打 Android 旧包：`app-version.json` 的 `version` +1，更新 `url` 与 `note`（注明 Android 旧包，与 Web 版本号无关）。
 - [ ] 商店更新说明只写玩家可见变化（不要贴内部术语）。
 - [ ] 构建 + 冒烟 + 发布；发布记录里写「源码版本 / 安装包序号 / 商店版本」三个值。
@@ -115,6 +115,6 @@ STORY 54 ✔
 CHAPTERS 4 ✔
 data_*.js 中文字符 324,488 ✔
 40 世中位 118 卡 / 纯读 65 分 / 含决策 81 分（实读 71/87）· 重复 0.13% ✔
-package.json 0.4.0 = 文档 ✔
-app-version.json 整数 10：Android 旧包（与 Web 版本号无关）✔
+package.json 1.0.0-rc.1 = 文档 ✔
+app-version.json 整数 10：Android 旧包（与 Web 版本 1.0.0-rc.1 无关）+ webVersion 1.0.0-rc.1 ✔
 ```
