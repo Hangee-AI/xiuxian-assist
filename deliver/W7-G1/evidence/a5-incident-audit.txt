@@ -1,0 +1,23 @@
+# W7-A5 事故状态核对（真实命令 + 退出码）
+$ git -c credential.helper= ls-remote --heads origin refs/heads/deliver/W7-A5
+EXIT=0  # 无输出 = 远端不存在该分支
+
+$ git cat-file -t 93eeb5a
+commit
+EXIT=0
+$ git merge-base --is-ancestor 93eeb5a origin/lingxu/integration
+EXIT=0
+
+$ git show --no-patch --format='%h %P %s' 2729edd
+2729edd d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382 93eeb5a57a1134c667a37750e74ba190c660fcd7 Merge deliver/W7-A5: 水墨过场 7 处（冲突两侧保留）
+EXIT=0
+
+$ git ls-tree -r --name-only origin/lingxu/integration -- docs/handoff/REPORT_W7-A5.md docs/review/w7/A5 | wc -l
+66
+EXIT=0
+$ git ls-tree -d --name-only origin/lingxu/integration -- deliver/W7-A5
+deliver/W7-A5
+EXIT=0
+
+结论：A5 报告/证据/交付目录确已在 integration（2729edd 合入 93eeb5a，b00c2f2 之上）；远端无 deliver/W7-A5（bundle-only 事故遗留），
+      与 REPORT_INT24-A5 记录一致，属已闭环的 P2 可追溯性缺口；不重复 push/改写。

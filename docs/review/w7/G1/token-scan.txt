@@ -1,0 +1,16 @@
+# token / 凭据落盘扫描（最终刷新：含 A7/E3/G3/G4/G5/G1/B8F/V1）
+# 扫描范围：46 个远端 W7 分支相对基线的全部变更文本 blob 934 个（其中 text 852 + SVG 82）；
+#           47 份 W7 报告；全部 W7 分支 commit message；46 分支树文件名；remote URL/config。
+# 模式：github_pat_[A-Za-z0-9_]{20,} / ghp_ / gho_ / ghu_ / glpat- / AKIA... / 指定 token 前缀;
+#       凭据文件名 (.env/.netrc/credentials/askpass/id_rsa/.npmrc/.git-credentials/*.pem/*.key 等)。
+# 备注：scripts/.vendor/blake3/dist 为基线 vendored 依赖，不计入凭据；deliver/W7-B2/__pycache__ 见 pycache 项。
+
+changed_text_blobs=934 (text=852, svg=82) token_hits=0
+reports_scanned=47 token_hits=0
+commit_messages_scanned=663 token_hits=0
+branch_trees_filename_scan=46 branches credential_filename_hits=0
+remote_url=https://github.com/Hangee-AI/xiuxian-assist.git
+local_config_has_credential_helper=(none)
+worktree_grep_hits=0
+
+结论：未发现 token/凭据落盘；所有报告仅描述「临时 GIT_ASKPASS」流程，无真实值。

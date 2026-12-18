@@ -1,0 +1,59 @@
+# 分支基线/堆叠审计（最终刷新快照，含并发新增 A7/E3/G3/G4/G5/B8F/V1/G1）
+# 方法：对每个远端 W7 分支沿 first-parent 回溯到 lingxu/integration 的 first-parent 提交集；
+#       chain_len=该分支相对基线提交数；stacked=链上出现其它 W7 卡 commit。
+# 说明：审计起点 integration=b00c2f2；快照期间 lead 推送 LX-INT25 至 1933538（均为 lead 合并/文档提交），
+#       分支基线仍在 integration first-parent 链上。
+
+branch	base	chain_len	stacked_other_cards	own_commit_subjects
+assistant/W7-A1	2d1fa4fec060	2	-	feat(W7-A1): 序章 30 秒「入墟」（卷轴+山门主视觉+旁白字幕+合成音+可跳过） | docs(W7-A1): 回填提交 hash、推送回执与 bundle 路径
+assistant/W7-B6	2d1fa4fec060	1	-	feat(W7-B6): 后山五景画质升级（机位/灯火/雾/水面/光柱）+ 证据与交付
+assistant/W7-E1	2d1fa4fec060	4	-	feat(W7-E1): 高光事件 30 张（data_events_ext15）+ 接线与 1440/390 实机证据 | docs(W7-E1): 报告 W7-E1 + 交付 manifest | docs(W7-E1): 回填推送回执与 bundle 路径 | docs(W7-E1): 报告补充交付口径
+assistant/W7-E2	b00c2f2ad20a	3	-	feat(W7-E2): out 路线 280 世可达 + 终章页 12 结局留世内容 + 证据 | docs(W7-E2): 报告、交付与自检汇总 | docs(W7-E2): 回填推送回执与最终交付哈希
+deliver/W7-A2	2d1fa4fec060	2	-	feat(W7-A2): 首卡 ≤30s — 压缩开局两屏文字墙 + 命格后置 + test-first-card | docs(W7-A2): 回填交付与推送记录
+deliver/W7-A3	2d1fa4fec060	2	-	feat(W7-A3): 标题页 2.0 — 三帧慢推交叉淡入/呼吸标题/八项菜单/hover 音效 | docs(W7-A3): 回填推送 hash 与 ls-remote 证据
+deliver/W7-A4	2d1fa4fec060	5	W7-A2	feat(W7-A2): 首卡 ≤30s — 压缩开局两屏文字墙 + 命格后置 + test-first-card | docs(W7-A2): 回填交付与推送记录 | feat(W7-A4): 命格翻牌 — 发牌/翻面/墨迹朱砂落定 + 输入锁与减少动效降级 | docs(W7-A4): 回填交付、证据与复跑记录 | docs(W7-A4): 回填 push 与 ls-remote 核对
+deliver/W7-A6	d769fbb3aaf5	2	-	feat(W7-A6): 首小时惊喜点自然引导（16–22 岁 5 类 40/40）+ sim-first-hour + 两视口证 | docs(W7-A6): 回填 deliver 分支推送回执与 ls-remote hash
+deliver/W7-A7	b00c2f2ad20a	3	-	feat(W7-A7): 开场/首小时独立走查 — 沙漏暂停/标题文案/390测灵根操作区 + 两视口与1920证据 | docs(W7-A7): 回填提交/推送与 ls-remote 记录 | docs(W7-A7): 校正 1920 文字墙清单与 9 屏明细
+deliver/W7-B1	2d1fa4fec060	2	-	feat(W7-B1): 主视觉 key art 3 张（16:9+9:16, jpg/webp）+ 图库/证据/报告 | docs(W7-B1): 回填交付推送记录与 ls-remote
+deliver/W7-B2	2d1fa4fec060	1	-	W7-B2: high-light event illustrations x30 (JPG/WebP), contact she
+deliver/W7-B3	2d1fa4fec060	1	-	W7-B3: 12 人立绘 + 阿蘅 4 表情（透明底 PNG8 / 人物面板·事件卡·命簿复用 / L-02 BLOCKED 台
+deliver/W7-B4	2d1fa4fec060	1	-	feat(W7-B4): 统一图标系统 40 枚（双主题/四档可辨/主界面替换/证据）
+deliver/W7-B5	2d1fa4fec060	1	-	feat(W7-B5): loading pages with real progress + ink destination t
+deliver/W7-B7	d769fbb3aaf5	2	-	feat(W7-B7): 移动端 390 全套适配（触控≥44px / 字号≥12px / 云游横屏提示） | docs(W7-B7): 回填交付提交与推送回执
+deliver/W7-B8	d769fbb3aaf5	2	-	feat(W7-B8): 对外图库 30 张 + 视觉一致性走查 + before/after 证据 | docs(W7-B8): 回填推送记录与最终自检结果
+deliver/W7-B8F	b00c2f2ad20a	1	W7-B8	fix(W7-B8F): 标题页三帧接 B1 主视觉 + B8 P0 收口（只换引用，时序/路由/存档 key 未改）
+deliver/W7-C1	2d1fa4fec060	1	-	feat(W7-C1): 原创主题曲《入墟》接入标题页并登记 L-02
+deliver/W7-C2	2d1fa4fec060	2	W7-C1	feat(W7-C1): 原创主题曲《入墟》接入标题页并登记 L-02 | feat(W7-C2): 四首场景 BGM（山门/主游戏/后山/渡劫）接入并登记 L-02
+deliver/W7-C3	2d1fa4fec060	2	-	feat(W7-C3): 24 条关键音效（统一 -16 LUFS / 文件优先+合成回退）并登记 L-02/L-03 | docs(W7-C3): 回填 push 状态与远端交付分支
+deliver/W7-C4	d769fbb3aaf5	2	-	feat(W7-C4): 音画与无障碍兜底——首次手势解锁/减少动效无过场降音/全合成回退/移动端安全音量与实测 | docs(W7-C4): 回填推送状态与交付哈希
+deliver/W7-C5	d769fbb3aaf5	2	-	feat(W7-C5): 声音走查 15 触点 + 修复斗法收场/制符音 + 同步音频口径文档 | docs(W7-C5): 回填推送状态与远端交付分支 hash
+deliver/W7-D1	2d1fa4fec060	2	-	feat(W7-D1): 试炼斗法 2.0（3 回合 × 每回合 2 选 1，明示意图/拆招） | docs(W7-D1): 回填推送回执与 ls-remote hash
+deliver/W7-D2	d769fbb3aaf5	3	-	feat(W7-D2): 云游斗法点三区各 1 个（空格/左键三剑 8–12 秒/见闻灵石/重试/降级） | docs(W7-D2): 交付目录（报告副本/截图/录屏/校验和/推送说明） | docs(W7-D2): 回填 push 回执与 ls-remote hash
+deliver/W7-D3	2d1fa4fec060	3	-	feat(W7-D3): 丹道/制符手感 — 投料/火候条/一笔画/开炉/差一点 | docs(W7-D3): 回填推送回执与 ls-remote hash | docs(W7-D3): 补全回执提交 hash 说明
+deliver/W7-D4	d769fbb3aaf5	2	-	feat(W7-D4): 年度行动 2.0 — 每年三张行动卡/收益风险耗时/失去确认页 | docs(W7-D4): 回填推送回执与 ls-remote hash
+deliver/W7-D5	2d1fa4fec060	2	-	feat(W7-D5): 破境试炼演出层（四境编排/降级/闪白开关/录屏证据） | docs(W7-D5): 交付目录（报告副本/截图/录屏/校验和/推送说明）
+deliver/W7-D6	d769fbb3aaf5	2	-	feat(W7-D6): 后山/云游入口前置（16岁宗门广场后山引导/18岁云游提示/更多常驻入口） | docs(W7-D6): 回填推送回执与 ls-remote hash
+deliver/W7-D7	b00c2f2ad20a	3	W7-D2	Merge deliver/W7-D2 into deliver/W7-D7: D2 reachability prerequis | feat(W7-D7): 40 世玩法可达性验证（D1/D3/D5 首世 6 年 + D2 18 岁后）+ 两视口证据 | docs(W7-D7): 回填推送回执与 ls-remote hash
+deliver/W7-E3	b00c2f2ad20a	2	-	feat(W7-E3): 心事叫住覆盖率 83.0%（300世）· 四类均衡抽样/前3年引导/未了提醒 | docs(W7-E3): 回填 deliver/W7-E3 首推 hash 与证据索引
+deliver/W7-E4	2d1fa4fec060	2	-	feat(W7-E4): 回响链 46→60（新增 14 链/44 卡 + 88 实机截图 + 40/300 世出现率） | docs(W7-E4): 回填推送回执与 ls-remote hash
+deliver/W7-E5	d769fbb3aaf5	2	-	feat(W7-E5): 核心 12 人弧线 48 卡（3 幕 + 名场面 + 96 实机截图） | docs(W7-E5): 回填推送回执、ls-remote hash 与备用 bundle
+deliver/W7-E6	d769fbb3aaf5	2	-	feat(W7-E6): 抽卡平衡与覆盖（主拍让拍槽中段/日常/续篇/其它轮换） | docs(W7-E6): 回填推送回执与 manifest
+deliver/W7-E7	b00c2f2ad20a	2	-	feat(W7-E7): 内容 QA 134 项矩阵 + E1 30 处文本修复 + E4/E5 补丁 + 60 张实机截图/出现 | docs(W7-E7): 回填推送回执与 ls-remote hash
+deliver/W7-F1	2d1fa4fec060	2	-	feat(W7-F1): 60s trailer (1920x1080 + 1080x1920), subtitles, shot | docs(W7-F1): record push status in report
+deliver/W7-F2	2d1fa4fec060	2	-	feat(W7-F2): 商店页 2.0 — 短/长描述、10+3 截图、胶囊/头图、20 标签、AI/授权/试玩合规披露 | docs(W7-F2): 回填推送记录与 ls-remote
+deliver/W7-F3	d769fbb3aaf5	2	-	docs(W7-F3): landing page 2.0 + silent loop + evidence | docs(W7-F3): record push hash + refresh deliver manifest
+deliver/W7-F4	2d1fa4fec060	2	-	feat(W7-F4): 结局分享卡 — 3 版式 × 3 真实存档 × 3 尺寸 + 结局/标题页入口 | docs(W7-F4): 回填交付推送回执与 ls-remote hash
+deliver/W7-F5	d769fbb3aaf5	2	-	feat(W7-F5): 1.0-rc 试玩包 + 15 分钟主持脚本 / 观察表 / 回收模板 | docs(W7-F5): 回填推送回执与最终自检
+deliver/W7-F7	d769fbb3aaf5	2	-	feat(W7-F7): 1.0 发布清单 + 干净目录构建/发布演练与证据 | docs(W7-F7): 回填推送回执与远端 hash
+deliver/W7-G1	b00c2f2ad20a	1	-	docs(W7-G1): 交付纪律审计（46 卡矩阵/命令退出码/分级问题/证据）
+deliver/W7-G2	d769fbb3aaf5	2	-	feat(W7-G2): 门禁升级 — release-check 增 14 项断言 + metrics:gate 按 R-18- | docs(W7-G2): 回填推送回执与 deliver 副本
+deliver/W7-G3	b00c2f2ad20a	2	-	docs(W7-G3): 性能审计（首屏/云游首帧/事件卡/FPS/内存/包体）报告与证据 | docs(W7-G3): 回填远端交付哈希与 ls-remote 证据
+deliver/W7-G4	b00c2f2ad20a	2	-	docs(W7-G4): 兼容/离线/触屏只读验收（Chrome/Firefox 冒烟、SW 离线首屏、键盘、390、触控审计）+ | docs(W7-G4): 回填推送回执与 ls-remote hash
+deliver/W7-G5	b00c2f2ad20a	2	-	docs(W7-G5): 合规收口只读审计报告与证据（strict exit 1 / compliance_pass=false） | docs(W7-G5): 回填交付提交与远端推送回执
+deliver/W7-V1	b00c2f2ad20a	2	-	feat(W7-V1): 版本统一 1.0.0-rc.1 + S01 标题页重拍（1920×1080 / 390×844） | docs(W7-V1): 回填推送回执、基线变化与交付镜像
+
+SUMMARY: 44 张有分支的卡 + 2 个额外非卡表分支（deliver/W7-B8F、deliver/W7-V1）共 46 个远端 W7 分支；基线 46/46 均在 integration first-parent 链上。
+STACKED: deliver/W7-A4(W7-A2), deliver/W7-C2(W7-C1), deliver/W7-D7(W7-D2 merge)。
+A5: 无远端分支；bundle 提交 93eeb5a 已由 2729edd 合入 integration（基准 2d1fa4f）。
+ASSISTANT_BRANCHES: assistant/W7-A1, assistant/W7-B6, assistant/W7-E1, assistant/W7-E2（均已被 lead 按原分支名合入）。
+其余 42 个分支均为 deliver/W7-<id>（含 G1；B8F/V1 为非卡表分支）。
