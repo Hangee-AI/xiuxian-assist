@@ -1,0 +1,5 @@
+W7-B5 · 加载页与场景过场
+基线：lingxu/integration@2d1fa4f；交付分支：deliver/W7-B5
+交付：src/w7b5.js（共享到站过场 + 真实进度账本）、标题/主游戏/云游/后山加载页与过场接线、B1 主视觉原样引用（未改 B1 文件）。
+证据：docs/review/w7/B5/（1440/390 before+after 截图与录屏、6 张 1920、测试 JSON/log、perf.json、capture.py）
+验收：node scripts/test-w7-b5.mjs 两视口各 25 PASS / 0 FAIL；真实进度无假读条；过场 0.76s/轻量 0.32s/减少动效 0ms（≤1.2s）；未 push integration/main、未 force、未改路由与存档 key。

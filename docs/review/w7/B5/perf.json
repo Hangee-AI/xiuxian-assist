@@ -1,0 +1,45 @@
+{
+  "scenesBoot": {
+    "elapsedMs": 405,
+    "loaderElapsedMs": 211,
+    "percent": 100,
+    "tasks": [
+      "module",
+      "keyart",
+      "font",
+      "scene-art",
+      "ui"
+    ]
+  },
+  "yujian": {
+    "wallMs": 18742,
+    "loaderElapsedMs": 16146,
+    "loadMs": 16100,
+    "fpsSamples": [
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6
+    ],
+    "percent": 100,
+    "tasks": [
+      "module",
+      "keyart",
+      "renderer",
+      "world:terrain",
+      "world:env",
+      "world:gate",
+      "world:sword",
+      "world:backhill",
+      "world:grass",
+      "world:batch",
+      "world:points",
+      "first-frame"
+    ]
+  },
+  "environment": {
+    "renderer": "headless Chrome + ANGLE SwiftShader (no GPU)",
+    "note": "软件渲染下 FPS/首帧不代表真机 GPU；需真机复测"
+  }
+}

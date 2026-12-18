@@ -1,3 +1,4 @@
+/* W7-B5 触碰标注：buildWorld 改为可分段 await 的异步构建，并通过 onStage 上报真实阶段完成（供云游加载页真实进度）；未改场景内容/路由/存档。 */
 /* 《灵墟 · 云游》world：一张连续山图（320m × 200m 高度场）+ 三段地标：
  *   山门 · 云阶（z≈+48） → 剑冢 · 万剑（14, -12） → 后山 · 三界门 + 心渊塔（0, -38）
  * 地形可砸坑 / 焦痕（顶点色）；草 InstancedMesh 被玩家推开；深潭水面 + 瀑布；
@@ -955,31 +956,40 @@ function batchStatic(scene, ctx, terrainMesh, waterMesh, breakables) {
 }
 
 /* ============================ 对外：构建整张山图 ============================ */
-export function buildWorld({ renderer, scene, camera, mobile = false, shadow = true }) {
+export async function buildWorld({
+  renderer, scene, camera, mobile = false, shadow = true, onStage = null, yieldToPaint = true,
+}) {
   const S = scene || new THREE.Scene();
   const t0 = performance.now();
   const timings = {};
   const mark = (k) => { const n = performance.now(); timings[k] = Math.round(n - t0); };
+  const waitPaint = () => new Promise((resolve) => {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(resolve, 0));
+    else setTimeout(resolve, 0);
+  });
+  const stage = async (name, fn) => {
+    if (onStage) onStage({ phase: name, status: 'start' });
+    if (yieldToPaint) await waitPaint();
+    const out = fn();
+    mark(name);
+    if (onStage) onStage({ phase: name, status: 'done', timings: { ...timings } });
+    return out;
+  };
   const ctx = { scene: S, camera, renderer, shadow, mobile, mats: {}, anims: [], points: [], sky: null, flash: null };
-  const terrain = makeTerrain(S, shadow);
-  mark('terrain');
-  const env = buildEnv(ctx, S);
-  mark('env');
+  const terrain = await stage('terrain', () => makeTerrain(S, shadow));
+  const env = await stage('env', () => buildEnv(ctx, S));
   const breakables = [];
   const giantRef = [];
-  buildGate(ctx, S, terrain, breakables);
-  mark('gate');
-  buildSword(ctx, S, terrain, breakables, giantRef);
-  mark('sword');
-  const back = buildBackhill(ctx, S, terrain, breakables, giantRef);
-  mark('backhill');
-  const grass = makeGrass(S, terrain, shadow);
-  mark('grass');
+  await stage('gate', () => buildGate(ctx, S, terrain, breakables));
+  await stage('sword', () => buildSword(ctx, S, terrain, breakables, giantRef));
+  const back = await stage('backhill', () => buildBackhill(ctx, S, terrain, breakables, giantRef));
+  const grass = await stage('grass', () => makeGrass(S, terrain, shadow));
   // 合批静态网格，降低 draw call（不影响可破坏组与动态特效）
-  batchStatic(S, ctx, terrain.mesh, back.water, breakables);
-  mark('batch');
+  await stage('batch', () => batchStatic(S, ctx, terrain.mesh, back.water, breakables));
 
   /* 见闻 6 光点 */
+  if (onStage) onStage({ phase: 'points', status: 'start' });
+  if (yieldToPaint) await waitPaint();
   const T = (x, z) => terrain.heightAt(x, z);
   const posMap = {
     gate_arch: { x: 0, y: T(0, 44) + 4.6, z: 44.8, color: '#ffe1b0' },
@@ -996,6 +1006,8 @@ export function buildWorld({ renderer, scene, camera, mobile = false, shadow = t
     p.zone = d.zone;
     return p;
   });
+  mark('points');
+  if (onStage) onStage({ phase: 'points', status: 'done', timings: { ...timings } });
 
   function update(dt, time, cam, player) {
     for (const fn of ctx.anims) fn(time);

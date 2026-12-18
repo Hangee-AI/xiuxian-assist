@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- W7-B5 触碰标注：后山加载页 #veil 升级为 B1 后山主视觉 + 真实资源/构建进度（GLB 全部计入、不假读条），支持轻量版；传送门过场改为墨迹 + 题字。路由/存档 key 未改。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -231,44 +232,81 @@
     font-size: 10px; letter-spacing: .34em; color: rgba(232, 225, 210, .42);
   }
 
-  /* ---------- 载入 ---------- */
+  /* ---------- 载入（W7-B5：B1 后山主视觉 + 真实进度） ---------- */
   #veil {
-    position: fixed; inset: 0; z-index: 40;
-    display: grid; place-items: center;
-    background:
-      radial-gradient(circle at 50% 44%, rgba(20, 28, 34, .9), rgba(3, 5, 8, .98) 66%),
-      #030508;
-    transition: opacity 1s ease;
+    position: fixed; inset: 0; z-index: 90; overflow: hidden;
+    background: radial-gradient(circle at 50% 44%, rgba(20, 28, 34, .9), rgba(3, 5, 8, .98) 66%), #030508;
+    transition: opacity .5s ease;
   }
   #veil.gone { opacity: 0; pointer-events: none; }
-  #veil .v-inner { text-align: center; width: min(420px, 80vw); }
+  #veil .v-art { position: absolute; inset: -2%; background: #0d1a18;
+    animation: vInk 820ms cubic-bezier(.22,.72,.2,1) both; }
+  #veil .v-art picture, #veil .v-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #veil .v-art img { transform: scale(1.05); animation: vPush 14s ease-out both; }
+  #veil .v-wash { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background:
+      radial-gradient(42% 34% at 18% 78%, rgba(240,215,154,.16), transparent 72%),
+      radial-gradient(46% 38% at 82% 22%, rgba(120,196,190,.16), transparent 74%);
+    animation: vWash 900ms ease both; }
+  #veil .v-shade { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 46%, rgba(4,7,11,.04) 0%, rgba(4,7,11,.36) 64%, rgba(3,5,9,.86) 100%),
+      linear-gradient(180deg, rgba(3,6,10,.42), transparent 28%, transparent 56%, rgba(3,5,9,.82)); }
+  #veil .v-inner { position: absolute; left: clamp(22px, 7vw, 92px); bottom: clamp(40px, 12vh, 120px);
+    z-index: 2; text-align: left; width: min(520px, 84vw); }
   #veil .v-seal {
-    width: 54px; height: 54px; margin: 0 auto 22px;
+    width: 42px; height: 42px; margin: 0 0 18px;
     display: grid; place-items: center;
     border: 1px solid rgba(230, 201, 141, .4);
-    color: var(--gold); font-size: 25px;
+    color: var(--gold); font-size: 20px;
     transform: rotate(45deg);
     box-shadow: 0 0 34px rgba(230, 201, 141, .1), inset 0 0 22px rgba(230, 201, 141, .05);
   }
   #veil .v-seal span { transform: rotate(-45deg); }
-  #veil .v-title { font-size: 16px; letter-spacing: .6em; color: #e9dfc8; padding-left: .6em; }
+  #veil .v-kicker { font-size: 11px; letter-spacing: .42em; text-indent: .42em; color: rgba(240,215,154,.82);
+    text-shadow: 0 2px 14px rgba(0,0,0,.85); }
+  #veil .v-title { margin-top: 12px; font-size: clamp(34px, 5.2vw, 64px); letter-spacing: .22em;
+    color: #fbf1d8; padding-left: .22em; text-shadow: 0 4px 28px rgba(0,0,0,.8), 0 0 42px rgba(240,215,154,.18); }
+  #veil .v-ink { margin: 16px 0 12px; width: min(220px, 48vw); height: 2px;
+    background: linear-gradient(90deg, rgba(240,215,154,.9), rgba(240,215,154,.15) 72%, transparent); }
   #veil .v-sub {
-    margin-top: 9px; font-family: "PingFang SC", sans-serif;
-    font-size: 9px; letter-spacing: .3em; color: rgba(232, 225, 210, .35);
+    margin-top: 0; font-family: "PingFang SC", sans-serif;
+    font-size: 13px; line-height: 1.9; letter-spacing: .14em; color: rgba(238,228,206,.82);
   }
   #veil .v-bar {
-    margin: 26px auto 0; width: 240px; height: 1px;
-    background: rgba(230, 201, 141, .16);
+    margin: 22px 0 0; width: min(340px, 70vw); height: 2px; overflow: hidden;
+    background: rgba(230, 201, 141, .16); border-radius: 2px;
   }
   #veil .v-bar i {
     display: block; height: 100%; width: 0%;
     background: linear-gradient(90deg, rgba(230,201,141,.4), #e6c98d);
-    transition: width .25s ease;
+    transition: width .22s ease;
     box-shadow: 0 0 12px rgba(230, 201, 141, .5);
   }
+  #veil .v-meta { margin-top: 9px; display: flex; align-items: baseline; justify-content: space-between;
+    width: min(340px, 70vw); font-family: "PingFang SC", sans-serif;
+    font-size: 10.5px; letter-spacing: .16em; color: rgba(232, 201, 141, .62); }
+  #veil .v-meta em { font-style: normal; font-variant-numeric: tabular-nums; color: #f0d79a; }
   #veil .v-note {
-    margin-top: 16px; font-family: "PingFang SC", sans-serif;
-    font-size: 9px; letter-spacing: .18em; color: rgba(232, 225, 210, .28);
+    margin-top: 10px; font-family: "PingFang SC", sans-serif;
+    font-size: 10.5px; line-height: 1.8; letter-spacing: .12em; color: rgba(232, 225, 210, .44);
+  }
+  #veil .v-lite { margin-top: 6px; font-family: "PingFang SC", sans-serif;
+    font-size: 10px; letter-spacing: .18em; color: rgba(240,215,154,.56); }
+  #veil.lite { background: radial-gradient(ellipse at 50% 44%, #14242a, #05070b 74%); }
+  #veil.lite .v-art, #veil.lite .v-wash { display: none; }
+  #veil.lite .v-shade { background: linear-gradient(180deg, rgba(3,6,10,.28), transparent 40%, rgba(3,5,9,.72)); }
+  @keyframes vInk { from { clip-path: circle(0% at 50% 52%); } to { clip-path: circle(150% at 50% 52%); } }
+  @keyframes vPush { from { transform: scale(1.06); } to { transform: scale(1.015); } }
+  @keyframes vWash { from { opacity: 0; } 45% { opacity: .9; } to { opacity: .55; } }
+  @media (max-width: 700px) {
+    #veil .v-inner { left: 20px; right: 20px; bottom: 34px; width: auto; }
+    #veil .v-title { font-size: clamp(30px, 9vw, 44px); letter-spacing: .16em; padding-left: .16em; }
+    #veil .v-sub { font-size: 12px; letter-spacing: .08em; }
+    #veil .v-bar, #veil .v-meta { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #veil .v-art, #veil .v-art img, #veil .v-wash { animation-duration: 1ms !important; }
   }
 
   /* ---------- 传送门 / iframe ---------- */
@@ -278,10 +316,18 @@
   #portal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #04060a; }
   #portal .p-veil {
     position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: #04060a;
+    background:
+      radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(20, 42, 48, .96), rgba(4, 6, 10, .99) 68%),
+      #04060a;
     clip-path: circle(0px at var(--px, 50%) var(--py, 50%));
     transition: clip-path .72s cubic-bezier(.45, .05, .2, 1), opacity .42s ease;
     display: grid; place-items: center;
+  }
+  #portal .p-veil::before {
+    content: ""; position: absolute; inset: -12%; pointer-events: none; mix-blend-mode: screen;
+    background:
+      radial-gradient(38% 32% at 24% 72%, rgba(232,201,138,.16), transparent 72%),
+      radial-gradient(42% 36% at 78% 26%, rgba(120,196,190,.14), transparent 74%);
   }
   #portal.open .p-veil {
     clip-path: circle(160vmax at var(--px, 50%) var(--py, 50%));
@@ -1084,15 +1130,50 @@
 <button id="btn-sound" type="button">声 · 开</button>
 <button id="btn-codex" type="button">剑 · 谱</button>
 
-<div id="veil">
+<div id="veil" role="status" aria-live="polite" aria-label="正在进入后山秘境">
+  <div class="v-art" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="./assets/art/w7/keyart-backhill-9x16.webp" type="image/webp">
+      <source media="(max-aspect-ratio: 3/4)" srcset="./assets/art/w7/keyart-backhill-9x16.jpg" type="image/jpeg">
+      <source srcset="./assets/art/w7/keyart-backhill-16x9.webp" type="image/webp">
+      <img id="v-img" src="./assets/art/w7/keyart-backhill-16x9.jpg" alt="" decoding="async">
+    </picture>
+  </div>
+  <div class="v-wash" aria-hidden="true"></div>
+  <div class="v-shade" aria-hidden="true"></div>
   <div class="v-inner">
     <div class="v-seal"><span>秘</span></div>
-    <div class="v-title">后 山 秘 境</div>
-    <div class="v-sub">LOADING THE BEYOND</div>
-    <div class="v-bar"><i id="bar"></i></div>
+    <div class="v-kicker">后 山 秘 境</div>
+    <div class="v-title">三界门 · 心渊塔</div>
+    <div class="v-ink"></div>
+    <div class="v-sub">三道门径并立，风从门里各走各的。</div>
+    <div class="v-bar" role="img" aria-label="加载进度"><i id="bar"></i></div>
+    <div class="v-meta"><span id="vphase">正在读取山志</span><em id="vpct">0%</em></div>
     <div class="v-note" id="vnote">正在铺开山雾与草地</div>
+    <div class="v-lite" id="vlite" hidden>轻量加载 · 低画质 / 弱网</div>
   </div>
 </div>
+<script>
+  /* W7-B5：弱网 / 低画质 / 减少动效 → 第一帧前切轻量版，不下载后山主视觉。 */
+  (function () {
+    var lite = false;
+    try {
+      var qs = new URLSearchParams(location.search);
+      var st = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+      var c = navigator.connection || {};
+      lite = qs.get('lite') === '1' || qs.get('lowq') === '1' || qs.get('q') === 'low' || st.quality === 'low' ||
+        !!st.reduceMotion || !!c.saveData || /^(slow-2g|2g|3g)$/.test(String(c.effectiveType || ''));
+    } catch (e) { /* ignore */ }
+    window.__lxLoading = { real: true, version: 'w7-b5.1', startedAt: performance.now(), percent: 0, doneWeight: 0, totalWeight: 0, phase: '载入脚本', tasks: [], finished: false };
+    var b = document.getElementById('veil');
+    if (!b) return;
+    if (lite) {
+      b.classList.add('lite');
+      var p = b.querySelector('.v-art picture'); if (p) p.remove();
+      var s = document.getElementById('vlite'); if (s) s.hidden = false;
+    }
+  })();
+</script>
 
 <div id="portal" aria-hidden="true">
   <div class="p-frame" id="p-frame"></div>
