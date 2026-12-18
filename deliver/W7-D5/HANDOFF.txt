@@ -1,0 +1,31 @@
+W7-D5 · 破境试炼演出（可复用演出层）· 交付说明
+
+分支：deliver/W7-D5
+基线：lingxu/integration @ 2d1fa4f
+代码/报告/证据提交：534e62dd6c94b099e93209eddc1c1c8e00fbca41（已推送，ls-remote 验证一致）
+推送命令：GIT_ASKPASS=<临时脚本> git push origin refs/heads/deliver/W7-D5:refs/heads/deliver/W7-D5
+推送结果：push_rc=0，远端 refs/heads/deliver/W7-D5 = 534e62dd6c94b099e93209eddc1c1c8e00fbca41
+凭据：token 仅经临时 GIT_ASKPASS 进程环境变量使用，未落盘；.git/config 无 credential.helper；remote URL 无 token。
+
+交付内容：
+  REPORT_W7-D5.md          报告（含四境编排表、降级证据、门禁结果、证据清单）
+  browser-evidence.json    18 场景实测（时长/姿态/文案/闪白/降级/开关/录屏清单）
+  capture.py               可复跑采集脚本（真实 Chromium 点击 + 截图 + 录屏 + 时长度量）
+  shots/                   1440×900 与 390×844 截图各 10 张
+  videos/                  1440-breaking.mp4（38.28s）、390-breaking.mp4（26.52s）
+  SHA256SUMS.txt           本目录文件校验和
+  diffstat.txt / git-log.txt
+仓库内同源：
+  docs/handoff/REPORT_W7-D5.md
+  docs/review/w7/D5/
+
+门禁摘要（代码提交 534e62d）：
+  node --check 变更文件全过
+  test-breaking        108 PASS / 0 FAIL
+  test-first-hour       88 PASS / 0 FAIL / 1 WARN（既有 Ⅲ-7）
+  validate-content      ERROR 0 · WARN 2
+  check-chain           OK
+  test-breaking-cine    135 PASS / 0 FAIL
+  browser-evidence      18 场景全部 ≤5000ms（最大 4799.3ms；跳过 373.5–420.0ms）
+                        降级 2996.3–2998.4ms；无 JS pageErrors；无横向溢出
+未做：未推 integration/main、未 force、未改路由/存档 key、未改版本号、未依赖 D1/D3。
