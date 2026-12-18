@@ -1,0 +1,1798 @@
+{
+  "url": "http://127.0.0.1:8767/scenes.html",
+  "viewports": {
+    "1440": {
+      "size": [
+        1440,
+        900
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        "404 http://127.0.0.1:8767/shijing.html",
+        "404 http://127.0.0.1:8767/dungeon.html",
+        "404 http://127.0.0.1:8767/abyss.html",
+        "404 http://127.0.0.1:8767/petal2d.html",
+        "404 http://127.0.0.1:8767/assets/npc/a_10.png",
+        "404 http://127.0.0.1:8767/assets/npc/a_10.png"
+      ],
+      "cg404": [
+        "http://127.0.0.1:8767/assets/cg/w7-e5-baitang.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-jiangheng.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-jiangyi.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-libclerk.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-peiqi.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-qingwu.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-shen.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-swordmaid.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-xiao.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zhao.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zhouyan.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zongzhu.webp?v=14"
+      ],
+      "cards": [
+        {
+          "seq": 1,
+          "slug": "e5shen-open",
+          "ok": true,
+          "title": "栏外那根麻绳",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替他扶住石栏",
+            "去杂铺买三尺棕绳（灵石 −1）",
+            "说石栏归执事房管"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 233,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/01-e5shen-open-1440.jpg"
+        },
+        {
+          "seq": 2,
+          "slug": "e5shen-r1",
+          "ok": true,
+          "title": "三文钱的棕绳",
+          "kicker": "因果 · 约",
+          "opts": [
+            "蹲下替他递剪子",
+            "拿两块灵石换栏脚新砖（灵石 −2）",
+            "说等天晴再缠"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 204,
+          "bodyClientH": 111,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/02-e5shen-r1-1440.jpg"
+        },
+        {
+          "seq": 3,
+          "slug": "e5shen-r2",
+          "ok": true,
+          "title": "栏脚的新泥",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "蹲下把栏脚的新泥拍实",
+            "递给他一块旧布擦手",
+            "拿剪子去磨一磨"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 204,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/03-e5shen-r2-1440.jpg"
+        },
+        {
+          "seq": 4,
+          "slug": "e5shen-name",
+          "ok": true,
+          "title": "石栏上的午后",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "陪他在栏边坐一会儿",
+            "替他把月课条补抄一份（−1 年）",
+            "拿两块灵石换他的酒葫芦（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 966,
+          "bodyClientH": 153,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/04-e5shen-name-1440.jpg"
+        },
+        {
+          "seq": 5,
+          "slug": "e5qingwu-open",
+          "ok": true,
+          "title": "溪石上的青苔",
+          "kicker": "路上",
+          "opts": [
+            "蹲下把两级石阶刮净",
+            "先去把歪掉的桥板扶正",
+            "说青苔踩几次就没了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/05-e5qingwu-open-1440.jpg"
+        },
+        {
+          "seq": 6,
+          "slug": "e5qingwu-r1",
+          "ok": true,
+          "title": "两根竹篾",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "踩进水里按住桥板",
+            "去岸上再拆两根旧竹篾",
+            "说等水浅了再绑"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/06-e5qingwu-r1-1440.jpg"
+        },
+        {
+          "seq": 7,
+          "slug": "e5qingwu-r2",
+          "ok": true,
+          "title": "桥头那块旧板",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "踩上去来回走两趟",
+            "帮她把旧板搬去树下",
+            "拿旧板劈两根柴"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 204,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/07-e5qingwu-r2-1440.jpg"
+        },
+        {
+          "seq": 8,
+          "slug": "e5qingwu-name",
+          "ok": true,
+          "title": "溪边晾药",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "接过药饼，帮她翻完剩下一匾",
+            "陪她坐一会儿（−1 年）",
+            "提醒她桥头旧板要收（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/08-e5qingwu-name-1440.jpg"
+        },
+        {
+          "seq": 9,
+          "slug": "e5baitang-open",
+          "ok": true,
+          "title": "檐下一对石锁",
+          "kicker": "路上",
+          "opts": [
+            "帮她搬石锁去背风处",
+            "去铁匠铺订铁箍（灵石 −2）",
+            "说裂口石锁该扔了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/09-e5baitang-open-1440.jpg"
+        },
+        {
+          "seq": 10,
+          "slug": "e5baitang-r1",
+          "ok": true,
+          "title": "铁箍收据",
+          "kicker": "因果 · 约",
+          "opts": [
+            "陪她下山去取铁箍",
+            "去铁匠铺把收据换成现箍",
+            "说收据先压着，改天再取"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/10-e5baitang-r1-1440.jpg"
+        },
+        {
+          "seq": 11,
+          "slug": "e5baitang-r2",
+          "ok": true,
+          "title": "石锁换了地方",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮她把石锁挪回坪边",
+            "拿铁箍收据去铺子里销账",
+            "问她右手还疼不疼"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 204,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/11-e5baitang-r2-1440.jpg"
+        },
+        {
+          "seq": 12,
+          "slug": "e5baitang-name",
+          "ok": true,
+          "title": "坪边的石锁",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替她数这一次的息数",
+            "帮她把石锁挪进树荫（−1 年）",
+            "拿两文钱去铺子买新布条（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 799,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/12-e5baitang-name-1440.jpg"
+        },
+        {
+          "seq": 13,
+          "slug": "e5xiao-open",
+          "ok": true,
+          "title": "药碾子的木柄",
+          "kicker": "路上",
+          "opts": [
+            "按住碾盘帮她把药碾完",
+            "拿五文钱去找木匠（灵石 −1）",
+            "说木柄烫烫还能用"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/13-e5xiao-open-1440.jpg"
+        },
+        {
+          "seq": 14,
+          "slug": "e5xiao-r1",
+          "ok": true,
+          "title": "山下五文的木匠",
+          "kicker": "因果 · 约",
+          "opts": [
+            "补上缺的那一文钱",
+            "拿旧柄照着削一根新的",
+            "说先拿布裹着用"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/14-e5xiao-r1-1440.jpg"
+        },
+        {
+          "seq": 15,
+          "slug": "e5xiao-r2",
+          "ok": true,
+          "title": "窗台上的旧柄",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "转转新柄，听碾轮声",
+            "帮她把旧柄收进药柜",
+            "拿旧柄去灶房引火"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/15-e5xiao-r2-1440.jpg"
+        },
+        {
+          "seq": 16,
+          "slug": "e5xiao-name",
+          "ok": true,
+          "title": "丹房的夜碾",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "帮她再碾完一槽药",
+            "替她守到药装完（−1 年）",
+            "拿一块灵石替她买灯油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/16-e5xiao-name-1440.jpg"
+        },
+        {
+          "seq": 17,
+          "slug": "e5peiqi-open",
+          "ok": true,
+          "title": "扁担中间那道口",
+          "kicker": "路上",
+          "opts": [
+            "帮他拿麻绳把担子勒紧",
+            "拿两块灵石买旧铁箍（灵石 −2）",
+            "说柴先放下，扁担明天再修"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/17-e5peiqi-open-1440.jpg"
+        },
+        {
+          "seq": 18,
+          "slug": "e5peiqi-r1",
+          "ok": true,
+          "title": "铁箍三块灵石",
+          "kicker": "因果 · 约",
+          "opts": [
+            "替他凑上差的那块灵石",
+            "拿麻绳再勒一道旧的",
+            "说三块灵石能买半袋米"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/18-e5peiqi-r1-1440.jpg"
+        },
+        {
+          "seq": 19,
+          "slug": "e5peiqi-r2",
+          "ok": true,
+          "title": "旧扁担劈了",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "把铁箍收起来留着",
+            "帮他劈完剩下的半截",
+            "拿铁箍去换两文钱"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/19-e5peiqi-r2-1440.jpg"
+        },
+        {
+          "seq": 20,
+          "slug": "e5peiqi-name",
+          "ok": true,
+          "title": "山道上的扁担",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "接过水囊喝一口",
+            "帮他把柴筐挑过坡（−1 年）",
+            "拿两文钱买他一只柴筐（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 866,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/20-e5peiqi-name-1440.jpg"
+        },
+        {
+          "seq": 21,
+          "slug": "e5zhouyan-open",
+          "ok": true,
+          "title": "剑柄上的旧绳",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替他按住剑格",
+            "把断绳拿去石缝里烧掉",
+            "说旧绳还能凑合"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/21-e5zhouyan-open-1440.jpg"
+        },
+        {
+          "seq": 22,
+          "slug": "e5zhouyan-r1",
+          "ok": true,
+          "title": "蜡绳两文",
+          "kicker": "因果 · 约",
+          "opts": [
+            "蹲下替他扶住剑鞘",
+            "拿火折子替他把绳尾烫平",
+            "说磨断一道不碍事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 166,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/22-e5zhouyan-r1-1440.jpg"
+        },
+        {
+          "seq": 23,
+          "slug": "e5zhouyan-r2",
+          "ok": true,
+          "title": "剩下的半卷蜡绳",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "收下半卷蜡绳",
+            "放回铁棚给下一个人",
+            "把蜡绳留在石阶原处"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 166,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/23-e5zhouyan-r2-1440.jpg"
+        },
+        {
+          "seq": 24,
+          "slug": "e5zhouyan-name",
+          "ok": true,
+          "title": "试剑石前的缠绳",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他把断绳头收好",
+            "陪他在石前站到风停（−1 年）",
+            "拿一块灵石换他的旧绳（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 140,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/24-e5zhouyan-name-1440.jpg"
+        },
+        {
+          "seq": 25,
+          "slug": "e5zhao-open",
+          "ok": true,
+          "title": "缺角的铜镇纸",
+          "kicker": "路上",
+          "opts": [
+            "伸手替他压住纸角",
+            "拿两块灵石去铜匠铺补角（灵石 −2）",
+            "说断砖压着也一样"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/25-e5zhao-open-1440.jpg"
+        },
+        {
+          "seq": 26,
+          "slug": "e5zhao-r1",
+          "ok": true,
+          "title": "铜匠铺的焊炭",
+          "kicker": "因果 · 约",
+          "opts": [
+            "拿两块灵石去铜匠铺取回",
+            "帮他把镇纸挪到下一张纸",
+            "说补角太贵，先压着断砖"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/26-e5zhao-r1-1440.jpg"
+        },
+        {
+          "seq": 27,
+          "slug": "e5zhao-r2",
+          "ok": true,
+          "title": "镇纸压住的那页",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮他把经册送去还",
+            "拿铜镇纸在封皮上再压一遍",
+            "把缺口砚台洗一洗"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/27-e5zhao-r2-1440.jpg"
+        },
+        {
+          "seq": 28,
+          "slug": "e5zhao-name",
+          "ok": true,
+          "title": "灯下的墨指",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他挡住窗缝的风",
+            "陪他把这一册抄完（−1 年）",
+            "拿一块灵石替他换灯油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/28-e5zhao-name-1440.jpg"
+        },
+        {
+          "seq": 29,
+          "slug": "e5jiangyi-open",
+          "ok": true,
+          "title": "门边的豁口碗",
+          "kicker": "路上",
+          "opts": [
+            "拿她的碗去灶房换热水",
+            "拿三文钱给她换只新碗",
+            "说豁口碗该锔一锔"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/29-e5jiangyi-open-1440.jpg"
+        },
+        {
+          "seq": 30,
+          "slug": "e5jiangyi-r1",
+          "ok": true,
+          "title": "锔碗三文",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "拿三文钱去找锔碗匠",
+            "替她把碗底的水擦干",
+            "说换只新碗更省事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 266,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/30-e5jiangyi-r1-1440.jpg"
+        },
+        {
+          "seq": 31,
+          "slug": "e5jiangyi-r2",
+          "ok": true,
+          "title": "碗沿上的铜锔",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "伸手试试铜锔松不松",
+            "帮她把碗收进柜里",
+            "拿碗去灶上盛半碗热汤"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/31-e5jiangyi-r2-1440.jpg"
+        },
+        {
+          "seq": 32,
+          "slug": "e5jiangyi-name",
+          "ok": true,
+          "title": "门后的半碗水",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替她把门顶住",
+            "在门外替她守一阵（−1 年）",
+            "拿一块灵石替她修银簪（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/32-e5jiangyi-name-1440.jpg"
+        },
+        {
+          "seq": 33,
+          "slug": "e5swordmaid-open",
+          "ok": true,
+          "title": "半碗桐油",
+          "kicker": "路上",
+          "opts": [
+            "蹲下帮她擦完三排剑",
+            "下山去买半斤桐油（灵石 −1）",
+            "说露水擦擦就干了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/33-e5swordmaid-open-1440.jpg"
+        },
+        {
+          "seq": 34,
+          "slug": "e5swordmaid-r1",
+          "ok": true,
+          "title": "三文一两的桐油",
+          "kicker": "因果 · 约",
+          "opts": [
+            "拿一块灵石去油铺打油",
+            "帮她先擦起锈的那几柄",
+            "说等月例发了再买油"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/34-e5swordmaid-r1-1440.jpg"
+        },
+        {
+          "seq": 35,
+          "slug": "e5swordmaid-r2",
+          "ok": true,
+          "title": "油布留给下一班",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮她把油布挪到背风处",
+            "帮她把空油壶灌满水",
+            "把粗碗拿回灶房洗一洗"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/35-e5swordmaid-r2-1440.jpg"
+        },
+        {
+          "seq": 36,
+          "slug": "e5swordmaid-name",
+          "ok": true,
+          "title": "风口擦剑",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "帮她把下一排剑擦完",
+            "陪她擦到日头落（−1 年）",
+            "拿一块灵石买半斤油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 866,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/36-e5swordmaid-name-1440.jpg"
+        },
+        {
+          "seq": 37,
+          "slug": "e5lib_clerk-open",
+          "ok": true,
+          "title": "书箱缝里的樟木",
+          "kicker": "路上",
+          "opts": [
+            "帮他把二十七片樟木塞完",
+            "去后山捡一捆樟木倒枝",
+            "说书箱里塞樟木太麻烦"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/37-e5lib_clerk-open-1440.jpg"
+        },
+        {
+          "seq": 38,
+          "slug": "e5lib_clerk-r1",
+          "ok": true,
+          "title": "受潮的樟木片",
+          "kicker": "因果 · 约",
+          "opts": [
+            "帮他把受潮木片搬到廊下晾",
+            "去后山捡干倒枝锯新片",
+            "说等梅雨过了再换"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 266,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/38-e5lib_clerk-r1-1440.jpg"
+        },
+        {
+          "seq": 39,
+          "slug": "e5lib_clerk-r2",
+          "ok": true,
+          "title": "新锯的樟木条",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "挑一条塞进最里头的书箱",
+            "把锯末布袋收进书柜角",
+            "拿断齿锯条去磨一磨"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/39-e5lib_clerk-r2-1440.jpg"
+        },
+        {
+          "seq": 40,
+          "slug": "e5lib_clerk-name",
+          "ok": true,
+          "title": "阁里的樟脑味",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "扶住矮凳让他站稳",
+            "帮他把整排书箱塞一遍（−1 年）",
+            "拿一块灵石买新锯条（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 140,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/40-e5lib_clerk-name-1440.jpg"
+        },
+        {
+          "seq": 41,
+          "slug": "e5zongzhu-open",
+          "ok": true,
+          "title": "侧门的门轴",
+          "kicker": "路上",
+          "opts": [
+            "蹲下帮他卸门板抹油",
+            "去库房领一枚新木楔",
+            "说门轴响几声不碍事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/41-e5zongzhu-open-1440.jpg"
+        },
+        {
+          "seq": 42,
+          "slug": "e5zongzhu-r1",
+          "ok": true,
+          "title": "菜油与木楔",
+          "kicker": "因果 · 约",
+          "opts": [
+            "扶住门板退旧楔",
+            "去库房再领一壶菜油",
+            "说门响就让执事从正门走"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/42-e5zongzhu-r1-1440.jpg"
+        },
+        {
+          "seq": 43,
+          "slug": "e5zongzhu-r2",
+          "ok": true,
+          "title": "换下来的旧轴",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "把旧轴劈了送灶房",
+            "把旧轴送回库房留样",
+            "把轴上的黑油刮下来"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/43-e5zongzhu-r2-1440.jpg"
+        },
+        {
+          "seq": 44,
+          "slug": "e5zongzhu-name",
+          "ok": true,
+          "title": "主殿阶下",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他把凉茶换成热的",
+            "陪他在阶下听完名册（−1 年）",
+            "拿一块灵石换个新茶壶（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 866,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/44-e5zongzhu-name-1440.jpg"
+        },
+        {
+          "seq": 45,
+          "slug": "e5herb_keeper-open",
+          "ok": true,
+          "title": "畦头的引水竹管",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替她按住管口",
+            "拿六文钱去买新竹管（灵石 −1）",
+            "说等雨来了就不必引水"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 200,
+          "bodyClientH": 200,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/45-e5herb_keeper-open-1440.jpg"
+        },
+        {
+          "seq": 46,
+          "slug": "e5herb_keeper-r1",
+          "ok": true,
+          "title": "六文一节的新竹",
+          "kicker": "因果 · 约",
+          "opts": [
+            "下山买两节新竹",
+            "帮她把旧管里的泥掏干净",
+            "说等雨水自己灌畦"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/46-e5herb_keeper-r1-1440.jpg"
+        },
+        {
+          "seq": 47,
+          "slug": "e5herb_keeper-r2",
+          "ok": true,
+          "title": "旧竹管改成标尺",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "蹲下把竹尺扶正",
+            "帮她把新竹管接口再缠一道",
+            "把旧麻布拿去洗干净"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 233,
+          "bodyClientH": 134,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/47-e5herb_keeper-r2-1440.jpg"
+        },
+        {
+          "seq": 48,
+          "slug": "e5herb_keeper-name",
+          "ok": true,
+          "title": "药圃的竹尺",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "蹲下帮她把土松开",
+            "帮她把这一畦水引完（−1 年）",
+            "拿一块灵石买两节新竹（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 832,
+          "bodyClientH": 162,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/48-e5herb_keeper-name-1440.jpg"
+        }
+      ]
+    },
+    "390": {
+      "size": [
+        390,
+        844
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        "404 http://127.0.0.1:8767/shijing.html",
+        "404 http://127.0.0.1:8767/abyss.html",
+        "404 http://127.0.0.1:8767/dungeon.html",
+        "404 http://127.0.0.1:8767/petal2d.html",
+        "404 http://127.0.0.1:8767/assets/npc/a_10.png",
+        "404 http://127.0.0.1:8767/assets/npc/a_10.png"
+      ],
+      "cg404": [
+        "http://127.0.0.1:8767/assets/cg/w7-e5-baitang.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-jiangheng.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-jiangyi.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-libclerk.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-peiqi.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-qingwu.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-shen.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-swordmaid.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-xiao.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zhao.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zhouyan.webp?v=14",
+        "http://127.0.0.1:8767/assets/cg/w7-e5-zongzhu.webp?v=14"
+      ],
+      "cards": [
+        {
+          "seq": 1,
+          "slug": "e5shen-open",
+          "ok": true,
+          "title": "栏外那根麻绳",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替他扶住石栏",
+            "去杂铺买三尺棕绳（灵石 −1）",
+            "说石栏归执事房管"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 291,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/01-e5shen-open-390.jpg"
+        },
+        {
+          "seq": 2,
+          "slug": "e5shen-r1",
+          "ok": true,
+          "title": "三文钱的棕绳",
+          "kicker": "因果 · 约",
+          "opts": [
+            "蹲下替他递剪子",
+            "拿两块灵石换栏脚新砖（灵石 −2）",
+            "说等天晴再缠"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/02-e5shen-r1-390.jpg"
+        },
+        {
+          "seq": 3,
+          "slug": "e5shen-r2",
+          "ok": true,
+          "title": "栏脚的新泥",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "蹲下把栏脚的新泥拍实",
+            "递给他一块旧布擦手",
+            "拿剪子去磨一磨"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/03-e5shen-r2-390.jpg"
+        },
+        {
+          "seq": 4,
+          "slug": "e5shen-name",
+          "ok": true,
+          "title": "石栏上的午后",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "陪他在栏边坐一会儿",
+            "替他把月课条补抄一份（−1 年）",
+            "拿两块灵石换他的酒葫芦（灵石 −2）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1292,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/04-e5shen-name-390.jpg"
+        },
+        {
+          "seq": 5,
+          "slug": "e5qingwu-open",
+          "ok": true,
+          "title": "溪石上的青苔",
+          "kicker": "路上",
+          "opts": [
+            "蹲下把两级石阶刮净",
+            "先去把歪掉的桥板扶正",
+            "说青苔踩几次就没了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/05-e5qingwu-open-390.jpg"
+        },
+        {
+          "seq": 6,
+          "slug": "e5qingwu-r1",
+          "ok": true,
+          "title": "两根竹篾",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "踩进水里按住桥板",
+            "去岸上再拆两根旧竹篾",
+            "说等水浅了再绑"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/06-e5qingwu-r1-390.jpg"
+        },
+        {
+          "seq": 7,
+          "slug": "e5qingwu-r2",
+          "ok": true,
+          "title": "桥头那块旧板",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "踩上去来回走两趟",
+            "帮她把旧板搬去树下",
+            "拿旧板劈两根柴"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/07-e5qingwu-r2-390.jpg"
+        },
+        {
+          "seq": 8,
+          "slug": "e5qingwu-name",
+          "ok": true,
+          "title": "溪边晾药",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "接过药饼，帮她翻完剩下一匾",
+            "陪她坐一会儿（−1 年）",
+            "提醒她桥头旧板要收（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/08-e5qingwu-name-390.jpg"
+        },
+        {
+          "seq": 9,
+          "slug": "e5baitang-open",
+          "ok": true,
+          "title": "檐下一对石锁",
+          "kicker": "路上",
+          "opts": [
+            "帮她搬石锁去背风处",
+            "去铁匠铺订铁箍（灵石 −2）",
+            "说裂口石锁该扔了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 291,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/09-e5baitang-open-390.jpg"
+        },
+        {
+          "seq": 10,
+          "slug": "e5baitang-r1",
+          "ok": true,
+          "title": "铁箍收据",
+          "kicker": "因果 · 约",
+          "opts": [
+            "陪她下山去取铁箍",
+            "去铁匠铺把收据换成现箍",
+            "说收据先压着，改天再取"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/10-e5baitang-r1-390.jpg"
+        },
+        {
+          "seq": 11,
+          "slug": "e5baitang-r2",
+          "ok": true,
+          "title": "石锁换了地方",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮她把石锁挪回坪边",
+            "拿铁箍收据去铺子里销账",
+            "问她右手还疼不疼"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 291,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/11-e5baitang-r2-390.jpg"
+        },
+        {
+          "seq": 12,
+          "slug": "e5baitang-name",
+          "ok": true,
+          "title": "坪边的石锁",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替她数这一次的息数",
+            "帮她把石锁挪进树荫（−1 年）",
+            "拿两文钱去铺子买新布条（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1098,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/12-e5baitang-name-390.jpg"
+        },
+        {
+          "seq": 13,
+          "slug": "e5xiao-open",
+          "ok": true,
+          "title": "药碾子的木柄",
+          "kicker": "路上",
+          "opts": [
+            "按住碾盘帮她把药碾完",
+            "拿五文钱去找木匠（灵石 −1）",
+            "说木柄烫烫还能用"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/13-e5xiao-open-390.jpg"
+        },
+        {
+          "seq": 14,
+          "slug": "e5xiao-r1",
+          "ok": true,
+          "title": "山下五文的木匠",
+          "kicker": "因果 · 约",
+          "opts": [
+            "补上缺的那一文钱",
+            "拿旧柄照着削一根新的",
+            "说先拿布裹着用"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/14-e5xiao-r1-390.jpg"
+        },
+        {
+          "seq": 15,
+          "slug": "e5xiao-r2",
+          "ok": true,
+          "title": "窗台上的旧柄",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "转转新柄，听碾轮声",
+            "帮她把旧柄收进药柜",
+            "拿旧柄去灶房引火"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/15-e5xiao-r2-390.jpg"
+        },
+        {
+          "seq": 16,
+          "slug": "e5xiao-name",
+          "ok": true,
+          "title": "丹房的夜碾",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "帮她再碾完一槽药",
+            "替她守到药装完（−1 年）",
+            "拿一块灵石替她买灯油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/16-e5xiao-name-390.jpg"
+        },
+        {
+          "seq": 17,
+          "slug": "e5peiqi-open",
+          "ok": true,
+          "title": "扁担中间那道口",
+          "kicker": "路上",
+          "opts": [
+            "帮他拿麻绳把担子勒紧",
+            "拿两块灵石买旧铁箍（灵石 −2）",
+            "说柴先放下，扁担明天再修"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/17-e5peiqi-open-390.jpg"
+        },
+        {
+          "seq": 18,
+          "slug": "e5peiqi-r1",
+          "ok": true,
+          "title": "铁箍三块灵石",
+          "kicker": "因果 · 约",
+          "opts": [
+            "替他凑上差的那块灵石",
+            "拿麻绳再勒一道旧的",
+            "说三块灵石能买半袋米"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/18-e5peiqi-r1-390.jpg"
+        },
+        {
+          "seq": 19,
+          "slug": "e5peiqi-r2",
+          "ok": true,
+          "title": "旧扁担劈了",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "把铁箍收起来留着",
+            "帮他劈完剩下的半截",
+            "拿铁箍去换两文钱"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/19-e5peiqi-r2-390.jpg"
+        },
+        {
+          "seq": 20,
+          "slug": "e5peiqi-name",
+          "ok": true,
+          "title": "山道上的扁担",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "接过水囊喝一口",
+            "帮他把柴筐挑过坡（−1 年）",
+            "拿两文钱买他一只柴筐（−1 年）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/20-e5peiqi-name-390.jpg"
+        },
+        {
+          "seq": 21,
+          "slug": "e5zhouyan-open",
+          "ok": true,
+          "title": "剑柄上的旧绳",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替他按住剑格",
+            "把断绳拿去石缝里烧掉",
+            "说旧绳还能凑合"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/21-e5zhouyan-open-390.jpg"
+        },
+        {
+          "seq": 22,
+          "slug": "e5zhouyan-r1",
+          "ok": true,
+          "title": "蜡绳两文",
+          "kicker": "因果 · 约",
+          "opts": [
+            "蹲下替他扶住剑鞘",
+            "拿火折子替他把绳尾烫平",
+            "说磨断一道不碍事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 226,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/22-e5zhouyan-r1-390.jpg"
+        },
+        {
+          "seq": 23,
+          "slug": "e5zhouyan-r2",
+          "ok": true,
+          "title": "剩下的半卷蜡绳",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "收下半卷蜡绳",
+            "放回铁棚给下一个人",
+            "把蜡绳留在石阶原处"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 226,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/23-e5zhouyan-r2-390.jpg"
+        },
+        {
+          "seq": 24,
+          "slug": "e5zhouyan-name",
+          "ok": true,
+          "title": "试剑石前的缠绳",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他把断绳头收好",
+            "陪他在石前站到风停（−1 年）",
+            "拿一块灵石换他的旧绳（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/24-e5zhouyan-name-390.jpg"
+        },
+        {
+          "seq": 25,
+          "slug": "e5zhao-open",
+          "ok": true,
+          "title": "缺角的铜镇纸",
+          "kicker": "路上",
+          "opts": [
+            "伸手替他压住纸角",
+            "拿两块灵石去铜匠铺补角（灵石 −2）",
+            "说断砖压着也一样"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/25-e5zhao-open-390.jpg"
+        },
+        {
+          "seq": 26,
+          "slug": "e5zhao-r1",
+          "ok": true,
+          "title": "铜匠铺的焊炭",
+          "kicker": "因果 · 约",
+          "opts": [
+            "拿两块灵石去铜匠铺取回",
+            "帮他把镇纸挪到下一张纸",
+            "说补角太贵，先压着断砖"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/26-e5zhao-r1-390.jpg"
+        },
+        {
+          "seq": 27,
+          "slug": "e5zhao-r2",
+          "ok": true,
+          "title": "镇纸压住的那页",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮他把经册送去还",
+            "拿铜镇纸在封皮上再压一遍",
+            "把缺口砚台洗一洗"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/27-e5zhao-r2-390.jpg"
+        },
+        {
+          "seq": 28,
+          "slug": "e5zhao-name",
+          "ok": true,
+          "title": "灯下的墨指",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他挡住窗缝的风",
+            "陪他把这一册抄完（−1 年）",
+            "拿一块灵石替他换灯油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/28-e5zhao-name-390.jpg"
+        },
+        {
+          "seq": 29,
+          "slug": "e5jiangyi-open",
+          "ok": true,
+          "title": "门边的豁口碗",
+          "kicker": "路上",
+          "opts": [
+            "拿她的碗去灶房换热水",
+            "拿三文钱给她换只新碗",
+            "说豁口碗该锔一锔"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/29-e5jiangyi-open-390.jpg"
+        },
+        {
+          "seq": 30,
+          "slug": "e5jiangyi-r1",
+          "ok": true,
+          "title": "锔碗三文",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "拿三文钱去找锔碗匠",
+            "替她把碗底的水擦干",
+            "说换只新碗更省事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 355,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/30-e5jiangyi-r1-390.jpg"
+        },
+        {
+          "seq": 31,
+          "slug": "e5jiangyi-r2",
+          "ok": true,
+          "title": "碗沿上的铜锔",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "伸手试试铜锔松不松",
+            "帮她把碗收进柜里",
+            "拿碗去灶上盛半碗热汤"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/31-e5jiangyi-r2-390.jpg"
+        },
+        {
+          "seq": 32,
+          "slug": "e5jiangyi-name",
+          "ok": true,
+          "title": "门后的半碗水",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替她把门顶住",
+            "在门外替她守一阵（−1 年）",
+            "拿一块灵石替她修银簪（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1098,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/32-e5jiangyi-name-390.jpg"
+        },
+        {
+          "seq": 33,
+          "slug": "e5swordmaid-open",
+          "ok": true,
+          "title": "半碗桐油",
+          "kicker": "路上",
+          "opts": [
+            "蹲下帮她擦完三排剑",
+            "下山去买半斤桐油（灵石 −1）",
+            "说露水擦擦就干了"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/33-e5swordmaid-open-390.jpg"
+        },
+        {
+          "seq": 34,
+          "slug": "e5swordmaid-r1",
+          "ok": true,
+          "title": "三文一两的桐油",
+          "kicker": "因果 · 约",
+          "opts": [
+            "拿一块灵石去油铺打油",
+            "帮她先擦起锈的那几柄",
+            "说等月例发了再买油"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/34-e5swordmaid-r1-390.jpg"
+        },
+        {
+          "seq": 35,
+          "slug": "e5swordmaid-r2",
+          "ok": true,
+          "title": "油布留给下一班",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "帮她把油布挪到背风处",
+            "帮她把空油壶灌满水",
+            "把粗碗拿回灶房洗一洗"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/35-e5swordmaid-r2-390.jpg"
+        },
+        {
+          "seq": 36,
+          "slug": "e5swordmaid-name",
+          "ok": true,
+          "title": "风口擦剑",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "帮她把下一排剑擦完",
+            "陪她擦到日头落（−1 年）",
+            "拿一块灵石买半斤油（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/36-e5swordmaid-name-390.jpg"
+        },
+        {
+          "seq": 37,
+          "slug": "e5lib_clerk-open",
+          "ok": true,
+          "title": "书箱缝里的樟木",
+          "kicker": "路上",
+          "opts": [
+            "帮他把二十七片樟木塞完",
+            "去后山捡一捆樟木倒枝",
+            "说书箱里塞樟木太麻烦"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/37-e5lib_clerk-open-390.jpg"
+        },
+        {
+          "seq": 38,
+          "slug": "e5lib_clerk-r1",
+          "ok": true,
+          "title": "受潮的樟木片",
+          "kicker": "因果 · 约",
+          "opts": [
+            "帮他把受潮木片搬到廊下晾",
+            "去后山捡干倒枝锯新片",
+            "说等梅雨过了再换"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 355,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/38-e5lib_clerk-r1-390.jpg"
+        },
+        {
+          "seq": 39,
+          "slug": "e5lib_clerk-r2",
+          "ok": true,
+          "title": "新锯的樟木条",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "挑一条塞进最里头的书箱",
+            "把锯末布袋收进书柜角",
+            "拿断齿锯条去磨一磨"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/39-e5lib_clerk-r2-390.jpg"
+        },
+        {
+          "seq": 40,
+          "slug": "e5lib_clerk-name",
+          "ok": true,
+          "title": "阁里的樟脑味",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "扶住矮凳让他站稳",
+            "帮他把整排书箱塞一遍（−1 年）",
+            "拿一块灵石买新锯条（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 90,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/40-e5lib_clerk-name-390.jpg"
+        },
+        {
+          "seq": 41,
+          "slug": "e5zongzhu-open",
+          "ok": true,
+          "title": "侧门的门轴",
+          "kicker": "路上",
+          "opts": [
+            "蹲下帮他卸门板抹油",
+            "去库房领一枚新木楔",
+            "说门轴响几声不碍事"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/41-e5zongzhu-open-390.jpg"
+        },
+        {
+          "seq": 42,
+          "slug": "e5zongzhu-r1",
+          "ok": true,
+          "title": "菜油与木楔",
+          "kicker": "因果 · 约",
+          "opts": [
+            "扶住门板退旧楔",
+            "去库房再领一壶菜油",
+            "说门响就让执事从正门走"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/42-e5zongzhu-r1-390.jpg"
+        },
+        {
+          "seq": 43,
+          "slug": "e5zongzhu-r2",
+          "ok": true,
+          "title": "换下来的旧轴",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "把旧轴劈了送灶房",
+            "把旧轴送回库房留样",
+            "把轴上的黑油刮下来"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/43-e5zongzhu-r2-390.jpg"
+        },
+        {
+          "seq": 44,
+          "slug": "e5zongzhu-name",
+          "ok": true,
+          "title": "主殿阶下",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "替他把凉茶换成热的",
+            "陪他在阶下听完名册（−1 年）",
+            "拿一块灵石换个新茶壶（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1163,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/44-e5zongzhu-name-390.jpg"
+        },
+        {
+          "seq": 45,
+          "slug": "e5herb_keeper-open",
+          "ok": true,
+          "title": "畦头的引水竹管",
+          "kicker": "路上",
+          "opts": [
+            "蹲下替她按住管口",
+            "拿六文钱去买新竹管（灵石 −1）",
+            "说等雨来了就不必引水"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 258,
+          "bodyClientH": 258,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/45-e5herb_keeper-open-390.jpg"
+        },
+        {
+          "seq": 46,
+          "slug": "e5herb_keeper-r1",
+          "ok": true,
+          "title": "六文一节的新竹",
+          "kicker": "因果 · 约",
+          "opts": [
+            "下山买两节新竹",
+            "帮她把旧管里的泥掏干净",
+            "说等雨水自己灌畦"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 50,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/46-e5herb_keeper-r1-390.jpg"
+        },
+        {
+          "seq": 47,
+          "slug": "e5herb_keeper-r2",
+          "ok": true,
+          "title": "旧竹管改成标尺",
+          "kicker": "因果 · 恩",
+          "opts": [
+            "蹲下把竹尺扶正",
+            "帮她把新竹管接口再缠一道",
+            "把旧麻布拿去洗干净"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 323,
+          "bodyClientH": 55,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/47-e5herb_keeper-r2-390.jpg"
+        },
+        {
+          "seq": 48,
+          "slug": "e5herb_keeper-name",
+          "ok": true,
+          "title": "药圃的竹尺",
+          "kicker": "核心 12 人 · 名场面",
+          "opts": [
+            "蹲下帮她把土松开",
+            "帮她把这一畦水引完（−1 年）",
+            "拿一块灵石买两节新竹（灵石 −1）"
+          ],
+          "optCount": 3,
+          "bodyScrollH": 1130,
+          "bodyClientH": 113,
+          "overflowX": 0,
+          "panelOpen": true,
+          "shot": "docs/review/w7/E5/shots/48-e5herb_keeper-name-390.jpg"
+        }
+      ]
+    }
+  },
+  "pass": 96,
+  "fail": 0,
+  "issues": []
+}

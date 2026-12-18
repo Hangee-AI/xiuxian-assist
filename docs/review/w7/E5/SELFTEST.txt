@@ -1,0 +1,64 @@
+W7-E5 SELFTEST
+baseline: lingxu/integration@d769fbb
+node: $(node --version)
+
+$ node --check src/data_ledger_ext27.js && node --check src/data_events_ext16.js && node --check src/life.js && node --check scripts/validate-content.mjs
+NODE_CHECK_OK
+
+$ node scripts/validate-content.mjs
+事件 741 · 心事 265 · 账本开头 54 · 回响链 58 · 人物 44
+汇总：ERROR 0 · WARN 2
+（WARN 2 均为基线旧账：标题重复「丹房起火」、LEDGER_RETURNS.med 第一幕仅 1 个第二笔选项；本包新增 0 ERROR / 0 WARN）
+
+$ node scripts/test-first-hour.mjs
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+
+$ node scripts/test-endings.mjs
+===== 99 PASS / 0 FAIL =====
+
+$ node scripts/test-ledger.mjs
+===== 222 PASS / 0 FAIL =====
+
+$ node scripts/check-chain.mjs
+OK 剑狱账只多一行、runs 只 +1（同年的年度杂记另计）
+
+$ node docs/review/w7/E5/tools/audit-cards.mjs --json=docs/review/w7/E5/cards.json --md=docs/review/w7/E5/cards.md
+people=12 chains=12 cards=48 (openers=12 returns=24 nameScenes=12)
+nameBodyCJK=6422 (507–606) chainBodyCJK=4188
+三个场景闭合 3 年内: 12/12
+issues=0 NONE
+PASS ALL · audit-cards
+
+$ node docs/review/w7/E5/tools/occurrence.mjs 40 --json=docs/review/w7/E5/occurrence-40.json
+RUNS=40 totalCards=48 (openers=12 returns=24 nameScenes=12)
+livesWithAny=40/40 (100%) perLife median=48 max=48
+batchCoverage=48/48 (100%) meanCardPct=99.4% cards>=80%:48/48 >=60%:48/48
+按人（12/12 人 any=100%；3 幕 + 名场面 4 张全见 ≥95%）：
+  shen 100/100/100/100/97.5  qingwu 100/100/100/100/100  baitang 100/100/100/100/100
+  xiao 100/100/100/100/100  peiqi 100/100/100/100/100  zhouyan 100/100/100/100/97.5
+  zhao 100/100/100/100/100  jiangyi 100/95/95/95/100  swordmaid 100/100/100/100/100
+  lib_clerk 100/100/100/100/95  zongzhu 100/100/100/100/97.5  herb_keeper 100/100/100/100/100
+单卡最低：e5jiangyi#1/r2/open 38/40 (95%)、w75_libclerk 38/40 (95%)、w75_shen/zhouyan/zongzhu 39/40 (97.5%)
+
+$ node docs/review/w7/E5/tools/occurrence.mjs 300 --json=docs/review/w7/E5/occurrence-300.json
+RUNS=300 totalCards=48 (openers=12 returns=24 nameScenes=12)
+livesWithAny=300/300 (100%) perLife median=48 max=48
+batchCoverage=48/48 (100%) meanCardPct=98.6% cards>=80%:48/48 >=60%:48/48
+按人（12/12 人 any ≥98%；3 幕 + 名场面 4 张全见 ≥91%）：
+  shen 100/100/100/100/97.7  qingwu 100/100/100/100/98  baitang 100/100/100/100/100
+  xiao 100/100/100/100/99  peiqi 100/100/100/100/98.3  zhouyan 100/100/100/100/96.7
+  zhao 100/100/100/100/100  jiangyi 99.3/91/91/91/99.3  swordmaid 99.7/99/98.7/98.7/99.7
+  lib_clerk 98.3/98/98/98/98.3  zongzhu 98/95/95/95/98  herb_keeper 100/100/100/100/99.7
+单卡最低：e5jiangyi#1/r2/open 273/300 (91%)、e5zongzhu#1/r2/open 285/300 (95%)
+
+$ python3 docs/review/w7/E5/tools/shoot_cards.py --url http://127.0.0.1:8767/scenes.html --ids docs/review/w7/E5/ids.json --out docs/review/w7/E5
+PASS 96 / FAIL 0
+1440: pageErrors=0 cg404=12 extraHttpErrors=6
+390: pageErrors=0 cg404=12 extraHttpErrors=6
+
+说明：
+- 48 张卡 = 12 初遇 + 24 共事/了结回响 + 12 名场面；每张 1440×900 与 390×844 各 1 张，共 96 张实机截图。
+- cg404=12 是等待 B2/美术按 artKey 建议出图的 assets/cg/w7-e5-*.jpg（本卡不建文件；cgBanner 缺图走统一墨迹兜底，不留破图）；extraHttpErrors=6 是基线瘦身仓既有缺素材（assets/hero/hero_face.png 等），与本卡无关。
+- 出现率口径：固定种子逐年 drawEvent + drawSideEvent（80 岁大限）；开头/回响选记账选项、其余选最省年可点项；覆盖与单卡分开记录，数字来自真实 src/life.js 运行时。
+- 人物「这些年」：48 张 × 每张 3 选项全部写 log(..., npc=人物 id)，audit-cards 已逐选项断言（0 缺失）。
