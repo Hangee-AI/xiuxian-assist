@@ -6,9 +6,10 @@
 > **W7-C1 更新（2026-12-18）**：新增项目原创程序化主题曲 `public/assets/voice/bgm/theme-title-01.ogg`（1,010,858 B，72.0 s，Vorbis q5，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **131 文件 / 37,250,257 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §16、`docs/review/w7/C1/LICENSE.md`、`docs/handoff/REPORT_W7-C1.md`。
 > **W7-C2 更新（2026-12-18）**：新增 4 首项目原创场景 BGM（`public/assets/voice/bgm/bgm-{gate,main,backhill,tribulation}-01.ogg`，1,509,024–1,846,533 B，96/104/100/112 s 循环，Vorbis q6，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **135 文件 / 43,912,767 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §17、`docs/review/w7/C2/LICENSE.md`、`docs/handoff/REPORT_W7-C2.md`。
 > **W7-C3 更新（2026-12-18）**：新增 24 条项目原创程序化关键音效 `public/assets/voice/sfx/sfx-*.ogg`（5,669–16,536 B，0.50–2.45 s，Ogg Vorbis q4 / 44.1 kHz / 单声道，实测 −16.1 ~ −15.9 LUFS、真峰 ≤ −1.3 dBTP、削波 0，`clearance=CLEAR`，无第三方采样/曲库/AI 素材）；包内素材 **154 文件 / 36,483,750 B**，`verify-rights-ledger` 一致率 100%。生成/实测/映射见 §16、`docs/review/w7/C3/`、`docs/handoff/REPORT_W7-C3.md`。
+> **W7-B4 更新（2026-12-19）**：新增 `public/assets/icons/w7/**` 404 个文件（40 枚项目原创程序化矢量图标 × 深色/高对比双主题 × SVG + 16/32/48/64 PNG，另含 sprite/合图，共 581,772 B，`clearance=CLEAR`）。合流时补齐 L-02 逐项登记，使 `public/assets/**` 台账 651 条、`verify-rights-ledger` 100% 一致；详见 `docs/handoff/REPORT_W7-B4.md` 与 JSON `w7_b4` 段。
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
 > **W7-B1 增补（2026-12-18）**：新增 `public/assets/art/w7/**` 12 个文件（6 张主视觉 × JPG/WebP，共 3,263,982 B），逐项已计入 JSON（142 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，12 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B1.md` 与 JSON `w7_b1` 段。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 247 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 651 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
@@ -16,8 +17,8 @@
 
 ## 0. 一句话结论与一致率
 
-- **仓库包内运行素材 = `public/assets/**`，共 247 个文件 / 59,565,246 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 117 / 23,325,847 B）；台账逐项 247 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**159 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
-- **一致率：100.00%**（`matched=247`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **仓库包内运行素材 = `public/assets/**`，共 651 个文件 / 60,147,018 B**（W6-15 基线 130 / 36,239,399 B + W7 增补 521 / 23,907,619 B）；台账逐项 651 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；**563 条 `clearance=CLEAR` + 12 条 W7-B1 `BLOCKED` + 60 条 W7-B2 `BLOCKED` + 16 条 W7-B3 `BLOCKED`**，4 条 Purple Planet `record_only` 为 `REMOVED`。
+- **一致率：100.00%**（`matched=651`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
 - **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
 - **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
@@ -34,7 +35,7 @@
 | CC0 贴图 | 4 | 378,334 | `public/assets/textures/**` |
 | CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/chest_open.mp3` |
 | H-03 场景/主视觉（15 PNG + 15 JPG） | 30 | 27,174,551 | `public/assets/scenes/*-v3.{png,jpg}`、`keyart-v3-{a,b,c}.{png,jpg}` |
-| H-03 响应式派生 | `public/assets/scenes/resp/*` **60 个** | K-20R/P-04/A-21 只列 15 张源图/卡面或提「60 张派生」，未逐文件列 | 全部 60 条入 JSON（同源同许可） |
+| H-03 响应式派生 | 60 | 3,688,132 | `public/assets/scenes/resp/**` |
 | H-03 派生 `gate-lite.webp` | 1 | 163,728 | `public/assets/scenes/gate-lite.webp` |
 | H-04C 头像/图标（8 套 × 3 档） | 24 | 754,034 | `public/assets/npc/h04r/**` |
 | H-04X 结局 CG（4 族 × 横/竖） | 8 | 2,547,229 | `public/assets/endings/**` |
@@ -44,9 +45,10 @@
 | W7-C1 主题曲（项目原创程序化合成） | 1 | 1,010,858 | `public/assets/voice/bgm/theme-title-01.ogg` |
 | W7-C2 场景 BGM（项目原创程序化合成） | 4 | 6,662,510 | `public/assets/voice/bgm/bgm-{gate,main,backhill,tribulation}-01.ogg` |
 | W7-C3 关键音效（项目原创程序化合成） | 24 | 244,351 | `public/assets/voice/sfx/sfx-*.ogg` |
-| **包内合计** | **247** | **59,565,246** | `public/assets/**` |
+| W7-B4 统一图标（40 枚 × 双主题 SVG/PNG + sprite/合图） | 404 | 581,772 | `public/assets/icons/w7/**` |
+| **包内合计** | **651** | **60,147,018** | `public/assets/**` |
 
-> 不在 247 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
+> 不在 651 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
 
 ---
 
@@ -223,7 +225,7 @@
 | H-04C 苏持戒尺独立层（非包内） | `docs/art/gen/h04c/prop_su_law_ruler.png` | 只在 `docs/art/gen/h04c/`，**未进 public/**；H-04C manifest 自身标 `BLOCKED: 底图缺失`；不属包内资产 |
 | H-03 候选剑冢（未入库） | `deliver/H-03/candidates/h03-sword-v3-candidate.{png,jpg}` | 候选-未入库，不随包（manifest `status: candidate-not-admitted`） |
 | H-04 SDXL 参考产物 | `compare-sdxl-vs-ds8.png`、H-04 10 张草稿（远端 H-04/H-04R） | 禁止交付；当前 `public/` 0 命中；见 G-05 |
-| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 247 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
+| P-04/A-21 历史台账的全量工作区素材 | `assets/{cg,pano,npc,beasts,video,voice/intro-*,music}/*`、GLB/3DGS 等 | 不在当前轻量 clone（DISPATCH §1.2）；不纳入本包 651 文件；正式包若带入须另补台账，**不能沿用「已清」表述** |
 
 ### 8.2 有文件无（旧）台账 → 本台账已补入
 
