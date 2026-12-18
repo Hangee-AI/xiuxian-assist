@@ -1,0 +1,777 @@
+{
+  "verdict": "40/40 PASS",
+  "threshold_pixel_mad_32": 18,
+  "review_pairs": [],
+  "closest_pairs": [
+    {
+      "a": "ledger-pact",
+      "b": "res-scroll",
+      "pixel_mad_32": 20.58,
+      "alpha_iou_32": 0.829
+    },
+    {
+      "a": "res-lingshi",
+      "b": "res-tally",
+      "pixel_mad_32": 21.14,
+      "alpha_iou_32": 0.818
+    },
+    {
+      "a": "ledger-favor",
+      "b": "res-lingshi",
+      "pixel_mad_32": 21.19,
+      "alpha_iou_32": 0.837
+    },
+    {
+      "a": "act-seclude",
+      "b": "skill-dan",
+      "pixel_mad_32": 21.62,
+      "alpha_iou_32": 0.705
+    },
+    {
+      "a": "skill-fu",
+      "b": "res-tally",
+      "pixel_mad_32": 23.22,
+      "alpha_iou_32": 0.811
+    },
+    {
+      "a": "skill-dan",
+      "b": "res-material",
+      "pixel_mad_32": 23.26,
+      "alpha_iou_32": 0.734
+    },
+    {
+      "a": "fate-shoucai",
+      "b": "res-tally",
+      "pixel_mad_32": 23.5,
+      "alpha_iou_32": 0.79
+    },
+    {
+      "a": "ledger-favor",
+      "b": "res-tally",
+      "pixel_mad_32": 23.58,
+      "alpha_iou_32": 0.825
+    }
+  ],
+  "icons": [
+    {
+      "index": 1,
+      "name": "fate-jiangu",
+      "label": "剑骨",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "剑身+骨节柄；32px 轮廓独立于斜剑 skill-sword"
+    },
+    {
+      "index": 2,
+      "name": "fate-yaoren",
+      "label": "药人之体",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "葫芦收腰+药叶；瓶口与腹部分层清晰"
+    },
+    {
+      "index": 3,
+      "name": "fate-tiansha",
+      "label": "天煞孤星",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "四芒孤星+独峰；与山形/洞穴图标不混"
+    },
+    {
+      "index": 4,
+      "name": "fate-fuyuan",
+      "label": "福缘深厚",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "祥云头+垂结双段；云头与结坠可分辨"
+    },
+    {
+      "index": 5,
+      "name": "fate-shoucai",
+      "label": "守财奴",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "方孔圆钱+钱串；中心方孔在 32px 仍留空"
+    },
+    {
+      "index": 6,
+      "name": "fate-canjuan",
+      "label": "残卷命格",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "缺角残卷+左轴；斜缺口与轴杆醒目"
+    },
+    {
+      "index": 7,
+      "name": "fate-zaohui",
+      "label": "早慧",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "灯盏+焰芯；灯身与火焰两层"
+    },
+    {
+      "index": 8,
+      "name": "fate-wancheng",
+      "label": "晚成",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "枯桩+新芽；右侧单叶与主干分明"
+    },
+    {
+      "index": 9,
+      "name": "fate-qingzhong",
+      "label": "情种",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "双环同心结+垂穗；已改离双心造型，与丹心不混"
+    },
+    {
+      "index": 10,
+      "name": "fate-danxin",
+      "label": "丹心",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "心形+内焰；火焰填色居中"
+    },
+    {
+      "index": 11,
+      "name": "fate-jianghu",
+      "label": "江湖客",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "斗笠+水纹；帽檐横线与双层波纹分界清楚"
+    },
+    {
+      "index": 12,
+      "name": "fate-kuxiu",
+      "label": "苦修者",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "木鱼+鱼槌；斜槌打破圆轮廓"
+    },
+    {
+      "index": 13,
+      "name": "fate-wuzi",
+      "label": "无字命",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "无字碑+云纹+缺角；已加云纹与缺口区别于符纸"
+    },
+    {
+      "index": 14,
+      "name": "fate-chengye",
+      "label": "承业",
+      "category": "命格",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "印钮+印身+转承箭；方印轮廓独立"
+    },
+    {
+      "index": 15,
+      "name": "realm-zhuji",
+      "label": "筑基",
+      "category": "境界",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "三级台基+顶珠；阶梯横线清晰"
+    },
+    {
+      "index": 16,
+      "name": "realm-jindan",
+      "label": "金丹",
+      "category": "境界",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "丹丸+内旋+外弧；内旋线为识别点"
+    },
+    {
+      "index": 17,
+      "name": "realm-yuanying",
+      "label": "元婴",
+      "category": "境界",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "莲瓣托珠；左右瓣+中瓣对称"
+    },
+    {
+      "index": 18,
+      "name": "realm-huashen",
+      "label": "化神",
+      "category": "境界",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "元神小人+云气+顶光；人物轮廓明确"
+    },
+    {
+      "index": 19,
+      "name": "act-seclude",
+      "label": "静修",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "香炉+三炷香+烟；三竖线与炉腹"
+    },
+    {
+      "index": 20,
+      "name": "act-travel",
+      "label": "游历",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "竹杖+行囊+云线；斜杖与圆囊"
+    },
+    {
+      "index": 21,
+      "name": "act-visit",
+      "label": "访友",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "双杯+热气；左右双杯错落"
+    },
+    {
+      "index": 22,
+      "name": "act-work",
+      "label": "营生",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "天平秤+秤砣；横梁双盘"
+    },
+    {
+      "index": 23,
+      "name": "act-explore",
+      "label": "探秘境",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "双峰+洞口；中央洞门负形"
+    },
+    {
+      "index": 24,
+      "name": "act-rest",
+      "label": "休养",
+      "category": "行动",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "茶碗+双汽；单碗区别于访友双杯"
+    },
+    {
+      "index": 25,
+      "name": "ledger-debt",
+      "label": "借出去的钱",
+      "category": "账本",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "钱币+欠条；左圆右方"
+    },
+    {
+      "index": 26,
+      "name": "ledger-favor",
+      "label": "人情",
+      "category": "账本",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "竹简+系带+结；竖简纹与横带"
+    },
+    {
+      "index": 27,
+      "name": "ledger-grudge",
+      "label": "仇",
+      "category": "账本",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "交叉双刃；X 形剪影"
+    },
+    {
+      "index": 28,
+      "name": "ledger-pact",
+      "label": "约",
+      "category": "账本",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "符节+中缝折线+双孔；锯齿中缝为识别点"
+    },
+    {
+      "index": 29,
+      "name": "skill-dan",
+      "label": "丹道",
+      "category": "技能",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "丹丸+炉腹；上圆下釜"
+    },
+    {
+      "index": 30,
+      "name": "skill-fu",
+      "label": "制符",
+      "category": "技能",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "符纸+云雷纹+尖底；尖底与折线"
+    },
+    {
+      "index": 31,
+      "name": "skill-zhen",
+      "label": "阵法",
+      "category": "技能",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "八角阵盘+内菱+中心点；八角外廓"
+    },
+    {
+      "index": 32,
+      "name": "skill-sword",
+      "label": "剑意",
+      "category": "技能",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "斜剑+护手+气弧；斜向独立于剑骨"
+    },
+    {
+      "index": 33,
+      "name": "res-lingshi",
+      "label": "灵石",
+      "category": "资源",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "六面晶石+棱线；晶面分割"
+    },
+    {
+      "index": 34,
+      "name": "res-herb",
+      "label": "草药",
+      "category": "资源",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "三叶草+根须；三叶分叉"
+    },
+    {
+      "index": 35,
+      "name": "res-tally",
+      "label": "信物",
+      "category": "资源",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "玉牌+孔+垂穗；盾形牌身"
+    },
+    {
+      "index": 36,
+      "name": "res-material",
+      "label": "材料",
+      "category": "资源",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "束口袋+系口双耳；圆腹收口，已改离手提箱"
+    },
+    {
+      "index": 37,
+      "name": "res-scroll",
+      "label": "神功 / 残页",
+      "category": "资源",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "横卷+双轴+中结；横轴与中结"
+    },
+    {
+      "index": 38,
+      "name": "codex-beast",
+      "label": "百妖",
+      "category": "图鉴",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "兽面+双角+獠牙；面具轮廓"
+    },
+    {
+      "index": 39,
+      "name": "codex-mount",
+      "label": "坐骑",
+      "category": "图鉴",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "鹿首+双角；角叉识别"
+    },
+    {
+      "index": 40,
+      "name": "codex-people",
+      "label": "众生",
+      "category": "图鉴",
+      "sizes": {
+        "16": "PASS",
+        "32": "PASS",
+        "48": "PASS",
+        "64": "PASS"
+      },
+      "transparent": true,
+      "size_exact": true,
+      "clear_32_48_64": true,
+      "ink_ok": true,
+      "conclusion": "PASS",
+      "note": "双人前后剪影；大小双头"
+    }
+  ]
+}

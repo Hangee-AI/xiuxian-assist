@@ -4050,6 +4050,46 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .check-factors { font-size: 11px; }
         .risk-note { font-size: 11px; line-height: 1.55; }
       }
+
+      /* W7-B4 · 统一图标系统（40 枚，线性 + 低透明填色；深色 / 高对比） */
+      .w7-ico { display: inline-block; flex: 0 0 auto; vertical-align: -0.16em; line-height: 1;
+        color: var(--w7-ink, #e8c98a); overflow: visible; }
+      .w7-ico .w7-fill { fill: currentColor; fill-opacity: var(--w7-fill-op, .18); }
+      .w7-ico .w7-solid { fill: currentColor; fill-opacity: var(--w7-solid-op, .52); }
+      html[data-contrast="high"] .w7-ico { --w7-ink: #fff8e8; color: #fff8e8;
+        --w7-fill-op: .30; --w7-solid-op: .72; }
+      .w7-slot { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+        font-style: normal; line-height: 0; vertical-align: -0.16em; }
+      .w7-glyph-slot { display: inline-flex; align-items: center; justify-content: center; }
+      .dock-act b { display: inline-flex; align-items: center; gap: 4px; }
+      .dock-act.recommend .w7-ico { color: #14181f; }
+      .dock-act.recommend .w7-ico .w7-fill { fill-opacity: .16; }
+      .dock-goal b { display: inline-flex; align-items: center; gap: 4px; }
+      #vc-rank { display: inline-flex; align-items: center; gap: 3px; }
+      #hud-btns button, #hud-more button { display: inline-flex; align-items: center; gap: 4px; }
+      #hud-btns button .w7-ico, #hud-more button .w7-ico { opacity: .86; }
+      .vcr .w7-ico, .br-chip .w7-ico { margin-right: 1px; opacity: .84; }
+      .vcr { align-items: center; }
+      .br-chip { display: inline-flex; align-items: center; gap: 4px; }
+      .fc-glyph .w7-ico, .fg-glyph .w7-ico { width: 100%; height: 100%; max-width: 21px; max-height: 21px; }
+      .fg-glyph .w7-ico { max-width: 16px; max-height: 16px; }
+      .ach-group-head { grid-template-columns: auto auto 1fr auto; }
+      .ach-group-head > .w7-ico { align-self: center; }
+      .ach-seal .w7-ico { width: 20px; height: 20px; }
+      .ach-row.on .ach-seal .w7-ico { color: #1a1408; --w7-fill-op: .16; --w7-solid-op: .42; }
+      .cx-sec summary .w7-ico { opacity: .9; }
+      .craft-row b .w7-ico { margin-right: 5px; vertical-align: -0.18em; }
+      .ledger-row .row-head b .w7-ico { margin-right: 5px; vertical-align: -0.16em; }
+      .lg-sec-head { display: inline-flex; align-items: center; gap: 6px; }
+      .fate-gitem .fg-main b { display: inline-flex; align-items: center; gap: 4px; }
+      .act-title-ico { display: inline-flex; align-items: center; margin-right: 6px; vertical-align: -0.1em; }
+      .cx-item .w7-ico { opacity: .9; }
+      .rm-glyph .w7-ico { width: 22px; height: 22px; }
+      .rm-legend .w7-ico { width: 14px; height: 14px; vertical-align: -0.16em; }
+      @media (max-width: 640px) {
+        .fc-glyph .w7-ico { max-width: 15px; max-height: 15px; }
+        .fg-glyph .w7-ico { max-width: 14px; max-height: 14px; }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
@@ -4082,13 +4122,13 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <div id="dock-next" aria-label="下一步指引"><span id="dock-next-label">下一步</span><small id="dock-next-sub"></small><button id="dock-next-go" type="button" aria-label="直接前往" title="直接前往" hidden>去</button></div>
       </div>
       <div id="dock-actions" role="group" aria-label="年度行动">
-        <button class="dock-act" data-action="seclude" title="静修 · 道行 / 闭关"><b>静修</b><small>道行</small></button>
-        <button class="dock-act" data-action="travel" title="游历 · 事件 / 机缘 / 见闻"><b>游历</b><small>机缘</small></button>
-        <button class="dock-act" data-action="visit" title="访友 · 人物 / 心事 / 好感"><b>访友</b><small>人物</small></button>
-        <button class="dock-act" data-action="work" title="营生 · 灵石 / 材料 / 丹符"><b>营生</b><small>灵石</small></button>
-        <button class="dock-act" data-action="explore" title="探秘境 · 后山 / 剑冢 / 后山秘境"><b>探秘境</b><small>秘境</small></button>
-        <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b>休养</b><small>气血</small></button>
-        <button class="dock-act ready" id="dock-break" hidden title="破境 · 三选一冲关"><b>破境</b><small>冲关</small></button>
+        <button class="dock-act" data-action="seclude" title="静修 · 道行 / 闭关"><b><i class="w7-slot" data-w7-icon="act-seclude" data-w7-size="15"></i>静修</b><small>道行</small></button>
+        <button class="dock-act" data-action="travel" title="游历 · 事件 / 机缘 / 见闻"><b><i class="w7-slot" data-w7-icon="act-travel" data-w7-size="15"></i>游历</b><small>机缘</small></button>
+        <button class="dock-act" data-action="visit" title="访友 · 人物 / 心事 / 好感"><b><i class="w7-slot" data-w7-icon="act-visit" data-w7-size="15"></i>访友</b><small>人物</small></button>
+        <button class="dock-act" data-action="work" title="营生 · 灵石 / 材料 / 丹符"><b><i class="w7-slot" data-w7-icon="act-work" data-w7-size="15"></i>营生</b><small>灵石</small></button>
+        <button class="dock-act" data-action="explore" title="探秘境 · 后山 / 剑冢 / 后山秘境"><b><i class="w7-slot" data-w7-icon="act-explore" data-w7-size="15"></i>探秘境</b><small>秘境</small></button>
+        <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b><i class="w7-slot" data-w7-icon="act-rest" data-w7-size="15"></i>休养</b><small>气血</small></button>
+        <button class="dock-act ready" id="dock-break" hidden title="破境 · 三选一冲关"><b><i class="w7-slot" data-w7-icon="realm-zhuji" data-w7-size="15"></i>破境</b><small>冲关</small></button>
       </div>
       <button id="dock-guide" hidden>入门</button>
     </div>
@@ -4110,27 +4150,27 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         </div>
         <!-- 常用的五个留在外面，其余收进「更多」抽屉 -->
         <div id="hud-btns">
-          <button id="btn-bio">人物</button>
-          <button id="btn-mind">心事</button>
-          <button id="btn-ledger">因果</button>
-          <button id="btn-bag">袋子</button>
-          <button id="btn-break">破境</button>
-          <button id="btn-guide-step" hidden>入门</button>
+          <button id="btn-bio"><i class="w7-slot" data-w7-icon="codex-people" data-w7-size="14"></i>人物</button>
+          <button id="btn-mind"><i class="w7-slot" data-w7-icon="fate-danxin" data-w7-size="14"></i>心事</button>
+          <button id="btn-ledger"><i class="w7-slot" data-w7-icon="ledger-pact" data-w7-size="14"></i>因果</button>
+          <button id="btn-bag"><i class="w7-slot" data-w7-icon="res-material" data-w7-size="14"></i>袋子</button>
+          <button id="btn-break"><i class="w7-slot" data-w7-icon="realm-zhuji" data-w7-size="14"></i>破境</button>
+          <button id="btn-guide-step" hidden><i class="w7-slot" data-w7-icon="res-scroll" data-w7-size="14"></i>入门</button>
           <button id="btn-more" class="more" aria-haspopup="true" aria-expanded="false" aria-controls="hud-more">更多</button>
         </div>
         <!-- 资源条：不用点开面板，也知道身上有什么、能做什么 -->
         <div class="vc-res" id="vc-res"></div>
         <div id="hud-more" hidden>
-          <button id="btn-guide">入门</button>
-          <button id="btn-world">天时</button>
-          <button id="btn-folk">世人</button>
-          <button id="btn-sect">宗门</button>
-          <button id="btn-mount">坐骑</button>
-          <button id="btn-shijing">后山秘境 · 寻物</button>
-          <button id="btn-yujian">御剑云游</button>
-          <button id="btn-codex">图鉴</button>
-          <button id="btn-achievements">成就</button>
-          <button id="btn-archive">命簿</button>
+          <button id="btn-guide"><i class="w7-slot" data-w7-icon="res-scroll" data-w7-size="14"></i>入门</button>
+          <button id="btn-world"><i class="w7-slot" data-w7-icon="act-rest" data-w7-size="14"></i>天时</button>
+          <button id="btn-folk"><i class="w7-slot" data-w7-icon="codex-people" data-w7-size="14"></i>世人</button>
+          <button id="btn-sect"><i class="w7-slot" data-w7-icon="realm-huashen" data-w7-size="14"></i>宗门</button>
+          <button id="btn-mount"><i class="w7-slot" data-w7-icon="codex-mount" data-w7-size="14"></i>坐骑</button>
+          <button id="btn-shijing"><i class="w7-slot" data-w7-icon="act-explore" data-w7-size="14"></i>后山秘境 · 寻物</button>
+          <button id="btn-yujian"><i class="w7-slot" data-w7-icon="act-travel" data-w7-size="14"></i>御剑云游</button>
+          <button id="btn-codex"><i class="w7-slot" data-w7-icon="res-scroll" data-w7-size="14"></i>图鉴</button>
+          <button id="btn-achievements"><i class="w7-slot" data-w7-icon="res-tally" data-w7-size="14"></i>成就</button>
+          <button id="btn-archive"><i class="w7-slot" data-w7-icon="ledger-pact" data-w7-size="14"></i>命簿</button>
         </div>
       </div>
     </div>

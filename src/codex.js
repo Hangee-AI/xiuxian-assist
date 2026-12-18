@@ -39,6 +39,7 @@ import { ALL_POINTS as SJ_POINTS, SCENE_BY_ID as SJ_SCENE_BY_ID } from './shijin
 import { EXPLORE_SCENES, TREASURE_BOX } from './shijing/explore_data.js';
 
 import { CODEX_KEY as KEY, CODEX_VERSION, migrateCodex } from './save-keys.js';
+import { w7CodexIcon, w7SkillIcon } from './icons-w7.js';
 
 /* 与 pano.js 的 BEASTS 一一对应（key 相同）。desc 是图鉴视角的志怪小记，
  * 与战斗时的 desc 不同角度：那是它如何伤你，这是山里人如何传它。 */
@@ -546,11 +547,7 @@ const H04R_ICON_DEF = {
 function cxIcon(name, size = 16) {
   const d = H04R_ICON_DEF[name];
   if (!d) return '';
-  const [file, glyph, label] = d;
-  const suf = size <= 40 ? '-40' : '-256';
-  const src = `${H04R_ICON_DIR}${file}${suf}.png`;
-  const set = `${H04R_ICON_DIR}${file}-40.png 40w, ${H04R_ICON_DIR}${file}-256.png 256w, ${H04R_ICON_DIR}${file}.png 1024w`;
-  return `<span class="lx-ico" style="width:${size}px;height:${size}px" data-icon="${name}" title="${label}" aria-hidden="true"><img src="${src}" srcset="${set}" sizes="${size}px" alt="" loading="lazy" decoding="async" onerror="this.remove()"><i>${glyph}</i></span>`;
+  return w7SkillIcon(name, size, 'lx-ico');
 }
 function cxIconHtml(cat, id) {
   const out = [];
@@ -596,7 +593,7 @@ function secHtml(k, def, bucket, d) {
     return `<button type="button" class="cx-item on" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(itemTip(it, true, def))}" aria-label="${esc(it.name)}">${cxIconHtml(k, it.id)}${esc(it.name)}${badge}</button>`;
   }).join('');
   return `<details class="cx-sec" data-cx-sec="${k}">
-    <summary><b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
+    <summary>${w7CodexIcon(k, 16)}<b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
     <div class="cx-cbar" role="img" aria-label="${esc(def.label)}进度 ${got} / ${items.length}"><i style="width:${pct}%"></i></div>
     <div class="cx-grid">${rows}</div>
   </details>`;
@@ -611,7 +608,7 @@ export function detailHtml(state, cat, id) {
   const d = read();
   const seen = (d.cats[cat] || {})[id] || 0;
   if (!seen) {
-    return `<div class="cx-d-head"><b>???</b><em>未解锁</em></div>
+    return `<div class="cx-d-head"><b>${w7CodexIcon(cat, 16)}???</b><em>未解锁</em></div>
       <div class="cx-d-sub">${esc(def.label)} · 还没收录</div>
       <div class="cx-d-hint">${esc(it.hint || def.hint || def.note || '')}</div>
       <div class="cx-d-src">来源：${esc(def.note || '')}</div>`;
@@ -619,7 +616,7 @@ export function detailHtml(state, cat, id) {
   const cast = cat === 'people' || cat === 'close' || cat === 'sworn';
   const bmax = d.bondMax || {};
   const sub = [it.sub, it.title, cast && bmax[it.id] ? `跨世亲疏最高 ${bmax[it.id]}` : ''].filter(Boolean).join(' · ');
-  return `<div class="cx-d-head"><b>${cxIconHtml(cat, it.id)}${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
+  return `<div class="cx-d-head"><b>${w7CodexIcon(cat, 16)}${cxIconHtml(cat, it.id)}${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
     ${sub ? `<div class="cx-d-sub">${esc(sub)}</div>` : ''}
     ${it.desc ? `<div class="cx-d-desc">${esc(it.desc)}</div>` : ''}
     <div class="cx-d-src">来源：${esc(it.source || it.hint || def.note || '')}</div>`;

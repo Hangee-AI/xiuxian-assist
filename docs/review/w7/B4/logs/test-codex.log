@@ -1,0 +1,96 @@
+
+== Ⅰ. 条目数与去重（旧册不动，新玩法单列） ==
+PASS Ⅰ-1 旧册分类数 = 10 · got=10
+PASS Ⅰ-2 旧册总数 = 244 · got=244
+PASS Ⅰ-3 旧册分项 · got={"people":27,"close":27,"sworn":27,"beasts":10,"recipes":36,"adv":5,"paths":4,"mounts":3,"endings":12,"minds":93}
+PASS Ⅰ-4 旧册去重后 = 190 · got=190
+PASS Ⅰ-5 totals().all 仍是旧册 244（不悄悄改总数） · got=[244,0]
+PASS Ⅰ-6 新玩法分类数 = 6 · got=6
+PASS Ⅰ-7 新玩法分项 · got={"duel":16,"g3_recipe":16,"g3_product":16,"scenery":20,"relics":4,"treasure":1}
+PASS Ⅰ-8 新玩法总数 = 73 · got=73
+PASS Ⅰ-9 全册 = 317 / 去重 263 · got=[317,263]
+PASS Ⅰ-10 旧册 + 新玩法 = 全册 · got=317
+PASS Ⅰ-11 旧册去重 + 新玩法 = 去重全册 · got=263
+
+== Ⅱ. 分类：名称 / 说明 / 提示 / 条目字段 ==
+PASS Ⅱ-1 每个分类都有 label / note / items
+PASS Ⅱ-2 新玩法每个分类都有解锁提示 hint
+PASS Ⅱ-3 新玩法每条条目有 id / name / hint / source
+PASS Ⅱ-4 每个分类内条目 id 不重复 · 分类数=16
+PASS Ⅱ-5 面板显示旧册 10 类口径
+PASS Ⅱ-6 面板显示新玩法 6 类 73 项单列
+PASS Ⅱ-7 面板分组标题：旧册 / 新玩法
+PASS Ⅱ-8 面板含全册合计 317 / 去重 263
+PASS Ⅱ-9 面板列出新玩法分类
+PASS Ⅱ-10 条目是可点击按钮且未解锁显示 ???
+
+== Ⅲ. ID 对齐：G-02 / G-03 / G-04 ==
+PASS Ⅲ-1 斗法对手 id 与 data_duel 一致 · got=["sect_mate","sword_spirit","sword_elder","grudge_avenger","robber","bounty_hunter","wandering_swordsman","blood_cultivator","beast_ape","mountain_wolf","realm_guardian","tower_keeper","inner_demon","tribulation_guardian","mirror_self","bone_puppet"]
+PASS Ⅲ-2 丹符方 id 与 data_recipes 一致 · got=["r_liaoshang","r_huiqi","r_juling","r_xisui","r_ranxue","r_jianyi_dan","r_pozhang","r_dujie","r_xuming","r_hushen","r_quhan","r_jianyi_fu","r_huanshi","r_zhenhun","r_yindun","r_tishen"]
+PASS Ⅲ-3 丹符产物 id 与 data_recipes 输出一致 · got=["p_liaoshang","p_huiqi","p_juling","p_xisui","p_ranxue","p_jianyi","p_pozhang","p_dujie","p_xuming","t_hushen","t_quhan","t_jianyi","t_huanshi","t_zhenhun","t_yindun","t_tishen"]
+PASS Ⅲ-4 丹符产物名称与 OUTPUT_NAMES 一致 · 16 种
+PASS Ⅲ-5 后山观景 id 与 shijing/data ALL_POINTS 一致 · got=["sj_back_1","sj_back_2","sj_back_3","sj_back_4","sj_abyss_1","sj_abyss_2","sj_abyss_3","sj_abyss_4","sj_grove_1","sj_grove_2","sj_grove_3","sj_grove_4","sj_burn_1","sj_burn_2","sj_burn_3","sj_burn_4","sj_deep_1","sj_deep_2","sj_deep_3","sj_deep_4"]
+PASS Ⅲ-6 后山信物 id 与 explore_data 四信物一致 · got=["t_grove","t_abyss","t_burn","t_deep"]
+PASS Ⅲ-7 信物名称一致 · got=["听雾铃","铁索扣","长明灯花","无字碑拓"]
+PASS Ⅲ-8 后山宝匣名称与 TREASURE_BOX.name 一致 · got=后山宝匣
+PASS Ⅲ-9 旧册结局 id 与 achievements ENDING_KEYS 一致 · got=["stele","return","push","back","nameless","thunder","out","bound","well","lamp","demon","heir"]
+PASS Ⅲ-10 新玩法各分类内 id 唯一（与旧册可复用同名方/丹，如 r_huiqi / p_huiqi） · 新玩法条目=73
+
+== Ⅳ. 解锁条件：从 G-02/03/04 既有账本反推，幂等 ==
+PASS Ⅳ-1 斗法对手解锁 2 位 · got=2
+PASS Ⅳ-2 丹符方解锁 2 张 · got=2
+PASS Ⅳ-3 丹符产物解锁 2 种 · got=2
+PASS Ⅳ-4 后山观景解锁 2 处 · got=2
+PASS Ⅳ-5 后山信物解锁 1 件（听雾铃） · got=1
+PASS Ⅳ-6 后山宝匣解锁 1 只 · got=1
+PASS Ⅳ-7 playGot = 10 · got=10
+PASS Ⅳ-8 未碰过的对手/观景/信物仍未解锁
+PASS Ⅳ-9 observe 幂等：第二次返回 0 · got=0
+PASS Ⅳ-10 observe 幂等：存档不变 · got={"v":2,"cats":{"duel":{"sect_mate":1,"inner_demon":1},"g3_recipe":{"r_liaoshang":1,"r_hushen":1},"g3_product":{"p_liaoshang":1,"t_hushen":1},"scenery":{"sj_back_1":1,"sj_grove_3":1},"relics":{"t_grove":1},"treasure":{"shijing_box":1}},"seeds":{"101":1},"lifeNew":{"101":{"duel:sect_mate":1,"duel:inner_demon":1,"g3_recipe:r_liaoshang":1,"g3_product:p_liaoshang":1,"g3_recipe:r_hushen":1,"g3_product:t_hushen":1,"scenery:sj_back_1":1,"scenery:sj_grove_3":1,"relics:t_grove":1,"treasure:shijing_box":1}}}
+PASS Ⅳ-11 新玩法条目计数不随 observe 膨胀 · got=[1,1]
+PASS Ⅳ-12 observe 不修改这一世主档
+PASS Ⅳ-13 老档手里有产物也登记产物（不重复配方）
+PASS Ⅳ-14 进行中的后山趟也能认信物
+
+== Ⅴ. 回看与提示：已解锁可回看，未解锁给来路 ==
+PASS Ⅴ-1 未解锁详情写???与未解锁
+PASS Ⅴ-2 未解锁详情给出怎么遇到（提示）
+PASS Ⅴ-3 未解锁详情带来源分类
+PASS Ⅴ-4 已解锁详情回看名字/次数/描述/出处
+PASS Ⅴ-5 已解锁详情不再显示未解锁
+PASS Ⅴ-6 后山观景已解锁可回看观景笺
+PASS Ⅴ-7 后山观景未解锁给出去处
+PASS Ⅴ-8 信物未解锁写清取得方式
+PASS Ⅴ-9 宝匣未解锁写清三信物换宝
+PASS Ⅴ-10 面板有详情栏提示可点条目
+PASS Ⅴ-11 面板节点可点（data-cx-cat / id）
+
+== Ⅵ. 余泽 / 老档迁移 / 本世新收集 ==
+PASS Ⅵ-1 新玩法 12 项不影响旧册 got · got=[12,0]
+PASS Ⅵ-2 前世余泽只按旧册算：新玩法 12 项不可领 · got=0
+PASS Ⅵ-3 旧册 12 条后可领 1 点悟 · got=1
+PASS Ⅵ-4 领取余泽 +1 点悟 · got=[1,1,1]
+PASS Ⅵ-5 同一世领完不可再领 · got=0
+PASS Ⅵ-6 老档迁移：旧册结局仍计 1 · got=1
+PASS Ⅵ-7 老档上 observe 不崩且新玩法正常读
+PASS Ⅵ-8 坏档回到空册 · got=0
+PASS Ⅵ-9 本世新收集记到当前 seed · 同门试剑
+PASS Ⅵ-10 新开一世新收集从 0 起 · got=0
+PASS Ⅵ-11 旧世新收集仍可回看 · got=1
+PASS Ⅵ-12 record 记本世新收集 · 扫阶的人
+PASS Ⅵ-13 recordBond 越过交心返回 close · got=close
+PASS Ⅵ-14 亲疏新档也进本世新收集
+
+== Ⅶ. 成就：新玩法解锁 / 面板 / 不回归 K-26 ==
+PASS Ⅶ-1 成就总数含原 K-26 + 新玩法 · total=60
+PASS Ⅶ-2 解锁初试斗法 / 剑下站住 / 六种对手 · root,duel_first,duel_win,duel_six,alch_first,alch_fu,alch_eight,sj_enter,sj_clear,sj_scene,sj_demon,sj_box,codex_play30
+PASS Ⅶ-3 解锁新方一炉 / 落笔成符 / 八方在手
+PASS Ⅶ-4 解锁入后山 / 三信物齐 / 一景看全 / 心魔破 / 后山宝匣
+PASS Ⅶ-5 未达成的不抢跑（十六对手 / 十六方全）
+PASS Ⅶ-6 成就页含「历练」分组与新成就
+PASS Ⅶ-7 成就页有翻百册入口
+PASS Ⅶ-8 已达成数与 summary 一致 · got=true
+PASS Ⅶ-9 成就 observe 二次不重复提示 · got=0
+PASS Ⅶ-10 K-26 既有成就未回归（root / first_year / age20） · root,first_year,age20
+
+===== 80 PASS / 0 FAIL =====

@@ -44,6 +44,10 @@ import { claimPetalReward, petalRewardSummary, petalEggProgress } from './petalR
 import { LEGAL_CONFIG } from './legal-config.js';
 import { legalSettingsHtml } from './legal.js';
 import {
+  w7Icon, w7FateIcon, w7RealmIcon, w7ActionIcon, w7LedgerIcon, w7SkillIcon,
+  w7ResourceIcon, w7CodexIcon,
+} from './icons-w7.js';
+import {
   readYujianSave, writeYujianSave, computeYujianClaim, commitYujianClaim,
   yujianProgress, YUJIAN_LABELS, YUJIAN_ROUTE_NAMES,
 } from './yujian-bridge.js';
@@ -53,6 +57,17 @@ import {
    window.__LINGXU_2D_ONLY = true；这里据此收掉 3D 入口，
    免得玩家点开一个必然打不开的门。Steam/Web 正常包不注入，保持完整入口。 */
 const PORTAL_2D = typeof window !== 'undefined' && !!window.__LINGXU_2D_ONLY;
+
+/* W7-B4：把静态 HTML 里的 data-w7-icon 占位补成统一 SVG 图标（dock / HUD 按钮）。 */
+function hydrateW7Icons(root = document) {
+  root.querySelectorAll('[data-w7-icon]').forEach((el) => {
+    const name = el.getAttribute('data-w7-icon');
+    const size = Number(el.getAttribute('data-w7-size')) || 16;
+    const html = w7Icon(name, size);
+    if (html) el.innerHTML = html;
+  });
+}
+hydrateW7Icons();
 
 /* 从全景页里用 iframe 叠上来的账本（?embed=1）：只显示面板，不显示 HUD / 舞台；
    面板一收，就告诉父页把覆盖层收回去，全景还在底下。 */
@@ -398,16 +413,11 @@ function h04rIconSrcset(name) {
   if (!h04rIconUrl(name, 1024)) return '';
   return H04R_ICONS.sizes.map((w) => `${h04rIconUrl(name, w)} ${w}w`).join(', ');
 }
-/* 图标回退：img 失败自摘后露出底下的字形占位（丹/符/剑），不出现空框或裂图。 */
+/* W7-B4：旧 H-04R 位图图标（丹/符/剑）统一换成线性+填色 SVG；保留 lx-ico 类兼容布局。 */
 function iconHtml(name, size = 24, cls = '') {
   const it = H04R_ICONS.items[name];
   if (!it) return '';
-  const src = h04rIconUrl(name, size <= 40 ? 40 : size <= 256 ? 256 : 1024);
-  const set = h04rIconSrcset(name);
-  const img = src
-    ? `<img src="${src}"${set ? ` srcset="${set}" sizes="${size}px"` : ''} alt="" loading="lazy" decoding="async" onerror="this.remove()">`
-    : '';
-  return `<span class="lx-ico${cls ? ` ${cls}` : ''}" style="width:${size}px;height:${size}px" data-icon="${name}" title="${it.label}" aria-hidden="true">${img}<i>${it.glyph}</i></span>`;
+  return w7SkillIcon(name, size, `lx-ico${cls ? ` ${cls}` : ''}`);
 }
 function heroFaceUrl(expr = heroExpr) {
   return w7b3HeroUrl(expr) || h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
@@ -1407,7 +1417,10 @@ function renderVitals() {
   const yEl = document.getElementById('vc-year');
   if (yEl) yEl.textContent = `年 ${l.year} · 寿元剩 ${life.yearsLeft(state)}`;
   const rkEl = document.getElementById('vc-rank');
-  if (rkEl) rkEl.textContent = life.rankOf(state).name;
+  if (rkEl) {
+    const rkName = life.rankOf(state).name;
+    rkEl.innerHTML = `${w7RealmIcon(rkName, 12)}<span>${rkName}</span>`;
+  }
   const nmEl = document.getElementById('vc-name');
   if (nmEl) nmEl.textContent = l.name || '无名';
   const rootEl = document.getElementById('vc-root');
@@ -1455,7 +1468,7 @@ function renderVitals() {
       ['信物', l.bag.tally || 0],
       ['材料', mats],
     ];
-    resEl.innerHTML = chips.map(([k, v]) => `<span class="vcr${v ? '' : ' zero'}"><em>${k}</em><b>${v}</b></span>`).join('');
+    resEl.innerHTML = chips.map(([k, v]) => `<span class="vcr${v ? '' : ' zero'}">${w7ResourceIcon(k, 12)}<em>${k}</em><b>${v}</b></span>`).join('');
   }
 }
 /* 扣寿元的提示：左上角人物小卡红一下，再飘一个「寿元 −N 年」，屏幕边缘泛红。
@@ -1746,7 +1759,8 @@ function updateDock() {
   const rank = document.getElementById('dock-rank');
   if (!rank) return;
   life.ensure(state);
-  rank.textContent = life.rankOf(state).name;
+  const rankName = life.rankOf(state).name;
+  rank.innerHTML = `${w7RealmIcon(rankName, 14)}<span>${rankName}</span>`;
   const left = document.getElementById('dock-left');
   if (left) left.textContent = `寿元 ${life.yearsLeft(state)}`;
   const dots = document.getElementById('dock-dots');
@@ -1895,7 +1909,7 @@ function openAnnualAction(actionId) {
   panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel">
     <div class="ev-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
     <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-    <div class="ev-title" style="margin-top:10px">${act.name}</div>
+    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>
     <div class="yc-sub">${act.desc}<br>耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}</div>
     ${hint}
     <div class="ev-opts yc-opts">${opts
@@ -6330,13 +6344,14 @@ function panelBio(tab) {
     const skillRows = craft.PATH_KEYS.map((p) => {
       const prog = craft.pathProgress(state, p);
       const nm = craft.PATH_NAMES[p] || { name: p };
+      const skillIco = w7SkillIcon(p, 18);
       const learned = craft.hasPath(state, p);
       const teacher = craft.teacherOf(state, p);
       const nRecipes = learned ? craft.recipesFor(state, p).length : 0;
       const isNew = p === 'dan' || p === 'fu';
       if (isNew) {
         return `<div class="craft-row">
-          <div><b>${nm.name}<i class="g12-tag new">新法</i></b>
+          <div><b>${skillIco}${nm.name}<i class="g12-tag new">新法</i></b>
             ${learned
               ? `<em>旧法师承 · ${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''} · 新法成算 +4%</em>`
               : '<em style="opacity:.45">旧法未入门 · 新法不靠师承，随时可开</em>'}
@@ -6348,7 +6363,7 @@ function panelBio(tab) {
         </div>`;
       }
       return `<div class="craft-row">
-        <div><b>${nm.name}<i class="g12-tag old">师承</i></b>${learned
+        <div><b>${skillIco}${nm.name}<i class="g12-tag old">师承</i></b>${learned
           ? `<em>${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''}</em>`
           : '<em style="opacity:.45">未入门</em>'}
           <span>${learned ? `会 ${nRecipes} 张方子${teacher ? ` · ${teacher.name}` : ''}` : nm.how || '还没有人教过你。'}</span></div>
@@ -6385,7 +6400,7 @@ function panelBio(tab) {
       ${legacyHtml}
       <div class="bio-sec">神功（${arts.owned(state).length}/${arts.ARTS.length}）</div>
       ${arts.owned(state).length
-        ? arts.owned(state).map((a) => `<div class="chron-row"><span class="cy">第${a.year}年</span><span class="ct">《${a.name}》<em style="font-style:normal;opacity:.55"> · ${a.effText}</em></span></div>`).join('')
+        ? arts.owned(state).map((a) => `<div class="chron-row"><span class="cy">第${a.year}年</span><span class="ct">${w7Icon('res-scroll', 14)}《${a.name}》<em style="font-style:normal;opacity:.55"> · ${a.effText}</em></span></div>`).join('')
         : '<div class="chron-row" style="opacity:.4"><span class="ct">还没有。残破卷轴上写着「有缘者得，无缘者偿」。</span></div>'}
       <div class="bio-sec">${craft.ADV_NAME}（${adv.length}）</div>
       ${advHtml}
@@ -6508,7 +6523,7 @@ function panelBio(tab) {
   if (fateNowCard) {
     pathRows.push([
       '命格',
-      `<span style="color:#e8c98a">${fateNowCard.glyph} · ${fateNowCard.name}</span>　<span style="opacity:.7">${fateNowCard.good.title} / ${fateNowCard.bad.title}</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>翻命格</button>`,
+      `<span style="color:#e8c98a">${w7FateIcon(fateNowCard.id, 14)} ${fateNowCard.name}</span>　<span style="opacity:.7">${fateNowCard.good.title} / ${fateNowCard.bad.title}</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>翻命格</button>`,
     ]);
   } else {
     pathRows.push([
@@ -6580,7 +6595,7 @@ function panelBio(tab) {
         <div class="bh-top">
           <div class="bh-id">
             <div class="bh-name">${l.name || '无名'}</div>
-            <div class="bh-sub">${r.name} · 道行 ${daoNow}${nxtRank ? ` / ${nxtRank.at}` : ''} · 战力 ${powerOf(state)}${l.trial ? `（试炼 +${l.trial}）` : ''}</div>
+            <div class="bh-sub">${w7RealmIcon(r.name, 14)} ${r.name} · 道行 ${daoNow}${nxtRank ? ` / ${nxtRank.at}` : ''} · 战力 ${powerOf(state)}${l.trial ? `（试炼 +${l.trial}）` : ''}</div>
           </div>
           <button class="bh-bag" type="button" data-tab="bag">储物袋 →</button>
         </div>
@@ -6610,7 +6625,7 @@ function panelBio(tab) {
       <div class="bs"><b>伤</b><em>${wounds.length + (dungeonInjury ? 1 : 0)} 处</em><span>剑狱 ${l.dungeon.runs || 0} 趟 · 最深 ${l.dungeon.deepest || 0} 层</span></div>
     </div>
     <div class="bio-res">
-      ${resChips.map(([k, v, tip]) => `<span class="br-chip${v ? '' : ' zero'}" title="${tip}"><em>${k}</em><b>${v}</b></span>`).join('')}
+      ${resChips.map(([k, v, tip]) => `<span class="br-chip${v ? '' : ' zero'}" title="${tip}">${w7ResourceIcon(k, 13)}<em>${k}</em><b>${v}</b></span>`).join('')}
     </div>
     ${heartQRecap(state) ? `<div class="bio-sec">心魔三问</div>${heartQRecap(state)}` : ''}
     <div class="bio-sec">命途</div>
@@ -9533,13 +9548,13 @@ function panelArchive(tab) {
   const ledgerOverview = `
     <div class="bio-sec">三条出口 · 已录 / 因果 / 心事</div>
     <div class="craft-row"><div>
-      <b>已录 · ${l.chronicle.length} 行</b><span>走过、选过、带回过什么，按年落在这里</span>
+      <b>${w7Icon('res-scroll', 15)} 已录 · ${l.chronicle.length} 行</b><span>走过、选过、带回过什么，按年落在这里</span>
     </div></div>
     <div class="craft-row"><div>
-      <b>因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心 ${ledgerMoodPct >= 0 ? '+' : ''}${ledgerMoodPct}%（计入渡劫）</span>
+      <b>${w7LedgerIcon('debt', 15)} 因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心 ${ledgerMoodPct >= 0 ? '+' : ''}${ledgerMoodPct}%（计入渡劫）</span>
     </div><button class="btn ghost" data-ledger-jump="ledger">展开因果</button></div>
     <div class="craft-row"><div>
-      <b>心事 · ${mindOpenN} 件</b><span>答应过、没来得及做、放不下的事</span>
+      <b>${w7FateIcon('danxin', 15)} 心事 · ${mindOpenN} 件</b><span>答应过、没来得及做、放不下的事</span>
     </div><button class="btn ghost" data-ledger-jump="mind">展开心事</button></div>`;
   const threads = life.openThreads(state);
   const threadsHtml = threads.length
@@ -9775,7 +9790,7 @@ function fateCardHtml(def, opts = {}) {
   if (!def) return '';
   const cls = ['fate-card', opts.selected ? 'on' : '', def.tier === 'rare' ? 'rare' : '', opts.compact ? 'compact' : ''].filter(Boolean).join(' ');
   const body = `
-    <span class="fc-glyph">${fateEsc(def.glyph)}</span>
+    <span class="fc-glyph">${w7FateIcon(def.id, 20)}</span>
     <span class="fc-head"><b>${fateEsc(def.name)}</b>${def.recommended ? '<i class="fc-rec">推荐</i>' : ''}${def.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${opts.badge ? `<i class="fc-badge">${fateEsc(opts.badge)}</i>` : ''}</span>
     <span class="fc-line">${fateEsc(def.line || '')}</span>
     <span class="fc-good"><em>长</em><b>${fateEsc(def.good.title)}</b>${fateEsc(def.good.text)}</span>
@@ -9792,7 +9807,7 @@ function fateGalleryHtml(state) {
     const cur = l.fateCard === id;
     const ui = life.fates.unlockInfo(state, id);
     return `<div class="fate-gitem${cur ? ' on' : ''}${ui.rare && !ui.unlocked ? ' locked' : ''}">
-      <span class="fg-glyph">${fateEsc(d.glyph)}</span>
+      <span class="fg-glyph">${w7FateIcon(id, 15)}</span>
       <span class="fg-main"><b>${fateEsc(d.name)}</b><em>${cur ? '这一世' : seen ? `见过 ${seen} 次` : '未见过'}${d.tier === 'rare' ? (ui.unlocked ? ' · 已解锁' : ' · 传承命格') : ''}</em></span>
       ${ui.rare && !ui.unlocked ? `<button class="btn ghost" type="button" data-fate-unlock="${id}" ${ui.can ? '' : 'disabled'}>${ui.can ? `解锁（${ui.cost} 点）` : '传承点不足'}</button>` : ''}
     </div>`;
@@ -9885,7 +9900,7 @@ function fateDetailHtml(id) {
   if (!d) return '';
   const seen = life.fates.seenCount(state, id);
   const ui = life.fates.unlockInfo(state, id);
-  return `<div class="cx-d-head"><b>${fateEsc(d.name)}</b><em>${seen ? `已见 · ${seen} 次` : '未见过'}</em></div>
+  return `<div class="cx-d-head"><b>${w7FateIcon(id, 16)}${fateEsc(d.name)}</b><em>${seen ? `已见 · ${seen} 次` : '未见过'}</em></div>
     <div class="cx-d-sub">${d.tier === 'rare' ? '传承命格' : '常命'} · ${fateEsc(d.line || '')}</div>
     <div class="cx-d-desc"><b>长</b> ${fateEsc(d.good.title)}：${fateEsc(d.good.text)}<br><b>缺</b> ${fateEsc(d.bad.title)}：${fateEsc(d.bad.text)}</div>
     <div class="cx-d-src">来源：G-05 命格 · ${ui.rare ? (ui.unlocked ? '已用传承点解锁' : `传承点 ${ui.cost} 解锁`) : '开局三选一'}${d.endingLine ? `<br>结局落款：${fateEsc(d.endingLine)}` : ''}</div>`;
@@ -9899,11 +9914,11 @@ function fateCodexSection() {
     const d = life.FATES[id];
     const seen = life.fates.seenCount(state, id);
     const cur = l.fateCard === id;
-    return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
+    return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${w7FateIcon(id, 13)}${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
   }).join('');
   return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 与 G-10 合计 331 / 277</span></div>
     <details class="cx-sec" data-cx-sec="fates" open>
-      <summary><b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
+      <summary>${w7Icon('fate-qingzhong', 16)}<b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
       <div class="cx-cbar" role="img" aria-label="命格进度 ${got} / ${life.FATE_ORDER.length}"><i style="width:${Math.round((got / life.FATE_ORDER.length) * 100)}%"></i></div>
       <div class="cx-grid">${items}</div>
       <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-open-fate>打开命格页</button></div>
@@ -11314,7 +11329,7 @@ function ledgerRow(e) {
   // 只置灰不给原因，玩家会以为是坏档，所以行内明写一句。
   const chainLock = off.chainLock ? '<br><span style="color:#d8a35a;opacity:.8">链上的旧事还没找上门：等回响卡来过，或到期之后再了。</span>' : '';
   return `<div class="craft-row ledger-row"><div class="lg-main">
-    <div class="row-head"><b>${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
+    <div class="row-head"><b>${w7LedgerIcon(e.kind, 15)}${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
     <span style="opacity:.66">${e.note || kd.hint || ''}</span>${chainLock}<br>
     <span style="opacity:.38">第 ${e.opened} 年记下 · 说好第 ${e.due} 年${verb}${rolled}</span>
     ${riskNote}
@@ -11346,7 +11361,7 @@ function panelLedger() {
   const body = LEDGER_SECTIONS.map((sec) => {
     const list = sum.list.filter((e) => e.kind === sec.kind);
     if (!list.length) return '';
-    return `<div class="panel-text" style="margin-top:14px;color:#f2dfb2">${sec.title}<span style="opacity:.45;margin-left:8px">${sec.hint}</span></div>
+    return `<div class="panel-text" style="margin-top:14px;color:#f2dfb2"><span class="lg-sec-head">${w7LedgerIcon(sec.kind, 16)}${sec.title}</span><span style="opacity:.45;margin-left:8px">${sec.hint}</span></div>
       ${list.map(ledgerRow).join('')}`;
   }).join('');
   const summary = `<div class="panel-text">账上还挂着 <b>${sum.n}</b> 条${sum.dueN ? `，其中 <b style="color:#d8a35a">${sum.dueN}</b> 条已经到期` : ''}；这一世了结 <b>${doneN}</b> 条。${sum.n ? '到期的那几条，会先找上你。' : '眼下不欠谁的，也没谁等着你。'}</div>`;

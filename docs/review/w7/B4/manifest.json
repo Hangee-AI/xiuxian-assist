@@ -1,0 +1,5652 @@
+{
+  "spec": {
+    "count": 40,
+    "viewBox": "0 0 32 32",
+    "strokeWidth": 1.75,
+    "linecap": "round",
+    "linejoin": "round",
+    "background": "transparent",
+    "themes": [
+      "dark",
+      "hc"
+    ],
+    "dark": {
+      "stroke": "#e8c98a",
+      "fill": "#e8c98a",
+      "fillOpacity": 0.18
+    },
+    "hc": {
+      "stroke": "#fff8e8",
+      "fill": "#ffe7a6",
+      "fillOpacity": 0.3
+    },
+    "sizes": [
+      16,
+      32,
+      48,
+      64
+    ],
+    "naming": "w7-<category>-<key>",
+    "files": {
+      "svg": "public/assets/icons/w7/svg/<theme>/<name>.svg",
+      "png": "public/assets/icons/w7/png/<theme>/<name>-<size>.png",
+      "sprite": "public/assets/icons/w7/sprite-<theme>.svg"
+    }
+  },
+  "icons": [
+    {
+      "name": "fate-jiangu",
+      "label": "剑骨",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.0,
+            "bbox": [
+              3,
+              1,
+              13,
+              16
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.83,
+            "bbox": [
+              7,
+              2,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.74,
+            "bbox": [
+              11,
+              3,
+              37,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.97,
+            "bbox": [
+              15,
+              4,
+              49,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.0,
+            "bbox": [
+              3,
+              1,
+              13,
+              16
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.83,
+            "bbox": [
+              7,
+              2,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.74,
+            "bbox": [
+              11,
+              3,
+              37,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.97,
+            "bbox": [
+              15,
+              4,
+              49,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-yaoren",
+      "label": "药人之体",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.45,
+            "bbox": [
+              3,
+              0,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.16,
+            "bbox": [
+              7,
+              1,
+              26,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.81,
+            "bbox": [
+              11,
+              1,
+              38,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.35,
+            "bbox": [
+              15,
+              2,
+              51,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.45,
+            "bbox": [
+              3,
+              0,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.16,
+            "bbox": [
+              7,
+              1,
+              26,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.81,
+            "bbox": [
+              11,
+              1,
+              38,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.35,
+            "bbox": [
+              15,
+              2,
+              51,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-tiansha",
+      "label": "天煞孤星",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.3,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.61,
+            "bbox": [
+              3,
+              2,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.22,
+            "bbox": [
+              4,
+              3,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.05,
+            "bbox": [
+              6,
+              4,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.3,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.61,
+            "bbox": [
+              3,
+              2,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.22,
+            "bbox": [
+              4,
+              3,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.05,
+            "bbox": [
+              6,
+              4,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-fuyuan",
+      "label": "福缘深厚",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.8,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.21,
+            "bbox": [
+              2,
+              4,
+              30,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.02,
+            "bbox": [
+              4,
+              6,
+              45,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.87,
+            "bbox": [
+              5,
+              8,
+              59,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.8,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.31,
+            "bbox": [
+              2,
+              4,
+              30,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.02,
+            "bbox": [
+              4,
+              6,
+              45,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.87,
+            "bbox": [
+              5,
+              8,
+              59,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-shoucai",
+      "label": "守财奴",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.75,
+            "bbox": [
+              2,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.38,
+            "bbox": [
+              5,
+              3,
+              27,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.59,
+            "bbox": [
+              8,
+              4,
+              40,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.72,
+            "bbox": [
+              11,
+              6,
+              53,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.75,
+            "bbox": [
+              2,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.38,
+            "bbox": [
+              5,
+              3,
+              27,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.59,
+            "bbox": [
+              8,
+              4,
+              40,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.72,
+            "bbox": [
+              11,
+              6,
+              53,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-canjuan",
+      "label": "残卷命格",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 45.31,
+            "bbox": [
+              2,
+              2,
+              13,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.65,
+            "bbox": [
+              5,
+              4,
+              25,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.45,
+            "bbox": [
+              7,
+              6,
+              38,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.55,
+            "bbox": [
+              10,
+              8,
+              50,
+              52
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 45.31,
+            "bbox": [
+              2,
+              2,
+              13,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.65,
+            "bbox": [
+              5,
+              4,
+              25,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.45,
+            "bbox": [
+              7,
+              6,
+              38,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.55,
+            "bbox": [
+              10,
+              8,
+              50,
+              52
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-zaohui",
+      "label": "早慧",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.78,
+            "bbox": [
+              3,
+              3,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.48,
+            "bbox": [
+              7,
+              7,
+              25,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.62,
+            "bbox": [
+              11,
+              10,
+              37,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.02,
+            "bbox": [
+              15,
+              14,
+              49,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.78,
+            "bbox": [
+              3,
+              3,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.48,
+            "bbox": [
+              7,
+              7,
+              25,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.62,
+            "bbox": [
+              11,
+              10,
+              37,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.02,
+            "bbox": [
+              15,
+              14,
+              49,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-wancheng",
+      "label": "晚成",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              3,
+              1,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.51,
+            "bbox": [
+              7,
+              3,
+              27,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.13,
+            "bbox": [
+              10,
+              5,
+              40,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.51,
+            "bbox": [
+              14,
+              7,
+              53,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              3,
+              1,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.51,
+            "bbox": [
+              7,
+              3,
+              27,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.13,
+            "bbox": [
+              10,
+              5,
+              40,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.51,
+            "bbox": [
+              14,
+              7,
+              53,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-qingzhong",
+      "label": "情种",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.81,
+            "bbox": [
+              2,
+              2,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.45,
+            "bbox": [
+              5,
+              4,
+              27,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.51,
+            "bbox": [
+              8,
+              6,
+              40,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.96,
+            "bbox": [
+              11,
+              8,
+              53,
+              59
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.81,
+            "bbox": [
+              2,
+              2,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.45,
+            "bbox": [
+              5,
+              4,
+              27,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.51,
+            "bbox": [
+              8,
+              6,
+              40,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.96,
+            "bbox": [
+              11,
+              8,
+              53,
+              59
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-danxin",
+      "label": "丹心",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.64,
+            "bbox": [
+              2,
+              4,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.45,
+            "bbox": [
+              5,
+              8,
+              27,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.64,
+            "bbox": [
+              8,
+              12,
+              40,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.03,
+            "bbox": [
+              11,
+              16,
+              53,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.64,
+            "bbox": [
+              2,
+              4,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.45,
+            "bbox": [
+              5,
+              8,
+              27,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.64,
+            "bbox": [
+              8,
+              12,
+              40,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.03,
+            "bbox": [
+              11,
+              16,
+              53,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-jianghu",
+      "label": "江湖客",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.02,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.89,
+            "bbox": [
+              3,
+              4,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.77,
+            "bbox": [
+              4,
+              6,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.81,
+            "bbox": [
+              6,
+              8,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.02,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.89,
+            "bbox": [
+              3,
+              4,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.77,
+            "bbox": [
+              4,
+              6,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.81,
+            "bbox": [
+              6,
+              8,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-kuxiu",
+      "label": "苦修者",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 50.39,
+            "bbox": [
+              2,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.19,
+            "bbox": [
+              4,
+              2,
+              28,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.27,
+            "bbox": [
+              6,
+              3,
+              42,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.28,
+            "bbox": [
+              8,
+              4,
+              56,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 50.39,
+            "bbox": [
+              2,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.19,
+            "bbox": [
+              4,
+              2,
+              28,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.27,
+            "bbox": [
+              6,
+              3,
+              42,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.28,
+            "bbox": [
+              8,
+              4,
+              56,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-wuzi",
+      "label": "无字命",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.42,
+            "bbox": [
+              3,
+              1,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.35,
+            "bbox": [
+              6,
+              3,
+              26,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.08,
+            "bbox": [
+              9,
+              4,
+              39,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.69,
+            "bbox": [
+              12,
+              6,
+              52,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.42,
+            "bbox": [
+              3,
+              1,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.35,
+            "bbox": [
+              6,
+              3,
+              26,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.08,
+            "bbox": [
+              9,
+              4,
+              39,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.69,
+            "bbox": [
+              12,
+              6,
+              52,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fate-chengye",
+      "label": "承业",
+      "category": "命格",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.25,
+            "bbox": [
+              3,
+              2,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.2,
+            "bbox": [
+              8,
+              4,
+              28,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.04,
+            "bbox": [
+              12,
+              6,
+              42,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.39,
+            "bbox": [
+              16,
+              8,
+              56,
+              54
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.25,
+            "bbox": [
+              3,
+              2,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.2,
+            "bbox": [
+              8,
+              4,
+              28,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.04,
+            "bbox": [
+              12,
+              6,
+              42,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.39,
+            "bbox": [
+              16,
+              8,
+              56,
+              54
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "realm-zhuji",
+      "label": "筑基",
+      "category": "境界",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.66,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.31,
+            "bbox": [
+              4,
+              4,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.7,
+            "bbox": [
+              6,
+              6,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.66,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 22.31,
+            "bbox": [
+              4,
+              4,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 20.7,
+            "bbox": [
+              6,
+              6,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "realm-jindan",
+      "label": "金丹",
+      "category": "境界",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.28,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.79,
+            "bbox": [
+              4,
+              4,
+              28,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.81,
+            "bbox": [
+              6,
+              6,
+              42,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.91,
+            "bbox": [
+              8,
+              8,
+              56,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.28,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.79,
+            "bbox": [
+              4,
+              4,
+              28,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.81,
+            "bbox": [
+              6,
+              6,
+              42,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.91,
+            "bbox": [
+              8,
+              8,
+              56,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "realm-yuanying",
+      "label": "元婴",
+      "category": "境界",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.2,
+            "bbox": [
+              6,
+              3,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.39,
+            "bbox": [
+              9,
+              4,
+              39,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.49,
+            "bbox": [
+              13,
+              6,
+              51,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.2,
+            "bbox": [
+              6,
+              3,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.39,
+            "bbox": [
+              9,
+              4,
+              39,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.49,
+            "bbox": [
+              13,
+              6,
+              51,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "realm-huashen",
+      "label": "化神",
+      "category": "境界",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.08,
+            "bbox": [
+              2,
+              0,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.07,
+            "bbox": [
+              4,
+              1,
+              28,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.48,
+            "bbox": [
+              6,
+              2,
+              42,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.75,
+            "bbox": [
+              8,
+              2,
+              56,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.08,
+            "bbox": [
+              2,
+              0,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.07,
+            "bbox": [
+              4,
+              1,
+              28,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 24.48,
+            "bbox": [
+              6,
+              2,
+              42,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.75,
+            "bbox": [
+              8,
+              2,
+              56,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-seclude",
+      "label": "静修",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.47,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.0,
+            "bbox": [
+              7,
+              2,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.04,
+            "bbox": [
+              10,
+              3,
+              38,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.61,
+            "bbox": [
+              14,
+              5,
+              50,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.47,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.0,
+            "bbox": [
+              7,
+              2,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.04,
+            "bbox": [
+              10,
+              3,
+              38,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.61,
+            "bbox": [
+              14,
+              5,
+              50,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-travel",
+      "label": "游历",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.73,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.0,
+            "bbox": [
+              3,
+              3,
+              30,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 19.57,
+            "bbox": [
+              4,
+              4,
+              45,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 18.75,
+            "bbox": [
+              6,
+              6,
+              60,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.73,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.0,
+            "bbox": [
+              3,
+              3,
+              30,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 19.57,
+            "bbox": [
+              4,
+              4,
+              45,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 18.75,
+            "bbox": [
+              6,
+              6,
+              60,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-visit",
+      "label": "访友",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.05,
+            "bbox": [
+              2,
+              2,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 18.46,
+            "bbox": [
+              5,
+              5,
+              27,
+              25
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 17.88,
+            "bbox": [
+              8,
+              8,
+              40,
+              38
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 16.89,
+            "bbox": [
+              11,
+              11,
+              53,
+              50
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.05,
+            "bbox": [
+              2,
+              2,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 18.46,
+            "bbox": [
+              5,
+              5,
+              27,
+              25
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 17.88,
+            "bbox": [
+              8,
+              8,
+              40,
+              38
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 16.89,
+            "bbox": [
+              11,
+              11,
+              53,
+              50
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-work",
+      "label": "营生",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.16,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.95,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              4,
+              4,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.54,
+            "bbox": [
+              6,
+              6,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.16,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.95,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              4,
+              4,
+              44,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 25.54,
+            "bbox": [
+              6,
+              6,
+              58,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-explore",
+      "label": "探秘境",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.36,
+            "bbox": [
+              1,
+              3,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.94,
+            "bbox": [
+              2,
+              6,
+              30,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.5,
+            "bbox": [
+              3,
+              9,
+              45,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.99,
+            "bbox": [
+              4,
+              12,
+              60,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.36,
+            "bbox": [
+              1,
+              3,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.94,
+            "bbox": [
+              2,
+              6,
+              30,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.5,
+            "bbox": [
+              3,
+              9,
+              45,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.99,
+            "bbox": [
+              4,
+              12,
+              60,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "act-rest",
+      "label": "休养",
+      "category": "行动",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.38,
+            "bbox": [
+              2,
+              1,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              4,
+              3,
+              28,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.39,
+            "bbox": [
+              7,
+              4,
+              41,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              9,
+              6,
+              55,
+              54
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.38,
+            "bbox": [
+              2,
+              1,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              4,
+              3,
+              28,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.39,
+            "bbox": [
+              7,
+              4,
+              41,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              9,
+              6,
+              55,
+              54
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ledger-debt",
+      "label": "借出去的钱",
+      "category": "账本",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.5,
+            "bbox": [
+              2,
+              3,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.47,
+            "bbox": [
+              4,
+              6,
+              28,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.46,
+            "bbox": [
+              6,
+              9,
+              42,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.98,
+            "bbox": [
+              8,
+              12,
+              56,
+              52
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.5,
+            "bbox": [
+              2,
+              3,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.47,
+            "bbox": [
+              4,
+              6,
+              28,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.46,
+            "bbox": [
+              6,
+              9,
+              42,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.98,
+            "bbox": [
+              8,
+              12,
+              56,
+              52
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ledger-favor",
+      "label": "人情",
+      "category": "账本",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 46.88,
+            "bbox": [
+              2,
+              2,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.45,
+            "bbox": [
+              5,
+              5,
+              27,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.67,
+            "bbox": [
+              8,
+              7,
+              40,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.26,
+            "bbox": [
+              11,
+              10,
+              53,
+              54
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 46.88,
+            "bbox": [
+              2,
+              2,
+              14,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.45,
+            "bbox": [
+              5,
+              5,
+              27,
+              27
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.67,
+            "bbox": [
+              8,
+              7,
+              40,
+              41
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.26,
+            "bbox": [
+              11,
+              10,
+              53,
+              54
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ledger-grudge",
+      "label": "仇",
+      "category": "账本",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.59,
+            "bbox": [
+              2,
+              2,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.05,
+            "bbox": [
+              4,
+              5,
+              28,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.6,
+            "bbox": [
+              6,
+              7,
+              42,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.3,
+            "bbox": [
+              8,
+              10,
+              56,
+              52
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 33.59,
+            "bbox": [
+              2,
+              2,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 31.05,
+            "bbox": [
+              4,
+              5,
+              28,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.6,
+            "bbox": [
+              6,
+              7,
+              42,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.3,
+            "bbox": [
+              8,
+              10,
+              56,
+              52
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ledger-pact",
+      "label": "约",
+      "category": "账本",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 49.22,
+            "bbox": [
+              2,
+              1,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.8,
+            "bbox": [
+              5,
+              2,
+              27,
+              25
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 44.18,
+            "bbox": [
+              7,
+              3,
+              41,
+              38
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.36,
+            "bbox": [
+              10,
+              4,
+              54,
+              50
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 49.22,
+            "bbox": [
+              2,
+              1,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.8,
+            "bbox": [
+              5,
+              2,
+              27,
+              25
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 44.18,
+            "bbox": [
+              7,
+              3,
+              41,
+              38
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.36,
+            "bbox": [
+              10,
+              4,
+              54,
+              50
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "skill-dan",
+      "label": "丹道",
+      "category": "技能",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              3,
+              3,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.86,
+            "bbox": [
+              6,
+              6,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.47,
+            "bbox": [
+              9,
+              9,
+              39,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.71,
+            "bbox": [
+              12,
+              11,
+              52,
+              59
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              3,
+              3,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.86,
+            "bbox": [
+              6,
+              6,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.47,
+            "bbox": [
+              9,
+              9,
+              39,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.71,
+            "bbox": [
+              12,
+              11,
+              52,
+              59
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "skill-fu",
+      "label": "制符",
+      "category": "技能",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.84,
+            "bbox": [
+              4,
+              1,
+              12,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.57,
+            "bbox": [
+              9,
+              3,
+              23,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 36.11,
+            "bbox": [
+              13,
+              4,
+              35,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.18,
+            "bbox": [
+              18,
+              6,
+              46,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 39.84,
+            "bbox": [
+              4,
+              1,
+              12,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.57,
+            "bbox": [
+              9,
+              3,
+              23,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 36.11,
+            "bbox": [
+              13,
+              4,
+              35,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 34.18,
+            "bbox": [
+              18,
+              6,
+              46,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "skill-zhen",
+      "label": "阵法",
+      "category": "技能",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 60.94,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 57.81,
+            "bbox": [
+              3,
+              3,
+              29,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 59.9,
+            "bbox": [
+              4,
+              4,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 58.4,
+            "bbox": [
+              6,
+              6,
+              58,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 60.94,
+            "bbox": [
+              1,
+              1,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 57.81,
+            "bbox": [
+              3,
+              3,
+              29,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 59.9,
+            "bbox": [
+              4,
+              4,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 58.4,
+            "bbox": [
+              6,
+              6,
+              58,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "skill-sword",
+      "label": "剑意",
+      "category": "技能",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.56,
+            "bbox": [
+              1,
+              2,
+              29,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.35,
+            "bbox": [
+              2,
+              3,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.07,
+            "bbox": [
+              3,
+              4,
+              58,
+              59
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.69,
+            "bbox": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.56,
+            "bbox": [
+              1,
+              2,
+              29,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.35,
+            "bbox": [
+              2,
+              3,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.07,
+            "bbox": [
+              3,
+              4,
+              58,
+              59
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "res-lingshi",
+      "label": "灵石",
+      "category": "资源",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.41,
+            "bbox": [
+              3,
+              1,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.23,
+            "bbox": [
+              6,
+              2,
+              26,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.45,
+            "bbox": [
+              9,
+              4,
+              39,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.09,
+            "bbox": [
+              12,
+              5,
+              52,
+              55
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.41,
+            "bbox": [
+              3,
+              1,
+              13,
+              14
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.23,
+            "bbox": [
+              6,
+              2,
+              26,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.45,
+            "bbox": [
+              9,
+              4,
+              39,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.09,
+            "bbox": [
+              12,
+              5,
+              52,
+              55
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "res-herb",
+      "label": "草药",
+      "category": "资源",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.95,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.44,
+            "bbox": [
+              6,
+              2,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.09,
+            "bbox": [
+              9,
+              3,
+              39,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.92,
+            "bbox": [
+              12,
+              4,
+              52,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 26.95,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.44,
+            "bbox": [
+              6,
+              2,
+              26,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 23.09,
+            "bbox": [
+              9,
+              3,
+              39,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 21.92,
+            "bbox": [
+              12,
+              4,
+              52,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "res-tally",
+      "label": "信物",
+      "category": "资源",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 46.88,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.58,
+            "bbox": [
+              7,
+              3,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.06,
+            "bbox": [
+              10,
+              4,
+              38,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.65,
+            "bbox": [
+              14,
+              6,
+              50,
+              60
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 46.88,
+            "bbox": [
+              3,
+              1,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 42.58,
+            "bbox": [
+              7,
+              3,
+              25,
+              30
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 43.06,
+            "bbox": [
+              10,
+              4,
+              38,
+              45
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.65,
+            "bbox": [
+              14,
+              6,
+              50,
+              60
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "res-material",
+      "label": "材料",
+      "category": "资源",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.41,
+            "bbox": [
+              2,
+              3,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.5,
+            "bbox": [
+              5,
+              6,
+              27,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.07,
+            "bbox": [
+              8,
+              8,
+              40,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.82,
+            "bbox": [
+              11,
+              11,
+              53,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 41.41,
+            "bbox": [
+              2,
+              3,
+              14,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.5,
+            "bbox": [
+              5,
+              6,
+              27,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.07,
+            "bbox": [
+              8,
+              8,
+              40,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.82,
+            "bbox": [
+              11,
+              11,
+              53,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "res-scroll",
+      "label": "神功 / 残页",
+      "category": "资源",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.62,
+            "bbox": [
+              2,
+              3,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              5,
+              6,
+              27,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.15,
+            "bbox": [
+              7,
+              9,
+              41,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              10,
+              12,
+              54,
+              52
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.62,
+            "bbox": [
+              2,
+              3,
+              14,
+              13
+            ],
+            "touches_edge": false
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              5,
+              6,
+              27,
+              26
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 37.15,
+            "bbox": [
+              7,
+              9,
+              41,
+              39
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 35.94,
+            "bbox": [
+              10,
+              12,
+              54,
+              52
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "codex-beast",
+      "label": "百妖",
+      "category": "图鉴",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.03,
+            "bbox": [
+              3,
+              3,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.1,
+            "bbox": [
+              7,
+              6,
+              25,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.91,
+            "bbox": [
+              10,
+              9,
+              38,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              14,
+              12,
+              50,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 32.03,
+            "bbox": [
+              3,
+              3,
+              13,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 29.1,
+            "bbox": [
+              7,
+              6,
+              25,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.91,
+            "bbox": [
+              10,
+              9,
+              38,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.78,
+            "bbox": [
+              14,
+              12,
+              50,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "codex-mount",
+      "label": "坐骑",
+      "category": "图鉴",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 36.33,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.86,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.73,
+            "bbox": [
+              5,
+              4,
+              43,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.64,
+            "bbox": [
+              7,
+              6,
+              57,
+              56
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 36.33,
+            "bbox": [
+              1,
+              1,
+              15,
+              14
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 30.86,
+            "bbox": [
+              3,
+              3,
+              29,
+              28
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 28.73,
+            "bbox": [
+              5,
+              4,
+              43,
+              42
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 27.64,
+            "bbox": [
+              7,
+              6,
+              57,
+              56
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    },
+    {
+      "name": "codex-people",
+      "label": "众生",
+      "category": "图鉴",
+      "sizes": {
+        "dark": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 47.27,
+            "bbox": [
+              2,
+              2,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.92,
+            "bbox": [
+              4,
+              5,
+              29,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.15,
+            "bbox": [
+              6,
+              7,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.72,
+            "bbox": [
+              8,
+              10,
+              58,
+              58
+            ],
+            "touches_edge": false
+          }
+        },
+        "hc": {
+          "16": {
+            "mode": "RGBA",
+            "wh": [
+              16,
+              16
+            ],
+            "transparent_corner": true,
+            "ink_pct": 47.27,
+            "bbox": [
+              2,
+              2,
+              15,
+              15
+            ],
+            "touches_edge": true
+          },
+          "32": {
+            "mode": "RGBA",
+            "wh": [
+              32,
+              32
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.92,
+            "bbox": [
+              4,
+              5,
+              29,
+              29
+            ],
+            "touches_edge": false
+          },
+          "48": {
+            "mode": "RGBA",
+            "wh": [
+              48,
+              48
+            ],
+            "transparent_corner": true,
+            "ink_pct": 40.15,
+            "bbox": [
+              6,
+              7,
+              44,
+              44
+            ],
+            "touches_edge": false
+          },
+          "64": {
+            "mode": "RGBA",
+            "wh": [
+              64,
+              64
+            ],
+            "transparent_corner": true,
+            "ink_pct": 38.72,
+            "bbox": [
+              8,
+              10,
+              58,
+              58
+            ],
+            "touches_edge": false
+          }
+        }
+      }
+    }
+  ],
+  "similarity_32px": {
+    "metric": "RGBA mean absolute difference at 32px (0..255); review pairs <= 18",
+    "review_pairs": [],
+    "closest_pairs": [
+      {
+        "a": "ledger-pact",
+        "b": "res-scroll",
+        "pixel_mad_32": 20.58,
+        "alpha_iou_32": 0.829
+      },
+      {
+        "a": "res-lingshi",
+        "b": "res-tally",
+        "pixel_mad_32": 21.14,
+        "alpha_iou_32": 0.818
+      },
+      {
+        "a": "ledger-favor",
+        "b": "res-lingshi",
+        "pixel_mad_32": 21.19,
+        "alpha_iou_32": 0.837
+      },
+      {
+        "a": "act-seclude",
+        "b": "skill-dan",
+        "pixel_mad_32": 21.62,
+        "alpha_iou_32": 0.705
+      },
+      {
+        "a": "skill-fu",
+        "b": "res-tally",
+        "pixel_mad_32": 23.22,
+        "alpha_iou_32": 0.811
+      },
+      {
+        "a": "skill-dan",
+        "b": "res-material",
+        "pixel_mad_32": 23.26,
+        "alpha_iou_32": 0.734
+      },
+      {
+        "a": "fate-shoucai",
+        "b": "res-tally",
+        "pixel_mad_32": 23.5,
+        "alpha_iou_32": 0.79
+      },
+      {
+        "a": "ledger-favor",
+        "b": "res-tally",
+        "pixel_mad_32": 23.58,
+        "alpha_iou_32": 0.825
+      }
+    ]
+  }
+}
