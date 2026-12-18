@@ -1,0 +1,6 @@
+# force push 扫描
+# 扫描范围：38 分支变更文本/SVG blob 789 个 + 39 份报告；模式 git push ... (--force|force-with-lease| -f ) / 强制推送。
+changed_blobs_scanned=789 hits=0
+reports_scanned=39 hits=0
+branch_history_check: 38/38 分支为线性提交（feat/证据 + 可选 docs 回填），未见重写/强制覆盖迹象；报告均声明未 force。
+结论：未发现 force 证据；远端现有 refs 与本地 origin/* 完全一致（ls-remote 38/38）。

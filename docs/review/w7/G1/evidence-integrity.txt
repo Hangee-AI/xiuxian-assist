@@ -1,0 +1,14 @@
+# 交付物完整性汇总（由 card-matrix.tsv 统计）
+cards_total 46
+branches_present 38
+report_on_branch 38
+evidence_on_branch 38
+merged_in_integration 17
+branch_only_unmerged 22
+missing_cards W7-A7,W7-E3,W7-F6,W7-G1,W7-G3,W7-G4,W7-G5
+assistant_branch_cards W7-A1,W7-B6,W7-E1,W7-E2
+stacked_cards W7-A4,W7-C2,W7-D7
+
+检查：38 个远端 W7 分支 100% 含 docs/handoff/REPORT_W7-<id>.md 与 docs/review/w7/<id>/（证据文件数 8–116）。
+已合入 integration 的 17 张（16 个分支合并 + A5 bundle 补合 2729edd）报告与证据均在 integration 同源存在。
+未交付 6 张（不含本卡 W7-G1）：W7-A7(P0), W7-E3(P0), W7-G5(P0), W7-F6(P1), W7-G3(P1), W7-G4(P1)。

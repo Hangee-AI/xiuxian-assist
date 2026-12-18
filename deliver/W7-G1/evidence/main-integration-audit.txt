@@ -1,0 +1,52 @@
+=== refs ===
+$ git rev-parse origin/lingxu/integration origin/main b348172
+b00c2f2ad20a457cfb8b04ab4b866f9c2c46b845
+60b7e3abd7e160971e56ede01dc412d49b8c5a16
+b3481726310f27e6ca13061634a942356891c92e
+EXIT=0
+
+=== integration first-parent non-merge commits after 2d1fa4f (expect lead-only) ===
+$ git log --first-parent --no-merges --format='%h %ad %an %s' --date=short 2d1fa4f..origin/lingxu/integration
+b00c2f2 2026-12-19 trae-solo-agent docs(LX-INT24-A5): 补合报告、冲突解法、门禁与 A5 实机回归证据
+d769fbb 2026-12-19 trae-solo-agent docs(LX-INT23): 合流报告、冲突解法、门禁与可玩包记录
+fc6abfb 2026-12-19 trae-solo-agent test(LX-INT23): 适配合流后标题页八项副菜单与 W7-A1 序章跳过
+9bf325b 2026-12-19 trae-solo-agent fix(LX-INT23): 补登 W7-B4 404 个图标入 L-02 台账（651 条 / 100% 一致）
+EXIT=0
+
+=== main commits after b348172 ===
+$ git log --format='%h %ad %an %s' --date=short b348172..origin/main
+60b7e3a 2026-12-18 codebuddy docs(handoff): 恢复 1.0-rc/第七轮 LEAD_NOTES 条目 + R-18-08 口径签字
+1dc7b0d 2026-12-18 codebuddy docs(handoff): 合入 LX-19..22 文档（W6 报告/发布日套件/L-02/商店物料；raw 回放）
+2260963 2026-12-18 codebuddy docs(handoff): 1.0-rc 上线回执 + 合入 LX-19..22 docs（W6 收口/发布日套件/1.0-rc）
+84c2915 2026-12-18 codebuddy chore(release): 版本 1.0.0-rc.1（1.0-rc 候选上线）
+7d3f583 2026-12-18 codebuddy chore(release): 1.0-rc — 合入 LX-19..22（W6 收口：W6-17 P0 修复、门禁/发布日套件、1.0-rc 包）
+EXIT=0
+
+=== W7 reports/evidence on main (expect empty) ===
+$ git ls-tree -r --name-only origin/main -- docs/handoff/REPORT_W7-* docs/review/w7
+EXIT=0
+
+=== any W7 branch ancestor of main? (expect all rc=1) ===
+checked=38 ancestors_of_main=0
+EXIT=0
+
+=== integration first-parent merges after 2d1fa4f ===
+$ git log --first-parent --merges --format='%h %s' 2d1fa4f..origin/lingxu/integration
+2729edd Merge deliver/W7-A5: 水墨过场 7 处（冲突两侧保留）
+afcc227 Merge remote-tracking branch 'origin/deliver/W7-F4' into lingxu/integration
+b990353 Merge remote-tracking branch 'origin/assistant/W7-E1' into lingxu/integration
+5c3f50f Merge remote-tracking branch 'origin/deliver/W7-D5' into lingxu/integration
+aeb9419 Merge remote-tracking branch 'origin/deliver/W7-D3' into lingxu/integration
+d5d3b6e Merge remote-tracking branch 'origin/deliver/W7-D1' into lingxu/integration
+69ae461 Merge remote-tracking branch 'origin/deliver/W7-C3' into lingxu/integration
+5bf9753 Merge remote-tracking branch 'origin/deliver/W7-C2' into lingxu/integration
+81a12a0 Merge remote-tracking branch 'origin/deliver/W7-C1' into lingxu/integration
+412c8a9 Merge remote-tracking branch 'origin/deliver/W7-B4' into lingxu/integration
+855c79c Merge remote-tracking branch 'origin/deliver/W7-B3' into lingxu/integration
+e46eb71 Merge remote-tracking branch 'origin/deliver/W7-B2' into lingxu/integration
+96be130 Merge remote-tracking branch 'origin/deliver/W7-B1' into lingxu/integration
+177c6b0 Merge remote-tracking branch 'origin/deliver/W7-A4' into lingxu/integration
+b156053 Merge remote-tracking branch 'origin/deliver/W7-A3' into lingxu/integration
+f21a5c6 Merge remote-tracking branch 'origin/deliver/W7-A2' into lingxu/integration
+a826d40 Merge remote-tracking branch 'origin/assistant/W7-A1' into lingxu/integration
+EXIT=0

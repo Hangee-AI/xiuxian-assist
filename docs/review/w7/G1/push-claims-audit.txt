@@ -1,0 +1,14 @@
+# 「已推」hash / 回执核对（原始输出）
+# 方法：提取报告中 7–40 位 hex token；git rev-parse --verify <h>^{commit} 解析；
+#       校验是否为本分支 tip/祖先，或基线/合入/其它交付分支/外部记录引用。
+
+own_or_local_commit_hashes_checked=49 (full40=28, short=21) problems=0
+other_branch_or_base_tip_refs=113 (非本分支回执，仅交叉引用)
+
+ls-remote_vs_local_origin_tip_check: branches=38 mismatches=0
+
+报告回执缺失（无 ls-remote hash/推送回执）：W7-A2, W7-B2, W7-B3, W7-B4, W7-B5, W7-B6, W7-C1, W7-C2, W7-F1。
+仅有短 hash、无 ls-remote 原始输出：W7-C3, W7-C4, W7-C5。
+W7-D5 报告指向 deliver/W7-D5/HANDOFF.txt，内含 ls-remote 验证（534e62d 一致）。
+W7-A5 无远端分支，报告未声称已 push；交付为 bundle，后由 INT24 补合 2729edd。
+结论：未发现「声称已推但远端无分支/远端 hash 不符」；未发现报告引用不存在的 W7 分支 commit（外部 sha1/本地 bare 演练 commit 已单列）。
