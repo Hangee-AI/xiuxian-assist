@@ -1,0 +1,25 @@
+{
+  "command": "for seed in 1 2 3 4 5 100 999: node scripts/sim-endings.mjs --runs=40 --seed=<seed>",
+  "seeds": [1, 2, 3, 4, 5, 100, 999],
+  "runs_per_seed": 40,
+  "runs_total": 280,
+  "counts": {
+    "stele": 32,
+    "bound": 27,
+    "thunder": 45,
+    "return": 24,
+    "push": 23,
+    "back": 27,
+    "well": 22,
+    "lamp": 24,
+    "none_none": 21,
+    "heir": 21,
+    "nameless": 14,
+    "out": 0,
+    "demon": 0
+  },
+  "kinds_present": 10,
+  "kinds_expected": 12,
+  "missing": ["out", "demon"],
+  "result": "FAIL_NOT_12_OF_12"
+}

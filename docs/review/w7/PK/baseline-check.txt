@@ -1,0 +1,23 @@
+W7-PK baseline check · 2026-12-19 04:34 +0800
+
+$ git ls-remote origin refs/heads/lingxu/integration
+19335383fdb61366472671c855639a2c9023ece4	refs/heads/lingxu/integration
+
+$ git log -1 --format='%H %ci %s' origin/lingxu/integration
+19335383fdb61366472671c855639a2c9023ece4 2026-12-19 03:45:36 +0800 docs(LX-INT25): 回填 push 回执与远端 ls-remote
+
+$ git show origin/lingxu/integration:package.json | grep -m1 '"version"'
+  "version": "0.4.0",
+
+$ git merge-base --is-ancestor origin/deliver/W7-V1 origin/lingxu/integration; echo $?
+1
+
+$ git merge-base --is-ancestor origin/deliver/W7-K1 origin/lingxu/integration; echo $?
+1
+
+$ for s in 1 2 3 4 5 100 999; do node scripts/sim-endings.mjs --runs=40 --seed=$s --json=...; done  # 7 seed × 40 = 280 世
+TOTAL 280 {'stele': 32, 'bound': 27, 'thunder': 45, 'return': 24, 'push': 23, 'back': 27, 'well': 22, 'lamp': 24, 'none_none': 21, 'heir': 21, 'nameless': 14}
+kinds 10 /12  missing=['out', 'demon']  none_none=21
+（与 docs/handoff/REPORT_INT25.md §2.2 记录一致；详见 docs/review/w7/PK/sim-endings-280.json）
+
+判定：基线未到 LX-INT26（package.json 非 1.0.0-rc.1，W7-V1/W7-K1 未合入，sim-endings 280 世非 12/12），按指令停手。

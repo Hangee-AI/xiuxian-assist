@@ -1,0 +1,30 @@
+{
+  "task": "W7-PK",
+  "checked_at": "2026-12-19T04:34:00+08:00",
+  "repo": "Hangee-AI/xiuxian-assist",
+  "target_branch": "lingxu/integration",
+  "expected": {
+    "int26_commit": true,
+    "package_version": "1.0.0-rc.1",
+    "sim_endings_280_worlds": "12/12"
+  },
+  "actual": {
+    "remote_head": "19335383fdb61366472671c855639a2c9023ece4",
+    "remote_head_subject": "docs(LX-INT25): 回填 push 回执与远端 ls-remote",
+    "remote_head_time": "2026-12-19 03:45:36 +0800",
+    "package_version": "0.4.0",
+    "deliver_w7_v1_merged": false,
+    "deliver_w7_k1_merged": false,
+    "sim_endings_280_worlds": "10/12（缺 out、demon；本次复跑 7 seed × 40 与 REPORT_INT25 一致）",
+    "report_int25_path": "docs/handoff/REPORT_INT25.md",
+    "sim_endings_evidence": "docs/review/w7/PK/sim-endings-280.json"
+  },
+  "result": "BLOCKED_BASELINE_NOT_READY",
+  "actions": {
+    "playable_zip_rebuilt": false,
+    "p21_updated": false,
+    "offline_smoke_run": false,
+    "build_scripts_run": false,
+    "integration_or_main_pushed": false
+  }
+}
