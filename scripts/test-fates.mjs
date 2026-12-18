@@ -569,6 +569,16 @@ function lifeRun(fateId, seed) {
       const c = life.drawEvent(st, 'map');
       if (!c) continue;
       ids.push(c.id);
+      // 必答卡（出身/立愿/择路/命里人）不选就会年年返回同一张，把命格权重抽卡全挡住。
+      // 整世模拟要按真实玩法先把必答卡答掉，才走得到后面的命格权重事件池；
+      // 两个命格用同一个选项，差异只来自命格本身的权重与机制。
+      if (c.originPick || c.wayPick || c.id === 'goal_pick' || c.id === 'fate_pick') {
+        if (Array.isArray(c.opts) && c.opts.length) {
+          life.applyOption(st, c.opts[0], c);
+          choices += 1;
+        }
+        continue;
+      }
       const fo = life.fates.fateOptionFor(st, c);
       if (fo && !l.seen[`fate_used_${c.id}`]) {
         l.seen[`fate_used_${c.id}`] = 1;
@@ -591,8 +601,12 @@ for (const id of life.FATE_ORDER) {
 ok('Ⅻ-1 14 个命格各开一世（60 岁）均无异常、数值有限、有事件', allOk, detail.join(' '));
 const runJg = lifeRun('jiangu', 8801);
 const runYr = lifeRun('yaoren', 8801);
+const diffAt = runJg.ids.findIndex((id, i) => id !== runYr.ids[i]);
+const diffText = diffAt >= 0
+  ? `首个差异 @${diffAt + 1}：剑骨=${runJg.ids[diffAt] || '—'} / 药人=${runYr.ids[diffAt] || '—'}`
+  : `长度不同：${runJg.ids.length} vs ${runYr.ids.length}`;
 ok('Ⅻ-2 同种子下不同命格撞见的事件序列不同', runJg.ids.join(',') !== runYr.ids.join(','),
-  `前 6 张：剑骨=${runJg.ids.slice(0, 6).join('>')} / 药人=${runYr.ids.slice(0, 6).join('>')}`);
+  `${diffText} · 前 6 张：剑骨=${runJg.ids.slice(0, 6).join('>')} / 药人=${runYr.ids.slice(0, 6).join('>')}`);
 
 /* ============================ 收尾 ============================ */
 console.log(`\n===== ${passN} PASS / ${failN} FAIL =====`);
