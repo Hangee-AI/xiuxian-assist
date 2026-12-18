@@ -148,6 +148,7 @@ python3 docs/review/w7/C4/tools/test-c4.py
 
 ## 8. 交付与推送状态
 
-- 本地交付分支：`deliver/W7-C4`（基于 `lingxu/integration @ d769fbb`）。
+- 本地交付分支：`deliver/W7-C4`（基于 `lingxu/integration @ d769fbb`）；提交 `3c9c0c3`。
 - 交付清单：`deliver/W7-C4/`（本报告副本、`manifest.txt`、`c4-report.json`、`test-c4.py`、`SHA256SUMS.txt`）。
-- 推送状态：待回填。
+- 推送状态：**已推送成功** `refs/heads/deliver/W7-C4` → `https://github.com/Hangee-AI/xiuxian-assist.git`（`* [new branch] HEAD -> deliver/W7-C4`，exit 0）；未 push `integration` / `main`；未 force；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`），用后已删除脚本，未写入任何文件/报告/`.git/config`/日志。
+- 远端交付分支：`origin/deliver/W7-C4` @ `3c9c0c3`（本报告回填提交后为新的 `deliver/W7-C4` HEAD；未 force）。
