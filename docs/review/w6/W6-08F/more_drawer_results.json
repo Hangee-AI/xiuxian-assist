@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-18 10:41:03",
+  "viewport": "390x844",
+  "paths": [
+    {
+      "btn": "btn-codex",
+      "label": "图鉴",
+      "drawer_open": {
+        "hudZ": "6",
+        "guideCtaPointer": "",
+        "guideVisible": true
+      },
+      "panel_opened": true,
+      "panel_head": "百册 · 跨世图鉴|第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列|这是第 1 世。人、妖、方子、结局——见过一次就",
+      "screenshot": "shots/390_more_01-codex.jpg",
+      "after_close": {
+        "visible": true,
+        "same_step": false,
+        "same_text": false,
+        "step": "新手指引 · 丹道",
+        "ctaPointer": "",
+        "count": 1
+      },
+      "ok": true
+    },
+    {
+      "btn": "btn-achievements",
+      "label": "成就",
+      "drawer_open": {
+        "hudZ": "6",
+        "guideCtaPointer": "none",
+        "guideVisible": true
+      },
+      "panel_opened": true,
+      "panel_head": "成就|已达成 3 / 60 · 本机记录 · 换世不丢|跨世：第 1 世 · 见过 0 种收场 · 寿终 0 次 · 累计 0 年|只记在本机，不上传，也不改这",
+      "screenshot": "shots/390_more_02-achievements.jpg",
+      "after_close": {
+        "visible": true,
+        "same_step": false,
+        "same_text": false,
+        "step": "新手指引 · 人情 · 送礼",
+        "ctaPointer": "",
+        "count": 1
+      },
+      "ok": true
+    },
+    {
+      "btn": "btn-archive",
+      "label": "命簿",
+      "drawer_open": {
+        "hudZ": "6",
+        "guideCtaPointer": "none",
+        "guideVisible": true
+      },
+      "panel_opened": true,
+      "panel_head": "命簿 · 第 18 年|命簿|设置|命簿 · 十八岁|这一世，还欠着什么|练气 · 余寿 66 年 · 已录 8 行|最近要到期|眼下没有催着要还的账|还悬着的",
+      "screenshot": "shots/390_more_03-archive.jpg",
+      "after_close": {
+        "visible": true,
+        "same_step": false,
+        "same_text": false,
+        "step": "新手指引 · 云游",
+        "ctaPointer": "",
+        "count": 1
+      },
+      "ok": true
+    }
+  ],
+  "guide_rhythm": {
+    "before": {
+      "exists": true,
+      "hidden": false,
+      "display": "block",
+      "text": "入门 2/7 · 下一步 立下这一世的愿 — 十八岁那年，在结丹 / 报仇 / 护山 / 寻人里选一项 看入门",
+      "step": "入门 2/7 · 下一步",
+      "cta": "看入门",
+      "ctaPointer": "auto",
+      "hudZ": "6",
+      "moreHidden": true,
+      "count": 1
+    },
+    "guide_local": "{\"v\":2,\"skipped\":false,\"done\":false,\"seen\":false,\"step\":\"goal\",\"at\":1797561672100}",
+    "before_drawer": {
+      "exists": true,
+      "hidden": false,
+      "display": "block",
+      "text": "入门 2/7 · 下一步 立下这一世的愿 — 十八岁那年，在结丹 / 报仇 / 护山 / 寻人里选一项 看入门",
+      "step": "入门 2/7 · 下一步",
+      "cta": "看入门",
+      "ctaPointer": "auto",
+      "hudZ": "6",
+      "moreHidden": true,
+      "count": 1
+    },
+    "drawer_open": {
+      "hudZ": "6",
+      "ctaPointer": "none",
+      "guideExists": true
+    },
+    "drawer_closed": {
+      "hudZ": "6",
+      "ctaPointer": "auto",
+      "visible": true,
+      "step": "入门 2/7 · 下一步",
+      "text": "入门 2/7 · 下一步 立下这一世的愿 — 十八岁那年，在结丹 / 报仇 / 护山 / 寻人里选一项 看入门",
+      "count": 1
+    },
+    "guide_local_unchanged": true,
+    "ok": true
+  },
+  "elapsed_s": 26.6,
+  "ok": true
+}

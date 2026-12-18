@@ -1,0 +1,6099 @@
+{
+  "generated_at": "2026-12-18 10:50:32",
+  "base": "http://127.0.0.1:8765",
+  "elapsed_s": 539.0,
+  "total": 145,
+  "pass": 145,
+  "fail": 0,
+  "cases": [
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "version=v0.4.0 · 存档只留本机",
+      "screenshot": "shots/1440_01-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "未选性别时按钮禁用，选定后可用；名字上限 6 字",
+      "screenshot": "shots/1440_02-first-run.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "disabled_before_gender": true
+      }
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "开局命格三选一浮层；含推荐标记与「先不选」",
+      "screenshot": "shots/1440_03-fate.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "首局第一卡为出身卡，选项带结果预览",
+      "screenshot": "shots/1440_04-first-card.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card_result",
+      "title": "首卡结算",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选择后落章、出现「继续」",
+      "screenshot": "shots/1440_05-first-card-result.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_run_next",
+      "title": "第一笔已落",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "单一下一步：去广场测灵根",
+      "screenshot": "shots/1440_06-first-run-next.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit_before",
+      "title": "测灵根入口",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "广场测灵石面板出现「按手于石上」",
+      "screenshot": "shots/1440_07-spirit-before.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit",
+      "title": "测灵根结果",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "灵根卡（五行/纯度/本命法器）渲染",
+      "screenshot": "shots/1440_08-spirit-after.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "map_hour",
+      "title": "舆图 / 首小时引导",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "底栏六行动可见；首小时引导节点存在=True",
+      "screenshot": "shots/1440_09-map.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "hour_guide": true
+      }
+    },
+    {
+      "case": "ledger",
+      "title": "因果账",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "HUD「因果」面板可开；含空账提示/操作说明",
+      "screenshot": "shots/1440_10-ledger.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bio",
+      "title": "人物面板",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "人物页（属性/灵根/账页）与页签",
+      "screenshot": "shots/1440_11-bio.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "people_rail",
+      "title": "人物栏",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "初始可见=True；开合按钮可用；内容=人物|尚无同行|眼下没人等你|近 事|山门 · 未定|下一回 · 承平 · 明年|甲子潮汐|还有 2 年|宗门大比|还有 5 年|第一章 · 山门|大比 / 手",
+      "screenshot": "shots/1440_12-people-rail.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_seclude",
+      "title": "六行动 · 静修",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "seclude；选项=3；第 17 年 · 年度行动 · 道行 · 闭关|十七岁|静修|关起门来，把这一年坐成道行。|耗 1 年 · 得：道行 / 悟 / 残章 · 险：抄岔折悟；不伤身、不致死|一|闭关打坐|耗 1 年 · 悟 +1 · 6% 得残章|选它|二|抄",
+      "screenshot": "shots/1440_13-action-seclude.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_travel",
+      "title": "六行动 · 游历",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "travel；选项=3；第 17 年 · 年度行动 · 事件 · 机缘 · 见闻|十七岁|游历|走出山门，路上自有机缘。|耗 1 年 · 得：灵石 / 材料 / 见闻 / 路上事件 · 险：路活少给；不伤身、不致死|推荐：头一年先出门走走，见闻和机缘都在路上。|一",
+      "screenshot": "shots/1440_13-action-travel.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_visit",
+      "title": "六行动 · 访友",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "visit；选项=3；第 17 年 · 年度行动 · 人物 · 心事 · 好感|十七岁|访友|山门里的人都认得你，走一趟，关系就近一点。|耗 1 年 · 得：亲疏 / 心事推进 / 同伴默契 · 险：无人可访时只带回一点小东西|一|去访一个人|耗 1 年 · 亲",
+      "screenshot": "shots/1440_13-action-visit.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_work",
+      "title": "六行动 · 营生",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "work；选项=3；第 17 年 · 年度行动 · 灵石 · 材料 · 丹符|十七岁|营生|替宗门做事、接些差事，换灵石与材料。|耗 1 年 · 得：灵石 / 道行 / 材料 / 丹符换钱 · 险：守夜出事空手再折一年；跑腿封顶只算空忙|一|替宗门跑腿|耗 1",
+      "screenshot": "shots/1440_13-action-work.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_explore",
+      "title": "六行动 · 探秘境",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "explore；选项=3；第 17 年 · 年度行动 · 后山 · 剑冢 · 后山秘境|十七岁|探秘境|险处才有真东西：后山采药、剑冢练剑、秘境探门。|耗 1 年 · 得：药材 / 剑意 / 秘境机缘 · 险：后山遇袭受伤折寿；剑冢练剑会磨伤|一|后山采药|耗 1 ",
+      "screenshot": "shots/1440_13-action-explore.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_rest",
+      "title": "六行动 · 休养",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "rest；选项=3；第 17 年 · 年度行动 · 气血 · 旧伤 · 寿元|十七岁|休养|这一年什么也不争，把身子和心养回来。|耗 1 年 · 得：气血 / 养好旧伤 / 悟 / 寿元上限（服丹） · 险：无伤身之险；只是少了一年|一|睡一年|耗 1 年 ·",
+      "screenshot": "shots/1440_13-action-rest.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_settle",
+      "title": "六行动 · 静修结算",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "年度行动推进年份 17->18",
+      "screenshot": "shots/1440_13-action-settle.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/npc/b_09.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy",
+      "title": "丹道",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "舆图热点「炼丹房」进入炼丹房；spotted=True；面板含丹道页签",
+      "screenshot": "shots/1440_14-alchemy.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561722853"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561722853"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561722853"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_recipe",
+      "title": "丹道 · 选方",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选方后出现投料/火候/开炉按钮",
+      "screenshot": "shots/1440_14-alchemy-recipe.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_craft",
+      "title": "丹道 · 开炉",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "实际开炉一次；面板=炼丹房 · 丹道|选方 · 投料 · 看火候 · 成丹或炸炉|成|开炉成了 · 疗伤丹|文火 · 成算 94% · 耗 1 年|丹|疗伤丹|下品|×1|丹成，色褐。你捏开一点，药香是草根晒透了的味道。|可用：随时可用 ·",
+      "screenshot": "shots/1440_14-alchemy-craft.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "codex",
+      "title": "图鉴",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "更多 → 图鉴面板；含十二结局与命格分组",
+      "screenshot": "shots/1440_15-codex.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "heartq",
+      "title": "心魔三问 · 大限前",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限前心魔三问可跳过",
+      "screenshot": "shots/1440_16-heartq.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "ending",
+      "title": "结局 / 大限",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限页渲染：寿尽 · 坐化|灯还亮着，油只剩一夜。|大限|第 84 年 · 练气 · 享年 84|终|第 84 年。腊月。你死在山上，没有渡劫。|故事停在第四幕。台上，你终究没有上去。|你今年八十四岁，道行未成，还没有择路，手里没有剑，账上还没人记恨你。|命格 · 福缘深厚：福星照命 / 福多则累|没走的那条路|若你从铺子里来，你会把每一笔恩情都记成账，到死都在对。|这一世走过的岔口|· 山门口，你跪了一年，",
+      "screenshot": "shots/1440_17-ending.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "version=v0.4.0 · 存档只留本机",
+      "screenshot": "shots/768_01-title.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "未选性别时按钮禁用，选定后可用；名字上限 6 字",
+      "screenshot": "shots/768_02-first-run.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "disabled_before_gender": true
+      }
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "开局命格三选一浮层；含推荐标记与「先不选」",
+      "screenshot": "shots/768_03-fate.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "首局第一卡为出身卡，选项带结果预览",
+      "screenshot": "shots/768_04-first-card.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card_result",
+      "title": "首卡结算",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选择后落章、出现「继续」",
+      "screenshot": "shots/768_05-first-card-result.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_run_next",
+      "title": "第一笔已落",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "单一下一步：去广场测灵根",
+      "screenshot": "shots/768_06-first-run-next.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit_before",
+      "title": "测灵根入口",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "广场测灵石面板出现「按手于石上」",
+      "screenshot": "shots/768_07-spirit-before.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit",
+      "title": "测灵根结果",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "灵根卡（五行/纯度/本命法器）渲染",
+      "screenshot": "shots/768_08-spirit-after.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "map_hour",
+      "title": "舆图 / 首小时引导",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "底栏六行动可见；首小时引导节点存在=True",
+      "screenshot": "shots/768_09-map.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "hour_guide": true
+      }
+    },
+    {
+      "case": "ledger",
+      "title": "因果账",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "HUD「因果」面板可开；含空账提示/操作说明",
+      "screenshot": "shots/768_10-ledger.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bio",
+      "title": "人物面板",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "人物页（属性/灵根/账页）与页签",
+      "screenshot": "shots/768_11-bio.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "people_rail",
+      "title": "人物栏",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "初始可见=True；开合按钮可用；内容=人物|尚无同行|眼下没人等你|近 事|山门 · 未定|下一回 · 承平 · 明年|甲子潮汐|还有 4 年|宗门大比|还有 5 年|第一章 · 山门|大比 / 手",
+      "screenshot": "shots/768_12-people-rail.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_seclude",
+      "title": "六行动 · 静修",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "seclude；选项=3；第 17 年 · 年度行动 · 道行 · 闭关|十七岁|静修|关起门来，把这一年坐成道行。|耗 1 年 · 得：道行 / 悟 / 残章 · 险：抄岔折悟；不伤身、不致死|一|闭关打坐|耗 1 年 · 悟 +1 · 6% 得残章|选它|二|抄",
+      "screenshot": "shots/768_13-action-seclude.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_travel",
+      "title": "六行动 · 游历",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "travel；选项=3；第 17 年 · 年度行动 · 事件 · 机缘 · 见闻|十七岁|游历|走出山门，路上自有机缘。|耗 1 年 · 得：灵石 / 材料 / 见闻 / 路上事件 · 险：路活少给；不伤身、不致死|推荐：头一年先出门走走，见闻和机缘都在路上。|一",
+      "screenshot": "shots/768_13-action-travel.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_visit",
+      "title": "六行动 · 访友",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "visit；选项=3；第 17 年 · 年度行动 · 人物 · 心事 · 好感|十七岁|访友|山门里的人都认得你，走一趟，关系就近一点。|耗 1 年 · 得：亲疏 / 心事推进 / 同伴默契 · 险：无人可访时只带回一点小东西|一|去访一个人|耗 1 年 · 亲",
+      "screenshot": "shots/768_13-action-visit.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_work",
+      "title": "六行动 · 营生",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "work；选项=3；第 17 年 · 年度行动 · 灵石 · 材料 · 丹符|十七岁|营生|替宗门做事、接些差事，换灵石与材料。|耗 1 年 · 得：灵石 / 道行 / 材料 / 丹符换钱 · 险：守夜出事空手再折一年；跑腿封顶只算空忙|一|替宗门跑腿|耗 1",
+      "screenshot": "shots/768_13-action-work.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_explore",
+      "title": "六行动 · 探秘境",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "explore；选项=3；第 17 年 · 年度行动 · 后山 · 剑冢 · 后山秘境|十七岁|探秘境|险处才有真东西：后山采药、剑冢练剑、秘境探门。|耗 1 年 · 得：药材 / 剑意 / 秘境机缘 · 险：后山遇袭受伤折寿；剑冢练剑会磨伤|一|后山采药|耗 1 ",
+      "screenshot": "shots/768_13-action-explore.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_rest",
+      "title": "六行动 · 休养",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "rest；选项=3；第 17 年 · 年度行动 · 气血 · 旧伤 · 寿元|十七岁|休养|这一年什么也不争，把身子和心养回来。|耗 1 年 · 得：气血 / 养好旧伤 / 悟 / 寿元上限（服丹） · 险：无伤身之险；只是少了一年|一|睡一年|耗 1 年 ·",
+      "screenshot": "shots/768_13-action-rest.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_settle",
+      "title": "六行动 · 静修结算",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "年度行动推进年份 17->18",
+      "screenshot": "shots/768_13-action-settle.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy",
+      "title": "丹道",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "舆图热点「炼丹房」进入炼丹房；spotted=True；面板含丹道页签",
+      "screenshot": "shots/768_14-alchemy.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561759236"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561759236"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561759236"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_recipe",
+      "title": "丹道 · 选方",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选方后出现投料/火候/开炉按钮",
+      "screenshot": "shots/768_14-alchemy-recipe.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_craft",
+      "title": "丹道 · 开炉",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "实际开炉一次；面板=炼丹房 · 丹道|选方 · 投料 · 看火候 · 成丹或炸炉|成|开炉成了 · 疗伤丹|文火 · 成算 94% · 耗 1 年|丹|疗伤丹|下品|×1|丹成，色褐。你捏开一点，药香是草根晒透了的味道。|可用：随时可用 ·",
+      "screenshot": "shots/768_14-alchemy-craft.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "codex",
+      "title": "图鉴",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "更多 → 图鉴面板；含十二结局与命格分组",
+      "screenshot": "shots/768_15-codex.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "heartq",
+      "title": "心魔三问 · 大限前",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限前心魔三问可跳过",
+      "screenshot": "shots/768_16-heartq.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "ending",
+      "title": "结局 / 大限",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限页渲染：寿尽 · 坐化|灯还亮着，油只剩一夜。|大限|第 84 年 · 练气 · 享年 84|终|第 84 年。腊月。你死在山上，没有渡劫。|故事停在第四幕。台上，你终究没有上去。|你今年八十四岁，道行未成，还没有择路，手里没有剑，账上还没人记恨你。|命格 · 福缘深厚：福星照命 / 福多则累|没走的那条路|若你从铺子里来，你会把每一笔恩情都记成账，到死都在对。|这一世走过的岔口|· 山门口，你跪了一年，",
+      "screenshot": "shots/768_17-ending.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "version=v0.4.0 · 存档只留本机",
+      "screenshot": "shots/390_01-title.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "未选性别时按钮禁用，选定后可用；名字上限 6 字",
+      "screenshot": "shots/390_02-first-run.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "disabled_before_gender": true
+      }
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "开局命格三选一浮层；含推荐标记与「先不选」",
+      "screenshot": "shots/390_03-fate.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "首局第一卡为出身卡，选项带结果预览",
+      "screenshot": "shots/390_04-first-card.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card_result",
+      "title": "首卡结算",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选择后落章、出现「继续」",
+      "screenshot": "shots/390_05-first-card-result.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_run_next",
+      "title": "第一笔已落",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "单一下一步：去广场测灵根",
+      "screenshot": "shots/390_06-first-run-next.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit_before",
+      "title": "测灵根入口",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "广场测灵石面板出现「按手于石上」",
+      "screenshot": "shots/390_07-spirit-before.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "spirit",
+      "title": "测灵根结果",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "灵根卡（五行/纯度/本命法器）渲染",
+      "screenshot": "shots/390_08-spirit-after.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "map_hour",
+      "title": "舆图 / 首小时引导",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "底栏六行动可见；首小时引导节点存在=True",
+      "screenshot": "shots/390_09-map.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/cg/s01_gate.jpg?v=14"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "hour_guide": true
+      }
+    },
+    {
+      "case": "ledger",
+      "title": "因果账",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "HUD「因果」面板可开；含空账提示/操作说明",
+      "screenshot": "shots/390_10-ledger.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bio",
+      "title": "人物面板",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "人物页（属性/灵根/账页）与页签",
+      "screenshot": "shots/390_11-bio.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "people_rail",
+      "title": "人物栏",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "初始可见=True；开合按钮可用；内容=人物|尚无同行|眼下没人等你|近 事|山门 · 未定|下一回 · 承平 · 明年|甲子潮汐|还有 1 年|宗门大比|还有 5 年|第一章 · 山门|大比 / 手",
+      "screenshot": "shots/390_12-people-rail.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_seclude",
+      "title": "六行动 · 静修",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "seclude；选项=3；第 17 年 · 年度行动 · 道行 · 闭关|十七岁|静修|关起门来，把这一年坐成道行。|耗 1 年 · 得：道行 / 悟 / 残章 · 险：抄岔折悟；不伤身、不致死|一|闭关打坐|耗 1 年 · 悟 +1 · 6% 得残章|选它|二|抄",
+      "screenshot": "shots/390_13-action-seclude.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_travel",
+      "title": "六行动 · 游历",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "travel；选项=3；第 17 年 · 年度行动 · 事件 · 机缘 · 见闻|十七岁|游历|走出山门，路上自有机缘。|耗 1 年 · 得：灵石 / 材料 / 见闻 / 路上事件 · 险：路活少给；不伤身、不致死|推荐：头一年先出门走走，见闻和机缘都在路上。|一",
+      "screenshot": "shots/390_13-action-travel.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_visit",
+      "title": "六行动 · 访友",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "visit；选项=3；第 17 年 · 年度行动 · 人物 · 心事 · 好感|十七岁|访友|山门里的人都认得你，走一趟，关系就近一点。|耗 1 年 · 得：亲疏 / 心事推进 / 同伴默契 · 险：无人可访时只带回一点小东西|一|去访一个人|耗 1 年 · 亲",
+      "screenshot": "shots/390_13-action-visit.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_work",
+      "title": "六行动 · 营生",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "work；选项=3；第 17 年 · 年度行动 · 灵石 · 材料 · 丹符|十七岁|营生|替宗门做事、接些差事，换灵石与材料。|耗 1 年 · 得：灵石 / 道行 / 材料 / 丹符换钱 · 险：守夜出事空手再折一年；跑腿封顶只算空忙|一|替宗门跑腿|耗 1",
+      "screenshot": "shots/390_13-action-work.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_explore",
+      "title": "六行动 · 探秘境",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "explore；选项=3；第 17 年 · 年度行动 · 后山 · 剑冢 · 后山秘境|十七岁|探秘境|险处才有真东西：后山采药、剑冢练剑、秘境探门。|耗 1 年 · 得：药材 / 剑意 / 秘境机缘 · 险：后山遇袭受伤折寿；剑冢练剑会磨伤|一|后山采药|耗 1 ",
+      "screenshot": "shots/390_13-action-explore.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_rest",
+      "title": "六行动 · 休养",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "rest；选项=3；第 17 年 · 年度行动 · 气血 · 旧伤 · 寿元|十七岁|休养|这一年什么也不争，把身子和心养回来。|耗 1 年 · 得：气血 / 养好旧伤 / 悟 / 寿元上限（服丹） · 险：无伤身之险；只是少了一年|一|睡一年|耗 1 年 ·",
+      "screenshot": "shots/390_13-action-rest.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "action_settle",
+      "title": "六行动 · 静修结算",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "年度行动推进年份 17->18",
+      "screenshot": "shots/390_13-action-settle.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy",
+      "title": "丹道",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "舆图热点「炼丹房」进入炼丹房；spotted=True；面板含丹道页签",
+      "screenshot": "shots/390_14-alchemy.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561793358"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561793358"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/pano/alchemy.jpg?v=14&r=1797561793358"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_recipe",
+      "title": "丹道 · 选方",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "选方后出现投料/火候/开炉按钮",
+      "screenshot": "shots/390_14-alchemy-recipe.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "alchemy_craft",
+      "title": "丹道 · 开炉",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "实际开炉一次；面板=炼丹房 · 丹道|成|开炉成了 · 疗伤丹|文火 · 成算 95% · 耗 1 年|丹|疗伤丹|下品|×1|丹成，色褐。你捏开一点，药香是草根晒透了的味道。|可用：随时可用 · 百宝阁收 8 灵石|此生开炉 1/16（余",
+      "screenshot": "shots/390_14-alchemy-craft.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "mobile_more_overlap",
+      "title": "窄屏 · 更多抽屉不被首小时引导遮挡",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "打开「更多」后，图鉴按钮中心命中 btn-codex（cta='看入门'）；引导节点存在=True，不拦截抽屉点击=True",
+      "screenshot": "shots/390_15-more-overlap.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "codex",
+      "title": "图鉴",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "更多 → 图鉴面板；含十二结局与命格分组",
+      "screenshot": "shots/390_15-codex.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "heartq",
+      "title": "心魔三问 · 大限前",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限前心魔三问可跳过",
+      "screenshot": "shots/390_16-heartq.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "ending",
+      "title": "结局 / 大限",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "大限页渲染：寿尽 · 坐化|灯还亮着，油只剩一夜。|大限|第 84 年 · 练气 · 享年 84|终|第 84 年。腊月。你死在山上，没有渡劫。|故事停在第四幕。台上，你终究没有上去。|你今年八十四岁，道行未成，还没有择路，手里没有剑，账上还没人记恨你。|命格 · 福缘深厚：福星照命 / 福多则累|没走的那条路|若你从铺子里来，你会把每一笔恩情都记成账，到死都在对。|这一世走过的岔口|· 山门口，你跪了一年，",
+      "screenshot": "shots/390_17-ending.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/ending.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "1920",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 标题页",
+      "screenshot": "shots/1920_01-title.jpg",
+      "overflow": {
+        "sw": 1920,
+        "iw": 1920,
+        "bw": 1920,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "1920",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首局身份层",
+      "screenshot": "shots/1920_02-first-run.jpg",
+      "overflow": {
+        "sw": 1920,
+        "iw": 1920,
+        "bw": 1920,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "1920",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 命格三选一",
+      "screenshot": "shots/1920_03-fate.jpg",
+      "overflow": {
+        "sw": 1920,
+        "iw": 1920,
+        "bw": 1920,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "1920",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首卡",
+      "screenshot": "shots/1920_04-first-card.jpg",
+      "overflow": {
+        "sw": 1920,
+        "iw": 1920,
+        "bw": 1920,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "2560",
+      "size": [
+        2560,
+        1440
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 标题页",
+      "screenshot": "shots/2560_01-title.jpg",
+      "overflow": {
+        "sw": 2560,
+        "iw": 2560,
+        "bw": 2560,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "2560",
+      "size": [
+        2560,
+        1440
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首局身份层",
+      "screenshot": "shots/2560_02-first-run.jpg",
+      "overflow": {
+        "sw": 2560,
+        "iw": 2560,
+        "bw": 2560,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "2560",
+      "size": [
+        2560,
+        1440
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 命格三选一",
+      "screenshot": "shots/2560_03-fate.jpg",
+      "overflow": {
+        "sw": 2560,
+        "iw": 2560,
+        "bw": 2560,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "2560",
+      "size": [
+        2560,
+        1440
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首卡",
+      "screenshot": "shots/2560_04-first-card.jpg",
+      "overflow": {
+        "sw": 2560,
+        "iw": 2560,
+        "bw": 2560,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "1366",
+      "size": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 标题页",
+      "screenshot": "shots/1366_01-title.jpg",
+      "overflow": {
+        "sw": 1366,
+        "iw": 1366,
+        "bw": 1366,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "1366",
+      "size": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首局身份层",
+      "screenshot": "shots/1366_02-first-run.jpg",
+      "overflow": {
+        "sw": 1366,
+        "iw": 1366,
+        "bw": 1366,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "1366",
+      "size": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 命格三选一",
+      "screenshot": "shots/1366_03-fate.jpg",
+      "overflow": {
+        "sw": 1366,
+        "iw": 1366,
+        "bw": 1366,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "1366",
+      "size": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首卡",
+      "screenshot": "shots/1366_04-first-card.jpg",
+      "overflow": {
+        "sw": 1366,
+        "iw": 1366,
+        "bw": 1366,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "820",
+      "size": [
+        820,
+        1180
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 标题页",
+      "screenshot": "shots/820_01-title.jpg",
+      "overflow": {
+        "sw": 820,
+        "iw": 820,
+        "bw": 820,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "820",
+      "size": [
+        820,
+        1180
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首局身份层",
+      "screenshot": "shots/820_02-first-run.jpg",
+      "overflow": {
+        "sw": 820,
+        "iw": 820,
+        "bw": 820,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "820",
+      "size": [
+        820,
+        1180
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 命格三选一",
+      "screenshot": "shots/820_03-fate.jpg",
+      "overflow": {
+        "sw": 820,
+        "iw": 820,
+        "bw": 820,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "820",
+      "size": [
+        820,
+        1180
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首卡",
+      "screenshot": "shots/820_04-first-card.jpg",
+      "overflow": {
+        "sw": 820,
+        "iw": 820,
+        "bw": 820,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "title",
+      "title": "标题页",
+      "viewport": "1100",
+      "size": [
+        1100,
+        800
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 标题页",
+      "screenshot": "shots/1100_01-title.jpg",
+      "overflow": {
+        "sw": 1100,
+        "iw": 1100,
+        "bw": 1100,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "boot_identity",
+      "title": "启航 / 身份",
+      "viewport": "1100",
+      "size": [
+        1100,
+        800
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首局身份层",
+      "screenshot": "shots/1100_02-first-run.jpg",
+      "overflow": {
+        "sw": 1100,
+        "iw": 1100,
+        "bw": 1100,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "fate",
+      "title": "命格三选一",
+      "viewport": "1100",
+      "size": [
+        1100,
+        800
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 命格三选一",
+      "screenshot": "shots/1100_03-fate.jpg",
+      "overflow": {
+        "sw": 1100,
+        "iw": 1100,
+        "bw": 1100,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "first_card",
+      "title": "首卡 / 出身卡",
+      "viewport": "1100",
+      "size": [
+        1100,
+        800
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "补充视口 首卡",
+      "screenshot": "shots/1100_04-first-card.jpg",
+      "overflow": {
+        "sw": 1100,
+        "iw": 1100,
+        "bw": 1100,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "yujian",
+      "title": "云游 · 御剑",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；技能=5；见闻册=True；区域=壹 · 山门 · 云阶",
+      "screenshot": "shots/1440_24-yujian-journal.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "shijing",
+      "title": "后山 · 五景",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；五景按钮=5；观景录=True；切景=False；当前景=后山 · 山坳",
+      "screenshot": "shots/1440_25-shijing.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "dungeon",
+      "title": "剑狱 · 附录",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas 可见=True；操作提示存在=True",
+      "screenshot": "shots/1440_26-dungeon.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "yujian",
+      "title": "云游 · 御剑",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；技能=5；见闻册=True；区域=壹 · 山门 · 云阶",
+      "screenshot": "shots/768_24-yujian-journal.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "shijing",
+      "title": "后山 · 五景",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；五景按钮=5；观景录=True；切景=True；当前景=后山 · 山坳",
+      "screenshot": "shots/768_25-shijing.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "dungeon",
+      "title": "剑狱 · 附录",
+      "viewport": "768",
+      "size": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas 可见=True；操作提示存在=True",
+      "screenshot": "shots/768_26-dungeon.jpg",
+      "overflow": {
+        "sw": 768,
+        "iw": 768,
+        "bw": 768,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "yujian",
+      "title": "云游 · 御剑",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；技能=5；见闻册=True；区域=壹 · 山门 · 云阶",
+      "screenshot": "shots/390_24-yujian-journal.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "shijing",
+      "title": "后山 · 五景",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas/顶栏=True/True；五景按钮=5；观景录=True；切景=True；当前景=后山 · 山坳",
+      "screenshot": "shots/390_25-shijing.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "dungeon",
+      "title": "剑狱 · 附录",
+      "viewport": "390",
+      "size": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "canvas 可见=True；操作提示存在=True",
+      "screenshot": "shots/390_26-dungeon.jpg",
+      "overflow": {
+        "sw": 390,
+        "iw": 390,
+        "bw": 390,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/xianxia/manifest.json"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/dungeon/cg/cg_prologue.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.webp"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/public/assets/dungeon/cg/cg_prologue.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_desk_open",
+      "title": "存档台 · 打开",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "标题页「存档」面板：三档/自动备份/导入导出/坏档恢复",
+      "screenshot": "shots/1440_18-save-desk.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_slot_store",
+      "title": "存档台 · 存入档位",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "档位 1 写入成功",
+      "screenshot": "shots/1440_18-save-slot-stored.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {
+        "slot_note": "×\n存档 · 三档\n已存入档位 1。\n存档槽位 · 3 档\n\n主档只有一份；三个档位留给你想回去的那一世。读档前，当前这一世会先自动备份。\n\n档位 1 · 第 16 年 · 练气 · 男\n2026/12/18 10:48:01\n覆盖\n读取\n删除\n档位 2 · 空\n还没存过\n存入\n档位 3 · 空\n还没存过\n存入\n自动备"
+      }
+    },
+    {
+      "case": "save_slot_delete",
+      "title": "存档台 · 删除档位",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "档位 2 删除后为空",
+      "screenshot": "shots/1440_18-save-slot-deleted.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_backup_list",
+      "title": "存档台 · 自动备份",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "自动备份条数=1",
+      "screenshot": "shots/1440_18-save-backup.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_backup_restore",
+      "title": "存档台 · 恢复备份",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "恢复备份后回到标题，主档可读",
+      "screenshot": "shots/1440_18-save-backup-restored.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_export_download",
+      "title": "存档台 · 导出下载",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "下载文件名=灵墟-命簿-16岁.json",
+      "screenshot": "shots/1440_18-save-export.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_import",
+      "title": "存档台 · 粘贴导入",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "导入后 name=导入测 year=33",
+      "screenshot": "shots/1440_18-save-imported.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "save_import_bad",
+      "title": "存档台 · 坏导入拒绝",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "坏 JSON 被拒，主档保持 year=33；提示=×|存档 · 三档|不是有效的 JSON。|存档槽位 · 3 档||主档只有一份；三个档位留给你想回去的那一世。读档前，当前这一世会先自动备份。||档位 1 ·",
+      "screenshot": "",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_020_title",
+      "title": "0.2.0 旧档 · 标题识别",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "继续可用，摘要=第 22 年 · 男 · 寿元 74 · 账上 1 行",
+      "screenshot": "shots/1440_19-old_020-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_020",
+      "title": "0.2.0 旧档 · 迁移读档",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "state={'name': '旧档二', 'year': 22, 'ver': 2, 'unknown': {'keep': 'v020'}, 'fate': None} stored={'ver': 2, 'unknown': {'keep': 'v020'}, 'year': 22, 'name': '旧档二'} bio=True",
+      "screenshot": "shots/1440_19-old_020-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_030_title",
+      "title": "0.3.0 旧档 · 标题识别",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "继续可用，摘要=第 30 年 · 女 · 灵根 青木灵根 · 寿元 80 · 账上 1 行",
+      "screenshot": "shots/1440_19-old_030-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_030",
+      "title": "0.3.0 旧档 · 迁移读档",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "state={'name': '旧档三', 'year': 30, 'ver': 2, 'unknown': None, 'fate': None} stored={'ver': 2, 'unknown': None, 'year': 30, 'name': '旧档三'} bio=True",
+      "screenshot": "shots/1440_19-old_030-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_031_title",
+      "title": "0.3.1 旧档 · 标题识别",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "继续可用，摘要=第 38 年 · 男 · 灵根 青木灵根 · 寿元 82 · 账上 1 行",
+      "screenshot": "shots/1440_19-old_031-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_031",
+      "title": "0.3.1 旧档 · 迁移读档",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "state={'name': '旧档三一', 'year': 38, 'ver': 2, 'unknown': {'keep': 'v031'}, 'fate': 'fuyuan'} stored={'ver': 2, 'unknown': {'keep': 'v031'}, 'year': 38, 'name': '旧档三一'} bio=True",
+      "screenshot": "shots/1440_19-old_031-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_040_title",
+      "title": "0.4.0 存档 · 标题识别",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "继续可用，摘要=第 16 年 · 男 · 灵根 木灵根 · 寿元 84 · 账上 3 行",
+      "screenshot": "shots/1440_19-old_040-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "old_040",
+      "title": "0.4.0 存档 · 迁移读档",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "state={'name': '旧档通', 'year': 16, 'ver': 2, 'unknown': None, 'fate': 'fuyuan'} stored={'ver': 2, 'unknown': None, 'year': 16, 'name': '旧档通'} bio=True",
+      "screenshot": "shots/1440_19-old_040-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-3.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-3.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-3.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_truncated_title",
+      "title": "截断 JSON · 标题不白屏",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "坏档打开标题页不白屏，新开入口可用",
+      "screenshot": "shots/1440_20-bad_truncated-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_truncated",
+      "title": "截断 JSON · 进主体不炸",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "按新档处理 year={'year': 16, 'name': None, 'gender': '未定'}；坏档留底=True",
+      "screenshot": "shots/1440_20-bad_truncated-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_invalid_title",
+      "title": "非法 JSON · 标题不白屏",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "坏档打开标题页不白屏，新开入口可用",
+      "screenshot": "shots/1440_20-bad_invalid-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_invalid",
+      "title": "非法 JSON · 进主体不炸",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "按新档处理 year={'year': 16, 'name': None, 'gender': '未定'}；坏档留底=True",
+      "screenshot": "shots/1440_20-bad_invalid-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_empty_title",
+      "title": "空对象 · 标题不白屏",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "坏档打开标题页不白屏，新开入口可用",
+      "screenshot": "shots/1440_20-bad_empty-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_empty",
+      "title": "空对象 · 进主体不炸",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "按新档处理 year={'year': 16, 'name': None, 'gender': '未定'}；坏档留底=True",
+      "screenshot": "shots/1440_20-bad_empty-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_oversize",
+      "title": "超长文本 / 未知字段",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "state={'nameLen': 1200, 'year': 16, 'unknownTop': {'keep': 1}, 'unknownField': {'x': 1}} bio=True",
+      "screenshot": "shots/1440_20-bad-oversize.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_recovery_backup",
+      "title": "坏档恢复 · 自动备份",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "有备份=True，恢复后 year=16，留底=True",
+      "screenshot": "shots/1440_20-bad-recover-backup.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "bad_recovery_slot",
+      "title": "坏档恢复 · 槽位",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "从槽位恢复 year=16",
+      "screenshot": "shots/1440_20-bad-recover-slot.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "offline_sw",
+      "title": "离线 · 标题重进",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "SW=True 缓存条目=37 离线提示=True（离线/弱网场景，失败请求为预期）",
+      "screenshot": "shots/1440_21-offline-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [
+        {
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "offline_scenes",
+      "title": "离线 · 主体已缓存",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "断网后重进 scenes.html 仍可加载（离线/弱网场景，失败请求为预期）",
+      "screenshot": "shots/1440_21-offline-scenes.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/shijing.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/abyss.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/dungeon.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/petal2d.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/scenes/resp/gate-v3-1440.jpg"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/scenes/gate.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/shijing.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/abyss.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/dungeon.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "url": "http://127.0.0.1:8765/petal2d.html"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/scenes/resp/gate-v3-1440.jpg"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "http://127.0.0.1:8765/assets/scenes/gate.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [
+        {
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/shijing.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/abyss.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/dungeon.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/petal2d.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/scenes/resp/gate-v3-1440.jpg",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/scenes/gate.jpg",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "real_netfails": [
+        {
+          "url": "http://127.0.0.1:8765/shijing.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/abyss.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/dungeon.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "url": "http://127.0.0.1:8765/petal2d.html",
+          "failure": "net::ERR_INTERNET_DISCONNECTED"
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "case": "weak_network",
+      "title": "弱网 · 首屏",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "限速 80kbps/延迟 450ms；首屏可交互耗时约 25.46s；文本=墟|灵墟||LINGXU · 仙途||入此墟者，各凭灵根，各结因果||继续命途|CONTINUE|启航|FIRST RU",
+      "screenshot": "shots/1440_21-weak-title.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "zoom_125",
+      "title": "缩放 125%",
+      "viewport": "1440",
+      "size": [
+        1152,
+        720
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "模拟 1440x900 窗口 125%：有效 CSS 视口 1152x720，DPR=1.25",
+      "screenshot": "shots/1440_22-zoom_125.jpg",
+      "overflow": {
+        "sw": 1152,
+        "iw": 1152,
+        "bw": 1152,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-2.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-2.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-2.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "zoom_150",
+      "title": "缩放 150%",
+      "viewport": "1440",
+      "size": [
+        960,
+        600
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "模拟 1440x900 窗口 150%：有效 CSS 视口 960x600，DPR=1.5",
+      "screenshot": "shots/1440_22-zoom_150.jpg",
+      "overflow": {
+        "sw": 960,
+        "iw": 960,
+        "bw": 960,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "reduce_motion",
+      "title": "减少动效",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "html data-motion=reduce",
+      "screenshot": "shots/1440_22-reduce-motion.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "high_contrast",
+      "title": "高对比度",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "html data-contrast=high",
+      "screenshot": "shots/1440_22-high-contrast.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "system_reduced_motion",
+      "title": "系统减少动效媒体查询",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "取到动画时长=0.001s",
+      "screenshot": "shots/1440_22-reduced-media.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "edge_empty_name",
+      "title": "边角 · 空名字",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "输入='' 实际输入框='' 状态={'name': '无名', 'len': 2} 注入元素=0",
+      "screenshot": "shots/1440_23-edge_empty_name.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-1.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "edge_long_name",
+      "title": "边角 · 超长名字",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "输入='一二三四五六七八九十' 实际输入框='一二三四五六' 状态={'name': '一二三四五六', 'len': 6} 注入元素=0",
+      "screenshot": "shots/1440_23-edge_long_name.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-6.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "edge_special_chars",
+      "title": "边角 · 特殊字符",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "输入='<>&\"\\'x' 实际输入框='<>&\"\\'x' 状态={'name': '<>&\"\\'x', 'len': 6} 注入元素=0",
+      "screenshot": "shots/1440_23-edge_special_chars.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "edge_double_start",
+      "title": "边角 · 双击开始",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "双击启航/单击后首卡数量=5（未重复叠加卡）",
+      "screenshot": "shots/1440_23-double-start.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-5.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [
+        {
+          "url": "http://127.0.0.1:8765/scenes.html?first=1",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "edge_enter_repeat",
+      "title": "边角 · 回车连按",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "首卡快速连按 Enter 3 次后界面仍在（无白屏/未捕获异常）",
+      "screenshot": "shots/1440_23-enter-repeat.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "keyboard_flow",
+      "title": "键盘全流程",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "Tab 首焦点=男；数字键 1 选卡=True；Enter 继续/下一步=True/True；Esc 收面板；C 开人物=True",
+      "screenshot": "shots/1440_23-keyboard.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "js_console_errors": [],
+      "resource_console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-4.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    },
+    {
+      "case": "browser_firefox",
+      "title": "浏览器 · Firefox",
+      "viewport": "1440",
+      "size": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "expected_ok": true,
+      "notes": "Firefox 首屏与首卡：title=True first-run=True fate=True card=True",
+      "screenshot": "shots/1440-firefox_01-first-card.jpg",
+      "overflow": {
+        "sw": 1440,
+        "iw": 1440,
+        "bw": 1440,
+        "overflow": false
+      },
+      "console_errors": [],
+      "js_console_errors": [],
+      "resource_console_errors": [],
+      "pageerrors": [],
+      "http_errors": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/video/intro-a-poster.jpg"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/voice/bgm/bgm-2.mp3"
+        },
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8765/assets/hero/hero_face.png"
+        }
+      ],
+      "netfails": [],
+      "real_netfails": [],
+      "extra": {}
+    }
+  ]
+}

@@ -579,6 +579,12 @@
       @media (min-width: 821px) { #dock-guide { display: none; } }
       #hud-btns button.more[aria-expanded="true"] {
         border-style: solid; border-color: rgba(232, 201, 138, 0.75); color: #ffe6a8; }
+      /* W6-08F：更多抽屉打开时，「打开的面板 > 引导提示」。
+         #hud 是 z6 叠层，子层 #hud-more 的 z20 出不去，会被 z14 的 #hour-guide 压住；
+         打开抽屉时只把引导层临时降到 z5 并关掉其按钮的指针命中，不改 display、不动引导状态，
+         关掉抽屉后层级/可点性原样恢复，引导仍按原节奏出现且只出现一次。 */
+      body:has(#hud-more:not([hidden])) #hour-guide { z-index: 5; }
+      body:has(#hud-more:not([hidden])) #hour-guide button { pointer-events: none; }
       #hud-more { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
         min-width: 122px; padding: 7px; display: flex; flex-direction: column; gap: 2px;
         border-radius: 10px;
