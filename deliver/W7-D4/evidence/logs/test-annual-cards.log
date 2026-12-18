@@ -1,0 +1,57 @@
+
+== Ⅰ. 结构：六类标签 · 每年三张唯一卡 · 收益/风险/耗时写全 ==
+PASS Ⅰ-1 六类行动标签 · got={"seclude":"修炼","travel":"历练","visit":"访友","work":"营生","explore":"探后山","rest":"休养"}
+PASS Ⅰ-2 每年恰好三张 · got=3
+PASS Ⅰ-3 三张卡不重复 · visit/visit | rest/sleep | explore/herb
+PASS Ⅰ-4 三张卡都在六种行动内 · visit,rest,explore
+PASS Ⅰ-5 每张卡都有 收益/风险/耗时 三个非空字段 · 访友:2/1/耗 1 年 · 寿元 -1 年 | 休养:1/1/耗 1 年 · 寿元 -1 年 | 探后山:1/4/耗 1 年 · 寿元 -1 年
+PASS Ⅰ-6 非入口卡耗时写清「耗 N 年 · 寿元 -N 年」 · 耗 1 年 · 寿元 -1 年 | 耗 1 年 · 寿元 -1 年 | 耗 1 年 · 寿元 -1 年
+PASS Ⅰ-7 每张卡的 optionId 都是 life.actionOptions 当前可选项
+PASS Ⅰ-8 同年同档同牌（可复现） · got=visit:visit|rest:sleep|explore:herb
+PASS Ⅰ-9 换年会换手牌（10 年 ≥ 3 种组合） · 6 种
+
+== Ⅱ. 按境界 / 状态：六类行动都能按处境浮上来 ==
+PASS Ⅱ-1 无灵根 / 首年 → 历练（游历）在手里 · travel,visit,rest
+PASS Ⅱ-2 有旧伤 → 休养在手里且默认「养伤调息」 · rest:recover,visit:visit,travel:wander
+PASS Ⅱ-3 有牵挂 → 访友在手里且默认「同某人了结心事」 · visit:together,rest:sleep,work:errand
+PASS Ⅱ-4 缺灵石（0）→ 营生在手里 · visit,work,rest
+PASS Ⅱ-5 高境（元婴）→ 修炼（静修）在手里 · visit,seclude,explore
+PASS Ⅱ-6 有剑 + 中境 → 探后山（探秘境）在手里 · visit,explore,travel
+PASS Ⅱ-7 道行顶到境界边 → 修炼（静修）在手里 · seclude,visit,explore
+PASS Ⅱ-8 境 0 仍恰好三张唯一卡 · visit,rest,work
+PASS Ⅱ-8 境 1 仍恰好三张唯一卡 · visit,travel,explore
+PASS Ⅱ-8 境 2 仍恰好三张唯一卡 · visit,explore,seclude
+PASS Ⅱ-8 境 3 仍恰好三张唯一卡 · visit,seclude,explore
+PASS Ⅱ-9 不同境界手牌不同（≥ 2 种组合） · 4 种
+
+== Ⅲ. 确认页：这一年会失去什么（只展示，不结算） ==
+PASS Ⅲ-1 标题就是「这一年会失去什么」 · 这一年会失去什么
+PASS Ⅲ-2 失去清单含寿元与光阴机会 · 寿元:-1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 光阴:这一年只做这一件事，别的行动都要往后推
+PASS Ⅲ-3 年岁与余寿算对（22→23，余寿 58→57） · got=[22,23,58,57]
+PASS Ⅲ-4 写清换来的与仍要担的 · 悟 +1 · 6% 得残章 / 不伤身、不致死；只是少一年
+PASS Ⅲ-5 高境按光阴倍率 3 年计（60→63，余寿 260→257） · got=[3,60,63,260,257]
+PASS Ⅲ-6 高境确认文案写 寿元 -3 年 · -3 年（第 60 年 → 第 63 年；余寿 260 → 257） || 这一年只做这一件事，别的行动都要往后推
+PASS Ⅲ-7 探后山有入口类选项 · sword_pick,realm_gate
+PASS Ⅲ-8 入口确认不占本年（年岁/余寿不变） · 本年:不占本年寿元；进入小玩法后按玩法规则结算
+PASS Ⅲ-9 修器确认写清必付 灵石 -6 · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 灵石 -6
+PASS Ⅲ-10 灵石不足 6 时按现有 2 写（不虚报） · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 灵石 -2
+PASS Ⅲ-11 服丹确认写清 丹 -1 · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 丹 -1（服 1 颗丹）
+PASS Ⅲ-12 采药确认写清风险（检定/受伤/再折年） · 检定 成算 80% · 败：药 +1 · 受伤 · 再折 2 年
+PASS Ⅲ-13 非法行动/选项不崩、返回 null
+
+== Ⅳ. 耗时与降级路径（reduceMotion / 低画质） ==
+PASS Ⅳ-1 正常动效预算 · got={"revealMs":340,"cardInMs":220,"staggerMs":60,"confirmMs":180,"blockMs":500}
+PASS Ⅳ-2 正常遮挡/阻塞上限 ≤ 500ms · block=500 reveal=340
+PASS Ⅳ-3 reduceMotion → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-4 低画质 → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-5 系统 prefers-reduced-motion → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-6 降级判定
+
+== Ⅴ. 只读：不改 state、不调用 resolveAction、40 世抽样合法 ==
+PASS Ⅴ-1 展示层不调用 resolveAction / spend / save
+PASS Ⅴ-2 buildAnnualHand / buildAnnualConfirm 不改 state · 5 组状态前后 JSON 完全一致
+PASS Ⅴ-3 40 世抽样手牌/确认全部合法 · 40 组全部 3 张唯一卡、余寿非负
+
+================ 汇总 ================
+===== 43 PASS / 0 FAIL =====
+W7-D4 年度行动卡展示层验收通过。

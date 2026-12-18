@@ -1,4 +1,12 @@
 /* ============================================================================
+ * W7-D4 标注段（2026-12-19 · 基线 lingxu/integration @ d769fbb）
+ * 本卡只加「年度行动 2.0」展示层：每年 3 张行动卡（收益 / 风险 / 耗时）→ 点选后
+ * 确认「这一年会失去什么」；选择逻辑与文案在新增 src/annual-cards.js（只读 life）。
+ * 不改数值公式、不改 life.js 结算、不改路由与存档 key；D1 / D3 / D5 原样保留。
+ * 回滚：删本段 + annual-cards.js + openAnnualCards / openAnnualConfirmForAction /
+ *       d4* / .d4-* 样式 / #dock-cards。
+ * ========================================================================== */
+/* ============================================================================
  * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
  * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
  * 阿蘅 4 表情切换（人物面板 · 仅内存态，不写存档）、人物面板/事件卡/结局登场复用。
@@ -22,6 +30,10 @@ import { playBreakthroughCine } from './break-cine.js';
 ensureSerifFont();
 import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED } from './spirit.js';
 import * as life from './life.js';
+import {
+  buildAnnualHand, buildAnnualConfirm, describeAnnualOption,
+  timingFor as annualCardTiming, isDegradedEnv as annualCardDegraded,
+} from './annual-cards.js';
 import { duel } from './duel.js';
 import { sfx as playSfx } from './audio.js';
 import { runPrologue } from './prologue.js';
@@ -1898,16 +1910,215 @@ function showYearChoice(done) {
   });
 }
 
-/* ------------------------------- G-01 · 年度行动 -------------------------------
- * 底栏六种行动 → 一屏最多三个选项（每个选项写清结果）→ 结算一年 → 年结反馈。
- * 失败只损资源 / 伤 / 光阴，不清空进度。 */
-function openAnnualAction(actionId) {
+/* ------------------------------- G-01 / W7-D4 · 年度行动 -------------------------------
+ * 底栏六种行动与每年三张行动卡共用同一套结算：
+ *   openAnnualCards → 3 张卡（收益 / 风险 / 耗时）→ 确认「这一年会失去什么」→ resolveAction
+ * 底栏六种行动仍可直接进入；所有卡牌展示只读 life，不改数值公式。 */
+function annualCardEnv() {
+  const root = document.documentElement;
+  const reduceMotion = motionReduced()
+    || root.dataset.motion === 'reduce'
+    || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const lowQuality = document.body.classList.contains('q-low')
+    || root.dataset.quality === 'low';
+  return {
+    reduceMotion,
+    lowQuality,
+    degraded: annualCardDegraded({ reduceMotion, lowQuality }),
+    timing: annualCardTiming({ reduceMotion, lowQuality }),
+  };
+}
+
+function d4MiniRowsHtml(card) {
+  if (!card) return '';
+  return `<span class="d4-mini">
+    <span class="d4-row gain"><i>收益</i><em>${attrEsc((card.gain || []).join(' · '))}</em></span>
+    <span class="d4-row risk"><i>风险</i><em>${attrEsc((card.risk || []).join(' · '))}</em></span>
+    <span class="d4-row time"><i>耗时</i><em>${attrEsc(card.timeLabel || '')}</em></span>
+  </span>`;
+}
+
+function d4CardHtml(card, i) {
+  const rec = card.recommended
+    ? `<i class="d4-rec-chip" title="${attrEsc(card.recommendHint || '按眼下境界与处境推荐')}">推荐</i>`
+    : '';
+  return `<button class="d4-card${card.recommended ? ' d4-rec' : ''}" data-d4-card="${i}" style="--d4-i:${i}">
+    <span class="yc-no">${'一二三'[i] || i + 1}</span>
+    <span class="d4-card-main">
+      <span class="d4-card-head">
+        <span class="d4-tag">${attrEsc(card.tag)}</span>
+        <b>${attrEsc(card.name)} · ${attrEsc(card.optionLabel)}</b>
+        ${rec}
+      </span>
+      <span class="d4-card-sub">${attrEsc(card.desc)}${card.optionsCount > 1 ? ` · ${card.optionsCount} 种做法` : ''}</span>
+      ${d4MiniRowsHtml(card)}
+    </span>
+    <i class="ev-chip">点选</i>
+  </button>`;
+}
+
+function openAnnualCards(opts = {}) {
   if (life.isDead(state)) return showDeath();
-  if (panelRoot.classList.contains('open')) return;
+  if (!opts.keepOpen && panelRoot.classList.contains('open')) return;
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const hand = buildAnnualHand(state);
+  if (!hand.cards.length) return toast('这一年没有可选的行动卡。');
+  const env = annualCardEnv();
+  const degradeCls = env.degraded ? ' d4-degraded' : '';
+  const l = life.ensure(state);
+  const left = hand.left;
+  panelRoot.dataset.pid = 'action';
+  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
+    <div class="ev-kicker">第 ${hand.year} 年 · 年度行动 2.0 · 三张行动卡</div>
+    <div class="ev-age">${life.numCn(hand.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
+    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon('seclude', 22)}</span>今年怎么过</div>
+    <div class="yc-sub">按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。</div>
+    <div class="d4-cards" role="group" aria-label="三张年度行动卡">${hand.cards.map((c, i) => d4CardHtml(c, i)).join('')}</div>
+    <div class="d4-foot">底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。</div>
+    <div class="ev-keyhint">数字键 1–3 选卡 · ↑↓ 移动 · Esc 返回</div>
+  </div>`;
+  panelRoot.classList.add('open');
+  syncHourGuide();
+  sfx('card_in');
+  const btns = [...panelRoot.querySelectorAll('[data-d4-card]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const card = hand.cards[Number(b.dataset.d4Card)];
+    if (!card) return;
+    openAnnualConfirmForAction(card.actionId, card.optionId, {
+      fromHand: true,
+      onBack: () => openAnnualCards({ keepOpen: true }),
+    });
+  }));
+  const onPick = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const actKey = keyActionOf(e);
+    if (actKey === 'cancel') {
+      e.preventDefault();
+      closePanel();
+      return;
+    }
+    if (actKey === 'confirm' || actKey === 'interact') {
+      e.preventDefault();
+      const focused = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest('[data-d4-card]')
+        : null;
+      (focused || btns[0]).click();
+      return;
+    }
+    const n = digitIndexOf(e);
+    if (n >= 0 && n < btns.length) {
+      e.preventDefault();
+      btns[n].click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.key === 'ArrowDown'
+        ? (i < 0 ? 0 : (i + 1) % btns.length)
+        : (i <= 0 ? btns.length - 1 : i - 1);
+      btns[next].focus();
+    }
+  };
+  cardKeysOff = () => document.removeEventListener('keydown', onPick);
+  document.addEventListener('keydown', onPick);
+}
+
+/* 点选后的确认页：这一年会失去什么。所有数字来自 annual-cards 只读模型与 life 只读事实。 */
+function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
+  if (life.isDead(state)) return showDeath();
+  const conf = buildAnnualConfirm(state, actionId, optionId);
+  if (!conf) {
+    toast('这件事眼下做不成。');
+    if (opts.onBack) opts.onBack();
+    return;
+  }
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const env = annualCardEnv();
+  const degradeCls = env.degraded ? ' d4-degraded' : '';
+  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}">
+    <b>${attrEsc(x.label)}</b><span>${attrEsc(x.text)}</span>
+  </li>`).join('');
+  const altBtn = opts.fromHand && conf.optionsCount > 1
+    ? '<button class="btn ghost" data-d4-alt>换一种做法</button>'
+    : '';
+  panelRoot.dataset.pid = 'action';
+  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel d4-confirm-panel${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
+    <div class="ev-kicker">${attrEsc(conf.kicker)}</div>
+    <div class="ev-title">${attrEsc(conf.title)}</div>
+    <div class="d4-conf-head">
+      <span class="d4-tag">${attrEsc(conf.tag)}</span>
+      <b>${attrEsc(conf.name)} · ${attrEsc(conf.optionLabel)}</b>
+    </div>
+    <div class="d4-loss-box">
+      <div class="d4-box-title">失了</div>
+      <ul class="d4-loss-list">${loseHtml}</ul>
+    </div>
+    <div class="d4-trade">
+      <div class="d4-keep-box"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
+      <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
+    </div>
+    <div class="d4-conf-acts">
+      <button class="btn ghost" data-d4-back>再想想 · 返回三张卡</button>
+      ${altBtn}
+      <button class="btn gold" data-d4-confirm>${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</button>
+    </div>
+    <div class="ev-keyhint">Enter 确认 · Esc 返回</div>
+  </div>`;
+  panelRoot.classList.add('open');
+  syncHourGuide();
+  if (!opts.fromHand) sfx('page');
+  const backBtn = panelRoot.querySelector('[data-d4-back]');
+  const altBtnEl = panelRoot.querySelector('[data-d4-alt]');
+  const confirmBtn = panelRoot.querySelector('[data-d4-confirm]');
+  const back = () => {
+    if (opts.onBack) opts.onBack();
+    else closePanel();
+  };
+  backBtn?.addEventListener('click', back);
+  altBtnEl?.addEventListener('click', () => openAnnualAction(actionId, { keepOpen: true }));
+  confirmBtn?.addEventListener('click', () => resolveAnnualOption(actionId, optionId));
+  const btns = [backBtn, altBtnEl, confirmBtn].filter(Boolean);
+  const onPick = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const actKey = keyActionOf(e);
+    if (actKey === 'cancel') {
+      e.preventDefault();
+      back();
+      return;
+    }
+    if (actKey === 'confirm' || actKey === 'interact') {
+      e.preventDefault();
+      const focused = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest('.d4-conf-acts button')
+        : null;
+      (focused || confirmBtn || btns[0])?.click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.key === 'ArrowDown'
+        ? (i < 0 ? 0 : (i + 1) % btns.length)
+        : (i <= 0 ? btns.length - 1 : i - 1);
+      btns[next]?.focus();
+    }
+  };
+  cardKeysOff = () => document.removeEventListener('keydown', onPick);
+  document.addEventListener('keydown', onPick);
+}
+
+function openAnnualAction(actionId, opts = {}) {
+  if (life.isDead(state)) return showDeath();
+  if (!opts.keepOpen && panelRoot.classList.contains('open')) return;
   const act = life.actionList(state).find((a) => a.id === actionId);
   if (!act) return;
-  const opts = life.actionOptions(state, actionId);
-  if (!opts.length) return toast('这一刻做不成这件事。');
+  const optsList = life.actionOptions(state, actionId);
+  if (!optsList.length) return toast('这一刻做不成这件事。');
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const l = life.ensure(state);
   const left = life.yearsLeft(state);
@@ -1923,20 +2134,25 @@ function openAnnualAction(actionId) {
     <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>
     <div class="yc-sub">${act.desc}<br>耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}</div>
     ${hint}
-    <div class="ev-opts yc-opts">${opts
-      .map((o, i) => `<button class="yc-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
+    <div class="ev-opts yc-opts">${optsList
+      .map((o, i) => {
+        const d = describeAnnualOption(state, actionId, o.id);
+        return `<button class="yc-card d4-opt-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
         <span class="yc-no">${'一二三'[i] || i + 1}</span>
-        <span class="yc-main"><b>${o.label}</b><em>${o.preview}</em></span>
+        <span class="yc-main"><b>${attrEsc(o.label)}</b>${d ? d4MiniRowsHtml(d) : `<em>${attrEsc(o.preview)}</em>`}</span>
         <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
-      </button>`)
+      </button>`;
+      })
       .join('')}</div>
-    <div class="ev-keyhint">数字键 1–${opts.length} 选择 · ↑↓ 移动 · Esc 返回</div>
+    <div class="ev-keyhint">数字键 1–${optsList.length} 选择 · ↑↓ 移动 · Esc 返回</div>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
   sfx('card_in');
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
-  btns.forEach((b) => b.addEventListener('click', () => resolveAnnualOption(actionId, b.dataset.aopt)));
+  btns.forEach((b) => b.addEventListener('click', () => openAnnualConfirmForAction(actionId, b.dataset.aopt, {
+    onBack: () => openAnnualAction(actionId, { keepOpen: true }),
+  })));
   const onPick = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (e.target && e.target.tagName) || '';
@@ -3153,6 +3369,13 @@ document.addEventListener('click', async (e) => {
     e.preventDefault();
     if (panelRoot.classList.contains('open')) return;
     openAnnualAction(actBtn.dataset.action);
+    return;
+  }
+  const cardsBtn = e.target.closest && e.target.closest('#dock-cards');
+  if (cardsBtn) {
+    e.preventDefault();
+    if (panelRoot.classList.contains('open')) return;
+    openAnnualCards();
     return;
   }
   const b = e.target.closest && e.target.closest('#back-map');
@@ -9791,7 +10014,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state), annualCards: () => buildAnnualHand(state), annualConfirm: (a, o) => buildAnnualConfirm(state, a, o), annualEnv: () => annualCardEnv(), openAnnualCards, openAnnualConfirm: openAnnualConfirmForAction };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
