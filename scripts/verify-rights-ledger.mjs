@@ -19,6 +19,22 @@ const PUBLISH_TREE = getArg('--publish-tree', '');
 const PUBLISH_LEDGER_PATH = path.join(ROOT, 'docs/packaging/L-02-publish-tree-ledger.json');
 const STRICT = args.includes('--strict');
 
+// W6-18 / P0-2：无商用授权凭证的遗留音频（W6-15 判 BLOCKED），发布树不得包含。
+// intro-amb.mp3 为项目脚本合成，保留。
+const FORBIDDEN_PUBLISH_AUDIO = [
+  'assets/voice/bgm/bgm-1.mp3',
+  'assets/voice/bgm/bgm-2.mp3',
+  'assets/voice/bgm/bgm-3.mp3',
+  'assets/voice/bgm/bgm-4.mp3',
+  'assets/voice/bgm/bgm-5.mp3',
+  'assets/voice/bgm/bgm-6.mp3',
+  'assets/voice/bgm/battle.mp3',
+  'assets/voice/bgm/ending.mp3',
+  'assets/music/tiyuan-01.mp3',
+  'assets/voice/intro-a-full.mp3',
+  'assets/voice/intro-b-full.mp3',
+];
+
 const out = {
   task: 'L-02',
   generated_at: new Date().toISOString(),
@@ -292,6 +308,26 @@ out.openrail_receipts.ok = Object.entries(out.openrail_receipts)
   .filter(([k]) => k !== 'dir')
   .every(([, v]) => v === true);
 
+/* —— W6-18 / P0-2：发布树未授权音频硬前置检查（--publish-tree 或默认 ../.publish-tree） —— */
+const defaultPublishTree = path.resolve(ROOT, '..', '.publish-tree');
+const forbiddenTree = PUBLISH_TREE ? path.resolve(PUBLISH_TREE) : (fs.existsSync(defaultPublishTree) ? defaultPublishTree : null);
+const forbiddenAudioFound = [];
+if (forbiddenTree && fs.existsSync(forbiddenTree)) {
+  for (const rel of FORBIDDEN_PUBLISH_AUDIO) {
+    if (fs.existsSync(path.join(forbiddenTree, rel))) forbiddenAudioFound.push(rel);
+  }
+}
+out.forbidden_publish_audio = {
+  paths: FORBIDDEN_PUBLISH_AUDIO,
+  tree: forbiddenTree,
+  found: forbiddenAudioFound,
+  ok: forbiddenAudioFound.length === 0,
+};
+if (forbiddenAudioFound.length) {
+  console.error(`发布树含 ${forbiddenAudioFound.length} 个未授权音频（P0-2，须移除后重建）：`);
+  for (const f of forbiddenAudioFound) console.error(`  - ${f}`);
+}
+
 let publishAudit = null;
 if (PUBLISH_TREE) {
   const treeAbs = path.resolve(PUBLISH_TREE);
@@ -360,8 +396,10 @@ if (PUBLISH_TREE) {
       endings_present: actual.some((f) => f.startsWith('assets/endings/')),
       baseline_not_in_tree: pl.baseline_not_in_publish_tree || [],
       missing_required_files: pl.missing_required_files || [],
+      forbidden_audio_found: forbiddenAudioFound,
       ok: missingInTree.length === 0 && notInLedger.length === 0 && hashMismatch.length === 0 &&
-        sizeMismatch.length === 0 && invalidStatus.length === 0 && unknownCategory.length === 0 && sdxlHits.length === 0,
+        sizeMismatch.length === 0 && invalidStatus.length === 0 && unknownCategory.length === 0 && sdxlHits.length === 0 &&
+        forbiddenAudioFound.length === 0,
     };
   }
 }
@@ -399,6 +437,7 @@ out.pass =
   out.code_checks.package_font_license_exists &&
   out.third_party_licenses.ok &&
   out.openrail_receipts.ok &&
+  out.forbidden_publish_audio.ok &&
   (!publishAudit || publishAudit.ok) &&
   sourceChecksOk &&
   out.root_assets.gate_lite_mirror_sha_matches_public;

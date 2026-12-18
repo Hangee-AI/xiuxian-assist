@@ -43,6 +43,22 @@ const PHASE_LABEL = {
   'post-1h': '发布后 1h',
 };
 
+// W6-18 / P0-2：无商用授权凭证的遗留音频（W6-15 判 BLOCKED），发布树不得包含。
+// intro-amb.mp3 为项目脚本合成，保留。
+const FORBIDDEN_PUBLISH_AUDIO = [
+  'assets/voice/bgm/bgm-1.mp3',
+  'assets/voice/bgm/bgm-2.mp3',
+  'assets/voice/bgm/bgm-3.mp3',
+  'assets/voice/bgm/bgm-4.mp3',
+  'assets/voice/bgm/bgm-5.mp3',
+  'assets/voice/bgm/bgm-6.mp3',
+  'assets/voice/bgm/battle.mp3',
+  'assets/voice/bgm/ending.mp3',
+  'assets/music/tiyuan-01.mp3',
+  'assets/voice/intro-a-full.mp3',
+  'assets/voice/intro-b-full.mp3',
+];
+
 const TEST_SCRIPTS = [
   'test-ledger.mjs',
   'test-endings.mjs',
@@ -135,7 +151,7 @@ const MANUAL_ITEMS = [
 
 function parseArgs(argv) {
   const opts = { _: [] };
-  const valueFlags = new Set(['--phase', '--url', '--snapshot', '--manual', '--md']);
+  const valueFlags = new Set(['--phase', '--url', '--snapshot', '--manual', '--md', '--publish-tree']);
   const boolFlags = new Set(['--strict', '--json', '--skip-tests', '--no-online', '--help', '-h']);
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -168,7 +184,7 @@ function printHelp() {
 用法：
   node scripts/release-day-check.mjs [--phase all|pre-24h|pre-1h|during|post-1h]
     [--url https://xiuxian1-a10.pages.dev/] [--snapshot <快照json>]
-    [--manual <手填json>] [--skip-tests] [--no-online] [--strict]
+    [--manual <手填json>] [--publish-tree <发布树目录>] [--skip-tests] [--no-online] [--strict]
     [--json] [--md <输出md>]
 
 说明：
@@ -538,6 +554,45 @@ async function main() {
       const last = `${r.stdout}\n${r.stderr}`.trim().split('\n').filter(Boolean).slice(-2).join(' | ');
       const ok = r.status === 0 && /issues:\s*0/.test(`${r.stdout}\n${r.stderr}`);
       return { status: ok ? 'PASS' : 'FAIL', detail: last || `退出码 ${r.status}` };
+    },
+  });
+
+  add({
+    id: 'RIGHTS-01',
+    phases: ['pre-24h', 'pre-1h'],
+    blocking: true,
+    title: '发布树不含未授权音频：8 首 BGM + tiyuan-01 + intro-a/b-full（intro-amb 保留）',
+    detail: '',
+    run: () => {
+      const tree = opts['publish-tree']
+        ? path.resolve(ROOT, opts['publish-tree'])
+        : path.resolve(ROOT, '..', '.publish-tree');
+      const dirs = [];
+      if (fs.existsSync(tree)) dirs.push({ label: tree, abs: tree, prefix: '' });
+      const share = path.join(ROOT, 'dist-share');
+      if (fs.existsSync(share)) dirs.push({ label: 'dist-share', abs: share, prefix: 'dist-share/' });
+      if (!dirs.length) {
+        return {
+          status: 'SKIP',
+          detail: `未找到发布树目录 ${tree}（也无 dist-share）；须在 lead 完整工作区重建发布前复跑`,
+        };
+      }
+      const found = [];
+      for (const d of dirs) {
+        for (const rel of FORBIDDEN_PUBLISH_AUDIO) {
+          if (fs.existsSync(path.join(d.abs, rel))) found.push(`${d.prefix}${rel}`);
+        }
+      }
+      if (found.length) {
+        return {
+          status: 'FAIL',
+          detail: `发布树含 ${found.length} 个未授权音频（P0-2，须从发布树移除后重建）：${found.join('；')}`,
+        };
+      }
+      return {
+        status: 'PASS',
+        detail: `已检查 ${dirs.map((d) => d.label).join(' / ')}：不含 ${FORBIDDEN_PUBLISH_AUDIO.length} 个未授权音频；intro-amb 保留`,
+      };
     },
   });
 
