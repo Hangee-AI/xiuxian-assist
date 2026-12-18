@@ -1,0 +1,84 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    100,
+    999
+  ],
+  "per": [
+    {
+      "seed": 1,
+      "max": "thunder",
+      "count": 9,
+      "pct": "22.50",
+      "kinds": 11
+    },
+    {
+      "seed": 2,
+      "max": "bound",
+      "count": 6,
+      "pct": "15.00",
+      "kinds": 12
+    },
+    {
+      "seed": 3,
+      "max": "thunder",
+      "count": 4,
+      "pct": "10.00",
+      "kinds": 12
+    },
+    {
+      "seed": 4,
+      "max": "stele",
+      "count": 7,
+      "pct": "17.50",
+      "kinds": 12
+    },
+    {
+      "seed": 5,
+      "max": "stele",
+      "count": 7,
+      "pct": "17.50",
+      "kinds": 11
+    },
+    {
+      "seed": 100,
+      "max": "bound",
+      "count": 5,
+      "pct": "12.50",
+      "kinds": 11
+    },
+    {
+      "seed": 999,
+      "max": "bound",
+      "count": 6,
+      "pct": "15.00",
+      "kinds": 12
+    }
+  ],
+  "total": {
+    "stele": 31,
+    "thunder": 32,
+    "bound": 32,
+    "return": 26,
+    "push": 24,
+    "back": 27,
+    "well": 26,
+    "lamp": 25,
+    "none_none": 7,
+    "heir": 21,
+    "nameless": 13,
+    "out": 9,
+    "demon": 7
+  },
+  "n": 280,
+  "kinds": 12,
+  "max": [
+    "thunder",
+    32
+  ],
+  "maxPct": "11.43"
+}

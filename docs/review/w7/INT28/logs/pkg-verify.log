@@ -1,0 +1,14 @@
+$ sha256sum /workspace/lingxu-1.0.0-rc2-playable.zip
+63542a30d21648b3221722f38d9b3dda96aeb52d85d98bdc4753733642da6496  /workspace/lingxu-1.0.0-rc2-playable.zip
+$ unzip -t
+    testing: lingxu-1.0.0-rc2-playable/START.md   OK
+No errors detected in compressed data of /workspace/lingxu-1.0.0-rc2-playable.zip.
+$ file counts
+files=225
+entries=245
+dist_files=224
+dist_bytes=29170390
+pkg_files=225
+pkg_bytes=29171514
+$ diff -rq dist extracted/dist
+diff: 0 differences
