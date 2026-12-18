@@ -2,7 +2,7 @@
 
 > W6-12 重拍对齐版 · 2026-12-18 · 卡 W6-12（`docs/handoff/DISPATCH_W6_1_0RC.md`）
 > 基线：`origin/main = df151f0`（代码 `d73fd8c`）；交付分支 `deliver/W6-12`。
-> 版本：**v0.4.0**（线上实机 `https://xiuxian1-a10.pages.dev`）。
+> 版本：**v0.4.0**（线上实机 `https://xiuxian1-a10.pages.dev`）；**2026-12-19 W7-V1 已将 S01 标题页按本地 `1.0.0-rc.1` 构建重拍（1920×1080 / 390×844）**，其余 26 张仍为 v0.4.0。
 > 文案与数字口径：R-18-06（唯一对外口径）；AI 披露与 P-02 §4-Q7 / P-04 §2 一致。
 > 胶囊规格与生图 brief：`store-assets/CAPSULE-ASSETS-SPEC.md`、`store-assets/CAPSULE-GEN-BRIEF.md`。
 > 实机图清单、复现路径与替换清单：`store-assets/SCREENSHOTS.md`、`store-assets/SCREENSHOT-REPLACEMENTS.md`、`store-assets/capture-manifest.json`。
@@ -36,7 +36,7 @@
 | Library Hero 库主页图 | 3840×1240 PNG | 1920×620 | `hero_library_3840x1240.png` | PENDING（用户侧出图） | 同上；无文字，安全区 860×380 |
 | Library Logo 库徽标 | 1280×720 PNG 透明 | — | `logo_library_1280x720.png` | PENDING（用户侧出图） | 同上；需 SVG + PSD |
 | Community Icon 社区图标 | 184×184 PNG | 32×32 | `icon_community_184x184.png` | PENDING（用户侧出图） | 同上 |
-| 卖点截图 S01–S14 | 1440×900 / 390×844 | — | `p20-sXX-<slug>-v0.4.0-<w>x<h>.png` | **READY（28 张，线上 0.4.0 重拍）** | `docs/packaging/store-assets/screenshots/`；脚本 `store-assets/tools/` |
+| 卖点截图 S01–S14 | S01: 1920×1080 / 390×844；其余: 1440×900 / 390×844 | — | `p20-sXX-<slug>-<version>-<w>x<h>.png` | **READY（S01 已按 1.0.0-rc.1 重拍；其余 26 张线上 0.4.0）** | `docs/packaging/store-assets/screenshots/`；脚本 `store-assets/tools/` |
 
 - 旧 `docs/review/P-20/` 下的 `v0.3.0` 图保留为历史，不再被 P-27 引用；替换清单见 `store-assets/SCREENSHOT-REPLACEMENTS.md`。
 - 截图不烧任何文字；营销文案只在 Steam 文案区，不进图。
@@ -130,7 +130,7 @@
 
 ## 3. 截图顺序（14 条卖点，全部 READY）
 
-> 商店媒体带展示顺序按此表；每条卖点均有 1440×900 与 390×844 实机截图（**线上 v0.4.0**，2026-12-18 重拍）。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
+> 商店媒体带展示顺序按此表；除 S01 已按 `1.0.0-rc.1` 重拍（1920×1080 / 390×844）外，其余每条卖点均为 1440×900 与 390×844 实机截图（**线上 v0.4.0**，2026-12-18 重拍）。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
 > 复现入口：`https://xiuxian1-a10.pages.dev` + `store-assets/tools/make-states.mjs` 合法演示存档 + `store-assets/tools/capture-live-shots.py`；逐图路径/哈希见 `store-assets/SCREENSHOTS.md` 与 `capture-manifest.json`。
 
 | 顺位 | 编号 | 卖点 / 画面 | 1440×900 | 390×844 | 状态 |
@@ -148,13 +148,14 @@
 | 11 | S13 | 人物 44（栏 27 / NPCS 11）/ 命簿 | [1440](store-assets/screenshots/p20-s13-people-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s13-people-v0.4.0-390x844.png) | READY |
 | 12 | S12 | 图鉴 / 旧册十类 244 / 去重 190 | [1440](store-assets/screenshots/p20-s12-codex-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s12-codex-v0.4.0-390x844.png) | READY |
 | 13 | S11 | 结局 CG / 大限 | [1440](store-assets/screenshots/p20-s11-ending-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s11-ending-v0.4.0-390x844.png) | READY（大限页；CG 资源待补） |
-| 14 | S01 | 标题首屏 | [1440](store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png) | READY |
+| 14 | S01 | 标题首屏 | [1920](store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-390x844.png) | READY（1.0.0-rc.1 重拍） |
 
-**截图纪律**：全部来自线上 v0.4.0（`https://xiuxian1-a10.pages.dev`）的真实界面与合法存档；无旧版 v0.3.0 画面、无美术验收页、无开发页面/调试层；不改数字、不合成界面；390 无横向滚动。若 lead 在完整工作区重拍，保持同名覆盖。
+**截图纪律**：除 W7-V1 的 S01 来自本地 `1.0.0-rc.1` 构建外，其余来自线上 v0.4.0（`https://xiuxian1-a10.pages.dev`）的真实界面与合法存档；无旧版 v0.3.0 画面、无美术验收页、无开发页面/调试层；不改数字、不合成界面；390 无横向滚动。若 lead 在完整工作区重拍，保持同名覆盖。
 
 **本次重拍注记**：
 - S05 用「裴七的一枚旧铜钱」第二幕回响：线上 0.4.0 事件卡 flex 布局会把只有立绘没有正文的陈执事账卡压到 11px（详见 `docs/handoff/REPORT_W6-12.md`）。
 - S11 线上 v0.4.0 未部署 `assets/endings/*`（请求回落为 HTML），当前为大限落款占位图；发布树补齐 ending CG 后需原路径重拍，在补齐前不得在商店页标注「结局 CG 实机」。
+- S01：2026-12-19 W7-V1 重拍为 1920×1080 / 390×844，页脚 `v1.0.0-rc.1 · 存档只留本机`，空存档全新标题页。
 - S12 滚动到「旧册 · 十类 244 项 · 去重 190」段落，避开线上面板同时显示的「新玩法 73 项 / 317 / 263」，保证对外只出现 R-18-06 的 244 / 190 口径。
 
 ---
@@ -223,7 +224,7 @@
 | 槽位 | 资产 | 尺寸 | 状态 | 交付责任 |
 |---|---|---|---|---|
 | A1–A7 | 胶囊 / 头图 / 小胶囊 / 库胶囊 / Hero / Logo / 社区图标 | 见 §4 | **PENDING（规格已交；成品待用户侧出图）** | 用户侧出图；规格见 `store-assets/CAPSULE-ASSETS-SPEC.md` |
-| S01–S14 | 14 条卖点实机截图（各 1440+390） | 1440×900 / 390×844 | **READY（28 张，线上 v0.4.0）** | W6-12 已交；路径 `docs/packaging/store-assets/screenshots/` |
+| S01–S14 | 14 条卖点实机截图（S01 1920×1080+390；其余各 1440+390） | S01 1920×1080 / 390×844；其余 1440×900 / 390×844 | **READY（S01=1.0.0-rc.1；其余 26 张=v0.4.0）** | W6-12 已交，W7-V1 重拍 S01；路径 `docs/packaging/store-assets/screenshots/` |
 | T0 | 预告片 78s + 3 条短视频 | 见 P-23 | **PENDING** | P-23 分镜已定；录屏待拍 |
 | C1 | 短/长描述、标签、定价占位、AI 披露 | 文本 | **READY** | P-02/P-20；数字按 R-18-06 |
 | — | 截图脚本、状态生成器与校验脚本 | 脚本 | **READY** | `store-assets/tools/make-states.mjs`、`capture-live-shots.py`、`check-store-assets.mjs` |

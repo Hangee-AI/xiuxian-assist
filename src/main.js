@@ -412,6 +412,7 @@ function openSettings() {
     title: '设置',
     body: `
       <div class="set-rows">
+        <div class="set-row"><div><span class="sr-name">版本</span><span class="sr-note">网页版 ${escapeLegalHtml(LEGAL_CONFIG.version)} · 制作：${escapeLegalHtml(LEGAL_CONFIG.maker)}</span></div></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">适龄提示 ${escapeLegalHtml(LEGAL_CONFIG.age.badge)} · 健康游戏忠告 · 用户协议 · 隐私政策 · 第三方素材与字体授权</span></div>
           <div class="legal-btn-row">

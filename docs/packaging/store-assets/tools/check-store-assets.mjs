@@ -19,8 +19,9 @@ const P27 = path.join(PKG, 'P-27-store-page-design.md');
 const SPEC = path.join(ASSETS, 'CAPSULE-ASSETS-SPEC.md');
 const BRIEF = path.join(ASSETS, 'CAPSULE-GEN-BRIEF.md');
 
+const versionOf = (id) => (id === 'S01' ? 'v1.0.0-rc.1' : 'v0.4.0');
 const TARGETS = [
-  ['S01', 'title', 1440, 900], ['S01', 'title', 390, 844],
+  ['S01', 'title', 1920, 1080], ['S01', 'title', 390, 844],
   ['S02', 'map', 1440, 900], ['S02', 'map', 390, 844],
   ['S03', 'event', 1440, 900], ['S03', 'event', 390, 844],
   ['S04', 'ledger', 1440, 900], ['S04', 'ledger', 390, 844],
@@ -60,7 +61,8 @@ function sha256(file) {
 
 // 1) screenshot files
 for (const [id, slug, w, h] of TARGETS) {
-  const name = `p20-${id.toLowerCase()}-${slug}-v0.4.0-${w}x${h}.png`;
+  const ver = versionOf(id);
+  const name = `p20-${id.toLowerCase()}-${slug}-${ver}-${w}x${h}.png`;
   const f = path.join(SHOTS, name);
   if (!fs.existsSync(f)) { fail(`missing screenshot ${name}`); continue; }
   const sz = pngSize(f);
@@ -68,7 +70,7 @@ for (const [id, slug, w, h] of TARGETS) {
   const bytes = fs.statSync(f).size;
   if (bytes > 8 * 1024 * 1024) fail(`${name} too big ${bytes}`);
   if (bytes < 40 * 1024) fail(`${name} suspiciously small ${bytes}`);
-  if (!name.includes('v0.4.0') || !name.includes(`${w}x${h}`)) fail(`${name} name missing version/resolution`);
+  if (!name.includes(ver) || !name.includes(`${w}x${h}`)) fail(`${name} name missing version/resolution`);
   pass(`${id} ${w}x${h} ${name}`);
 }
 
@@ -79,7 +81,8 @@ else {
   manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   if (manifest.total !== 28) fail(`manifest total ${manifest.total} != 28`);
   else pass('manifest total 28');
-  if (manifest.version !== 'v0.4.0') fail(`manifest version ${manifest.version}`);
+  if (manifest.version !== 'v1.0.0-rc.1') fail(`manifest version ${manifest.version}`);
+  if (manifest.legacy_version !== 'v0.4.0') fail(`manifest legacy_version ${manifest.legacy_version}`);
   if (!/^https:\/\/xiuxian1-a10\.pages\.dev/.test(manifest.base || '')) fail(`manifest base ${manifest.base}`);
   const seen = new Set();
   for (const e of manifest.screenshots || []) {
@@ -87,9 +90,11 @@ else {
     const f = path.join(SHOTS, e.file);
     if (!fs.existsSync(f)) { fail(`manifest file missing ${e.file}`); continue; }
     if (sha256(f) !== e.sha256) fail(`manifest sha mismatch ${e.file}`);
-    if (e.version !== 'v0.4.0') fail(`entry version ${e.id}@${e.viewport}`);
+    if (e.version !== versionOf(e.id)) fail(`entry version ${e.id}@${e.viewport}=${e.version}`);
     if (e.console_errors !== 0) fail(`console errors ${e.id}@${e.viewport}=${e.console_errors}`);
-    if (!/^https:\/\/xiuxian1-a10\.pages\.dev/.test(e.source_url || '')) fail(`source url ${e.id}@${e.viewport}`);
+    const srcOk = /^https:\/\/xiuxian1-a10\.pages\.dev/.test(e.source_url || '')
+      || (e.id === 'S01' && /^http:\/\/127\.0\.0\.1:\d+\//.test(e.source_url || ''));
+    if (!srcOk) fail(`source url ${e.id}@${e.viewport}`);
     if ((e.warnings || []).some((x) => /overflow/i.test(x))) fail(`horizontal overflow ${e.id}@${e.viewport}`);
   }
   if (seen.size !== 28) fail(`manifest unique entries ${seen.size} != 28`);
@@ -102,12 +107,13 @@ else {
   const t = fs.readFileSync(P27, 'utf8');
   const links = [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).filter((s) => s.includes('screenshots/'));
   if (links.length !== 28) fail(`P-27 screenshot links ${links.length} != 28`);
-  else pass('P-27 has 28 v0.4.0 screenshot links');
+  else pass('P-27 has 28 screenshot links');
   for (const l of links) {
     if (l.includes('v0.3.0')) fail(`P-27 still links old screenshot: ${l}`);
     const target = path.resolve(PKG, l);
     if (!fs.existsSync(target)) fail(`P-27 broken link: ${l}`);
-    if (!l.includes('v0.4.0')) fail(`P-27 link missing v0.4.0: ${l}`);
+    const want = /s01-title/.test(l) ? 'v1.0.0-rc.1' : 'v0.4.0';
+    if (!l.includes(want)) fail(`P-27 link missing ${want}: ${l}`);
   }
   for (const line of t.split(/\r?\n/)) {
     if (line.includes('作废')) continue;
