@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- W7-E2 标注段（2026-12-19 · 基线 b00c2f2）：只新增终章页 .end-chapter 样式段；未改路由/存档 key。 -->
 <!-- W7-D5 标注段（碰热文件）：本页只新增破境演出样式段与闪白开关样式；未改路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
@@ -4446,6 +4447,51 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       @media (max-width: 640px) {
         .fc-glyph .w7-ico { max-width: 15px; max-height: 15px; }
         .fg-glyph .w7-ico { max-width: 14px; max-height: 14px; }
+      }
+
+      /* W7-E2 终章页：十二结局各一页可截图的留世内容（题字/判词/底图/这一世留下了什么/回响摘要/分享卡） */
+      .end-chapter { position: relative; margin: 14px 0 4px; padding: 18px 16px 14px;
+        border: 1px solid rgba(232,201,138,.32); border-radius: 6px;
+        background:
+          radial-gradient(120% 80% at 50% 0%, rgba(232,201,138,.10), transparent 62%),
+          linear-gradient(180deg, rgba(16,14,11,.78), rgba(9,8,6,.86)); }
+      .end-chapter .ec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+      .end-chapter .ec-kicker { font-size: 10.5px; letter-spacing: .28em; color: rgba(232,201,138,.72); }
+      .end-chapter .ec-inscription { margin: 6px 0 0; font-family: var(--serif, "Songti SC", serif);
+        font-weight: 400; font-size: 21px; line-height: 1.55; letter-spacing: .12em;
+        color: #f7e3b6; text-shadow: 0 0 18px rgba(232,201,138,.14); }
+      .end-chapter .ec-seal { flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 9px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(178,59,50,.82); border-radius: 2px;
+        font-family: var(--serif, "Songti SC", serif); font-size: 18px; letter-spacing: .06em;
+        color: #e06a5c; background: rgba(178,59,50,.10);
+        box-shadow: inset 0 0 18px rgba(178,59,50,.16); }
+      .end-chapter .end-scene { margin-top: 12px; }
+      .end-chapter .end-scene img { height: 132px; }
+      .end-chapter .ec-verdict { margin-top: 12px; padding: 10px 12px;
+        border-left: 2px solid rgba(232,201,138,.55); background: rgba(232,201,138,.06);
+        font-family: var(--serif, "Songti SC", serif); font-size: 13.5px; line-height: 1.95;
+        letter-spacing: .06em; color: #f2dfb2; }
+      .end-chapter .ec-verdict span { display: inline-block; margin-right: 9px; padding: 0 4px;
+        border: 1px solid rgba(232,201,138,.4); font-family: var(--sans);
+        font-size: 10px; letter-spacing: .22em; color: rgba(242,223,178,.72); vertical-align: 1px; }
+      .end-chapter .ec-block { margin-top: 13px; }
+      .end-chapter .ec-block b { display: block; margin-bottom: 6px;
+        font-family: var(--serif, "Songti SC", serif); font-weight: 400;
+        font-size: 11px; letter-spacing: .26em; color: rgba(232,201,138,.78); }
+      .end-chapter .ec-block ul { margin: 0; padding: 0 0 0 16px; list-style: none; }
+      .end-chapter .ec-block li { position: relative; margin: 0 0 5px;
+        font-size: 12.5px; line-height: 1.85; letter-spacing: .03em; color: rgba(235,225,205,.86); }
+      .end-chapter .ec-block li::before { content: '·'; position: absolute; left: -12px; color: rgba(232,201,138,.55); }
+      .end-chapter .ec-echo li { color: rgba(235,225,205,.7); font-size: 12px; }
+      .end-chapter .ec-foot { display: flex; align-items: center; gap: 10px; margin-top: 14px;
+        padding-top: 11px; border-top: 1px dashed rgba(232,201,138,.16); }
+      .end-chapter .ec-foot-note { font-size: 10.5px; letter-spacing: .12em; color: rgba(232,201,138,.45); }
+      @media (max-width: 640px) {
+        .end-chapter { padding: 14px 11px 12px; }
+        .end-chapter .ec-inscription { font-size: 18px; }
+        .end-chapter .end-scene img { height: 104px; }
+        .end-chapter .ec-block li { font-size: 12px; }
       }
 </style>
     <script>

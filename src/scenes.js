@@ -1,4 +1,10 @@
 /* ============================================================================
+ * W7-E2 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+ * 本卡只加大限 / 离山页的「终章页」呈现层 endingChapterHtml()（题字 / 判词 / 底图 /
+ * 这一世留下了什么 / 回响摘要 / 分享卡入口），数据读 life.endingChapter()；
+ * 不改结局判定、结算、路由与存档 key。回滚：删 endingChapterHtml 与两处调用。
+ * ========================================================================== */
+/* ============================================================================
  * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
  * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
  * 阿蘅 4 表情切换（人物面板 · 仅内存态，不写存档）、人物面板/事件卡/结局登场复用。
@@ -546,17 +552,47 @@ function endingSceneStrip(sceneId) {
     <figcaption>尾景 · ${attrEsc(art.label || '')}</figcaption>
   </figure>`;
 }
-/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。 */
-function endingTaleHtml(e, compact = false) {
+/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。
+   skipHead 供终章页复用：判词与底图已放进终章卡，旧页只留后日谈。 */
+function endingTaleHtml(e, compact = false, skipHead = false) {
   if (!e || !e.key) return '';
   const parts = [];
-  if (e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
-  if (!compact) {
+  if (!skipHead && e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
+  if (!compact && !skipHead) {
     const strip = endingSceneStrip(e.scene);
     if (strip) parts.push(strip);
   }
   if (e.epilogue) parts.push(`<div class="end-after"><b>后日谈</b><p>${attrEsc(e.epilogue)}</p></div>`);
   return parts.length ? `<div class="end-tale">${parts.join('')}</div>` : '';
+}
+
+/* W7-E2 终章页：十二结局各有一页可截图的留世内容。
+   题字 / 判词 / 底图 / 这一世留下了什么 / 回响摘要 / 分享卡入口；只读 life.endingChapter()。 */
+function endingChapterHtml(st, e) {
+  const ch = life.endingChapter(st, e);
+  if (!ch) return '';
+  const strip = endingSceneStrip(ch.scene);
+  return `<section class="end-chapter" data-ending-chapter="${attrEsc(ch.key)}" data-ending-scene="${attrEsc(ch.scene || '')}">
+    <header class="ec-head">
+      <div class="ec-head-main">
+        <div class="ec-kicker">${attrEsc(ch.kicker)}</div>
+        <h3 class="ec-inscription">${attrEsc(ch.inscription)}</h3>
+      </div>
+      <div class="ec-seal" aria-label="结局 ${attrEsc(ch.title)}">${attrEsc(ch.seal)}</div>
+    </header>
+    ${strip}
+    <div class="ec-verdict"><span>判词</span>${attrEsc(ch.verdict)}</div>
+    <div class="ec-block ec-legacy"><b>${attrEsc(ch.legacyTitle)}</b><ul>${ch.legacy
+      .map((x) => `<li>${attrEsc(x)}</li>`)
+      .join('')}</ul></div>
+    <div class="ec-block ec-echo"><b>${attrEsc(ch.echoTitle)}</b><ul>${ch.echo
+      .map((x) => `<li>${attrEsc(x)}</li>`)
+      .join('')}</ul></div>
+    <div class="ec-foot">
+      <button class="btn ghost" id="share-card-chapter" type="button">生成分享卡</button>
+      <span class="ec-foot-note">这一页可以截图带走</span>
+    </div>
+  </section>`;
 }
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
@@ -9028,7 +9064,8 @@ function showDeparture() {
     <div class="end-sec" style="--d:0s">
     <div class="ev-body lx-card-body">${e.lines[0]}</div>
     ${e.lines.slice(1).map((x) => `<div class="panel-text" style="opacity:.72;margin-top:10px">${x}</div>`).join('')}</div>
-    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e)}</div>
+    <div class="end-sec" style="--d:.05s">${endingChapterHtml(state, e)}</div>
+    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e, false, true)}</div>
     <div class="end-sec" style="--d:.1s"><div class="bio-line">${life.bioLine(state)}</div></div>
     ${endingCastBlock(state)}
     ${
@@ -9069,10 +9106,12 @@ function showDeparture() {
   bgm.playEnding();
   sfx('ending_bell', true); // 门后·出：结局钟
   inkTransition('death', { title: '出', line: '门关上了。山还在那里，你不在了。' }); // W7-A5 大限/离山墨幕
-  document.getElementById('share-card')?.addEventListener('click', () => {
+  const openEndShare = () => {
     const model = buildShareCardModel(state);
     openShareCardDialog(model, { notify: toast });
-  });
+  };
+  document.getElementById('share-card')?.addEventListener('click', openEndShare);
+  document.getElementById('share-card-chapter')?.addEventListener('click', openEndShare);
   document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
     e.stopPropagation();
     sfx('brush_write', true);
@@ -9261,7 +9300,8 @@ function showDeath() {
       heir || ending
         ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">${heir ? '传' : ending.title}</div>
             <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div>
-            ${endingTaleHtml(heir || ending)}</div>`
+            ${endingChapterHtml(state, heir || ending)}
+            ${endingTaleHtml(heir || ending, false, true)}</div>`
         : ''
     }
     ${!ending && (life.actOf(state).n < 4 || !l.story.seen.s13_truth)
@@ -9347,12 +9387,14 @@ function showDeath() {
     title: seal,
     line: heir ? '有人接着活。' : (INK_DEATH_LINE[deathCgFam] || '这一世，到这里。'),
   });
-  document.getElementById('share-card')?.addEventListener('click', () => {
+  const openDeathShare = () => {
     const fallbackTitle = heir ? '传' : ending ? ending.title : death.kind === 'unfinished' ? '未竟' : '大限';
     const fallbackVerdict = heir || ending ? '' : body;
     const model = buildShareCardModel(state, { fallbackEnding: { title: fallbackTitle, verdict: fallbackVerdict } });
     openShareCardDialog(model, { notify: toast });
-  });
+  };
+  document.getElementById('share-card')?.addEventListener('click', openDeathShare);
+  document.getElementById('share-card-chapter')?.addEventListener('click', openDeathShare);
   document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
     e.stopPropagation();
     sfx('brush_write', true);

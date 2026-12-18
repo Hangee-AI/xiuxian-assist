@@ -1,0 +1,392 @@
+{
+  "runs": 40,
+  "seedBase": 100,
+  "counts": {
+    "bound": 9,
+    "stele": 6,
+    "none_none": 4,
+    "thunder": 5,
+    "return": 1,
+    "push": 3,
+    "back": 2,
+    "well": 3,
+    "lamp": 2,
+    "heir": 3,
+    "nameless": 2
+  },
+  "shares": {
+    "bound": 22.5,
+    "stele": 15,
+    "none_none": 10,
+    "thunder": 12.5,
+    "return": 2.5,
+    "push": 7.5,
+    "back": 5,
+    "well": 7.5,
+    "lamp": 5,
+    "heir": 7.5,
+    "nameless": 5
+  },
+  "lives": [
+    {
+      "run": 0,
+      "route": "stele",
+      "ending": "bound",
+      "year": 86,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 1,
+      "route": "stele",
+      "ending": "bound",
+      "year": 88,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 2,
+      "route": "stele",
+      "ending": "stele",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 3,
+      "route": "stele",
+      "ending": "stele",
+      "year": 88,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 4,
+      "route": "stele",
+      "ending": "none_none",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 5,
+      "route": "stele",
+      "ending": "stele",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 2
+    },
+    {
+      "run": 6,
+      "route": "stele",
+      "ending": "bound",
+      "year": 81,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 7,
+      "route": "stele",
+      "ending": "bound",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 8,
+      "route": "bound",
+      "ending": "bound",
+      "year": 85,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 9,
+      "route": "bound",
+      "ending": "bound",
+      "year": 85,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 10,
+      "route": "bound",
+      "ending": "bound",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 11,
+      "route": "return",
+      "ending": "thunder",
+      "year": 88,
+      "resolve": "cut",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 12,
+      "route": "return",
+      "ending": "return",
+      "year": 88,
+      "resolve": "cut",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 13,
+      "route": "return",
+      "ending": "thunder",
+      "year": 84,
+      "resolve": "cut",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 14,
+      "route": "push",
+      "ending": "push",
+      "year": 88,
+      "resolve": "swap",
+      "realm": 0,
+      "karma": 4
+    },
+    {
+      "run": 15,
+      "route": "push",
+      "ending": "push",
+      "year": 84,
+      "resolve": "swap",
+      "realm": 0,
+      "karma": 3
+    },
+    {
+      "run": 16,
+      "route": "push",
+      "ending": "push",
+      "year": 84,
+      "resolve": "swap",
+      "realm": 0,
+      "karma": 2
+    },
+    {
+      "run": 17,
+      "route": "back",
+      "ending": "back",
+      "year": 86,
+      "resolve": "flee",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 18,
+      "route": "back",
+      "ending": "none_none",
+      "year": 81,
+      "resolve": "flee",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 19,
+      "route": "back",
+      "ending": "back",
+      "year": 80,
+      "resolve": "flee",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 20,
+      "route": "well",
+      "ending": "well",
+      "year": 99,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 3
+    },
+    {
+      "run": 21,
+      "route": "well",
+      "ending": "well",
+      "year": 100,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 22,
+      "route": "well",
+      "ending": "well",
+      "year": 101,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 23,
+      "route": "lamp",
+      "ending": "lamp",
+      "year": 104,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 24,
+      "route": "lamp",
+      "ending": "lamp",
+      "year": 102,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 25,
+      "route": "demon",
+      "ending": "none_none",
+      "year": 86,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 7
+    },
+    {
+      "run": 26,
+      "route": "demon",
+      "ending": "none_none",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 9
+    },
+    {
+      "run": 27,
+      "route": "heir",
+      "ending": "heir",
+      "year": 85,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 28,
+      "route": "heir",
+      "ending": "heir",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 29,
+      "route": "heir",
+      "ending": "heir",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 30,
+      "route": "nameless",
+      "ending": "nameless",
+      "year": 84,
+      "resolve": "",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 31,
+      "route": "nameless",
+      "ending": "nameless",
+      "year": 82,
+      "resolve": "",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 32,
+      "route": "thunder",
+      "ending": "thunder",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 33,
+      "route": "thunder",
+      "ending": "thunder",
+      "year": 88,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 34,
+      "route": "thunder",
+      "ending": "bound",
+      "year": 80,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    },
+    {
+      "run": 35,
+      "route": "out",
+      "ending": "stele",
+      "year": 104,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 36,
+      "route": "out",
+      "ending": "stele",
+      "year": 438,
+      "resolve": "up",
+      "realm": 3,
+      "karma": 0
+    },
+    {
+      "run": 37,
+      "route": "casual",
+      "ending": "thunder",
+      "year": 85,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 38,
+      "route": "casual",
+      "ending": "stele",
+      "year": 84,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 0
+    },
+    {
+      "run": 39,
+      "route": "casual",
+      "ending": "bound",
+      "year": 88,
+      "resolve": "up",
+      "realm": 0,
+      "karma": 1
+    }
+  ]
+}

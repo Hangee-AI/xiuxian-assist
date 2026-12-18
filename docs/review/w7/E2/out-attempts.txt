@@ -1,0 +1,35 @@
+# W7-E2 根因证据：b00c2f2 基线 280 世里 out（出）路线 14 次全部未到 gateInner
+# 来源：对基线 scripts/sim-endings.mjs 加最小只读打点后跑 7 seed × 40 世（见 baseline/sim-40-seed*.json 同口径）
+# 基线 ROUTES 只在 run=35,36 放 out 轮廓，所以每 seed 2 次 × 7 seed = 14 次。
+
+seed=1 35 => ending=stele year=438 span=438 realm=3 dao=628 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=1 36 => ending=stele year=318 span=318 realm=2 dao=487 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=2 35 => ending=stele year=103 span=103 realm=0 dao=179 mind=0 trib={"ok":true,"rate":0.75,"retried":true} gateInner=false gateReady=false
+seed=2 36 => ending=stele year=440 span=438 realm=3 dao=713 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=3 35 => ending=stele year=320 span=319 realm=2 dao=427 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=3 36 => ending=stele year=380 span=380 realm=3 dao=699 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=4 35 => ending=stele year=434 span=434 realm=3 dao=667 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=4 36 => ending=stele year=197 span=197 realm=1 dao=224 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=5 35 => ending=bound year=198 span=198 realm=1 dao=287 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=5 36 => ending=thunder year=104 span=104 realm=0 dao=219 mind=0 trib={"ok":false,"rate":0.75,"retried":true} gateInner=false gateReady=false
+seed=100 35 => ending=stele year=104 span=104 realm=0 dao=199 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=100 36 => ending=stele year=438 span=438 realm=3 dao=683 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=999 35 => ending=stele year=316 span=316 realm=2 dao=523 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+seed=999 36 => ending=stele year=199 span=198 realm=1 dao=289 mind=0 trib={"ok":true,"rate":0.75,"retried":false} gateInner=false gateReady=false
+
+合计 attempts=14；ending 分布={'bound': 1, 'stele': 12, 'thunder': 1}
+realm 分布={0: 3, 1: 3, 2: 3, 3: 5}；gateInner=true 0 次；gateReady=true 0 次；最高 dao=713
+
+# 典型阻塞链（seed 1 run 35）：
+#   [OUT-TRY] year=328 span=438 realm=3 dao=556 left=110 gate=dao（道行差 4）；
+#   下一次 doOut 用 life.seclude(min(30, left-20)) 闭 30 年 → 到 year≥358 时 left≤80，
+#   breakGate 要求 yearsLeft > 化神 cost 80，从此永久 gate=years（year=366 left=72 … year=430 left=4）。
+# 另一类（seed 4 run 36）：steady 破境在 1→2/2→3 连续失败（失败仍整笔花掉 30/50 年），余寿耗尽停在 realm=1。
+
+# 最小复现（不需要改任何仓库文件）：
+#   git archive b00c2f2 src scripts | tar -x -C /tmp/lx-base
+#   cd /tmp/lx-base && node scripts/sim-endings.mjs --runs=40 --seed=4 --verbose | grep -E '^3[56] '
+# 实测输出：
+#   35 out => stele 434 resolve=up story=39 realm=3 karma=0 track=,,
+#   36 out => stele 197 resolve=up story=41 realm=1 karma=0 track=,,
+# 同样命令跑 seed 1/2/3/4/5/100/999 的 --json（已存 baseline/base-seed*.json）：12 类齐全里没有 out，out=0。

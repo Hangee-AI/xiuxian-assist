@@ -1,0 +1,42 @@
+RUNS 40 counts {
+  bound: 4,
+  stele: 3,
+  thunder: 4,
+  return: 4,
+  push: 4,
+  back: 4,
+  well: 4,
+  lamp: 4,
+  demon: 2,
+  heir: 3,
+  nameless: 2,
+  out: 2
+}
+shares {
+  bound: '10.0%',
+  thunder: '10.0%',
+  return: '10.0%',
+  push: '10.0%',
+  back: '10.0%',
+  well: '10.0%',
+  lamp: '10.0%',
+  stele: '7.5%',
+  heir: '7.5%',
+  demon: '5.0%',
+  nameless: '5.0%',
+  out: '5.0%'
+}
+codex totals at end {
+  got: 99,
+  all: 244,
+  baseGot: 99,
+  baseAll: 244,
+  baseDedupGot: 49,
+  baseDedupAll: 190,
+  playGot: 2,
+  playAll: 73,
+  combinedGot: 101,
+  combinedAll: 317,
+  dedupGot: 51,
+  dedupAll: 263
+}

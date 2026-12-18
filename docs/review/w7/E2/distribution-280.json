@@ -1,0 +1,308 @@
+{
+  "base": {
+    "label": "baseline",
+    "total": {
+      "stele": 42,
+      "thunder": 45,
+      "bound": 62,
+      "return": 18,
+      "push": 17,
+      "back": 16,
+      "well": 17,
+      "lamp": 12,
+      "demon": 4,
+      "heir": 21,
+      "nameless": 13
+    },
+    "none": 13,
+    "per": [
+      {
+        "seed": 1,
+        "counts": {
+          "stele": 4,
+          "thunder": 5,
+          "bound": 11,
+          "return": 3,
+          "push": 3,
+          "back": 3,
+          "well": 3,
+          "lamp": 2,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 11,
+        "maxPct": 27.5
+      },
+      {
+        "seed": 2,
+        "counts": {
+          "bound": 9,
+          "stele": 5,
+          "thunder": 7,
+          "return": 3,
+          "push": 3,
+          "back": 2,
+          "well": 2,
+          "none_none": 2,
+          "lamp": 1,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 9,
+        "maxPct": 22.5
+      },
+      {
+        "seed": 3,
+        "counts": {
+          "bound": 9,
+          "stele": 7,
+          "thunder": 7,
+          "return": 3,
+          "push": 3,
+          "back": 2,
+          "well": 2,
+          "lamp": 2,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 1
+        },
+        "max": 9,
+        "maxPct": 22.5
+      },
+      {
+        "seed": 4,
+        "counts": {
+          "stele": 8,
+          "none_none": 2,
+          "bound": 7,
+          "thunder": 6,
+          "return": 3,
+          "push": 2,
+          "back": 3,
+          "well": 2,
+          "lamp": 2,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 8,
+        "maxPct": 20
+      },
+      {
+        "seed": 5,
+        "counts": {
+          "bound": 7,
+          "stele": 5,
+          "thunder": 10,
+          "return": 2,
+          "none_none": 5,
+          "push": 1,
+          "back": 2,
+          "well": 2,
+          "lamp": 1,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 10,
+        "maxPct": 25
+      },
+      {
+        "seed": 100,
+        "counts": {
+          "bound": 9,
+          "stele": 6,
+          "none_none": 4,
+          "thunder": 5,
+          "return": 1,
+          "push": 3,
+          "back": 2,
+          "well": 3,
+          "lamp": 2,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 9,
+        "maxPct": 22.5
+      },
+      {
+        "seed": 999,
+        "counts": {
+          "stele": 7,
+          "bound": 10,
+          "thunder": 5,
+          "return": 3,
+          "push": 2,
+          "back": 2,
+          "well": 3,
+          "lamp": 2,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 10,
+        "maxPct": 25
+      }
+    ],
+    "maxPerPct": 27.5,
+    "maxCombPct": 22.1,
+    "maxComb": 62
+  },
+  "fin": {
+    "label": "final",
+    "total": {
+      "thunder": 31,
+      "stele": 31,
+      "bound": 31,
+      "return": 26,
+      "push": 25,
+      "back": 24,
+      "well": 25,
+      "lamp": 27,
+      "demon": 13,
+      "heir": 21,
+      "nameless": 14,
+      "out": 10
+    },
+    "none": 2,
+    "per": [
+      {
+        "seed": 1,
+        "counts": {
+          "thunder": 3,
+          "stele": 4,
+          "bound": 5,
+          "return": 4,
+          "push": 3,
+          "none_none": 1,
+          "back": 4,
+          "well": 4,
+          "lamp": 4,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2,
+          "out": 1
+        },
+        "max": 5,
+        "maxPct": 12.5
+      },
+      {
+        "seed": 2,
+        "counts": {
+          "stele": 4,
+          "bound": 4,
+          "return": 3,
+          "thunder": 5,
+          "push": 4,
+          "back": 3,
+          "well": 3,
+          "lamp": 4,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2,
+          "out": 3
+        },
+        "max": 5,
+        "maxPct": 12.5
+      },
+      {
+        "seed": 3,
+        "counts": {
+          "stele": 4,
+          "bound": 6,
+          "return": 4,
+          "push": 4,
+          "back": 3,
+          "thunder": 5,
+          "well": 3,
+          "lamp": 4,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2
+        },
+        "max": 6,
+        "maxPct": 15
+      },
+      {
+        "seed": 4,
+        "counts": {
+          "bound": 4,
+          "stele": 3,
+          "thunder": 4,
+          "return": 4,
+          "push": 4,
+          "back": 4,
+          "well": 4,
+          "lamp": 4,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2,
+          "out": 2
+        },
+        "max": 4,
+        "maxPct": 10
+      },
+      {
+        "seed": 5,
+        "counts": {
+          "bound": 4,
+          "stele": 5,
+          "thunder": 7,
+          "return": 3,
+          "push": 3,
+          "back": 3,
+          "well": 3,
+          "lamp": 4,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2,
+          "out": 1
+        },
+        "max": 7,
+        "maxPct": 17.5
+      },
+      {
+        "seed": 100,
+        "counts": {
+          "stele": 4,
+          "bound": 5,
+          "return": 4,
+          "push": 4,
+          "back": 4,
+          "well": 4,
+          "lamp": 3,
+          "thunder": 3,
+          "demon": 2,
+          "heir": 3,
+          "nameless": 2,
+          "out": 2
+        },
+        "max": 5,
+        "maxPct": 12.5
+      },
+      {
+        "seed": 999,
+        "counts": {
+          "stele": 7,
+          "thunder": 4,
+          "bound": 3,
+          "return": 4,
+          "push": 3,
+          "none_none": 1,
+          "back": 3,
+          "well": 4,
+          "lamp": 4,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 2,
+          "out": 1
+        },
+        "max": 7,
+        "maxPct": 17.5
+      }
+    ],
+    "maxPerPct": 17.5,
+    "maxCombPct": 11.1,
+    "maxComb": 31
+  }
+}
