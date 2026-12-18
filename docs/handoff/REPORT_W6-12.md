@@ -125,8 +125,13 @@
 
 ## 6. git ls-remote 证明
 
-（见下方「推送后回填」；首次提交推送后记录远端 branch 与 main 指纹。）
+首次提交 `e230ddc` 推送 `deliver/W6-12` 成功后，执行：
 
 ```text
-待回填
+$ git ls-remote origin refs/heads/main refs/heads/deliver/W6-12
+e230ddc823b9ca9b25fa366acd6b4385d2eabdc2	refs/heads/deliver/W6-12
+df151f0733ffdf13dd9b0cf81448916da5b4fdef	refs/heads/main
 ```
+
+- `deliver/W6-12` 已存在于远端（首次推送为快进新建分支，无 force-push）；`main` 仍是 `df151f0`（未被改动）。
+- 本报告 §6 的追加提交只更新证明文本，随后同样快进推送到 `deliver/W6-12`；`main` 保持不变。
