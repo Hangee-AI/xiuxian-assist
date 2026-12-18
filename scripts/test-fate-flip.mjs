@@ -205,6 +205,10 @@ try {
       }
     }
     await clickSel('#menu-new');
+    // W7-A1 序章在首局身份层之前播放；本用例只验 W7-A4 命格翻牌，先点「跳过序章」。
+    if (await waitFor("!!document.getElementById('lx-pg-skip')", 4000, 50)) {
+      await clickSel('#lx-pg-skip');
+    }
     if (!(await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 12000))) {
       throw new Error(`${vp.id}: 首局身份层未出现`);
     }

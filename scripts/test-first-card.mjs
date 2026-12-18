@@ -228,6 +228,10 @@ try {
     await snap(`${vp.id}-01-title.png`);
 
     await click('#menu-new');
+    // W7-A1 序章在首局身份层之前播放；本用例只验 W7-A2 首卡节奏，先点「跳过序章」。
+    if (await waitFor("!!document.getElementById('lx-pg-skip')", 4000)) {
+      await click('#lx-pg-skip');
+    }
     await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 12000);
     addTime(1.2, 'transition', '标题→首局身份层');
     const identityText = await visibleText('#first-run');
