@@ -1,0 +1,32 @@
+ docs/handoff/REPORT_W7-D5.md                       |  168 ++
+ docs/review/w7/D5/browser-evidence.json            | 2337 ++++++++++++++++++++
+ docs/review/w7/D5/capture.py                       |  450 ++++
+ docs/review/w7/D5/shots/1440-1-zhuji-success.png   |  Bin 0 -> 990807 bytes
+ docs/review/w7/D5/shots/1440-2-jindan-success.png  |  Bin 0 -> 969075 bytes
+ .../review/w7/D5/shots/1440-3-yuanying-success.png |  Bin 0 -> 959823 bytes
+ docs/review/w7/D5/shots/1440-4-huashen-success.png |  Bin 0 -> 990089 bytes
+ docs/review/w7/D5/shots/1440-break-panel.png       |  Bin 0 -> 506627 bytes
+ .../w7/D5/shots/1440-fail-force-yuanying.png       |  Bin 0 -> 852567 bytes
+ docs/review/w7/D5/shots/1440-flashoff-zhuji.png    |  Bin 0 -> 991350 bytes
+ docs/review/w7/D5/shots/1440-low-zhuji.png         |  Bin 0 -> 954494 bytes
+ docs/review/w7/D5/shots/1440-reduced-zhuji.png     |  Bin 0 -> 954494 bytes
+ docs/review/w7/D5/shots/1440-settings-flash.png    |  Bin 0 -> 473099 bytes
+ docs/review/w7/D5/shots/390-1-zhuji-success.png    |  Bin 0 -> 298717 bytes
+ docs/review/w7/D5/shots/390-2-jindan-success.png   |  Bin 0 -> 297014 bytes
+ docs/review/w7/D5/shots/390-3-yuanying-success.png |  Bin 0 -> 293495 bytes
+ docs/review/w7/D5/shots/390-4-huashen-success.png  |  Bin 0 -> 300315 bytes
+ docs/review/w7/D5/shots/390-break-panel.png        |  Bin 0 -> 140261 bytes
+ .../review/w7/D5/shots/390-fail-force-yuanying.png |  Bin 0 -> 280186 bytes
+ docs/review/w7/D5/shots/390-flashoff-zhuji.png     |  Bin 0 -> 298360 bytes
+ docs/review/w7/D5/shots/390-low-zhuji.png          |  Bin 0 -> 277201 bytes
+ docs/review/w7/D5/shots/390-reduced-zhuji.png      |  Bin 0 -> 277201 bytes
+ docs/review/w7/D5/shots/390-settings-flash.png     |  Bin 0 -> 128374 bytes
+ docs/review/w7/D5/videos/1440-breaking.mp4         |  Bin 0 -> 2422746 bytes
+ docs/review/w7/D5/videos/390-breaking.mp4          |  Bin 0 -> 830305 bytes
+ scenes.html                                        |  199 +-
+ scripts/test-breaking-cine.mjs                     |  127 ++
+ src/break-cine.js                                  |  422 ++++
+ src/main.js                                        |    5 +
+ src/scenes.js                                      |  108 +-
+ src/settings.js                                    |    3 +
+ 31 files changed, 3734 insertions(+), 85 deletions(-)

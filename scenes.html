@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- W7-D5 标注段（碰热文件）：本页只新增破境演出样式段与闪白开关样式；未改路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -805,40 +806,182 @@
         .ev-keyhint { display: none; }
         .ev-years { margin-top: 10px; }
       }
-      /* 破境：全屏雷 + 字卡 */
-      #break-cine { position: fixed; inset: 0; z-index: 46; display: none; background: #05070b;
-        align-items: center; justify-content: center; flex-direction: column; }
-      #break-cine.on { display: flex; animation: bcIn .46s ease both; }
-      #break-cine.out { animation: bcOut .5s ease both; }
+      /* W7-D5 破境演出：天地异象 + 人物姿态 + 文案落款。
+         所有时长/节拍由 src/break-cine.js 驱动；这里只管画面与降级样式。 */
+      #break-cine { position: fixed; inset: 0; z-index: 46; display: none; overflow: hidden; background: #05070b;
+        color: var(--bc-accent, #f4e3b6); --bc-accent: #f4e3b6; --bc-accent-soft: rgba(244,227,182,.72);
+        --bc-line: rgba(232,201,138,.34); }
+      #break-cine.bc-motif-dawn { --bc-accent: #f4dfa8; --bc-accent-soft: rgba(244,223,168,.72); --bc-line: rgba(244,223,168,.34); }
+      #break-cine.bc-motif-thunder { --bc-accent: #dfe8ff; --bc-accent-soft: rgba(206,220,255,.74); --bc-line: rgba(190,210,255,.34); }
+      #break-cine.bc-motif-demon { --bc-accent: #e6b0a2; --bc-accent-soft: rgba(224,160,138,.74); --bc-line: rgba(190,82,66,.42); }
+      #break-cine.bc-motif-sword { --bc-accent: #f4e9c8; --bc-accent-soft: rgba(244,233,200,.74); --bc-line: rgba(214,236,255,.36); }
+      #break-cine.fail { --bc-accent: #d9b7ab; --bc-accent-soft: rgba(224,160,138,.72); --bc-line: rgba(190,82,66,.4); }
+      #break-cine.on { display: block; animation: bcIn .4s ease both; }
+      #break-cine.out { animation: bcOut .4s ease both; }
       @keyframes bcIn { from { opacity: 0; } to { opacity: 1; } }
       @keyframes bcOut { from { opacity: 1; } to { opacity: 0; } }
-      #break-cine .bc-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      #break-cine .bc-bg { position: absolute; inset: -4%; background-size: cover; background-position: center;
+        opacity: 0; transform: scale(1.05); filter: brightness(.32) saturate(.72) blur(1.5px);
+        transition: opacity .75s ease, transform 1.6s cubic-bezier(.16,.8,.2,1), filter .75s ease; }
+      #break-cine.on .bc-bg { opacity: 1; transform: scale(1); }
+      #break-cine .bc-omen-bg { opacity: 0; filter: brightness(.6) saturate(.9) blur(.5px); mix-blend-mode: screen; }
+      #break-cine.omen-on .bc-omen-bg { opacity: .68; transform: scale(1.04); }
+      #break-cine.fail .bc-omen-bg { filter: brightness(.38) saturate(.45) blur(1px); }
+      #break-cine .bc-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+      #break-cine .bc-cloud-layer { position: absolute; inset: -18%; opacity: .32; mix-blend-mode: screen;
+        background: url('./assets/textures/cloud.jpg') center/cover no-repeat;
+        filter: contrast(1.3) brightness(.8) blur(1px); animation: bcCloud 12s ease-in-out infinite alternate; }
+      @keyframes bcCloud { from { transform: translate3d(-2%, -1%, 0) scale(1.03); } to { transform: translate3d(2%, 1%, 0) scale(1.08); } }
+      #break-cine .bc-rays { position: absolute; inset: -20%; opacity: 0; background:
+        radial-gradient(ellipse at 50% 18%, rgba(255,236,190,.34), transparent 48%),
+        conic-gradient(from 190deg at 50% 12%, transparent 0deg, rgba(255,236,190,.16) 18deg, transparent 36deg, rgba(255,236,190,.1) 58deg, transparent 80deg);
+        mix-blend-mode: screen; transition: opacity .8s ease; animation: bcRays 8s ease-in-out infinite alternate; }
+      #break-cine.omen-on .bc-rays { opacity: .85; }
+      #break-cine.bc-motif-thunder .bc-rays { opacity: .28; background: radial-gradient(ellipse at 50% 14%, rgba(190,214,255,.28), transparent 50%); }
+      #break-cine.bc-motif-demon .bc-rays { opacity: .35; background: radial-gradient(ellipse at 50% 20%, rgba(200,90,70,.26), transparent 52%); }
+      #break-cine.bc-motif-sword .bc-rays { opacity: .5; }
+      #break-cine.fail .bc-rays { opacity: .25; }
+      @keyframes bcRays { from { transform: scale(1) rotate(-1deg); opacity: .55; } to { transform: scale(1.06) rotate(1.5deg); opacity: .9; } }
+      #break-cine .bc-swordlight { position: absolute; left: 58%; top: -30%; width: 18vw; height: 160%;
+        background: linear-gradient(180deg, transparent 0%, rgba(255,246,210,.05) 18%, rgba(255,246,210,.85) 46%, rgba(214,236,255,.55) 62%, transparent 100%);
+        transform: rotate(32deg) translateY(-18%); transform-origin: 50% 0; opacity: 0; filter: blur(1px);
+        mix-blend-mode: screen; transition: opacity .5s ease; }
+      #break-cine.bc-motif-sword.impact-on .bc-swordlight { opacity: 1; animation: bcSword 1.5s cubic-bezier(.16,.8,.2,1) both; }
+      #break-cine.bc-motif-dawn.omen-on .bc-swordlight { opacity: .32; transform: rotate(38deg) translateY(-8%); }
+      @keyframes bcSword { 0% { opacity: 0; transform: rotate(32deg) translateY(-38%) scaleX(.4); }
+        35% { opacity: 1; transform: rotate(32deg) translateY(-6%) scaleX(1.1); }
+        100% { opacity: .2; transform: rotate(32deg) translateY(10%) scaleX(.7); } }
+      #break-cine .bc-demon { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+      #break-cine.bc-motif-demon.omen-on .bc-demon,
+      #break-cine[data-mode="force"].impact-on .bc-demon,
+      #break-cine.fail .bc-demon { opacity: 1; }
+      #break-cine .bc-demon i { position: absolute; left: 50%; top: 46%; width: 26vw; height: 34vh; transform: translate(-50%,-50%);
+        background: radial-gradient(ellipse at 50% 46%, rgba(10,4,6,.92), rgba(50,14,16,.55) 44%, transparent 72%);
+        filter: blur(10px); animation: bcDemon 3.4s ease-in-out infinite alternate; }
+      #break-cine .bc-demon i:first-child::before,
+      #break-cine .bc-demon i:first-child::after { content: ''; position: absolute; top: 42%; width: 22%; height: 5%; border-radius: 50%;
+        background: rgba(232,120,96,.75); box-shadow: 0 0 18px rgba(224,90,70,.8); }
+      #break-cine .bc-demon i:first-child::before { left: 22%; transform: rotate(14deg); }
+      #break-cine .bc-demon i:first-child::after { right: 22%; transform: rotate(-14deg); }
+      #break-cine .bc-demon i:last-child { width: 42vw; height: 42vh; opacity: .5; filter: blur(26px);
+        background: radial-gradient(ellipse at 50% 50%, rgba(120,24,20,.4), transparent 68%); animation-delay: -1.4s; }
+      @keyframes bcDemon { from { transform: translate(-50%,-50%) scale(.96); opacity: .72; } to { transform: translate(-50%,-52%) scale(1.06); opacity: 1; } }
+      #break-cine .bc-bolt { position: absolute; top: -4%; height: 108%; width: 34vw; opacity: 0;
+        stroke: var(--bc-accent); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round;
+        filter: drop-shadow(0 0 12px var(--bc-accent)); pointer-events: none; }
+      #break-cine .bc-bolt-a { left: 12%; }
+      #break-cine .bc-bolt-b { right: 8%; width: 26vw; stroke-width: 2.4; opacity: .8; }
+      #break-cine.bc-motif-thunder .bc-bolt,
+      #break-cine.bc-motif-demon .bc-bolt,
+      #break-cine.bc-motif-sword .bc-bolt { opacity: .28; }
+      #break-cine.bc-motif-thunder.impact-on .bc-bolt-a,
+      #break-cine.bc-motif-demon.impact-on .bc-bolt-a { animation: bcBolt .52s ease-out both; }
+      #break-cine.bc-motif-thunder.impact-on .bc-bolt-b { animation: bcBolt .62s ease-out .12s both; }
+      @keyframes bcBolt { 0% { opacity: 0; } 15% { opacity: 1; } 35% { opacity: .35; } 50% { opacity: 1; } 100% { opacity: .12; } }
+      #break-cine .bc-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 44%, rgba(4,6,11,.2) 0%, rgba(4,6,11,.5) 46%, rgba(3,5,9,.88) 100%),
+                    linear-gradient(180deg, rgba(3,5,9,.55), transparent 26%, transparent 72%, rgba(3,5,9,.82)); }
+      #break-cine .bc-figure { position: absolute; right: 9%; bottom: 3%; z-index: 3; height: min(58vh, 520px); width: auto;
+        color: var(--bc-accent); opacity: .92; pointer-events: none; filter: drop-shadow(0 0 22px rgba(0,0,0,.55));
+        animation: bcFigureFloat 4.6s ease-in-out infinite alternate; }
+      #break-cine .bc-figure svg { display: block; height: 100%; width: auto; overflow: visible; }
+      #break-cine .bc-figure .fig { opacity: 0; transition: opacity .32s ease; }
+      #break-cine .bc-figure[data-pose="sit"] .fig-sit,
+      #break-cine .bc-figure[data-pose="rise"] .fig-rise,
+      #break-cine .bc-figure[data-pose="point"] .fig-point,
+      #break-cine .bc-figure[data-pose="stand"] .fig-stand,
+      #break-cine .bc-figure[data-pose="ascend"] .fig-ascend,
+      #break-cine .bc-figure[data-pose="kneel"] .fig-kneel { opacity: 1; }
+      #break-cine .bc-figure .fig-robe { fill: rgba(3,5,9,.86); stroke: currentColor; stroke-width: 1.2; stroke-opacity: .42; }
+      #break-cine .bc-figure .fig-head,
+      #break-cine .bc-figure .fig-knot { fill: rgba(3,5,9,.9); stroke: currentColor; stroke-width: 1.2; stroke-opacity: .45; }
+      #break-cine .bc-figure .fig-line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-opacity: .58; stroke-linecap: round; }
+      #break-cine .bc-figure .fig-sword { fill: none; stroke: currentColor; stroke-width: 3; stroke-opacity: .9; stroke-linecap: round;
+        filter: drop-shadow(0 0 8px currentColor); }
+      #break-cine .bc-figure .fig-shadow { fill: rgba(0,0,0,.55); }
+      #break-cine.impact-on .bc-figure { animation-duration: 2.8s; }
+      @keyframes bcFigureFloat { from { transform: translateY(0) scale(1); } to { transform: translateY(-8px) scale(1.012); } }
+      #break-cine .bc-flash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
       #break-cine .bc-flash.on { animation: bcFlash .34s ease-out; }
       @keyframes bcFlash { 0% { opacity: 0; } 12% { opacity: .92; } 100% { opacity: 0; } }
-      #break-cine .bc-rank { font-family: var(--serif); font-size: 126px; letter-spacing: .22em; color: #f4e3b6;
-        text-indent: .22em; opacity: 0; text-shadow: 0 0 42px rgba(240,206,140,.35); }
-      #break-cine .bc-rank.on { animation: bcRank 1.1s cubic-bezier(.16,.9,.2,1) both; }
-      @keyframes bcRank { 0% { opacity: 0; transform: scale(1.7); filter: blur(9px); }
-        40% { opacity: 1; transform: scale(.98); filter: blur(0); } 100% { opacity: 1; transform: scale(1); } }
-      #break-cine .bc-kicker { font-size: 11.5px; letter-spacing: .42em; color: rgba(232,201,138,.66); opacity: 0; margin-bottom: 6px; }
-      #break-cine.on .bc-kicker { animation: bcFade .7s ease .12s both; }
-      #break-cine .bc-gains { margin-top: 26px; opacity: 0; text-align: center; }
-      #break-cine .bc-gains.on { animation: bcFade .8s ease .1s both; }
-      @keyframes bcFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-      #break-cine .bc-gain { font-size: 13px; letter-spacing: .1em; color: rgba(233,227,211,.8); margin: 7px 0; }
-      #break-cine .bc-gain b { color: #f2dfb2; font-weight: 500; margin-left: 8px; }
-      #break-cine .bc-line { max-width: min(560px, 86vw); margin-top: 20px; text-align: center; font-size: 14px;
-        line-height: 2; letter-spacing: .06em; color: rgba(233,227,211,.78); opacity: 0; }
-      #break-cine .bc-line.on { animation: bcFade .8s ease .08s both; }
-      #break-cine.fail .bc-rank { color: #d9b7ab; text-shadow: 0 0 36px rgba(200,130,105,.26); }
-      #break-cine.fail .bc-kicker { color: rgba(224,160,138,.72); }
       #break-cine.fail .bc-flash { background: #e8c9bd; }
-      #break-cine .bc-hint { position: absolute; bottom: 34px; font-size: 11px; letter-spacing: .26em; color: rgba(233,227,211,.35); }
+      #break-cine[data-flash="off"] .bc-flash { display: none !important; }
+      #break-cine .bc-inner { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; text-align: center; padding: 4vh 26px 7vh; pointer-events: none; }
+      #break-cine .bc-omen-label { font-size: 12px; letter-spacing: .34em; color: var(--bc-accent-soft); opacity: 0; margin-bottom: 12px;
+        text-shadow: 0 0 18px rgba(0,0,0,.8); }
+      #break-cine .bc-omen-label.on { animation: bcFade .8s ease both; }
+      #break-cine .bc-kicker { font-size: 11.5px; letter-spacing: .46em; color: var(--bc-accent-soft); opacity: 0; margin-bottom: 4px; }
+      #break-cine .bc-kicker.on { animation: bcFade .7s ease both; }
+      #break-cine .bc-rank { font-family: var(--serif); font-size: clamp(72px, 11vw, 132px); line-height: 1.04; letter-spacing: .22em;
+        text-indent: .22em; color: var(--bc-accent); opacity: 0; text-shadow: 0 0 46px rgba(240,206,140,.34), 0 2px 20px rgba(0,0,0,.7); }
+      #break-cine .bc-rank.on { animation: bcRank 1.05s cubic-bezier(.16,.9,.2,1) both; }
+      @keyframes bcRank { 0% { opacity: 0; transform: scale(1.65); filter: blur(9px); }
+        42% { opacity: 1; transform: scale(.98); filter: blur(0); } 100% { opacity: 1; transform: scale(1); } }
+      #break-cine .bc-line { max-width: min(580px, 86vw); margin-top: 18px; text-align: center; font-size: 14px; line-height: 2;
+        letter-spacing: .06em; color: rgba(233,227,211,.8); opacity: 0; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+      #break-cine .bc-line.on { animation: bcFade .8s ease both; }
+      #break-cine .bc-gains { margin-top: 20px; opacity: 0; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+      #break-cine .bc-gains.on { animation: bcFade .8s ease both; }
+      #break-cine .bc-gain { font-size: 13px; letter-spacing: .1em; color: rgba(233,227,211,.8); margin: 2px 0; }
+      #break-cine .bc-gain b { color: var(--bc-accent); font-weight: 500; margin-left: 8px; }
+      #break-cine .bc-meta { margin-top: 10px; font-size: 11px; letter-spacing: .18em; color: rgba(233,227,211,.38); min-height: 1em; }
+      @keyframes bcFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      #break-cine .bc-inscription { position: absolute; right: clamp(18px, 5vw, 68px); bottom: clamp(58px, 11vh, 110px); z-index: 4;
+        display: flex; align-items: flex-end; gap: 12px; opacity: 0; pointer-events: none; }
+      #break-cine .bc-inscription.on { animation: bcFade .8s ease both; }
+      #break-cine .bc-inscribe { writing-mode: vertical-rl; text-orientation: upright; font-family: var(--serif); font-size: 13px;
+        letter-spacing: .28em; line-height: 1.5; color: rgba(244,227,182,.68); border-right: 1px solid var(--bc-line); padding-right: 9px;
+        text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+      #break-cine .bc-seal { width: 54px; height: 54px; display: grid; place-items: center; writing-mode: vertical-rl; text-orientation: upright;
+        font-family: var(--serif); font-size: 16px; letter-spacing: .12em; color: #e6b09e; border: 2px solid rgba(190,82,66,.72);
+        border-radius: 5px; background: rgba(120,36,28,.16); box-shadow: 0 0 18px rgba(190,82,66,.18), inset 0 0 10px rgba(190,82,66,.12);
+        transform: rotate(-2deg); }
+      #break-cine.fail .bc-seal { color: #d9b7ab; border-color: rgba(224,160,138,.65); background: rgba(120,70,55,.12); }
+      #break-cine .bc-skip { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 5;
+        border: 1px solid rgba(232,201,138,.24); background: rgba(5,7,11,.45); color: rgba(233,227,211,.55);
+        border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 11px; letter-spacing: .24em; cursor: pointer;
+        backdrop-filter: blur(4px); }
+      #break-cine .bc-skip:hover, #break-cine .bc-skip:focus-visible { color: #ffe6a8; border-color: rgba(240,214,158,.7); outline: none; }
+      /* reduceMotion / 低画质：等效但克制。信息一次给全，不闪白、不飘动、不逐拍砸字。 */
+      #break-cine.restrained .bc-bg { transition: none; transform: none; filter: brightness(.3) saturate(.58); }
+      #break-cine.restrained .bc-omen-bg { opacity: .42; }
+      #break-cine.restrained .bc-cloud-layer,
+      #break-cine.restrained .bc-rays,
+      #break-cine.restrained .bc-swordlight,
+      #break-cine.restrained .bc-demon i,
+      #break-cine.restrained .bc-bolt,
+      #break-cine.restrained .bc-figure { animation: none !important; }
+      #break-cine.restrained .bc-cloud-layer { opacity: .2; transform: none; }
+      #break-cine.restrained .bc-rays { opacity: .35; transform: none; }
+      #break-cine.restrained .bc-swordlight { opacity: .38; transform: rotate(32deg) translateY(-8%); }
+      #break-cine.restrained .bc-demon { opacity: .55; }
+      #break-cine.restrained .bc-bolt { opacity: .22; }
+      #break-cine.restrained .bc-omen-label,
+      #break-cine.restrained .bc-kicker,
+      #break-cine.restrained .bc-rank,
+      #break-cine.restrained .bc-line,
+      #break-cine.restrained .bc-gains,
+      #break-cine.restrained .bc-inscription { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+      #break-cine.restrained .bc-figure .fig { transition: none; }
+      #break-cine.restrained .bc-figure { opacity: .72; filter: drop-shadow(0 0 18px rgba(0,0,0,.5)); }
+      #break-cine.restrained .bc-flash { display: none !important; }
       @media (max-width: 640px) {
-        #break-cine .bc-rank { font-size: 76px; letter-spacing: .16em; text-indent: .16em; }
-        #break-cine .bc-line { font-size: 13px; line-height: 1.85; margin-top: 14px; }
-        #break-cine .bc-gains { margin-top: 16px; }
-        #break-cine .bc-hint { bottom: 22px; }
+        #break-cine .bc-rank { font-size: clamp(58px, 19vw, 78px); letter-spacing: .16em; text-indent: .16em; }
+        #break-cine .bc-omen-label { font-size: 10px; letter-spacing: .2em; margin-bottom: 8px; }
+        #break-cine .bc-kicker { font-size: 10px; letter-spacing: .3em; }
+        #break-cine .bc-line { font-size: 12.5px; line-height: 1.8; margin-top: 12px; max-width: 88vw; }
+        #break-cine .bc-gains { margin-top: 12px; gap: 2px 12px; }
+        #break-cine .bc-gain { font-size: 11.5px; }
+        #break-cine .bc-meta { font-size: 10px; letter-spacing: .1em; }
+        #break-cine .bc-inner { padding: 3vh 14px 18vh; }
+        #break-cine .bc-figure { right: auto; left: 50%; transform: translateX(-50%); height: 32vh; bottom: 1%; opacity: .38; animation: none; }
+        #break-cine .bc-inscription { right: 12px; bottom: 58px; gap: 7px; }
+        #break-cine .bc-inscribe { font-size: 10px; letter-spacing: .18em; padding-right: 6px; }
+        #break-cine .bc-seal { width: 40px; height: 40px; font-size: 12px; }
+        #break-cine .bc-skip { bottom: 16px; padding: 6px 12px; font-size: 10px; letter-spacing: .16em; }
+        #break-cine .bc-bolt-a { left: 2%; width: 48vw; }
+        #break-cine .bc-bolt-b { right: 0; width: 38vw; }
       }
       /* I-03 破境试炼：一屏三选一 */
       .bt-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }

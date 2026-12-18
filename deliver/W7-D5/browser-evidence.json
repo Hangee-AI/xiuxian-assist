@@ -1,0 +1,2337 @@
+{
+  "generatedAt": "2026-12-19 00:29:22",
+  "base": "http://127.0.0.1:4183",
+  "maxAllowedBlockMs": 5000,
+  "scenarios": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "1-zhuji-success",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 3997.9,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 0.979,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            342,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 0.137,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            1440,
+            900
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            526
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 3997.9
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "2-jindan-success",
+      "realm": "jindan",
+      "realmName": "筑基→金丹",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4298.8,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-thunder on omen-on impact-on",
+        "realm": "jindan",
+        "motif": "thunder",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4300,
+        "pose": "point",
+        "omen": {
+          "text": "天 地 异 象 · 雷云聚顶，丹光冲霄",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "金丹",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入金丹。可那道小劫你只挨了一半——寿元只长到 260，没有 320。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界筑基 → 金丹 寿元203 → 260 年 破法稳破",
+          "opacity": 0.991,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            350,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在45 · 金丹初结 金丹",
+          "opacity": 0,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "金丹",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            1440,
+            900
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            526
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 4298.8
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "3-yuanying-success",
+      "realm": "yuanying",
+      "realmName": "金丹→元婴",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4498.6,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-demon on omen-on impact-on",
+        "realm": "yuanying",
+        "motif": "demon",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4500,
+        "pose": "stand",
+        "omen": {
+          "text": "天 地 异 象 · 心魔叩关，婴火照夜",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "元婴",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入元婴。可那道小劫你只挨了一半——寿元只长到 380，没有 440。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界金丹 → 元婴 寿元323 → 380 年 破法稳破",
+          "opacity": 0.967,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            350,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在60 · 元婴出窍 元婴",
+          "opacity": 0,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "元婴",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            1440,
+            900
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            525
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 4498.6
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "4-huashen-success",
+      "realm": "huashen",
+      "realmName": "元婴→化神",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4604.6,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-sword on omen-on impact-on",
+        "realm": "huashen",
+        "motif": "sword",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4600,
+        "pose": "ascend",
+        "omen": {
+          "text": "天 地 异 象 · 剑光裂云，神与道合",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "化神",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入化神。可那道小劫你只挨了一半——寿元只长到 500，没有 560。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界元婴 → 化神 寿元443 → 500 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            350,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在80 · 化神合道 化神",
+          "opacity": 0.177,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "化神",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            1440,
+            900
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            525
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 4604.6
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "fail-force-yuanying",
+      "realm": "yuanying",
+      "realmName": "金丹→元婴",
+      "ok": false,
+      "mode": "force",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4799.0,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-demon fail on omen-on impact-on",
+        "realm": "yuanying",
+        "motif": "demon",
+        "mode": "force",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4800,
+        "pose": "kneel",
+        "omen": {
+          "text": "天 地 未 应 · 心魔未退，婴未出",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            238,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "未成",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "你硬撞上去，经脉里像有人拽了一把。这一关没开，折了 3 年寿元，心魔添了 1 点。境界仍是金丹，还能再来。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            580,
+            56
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界金丹 · 未动 寿元−3 年（剩 210 年） 心魔+1（共 1）",
+          "opacity": 0.914,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            422,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在60 · 此关未开 未成",
+          "opacity": 0,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "未成",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            1440,
+            900
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            525
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 4799.0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "reduced-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": true,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 2997.9,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "1",
+        "low": "0",
+        "blockMsAttr": 3000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "none"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "none"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "none"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            342,
+            23
+          ],
+          "animation": "none"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "none"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.72,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            328,
+            520
+          ],
+          "animation": "none"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 2997.9
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "low-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "low",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 2998.4,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "0",
+        "low": "1",
+        "blockMsAttr": 3000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "none"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "none"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "none"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            342,
+            23
+          ],
+          "animation": "none"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "none"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.72,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            328,
+            520
+          ],
+          "animation": "none"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 2998.4
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "flashoff-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": false
+      },
+      "skipped": false,
+      "measuredBlockMs": 3998.8,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            254,
+            17
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            351,
+            137
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            462,
+            28
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 0.901,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            342,
+            23
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 0,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            100,
+            282
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            60,
+            60
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            164,
+            32
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.92,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            332,
+            526
+          ],
+          "animation": "bcFigureFloat"
+        },
+        "scrollW": 1440,
+        "innerW": 1440,
+        "innerH": 900,
+        "blockMs": 3998.8
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "skip-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": true,
+      "measuredBlockMs": 420.0,
+      "withinCap": true,
+      "overlay": {
+        "skipped": true,
+        "blockMs": 420.0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "1-zhuji-success",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 3999.3,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            297,
+            20
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 0.497,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            390,
+            844
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 3999.3
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "2-jindan-success",
+      "realm": "jindan",
+      "realmName": "筑基→金丹",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4298.5,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-thunder on omen-on impact-on",
+        "realm": "jindan",
+        "motif": "thunder",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4300,
+        "pose": "point",
+        "omen": {
+          "text": "天 地 异 象 · 雷云聚顶，丹光冲霄",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "金丹",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入金丹。可那道小劫你只挨了一半——寿元只长到 260，没有 320。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界筑基 → 金丹 寿元203 → 260 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            305,
+            20
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在45 · 金丹初结 金丹",
+          "opacity": 0.454,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "金丹",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            390,
+            844
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 4298.5
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "3-yuanying-success",
+      "realm": "yuanying",
+      "realmName": "金丹→元婴",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4498.9,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-demon on omen-on impact-on",
+        "realm": "yuanying",
+        "motif": "demon",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4500,
+        "pose": "stand",
+        "omen": {
+          "text": "天 地 异 象 · 心魔叩关，婴火照夜",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "元婴",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入元婴。可那道小劫你只挨了一半——寿元只长到 380，没有 440。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界金丹 → 元婴 寿元323 → 380 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            305,
+            20
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在60 · 元婴出窍 元婴",
+          "opacity": 0.676,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "元婴",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            390,
+            844
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 4498.9
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "4-huashen-success",
+      "realm": "huashen",
+      "realmName": "元婴→化神",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4599.1,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-sword on omen-on impact-on",
+        "realm": "huashen",
+        "motif": "sword",
+        "mode": "steady",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4600,
+        "pose": "ascend",
+        "omen": {
+          "text": "天 地 异 象 · 剑光裂云，神与道合",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "化神",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入化神。可那道小劫你只挨了一半——寿元只长到 500，没有 560。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界元婴 → 化神 寿元443 → 500 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            305,
+            20
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在80 · 化神合道 化神",
+          "opacity": 0.645,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "化神",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            390,
+            844
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 4599.1
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "fail-force-yuanying",
+      "realm": "yuanying",
+      "realmName": "金丹→元婴",
+      "ok": false,
+      "mode": "force",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 4799.3,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-demon fail on omen-on impact-on",
+        "realm": "yuanying",
+        "motif": "demon",
+        "mode": "force",
+        "flash": "on",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4800,
+        "pose": "kneel",
+        "omen": {
+          "text": "天 地 未 应 · 心魔未退，婴未出",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            173,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "未成",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "你硬撞上去，经脉里像有人拽了一把。这一关没开，折了 3 年寿元，心魔添了 1 点。境界仍是金丹，还能再来。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界金丹 · 未动 寿元−3 年（剩 210 年） 心魔+1（共 1）",
+          "opacity": 0.988,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            362,
+            42
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在60 · 此关未开 未成",
+          "opacity": 0,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "未成",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            390,
+            844
+          ],
+          "animation": "bcFlash"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 4799.3
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "reduced-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": true,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 2996.3,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "1",
+        "low": "0",
+        "blockMsAttr": 3000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "none"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "none"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "none"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            297,
+            20
+          ],
+          "animation": "none"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "none"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.72,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 2996.3
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "low-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "low",
+        "flash": true
+      },
+      "skipped": false,
+      "measuredBlockMs": 2998.3,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn restrained omen-on impact-on on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "0",
+        "low": "1",
+        "blockMsAttr": 3000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "none"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "none"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "none"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            297,
+            20
+          ],
+          "animation": "none"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 1,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "none"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.72,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 2998.3
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "flashoff-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": false
+      },
+      "skipped": false,
+      "measuredBlockMs": 3998.7,
+      "withinCap": true,
+      "overlay": {
+        "cls": "bc-motif-dawn on omen-on impact-on",
+        "realm": "zhuji",
+        "motif": "dawn",
+        "mode": "steady",
+        "flash": "off",
+        "reduced": "0",
+        "low": "0",
+        "blockMsAttr": 4000,
+        "pose": "rise",
+        "omen": {
+          "text": "天 地 异 象 · 云开见山，晨光落阶",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            185,
+            15
+          ],
+          "animation": "bcFade"
+        },
+        "title": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            184,
+            77
+          ],
+          "animation": "bcRank"
+        },
+        "line": {
+          "text": "破入筑基。可那道小劫你只挨了一半——寿元只长到 140，没有 200。",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            343,
+            45
+          ],
+          "animation": "bcFade"
+        },
+        "gains": {
+          "text": "境界练气 → 筑基 寿元80 → 140 年 破法稳破",
+          "opacity": 0.998,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            297,
+            20
+          ],
+          "animation": "bcFade"
+        },
+        "inscription": {
+          "text": "灵墟 · 岁在30 · 筑基初成 筑基",
+          "opacity": 0.497,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": [
+            73,
+            197
+          ],
+          "animation": "bcFade"
+        },
+        "seal": {
+          "text": "筑基",
+          "opacity": 1,
+          "display": "grid",
+          "visibility": "visible",
+          "rect": [
+            46,
+            46
+          ],
+          "animation": "none"
+        },
+        "flashEl": {
+          "text": "",
+          "opacity": 0,
+          "display": "none",
+          "visibility": "visible",
+          "rect": [
+            0,
+            0
+          ],
+          "animation": "none"
+        },
+        "skip": {
+          "text": "跳过 · 点一下 / 空格",
+          "opacity": 1,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            134,
+            29
+          ],
+          "animation": "none"
+        },
+        "figure": {
+          "text": "",
+          "opacity": 0.38,
+          "display": "block",
+          "visibility": "visible",
+          "rect": [
+            171,
+            270
+          ],
+          "animation": "none"
+        },
+        "scrollW": 390,
+        "innerW": 390,
+        "innerH": 844,
+        "blockMs": 3998.7
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "skip-zhuji",
+      "realm": "zhuji",
+      "realmName": "练气→筑基",
+      "ok": true,
+      "mode": "steady",
+      "settings": {
+        "reduceMotion": false,
+        "quality": "high",
+        "flash": true
+      },
+      "skipped": true,
+      "measuredBlockMs": 373.5,
+      "withinCap": true,
+      "overlay": {
+        "skipped": true,
+        "blockMs": 373.5
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "settingsFlashToggle": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "buttonBefore": "开",
+      "buttonAfterOff": "关",
+      "storedAfterOff": false,
+      "storedAfterOn": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "buttonBefore": "开",
+      "buttonAfterOff": "关",
+      "storedAfterOff": false,
+      "storedAfterOn": true,
+      "pageErrors": []
+    }
+  ],
+  "videos": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "videos/1440-breaking.mp4",
+      "scenarios": [
+        {
+          "index": 0,
+          "realm": "zhuji",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 3999.3
+        },
+        {
+          "index": 1,
+          "realm": "jindan",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 4297.9
+        },
+        {
+          "index": 2,
+          "realm": "yuanying",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 4493.3
+        },
+        {
+          "index": 3,
+          "realm": "huashen",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 4595.1
+        },
+        {
+          "index": 4,
+          "realm": "yuanying",
+          "ok": false,
+          "mode": "force",
+          "blockMs": 4798.2
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "file": "videos/390-breaking.mp4",
+      "scenarios": [
+        {
+          "index": 0,
+          "realm": "zhuji",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 3998.7
+        },
+        {
+          "index": 1,
+          "realm": "huashen",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 4597.7
+        },
+        {
+          "index": 2,
+          "realm": "yuanying",
+          "ok": false,
+          "mode": "force",
+          "blockMs": 4795.1
+        },
+        {
+          "index": 3,
+          "realm": "zhuji",
+          "ok": true,
+          "mode": "steady",
+          "blockMs": 296.3
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "assertions": {
+    "allWithinCap": true,
+    "allNoPageErrors": true,
+    "allNoHorizontalOverflow": true,
+    "reducedRestrained": true,
+    "lowRestrained": true,
+    "flashOffNoFlash": true,
+    "flashToggleWorks": true
+  }
+}
