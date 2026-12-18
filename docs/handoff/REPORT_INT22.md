@@ -185,9 +185,32 @@ PRESENT assets/voice/sfx/chest_open.mp3
 
 ---
 
-## 5. 推送状态
+## 5. 推送状态（鉴权失败，已停手走 bundle）
 
-见本报告回填提交；最终 HEAD 与 `git ls-remote` 以推送后的实测为准。未推 `main`、未改版本号、未 force。
+使用临时 `GIT_ASKPASS`（`Username→x-access-token`，`Password→token`；仅进程环境变量，未写入 remote URL / 报告 / 日志；`.git/config` 无 `credential.helper`）执行：
+
+```text
+git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration
+push_rc=128
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+致命错误：'https://github.com/Hangee-AI/xiuxian-assist.git/' 鉴权失败
+```
+
+按任务要求「403 停手走 bundle」立即停手，**未重试、未 force、未推 `main`、未改版本号**；token 未落盘，临时 `GIT_ASKPASS` 脚本随后已删除。改用 bundle / patch 交付（均以基线 `f6a0c2d` 为前置）：
+
+- bundle：`/trae/shared/agv2_71d3d2bcefe4d047dd3d05c7f4296a50c16bedaf/LX-INT22/deliver-LX-INT22.bundle`
+- patch：`/trae/shared/agv2_71d3d2bcefe4d047dd3d05c7f4296a50c16bedaf/LX-INT22/deliver-LX-INT22.patch`
+- 说明：`/trae/shared/agv2_71d3d2bcefe4d047dd3d05c7f4296a50c16bedaf/LX-INT22/HANDOFF.txt`
+
+应用方式（二选一，需本地已有 `f6a0c2d`）：
+
+```bash
+git fetch /trae/shared/agv2_71d3d2bcefe4d047dd3d05c7f4296a50c16bedaf/LX-INT22/deliver-LX-INT22.bundle lingxu/integration:lingxu/integration
+# 或
+git am /trae/shared/agv2_71d3d2bcefe4d047dd3d05c7f4296a50c16bedaf/LX-INT22/deliver-LX-INT22.patch
+```
+
+> 本回填提交紧随 `eb57e29` 之后并一并进入 bundle；最终 HEAD 以 bundle 内 `git log` 为准。
 
 ---
 
