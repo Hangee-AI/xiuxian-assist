@@ -9,6 +9,7 @@
 - 抽检 150 张（清单见 `docs/review/w6/W6-04/sample-150.txt`）+ 全量文本扫描；按问题条目计 **发现 98 条，已修 91 条，遗留待拍板 7 条**；实际改动 **51 个文件、118 行**（`+118 / -118`）。
 - 重点修了：开篇重复句/重复动作与结果前置（39 张开篇）、选项文案与 fx 数值打架（13 条）、人称/称谓（5 条）、时代词与错别字（18 条）、同一对象叫法（3 条）。
 - 复跑全绿：`node --check` 50 个 JS；`validate-content` **ERROR 0 · WARN 2**；`test-first-hour` **88 / 0 / 1**；`check-chain` 通过。未改 main；已核对 W6-05 分支，唯一重叠文件 `scenes.html` 与 W6-05 的 4 个 hunk 不相交。
+- 推送：`deliver/W6-04` → `origin` 成功，`git ls-remote` 已核对（首次提交 `dc0e45e`；本记录回填为紧随其后的文档提交；无 403，未用 bundle 兜底）。
 
 ## 1. 基线与冲突检查
 
@@ -166,6 +167,6 @@ grep -rn '站三年桩' src/data_spirit.js
 
 `ch3_boy`（`data_chapters.js:258` 未选先背人）；`e13_lib_by_weight`（`data_events_ext11.js:86`「他把扁担换了个肩」指代不清→「收废纸的」）。
 
-## 9. 改动文件清单（51）
+## 9. 改动文件清单（51 个源码/文案文件 + 3 个交付文件）
 
 `scenes.html`；`src/data_chapters.js`、`data_early.js`、`data_echo.js`、`data_events_ext2/3/6/9/10/11/12/13/14.js`、`data_ledger.js`、`data_ledger_ext.js`、`data_ledger_ext2..25.js`（其中 ext2..16、ext17..25 多数各 1-2 行）、`data_mind_ext2/5/8.js`、`data_paths.js`、`data_people_over.js`、`data_people_over2..5.js`、`data_spirit.js`、`data_way.js`、`npc_pool.js`；新增 `docs/handoff/REPORT_W6-04.md`、`docs/review/w6/W6-04/gates.log`、`docs/review/w6/W6-04/sample-150.txt`。
