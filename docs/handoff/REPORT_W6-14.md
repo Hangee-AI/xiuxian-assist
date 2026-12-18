@@ -154,3 +154,11 @@ grep -rnE '637|261,185|588|0\.3\.1' README.md docs/packaging docs/store/landing.
 - 短描述、长描述、标签、发布说明、合规披露、新闻稿、Devlog、落地页之间不再互相打架；截图仍为 v0.3.0 的地方已明确标注，0.4.0 重拍归 W6-12。
 - 合规页/商店法律文本中的用户占位不再被隐藏：全部列进 `USER-TO-FILL.md`，不编造主体、邮箱、备案号、版号、价格、日期、AppID 或试玩数据。
 - 游戏内文本与玩法未改（W6-04 范围）；无新增系统/入口。
+
+---
+
+## 7. 推送记录
+
+- 内容提交：`5aadb63`（`docs(W6-14): 对外文案对齐 R-18-06 + 用户待填清单/报告`）。
+- 推送：`deliver/W6-14` → `origin` 成功；`git ls-remote origin refs/heads/deliver/W6-14` 复核为 `5aadb63939a1eec7a5e0d64fde3dbcc34339a05a`（无 403，未用 bundle 兜底）。
+- 本记录为紧随内容提交之后的文档回填提交；`main` 未改。
