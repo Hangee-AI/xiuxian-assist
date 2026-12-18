@@ -1,0 +1,151 @@
+{
+  "runs40": 40,
+  "before": {
+    "covered": 84,
+    "total": 265,
+    "pct": 31.7,
+    "buckets": {
+      "1-5次": 35,
+      "6-10次": 18,
+      "0次": 181,
+      "11-20次": 12,
+      "21-30次": 7,
+      "31-39次": 12
+    }
+  },
+  "after": {
+    "covered": 199,
+    "total": 265,
+    "pct": 75.1,
+    "buckets": {
+      "1-5次": 125,
+      "6-10次": 35,
+      "0次": 66,
+      "11-20次": 30,
+      "31-39次": 6,
+      "21-30次": 3
+    }
+  },
+  "runs300": {
+    "before": {
+      "covered": 109,
+      "total": 265,
+      "pct": 41.1
+    },
+    "after": {
+      "covered": 220,
+      "total": 265,
+      "pct": 83
+    }
+  },
+  "topAfter40": [
+    [
+      "mx2_w11_tooth",
+      35
+    ],
+    [
+      "mx3_w12_wait",
+      35
+    ],
+    [
+      "mx_self_dark",
+      34
+    ],
+    [
+      "mx_shen_plaque",
+      32
+    ],
+    [
+      "mx_peiqi_tree",
+      31
+    ],
+    [
+      "mx_peiqi_bird",
+      31
+    ],
+    [
+      "mx_qingwu_soup",
+      30
+    ],
+    [
+      "mx_self_teabowl",
+      29
+    ],
+    [
+      "mx2_w10_hand",
+      28
+    ],
+    [
+      "mx9_dan_wait",
+      19
+    ]
+  ],
+  "zeroAfter40": [
+    "newbie_start",
+    "shen_break",
+    "shen_letter",
+    "laozu_paper",
+    "laozu_pill",
+    "laozu_names",
+    "laozu_last",
+    "baitang_last",
+    "zhao_copy",
+    "zhao_last",
+    "zhao_newstele",
+    "pair_stove",
+    "pair_charm",
+    "pair_names",
+    "laozu_after",
+    "mx_zhao_steps",
+    "mx_zhao_page",
+    "mx_chen_leaf",
+    "mx_chen_windgap",
+    "mx_laozu_step",
+    "mx_laozu_palm",
+    "mx_self_watch",
+    "mx_chen_ash",
+    "mx_chen_lid",
+    "mx_laozu_eyes",
+    "mx_laozu_wait",
+    "mx_zhao_night",
+    "mx_zhao_erase",
+    "mx_self_ledger",
+    "mx_pair_lamp",
+    "mx_pair_fire",
+    "mx2_zhao_call",
+    "mx3_qingwu_half",
+    "mx3_lv04_name",
+    "mx3_lv02_wall",
+    "mx3_lv02_interest",
+    "mx4_baitang_meal",
+    "mx4_elder_hang",
+    "mx4_w01_roster",
+    "mx4_herb_trial",
+    "mx4_w11_blood",
+    "mx4_w12_thirty",
+    "mx4_chen_pill",
+    "mx4_lv04_mark",
+    "mx4_w13_goods",
+    "mx7_zhao_print",
+    "mx7_chen_blank",
+    "mx7_laozu_next",
+    "mx7_self_relic",
+    "mx7_libclerk_prior",
+    "mx7_chen_relic",
+    "mx8_lv02_lastcount",
+    "mx8_lv04_badge",
+    "mx8_w12_lasthex",
+    "mx9_fu_edge",
+    "mx9_fu_cinnabar",
+    "mx9_fu_waste",
+    "mx9_fu_ash",
+    "mx9_zhen_corner",
+    "mx9_zhen_magnet",
+    "mx9_zhen_seat",
+    "mx9_zhen_paint",
+    "mx9_dark_step",
+    "mx9_dark_lamp",
+    "mx9_dark_name",
+    "mx9_dark_price"
+  ]
+}

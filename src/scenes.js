@@ -1,3 +1,5 @@
+/* W7-E3（2026-12-19）：心事「未了之事」提醒（侧栏 toast 快到期/新失约 + 心事面板顶部提醒）；
+ * 不改路由、不改存档 key、不改判定；只读 life.mind* 状态。 */
 /* ============================================================================
  * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
  * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
@@ -1716,10 +1718,31 @@ function syncHud() {
     const readyN = ms.filter((m) => life.mindReady(state, m)).length;
     // 有事情到期没做成，说一句：不惩罚，但得让人知道。
     // 随人离场而「搁下」的不算失约，不弹这条提示，免得和白账本自相矛盾
-    const lostN = Object.keys(l.mindLost || {})
-      .filter((k) => (life.mindLostInfo(state, k) || {}).why !== 'shelved').length;
-    if (syncHud._lost !== undefined && lostN > syncHud._lost) toast('有一件事，你没能了结。');
-    syncHud._lost = lostN;
+    const lostIds = Object.keys(l.mindLost || {})
+      .filter((k) => (life.mindLostInfo(state, k) || {}).why !== 'shelved');
+    if (!syncHud._lostIds) syncHud._lostIds = new Set(lostIds);
+    else {
+      const fresh = lostIds.filter((k) => !syncHud._lostIds.has(k));
+      for (const k of lostIds) syncHud._lostIds.add(k);
+      if (fresh.length) {
+        const t = (life.mindDef(fresh[fresh.length - 1]) || {}).title || '那件事';
+        toast(`未了之事：${t} · 没能了结。`);
+      }
+    }
+    // 「未了之事」提醒：挂着的事只剩两年以内，说一句还剩几年（每条只提醒一次）
+    const dueSoon = ms.filter((m) => !life.mindReady(state, m) && life.mindLeft(state, m) <= 2);
+    if (!syncHud._dueSeen) syncHud._dueSeen = new Set(dueSoon.map((m) => `${m.id}:${m.due}`));
+    else {
+      for (const m of dueSoon) {
+        const k = `${m.id}:${m.due}`;
+        if (syncHud._dueSeen.has(k)) continue;
+        syncHud._dueSeen.add(k);
+        const d = life.mindDef(m.id) || {};
+        const n = life.mindLeft(state, m);
+        toast(`未了之事：${d.title || '那件事'} · ${n <= 0 ? '今年到期' : `还剩 ${n} 年`}`);
+        break;
+      }
+    }
     // 新落到心上的事，也要说一声，否则玩家永远不知道有这回事
     if (syncHud._mindN !== undefined && ms.length > syncHud._mindN) {
       const lastM = ms[ms.length - 1];
@@ -11687,8 +11710,15 @@ function panelMind() {
   const memoRow = (l.relicMemo || []).length
     ? `<div class="panel-text" style="opacity:.4">前世带回来的：${l.relicMemo.join('、')}　<span style="opacity:.7">人得重新认识。</span></div>`
     : '';
+  const dueSoon = mins.filter((m) => !life.mindReady(state, m) && life.mindLeft(state, m) <= 2);
+  const dueSoonRow = dueSoon.length
+    ? `<div class="panel-text" style="color:#f0d79a">未了之事：${dueSoon
+      .map((m) => `${(life.mindDef(m.id) || {}).title || '那件事'}（${life.mindLeft(state, m) <= 0 ? '今年到期' : `还剩 ${life.mindLeft(state, m)} 年`}）`)
+      .join('、')}</div>`
+    : '';
   const head = `<div class="panel-title">心事<span>答应过的人，和答应过自己的事</span></div>
     ${viewHtml}
+    ${dueSoonRow}
     <div class="panel-text">这一世了结 <b>${doneN}</b> 件，未了 <b>${unfulfilled.length}</b> 件${shelved.length ? `；另有 <b>${shelved.length}</b> 件随人离开而搁下，不算失约` : ''}。${mins.length ? `心上还挂着 ${mins.length} 件${readyN ? `，其中 ${readyN} 件可以去交差了` : ''}。` : ''}</div>
     ${metRow}
     ${doneRow}

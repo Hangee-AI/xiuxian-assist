@@ -1,3 +1,10 @@
+/* ============================================================================
+ * W7-E3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+ * 本卡只改心事排期：四类均衡加权抽样（散事/链式/末段/三途·邪门）、前 3 年自然引导、
+ * 链式续篇改走场景「叫住」（after 由硬门禁改为权重优先）、「未了之事」提醒所需字段。
+ * 不改事件卡/账本/回响判定，不改路由与存档 key；旧存档缺字段由 ensure 补默认。
+ * 回滚：移除 mindCategory/mindGuide* 段，恢复 mindSceneCall 排序与 mindFinish 的 next 自动挂载。
+ * ========================================================================== */
 /* 灵墟 · 一世的账本（life 层）
  * ------------------------------------------------------------
  * 这一层只管"时间与代价"，不管画面。
@@ -519,6 +526,7 @@ export function ensure(state) {
   if (!l.mindSeen || typeof l.mindSeen !== 'object') l.mindSeen = {};
   if (!l.mindSnooze || typeof l.mindSnooze !== 'object') l.mindSnooze = {};
   if (!l.mindLast || typeof l.mindLast !== 'object') l.mindLast = {};
+  if (!l.mindCalled || typeof l.mindCalled !== 'object') l.mindCalled = {};
   if (!Array.isArray(l.relicMemo)) l.relicMemo = [];
   if (!Array.isArray(l.ledger)) l.ledger = [];
   if (!l.ledgerDone || typeof l.ledgerDone !== 'object') l.ledgerDone = {};
@@ -11822,6 +11830,22 @@ export function mindTick(state) {
       out.push(`「${def.title}」没能了结。`);
     }
   }
+  // W7-E3：前 3 年必给 2–3 件自然引导卡（newbie_start 开局已给；不够 2 件时补一件 starter）
+  if (l.year <= START_YEAR + 2) {
+    const haveN = (l.mind || []).length + Object.keys(l.mindDone || {}).length + Object.keys(l.mindLost || {}).length;
+    if (haveN < 2 && l.mind.length < MIND_MAX) {
+      const starter = ['newbie_start', 'sect_copy', 'self_sea', 'mx_self_scroll', 'mx_self_herb_years']
+        .map((id) => MIND_BY_ID[id])
+        .find((d) => d && !l.mindDone[d.id] && !l.mindLost[d.id] && !l.mind.some((m) => m.id === d.id)
+          && (!d.when || d.when(l, state)) && (!d.npc || !isGone(l, d.npc)));
+      if (starter) {
+        l.mind.push({ id: starter.id, got: l.year, due: l.year + (starter.due || 8) });
+        l.mindCalled[starter.id] = l.year;
+        log(state, 'bond', `你自己记下一件事：${starter.title}。`, starter.npc || null);
+        out.push(`心上多了一件事：${starter.title}`);
+      }
+    }
+  }
   if (l.mind.length < MIND_MAX && l.mindLock < l.year) {
     // 有 scene 的事由"走到那里被人叫住"接取，不在这儿凭空落到心上
     const cand = MINDS.filter((d) => !d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
@@ -11887,21 +11911,9 @@ export function mindFinish(state, id) {
     keepsake = k.name;
     log(state, 'deed', `你收下了${k.name}。`, def.npc || null);
   }
-  // 一件事了了，下一件才会浮上来
+  // 一件事了了，下一件仍走场景「叫住」接取：不再自动塞到心上。
+  // 这样链条不会绕过叫住、也不会一口气占满心事位。
   let nextTitle = '';
-  if (def.next) {
-    const nx = MIND_BY_ID[def.next];
-    if (nx && !l.mindDone[def.next] && !l.mindLost[def.next]
-      && !l.mind.some((x) => x.id === def.next) && l.mind.length < MIND_MAX
-      // 与 mindTick 候选口径一致：托付的人（含双人线另一位）已离场，就别再挂上去
-      && (!nx.npc || !isGone(l, nx.npc))
-      && !(nx.party || []).some((x) => isGone(l, x))) {
-      l.mind.push({ id: def.next, got: l.year, due: l.year + (nx.due || 8) });
-      const who = nx.npc ? (NPCS[nx.npc] || {}).name : '你自己';
-      log(state, 'bond', `${who}又提起一件事：${nx.title}。`, nx.npc || null);
-      nextTitle = nx.title;
-    }
-  }
   return {
     ok: true, text: pay.log || '这件事，算了了。',
     merit: pay.merit || 0, bond: pay.bond || 0, next: nextTitle, keepsake, pairLine,
@@ -11935,6 +11947,41 @@ export function mindLostInfo(state, id) {
 /* ---------------- 走到那儿，他叫住你 ----------------
  * 链式的事不按年凭空落到心上：你在广场、丹房、剑冢露面，
  * 那个人才会开口。一年同一个地方只开一次口，免得烦。 */
+/** 心事四类（W7-E3）：散事 / 链式旧账 / 末段 / 三途·邪门。
+ *  分类只用于「叫住」时的均衡抽样，不写存档、不改卡面。 */
+export const MIND_CATS = ['daily', 'chain', 'late', 'path'];
+export function mindCategory(d) {
+  if (!d) return 'daily';
+  const src = d.when ? String(d.when) : '';
+  if (/hasOrth|hasDark/.test(src)) return 'path';
+  if (/year\s*>=\s*(60|70)|span|yearsLeft/.test(src)) return 'late';
+  if (d.chain || d.after || d.next) return 'chain';
+  return 'daily';
+}
+/** 前件已了、已失约/搁下、被叫住过，或本来就是新起一头（step 1）——算「顺理成章」。
+ *  W7-E3：after 不再做硬门禁（深链会在半路锁死），只做抽样权重（见 mindSceneCall）。 */
+function mindAfterSatisfied(l, d) {
+  if (!d || !d.after) return true;
+  if ((l.mindDone && l.mindDone[d.after]) || (l.mindLost && l.mindLost[d.after])) return true;
+  if (l.mindCalled && l.mindCalled[d.after]) return true;
+  if (d.step === 1) return true;
+  return false;
+}
+function mindAfterOk() { return true; }
+function mindCatServed(l) {
+  const out = { daily: 0, chain: 0, late: 0, path: 0 };
+  const bump = (id) => {
+    const d = MIND_BY_ID[id];
+    if (!d) return;
+    const c = mindCategory(d);
+    out[c] = (out[c] || 0) + 1;
+  };
+  for (const id of Object.keys(l.mindDone || {})) bump(id);
+  for (const id of Object.keys(l.mindLost || {})) bump(id);
+  for (const m of l.mind || []) bump(m.id);
+  return out;
+}
+
 export function mindSceneCall(state, scene) {
   const l = ensure(state);
   if (!scene) return null;
@@ -11962,7 +12009,7 @@ export function mindSceneCall(state, scene) {
   const cand = MINDS.filter((d) => d.scene === scene
     && !l.mindDone[d.id] && !l.mindLost[d.id]
     && !l.mind.some((m) => m.id === d.id)
-    && (!d.after || l.mindDone[d.after])
+    && mindAfterOk(l, d)
     && (!d.when || d.when(l, state))
     && (!d.npc || !isGone(l, d.npc))
     && !(l.mindSnooze[d.id] > l.year) // 说了「先记着」的，先放几年
@@ -11970,17 +12017,33 @@ export function mindSceneCall(state, scene) {
     .sort((a, b) => (b.weight || 0) - (a.weight || 0));
 
   if (cand.length) {
-    // 不再总是同一个：上一回在这儿叫住你的事先让一让；还有别的可接，就按权重抽一件。
-    // 用 Math.random，刷新一次换个人，别让同一个人每次都守在原地。
+    // 四类均衡加权抽样：先在当前场景可接的四类里挑「这一世欠得最多」的一类，
+    // 类内再按压平后的权重抽（权重仍有分量，但不让高权卡把低权卡永久挤掉）。
+    // 上一回在这儿叫住你的事先让一让；用 Math.random，刷新一次换个人。
     const lastId = l.mindLast[scene];
     let pool = cand.filter((x) => x.id !== lastId);
     if (!pool.length) pool = cand;
-    const wsum = pool.reduce((n, x) => n + Math.max(1, x.weight || 1), 0);
+    const groups = {};
+    for (const x of pool) {
+      const c = mindCategory(x);
+      (groups[c] = groups[c] || []).push(x);
+    }
+    const served = mindCatServed(l);
+    const cats = Object.keys(groups);
+    const minServed = Math.min(...cats.map((c) => served[c] || 0));
+    const tied = cats.filter((c) => (served[c] || 0) === minServed);
+    const cat = tied[Math.floor(Math.random() * tied.length)] || cats[0];
+    const catPool = groups[cat];
+    const wOf = (x) => (1 + (Math.max(1, x.weight || 1) - 1) * 0.08)
+      * (mindAfterSatisfied(l, x) ? 3 : 1)
+      * (l.mindCalled && l.mindCalled[x.id] ? 0.15 : 1);
+    const wsum = catPool.reduce((n, x) => n + wOf(x), 0);
     let roll = Math.random() * wsum;
-    let d = pool[pool.length - 1];
-    for (const x of pool) { roll -= Math.max(1, x.weight || 1); if (roll <= 0) { d = x; break; } }
+    let d = catPool[catPool.length - 1];
+    for (const x of catPool) { roll -= wOf(x); if (roll <= 0) { d = x; break; } }
     l.mindSeen[scene] = l.year;
     l.mindLast[scene] = d.id;
+    l.mindCalled[d.id] = l.year;
     const who = d.party
       ? { name: partyNames(state, d).join('、'), role: '两个人的事' }
       : d.npc ? (NPCS[d.npc] || { name: d.npc, role: '' }) : { name: '自己', role: '答应过自己的事' };
@@ -11998,9 +12061,12 @@ export function mindSceneCall(state, scene) {
     const short = !partyReady(state, d);
     const miss = short ? partyMissing(state, d).map((x) => personDefOf(state, x).name).join('、') : '';
     l.mindSeen[scene] = l.year;
+    const leftN = mindLeft(state, hang);
+    const dueTxt = leftN <= 0 ? '今年到期' : `只剩 ${leftN} 年`;
     return {
       kind: 'hint', id: hang.id, def: d, who, title: d.title,
-      line: short ? `那件事得两个人一起了结。还差${miss}。` : `${who.name}没提那件事，只往你这边看了一眼。`,
+      line: short ? `那件事得两个人一起了结。还差${miss}。`
+        : `${who.name}没提那件事，只往你这边看了一眼。${leftN <= 2 ? `（${dueTxt}）` : ''}`,
     };
   }
   return null;
@@ -12012,7 +12078,7 @@ export function mindOffer(state, id) {
   const d = mindDef(id);
   if (!d || l.mindDone[id] || l.mindLost[id] || l.mind.some((m) => m.id === id)) return false;
   if (l.mind.length >= MIND_MAX) return false;
-  if (d.after && !l.mindDone[d.after]) return false;
+  if (d.after && !mindAfterOk(l, d)) return false;
   if (!partyReady(state, d)) return false; // 人没齐，这话接不下来
   l.mind.push({ id, got: l.year, due: l.year + (d.due || 8) });
   const who = d.npc ? (NPCS[d.npc] || {}).name : '你自己';
@@ -13183,7 +13249,7 @@ export function nextStep(state) {
   if (minds.length < MIND_MAX) {
     const offer = MINDS.filter((d) => d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
       && !minds.some((m) => m.id === d.id)
-      && (!d.after || l.mindDone[d.after])
+      && mindAfterOk(l, d)
       && (!d.when || d.when(l, state))
       && (!d.npc || !isGone(l, d.npc))
       && partyReady(state, d))

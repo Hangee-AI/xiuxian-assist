@@ -156,7 +156,7 @@ export const MINDS_EXT7 = [
     due: 8,
     hint: '舆图买石灰 · 回广场填印',
     weight: 5,
-    when: (l) => !!l.met.zhao,
+    when: (l) => !!l.met.zhao || l.year >= 20,
   },
 
   /* ---------------- 陈执事 · 手记的空白页（接「一本火候手记」，须在 41 岁换人前） ---------------- */
