@@ -32,7 +32,7 @@
 | 事件卡 687 张 | 687 | `import('./src/life.js').EVENTS.length`（`life.js` 末尾把 `EARLY/CHAIN/CHAIN2/DAOX/LEDGER_OPENERS/RIVAL_CARDS/TRIAL/ACT2/ORIGIN/SPIRIT/GOAL/WAY` 及 `EVENTS_EXT*` 全部 push 进 `EVENTS`） |
 | 其中第二幕卡 64 张 | 64 | `EVENTS.filter(e => e.id.startsWith('a2_')).length` |
 | 心事 265 条 | 265 | `import('./src/life.js').MINDS.length`（`life.js` 合并 base `data_mind.js` + `data_mind_ext*.js`） |
-| 人物 44 位 | 44 | `Object.keys(import('./src/data_people.js').PEOPLE).length`（含 ext/ext2/ext3/ext4）；人物栏与图鉴 CAST 用 `PEOPLE_ORDER`，27 位 |
+| 人物 44 位 | 44 | `Object.keys(import('./src/data_people.js').PEOPLE).length`（含 ext/ext2/ext3/ext4）；人物栏 27 位 / NPCS 11 位（图鉴 CAST 用 `PEOPLE_ORDER` 27 位） |
 | 因果账 42 张开篇卡 | 42 | `import('./src/life.js').LEDGER_OPENERS.length`（base + ext..ext25） |
 | 46 条回响链 | 46 | `Object.keys(LEDGER_RETURNS).length` |
 | 主线 4 章 | 4（山门/内门/山底/井口） | `import('./src/life.js').CHAPTERS.length` |

@@ -68,7 +68,7 @@
 |---|---|---|
 | 事件卡 | 687 张 | `src/life.js` 的 `EVENTS` 长度（含第二幕 64 张与扩展事件池） |
 | 心事 | 265 条 | `src/life.js` 合并的 `MINDS`（base 57 + `data_mind_ext*.js`） |
-| 人物 | 44 位 | `src/data_people.js` 的 `PEOPLE`（含 ext/ext2/ext3/ext4；人物栏与图鉴众生用 `PEOPLE_ORDER` 27 位） |
+| 人物 | 44 位 | `src/data_people.js` 的 `PEOPLE`（含 ext/ext2/ext3/ext4；人物栏 27 位 / NPCS 11 位） |
 | 因果账 | 42 张开篇卡 + 46 条回响链 | `LEDGER_OPENERS` / `LEDGER_RETURNS` |
 | 主线 | 4 章，54 个节点 | 山门 / 内门 / 山底 / 井口（`src/data_chapters.js`） |
 | 神功 | 11 门 | `ARTS` 8 + 师门传功 `SECT_ARTS` 3 |
