@@ -1,6 +1,6 @@
 {
   "task": "W6-15 / L-02 publish-tree audit",
-  "generated_at": "2026-12-18T09:15:23.563Z",
+  "generated_at": "2026-12-18T02:27:45.616Z",
   "release_tree": {
     "repo": "Hangee-AI/xiuxian-little-game-",
     "commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
@@ -13,17 +13,17 @@
     "REMOVED": "已从包内移除，仅留台账记录"
   },
   "counts": {
-    "total": 750,
-    "CLEAR": 505,
-    "BLOCKED": 245,
+    "total": 751,
+    "CLEAR": 504,
+    "BLOCKED": 247,
     "REMOVED": 0,
-    "assets": 731,
-    "root": 19
+    "assets": 733,
+    "root": 18
   },
   "category_counts": {
     "root_code_or_config": {
-      "count": 19,
-      "bytes": 11078636,
+      "count": 18,
+      "bytes": 11037030,
       "clearance": "CLEAR"
     },
     "legacy_beasts_ai": {
@@ -33,7 +33,7 @@
     },
     "project_doc": {
       "count": 1,
-      "bytes": 2514,
+      "bytes": 2466,
       "clearance": "CLEAR"
     },
     "legacy_cg_ai": {
@@ -58,12 +58,12 @@
     },
     "dungeon_meowa": {
       "count": 19,
-      "bytes": 312588,
+      "bytes": 312548,
       "clearance": "BLOCKED"
     },
     "dungeon_hero_sheets": {
       "count": 14,
-      "bytes": 179636,
+      "bytes": 179527,
       "clearance": "BLOCKED"
     },
     "dungeon_xianxia_cc0": {
@@ -71,15 +71,10 @@
       "bytes": 9369384,
       "clearance": "CLEAR"
     },
-    "h04x": {
-      "count": 8,
-      "bytes": 1121234,
-      "clearance": "BLOCKED"
-    },
     "font": {
       "count": 2,
-      "bytes": 1502408,
-      "clearance": "BLOCKED"
+      "bytes": 1502314,
+      "clearance": "CLEAR"
     },
     "h03_scene": {
       "count": 16,
@@ -97,9 +92,14 @@
       "clearance": "BLOCKED"
     },
     "code_bundle": {
-      "count": 11,
-      "bytes": 571768,
+      "count": 10,
+      "bytes": 490282,
       "clearance": "CLEAR"
+    },
+    "unknown_music": {
+      "count": 1,
+      "bytes": 2620021,
+      "clearance": "BLOCKED"
     },
     "legacy_npc_ai": {
       "count": 85,
@@ -136,6 +136,16 @@
       "bytes": 4938804,
       "clearance": "BLOCKED"
     },
+    "legacy_bgm": {
+      "count": 8,
+      "bytes": 11663817,
+      "clearance": "BLOCKED"
+    },
+    "tts_narration": {
+      "count": 2,
+      "bytes": 165622,
+      "clearance": "BLOCKED"
+    },
     "ambient_synth": {
       "count": 1,
       "bytes": 768670,
@@ -147,7 +157,85 @@
       "clearance": "CLEAR"
     }
   },
-  "p0_files": [],
+  "p0_files": [
+    {
+      "path": "assets/music/tiyuan-01.mp3",
+      "bytes": 2620021,
+      "sha256": "5e2a71cf4dffc74c91fb3965c42570bed4e53ae642762304ad5649175d8d5ec7",
+      "status": "P0_unknown_music_source",
+      "disposition": "P0：清权前不得随发行包；若心渊页不上线则直接移除"
+    },
+    {
+      "path": "assets/voice/bgm/battle.mp3",
+      "bytes": 985292,
+      "sha256": "2231f4da8b4babd9d8e6e98511f2fcc83d404371bc2abd2e504e72abd349b0b0",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-1.mp3",
+      "bytes": 1453004,
+      "sha256": "ff24a4d9c339cde26b8c165129776cbf4de48856b38531b1cc8739a1fa023f1b",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-2.mp3",
+      "bytes": 2212172,
+      "sha256": "ea124d265d92aa518157f9efe1cae92f99f4cbf4283822f94872145a4cadabe9",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-3.mp3",
+      "bytes": 1738988,
+      "sha256": "888f5ce6f9c9d31467483d400307f21dfc9af30085e5935e76fcbb597b6ecc41",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-4.mp3",
+      "bytes": 1474604,
+      "sha256": "56fc35569b301d87930139e7806354f8c1f6705b061fb192c7abc6a80d97d5dc",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-5.mp3",
+      "bytes": 743948,
+      "sha256": "bb1399e8036e7542e4a2d84902da68011749af72b5732eed4123508492a891c0",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-6.mp3",
+      "bytes": 2620021,
+      "sha256": "fed870802a16d51099edd84e872de29dd2297c0503895ada4511209b3cf6bbc0",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/ending.mp3",
+      "bytes": 435788,
+      "sha256": "952edd1c9ac55743644fa1c8ac522878accc6f6e5616d558344af40ad8b67372",
+      "status": "P0_legacy_bgm_unlicensed",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/intro-a-full.mp3",
+      "bytes": 69371,
+      "sha256": "62a0845904cd3a51d194c0add7ed68cf6fb9b8620461540bdc23941cac9a7a6a",
+      "status": "P0_or_P1_tts_terms_missing",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+    },
+    {
+      "path": "assets/voice/intro-b-full.mp3",
+      "bytes": 96251,
+      "sha256": "ac43d65a2a40ef2ddeecfc7ff00af503f3609e511f9ff2d10c3d18847c2f5858",
+      "status": "P0_or_P1_tts_terms_missing",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+    }
+  ],
   "baseline_not_in_publish_tree": [
     {
       "path": "public/assets/textures/stone.jpg",
@@ -281,9 +369,175 @@
       "group": "h03_scene",
       "bytes": 2120519,
       "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+    },
+    {
+      "path": "public/assets/endings/ending-ascend-v1.jpg",
+      "publish_path": "assets/endings/ending-ascend-v1.jpg",
+      "group": "h04x",
+      "bytes": 303742,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-ascend-v1-portrait.jpg",
+      "publish_path": "assets/endings/ending-ascend-v1-portrait.jpg",
+      "group": "h04x",
+      "bytes": 309950,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-passing-v1.jpg",
+      "publish_path": "assets/endings/ending-passing-v1.jpg",
+      "group": "h04x",
+      "bytes": 311826,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-passing-v1-portrait.jpg",
+      "publish_path": "assets/endings/ending-passing-v1-portrait.jpg",
+      "group": "h04x",
+      "bytes": 305985,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-fall-v1.jpg",
+      "publish_path": "assets/endings/ending-fall-v1.jpg",
+      "group": "h04x",
+      "bytes": 328422,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-fall-v1-portrait.jpg",
+      "publish_path": "assets/endings/ending-fall-v1-portrait.jpg",
+      "group": "h04x",
+      "bytes": 328195,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-retire-v1.jpg",
+      "publish_path": "assets/endings/ending-retire-v1.jpg",
+      "group": "h04x",
+      "bytes": 328076,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+    },
+    {
+      "path": "public/assets/endings/ending-retire-v1-portrait.jpg",
+      "publish_path": "assets/endings/ending-retire-v1-portrait.jpg",
+      "group": "h04x",
+      "bytes": 331033,
+      "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
     }
   ],
   "audio_inventory": [
+    {
+      "path": "assets/music/tiyuan-01.mp3",
+      "bytes": 2620021,
+      "sha256": "5e2a71cf4dffc74c91fb3965c42570bed4e53ae642762304ad5649175d8d5ec7",
+      "category": "unknown_music",
+      "clearance": "BLOCKED",
+      "status": "P0_unknown_music_source",
+      "source": "来源未注明；src/abyss/audio.js 引用；与 bgm-6 同字节数、音频内容相关系数 0.987（不同 sha256）",
+      "license": "未确认",
+      "disposition": "P0：清权前不得随发行包；若心渊页不上线则直接移除"
+    },
+    {
+      "path": "assets/voice/bgm/battle.mp3",
+      "bytes": 985292,
+      "sha256": "2231f4da8b4babd9d8e6e98511f2fcc83d404371bc2abd2e504e72abd349b0b0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-1.mp3",
+      "bytes": 1453004,
+      "sha256": "ff24a4d9c339cde26b8c165129776cbf4de48856b38531b1cc8739a1fa023f1b",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-2.mp3",
+      "bytes": 2212172,
+      "sha256": "ea124d265d92aa518157f9efe1cae92f99f4cbf4283822f94872145a4cadabe9",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-3.mp3",
+      "bytes": 1738988,
+      "sha256": "888f5ce6f9c9d31467483d400307f21dfc9af30085e5935e76fcbb597b6ecc41",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-4.mp3",
+      "bytes": 1474604,
+      "sha256": "56fc35569b301d87930139e7806354f8c1f6705b061fb192c7abc6a80d97d5dc",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-5.mp3",
+      "bytes": 743948,
+      "sha256": "bb1399e8036e7542e4a2d84902da68011749af72b5732eed4123508492a891c0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-6.mp3",
+      "bytes": 2620021,
+      "sha256": "fed870802a16d51099edd84e872de29dd2297c0503895ada4511209b3cf6bbc0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "来源未知（make-bgm-library.py 无 bgm-6 映射）；与 assets/music/tiyuan-01.mp3 同字节数且音频内容相关系数 0.987（疑同曲重编码）",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/ending.mp3",
+      "bytes": 435788,
+      "sha256": "952edd1c9ac55743644fa1c8ac522878accc6f6e5616d558344af40ad8b67372",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/intro-a-full.mp3",
+      "bytes": 69371,
+      "sha256": "62a0845904cd3a51d194c0add7ed68cf6fb9b8620461540bdc23941cac9a7a6a",
+      "category": "tts_narration",
+      "clearance": "BLOCKED",
+      "status": "P0_or_P1_tts_terms_missing",
+      "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+      "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+    },
     {
       "path": "assets/voice/intro-amb.mp3",
       "bytes": 768670,
@@ -294,6 +548,17 @@
       "source": "项目内合成：scripts/make-ambient.py（numpy 棕噪声/松涛/远钟，固定 seed 11，64s 循环）",
       "license": "项目自有代码生成（可商用，无需署名）",
       "disposition": "保留；建议在完整环境复跑脚本留存生成记录（本环境缺 imageio_ffmpeg，未逐字节复现）"
+    },
+    {
+      "path": "assets/voice/intro-b-full.mp3",
+      "bytes": 96251,
+      "sha256": "ac43d65a2a40ef2ddeecfc7ff00af503f3609e511f9ff2d10c3d18847c2f5858",
+      "category": "tts_narration",
+      "clearance": "BLOCKED",
+      "status": "P0_or_P1_tts_terms_missing",
+      "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+      "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
     },
     {
       "path": "assets/voice/sfx/chest_open.mp3",
@@ -323,21 +588,9 @@
   ],
   "files": [
     {
-      "path": "THIRD_PARTY_LICENSES.txt",
-      "bytes": 12180,
-      "sha256": "c3de4d5e2f03cc9f0e55232dd2c0298cfe362e3ca09acd0b69de7eeb268b8715",
-      "category": "root_code_or_config",
-      "clearance": "CLEAR",
-      "status": "project_code_or_config",
-      "source": "项目源码/构建产物/配置（含随包第三方代码，见 THIRD_PARTY_LICENSES.txt）",
-      "license": "项目自有 + 第三方 MIT/OFL（见 THIRD_PARTY_LICENSES.txt）",
-      "evidence": "package.json; THIRD_PARTY_LICENSES.txt",
-      "disposition": "随发布树分发"
-    },
-    {
       "path": "_headers",
-      "bytes": 207,
-      "sha256": "1c33d1c1ad123a30b2766acead7c0e85757bc01a674e71015b70f15353e3d92a",
+      "bytes": 196,
+      "sha256": "007ec0b7356cf570b09a40d2819b4d7fa7515b74611836cfef8c41358c750767",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -660,8 +913,8 @@
     },
     {
       "path": "assets/cg/README.txt",
-      "bytes": 2514,
-      "sha256": "26a25fb17a29d6f6b014ecf3e806d392cc9f49768ebd3a4f959cc8ad0bd70220",
+      "bytes": 2466,
+      "sha256": "ec9159907e00c35d2810a38aed603425d08dcd62260278748c5f90110eebcdb8",
       "category": "project_doc",
       "clearance": "CLEAR",
       "status": "project_owned_doc",
@@ -2148,8 +2401,8 @@
     },
     {
       "path": "assets/dungeon/hero3_meowa/_batch/blade_atk1_poll/job_166ca4a67ae843a1aefd1e37ffdc76ae/final_outputs.json",
-      "bytes": 376,
-      "sha256": "a8f2531319a3c212532948cb4d7aae1157c7d86bc9fd4726d78a5c7b713262f7",
+      "bytes": 366,
+      "sha256": "78c53b448cc46bb4e6eb0398fb1c6fe4b7293f178c7fa4113fdb01bb854f1e13",
       "category": "dungeon_meowa",
       "clearance": "BLOCKED",
       "status": "P1_meowa_account_plan_unknown",
@@ -2172,8 +2425,8 @@
     },
     {
       "path": "assets/dungeon/hero3_meowa/_batch/blade_idle_poll/job_f1ca4f3e277d4dfa9697e32bddb6abb7/final_outputs.json",
-      "bytes": 376,
-      "sha256": "52679d0d2c667a1f7a1231b629ff6f6d81393c065506189a1d4d89b9f6b7fcbe",
+      "bytes": 366,
+      "sha256": "1e9c0f43cb9482b6f1b267deb2c57b1f94370de704e14654758e9fd9cb34b8af",
       "category": "dungeon_meowa",
       "clearance": "BLOCKED",
       "status": "P1_meowa_account_plan_unknown",
@@ -2196,8 +2449,8 @@
     },
     {
       "path": "assets/dungeon/hero3_meowa/_batch/blade_run_poll/job_34cdd87528a749299c8dbba4fc2c1c71/final_outputs.json",
-      "bytes": 375,
-      "sha256": "ce4c867f9c29dd612177269795282e82a1106124c567ac1837e1e56d62a5cbd1",
+      "bytes": 365,
+      "sha256": "f72f077f6fb3f11f9f360eabce5634e4787b8b88fbde0fed517946535116870f",
       "category": "dungeon_meowa",
       "clearance": "BLOCKED",
       "status": "P1_meowa_account_plan_unknown",
@@ -2220,8 +2473,8 @@
     },
     {
       "path": "assets/dungeon/hero3_meowa/_batch/sword_jump_poll/job_e431695e16af4254af36e84e2eec5fae/final_outputs.json",
-      "bytes": 376,
-      "sha256": "3faf6ad3451830fa8f93fd5f4d4080c8a55da374cff0818d6d603a76f3b96713",
+      "bytes": 366,
+      "sha256": "24a5e68e3ed37045a5a894ae04a45051ae3bea08c0a3799c570ad8e245795f55",
       "category": "dungeon_meowa",
       "clearance": "BLOCKED",
       "status": "P1_meowa_account_plan_unknown",
@@ -2364,8 +2617,8 @@
     },
     {
       "path": "assets/dungeon/hero_sheets/_meta.json",
-      "bytes": 1949,
-      "sha256": "e3d55ac0249dc5b3c785960ba2c3fc049ccc9ebf583a6c5c94add0e432c2ce98",
+      "bytes": 1840,
+      "sha256": "f044015e725692fb6c27f0d5f043a9824e6692322c70c9afd01263d483797add",
       "category": "dungeon_hero_sheets",
       "clearance": "BLOCKED",
       "status": "P1_hero_sheets_origin_undocumented",
@@ -6107,112 +6360,16 @@
       "disposition": "保留；P2：补原始来源 URL/下载日期归档"
     },
     {
-      "path": "assets/endings/ending-ascend-v1-portrait.jpg",
-      "bytes": 130614,
-      "sha256": "b48c7b67868fd720f369e5fb60f52b01228013959adf96988543e2c10d2f284c",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=ascend-portrait seed=4423 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-ascend-v1.jpg",
-      "bytes": 127173,
-      "sha256": "06a40c3b4636a8af9cdf8fcc91de9ecaa777d5efc3db4885a5a57ef734d1f6bf",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=ascend-landscape seed=4421 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-fall-v1-portrait.jpg",
-      "bytes": 148819,
-      "sha256": "4aa2cf94d8ed9235754ef98bea85a2303580f84980a09e90a9222f652d9df299",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=fall-portrait seed=4443 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-fall-v1.jpg",
-      "bytes": 151568,
-      "sha256": "c42dfd92c5db251279f58d7ac538441a138001cbecbf0058099f0683f1de2803",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=fall-landscape seed=4441 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-passing-v1-portrait.jpg",
-      "bytes": 136538,
-      "sha256": "99572b8c73970611cfb48f6015f629a1848c778bc00fdf68f76300a2ad2a60a0",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=passing-portrait seed=4433 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-passing-v1.jpg",
-      "bytes": 141607,
-      "sha256": "b464865ff0f13ca05e2beab4053f609eb6f6b6eea62f5066c4edf6e54aaaf028",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=passing-landscape seed=4431 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-retire-v1-portrait.jpg",
-      "bytes": 144137,
-      "sha256": "9ea0bbcfbaf8313906c4e4b7f87f5b23cc5e52761d5095dd59fa6d50f0bf2832",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=retire-portrait seed=4463 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
-      "path": "assets/endings/ending-retire-v1.jpg",
-      "bytes": 140778,
-      "sha256": "70bf42eff0cf078604a7b681b1230bcf3f7f24dfaa9d505dc44996c90e52858a",
-      "category": "h04x",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
-      "source": "本地扩散 DreamShaper-8 + LCM LoRA + 手写 SVG 矢量层；H-04X id=retire-landscape seed=4455 prompt/neg 见 docs/art/gen/h04x/manifest.json",
-      "license": "CreativeML OpenRAIL-M（DreamShaper-8）+ OpenRAIL++-M（LCM LoRA）；矢量层项目自有 OpenRAIL-M / OpenRAIL++-M",
-      "evidence": "docs/art/gen/h04x/manifest.json; scripts/art/build-h04x.py; scripts/art/verify-h04x.mjs; docs/handoff/REPORT_H-04X.md（注：旧 manifest 把 LCM LoRA 记为 MIT，本台账按 HF 模型卡/K-20R 更正为 openrail++）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
-    },
-    {
       "path": "assets/fonts/LICENSE-NotoSerifSC.txt",
-      "bytes": 4444,
-      "sha256": "64538aaa923b7e75559725ecf64eff7b18f623857b8e6d31a7347743ab27e907",
+      "bytes": 4350,
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
       "category": "font",
-      "clearance": "BLOCKED",
-      "status": "baseline_hash_or_size_mismatch",
+      "clearance": "CLEAR",
+      "status": "baseline_exact_match",
       "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt（OFL 1.1 原文）",
       "license": "SIL Open Font License 1.1",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §1; docs/art/LICENSE_VERIFY.md §2（与上游 OFL.txt 逐字节一致）",
-      "disposition": "发布树文件与基线台账不符：需核对是否被误替换/损坏"
+      "disposition": "与基线 public/assets 逐字节一致；随发布树分发"
     },
     {
       "path": "assets/fonts/NotoSerifSC-subset.woff2",
@@ -6455,16 +6612,16 @@
       "disposition": "历史 hash 产物（建议下次发布清理）"
     },
     {
-      "path": "assets/index-zR0I_6LY.js",
-      "bytes": 81486,
-      "sha256": "b3036cf78c2bd87a80a1cfefe36e89ef68ebaa591dd928782074ef645c30e90a",
-      "category": "code_bundle",
-      "clearance": "CLEAR",
-      "status": "project_code_bundle",
-      "source": "项目构建产物（可能含 three.js 等 MIT 代码，见 THIRD_PARTY_LICENSES.txt）",
-      "license": "项目自有 + 第三方 MIT/OFL",
-      "evidence": "THIRD_PARTY_LICENSES.txt; package.json",
-      "disposition": "历史 hash 产物（建议下次发布清理）"
+      "path": "assets/music/tiyuan-01.mp3",
+      "bytes": 2620021,
+      "sha256": "5e2a71cf4dffc74c91fb3965c42570bed4e53ae642762304ad5649175d8d5ec7",
+      "category": "unknown_music",
+      "clearance": "BLOCKED",
+      "status": "P0_unknown_music_source",
+      "source": "来源未注明；src/abyss/audio.js 引用；与 bgm-6 同字节数、音频内容相关系数 0.987（不同 sha256）",
+      "license": "未确认",
+      "evidence": "src/abyss/audio.js:103; scripts/slim-manifest.json; 本次音频比对（REPORT_W6-15）",
+      "disposition": "P0：清权前不得随发行包；若心渊页不上线则直接移除"
     },
     {
       "path": "assets/npc/a_01.png",
@@ -9107,6 +9264,114 @@
       "disposition": "P1/P0：确认平台条款；保留原始带水印母版；不合规则重生成/购买授权/移除"
     },
     {
+      "path": "assets/voice/bgm/battle.mp3",
+      "bytes": 985292,
+      "sha256": "2231f4da8b4babd9d8e6e98511f2fcc83d404371bc2abd2e504e72abd349b0b0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-1.mp3",
+      "bytes": 1453004,
+      "sha256": "ff24a4d9c339cde26b8c165129776cbf4de48856b38531b1cc8739a1fa023f1b",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-2.mp3",
+      "bytes": 2212172,
+      "sha256": "ea124d265d92aa518157f9efe1cae92f99f4cbf4283822f94872145a4cadabe9",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-3.mp3",
+      "bytes": 1738988,
+      "sha256": "888f5ce6f9c9d31467483d400307f21dfc9af30085e5935e76fcbb597b6ecc41",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-4.mp3",
+      "bytes": 1474604,
+      "sha256": "56fc35569b301d87930139e7806354f8c1f6705b061fb192c7abc6a80d97d5dc",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-5.mp3",
+      "bytes": 743948,
+      "sha256": "bb1399e8036e7542e4a2d84902da68011749af72b5732eed4123508492a891c0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/bgm-6.mp3",
+      "bytes": 2620021,
+      "sha256": "fed870802a16d51099edd84e872de29dd2297c0503895ada4511209b3cf6bbc0",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "来源未知（make-bgm-library.py 无 bgm-6 映射）；与 assets/music/tiyuan-01.mp3 同字节数且音频内容相关系数 0.987（疑同曲重编码）",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/bgm/ending.mp3",
+      "bytes": 435788,
+      "sha256": "952edd1c9ac55743644fa1c8ac522878accc6f6e5616d558344af40ad8b67372",
+      "category": "legacy_bgm",
+      "clearance": "BLOCKED",
+      "status": "P0_legacy_bgm_unlicensed",
+      "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+      "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+      "evidence": "scripts/make-bgm-library.py; docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_F-07.md §4; 本次线上/发布树哈希取证（REPORT_W6-15）",
+      "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+    },
+    {
+      "path": "assets/voice/intro-a-full.mp3",
+      "bytes": 69371,
+      "sha256": "62a0845904cd3a51d194c0add7ed68cf6fb9b8620461540bdc23941cac9a7a6a",
+      "category": "tts_narration",
+      "clearance": "BLOCKED",
+      "status": "P0_or_P1_tts_terms_missing",
+      "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+      "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+      "evidence": "src/pano.js; scripts/make-narration.py; A-21 A-12/A-13; 本次发布树/线上 200 取证",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+    },
+    {
       "path": "assets/voice/intro-amb.mp3",
       "bytes": 768670,
       "sha256": "39618272c1c4ddf1a19adbf1256acdfbd1c12846e00b57b35bcf9cf9ed3c2853",
@@ -9117,6 +9382,18 @@
       "license": "项目自有代码生成（可商用，无需署名）",
       "evidence": "scripts/make-ambient.py; src/pano.js",
       "disposition": "保留；建议在完整环境复跑脚本留存生成记录（本环境缺 imageio_ffmpeg，未逐字节复现）"
+    },
+    {
+      "path": "assets/voice/intro-b-full.mp3",
+      "bytes": 96251,
+      "sha256": "ac43d65a2a40ef2ddeecfc7ff00af503f3609e511f9ff2d10c3d18847c2f5858",
+      "category": "tts_narration",
+      "clearance": "BLOCKED",
+      "status": "P0_or_P1_tts_terms_missing",
+      "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+      "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+      "evidence": "src/pano.js; scripts/make-narration.py; A-21 A-12/A-13; 本次发布树/线上 200 取证",
+      "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
     },
     {
       "path": "assets/voice/sfx/chest_open.mp3",
@@ -9132,8 +9409,8 @@
     },
     {
       "path": "dungeon.html",
-      "bytes": 1492672,
-      "sha256": "5315375e73707d6a36e82b197d58e2ba6c1e6fae982035173252bc27c43ea94f",
+      "bytes": 1472953,
+      "sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9145,7 +9422,7 @@
     {
       "path": "index.html",
       "bytes": 23726,
-      "sha256": "6f44979a26898586cbde358233a8b46bb51dd17d8f38da0228eeddadba386e96",
+      "sha256": "df5a3f8547d9bd2c9633b430a951ecaffbf253200108236cddf1a9913b8d09b8",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9156,8 +9433,8 @@
     },
     {
       "path": "pano.js",
-      "bytes": 2289682,
-      "sha256": "047d0117553e5bdb58b1dc9aaeaab05b80c58bac737b66f939e12f00a4ae451b",
+      "bytes": 2288762,
+      "sha256": "4c1f736d9b069d45a8f91759a287334f0d509d683d8d18568e90cf0ea7b0cfaf",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9168,8 +9445,8 @@
     },
     {
       "path": "panorama.html",
-      "bytes": 51064,
-      "sha256": "0da119f2c9570134f1d999c39e714b0e112024c2bacff3d15fd0cdeb3d18448e",
+      "bytes": 50267,
+      "sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9180,8 +9457,8 @@
     },
     {
       "path": "petal2d.html",
-      "bytes": 24815,
-      "sha256": "c21031231fb1f46539d48fcaf38ab5c621454d9b31806854f192df902f5f3a77",
+      "bytes": 24377,
+      "sha256": "ba8e4148d327927687e7e33b99802386eeebf3fba006d29f62a03eab21ba7f46",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9216,8 +9493,8 @@
     },
     {
       "path": "robots.txt",
-      "bytes": 25,
-      "sha256": "1cbdbc6504be7abe1267d01d7f565bfcfe5851ba3f6a3754d1d61c8f8a2c6aa3",
+      "bytes": 23,
+      "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9228,8 +9505,8 @@
     },
     {
       "path": "scenes-mobile-fix.css",
-      "bytes": 2379,
-      "sha256": "874e29e5e8e944b81a54ee3643f110ac4c213e22142e5fc77ad958ddb66421fc",
+      "bytes": 2289,
+      "sha256": "3b4ba43d387dae0787424f8aa2192831cb63cb66cba188a3a6af50e951fb80b1",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9240,8 +9517,8 @@
     },
     {
       "path": "scenes.html",
-      "bytes": 269349,
-      "sha256": "c98d1ecbe6c233027c3e3b3e0b7de1710b6c4d8993950c43b2adaa2f956193df",
+      "bytes": 265153,
+      "sha256": "153f331e0eb5fcfc19c282c9aee35391bb88058cafee1386aa814f952af7ad88",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9252,8 +9529,8 @@
     },
     {
       "path": "scenes.js",
-      "bytes": 2653157,
-      "sha256": "f94e6b46e6e410e2927736694299b212c516860734d49aedd441d9c698a9cc30",
+      "bytes": 2649209,
+      "sha256": "13ffbdca614a809a0ed3076b47c2d767ed7adac5cb5deca11f62f42664e6cbf3",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9264,8 +9541,8 @@
     },
     {
       "path": "shijing.html",
-      "bytes": 54152,
-      "sha256": "8e7c36f145a7006b12953ade534dd7a69beebaa11f6ddf59691d1fe0376ece4c",
+      "bytes": 53235,
+      "sha256": "b6c883f69c58fecf9fc74226e5341451d6a4ac7a629b4e450e8a5f7682e6d0c8",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9276,8 +9553,8 @@
     },
     {
       "path": "shijing.js",
-      "bytes": 2288646,
-      "sha256": "9aed38036fc179e2c426095aa7bdccae9239c866aa7b40d899dc89a47f3c9b15",
+      "bytes": 2292941,
+      "sha256": "aa9f7797d746211a4d207d25b1ea297275e2cec00b2953f840820ed8b41b9ace",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9288,8 +9565,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 7493,
-      "sha256": "d65b6693ff5dcb1dbe3417e5a1a978260976d790b4668ddf00cb35f292828e76",
+      "bytes": 6690,
+      "sha256": "5c8a7bf41e2b6c53a805b321b24dacda56e3e7c814912bd9ed2e002bed894935",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9300,8 +9577,8 @@
     },
     {
       "path": "yujian.html",
-      "bytes": 28022,
-      "sha256": "5c423d749a765ecbe900e939503da47a3ac5e8cd5cf63d6a8d724446ba3b69ef",
+      "bytes": 27533,
+      "sha256": "3fb9e6bbbaf49c0b9bdcc5f7b594f276ffd62f76e96d4584a6002b097535bb09",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",
@@ -9312,8 +9589,8 @@
     },
     {
       "path": "yujian.js",
-      "bytes": 662208,
-      "sha256": "7268183b5d37a59f32fd4e199ce830be620b6b8eba050c372083dbf81cfe873a",
+      "bytes": 660817,
+      "sha256": "efda7a7e30185acab3e575d4a1508bbdceccc880f0518564cd8115c1c7e98b18",
       "category": "root_code_or_config",
       "clearance": "CLEAR",
       "status": "project_code_or_config",

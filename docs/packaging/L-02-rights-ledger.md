@@ -1,22 +1,24 @@
 # L-02 · 授权台账收口（包内素材逐项核对 + 上架前必补清单）
 
 > 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 130 条，含路径/字节/sha256/全部授权字段）
-> 自动校验脚本：`node scripts/verify-rights-ledger.mjs`（输出 JSON；本次结果 `docs/handoff/artifacts/L-02/ledger-verify.json`）
-> 口径：**只写仓库里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权。
+> **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 130 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
+> 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
 ---
 
 ## 0. 一句话结论与一致率
 
-- **当前包内运行素材 = `public/assets/**`，共 130 个文件 / 36,239,399 B**；台账逐项 130 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**。
+- **仓库包内运行素材 = `public/assets/**`，共 130 个文件 / 36,239,399 B**；台账逐项 130 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；130 条 `clearance=CLEAR`，4 条 Purple Planet `record_only` 为 `REMOVED`。
 - **一致率：100.00%**（`matched=130`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
-- **包内 BGM 文件 = 0**（`public/assets/voice/bgm/` 无音频文件）；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。
+- **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
+- **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
 - **AI 生成素材通道**：H-03、H-04C（5 张头像底图）、H-04X 均为本地扩散 **DreamShaper-8（CreativeML OpenRAIL-M）+ LCM LoRA（openrail++ / OpenRAIL++-M）**，可商用但须遵守 OpenRAIL 使用限制并完成 Steam AI 披露。**SDXL-turbo 仅作内部参考，包内 0 文件**。
 - **旧台账记录更正**：`docs/art/H-03-scenes-refresh.md`、`docs/art/gen/h04x/manifest.json`、`scripts/art/build-h04x.py` 曾把 LCM LoRA 记作 MIT；本台账按 Hugging Face 模型卡、`docs/handoff/REPORT_H-04R.md` 与 `docs/packaging/K-20R-rights-ledger.md` 统一更正为 **openrail++（OpenRAIL++-M）**。
 - **H-04C 事实补充**：8 套 = 5 张头像（DreamShaper-8+LCM 底图 + 手写 SVG 道具层）+ 3 个图标（**纯手写 SVG 矢量重画，未用扩散模型**）；任务口述的「8 张均为本地扩散」与 H-04C manifest 不符，本台账以 manifest/代码为准。
-- **仍需补的授权/凭证**：见 §7 一页清单；当前有 1 个 `BLOCKED` 凭证缺口（OpenRAIL 许可全文/模型卡快照与权重取证，G-01）及第三方 MIT 声明随包缺口（G-02）。
+- **W6-15 对原 3 个 BLOCKED 的处置**：**G-01 PASS**（OpenRAIL-M/++ 全文、模型卡、官方权重 sha256 已归档并比对）、**G-02 PASS**（`THIRD_PARTY_LICENSES.txt` 已生成并接入 `publish.sh`，待 lead 重建发布带入发布树）、**G-04 BLOCKED**（Steamworks AI 披露回执缺；需用户/lead 用 Steamworks 账号提交后回填）。另 **G-06 P0 BLOCKED**（发布树/线上 8 首遗留 BGM 无授权凭证）与 **G-08 BLOCKED**（法务/lead 对 OpenRAIL 与 AI 披露口径签收）。详见 §11–§14；原 §7 表保留为 L-02 基线缺口记录。
 
 ### 0.1 范围与计数
 
@@ -280,3 +282,109 @@ node scripts/verify-rights-ledger.mjs > docs/handoff/artifacts/L-02/ledger-verif
 3. **G-06 BGM 路线**：保持当前 0 首 + 合成古琴，还是购买 Purple Planet Standard $8×4 / 换可商用曲库；这会决定 0.4.0 声音卖点口径。
 4. **G-07 原始凭证归档目录**：是否同意新建 `docs/packaging/asset-receipts/`（不入公开镜像）并存放页面快照、上游字体哈希、子集脚本。
 5. **旧台账同步**：`README.md §10`、`P-04`、`K-20R-rights-ledger.md`、`A-21`、`H-03-scenes-refresh.md`、`H-04X manifest` 的旧口径（字体缺失/LCM=MIT/BGM=8 首/素材尚在整理）由 lead 统一回填，还是另开卡。
+
+---
+
+## 11. W6-15 收口：原 3 个 BLOCKED 逐项处置
+
+> 日期：2026-12-18 · 分支 `deliver/W6-15` · 基线 `origin/main @ df151f0`（代码 `d73fd8c`）
+> 证据目录：`docs/packaging/asset-receipts/`、`docs/handoff/artifacts/W6-15/`、`docs/handoff/REPORT_W6-15.md`
+
+| 编号 | 原状态 | W6-15 状态 | 处置与证据 | 残余 / 谁来做 |
+|---|---|---|---|---|
+| G-01 | BLOCKED | **PASS** | 归档 `CreativeML-OpenRAIL-M.txt`（14,385 B）与 `CreativeML-OpenRAIL++-M.txt`（14,206 B）全文、两份模型卡、`weights.json`；HF 官方 API 的 4 个权重文件大小/sha256 前 16 位与 `REPORT_H-04R.md §1` **全部一致** | P2：H-04R 仅记 16 位前缀；H-03/H-04X 未各自记录权重完整哈希；如要运行级强证明，由 lead/用户在有权重的机器补 `sha256sum` |
+| G-02 | BLOCKED | **PASS** | 新建根目录 `THIRD_PARTY_LICENSES.txt`（three.js 0.170.0 MIT、pixelfx MIT、Noto Serif SC OFL 1.1、Vite 5.4.21 MIT、esbuild 0.28.2 MIT 全文）；`scripts/publish.sh` 已同步到 `dist-share/` 与发布树根 | 发布树 `efbdd46` 尚未含该文件（线上请求返回 SPA HTML）；需 lead 合入并重建发布后复验 |
+| G-04 | BLOCKED | **BLOCKED** | 游戏内 `src/legal-config.js`、P-02 Q7、P-04 §2 口径已对齐；**缺 Steamworks 内容调查提交回执**（回执号/日期/截图） | 用户/lead 用 Steamworks 合作方账号提交「预生成 AI」表单后回填；阻塞点在 Steamworks 后台，不在仓库 |
+| G-03 | P1 未归档 | **PASS** | 归档 `asset-receipts/h04r/prompts.json`（36,999 B）、`REPORT_H-04R.md`（22,179 B）、`base-sha256.txt`（5 张底图 sha256 与 H-04C manifest 一致） | 图片本体仍在 `origin/deliver/H-04R @ dd66ff6`；若清理该分支需另行保存图片 |
+| G-05 | 门禁待加 | **PASS** | 基线 `public/assets/**` 与发布树 751 文件 **0 个 sdxl/compare-sdxl 命中**；H-04 SDXL 仅存在于 H-04 历史分支/对照图；`verify-rights-ledger.mjs --publish-tree` 已加入扫描 | 发布前仍需对商店截图/预告片做同一关键字扫描 |
+| G-06 | 当前不阻断 | **BLOCKED（P0）** | 发布树 `efbdd46`/线上存在 8 首遗留 BGM + `tiyuan-01` + 2 段整段旁白，均无商用凭证（见 §12） | lead 执行发布树删除并重建发布；用户提供授权凭证或确认移除 |
+| G-07 | 文档有据 | **PASS** | 字体 OFL 全文随包；CC0 贴图/音效来源核验记录在 `LICENSE_VERIFY.md`/`LICENSE_LEDGER_H07.md`/`assets/CREDITS.md` | P2：原始页面快照、上游 TTF 子集化脚本仍建议归档（不影响许可结论） |
+| G-08 | 待确认 | **BLOCKED** | OpenRAIL 使用限制与 Steam AI 披露文本需法务/lead 书面签收；仓库无签收记录 | lead/法务确认后回填签收记录 |
+
+---
+
+## 12. P0 · 发布树/线上遗留 BGM 与音频逐文件核对
+
+**事实**：`origin/main` 的 `public/assets/voice/bgm/` 为空（L-02 基线 130 文件成立）；但发布树 `Hangee-AI/xiuxian-little-game- @ efbdd46`（线上 `https://xiuxian1-a10.pages.dev`）实际有 **8 首 BGM（11,663,817 B = 11.12 MiB）**，全部 HTTP 200 `audio/mpeg`；另有 `assets/music/tiyuan-01.mp3`、`assets/voice/intro-a-full.mp3`、`intro-b-full.mp3` 也线上 200。发布树共 13 个 mp3 / 15,249,207 B（14.54 MiB）。
+
+**是否属于未购授权的 Purple Planet？** 逐文件核对结论：
+- **不是 L-02 记录的 4 首 Purple Planet 46 秒片段**：那 4 首在 `f50fb4e` 为 460,769–460,782 B / 46.0 s；线上 8 首为 36–218 s / 435–2,620 KB。将 4 首旧片段与线上 8 首解码为 4kHz 单声道做归一化互相关，**最大绝对相关系数 0.06**，不是同一录音/片段。
+- **实际来源（按仓库证据）**：发布树 git 历史显示 8 首 BGM 在 **2026-11-28** 提交 `a1028f8c4d` 即已存在；`scripts/make-bgm-library.py` 记录源文件为本机「剪映」导出件（`11月9日(1)(2)(3)(5)(6).mp3`、`战斗.mp3`、`结束语.mp3`），响度/循环处理后落到发布树；**`bgm-6` 无 JOBS 映射**，且与 `assets/music/tiyuan-01.mp3` 同字节数（2,620,021 B）、同音频内容（相关系数 **0.9873**）、不同 sha256（疑同曲重编码/副本）。
+- **授权状态**：剪映导出的商用授权凭证、会员/单曲购买记录、曲名/作者均无；`bgm-6`/`tiyuan-01` 来源未知。**不能商用、不能对外宣称有已授权 BGM**。按 P0 处理（与「是否 Purple Planet」无关，未授权就是 P0）。
+
+| 文件（发布树） | 字节 | 时长 | sha256 前 16 位 | 线上 | 状态 |
+|---|---:|---:|---|---|---|
+| `assets/music/tiyuan-01.mp3` | 2,620,021 | 218.305 s | `5e2a71cf4dffc74c…` | 200 / audio/mpeg | BLOCKED · P0_unknown_music_source |
+| `assets/voice/bgm/battle.mp3` | 985,292 | 82.08 s | `2231f4da8b4babd9…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-1.mp3` | 1,453,004 | 121.056 s | `ff24a4d9c339cde2…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-2.mp3` | 2,212,172 | 184.32 s | `ea124d265d92aa51…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-3.mp3` | 1,738,988 | 144.888 s | `888f5ce6f9c9d314…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-4.mp3` | 1,474,604 | 122.856 s | `56fc35569b301d87…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-5.mp3` | 743,948 | 61.968 s | `bb1399e8036e7542…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/bgm-6.mp3` | 2,620,021 | 218.305 s | `fed870802a16d510…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/bgm/ending.mp3` | 435,788 | 36.288 s | `952edd1c9ac55743…` | 200 / audio/mpeg | BLOCKED · P0_legacy_bgm_unlicensed |
+| `assets/voice/intro-a-full.mp3` | 69,371 | 8.616 s | `62a0845904cd3a51…` | 200 / audio/mpeg | BLOCKED · P0_or_P1_tts_terms_missing |
+| `assets/voice/intro-amb.mp3` | 768,670 | 64.026 s | `39618272c1c4ddf1…` | 200 / audio/mpeg | CLEAR · project_generated |
+| `assets/voice/intro-b-full.mp3` | 96,251 | 11.976 s | `ac43d65a2a40ef2d…` | 200 / audio/mpeg | BLOCKED · P0_or_P1_tts_terms_missing |
+| `assets/voice/sfx/chest_open.mp3` | 31,077 | 2.56 s | `baa1d592417834d8…` | 200 / audio/mpeg | CLEAR · baseline_exact_match |
+
+**处置方案（具体、可执行）**：
+1. **推荐（立即下线）**：由 lead 在发布树 `.publish-tree` 执行 `git rm` 删除 8 首 BGM（至少 `assets/voice/bgm/bgm-1..6.mp3`、`battle.mp3`、`ending.mp3`），以及 `assets/music/tiyuan-01.mp3`；同步从完整工作区 `public/assets/voice/bgm/` 移除，避免 `publish.sh` 再次带入。移除后 `src/bgm.js` 自动回退 `startSynth()` 合成古琴，页面不报错（代码已有回退）。
+2. **若用户要保留 BGM**：必须由用户提供每首曲目的商用授权凭证（剪映会员/单曲订单、商用条款快照、导出日期；或权利人授权书），逐首回填本台账后重新入库；无凭证一律不得回流。
+3. **替换方案**：按 `P-28-audio-plan.md` 的 10 段规格采购/委托/自制可商用曲目，保留授权凭证后再入库；不得使用来源不明的「剪映导出」或未购买 Standard 授权的 Purple Planet。
+4. **旁白**：`intro-a-full.mp3`/`intro-b-full.mp3` 补 TTS 服务/音色商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）。`tiyuan-01.mp3` 随 `bgm-6` 一并下线。
+5. **责任人**：lead（发布树删除 + 重建发布 + 复验线上）；用户（提供授权或确认移除/预算）；核心工程（`verify-rights-ledger.mjs` 门禁与台账更新）。**本卡不改发布树、不部署**，只交报告与脚本。
+
+---
+
+## 13. 发布树逐文件对账（130 基准重新核）
+
+- **基线 130**：`node scripts/verify-rights-ledger.mjs` → `pass: true`，`matched=130`，缺失/多余/哈希/字节/重复/字段缺失全 0，一致率 **100.00%**。
+- **发布树 751 文件**：`docs/packaging/L-02-publish-tree-ledger.json` 逐文件记录 path/bytes/sha256/category/clearance/status/source/license/evidence/disposition；与发布树实际文件核对 **751/751 匹配，100.00%**；状态分布 **CLEAR 504 / BLOCKED 247**（其中 P0 音频 11 个；其余 BLOCKED 为发布树旧 AI 美术/视频/Meowa/来源未记录素材）。
+- **基线 130 在发布树的去向**：85 逐字节一致；18 经 `slim-release.py` 同源重编码（12 张 H-03 场景 JPG q80 + 5 张 H-04C 头像 JPG q80 + 1 张 H-04C 图标 PNG 256 色，hash 与源不同但同源同许可）；27 未同步：
+  - 15 张 H-03 源 PNG：`publish.sh` 明确排除源图（仅发 JPG/WebP），**设计如此**；
+  - 4 张 CC0 贴图：运行时代码未引用，`publish.sh` 未同步，**有意不发布**；
+  - 8 张 H-04X 结局 CG：**`publish.sh` 目录白名单漏了 `endings`**，线上请求返回 `200 text/html`（SPA 回退）而非图片 → 已在本卡给 `publish.sh` 补 `endings`，待 lead 重建发布后复验。
+- **发布树缺失的必备文件**：`THIRD_PARTY_LICENSES.txt`（线上请求返回 SPA HTML，非真实文件）；已生成并接入 `publish.sh`，待重建发布。
+- **发布树 P0/P1 剩余**：P0 见 §12；P1 包括旧 NPC 立绘 85、事件 CG 28、全景 22、妖兽 25、旧场景 8、主角 6、旧标题图 2、视频 5、Meowa 生成剑狱素材 39（hero3_meowa 19 + bgart 10 + cg 10）、hero_sheets 14、剑狱顶层 2 等（详见发布树台账）。这些属于旧 A-21 未确认项，**不得对外宣称已清权**；1.0 前需补生成记录/平台条款或替换/移除。
+
+---
+
+## 14. 字体 / 图标 / 插画 / GLB / SDXL / LCM 证据摘要
+
+- **字体**：`public/assets/fonts/NotoSerifSC-subset.woff2`（1,497,964 B）+ `LICENSE-NotoSerifSC.txt`（4,350 B，OFL 1.1 全文）逐字节核对；上游 TTF sha256 `050080d9…66f9`；`src/fonts.js`、`shijing.html` `@font-face` 实际存在；`publish.sh` 同步 OFL 文本。**PASS**。
+- **图标**：H-04C 3 个图标（pill/talisman/sword）为纯手写 SVG 矢量重画（未用扩散），项目自有；UI 图标为内联 SVG/CSS，无第三方图标字体。**PASS**。
+- **插画**：H-03 15 套场景/主视觉（30 源/卡面 + 60 resp + gate-lite）与 H-04X 8 张结局 CG、H-04C 5 头像底图：DreamShaper-8 + LCM LoRA，OpenRAIL 可商用（受使用限制 + Steam AI 披露），生成记录/seed/prompt/sha256 齐备。**PASS**；发布树旧 AI 图（NPC/CG/全景/妖兽/旧场景/视频/Meowa 剑狱）见 §13 P1。
+- **SDXL-turbo 实际使用证据**：仅 H-04 历史草稿 10 张 + `origin/deliver/H-04R:docs/art/gen/h04r/compare-sdxl-vs-ds8.png` 内部对照（Stability Non-Commercial Research 2023-11-28，不可商用）；**基线/发布树 0 文件、0 命中**；H-04 分支未合入 main。证据见 `asset-receipts/h04r/REPORT_H-04R.md §2/§5`、`K-20R-rights-ledger.md §4`。
+- **LCM 实际使用证据**：H-03 15 张（`deliver/H-03/{manifest,prompts,run-log}.json`）、H-04X 8 张（`docs/art/gen/h04x/{manifest,run-log}.json`）、H-04C 5 头像底图（`asset-receipts/h04r/prompts.json` + H-04C manifest）：`LCMScheduler`、6 步、CFG 1.5、逐张 seed/prompt/raw sha256；权重 `pytorch_lora_weights.safetensors` 134,621,556 B sha256 `8f90d840e075ff58…` 与官方 API 一致。旧文档/H-04X manifest 把 LCM 记作 MIT，**已统一更正为 openrail++**（历史文件未改，按本台账与 K-20R/H-04R 为准）。
+- **45 个 GLB / 3DGS**：本基线 `public/assets/**` 与发布树 **GLB 0 个、`.ply/.spz` 0 个**（`.gitignore` 排除 `public/assets/world/**/*.ply|spz`，`publish.sh` 删除 `assets/world` 与根 `*.glb`）；历史代码引用 27 个 `assets/...glb` 字面路径 + 心渊 9 + petal3d 5 + 后山/秘境命名若干，历史台账称 45 个（含别名/旧件）。**历史凭证仍 BLOCKED**：完整工作区 GLB/3DGS、Aholo 账号/条款、Fab 15 包订单/档位、20 个 `textured(n).glb` 来源、心渊 9 GLB 来源均不在本镜像/发布树；需 lead/用户从完整工作区补证，补不到则替换/不进包。
+
+---
+
+## 15. W6-15 复跑命令
+
+```bash
+# 1) 基线 130 + 第三方许可 + OpenRAIL 取证校验
+node scripts/verify-rights-ledger.mjs
+
+# 2) 发布树逐文件台账重新生成（需 clone 发布树到本地，如 /tmp/publish-tree）
+node scripts/build-publish-tree-ledger.mjs --tree /tmp/publish-tree
+
+# 3) 基线与发布树一起校验（100% 一致率；--strict 会在有 BLOCKED/P0 时退出 1）
+node scripts/verify-rights-ledger.mjs --publish-tree /tmp/publish-tree
+node scripts/verify-rights-ledger.mjs --publish-tree /tmp/publish-tree --strict
+
+# 4) 线上音频/许可探测（应看到 BGM 200 与 THIRD_PARTY 返回 SPA HTML 的现状）
+for f in assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 \
+  assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 \
+  assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3; do
+  curl -sS -o /dev/null -w "$f %{http_code} %{content_type} %{size_download}\n" \
+    "https://xiuxian1-a10.pages.dev/$f"
+done
+curl -sS -o /dev/null -w 'THIRD_PARTY %{http_code} %{content_type} %{size_download}\n' \
+  https://xiuxian1-a10.pages.dev/THIRD_PARTY_LICENSES.txt
+
+# 5) SDXL 红线扫描（仓库/发布树应为 0 命中）
+grep -rniE "sdxl|compare-sdxl" public assets 2>/dev/null | wc -l
+grep -rniE "sdxl|compare-sdxl" /tmp/publish-tree --exclude-dir=.git | wc -l
+```

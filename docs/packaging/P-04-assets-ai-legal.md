@@ -4,6 +4,12 @@
 > 事实源：源码快照 HEAD `c27b90c`（只读镜像）+ 仓库内 `docs/` 记录。**素材文件本身（`assets/`、`public/`）不在快照里**，所以本台账的"文件"一列是代码引用路径与文档记录，实际文件大小/数量需 lead 在完整工作区核对（标「待核」的条目）。
 > 这份文档同时是 P-02（Steam 页 AI 披露）与 P-01（README 授权段）的上游口径。**P-02 的披露文字必须与本文件 §2 一致。**
 
+> **W6-15 复核更新（2026-12-18，优先于下文旧行）**：
+> - **发布树 `efbdd46` / 线上音频**：仓库 `public/assets/voice/bgm/` 为 0，但发布树/线上实际有 8 首遗留 BGM（`bgm-1..6`、`battle`、`ending`，11,663,817 B = 11.12 MiB）+ `assets/music/tiyuan-01.mp3` + 2 段整段旁白（`intro-a-full/b-full`），全部 200。来源按 `scripts/make-bgm-library.py` 为旧版剪映导出件（不是 L-02 记录的 4 首 Purple Planet 46s 片段），无商用凭证 → **P0**；`tiyuan-01` 与 `bgm-6` 音频内容相同（相关 0.987）。**发行前必须下线或补授权**（详见 `L-02-rights-ledger.md §12`、`REPORT_W6-15.md`）。
+> - **已闭环**：`THIRD_PARTY_LICENSES.txt` 已生成（three/pixelfx/Vite/esbuild MIT + Noto OFL 全文）并接入 `publish.sh`；OpenRAIL-M/++ 全文、模型卡、官方权重 sha256 已归档 `docs/packaging/asset-receipts/openrail/`；H-04R 底图/提示词已归档 `asset-receipts/h04r/`；发布树/基线 SDXL 0 命中。
+> - **仍 BLOCKED**：Steamworks AI 披露表单回执（G-04，需用户/lead 提交）；法务/lead 对 OpenRAIL 与 AI 披露文本签收（G-08）；发布树旧 AI 素材（NPC 85 / CG 28 / 全景 22 / 妖兽 25 / 旧场景 8 / 视频 5 / Meowa 剑狱 39 等）生成记录与平台条款（P1）。
+> - **口径**：AI 披露只说明使用了 AI/处理方式，**不等于授权已清**；不得对外称「全部素材已获商用授权」「BGM 已清权」。
+
 ---
 
 ## 0. 结论先看
@@ -50,10 +56,10 @@
 
 | 资产 | 代码引用 | 来源 | 许可/授权状态 | 风险 | 需补动作 |
 |---|---|---|---|---|---|
-| BGM 6 首（日常/舆图）+ battle + ending | `src/bgm.js`：`assets/voice/bgm/bgm-1..6.mp3`、`battle.mp3`、`ending.mp3`（另 `bgmPick` 随机/指定） | `scripts/make-bgm-library.py` 文件头：**把「剪映」导出的音乐处理成线上曲库**（响度统一、循环淡入淡出、112kbps） | **未确认** | **最高风险项**：剪映自带音乐/模板曲的商用范围有限制，且平台曲库授权不等于游戏内商用授权 | ① 逐首查明来源（剪映曲库 / 外部购买 / AI 生成）② 拿不到商用授权就替换（可用免版税曲库或委托生成并保留条款）③ 留购买/授权凭证 |
-| 心渊 BGM（双层） | `assets/abyss/`（`src/abyss/assets.js`） | 文档记录 6.7MB（deep-dive §2.1，待核），生成方式未在源码注明 | **未确认** | 同上 | 同 BGM |
-| 开场旁白 6 句（`intro-a-1..3`、`intro-b-1..3`） | `src/pano.js`：`assets/voice/intro-*.mp3`；无文件时回退现场合成音 | `scripts/gen-voice.mjs`：支持**硅基流动 CosyVoice2 / 火山引擎 / Azure 神经语音**三选一（TTS） | **未确认** | TTS 音色的商用条款、是否允许用于游戏发行；不得用真人声音克隆（**当前未发现**） | 确认实际用的是哪家服务与音色；保存账号与条款快照；必要时改真人配音或换成明确可商用的音色 |
-| 环境音 `intro-amb.mp3`（山风+远钟） | `src/pano.js` | 未注明（疑合成或素材库） | **未确认** | 同上 | 查明来源 |
+| BGM 6 首（日常/舆图）+ battle + ending | `src/bgm.js`：`assets/voice/bgm/bgm-1..6.mp3`、`battle.mp3`、`ending.mp3`（另 `bgmPick` 随机/指定） | `scripts/make-bgm-library.py` 文件头：**把「剪映」导出的音乐处理成线上曲库**（响度统一、循环淡入淡出、112kbps） | **未确认 / P0（发布树 8 首仍在线上）** | **最高风险项**：剪映自带音乐/模板曲的商用范围有限制，且平台曲库授权不等于游戏内商用授权 | **W6-15**：发布树 `efbdd46`/线上 8 首均 200（11.12 MiB）；按 L-02 §12 立即下线或由用户补授权；不要声称是已购 Purple Planet（与那 4 首片段相关性 <0.06） |
+| 心渊 BGM（双层） | `assets/abyss/`（`src/abyss/assets.js`） | 发布树 `assets/music/tiyuan-01.mp3` 存在（2,620,021 B）；与 `bgm-6` 同音频内容（相关 0.987），来源未注明 | **未确认 / P0** | 同上 | W6-15：随 `bgm-6` 一并下线或补来源/授权 |
+| 开场旁白 6 句（`intro-a-1..3`、`intro-b-1..3`）+ 整段 `intro-a-full/b-full` | `src/pano.js`：`assets/voice/intro-*.mp3`；无文件时回退现场合成音 | 发布树实际存在 `intro-a-full.mp3`（69,371 B）/`intro-b-full.mp3`（96,251 B）；`scripts/make-narration.py` 用 edge-tts `zh-CN-YunjianNeural` 只产出分句 | **未确认 / P0-P1** | TTS 音色的商用条款、是否允许用于游戏发行；不得用真人声音克隆（**当前未发现**） | W6-15：补 TTS 服务/音色商用条款与生成记录，或替换/移除（移除后回退字幕+系统语音） |
+| 环境音 `intro-amb.mp3`（山风+远钟） | `src/pano.js` | `scripts/make-ambient.py`：numpy 合成（棕噪声/松涛/远钟，固定 seed 11，64s 循环） | **自有代码生成，可商用** | 无（建议完整环境复跑留存记录） | 保留；已在发布树（768,670 B） |
 | SFX（剑击/暴击/钟声/翻页等） | `src/audio.js`：**全部 WebAudio 现场合成，零素材文件** | 原创代码合成 | **干净** | 无 | 无需动作；可在商店页写"音效为程序合成" |
 | 剑狱/心渊音效 | `src/dungeon*`、`src/abyss/` 复用 `audio.js` 音色约定 | 同上 | 干净 | 无 | 无 |
 
@@ -100,13 +106,14 @@ Steam 自 2024-01 起要求披露"游戏内与宣传素材中的预生成/实时
 
 | 包 | 版本 | 用途 | 许可 | 状态 |
 |---|---|---|---|---|
-| `three` | ^0.170.0 | 3D 渲染（后山秘境五景、hub、秘境四图） | **MIT** | 需在发行包内附 MIT 声明 |
-| `vite` | ^5.4.11（dev） | 构建 | **MIT** | 仅构建期，不进运行包 |
-| `esbuild` | ^0.28.2（dev） | 打包 | **MIT** | 仅构建期 |
-| `@manycore/aholo-sdk-asset` | ^1.3.0 | Aholo 资产 SDK（`scripts/gen-*.mjs` 用） | **未确认** | 仅开发期使用；**不进运行包**（需确认：`walk.html`/`viewer.html` 是否运行期加载） |
-| `@manycore/aholo-sdk-lux3d` | ^1.9.0 | Lux3D 资产生成 | **未确认** | 同上 |
-| `@manycore/aholo-sdk-world` | ^1.4.0 | 世界生成 | **未确认** | 同上 |
-| `@manycore/aholo-viewer` | ^1.12.0 | 3DGS 查看器（`walk.html`/`viewer.html`） | **未确认** | **若 `walk.html` 进发行包，运行期会加载它** → 必须确认许可与再分发条款 |
+| `three` | ^0.170.0 | 3D 渲染（后山秘境五景、hub、秘境四图） | **MIT** | W6-15：MIT 全文已入 `THIRD_PARTY_LICENSES.txt`；发布树待 lead 重建带入 |
+| `vite` | ^5.4.11（dev） | 构建 | **MIT** | 仅构建期，不进运行包；全文已入 `THIRD_PARTY_LICENSES.txt` |
+| `esbuild` | ^0.28.2（dev） | 打包 | **MIT** | 仅构建期；全文已入 `THIRD_PARTY_LICENSES.txt` |
+| `pixelfx` | vendored / pfx-lite.js | 剑狱像素特效 | **MIT** | W6-15：`vendor/pixelfx/LICENSE` 全文已入 `THIRD_PARTY_LICENSES.txt` |
+| `@manycore/aholo-sdk-asset` | ^1.3.0 | Aholo 资产 SDK（`scripts/gen-*.mjs` 用） | **MIT（package-lock 元数据）** | 仅开发期使用；**不进运行包** |
+| `@manycore/aholo-sdk-lux3d` | ^1.9.0 | Lux3D 资产生成 | **MIT（package-lock 元数据）** | 同上 |
+| `@manycore/aholo-sdk-world` | ^1.4.0 | 世界生成 | **MIT（package-lock 元数据）** | 同上 |
+| `@manycore/aholo-viewer` | ^1.12.0 | 3DGS 查看器（`walk.html`/`viewer.html`） | **MIT（package-lock 元数据；上游全文未归档）** | 当前发布树不含 walk/viewer；若后续进发行包，须补上游许可全文 |
 
 **待补**
 
@@ -158,13 +165,13 @@ EULA 要点（草案）：
 
 ---
 
-## 6. 上线前必须做的 5 件事
+## 6. 上线前必须做的 5 件事（W6-15 更新状态）
 
-1. **清 BGM**：8 首曲目逐首定来源（剪映曲库 / 购买 / AI 生成），拿不到商用授权的一律替换；产出 `docs/packaging/asset-receipts/audio.md`。
-2. **查去水印合规**：确认豆包/即梦条款对"去除生成标识"的态度；不合规则重做受影响的全景 22 张 + 开场视频 2 段；保留原始文件。
-3. **TTS 定音色**：确认旁白服务与音色条款写进台账；顺手把 intro 旁白做成"有授权"的版本（真人或明确可商用音色）。
-4. **出两份清单**：`THIRD_PARTY_LICENSES.txt`（three/vite/esbuild/OFL/SDK）与 `AI-DISCLOSURE.md`（§2 中英双版），随包与商店页同步。
-5. **隐私/EULA 定稿**：按 §4 起草，补正式联系邮箱与生效日期，交给 lead 与法务过一遍；Steam 隐私问卷一并填。
+1. **清 BGM（P0，未完成）**：发布树/线上仍有 8 首遗留剪映导出 BGM + `tiyuan-01`；**立即下线**（`src/bgm.js` 回退合成古琴）或由用户补商用授权；产出 `docs/packaging/asset-receipts/audio/publish-tree-audio.json`（已产出，状态 BLOCKED）。
+2. **查去水印合规（P1，未完成）**：确认豆包/即梦条款对"去除生成标识"的态度；不合规则重做全景 22 张 + 开场视频 2 段；保留原始文件。
+3. **TTS 定音色（P0-P1，未完成）**：发布树实际有 `intro-a-full/b-full`；补 TTS 服务/音色商用条款与生成记录，或替换/移除。
+4. **出两份清单**：`THIRD_PARTY_LICENSES.txt` **已生成**（three/pixelfx/Vite/esbuild MIT + Noto OFL 全文；已接入 `publish.sh`，待 lead 重建发布带入）；OpenRAIL 全文/模型卡/权重已归档 `asset-receipts/openrail/`；`AI-DISCLOSURE.md` 仍以 P-02 Q7 / 本文件 §2 / `src/legal-config.js` 为准（Steamworks 提交回执 **BLOCKED**）。
+5. **隐私/EULA 定稿（待用户）**：按 §4 起草，补正式联系邮箱与生效日期，交给 lead 与法务过一遍；Steam 隐私问卷一并填。
 
 ---
 

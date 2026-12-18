@@ -1,0 +1,78 @@
+{
+  "base": "http://127.0.0.1:5391",
+  "at": "2026-12-18T03:04:47.726Z",
+  "tests": {
+    "yujian": {
+      "ready": true,
+      "beforeGesture": {
+        "contexts": [],
+        "audios": [],
+        "plays": [],
+        "speech": [],
+        "oscStarts": 0,
+        "bufferStarts": 0,
+        "errors": []
+      },
+      "afterGesture": {
+        "globalAudio": {
+          "volume": 0,
+          "muted": true
+        },
+        "globalSettings": {
+          "sound": false,
+          "bgm": false,
+          "volume": 0,
+          "musicVolume": 0,
+          "sfxVolume": 0
+        },
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                0
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 0,
+          "bufferStarts": 0,
+          "errors": []
+        },
+        "audioTxt": "开"
+      },
+      "afterGestureDefault": {
+        "globalAudio": {},
+        "snap": {
+          "contexts": [
+            {
+              "id": 0,
+              "state": "running",
+              "osc": 0,
+              "buf": 0,
+              "gains": [
+                0.21
+              ]
+            }
+          ],
+          "audios": [],
+          "plays": [],
+          "speech": [],
+          "oscStarts": 0,
+          "bufferStarts": 0,
+          "errors": []
+        }
+      },
+      "diagnostics": {
+        "consoleErrors": [],
+        "exceptions": [],
+        "netFails": []
+      }
+    }
+  }
+}

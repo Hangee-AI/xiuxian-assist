@@ -22,7 +22,8 @@
       "modifications": "由 25,125,512 B 可变字体子集化为 4,241 码位、保留 wght 200–900 与 GSUB/GPOS，fontTools 4.69.1 pyftsubset（brotli woff2）",
       "attribution": "保留版权行（Copyright 2012 Google Inc. All Rights Reserved.）与 OFL 1.1 全文；OFL 不要求界面署名",
       "evidence": "public/assets/fonts/LICENSE-NotoSerifSC.txt; docs/art/LICENSE_LEDGER_H07.md §1; docs/art/LICENSE_VERIFY.md §2; 运行时接线 src/fonts.js 与 shijing.html（@font-face 实际存在）",
-      "usage": "全站中文衬线 Lingxu Serif（@font-face 注入，shijing.html 页内 @font-face）"
+      "usage": "全站中文衬线 Lingxu Serif（@font-face 注入，shijing.html 页内 @font-face）",
+      "clearance": "CLEAR"
     },
     {
       "group": "font",
@@ -38,7 +39,8 @@
       "modifications": "无",
       "attribution": "版权行与 OFL 全文随字体分发",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §1; docs/art/LICENSE_VERIFY.md §2（与上游 OFL.txt 逐字节一致）",
-      "usage": "字体 OFL 许可全文（随包）"
+      "usage": "字体 OFL 许可全文（随包）",
+      "clearance": "CLEAR"
     },
     {
       "group": "texture",
@@ -54,7 +56,8 @@
       "modifications": "1024×1024 原图→JPG q76 139,346 B（原图 sha256 8e52ec98…84ae）",
       "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §4; docs/art/LICENSE_VERIFY.md §3; assets/CREDITS.md",
-      "usage": "贴图备用（当前未被 src/ 代码引用）"
+      "usage": "贴图备用（当前未被 src/ 代码引用）",
+      "clearance": "CLEAR"
     },
     {
       "group": "texture",
@@ -70,7 +73,8 @@
       "modifications": "1024×1024 原图→JPG q76 138,855 B",
       "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §4; docs/art/LICENSE_VERIFY.md §3; assets/CREDITS.md",
-      "usage": "贴图备用（当前未被 src/ 代码引用）"
+      "usage": "贴图备用（当前未被 src/ 代码引用）",
+      "clearance": "CLEAR"
     },
     {
       "group": "texture",
@@ -86,7 +90,8 @@
       "modifications": "1024×600 原图→JPG q80 44,483 B",
       "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §4; docs/art/LICENSE_VERIFY.md §3; assets/CREDITS.md",
-      "usage": "贴图备用（当前未被 src/ 代码引用）"
+      "usage": "贴图备用（当前未被 src/ 代码引用）",
+      "clearance": "CLEAR"
     },
     {
       "group": "texture",
@@ -102,7 +107,8 @@
       "modifications": "8192×4096 原图裁取云区 (5800,0)-(7848,2048)→1024×1024 JPG q78 55,650 B",
       "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §4; docs/art/LICENSE_VERIFY.md §3; assets/CREDITS.md",
-      "usage": "贴图备用（当前未被 src/ 代码引用）"
+      "usage": "贴图备用（当前未被 src/ 代码引用）",
+      "clearance": "CLEAR"
     },
     {
       "group": "sfx",
@@ -118,7 +124,8 @@
       "modifications": "WAV 2.526 s→响度归一 -16 LUFS/峰值 -1.5 dBTP→MP3 2.56 s 96 kbps 31,077 B",
       "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §3; docs/art/LICENSE_VERIFY.md §4; assets/CREDITS.md",
-      "usage": "后山宝匣开箱 sfx（src/audio.js FILE_SFX.chest；缺文件回退 SOUND.chest）"
+      "usage": "后山宝匣开箱 sfx（src/audio.js FILE_SFX.chest；缺文件回退 SOUND.chest）",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -135,7 +142,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-gate 山门（PNG 源）",
-      "seed": 4001
+      "seed": 4001,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -152,7 +160,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-gate 山门（JPG 卡面）",
-      "seed": 4001
+      "seed": 4001,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -169,7 +178,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-map 宗门舆图（PNG 源）",
-      "seed": 4002
+      "seed": 4002,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -186,7 +196,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-map 宗门舆图（JPG 卡面）",
-      "seed": 4002
+      "seed": 4002,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -203,7 +214,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-plaza 宗门广场（PNG 源）",
-      "seed": 4003
+      "seed": 4003,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -220,7 +232,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-plaza 宗门广场（JPG 卡面）",
-      "seed": 4003
+      "seed": 4003,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -237,7 +250,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-library 藏经阁（PNG 源）",
-      "seed": 4004
+      "seed": 4004,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -254,7 +268,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-library 藏经阁（JPG 卡面）",
-      "seed": 4004
+      "seed": 4004,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -271,7 +286,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-forest 迷雾森林（PNG 源）",
-      "seed": 4005
+      "seed": 4005,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -288,7 +304,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-forest 迷雾森林（JPG 卡面）",
-      "seed": 4005
+      "seed": 4005,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -305,7 +322,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-alchemy 丹房（PNG 源）",
-      "seed": 4006
+      "seed": 4006,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -322,7 +340,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-alchemy 丹房（JPG 卡面）",
-      "seed": 4006
+      "seed": 4006,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -339,7 +358,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-realm 后山秘境（PNG 源）",
-      "seed": 4008
+      "seed": 4008,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -356,7 +376,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-realm 后山秘境（JPG 卡面）",
-      "seed": 4008
+      "seed": 4008,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -373,7 +394,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-tribulation 渡劫台（PNG 源）",
-      "seed": 4209
+      "seed": 4209,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -390,7 +412,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-tribulation 渡劫台（JPG 卡面）",
-      "seed": 4209
+      "seed": 4209,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -407,7 +430,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-fu 符山 · 朱砂崖（PNG 源）",
-      "seed": 4210
+      "seed": 4210,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -424,7 +448,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-fu 符山 · 朱砂崖（JPG 卡面）",
-      "seed": 4210
+      "seed": 4210,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -441,7 +466,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-zhen 阵眼 · 旧阵窟（PNG 源）",
-      "seed": 4011
+      "seed": 4011,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -458,7 +484,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-zhen 阵眼 · 旧阵窟（JPG 卡面）",
-      "seed": 4011
+      "seed": 4011,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -475,7 +502,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-shop 百宝阁（PNG 源）",
-      "seed": 4012
+      "seed": 4012,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -492,7 +520,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-shop 百宝阁（JPG 卡面）",
-      "seed": 4012
+      "seed": 4012,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -509,7 +538,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-cave 洞府（PNG 源）",
-      "seed": 4013
+      "seed": 4013,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -526,7 +556,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-cave 洞府（JPG 卡面）",
-      "seed": 4013
+      "seed": 4013,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -543,7 +574,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-a 标题 keyart A · 山门云阶（PNG 源）",
-      "seed": 4114
+      "seed": 4114,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -560,7 +592,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-a 标题 keyart A · 山门云阶（JPG 卡面）",
-      "seed": 4114
+      "seed": 4114,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -577,7 +610,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-b 标题 keyart B · 残卷命簿（PNG 源）",
-      "seed": 4315
+      "seed": 4315,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -594,7 +628,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-b 标题 keyart B · 残卷命簿（JPG 卡面）",
-      "seed": 4315
+      "seed": 4315,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -611,7 +646,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-c 标题 keyart C · 孤峰渡劫台（PNG 源）",
-      "seed": 4116
+      "seed": 4116,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_scene",
@@ -628,7 +664,8 @@
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json; deliver/H-03/prompts.json; deliver/H-03/run-log.json; deliver/H-03/gen-h03.py; docs/art/H-03-scenes-refresh.md; docs/handoff/REPORT_H-03.md",
       "usage": "H-03 h03-keyart-c 标题 keyart C · 孤峰渡劫台（JPG 卡面）",
-      "seed": 4116
+      "seed": 4116,
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -644,7 +681,8 @@
       "modifications": "由 public/assets/scenes/alchemy-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -660,7 +698,8 @@
       "modifications": "由 public/assets/scenes/alchemy-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -676,7 +715,8 @@
       "modifications": "由 public/assets/scenes/alchemy-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -692,7 +732,8 @@
       "modifications": "由 public/assets/scenes/alchemy-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -708,7 +749,8 @@
       "modifications": "由 public/assets/scenes/cave-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -724,7 +766,8 @@
       "modifications": "由 public/assets/scenes/cave-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -740,7 +783,8 @@
       "modifications": "由 public/assets/scenes/cave-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -756,7 +800,8 @@
       "modifications": "由 public/assets/scenes/cave-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -772,7 +817,8 @@
       "modifications": "由 public/assets/scenes/forest-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -788,7 +834,8 @@
       "modifications": "由 public/assets/scenes/forest-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -804,7 +851,8 @@
       "modifications": "由 public/assets/scenes/forest-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -820,7 +868,8 @@
       "modifications": "由 public/assets/scenes/forest-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -836,7 +885,8 @@
       "modifications": "由 public/assets/scenes/fu-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -852,7 +902,8 @@
       "modifications": "由 public/assets/scenes/fu-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -868,7 +919,8 @@
       "modifications": "由 public/assets/scenes/fu-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -884,7 +936,8 @@
       "modifications": "由 public/assets/scenes/fu-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -900,7 +953,8 @@
       "modifications": "由 public/assets/scenes/gate-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -916,7 +970,8 @@
       "modifications": "由 public/assets/scenes/gate-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -932,7 +987,8 @@
       "modifications": "由 public/assets/scenes/gate-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -948,7 +1004,8 @@
       "modifications": "由 public/assets/scenes/gate-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -964,7 +1021,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-a.jpg 派生响应式 JPG（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -980,7 +1038,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-a.jpg 派生响应式 WEBP（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -996,7 +1055,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-a.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1012,7 +1072,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-a.jpg 派生响应式 WEBP（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1028,7 +1089,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-b.jpg 派生响应式 JPG（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1044,7 +1106,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-b.jpg 派生响应式 WEBP（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1060,7 +1123,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-b.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1076,7 +1140,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-b.jpg 派生响应式 WEBP（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1092,7 +1157,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-c.jpg 派生响应式 JPG（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1108,7 +1174,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-c.jpg 派生响应式 WEBP（宽度 1600）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1124,7 +1191,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-c.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1140,7 +1208,8 @@
       "modifications": "由 public/assets/scenes/keyart-v3-c.jpg 派生响应式 WEBP（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1156,7 +1225,8 @@
       "modifications": "由 public/assets/scenes/library-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1172,7 +1242,8 @@
       "modifications": "由 public/assets/scenes/library-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1188,7 +1259,8 @@
       "modifications": "由 public/assets/scenes/library-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1204,7 +1276,8 @@
       "modifications": "由 public/assets/scenes/library-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1220,7 +1293,8 @@
       "modifications": "由 public/assets/scenes/plaza-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1236,7 +1310,8 @@
       "modifications": "由 public/assets/scenes/plaza-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1252,7 +1327,8 @@
       "modifications": "由 public/assets/scenes/plaza-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1268,7 +1344,8 @@
       "modifications": "由 public/assets/scenes/plaza-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1284,7 +1361,8 @@
       "modifications": "由 public/assets/scenes/realm-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1300,7 +1378,8 @@
       "modifications": "由 public/assets/scenes/realm-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1316,7 +1395,8 @@
       "modifications": "由 public/assets/scenes/realm-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1332,7 +1412,8 @@
       "modifications": "由 public/assets/scenes/realm-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1348,7 +1429,8 @@
       "modifications": "由 public/assets/scenes/sect-map-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1364,7 +1446,8 @@
       "modifications": "由 public/assets/scenes/sect-map-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1380,7 +1463,8 @@
       "modifications": "由 public/assets/scenes/sect-map-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1396,7 +1480,8 @@
       "modifications": "由 public/assets/scenes/sect-map-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1412,7 +1497,8 @@
       "modifications": "由 public/assets/scenes/shop-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1428,7 +1514,8 @@
       "modifications": "由 public/assets/scenes/shop-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1444,7 +1531,8 @@
       "modifications": "由 public/assets/scenes/shop-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1460,7 +1548,8 @@
       "modifications": "由 public/assets/scenes/shop-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1476,7 +1565,8 @@
       "modifications": "由 public/assets/scenes/tribulation-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1492,7 +1582,8 @@
       "modifications": "由 public/assets/scenes/tribulation-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1508,7 +1599,8 @@
       "modifications": "由 public/assets/scenes/tribulation-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1524,7 +1616,8 @@
       "modifications": "由 public/assets/scenes/tribulation-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1540,7 +1633,8 @@
       "modifications": "由 public/assets/scenes/zhen-v3.jpg 派生响应式 JPG（宽度 1280）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1556,7 +1650,8 @@
       "modifications": "由 public/assets/scenes/zhen-v3.jpg 派生响应式 JPG（宽度 1440）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1572,7 +1667,8 @@
       "modifications": "由 public/assets/scenes/zhen-v3.jpg 派生响应式 JPG（宽度 640）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_resp",
@@ -1588,7 +1684,8 @@
       "modifications": "由 public/assets/scenes/zhen-v3.jpg 派生响应式 JPG（宽度 960）",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "deliver/H-03/manifest.json（源图 sha256）; H-03 派生文件；未单独再分发",
-      "usage": "H-03 响应式派生图"
+      "usage": "H-03 响应式派生图",
+      "clearance": "CLEAR"
     },
     {
       "group": "h03_derived",
@@ -1604,7 +1701,8 @@
       "modifications": "720×405 / 24 帧循环 WebP（呼吸缩放+漂移+低频雾气，163,728 B）；源 gate-v3.jpg sha256 b62f803a…",
       "attribution": "不需要署名；须保留 AI 披露与 OpenRAIL 用途限制说明",
       "evidence": "scripts/gen-gate-lite.py; docs/handoff/REPORT_K-19T.md; docs/handoff/REPORT_K-19V.md（H-03W 后仍保留底层占位）",
-      "usage": "标题页底层轻量动态背景（hashed gate-lite-*.webp）"
+      "usage": "标题页底层轻量动态背景（hashed gate-lite-*.webp）",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1623,7 +1721,8 @@
       "usage": "陈执事 头像（H-04W 接入：1024 面板/原图）",
       "master_path": "docs/art/gen/h04c/portrait_chen_danfeng.png",
       "master_sha256": "2b153917f5c7521b3c57511a2789759b062fe2b7656f0fcb31bbc1cbb6e91d76",
-      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499"
+      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1642,7 +1741,8 @@
       "usage": "陈执事 头像（H-04W 接入：256px 档）",
       "master_path": "docs/art/gen/h04c/portrait_chen_danfeng.png",
       "master_sha256": "2b153917f5c7521b3c57511a2789759b062fe2b7656f0fcb31bbc1cbb6e91d76",
-      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499"
+      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1661,7 +1761,8 @@
       "usage": "陈执事 头像（H-04W 接入：40px 档）",
       "master_path": "docs/art/gen/h04c/portrait_chen_danfeng.png",
       "master_sha256": "2b153917f5c7521b3c57511a2789759b062fe2b7656f0fcb31bbc1cbb6e91d76",
-      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499"
+      "base_sha256": "a8bf9a474a730d17e62a2429ee518677da07be7eb3e9b005ecebdece3a075499",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1680,7 +1781,8 @@
       "usage": "守剑人（文件 key=nvzi；H-04C master portrait_sword_keeper） 头像（H-04W 接入：1024 面板/原图）",
       "master_path": "docs/art/gen/h04c/portrait_sword_keeper.png",
       "master_sha256": "29b8124a726d450bb729e5698010248cf1367bd344794b5da61a17bcff8cc1a8",
-      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2"
+      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1699,7 +1801,8 @@
       "usage": "守剑人（文件 key=nvzi；H-04C master portrait_sword_keeper） 头像（H-04W 接入：256px 档）",
       "master_path": "docs/art/gen/h04c/portrait_sword_keeper.png",
       "master_sha256": "29b8124a726d450bb729e5698010248cf1367bd344794b5da61a17bcff8cc1a8",
-      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2"
+      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1718,7 +1821,8 @@
       "usage": "守剑人（文件 key=nvzi；H-04C master portrait_sword_keeper） 头像（H-04W 接入：40px 档）",
       "master_path": "docs/art/gen/h04c/portrait_sword_keeper.png",
       "master_sha256": "29b8124a726d450bb729e5698010248cf1367bd344794b5da61a17bcff8cc1a8",
-      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2"
+      "base_sha256": "650beaf3df1b5d6ea49de23b2463bf7b9c66d4b08449726917b68c9a43b1c4b2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1737,7 +1841,8 @@
       "usage": "青梧 头像（H-04W 接入：1024 面板/原图）",
       "master_path": "docs/art/gen/h04c/portrait_qingwu.png",
       "master_sha256": "344996f94f38c0c384f88ded7f1185226744b6732cacbc3e7b0d8f72ac1c4756",
-      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e"
+      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1756,7 +1861,8 @@
       "usage": "青梧 头像（H-04W 接入：256px 档）",
       "master_path": "docs/art/gen/h04c/portrait_qingwu.png",
       "master_sha256": "344996f94f38c0c384f88ded7f1185226744b6732cacbc3e7b0d8f72ac1c4756",
-      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e"
+      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1775,7 +1881,8 @@
       "usage": "青梧 头像（H-04W 接入：40px 档）",
       "master_path": "docs/art/gen/h04c/portrait_qingwu.png",
       "master_sha256": "344996f94f38c0c384f88ded7f1185226744b6732cacbc3e7b0d8f72ac1c4756",
-      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e"
+      "base_sha256": "1a62edf53ea4ec8cc1192ed3f132d6506d0d76ecba56f10ea937fb0fc325472e",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1794,7 +1901,8 @@
       "usage": "白棠 头像（H-04W 接入：1024 面板/原图）",
       "master_path": "docs/art/gen/h04c/portrait_baitang.png",
       "master_sha256": "0d1f9e015afeecc1623d2089181b281930293820248730f5de2c2123d9cd1518",
-      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2"
+      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1813,7 +1921,8 @@
       "usage": "白棠 头像（H-04W 接入：256px 档）",
       "master_path": "docs/art/gen/h04c/portrait_baitang.png",
       "master_sha256": "0d1f9e015afeecc1623d2089181b281930293820248730f5de2c2123d9cd1518",
-      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2"
+      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1832,7 +1941,8 @@
       "usage": "白棠 头像（H-04W 接入：40px 档）",
       "master_path": "docs/art/gen/h04c/portrait_baitang.png",
       "master_sha256": "0d1f9e015afeecc1623d2089181b281930293820248730f5de2c2123d9cd1518",
-      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2"
+      "base_sha256": "bb9a0e03ab07506af5c85caede141519c62d660ac4abcd51723cf37b874d1ae2",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1851,7 +1961,8 @@
       "usage": "宗主 头像（H-04W 接入：1024 面板/原图）",
       "master_path": "docs/art/gen/h04c/portrait_zongzhu.png",
       "master_sha256": "e983a4b8bd59aa1294b5aa377c2e6b36d01465dc219d6ebad6c934e763d1998f",
-      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc"
+      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1870,7 +1981,8 @@
       "usage": "宗主 头像（H-04W 接入：256px 档）",
       "master_path": "docs/art/gen/h04c/portrait_zongzhu.png",
       "master_sha256": "e983a4b8bd59aa1294b5aa377c2e6b36d01465dc219d6ebad6c934e763d1998f",
-      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc"
+      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1889,7 +2001,8 @@
       "usage": "宗主 头像（H-04W 接入：40px 档）",
       "master_path": "docs/art/gen/h04c/portrait_zongzhu.png",
       "master_sha256": "e983a4b8bd59aa1294b5aa377c2e6b36d01465dc219d6ebad6c934e763d1998f",
-      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc"
+      "base_sha256": "119ffb6e6dea1a2b3b5daa374bc712bcdb284e4655b296565606382190b032dc",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1907,7 +2020,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "丹药 图标（丹道/制符/图鉴/剑意 UI；1024px 档）",
       "master_path": "docs/art/gen/h04c/icon_pill.png",
-      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620"
+      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1925,7 +2039,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "丹药 图标（丹道/制符/图鉴/剑意 UI；256px 档）",
       "master_path": "docs/art/gen/h04c/icon_pill.png",
-      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620"
+      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1943,7 +2058,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "丹药 图标（丹道/制符/图鉴/剑意 UI；40px 档）",
       "master_path": "docs/art/gen/h04c/icon_pill.png",
-      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620"
+      "master_sha256": "2598fe96a7fdc52359fd525887a201a9b91af40651b6243cd9e3d54840293620",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1961,7 +2077,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "符箓 图标（丹道/制符/图鉴/剑意 UI；1024px 档）",
       "master_path": "docs/art/gen/h04c/icon_talisman.png",
-      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec"
+      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1979,7 +2096,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "符箓 图标（丹道/制符/图鉴/剑意 UI；256px 档）",
       "master_path": "docs/art/gen/h04c/icon_talisman.png",
-      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec"
+      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -1997,7 +2115,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "符箓 图标（丹道/制符/图鉴/剑意 UI；40px 档）",
       "master_path": "docs/art/gen/h04c/icon_talisman.png",
-      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec"
+      "master_sha256": "840a9556154daba69a4f19303211c84788d3475ab94920ea18c81668ebe540ec",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -2015,7 +2134,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "剑意 图标（丹道/制符/图鉴/剑意 UI；1024px 档）",
       "master_path": "docs/art/gen/h04c/icon_sword_intent.png",
-      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a"
+      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -2033,7 +2153,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "剑意 图标（丹道/制符/图鉴/剑意 UI；256px 档）",
       "master_path": "docs/art/gen/h04c/icon_sword_intent.png",
-      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a"
+      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04c",
@@ -2051,7 +2172,8 @@
       "evidence": "docs/art/gen/h04c/manifest.json; scripts/art/build-h04c.py; scripts/art/verify-h04c.mjs; docs/handoff/REPORT_H-04C.md; docs/handoff/REPORT_H-04W.md; 底图凭证 origin/deliver/H-04R@dd66ff6: docs/art/gen/h04r/prompts.json（sha256 3c8e2efb641f0c2f837c3f25e7f5448d0162d5a26e8b9d30111d5788b8879daf）与 REPORT_H-04R.md",
       "usage": "剑意 图标（丹道/制符/图鉴/剑意 UI；40px 档）",
       "master_path": "docs/art/gen/h04c/icon_sword_intent.png",
-      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a"
+      "master_sha256": "cba44aa84dccccb985446665f85278425ce35c09e5ad9280b3dcf7bb2258ae5a",
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2072,7 +2194,8 @@
       "dimensions": [
         1920,
         1080
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2093,7 +2216,8 @@
       "dimensions": [
         1080,
         1920
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2114,7 +2238,8 @@
       "dimensions": [
         1920,
         1080
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2135,7 +2260,8 @@
       "dimensions": [
         1080,
         1920
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2156,7 +2282,8 @@
       "dimensions": [
         1920,
         1080
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2177,7 +2304,8 @@
       "dimensions": [
         1080,
         1920
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2198,7 +2326,8 @@
       "dimensions": [
         1920,
         1080
-      ]
+      ],
+      "clearance": "CLEAR"
     },
     {
       "group": "h04x",
@@ -2219,7 +2348,8 @@
       "dimensions": [
         1080,
         1920
-      ]
+      ],
+      "clearance": "CLEAR"
     }
   ],
   "record_only": [
@@ -2237,7 +2367,8 @@
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_INT11.md §1.1; assets/CREDITS.md 注",
       "recorded_bytes": 460769,
       "recorded_sha256": "12abf0a521a3970c3389fb84470154394ae4b3a719b5e7276a7731ccf73ee82d",
-      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目",
+      "clearance": "REMOVED"
     },
     {
       "id": "bgm-bgm-2",
@@ -2253,7 +2384,8 @@
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_INT11.md §1.1; assets/CREDITS.md 注",
       "recorded_bytes": 460770,
       "recorded_sha256": "f83f3f60fe2a332170695a4997e182a45b977d0574f378df4f3a0f66de33ed36",
-      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目",
+      "clearance": "REMOVED"
     },
     {
       "id": "bgm-bgm-3",
@@ -2269,7 +2401,8 @@
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_INT11.md §1.1; assets/CREDITS.md 注",
       "recorded_bytes": 460782,
       "recorded_sha256": "34f14d0d08f033456c23c8520fb6c5b8a322ed007fcd240918417666bba4ef24",
-      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目",
+      "clearance": "REMOVED"
     },
     {
       "id": "bgm-bgm-4",
@@ -2285,7 +2418,8 @@
       "evidence": "docs/art/LICENSE_LEDGER_H07.md §2; docs/art/LICENSE_VERIFY.md §1; docs/handoff/REPORT_INT11.md §1.1; assets/CREDITS.md 注",
       "recorded_bytes": 460769,
       "recorded_sha256": "97c3a1b87ade8cab5a3d1e53a9d96f1b1e80699a515a85dab9a392de58261753",
-      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目"
+      "blocker_if_restored": "BLOCKED：缺 Purple Planet Standard $8 授权凭证或可商用替代曲目",
+      "clearance": "REMOVED"
     }
   ],
   "prohibited": [
@@ -2397,5 +2531,666 @@
       "A-21/P-04 列出 8 首 BGM、intro 视频/TTS 等：当前包内 BGM=0、视频/TTS 不在当前 clone；historical only，不当作已随包。",
       "README.md 第十节仍写字体许可“该目录在完整工作区”、其余素材“尚在整理”；实际 public/assets/fonts/LICENSE-NotoSerifSC.txt 已在仓库。"
     ]
+  },
+  "w6_15": {
+    "date": "2026-12-18",
+    "branch": "deliver/W6-15",
+    "baseline": {
+      "code_commit": "d73fd8c",
+      "docs_commit": "df151f0",
+      "branch_base": "origin/main @ df151f0"
+    },
+    "baseline_package": {
+      "scope": "public/assets/**",
+      "files": 130,
+      "bytes": 36239399,
+      "consistency_percent": "100.00%",
+      "matched": 130,
+      "missing": 0,
+      "extra": 0,
+      "hash_mismatch": 0,
+      "size_mismatch": 0,
+      "clearance": {
+        "CLEAR": 130,
+        "BLOCKED": 0,
+        "REMOVED": 0
+      },
+      "note": "130 条 in_package 全部逐字节核对通过；每项已加 clearance=CLEAR；4 条 Purple Planet record_only 标 REMOVED。"
+    },
+    "publish_tree": {
+      "repo": "Hangee-AI/xiuxian-little-game-",
+      "commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+      "ledger": "docs/packaging/L-02-publish-tree-ledger.json",
+      "scope": "发布树全部文件 751 = assets/** 733 + 根代码/配置 18",
+      "counts": {
+        "total": 751,
+        "CLEAR": 504,
+        "BLOCKED": 247,
+        "REMOVED": 0,
+        "assets": 733,
+        "root": 18
+      },
+      "category_counts": {
+        "root_code_or_config": 18,
+        "legacy_beasts_ai": 25,
+        "project_doc": 1,
+        "legacy_cg_ai": 28,
+        "dungeon_meowa_cg_bg": 20,
+        "dungeon_top_unknown": 2,
+        "dungeon_hero3_graded": 72,
+        "dungeon_meowa": 19,
+        "dungeon_hero_sheets": 14,
+        "dungeon_xianxia_cc0": 298,
+        "font": 2,
+        "h03_scene": 16,
+        "legacy_gate_ai": 2,
+        "legacy_hero": 6,
+        "code_bundle": 10,
+        "unknown_music": 1,
+        "legacy_npc_ai": 85,
+        "h04c": 24,
+        "legacy_pano_ai": 22,
+        "h03_derived": 1,
+        "legacy_scene_ai": 8,
+        "h03_resp": 60,
+        "legacy_video_ai": 5,
+        "legacy_bgm": 8,
+        "tts_narration": 2,
+        "ambient_synth": 1,
+        "sfx": 1
+      },
+      "clearance_percent": 67.11,
+      "blocked_percent": 32.89,
+      "p0_files": [
+        {
+          "path": "assets/music/tiyuan-01.mp3",
+          "bytes": 2620021,
+          "sha256": "5e2a71cf4dffc74c91fb3965c42570bed4e53ae642762304ad5649175d8d5ec7",
+          "status": "P0_unknown_music_source"
+        },
+        {
+          "path": "assets/voice/bgm/battle.mp3",
+          "bytes": 985292,
+          "sha256": "2231f4da8b4babd9d8e6e98511f2fcc83d404371bc2abd2e504e72abd349b0b0",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-1.mp3",
+          "bytes": 1453004,
+          "sha256": "ff24a4d9c339cde26b8c165129776cbf4de48856b38531b1cc8739a1fa023f1b",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-2.mp3",
+          "bytes": 2212172,
+          "sha256": "ea124d265d92aa518157f9efe1cae92f99f4cbf4283822f94872145a4cadabe9",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-3.mp3",
+          "bytes": 1738988,
+          "sha256": "888f5ce6f9c9d31467483d400307f21dfc9af30085e5935e76fcbb597b6ecc41",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-4.mp3",
+          "bytes": 1474604,
+          "sha256": "56fc35569b301d87930139e7806354f8c1f6705b061fb192c7abc6a80d97d5dc",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-5.mp3",
+          "bytes": 743948,
+          "sha256": "bb1399e8036e7542e4a2d84902da68011749af72b5732eed4123508492a891c0",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/bgm-6.mp3",
+          "bytes": 2620021,
+          "sha256": "fed870802a16d51099edd84e872de29dd2297c0503895ada4511209b3cf6bbc0",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/bgm/ending.mp3",
+          "bytes": 435788,
+          "sha256": "952edd1c9ac55743644fa1c8ac522878accc6f6e5616d558344af40ad8b67372",
+          "status": "P0_legacy_bgm_unlicensed"
+        },
+        {
+          "path": "assets/voice/intro-a-full.mp3",
+          "bytes": 69371,
+          "sha256": "62a0845904cd3a51d194c0add7ed68cf6fb9b8620461540bdc23941cac9a7a6a",
+          "status": "P0_or_P1_tts_terms_missing"
+        },
+        {
+          "path": "assets/voice/intro-b-full.mp3",
+          "bytes": 96251,
+          "sha256": "ac43d65a2a40ef2ddeecfc7ff00af503f3609e511f9ff2d10c3d18847c2f5858",
+          "status": "P0_or_P1_tts_terms_missing"
+        }
+      ],
+      "baseline_not_in_publish_tree": [
+        {
+          "path": "public/assets/textures/stone.jpg",
+          "publish_path": "assets/textures/stone.jpg",
+          "group": "texture",
+          "bytes": 139346,
+          "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+        },
+        {
+          "path": "public/assets/textures/wood.jpg",
+          "publish_path": "assets/textures/wood.jpg",
+          "group": "texture",
+          "bytes": 138855,
+          "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+        },
+        {
+          "path": "public/assets/textures/paper.jpg",
+          "publish_path": "assets/textures/paper.jpg",
+          "group": "texture",
+          "bytes": 44483,
+          "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+        },
+        {
+          "path": "public/assets/textures/cloud.jpg",
+          "publish_path": "assets/textures/cloud.jpg",
+          "group": "texture",
+          "bytes": 55650,
+          "reason": "CC0 贴图：未被运行时代码引用，publish.sh 未同步（仓库内保留）"
+        },
+        {
+          "path": "public/assets/scenes/gate-v3.png",
+          "publish_path": "assets/scenes/gate-v3.png",
+          "group": "h03_scene",
+          "bytes": 1315958,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/sect-map-v3.png",
+          "publish_path": "assets/scenes/sect-map-v3.png",
+          "group": "h03_scene",
+          "bytes": 1299506,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/plaza-v3.png",
+          "publish_path": "assets/scenes/plaza-v3.png",
+          "group": "h03_scene",
+          "bytes": 1238891,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/library-v3.png",
+          "publish_path": "assets/scenes/library-v3.png",
+          "group": "h03_scene",
+          "bytes": 1486495,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/forest-v3.png",
+          "publish_path": "assets/scenes/forest-v3.png",
+          "group": "h03_scene",
+          "bytes": 1368006,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/alchemy-v3.png",
+          "publish_path": "assets/scenes/alchemy-v3.png",
+          "group": "h03_scene",
+          "bytes": 1377394,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/realm-v3.png",
+          "publish_path": "assets/scenes/realm-v3.png",
+          "group": "h03_scene",
+          "bytes": 1396781,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/tribulation-v3.png",
+          "publish_path": "assets/scenes/tribulation-v3.png",
+          "group": "h03_scene",
+          "bytes": 1210632,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/fu-v3.png",
+          "publish_path": "assets/scenes/fu-v3.png",
+          "group": "h03_scene",
+          "bytes": 973499,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/zhen-v3.png",
+          "publish_path": "assets/scenes/zhen-v3.png",
+          "group": "h03_scene",
+          "bytes": 1570020,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/shop-v3.png",
+          "publish_path": "assets/scenes/shop-v3.png",
+          "group": "h03_scene",
+          "bytes": 1473347,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/cave-v3.png",
+          "publish_path": "assets/scenes/cave-v3.png",
+          "group": "h03_scene",
+          "bytes": 1260795,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/keyart-v3-a.png",
+          "publish_path": "assets/scenes/keyart-v3-a.png",
+          "group": "h03_scene",
+          "bytes": 2166315,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/keyart-v3-b.png",
+          "publish_path": "assets/scenes/keyart-v3-b.png",
+          "group": "h03_scene",
+          "bytes": 2155462,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/scenes/keyart-v3-c.png",
+          "publish_path": "assets/scenes/keyart-v3-c.png",
+          "group": "h03_scene",
+          "bytes": 2120519,
+          "reason": "H-03 源 PNG：publish.sh 明确排除源图，仅发布 JPG/WebP"
+        },
+        {
+          "path": "public/assets/endings/ending-ascend-v1.jpg",
+          "publish_path": "assets/endings/ending-ascend-v1.jpg",
+          "group": "h04x",
+          "bytes": 303742,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-ascend-v1-portrait.jpg",
+          "publish_path": "assets/endings/ending-ascend-v1-portrait.jpg",
+          "group": "h04x",
+          "bytes": 309950,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-passing-v1.jpg",
+          "publish_path": "assets/endings/ending-passing-v1.jpg",
+          "group": "h04x",
+          "bytes": 311826,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-passing-v1-portrait.jpg",
+          "publish_path": "assets/endings/ending-passing-v1-portrait.jpg",
+          "group": "h04x",
+          "bytes": 305985,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-fall-v1.jpg",
+          "publish_path": "assets/endings/ending-fall-v1.jpg",
+          "group": "h04x",
+          "bytes": 328422,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-fall-v1-portrait.jpg",
+          "publish_path": "assets/endings/ending-fall-v1-portrait.jpg",
+          "group": "h04x",
+          "bytes": 328195,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-retire-v1.jpg",
+          "publish_path": "assets/endings/ending-retire-v1.jpg",
+          "group": "h04x",
+          "bytes": 328076,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        },
+        {
+          "path": "public/assets/endings/ending-retire-v1-portrait.jpg",
+          "publish_path": "assets/endings/ending-retire-v1-portrait.jpg",
+          "group": "h04x",
+          "bytes": 331033,
+          "reason": "H-04X 结局 CG：publish.sh 目录白名单漏了 endings（已在本卡修复脚本，待 lead 重建发布）"
+        }
+      ],
+      "missing_required_files": [
+        {
+          "path": "THIRD_PARTY_LICENSES.txt",
+          "status": "BLOCKED",
+          "reason": "发布树 efbdd46 根目录无该文件（线上 /THIRD_PARTY_LICENSES.txt 返回 SPA HTML 而非文本）",
+          "disposition": "仓库已生成 THIRD_PARTY_LICENSES.txt 并接入 scripts/publish.sh；需 lead 重建发布后核对"
+        },
+        {
+          "path": "assets/endings/*",
+          "status": "BLOCKED",
+          "reason": "H-04X 8 张结局 CG 未同步到发布树（publish.sh 白名单漏 endings）；线上请求返回 SPA HTML",
+          "disposition": "scripts/publish.sh 已补 endings；需 lead 重建发布后核对"
+        }
+      ],
+      "note": "发布树台账覆盖率 100%（751/751 有状态）；CLEAR 504 / BLOCKED 247（含 11 个 P0 音频文件）。基线 130 文件在发布树：85 逐字节一致、18 经 slim-release 重编码（12 场景 JPG + 5 头像 JPG + 1 图标 PNG）、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 H-04X 结局 CG 因 publish.sh 白名单遗漏）。"
+    },
+    "audio_publish_tree": [
+      {
+        "path": "assets/music/tiyuan-01.mp3",
+        "bytes": 2620021,
+        "sha256": "5e2a71cf4dffc74c91fb3965c42570bed4e53ae642762304ad5649175d8d5ec7",
+        "category": "unknown_music",
+        "clearance": "BLOCKED",
+        "status": "P0_unknown_music_source",
+        "source": "来源未注明；src/abyss/audio.js 引用；与 bgm-6 同字节数、音频内容相关系数 0.987（不同 sha256）",
+        "license": "未确认",
+        "disposition": "P0：清权前不得随发行包；若心渊页不上线则直接移除"
+      },
+      {
+        "path": "assets/voice/bgm/battle.mp3",
+        "bytes": 985292,
+        "sha256": "2231f4da8b4babd9d8e6e98511f2fcc83d404371bc2abd2e504e72abd349b0b0",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-1.mp3",
+        "bytes": 1453004,
+        "sha256": "ff24a4d9c339cde26b8c165129776cbf4de48856b38531b1cc8739a1fa023f1b",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-2.mp3",
+        "bytes": 2212172,
+        "sha256": "ea124d265d92aa518157f9efe1cae92f99f4cbf4283822f94872145a4cadabe9",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-3.mp3",
+        "bytes": 1738988,
+        "sha256": "888f5ce6f9c9d31467483d400307f21dfc9af30085e5935e76fcbb597b6ecc41",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-4.mp3",
+        "bytes": 1474604,
+        "sha256": "56fc35569b301d87930139e7806354f8c1f6705b061fb192c7abc6a80d97d5dc",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-5.mp3",
+        "bytes": 743948,
+        "sha256": "bb1399e8036e7542e4a2d84902da68011749af72b5732eed4123508492a891c0",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/bgm-6.mp3",
+        "bytes": 2620021,
+        "sha256": "fed870802a16d51099edd84e872de29dd2297c0503895ada4511209b3cf6bbc0",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "来源未知（make-bgm-library.py 无 bgm-6 映射）；与 assets/music/tiyuan-01.mp3 同字节数且音频内容相关系数 0.987（疑同曲重编码）",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/bgm/ending.mp3",
+        "bytes": 435788,
+        "sha256": "952edd1c9ac55743644fa1c8ac522878accc6f6e5616d558344af40ad8b67372",
+        "category": "legacy_bgm",
+        "clearance": "BLOCKED",
+        "status": "P0_legacy_bgm_unlicensed",
+        "source": "scripts/make-bgm-library.py 记录：本机剪映导出件（Music/11月9日(n).mp3、战斗.mp3、结束语.mp3）→ loudnorm/循环处理 → 发布树遗留",
+        "license": "未确认（无剪映会员/单曲商用授权凭证；与 L-02 记录的 4 首 Purple Planet 46s 片段不是同一录音）",
+        "disposition": "P0：发行前必须从发布树/线上移除，或由用户提供可商用授权凭证后重新入库；移除后 src/bgm.js 自动回退合成古琴"
+      },
+      {
+        "path": "assets/voice/intro-a-full.mp3",
+        "bytes": 69371,
+        "sha256": "62a0845904cd3a51d194c0add7ed68cf6fb9b8620461540bdc23941cac9a7a6a",
+        "category": "tts_narration",
+        "clearance": "BLOCKED",
+        "status": "P0_or_P1_tts_terms_missing",
+        "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+        "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+        "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+      },
+      {
+        "path": "assets/voice/intro-amb.mp3",
+        "bytes": 768670,
+        "sha256": "39618272c1c4ddf1a19adbf1256acdfbd1c12846e00b57b35bcf9cf9ed3c2853",
+        "category": "ambient_synth",
+        "clearance": "CLEAR",
+        "status": "project_generated",
+        "source": "项目内合成：scripts/make-ambient.py（numpy 棕噪声/松涛/远钟，固定 seed 11，64s 循环）",
+        "license": "项目自有代码生成（可商用，无需署名）",
+        "disposition": "保留；建议在完整环境复跑脚本留存生成记录（本环境缺 imageio_ffmpeg，未逐字节复现）"
+      },
+      {
+        "path": "assets/voice/intro-b-full.mp3",
+        "bytes": 96251,
+        "sha256": "ac43d65a2a40ef2ddeecfc7ff00af503f3609e511f9ff2d10c3d18847c2f5858",
+        "category": "tts_narration",
+        "clearance": "BLOCKED",
+        "status": "P0_or_P1_tts_terms_missing",
+        "source": "代码期望的整段旁白（src/pano.js）；scripts/make-narration.py 只产出分句 intro-*-1..3（edge-tts zh-CN-YunjianNeural），无生成整段的脚本记录",
+        "license": "未确认（TTS 服务/音色商用条款、账号、生成日期无凭证）",
+        "disposition": "P0/P1：补 TTS 商用条款与生成记录，或替换为可商用/真人录制，或移除（移除后回退字幕+系统语音）"
+      },
+      {
+        "path": "assets/voice/sfx/chest_open.mp3",
+        "bytes": 31077,
+        "sha256": "baa1d592417834d8c986ffd85cda7d694ffb11bab8c133c5ca123fc93ddc705a",
+        "category": "sfx",
+        "clearance": "CLEAR",
+        "status": "baseline_exact_match",
+        "source": "OpenGameArt open-chest-sfx（作者 Oiboo） https://opengameart.org/content/open-chest-sfx（原 WAV 445,688 B sha256 8dd9b56a66ee38fdf4be52ce1491032430ac3b7c4ea6bc170b0937df45827dba）",
+        "license": "CC0 1.0 Universal 1.0",
+        "disposition": "与基线 public/assets 逐字节一致；随发布树分发"
+      }
+    ],
+    "p0_finding_bgm": {
+      "status": "BLOCKED",
+      "severity": "P0",
+      "summary": "发布树 efbdd46 与线上存在 8 个 BGM 文件（bgm-1..6 + battle + ending，共 11,663,817 B = 11.12 MiB），与 L-02 台账「仓库包内 BGM=0、4 首 Purple Planet 仅 record_only」冲突。逐文件核对：它们不是 L-02 记录的 4 首 46s/460KB Purple Planet 片段（音频相关性 <0.06），而是发布树 2026-11-28 提交遗留的旧版剪映导出件（bgm-1..5 + battle + ending，scripts/make-bgm-library.py 记录；bgm-6 无映射、与 tiyuan-01 同字节数且音频相关系数 0.987）。授权均无凭证，不能商用。",
+      "live_urls_all_200": true,
+      "total_bytes": 11663817,
+      "disposition": "P0：发行前必须从发布树/线上移除（推荐，移除后 src/bgm.js 回退合成古琴）或由用户提供剪映/权利人商用授权凭证；负责人：lead（执行发布树删除+重建发布）、用户（提供授权或确认移除）；不得对外宣称有已授权 BGM。",
+      "other_audio": [
+        {
+          "path": "assets/voice/intro-a-full.mp3",
+          "bytes": 69371,
+          "status": "BLOCKED",
+          "note": "代码期望的整段旁白；TTS 条款/生成记录缺失；线上 200"
+        },
+        {
+          "path": "assets/voice/intro-b-full.mp3",
+          "bytes": 96251,
+          "status": "BLOCKED",
+          "note": "同上"
+        },
+        {
+          "path": "assets/music/tiyuan-01.mp3",
+          "bytes": 2620021,
+          "status": "BLOCKED",
+          "note": "来源未注明；与 bgm-6 同音频内容（相关 0.987）；线上 200"
+        },
+        {
+          "path": "assets/voice/intro-amb.mp3",
+          "bytes": 768670,
+          "status": "CLEAR",
+          "note": "scripts/make-ambient.py 项目内合成（seed 11，64s）"
+        },
+        {
+          "path": "assets/voice/sfx/chest_open.mp3",
+          "bytes": 31077,
+          "status": "CLEAR",
+          "note": "CC0 1.0 / Oiboo / OpenGameArt（与基线逐字节一致）"
+        }
+      ]
+    },
+    "blockers_w6_15": [
+      {
+        "id": "G-01",
+        "name": "OpenRAIL 许可全文/模型卡/权重取证",
+        "status": "PASS",
+        "detail": "已归档 CreativeML OpenRAIL-M 全文、OpenRAIL++-M 全文、两份模型卡与官方 HF API 权重 sha256；H-04R 报告 4 个文件大小/前16位与官方一致。残留 P2：H-03/H-04X 未各自记录权重完整哈希，H-04R 仅 16 位前缀。",
+        "evidence": "docs/packaging/asset-receipts/openrail/"
+      },
+      {
+        "id": "G-02",
+        "name": "THIRD_PARTY_LICENSES.txt 随包",
+        "status": "PASS",
+        "detail": "已生成根目录 THIRD_PARTY_LICENSES.txt（three.js/pixelfx/Vite/esbuild MIT 全文 + Noto OFL 全文），scripts/publish.sh 已接入同步；发布树 efbdd46 尚未含该文件，待 lead 重建发布。",
+        "evidence": "THIRD_PARTY_LICENSES.txt; scripts/publish.sh"
+      },
+      {
+        "id": "G-03",
+        "name": "H-04C 底图/提示词凭证归档",
+        "status": "PASS",
+        "detail": "已归档 H-04R prompts.json、REPORT_H-04R.md 与 5 张底图 sha256 清单（图片本体仍在 origin/deliver/H-04R@dd66ff6）。",
+        "evidence": "docs/packaging/asset-receipts/h04r/"
+      },
+      {
+        "id": "G-04",
+        "name": "Steamworks AI 内容披露表单回执",
+        "status": "BLOCKED",
+        "detail": "仓库无提交回执；无法在本环境登录 Steamworks 提交。缺回执号/提交日期/截图；由用户/lead 用 Steamworks 账号提交后回填。",
+        "evidence": "docs/packaging/P-02-steam-page.md Q7; P-04 §2; src/legal-config.js"
+      },
+      {
+        "id": "G-05",
+        "name": "SDXL-turbo 红线发布门禁",
+        "status": "PASS",
+        "detail": "基线 public/assets/** 与发布树均 0 个 sdxl/compare 文件；H-04 SDXL 仅存在于 origin/deliver/H-04R 对照图与 H-04 分支，不进发布树。校验脚本已加入发布树扫描。",
+        "evidence": "docs/packaging/asset-receipts/h04r/REPORT_H-04R.md §2; scripts/verify-rights-ledger.mjs"
+      },
+      {
+        "id": "G-06",
+        "name": "BGM 授权/替换（含发布树遗留）",
+        "status": "BLOCKED",
+        "detail": "发布树/线上有 8 首遗留 BGM（11.12 MiB）+ tiyuan-01 + 2 段整段旁白，均无商用凭证；P0。",
+        "evidence": "docs/packaging/L-02-publish-tree-ledger.json; REPORT_W6-15 §2"
+      },
+      {
+        "id": "G-07",
+        "name": "CC0/字体原始凭证快照归档",
+        "status": "PASS",
+        "detail": "字体 OFL 全文与 4 张 CC0/音效来源核验记录已在 LICENSE_VERIFY/LICENSE_LEDGER_H07/CREDITS；原始页面快照/上游 TTF 子集脚本仍为 P2 留档建议（不影响许可结论）。",
+        "evidence": "docs/art/LICENSE_VERIFY.md; docs/art/LICENSE_LEDGER_H07.md; assets/CREDITS.md"
+      },
+      {
+        "id": "G-08",
+        "name": "法务/lead 对 OpenRAIL 与 AI 披露口径签收",
+        "status": "BLOCKED",
+        "detail": "仓库无签收记录；需 lead/法务复核 OpenRAIL 使用限制与 Steam AI 披露文本。",
+        "evidence": "docs/packaging/asset-receipts/openrail/SOURCES.md"
+      }
+    ],
+    "third_party_licenses": {
+      "path": "THIRD_PARTY_LICENSES.txt",
+      "sha256": "c3de4d5e2f03cc9f0e55232dd2c0298cfe362e3ca09acd0b69de7eeb268b8715",
+      "bytes": 12180,
+      "contains": [
+        "three.js 0.170.0 MIT",
+        "pixelfx MIT",
+        "Noto Serif SC OFL 1.1",
+        "Vite 5.4.21 MIT",
+        "esbuild 0.28.2 MIT"
+      ],
+      "publish_sync": "scripts/publish.sh 复制到 dist-share/ 与发布树根目录；发布树 efbdd46 待 lead 重建后生效"
+    },
+    "steam_ai_disclosure": {
+      "status": "BLOCKED",
+      "missing": "Steamworks 内容调查「预生成 AI」表单提交回执（回执号/日期/截图）",
+      "who": "用户/lead（需 Steamworks 合作方账号）",
+      "blocked_at": "Steamworks 后台提交与回执回填",
+      "text_source": "docs/packaging/P-02-steam-page.md §4-Q7; docs/packaging/P-04-assets-ai-legal.md §2; src/legal-config.js thirdParty.aiDisclosure"
+    },
+    "sdxl_lcm_evidence": {
+      "sdxl_turbo": {
+        "used_in": "H-04 历史草稿 10 张 + origin/deliver/H-04R 的 compare-sdxl-vs-ds8.png（仅内部对照）",
+        "license": "Stability AI Non-Commercial Research Community License (2023-11-28) — 不可商用",
+        "in_baseline_or_publish_tree": false,
+        "scan": "public/assets/** 0 命中；发布树 751 文件 0 命中 sdxl/compare-sdxl；H-04 分支未合入 main",
+        "evidence": "docs/handoff/REPORT_H-04R.md §2/§5; docs/packaging/K-20R-rights-ledger.md §4; docs/packaging/asset-receipts/h04r/"
+      },
+      "lcm_lora": {
+        "used_in": "H-03 15 张场景（deliver/H-03 manifest/run-log/prompts）、H-04X 8 张结局 CG（docs/art/gen/h04x manifest/run-log）、H-04C 5 张头像底图（H-04R 底图 + SVG 层）",
+        "params": "LCMScheduler, steps=6, guidance_scale=1.5, sampler LCM; 逐张 seed/prompt/raw sha256 已记录",
+        "weight_evidence": "pytorch_lora_weights.safetensors 134,621,556 B sha256 8f90d840e075ff58… 与 HF API 一致（前16位）",
+        "license_correction": "H-03 manifest/H-04X manifest/build-h04x.py 旧记 MIT；按 HF 模型卡与 H-04R/K-20R/L-02 统一为 openrail++（OpenRAIL++-M）",
+        "evidence": "deliver/H-03/{manifest,prompts,run-log}.json; docs/art/gen/h04x/{manifest,run-log}.json; docs/art/gen/h04c/manifest.json; docs/packaging/asset-receipts/openrail/weights.json; docs/packaging/asset-receipts/h04r/REPORT_H-04R.md §1-3"
+      }
+    },
+    "fonts_icons_illustrations": {
+      "fonts": {
+        "status": "PASS",
+        "files": 2,
+        "detail": "Noto Serif SC 子集 + OFL 1.1 全文（public/assets/fonts），基线逐字节核对；系统字体不随包"
+      },
+      "icons": {
+        "status": "PASS",
+        "detail": "H-04C 3 个图标为纯手写 SVG 矢量（项目自有，未用扩散）；UI 图标为内联 SVG/CSS，无第三方图标字体（A-21 D-16）"
+      },
+      "illustrations_h03": {
+        "status": "PASS",
+        "detail": "15 套场景/主视觉（30 PNG/JPG + 60 resp + gate-lite）OpenRAIL 可商用；凭证 deliver/H-03 + asset-receipts/openrail"
+      },
+      "illustrations_h04c": {
+        "status": "PASS",
+        "detail": "5 头像 = H-04R 扩散底图 + 自有 SVG 道具；3 图标纯 SVG；凭证 asset-receipts/h04r + h04c manifest"
+      },
+      "illustrations_h04x": {
+        "status": "PASS",
+        "detail": "8 张结局 CG OpenRAIL；凭证 h04x manifest/run-log；但发布树缺 endings 目录（已补 publish.sh，待重建）"
+      },
+      "legacy_illustrations_in_publish_tree": {
+        "status": "BLOCKED",
+        "detail": "旧 NPC 85、事件 CG 28、全景 22、妖兽 25、旧场景 8、主角 6、旧标题图 2、视频 5 等无生成记录/条款归档（P1）；需补证或替换"
+      }
+    },
+    "glb_3dgs": {
+      "in_baseline_package": 0,
+      "in_publish_tree": 0,
+      "historical_refs": "代码引用含 27 个 assets/...glb 字面路径 + 心渊 9 + petal3d 5 + 后山/秘境命名若干；历史台账称 45 个 GLB（含别名/旧件），本基线/发布树实体均为 0；3DGS .ply/.spz 亦 0（.gitignore 排除且 publish.sh 删除 assets/world）。",
+      "status": "BLOCKED (historical evidence only)",
+      "missing": "完整工作区 GLB/3DGS 文件、Aholo 账号/条款、Fab 15 包订单/档位、20 个 textured(n).glb 来源、心渊 9 GLB 来源",
+      "who": "lead/用户（完整工作区与生成账号）",
+      "blocked_at": "素材实体不在本镜像/发布树，无法逐件核验",
+      "evidence": "docs/packaging/A-21-rights-ledger.md §3.2/§6; docs/34-asset-inventory.md; scripts/publish.sh:114-115"
+    }
   }
 }
