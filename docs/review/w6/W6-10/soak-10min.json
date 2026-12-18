@@ -1,0 +1,246 @@
+{
+  "startedAt": "2026-12-18T02:01:38.646Z",
+  "durationSec": 600,
+  "finished": true,
+  "method": "headless Chrome --disable-gpu --enable-unsafe-swiftshader; 1440x900; scenes.html map; cycles event card/bio/archive/codex/mind/achievements/ledger/sect every ~2s; samples every 30s without forced GC except final",
+  "finalAfterGC": {
+    "usedJSHeapSize": 6676768,
+    "totalJSHeapSize": 7458816,
+    "embedderHeapUsedSize": 4583568,
+    "backingStorageSize": 5602334
+  },
+  "samples": [
+    {
+      "elapsedSec": 0,
+      "usedJSHeapSize": 6935452,
+      "totalJSHeapSize": 11390976,
+      "embedderHeapUsedSize": 5471848,
+      "backingStorageSize": 6957222,
+      "perfMemUsedJSHeapSize": 13899454,
+      "domNodes": 273,
+      "panelOpen": false,
+      "stepCount": 0
+    },
+    {
+      "elapsedSec": 30,
+      "usedJSHeapSize": 7860608,
+      "totalJSHeapSize": 10080256,
+      "embedderHeapUsedSize": 30089400,
+      "backingStorageSize": 6983800,
+      "perfMemUsedJSHeapSize": 14845028,
+      "domNodes": 353,
+      "panelOpen": true,
+      "stepCount": 15
+    },
+    {
+      "elapsedSec": 60,
+      "usedJSHeapSize": 6479016,
+      "totalJSHeapSize": 8769536,
+      "embedderHeapUsedSize": 9338488,
+      "backingStorageSize": 5604330,
+      "perfMemUsedJSHeapSize": 12083950,
+      "domNodes": 334,
+      "panelOpen": true,
+      "stepCount": 30
+    },
+    {
+      "elapsedSec": 91,
+      "usedJSHeapSize": 6921600,
+      "totalJSHeapSize": 9555968,
+      "embedderHeapUsedSize": 4824944,
+      "backingStorageSize": 5604049,
+      "perfMemUsedJSHeapSize": 12526253,
+      "domNodes": 729,
+      "panelOpen": true,
+      "stepCount": 45
+    },
+    {
+      "elapsedSec": 121,
+      "usedJSHeapSize": 6440600,
+      "totalJSHeapSize": 12439552,
+      "embedderHeapUsedSize": 18309864,
+      "backingStorageSize": 5623459,
+      "perfMemUsedJSHeapSize": 12064663,
+      "domNodes": 348,
+      "panelOpen": true,
+      "stepCount": 60
+    },
+    {
+      "elapsedSec": 151,
+      "usedJSHeapSize": 6887216,
+      "totalJSHeapSize": 10342400,
+      "embedderHeapUsedSize": 9698368,
+      "backingStorageSize": 5614805,
+      "perfMemUsedJSHeapSize": 12502625,
+      "domNodes": 884,
+      "panelOpen": true,
+      "stepCount": 75
+    },
+    {
+      "elapsedSec": 181,
+      "usedJSHeapSize": 7214480,
+      "totalJSHeapSize": 10342400,
+      "embedderHeapUsedSize": 31025112,
+      "backingStorageSize": 5623459,
+      "perfMemUsedJSHeapSize": 12838543,
+      "domNodes": 435,
+      "panelOpen": true,
+      "stepCount": 90
+    },
+    {
+      "elapsedSec": 211,
+      "usedJSHeapSize": 7277248,
+      "totalJSHeapSize": 10866688,
+      "embedderHeapUsedSize": 7580848,
+      "backingStorageSize": 5612944,
+      "perfMemUsedJSHeapSize": 12890796,
+      "domNodes": 505,
+      "panelOpen": true,
+      "stepCount": 105
+    },
+    {
+      "elapsedSec": 241,
+      "usedJSHeapSize": 7390612,
+      "totalJSHeapSize": 10866688,
+      "embedderHeapUsedSize": 24212296,
+      "backingStorageSize": 5623459,
+      "perfMemUsedJSHeapSize": 13014675,
+      "domNodes": 333,
+      "panelOpen": true,
+      "stepCount": 120
+    },
+    {
+      "elapsedSec": 271,
+      "usedJSHeapSize": 7255096,
+      "totalJSHeapSize": 10342400,
+      "embedderHeapUsedSize": 10554120,
+      "backingStorageSize": 5604491,
+      "perfMemUsedJSHeapSize": 12860191,
+      "domNodes": 353,
+      "panelOpen": true,
+      "stepCount": 135
+    },
+    {
+      "elapsedSec": 302,
+      "usedJSHeapSize": 7525360,
+      "totalJSHeapSize": 9031680,
+      "embedderHeapUsedSize": 34761400,
+      "backingStorageSize": 5623459,
+      "perfMemUsedJSHeapSize": 13149423,
+      "domNodes": 334,
+      "panelOpen": true,
+      "stepCount": 150
+    },
+    {
+      "elapsedSec": 332,
+      "usedJSHeapSize": 7122520,
+      "totalJSHeapSize": 8769536,
+      "embedderHeapUsedSize": 21370216,
+      "backingStorageSize": 5622882,
+      "perfMemUsedJSHeapSize": 12746006,
+      "domNodes": 729,
+      "panelOpen": true,
+      "stepCount": 165
+    },
+    {
+      "elapsedSec": 362,
+      "usedJSHeapSize": 7068496,
+      "totalJSHeapSize": 10342400,
+      "embedderHeapUsedSize": 7078296,
+      "backingStorageSize": 5602310,
+      "perfMemUsedJSHeapSize": 12671410,
+      "domNodes": 348,
+      "panelOpen": true,
+      "stepCount": 180
+    },
+    {
+      "elapsedSec": 392,
+      "usedJSHeapSize": 7224732,
+      "totalJSHeapSize": 9293824,
+      "embedderHeapUsedSize": 31571736,
+      "backingStorageSize": 5621783,
+      "perfMemUsedJSHeapSize": 12847119,
+      "domNodes": 884,
+      "panelOpen": true,
+      "stepCount": 195
+    },
+    {
+      "elapsedSec": 422,
+      "usedJSHeapSize": 7246444,
+      "totalJSHeapSize": 9293824,
+      "embedderHeapUsedSize": 14812280,
+      "backingStorageSize": 5621723,
+      "perfMemUsedJSHeapSize": 12868771,
+      "domNodes": 435,
+      "panelOpen": true,
+      "stepCount": 210
+    },
+    {
+      "elapsedSec": 452,
+      "usedJSHeapSize": 7255288,
+      "totalJSHeapSize": 10342400,
+      "embedderHeapUsedSize": 39090376,
+      "backingStorageSize": 5621783,
+      "perfMemUsedJSHeapSize": 12888467,
+      "domNodes": 505,
+      "panelOpen": true,
+      "stepCount": 225
+    },
+    {
+      "elapsedSec": 482,
+      "usedJSHeapSize": 7853004,
+      "totalJSHeapSize": 10604544,
+      "embedderHeapUsedSize": 12467752,
+      "backingStorageSize": 5611291,
+      "perfMemUsedJSHeapSize": 13464899,
+      "domNodes": 333,
+      "panelOpen": true,
+      "stepCount": 240
+    },
+    {
+      "elapsedSec": 513,
+      "usedJSHeapSize": 7379740,
+      "totalJSHeapSize": 10604544,
+      "embedderHeapUsedSize": 38415288,
+      "backingStorageSize": 5622050,
+      "perfMemUsedJSHeapSize": 13002394,
+      "domNodes": 353,
+      "panelOpen": true,
+      "stepCount": 255
+    },
+    {
+      "elapsedSec": 543,
+      "usedJSHeapSize": 7625840,
+      "totalJSHeapSize": 9293824,
+      "embedderHeapUsedSize": 24139264,
+      "backingStorageSize": 5632654,
+      "perfMemUsedJSHeapSize": 13259098,
+      "domNodes": 334,
+      "panelOpen": true,
+      "stepCount": 270
+    },
+    {
+      "elapsedSec": 573,
+      "usedJSHeapSize": 7003816,
+      "totalJSHeapSize": 8769536,
+      "embedderHeapUsedSize": 9990872,
+      "backingStorageSize": 5602624,
+      "perfMemUsedJSHeapSize": 12607044,
+      "domNodes": 729,
+      "panelOpen": true,
+      "stepCount": 285
+    },
+    {
+      "elapsedSec": 602,
+      "usedJSHeapSize": 6671360,
+      "totalJSHeapSize": 7458816,
+      "embedderHeapUsedSize": 4583568,
+      "backingStorageSize": 5602334,
+      "perfMemUsedJSHeapSize": 12278262,
+      "domNodes": 324,
+      "panelOpen": false,
+      "stepCount": 299
+    }
+  ],
+  "errors": []
+}

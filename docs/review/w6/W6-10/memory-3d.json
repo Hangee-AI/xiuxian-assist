@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-12-18T01:52:47.247Z",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "runsPerTarget": 3,
+  "method": "CDP Runtime.getHeapUsage after 2x HeapProfiler.collectGarbage; fresh profile per run; headless Chrome with --disable-gpu --enable-unsafe-swiftshader",
+  "results": {
+    "yujian": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 9301052,
+        "min": 9299028,
+        "max": 9301456,
+        "raw": [
+          9301052,
+          9299028,
+          9301456
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          9961472,
+          9699328,
+          10223616
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          9672916,
+          9382696,
+          8961092
+        ]
+      },
+      "raw": [
+        {
+          "target": "yujian",
+          "ok": true,
+          "wallMs": 55156,
+          "usedJSHeapSize": 9301052,
+          "totalJSHeapSize": 9961472,
+          "embedderHeapUsedSize": 2810088,
+          "backingStorageSize": 11167408,
+          "metricsJSHeapUsedSize": 9672916,
+          "metricsJSHeapTotalSize": 10223616,
+          "info": {
+            "href": "http://127.0.0.1:40661/yujian.html",
+            "domNodes": 158,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 20121384,
+              "totalJSHeapSize": 20453040
+            },
+            "yujian": {
+              "ready": true,
+              "state": {
+                "ready": true,
+                "zone": "gate",
+                "pos": [
+                  0,
+                  2.02,
+                  48
+                ],
+                "yaw": 0,
+                "pitch": -0.06,
+                "speed": 0,
+                "energy": 100,
+                "sprinting": false,
+                "firstPerson": false,
+                "cooldowns": {
+                  "nine": 0,
+                  "slash": 0,
+                  "rain": 0,
+                  "seal": 0,
+                  "allsword": 0
+                },
+                "destroyed": 0,
+                "broken": 0,
+                "breakablesTotal": 48,
+                "breakablesAlive": 48,
+                "seen": {},
+                "seenCount": 0,
+                "cgShown": false,
+                "cgPhase": "",
+                "fps": 0.2,
+                "loadMs": 2344,
+                "buildMs": 1299,
+                "landingDist": 75,
+                "journalOpen": false,
+                "paused": false,
+                "shadow": true,
+                "lastImpact": null
+              },
+              "fps": 0.2
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        },
+        {
+          "target": "yujian",
+          "ok": true,
+          "wallMs": 55560,
+          "usedJSHeapSize": 9299028,
+          "totalJSHeapSize": 9699328,
+          "embedderHeapUsedSize": 2810168,
+          "backingStorageSize": 11167408,
+          "metricsJSHeapUsedSize": 9382696,
+          "metricsJSHeapTotalSize": 9699328,
+          "info": {
+            "href": "http://127.0.0.1:40661/yujian.html",
+            "domNodes": 158,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 20142460,
+              "totalJSHeapSize": 20342448
+            },
+            "yujian": {
+              "ready": true,
+              "state": {
+                "ready": true,
+                "zone": "gate",
+                "pos": [
+                  0,
+                  2.02,
+                  48
+                ],
+                "yaw": 0,
+                "pitch": -0.06,
+                "speed": 0,
+                "energy": 100,
+                "sprinting": false,
+                "firstPerson": false,
+                "cooldowns": {
+                  "nine": 0,
+                  "slash": 0,
+                  "rain": 0,
+                  "seal": 0,
+                  "allsword": 0
+                },
+                "destroyed": 0,
+                "broken": 0,
+                "breakablesTotal": 48,
+                "breakablesAlive": 48,
+                "seen": {},
+                "seenCount": 0,
+                "cgShown": false,
+                "cgPhase": "",
+                "fps": 0.2,
+                "loadMs": 2370,
+                "buildMs": 1330,
+                "landingDist": 75,
+                "journalOpen": false,
+                "paused": false,
+                "shadow": true,
+                "lastImpact": null
+              },
+              "fps": 0.2
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        },
+        {
+          "target": "yujian",
+          "ok": true,
+          "wallMs": 59913,
+          "usedJSHeapSize": 9301456,
+          "totalJSHeapSize": 10223616,
+          "embedderHeapUsedSize": 2810112,
+          "backingStorageSize": 11167408,
+          "metricsJSHeapUsedSize": 8961092,
+          "metricsJSHeapTotalSize": 9699328,
+          "info": {
+            "href": "http://127.0.0.1:40661/yujian.html",
+            "domNodes": 158,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 20721412,
+              "totalJSHeapSize": 21653168
+            },
+            "yujian": {
+              "ready": true,
+              "state": {
+                "ready": true,
+                "zone": "gate",
+                "pos": [
+                  0,
+                  2.02,
+                  48
+                ],
+                "yaw": 0,
+                "pitch": -0.06,
+                "speed": 0,
+                "energy": 100,
+                "sprinting": false,
+                "firstPerson": false,
+                "cooldowns": {
+                  "nine": 0,
+                  "slash": 0,
+                  "rain": 0,
+                  "seal": 0,
+                  "allsword": 0
+                },
+                "destroyed": 0,
+                "broken": 0,
+                "breakablesTotal": 48,
+                "breakablesAlive": 48,
+                "seen": {},
+                "seenCount": 0,
+                "cgShown": false,
+                "cgPhase": "",
+                "fps": 0.2,
+                "loadMs": 2392,
+                "buildMs": 1327,
+                "landingDist": 75,
+                "journalOpen": false,
+                "paused": false,
+                "shadow": true,
+                "lastImpact": null
+              },
+              "fps": 0.2
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    },
+    "shijing": {
+      "runs": 3,
+      "ok": 3,
+      "usedJSHeapBytes": {
+        "median": 7761816,
+        "min": 7755816,
+        "max": 7771500,
+        "raw": [
+          7771500,
+          7761816,
+          7755816
+        ]
+      },
+      "totalJSHeapBytes": {
+        "raw": [
+          8388608,
+          8388608,
+          8650752
+        ]
+      },
+      "metricsJSHeapUsedSize": {
+        "raw": [
+          7942448,
+          7841576,
+          8120124
+        ]
+      },
+      "raw": [
+        {
+          "target": "shijing",
+          "ok": true,
+          "wallMs": 56212,
+          "usedJSHeapSize": 7771500,
+          "totalJSHeapSize": 8388608,
+          "embedderHeapUsedSize": 1978552,
+          "backingStorageSize": 3010207,
+          "metricsJSHeapUsedSize": 7942448,
+          "metricsJSHeapTotalSize": 8650752,
+          "info": {
+            "href": "http://127.0.0.1:40661/shijing.html#back",
+            "domNodes": 168,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 11144451,
+              "totalJSHeapSize": 11923103
+            },
+            "shijing": {
+              "scene": "back",
+              "ready": true,
+              "quality": "high",
+              "render": {
+                "calls": 413,
+                "triangles": 24090,
+                "geometries": 366,
+                "textures": 20
+              },
+              "player": {
+                "x": 0.6,
+                "z": 16,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              }
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        },
+        {
+          "target": "shijing",
+          "ok": true,
+          "wallMs": 56001,
+          "usedJSHeapSize": 7761816,
+          "totalJSHeapSize": 8388608,
+          "embedderHeapUsedSize": 2128928,
+          "backingStorageSize": 3010207,
+          "metricsJSHeapUsedSize": 7841576,
+          "metricsJSHeapTotalSize": 8388608,
+          "info": {
+            "href": "http://127.0.0.1:40661/shijing.html#back",
+            "domNodes": 168,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 11142423,
+              "totalJSHeapSize": 11923103
+            },
+            "shijing": {
+              "scene": "back",
+              "ready": true,
+              "quality": "high",
+              "render": {
+                "calls": 413,
+                "triangles": 24090,
+                "geometries": 366,
+                "textures": 20
+              },
+              "player": {
+                "x": 0.6,
+                "z": 16,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              }
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        },
+        {
+          "target": "shijing",
+          "ok": true,
+          "wallMs": 60519,
+          "usedJSHeapSize": 7755816,
+          "totalJSHeapSize": 8650752,
+          "embedderHeapUsedSize": 1956296,
+          "backingStorageSize": 3010207,
+          "metricsJSHeapUsedSize": 8120124,
+          "metricsJSHeapTotalSize": 9175040,
+          "info": {
+            "href": "http://127.0.0.1:40661/shijing.html#back",
+            "domNodes": 168,
+            "bodyClass": "",
+            "perfMemory": {
+              "usedJSHeapSize": 11445879,
+              "totalJSHeapSize": 12709535
+            },
+            "shijing": {
+              "scene": "back",
+              "ready": true,
+              "quality": "high",
+              "render": {
+                "calls": 413,
+                "triangles": 24090,
+                "geometries": 366,
+                "textures": 20
+              },
+              "player": {
+                "x": 0.6,
+                "z": 16,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              }
+            }
+          },
+          "setup": "",
+          "errors": [],
+          "failedReqs": []
+        }
+      ]
+    }
+  }
+}

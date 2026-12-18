@@ -1,0 +1,494 @@
+{
+  "generatedAt": "2026-12-18T01:59:57.032Z",
+  "browser": "/opt/google/chrome/chrome",
+  "runsPerCell": 1,
+  "method": "headless Chrome --disable-gpu --enable-unsafe-swiftshader; rAF frame count over duration in real page (1440x900 & 1920x1080)",
+  "durations": {
+    "2d": 5000,
+    "3d": 10000
+  },
+  "results": {
+    "1440x900": {
+      "event_card": {
+        "target": "event_card",
+        "viewport": "1440x900",
+        "ok": true,
+        "raf": {
+          "frames": 287,
+          "elapsedMs": 5013,
+          "fps": 57.25,
+          "maxGapMs": 67,
+          "rafTs": 6329
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/scenes.html?scene=map",
+          "domNodes": 331,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "scene": {
+            "panel": true,
+            "card": true
+          }
+        },
+        "setup": "card",
+        "errors": []
+      },
+      "character_panel": {
+        "target": "character_panel",
+        "viewport": "1440x900",
+        "ok": true,
+        "raf": {
+          "frames": 288,
+          "elapsedMs": 5010,
+          "fps": 57.48,
+          "maxGapMs": 50,
+          "rafTs": 6416
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/scenes.html?scene=map",
+          "domNodes": 502,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "scene": {
+            "panel": true,
+            "card": false
+          }
+        },
+        "setup": "bio",
+        "errors": []
+      },
+      "yujian_flight": {
+        "target": "yujian_flight",
+        "viewport": "1440x900",
+        "ok": true,
+        "raf": {
+          "frames": 4,
+          "elapsedMs": 11428,
+          "fps": 0.35,
+          "maxGapMs": 3850,
+          "rafTs": 36714
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/yujian.html",
+          "domNodes": 156,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "yujian": {
+            "fps": 0.3,
+            "state": {
+              "ready": true,
+              "zone": "gate",
+              "pos": [
+                0,
+                10.35,
+                66.44
+              ],
+              "yaw": 0,
+              "pitch": -0.05,
+              "speed": 10.26,
+              "energy": 100,
+              "sprinting": false,
+              "firstPerson": false,
+              "cooldowns": {
+                "nine": 0,
+                "slash": 0,
+                "rain": 0,
+                "seal": 0,
+                "allsword": 0
+              },
+              "destroyed": 0,
+              "broken": 0,
+              "breakablesTotal": 48,
+              "breakablesAlive": 48,
+              "seen": {},
+              "seenCount": 0,
+              "cgShown": false,
+              "cgPhase": "",
+              "fps": 0.3,
+              "loadMs": 2337,
+              "buildMs": 1313,
+              "landingDist": 93.4439696007168,
+              "journalOpen": false,
+              "paused": false,
+              "shadow": true,
+              "lastImpact": null
+            }
+          }
+        },
+        "setup": "gate",
+        "errors": []
+      },
+      "shijing_move": {
+        "target": "shijing_move",
+        "viewport": "1440x900",
+        "ok": true,
+        "raf": {
+          "frames": 4,
+          "elapsedMs": 13754,
+          "fps": 0.29,
+          "maxGapMs": 4600,
+          "rafTs": 42883
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/shijing.html#back",
+          "domNodes": 168,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "shijing": {
+            "state": {
+              "started": true,
+              "ready": true,
+              "webgl": true,
+              "dead": false,
+              "error": null,
+              "scene": "back",
+              "guest": true,
+              "savePresent": false,
+              "loadMs": 6556,
+              "overlay": null,
+              "quality": "high",
+              "render": {
+                "calls": 401,
+                "triangles": 23496,
+                "geometries": 366,
+                "textures": 20
+              },
+              "progress": {
+                "got": 0,
+                "total": 20
+              },
+              "obs": {},
+              "player": {
+                "x": 0.58,
+                "z": 15.15,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              },
+              "points": [
+                {
+                  "id": "sj_back_1",
+                  "label": "三界门径 · 三道门",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 0,
+                  "z": -4.3,
+                  "dist": 19.46
+                },
+                {
+                  "id": "sj_back_2",
+                  "label": "古松 · 山坳",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": -7.4,
+                  "z": -0.4,
+                  "dist": 17.48
+                },
+                {
+                  "id": "sj_back_3",
+                  "label": "石阶 · 云海",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 1.65,
+                  "z": 11,
+                  "dist": 4.29
+                },
+                {
+                  "id": "sj_back_4",
+                  "label": "山风 · 旧径",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 6.5,
+                  "z": 2.7,
+                  "dist": 13.79
+                }
+              ],
+              "audio": false
+            }
+          }
+        },
+        "setup": "back",
+        "errors": []
+      },
+      "battle_play": {
+        "target": "battle_play",
+        "viewport": "1440x900",
+        "ok": true,
+        "raf": {
+          "frames": 57,
+          "elapsedMs": 5054,
+          "fps": 11.28,
+          "maxGapMs": 233,
+          "rafTs": 8855
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/dungeon.html?test=1",
+          "domNodes": 24,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "battle": {
+            "mode": "play",
+            "st": "idle",
+            "stT": 0.2,
+            "atkBuf": 0,
+            "combo": 1,
+            "onGround": true,
+            "x": 498,
+            "hp": 26,
+            "hpMax": 130,
+            "wPickT": 0,
+            "fps": 12,
+            "runT": 7.28
+          }
+        },
+        "setup": "started",
+        "errors": []
+      }
+    },
+    "1920x1080": {
+      "event_card": {
+        "target": "event_card",
+        "viewport": "1920x1080",
+        "ok": true,
+        "raf": {
+          "frames": 285,
+          "elapsedMs": 5008,
+          "fps": 56.9,
+          "maxGapMs": 67,
+          "rafTs": 6340
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/scenes.html?scene=map",
+          "domNodes": 331,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "scene": {
+            "panel": true,
+            "card": true
+          }
+        },
+        "setup": "card",
+        "errors": []
+      },
+      "character_panel": {
+        "target": "character_panel",
+        "viewport": "1920x1080",
+        "ok": true,
+        "raf": {
+          "frames": 274,
+          "elapsedMs": 5014,
+          "fps": 54.64,
+          "maxGapMs": 117,
+          "rafTs": 6344
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/scenes.html?scene=map",
+          "domNodes": 502,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "scene": {
+            "panel": true,
+            "card": false
+          }
+        },
+        "setup": "bio",
+        "errors": []
+      },
+      "yujian_flight": {
+        "target": "yujian_flight",
+        "viewport": "1920x1080",
+        "ok": true,
+        "raf": {
+          "frames": 3,
+          "elapsedMs": 10729,
+          "fps": 0.28,
+          "maxGapMs": 5367,
+          "rafTs": 44788
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/yujian.html",
+          "domNodes": 156,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "yujian": {
+            "fps": 0.2,
+            "state": {
+              "ready": true,
+              "zone": "gate",
+              "pos": [
+                0,
+                10.35,
+                67.13
+              ],
+              "yaw": 0,
+              "pitch": -0.05,
+              "speed": 8.86,
+              "energy": 100,
+              "sprinting": false,
+              "firstPerson": false,
+              "cooldowns": {
+                "nine": 0,
+                "slash": 0,
+                "rain": 0,
+                "seal": 0,
+                "allsword": 0
+              },
+              "destroyed": 0,
+              "broken": 0,
+              "breakablesTotal": 48,
+              "breakablesAlive": 48,
+              "seen": {},
+              "seenCount": 0,
+              "cgShown": false,
+              "cgPhase": "",
+              "fps": 0.2,
+              "loadMs": 2337,
+              "buildMs": 1315,
+              "landingDist": 94.12510666751999,
+              "journalOpen": false,
+              "paused": false,
+              "shadow": true,
+              "lastImpact": null
+            }
+          }
+        },
+        "setup": "gate",
+        "errors": []
+      },
+      "shijing_move": {
+        "target": "shijing_move",
+        "viewport": "1920x1080",
+        "ok": true,
+        "raf": {
+          "frames": 3,
+          "elapsedMs": 13568,
+          "fps": 0.22,
+          "maxGapMs": 6850,
+          "rafTs": 42386
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/shijing.html#back",
+          "domNodes": 168,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "shijing": {
+            "state": {
+              "started": true,
+              "ready": true,
+              "webgl": true,
+              "dead": false,
+              "error": null,
+              "scene": "back",
+              "guest": true,
+              "savePresent": false,
+              "loadMs": 8653,
+              "overlay": null,
+              "quality": "high",
+              "render": {
+                "calls": 413,
+                "triangles": 24018,
+                "geometries": 369,
+                "textures": 20
+              },
+              "progress": {
+                "got": 0,
+                "total": 20
+              },
+              "obs": {},
+              "player": {
+                "x": 0.58,
+                "z": 15.32,
+                "y": -0.12,
+                "yaw": 0.03,
+                "pitch": 0.11
+              },
+              "points": [
+                {
+                  "id": "sj_back_1",
+                  "label": "三界门径 · 三道门",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 0,
+                  "z": -4.3,
+                  "dist": 19.63
+                },
+                {
+                  "id": "sj_back_2",
+                  "label": "古松 · 山坳",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": -7.4,
+                  "z": -0.4,
+                  "dist": 17.63
+                },
+                {
+                  "id": "sj_back_3",
+                  "label": "石阶 · 云海",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 1.65,
+                  "z": 11,
+                  "dist": 4.45
+                },
+                {
+                  "id": "sj_back_4",
+                  "label": "山风 · 旧径",
+                  "seen": false,
+                  "near": false,
+                  "on": true,
+                  "x": 6.5,
+                  "z": 2.7,
+                  "dist": 13.94
+                }
+              ],
+              "audio": false
+            }
+          }
+        },
+        "setup": "back",
+        "errors": []
+      },
+      "battle_play": {
+        "target": "battle_play",
+        "viewport": "1920x1080",
+        "ok": true,
+        "raf": {
+          "frames": 36,
+          "elapsedMs": 5057,
+          "fps": 7.12,
+          "maxGapMs": 167,
+          "rafTs": 9419
+        },
+        "info": {
+          "href": "http://127.0.0.1:33623/dungeon.html?test=1",
+          "domNodes": 24,
+          "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "webglVendor": "Google Inc. (Google)",
+          "battle": {
+            "mode": "play",
+            "st": "idle",
+            "stT": 0.65,
+            "atkBuf": 0,
+            "combo": 1,
+            "onGround": true,
+            "x": 567,
+            "hp": 57,
+            "hpMax": 130,
+            "wPickT": 0,
+            "fps": 7,
+            "runT": 5.37
+          }
+        },
+        "setup": "started",
+        "errors": []
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-12-18T02:00:37.119Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "browser": "/opt/google/chrome/chrome",
+  "viewport": "1440x900",
+  "cache": "disabled (fresh profile per run)",
+  "runsPerTarget": 5,
+  "results": {
+    "title": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 1134,
+        "min": 911,
+        "max": 1594,
+        "raw": [
+          1065,
+          911,
+          1594,
+          1144,
+          1134
+        ]
+      },
+      "fcp": {
+        "median": 1080,
+        "raw": [
+          1104,
+          972,
+          0,
+          1080,
+          1084
+        ]
+      },
+      "dcl": {
+        "median": 1133,
+        "raw": [
+          1045,
+          907,
+          1589,
+          1141,
+          1133
+        ]
+      },
+      "load": {
+        "median": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "median": 5,
+        "raw": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "bytes": {
+        "median": 72501,
+        "raw": [
+          72517,
+          72501,
+          213727,
+          51960,
+          52015
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/",
+          "status": 200,
+          "bytes": 7844
+        },
+        {
+          "url": "/assets/gate-lite-CvrmtZB1.webp",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/assets/index-C8bpnKBU.css",
+          "status": 200,
+          "bytes": 12504
+        },
+        {
+          "url": "/assets/intro-a-poster-WOjvnT3s.jpg",
+          "status": 200,
+          "bytes": 23726
+        },
+        {
+          "url": "/assets/index-CKLlvKrh.js",
+          "status": 200,
+          "bytes": 28443
+        }
+      ]
+    },
+    "scenes": {
+      "runs": 5,
+      "ok": 5,
+      "interactive": {
+        "median": 3015,
+        "min": 2974,
+        "max": 3571,
+        "raw": [
+          3011,
+          3015,
+          3571,
+          3174,
+          2974
+        ]
+      },
+      "fcp": {
+        "median": 1128,
+        "raw": [
+          1068,
+          1128,
+          1376,
+          1272,
+          1092
+        ]
+      },
+      "dcl": {
+        "median": 2997,
+        "raw": [
+          2985,
+          2997,
+          3548,
+          3151,
+          2953
+        ]
+      },
+      "load": {
+        "median": 3015,
+        "raw": [
+          3009,
+          3015,
+          3570,
+          3174,
+          2974
+        ]
+      },
+      "requests": {
+        "median": 3,
+        "raw": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "bytes": {
+        "median": 1004021,
+        "raw": [
+          1004021,
+          1003887,
+          1003927,
+          1004037,
+          1004024
+        ]
+      },
+      "failed": 0,
+      "errors": [],
+      "lastResources": [
+        {
+          "url": "/scenes",
+          "status": 200,
+          "bytes": 60824
+        },
+        {
+          "url": "/scenes-mobile-fix.css",
+          "status": 200,
+          "bytes": 1294
+        },
+        {
+          "url": "/scenes.js?v=20261124",
+          "status": 200,
+          "bytes": 941903
+        }
+      ]
+    }
+  }
+}
