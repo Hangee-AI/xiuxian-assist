@@ -255,5 +255,14 @@ curl -sS -o /dev/null -w 'THIRD_PARTY %{http_code} %{content_type} %{size_downlo
 
 - 本地分支：`deliver/W6-15`
 - 基线：`df151f0733ffdf13dd9b0cf81448916da5b4fdef`（代码 `d73fd8c`）
-- 提交与 push：**待回填**（首次 push 后更新本节并再次提交）。
-- 若遇 403：按规则立刻停手，生成 `git bundle` 放共享目录并在本节记录路径/sha256。
+- 交付提交：`e9cf2299be34b986973184e37ad4533d157f554a`（`docs(W6-15): 合规收口——发布树逐文件台账、OpenRAIL/第三方许可取证、P0 遗留 BGM 处置`）
+- push 结果：**成功**（首次尝试即成功，未遇 403）
+  ```text
+  To https://github.com/Hangee-AI/xiuxian-assist.git
+   * [new branch]      HEAD -> deliver/W6-15
+  ```
+- `git ls-remote origin refs/heads/deliver/W6-15` 首次回填输出（回填本报告后会再推一次，最终 HEAD 以 `git ls-remote` 为准）：
+  ```text
+  e9cf2299be34b986973184e37ad4533d157f554a	refs/heads/deliver/W6-15
+  ```
+- token 仅通过临时 `GIT_ASKPASS` 脚本（`/tmp/askpass.sh`，按 Username/Password 分别返回）使用，未写入仓库/报告/remote URL；未推 `main`、未部署、未改发布树。
