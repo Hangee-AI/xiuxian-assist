@@ -1,3 +1,5 @@
+/* W7-B5 触碰标注：后山加载页接入 createLoader 真实进度（manifest/每个 GLB/角色旧影/
+ * 场景构建阶段/首帧全部计入，失败也记账）；传送门过场改墨迹题字；路由/存档 key 未改。 */
 /* 灵墟 · 后山秘境
  * ------------------------------------------------------------
  * 一座可以走进去的 3D 枢纽：
@@ -12,6 +14,7 @@
  */
 
 import * as THREE from 'three';
+import { createLoader, detectMode } from '../w7b5.js';
 import { ensureSerifFont } from '../fonts.js';
 ensureSerifFont();
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -59,6 +62,26 @@ const labelLayer = $('#labels');
 const veil = $('#veil');
 const barEl = $('#bar');
 const vnote = $('#vnote');
+/* W7-B5：后山加载页真实进度账本；所有任务由 boot() 登记并只在实际完成后记账。 */
+const bhMode = detectMode();
+const bhLite = bhMode.lite || !!veil?.classList.contains('lite');
+const bhLoader = veil ? createLoader({
+  root: veil, lite: bhLite, bar: barEl,
+  pct: $('#vpct'), phaseEl: $('#vphase'), tipEl: vnote,
+}) : null;
+let bhKeyartDone = false;
+function bhMarkKeyart() {
+  bhKeyartDone = true;
+  if (bhLoader && bhLoader.state.tasks.some((t) => t.id === 'keyart')) bhLoader.complete('keyart');
+}
+if (bhLoader && !bhLite) {
+  const img = $('#v-img');
+  if (!img || img.complete) bhMarkKeyart();
+  else {
+    img.addEventListener('load', bhMarkKeyart, { once: true });
+    img.addEventListener('error', bhMarkKeyart, { once: true });
+  }
+}
 const promptEl = $('#prompt');
 const promptText = $('#prompt-text');
 const titleCard = $('#titlecard');
@@ -2016,34 +2039,35 @@ const MAN = {};
 const RES = {};
 const cache = {};
 
-let done = 0;
-let total = 0;
-function bump() {
-  done++;
-  barEl.style.width = Math.min(100, (done / total) * 100) + '%';
-  if (done >= total) vnote.textContent = '山门已开';
+/* W7-B5：真实进度由 bhLoader 记账（不再用本地 done/total 估算）。 */
+const bhTask = (id) => (bhLoader ? `pkg:${id}` : '');
+function bhStart(id) { if (bhLoader && id) bhLoader.start(id); }
+function bhDone(id, failed) {
+  if (!bhLoader || !id) return;
+  if (failed) bhLoader.fail(id); else bhLoader.complete(id);
 }
 
 function loadPkg(pkg) {
   if (cache[pkg]) return cache[pkg];
-  total++;
+  const tid = bhTask(pkg);
+  bhStart(tid);
   const file = MAN[pkg];
   cache[pkg] = new Promise((res) => {
     if (!file) {
-      bump();
+      bhDone(tid, true);
       return res(null);
     }
     loader.load(
       BASE + pkg + '/' + file,
       (g) => {
         RES[pkg] = g;
-        bump();
+        bhDone(tid, false);
         res(g);
       },
       undefined,
       () => {
         errBox.textContent += 'FAIL ' + pkg + '\n';
-        bump();
+        bhDone(tid, true);
         res(null);
       }
     );
@@ -2650,7 +2674,7 @@ function addDissolve(m, fx) {
 }
 
 function loadHero() {
-  total++;
+  bhStart('hero');
   return new Promise((res) => {
     loader.load(
       /* 用 lingxu-alt / index.html 里那个玄衣红绦的 hero-ink：
@@ -2795,13 +2819,13 @@ function loadHero() {
         upgradeHeroClips();
         /* 右手骨这时才找到，把心渊同款佩剑挂上去。 */
         attachSwordToHand();
-        bump();
+        bhDone('hero', false);
         res(gltf);
       },
       undefined,
       (err) => {
         errBox.textContent += 'HERO ' + String(err?.message || err) + '\n';
-        bump();
+        bhDone('hero', true);
         res(null);
       }
     );
@@ -2879,12 +2903,12 @@ function buildHeroSword() {
 }
 
 function loadHeroGear() {
-  total++;
+  bhStart('heroGear');
   return new Promise((res) => {
     heroSword = buildHeroSword();
     heroSword.userData.tipLocal = 1.12;
     attachSwordToHand();
-    bump();
+    bhDone('heroGear', false);
     res(heroSword);
   });
 }
@@ -3002,7 +3026,7 @@ function addTowerBells(tower) {
 }
 
 function loadTower() {
-  total++;
+  bhStart('tower');
   return new Promise((res) => {
     loader.load(
       new URL(ASSET + 'tower.glb', document.baseURI).href,
@@ -3038,13 +3062,13 @@ function loadTower() {
         scene.add(obj);
         addTowerBells(obj);
         colliders.push({ x: 0, z: -30, r: 12.1 });
-        bump();
+        bhDone('tower', false);
         res(gltf);
       },
       undefined,
       (err) => {
         errBox.textContent += 'TOWER ' + String(err?.message || err) + '\n';
-        bump();
+        bhDone('tower', true);
         res(null);
       }
     );
@@ -5938,6 +5962,8 @@ function loadActorModel(key) {
   if (actorLoading.has(key)) return actorLoading.get(key);
   const def = ACTORS[key];
   if (!def) return Promise.resolve(null);
+  const tid = `actor:${key}`;
+  bhStart(tid);
   const p = new Promise((res) => {
     loader.load(
       new URL(ASSET + def.path, document.baseURI).href,
@@ -5968,10 +5994,11 @@ function loadActorModel(key) {
         });
         const rec = { root, height: def.h, key, anims: gltf.animations || [] };
         actorCache.set(key, rec);
+        bhDone(tid, false);
         res(rec);
       },
       undefined,
-      () => res(null)
+      () => { bhDone(tid, true); res(null); }
     );
   });
   actorLoading.set(key, p);
@@ -12435,9 +12462,28 @@ function tick(now) {
 
 async function boot() {
   updateStatus();
+  if (bhLoader) {
+    bhLoader.register('manifest', '读取后山山志', 1);
+    bhLoader.start('manifest');
+  }
   Object.assign(MAN, await fetch(BASE + 'manifest.json').then((r) => r.json()).catch(() => ({})));
   const pkgs = Object.keys(MAN).filter((k) => KEEP.has(k));
-  total = pkgs.length + 3;
+  if (bhLoader) {
+    if (!bhLite) {
+      bhLoader.register('keyart', '展开后山主视觉', 1);
+      if (bhKeyartDone) bhLoader.complete('keyart');
+    }
+    for (const pkg of pkgs) bhLoader.register(`pkg:${pkg}`, `铺开山景 · ${pkg}`, 1);
+    bhLoader.register('hero', '请来提灯人', 1);
+    bhLoader.register('heroGear', '系上佩剑', 0.5);
+    bhLoader.register('tower', '点亮心渊塔', 1);
+    for (const key of Object.keys(ACTORS)) bhLoader.register(`actor:${key}`, `召来旧影 · ${key}`, 1);
+    bhLoader.register('build:ground', '铺开山坳地面', 2);
+    bhLoader.register('build:props', '立起石坊与旧影', 2);
+    bhLoader.register('build:atmosphere', '铺开草色与雨雾', 2);
+    bhLoader.register('first-frame', '落下第一帧后山', 1);
+    bhLoader.complete('manifest');
+  }
 
   await Promise.all([
     ...pkgs.map(loadPkg),
@@ -12453,6 +12499,7 @@ async function boot() {
     loadActorModel('heroChar1'),
   ]);
 
+  if (bhLoader) bhLoader.start('build:ground');
   buildGround();
   buildTowerDais();
   buildRuins();
@@ -12460,6 +12507,9 @@ async function boot() {
   buildTreeLine();
   buildUndergrowth();
   buildBirds();
+  if (bhLoader) bhLoader.complete('build:ground');
+  await new Promise((r) => setTimeout(r, 0));
+  if (bhLoader) bhLoader.start('build:props');
   buildGroveShrine();
   buildStoneCourt();
   buildExtraGate('dungeon', '剑 冢', '白骨剑冢 · 剑意未散', '剑', 24, 9, -.55, 0xffb36b);
@@ -12469,6 +12519,9 @@ async function boot() {
   buildLanterns();
   buildCourtyardDetail();
   buildGroundStory();
+  if (bhLoader) bhLoader.complete('build:props');
+  await new Promise((r) => setTimeout(r, 0));
+  if (bhLoader) bhLoader.start('build:atmosphere');
   buildGrass();
   buildAtmosphere();
   buildSpots();
@@ -12487,6 +12540,7 @@ async function boot() {
   applyQualityTier(0);
   /* 首帧直接落到目标天候，不从清晨慢慢转过去。 */
   applyWeather(QUERY.get('weather') === 'rain' ? 'rain' : 'dawn', true);
+  if (bhLoader) bhLoader.complete('build:atmosphere');
 
   // 把主角放到光里。试剑石剑退到坪口的四个角，路心空出来，
   // 出生点回到灵道中轴偏左，正前方就是牌坊和远处的塔。
@@ -13147,6 +13201,10 @@ async function boot() {
     },
   };
 
+  if (bhLoader) {
+    bhLoader.complete('first-frame');
+    bhLoader.finish();
+  }
   setTimeout(() => veil.classList.add('gone'), 200);
   setTimeout(() => {
     entered = true;
@@ -13190,4 +13248,8 @@ async function boot() {
 boot().catch((e) => {
   errBox.textContent += 'BOOT ' + (e?.message || e) + '\n';
   vnote.textContent = '秘境未能展开：' + (e?.message || e);
+  if (bhLoader) {
+    bhLoader.state.error = String((e && e.message) || e);
+    window.__lxLoading = bhLoader.state;
+  }
 });

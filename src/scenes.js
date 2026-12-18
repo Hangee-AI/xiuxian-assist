@@ -35,11 +35,18 @@
  *   - 18 岁起在舆图挂 1 次云游提示（沿用 HOUR_TIPS.yujian，14 秒自收）；
  *   - 「更多」抽屉既有的后山秘境/御剑云游入口保持常驻、不设年龄门槛；
  *   引导已读状态复用 lingxu.hour.v1 的 done 表，不新增/不改存档 key、不改路由。
+ *
+ * W7-B5 触碰标注：新增真实进度加载页（createLoader / #lx-boot）；场景切换改走
+ * playSceneTransition 墨迹换景（不再白雾/黑幕淡出）；离页入口接 transitionTo；
+ * 路由、存档 key 与事件判定均未改。
  */
 import { ensureSerifFont } from './fonts.js';
 import { BACKHILL_GUIDE, YUJIAN_HINT, backhillGuideDue, yujianHintDue, entryGuideFlags } from './entry-guides.js';
 import { playBreakthroughCine } from './break-cine.js';
 ensureSerifFont();
+import {
+  createLoader, detectMode, playSceneTransition, transitionTo,
+} from './w7b5.js';
 import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED } from './spirit.js';
 import * as life from './life.js';
 import {
@@ -1326,6 +1333,60 @@ document.addEventListener('keydown', (e) => {
 });
 
 const fogEl = document.getElementById('fog');
+/* W7-B5：加载页真实进度账本。只登记真实完成的事件：模块执行、字体加载、
+ * 加载页主视觉解码、首张场景图解码、首帧渲染；没有任何假计时器。 */
+const bootMode = detectMode();
+const bootLoader = (() => {
+  const root = document.getElementById('lx-boot');
+  if (!root) return null;
+  const lite = bootMode.lite || !!root.classList.contains('lite');
+  const loader = createLoader({
+    root, lite,
+    bar: document.getElementById('lx-boot-bar'),
+    pct: document.getElementById('lx-boot-pct'),
+    phaseEl: document.getElementById('lx-boot-phase'),
+    tipEl: document.getElementById('lx-boot-tip'),
+  });
+  loader.register('module', '载入仙途卷册', 1);
+  loader.complete('module');
+  if (!lite) {
+    loader.register('keyart', '展开山门主视觉', 1);
+    const img = document.getElementById('lx-boot-img');
+    const doneKeyart = () => loader.complete('keyart');
+    if (!img || img.complete) doneKeyart();
+    else {
+      img.addEventListener('load', doneKeyart, { once: true });
+      img.addEventListener('error', doneKeyart, { once: true });
+    }
+    loader.register('font', '铺开衬线字', 1);
+    try {
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('16px "Lingxu Serif"').then(() => loader.complete('font'), () => loader.complete('font'));
+      } else loader.complete('font');
+    } catch { loader.complete('font'); }
+  }
+  loader.register('scene-art', '铺开第一处场景', 3);
+  loader.register('ui', '点亮舆图与界面', 1);
+  return loader;
+})();
+let bootUiReady = false;
+let bootArtReady = false;
+function bootLoaderCheck() {
+  if (!bootLoader || bootLoader.state.finished) return;
+  if (bootUiReady) bootLoader.complete('ui');
+  if (bootUiReady && bootArtReady) bootLoader.finish();
+}
+function bootArtDone() {
+  if (bootArtReady) return;
+  bootArtReady = true;
+  if (bootLoader) bootLoader.complete('scene-art');
+  bootLoaderCheck();
+}
+function bootUiDone() {
+  if (bootUiReady) return;
+  bootUiReady = true;
+  bootLoaderCheck();
+}
 const ageEl = document.getElementById('r-age');
 const leftEl = document.getElementById('r-left');
 // 嵌在后山里时只留石室本身：HUD、年岁、底栏都收掉，视野交给秘境面板
@@ -1336,7 +1397,7 @@ document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
   save();
-  inkNavigate('./shijing.html?from=scenes', 'backhillOut');
+  transitionTo('./shijing.html?from=scenes', 'backhill');
 });
 document.getElementById('btn-yujian')?.addEventListener('click', () => {
   sfx('click');
@@ -3313,8 +3374,10 @@ function renderScene(id, quiet = false) {
   }
   pushTarget = 0;
   pushZ = 0;
-  stage.classList.add('fading');
-  setTimeout(() => {
+  // W7-B5：换景改由 playSceneTransition 的墨迹到站盖住，这里立即落 DOM，
+  // 不再先压暗 #bg 再等 260ms（旧「盖黑再淡出」观感）。
+  stage.classList.remove('fading');
+  {
     const tint = ageTint();
     bg.style.filter = tint.filter;
     if (tint.band !== lastAgeBand) {
@@ -3390,7 +3453,9 @@ function renderScene(id, quiet = false) {
         toast(SCENE_INTRO[id]);
       }
     }
-  }, 260);
+    // 首帧渲染完成 → 记账并收加载页；不是计时器推进，而是这一帧真的画完。
+    if (!bootUiReady) requestAnimationFrame(() => requestAnimationFrame(bootUiDone));
+  }
 }
 
 /* H-03W：场景背景异步换图。占位渐变立刻可见，图好了再淡入；
@@ -3406,6 +3471,7 @@ function loadSceneBg(id, sc) {
     }
     bg.classList.add('empty');
     showPlaceholder(id);
+    bootArtDone();
     return;
   }
   bg.classList.add('empty');
@@ -3417,6 +3483,7 @@ function loadSceneBg(id, sc) {
     bg.classList.remove('empty');
     const ph = spotsLayer.querySelector('.placeholder');
     if (ph) ph.remove();
+    bootArtDone();
   };
   bgImg.onerror = () => {
     if (tok !== bgLoadTok) return;
@@ -3433,6 +3500,7 @@ function loadSceneBg(id, sc) {
     bgImg.classList.remove('ready');
     bg.classList.add('empty');
     showPlaceholder(id);
+    bootArtDone();
   };
   if (meta.srcset) {
     bgImg.srcset = meta.srcset;
@@ -3446,6 +3514,7 @@ function loadSceneBg(id, sc) {
   if (bgImg.complete && bgImg.naturalWidth) {
     bgImg.classList.add('ready');
     bg.classList.remove('empty');
+    bootArtDone();
   }
 }
 
@@ -3783,18 +3852,29 @@ function fogTo(targetId, tip, skipEvent) {
     }
   }
   fogBusy = true;
-  fogEl.classList.add('in');
   if (tip) toastText(tip);
-  // 减少动效：过场不演，换图这一步本身照走（不然会卡在原地）
-  const hold = motionReduced() ? 40 : 900;
-  const fade = motionReduced() ? 20 : 420;
-  setTimeout(() => {
-    renderScene(targetId);
-    setTimeout(() => {
-      fogEl.classList.remove('in');
+  // W7-B5：到站墨迹换景（目的地场景图 + 地名题字），0.76s / 轻量 0.30s /
+  // 减少动效 0ms；点击或按键立即跳过，不挡键盘、不超过 1.2s 卡面上限。
+  const sc = SCENES[targetId] || {};
+  const meta = sceneArtMeta(sc);
+  const mode = detectMode();
+  playSceneTransition({
+    name: sc.name || tip || '',
+    sub: sc.sub || '',
+    kicker: tip || '灵墟 · 仙途',
+    img: meta.src || '',
+    srcset: meta.srcset || '',
+    ink: '#10202a',
+    lite: mode.lite,
+    reduced: mode.reduced,
+    onSwap: () => {
+      renderScene(targetId);
+    },
+    onDone: () => {
+      fogEl?.classList.remove('in');
       fogBusy = false;
-    }, fade);
-  }, hold);
+    },
+  });
 }
 function toastText(msg) {
   promptEl.textContent = msg;
@@ -6232,7 +6312,7 @@ function openBackhill(fromScene = false) {
   // 纯代码 3D「后山秘境」（五景）+ 观景录：和舆图、命簿同一份存档。旧的 backhill.html 已不在线上。
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
   if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
-  inkNavigate('./shijing.html?from=scenes', 'backhillOut');
+  transitionTo('./shijing.html?from=scenes', 'backhill');
 }
 
 /* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
@@ -6248,7 +6328,7 @@ function openYujian(from = 'scenes') {
     try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
     return;
   }
-  inkNavigate(href, 'yujianOut');
+  transitionTo(href, 'yujian');
 }
 
 /* J-01 · 云游落地归来：读 lingxu.yujian.v1 的待领记录，按新见闻折成奖励，
@@ -6531,7 +6611,7 @@ function bindRealm() {
   if (shijingBtn) {
     shijingBtn.addEventListener('click', () => {
       save();
-      inkNavigate('./shijing.html?from=realm', 'backhillOut');
+      transitionTo('./shijing.html?from=realm', 'backhill');
     });
   }
   // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
@@ -10128,7 +10208,7 @@ function _firstRunToPlaza() {
       document.removeEventListener('keydown', onEsc, true);
       _firstRunRelease();
     }, 25000);
-  }, 1420); // 等雾散（fogTo 900 + 420）再开面板，别让白雾把面板冲淡
+  }, 900); // W7-B5：等 0.76s 墨迹换景落定再开面板（旧白雾 900+420 已撤）
 }
 
 function _firstRunRelease() {

@@ -1,0 +1,162 @@
+{
+  "card": "W7-B5",
+  "title": "加载页与场景过场",
+  "baseline": "lingxu/integration@2d1fa4f",
+  "branch": "deliver/W7-B5",
+  "tests": {
+    "1440x900": {
+      "pass": 25,
+      "fail": 0
+    },
+    "390x844": {
+      "pass": 25,
+      "fail": 0
+    }
+  },
+  "transitions": {
+    "normalMs": 760,
+    "liteMs": 320,
+    "reducedMotionMs": 0,
+    "capMs": 1200,
+    "skipMsRange": [
+      18,
+      21
+    ]
+  },
+  "loading": {
+    "realProgressOnly": true,
+    "yujianTasks": [
+      "module",
+      "keyart",
+      "renderer",
+      "world:terrain",
+      "world:env",
+      "world:gate",
+      "world:sword",
+      "world:backhill",
+      "world:grass",
+      "world:batch",
+      "world:points",
+      "first-frame"
+    ],
+    "backhillTasksExample": [
+      "manifest",
+      "keyart",
+      "hero",
+      "heroGear",
+      "tower",
+      "actor:*x7",
+      "build:ground",
+      "build:props",
+      "build:atmosphere",
+      "first-frame"
+    ],
+    "scenesTasks": [
+      "module",
+      "keyart",
+      "font",
+      "scene-art",
+      "ui"
+    ]
+  },
+  "lightweight": {
+    "triggers": [
+      "quality=low",
+      "reduceMotion",
+      "?lite=1",
+      "?lowq=1",
+      "?q=low",
+      "Save-Data",
+      "effectiveType 2g/3g/slow-2g"
+    ],
+    "skipsKeyArt": true
+  },
+  "evidence": {
+    "dir": "docs/review/w7/B5",
+    "beforeShots": [
+      "1440-00-title.png",
+      "1440-02-yujian-loading.png",
+      "1440-03-backhill-loading.png",
+      "1440-04-scenes-transition-fog.png",
+      "1440-05-yujian-lite.png",
+      "390-00-title.png",
+      "390-02-yujian-loading.png",
+      "390-03-backhill-loading.png",
+      "390-04-scenes-transition-fog.png",
+      "390-05-yujian-lite.png"
+    ],
+    "afterShots": [
+      "1440-01-title-transition-yujian.png",
+      "1440-02-yujian-loading.png",
+      "1440-03-backhill-loading.png",
+      "1440-04-scenes-boot-loading.png",
+      "1440-05-scenes-transition-ink.png",
+      "1440-06-yujian-lite.png",
+      "390-01-title-transition-yujian.png",
+      "390-02-yujian-loading.png",
+      "390-03-backhill-loading.png",
+      "390-04-scenes-boot-loading.png",
+      "390-05-scenes-transition-ink.png",
+      "390-06-yujian-lite.png"
+    ],
+    "shots1920": [
+      "1920-01-title-transition-yujian.png",
+      "1920-02-yujian-loading.png",
+      "1920-03-backhill-loading.png",
+      "1920-04-scenes-boot-loading.png",
+      "1920-05-scenes-transition-ink.png",
+      "1920-06-yujian-lite.png"
+    ],
+    "videos": [
+      "docs/review/w7/B5/after/videos/1440-after.mp4",
+      "docs/review/w7/B5/after/videos/390-after.mp4",
+      "docs/review/w7/B5/before/videos/1440-before.mp4",
+      "docs/review/w7/B5/before/videos/390-before.mp4"
+    ]
+  },
+  "perf": {
+    "scenesBoot": {
+      "elapsedMs": 405,
+      "loaderElapsedMs": 211,
+      "percent": 100,
+      "tasks": [
+        "module",
+        "keyart",
+        "font",
+        "scene-art",
+        "ui"
+      ]
+    },
+    "yujian": {
+      "wallMs": 18742,
+      "loaderElapsedMs": 16146,
+      "loadMs": 16100,
+      "fpsSamples": [
+        1.6,
+        1.6,
+        1.6,
+        1.6,
+        1.6
+      ],
+      "percent": 100,
+      "tasks": [
+        "module",
+        "keyart",
+        "renderer",
+        "world:terrain",
+        "world:env",
+        "world:gate",
+        "world:sword",
+        "world:backhill",
+        "world:grass",
+        "world:batch",
+        "world:points",
+        "first-frame"
+      ]
+    },
+    "environment": {
+      "renderer": "headless Chrome + ANGLE SwiftShader (no GPU)",
+      "note": "软件渲染下 FPS/首帧不代表真机 GPU；需真机复测"
+    }
+  }
+}

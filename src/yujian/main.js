@@ -2,10 +2,13 @@
  * 见闻录展开 sound.insight；同一技能不再叠 whoosh / impact 第二条音效；debug.audio() 暴露实测状态。 */
 /* W7-D2（2026-12-19）：三区各 1 个云游斗法点——按提示（空格/左键）命中 3 次（8–12 秒）；
  * 成功 +斗法见闻/灵石，失败可原地重试；reduceMotion/低画质走静态降级；不改移动/技能主循环。 */
+/* W7-B5 触碰标注：云游初始化改为异步分段构建（world.onStage 上报真实阶段），
+ * 加载页进度只由真实完成事件推进；支持轻量版不拉主视觉。未改路由/存档 key。 */
 /* 《灵墟 · 云游》入口：renderer / scene / 主循环 / 输入 / 相机 / 5 技能 / 地形与建筑破坏 /
  * 见闻 6 点 / 落地 CG / 存档 lingxu.yujian.v1 / 调试 API window.__yujian。
  * 不改主游戏任何文件；独立页面 yujian.html。 */
 import * as THREE from 'three';
+import { createLoader, detectMode } from '../w7b5.js';
 import { buildWorld, ROUTE_INFO, INSIGHT_DEFS, LANDING, WATER } from './world.js';
 import { Hero } from './hero.js';
 import { FX, Sound } from './fx.js';
@@ -65,36 +68,91 @@ let booted = false;
 let loadMs = 0;
 const INIT_PREFS = duelPrefs(); // W7-D2：低画质/减少动效在首帧即生效
 
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile && !INIT_PREFS.lowQ, alpha: false, powerPreference: 'high-performance' });
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
-  shadowOn = wantShadow && !isMobile && !INIT_PREFS.lowQ;
-  renderer.shadowMap.enabled = shadowOn;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.needsUpdate = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, INIT_PREFS.lowQ ? 0.7 : 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+const YJ_STAGE_LABELS = {
+  terrain: '铺开山门地形',
+  env: '点亮云海天光',
+  gate: '立起山门牌坊',
+  sword: '铸就剑冢万剑',
+  backhill: '推开三界门',
+  grass: '铺开山间草木',
+  batch: '合拢山石画幅',
+  points: '点亮六处见闻',
+};
+let yjLoader = null;
 
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(60, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 520);
-  camera.rotation.order = 'YXZ';
-  scene.add(camera);
+/* W7-B5：加载页真实进度。每一步只在对应资源/构建阶段真正完成后记账。 */
+async function initYujian() {
+  const mode = detectMode();
+  const loadingEl = $('loading');
+  const lite = mode.lite || !!loadingEl?.classList.contains('lite');
+  const loader = createLoader({
+    root: loadingEl, lite,
+    bar: $('ld-bar'), pct: $('ld-pct'), phaseEl: $('ld-phase'), tipEl: $('ld-tip'),
+  });
+  yjLoader = loader;
+  loader.register('module', '载入云游卷册', 1);
+  loader.complete('module');
+  if (!lite) {
+    loader.register('keyart', '展开云游主视觉', 1);
+    const img = $('ld-img');
+    const done = () => loader.complete('keyart');
+    if (!img || img.complete) done();
+    else {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    }
+  }
+  loader.register('renderer', '唤醒御剑灵台', 1);
+  for (const name of Object.keys(YJ_STAGE_LABELS)) loader.register(`world:${name}`, YJ_STAGE_LABELS[name], 1);
+  loader.register('first-frame', '落下第一帧云海', 1);
 
-  world = buildWorld({ renderer, scene, camera, mobile: isMobile, shadow: shadowOn });
-  renderer.toneMappingExposure = world.env.expo * 1.1;
-  fx = new FX(scene);
-  hero = new Hero(scene);
-  sound = new Sound();
-} catch (err) {
-  console.error('[yujian] 初始化失败', err);
-  const fail = $('loading');
-  if (fail) {
-    fail.classList.add('error');
-    fail.innerHTML = `<div class="ld-error-msg">云游无法呈现：${esc((err && err.message) || err)}</div>`
-      + '<div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>';
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile && !INIT_PREFS.lowQ, alpha: false, powerPreference: 'high-performance' });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.03;
+    shadowOn = wantShadow && !isMobile && !INIT_PREFS.lowQ;
+    renderer.shadowMap.enabled = shadowOn;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, INIT_PREFS.lowQ ? 0.7 : 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    loader.complete('renderer');
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(60, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 520);
+    camera.rotation.order = 'YXZ';
+    scene.add(camera);
+
+    world = await buildWorld({
+      renderer, scene, camera, mobile: isMobile, shadow: shadowOn,
+      onStage: ({ phase, status }) => {
+        if (!YJ_STAGE_LABELS[phase]) return;
+        const id = `world:${phase}`;
+        if (status === 'start') loader.start(id);
+        else loader.complete(id);
+      },
+    });
+    renderer.toneMappingExposure = world.env.expo * 1.1;
+    fx = new FX(scene);
+    hero = new Hero(scene);
+    sound = new Sound();
+    booted = true;
+    boot();
+  } catch (err) {
+    console.error('[yujian] 初始化失败', err);
+    const fail = $('loading');
+    if (fail) {
+      fail.classList.add('error');
+      fail.classList.remove('done');
+      fail.innerHTML = `<div class="ld-error-msg">云游无法呈现：${esc((err && err.message) || err)}</div>`
+        + '<div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>';
+    }
+    if (loader) {
+      loader.state.error = String((err && err.message) || err);
+      window.__lxLoading = loader.state;
+    }
   }
 }
 
@@ -1725,16 +1783,17 @@ function boot() {
     loadMs = Math.round(performance.now() - BOOT_AT);
     state.loadMs = loadMs;
     debug.loadMs = loadMs;
+    if (yjLoader) {
+      yjLoader.complete('first-frame');
+      yjLoader.finish();
+    }
     elLoading?.classList.add('done');
     state.fps = +fpsEma.toFixed(1);
     state.breakablesTotal = world.breakables.length;
   });
 }
 
-if (world) {
-  booted = true;
-  boot();
-}
+initYujian();
 window.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
   showToast('WebGL 上下文丢失，请刷新页面', 4000);

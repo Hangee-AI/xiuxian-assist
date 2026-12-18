@@ -1,4 +1,6 @@
 /* W7-D5 标注段（碰热文件）：仅标题页设置新增「破境闪白」开关（沿用 lingxu.settings.v1），未改路由/存档 key。 */
+/* W7-B5 触碰标注：标题页离页改走 src/w7b5.js 的到站过场（目的地主视觉 + 墨迹题字，
+ * 0.76s / 轻量 0.32s / 减少动效 0ms，可点击或按键立即跳过）；路由与存档 key 未改。 */
 import './style.css';
 import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
@@ -26,6 +28,7 @@ import { readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
 import { sfx as playSfx } from './audio.js';
 import { startTitleTheme } from './title-theme.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
+import { transitionTo, prewarmDestination } from './w7b5.js';
 import {
   QUALITY_NAMES, TEXT_SCALES, textScaleName, readSettings, writeSettings,
   applyAccessibility, applyTextScale, applyReduceMotion, applyContrast, applyQuality,
@@ -863,13 +866,10 @@ function playOpening() {
 /* ---------------------------- 入墟 ---------------------------- */
 function enter() {
   document.body.classList.remove('title-mode');
-  // 样张转场：先推门，再淡出，别只是整页消失。
+  // W7-B5：到站过场代替旧「推门 + 整页消失」；目的地是山门云阶，盖层不超过 1.2s。
   introEl?.classList.add('gate-open');
-  window.setTimeout(() => introEl?.classList.add('gone'), 240);
   flushSaveFromDisk();
-  window.setTimeout(() => {
-    location.href = './panorama.html';
-  }, 620);
+  transitionTo('./panorama.html', 'title');
 }
 
 /* ---------------------------- 新开一世 ---------------------------- */
@@ -878,9 +878,7 @@ function enter() {
 function startFirstRun() {
   try { sessionStorage.removeItem('lingxu.autostart'); } catch {}
   introEl?.classList.add('gate-open');
-  window.setTimeout(() => {
-    location.href = './scenes.html?first=1';
-  }, 200);
+  transitionTo('./scenes.html?first=1', 'scenes');
 }
 
 /* J-01：标题页主入口「云游 · 御剑」；进云游前记下来源，落地后可回主游戏领奖励。 */
@@ -891,7 +889,7 @@ function openYujianFromTitle() {
   } catch { /* 隐私模式忽略 */ }
   introEl?.classList.add('gate-open');
   flushSaveFromDisk();
-  window.setTimeout(() => { location.href = './yujian.html?from=index'; }, 240);
+  transitionTo('./yujian.html?from=index', 'yujian');
 }
 
 /* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */
@@ -1125,11 +1123,9 @@ function boot() {
   /* J-01：云游 · 御剑正式接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进）。 */
   document.getElementById('menu-yujian')?.addEventListener('click', openYujianFromTitle);
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
-    introEl?.classList.add('gone');
+    introEl?.classList.add('gate-open');
     flushSaveFromDisk();
-    window.setTimeout(() => {
-      location.href = './shijing.html?from=index';
-    }, 380);
+    transitionTo('./shijing.html?from=index', 'backhill');
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
   document.getElementById('menu-share')?.addEventListener('click', openShareCardFromTitle);
@@ -1148,6 +1144,16 @@ function boot() {
   /* W7-C1：标题页主题曲《入墟》（72 s 无缝循环，跟随音量/静音设置） */
   startTitleTheme();
   setupYujianHint();
+  /* W7-B5：悬停/聚焦入口时预取目的地主视觉，过场第一帧不空等。 */
+  const prewarmPairs = [
+    ['menu-yujian', 'yujian'], ['menu-shijing', 'backhill'], ['menu-new', 'scenes'], ['menu-continue', 'title'],
+  ];
+  for (const [id, key] of prewarmPairs) {
+    const btn = document.getElementById(id);
+    if (!btn) continue;
+    btn.addEventListener('pointerenter', () => prewarmDestination(key));
+    btn.addEventListener('focus', () => prewarmDestination(key));
+  }
   const versionEl = document.getElementById('title-version');
   if (versionEl) versionEl.textContent = `${LEGAL_CONFIG.version} · 存档只留本机`;
 
