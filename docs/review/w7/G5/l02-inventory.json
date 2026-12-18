@@ -1,0 +1,102 @@
+{
+  "source": {
+    "assets": 651,
+    "clear": 563,
+    "blocked": 88,
+    "blocked_bytes": 15408128,
+    "blocked_groups": {
+      "w7_b1": 12,
+      "w7_b2": 60,
+      "w7_b3": 16
+    },
+    "record_only": 4,
+    "prohibited": 1,
+    "w6_15_blockers": [
+      {
+        "id": "G-01",
+        "status": "PASS"
+      },
+      {
+        "id": "G-02",
+        "status": "PASS"
+      },
+      {
+        "id": "G-03",
+        "status": "PASS"
+      },
+      {
+        "id": "G-04",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-05",
+        "status": "PASS"
+      },
+      {
+        "id": "G-06",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "G-07",
+        "status": "PASS"
+      },
+      {
+        "id": "G-08",
+        "status": "BLOCKED"
+      }
+    ],
+    "w6_15_p0_audio": [
+      "assets/music/tiyuan-01.mp3",
+      "assets/voice/bgm/battle.mp3",
+      "assets/voice/bgm/bgm-1.mp3",
+      "assets/voice/bgm/bgm-2.mp3",
+      "assets/voice/bgm/bgm-3.mp3",
+      "assets/voice/bgm/bgm-4.mp3",
+      "assets/voice/bgm/bgm-5.mp3",
+      "assets/voice/bgm/bgm-6.mp3",
+      "assets/voice/bgm/ending.mp3",
+      "assets/voice/intro-a-full.mp3",
+      "assets/voice/intro-b-full.mp3"
+    ],
+    "steam_ai_status": "BLOCKED",
+    "top_level_keys": [
+      "task",
+      "date",
+      "baseline",
+      "package_scope",
+      "scope_note",
+      "fields_note",
+      "assets",
+      "record_only",
+      "prohibited",
+      "model_license_gaps",
+      "old_ledger_discrepancies",
+      "w6_15",
+      "w7_b1",
+      "w7_c1",
+      "w7_c2",
+      "w7_c3",
+      "w7_b4"
+    ],
+    "missing_w7_sections": {
+      "w7_b2": false,
+      "w7_b3": false
+    },
+    "model_license_gaps": [
+      {
+        "id": "G-01",
+        "status": "BLOCKED"
+      }
+    ]
+  },
+  "publish_tree_ledger": {
+    "release_commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+    "generated_at": "2026-12-18T02:27:45.616Z",
+    "files": 751,
+    "clear": 504,
+    "blocked": 247,
+    "p0": 11,
+    "missing_required_files": 2,
+    "baseline_not_in_tree": 27
+  }
+}

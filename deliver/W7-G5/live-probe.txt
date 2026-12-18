@@ -1,0 +1,33 @@
+# Live probe · https://xiuxian1-a10.pages.dev · 2026-12-18T19:22:09Z
+# columns: path, HTTP, content-type, content-length, cf-cache-status, age
+## direct (no cache-buster)
+assets/voice/bgm/bgm-1.mp3	200	audio/mpeg	1453004	HIT	62584
+assets/voice/bgm/bgm-2.mp3	200	audio/mpeg	2212172	HIT	63721
+assets/voice/bgm/bgm-3.mp3	200	audio/mpeg	1738988	HIT	62266
+assets/voice/bgm/bgm-4.mp3	200	audio/mpeg	1474604	HIT	63297
+assets/voice/bgm/bgm-5.mp3	200	audio/mpeg	743948	HIT	63737
+assets/voice/bgm/bgm-6.mp3	200	audio/mpeg	2620021	HIT	63153
+assets/voice/bgm/battle.mp3	200	audio/mpeg	985292	HIT	61959
+assets/voice/bgm/ending.mp3	200	audio/mpeg	435788	HIT	63434
+assets/music/tiyuan-01.mp3	200	audio/mpeg	2620021	HIT	61292
+assets/voice/intro-a-full.mp3	200	audio/mpeg	69371	HIT	61299
+assets/voice/intro-b-full.mp3	200	text/html; charset=utf-8			
+assets/voice/intro-amb.mp3	200	audio/mpeg	768670		
+assets/voice/sfx/chest_open.mp3	200	audio/mpeg	31077		
+assets/endings/ending-ascend-v1.jpg	200	image/jpeg	127173		
+assets/endings/ending-retire-v1-portrait.jpg	200	image/jpeg	144137		
+THIRD_PARTY_LICENSES.txt	200	text/plain; charset=utf-8	12180		
+assets/voice/bgm/theme-title-01.ogg	200	text/html; charset=utf-8			
+assets/voice/bgm/bgm-gate-01.ogg	200	text/html; charset=utf-8			
+assets/voice/sfx/sfx-btn-click.ogg	200	text/html; charset=utf-8			
+## cache-busted (?nocache=20261219g5)
+assets/voice/bgm/bgm-1.mp3	200	text/html; charset=utf-8		
+assets/voice/bgm/bgm-6.mp3	200	text/html; charset=utf-8		
+assets/music/tiyuan-01.mp3	200	text/html; charset=utf-8		
+assets/voice/intro-a-full.mp3	200	text/html; charset=utf-8		
+assets/endings/ending-ascend-v1.jpg	200	image/jpeg	127173	
+THIRD_PARTY_LICENSES.txt	200	text/plain; charset=utf-8	12180	
+## repeated probes (bgm-1/bgm-6/tiyuan/intro-a/intro-b)
+try1: bgm-1 200 audio/mpeg 1453004 age=63770; bgm-6 200 audio/mpeg 2620021 age=63173; tiyuan-01 200 audio/mpeg 2620021 age=61309; intro-a-full 200 audio/mpeg 69371 age=61316; intro-b-full 200 audio/mpeg 96251 age=61316
+try2: bgm-1 200 audio/mpeg 1453004 age=62620; bgm-6 200 audio/mpeg 2620021 age=63625; tiyuan-01 200 audio/mpeg 2620021 age=61319; intro-a-full 200 audio/mpeg 69371 age=60230; intro-b-full 200 text/html; charset=utf-8 (no cache)
+try3: bgm-1 200 audio/mpeg 1453004 age=62629; bgm-6 200 audio/mpeg 2620021 age=63634; tiyuan-01 200 audio/mpeg 2620021 age=61328; intro-a-full 200 audio/mpeg 69371 age=60239; intro-b-full 200 text/html; charset=utf-8 (no cache)
