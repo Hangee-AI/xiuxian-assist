@@ -116,7 +116,24 @@ title / scenes 的「失败 7」为 7 轮各 1 次轻量镜像缺素材 404（`/
 
 ## 5. 推送状态
 
-待推送（推送后回填 `git push` 与 `git ls-remote` 实测输出）。
+**push 成功**（非 force、未推 `main`、未改版本号；token 仅通过临时 `GIT_ASKPASS` 进程环境提供，未落盘、未写入 remote URL / commit message / 报告 / 日志）。执行：
+
+```text
+git push origin refs/heads/lingxu/integration:refs/heads/lingxu/integration
+To https://github.com/Hangee-AI/xiuxian-assist.git
+   61a9c1f..76463e9  lingxu/integration -> lingxu/integration
+```
+
+推送后 `git ls-remote` 实测输出：
+
+```text
+0d5d5e3f9567a81e443af7db868d32498272a145	refs/heads/deliver/W6-18
+62ba984a9e267578bcead1c7b9a497d5902f2b19	refs/heads/deliver/W6-19
+76463e9fba8f6115eae0c04b7697454f869f9fb5	refs/heads/lingxu/integration
+df151f0733ffdf13dd9b0cf81448916da5b4fdef	refs/heads/main
+```
+
+> 说明：上表为报告提交 `76463e9` 推送后的实测输出；本节回填会形成紧随其后的提交并推送到同一分支，最终 HEAD 以再次执行 `git ls-remote` 为准。未遇 403，未生成 bundle。
 
 ---
 
