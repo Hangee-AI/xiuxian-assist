@@ -1,0 +1,5 @@
+H track 0 language=zho matches subs_zh.srt: True; cues=12
+H track 1 language=eng matches subs_en.srt: True; cues=12
+V track 0 language=zho matches subs_zh.srt: True; cues=12
+V track 1 language=eng matches subs_en.srt: True; cues=12
+default disposition: zh=default(1), en=0 (verified via ffprobe)
