@@ -1,0 +1,6 @@
+RUNS=40 SEED_BASE=20261216 events=717
+300/40世事件池覆盖：342/717 = 47.7% · 单卡均值 13% · 每世不同卡中位 120（103–131）
+重复统计：dupTotal=7（本探针按每世去重后的不同卡；重复率见 sim-pace）
+前缀覆盖：a2e*:49/181 e:60/96 a2_ext:23/54 sys:1/46 a2e_:6/45 lg:42/42 c:12/33 a2e15:30/30 y:19/25 m:12/22 e13:8/21 e12:16/20 dun:0/19 a2e13:18/18 a2e12:16/16 a2e14:16/16 d:4/10 a2_:3/10 wx:3/9 rv:4/4
+TOP15：e13_alc_gutter:40(100%) lg_lend_open:40(100%) lg_med_open:40(100%) lg_night_open:40(100%) rv_meet:40(100%) rv_meet_2:40(100%) rv_meet_3:40(100%) rv_meet_4:40(100%) w_sword_2:40(100%) wx_sword_1:40(100%) wx_sword_2:40(100%) wx_sword_3:40(100%) e13_trib_white_scar:39(97.5%) e12_map_medicine_roller:35(87.5%) e12_map_drum_night:34(85%)
+BOTTOM15：w_sig_sword:0(0%) w_sword_1:0(0%) w_sword_3:0(0%) wx_dan_1:0(0%) wx_dan_2:0(0%) wx_dan_3:0(0%) wx_fu_1:0(0%) wx_fu_2:0(0%) wx_fu_3:0(0%) y_frost:0(0%) y_ledger:0(0%) y_river:0(0%) y_seed:0(0%) y_thunder:0(0%) y_wash:0(0%)
