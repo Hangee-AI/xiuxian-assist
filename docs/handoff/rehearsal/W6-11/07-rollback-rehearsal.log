@@ -1,0 +1,72 @@
+# 本地临时 bare 仓库演练（不接触真实发布仓库/线上）
+A(0.3.1 target)=7cb78ca956b241560723169ba567e4517cb4b346
+B(0.4.0 current)=4a6d7c85d8614be93979037f03382218e3f839a0
+remote_before=4a6d7c85d8614be93979037f03382218e3f839a0
+
+$ node scripts/rollback-publish.mjs rollback --to A --release-url file:///tmp/w6-11-rollback-rehearsal2/release.git --dry-run
+rollback 计划（DRY-RUN · 不 push）
+  发布仓库 : file:///tmp/w6-11-rollback-rehearsal2/release.git
+  远端 main: 4a6d7c85d8614be93979037f03382218e3f839a0
+  拉取发布仓库元数据（partial clone，无 blobs，只读）…
+  当前提交 : 4a6d7c85d8614be93979037f03382218e3f839a0
+  目标快照 : 7cb78ca956b241560723169ba567e4517cb4b346
+  恢复后树 : c4490d60d97a2138d1ffac4854fdbc2fa5e33bfd（与当前树 不同）
+  文件差异 : 6 个路径（不拉取大文件，仅树级统计）
+    D	assets/index-NEW.js
+    A	assets/index-OLD.js
+    D	extra.txt
+    M	index.html
+    M	scenes.js
+    M	version.json
+  候选提交 : fbae53cf6ddbf51481c632875751454b8a3e3b4b
+  推送引用 : fbae53cf6ddbf51481c632875751454b8a3e3b4b:refs/heads/main（快进，无 force）
+  DRY-RUN：未执行 push；远端 main 仍为 4a6d7c85d8614be93979037f03382218e3f839a0（未变）
+  实际回滚：去掉 --dry-run 后重跑本命令。
+dryrun_rc=0
+remote_after_dryrun=4a6d7c85d8614be93979037f03382218e3f839a0
+
+$ node scripts/rollback-publish.mjs rollback --to A --release-url file:///tmp/w6-11-rollback-rehearsal2/release.git
+rollback 计划（REAL · 将 push 发布仓库 main）
+  发布仓库 : file:///tmp/w6-11-rollback-rehearsal2/release.git
+  远端 main: 4a6d7c85d8614be93979037f03382218e3f839a0
+  拉取发布仓库元数据（partial clone，无 blobs，只读）…
+  当前提交 : 4a6d7c85d8614be93979037f03382218e3f839a0
+  目标快照 : 7cb78ca956b241560723169ba567e4517cb4b346
+  恢复后树 : c4490d60d97a2138d1ffac4854fdbc2fa5e33bfd（与当前树 不同）
+  文件差异 : 6 个路径（不拉取大文件，仅树级统计）
+    D	assets/index-NEW.js
+    A	assets/index-OLD.js
+    D	extra.txt
+    M	index.html
+    M	scenes.js
+    M	version.json
+  候选提交 : fbae53cf6ddbf51481c632875751454b8a3e3b4b
+  推送引用 : fbae53cf6ddbf51481c632875751454b8a3e3b4b:refs/heads/main（快进，无 force）
+  执行 push（快进到发布仓库 main）…
+  ✅ 已回滚：发布仓库 main = fbae53cf6ddbf51481c632875751454b8a3e3b4b（树 = 目标快照 7cb78ca956b241560723169ba567e4517cb4b346）
+  下一步（线上回滚 3 步）：
+    1) 等 Cloudflare Pages 生效约 60s（可每 15s 轮询一次首页资源 hash）
+    2) curl -sSL https://xiuxian1-a10.pages.dev/ | grep -oE "assets/index-[^\"]+"
+    3) node scripts/rollback-publish.mjs probe --url https://xiuxian1-a10.pages.dev/
+real_rc=0
+remote_after_real=fbae53cf6ddbf51481c632875751454b8a3e3b4b
+check_head=fbae53cf6ddbf51481c632875751454b8a3e3b4b
+check_parent=4a6d7c85d8614be93979037f03382218e3f839a0
+check_tree=c4490d60d97a2138d1ffac4854fdbc2fa5e33bfd
+A_tree=c4490d60d97a2138d1ffac4854fdbc2fa5e33bfd
+B_tree=e3904b8feb5f1fc4656324a9103d29b39d417da5
+content_version={"version":"0.3.1"}
+content_scenes=scenes-v0.3.1
+extra_exists=0
+history_before_after:
+fbae53c rollback(release): restore tree 7cb78ca9 (was 4a6d7c85)
+4a6d7c8 chore(release): 0.4.0 rehearsal current
+7cb78ca chore(release): 0.3.1 rehearsal baseline
+
+# 断言
+PASS remote main 更新为新提交（非 no-op）
+PASS 新提交 parent = 原 main（快进，无 force，历史保留）
+PASS 新提交 tree = 目标快照 A 的 tree
+PASS 内容回到 0.3.1
+PASS scenes.js 回到 0.3.1
+PASS 0.4.0 新增文件已移除

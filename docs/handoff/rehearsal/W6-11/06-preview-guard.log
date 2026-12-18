@@ -1,0 +1,4 @@
+拒绝：--branch 必须匹配 /^(preview|gray)-[A-Za-z0-9._-]+$/（不得为 main/assist/production）
+guard_main_rc=2
+拒绝：--branch 必须匹配 /^(preview|gray)-[A-Za-z0-9._-]+$/（不得为 main/assist/production）
+guard_prod_rc=2
