@@ -2460,6 +2460,13 @@ function clampSpotLabels() {
   }
   const dockEl = document.getElementById('map-dock');
   const dockTop = dockEl && !dockEl.hidden ? dockEl.getBoundingClientRect().top : null;
+  // 左侧人物栏展开时压住舆图边缘的热点（1440×900 下的「外围迷雾森林」）：
+  // 用栏宽当右边界，不依赖过渡中的 transform；栏收起后下一轮复位。
+  const railEl = document.getElementById('people-rail');
+  const railOpen = !!(railEl && !document.body.classList.contains('rail-closed') &&
+    !document.body.classList.contains('embed'));
+  const railBox = railOpen ? railEl.getBoundingClientRect() : null;
+  const railRight = railOpen ? Math.max(railEl.offsetWidth, railBox.right) : 0;
   const placed = [];
   for (const el of spotsLayer.querySelectorAll('.spot')) {
     if (el.style.display === 'none') continue;
@@ -2486,6 +2493,18 @@ function clampSpotLabels() {
         if (hit) dy = hit.top - 6 - r.bottom;
         if (dy >= 0) break;
         el.style.marginTop = `${Math.round((parseFloat(el.style.marginTop) || 0) + dy)}px`;
+      }
+    }
+    // 被左侧人物栏压住的：整块往右让开，不改变原来的落点
+    if (railRight) {
+      const r = el.getBoundingClientRect();
+      if (r.left < railRight && r.right > 0 && r.top < railBox.bottom && r.bottom > railBox.top) {
+        const dx = Math.round(railRight + 8 - r.left);
+        if (el.classList.contains('plaque')) {
+          el.style.marginLeft = `${Math.round((parseFloat(el.style.marginLeft) || 0) + dx)}px`;
+        } else {
+          lab.style.marginLeft = `${Math.round((parseFloat(lab.style.marginLeft) || 0) + dx)}px`;
+        }
       }
     }
     placed.push(el.getBoundingClientRect());
@@ -3102,6 +3121,11 @@ const darkOpen = () =>
   craft.trackOf(state, 'dan') === 'dark' ||
   craft.trackOf(state, 'fu') === 'dark' ||
   craft.trackOf(state, 'zhen') === 'dark';
+
+/* 学过丹的人（craft 的丹途师承）不止会看火：认得药味，也闻得出秘境里哪一格是空的。
+   G-03 重写丹房时把这三行辅助函数一起删了，秘境与迷雾森林却还在调；补回丹道等级的唯一来源。 */
+const danLevel = () => (craft.hasPath(state, 'dan') ? 1 : 0);
+const lieOdds = () => (danLevel() ? 0.12 : 0.25);
 
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
@@ -5259,15 +5283,23 @@ function bindRealm() {
         toast(`气血只剩 ${Math.round(vitals.hpRatio(state) * 100)}%：先在门外把气养回来。`);
         return;
       }
-      life.spend(state, 5);
       const l = life.ensure(state);
+      // 先把门推开再扣五年：start 抛错时年份不能被先划掉（W6-09F P0-01）
+      let run;
+      try {
+        run = realmMap.start(state, {
+          scent: !!danLevel(),
+          insight: !!effects(state.spirit).realmHint,
+        });
+      } catch (err) {
+        state.realmRun = null;
+        throw err;
+      }
+      life.spend(state, 5);
       // 每推一次门，后山就是另一条路：名字跟着次数走
       l.realmVisits = (l.realmVisits || 0) + 1;
+      if (run) run.startedYear = l.year;
       life.log(state, 'deed', `第 ${l.year} 年，你推开了秘境的门。门后是${life.realmName(state)}。`);
-      realmMap.start(state, {
-        scent: !!danLevel(),
-        insight: !!effects(state.spirit).realmHint,
-      });
       save();
       syncHud();
       if (life.isDead(state)) return showDeath();
@@ -5724,13 +5756,14 @@ function panelForest() {
 }
 function forestStart() {
   const l = life.ensure(state);
+  const lie = Math.random() < lieOdds();
   life.spend(state, 2);
   life.log(state, 'deed', `第 ${l.year} 年，你进了迷雾森林。`);
   FOREST.phase = 'round';
   FOREST.round = 0;
   FOREST.got = 0;
   FOREST.dir = DIRS[Math.floor(Math.random() * 4)].key;
-  FOREST.lie = Math.random() < lieOdds();
+  FOREST.lie = lie;
   if (FOREST.lie) {
     const idx = DIRS.findIndex((x) => x.key === FOREST.dir);
     FOREST.dir = DIRS[(idx + 1 + Math.floor(Math.random() * 3)) % 4].key;
@@ -10637,6 +10670,9 @@ function setRailClosed(closed, remember) {
     railPref = closed ? '1' : '0';
     try { localStorage.setItem('lingxu.rail.closed', railPref); } catch { /* 隐私模式忽略 */ }
   }
+  // 栏开合会改变舆图边缘热点的可点范围；过渡结束后再排一次
+  requestAnimationFrame(clampSpotLabels);
+  setTimeout(clampSpotLabels, 230);
 }
 setRailClosed(railPref !== '0', false);
 railButton?.addEventListener('click', () =>
