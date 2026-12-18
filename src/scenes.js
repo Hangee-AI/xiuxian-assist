@@ -1,3 +1,11 @@
+/* ============================================================================
+ * W7-CLEAN 标注段（2026-12-19 · 基线 lingxu/integration @ 746dfc6）
+ * 本卡只做 404 缺图收口：CG 缺图走墨迹兜底（CG_SHIPPED / cgBanner / 图鉴 CG / 实机掠影占位）、
+ * 立绘只请求已落盘的 w7/h04r 映射（缺失走首字 /「立绘暂缺」占位）、portraitFbAttr 不再指向缺失旧图。
+ * 未改路由、存档 key、数值、卡池与排期权重；CG 字段与图鉴条目全部保留。
+ * 回滚：恢复 portraitUrl 末尾 ./assets/npc/${art}、portraitFbAttr 旧链、cgBanner 直接请求、
+ *       图鉴 CG/掠影直接 <img>、事件卡无条件 <img>；并还原 index.html / panorama.html 的 poster。
+ * ============================================================================ */
 /* W7-C4（2026-12-18）：音画与无障碍兜底——renderScene / fogTo 在 reduceMotion 下直接换画面不等过场；
  * 设置文案补「减少动效时音效压低 60%」「移动端最高 70%」；音频解锁/合成回退仍由 audio.js/bgm.js 承担。
  * 未改路由、存档 key、数值与 C1/C2/C3 音频文件。 */
@@ -327,7 +335,7 @@ const H04R_PORTRAITS = {
     hero: { file: '', label: '主角 · 头像 / 半身', legacy: './assets/hero/hero_face.png', art: [] },
     chen: { file: 'h04r-chen', label: '陈执事 · 丹房守炉人', art: ['elder_danfeng.png'] },
     shen: { file: '', label: '沈三 · 同期外门', art: ['b_01.png'] },
-    nvzi: { file: 'h04r-nvzi', label: '守剑人 · 剑冢', art: ['b_06.png'] },
+    nvzi: { file: 'h04r-nvzi', label: '守剑人 · 剑冢', art: ['b_06.png', 'sword_keeper.png'] },
     zhao: { file: '', label: '赵阈 · 内门', art: ['a_01.png'] },
     qingwu: { file: 'h04r-qingwu', label: '青梧 · 溪边', art: ['c_01.png'] },
     baitang: { file: 'h04r-baitang', label: '白棠 · 剑修', art: ['c_03.png'] },
@@ -378,13 +386,15 @@ const W7B3_PORTRAITS = {
     'sword_girl.png': 'swordmaid',
     'lib_old_clerk.png': 'lib_clerk',
     'zongzhu.png': 'zongzhu',
+    'dao_lv_wenrou.png': 'qingwu',
+    'dao_lv_swordgirl.png': 'baitang',
     'aheng.png': 'aheng',
     'aheng-jing.png': 'aheng-jing',
     'aheng-xiao.png': 'aheng-xiao',
     'aheng-shang.png': 'aheng-shang',
     'aheng-jue.png': 'aheng-jue',
   },
-  hintMap: { zhouyan: 'zhouyan', '周砚': 'zhouyan' },
+  hintMap: { zhouyan: 'zhouyan', '周砚': 'zhouyan', '小满': 'xiaoman', '赵阈': 'zhaoyu' },
   heroExpr: { jing: 'aheng-jing', xiao: 'aheng-xiao', shang: 'aheng-shang', jue: 'aheng-jue' },
 };
 let heroExpr = 'jing';
@@ -430,7 +440,9 @@ function portraitUrl(art, size = 1024, hint = '') {
     const url = key ? h04rSlotUrl(key, size) : '';
     if (url) return url;
   }
-  return `./assets/npc/${art}`;
+  // W7-CLEAN：本包只随 w7/ 与 h04r/ 两套立绘；旧 assets/npc/<art> 已不存在。
+  // 未命中映射时返回空串，由调用方走首字/「立绘暂缺」占位，不再发注定 404 的请求。
+  return '';
 }
 function portraitSrcset(art, hint = '') {
   if (!art || w7b3Key(art, hint) || !H04R_PORTRAITS.ready) return '';
@@ -450,12 +462,10 @@ function portraitFbAttr(art, hint = '') {
   const w7 = w7b3Key(art, hint);
   if (w7) {
     const key = H04R_PORTRAITS.ready ? H04R_ART_MAP[art] : '';
-    const fb = key && h04rSlotUrl(key, 1024) ? h04rSlotUrl(key, 1024) : `./assets/npc/${art}`;
-    return ` data-fb="${fb}"`;
+    const fb = key && h04rSlotUrl(key, 1024) ? h04rSlotUrl(key, 1024) : '';
+    return fb ? ` data-fb="${fb}"` : '';
   }
-  if (!H04R_PORTRAITS.ready) return '';
-  const key = H04R_ART_MAP[art];
-  return key && h04rSlotUrl(key, 1024) ? ` data-fb="./assets/npc/${art}"` : '';
+  return '';
 }
 /* tier：panel=面板原图 1024；list=列表 256；thumb=40px 缩略图；card=事件卡立绘位（256 起步） */
 function portraitAttrs(art, tier = 'list', sizes = '', hint = '') {
@@ -3219,11 +3229,15 @@ function openCodex() {
   for (const c of CG_LIST) (groups[c.group] || (groups[c.group] = [])).push(c);
   const cgSections = Object.keys(groups).map((g) => {
     const items = groups[g];
-    const cells = items.map((c) =>
-      seen[c.name]
-        ? `<button class="gal-cell cg-cell" data-cg="${c.name}" title="${c.title}"><img loading="lazy" src="./assets/cg/${c.name}.webp?v=${ASSET_VER}" alt=""></button>`
-        : `<div class="gal-cell" style="display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,.6);color:rgba(217,211,198,.35);font-size:26px;border:1px solid rgba(201,168,106,.18)" title="尚未经历：${c.title}">？</div>`
-    ).join('');
+    const cells = items.map((c) => {
+      if (!seen[c.name]) {
+        return `<div class="gal-cell" style="display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,.6);color:rgba(217,211,198,.35);font-size:26px;border:1px solid rgba(201,168,106,.18)" title="尚未经历：${c.title}">？</div>`;
+      }
+      if (!CG_SHIPPED.has(c.name)) {
+        return `<div class="gal-cell cg-cell-pending" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;${CG_INK_BG};color:rgba(232,201,138,.55);font-size:11px;letter-spacing:.12em;border:1px solid rgba(201,168,106,.18)" title="${c.title}">墨迹未成</div>`;
+      }
+      return `<button class="gal-cell cg-cell" data-cg="${c.name}" title="${c.title}"><img loading="lazy" src="./assets/cg/${c.name}.webp?v=${ASSET_VER}" alt=""></button>`;
+    }).join('');
     return `<div style="margin:6px 0 4px">
       <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">CG · ${g}（${items.filter((c) => seen[c.name]).length}/${items.length}）</div>
       <div class="gal-grid">${cells}</div>
@@ -3268,7 +3282,13 @@ function openCodex() {
     <div class="end-cg-grid">${endCells}</div>
     ${familyLegend}
   </div>`;
-  const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
+  // W7-CLEAN：瘦身包当前不带 assets/pano 实机掠影（GALLERY 66 张在 clone/dist 中无文件）。
+  // 未随包的文件不再发请求，保留占位格与标题；后续把图放回 public/assets/pano 并登记到
+  // GALLERY_SHIPPED 即恢复真实缩略图。
+  const GALLERY_SHIPPED = new Set();
+  const galCells = GALLERY.map((n) => (GALLERY_SHIPPED.has(n)
+    ? `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`
+    : `<div class="gal-cell gal-pending" title="${attrEsc(n)}" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;${CG_INK_BG};color:rgba(232,201,138,.45);font-size:10px;border:1px solid rgba(201,168,106,.15)">${attrEsc(n)}</div>`)).join('');
   panelRoot.innerHTML = `<div class="panel wide">
     <div class="panel-title">图鉴 · CG 与实机掠影</div>
     <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。跨世收集在「百册」里，点下面可直达。</div>
@@ -7442,9 +7462,10 @@ function npcSlot(role, tags = []) {
     }
   }
   if (!npc) return '<div class="npc-col"></div>';
+  const npcArt = portraitUrl(npc.file, 256, npc.pid || npc.id || '');
   return `<div class="npc-col">
-      <img class="npc-art${portraitIsH04r(npc.file) ? ' h04r' : ''}"${portraitAttrs(npc.file, 'panel', '(max-width: 640px) 92vw, 320px')} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
-           onerror="__lxPortraitFail(this)">
+      ${npcArt ? `<img class="npc-art${portraitIsH04r(npc.file, npc.pid || npc.id || '') ? ' h04r' : ''}"${portraitAttrs(npc.file, 'panel', '(max-width: 640px) 92vw, 320px', npc.pid || npc.id || '')} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
+           onerror="__lxPortraitFail(this)">` : ''}
       <div class="npc-name">${npc.name}</div>
     </div>`;
 }
@@ -7754,7 +7775,7 @@ function panelBio(tab) {
           else if ((pp.active || []).length) badges.push(`<i class="pb-badge task">事${pp.active.length}</i>`);
           if (pp.inParty) badges.push('<i class="pb-badge party">同行</i>');
           if (pp.gone) badges.push('<i class="pb-badge gray">走</i>');
-          const face = pp.art
+          const face = pp.art && portraitUrl(pp.art, 256, pp.id)
             ? `<img${portraitIsH04r(pp.art, pp.id) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px', pp.id)} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
             : pp.name.slice(0, 1);
           const titleNow = pp.gone ? '已不在山上' : (pp.title || pp.role || '');
@@ -8718,12 +8739,19 @@ function chipHtml(s) {
 }
 
 /* CG 横幅：assets/cg/<name>.webp（W7-B2 高光事件插画）。只在主线/渡劫/结局/高光事件挂。
-   W7-K1：双份格式只留 WebP；缺图/加载失败时露出统一墨迹纹样底，不留白、不破版、不横向滚动。 */
+   W7-K1：双份格式只留 WebP；缺图/加载失败时露出统一墨迹纹样底，不留白、不破版、不横向滚动。
+   W7-CLEAN：实际落盘的剧情 CG 只有 W7-B2 的 w7-e1..w7-e30；主线 s01_* / 章节 ch* /
+   E5 建议键 w7-e5-* 没有文件，直接走墨迹兜底（不再发 404 请求），CG 字段与图鉴条目保留。 */
+const CG_SHIPPED = new Set(Array.from({ length: 30 }, (_, i) => `w7-e${i + 1}`));
+const CG_INK_BG = 'background:radial-gradient(60% 80% at 22% 55%,rgba(79,127,120,.30),transparent 70%),radial-gradient(55% 75% at 72% 42%,rgba(232,201,138,.15),transparent 68%),radial-gradient(45% 65% at 50% 85%,rgba(178,59,50,.12),transparent 70%),linear-gradient(160deg,#0b1114,#05070c)';
 function cgBanner(name, h = 200) {
   if (!name) return '';
   const base = String(name).trim().replace(/^.*\//, '').replace(/\.(jpe?g|webp)$/i, '');
   if (!base) return '';
-  const ink = 'background:radial-gradient(60% 80% at 22% 55%,rgba(79,127,120,.30),transparent 70%),radial-gradient(55% 75% at 72% 42%,rgba(232,201,138,.15),transparent 68%),radial-gradient(45% 65% at 50% 85%,rgba(178,59,50,.12),transparent 70%),linear-gradient(160deg,#0b1114,#05070c)';
+  const ink = CG_INK_BG;
+  if (!CG_SHIPPED.has(base)) {
+    return `<div class="ev-cg-wrap ev-cg-fallback" data-cg-fallback="${attrEsc(base)}" aria-hidden="true" style="position:relative;width:calc(100% + 68px);height:${h}px;margin:-34px -34px 16px;border-radius:3px 3px 0 0;overflow:hidden;${ink}"></div>`;
+  }
   return `<div class="ev-cg-wrap" style="position:relative;width:calc(100% + 68px);height:${h}px;margin:-34px -34px 16px;border-radius:3px 3px 0 0;overflow:hidden;${ink}">
     <picture style="display:block;width:100%;height:100%">
       <img class="ev-cg" src="./assets/cg/${base}.webp?v=${ASSET_VER}" alt="" loading="lazy" decoding="async"
@@ -8864,13 +8892,14 @@ function showEventCard(card, done, onCancel) {
         preloadArt(card.art, artHint);
         const initial = String(card.who || card.title || '？').trim().slice(0, 1);
         const hasW7 = !!w7b3Key(card.art, artHint);
+        const hasArt = !!portraitUrl(card.art, 256, artHint);
         return `<div style="float:right;width:128px;margin:2px 0 10px 14px;text-align:center">
         <div style="position:relative;width:128px;height:172px;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,rgba(232,201,138,.16),rgba(8,12,20,.92));border:1px solid rgba(232,201,138,.24);box-shadow:0 6px 18px rgba(0,0,0,.5)">
           ${hasW7 ? '' : `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(232,201,138,.55)">
             <b style="font-family:var(--serif);font-size:36px;font-weight:400;opacity:.8">${initial}</b>
             <em style="font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.7">立绘暂缺</em>
           </div>`}
-          <img${portraitIsH04r(card.art, artHint) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px', artHint)} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
+          ${hasArt ? `<img${portraitIsH04r(card.art, artHint) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px', artHint)} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">` : ''}
         </div>
         ${card.who ? `<div style="font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.18em">${card.who}</div>` : ''}
       </div>`;
@@ -10593,8 +10622,10 @@ function sfx(kind, force = false) {
 const artPreloadCache = new Map();
 function preloadArt(name, hint = '') {
   if (!name || artPreloadCache.has(name)) return;
+  const url = portraitUrl(name, 256, hint);
+  if (!url) return;
   const img = new Image();
-  img.src = portraitUrl(name, 256, hint);
+  img.src = url;
   artPreloadCache.set(name, img);
 }
 
@@ -11955,7 +11986,7 @@ function panelFolk() {
     const chk = life.marriageCheck(state, f.id);
     const wait = isDao ? life.shuangWait(state) : 0;
     const shuangGain = 6 + 2 * Math.max(0, life.RANKS.indexOf(life.rankOf(state)));
-    const face = f.file
+    const face = f.file && portraitUrl(f.file, 256, f.id)
       ? `<img${portraitIsH04r(f.file, f.id) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px', f.id)} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
       : '';
     return `<div class="craft-row"><div>
@@ -12333,7 +12364,7 @@ function renderPeopleRail() {
     .filter(([, c]) => c && c.name && (!knownNames.has(c.name) || c.pid))
     .map(([role, c]) => {
       const info = CAST_INFO[role] || CAST_INFO.wander;
-      const face = c.file
+      const face = c.file && portraitUrl(c.file, 256, c.pid || c.id)
         ? `<img class="pr-face${portraitIsH04r(c.file, c.pid || c.id) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px', c.pid || c.id)} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${c.name.slice(0, 1)}</div>`;
       return `<div class="pr-item" data-person="${c.pid || c.id}">${face}
@@ -12354,7 +12385,7 @@ function renderPeopleRail() {
         else if (p.inParty) badges.push('<span class="pr-badge party">队</span>');
       }
       const badge = badges.join('');
-      const face = p.art
+      const face = p.art && portraitUrl(p.art, 256, p.id)
         ? `<img class="pr-face${portraitIsH04r(p.art, p.id) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${p.name.slice(0, 1)}</div>`;
       const cls = ['pr-item', p.gone ? 'gone' : '',
@@ -12426,7 +12457,7 @@ function panelPerson(id) {
       : `（亲疏到了「${t ? t.name : '更近一些'}」，他才会说起这一段）`}</p>`;
   }).join('');
   const tags = (d.traits || []).map((t) => `<span>${t}</span>`).join('');
-  const art = d.art
+  const art = d.art && portraitUrl(d.art, 1024, p.id)
     ? `<img class="pp-art${portraitIsH04r(d.art, p.id) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${p.name.slice(0, 1)}</div>`;
   const tierNote = p.gone ? '他已不在山上' : (next ? `离「${next.name}」还差 ${next.at - p.favor} 分` : '已经不必再近了');

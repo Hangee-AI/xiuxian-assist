@@ -1,0 +1,136 @@
+
+> lingxu-xianxia@1.0.0-rc.1 build:all
+> npm run build && npm run clean:dist && npm run build:shijing && npm run build:petal && npm run build:petal2d && npm run build:yujian && npm run build:viewer && node scripts/build-split.mjs && node scripts/slim-dist.mjs
+
+
+> lingxu-xianxia@1.0.0-rc.1 build
+> vite build --emptyOutDir false && node scripts/build-pixelfx.mjs && node scripts/build-abyss.mjs && node scripts/build-backhill.mjs && node scripts/build-secret-realm.mjs && node scripts/prune-dist.mjs
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 120 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                           [39m[1m[2m 31.59 kB[22m[1m[22m[2m │ gzip:   9.40 kB[22m
+[2mdist/[22m[2massets/[22m[32mgate-lite-CvrmtZB1.webp       [39m[1m[2m163.73 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[35mindex-B-9Cjs8w.css            [39m[1m[2m 56.12 kB[22m[1m[22m[2m │ gzip:  11.82 kB[22m
+[2mdist/[22m[2massets/[22m[36mshare-card-DKqUF-0a.js        [39m[1m[2m 22.18 kB[22m[1m[22m[2m │ gzip:   8.33 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-D2QucCYV.js             [39m[1m[2m100.95 kB[22m[1m[22m[2m │ gzip:  38.75 kB[22m
+[2mdist/[22m[2massets/[22m[36mshare-card-model-BftslabT.js  [39m[1m[33m995.56 kB[39m[22m[2m │ gzip: 658.73 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 1.81s[39m
+✓ pfx-lite.js 打包完成：244 个特效 / 21 个分类
+✓ dist/abyss.html + dist/abyss.js (846 KB)
+! 跳过烬灯（jindeng.html）：根 jindeng.html 缺失，烬灯页面不在本次发布包内
+✓ dist/backhill.html + backhill.js (871 KB)
+✓ dist/dungeon.html
+· dist/jindeng.html 未生成（已知不含：缺根 jindeng.html）
+missing asset: models/char1-model.glb
+missing asset: lantern-stone.glb
+missing asset: tower-low.glb
+missing asset: wolf.glb
+missing asset: abyss/shade.glb
+missing asset: gate-ruin.glb
+missing asset: stele.glb
+missing asset: pillar-broken.glb
+missing asset: pillar-fallen.glb
+missing asset: pillar-tall.glb
+missing asset: rubble-pile.glb
+missing asset: wall-niche.glb
+missing asset: wall.glb
+missing asset: banner.glb
+missing asset: statue-hand.glb
+missing asset: voice/bgm/bgm-1.mp3
+missing asset: voice/bgm/bgm-2.mp3
+missing asset: voice/bgm/bgm-3.mp3
+missing asset: voice/bgm/bgm-4.mp3
+missing asset dir: mega/Realistic_Beech_Tree_3D_Vegetation-b9989d64
+missing asset dir: mega/Dead_Tree-32d7481a
+missing asset dir: mega/Cliff_Rock_Boulder_Field-31a6384e
+missing asset dir: mega/Forest_Floor-95f47239
+missing asset dir: mega/Wild_Grass-50d9a417
+missing asset dir: mega/Grass_Clumps-e6d0a66a
+missing asset dir: mega/Old_Gravestone-656f0685
+missing asset dir: mega/Stone_Pillar-15ef9b82
+missing asset dir: mega/Game_ready_grass-ce4a3934
+missing asset dir: mega/Dead_Tree_Stump-e74682c8
+missing asset dir: mega/Ancient_Temple_Stairs-3b79f3b7
+missing asset dir: mega/Ancient_Temple_Jungle_Roots-b8621abc
+missing asset dir: mega/Medieval_Sword-c4ebfb22
+missing asset dir: mega/Grass-2f4c8d27
+missing asset dir: mega/Granite_Rock_Face-6896fe23
+✓ dist/secret-realm.html + secret-realm.js (0.93 MB)
+- assets/scenes/alchemy-v3.png (1345 KB)
+- assets/scenes/cave-v3.png (1231 KB)
+- assets/scenes/forest-v3.png (1336 KB)
+- assets/scenes/fu-v3.png (951 KB)
+- assets/scenes/gate-v3.png (1285 KB)
+- assets/scenes/keyart-v3-a.png (2116 KB)
+- assets/scenes/keyart-v3-b.png (2105 KB)
+- assets/scenes/keyart-v3-c.png (2071 KB)
+- assets/scenes/library-v3.png (1452 KB)
+- assets/scenes/plaza-v3.png (1210 KB)
+- assets/scenes/realm-v3.png (1364 KB)
+- assets/scenes/sect-map-v3.png (1269 KB)
+- assets/scenes/shop-v3.png (1439 KB)
+- assets/scenes/tribulation-v3.png (1182 KB)
+- assets/scenes/zhen-v3.png (1533 KB)
+清理未引用场景 PNG：15 个 · 21.38 MB
+
+> lingxu-xianxia@1.0.0-rc.1 clean:dist
+> node scripts/clean-dist-hashes.mjs
+
+清理历史 hash 产物：0 个 · 0.0 KB
+
+> lingxu-xianxia@1.0.0-rc.1 build:shijing
+> node scripts/build-shijing.mjs
+
+✓ 后山秘境构建完成：shijing.js(3781 KB) · dist/shijing.js(2524 KB) · dist/shijing.html(52 KB)
+
+> lingxu-xianxia@1.0.0-rc.1 build:petal
+> node scripts/build-petal.mjs
+
+✓ dist/petal-2d.js (121 KB) · 2D 版仅保留 JS，入口跳 3D
+
+> lingxu-xianxia@1.0.0-rc.1 build:petal2d
+> node scripts/build-petal2d.mjs
+
+✓ dist/petal2d.html + dist/petal2d.js (74 KB) · 根 petal2d.js (118 KB)
+
+> lingxu-xianxia@1.0.0-rc.1 build:yujian
+> node scripts/build-yujian.mjs
+
+✓ 云游构建完成：yujian.js(1.22 MB) · dist/yujian.js(689 KB) · dist/yujian.html(49 KB)
+
+> lingxu-xianxia@1.0.0-rc.1 build:viewer
+> node scripts/build-viewer-test.mjs
+
+✓ 清理未引用场景 PNG 15 个 · 21.38 MB
+✓ dist/viewer.html(1888 KB) + dist/walk.html(1912 KB) + dist/model.js(565 KB) + workers
+✓ 共享 chunk 构建：7 入口 + 15 chunk · 共 4.76 MB
+    2178 KB  chunks/chunk-HB2UMKL7.js
+     714 KB  scenes.js
+     689 KB  chunks/chunk-CPQGRCOT.js
+     236 KB  abyss.js
+     235 KB  backhill.js
+     216 KB  secret-realm.js
+     119 KB  shijing.js
+     112 KB  yujian.js
+W7-K1 slim-dist：
+  dist = /workspace/dist
+  cg_dedupe                  30     4.52 ->    0.00 MiB  (-  4.52)
+  art_w7_dedupe               6     2.26 ->    0.00 MiB  (-  2.26)
+  icons_runtime             404     0.55 ->    0.00 MiB  (-  0.55)
+  unused_derivatives         21     6.61 ->    0.00 MiB  (-  6.61)
+  scenes_root_webp           14     4.10 ->    1.12 MiB  (-  2.98)
+  scenes_resp_webp           52     3.22 ->    1.67 MiB  (-  1.55)
+  endings_webp                8     2.43 ->    0.51 MiB  (-  1.91)
+  h04r_webp                  15     0.49 ->    0.20 MiB  (-  0.29)
+  npc_w7_webp                16     2.55 ->    2.25 MiB  (-  0.31)
+  stale_hash_assets           0     0.00 ->    0.00 MiB  (-  0.00)
+  bgm_reencode                5     7.32 ->    3.99 MiB  (-  3.33)
+  合计 -24.32 MiB（34.07 -> 9.75 MiB）

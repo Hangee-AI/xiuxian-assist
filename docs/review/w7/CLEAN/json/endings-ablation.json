@@ -1,0 +1,110 @@
+{
+  "base": "HEAD 746dfc6 + W7-CLEAN 404-only edits (life.js/sim-endings unchanged)",
+  "question": "seed1 22.5% thunder (9/40) 归因：E2 轮廓 / E6 让拍槽 / CAL 让拍权重",
+  "variants": [
+    {
+      "name": "current",
+      "change": "none",
+      "seed1_top": "thunder 9/40 = 22.5%",
+      "raw": {
+        "stele": 4,
+        "thunder": 9,
+        "bound": 4,
+        "return": 3,
+        "push": 3,
+        "back": 4,
+        "well": 3,
+        "lamp": 3,
+        "none_none": 2,
+        "heir": 3,
+        "nameless": 1,
+        "out": 1
+      }
+    },
+    {
+      "name": "e6_revert",
+      "change": "revert W7-E6 drawEvent 0.045 让拍槽（回到仅 e_/m_/d_ 日常）",
+      "seed1_top": "bound 6/40 = 15.0%; thunder 3/40 = 7.5%",
+      "raw": {
+        "bound": 6,
+        "stele": 3,
+        "return": 4,
+        "push": 4,
+        "back": 4,
+        "well": 4,
+        "lamp": 4,
+        "none_none": 1,
+        "thunder": 3,
+        "heir": 3,
+        "nameless": 2,
+        "out": 2
+      },
+      "note": "修掉 seed1，但属于排期权重/卡池改动，违反本票「不要动卡池与排期权重」"
+    },
+    {
+      "name": "cal_revert",
+      "change": "revert W7-CAL life.js 排期权重（E5让拍1/4、名场面共享、稀有层加权）",
+      "seed1_top": "thunder 8/40 = 20.0%",
+      "raw": {
+        "thunder": 8,
+        "stele": 6,
+        "bound": 1,
+        "return": 4,
+        "push": 3,
+        "back": 3,
+        "well": 4,
+        "lamp": 4,
+        "none_none": 2,
+        "heir": 3,
+        "nameless": 2
+      },
+      "note": "仍超 17.5%"
+    },
+    {
+      "name": "e2_normal_difficulty",
+      "change": "sim-endings easy -> normal（E2 轮廓难度口径）",
+      "seed1_top": "thunder 8/40 = 20.0%",
+      "raw": {
+        "stele": 3,
+        "none_none": 5,
+        "thunder": 8,
+        "bound": 4,
+        "return": 3,
+        "push": 3,
+        "back": 3,
+        "well": 3,
+        "lamp": 3,
+        "heir": 3,
+        "nameless": 1,
+        "out": 1
+      },
+      "note": "仍超 17.5%"
+    },
+    {
+      "name": "e2_old_routes",
+      "change": "sim-endings ROUTES 退回 pre-E2 40 世轮廓（stele8/thunder3/casual3）",
+      "seed1_top": "bound 8/40 = 20.0%; thunder 7/40 = 17.5%",
+      "raw": {
+        "stele": 7,
+        "thunder": 7,
+        "bound": 8,
+        "return": 3,
+        "push": 2,
+        "back": 2,
+        "well": 3,
+        "lamp": 1,
+        "demon": 2,
+        "heir": 3,
+        "nameless": 2
+      },
+      "note": "仍超 17.5%（换成 bound）"
+    },
+    {
+      "name": "pre_e2_sim_full",
+      "change": "scripts/sim-endings.mjs 完全退回 pre-E2（c2f1692^），封面/轮廓/清账/easy 全部旧口径",
+      "seed1_top": "thunder 2/40 = 5.0%",
+      "note": "仅作归因对照；pre-E2 会破坏 12/12 (out/demon) 且不代表当前规则"
+    }
+  ],
+  "conclusion": "seed1 雷 9/40 是单 seed 40 世小样本下的二项波动；在当前规则下非雷轮廓渡劫最高成算 0.75、失败仅一次重试，因此随机失败会合法落「雷」。E6 让拍槽改变 PRNG 流是最大放大器（关掉 E6：9->3），CAL 权重与 E2 难度/轮廓各只带来 1-2 世变化、单独回退仍 >17.5%。合法且不碰排期权重的 sim-endings 侧没有可复现的最小修法；需 lead 裁定单 seed 上限是否生效或改为 280 合并口径。"
+}

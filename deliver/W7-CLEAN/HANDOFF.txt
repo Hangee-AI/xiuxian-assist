@@ -1,0 +1,17 @@
+W7-CLEAN · 终审三项技术缺口收尾
+
+分支：deliver/W7-CLEAN（基于 lingxu/integration @ 746dfc6）
+改动源码：src/scenes.js（热文件，顶部已加 W7-CLEAN 标注段）、index.html（poster 1 行）、panorama.html（poster 1 行）
+未改：src/life.js、scripts/sim-endings.mjs、scenes.html、卡池/排期权重、路由/存档 key/数值；未删任何 CG。
+交付：deliver/W7-CLEAN/ + docs/handoff/REPORT_W7-CLEAN.md + docs/review/w7/CLEAN/（404 前后对比、seed 复现/归因、口径表、门禁日志）。
+
+结论：
+  1) 404 关键路径动态实测 97 唯一/209 次 -> 0/0；静态未落盘 260 -> 关键路径可请求 0（236 走兜底；21 项非关键路径/兜底常量未触发）。未删 CG。
+  2) 单 seed：标准 7 seed 中仅 seed1 雷 9/40=22.5% 超 17.5%；280 世合并 12/12、最高 11.43%。扩展扫描超限：1/7/9/10/20261216。二分归因：E6 0.045 让拍槽是最大放大器（关掉 9->3，但属排期权重禁用）；CAL 回退仍 8、E2 normal 8、E2 旧轮廓 bound 8 / 雷 7。不改权重无合法最小修；需 lead 裁定「单 seed 还是 280 合并」。
+  3) 口径收口表：docs/review/w7/CLEAN/SCOPE_TABLE.md（及本目录 SCOPE_TABLE.md），未替 lead 选。
+
+门禁：test-first-hour 88/0/1；test-endings 107/0；test-codex 80/0；test-first-card 10/0；280 世 12/12；稀有层 40/300 覆盖 100/100、300 世均值 42.1%；sim-pace 中位 129（>=118）；validate-content ERROR 0 WARN 2；check-chain 0；build:all 0（dist 224 文件/29,170,390 B）；release:check 60/0；metrics:gate 如实 18/24 PASS / 6 FAIL（未改阈值）。
+
+推送：成功（PUSH_RC=0，非 403）。deliver/W7-CLEAN @ a6f1ec831b72e2246ac64419383b649093e0851d；
+      未 push lingxu/integration（746dfc6）/ main（60b7e3a），未 force，未部署；token 仅临时 GIT_ASKPASS，脚本已删。
+      回执：docs/review/w7/CLEAN/logs/push.log、logs/ls-remote-after.txt。
