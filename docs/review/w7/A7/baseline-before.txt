@@ -1,0 +1,30 @@
+W7-A7 改前基线实测（基线 lingxu/integration @ b00c2f2，2026-12-19）
+============================================================
+
+1) 序章期间沙漏偷跑（?yearms=1200 调试加速；同逻辑在默认 60s/年下会吃掉序章 12.5s ≈ 首年 20.8%）
+   t 0.5  prologueExists True  y=16  body=prologue-on rail-closed  pro=True  fr=False
+   t 1.0  prologueExists True  y=16  ...
+   t 1.5  prologueExists True  y=17  body=prologue-on rail-closed  pro=True  panel=True   <-- 序章还在播，年已翻
+   （改后：序章 12.5s 不跳过，y 仍 16，first-run 正常出现，命格仍可弹）
+
+2) 标题页副标（index.html L449 改前）
+   「新开一世 · 直接落第一笔；序章与旧命簿走「继续命途」」
+   实际点「新开一世」→ scenes.html?first=1 → W7-A1 序章 12.5s → 才到「你是谁」。
+   （改后：「新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上」）
+
+3) 390×844 测灵根结果面板（改前，viewport 390×844）
+   panel rect top=101 bottom=743，clientH=639，scrollH=800（overflow-y:auto，主操作在卡内首屏外）
+   「在山门前捡些东西（一年）」 top=780 bottom=822 h=42（在 panel 底 743 之外，不可见）
+   「收起（Esc）」             top=838 bottom=880 h=42（在面板外）
+   测灵根前「按手于石上」h=40；「收起（Esc）」h=42（<44px）
+   （改后：gate-acts 固定在卡底，top=628/682，h=44，inView=true / inPanel=true；1440 同 44px）
+
+4) 首小时 5 类惊喜点（基线 40 世前的实机采样，使用 deliver/W7-A6 的 capture 脚本跑基线 dist）
+   1440×900：跑至 25 岁，allCaptured=False（5 类一个都没在 24/25 岁前被脚本捕获）
+   390×844 ：跑至 24 岁，allCaptured=False
+   （交付分支 deliver/W7-A6 未合；A7 1920 扫描到 24 岁仅见 dsl/试炼条件到期信号，其余 4 类 0 命中）
+
+5) 长卡文字墙（可见正文去空白字符数 >200 的屏）
+   首卡 o_pick「你从哪儿来」267 字（390=239）；第一幕「山门只收三个人」276 字（390=248）；
+   18 岁「你这辈子，想求什么」299 字；「你要往哪边用力」314 字；
+   1920 扫到 24 岁共 9 屏 >200 字（含标题 307 字）；390 多张长卡需卡内滚动。

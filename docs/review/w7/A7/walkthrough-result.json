@@ -1,0 +1,614 @@
+{
+  "generatedAt": "2026-12-19 03:38:25 +0800",
+  "dist": "/workspace/dist",
+  "viewports": {
+    "1440x900": {
+      "viewport": "1440x900",
+      "url": "http://127.0.0.1:56797/",
+      "yearms": 1200,
+      "marksFromColdStartSec": {
+        "titleReady": 1.71,
+        "clickNew": 2.35,
+        "firstRun": 16.6,
+        "scenesUrl": "http://127.0.0.1:56797/scenes.html?first=1&yearms=1200",
+        "firstCard": 17.36,
+        "firstSettle": 18.79,
+        "fateSettled": 22.92,
+        "spiritResult": 27.2,
+        "firstYearRollover": 35.83
+      },
+      "firsts": {
+        "firstCard": 17.36,
+        "firstSettle": 18.79,
+        "fateSettled": 22.92,
+        "spiritResult": 27.2,
+        "firstYearRollover": 35.83
+      },
+      "firstsFromClickNewSec": {
+        "firstCard": 15.01,
+        "firstSettle": 16.44,
+        "fateSettled": 20.57,
+        "spiritResult": 24.85,
+        "firstYearRollover": 33.48
+      },
+      "titleQuick": "新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上",
+      "screens": [
+        {
+          "label": "title",
+          "t": 1.71,
+          "chars": 307,
+          "title": "",
+          "age": null,
+          "overflowX": 0,
+          "root": "title-mode",
+          "text": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 新开一世 NEW LIFE 新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上 云游 后山秘境 命簿 分享卡 存档 设置 说明 制作名单 云游 · 御剑已接入主游戏 · 点此御剑入山 × 命簿 此簿尚白 · 新开一世，第一笔由你落 点按 / 空格 推进 数字键 选卡 Esc 收面板 建议全屏 · 键鼠 / 触屏 v0.4.0 · 存档只留本机 适龄提示 12+ 健康游戏忠告 用户协议 隐私政策 第三方授权 残卷命簿 · 因果自记 壹 · 山门 贰 · 云游 叁 "
+        },
+        {
+          "label": "prologue-early",
+          "t": 5.64,
+          "chars": 35,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "lx-prologue",
+          "text": "序 章 · 入 墟 灵墟 入此墟者 · 各凭灵根 · 各结因果 墟 跳过序章 › Esc / 空格 跳过"
+        },
+        {
+          "label": "identity",
+          "t": 16.62,
+          "chars": 32,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "first-run",
+          "text": "第一世 · 启航 灵墟 测灵根，择一条路。 少年 少女 名字 启航·落第一笔 细看"
+        },
+        {
+          "label": "first-card",
+          "t": 18.28,
+          "chars": 267,
+          "title": "你从哪儿来",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "出身 · 进门 十六岁 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 沙漏在底栏一格一年：读卡时它停着，选完才走。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户 3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香 4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍"
+        },
+        {
+          "label": "first-settle",
+          "t": 19.15,
+          "chars": 191,
+          "title": "你从哪儿来",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "已录 出身 · 进门 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 已录 · 十六岁 你报了山下的村名。执事写了一笔，说：「农家子弟，骨头结实。」 他没说的是，农家的孩子也最经得起饿。 寿元 +4 年 · 草药 +2 继续 按 回车 / 空格 也行"
+        },
+        {
+          "label": "fate-deal",
+          "t": 21.08,
+          "chars": 63,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "fate-pick",
+          "text": "开局命格 命格 · 三选一 这一世，你打算怎么活 命 缘 福缘深厚 推荐 首世推荐 运 卷 残卷命格 劫 剑 剑骨 细看三张 跳过也能回看 换三张 跳过 就定这个命格"
+        },
+        {
+          "label": "fate-settled",
+          "t": 22.94,
+          "chars": 79,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "fate-pick",
+          "text": "开局命格 命格 · 三选一 这一世，你打算怎么活 命 缘 福缘深厚 推荐 首世推荐 运 卷 残卷命格 劫 剑 剑骨 你从小运气不坏。山里人也这么说。 细看三张 跳过也能回看 换三张 跳过 就定这个命格"
+        },
+        {
+          "label": "first-run-next",
+          "t": 23.83,
+          "chars": 67,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "first-run-next",
+          "text": "第 一 笔 · 已 落 你从哪儿来，已经写进命簿了。 下一步只做一件事：去宗门广场，把手按在测灵石上。 去广场 · 测灵根 测出的灵根，决定你往后能走哪条路"
+        },
+        {
+          "label": "spirit-panel",
+          "t": 26.67,
+          "chars": 120,
+          "title": "宗门广场 · 测灵根",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 · 测灵根 广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。 测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住。 你今年 16 岁。寿元八十。山上的人都以为还有很多年。 按手于石上 收起（Esc）"
+        },
+        {
+          "label": "spirit-result",
+          "t": 28.47,
+          "chars": 173,
+          "title": "宗门广场 · 测灵根",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 木 木灵根 下品 · 主 木 · 副 火 · 本命法器 青藤杖 生发、疗愈，宜丹 金 10 木 57 水 8 火 24 土 6 纯度 37 这一副灵根，暂时没给你额外的门。 你被分去了木灵谷。签上有你的名字，和一句「试修三载」。 下一步：十八岁那年立愿（结丹 / 报仇 / 护山 / 寻人）；想先备药，就往南去迷雾森林采药。 在山门前捡些东西（一年） 收起（Esc）"
+        },
+        {
+          "label": "first-year-guide",
+          "t": 29.42,
+          "chars": 59,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "hg-card",
+          "text": "第一世 · 第一年 × 这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。 回舆图 · 开始第一年 知道了"
+        },
+        {
+          "label": "map-event-card",
+          "t": 34.16,
+          "chars": 276,
+          "title": "山门只收三个人",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "第一幕 · 山门之外 十六岁 山门只收三个人 执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。他手里的笔杆已经磨得发亮，纸角压着一块旧镇纸，山门外还有几个少年探头往里看，谁也不敢进来。镇纸缺了一角，底下压着半张发黄的旧名册，风一翻，露出前一年那三个名字，墨迹都淡了。执事把笔尖在砚沿上磕了磕，一小滴墨落在纸边。最前面那个少年的鞋底已经磨破，鞋尖在石阶上蹭了一下。他往前迈了半步，又缩回去，手一直攥着衣角。 1 跪下，求一个名字（一年） 寿元 −1 年 · 悟 +1 2 站着不动 数字键 1–2 直接选 · ↑↓ 移动 · Enter 确认 · Esc"
+        },
+        {
+          "label": "first-year",
+          "t": 37.68,
+          "chars": 299,
+          "title": "你这辈子，想求什么",
+          "age": 18,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 此生所求 · 立愿 十八岁 你这辈子，想求什么 执事把册子合上，问你：「修行不是一条路走到黑。你总得知道自己要求什么。」 山风从廊下过，吹动册页。你想起进山那天，自己说过的那句话。 案上的墨已经研好，笔尖悬着，执事没有催你，廊外的山风把册页翻过一页，又落回去。执事把笔搁在砚边，指头在册页上点了一下。廊外的脚步声远了。 命格 · 福缘深厚：这一页多出一条只有你走得通的抉择。 1 结丹 · 求一个长生 2 报仇 · 求一个了断 剑意 +1 3 护山 · 求一个守住 道行 +4 4 寻人 · 求一个重逢 悟 +1 5 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚"
+        },
+        {
+          "label": "year-card",
+          "t": 40.43,
+          "chars": 314,
+          "title": "你要往哪边用力",
+          "age": 18,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 修行路线 · 择路 十八岁 你要往哪边用力 教习把你叫到广场边上，没有绕弯子：「门里的功夫，总得挑一头往深里走。剑、丹、符、体，哪一样都不是白练的。你现在不挑，往后每一样都只学个皮毛。」他顿了顿，「路不是手艺。手艺是吃饭的本事，路是你拿命去换的方向。」 命格 · 福缘深厚：这一页多出一条只有你走得通的抉择。 1 剑修 · 把命交给剑 剑意 +2 · 闭关 +20% · 择定剑修 2 丹修 · 以炉火换命 闭关 +50% · 药 ×2 · 择定丹修 3 符修 · 把命押在纸上 渡劫 +2% · 符 ×1 · 择定符修 4 体修 · 把身子练成器 寿元 +2 年 · 择定体修 5 顺福缘"
+        }
+      ],
+      "textWalls": [
+        {
+          "label": "first-card",
+          "chars": 267,
+          "title": "你从哪儿来",
+          "t": 18.28
+        },
+        {
+          "label": "map-event-card",
+          "chars": 276,
+          "title": "山门只收三个人",
+          "t": 34.16
+        },
+        {
+          "label": "first-year",
+          "chars": 299,
+          "title": "你这辈子，想求什么",
+          "t": 37.68
+        },
+        {
+          "label": "year-card",
+          "chars": 314,
+          "title": "你要往哪边用力",
+          "t": 40.43
+        }
+      ],
+      "textWallCount": 4,
+      "gateRect": {
+        "panelTop": 146,
+        "panelBottom": 754,
+        "panelScrollTop": 0,
+        "panelScrollH": 606,
+        "panelClientH": 606,
+        "actsTop": 687,
+        "actsBottom": 731,
+        "btns": [
+          {
+            "text": "在山门前捡些东西（一年）",
+            "h": 44,
+            "top": 687,
+            "bottom": 731,
+            "inView": true,
+            "inPanel": true
+          },
+          {
+            "text": "收起（Esc）",
+            "h": 44,
+            "top": 687,
+            "bottom": 731,
+            "inView": true,
+            "inPanel": true
+          }
+        ]
+      },
+      "fixes": {
+        "prologueAge": 16,
+        "guideAgeAfterWait": 16,
+        "guidePaused": true
+      },
+      "shots": [
+        "shots/1440x900-01-title.png",
+        "shots/1440x900-02-prologue.png",
+        "shots/1440x900-03-identity.png",
+        "shots/1440x900-04-first-card.png",
+        "shots/1440x900-05-first-settle.png",
+        "shots/1440x900-06-fate-deal.png",
+        "shots/1440x900-07-fate-settled.png",
+        "shots/1440x900-08-first-run-next.png",
+        "shots/1440x900-09-spirit-panel.png",
+        "shots/1440x900-10-spirit-result.png",
+        "shots/1440x900-11-first-year-guide.png",
+        "shots/1440x900-12-first-year-guide-wait.png",
+        "shots/1440x900-13-map-event-card.png",
+        "shots/1440x900-15-first-year.png",
+        "shots/1440x900-16-year-card.png"
+      ],
+      "video": "videos/a7-first-hour-1440x900.webm",
+      "videoBytes": 4596555,
+      "known404": [
+        "/assets/cg/s01_gate.webp?v=14",
+        "/assets/video/intro-a-poster.jpg"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badResponses": [],
+      "checks": [
+        {
+          "name": "1440x900 序章期间沙漏暂停（序章结束仍 16 岁）",
+          "ok": true,
+          "detail": "age=16"
+        },
+        {
+          "name": "1440x900 首年引导期间沙漏暂停",
+          "ok": true,
+          "detail": "age=16 panel=False"
+        },
+        {
+          "name": "1440x900 标题副标说明序章（不再写「直接落第一笔」）",
+          "ok": true,
+          "detail": "新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上"
+        },
+        {
+          "name": "1440x900 测灵根结果操作区在首屏可见且 ≥44px",
+          "ok": true,
+          "detail": "{\"panelTop\": 146, \"panelBottom\": 754, \"panelScrollTop\": 0, \"panelScrollH\": 606, \"panelClientH\": 606, \"actsTop\": 687, \"actsBottom\": 731, \"btns\": [{\"text\": \"在山门前捡些东西（一年）\", \"h\": 44, \"top\": 687, \"bottom\": 731, \"inView\": true, \"inPanel\": true}, {\"text\": \"收起（Esc）\", \"h\": 44, \"top\": 687, \"bottom\": 731, \"inView\": true, \"inPanel\": true}]}"
+        },
+        {
+          "name": "1440x900 首卡为出身卡 o_pick 且 ≤30s（含序章）",
+          "ok": true,
+          "detail": "firstCard=17.36s"
+        },
+        {
+          "name": "1440x900 无横向溢出",
+          "ok": true,
+          "detail": "max=0"
+        },
+        {
+          "name": "1440x900 无 JS pageError",
+          "ok": true,
+          "detail": "0"
+        },
+        {
+          "name": "1440x900 无新增 4xx/5xx",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    "390x844": {
+      "viewport": "390x844",
+      "url": "http://127.0.0.1:56797/",
+      "yearms": 1200,
+      "marksFromColdStartSec": {
+        "titleReady": 1.39,
+        "clickNew": 1.56,
+        "firstRun": 15.49,
+        "scenesUrl": "http://127.0.0.1:56797/scenes.html?first=1&yearms=1200",
+        "firstCard": 16.03,
+        "firstSettle": 17.09,
+        "fateSettled": 20.48,
+        "spiritResult": 23.77,
+        "firstYearRollover": 30.83
+      },
+      "firsts": {
+        "firstCard": 16.03,
+        "firstSettle": 17.09,
+        "fateSettled": 20.48,
+        "spiritResult": 23.77,
+        "firstYearRollover": 30.83
+      },
+      "firstsFromClickNewSec": {
+        "firstCard": 14.47,
+        "firstSettle": 15.53,
+        "fateSettled": 18.92,
+        "spiritResult": 22.21,
+        "firstYearRollover": 29.27
+      },
+      "titleQuick": "新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上",
+      "screens": [
+        {
+          "label": "title",
+          "t": 1.39,
+          "chars": 268,
+          "title": "",
+          "age": null,
+          "overflowX": 0,
+          "root": "title-mode",
+          "text": "墟 灵墟 LINGXU · 仙途 入此墟者，各凭灵根，各结因果 继续命途 CONTINUE 新开一世 NEW LIFE 新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上 云游 后山秘境 命簿 分享卡 存档 设置 说明 制作名单 云游 · 御剑已接入主游戏 · 点此御剑入山 × 命簿 此簿尚白 · 新开一世，第一笔由你落 建议全屏 · 键鼠 / 触屏 v0.4.0 · 存档只留本机 适龄提示 12+ 健康游戏忠告 用户协议 隐私政策 第三方授权 12+ 适龄提示 健康游戏忠告 抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游"
+        },
+        {
+          "label": "prologue-early",
+          "t": 4.5,
+          "chars": 27,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "lx-prologue",
+          "text": "序 章 · 入 墟 灵墟 入此墟者 · 各凭灵根 · 各结因果 墟 跳过序章 ›"
+        },
+        {
+          "label": "identity",
+          "t": 15.51,
+          "chars": 32,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "first-run",
+          "text": "第一世 · 启航 灵墟 测灵根，择一条路。 少年 少女 名字 启航·落第一笔 细看"
+        },
+        {
+          "label": "first-card",
+          "t": 16.94,
+          "chars": 239,
+          "title": "你从哪儿来",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "出身 · 进门 十六岁 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 沙漏在底栏一格一年：读卡时它停着，选完才走。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户 3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香 4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍"
+        },
+        {
+          "label": "first-settle",
+          "t": 17.44,
+          "chars": 183,
+          "title": "你从哪儿来",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "已录 出身 · 进门 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 已录 · 十六岁 你报了山下的村名。执事写了一笔，说：「农家子弟，骨头结实。」 他没说的是，农家的孩子也最经得起饿。 寿元 +4 年 · 草药 +2 继续"
+        },
+        {
+          "label": "fate-deal",
+          "t": 18.92,
+          "chars": 64,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "fate-pick",
+          "text": "开局命格 命格 · 三选一 这一世，你打算怎么活 命 缘 福缘深厚 推荐 首世推荐 运 药 药人之体 劫 财 守财奴 细看三张 跳过也能回看 换三张 跳过 就定这个命格"
+        },
+        {
+          "label": "fate-settled",
+          "t": 20.51,
+          "chars": 80,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "fate-pick",
+          "text": "开局命格 命格 · 三选一 这一世，你打算怎么活 命 缘 福缘深厚 推荐 首世推荐 运 药 药人之体 劫 财 守财奴 你从小运气不坏。山里人也这么说。 细看三张 跳过也能回看 换三张 跳过 就定这个命格"
+        },
+        {
+          "label": "first-run-next",
+          "t": 21.12,
+          "chars": 67,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "first-run-next",
+          "text": "第 一 笔 · 已 落 你从哪儿来，已经写进命簿了。 下一步只做一件事：去宗门广场，把手按在测灵石上。 去广场 · 测灵根 测出的灵根，决定你往后能走哪条路"
+        },
+        {
+          "label": "spirit-panel",
+          "t": 23.61,
+          "chars": 120,
+          "title": "宗门广场 · 测灵根",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 · 测灵根 广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。 测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住。 你今年 16 岁。寿元八十。山上的人都以为还有很多年。 按手于石上 收起（Esc）"
+        },
+        {
+          "label": "spirit-result",
+          "t": 25.04,
+          "chars": 221,
+          "title": "宗门广场 · 测灵根",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 火 灵根显影 火天灵根 万法皆开 · 天命在身 火天灵根 天灵根 · 主 火 · 副 土 · 本命法器 离火铃 炽烈、速成，宜炼 金 12 木 4 水 9 火 87 土 37 纯度 88 体魄渡劫成功率 +10% 灵犀功德获取 +20% 炼丹火候 +6% · 渡劫成功率 +36% · 功德 ×1.2 你被分去了离火院。签上有你的名字，和一句「试修三载」。 下一步：十八岁那年立愿（结丹 / 报仇 / 护山 / 寻人）；想先备药，就往南去迷雾森林采药。 在山门前捡些东西（一年） 收起（Esc）"
+        },
+        {
+          "label": "first-year-guide",
+          "t": 25.57,
+          "chars": 59,
+          "title": "",
+          "age": 16,
+          "overflowX": 0,
+          "root": "hg-card",
+          "text": "第一世 · 第一年 × 这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。 回舆图 · 开始第一年 知道了"
+        },
+        {
+          "label": "map-event-card",
+          "t": 29.44,
+          "chars": 248,
+          "title": "山门只收三个人",
+          "age": 16,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "第一幕 · 山门之外 十六岁 山门只收三个人 执事站在山门口数名字，数到你就停了。「今年满了。」他说。你看见他身后那张纸上，第三个名字还没写。他手里的笔杆已经磨得发亮，纸角压着一块旧镇纸，山门外还有几个少年探头往里看，谁也不敢进来。镇纸缺了一角，底下压着半张发黄的旧名册，风一翻，露出前一年那三个名字，墨迹都淡了。执事把笔尖在砚沿上磕了磕，一小滴墨落在纸边。最前面那个少年的鞋底已经磨破，鞋尖在石阶上蹭了一下。他往前迈了半步，又缩回去，手一直攥着衣角。 1 跪下，求一个名字（一年） 寿元 −1 年 · 悟 +1 2 站着不动"
+        },
+        {
+          "label": "first-year",
+          "t": 32.68,
+          "chars": 271,
+          "title": "你这辈子，想求什么",
+          "age": 18,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 此生所求 · 立愿 十八岁 你这辈子，想求什么 执事把册子合上，问你：「修行不是一条路走到黑。你总得知道自己要求什么。」 山风从廊下过，吹动册页。你想起进山那天，自己说过的那句话。 案上的墨已经研好，笔尖悬着，执事没有催你，廊外的山风把册页翻过一页，又落回去。执事把笔搁在砚边，指头在册页上点了一下。廊外的脚步声远了。 命格 · 福缘深厚：这一页多出一条只有你走得通的抉择。 1 结丹 · 求一个长生 2 报仇 · 求一个了断 剑意 +1 3 护山 · 求一个守住 道行 +4 4 寻人 · 求一个重逢 悟 +1 5 顺福缘走（−1 年 · 灵石 +12 · 悟 +1） 命格 · 福缘深厚"
+        },
+        {
+          "label": "year-card",
+          "t": 34.99,
+          "chars": 286,
+          "title": "你要往哪边用力",
+          "age": 18,
+          "overflowX": 0,
+          "root": "panel-root",
+          "text": "宗门广场 修行路线 · 择路 十八岁 你要往哪边用力 教习把你叫到广场边上，没有绕弯子：「门里的功夫，总得挑一头往深里走。剑、丹、符、体，哪一样都不是白练的。你现在不挑，往后每一样都只学个皮毛。」他顿了顿，「路不是手艺。手艺是吃饭的本事，路是你拿命去换的方向。」 命格 · 福缘深厚：这一页多出一条只有你走得通的抉择。 1 剑修 · 把命交给剑 剑意 +2 · 闭关 +20% · 择定剑修 2 丹修 · 以炉火换命 闭关 +50% · 药 ×2 · 择定丹修 3 符修 · 把命押在纸上 渡劫 +2% · 符 ×1 · 择定符修 4 体修 · 把身子练成器 寿元 +2 年 · 择定体修 5 顺福缘"
+        }
+      ],
+      "textWalls": [
+        {
+          "label": "first-card",
+          "chars": 239,
+          "title": "你从哪儿来",
+          "t": 16.94
+        },
+        {
+          "label": "spirit-result",
+          "chars": 221,
+          "title": "宗门广场 · 测灵根",
+          "t": 25.04
+        },
+        {
+          "label": "map-event-card",
+          "chars": 248,
+          "title": "山门只收三个人",
+          "t": 29.44
+        },
+        {
+          "label": "first-year",
+          "chars": 271,
+          "title": "你这辈子，想求什么",
+          "t": 32.68
+        },
+        {
+          "label": "year-card",
+          "chars": 286,
+          "title": "你要往哪边用力",
+          "t": 34.99
+        }
+      ],
+      "textWallCount": 5,
+      "gateRect": {
+        "panelTop": 101,
+        "panelBottom": 743,
+        "panelScrollTop": 0,
+        "panelScrollH": 802,
+        "panelClientH": 639,
+        "actsTop": 614,
+        "actsBottom": 742,
+        "btns": [
+          {
+            "text": "在山门前捡些东西（一年）",
+            "h": 44,
+            "top": 628,
+            "bottom": 672,
+            "inView": true,
+            "inPanel": true
+          },
+          {
+            "text": "收起（Esc）",
+            "h": 44,
+            "top": 682,
+            "bottom": 726,
+            "inView": true,
+            "inPanel": true
+          }
+        ]
+      },
+      "fixes": {
+        "prologueAge": 16,
+        "guideAgeAfterWait": 16,
+        "guidePaused": true
+      },
+      "shots": [
+        "shots/390x844-01-title.png",
+        "shots/390x844-02-prologue.png",
+        "shots/390x844-03-identity.png",
+        "shots/390x844-04-first-card.png",
+        "shots/390x844-05-first-settle.png",
+        "shots/390x844-06-fate-deal.png",
+        "shots/390x844-07-fate-settled.png",
+        "shots/390x844-08-first-run-next.png",
+        "shots/390x844-09-spirit-panel.png",
+        "shots/390x844-10-spirit-result.png",
+        "shots/390x844-11-first-year-guide.png",
+        "shots/390x844-12-first-year-guide-wait.png",
+        "shots/390x844-13-map-event-card.png",
+        "shots/390x844-15-first-year.png",
+        "shots/390x844-16-year-card.png"
+      ],
+      "video": "videos/a7-first-hour-390x844.webm",
+      "videoBytes": 3465769,
+      "known404": [
+        "/assets/cg/s01_gate.webp?v=14",
+        "/assets/video/intro-a-poster.jpg"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "badResponses": [],
+      "checks": [
+        {
+          "name": "390x844 序章期间沙漏暂停（序章结束仍 16 岁）",
+          "ok": true,
+          "detail": "age=16"
+        },
+        {
+          "name": "390x844 首年引导期间沙漏暂停",
+          "ok": true,
+          "detail": "age=16 panel=False"
+        },
+        {
+          "name": "390x844 标题副标说明序章（不再写「直接落第一笔」）",
+          "ok": true,
+          "detail": "新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上"
+        },
+        {
+          "name": "390x844 测灵根结果操作区在首屏可见且 ≥44px",
+          "ok": true,
+          "detail": "{\"panelTop\": 101, \"panelBottom\": 743, \"panelScrollTop\": 0, \"panelScrollH\": 802, \"panelClientH\": 639, \"actsTop\": 614, \"actsBottom\": 742, \"btns\": [{\"text\": \"在山门前捡些东西（一年）\", \"h\": 44, \"top\": 628, \"bottom\": 672, \"inView\": true, \"inPanel\": true}, {\"text\": \"收起（Esc）\", \"h\": 44, \"top\": 682, \"bottom\": 726, \"inView\": true, \"inPanel\": true}]}"
+        },
+        {
+          "name": "390x844 首卡为出身卡 o_pick 且 ≤30s（含序章）",
+          "ok": true,
+          "detail": "firstCard=16.03s"
+        },
+        {
+          "name": "390x844 无横向溢出",
+          "ok": true,
+          "detail": "max=0"
+        },
+        {
+          "name": "390x844 无 JS pageError",
+          "ok": true,
+          "detail": "0"
+        },
+        {
+          "name": "390x844 无新增 4xx/5xx",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  },
+  "pass": 16,
+  "fail": 0
+}

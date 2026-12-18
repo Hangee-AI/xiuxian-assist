@@ -1,0 +1,26 @@
+W7-A7 · 开场/首小时独立走查 + 录屏
+基线：lingxu/integration @ b00c2f2（分支 deliver/W7-A7）
+
+交付内容（本目录）：
+  REPORT_W7-A7.md
+  baseline-before.txt
+  walkthrough-result.json      两视口冷启动走查（5 个第一次 / 文字墙 / 修复断言 / 16 PASS）
+  scan-1920-result.json        1920×1080 首小时扫描（20 镜 / 文字墙 9 屏 / 5 类惊喜首次命中）
+  logs/                        门禁日志（node --check / validate-content / test-first-hour /
+                               test-endings / test-fates / check-chain / build-all / release-check 等）
+  tools/walkthrough-a7.py      两视口走查 + 录屏脚本
+  tools/scan-first-hour-1920.py 1920 首小时扫描脚本
+
+完整证据（仓库内）：docs/review/w7/A7/
+  shots/1440x900-*.png (15)   shots/390x844-*.png (15)   shots-1920/1920-*.png (20)
+  videos/a7-first-hour-1440x900.mp4 (41.72s) / .webm
+  videos/a7-first-hour-390x844.mp4  (36.04s) / .webm
+  walkthrough-result.json / scan-1920-result.json / baseline-before.txt / logs/ / tools/
+
+代码改动（本分支 vs b00c2f2）：
+  index.html    L449          标题副标与 A1 序章行为对齐（1 行）
+  scenes.html   L389–L404     .gate-acts 样式 + ≤820 sticky 操作区 + 44px 触控
+  src/scenes.js L1097–1100/1149/1159  hour-guide dataset.mode
+                L3892–L3906   panelGate 按钮包 .gate-acts
+                L9428–L9432   loop busy 增序章/开场/首年引导暂停沙漏
+未改：src/life.js、src/fates.js、src/data_*.js、路由、存档 key、版本号。
