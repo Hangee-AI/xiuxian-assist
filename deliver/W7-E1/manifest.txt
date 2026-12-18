@@ -1,0 +1,25 @@
+W7-E1 deliver manifest
+branch: assistant/W7-E1
+baseline: 2d1fa4fec060c0daf404aae9ff39698c41dabf6d
+content commit: 0b0978aad17afca81e7eb0dd8564525cc98ed527
+evidence: docs/review/w7/E1/ (shots 60 jpg, cards.md/json, occurrence-40/300, SELFTEST.txt)
+files:
+  - cards.json
+  - cards.md
+  - data_events_ext15.js
+  - manifest.txt
+  - occurrence-300.txt
+  - occurrence-40.txt
+  - REPORT_W7-E1.md
+  - SELFTEST.txt
+  - shoot-result.json
+sha256:
+a99b2bc022410b2f571713d107b7a650ba6affaeab079e82398e9ce4b467849e  cards.json
+ffa672a381186c808de689e9c236fda04b6a05ff9223c1b9844877ccbb9ed633  cards.md
+0fb927d03109f43b68616ecb146b1ce983b1b8dffbdb312fc2db97462a39641b  data_events_ext15.js
+ac4607af7f16816f22be97e5d469b05411aacf583e98414ef46c75f4cd137455  manifest.txt
+9bb8d47157c05a547bcf79cf2ba7ebeea668ec24e5eef511f06a6ce3d0861ec6  occurrence-300.txt
+1db310da90e38551a0d74f0561d40e4ab3271b9f7b5c741a876b15d722a9eb30  occurrence-40.txt
+e0f309001baf7d84b214d80b4a5aad72778a48e5c54e6c55f084b93bc5b66f34  REPORT_W7-E1.md
+c45c1980f7f47436821e079a2f04ba7e1b17b36ff3ea4e0edeb921d16aa4d25e  SELFTEST.txt
+d2137efc8318267e42e5202107484ac9d8e3fbe89dc1c3d2778a936fe0f6099a  shoot-result.json
