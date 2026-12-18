@@ -172,4 +172,12 @@ PASS 离线直进剑狱 /dungeon.html?from=index · title=秘境 · 剑狱 faile
 
 - 分支：`deliver/W6-01F`（基于 `origin/main` `df151f0`）
 - 修改文件：`sw.js`、`package.json`（新增 `test:sw-nav`）；新增 `scripts/test-sw-nav.mjs`、`docs/handoff/REPORT_W6-01F.md`、`docs/review/w6/W6-01F/*`（截图 / JSON 证据）。未改 `src/`、`index.html`、`scenes.html`、`vite.config.js`、`scripts/publish.sh`、`scripts/release-check.mjs`。
-- 推送状态：待推送（下述记录将在 push 后回填）。
+- 交付 commit（修复 + 用例 + 报告 + 截图/证据）：`449dc1def77d321c8424712c1b56c7d657944133`
+- 推送结果：**成功**（`deliver/W6-01F -> deliver/W6-01F`，exit 0；未推 `main` / 线上）。`git ls-remote origin refs/heads/deliver/W6-01F` 原始输出：
+
+```text
+449dc1def77d321c8424712c1b56c7d657944133	refs/heads/deliver/W6-01F
+```
+
+- token 仅通过临时 `GIT_ASKPASS`（按 Username / Password 分别返回，token 只放在进程环境变量里）使用，未写入仓库、报告、`.git/config` 或日志，用后已删除；remote URL 保持无 token。
+- 上表为「修复 + 用例 + 报告 + 截图/证据」提交 `449dc1d` 的远端核对；之后仅回填本节交付记录（docs 提交），源码、用例与证据内容不变。
