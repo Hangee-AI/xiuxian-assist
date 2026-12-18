@@ -1,0 +1,435 @@
+{
+  "task": "W7-F7",
+  "title": "灵墟 1.0 发布物料包与发布清单 / 干净目录演练",
+  "date": "2026-12-19",
+  "baseline": "lingxu/integration@d769fbb3aaf542aa1b3ac48c3cc04084aa4cb382",
+  "dispatch": {
+    "main_commit": "b348172",
+    "origin_main_observed": "60b7e3a",
+    "files": [
+      "docs/handoff/DISPATCH_W7_BRILLIANT.md",
+      "docs/handoff/RULINGS_2026-12-18.md"
+    ]
+  },
+  "branch": "deliver/W7-F7",
+  "status": "rehearsal_exit_0_not_release_approved",
+  "numbers": {
+    "temporary": true,
+    "note": "等 lead 正式发文确认",
+    "events": 717,
+    "chinese_chars": 346716,
+    "minds": 265,
+    "people": 44,
+    "people_roster": 27,
+    "npcs": 11,
+    "opening_cards": 42,
+    "echo_chains": 46,
+    "codex_total": 244,
+    "codex_unique": 190,
+    "real_playtest": "0/5 BLOCKED",
+    "endings_280lives": "11/12 (out 0; out targeted test PASS)",
+    "endings_requirement_1_0": "12/12",
+    "metrics_gate_hard_failures": 4,
+    "metrics_gate_rare_mean_300_pct": 24.6,
+    "metrics_gate_source": "deliver/W7-G2@9f5263970839 (unmerged) + G2 audit values"
+  },
+  "versions": {
+    "package_json_baseline": "0.4.0",
+    "origin_main_package_json": "1.0.0-rc.1",
+    "online_title_observed_by_F1_F5": "v0.4.0",
+    "lead_notes_record": "v1.0.0-rc.1",
+    "status": "inconsistent, pending lead unification"
+  },
+  "ai_disclosure": [
+    "本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。",
+    "文本：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。",
+    "图像：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。",
+    "音频：背景音乐与部分环境音为 AI / 程序化生成或素材处理；开场旁白为语音合成（TTS），不含真人配音，也不含对真人声音的克隆。",
+    "视频：开场动画为 AI 生成视频，经剪辑与画幅处理。",
+    "3D：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。",
+    "以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。"
+  ],
+  "age": {
+    "badge": "12+",
+    "min": 12,
+    "summary": "本作含打斗、生死与旧伤情节，建议 12 周岁以上玩家游玩。",
+    "notes": [
+      "类型：单机、离线的中文修仙叙事游戏；无联机、无内购、无广告。",
+      "内容：剧情涉及打斗、生死、旧伤与人情债务等虚构情节。",
+      "建议：未成年人请在监护人陪同下游玩，合理安排时间。"
+    ],
+    "health": [
+      "抵制不良游戏，拒绝盗版游戏。",
+      "注意自我保护，谨防受骗上当。",
+      "适度游戏益脑，沉迷游戏伤身。",
+      "合理安排时间，享受健康生活。"
+    ]
+  },
+  "privacy": {
+    "source": "src/legal-config.js privacy",
+    "summary": "不收集、不上传个人信息；无账号/登录/支付/广告/统计 SDK/遥测；localStorage 仅本机 lingxu.* 键，sessionStorage 临时状态；可导出/清空；无网络上传。"
+  },
+  "contacts": {
+    "operator_name": "TODO(用户填写)",
+    "publisher": "TODO(用户填写)",
+    "icp": "TODO(用户填写)",
+    "approval": "TODO(用户填写)",
+    "contact_email": "TODO(用户填写)",
+    "address": "TODO(用户填写)",
+    "effective_date": "TODO(用户填写)",
+    "maker": "灵墟项目组",
+    "internal_roles": [
+      "R-LEAD",
+      "R-BUILD",
+      "R-LEGAL",
+      "R-CS"
+    ],
+    "status": "public contact fields unset; do not fabricate"
+  },
+  "tags": [
+    "叙事",
+    "剧情丰富",
+    "选择导向",
+    "多结局",
+    "修仙",
+    "角色扮演",
+    "文字冒险",
+    "时间管理",
+    "资源管理",
+    "独立",
+    "单人",
+    "水墨",
+    "风格化",
+    "氛围",
+    "重玩价值",
+    "角色培养",
+    "哲理",
+    "国产",
+    "情感",
+    "卡牌战斗"
+  ],
+  "channels": {
+    "web": {
+      "url": "https://xiuxian1-a10.pages.dev/",
+      "publish_repo": "Hangee-AI/xiuxian-little-game-",
+      "command": "bash scripts/publish.sh \"<msg>\"",
+      "status": "live 1.0-rc per LEAD_NOTES; rehearsal used local bare only"
+    },
+    "offline_playtest": {
+      "artifact": "deliver/W7-F5/lingxu-1.0-rc-playable.zip",
+      "bytes": 57156216,
+      "sha256": "96afb3ea0dee1daaea73ef91d712f2f9e2b41ff9bdaa9396f834fb9975a60d57",
+      "status": "ready on branch; not publicly hosted"
+    },
+    "steam": {
+      "status": "not listed; no date/price/publisher; G-04 AI disclosure receipt BLOCKED"
+    },
+    "desktop": {
+      "status": "scripts/build-desktop.mjs present; not built/accepted in this card"
+    }
+  },
+  "artifacts": {
+    "checklist": {
+      "path": "docs/packaging/W7-release-checklist.md",
+      "bytes": 28515,
+      "sha256": "91a23384860ba29702f09f243338cd869a438f6bca727534f63a4d3ad1b3a705"
+    },
+    "dist": {
+      "files": 674,
+      "bytes": 60537079,
+      "entry_js": "assets/index-CKKHFe_A.js",
+      "entry_css": "assets/index-C8bpnKBU.css",
+      "key_hashes": {
+        "index.html": {
+          "dist_bytes": 32834,
+          "dist_sha256": "d1df53190c47479354feb22f4b0397650c89821ca2d4ee583e14add4fb87cbc8",
+          "published_sha256": "d1df53190c47479354feb22f4b0397650c89821ca2d4ee583e14add4fb87cbc8",
+          "match": true
+        },
+        "scenes.js": {
+          "dist_bytes": 2851294,
+          "dist_sha256": "e970dbf795fe301483415bbe8ee40f92e821ac416ddc19b37b1e5ba67d3ac057",
+          "published_sha256": "e970dbf795fe301483415bbe8ee40f92e821ac416ddc19b37b1e5ba67d3ac057",
+          "match": true
+        },
+        "scenes.html": {
+          "dist_bytes": 312591,
+          "dist_sha256": "5815f3866ec2c910ab8dabe11f7e2a655a7745999b6b12c58496479f96a9b2d9",
+          "published_sha256": "5815f3866ec2c910ab8dabe11f7e2a655a7745999b6b12c58496479f96a9b2d9",
+          "match": true
+        },
+        "pano.js": {
+          "dist_bytes": 2399547,
+          "dist_sha256": "60ea11437097fced848a7b847bbec95d5d9d419b95d2541a16cddd53c0187ddb",
+          "published_sha256": "60ea11437097fced848a7b847bbec95d5d9d419b95d2541a16cddd53c0187ddb",
+          "match": true
+        },
+        "panorama.html": {
+          "dist_bytes": 50267,
+          "dist_sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
+          "published_sha256": "45dc2c0af529e3932330494f358f5bdb98867d9a6b69d170e3d5204b4d1e0b2d",
+          "match": true
+        },
+        "shijing.js": {
+          "dist_bytes": 2400948,
+          "dist_sha256": "2abcf42d3bbc58685b2513e01ce279d6e8464034eee29ff0365c29e147de95a8",
+          "published_sha256": "2abcf42d3bbc58685b2513e01ce279d6e8464034eee29ff0365c29e147de95a8",
+          "match": true
+        },
+        "shijing.html": {
+          "dist_bytes": 53235,
+          "dist_sha256": "b6c883f69c58fecf9fc74226e5341451d6a4ac7a629b4e450e8a5f7682e6d0c8",
+          "published_sha256": "b6c883f69c58fecf9fc74226e5341451d6a4ac7a629b4e450e8a5f7682e6d0c8",
+          "match": true
+        },
+        "yujian.js": {
+          "dist_bytes": 664094,
+          "dist_sha256": "8ee8d485a346dbe9c9113169623285e40304100c1a208943a83008a8a2ef420a",
+          "published_sha256": "8ee8d485a346dbe9c9113169623285e40304100c1a208943a83008a8a2ef420a",
+          "match": true
+        },
+        "yujian.html": {
+          "dist_bytes": 27533,
+          "dist_sha256": "3fb9e6bbbaf49c0b9bdcc5f7b594f276ffd62f76e96d4584a6002b097535bb09",
+          "published_sha256": "3fb9e6bbbaf49c0b9bdcc5f7b594f276ffd62f76e96d4584a6002b097535bb09",
+          "match": true
+        },
+        "petal2d.js": {
+          "dist_bytes": 75236,
+          "dist_sha256": "64c6b69528b213ac97a7434cfdb2dfcf22e878db4ccb32953b998811ca17ab02",
+          "published_sha256": "64c6b69528b213ac97a7434cfdb2dfcf22e878db4ccb32953b998811ca17ab02",
+          "match": true
+        },
+        "dungeon.html": {
+          "dist_bytes": 1472953,
+          "dist_sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
+          "published_sha256": "edcdde7c01a497b32a3bb00d86a5119431eecfdd9ae31432276e7e4ec3960555",
+          "match": true
+        },
+        "sw.js": {
+          "dist_bytes": 7493,
+          "dist_sha256": "d65b6693ff5dcb1dbe3417e5a1a978260976d790b4668ddf00cb35f292828e76",
+          "published_sha256": "d65b6693ff5dcb1dbe3417e5a1a978260976d790b4668ddf00cb35f292828e76",
+          "match": true
+        },
+        "pfx-lite.js": {
+          "dist_bytes": 1143335,
+          "dist_sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2",
+          "published_sha256": "31532b22225199aa779b047ccba173fe53be1c9ca690e80e0cb7ca90b732cde2",
+          "match": true
+        },
+        "assets/index-CKKHFe_A.js": {
+          "dist_bytes": 94067,
+          "dist_sha256": "b18a565ce19fb03285affc6a028e79923767d6b18251da69338f15ecf3ecb82a"
+        },
+        "assets/index-C8bpnKBU.css": {
+          "dist_bytes": 52789,
+          "dist_sha256": "b3462cdf289579f366246fc039645513401b1ceb3ee58b9fd3b22def355feeeb"
+        },
+        "assets/gate-lite-CvrmtZB1.webp": {
+          "dist_bytes": 163728,
+          "dist_sha256": "0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c"
+        }
+      }
+    },
+    "publish_rehearsal": {
+      "commit": "ba9a590d14d4503f0db5f84abb44656e9e119514",
+      "files": 236,
+      "bytes": 42514867,
+      "forbidden_audio_all_absent": true,
+      "endings_count": 8,
+      "keep_files": [
+        "assets/voice/intro-amb.mp3",
+        "assets/voice/sfx/chest_open.mp3"
+      ]
+    }
+  },
+  "references": {
+    "W7-F1": {
+      "branch": "deliver/W7-F1",
+      "tip": "80fa0d3f798b",
+      "files": {
+        "deliver/W7-F1/lingxu-trailer-60s-1920x1080.mp4": {
+          "bytes": 27368473,
+          "sha256": "22422efd171e28e1e4417265942c17e0270f5e87c2de10b95861522f162871b0"
+        },
+        "deliver/W7-F1/lingxu-trailer-60s-1080x1920.mp4": {
+          "bytes": 24119890,
+          "sha256": "2138f1edfe7d05aa3d9356db5fbb7a79738c7ba2bd642308ad7ee55b6db7401a"
+        },
+        "deliver/W7-F1/lingxu-trailer-60s.zh.srt": {
+          "sha256": "99195d9ae092749790a941a4725ad63829437ae1e1e5ccfa97c454128782174e"
+        },
+        "deliver/W7-F1/lingxu-trailer-60s.en.srt": {
+          "sha256": "c3ecfe84a6cc736ca1e85897402dd88775abfa9d1350743bcfb6f9854ee93063"
+        },
+        "deliver/W7-F1/cover-1920x1080.jpg": {
+          "sha256": "432d021bed934e58ad60fc48ef2225d698fc554d532606b9969559824e39dbf4"
+        },
+        "deliver/W7-F1/cover-1080x1920.jpg": {
+          "sha256": "67a5882c1f5cd45fb4c888393c322ba184411e4b51b8fa5d64cc1e122bbe4385"
+        }
+      }
+    },
+    "W7-F2": {
+      "branch": "deliver/W7-F2",
+      "tip": "b84b42ab0def",
+      "files": {
+        "deliver/W7-F2/store-page-2.0.md": {
+          "bytes": 20382,
+          "sha256": "4a2e01718020d79b602846f4fb472c05164af2fe52ffdc34e31479a15183bdb6"
+        },
+        "docs/packaging/P-27-store-page-2.0.md": {
+          "bytes": 20382,
+          "sha256": "4a2e01718020d79b602846f4fb472c05164af2fe52ffdc34e31479a15183bdb6"
+        }
+      }
+    },
+    "W7-F3": {
+      "branch": "deliver/W7-F3",
+      "tip": "8d83b4d5c4c9",
+      "files": {
+        "deliver/W7-F3/landing.html": {
+          "bytes": 43152,
+          "sha256": "08732ad2b1f6901b25e9681ea33dc5709aa7b422c656a5a8f92922e9eb975966"
+        },
+        "deliver/W7-F3/media/landing-loop-1080p.mp4": {
+          "bytes": 1963410,
+          "sha256": "c008490320a69778b711aaff32802c36b4de6a16640c5e1f546561c5fa1da94f"
+        }
+      }
+    },
+    "W7-F4": {
+      "branch": "deliver/W7-F4",
+      "tip": "475f8a6795c9",
+      "merged_in_baseline": true,
+      "files": {
+        "docs/review/w7/F4/cards/sample-01-stele-1080x1350.png": {
+          "bytes": 1561775,
+          "sha256": "583b9676d3e8d0236adfd7f05e0ce4ca7b32b5cf93fc9f2dabc97fe14e1b4ab0"
+        }
+      }
+    },
+    "W7-F5": {
+      "branch": "deliver/W7-F5",
+      "tip": "d6a8d7ef292b",
+      "files": {
+        "deliver/W7-F5/lingxu-1.0-rc-playable.zip": {
+          "bytes": 57156216,
+          "sha256": "96afb3ea0dee1daaea73ef91d712f2f9e2b41ff9bdaa9396f834fb9975a60d57"
+        },
+        "docs/packaging/P-21-playtest-kit.md": {
+          "bytes": 13666,
+          "sha256": "72096f79490bd342021d6bf01eafba691ab8ff3917292e791e6e842bd070b242"
+        }
+      }
+    },
+    "W7-G2": {
+      "branch": "deliver/W7-G2",
+      "tip": "9f5263970839",
+      "merged_in_baseline": false,
+      "note": "release-check 52 assertions: 47 PASS / 5 FAIL; metrics:gate 20/24 hard pass (4 fail)"
+    }
+  },
+  "l02": {
+    "source_ledger": "docs/packaging/L-02-rights-ledger.json",
+    "source_entries": 651,
+    "consistency_percent": "100.00%",
+    "clearance": {
+      "CLEAR": 563,
+      "BLOCKED": 88,
+      "REMOVED": 0
+    },
+    "blocked_by_group": {
+      "w7_b1": 12,
+      "w7_b2": 60,
+      "w7_b3": 16
+    },
+    "verify_exit": 0,
+    "strict_exit": 1,
+    "compliance_pass": false,
+    "open_blockers": [
+      "G-04",
+      "G-06",
+      "G-08"
+    ],
+    "publish_tree_snapshot": {
+      "commit": "efbdd46a7f1e293e99862fe0fa92d02efb710552",
+      "files": 751,
+      "CLEAR": 504,
+      "BLOCKED": 247,
+      "stale": true
+    },
+    "publish_tree_rehearsal": {
+      "commit": "ba9a590d14d4503f0db5f84abb44656e9e119514",
+      "files": 236,
+      "forbidden_audio_found": 0,
+      "needs_regeneration": true
+    }
+  },
+  "blocks": [
+    {
+      "id": "B1",
+      "severity": "blocker",
+      "text": "88 BLOCKED assets (w7_b1 12 / w7_b2 60 / w7_b3 16) + G-04/G-06/G-08 strict compliance blocked"
+    },
+    {
+      "id": "B2",
+      "severity": "blocker",
+      "text": "真人试玩 0/5 (BLOCKED)"
+    },
+    {
+      "id": "B3",
+      "severity": "blocker",
+      "text": "lead 尚未正式发文确认数字口径；F2/F3/F5 与旧文档字数口径待统一"
+    },
+    {
+      "id": "B4",
+      "severity": "blocker",
+      "text": "metrics:gate 4 hard failures (events/words targets, rare 24.6%<30%, 280-lives endings 11/12)"
+    },
+    {
+      "id": "B5",
+      "severity": "blocker",
+      "text": "W7-G2 release-check 47 PASS / 5 FAIL pending branch merges (F1/F2/B8/E2 etc.)"
+    },
+    {
+      "id": "B6",
+      "severity": "blocker",
+      "text": "version mismatch 0.4.0 vs 1.0.0-rc.1 vs online v0.4.0"
+    },
+    {
+      "id": "B7",
+      "severity": "blocker",
+      "text": "legal-config operator/contact/ICP/approval/address/effectiveDate all TODO(用户填写)"
+    },
+    {
+      "id": "B8",
+      "severity": "blocker",
+      "text": "L-02 publish-tree ledger stale (efbdd46) and clearance/reencode rules need lead/G5 rebuild"
+    }
+  ],
+  "evidence": {
+    "dir": "docs/review/w7/F7/",
+    "files": [
+      "build-all.log",
+      "release-check.log",
+      "publish.log",
+      "rehearsal-summary.json",
+      "verify-rights-ledger.json",
+      "verify-rights-ledger-strict.json",
+      "verify-rights-ledger-publish-tree.json",
+      "l02-audit-summary.json",
+      "l02-consistency.md",
+      "rehearsal-commands.txt"
+    ]
+  },
+  "rehearsal": {
+    "command": "bash deliver/W7-F7/rehearsal.sh --out docs/review/w7/F7",
+    "build_all_exit": 0,
+    "release_check_exit": 0,
+    "publish_exit": 0,
+    "release_check_summary": "38 PASS / 0 FAIL (baseline pre-W7-G2 gate)",
+    "note": "local bare repo via temporary GIT_CONFIG_GLOBAL URL rewrite; no real remote push/deploy; dummy token only"
+  }
+}
