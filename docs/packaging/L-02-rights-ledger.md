@@ -2,7 +2,8 @@
 
 > 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 130 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> **W7-C3 更新（2026-12-18）**：新增 24 条项目原创程序化关键音效 `public/assets/voice/sfx/sfx-*.ogg`（5,669–16,536 B，0.50–2.45 s，Ogg Vorbis q4 / 44.1 kHz / 单声道，实测 −16.1 ~ −15.9 LUFS、真峰 ≤ −1.3 dBTP、削波 0，`clearance=CLEAR`，无第三方采样/曲库/AI 素材）；包内素材 **154 文件 / 36,483,750 B**，`verify-rights-ledger` 一致率 100%。生成/实测/映射见 §16、`docs/review/w7/C3/`、`docs/handoff/REPORT_W7-C3.md`。
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 154 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
@@ -10,8 +11,8 @@
 
 ## 0. 一句话结论与一致率
 
-- **仓库包内运行素材 = `public/assets/**`，共 130 个文件 / 36,239,399 B**；台账逐项 130 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；130 条 `clearance=CLEAR`，4 条 Purple Planet `record_only` 为 `REMOVED`。
-- **一致率：100.00%**（`matched=130`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
+- **仓库包内运行素材 = `public/assets/**`，共 154 个文件 / 36,483,750 B**（W6-15 基线 130 / 36,239,399 B + W7-C3 关键音效 24 个 / 244,351 B）；台账逐项 154 条，**缺失 0、多余 0、sha256 不符 0、字节不符 0、字段缺失 0**；154 条 `clearance=CLEAR`，4 条 Purple Planet `record_only` 为 `REMOVED`。
+- **一致率：100.00%**（`matched=154`；`missing=0`、`extra=0`、`hash_mismatch=0`、`size_mismatch=0`、`duplicate=0`）。
 - **仓库 `public/assets/voice/bgm/` BGM 文件 = 0**；4 首 Purple Planet 曲目仅留台账记录（`record_only`），`src/bgm.js` 保持 `startSynth()` 合成古琴回退。**但发布树 `efbdd46` 与线上存在 8 首遗留 BGM（11,663,817 B = 11.12 MiB）**，与本节口径冲突，已列为 **P0**，详见 §12。
 - **发布树逐文件对账（W6-15）**：发布树 `efbdd46` 共 751 文件（`assets/**` 733 + 根代码/配置 18），逐文件状态 100% 入账：**CLEAR 504 / BLOCKED 247**（含 11 个 P0 音频文件）；与发布树实际字节/sha256 一致率 **100.00%**。基线 130 文件在发布树：85 逐字节一致、18 经 `slim-release.py` 重编码、27 未同步（15 源 PNG 设计排除、4 未用贴图、8 张 H-04X 结局 CG 因 `publish.sh` 白名单遗漏，已补脚本待 lead 重建发布）。
 - **保留在包内且有据**：Noto Serif SC 子集 + OFL 全文（2 文件）、4 张 CC0 贴图、1 条 CC0 开箱音效、H-03 场景/主视觉 15 张（含 PNG/JPG 30 + 响应式 60 + 派生 `gate-lite.webp` 1）、H-04C 立绘/图标 8 套（24 文件）、H-04X 结局 CG 8 张。
@@ -26,13 +27,14 @@
 |---|---:|---:|---|
 | 字体（woff2 + OFL 文本） | 2 | 1,502,314 | `public/assets/fonts/**` |
 | CC0 贴图 | 4 | 378,334 | `public/assets/textures/**` |
-| CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/**` |
+| CC0 开箱音效 | 1 | 31,077 | `public/assets/voice/sfx/chest_open.mp3` |
+| W7-C3 关键音效（项目原创程序化合成） | 24 | 244,351 | `public/assets/voice/sfx/sfx-*.ogg` |
 | H-03 场景/主视觉（15 PNG + 15 JPG） | 30 | 27,174,551 | `public/assets/scenes/*-v3.{png,jpg}`、`keyart-v3-{a,b,c}.{png,jpg}` |
 | H-03 响应式派生 | 60 | 3,688,132 | `public/assets/scenes/resp/**` |
 | H-03 派生 `gate-lite.webp` | 1 | 163,728 | `public/assets/scenes/gate-lite.webp` |
 | H-04C 头像/图标（8 套 × 3 档） | 24 | 754,034 | `public/assets/npc/h04r/**` |
 | H-04X 结局 CG（4 族 × 横/竖） | 8 | 2,547,229 | `public/assets/endings/**` |
-| **包内合计** | **130** | **36,239,399** | `public/assets/**` |
+| **包内合计** | **154** | **36,483,750** | `public/assets/**` |
 
 > 不在 130 计数内：`assets/scenes/gate-lite.webp`（构建源镜像，与 `public` 同名同 sha256 `0be091375e4ad99a1937aeae17cb32de178b663be564cc8e4fc9ccf6d5ddf57c`）、`assets/CREDITS.md`（署名元数据）、`docs/art/gen/**`（生成过程/中间层，不随包）、`deliver/H-03/candidates/**`（候选未入库）。`P-04`/`A-21` 历史台账描述的全量工作区素材（CG/pano/旧立绘/视频/TTS/GLB 等）不在当前轻量 clone，不纳入本包一致率（见 §5 与 §6）。
 
@@ -387,4 +389,62 @@ curl -sS -o /dev/null -w 'THIRD_PARTY %{http_code} %{content_type} %{size_downlo
 # 5) SDXL 红线扫描（仓库/发布树应为 0 命中）
 grep -rniE "sdxl|compare-sdxl" public assets 2>/dev/null | wc -l
 grep -rniE "sdxl|compare-sdxl" /tmp/publish-tree --exclude-dir=.git | wc -l
+```
+
+---
+
+## 16. W7-C3 关键音效 24 条（项目原创程序化合成）
+
+- **范围**：24 条独立音效文件，落 `public/assets/voice/sfx/sfx-*.ogg`（与既有 CC0 `chest_open.mp3` 并存；`src/audio.js` 的 `FILE_SFX` 按 key 映射，文件缺失/解码失败自动回退 `SOUND` 既有合成配方）。
+- **来源 / 原创边界**：全部为项目自研程序化合成（`scripts/make-sfx-w7c3.py`，Python 3 + numpy，固定随机种子；无任何外部采样、录音、曲库或 AI 音乐素材）。音色语汇与 W7-C1《入墟》/ W7-C2 四首场景 BGM 一致：D 宫五声（D E F# A B）、木/石/铜质感、正弦+三角+滤波噪声，不用方波/锯齿。
+- **格式 / 响度**：Ogg Vorbis q4 / 44.1 kHz / 单声道；目标 −16 LUFS（EBU R128 integrated），实测 **−16.1 ~ −15.9 LUFS**；真峰 **−5.6 ~ −1.3 dBTP**；削波样本 **0**；大小 **5,669–16,536 B**（均 ≤ 60 KB/条）；合计 **244,351 B**。
+- **授权**：项目原创（著作权归项目方，随游戏发行）；`clearance=CLEAR`；不要求第三方署名。构建期工具 Python 3（PSF-2.0）、numpy（BSD-3-Clause）、ffmpeg（LGPL-2.1+）、libvorbis（BSD-3-Clause）均不随游戏运行时分发；条款链接见 `docs/review/w7/C3/LICENSE.md`。
+- **证据**：`docs/review/w7/C3/measure.json`（逐条时长/采样峰值/真峰/LUFS/削波/大小/sha256/checks）、`ebur128.txt`、`audio/`（逐字节副本）、`waveforms/`、`generation.json`、`verify-rights-ledger.json`、`LICENSE.md`、`README.md`、`live/`（浏览器实测截图与 0 console error 记录）。
+
+### 16.1 逐条清单
+
+| # | key | 文件 | 用途/触发点 | 时长 | 响度 | 真峰 | 削波 | 字节 | sha256 前 16 |
+|---:|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单轻点（`click`） | 0.50 s | -16.0 LUFS | -2.1 dBTP | 0 | 6,645 | `5c94d6e7682a3f04` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 翻牌/事件卡落入（`card_in`） | 0.58 s | -16.0 LUFS | -3.1 dBTP | 0 | 7,229 | `f7421698c46e1237` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`） | 0.62 s | -16.0 LUFS | -1.5 dBTP | 0 | 8,564 | `05c010ad14565e12` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/抄录命簿（`brush_write`） | 0.70 s | -16.1 LUFS | -2.8 dBTP | 0 | 8,436 | `950bd5906fb93cc9` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡（`seal`） | 0.72 s | -16.0 LUFS | -1.9 dBTP | 0 | 6,113 | `3baa66e852e37b60` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`） | 1.02 s | -16.0 LUFS | -2.7 dBTP | 0 | 9,023 | `97dffadfd2705335` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡（`echo`） | 1.65 s | -15.9 LUFS | -5.6 dBTP | 0 | 11,678 | `79e95eccf5ab9293` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境成（`break_ok`） | 1.42 s | -16.0 LUFS | -3.8 dBTP | 0 | 14,395 | `7979d37420bd00e8` |
+| 9 | `break_fail` | `sfx-break-fail.ogg` | 破境败（`break_fail`） | 1.25 s | -16.0 LUFS | -2.5 dBTP | 0 | 8,383 | `b17799965f9dc3f1` |
+| 10 | `trib_thunder` | `sfx-thunder.ogg` | 雷劫/渡劫落雷（`trib_thunder`） | 1.85 s | -16.1 LUFS | -2.2 dBTP | 0 | 11,998 | `071d8ccd3b3e25ff` |
+| 11 | `sword_ring` | `sfx-sword-ring.ogg` | 剑鸣/剑冢拔剑（`sword_ring`） | 1.25 s | -16.1 LUFS | -4.2 dBTP | 0 | 13,136 | `b1b27e4d16a19a8d` |
+| 12 | `yj_nine` | `sfx-yj-nine.ogg` | 云游技能 1 九剑 | 0.74 s | -16.1 LUFS | -2.2 dBTP | 0 | 7,856 | `0f7577e5ba07e83c` |
+| 13 | `yj_slash` | `sfx-yj-slash.ogg` | 云游技能 2 斩空诀 | 0.84 s | -16.0 LUFS | -1.3 dBTP | 0 | 9,031 | `6e0c1b67d2ab0b0f` |
+| 14 | `yj_rain` | `sfx-yj-rain.ogg` | 云游技能 3 七十二剑 | 1.45 s | -16.1 LUFS | -4.1 dBTP | 0 | 16,304 | `8b802e29cdf065bb` |
+| 15 | `yj_seal` | `sfx-yj-seal.ogg` | 云游技能 4 翻天印 | 1.52 s | -16.0 LUFS | -3.5 dBTP | 0 | 12,221 | `0312acaa614071f9` |
+| 16 | `yj_allsword` | `sfx-yj-allsword.ogg` | 云游技能 5 万剑归一 | 2.05 s | -16.0 LUFS | -3.2 dBTP | 0 | 16,536 | `0766758c53f23298` |
+| 17 | `yj_break` | `sfx-yj-break.ogg` | 破坏/可破坏物与巨构（`breakObj`） | 0.92 s | -16.1 LUFS | -1.7 dBTP | 0 | 9,066 | `b2e7c4b27655357d` |
+| 18 | `yj_pickup` | `sfx-yj-pickup.ogg` | 拾取/收集见闻光点（`pickup`） | 0.82 s | -16.0 LUFS | -4.7 dBTP | 0 | 8,701 | `ad14ea001913e8c6` |
+| 19 | `yj_insight` | `sfx-yj-insight.ogg` | 见闻录展开（`insight`） | 1.12 s | -16.0 LUFS | -5.2 dBTP | 0 | 11,190 | `82f17e00aa265ea4` |
+| 20 | `ending_bell` | `sfx-ending-bell.ogg` | 结局钟/大限与离山（`ending_bell`） | 2.45 s | -16.1 LUFS | -3.9 dBTP | 0 | 12,299 | `7e7c5b26dd88b1c8` |
+| 21 | `talk_tick` | `sfx-talk-tick.ogg` | 人物说话「嗒」/闲聊（`talk_tick`） | 0.50 s | -16.1 LUFS | -1.7 dBTP | 0 | 5,669 | `bb26dddb6e1656cf` |
+| 22 | `alchemy_done` | `sfx-alchemy-done.ogg` | 成丹/制符成功（`alchemy_done`） | 1.15 s | -15.9 LUFS | -5.2 dBTP | 0 | 11,785 | `83cdf7c7ea3aa335` |
+| 23 | `fail` | `sfx-fail.ogg` | 失败/通用负向结算（`bad`） | 0.95 s | -16.1 LUFS | -2.6 dBTP | 0 | 7,282 | `9ca5d34a058b916f` |
+| 24 | `codex_open` | `sfx-codex-open.ogg` | 图鉴/百册开启（`codex_open`） | 1.02 s | -16.0 LUFS | -4.8 dBTP | 0 | 10,811 | `9575cdfd23bfd4a6` |
+
+> 完整 sha256、采样峰值、RMS、ffprobe 字段见 `docs/review/w7/C3/measure.json`（24/24 `ok=true`）。上表 sha256 为前 16 位，完整 64 位以 JSON 为准。
+
+### 16.2 复跑命令
+
+```bash
+# 1) 生成 24 条音效（固定种子；覆盖 public/assets/voice/sfx/sfx-*.ogg）
+python3 scripts/make-sfx-w7c3.py
+
+# 2) 实测并刷新证据（measure.json / ebur128.txt / audio/ / waveforms/）
+python3 scripts/measure-sfx-w7c3.py
+
+# 3) 台账校验（应为 exit 0；154/154；一致率 100.00%）
+node scripts/verify-rights-ledger.mjs > docs/review/w7/C3/verify-rights-ledger.json
+
+# 4) 语法检查
+node --check src/audio.js && node --check src/scenes.js \
+  && node --check src/yujian/fx.js && node --check src/yujian/main.js
 ```

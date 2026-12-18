@@ -1,3 +1,6 @@
+/* W7-C3（2026-12-18）：新增 24 条文件型关键音效映射（FILE_SFX，统一 −16 LUFS），
+ * 预载/解码失败/未加载完自动回退既有 SOUND 合成配方；新增 brush_write / ledger_settle /
+ * echo / sword_ring / ending_bell / talk_tick / codex_open 回退配方与 __lxAudioDebug 诊断口。 */
 /* 灵墟 · 音效（WebAudio 合成，不依赖素材文件）
  * ------------------------------------------------------------
  * 全项目唯一的 WebAudio 音效合成器：主界面、斗法、后山、山门全景页
@@ -84,6 +87,7 @@ function ensure() {
     sfxAnalyser.connect(bus.sfx);
     noiseBuf = makeNoise(ctx);
     revBus = makeReverb(ctx);
+    preloadFileSfx();
     return true;
   } catch {
     ctx = null;
@@ -171,13 +175,14 @@ const rand = () => 0.96 + Math.random() * 0.08;
  * “一条”指一次 sfx() 调用，不是单个振荡器：good 这种双音仍算一条。 */
 const GROUP_LIMIT = 3;
 const GROUP_OF = {
-  click: 'click', open: 'click', close: 'click', card_pick: 'click',
-  page: 'flip', archive: 'flip', thread: 'flip', seal: 'flip', card_in: 'flip',
+  click: 'click', open: 'click', close: 'click', card_pick: 'click', talk_tick: 'click',
+  page: 'flip', archive: 'flip', thread: 'flip', seal: 'flip', card_in: 'flip', codex_open: 'flip',
   good: 'settle', bad: 'settle', coin: 'settle', wound: 'settle',
   ascend: 'settle', omen: 'settle', bell: 'settle', fog: 'settle', thunder: 'settle',
   victory: 'settle', defeat: 'settle', alchemy_boom: 'settle', alchemy_done: 'settle',
   fu_done: 'settle', break_ok: 'settle', break_fail: 'settle', trib_thunder: 'settle',
-  chest: 'settle',
+  chest: 'settle', brush_write: 'settle', ledger_settle: 'settle', echo: 'settle',
+  sword_ring: 'settle', ending_bell: 'settle',
 };
 const live = { click: [], flip: [], settle: [] };
 const peak = { click: 0, flip: 0, settle: 0 };
@@ -224,6 +229,11 @@ export function audioDebug() {
     live: { click: live.click.length, flip: live.flip.length, settle: live.settle.length },
     peak: { ...peak },
     dropped: { ...dropped },
+    files: {
+      loaded: fileBuffers.size,
+      loading: fileLoading.size,
+      failed: [...fileFailed],
+    },
     last: recent.slice(-10),
   };
 }
@@ -552,6 +562,47 @@ const SOUND = {
     tone(150, 4.2, 'sine', v * 0.048, 44, { atk: 0.12, send: 0.12 });
     tone(75, 4.1, 'triangle', v * 0.03, 30, { when: 0.2, atk: 0.16, send: 0.1 });
   },
+
+  /* ================= W7-C3 · 关键音效回退配方 =================
+   * 正常优先播 public/assets/voice/sfx/sfx-*.ogg（统一 −16 LUFS）；
+   * 文件缺失 / 解码失败 / 未加载完时退回这里，保持同一套正弦+三角+滤波噪声语汇。 */
+  /* 落笔：笔锋擦过纸面的一点沙声 */
+  brush_write(v) {
+    noise(0.46, v * 0.038, 520, 1600, 0.8, 'bandpass', { atk: 0.07, send: 0.06 });
+    tone(220, 0.32, 'sine', v * 0.014, 200, { atk: 0.03, send: 0.08 });
+  },
+  /* 账本结算：木牌一合、铜钱一响 */
+  ledger_settle(v) {
+    noise(0.08, v * 0.04, 900, 380, 0.9, 'bandpass', { atk: 0.002, send: 0.05 });
+    tone(440, 0.18, 'triangle', v * 0.036, 420, { atk: 0.002, send: 0.1 });
+    tone(587.33, 0.42, 'sine', v * 0.02, 585, { when: 0.06, atk: 0.008, send: 0.2 });
+    tone(293.66, 0.62, 'sine', v * 0.024, 292, { when: 0.03, atk: 0.02, send: 0.2 });
+  },
+  /* 回响：旧事从远处回来，两声叠影 */
+  echo(v) {
+    tone(293.66, 1.2, 'sine', v * 0.038, 292, { atk: 0.02, send: 0.3 });
+    tone(440, 0.95, 'sine', v * 0.022, 438, { when: 0.22, atk: 0.02, send: 0.32 });
+    tone(293.66, 0.9, 'sine', v * 0.012, 292, { when: 0.36, atk: 0.04, send: 0.3 });
+  },
+  /* 剑鸣：高泛音一颤，像剑锋擦过耳畔 */
+  sword_ring(v) {
+    tone(1174.66, 0.9, 'sine', v * 0.022, 1170, { atk: 0.002, send: 0.26 });
+    tone(1760, 0.68, 'sine', v * 0.012, 1755, { when: 0.02, atk: 0.003, send: 0.26 });
+    noise(0.18, v * 0.026, 1800, 6200, 1.0, 'bandpass', { atk: 0.006, send: 0.08 });
+  },
+  /* 结局钟：一口沉钟收束一世 */
+  ending_bell(v) { SOUND.ending_pass(v); },
+  /* 人物说话「嗒」：很轻的一下木质齿音 */
+  talk_tick(v) {
+    tone(760, 0.07, 'triangle', v * 0.03, 620, { atk: 0.001, send: 0.06 });
+    noise(0.04, v * 0.012, 1600, 2600, 1.1, 'bandpass', { atk: 0.001, send: 0.03 });
+  },
+  /* 图鉴开启：卷页展开 + 一枚铜磬 */
+  codex_open(v) {
+    noise(0.3, v * 0.032, 900, 3600, 0.8, 'bandpass', { atk: 0.03, send: 0.08 });
+    tone(587.33, 0.72, 'sine', v * 0.03, 586, { when: 0.08, atk: 0.008, send: 0.24 });
+    tone(880, 0.62, 'sine', v * 0.015, 878, { when: 0.15, atk: 0.01, send: 0.26 });
+  },
 };
 
 /* ---------------- 环境底噪（后山秘境） ----------------
@@ -706,18 +757,87 @@ export function ambienceStep(speed = 1, surface = 'stone') {
   if (bed.mode === 'rain') noise(0.035, 0.014 * v, 2600, 1200, 1.1, 'bandpass', { send: 0.05 });
 }
 
-/* 少量必须用录制文件的音效（其余仍走程序化配方）。文件缺失时退回 SOUND 里的同名配方。 */
+/* W7-C3：关键音效优先用统一响度（−16 LUFS）的 Ogg 文件；
+ * 其余仍走程序化配方。文件缺失 / 解码失败 / 尚未加载完时自动退回 SOUND 同名配方，
+ * 所以离线、裁剪包或旧浏览器都不会哑掉。 */
 const FILE_SFX = {
   chest: './assets/voice/sfx/chest_open.mp3',
+  click: './assets/voice/sfx/sfx-btn-click.ogg',
+  card_in: './assets/voice/sfx/sfx-card-flip.ogg',
+  page: './assets/voice/sfx/sfx-paper-page.ogg',
+  archive: './assets/voice/sfx/sfx-paper-page.ogg',
+  brush_write: './assets/voice/sfx/sfx-brush-write.ogg',
+  seal: './assets/voice/sfx/sfx-seal-stamp.ogg',
+  ledger_settle: './assets/voice/sfx/sfx-ledger-settle.ogg',
+  echo: './assets/voice/sfx/sfx-echo.ogg',
+  break_ok: './assets/voice/sfx/sfx-break-ok.ogg',
+  break_fail: './assets/voice/sfx/sfx-break-fail.ogg',
+  trib_thunder: './assets/voice/sfx/sfx-thunder.ogg',
+  sword_ring: './assets/voice/sfx/sfx-sword-ring.ogg',
+  ending_bell: './assets/voice/sfx/sfx-ending-bell.ogg',
+  talk_tick: './assets/voice/sfx/sfx-talk-tick.ogg',
+  alchemy_done: './assets/voice/sfx/sfx-alchemy-done.ogg',
+  bad: './assets/voice/sfx/sfx-fail.ogg',
+  codex_open: './assets/voice/sfx/sfx-codex-open.ogg',
 };
-function playFileSfx(kind) {
+const fileBuffers = new Map();
+const fileLoading = new Set();
+const fileFailed = new Set();
+
+function loadFileSfx(kind) {
   const src = FILE_SFX[kind];
-  if (!src || typeof Audio === 'undefined') return false;
+  if (!ctx || !src || fileBuffers.has(kind) || fileLoading.has(kind) || fileFailed.has(kind)) return;
+  if (typeof fetch !== 'function') { fileFailed.add(kind); return; }
+  fileLoading.add(kind);
+  fetch(src, { cache: 'force-cache' })
+    .then((r) => {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then((ab) => new Promise((resolve, reject) => {
+      try {
+        const p = ctx.decodeAudioData(ab, resolve, reject);
+        if (p && p.then) p.then(resolve, reject);
+      } catch (e) { reject(e); }
+    }))
+    .then((buf) => { fileBuffers.set(kind, buf); })
+    .catch(() => { fileFailed.add(kind); })
+    .finally(() => { fileLoading.delete(kind); });
+}
+
+function preloadFileSfx() {
+  for (const k of Object.keys(FILE_SFX)) loadFileSfx(k);
+}
+
+function playFileSfx(kind, pan, group) {
+  const buf = fileBuffers.get(kind);
+  if (!buf) { loadFileSfx(kind); return false; }
   try {
-    const a = new Audio(src);
-    a.volume = Math.max(0, Math.min(1, audioLevels().sfx));
-    const p = a.play();
-    if (p && p.catch) p.catch(() => {});
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = 1;
+    src.connect(g);
+    let head = g;
+    if (Math.abs(pan) > 0.004 && ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, pan));
+      g.connect(p);
+      head = p;
+    }
+    head.connect(master);
+    if (group) {
+      const voice = {
+        end: t + buf.duration,
+        stops: [() => {
+          try { src.stop(); } catch { /* already stopped */ }
+        }],
+      };
+      claim(group, voice);
+    }
+    src.start(t);
+    src.stop(t + buf.duration + 0.02);
     return true;
   } catch {
     return false;
@@ -740,8 +860,9 @@ export function sfx(kind, force = false, pan = 0) {
   const group = GROUP_OF[kind] || null;
   recent.push({ kind, group, at: Math.round(now) });
   if (recent.length > 40) recent.shift();
-  if (FILE_SFX[kind] && playFileSfx(kind)) return;
-  pendingPan = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
+  const p = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
+  if (FILE_SFX[kind] && playFileSfx(kind, p, group)) return;
+  pendingPan = p;
   curVoice = group ? { end: 0, stops: [] } : null;
   try {
     recipe(1);
@@ -831,6 +952,8 @@ export function initAudio() {
   return ensure();
 }
 if (typeof window !== 'undefined') {
+  /* 诊断口：页面可直接读文件加载/并发/峰值状态（W7-C3 实测用）。 */
+  window.__lxAudioDebug = audioDebug;
   const arm = () => {
     gestureSeen = true;
     ensure();

@@ -1,3 +1,5 @@
+/* W7-C3（2026-12-18）：云游音效文件优先（SFX_FILES：技能 5 / 破坏 / 拾取 / 见闻），
+ * 文件缺失或解码失败回退既有 WebAudio 合成方法；Sound.debugState() 供实测读取。 */
 /* 《灵墟 · 云游》特效与声音：粒子 / 烟尘 / 碎块 / 冲击环 / 闪光 / 光柱 / 斩线 + WebAudio 合成音。
  * 全部纯代码：Points 着色器粒子、InstancedMesh 碎块、Canvas 贴图；不加载任何外部素材。 */
 import * as THREE from 'three';
@@ -497,6 +499,18 @@ export class FX {
 }
 
 /* ============================ 合成音 ============================ */
+/* W7-C3：云游关键音效文件（统一 −16 LUFS）。缺失/解码失败时回退到下面的合成方法。 */
+const SFX_FILES = {
+  yj_nine: './assets/voice/sfx/sfx-yj-nine.ogg',
+  yj_slash: './assets/voice/sfx/sfx-yj-slash.ogg',
+  yj_rain: './assets/voice/sfx/sfx-yj-rain.ogg',
+  yj_seal: './assets/voice/sfx/sfx-yj-seal.ogg',
+  yj_allsword: './assets/voice/sfx/sfx-yj-allsword.ogg',
+  yj_break: './assets/voice/sfx/sfx-yj-break.ogg',
+  yj_pickup: './assets/voice/sfx/sfx-yj-pickup.ogg',
+  yj_insight: './assets/voice/sfx/sfx-yj-insight.ogg',
+};
+
 export class Sound {
   constructor() {
     this.ac = null;
@@ -504,6 +518,10 @@ export class Sound {
     this.master = null;
     this.noiseBuf = null;
     this._unsub = null;
+    this.buffers = new Map();
+    this.loading = new Set();
+    this.failed = new Set();
+    this.last = null;
   }
   /* 统一走全局音量/静音：0.5 是本页音色 trim，再乘 audioLevels().sfx。 */
   _applyGain() {
@@ -530,7 +548,51 @@ export class Sound {
       const d = buf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       this.noiseBuf = buf;
+      for (const k of Object.keys(SFX_FILES)) this._loadFile(k);
     } catch { /* ignore */ }
+  }
+  _loadFile(key) {
+    const src = SFX_FILES[key];
+    if (!this.ac || !src || this.buffers.has(key) || this.loading.has(key) || this.failed.has(key)) return;
+    if (typeof fetch !== 'function') { this.failed.add(key); return; }
+    this.loading.add(key);
+    fetch(src, { cache: 'force-cache' })
+      .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then((ab) => new Promise((resolve, reject) => {
+        try {
+          const p = this.ac.decodeAudioData(ab, resolve, reject);
+          if (p && p.then) p.then(resolve, reject);
+        } catch (e) { reject(e); }
+      }))
+      .then((buf) => { this.buffers.set(key, buf); })
+      .catch(() => { this.failed.add(key); })
+      .finally(() => { this.loading.delete(key); });
+  }
+  _playFile(key) {
+    const buf = this.buffers.get(key);
+    if (!buf) { this._loadFile(key); return false; }
+    try {
+      const t = this.ac.currentTime;
+      const src = this.ac.createBufferSource();
+      src.buffer = buf;
+      const g = this.ac.createGain();
+      g.gain.value = 1;
+      src.connect(g).connect(this.master);
+      src.start(t);
+      src.stop(t + buf.duration + 0.02);
+      this.last = key;
+      return true;
+    } catch { return false; }
+  }
+  debugState() {
+    return {
+      on: this.on,
+      context: this.ac ? this.ac.state : 'none',
+      loaded: [...this.buffers.keys()],
+      failed: [...this.failed],
+      loading: [...this.loading],
+      last: this.last,
+    };
   }
   toggle() {
     this.on = !this.on;
@@ -568,6 +630,32 @@ export class Sound {
       o.connect(g).connect(this.master);
       o.start(t); o.stop(t + dur + 0.05);
     } catch { /* ignore */ }
+  }
+  /* W7-C3：每个技能只出一条声（文件优先，缺失回退到对应合成）。 */
+  skill(id) {
+    const key = 'yj_' + id;
+    if (this._playFile(key)) return;
+    this.last = 'fallback:' + key;
+    if (id === 'nine') this.slash();
+    else if (id === 'slash') this.slash();
+    else if (id === 'rain') this.rain();
+    else if (id === 'seal') this.seal();
+    else if (id === 'allsword') this.thunder();
+  }
+  breakObj(big = false) {
+    if (this._playFile('yj_break')) return;
+    this.last = 'fallback:yj_break';
+    this.boom(big ? 1.1 : 0.35);
+  }
+  pickup() {
+    if (this._playFile('yj_pickup')) return;
+    this.last = 'fallback:yj_pickup';
+    this.collect();
+  }
+  insight() {
+    if (this._playFile('yj_insight')) return;
+    this.last = 'fallback:yj_insight';
+    this.chime();
   }
   slash() { this._noise({ dur: 0.22, type: 'bandpass', f0: 2600, f1: 500, q: 1.6, gain: 0.26 }); this._tone({ freq: 1800, freq2: 900, dur: 0.12, type: 'triangle', gain: 0.08 }); }
   whoosh() { this._noise({ dur: 0.34, type: 'bandpass', f0: 500, f1: 1800, q: 0.8, gain: 0.22 }); }
