@@ -63,6 +63,11 @@
     position: fixed; inset: 0; z-index: 5; pointer-events: none;
     background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 48%, rgba(3, 5, 8, .38) 82%, rgba(3, 5, 8, .62) 100%);
   }
+  /* R-21 J1：极轻边缘景深（只虚画面四周，不虚 UI；移动端关闭以省电） */
+  #dof {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(5, 9, 13, 0) 56%, rgba(5, 9, 13, .22) 82%, rgba(4, 7, 11, .42) 100%);
+  }
 
   /* ---------------- 顶栏 ---------------- */
   #top {
@@ -745,6 +750,7 @@
   <div id="scrim-top" aria-hidden="true"></div>
   <div id="scrim-bottom" aria-hidden="true"></div>
   <div id="vignette" aria-hidden="true"></div>
+  <div id="dof" aria-hidden="true"></div>
 
   <header id="top">
     <div class="brand" aria-label="灵墟 · 后山秘境">
