@@ -106,4 +106,12 @@ $ grep -RnE '全手绘|零 AI|零AI|zero AI|fully hand-drawn|开放世界|多语
 
 - 分支：`deliver/W8-B4`，从 `origin/main@5908541` 拉出；未改 `main` / `lingxu/integration`，未 force。
 - 交付提交：`c68d212de0e971e54ca3eb9bbdc1a7f849d50539`。
-- 推送回执：见本节后续回填（推送后附 `git ls-remote origin refs/heads/deliver/W8-B4` 原始输出）。
+- 送达分支：`origin/deliver/W8-B4`（新建分支，fast-forward，无 force；未触发 403）。
+- 推送回执（2026-12-19）：
+  ```text
+  $ git push -u origin deliver/W8-B4:deliver/W8-B4
+  * [new branch]      deliver/W8-B4 -> deliver/W8-B4
+  $ git ls-remote origin refs/heads/deliver/W8-B4
+  8e83d4c6f5de660c6d94e4d38802668cec4ba1da	refs/heads/deliver/W8-B4
+  ```
+  说明：`8e83d4c6…` 为首次推送时 tip（含交付与报告）；回执回填提交在其后，最终 tip 以远端 `deliver/W8-B4` 为准。
