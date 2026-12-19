@@ -1,0 +1,208 @@
+{
+  "viewports": {
+    "390": {
+      "info": {
+        "title": "制作名单",
+        "text": "灵墟 一世一簿 · 因果自记 · v1.0.0-rc.2 制作灵墟项目组 发行 / 运营TODO(用户填写) 制作分工 内容755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡 程序命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录） 美术AI 辅助美术（AI 生成 + 人工筛选修整） 音频主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成） 测试脚本回归 · 多视口实机走查 · 真人试玩 AI 与素材声明 AI 辅助美术场景 / 舆图 / CG / 立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型 文本原创文本与事件卡；AI 辅助起草后由开发者逐条改写、审校 音频背景音乐与音效为项目程序化合成；无真人配音、无声音克隆 字体Noto Serif SC（SIL OFL 1.1，随包保留许可声明） 第三方组件three.js（MIT）· pixelfx（MIT）· Vite / esbuild（MIT，仅构建期） 致谢 致谢每一个入墟的人 存档只写在本机浏览器，不上传服务器。把这一世讲给朋友听，就是最好的谢礼。 第三方素材与字体授权 用户协议 隐私政策",
+        "hasSections": true,
+        "hasRoles": true,
+        "hasAI": true,
+        "hasAudio": true,
+        "hasLicense": true,
+        "hasThanks": true,
+        "badWords": false,
+        "links": [],
+        "panelVisible": true,
+        "scrollable": true,
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "about": {
+        "hasCredits": true,
+        "hasBtn": true
+      },
+      "shots": {
+        "top": "/workspace/repo/docs/review/w8/A2/credits-390.png",
+        "topBytes": 96033,
+        "bottom": "/workspace/repo/docs/review/w8/A2/credits-390-bottom.png",
+        "bottomBytes": 106112
+      },
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    "1440": {
+      "info": {
+        "title": "制作名单",
+        "text": "灵墟 一世一簿 · 因果自记 · v1.0.0-rc.2 制作灵墟项目组 发行 / 运营TODO(用户填写) 制作分工 内容755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡 程序命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录） 美术AI 辅助美术（AI 生成 + 人工筛选修整） 音频主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成） 测试脚本回归 · 多视口实机走查 · 真人试玩 AI 与素材声明 AI 辅助美术场景 / 舆图 / CG / 立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型 文本原创文本与事件卡；AI 辅助起草后由开发者逐条改写、审校 音频背景音乐与音效为项目程序化合成；无真人配音、无声音克隆 字体Noto Serif SC（SIL OFL 1.1，随包保留许可声明） 第三方组件three.js（MIT）· pixelfx（MIT）· Vite / esbuild（MIT，仅构建期） 致谢 致谢每一个入墟的人 存档只写在本机浏览器，不上传服务器。把这一世讲给朋友听，就是最好的谢礼。 第三方素材与字体授权 用户协议 隐私政策",
+        "hasSections": true,
+        "hasRoles": true,
+        "hasAI": true,
+        "hasAudio": true,
+        "hasLicense": true,
+        "hasThanks": true,
+        "badWords": false,
+        "links": [],
+        "panelVisible": true,
+        "scrollable": true,
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "about": {
+        "hasCredits": true,
+        "hasBtn": true
+      },
+      "shots": {
+        "top": "/workspace/repo/docs/review/w8/A2/credits-1440.png",
+        "topBytes": 397392,
+        "bottom": "/workspace/repo/docs/review/w8/A2/credits-1440-bottom.png",
+        "bottomBytes": 425754
+      },
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  },
+  "pass": 28,
+  "fail": 0,
+  "results": [
+    {
+      "name": "1440 制作名单面板打开",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "1440 制作分工五类齐全",
+      "ok": true,
+      "note": "sections=true roles=true"
+    },
+    {
+      "name": "1440 AI 声明 = AI 生成 + 人工筛选修整",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 程序化音效与无真人配音",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 字体与第三方许可",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 致谢",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 无「全手绘 / 零 AI」",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 credits 面板无外链/无 404 链接",
+      "ok": true,
+      "note": "hrefs=0"
+    },
+    {
+      "name": "1440 截图落盘（顶/底）",
+      "ok": true,
+      "note": "397392/425754 B"
+    },
+    {
+      "name": "1440 无横向溢出",
+      "ok": true,
+      "note": "1440/1440"
+    },
+    {
+      "name": "1440 说明面板同步制作名单入口/AI 声明",
+      "ok": true,
+      "note": "{\"hasCredits\":true,\"hasBtn\":true}"
+    },
+    {
+      "name": "1440 说明 → 制作名单可跳转",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "1440 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 制作名单面板打开",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "390 制作分工五类齐全",
+      "ok": true,
+      "note": "sections=true roles=true"
+    },
+    {
+      "name": "390 AI 声明 = AI 生成 + 人工筛选修整",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 程序化音效与无真人配音",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 字体与第三方许可",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 致谢",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 无「全手绘 / 零 AI」",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 credits 面板无外链/无 404 链接",
+      "ok": true,
+      "note": "hrefs=0"
+    },
+    {
+      "name": "390 截图落盘（顶/底）",
+      "ok": true,
+      "note": "96033/106112 B"
+    },
+    {
+      "name": "390 无横向溢出",
+      "ok": true,
+      "note": "390/390"
+    },
+    {
+      "name": "390 说明面板同步制作名单入口/AI 声明",
+      "ok": true,
+      "note": "{\"hasCredits\":true,\"hasBtn\":true}"
+    },
+    {
+      "name": "390 说明 → 制作名单可跳转",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "390 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    }
+  ]
+}

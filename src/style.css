@@ -1326,9 +1326,16 @@ body {
   padding: 11px 2px;
   border-bottom: 1px dashed rgba(232, 201, 138, 0.12);
 }
-.cr-rows span { font-size: 11px; letter-spacing: 0.24em; color: rgba(217, 211, 198, 0.42); }
-.cr-rows b { font-weight: 400; font-size: 13px; letter-spacing: 0.06em; color: rgba(236, 226, 202, 0.85); text-align: right; }
+.cr-rows span { flex: 0 0 auto; white-space: nowrap; font-size: 11px; letter-spacing: 0.24em; color: rgba(217, 211, 198, 0.42); }
+.cr-rows b { flex: 1 1 auto; min-width: 0; font-weight: 400; font-size: 13px; letter-spacing: 0.06em; color: rgba(236, 226, 202, 0.85); text-align: right; }
+.cr-sec { margin: 20px 0 4px; padding-bottom: 5px; text-align: left;
+  font-size: 11px; letter-spacing: 0.24em; color: rgba(232, 201, 138, 0.68);
+  border-bottom: 1px solid rgba(232, 201, 138, 0.14); }
 .cr-note { margin: 22px 0 0; font-size: 11px; line-height: 1.9; letter-spacing: 0.08em; color: rgba(217, 211, 198, 0.34); }
+@media (max-width: 480px) {
+  .cr-rows > div { flex-direction: column; gap: 3px; padding: 8px 2px; }
+  .cr-rows b { text-align: left; font-size: 12.5px; line-height: 1.75; }
+}
 
 /* ------------------------------ 响应式 ------------------------------ */
 @media (max-width: 640px) {
