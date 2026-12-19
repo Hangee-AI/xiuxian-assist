@@ -1,0 +1,45 @@
+== R-21 H4 grep 证据（2026-12-19） ==
+
+$ grep -rn 'sfx-[a-z0-9-]*\.ogg' src --include='*.js' | grep -v jindeng
+(0 matches)
+
+$ grep -rn 'theme-title-01\.ogg\|bgm-gate-01\.ogg\|bgm-main-01\.ogg\|bgm-backhill-01\.ogg\|bgm-tribulation-01\.ogg' src --include='*.js'
+(0 matches)
+
+$ grep -rn '\.ogg' src --include='*.js' | grep -v jindeng
+(0 matches)
+
+$ grep -rn 'title-theme' src --include='*.js'
+src/main.js:30:import { startTitleTheme } from './title-theme.js';
+注：main.js:30 仍 import './title-theme.js'（按文件边界本轮不改 main.js）；title-theme.js 已改为 0.4.0 旧曲库适配层，不含任何 W7 主题曲/.ogg。
+
+$ grep -n 'FILE_SFX' -A 4 src/audio.js | tail -8
+817:const FILE_SFX = {
+818-  chest: './assets/voice/sfx/chest_open.mp3',
+819-};
+820-const fileBuffers = new Map();
+
+$ grep -n 'const TRACKS\|BATTLE\|ENDING\|\.mp3' src/bgm.js | head -20
+8: *  - 曲库：assets/voice/bgm/bgm-1..6.mp3（日常/主菜单/舆图）、battle.mp3（斗法/渡劫）、ending.mp3（大限）
+22:const TRACKS = ['bgm-1', 'bgm-2', 'bgm-3', 'bgm-4', 'bgm-5', 'bgm-6'];
+23:const BATTLE = 'battle';
+24:const ENDING = 'ending';
+317:  const el = new Audio(DIR + name + '.mp3');
+476:  if (ending) return ENDING;
+477:  if (mode === 'battle' || scene === 'tribulation') return BATTLE;
+602:    if (!battleA) battleA = mkAudio(BATTLE, true);
+608:      track = BATTLE;
+652:        track = ENDING;
+665:        track = BATTLE;
+669:      else { pendingKick = false; running = true; track = BATTLE; fadeTo(battleA, Math.min(1, level * 1.1), 700); }
+748:/** 场景切换：日常场景共用旧 8 首曲库（bgm-1..6）；渡劫/战斗→battle.mp3；结局由 playEnding 切 ending.mp3。 */
+764:/** peace=日常曲，battle=斗法曲（battle.mp3）；交叉淡接 */
+777:/** 大限/结局：切到旧 ending.mp3（放一遍，不循环） */
+788:    if (!endingA) { endingA = mkAudio(ENDING, false); silent(endingA); }
+796:        track = ENDING;
+806:      track = ENDING;
+912:  const name = track || (ending ? ENDING : (mode === 'battle' ? BATTLE : null));
+925:    track: active ? (ending ? ENDING : (active === battleA ? BATTLE : track)) : (running && synthOn ? 'synth' : null),
+
+$ grep -rn 'sfx-\|theme-title\|\.ogg' src/yujian/fx.js
+(0 matches)

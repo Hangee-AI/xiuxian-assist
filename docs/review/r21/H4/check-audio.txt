@@ -1,0 +1,4 @@
+== check:audio 检查 ==
+$ grep -n '"check:audio"' package.json
+(package.json 无 check:audio 脚本)
+$ ls scripts | grep -i 'audio\|check-audio'
