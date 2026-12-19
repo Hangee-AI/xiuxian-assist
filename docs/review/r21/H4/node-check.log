@@ -1,0 +1,7 @@
+$ node --check src/bgm.js src/audio.js src/title-theme.js src/yujian/fx.js
+OK src/bgm.js
+OK src/audio.js
+OK src/title-theme.js
+OK src/yujian/fx.js
+$ bash -n scripts/publish.sh
+OK scripts/publish.sh

@@ -8,6 +8,36 @@
 
 ---
 
+## R-21 H4 热修补注（2026-12-19）· 授权待确认（标红）
+
+> 用户裁决：1.0-rc.3 先把 BGM 回旧 8 首、恢复两条进场旁白；以下 10 个文件 **均来自剪映素材库 / 剪映体系导出**，商用授权 **<span style="color:#c00;font-weight:700">待用户确认授权</span>**，本表不替用户拍板。
+
+| 编号 | 文件 | 用途（R-21 H4） | 来源 | 授权状态 | 若不确认，替代方案（二选一，不替用户拍板） |
+|---|---|---|---|---|---|
+| A-01 | `public/assets/voice/bgm/bgm-1.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出（`scripts/make-bgm-library.py` 记录） | <span style="color:#c00;font-weight:700">待用户确认授权</span> | ① CC0 曲库替换（见下方清单）；② 项目原创程序化重做（沿用 `scripts/lingxu_synth.py` 合成链路，按 0.4.0 听感重写 6 首日常曲） |
+| A-02 | `public/assets/voice/bgm/bgm-2.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-03 | `public/assets/voice/bgm/bgm-3.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-04 | `public/assets/voice/bgm/bgm-4.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-05 | `public/assets/voice/bgm/bgm-5.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-06 | `public/assets/voice/bgm/bgm-6.mp3` | 主菜单 / 场景日常曲 | `JOBS` 无第 6 首映射；疑与 `tiyuan-01.mp3` 同源 | <span style="color:#c00;font-weight:700">待用户确认授权</span>（且来源缺失） | 优先查明来源；查不到按 CC0 / 原创重做替换，或从曲库删去该曲 |
+| A-07 | `public/assets/voice/bgm/battle.mp3` | 战斗 / 渡劫 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | CC0 战斗曲替换，或原创程序化重做（短循环、鼓点/低弦） |
+| A-08 | `public/assets/voice/bgm/ending.mp3` | 大限 / 结局 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | CC0 收束曲替换，或原创程序化重做（低钟 + 余韵） |
+| A-12 | `public/assets/voice/intro-a-full.mp3` | H3 进场 CG 旁白 A | 剪映 / TTS 体系导出；无 `-full` 生成脚本记录 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 改为「字幕 + `intro-amb.mp3` 环境音」（`intro-amb` 为项目脚本合成，可商用）；或原创真人重录 / 可商用 TTS 重做并留条款 |
+| A-13 | `public/assets/voice/intro-b-full.mp3` | H3 进场 CG 旁白 B | 同上 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+
+### 若不确认：CC0 / 原创重做候选来源清单（只列来源，不替用户选）
+
+| 用途 | 路径 ①：CC0 / 公共领域曲库（需逐条保存许可页与下载凭证） | 路径 ②：项目原创重做（无第三方权利负担） |
+|---|---|---|
+| 6 首日常 BGM | [OpenGameArt（CC0 筛选）](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=12&field_art_licenses_tid%5B%5D=4) · [FreePD（Public Domain）](https://freepd.com/) · [Kenney Audio（CC0）](https://kenney.nl/assets/category:Audio) | 用 `scripts/lingxu_synth.py` 的环形合成/混响/响度校准链路重写 6 首（D 宫五声 / 古琴 / 箫 / 远钟，60 BPM，96–120 s 无缝循环）；生成脚本与参数入库作凭证 |
+| 战斗 BGM | 同上（选 CC0 战斗/紧张循环，逐首登记） | 原创合成：低弦脉冲 + 鼓点 + 雷云噪声，90–120 s 循环 |
+| 结局 BGM | 同上（选 CC0 收束/静谧曲） | 原创合成：低钟 + 长余韵 + 主题回归 |
+| 两条进场旁白 | [Freesound（CC0 筛选）](https://freesound.org/search/?f=license%3A%22Creative+Commons+0%22) 仅作音效/环境素材，中文旁白仍建议自录 | ① 字幕 + `intro-amb.mp3`（现成、自有脚本合成）；② 原创真人重录并保存授权书；③ 使用有明确商用条款的 TTS 并归档账号/条款快照 |
+
+> 口径：以上 10 个文件在 rc.3 按用户裁决先回旧/回补，**但授权未确认前不得对外宣称「已授权 / 可商用」**；若用户最终不能确认剪映商用授权，按上表替换。详见 `docs/handoff/REPORT_R21-H4.md`。
+
+---
+
 ## 0. 先看结论与硬限制
 
 ### 0.1 这份台账能保证什么、不能保证什么
@@ -89,19 +119,19 @@
 
 | 编号 | 文件 | 代码出处 | 是否随包 | 来源 / 生成方式 | 许可 | 可否商用 | 署名 | 时长 | 试听 | 状态 | 修复动作 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| A-01 | `assets/voice/bgm/bgm-1.mp3` | `src/bgm.js:16-17` | 是（意图） | 本机 `Music/11月9日(1).mp3` → 剪映导出 → `make-bgm-library.py` 转码 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 找剪映会员商用条款、导出记录、购买凭证；补不到就换曲 |
-| A-02 | `bgm-2.mp3` | 同上 | 是（意图） | `11月9日(2).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-03 | `bgm-3.mp3` | 同上 | 是（意图） | `11月9日(3).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-04 | `bgm-4.mp3` | 同上 | 是（意图） | `11月9日(5).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-05 | `bgm-5.mp3` | 同上 | 是（意图） | `11月9日(6).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-06 | `bgm-6.mp3` | `src/bgm.js:17` | 是（意图） | **`JOBS` 没有第 6 首的映射；来源完全未知**。`scripts/slim-manifest.json` 记 `bgm-6.mp3` 与 `assets/music/tiyuan-01.mp3` 的 out 同为 **2,620,021 字节**，疑同一文件 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 先查明文件从哪来（是否为心渊曲副本）；查不到就替换或删除该曲目 |
-| A-07 | `assets/voice/bgm/battle.mp3` | `src/bgm.js:18`；`setMode` 在 `src/bgm.js:544` | 是（意图） | 本机 `战斗.mp3` → 剪映导出 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-01；另确认 `setMode` 是否接上（当前 `src/` 无调用，曲目实际不播） |
-| A-08 | `assets/voice/bgm/ending.mp3` | `src/bgm.js:19`；`playEnding` 在 `src/bgm.js:573` | 是（意图） | 本机 `结束语.mp3` → 剪映导出 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-01 |
+| A-01 | `assets/voice/bgm/bgm-1.mp3` | `src/bgm.js`（R-21 H4 回 0.4.0 曲库） | 是（R-21 H4 回补） | 本机 `Music/11月9日(1).mp3` → 剪映导出 → `make-bgm-library.py` 转码 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 找剪映会员商用条款、导出记录、购买凭证；不能确认则按 R-21 H4 替代清单换 CC0 / 原创重做 |
+| A-02 | `bgm-2.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(2).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-03 | `bgm-3.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(3).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-04 | `bgm-4.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(5).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-05 | `bgm-5.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(6).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-06 | `bgm-6.mp3` | `src/bgm.js`（R-21 H4 回 0.4.0 曲库） | 是（R-21 H4 回补） | **`JOBS` 没有第 6 首的映射；来源完全未知**。`scripts/slim-manifest.json` 记 `bgm-6.mp3` 与 `assets/music/tiyuan-01.mp3` 的 out 同为 **2,620,021 字节**，疑同一文件 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span>（来源缺失） | 先查明文件从哪来（是否为心渊曲副本）；不能确认则替换为 CC0 / 原创重做，或删除该曲目 |
+| A-07 | `assets/voice/bgm/battle.mp3` | `src/bgm.js`（R-21 H4 战斗/渡劫映射） | 是（R-21 H4 回补） | 本机 `战斗.mp3` → 剪映导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同 A-01；R-21 H4 已把 `setScene('tribulation')` / `setMode('battle')` 接到该曲 |
+| A-08 | `assets/voice/bgm/ending.mp3` | `src/bgm.js`（R-21 H4 `playEnding` 映射） | 是（R-21 H4 回补） | 本机 `结束语.mp3` → 剪映导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同 A-01 |
 | A-09 | `assets/music/tiyuan-01.mp3` | `src/abyss/audio.js:103` | 是（意图） | 心渊自建层；仓库无生成脚本、无来源记录 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 补来源；补不到就换曲 |
 | A-10 | `assets/music/battle.mp3` | `src/abyss/audio.js:104` | 是（意图） | 心渊战斗层；与主曲库同名不同目录；来源未注明 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-09 |
 | A-11 | `assets/voice/intro-amb.mp3` | `src/pano.js:1799` | 是（意图） | **项目内合成**：山风 + 松涛 + 远钟（`scripts/make-ambient.py`，numpy 合成） | 自有代码生成 | 是 | 否 | **64 秒**（脚本 `DUR=66`，首尾交叉淡化后 64s 循环） | 未试听 | 部分确认 | 保留生成脚本与参数作为凭证；文件入包后实际听一遍 |
-| A-12 | `assets/voice/intro-a-full.mp3` | `src/pano.js:1879` | 是（代码期望） | 代码找整段文件；`make-narration.py` 只产出分句 `intro-a-1..3`，**没有生成 `-full` 的脚本**；`slim-manifest` 的 `dist-share/assets/voice/` 无该条目 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 确认文件是否存在；不存在则改代码找分句，或重生成整段并保留条款 |
-| A-13 | `assets/voice/intro-b-full.mp3` | `src/pano.js:1891` | 是（代码期望） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
+| A-12 | `assets/voice/intro-a-full.mp3` | `src/pano.js:1879`；R-21 H4 `publish.sh` 回补 | 是（R-21 H4 回补，H3 进场 CG 用） | 代码找整段文件；`make-narration.py` 只产出分句 `intro-a-1..3`，**没有生成 `-full` 的脚本**；来源归入剪映 / TTS 体系 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 不能确认则改「字幕 + `intro-amb.mp3`」或重录 / 可商用 TTS 重做并留条款 |
+| A-13 | `assets/voice/intro-b-full.mp3` | `src/pano.js:1891`；R-21 H4 `publish.sh` 回补 | 是（R-21 H4 回补，H3 进场 CG 用） | 同上 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
 | A-14 | `assets/voice/intro-a-1.mp3` | `scripts/make-narration.py` 输出 | 是（若生成） | edge-tts `zh-CN-YunjianNeural`，`rate -18%`、`pitch -22Hz`，再 asetrate / atempo / 混响 / loudnorm | 未确认（TTS 服务条款与音色商用权未归档） | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 确认实际用的是 edge-tts 免费接口还是 Azure 正式订阅；保存账号、音色、条款快照 |
 | A-15 | `intro-a-2.mp3` | 同上 | 是（若生成） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
 | A-16 | `intro-a-3.mp3` | 同上 | 是（若生成） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |

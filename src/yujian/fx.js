@@ -499,17 +499,9 @@ export class FX {
 }
 
 /* ============================ 合成音 ============================ */
-/* W7-C3：云游关键音效文件（统一 −16 LUFS）。缺失/解码失败时回退到下面的合成方法。 */
-const SFX_FILES = {
-  yj_nine: './assets/voice/sfx/sfx-yj-nine.ogg',
-  yj_slash: './assets/voice/sfx/sfx-yj-slash.ogg',
-  yj_rain: './assets/voice/sfx/sfx-yj-rain.ogg',
-  yj_seal: './assets/voice/sfx/sfx-yj-seal.ogg',
-  yj_allsword: './assets/voice/sfx/sfx-yj-allsword.ogg',
-  yj_break: './assets/voice/sfx/sfx-yj-break.ogg',
-  yj_pickup: './assets/voice/sfx/sfx-yj-pickup.ogg',
-  yj_insight: './assets/voice/sfx/sfx-yj-insight.ogg',
-};
+/* R-21 H4：W7-C3 云游 8 条文件型音效已全部下线（文件保留、不再引用）；
+ * 云游技能/破坏/拾取/见闻统一走下面的 WebAudio 合成兜底。 */
+const SFX_FILES = {};
 
 export class Sound {
   constructor() {
