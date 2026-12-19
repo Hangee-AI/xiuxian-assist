@@ -133,6 +133,8 @@
 
 ## 5. 推送回执
 
-- 推送目标：`origin deliver/W8-INT`（待推送后回填）
+- 推送目标：`origin deliver/W8-INT`（新分支，非 force push）
+- 已推送报告提交：`600e96848a13483da6bd07c52e5f145094e83e14`；`git ls-remote origin refs/heads/deliver/W8-INT` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）
 - 未推送 `main`、未推送 `lingxu/integration`、未 force push。
-- token 未写入 remote URL / commit message / 报告 / 日志；临时 askpass 脚本已删除。
+- 推送前已 `git config --unset-all credential.helper`；使用临时 `GIT_ASKPASS`（Username=`x-access-token`，Password=一次性 PAT）并已删除脚本。
+- token 未写入 remote URL / commit message / 报告 / 日志。
