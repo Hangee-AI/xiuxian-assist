@@ -228,7 +228,10 @@ def main_flow(browser, base, width, height, mobile):
     def snap(name):
         page.screenshot(path=str(shots / f'{name}.png'))
 
-    page.goto(base + '/', wait_until='networkidle')
+    # BGM 音频起播后 media 请求可能保持长连接，networkidle 会偶发永不到达；
+    # 用 load + 标题节点/字体就绪判定首屏，不靠网络静默。
+    page.goto(base + '/', wait_until='load')
+    page.wait_for_function("document.readyState === 'complete' && !!document.querySelector('.intro-title')", timeout=15000)
     page.evaluate('document.fonts.ready')
     page.wait_for_timeout(450)
     snap('01-title')
@@ -328,9 +331,9 @@ def main_flow(browser, base, width, height, mobile):
     # 回舆图
     if page.evaluate("!!document.querySelector('#back-map')"):
         js_click(page, '#back-map')
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(1100)
     dismiss_event_cards(page, log=lambda *a: None, limit=10)
-    page.wait_for_timeout(900)
+    page.wait_for_timeout(700)
     snap('13-map')
     res['steps']['map'] = mark('map')
     res['mapState'] = page.evaluate("""() => ({

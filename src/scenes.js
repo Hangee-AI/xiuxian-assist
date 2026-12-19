@@ -1682,9 +1682,11 @@ function updateLifeGoalBar() {
   if (typeof life.actGoalInfo !== 'function') { bar.hidden = true; return; }
   const panelOpen = panelRoot.classList.contains('open');
   const evOpen = panelOpen && !!panelRoot.querySelector('.ev-panel');
+  // R-21 H5 收敛：大限 / 一世终结算页不再显示「本世目标」条（否则会压在结算 li 上方）。
+  const finalOpen = panelOpen && !!panelRoot.querySelector('.lx-final');
   // F-05：普通面板（人物/因果/炼丹/破境）打开时收起目标条，别压在面板和面板内提示上；
   // 事件卡（.ev-panel）仍按 G-11 口径常驻在页顶。
-  const show = !EMBED && (evOpen || (!panelOpen && cur === 'map'));
+  const show = !EMBED && !finalOpen && (evOpen || (!panelOpen && cur === 'map'));
   bar.hidden = !show;
   bar.classList.toggle('goal-ev', evOpen);
   // 窄屏舆图：底栏高度随按钮/内容变，把目标条直接放到底栏上方，别压住它
@@ -8817,6 +8819,11 @@ function markScrollable(el) {
 }
 
 function showEventCard(card, done, onCancel) {
+  // R-21 H5 收敛：首局首卡出现时清掉遗留 toast，窄屏下不压住卡头标题。
+  if (document.body.classList.contains('first-run')) {
+    clearTimeout(toast._t);
+    toastEl.classList.remove('show');
+  }
   // 换卡先摘掉上一张卡的键盘监听，避免数字键选到已经不在屏幕上的选项。
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   // 路线分支：原卡的选项一个不动，只在后面接上「这条路上的人会怎么做」。
@@ -9507,6 +9514,7 @@ function showDeparture() {
     </div>
   </div>`;
   panelRoot.classList.add('open');
+  updateLifeGoalBar();
   bgm.playEnding();
   sfx('ending_bell', true); // 门后·出：结局钟
   inkTransition('death', { title: '出', line: '门关上了。山还在那里，你不在了。' }); // W7-A5 大限/离山墨幕
@@ -9784,6 +9792,7 @@ function showDeath() {
     </div>
   </div>`;
   panelRoot.classList.add('open');
+  updateLifeGoalBar();
   bgm.playEnding();
   sfx('ending_bell', true);
   // W7-A5 大限：题字用这一世的落款（终/传/飞升/归隐…），题句取四族结局句
@@ -9980,6 +9989,9 @@ function _openFirstRun() {
   const layer = document.getElementById('first-run');
   if (!layer) return false;
   document.body.classList.add('first-run');
+  // R-21 H5 收敛：进场先渲染山门时排过的场景引子 toast，别让它压着首局身份/首卡卡头。
+  clearTimeout(toast._t);
+  toastEl.classList.remove('show');
   syncHourGuide();
   layer.hidden = false;
   requestAnimationFrame(() => layer.classList.add('on'));

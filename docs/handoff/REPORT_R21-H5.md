@@ -1,4 +1,4 @@
-结论：部分 PASS（四卡合并零冲突、`node --check` / `validate-content` / `release-check` / `build:all` 通过，1920×1080 与 390×844 全路径走查与 59.88s / 46.48s 录屏完成；但 30 个 `test-*` 中 7 个失败：4 个为 H2/H3 新流程/新标题导致的旧用例口径漂移，3 个为基线既有或过场用例不稳定；另有 `src/break-cine.js` 残留 v3 背景、dist 场景旧图 primary 请求 404（fallback 生效）等问题，详见 §4/§6）
+结论：部分 PASS（收敛轮后 30 个 `test-*` 29 绿 / 1 红：仅 `test-w7-j00` 基线注释顺序问题仍红、`test-proving` 仓库不存在；`node --check` / `validate-content` / `release-check` / `build:all` 全部通过，dist 主图 404 清零，两个 390 UI 问题已修并补前后截图，1920×1080 与 390×844 全路径走查与 59.68s / 44.76s 录屏完成；逐条判定与复跑见 §9 收敛轮）
 
 # REPORT_R21-H5 · 灵墟 1.0-rc.3 候选 · H5 构建 + 全路径走查 + 新旧对照册
 
@@ -75,6 +75,8 @@ W7-K1 slim-dist：
 ```
 
 ### 2.5 `test-*`（全部 30 个脚本逐个跑；日志 `gates/tests/`）
+
+> 收敛轮复跑后最终结果为 **29 绿 / 1 红（`test-w7-j00` 基线）**，见 §9；本节保留初轮记录。
 - `test-save` → 15 PASS / 0 FAIL（`exit=0`）
 - `test-first-hour` → 89 PASS / 0 FAIL；末行「首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）」
 - `test-endings` → 107 PASS / 0 FAIL
@@ -161,18 +163,18 @@ FAIL yujian.html 顶部 W7-J00 标注
 主流程 `pageerror=0`、`requestfailed=0`；console 有 5 条 `404`（见 §4 P2-1：dist 旧图 jpg primary 请求，随后 webp 兜底成功）。
 
 ### 3.2 十二场景逐个进（`scenes.html?scene=<key>` 深链逐张验证）
-实测 `#bg-img` 的 `currentSrc` / `naturalWidth`（两视口完全一致）：
+实测 `#bg-img` 的 `currentSrc` / `naturalWidth`（两视口完全一致；收敛轮后 4 张旧图主路径直接命中 `.jpg`）：
 | 场景 | 加载源 | naturalWidth |
 |---|---|---:|
-| map | `assets/scenes/sect-map-hi.webp` | 2848 |
-| gate | `assets/scenes/gate-v2.webp` | 2730 |
-| plaza | `assets/scenes/plaza.webp` | 2048 |
+| map | `assets/scenes/sect-map-hi.jpg` | 2848 |
+| gate | `assets/scenes/gate-v2.jpg` | 2730 |
+| plaza | `assets/scenes/plaza.jpg` | 2048 |
 | library | `assets/pano/library.jpg` | 2880 |
 | forest | `assets/pano/forest.jpg` | 2880 |
 | alchemy | `assets/pano/alchemy.jpg` | 2176 |
 | sword | `assets/pano/sword.jpg` | 2880 |
 | realm | `assets/pano/realm.jpg` | 2880 |
-| tribulation | `assets/scenes/tribulation.webp` | 2848 |
+| tribulation | `assets/scenes/tribulation.jpg` | 2848 |
 | fu | `assets/pano/fu.jpg` | 2680 |
 | zhen | `assets/pano/zhen.jpg` | 2680 |
 | shop | `assets/pano/shop.jpg` | 2680 |
@@ -193,6 +195,8 @@ FAIL yujian.html 顶部 W7-J00 标注
 - **结算 → 图鉴**：结局页点 `#open-codex-end` →「百册 · 跨世图鉴」打开；`35-codex-from-ending.png`（两视口）。
 
 ## 4. 走查 / 门禁发现问题（按 P0 / P1 / P2）
+
+> 以下为初轮发现；收敛轮逐条判定与修复结果见 §9（P1-1 改测试允许 v3、P1-2 改测试、P1-3 稳定化、P2-1/P2-2/P2-4 已修；P2-3/P2-5/P2-6 仍为记录项）。
 
 ### P0
 - 无（主流程与 12 场景/后山/云游/战斗/渡劫/结算/图鉴均可完成，无 `pageerror`、无断链阻断）。
@@ -252,9 +256,9 @@ tribulation bad= ['scenes/tribulation.jpg'] current= scenes/tribulation.webp
 
 1. **旧用例口径**：`test-first-card` / `test-fate-flip` / `test-title-page` / `test-sw-nav` 是否更新到 H2 标题字色 + H3 山门全景首局流程（当前 6 项 FAIL，均非产品阻断）。
 2. **`test-w7-b5`**：两次失败项不同（6807ms 超时 / 过场 DOM 采样 false），是否认定为无头竞态或需回修 W7-B5 过场。
-3. **`src/break-cine.js` v3 残留**：是否开后续卡改为旧图（`pano/cave.jpg` / `pano/realm.jpg` / `scenes/tribulation.jpg`）并补 `release-check` 全源扫描。
-4. **dist 4 场景 404**：是否把 `sceneArtMeta` primary 在构建后切 webp，或 `slim-dist` 保留旧 jpg。
-5. **`test-w7-j00` / `test-proving`**：注释顺序用例是否修正；缺失的 `test-proving` 是否为改名或漏提交。
+3. ~~`src/break-cine.js` v3 残留~~ → **已由用户裁决解决（§9.1）**：v3 可作事件 CG/画廊/商店图，破境引用属允许用途；测试已按口径重写，代码不需改。
+4. ~~dist 4 场景 404~~ → **收敛轮已修（§9.2）**：`slim-dist` 保留 4 张主图 JPG（仍产 WebP 兜底），重跑后 12 场景 0 个 404。
+5. **`test-w7-j00` / `test-proving`**（仍待 lead 定）：`test-w7-j00` 为基线注释顺序问题（main 同失败，不硬改，修法见 §9.1）；缺失的 `test-proving` 请确认是改名还是漏提交。
 6. **版本号**：仍 `1.0.0-rc.2`（按卡未改）；`THIRD_PARTY_LICENSES` / `app-version.json` / `release-check` 版本断言均随之为 rc.2，rc.3 定版时机与版本号归 lead。
 7. **H4 遗留项延续**：`verify-rights-ledger` 基线失败、`title-theme.js` 适配层是否删、12 条新音效候选未接入线上、8 首 BGM + 2 条旁白授权待用户确认 —— 均见 `docs/handoff/REPORT_R21-H4.md` §6。
 8. **发布**：本轮**未跑 `publish.sh`、未部署、未改线上、未动 main/integration**；是否用本分支出 rc.3 包由 lead 决定。
@@ -271,9 +275,48 @@ tribulation bad= ['scenes/tribulation.jpg'] current= scenes/tribulation.webp
   - 复跑 `test-yujian` / `test-yujian-duel` / `test-w7-j00` / `test-w7-b5`（过场与标注）。
 
 ## 8. 交付物清单
-- 合并树分支：`deliver/R21-H5`（4 个 merge commit：`26eed85` / `ce63324` / `4c5aba9` / `89148b4`；源码无额外改动）。
+- 合并树分支：`deliver/R21-H5`（4 个 merge commit：`26eed85` / `ce63324` / `4c5aba9` / `89148b4`；初轮源码无额外改动，收敛轮改动见 §9）。
 - 报告：`docs/handoff/REPORT_R21-H5.md`（本文件）。
 - 走查：`docs/review/r21/H5/tools/walkthrough.py`、`walkthrough.json`、`shots/{1920x1080,390x844}/`、`videos/flow-*.mp4`。
-- 门禁日志：`docs/review/r21/H5/gates/`（`node-check.log`、`validate-content.log`、`build-all.log`、`release-check.log`、`tests/`、`baseline-main/`、`scenes-404-probe.txt`、`overflow-390.txt`、`walkthrough-run.log`）。
+- 门禁日志：`docs/review/r21/H5/gates/`（初轮）；收敛轮：`docs/review/r21/H5/gates/convergence/`（`node-check.log`、`validate-content.log`、`release-check.log`、`build-all.log`、`tests/`、`test-summary.txt`、`scenes-404-probe.txt`、`w7b5-stress.log`、`walkthrough-run.log`）。
+- 收敛前后截图：`docs/review/r21/H5/convergence/`（首卡 390、结算 1920/390 的 before/after）。
 - 对照册：`docs/review/r21/H5/compare/README.md`、`compare/index.html`。
-- 推送：见 `docs/review/r21/H5/gates/git-push.txt`（推送后留档；仅 `deliver/R21-H5`，未 force）。
+- 推送：见 `docs/review/r21/H5/gates/git-push.txt`（初轮留档；收敛轮推送后更新）；仅 `deliver/R21-H5`，未 force。
+
+## 9. 收敛轮（R-21 H5 · 问题收敛与复跑）
+
+> 原则：行为确实是用户批准的新行为 → 改测试；行为确实错了 → 改代码；基线问题写明并给修法、不硬改。**未改版本号、未动 main、未放宽断言或删测试**。
+
+### 9.1 7 个失败 test 逐条判定
+
+| 测试 | 判定 | 定性 / 根因 | 改动 | 复跑结果 |
+|---|---|---|---|---|
+| `test-breaking-cine`（初轮 4 FAIL） | **改测试** | 用户裁决：H-03 `*-v3` 可作事件 CG / 画廊 / 商店图，仅「场景背景」禁用；`src/break-cine.js:52,71,90,109` 的破境演出属事件 CG 允许用途，代码不改 | `scripts/test-breaking-cine.mjs` Ⅰ-8 改为校验破境背景为本地 `assets/scenes\|pano` 既有素材（允许 v3/webp）；新增 Ⅰ-9 校验 `src/scenes.js` 的 `img:` 声明 0 处 `-v3`（守住场景背景禁用口径） | **exit 0 · 136 PASS / 0 FAIL** |
+| `test-first-card` | **改测试** | 旧断言仍按 rc.2 直跳首局身份层；H3 批准流程为 标题→`panorama.html?first=1`→叩门→`scenes.html?first=1`，非回归（H5 走查实机通过） | `scripts/test-first-card.mjs:224-238` 改用标题页支持的 `?nointro=1` 跳过入场视频，进入全景后从山门 `observe(gate)` 叩门，再等首局身份层；计时口径同步改为「标题→山门全景→首局身份层」 | **exit 0 · PASS 10 / FAIL 0** |
+| `test-fate-flip` | **改测试** | 同上：H3 新开场链未同步到旧用例（非回归） | `scripts/test-fate-flip.mjs:196-217` 同改 `?nointro=1` → 山门叩门 → 首局身份层；命格翻牌断言未放宽 | **exit 0 · PASS 31 / FAIL 0** |
+| `test-title-page`（2 FAIL） | **改测试** | ① H2 用户选定 A：主按钮为暖白字 `rgb(247,239,225)` + 暗金渐层底，旧断言仍按「深字 `rgb(27,20,10)` + 金底」；② H3 批准 `menu-new` 入口改 `panorama.html?first=1`，旧断言仍要 `scenes?first=1` | `scripts/test-title-page.mjs:313` 改为校验 H2 定稿 A 字色/渐层底；`:358-374` 入口路由表 `menu-new` 期望改 `panorama`，标题同步为「入口路由正确」 | **exit 0 · PASS 31 / FAIL 0** |
+| `test-sw-nav`（2 FAIL） | **改测试** | SW 用例旧断言点「启航」后直接 `scenes` 且 `__scene` ready；H3 批准先落 `panorama.html?first=1&nointro=1`（离线缓存含 panorama，非回归） | `scripts/test-sw-nav.mjs:217-228` 新增 `enterFromPano()`（等 panorama+`__pano` → `observe(gate)` 叩门）；`:274-303` 两次「启航」改验「经山门全景进入场景页」 | **exit 0 · 10 PASS / 0 FAIL**（308 重定向 22 次） |
+| `test-w7-b5`（初轮两次失败项不同） | **改测试（稳定化，不加 retry、不降断言）** | 两个独立根因：① **DOM 采样竞态**：过场仅 760ms，旧测试 `sleep(180)` 后分两次 CDP evaluate 分别读 state 和 DOM，慢机时第二次采样落在收束后 → `dom=false`；② **无头定时器节流**：测试 Chrome 未关后台/遮挡节流，760ms `setTimeout` 偶发被拖到 `6807ms` → `real>1200ms`（本地 8 次连切压测均 760–764ms，`gates/convergence/w7b5-stress.log`） | ① 标题→云游 / 轻量过场改为在 `lx:transition-start` 事件内**原子快照** state+DOM；场景过场同样事件采样 DOM，并在页内用 Promise 等 `done`（不再 CDP 轮询）；触发前等两帧主线程空闲；② Chrome 启动加 `--disable-background-timer-throttling` / `--disable-backgrounding-occluded-windows` / `--disable-renderer-backgrounding` | **exit 0 · 25 PASS / 0 FAIL**；`real=760ms` |
+| `test-w7-j00`（main 同样失败） | **基线问题（不改，写明修法）** | `main d5fd84d` 复跑同样 63 PASS/1 FAIL（`gates/baseline-main/test-w7-j00-main.log`）。原因：`yujian.html:2` 为 W7-B5 注释、`:3` 才是 W7-J00，而 `scripts/test-w7-j00.mjs:112` 要求 W7-J00 紧跟 doctype（W7-B5 注释先插入造成基线漂移） | **未硬改**。修法（lead 选一）：a) 将 `yujian.html` 第 2-3 行注释顺序对调（W7-J00 在前）后复跑；b) 用例改为在文件顶部注释块中匹配 W7-J00（允许其他触碰注释在其前）。本轮仍红，日志 `gates/convergence/tests/test-w7-j00.log` | **exit 1 · 63 PASS / 1 FAIL（基线，保留）** |
+| `scripts/test-proving.mjs` 不存在 | **基线缺失（写明修法）** | 仓库无此脚本、无任何引用（`ls scripts` / 全局 grep 均无） | **未新建/未改名**。修法：由 lead 确认原口径（是否已并入 `test-proving` 之外的 `test-fates`/`test-goals` 等），补脚本或更新验收卡点名。本轮未跑并记录原因 | 未执行（脚本不存在） |
+
+### 9.2 P1 / P2 问题收敛
+
+| 问题 | 根因 | 改动 | 验证 |
+|---|---|---|---|
+| dist 4 张旧图 primary `.jpg` 404（map/gate/plaza/tribulation） | 非大小写/发布清单命名：`slim-dist` 把 `assets/scenes/*.jpg` 全转 WebP 并删原 JPG，而 `src/scenes.js` 的 primary 仍是 `.jpg`（`.webp` 只作 oldImg 兜底）→ 首次进场景必发一次 404 | `scripts/slim-dist.py` 新增 `KEEP_ORIG_SCENE_JPG = {gate-v2.jpg, plaza.jpg, sect-map-hi.jpg, tribulation.jpg}`，转换时保留原 JPG（仍产出 WebP 兜底），不改 `scenes.js` 发布语义 | 重跑 `build:all` 后探针 `gates/convergence/scenes-404-probe.txt`：12 场景 **bad=[]**（0 个 404），currentSrc 4 张为旧 `.jpg`、其余 `pano/*.jpg`，naturalWidth 正常；最终走查两视口 `consoleErrors=0` |
+| 390×844 首卡 toast 压住卡头 | 山门场景先渲染时触发 `SCENE_INTRO` toast（`src/scenes.js:3543`），随后才挂 `body.first-run`，toast 残留到首卡（1800–2600ms）压住「你从哪儿来」 | `src/scenes.js`：`_openFirstRun()` 进入首局时清掉当前 toast；`showEventCard()` 在 `body.first-run` 下再清一次（不影响身份层「先定下你是谁」提示，其他 toast 未隐藏） | 重跑走查，`shots/390x844/07-first-card.png` 卡头无遮挡；前后对照 `convergence/first-card-390-{before,after}.png` |
+| 结算页仍显示「本世目标」HUD | `updateLifeGoalBar()` 把 `.lx-final` 结算面板当成普通 `.ev-panel`（`evOpen=true`）而显示；`showDeath()` / `showDeparture()` 打开面板后又未调用刷新 | `src/scenes.js`：`updateLifeGoalBar()` 增加 `finalOpen` 排除 `.lx-final`；`showDeparture()` / `showDeath()` 在 `panelRoot.classList.add('open')` 后调用 `updateLifeGoalBar()`；`scenes.html:4390` 增加 `body:has(#panel-root.open .lx-final) #life-goal` 隐藏兜底 | 重跑走查，`shots/1920x1080/34-ending.png` 与 `shots/390x844/34-ending.png` 均无本世目标条；前后对照 `convergence/ending-{1920,390}-{before,after}.png` |
+| 走查脚本 `networkidle` 偶发 30s 超时（收敛轮复跑时暴露） | 标题页随机起播的 BGM 是 media 长连接，`networkidle` 偶发永不到达（探针 5 次出现 1 次 `active=media bgm-2.mp3`） | `docs/review/r21/H5/tools/walkthrough.py:231` 改为 `wait_until='load'` + 等 `document.readyState==='complete' && .intro-title` + `document.fonts.ready`；并收紧舆图前等待使录屏回到 30–60s | 复跑全量走查成功：1920 录屏 **59.68s**、390 录屏 **44.76s**；两视口 errors=0、consoleErrors=0 |
+
+### 9.3 收敛轮门禁复跑（日志 `docs/review/r21/H5/gates/convergence/`）
+- `node --check src/*.js`：exit 0（`node-check.log`）
+- `validate-content`：**ERROR 0 · WARN 2**，exit 0（`validate-content.log`）
+- `release-check`：**66 PASS / 0 FAIL**，`全部通过`，exit 0（`release-check.log`）
+- `build:all`：exit 0（`build-all.log`；dist 保留 4 张旧图 JPG + WebP 兜底，`pano` 等其余不变）
+- `test-*`：**29 绿 / 1 红**（`test-summary.txt` + `tests/*.log`）：
+  - 全绿（29）：test-a22f 3、test-actions 75、test-alchemy 125、test-alchemy-feel 14、test-annual-cards 43、test-breaking 108、test-breaking-cine 136、test-codex 80、test-duel 199、test-economy 10、test-endings 107、test-entry-guides 30、test-fate-flip 31、test-fates 87、test-first-card 10、test-first-hour 89、test-goals 42、test-heartdemon 75、test-ledger 222、test-probe-html 6、test-risk 97、test-save 15、test-shijing 125、test-sw-nav 10、test-title-page 31、test-w7-b5 25、test-way-fallback 22、test-yujian 39、test-yujian-duel 63
+  - 仍红（1）：`test-w7-j00` exit 1（63 PASS / 1 FAIL：`yujian.html 顶部 W7-J00 标注`，基线问题，见 §9.1）
+  - 未执行：`scripts/test-proving.mjs` 不存在（基线缺失，见 §9.1）
+- 最终走查（`gates/convergence/walkthrough-run.log`、`walkthrough.json`）：1920×1080 录屏 59.68s / 390×844 44.76s；firstCard 40.74s / 31.10s；map 58.34s / 43.88s；12 场景 `currentSrc` 均为主图 `.jpg` 且 naturalWidth 正常；后山/云游/图鉴/斗法/渡劫/大限结算全部命中；`errors=0`、`consoleErrors=0`（390 `requestFailed` 2 条为翻页中断的 `bgm-6.mp3 net::ERR_ABORTED`，文件在 dist 且正常可播，非 404）。
+- 对照册已同步收敛后口径（4 场景 primary `.jpg` + WebP 兜底，404=0）。

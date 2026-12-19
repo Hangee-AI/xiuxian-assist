@@ -27,9 +27,9 @@
 
 处置：
 - **不得再作场景背景**（12 主场景、结局尾景、面板头图、加载页背景、转场换景底图）。
-- 文件**不删**，保留在包内；仅可作图鉴/画廊、事件 CG、加载页、商店图**候选**（见 `docs/packaging/ASSET-PURPOSE-v3.md`）。上述候选正式启用前需用户过目确认。
-- 现状（R-21 H1）：`src/scenes.js` 已 0 处 `-v3.` 字面量；12 场景/尾景/面板头图全回旧图；12 张 v3 jpg 仅在图鉴候选区块（`V3_GALLERY`）被引用。
-- 已知残留（本卡不改、留给后续卡）：`src/break-cine.js` 仍引用 `cave-v3.webp` / `realm-v3.webp` / `tribulation-v3.webp`（且 `.webp` 实际不存在，属 H-03W 遗留）。
+- **用户裁决（R-21 H5 收敛轮，2026-12-19）**：`*-v3` 图**可以作事件 CG / 画廊 / 商店图**，仅「场景背景」不能用。`src/break-cine.js` 的破境演出属事件 CG 用途，引用 `cave-v3.webp` / `realm-v3.webp` / `tribulation-v3.webp` 为**允许用途**（不再是残留）。
+- 文件**不删**，保留在包内；事件 CG / 图鉴画廊 / 商店图可直接启用（见 `docs/packaging/ASSET-PURPOSE-v3.md`）；加载页背景仍不在允许范围。
+- 现状（R-21 H1）：`src/scenes.js` 的 12 场景/尾景/面板头图全回旧图，场景 `img:` 0 处 `-v3.`；12 张 v3 jpg 在图鉴画廊区块（`V3_GALLERY`）被引用（允许用途）。
 
 ### 1.2 W7 合成音效（24 条 `sfx-*.ogg`）
 

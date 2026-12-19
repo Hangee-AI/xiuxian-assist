@@ -106,6 +106,10 @@ const cdpPort = 9800 + Math.floor(Math.random() * 180);
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lx-w7b5-'));
 const chrome = spawn(BROWSER, [
   '--headless=new', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader',
+  /* 收敛：无头窗偶发被判定遮挡/后台，760ms 过场定时器会被节流到数秒（实测 6807ms）；
+     关闭后台节流/遮挡降级，保证量到的是过场真实时长，而不是无头环境的定时器节流。 */
+  '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+  '--disable-renderer-backgrounding',
   '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
   '--disable-extensions', '--disable-sync', '--disable-background-networking',
   '--disable-component-update', '--no-service-autorun', '--disable-default-apps',
@@ -239,10 +243,24 @@ try {
   const titleOk = await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-yujian')", 20000);
   check('标题页加载完成', titleOk);
   const t0 = Date.now();
+  /* 收敛：过场只有 0.76s，旧写法 sleep(180) 后分两次 CDP 采样 state/DOM；
+     机器繁忙时第二次采样可能落在过场收束之后（dom=false 竞态）。
+     改为在 transition-start 事件里原子快照 state + DOM（仍在真实点击链路内）。 */
+  await evalJs(`(() => {
+    window.__trCap = null;
+    document.addEventListener('lx:transition-start', () => {
+      const el = document.querySelector('.lx-tr');
+      window.__trCap = {
+        state: window.__lxTransition || null,
+        dom: !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img'), title: el.querySelector('.lx-tr-title')?.textContent || '' },
+      };
+    }, { once: true });
+  })()`);
   await evalJs("document.getElementById('menu-yujian').click()");
-  await sleep(180);
-  const tr = await evalJs('JSON.stringify(window.__lxTransition || null)').then((s) => JSON.parse(s || 'null'));
-  const trDom = await evalJs(`(() => { const el = document.querySelector('.lx-tr'); return !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img'), title: el.querySelector('.lx-tr-title')?.textContent || '' }; })()`);
+  await sleep(120);
+  const trCap = await evalJs('JSON.stringify(window.__trCap)').then((s) => JSON.parse(s || 'null'));
+  const tr = (trCap && trCap.state) || null;
+  const trDom = (trCap && trCap.dom) || null;
   check('标题→云游 到站过场出现且带目的地主视觉/题字',
     !!tr && tr.active && tr.key === 'yujian' && trDom && trDom.hasImg && /御剑穿云/.test(trDom.title),
     `state=${JSON.stringify(tr)} dom=${JSON.stringify(trDom)}`);
@@ -297,14 +315,27 @@ try {
     `pct=${scState?.percent} tasks=${scState?.tasks?.map((t) => t.id).join(',')}`);
   const sceneReady = await waitFor("!!window.__scene && !!document.getElementById('lx-boot')?.classList.contains('done')", 10000);
   check('首屏加载页收束后主游戏可操作', sceneReady);
-  const beforeGo = await evalJs('performance.now()');
+  /* 收敛：先等主线程空闲两帧，再用事件原子采样过场 DOM，并在页内等待收束（不靠 CDP 轮询）。 */
+  await evalJs("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 0))))");
+  await evalJs(`(() => {
+    window.__scTrCap = null;
+    document.addEventListener('lx:scene-transition-start', () => {
+      const el = document.querySelector('.lx-tr.scene-tr');
+      window.__scTrCap = !!el && { title: el.querySelector('.lx-tr-title')?.textContent || '', lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img') };
+    }, { once: true });
+  })()`);
   await evalJs("window.__scene.go('library', '藏经阁', true)");
-  await sleep(200);
-  const scTr = await evalJs(`(() => { const el = document.querySelector('.lx-tr.scene-tr'); return !!el && { title: el.querySelector('.lx-tr-title')?.textContent || '', lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img') }; })()`);
+  await sleep(120);
+  const scTr = await evalJs('JSON.stringify(window.__scTrCap || null)').then((s) => JSON.parse(s || 'null'));
   check('场景切换出现墨迹到站过场（目的地场景图 + 地名题字）',
     !!scTr && /藏经阁/.test(scTr.title) && scTr.hasImg, JSON.stringify(scTr));
-  const scDone = await waitFor("!document.querySelector('.lx-tr.scene-tr') && window.__lxSceneTransition && window.__lxSceneTransition.done", 5000);
-  const scTrState = await evalJs('JSON.stringify(window.__lxSceneTransition || null)').then((s) => JSON.parse(s || 'null'));
+  const scTrState = await evalJs(`new Promise((resolve) => {
+    const pick = () => { const st = window.__lxSceneTransition; if (st && st.done) { resolve(JSON.stringify(st)); return true; } return false; };
+    if (pick()) return;
+    const iv = setInterval(() => { if (pick()) clearInterval(iv); }, 25);
+    setTimeout(() => { clearInterval(iv); resolve(JSON.stringify(window.__lxSceneTransition || null)); }, 5000);
+  })`).then((s) => JSON.parse(s || 'null'));
+  const scDone = !!scTrState && scTrState.done === true;
   const scRealMs = scTrState && scTrState.endedAt ? Math.round(scTrState.endedAt - scTrState.startedAt) : -1;
   check('场景过场收束且不超过 1.2s 卡面上限', scDone && scRealMs > 0 && scRealMs <= 1200 && scTrState.duration <= 1100,
     `real=${scRealMs}ms state=${JSON.stringify(scTrState)}`);
@@ -350,10 +381,21 @@ try {
   /* ---------- 5. 轻量版到站过场：短、无主视觉 ---------- */
   await nav(`${BASE}/?nointro=1&lite=1`);
   await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-shijing')", 15000);
+  await evalJs(`(() => {
+    window.__trLiteCap = null;
+    document.addEventListener('lx:transition-start', () => {
+      const el = document.querySelector('.lx-tr');
+      window.__trLiteCap = {
+        state: window.__lxTransition || null,
+        dom: !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img') },
+      };
+    }, { once: true });
+  })()`);
   await evalJs("document.getElementById('menu-shijing').click()");
   await sleep(80);
-  const trLite = await evalJs('JSON.stringify(window.__lxTransition || null)').then((s) => JSON.parse(s || 'null'));
-  const trLiteDom = await evalJs(`(() => { const el = document.querySelector('.lx-tr'); return !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img') }; })()`);
+  const trLiteCap = await evalJs('JSON.stringify(window.__trLiteCap || null)').then((s) => JSON.parse(s || 'null'));
+  const trLite = (trLiteCap && trLiteCap.state) || null;
+  const trLiteDom = (trLiteCap && trLiteCap.dom) || null;
   check('轻量版到站过场：0.32s、无主视觉下载',
     !!trLite && trLite.lite === true && trLite.duration <= 400 && !!trLiteDom && trLiteDom.lite && !trLiteDom.hasImg,
     `state=${JSON.stringify(trLite)} dom=${JSON.stringify(trLiteDom)}`);
