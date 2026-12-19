@@ -1,4 +1,4 @@
-结论：部分 PASS（W8-J1 / W8-J2 与 H4 新 tip `bb39dca` 已并入 `deliver/R21-H5`，三次 merge 均 0 冲突；J1/J2 双视口复走与录屏通过，门禁仍 **29 绿 / 1 红**（仅 `test-w7-j00` 基线注释顺序、`test-proving` 不存在）；H4 把 petal3d 纳入发布链后 `release:check` **71 PASS / 0 FAIL**（含发布树同时含 petal3d.html/petal3d.js/yujian.html 与非空断言），`build:all` exit 0 且 `dist/petal3d.html` 32,559 B / `dist/petal3d.js` 1,580,532 B 非空；清单 dry-run 见 §11。详见 §10 J1/J2 合入、§11 H4 补 petal3d 发布链合入）
+结论：部分 PASS（W8-J1 / W8-J2 与 H4 新 tip `bb39dca` 已并入 `deliver/R21-H5`，三次 merge 均 0 冲突；J1/J2 双视口复走与录屏通过，门禁仍 **29 绿 / 1 红**（仅 `test-w7-j00` 基线注释顺序、`test-proving` 不存在）；H4 把 petal3d 纳入发布链后 `release:check` **71 PASS / 0 FAIL**（含发布树同时含 petal3d.html/petal3d.js/yujian.html 与非空断言），`build:all` exit 0 且 `dist/petal3d.html` 32,559 B / `dist/petal3d.js` 1,580,532 B 非空；清单 dry-run 见 §11。详见 §10 J1/J2 合入、§11 H4 补 petal3d 发布链合入；§12 已完成 W8-J3/J4 合入与复验：两次 0 冲突，包体 1623 KB，`release:check` 仍 71 PASS / 0 FAIL，双视口云游全链录屏完成，SwiftShader 墙钟问题仍未解决、待真机复测）
 
 # REPORT_R21-H5 · 灵墟 1.0-rc.3 候选 · H5 构建 + 全路径走查 + 新旧对照册
 
@@ -467,3 +467,87 @@ PASS publish.sh 同时保留 petal3d 与 yujian 发布清单 · petal3d=true / y
 ### 11.5 结论
 - H4 补 petal3d 发布链已正确合入（0 冲突，两边语义均保留）；`release:check` 71 PASS / 0 FAIL；`build:all` 成功且 `dist/petal3d.html` / `dist/petal3d.js` 均存在非空；清单 dry-run 两份口径已记录（364 / 109.473 MB 与 373 / 111.436 MB）。
 - 仍需 lead 定：§10.5 的 J3/J4 待复走、SwiftShader 3D ready 真机复测、`test-fate-flip` 81/80 文案边界、`test-w7-j00` 基线红与 `test-proving` 缺失、H4 遗留授权/台账项。
+
+## 12. J3 / J4 合入（`ce5803f` + `1f55abf` → rc.3 候选树）
+
+> 日期：2026-12-20 · 分支：`deliver/R21-H5`（基线 `1868dd9`）· 本轮只合入 J3/J4、构建、门禁、双视口复走与证据归档；**未改版本号（仍 `1.0.0-rc.2`）、未动 `main` `d5fd84d` / `lingxu/integration` `e2de4f8`、未 force、未发布、未新增未授权素材**。本节收口 §10.6。
+
+### 12.1 合并结果（SHA / 冲突 / 两边语义）
+
+| 顺序 | 卡片 | 分支 tip SHA | 合并提交 | 父提交 | 冲突 | 说明 |
+|---|---|---|---|---|---|---|
+| 1 | W8-J3 巨构+破坏 | `ce5803f6ad50fe670d512879ed1f9ce299c16a9f`（`ce5803f`） | `fcecb1c329602cf1ca6250e9dd43c69e901dd88f`（`fcecb1c`） | `1868dd9` + `ce5803f` | **0** | 自动合并；J3 的 `src/petal3d/anchors.js`、`destruction.js`、`main.js`、`petal3d.html` 全部带入 |
+| 2 | W8-J4 五技能+落地 | `1f55abfa5a548369864802d78facf603b94733f6`（`1f55abf`，叠在 J3 上） | `540aad9b91931f5134a23b734169654950a95711`（`540aad9`） | `fcecb1c` + `1f55abf` | **0** | 自动合并；J4 在 J3 之上的 `skills.js` 等改动完整叠加，未丢 J3 锚点/破坏 |
+
+**冲突总数：0 处**（两次 `git merge --no-ff` 均自动完成，无手工解冲突）。
+关键语义双保核对（均在合并后 `HEAD` 上实跑）：
+- `git diff --name-only origin/deliver/W8-J4 HEAD -- src/petal3d scripts/build-petal3d.mjs petal3d.html` → **0 个文件**：J4 的 `src/petal3d/*`、`scripts/build-petal3d.mjs`、`petal3d.html` 与分支 tip 完全一致，J3+J4 语义未丢。
+- 相对 `origin/deliver/W8-J3` 的差异恰为 J4 增量（`src/petal3d/audio.js`、`hero.js`、`main.js`、`skills.js`、`ui.js`、`petal3d.html` 等），未出现反向覆盖。
+- `package.json` 仅保留 H5/H4 的 `build:all` 一行差异：`... && npm run build:petal3d && ...`（J4 分支未带该行；合并后 `build:all` 仍会构建 J3/J4 的 3D 包）；版本号仍 `1.0.0-rc.2`。
+- `src/data_ledger*.js`、`src/life.js` 等未触碰；本轮无运行时代码改写（除合并带入）。
+
+### 12.2 构建与包体（`gates/j3j4/build-all.log`）
+- 命令：`npm run build:all`；**exit 0**。
+- 关键原文：`✓ dist/petal3d.html + dist/petal3d.js (1623 KB)`。
+- 实测产物（非空）：
+  - `dist/petal3d.js`：**1,662,320 B = 1623 KB**（非空；与 J4 报告 1623 KB 一致）
+  - `dist/petal3d.html`：**39,350 B**
+  - `dist/yujian.html`：**50,728 B**（非空，保留）
+- 包体演进：J2/H5 基线 `1,580,532 B`（**1544 KB**）→ J3 `1592 KB` → 本轮合入 J3+J4 **1623 KB**（较基线 +79 KB，与 J4 报告一致）。
+
+### 12.3 门禁与回归（`gates/j3j4/`）
+- `node --check src/life.js` + `src/petal3d/*.js`：**OK**（`node-check.log`）。
+- `node scripts/validate-content.mjs`：**ERROR 0 · WARN 2 · exit 0**（既有内容警告，日志 `validate-content.log`）。
+- `npm run release:check`：**exit 0 · 71 PASS / 0 FAIL**（基线 `gates/h4petal/` 同为 71/0；未放宽、未删断言），日志 `release-check.log`。5 条 petal3d 断言原文：
+```text
+PASS petal3d.html 存在
+PASS petal3d.js 存在 · 1623 KB
+PASS 发布树同时含 petal3d.html、petal3d.js、yujian.html（缺任一 FAIL） · dist/petal3d.html + petal3d.js + yujian.html 齐全
+PASS petal3d 产物大小不为 0（petal3d.html / petal3d.js） · petal3d.html=39350 B / petal3d.js=1662320 B（dist）
+PASS publish.sh 同时保留 petal3d 与 yujian 发布清单 · petal3d=true / yujian=true
+```
+- 指定回归（原始日志均在 `gates/j3j4/`）：
+
+| 测试 | 合入前基线 | J3/J4 合入后 | 结论 |
+|---|---|---|---|
+| `test-yujian` | 39 PASS / 0 FAIL | **39 PASS / 0 FAIL** | 绿 |
+| `test-yujian-duel` | 63 PASS / 0 FAIL | **63 PASS / 0 FAIL** | 绿 |
+| `test-shijing` | 125 PASS / 0 FAIL | **125 PASS / 0 FAIL** | 绿 |
+| `test-sw-nav` | 11 PASS / 0 FAIL | **11 PASS / 0 FAIL** | 绿 |
+| `test-title-page` | 31 PASS / 0 FAIL | **31 PASS / 0 FAIL** | 绿 |
+| `test-w7-b5` | 26 PASS / 0 FAIL | **26 PASS / 0 FAIL** | 绿 |
+| `test-w7-j00` | 63 PASS / 1 FAIL（基线） | **63 PASS / 1 FAIL（基线）** | 既有失败未硬改：`FAIL yujian.html 顶部 W7-J00 标注` |
+
+### 12.4 云游全链复走与录屏（`j3j4-walk.json` + `videos/` + `shots/`）
+
+脚本：`docs/review/r21/H5/tools/j3j4_walk.py`（证据归档；仅在 petal3d 页用 init hook 暴露 `debug` 钩子以定位/传送锚点，入口 URL 仍为真实 `index → 云游 → petal3d.html?from=index`）。交互仍走真实 UI：标题点 `#menu-yujian`、启动页 `#btn-start`、炮击 `F`/触屏炮、五技能 `Z/X/V/B/N`（390 为触屏技能键）、落风 `Q`/暂停页「落风结算」、`#btn-home` 进落地 CG。两视口全程 `errors=[]`、`consoleErrors=[]`、`httpErrors=[]`。
+
+| 项 | 1920×1080 | 390×844 |
+|---|---|---|
+| 标题 → 云游 → 风回原 | 标题→云游行→`petal3d.html?from=index`，`petalReady=true`（4.86s） | 同左，`petalReady=true`（4.62s） |
+| 三锚点 | 山门云阶 / 剑冢万剑 / 后山三界门 各停看并截图；位置 `(-140,1060,85)`、`(500,-130,45)`、`(-694,-568,30)` | 同三锚点（竖屏拉远/取景适配），截图见 `shots/390x844/03..05-*.png` |
+| 四类打碎 | `tree-4` / `rock-36` / `post-7` / `sword-6` 全部 `aliveAfter=false`，`destroyed 0→4`，`alive 164→160` | 同目标全部打碎（rock/post 经物理 settle 确认），`destroyed 0→4`，`alive 164→160` |
+| 五技能各一次 | `casts` 1→2→3→4→5，`last` 依次 `nine/slash/orbit/seal/rain` | 同左，`casts` 1→2→3→4→5，`last` 依次 `nine/slash/orbit/seal/rain` |
+| 落风 | `Q` → 结算页 `endVisible=true`，`#btn-home="归 · 山门"` | 暂停页「落风结算」→ 同结算页、同按钮 |
+| 落地 CG | `#btn-home` 后 `cg.active=true, t=0, dur=3.6`；末帧检查 `t=3.47/3.6` | 同左；按游戏时钟 3.6s 逐帧取 24 帧（0.15s/帧） |
+| 山门全景 | 自动落 `panorama.html?pano=gate&nointro=1`，title=`灵墟 · 山门`、`#stage canvas` 就绪、intro 隐藏 | 同左 |
+| 录屏（正常速度） | `j3j4-walk-1920x1080.mp4`：**94.44s**（3.6s CG 含在内；未整体加速） | `j3j4-walk-390x844.mp4`：**47.96s**（同上） |
+| 截图（19 张/视口） | `shots/1920x1080/01-title` … `19-panorama-gate` | `shots/390x844/01-title` … `19-panorama-gate` |
+
+录屏口径与本地性能说明：
+- 两条 MP4 均为 **25fps 容器、1× 运动速度**；仅把本地 SwiftShader 渲染造成的大段静止等待截短（3D 段单帧静态 hold 上限 0.8s），**没有做整体倍速/跳帧加速**；标题→云游与全景段保留真实墙钟时长。
+- 落地 CG 单独按游戏时钟 3.6s（24 帧 × 0.15s）读取真实渲染画面后以 25fps 封装，避免本地 SwiftShader 下 CG 1fps 慢放；**它是 1× 游戏时长，不是加速**。
+- 1920 取证时，本地 SwiftShader 将标准一趟的墙钟拉长到 90 息计时上限附近（五技能前 `elapsed=60.83`）；脚本在五技能前用 `__petal.start(false)` 重开一趟继续取完五技能→落风→CG→全景（`j3j4-walk.json` 已记录 `debugRestartBeforeSkills` 与 `modeAfterRestart=fly`），**这是本地无 GPU 渲染环境的取证手段，不是产品逻辑改动**；390 未触发重开。
+- 两视口四类破坏目标 ID 一致（`tree-4 / rock-36 / post-7 / sword-6`）；五技能施放点均为云阶附近密集点 `(-70.02, 640.27)`。
+
+### 12.5 证据路径（全部在 `docs/review/r21/H5/` 下）
+- 录屏：`j3j4/videos/j3j4-walk-1920x1080.mp4`（11 MB / 94.44s）、`j3j4/videos/j3j4-walk-390x844.mp4`（1.5 MB / 47.96s）；CG 片段 `j3j4/videos/j3j4-cg-{1920x1080,390x844}.mp4`（各 3.6s）。
+- 截图：`j3j4/shots/1920x1080/` 19 张、`j3j4/shots/390x844/` 19 张（01 标题、02 启动页、03-05 三锚点、06-09 四类破坏、10-14 五技能、15 结算、16-18 落地 CG、19 山门全景）。
+- 结构化结果：`j3j4/j3j4-walk.json`（双视口 steps/segments、破坏目标 alive、五技能 casts/last/hits、CG/Pano 状态、errors 与录屏修剪时长）。
+- 脚本：`tools/j3j4_walk.py`；门禁与测试日志：`gates/j3j4/`（`build-all.log`、`release-check.log`、`node-check.log`、`validate-content.log`、`test-*.log`、`record-*.log`、`shots-*.log`）。
+- 临时 raw WebM 已在剪出最终 MP4 后删除，不占仓库；`j3j4-walk.json` 保留其时长/尺寸元数据。
+
+### 12.6 未解决 / 待真机复测
+- **J3/J4 报告中的本机 SwiftShader 墙钟 19–21s 问题未解决，不按已解决处理**：本轮 1920 下启动后首帧飞行仍出现约 20s 墙钟停顿，落地 CG 单帧渲染约 10s；导致 90 息计时按真实墙钟走偏，需要真机 GPU 复测（含启动 ready/首帧/90 息内完赛/CG 帧率）后再定是否优化。
+- 真机复测建议：用标准「御风一趟」在 90 息内不靠 debug 重开完成同一串动作，确认五技能、落地 CG、山门全景与见闻/周上限记账在真实帧率下均正常；本轮仅验证工程合入、构建门禁与本机可复现走查。
+- 版本号仍 `1.0.0-rc.2`（rc.3 发布号归 lead 定）；未推 `main` / `lingxu/integration`。

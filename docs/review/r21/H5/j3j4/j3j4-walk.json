@@ -1,0 +1,1327 @@
+{
+  "viewports": {
+    "390x844": {
+      "record": {
+        "viewport": "390x844",
+        "mode": "record",
+        "steps": {
+          "titleReady": 0.93,
+          "petalReady": 4.62,
+          "start-flight": 19.85,
+          "anchor-cloudstair": 37.32,
+          "anchor-swordtomb": 43.51,
+          "anchor-threegate": 48.44,
+          "destroy-tree": 55.26,
+          "destroy-rock": 60.46,
+          "destroy-post": 65.82,
+          "destroy-sword": 73.99,
+          "skill-nine": 80.97,
+          "skill-slash": 86.82,
+          "skill-orbit": 94.75,
+          "skill-seal": 100.77,
+          "skill-rain": 107.28,
+          "end-screen": 111.84,
+          "panoramaReady": 185.89
+        },
+        "segments": [
+          {
+            "name": "title-to-petal",
+            "start": 0.73,
+            "end": 10.29
+          },
+          {
+            "name": "start-flight",
+            "start": 14.75,
+            "end": 19.85
+          },
+          {
+            "name": "anchor-cloudstair",
+            "start": 30.8,
+            "end": 37.32
+          },
+          {
+            "name": "anchor-swordtomb",
+            "start": 39.7,
+            "end": 43.51
+          },
+          {
+            "name": "anchor-threegate",
+            "start": 45.36,
+            "end": 48.44
+          },
+          {
+            "name": "destroy-tree",
+            "start": 51.11,
+            "end": 55.26
+          },
+          {
+            "name": "destroy-rock",
+            "start": 58.8,
+            "end": 60.46
+          },
+          {
+            "name": "destroy-post",
+            "start": 64.17,
+            "end": 65.82
+          },
+          {
+            "name": "destroy-sword",
+            "start": 69.37,
+            "end": 73.99
+          },
+          {
+            "name": "skill-nine",
+            "start": 76.57,
+            "end": 80.97
+          },
+          {
+            "name": "skill-slash",
+            "start": 84.81,
+            "end": 86.82
+          },
+          {
+            "name": "skill-orbit",
+            "start": 90.8,
+            "end": 94.75
+          },
+          {
+            "name": "skill-seal",
+            "start": 98.74,
+            "end": 100.77
+          },
+          {
+            "name": "skill-rain",
+            "start": 105.12,
+            "end": 107.28
+          },
+          {
+            "name": "end-screen",
+            "start": 107.59,
+            "end": 111.84
+          },
+          {
+            "name": "panorama-hold",
+            "start": 185.89,
+            "end": 188.15
+          }
+        ],
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "titleUrl": "http://127.0.0.1:53101/",
+        "entryUrl": "http://127.0.0.1:53101/petal3d.html?from=index",
+        "petalReadyAt": 632,
+        "modeAfterStart": "fly",
+        "openingState": {
+          "mode": "fly",
+          "calm": false,
+          "journalOpen": false,
+          "scroll": 3.3781167238573278,
+          "petals": 0,
+          "eggsFound": [],
+          "elapsed": 3.6086000000001857,
+          "timeBonus": 0,
+          "timeLeft": 87,
+          "routeMode": "normal",
+          "activeTime": 90,
+          "gateBonus": 12,
+          "mile": 1,
+          "agl": 6.517735918258314,
+          "alt": 0.5132264081741686,
+          "speed": 31.035120231064962,
+          "boosting": 0,
+          "gust": 1,
+          "yaw": -0.7,
+          "pitch": -0.01750947901130864,
+          "roll": 0,
+          "hud": "",
+          "heroReady": true,
+          "realms": 0,
+          "route": {
+            "active": true,
+            "gates": 0,
+            "gateTotal": 4,
+            "seals": 0,
+            "sealTotal": 9,
+            "time": 3.6086000000001857,
+            "complete": false,
+            "rank": null
+          },
+          "goal": {
+            "name": "山门",
+            "x": -140,
+            "y": 32.569399139069695,
+            "z": 640,
+            "index": 0
+          },
+          "camMode": 0,
+          "camName": "chase",
+          "dpr": 1,
+          "shafts": false,
+          "ao": false,
+          "lut": true,
+          "drawCalls": 1,
+          "triangles": 1,
+          "fps": 1,
+          "anchors": {
+            "hum": 0,
+            "atmoStrength": 0,
+            "gateTint": -1
+          },
+          "destruction": {
+            "destroyed": 0,
+            "alive": 164
+          },
+          "cannonCd": 0,
+          "skills": {
+            "cds": {
+              "nine": 0,
+              "slash": 0,
+              "orbit": 0,
+              "seal": 0,
+              "rain": 0
+            },
+            "casts": 0,
+            "hits": 0,
+            "last": "",
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            }
+          },
+          "cg": {
+            "active": false,
+            "t": 0,
+            "dur": 3.6
+          }
+        },
+        "anchors": {
+          "cloudstair": {
+            "view": {
+              "x": -140,
+              "z": 1060,
+              "alt": 85,
+              "yaw": -3.12
+            },
+            "state": {
+              "hum": 0,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 85.01
+          },
+          "swordtomb": {
+            "view": {
+              "x": 560,
+              "z": -140,
+              "alt": 42,
+              "yaw": 2.354
+            },
+            "state": {
+              "hum": 0.02,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 41.99
+          },
+          "threegate": {
+            "view": {
+              "x": -694,
+              "z": -568,
+              "alt": 36,
+              "yaw": 2.149
+            },
+            "state": {
+              "hum": 0,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 35.97
+          }
+        },
+        "destruction": {
+          "before": {
+            "destroyed": 0,
+            "alive": 164
+          },
+          "targets": {
+            "tree": {
+              "id": "tree-4",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 1,
+              "alive": 163
+            },
+            "rock": {
+              "id": "rock-36",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": true,
+              "destroyed": 1,
+              "alive": 163,
+              "aliveAfterSettle": false
+            },
+            "post": {
+              "id": "post-7",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": true,
+              "destroyed": 2,
+              "alive": 162,
+              "aliveAfterSettle": false
+            },
+            "sword": {
+              "id": "sword-6",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 4,
+              "alive": 160
+            }
+          },
+          "after": {
+            "destroyed": 4,
+            "alive": 160
+          }
+        },
+        "skills": {
+          "cluster": {
+            "x": -70.02,
+            "z": 640.27,
+            "alt": 6.0,
+            "yaw": -2.36
+          },
+          "nine": {
+            "casts": 1,
+            "last": "nine",
+            "hits": 1,
+            "cd": 2.14,
+            "destruction": {
+              "destroyed": 5,
+              "alive": 159
+            }
+          },
+          "slash": {
+            "casts": 2,
+            "last": "slash",
+            "hits": 3,
+            "cd": 2.98,
+            "destruction": {
+              "destroyed": 7,
+              "alive": 157
+            }
+          },
+          "orbit": {
+            "casts": 3,
+            "last": "orbit",
+            "hits": 4,
+            "cd": 9.93,
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "seal": {
+            "casts": 4,
+            "last": "seal",
+            "hits": 4,
+            "cd": 6.98,
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "rain": {
+            "casts": 5,
+            "last": "rain",
+            "hits": 4,
+            "cd": 23.98,
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          }
+        },
+        "end": {
+          "mode": "end",
+          "endVisible": true,
+          "take": "这一趟什么也没带回来。风还是好的。",
+          "home": "归 · 山门",
+          "reward": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797700055178
+          },
+          "yujianKey": null
+        },
+        "cgStart": {
+          "active": true,
+          "t": 0,
+          "dur": 3.6
+        },
+        "cgMid": {
+          "active": true,
+          "t": 3.47,
+          "dur": 3.6
+        },
+        "cgClip": "docs/review/r21/H5/j3j4/videos/j3j4-cg-390x844.mp4",
+        "cgClipInfo": {
+          "duration": 3.6,
+          "width": 390,
+          "height": 844,
+          "fps": "25/1"
+        },
+        "panoramaUrl": "http://127.0.0.1:53101/panorama.html?pano=gate&nointro=1",
+        "panorama": {
+          "title": "灵墟 · 山门",
+          "introHidden": true,
+          "hasCanvas": true,
+          "pano": "ready"
+        },
+        "rawVideo": {
+          "path": null,
+          "duration": 189.04,
+          "width": 390,
+          "height": 844,
+          "fps": "25/1",
+          "wallStart": 0.0,
+          "wallClose": 188.28,
+          "note": "temporary raw WebM removed after trimmed MP4 built"
+        },
+        "video": "docs/review/r21/H5/j3j4/videos/j3j4-walk-390x844.mp4",
+        "videoTrimmed": true,
+        "trimInfo": {
+          "pre": 41.4,
+          "pano": 2.96,
+          "clipDurations": {
+            "title-to-petal": 10.24,
+            "start-flight": 3.52,
+            "anchor-cloudstair": 2.28,
+            "anchor-swordtomb": 3.12,
+            "anchor-threegate": 3.08,
+            "destroy-tree": 2.24,
+            "destroy-rock": 1.44,
+            "destroy-post": 1.44,
+            "destroy-sword": 2.24,
+            "skill-nine": 2.24,
+            "skill-slash": 1.64,
+            "skill-orbit": 2.48,
+            "skill-seal": 1.6,
+            "skill-rain": 1.64,
+            "end-screen": 2.2,
+            "panorama-hold": 2.96
+          },
+          "parts": 17
+        },
+        "videoInfo": {
+          "duration": 47.96,
+          "width": 390,
+          "height": 844,
+          "fps": "25/1"
+        },
+        "segmentsRaw": [
+          {
+            "name": "title-to-petal",
+            "start": 0.73,
+            "end": 10.29
+          },
+          {
+            "name": "start-flight",
+            "start": 14.75,
+            "end": 19.85
+          },
+          {
+            "name": "anchor-cloudstair",
+            "start": 30.8,
+            "end": 37.32
+          },
+          {
+            "name": "anchor-swordtomb",
+            "start": 39.7,
+            "end": 43.51
+          },
+          {
+            "name": "anchor-threegate",
+            "start": 45.36,
+            "end": 48.44
+          },
+          {
+            "name": "destroy-tree",
+            "start": 51.11,
+            "end": 55.26
+          },
+          {
+            "name": "destroy-rock",
+            "start": 58.8,
+            "end": 60.46
+          },
+          {
+            "name": "destroy-post",
+            "start": 64.17,
+            "end": 65.82
+          },
+          {
+            "name": "destroy-sword",
+            "start": 69.37,
+            "end": 73.99
+          },
+          {
+            "name": "skill-nine",
+            "start": 76.57,
+            "end": 80.97
+          },
+          {
+            "name": "skill-slash",
+            "start": 84.81,
+            "end": 86.82
+          },
+          {
+            "name": "skill-orbit",
+            "start": 90.8,
+            "end": 94.75
+          },
+          {
+            "name": "skill-seal",
+            "start": 98.74,
+            "end": 100.77
+          },
+          {
+            "name": "skill-rain",
+            "start": 105.12,
+            "end": 107.28
+          },
+          {
+            "name": "end-screen",
+            "start": 107.59,
+            "end": 111.84
+          },
+          {
+            "name": "panorama-hold",
+            "start": 185.89,
+            "end": 188.15
+          }
+        ]
+      },
+      "shots": {
+        "viewport": "390x844",
+        "mode": "shots",
+        "shots": [
+          "01-title",
+          "02-petal3d-start",
+          "03-anchor-cloudstair",
+          "04-anchor-swordtomb",
+          "05-anchor-threegate",
+          "06-destroy-tree",
+          "07-destroy-rock",
+          "08-destroy-post",
+          "09-destroy-sword",
+          "10-skill-nine",
+          "11-skill-slash",
+          "12-skill-orbit",
+          "13-skill-seal",
+          "14-skill-rain",
+          "15-end",
+          "16-cg-1",
+          "17-cg-2",
+          "18-cg-3",
+          "19-panorama-gate"
+        ],
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "destruction": {
+          "tree": {
+            "id": "tree-4",
+            "aliveAfter": false,
+            "destroyed": 1
+          },
+          "rock": {
+            "id": "rock-36",
+            "aliveAfter": false,
+            "destroyed": 2
+          },
+          "post": {
+            "id": "post-7",
+            "aliveAfter": false,
+            "destroyed": 3
+          },
+          "sword": {
+            "id": "sword-6",
+            "aliveAfter": false,
+            "destroyed": 4
+          }
+        },
+        "skills": {
+          "nine": {
+            "casts": 1,
+            "hits": 2,
+            "active": {
+              "nine": true,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 6,
+              "alive": 158
+            }
+          },
+          "slash": {
+            "casts": 1,
+            "hits": 1,
+            "active": {
+              "nine": false,
+              "slash": true,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "orbit": {
+            "casts": 1,
+            "hits": 0,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": true,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "seal": {
+            "casts": 1,
+            "hits": 0,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": true,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "rain": {
+            "casts": 1,
+            "hits": 1,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": true
+            },
+            "destruction": {
+              "destroyed": 9,
+              "alive": 155
+            }
+          }
+        },
+        "cg": [
+          {
+            "active": true,
+            "t": 0.8,
+            "dur": 3.6
+          },
+          {
+            "active": true,
+            "t": 1.95,
+            "dur": 3.6
+          },
+          {
+            "active": true,
+            "t": 3,
+            "dur": 3.6
+          }
+        ],
+        "panoramaUrl": "http://127.0.0.1:37901/panorama.html?pano=gate&nointro=1"
+      }
+    },
+    "1920x1080": {
+      "record": {
+        "viewport": "1920x1080",
+        "mode": "record",
+        "steps": {
+          "titleReady": 1.11,
+          "petalReady": 4.86,
+          "start-flight": 42.9,
+          "anchor-cloudstair": 76.49,
+          "anchor-swordtomb": 100.36,
+          "anchor-threegate": 122.24,
+          "destroy-tree": 146.3,
+          "destroy-rock": 174.37,
+          "destroy-post": 202.05,
+          "destroy-sword": 235.09,
+          "skill-nine": 270.49,
+          "skill-slash": 312.49,
+          "skill-orbit": 352.2,
+          "skill-seal": 391.54,
+          "skill-rain": 433.55,
+          "end-screen": 454.21,
+          "panoramaReady": 718.9
+        },
+        "segments": [
+          {
+            "name": "title-to-petal",
+            "start": 0.91,
+            "end": 14.89
+          },
+          {
+            "name": "start-flight",
+            "start": 23.2,
+            "end": 42.9
+          },
+          {
+            "name": "anchor-cloudstair",
+            "start": 59.21,
+            "end": 76.49
+          },
+          {
+            "name": "anchor-swordtomb",
+            "start": 89.47,
+            "end": 100.36
+          },
+          {
+            "name": "anchor-threegate",
+            "start": 111.54,
+            "end": 122.24
+          },
+          {
+            "name": "destroy-tree",
+            "start": 132.52,
+            "end": 146.3
+          },
+          {
+            "name": "destroy-rock",
+            "start": 159.92,
+            "end": 174.37
+          },
+          {
+            "name": "destroy-post",
+            "start": 188.19,
+            "end": 202.05
+          },
+          {
+            "name": "destroy-sword",
+            "start": 215.56,
+            "end": 235.09
+          },
+          {
+            "name": "skill-nine",
+            "start": 235.24,
+            "end": 270.49
+          },
+          {
+            "name": "skill-slash",
+            "start": 290.85,
+            "end": 312.49
+          },
+          {
+            "name": "skill-orbit",
+            "start": 330.68,
+            "end": 352.2
+          },
+          {
+            "name": "skill-seal",
+            "start": 371.33,
+            "end": 391.54
+          },
+          {
+            "name": "skill-rain",
+            "start": 411.98,
+            "end": 433.55
+          },
+          {
+            "name": "end-screen",
+            "start": 433.6,
+            "end": 454.21
+          },
+          {
+            "name": "panorama-hold",
+            "start": 718.9,
+            "end": 721.32
+          }
+        ],
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "titleUrl": "http://127.0.0.1:43035/",
+        "entryUrl": "http://127.0.0.1:43035/petal3d.html?from=index",
+        "petalReadyAt": 652,
+        "modeAfterStart": "fly",
+        "openingState": {
+          "mode": "fly",
+          "calm": false,
+          "journalOpen": false,
+          "scroll": 1.550573732671508,
+          "petals": 0,
+          "eggsFound": [],
+          "elapsed": 8.699599999999998,
+          "timeBonus": 0,
+          "timeLeft": 82,
+          "routeMode": "normal",
+          "activeTime": 90,
+          "gateBonus": 12,
+          "mile": 0,
+          "agl": 6.508679058901208,
+          "alt": 0.5141320941098793,
+          "speed": 31.017024196075774,
+          "boosting": 0,
+          "gust": 1,
+          "yaw": -0.7,
+          "pitch": -0.018916901630255976,
+          "roll": 0,
+          "hud": "",
+          "heroReady": true,
+          "realms": 0,
+          "route": {
+            "active": true,
+            "gates": 0,
+            "gateTotal": 4,
+            "seals": 0,
+            "sealTotal": 9,
+            "time": 8.699599999999998,
+            "complete": false,
+            "rank": null
+          },
+          "goal": {
+            "name": "山门",
+            "x": -140,
+            "y": 32.569399139069695,
+            "z": 640,
+            "index": 0
+          },
+          "camMode": 0,
+          "camName": "chase",
+          "dpr": 1,
+          "shafts": true,
+          "ao": false,
+          "lut": true,
+          "drawCalls": 1,
+          "triangles": 1,
+          "fps": 0,
+          "anchors": {
+            "hum": 0,
+            "atmoStrength": 0,
+            "gateTint": -1
+          },
+          "destruction": {
+            "destroyed": 0,
+            "alive": 164
+          },
+          "cannonCd": 0,
+          "skills": {
+            "cds": {
+              "nine": 0,
+              "slash": 0,
+              "orbit": 0,
+              "seal": 0,
+              "rain": 0
+            },
+            "casts": 0,
+            "hits": 0,
+            "last": "",
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            }
+          },
+          "cg": {
+            "active": false,
+            "t": 0,
+            "dur": 3.6
+          }
+        },
+        "anchors": {
+          "cloudstair": {
+            "view": {
+              "x": -140,
+              "z": 1060,
+              "alt": 85,
+              "yaw": -3.12
+            },
+            "state": {
+              "hum": 0,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 85.01
+          },
+          "swordtomb": {
+            "view": {
+              "x": 500,
+              "z": -130,
+              "alt": 45,
+              "yaw": 2.069
+            },
+            "state": {
+              "hum": 0,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 44.98
+          },
+          "threegate": {
+            "view": {
+              "x": -694,
+              "z": -568,
+              "alt": 30,
+              "yaw": 2.149
+            },
+            "state": {
+              "hum": 0,
+              "atmoStrength": 0,
+              "gateTint": -1
+            },
+            "agls": 29.97
+          }
+        },
+        "destruction": {
+          "before": {
+            "destroyed": 0,
+            "alive": 164
+          },
+          "targets": {
+            "tree": {
+              "id": "tree-4",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 1,
+              "alive": 163
+            },
+            "rock": {
+              "id": "rock-36",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 2,
+              "alive": 162
+            },
+            "post": {
+              "id": "post-7",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 3,
+              "alive": 161
+            },
+            "sword": {
+              "id": "sword-6",
+              "cannonCdAfterFire": 0.55,
+              "aliveAfter": false,
+              "destroyed": 4,
+              "alive": 160
+            }
+          },
+          "after": {
+            "destroyed": 4,
+            "alive": 160
+          }
+        },
+        "elapsedBeforeSkills": 60.82903333333287,
+        "debugRestartBeforeSkills": {
+          "elapsedBefore": 60.82903333333287,
+          "reason": "local SwiftShader wall time put standard 90s run timer at risk before skills (elapsed > 45s safety threshold)"
+        },
+        "modeAfterRestart": "fly",
+        "skills": {
+          "cluster": {
+            "x": -70.02,
+            "z": 640.27,
+            "alt": 6.0,
+            "yaw": -2.36
+          },
+          "nine": {
+            "casts": 1,
+            "last": "nine",
+            "hits": 1,
+            "cd": 2.15,
+            "destruction": {
+              "destroyed": 1,
+              "alive": 163
+            }
+          },
+          "slash": {
+            "casts": 2,
+            "last": "slash",
+            "hits": 5,
+            "cd": 2.95,
+            "destruction": {
+              "destroyed": 5,
+              "alive": 159
+            }
+          },
+          "orbit": {
+            "casts": 3,
+            "last": "orbit",
+            "hits": 5,
+            "cd": 9.94,
+            "destruction": {
+              "destroyed": 5,
+              "alive": 159
+            }
+          },
+          "seal": {
+            "casts": 4,
+            "last": "seal",
+            "hits": 5,
+            "cd": 6.95,
+            "destruction": {
+              "destroyed": 5,
+              "alive": 159
+            }
+          },
+          "rain": {
+            "casts": 5,
+            "last": "rain",
+            "hits": 5,
+            "cd": 23.95,
+            "destruction": {
+              "destroyed": 5,
+              "alive": 159
+            }
+          }
+        },
+        "end": {
+          "mode": "end",
+          "endVisible": true,
+          "take": "这一趟什么也没带回来。风还是好的。",
+          "home": "归 · 山门",
+          "reward": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797701722540
+          },
+          "yujianKey": null
+        },
+        "cgStart": {
+          "active": true,
+          "t": 0,
+          "dur": 3.6
+        },
+        "cgMid": {
+          "active": true,
+          "t": 3.47,
+          "dur": 3.6
+        },
+        "cgClip": "docs/review/r21/H5/j3j4/videos/j3j4-cg-1920x1080.mp4",
+        "cgClipInfo": {
+          "duration": 3.6,
+          "width": 1920,
+          "height": 1080,
+          "fps": "25/1"
+        },
+        "panoramaUrl": "http://127.0.0.1:43035/panorama.html?pano=gate&nointro=1",
+        "panorama": {
+          "title": "灵墟 · 山门",
+          "introHidden": true,
+          "hasCanvas": true,
+          "pano": "ready"
+        },
+        "rawVideo": {
+          "path": null,
+          "duration": 722.2,
+          "width": 1920,
+          "height": 1080,
+          "fps": "25/1",
+          "wallStart": 0.0,
+          "wallClose": 721.75,
+          "note": "temporary raw WebM removed after trimmed MP4 built"
+        },
+        "video": "docs/review/r21/H5/j3j4/videos/j3j4-walk-1920x1080.mp4",
+        "videoTrimmed": true,
+        "trimInfo": {
+          "pre": 87.72,
+          "pano": 3.12,
+          "clipDurations": {
+            "title-to-petal": 14.68,
+            "start-flight": 6.48,
+            "anchor-cloudstair": 4.8,
+            "anchor-swordtomb": 4.0,
+            "anchor-threegate": 3.96,
+            "destroy-tree": 4.64,
+            "destroy-rock": 4.52,
+            "destroy-post": 4.64,
+            "destroy-sword": 4.08,
+            "skill-nine": 8.4,
+            "skill-slash": 5.36,
+            "skill-orbit": 5.64,
+            "skill-seal": 5.64,
+            "skill-rain": 5.64,
+            "end-screen": 5.24,
+            "panorama-hold": 3.12
+          },
+          "parts": 17
+        },
+        "videoInfo": {
+          "duration": 94.44,
+          "width": 1920,
+          "height": 1080,
+          "fps": "25/1"
+        },
+        "segmentsRaw": [
+          {
+            "name": "title-to-petal",
+            "start": 0.91,
+            "end": 14.89
+          },
+          {
+            "name": "start-flight",
+            "start": 23.2,
+            "end": 42.9
+          },
+          {
+            "name": "anchor-cloudstair",
+            "start": 59.21,
+            "end": 76.49
+          },
+          {
+            "name": "anchor-swordtomb",
+            "start": 89.47,
+            "end": 100.36
+          },
+          {
+            "name": "anchor-threegate",
+            "start": 111.54,
+            "end": 122.24
+          },
+          {
+            "name": "destroy-tree",
+            "start": 132.52,
+            "end": 146.3
+          },
+          {
+            "name": "destroy-rock",
+            "start": 159.92,
+            "end": 174.37
+          },
+          {
+            "name": "destroy-post",
+            "start": 188.19,
+            "end": 202.05
+          },
+          {
+            "name": "destroy-sword",
+            "start": 215.56,
+            "end": 235.09
+          },
+          {
+            "name": "skill-nine",
+            "start": 235.24,
+            "end": 270.49
+          },
+          {
+            "name": "skill-slash",
+            "start": 290.85,
+            "end": 312.49
+          },
+          {
+            "name": "skill-orbit",
+            "start": 330.68,
+            "end": 352.2
+          },
+          {
+            "name": "skill-seal",
+            "start": 371.33,
+            "end": 391.54
+          },
+          {
+            "name": "skill-rain",
+            "start": 411.98,
+            "end": 433.55
+          },
+          {
+            "name": "end-screen",
+            "start": 433.6,
+            "end": 454.21
+          },
+          {
+            "name": "panorama-hold",
+            "start": 718.9,
+            "end": 721.32
+          }
+        ]
+      },
+      "shots": {
+        "viewport": "1920x1080",
+        "mode": "shots",
+        "shots": [
+          "01-title",
+          "02-petal3d-start",
+          "03-anchor-cloudstair",
+          "04-anchor-swordtomb",
+          "05-anchor-threegate",
+          "06-destroy-tree",
+          "07-destroy-rock",
+          "08-destroy-post",
+          "09-destroy-sword",
+          "10-skill-nine",
+          "11-skill-slash",
+          "12-skill-orbit",
+          "13-skill-seal",
+          "14-skill-rain",
+          "15-end",
+          "16-cg-1",
+          "17-cg-2",
+          "18-cg-3",
+          "19-panorama-gate"
+        ],
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "destruction": {
+          "tree": {
+            "id": "tree-4",
+            "aliveAfter": false,
+            "destroyed": 1
+          },
+          "rock": {
+            "id": "rock-36",
+            "aliveAfter": false,
+            "destroyed": 2
+          },
+          "post": {
+            "id": "post-7",
+            "aliveAfter": false,
+            "destroyed": 3
+          },
+          "sword": {
+            "id": "sword-6",
+            "aliveAfter": false,
+            "destroyed": 4
+          }
+        },
+        "skills": {
+          "nine": {
+            "casts": 1,
+            "hits": 2,
+            "active": {
+              "nine": true,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 6,
+              "alive": 158
+            }
+          },
+          "slash": {
+            "casts": 1,
+            "hits": 1,
+            "active": {
+              "nine": false,
+              "slash": true,
+              "orbit": false,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "orbit": {
+            "casts": 1,
+            "hits": 0,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": true,
+              "seal": false,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "seal": {
+            "casts": 1,
+            "hits": 0,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": true,
+              "rain": false
+            },
+            "destruction": {
+              "destroyed": 8,
+              "alive": 156
+            }
+          },
+          "rain": {
+            "casts": 1,
+            "hits": 1,
+            "active": {
+              "nine": false,
+              "slash": false,
+              "orbit": false,
+              "seal": false,
+              "rain": true
+            },
+            "destruction": {
+              "destroyed": 9,
+              "alive": 155
+            }
+          }
+        },
+        "cg": [
+          {
+            "active": true,
+            "t": 0.8,
+            "dur": 3.6
+          },
+          {
+            "active": true,
+            "t": 1.95,
+            "dur": 3.6
+          },
+          {
+            "active": true,
+            "t": 3,
+            "dur": 3.6
+          }
+        ],
+        "panoramaUrl": "http://127.0.0.1:42909/panorama.html?pano=gate&nointro=1"
+      }
+    }
+  },
+  "base": "http://127.0.0.1:42909"
+}
