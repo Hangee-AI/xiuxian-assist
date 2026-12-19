@@ -5,7 +5,7 @@
 - 分支：`deliver/W8-B2`
 - 基线：**`origin/deliver/W8-D6@2b67c94`**（= `origin/main@5908541` + W8-D6 两笔提交 `8017f14`、`2b67c94`）。按卡面要求先 fetch `deliver/W8-D6` 并以它为基线，保留 D6 对 `docs/store/landing.html` 的 22 处 R-19-01 口径修改，未把旧数字改回去。
 - 内容 commit：`36073bfb49e35809a320905f42062856225e4ba5`（`feat(W8-B2): 商店页/落地页 1.0 版（W7-SS 实机图 + Steam 胶囊 + 预告片位 + 合规链接占位）`）
-- 本报告 commit：见文末「提交与推送」。
+- 本报告 commit：`34018de4deab96771ae32e3ecc3316bb04dbb656`（回填推送回执后另有小提交，见文末）。
 - 依据：`docs/handoff/DISPATCH_W8_1_0_RELEASE.md` W8-B2；`docs/handoff/RULINGS_2026-12-19.md` R-19-01 / R-19-03 / R-19-07
 - 边界：只改 `docs/store/**` 与新增本报告；未碰热文件（`src/scenes.js`、`scenes.html`、`index.html`、`src/life.js`、`scripts/publish.sh`）；未改路由/存档 key；未新增依赖；未推 main / integration；未 force。
 
@@ -86,5 +86,10 @@ curl -sS -o /dev/null -w "%{http_code}\n" -L --max-time 20 https://xiuxian1-a10.
 ## 5. 提交与推送
 
 - 内容 commit：`36073bfb49e35809a320905f42062856225e4ba5`
-- 报告 commit：待本报告提交后回填
-- 推送目标：仅 `deliver/W8-B2`（不推 main / integration，不 force）；推送结果与 `git ls-remote` 回执见交回说明。
+- 报告 commit：`34018de4deab96771ae32e3ecc3316bb04dbb656`
+- 推送目标：仅 `deliver/W8-B2`（不推 main / integration，不 force）；`git -c credential.helper= push origin HEAD:refs/heads/deliver/W8-B2` → `PUSH_RC=0`（非 403，未用 bundle）。
+- 推送回执：
+  ```text
+  34018de4deab96771ae32e3ecc3316bb04dbb656	refs/heads/deliver/W8-B2
+  ```
+- 凭据：PAT 仅经进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`）；已清 `credential.helper`；未写入 remote URL / `.git/config` / commit message / 报告 / 日志；用后删除临时脚本。
