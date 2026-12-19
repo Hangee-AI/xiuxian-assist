@@ -118,5 +118,7 @@ grep -n "LEGAL_PLACEHOLDER" src/legal-config.js
 ## 6. 推送回执
 
 - 分支：`deliver/W8-D4`（从 `origin/main@5908541` 切出，非 force）。
-- 提交：`f4f7b8a`（清单 + 注记 + 证据）。
-- 推送结果（推送后实测）：见下方 `git ls-remote` 回填；未推 `main` / `integration`，未 force，未改 tag，未部署；token 仅经临时 `GIT_ASKPASS`，未落盘仓库/报告/日志，脚本已删。
+- 提交：`f4f7b8a`（清单 + 注记 + 证据）→ `fed1098`（本报告）。
+- 推送结果：`git push origin deliver/W8-D4` **exit 0**（未 403）。
+- `git ls-remote` 实测：`fed109868e6e139d352494c956fc25f7aca21f51	refs/heads/deliver/W8-D4`。
+- 未推 `main` / `integration`，未 force，未改 tag，未部署；token 仅经临时 `GIT_ASKPASS`，未落盘仓库/报告/日志，脚本已删。
