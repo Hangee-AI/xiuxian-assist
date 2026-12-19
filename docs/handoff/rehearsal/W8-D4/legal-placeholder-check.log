@@ -1,0 +1,36 @@
+== node --check src/legal-config.js ==
+exit=0
+== grep TODO(用户填写) ==
+5: *   1. 主体名 / 备案号 / 版号 / 联系方式 / 生效日期一律留 TODO(用户填写)，
+15:export const LEGAL_PLACEHOLDER = 'TODO(用户填写)';
+grep_TODO_exit=0
+== grep LEGAL_PLACEHOLDER in legal-config.js ==
+15:export const LEGAL_PLACEHOLDER = 'TODO(用户填写)';
+19:  effectiveDate: LEGAL_PLACEHOLDER,
+21:    name: LEGAL_PLACEHOLDER,        // 运营主体全称
+22:    publisher: LEGAL_PLACEHOLDER,   // 发行 / 出版主体
+23:    icp: LEGAL_PLACEHOLDER,         // 网站备案号（如适用）
+24:    approval: LEGAL_PLACEHOLDER,    // 版号 / 出版审批状态
+25:    contactEmail: LEGAL_PLACEHOLDER, // 客服 / 合规联系邮箱
+26:    address: LEGAL_PLACEHOLDER,     // 联系地址（如适用）
+== placeholder-backed fields (lines 15-30) ==
+    15	export const LEGAL_PLACEHOLDER = 'TODO(用户填写)';
+    16	
+    17	export const LEGAL_CONFIG = Object.freeze({
+    18	  version: `v${pkg.version}`,
+    19	  effectiveDate: LEGAL_PLACEHOLDER,
+    20	  operator: Object.freeze({
+    21	    name: LEGAL_PLACEHOLDER,        // 运营主体全称
+    22	    publisher: LEGAL_PLACEHOLDER,   // 发行 / 出版主体
+    23	    icp: LEGAL_PLACEHOLDER,         // 网站备案号（如适用）
+    24	    approval: LEGAL_PLACEHOLDER,    // 版号 / 出版审批状态
+    25	    contactEmail: LEGAL_PLACEHOLDER, // 客服 / 合规联系邮箱
+    26	    address: LEGAL_PLACEHOLDER,     // 联系地址（如适用）
+    27	  }),
+    28	  maker: '灵墟项目组',
+    29	  age: Object.freeze({
+    30	    min: 12,
+    31	    badge: '12+',
+== raw __FIELD__ tokens ==
+53:          '运营主体：__OPERATOR__；联系邮箱：__CONTACT__；生效日期：__EFFECTIVE__；备案号：__ICP__；版号 / 出版审批：__APPROVAL__。',
+128:          '运营主体：__OPERATOR__；联系邮箱：__CONTACT__；生效日期：__EFFECTIVE__。',
