@@ -147,5 +147,7 @@ cache-control: public, max-age=0, must-revalidate, public, max-age=604800
 ## 5. 推送回执
 
 - 分支：`deliver/W8-E1`（从 `origin/main@5908541` 切出，非 force）。
-- 提交：`94acfc9`（清单 + 证据 + 本报告）。
-- 推送结果（推送后实测）：见下一行，`git ls-remote` 为证；未推 `main` / `integration`，未 force，未改 tag，未部署；token 仅经临时 `GIT_ASKPASS`，未落盘到仓库/报告/日志，脚本已删。
+- 提交：`94acfc9`（清单 + 证据）→ `b33b1fb`（本报告）。
+- 推送结果：`git push origin deliver/W8-E1` **exit 0**（未 403；token 仅经临时 `GIT_ASKPASS`，未落盘到仓库/报告/日志，脚本已删）。
+- `git ls-remote` 实测：`b33b1fbdd961f976f25b16e0f782eb4fbb338eee	refs/heads/deliver/W8-E1`。
+- 未推 `main` / `integration`，未 force，未改 tag，未部署。
