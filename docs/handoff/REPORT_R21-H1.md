@@ -7,7 +7,7 @@
 - 仓库：`https://github.com/Hangee-AI/xiuxian-assist.git`
 - 基线：`main = d5fd84da311b3df31b4328a355749d93b1c3b1bc`（`git fetch origin --tags && git reset --hard origin/main`）
 - 分支：`deliver/R21-H1`（从 `origin/main` 拉，未 force、未推 `main`、未推 `lingxu/integration`）
-- 本卡代码/证据提交：`eda65be82e7597d7e0de0dd40f5937edc4a8fb21`（分支 `deliver/R21-H1`）；回填本报告 SHA 后 amend，最终 HEAD 以 `git rev-parse HEAD` 为准
+- 本卡代码/证据提交：`27d1bae481718e68a74eb0b66c540d94c56141ab`（分支 `deliver/R21-H1`）；随后仅追加本行 SHA 回填的报告提交，最终 HEAD 以 `git rev-parse HEAD` 为准
 - 改动文件（严格遵守文件边界）：
   - 修改：`src/scenes.js`、`scripts/release-check.mjs`
   - 新增文档：`docs/packaging/ASSET-PURPOSE-v3.md`、`docs/handoff/ASSET-VETO.md`、`docs/handoff/REPORT_R21-H1.md`
