@@ -79,3 +79,11 @@ $ git show --stat --oneline 0148fb27f70cd29c3643fc03907ef65aed44a2fa
 3. **待 user/lead 填**：联系人、年龄门槛、报酬/答谢、保存期、有效样本口径（主文档 §11）。
 4. **玩家一页纸**：由 W8-C2（`docs/packaging/playtest/PLAYER-HANDOUT.md`）提供，本包打包指引已预留玩家包位置。
 5. **线上现状**：当前线上为 `v1.0.0-rc.2`，仅可用于流程彩排，不得混入 1.0.0 正式样本（主文档 §1.1 已注明）。
+
+---
+
+## 5. 推送回执
+
+- 已推送分支：`deliver/W8-C1`（未 force、未推 main/integration）。
+- 远端核验：`git ls-remote --heads origin deliver/W8-C1` 返回本分支 ref；交付提交 `0148fb27f70cd29c3643fc03907ef65aed44a2fa` 已在远端分支历史中（可用 `git merge-base --is-ancestor 0148fb27f70cd29c3643fc03907ef65aed44a2fa origin/deliver/W8-C1` 复核）。
+- 凭证：临时 `GIT_ASKPASS` 提供 `x-access-token` + PAT，已删除脚本；token 未落盘、未写入 remote URL/commit message/报告/日志。
