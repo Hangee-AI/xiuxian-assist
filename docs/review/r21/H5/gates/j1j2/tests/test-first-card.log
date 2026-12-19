@@ -1,0 +1,16 @@
+PASS 1440x900 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 1440x900 开局每屏 ≤80 字 · identity=32字 · fate=61字(首卡后)
+PASS 1440x900 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=61字 展开后+341字
+PASS 1440x900 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 1440x900 无 JS pageError · 0
+[1440x900] first-card playerSec = 19.5s
+[1440x900] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+PASS 390x844 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 390x844 开局每屏 ≤80 字 · identity=32字 · fate=64字(首卡后)
+PASS 390x844 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=64字 展开后+337字
+PASS 390x844 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 390x844 无 JS pageError · 0
+[390x844] first-card playerSec = 19.5s
+[390x844] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+================ 汇总 ================
+PASS 10 · FAIL 0

@@ -1,0 +1,29 @@
+BASE http://127.0.0.1:54089
+=== J1 1920x1080
+  J1 persisted None card None video None err TimeoutError: Page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+ 0
+=== J2 1920x1080
+  J2 claim None -> None reward None video None err TimeoutError: Page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+ 0
+=== J1 390x844
+  J1 persisted False card 三界门径 · 三道门 video 229.72 err None 0
+=== J2 390x844
+  J2 claim None -> None reward None video None err TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#btn-start")
+    - locator resolved to <button type="button" id="btn-start" class="btn solid">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+ 0
+WROTE /workspace/repo/docs/review/r21/H5/j1j2/j1j2-walk.json

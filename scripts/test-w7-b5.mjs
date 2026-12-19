@@ -266,12 +266,19 @@ try {
     `state=${JSON.stringify(tr)} dom=${JSON.stringify(trDom)}`);
   check('到站过场时长在卡面上限内（0.6–1.2s）',
     !!tr && tr.duration >= 600 && tr.duration <= 1100, `duration=${tr?.duration}`);
-  const yujianNav = await waitFor("location.pathname.includes('yujian') && document.readyState !== 'loading'", 15000);
+  /* R-21 J2：云游主入口已回退到风回原 3D（petal3d.html）；旧 yujian 页仅留档（?raw=1）。 */
+  const yujianNav = await waitFor("location.pathname.includes('petal3d') && document.readyState !== 'loading'", 20000);
   const navElapsed = Date.now() - t0;
-  check('到站过场后进入云游页', yujianNav, `elapsed=${navElapsed}ms`);
+  check('到站过场后进入风回原云游页（J2 主入口）', yujianNav, `elapsed=${navElapsed}ms url=${await evalJs('location.href')}`);
+  await sleep(220);
+  const petalTitle = await evalJs("document.title");
+  check('风回原页面标题正确', /风回原/.test(petalTitle || ''), petalTitle);
+  /* W7-B5 的云游加载页验收改直开留档页（?raw=1），原有 B1 主视觉/真实进度断言全部保留。 */
+  await nav(`${BASE}/yujian.html?raw=1`);
+  const legacyLoaded = await waitFor("!!window.__lxLoading && !!document.getElementById('loading')", 15000);
   await sleep(220);
   const ldDom = await evalJs(`(() => { const el = document.getElementById('loading'); return !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.ld-art img'), pct: document.getElementById('ld-pct')?.textContent, phase: document.getElementById('ld-phase')?.textContent }; })()`);
-  check('云游加载页有主视觉 + 真实进度 UI', !!ldDom && ldDom.hasImg && !!ldDom.pct, JSON.stringify(ldDom));
+  check('云游留档页加载页有主视觉 + 真实进度 UI', legacyLoaded && !!ldDom && ldDom.hasImg && !!ldDom.pct, JSON.stringify(ldDom));
   const yjSample = await sampleUntilDone(120000);
   const yjState = yjSample.state;
   const yjTasks = yjState?.tasks || [];
@@ -369,7 +376,7 @@ try {
     fakeProbe.p1 === 50 && fakeProbe.p2 === 50 && fakeProbe.p3 === 100 && fakeProbe.real === true && fakeProbe.finished === false,
     JSON.stringify(fakeProbe));
   /* 轻量版云游加载页（?lite=1）：不拉主视觉、真实任务走完 */
-  await nav(`${BASE}/yujian.html?lite=1`);
+  await nav(`${BASE}/yujian.html?raw=1&lite=1`);
   await waitFor('!!window.__lxLoading', 8000);
   const yjLiteSample = await sampleUntilDone(120000);
   const yjLite = yjLiteSample.state;

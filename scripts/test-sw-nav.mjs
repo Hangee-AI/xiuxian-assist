@@ -360,7 +360,8 @@ try {
   /* 其余受影响入口（离线直进同样不能 ERR_FAILED） */
   for (const [name, p, expr] of [
     ['后山秘境', '/shijing.html?from=index', "document.title.includes('后山') || !!window.__shijing"],
-    ['云游御剑', '/yujian.html?from=index', "document.title.includes('云游') || !!window.__yujian"],
+    ['云游·风回原', '/petal3d.html?from=index', "document.title.includes('风回原') || !!document.getElementById('game')"],
+    ['旧云游入口跳风回原', '/yujian.html?from=index', "document.title.includes('风回原') || !!document.getElementById('game')"],
     ['剑狱', '/dungeon.html?from=index', "document.title.includes('剑狱')"],
   ]) {
     resetBucket();

@@ -1,0 +1,561 @@
+{
+  "viewports": {
+    "390x844": {
+      "j2": {
+        "steps": {
+          "title": 1.14,
+          "petal3d-url": 8.46,
+          "petal-ready": 49.4,
+          "fly": 72.94,
+          "end": 95.45,
+          "home": 98.43,
+          "claim": 101.44,
+          "reload": 103.15
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "entryUrl": "http://127.0.0.1:46623/petal3d.html?from=index",
+        "beforeFinish": {
+          "mode": "fly",
+          "petals": 360,
+          "mile": 326,
+          "eggs": [
+            "cliff"
+          ],
+          "realms": 3,
+          "timeLeft": 65
+        },
+        "endUi": {
+          "take": "灵石 +4\n药材 +2\n悟 +1\n符 +1",
+          "week": "本周已取：灵石 24/24 · 悟 4/4 · 药材 6/6 · 符 2/2（到顶了，多出来的留在风里）",
+          "mile": "326",
+          "petals": "360",
+          "eggs": "1",
+          "realms": "3",
+          "homeText": "归"
+        },
+        "rewardAfterLand": {
+          "week": 2972,
+          "earned": {
+            "lingshi": 24,
+            "wu": 4,
+            "herb": 6,
+            "charm": 2
+          },
+          "pending": {
+            "lingshi": 4,
+            "wu": 1,
+            "herb": 2,
+            "charm": 1
+          },
+          "lastRunAt": 1797667535693
+        },
+        "petalSaveAfterLand": {
+          "best": 326,
+          "bestPetals": 360,
+          "totalPetals": 360,
+          "eggs": [
+            "cliff"
+          ],
+          "news": [
+            "cliff"
+          ],
+          "realms": [
+            "peak",
+            "mound",
+            "trib"
+          ],
+          "runs": 1,
+          "lastAt": 1797667535693,
+          "trial": {
+            "bestTime": 0,
+            "bestRank": "",
+            "bestSeals": 0,
+            "clears": 0,
+            "runs": 1
+          }
+        },
+        "homeUrl": "http://127.0.0.1:46623/index.html",
+        "claim": {
+          "before": {
+            "lingshi": 26,
+            "wu": 12,
+            "herb": 5,
+            "charm": 1
+          },
+          "after": {
+            "lingshi": 30,
+            "wu": 14,
+            "herb": 7,
+            "charm": 2
+          },
+          "rewardAfterClaim": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 24,
+              "wu": 4,
+              "herb": 6,
+              "charm": 2
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797667535693
+          },
+          "yujianKey": null,
+          "chronicleTail": [
+            {
+              "year": 34,
+              "kind": "deed",
+              "text": "第1幕 · 山门：踏入筑基（寿元 +3 · 道行 +12）",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "deed",
+              "text": "第2幕 · 内门：处成一位交心的人（道行 +12 · 悟 +1）",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "omen",
+              "text": "你在风回原上飞了一趟，带回来：灵石 +4，药材 +2，符 +1，悟 +1。",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "omen",
+              "text": "风回原见闻：断崖剑痕。",
+              "npc": null
+            }
+          ]
+        },
+        "afterReload": {
+          "lingshi": 30,
+          "wu": 14,
+          "herb": 7,
+          "charm": 2,
+          "reward": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 24,
+              "wu": 4,
+              "herb": 6,
+              "charm": 2
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797667535693
+          }
+        },
+        "video": "docs/review/r21/H5/j1j2/videos/j2-petal3d-390x844.mp4",
+        "videoDurationSec": 55.0,
+        "videoRawDurationSec": 104.12,
+        "videoSpeed": 1.89
+      },
+      "j1": {
+        "steps": {
+          "scenes-map": 2.95,
+          "shijing-back": 11.4,
+          "five-scenes": 122.09,
+          "card": 165.52,
+          "journal": 208.19,
+          "back-map": 218.84,
+          "reenter": 233.57
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "initial": {
+          "scene": "back",
+          "quality": "mid",
+          "merit": 120,
+          "year": 34,
+          "dao": 178,
+          "progress": {
+            "got": 0,
+            "total": 20
+          },
+          "on": 2,
+          "totalPoints": 20,
+          "scenes": [
+            "back",
+            "abyss",
+            "grove",
+            "burn",
+            "deep"
+          ]
+        },
+        "fiveScenes": [
+          {
+            "scene": "back",
+            "on": 2
+          },
+          {
+            "scene": "abyss",
+            "on": 2
+          },
+          {
+            "scene": "grove",
+            "on": 4
+          },
+          {
+            "scene": "burn",
+            "on": 1
+          },
+          {
+            "scene": "deep",
+            "on": 4
+          }
+        ],
+        "card": {
+          "method": "click-label-near",
+          "data": {
+            "title": "三界门径 · 三道门",
+            "kicker": "观景笺 · 第 壹 景 · 后山",
+            "note": "入账道行 +2 · 药 +1　已记入命簿。",
+            "text": "三道石门并立：左边通心渊，右边通烬灯，中间那道，是剑狱。门楣上都没上锁——锁在门后头，要进去的人自己带上。"
+          },
+          "before": {
+            "got": 0,
+            "merit": 120,
+            "year": 34,
+            "dao": 178
+          },
+          "after": {
+            "got": 1,
+            "merit": 122,
+            "year": 34,
+            "dao": 180
+          }
+        },
+        "journal": {
+          "prog": "已观 1 / 20",
+          "rows": 20,
+          "scenes": 5,
+          "firstRow": "三界门径 · 三道门\n已观\n重观 →"
+        },
+        "afterMap": {
+          "url": "http://127.0.0.1:38617/scenes.html?scene=map",
+          "year": 34,
+          "merit": 122,
+          "lingshi": 26
+        },
+        "reenter": {
+          "scene": "back",
+          "merit": 122,
+          "year": 34,
+          "dao": 180,
+          "got": 1,
+          "total": 20
+        },
+        "afterCardSave": {
+          "obs": {
+            "sj_back_1": 34
+          },
+          "merit": 122,
+          "year": 34
+        },
+        "reenterSave": {
+          "obs": {
+            "sj_back_1": 34
+          },
+          "merit": 122,
+          "year": 34
+        },
+        "persisted": true,
+        "video": "docs/review/r21/H5/j1j2/videos/j1-shijing-390x844.mp4",
+        "videoDurationSec": 55.0,
+        "videoRawDurationSec": 234.48,
+        "videoSpeed": 4.26
+      }
+    },
+    "1920x1080": {
+      "j2": {
+        "steps": {
+          "title": 2.22,
+          "petal3d-url": 14.01,
+          "petal-ready": 40.13,
+          "fly": 91.99,
+          "end": 159.27,
+          "home": 169.8,
+          "claim": 174.14,
+          "reload": 175.93
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "entryUrl": "http://127.0.0.1:51615/petal3d.html?from=index",
+        "beforeFinish": {
+          "mode": "fly",
+          "petals": 360,
+          "mile": 323,
+          "eggs": [
+            "cliff"
+          ],
+          "realms": 3,
+          "timeLeft": 39
+        },
+        "endUi": {
+          "take": "灵石 +4\n药材 +2\n悟 +1\n符 +1",
+          "week": "本周已取：灵石 24/24 · 悟 4/4 · 药材 6/6 · 符 2/2（到顶了，多出来的留在风里）",
+          "mile": "324",
+          "petals": "360",
+          "eggs": "1",
+          "realms": "3",
+          "homeText": "归"
+        },
+        "rewardAfterLand": {
+          "week": 2972,
+          "earned": {
+            "lingshi": 24,
+            "wu": 4,
+            "herb": 6,
+            "charm": 2
+          },
+          "pending": {
+            "lingshi": 4,
+            "wu": 1,
+            "herb": 2,
+            "charm": 1
+          },
+          "lastRunAt": 1797670881854
+        },
+        "petalSaveAfterLand": {
+          "best": 324,
+          "bestPetals": 360,
+          "totalPetals": 360,
+          "eggs": [
+            "cliff"
+          ],
+          "news": [
+            "cliff"
+          ],
+          "realms": [
+            "peak",
+            "mound",
+            "trib"
+          ],
+          "runs": 1,
+          "lastAt": 1797670881854,
+          "trial": {
+            "bestTime": 0,
+            "bestRank": "",
+            "bestSeals": 0,
+            "clears": 0,
+            "runs": 1
+          }
+        },
+        "homeUrl": "http://127.0.0.1:51615/index.html",
+        "claim": {
+          "before": {
+            "lingshi": 26,
+            "wu": 12,
+            "herb": 5,
+            "charm": 1
+          },
+          "after": {
+            "lingshi": 30,
+            "wu": 14,
+            "herb": 7,
+            "charm": 2
+          },
+          "rewardAfterClaim": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 24,
+              "wu": 4,
+              "herb": 6,
+              "charm": 2
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797670881854
+          },
+          "yujianKey": null,
+          "chronicleTail": [
+            {
+              "year": 34,
+              "kind": "deed",
+              "text": "第1幕 · 山门：踏入筑基（寿元 +3 · 道行 +12）",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "deed",
+              "text": "第2幕 · 内门：处成一位交心的人（道行 +12 · 悟 +1）",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "omen",
+              "text": "你在风回原上飞了一趟，带回来：灵石 +4，药材 +2，符 +1，悟 +1。",
+              "npc": null
+            },
+            {
+              "year": 34,
+              "kind": "omen",
+              "text": "风回原见闻：断崖剑痕。",
+              "npc": null
+            }
+          ]
+        },
+        "afterReload": {
+          "lingshi": 30,
+          "wu": 14,
+          "herb": 7,
+          "charm": 2,
+          "reward": {
+            "week": 2972,
+            "earned": {
+              "lingshi": 24,
+              "wu": 4,
+              "herb": 6,
+              "charm": 2
+            },
+            "pending": {
+              "lingshi": 0,
+              "wu": 0,
+              "herb": 0,
+              "charm": 0
+            },
+            "lastRunAt": 1797670881854
+          }
+        },
+        "video": "docs/review/r21/H5/j1j2/videos/j2-petal3d-1920x1080.mp4",
+        "videoDurationSec": 55.0,
+        "videoRawDurationSec": 177.76,
+        "videoSpeed": 3.23
+      },
+      "j1": {
+        "steps": {
+          "scenes-map": 4.36,
+          "shijing-back": 26.12,
+          "five-scenes": 268.81,
+          "card": 369.94,
+          "journal": 409.05,
+          "back-map": 424.61,
+          "reenter": 469.06
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "httpErrors": [],
+        "initial": {
+          "scene": "back",
+          "quality": "high",
+          "merit": 120,
+          "year": 34,
+          "dao": 178,
+          "progress": {
+            "got": 0,
+            "total": 20
+          },
+          "on": 4,
+          "totalPoints": 20,
+          "scenes": [
+            "back",
+            "abyss",
+            "grove",
+            "burn",
+            "deep"
+          ]
+        },
+        "fiveScenes": [
+          {
+            "scene": "back",
+            "on": 4
+          },
+          {
+            "scene": "abyss",
+            "on": 4
+          },
+          {
+            "scene": "grove",
+            "on": 4
+          },
+          {
+            "scene": "burn",
+            "on": 4
+          },
+          {
+            "scene": "deep",
+            "on": 4
+          }
+        ],
+        "card": {
+          "method": "click-label-near",
+          "data": {
+            "title": "三界门径 · 三道门",
+            "kicker": "观景笺 · 第 壹 景 · 后山",
+            "note": "入账道行 +2 · 药 +1　已记入命簿。",
+            "text": "三道石门并立：左边通心渊，右边通烬灯，中间那道，是剑狱。门楣上都没上锁——锁在门后头，要进去的人自己带上。"
+          },
+          "before": {
+            "got": 0,
+            "merit": 120,
+            "year": 34,
+            "dao": 178
+          },
+          "after": {
+            "got": 1,
+            "merit": 122,
+            "year": 34,
+            "dao": 180
+          }
+        },
+        "journal": {
+          "prog": "已观 1 / 20",
+          "rows": 20,
+          "scenes": 5,
+          "firstRow": "三界门径 · 三道门\n已观\n重观 →"
+        },
+        "afterMap": {
+          "url": "http://127.0.0.1:38451/scenes.html?scene=map",
+          "year": 34,
+          "merit": 122,
+          "lingshi": 26
+        },
+        "reenter": {
+          "scene": "back",
+          "merit": 122,
+          "year": 34,
+          "dao": 180,
+          "got": 1,
+          "total": 20
+        },
+        "afterCardSave": {
+          "obs": {
+            "sj_back_1": 34
+          },
+          "merit": 122,
+          "year": 34
+        },
+        "reenterSave": {
+          "obs": {
+            "sj_back_1": 34
+          },
+          "merit": 122,
+          "year": 34
+        },
+        "persisted": true,
+        "video": "docs/review/r21/H5/j1j2/videos/j1-shijing-1920x1080.mp4",
+        "videoDurationSec": 55.0,
+        "videoRawDurationSec": 469.12,
+        "videoSpeed": 8.53
+      }
+    }
+  },
+  "base": "http://127.0.0.1:51615"
+}

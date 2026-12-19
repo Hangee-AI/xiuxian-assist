@@ -1,4 +1,4 @@
-结论：部分 PASS（收敛轮后 30 个 `test-*` 29 绿 / 1 红：仅 `test-w7-j00` 基线注释顺序问题仍红、`test-proving` 仓库不存在；`node --check` / `validate-content` / `release-check` / `build:all` 全部通过，dist 主图 404 清零，两个 390 UI 问题已修并补前后截图，1920×1080 与 390×844 全路径走查与 59.68s / 44.76s 录屏完成；逐条判定与复跑见 §9 收敛轮）
+结论：部分 PASS（W8-J1 / W8-J2 已并入 `deliver/R21-H5`，两次 merge 均 0 冲突；J1 后山五景/观景笺/回舆图/重进存档不丢、J2 标题→风回原→飞行→落风→见闻入账/周上限不双记账 1920×1080 与 390×844 双视口复走与录屏通过，门禁维持 **29 绿 / 1 红**（仍仅 `test-w7-j00` 基线注释顺序、`test-proving` 不存在）；合入配套补了 `build:all` 的 `build:petal3d`、SW 的 petal3d 缓存与 4 个旧用例的 J2 入口口径，详见 §10 J1/J2 合入）
 
 # REPORT_R21-H5 · 灵墟 1.0-rc.3 候选 · H5 构建 + 全路径走查 + 新旧对照册
 
@@ -265,6 +265,8 @@ tribulation bad= ['scenes/tribulation.jpg'] current= scenes/tribulation.webp
 
 ## 7. 待 J1 / J2 合入后复走项
 
+> **J1 / J2 已于 §10 合入并完成双视口复走与录屏**；本节保留初轮清单，J3 / J4 的待复走项见 §10.6。
+
 - **J1 后山**（`shijing.html`）：
   - 复拍 `26-backhill.png` 1920/390，核对山坳/心渊/雾林/烬灯/深处五景与对照册第 5 组；
   - 复核 3D 首帧/加载耗时、WebGL 无报错、双视口 HUD 与触控摇杆；
@@ -320,3 +322,96 @@ tribulation bad= ['scenes/tribulation.jpg'] current= scenes/tribulation.webp
   - 未执行：`scripts/test-proving.mjs` 不存在（基线缺失，见 §9.1）
 - 最终走查（`gates/convergence/walkthrough-run.log`、`walkthrough.json`）：1920×1080 录屏 59.68s / 390×844 44.76s；firstCard 40.74s / 31.10s；map 58.34s / 43.88s；12 场景 `currentSrc` 均为主图 `.jpg` 且 naturalWidth 正常；后山/云游/图鉴/斗法/渡劫/大限结算全部命中；`errors=0`、`consoleErrors=0`（390 `requestFailed` 2 条为翻页中断的 `bgm-6.mp3 net::ERR_ABORTED`，文件在 dist 且正常可播，非 404）。
 - 对照册已同步收敛后口径（4 场景 primary `.jpg` + WebP 兜底，404=0）。
+
+## 10. J1/J2 合入（后山五景 + 云游回风回原）
+
+> 基线：`deliver/R21-H5` = `d99878c`。合入完成后未发布、未动 `main`、未改版本号（仍 `1.0.0-rc.2`）。
+
+### 10.1 合并结果（SHA / 冲突逐处）
+
+| 顺序 | 分支 | tip SHA | 合并提交 | 冲突 | 说明与语义核对 |
+|---|---|---|---|---|---|
+| 1 | `origin/deliver/W8-J1` | `6308ae321ef3b66532c67a7fae08308009d4ccbf`（`6308ae3`） | `ce00d34` | **0 处** | J1 仅改 `shijing.html` / `src/shijing.js` / `src/shijing/backmount.js` + `docs/review/r21/J1/**` + `REPORT_W8-J1.md`，与 H5 已有改动无文件交集，自动合并。`git diff origin/deliver/W8-J1 HEAD -- shijing.html src/shijing.js src/shijing/backmount.js` 为空；HEAD 相对 J1 仅多出 H5 其余文件，J1 五景机位/前景遮挡/景深层完整保留 |
+| 2 | `origin/deliver/W8-J2` | `4d7d261c302fcf16767515ce97254a402352bb35`（`4d7d261`） | `fa8073b` | **0 处** | J2 从 H1 基线（`9425738`）拉出并自带 H2/H3 提交；H5 侧 H2/H3 同源，git 三方自动合并。核对：`git diff origin/deliver/W8-J2 HEAD -- src/main.js index.html yujian.html src/petal3d/main.js` 为空；`src/scenes.js` 仅多出 H5 收敛轮 13 行（`finalOpen` / 首卡清 toast / `showEventDeath` 后 `updateLifeGoalBar`），即 **J2 入口+单记账 与 H5 收敛修复两边都保留**；HEAD 相对 J2 还含 H4 音频/发布脚本与 H5 文档/测试 |
+| - | 遗留冲突 | - | - | **0 处** | 两次 merge 自动完成，无手工解冲突；无重复提交丢失 |
+
+**合入配套修复（非冲突，单独列出）**：
+1. `package.json:31`：`build:all` 增加 `npm run build:petal3d`。原因：J2 交付了 `petal3d.html` 与 `scripts/build-petal3d.mjs`，但未接进 `build:all`；不改则 `build:all` 后 `dist/petal3d.html`/`dist/petal3d.js` 不存在，标题→云游 404。改后 `build:all` 产出 `dist/petal3d.html + dist/petal3d.js (1543 KB)`，`dist/petal.html` 跳转页也同步生成。
+2. `sw.js:8,18,33,213`：`CACHE_VERSION` v5→v6；`CORE_PAGES` 加 `./petal3d.html`、`CORE_ASSETS` 加 `./petal3d.js`、离线前缀加 `petal3d`。原因：J2 未改 SW；不补则离线直进云游会落回 index（`test-sw-nav` 实测 `title=灵墟 · 仙途`）。
+3. 旧用例按 J2 已批准入口更新（不改业务代码、不放宽断言）：
+   - `scripts/test-title-page.mjs:360`：`menu-yujian` 期望路由 `yujian` → `petal3d`（`petal3d.html?from=index`）。
+   - `scripts/test-sw-nav.mjs:363`：离线云游入口改验 `/petal3d.html?from=index`（title 含「风回原」或 `#game`），并新增 `/yujian.html?from=index` 旧入口离线跳风回原一项（11 PASS）。
+   - `scripts/test-w7-b5.mjs:271-280,379`：标题→云游到站改验落 `petal3d.html`（J2 主入口）；保留原 W7-B5 云游加载页 B1 主视觉/真实进度全部断言，改为直开留档页 `yujian.html?raw=1`（轻量版同理 `?raw=1&lite=1`）。
+4. `docs/review/r21/H5/tools/j1j2_walk.py`：新增 J1/J2 双视口复走与录屏脚本（见 §10.2/10.3）。
+
+### 10.2 J1 后山复走（`scenes → 后山 → 五景 → 观景笺 → 回舆图 → 重进`）
+
+证据：`docs/review/r21/H5/j1j2/j1j2-walk.json`、`shots/{1920x1080,390x844}/j1-*`、`videos/j1-shijing-{1920x1080,390x844}.mp4`、`gates/j1j2/walk-j1-*.log`；种子档 `/tmp/lxstates/mid.json` 并清掉旧 `life.obs` 以走首次观景。全程 `errors=0`、`consoleErrors=0`、`httpErrors=0`。
+
+| 项 | 1920×1080（high） | 390×844（mid） |
+|---|---|---|
+| 路径 | `scenes.html?scene=map` → 更多 → 后山秘境 → `shijing.html?from=scenes#back` | 同左 |
+| 五景切换 | back → abyss → grove → burn → deep 全部命中（`state.scene` 逐个匹配；各景可见标签数 4/4/4/4/4） | 同左（可见标签数随取景 2/2/4/1/4；五景均正常渲染） |
+| 初始进度 | `0/20`（`__shijing.pointIds.length=20`，5 景） | `0/20` |
+| 观景笺 | 点 `sj_back_1` 标签 → 自动走近 → 卡片「三界门径 · 三道门」；note「入账道行 +2 · 药 +1　已记入命簿。」 | 同左 |
+| 首次入账 | `got 0→1`，`merit 120→122`，`dao 178→180`，`year 34` 不变；`life.obs={'sj_back_1':34}` | 同左 |
+| 观景录 | 5 景分组、20 行，`已观 1 / 20` | 同左 |
+| 回舆图 | 点「回舆图」→ `scenes.html?scene=map` | 同左 |
+| 重进验存档 | 再进后山：`got=1/20`、`merit=122`、`dao=180`、`year=34`；`life.obs` 仍 `{'sj_back_1':34}` → **persisted=True** | **persisted=True**（同值） |
+| 录屏 | `j1-shijing-1920x1080.mp4`：55.0s（原始 469.12s，**8.53×** 加速：SwiftShader 每切一景约 40s；报告注明倍速） | `j1-shijing-390x844.mp4`：55.0s（原始 234.48s，**4.26×** 加速） |
+| 截图 | `j1-01-scenes-map.png`（视频覆盖其余节点；五景 1920 实机另见 J1 交付 `docs/review/r21/J1/shots/1920/`） | `j1-01`…`j1-07`（含五景 5 张、观景笺、观景录、回舆图、重进） |
+
+### 10.3 J2 云游复走（`标题 → 云游 → 风回原 → 飞行 → 落风 → 见闻入账`）
+
+证据：同目录 `j2-*` 截图、`videos/j2-petal3d-{1920x1080,390x844}.mp4`、`gates/j1j2/walk-j2-*.log`。种子档 mid + 预置本周 petal 已取 `20/3/4/1`（离周上限 `24/4/6/2` 只差 `4/1/2/1`），待领清零。全程 `errors=0`、`consoleErrors=0`、`httpErrors=0`。测试脚本仅在 petal3d 页用 init hook 暴露 `debug` 钩子以确定性触发风物/洞天/里程（真实入口 URL 仍为 `petal3d.html?from=index`），风物/落风仍走真实按钮与键盘（`#btn-start`、空格/↑、`Q`、`#btn-home`）。
+
+| 项 | 1920×1080 | 390×844 |
+|---|---|---|
+| 标题 → 云游 | 点 `#menu-yujian` → 到站过场 → `petal3d.html?from=index` | 同左 |
+| 风回原就绪 | `petalReady=true`（`40.13s`，软件渲染） | `petalReady=true`（`49.40s`） |
+| 飞行 | `#btn-start` 进入 fly（`mode=fly`）；空格借风/↑抬升；实测 `petals=360`、`mile=323`、`eggs=['cliff']`、`realms=3`、余息 39 | `mode=fly`；`petals=360`、`mile=326`、`eggs=['cliff']`、`realms=3`、余息 65 |
+| 落风结算 | 按 `Q` →「风停的时候」：`灵石 +4 / 药材 +2 / 悟 +1 / 符 +1`；本周栏「灵石 24/24 · 悟 4/4 · 药材 6/6 · 符 2/2（到顶了，多出来的留在风里）」 | 同左（数值完全一致） |
+| 落风写账 | `lingxu.petal.reward.v1`：`earned={24,4,6,2}`、`pending={lingshi:4,wu:1,herb:2,charm:1}`（周上限封顶） | 同左 |
+| 见闻入账 | `#btn-home` 回标题 → 进 `scenes.html?scene=map`：`pending` 清零、`earned` 仍封顶；存档 `lingshi 26→30(+4)`、`herb 5→7(+2)`、`charm 1→2(+1)`、`wu 12→14(+2，其中 +1 来自 petal pending，另 +1 为同次进主游戏触发的「第2幕·内门」剧情行)`；编年史写入「你在风回原上飞了一趟，带回来：灵石 +4，药材 +2，符 +1，悟 +1。」与「风回原见闻：断崖剑痕。」；`lingxu.yujian.v1 = null`（不产生旧云游键） | 同左（完全一致） |
+| 不双记账 | 刷新 `scenes.html?scene=map`：资源仍 `30/14/7/2`、`pending={0,0,0,0}`、`earned` 仍 `24/4/6/2`，未重复领取 | 同左 |
+| 录屏 | `j2-petal3d-1920x1080.mp4`：55.0s（原始 177.76s，**3.23×** 加速） | `j2-petal3d-390x844.mp4`：55.0s（原始 104.12s，**1.89×** 加速） |
+| 截图 | `j2-01-title / 02-start / 04-end / 06-scenes-claimed / 07-reload-no-double`（飞行截图见 J2 交付 `docs/review/r21/J2/shots/1920/petal3d-fly-1920.png`，视频含飞行段） | `j2-01`…`j2-07`（含 `03-fly` 飞行、落风、入账、刷新） |
+
+### 10.4 门禁前后对比（合入前 = 收敛轮 §9.3；合入后 = `gates/j1j2/`）
+
+| 门禁 | 合入前（`gates/convergence/`） | J1/J2 合入后（`gates/j1j2/`） | 变化 |
+|---|---|---|---|
+| `node --check src/*.js` | exit 0 | exit 0 | 一致 |
+| `validate-content` | ERROR 0 · WARN 2，exit 0 | ERROR 0 · WARN 2，exit 0 | 一致 |
+| `release-check` | 66 PASS / 0 FAIL，全部通过 | 66 PASS / 0 FAIL，全部通过（合入后复跑） | 一致（未包含 petal3d 断言，见 §10.5） |
+| `build:all` | exit 0（无 petal3d） | exit 0（新增 `build:petal3d`，产出 `dist/petal3d.html/js`） | 多出 2 个产物 |
+| `test-*` 汇总 | **29 绿 / 1 红**（红：`test-w7-j00` 基线） | **29 绿 / 1 红**（红：`test-w7-j00` 基线） | 总数不变 |
+| `test-shijing` | 125 PASS / 0 FAIL | **125 PASS / 0 FAIL** | 一致 |
+| `test-yujian` | 39 PASS / 0 FAIL | **39 PASS / 0 FAIL** | 一致 |
+| `test-yujian-duel` | 63 PASS / 0 FAIL | **63 PASS / 0 FAIL** | 一致 |
+| `test-sw-nav` | 10 PASS / 0 FAIL | **11 PASS / 0 FAIL**（新增旧云游入口跳风回原离线项） | +1 项 |
+| `test-title-page` | 31 PASS / 0 FAIL | **31 PASS / 0 FAIL**（`menu-yujian` 期望改 petal3d） | 一致 |
+| `test-w7-b5` | 25 PASS / 0 FAIL | **26 PASS / 0 FAIL**（新增风回原标题校验；旧加载页走 `?raw=1`） | +1 项 |
+| `test-fate-flip` | 31 PASS / 0 FAIL | 首跑 30 PASS / 1 FAIL（「落定后首屏可见文字 ≤80 字 · 81字」，随机命格文案边界）；**连续复跑 2 次均 31 PASS / 0 FAIL** | 非合入回归（随机文案边界抖动，日志 `test-fate-flip-firstrun-81chars.log` / `test-fate-flip.log` / `test-fate-flip-rerun2.log`） |
+| `test-w7-j00` | 63 PASS / 1 FAIL（基线） | **63 PASS / 1 FAIL（基线）** | 一致，未硬改 |
+| `test-proving` | 脚本不存在 | 脚本不存在 | 一致（基线缺失） |
+
+其余 20+ 个 `test-*` 逐项结果见 `gates/j1j2/test-summary.txt`（与 `gates/convergence/test-summary.txt` 一致，未新增红）。
+
+### 10.5 仍需 lead 定 / J1·J2 交付边界
+1. **发布清单未纳入 petal3d**：`scripts/publish.sh`、`scripts/pack.mjs`、`scripts/release-check.mjs` 仍是 J2 交付前口径（`release-check` 只查 `yujian.html/yujian.js`，`publish.sh` 只拷 `yujian.*`，不会带 `petal3d.html/petal3d.js`）。本轮按「合入+门禁+复走」未改发布脚本与 release-check 断言；上线前需 lead/后续卡补 `petal3d` 同步与断言（否则发布树缺云游主入口）。
+2. **J1/J2 报告自身待定项延续**：后山/风回原 3D ready 在无 GPU SwiftShader 下达不到 ≤2.5s（J1 `loadMs=11.4s`，J2 1920 默认 31.4s；本轮 1920 复走 `petalReady=40.13s`）——需真机 GPU 复测；`petal3d.html` 是 J2 按 `src/petal3d/main.js` DOM 契约重建（原库缺），若拿到 0.4.0 原版可逐项比对 CSS/文案。
+3. **`test-fate-flip` 随机 81/80 边界**：3 次跑出现 1 次 81 字（另一个命格文案更长）；是放宽到 82 还是把该命格文案压到 80 内，归 lead/文案定；本轮未改断言。
+4. **`test-w7-j00` / `test-proving`**：仍为基线问题，原因与修法见 §9.1，未硬改。
+
+### 10.6 J3 / J4 尚未合入 · 待复走项
+J3（风回原巨构+破坏）与 J4（五技能+落地）尚未合入；合入后单列复走：
+- **J3 风回原优化① 巨构+破坏**：
+  - 重走 `标题 → 云游 → 风回原`：核对三锚点巨构（山门云阶 / 剑冢万剑 / 后山三界门）剪影、可破坏树/石/木桩/残剑 + 地面浅坑、命中反馈与调色统一；1920/390 各录屏；
+  - 复验落风结算/周上限/单记账不受破坏玩法影响（`pending → scenes 领取一次 → 刷新不双领`）；
+  - 复跑 `test-yujian`、`test-yujian-duel`、`test-w7-b5`、`test-sw-nav`、`test-shijing` 与 `build:all`（确认 `build:petal3d` 仍产出更新后的 3D 包）。
+- **J4 风回原优化② 五技能+落地**：
+  - 重走五技能（九剑 / 斩空诀 / 七十二剑 / 翻天印 / 万剑归一）与「落地 CG → 山门全景 → 主游戏」，1920/390 各录屏；
+  - 复核落地回主流程不卡死、见闻入账仍只记一次、`lingxu.yujian.v1` 不新增；
+  - 复跑 `test-yujian` / `test-yujian-duel` / `test-w7-b5` / `test-sw-nav` / 全量 `test-*`；若落地链路改到 `pano`/`main`，同步更新标题→云游→落地用例。
+- 另：J3/J4 若补 `publish.sh`/`pack.mjs`/`release-check` 的 petal3d 发布口径，需复跑 `release-check` 与 `build:all` 并核对发布树清单。

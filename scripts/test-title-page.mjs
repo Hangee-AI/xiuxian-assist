@@ -357,7 +357,7 @@ const main = async () => {
 
       /* 云游 / 后山 / 新开一世 入口路由（H3：新开一世先过山门全景 panorama.html?first=1） */
       for (const [id, want, hold] of [
-        ['menu-yujian', 'yujian', 240],
+        ['menu-yujian', 'petal3d', 240],
         ['menu-shijing', 'shijing', 380],
         ['menu-new', 'panorama', 200],
       ]) {

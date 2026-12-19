@@ -28,7 +28,7 @@
     "metrics:content": "node scripts/metrics-content.mjs",
     "metrics:gate": "node scripts/metrics-content.mjs --gate",
     "clean:dist": "node scripts/clean-dist-hashes.mjs",
-    "build:all": "npm run build && npm run clean:dist && npm run build:shijing && npm run build:petal && npm run build:petal2d && npm run build:yujian && npm run build:viewer && node scripts/build-split.mjs && node scripts/slim-dist.mjs",
+    "build:all": "npm run build && npm run clean:dist && npm run build:shijing && npm run build:petal && npm run build:petal2d && npm run build:petal3d && npm run build:yujian && npm run build:viewer && node scripts/build-split.mjs && node scripts/slim-dist.mjs",
     "release": "npm run build:all && npm run metrics:gate && npm run regress",
     "preview": "vite preview --host",
     "standalone": "node scripts/build-standalone.mjs",
