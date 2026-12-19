@@ -1,4 +1,4 @@
-结论：部分 PASS（W8-J1 / W8-J2 已并入 `deliver/R21-H5`，两次 merge 均 0 冲突；J1 后山五景/观景笺/回舆图/重进存档不丢、J2 标题→风回原→飞行→落风→见闻入账/周上限不双记账 1920×1080 与 390×844 双视口复走与录屏通过，门禁维持 **29 绿 / 1 红**（仍仅 `test-w7-j00` 基线注释顺序、`test-proving` 不存在）；合入配套补了 `build:all` 的 `build:petal3d`、SW 的 petal3d 缓存与 4 个旧用例的 J2 入口口径，详见 §10 J1/J2 合入）
+结论：部分 PASS（W8-J1 / W8-J2 与 H4 新 tip `bb39dca` 已并入 `deliver/R21-H5`，三次 merge 均 0 冲突；J1/J2 双视口复走与录屏通过，门禁仍 **29 绿 / 1 红**（仅 `test-w7-j00` 基线注释顺序、`test-proving` 不存在）；H4 把 petal3d 纳入发布链后 `release:check` **71 PASS / 0 FAIL**（含发布树同时含 petal3d.html/petal3d.js/yujian.html 与非空断言），`build:all` exit 0 且 `dist/petal3d.html` 32,559 B / `dist/petal3d.js` 1,580,532 B 非空；清单 dry-run 见 §11。详见 §10 J1/J2 合入、§11 H4 补 petal3d 发布链合入）
 
 # REPORT_R21-H5 · 灵墟 1.0-rc.3 候选 · H5 构建 + 全路径走查 + 新旧对照册
 
@@ -399,7 +399,7 @@ tribulation bad= ['scenes/tribulation.jpg'] current= scenes/tribulation.webp
 其余 20+ 个 `test-*` 逐项结果见 `gates/j1j2/test-summary.txt`（与 `gates/convergence/test-summary.txt` 一致，未新增红）。
 
 ### 10.5 仍需 lead 定 / J1·J2 交付边界
-1. **发布清单未纳入 petal3d**：`scripts/publish.sh`、`scripts/pack.mjs`、`scripts/release-check.mjs` 仍是 J2 交付前口径（`release-check` 只查 `yujian.html/yujian.js`，`publish.sh` 只拷 `yujian.*`，不会带 `petal3d.html/petal3d.js`）。本轮按「合入+门禁+复走」未改发布脚本与 release-check 断言；上线前需 lead/后续卡补 `petal3d` 同步与断言（否则发布树缺云游主入口）。
+1. ~~**发布清单未纳入 petal3d**~~ → **已解决（§11）**：H4 新 tip `bb39dca` 已补 `publish.sh` / `pack.mjs` / `release-check.mjs` 并合入；`release:check` 71 PASS / 0 FAIL，发布树 petal3d/yujian 断言通过。
 2. **J1/J2 报告自身待定项延续**：后山/风回原 3D ready 在无 GPU SwiftShader 下达不到 ≤2.5s（J1 `loadMs=11.4s`，J2 1920 默认 31.4s；本轮 1920 复走 `petalReady=40.13s`）——需真机 GPU 复测；`petal3d.html` 是 J2 按 `src/petal3d/main.js` DOM 契约重建（原库缺），若拿到 0.4.0 原版可逐项比对 CSS/文案。
 3. **`test-fate-flip` 随机 81/80 边界**：3 次跑出现 1 次 81 字（另一个命格文案更长）；是放宽到 82 还是把该命格文案压到 80 内，归 lead/文案定；本轮未改断言。
 4. **`test-w7-j00` / `test-proving`**：仍为基线问题，原因与修法见 §9.1，未硬改。
@@ -415,3 +415,55 @@ J3（风回原巨构+破坏）与 J4（五技能+落地）尚未合入；合入�
   - 复核落地回主流程不卡死、见闻入账仍只记一次、`lingxu.yujian.v1` 不新增；
   - 复跑 `test-yujian` / `test-yujian-duel` / `test-w7-b5` / `test-sw-nav` / 全量 `test-*`；若落地链路改到 `pano`/`main`，同步更新标题→云游→落地用例。
 - 另：J3/J4 若补 `publish.sh`/`pack.mjs`/`release-check` 的 petal3d 发布口径，需复跑 `release-check` 与 `build:all` 并核对发布树清单。
+
+## 11. H4 补 petal3d 发布链合入（`bb39dca`）
+
+> 基线：`deliver/R21-H5` = `6a9fb8a`。范围：只合入 H4 新 tip 的发布脚本 + 报告，复跑 `release:check`、清单 dry-run、`build:all`；未发布、未动 `main`、未改版本号。
+
+### 11.1 合并结果（SHA / 冲突 / 语义核对）
+
+| 项 | 结果 |
+|---|---|
+| 分支 / tip | `origin/deliver/R21-H4` = `bb39dca7c9a2f7575229e30e0b420af26b542e0d`（`bb39dca`） |
+| 合并提交 | `b5b37a9`（父：`6a9fb8a` + `bb39dca`） |
+| 冲突 | **0 处**（自动合并 `scripts/release-check.mjs`；`scripts/publish.sh` / `scripts/pack.mjs` / `docs/handoff/REPORT_R21-H4.md` 均无冲突） |
+| 重点文件语义保留 | `scripts/publish.sh`：H4 原有 `R21_FORBIDDEN_AUDIO` / `R21_REQUIRED_AUDIO` / `R21_FONT_FILES` 全部保留，同时新增 `build-petal3d.mjs` 构建段（L62-66）、dist-share 拷 `petal3d.html/petal3d.js/petal.html`（L90-93）、发布树根目录清单含 `petal3d.html petal3d.js petal.html yujian.html yujian.js`（L261）、新增 `PORT` 必须同时含非空 `petal3d.html/petal3d.js/yujian.html` 阻断（L343-353）。<br>`scripts/pack.mjs`：页面拷贝清单由 3 项扩为 8 项（`灵墟.html scenes.html scenes.js petal3d.html petal3d.js petal.html yujian.html yujian.js`）。<br>`scripts/release-check.mjs`：H5 既有 H1-H4 断言（66 项：场景旧图/禁音/字体/版本/首卡等）全部保留，叠加 H4 新增 5 项 petal3d 断言（根文件存在 2 + 发布树齐全 1 + 非空 1 + publish 清单 1）。<br>`REPORT_R21-H4.md`：H4 分支新增 §7「petal3d 入包」完整带入，未覆盖 H5 的 H4 历史内容。 |
+
+### 11.2 `release:check` 复跑（`gates/h4petal/release-check.log`）
+- 命令：`npm run release:check`；**exit 0 · 71 PASS / 0 FAIL**，末行「全部通过」。
+- 关键原文（H4 新增断言在合并树上全部 PASS）：
+```text
+PASS petal3d.html 存在
+PASS petal3d.js 存在 · 1543 KB
+PASS 发布树同时含 petal3d.html、petal3d.js、yujian.html（缺任一 FAIL） · dist/petal3d.html + petal3d.js + yujian.html 齐全
+PASS petal3d 产物大小不为 0（petal3d.html / petal3d.js） · petal3d.html=32559 B / petal3d.js=1580532 B（dist）
+PASS publish.sh 同时保留 petal3d 与 yujian 发布清单 · petal3d=true / yujian=true
+```
+- 既有断言保留证明（同日志）：`PASS scenes.js 场景 img 不再引用 -v3 场景图`、`PASS pack.mjs 与 publish.sh 禁止音频清单一致（9 个…）`、`PASS public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE）`、`PASS publish.sh 同步全部标题字体与 OFL 许可…`。
+- 说明：H4 分支自身不含 `petal3d.html`，直接跑会 FAIL（H4 报告 §7 已注明）；合并到 `deliver/R21-H5`（含 J2 的 `petal3d.html` 与 `build:all` 的 `build:petal3d`）后上述 5 条全部 PASS。
+
+### 11.3 清单 dry-run（日志 `gates/h4petal/`）
+- **H4 自带工具 `docs/review/r21/H4/tools/manifest_check.py` 在合并树实跑**（`manifest-check-existing-script.txt`，脚本口径**不含**顶层页面拷贝）：
+  - **files=364 · bytes=114,791,284（109.473 MB）**；`audio_video_files=16 / 20,041,846 B（19.113 MB）`；`ogg_count=0`、`sfx_star_count=0`、`required_missing=[]`；字体 8 文件 / 2,086,474 B；`ok=True`。
+  - 与 H4 报告 §7 的 360→366 数字差异原因：合并树含 H5 收敛轮保留的 4 张旧图原 JPG（相对 H4 分支的 dist 多 4 文件 / 约 3.6 MB），且该脚本不拷顶层页面；因此以本次合并树实跑为准。
+- **按 `publish.sh` 第 3 步（含顶层页面/脚本拷贝）的同口径 dry-run**（`manifest-dryrun-with-pages.txt`）：
+  - **files=373 · bytes=116,848,899（111.436 MB）**
+  - 顶层页面均在列：`shijing.html`、`shijing.js`、`petal2d.html`、`petal2d.js`、`petal3d.html`、`petal3d.js`、`petal.html`、`yujian.html`、`yujian.js`
+  - `petal3d.html=32,559 B`、`petal3d.js=1,580,532 B`、`petal.html=420 B`、`yujian.html=50,728 B`、`yujian.js=114,305 B`；`ogg_count=0`、`sfx_star_count=0`、`required_missing=[]`、`font_count=8`、`ok=True`。
+- 注：`manifest_check.py` 运行时改写的 `docs/review/r21/H4/manifest-check.*` 已还原，不覆盖 H4 分支原证据；本轮输出存于 `docs/review/r21/H5/gates/h4petal/`。
+
+### 11.4 `build:all` 复跑（`gates/h4petal/build-all.log`）
+- 命令：`npm run build:all`；**exit 0**。
+- 日志原文：`> node scripts/build-petal3d.mjs` → `✓ dist/petal3d.html + dist/petal3d.js (1543 KB)`。
+- 产物实测（非空校验 `PETAL3D_NONEMPTY_OK`）：
+  - `dist/petal3d.html` **32,559 B**
+  - `dist/petal3d.js` **1,580,532 B**
+  - `dist/petal.html` 420 B（跳转页）
+  - `dist/yujian.html` 50,728 B（留档页保留）
+  - `dist/sw.js` 7,944 B（v6，含 petal3d 预缓存）
+- 语法检查：`bash -n scripts/publish.sh`、`node --check scripts/pack.mjs`、`node --check scripts/release-check.mjs` 均 OK。
+- 本轮仅合入发布脚本/报告，未改运行时源码；上一轮全量 `test-*` 结果（29 绿 / 1 红，红为 `test-w7-j00` 基线；`test-proving` 不存在）仍见 §10.4，本轮未重跑全量 tests。
+
+### 11.5 结论
+- H4 补 petal3d 发布链已正确合入（0 冲突，两边语义均保留）；`release:check` 71 PASS / 0 FAIL；`build:all` 成功且 `dist/petal3d.html` / `dist/petal3d.js` 均存在非空；清单 dry-run 两份口径已记录（364 / 109.473 MB 与 373 / 111.436 MB）。
+- 仍需 lead 定：§10.5 的 J3/J4 待复走、SwiftShader 3D ready 真机复测、`test-fate-flip` 81/80 文案边界、`test-w7-j00` 基线红与 `test-proving` 缺失、H4 遗留授权/台账项。
