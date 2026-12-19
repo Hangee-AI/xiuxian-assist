@@ -1,0 +1,26 @@
+== docs/review/r21/H3/videos/flow-1920x1080.mp4
+  Duration: 00:00:41.88, start: 0.000000, bitrate: 1363 kb/s
+  Stream #0:1[0x2](eng): Audio: aac (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 116 kb/s (default)
+  Stream #0:0(eng): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+[Parsed_volumedetect_0 @ 0x7fc268002400] mean_volume: -36.7 dB
+[Parsed_volumedetect_0 @ 0x7fc268002400] max_volume: -15.5 dB
+== docs/review/r21/H3/videos/flow-390x844.mp4
+  Duration: 00:00:33.64, start: 0.000000, bitrate: 435 kb/s
+  Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 121 kb/s (default)
+  Stream #0:0(eng): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+[Parsed_volumedetect_0 @ 0x7fde2c002400] mean_volume: -36.5 dB
+[Parsed_volumedetect_0 @ 0x7fde2c002400] max_volume: -15.4 dB
+
+== 源旁白/环境音（未叠音峰值）
+-- public/assets/voice/intro-a-full.mp3
+8.616000
+[Parsed_volumedetect_0 @ 0x7fa13c002400] mean_volume: -27.2 dB
+[Parsed_volumedetect_0 @ 0x7fa13c002400] max_volume: -5.7 dB
+-- public/assets/voice/intro-b-full.mp3
+11.976000
+[Parsed_volumedetect_0 @ 0x7fd89c002400] mean_volume: -26.1 dB
+[Parsed_volumedetect_0 @ 0x7fd89c002400] max_volume: -5.2 dB
+-- public/assets/voice/intro-amb.mp3
+64.026122
+[Parsed_volumedetect_0 @ 0x7f0190002400] mean_volume: -21.4 dB
+[Parsed_volumedetect_0 @ 0x7f0190002400] max_volume: -6.4 dB
