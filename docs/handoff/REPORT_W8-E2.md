@@ -5,7 +5,7 @@
 - 分支：`deliver/W8-E2`
 - 基线：`origin/main@5908541`（`59085412ee594f1f2d7f6980fa23aa772ee6d027`）
 - 内容 commit：`9a0f44df87d16ce357e76c03e34187a80d0b7bb6`（`docs(W8-E2): 1.1 路线图（必有/候选/不做分档，不带日期承诺）`）
-- 本报告 commit：见文末「提交与推送」。
+- 本报告 commit：`85d604716b7b492e36c5c5e02f101e0d6d8e3b0a`（回填推送回执后另有小提交，见文末）。
 - 依据：`docs/handoff/DISPATCH_W8_1_0_RELEASE.md` W8-E2；`docs/handoff/RULINGS_2026-12-19.md` R-19-01 / R-19-04 / R-19-05 / R-19-06
 - 边界：只新增 `docs/packaging/ROADMAP-1.1.md` 与本报告；未改源码/热文件/路由/存档 key；未新增依赖；未推 main / integration；未 force。
 
@@ -75,5 +75,10 @@ grep -nE "20[0-9]{2}[-/年]|Q[1-4]|周|天|月内" docs/packaging/ROADMAP-1.1.md
 ## 5. 提交与推送
 
 - 内容 commit：`9a0f44df87d16ce357e76c03e34187a80d0b7bb6`
-- 报告 commit：待本报告提交后回填
-- 推送目标：仅 `deliver/W8-E2`（不推 main / integration，不 force）；推送结果与 `git ls-remote` 回执见交回说明。
+- 报告 commit：`85d604716b7b492e36c5c5e02f101e0d6d8e3b0a`
+- 推送目标：仅 `deliver/W8-E2`（不推 main / integration，不 force）；`git -c credential.helper= push origin HEAD:refs/heads/deliver/W8-E2` → 成功（非 403，未用 bundle）。
+- 推送回执：
+  ```text
+  85d604716b7b492e36c5c5e02f101e0d6d8e3b0a	refs/heads/deliver/W8-E2
+  ```
+- 凭据：PAT 仅经进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`）；已清 `credential.helper`；未写入 remote URL / `.git/config` / commit message / 报告 / 日志；用后删除临时脚本。
