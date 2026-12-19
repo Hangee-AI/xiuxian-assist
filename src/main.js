@@ -719,12 +719,12 @@ function openAbout(opts = {}) {
         </div>
         <div class="set-row" style="display:block">
           <details class="about-appendix"${appendixOpen ? ' open' : ''}>
-            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">云游 · 御剑已接入主游戏；剑狱残卷保留附录直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
+            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">风回原 3D 已回主入口（旧云游页仅留档）；剑狱残卷保留附录直达。</span></summary>
             <div class="about-links">
-              <a class="btn ghost" id="about-yujian" href="./yujian.html?from=index">云游 · 御剑（主游戏入口）</a>
+              <a class="btn ghost" id="about-yujian" href="./petal3d.html?from=index">风回原 · 御剑（主游戏入口）</a>
               <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
             </div>
-            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可带见闻与奖励回主游戏，也可转入后山秘境；云游进度记在 <code>lingxu.yujian.v1</code>，见闻与奖励落地后按主游戏账本入账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。风回原仅保留直达 <code>./petal2d.html</code>。</p>
+            <p class="sr-note" style="margin:8px 0 0">风回原 3D（旧版云游主入口回退）：御剑掠过云海、草甸、花海与月色，六处风物与十二洞天带回的见闻/奖励统一走风回原周上限（<code>lingxu.petal.reward.v1</code>），不双记账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。旧云游页 <code>yujian.html</code> 仅留档，不再作为主入口。</p>
           </details>
         </div>
       </div>
@@ -911,7 +911,7 @@ function openYujianFromTitle() {
   } catch { /* 隐私模式忽略 */ }
   introEl?.classList.add('gate-open');
   flushSaveFromDisk();
-  transitionTo('./yujian.html?from=index', 'yujian');
+  transitionTo('./petal3d.html?from=index', 'yujian');
 }
 
 /* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */

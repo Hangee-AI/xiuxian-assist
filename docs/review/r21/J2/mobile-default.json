@@ -1,0 +1,65 @@
+{
+  "load_wall_s": 24.3,
+  "paints": [
+    {
+      "name": "first-paint",
+      "t": 1160
+    },
+    {
+      "name": "first-contentful-paint",
+      "t": 1160
+    }
+  ],
+  "touch_on_start": [
+    {
+      "t": "boost",
+      "vis": false
+    },
+    {
+      "t": "brake",
+      "vis": false
+    },
+    {
+      "t": "camera",
+      "vis": false
+    },
+    {
+      "t": "journal",
+      "vis": false
+    },
+    {
+      "t": "pause",
+      "vis": false
+    }
+  ],
+  "touch_on_fly": [
+    {
+      "t": "boost",
+      "vis": true
+    },
+    {
+      "t": "brake",
+      "vis": true
+    },
+    {
+      "t": "camera",
+      "vis": true
+    },
+    {
+      "t": "journal",
+      "vis": true
+    },
+    {
+      "t": "pause",
+      "vis": true
+    }
+  ],
+  "layout": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844
+  },
+  "errors": [],
+  "bad": []
+}

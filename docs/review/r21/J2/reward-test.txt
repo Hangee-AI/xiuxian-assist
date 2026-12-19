@@ -1,0 +1,9 @@
+PASS petal settle writes pending · {"lingshi":6,"wu":1,"herb":1,"charm":1}
+PASS claim adds exactly once · {"before":{"lingshi":0,"wu":0,"herb":3,"charm":0},"after1":{"lingshi":6,"wu":1,"herb":4,"charm":1}}
+PASS second claim is no-op · {"lingshi":6,"wu":1,"herb":4,"charm":1}
+PASS weekly cap respected · {"lingshi":24,"wu":4,"herb":6,"charm":2}
+PASS legacy yujian claim exists once · {"id":"legacy-1","fresh":["gate_arch","giant_sword"],"allSeen":["gate_arch","giant_sword"],"seenCount":2,"routes":["gate"],"broken":0,"lingshi":4,"merit":2,"wu":0,"duelFresh":[],"duelLingshi":0}
+PASS legacy yujian second claim null 
+PASS petal claim does not touch yujian key 
+PASS petal save does not create yujian key · {"found":2,"total":6,"ids":["cliff","lamp"]}
+{"pass":8,"fail":0}

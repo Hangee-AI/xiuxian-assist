@@ -954,7 +954,9 @@ function goHome() {
       /* ignore */
     }
   } else {
-    location.href = './index.html';
+    const from = new URLSearchParams(location.search).get('from') || '';
+    if (from === 'scenes' || from === 'realm' || from === 'more') location.href = './scenes.html?scene=map';
+    else location.href = './index.html';
   }
 }
 
@@ -968,7 +970,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (journalOpen || mode !== 'fly') return;
   initAudio();
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
-  canvas.setPointerCapture?.(e.pointerId);
+  try { canvas.setPointerCapture?.(e.pointerId); } catch { /* 合成指针或某些浏览器无活动捕获 */ }
   if (e.pointerType === 'mouse' && !locked) canvas.requestPointerLock?.()?.catch?.(() => {});
 });
 
