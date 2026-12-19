@@ -30,6 +30,8 @@ import { PeakZone } from './peak.js';
 import { ChessGrove } from './chessgrove.js';
 import { HermitZone } from './hermit.js';
 import { AssetLibrary, HeroAssets, HeroZone, GateZone, SwordZone, TribZone } from './assets.js';
+import { Anchors, ANCHORS } from './anchors.js';
+import { Destruction } from './destruction.js';
 import { SPAWN, ISLAND_R, PLACES } from './island.js';
 import { updateTreeUniforms } from './trees.js';
 import { petalTexture, glowTexture } from './tex.js';
@@ -46,6 +48,8 @@ import {
   playCam,
   setAmbient,
   updateWind,
+  setHum,
+  playThud,
   audioInfo,
   isLowQualityAudio,
 } from './audio.js';
@@ -693,6 +697,88 @@ class Pickups {
 
 const pickups = new Pickups(stage.scene);
 const route = new RouteTrial(stage.scene);
+const anchors = new Anchors(stage.scene, { low: LOW_Q });
+const destruction = new Destruction(stage.scene, {
+  low: LOW_Q,
+  onFx: (x, y, z, type, power) => {
+    const col =
+      type === 'tree'
+        ? [0.55, 0.82, 0.46]
+        : type === 'rock'
+          ? [0.74, 0.74, 0.68]
+          : type === 'sword'
+            ? [0.7, 0.86, 1.0]
+            : [0.78, 0.58, 0.34];
+    pickups.addBurst(x, y, z, col, 16, 4.4 * power);
+    playThud(0.65 + power * 0.45);
+  },
+});
+
+/* 炮击：直线飞行的灵光弹，撞角之外的第二个破坏触发器（F / 触屏「炮」）。 */
+const cannon = { cd: 0, shots: [] };
+const cannonGeo = new THREE.SphereGeometry(0.55, 8, 6);
+const cannonMat = new THREE.MeshBasicMaterial({ color: 0xffe2a0 });
+const cannonGlowTex = glowTexture();
+function fireCannon() {
+  if (mode !== 'fly' || cannon.cd > 0) return false;
+  initAudio();
+  cannon.cd = 0.55;
+  const f = flight;
+  const p = f.pos.clone().addScaledVector(f.fwd, 2.8);
+  const vel = f.fwd.clone().multiplyScalar(92);
+  const g = new THREE.Group();
+  const ball = new THREE.Mesh(cannonGeo, cannonMat);
+  g.add(ball);
+  const glow = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: cannonGlowTex,
+      color: 0xffd48a,
+      transparent: true,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    })
+  );
+  glow.scale.set(3.4, 3.4, 1);
+  g.add(glow);
+  stage.scene.add(g);
+  cannon.shots.push({ p, vel, life: 1.8, g, glow });
+  if (cannon.shots.length > 6) {
+    const old = cannon.shots.shift();
+    stage.scene.remove(old.g);
+  }
+  playWhoosh();
+  pickups.addBurst(p.x, p.y, p.z, [1.0, 0.86, 0.55], 6, 1.6);
+  return true;
+}
+function updateCannon(dt) {
+  if (cannon.cd > 0) cannon.cd = Math.max(0, cannon.cd - dt);
+  for (let i = cannon.shots.length - 1; i >= 0; i--) {
+    const s = cannon.shots[i];
+    s.life -= dt;
+    s.p.addScaledVector(s.vel, dt);
+    const hit = destruction.hitSphere(s.p.x, s.p.y, s.p.z, 3.4, 2, {
+      vertical: 6,
+      max: 4,
+      dir: { x: s.vel.x, y: 0.15, z: s.vel.z },
+    });
+    const ground = surfaceAt(s.p.x, s.p.z);
+    const dead = hit.length > 0 || s.life <= 0 || s.p.y < ground - 0.5 || Math.hypot(s.p.x, s.p.z) > ISLAND_R + 200;
+    if (dead) {
+      if (hit.length) {
+        flight.bump = Math.max(flight.bump, 0.12);
+        pickups.addBurst(s.p.x, s.p.y, s.p.z, [1.0, 0.82, 0.5], 18, 4.2);
+      }
+      stage.scene.remove(s.g);
+      cannon.shots.splice(i, 1);
+    } else {
+      s.g.position.set(s.p.x - flight.pos.x, s.p.y, s.p.z - flight.pos.z);
+      const k = 0.8 + Math.sin(worldTime * 22 + i) * 0.15;
+      s.glow.scale.set(3.4 * k, 3.4 * k, 1);
+    }
+  }
+}
 /** 试炼提示走同一条低语带，但比见闻短一些。 */
 const say = (text) => {
   whisperEl.textContent = text;
@@ -700,6 +786,29 @@ const say = (text) => {
   clearTimeout(whisperTimer);
   whisperTimer = setTimeout(() => whisperEl.classList.remove('show'), 2400);
 };
+function handleAnchorEvents(events) {
+  for (const ev of events) {
+    const c = new THREE.Color(ev.def.color);
+    playBell();
+    say(`入 · ${ev.def.name}（${ev.def.temp}）`);
+    pickups.addBurst(flight.pos.x, flight.pos.y, flight.pos.z, [c.r, c.g, c.b], 26, 4.4);
+    flight.bump = Math.max(flight.bump, 0.1);
+  }
+}
+/** 后山三界门：穿过后的色温/雾气覆盖（stage.update 每帧重算日落后再叠）。 */
+function applyAnchorAtmosphere() {
+  const atmo = anchors.atmoStrength;
+  if (atmo > 0.002) {
+    stage.scene.fog.color.lerp(anchors.atmoColor, Math.min(0.75, atmo));
+    stage.scene.fog.near = 260 + (anchors.atmoFogNear - 260) * atmo;
+    stage.scene.fog.far = 1250 + (anchors.atmoFogFar - 1250) * atmo;
+    stage.renderer.toneMappingExposure = 0.96 * (1 + anchors.atmoExposure * atmo);
+  } else {
+    stage.scene.fog.near = 260;
+    stage.scene.fog.far = 1250;
+    stage.renderer.toneMappingExposure = 0.96;
+  }
+}
 
 /* ------------------------------- 流程 ------------------------------- */
 
@@ -779,6 +888,12 @@ function startRun(calmRun = false, line = 'normal') {
 
   pickups.reset();
   route.reset(!calm, routeMode === 'swift');
+  anchors.reset();
+  destruction.reset();
+  cannon.cd = 0;
+  for (const s of cannon.shots) stage.scene.remove(s.g);
+  cannon.shots.length = 0;
+  lastHum = -1;
   wake.clear();
   trail.reset();
   splash.reset();
@@ -1054,6 +1169,8 @@ window.addEventListener('keydown', (e) => {
     playCam();
   } else if (k === 'KeyQ') {
     if (mode === 'fly') finish();
+  } else if (k === 'KeyF') {
+    if (mode === 'fly') fireCannon();
   } else if (k === 'KeyR' && (mode === 'end' || mode === 'pause')) {
     startRun(lastCalm);
   } else if (k === 'Escape' || k === 'KeyP') {
@@ -1107,6 +1224,7 @@ for (const btn of document.querySelectorAll('[data-touch]')) {
     }
     if (action === 'boost') input.boost = true;
     else if (action === 'brake') input.brake = true;
+    else if (action === 'cannon') fireCannon();
     else if (action === 'camera' && (mode === 'fly' || mode === 'pause')) {
       camMode = (camMode + 1) % CAM_MODES.length;
       playCam();
@@ -1347,6 +1465,12 @@ function updateFly(dt, clockDt = dt) {
   flight.prevVel.copy(flight.vel);
   flight.vel.copy(flight.fwd).multiplyScalar(flight.speed);
   flight.pos.addScaledVector(flight.vel, dt);
+  // 撞角：贴着残剑/木桩/树石掠过去直接撞碎（有速度门槛，不会慢慢蹭）
+  const ramHits = destruction.ram(flight.pos, flight.speed, dt, flight.fwd);
+  if (ramHits.length) {
+    flight.bump = Math.max(flight.bump, 0.18);
+    boostKick = Math.max(boostKick, 0.18);
+  }
   // 里程是实际飞过的水平路径，不是世界 Z 坐标；转弯和回头都正确累计。
   scroll += Math.hypot(flight.vel.x, flight.vel.z) * dt;
 
@@ -1787,6 +1911,36 @@ function drawMinimap() {
     mmCtx.fillStyle = 'rgba(232,201,138,0.85)';
     mmCtx.fillRect(mx - 2, my - 2, 4, 4);
   }
+  // 三锚点巨构：小地图上用不同图标认出来（云阶/万剑/三界门）
+  for (const a of ANCHORS) {
+    const [mx, my] = toMap(a.x, a.z);
+    if (Math.hypot(mx, my) > 72) continue;
+    mmCtx.save();
+    mmCtx.translate(mx, my);
+    mmCtx.strokeStyle = a.color;
+    mmCtx.fillStyle = a.color;
+    mmCtx.lineWidth = 1.4;
+    if (a.icon === 'stair') {
+      for (let k = 0; k < 3; k++) {
+        mmCtx.beginPath();
+        mmCtx.moveTo(-4 + k * 1.6, 3 - k * 2.4);
+        mmCtx.lineTo(4 + k * 1.6, 3 - k * 2.4);
+        mmCtx.stroke();
+      }
+    } else if (a.icon === 'sword') {
+      mmCtx.beginPath();
+      mmCtx.moveTo(0, -5);
+      mmCtx.lineTo(0, 5);
+      mmCtx.moveTo(-2.4, -1.6);
+      mmCtx.lineTo(2.4, -1.6);
+      mmCtx.stroke();
+    } else {
+      for (let k = -1; k <= 1; k++) {
+        mmCtx.strokeRect(k * 2.6 - 1, -3.4, 2, 6.8);
+      }
+    }
+    mmCtx.restore();
+  }
   // 洞天
   for (const r of REALMS) {
     const [mx, my] = toMap(r.x, r.z);
@@ -1863,12 +2017,19 @@ document.getElementById('hud-mute').addEventListener('click', (e) => {
 
 let last = performance.now();
 let worldTime = 0;
+let lastHum = -1;
+let debugFreeze = false;
 let lastIdleRender = 0;
 let goodFpsWindows = 0;
 let fpsWarmup = 4;
 const dprMax = dprCap;
 
 function loop(now) {
+  if (debugFreeze) {
+    last = now;
+    requestAnimationFrame(loop);
+    return;
+  }
   let rawDt = (now - last) / 1000;
   last = now;
   if (!Number.isFinite(rawDt) || rawDt < 0) rawDt = 0;
@@ -1915,6 +2076,14 @@ function loop(now) {
   peak.update(dt, worldTime, flight.pos.x, flight.pos.z);
   chessGrove.update(dt, flight.pos.x, flight.pos.z);
   hermit.update(dt, flight.pos.x, flight.pos.z);
+  const anchorEvents = anchors.update(dt, flight.pos.x, flight.pos.z, flight.pos.y, worldTime);
+  handleAnchorEvents(anchorEvents);
+  if (Math.abs(anchors.hum - lastHum) > 0.015) {
+    lastHum = anchors.hum;
+    setHum(anchors.hum);
+  }
+  destruction.update(dt, flight.pos.x, flight.pos.z);
+  updateCannon(dt);
   // 资产异步完成的兜底：load 完但初始化没跑（页面被重置）时补建
   if (!heroAssets && assetLib.loaded) ensureZones();
   if (heroAssets) heroAssets.update(flight.pos.x, flight.pos.z, land);
@@ -1943,6 +2112,7 @@ function loop(now) {
     x: flight.pos.x,
     z: flight.pos.z,
   }, flight, Math.min(1, elapsed / 90));
+  applyAnchorAtmosphere();
 
   const gk = clamp(1 - (flight.agl - CLEAR) / 8, 0, 1);
   wake.setPlayer(
@@ -2116,7 +2286,77 @@ if (qs.has('debug') || qs.has('auto')) {
       drawCalls: stage.renderer.info.render.calls,
       triangles: stage.renderer.info.render.triangles,
       fps: fpsAcc > 0.3 ? Math.round(fpsN / fpsAcc) : fpsShown,
+      anchors: {
+        hum: +anchors.hum.toFixed(2),
+        atmoStrength: +anchors.atmoStrength.toFixed(2),
+        gateTint: anchors.gates.tintIdx,
+      },
+      destruction: { ...destruction.stats },
+      cannonCd: +cannon.cd.toFixed(2),
     }),
+    fireCannon,
+    freeze: (on = true) => { debugFreeze = !!on; last = performance.now(); },
+    /** 无 rAF 环境（无头验收/自动化）按固定步长推进模拟；render=true 时补一帧渲染。 */
+    tick: (sec = 1 / 60, render = false) => {
+      const step = 1 / 60;
+      const n = Math.max(1, Math.round(sec / step));
+      for (let i = 0; i < n; i++) {
+        worldTime += step;
+        if (mode === 'fly') updateFly(step, step);
+        else if (mode === 'start') updateDemo(step);
+        else if (mode === 'end') updateEnd(step);
+        const evs = anchors.update(step, flight.pos.x, flight.pos.z, flight.pos.y, worldTime);
+        handleAnchorEvents(evs);
+        destruction.update(step, flight.pos.x, flight.pos.z);
+        updateCannon(step);
+        updateCamera(step);
+      }
+      if (mode !== 'start') {
+        const px = flight.pos.x;
+        const pz = flight.pos.z;
+        land.update(px, pz, worldTime);
+        updateTreeUniforms(worldTime, stage.sunDir);
+        water.update(step, px, pz);
+        props.update(worldTime, px, pz);
+        places.update(px, pz);
+        realms.update(worldTime, px, pz);
+        flowerValley.update(step, worldTime, px, pz);
+        westCliff.update(step, worldTime, px, pz);
+        southBeach.update(step, worldTime, px, pz);
+        eastReef.update(step, worldTime, px, pz);
+        riverMid.update(step, worldTime, px, pz);
+        peak.update(step, worldTime, px, pz);
+        chessGrove.update(px, pz);
+        hermit.update(step, px, pz);
+        if (heroAssets) heroAssets.update(px, pz, land);
+        if (heroZone) heroZone.update(step, px, pz);
+        if (gateZone) gateZone.update(step, px, pz);
+        if (swordZone) swordZone.update(step, px, pz);
+        if (tribZone) tribZone.update(step, px, pz);
+        hero.update(step, flight, worldTime, stage.camera);
+        trail.update(step, worldTime, flight, px, pz);
+        stage.update(step, pz, flight.speed, { x: px, z: pz }, flight, Math.min(1, elapsed / 90));
+        applyAnchorAtmosphere();
+        updateHud();
+      }
+      if (render) stage.render(0);
+      return mode;
+    },
+    teleport: (x, z, alt = 8, yaw) => {
+      flight.pos.set(x, surfaceAt(x, z) + alt, z);
+      if (Number.isFinite(yaw)) {
+        flight.yaw = yaw;
+        flight.fwd.set(Math.sin(yaw), 0, Math.cos(yaw));
+        flight.vel.set(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(CRUISE);
+      }
+      flight.agl = alt;
+      anchors.lastPx = x;
+      anchors.lastPz = z;
+      updateCamera(1 / 60, true);
+      stage.render(0);
+    },
+    get anchors() { return anchors; },
+    get destruction() { return destruction; },
     setMuted: (v) => {
       setMuted(v);
       updateMute();
@@ -2135,7 +2375,7 @@ if (qs.has('debug') || qs.has('auto')) {
     get chessGrove() { return chessGrove; },
     get hermit() { return hermit; },
     assetLib,
-    debug: { hero, stage, land, props, flight, cam, wake, trail, realms, route, fishing, flowerValley, westCliff, southBeach, eastReef, riverMid, peak, chessGrove, hermit, updateTreeUniforms },
+    debug: { hero, stage, land, props, flight, cam, wake, trail, realms, route, fishing, flowerValley, westCliff, southBeach, eastReef, riverMid, peak, chessGrove, hermit, anchors, destruction, updateTreeUniforms },
   };
 
   if (autoMode) {

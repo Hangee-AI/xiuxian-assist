@@ -288,6 +288,7 @@
   .touch-btn.brake { right: 112px; bottom: 42px; width: 62px; height: 62px; }
   .touch-btn.camera { right: 24px; bottom: 214px; width: 52px; height: 52px; font-size: 10px; }
   .touch-btn.journal { left: 22px; bottom: 182px; width: 52px; height: 52px; font-size: 10px; }
+  .touch-btn.cannon { left: 86px; bottom: 182px; width: 52px; height: 52px; font-size: 10px; }
   .touch-btn.pause { right: 22px; top: 82px; width: 52px; height: 52px; font-size: 10px; }
   @media (pointer: coarse), (max-width: 820px) {
     .touch-pad { display: block; }
@@ -360,7 +361,7 @@
     <div class="dash-label">借风</div>
     <div class="dash-track"><div id="dash-fill"></div></div>
   </div>
-  <div class="hud-hint">拖动 / W·S 御风 · 空格 借风 · J 见闻 · Q 落风 · Esc 停一停</div>
+  <div class="hud-hint">拖动 / W·S 御风 · 空格 借风 · F 炮击 · J 见闻 · Q 落风 · Esc 停一停</div>
 
   <canvas id="minimap" width="128" height="128" aria-label="小地图"></canvas>
   <div id="compass" aria-hidden="true"><i id="c-needle"></i><span id="c-dist">0 步</span></div>
@@ -386,7 +387,7 @@
       <div class="start-links">
         <button id="btn-journal-start" class="quiet" type="button">见闻录 <span id="start-eggs">0/6</span></button>
         <button id="btn-help-start" class="quiet" type="button">操作说明</button>
-        <span class="start-keys">W·S 升降 · 空格借风 · J 见闻 · Q 落风</span>
+        <span class="start-keys">W·S 升降 · 空格借风 · F 炮击 · J 见闻 · Q 落风</span>
       </div>
       <div id="start-best">第一次来。风不认人，也不赶人。</div>
       <p class="start-note">六处风物藏在花甸、断崖与云海之间，十二洞天立在山海尽头。带回来的东西一周只结算一次（灵石/悟/药材/符均有周上限）；闲飞不计时，也不记账。</p>
@@ -469,6 +470,7 @@
         <div><b>A / ← · D / →</b>压弯转向</div>
         <div><b>空格 / Shift</b>借风加速（耗风息）</div>
         <div><b>Q</b>落风结算 · <b>R</b>重开</div>
+        <div><b>F</b>炮击（可打碎树石木桩残剑）</div>
         <div><b>J</b>见闻录 · <b>H</b>本说明</div>
         <div><b>M</b>声音开关 · <b>Esc / P</b>暂停</div>
         <div><b>1–5 / C</b>切换机位</div>
@@ -486,6 +488,7 @@
     <button class="touch-btn brake" type="button" data-touch="brake">收风</button>
     <button class="touch-btn camera" type="button" data-touch="camera">机位</button>
     <button class="touch-btn journal" type="button" data-touch="journal">见闻</button>
+    <button class="touch-btn cannon" type="button" data-touch="cannon">炮</button>
     <button class="touch-btn pause" type="button" data-touch="pause">停</button>
   </div>
 </div>
