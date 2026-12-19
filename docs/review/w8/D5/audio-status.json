@@ -1,0 +1,444 @@
+{
+  "task": "W8-D5",
+  "date": "2026-12-19",
+  "branch": "deliver/W8-D5",
+  "baseline": "origin/main @ 5908541",
+  "audio_files_in_package": 31,
+  "audio_bytes_in_package": 8845570,
+  "clearance_counts": {
+    "CLEAR": 31
+  },
+  "forbidden_audio_removed": [
+    {
+      "path": "public/assets/voice/bgm/bgm-1.mp3",
+      "reason": "剪映导出遗留 BGM（make-bgm-library.py JOBS；无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-2.mp3",
+      "reason": "剪映导出遗留 BGM（make-bgm-library.py JOBS；无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-3.mp3",
+      "reason": "剪映导出遗留 BGM（make-bgm-library.py JOBS；无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-4.mp3",
+      "reason": "剪映导出遗留 BGM（make-bgm-library.py JOBS；无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-5.mp3",
+      "reason": "剪映导出遗留 BGM（make-bgm-library.py JOBS；无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-6.mp3",
+      "reason": "来源未知（与 tiyuan-01 同字节数；无授权凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/battle.mp3",
+      "reason": "剪映导出遗留战斗曲（无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/bgm/ending.mp3",
+      "reason": "剪映导出遗留结束曲（无商用凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/music/tiyuan-01.mp3",
+      "reason": "心渊未知来源音乐（无授权凭证）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/intro-a-full.mp3",
+      "reason": "TTS 整段旁白（TTS 条款/生成记录缺失）",
+      "present_after_removal": false
+    },
+    {
+      "path": "public/assets/voice/intro-b-full.mp3",
+      "reason": "TTS 整段旁白（TTS 条款/生成记录缺失）",
+      "present_after_removal": false
+    }
+  ],
+  "forbidden_present_count": 0,
+  "items": [
+    {
+      "path": "public/assets/voice/bgm/bgm-backhill-01.ogg",
+      "bytes": 1509024,
+      "sha256": "2b701ee8aaab903b7551d9229410160ef24a2fbb906273a4d7f0f2b52dc3f1a4",
+      "group": "bgm",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C2 原创）",
+      "source": "项目自研程序化合成（W7-C2 场景 BGM《后山灯火》）：scripts/make-bgm-w7c2.py + scripts/lingxu_synth.py（Python 3 + numpy，古琴拨弦/箫/远钟/低音垫/环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C2/LICENSE.md",
+      "evidence": "scripts/make-bgm-w7c2.py; scripts/lingxu_synth.py; docs/review/w7/C2/backhill/bgm-backhill-01.ogg; docs/review/w7/C2/backhill/measure.json; docs/review/w7/C2/backhill/ffprobe.json; docs/review/w7/C2/backhill/ebur128.txt; docs/review/w7/C2/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-gate-01.ogg",
+      "bytes": 1588408,
+      "sha256": "cc86d357679989da57032e8bbc3d3534e7fe323c8cc6c9a749270ea6b123bae3",
+      "group": "bgm",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C2 原创）",
+      "source": "项目自研程序化合成（W7-C2 场景 BGM《山门》）：scripts/make-bgm-w7c2.py + scripts/lingxu_synth.py（Python 3 + numpy，古琴拨弦/箫/远钟/低音垫/环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C2/LICENSE.md",
+      "evidence": "scripts/make-bgm-w7c2.py; scripts/lingxu_synth.py; docs/review/w7/C2/gate/bgm-gate-01.ogg; docs/review/w7/C2/gate/measure.json; docs/review/w7/C2/gate/ffprobe.json; docs/review/w7/C2/gate/ebur128.txt; docs/review/w7/C2/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-main-01.ogg",
+      "bytes": 1718545,
+      "sha256": "c7681c4171b8f2c15690037b55796dc9d46168e027c4aaa643b24155cce8dbde",
+      "group": "bgm",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C2 原创）",
+      "source": "项目自研程序化合成（W7-C2 场景 BGM《案上灯（主游戏）》）：scripts/make-bgm-w7c2.py + scripts/lingxu_synth.py（Python 3 + numpy，古琴拨弦/箫/远钟/低音垫/环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C2/LICENSE.md",
+      "evidence": "scripts/make-bgm-w7c2.py; scripts/lingxu_synth.py; docs/review/w7/C2/main/bgm-main-01.ogg; docs/review/w7/C2/main/measure.json; docs/review/w7/C2/main/ffprobe.json; docs/review/w7/C2/main/ebur128.txt; docs/review/w7/C2/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "bytes": 1846533,
+      "sha256": "f3992c18696c6b83439a85fb6028c1c32b8426e947772a7c7701141fb1e4faab",
+      "group": "bgm",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C2 原创）",
+      "source": "项目自研程序化合成（W7-C2 场景 BGM《渡劫》）：scripts/make-bgm-w7c2.py + scripts/lingxu_synth.py（Python 3 + numpy，古琴拨弦/箫/远钟/低音垫/环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C2/LICENSE.md",
+      "evidence": "scripts/make-bgm-w7c2.py; scripts/lingxu_synth.py; docs/review/w7/C2/tribulation/bgm-tribulation-01.ogg; docs/review/w7/C2/tribulation/measure.json; docs/review/w7/C2/tribulation/ffprobe.json; docs/review/w7/C2/tribulation/ebur128.txt; docs/review/w7/C2/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/bgm/theme-title-01.ogg",
+      "bytes": 1010858,
+      "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+      "group": "bgm",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C1 原创）",
+      "source": "项目自研程序化合成（W7-C1 主题曲《入墟》）：scripts/make-theme-w7c1.py（Python 3 + numpy，加法拨弦/箫/远钟/低音垫 + 72 s 环形合成与环形混响），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；标题页制作名单已列「主题曲《入墟》· 项目程序化合成（W7-C1）」",
+      "evidence": "scripts/make-theme-w7c1.py; docs/review/w7/C1/theme-title-01.ogg; docs/review/w7/C1/measure.json; docs/review/w7/C1/ffprobe.json; docs/review/w7/C1/ebur128.txt; docs/review/w7/C1/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/intro-amb.mp3",
+      "bytes": 896774,
+      "sha256": "2eac22af46828e8d15254349cf2bedd30217a3ef368f0097360e058ce042c68d",
+      "group": "ambient_synth",
+      "license": "项目自有代码生成（可商用，无需署名）",
+      "license_version": "项目自有",
+      "source": "项目内合成：scripts/make-ambient.py（numpy 棕噪声/松涛/远钟，固定 seed 11，64s 循环）",
+      "attribution": "不要求第三方署名",
+      "evidence": "docs/packaging/A-21-rights-ledger.md A-11; docs/packaging/P-04-assets-ai-legal.md §1.4; docs/handoff/REPORT_W6-07.md; W8-D3 将该条补入 L-02 JSON",
+      "clearance": "CLEAR",
+      "note": "D5 分支基线 L-02 JSON 尚未含此条（W8-D3 补登）；本报告按 A-21/verify 音频口径确认 CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/chest_open.mp3",
+      "bytes": 31077,
+      "sha256": "baa1d592417834d8c986ffd85cda7d694ffb11bab8c133c5ca123fc93ddc705a",
+      "group": "sfx",
+      "license": "CC0 1.0 Universal",
+      "license_version": "1.0",
+      "source": "OpenGameArt open-chest-sfx（作者 Oiboo） https://opengameart.org/content/open-chest-sfx（原 WAV 445,688 B sha256 8dd9b56a66ee38fdf4be52ce1491032430ac3b7c4ea6bc170b0937df45827dba）",
+      "attribution": "不要求署名（已在 assets/CREDITS.md 列出来源）",
+      "evidence": "docs/art/LICENSE_LEDGER_H07.md §3; docs/art/LICENSE_VERIFY.md §4; assets/CREDITS.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "bytes": 11785,
+      "sha256": "83cdf7c7ea3aa335792daa3b2a9623fabe5f63cfe3f57aaaaf6d08f44aa999e1",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《成丹》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-alchemy-done.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-break-fail.ogg",
+      "bytes": 8383,
+      "sha256": "b17799965f9dc3f14a1c392ef82e2e7a1038297567749b42b729f65fce37aa02",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《破境败》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-break-fail.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-break-ok.ogg",
+      "bytes": 14395,
+      "sha256": "7979d37420bd00e81c5a8c851cf3e98046ad2df6cc744f3b923ad5d8dd2e535c",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《破境成》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-break-ok.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-brush-write.ogg",
+      "bytes": 8436,
+      "sha256": "950bd5906fb93cc97a0ad5383c229a19d1e336e12cf0654cc04d681dd4b5e279",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《落笔》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-brush-write.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-btn-click.ogg",
+      "bytes": 6645,
+      "sha256": "5c94d6e7682a3f04761a2ed5b0d16ebff21fa56a10d9815bdc2021535365bdaf",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《按钮轻点》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-btn-click.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-card-flip.ogg",
+      "bytes": 7229,
+      "sha256": "f7421698c46e1237810edfb822fda3111555486ebd1f308e3dd4b51a93167a2a",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《翻牌》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-card-flip.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-codex-open.ogg",
+      "bytes": 10811,
+      "sha256": "9575cdfd23bfd4a68349e8d239931f1491632e0bd4349c3110351b31c58a6463",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《图鉴开启》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-codex-open.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-echo.ogg",
+      "bytes": 11678,
+      "sha256": "79e95eccf5ab9293942ebe74def72d07a4901478ec1c3cb98e092660e02aa397",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《回响》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-echo.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-ending-bell.ogg",
+      "bytes": 12299,
+      "sha256": "7e7c5b26dd88b1c868c2e85703b27fd32e78e5638a5db1e2b4f08f5453f48876",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《结局钟》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-ending-bell.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-fail.ogg",
+      "bytes": 7282,
+      "sha256": "9ca5d34a058b916fb4fc142def37ce4dbfa636eb7bb04960fe5ec42819b443c0",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《失败》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-fail.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-ledger-settle.ogg",
+      "bytes": 9023,
+      "sha256": "97dffadfd270533528fa5d5672b64bfeb8e882630e90e769708cea763ca325ce",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《账本结算》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-ledger-settle.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-paper-page.ogg",
+      "bytes": 8564,
+      "sha256": "05c010ad14565e12c49f10f46ab149a46704f21d7dd8b0aebf3cfd57284b922c",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《纸页》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-paper-page.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "bytes": 6113,
+      "sha256": "3baa66e852e37b6048d5c5c42607671b02b6bc2a1b0e3864e439ac2fe251eae4",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《盖印》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-seal-stamp.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-sword-ring.ogg",
+      "bytes": 13136,
+      "sha256": "b1b27e4d16a19a8de3c147e8ea818b922ea67b2717794709ca3f9d1c9b9e57c9",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《剑鸣》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-sword-ring.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-talk-tick.ogg",
+      "bytes": 5669,
+      "sha256": "bb26dddb6e1656cff54a87081daa2f1f89cffb3746b12a77dcf6623638b4a536",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《人物说话「嗒」》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-talk-tick.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-thunder.ogg",
+      "bytes": 11998,
+      "sha256": "071d8ccd3b3e25ffd7a797175ba86d9a5df8b920fadaca6dda620e14d7dd5510",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《雷劫》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-thunder.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-allsword.ogg",
+      "bytes": 16536,
+      "sha256": "0766758c53f232989d8be7d2ba2dd53a28168c6a5c59e9c561e3bf51b7862e06",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《云游·万剑归一》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-allsword.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-break.ogg",
+      "bytes": 9066,
+      "sha256": "b2e7c4b27655357d007c9afcf55255de9981f3f7621797ad629087b8868aedf4",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《破坏》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-break.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-insight.ogg",
+      "bytes": 11190,
+      "sha256": "82f17e00aa265ea441e9ef589b80e4221f95287c04b2ee10ce807af1b3a90f90",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《见闻》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-insight.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-nine.ogg",
+      "bytes": 7856,
+      "sha256": "0f7577e5ba07e83c67a980b7ba3144622268bb4ebd24b857f0b359ee8e12a958",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《云游·九剑》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-nine.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-pickup.ogg",
+      "bytes": 8701,
+      "sha256": "ad14ea001913e8c6a9c01f736faf60cfbee2c6f29d31fb512381eeafddbccacb",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《拾取》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-pickup.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-rain.ogg",
+      "bytes": 16304,
+      "sha256": "8b802e29cdf065bbff02529ef948f8917ef1d6525280b0c7e2c473abce7ac4d8",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《云游·七十二剑》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-rain.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-seal.ogg",
+      "bytes": 12221,
+      "sha256": "0312acaa614071f927a644a3d33eb3e3cf19e8b143a31801e573abdc81be3943",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《云游·翻天印》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-seal.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    },
+    {
+      "path": "public/assets/voice/sfx/sfx-yj-slash.ogg",
+      "bytes": 9031,
+      "sha256": "6e0c1b67d2ab0b0f507ef96c88454296f377ab3302c2282c05409f0b72c84203",
+      "group": "sfx",
+      "license": "项目原创（著作权归项目方，随游戏发行）；无第三方采样/曲库素材",
+      "license_version": "自有著作权（W7-C3 原创）",
+      "source": "项目自研程序化合成（W7-C3 关键音效《云游·斩空诀》）：scripts/make-sfx-w7c3.py（Python 3 + numpy，D 宫五声 / 木石铜质感 + 短混响 + 响度校准），无任何外部采样、录音、曲库或 AI 音乐素材",
+      "attribution": "不要求第三方署名；授权/工具条款见 docs/review/w7/C3/LICENSE.md",
+      "evidence": "scripts/make-sfx-w7c3.py; scripts/measure-sfx-w7c3.py; docs/review/w7/C3/audio/sfx-yj-slash.ogg; docs/review/w7/C3/measure.json; docs/review/w7/C3/ebur128.txt; docs/review/w7/C3/LICENSE.md",
+      "clearance": "CLEAR"
+    }
+  ]
+}
