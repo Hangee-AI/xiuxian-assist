@@ -1,0 +1,14 @@
+== cache-bust check ==
+assets/voice/bgm/bgm-1.mp3?nocache -> 200 text/html; charset=utf-8 33385
+assets/voice/bgm/battle.mp3?nocache -> 200 text/html; charset=utf-8 33385
+assets/voice/bgm/ending.mp3?nocache -> 200 text/html; charset=utf-8 33385
+assets/voice/intro-a-full.mp3?nocache -> 200 text/html; charset=utf-8 33385
+assets/voice/intro-b-full.mp3?nocache -> 200 text/html; charset=utf-8 33385
+== headers bgm-1 ==
+HTTP/1.1 200 OK
+HTTP/2 200 
+content-type: audio/mpeg
+cf-cache-status: HIT
+age: 92480
+cache-control: public, max-age=0, must-revalidate, public, max-age=604800
+x-content-type-options: nosniff
