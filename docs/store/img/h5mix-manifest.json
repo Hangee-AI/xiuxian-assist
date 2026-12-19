@@ -1,0 +1,236 @@
+{
+  "task": "W8-B-MIX",
+  "title": "B2 商店页截图画廊（H5 真实构建，新旧混排）",
+  "source_baseline": "origin/deliver/R21-H5@1868dd9fd592f0426326bf8a684eb56c15bf924e",
+  "screenshot_evidence_commit": "00ead95e31b1b14849807432785a6a7fa1b86c37",
+  "license_note": "实机画面；画面内场景为 H1 回旧图、标题为 H2 定稿 A；W7 新增 AI 素材仍按 L-02 BLOCKED 披露，不宣称已清权。",
+  "items": [
+    {
+      "file": "img/h5mix-s01-first-card-1920x1080.png",
+      "alt": "首卡「出身·进门 / 你从哪儿来」四个出身选项",
+      "dimensions": "1920×1080",
+      "bytes": 1895722,
+      "sha256": "4ad4e0a7f860fe62a723b0f65604b1b4014580c782e00a56e99a2e904c5e3726",
+      "source": "docs/review/r21/H5/shots/1920x1080/07-first-card.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s02-map-1920x1080.png",
+      "alt": "舆图（回旧 sect-map-hi）与年度行动底栏",
+      "dimensions": "1920×1080",
+      "bytes": 2961736,
+      "sha256": "27b3fe1b788392bfcfcc04e0001d30e899f1211cb0684d8c202d8dddec54904f",
+      "source": "docs/review/r21/H5/shots/1920x1080/14-map.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s03-gate-1920x1080.png",
+      "alt": "山门（回旧 gate-v2）",
+      "dimensions": "1920×1080",
+      "bytes": 2623289,
+      "sha256": "48e87efd015b9a46c0c7b7b4a764fbe1cfef198d4d0109f12dbd8c67f9c036b2",
+      "source": "docs/review/r21/H5/shots/1920x1080/15-gate.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s04-library-1920x1080.png",
+      "alt": "藏经阁（回旧 pano/library）",
+      "dimensions": "1920×1080",
+      "bytes": 3069372,
+      "sha256": "8df98f522f16eeedb923f5eb50a0b6bdd9cb4d5f359ff8da9610bc5f945b8652",
+      "source": "docs/review/r21/H5/shots/1920x1080/17-library.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s05-sword-1920x1080.png",
+      "alt": "剑冢（回旧 pano/sword）",
+      "dimensions": "1920×1080",
+      "bytes": 2636554,
+      "sha256": "032936291c71261d2918cc6def0da0c74933220d9fd74a732ec77b7068a647e4",
+      "source": "docs/review/r21/H5/shots/1920x1080/20-sword.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s06-trib-question-1920x1080.png",
+      "alt": "渡劫三问·第一问",
+      "dimensions": "1920×1080",
+      "bytes": 1329616,
+      "sha256": "4cde1853e707af0e9ffed57d44db53e3063200bfbc82d39ad1a3f713e85bf68e",
+      "source": "docs/review/r21/H5/shots/1920x1080/30-trib-question.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s07-trib-after-1920x1080.png",
+      "alt": "渡劫台·雷散",
+      "dimensions": "1920×1080",
+      "bytes": 1310397,
+      "sha256": "c975fa89a58e065814ece4ce086e961823c403c196986e25d26f106984c8666b",
+      "source": "docs/review/r21/H5/shots/1920x1080/33-trib-after.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-s08-ending-1920x1080.png",
+      "alt": "结局/大限页（大限·雷）",
+      "dimensions": "1920×1080",
+      "bytes": 1863121,
+      "sha256": "47f1884b863c9822d1e57e9b44e7718e3bcbb40166db5cbf150125c9e3e5a248",
+      "source": "docs/review/r21/H5/shots/1920x1080/34-ending.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-m01-first-card-390x844.png",
+      "alt": "390 宽首卡",
+      "dimensions": "390×844",
+      "bytes": 280588,
+      "sha256": "d3a95b8b1360da418c907b4e7b5a09053eec7c99d8a5ef09bf51c65b60820b4b",
+      "source": "docs/review/r21/H5/shots/390x844/07-first-card.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    },
+    {
+      "file": "img/h5mix-m02-gate-390x844.png",
+      "alt": "390 宽山门场景",
+      "dimensions": "390×844",
+      "bytes": 383623,
+      "sha256": "10a968b949f00137b8791285dd15f52b7fdd471eea30a7b3049a3a5d8ab2aa55",
+      "source": "docs/review/r21/H5/shots/390x844/15-gate.png",
+      "source_commit": "00ead95（H5 收敛走查证据）；基线 1868dd9"
+    }
+  ],
+  "keyart": {
+    "keyart-16x9": {
+      "source": "docs/review/r21/H5/shots/1920x1080/01-title.png",
+      "note": "H5 真实构建标题页：H2 定稿 A（马善政毛笔楷书）+ keyart-title-16x9 背景；未重排",
+      "dimensions": "1920×1080",
+      "files": [
+        {
+          "path": "docs/store/img/keyart-title-16x9.jpg",
+          "bytes": 381954,
+          "sha256": "b461f6bf544b8df9b48d785c081e9e8f04c6659ace78a3edb245f43f419f176c"
+        },
+        {
+          "path": "docs/store/img/keyart-title-16x9.webp",
+          "bytes": 251894,
+          "sha256": "983dea577bc85e723ccb2bf414ba043b9d926df3ee9cb6ae8b06e07acf762599"
+        }
+      ]
+    },
+    "keyart-1x1": {
+      "source": "由 16:9 H5 标题页实机派生（模糊压暗底 + 完整 16:9 画框，不裁掉标题）",
+      "dimensions": "1080×1080",
+      "files": [
+        {
+          "path": "press-kit/keyart/lingxu-keyart-1x1-1080x1080.jpg",
+          "bytes": 182875,
+          "sha256": "d216ca58bcf20139e2945c90ecb4eb3788162290248ef86d0d0890c736a917ec"
+        },
+        {
+          "path": "press-kit/keyart/lingxu-keyart-1x1-1080x1080.webp",
+          "bytes": 119362,
+          "sha256": "9e2f1e3d28b6d59923503096762af98eb88e3a827833b571afb517e54668ba91"
+        }
+      ]
+    }
+  },
+  "capsules": [
+    {
+      "file": "capsule_main_616x353.png",
+      "dimensions": "616×353",
+      "bytes": 327941,
+      "sha256": "bafcccd3f01ffe06b070bd09a705f0d3e47b645951069e689ffe0fb734c66c43"
+    },
+    {
+      "file": "capsule_header_460x215.png",
+      "dimensions": "460×215",
+      "bytes": 160816,
+      "sha256": "eefcaf9200e46439f3bbeeab007d43a51bac1c554d06dd858f7604d46733f7fa"
+    },
+    {
+      "file": "capsule_hero_1920x620.png",
+      "dimensions": "1920×620",
+      "bytes": 1512732,
+      "sha256": "0dd8afcbbef896a1ee4c1c80ca839165a4ef9b53a79a557953aef3c1cb585119"
+    }
+  ],
+  "landing_loop": {
+    "file": "docs/store/media/landing-loop-1080p.mp4",
+    "duration": 12.0,
+    "bytes": 4325510,
+    "sha256": "2b621d9c5c647d02b30ee4a7ac01654280754081ab17362093dd9406623c7593",
+    "source": [
+      "docs/review/r21/H5/shots/1920x1080/01-title.png",
+      "docs/review/r21/H5/shots/1920x1080/03-intro-a.png",
+      "docs/review/r21/H5/shots/1920x1080/05-pano.png",
+      "docs/review/r21/H5/shots/1920x1080/15-gate.png",
+      "docs/review/r21/H5/shots/1920x1080/17-library.png",
+      "docs/review/r21/H5/shots/1920x1080/20-sword.png",
+      "docs/review/r21/H5/shots/1920x1080/33-trib-after.png",
+      "docs/review/r21/H5/shots/1920x1080/34-ending.png"
+    ]
+  },
+  "press_kit_screenshots": [
+    {
+      "path": "screenshots/lingxu-screenshot-01-title-1920x1080.png",
+      "alt": "标题页（H2 定稿 A 马善政毛笔楷书）",
+      "dimensions": "1920×1080",
+      "bytes": 2535175,
+      "sha256": "77d43ad1d80bad6e3b4e1efe1342d130c5e5edc354545336224058efb459d026",
+      "source": "docs/review/r21/H5/shots/1920x1080/01-title.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-02-intro-pano-1920x1080.png",
+      "alt": "进场 CG 山门全景",
+      "dimensions": "1920×1080",
+      "bytes": 1961930,
+      "sha256": "fc23c8f35672b9ce731b9556c0ee3c112ceae4e7541621e9341d03b8b33a671c",
+      "source": "docs/review/r21/H5/shots/1920x1080/05-pano.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-03-first-card-1920x1080.png",
+      "alt": "首卡「出身·进门」",
+      "dimensions": "1920×1080",
+      "bytes": 1895722,
+      "sha256": "4ad4e0a7f860fe62a723b0f65604b1b4014580c782e00a56e99a2e904c5e3726",
+      "source": "docs/review/r21/H5/shots/1920x1080/07-first-card.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-04-map-1920x1080.png",
+      "alt": "舆图（回旧 sect-map-hi）",
+      "dimensions": "1920×1080",
+      "bytes": 2961736,
+      "sha256": "27b3fe1b788392bfcfcc04e0001d30e899f1211cb0684d8c202d8dddec54904f",
+      "source": "docs/review/r21/H5/shots/1920x1080/14-map.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-05-gate-1920x1080.png",
+      "alt": "山门（回旧 gate-v2）",
+      "dimensions": "1920×1080",
+      "bytes": 2623289,
+      "sha256": "48e87efd015b9a46c0c7b7b4a764fbe1cfef198d4d0109f12dbd8c67f9c036b2",
+      "source": "docs/review/r21/H5/shots/1920x1080/15-gate.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-06-alchemy-1920x1080.png",
+      "alt": "丹房（回旧 pano/alchemy）",
+      "dimensions": "1920×1080",
+      "bytes": 2870601,
+      "sha256": "4cc6a5abcdf4b1877b50bf2fabf187e7814ff63cc8c8df9ee1b7e814c1146c91",
+      "source": "docs/review/r21/H5/shots/1920x1080/19-alchemy.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-07-tribulation-1920x1080.png",
+      "alt": "渡劫三问",
+      "dimensions": "1920×1080",
+      "bytes": 1329616,
+      "sha256": "4cde1853e707af0e9ffed57d44db53e3063200bfbc82d39ad1a3f713e85bf68e",
+      "source": "docs/review/r21/H5/shots/1920x1080/30-trib-question.png"
+    },
+    {
+      "path": "screenshots/lingxu-screenshot-08-ending-1920x1080.png",
+      "alt": "结局/大限页",
+      "dimensions": "1920×1080",
+      "bytes": 1863121,
+      "sha256": "47f1884b863c9822d1e57e9b44e7718e3bcbb40166db5cbf150125c9e3e5a248",
+      "source": "docs/review/r21/H5/shots/1920x1080/34-ending.png"
+    }
+  ]
+}

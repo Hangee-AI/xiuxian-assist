@@ -1,0 +1,203 @@
+{
+  "task": "W8-B-MIX",
+  "baseline": "origin/deliver/R21-H5@1868dd9fd592f0426326bf8a684eb56c15bf924e",
+  "screenshot_evidence_commit": "00ead95e31b1b14849807432785a6a7fa1b86c37",
+  "title_visual": "public/assets/art/w7/keyart-title-16x9.webp + H2 定稿 A（马善政毛笔楷书，index.html / public/assets/fonts/MaShanZheng-subset.woff2）",
+  "scene_rule": "H1 回旧 12 图：gate-v2.jpg / sect-map-hi.jpg / plaza.jpg / pano/{library,forest,alchemy,sword,realm,fu,zhen,shop}.jpg / tribulation.jpg + 结局尾景；*-v3 仅作事件 CG/画廊/商店图候选，不作场景背景",
+  "prohibited_avoided": [
+    "P20 米白纸卡 UI",
+    "w7f2-* 旧图",
+    "*-v3 作为场景背景",
+    "W7 .ogg 音频（ASSET-VETO）",
+    "云游画面（J3/J4）"
+  ],
+  "numbers_source": "docs/handoff/RULINGS_2026-12-19.md R-19-01",
+  "audio": [
+    {
+      "path": "public/assets/voice/bgm/bgm-1.mp3",
+      "status": "H4 回旧 BGM；授权待用户确认（不宣称清权）",
+      "bytes": 1695164,
+      "sha256": "521401988b969f94084ba863b6a734fa77a0bceacc1c161be0832e6ce9640fe9"
+    },
+    {
+      "path": "public/assets/voice/bgm/bgm-2.mp3",
+      "status": "H4 回旧 BGM；授权待用户确认（不宣称清权）",
+      "bytes": 2580860,
+      "sha256": "cb7b1359655896671d782d11bdd4224a5c00e6188b8646ef526ad4cfc2a2f717"
+    },
+    {
+      "path": "public/assets/voice/bgm/battle.mp3",
+      "status": "H4 回旧 BGM；授权待用户确认（不宣称清权）",
+      "bytes": 1149500,
+      "sha256": "226c35c240cd281eddbf9b59e942356b52a9a36d2c56d8aa7f6502eb75cde2e2"
+    },
+    {
+      "path": "public/assets/voice/bgm/ending.mp3",
+      "status": "H4 回旧 BGM；授权待用户确认（不宣称清权）",
+      "bytes": 508412,
+      "sha256": "8598660a2fe7850e5e35857d4966d8b7f660d76e4fd0dc5023fe39a0f612d50f"
+    },
+    {
+      "path": "public/assets/voice/intro-amb.mp3",
+      "status": "CLEAR project_generated",
+      "bytes": 896774,
+      "sha256": "2eac22af46828e8d15254349cf2bedd30217a3ef368f0097360e058ce042c68d"
+    }
+  ],
+  "h5_sources": [
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/01-title.png",
+      "bytes": 2535175,
+      "sha256": "77d43ad1d80bad6e3b4e1efe1342d130c5e5edc354545336224058efb459d026"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/03-intro-a.png",
+      "bytes": 1401900,
+      "sha256": "8ca850038cc7fb74847e3c49dbd13d343c27e6201c260554e4e71935edd98cf6"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/04-intro-b.png",
+      "bytes": 1206927,
+      "sha256": "206d590e6b23e9f99dafadc7fd9b4ece2773a9e208f0ad57eb2941d0e6b4862f"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/05-pano.png",
+      "bytes": 1961930,
+      "sha256": "fc23c8f35672b9ce731b9556c0ee3c112ceae4e7541621e9341d03b8b33a671c"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/07-first-card.png",
+      "bytes": 1895722,
+      "sha256": "4ad4e0a7f860fe62a723b0f65604b1b4014580c782e00a56e99a2e904c5e3726"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/14-map.png",
+      "bytes": 2961736,
+      "sha256": "27b3fe1b788392bfcfcc04e0001d30e899f1211cb0684d8c202d8dddec54904f"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/15-gate.png",
+      "bytes": 2623289,
+      "sha256": "48e87efd015b9a46c0c7b7b4a764fbe1cfef198d4d0109f12dbd8c67f9c036b2"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/16-plaza.png",
+      "bytes": 2840292,
+      "sha256": "df8604d932d553c8c799f8b052856e3fee013fa93b3819780a103589cd121704"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/17-library.png",
+      "bytes": 3069372,
+      "sha256": "8df98f522f16eeedb923f5eb50a0b6bdd9cb4d5f359ff8da9610bc5f945b8652"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/18-forest.png",
+      "bytes": 2684505,
+      "sha256": "9f91824e4cd5ea782000258162912719c414c113123c3939f2e557a5e0f509c0"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/19-alchemy.png",
+      "bytes": 2870601,
+      "sha256": "4cc6a5abcdf4b1877b50bf2fabf187e7814ff63cc8c8df9ee1b7e814c1146c91"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/20-sword.png",
+      "bytes": 2636554,
+      "sha256": "032936291c71261d2918cc6def0da0c74933220d9fd74a732ec77b7068a647e4"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/21-realm.png",
+      "bytes": 2873836,
+      "sha256": "3dd55ab29386495060bdb467a0ad249da371f76520a41468b94d31c71814a32c"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/22-tribulation.png",
+      "bytes": 2308885,
+      "sha256": "544588e9451351a58716fa793b2c10846c1177ae3ba86ece749e826bcc1d5d5b"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/23-fu.png",
+      "bytes": 2550492,
+      "sha256": "d42f7ccd20dc812ea00d876bd6199afe6c5e9e5989813eaf14174adecfe803ea"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/24-zhen.png",
+      "bytes": 2308152,
+      "sha256": "084e97b5542489674d7dfaf50389904538f5e57c8eb177f60d81818b5ab5f1cc"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/25-shop.png",
+      "bytes": 2320405,
+      "sha256": "0ff71a19834b1005820ccbe46cfe759f0cb58f1826dc46a821648eac149e3705"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/28-codex.png",
+      "bytes": 1746739,
+      "sha256": "56b043ad445e22e472ae8295ffb47c11b119d646a42fbfd7d9085231a81581c5"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/30-trib-question.png",
+      "bytes": 1329616,
+      "sha256": "4cde1853e707af0e9ffed57d44db53e3063200bfbc82d39ad1a3f713e85bf68e"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/31-trib-panel.png",
+      "bytes": 1366735,
+      "sha256": "abd2a725b9cb2f3a22fcfc2170384ec23486f110d01493e9724aa072e01f72d0"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/33-trib-after.png",
+      "bytes": 1310397,
+      "sha256": "c975fa89a58e065814ece4ce086e961823c403c196986e25d26f106984c8666b"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/34-ending.png",
+      "bytes": 1863121,
+      "sha256": "47f1884b863c9822d1e57e9b44e7718e3bcbb40166db5cbf150125c9e3e5a248"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/1920x1080/35-codex-from-ending.png",
+      "bytes": 1438783,
+      "sha256": "bd041beec967e9dc58d3697131e396e7d59dc4d4accc87dd447b8bf877337764"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/390x844/07-first-card.png",
+      "bytes": 280588,
+      "sha256": "d3a95b8b1360da418c907b4e7b5a09053eec7c99d8a5ef09bf51c65b60820b4b"
+    },
+    {
+      "path": "docs/review/r21/H5/shots/390x844/15-gate.png",
+      "bytes": 383623,
+      "sha256": "10a968b949f00137b8791285dd15f52b7fdd471eea30a7b3049a3a5d8ab2aa55"
+    }
+  ],
+  "deliverables": {
+    "trailer": [
+      {
+        "path": "docs/store/trailer/lingxu-1.0-trailer-16x9-1080p.mp4",
+        "bytes": 13835466,
+        "sha256": "95a4f276cba4679f95bf8daec1137bff62ada962adcb0bd6dd17861cb3411405"
+      },
+      {
+        "path": "docs/store/trailer/lingxu-1.0-trailer-9x16-30s.mp4",
+        "bytes": 4805424,
+        "sha256": "31d908308cb60350989d270e68ad3d5e2e6f09fa21a1fd8909e4a2a3e562525f"
+      },
+      {
+        "path": "docs/store/trailer/cover-16x9.jpg",
+        "bytes": 384539,
+        "sha256": "a9b2fdf989d72aee33c25063cf9f373190e8fc06889fc72586d9ddf96e94aab4"
+      },
+      {
+        "path": "docs/store/trailer/cover-9x16.jpg",
+        "bytes": 209070,
+        "sha256": "a0e5a27e43dabd28c71745cae0e4910bc40b3b9392d50df43cdf0f90357c7a65"
+      }
+    ],
+    "press_kit_zip": {
+      "path": "press-kit/lingxu-press-kit-1.0.0.zip",
+      "bytes": 19425540,
+      "sha256": "1371f1a8a86f5e1ed4e8ba6ec39459a6a2d9040906257cdcdccee96eb215eea3"
+    }
+  }
+}

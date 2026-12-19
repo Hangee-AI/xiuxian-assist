@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私政策 · 灵墟 · 一世的账本</title>
+<meta name="description" content="《灵墟》隐私政策（1.0 商店页配套草案）：不收集、不上传个人信息；存档只留在本机。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306080e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c98a' font-family='serif'%3E墟%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #06080e; --panel: #0c1118; --line: rgba(232,201,138,.18);
+    --gold: #e8c98a; --gold-bright: #f4dca8; --text: #dfe6ec; --muted: #93a3ae; --faint: #6c7c88;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: var(--sans); font-size: 15px; line-height: 1.85;
+  }
+  .wrap { width: min(860px, calc(100% - 40px)); margin-inline: auto; }
+  header, footer { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  .brand { text-decoration: none; color: var(--gold); font-family: var(--serif); font-size: 19px; letter-spacing: .18em; }
+  .brand span { font-family: var(--sans); font-size: 11.5px; color: var(--muted); letter-spacing: .14em; margin-left: 8px; }
+  main { padding: 44px 0 56px; }
+  h1 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 5vw, 40px); color: var(--gold-bright); letter-spacing: .08em; }
+  .lead { margin: 10px 0 0; color: var(--muted); }
+  .todo { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-size: 13px; color: var(--muted); }
+  .todo b { color: var(--gold); }
+  h2 { margin: 30px 0 8px; font-family: var(--serif); font-size: 19px; color: var(--gold-bright); letter-spacing: .04em; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; color: var(--muted); }
+  li { margin: 4px 0; }
+  footer { border-top: 1px solid var(--line); border-bottom: 0; padding: 18px 0 26px; font-size: 12px; color: var(--faint); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="landing.html">灵墟<span>一世的账本</span></a>
+    <nav aria-label="商店页与合规文档"><a href="landing.html">商店页</a> · <a href="terms.html">用户协议</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>隐私政策</h1>
+  <p class="lead">《灵墟 · 仙途》单机、离线；本政策说明我们如何处理你的数据。</p>
+  <div class="todo">
+    <b>待用户定（占位）</b>：运营主体、联系邮箱、生效日期、备案号与版号 / 出版审批状态均未确定。正式上架前由运营主体填写并更新本页。
+  </div>
+
+  <h2>一、我们收集什么</h2>
+  <p>本作不收集、不上传个人信息：没有账号、登录、支付、广告、统计 SDK 或遥测上报。</p>
+  <p>网页版只从所在站点加载游戏静态资源；游戏进度、设置与图鉴不会发送到服务器。</p>
+
+  <h2>二、保存在本机的内容</h2>
+  <p>本机浏览器 localStorage 会保存以 <code>lingxu.</code> 开头的键，例如 <code>lingxu.save.v1</code>（命簿）、<code>lingxu.settings.v1</code>（设置），以及槽位、自动备份、图鉴、成就与后山 / 心渊 / 剑狱的本地记录；当前会话还会使用 sessionStorage 保存临时状态。</p>
+  <p>桌面版本地数据保存在本机用户目录（Windows：<code>%APPDATA%\LingXu</code>）。这些数据只用于在你的设备上恢复进度、设置与收集内容，不用于广告、画像或向第三方提供。</p>
+
+  <h2>三、如何查看、导出与删除</h2>
+  <ul>
+    <li>游戏内「命簿 → 存档 / 带走命簿」可查看与导出纯 JSON 存档；「设置」可查看与重置设置。</li>
+    <li>删除方式：清除浏览器站点数据（或桌面版本机用户目录下的数据），或使用游戏内清空存档。删除后无法恢复，操作前请先导出备份。</li>
+  </ul>
+
+  <h2>四、第三方平台</h2>
+  <p>若通过 Steam 等发行平台游玩，平台自身的账号、支付、云存档与崩溃统计由平台按其隐私政策处理；本作不会主动上传游戏进度。当前版本未接云存档。</p>
+
+  <h2>五、未成年人保护与联系</h2>
+  <p>本作适龄提示为 12+；未成年人请在监护人陪同下阅读本政策并游玩。</p>
+  <p>运营主体：待用户定；联系邮箱：待用户定；生效日期：待用户定。</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 灵墟项目组 · 单机 · 离线 · 简体中文 · 12+</span>
+    <span><a href="landing.html">返回商店页</a> · <a href="terms.html">用户协议</a></span>
+  </div>
+</footer>
+</body>
+</html>
