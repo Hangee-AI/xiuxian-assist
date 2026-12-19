@@ -88,8 +88,8 @@ function copyDir(rel) {
   }
 }
 
-// 页面：3D 主场景 + 2D 命簿
-for (const f of ['灵墟.html', 'scenes.html', 'scenes.js']) copyFile(f);
+// 页面：3D 主场景 + 2D 命簿 + 云游双入口（petal3d 主入口 / petal 跳转 / yujian 留档页）
+for (const f of ['灵墟.html', 'scenes.html', 'scenes.js', 'petal3d.html', 'petal3d.js', 'petal.html', 'yujian.html', 'yujian.js']) copyFile(f);
 
 // GLB：heromanifest.js 里登场的每个节点
 for (const f of ['hero.glb', 'gate.glb', 'alchemy.glb', 'sword.glb', 'realm.glb', 'tribulation.glb']) {
