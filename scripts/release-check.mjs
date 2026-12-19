@@ -11,6 +11,57 @@ const check = (name, ok, note = '') => {
   if (!ok) bad += 1;
 };
 
+/* ===================== R-21 H1 · 被否资产门禁 ===================== */
+// ① 主场景背景不得再出现被用户否决的 H-03 *-v3 场景图（含 12 场景 / 结局尾景 / 面板头图）。
+{
+  const scenesSrc = read('src/scenes.js');
+  const imgVals = [...scenesSrc.matchAll(/img:\s*['"]([^'"]*)['"]/g)].map((m) => m[1]);
+  const badSceneImg = imgVals.filter((v) => /-v3\.(?:webp|jpe?g|png)(?:[?#]|$)/i.test(v));
+  check('scenes.js 场景 img 不再引用 -v3 场景图', badSceneImg.length === 0,
+    badSceneImg.length ? `违规：${badSceneImg.join(', ')}` : `${imgVals.length} 处 img 均为旧图/非场景图`);
+
+  const EXPECT_OLD = {
+    gate: './assets/scenes/gate-v2.jpg',
+    map: './assets/scenes/sect-map-hi.jpg',
+    plaza: './assets/scenes/plaza.jpg',
+    library: './assets/pano/library.jpg',
+    forest: './assets/pano/forest.jpg',
+    alchemy: './assets/pano/alchemy.jpg',
+    sword: './assets/pano/sword.jpg',
+    realm: './assets/pano/realm.jpg',
+    tribulation: './assets/scenes/tribulation.jpg',
+    fu: './assets/pano/fu.jpg',
+    zhen: './assets/pano/zhen.jpg',
+    shop: './assets/pano/shop.jpg',
+  };
+  const missingOld = Object.entries(EXPECT_OLD)
+    .filter(([key, rel]) => {
+      const block = new RegExp(`\\n  ${key}: \\{[\\s\\S]*?\\n  \\},`).exec(scenesSrc);
+      return !block || !block[0].includes(`img: '${rel}'`);
+    })
+    .map(([key]) => key);
+  check('scenes.js 12 场景 img 一一指向旧图', missingOld.length === 0,
+    missingOld.length ? `未指向旧图：${missingOld.join(', ')}` : '12/12 旧图');
+}
+
+// ② 被否音频（W7 24 条 sfx-*.ogg + 5 首 ogg BGM）不得被主流程引用。
+//    仅查主流程页面/脚本（src/scenes.js、scenes.html 及构建后的 dist 对应文件）；
+//    src/audio.js / src/bgm.js / src/title-theme.js / src/yujian/* 的 W7 音频回滚由 H3/H4 卡处理。
+{
+  const VETO_AUDIO = /(?:sfx-[a-z0-9-]+\.ogg|(?:theme-title-01|bgm-(?:gate|main|backhill|tribulation)-01)\.ogg)/gi;
+  // dist/scenes.js 是整包（含 audio.js/bgm.js 共享 chunk），其中 W7 音频映射由 H3/H4 回滚；
+  // 这里先卡主流程源码与页面，构建产物侧的音频回滚随 H3/H4 合入后再扩断言。
+  const audioTargets = ['src/scenes.js', 'scenes.html', 'dist/scenes.html'].filter(exists);
+  const hits = [];
+  for (const rel of audioTargets) {
+    const txt = read(rel);
+    const found = [...new Set([...txt.matchAll(VETO_AUDIO)].map((m) => m[0]))];
+    if (found.length) hits.push(`${rel}: ${found.join(', ')}`);
+  }
+  check('被否 W7 音频未被主流程引用', hits.length === 0,
+    hits.length ? hits.join(' | ') : `${audioTargets.length} 个主流程文件均无 sfx-* / W7 ogg 引用`);
+}
+
 // 云游（3D 御剑外景）：独立页面与打包产物存在性
 check('yujian.html 存在', exists('yujian.html'));
 check('yujian.js 存在', exists('yujian.js'), exists('yujian.js') ? `${(fs.statSync(path.join(root, 'yujian.js')).size / 1024).toFixed(0)} KB` : '先跑 node scripts/build-yujian.mjs');
