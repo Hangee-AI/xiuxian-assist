@@ -70,3 +70,11 @@ $ git show origin/deliver/W8-A7:docs/packaging/release-snapshots/ROLLBACK-TARGET
 4. **1.0.1 版本号与发布说明**：待实际启动 hotfix 时由 lead/R-BUILD 按 W8-A1 口径更新；本卡不预写。
 5. **客服渠道/公告平台**：未定（占位，不编造），按 HOTFIX-SOP 待 lead/用户定。
 6. **跨卡提示**：本文件引用了 W8-C1 的 `docs/packaging/P-21-playtest-kit.md` 与 W8-C3 的 `docs/review/w8/playtest/` 路径；合并后即生效，单独查看本分支时它们是前置交付物。
+
+---
+
+## 5. 推送回执
+
+- 已推送分支：`deliver/W8-C4`（未 force、未推 main/integration）。
+- 远端核验：`git ls-remote --heads origin deliver/W8-C4` 返回本分支 ref；交付提交 `905be101842c21b69769d3cf25cc9bf44f75c6d8` 已在远端分支历史中（可用 `git merge-base --is-ancestor 905be101842c21b69769d3cf25cc9bf44f75c6d8 origin/deliver/W8-C4` 复核）。
+- 凭证：临时 `GIT_ASKPASS` 提供 `x-access-token` + PAT，已删除脚本；token 未落盘、未写入 remote URL/commit message/报告/日志。
