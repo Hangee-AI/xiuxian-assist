@@ -476,6 +476,50 @@ export function playThud(strength = 1) {
   src.start(t);
 }
 
+/** 五技能起手音：九剑连珠 / 斩空长啸 / 剑阵和鸣 / 翻天印沉钟 / 万剑归一升阶。 */
+export function playSkill(kind) {
+  if (!ac || muted) return;
+  const t0 = ac.currentTime;
+  const blip = (hz, peak, attack, decay, delay = 0, type = 'triangle') => {
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(hz, t0 + delay);
+    env(g, t0 + delay, peak, attack, decay);
+    osc.connect(g);
+    g.connect(master);
+    osc.start(t0 + delay);
+    osc.stop(t0 + delay + attack + decay + 0.05);
+  };
+  const sweep = (f1, f2, peak, dur, delay = 0, type = 'sawtooth') => {
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f1, t0 + delay);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t0 + delay + dur);
+    env(g, t0 + delay, peak, 0.01, dur);
+    osc.connect(g);
+    g.connect(master);
+    osc.start(t0 + delay);
+    osc.stop(t0 + delay + dur + 0.08);
+  };
+  if (kind === 'nine') {
+    for (let i = 0; i < 9; i++) blip(noteHz(2 + (i % 5), 620), 0.055, 0.004, 0.22, i * 0.026, 'triangle');
+  } else if (kind === 'slash') {
+    sweep(1500, 180, 0.12, 0.3, 0, 'sawtooth');
+    blip(880, 0.05, 0.005, 0.25, 0.02, 'sine');
+  } else if (kind === 'orbit') {
+    [0, 2, 4, 7].forEach((d, i) => blip(noteHz(d, 392), 0.05, 0.05, 1.1, i * 0.06, 'sine'));
+  } else if (kind === 'seal') {
+    sweep(110, 42, 0.2, 0.45, 0, 'sine');
+    blip(196, 0.09, 0.01, 1.2, 0.28, 'sine');
+    blip(294, 0.05, 0.02, 1.0, 0.3, 'triangle');
+  } else if (kind === 'rain') {
+    sweep(220, 1320, 0.1, 0.9, 0, 'sawtooth');
+    for (let i = 0; i < 4; i++) blip(noteHz(i * 2, 523), 0.06, 0.02, 1.2, 0.75 + i * 0.18, 'triangle');
+  }
+}
+
 /** 调试/验收：不读音频输出，只读节点状态。 */
 export function audioInfo() {
   return {

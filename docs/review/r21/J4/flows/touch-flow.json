@@ -1,0 +1,81 @@
+{
+  "start_buttons": [
+    [
+      "btn-start",
+      157,
+      44
+    ],
+    [
+      "btn-calm",
+      150,
+      44
+    ]
+  ],
+  "mode_after_start": "fly",
+  "touch_coarse": true,
+  "skills": {
+    "nine": {
+      "box": [
+        48,
+        48
+      ],
+      "cd": 2.17,
+      "casts": 1,
+      "active": true
+    },
+    "slash": {
+      "box": [
+        48,
+        48
+      ],
+      "cd": 2.95,
+      "casts": 2,
+      "active": true
+    },
+    "orbit": {
+      "box": [
+        48,
+        48
+      ],
+      "cd": 9.95,
+      "casts": 3,
+      "active": true
+    },
+    "seal": {
+      "box": [
+        48,
+        48
+      ],
+      "cd": 6.95,
+      "casts": 4,
+      "active": true
+    },
+    "rain": {
+      "box": [
+        48,
+        48
+      ],
+      "cd": 23.93,
+      "casts": 5,
+      "active": true
+    }
+  },
+  "cannon_cd": 0.5,
+  "cam": [
+    "chase",
+    "low"
+  ],
+  "journal_open": true,
+  "journal_closed": true,
+  "pause_visible": true,
+  "end_visible": true,
+  "mode_after_finish": "end",
+  "cg_active": true,
+  "cg_visible": true,
+  "skip_rect": [
+    83,
+    48
+  ],
+  "url": "http://127.0.0.1:5201/panorama.html?pano=gate&nointro=1",
+  "errors": []
+}

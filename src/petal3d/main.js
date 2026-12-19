@@ -32,6 +32,7 @@ import { HermitZone } from './hermit.js';
 import { AssetLibrary, HeroAssets, HeroZone, GateZone, SwordZone, TribZone } from './assets.js';
 import { Anchors, ANCHORS } from './anchors.js';
 import { Destruction } from './destruction.js';
+import { Skills, SKILLS } from './skills.js';
 import { SPAWN, ISLAND_R, PLACES } from './island.js';
 import { updateTreeUniforms } from './trees.js';
 import { petalTexture, glowTexture } from './tex.js';
@@ -50,6 +51,7 @@ import {
   updateWind,
   setHum,
   playThud,
+  playSkill,
   audioInfo,
   isLowQualityAudio,
 } from './audio.js';
@@ -133,6 +135,11 @@ const comboN = document.getElementById('combo-n');
 const endRank = document.getElementById('end-rank');
 const endRankLine = document.getElementById('end-rank-line');
 const endTrial = document.getElementById('end-trial');
+const skillFeedbackEl = document.getElementById('skill-feedback');
+const skillFlashEl = document.getElementById('skill-flash');
+const cgEl = document.getElementById('cg');
+const cgSkipEl = document.getElementById('cg-skip');
+const cgFadeEl = document.getElementById('cg-fade');
 
 /* ------------------------------- 舞台 ------------------------------- */
 
@@ -255,6 +262,20 @@ let gateBonus = 12;
 let helpPaused = false;
 let prevWantBoost = false;
 let boostKick = 0;
+
+/* 落地 CG：从风回原落风后 3.6s 过场，落到山门全景；可跳过。 */
+const cg = {
+  active: false,
+  t: 0,
+  dur: 3.6,
+  prevMode: 'end',
+  p0: new THREE.Vector3(),
+  p1: new THREE.Vector3(),
+  p2: new THREE.Vector3(),
+  look0: new THREE.Vector3(),
+  look1: new THREE.Vector3(),
+  fov0: 60,
+};
 
 const keys = { up: false, down: false, left: false, right: false, boost: false, brake: false };
 const input = { boost: false, brake: false };
@@ -714,6 +735,58 @@ const destruction = new Destruction(stage.scene, {
   },
 });
 
+let skillFeedbackT = 0;
+let flashT = 0;
+function setSkillFeedback(text, strong = false) {
+  if (!skillFeedbackEl) return;
+  skillFeedbackEl.textContent = text;
+  skillFeedbackEl.classList.toggle('hit', strong);
+  skillFeedbackEl.classList.add('show');
+  skillFeedbackT = 2.4;
+}
+function flashScreen(strong = false) {
+  if (!skillFlashEl) return;
+  skillFlashEl.classList.toggle('strong', strong);
+  skillFlashEl.classList.add('show');
+  flashT = 0.22;
+}
+function updateFeedbackTimers(dt) {
+  if (skillFeedbackT > 0) {
+    skillFeedbackT -= dt;
+    if (skillFeedbackT <= 0 && skillFeedbackEl) skillFeedbackEl.classList.remove('show');
+  }
+  if (flashT > 0) {
+    flashT -= dt;
+    if (flashT <= 0 && skillFlashEl) skillFlashEl.classList.remove('show', 'strong');
+  }
+}
+const skills = new Skills(stage.scene, {
+  destruction,
+  surfaceAt,
+  low: LOW_Q,
+  canCast: () => mode === 'fly' && !journalOpen && !helpPaused,
+  onCast: (def) => {
+    initAudio();
+    playSkill(def.id);
+    setSkillFeedback(def.name, false);
+    flight.bump = Math.max(flight.bump, def.id === 'seal' || def.id === 'rain' ? 0.35 : 0.14);
+    if (def.id === 'rain' || def.id === 'seal') flashScreen(def.id === 'rain');
+  },
+  onHit: ({ def, hits, x, y, z }) => {
+    playThud(def.id === 'rain' || def.id === 'seal' ? 1.6 : 0.9);
+    playChime(def.id === 'rain' ? 9 : 5, 0.12);
+    setSkillFeedback(`${def.name} · 命中 ${hits.length}`, true);
+    flight.bump = Math.max(flight.bump, def.id === 'rain' ? 0.5 : def.id === 'seal' ? 0.42 : 0.22);
+    const c = new THREE.Color(def.color);
+    const n = Math.min(6, hits.length);
+    for (let i = 0; i < n; i++) {
+      const h = hits[i];
+      pickups.addBurst(h.x, h.y + 1.2, h.z, [c.r, c.g, c.b], 14, 4.2);
+    }
+    if (def.id === 'rain' || def.id === 'seal') flashScreen(def.id === 'rain');
+  },
+});
+
 /* 炮击：直线飞行的灵光弹，撞角之外的第二个破坏触发器（F / 触屏「炮」）。 */
 const cannon = { cd: 0, shots: [] };
 const cannonGeo = new THREE.SphereGeometry(0.55, 8, 6);
@@ -890,6 +963,19 @@ function startRun(calmRun = false, line = 'normal') {
   route.reset(!calm, routeMode === 'swift');
   anchors.reset();
   destruction.reset();
+  skills.reset();
+  if (cg.active) {
+    cg.active = false;
+    if (hero.group) hero.group.visible = true;
+    if (hero.shadow) hero.shadow.visible = true;
+    if (trail.mesh) trail.mesh.visible = true;
+    if (cgEl) { cgEl.classList.remove('show'); cgEl.classList.add('hidden'); }
+    if (cgFadeEl) cgFadeEl.style.opacity = '0';
+  }
+  skillFeedbackT = 0;
+  flashT = 0;
+  if (skillFeedbackEl) skillFeedbackEl.classList.remove('show', 'hit');
+  if (skillFlashEl) skillFlashEl.classList.remove('show', 'strong');
   cannon.cd = 0;
   for (const s of cannon.shots) stage.scene.remove(s.g);
   cannon.shots.length = 0;
@@ -989,6 +1075,12 @@ function finish() {
 
   renderEnd(res, miles, first);
   scrEnd.classList.remove('hidden');
+  const autoCG = autoMode || new URLSearchParams(location.search).get('cg') === 'auto';
+  if (autoCG) {
+    setTimeout(() => {
+      if (mode === 'end' && !cg.active) playLandingCG();
+    }, 700);
+  }
 }
 
 function renderEnd(res, miles, first) {
@@ -1075,6 +1167,99 @@ function goHome() {
   }
 }
 
+/* ------------------------------- 落地 CG ------------------------------- */
+
+function playLandingCG() {
+  if (cg.active) return false;
+  if (mode !== 'end' && mode !== 'fly' && mode !== 'pause') return false;
+  initAudio();
+  cg.active = true;
+  cg.t = 0;
+  cg.prevMode = mode;
+  cg.p0.set(stage.camera.position.x + flight.pos.x, stage.camera.position.y, stage.camera.position.z + flight.pos.z);
+  cg.look0.set(camLook.x + flight.pos.x, camLook.y, camLook.z + flight.pos.z);
+  const gx = -133;
+  const gz = 596;
+  const gy = surfaceAt(gx, gz);
+  cg.look1.set(gx, gy + 152, gz);
+  cg.p1.set((cg.p0.x + gx) / 2 + 42, Math.max(cg.p0.y, gy + 78) + 48, (cg.p0.z + gz) / 2 + 58);
+  cg.p2.set(gx - 30, gy + 166, gz + 108);
+  cg.fov0 = stage.camera.fov;
+  mode = 'cg';
+  scrEnd.classList.add('hidden');
+  scrPause.classList.add('hidden');
+  hud.classList.add('off');
+  document.exitPointerLock?.();
+  if (hero.group) hero.group.visible = false;
+  if (hero.shadow) hero.shadow.visible = false;
+  if (trail.mesh) trail.mesh.visible = false;
+  if (cgEl) {
+    cgEl.classList.remove('hidden');
+    cgEl.classList.add('show');
+  }
+  if (cgFadeEl) cgFadeEl.style.opacity = '0';
+  playBell();
+  return true;
+}
+
+function updateCG(dt) {
+  if (!cg.active) return;
+  cg.t = Math.min(cg.dur, cg.t + dt);
+  const k = cg.t / cg.dur;
+  const e = k * k * (3 - 2 * k);
+  const a = (1 - e) * (1 - e);
+  const b = 2 * (1 - e) * e;
+  const c = e * e;
+  const wx = a * cg.p0.x + b * cg.p1.x + c * cg.p2.x;
+  const wy = a * cg.p0.y + b * cg.p1.y + c * cg.p2.y;
+  const wz = a * cg.p0.z + b * cg.p1.z + c * cg.p2.z;
+  stage.camera.position.set(wx - flight.pos.x, wy, wz - flight.pos.z);
+  const lx = cg.look0.x + (cg.look1.x - cg.look0.x) * e;
+  const ly = cg.look0.y + (cg.look1.y - cg.look0.y) * e;
+  const lz = cg.look0.z + (cg.look1.z - cg.look0.z) * e;
+  stage.camera.up.set(0, 1, 0);
+  stage.camera.lookAt(lx - flight.pos.x, ly, lz - flight.pos.z);
+  const fov = cg.fov0 + (52 - cg.fov0) * e;
+  if (Math.abs(stage.camera.fov - fov) > 0.01) {
+    stage.camera.fov = fov;
+    stage.camera.updateProjectionMatrix();
+  }
+  if (cgFadeEl) cgFadeEl.style.opacity = k > 0.82 ? String(((k - 0.82) / 0.18) * 0.92) : '0';
+  if (cg.t >= cg.dur) finishLandingCG(false);
+}
+
+function finishLandingCG(skipped = false) {
+  if (!cg.active) return;
+  cg.active = false;
+  mode = 'end';
+  if (hero.group) hero.group.visible = true;
+  if (hero.shadow) hero.shadow.visible = true;
+  if (trail.mesh) trail.mesh.visible = true;
+  if (cgEl) {
+    cgEl.classList.remove('show');
+    cgEl.classList.add('hidden');
+  }
+  if (cgFadeEl) cgFadeEl.style.opacity = '0';
+  const embedded = window.parent && window.parent !== window;
+  if (embedded) {
+    scrEnd.classList.remove('hidden');
+    hud.classList.add('off');
+    try {
+      window.parent.postMessage({ type: 'lingxu:petal-return' }, '*');
+    } catch {
+      /* ignore */
+    }
+    return;
+  }
+  // 落到山门全景（H3 链路），再由「叩门入宗」接回主流程
+  location.href = './panorama.html?pano=gate&nointro=1';
+}
+cgSkipEl?.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  finishLandingCG(true);
+});
+
 /* ------------------------------- 输入 ------------------------------- */
 
 document.addEventListener('pointerlockchange', () => {
@@ -1125,6 +1310,13 @@ window.addEventListener('contextmenu', (e) => {
 
 window.addEventListener('keydown', (e) => {
   const k = e.code;
+  if (mode === 'cg') {
+    if (k === 'Escape' || k === 'Space' || k === 'Enter') {
+      e.preventDefault();
+      finishLandingCG(true);
+    }
+    return;
+  }
   // 只对方向/加速/收风接受按键重复；切换类按键按住不重复触发
   if (e.repeat && !/^(Arrow|Key[WSAD]$|Shift)/.test(k)) return;
   if (k === 'KeyJ') {
@@ -1171,6 +1363,14 @@ window.addEventListener('keydown', (e) => {
     if (mode === 'fly') finish();
   } else if (k === 'KeyF') {
     if (mode === 'fly') fireCannon();
+  } else if (mode === 'fly' && !helpPaused) {
+    const sd = SKILLS.find((s) => s.key === k);
+    if (sd) {
+      e.preventDefault();
+      initAudio();
+      skills.trigger(sd.id, flight);
+      return;
+    }
   } else if (k === 'KeyR' && (mode === 'end' || mode === 'pause')) {
     startRun(lastCalm);
   } else if (k === 'Escape' || k === 'KeyP') {
@@ -1251,9 +1451,10 @@ document.getElementById('btn-swift').addEventListener('click', () => {
   startRun(false, 'swift');
 });
 document.getElementById('btn-again').addEventListener('click', () => startRun(lastCalm));
-document.getElementById('btn-home').addEventListener('click', goHome);
+document.getElementById('btn-home').addEventListener('click', () => playLandingCG());
 document.getElementById('btn-resume').addEventListener('click', () => setPause(false));
 document.getElementById('btn-restart').addEventListener('click', () => startRun(calm));
+document.getElementById('btn-pause-finish').addEventListener('click', () => finish());
 document.getElementById('btn-pause-home').addEventListener('click', goHome);
 document.getElementById('btn-journal-start').addEventListener('click', () => toggleJournal(true));
 document.getElementById('btn-help-start').addEventListener('click', (e) => {
@@ -2039,7 +2240,7 @@ function loop(now) {
   // 首页/结算留环境垫音，飞行让位给风；暂停保留一点底噪
   if (mode !== audioMode) {
     audioMode = mode;
-    setAmbient(mode === 'start' ? 1 : mode === 'end' ? 0.55 : mode === 'pause' ? 0.3 : 0);
+    setAmbient(mode === 'start' ? 1 : mode === 'end' || mode === 'cg' ? 0.55 : mode === 'pause' ? 0.3 : 0);
   }
 
   if (frozen) {
@@ -2056,6 +2257,7 @@ function loop(now) {
   if (mode === 'fly') updateFly(dt, rawDt);
   else if (mode === 'start') updateDemo(dt);
   else if (mode === 'end') updateEnd(dt);
+  else if (mode === 'cg') updateCG(dt);
 
   land.update(flight.pos.x, flight.pos.z, worldTime);
   updateTreeUniforms(worldTime, stage.sunDir);
@@ -2084,6 +2286,8 @@ function loop(now) {
   }
   destruction.update(dt, flight.pos.x, flight.pos.z);
   updateCannon(dt);
+  skills.update(dt, flight, worldTime);
+  updateFeedbackTimers(dt);
   // 资产异步完成的兜底：load 完但初始化没跑（页面被重置）时补建
   if (!heroAssets && assetLib.loaded) ensureZones();
   if (heroAssets) heroAssets.update(flight.pos.x, flight.pos.z, land);
@@ -2098,7 +2302,9 @@ function loop(now) {
   const dk = clamp((Math.min(1, elapsed / 90) - 0.52) / 0.48, 0, 1);
   trail.setDusk(dk * dk * (3 - 2 * dk));
   if (mode === 'start') updateTitleCamera(dt);
-  else updateCamera(dt);
+  else if (mode === 'cg') {
+    /* 落地 CG 自己摆镜头 */
+  } else updateCamera(dt);
 
   // 云海外的风：飞得太远，把你温柔地送回来（直接推位置——vel 每帧会被航向重置）
   const dHome = Math.hypot(flight.pos.x, flight.pos.z);
@@ -2125,6 +2331,7 @@ function loop(now) {
   wake.update(dt);
   if (mode === 'fly') updateHud();
   stage.render(dt);
+  if (!window.__petalFirstFrameAt) window.__petalFirstFrameAt = Math.round(performance.now());
 
   fpsAcc += rawDt;
   fpsN += 1;
@@ -2194,6 +2401,7 @@ if (bootTrial?.bestTime > 0) {
 
 hero.ready.then(() => {
   if (bootEl) bootEl.classList.add('hide');
+  window.__petalReadyAt = Math.round(performance.now());
   window.__petalReady = true;
 });
 
@@ -2293,8 +2501,13 @@ if (qs.has('debug') || qs.has('auto')) {
       },
       destruction: { ...destruction.stats },
       cannonCd: +cannon.cd.toFixed(2),
+      skills: skills.state(),
+      cg: { active: cg.active, t: +cg.t.toFixed(2), dur: cg.dur },
     }),
     fireCannon,
+    skill: (id) => skills.trigger(id, flight),
+    playCG: () => playLandingCG(),
+    skipCG: () => finishLandingCG(true),
     freeze: (on = true) => { debugFreeze = !!on; last = performance.now(); },
     /** 无 rAF 环境（无头验收/自动化）按固定步长推进模拟；render=true 时补一帧渲染。 */
     tick: (sec = 1 / 60, render = false) => {
@@ -2305,11 +2518,14 @@ if (qs.has('debug') || qs.has('auto')) {
         if (mode === 'fly') updateFly(step, step);
         else if (mode === 'start') updateDemo(step);
         else if (mode === 'end') updateEnd(step);
+        else if (mode === 'cg') updateCG(step);
         const evs = anchors.update(step, flight.pos.x, flight.pos.z, flight.pos.y, worldTime);
         handleAnchorEvents(evs);
         destruction.update(step, flight.pos.x, flight.pos.z);
         updateCannon(step);
-        updateCamera(step);
+        skills.update(step, flight, worldTime);
+        updateFeedbackTimers(step);
+        if (mode !== 'cg') updateCamera(step);
       }
       if (mode !== 'start') {
         const px = flight.pos.x;
@@ -2357,6 +2573,7 @@ if (qs.has('debug') || qs.has('auto')) {
     },
     get anchors() { return anchors; },
     get destruction() { return destruction; },
+    get skills() { return skills; },
     setMuted: (v) => {
       setMuted(v);
       updateMute();
@@ -2375,7 +2592,7 @@ if (qs.has('debug') || qs.has('auto')) {
     get chessGrove() { return chessGrove; },
     get hermit() { return hermit; },
     assetLib,
-    debug: { hero, stage, land, props, flight, cam, wake, trail, realms, route, fishing, flowerValley, westCliff, southBeach, eastReef, riverMid, peak, chessGrove, hermit, anchors, destruction, updateTreeUniforms },
+    debug: { hero, stage, land, props, flight, cam, wake, trail, realms, route, fishing, flowerValley, westCliff, southBeach, eastReef, riverMid, peak, chessGrove, hermit, anchors, destruction, skills, updateTreeUniforms },
   };
 
   if (autoMode) {
