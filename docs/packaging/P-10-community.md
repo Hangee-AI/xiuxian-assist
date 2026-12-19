@@ -12,8 +12,8 @@
 |---|---|---|
 | 可试玩形态 | 网页版，浏览器打开即玩，存档在 `localStorage`，无后端无账号 | `README.md` L5、L139–142 |
 | 线上地址 | `https://xiuxian1-a10.pages.dev`（主游戏 `/scenes`） | `COLLAB_BRIEF` L11、`25-demo-script.md` L9 |
-| 内容体量（当前基线） | 事件 687 张、心事 265 条、回响链 46 条、人物 44 位（人物栏 27 / NPCS 11）、主线 54 节点；40 世模拟中位 118 卡 / 纯读 65 分 / 含决策 81 分（实读 71/87）· 重复 0.13% · 空档年 0 | R-18-06（2026-12-18，HEAD `d73fd8c`）：`events 687 / minds 265 / openers 42 / returns 46 / story 54 / people 44` |
-| Demo 设想 | Demo = 完整一世（40 世模拟中位 118 卡 / 纯读 65 分 / 含决策 81 分，实读 71/87），带传承钩子 | R-18-06、deep-dive §8.3 |
+| 内容体量（当前基线） | 事件 755 张、心事 265 条、回响链 72 条、人物 44 位（人物栏 27 / NPCS 11）、主线 54 节点；40 世模拟中位 129 卡 / 纯读 77 分 / 含决策 95 分（实读 80 / 98）· 重复 0.04% · 空档年 0 | R-19-01（2026-12-19，`origin/main @ 5908541`）：`events 755 / minds 265 / openers 68 / returns 72 / story 54 / people 44` |
+| Demo 设想 | Demo = 完整一世（40 世模拟中位 129 卡 / 纯读 77 分 / 含决策 95 分，实读 80 / 98），带传承钩子 | R-19-01、deep-dive §8.3 |
 | 桌面壳 / Steam | 桌面壳**已有**（Electron，`desktop/`、`scripts/build-desktop.mjs`），未验收、未出包；Steamworks **没有** | `package.json` `desktop:build`；deep-dive §8.1 |
 | 官方成就 / 云存档 | **没有**，依赖 K-14（Steam 集成）；桌面壳基础已具备 | `BACKLOG.md` §8 K-14 |
 | 音频授权台账 | **未清**（旁白为 TTS、BGM 为 AI/合成）；上架风险 | deep-dive §2.3、§8.5 |
