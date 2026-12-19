@@ -23,6 +23,11 @@ let windLfo = null;
 let hissGain = null;
 let hissFilter = null;
 
+/* 剑冢低鸣：两个低频振荡 + 一层带通噪声，靠近才起 */
+let humGain = null;
+let humFilter = null;
+let humLevel = 0;
+
 let muted = false;
 let initTried = false;
 let noiseBuf = null;
@@ -194,6 +199,39 @@ export function initAudio() {
   hissFilter.connect(hissGain);
   hissGain.connect(master);
   hissSrc.start();
+
+  // ---- 剑冢低鸣：55Hz / 82.5Hz 低音 + 窄带噪声，默认静音，靠近由 setHum 抬起
+  humGain = ac.createGain();
+  humGain.gain.value = 0;
+  humFilter = ac.createBiquadFilter();
+  humFilter.type = 'lowpass';
+  humFilter.frequency.value = 260;
+  humFilter.Q.value = 1.6;
+  humFilter.connect(humGain);
+  humGain.connect(master);
+  for (const [hz, g, type] of [[55, 0.16, 'sine'], [82.5, 0.09, 'triangle'], [110.7, 0.045, 'sine']]) {
+    const osc = ac.createOscillator();
+    const gg = ac.createGain();
+    osc.type = type;
+    osc.frequency.value = hz;
+    gg.gain.value = g;
+    osc.connect(gg);
+    gg.connect(humFilter);
+    osc.start();
+  }
+  const humNoise = ac.createBufferSource();
+  humNoise.buffer = noiseBuf;
+  humNoise.loop = true;
+  const humBp = ac.createBiquadFilter();
+  humBp.type = 'bandpass';
+  humBp.frequency.value = 190;
+  humBp.Q.value = 2.4;
+  const humNg = ac.createGain();
+  humNg.gain.value = 0.16;
+  humNoise.connect(humBp);
+  humBp.connect(humNg);
+  humNg.connect(humFilter);
+  humNoise.start();
 
   setAmbient(ambientWanted);
   if (!musicTimer) scheduleTitleMusic();
@@ -394,6 +432,50 @@ export function playBell() {
   });
 }
 
+/** 剑冢低鸣强度 0..1（靠近巨型断剑时抬起）。 */
+export function setHum(level) {
+  humLevel = clamp(level, 0, 1);
+  if (!ac || !humGain) return;
+  humGain.gain.setTargetAtTime(humLevel * 0.34, ac.currentTime, 0.25);
+  if (humFilter) humFilter.frequency.setTargetAtTime(220 + humLevel * 140, ac.currentTime, 0.4);
+}
+
+/** 破坏/撞击：低频闷响 + 短噪声，strength 越大越沉。 */
+export function playThud(strength = 1) {
+  if (!ac || muted) return;
+  const t = ac.currentTime;
+  const k = clamp(strength, 0.4, 2.5);
+  const osc = ac.createOscillator();
+  const g = ac.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(150 / Math.sqrt(k), t);
+  osc.frequency.exponentialRampToValueAtTime(48, t + 0.16);
+  env(g, t, 0.14 * Math.min(1.4, k), 0.004, 0.22);
+  osc.connect(g);
+  g.connect(master);
+  osc.start(t);
+  osc.stop(t + 0.3);
+
+  const len = Math.floor(ac.sampleRate * 0.22);
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    const e = 1 - i / len;
+    d[i] = (Math.random() * 2 - 1) * e * e;
+  }
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const lp = ac.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 900;
+  const ng = ac.createGain();
+  env(ng, t, 0.07 * Math.min(1.3, k), 0.003, 0.2);
+  src.connect(lp);
+  lp.connect(ng);
+  ng.connect(master);
+  src.start(t);
+}
+
 /** 调试/验收：不读音频输出，只读节点状态。 */
 export function audioInfo() {
   return {
@@ -411,6 +493,8 @@ export function audioInfo() {
     wind: windGain ? +windGain.gain.value.toFixed(3) : -1,
     windCut: windFilter ? Math.round(windFilter.frequency.value) : -1,
     hiss: hissGain ? +hissGain.gain.value.toFixed(4) : -1,
+    hum: humGain ? +humGain.gain.value.toFixed(4) : -1,
+    humLevel: +humLevel.toFixed(2),
     music: musicBus ? +musicBus.gain.value.toFixed(2) : -1,
     titleNotes,
   };

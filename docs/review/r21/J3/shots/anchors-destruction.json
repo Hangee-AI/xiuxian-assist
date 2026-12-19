@@ -1,0 +1,134 @@
+{
+  "1920": {
+    "anchors1": {
+      "hum": 0,
+      "atmoStrength": 0,
+      "gateTint": -1
+    },
+    "gate_cross": {
+      "a": {
+        "hum": 0,
+        "atmoStrength": 0.77,
+        "gateTint": 2
+      },
+      "fog": 159.41974768065427,
+      "far": 824.4681632643067,
+      "exp": 0.922862676066703
+    },
+    "anchors2": {
+      "hum": 0,
+      "atmoStrength": 0.75,
+      "gateTint": 2
+    },
+    "destruction": {
+      "before": {
+        "destroyed": 0,
+        "alive": 164
+      },
+      "after": {
+        "destroyed": 1,
+        "alive": 163
+      },
+      "fired": true,
+      "fx": {
+        "fragActive": 15,
+        "craterNext": 1
+      }
+    },
+    "errors": []
+  },
+  "390": {
+    "anchors1": {
+      "hum": 0,
+      "atmoStrength": 0,
+      "gateTint": -1
+    },
+    "gate_cross": {
+      "a": {
+        "hum": 0,
+        "atmoStrength": 0.77,
+        "gateTint": 2
+      },
+      "fog": 159.41974768065427,
+      "far": 824.4681632643067,
+      "exp": 0.922862676066703
+    },
+    "anchors2": {
+      "hum": 0,
+      "atmoStrength": 0.75,
+      "gateTint": 2
+    },
+    "destruction": {
+      "before": {
+        "destroyed": 0,
+        "alive": 164
+      },
+      "after": {
+        "destroyed": 1,
+        "alive": 163
+      },
+      "fired": true,
+      "fx": {
+        "fragActive": 14,
+        "craterNext": 1
+      }
+    },
+    "buttons": [
+      {
+        "t": "boost",
+        "x": 292,
+        "y": 650,
+        "w": 76,
+        "h": 76,
+        "vis": true
+      },
+      {
+        "t": "brake",
+        "x": 216,
+        "y": 740,
+        "w": 62,
+        "h": 62,
+        "vis": true
+      },
+      {
+        "t": "camera",
+        "x": 310,
+        "y": 574,
+        "w": 56,
+        "h": 56,
+        "vis": true
+      },
+      {
+        "t": "journal",
+        "x": 22,
+        "y": 606,
+        "w": 56,
+        "h": 56,
+        "vis": true
+      },
+      {
+        "t": "cannon",
+        "x": 86,
+        "y": 606,
+        "w": 56,
+        "h": 56,
+        "vis": true
+      },
+      {
+        "t": "pause",
+        "x": 312,
+        "y": 82,
+        "w": 56,
+        "h": 56,
+        "vis": true
+      }
+    ],
+    "layout": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+    },
+    "errors": []
+  }
+}
