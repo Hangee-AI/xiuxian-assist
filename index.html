@@ -354,6 +354,106 @@
       html[data-motion="reduce"] #intro .tb-frame.on.active { animation: none !important; transform: none !important; }
       html[data-motion="reduce"] #intro .intro-title,
       html[data-motion="reduce"] #intro .intro-sub { animation: none !important; opacity: 1 !important; }
+
+      /* ================= R-21 H2 · 标题文字系统（保留新主视觉，只改字） =================
+         三套 OFL 标题字体本地子集（public/assets/fonts → ./assets/fonts），不引外链：
+         A 马善政毛笔楷书（默认）/ B 站酷小薇 / C 霞鹜文楷；?title=A|B|C 一行切换。
+         小字 / 副标 / 菜单正文仍用 Lingxu Serif（NotoSerifSC-subset）。 */
+      @font-face { font-family: "Lingxu Title A"; src: url("./assets/fonts/MaShanZheng-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Lingxu Title B"; src: url("./assets/fonts/ZCOOLXiaoWei-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Lingxu Title C"; src: url("./assets/fonts/LXGWWenKai-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      html { --title-display: "Lingxu Title A", var(--serif); }
+      html[data-title="B"] { --title-display: "Lingxu Title B", var(--serif); }
+      html[data-title="C"] { --title-display: "Lingxu Title C", var(--serif); }
+      body.title-mode #intro .title-shade {
+        background:
+          linear-gradient(96deg, rgba(4,12,17,.86) 0%, rgba(4,12,17,.68) 26%, rgba(4,10,14,.32) 52%, rgba(4,8,12,.10) 78%, rgba(4,8,12,.28) 100%),
+          linear-gradient(180deg, rgba(3,8,12,.38), transparent 24%, transparent 60%, rgba(2,5,8,.78));
+      }
+      /* 左侧内容极淡暗青渐变压底：只托可读性，不画箱体/硬边 */
+      body.title-mode #intro .title-shell::before {
+        display: block; content: ""; position: absolute; inset: -40px -84px -32px -64px; z-index: -1;
+        border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+        background: radial-gradient(120% 110% at 0% 50%, rgba(6,20,27,.50) 0%, rgba(6,20,27,.28) 40%, rgba(6,20,27,.08) 68%, transparent 86%);
+        pointer-events: none;
+      }
+      body.title-mode #intro .title-shell::after { display: none; }
+      body.title-mode #intro .intro-seal {
+        border: 1px solid rgba(232,201,138,.36); border-radius: 4px;
+        background: linear-gradient(155deg, rgba(12,25,31,.86), rgba(6,12,17,.82));
+        color: #e8c98a; box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 0 14px rgba(232,201,138,.08);
+      }
+      body.title-mode #intro .intro-title {
+        font-family: var(--title-display); font-weight: 400; color: #e8c98a;
+        text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 12px rgba(3,7,10,.62), 0 0 30px rgba(232,201,138,.16);
+        animation: titleBreathH2 5.6s ease-in-out infinite;
+      }
+      @keyframes titleBreathH2 {
+        0%, 100% { text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 12px rgba(3,7,10,.62), 0 0 26px rgba(232,201,138,.14); }
+        50% { text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 14px rgba(3,7,10,.66), 0 0 42px rgba(232,201,138,.26); }
+      }
+      html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(64px, 7.2vw, 112px); letter-spacing: .16em; text-indent: .16em; }
+      html[data-title="B"] body.title-mode #intro .intro-title { font-size: clamp(60px, 6.8vw, 104px); letter-spacing: .26em; text-indent: .26em; }
+      html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(60px, 6.8vw, 104px); letter-spacing: .24em; text-indent: .24em; }
+      body.title-mode #intro .title-en { color: rgba(199,181,148,.72); letter-spacing: .56em; text-shadow: 0 1px 8px rgba(3,7,10,.6); }
+      body.title-mode #intro .intro-sub { color: rgba(224,209,184,.78); text-shadow: 0 1px 10px rgba(3,4,8,.4); }
+      body.title-mode #intro .intro-sub::before { background: linear-gradient(90deg, rgba(232,201,138,.72), transparent); }
+      body.title-mode #intro .title-menu { width: min(400px, 100%); gap: 0; }
+      body.title-mode #intro .title-item {
+        padding: 13px 14px 12px; border: 0; border-left: 1px solid rgba(232,201,138,.26);
+        border-bottom: 1px solid rgba(232,201,138,.10); border-radius: 0;
+        background: linear-gradient(90deg, rgba(6,18,24,.34), rgba(6,18,24,.08) 72%, transparent 92%);
+        box-shadow: none;
+      }
+      body.title-mode #intro .title-item.primary {
+        min-height: 60px; border: 0; border-left: 2px solid rgba(232,201,138,.70);
+        border-bottom: 1px solid rgba(232,201,138,.16); border-radius: 0;
+        background: linear-gradient(90deg, rgba(232,201,138,.16), rgba(8,20,26,.28) 70%, transparent 94%);
+        box-shadow: none;
+      }
+      body.title-mode #intro .title-item .ti-cn { color: #f3eadb; font-family: var(--serif); text-shadow: 0 1px 8px rgba(2,4,8,.45); }
+      body.title-mode #intro .title-item .ti-en { color: rgba(202,184,154,.48); }
+      body.title-mode #intro .title-item.primary .ti-cn { color: #f7efe1; text-shadow: 0 1px 10px rgba(2,4,8,.5), 0 0 18px rgba(232,201,138,.18); }
+      body.title-mode #intro .title-item.primary .ti-en { color: rgba(208,187,150,.66); }
+      body.title-mode #intro .title-item:hover,
+      body.title-mode #intro .title-item:focus-visible {
+        background: linear-gradient(90deg, rgba(232,201,138,.18), rgba(232,201,138,.03) 76%, transparent);
+        border-left-color: rgba(232,201,138,.72); border-bottom-color: rgba(232,201,138,.26);
+      }
+      body.title-mode #intro .title-item.primary:hover,
+      body.title-mode #intro .title-item.primary:focus-visible {
+        background: linear-gradient(90deg, rgba(232,201,138,.24), rgba(10,24,30,.26) 72%, transparent);
+        border-left-color: #e8c98a;
+      }
+      body.title-mode #intro .title-item:hover .ti-cn,
+      body.title-mode #intro .title-item:focus-visible .ti-cn,
+      body.title-mode #intro .title-item.primary:hover .ti-cn,
+      body.title-mode #intro .title-item.primary:focus-visible .ti-cn { color: #fff8ea; }
+      body.title-mode #intro .title-item::after { color: rgba(232,201,138,.78); font-size: 16px; }
+      body.title-mode #intro .title-item.primary::after { color: rgba(232,201,138,.86); }
+      body.title-mode #intro .title-secondary { border-top-color: rgba(232,201,138,.10); }
+      body.title-mode #intro .title-secondary button { color: rgba(224,214,196,.62); }
+      body.title-mode #intro .title-secondary button:hover,
+      body.title-mode #intro .title-secondary button:focus-visible { color: #f3e9d6; }
+      body.title-mode #intro .title-save { border-left: 1px solid rgba(232,201,138,.28); background: linear-gradient(90deg, rgba(5,16,22,.34), transparent 82%); }
+      body.title-mode #intro .title-quick { color: rgba(205,194,174,.56); }
+      body.title-mode #intro .title-keys, body.title-mode #intro .title-meta { color: rgba(200,189,170,.46); }
+      @media (max-width: 700px) {
+        html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(50px, 15vw, 64px); letter-spacing: .12em; text-indent: .12em; }
+        html[data-title="B"] body.title-mode #intro .intro-title,
+        html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(48px, 14vw, 62px); letter-spacing: .2em; text-indent: .2em; }
+        body.title-mode #intro .title-shell::before { inset: -20px -24px -18px -22px; }
+        body.title-mode #intro .title-item { padding: 11px 12px 10px; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(32px, 5vw, 46px); }
+        html[data-title="B"] body.title-mode #intro .intro-title,
+        html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(32px, 5vw, 44px); }
+        body.title-mode #intro .title-item { padding: 6px 10px 5px; }
+        body.title-mode #intro .title-shell::before { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { body.title-mode #intro .intro-title { animation: none !important; } }
+      html[data-motion="reduce"] body.title-mode #intro .intro-title { animation: none !important; }
     </style>
     <script>
       /* K-28：标题页第一帧之前先应用本机设置，避免字号 / 对比度闪一下。
@@ -371,6 +471,10 @@
           root.style.setProperty('--fs-k', String(k));
           if (s.highContrast) root.dataset.contrast = 'high';
           if (s.reduceMotion) root.dataset.motion = 'reduce';
+          var tq = new URLSearchParams(location.search).get('title');
+          var tf = String(tq || '').toUpperCase();
+          if (tf !== 'B' && tf !== 'C') tf = 'A';
+          root.dataset.title = tf;
         } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
       })();
     </script>
@@ -453,7 +557,7 @@
               <span class="ti-en">NEW LIFE</span>
             </button>
           </nav>
-          <p class="title-quick">新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上</p>
+          <p class="title-quick">新开一世 · 先过山门（进场可跳过），再叩门入宗落第一笔；旧命簿从「继续命途」接上</p>
 
           <div class="title-secondary" role="group" aria-label="更多入口">
             <button type="button" id="menu-yujian">云游</button>

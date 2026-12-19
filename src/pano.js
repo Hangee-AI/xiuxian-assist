@@ -144,6 +144,11 @@ scene.add(sphere);
 const ASSET_VER = 13;
 const PANO = (qs.get('pano') || 'gate').replace(/[^\w-]/g, '');
 const IS_GATE = PANO === 'gate';
+/* R-21 H3：恢复「标题 → 山门全景 → 叩门入宗 → 身份 → 首卡」。
+   ?first=1 由标题「新开一世」带入：山下身份/首卡交回 scenes 首局漏斗（避免与全景页身份重复），
+   叩门时把 first=1 交回去；?prologue=1 仅作为回看 12.5s 文字序章的显式开关。 */
+const FIRST = qs.get('first') === '1';
+const REPLAY_PROLOGUE = qs.get('prologue') === '1';
 let PANO_FILE = PANO === 'gate' ? 'gate-sphere.jpg' : `${PANO}.jpg`;
 /* 森林多图轮换：现有 forest.jpg + forest2..forest7.jpg 共七张。
    每次进森林随机抽一张并避开上一张；新增图片时把 FOREST_VARIANTS 加一即可，
@@ -1707,7 +1712,10 @@ function onSpot(s) {
   }
   if (s.act === 'enter') {
     flushSaveFromDisk();
-    fogTo(() => { location.href = './scenes.html?scene=map'; });
+    const dest = FIRST
+      ? `./scenes.html?first=1${REPLAY_PROLOGUE ? '&prologue=1' : ''}`
+      : './scenes.html?scene=map';
+    fogTo(() => { location.href = dest; });
     return;
   }
   if (s.act === 'lookBack') {
@@ -1798,6 +1806,9 @@ document.addEventListener('keydown', wakeVoice, { once: true });
 function volMul() {
   return audioLevels().sfx;
 }
+/* R-21 H3：旁白 0.70 + 环境音 0.30，两条上限相加 ≤ 总音量，避免叠音爆音。 */
+const INTRO_VOICE_GAIN = 0.70;
+const INTRO_AMB_GAIN = 0.30;
 function playVoice(file, fallbackText) {
   if (settings.voiceNarration === false) return; // 用户关了旁白
   if (volMul() <= 0) return;
@@ -1805,7 +1816,7 @@ function playVoice(file, fallbackText) {
   try {
     if (voicing) voicing.pause();
     const a = new Audio(`./assets/voice/${file}.mp3`);
-    a.volume = Math.min(1, volMul());
+    a.volume = Math.min(1, INTRO_VOICE_GAIN * volMul());
     const back = () => {   // 没有这个文件：回退系统语音
       if (a === voicing) voicing = null;
       voiceFilesMissing = true;
@@ -1855,7 +1866,7 @@ function ambientStart() {
   }
   try {
     if (!amb) { amb = new Audio('./assets/voice/intro-amb.mp3'); amb.loop = true; }
-    amb.volume = 0.55 * volMul();
+    amb.volume = Math.min(1, INTRO_AMB_GAIN * volMul());
     const p = amb.play();
     if (p && p.catch) p.catch(() => { /* 没文件或被拦就安静 */ });
   } catch { /* 没这个文件就静音开场 */ }
@@ -1865,8 +1876,8 @@ function ambientStop() { try { if (amb) amb.pause(); } catch { /* ignore */ } }
 /* 设置变化（总音量/音效音量/静音/旁白）时，正在播的环境声与旁白立刻跟随。 */
 subscribeAudioSettings(() => {
   const lv = audioLevels();
-  if (amb) amb.volume = Math.min(1, 0.55 * lv.sfx);
-  if (voicing) voicing.volume = Math.min(1, lv.sfx);
+  if (amb) amb.volume = Math.min(1, INTRO_AMB_GAIN * lv.sfx);
+  if (voicing) voicing.volume = Math.min(1, INTRO_VOICE_GAIN * lv.sfx);
 });
 
 function hush() {
@@ -1941,7 +1952,7 @@ function playA() {
   if (p && p.catch) p.catch(() => showTap());
   ensurePlaying();
   ambientStart();
-  playVoice('intro-a-full', '');
+  playVoice('intro-a-full', LINES_A.map((l) => l.text).join(''));
   narrate(LINES_A, 0, '');
 }
 
@@ -1953,7 +1964,7 @@ function playB() {
   if (p && p.catch) p.catch(() => showTap());
   ensurePlaying();
   ambientStart();
-  playVoice('intro-b-full', '');
+  playVoice('intro-b-full', LINES_B.map((l) => l.text).join(''));
   narrate(LINES_B, 0, '');
   titleEl.classList.remove('on');
 }
@@ -2109,7 +2120,8 @@ function setNameGender(name, g) {
 }
 
 function needGender() {
-  if (!IS_GATE || qs.get('nointro') === '1' || !genderGate) return false;
+  /* 新开一世（?first=1）的身份/首卡统一在叩门后的 scenes 首局漏斗里问，不在全景页重复问。 */
+  if (!IS_GATE || FIRST || qs.get('nointro') === '1' || !genderGate) return false;
   const lf = saved && saved.life;
   const g = lf && lf.gender;
   return g !== '男' && g !== '女';
@@ -2218,7 +2230,8 @@ function introTapGate(start) {
   const tap = document.createElement('div');
   tap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,rgba(8,12,18,.84),rgba(2,3,6,.97));cursor:pointer;opacity:1;transition:opacity .8s ease';
   tap.innerHTML = '<div style="font-size:30px;letter-spacing:.62em;color:#f2dfb2;text-indent:.62em">灵 墟</div>' +
-    '<div style="margin-top:22px;font-size:12.5px;letter-spacing:.42em;color:rgba(226,217,200,.55);text-indent:.42em">点 击 · 入 墟</div>';
+    '<div style="margin-top:22px;font-size:12.5px;letter-spacing:.42em;color:rgba(226,217,200,.55);text-indent:.42em">点 击 · 入 墟</div>' +
+    '<button type="button" id="intro-tap-skip" style="position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));min-width:44px;min-height:44px;padding:10px 18px;border:1px solid rgba(232,201,138,.36);border-radius:999px;background:rgba(4,7,12,.52);color:rgba(240,231,212,.82);font-family:var(--serif);font-size:12.5px;letter-spacing:.18em;cursor:pointer">跳过 ›</button>';
   document.body.appendChild(tap);
   const go = () => {
     tap.removeEventListener('pointerdown', go);
@@ -2228,14 +2241,28 @@ function introTapGate(start) {
     setTimeout(() => tap.remove(), 900);
   };
   tap.addEventListener('pointerdown', go);
+  /* R-21 H3：界面「跳过」在点击门槛上也可用，不必先起播再按跳过。 */
+  const skipTap = tap.querySelector('#intro-tap-skip');
+  if (skipTap) {
+    skipTap.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      tap.removeEventListener('pointerdown', go);
+      tap.style.opacity = '0';
+      ambArmed = true;
+      start();
+      setTimeout(() => { if (!ended) endIntro(); tap.remove(); }, 80);
+    });
+  }
 }
 if (skipVideo) {
   introEl.style.display = 'none';
   ended = true;
   if (needGender()) showGate(); else scheduleMeet();
 } else {
-  /* 看过入场就翻一次命簿：没有名字就写，有名字就预填着让你确认或改 */
-  gateAfterIntro = true;
+  /* 看过入场就翻一次命簿：没有名字就写，有名字就预填着让你确认或改。
+     新开一世（FIRST）不在全景页问身份，而是叩门后交给 scenes 首局漏斗。 */
+  gateAfterIntro = !FIRST;
   introTapGate(startIntro);
 }
 
