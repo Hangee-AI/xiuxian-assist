@@ -1,0 +1,260 @@
+[
+  {
+    "viewport": "1920x1080",
+    "timesInclLoadSec": {
+      "titleReady": 2.91,
+      "panoramaLoaded": 5.35,
+      "introTap": 7.85,
+      "introA": 14.1,
+      "introB": 22.84,
+      "introEnd": 33.66,
+      "scenes": 37.48,
+      "identity": 38.1,
+      "firstCard": 40.43
+    },
+    "firstCardAfterIntroStartSec": 32.58,
+    "audioDuringA": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 3.39,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": false,
+          "currentTime": 3.39,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 0,
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioDuringB": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 12.48,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": false,
+          "currentTime": 2.09,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 0,
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioAfterIntro": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": true,
+          "currentTime": 22.86,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": true,
+          "currentTime": 11.93,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 1,
+      "acCreated": 2,
+      "capErr": null
+    },
+    "spot": {
+      "x": 960,
+      "y": 540,
+      "label": "山门 · 叩门入宗"
+    },
+    "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。",
+    "video": "docs/review/r21/H3/videos/flow-1920x1080.mp4",
+    "videoDurationSec": 41.88,
+    "videoStreams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ]
+    },
+    "audioCapture": "docs/review/r21/H3/videos/flow-1920x1080-intro-audio.webm",
+    "pageErrors": [],
+    "requestFailed": []
+  },
+  {
+    "viewport": "390x844",
+    "timesInclLoadSec": {
+      "titleReady": 1.77,
+      "panoramaLoaded": 3.81,
+      "introTap": 4.21,
+      "introA": 8.15,
+      "introB": 17.44,
+      "introEnd": 28.57,
+      "scenes": 30.44,
+      "identity": 31.06,
+      "firstCard": 32.68
+    },
+    "firstCardAfterIntroStartSec": 28.47,
+    "audioDuringA": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 3.04,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": false,
+          "currentTime": 3.05,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 0,
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioDuringB": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 12.34,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": false,
+          "currentTime": 1.83,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 0,
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioAfterIntro": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": true,
+          "currentTime": 22.57,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": true,
+          "currentTime": 11.93,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "absStarts": 1,
+      "acCreated": 2,
+      "capErr": null
+    },
+    "spot": {
+      "x": 195,
+      "y": 422,
+      "label": "山门 · 叩门入宗"
+    },
+    "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。",
+    "video": "docs/review/r21/H3/videos/flow-390x844.mp4",
+    "videoDurationSec": 33.64,
+    "videoStreams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ]
+    },
+    "audioCapture": "docs/review/r21/H3/videos/flow-390x844-intro-audio.webm",
+    "pageErrors": [],
+    "requestFailed": []
+  }
+]
