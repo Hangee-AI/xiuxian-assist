@@ -1,5 +1,7 @@
 # A-21 · 授权 / 合规 / 资产台账（100% 代码引用口径）
 
+> **W8-D1 同步（2026-12-19 · 分支 `deliver/W8-D1` · 基线 `origin/main @ 5908541`）**：W7 新增的 **88 条 BLOCKED** AI 美术（W7-B1 12 / W7-B2 60 / W7-B3 16，15,408,128 B）已逐条处置并产出 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（详见 §3.4 / §11）。处置分布：**可发布 0 · 需标注 76 · 替换 0 · 留待用户提交 12**；L-02 状态全部保持 `clearance=BLOCKED`（不改成 CLEAR）；88 条仍需用户提交 Steamworks AI 披露回执（G-04）与平台条款确认（G-08）。
+>
 > **v2 · 2026-12-16 · F-07 补证版**：基线更新到 `origin/main` @ `e9d7e94`；本轮只做「仓库内还能确认的来源补录 + 待提供缺口清单」，完整台账仍由 P-24 卡负责（`P-24-rights-ledger.md`），两边不是同一份。
 > 审校对象：`Hangee-AI/xiuxian-assist`，基线 `e9d7e94`（2026-12-16 clone）；v1 基线为 `432bc85`。
 > 范围：`docs/packaging/`、`README.md`、`src/`、`scripts/`、根目录 HTML、字体 / 音频 / 图片 / 3D / 视频引用、`package.json`、`package-lock.json`、`pnpm-lock.yaml`、LICENSE 类文件、`scripts/slim-manifest.json`。
@@ -182,6 +184,17 @@
 
 **AI 小结**：2D 151 张 + 剑狱内嵌 40 张全部是「AI 生成 + 人工挑选 / 后处理」；3D 40 个具体路径、视频 2 段也含 AI 生成（另有 3 个 Fab 烘焙 GLB 不属于 AI）。**没有任何一组有完整的生成记录 / 平台商用条款 / 原始母版归档**。最危险的是 I-02（pano 去水印）与 I-10（视频去水印）；I-13 是 v2 新发现，风险等级与 I-02 同级（同样是无记录 + 可能免费档）。
 
+### 3.4 W7 新增 88 条 BLOCKED（W8-D1 同步 · 2026-12-19）
+
+> 逐条 88 行（资产路径 / 来源 / 当前状态 / 处置 / 依据 / 剩余风险 / 用途 / 字节 / sha256）见 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)；本节只同步分组与口径。A-21 v2 的 §3.1 仍为 2026-12-16 基线统计，不含 W7 增量。
+
+| 编号 | 资产组 | 数量 | 字节 | 代码/证据出处 | 生成工具 | 生成记录 | 随包 | 许可/商用 | 平台披露 | 状态 | 处置 | 剩余风险 |
+|---|---|---:|---:|---|---|---|---|---|---|---|---|---|
+| I-15 | W7-B1 主视觉 Key Art（3 张 × 16:9/9:16 × JPG/WebP） | 12 | 3,263,982 | `public/assets/art/w7/**`；`docs/packaging/W7-gallery/manifest.json`；`deliver/W7-B1/prompts.json`、`process_w7_b1.py`（`origin/deliver/W7-B1` / `origin/lingxu/integration`） | 平台 `GenerateImage` 文生图（2026-12-18） | prompt/原始尺寸/raw sha256 有；**模型/权重/版本/seed 未返回**；raw 带「AI生成」角标，后处理裁底 9%（raw 不入库） | 是（已接线标题/云游/后山/landing） | **未确认**（平台商用条款/模型权重未归档） | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **留待用户提交** | 高：平台条款与去角标合规待用户/平台确认；G-04/G-08 未闭环；若不允许则转替换 |
+| I-16 | W7-B2 高光事件插画（30 张 × JPG/WebP） | 60 | 9,466,258 | `public/assets/cg/w7-e*.{jpg,webp}`；`deliver/W7-B2/prompts.json`、`process_w7_b2.py`、`output-manifest.json`；`docs/review/w7/B2/integration-check.json` | 平台 `GenerateImage` 文生图（2026-12-19） | 同上；30/30 人工检视 PASS（e13/e23/e26 重生去伪字） | 是（已接线 `src/data_events_ext15.js` 事件卡） | **未确认** | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **需标注** | 高：平台条款/去角标待确认；已接线玩家可见路径；G-04/G-08 未闭环 |
+| I-17 | W7-B3 立绘（12 人 + 阿蘅 4 表情，透明底 PNG8） | 16 | 2,677,888 | `public/assets/npc/w7/**`；`deliver/W7-B3/prompts.json`、`process_w7_b3.py`、`output-manifest.json`；`docs/review/w7/B3/verify-report.json` | 平台 `GenerateImage` 文生图（2026-12-19） | 同上；16/16 透明底 PNG8 ≤200KB；4 张弃稿未入库 | 是（已接线 `src/scenes.js` / `src/data_events_ext16.js`） | **未确认** | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **需标注** | 高：平台条款/去角标待确认；已接线玩家可见面板/事件卡；未见第三方 IP/真人肖像（内部审阅）；G-04/G-08 未闭环 |
+| **合计** | — | **88** | **15,408,128** | — | — | — | — | — | — | **0 CLEAR / 88 BLOCKED** | **可发布 0 / 需标注 76 / 替换 0 / 留待用户提交 12** | 88 条共用用户侧 Steamworks 回执 + 平台条款确认 |
+
 ---
 
 ## 4. 代码与素材台账
@@ -295,6 +308,7 @@
 - 「全部美术 / 音频 / 视频素材已获商用授权」——**不成立**：2D 六组、3D 三组、视频一组、BGM 10 首、旁白 6 句均未确认。
 - 「BGM 已清理版权 / 可商用」——**不成立**：主曲库来自剪映导出，`bgm-6` 来源缺失，心渊两首来源未注明。
 - 「AI 图片 / 视频版权已清」——**不成立**：无生成记录、无平台商用条款、存在去水印事实。
+- 「W7-B1/B2/B3 88 条 AI 图已清权 / 已可商用」——**不成立**：平台 `GenerateImage` 模型/权重/商用条款未归档，去「AI生成」角标待确认，L-02 仍全部 `BLOCKED`；逐条处置见 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（可发布 0 / 需标注 76 / 替换 0 / 留待用户提交 12）。
 - 「3D 资产均为原创 / 已授权」——**不成立**：Aholo 条款未归档，20 个 `textured (n).glb` 仅记「从 Downloads 下的一批」，心渊 9 个 GLB 无来源；另有 15 个 Fab/Megascans 包在用，其中 3 个已烘成 `beech/rocks/grass.glb`。
 - 「3D 资产全部由 AI 生成」——**也不成立**：Fab 扫描件不是 AI，`petal3d` 的 3 个 glb 是 Fab 烘焙件；Steam AI 披露应按「AI 与非 AI 混合」写。
 - 「所有 AI 图都是豆包 / 即梦出的」——**不成立**：仓库还有 Aholo `multimodalToImage`（`scripts/gen-image.mjs`、`gen-art.mjs`）与 Meowa（`scripts/build-meowa-manifest.py`）两条管线。
@@ -412,4 +426,15 @@
 
 ---
 
-*A-21 v2（F-07 补证）· 2026-12-16 · 只读审计，未改源码；完整台账见 P-24。*
+## 11. W8-D1 同步：88 条 BLOCKED 逐条处置索引（2026-12-19）
+
+- **台账**：[AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（88 行逐条：资产路径 / 来源 / 当前状态 / 处置 / 依据 / 剩余风险 + 用途 + 字节/sha256 附录）。
+- **范围**：`docs/packaging/L-02-rights-ledger.json` 中 `clearance=BLOCKED` 的 88 条：W7-B1 12 / W7-B2 60 / W7-B3 16，合计 15,408,128 B。
+- **处置分布**：**可发布 0 · 需标注 76（B2 60 + B3 16）· 替换 0 · 留待用户提交 12（B1 12）**；88 条 L-02 状态全部保持 `BLOCKED`（不改成 CLEAR）。
+- **用户侧剩余**：88 条共用 1 份 Steamworks AI 披露回执（G-04，`docs/packaging/asset-receipts/steamworks-ai-receipt.*`）+ 平台 `GenerateImage` 商用/去标识条款确认（G-08）；配套可粘贴稿见 `docs/packaging/STEAM-AI-DISCLOSURE.md`（W8-D2 分支）。
+- **复核命令**：`node scripts/verify-ai-art-ledger.mjs`（核对 v3 逐条表 ↔ L-02 88 条、处置分布、附录与源文件 sha256、A-21 同步标记）。
+- **对外表述红线**：制作名单与 README 如实写「AI 辅助美术（人工筛选/修整）+ 程序化音效 + 原创文本」，**不写「全手绘」「零 AI」**。
+
+---
+
+*A-21 v2（F-07 补证）· 2026-12-16 · 只读审计，未改源码；完整台账见 P-24。W8-D1 增量同步见文首与 §3.4/§11（2026-12-19）。*
