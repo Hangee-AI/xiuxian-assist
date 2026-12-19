@@ -147,3 +147,11 @@ $ git ls-remote --heads origin refs/heads/main
 1. **1.0-rc2 发布树 hash 口径**：`2d5c76b`（派单/裁决）vs 实测发布仓库 `b0a83c9`；runbook 暂按 `b0a83c9` 可执行。
 2. **1.0.0 发布信息回填**：`TODO(lead 回填)`（源码 commit、发布树 commit、index JS/CSS、三关键 JS sha1、构建/包 sha256、1.0.0 快照文件），发布后运行一次 `snapshot --out release-snapshots/2026-12-19-1.0.0-live.json`。
 3. **Cloudflare 控制台回滚权限/项目名**：沿用 W6-11 待 lead 定；本卡无 CF 凭证，未实测备用路径。
+
+## 6. 推送回执
+
+- 分支：`deliver/W8-A7`（从 `origin/main@5908541` 切出，非 force）。
+- 提交：`a1a5dda`（交付：速查卡 v2 / 快照 / 目标表 / 演练日志）→ `418b7c3`（本报告）。
+- 推送结果：`git push origin deliver/W8-A7` **exit 0**（未 403；token 仅经临时 `GIT_ASKPASS`，未写入 remote URL / 报告 / 日志，脚本已删）。
+- `git ls-remote` 实测：`418b7c3d70c72be98f161824aad53e72c5dbee4d	refs/heads/deliver/W8-A7`。
+- 未推 `main` / `integration`，未 force，未改 tag，未部署。
