@@ -1,0 +1,53 @@
+== UI hooks actual lines ==
+110:      html[data-contrast="high"] .legal-age-badge,
+111:      html[data-contrast="high"] .legal-age-badge span,
+112:      html[data-contrast="high"] .health-notice,
+117:      html[data-contrast="high"] .title-legal button,
+126:      html[data-contrast="high"] .legal-age-badge,
+127:      html[data-contrast="high"] .health-notice,
+489:            <div class="title-legal" aria-label="合规与授权">
+490:              <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>
+506:        <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
+507:        <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>
+12:  escapeLegalHtml, legalPanelHtml, bindLegalPanel, mountTitleLegal,
+419:            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+420:            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+421:            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+422:            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+423:            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+683:function openLegal(tab = 'age') {
+695:function openAbout(opts = {}) {
+707:        <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
+712:            <button class="btn ghost" type="button" data-legal-open="age">适龄 12+</button>
+713:            <button class="btn ghost" type="button" data-legal-open="health">健康忠告</button>
+714:            <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+715:            <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+716:            <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方授权</button>
+734:function openCredits() {
+745:          <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
+754:          <button class="btn ghost" type="button" data-legal-open="thirdParty">第三方素材与字体授权</button>
+755:          <button class="btn ghost" type="button" data-legal-open="agreement">用户协议</button>
+756:          <button class="btn ghost" type="button" data-legal-open="privacy">隐私政策</button>
+1178:  /* K-20R：适龄徽标 / 健康游戏忠告横幅 / 所有 [data-legal-open] 入口
+1180:  mountTitleLegal({ onOpen: openLegal });
+1182:    const btn = e.target && e.target.closest ? e.target.closest('[data-legal-open]') : null;
+55:function operatorFootHtml() {
+125:export function legalPanelHtml(tab = 'age') {
+135:export function bindLegalPanel(root) {
+155:export function mountTitleLegal({ onOpen } = {}) {
+211:export function legalSettingsHtml() {
+109:import { LEGAL_CONFIG } from './legal-config.js';
+110:import { legalSettingsHtml } from './legal.js';
+11143:    ${legalSettingsHtml()}`;
+== P-22 remaining [待定] ==
+48
+== K-20R user checklist placeholder fields ==
+4:> 原则：主体名、备案号、版号、联系方式、生效日期一律不编造；配置里统一留 `TODO(用户填写)`，界面会以橙色下划线显示，填完 `src/legal-config.js` 一处即可全站生效。
+12:| `operator.name` 运营主体全称 | `TODO(用户填写)` | 用户协议、隐私政策、说明、制作名单「发行/运营」、合规面板页脚 | 与营业执照/实际运营主体一致；不要写「灵墟项目组」（那是制作署名，不是法律主体） |
+13:| `operator.publisher` 发行 / 出版主体 | `TODO(用户填写)` | 配置字段（可显示） | 没有可写「无」或由用户确认 |
+14:| `operator.icp` 网站备案号 | `TODO(用户填写)` | 用户协议、合规面板页脚 | 网页版有域名/备案时填；无则写「无」/「不适用」 |
+15:| `operator.approval` 版号 / 出版审批状态 | `TODO(用户填写)` | 用户协议、合规面板页脚 | 中国大陆发行按实际填写（版号号段、审批中、不适用等），不要猜 |
+16:| `operator.contactEmail` 联系邮箱 | `TODO(用户填写)` | 用户协议、隐私政策、说明、制作名单、合规面板页脚 | 必须能收信；建议正式客服/合规邮箱 |
+17:| `operator.address` 联系地址 | `TODO(用户填写)` | 配置（协议可按需显示） | 如适用；可与主体注册地址一致 |
+18:| `effectiveDate` 生效日期 | `TODO(用户填写)` | 用户协议、隐私政策、合规面板页脚 | `YYYY-MM-DD`；建议与正式发售日一致 |
+22:**填完后的验收**：`src/legal-config.js` 中不应再出现 `TODO(用户填写)`；标题页「合规与授权」、设置、说明、制作名单、游戏内设置五处文案同步变化。
