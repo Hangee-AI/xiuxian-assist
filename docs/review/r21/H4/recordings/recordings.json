@@ -1,0 +1,59 @@
+{
+  "task": "R-21 H4",
+  "note": "无头录屏（Playwright 页面视频）+ 同曲旧 BGM mp3 音轨 mux；真实声卡试听建议 lead 本地复验",
+  "segments": [
+    {
+      "name": "01-title",
+      "label": "主菜单 title",
+      "track": "bgm-6",
+      "audio_muxed": "bgm-6.mp3",
+      "rms": 0.0407,
+      "peak": 0.1089,
+      "level": 0.595,
+      "active_voices": 1,
+      "video": "docs/review/r21/H4/recordings/01-title-16s.mp4",
+      "bytes": 403959,
+      "ok": true
+    },
+    {
+      "name": "02-main",
+      "label": "场景 main",
+      "track": "bgm-6",
+      "audio_muxed": "bgm-6.mp3",
+      "rms": 0.0359,
+      "peak": 0.0969,
+      "level": 0.595,
+      "active_voices": 1,
+      "video": "docs/review/r21/H4/recordings/02-main-16s.mp4",
+      "bytes": 401079,
+      "ok": true
+    },
+    {
+      "name": "03-battle",
+      "label": "战斗/渡劫 tribulation",
+      "track": "battle",
+      "audio_muxed": "battle.mp3",
+      "rms": 0.0568,
+      "peak": 0.1315,
+      "level": 0.595,
+      "active_voices": 1,
+      "video": "docs/review/r21/H4/recordings/03-battle-16s.mp4",
+      "bytes": 406391,
+      "ok": true
+    },
+    {
+      "name": "04-ending",
+      "label": "结局 ending",
+      "track": "ending",
+      "audio_muxed": "ending.mp3",
+      "rms": 0.0756,
+      "peak": 0.2132,
+      "level": 0.595,
+      "active_voices": 1,
+      "video": "docs/review/r21/H4/recordings/04-ending-16s.mp4",
+      "bytes": 411049,
+      "ok": true
+    }
+  ],
+  "ok": true
+}

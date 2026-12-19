@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<base href="/public/">
+<title>R-21 H4 BGM 验收台（旧 8 首）</title>
+<style>
+  body { background:#14110e; color:#efe6d6; font-family:system-ui,sans-serif; padding:24px; }
+  h1 { color:#e8c98a; font-size:20px; }
+  button { margin:4px 6px 4px 0; padding:8px 12px; background:#3a2c1f; color:#efe6d6; border:1px solid #6a5137; border-radius:8px; cursor:pointer; }
+  pre { background:#1e1914; border:1px solid #3c2f22; padding:12px; border-radius:8px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<h1>R-21 H4 · BGM 验收台（旧 8 首：bgm-1..6 / battle / ending）</h1>
+<p>点击「解锁」后依次验证：主菜单 / 场景 / 战斗 / 结局。状态每 200ms 刷新。</p>
+<div>
+  <button id="unlock" type="button">解锁（模拟首次手势）</button>
+  <button data-scene="title" type="button">主菜单 title</button>
+  <button data-scene="main" type="button">场景 main</button>
+  <button data-scene="tribulation" type="button">战斗/渡劫 tribulation</button>
+  <button data-ending type="button">结局 ending</button>
+  <button id="stop" type="button">停止</button>
+</div>
+<pre id="state">loading…</pre>
+<script type="module">
+import * as bgm from '/src/bgm.js';
+const out = document.getElementById('state');
+document.getElementById('unlock').addEventListener('click', () => { bgm.start({ scene: 'title', pick: 'random' }); setTimeout(() => window.__lingxuBgm?.unlock?.(), 60); });
+document.querySelectorAll('[data-scene]').forEach((b) => b.addEventListener('click', () => bgm.setScene(b.dataset.scene)));
+document.querySelector('[data-ending]').addEventListener('click', () => bgm.playEnding());
+document.getElementById('stop').addEventListener('click', () => bgm.stop());
+setInterval(() => { out.textContent = JSON.stringify(bgm.debugState(), null, 2); }, 200);
+window.__bgm = bgm;
+</script>
+</body>
+</html>
