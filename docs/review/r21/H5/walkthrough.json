@@ -1,0 +1,886 @@
+{
+  "base": "http://127.0.0.1:50363",
+  "viewports": {
+    "1920x1080": {
+      "main": {
+        "viewport": "1920x1080",
+        "steps": {
+          "titleReady": 2.6,
+          "panorama": 4.44,
+          "introA": 12.54,
+          "introB": 21.62,
+          "introEnd": 33.39,
+          "scenes": 37.08,
+          "identity": 38.6,
+          "firstCard": 40.42,
+          "map": 58.59
+        },
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "requestFailed": [],
+        "title": {
+          "title": "灵墟",
+          "family": "\"Lingxu Title A\", \"Lingxu Serif\", \"Songti SC\", STSong, \"Noto Serif SC\", \"Source Han Serif SC\", SimSun, serif",
+          "dataTitle": "A",
+          "bg": "http://127.0.0.1:50363/assets/gate-lite-CvrmtZB1.webp"
+        },
+        "audioTitle": {
+          "audios": [
+            {
+              "src": "bgm-1.mp3",
+              "paused": false,
+              "currentTime": 2.23,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioIntroA": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": false,
+              "currentTime": 3.83,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": false,
+              "currentTime": 3.83,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioIntroB": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": false,
+              "currentTime": 13.25,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": true,
+              "currentTime": 8.57,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "intro-b-full.mp3",
+              "paused": false,
+              "currentTime": 2.39,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioAfterIntro": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": true,
+              "currentTime": 23.32,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": true,
+              "currentTime": 8.57,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "intro-b-full.mp3",
+              "paused": true,
+              "currentTime": 11.93,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "bgm-1.mp3",
+              "paused": false,
+              "currentTime": 3.52,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 2,
+          "capErr": null
+        },
+        "spot": {
+          "x": 960,
+          "y": 540,
+          "label": "山门 · 叩门入宗"
+        },
+        "identityText": "第一世 · 启航\n灵墟\n\n测灵根，择一条路。\n\n少年\n少女\n名字\n启航·落第一笔\n细看",
+        "firstCardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。\n",
+        "fatePickShown": true,
+        "mapState": {
+          "url": "http://127.0.0.1:50363/scenes.html?first=1",
+          "body": "rail-closed on-map",
+          "dockHidden": false,
+          "spots": [
+            "山门 · 出宗门",
+            "宗门广场 · 测灵根（你在这里）",
+            "藏经阁",
+            "炼丹房",
+            "剑冢",
+            "后山秘境",
+            "渡劫台",
+            "外围迷雾森林",
+            "洞府 · 你的地方",
+            "宗门百宝阁",
+            "符山 · 朱砂崖",
+            "阵眼 · 旧阵窟",
+            "御剑云游"
+          ],
+          "bg": "./assets/scenes/sect-map-hi.webp",
+          "bgCurrent": "http://127.0.0.1:50363/assets/scenes/sect-map-hi.webp",
+          "bgW": 2848
+        },
+        "audioAfterMap": {
+          "audios": [
+            {
+              "src": "bgm-1.mp3",
+              "paused": false,
+              "currentTime": 26.22,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 15,
+          "acCreated": 2,
+          "capErr": null
+        },
+        "video": "docs/review/r21/H5/videos/flow-1920x1080.mp4",
+        "videoDurationSec": 59.88,
+        "videoStreams": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "sample_rate": "48000",
+              "channels": 2
+            }
+          ]
+        },
+        "audioCapture": "docs/review/r21/H5/videos/flow-1920x1080-intro-audio.webm"
+      },
+      "rest": {
+        "viewport": "1920x1080",
+        "scenes": {
+          "map": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=map",
+            "src": "./assets/scenes/sect-map-hi.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/sect-map-hi.webp",
+            "naturalWidth": 2848,
+            "spots": [
+              "山门 · 出宗门",
+              "宗门广场 · 测灵根（你在这里）",
+              "藏经阁",
+              "炼丹房",
+              "剑冢",
+              "后山秘境",
+              "渡劫台",
+              "外围迷雾森林"
+            ],
+            "body": "on-map rail-closed",
+            "dockHidden": false
+          },
+          "gate": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=gate",
+            "src": "./assets/scenes/gate-v2.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/gate-v2.webp",
+            "naturalWidth": 2730,
+            "spots": [
+              "山门 · 叩门入宗",
+              "石阶 · 回望来路",
+              "门柱 · 苔痕",
+              "匾额 · 一个「墟」字"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "plaza": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=plaza",
+            "src": "./assets/scenes/plaza.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/plaza.webp",
+            "naturalWidth": 2048,
+            "spots": [
+              "测灵石 · 按手其上",
+              "石栏 · 刻字",
+              "大比 · 名册"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "library": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=library",
+            "src": "./assets/pano/library.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/library.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "取一卷经",
+              "窗 · 一线天光"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "forest": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=forest",
+            "src": "./assets/pano/forest.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/forest.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "循声深入",
+              "界石 · 入者自慎"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "alchemy": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=alchemy",
+            "src": "./assets/pano/alchemy.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/alchemy.jpg",
+            "naturalWidth": 2176,
+            "spots": [
+              "炉前 · 落药",
+              "药圃 · 断锄"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "sword": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=sword",
+            "src": "./assets/pano/sword.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/sword.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "拔剑",
+              "剑碑 · 磨平的名字",
+              "断剑 · 新断口"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "realm": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=realm",
+            "src": "./assets/pano/realm.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/realm.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "推门而入",
+              "后山 · 三界门径",
+              "门 · 半开着",
+              "石阶 · 没有落灰"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "tribulation": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=tribulation",
+            "src": "./assets/scenes/tribulation.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/tribulation.webp",
+            "naturalWidth": 2848,
+            "spots": [
+              "登台",
+              "断柱 · 焦黑"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "fu": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=fu",
+            "src": "./assets/pano/fu.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/fu.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "石案 · 铺纸画符",
+              "崖壁 · 前人笔意",
+              "纸堆 · 没裁完的",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "zhen": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=zhen",
+            "src": "./assets/pano/zhen.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/zhen.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "窟心 · 踏位落眼",
+              "残阵 · 缺了一角",
+              "石缝 · 磁石响",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "shop": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=shop",
+            "src": "./assets/pano/shop.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/shop.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "柜台 · 买卖",
+              "架顶 · 落灰的匣子",
+              "柜脚 · 一道刀痕",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          }
+        },
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "requestFailed": [
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-6.mp3",
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-2.mp3"
+        ],
+        "mapHotspot": {
+          "x": 917.75,
+          "y": 669.59375,
+          "label": "宗门广场 · 测灵根"
+        },
+        "mapHotspotRoute": "http://127.0.0.1:50363/panorama.html?pano=plaza",
+        "backhill": {
+          "url": "http://127.0.0.1:50363/shijing.html?from=scenes#back",
+          "title": "灵墟 · 后山秘境",
+          "canvases": 1,
+          "text": "灵墟\n后山秘境\nLINGXU · 后山秘境\n道行 19 · 练气 · 年 17\n寻\n入山寻物\n入山 0 · 信物 0\n卷\n观景录\n0/20\n音\n音息 · 关\n舆\n回舆图\n归\n回标题\n三界门径 · 三道门\n古松 · 山坳\n石阶 · 云海\n山风 · 旧径\n第 壹 景\n后山 · 山坳\n\n三界门径并立在山坳里，风从三道门里各走"
+        },
+        "yujian": {
+          "url": "http://127.0.0.1:50363/yujian.html?from=more",
+          "title": "灵墟 · 云游",
+          "canvases": 1,
+          "text": "灵墟\n云游\n御剑 · 三界门外\n壹 · 山门 · 云阶\n见闻\n0/6\n破\n0\n机位\nP\n见闻册\nJ\n音效\n开\n回舆图\n回标题\n重开一程\n见闻 · 已录\n\nE\n收集见闻 · 山门牌坊\nW/S前行·减速 A/D转向 Shift风雷冲刺 Space/C升降 拖动转头 1-5术法 左键九剑 右键斩空诀 E交互 J见闻册 V第一"
+        },
+        "codex": {
+          "open": true,
+          "title": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+          "text": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列\n这是第 1 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。\n旧册\n0 /"
+        }
+      }
+    },
+    "390x844": {
+      "main": {
+        "viewport": "390x844",
+        "steps": {
+          "titleReady": 1.5,
+          "panorama": 3.26,
+          "introA": 6.6,
+          "introB": 16.15,
+          "introEnd": 28.35,
+          "scenes": 30.62,
+          "identity": 31.12,
+          "firstCard": 32.15,
+          "map": 45.57
+        },
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "requestFailed": [],
+        "title": {
+          "title": "灵墟",
+          "family": "\"Lingxu Title A\", \"Lingxu Serif\", \"Songti SC\", STSong, \"Noto Serif SC\", \"Source Han Serif SC\", SimSun, serif",
+          "dataTitle": "A",
+          "bg": "http://127.0.0.1:50363/assets/gate-lite-CvrmtZB1.webp"
+        },
+        "audioTitle": {
+          "audios": [
+            {
+              "src": "bgm-3.mp3",
+              "paused": false,
+              "currentTime": 1.42,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioIntroA": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": false,
+              "currentTime": 2.38,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": false,
+              "currentTime": 2.38,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioIntroB": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": false,
+              "currentTime": 11.93,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": true,
+              "currentTime": 8.57,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "intro-b-full.mp3",
+              "paused": false,
+              "currentTime": 1.32,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 1,
+          "capErr": null
+        },
+        "audioAfterIntro": {
+          "audios": [
+            {
+              "src": "intro-amb.mp3",
+              "paused": true,
+              "currentTime": 22.69,
+              "volume": 0.126,
+              "readyState": 4,
+              "loop": true
+            },
+            {
+              "src": "intro-a-full.mp3",
+              "paused": true,
+              "currentTime": 8.57,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "intro-b-full.mp3",
+              "paused": true,
+              "currentTime": 11.93,
+              "volume": 0.294,
+              "readyState": 4,
+              "loop": false
+            },
+            {
+              "src": "bgm-3.mp3",
+              "paused": false,
+              "currentTime": 3.21,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 0,
+          "acCreated": 2,
+          "capErr": null
+        },
+        "spot": {
+          "x": 195,
+          "y": 422,
+          "label": "山门 · 叩门入宗"
+        },
+        "identityText": "第一世 · 启航\n灵墟\n\n测灵根，择一条路。\n\n少年\n少女\n名字\n启航·落第一笔\n细看",
+        "firstCardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。\n",
+        "fatePickShown": true,
+        "mapState": {
+          "url": "http://127.0.0.1:50363/scenes.html?first=1",
+          "body": "rail-closed on-map",
+          "dockHidden": false,
+          "spots": [
+            "山门 · 出宗门",
+            "宗门广场 · 测灵根（你在这里）",
+            "藏经阁",
+            "炼丹房",
+            "剑冢",
+            "后山秘境",
+            "渡劫台",
+            "外围迷雾森林",
+            "洞府 · 你的地方",
+            "宗门百宝阁",
+            "符山 · 朱砂崖",
+            "阵眼 · 旧阵窟",
+            "御剑云游"
+          ],
+          "bg": "./assets/scenes/sect-map-hi.webp",
+          "bgCurrent": "http://127.0.0.1:50363/assets/scenes/sect-map-hi.webp",
+          "bgW": 2848
+        },
+        "audioAfterMap": {
+          "audios": [
+            {
+              "src": "bgm-3.mp3",
+              "paused": false,
+              "currentTime": 19.18,
+              "volume": 1,
+              "readyState": 4,
+              "loop": false
+            }
+          ],
+          "absStarts": 15,
+          "acCreated": 2,
+          "capErr": null
+        },
+        "video": "docs/review/r21/H5/videos/flow-390x844.mp4",
+        "videoDurationSec": 46.48,
+        "videoStreams": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 390,
+              "height": 844
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "sample_rate": "48000",
+              "channels": 2
+            }
+          ]
+        },
+        "audioCapture": "docs/review/r21/H5/videos/flow-390x844-intro-audio.webm"
+      },
+      "rest": {
+        "viewport": "390x844",
+        "scenes": {
+          "map": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=map",
+            "src": "./assets/scenes/sect-map-hi.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/sect-map-hi.webp",
+            "naturalWidth": 2848,
+            "spots": [
+              "山门 · 出宗门",
+              "宗门广场 · 测灵根（你在这里）",
+              "藏经阁",
+              "炼丹房",
+              "剑冢",
+              "后山秘境",
+              "渡劫台",
+              "外围迷雾森林"
+            ],
+            "body": "on-map rail-closed",
+            "dockHidden": false
+          },
+          "gate": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=gate",
+            "src": "./assets/scenes/gate-v2.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/gate-v2.webp",
+            "naturalWidth": 2730,
+            "spots": [
+              "山门 · 叩门入宗",
+              "石阶 · 回望来路",
+              "门柱 · 苔痕",
+              "匾额 · 一个「墟」字"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "plaza": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=plaza",
+            "src": "./assets/scenes/plaza.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/plaza.webp",
+            "naturalWidth": 2048,
+            "spots": [
+              "测灵石 · 按手其上",
+              "石栏 · 刻字",
+              "大比 · 名册"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "library": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=library",
+            "src": "./assets/pano/library.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/library.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "取一卷经",
+              "窗 · 一线天光"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "forest": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=forest",
+            "src": "./assets/pano/forest.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/forest.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "循声深入",
+              "界石 · 入者自慎"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "alchemy": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=alchemy",
+            "src": "./assets/pano/alchemy.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/alchemy.jpg",
+            "naturalWidth": 2176,
+            "spots": [
+              "炉前 · 落药",
+              "药圃 · 断锄"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "sword": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=sword",
+            "src": "./assets/pano/sword.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/sword.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "拔剑",
+              "剑碑 · 磨平的名字",
+              "断剑 · 新断口"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "realm": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=realm",
+            "src": "./assets/pano/realm.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/realm.jpg",
+            "naturalWidth": 2880,
+            "spots": [
+              "推门而入",
+              "后山 · 三界门径",
+              "门 · 半开着",
+              "石阶 · 没有落灰"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "tribulation": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=tribulation",
+            "src": "./assets/scenes/tribulation.webp",
+            "currentSrc": "http://127.0.0.1:50363/assets/scenes/tribulation.webp",
+            "naturalWidth": 2848,
+            "spots": [
+              "登台",
+              "断柱 · 焦黑"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "fu": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=fu",
+            "src": "./assets/pano/fu.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/fu.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "石案 · 铺纸画符",
+              "崖壁 · 前人笔意",
+              "纸堆 · 没裁完的",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "zhen": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=zhen",
+            "src": "./assets/pano/zhen.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/zhen.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "窟心 · 踏位落眼",
+              "残阵 · 缺了一角",
+              "石缝 · 磁石响",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          },
+          "shop": {
+            "url": "http://127.0.0.1:50363/scenes.html?scene=shop",
+            "src": "./assets/pano/shop.jpg",
+            "currentSrc": "http://127.0.0.1:50363/assets/pano/shop.jpg",
+            "naturalWidth": 2680,
+            "spots": [
+              "柜台 · 买卖",
+              "架顶 · 落灰的匣子",
+              "柜脚 · 一道刀痕",
+              "转一圈 · 环视"
+            ],
+            "body": "rail-closed",
+            "dockHidden": true
+          }
+        },
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "requestFailed": [
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-2.mp3",
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-4.mp3",
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-5.mp3",
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-6.mp3",
+          "http://127.0.0.1:50363/assets/voice/bgm/bgm-3.mp3"
+        ],
+        "mapHotspot": {
+          "x": 292.5,
+          "y": 265.859375,
+          "label": "宗门广场 · 测灵根"
+        },
+        "mapHotspotRoute": "http://127.0.0.1:50363/panorama.html?pano=plaza",
+        "backhill": {
+          "url": "http://127.0.0.1:50363/shijing.html?from=scenes#back",
+          "title": "灵墟 · 后山秘境",
+          "canvases": 1,
+          "text": "灵墟\n后山秘境\nLINGXU · 后山秘境\n道行 19 · 练气 · 年 17\n寻\n入山寻物\n卷\n观景录\n音\n音息 · 关\n舆\n回舆图\n归\n回标题\n三界门径 · 三道门\n古松 · 山坳\n石阶 · 云海\n山风 · 旧径\n第 壹 景\n后山 · 山坳\n\n三界门径并立在山坳里，风从三道门里各走各的。\n\n拖动\n环视\n·\n左下摇杆"
+        },
+        "yujian": {
+          "url": "http://127.0.0.1:50363/yujian.html?from=more",
+          "title": "灵墟 · 云游",
+          "canvases": 1,
+          "text": "灵墟\n云游\n壹 · 山门 · 云阶\n见闻\n0/6\n破\n0\n机位\n见闻册\n音效\n回舆图\n回标题\n重开一程\n见闻 · 已录\n\nE\n收集见闻 · 山门牌坊\n剑意\n100\n九剑\n斩空诀\n七十二剑\n翻天印\n万剑归一\n◀ 左\n▲ 前进\n右 ▶\n升\n冲刺\n降\n↻\n请横屏游玩 · 云游\n\n御剑云游按横屏构图，旋转手机后视野更完整。\n也"
+        },
+        "codex": {
+          "open": true,
+          "title": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+          "text": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列\n这是第 1 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。\n旧册\n0 /"
+        }
+      }
+    }
+  },
+  "combat": {
+    "1920x1080": {
+      "duel": {
+        "panelTitle": "剑冢 · 断水",
+        "cardDuelOpen": true,
+        "duelClass": "",
+        "text": "剑冢试剑 · 第 1 / 3 回合 · 出招拆招\n碑后有人把剑横过来。\n胜率\n67%\n剑冢剑灵\n剑冢 · 石碑里的影子\n气血\n76/76\n势\n0\n动向 · 出招\n敌方意图 · 出招 约 22\n寻常一击\n拆招：守 守 · 卸招反击\n对\n青岚\n筑基\n气血\n131/131\n势\n0\n气运\n命格 · 福缘深厚\n符 2\n丹 5\n剑",
+        "errors": []
+      },
+      "trib": {
+        "firstQuestion": "渡劫台 · 第一问",
+        "panelBefore": "渡劫台 · 登台",
+        "hasDujie": true,
+        "panelAfter": "渡劫台 · 雷散",
+        "errors": []
+      },
+      "ending": {
+        "hqSkipped": true,
+        "panelTitle": "大限 · 雷",
+        "bodyClass": "on-map",
+        "hasFinal": true,
+        "errors": []
+      },
+      "codexAfterEnding": {
+        "title": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+        "text": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列\n这是第 1 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。\n旧册\n1 /"
+      }
+    },
+    "390x844": {
+      "duel": {
+        "panelTitle": "剑冢 · 断水",
+        "cardDuelOpen": true,
+        "duelClass": "",
+        "text": "剑冢试剑 · 第 1 / 3 回合 · 出招拆招\n碑后有人把剑横过来。\n胜率\n67%\n剑冢剑灵\n剑冢 · 石碑里的影子\n气血\n76/76\n势\n0\n动向 · 出招\n敌方意图 · 出招 约 22\n寻常一击\n拆招：守 守 · 卸招反击\n青岚\n筑基\n气血\n131/131\n势\n0\n气运\n命格 · 福缘深厚\n符 2\n丹 5\n剑意\n",
+        "errors": []
+      },
+      "trib": {
+        "firstQuestion": "渡劫台 · 第一问",
+        "panelBefore": "渡劫台 · 登台",
+        "hasDujie": true,
+        "panelAfter": "渡劫台 · 雷散",
+        "errors": []
+      },
+      "ending": {
+        "hqSkipped": true,
+        "panelTitle": "大限 · 雷",
+        "bodyClass": "on-map",
+        "hasFinal": true,
+        "errors": []
+      },
+      "codexAfterEnding": {
+        "title": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+        "text": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列\n这是第 1 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。\n旧册\n1 /"
+      }
+    }
+  }
+}

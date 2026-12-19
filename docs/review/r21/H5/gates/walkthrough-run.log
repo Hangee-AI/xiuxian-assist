@@ -1,0 +1,18 @@
+BASE http://127.0.0.1:50363
+=== main flow 1920x1080
+  main flow done docs/review/r21/H5/videos/flow-1920x1080.mp4 59.88 firstCard 40.42 map 58.59
+  errors [] reqfail []
+=== rest of path 1920x1080
+  scenes ok 12 backhill http://127.0.0.1:50363/shijing.html?from=scenes#back yujian http://127.0.0.1:50363/yujian.html?from=more codex True
+  errors []
+=== combat/trib/ending 1920x1080
+  duel True 剑冢 · 断水 trib 渡劫台 · 雷散 ending 大限 · 雷 True
+=== main flow 390x844
+  main flow done docs/review/r21/H5/videos/flow-390x844.mp4 46.48 firstCard 32.15 map 45.57
+  errors [] reqfail []
+=== rest of path 390x844
+  scenes ok 12 backhill http://127.0.0.1:50363/shijing.html?from=scenes#back yujian http://127.0.0.1:50363/yujian.html?from=more codex True
+  errors []
+=== combat/trib/ending 390x844
+  duel True 剑冢 · 断水 trib 渡劫台 · 雷散 ending 大限 · 雷 True
+WROTE /workspace/repo/docs/review/r21/H5/walkthrough.json

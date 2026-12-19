@@ -1,0 +1,68 @@
+PASS scenes.js 场景 img 不再引用 -v3 场景图 · 25 处 img 均为旧图/非场景图
+PASS scenes.js 12 场景 img 一一指向旧图 · 12/12 旧图
+PASS 被否 W7 音频未被主流程引用 · 3 个主流程文件均无 sfx-* / W7 ogg 引用
+PASS yujian.html 存在
+PASS yujian.js 存在 · 1246 KB
+PASS dist 首页使用 hash JS · index-TkXy8g5e.js
+PASS dist 首页使用 hash CSS · index-B-9Cjs8w.css
+PASS dist 首页引用轻量动态背景 · gate-lite-CvrmtZB1.webp
+PASS hash JS 文件存在
+PASS hash CSS 文件存在
+PASS hash WebP 文件存在
+PASS package.json 版本 = 1.0.0-rc.2 · 1.0.0-rc.2
+PASS legal-config 版本读取 package.json
+PASS THIRD_PARTY_LICENSES 版本与 package.json 一致 · 版本：1.0.0-rc.2（2026-12-19）
+PASS app-version.json Web 口径与 package.json 一致 · webVersion=1.0.0-rc.2 / Android 旧包序号=10
+PASS 构建入口内嵌当前版本 · index-TkXy8g5e.js
+PASS 构建入口无旧版本 0.4.0 残留
+PASS 主游戏 scenes.js 内嵌当前版本
+PASS 主游戏 scenes.js 无旧版本 0.4.0 残留
+PASS public gate-lite 存在且为 WebP · 163728 B
+PASS publish.sh 显式覆盖同步 gate-lite
+PASS 发布目录 gate-lite 与 public 同步 · dist-share 未生成（发布阶段显式覆盖同步）
+PASS dist 首页引用主视觉 keyart · 2 项（WebP 2 / JPG 0）
+PASS 首页主视觉文件存在（防 404） · 2 项均在 dist 落盘
+PASS public 主视觉源文件完整且为有效图片 · 17 项
+PASS dist 无历史 hash 产物
+PASS publish.sh 复制 dist 首页
+PASS publish.sh 不同步 dist-share 首页
+PASS publish.sh 按 index 引用同步资源
+PASS publish.sh 不拷贝历史 hash 通配
+PASS publish.sh 显式覆盖同步 keyart · 17 项
+PASS 发布目录 keyart 与 public 同步 · dist-share 未生成（发布阶段显式覆盖同步）
+PASS dist/assets/endings 结局 CG 齐全（8 webp + jpg 源图） · 8 个
+PASS publish.sh dist-share 白名单含 endings
+PASS publish.sh 第 5 步发布树白名单含 endings（dist 的 8 张结局 CG 必须被拷贝）
+PASS pack.mjs 打包目录包含 endings
+PASS pack.mjs 与 publish.sh 禁止音频清单一致（9 个，intro 旁白已放行） · 9 个路径一致；intro-a-full.mp3 / intro-b-full.mp3 不在禁音名单
+PASS public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE） · 8 个文件 / 2086474 B
+PASS publish.sh 同步全部标题字体与 OFL 许可到 dist-share 与发布树 · R21_FONT_FILES 覆盖 4 woff2 + 4 LICENSE
+PASS 发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积） · dist-share 未生成（发布阶段显式同步）
+PASS 构建含 命簿总览
+PASS 构建含 命簿记忆点
+PASS 构建含 命簿多账显示
+PASS 构建含 裴七欠一夜因果链
+PASS 构建含 灵根金光层
+PASS 构建含 拔剑字卡
+PASS 构建含 剑狱回山字卡
+PASS 构建含 精通礼字卡
+PASS 构建含 系统卡四年保底
+PASS 构建含 因果账可操作
+PASS 构建含 账本问心
+PASS 构建含 因果操作按钮
+PASS 首卡 ≤30s 测试脚本存在
+PASS 首卡 ≤30s 验收结果（1440/390 两视口） · PASS 10 / FAIL 0 · 1440x900 首卡 ≤30s=19.5s / 390x844 首卡 ≤30s=19.5s
+PASS 分享卡生成（模块 + 3 版式/3 样本/3 尺寸 PNG） · modules=true · cards=27 · 1080x1350=true
+PASS 60s 预告片成片（横 1920×1080 + 竖 1080×1920，各 ≤40MB） · deliver/W7-F1/lingxu-trailer-60s-1920x1080.mp4 + deliver/W7-F1/lingxu-trailer-60s-1080x1920.mp4
+PASS 预告片封面（横 1920×1080 + 竖 1080×1920） · deliver/W7-F1/cover-1920x1080.jpg + deliver/W7-F1/cover-1080x1920.jpg
+PASS 对外图库 ≥30 张（含 ≥3 张竖图） · jpg/png=33（竖图 3）· 目标 ≥30 张（W7-B8 30 张，当前 W7-gallery 仅 B1 主视觉）
+PASS BGM 授权登记（主题曲 1 + 场景 BGM 4 全 CLEAR） · ledger=5 / CLEAR=5 · src/bgm.js=true
+PASS 40/300 世节奏证据（空档年 0、重复 ≤2%、含 40/300 两档） · 40世中位 119 卡/重复 0.21% · 300世中位 118 卡/重复 0.29%
+PASS 12 结局（test-endings + 280 世 7 seed 12/12） · 280 世 12/12
+PASS D1 试炼斗法 2.0 测试（test-duel） · scripts/test-duel.mjs + src/duel_v2.js
+PASS D3 丹道/制符手感测试（test-alchemy-feel + test-alchemy） · feel=true · alchemy=true
+PASS D5 破境试炼演出测试（test-breaking-cine + test-breaking） · cine=true · breaking=true
+PASS 1920×1080 截图数 ≥10 · 35 张（实际 1920×1080，不含 contact-sheet/keyart/watermark）· 目标 ≥10
+PASS metrics:gate 按 R-18-08（322,508 字 / 实读门槛 / R-18-08 标注） · scripts/metrics-content.mjs 含 R-18-08 / 322508 / 实读门槛
+
+全部通过

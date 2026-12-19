@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-21 H5 · 新旧对照册（旧版 / rc.2 / 改后）</title>
+<style>
+  :root { --bg:#0e1418; --card:#151f24; --line:#2a3a40; --ink:#e8e0d0; --muted:#9daaa8; --gold:#e8c98a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 "Noto Serif SC","Songti SC",serif; }
+  header { padding:28px 32px 16px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 8px; color:var(--gold); font-size:26px; letter-spacing:.08em; }
+  .sub { color:var(--muted); font-size:13px; max-width:1100px; }
+  main { padding:24px 32px 64px; max-width:1800px; margin:0 auto; }
+  section { margin:0 0 44px; }
+  h2 { color:var(--gold); font-size:20px; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .col { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-width:0; }
+  .col h3 { margin:0 0 8px; font-size:14px; color:var(--gold); font-weight:600; letter-spacing:.04em; }
+  .col.old h3 { color:#c9b8a0; }
+  .col.rc2 h3 { color:#9fc4d4; }
+  .col.new h3 { color:#8fd0a8; }
+  .col p, .col li { font-size:13px; color:#d6d0c2; margin:6px 0; }
+  .col ul { padding-left:18px; margin:6px 0; }
+  .col .note { color:var(--muted); font-size:12px; }
+  .col .noimg { color:#c9a97a; font-size:12.5px; border-left:2px solid #6b5a3a; padding:6px 8px; background:#1b1913; }
+  figure { margin:10px 0 0; }
+  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:4px; background:#000; }
+  figcaption { color:var(--muted); font-size:11.5px; margin-top:4px; }
+  .thumbs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  code { background:#0b1114; border:1px solid var(--line); padding:0 4px; border-radius:3px; font-size:12px; color:#cfe3d8; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th,td { border:1px solid var(--line); padding:4px 6px; text-align:left; }
+  th { color:var(--gold); background:#101a1f; }
+  .foot { color:var(--muted); font-size:12px; margin-top:8px; }
+  @media (max-width: 900px) { .cols { grid-template-columns:1fr; } main { padding:16px; } header { padding:18px 16px 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>R-21 H5 · 新旧对照册</h1>
+  <div class="sub">
+    三栏：旧版（0.3.1 / 0.4.0，或仓库现存历史证据） / 现版 rc.2 / 改后（R-21 H5 合并树 <code>build:all</code> 实机）。
+    旧版拿不到实机截图处均写明「无实机素材，以 XX 为据」，不补画、不伪造。完整文字版见 <code>README.md</code>。
+  </div>
+</header>
+<main>
+
+<section>
+  <h2>1. 场景背景</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">无 0.3.1 / 0.4.0 实机截图。以 <code>FIXPLAN_2026-12-19_VISUAL_AUDIO_ROLLBACK.md</code> §1.1 + 仓库同源旧图素材为据（H1 记录与 0.3.1 逐字节一致）。</div>
+      <p>旧图舆图素材（现有仓库文件）：</p>
+      <figure><img src="../../../../../public/assets/scenes/sect-map-hi.jpg" alt="old map asset"><figcaption>public/assets/scenes/sect-map-hi.jpg（旧图原素材，非 0.3.1 实机）</figcaption></figure>
+      <p class="note">H1 回退后实机（非 0.3.1 实机）：<code>docs/review/r21/H1/screenshots/1920/01-map-1920x1080.png</code></p>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <p>12 场景全部为 H-03W 夜色 <code>*-v3.webp</code>（含黑山天梯舆图）。依据 <code>docs/art/H-03-scenes-refresh.md</code>。</p>
+      <figure><img src="../../../W5-VF2/shots/vf2-05-scene-hud-1440.png" alt="rc2 v3 scene"><figcaption>rc.2 期山门场景：v3 夜色雪山背景（W5-VF2 实机 1440×900）</figcaption></figure>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <p>12 场景逐张回旧图（<code>slim-dist</code> 后 currentSrc 为旧图派生 WebP/JPG，naturalWidth 2730–2880 全部正常）。</p>
+      <div class="thumbs">
+        <figure><img src="../shots/1920x1080/14-map.png" alt="map after"><figcaption>舆图 sect-map-hi.webp（2848）</figcaption></figure>
+        <figure><img src="../shots/1920x1080/15-gate.png" alt="gate after"><figcaption>山门 gate-v2.webp（2730）</figcaption></figure>
+      </div>
+      <p class="note">全 12 张：<code>../shots/{1920x1080,390x844}/14-map.png … 25-shop.png</code>；数据见 <code>walkthrough.json → rest.scenes</code>。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. 标题页</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">0.3.1 / 0.4.0 无单独实机截图；以 P-20 v0.3.0 实机与 W5 before 为旧版据。</div>
+      <figure><img src="../../../P-20/p20-s01-title-v0.3.0-1440x900.png" alt="old title"><figcaption>P-20 v0.3.0 实机：keyart-v3-a 雪山 + 宋体标题</figcaption></figure>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <p>B1 主视觉 <code>keyart-title-16x9</code>（石牌楼+红绸+云阶），标题仍思源宋体硬衬线堆叠。</p>
+      <figure><img src="../../../ui2/final-01-title.png" alt="rc2 title"><figcaption>rc.2 期实机（docs/review/ui2/final-01-title.png）</figcaption></figure>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <p>保留 B1 主视觉；标题改 A 马善政毛笔楷书（本地 OFL 子集），暖金 <code>#e8c98a</code> + 暗青渐变压底；实测 <code>data-title=A</code>、字体 loaded。</p>
+      <div class="thumbs">
+        <figure><img src="../shots/1920x1080/01-title.png" alt="title 1920"><figcaption>1920×1080</figcaption></figure>
+        <figure><img src="../shots/390x844/01-title.png" alt="title 390"><figcaption>390×844</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 开场 CG</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">0.3.1 / 0.4.0 实机版本号未留存；以历史归档截图 <code>docs/review/shots/04–07</code> 与 FIXPLAN §1.2 / H3 报告为据。</div>
+      <div class="thumbs">
+        <figure><img src="../../../shots/06-intro-a-mid.png" alt="old intro a"><figcaption>历史归档：intro-a 字幕（点击石门后）</figcaption></figure>
+        <figure><img src="../../../shots/04-pano-tap.png" alt="old pano tap"><figcaption>历史归档：山门全景点击门槛</figcaption></figure>
+      </div>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <div class="noimg">无实机截图。以 FIXPLAN §1.2 / <code>REPORT_W7-A1.md</code> 为据：新开一世直跳 <code>scenes.html?first=1</code>，取消山门全景视频/旁白，改 12.5s 文字序章（<code>src/prologue.js</code>，<code>keyart-v3-a</code> 静图）。</div>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <p>恢复标题 → <code>panorama.html?first=1</code> 点击门槛 → <code>intro-a.mp4</code> → <code>intro-b.mp4</code> + 旁白 + <code>intro-amb</code> → 叩门 → 身份 → 首卡。实测无叠音：intro 段仅 <code>intro-amb(0.126)</code>+旁白<code>(0.294)</code>；intro 后三条全暂停、<code>bgm-1.mp3</code> 起播。</p>
+      <div class="thumbs">
+        <figure><img src="../shots/1920x1080/02-pano-tap.png" alt="pano tap"><figcaption>山门全景「点击·入墟 / 跳过 ›」</figcaption></figure>
+        <figure><img src="../shots/1920x1080/03-intro-a.png" alt="intro a"><figcaption>intro-a（字幕：翻过九十九座山，）</figcaption></figure>
+        <figure><img src="../shots/1920x1080/04-intro-b.png" alt="intro b"><figcaption>intro-b（字幕：他们都说是假的。）</figcaption></figure>
+        <figure><img src="../shots/1920x1080/05-pano.png" alt="pano after"><figcaption>intro 结束回到山门全景</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4. BGM / 音效</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">无实机音频截图（仓库未存 0.4.0 音频界面/波形）。以 FIXPLAN §1.3/§2 与 H4 报告为据。</div>
+      <ul>
+        <li>旧 8 首 MP3：<code>bgm-1..6.mp3</code>、<code>battle.mp3</code>、<code>ending.mp3</code></li>
+        <li>关键音效走 WebAudio 合成</li>
+        <li>授权台账标红「待用户确认」（<code>docs/packaging/A-21-rights-ledger.md</code>）</li>
+      </ul>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <div class="noimg">无实机截图。以 FIXPLAN §1.3/§2 与 H4 报告 §2.1–2.2 为据。</div>
+      <ul>
+        <li>W7 5 首 <code>.ogg</code>：<code>theme-title-01</code> / <code>bgm-gate-01</code> / <code>bgm-main-01</code> / <code>bgm-backhill-01</code> / <code>bgm-tribulation-01</code></li>
+        <li>24 条 <code>sfx-*.ogg</code></li>
+        <li>文件仍在 <code>public/assets/voice/</code>（保留不引用）</li>
+      </ul>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <ul>
+        <li>运行时回旧 8 首 MP3；W7 ogg / sfx-ogg 运行引用 0（release-check 全 PASS）</li>
+        <li>H4 <code>bgm-browser.json</code>：title/main/tribulation/ending 均 ok=true，rms 0.0607 / 0.0429 / 0.0187 / 0.0370，no_overlap=true</li>
+        <li>H4 <code>sfx-coverage.json</code>：52 key 有声，filePlays=0</li>
+        <li>H5 实测：标题 <code>bgm-1.mp3</code>（390 为 <code>bgm-3.mp3</code>）→ intro 旁白+amb → 过场后 BGM 无叠音</li>
+        <li>12 条音效 × 3 候选试听页（未接入线上）</li>
+      </ul>
+      <div class="thumbs">
+        <figure><img src="../shots/audio-audition-1920x1080.png" alt="audition 1920"><figcaption>音效试听页 1920×1080</figcaption></figure>
+        <figure><img src="../shots/audio-audition-390x844.png" alt="audition 390"><figcaption>音效试听页 390×844</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 后山（J1 未合入，仅记录现状）</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">0.3.1 / 0.4.0 无单独实机截图；以 P-20 v0.3.0 实机与 12-14 基线为旧版据。</div>
+      <figure><img src="../../../P-20/p20-s10-backhill-v0.3.0-1440x900.png" alt="old backhill"><figcaption>P-20 v0.3.0：后山·山坳</figcaption></figure>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <figure><img src="../../../ui2/final2-shijing-back.png" alt="rc2 backhill"><figcaption>rc.2 期实机：后山·山坳（docs/review/ui2）</figcaption></figure>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <p>与 rc.2 相同（J1 尚未合入）。实测 <code>shijing.html?from=scenes#back</code> 标题「灵墟 · 后山秘境」，1 个 canvas，HUD 正常。</p>
+      <div class="thumbs">
+        <figure><img src="../shots/1920x1080/26-backhill.png" alt="backhill 1920"><figcaption>1920×1080</figcaption></figure>
+        <figure><img src="../shots/390x844/26-backhill.png" alt="backhill 390"><figcaption>390×844</figcaption></figure>
+      </div>
+      <p class="note">待 J1 合入后复走（见 H5 报告）。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6. 云游（J2 未合入，仅记录现状）</h2>
+  <div class="cols">
+    <div class="col old">
+      <h3>旧版（0.3.1 / 0.4.0）</h3>
+      <div class="noimg">0.3.1 / 0.4.0 无单独实机截图；以仓库旧 petal3d 截图与 FIXPLAN §2（J2 回旧/优化）为据。</div>
+      <figure><img src="../../../shots/old-petal3d.png" alt="old petal3d"><figcaption>旧 3D 云游截图（docs/review/shots/old-petal3d.png）</figcaption></figure>
+    </div>
+    <div class="col rc2">
+      <h3>现版 rc.2</h3>
+      <figure><img src="../../../yujian/01-gate.png" alt="rc2 yujian"><figcaption>当前 yujian.html 灵墟山门云游（docs/review/yujian）</figcaption></figure>
+    </div>
+    <div class="col new">
+      <h3>改后（R-21 H5）</h3>
+      <p>与 rc.2 相同（J2 尚未合入）。实测 <code>yujian.html?from=more</code> 标题「灵墟 · 云游」，1 个 canvas；390 先弹横屏提示，点「仍要竖屏游玩」可继续。</p>
+      <div class="thumbs">
+        <figure><img src="../shots/1920x1080/27-yujian.png" alt="yujian 1920"><figcaption>1920×1080</figcaption></figure>
+        <figure><img src="../shots/390x844/27a-yujian-portrait-guard.png" alt="yujian 390 guard"><figcaption>390×844 横屏提示</figcaption></figure>
+        <figure><img src="../shots/390x844/27-yujian.png" alt="yujian 390"><figcaption>390×844 竖屏继续</figcaption></figure>
+      </div>
+      <p class="note">待 J2 合入后复走（见 H5 报告）。</p>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  证据索引：<code>docs/review/r21/H5/walkthrough.json</code> ·
+  <code>docs/review/r21/H5/videos/flow-1920x1080.mp4</code>（59.88s） / <code>flow-390x844.mp4</code>（46.48s） ·
+  <code>docs/review/r21/H5/shots/</code>（各 36 张） ·
+  历史素材：<code>docs/review/P-20/</code>、<code>docs/review/ui2/</code>、<code>docs/review/W5-VF2/</code>、<code>docs/review/shots/</code>、<code>docs/review/yujian/</code>、<code>docs/review/shijing/</code>
+</div>
+</main>
+</body>
+</html>
