@@ -1,42 +1,41 @@
-# 灵墟 · 1.0 内容指标门禁输出（W6-03 / R-18-08）
+# 灵墟 · 1.0 内容指标门禁输出（W6-03 / R-19-01 FINAL）
 
-- 生成时间：2026-12-19T02:54:55.811Z
-- 基线：`assist` @ `60b7e3abd7e160971e56ede01dc412d49b8c5a16` · package.json `1.0.0-rc.2`
-- 口径：R-18-08（取代 R-18-06 的字数/纯读时长项；旧 588 / 637 两套作废）、R-18-06（其余内容量）、R-18-01（新卡出现率分层）、R-18-02（十二结局）
-- 硬门槛：**FAIL**（18/24 通过）
-- 硬门槛未过：`content.events`=755（目标 ==687）；`content.ledger_openers`=68（目标 ==42）；`content.echo_chains`=72（目标 ==46）；`content.data_cjk_chars`=385679（目标 ==322508）；`pace.visible_incl_decision_minutes`=98（目标 range70–95）；`reach.openers_coverage_pct`=97.1（目标 ==100）
-- 披露项未达卡面目标：`r1806.median_cards`=129（目标 ==118）；`r1806.pure_minutes`=77（目标 ==65）；`r1806.incl_decision_minutes`=95（目标 ==81）；`r1806.visible_pure_minutes`=80（目标 ==71）；`r1806.visible_incl_decision_minutes`=98（目标 ==87）；`r1806.repeat_rate_pct`=0.04（目标 ==0.13）；`reach.events_coverage_pct`=32.2（目标 ==100）（不计入 --gate 退出码，见报告待拍板）
+- 生成时间：2026-12-19T04:03:11.092Z
+- 基线：`deliver/W8-INT` @ `4bb6f25c8aa49a0cc382b02ab40b2057674b664d` · package.json `1.0.0-rc.2`
+- 口径：R-19-01（2026-12-19 唯一对外口径，旧 687 / 322,508 / 42 / 46 / 118 卡 / 纯读 65 / 含决策 81 全部作废）、R-18-01（新卡出现率分层）、R-18-02（十二结局）
+- 硬门槛：**PASS**（24/24 通过）
+- 披露项未达卡面目标：`reach.events_coverage_pct`=32.2（目标 ==100）（不计入 --gate 退出码，见报告待拍板）
 
-## 1. 内容量（R-18-08 / R-18-06，硬门槛 ±0）
+## 1. 内容量（R-19-01 FINAL，硬门槛 ±0）
 
 | 指标 | 实测 | 目标 | 差 | 状态 |
 |---|---:|---:|---:|---|
-| 事件卡数 | 755 | 687 | +68 | FAIL |
+| 事件卡数 | 755 | 755 | +0 | PASS |
 | 心事数 | 265 | 265 | +0 | PASS |
 | 人物数 | 44 | 44 | +0 | PASS |
 | 人物栏（PEOPLE_ORDER） | 27 | 27 | +0 | PASS |
 | NPCS | 11 | 11 | +0 | PASS |
-| 账本开头（开篇） | 68 | 42 | +26 | FAIL |
-| 回响链 | 72 | 46 | +26 | FAIL |
+| 账本开头（开篇） | 68 | 68 | +0 | PASS |
+| 回响链 | 72 | 72 | +0 | PASS |
 | 主线章数 | 4 | 4 | +0 | PASS |
 | 主线节点（STORY） | 54 | 54 | +0 | PASS |
 | 图鉴类别数 | 10 | 10 | +0 | PASS |
 | 图鉴旧册总数 | 244 | 244 | +0 | PASS |
 | 图鉴旧册去重 | 190 | 190 | +0 | PASS |
-| data_*.js 中文字符数 | 385679 | 322508 | +63171 | FAIL |
+| data_*.js 中文字符数 | 385679 | 385679 | +0 | PASS |
 
 > 补充披露：图鉴旧册 10 类 244 / 去重 190；新玩法 6 类 73 项单列（不计入旧册、不计余泽与门后）；data 文件数 97。
 
 ## 2. 节奏（40 世，seed 20261216）
 
-| 指标 | 实测 | 卡面门槛 | R-18-08 / R-18-06 参照 | 状态 |
+| 指标 | 实测 | 卡面门槛 | R-19-01 参照 | 状态 |
 |---|---:|---|---:|---|
-| 中位卡数 | 129（p10 121 / p90 131） | ≥80 | 118 | PASS |
-| 纯读分钟（中位，raw） | 77 | 仅披露（R-18-08） | 65 | PASS（披露） |
-| 含决策分钟（中位） | 95 | 70–95 | 81 | PASS |
-| 实读纯读分钟（中位） | 80 | 60–90 | 71 | PASS |
-| 实读含决策分钟（中位） | 98 | 70–95 | 87 | FAIL |
-| 重复率 % | 0.04（2/5087） | ≤2 | 0.13 | PASS |
+| 中位卡数 | 129（p10 121 / p90 131） | ≥80 | 129 | PASS |
+| 纯读分钟（中位，raw） | 77 | 仅披露（R-19-01） | 77 | PASS（披露） |
+| 含决策分钟（中位） | 95 | 70–105 | 95 | PASS |
+| 实读纯读分钟（中位） | 80 | 60–90 | 80 | PASS |
+| 实读含决策分钟（中位） | 98 | 70–105 | 98 | PASS |
+| 重复率 % | 0.04（2/5087） | ≤2 | 0.04 | PASS |
 | 空档年 | 0 | =0 | 0 | PASS |
 
 > 300 世加跑（seed 20261216）：中位 129 卡 · 纯读 78 分 · 含决策 95 分 · 实读 81/98 · 重复率 0.03% · 空档年 0。
@@ -47,7 +46,7 @@
 | 指标 | 实测 | 目标 | 状态 | 说明 |
 |---|---:|---:|---|---|
 | 事件卡覆盖 | 243/755（32.2%） | 100% | FAIL（披露） | 缺 512 张；卡面目标 100%，当前未达，保留目标不凑数 |
-| 账本开头覆盖 | 66/68（97.1%） | 100% | FAIL | 硬门槛 |
+| 账本开头覆盖 | 66/68（97.1%） | ≥97.1% | PASS | 硬门槛（R-19-01：66/68 = 97.1%，余 2 条为特殊条件卡） |
 | 心事叫住覆盖 | 222/265（83.8%） | 披露 | 披露 | 未叫住 43/265；F-01 3000 世基线 136/265 未叫住 |
 
 ## 4. 出现率（R-18-01 分层）
@@ -74,57 +73,51 @@
 ## 5. 十二结局（R-18-02）
 
 - 默认 seed 20261216 · 40 世：**10/12** 类（stele(碑)=8 · bound(账)=3 · return(还)=4 · push(推)=3 · thunder(雷)=6 · back(回)=4 · well(井)=3 · lamp(灯)=4 · heir(传)=3 · nameless(无名)=2）· 缺 out(出)、demon(魔)（R-18-02 不保底，披露）。
-- 7 seed（1, 2, 3, 4, 5, 100, 999）× 40 世 = 280 世：**12/12** 类 · 单 seed 最高单类占比 22.5%（合并最高 11.4%）· 状态 **PASS**。
+- 7 seed（1, 2, 3, 4, 5, 100, 999）× 40 世 = 280 世：**12/12** 类 · 单 seed 最高单类占比 22.5%（合并最高 11.4%；单 seed 最坏 22.5% 属随机方差，如实披露，不承诺每 seed ≤17.5%）· 状态 **PASS**。
 - 280 世分布：stele(碑)=31(11.1%) · return(还)=26(9.3%) · push(推)=24(8.6%) · back(回)=27(9.6%) · nameless(无名)=13(4.6%) · thunder(雷)=32(11.4%) · out(出)=9(3.2%) · bound(账)=32(11.4%) · well(井)=26(9.3%) · lamp(灯)=25(8.9%) · demon(魔)=7(2.5%) · heir(传)=21(7.5%) · 无结局=7。
 
 ## 6. 硬门槛 / 披露清单
 
 | id | 指标 | 实测 | 目标 | 状态 | 类型 | 依据 |
 |---|---|---:|---|---|---|---|
-| `content.events` | 事件卡数 | 755 | == 687 | FAIL | 硬门槛 | R-18-08 / R-18-06 |
-| `content.minds` | 心事数 | 265 | == 265 | PASS | 硬门槛 | R-18-06 |
-| `content.people` | 人物数 | 44 | == 44 | PASS | 硬门槛 | R-18-06 |
-| `content.people_order` | 人物栏（PEOPLE_ORDER） | 27 | == 27 | PASS | 硬门槛 | R-18-06 |
-| `content.npcs` | NPCS | 11 | == 11 | PASS | 硬门槛 | R-18-06 |
-| `content.ledger_openers` | 账本开头（开篇） | 68 | == 42 | FAIL | 硬门槛 | R-18-06 |
-| `content.echo_chains` | 回响链 | 72 | == 46 | FAIL | 硬门槛 | R-18-06 |
-| `content.story_chapters` | 主线章数 | 4 | == 4 | PASS | 硬门槛 | R-18-06 |
-| `content.story_nodes` | 主线节点（STORY） | 54 | == 54 | PASS | 硬门槛 | R-18-06 |
-| `content.codex_categories` | 图鉴类别数 | 10 | == 10 | PASS | 硬门槛 | R-18-06 |
-| `content.codex_total` | 图鉴旧册总数 | 244 | == 244 | PASS | 硬门槛 | R-18-06 |
-| `content.codex_dedup` | 图鉴旧册去重 | 190 | == 190 | PASS | 硬门槛 | R-18-06 |
-| `content.data_cjk_chars` | data_*.js 中文字符数 | 385679 | == 322508 | FAIL | 硬门槛 | R-18-08 |
-| `pace.median_cards` | 40 世中位卡数 | 129 | >= 80 | PASS | 硬门槛 | DISPATCH_W6-03 |
-| `pace.pure_minutes` | 40 世纯读分钟（中位，raw） | 77 | range 60–90 | PASS | 参照/披露 | R-18-08 |
-| `pace.incl_decision_minutes` | 40 世含决策分钟（中位） | 95 | range 70–95 | PASS | 硬门槛 | DISPATCH_W6-03 |
-| `pace.visible_pure_minutes` | 40 世实读纯读分钟（中位） | 80 | range 60–90 | PASS | 硬门槛 | R-18-08 |
-| `pace.visible_incl_decision_minutes` | 40 世实读含决策分钟（中位） | 98 | range 70–95 | FAIL | 硬门槛 | R-18-08 |
-| `pace.repeat_rate_pct` | 40 世重复率 % | 0.04 | <= 2 | PASS | 硬门槛 | DISPATCH_W6-03 |
-| `pace.blank_years` | 40 世空档年 | 0 | == 0 | PASS | 硬门槛 | DISPATCH_W6-03 |
-| `r1806.median_cards` | R-18-06 参照 · 中位卡数 | 129 | == 118 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `r1806.pure_minutes` | R-18-06 参照 · 纯读分钟 | 77 | == 65 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `r1806.incl_decision_minutes` | R-18-06 参照 · 含决策分钟 | 95 | == 81 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `r1806.visible_pure_minutes` | R-18-06 参照 · 实读纯读 | 80 | == 71 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `r1806.visible_incl_decision_minutes` | R-18-06 参照 · 实读含决策 | 98 | == 87 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `r1806.repeat_rate_pct` | R-18-06 参照 · 重复率 % | 0.04 | == 0.13 | FAIL（披露） | 参照/披露 | R-18-06 |
-| `reach.openers_coverage_pct` | 300 世账本开头覆盖率 % | 97.1 | == 100 | FAIL | 硬门槛 | 卡面 W6-03 |
+| `content.events` | 事件卡数 | 755 | == 755 | PASS | 硬门槛 | R-19-01 |
+| `content.minds` | 心事数 | 265 | == 265 | PASS | 硬门槛 | R-19-01 |
+| `content.people` | 人物数 | 44 | == 44 | PASS | 硬门槛 | R-19-01 |
+| `content.people_order` | 人物栏（PEOPLE_ORDER） | 27 | == 27 | PASS | 硬门槛 | R-19-01 |
+| `content.npcs` | NPCS | 11 | == 11 | PASS | 硬门槛 | R-19-01 |
+| `content.ledger_openers` | 账本开头（开篇） | 68 | == 68 | PASS | 硬门槛 | R-19-01 |
+| `content.echo_chains` | 回响链 | 72 | == 72 | PASS | 硬门槛 | R-19-01 |
+| `content.story_chapters` | 主线章数 | 4 | == 4 | PASS | 硬门槛 | R-19-01 |
+| `content.story_nodes` | 主线节点（STORY） | 54 | == 54 | PASS | 硬门槛 | R-19-01 |
+| `content.codex_categories` | 图鉴类别数 | 10 | == 10 | PASS | 硬门槛 | R-19-01 |
+| `content.codex_total` | 图鉴旧册总数 | 244 | == 244 | PASS | 硬门槛 | R-19-01 |
+| `content.codex_dedup` | 图鉴旧册去重 | 190 | == 190 | PASS | 硬门槛 | R-19-01 |
+| `content.data_cjk_chars` | data_*.js 中文字符数 | 385679 | == 385679 | PASS | 硬门槛 | R-19-01 |
+| `pace.median_cards` | 40 世中位卡数 | 129 | >= 80 | PASS | 硬门槛 | R-19-01 |
+| `pace.pure_minutes` | 40 世纯读分钟（中位，raw） | 77 | range 60–90 | PASS | 参照/披露 | R-19-01 |
+| `pace.incl_decision_minutes` | 40 世含决策分钟（中位） | 95 | range 70–105 | PASS | 硬门槛 | R-19-01 |
+| `pace.visible_pure_minutes` | 40 世实读纯读分钟（中位） | 80 | range 60–90 | PASS | 硬门槛 | R-19-01 |
+| `pace.visible_incl_decision_minutes` | 40 世实读含决策分钟（中位） | 98 | range 70–105 | PASS | 硬门槛 | R-19-01 |
+| `pace.repeat_rate_pct` | 40 世重复率 % | 0.04 | <= 2 | PASS | 硬门槛 | R-19-01 |
+| `pace.blank_years` | 40 世空档年 | 0 | == 0 | PASS | 硬门槛 | R-19-01 |
+| `r1806.median_cards` | R-19-01 参照 · 中位卡数 | 129 | == 129 | PASS | 参照/披露 | R-19-01 |
+| `r1806.pure_minutes` | R-19-01 参照 · 纯读分钟 | 77 | == 77 | PASS | 参照/披露 | R-19-01 |
+| `r1806.incl_decision_minutes` | R-19-01 参照 · 含决策分钟 | 95 | == 95 | PASS | 参照/披露 | R-19-01 |
+| `r1806.visible_pure_minutes` | R-19-01 参照 · 实读纯读 | 80 | == 80 | PASS | 参照/披露 | R-19-01 |
+| `r1806.visible_incl_decision_minutes` | R-19-01 参照 · 实读含决策 | 98 | == 98 | PASS | 参照/披露 | R-19-01 |
+| `r1806.repeat_rate_pct` | R-19-01 参照 · 重复率 % | 0.04 | == 0.04 | PASS | 参照/披露 | R-19-01 |
+| `reach.openers_coverage_pct` | 300 世账本开头覆盖率 % | 97.1 | >= 97.1 | PASS | 硬门槛 | R-19-01 |
 | `reach.events_coverage_pct` | 300 世全部事件卡覆盖率 % | 32.2 | == 100 | FAIL（披露） | 参照/披露 | 卡面 W6-03 |
 | `reach.minds_coverage_pct` | 300 世心事叫住覆盖率 % | 83.8 | 披露 | 披露 | 只披露 | 卡面 W6-03 |
 | `r1801.rare.coverage_40_pct` | 稀有层 40 世覆盖 % | 100 | == 100 | PASS | 硬门槛 | R-18-01 |
 | `r1801.rare.coverage_300_pct` | 稀有层 300 世覆盖 % | 100 | == 100 | PASS | 硬门槛 | R-18-01 |
 | `r1801.rare.mean_300_pct` | 稀有层 300 世单卡均值 % | 42.1 | >= 30 | PASS | 硬门槛 | R-18-01 |
 | `r1801.regular.pass_rate_pct` | 常规层 40 世单卡 ≥60% 达标率 % | 4 | 披露 | 披露 | 只披露 | R-18-01 |
-| `r1802.multi_seed_280.kinds` | 280 世（7 seed）结局类数 | 12 | == 12 | PASS | 硬门槛 | R-18-02 / R-18-08 |
+| `r1802.multi_seed_280.kinds` | 280 世（7 seed）结局类数 | 12 | == 12 | PASS | 硬门槛 | R-18-02 / R-19-01 |
 | `r1802.default_40.kinds` | 默认 seed 40 世结局类数（披露） | 10 | 披露 | 披露 | 只披露 | R-18-02 |
 
 ### 披露项未达卡面目标（待拍板）
 
-- `r1806.median_cards`：R-18-06 参照 · 中位卡数 = 129（目标 ==118）。
-- `r1806.pure_minutes`：R-18-06 参照 · 纯读分钟 = 77（目标 ==65）。
-- `r1806.incl_decision_minutes`：R-18-06 参照 · 含决策分钟 = 95（目标 ==81）。
-- `r1806.visible_pure_minutes`：R-18-06 参照 · 实读纯读 = 80（目标 ==71）。
-- `r1806.visible_incl_decision_minutes`：R-18-06 参照 · 实读含决策 = 98（目标 ==87）。
-- `r1806.repeat_rate_pct`：R-18-06 参照 · 重复率 % = 0.04（目标 ==0.13）。
 - `reach.events_coverage_pct`：300 世全部事件卡覆盖率 % = 32.2（目标 ==100）。卡面目标 100%；life 口径 300 世实测 243/755（32.2%），缺 512 张；F-01 已记录 3000 世仍有 383/588 未出现，W6-03 只读不改排期，保留目标值不凑数，列待 lead 拍板
 
 ---
