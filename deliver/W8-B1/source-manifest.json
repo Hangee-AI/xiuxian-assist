@@ -1,0 +1,271 @@
+{
+  "task": "W8-B1",
+  "baseline": "origin/main@5908541",
+  "asset_sources": [
+    {
+      "branch": "W7-B1",
+      "path": "public/assets/art/w7/keyart-title-16x9.jpg",
+      "bytes": 398345,
+      "sha256": "de94ae61e6c90332669e4cd34c7566b977268ee26668f491419a250102b12d0d",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B1",
+      "path": "public/assets/art/w7/keyart-title-9x16.jpg",
+      "bytes": 398075,
+      "sha256": "d0c31e217f44874385d075bfb9f68a6a2c5df808fb86bff11dd0653abf19fcc8",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/08-cg-e1-16x9.jpg",
+      "bytes": 395514,
+      "sha256": "ba4557ad010c88846d29fc6fee2fcc624d95bf575bbd0dd2d47cc9b0ad9c5241",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/11-cg-e19-16x9.jpg",
+      "bytes": 399051,
+      "sha256": "d917ef7fd67cfc684eba897bd3912247e35f4cfacb922ae7702639c3edd95a7f",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/12-cg-e24-16x9.jpg",
+      "bytes": 396712,
+      "sha256": "bc709aae6064f24a65df9a077098206370263ae950955bd422642d2171bbfecf",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/13-cg-e30-16x9.jpg",
+      "bytes": 396633,
+      "sha256": "841d1c19dda8308f59e12223199cf54a2ef153ead654cd64bf4d85c6e7f8926c",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/21-ui-codex-16x9.jpg",
+      "bytes": 363242,
+      "sha256": "48b1595a49e05549b6a4285f15e1c961413dca9427ea75b20384c5dd61264d10",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/25-yujian-gate-16x9.jpg",
+      "bytes": 389410,
+      "sha256": "9dc69b93d7beab7a2282878acca02a26431f9b1bef1a896c92528ed5076afe02",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-B8",
+      "path": "docs/packaging/W7-gallery/28-shijing-back-16x9.jpg",
+      "bytes": 387799,
+      "sha256": "f711c3a1d645123a673ecd988f3a6a3781ec4c37f48ab95d47ee7c6e31990c07",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-B2",
+      "path": "public/assets/cg/w7-e18.jpg",
+      "bytes": 157818,
+      "sha256": "0436dd27be970c96be0a1eecc9a51712d3b1e3c6db7efba63e8b9b3eb9f64816",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B2",
+      "path": "public/assets/cg/w7-e22.jpg",
+      "bytes": 156918,
+      "sha256": "8f00fd43ef4738f8c411dfad5bdb5bead8fdfc0cb98be27e43cf3653ba1502e7",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B3",
+      "path": "public/assets/npc/w7/aheng.png",
+      "bytes": 184001,
+      "sha256": "df7b96fcfbb4e10649be58ddded7b8df8b34a4a4f8ab96207438970b9cb87576",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B3",
+      "path": "public/assets/npc/w7/shen.png",
+      "bytes": 136495,
+      "sha256": "8ff2bb9c748b1fdd705e656b274107e3d92d11f4d6f94bb2ad67421a1e7a8f53",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s03-event-1920x1080.png",
+      "bytes": 1307011,
+      "sha256": "3a41948f98094e2b4aff7cad34759c764c1e8146eb94eccc15911d66e4ea002c",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s04-ledger-1920x1080.png",
+      "bytes": 1175434,
+      "sha256": "227c28fe98763ff176133d9e76565d32416d9bbb79c5634c60191883868587fe",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s05-echo-1920x1080.png",
+      "bytes": 1458419,
+      "sha256": "185d4c0efbe714209b4494f474b6225ac23ce0e3cae57fad0b2948193d6a61f9",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s06-fate-1920x1080.png",
+      "bytes": 1282550,
+      "sha256": "7c805d569e2a5e96111932c1a545eb7d135ca89571471b00d7d838dbabc6f68f",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s07-duel-1920x1080.png",
+      "bytes": 747646,
+      "sha256": "16839b3dc8c9f8cabb1036bffa4f238bf532d8baf3434bb5030915901157a17e",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s08-craft-1920x1080.png",
+      "bytes": 957652,
+      "sha256": "2cdcce20968df229b8383e26a00f05bca21ced7c5b63482e20525f9c1fef523a",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-F2",
+      "path": "docs/store/img/w7f2-s14-trib-1920x1080.png",
+      "bytes": 1245993,
+      "sha256": "5f8519cf943ecfd05f918ffdc782e1a008b06f1b7546a53038e9cba203f286a7",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-SS",
+      "path": "deliver/W8-B1/sources/p20-s18-endingchapter-v1.0.0-rc.1-1920x1080.png",
+      "bytes": 1197530,
+      "sha256": "43871a4e964759bcc021d3d95c75f19c9910d370647c2809efabc0571b5896b3",
+      "status": "CLEAR*"
+    },
+    {
+      "branch": "W7-B5",
+      "path": "deliver/W8-B1/sources/transition-yujian-1440-1.4s.mp4",
+      "bytes": 306480,
+      "sha256": "fa515281a664cca0bf23f2e0d3c53b84737e73279367f4093896c594c2d0e6ee",
+      "status": "代码 UI（自有）"
+    },
+    {
+      "branch": "W7-C1",
+      "path": "public/assets/voice/bgm/theme-title-01.ogg",
+      "bytes": 1010858,
+      "sha256": "43a31d4fd5869bd9e6c0c774b8645dac989cc20d760c6e9b5d7d8d7e8b46dc9a",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C2",
+      "path": "public/assets/voice/bgm/bgm-main-01.ogg",
+      "bytes": 1718545,
+      "sha256": "c7681c4171b8f2c15690037b55796dc9d46168e027c4aaa643b24155cce8dbde",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C2",
+      "path": "public/assets/voice/bgm/bgm-tribulation-01.ogg",
+      "bytes": 1846533,
+      "sha256": "f3992c18696c6b83439a85fb6028c1c32b8426e947772a7c7701141fb1e4faab",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-paper-page.ogg",
+      "bytes": 8564,
+      "sha256": "05c010ad14565e12c49f10f46ab149a46704f21d7dd8b0aebf3cfd57284b922c",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-card-flip.ogg",
+      "bytes": 7229,
+      "sha256": "f7421698c46e1237810edfb822fda3111555486ebd1f308e3dd4b51a93167a2a",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-seal-stamp.ogg",
+      "bytes": 6113,
+      "sha256": "3baa66e852e37b6048d5c5c42607671b02b6bc2a1b0e3864e439ac2fe251eae4",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-echo.ogg",
+      "bytes": 11678,
+      "sha256": "79e95eccf5ab9293942ebe74def72d07a4901478ec1c3cb98e092660e02aa397",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-sword-ring.ogg",
+      "bytes": 13136,
+      "sha256": "b1b27e4d16a19a8de3c147e8ea818b922ea67b2717794709ca3f9d1c9b9e57c9",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-alchemy-done.ogg",
+      "bytes": 11785,
+      "sha256": "83cdf7c7ea3aa335792daa3b2a9623fabe5f63cfe3f57aaaaf6d08f44aa999e1",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-thunder.ogg",
+      "bytes": 11998,
+      "sha256": "071d8ccd3b3e25ffd7a797175ba86d9a5df8b920fadaca6dda620e14d7dd5510",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-ending-bell.ogg",
+      "bytes": 12299,
+      "sha256": "7e7c5b26dd88b1c868c2e85703b27fd32e78e5638a5db1e2b4f08f5453f48876",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-yj-slash.ogg",
+      "bytes": 9031,
+      "sha256": "6e0c1b67d2ab0b0f507ef96c88454296f377ab3302c2282c05409f0b72c84203",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W7-C3",
+      "path": "public/assets/voice/sfx/sfx-codex-open.ogg",
+      "bytes": 10811,
+      "sha256": "9575cdfd23bfd4a68349e8d239931f1491632e0bd4349c3110351b31c58a6463",
+      "status": "CLEAR"
+    },
+    {
+      "branch": "W8-B1-derived",
+      "path": "deliver/W8-B1/sources/_comp-e18-aheng.jpg",
+      "bytes": 953795,
+      "sha256": "b1c5432d431c98d2f0076fc4c359ecc5b582a87e6be3379929e043ffc4b15cf0",
+      "status": "派生（W7-B2+B3）"
+    },
+    {
+      "branch": "W8-B1-derived",
+      "path": "deliver/W8-B1/sources/_comp-e22-shen.jpg",
+      "bytes": 1114319,
+      "sha256": "8b0205a2d034c925fee75290433f7cd2261c36f34a751d522bc2e78f0a222f4e",
+      "status": "派生（W7-B2+B3）"
+    }
+  ],
+  "notes": {
+    "clearance": "* 标 W7-B1/B2/B3/B5/B8 与 1.0-rc 实机截图：W7 新增 AI 辅助美术/截图按 R-19-03 为预生成 AI 内容，L-02 台账仍为 BLOCKED（待用户完成 Steamworks AI 披露与平台条款）；本片不宣称已清权，不含第三方音乐/视频。",
+    "audio": "C1 主题曲 + C2 场景 BGM + C3 音效均为项目原创程序化合成，L-02 clearance=CLEAR。",
+    "fonts": "Noto Serif CJK SC（SIL OFL 1.1，系统/仓库既有字体）。",
+    "third_party": "无第三方音乐、无第三方视频、无外部图片。"
+  }
+}
