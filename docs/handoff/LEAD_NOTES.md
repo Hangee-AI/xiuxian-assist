@@ -1,4 +1,13 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 1.0-rc.2 上线 + 第八轮派单「1.0.0 发售收口」（2026-12-19 11:55，lead）
+
+- **1.0-rc.2 已上线**：`https://xiuxian1-a10.pages.dev` 标题 `v1.0.0-rc.2`（`legal-config` 读 package.json 注入），`index-DaFHhXu4.js` / `index-B-9Cjs8w.css`；`/scenes.js` 与本地 dist 一致（sha1 `2485502b59`）；发布树 `2a80d3d..b0a83c9`；源 `assist`/`main` = `ed32e10d`（合入 integration@e2de4f80 非证据文件 + 证据/画廊/预告片 + 版本 1.0.0-rc.2 + W8 派单/R-19 裁决）；`release-check` 全部通过（endings 允许 8 webp + 8 jpg 源图并存；`publish.sh` 结局 CG 断言放宽到 ≥8 文件）。
+- **为什么团队没看到 W8**：W8 派单与 R-19 裁决直到 11:1x 才提交并推到远端；此前只在 lead 工作区，远端 main 停在 `60b7e3ab`（团队 fetch 到的是旧树，所以「没派过 W8 / 0/25」属实）。现 `ed32e10d` 已在远端，团队重新 fetch 即可看到 `DISPATCH_W8_1_0_RELEASE.md` 与 `RULINGS_2026-12-19.md`。
+- **R-19-01 最终口径（唯一）**：事件 **755** / 中文 **385,679**（约 38.6 万）/ 开篇 **68**（覆盖 97.1%）/ 回响链 **72** / 单世 **129 卡**·纯读 **77–80**（实读 80）·含决策 raw 95 / 实读 98 / 280 世 **12/12** 合并最高 **11.43%**（单 seed 最坏 22.5% 如实披露为随机方差，不承诺每个 seed ≤17.5%）；旧数字（687/322,508/42/46/113/66…）全部作废；`metrics-content` 阈值按 R-19-01 同步（W8-A4）。
+- **W8 派单**：`docs/handoff/DISPATCH_W8_1_0_RELEASE.md`（A 正式版构建 8 / B 宣发 7 / C 试玩 4 / D 合规 6 / E 发布日 4；批 1 立即可做；§5 可转发话术）。**ch1/ch2**：归并为一版，不重开重画。
+- **88 条 AI 美术 BLOCKED**：不阻塞 1.0-rc2 线上；1.0.0 上架前闭环（W8-D1/D2 出材料，用户做 Steamworks AI 回执与平台条款）；制作名单/README 如实写「AI 辅助美术（人工筛选/修整）+ 程序化音效 + 原创文本」，不写「全手绘」。
+- 待用户（R-19-06）：真人试玩 ≥5（用 W8-C 执行包）、Steamworks AI 回执+平台条款、主体/定价/语言/发售日、音乐授权确认、美术最终确认、上线后宣发。
+
 ## 1.0-rc 上线（v1.0.0-rc.1）+ 第七轮派单「眼前一亮」（2026-12-18 17:20，lead）
 
 - **1.0-rc 已上线**：`https://xiuxian1-a10.pages.dev` 标题 `v1.0.0-rc.1`，`index-zR0I_6LY.js` / `index-C8bpnKBU.css`；`/scenes.js` 1,740,337B（sha1 `d3b60f4370`）；`/shijing.js` 1,545,581B；`/yujian.js` 661,141B；发布树 `2a80d3d`（`efbdd46..2a80d3d`）；源 `assist`：`7d3f583a`（合入 LX-19..22 = W6 收口：W6-17 三 P0 修复、发布日套件、1.0-rc 包）→ `84c29150`（package.json 1.0.0-rc.1）→ `22609636`（回执）→ `1dc7b0d8`（LX-19..22 docs 回放）。

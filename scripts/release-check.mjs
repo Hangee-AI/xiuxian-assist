@@ -185,10 +185,12 @@ const endingsDir = 'dist/assets/endings';
 const endingsFiles = exists(endingsDir)
   ? fs.readdirSync(path.join(root, endingsDir)).filter((f) => fs.statSync(path.join(root, endingsDir, f)).isFile()).sort()
   : [];
+/* W7 起 webp 与 jpg 源图并存（8 webp + 8 jpg），缺 webp 才算缺，多出的 jpg 视为源图 */
+const ENDINGS_ALLOWED = [...ENDINGS_EXPECTED, ...ENDINGS_EXPECTED.map((f) => f.replace(/\.webp$/, '.jpg'))];
 const endingsMissing = ENDINGS_EXPECTED.filter((f) => !endingsFiles.includes(f));
-const endingsExtra = endingsFiles.filter((f) => !ENDINGS_EXPECTED.includes(f));
-check('dist/assets/endings 结局 CG 齐全（8 个文件）',
-  endingsFiles.length === 8 && endingsMissing.length === 0 && endingsExtra.length === 0,
+const endingsExtra = endingsFiles.filter((f) => !ENDINGS_ALLOWED.includes(f));
+check('dist/assets/endings 结局 CG 齐全（8 webp + jpg 源图）',
+  endingsMissing.length === 0 && endingsExtra.length === 0,
   endingsFiles.length
     ? `${endingsFiles.length} 个${endingsMissing.length ? `，缺：${endingsMissing.join(', ')}` : ''}${endingsExtra.length ? `，多：${endingsExtra.join(', ')}` : ''}`
     : 'dist/assets/endings 缺失');
@@ -202,8 +204,8 @@ check('publish.sh 第 5 步发布树白名单含 endings（dist 的 8 张结局 
 if (exists('dist-share/assets/endings')) {
   const shareEndings = fs.readdirSync(path.join(root, 'dist-share/assets/endings'));
   const missingShare = endingsFiles.filter((f) => !shareEndings.includes(f));
-  check('发布目录 endings 覆盖 dist 全部结局 CG（8 个文件）',
-    endingsFiles.length === 8 && missingShare.length === 0,
+  check('发布目录 endings 覆盖 dist 全部结局 CG（至少 8 个文件）',
+    endingsFiles.length >= 8 && missingShare.length === 0,
     missingShare.length ? `缺少：${missingShare.join(', ')}` : `${shareEndings.length} 个`);
 }
 const packSrc = read('scripts/pack.mjs');
