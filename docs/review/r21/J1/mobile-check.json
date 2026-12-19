@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "step": "load",
+      "loadMs": 6854,
+      "quality": "mid",
+      "scene": "back",
+      "points": 4
+    },
+    {
+      "step": "drag",
+      "yawBefore": 0.03,
+      "yawAfter": -0.22
+    },
+    {
+      "step": "switch-abyss",
+      "scene": "abyss"
+    },
+    {
+      "step": "card",
+      "title": "心渊 · 深潭"
+    },
+    {
+      "step": "journal",
+      "prog": "已观 0 / 20"
+    }
+  ],
+  "errors": [],
+  "http_errors": [],
+  "layout": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844
+  },
+  "mapHref": "./scenes.html?scene=map"
+}

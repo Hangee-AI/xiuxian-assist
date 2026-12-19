@@ -209,10 +209,11 @@ export function buildBack(ctx) {
   // 尘光
   addMotes(ctx, S, { count: 34, area: { x: [-9, 9], y: [0.5, 5.0], z: [-8, 9] }, color: 0xfff0cc, size: 0.07, opacity: 0.7, speed: 0.26, rise: 0.18, seed: 31, twinkle: 0.8, order: 21 });
 
+  foregroundMask(ctx, S, { x: 0.6, y: 0, zNear: 9.4, zFar: 12.2, xNear: 3.2, xFar: 5.2, seed: 11, color: 0x7f956a, count: 36, opacity: 0.18 });
   ctx.layout = {
-    spawn: [0.6, 15.0],
-    look: [0.0, 3.0, -7.0],
-    eye: 1.64,
+    spawn: [0.6, 16.0],
+    look: [0.0, 2.5, -7.0],
+    eye: 1.68,
     groundY: (x, z) => gy(z),
     clamp: (x, z, ox, oz) => {
       z = clamp(z, -5.0, 17.5);
@@ -419,10 +420,11 @@ export function buildAbyss(ctx) {
   addLightPoint(ctx, S, { id: 'sj_abyss_3', label: L['sj_abyss_3'], x: 4.3, y: 1.34, z: 7.2, phase: 2.8, color: '#d2e4e6' });
   addLightPoint(ctx, S, { id: 'sj_abyss_4', label: L['sj_abyss_4'], x: -2.6, y: 1.34, z: 8.4, phase: 3.9, color: '#ffe2b6' });
 
+  foregroundMask(ctx, S, { x: 0.5, y: 0, zNear: 8.4, zFar: 10.6, xNear: 2.8, xFar: 4.8, seed: 23, color: 0x6f8c74, count: 30, hMax: 0.92, opacity: 0.24 });
   ctx.layout = {
-    spawn: [0.5, 13.6],
-    look: [0.0, 5.0, -6.8],
-    eye: 1.66,
+    spawn: [0.5, 12.9],
+    look: [0.0, 2.7, -6.8],
+    eye: 1.68,
     groundY: () => 0,
     clamp: (x, z, ox, oz) => {
       z = clamp(z, 4.65, 14.0);
@@ -596,10 +598,11 @@ export function buildGrove(ctx) {
   addLightPoint(ctx, S, { id: 'sj_grove_3', label: L['sj_grove_3'], x: 3.5, y: 1.34, z: 2.3, phase: 2.7, color: '#e8dfc0' });
   addLightPoint(ctx, S, { id: 'sj_grove_4', label: L['sj_grove_4'], x: 1.35, y: 1.34, z: -2.9, phase: 3.8, color: '#ffe29a' });
 
+  foregroundMask(ctx, S, { x: 0.5, y: 0, zNear: 8.4, zFar: 10.6, xNear: 2.0, xFar: 4.6, seed: 37, color: 0x7e986e, count: 38, opacity: 0.26 });
   ctx.layout = {
-    spawn: [0.4, 12.2],
-    look: [0.15, 2.55, -3.4],
-    eye: 1.66,
+    spawn: [0.5, 11.6],
+    look: [0.1, 2.35, -3.4],
+    eye: 1.68,
     groundY: () => 0,
     clamp: (x, z) => [clamp(x, -7.6, 8.0), clamp(z, -8.2, 12.4)],
     colliders,
@@ -797,10 +800,11 @@ export function buildBurn(ctx) {
   addLightPoint(ctx, S, { id: 'sj_burn_3', label: L['sj_burn_3'], x: -3.9, y: 1.34, z: 3.7, phase: 2.8, color: '#ffc27a' });
   addLightPoint(ctx, S, { id: 'sj_burn_4', label: L['sj_burn_4'], x: 6.5, y: 1.34, z: 2.1, phase: 3.9, color: '#ffd49a' });
 
+  foregroundMask(ctx, S, { x: 0.4, y: 0, zNear: 7.8, zFar: 10.0, xNear: 2.4, xFar: 4.6, seed: 41, color: 0x8a8468, count: 30, hMax: 0.9, opacity: 0.24 });
   ctx.layout = {
-    spawn: [0.4, 10.4],
-    look: [1.1, 4.0, -5.6],
-    eye: 1.64,
+    spawn: [0.4, 10.8],
+    look: [1.1, 3.2, -5.6],
+    eye: 1.68,
     groundY: () => 0,
     clamp: (x, z) => [clamp(x, -8.2, 8.4), clamp(z, -1.6, 11.4)],
     colliders: [
@@ -984,14 +988,44 @@ export function buildDeep(ctx) {
   addLightPoint(ctx, S, { id: 'sj_deep_3', label: L['sj_deep_3'], x: -3.05, y: 1.34, z: -2.95, phase: 2.8, color: '#d2e6ec' });
   addLightPoint(ctx, S, { id: 'sj_deep_4', label: L['sj_deep_4'], x: -5.3, y: 1.34, z: -4.7, phase: 3.9, color: '#bfe6d4' });
 
+  foregroundMask(ctx, S, { x: 0.4, y: 0, zNear: 8.2, zFar: 10.4, xNear: 2.0, xFar: 4.8, seed: 53, color: 0x748c6c, count: 36, opacity: 0.24 });
   ctx.layout = {
-    spawn: [0.4, 10.8],
-    look: [0.0, 3.3, -6.0],
-    eye: 1.66,
+    spawn: [0.4, 11.6],
+    look: [0.0, 2.7, -6.0],
+    eye: 1.68,
     groundY: () => 0,
     clamp: (x, z) => [clamp(x, -8.0, 8.0), clamp(z, -7.6, 12.4)],
     colliders,
   };
+}
+
+/* R-21 J1：近景遮挡——把粗模边缘用蕨草/草叶与贴地薄雾压住（只放镜头两侧，不挡中景与标签）。 */
+function foregroundMask(ctx, S, o = {}) {
+  const b = getBase();
+  const {
+    x = 0, y = 0, zNear = 8, zFar = 11, xNear = 2.0, xFar = 4.6,
+    count = 34, seed = 1, color = 0x7e986e, hMin = 0.45, hMax = 1.05, opacity = 0.22,
+  } = o;
+  const rnd = makeRng(seed * 131 + 7);
+  const F = [];
+  for (let i = 0; i < count; i++) {
+    const side = rnd() < 0.5 ? -1 : 1;
+    const px = x + side * (xNear + rnd() * (xFar - xNear));
+    const pz = zNear + rnd() * (zFar - zNear);
+    const h = hMin + rnd() * (hMax - hMin);
+    const g = new THREE.PlaneGeometry(0.5 + rnd() * 0.65, h);
+    g.translate(0, h * 0.48, 0);
+    xform(g, [px, y, pz], [0.04, rnd() * 6.28, (rnd() - 0.5) * 0.26]);
+    F.push(g);
+  }
+  put(S, merge(F), std(ctx, 'fg_grass_' + seed, {
+    map: b.leaf, color, alphaTest: 0.34, side: THREE.DoubleSide, roughness: 1, metalness: 0,
+    emissive: 0x0a0f08, emissiveIntensity: 0.3,
+  }), { cast: false });
+  addMist(ctx, S, {
+    count: 5, x: [x - 5.5, x + 5.5], y: [y + 0.08, y + 0.75], z: [zNear - 1.5, zFar],
+    size: [4.5, 9], color: '#d6e0d8', opacity, seed: seed * 7 + 3, drift: [0.8, 0.2], order: 22,
+  });
 }
 
 /* ---------------- 共用小工具 ---------------- */

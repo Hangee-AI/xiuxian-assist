@@ -1,0 +1,118 @@
+{
+  "steps": [
+    {
+      "step": "scenes-map",
+      "t": 4.28,
+      "url": "http://127.0.0.1:5193/scenes.html?scene=map",
+      "title": "灵墟 · 仙途",
+      "shijing_btn": 1
+    },
+    {
+      "step": "enter-shijing",
+      "t": 21.09,
+      "url": "http://127.0.0.1:5193/shijing.html?from=scenes#back"
+    },
+    {
+      "step": "shijing-ready",
+      "t": 21.11,
+      "loadMs": 0,
+      "quality": "high",
+      "scene": "back",
+      "points": 4,
+      "guest": false,
+      "obs0": {
+        "got": 0,
+        "total": 20
+      }
+    },
+    {
+      "step": "scene-back",
+      "t": 28.31,
+      "scene": "back",
+      "on": 4,
+      "calls": 436
+    },
+    {
+      "step": "scene-abyss",
+      "t": 52.98,
+      "scene": "abyss",
+      "on": 4,
+      "calls": 236
+    },
+    {
+      "step": "scene-grove",
+      "t": 75.23,
+      "scene": "grove",
+      "on": 4,
+      "calls": 272
+    },
+    {
+      "step": "scene-burn",
+      "t": 101.9,
+      "scene": "burn",
+      "on": 4,
+      "calls": 430
+    },
+    {
+      "step": "scene-deep",
+      "t": 127.33,
+      "scene": "deep",
+      "on": 4,
+      "calls": 307
+    },
+    {
+      "step": "observe-sj_back_1",
+      "t": 152.27,
+      "card": {
+        "title": "三界门径 · 三道门",
+        "note": "入账道行 +2 · 药 +1　已记入命簿。"
+      },
+      "obsBefore": {
+        "got": 0,
+        "total": 20
+      },
+      "obsAfter": {
+        "got": 1,
+        "total": 20
+      },
+      "meritBefore": 128,
+      "meritAfter": 130
+    },
+    {
+      "step": "journal",
+      "t": 167.9,
+      "rows": 5,
+      "prog": "已观 1 / 20"
+    },
+    {
+      "step": "back-to-map",
+      "t": 197.98,
+      "url": "http://127.0.0.1:5193/scenes.html?scene=map",
+      "title": "灵墟 · 仙途"
+    },
+    {
+      "step": "reload-shijing",
+      "t": 208.38,
+      "obs": {
+        "got": 1,
+        "total": 20
+      },
+      "merit": 130,
+      "year": 76
+    }
+  ],
+  "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed": [],
+  "http_errors": [
+    "404 http://127.0.0.1:5193/assets/npc/w7/aheng-jing.webp",
+    "404 http://127.0.0.1:5193/abyss.html",
+    "404 http://127.0.0.1:5193/petal2d.html",
+    "404 http://127.0.0.1:5193/assets/npc/w7/aheng-jing.webp"
+  ],
+  "video_raw": "/workspace/shots/j1-video/page@8502e0fca183ee0d4066cd84955b85fe.webm"
+}
