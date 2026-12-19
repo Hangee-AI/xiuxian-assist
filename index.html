@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- W7-B5 触碰标注：标题页离页过场改走 src/w7b5.js（到站主视觉 + 墨迹题字，0.76s/轻量 0.32s/减少动效 0ms，可跳过）；未改路由与存档 key。 -->
 <!-- W7-B8F 标注段（碰热文件）：标题页首帧主视觉由 H-03 keyart-v3-a 换为 B1 keyart-title-16x9（只换引用，未改三帧时序/路由/存档 key）。 -->
+<!-- W8-B5 标注段（碰热文件）：仅新增标题页「1.0 正式版」公告条（可关、不挡操作、不新增教程/不改首卡流程）；
+     公告条 + 更新说明为纯静态 DOM/样式/脚本，制作名单入口复用既有 #menu-credits；回滚：删 .title-notice/.title-notes 段与脚本。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -60,6 +62,38 @@
       .title-hint .th-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; border: 0;
         background: none; color: rgba(217, 211, 198, .42); font-size: 16px; line-height: 1; cursor: pointer; }
       .title-hint .th-close:hover { color: var(--gold-hi); }
+      /* W8-B5：标题页「1.0 正式版」公告条（可关、不挡操作；不新增教程） */
+      .title-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+        width: min(470px, 100%); margin-top: 12px; padding: 6px 8px 6px 12px;
+        border: 1px solid rgba(232, 201, 138, .22); border-left: 2px solid rgba(232, 201, 138, .55);
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(232, 201, 138, .08), rgba(6, 9, 14, .26) 88%); }
+      .title-notice[hidden] { display: none; }
+      .title-notice .tn-tag { font-family: var(--serif); font-size: 11px; letter-spacing: .16em; color: #f2dfb2; }
+      .title-notice .tn-text { flex: 1 1 auto; min-width: 0; font-size: 10.5px; letter-spacing: .1em;
+        color: rgba(232, 222, 202, .66); }
+      .title-notice .tn-link, .title-notice .tn-close { border: 0; background: none; cursor: pointer;
+        font-family: var(--serif); color: rgba(232, 201, 138, .78); padding: 4px 2px; min-height: 32px; }
+      .title-notice .tn-link { font-size: 11px; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 3px; }
+      .title-notice .tn-close { min-width: 32px; font-size: 16px; line-height: 1; color: rgba(217, 211, 198, .5); }
+      .title-notice .tn-link:hover, .title-notice .tn-close:hover { color: #f6e6c0; }
+      .title-notes { width: min(470px, 100%); margin-top: 8px; padding: 10px 12px;
+        border: 1px solid rgba(232, 201, 138, .2); background: rgba(6, 9, 14, .72);
+        font-size: 11.5px; line-height: 1.8; color: rgba(233, 220, 194, .82); box-sizing: border-box; }
+      .title-notes[hidden] { display: none; }
+      .title-notes b { display: block; margin-bottom: 4px; font-family: var(--serif); font-weight: 400;
+        font-size: 12.5px; letter-spacing: .14em; color: #f2dfb2; }
+      .title-notes ul { margin: 0 0 8px; padding-left: 16px; }
+      .title-notes .tn-actions { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+      .title-notes .tn-actions .btn { min-height: 36px; padding: 4px 12px; font-size: 11px; }
+      @media (max-width: 700px) {
+        .title-notice { width: 100%; padding: 5px 6px 5px 10px; }
+        .title-notice .tn-text { flex-basis: 100%; order: 3; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        .title-notice { margin-top: 6px; padding-top: 3px; padding-bottom: 3px; }
+        .title-notice .tn-link, .title-notice .tn-close { min-height: 28px; }
+      }
       /* 说明 → 附录：云游 · 御剑与剑狱并排，和既有按钮同款 */
       .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
       .about-links .btn { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center;
@@ -455,6 +489,26 @@
           </nav>
           <p class="title-quick">新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上</p>
 
+          <div class="title-notice" id="title-notice" role="note" aria-label="1.0 正式版公告">
+            <span class="tn-tag">1.0 正式版</span>
+            <span class="tn-text">新结局 / CG / 音乐</span>
+            <button class="tn-link" id="notice-credits" type="button">制作名单</button>
+            <button class="tn-link" id="notice-notes" type="button" aria-expanded="false" aria-controls="title-notes">更新说明</button>
+            <button class="tn-close" id="notice-close" type="button" aria-label="关闭 1.0 正式版公告">×</button>
+          </div>
+          <div class="title-notes" id="title-notes" hidden role="region" aria-label="1.0 更新说明">
+            <b>《灵墟》1.0 正式版 · 更新说明</b>
+            <ul>
+              <li>十二结局全收录（280 世 12/12）与结局 CG、终章页。</li>
+              <li>755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44；单世约 129 卡。</li>
+              <li>主题曲《入墟》、场景配乐与程序化音效；图鉴 / 成就 / 后山五景 / 云游 · 御剑 / 风回原 / 剑狱。</li>
+            </ul>
+            <div class="tn-actions">
+              <button class="btn ghost" id="notes-credits" type="button">制作名单</button>
+              <button class="btn ghost" id="notes-close" type="button">收起</button>
+            </div>
+          </div>
+
           <div class="title-secondary" role="group" aria-label="更多入口">
             <button type="button" id="menu-yujian">云游</button>
             <button type="button" id="menu-shijing">后山秘境</button>
@@ -554,6 +608,37 @@
           frag.appendChild(leaf);
         }
         layer.appendChild(frag);
+      })();
+    </script>
+    <script>
+      /* W8-B5：标题页 1.0 正式版公告条（可关、不挡操作；只记一个界面开关，不碰存档 key） */
+      (function () {
+        var KEY = 'lingxu.notice.v1_0_0';
+        var bar = document.getElementById('title-notice');
+        var notes = document.getElementById('title-notes');
+        if (!bar) return;
+        try { if (localStorage.getItem(KEY) === 'hidden') bar.hidden = true; } catch (e) {}
+        document.getElementById('notice-close')?.addEventListener('click', function () {
+          bar.hidden = true;
+          if (notes) notes.hidden = true;
+          var n = document.getElementById('notice-notes');
+          if (n) n.setAttribute('aria-expanded', 'false');
+          try { localStorage.setItem(KEY, 'hidden'); } catch (e) {}
+        });
+        function toggleNotes(on) {
+          if (!notes) return;
+          var want = on === undefined ? notes.hidden : on;
+          notes.hidden = !want;
+          document.getElementById('notice-notes')?.setAttribute('aria-expanded', String(!!want));
+        }
+        document.getElementById('notice-notes')?.addEventListener('click', function () { toggleNotes(); });
+        document.getElementById('notes-close')?.addEventListener('click', function () { toggleNotes(false); });
+        function openCredits() {
+          var b = document.getElementById('menu-credits');
+          if (b) b.click();
+        }
+        document.getElementById('notice-credits')?.addEventListener('click', openCredits);
+        document.getElementById('notes-credits')?.addEventListener('click', openCredits);
       })();
     </script>
     <script type="module" src="/src/main.js"></script>
