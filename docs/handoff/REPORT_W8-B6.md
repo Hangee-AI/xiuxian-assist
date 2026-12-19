@@ -5,7 +5,7 @@
 - 分支：`deliver/W8-B6`
 - 基线：`origin/main@5908541`（`59085412ee594f1f2d7f6980fa23aa772ee6d027`）
 - 内容 commit：`a3e4e7cddf9d2de66abb8e7bc34449121819256c`（`docs(W8-B6): 成就映射终稿（60 条实测核对）+ 云存档一页说明`）
-- 本报告 commit：见文末「提交与推送」。
+- 本报告 commit：（回填推送回执后另有小提交，见文末）。
 - 依据：`docs/handoff/DISPATCH_W8_1_0_RELEASE.md` W8-B6；`docs/handoff/RULINGS_2026-12-19.md` R-19-01 / R-19-03 / R-19-06
 - 边界：只改 `docs/packaging/K-26-achievements.md`、新增 `docs/packaging/K-26-cloud-save.md` 与本报告；未碰热文件与源码；未新增依赖；未推 main / integration；未 force。
 
