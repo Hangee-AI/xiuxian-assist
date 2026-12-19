@@ -1,0 +1,33 @@
+{
+  "task": "W8-B2",
+  "title": "Steam 胶囊交付（616×353 / 460×215 / 1920×620）",
+  "baseline": "origin/deliver/W8-D6@2b67c94（origin/main@5908541 + W8-D6）",
+  "method": "从 lingxu/integration 的 W7-F2 胶囊派生图按 P-27 §4 展示尺寸 50% 用 Pillow LANCZOS 等比缩放；未新增外部素材",
+  "items": [
+    {
+      "file": "capsule_main_616x353.png",
+      "dimensions": "616×353",
+      "bytes": 448230,
+      "sha256": "391c561afef54ca38867a2c7304d3b9f5e651141fa5242209940b1b6e5b5ae20",
+      "source": "W7-F2 capsule_main_1232x706（源图 1232×706）",
+      "clearance": "BLOCKED（底图来自 W7-B1 主视觉，平台生图模型/条款未归档；见 L-02 w7_b1 12 条 BLOCKED）"
+    },
+    {
+      "file": "capsule_header_460x215.png",
+      "dimensions": "460×215",
+      "bytes": 205658,
+      "sha256": "eeb0a60629a2cf594335f4bcb26f53badaf6f0a42330f28c4ea5a0b00df122d6",
+      "source": "W7-F2 capsule_header_920x430（源图 920×430）",
+      "clearance": "BLOCKED（底图来自 W7-B1 主视觉，平台生图模型/条款未归档；见 L-02 w7_b1 12 条 BLOCKED）"
+    },
+    {
+      "file": "capsule_hero_1920x620.png",
+      "dimensions": "1920×620",
+      "bytes": 2395310,
+      "sha256": "aabb6361e6c5927b2d5011ee185b0f57b2cee68aed1322f427f30b330acd09cb",
+      "source": "W7-F2 hero_library_3840x1240（源图 3840×1240，无文字）",
+      "clearance": "BLOCKED（底图来自 W7-B1 主视觉，平台生图模型/条款未归档；见 L-02 w7_b1 12 条 BLOCKED）"
+    }
+  ],
+  "note": "按 P-27/CAPSULE-ASSETS-SPEC：C-01 Main 1232×706→616×353；C-03 Header 920×430→460×215；C-05 Hero 3840×1240→1920×620（无文字）。成品底图尚未清权（BLOCKED），正式上架前按 W8-D1/D2 处置。"
+}
