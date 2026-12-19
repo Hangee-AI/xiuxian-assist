@@ -1,0 +1,94 @@
+{
+  "load_wall_s": 17.9,
+  "paints": [
+    {
+      "name": "first-paint",
+      "t": 9628
+    },
+    {
+      "name": "first-contentful-paint",
+      "t": 9628
+    }
+  ],
+  "layout": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844
+  },
+  "touch_on_start": [
+    {
+      "t": "boost",
+      "vis": false
+    },
+    {
+      "t": "brake",
+      "vis": false
+    },
+    {
+      "t": "camera",
+      "vis": false
+    },
+    {
+      "t": "journal",
+      "vis": false
+    },
+    {
+      "t": "pause",
+      "vis": false
+    }
+  ],
+  "touch_on_fly": [
+    {
+      "t": "boost",
+      "x": 292,
+      "y": 650,
+      "w": 76,
+      "h": 76,
+      "vis": true
+    },
+    {
+      "t": "brake",
+      "x": 216,
+      "y": 740,
+      "w": 62,
+      "h": 62,
+      "vis": true
+    },
+    {
+      "t": "camera",
+      "x": 310,
+      "y": 574,
+      "w": 56,
+      "h": 56,
+      "vis": true
+    },
+    {
+      "t": "journal",
+      "x": 22,
+      "y": 606,
+      "w": 56,
+      "h": 56,
+      "vis": true
+    },
+    {
+      "t": "pause",
+      "x": 312,
+      "y": 82,
+      "w": 56,
+      "h": 56,
+      "vis": true
+    }
+  ],
+  "drag": {
+    "yawBefore": -0.7,
+    "yawAfter": -0.757
+  },
+  "boost_fired": {
+    "on": true,
+    "state": "fly"
+  },
+  "end_visible": true,
+  "errors": [],
+  "bad": []
+}

@@ -3,6 +3,18 @@
 <!-- W7-J00 触碰标注：新增三机位模式（山门/剑冢/后山）——机位条/色调叠加层/顶栏「机位」入口；不改路由与存档 key。 -->
 <html lang="zh-CN">
 <head>
+<script>
+  /* R-21 J2：云游主入口回退到风回原 3D（petal3d.html）；yujian.html 仅留档（?raw=1 可直接查看旧 J-00 工程）。 */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('raw') === '1') return;
+      var pass = new URLSearchParams(location.search);
+      if (!pass.get('from')) pass.set('from', 'legacy');
+      location.replace('./petal3d.html?' + pass.toString());
+    } catch (e) { location.replace('./petal3d.html'); }
+  })();
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#080c12" />

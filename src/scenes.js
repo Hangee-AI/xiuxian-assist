@@ -6294,7 +6294,7 @@ function panelRealm() {
     <div class="realm-links">
       <button class="realm-link risk-link" id="realm-check">秘境探路 · ${realmRiskLine}（耗 1 年）</button>
       <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
-      <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻（带回奖励）</button>
+      <button class="realm-link" id="realm-yujian">御剑云游 · 风回原（带回奖励）</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
       <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
@@ -6306,12 +6306,12 @@ function panelRealm() {
     <div class="panel-text" style="opacity:.5;font-size:12px">${yjLine}</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">每周最多带回灵石 ${WEEKLY_CAP.lingshi} · 悟 ${WEEKLY_CAP.wu}；本周已带回 灵石 ${aw.earnedLingshi} · 悟 ${aw.earnedWu}。</div>
     ${dungeonReady === false && petalReady === false ? '' : `<details class="bio-fold realm-appendix" id="realm-appendix">
-      <summary><b>附录</b><span>剑狱残卷 · 风回原 2D（不在主线）</span><i>展开</i></summary>
+      <summary><b>附录</b><span>剑狱残卷 · 风回原 3D（不在主线）</span><i>展开</i></summary>
       <div class="ap-body">
-        <div class="panel-text" style="opacity:.56;font-size:12px">两个独立实验小游戏，不进主线流程：风回原 2D 已冻结；剑狱为独立附录，一趟一年、回山落账。</div>
+        <div class="panel-text" style="opacity:.56;font-size:12px">两个独立实验小游戏，不进主线流程：风回原 3D 走周上限挂账；剑狱为独立附录，一趟一年、回山落账。</div>
         <div class="realm-links">
           <button class="realm-link" id="realm-dungeon"${dungeonReady === false ? ' hidden' : ''}>剑狱残卷 · 独立附录</button>
-          <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>风回原 2D · 冻结实验</button>
+          <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>风回原 3D · 御风</button>
         </div>
         <div class="panel-text" style="opacity:.46;font-size:12px">${gateLine2}</div>
         <div class="panel-text" style="opacity:.42;font-size:12px">风回原：不耗寿元，只为松一口气。本周已带回 灵石 ${pw.earned.lingshi}/${pw.cap.lingshi} · 悟 ${pw.earned.wu}/${pw.cap.wu} · 见闻 ${pe.found}/${pe.total}${
@@ -6417,7 +6417,8 @@ function openYujian(from = 'scenes') {
     sessionStorage.setItem('lingxu.yujian.from', from);
     sessionStorage.setItem('lingxu.yujian.return', location.pathname + location.search + location.hash);
   } catch { /* 隐私模式忽略 */ }
-  const href = `./yujian.html?from=${encodeURIComponent(from)}`;
+  /* R-21 J2：旧入口 yujian.html?from=${encodeURIComponent(from)} 已撤（文件留档，?raw=1 可看）；主入口回退 petal3d.html。 */
+  const href = `./petal3d.html?from=${encodeURIComponent(from)}`;
   if (EMBED) {
     try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
     return;
@@ -6625,7 +6626,7 @@ function openPetal() {
   const wrap = document.createElement('div');
   wrap.id = 'petal-embed';
   wrap.innerHTML = `
-    <iframe src="./petal2d.html?from=lingxu2d&embed=1" title="风回原" allow="fullscreen; autoplay"></iframe>
+    <iframe src="./petal3d.html?from=lingxu2d&embed=1" title="风回原" allow="fullscreen; autoplay"></iframe>
     <button id="petal-embed-close" type="button">归 · 风回原</button>`;
   document.body.appendChild(wrap);
   petalFrame = wrap;
@@ -9957,7 +9958,12 @@ renderScene(SCENES[startId] ? startId : 'gate', !!qsPanelEarly);
   if (inkBack) setTimeout(() => inkTransition(inkBack), 0);
 }
 /* J-01：从云游落地回来（或从后山转回）时，把待领见闻与奖励结进这一世。 */
-setTimeout(() => { claimYujianReturnOnBoot(); }, 0);
+setTimeout(() => {
+  claimYujianReturnOnBoot();
+  // R-21-J2：风回原（petal3d）挂账回主游戏时只领一次（pending 清零），统一走 petal 周上限。
+  const petalGot = claimPetalReward(state);
+  if (petalGot) { save(); syncHud(); }
+}, 0);
 if (bootCard) {
   const found = [...(life.EVENTS || []), ...(life.STORY || [])].find((e) => e && e.id === bootCard);
   if (found) setTimeout(() => showEventCard(found), 520);
@@ -10549,7 +10555,7 @@ afterFirstPaint(() => {
     dungeonReady = ok;
     syncRealmAppendix();
   });
-  probeHtmlHead('./petal2d.html', /风回原<\/title>/).then((ok) => {
+  probeHtmlHead('./petal3d.html', /风回原<\/title>/).then((ok) => {
     petalReady = ok;
     syncRealmAppendix();
   });

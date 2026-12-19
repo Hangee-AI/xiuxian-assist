@@ -1,0 +1,77 @@
+
+== Ⅰ 三机位定义与镜头参数 ==
+PASS 三机位 id 顺序 · got=["gate","sword","backhill"]
+PASS 三机位中文标题 · got=["山门 · 云阶","剑冢 · 万剑","后山 · 三界门"]
+PASS gate 有专属机位说明
+PASS gate 有相机位/目标/fov · fov=48
+PASS gate 有 390 竖屏机位 · fov=60
+PASS gate 相机在场景边界内
+PASS gate 镜头目标与机位不同
+PASS sword 有专属机位说明
+PASS sword 有相机位/目标/fov · fov=55
+PASS sword 有 390 竖屏机位 · fov=60
+PASS sword 相机在场景边界内
+PASS sword 镜头目标与机位不同
+PASS backhill 有专属机位说明
+PASS backhill 有相机位/目标/fov · fov=52
+PASS backhill 有 390 竖屏机位 · fov=77
+PASS backhill 相机在场景边界内
+PASS backhill 镜头目标与机位不同
+PASS 三机位镜头互不重复
+PASS 三机位构图焦段有区分（48 / 55 / 52） · 48/55/52
+
+== Ⅱ 逐机位光照 / 雾 / 粒子 / 色调 ==
+PASS gate 有曝光/雾/色调
+PASS gate 有日光/半球光
+PASS gate 有天空配色
+PASS gate 有专属雾层
+PASS gate 有专属粒子
+PASS gate 有灯位焦点（阴影跟随机位）
+PASS sword 有曝光/雾/色调
+PASS sword 有日光/半球光
+PASS sword 有天空配色
+PASS sword 有专属雾层
+PASS sword 有专属粒子
+PASS sword 有灯位焦点（阴影跟随机位）
+PASS backhill 有曝光/雾/色调
+PASS backhill 有日光/半球光
+PASS backhill 有天空配色
+PASS backhill 有专属雾层
+PASS backhill 有专属粒子
+PASS backhill 有灯位焦点（阴影跟随机位）
+PASS 三机位雾浓度各不同（山门薄/剑冢中/后山厚） · 0.0044 < 0.0062 < 0.0072
+PASS 三机位曝光基准不同 · 1.16/1.06/1.08
+PASS 后山整体最暗（曝光/雾色）
+
+== Ⅲ 入口接线与调试口 ==
+PASS 顶栏有「机位 P」按钮
+PASS 机位 UI 与三机位按钮存在
+PASS 提示栏含 P 机位
+PASS main.js 引入三机位模块
+PASS 支持 ?shot=gate|sword|backhill 与 ?ui=0
+PASS P 键/方向键/退出键接线
+PASS 进入机位清空移动输入/拖拽
+PASS 调试 API 暴露 shots/shot/shotExit
+PASS 三机位不改画质/主循环结构（仅 shotMode 分支）
+
+== Ⅳ 与既有操控 / 落点 / 回山不冲突 ==
+PASS 云游落地回主游戏保留
+PASS 云游落地进后山保留
+PASS 落地 CG 开始会先退出机位
+PASS 重置/传送/技能会先退出机位
+PASS 机位中输入任意移动键交还操控
+PASS 回舆图/回标题路由未改
+PASS 只写云游存档 key（未改主存档）
+PASS 未改落点/见闻/技能常量
+PASS 机位模式不改移动/技能主循环（只在 frame 分支）
+
+== Ⅴ 热点文件标注与边界 ==
+PASS main.js 顶部 W7-J00 标注
+FAIL yujian.html 顶部 W7-J00 标注
+PASS shots.js 顶部 W7-J00 标注
+PASS 未新增路由/未改 service worker
+PASS 三机位数据可从 getShot 查询
+PASS shots.js 不改存档/不写 localStorage
+
+W7-J00 三机位：PASS 63 · FAIL 1
+FAILS: yujian.html 顶部 W7-J00 标注
