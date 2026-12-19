@@ -35,7 +35,10 @@ PASS dist/assets/endings 结局 CG 齐全（8 webp + jpg 源图） · 8 个
 PASS publish.sh dist-share 白名单含 endings
 PASS publish.sh 第 5 步发布树白名单含 endings（dist 的 8 张结局 CG 必须被拷贝）
 PASS pack.mjs 打包目录包含 endings
-PASS pack.mjs 与 publish.sh 禁止音频清单一致（11 个） · 11 个路径一致
+PASS pack.mjs 与 publish.sh 禁止音频清单一致（9 个，intro 旁白已放行） · 9 个路径一致；intro-a-full.mp3 / intro-b-full.mp3 不在禁音名单
+PASS public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE） · 8 个文件 / 2086474 B
+PASS publish.sh 同步全部标题字体与 OFL 许可到 dist-share 与发布树 · R21_FONT_FILES 覆盖 4 woff2 + 4 LICENSE
+PASS 发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积） · dist-share 未生成（发布阶段显式同步）
 PASS 构建含 命簿总览
 PASS 构建含 命簿记忆点
 PASS 构建含 命簿多账显示

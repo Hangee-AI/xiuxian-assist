@@ -34,8 +34,9 @@ def main():
     publish = (ROOT / "scripts" / "publish.sh").read_text(encoding="utf-8")
     forbidden = parse_var(publish, "R21_FORBIDDEN_AUDIO")
     required = parse_var(publish, "R21_REQUIRED_AUDIO")
-    if not forbidden or not required:
-        raise SystemExit("R21_FORBIDDEN_AUDIO / R21_REQUIRED_AUDIO not found in publish.sh")
+    font_files = parse_var(publish, "R21_FONT_FILES")
+    if not forbidden or not required or not font_files:
+        raise SystemExit("R21_FORBIDDEN_AUDIO / R21_REQUIRED_AUDIO / R21_FONT_FILES not found in publish.sh")
 
     dist = ROOT / "dist"
     tmp = Path(tempfile.mkdtemp(prefix="r21-h4-share-"))
@@ -88,6 +89,9 @@ def main():
         # 5) 回补 required（旧 8 首 + intro + intro-a/b.mp4）
         for rel in required:
             copy_file(ROOT / "public" / rel, tmp / rel, [])
+        # 6) 字体同步（R21_FONT_FILES：4 woff2 + 4 LICENSE）
+        for f in font_files:
+            copy_file(ROOT / "public" / "assets" / "fonts" / f, tmp / "assets" / "fonts" / f, [])
 
         all_files = sorted(p for p in tmp.rglob("*") if p.is_file())
         rels = [p.relative_to(tmp).as_posix() for p in all_files]
@@ -95,6 +99,8 @@ def main():
         sfx = [r for r in rels if re.search(r"(^|/)sfx-[^/]+$", r)]
         missing_req = [r for r in required if r not in rels]
         audio_video = [p for p in all_files if "/assets/voice/" in str(p) or "/assets/video/" in str(p)]
+        font_paths = [p for p in all_files if "/assets/fonts/" in str(p)]
+        font_missing = [f for f in font_files if f"assets/fonts/{f}" not in rels]
         result = {
             "task": "R-21 H4",
             "mode": "publish.sh step-3 manifest dry-run (dist-share simulation; no push)",
@@ -113,7 +119,12 @@ def main():
             "required_missing": missing_req,
             "bgm_mp3": sorted(r for r in rels if r.startswith("assets/voice/bgm/")),
             "intro_files": sorted(r for r in rels if "intro-" in r),
-            "ok": len(oggs) == 0 and len(sfx) == 0 and not missing_req,
+            "font_file_count": len(font_paths),
+            "font_bytes": sum(p.stat().st_size for p in font_paths),
+            "font_files": sorted(p.name for p in font_paths),
+            "font_missing": font_missing,
+            "ok": len(oggs) == 0 and len(sfx) == 0 and not missing_req
+                  and len(font_paths) == len(font_files) and not font_missing,
         }
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -129,6 +140,8 @@ def main():
         f"required_missing={result['required_missing']}",
         f"bgm_mp3={result['bgm_mp3']}",
         f"intro_files={result['intro_files']}",
+        f"font_file_count={result['font_file_count']} font_bytes={result['font_bytes']} font_files={result['font_files']}",
+        f"font_missing={result['font_missing']}",
         f"ok={result['ok']}",
     ]
     (OUT / "manifest-check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

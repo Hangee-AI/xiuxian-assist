@@ -15,7 +15,7 @@
 | `src/title-theme.js` | W7-C1 标题主题曲停用：删掉全部 `.ogg` 解码/播放逻辑，改为薄适配层，`startTitleTheme()` 直接 `bgm.start({ scene: 'title' })` 播旧日常曲；`TITLE_THEME_URL=''`；保留导出仅为兼容 `src/main.js` 的既有 import（本轮按文件边界不改 `main.js`）。 |
 | `src/audio.js` | `FILE_SFX` 从 18 项缩到仅 `chest: './assets/voice/sfx/chest_open.mp3'`；24 条 `sfx-*.ogg` 全部摘除，关键音效（click/card_in/page/archive/brush_write/seal/ledger_settle/echo/break_ok/break_fail/trib_thunder/sword_ring/ending_bell/talk_tick/alchemy_done/bad/codex_open 等）走既有 `SOUND` WebAudio 合成配方。 |
 | `src/yujian/fx.js` | 云游 `SFX_FILES` 清空（原 8 条 `sfx-yj-*.ogg` 下线），`skill/breakObj/pickup/insight` 走原有合成方法。 |
-| `scripts/publish.sh` | 新增 `R21_FORBIDDEN_AUDIO`（W7 5 首 `.ogg` + `sfx-*.ogg` + `tiyuan-01.mp3`）与 `R21_REQUIRED_AUDIO`（旧 8 首 mp3、`intro-a/b-full.mp3`、`intro-amb.mp3`、`chest_open.mp3`、`intro-a/b.mp4`）；拷贝循环、dist-share 清理、发布树清理与阻断断言均切到新口径；`intro-a.mp4`/`intro-b.mp4`/`intro-a-full.mp3`/`intro-b-full.mp3`/`intro-amb.mp3` 回补。为不破坏 `release-check` 的 `pack.mjs ↔ publish.sh` 11 项历史对照断言，原 `FORBIDDEN_AUDIO` 行保留但不用于本脚本删除。 |
+| `scripts/publish.sh` | 新增 `R21_FORBIDDEN_AUDIO`（W7 5 首 `.ogg` + `sfx-*.ogg` + `tiyuan-01.mp3`）与 `R21_REQUIRED_AUDIO`（旧 8 首 mp3、`intro-a/b-full.mp3`、`intro-amb.mp3`、`chest_open.mp3`、`intro-a/b.mp4`）；拷贝循环、dist-share 清理、发布树清理与阻断断言均切到新口径；`intro-a.mp4`/`intro-b.mp4`/`intro-a-full.mp3`/`intro-b-full.mp3`/`intro-amb.mp3` 回补。追加：`FORBIDDEN_AUDIO` 历史清单从 11 项改为 9 项（移除两条 intro 旁白），与 `pack.mjs` / `release-check` 对齐；字体同步改为 `R21_FONT_FILES`（4 woff2 + 4 LICENSE）同步到 dist-share 与发布树。 |
 | `docs/packaging/A-21-rights-ledger.md` | 顶部新增「R-21 H4 授权待确认（标红）」章节；8 首剪映 BGM（A-01..A-08）与两条旁白（A-12/A-13）全部标红 `<span style="color:#c00;font-weight:700">待用户确认授权</span>`；附「若不确认：CC0 / 原创重做」候选清单（可点来源），不替用户拍板。 |
 | `docs/review/audio-audition/**` | 新增 12 条关键音效 × 3 候选（36 个 MP3）+ 本地试听页 `index.html` + 空表 `choices.md` + 音频说明 `audio/README.md` + 元数据 `audio/metadata.json` + 生成器 `tools/make_candidates.py`。 |
 | `docs/review/r21/H4/**` | 新增验收证据：grep 证据、release-check 日志、manifest 清单核对、BGM 浏览器实测 JSON、页面实测 JSON、52 条音效覆盖 JSON、试听页实测 JSON、四段 16s 录屏与工具脚本。 |
@@ -61,7 +61,7 @@
 |---|---|---|
 | `node --check src/bgm.js src/audio.js src/title-theme.js src/yujian/fx.js` | 全部 OK | `docs/review/r21/H4/node-check.log` |
 | `bash -n scripts/publish.sh` | OK | 同上 |
-| `npm run release:check` | **全部通过**（先本地构建 `vite build` + `build-pixelfx` + `build-viewer-test` + `build-split` + `build-yujian` + `slim-dist` 以产出 dist；root `yujian.js` 检查后已删除，dist 不入库） | `docs/review/r21/H4/release-check.log` |
+| `npm run release:check` | **全部通过**（先本地构建 `vite build` + `build-pixelfx` + `build-viewer-test` + `build-split` + `build-yujian` + `slim-dist` 以产出 dist；root `yujian.js` 检查后已删除，dist 不入库）；含新增「禁音清单 9 项、intro 旁白放行」「4 woff2 + 4 LICENSE 字体齐全与 publish 同步」断言 | `docs/review/r21/H4/release-check.log` |
 | `check:audio` | package.json 无该脚本（`scripts/` 也无 check-audio），N/A | `docs/review/r21/H4/check-audio.txt` |
 | `python3 docs/review/r21/H4/tools/manifest_check.py` | `ok=True` · 352 文件 / 104.053 MB · ogg=0 · sfx-*=0 | `manifest-check.txt/.json` |
 | `python3 docs/review/r21/H4/tools/test_bgm.py` | `ok=true`（四段 BGM 映射/无叠音/无爆音） | `bgm-browser.json` |
@@ -88,7 +88,19 @@
 1. **`title-theme.js` 仍被 `src/main.js` import**：按文件边界未改 `main.js`；`title-theme.js` 已停用 W7 主题曲并改为旧 `bgm.js` 适配层，`grep` 中唯一 `title-theme` 命中是 `main.js:30`。待 H1/H2/H3 合并后由 lead 决定是否把 `main.js` 的 import 直接改为 `bgm.start` 并删除该适配层。
 2. **录屏非声卡实时采集**：无头环境无音频输出设备，Playwright 录屏无音轨；四段 mp4 的音轨由同一首实际播放的旧 BGM mp3 mux 生成，画面实时显示 track/rms/voices。建议 lead 在本地真机补一次带声卡录屏复验。
 3. **`verify-rights-ledger` 基线失败未修**：本轮按卡面只改 `A-21-rights-ledger.md` 标红待确认；`L-02-rights-ledger.json` 仍是旧口径（旧 8 首记 `record_only REMOVED`、包内 1003 文件未入账），且不能把未确认授权的 BGM 标 `CLEAR`。`release-check` 的 BGM 授权项因 5 首 W7 `.ogg` 台账条目仍在而通过，待 lead 统一更新 L-02 / verify 脚本。
-4. **`scripts/publish.sh` 的 `FORBIDDEN_AUDIO` 历史 11 项保留**：仅为满足 `release-check` 的 `pack.mjs ↔ publish.sh` 11 项一致性断言；本脚本实际使用 `R21_FORBIDDEN_AUDIO` / `R21_REQUIRED_AUDIO`。`pack.mjs`、`release-day-check.mjs`、`verify-rights-ledger.mjs` 仍在旧口径，未在允许文件内，需 lead 后续同步。
+4. **`scripts/publish.sh` / `pack.mjs` 禁音清单已对齐为 9 项**（R-21 H4 追加：两条 intro 旁白放行）；`scripts/release-day-check.mjs`、`scripts/verify-rights-ledger.mjs` 仍在旧口径（未在允许文件内），需 lead 后续同步。
 5. **未选中的 12 条新音效未上线**：试听页与 `choices.md` 已交付，等用户逐条选 A/B/C 后再接入 `src/audio.js`；当前所有关键音效继续走旧 WebAudio 合成兜底。
 6. **`scripts/make-*` 生成器保留 W7 文件路径字符串**：属证据/生成脚本，不在运行时引用内；`public/assets/voice/` 下 W7 `.ogg` 与 `sfx-*.ogg` 文件按「文件保留」未删，但发布树 0 个（manifest 实测）。
 7. **未做**：未改版本号、未部署、未推 `main` / `lingxu/integration`、未 force、未新增未授权素材、未接入选定音效。
+
+## 6. 追加（H3 交付后发布链补丁，2026-12-19）
+
+> 背景：H3（`deliver/R21-H3` tip `cf6db22`，含 H2 字体）交付后发现发布链仍卡两条旁白与 3 套标题字体。本轮在同一 `deliver/R21-H4` 分支追加提交；未动 `index.html` / `src/main.js`。
+
+| 项 | 改动 | 实测 |
+|---|---|---|
+| 1. 两条 intro 旁白放行 | `scripts/publish.sh` 的 `FORBIDDEN_AUDIO`、`scripts/pack.mjs` 的 `FORBIDDEN_AUDIO` 均移除 `intro-a-full.mp3` / `intro-b-full.mp3`（11 → 9 项）；`scripts/release-check.mjs` 音频断言改为 9 项并校验两条旁白不在禁音名单；`pack.mjs` 本地预览包同样会带上两条旁白。 | `release:check`：`PASS pack.mjs 与 publish.sh 禁止音频清单一致（9 个，intro 旁白已放行）`；manifest dry-run `intro_files` 含 `intro-a-full.mp3` / `intro-b-full.mp3`。 |
+| 2. H2 标题字体同步 | `scripts/publish.sh` 新增 `R21_FONT_FILES`（`NotoSerifSC` + `MaShanZheng` + `ZCOOLXiaoWei` + `LXGWWenKai` 4 个 woff2 + 对应 4 个 `LICENSE-*.txt`），同步到 `dist-share/assets/fonts/` 与发布树，并加阻断断言；`pack.mjs` 目录白名单补 `fonts`；`release-check.mjs` 新增字体齐全 / publish 同步 / 发布目录核对断言。H2 的 6 个新字体文件从 `origin/deliver/R21-H2` 原样带入本分支（未改内容）。 | `release:check`：`PASS public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE） · 8 个文件 / 2086474 B`；`PASS publish.sh 同步全部标题字体与 OFL 许可…`；manifest dry-run `font_file_count=8`、`font_bytes=2086474`、`font_missing=[]`。 |
+| 3. 清单产物核对 | 重新跑 `manifest_check.py`：全量 **360 文件 / 111,194,356 B（106.043 MB）**；音频+视频 16 文件 / 19.113 MB；字体 8 文件 / 2,086,474 B（4 woff2 2,068,156 B + 4 LICENSE 18,318 B）；`.ogg=0`、`sfx-*=0`。 | `docs/review/r21/H4/manifest-check.txt` / `.json`；`release-check.log` 全部通过。 |
+
+追加改动文件：`scripts/publish.sh`、`scripts/pack.mjs`、`scripts/release-check.mjs`、`docs/review/r21/H4/tools/manifest_check.py`、`docs/review/r21/H4/manifest-check.*`、`docs/review/r21/H4/release-check.log`、`public/assets/fonts/`（H2 的 3 woff2 + 3 LICENSE 原样带入）、本报告。
