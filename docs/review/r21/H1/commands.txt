@@ -1,0 +1,42 @@
+$ grep -n -- "-v3\\." src/scenes.js
+(exit 1; 0 命中)
+
+$ node --check src/scenes.js scripts/release-check.mjs
+OK
+
+$ ls public/assets/scenes/*-v3.{jpg,png} | wc -l
+24
+
+$ grep -n "img:" src/scenes.js
+165:    img: './assets/scenes/gate-v2.jpg',
+180:    img: './assets/scenes/sect-map-hi.jpg',
+202:    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza.jpg', oldImg: './assets/scenes/plaza.webp',
+210:    name: '藏经阁', sub: '抄一卷经', img: './assets/pano/library.jpg',
+217:    name: '迷雾森林', sub: '采药', img: './assets/pano/forest.jpg',
+224:    name: '丹房', sub: '炼丹 · 制符', img: './assets/pano/alchemy.jpg',
+231:    name: '剑冢', sub: '择一柄剑', img: './assets/pano/sword.jpg',
+239:    name: '秘境', sub: '寻三信物', img: './assets/pano/realm.jpg',
+249:    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation.jpg', oldImg: './assets/scenes/tribulation.webp',
+258:    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/pano/fu.jpg',
+267:    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/pano/zhen.jpg',
+276:    name: '百宝阁', sub: '灵石买卖', img: './assets/pano/shop.jpg',
+549:  tribulation: { img: './assets/scenes/tribulation.jpg', label: '渡劫台' },
+550:  realm: { img: './assets/pano/realm.jpg', label: '后山井口' },
+551:  plaza: { img: './assets/scenes/plaza.jpg', label: '宗门广场' },
+552:  gate: { img: './assets/scenes/gate-v2.jpg', label: '山门' },
+553:  alchemy: { img: './assets/pano/alchemy.jpg', label: '丹房' },
+554:  library: { img: './assets/pano/library.jpg', label: '藏经阁' },
+555:  forest: { img: './assets/pano/forest.jpg', label: '后山' },
+556:  'keyart-c': { img: './assets/scenes/tribulation.jpg', label: '孤峰雷云' },
+557:  'keyart-a': { img: './assets/scenes/sect-map-hi.jpg', label: '山外云海' },
+558:  'keyart-b': { img: './assets/pano/library.jpg', label: '灯下旧册' },
+3614:  cave: { img: './assets/pano/cave.jpg' },
+3616:  'keyart-b': { img: './assets/pano/library.jpg' },
+3617:  'keyart-c': { img: './assets/scenes/tribulation.jpg' },
+3957:    img: meta.src || '',
+
+$ grep -n "V3_GALLERY\\|V3_SUFFIX" src/scenes.js
+3191:const V3_SUFFIX = '-v3';
+3192:const V3_GALLERY = [
+3273:  const v3Cells = V3_GALLERY.map((c) => `<button class="gal-cell" data-v3="${attrEsc(c.key)}" title="${attrEsc(c.title)}"><img loading="lazy" src="${SCENE_DIR}${attrEsc(c.key)}${V3_SUFFIX}.jpg?v=${ASSET_VER}" alt="${attrEsc(c.title)}" onerror="this.onerror=null;this.src='${SCENE_DIR}${attrEsc(c.key)}${V3_SUFFIX}.webp?v=${ASSET_VER}'"></button>`).join('');
+3310:      openLightbox(img?.currentSrc || `${SCENE_DIR}${b.dataset.v3}${V3_SUFFIX}.jpg?v=${ASSET_VER}`);
