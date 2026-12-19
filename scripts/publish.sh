@@ -279,7 +279,7 @@ if [ -n "$FORBIDDEN_LEFT" ]; then
   for f in $FORBIDDEN_LEFT; do echo "    $f" >&2; done
   exit 1
 fi
-# W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（8 个文件）
+# W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（W7 起含 webp，至少 8 个文件）
 if [ -d "$ROOT/dist/assets/endings" ]; then
   ENDING_TOTAL=0
   ENDING_MISSING=""
@@ -289,8 +289,8 @@ if [ -d "$ROOT/dist/assets/endings" ]; then
     b="$(basename "$f")"
     if [ ! -f "$PORT/assets/endings/$b" ]; then ENDING_MISSING="$ENDING_MISSING assets/endings/$b"; fi
   done
-  if [ "$ENDING_TOTAL" -ne 8 ] || [ -n "$ENDING_MISSING" ]; then
-    echo "  [阻断] 结局 CG 拷贝不完整（dist=$ENDING_TOTAL/8，缺失：${ENDING_MISSING:-无}）" >&2
+  if [ "$ENDING_TOTAL" -lt 8 ] || [ -n "$ENDING_MISSING" ]; then
+    echo "  [阻断] 结局 CG 拷贝不完整（dist=$ENDING_TOTAL，至少 8，缺失：${ENDING_MISSING:-无}）" >&2
     exit 1
   fi
 fi
