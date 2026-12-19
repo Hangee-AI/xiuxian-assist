@@ -61,3 +61,11 @@ a5cb7b7 docs(W8-C2): 玩家一页纸（A4 单栏可打印）
 1. **1.0.0 试玩链接/离线包未出**：一页纸只写「主持人给你的链接/1.0.0 离线包」，不编造地址；由 lead 出包后随包发放（与 W8-C1 打包指引衔接）。
 2. **真人试玩 0/5**：由用户组织；状态 **等用户**；AI 不伪造数据。
 3. **待 user/lead 填**：主持人姓名、联系人、年龄门槛（建议 18+）、保存期等，以 W8-C1 同意书与派单为准。
+
+---
+
+## 5. 推送回执
+
+- 已推送分支：`deliver/W8-C2`（未 force、未推 main/integration）。
+- 远端核验：`git ls-remote --heads origin deliver/W8-C2` 返回本分支 ref；交付提交 `a5cb7b7fc347fbe9c8e3555d8ff04cd114101d07` 已在远端分支历史中（可用 `git merge-base --is-ancestor a5cb7b7fc347fbe9c8e3555d8ff04cd114101d07 origin/deliver/W8-C2` 复核）。
+- 凭证：临时 `GIT_ASKPASS` 提供 `x-access-token` + PAT，已删除脚本；token 未落盘、未写入 remote URL/commit message/报告/日志。
