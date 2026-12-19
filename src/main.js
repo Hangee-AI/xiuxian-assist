@@ -745,7 +745,7 @@ function openCredits() {
           <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
           <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
           <div><span>主题曲</span><b>《入墟》· 项目程序化合成（W7-C1）</b></div>
-          <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
+          <div><span>字体</span><b>Noto Serif SC（OFL 1.1） · 标题书法：马善政 / 站酷小薇 / 霞鹜文楷（OFL 1.1，本地子集）</b></div>
           <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
