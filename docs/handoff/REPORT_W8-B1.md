@@ -159,4 +159,12 @@ $ sha256sum -c docs/store/trailer/sha256sums.txt
 
 - 分支：`deliver/W8-B1`，从 `origin/main@5908541` 拉出；未改 `main` / `lingxu/integration`，未 force。
 - 交付提交：`c8a17820311b1e78b1ecc7ca52e700af21e1e221`。
-- 推送回执：见本节后续回填（推送后附 `git ls-remote origin refs/heads/deliver/W8-B1` 原始输出）。
+- 送达分支：`origin/deliver/W8-B1`（新建分支，fast-forward，无 force；未触发 403）。
+- 推送回执（2026-12-19）：
+  ```text
+  $ git push -u origin deliver/W8-B1:deliver/W8-B1
+  * [new branch]      deliver/W8-B1 -> deliver/W8-B1
+  $ git ls-remote origin refs/heads/deliver/W8-B1
+  c4a2acbf9a26fec16f59d066ee3e0eb37d4fae83	refs/heads/deliver/W8-B1
+  ```
+  说明：`c4a2acbf…` 为首次推送时 tip（含交付与报告）；回执回填提交在其后，最终 tip 以远端 `deliver/W8-B1` 为准。
