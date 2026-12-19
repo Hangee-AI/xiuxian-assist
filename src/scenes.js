@@ -147,53 +147,24 @@ function notifyEmbedClose() {
 }
 
 /* ------------------------------- 场景配置 ------------------------------- */
-/* H-03 场景图：正式卡面在 public/assets/scenes/<name>-v3.webp（1920×1080，keyart 2560×1440）；
-   resp/ 下是 WebP 派生（场景 640/960/1280/1440，keyart 960/1600），按用途给 srcset，
-   别把 1920 原图当缩略图硬塞。W7-K1：除 keyart-v3-a（兼容旧 JPG 兜底）外统一 WebP。
-   旧路径只作加载失败后的兜底，再失败才回渐变占位。 */
+/* R-21 H1：12 个主场景回到旧图（public/assets/scenes/*.jpg 与 public/assets/pano/*.jpg，
+   0.3.1/0.4.0 线上基线）。H-03W 的 *-v3 场景图被用户否决，不得再作场景背景；
+   文件保留在包内，去向见 docs/packaging/ASSET-PURPOSE-v3 与 docs/handoff/ASSET-VETO 文档。
+   旧图直出，加载失败时用 oldImg（同样是旧图）兜底，再失败才回渐变占位。 */
 const SCENE_DIR = './assets/scenes/';
-const SCENE_RESP = './assets/scenes/resp/';
-
-function sceneRespSet(base, fullW, widths = [640, 960, 1280, 1440]) {
-  const parts = widths.map((w) => `${SCENE_RESP}${base}-${w}.webp ${w}w`);
-  parts.push(`${SCENE_DIR}${base}.webp ${fullW}w`);
-  return parts.join(', ');
-}
 
 function sceneArtMeta(sc) {
   const img = (sc && sc.img) || '';
-  const km = /\/(keyart-v3-[abc])\.(?:jpg|webp)$/.exec(img);
-  if (km) {
-    const base = km[1];
-    /* keyart-v3-a 保留 JPG（首页 release-check 口径），其余 keyart 已转 WebP。 */
-    const ext = base === 'keyart-v3-a' ? 'jpg' : 'webp';
-    const set = `${SCENE_RESP}${base}-960.${ext} 960w, ${SCENE_RESP}${base}-1600.${ext} 1600w, ${SCENE_DIR}${base}.${ext} 2560w`;
-    return {
-      src: `${SCENE_RESP}${base}-1600.${ext}`,
-      srcset: set,
-      thumb: `${SCENE_RESP}${base}-960.${ext}`,
-      thumbSet: set,
-      fallback: (sc && sc.oldImg) || '',
-    };
-  }
-  const m = /\/([a-z0-9-]+)-v3\.(?:jpg|webp)$/.exec(img);
-  if (!m) return { src: img, srcset: '', thumb: img, thumbSet: '', fallback: (sc && sc.oldImg) || '' };
-  const base = `${m[1]}-v3`;
-  return {
-    src: `${SCENE_RESP}${base}-1280.webp`,
-    srcset: sceneRespSet(base, 1920),
-    thumb: `${SCENE_RESP}${base}-640.webp`,
-    thumbSet: sceneRespSet(base, 1920, [640, 960, 1280]),
-    fallback: (sc && sc.oldImg) || '',
-  };
+  return { src: img, srcset: '', thumb: img, thumbSet: '', fallback: (sc && sc.oldImg) || '' };
 }
 
 const SCENES = {
   gate: {
     name: '山门',
     sub: '入宗门',
-    img: './assets/scenes/gate-v3.webp',
-    oldImg: './assets/scenes/gate.jpg',
+    img: './assets/scenes/gate-v2.jpg',
+    // build:all 的 slim-dist 会把 dist 里 scenes/*.jpg 转 WebP 并删掉 jpg：兜底指同一张旧图的 WebP 派生
+    oldImg: './assets/scenes/gate-v2.webp',
     // 热点坐标用百分比（相对图片），x 向右、y 向下
     // 山门只负责"进宗门"；测灵根在宗门广场
     spots: [
@@ -206,8 +177,8 @@ const SCENES = {
   map: {
     name: '宗门',
     sub: '舆图',
-    img: './assets/scenes/sect-map-v3.webp',
-    oldImg: './assets/scenes/sect-map-hi.jpg',
+    img: './assets/scenes/sect-map-hi.jpg',
+    oldImg: './assets/scenes/sect-map-hi.webp',
     // 你在宗门大门（起点），一个可点的小圈标出当前位置
     you: { x: 34.2, y: 74.2, label: '你在这里 · 宗门大门' },
     spots: [
@@ -228,7 +199,7 @@ const SCENES = {
     ],
   },
   plaza: {
-    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza-v3.webp', oldImg: './assets/scenes/plaza.jpg',
+    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza.jpg', oldImg: './assets/scenes/plaza.webp',
     spots: [
       { x: 50, y: 58, label: '测灵石 · 按手其上', act: 'gate' },
       { x: 21, y: 31, label: '石栏 · 刻字', act: 'look', id: 'plaza_rail', text: '栏上刻了一排名字，从下往上，越往上越浅。最上面那几个几乎摸不出来了。' },
@@ -236,31 +207,27 @@ const SCENES = {
     ],
   },
   library: {
-    name: '藏经阁', sub: '抄一卷经', img: './assets/scenes/library-v3.webp',
-    oldImg: './assets/pano/library.jpg',
+    name: '藏经阁', sub: '抄一卷经', img: './assets/pano/library.jpg',
     spots: [
       { x: 50, y: 58, label: '取一卷经', act: 'readlib' },
       { x: 78, y: 24, label: '窗 · 一线天光', act: 'look', id: 'library_window', text: '窗开在很高的地方，光只在正午落下来一小片。他们说，抄经要看这一片光走到哪儿。' },
     ],
   },
   forest: {
-    name: '迷雾森林', sub: '采药', img: './assets/scenes/forest-v3.webp',
-    oldImg: './assets/pano/forest.jpg',
+    name: '迷雾森林', sub: '采药', img: './assets/pano/forest.jpg',
     spots: [
       { x: 50, y: 60, label: '循声深入', act: 'listen' },
       { x: 19, y: 76, label: '界石 · 入者自慎', act: 'look', id: 'forest_stone', text: '界石上刻着「入者自慎」四个字。下面有人用炭添了一句：「不敢。」' },
     ],
   },
   alchemy: {
-    name: '丹房', sub: '炼丹 · 制符', img: './assets/scenes/alchemy-v3.webp',
-    oldImg: './assets/pano/alchemy.jpg',
+    name: '丹房', sub: '炼丹 · 制符', img: './assets/pano/alchemy.jpg',
     spots: [
       { x: 50, y: 60, label: '炉前 · 落药', act: 'alchemy' },
       { x: 20, y: 72, label: '药圃 · 断锄', act: 'look', id: 'alchemy_hoe', text: '一把断锄插在垄边，柄上缠着布。布已经烂了，缠了不止一道——有人在这儿种了很多年。' },
     ],
   },
   sword: {
-    // h03-sword 是候选未入库，按约定回退旧图；旧图再缺就回渐变占位。
     name: '剑冢', sub: '择一柄剑', img: './assets/pano/sword.jpg',
     spots: [
       { x: 50, y: 62, label: '拔剑', act: 'sword' },
@@ -269,8 +236,7 @@ const SCENES = {
     ],
   },
   realm: {
-    name: '秘境', sub: '寻三信物', img: './assets/scenes/realm-v3.webp',
-    oldImg: './assets/pano/realm.jpg',
+    name: '秘境', sub: '寻三信物', img: './assets/pano/realm.jpg',
     spots: [
       { x: 50, y: 58, label: '推门而入', act: 'realm' },
       /* 后山三界门径是另一套 3D 试炼，别让人先绕进秘境面板才找得到入口。 */
@@ -280,8 +246,7 @@ const SCENES = {
     ],
   },
   tribulation: {
-    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation-v3.webp',
-    oldImg: './assets/scenes/tribulation.jpg',
+    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation.jpg', oldImg: './assets/scenes/tribulation.webp',
     spots: [
       { x: 50, y: 55, label: '登台', act: 'tribulation' },
       { x: 25, y: 68, label: '断柱 · 焦黑', act: 'look', id: 'trib_pillar', text: '断柱的断口是焦的，摸上去还带着一点温。有人试过，没站住。' },
@@ -290,8 +255,7 @@ const SCENES = {
   /* 下面三处的点位按各自实图里的物件摆：符山左朱砂崖、右下笔架朱砂罐；
      阵眼中天光、地面阵纹；百宝阁左货架、右柜台。别再让「石案」飘在云海上。 */
   fu: {
-    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/scenes/fu-v3.webp',
-    oldImg: './assets/pano/fu.jpg',
+    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/pano/fu.jpg',
     spots: [
       { x: 72, y: 72, label: '石案 · 铺纸画符', act: 'drawfu' },
       { x: 30, y: 58, label: '崖壁 · 前人笔意', act: 'look', id: 'fu_cliff', text: '崖壁上有一整片朱砂红，红里压着几道笔锋。没有落款——刻的人显然不打算让谁认出来。' },
@@ -300,8 +264,7 @@ const SCENES = {
     ],
   },
   zhen: {
-    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/scenes/zhen-v3.webp',
-    oldImg: './assets/pano/zhen.jpg',
+    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/pano/zhen.jpg',
     spots: [
       { x: 50, y: 74, label: '窟心 · 踏位落眼', act: 'setzhen' },
       { x: 24, y: 66, label: '残阵 · 缺了一角', act: 'look', id: 'zhen_broken', text: '地上阵纹残了大半，独缺东北一角。缺得整齐，像是被人抠走的。' },
@@ -310,8 +273,7 @@ const SCENES = {
     ],
   },
   shop: {
-    name: '百宝阁', sub: '灵石买卖', img: './assets/scenes/shop-v3.webp',
-    oldImg: './assets/pano/shop.jpg',
+    name: '百宝阁', sub: '灵石买卖', img: './assets/pano/shop.jpg',
     spots: [
       { x: 74, y: 66, label: '柜台 · 买卖', act: 'shop' },
       { x: 77, y: 36, label: '架顶 · 落灰的匣子', act: 'look', id: 'shop_box', text: '最上层一只匣子落了灰，灰里有一圈干净的指痕——有人最近碰过，又放回去了。' },
@@ -582,18 +544,18 @@ function markEndingCg(l, family) {
 }
 
 /* W6-05：十二结局各配一张既有场景图做「尾景」，与四族 CG 叠用，不新增素材。
-   路径全部指向 public/assets/scenes/ 里已存在的 v3 图；缺图自摘，不留空框。 */
+   R-21 H1：尾景同主流程回旧图（不再用被否的 *-v3 场景图）；缺图自摘，不留空框。 */
 const ENDING_SCENE_ART = {
-  tribulation: { img: './assets/scenes/tribulation-v3.webp', oldImg: './assets/scenes/tribulation.jpg', label: '渡劫台' },
-  realm: { img: './assets/scenes/realm-v3.webp', oldImg: './assets/pano/realm.jpg', label: '后山井口' },
-  plaza: { img: './assets/scenes/plaza-v3.webp', oldImg: './assets/scenes/plaza.jpg', label: '宗门广场' },
-  gate: { img: './assets/scenes/gate-v3.webp', oldImg: './assets/scenes/gate.jpg', label: '山门' },
-  alchemy: { img: './assets/scenes/alchemy-v3.webp', oldImg: './assets/scenes/alchemy.jpg', label: '丹房' },
-  library: { img: './assets/scenes/library-v3.webp', oldImg: './assets/pano/library.jpg', label: '藏经阁' },
-  forest: { img: './assets/scenes/forest-v3.webp', oldImg: './assets/pano/forest.jpg', label: '后山' },
-  'keyart-c': { img: './assets/scenes/keyart-v3-c.webp', label: '孤峰雷云' },
-  'keyart-a': { img: './assets/scenes/keyart-v3-a.jpg', label: '山外云海' },
-  'keyart-b': { img: './assets/scenes/keyart-v3-b.webp', label: '灯下旧册' },
+  tribulation: { img: './assets/scenes/tribulation.jpg', label: '渡劫台' },
+  realm: { img: './assets/pano/realm.jpg', label: '后山井口' },
+  plaza: { img: './assets/scenes/plaza.jpg', label: '宗门广场' },
+  gate: { img: './assets/scenes/gate-v2.jpg', label: '山门' },
+  alchemy: { img: './assets/pano/alchemy.jpg', label: '丹房' },
+  library: { img: './assets/pano/library.jpg', label: '藏经阁' },
+  forest: { img: './assets/pano/forest.jpg', label: '后山' },
+  'keyart-c': { img: './assets/scenes/tribulation.jpg', label: '孤峰雷云' },
+  'keyart-a': { img: './assets/scenes/sect-map-hi.jpg', label: '山外云海' },
+  'keyart-b': { img: './assets/pano/library.jpg', label: '灯下旧册' },
 };
 function endingSceneStrip(sceneId) {
   const art = sceneId && ENDING_SCENE_ART[sceneId];
@@ -3223,6 +3185,25 @@ const CG_LIST = [
   { name: 'end_thunder', title: '结局 · 雷劫', group: '结局' },
 ];
 
+/* R-21 H1：H-03W 的 12 张新景图（jpeg 随包；png 为源图母版不进发布包）不再作场景背景，
+   文件保留并在此作为「新景画稿 · 候选」供图鉴/画廊回看（是否转正式 CG/加载页/商店图另由用户过目）。
+   后缀单独抽成常量，避免被场景图门禁误判为背景引用。 */
+const V3_SUFFIX = '-v3';
+const V3_GALLERY = [
+  { key: 'gate', title: '山门 · 星夜孤亭' },
+  { key: 'sect-map', title: '舆图 · 黑山天梯' },
+  { key: 'plaza', title: '宗门广场 · 新稿' },
+  { key: 'library', title: '藏经阁 · 新稿' },
+  { key: 'forest', title: '迷雾森林 · 新稿' },
+  { key: 'alchemy', title: '丹房 · 新稿' },
+  { key: 'realm', title: '秘境 · 新稿' },
+  { key: 'tribulation', title: '渡劫台 · 新稿' },
+  { key: 'fu', title: '符山 · 新稿' },
+  { key: 'zhen', title: '阵眼 · 新稿' },
+  { key: 'shop', title: '百宝阁 · 新稿' },
+  { key: 'cave', title: '洞府 · 新稿' },
+];
+
 function openCodex() {
   const seen = life.ensure(state).cgSeen || {};
   const groups = {};
@@ -3289,12 +3270,19 @@ function openCodex() {
   const galCells = GALLERY.map((n) => (GALLERY_SHIPPED.has(n)
     ? `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`
     : `<div class="gal-cell gal-pending" title="${attrEsc(n)}" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;${CG_INK_BG};color:rgba(232,201,138,.45);font-size:10px;border:1px solid rgba(201,168,106,.15)">${attrEsc(n)}</div>`)).join('');
+  const v3Cells = V3_GALLERY.map((c) => `<button class="gal-cell" data-v3="${attrEsc(c.key)}" title="${attrEsc(c.title)}"><img loading="lazy" src="${SCENE_DIR}${attrEsc(c.key)}${V3_SUFFIX}.jpg?v=${ASSET_VER}" alt="${attrEsc(c.title)}" onerror="this.onerror=null;this.src='${SCENE_DIR}${attrEsc(c.key)}${V3_SUFFIX}.webp?v=${ASSET_VER}'"></button>`).join('');
+  const v3Section = `<div style="margin:6px 0 4px">
+    <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">新景画稿 · H-03 候选（不进场景背景）</div>
+    <div class="panel-text" style="opacity:.55;margin:-4px 0 8px;font-size:12px">这 12 张新景图作画廊/事件 CG/加载页/商店图候选保留，可点开查看；主流程背景仍用旧图。</div>
+    <div class="gal-grid">${v3Cells}</div>
+  </div>`;
   panelRoot.innerHTML = `<div class="panel wide">
     <div class="panel-title">图鉴 · CG 与实机掠影</div>
     <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。跨世收集在「百册」里，点下面可直达。</div>
     <button class="btn ghost" data-open-codexbook style="margin-bottom:12px">翻百册 · 跨世图鉴（人 / 妖 / 方术 / 新玩法）</button>
     ${endingCgSection}
     ${cgSections}
+    ${v3Section}
     <div style="margin:6px 0 4px">
       <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">实机掠影 · 灵墟 3D 世界（${GALLERY.length} 张）</div>
       <div class="gal-grid">${galCells}</div>
@@ -3315,6 +3303,12 @@ function openCodex() {
   );
   panelRoot.querySelectorAll('[data-img]').forEach((b) =>
     b.addEventListener('click', () => openLightbox(`./assets/pano/${b.dataset.img}`))
+  );
+  panelRoot.querySelectorAll('[data-v3]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const img = b.querySelector('img');
+      openLightbox(img?.currentSrc || `${SCENE_DIR}${b.dataset.v3}${V3_SUFFIX}.jpg?v=${ASSET_VER}`);
+    })
   );
 }
 
@@ -3554,8 +3548,8 @@ function renderScene(id, quiet = false) {
   }
 }
 
-/* H-03W：场景背景异步换图。占位渐变立刻可见，图好了再淡入；
-   失败按 v3 → oldImg → 占位 三级回退。 */
+/* R-21 H1：场景背景异步换图（旧图直出）。占位渐变立刻可见，图好了再淡入；
+   失败按 img → oldImg（同为旧图）→ 占位 三级回退。 */
 function loadSceneBg(id, sc) {
   const meta = sceneArtMeta(sc);
   const tok = ++bgLoadTok;
@@ -3614,12 +3608,13 @@ function loadSceneBg(id, sc) {
   }
 }
 
-/* 面板里的场景横图（洞府 / 闭关）：只占 130–140px 高，用 640w 起跳的派生图。 */
+/* 面板里的场景横图（洞府 / 闭关）：只占 130–140px 高。
+   R-21 H1：统一回旧图（洞府旧图 / 因果账面板用旧藏经阁 / 渡劫台面板用旧渡劫台）。 */
 const PANEL_ART = {
-  cave: { img: './assets/scenes/cave-v3.webp', oldImg: './assets/pano/cave.jpg' },
-  // keyart B/C：H-03 的另外两张主视觉，分别用在「因果账（残卷命簿）」与「渡劫台（孤峰）」面板头图。
-  'keyart-b': { img: './assets/scenes/keyart-v3-b.webp' },
-  'keyart-c': { img: './assets/scenes/keyart-v3-c.webp' },
+  cave: { img: './assets/pano/cave.jpg' },
+  // keyart B/C：分别用在「因果账（残卷命簿）」与「渡劫台（孤峰）」面板头图。
+  'keyart-b': { img: './assets/pano/library.jpg' },
+  'keyart-c': { img: './assets/scenes/tribulation.jpg' },
 };
 function panelBanner(key, height = 132, pos = '50% 50%') {
   const sc = SCENES[key] || PANEL_ART[key];
