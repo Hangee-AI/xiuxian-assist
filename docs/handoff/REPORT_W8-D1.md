@@ -129,5 +129,10 @@ node scripts/verify-ai-art-ledger.mjs
 
 - 分支：`deliver/W8-D1`（基于 `origin/main @ 5908541`）；未改 main/integration，未 force。
 - 首次提交（交付物）：`3c1a774e1d664dc860bf69e886b1e63881c84fd9`（`3c1a774`）。
-- 本报告提交（`docs/handoff/REPORT_W8-D1.md`）：见最终交付答复中的 `git ls-remote` 记录；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→env 变量）使用，未写入仓库/脚本/报告/git config/remote URL，用完已删临时脚本。
-- 推送命令：`git -c credential.helper= push origin refs/heads/deliver/W8-D1:refs/heads/deliver/W8-D1`（结果见最终答复 `git ls-remote` 实测）。
+- 报告提交（`docs/handoff/REPORT_W8-D1.md`）：`1b135bd169099a45ec65cbac7ae1a8afbdf996e9`（`1b135bd`）。
+- 推送命令：`git -c credential.helper= push origin refs/heads/deliver/W8-D1:refs/heads/deliver/W8-D1` → **exit 0**（非 403，未走 bundle/format-patch）。
+- `git ls-remote` 实测：
+  ```text
+  1b135bd169099a45ec65cbac7ae1a8afbdf996e9	refs/heads/deliver/W8-D1
+  ```
+- 本报告 §6 回填后另有一次仅改报告的快进提交并再次推送（最终分支 tip 以交付答复中的 `git ls-remote` / 本次推送输出为准）；token 仅经临时 `GIT_ASKPASS`（Username→`x-access-token`，Password→env 变量）使用，未写入仓库/脚本/报告/git config/remote URL，用完已删临时脚本。
