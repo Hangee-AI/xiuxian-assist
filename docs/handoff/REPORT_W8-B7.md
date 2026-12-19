@@ -72,5 +72,5 @@ node docs/review/w8/B7/probe.mjs --out docs/review/w8/B7
 
 ## 4. 提交与分支
 
-- 实现提交：见本分支首个提交（`git log --oneline origin/main..deliver/W8-B7`）。
+- 实现提交：`1b7ecdcfca9ab9aa3319e7debd85e28cb6a1d73f`（`W8-B7: 终章致谢卡「谢谢你玩到这里」+ 可跳过 + 证据`）；本报告回填提交为其后一笔文档提交，分支 tip 以 `git ls-remote origin refs/heads/deliver/W8-B7` 为准。
 - 推送：`git push -u origin deliver/W8-B7`（未 push main / integration，未 force）。
