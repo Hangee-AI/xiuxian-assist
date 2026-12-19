@@ -212,7 +212,7 @@ const packSrc = read('scripts/pack.mjs');
 const packDirs = packSrc.match(/for \(const d of \[([^\]]+)\]\) \{\s*\n\s*copyDir\(`assets\/\$\{d\}`\)/);
 check('pack.mjs 打包目录包含 endings', !!packDirs && /'endings'/.test(packDirs[1]));
 
-// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（11 个路径）
+// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（9 个路径；R-21 H3/H4 已放行两条 intro 旁白）
 const publishForbiddenMatch = publish.match(/^FORBIDDEN_AUDIO="([^"]+)"/m);
 const publishForbidden = publishForbiddenMatch
   ? publishForbiddenMatch[1].trim().split(/\s+/).sort()
@@ -223,11 +223,41 @@ const packForbidden = packForbiddenMatch
   : [];
 const forbiddenDiff = [...new Set([...publishForbidden, ...packForbidden])]
   .filter((f) => !publishForbidden.includes(f) || !packForbidden.includes(f));
-check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
-  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0,
-  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0
-    ? '11 个路径一致'
-    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+const introNarrAllowed = !publishForbidden.includes('assets/voice/intro-a-full.mp3')
+  && !publishForbidden.includes('assets/voice/intro-b-full.mp3')
+  && !packForbidden.includes('assets/voice/intro-a-full.mp3')
+  && !packForbidden.includes('assets/voice/intro-b-full.mp3');
+check('pack.mjs 与 publish.sh 禁止音频清单一致（9 个，intro 旁白已放行）',
+  publishForbidden.length === 9 && packForbidden.length === 9 && forbiddenDiff.length === 0 && introNarrAllowed,
+  publishForbidden.length === 9 && packForbidden.length === 9 && forbiddenDiff.length === 0 && introNarrAllowed
+    ? '9 个路径一致；intro-a-full.mp3 / intro-b-full.mp3 不在禁音名单'
+    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length} / introAllowed=${introNarrAllowed}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+
+// R-21 H2/H4：标题字体与 OFL 许可随发布树同步（4 woff2 + 4 LICENSE）
+const FONT_FILES = [
+  'NotoSerifSC-subset.woff2', 'MaShanZheng-subset.woff2', 'ZCOOLXiaoWei-subset.woff2', 'LXGWWenKai-subset.woff2',
+  'LICENSE-NotoSerifSC.txt', 'LICENSE-MaShanZheng.txt', 'LICENSE-ZCOOLXiaoWei.txt', 'LICENSE-LXGWWenKai.txt',
+];
+const fontMissing = FONT_FILES.filter((f) => !exists(`public/assets/fonts/${f}`));
+const fontBytes = FONT_FILES.reduce((s, f) => s + (exists(`public/assets/fonts/${f}`) ? fs.statSync(path.join(root, 'public/assets/fonts', f)).size : 0), 0);
+check('public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE）',
+  fontMissing.length === 0,
+  fontMissing.length ? `缺：${fontMissing.join(', ')}` : `${FONT_FILES.length} 个文件 / ${fontBytes} B`);
+const fontSyncOk = FONT_FILES.every((f) => publish.includes(f)) && /R21_FONT_FILES/.test(publish);
+check('publish.sh 同步全部标题字体与 OFL 许可到 dist-share 与发布树',
+  fontSyncOk && /dist-share\/assets\/fonts/.test(publish) && /PORT\/assets\/fonts/.test(publish),
+  fontSyncOk ? 'R21_FONT_FILES 覆盖 4 woff2 + 4 LICENSE' : 'publish.sh 字体同步清单不完整');
+if (exists('dist-share/assets/fonts')) {
+  const shareFonts = fs.readdirSync(path.join(root, 'dist-share/assets/fonts'));
+  const miss = FONT_FILES.filter((f) => !shareFonts.includes(f));
+  const shareBytes = FONT_FILES.reduce((s, f) => s + (shareFonts.includes(f) ? fs.statSync(path.join(root, 'dist-share/assets/fonts', f)).size : 0), 0);
+  check('发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积）',
+    miss.length === 0,
+    miss.length ? `缺少：${miss.join(', ')}` : `${shareFonts.length} 个 / ${shareBytes} B`);
+} else {
+  check('发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积）', fontMissing.length === 0,
+    'dist-share 未生成（发布阶段显式同步）');
+}
 
 // 玩法逻辑在 scenes.js（W7-K1 起共享代码在 dist/chunks/*.js），灵根金光层等样式在 scenes.html，合并检查。
 const chunkDir = path.join(root, 'dist/chunks');

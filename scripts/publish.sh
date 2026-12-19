@@ -12,15 +12,18 @@ ROOT="$(pwd)"
 
 MSG="${1:-同步最新构建产物}"
 
-# W6-18 / P0-2：历史 11 项禁止音频清单（与 scripts/pack.mjs 保持一致；release-check 校验 11 项一致）。
+# W6-18 / P0-2：历史 9 项禁止音频清单（与 scripts/pack.mjs 保持一致；release-check 校验 9 项一致）。
 # R-21 H4（2026-12-19）起本脚本实际口径改为 R21_FORBIDDEN_AUDIO：
 #   - 旧 8 首 BGM（bgm-1..6 / battle / ending）按用户裁决回旧，不再禁止；
 #   - 两条 intro 整段旁白 + intro-amb + intro-a/b.mp4 回补（H3 进场 CG 要用）；
 #   - W7 的 5 首 .ogg 与 24 条 sfx-*.ogg 全部剔除（文件保留在源树，不进发布树）。
+# R-21 H4 追加：intro-a-full.mp3 / intro-b-full.mp3 已从禁音名单移除（H3 旁白要进发布包）。
 # intro-amb.mp3 为项目脚本合成（scripts/make-ambient.py），保留。
-FORBIDDEN_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3 assets/voice/intro-a-full.mp3 assets/voice/intro-b-full.mp3"
+FORBIDDEN_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3"
 R21_FORBIDDEN_AUDIO="assets/voice/bgm/theme-title-01.ogg assets/voice/bgm/bgm-gate-01.ogg assets/voice/bgm/bgm-main-01.ogg assets/voice/bgm/bgm-backhill-01.ogg assets/voice/bgm/bgm-tribulation-01.ogg assets/music/tiyuan-01.mp3"
 R21_REQUIRED_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/voice/intro-a-full.mp3 assets/voice/intro-b-full.mp3 assets/voice/intro-amb.mp3 assets/voice/sfx/chest_open.mp3 assets/video/intro-a.mp4 assets/video/intro-b.mp4"
+# R-21 H2/H4：标题字体 3 套 + 既有 Noto 子集 + 各自 OFL 原文（共 4 woff2 + 4 LICENSE）
+R21_FONT_FILES="NotoSerifSC-subset.woff2 MaShanZheng-subset.woff2 ZCOOLXiaoWei-subset.woff2 LXGWWenKai-subset.woff2 LICENSE-NotoSerifSC.txt LICENSE-MaShanZheng.txt LICENSE-ZCOOLXiaoWei.txt LICENSE-LXGWWenKai.txt"
 
 # 并发保护：两个 AI 不能同时发布，否则会互相覆盖构建产物。
 # 用 mkdir 的原子性做锁；锁超过 10 分钟视为残留，自动清掉。
@@ -79,13 +82,14 @@ done
 if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
   cp -f dist/yujian.html dist/yujian.js dist-share/
 fi
-# 字体子集：shijing.html 与根 fonts.js 都会引用；H-07 起源文件在 public/assets/fonts，兼容旧根路径
+# 字体子集：shijing.html / 根 fonts.js / H2 标题页都会引用；H-07 起源 + H2 标题字体在 public/assets/fonts，兼容旧根路径
 FONT_SRC="$ROOT/public/assets/fonts"
 [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
-if [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ]; then
+if [ -d "$FONT_SRC" ]; then
   mkdir -p "$ROOT/dist-share/assets/fonts"
-  cp -f "$FONT_SRC/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
-  [ -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" ] && cp -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
+  for f in $R21_FONT_FILES; do
+    [ -f "$FONT_SRC/$f" ] && cp -f "$FONT_SRC/$f" "$ROOT/dist-share/assets/fonts/$f"
+  done
 fi
 # W6-15：第三方许可全文随发布树分发（根目录 + dist-share）
 [ -f "$ROOT/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/THIRD_PARTY_LICENSES.txt" "$ROOT/dist-share/"
@@ -276,6 +280,13 @@ for rel in $R21_REQUIRED_AUDIO; do
     cp -f "$ROOT/public/$rel" "$PORT/$rel"
   fi
 done
+# R-21 H2/H4：标题字体与 OFL 原文必须同步进发布树（4 woff2 + 4 LICENSE）
+for f in $R21_FONT_FILES; do
+  if [ -f "$FONT_SRC/$f" ]; then
+    mkdir -p "$PORT/assets/fonts"
+    cp -f "$FONT_SRC/$f" "$PORT/assets/fonts/$f"
+  fi
+done
 # 剑狱素材从 dist/ 取（build-viewer-test 已同步 public/assets 全部，含重绘的 hero3_graded/hero3_meowa）。
 # dist-share/assets/dungeon 是旧版且缺重绘，不能用。
 if [ -d "$ROOT/dist/assets/dungeon" ]; then
@@ -308,6 +319,15 @@ done
 if [ -n "$REQUIRED_MISSING" ]; then
   echo "  [阻断] 发布树缺少 R-21 H4 回补音频/CG，已中止：" >&2
   for f in $REQUIRED_MISSING; do echo "    $f" >&2; done
+  exit 1
+fi
+FONT_MISSING=""
+for f in $R21_FONT_FILES; do
+  if [ ! -e "$PORT/assets/fonts/$f" ]; then FONT_MISSING="$FONT_MISSING assets/fonts/$f"; fi
+done
+if [ -n "$FONT_MISSING" ]; then
+  echo "  [阻断] 发布树缺少 R-21 H2/H4 字体或 OFL 许可，已中止：" >&2
+  for f in $FONT_MISSING; do echo "    $f" >&2; done
   exit 1
 fi
 # W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（W7 起含 webp，至少 8 个文件）

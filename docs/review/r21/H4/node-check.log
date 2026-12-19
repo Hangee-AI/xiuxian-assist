@@ -5,3 +5,8 @@ OK src/title-theme.js
 OK src/yujian/fx.js
 $ bash -n scripts/publish.sh
 OK scripts/publish.sh
+$ node --check scripts/pack.mjs scripts/release-check.mjs
+OK scripts/pack.mjs
+OK scripts/release-check.mjs
+$ bash -n scripts/publish.sh
+OK scripts/publish.sh

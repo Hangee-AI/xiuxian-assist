@@ -2,9 +2,9 @@
   "task": "R-21 H4",
   "mode": "publish.sh step-3 manifest dry-run (dist-share simulation; no push)",
   "dist_present": true,
-  "file_count": 352,
-  "total_bytes": 109107882,
-  "total_mb": 104.053,
+  "file_count": 360,
+  "total_bytes": 111194356,
+  "total_mb": 106.043,
   "audio_video_file_count": 16,
   "audio_video_bytes": 20041846,
   "audio_video_mb": 19.113,
@@ -33,5 +33,18 @@
     "assets/voice/intro-amb.mp3",
     "assets/voice/intro-b-full.mp3"
   ],
+  "font_file_count": 8,
+  "font_bytes": 2086474,
+  "font_files": [
+    "LICENSE-LXGWWenKai.txt",
+    "LICENSE-MaShanZheng.txt",
+    "LICENSE-NotoSerifSC.txt",
+    "LICENSE-ZCOOLXiaoWei.txt",
+    "LXGWWenKai-subset.woff2",
+    "MaShanZheng-subset.woff2",
+    "NotoSerifSC-subset.woff2",
+    "ZCOOLXiaoWei-subset.woff2"
+  ],
+  "font_missing": [],
   "ok": true
 }
