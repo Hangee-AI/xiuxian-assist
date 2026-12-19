@@ -1,4 +1,4 @@
-结论：部分 PASS（BGM 回旧 8 首 / W7 音频下线 / 发布清单回补 / 12 条音效试听页 / 授权标红均完成并实测；残留：① 按文件边界未改 `src/main.js`，它仍 `import './title-theme.js'`，该文件已改为旧曲库适配层且不含任何 W7 主题曲/.ogg；② 无头环境录屏为「页面视频 + 同曲旧 BGM mp3 音轨 mux」，非声卡实时采集；③ `verify-rights-ledger` 基线既有失败未修；④ 试听候选按规则未接入线上，当前仍是旧 WebAudio 合成兜底）
+结论：部分 PASS（BGM 回旧 8 首 / W7 音频下线 / 发布清单回补 / 12 条音效试听页 / 授权标红 / petal3d 入包脚本均完成并实测；残留：① 按文件边界未改 `src/main.js`，它仍 `import './title-theme.js'`，该文件已改为旧曲库适配层且不含任何 W7 主题曲/.ogg；② 无头环境录屏为「页面视频 + 同曲旧 BGM mp3 音轨 mux」，非声卡实时采集；③ `verify-rights-ledger` 基线既有失败未修；④ 试听候选按规则未接入线上，当前仍是旧 WebAudio 合成兜底；⑤ H4 分支本身不含 H5 的 `petal3d.html`（由 `deliver/R21-H5` 提供），本轮验证时临时从 H5 取入未提交，合入 H5 后 petal3d 发布断言生效）
 
 # REPORT_R21-H4 · 灵墟 1.0-rc.3 热修 · H4 音频回旧 + W7 音效下线 + 12 条音效试听页
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | `node --check src/bgm.js src/audio.js src/title-theme.js src/yujian/fx.js` | 全部 OK | `docs/review/r21/H4/node-check.log` |
 | `bash -n scripts/publish.sh` | OK | 同上 |
-| `npm run release:check` | **全部通过**（先本地构建 `vite build` + `build-pixelfx` + `build-viewer-test` + `build-split` + `build-yujian` + `slim-dist` 以产出 dist；root `yujian.js` 检查后已删除，dist 不入库）；含新增「禁音清单 9 项、intro 旁白放行」「4 woff2 + 4 LICENSE 字体齐全与 publish 同步」断言 | `docs/review/r21/H4/release-check.log` |
+| `npm run release:check` | **全部通过**（先本地构建 `vite build` + `build-pixelfx` + `build-viewer-test` + `build-split` + `build-yujian` + `slim-dist` 以产出 dist；root `yujian.js` 检查后已删除，dist 不入库）；含新增「禁音清单 9 项、intro 旁白放行」「4 woff2 + 4 LICENSE 字体齐全与 publish 同步」「petal3d.html / petal3d.js / yujian.html 发布树齐全且 petal3d 产物非 0」断言 | `docs/review/r21/H4/release-check.log`（本轮追加输出见 §7） |
 | `check:audio` | package.json 无该脚本（`scripts/` 也无 check-audio），N/A | `docs/review/r21/H4/check-audio.txt` |
 | `python3 docs/review/r21/H4/tools/manifest_check.py` | `ok=True` · 352 文件 / 104.053 MB · ogg=0 · sfx-*=0 | `manifest-check.txt/.json` |
 | `python3 docs/review/r21/H4/tools/test_bgm.py` | `ok=true`（四段 BGM 映射/无叠音/无爆音） | `bgm-browser.json` |
@@ -104,3 +104,36 @@
 | 3. 清单产物核对 | 重新跑 `manifest_check.py`：全量 **360 文件 / 111,194,356 B（106.043 MB）**；音频+视频 16 文件 / 19.113 MB；字体 8 文件 / 2,086,474 B（4 woff2 2,068,156 B + 4 LICENSE 18,318 B）；`.ogg=0`、`sfx-*=0`。 | `docs/review/r21/H4/manifest-check.txt` / `.json`；`release-check.log` 全部通过。 |
 
 追加改动文件：`scripts/publish.sh`、`scripts/pack.mjs`、`scripts/release-check.mjs`、`docs/review/r21/H4/tools/manifest_check.py`、`docs/review/r21/H4/manifest-check.*`、`docs/review/r21/H4/release-check.log`、`public/assets/fonts/`（H2 的 3 woff2 + 3 LICENSE 原样带入）、本报告。
+
+## 7. petal3d 入包（H5/J2 云游主入口，2026-12-19）
+
+> 背景：H5（`deliver/R21-H5` @ `6a9fb8a`）已合入 J2，云游主入口切到 `petal3d.html`；`yujian.html` 保留为 `?raw=1` 留档页。本轮只动三个脚本 + 本报告，未改 `petal3d.html` 本身、未改 `src/petal3d/**`、未改版本号。
+
+| 文件 | 改动 |
+|---|---|
+| `scripts/publish.sh` | 构建段新增 `build-petal3d.mjs`（`petal3d.html` 存在时执行）；dist-share 新增拷贝 `petal3d.html` / `petal3d.js` / `petal.html`（跳转页），`yujian.html` / `yujian.js` 继续保留；发布树根目录清单改为 `… petal3d.html petal3d.js petal.html yujian.html yujian.js`；新增阻断断言：`PORT` 必须同时有非空的 `petal3d.html`、`petal3d.js`、`yujian.html`。 |
+| `scripts/pack.mjs` | 主页面拷贝清单加入 `petal3d.html`、`petal3d.js`、`petal.html`、`yujian.html`、`yujian.js`（两套云游页面都进本地预览包）。 |
+| `scripts/release-check.mjs` | 新增断言：`petal3d.html` / `petal3d.js` 根文件存在；发布树（`dist-share` 存在时查它，否则查 `dist`）必须同时含 `petal3d.html`、`petal3d.js`、`yujian.html`，缺任一 FAIL；`petal3d.html` / `petal3d.js` 大小必须 > 0；`publish.sh` 同时保留 petal3d 与 yujian 清单。 |
+
+**实测（H4 分支本身不含 H5 的 `petal3d.html`，验证时临时 `git show origin/deliver/R21-H5:petal3d.html` 取入、构建后已删除，未提交）**
+
+```text
+PASS yujian.html 存在
+PASS yujian.js 存在 · 1246 KB
+PASS petal3d.html 存在
+PASS petal3d.js 存在 · 1543 KB
+PASS 发布树同时含 petal3d.html、petal3d.js、yujian.html（缺任一 FAIL） · dist/petal3d.html + petal3d.js + yujian.html 齐全
+PASS petal3d 产物大小不为 0（petal3d.html / petal3d.js） · petal3d.html=32559 B / petal3d.js=1580319 B（dist）
+PASS publish.sh 同时保留 petal3d 与 yujian 发布清单 · petal3d=true / yujian=true
+...
+全部通过
+```
+
+**清单 dry-run 变化（按 publish.sh 第 3 步口径，含页面拷贝）**
+
+- 上一轮记录：**360 文件 / 111,194,356 B（106.043 MB）**
+- 本轮：**366 文件 / 113,684,455 B（108.418 MB）** → **+6 文件 / +2,490,099 B（约 +2.375 MB）**
+- 其中本轮 petal3d 产物 3 个：`petal3d.html` 32,559 B + `petal3d.js` 1,580,319 B + `petal.html` 420 B = **+1,613,298 B**；其余 3 个（`yujian.html` 50,196 B、`yujian.js` 705,237 B、`shijing.js` 121,368 B）是上一轮 dry-run 脚本漏计、`publish.sh` 实际已拷贝的页面（修正后同口径净增即 petal3d 3 文件 / +1,613,298 B）。
+- 清单页面核对：`petal.html`、`petal3d.html`、`petal3d.js`、`yujian.html`、`yujian.js` 均在列；`.ogg=0`、`sfx-*=0`、字体 8 文件 / 2,086,474 B 不变。
+
+**残留**：`deliver/R21-H4` 分支本身没有 `petal3d.html`（属于 H5）；直接在本分支跑 `release:check` 时新增的 petal3d 断言会如实 FAIL，合入 `deliver/R21-H5` 后即通过。本轮只改了 `scripts/publish.sh`、`scripts/pack.mjs`、`scripts/release-check.mjs` 与本报告。

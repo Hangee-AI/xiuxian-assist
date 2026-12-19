@@ -59,6 +59,11 @@ if [ -f scripts/build-yujian.mjs ]; then
   echo "  构建云游（3D 御剑外景）"
   node scripts/build-yujian.mjs
 fi
+# 风回原（3D 御剑外景，J2 云游主入口）：产物落 dist/petal3d.html + dist/petal3d.js + dist/petal.html 跳转页
+if [ -f scripts/build-petal3d.mjs ] && [ -f petal3d.html ]; then
+  echo "  构建风回原（3D 御剑外景）"
+  node scripts/build-petal3d.mjs
+fi
 # 风回原（2D 御风长卷）：独立构建脚本，产物落 根 petal2d.js / dist/petal2d.js / dist/petal2d.html
 if [ -f scripts/build-petal2d.mjs ]; then
   echo "  构建风回原（御风长卷 2D）"
@@ -78,10 +83,14 @@ done
 for f in shijing.html shijing.js petal2d.html petal2d.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
 done
-# 云游页：yujian.html + yujian.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
+# 云游页：yujian.html + yujian.js 一起进发布目录（J2 起为 ?raw=1 留档页，仍保留）
 if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
   cp -f dist/yujian.html dist/yujian.js dist-share/
 fi
+# 风回原（J2 云游主入口）：petal3d.html + petal3d.js + petal.html 跳转页一起进发布目录
+for f in petal3d.html petal3d.js petal.html; do
+  [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
+done
 # 字体子集：shijing.html / 根 fonts.js / H2 标题页都会引用；H-07 起源 + H2 标题字体在 public/assets/fonts，兼容旧根路径
 FONT_SRC="$ROOT/public/assets/fonts"
 [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
@@ -247,8 +256,9 @@ for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
 done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
-# 云游页 yujian.html/yujian.js 同样要在根目录（此前遗漏，线上 /yujian.html 会落到 SPA 回退页）
-for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js; do
+# 云游双入口：风回原主入口 petal3d.html/petal3d.js + 跳转页 petal.html，以及 yujian.html 留档页
+# 都要在根目录（此前遗漏，线上 /yujian.html 或 /petal3d.html 会落到 SPA 回退页）
+for f in shijing.html shijing.js petal2d.html petal2d.js petal3d.html petal3d.js petal.html yujian.html yujian.js; do
   [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
 done
 # 只同步 Vite index.html 真正引用的 assets。
@@ -328,6 +338,16 @@ done
 if [ -n "$FONT_MISSING" ]; then
   echo "  [阻断] 发布树缺少 R-21 H2/H4 字体或 OFL 许可，已中止：" >&2
   for f in $FONT_MISSING; do echo "    $f" >&2; done
+  exit 1
+fi
+# R-21 H5/J2 + H4：发布树必须同时含 petal3d 主入口与 yujian 留档页
+PAGES_MISSING=""
+for f in petal3d.html petal3d.js yujian.html; do
+  if [ ! -s "$PORT/$f" ]; then PAGES_MISSING="$PAGES_MISSING $f"; fi
+done
+if [ -n "$PAGES_MISSING" ]; then
+  echo "  [阻断] 发布树缺少云游页面或产物（petal3d/yujian），已中止：" >&2
+  for f in $PAGES_MISSING; do echo "    $f" >&2; done
   exit 1
 fi
 # W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（W7 起含 webp，至少 8 个文件）

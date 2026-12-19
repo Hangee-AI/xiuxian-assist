@@ -14,6 +14,10 @@ const check = (name, ok, note = '') => {
 // 云游（3D 御剑外景）：独立页面与打包产物存在性
 check('yujian.html 存在', exists('yujian.html'));
 check('yujian.js 存在', exists('yujian.js'), exists('yujian.js') ? `${(fs.statSync(path.join(root, 'yujian.js')).size / 1024).toFixed(0)} KB` : '先跑 node scripts/build-yujian.mjs');
+// R-21 H5/J2 + H4：云游主入口已切到 petal3d（yujian.html 作为 ?raw=1 留档页保留）
+check('petal3d.html 存在', exists('petal3d.html'));
+check('petal3d.js 存在', exists('petal3d.js'),
+  exists('petal3d.js') ? `${(fs.statSync(path.join(root, 'petal3d.js')).size / 1024).toFixed(0)} KB` : '先跑 node scripts/build-petal3d.mjs');
 
 // clone 里没有 dist：不要在这里抛 ENOENT 的栈，直接把「缺构建产物」报成 FAIL。
 if (!exists('dist/index.html')) {
@@ -56,6 +60,28 @@ if (exists('dist/scenes.js')) {
   const scenesJs = read('dist/scenes.js');
   check('主游戏 scenes.js 内嵌当前版本', scenesJs.includes(pkgVersion));
   check('主游戏 scenes.js 无旧版本 0.4.0 残留', !scenesJs.includes('0.4.0'));
+}
+
+// R-21 H5/J2 + H4：云游发布树必须同时含 petal3d.html / petal3d.js / yujian.html，且 petal3d 产物非空
+{
+  const tree = exists('dist-share') ? 'dist-share' : 'dist';
+  const rels = ['petal3d.html', 'petal3d.js', 'yujian.html'];
+  const missing = rels.filter((f) => !exists(`${tree}/${f}`));
+  const petalHtmlSize = exists(`${tree}/petal3d.html`) ? fs.statSync(path.join(root, tree, 'petal3d.html')).size : 0;
+  const petalJsSize = exists(`${tree}/petal3d.js`) ? fs.statSync(path.join(root, tree, 'petal3d.js')).size : 0;
+  const nonEmpty = petalHtmlSize > 0 && petalJsSize > 0;
+  check('发布树同时含 petal3d.html、petal3d.js、yujian.html（缺任一 FAIL）',
+    missing.length === 0,
+    missing.length ? `缺：${missing.join(', ')}（${tree}）` : `${tree}/petal3d.html + petal3d.js + yujian.html 齐全`);
+  check('petal3d 产物大小不为 0（petal3d.html / petal3d.js）',
+    nonEmpty,
+    `petal3d.html=${petalHtmlSize} B / petal3d.js=${petalJsSize} B（${tree}）`);
+  const publishSrc = read('scripts/publish.sh');
+  const publishHasPetal = /petal3d\.html/.test(publishSrc) && /petal3d\.js/.test(publishSrc);
+  const publishHasYujian = /yujian\.html/.test(publishSrc) && /yujian\.js/.test(publishSrc);
+  check('publish.sh 同时保留 petal3d 与 yujian 发布清单',
+    publishHasPetal && publishHasYujian,
+    `petal3d=${publishHasPetal} / yujian=${publishHasYujian}`);
 }
 
 // 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
