@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- W7-B5 触碰标注：云游加载页 #loading 升级为 B1 云游主视觉 + 真实进度条（world 分阶段/字体/主视觉/首帧），支持轻量版；路由与存档 key 未改。 -->
+<!-- W7-J00 触碰标注：新增三机位模式（山门/剑冢/后山）——机位条/色调叠加层/顶栏「机位」入口；不改路由与存档 key。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -36,6 +38,70 @@
     background: linear-gradient(to top, rgba(4,7,11,.9) 0%, rgba(4,7,11,.5) 40%, rgba(4,7,11,0) 100%); }
   #vignette { position: fixed; inset: 0; z-index: 5; pointer-events: none;
     background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(3,5,8,.34) 84%, rgba(3,5,8,.58) 100%); }
+
+  /* ---------------- W7-J00 三机位：色调叠加 + 机位条 ---------------- */
+  #shot-grade { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    transition: opacity .55s ease; }
+  body.shot-on #shot-grade { opacity: 1; }
+  body[data-shot="gate"] #shot-grade {
+    background:
+      radial-gradient(58% 52% at 78% 18%, rgba(255,203,130,.20), rgba(255,203,130,0) 66%),
+      radial-gradient(54% 56% at 12% 82%, rgba(18,66,80,.28), rgba(18,66,80,0) 72%),
+      linear-gradient(180deg, rgba(5,12,18,.12), rgba(5,10,14,.22));
+  }
+  body[data-shot="sword"] #shot-grade {
+    background:
+      radial-gradient(58% 54% at 22% 20%, rgba(118,196,226,.20), rgba(118,196,226,0) 68%),
+      radial-gradient(50% 52% at 82% 74%, rgba(255,160,92,.14), rgba(255,160,92,0) 70%),
+      linear-gradient(180deg, rgba(5,11,18,.16), rgba(4,9,14,.26));
+  }
+  body[data-shot="backhill"] #shot-grade {
+    background:
+      radial-gradient(58% 56% at 16% 34%, rgba(26,118,128,.24), rgba(26,118,128,0) 70%),
+      radial-gradient(56% 54% at 54% 72%, rgba(255,168,88,.17), rgba(255,168,88,0) 70%),
+      linear-gradient(180deg, rgba(3,10,16,.16), rgba(3,8,12,.30));
+  }
+  body.shot-on #top, body.shot-on #bottom, body.shot-on #touch-pad, body.shot-on #prompt,
+  body.shot-on #toast, body.shot-on #card, body.shot-on #scrim-top, body.shot-on #scrim-bottom,
+  body.shot-on #vignette { display: none !important; }
+  #shot-ui { position: fixed; inset: 0; z-index: 36; pointer-events: none; display: none; }
+  body.shot-on #shot-ui { display: block; }
+  body.shot-clean #shot-ui { display: none !important; }
+  .shot-cap { position: absolute; left: clamp(20px, 4vw, 46px); bottom: clamp(26px, 5vh, 52px);
+    max-width: min(520px, 82vw); pointer-events: none;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 42px rgba(0,0,0,.55); }
+  .shot-kicker { font-size: 11px; letter-spacing: .42em; color: rgba(240,215,154,.9); text-indent: .42em; }
+  .shot-title { margin-top: 10px; font-size: clamp(28px, 3.6vw, 46px); font-weight: 600; letter-spacing: .18em;
+    color: #fbf1d8; text-indent: .18em; line-height: 1.08; }
+  .shot-sub { margin-top: 10px; font-size: clamp(11.5px, 1.2vw, 14px); letter-spacing: .16em; color: rgba(236,225,204,.86); line-height: 1.8; }
+  .shot-rail { position: absolute; right: clamp(18px, 3vw, 40px); bottom: clamp(22px, 4vh, 42px);
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+  .shot-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; min-width: 44px; padding: 8px 13px; border-radius: 5px; cursor: pointer;
+    background: rgba(8,12,18,.66); border: 1px solid rgba(201,168,106,.42); color: #e9dcc0;
+    font-size: 12px; letter-spacing: .12em; line-height: 1;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .shot-btn:hover { border-color: rgba(240,215,154,.82); color: #fff6e0; }
+  .shot-btn.on { border-color: rgba(240,215,154,.92); color: #fff3d6; background: rgba(201,168,106,.2);
+    box-shadow: 0 0 18px rgba(201,168,106,.16); }
+  .shot-btn .shot-n { font-size: 10px; color: var(--gold); letter-spacing: .04em; }
+  .shot-exit { border-color: rgba(201,168,106,.28); color: #cfc4a9; }
+  @media (max-width: 760px) {
+    .shot-cap { left: 14px; right: 14px; bottom: 118px; max-width: none; }
+    .shot-title { font-size: clamp(24px, 7.6vw, 34px); letter-spacing: .12em; text-indent: .12em; }
+    .shot-kicker { font-size: 10px; letter-spacing: .28em; text-indent: .28em; }
+    .shot-sub { font-size: 11.5px; letter-spacing: .08em; }
+    .shot-rail { left: 10px; right: 10px; bottom: 14px; justify-content: center; gap: 5px; }
+    .shot-btn { padding: 7px 9px; font-size: 11.5px; letter-spacing: .06em; gap: 3px; }
+    .shot-btn .shot-n { display: none; }
+  }
+  @media (max-height: 620px) and (min-width: 761px) {
+    .shot-cap { bottom: 20px; }
+    .shot-rail { bottom: 18px; }
+  }
 
   /* ---------------- 顶栏 ---------------- */
   #top {
@@ -290,15 +356,65 @@
   .cg-btn.primary { background: rgba(201,168,106,.22); border-color: rgba(240,215,154,.86); color: #fff3d6; }
   .cg-btn:hover { border-color: var(--gold-hi); color: #fff8e8; }
 
-  /* ---------------- 加载遮罩 ---------------- */
+  /* ---------------- 加载遮罩（W7-B5：B1 云游主视觉 + 真实进度） ---------------- */
   #loading {
-    position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    position: fixed; inset: 0; z-index: 60; overflow: hidden; display: block;
     background: radial-gradient(ellipse at 50% 42%, #14222c 0%, #080d13 68%);
     transition: opacity .6s ease, visibility .6s ease;
   }
   #loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
-  #loading .ld-title { font-size: 30px; letter-spacing: .32em; color: #f3e9d2; text-indent: .32em; }
-  #loading .ld-sub { font-size: 11.5px; letter-spacing: .4em; color: var(--gold); text-indent: .4em; }
+  #loading .ld-art { position: absolute; inset: -2%; background: #0b1a24;
+    animation: ldInk 820ms cubic-bezier(.22,.72,.2,1) both; }
+  #loading .ld-art picture, #loading .ld-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #loading .ld-art img { transform: scale(1.05); animation: ldPush 14s ease-out both; }
+  #loading .ld-wash { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background:
+      radial-gradient(42% 34% at 18% 78%, rgba(240,215,154,.16), transparent 72%),
+      radial-gradient(46% 38% at 82% 22%, rgba(120,196,190,.16), transparent 74%);
+    animation: ldWash 900ms ease both; }
+  #loading .ld-shade { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 46%, rgba(4,7,11,.04) 0%, rgba(4,7,11,.36) 64%, rgba(3,5,9,.86) 100%),
+      linear-gradient(180deg, rgba(3,6,10,.42), transparent 28%, transparent 56%, rgba(3,5,9,.82)); }
+  #loading .ld-card { position: absolute; left: clamp(22px, 7vw, 92px); bottom: clamp(40px, 12vh, 120px);
+    z-index: 2; width: min(520px, 84vw); }
+  #loading .ld-kicker { font-size: 11px; letter-spacing: .42em; text-indent: .42em; color: rgba(240,215,154,.82);
+    text-shadow: 0 2px 14px rgba(0,0,0,.85); }
+  #loading .ld-title { margin-top: 12px; font-size: clamp(34px, 5.2vw, 64px); letter-spacing: .22em;
+    color: #fbf1d8; text-indent: .22em; text-shadow: 0 4px 28px rgba(0,0,0,.8), 0 0 42px rgba(240,215,154,.18); }
+  #loading .ld-ink { margin: 16px 0 12px; width: min(220px, 48vw); height: 2px;
+    background: linear-gradient(90deg, rgba(240,215,154,.9), rgba(240,215,154,.15) 72%, transparent); }
+  #loading .ld-sub { font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    font-size: 13px; line-height: 1.9; letter-spacing: .14em; color: rgba(238,228,206,.82); text-indent: 0; }
+  #loading .ld-bar { margin-top: 22px; width: min(340px, 70vw); height: 2px; overflow: hidden;
+    background: rgba(240,215,154,.16); border-radius: 2px; }
+  #loading .ld-bar i { display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, rgba(240,215,154,.55), #f0d79a);
+    box-shadow: 0 0 12px rgba(240,215,154,.55); transition: width .22s ease; }
+  #loading .ld-meta { margin-top: 9px; display: flex; align-items: baseline; justify-content: space-between;
+    width: min(340px, 70vw); font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10.5px; letter-spacing: .16em; color: rgba(240,215,154,.62); }
+  #loading .ld-meta em { font-style: normal; font-variant-numeric: tabular-nums; color: #f0d79a; }
+  #loading .ld-tip { margin-top: 10px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10.5px; line-height: 1.8; letter-spacing: .12em; color: rgba(232,225,210,.44); }
+  #loading .ld-lite { margin-top: 6px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10px; letter-spacing: .18em; color: rgba(240,215,154,.56); }
+  #loading .ld-links { margin-top: 14px; }
+  #loading.lite { background: radial-gradient(ellipse at 50% 42%, #14242c, #05070b 74%); }
+  #loading.lite .ld-art, #loading.lite .ld-wash { display: none; }
+  #loading.lite .ld-shade { background: linear-gradient(180deg, rgba(3,6,10,.28), transparent 40%, rgba(3,5,9,.72)); }
+  @keyframes ldInk { from { clip-path: circle(0% at 50% 52%); } to { clip-path: circle(150% at 50% 52%); } }
+  @keyframes ldPush { from { transform: scale(1.06); } to { transform: scale(1.015); } }
+  @keyframes ldWash { from { opacity: 0; } 45% { opacity: .9; } to { opacity: .55; } }
+  @media (max-width: 700px) {
+    #loading .ld-card { left: 20px; right: 20px; bottom: 34px; width: auto; }
+    #loading .ld-title { font-size: clamp(30px, 9vw, 44px); letter-spacing: .16em; text-indent: .16em; }
+    #loading .ld-sub { font-size: 12px; letter-spacing: .08em; }
+    #loading .ld-bar, #loading .ld-meta { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #loading .ld-art, #loading .ld-art img, #loading .ld-wash { animation-duration: 1ms !important; }
+  }
   #loading.error { color: #e6b3a7; font-size: 14px; letter-spacing: .08em; padding: 24px; text-align: center; }
   .ld-error-msg { line-height: 1.8; }
   .ld-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
@@ -335,12 +451,12 @@
     .brand-lx { font-size: 21px; }
     .brand-mod { font-size: 12px; }
     .brand-sub { display: none; }
-    #zone-pill { font-size: 10.5px; margin-top: 2px; padding: 4px 8px; }
+    #zone-pill { font-size: 12px; margin-top: 2px; padding: 4px 8px; }
     .top-right { align-items: stretch; flex: 1 1 100%; gap: 6px; }
-    .hud { align-self: flex-start; font-size: 10.5px; padding: 6px 8px; gap: 5px; }
-    .hud b { font-size: 11.5px; }
+    .hud { align-self: flex-start; font-size: 12px; padding: 6px 8px; gap: 5px; }
+    .hud b { font-size: 12px; }
     .top-actions { justify-content: flex-start; gap: 6px; }
-    .tbtn { min-height: 44px; min-width: 44px; padding: 0 10px; justify-content: center; font-size: 10.5px; letter-spacing: .06em; gap: 4px; }
+    .tbtn { min-height: 44px; min-width: 44px; padding: 0 9px; justify-content: center; font-size: 12px; letter-spacing: .04em; gap: 4px; }
     .tbtn .tb-n { display: none; }
     #hint { display: none; }
     #hint .hint-m { display: inline; }
@@ -350,16 +466,22 @@
     .energy-bar { max-width: none; flex: 1; }
     #skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
     .sk { min-width: 0; min-height: 44px; padding: 4px 2px; gap: 2px; border-radius: 5px; }
-    .sk .sk-key { font-size: 8px; padding: 0 3px; }
-    .sk .sk-name { font-size: 9.5px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .sk .sk-key { display: none; }
+    .sk .sk-name { font-size: 12px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .sk.need .sk-name::after { content: ""; }
     .sk .sk-cd { font-size: 12px; }
-    #prompt { bottom: 236px; min-height: 44px; font-size: 11.5px; padding: 8px 12px; }
-    .j-close { min-height: 44px; min-width: 44px; }
-    #toast { top: 84px; font-size: 11px; padding: 7px 12px; }
+    #skillbar .en-label { font-size: 12px; }
+    #prompt { bottom: 236px; min-height: 44px; font-size: 12px; padding: 8px 12px; }
+    #prompt .p-key { font-size: 12px; }
+    .j-close { min-height: 44px; min-width: 44px; font-size: 12px; }
+    #toast { top: 84px; font-size: 12px; padding: 7px 12px; }
     #card { top: 156px; padding: 14px 16px; }
+    #card-kicker { font-size: 12px; }
     #card-title { font-size: 18px; }
-    #card-text { font-size: 12px; }
+    #card-text { font-size: 13px; }
+    .j-prog, .j-mark { font-size: 12px; }
+    .cg-kicker { font-size: 12px; }
+    #touch-pad .tp-btn { font-size: 12px; }
     .j-panel { padding: 16px 14px; }
     .cg-title { letter-spacing: .12em; }
     .cg-hint { bottom: 22px; }
@@ -368,6 +490,130 @@
     #hint { max-width: 26vw; }
     .sk { min-width: 62px; padding: 6px 8px; }
   }
+
+  /* ---------------- W7-D2 云游斗法点（三区各 1 个） ---------------- */
+  #prompt .p-key.wide { width: auto; min-width: 22px; padding: 0 6px; font-size: 10px; letter-spacing: .04em; }
+  .j-sub { margin: 14px 0 2px; font-size: 10.5px; letter-spacing: .24em; color: var(--gold-hi); opacity: .9; }
+  #duel {
+    position: fixed; left: 0; right: 0; bottom: 18px; z-index: 38;
+    display: none; justify-content: center; padding: 0 12px; pointer-events: none;
+  }
+  #duel.show { display: flex; }
+  #duel [hidden] { display: none !important; }
+  .duel-panel {
+    pointer-events: none; width: min(620px, 100%); max-height: min(42vh, 324px); overflow: hidden;
+    padding: 13px 18px 12px; border-radius: 8px;
+    background: linear-gradient(180deg, rgba(12,18,24,.88), rgba(7,11,16,.92));
+    border: 1px solid rgba(201,168,106,.48); color: #f2e6c9;
+    box-shadow: 0 18px 48px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  #duel.hit .duel-panel {
+    border-color: rgba(255,236,184,.95);
+    box-shadow: 0 0 0 1px rgba(240,215,154,.45), 0 0 34px rgba(240,215,154,.28), 0 18px 48px rgba(0,0,0,.55);
+  }
+  .duel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 10.5px; letter-spacing: .16em; color: var(--gold-hi); }
+  .duel-head #duel-zone { color: #cfc4a9; }
+  .duel-title-row { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  #duel-name { font-size: 19px; letter-spacing: .18em; color: #f8eed8; font-weight: 600; }
+  #duel-foe { font-size: 11px; letter-spacing: .12em; color: #b8ab8e; }
+  .duel-stage { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  #duel-ring { --p: 0; position: relative; flex: 0 0 auto; width: 86px; height: 86px; display: flex; align-items: center; justify-content: center; }
+  #duel-ring .duel-aim {
+    position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(201,168,106,.72);
+    transform: scale(calc(1.55 - .55 * var(--p))); opacity: calc(.4 + .6 * var(--p));
+    box-shadow: inset 0 0 18px rgba(240,215,154,.12);
+  }
+  #duel-ring .duel-aim2 { position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed rgba(201,168,106,.5); }
+  #duel-ring .duel-core {
+    position: relative; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(240,215,154,.32), rgba(201,168,106,.08));
+    border: 1px solid rgba(240,215,154,.6); color: var(--gold-hi); font-size: 12px; letter-spacing: 0;
+  }
+  #duel.window .duel-core {
+    background: radial-gradient(circle, rgba(255,236,184,.6), rgba(201,168,106,.18));
+    border-color: #ffe6ac; box-shadow: 0 0 22px rgba(255,220,150,.55);
+    animation: duelCore .55s ease-in-out infinite;
+  }
+  #duel.window .duel-aim { border-color: #ffe2a6; box-shadow: 0 0 26px rgba(255,220,150,.35), inset 0 0 18px rgba(240,215,154,.2); }
+  @keyframes duelCore { 0%, 100% { transform: scale(.96); } 50% { transform: scale(1.08); } }
+  .duel-copy { flex: 1 1 auto; min-width: 0; }
+  #duel-cue { font-size: 14px; letter-spacing: .18em; color: #f4e8cc; }
+  #duel.window #duel-cue { color: #ffe3a4; text-shadow: 0 0 16px rgba(240,215,154,.35); }
+  #duel-line { margin-top: 4px; font-size: 11.5px; line-height: 1.6; letter-spacing: .05em; color: #b8ac93; min-height: 2.2em; }
+  .duel-pips { display: flex; gap: 6px; margin-top: 7px; }
+  .duel-pip { width: 26px; height: 4px; border-radius: 2px; background: rgba(201,168,106,.2); border: 1px solid rgba(201,168,106,.28); }
+  .duel-pip.current { background: rgba(240,215,154,.32); }
+  .duel-pip.hit { background: linear-gradient(90deg, #c9a86a, #ffe6ac); border-color: #ffe6ac; }
+  .duel-pip.miss { background: rgba(190,82,66,.45); border-color: rgba(190,82,66,.75); }
+  .duel-keys { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .08em; color: #cfc2a6; }
+  .duel-keys .hk { display: inline-block; padding: 2px 6px; border: 1px solid rgba(201,168,106,.4); border-radius: 3px; font-size: 10px; color: #f0e2c2; background: rgba(8,12,18,.55); }
+  .duel-keys .duel-toggle { margin-left: auto; font-size: 10px; color: #9d937c; }
+  .duel-result { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(201,168,106,.2); }
+  #duel-res-title { font-size: 15px; letter-spacing: .16em; color: #f6ebd2; }
+  #duel.win #duel-res-title { color: #ffe3a4; }
+  #duel-res-text { margin: 5px 0 0; font-size: 11.5px; line-height: 1.65; color: #beb298; }
+  #duel-res-reward { margin-top: 6px; font-size: 12px; letter-spacing: .1em; color: #e9cf94; }
+  .duel-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; pointer-events: auto; }
+  .duel-btn {
+    min-height: 44px; min-width: 96px; padding: 8px 16px; border-radius: 5px; cursor: pointer;
+    font-size: 12px; letter-spacing: .12em; background: rgba(8,12,18,.7);
+    border: 1px solid rgba(201,168,106,.45); color: #eadfc6; pointer-events: auto;
+  }
+  .duel-btn.primary { background: rgba(201,168,106,.22); border-color: rgba(240,215,154,.86); color: #fff3d6; }
+  .duel-btn:hover { border-color: var(--gold-hi); color: #fff8e8; }
+  #duel.result .duel-stage { display: none; }
+  #duel.reduced .duel-aim { transform: none !important; opacity: 1; }
+  #duel.reduced .duel-core, #duel.reduced.window .duel-core { animation: none !important; }
+  #duel.reduced .duel-panel { transition: none !important; }
+  body.duel-on #bottom, body.duel-on #touch-pad, body.duel-on #prompt, body.duel-on .top-actions { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #duel .duel-aim { transform: none !important; opacity: 1; }
+    #duel .duel-core, #duel.window .duel-core { animation: none !important; }
+    .duel-panel { transition: none !important; }
+  }
+  @media (max-width: 760px) {
+    #duel { bottom: 10px; padding: 0 8px; }
+    .duel-panel { padding: 10px 12px 9px; max-height: min(28vh, 260px); }
+    .duel-stage { gap: 10px; margin-top: 6px; }
+    #duel-ring { width: 68px; height: 68px; }
+    #duel-ring .duel-core { width: 30px; height: 30px; font-size: 10px; }
+    #duel-name { font-size: 16px; }
+    #duel-foe { font-size: 10px; }
+    #duel-cue { font-size: 12.5px; }
+    #duel-line { font-size: 10.5px; }
+    .duel-pips { margin-top: 5px; }
+    .duel-actions { justify-content: stretch; }
+    .duel-btn { flex: 1 1 0; min-width: 0; padding: 8px 10px; }
+  }
+  /* ---------------- W7-B7：390 竖屏横屏提示 ---------------- */
+  #rotate-hint {
+    position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(4, 7, 11, .86);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  #rotate-hint[hidden] { display: none; }
+  .rh-card {
+    width: min(320px, 100%); padding: 22px 18px 18px; text-align: center; border-radius: 10px;
+    border: 1px solid rgba(201, 168, 106, .42);
+    background: linear-gradient(180deg, rgba(18, 24, 31, .98), rgba(8, 12, 18, .98));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .62);
+  }
+  .rh-icon {
+    width: 58px; height: 58px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201, 168, 106, .42); border-radius: 50%;
+    color: var(--gold-hi); font-size: 30px; line-height: 1;
+  }
+  .rh-title { margin: 0; font-size: 20px; letter-spacing: .16em; font-weight: 600; color: #f6ebd2; }
+  .rh-text { margin: 10px 0 16px; font-size: 14px; line-height: 1.8; letter-spacing: .06em; color: #cfc4a9; }
+  .rh-btn {
+    min-height: 44px; min-width: 44px; padding: 10px 18px; border-radius: 6px; cursor: pointer;
+    border: 1px solid rgba(201, 168, 106, .5); background: rgba(8, 12, 18, .72);
+    color: #f2e6c9; font-family: inherit; font-size: 13px; letter-spacing: .12em;
+  }
+  .rh-btn:hover { border-color: var(--gold-hi); color: #fff6e0; }
+  @media (prefers-reduced-motion: reduce) { .rh-icon { animation: none; } }
 </style>
 </head>
 <body>
@@ -375,6 +621,7 @@
 <div id="scrim-top"></div>
 <div id="scrim-bottom"></div>
 <div id="vignette"></div>
+<div id="shot-grade" aria-hidden="true"></div>
 
 <header id="top">
   <div class="brand">
@@ -393,6 +640,7 @@
       <span>破</span><b id="hud-broken">0</b>
     </div>
     <nav class="top-actions" aria-label="页面操作">
+      <button class="tbtn" id="btn-shot" type="button">机位 <span class="tb-n">P</span></button>
       <button class="tbtn" id="btn-journal" type="button">见闻册 <span class="tb-n">J</span></button>
       <button class="tbtn" id="btn-audio" type="button">音效 <span class="tb-n" id="audio-txt">开</span></button>
       <a class="tbtn" id="btn-map" href="./scenes.html?scene=map" title="回舆图">回舆图</a>
@@ -411,12 +659,38 @@
 <button id="prompt" type="button" aria-live="polite"></button>
 <div id="toast" role="status"></div>
 
+<!-- W7-D2 · 云游斗法点：按提示（空格 / 左键）命中 3 次；成功 +见闻/灵石；失败可重试 -->
+<div id="duel" role="region" aria-live="polite" aria-label="云游斗法">
+  <div class="duel-panel">
+    <div class="duel-head"><span id="duel-zone">壹 · 山门 · 云阶</span><span id="duel-round">第 1 / 3 剑</span></div>
+    <div class="duel-title-row"><b id="duel-name">山门试剑</b><span id="duel-foe">对 · 守山石傀</span></div>
+    <div class="duel-stage">
+      <div id="duel-ring"><span class="duel-aim"></span><span class="duel-aim2"></span><span class="duel-core">剑</span></div>
+      <div class="duel-copy">
+        <div id="duel-cue">凝势 · 看准破绽</div>
+        <div id="duel-line">石傀举臂，剑脊上浮起一线金光。</div>
+      </div>
+    </div>
+    <div class="duel-pips" id="duel-pips"></div>
+    <div class="duel-keys" id="duel-keys"><span class="hk">空格</span><span class="hk">左键</span><span>命中 3 次 · 8–12 秒</span><span class="duel-toggle">Esc 收势</span></div>
+    <div class="duel-result" id="duel-result" hidden>
+      <div id="duel-res-title">胜 · 斗法见闻已录</div>
+      <p id="duel-res-text"></p>
+      <div id="duel-res-reward"></div>
+    </div>
+    <div class="duel-actions" id="duel-actions" hidden>
+      <button class="duel-btn primary" id="duel-retry" type="button">再战一场</button>
+      <button class="duel-btn" id="duel-exit" type="button">收势</button>
+    </div>
+  </div>
+</div>
+
 <footer id="bottom">
   <div id="hint">
     <span class="hint-d">
       <span class="hk">W/S</span>前行·减速 <span class="hk">A/D</span>转向 <span class="hk">Shift</span>风雷冲刺
       <span class="hk">Space/C</span>升降 <span class="hk">拖动</span>转头 <span class="hk">1-5</span>术法
-      <span class="hk">左键</span>九剑 <span class="hk">右键</span>斩空诀 <span class="hk">E</span>交互 <span class="hk">J</span>见闻册 <span class="hk">V</span>第一人称
+      <span class="hk">左键</span>九剑 <span class="hk">右键</span>斩空诀 <span class="hk">E</span>交互 <span class="hk">J</span>见闻册 <span class="hk">V</span>第一人称 <span class="hk">P</span>机位
     </span>
     <span class="hint-m">左下按钮前进/转向/升降/冲刺 · 拖动转头 · 点下方技能 · 靠近光点/落点后点提示</span>
   </div>
@@ -443,7 +717,7 @@
 
 <div id="cg-fade"></div>
 <div id="cg" role="dialog" aria-modal="true" aria-label="后山秘境入场">
-  <div class="cg-art"><img id="cg-img" src="./assets/scenes/resp/realm-v3-960.jpg" alt="" /></div>
+  <div class="cg-art"><img id="cg-img" src="./assets/scenes/resp/realm-v3-960.webp" alt="" /></div>
   <div class="cg-veil"></div>
   <div class="cg-text">
     <div class="cg-kicker">灵墟 · 后山</div>
@@ -472,11 +746,75 @@
   </div>
 </div>
 
-<div id="loading">
-  <div class="ld-title">灵墟 · 云游</div>
-  <div class="ld-sub">御剑入山</div>
-  <div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>
+<div id="rotate-hint" role="dialog" aria-modal="false" aria-label="云游横屏提示" hidden>
+  <div class="rh-card">
+    <div class="rh-icon" aria-hidden="true">↻</div>
+    <h2 class="rh-title">请横屏游玩 · 云游</h2>
+    <p class="rh-text">御剑云游按横屏构图，旋转手机后视野更完整。<br />也可先竖屏试一试。</p>
+    <button class="rh-btn" id="rotate-hint-dismiss" type="button">仍要竖屏游玩</button>
+  </div>
 </div>
+
+<div id="shot-ui" aria-label="云游机位">
+  <div class="shot-cap">
+    <div class="shot-kicker" id="shot-kicker">机位 01 / 03 · 山门</div>
+    <div class="shot-title" id="shot-title">山门 · 云阶</div>
+    <div class="shot-sub" id="shot-sub">石阶自云里下来，人自石阶上进去。</div>
+  </div>
+  <div class="shot-rail" role="group" aria-label="选择机位">
+    <button class="shot-btn" type="button" data-shot="gate" aria-pressed="false"><span class="shot-n">壹</span>山门</button>
+    <button class="shot-btn" type="button" data-shot="sword" aria-pressed="false"><span class="shot-n">贰</span>剑冢</button>
+    <button class="shot-btn" type="button" data-shot="backhill" aria-pressed="false"><span class="shot-n">叁</span>后山</button>
+    <button class="shot-btn shot-exit" type="button" id="btn-shot-exit">退出机位 <span class="shot-n">P</span></button>
+  </div>
+
+<div id="loading" role="status" aria-live="polite" aria-label="正在进入云游">
+  <div class="ld-art" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="./assets/art/w7/keyart-yujian-9x16.webp" type="image/webp">
+      <source media="(max-aspect-ratio: 3/4)" srcset="./assets/art/w7/keyart-yujian-9x16.jpg" type="image/jpeg">
+      <source srcset="./assets/art/w7/keyart-yujian-16x9.webp" type="image/webp">
+      <img id="ld-img" src="./assets/art/w7/keyart-yujian-16x9.jpg" alt="" decoding="async">
+    </picture>
+  </div>
+  <div class="ld-wash" aria-hidden="true"></div>
+  <div class="ld-shade" aria-hidden="true"></div>
+  <div class="ld-card">
+    <div class="ld-kicker">云游 · 御剑</div>
+    <div class="ld-title">御剑穿云</div>
+    <div class="ld-ink"></div>
+    <div class="ld-sub">山海在脚下，巨构在云中。</div>
+    <div class="ld-bar" role="img" aria-label="加载进度"><i id="ld-bar"></i></div>
+    <div class="ld-meta"><span id="ld-phase">正在铺开云海</span><em id="ld-pct">0%</em></div>
+    <div class="ld-tip" id="ld-tip">风从剑脊两侧过，别急着落。</div>
+    <div class="ld-lite" id="ld-lite" hidden>轻量加载 · 低画质 / 弱网</div>
+    <div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  /* W7-B5：弱网 / 低画质 / 减少动效 → 第一帧前切轻量版，不下载云游主视觉。 */
+  (function () {
+    var lite = false;
+    try {
+      var qs = new URLSearchParams(location.search);
+      var st = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+      var c = navigator.connection || {};
+      lite = qs.get('lite') === '1' || qs.get('lowq') === '1' || qs.get('q') === 'low' || st.quality === 'low' ||
+        !!st.reduceMotion || !!c.saveData || /^(slow-2g|2g|3g)$/.test(String(c.effectiveType || ''));
+    } catch (e) { /* ignore */ }
+    window.__lxLoading = { real: true, version: 'w7-b5.1', startedAt: performance.now(), percent: 0, doneWeight: 0, totalWeight: 0, phase: '载入脚本', tasks: [], finished: false };
+    var b = document.getElementById('loading');
+    if (!b) return;
+    if (lite) {
+      b.classList.add('lite');
+      var p = b.querySelector('.ld-art picture'); if (p) p.remove();
+      var s = document.getElementById('ld-lite'); if (s) s.hidden = false;
+    }
+  })();
+</script>
 <noscript>
   <div style="position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 42%, #14222c 0%, #080d13 68%);color:#d9cba8;font-family:serif;text-align:center;padding:24px">
     <div>云游需要启用 JavaScript 才能御剑入山。</div>
@@ -485,5 +823,21 @@
 </noscript>
 
 <script src="./yujian.js"></script>
+<script>
+  /* W7-B7：竖屏窄屏给出横屏提示；仅本次页面内可关闭，不写存档 / 不改路由 */
+  (function () {
+    var el = document.getElementById('rotate-hint');
+    if (!el) return;
+    var mq = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-width: 760px)') : null;
+    var dismissed = false;
+    function sync() { el.hidden = dismissed || !(mq && mq.matches); }
+    var btn = document.getElementById('rotate-hint-dismiss');
+    if (btn) btn.addEventListener('click', function () { dismissed = true; sync(); });
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    window.addEventListener('orientationchange', sync);
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+</script>
 </body>
 </html>

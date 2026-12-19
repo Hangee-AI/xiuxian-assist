@@ -15,6 +15,7 @@ import * as life from './life.js';
 import { SAVE_KEY } from './save-keys.js';
 import { SHARED_TEX } from './shijing/tex.js';
 import { createAudio } from './shijing/audio.js';
+import * as bgm from './bgm.js';
 import * as explore from './shijing/explore.js';
 import * as vitals from './vitals.js';
 import { EXPLORE_SCENES, SHIJING_RULES } from './shijing/explore_data.js';
@@ -57,11 +58,11 @@ const BUILDERS = {
 
 /* 每景的光照：hemi [天, 地, 强]；sun [色, 强, 偏移, 目标]；rim 轮廓光 [色, 强, 偏移]；exp 曝光 */
 const LIGHTS = {
-  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.28], sun: ['#ffd0a0', 3.0, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.55, [18, 18, -22]], exp: 1.04 },
-  abyss: { hemi: ['#9cbcc6', '#35443f', 1.2], sun: ['#e8eedc', 2.3, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.6, [-14, 14, -20]], exp: 1.09 },
-  grove: { hemi: ['#a8c0b8', '#33443a', 1.2], sun: ['#f0e2c2', 2.4, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.5, [16, 20, -18]], exp: 1.08 },
-  burn: { hemi: ['#94a0bc', '#3c3228', 0.94], sun: ['#ffbe88', 2.0, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.65, [16, 14, -20]], exp: 1.07 },
-  deep: { hemi: ['#b4cccc', '#3e4a40', 1.24], sun: ['#ffe2bc', 2.65, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.55, [-16, 18, -20]], exp: 1.06 },
+  back: { hemi: ['#c2d8e0', '#5d5a4a', 1.22], sun: ['#ffd0a0', 3.2, [24, 34, 16], [0, 3.2, -3]], rim: ['#bcd8ff', 0.62, [18, 18, -22]], exp: 1.08 },
+  abyss: { hemi: ['#9cbcc6', '#35443f', 1.14], sun: ['#e8eedc', 2.5, [16, 28, 18], [0, 3, -4]], rim: ['#bfe0e6', 0.68, [-14, 14, -20]], exp: 1.12 },
+  grove: { hemi: ['#a8c0b8', '#33443a', 1.15], sun: ['#f0e2c2', 2.6, [16, 30, 14], [0, 2, -2]], rim: ['#d8e6c8', 0.58, [16, 20, -18]], exp: 1.1 },
+  burn: { hemi: ['#94a0bc', '#3c3228', 0.9], sun: ['#ffbe88', 2.1, [12, 18, 20], [1, 3.5, -4]], rim: ['#ffb070', 0.75, [16, 14, -20]], exp: 1.1 },
+  deep: { hemi: ['#b4cccc', '#3e4a40', 1.18], sun: ['#ffe2bc', 2.85, [18, 32, 14], [0, 3, -4]], rim: ['#d0e6dc', 0.65, [-16, 18, -20]], exp: 1.1 },
 };
 
 const POINT_MAP = new Map(ALL_POINTS.map((p) => [p.id, p]));
@@ -111,7 +112,7 @@ const openingEl = $('opening');
       openingEl.style.backgroundPosition = 'center';
     } catch { /* ignore */ }
   };
-  img.src = './assets/scenes/resp/realm-v3-960.jpg';
+  img.src = './assets/scenes/resp/realm-v3-960.webp';
 })();
 const fallbackEl = $('fallback');
 const hudDao = $('hud-dao');
@@ -167,6 +168,17 @@ const keys = new Set();
 const joy = { x: 0, y: 0 };
 const walk = { active: false, p: null, tx: 0, tz: 0, t: 0, stuck: 0 };
 const audio = createAudio();
+/* W7-C2：后山场景 BGM，首次交互后起播（移动端触摸也认）；音量/静音沿用全局设置。 */
+let bgmKicked = false;
+function kickBgm() {
+  if (bgmKicked) return;
+  bgmKicked = true;
+  try { bgm.start({ scene: 'backhill' }); } catch { /* ignore */ }
+}
+window.addEventListener('pointerdown', kickBgm, { capture: true, passive: true });
+window.addEventListener('touchstart', kickBgm, { capture: true, passive: true });
+window.addEventListener('keydown', kickBgm, { capture: true });
+
 const swMap = new Map();
 const clock = { last: 0 };
 const _v = new THREE.Vector3();

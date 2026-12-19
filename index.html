@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- W7-B5 触碰标注：标题页离页过场改走 src/w7b5.js（到站主视觉 + 墨迹题字，0.76s/轻量 0.32s/减少动效 0ms，可跳过）；未改路由与存档 key。 -->
+<!-- W7-B8F 标注段（碰热文件）：标题页首帧主视觉由 H-03 keyart-v3-a 换为 B1 keyart-title-16x9（只换引用，未改三帧时序/路由/存档 key）。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -34,7 +36,7 @@
         .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
         .title-rail { display: none; }
       }
-      /* H-03W：标题主视觉走 keyart-v3-a，按视口给 srcset；图未到先垫暗青渐变 */
+      /* W7-B8F：标题主视觉已接 B1 keyart-title-16x9（1920×1080 WebP）；图未到先垫暗青渐变 */
       .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
       .title-bg img { opacity: 0; transition: opacity 520ms ease; }
       .title-bg img.ready { opacity: 1; }
@@ -190,6 +192,168 @@
         padding: 10px; border: 1px solid rgba(216, 184, 119, .3); border-radius: 2px;
         background: rgba(4, 7, 12, .6); color: #f2e6c9; font-family: inherit;
         font-size: 12px; line-height: 1.6; resize: vertical; }
+
+      /* ================= W7-A3 标题页 2.0 =================
+         三帧主视觉（山门 / 云游 / 后山）慢推 + 交叉淡入；标题与副标呼吸；
+         开放式排版（去箱体）+ 八项菜单 + 三幕章节指示；全部用 #intro 提权覆盖 style.css。 */
+      #intro .title-bg { inset: -56px; animation: none; transform: none;
+        filter: brightness(.8) saturate(.98) contrast(1.06); }
+      #intro .title-bg .title-bg-motion { position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 44%; opacity: .5;
+        animation: titleBreeze 16s ease-in-out infinite alternate; }
+      #intro .tb-frame { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        transition: opacity 1900ms cubic-bezier(.4, 0, .2, 1); will-change: opacity, transform; }
+      #intro .tb-frame.on { opacity: 1; }
+      #intro .tb-frame.on.active { animation: titleFramePush 9.2s ease-out both; }
+      #intro .tb-frame img { opacity: 1 !important; transition: none; object-fit: cover; object-position: center 46%; }
+      #intro .tb-frame[data-frame="gate"] img { object-position: center 42%; }
+      #intro .tb-frame[data-frame="yun"] img { object-position: center 48%; }
+      #intro .tb-frame[data-frame="back"] img { object-position: center 54%; }
+      @keyframes titleFramePush {
+        from { transform: scale(1.045) translate3d(0, 0, 0); }
+        to { transform: scale(1.135) translate3d(-1.2%, -0.8%, 0); }
+      }
+      #intro .title-shade {
+        background:
+          linear-gradient(96deg, rgba(3, 5, 9, .95) 0%, rgba(3, 5, 9, .84) 28%, rgba(3, 5, 9, .5) 54%, rgba(4, 6, 10, .16) 80%, rgba(4, 6, 10, .38) 100%),
+          linear-gradient(180deg, rgba(3, 4, 8, .46), transparent 24%, transparent 58%, rgba(2, 3, 6, .84));
+      }
+      #intro .title-shell {
+        width: min(560px, calc(100vw - 56px));
+        margin-left: calc(clamp(28px, 8.2vw, 136px) + env(safe-area-inset-left, 0px));
+        padding-top: calc(26px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        animation: titleRise 680ms cubic-bezier(.2, .9, .25, 1) both;
+      }
+      #intro .title-shell::before { display: none; }
+      #intro .title-shell::after { left: -26px; top: 34px; bottom: 40px; }
+      #intro .title-crest { gap: 22px; }
+      #intro .intro-seal { width: 58px; height: 58px; font-size: 27px; }
+      #intro .intro-title {
+        font-size: clamp(62px, 6.8vw, 104px); letter-spacing: .28em; text-indent: .28em;
+        color: #f5e2b8;
+        animation: titleBreath 5.6s ease-in-out infinite;
+      }
+      @keyframes titleBreath {
+        0%, 100% { text-shadow: 0 0 28px rgba(232, 201, 138, .22), 0 2px 0 rgba(0, 0, 0, .38); }
+        50% { text-shadow: 0 0 58px rgba(246, 222, 170, .52), 0 2px 0 rgba(0, 0, 0, .38); }
+      }
+      #intro .title-en { margin-top: 8px; letter-spacing: .58em; color: rgba(232, 201, 138, .48); }
+      #intro .intro-sub {
+        margin: 18px 0 26px; font-size: 13.5px; letter-spacing: .3em;
+        color: rgba(232, 222, 202, .66);
+        animation: titleSubBreath 5.6s ease-in-out infinite;
+      }
+      @keyframes titleSubBreath {
+        0%, 100% { opacity: .62; }
+        50% { opacity: 1; }
+      }
+      #intro .title-menu { width: min(400px, 100%); gap: 0; }
+      #intro .title-item {
+        padding: 15px 16px 14px; border-bottom-color: rgba(232, 201, 138, .14);
+        background: linear-gradient(90deg, rgba(6, 9, 14, .34), transparent 88%);
+      }
+      #intro .title-item {
+        min-height: 58px; border-color: rgba(232, 201, 138, .26);
+        border-left: 2px solid rgba(214, 116, 90, .55);
+        border-radius: 3px;
+      }
+      #intro .title-item.primary {
+        min-height: 64px; border-color: rgba(255, 238, 200, .85);
+        background: linear-gradient(180deg, #f7e3b6, #d7b475);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .32), 0 0 30px rgba(232, 201, 138, .16);
+      }
+      #intro .title-item.primary .ti-cn { color: #1b140a; text-shadow: none; }
+      #intro .title-item.primary .ti-en { color: rgba(27, 20, 10, .62); }
+      #intro .title-item:hover,
+      #intro .title-item:focus-visible {
+        background: linear-gradient(90deg, rgba(232, 201, 138, .16), rgba(232, 201, 138, .04));
+        border-color: rgba(232, 201, 138, .5);
+      }
+      #intro .title-item.primary:hover,
+      #intro .title-item.primary:focus-visible {
+        background: linear-gradient(180deg, #fff0c9, #e8c98a);
+        border-color: #fff2d4;
+      }
+      #intro .title-item.primary:hover .ti-cn,
+      #intro .title-item.primary:focus-visible .ti-cn { color: #171108; }
+      #intro .title-item::after {
+        content: "›"; margin-left: auto; padding-left: 10px; font-family: var(--serif);
+        font-size: 17px; line-height: 1; color: var(--gold-hi);
+        opacity: 0; transform: translateX(-6px); transition: opacity 220ms ease, transform 220ms ease;
+      }
+      #intro .title-item.primary::after { color: #2a1f10; }
+      #intro .title-item:hover::after,
+      #intro .title-item:focus-visible::after { opacity: .9; transform: none; }
+      #intro .title-item[disabled]::after { display: none; }
+      #intro .title-quick { margin-top: 8px; }
+      #intro .title-secondary {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 4px; width: min(400px, 100%); margin-top: 14px; opacity: 1;
+        border-top: 1px solid rgba(232, 201, 138, .08);
+      }
+      #intro .title-secondary button {
+        justify-content: flex-start; min-width: 0; min-height: 44px; padding: 0 8px;
+        font-size: 12px; letter-spacing: .18em; color: rgba(217, 211, 198, .56);
+        border-bottom: 1px solid rgba(232, 201, 138, .06);
+        transition: color 200ms ease, background 200ms ease;
+      }
+      #intro .title-secondary button + button::before { content: none; }
+      #intro .title-secondary button:hover,
+      #intro .title-secondary button:focus-visible {
+        color: var(--gold-hi); outline: none;
+        background: linear-gradient(90deg, rgba(232, 201, 138, .08), transparent 90%);
+      }
+      #intro .title-save { margin-top: 16px; }
+      #intro .title-foot { margin-top: 22px; }
+      #intro .title-scenes {
+        position: absolute; right: clamp(24px, 5vw, 84px); bottom: clamp(26px, 5vh, 54px);
+        z-index: 2; display: flex; align-items: center; gap: 18px; pointer-events: none;
+        font-family: var(--serif); font-size: 10px; letter-spacing: .24em;
+        color: rgba(217, 211, 198, .34);
+      }
+      #intro .title-scenes span { position: relative; padding-top: 10px; transition: color 700ms ease; }
+      #intro .title-scenes span::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+        background: rgba(232, 201, 138, .2); transition: background 700ms ease, box-shadow 700ms ease;
+      }
+      #intro .title-scenes span.on { color: rgba(246, 230, 192, .92); }
+      #intro .title-scenes span.on::before { background: var(--gold); box-shadow: 0 0 12px rgba(232, 201, 138, .75); }
+      @media (max-width: 700px) {
+        #intro .title-bg { inset: -28px; }
+        #intro .title-shell { width: calc(100vw - 44px); margin-left: 22px;
+          padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+        #intro .title-crest { gap: 14px; }
+        #intro .intro-seal { width: 46px; height: 46px; font-size: 22px; }
+        #intro .intro-title { font-size: clamp(48px, 15vw, 62px); }
+        #intro .intro-sub { margin: 14px 0 20px; font-size: 12px; letter-spacing: .22em; }
+        #intro .title-item { padding: 12px 12px 11px; }
+        #intro .title-item .ti-cn { font-size: 19px; }
+        #intro .title-secondary button { justify-content: center; padding: 0 2px;
+          font-size: 11.5px; letter-spacing: .08em; }
+        #intro .title-save { margin-top: 14px; padding: 8px 10px; }
+        #intro .title-foot { margin-top: 18px; }
+        #intro .title-keys { display: none; }
+        #intro .title-meta { font-size: 9.5px; }
+        #intro .title-scenes { display: none; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        #intro .title-shell { padding-top: 10px; padding-bottom: 10px; }
+        #intro .intro-title { font-size: clamp(32px, 5vw, 46px); }
+        #intro .intro-sub { margin: 8px 0 10px; }
+        #intro .title-item { padding: 7px 10px 6px; }
+        #intro .title-secondary button { min-height: 36px; }
+        #intro .title-foot { margin-top: 10px; }
+        #intro .title-scenes { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #intro .tb-frame, #intro .tb-frame.on.active { animation: none !important; transform: none !important; }
+        #intro .intro-title, #intro .intro-sub { animation: none !important; }
+      }
+      html[data-motion="reduce"] #intro .tb-frame,
+      html[data-motion="reduce"] #intro .tb-frame.on.active { animation: none !important; transform: none !important; }
+      html[data-motion="reduce"] #intro .intro-title,
+      html[data-motion="reduce"] #intro .intro-sub { animation: none !important; opacity: 1 !important; }
     </style>
     <script>
       /* K-28：标题页第一帧之前先应用本机设置，避免字号 / 对比度闪一下。
@@ -216,7 +380,7 @@
       <div id="vignette"></div>
 
       <div id="opening-cg" hidden>
-        <video id="opening-video" muted playsinline preload="auto" poster="./assets/video/intro-a-poster.jpg"></video>
+        <video id="opening-video" muted playsinline preload="auto" poster="./assets/art/w7/keyart-title-16x9.webp"></video>
         <div class="opening-shade" aria-hidden="true"></div>
         <div class="opening-heading" id="opening-heading" aria-hidden="true">
           <h1>灵墟</h1>
@@ -230,42 +394,44 @@
       <div id="intro">
         <div class="title-bg" id="title-bg" aria-hidden="true">
           <img class="title-bg-motion ready" src="./assets/scenes/gate-lite.webp" alt="" />
-        </div>
-        <script>
-          /* H-03W：首屏先画渐变占位与标题，等第一帧落定再拉主视觉，别和 CSS/JS 抢带宽。
-             keyart-v3-a（山门云阶）：移动端 960w、桌面 1600w、高分屏 2560w；WebP 优先、JPG 兜底。
-             LX-INT5：K-19T 的 gate-lite 作为底层动态占位保留（keyart 加载后覆盖在其上）。 */
-          (function () {
-            function mountTitleArt() {
+          <script>
+            /* W7-A3 标题页 2.0：第一帧「山门」在解析到这里时立刻挂载，不等 load / 字体 / 模块脚本，
+               保证首屏 ≤1.5 秒可见；云游 / 后山两帧由 main.js 稍后挂载并开始慢推交叉淡入。
+               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
+            (function () {
               var host = document.getElementById('title-bg');
-              if (!host || host.querySelector('picture')) return;
+              if (!host) return;
+              var frame = document.createElement('div');
+              frame.className = 'tb-frame on active';
+              frame.id = 'tb-gate';
+              frame.dataset.frame = 'gate';
               var pic = document.createElement('picture');
+              var portraitWebp = document.createElement('source');
+              portraitWebp.media = '(orientation: portrait)';
+              portraitWebp.type = 'image/webp';
+              portraitWebp.sizes = '100vw';
+              portraitWebp.srcset = './assets/art/w7/keyart-title-9x16.webp 1080w';
               var webp = document.createElement('source');
               webp.type = 'image/webp';
               webp.sizes = '100vw';
-              webp.srcset = './assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w';
+              webp.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
               var img = document.createElement('img');
-              img.width = 2560;
-              img.height = 1440;
+              img.width = 1920;
+              img.height = 1080;
               img.alt = '';
               img.decoding = 'async';
+              img.fetchPriority = 'high';
               img.sizes = '100vw';
-              img.srcset = './assets/scenes/resp/keyart-v3-a-960.jpg 960w, ./assets/scenes/resp/keyart-v3-a-1600.jpg 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w';
-              img.src = './assets/scenes/resp/keyart-v3-a-1600.jpg';
-              img.onload = function () { img.classList.add('ready'); };
-              img.onerror = function () { img.remove(); };
+              img.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
+              img.src = './assets/art/w7/keyart-title-16x9.webp';
+              pic.appendChild(portraitWebp);
               pic.appendChild(webp);
               pic.appendChild(img);
-              host.appendChild(pic);
-            }
-            function deferTitleArt() {
-              if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(mountTitleArt); });
-              else setTimeout(mountTitleArt, 0);
-            }
-            if (document.readyState === 'complete') deferTitleArt();
-            else window.addEventListener('load', deferTitleArt, { once: true });
-          })();
-        </script>
+              frame.appendChild(pic);
+              host.appendChild(frame);
+            })();
+          </script>
+        </div>
         <div class="title-shade" aria-hidden="true"></div>
         <div class="title-shell">
           <div class="title-crest">
@@ -283,16 +449,17 @@
               <span class="ti-en">CONTINUE</span>
             </button>
             <button class="title-item primary" id="menu-new" type="button">
-              <span class="ti-cn">启航</span>
-              <span class="ti-en">FIRST RUN</span>
+              <span class="ti-cn">新开一世</span>
+              <span class="ti-en">NEW LIFE</span>
             </button>
           </nav>
-          <p class="title-quick">启航 · 直接落第一笔；序章与旧命簿走「继续命途」</p>
+          <p class="title-quick">新开一世 · 先看 12 秒序章（可按 Esc 跳过），再落第一笔；旧命簿从「继续命途」接上</p>
 
-          <div class="title-secondary">
-            <button type="button" id="menu-yujian">云游 · 御剑</button>
+          <div class="title-secondary" role="group" aria-label="更多入口">
+            <button type="button" id="menu-yujian">云游</button>
             <button type="button" id="menu-shijing">后山秘境</button>
             <button type="button" id="menu-ledger">命簿</button>
+            <button type="button" id="menu-share">分享卡</button>
             <button type="button" id="menu-saves">存档</button>
             <button type="button" id="menu-settings">设置</button>
             <button type="button" id="menu-about">说明</button>
@@ -330,6 +497,11 @@
         </div>
 
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
+        <div class="title-scenes" id="title-scenes" aria-hidden="true">
+          <span data-scene="gate" class="on">壹 · 山门</span>
+          <span data-scene="yun">贰 · 云游</span>
+          <span data-scene="back">叁 · 后山</span>
+        </div>
 
         <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
         <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>

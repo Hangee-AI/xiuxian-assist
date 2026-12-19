@@ -10,11 +10,14 @@
  *   - 没解锁的一律显示 ???，总数如实写，让人知道还差多少。
  *   - 各分类默认折叠（原生 <details>），点开才看名录。
  *
- * G-10 口径（不许悄悄改总数）：
- *   - 旧册 10 类 / 244 项 / 去重后 190 项：原样保留，不增不减；「前世余泽」仍只按旧册算。
- *   - 新玩法数据单列 6 类（G-02 斗法对手 16 / G-03 丹符方 16 / G-03 丹符产物 16 /
- *     G-04 后山观景 20 / G-04 信物 4 / G-04 后山宝匣 1 = 73 项），不混进旧册 244/190。
- *   - 全册口径 = 旧册 244 + 新玩法 73 = 317 项；去重后 = 190 + 73 = 263 项。
+ * W7-CX 口径（不许悄悄改总数）：
+ *   - 旧册 10 类 / 244 项 / 去重 190 项：原样保留，不增不减；「前世余泽」与门后判定只按旧册算。
+ *   - 去重规则：只把「众生 / 知己 / 生死之交」共用的同一份 27 人名单计一次（244 - 27×2 = 190）；
+ *     其余分类按各自条目计，不跨分类按 id 去重（如 people:fu 与 paths:fu 是两个条目）。
+ *   - 新玩法 6 类（G-02 斗法对手 16 / G-03 丹符方 16 / G-03 丹符产物 16 /
+ *     G-04 后山观景 20 / G-04 信物 4 / G-04 后山宝匣 1 = 73 项）独立计数、单列展示，
+ *     不并进旧册，不参与「前世余泽」与门后判定；面板不再给出旧册+新玩法的合计/去重数。
+ *   - 只计现行 CATS / GAMEPLAY_CATS 定义内的条目：存档里残留的退役/未知 id 不混入在用计数。
  *
  * 数据源：data_people.js / data_dan.js / data_runes.js / data_dark.js /
  *         data_mind.js / data_paths.js / data_duel.js / data_recipes.js /
@@ -39,6 +42,7 @@ import { ALL_POINTS as SJ_POINTS, SCENE_BY_ID as SJ_SCENE_BY_ID } from './shijin
 import { EXPLORE_SCENES, TREASURE_BOX } from './shijing/explore_data.js';
 
 import { CODEX_KEY as KEY, CODEX_VERSION, migrateCodex } from './save-keys.js';
+import { w7CodexIcon, w7SkillIcon } from './icons-w7.js';
 
 /* 与 pano.js 的 BEASTS 一一对应（key 相同）。desc 是图鉴视角的志怪小记，
  * 与战斗时的 desc 不同角度：那是它如何伤你，这是山里人如何传它。 */
@@ -456,8 +460,9 @@ export function newThisLife(state) {
 
 /* ------------------------------ 余泽 ------------------------------ */
 
-/** 旧册去重口径：众生 / 知己 / 生死之交是同一批 27 人，只算一次；
- *  其余分类按各自 id 计。旧册 244 项去重后 = 190 项。 */
+/** 旧册去重口径：只折叠众生 / 知己 / 生死之交共用的同一批 27 人（三处只算一次）；
+ *  其余分类各按自己的条目计，不跨分类按 id 去重（people:fu 与 paths:fu 不是同一条）。
+ *  旧册 244 项（明细）去重后 = 190 项。只计现行定义内的 id，退役/未知 id 不计。 */
 function baseUnique(d) {
   const peopleSeen = new Set();
   for (const k of ['people', 'close', 'sworn']) {
@@ -476,7 +481,8 @@ function baseUnique(d) {
 }
 
 /** totals() 的 got / all 仍然是旧册 244 口径（不影响前世余泽与门后判定）；
- *  新玩法单列在 playGot / playAll；全册合计另给 combined / dedup 字段。 */
+ *  新玩法独立统计在 playGot / playAll，不提供旧册+新玩法的合计/去重字段。
+ *  两套口径都只遍历现行定义表，存档里退役/未知的 cat/id 不计入。 */
 export function totals(d = read()) {
   let got = 0;
   let all = 0;
@@ -502,10 +508,6 @@ export function totals(d = read()) {
     baseDedupAll: bu.all,
     playGot,
     playAll,
-    combinedGot: got + playGot,
-    combinedAll: all + playAll,
-    dedupGot: bu.got + playGot,
-    dedupAll: bu.all + playAll,
   };
 }
 
@@ -546,11 +548,7 @@ const H04R_ICON_DEF = {
 function cxIcon(name, size = 16) {
   const d = H04R_ICON_DEF[name];
   if (!d) return '';
-  const [file, glyph, label] = d;
-  const suf = size <= 40 ? '-40' : '-256';
-  const src = `${H04R_ICON_DIR}${file}${suf}.png`;
-  const set = `${H04R_ICON_DIR}${file}-40.png 40w, ${H04R_ICON_DIR}${file}-256.png 256w, ${H04R_ICON_DIR}${file}.png 1024w`;
-  return `<span class="lx-ico" style="width:${size}px;height:${size}px" data-icon="${name}" title="${label}" aria-hidden="true"><img src="${src}" srcset="${set}" sizes="${size}px" alt="" loading="lazy" decoding="async" onerror="this.remove()"><i>${glyph}</i></span>`;
+  return w7SkillIcon(name, size, 'lx-ico');
 }
 function cxIconHtml(cat, id) {
   const out = [];
@@ -596,7 +594,7 @@ function secHtml(k, def, bucket, d) {
     return `<button type="button" class="cx-item on" data-cx-cat="${k}" data-cx-id="${esc(it.id)}" title="${esc(itemTip(it, true, def))}" aria-label="${esc(it.name)}">${cxIconHtml(k, it.id)}${esc(it.name)}${badge}</button>`;
   }).join('');
   return `<details class="cx-sec" data-cx-sec="${k}">
-    <summary><b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
+    <summary>${w7CodexIcon(k, 16)}<b>${esc(def.label)}</b><span>${esc(def.note)}</span><em>${got} / ${items.length}</em></summary>
     <div class="cx-cbar" role="img" aria-label="${esc(def.label)}进度 ${got} / ${items.length}"><i style="width:${pct}%"></i></div>
     <div class="cx-grid">${rows}</div>
   </details>`;
@@ -611,7 +609,7 @@ export function detailHtml(state, cat, id) {
   const d = read();
   const seen = (d.cats[cat] || {})[id] || 0;
   if (!seen) {
-    return `<div class="cx-d-head"><b>???</b><em>未解锁</em></div>
+    return `<div class="cx-d-head"><b>${w7CodexIcon(cat, 16)}???</b><em>未解锁</em></div>
       <div class="cx-d-sub">${esc(def.label)} · 还没收录</div>
       <div class="cx-d-hint">${esc(it.hint || def.hint || def.note || '')}</div>
       <div class="cx-d-src">来源：${esc(def.note || '')}</div>`;
@@ -619,7 +617,7 @@ export function detailHtml(state, cat, id) {
   const cast = cat === 'people' || cat === 'close' || cat === 'sworn';
   const bmax = d.bondMax || {};
   const sub = [it.sub, it.title, cast && bmax[it.id] ? `跨世亲疏最高 ${bmax[it.id]}` : ''].filter(Boolean).join(' · ');
-  return `<div class="cx-d-head"><b>${cxIconHtml(cat, it.id)}${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
+  return `<div class="cx-d-head"><b>${w7CodexIcon(cat, 16)}${cxIconHtml(cat, it.id)}${esc(it.name)}</b><em>已录 · 见过 ${seen} 次</em></div>
     ${sub ? `<div class="cx-d-sub">${esc(sub)}</div>` : ''}
     ${it.desc ? `<div class="cx-d-desc">${esc(it.desc)}</div>` : ''}
     <div class="cx-d-src">来源：${esc(it.source || it.hint || def.note || '')}</div>`;
@@ -640,8 +638,8 @@ export function panelHtml(state) {
     <div class="panel-text">这是第 <b>${lives(state)}</b> 世。人、妖、方子、结局——见过一次就永远记在册子里，死了也不丢。点分类名展开名录；点任一条目，已录的能回看描述与出处，未解锁的会写清怎么遇到。</div>
     <div class="cx-prog">
       <div class="cx-pbar"><span>旧册</span><i><b style="width:${basePct}%"></b></i><em>${t.baseGot} / ${t.baseAll} · 去重 ${t.baseDedupGot} / ${t.baseDedupAll}</em></div>
-      <div class="cx-pbar"><span>新玩法</span><i><b style="width:${playPct}%"></b></i><em>${t.playGot} / ${t.playAll}</em></div>
-      <div class="cx-total">全册合计 ${t.combinedGot} / ${t.combinedAll} · 去重后 ${t.dedupGot} / ${t.dedupAll}（旧册 244 + 新玩法 73）</div>
+      <div class="cx-pbar"><span>新玩法</span><i><b style="width:${playPct}%"></b></i><em>${t.playGot} / ${t.playAll} · 独立计数</em></div>
+      <div class="cx-total">口径：旧册明细 ${t.baseAll} 项；去重 ${t.baseDedupAll} 项（众生 / 知己 / 生死之交共用 ${CAST.length} 人，只计一次；其余分类按条目计）。新玩法 ${t.playAll} 项单列，不并入旧册、不计前世余泽与门后。</div>
     </div>
     <div class="cx-detail" id="cx-detail" aria-live="polite">点任一条目：已解锁的回看描述与出处，未解锁的看怎么遇到。</div>
     ${claim > 0

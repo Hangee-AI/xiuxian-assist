@@ -20,6 +20,7 @@ import { DUEL_OPPONENTS } from './data_duel.js';
 import { RECIPES as G3_RECIPES } from './data_recipes.js';
 import { ALL_POINTS as SJ_POINTS } from './shijing/data.js';
 import { EXPLORE_SCENES, TREASURE_BOX } from './shijing/explore_data.js';
+import { w7AchIcon, w7AchGroupIcon } from './icons-w7.js';
 
 export const ACH_KEY = 'lingxu.ach.v1';
 export const ACH_VERSION = 1;
@@ -375,7 +376,8 @@ function buildFacts(state, p) {
     sjBox,
     codexBaseGot: num(ct.baseGot),
     codexPlayGot: num(ct.playGot),
-    codexCombinedGot: num(ct.combinedGot),
+    // 仅“已收条数”展示用：旧册与新玩法分开计数，不设合计分母
+    codexCombinedGot: num(ct.baseGot) + num(ct.playGot),
     stats: {
       lives: Math.max(1, Object.keys(p.seeds || {}).length),
       deaths: num(p.stats && p.stats.deaths),
@@ -501,13 +503,13 @@ export function panelHtml() {
       const name = secret ? '？？？' : a.name;
       const desc = on ? a.desc : secret ? '还没到该知道的时候。' : (a.hint || a.desc);
       return `<div class="ach-row${on ? ' on' : ''}${secret ? ' secret' : ''}">
-        <div class="ach-seal" aria-hidden="true">${on ? esc(a.icon || '成') : '？'}</div>
+        <div class="ach-seal" aria-hidden="true">${on ? w7AchIcon(a.icon, a.group, 20) : '？'}</div>
         <div class="ach-main"><b>${esc(name)}</b><em>${esc(desc)}</em></div>
         <div class="ach-state">${on ? '已达成' : '未达成'}</div>
       </div>`;
     }).join('');
     return `<section class="ach-group">
-      <div class="ach-group-head"><b>${esc(g.name)}</b><span>${esc(g.note || '')}</span><em>${gn} / ${list.length}</em></div>
+      <div class="ach-group-head">${w7AchGroupIcon(g.id, 16)}<b>${esc(g.name)}</b><span>${esc(g.note || '')}</span><em>${gn} / ${list.length}</em></div>
       ${rows}
     </section>`;
   }).join('');

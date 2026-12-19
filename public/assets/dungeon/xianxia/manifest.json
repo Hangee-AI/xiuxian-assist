@@ -1,0 +1,1290 @@
+{
+ "source": "Xianxia Pixel Pack 2.1",
+ "license": "CC0-1.0",
+ "licenseFile": "LICENSE.txt",
+ "hero": {
+  "idle": {
+   "frames": 22,
+   "w": 58,
+   "h": 83,
+   "fps": 12,
+   "loop": true,
+   "bodyX": 28,
+   "footY": 78,
+   "file": "hero/idle.png"
+  },
+  "run": {
+   "frames": 12,
+   "w": 76,
+   "h": 83,
+   "fps": 12,
+   "loop": true,
+   "bodyX": 36,
+   "footY": 77,
+   "file": "hero/run.png"
+  },
+  "atk1": {
+   "frames": 8,
+   "w": 132,
+   "h": 102,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 56,
+   "footY": 94,
+   "file": "hero/atk1.png"
+  },
+  "atk2": {
+   "frames": 9,
+   "w": 132,
+   "h": 102,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 56,
+   "footY": 94,
+   "file": "hero/atk2.png"
+  },
+  "atk3": {
+   "frames": 8,
+   "w": 132,
+   "h": 102,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 56,
+   "footY": 94,
+   "file": "hero/atk3.png"
+  },
+  "jump": {
+   "frames": 1,
+   "w": 105,
+   "h": 81,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 44,
+   "footY": 78,
+   "file": "hero/jump.png"
+  },
+  "fall": {
+   "frames": 1,
+   "w": 105,
+   "h": 81,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 44,
+   "footY": 78,
+   "file": "hero/fall.png"
+  },
+  "hurt": {
+   "frames": 2,
+   "w": 105,
+   "h": 81,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 44,
+   "footY": 78,
+   "file": "hero/hurt.png"
+  },
+  "dodge": {
+   "frames": 2,
+   "w": 157,
+   "h": 73,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 88,
+   "footY": 73,
+   "file": "hero/dodge.png"
+  },
+  "block": {
+   "frames": 2,
+   "w": 157,
+   "h": 73,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 88,
+   "footY": 73,
+   "file": "hero/block.png"
+  },
+  "cast": {
+   "frames": 3,
+   "w": 157,
+   "h": 73,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 88,
+   "footY": 73,
+   "file": "hero/cast.png"
+  },
+  "dead": {
+   "frames": 4,
+   "w": 105,
+   "h": 81,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 44,
+   "footY": 78,
+   "file": "hero/dead.png"
+  }
+ },
+ "enemies": {
+  "skeleton": {
+   "idle": {
+    "frames": 3,
+    "w": 153,
+    "h": 80,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 76,
+    "footY": 80,
+    "file": "enemies/skeleton_idle.png"
+   },
+   "move": {
+    "frames": 3,
+    "w": 153,
+    "h": 80,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 76,
+    "footY": 80,
+    "file": "enemies/skeleton_move.png"
+   },
+   "attack": {
+    "frames": 3,
+    "w": 153,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 80,
+    "file": "enemies/skeleton_attack.png"
+   },
+   "hurt": {
+    "frames": 1,
+    "w": 153,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 80,
+    "file": "enemies/skeleton_hurt.png"
+   },
+   "death": {
+    "frames": 4,
+    "w": 153,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 80,
+    "file": "enemies/skeleton_death.png"
+   }
+  },
+  "jiangshi": {
+   "idle": {
+    "frames": 3,
+    "w": 135,
+    "h": 90,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 67,
+    "footY": 90,
+    "file": "enemies/jiangshi_idle.png"
+   },
+   "move": {
+    "frames": 3,
+    "w": 135,
+    "h": 90,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 67,
+    "footY": 90,
+    "file": "enemies/jiangshi_move.png"
+   },
+   "attack": {
+    "frames": 3,
+    "w": 135,
+    "h": 90,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 67,
+    "footY": 90,
+    "file": "enemies/jiangshi_attack.png"
+   },
+   "hurt": {
+    "frames": 1,
+    "w": 135,
+    "h": 90,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 67,
+    "footY": 90,
+    "file": "enemies/jiangshi_hurt.png"
+   },
+   "death": {
+    "frames": 4,
+    "w": 135,
+    "h": 90,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 67,
+    "footY": 90,
+    "file": "enemies/jiangshi_death.png"
+   }
+  },
+  "golem": {
+   "idle": {
+    "frames": 3,
+    "w": 133,
+    "h": 80,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 66,
+    "footY": 80,
+    "file": "enemies/golem_idle.png"
+   },
+   "move": {
+    "frames": 3,
+    "w": 133,
+    "h": 80,
+    "fps": 8,
+    "loop": true,
+    "bodyX": 66,
+    "footY": 80,
+    "file": "enemies/golem_move.png"
+   },
+   "attack": {
+    "frames": 3,
+    "w": 133,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 66,
+    "footY": 80,
+    "file": "enemies/golem_attack.png"
+   },
+   "hurt": {
+    "frames": 1,
+    "w": 133,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 66,
+    "footY": 80,
+    "file": "enemies/golem_hurt.png"
+   },
+   "death": {
+    "frames": 4,
+    "w": 133,
+    "h": 80,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 66,
+    "footY": 80,
+    "file": "enemies/golem_death.png"
+   }
+  }
+ },
+ "boss": {
+  "idle": {
+   "frames": 2,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": true,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/idle.png"
+  },
+  "move": {
+   "frames": 2,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": true,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/move.png"
+  },
+  "attack_a": {
+   "frames": 3,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/attack_a.png"
+  },
+  "attack_b": {
+   "frames": 3,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/attack_b.png"
+  },
+  "special": {
+   "frames": 3,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/special.png"
+  },
+  "hurt": {
+   "frames": 1,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/hurt.png"
+  },
+  "death": {
+   "frames": 4,
+   "w": 311,
+   "h": 174,
+   "fps": 8,
+   "loop": false,
+   "bodyX": 155,
+   "footY": 174,
+   "file": "boss/death.png"
+  }
+ },
+ "fx": {
+  "sword_qi": {
+   "frames": 13,
+   "w": 256,
+   "h": 256,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 128,
+   "footY": 256,
+   "file": "fx/sword_qi.png",
+   "anchor": "left"
+  },
+  "moon_arc": {
+   "frames": 12,
+   "w": 256,
+   "h": 256,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 128,
+   "footY": 256,
+   "file": "fx/moon_arc.png",
+   "anchor": "left"
+  },
+  "ink_splash": {
+   "frames": 11,
+   "w": 256,
+   "h": 256,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 128,
+   "footY": 256,
+   "file": "fx/ink_splash.png",
+   "anchor": "center"
+  },
+  "mirror_shatter": {
+   "frames": 16,
+   "w": 256,
+   "h": 256,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 128,
+   "footY": 256,
+   "file": "fx/mirror_shatter.png",
+   "anchor": "center"
+  },
+  "tribulation": {
+   "frames": 12,
+   "w": 256,
+   "h": 256,
+   "fps": 12,
+   "loop": false,
+   "bodyX": 128,
+   "footY": 256,
+   "file": "fx/tribulation.png",
+   "anchor": "bottom"
+  }
+ },
+ "backgrounds": {
+  "bg_far_01_00": {
+   "file": "backgrounds/bg_far_01_00.png",
+   "w": 626,
+   "h": 239,
+   "factor": 0.06
+  },
+  "bg_far_01_02": {
+   "file": "backgrounds/bg_far_01_02.png",
+   "w": 644,
+   "h": 241,
+   "factor": 0.06
+  },
+  "bg_far_01_03": {
+   "file": "backgrounds/bg_far_01_03.png",
+   "w": 344,
+   "h": 343,
+   "factor": 0.06
+  },
+  "bg_mid_01_00": {
+   "file": "backgrounds/bg_mid_01_00.png",
+   "w": 426,
+   "h": 334,
+   "factor": 0.18
+  },
+  "bg_mid_01_03": {
+   "file": "backgrounds/bg_mid_01_03.png",
+   "w": 292,
+   "h": 352,
+   "factor": 0.18
+  },
+  "bg_mid_02_01": {
+   "file": "backgrounds/bg_mid_02_01.png",
+   "w": 286,
+   "h": 368,
+   "factor": 0.18
+  },
+  "bg_mid_02_04": {
+   "file": "backgrounds/bg_mid_02_04.png",
+   "w": 319,
+   "h": 282,
+   "factor": 0.18
+  },
+  "bg_near_01_02": {
+   "file": "backgrounds/bg_near_01_02.png",
+   "w": 344,
+   "h": 224,
+   "factor": 1
+  },
+  "bg_near_02_00": {
+   "file": "backgrounds/bg_near_02_00.png",
+   "w": 247,
+   "h": 333,
+   "factor": 1
+  },
+  "bg_near_02_01": {
+   "file": "backgrounds/bg_near_02_01.png",
+   "w": 270,
+   "h": 331,
+   "factor": 1
+  },
+  "bg_near_02_03": {
+   "file": "backgrounds/bg_near_02_03.png",
+   "w": 258,
+   "h": 256,
+   "factor": 1
+  }
+ },
+ "terrain": {
+  "tr_xianxia_set_bluestone_ground_top_M": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_top_M.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_ground_top_M2": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_top_M2.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_ground_top_M3": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_top_M3.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_ground_body_M": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_body_M.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_ground_body_M2": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_body_M2.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_ground_body_M3": {
+   "file": "terrain/tr_xianxia_set_bluestone_ground_body_M3.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_top_L": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_top_L.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_top_M": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_top_M.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_top_M2": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_top_M2.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_top_M3": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_top_M3.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_top_R": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_top_R.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_under_L": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_under_L.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_under_M": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_under_M.png",
+   "size": 32
+  },
+  "tr_xianxia_set_bluestone_platform_under_R": {
+   "file": "terrain/tr_xianxia_set_bluestone_platform_under_R.png",
+   "size": 32
+  }
+ },
+ "heroes": {
+  "sword": {
+   "idle": {
+    "file": "hero3/sword/idle.png",
+    "frames": 2,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": true,
+    "bodyX": 51,
+    "footY": 79
+   },
+   "run": {
+    "file": "hero3/sword/run.png",
+    "frames": 4,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 51,
+    "footY": 79
+   },
+   "atk1": {
+    "file": "hero3/sword/atk1.png",
+    "frames": 4,
+    "w": 111,
+    "h": 81,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 79,
+    "start": 0
+   },
+   "atk2": {
+    "file": "hero3/sword/atk1.png",
+    "frames": 2,
+    "w": 111,
+    "h": 81,
+    "fps": 14,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 79,
+    "start": 2
+   },
+   "atk3": {
+    "file": "hero3/sword/atk1.png",
+    "frames": 3,
+    "w": 111,
+    "h": 81,
+    "fps": 13,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 79,
+    "start": 1
+   },
+   "jump": {
+    "file": "hero3/sword/jump.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 66
+   },
+   "fall": {
+    "file": "hero3/sword/fall.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 81
+   },
+   "hurt": {
+    "file": "hero3/sword/hurt.png",
+    "frames": 2,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 79
+   },
+   "dodge": {
+    "file": "hero3/sword/dodge.png",
+    "frames": 2,
+    "w": 159,
+    "h": 86,
+    "fps": 14,
+    "loop": false,
+    "bodyX": 75,
+    "footY": 86
+   },
+   "block": {
+    "file": "hero3/sword/block.png",
+    "frames": 2,
+    "w": 159,
+    "h": 86,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 75,
+    "footY": 86
+   },
+   "cast": {
+    "file": "hero3/sword/cast.png",
+    "frames": 3,
+    "w": 159,
+    "h": 86,
+    "fps": 14,
+    "loop": false,
+    "bodyX": 75,
+    "footY": 86
+   },
+   "dead": {
+    "file": "hero3/sword/dead.png",
+    "frames": 4,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 51,
+    "footY": 81
+   }
+  },
+  "blade": {
+   "idle": {
+    "file": "hero3/blade/idle.png",
+    "frames": 2,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": true,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "run": {
+    "file": "hero3/blade/run.png",
+    "frames": 4,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "atk1": {
+    "file": "hero3/blade/atk1.png",
+    "frames": 4,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88
+   },
+   "atk2": {
+    "file": "hero3/blade/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88,
+    "start": 1
+   },
+   "atk3": {
+    "file": "hero3/blade/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88,
+    "start": 2
+   },
+   "jump": {
+    "file": "hero3/blade/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "fall": {
+    "file": "hero3/blade/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78,
+    "start": 1
+   },
+   "hurt": {
+    "file": "hero3/blade/hurt.png",
+    "frames": 2,
+    "w": 91,
+    "h": 79,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 27,
+    "footY": 75
+   },
+   "dodge": {
+    "file": "hero3/blade/run.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "block": {
+    "file": "hero3/blade/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "cast": {
+    "file": "hero3/blade/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 14,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88
+   },
+   "dead": {
+    "file": "hero3/blade/dead.png",
+    "frames": 4,
+    "w": 91,
+    "h": 79,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 27,
+    "footY": 78
+   }
+  },
+  "spear": {
+   "idle": {
+    "file": "hero3/spear/idle.png",
+    "frames": 2,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": true,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "run": {
+    "file": "hero3/spear/run.png",
+    "frames": 4,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "atk1": {
+    "file": "hero3/spear/atk1.png",
+    "frames": 4,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88
+   },
+   "atk2": {
+    "file": "hero3/spear/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88,
+    "start": 1
+   },
+   "atk3": {
+    "file": "hero3/spear/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 16,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88,
+    "start": 2
+   },
+   "jump": {
+    "file": "hero3/spear/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "fall": {
+    "file": "hero3/spear/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78,
+    "start": 1
+   },
+   "hurt": {
+    "file": "hero3/spear/hurt.png",
+    "frames": 2,
+    "w": 130,
+    "h": 97,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 37,
+    "footY": 92
+   },
+   "dodge": {
+    "file": "hero3/spear/run.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "block": {
+    "file": "hero3/spear/idle.png",
+    "frames": 1,
+    "w": 111,
+    "h": 81,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 55,
+    "footY": 78
+   },
+   "cast": {
+    "file": "hero3/spear/atk1.png",
+    "frames": 2,
+    "w": 159,
+    "h": 92,
+    "fps": 14,
+    "loop": false,
+    "bodyX": 79,
+    "footY": 88
+   },
+   "dead": {
+    "file": "hero3/spear/dead.png",
+    "frames": 4,
+    "w": 130,
+    "h": 97,
+    "fps": 10,
+    "loop": false,
+    "bodyX": 37,
+    "footY": 96
+   }
+  }
+ },
+ "heroClasses": {
+  "sword": {
+   "idle": {
+    "frames": 22,
+    "w": 58,
+    "h": 83,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 28,
+    "footY": 78,
+    "file": "hero_c/sword/idle.png"
+   },
+   "run": {
+    "frames": 12,
+    "w": 76,
+    "h": 83,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 36,
+    "footY": 77,
+    "file": "hero_c/sword/run.png"
+   },
+   "atk1": {
+    "frames": 8,
+    "w": 132,
+    "h": 102,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 56,
+    "footY": 94,
+    "file": "hero_c/sword/atk1.png"
+   },
+   "atk2": {
+    "frames": 9,
+    "w": 132,
+    "h": 102,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 56,
+    "footY": 94,
+    "file": "hero_c/sword/atk2.png"
+   },
+   "atk3": {
+    "frames": 8,
+    "w": 132,
+    "h": 102,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 56,
+    "footY": 94,
+    "file": "hero_c/sword/atk3.png"
+   },
+   "jump": {
+    "frames": 1,
+    "w": 105,
+    "h": 81,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 44,
+    "footY": 78,
+    "file": "hero_c/sword/jump.png"
+   },
+   "fall": {
+    "frames": 1,
+    "w": 105,
+    "h": 81,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 44,
+    "footY": 78,
+    "file": "hero_c/sword/fall.png"
+   },
+   "hurt": {
+    "frames": 2,
+    "w": 105,
+    "h": 81,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 44,
+    "footY": 78,
+    "file": "hero_c/sword/hurt.png"
+   },
+   "dodge": {
+    "frames": 2,
+    "w": 157,
+    "h": 73,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 88,
+    "footY": 73,
+    "file": "hero_c/sword/dodge.png"
+   },
+   "block": {
+    "frames": 2,
+    "w": 157,
+    "h": 73,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 88,
+    "footY": 73,
+    "file": "hero_c/sword/block.png"
+   },
+   "cast": {
+    "frames": 3,
+    "w": 157,
+    "h": 73,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 88,
+    "footY": 73,
+    "file": "hero_c/sword/cast.png"
+   },
+   "dead": {
+    "frames": 4,
+    "w": 105,
+    "h": 81,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 44,
+    "footY": 78,
+    "file": "hero_c/sword/dead.png"
+   }
+  },
+  "blade": {
+   "idle": {
+    "frames": 22,
+    "w": 98,
+    "h": 123,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 48,
+    "footY": 98,
+    "file": "hero_c/blade/idle.png"
+   },
+   "run": {
+    "frames": 12,
+    "w": 116,
+    "h": 123,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 56,
+    "footY": 97,
+    "file": "hero_c/blade/run.png"
+   },
+   "atk1": {
+    "frames": 8,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/blade/atk1.png"
+   },
+   "atk2": {
+    "frames": 9,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/blade/atk2.png"
+   },
+   "atk3": {
+    "frames": 8,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/blade/atk3.png"
+   },
+   "jump": {
+    "frames": 1,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/blade/jump.png"
+   },
+   "fall": {
+    "frames": 1,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/blade/fall.png"
+   },
+   "hurt": {
+    "frames": 2,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/blade/hurt.png"
+   },
+   "dodge": {
+    "frames": 2,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/blade/dodge.png"
+   },
+   "block": {
+    "frames": 2,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/blade/block.png"
+   },
+   "cast": {
+    "frames": 3,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/blade/cast.png"
+   },
+   "dead": {
+    "frames": 4,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/blade/dead.png"
+   }
+  },
+  "spear": {
+   "idle": {
+    "frames": 22,
+    "w": 98,
+    "h": 123,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 48,
+    "footY": 98,
+    "file": "hero_c/spear/idle.png"
+   },
+   "run": {
+    "frames": 12,
+    "w": 116,
+    "h": 123,
+    "fps": 12,
+    "loop": true,
+    "bodyX": 56,
+    "footY": 97,
+    "file": "hero_c/spear/run.png"
+   },
+   "atk1": {
+    "frames": 8,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/spear/atk1.png"
+   },
+   "atk2": {
+    "frames": 9,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/spear/atk2.png"
+   },
+   "atk3": {
+    "frames": 8,
+    "w": 172,
+    "h": 142,
+    "fps": 12,
+    "loop": false,
+    "bodyX": 76,
+    "footY": 114,
+    "file": "hero_c/spear/atk3.png"
+   },
+   "jump": {
+    "frames": 1,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/spear/jump.png"
+   },
+   "fall": {
+    "frames": 1,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/spear/fall.png"
+   },
+   "hurt": {
+    "frames": 2,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/spear/hurt.png"
+   },
+   "dodge": {
+    "frames": 2,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/spear/dodge.png"
+   },
+   "block": {
+    "frames": 2,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/spear/block.png"
+   },
+   "cast": {
+    "frames": 3,
+    "w": 197,
+    "h": 113,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 108,
+    "footY": 93,
+    "file": "hero_c/spear/cast.png"
+   },
+   "dead": {
+    "frames": 4,
+    "w": 145,
+    "h": 121,
+    "fps": 8,
+    "loop": false,
+    "bodyX": 64,
+    "footY": 98,
+    "file": "hero_c/spear/dead.png"
+   }
+  }
+ },
+ "portraits": {
+  "sword": "art/sword.jpg",
+  "blade": "art/blade.jpg",
+  "spear": "art/spear.jpg"
+ }
+}

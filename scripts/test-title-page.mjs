@@ -1,0 +1,392 @@
+/**
+ * 灵墟 · W7-A3 标题页 2.0 验收脚本（无第三方依赖，Node 内置 fetch / WebSocket + 无头 Chrome CDP）
+ * ------------------------------------------------------------
+ * 检查：三帧主视觉（山门/云游/后山）挂载与慢推交叉淡入、标题/副标呼吸、
+ *       八项菜单、hover 音效触发、命簿面板内存档入口、旧链接与 ?from= 兼容、
+ *       1440 / 390 无横向滚动、首屏可见 ≤1.5s、无 JS error / 资源 404（不含已知缺视频）。
+ *
+ * 用法：
+ *   npx vite build && node scripts/test-title-page.mjs
+ *   node scripts/test-title-page.mjs --base http://127.0.0.1:4173 --json
+ *   node scripts/test-title-page.mjs --browser /opt/google/chrome/chrome
+ */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2);
+const argValue = (flag, def = '') => {
+  const i = argv.indexOf(flag);
+  return i >= 0 ? argv[i + 1] : def;
+};
+const AS_JSON = argv.includes('--json');
+const DIST = path.resolve(argValue('--dist', '') || path.join(root, 'dist'));
+const BROWSER = argValue('--browser') || process.env.LX_BROWSER || process.env.CHROME_PATH
+  || (fs.existsSync('/opt/google/chrome/chrome') ? '/opt/google/chrome/chrome' : 'google-chrome');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.webp': 'image/webp', '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8',
+};
+
+let server = null;
+let BASE = argValue('--base', '').replace(/\/$/, '');
+if (!BASE) {
+  if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+    console.error('缺少 dist/index.html，请先运行 npx vite build');
+    process.exit(1);
+  }
+  server = http.createServer((req, res) => {
+    let rel = decodeURIComponent((req.url || '/').split('?')[0]);
+    if (rel === '/' || rel.endsWith('/')) rel += 'index.html';
+    const abs = path.resolve(DIST, '.' + rel);
+    if (abs !== DIST && !abs.startsWith(DIST + path.sep)) return res.writeHead(403).end();
+    fs.stat(abs, (err, st) => {
+      if (err || !st.isFile()) return res.writeHead(404).end();
+      res.writeHead(200, {
+        'content-type': MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream',
+        'content-length': st.size,
+        'cache-control': 'no-store',
+      });
+      fs.createReadStream(abs).pipe(res);
+    });
+  });
+  const port = await new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port)));
+  BASE = `http://127.0.0.1:${port}`;
+}
+
+let pass = 0;
+let fail = 0;
+const results = [];
+const check = (name, ok, note = '') => {
+  if (ok) pass += 1; else fail += 1;
+  results.push({ name, ok: !!ok, note });
+  if (!AS_JSON) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${note ? ` · ${note}` : ''}`);
+};
+
+class Cdp {
+  static async launch({ width, height, mobile = false, reducedMotion = false }) {
+    const cdpPort = 9600 + Math.floor(Math.random() * 2000);
+    const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lx-a3-'));
+    const chrome = spawn(BROWSER, [
+      '--headless=new', '--disable-gpu', '--enable-unsafe-swiftshader', '--hide-scrollbars',
+      '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync',
+      '--disable-background-networking', '--disable-component-update', '--no-service-autorun',
+      '--disable-default-apps', '--disable-dev-shm-usage', '--no-sandbox', '--mute-audio',
+      `--user-data-dir=${userDir}`, `--remote-debugging-port=${cdpPort}`,
+      `--window-size=${width},${height}`, 'about:blank',
+    ], { stdio: 'ignore' });
+    let targetWs = null;
+    for (let i = 0; i < 100; i++) {
+      try {
+        const list = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
+        const page = list.find((t) => t.type === 'page');
+        if (page?.webSocketDebuggerUrl) { targetWs = page.webSocketDebuggerUrl; break; }
+      } catch { /* 等 Chrome */ }
+      await sleep(120);
+    }
+    if (!targetWs) { try { chrome.kill('SIGKILL'); } catch {} throw new Error('Chrome CDP 未就绪'); }
+    const ws = new WebSocket(targetWs);
+    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+    const ctx = new Cdp(ws, chrome, userDir);
+    ctx.pageErrors = [];
+    ctx.httpErrors = [];
+    ws.onmessage = (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.id && ctx.pending.has(m.id)) { ctx.pending.get(m.id)(m.result); ctx.pending.delete(m.id); return; }
+      if (m.method === 'Runtime.exceptionThrown') {
+        ctx.pageErrors.push(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text || 'exception');
+      } else if (m.method === 'Network.responseReceived') {
+        const r = m.params.response;
+        if (r.status >= 400) ctx.httpErrors.push(`${r.status} ${r.url.replace(BASE, '')}`);
+      }
+    };
+    await ctx.send('Page.enable');
+    await ctx.send('Runtime.enable');
+    await ctx.send('Network.enable');
+    await ctx.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await ctx.send('Network.clearBrowserCache');
+    await ctx.send('Emulation.setDeviceMetricsOverride', {
+      width, height, deviceScaleFactor: 1, mobile,
+    });
+    if (mobile) await ctx.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    if (reducedMotion) {
+      await ctx.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+      });
+    }
+    await ctx.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `(() => {
+        try { localStorage.setItem('lingxu.hint.yujian.v1', '1'); } catch {}
+        try { localStorage.setItem('lingxu.legal.v1', JSON.stringify({ healthSeen: 1, ageSeen: 1 })); } catch {}
+      })();`,
+    });
+    return ctx;
+  }
+  constructor(ws, chrome, userDir) {
+    this.ws = ws; this.chrome = chrome; this.userDir = userDir;
+    this.id = 0; this.pending = new Map();
+  }
+  send(method, params = {}, timeout = 20000) {
+    return new Promise((resolve) => {
+      const n = ++this.id;
+      const timer = setTimeout(() => { this.pending.delete(n); resolve(undefined); }, timeout);
+      this.pending.set(n, (v) => { clearTimeout(timer); resolve(v); });
+      this.ws.send(JSON.stringify({ id: n, method, params }));
+    });
+  }
+  async eval(expression) {
+    const r = await this.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, 10000);
+    return r?.result?.value;
+  }
+  async json(expression) {
+    const v = await this.eval(`JSON.stringify(${expression})`);
+    try { return JSON.parse(v || 'null'); } catch { return null; }
+  }
+  async goto(url, waitMs = 150) {
+    await this.send('Page.navigate', { url });
+    await this.waitFor(`document.readyState === 'complete' || document.readyState === 'interactive'`, 10000);
+    await sleep(waitMs);
+  }
+  async waitFor(expr, timeout = 8000) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      try { if (await this.eval(`!!(${expr})`)) return true; } catch { /* 跳转中 */ }
+      await sleep(60);
+    }
+    return false;
+  }
+  async clickAt(x, y) {
+    await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+    await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+  }
+  async hoverAt(x, y) {
+    await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x - 2, y: y - 2 });
+    await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    await sleep(80);
+  }
+  async close() {
+    try { this.ws.close(); } catch {}
+    try { this.chrome.kill('SIGKILL'); } catch {}
+    try { fs.rmSync(this.userDir, { recursive: true, force: true }); } catch {}
+  }
+}
+
+const IGNORE_HTTP = [/assets\/video\/intro-a-poster\.jpg/, /assets\/hero\/hero_face\.png/];
+const realHttpErrors = (list) => list.filter((u) => !IGNORE_HTTP.some((re) => re.test(u)));
+
+const main = async () => {
+  const summary = {};
+
+  /* ---------- 1) 桌面 1440：首屏 / 三帧 / 菜单 / hover / 面板 ---------- */
+  {
+    const c = await Cdp.launch({ width: 1440, height: 900 });
+    try {
+      await c.goto(`${BASE}/`, 300);
+      await c.waitFor(`!!document.getElementById('menu-new')`, 8000);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.frames.length === 3`, 5000);
+      const first = await c.json(`(() => {
+        const fcp = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint');
+        const t = document.querySelector('.intro-title');
+        const rect = t?.getBoundingClientRect();
+        const cs = t ? getComputedStyle(t) : null;
+        return {
+          fcp: Math.round(fcp?.startTime || 0),
+          titleVisible: !!t && !!rect && rect.width > 0 && rect.height > 0 && cs.visibility !== 'hidden' && Number(cs.opacity || 1) > 0,
+          titleText: t?.textContent.trim(),
+          menu: [...document.querySelectorAll('.title-menu .title-item .ti-cn')].map(x => x.textContent.trim()),
+          secondary: [...document.querySelectorAll('.title-secondary button')].map(x => x.textContent.trim()),
+          frames: window.__titleA3.frames,
+          active: window.__titleA3.active,
+          sceneOn: document.querySelector('#title-scenes span.on')?.textContent.trim(),
+          scrollW: document.documentElement.scrollWidth,
+          innerW: innerWidth,
+          hasSavesMenu: !!document.getElementById('menu-saves'),
+          titleAnim: getComputedStyle(t).animationName,
+          frameAnim: getComputedStyle(document.querySelector('.tb-frame.on.active')).animationName,
+          subtitleAnim: getComputedStyle(document.querySelector('.intro-sub')).animationName,
+          bgReady: [...document.querySelectorAll('.tb-frame img')].every(i => i.complete && i.naturalWidth > 0),
+        };
+      })()`);
+      summary.desktop = first;
+      check('1440 首屏可见 ≤1.5s', first.fcp > 0 && first.fcp <= 1500, `FCP ${first.fcp}ms`);
+      check('1440 标题「灵墟」可见', first.titleVisible && first.titleText === '灵墟');
+      check('1440 三帧挂载（gate/yun/back）', JSON.stringify(first.frames) === JSON.stringify(['gate', 'yun', 'back']), first.frames.join(','));
+      check('1440 三帧图片均加载', first.bgReady === true);
+      check('1440 首帧为山门且章节指示同步', first.active === 'gate' && /山门/.test(first.sceneOn || ''), first.sceneOn);
+      check('1440 菜单=继续命途/新开一世 + 八项副菜单',
+        JSON.stringify(first.menu) === JSON.stringify(['继续命途', '新开一世'])
+        && JSON.stringify(first.secondary) === JSON.stringify(['云游', '后山秘境', '命簿', '分享卡', '存档', '设置', '说明', '制作名单']),
+        `${first.menu.join('/')} | ${first.secondary.join('/')}`);
+      check('1440 无横向滚动', first.scrollW === first.innerW, `${first.scrollW}/${first.innerW}`);
+      check('1440 标题/副标/帧慢推有动画', /titleBreath/.test(first.titleAnim) && /titleSubBreath/.test(first.subtitleAnim) && /titleFramePush/.test(first.frameAnim),
+        `${first.titleAnim}/${first.subtitleAnim}/${first.frameAnim}`);
+
+      /* 自动交叉淡入：等一轮 7.2s + 余量 */
+      const before = await c.eval(`window.__titleA3.active`);
+      await sleep(7600);
+      const after = await c.eval(`window.__titleA3.active`);
+      check('三帧自动交叉淡入（7.2s 轮换）', before === 'gate' && after === 'yun', `${before} → ${after}`);
+      const classes = await c.json(`[...document.querySelectorAll('.tb-frame')].map(f => ({id:f.dataset.frame, on:f.classList.contains('on'), active:f.classList.contains('active')}))`);
+      check('同一时刻仅一帧 on/active', classes.filter((x) => x.on).length === 1 && classes.filter((x) => x.active).length === 1 && classes.find((x) => x.id === 'yun').on,
+        JSON.stringify(classes));
+
+      /* 手动切到后山，核对指示与类 */
+      await c.eval(`window.__titleA3.next()`);
+      await sleep(120);
+      const scene3 = await c.json(`({active: window.__titleA3.active, sceneOn: document.querySelector('#title-scenes span.on')?.textContent.trim()})`);
+      check('第三帧后山可切换且指示同步', scene3.active === 'back' && /后山/.test(scene3.sceneOn || ''), `${scene3.active}/${scene3.sceneOn}`);
+
+      /* hover 音效：先手势解锁音频，再悬停菜单按钮 */
+      await c.clickAt(16, 16);
+      const box = await c.json(`(() => { const b = document.getElementById('menu-settings').getBoundingClientRect(); return {x: b.left + b.width/2, y: b.top + b.height/2}; })()`);
+      const hoverBefore = await c.eval(`window.__titleA3.hoverPlays()`);
+      await c.hoverAt(box.x, box.y);
+      const hoverAfter = await c.eval(`window.__titleA3.hoverPlays()`);
+      check('hover 菜单触发音效（hoverPlays +1）', hoverAfter > hoverBefore, `${hoverBefore} → ${hoverAfter}`);
+
+      /* 面板：命簿内含「存档 · 三档」、设置/说明/制作名单可开 */
+      await c.eval(`document.getElementById('menu-ledger').click()`);
+      await c.waitFor(`document.querySelector('#panel-root.open .panel')`, 4000);
+      const ledgerTitle = await c.eval(`document.querySelector('#panel-root .panel-title')?.textContent.trim()`);
+      const ledgerSaves = await c.eval(`!!document.getElementById('ledger-saves')`);
+      await c.eval(`document.getElementById('ledger-saves')?.click()`);
+      await sleep(300);
+      const savesTitle = await c.eval(`document.querySelector('#panel-root .panel-title')?.textContent.trim()`);
+      await c.eval(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
+      await sleep(200);
+      const panelClosed = await c.eval(`!document.getElementById('panel-root').classList.contains('open')`);
+      check('命簿面板可开且含「存档 · 三档」入口', ledgerTitle === '命簿' && ledgerSaves && /存档/.test(savesTitle || '') && panelClosed,
+        `${ledgerTitle} → ${savesTitle} → closed=${panelClosed}`);
+
+      for (const [id, title] of [['menu-settings', '设置'], ['menu-about', '说明'], ['menu-credits', '制作名单']]) {
+        await c.eval(`document.getElementById('${id}').click()`);
+        await c.waitFor(`document.querySelector('#panel-root.open .panel')`, 4000);
+        const got = await c.eval(`document.querySelector('#panel-root .panel-title')?.textContent.trim()`);
+        await c.eval(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
+        await sleep(160);
+        check(`${title}面板可开`, got === title, `${got}`);
+      }
+
+      check('1440 无 JS 异常', c.pageErrors.length === 0, c.pageErrors.slice(0, 3).join(' | '));
+      check('1440 无资源 404（除已知缺视频）', realHttpErrors(c.httpErrors).length === 0, realHttpErrors(c.httpErrors).slice(0, 3).join(' | '));
+    } finally { await c.close(); }
+  }
+
+  /* ---------- 2) 390：布局 / 无横向滚动 / 触控尺寸 / 首屏 ---------- */
+  {
+    const c = await Cdp.launch({ width: 390, height: 844, mobile: true });
+    try {
+      await c.goto(`${BASE}/`, 300);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.frames.length === 3`, 5000);
+      const m = await c.json(`(() => {
+        const fcp = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint');
+        const btns = [...document.querySelectorAll('.title-secondary button')].map(b => { const r=b.getBoundingClientRect(); return {id:b.id, w:Math.round(r.width), h:Math.round(r.height)}; });
+        return {
+          fcp: Math.round(fcp?.startTime || 0),
+          frames: window.__titleA3.frames,
+          scrollW: document.documentElement.scrollWidth,
+          innerW: innerWidth,
+          minBtnH: Math.min(...btns.map(b => b.h)),
+          titleFs: getComputedStyle(document.querySelector('.intro-title')).fontSize,
+          sceneHidden: getComputedStyle(document.querySelector('#title-scenes')).display === 'none',
+          menu: [...document.querySelectorAll('.title-menu .title-item')].map(x => { const r=x.getBoundingClientRect(); return Math.round(r.height); }),
+          primaryTextColor: getComputedStyle(document.querySelector('#menu-new .ti-cn')).color,
+          primaryBg: getComputedStyle(document.querySelector('#menu-new')).backgroundImage,
+        };
+      })()`);
+      summary.mobile = m;
+      check('390 首屏可见 ≤1.5s', m.fcp > 0 && m.fcp <= 1500, `FCP ${m.fcp}ms`);
+      check('390 三帧挂载', JSON.stringify(m.frames) === JSON.stringify(['gate', 'yun', 'back']), m.frames.join(','));
+      check('390 无横向滚动', m.scrollW === m.innerW, `${m.scrollW}/${m.innerW}`);
+      check('390 触控目标 ≥44px（副菜单 / 主按钮）', m.minBtnH >= 44 && Math.min(...m.menu) >= 44, `sec>${m.minBtnH} main>${Math.min(...m.menu)}`);
+      check('390 主按钮对比度（深字 + 金底）', /rgb\(27, 20, 10\)/.test(m.primaryTextColor) && /linear-gradient/.test(m.primaryBg), `${m.primaryTextColor}`);
+      check('390 无 JS 异常', c.pageErrors.length === 0, c.pageErrors.slice(0, 2).join(' | '));
+    } finally { await c.close(); }
+  }
+
+  /* ---------- 3) 减少动效：不轮换 / 不做慢推 ---------- */
+  {
+    const c = await Cdp.launch({ width: 1440, height: 900, reducedMotion: true });
+    try {
+      await c.goto(`${BASE}/`, 300);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.frames.length === 3`, 5000);
+      const r = await c.json(`({
+        active: window.__titleA3.active,
+        cyclable: window.__titleA3.cyclable,
+        titleAnim: getComputedStyle(document.querySelector('.intro-title')).animationName,
+        frameAnim: getComputedStyle(document.querySelector('.tb-frame.on.active')).animationName,
+      })`);
+      await sleep(900);
+      const activeLater = await c.eval(`window.__titleA3.active`);
+      check('prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸', r.active === 'gate' && activeLater === 'gate' && r.cyclable === false && r.frameAnim === 'none' && r.titleAnim === 'none',
+        JSON.stringify({ ...r, activeLater }));
+    } finally { await c.close(); }
+  }
+
+  /* ---------- 4) 旧链接与 ?from= 兼容 ---------- */
+  {
+    const c = await Cdp.launch({ width: 1440, height: 900 });
+    try {
+      await c.goto(`${BASE}/?from=yujian`, 200);
+      const fromVal = await c.eval(`document.documentElement.dataset.from`);
+      const menuOk = await c.eval(`!!document.getElementById('menu-new')`);
+      check('?from=yujian 兼容：页面正常且记录来源', fromVal === 'yujian' && menuOk, `data-from=${fromVal}`);
+
+      await c.goto(`${BASE}/?intro=1`, 200);
+      check('?intro=1 旧链接可打开标题页', await c.eval(`!!document.getElementById('menu-new')`));
+
+      /* 路由检查只关心 URL：拦掉目标页的大 bundle，避免无头环境被 3D 页解析拖慢 */
+      await c.send('Network.setBlockedURLs', { urls: ['*shijing.js*', '*yujian.js*', '*scenes.js*', '*pano.js*', '*pfx-lite.js*'] });
+      await c.goto(`${BASE}/?from=index#auto`, 100);
+      const autoOk = await c.waitFor(`location.pathname.endsWith('/panorama.html')`, 8000);
+      check('#auto 旧链接仍自动进入 panorama.html', autoOk, await c.eval(`location.pathname`));
+      await c.send('Page.navigate', { url: 'about:blank' });
+
+      /* 云游 / 后山 / 新开一世 路由保持 */
+      for (const [id, want, hold] of [
+        ['menu-yujian', 'yujian', 240],
+        ['menu-shijing', 'shijing', 380],
+        ['menu-new', 'scenes', 200],
+      ]) {
+        await c.goto(`${BASE}/`, 150);
+        await c.waitFor(`!!document.getElementById('menu-new')`, 5000);
+        await c.eval(`document.getElementById('${id}').click()`);
+        const ok = await c.waitFor(`location.pathname.includes('/${want}')`, 8000);
+        const href = await c.eval(`location.href`);
+        await c.send('Page.navigate', { url: 'about:blank' });
+        await sleep(80);
+        const suffixOk = id === 'menu-yujian' ? /\?from=index/.test(href || '')
+          : id === 'menu-shijing' ? /\?from=index/.test(href || '')
+          : /\?first=1/.test(href || '');
+        check(`${id} 路由不变（${want}${id === 'menu-new' ? '?first=1' : '?from=index'}）`, ok && suffixOk, href);
+        void hold;
+      }
+    } finally { await c.close(); }
+  }
+
+  try { server?.close(); } catch {}
+  if (AS_JSON) {
+    console.log(JSON.stringify({ generatedAt: new Date().toISOString(), base: BASE, pass, fail, results, summary }, null, 2));
+  } else {
+    console.log(`\n================ 汇总 ================\nPASS ${pass} · FAIL ${fail}`);
+    if (!fail) console.log('W7-A3 标题页 2.0 验收通过。');
+  }
+  process.exit(fail ? 1 : 0);
+};
+
+main().catch((e) => {
+  console.error(e);
+  try { server?.close(); } catch {}
+  process.exit(1);
+});

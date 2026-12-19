@@ -1,8 +1,8 @@
 # P-27 · 商店页视觉设计（分区 / 首屏卖点 / 截图顺序 / 胶囊与头图）
 
-> W6-12 重拍对齐版 · 2026-12-18 · 卡 W6-12（`docs/handoff/DISPATCH_W6_1_0RC.md`）
-> 基线：`origin/main = df151f0`（代码 `d73fd8c`）；交付分支 `deliver/W6-12`。
-> 版本：**v0.4.0**（线上实机 `https://xiuxian1-a10.pages.dev`）。
+> W6-12 重拍对齐版 · 2026-12-18 · 卡 W6-12；**2026-12-19 W7-SS 重拍对齐（基线 `lingxu/integration @ 1933538`，交付 `deliver/W7-SS`）**；**LX-INT27 合入 CX+SS（含 B8F）后重拍 S01**。
+> 版本：**v1.0.0-rc.1**（本地构建 `dist/` 实拍）；S01（LX-INT27 按 B1 新主视觉重拍）+ S02–S08 / S10–S14（W7-SS）+ S15–S18（W7 新增）为 1920×1080 / 390×844；S09 保留线上 v0.4.0 1440×900 / 390×844。
+> 标题页 B1 主视觉注记：LX-INT27 已在含 `deliver/W7-B8F` 的主线重拍 S01；首帧为 B1 `keyart-title-16x9 / 9x16` WebP，无旧 `keyart-v3` 残留。
 > 文案与数字口径：R-18-06（唯一对外口径）；AI 披露与 P-02 §4-Q7 / P-04 §2 一致。
 > 胶囊规格与生图 brief：`store-assets/CAPSULE-ASSETS-SPEC.md`、`store-assets/CAPSULE-GEN-BRIEF.md`。
 > 实机图清单、复现路径与替换清单：`store-assets/SCREENSHOTS.md`、`store-assets/SCREENSHOT-REPLACEMENTS.md`、`store-assets/capture-manifest.json`。
@@ -16,7 +16,7 @@
 | 商店页主线 | **「一世的账本」**：一年一格 → 选择落账 → 到期回响 → 命格/新玩法 → 渡劫三问 → 大限与下一世 | P-01 §0、P-02 §2 |
 | 首屏卖点 | 3 条：① 一年一格，寿元是成本 ② 选择落账，到期回响 ③ 渡劫三问，从账本长出来 | §2.2 |
 | 首屏可见 | 标题 + 短描述 + 3 条卖点 + 首屏媒体 + 愿望单按钮 + 类型/语言/AI 短标 + 内容提示 | §2.1、§2.4 |
-| 商店截图 | **14 条卖点 × 1440×900 / 390×844 = 28 张**，全部按线上 **v0.4.0** 重拍（S11 大限页暂缺 CG 资源，见 §3 注） | §3 |
+| 商店截图 | **18 个画面 × 2 分辨率 = 36 张**：S01 + S02–S08 / S10–S14 + S15–S18 为 **v1.0.0-rc.1** 1920×1080 / 390×844（S09 保留 v0.4.0 1440×900 / 390×844） | §3 |
 | 胶囊 / 头图 / 库资产 | 规格与需求清单定稿（Main 1232×706、Header 920×430、Small 462×174、Library Capsule 600×900、Hero 3840×1240、Logo 1280×720、Community Icon 184×184）；**成品 PENDING（用户侧出图，本任务不交 AI 图/成品）** | §4、`store-assets/CAPSULE-ASSETS-SPEC.md` |
 | 胶囊文字 | 只放「灵墟」字标 + 朱砂「墟」印；不放副标、宣传句、英文大标题、日期、价格、平台标识 | §4 |
 | 字体与色板 | 沿用 H-01 token：深墨底、青绿、暗金、朱砂、暖灯；标题宋体 400、字距 0.16em；不新增字体/色值 | §4.2 |
@@ -36,7 +36,7 @@
 | Library Hero 库主页图 | 3840×1240 PNG | 1920×620 | `hero_library_3840x1240.png` | PENDING（用户侧出图） | 同上；无文字，安全区 860×380 |
 | Library Logo 库徽标 | 1280×720 PNG 透明 | — | `logo_library_1280x720.png` | PENDING（用户侧出图） | 同上；需 SVG + PSD |
 | Community Icon 社区图标 | 184×184 PNG | 32×32 | `icon_community_184x184.png` | PENDING（用户侧出图） | 同上 |
-| 卖点截图 S01–S14 | 1440×900 / 390×844 | — | `p20-sXX-<slug>-v0.4.0-<w>x<h>.png` | **READY（28 张，线上 0.4.0 重拍）** | `docs/packaging/store-assets/screenshots/`；脚本 `store-assets/tools/` |
+| 卖点截图 S01–S18 | 1920×1080 / 390×844（S09 保留 1440×900 / 390×844） | — | `p20-sXX-<slug>-<version>-<w>x<h>.png` | **READY（36 张；S01+S02–S08+S10–S14+S15–S18=v1.0.0-rc.1；S09=v0.4.0）** | `docs/packaging/store-assets/screenshots/`；脚本 `docs/review/w7/SS/tools/capture_w7ss.py` |
 
 - 旧 `docs/review/P-20/` 下的 `v0.3.0` 图保留为历史，不再被 P-27 引用；替换清单见 `store-assets/SCREENSHOT-REPLACEMENTS.md`。
 - 截图不烧任何文字；营销文案只在 Steam 文案区，不进图。
@@ -128,34 +128,42 @@
 
 ---
 
-## 3. 截图顺序（14 条卖点，全部 READY）
+## 3. 截图顺序（18 个画面 / 36 张，全部 READY）
 
-> 商店媒体带展示顺序按此表；每条卖点均有 1440×900 与 390×844 实机截图（**线上 v0.4.0**，2026-12-18 重拍）。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
-> 复现入口：`https://xiuxian1-a10.pages.dev` + `store-assets/tools/make-states.mjs` 合法演示存档 + `store-assets/tools/capture-live-shots.py`；逐图路径/哈希见 `store-assets/SCREENSHOTS.md` 与 `capture-manifest.json`。
+> 商店媒体带展示顺序按此表；S01（LX-INT27 按 B8F/B1 重拍）与 S02–S08 / S10–S14（W7-SS）及 S15–S18（W7 新增）均为本地 `1.0.0-rc.1` 构建 1920×1080 / 390×844 实拍；S09 保留 W6-12 线上 v0.4.0 1440×900 / 390×844。前 8 张用于商店媒体带主序，其余用于 About 内嵌与媒体包。
+> 复现入口：`docs/review/w7/SS/tools/capture_w7ss.py`（S02–S18）、`docs/review/w7/INT27/tools/capture_s01_b8f.py`（S01）+ `store-assets/tools/make-states.mjs`；逐图路径/哈希/console/390 溢出见 `store-assets/SCREENSHOTS.md` 与 `capture-manifest.json`；判定表见 `docs/review/w7/SS/judgment-table.md`。
 
-| 顺位 | 编号 | 卖点 / 画面 | 1440×900 | 390×844 | 状态 |
+| 顺位 | 编号 | 卖点 / 画面 | 1920×1080（S09 为 1440×900） | 390×844 | 状态 |
 |---:|---|---|---|---|---|
-| 1 | S03 | 选择落账（事件卡 · 炉边那碗药） | [1440](store-assets/screenshots/p20-s03-event-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s03-event-v0.4.0-390x844.png) | READY |
-| 2 | S02 | 一年一格（舆图 + 六行动） | [1440](store-assets/screenshots/p20-s02-map-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s02-map-v0.4.0-390x844.png) | READY |
-| 3 | S05 | 到期回响（裴七的一枚旧铜钱） | [1440](store-assets/screenshots/p20-s05-echo-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s05-echo-v0.4.0-390x844.png) | READY |
-| 4 | S04 | 因果账可处置 | [1440](store-assets/screenshots/p20-s04-ledger-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s04-ledger-v0.4.0-390x844.png) | READY |
-| 5 | S14 | 渡劫三问 | [1440](store-assets/screenshots/p20-s14-trib-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s14-trib-v0.4.0-390x844.png) | READY |
-| 6 | S06 | 命格三选一 | [1440](store-assets/screenshots/p20-s06-fate-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s06-fate-v0.4.0-390x844.png) | READY |
-| 7 | S07 | 试炼斗法 | [1440](store-assets/screenshots/p20-s07-duel-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s07-duel-v0.4.0-390x844.png) | READY |
-| 8 | S08 | 丹道制符 | [1440](store-assets/screenshots/p20-s08-craft-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s08-craft-v0.4.0-390x844.png) | READY |
-| 9 | S10 | 后山秘境 / 入山寻物 | [1440](store-assets/screenshots/p20-s10-backhill-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s10-backhill-v0.4.0-390x844.png) | READY |
-| 10 | S09 | 云游 · 御剑 | [1440](store-assets/screenshots/p20-s09-yujian-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s09-yujian-v0.4.0-390x844.png) | READY |
-| 11 | S13 | 人物 44（栏 27 / NPCS 11）/ 命簿 | [1440](store-assets/screenshots/p20-s13-people-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s13-people-v0.4.0-390x844.png) | READY |
-| 12 | S12 | 图鉴 / 旧册十类 244 / 去重 190 | [1440](store-assets/screenshots/p20-s12-codex-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s12-codex-v0.4.0-390x844.png) | READY |
-| 13 | S11 | 结局 CG / 大限 | [1440](store-assets/screenshots/p20-s11-ending-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s11-ending-v0.4.0-390x844.png) | READY（大限页；CG 资源待补） |
-| 14 | S01 | 标题首屏 | [1440](store-assets/screenshots/p20-s01-title-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s01-title-v0.4.0-390x844.png) | READY |
+| 1 | S03 | 选择落账（事件卡 · 炉边那碗药） | [1920](store-assets/screenshots/p20-s03-event-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s03-event-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 2 | S02 | 一年一格（舆图 + 六行动） | [1920](store-assets/screenshots/p20-s02-map-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s02-map-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 3 | S05 | 到期回响（裴七的一枚旧铜钱） | [1920](store-assets/screenshots/p20-s05-echo-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s05-echo-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 4 | S04 | 因果账可处置 | [1920](store-assets/screenshots/p20-s04-ledger-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s04-ledger-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 5 | S14 | 渡劫三问 | [1920](store-assets/screenshots/p20-s14-trib-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s14-trib-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 6 | S06 | 命格三选一 | [1920](store-assets/screenshots/p20-s06-fate-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s06-fate-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 7 | S07 | 试炼斗法 | [1920](store-assets/screenshots/p20-s07-duel-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s07-duel-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 8 | S08 | 丹道制符 | [1920](store-assets/screenshots/p20-s08-craft-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s08-craft-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 9 | S10 | 后山秘境 / 入山寻物 | [1920](store-assets/screenshots/p20-s10-backhill-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s10-backhill-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 10 | S09 | 云游 · 御剑 | [1440](store-assets/screenshots/p20-s09-yujian-v0.4.0-1440x900.png) | [390](store-assets/screenshots/p20-s09-yujian-v0.4.0-390x844.png) | READY（v0.4.0（保留）） |
+| 11 | S13 | 人物 44（栏 27 / NPCS 11）/ 命簿 | [1920](store-assets/screenshots/p20-s13-people-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s13-people-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 12 | S12 | 图鉴 / 旧册十类 244 / 去重 190 | [1920](store-assets/screenshots/p20-s12-codex-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s12-codex-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 13 | S11 | 结局 CG / 大限（含 E2 终章页） | [1920](store-assets/screenshots/p20-s11-ending-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s11-ending-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 14 | S01 | 标题首屏 | [1920](store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s01-title-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 15 | S15 | 命格翻牌（A4） | [1920](store-assets/screenshots/p20-s15-fateflip-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s15-fateflip-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 16 | S16 | 年度行动卡（D4） | [1920](store-assets/screenshots/p20-s16-annualcards-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s16-annualcards-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 17 | S17 | 破境演出（D5） | [1920](store-assets/screenshots/p20-s17-breakcine-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s17-breakcine-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
+| 18 | S18 | 结局终章页（E2） | [1920](store-assets/screenshots/p20-s18-endingchapter-v1.0.0-rc.1-1920x1080.png) | [390](store-assets/screenshots/p20-s18-endingchapter-v1.0.0-rc.1-390x844.png) | READY（v1.0.0-rc.1） |
 
-**截图纪律**：全部来自线上 v0.4.0（`https://xiuxian1-a10.pages.dev`）的真实界面与合法存档；无旧版 v0.3.0 画面、无美术验收页、无开发页面/调试层；不改数字、不合成界面；390 无横向滚动。若 lead 在完整工作区重拍，保持同名覆盖。
+**截图纪律**：S01 / S02–S08 / S10–S14 / S15–S18 来自本地 `1.0.0-rc.1` 构建的真实界面与合法演示存档；S09 保留 W6-12 线上 v0.4.0。无旧版 v0.3.0 画面、无美术验收页、无开发页面/调试层；不改数字、不合成界面、不在截图里加任何数字标注；390 无横向滚动。
 
 **本次重拍注记**：
-- S05 用「裴七的一枚旧铜钱」第二幕回响：线上 0.4.0 事件卡 flex 布局会把只有立绘没有正文的陈执事账卡压到 11px（详见 `docs/handoff/REPORT_W6-12.md`）。
-- S11 线上 v0.4.0 未部署 `assets/endings/*`（请求回落为 HTML），当前为大限落款占位图；发布树补齐 ending CG 后需原路径重拍，在补齐前不得在商店页标注「结局 CG 实机」。
-- S12 滚动到「旧册 · 十类 244 项 · 去重 190」段落，避开线上面板同时显示的「新玩法 73 项 / 317 / 263」，保证对外只出现 R-18-06 的 244 / 190 口径。
+- 24 张必须重拍：旧图含 W7-B3 旧 HUD 头像/旧立绘、W7-B4 旧图标、W7-B6 旧后山光照、W7-E2 旧大限页；S09 无 W7 改动保留（省 2 张工时）。
+- S01：LX-INT27 合入 `deliver/W7-B8F` 后重拍为 1920×1080 / 390×844（页脚 `v1.0.0-rc.1`）；1920×1080 首帧 `keyart-title-16x9.webp`、390×844 首帧 `keyart-title-9x16.webp`，无 `keyart-v3` 残留。
+- S05：W7 新事件会抢占抽卡，复拍脚本在内存里标记非 `lg_` 事件已见，走回 `lg_night_due_1`（裴七旧铜钱）。
+- S11：本地构建已含 `assets/endings/*` 与 W7-E2 终章页；S11 拍大限页顶部，S18 另拍终章页留世内容。
+- S12：滚动到「旧册 · 十类 244 项 · 去重 190」段落；画面内数字为 UI 原样，未加标注。
+- S17：破境演出 4.0s 自动关闭，脚本在约 2.85s 截当前帧，未合成。
+- 本地 dist 临时补齐 `assets/video/intro-a-poster.jpg` 与 `assets/cg/trib_q.webp|jpg`（clone 缺失、线上发布树存在），仅为 0 404 / 0 console error，未改 `public/**`、未入库。
 
 ---
 
@@ -223,7 +231,7 @@
 | 槽位 | 资产 | 尺寸 | 状态 | 交付责任 |
 |---|---|---|---|---|
 | A1–A7 | 胶囊 / 头图 / 小胶囊 / 库胶囊 / Hero / Logo / 社区图标 | 见 §4 | **PENDING（规格已交；成品待用户侧出图）** | 用户侧出图；规格见 `store-assets/CAPSULE-ASSETS-SPEC.md` |
-| S01–S14 | 14 条卖点实机截图（各 1440+390） | 1440×900 / 390×844 | **READY（28 张，线上 v0.4.0）** | W6-12 已交；路径 `docs/packaging/store-assets/screenshots/` |
+| S01–S18 | 18 个画面实机截图（36 张；S09 保留 1440×900+390） | 1920×1080 / 390×844（S09 1440×900 / 390×844） | **READY（S01+S02–S08+S10–S14+S15–S18=v1.0.0-rc.1；S09=v0.4.0）** | W6-12/W7-V1/W7-SS/LX-INT27（S01 按 B8F/B1 重拍）；路径 `docs/packaging/store-assets/screenshots/` |
 | T0 | 预告片 78s + 3 条短视频 | 见 P-23 | **PENDING** | P-23 分镜已定；录屏待拍 |
 | C1 | 短/长描述、标签、定价占位、AI 披露 | 文本 | **READY** | P-02/P-20；数字按 R-18-06 |
 | — | 截图脚本、状态生成器与校验脚本 | 脚本 | **READY** | `store-assets/tools/make-states.mjs`、`capture-live-shots.py`、`check-store-assets.mjs` |
@@ -232,12 +240,13 @@
 
 ## 6. 验收清单
 
-- [x] 每条卖点配 1440×900 与 390×844 线上 v0.4.0 实机截图（14×2=28 张），文件名含 `v0.4.0` 与分辨率。
-- [x] 截图来自线上 v0.4.0，无旧版画面/调试层/美术验收页；390 无横向滚动；脚本可复跑。
+- [x] 18 个画面 × 2 分辨率 = 36 张实机截图（S01/S02–S08/S10–S14/S15–S18=v1.0.0-rc.1 1920×1080+390；S09 保留 v0.4.0 1440×900+390），文件名含版本与分辨率。
+- [x] 截图来自本地 1.0.0-rc.1 构建（S09 线上 v0.4.0），无旧版画面/调试层/美术验收页；36 张 console error=0、390 无横向滚动；脚本可复跑。
 - [x] 首屏 3 条卖点、短描述、信任条数字全部切换为 R-18-06 口径（637/588 旧口径作废）。
 - [x] 胶囊/头图/库资产尺寸、构图、文案层、PSD/SVG 需求与生图 brief 定稿；与 P-20/L-02 同一套锚点。
+- [x] W7 新增 4 组（A4 命格翻牌 / D4 年度行动卡 / D5 破境演出 / E2 结局终章页）已补拍 1920×1080+390。
 - [ ] 胶囊、头图、库资产美术成品（PENDING，用户侧出图；W6-12 不交 AI 图/成品）。
-- [ ] S11 结局 CG 真图（线上 0.4.0 未部署 `assets/endings/*`，需发布树补齐后重拍）。
+- [x] S01 标题页 B1 主视觉：LX-INT27 已合入 `deliver/W7-B8F` 后按同路径重拍（1920×1080 / 390×844）。
 - [ ] 预告片成片（PENDING，待 P-23 录屏）。
 - [x] AI 披露与 P-02 §4-Q7 / P-04 §2 一致；禁用词自检通过。
 
@@ -246,7 +255,8 @@
 ## 7. 重置 / 待 lead 定
 
 1. 胶囊、头图、Hero、Logo、社区图标成品待用户侧出图；来源若是 AI 生成，须按 P-02 §4-Q7 / P-04 §2 留档并纳入披露。
-2. 线上 0.4.0 发布树缺少 `assets/endings/*`，S11 需发布修复后重拍；详见 `REPORT_W6-12.md`「缺什么」。
-3. 线上 0.4.0 事件卡 flex 布局与 390 舆图本世目标条存在遮挡/压扁观感，建议交 W6-01/UI 侧确认后统一重拍。
-4. EA/1.0 版本结构、价格、日期、地区、联系方式与发行主体待 lead 拍板。
-5. P-23 预告片与短视频全为 PENDING；配乐按 P-28/P-24 先过授权。
+2. **S01 / B8F**：LX-INT27 已合入 `deliver/W7-B8F` 并重拍 S01（1920×1080 / 390×844），首帧为 B1 `keyart-title` WebP，此待办已关闭。
+3. **数字口径**：截图未加数字标注；S12 画面内仍为当前 UI 数字（244/190 等），对外数字口径以 R-18-06 / R-18-08 统一结论为准，待 lead 拍板后如有变化再重拍。
+4. **S09**：保留 v0.4.0 旧图；若后续 B4 扩展到 3D 页或 B1 接入 yujian 加载后的画面，需重拍。
+5. EA/1.0 版本结构、价格、日期、地区、联系方式与发行主体待 lead 拍板。
+6. P-23 预告片与短视频全为 PENDING；配乐按 P-28/P-24 先过授权。

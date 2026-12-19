@@ -1,0 +1,586 @@
+{
+  "assetCategories": {
+    "surface": {
+      "historical": {
+        "asian": {}
+      },
+      "stone": {
+        "wall": {}
+      }
+    }
+  },
+  "averageColor": "#584D44",
+  "categories": [
+    "surface",
+    "stone",
+    "wall"
+  ],
+  "comp_version": 1,
+  "description": "",
+  "displacementBias": 0.712654,
+  "displacementCalibrationAccuracy": 0.982089,
+  "displacementScale": 4.605801,
+  "environment": {
+    "biome": "undefined",
+    "region": "undefined"
+  },
+  "highest_available_res": 8192,
+  "id": "smfoebvp",
+  "json": {
+    "contentLength": 12428,
+    "uri": "smfoebvp.json"
+  },
+  "maps": [
+    {
+      "averageColor": "#E1E1E1",
+      "bitDepth": 32,
+      "colorSpace": "sRGB",
+      "contentLength": 94768773,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 0,
+      "name": "AO",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "ao",
+      "uri": "smfoebvp_8K_AO.exr"
+    },
+    {
+      "averageColor": "#E1E1E1",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 30875377,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 0,
+      "name": "AO",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "ao",
+      "uri": "smfoebvp_8K_AO.jpg"
+    },
+    {
+      "averageColor": "#584D44",
+      "bitDepth": 16,
+      "colorSpace": "sRGB",
+      "contentLength": 297037558,
+      "maxIntensity": 198,
+      "mimeType": "image/x-exr",
+      "minIntensity": 23,
+      "name": "Basecolor",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "basecolor",
+      "uri": "smfoebvp_8K_Basecolor.exr"
+    },
+    {
+      "averageColor": "#584D44",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 80981664,
+      "maxIntensity": 198,
+      "mimeType": "image/jpeg",
+      "minIntensity": 23,
+      "name": "Basecolor",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "basecolor",
+      "uri": "smfoebvp_8K_Basecolor.jpg"
+    },
+    {
+      "averageColor": "#808080",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 163300698,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 0,
+      "name": "Bump",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "bump",
+      "uri": "smfoebvp_8K_Bump.exr"
+    },
+    {
+      "averageColor": "#808080",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 12823458,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 0,
+      "name": "Bump",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "bump",
+      "uri": "smfoebvp_8K_Bump.jpg"
+    },
+    {
+      "averageColor": "#FFFFFF",
+      "bitDepth": 32,
+      "colorSpace": "sRGB",
+      "contentLength": 214105381,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 255,
+      "name": "Cavity",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "cavity",
+      "uri": "smfoebvp_8K_Cavity.exr"
+    },
+    {
+      "averageColor": "#FFFFFF",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 50232923,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 255,
+      "name": "Cavity",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "cavity",
+      "uri": "smfoebvp_8K_Cavity.jpg"
+    },
+    {
+      "averageColor": "#AAAAAA",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 116600374,
+      "maxIntensity": 217,
+      "mimeType": "image/x-exr",
+      "minIntensity": 84,
+      "name": "Displacement",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "displacement",
+      "uri": "smfoebvp_8K_Displacement.exr"
+    },
+    {
+      "averageColor": "#AAAAAA",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 4348695,
+      "maxIntensity": 217,
+      "mimeType": "image/jpeg",
+      "minIntensity": 84,
+      "name": "Displacement",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "displacement",
+      "uri": "smfoebvp_8K_Displacement.jpg"
+    },
+    {
+      "averageColor": "#222222",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 109010494,
+      "maxIntensity": 80,
+      "mimeType": "image/x-exr",
+      "minIntensity": 0,
+      "name": "Gloss",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "gloss",
+      "uri": "smfoebvp_8K_Gloss.exr"
+    },
+    {
+      "averageColor": "#222222",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 44245643,
+      "maxIntensity": 80,
+      "mimeType": "image/jpeg",
+      "minIntensity": 0,
+      "name": "Gloss",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "gloss",
+      "uri": "smfoebvp_8K_Gloss.jpg"
+    },
+    {
+      "averageColor": "#8182F4",
+      "bitDepth": 16,
+      "colorSpace": "Linear",
+      "contentLength": 215802452,
+      "maxIntensity": 212,
+      "mimeType": "image/x-exr",
+      "minIntensity": 55,
+      "name": "Normal",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "normal",
+      "uri": "smfoebvp_8K_Normal.exr"
+    },
+    {
+      "averageColor": "#8182F4",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 88665362,
+      "maxIntensity": 212,
+      "mimeType": "image/jpeg",
+      "minIntensity": 55,
+      "name": "Normal",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "normal",
+      "uri": "smfoebvp_8K_Normal.jpg"
+    },
+    {
+      "averageColor": "#DDDDDD",
+      "bitDepth": 32,
+      "colorSpace": "sRGB",
+      "contentLength": 101649505,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 175,
+      "name": "Roughness",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "roughness",
+      "uri": "smfoebvp_8K_Roughness.exr"
+    },
+    {
+      "averageColor": "#DDDDDD",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 42617431,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 175,
+      "name": "Roughness",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "roughness",
+      "uri": "smfoebvp_8K_Roughness.jpg"
+    },
+    {
+      "averageColor": "#383838",
+      "bitDepth": 16,
+      "colorSpace": "sRGB",
+      "contentLength": 245987315,
+      "maxIntensity": 56,
+      "mimeType": "image/x-exr",
+      "minIntensity": 56,
+      "name": "Specular",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "specular",
+      "uri": "smfoebvp_8K_Specular.exr"
+    },
+    {
+      "averageColor": "#383838",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 32378837,
+      "maxIntensity": 56,
+      "mimeType": "image/jpeg",
+      "minIntensity": 56,
+      "name": "Specular",
+      "physicalSize": "1x1",
+      "resolution": "8192x8192",
+      "type": "specular",
+      "uri": "smfoebvp_8K_Specular.jpg"
+    }
+  ],
+  "meta": [
+    {
+      "key": "scanArea",
+      "name": "Scan Area",
+      "value": "1x1 m"
+    },
+    {
+      "key": "height",
+      "name": "Height",
+      "value": "0.104 m"
+    },
+    {
+      "key": "tileable",
+      "name": "Tileable",
+      "value": false
+    },
+    {
+      "key": "texelDensity",
+      "name": "Texel Density",
+      "value": "8192 px/m"
+    },
+    {
+      "key": "calibration",
+      "name": "Calibration",
+      "value": "GretagMacbeth ColorChecker Color Rendition Chart"
+    },
+    {
+      "key": "scanner",
+      "name": "Scanner",
+      "value": "MKX"
+    }
+  ],
+  "models": [],
+  "name": "Ancient Temple Wall",
+  "pack": {
+    "_id": "ancient-temple",
+    "name": "Ancient Temple"
+  },
+  "physicalSize": null,
+  "points": 2,
+  "previews": {
+    "images": [
+      {
+        "contentLength": 269766,
+        "resolution": "360x360",
+        "tags": [
+          "thumb"
+        ],
+        "uri": "smfoebvp_Grid_360.png"
+      },
+      {
+        "contentLength": 365778,
+        "resolution": "420x420",
+        "tags": [
+          "thumb"
+        ],
+        "uri": "smfoebvp_Grid_420.png"
+      },
+      {
+        "contentLength": 1074504,
+        "resolution": "720x720",
+        "tags": [
+          "thumb",
+          "retina"
+        ],
+        "uri": "smfoebvp_Grid_720.png"
+      },
+      {
+        "contentLength": 1463856,
+        "resolution": "840x840",
+        "tags": [
+          "thumb",
+          "retina"
+        ],
+        "uri": "smfoebvp_Grid_840.png"
+      },
+      {
+        "contentLength": 3053105,
+        "resolution": "1440x768",
+        "tags": [
+          "preview",
+          "clay"
+        ],
+        "uri": "smfoebvp_PopupClay_1440.png"
+      },
+      {
+        "contentLength": 5686362,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview",
+          "clay"
+        ],
+        "uri": "smfoebvp_PopupClay_1920.png"
+      },
+      {
+        "contentLength": 12144520,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "clay",
+          "retina"
+        ],
+        "uri": "smfoebvp_PopupClay_2880.png"
+      },
+      {
+        "contentLength": 23073628,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "clay",
+          "retina"
+        ],
+        "uri": "smfoebvp_PopupClay_3840.png"
+      },
+      {
+        "contentLength": 3240597,
+        "resolution": "1440x768",
+        "tags": [
+          "preview",
+          "tiled"
+        ],
+        "uri": "smfoebvp_PopupTiled_1440.png"
+      },
+      {
+        "contentLength": 6061158,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview",
+          "tiled"
+        ],
+        "uri": "smfoebvp_PopupTiled_1920.png"
+      },
+      {
+        "contentLength": 12884113,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "tiled",
+          "retina"
+        ],
+        "uri": "smfoebvp_PopupTiled_2880.png"
+      },
+      {
+        "contentLength": 24225976,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "tiled",
+          "retina"
+        ],
+        "uri": "smfoebvp_PopupTiled_3840.png"
+      },
+      {
+        "contentLength": 3218071,
+        "resolution": "1440x768",
+        "tags": [
+          "preview"
+        ],
+        "uri": "smfoebvp_Popup_1440.png"
+      },
+      {
+        "contentLength": 6011580,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview"
+        ],
+        "uri": "smfoebvp_Popup_1920.png"
+      },
+      {
+        "contentLength": 12852500,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "retina"
+        ],
+        "uri": "smfoebvp_Popup_2880.png"
+      },
+      {
+        "contentLength": 24300503,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "retina"
+        ],
+        "uri": "smfoebvp_Popup_3840.png"
+      }
+    ],
+    "relativeSize": "1x1",
+    "scaleReferences": []
+  },
+  "process_date": "2024-04-17 13:08:12",
+  "properties": [],
+  "referencePreviews": {
+    "maps": [],
+    "models": []
+  },
+  "references": [],
+  "revised": false,
+  "semanticTags": {
+    "architectural_style": {},
+    "asset_type": "surface",
+    "color": [
+      "brown"
+    ],
+    "contains": [
+      "wall",
+      "stone wall",
+      "temple wall"
+    ],
+    "descriptive": [
+      "rough",
+      " textured",
+      " worn"
+    ],
+    "environment": [
+      "ancient"
+    ],
+    "industry": [
+      "archviz",
+      "games",
+      "VFX"
+    ],
+    "interior_exterior": [
+      "exterior",
+      "interior"
+    ],
+    "kit": "",
+    "latin_name": [],
+    "locations": {
+      "Asia": {
+        "Cambodia": {}
+      }
+    },
+    "maxSize": 1,
+    "minSize": 1,
+    "name": "Ancient Temple Wall",
+    "orientation": [
+      "wall"
+    ],
+    "resolution": 8192,
+    "season": [],
+    "state": [
+      "old"
+    ],
+    "subject_matter": "manmade",
+    "theme": [
+      "temple",
+      " jungle",
+      " cambodia"
+    ]
+  },
+  "tags": [
+    "surface",
+    "brown",
+    "ancient",
+    "stone wall",
+    "plain stone",
+    "temple wall",
+    "textured",
+    "cambodia",
+    "archviz"
+  ],
+  "texelDensity": 8192,
+  "texture_type": "basic",
+  "ue_plugin_archives": [
+    {
+      "contentLength": 372382382,
+      "gltfVersion": "2.0",
+      "tier": 0,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_0/smfoebvp_tier_0.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 111143920,
+      "gltfVersion": "2.0",
+      "tier": 1,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_1/smfoebvp_tier_1.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 27333982,
+      "gltfVersion": "2.0",
+      "tier": 2,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_2/smfoebvp_tier_2.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 2382284,
+      "gltfVersion": "2.0",
+      "tier": 3,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_3/smfoebvp_tier_3.zip",
+      "version": 1
+    }
+  ],
+  "version": 2
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>灵墟 · 剑狱切片验收</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0d12; color: #cfd6e4; font: 13px/1.5 "Microsoft YaHei", system-ui, sans-serif; }
+  header { padding: 18px 22px 4px; }
+  h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: .04em; }
+  .sub { color: #8f9ab0; font-size: 12px; }
+  .sub b { color: #cfd6e4; font-weight: 600; }
+  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(336px, 1fr)); gap: 14px; padding: 14px 22px; }
+  .card { background: #12141b; border: 1px solid #23262e; border-radius: 10px; padding: 10px 12px 12px; }
+  .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .hd b { font-size: 13px; }
+  .meta { color: #7f8ba1; font-size: 11px; text-align: right; }
+  canvas.view { display: block; width: 320px; height: 320px; margin: 0 auto; background: repeating-conic-gradient(#191c25 0% 25%, #12141b 0% 50%) 0 0 / 16px 16px; border-radius: 6px; image-rendering: pixelated; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 12px; color: #9aa5ba; }
+  button { background: #1b1f2a; color: #cfd6e4; border: 1px solid #2c3140; border-radius: 6px; padding: 3px 9px; font-size: 12px; cursor: pointer; }
+  button:hover { background: #232838; }
+  input[type=range] { width: 86px; accent-color: #7f9fc4; }
+  label { display: inline-flex; align-items: center; gap: 4px; }
+  .frame { min-width: 64px; color: #8f9ab0; font-variant-numeric: tabular-nums; }
+  #stage-wrap { margin: 0 22px 22px; background: #12141b; border: 1px solid #23262e; border-radius: 10px; padding: 12px; }
+  #stage { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
+  .legend { color: #7f8ba1; font-size: 11px; text-align: center; margin-top: 8px; }
+  .err { color: #ff7a6c; }
+  footer { padding: 0 22px 24px; color: #5f6a7e; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>灵墟 · 剑狱切片验收</h1>
+  <div class="sub">
+    帧 <b>160×160</b> · <b>15fps</b> · 锚点 <b>(80,140)</b> · <b>55.172px/m</b> · 1px 墨边 · 透明底 ·
+    7 张条带共 <b>1278.2KB</b>（1.25MB）
+  </div>
+</header>
+
+<section id="cards"></section>
+
+<section id="stage-wrap">
+  <canvas id="stage" width="720" height="400"></canvas>
+  <div class="legend">
+    同锚点、同像素/米的比例对照（2× 显示）· 主角 idle 循环 · 心影 walk 循环
+    <label style="margin-left:10px"><input type="checkbox" id="face" checked>面对面（自动翻转）</label>
+  </div>
+</section>
+
+<footer>仅供切片验收，不接入正式包。规格：160×160 / 15fps / anchor(80,140) / 55.172px·m⁻¹。</footer>
+
+<script>
+const FPS = 15;
+const W = 160, H = 160;
+const ANCHOR = { x: 80, y: 140 };
+const PPM = 55.172;
+
+/* 自包含动作表（与 manifest.json 同规格；页面不依赖外部配置） */
+const ACTIONS = [
+  { id: 'hero-idle',   title: '主角 · idle 待机', actor: 'hero',  file: 'hero/idle.png',   frames: 38, loop: true,  sizeKB: 320.6, facing: 'left',  height: 1.78, hitFrame: null },
+  { id: 'hero-run',    title: '主角 · run 奔跑',  actor: 'hero',  file: 'hero/run.png',    frames: 14, loop: true,  sizeKB: 138.2, facing: 'left',  height: 1.78, hitFrame: null },
+  { id: 'hero-attack', title: '主角 · attack 横斩', actor: 'hero', file: 'hero/attack.png', frames: 8,  loop: false, sizeKB: 77.5,  facing: 'left',  height: 1.78, hitFrame: 3 },
+  { id: 'hero-dash',   title: '主角 · dash 突进', actor: 'hero',  file: 'hero/dash.png',   frames: 10, loop: false, sizeKB: 96.9,  facing: 'left',  height: 1.78, hitFrame: null },
+  { id: 'enemy-idle',  title: '心影 · idle 悬浮', actor: 'enemy', file: 'enemy/idle.png',  frames: 36, loop: true,  sizeKB: 366.3, facing: 'right', height: 2.32, hitFrame: null },
+  { id: 'enemy-walk',  title: '心影 · walk 漂移', actor: 'enemy', file: 'enemy/walk.png',  frames: 15, loop: true,  sizeKB: 164.1, facing: 'right', height: 2.32, hitFrame: null },
+  { id: 'enemy-attack', title: '心影 · attack 扑击', actor: 'enemy', file: 'enemy/attack.png', frames: 10, loop: false, sizeKB: 114.6, facing: 'right', height: 2.32, hitFrame: 5 },
+];
+
+const cardsEl = document.getElementById('cards');
+const cards = [];
+const stageCanvas = document.getElementById('stage');
+const stageCtx = stageCanvas.getContext('2d');
+const faceBox = document.getElementById('face');
+const STAGE = { w: 720, h: 400, ground: 320, scale: 2 };
+
+function makeCard(a) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const metaText = [
+    `${a.frames}f`,
+    `${(a.frames / FPS).toFixed(2)}s`,
+    a.loop ? '循环' : '单次',
+    `${a.sizeKB}KB`,
+    a.hitFrame != null ? `命中 f${a.hitFrame}` : '',
+  ].filter(Boolean).join(' · ');
+
+  card.innerHTML = `
+    <div class="hd"><b>${a.title}</b><span class="meta">${metaText}</span></div>
+    <canvas class="view" width="320" height="320"></canvas>
+    <div class="row">
+      <button data-act="play">暂停</button>
+      <button data-act="prev" title="上一帧">◀</button>
+      <button data-act="next" title="下一帧">▶</button>
+      <label><input type="checkbox" data-act="flip">翻转</label>
+      <label><input type="checkbox" data-act="guide" checked>锚点</label>
+      <input type="range" data-act="speed" min="0.25" max="2" step="0.25" value="1" title="播放速度">
+      <span class="frame" data-el="frame">0/${a.frames}</span>
+    </div>`;
+
+  const c = {
+    ...a,
+    el: card,
+    canvas: card.querySelector('canvas'),
+    g: card.querySelector('canvas').getContext('2d'),
+    img: new Image(),
+    frame: 0,
+    playing: true,
+    speed: 1,
+    flip: false,
+    showGuide: true,
+    acc: 0,
+  };
+
+  const playBtn = card.querySelector('[data-act=play]');
+  const frameEl = card.querySelector('[data-el=frame]');
+  c.playBtn = playBtn;
+  c.frameEl = frameEl;
+
+  playBtn.addEventListener('click', () => {
+    if (!c.loop && c.frame >= c.frames - 1) {
+      c.frame = 0;
+      c.acc = 0;
+      c.playing = true;
+    } else {
+      c.playing = !c.playing;
+    }
+    syncButtons(c);
+    drawCard(c);
+  });
+  card.querySelector('[data-act=prev]').addEventListener('click', () => step(c, -1));
+  card.querySelector('[data-act=next]').addEventListener('click', () => step(c, 1));
+  card.querySelector('[data-act=flip]').addEventListener('change', (e) => {
+    c.flip = e.target.checked;
+    drawCard(c);
+  });
+  card.querySelector('[data-act=guide]').addEventListener('change', (e) => {
+    c.showGuide = e.target.checked;
+    drawCard(c);
+  });
+  card.querySelector('[data-act=speed]').addEventListener('input', (e) => {
+    c.speed = Number(e.target.value);
+  });
+
+  c.img.addEventListener('load', () => drawCard(c));
+  c.img.addEventListener('error', () => {
+    frameEl.textContent = '加载失败';
+    frameEl.classList.add('err');
+  });
+  c.img.src = a.file;
+
+  cardsEl.append(card);
+  cards.push(c);
+  return c;
+}
+
+function syncButtons(c) {
+  c.playBtn.textContent = c.playing ? '暂停' : '播放';
+  c.frameEl.textContent = `${c.frame + 1}/${c.frames}`;
+}
+
+function step(c, d) {
+  c.playing = false;
+  if (c.loop) c.frame = (c.frame + d + c.frames) % c.frames;
+  else c.frame = Math.max(0, Math.min(c.frames - 1, c.frame + d));
+  c.acc = 0;
+  syncButtons(c);
+  drawCard(c);
+}
+
+function drawCard(c) {
+  const g = c.g;
+  g.clearRect(0, 0, 320, 320);
+  if (!c.img.complete || !c.img.naturalWidth) return;
+
+  g.save();
+  if (c.flip) {
+    g.translate(320, 0);
+    g.scale(-1, 1);
+  }
+  g.imageSmoothingEnabled = false;
+  g.drawImage(c.img, c.frame * W, 0, W, H, 0, 0, 320, 320);
+  g.restore();
+
+  if (c.showGuide) {
+    // 地面线 y=140（2× 显示为 280）
+    g.strokeStyle = 'rgba(255,90,90,.55)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(0, ANCHOR.y * 2 + 0.5);
+    g.lineTo(320, ANCHOR.y * 2 + 0.5);
+    g.stroke();
+    // 锚点垂线 x=80（2× 显示为 160）
+    g.strokeStyle = 'rgba(90,180,255,.35)';
+    g.beginPath();
+    g.moveTo(ANCHOR.x * 2 + 0.5, 0);
+    g.lineTo(ANCHOR.x * 2 + 0.5, 320);
+    g.stroke();
+  }
+
+  syncButtons(c);
+}
+
+for (const a of ACTIONS) makeCard(a);
+
+/* ---------- 同屏比例对照 ---------- */
+function drawStage() {
+  const g = stageCtx;
+  const { w, h, ground } = STAGE;
+  g.clearRect(0, 0, w, h);
+
+  // 地平线
+  g.strokeStyle = 'rgba(255,255,255,.14)';
+  g.beginPath();
+  g.moveTo(28, ground + 0.5);
+  g.lineTo(w - 28, ground + 0.5);
+  g.stroke();
+
+  // 左侧 1m / 2m 刻度（2× 比例）
+  const ppm2 = PPM * STAGE.scale;
+  g.strokeStyle = 'rgba(127,159,196,.45)';
+  g.fillStyle = 'rgba(143,154,176,.8)';
+  g.font = '11px "Microsoft YaHei", sans-serif';
+  for (let m = 1; m <= 2; m++) {
+    const y = ground - m * ppm2;
+    g.beginPath();
+    g.moveTo(56, y + 0.5);
+    g.lineTo(76, y + 0.5);
+    g.stroke();
+    g.fillText(`${m}m`, 30, y + 4);
+  }
+  // 2m 高的心影刚好对齐 2m 刻度上下
+  const hero = cards.find((c) => c.id === 'hero-idle');
+  const enemy = cards.find((c) => c.id === 'enemy-walk');
+  if (!hero || !enemy) return;
+  if (!hero.img.complete || !enemy.img.complete) return;
+
+  const faceOn = faceBox.checked;
+  // 面对面：主角翻到朝右，心影翻到朝左
+  drawActor(g, hero, 330, ground, faceOn);
+  drawActor(g, enemy, 530, ground, faceOn);
+
+  g.fillStyle = 'rgba(154,165,186,.9)';
+  g.font = '11px "Microsoft YaHei", sans-serif';
+  g.textAlign = 'center';
+  g.fillText('主角 1.78m', 330, ground + 18);
+  g.fillText('心影 2.32m', 530, ground + 18);
+  g.textAlign = 'left';
+}
+
+function drawActor(g, c, x, ground, face) {
+  if (!c.img.complete || !c.img.naturalWidth) return;
+  const flip = face ? true : false;
+  g.save();
+  g.translate(x, ground);
+  if (flip) g.scale(-1, 1);
+  g.imageSmoothingEnabled = false;
+  g.drawImage(
+    c.img,
+    c.frame * W, 0, W, H,
+    -ANCHOR.x * STAGE.scale, -ANCHOR.y * STAGE.scale,
+    W * STAGE.scale, H * STAGE.scale
+  );
+  g.restore();
+}
+
+/* ---------- 主循环 ---------- */
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+
+  for (const c of cards) {
+    if (!c.playing || !c.img.complete || !c.img.naturalWidth) continue;
+    c.acc += dt * c.speed;
+    const stepDur = 1 / FPS;
+    let changed = false;
+    while (c.acc >= stepDur) {
+      c.acc -= stepDur;
+      if (c.loop) {
+        c.frame = (c.frame + 1) % c.frames;
+      } else if (c.frame < c.frames - 1) {
+        c.frame++;
+      } else {
+        c.playing = false;
+        syncButtons(c);
+        break;
+      }
+      changed = true;
+    }
+    if (changed) drawCard(c);
+  }
+
+  drawStage();
+  requestAnimationFrame(tick);
+}
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

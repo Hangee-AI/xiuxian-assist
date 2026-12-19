@@ -1,0 +1,585 @@
+{
+  "assetCategories": {
+    "surface": {
+      "rock": {
+        "cliff": {},
+        "jagged": {},
+        "rough": {}
+      }
+    }
+  },
+  "averageColor": "#000000",
+  "categories": [
+    "surface",
+    "rock",
+    "jagged"
+  ],
+  "comp_version": 1,
+  "description": "",
+  "displacementBias": 0.493577,
+  "displacementCalibrationAccuracy": 0.975842,
+  "displacementScale": 11.282854,
+  "environment": {
+    "biome": "industrial",
+    "region": "Americas"
+  },
+  "highest_available_res": 16384,
+  "id": "vjdqccx",
+  "json": {
+    "contentLength": 12055,
+    "uri": "vjdqccx.json"
+  },
+  "maps": [
+    {
+      "averageColor": "#DADADA",
+      "bitDepth": 32,
+      "colorSpace": "sRGB",
+      "contentLength": 103560672,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 165,
+      "name": "AO",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "ao",
+      "uri": "vjdqccx_8K_AO.exr"
+    },
+    {
+      "averageColor": "#DADADA",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 15863338,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 165,
+      "name": "AO",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "ao",
+      "uri": "vjdqccx_8K_AO.jpg"
+    },
+    {
+      "averageColor": "#534C41",
+      "bitDepth": 16,
+      "colorSpace": "sRGB",
+      "contentLength": 134066124,
+      "maxIntensity": 110,
+      "mimeType": "image/x-exr",
+      "minIntensity": 53,
+      "name": "Basecolor",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "basecolor",
+      "uri": "vjdqccx_8K_Basecolor.exr"
+    },
+    {
+      "averageColor": "#534C41",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 28242157,
+      "maxIntensity": 110,
+      "mimeType": "image/jpeg",
+      "minIntensity": 53,
+      "name": "Basecolor",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "basecolor",
+      "uri": "vjdqccx_8K_Basecolor.jpg"
+    },
+    {
+      "averageColor": "#808080",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 101858123,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 0,
+      "name": "Bump",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "bump",
+      "uri": "vjdqccx_8K_Bump.exr"
+    },
+    {
+      "averageColor": "#808080",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 10048271,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 0,
+      "name": "Bump",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "bump",
+      "uri": "vjdqccx_8K_Bump.jpg"
+    },
+    {
+      "averageColor": "#FFFFFF",
+      "bitDepth": 32,
+      "colorSpace": "sRGB",
+      "contentLength": 109763081,
+      "maxIntensity": 255,
+      "mimeType": "image/x-exr",
+      "minIntensity": 255,
+      "name": "Cavity",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "cavity",
+      "uri": "vjdqccx_8K_Cavity.exr"
+    },
+    {
+      "averageColor": "#FFFFFF",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 22749744,
+      "maxIntensity": 255,
+      "mimeType": "image/jpeg",
+      "minIntensity": 255,
+      "name": "Cavity",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "cavity",
+      "uri": "vjdqccx_8K_Cavity.jpg"
+    },
+    {
+      "averageColor": "#1B1B1B",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 107745101,
+      "maxIntensity": 31,
+      "mimeType": "image/x-exr",
+      "minIntensity": 22,
+      "name": "Gloss",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "gloss",
+      "uri": "vjdqccx_8K_Gloss.exr"
+    },
+    {
+      "averageColor": "#1B1B1B",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 9235573,
+      "maxIntensity": 31,
+      "mimeType": "image/jpeg",
+      "minIntensity": 22,
+      "name": "Gloss",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "gloss",
+      "uri": "vjdqccx_8K_Gloss.jpg"
+    },
+    {
+      "averageColor": "#8485F4",
+      "bitDepth": 16,
+      "colorSpace": "Linear",
+      "contentLength": 108113638,
+      "maxIntensity": 186,
+      "mimeType": "image/x-exr",
+      "minIntensity": 101,
+      "name": "Normal",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "normal",
+      "uri": "vjdqccx_8K_Normal.exr"
+    },
+    {
+      "averageColor": "#8485F4",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 43651459,
+      "maxIntensity": 186,
+      "mimeType": "image/jpeg",
+      "minIntensity": 101,
+      "name": "Normal",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "normal",
+      "uri": "vjdqccx_8K_Normal.jpg"
+    },
+    {
+      "averageColor": "#E4E4E4",
+      "bitDepth": 32,
+      "colorSpace": "Linear",
+      "contentLength": 95830537,
+      "maxIntensity": 233,
+      "mimeType": "image/x-exr",
+      "minIntensity": 224,
+      "name": "Roughness",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "roughness",
+      "uri": "vjdqccx_8K_Roughness.exr"
+    },
+    {
+      "averageColor": "#E4E4E4",
+      "bitDepth": 8,
+      "colorSpace": "Linear",
+      "contentLength": 8391256,
+      "maxIntensity": 233,
+      "mimeType": "image/jpeg",
+      "minIntensity": 224,
+      "name": "Roughness",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "roughness",
+      "uri": "vjdqccx_8K_Roughness.jpg"
+    },
+    {
+      "averageColor": "#383838",
+      "bitDepth": 16,
+      "colorSpace": "sRGB",
+      "contentLength": 120689139,
+      "maxIntensity": 56,
+      "mimeType": "image/x-exr",
+      "minIntensity": 56,
+      "name": "Specular",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "specular",
+      "uri": "vjdqccx_8K_Specular.exr"
+    },
+    {
+      "averageColor": "#383838",
+      "bitDepth": 8,
+      "colorSpace": "sRGB",
+      "contentLength": 14252120,
+      "maxIntensity": 56,
+      "mimeType": "image/jpeg",
+      "minIntensity": 56,
+      "name": "Specular",
+      "physicalSize": "4x2",
+      "resolution": "8192x4096",
+      "type": "specular",
+      "uri": "vjdqccx_8K_Specular.jpg"
+    }
+  ],
+  "meta": [
+    {
+      "key": "scanArea",
+      "name": "Scan Area",
+      "value": "4x2 m"
+    },
+    {
+      "key": "height",
+      "name": "Height",
+      "value": "0.055 m"
+    },
+    {
+      "key": "tileable",
+      "name": "Tileable",
+      "value": true
+    },
+    {
+      "key": "tiling_directions",
+      "name": "Tiling Directions",
+      "value": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "key": "texelDensity",
+      "name": "Texel Density",
+      "value": "4096 px/m"
+    },
+    {
+      "key": "calibration",
+      "name": "Calibration",
+      "value": "GretagMacbeth ColorChecker Color Rendition Chart"
+    },
+    {
+      "key": "scanner",
+      "name": "Scanner",
+      "value": "MKX"
+    }
+  ],
+  "models": [],
+  "name": "Drilled Rock Face",
+  "pack": null,
+  "physicalSize": null,
+  "points": 2,
+  "previews": {
+    "images": [
+      {
+        "contentLength": 245671,
+        "resolution": "360x360",
+        "tags": [
+          "thumb"
+        ],
+        "uri": "vjdqccx_Grid_360.png"
+      },
+      {
+        "contentLength": 333373,
+        "resolution": "420x420",
+        "tags": [
+          "thumb"
+        ],
+        "uri": "vjdqccx_Grid_420.png"
+      },
+      {
+        "contentLength": 987662,
+        "resolution": "720x720",
+        "tags": [
+          "thumb",
+          "retina"
+        ],
+        "uri": "vjdqccx_Grid_720.png"
+      },
+      {
+        "contentLength": 1348434,
+        "resolution": "840x840",
+        "tags": [
+          "thumb",
+          "retina"
+        ],
+        "uri": "vjdqccx_Grid_840.png"
+      },
+      {
+        "contentLength": 2979648,
+        "resolution": "1440x768",
+        "tags": [
+          "preview",
+          "clay"
+        ],
+        "uri": "vjdqccx_PopupClay_1440.png"
+      },
+      {
+        "contentLength": 5586754,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview",
+          "clay"
+        ],
+        "uri": "vjdqccx_PopupClay_1920.png"
+      },
+      {
+        "contentLength": 11996689,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "clay",
+          "retina"
+        ],
+        "uri": "vjdqccx_PopupClay_2880.png"
+      },
+      {
+        "contentLength": 22959546,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "clay",
+          "retina"
+        ],
+        "uri": "vjdqccx_PopupClay_3840.png"
+      },
+      {
+        "contentLength": 3037993,
+        "resolution": "1440x768",
+        "tags": [
+          "preview",
+          "tiled"
+        ],
+        "uri": "vjdqccx_PopupTiled_1440.png"
+      },
+      {
+        "contentLength": 5683766,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview",
+          "tiled"
+        ],
+        "uri": "vjdqccx_PopupTiled_1920.png"
+      },
+      {
+        "contentLength": 12110806,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "tiled",
+          "retina"
+        ],
+        "uri": "vjdqccx_PopupTiled_2880.png"
+      },
+      {
+        "contentLength": 23141222,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "tiled",
+          "retina"
+        ],
+        "uri": "vjdqccx_PopupTiled_3840.png"
+      },
+      {
+        "contentLength": 3024841,
+        "resolution": "1440x768",
+        "tags": [
+          "preview"
+        ],
+        "uri": "vjdqccx_Popup_1440.png"
+      },
+      {
+        "contentLength": 5681830,
+        "resolution": "1920x1080",
+        "tags": [
+          "preview"
+        ],
+        "uri": "vjdqccx_Popup_1920.png"
+      },
+      {
+        "contentLength": 12186001,
+        "resolution": "2880x1536",
+        "tags": [
+          "preview",
+          "retina"
+        ],
+        "uri": "vjdqccx_Popup_2880.png"
+      },
+      {
+        "contentLength": 23408868,
+        "resolution": "3840x2160",
+        "tags": [
+          "preview",
+          "retina"
+        ],
+        "uri": "vjdqccx_Popup_3840.png"
+      }
+    ],
+    "relativeSize": "1x1",
+    "scaleReferences": []
+  },
+  "process_date": "2024-04-16 22:09:38",
+  "properties": [],
+  "referencePreviews": {
+    "maps": [],
+    "models": []
+  },
+  "references": [],
+  "revised": false,
+  "revision": 0,
+  "semanticTags": {
+    "architectural_style": {},
+    "asset_type": "surface",
+    "color": [
+      "Beige",
+      "Gray"
+    ],
+    "contains": [
+      "rock",
+      "drill holes",
+      "grooves"
+    ],
+    "country": "United States",
+    "descriptive": [
+      "rough",
+      "old",
+      "dull",
+      "drilled",
+      "blasted",
+      "gouged"
+    ],
+    "environment": [
+      "industrial"
+    ],
+    "industry": [
+      "archviz",
+      "games",
+      "VFX"
+    ],
+    "interior_exterior": [
+      "exterior"
+    ],
+    "locations": {
+      "Americas": {
+        "United States": {}
+      }
+    },
+    "maxSize": 4,
+    "minSize": 2,
+    "name": "Drilled Rock Face",
+    "orientation": [
+      "wall"
+    ],
+    "region": "Americas",
+    "resolution": 16384,
+    "state": [
+      "old",
+      "damaged"
+    ],
+    "subject_matter": "nature",
+    "theme": [
+      "mine",
+      "hill",
+      "cave",
+      "quarry",
+      "industrial",
+      "mountains",
+      "mining",
+      "pre-split",
+      "drilling",
+      "blasting"
+    ]
+  },
+  "tags": [
+    "beige",
+    "gray",
+    "mine",
+    "hill",
+    "cave",
+    "quarry",
+    "industrial",
+    "mountains",
+    "mining",
+    "rock",
+    "carving",
+    "drill holes",
+    "grooves",
+    "carved",
+    "rough",
+    "indented",
+    "old",
+    "dull",
+    "layered",
+    "irregular",
+    "drilled"
+  ],
+  "texelDensity": 4096,
+  "texture_type": "basic",
+  "ue_plugin_archives": [
+    {
+      "contentLength": 159830120,
+      "gltfVersion": "2.0",
+      "tier": 0,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_0/vjdqccx_tier_0.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 46363758,
+      "gltfVersion": "2.0",
+      "tier": 1,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_1/vjdqccx_tier_1.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 12149049,
+      "gltfVersion": "2.0",
+      "tier": 2,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_2/vjdqccx_tier_2.zip",
+      "version": 1
+    },
+    {
+      "contentLength": 1004720,
+      "gltfVersion": "2.0",
+      "tier": 3,
+      "type": "gltf",
+      "uri": "ue_plugin_archives/tier_3/vjdqccx_tier_3.zip",
+      "version": 1
+    }
+  ],
+  "version": 2
+}

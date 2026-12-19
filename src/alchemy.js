@@ -212,7 +212,12 @@ export function craft(state, recipeId, heatId = 'wu', opts = {}) {
   a.tries[recipe.id] = (a.tries[recipe.id] || 0) + 1;
 
   const parts = successParts(state, recipe, heat.id);
-  const success = rng() < parts.total;
+  const roll = rng();
+  const success = roll < parts.total;
+  /* W7-D3：只把这一掷的落点回传给演出层（差一点/差多少），不增加随机调用、不改成算与结果。 */
+  const rollPct = Math.round(roll * 1000) / 10;
+  const marginPct = Math.max(0, Math.round(Math.abs(parts.total - roll) * 1000) / 10);
+  const nearMiss = !success && (roll - parts.total) <= 0.1;
   const quality = qualityFor(state, recipe, heat.id);
   const lim = limitInfo(state);
 
@@ -265,6 +270,10 @@ export function craft(state, recipeId, heatId = 'wu', opts = {}) {
       heatName: heat.name,
       chance: parts.total,
       chancePct: parts.pct,
+      roll,
+      rollPct,
+      marginPct,
+      nearMiss,
       parts,
       years: spentYears,
       paid,
@@ -303,6 +312,10 @@ export function craft(state, recipeId, heatId = 'wu', opts = {}) {
     heatName: heat.name,
     chance: parts.total,
     chancePct: parts.pct,
+    roll,
+    rollPct,
+    marginPct,
+    nearMiss: false,
     parts,
     years: spentYears,
     paid,

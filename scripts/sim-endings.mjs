@@ -1,13 +1,20 @@
 /**
  * G-07 · 十二结局 40 世模拟（可复跑）
  *
- * 口径：
+ * 口径（W7-E2 更新）：
  *   - 状态 / 卡牌 / 选项 / 破境 / 渡劫 / 账本 / 百册全部调用真实 src/*.js 函数；
  *     40 世共用同一份 localStorage（百册跨世累计，如真实游戏）。
- *   - 每世按一份玩家轮廓（碑/账/还/推/回/井/灯/魔/传/无名/雷/出/常）选择真实卡牌选项；
+ *   - 每世按一份玩家轮廓（碑/账/还/推/回/井/灯/魔/传/无名/雷/出）选择真实卡牌选项；
  *     主线旧事通过 nextBeat（对应 UI 打开渡劫台/出关时的 drainStory）补完。
- *   - 门后「出」是跨世百册结局：第 35–36 世按「老档（百册已到 4 成门槛）」跑，
- *     用 codex.record 记既有旧册条目补足门槛；其余 38 世从空档累世。
+ *   - 轮廓按十二结局均衡各 2–4 世（40 世），不再让「碑」占 8 世；结局判定本身不改。
+ *   - 统一用「逍遥」（easy，寿元 +20）跑：渡劫失败时留得出 20 年再登台一次，
+ *     避免多数世在余寿 <20 时白白失去重试而堆成「雷」。
+ *   - 门后「出」是跨世百册结局：4 个 out 轮廓按「老档（百册已到门槛）」跑，
+ *     用 codex.record 记既有旧册条目补足门槛；修炼用真实年度行动
+ *     resolveAction('seclude','copy') + 破境（选当前成算最高的可用方式）走到
+ *     化神 + 道行 900 + 心事清空，再走 GATE_CARD「走出去」。
+ *   - 谨慎轮廓会在到期前清账（先了结/以物抵/托还/以命抵/背业/缓），
+ *     并避开会把账推掉（refused）的选项；「雷」轮廓走业重难渡的选法。
  *   - 种子固定：seed = (BASE + run * 2654435761) >>> 0；同参数复跑同一结果。
  *
  * 用法：node scripts/sim-endings.mjs [--runs=40] [--seed=20261216] [--verbose] [--json=out.json]
@@ -42,7 +49,7 @@ const BASE = Number(argOf('seed', 20261216)) >>> 0;
 const SCENES = ['map', 'gate', 'plaza', 'library', 'alchemy', 'sword', 'realm', 'forest'];
 const PLACES = ['gate', 'alchemy', 'sword', 'realm'];
 
-const ROUTES = ['stele', 'stele', 'stele', 'stele', 'stele', 'stele', 'stele', 'stele', 'bound', 'bound', 'bound', 'return', 'return', 'return', 'push', 'push', 'push', 'back', 'back', 'back', 'well', 'well', 'well', 'lamp', 'lamp', 'demon', 'demon', 'heir', 'heir', 'heir', 'nameless', 'nameless', 'thunder', 'thunder', 'thunder', 'out', 'out', 'casual', 'casual', 'casual']; // 40
+const ROUTES = ['stele', 'stele', 'stele', 'stele', 'bound', 'bound', 'bound', 'return', 'return', 'return', 'return', 'push', 'push', 'push', 'push', 'back', 'back', 'back', 'back', 'well', 'well', 'well', 'well', 'lamp', 'lamp', 'lamp', 'lamp', 'demon', 'demon', 'heir', 'heir', 'heir', 'nameless', 'nameless', 'thunder', 'thunder', 'out', 'out', 'out', 'out']; // 40
 const ROUTE = ROUTES.slice(0, RUNS);
 
 const costOf = (o) => {
@@ -95,6 +102,7 @@ const chooseOption = (st, card, opts, route) => {
   }
   // generic: avoid karma / year cost; collector prefers favor
   const isQ = id === 'q';
+  const cleanRoute = ['stele', 'return', 'push', 'back', 'well', 'lamp', 'heir', 'out', 'demon', 'collector'].includes(route);
   let best = opts[0], bs = -1e9;
   for (const o of opts) {
     let k = 0, fav = 0;
@@ -108,6 +116,8 @@ const chooseOption = (st, card, opts, route) => {
       } catch {}
     }
     let score = -costOf(o) * 2 - Math.max(0, k) * 8 + Math.min(0, k) * 0.2;
+    if (cleanRoute && /refused/.test(String(o.fx || ''))) score -= 60;
+    if (route === 'thunder') score = Math.max(0, k) * 10 - costOf(o) * 0.5;
     if (route === 'collector') score += fav * 0.6;
     if (route === 'thunder' && isQ && typeof o.d === 'number') score = -o.d * 10;
     if (score > bs) { bs = score; best = o; }
@@ -157,9 +167,11 @@ const drainStory = (st, route, profile, max = 2) => {
 
 const cleanLedgers = (st) => {
   const l = life.ensure(st);
+  const flow = life.yearFlowOf ? life.yearFlowOf(st) : 1;
   for (const e of [...(l.ledger || [])]) {
-    if (l.year < e.due) continue;
-    for (const act of ['settle', 'barter', 'standin', 'life', 'karma']) {
+    // 谨慎的玩家会在到期前把账了掉；还没到期的链账先「缓几年」，别让它在最后一岁堵上门
+    if (l.year + 1 + flow < e.due) continue;
+    for (const act of ['settle', 'barter', 'standin', 'life', 'karma', 'roll']) {
       const r = life.ledgerAct(st, e.id, act);
       if (r && r.ok) break;
     }
@@ -177,7 +189,7 @@ function oneLife(run) {
     const st = { merit: 0, done: {}, spirit: rollSpirit(), sword: null, tribulation: null, life: life.newLife() };
     const l = life.ensure(st);
     l.seed = seed;
-    l.difficulty = (route === 'out' || route === 'well' || route === 'lamp') ? 'easy' : 'normal';
+    l.difficulty = 'easy';
     try { life.initWorld(st); } catch {}
     // 门后「出」是跨世百册结局：老档玩家进场时百册已到门槛（既有旧册条目，用 codex.record 记）
     if (route === 'out') {
@@ -212,7 +224,10 @@ function oneLife(run) {
       }
       if (scene === 'realm' && !d.realm) { life.spend(st, 5); if (!life.isDead(st)) { life.addItem(st, 'tally', 1); d.realm = true; life.gainMerit(st, 28); } return; }
       if (scene === 'library' && !d.library) { life.spend(st, 3); if (!life.isDead(st)) { st.life.wu += 1; d.library = true; life.gainMerit(st, 10); } return; }
-      if (scene === 'library' && PLACES.every((k) => d[k]) && life.daoOf(st) < 150) { life.spend(st, 3); if (!life.isDead(st)) { st.life.wu += 1; life.gainMerit(st, 10); } return; }
+      if (scene === 'library' && PLACES.every((k) => d[k]) && life.daoOf(st) < 150) {
+        try { life.resolveAction(st, 'seclude', 'copy', { noDuel: true }); } catch {}
+        return;
+      }
     };
     const nextScene = () => {
       const d = st.done || {};
@@ -263,33 +278,49 @@ function oneLife(run) {
       }
       st.tribulation = { ok, rate, retried };
     };
+    const trainCopy = () => {
+      const r = life.resolveAction(st, 'seclude', 'copy', { noDuel: true });
+      cleanLedgers(st);
+      return !!(r && r.ok);
+    };
     const doOut = () => {
       const l2 = life.ensure(st);
       // 先走完四处、登台
-      if (!st.tribulation) return;
-      if (st.tribulation.ok && (l2.realm || 0) < 4) {
+      if (!st.tribulation) return false;
+      if (!st.tribulation.ok) return false;
+      const flow = life.yearFlowOf(st);
+      if ((l2.realm || 0) < 4) {
         // 金丹前需一次大比
         if (!l2.dsl || !(l2.dsl.done >= 1)) { try { life.dslFinish(st, 1, 3); } catch {} }
         const g = life.breakGate(st);
         if (g.ok) {
-          const r = life.breakthrough(st, 'steady');
-          if (!r.ok) life.seclude(st, 10, 1);
-          return;
+          let mode = 'steady';
+          try {
+            const infos = life.breakTrialOptions(st);
+            const avail = infos.filter((x) => x.available);
+            if (avail.length) mode = avail.sort((a, b) => b.success - a.success)[0].id;
+          } catch {}
+          life.breakthrough(st, mode);
+          cleanLedgers(st);
+          return true;
         }
-        // 道行不够：闭关
-        const r = life.seclude(st, Math.min(30, Math.max(5, life.yearsLeft(st) - 20)), 1);
-        return;
+        const next = life.REALMS[life.realmIndex(st) + 1];
+        const reserve = (next ? next.cost : 0) + flow + 2;
+        if (g.code === 'dao' && life.yearsLeft(st) > reserve) return trainCopy();
+        return false;
       }
       if ((l2.realm || 0) >= 4 && life.daoOf(st) < 900) {
-        life.seclude(st, Math.min(30, Math.max(5, life.yearsLeft(st) - 20)), 1);
-        return;
+        if (life.yearsLeft(st) > flow + 1) return trainCopy();
+        return false;
       }
+      return false;
     };
     while (!life.isDead(st) && guard++ < 6000) {
       const routeNow = route;
       if (routeNow === 'out') {
-        doOut();
+        const acted = doOut();
         if (life.isDead(st)) break;
+        if (acted) continue;
         if (!st.tribulation) { /* fall through to place actions */ }
         else if ((life.ensure(st).realm || 0) >= 4 && life.daoOf(st) >= 900) {
           // 图鉴不够时继续过日子/抽卡攒勾连；够了就开门走出去

@@ -1,8 +1,9 @@
-# L-03 · 音效 / 环境音清单（0.4.0 现状版）
+# L-03 · 音效 / 环境音清单（0.4.0 现状版 + W7-C3 更新）
 
 > 卡号：W6-07（音频收口）· 更新：2026-12-18 · 基线：`main = df151f0`（代码 `d73fd8c`）· 分支：`deliver/W6-07`
+> **W7-C3 更新（2026-12-18）**：新增 24 条项目原创文件型关键音效 `public/assets/voice/sfx/sfx-*.ogg`（5,669–16,536 B，0.50–2.45 s，Ogg Vorbis q4 / 44.1 kHz / 单声道；实测 −16.1 ~ −15.9 LUFS、真峰 ≤ −1.3 dBTP、削波 0）。`src/audio.js` 以 `FILE_SFX` 映射，文件缺失/解码失败/未加载完自动回退既有 `SOUND` 合成配方；云游 `src/yujian/fx.js` 的 `Sound` 同样文件优先、合成回退。逐条清单、触发点映射与试听清单见 §0.2 与 `docs/review/w7/C3/README.md`；授权登记见 `L-02-rights-ledger.md` §16。
 > 原口径：40 条 SFX + 12 条环境音（`docs/handoff/DISPATCH_W4_ROUND4_80.md` L-03）。
-> 本版按 **0.4.0 代码现状** 重盘：主合成器 **55 条**（`src/audio.js` `SOUND`）+ 斗法兼容层 **9 条**（`combatSfx`）+ 页面私有合成（后山五景 / 心渊 / 四图秘境 / 云游 / 风回原 / 后山 hub）+ **1 个 CC0 文件**（`chest_open.mp3`）；环境层 12 项。
+> 本版按 **0.4.0 代码现状** 重盘：主合成器 **55 条**（`src/audio.js` `SOUND`）+ 斗法兼容层 **9 条**（`combatSfx`）+ 页面私有合成（后山五景 / 心渊 / 四图秘境 / 云游 / 风回原 / 后山 hub）+ **1 个 CC0 文件**（`chest_open.mp3`）+ **24 个 W7-C3 原创文件**（`sfx-*.ogg`）；环境层 12 项。
 > 口径：**只写能核对的事实；没有的写「缺」，不编来源/授权。**
 
 ---
@@ -14,7 +15,7 @@
 | 主合成器 SFX | **55 条**（`SOUND`），全部 WebAudio 现场合成 | `src/audio.js:232-555` |
 | 斗法兼容 SFX | **9 条**（`combatSfx`：thud/roar/slash/crit/heal/talisman/defeat/victory/flee） | `src/audio.js:771-820`、`src/sfx.js` |
 | 页面私有合成 | 后山五景 3 类；心渊 27 个方法；四图秘境 13 个名字；云游 12 个方法；风回原 3D 5 个方法 | 各页 `audio.js` / `fx.js` |
-| 文件型 SFX | **1 个**：`public/assets/voice/sfx/chest_open.mp3`（31,077 B / 2.56 s，CC0 1.0） | `src/audio.js:710-712`；`docs/packaging/asset-receipts/audio/publish-tree-audio.json`（W6-15） |
+| 文件型 SFX | **25 个**：`chest_open.mp3`（31,077 B / 2.56 s，CC0 1.0）+ W7-C3 `sfx-*.ogg` 24 个（5,669–16,536 B，合计 244,351 B，项目原创，CLEAR） | `src/audio.js` `FILE_SFX`；`docs/review/w7/C3/measure.json`；L-02 §16 |
 | BGM 文件（仓库基线） | **0 个**（`public/assets/voice/bgm/` 无文件）；回退 `src/bgm.js` 合成古琴 | `find public/assets/voice` |
 | BGM 文件（发布树/线上） | **8 首遗留 BGM（11.12 MiB）+ `tiyuan-01` + `intro-a/b-full`**：无授权凭证，P0，处置归 lead（见 `REPORT_W6-07.md`） | 发布树 `efbdd46`；W6-15 |
 | 环境层 | **12 项**（7 项主合成/页面合成 + 5 项后山/心渊/秘境/风回原分层） | 见 §3 |
@@ -24,8 +25,42 @@
 
 - 主合成器：`audio.js:SOUND.<key>`（`key` 见 §1 表）；斗法兼容：`audio.js:combatSfx.<kind>`。
 - 页面私有：`src/<page>/audio.js#<method>` 或 `src/yujian/fx.js#Sound.<method>`。
-- 文件型：现状 `public/assets/voice/sfx/chest_open.mp3`；后续新文件建议 `sfx-<动作>.mp3`（不用中文名，与 P-06 §9.1 一致）。
+- 文件型：现状 `public/assets/voice/sfx/chest_open.mp3` + W7-C3 `sfx-<动作>.ogg`（不用中文名，与 P-06 §9.1 一致）；`src/audio.js` `FILE_SFX` 映射，缺失/解码失败回退同名 `SOUND` 配方。
 - 优先级：**P0** = 战斗/渡劫/结局/破境关键反馈（不得被 UI/BGM 盖）；**P1** = 结算/资源/重要状态；**P2** = UI/常规操作/氛围辅助。
+
+### 0.2 W7-C3 关键音效 24 条（触发点 → 音效文件）
+
+> 统一响度目标 −16 LUFS（实测 −16.1 ~ −15.9）；真峰 ≤ −1.3 dBTP；削波样本 0；每条 ≤ 60 KB（实测 5.7–16.5 KB）。
+> 触发原则：**同一事件只响一条**——事件卡出现按类型四选一（回响/账本/盖印/翻牌）；事件选完只播结果音（不再叠 `card_pick`）；破境只响 `break_ok` / `break_fail`（不再叠 `ascend`）；渡劫/拔剑/落印只响一次；云游技能 5 个各一条，施法内不再叠 whoosh/impact。
+
+| # | key | 文件（`public/assets/voice/sfx/`） | 触发点（真实调用） | 合成回退 |
+|---:|---|---|---|---|
+| 1 | `btn` | `sfx-btn-click.ogg` | 按钮/菜单/选项确认（`click`；`src/main.js`、`src/scenes.js`、`src/backhill/main.js`） | `SOUND.click` |
+| 2 | `card_flip` | `sfx-card-flip.ogg` | 事件卡/年度行动卡/行动卡落入（`card_in`；`showEventCard`、`showYearCard`、`showActCard`） | `SOUND.card_in` |
+| 3 | `paper_page` | `sfx-paper-page.ogg` | 纸页/命簿翻动（`page`、`archive`；命簿翻页按钮、结局页按钮、`openPanel('archive')`） | `SOUND.page` / `SOUND.archive` |
+| 4 | `brush_write` | `sfx-brush-write.ogg` | 落笔/把这一世抄下来（`brush_write`；`showDeparture`/`showDeath` 的 `save-chronicle`） | `SOUND.brush_write` |
+| 5 | `seal_stamp` | `sfx-seal-stamp.ogg` | 盖印/换章/必见卡/剑冢精通/剑狱回山（`seal`） | `SOUND.seal` |
+| 6 | `ledger_settle` | `sfx-ledger-settle.ogg` | 账本结算/因果账动作成功（`ledger_settle`；`bindLedger` 了结/以物抵/缓/推） | `SOUND.ledger_settle` |
+| 7 | `echo` | `sfx-echo.ogg` | 回响/旧事回响卡出现（`echo`；`showEventCard` 且 `card.echoYear`） | `SOUND.echo` |
+| 8 | `break_ok` | `sfx-break-ok.ogg` | 破境试炼成功（`break_ok`；`playBreak({ok:true})`） | `SOUND.break_ok` |
+| 9 | `break_fail` | `sfx-break-fail.ogg` | 破境试炼失败（`break_fail`；`playBreak({ok:false})`） | `SOUND.break_fail` |
+| 10 | `trib_thunder` | `sfx-thunder.ogg` | 雷劫/渡劫落雷（`trib_thunder`；`playTrib` 第一闪） | `SOUND.trib_thunder` |
+| 11 | `sword_ring` | `sfx-sword-ring.ogg` | 剑鸣/剑冢拔剑（`sword_ring`；`playSwordReveal`） | `SOUND.sword_ring` |
+| 12 | `yj_nine` | `sfx-yj-nine.ogg` | 云游技能 1 九剑（`Sound.skill('nine')`） | `Sound.slash()` |
+| 13 | `yj_slash` | `sfx-yj-slash.ogg` | 云游技能 2 斩空诀（`Sound.skill('slash')`） | `Sound.slash()` |
+| 14 | `yj_rain` | `sfx-yj-rain.ogg` | 云游技能 3 七十二剑（`Sound.skill('rain')`） | `Sound.rain()` |
+| 15 | `yj_seal` | `sfx-yj-seal.ogg` | 云游技能 4 翻天印（`Sound.skill('seal')`） | `Sound.seal()` |
+| 16 | `yj_allsword` | `sfx-yj-allsword.ogg` | 云游技能 5 万剑归一（`Sound.skill('allsword')`） | `Sound.thunder()` |
+| 17 | `yj_break` | `sfx-yj-break.ogg` | 破坏/可破坏物与巨构（`Sound.breakObj()`；`applyEvents` break/crack） | `Sound.boom()` |
+| 18 | `yj_pickup` | `sfx-yj-pickup.ogg` | 拾取/收集见闻光点（`Sound.pickup()`；`collectPoint`） | `Sound.collect()` |
+| 19 | `yj_insight` | `sfx-yj-insight.ogg` | 见闻录展开（`Sound.insight()`；`toggleJournal(true)`） | `Sound.chime()` |
+| 20 | `ending_bell` | `sfx-ending-bell.ogg` | 结局钟/大限与离山（`ending_bell`；`showDeparture`/`showDeath`） | `SOUND.ending_pass` |
+| 21 | `talk_tick` | `sfx-talk-tick.ogg` | 人物说话「嗒」/人物面板闲聊（`talk_tick`；`bindPerson` 的 talk） | `SOUND.talk_tick` |
+| 22 | `alchemy_done` | `sfx-alchemy-done.ogg` | 成丹/制符成功（`alchemy_done`；`bindAlchemy` 成功） | `SOUND.alchemy_done` |
+| 23 | `fail` | `sfx-fail.ogg` | 失败/通用负向结算（`bad`；事件/检定/心魔答错等） | `SOUND.bad` |
+| 24 | `codex_open` | `sfx-codex-open.ogg` | 图鉴/百册开启（`codex_open`；`openPanel('codex')`） | `SOUND.codex_open` |
+
+**逐条试听清单**（详见 `docs/review/w7/C3/README.md`）：①按钮轻点（木，短）；②翻牌（纸+木翻）；③纸页（干纸擦）；④落笔（软笔锋）；⑤盖印（石+木重落）；⑥账本结算（木牌+铜钱+低钟）；⑦回响（远钟双叠）；⑧破境成（上行五声拨弦）；⑨破境败（下沉+闷石）；⑩雷劫（滚雷+裂响）；⑪剑鸣（高频铜泛音）；⑫–⑯云游五技（九剑快/斩空诀宽/七十二剑密/翻天印沉/万剑归一最大）；⑰破坏（裂石+碎屑）；⑱拾取（上行铜铃）；⑲见闻（卷页+暖垫）；⑳结局钟（深铜长尾）；㉑说话嗒（极短木齿）；㉒成丹（暖五声+气泡）；㉓失败（闷石+下行）；㉔图鉴开启（卷页+铜磬+暖垫）。
 
 ---
 

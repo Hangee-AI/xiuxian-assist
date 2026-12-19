@@ -494,6 +494,41 @@ console.log('\n== F. G-07 结局前可读（预判 / 选项提示 / 图鉴已见
 }
 
 /* ================================================================ */
+console.log('\n== G. W7-E2 终章页：十二结局「这一世留下了什么」 ==');
+{
+  const keys = [...life.ENDING_ORDER];
+  const missing = keys.filter((k) => {
+    const c = life.ENDING_CHAPTERS && life.ENDING_CHAPTERS[k];
+    return !c || !c.seal || !c.kicker || !c.inscription || !c.legacy;
+  });
+  eq('G01 十二结局终章静态落款齐全', missing, []);
+  const s = fresh(80);
+  const bad = [];
+  for (const k of keys) {
+    const ch = life.endingChapter(s, k);
+    if (!ch) { bad.push(`${k}:null`); continue; }
+    if (!ch.inscription || !ch.seal || !ch.kicker) bad.push(`${k}:head`);
+    if (!ch.verdict) bad.push(`${k}:verdict`);
+    if (!ch.scene || !ch.sceneName) bad.push(`${k}:scene`);
+    if (!Array.isArray(ch.legacy) || ch.legacy.length < 3 || ch.legacy.some((x) => !x)) bad.push(`${k}:legacy`);
+    if (!Array.isArray(ch.echo) || ch.echo.length < 3 || ch.echo.some((x) => !x)) bad.push(`${k}:echo`);
+    if (ch.legacyTitle !== '这一世留下了什么' || ch.echoTitle !== '回响摘要') bad.push(`${k}:title`);
+  }
+  eq('G02 十二结局终章页字段完整（题字/判词/底图/留世/回响）', bad, []);
+  eq('G03 终章页未知 key 返回空', life.endingChapter(s, 'nope'), null);
+  const withE = life.endingChapter(s, { key: 'out', title: '出', verdict: '测试判词' });
+  eq('G04 终章页接受已结算结局对象并保留判词', withE && withE.verdict, '测试判词');
+  eq('G05 终章页十二类都有独立题字句', new Set(keys.map((k) => life.ENDING_CHAPTERS[k].inscription)).size, 12);
+  const src = readFileSync(new URL('../src/scenes.js', import.meta.url), 'utf8');
+  ok('G06 结局页接入 endingChapterHtml', src.includes('function endingChapterHtml') && src.includes('life.endingChapter('));
+  ok('G07 终章页含题字/判词/留世/回响/分享卡', src.includes('这一世留下了什么') || src.includes('legacyTitle')
+    ? (src.includes('ec-inscription') && src.includes('ec-verdict') && src.includes('ec-legacy') && src.includes('ec-echo') && src.includes('share-card-chapter'))
+    : false);
+  const html = readFileSync(new URL('../scenes.html', import.meta.url), 'utf8');
+  ok('G08 终章页样式与移动端断点存在', html.includes('.end-chapter') && html.includes('W7-E2 终章页'));
+}
+
+/* ================================================================ */
 console.log('\n== 旧档兼容 ==');
 {
   resetStore();

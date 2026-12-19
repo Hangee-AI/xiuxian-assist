@@ -1,0 +1,42 @@
+card	wave	priority	deliver_ref	assistant_ref	baseline_d769fbb	in_report_or_evidence	gate_impact
+A1	w1	P0	(merged via assistant/W7-A1)	8a94b02?	yes	yes	-
+A2	w1	P0	f21a5c6(merge)	-	yes	yes	release-check first-card PASS
+A3	w1	P0	b156053(merge)	-	yes	yes	-
+A4	w1	P0	177c6b0(merge)	-	yes	yes	-
+A5	w1/2	P1	MISSING	MISSING	no	no	claim-of-merge false; no branch/report/evidence
+A6	w1	P0	d277558	-	no	yes(branch)	merged? no; worktree tests pass
+A7	w2	P0	MISSING	MISSING	no	no	P0 missing (1920 shots >=12 not delivered)
+B1	w1	P0	96be130(merge)	-	yes	yes	-
+B2	w1	P0	e46eb71(merge)	-	yes	yes	-
+B3	w1	P0	855c79c(merge)	-	yes	yes	-
+B4	w1	P1	412c8a9(merge)	-	yes	yes	-
+B5	w2	P0	MISSING	MISSING	no	no	P0 missing (cloud J-00 shots/perf)
+B6	w2	P1	MISSING	MISSING	no	no	P1 missing
+B7	w2	P1	MISSING	MISSING	no	no	P1 missing
+B8	w2	P0	MISSING	MISSING	no	no	P0 missing (gallery 30 FAIL 6/30)
+C1	w1	P0	81a12a0(merge)	-	yes	yes	BGM ledger PASS
+C2	w1	P0	5bf9753(merge)	-	yes	yes	BGM ledger PASS
+C3	w1	P1	69ae461(merge)	-	yes	yes	-
+C4	w2	P1	MISSING	MISSING	no	no	P1 missing
+C5	w2	P1	MISSING	MISSING	no	no	P1 missing
+D1	w1	P0	d5d3b6e(merge)	-	yes	yes	test-duel 199 PASS
+D2	w2	P1	MISSING	MISSING	no	no	P1 missing
+D3	w1	P1	aeb9419(merge)	-	yes	yes	test-alchemy-feel 14 / test-alchemy 125 PASS
+D4	w2	P1	MISSING	MISSING	no	no	P1 missing
+D5	w1	P0	5c3f50f(merge)	-	yes	yes	test-breaking-cine 135 PASS
+D6	w2	P1	MISSING	MISSING	no	no	P1 missing
+D7	w2	P0	MISSING	MISSING	no	no	P0 missing
+E1	w1	P0	b990353(merge)	4b3da65	yes	yes	events 687->717; chars +24208
+E2	par	P0	MISSING	MISSING	no	no	P0 missing (280世 11/12, out=0)
+E3	par	P0	MISSING	MISSING	no	no	P0 missing
+E4	w2	P1	a4a7f3c	-	no(branch)	yes(branch)	worktree tests pass; events 701/openers 56/chains 60
+E5	w2	P1	f1b1dbc	-	no(branch)	yes(branch)	worktree tests pass; events 741/openers 54/chains 58
+E6	w2	P1	MISSING	MISSING	no	no	P1 missing
+F1	w2	P0	80fa0d3	-	no(branch)	yes(branch)	release-check trailer/cover FAIL (not merged)
+F2	w2	P0	b84b42a	-	no(branch)	yes(branch)	10x1920 not in baseline; release-check 1920 FAIL
+F3	w2	P1	8d83b4d	-	no(branch)	yes(branch)	not merged
+F4	w1	P0	afcc227(merge)	-	yes	yes	share-card PASS (27 PNG)
+F5	w2	P0	d6a8d7e	-	no(branch)	yes(branch)	not merged
+F7	w2	P0	MISSING	MISSING	no	no	P0 missing
+G2	w2	P0	this branch	-	yes	yes	deliver/W7-G2
+G3	w2	P1	MISSING	MISSING	no	no	P1 missing

@@ -37,6 +37,8 @@ import { EVENTS_EXT11 } from '../src/data_events_ext11.js';
 import { EVENTS_EXT12 } from '../src/data_events_ext12.js';
 import { EVENTS_EXT13 } from '../src/data_events_ext13.js';
 import { EVENTS_EXT14 } from '../src/data_events_ext14.js';
+import { EVENTS_EXT15 } from '../src/data_events_ext15.js';
+import { EVENTS_EXT16 } from '../src/data_events_ext16.js';
 import { MINDS_EXT } from '../src/data_mind_ext.js';
 import { MINDS_EXT2 } from '../src/data_mind_ext2.js';
 import { MINDS_EXT3 } from '../src/data_mind_ext3.js';
@@ -71,6 +73,8 @@ import * as LX22 from '../src/data_ledger_ext22.js';
 import * as LX23 from '../src/data_ledger_ext23.js';
 import * as LX24 from '../src/data_ledger_ext24.js';
 import * as LX25 from '../src/data_ledger_ext25.js';
+import * as LX26 from '../src/data_ledger_ext26.js';
+import * as LX27 from '../src/data_ledger_ext27.js';
 
 const JSON_OUT = process.argv.includes('--json');
 const VERBOSE = process.argv.includes('--verbose');
@@ -616,6 +620,8 @@ section('扩展包接线 / id 前缀', () => {
     { file: 'src/data_events_ext12.js', prefix: /^(a2e\d*_|e1[2-6]_)/, list: EVENTS_EXT12, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext13.js', prefix: /^(a2e\d*_|e1[2-6]_)/, list: EVENTS_EXT13, wired: eventSet, kind: '事件' },
     { file: 'src/data_events_ext14.js', prefix: /^(a2e\d*_|e1[2-6]_)/, list: EVENTS_EXT14, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext15.js', prefix: /^a2e15_/, list: EVENTS_EXT15, wired: eventSet, kind: '事件' },
+    { file: 'src/data_events_ext16.js', prefix: /^w75_/, list: EVENTS_EXT16, wired: eventSet, kind: '事件' },
     { file: 'src/data_mind_ext5.js', prefix: /^mx5_/, list: MINDS_EXT5, wired: mindSet, kind: '心事' },
     { file: 'src/data_mind_ext6.js', prefix: /^mx6_/, list: MINDS_EXT6, wired: mindSet, kind: '心事' },
     { file: 'src/data_mind_ext7.js', prefix: /^mx7_/, list: MINDS_EXT7, wired: mindSet, kind: '心事' },
@@ -654,6 +660,8 @@ section('扩展包接线 / id 前缀', () => {
     ['src/data_ledger_ext23.js', LX23],
     ['src/data_ledger_ext24.js', LX24],
     ['src/data_ledger_ext25.js', LX25],
+    ['src/data_ledger_ext26.js', LX26],
+    ['src/data_ledger_ext27.js', LX27],
   ];
   let extOpeners = 0;
   let extChains = 0;
@@ -682,7 +690,7 @@ section('数值阈值 / log 类型', () => {
     for (const c of cards || []) for (const o of c.opts || []) if (typeof o.fx === 'function') extFx.add(o.fx);
   };
   markExt(EVENTS_EXT); markExt(EVENTS_EXT2); markExt(EVENTS_EXT3); markExt(EVENTS_EXT4); markExt(EVENTS_EXT5); markExt(EVENTS_EXT6); markExt(EVENTS_EXT7);
-  markExt(EVENTS_EXT8); markExt(EVENTS_EXT9); markExt(EVENTS_EXT10); markExt(EVENTS_EXT11); markExt(EVENTS_EXT12); markExt(EVENTS_EXT13); markExt(EVENTS_EXT14);
+  markExt(EVENTS_EXT8); markExt(EVENTS_EXT9); markExt(EVENTS_EXT10); markExt(EVENTS_EXT11); markExt(EVENTS_EXT12); markExt(EVENTS_EXT13); markExt(EVENTS_EXT14); markExt(EVENTS_EXT15); markExt(EVENTS_EXT16);
   markExt(MINDS_EXT); markExt(MINDS_EXT2); markExt(MINDS_EXT3); markExt(MINDS_EXT4); markExt(MINDS_EXT5); markExt(MINDS_EXT6); markExt(MINDS_EXT7); markExt(MINDS_EXT8); markExt(MINDS_EXT9);
 
   const items = [];

@@ -1,0 +1,145 @@
+{
+  "format": "lingxu-slice-atlas/1",
+  "version": 1,
+  "generatedAt": "2026-11-27",
+  "generator": {
+    "script": "scripts/bake-slice.mjs",
+    "page": "tmpframes/bake-slice.html",
+    "heroCommand": "node scripts/bake-slice.mjs",
+    "enemyCommand": "node scripts/bake-slice.mjs --enemy"
+  },
+  "frame": {
+    "width": 160,
+    "height": 160,
+    "fps": 15,
+    "anchor": { "x": 80, "y": 140 },
+    "anchorNote": "脚底/地面锚点（格内像素坐标）；绘制时把该点对齐到角色站立的 (x, y)",
+    "pixelsPerMeter": 55.172,
+    "orthoMeters": 2.9,
+    "cameraAzimuthDeg": 28,
+    "background": "transparent",
+    "outline": "1px #05080c 墨边",
+    "sheetLayout": "横向条带；第 i 帧源矩形为 (i*160, 0, 160, 160)"
+  },
+  "actors": {
+    "hero": {
+      "heightMeters": 1.78,
+      "facing": "left",
+      "facingNote": "素材朝左；需要朝右时水平翻转（scaleX = -1），与现有 dungeon 主角朝右一致",
+      "actions": {
+        "idle": {
+          "file": "/public/assets/slice/hero/idle.png",
+          "sizeKB": 320.6,
+          "frames": 38,
+          "fps": 15,
+          "duration": 2.533,
+          "loop": true,
+          "sourceClip": "Idle_Loop",
+          "hitFrame": null
+        },
+        "run": {
+          "file": "/public/assets/slice/hero/run.png",
+          "sizeKB": 138.2,
+          "frames": 14,
+          "fps": 15,
+          "duration": 0.933,
+          "loop": true,
+          "sourceClip": "Jog_Fwd_Loop",
+          "hitFrame": null
+        },
+        "attack": {
+          "file": "/public/assets/slice/hero/attack.png",
+          "sizeKB": 77.5,
+          "frames": 8,
+          "fps": 15,
+          "duration": 0.533,
+          "loop": false,
+          "sourceClip": "Sword_Regular_A",
+          "hitFrame": 3,
+          "hitTime": 0.2,
+          "gameDuration": 0.43,
+          "gamePlaybackRate": 0.81,
+          "note": "对应游戏 light1（0–0.43s，hitAt=0.2s）。hitFrame 为 0 起算索引；按 15fps 播完 0.533s，要还原游戏节奏用 gamePlaybackRate"
+        },
+        "dash": {
+          "file": "/public/assets/slice/hero/dash.png",
+          "sizeKB": 96.9,
+          "frames": 10,
+          "fps": 15,
+          "duration": 0.667,
+          "loop": false,
+          "sourceClip": "Sword_Dash (0.3–0.9s)",
+          "hitFrame": null,
+          "note": "位移动作、无伤害；位移窗口建议 0.10–0.45s"
+        }
+      }
+    },
+    "enemy_shade": {
+      "heightMeters": 2.32,
+      "facing": "right",
+      "facingNote": "素材朝右、正对镜头，红眼可见；需要朝左时水平翻转",
+      "floatNote": "悬浮怪，脚底锚点下方留 1–3px 空气；碰撞盒按 2.32m 高另算",
+      "actions": {
+        "idle": {
+          "file": "/public/assets/slice/enemy/idle.png",
+          "sizeKB": 366.3,
+          "frames": 36,
+          "fps": 15,
+          "duration": 2.4,
+          "loop": true,
+          "sourceClip": "procedural (hover)",
+          "hitFrame": null
+        },
+        "walk": {
+          "file": "/public/assets/slice/enemy/walk.png",
+          "sizeKB": 164.1,
+          "frames": 15,
+          "fps": 15,
+          "duration": 1.0,
+          "loop": true,
+          "sourceClip": "procedural (hover + lean)",
+          "hitFrame": null
+        },
+        "attack": {
+          "file": "/public/assets/slice/enemy/attack.png",
+          "sizeKB": 114.6,
+          "frames": 10,
+          "fps": 15,
+          "duration": 0.667,
+          "loop": false,
+          "sourceClip": "procedural (windup + strike)",
+          "hitFrame": 5,
+          "hitTime": 0.333,
+          "note": "0–0.2s 后仰蓄力，0.2–0.34s 前压扑出，0.15–0.42s 红眼爆亮；hitFrame 为 0 起算索引"
+        }
+      }
+    }
+  },
+  "runtime": {
+    "frameIndex": {
+      "loop": "i = floor((((t % (frames/fps)) + frames/fps) % (frames/fps)) * fps) % frames",
+      "once": "i = min(frames - 1, floor(t * fps))"
+    },
+    "flip": {
+      "hero": "facing === 'right' ? scaleX(-1) : 1",
+      "enemy_shade": "facing === 'left' ? scaleX(-1) : 1"
+    },
+    "anchorDraw": "把帧内锚点 (80,140) 对齐到 (x, y)：drawImage 目标矩形为 (x-80, y-140, 160, 160)；锚点水平居中，翻转不影响对齐",
+    "scale": "目标 pixelsPerMeter ÷ 55.172",
+    "once": "单次动作播完停在最后一帧；attack 到 hitFrame 触发一次判定，然后等切换"
+  },
+  "integration": {
+    "steps": [
+      "① 按动作加载 PNG 条带，记录 frames/fps/loop/hitFrame",
+      "② 每帧按 t 求帧号，源矩形 (i*160, 0, 160, 160)",
+      "③ 以锚点 (80,140) 对齐到角色脚底位置绘制，按朝向做水平翻转",
+      "④ idle/run 用 duration 做循环相位；attack/dash 用 once 逻辑，播完保持最后一帧",
+      "⑤ attack 到 hitFrame 触发一次判定；dash 在 0.10–0.45s 内推进位移"
+    ],
+    "sampleCode": "const cycle = act.frames / act.fps;\nconst i = act.loop\n  ? Math.floor((((t % cycle) + cycle) % cycle) * act.fps) % act.frames\n  : Math.min(act.frames - 1, Math.floor(t * act.fps));\nctx.save();\nctx.translate(x, y);\nctx.scale(flipX ? -1 : 1, 1);\nctx.imageSmoothingEnabled = false;\nctx.drawImage(act.sheet, i * 160, 0, 160, 160, -80, -140, 160, 160);\nctx.restore();"
+  },
+  "check": {
+    "command": "node -e \"const fs=require('fs');const m=JSON.parse(fs.readFileSync('public/assets/slice/manifest.json','utf8'));for(const [a,ac] of Object.entries(m.actors))for(const [k,v] of Object.entries(ac.actions)){const b=fs.readFileSync('.'+v.file);const w=b.readUInt32BE(16),h=b.readUInt32BE(20);const ok=w===v.frames*160&&h===160;console.log(ok?'✓':'✗',a,k,w+'x'+h,'frames',v.frames);if(!ok)process.exitCode=1}\"",
+    "expect": "每个动作 PNG 宽度 = frames×160、高度 = 160"
+  }
+}

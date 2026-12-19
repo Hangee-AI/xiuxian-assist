@@ -1,12 +1,83 @@
+/* ============================================================================
+ * W7-CLEAN 标注段（2026-12-19 · 基线 lingxu/integration @ 746dfc6）
+ * 本卡只做 404 缺图收口：CG 缺图走墨迹兜底（CG_SHIPPED / cgBanner / 图鉴 CG / 实机掠影占位）、
+ * 立绘只请求已落盘的 w7/h04r 映射（缺失走首字 /「立绘暂缺」占位）、portraitFbAttr 不再指向缺失旧图。
+ * 未改路由、存档 key、数值、卡池与排期权重；CG 字段与图鉴条目全部保留。
+ * 回滚：恢复 portraitUrl 末尾 ./assets/npc/${art}、portraitFbAttr 旧链、cgBanner 直接请求、
+ *       图鉴 CG/掠影直接 <img>、事件卡无条件 <img>；并还原 index.html / panorama.html 的 poster。
+ * ============================================================================ */
+/* W7-C4（2026-12-18）：音画与无障碍兜底——renderScene / fogTo 在 reduceMotion 下直接换画面不等过场；
+ * 设置文案补「减少动效时音效压低 60%」「移动端最高 70%」；音频解锁/合成回退仍由 audio.js/bgm.js 承担。
+ * 未改路由、存档 key、数值与 C1/C2/C3 音频文件。 */
+/* ============================================================================
+ * W7-D2 标注段（碰热文件 · 2026-12-19）：云游斗法见闻/灵石归来结算——
+ *   仅 tryClaimYujianReturn / showYujianReturn 合并 claim.duelFresh / claim.duelLingshi；
+ *   未改路由、存档 key、主游戏数值公式与既有 6 条见闻折算。
+ * ============================================================================ */
+/* ============================================================================
+ * W7-D4 标注段（2026-12-19 · 基线 lingxu/integration @ d769fbb）
+ * 本卡只加「年度行动 2.0」展示层：每年 3 张行动卡（收益 / 风险 / 耗时）→ 点选后
+ * 确认「这一年会失去什么」；选择逻辑与文案在新增 src/annual-cards.js（只读 life）。
+ * 不改数值公式、不改 life.js 结算、不改路由与存档 key；D1 / D3 / D5 原样保留。
+ * 回滚：删本段 + annual-cards.js + openAnnualCards / openAnnualConfirmForAction /
+ *       d4* / .d4-* 样式 / #dock-cards。
+ * ========================================================================== */
+/* ============================================================================
+ * W7-E2 触碰标注段（2026-12-19 · 基线 lingxu/integration @ b00c2f2）
+ * 本卡只加大限 / 离山页的「终章页」呈现层 endingChapterHtml()（题字 / 判词 / 底图 /
+ * 这一世留下了什么 / 回响摘要 / 分享卡入口），数据读 life.endingChapter()；
+ * 不改结局判定、结算、路由与存档 key。回滚：删 endingChapterHtml 与两处调用。
+ * ========================================================================== */
+/* W7-E3（2026-12-19）：心事「未了之事」提醒（侧栏 toast 快到期/新失约 + 心事面板顶部提醒）；
+ * 不改路由、不改存档 key、不改判定；只读 life.mind* 状态。 */
+/* ============================================================================
+ * W7-B3 触碰标注段（2026-12-19 · 基线 lingxu/integration @ 2d1fa4f）
+ * 本卡只加立绘层：W7B3_PORTRAITS（public/assets/npc/w7/ 16 张透明 PNG）、
+ * 阿蘅 4 表情切换（人物面板 · 仅内存态，不写存档）、人物面板/事件卡/结局登场复用。
+ * 不改路由、不改存档 key、不改数值；原 H-04R / 旧立绘回退链保持。
+ * 回滚：删除 W7B3_PORTRAITS 段、移除 portrait* 与 heroFace* 的 hint 参数、删 w7 目录。
+ * ========================================================================== */
+/* W7-C3（2026-12-18）：关键音效接线——回响 echo / 账本结算 ledger_settle / 图鉴开启 codex_open /
+ * 落笔 brush_write / 结局钟 ending_bell / 剑鸣 sword_ring / 人物说话 talk_tick；
+ * 同一事件只保留一条主音效（面板重绘不重播 open、事件选项不叠 card_pick、破境/渡劫/落印不重复）。 */
+/* W7-C5（2026-12-19）：声音走查修复——斗法收场音 victory/defeat/flee 加 force，避免被同拍出招音
+ * 的 110ms 节流吞掉；制符成功统一走 alchemy_done（−16 LUFS 文件优先，缺失回退合成）。
+ * 不改路由、存档 key 与数值。 */
 /* 灵墟 · 图集版（2.5D）：一张 AI 场景图 + 视差 + 热点 + 2D 小游戏
  * 没有 three.js、没有点云，纯 DOM + CSS，加载快、画面稳、不晕。
+ *
+ * W7-D5 标注段（碰热文件）：
+ *   - 顶部新增 break-cine 演出层接线；
+ *   - 破境演出改走 src/break-cine.js（调用点不再写死时长）；
+ *   - 设置面板新增「破境闪白」开关；
+ *   未改破境判定、路由与存档 key。
+ *
+ * W7-D6 标注段（碰热文件）：
+ *   - 16 岁起在宗门广场（测灵根后）挂 1 次后山引导 .hour-tip（可关/可去后山）；
+ *   - 18 岁起在舆图挂 1 次云游提示（沿用 HOUR_TIPS.yujian，14 秒自收）；
+ *   - 「更多」抽屉既有的后山秘境/御剑云游入口保持常驻、不设年龄门槛；
+ *   引导已读状态复用 lingxu.hour.v1 的 done 表，不新增/不改存档 key、不改路由。
+ *
+ * W7-B5 触碰标注：新增真实进度加载页（createLoader / #lx-boot）；场景切换改走
+ * playSceneTransition 墨迹换景（不再白雾/黑幕淡出）；离页入口接 transitionTo；
+ * 路由、存档 key 与事件判定均未改。
  */
 import { ensureSerifFont } from './fonts.js';
+import { BACKHILL_GUIDE, YUJIAN_HINT, backhillGuideDue, yujianHintDue, entryGuideFlags } from './entry-guides.js';
+import { playBreakthroughCine } from './break-cine.js';
 ensureSerifFont();
+import {
+  createLoader, detectMode, playSceneTransition, transitionTo,
+} from './w7b5.js';
 import { rollSpirit, effects, tribulationRate, ELEMENTS, GRADES, TRAITS, MIXED } from './spirit.js';
 import * as life from './life.js';
+import {
+  buildAnnualHand, buildAnnualConfirm, describeAnnualOption,
+  timingFor as annualCardTiming, isDegradedEnv as annualCardDegraded,
+} from './annual-cards.js';
 import { duel } from './duel.js';
 import { sfx as playSfx } from './audio.js';
+import { runPrologue } from './prologue.js';
 import { drawRoad } from './data_road.js';
 import { WAY_FLAVOR } from './data_wayflavor.js';
 import { NPC_POOL, pickNpc } from './npc_pool.js';
@@ -21,6 +92,8 @@ import * as bgm from './bgm.js';
 import { installDiag, diagSummary, diagEntries, diagExport, diagClear } from './diag.js';
 installDiag();
 import * as codex from './codex.js';
+import { buildShareCardModel } from './share-card-model.js';
+import { openShareCardDialog } from './share-card.js';
 import * as achievements from './achievements.js';
 import * as shop from './data_shop.js';
 import * as dsl from './dsl.js';
@@ -36,6 +109,10 @@ import { claimPetalReward, petalRewardSummary, petalEggProgress } from './petalR
 import { LEGAL_CONFIG } from './legal-config.js';
 import { legalSettingsHtml } from './legal.js';
 import {
+  w7Icon, w7FateIcon, w7RealmIcon, w7ActionIcon, w7LedgerIcon, w7SkillIcon,
+  w7ResourceIcon, w7CodexIcon,
+} from './icons-w7.js';
+import {
   readYujianSave, writeYujianSave, computeYujianClaim, commitYujianClaim,
   yujianProgress, YUJIAN_LABELS, YUJIAN_ROUTE_NAMES,
 } from './yujian-bridge.js';
@@ -45,6 +122,17 @@ import {
    window.__LINGXU_2D_ONLY = true；这里据此收掉 3D 入口，
    免得玩家点开一个必然打不开的门。Steam/Web 正常包不注入，保持完整入口。 */
 const PORTAL_2D = typeof window !== 'undefined' && !!window.__LINGXU_2D_ONLY;
+
+/* W7-B4：把静态 HTML 里的 data-w7-icon 占位补成统一 SVG 图标（dock / HUD 按钮）。 */
+function hydrateW7Icons(root = document) {
+  root.querySelectorAll('[data-w7-icon]').forEach((el) => {
+    const name = el.getAttribute('data-w7-icon');
+    const size = Number(el.getAttribute('data-w7-size')) || 16;
+    const html = w7Icon(name, size);
+    if (html) el.innerHTML = html;
+  });
+}
+hydrateW7Icons();
 
 /* 从全景页里用 iframe 叠上来的账本（?embed=1）：只显示面板，不显示 HUD / 舞台；
    面板一收，就告诉父页把覆盖层收回去，全景还在底下。 */
@@ -59,39 +147,42 @@ function notifyEmbedClose() {
 }
 
 /* ------------------------------- 场景配置 ------------------------------- */
-/* H-03 场景图：正式卡面在 public/assets/scenes/<name>-v3.jpg（1920×1080，keyart 2560×1440）；
-   resp/ 下是 JPG 派生（场景 640/960/1280/1440，keyart 960/1600 + WebP 标题版），按用途给 srcset，
-   别把 1920 原图当缩略图硬塞。旧路径只作加载失败后的兜底，再失败才回渐变占位。 */
+/* H-03 场景图：正式卡面在 public/assets/scenes/<name>-v3.webp（1920×1080，keyart 2560×1440）；
+   resp/ 下是 WebP 派生（场景 640/960/1280/1440，keyart 960/1600），按用途给 srcset，
+   别把 1920 原图当缩略图硬塞。W7-K1：除 keyart-v3-a（兼容旧 JPG 兜底）外统一 WebP。
+   旧路径只作加载失败后的兜底，再失败才回渐变占位。 */
 const SCENE_DIR = './assets/scenes/';
 const SCENE_RESP = './assets/scenes/resp/';
 
 function sceneRespSet(base, fullW, widths = [640, 960, 1280, 1440]) {
-  const parts = widths.map((w) => `${SCENE_RESP}${base}-${w}.jpg ${w}w`);
-  parts.push(`${SCENE_DIR}${base}.jpg ${fullW}w`);
+  const parts = widths.map((w) => `${SCENE_RESP}${base}-${w}.webp ${w}w`);
+  parts.push(`${SCENE_DIR}${base}.webp ${fullW}w`);
   return parts.join(', ');
 }
 
 function sceneArtMeta(sc) {
   const img = (sc && sc.img) || '';
-  const km = /\/(keyart-v3-[abc])\.jpg$/.exec(img);
+  const km = /\/(keyart-v3-[abc])\.(?:jpg|webp)$/.exec(img);
   if (km) {
     const base = km[1];
-    const set = `${SCENE_RESP}${base}-960.jpg 960w, ${SCENE_RESP}${base}-1600.jpg 1600w, ${SCENE_DIR}${base}.jpg 2560w`;
+    /* keyart-v3-a 保留 JPG（首页 release-check 口径），其余 keyart 已转 WebP。 */
+    const ext = base === 'keyart-v3-a' ? 'jpg' : 'webp';
+    const set = `${SCENE_RESP}${base}-960.${ext} 960w, ${SCENE_RESP}${base}-1600.${ext} 1600w, ${SCENE_DIR}${base}.${ext} 2560w`;
     return {
-      src: `${SCENE_RESP}${base}-1600.jpg`,
+      src: `${SCENE_RESP}${base}-1600.${ext}`,
       srcset: set,
-      thumb: `${SCENE_RESP}${base}-960.jpg`,
+      thumb: `${SCENE_RESP}${base}-960.${ext}`,
       thumbSet: set,
       fallback: (sc && sc.oldImg) || '',
     };
   }
-  const m = /\/([a-z0-9-]+)-v3\.jpg$/.exec(img);
+  const m = /\/([a-z0-9-]+)-v3\.(?:jpg|webp)$/.exec(img);
   if (!m) return { src: img, srcset: '', thumb: img, thumbSet: '', fallback: (sc && sc.oldImg) || '' };
   const base = `${m[1]}-v3`;
   return {
-    src: `${SCENE_RESP}${base}-1280.jpg`,
+    src: `${SCENE_RESP}${base}-1280.webp`,
     srcset: sceneRespSet(base, 1920),
-    thumb: `${SCENE_RESP}${base}-640.jpg`,
+    thumb: `${SCENE_RESP}${base}-640.webp`,
     thumbSet: sceneRespSet(base, 1920, [640, 960, 1280]),
     fallback: (sc && sc.oldImg) || '',
   };
@@ -101,7 +192,7 @@ const SCENES = {
   gate: {
     name: '山门',
     sub: '入宗门',
-    img: './assets/scenes/gate-v3.jpg',
+    img: './assets/scenes/gate-v3.webp',
     oldImg: './assets/scenes/gate.jpg',
     // 热点坐标用百分比（相对图片），x 向右、y 向下
     // 山门只负责"进宗门"；测灵根在宗门广场
@@ -115,7 +206,7 @@ const SCENES = {
   map: {
     name: '宗门',
     sub: '舆图',
-    img: './assets/scenes/sect-map-v3.jpg',
+    img: './assets/scenes/sect-map-v3.webp',
     oldImg: './assets/scenes/sect-map-hi.jpg',
     // 你在宗门大门（起点），一个可点的小圈标出当前位置
     you: { x: 34.2, y: 74.2, label: '你在这里 · 宗门大门' },
@@ -137,7 +228,7 @@ const SCENES = {
     ],
   },
   plaza: {
-    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza-v3.jpg', oldImg: './assets/scenes/plaza.jpg',
+    name: '宗门广场', sub: '测灵根', img: './assets/scenes/plaza-v3.webp', oldImg: './assets/scenes/plaza.jpg',
     spots: [
       { x: 50, y: 58, label: '测灵石 · 按手其上', act: 'gate' },
       { x: 21, y: 31, label: '石栏 · 刻字', act: 'look', id: 'plaza_rail', text: '栏上刻了一排名字，从下往上，越往上越浅。最上面那几个几乎摸不出来了。' },
@@ -145,7 +236,7 @@ const SCENES = {
     ],
   },
   library: {
-    name: '藏经阁', sub: '抄一卷经', img: './assets/scenes/library-v3.jpg',
+    name: '藏经阁', sub: '抄一卷经', img: './assets/scenes/library-v3.webp',
     oldImg: './assets/pano/library.jpg',
     spots: [
       { x: 50, y: 58, label: '取一卷经', act: 'readlib' },
@@ -153,7 +244,7 @@ const SCENES = {
     ],
   },
   forest: {
-    name: '迷雾森林', sub: '采药', img: './assets/scenes/forest-v3.jpg',
+    name: '迷雾森林', sub: '采药', img: './assets/scenes/forest-v3.webp',
     oldImg: './assets/pano/forest.jpg',
     spots: [
       { x: 50, y: 60, label: '循声深入', act: 'listen' },
@@ -161,7 +252,7 @@ const SCENES = {
     ],
   },
   alchemy: {
-    name: '丹房', sub: '炼丹 · 制符', img: './assets/scenes/alchemy-v3.jpg',
+    name: '丹房', sub: '炼丹 · 制符', img: './assets/scenes/alchemy-v3.webp',
     oldImg: './assets/pano/alchemy.jpg',
     spots: [
       { x: 50, y: 60, label: '炉前 · 落药', act: 'alchemy' },
@@ -178,7 +269,7 @@ const SCENES = {
     ],
   },
   realm: {
-    name: '秘境', sub: '寻三信物', img: './assets/scenes/realm-v3.jpg',
+    name: '秘境', sub: '寻三信物', img: './assets/scenes/realm-v3.webp',
     oldImg: './assets/pano/realm.jpg',
     spots: [
       { x: 50, y: 58, label: '推门而入', act: 'realm' },
@@ -189,7 +280,7 @@ const SCENES = {
     ],
   },
   tribulation: {
-    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation-v3.jpg',
+    name: '渡劫台', sub: '结算功德', img: './assets/scenes/tribulation-v3.webp',
     oldImg: './assets/scenes/tribulation.jpg',
     spots: [
       { x: 50, y: 55, label: '登台', act: 'tribulation' },
@@ -199,7 +290,7 @@ const SCENES = {
   /* 下面三处的点位按各自实图里的物件摆：符山左朱砂崖、右下笔架朱砂罐；
      阵眼中天光、地面阵纹；百宝阁左货架、右柜台。别再让「石案」飘在云海上。 */
   fu: {
-    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/scenes/fu-v3.jpg',
+    name: '符山 · 朱砂崖', sub: '制符台 · 画符', img: './assets/scenes/fu-v3.webp',
     oldImg: './assets/pano/fu.jpg',
     spots: [
       { x: 72, y: 72, label: '石案 · 铺纸画符', act: 'drawfu' },
@@ -209,7 +300,7 @@ const SCENES = {
     ],
   },
   zhen: {
-    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/scenes/zhen-v3.jpg',
+    name: '阵眼 · 旧阵窟', sub: '落一座阵', img: './assets/scenes/zhen-v3.webp',
     oldImg: './assets/pano/zhen.jpg',
     spots: [
       { x: 50, y: 74, label: '窟心 · 踏位落眼', act: 'setzhen' },
@@ -219,7 +310,7 @@ const SCENES = {
     ],
   },
   shop: {
-    name: '百宝阁', sub: '灵石买卖', img: './assets/scenes/shop-v3.jpg',
+    name: '百宝阁', sub: '灵石买卖', img: './assets/scenes/shop-v3.webp',
     oldImg: './assets/pano/shop.jpg',
     spots: [
       { x: 74, y: 66, label: '柜台 · 买卖', act: 'shop' },
@@ -237,14 +328,14 @@ const SCENES = {
  * 不会出现空框或裂图。列表/缩略图只走 256/40 档，别把 1024 原图塞进列表。 */
 const H04R_PORTRAITS = {
   dir: './assets/npc/h04r/',
-  ext: '.jpg',
+  ext: '.webp',
   ready: true,
   sizes: [40, 256, 1024],
   slots: {
     hero: { file: '', label: '主角 · 头像 / 半身', legacy: './assets/hero/hero_face.png', art: [] },
     chen: { file: 'h04r-chen', label: '陈执事 · 丹房守炉人', art: ['elder_danfeng.png'] },
     shen: { file: '', label: '沈三 · 同期外门', art: ['b_01.png'] },
-    nvzi: { file: 'h04r-nvzi', label: '守剑人 · 剑冢', art: ['b_06.png'] },
+    nvzi: { file: 'h04r-nvzi', label: '守剑人 · 剑冢', art: ['b_06.png', 'sword_keeper.png'] },
     zhao: { file: '', label: '赵阈 · 内门', art: ['a_01.png'] },
     qingwu: { file: 'h04r-qingwu', label: '青梧 · 溪边', art: ['c_01.png'] },
     baitang: { file: 'h04r-baitang', label: '白棠 · 剑修', art: ['c_03.png'] },
@@ -254,7 +345,8 @@ const H04R_PORTRAITS = {
 const H04R_ICONS = {
   dir: './assets/npc/h04r/',
   ext: '.png',
-  ready: true,
+  /* W7-K1：W7-B4 起图标统一走内联 SVG；H-04R 位图图标不再随包（excl. dist 剪枝），保留定义作旧档兜底。 */
+  ready: false,
   sizes: [40, 256, 1024],
   items: {
     pill: { file: 'h04r-icon-pill', label: '丹药', glyph: '丹' },
@@ -266,6 +358,68 @@ const H04R_ART_MAP = {};
 for (const [key, slot] of Object.entries(H04R_PORTRAITS.slots)) {
   for (const a of slot.art || []) H04R_ART_MAP[a] = key;
 }
+/* ------------------------------- W7-B3 立绘层 -------------------------------
+ * 12 人立绘 + 阿蘅四表情落在 public/assets/npc/w7/，统一 768×1024 透明底 PNG8
+ * （≤200KB/张）。单档复用，不另造 256/40 派生；列表/卡片/面板按 URL 缓存复用。
+ * 命名：aheng / shen / qingwu / baitang / xiaoman / peiqi / zhouyan / zhaoyu /
+ *       jiangyi / swordmaid / lib_clerk / zongzhu + aheng-{jing,xiao,shang,jue}.png。
+ * 周砚与沈三在旧数据里共用 art=b_01.png，故按人物 id/姓名 hint 优先区分。 */
+const W7B3_PORTRAITS = {
+  dir: './assets/npc/w7/',
+  ext: '.webp',
+  ready: true,
+  files: {
+    aheng: 'aheng', shen: 'shen', qingwu: 'qingwu', baitang: 'baitang',
+    xiaoman: 'xiaoman', peiqi: 'peiqi', zhouyan: 'zhouyan', zhaoyu: 'zhaoyu',
+    jiangyi: 'jiangyi', swordmaid: 'swordmaid', lib_clerk: 'lib_clerk', zongzhu: 'zongzhu',
+    'aheng-jing': 'aheng-jing', 'aheng-xiao': 'aheng-xiao',
+    'aheng-shang': 'aheng-shang', 'aheng-jue': 'aheng-jue',
+  },
+  artMap: {
+    'b_01.png': 'shen',
+    'c_01.png': 'qingwu',
+    'c_03.png': 'baitang',
+    'w_herb_girl.png': 'xiaoman',
+    'b_05.png': 'peiqi',
+    'a_01.png': 'zhaoyu',
+    'c_04.png': 'jiangyi',
+    'sword_girl.png': 'swordmaid',
+    'lib_old_clerk.png': 'lib_clerk',
+    'zongzhu.png': 'zongzhu',
+    'dao_lv_wenrou.png': 'qingwu',
+    'dao_lv_swordgirl.png': 'baitang',
+    'aheng.png': 'aheng',
+    'aheng-jing.png': 'aheng-jing',
+    'aheng-xiao.png': 'aheng-xiao',
+    'aheng-shang.png': 'aheng-shang',
+    'aheng-jue.png': 'aheng-jue',
+  },
+  hintMap: { zhouyan: 'zhouyan', '周砚': 'zhouyan', '小满': 'xiaoman', '赵阈': 'zhaoyu' },
+  heroExpr: { jing: 'aheng-jing', xiao: 'aheng-xiao', shang: 'aheng-shang', jue: 'aheng-jue' },
+};
+let heroExpr = 'jing';
+function w7b3Key(art, hint = '') {
+  if (!W7B3_PORTRAITS.ready) return '';
+  const h = String(hint || '').trim();
+  if (h && W7B3_PORTRAITS.hintMap[h]) return W7B3_PORTRAITS.hintMap[h];
+  if (art && W7B3_PORTRAITS.files[art]) return art;
+  return W7B3_PORTRAITS.artMap[art] || '';
+}
+function w7b3SlotUrl(key) {
+  if (!key || !W7B3_PORTRAITS.ready || !W7B3_PORTRAITS.files[key]) return '';
+  return `${W7B3_PORTRAITS.dir}${W7B3_PORTRAITS.files[key]}${W7B3_PORTRAITS.ext}`;
+}
+function w7b3HeroUrl(expr = heroExpr) {
+  const key = W7B3_PORTRAITS.heroExpr[expr] || W7B3_PORTRAITS.heroExpr.jing;
+  return w7b3SlotUrl(key);
+}
+function w7b3HeroExprBar() {
+  if (!W7B3_PORTRAITS.ready) return '';
+  const items = [['jing', '静'], ['xiao', '笑'], ['shang', '伤'], ['jue', '决']];
+  return `<div style="display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11px;letter-spacing:.1em;color:rgba(232,201,138,.65)">
+    <span>立绘表情</span>${items.map(([k, label]) => `<button type="button" data-hero-expr="${k}" style="padding:2px 9px;border-radius:999px;border:1px solid rgba(232,201,138,.28);background:${k === heroExpr ? 'rgba(232,201,138,.18)' : 'transparent'};color:${k === heroExpr ? '#f5e7c6' : 'rgba(232,201,138,.72)'};font-size:11px;line-height:1.5;cursor:pointer">${label}</button>`).join('')}
+  </div>`;
+}
 function h04rSlotUrl(key, size = 1024) {
   const slot = H04R_PORTRAITS.slots[key];
   if (!slot || !H04R_PORTRAITS.ready || !slot.file) return '';
@@ -276,36 +430,49 @@ function h04rSlotSrcset(key) {
   if (!h04rSlotUrl(key, 1024)) return '';
   return H04R_PORTRAITS.sizes.map((w) => `${h04rSlotUrl(key, w)} ${w}w`).join(', ');
 }
-function portraitUrl(art, size = 1024) {
+function portraitUrl(art, size = 1024, hint = '') {
   if (!art) return '';
+  const w7 = w7b3Key(art, hint);
+  const w7url = w7 ? w7b3SlotUrl(w7) : '';
+  if (w7url) return w7url;
   if (H04R_PORTRAITS.ready) {
     const key = H04R_ART_MAP[art];
     const url = key ? h04rSlotUrl(key, size) : '';
     if (url) return url;
   }
-  return `./assets/npc/${art}`;
+  // W7-CLEAN：本包只随 w7/ 与 h04r/ 两套立绘；旧 assets/npc/<art> 已不存在。
+  // 未命中映射时返回空串，由调用方走首字/「立绘暂缺」占位，不再发注定 404 的请求。
+  return '';
 }
-function portraitSrcset(art) {
-  if (!art || !H04R_PORTRAITS.ready) return '';
+function portraitSrcset(art, hint = '') {
+  if (!art || w7b3Key(art, hint) || !H04R_PORTRAITS.ready) return '';
   const key = H04R_ART_MAP[art];
   return key ? h04rSlotSrcset(key) : '';
 }
-function portraitIsH04r(art) {
-  if (!art || !H04R_PORTRAITS.ready) return false;
+function portraitIsH04r(art, hint = '') {
+  if (!art) return false;
+  const w7 = w7b3Key(art, hint);
+  if (w7 && w7b3SlotUrl(w7)) return true;
+  if (!H04R_PORTRAITS.ready) return false;
   const key = H04R_ART_MAP[art];
   return !!(key && h04rSlotUrl(key, 1024));
 }
-function portraitFbAttr(art) {
-  if (!art || !H04R_PORTRAITS.ready) return '';
-  const key = H04R_ART_MAP[art];
-  return key && h04rSlotUrl(key, 1024) ? ` data-fb="./assets/npc/${art}"` : '';
+function portraitFbAttr(art, hint = '') {
+  if (!art) return '';
+  const w7 = w7b3Key(art, hint);
+  if (w7) {
+    const key = H04R_PORTRAITS.ready ? H04R_ART_MAP[art] : '';
+    const fb = key && h04rSlotUrl(key, 1024) ? h04rSlotUrl(key, 1024) : '';
+    return fb ? ` data-fb="${fb}"` : '';
+  }
+  return '';
 }
 /* tier：panel=面板原图 1024；list=列表 256；thumb=40px 缩略图；card=事件卡立绘位（256 起步） */
-function portraitAttrs(art, tier = 'list', sizes = '') {
+function portraitAttrs(art, tier = 'list', sizes = '', hint = '') {
   const width = tier === 'panel' ? 1024 : tier === 'thumb' ? 40 : 256;
-  const set = portraitSrcset(art);
+  const set = portraitSrcset(art, hint);
   const sz = sizes || (tier === 'panel' ? '116px' : tier === 'thumb' ? '40px' : '128px');
-  return ` src="${portraitUrl(art, width)}"${set ? ` srcset="${set}" sizes="${sz}"` : ''}${portraitFbAttr(art)} loading="lazy" decoding="async"`;
+  return ` src="${portraitUrl(art, width, hint)}"${set ? ` srcset="${set}" sizes="${sz}"` : ''}${portraitFbAttr(art, hint)} loading="lazy" decoding="async"`;
 }
 function h04rIconUrl(name, size = 1024) {
   const it = H04R_ICONS.items[name];
@@ -317,22 +484,17 @@ function h04rIconSrcset(name) {
   if (!h04rIconUrl(name, 1024)) return '';
   return H04R_ICONS.sizes.map((w) => `${h04rIconUrl(name, w)} ${w}w`).join(', ');
 }
-/* 图标回退：img 失败自摘后露出底下的字形占位（丹/符/剑），不出现空框或裂图。 */
+/* W7-B4：旧 H-04R 位图图标（丹/符/剑）统一换成线性+填色 SVG；保留 lx-ico 类兼容布局。 */
 function iconHtml(name, size = 24, cls = '') {
   const it = H04R_ICONS.items[name];
   if (!it) return '';
-  const src = h04rIconUrl(name, size <= 40 ? 40 : size <= 256 ? 256 : 1024);
-  const set = h04rIconSrcset(name);
-  const img = src
-    ? `<img src="${src}"${set ? ` srcset="${set}" sizes="${size}px"` : ''} alt="" loading="lazy" decoding="async" onerror="this.remove()">`
-    : '';
-  return `<span class="lx-ico${cls ? ` ${cls}` : ''}" style="width:${size}px;height:${size}px" data-icon="${name}" title="${it.label}" aria-hidden="true">${img}<i>${it.glyph}</i></span>`;
+  return w7SkillIcon(name, size, `lx-ico${cls ? ` ${cls}` : ''}`);
 }
-function heroFaceUrl() {
-  return h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
+function heroFaceUrl(expr = heroExpr) {
+  return w7b3HeroUrl(expr) || h04rSlotUrl('hero', 256) || './assets/hero/hero_face.png';
 }
-function heroFaceHasH04r() {
-  return !!h04rSlotUrl('hero', 256);
+function heroFaceHasH04r(expr = heroExpr) {
+  return !!w7b3HeroUrl(expr) || !!h04rSlotUrl('hero', 256);
 }
 /* 立绘失败：先回旧图；没有旧图就交给现有占位（keepPlaceholder 只摘图，其余替换成首字占位）。 */
 if (typeof window !== 'undefined') {
@@ -355,7 +517,7 @@ if (typeof window !== 'undefined') {
 const attrEsc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ------------------------------- H-04Y 结局 CG 接入点 -------------------------------
- * H-04X 四族结局 CG 落在 public/assets/endings/ending-<key>-v1.jpg（1920×1080）
+ * H-04X 四族结局 CG 落在 public/assets/endings/ending-<key>-v1.webp（1920×1080）
  * 与 ending-<key>-v1-portrait.jpg（1080×1920）。本处是唯一开关：ready=false 时整层
  * 退回渐变 + 文案占位，不出现空框或裂图。竖屏（≤640px）走 portrait，横屏走 1920×1080，
  * srcset + loading="lazy" decoding="async" 同 H-04W 口径。 */
@@ -388,7 +550,7 @@ function endingFamilyOfKey(key) {
 function endingCgFile(family, portrait = false) {
   const f = ENDING_CGS.families[family];
   if (!f || !ENDING_CGS.ready) return '';
-  return `${ENDING_CGS.dir}${f.file}${portrait ? '-portrait' : ''}.jpg`;
+  return `${ENDING_CGS.dir}${f.file}${portrait ? '-portrait' : ''}.webp`;
 }
 function endingCgSrcset(family, portrait = false) {
   const url = endingCgFile(family, portrait);
@@ -422,16 +584,16 @@ function markEndingCg(l, family) {
 /* W6-05：十二结局各配一张既有场景图做「尾景」，与四族 CG 叠用，不新增素材。
    路径全部指向 public/assets/scenes/ 里已存在的 v3 图；缺图自摘，不留空框。 */
 const ENDING_SCENE_ART = {
-  tribulation: { img: './assets/scenes/tribulation-v3.jpg', oldImg: './assets/scenes/tribulation.jpg', label: '渡劫台' },
-  realm: { img: './assets/scenes/realm-v3.jpg', oldImg: './assets/pano/realm.jpg', label: '后山井口' },
-  plaza: { img: './assets/scenes/plaza-v3.jpg', oldImg: './assets/scenes/plaza.jpg', label: '宗门广场' },
-  gate: { img: './assets/scenes/gate-v3.jpg', oldImg: './assets/scenes/gate.jpg', label: '山门' },
-  alchemy: { img: './assets/scenes/alchemy-v3.jpg', oldImg: './assets/scenes/alchemy.jpg', label: '丹房' },
-  library: { img: './assets/scenes/library-v3.jpg', oldImg: './assets/pano/library.jpg', label: '藏经阁' },
-  forest: { img: './assets/scenes/forest-v3.jpg', oldImg: './assets/pano/forest.jpg', label: '后山' },
-  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg', label: '孤峰雷云' },
+  tribulation: { img: './assets/scenes/tribulation-v3.webp', oldImg: './assets/scenes/tribulation.jpg', label: '渡劫台' },
+  realm: { img: './assets/scenes/realm-v3.webp', oldImg: './assets/pano/realm.jpg', label: '后山井口' },
+  plaza: { img: './assets/scenes/plaza-v3.webp', oldImg: './assets/scenes/plaza.jpg', label: '宗门广场' },
+  gate: { img: './assets/scenes/gate-v3.webp', oldImg: './assets/scenes/gate.jpg', label: '山门' },
+  alchemy: { img: './assets/scenes/alchemy-v3.webp', oldImg: './assets/scenes/alchemy.jpg', label: '丹房' },
+  library: { img: './assets/scenes/library-v3.webp', oldImg: './assets/pano/library.jpg', label: '藏经阁' },
+  forest: { img: './assets/scenes/forest-v3.webp', oldImg: './assets/pano/forest.jpg', label: '后山' },
+  'keyart-c': { img: './assets/scenes/keyart-v3-c.webp', label: '孤峰雷云' },
   'keyart-a': { img: './assets/scenes/keyart-v3-a.jpg', label: '山外云海' },
-  'keyart-b': { img: './assets/scenes/keyart-v3-b.jpg', label: '灯下旧册' },
+  'keyart-b': { img: './assets/scenes/keyart-v3-b.webp', label: '灯下旧册' },
 };
 function endingSceneStrip(sceneId) {
   const art = sceneId && ENDING_SCENE_ART[sceneId];
@@ -443,17 +605,47 @@ function endingSceneStrip(sceneId) {
     <figcaption>尾景 · ${attrEsc(art.label || '')}</figcaption>
   </figure>`;
 }
-/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。 */
-function endingTaleHtml(e, compact = false) {
+/* 结局页的判词 / 尾景 / 后日谈；compact 时省掉尾景（渡劫雷落定局页已有横幅）。
+   skipHead 供终章页复用：判词与底图已放进终章卡，旧页只留后日谈。 */
+function endingTaleHtml(e, compact = false, skipHead = false) {
   if (!e || !e.key) return '';
   const parts = [];
-  if (e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
-  if (!compact) {
+  if (!skipHead && e.verdict) parts.push(`<div class="end-verdict"><span>判词</span>${attrEsc(e.verdict)}</div>`);
+  if (!compact && !skipHead) {
     const strip = endingSceneStrip(e.scene);
     if (strip) parts.push(strip);
   }
   if (e.epilogue) parts.push(`<div class="end-after"><b>后日谈</b><p>${attrEsc(e.epilogue)}</p></div>`);
   return parts.length ? `<div class="end-tale">${parts.join('')}</div>` : '';
+}
+
+/* W7-E2 终章页：十二结局各有一页可截图的留世内容。
+   题字 / 判词 / 底图 / 这一世留下了什么 / 回响摘要 / 分享卡入口；只读 life.endingChapter()。 */
+function endingChapterHtml(st, e) {
+  const ch = life.endingChapter(st, e);
+  if (!ch) return '';
+  const strip = endingSceneStrip(ch.scene);
+  return `<section class="end-chapter" data-ending-chapter="${attrEsc(ch.key)}" data-ending-scene="${attrEsc(ch.scene || '')}">
+    <header class="ec-head">
+      <div class="ec-head-main">
+        <div class="ec-kicker">${attrEsc(ch.kicker)}</div>
+        <h3 class="ec-inscription">${attrEsc(ch.inscription)}</h3>
+      </div>
+      <div class="ec-seal" aria-label="结局 ${attrEsc(ch.title)}">${attrEsc(ch.seal)}</div>
+    </header>
+    ${strip}
+    <div class="ec-verdict"><span>判词</span>${attrEsc(ch.verdict)}</div>
+    <div class="ec-block ec-legacy"><b>${attrEsc(ch.legacyTitle)}</b><ul>${ch.legacy
+      .map((x) => `<li>${attrEsc(x)}</li>`)
+      .join('')}</ul></div>
+    <div class="ec-block ec-echo"><b>${attrEsc(ch.echoTitle)}</b><ul>${ch.echo
+      .map((x) => `<li>${attrEsc(x)}</li>`)
+      .join('')}</ul></div>
+    <div class="ec-foot">
+      <button class="btn ghost" id="share-card-chapter" type="button">生成分享卡</button>
+      <span class="ec-foot-note">这一页可以截图带走</span>
+    </div>
+  </section>`;
 }
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
@@ -769,8 +961,11 @@ const HOUR_TIPS = {
     text: '炼丹房「疗伤丹」要 1 株草药，一炉一年：武火成算 86%，文火再加 8% 但品质降一档，失败损料。凑够 2 株可炼「回气丹」。',
   },
   yujian: {
-    key: 'yujian', title: '云游',
-    text: '舆图东边「御剑云游」能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。',
+    key: YUJIAN_HINT.key, title: YUJIAN_HINT.title, text: YUJIAN_HINT.text,
+  },
+  /* W7-D6：只在宗门广场面板内用 hourTipHtml 出现，不进舆情浮层队列。 */
+  backhill: {
+    key: BACKHILL_GUIDE.key, title: BACKHILL_GUIDE.title, text: BACKHILL_GUIDE.text, cta: BACKHILL_GUIDE.cta,
   },
 };
 
@@ -817,9 +1012,13 @@ function hourMetCount() {
 function hourTipHtml(key) {
   const tip = HOUR_TIPS[key];
   if (!tip || hourDone(key)) return '';
+  const cta = tip.cta
+    ? `<div class="hour-tip-acts"><button type="button" class="hour-tip-go" data-hour-tip-go="${key}">${tip.cta}</button></div>`
+    : '';
   return `<div class="hour-tip" data-hour-tip="${key}">
     <div class="hour-tip-h"><b>新手指引 · ${tip.title}</b><button type="button" class="hour-tip-x" data-hour-tip-close="${key}" aria-label="关掉这条提示">×</button></div>
     <div class="hour-tip-t">${tip.text}</div>
+    ${cta}
   </div>`;
 }
 
@@ -828,15 +1027,29 @@ function syncPanelHourTips() {
   if (!panelRoot || !panelRoot.classList.contains('open')) return;
   panelRoot.querySelectorAll('[data-hour-tip]').forEach((el) => {
     const btn = el.querySelector('[data-hour-tip-close]');
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      sfx('click');
-      hourMarkDone(el.dataset.hourTip);
-      el.remove();
-    });
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        sfx('click');
+        hourMarkDone(el.dataset.hourTip);
+        el.remove();
+      });
+    }
+    const go = el.querySelector('[data-hour-tip-go]');
+    if (go && !go.dataset.bound) {
+      go.dataset.bound = '1';
+      go.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        sfx('click');
+        const key = go.dataset.hourTipGo;
+        hourMarkDone(key);
+        if (key === BACKHILL_GUIDE.key) { closePanel(); openBackhill(true); }
+        else if (key === YUJIAN_HINT.key) { closePanel(); openYujian('guide'); }
+      });
+    }
   });
 }
 function hourFlushPanelTips() {
@@ -876,7 +1089,7 @@ function hourDueFloatTip() {
   if (has('break') && (atCap || l.year >= life.START_YEAR + 4)) return 'break';
   if (has('alchemy') && (l.year >= life.START_YEAR + 1 || (l.bag.herb || 0) >= 1)) return 'alchemy';
   if (has('gift') && (hourMetCount() >= 1 || l.year >= life.START_YEAR + 2)) return 'gift';
-  if (has('yujian') && l.year >= life.START_YEAR + 1) return 'yujian';
+  if (has('yujian') && yujianHintDue({ year: l.year, done: h.done })) return 'yujian';
   return null;
 }
 
@@ -991,9 +1204,10 @@ function renderHourFloat(des) {
   const el = document.getElementById('hour-guide');
   if (!el) return;
   const html = hourFloatHtml(des);
-  if (!html) { el.hidden = true; return; }
+  if (!html) { el.hidden = true; delete el.dataset.mode; return; }
   el.innerHTML = html;
   el.hidden = false;
+  el.dataset.mode = des.mode || '';
   const close = () => {
     if (des.mode === 'tip') { dismissHourTip(des.key); return; }
     if (des.mode === 'intro') { writeHour({ introDone: true }); hourFloatShownKey = ''; syncHud(); return; }
@@ -1042,6 +1256,7 @@ function syncHourGuide() {
   if (!el) return;
   if (hourModalOpen()) {
     el.hidden = true;
+    delete el.dataset.mode;
     clearTimeout(hourTipTimer);
     hourTipTimer = 0;
     hourFloatShownKey = '';
@@ -1051,6 +1266,7 @@ function syncHourGuide() {
   const des = hourDesiredFloat();
   if (!des) {
     el.hidden = true;
+    delete el.dataset.mode;
     clearTimeout(hourTipTimer);
     hourTipTimer = 0;
     hourFloatShownKey = '';
@@ -1178,6 +1394,60 @@ document.addEventListener('keydown', (e) => {
 });
 
 const fogEl = document.getElementById('fog');
+/* W7-B5：加载页真实进度账本。只登记真实完成的事件：模块执行、字体加载、
+ * 加载页主视觉解码、首张场景图解码、首帧渲染；没有任何假计时器。 */
+const bootMode = detectMode();
+const bootLoader = (() => {
+  const root = document.getElementById('lx-boot');
+  if (!root) return null;
+  const lite = bootMode.lite || !!root.classList.contains('lite');
+  const loader = createLoader({
+    root, lite,
+    bar: document.getElementById('lx-boot-bar'),
+    pct: document.getElementById('lx-boot-pct'),
+    phaseEl: document.getElementById('lx-boot-phase'),
+    tipEl: document.getElementById('lx-boot-tip'),
+  });
+  loader.register('module', '载入仙途卷册', 1);
+  loader.complete('module');
+  if (!lite) {
+    loader.register('keyart', '展开山门主视觉', 1);
+    const img = document.getElementById('lx-boot-img');
+    const doneKeyart = () => loader.complete('keyart');
+    if (!img || img.complete) doneKeyart();
+    else {
+      img.addEventListener('load', doneKeyart, { once: true });
+      img.addEventListener('error', doneKeyart, { once: true });
+    }
+    loader.register('font', '铺开衬线字', 1);
+    try {
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('16px "Lingxu Serif"').then(() => loader.complete('font'), () => loader.complete('font'));
+      } else loader.complete('font');
+    } catch { loader.complete('font'); }
+  }
+  loader.register('scene-art', '铺开第一处场景', 3);
+  loader.register('ui', '点亮舆图与界面', 1);
+  return loader;
+})();
+let bootUiReady = false;
+let bootArtReady = false;
+function bootLoaderCheck() {
+  if (!bootLoader || bootLoader.state.finished) return;
+  if (bootUiReady) bootLoader.complete('ui');
+  if (bootUiReady && bootArtReady) bootLoader.finish();
+}
+function bootArtDone() {
+  if (bootArtReady) return;
+  bootArtReady = true;
+  if (bootLoader) bootLoader.complete('scene-art');
+  bootLoaderCheck();
+}
+function bootUiDone() {
+  if (bootUiReady) return;
+  bootUiReady = true;
+  bootLoaderCheck();
+}
 const ageEl = document.getElementById('r-age');
 const leftEl = document.getElementById('r-left');
 // 嵌在后山里时只留石室本身：HUD、年岁、底栏都收掉，视野交给秘境面板
@@ -1188,7 +1458,7 @@ document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
   save();
-  location.href = './shijing.html?from=scenes';
+  transitionTo('./shijing.html?from=scenes', 'backhill');
 });
 document.getElementById('btn-yujian')?.addEventListener('click', () => {
   sfx('click');
@@ -1326,7 +1596,10 @@ function renderVitals() {
   const yEl = document.getElementById('vc-year');
   if (yEl) yEl.textContent = `年 ${l.year} · 寿元剩 ${life.yearsLeft(state)}`;
   const rkEl = document.getElementById('vc-rank');
-  if (rkEl) rkEl.textContent = life.rankOf(state).name;
+  if (rkEl) {
+    const rkName = life.rankOf(state).name;
+    rkEl.innerHTML = `${w7RealmIcon(rkName, 12)}<span>${rkName}</span>`;
+  }
   const nmEl = document.getElementById('vc-name');
   if (nmEl) nmEl.textContent = l.name || '无名';
   const rootEl = document.getElementById('vc-root');
@@ -1374,7 +1647,7 @@ function renderVitals() {
       ['信物', l.bag.tally || 0],
       ['材料', mats],
     ];
-    resEl.innerHTML = chips.map(([k, v]) => `<span class="vcr${v ? '' : ' zero'}"><em>${k}</em><b>${v}</b></span>`).join('');
+    resEl.innerHTML = chips.map(([k, v]) => `<span class="vcr${v ? '' : ' zero'}">${w7ResourceIcon(k, 12)}<em>${k}</em><b>${v}</b></span>`).join('');
   }
 }
 /* 扣寿元的提示：左上角人物小卡红一下，再飘一个「寿元 −N 年」，屏幕边缘泛红。
@@ -1610,10 +1883,31 @@ function syncHud() {
     const readyN = ms.filter((m) => life.mindReady(state, m)).length;
     // 有事情到期没做成，说一句：不惩罚，但得让人知道。
     // 随人离场而「搁下」的不算失约，不弹这条提示，免得和白账本自相矛盾
-    const lostN = Object.keys(l.mindLost || {})
-      .filter((k) => (life.mindLostInfo(state, k) || {}).why !== 'shelved').length;
-    if (syncHud._lost !== undefined && lostN > syncHud._lost) toast('有一件事，你没能了结。');
-    syncHud._lost = lostN;
+    const lostIds = Object.keys(l.mindLost || {})
+      .filter((k) => (life.mindLostInfo(state, k) || {}).why !== 'shelved');
+    if (!syncHud._lostIds) syncHud._lostIds = new Set(lostIds);
+    else {
+      const fresh = lostIds.filter((k) => !syncHud._lostIds.has(k));
+      for (const k of lostIds) syncHud._lostIds.add(k);
+      if (fresh.length) {
+        const t = (life.mindDef(fresh[fresh.length - 1]) || {}).title || '那件事';
+        toast(`未了之事：${t} · 没能了结。`);
+      }
+    }
+    // 「未了之事」提醒：挂着的事只剩两年以内，说一句还剩几年（每条只提醒一次）
+    const dueSoon = ms.filter((m) => !life.mindReady(state, m) && life.mindLeft(state, m) <= 2);
+    if (!syncHud._dueSeen) syncHud._dueSeen = new Set(dueSoon.map((m) => `${m.id}:${m.due}`));
+    else {
+      for (const m of dueSoon) {
+        const k = `${m.id}:${m.due}`;
+        if (syncHud._dueSeen.has(k)) continue;
+        syncHud._dueSeen.add(k);
+        const d = life.mindDef(m.id) || {};
+        const n = life.mindLeft(state, m);
+        toast(`未了之事：${d.title || '那件事'} · ${n <= 0 ? '今年到期' : `还剩 ${n} 年`}`);
+        break;
+      }
+    }
     // 新落到心上的事，也要说一声，否则玩家永远不知道有这回事
     if (syncHud._mindN !== undefined && ms.length > syncHud._mindN) {
       const lastM = ms[ms.length - 1];
@@ -1665,7 +1959,8 @@ function updateDock() {
   const rank = document.getElementById('dock-rank');
   if (!rank) return;
   life.ensure(state);
-  rank.textContent = life.rankOf(state).name;
+  const rankName = life.rankOf(state).name;
+  rank.innerHTML = `${w7RealmIcon(rankName, 14)}<span>${rankName}</span>`;
   const left = document.getElementById('dock-left');
   if (left) left.textContent = `寿元 ${life.yearsLeft(state)}`;
   const dots = document.getElementById('dock-dots');
@@ -1770,7 +2065,6 @@ function showYearChoice(done) {
   sfx('card_in');
   panelRoot.querySelectorAll('[data-y]').forEach((b) => {
     b.addEventListener('click', () => {
-      sfx('card_pick', true);
       const mark = outcomeMark();
       const flow = life.yearFlowOf(state);
       // 年份已在沙漏那一格按此境光阴倍数流逝（loop 的 life.spend）；这里结算「这一年做了什么」，
@@ -1788,20 +2082,222 @@ function showYearChoice(done) {
       }
       if (done) done();
       scheduleWayDue();
+      // W7-A6：年牌收起后再点名一次——原先 dslNudge() 紧跟在 showYearChoice() 后，
+      // 年牌还开着，大比到期会被面板判成「手上正开着别的东西」而吞掉；这里补一次。
+      dslNudge();
     });
   });
 }
 
-/* ------------------------------- G-01 · 年度行动 -------------------------------
- * 底栏六种行动 → 一屏最多三个选项（每个选项写清结果）→ 结算一年 → 年结反馈。
- * 失败只损资源 / 伤 / 光阴，不清空进度。 */
-function openAnnualAction(actionId) {
+/* ------------------------------- G-01 / W7-D4 · 年度行动 -------------------------------
+ * 底栏六种行动与每年三张行动卡共用同一套结算：
+ *   openAnnualCards → 3 张卡（收益 / 风险 / 耗时）→ 确认「这一年会失去什么」→ resolveAction
+ * 底栏六种行动仍可直接进入；所有卡牌展示只读 life，不改数值公式。 */
+function annualCardEnv() {
+  const root = document.documentElement;
+  const reduceMotion = motionReduced()
+    || root.dataset.motion === 'reduce'
+    || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const lowQuality = document.body.classList.contains('q-low')
+    || root.dataset.quality === 'low';
+  return {
+    reduceMotion,
+    lowQuality,
+    degraded: annualCardDegraded({ reduceMotion, lowQuality }),
+    timing: annualCardTiming({ reduceMotion, lowQuality }),
+  };
+}
+
+function d4MiniRowsHtml(card) {
+  if (!card) return '';
+  return `<span class="d4-mini">
+    <span class="d4-row gain"><i>收益</i><em>${attrEsc((card.gain || []).join(' · '))}</em></span>
+    <span class="d4-row risk"><i>风险</i><em>${attrEsc((card.risk || []).join(' · '))}</em></span>
+    <span class="d4-row time"><i>耗时</i><em>${attrEsc(card.timeLabel || '')}</em></span>
+  </span>`;
+}
+
+function d4CardHtml(card, i) {
+  const rec = card.recommended
+    ? `<i class="d4-rec-chip" title="${attrEsc(card.recommendHint || '按眼下境界与处境推荐')}">推荐</i>`
+    : '';
+  return `<button class="d4-card${card.recommended ? ' d4-rec' : ''}" data-d4-card="${i}" style="--d4-i:${i}">
+    <span class="yc-no">${'一二三'[i] || i + 1}</span>
+    <span class="d4-card-main">
+      <span class="d4-card-head">
+        <span class="d4-tag">${attrEsc(card.tag)}</span>
+        <b>${attrEsc(card.name)} · ${attrEsc(card.optionLabel)}</b>
+        ${rec}
+      </span>
+      <span class="d4-card-sub">${attrEsc(card.desc)}${card.optionsCount > 1 ? ` · ${card.optionsCount} 种做法` : ''}</span>
+      ${d4MiniRowsHtml(card)}
+    </span>
+    <i class="ev-chip">点选</i>
+  </button>`;
+}
+
+function openAnnualCards(opts = {}) {
   if (life.isDead(state)) return showDeath();
-  if (panelRoot.classList.contains('open')) return;
+  if (!opts.keepOpen && panelRoot.classList.contains('open')) return;
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const hand = buildAnnualHand(state);
+  if (!hand.cards.length) return toast('这一年没有可选的行动卡。');
+  const env = annualCardEnv();
+  const degradeCls = env.degraded ? ' d4-degraded' : '';
+  const l = life.ensure(state);
+  const left = hand.left;
+  panelRoot.dataset.pid = 'action';
+  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
+    <div class="ev-kicker">第 ${hand.year} 年 · 年度行动 2.0 · 三张行动卡</div>
+    <div class="ev-age">${life.numCn(hand.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
+    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon('seclude', 22)}</span>今年怎么过</div>
+    <div class="yc-sub">按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。</div>
+    <div class="d4-cards" role="group" aria-label="三张年度行动卡">${hand.cards.map((c, i) => d4CardHtml(c, i)).join('')}</div>
+    <div class="d4-foot">底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。</div>
+    <div class="ev-keyhint">数字键 1–3 选卡 · ↑↓ 移动 · Esc 返回</div>
+  </div>`;
+  panelRoot.classList.add('open');
+  syncHourGuide();
+  sfx('card_in');
+  const btns = [...panelRoot.querySelectorAll('[data-d4-card]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const card = hand.cards[Number(b.dataset.d4Card)];
+    if (!card) return;
+    openAnnualConfirmForAction(card.actionId, card.optionId, {
+      fromHand: true,
+      onBack: () => openAnnualCards({ keepOpen: true }),
+    });
+  }));
+  const onPick = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const actKey = keyActionOf(e);
+    if (actKey === 'cancel') {
+      e.preventDefault();
+      closePanel();
+      return;
+    }
+    if (actKey === 'confirm' || actKey === 'interact') {
+      e.preventDefault();
+      const focused = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest('[data-d4-card]')
+        : null;
+      (focused || btns[0]).click();
+      return;
+    }
+    const n = digitIndexOf(e);
+    if (n >= 0 && n < btns.length) {
+      e.preventDefault();
+      btns[n].click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.key === 'ArrowDown'
+        ? (i < 0 ? 0 : (i + 1) % btns.length)
+        : (i <= 0 ? btns.length - 1 : i - 1);
+      btns[next].focus();
+    }
+  };
+  cardKeysOff = () => document.removeEventListener('keydown', onPick);
+  document.addEventListener('keydown', onPick);
+}
+
+/* 点选后的确认页：这一年会失去什么。所有数字来自 annual-cards 只读模型与 life 只读事实。 */
+function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
+  if (life.isDead(state)) return showDeath();
+  const conf = buildAnnualConfirm(state, actionId, optionId);
+  if (!conf) {
+    toast('这件事眼下做不成。');
+    if (opts.onBack) opts.onBack();
+    return;
+  }
+  if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
+  const env = annualCardEnv();
+  const degradeCls = env.degraded ? ' d4-degraded' : '';
+  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}">
+    <b>${attrEsc(x.label)}</b><span>${attrEsc(x.text)}</span>
+  </li>`).join('');
+  const altBtn = opts.fromHand && conf.optionsCount > 1
+    ? '<button class="btn ghost" data-d4-alt>换一种做法</button>'
+    : '';
+  panelRoot.dataset.pid = 'action';
+  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel d4-confirm-panel${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
+    <div class="ev-kicker">${attrEsc(conf.kicker)}</div>
+    <div class="ev-title">${attrEsc(conf.title)}</div>
+    <div class="d4-conf-head">
+      <span class="d4-tag">${attrEsc(conf.tag)}</span>
+      <b>${attrEsc(conf.name)} · ${attrEsc(conf.optionLabel)}</b>
+    </div>
+    <div class="d4-loss-box">
+      <div class="d4-box-title">失了</div>
+      <ul class="d4-loss-list">${loseHtml}</ul>
+    </div>
+    <div class="d4-trade">
+      <div class="d4-keep-box"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
+      <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
+    </div>
+    <div class="d4-conf-acts">
+      <button class="btn ghost" data-d4-back>再想想 · 返回三张卡</button>
+      ${altBtn}
+      <button class="btn gold" data-d4-confirm>${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</button>
+    </div>
+    <div class="ev-keyhint">Enter 确认 · Esc 返回</div>
+  </div>`;
+  panelRoot.classList.add('open');
+  syncHourGuide();
+  if (!opts.fromHand) sfx('page');
+  const backBtn = panelRoot.querySelector('[data-d4-back]');
+  const altBtnEl = panelRoot.querySelector('[data-d4-alt]');
+  const confirmBtn = panelRoot.querySelector('[data-d4-confirm]');
+  const back = () => {
+    if (opts.onBack) opts.onBack();
+    else closePanel();
+  };
+  backBtn?.addEventListener('click', back);
+  altBtnEl?.addEventListener('click', () => openAnnualAction(actionId, { keepOpen: true }));
+  confirmBtn?.addEventListener('click', () => resolveAnnualOption(actionId, optionId));
+  const btns = [backBtn, altBtnEl, confirmBtn].filter(Boolean);
+  const onPick = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const actKey = keyActionOf(e);
+    if (actKey === 'cancel') {
+      e.preventDefault();
+      back();
+      return;
+    }
+    if (actKey === 'confirm' || actKey === 'interact') {
+      e.preventDefault();
+      const focused = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest('.d4-conf-acts button')
+        : null;
+      (focused || confirmBtn || btns[0])?.click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.key === 'ArrowDown'
+        ? (i < 0 ? 0 : (i + 1) % btns.length)
+        : (i <= 0 ? btns.length - 1 : i - 1);
+      btns[next]?.focus();
+    }
+  };
+  cardKeysOff = () => document.removeEventListener('keydown', onPick);
+  document.addEventListener('keydown', onPick);
+}
+
+function openAnnualAction(actionId, opts = {}) {
+  if (life.isDead(state)) return showDeath();
+  if (!opts.keepOpen && panelRoot.classList.contains('open')) return;
   const act = life.actionList(state).find((a) => a.id === actionId);
   if (!act) return;
-  const opts = life.actionOptions(state, actionId);
-  if (!opts.length) return toast('这一刻做不成这件事。');
+  const optsList = life.actionOptions(state, actionId);
+  if (!optsList.length) return toast('这一刻做不成这件事。');
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const l = life.ensure(state);
   const left = life.yearsLeft(state);
@@ -1814,23 +2310,28 @@ function openAnnualAction(actionId) {
   panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel">
     <div class="ev-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
     <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-    <div class="ev-title" style="margin-top:10px">${act.name}</div>
+    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>
     <div class="yc-sub">${act.desc}<br>耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}</div>
     ${hint}
-    <div class="ev-opts yc-opts">${opts
-      .map((o, i) => `<button class="yc-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
+    <div class="ev-opts yc-opts">${optsList
+      .map((o, i) => {
+        const d = describeAnnualOption(state, actionId, o.id);
+        return `<button class="yc-card d4-opt-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
         <span class="yc-no">${'一二三'[i] || i + 1}</span>
-        <span class="yc-main"><b>${o.label}</b><em>${o.preview}</em></span>
+        <span class="yc-main"><b>${attrEsc(o.label)}</b>${d ? d4MiniRowsHtml(d) : `<em>${attrEsc(o.preview)}</em>`}</span>
         <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
-      </button>`)
+      </button>`;
+      })
       .join('')}</div>
-    <div class="ev-keyhint">数字键 1–${opts.length} 选择 · ↑↓ 移动 · Esc 返回</div>
+    <div class="ev-keyhint">数字键 1–${optsList.length} 选择 · ↑↓ 移动 · Esc 返回</div>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
   sfx('card_in');
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
-  btns.forEach((b) => b.addEventListener('click', () => resolveAnnualOption(actionId, b.dataset.aopt)));
+  btns.forEach((b) => b.addEventListener('click', () => openAnnualConfirmForAction(actionId, b.dataset.aopt, {
+    onBack: () => openAnnualAction(actionId, { keepOpen: true }),
+  })));
   const onPick = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (e.target && e.target.tagName) || '';
@@ -1889,7 +2390,7 @@ function showSideBeat(scene, next) {
 function resolveAnnualOption(actionId, optionId) {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const mark = outcomeMark();
-  const res = life.resolveAction(state, actionId, optionId);
+  const res = life.resolveAction(state, actionId, optionId, { mode: 'v2' });
   if (!res.ok) {
     toast(res.error || '这件事眼下做不成。');
     return;
@@ -1898,8 +2399,8 @@ function resolveAnnualOption(actionId, optionId) {
     seclude: 'act_seclude', travel: 'act_travel', visit: 'act_visit',
     work: 'act_work', explore: 'act_explore', rest: 'act_rest',
   };
-  sfx(ACT_SFX[actionId] || 'card_pick', true);
   if (res.entry) {
+    sfx(ACT_SFX[actionId] || 'card_pick', true);
     closePanel();
     const e = res.entry;
     if (e.panel) openPanel(e.panel);
@@ -1967,8 +2468,8 @@ function resolveAnnualOption(actionId, optionId) {
   showSideBeat(sideScene, afterAction);
 }
 
-/* ------------------------------- G-02 · 试炼·斗法 -------------------------------
- * 3–5 回合轻量卡牌斗法：攻 / 守 / 借势 / 用符 / 服丹 / 退。
+/* ------------------------------- G-02 / W7-D1 · 试炼·斗法 -------------------------------
+ * 斗法 2.0：3 回合 × 每回合 2 选 1（攻 / 守 / 术），明示敌方意图，出招拆招。
  * 和旧 #duel 浮层（宗门大比 / 旧心魔）并存；这一层只接 G-02 的触发：
  * 年度行动、剑冢试剑、后山寻物、渡劫试炼、仇账到期与路上高光事件。 */
 let cardDuelCtx = null;
@@ -2007,6 +2508,7 @@ function applyCardDuelHp(duel) {
 
 function renderCardDuel(duel, settle, hit) {
   const layer = ensureCardDuelLayer();
+  const v2 = duel.v === 2;
   const p = duel.player;
   const f = duel.foe;
   const hitFoeCls = hit && hit.foe ? ' hit' : '';
@@ -2024,11 +2526,18 @@ function renderCardDuel(duel, settle, hit) {
       <button class="btn gold cd-close" data-cd-close>收起</button>
     </div>` : '';
   const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
+  const intentBlock = v2
+    ? `<div class="cd-intent-box">
+        <div class="cd-intent-title">敌方意图 · ${duelEsc(intent.name)}${intent.power ? ` <span>约 ${intent.power}</span>` : ''}</div>
+        <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
+        <div class="cd-intent-counter">拆招：<b>${duelEsc(intent.counterName)}</b> ${duelEsc(intent.counterHint || '')}</div>
+      </div>`
+    : `<div class="cd-intent-hint">${duelEsc(intent.hint)}</div>`;
   layer.innerHTML = `<div class="cd-wrap">
     <div class="cd-panel">
       <div class="cd-head">
         <div>
-          <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合</div>
+          <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合${v2 ? ' · 出招拆招' : ''}</div>
           <div class="cd-sub">${duelEsc(duel.text || '')}</div>
         </div>
         <div class="cd-chance" title="按双方气血、护体与势估算">
@@ -2041,7 +2550,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, f.momentum))}%"></i></div><em>${Math.round(f.momentum)}</em></div>
           <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent">动向 · ${duelEsc(intent.name)}</span></div>
-          <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
+          ${intentBlock}
         </div>
         <div class="cd-vs" aria-hidden="true">对</div>
         <div class="cd-side cd-me${hitMeCls}">
@@ -2053,12 +2562,12 @@ function renderCardDuel(duel, settle, hit) {
         </div>
       </div>
       <div class="cd-log" id="cd-log">${logHTML}</div>
-      ${resultBlock || `<div class="cd-actions">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
+      ${resultBlock || `<div class="cd-actions${v2 ? ' v2' : ''}">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}${a.counter ? ' counter' : ''}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
         <i>${i + 1}</i><b>${a.id === 'attack' ? iconHtml('sword', 18) : ''}${duelEsc(a.name)}</b><span>${a.id === 'attack' ? `${iconHtml('sword', 12)}${duelEsc(a.sub)}` : duelEsc(a.sub)}</span>
         <small>${duelEsc(a.detail)}</small>
-        ${a.count != null ? `<em>×${a.count}</em>` : ''}
+        ${a.count != null ? `<em>×${a.count}</em>` : ''}${a.counter ? '<em class="cd-counter">拆招</em>' : ''}
       </button>`).join('')}</div>`}
-      <div class="cd-hint">${settle ? '这一场已经收场。' : '数字键 1–6 出招 · Esc 退'}</div>
+      <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? '数字键 1–2 出招 · 每回合二选一 · Esc 退' : '数字键 1–6 出招 · Esc 退')}</div>
     </div>
   </div>`;
   layer.classList.add('on');
@@ -2078,6 +2587,7 @@ function openCardDuel(opts = {}) {
     legacyFoe,
     profile: duelProfileNow(),
     opponentId,
+    mode: 'v2',
   });
   if (!duel) {
     toast('这一场斗法没摆起来。');
@@ -2089,11 +2599,13 @@ function openCardDuel(opts = {}) {
   return new Promise((resolve) => {
     cardDuelCtx = { duel, resolve, settle: null };
     let escArmed = false;
+    let busyAct = false;
     const finishUp = () => {
       const ctx = cardDuelCtx;
       cardDuelCtx = null;
+      busyAct = false;
       window.removeEventListener('keydown', onKey, true);
-      layer.classList.remove('on');
+      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash');
       layer.innerHTML = '';
       document.body.classList.remove('in-card-duel');
       save();
@@ -2101,29 +2613,52 @@ function openCardDuel(opts = {}) {
       resolve(ctx ? { outcome: ctx.duel.over, duel: ctx.duel, settle: ctx.settle } : null);
     };
     const act = (actionId) => {
-      if (!cardDuelCtx || cardDuelCtx.duel.over) return;
+      if (!cardDuelCtx || cardDuelCtx.duel.over || busyAct) return;
       escArmed = false;
-      const meBefore = duel.player.hp;
-      const foeBefore = duel.foe.hp;
-      const r = life.duelStep(state, duel, actionId);
-      if (!r || !r.ok) {
-        toast((r && r.error) || '这一式使不出来。');
+      const run = () => {
+        busyAct = false;
+        if (!cardDuelCtx || cardDuelCtx.duel.over) return;
+        const meBefore = duel.player.hp;
+        const foeBefore = duel.foe.hp;
+        const r = life.duelStep(state, duel, actionId);
+        if (!r || !r.ok) {
+          toast((r && r.error) || '这一式使不出来。');
+          return;
+        }
+        const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
+        if (r.counter) {
+          layer.classList.remove('cd-counter-flash');
+          void layer.offsetWidth;
+          layer.classList.add('cd-counter-flash');
+          setTimeout(() => layer.classList.remove('cd-counter-flash'), 520);
+        }
+        sfx(actionId === 'attack' ? 'slash' : actionId === 'skill' ? 'talisman' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
+        if (hit.foe) sfx('duel_hit', true);
+        if (r.finished) {
+          const settle = life.duelSettleCard(state, duel, settleMeta);
+          applyCardDuelHp(duel);
+          cardDuelCtx.settle = settle;
+          sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee', true);
+          save();
+          syncHud();
+          renderCardDuel(duel, settle, hit);
+        } else {
+          renderCardDuel(duel, null, hit);
+        }
+      };
+      if (duel.v === 2) {
+        // 2.0 出招留一拍：先压住按钮，再翻出拆招与对手应手，手感不抢话。
+        busyAct = true;
+        layer.querySelectorAll('[data-cd]').forEach((b) => { b.disabled = true; });
+        layer.classList.add('cd-resolving');
+        sfx('click');
+        setTimeout(() => {
+          layer.classList.remove('cd-resolving');
+          run();
+        }, 360);
         return;
       }
-      const hit = { me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore };
-      sfx(actionId === 'attack' ? 'slash' : actionId === 'charm' ? 'talisman' : actionId === 'pill' ? 'heal' : actionId === 'retreat' ? 'flee' : 'click');
-      if (hit.foe) sfx('duel_hit', true);
-      if (r.finished) {
-        const settle = life.duelSettleCard(state, duel, settleMeta);
-        applyCardDuelHp(duel);
-        cardDuelCtx.settle = settle;
-        sfx(duel.over === 'win' ? 'victory' : duel.over === 'lose' ? 'defeat' : 'flee');
-        save();
-        syncHud();
-        renderCardDuel(duel, settle, hit);
-      } else {
-        renderCardDuel(duel, null, hit);
-      }
+      run();
     };
     const onKey = (e) => {
       if (!cardDuelCtx) return;
@@ -2153,9 +2688,10 @@ function openCardDuel(opts = {}) {
         e.stopPropagation();
         e.stopImmediatePropagation();
         const n = Number(e.key);
-        if (n >= 1 && n <= 6) {
+        const acts = life.duelActions(duel);
+        if (n >= 1 && n <= acts.length) {
           e.preventDefault();
-          const a = life.duelActions(duel)[n - 1];
+          const a = acts[n - 1];
           if (a && a.available) act(a.id);
         }
       } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) {
@@ -2257,6 +2793,284 @@ function showMoment(kind, title, line, done) {
   };
   setTimeout(end, 620);
   el.addEventListener('click', end);
+}
+
+/* ============================ W7-A5 水墨过场 ============================
+ * 7 处：后山进出 / 云游进出 / 事件卡出现 / 事件卡收合 / 破境 / 渡劫 / 大限。
+ * 每处：0.6–1.2s 墨迹 + 题字 + 一句题句 + 音效；全屏墨幕峰值不透明度 ≤0.94，
+ * 遮挡 ≤1.0s；激活时接管鼠标点击用于「跳过」（不误触底下按钮），
+ * 不抢焦点、不 preventDefault（不挡键盘）；任意键 / 点击立即跳过。
+ * 降级：减少动效 / EMBED / document.hidden 直接不演；
+ * 无 Canvas 走 .css-only 纯 CSS 墨幕；重复触发先收上一场再开新场。
+ * 取证：window.__scene.ink(key, { hold: true })、window.__scene.inkOff()。 */
+const INK_SCENES = {
+  backhillOut: { kicker: '后 山 秘 境', title: '入山', line: '雾从石缝里漫出来，山路在脚下换了颜色。', dur: 900, sfx: 'fog' },
+  backhillIn: { kicker: '后 山 秘 境', title: '出山', line: '山还在身后，灯在舆图上亮着。', dur: 900, sfx: 'fog' },
+  yujianOut: { kicker: '御 剑 云 游', title: '御剑', line: '云在脚下，路在风里。', dur: 900, sfx: 'fog' },
+  yujianIn: { kicker: '御 剑 云 游', title: '落地', line: '剑收了，云还在袖子里。', dur: 900, sfx: 'fog' },
+  cardIn: { kicker: '一 页', title: '事至', line: '纸上落下一笔，命就拐了个弯。', dur: 620, sfx: 'page' },
+  cardOut: { kicker: '一 页', title: '落账', line: '这一页翻过去，账还在。', dur: 620, sfx: 'page' },
+  break: { kicker: '洞 府', title: '破境', line: '骨节里响了一声，像冰河开了一道缝。', dur: 900, sfx: 'page' },
+  trib: { kicker: '渡 劫 台', title: '渡劫', line: '云压下来，台上只剩你和天。', dur: 900, sfx: 'fog' },
+  death: { kicker: '命 簿', title: '大限', line: '灯还亮着，油只剩一夜。', dur: 1000, sfx: 'bell' },
+};
+const INK_DEATH_LINE = {
+  ascend: '雷散了。你站在台上，没有倒。',
+  passing: '灯还亮着，油只剩一夜。',
+  fall: '剑断在石阶上，风从断口吹过去。',
+  retire: '山脚下有一扇窗，黄昏时亮着。',
+};
+const INK_RET_KEY = 'lingxu.ink.ret';
+let inkActive = null;
+let inkSeq = 0;
+
+function inkElOf() {
+  let el = document.getElementById('ink-wash');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'ink-wash';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  }
+  if (!el.querySelector('.ink-copy')) {
+    el.innerHTML = `<canvas class="ink-canvas"></canvas><div class="ink-veil"></div>
+      <div class="ink-copy"><div class="ink-kicker"></div><div class="ink-title"></div>
+      <div class="ink-rule"></div><div class="ink-line"></div><div class="ink-seal">墟</div></div>`;
+  }
+  if (!el.querySelector('.ink-canvas')) {
+    const cv = document.createElement('canvas');
+    cv.className = 'ink-canvas';
+    el.insertBefore(cv, el.firstChild);
+  }
+  if (!el.querySelector('.ink-veil')) {
+    const v = document.createElement('div');
+    v.className = 'ink-veil';
+    el.insertBefore(v, el.querySelector('.ink-copy'));
+  }
+  return el;
+}
+
+/* 每个点位固定种子：同一处过场每次墨形一致，便于截图复核。 */
+function inkBlobs(key, w, h) {
+  let seed = 2166136261;
+  for (let i = 0; i < key.length; i++) seed = Math.imul(seed ^ key.charCodeAt(i), 16777619) >>> 0;
+  const rng = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const maxR = Math.hypot(w, h) * 0.62;
+  const list = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      list.push({
+        x: ((c + 0.5 + (rng() - 0.5) * 0.7) / 4) * w,
+        y: ((r + 0.5 + (rng() - 0.5) * 0.7) / 3) * h,
+        r: maxR * (0.42 + rng() * 0.26),
+        a: 0.72 + rng() * 0.22,
+        delay: rng() * 0.16,
+        tone: 0,
+      });
+    }
+  }
+  for (let i = 0; i < 9; i++) {
+    list.push({
+      x: rng() * w,
+      y: rng() * h,
+      r: maxR * (0.2 + rng() * 0.24),
+      a: 0.16 + rng() * 0.14,
+      delay: 0.04 + rng() * 0.18,
+      tone: 1,
+    });
+  }
+  for (let i = 0; i < 10; i++) {
+    const ang = rng() * Math.PI * 2;
+    const dist = maxR * (0.22 + rng() * 0.5);
+    list.push({
+      x: w / 2 + Math.cos(ang) * dist,
+      y: h / 2 + Math.sin(ang) * dist,
+      r: 8 + rng() * 26,
+      a: 0.55 + rng() * 0.3,
+      delay: 0.02 + rng() * 0.22,
+      tone: 0,
+    });
+  }
+  return list;
+}
+
+function inkPaint(ctx, w, h, blobs, p) {
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeIn = (x) => x * x;
+  ctx.clearRect(0, 0, w, h);
+  const cover = p < 0.4 ? easeOut(clamp01(p / 0.4)) : 1;
+  const fade = p > 0.6 ? 1 - easeIn(clamp01((p - 0.6) / 0.4)) : 1;
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.fillStyle = `rgba(5,8,12,${(0.56 * cover).toFixed(3)})`;
+  ctx.fillRect(0, 0, w, h);
+  for (const b of blobs) {
+    const q = easeOut(clamp01((p - b.delay) / Math.max(0.12, 0.46 - b.delay)));
+    if (q <= 0) continue;
+    const rr = Math.max(1, b.r * q);
+    const g = ctx.createRadialGradient(b.x, b.y, rr * 0.12, b.x, b.y, rr);
+    if (b.tone === 1) {
+      g.addColorStop(0, `rgba(128,170,160,${(b.a * q).toFixed(3)})`);
+      g.addColorStop(0.55, `rgba(72,104,100,${(b.a * 0.55 * q).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(40,60,62,0)');
+    } else {
+      g.addColorStop(0, `rgba(3,6,9,${(b.a * q).toFixed(3)})`);
+      g.addColorStop(0.62, `rgba(7,12,16,${(b.a * 0.78 * q).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(8,13,18,0)');
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, rr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // 题字背后一圈淡墨圆相（留一道口），像落笔前先掭了一下墨
+  const enso = clamp01((p - 0.04) / 0.34);
+  if (enso > 0) {
+    ctx.save();
+    ctx.translate(w / 2, h * 0.47);
+    ctx.strokeStyle = `rgba(226,214,186,${(0.12 * enso * cover).toFixed(3)})`;
+    ctx.lineWidth = Math.max(5, Math.min(w, h) * 0.016);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, h) * 0.3, -1.15, Math.PI * 1.68);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(190,214,206,${(0.06 * enso * cover).toFixed(3)})`;
+    ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.006);
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, h) * 0.315, -0.7, Math.PI * 1.35);
+    ctx.stroke();
+    ctx.restore();
+  }
+  // 一笔横扫的飞白：让画面像墨扫过去，而不是单纯压暗
+  const sweep = clamp01((p - 0.02) / 0.36);
+  if (sweep > 0) {
+    ctx.save();
+    ctx.globalAlpha = fade * (0.34 * (1 - sweep * 0.4));
+    ctx.strokeStyle = 'rgba(150,186,176,0.16)';
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const y0 = h * (0.22 + i * 0.27);
+      ctx.lineWidth = Math.max(18, h * (0.035 + i * 0.012));
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.08, y0 + h * 0.1);
+      ctx.bezierCurveTo(w * 0.28, y0 - h * 0.16, w * 0.62, y0 + h * 0.16, w * 1.08, y0 - h * 0.08);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const ring = clamp01((p - 0.06) / 0.34);
+  if (ring > 0 && ring < 1) {
+    ctx.strokeStyle = `rgba(190,214,206,${(0.12 * (1 - ring) * cover).toFixed(3)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h / 2, Math.min(w, h) * (0.18 + ring * 0.62), Math.min(w, h) * (0.12 + ring * 0.44), -0.18, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function inkTransition(key, opts = {}) {
+  const spec = INK_SCENES[key] || INK_SCENES.cardIn;
+  const done = typeof opts.done === 'function' ? opts.done : null;
+  if (typeof document === 'undefined' || !document.body) { done && done(); return; }
+  const dur = Math.max(0, Math.min(1200, Number(opts.dur != null ? opts.dur : spec.dur) || 0));
+  if (EMBED || motionReduced() || dur <= 0 || document.hidden || opts.skip) { done && done(); return; }
+  if (inkActive) inkActive.finish(true);
+  const token = ++inkSeq;
+  const el = inkElOf();
+  const setText = (sel, v) => { const n = el.querySelector(sel); if (n) n.textContent = v || ''; };
+  setText('.ink-kicker', opts.kicker != null ? opts.kicker : spec.kicker);
+  setText('.ink-title', opts.title != null ? opts.title : spec.title);
+  setText('.ink-line', opts.line != null ? opts.line : spec.line);
+  el.style.setProperty('--ink-dur', `${dur}ms`);
+  el.classList.remove('out', 'css-only');
+  void el.offsetWidth;
+  const canvas = el.querySelector('.ink-canvas');
+  let ctx = null;
+  try { ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null; } catch { ctx = null; }
+  if (!ctx) el.classList.add('css-only');
+  let w = 0;
+  let h = 0;
+  if (ctx) {
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    w = window.innerWidth || 1440;
+    h = window.innerHeight || 900;
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const blobs = ctx ? inkBlobs(key, w, h) : null;
+  const start = performance.now();
+  let raf = 0;
+  let finished = false;
+  let offKey = null;
+  const finish = (force) => {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    if (offKey) {
+      window.removeEventListener('keydown', offKey, true);
+      window.removeEventListener('pointerdown', offKey, true);
+      offKey = null;
+    }
+    if (force) el.classList.remove('on', 'out');
+    else el.classList.add('out');
+    const clear = () => {
+      if (inkActive) return;
+      el.classList.remove('on', 'out', 'css-only');
+    };
+    setTimeout(clear, force ? 0 : 160);
+    if (inkActive && inkActive.token === token) inkActive = null;
+    done && done();
+  };
+  offKey = (e) => {
+    if (e && e.type === 'keydown' && (e.repeat || e.altKey || e.ctrlKey || e.metaKey)) return;
+    finish(true); // 不 preventDefault、不 stopPropagation：键继续交给底下的卡 / 面板
+  };
+  inkActive = { token, finish };
+  el.classList.add('on');
+  window.addEventListener('keydown', offKey, true);
+  window.addEventListener('pointerdown', offKey, true);
+  if (opts.hold) {
+    if (ctx) inkPaint(ctx, w, h, blobs, 0.44);
+    return;
+  }
+  sfx(spec.sfx || 'page', true);
+  const loop = (now) => {
+    if (finished) return;
+    const t = Math.min(1, (now - start) / dur);
+    if (ctx) inkPaint(ctx, w, h, blobs, t);
+    if (t >= 1) { finish(false); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+
+/* 离场过场：先演墨幕，再跳页；跳过 / 减少动效 / EMBED 都立即跳。 */
+function inkNavigate(url, key, opts = {}) {
+  if (EMBED) { location.href = url; return; }
+  try {
+    sessionStorage.setItem(INK_RET_KEY, key === 'backhillOut' ? 'backhill' : key === 'yujianOut' ? 'yujian' : '');
+  } catch { /* 隐私模式忽略 */ }
+  inkTransition(key, { ...opts, done: () => { location.href = url; } });
+}
+
+function readInkReturn() {
+  let ret = '';
+  try {
+    ret = sessionStorage.getItem(INK_RET_KEY) || '';
+    sessionStorage.removeItem(INK_RET_KEY);
+  } catch { /* 隐私模式忽略 */ }
+  if (!ret) return '';
+  const q = new URLSearchParams(location.search);
+  if (q.get('newlife') === '1' || q.get('intro') === '1' || q.get('first') === '1') return '';
+  return ret === 'yujian' ? 'yujianIn' : 'backhillIn';
 }
 
 function toast(msg, ms = 1800) {
@@ -2415,11 +3229,15 @@ function openCodex() {
   for (const c of CG_LIST) (groups[c.group] || (groups[c.group] = [])).push(c);
   const cgSections = Object.keys(groups).map((g) => {
     const items = groups[g];
-    const cells = items.map((c) =>
-      seen[c.name]
-        ? `<button class="gal-cell cg-cell" data-cg="${c.name}" title="${c.title}"><img loading="lazy" src="./assets/cg/${c.name}.jpg?v=${ASSET_VER}" alt=""></button>`
-        : `<div class="gal-cell" style="display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,.6);color:rgba(217,211,198,.35);font-size:26px;border:1px solid rgba(201,168,106,.18)" title="尚未经历：${c.title}">？</div>`
-    ).join('');
+    const cells = items.map((c) => {
+      if (!seen[c.name]) {
+        return `<div class="gal-cell" style="display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,.6);color:rgba(217,211,198,.35);font-size:26px;border:1px solid rgba(201,168,106,.18)" title="尚未经历：${c.title}">？</div>`;
+      }
+      if (!CG_SHIPPED.has(c.name)) {
+        return `<div class="gal-cell cg-cell-pending" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;${CG_INK_BG};color:rgba(232,201,138,.55);font-size:11px;letter-spacing:.12em;border:1px solid rgba(201,168,106,.18)" title="${c.title}">墨迹未成</div>`;
+      }
+      return `<button class="gal-cell cg-cell" data-cg="${c.name}" title="${c.title}"><img loading="lazy" src="./assets/cg/${c.name}.webp?v=${ASSET_VER}" alt=""></button>`;
+    }).join('');
     return `<div style="margin:6px 0 4px">
       <div style="font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:.12em;margin:14px 0 8px;opacity:.85">CG · ${g}（${items.filter((c) => seen[c.name]).length}/${items.length}）</div>
       <div class="gal-grid">${cells}</div>
@@ -2464,7 +3282,13 @@ function openCodex() {
     <div class="end-cg-grid">${endCells}</div>
     ${familyLegend}
   </div>`;
-  const galCells = GALLERY.map((n) => `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`).join('');
+  // W7-CLEAN：瘦身包当前不带 assets/pano 实机掠影（GALLERY 66 张在 clone/dist 中无文件）。
+  // 未随包的文件不再发请求，保留占位格与标题；后续把图放回 public/assets/pano 并登记到
+  // GALLERY_SHIPPED 即恢复真实缩略图。
+  const GALLERY_SHIPPED = new Set();
+  const galCells = GALLERY.map((n) => (GALLERY_SHIPPED.has(n)
+    ? `<button class="gal-cell" data-img="${n}"><img loading="lazy" src="./assets/pano/${n}" alt=""></button>`
+    : `<div class="gal-cell gal-pending" title="${attrEsc(n)}" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;${CG_INK_BG};color:rgba(232,201,138,.45);font-size:10px;border:1px solid rgba(201,168,106,.15)">${attrEsc(n)}</div>`)).join('');
   panelRoot.innerHTML = `<div class="panel wide">
     <div class="panel-title">图鉴 · CG 与实机掠影</div>
     <div class="panel-text" style="opacity:.6;margin:-6px 0 14px">左：剧情 CG，随你走过的路一张张解锁；右：3D 版灵墟的实机画面（与文字版并非同一世界，却同一条修行路）。跨世收集在「百册」里，点下面可直达。</div>
@@ -2481,7 +3305,7 @@ function openCodex() {
   panelRoot.querySelector('[data-open-codexbook]')?.addEventListener('click', () => openPanel('codex'));
   panelRoot.querySelector('[data-close]').addEventListener('click', closePanel);
   panelRoot.querySelectorAll('.cg-cell').forEach((b) =>
-    b.addEventListener('click', () => openLightbox(`./assets/cg/${b.dataset.cg}.jpg?v=${ASSET_VER}`))
+    b.addEventListener('click', () => openLightbox(`./assets/cg/${b.dataset.cg}.webp?v=${ASSET_VER}`))
   );
   panelRoot.querySelectorAll('.cg-end-cell.is-seen[data-cg-src]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -2645,8 +3469,11 @@ function renderScene(id, quiet = false) {
   }
   pushTarget = 0;
   pushZ = 0;
-  stage.classList.add('fading');
-  setTimeout(() => {
+  // W7-B5：换景改由 playSceneTransition 的墨迹到站盖住，这里立即落 DOM，
+  // 不再先压暗 #bg 再等 260ms（旧「盖黑再淡出」观感）。
+  // W7-C4：减少动效时不过场——这里本身不再挂 .fading、不等 260ms，直接换好这一屏。
+  stage.classList.remove('fading');
+  {
     const tint = ageTint();
     bg.style.filter = tint.filter;
     if (tint.band !== lastAgeBand) {
@@ -2722,7 +3549,9 @@ function renderScene(id, quiet = false) {
         toast(SCENE_INTRO[id]);
       }
     }
-  }, 260);
+    // 首帧渲染完成 → 记账并收加载页；不是计时器推进，而是这一帧真的画完。
+    if (!bootUiReady) requestAnimationFrame(() => requestAnimationFrame(bootUiDone));
+  }
 }
 
 /* H-03W：场景背景异步换图。占位渐变立刻可见，图好了再淡入；
@@ -2738,6 +3567,7 @@ function loadSceneBg(id, sc) {
     }
     bg.classList.add('empty');
     showPlaceholder(id);
+    bootArtDone();
     return;
   }
   bg.classList.add('empty');
@@ -2749,6 +3579,7 @@ function loadSceneBg(id, sc) {
     bg.classList.remove('empty');
     const ph = spotsLayer.querySelector('.placeholder');
     if (ph) ph.remove();
+    bootArtDone();
   };
   bgImg.onerror = () => {
     if (tok !== bgLoadTok) return;
@@ -2765,6 +3596,7 @@ function loadSceneBg(id, sc) {
     bgImg.classList.remove('ready');
     bg.classList.add('empty');
     showPlaceholder(id);
+    bootArtDone();
   };
   if (meta.srcset) {
     bgImg.srcset = meta.srcset;
@@ -2778,15 +3610,16 @@ function loadSceneBg(id, sc) {
   if (bgImg.complete && bgImg.naturalWidth) {
     bgImg.classList.add('ready');
     bg.classList.remove('empty');
+    bootArtDone();
   }
 }
 
 /* 面板里的场景横图（洞府 / 闭关）：只占 130–140px 高，用 640w 起跳的派生图。 */
 const PANEL_ART = {
-  cave: { img: './assets/scenes/cave-v3.jpg', oldImg: './assets/pano/cave.jpg' },
+  cave: { img: './assets/scenes/cave-v3.webp', oldImg: './assets/pano/cave.jpg' },
   // keyart B/C：H-03 的另外两张主视觉，分别用在「因果账（残卷命簿）」与「渡劫台（孤峰）」面板头图。
-  'keyart-b': { img: './assets/scenes/keyart-v3-b.jpg' },
-  'keyart-c': { img: './assets/scenes/keyart-v3-c.jpg' },
+  'keyart-b': { img: './assets/scenes/keyart-v3-b.webp' },
+  'keyart-c': { img: './assets/scenes/keyart-v3-c.webp' },
 };
 function panelBanner(key, height = 132, pos = '50% 50%') {
   const sc = SCENES[key] || PANEL_ART[key];
@@ -3014,6 +3847,13 @@ document.addEventListener('click', async (e) => {
     openAnnualAction(actBtn.dataset.action);
     return;
   }
+  const cardsBtn = e.target.closest && e.target.closest('#dock-cards');
+  if (cardsBtn) {
+    e.preventDefault();
+    if (panelRoot.classList.contains('open')) return;
+    openAnnualCards();
+    return;
+  }
   const b = e.target.closest && e.target.closest('#back-map');
   if (!b) return;
   e.preventDefault();
@@ -3108,18 +3948,30 @@ function fogTo(targetId, tip, skipEvent) {
     }
   }
   fogBusy = true;
-  fogEl.classList.add('in');
   if (tip) toastText(tip);
-  // 减少动效：过场不演，换图这一步本身照走（不然会卡在原地）
-  const hold = motionReduced() ? 40 : 900;
-  const fade = motionReduced() ? 20 : 420;
-  setTimeout(() => {
-    renderScene(targetId);
-    setTimeout(() => {
-      fogEl.classList.remove('in');
+  // W7-B5：到站墨迹换景（目的地场景图 + 地名题字），0.76s / 轻量 0.30s /
+  // 减少动效 0ms；点击或按键立即跳过，不挡键盘、不超过 1.2s 卡面上限。
+  // W7-C4：减少动效时 playSceneTransition 直接 onSwap/onDone，过场不演但换图照走。
+  const sc = SCENES[targetId] || {};
+  const meta = sceneArtMeta(sc);
+  const mode = detectMode();
+  playSceneTransition({
+    name: sc.name || tip || '',
+    sub: sc.sub || '',
+    kicker: tip || '灵墟 · 仙途',
+    img: meta.src || '',
+    srcset: meta.srcset || '',
+    ink: '#10202a',
+    lite: mode.lite,
+    reduced: mode.reduced,
+    onSwap: () => {
+      renderScene(targetId);
+    },
+    onDone: () => {
+      fogEl?.classList.remove('in');
       fogBusy = false;
-    }, fade);
-  }, hold);
+    },
+  });
 }
 function toastText(msg) {
   promptEl.textContent = msg;
@@ -3170,6 +4022,9 @@ function closePanel() {
   // 斗法盖在最上面：这时候 Esc / 点外面都不该把秘境面板收走
   if (battleActive()) return;
   if (sessionCache && sessionCache.card) writeSession({ card: '' });
+  // W7-A5：Esc / 点外面收掉事件卡时也走一次「落账」墨幕（选完点继续的路径在 go() 里触发）
+  const wasEvCard = !!panelRoot.querySelector('.ev-panel');
+  const wasCardOut = !!panelRoot.querySelector('.lx-card-out');
   caveMeditateStop();
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const cancel = cardCancel;
@@ -3182,6 +4037,7 @@ function closePanel() {
   }
   if (FU.phase === 'go') { cancelAnimationFrame(FU.raf); FU.raf = 0; FU.phase = 'idle'; } // 纸铺了不收笔，药就白磨了
   if (ZHEN.phase === 'go') { cancelAnimationFrame(ZHEN.raf); ZHEN.raf = 0; ZHEN.phase = 'idle'; }
+  alchCancelFeel(); // W7-D3：关面板就收掉手感动画/计时与 pointer 监听
   if (panelRoot.dataset.pid === 'dsl') {
     const D = dsl.cur();
     if (D) {
@@ -3192,9 +4048,11 @@ function closePanel() {
   }
   hourFlushPanelTips();
   if (panelRoot.classList.contains('open')) sfx('close');
+  if (wasEvCard && !wasCardOut && panelRoot.classList.contains('open')) inkTransition('cardOut');
   panelRoot.classList.remove('open');
   panelRoot.innerHTML = '';
   panelRoot.dataset.pid = '';
+  if (bgm.currentScene() === 'tribulation' && !bgm.isEnding()) bgm.setScene('main');
   document.removeEventListener('keydown', onEsc);
   if (cancel) cancel();
   updateLifeGoalBar();
@@ -3226,13 +4084,18 @@ const lieOdds = () => (danLevel() ? 0.12 : 0.25);
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
 function openPanel(id, arg) {
+  if (id !== 'alchemy' && id !== 'fu') alchCancelFeel(); // W7-D3：切去别处就收掉丹符手感计时
   hourFlushPanelTips();
   if (WEAK_BLOCK[id] && vitals.tooWeak(state) && !(arg && arg._raw)) {
     toast(`气血只剩 ${Math.round(vitals.hpRatio(state) * 100)}%：${WEAK_BLOCK[id]}先回口气。`);
     renderVitals();
     return;
   }
-  sfx(id === 'archive' ? 'archive' : 'open');
+  const prevPid = panelRoot.dataset.pid;
+  // 面板内重绘（结算/翻页/换标签）不重复播打开音，免得和结果音抢戏；
+  // 只有从关闭状态或别的面板切进来才响一下「开」。
+  const reopening = panelRoot.classList.contains('open') && prevPid === id;
+  if (!reopening) sfx(id === 'archive' ? 'archive' : id === 'codex' ? 'codex_open' : 'open');
   // 死了就是死了：点哪儿都只会回到那一页；但命簿要能开，否则死了没法读档
   if (life.isDead(state) && id !== 'archive' && id !== 'codex' && id !== 'achievements') return showDeath();
   // I-04：破境前先问一句心魔三问；可跳过，不挡三选一。
@@ -3246,23 +4109,24 @@ function openPanel(id, arg) {
   // 从心渊回来，进秘境面板时把挂账领掉；没有挂账就什么也不做
   if (id === 'realm') claimAbyssReward();
   // 命簿每次重新打开都从最近六行看起；翻页刷新（pid 仍是 archive）才保留页码。
-  const prevPid = panelRoot.dataset.pid;
   if (id === 'archive' && prevPid !== 'archive') LEDGER_PAGE = 0;
   // G-03/G-12：从别处进炼丹房/符山制符台，回到该线第一屏；
   // 面板内部重绘（选方/开炉/结果）不打断手头这炉。
   if (id === 'alchemy' && prevPid !== 'alchemy') {
     ALCH.tab = 'dan';
+    alchResetFlow();
     ALCH.recipeId = null;
-    ALCH.result = null;
     ALCH.note = null;
   }
   if (id === 'fu' && prevPid !== 'fu') {
     ALCH.tab = 'fu';
+    alchResetFlow();
     ALCH.recipeId = null;
-    ALCH.result = null;
     ALCH.note = null;
   }
   panelRoot.dataset.pid = id;
+  if (id === 'tribulation') bgm.setScene('tribulation');
+  else if (bgm.currentScene() === 'tribulation' && !bgm.isEnding()) bgm.setScene('main');
   // 上台之前，欠下的话得先说完
   if (id === 'tribulation' && !(arg && arg._raw) && life.nextBeat(state)) {
     drainStory(() => openPanel(id, { _raw: 1 }));
@@ -3322,11 +4186,11 @@ function openPanel(id, arg) {
   syncHourGuide();
 }
 
-function gain(id, n) {
+function gain(id, n, quiet = false) {
   if (state.done[id]) return;
   state.done[id] = true;
   giveMerit(n);
-  sfx('good', true);
+  if (!quiet) sfx('good', true);
   save();
   syncHud();
 }
@@ -3430,12 +4294,8 @@ function spiritCard(s) {
 
 const FACTIONS = { metal: '金锋一脉', wood: '木灵谷', water: '水镜峰', fire: '离火院', earth: '厚土堂' };
 
-/** 测灵根后的唯一方向提示：跟 life.nextStep 同源，愿未立时只说立愿与可选采药。 */
+/** 测灵根后的唯一方向提示：一律读 life.nextStep，与底栏/HUD 入门同源。 */
 function gateNextLine() {
-  const l = life.ensure(state);
-  if (!l.run || !l.run.key) {
-    return '下一步：十八岁那年立愿（结丹 / 报仇 / 护山 / 寻人）；想先备药，就往南去迷雾森林采药。';
-  }
   const nx = life.nextStep(state);
   const sub = nx.sub ? `（${nx.sub}）` : '';
   return `下一步：${nx.label}${sub}。`;
@@ -3451,21 +4311,26 @@ function panelGate() {
     const s = state.spirit;
     return `<div class="panel-title">宗门广场 · 测灵根</div>
       <div class="panel-text">石上余温未散，你的根骨已刻在册上。</div>
+      ${backhillGuideDue({ year: l.year, done: readHour().done, hasSpirit: !!(state.spirit && state.spirit.purity) }) ? hourTipHtml(BACKHILL_GUIDE.key) : ''}
       ${spiritCard(s)}
       <div class="panel-text" style="opacity:.7">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
       <div class="panel-text" style="opacity:.62">${gateNextLine()}</div>
       ${relicLine}
-      <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
-      ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
-      <button class="btn ghost" data-close>收起（Esc）</button>`;
+      <div class="gate-acts">
+        <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
+        ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
+        <button class="btn ghost" data-close>收起（Esc）</button>
+      </div>`;
   }
   return `<div class="panel-title">宗门广场 · 测灵根</div>
     <div class="panel-text">广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。</div>
     <div class="panel-text" style="opacity:.62">测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住。</div>
     <div class="panel-text" style="opacity:.5">你今年 ${l.year} 岁。寿元八十。山上的人都以为还有很多年。</div>
     ${relicLine}
-    <button class="btn gold" id="roll">按手于石上</button>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    <div class="gate-acts">
+      <button class="btn gold" id="roll">按手于石上</button>
+      <button class="btn ghost" data-close>收起（Esc）</button>
+    </div>`;
 }
 function bindPanel(id, arg) {
   panelRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closePanel));
@@ -4169,7 +5034,78 @@ const ZHEN_CFG = {
  * 炼丹房从「一键」变可玩：选方 → 投料 → 选火候（文火/武火/猛火/三煨）→ 成 / 败。
  * 规则与数据全在 alchemy.js / data_recipes.js；这里只负责把选择、成算、代价写清。
  * 两条线同在一屏两个页签：丹道（炼丹）/ 制符（画符），共用丹匣与开炉次数上限。 */
-const ALCH = { tab: 'dan', recipeId: null, result: null };
+/* W7-D3 · 丹道 / 制符手感：选方 → 投料 → 火候/一笔 → 开炉 → 成丹/成符。
+   规则与成败仍只走 alchemy.craft（成算/产出/代价不变）；这里只加投料、火候、开炉的节奏与手感。
+   小游戏失误可原地重试，不扣料不扣年；只有点「开炉」那一瞬才真正结算。 */
+const ALCH = { tab: 'dan', recipeId: null, result: null, note: null, stage: 'idle', heatId: null, feel: null };
+const ALCH_FEEL = {
+  timers: [], raf: 0, cleanup: null,
+  holding: false, dragging: false,
+  zoneLeft: 52, zoneWidth: 26,
+};
+const ALCH_STROKE_D = 'M 42 150 C 96 42 168 190 232 96 S 326 38 378 122';
+
+function alchPid() {
+  return panelRoot.dataset.pid === 'fu' ? 'fu' : 'alchemy';
+}
+function alchCancelFeel() {
+  for (const id of ALCH_FEEL.timers) clearTimeout(id);
+  ALCH_FEEL.timers = [];
+  if (ALCH_FEEL.raf) { cancelAnimationFrame(ALCH_FEEL.raf); ALCH_FEEL.raf = 0; }
+  if (ALCH_FEEL.cleanup) {
+    try { ALCH_FEEL.cleanup(); } catch { /* ignore */ }
+    ALCH_FEEL.cleanup = null;
+  }
+  ALCH_FEEL.holding = false;
+  ALCH_FEEL.dragging = false;
+}
+function alchResetFlow(keepResult = false) {
+  alchCancelFeel();
+  ALCH.stage = 'idle';
+  ALCH.heatId = null;
+  ALCH.feel = null;
+  if (!keepResult) ALCH.result = null;
+}
+function alchLater(fn, ms) {
+  const id = setTimeout(() => {
+    ALCH_FEEL.timers = ALCH_FEEL.timers.filter((x) => x !== id);
+    fn();
+  }, ms);
+  ALCH_FEEL.timers.push(id);
+  return id;
+}
+function alchBeat(name) {
+  if (!ALCH.feel) return;
+  ALCH.feel.beats = ALCH.feel.beats || {};
+  ALCH.feel.beats[name] = Math.round((performance.now() - ALCH.feel.t0) * 10) / 10;
+}
+function alchReopen(line) {
+  openPanel(alchPid());
+}
+function alchReduceMotion() {
+  return document.documentElement.dataset.motion === 'reduce'
+    || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function alchStepsHtml(line, active) {
+  const steps = [
+    ['feed', '投料'],
+    [line === 'fu' ? 'stroke' : 'heat', line === 'fu' ? '一笔' : '火候'],
+    ['fire', line === 'fu' ? '落笔' : '开炉'],
+    ['result', line === 'fu' ? '成符' : '成丹'],
+  ];
+  const idx = steps.findIndex((s) => s[0] === active);
+  return `<div class="alch-steps" aria-hidden="true">${steps.map(([k, nm], i) =>
+    `<span class="alch-step${i === idx ? ' on' : i < idx ? ' done' : ''}">${nm}</span>`).join('<i>·</i>')}</div>`;
+}
+function alchHeatInfo(line) {
+  const r = alchemy.RECIPE_BY_ID[ALCH.recipeId];
+  if (!r) return null;
+  const h = alchemy.HEAT_BY_ID[ALCH.heatId] || alchemy.HEAT_BY_ID.wu;
+  const p = alchemy.successParts(state, r, h.id);
+  const q = alchemy.qualityFor(state, r, h.id);
+  const years = alchYears((r.years || 1) + (h.extraYears || 0));
+  return { r, h, p, q, years, cfg: alchemy.RECIPE_LINES[r.line] || alchemy.RECIPE_LINES.dan };
+}
 
 /** 真实耗时：高境一闭千年，按光阴倍数折算，面板上写的和扣的得是同一个数。 */
 function alchYears(base) {
@@ -4339,7 +5275,7 @@ function alchHeatView(line) {
         <span>失败：${alchFailLine(h)}</span>
       </div>
       <div class="alch-heat-desc">${h.desc}</div>
-      <button class="btn gold alch-craft-btn" data-alch-craft="${h.id}">${h.name} · ${cfg.verb}</button>
+      <button class="btn gold alch-craft-btn" data-alch-craft="${h.id}">${h.name} · ${r.line === 'fu' ? '铺纸' : '起火'}</button>
     </div>`;
   }).join('');
   return `<div class="alch-head-row">
@@ -4352,8 +5288,151 @@ function alchHeatView(line) {
       <div class="alch-need">${recipeMats}<span class="alch-years">耗 ${alchYears(r.years || 1)} 年</span></div>
       <div class="alch-formula">成算：方 ${parts.basePct}%${parts.heat ? ` · 火候 ${parts.heat > 0 ? '+' : ''}${Math.round(parts.heat * 100)}%` : ''}${parts.mastery ? ` · 熟手 +${Math.round(parts.mastery * 100)}%` : ''}${parts.path ? ` · 师承 +${Math.round(parts.path * 100)}%` : ''}${parts.spirit ? ` · 灵根/天赋 +${Math.round(parts.spirit * 100)}%` : ''}${parts.karma ? ` · 业 ${Math.round(parts.karma * 100)}%` : ''}（各火候另加/减）</div>
     </div>
+    <div class="alch-heat-hint">${r.line === 'fu'
+      ? '选一档火候起步：入料后按住石案，顺朱砂轨迹一笔画到底，再落笔成符。'
+      : '选一档火候起步：入料后按住炉门蓄火，停在绿区松手定火，再开炉。'}</div>
     <div class="bio-sec alch-heat-title">选火候（一炉只走一档）</div>
     <div class="alch-heat-grid">${heatCards}</div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+/* W7-D3：投料 / 火候 / 一笔 / 开炉各占一段，节奏、停顿与音效分开。 */
+function alchFeedView(line, info) {
+  const { r, h, p } = info;
+  const need = alchemy.needDetail(state, r);
+  const chips = need.map((x, i) =>
+    `<span class="alch-feed-mat" style="--i:${i}"><b>${x.name}</b><em>×${x.need}</em></span>`).join('');
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">投料不耗年 · 开炉才结算</span>
+    </div>
+    ${alchStepsHtml(r.line, 'feed')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-feed-stage">
+        <div class="alch-furnace${r.line === 'fu' ? ' fu' : ''}" aria-hidden="true"><i></i><b>${r.line === 'fu' ? '纸' : '炉'}</b></div>
+        <div class="alch-feed-mats">${chips}</div>
+      </div>
+      <div class="alch-stage-line" id="alch-feed-tip">${r.line === 'fu' ? '纸铺平了，朱砂在砚里慢慢化开。' : '药摆上炉沿，炉底还冷着。'}</div>
+      <button class="btn gold alch-stage-btn" id="alch-feed-btn">${r.line === 'fu' ? '铺纸 · 投料' : '投料入炉'}</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchHeatGameView(line, info) {
+  const { r, h, p, q } = info;
+  const zl = ALCH_FEEL.zoneLeft;
+  const zw = ALCH_FEEL.zoneWidth;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">绿区松手 · 不耗年</span>
+    </div>
+    ${alchStepsHtml('dan', 'heat')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stage-line">${h.desc}</div>
+      <div class="alch-fire-wrap">
+        <div class="alch-firebar" id="alch-firebar" role="application" aria-label="按住蓄火，绿区松手定火">
+          <div class="alch-fire-fill" id="alch-fire-fill"></div>
+          <div class="alch-fire-zone" style="left:${zl}%;width:${zw}%"></div>
+          <div class="alch-fire-marker" id="alch-fire-marker" style="left:0%"></div>
+        </div>
+        <div class="alch-fire-tip" id="alch-fire-tip">按住炉门蓄火，指针进绿区后松手定火。</div>
+      </div>
+      <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchStrokeView(line, info) {
+  const { r, h, p, q } = info;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">一笔到底 · 不耗年</span>
+    </div>
+    ${alchStepsHtml('fu', 'stroke')}
+    <div class="alch-selected alch-stage-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stroke-wrap">
+        <svg class="alch-stroke-svg" id="alch-stroke-svg" viewBox="0 0 420 220" preserveAspectRatio="none" role="application" aria-label="按住笔锋起点，顺着朱砂轨迹一笔画到底">
+          <path class="alch-stroke-guide" d="${ALCH_STROKE_D}" />
+          <path class="alch-stroke-ink" id="alch-stroke-ink" d="${ALCH_STROKE_D}" />
+          <circle class="alch-stroke-start" cx="42" cy="150" r="6" />
+          <circle class="alch-stroke-end" cx="378" cy="122" r="6" />
+          <circle class="alch-stroke-dot" id="alch-stroke-dot" cx="42" cy="150" r="5" />
+        </svg>
+        <div class="alch-stroke-tip" id="alch-stroke-tip">按住笔锋起点，顺着墨线拖到终点；松早了会断笔。</div>
+      </div>
+      <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchMissView(line, info) {
+  const { r, h, p } = info;
+  const miss = line === 'fu' ? (ALCH.feel && ALCH.feel.stroke) : (ALCH.feel && ALCH.feel.heat);
+  const title = line === 'fu' ? '一笔没落成' : '火候偏了半分';
+  const detail = line === 'fu'
+    ? (miss && miss.side === 'short'
+      ? `差一点 · 笔已经走到 ${miss.pct}%，最后一截没接上。`
+      : '差一点 · 笔锋滑出了朱砂线。')
+    : `差一点 · 松手${miss && miss.side === '早' ? '早了' : '晚了'}（落在 ${miss ? miss.pos : 0}%，绿区 ${ALCH_FEEL.zoneLeft}–${ALCH_FEEL.zoneLeft + ALCH_FEEL.zoneWidth}%）。`;
+  const art = line === 'fu'
+    ? `<div class="alch-stroke-wrap alch-stroke-miss"><svg class="alch-stroke-svg" viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="alch-stroke-guide" d="${ALCH_STROKE_D}" />
+        <path class="alch-stroke-ink" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${Math.max(0, Math.min(100, 100 - (miss && miss.pct ? miss.pct : 0)))}" d="${ALCH_STROKE_D}" />
+        <circle class="alch-stroke-start" cx="42" cy="150" r="6" /><circle class="alch-stroke-end" cx="378" cy="122" r="6" />
+      </svg></div>`
+    : `<div class="alch-fire-wrap alch-fire-miss"><div class="alch-firebar"><div class="alch-fire-fill" style="width:${miss ? miss.pos : 0}%"></div><div class="alch-fire-zone" style="left:${ALCH_FEEL.zoneLeft}%;width:${ALCH_FEEL.zoneWidth}%"></div><div class="alch-fire-marker" style="left:${miss ? miss.pos : 0}%"></div></div></div>`;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">不耗料 · 不耗年</span>
+    </div>
+    ${alchStepsHtml(line, line === 'fu' ? 'stroke' : 'heat')}
+    <div class="alch-result bad alch-miss-card">
+      <div class="alch-res-seal">差</div>
+      <div class="alch-res-title">${title} · ${r.name}</div>
+      <div class="alch-res-sub">${h.name} · 成算 ${p.pct}% · 还没开炉</div>
+      ${art}
+      <div class="alch-res-msg">${detail}</div>
+      <div class="alch-near-sub">${line === 'fu' ? '手记住这一笔，再落一次——纸和朱砂都还在。' : '火候还在手里，再蓄一次——料一点没动。'}</div>
+    </div>
+    <div class="alch-res-acts">
+      <button class="btn gold" id="alch-retry-feel">${line === 'fu' ? '再落一笔' : '再蓄一次'}</button>
+      <button class="btn ghost" data-alch-back>换一张方子</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchFireView(line, info) {
+  const { r, h, p, q, years, cfg } = info;
+  const feel = line === 'fu' ? (ALCH.feel && ALCH.feel.stroke) : (ALCH.feel && ALCH.feel.heat);
+  const feelTxt = line === 'fu'
+    ? `一笔 · ${(feel && feel.grade) || '已落定'}`
+    : `火候 · ${(feel && feel.grade) || '已定住'}`;
+  return `<div class="alch-head-row">
+      <button class="btn ghost" data-alch-back>← 换一张方子</button>
+      <span class="alch-cap">开炉才结算</span>
+    </div>
+    ${alchStepsHtml(line, 'fire')}
+    <div class="alch-selected alch-stage-card alch-ready-card">
+      <div class="alch-sel-title">${iconHtml(alchIconOf(r.out), 28)}<b>${r.name}</b><span class="alch-tier">${h.name}</span><em>成算 ${p.pct}%</em></div>
+      <div class="alch-stage-line">${feelTxt} · 品质 → ${q} · 耗 ${years} 年</div>
+      <div class="alch-fire-ready${line === 'fu' ? ' fu' : ''}" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="alch-stage-line">点下去才掷成算：失败按「${alchFailLine(h)}」收代价。</div>
+      <button class="btn gold alch-stage-btn" id="alch-fire-btn">${line === 'fu' ? `${cfg.verb}成符` : '开炉'}</button>
+    </div>
+    <button class="btn ghost" data-close>收起（Esc）</button>`;
+}
+
+function alchFiringView(line, info) {
+  const { r, h, years } = info;
+  return `${alchStepsHtml(line, 'fire')}
+    <div class="alch-selected alch-stage-card alch-firing-card${line === 'fu' ? ' fu' : ''}">
+      <div class="alch-sel-title"><b>${line === 'fu' ? '落笔 · ' : '开炉 · '}${r.name}</b><span class="alch-tier">${h.name}</span><em>${years} 年</em></div>
+      <div class="alch-firing-art" aria-hidden="true"><i></i><i></i><i></i><b>${line === 'fu' ? '符' : '丹'}</b></div>
+      <div class="alch-stage-line">${line === 'fu' ? '笔锋落纸，朱砂顺着纹路走……' : '炉火转旺，炉盖轻轻响了一声……'}</div>
+    </div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
 
@@ -4361,6 +5440,7 @@ function alchResultView(line) {
   const res = ALCH.result;
   if (!res) return alchListView(line);
   const ok = res.success;
+  const near = !ok && res.nearMiss;
   const l = life.ensure(state);
   const lost = Object.entries(res.paid || {})
     .map(([id, n]) => {
@@ -4370,12 +5450,32 @@ function alchResultView(line) {
   const cfg = alchemy.RECIPE_LINES[res.line] || alchemy.RECIPE_LINES.dan;
   const gotItem = ok ? items.BY_ID[res.itemId] : null;
   const price = ok ? shop.sellPrice(res.itemId) : 0;
-  return `<div class="alch-result ${ok ? 'ok' : 'bad'}">
+  const feel = ALCH.feel || {};
+  const feelTxt = res.line === 'fu'
+    ? `笔意 · ${(feel.stroke && feel.stroke.grade) || '一笔落定'}`
+    : `火候 · ${(feel.heat && feel.heat.grade) || '火候定住'}`;
+  const rollPct = res.rollPct != null ? res.rollPct : null;
+  const nearHtml = !ok ? `<div class="alch-near${near ? ' close' : ''}">
+      <span class="alch-near-stamp">${near ? '差一点' : '未成'}</span>
+      <div class="alch-roll" aria-hidden="true">
+        <i class="alch-roll-track">
+          <b style="left:${Math.max(0, Math.min(100, res.chancePct))}%"></b>
+          <em style="left:${Math.max(0, Math.min(100, rollPct || 0))}%"></em>
+        </i>
+      </div>
+      <div class="alch-near-line"><span class="alch-near-feel">${feelTxt}</span> · <b>成算 ${res.chancePct}% · 这一手落在 ${rollPct != null ? rollPct : '—'}%</b>${res.marginPct != null ? ` · 差 ${res.marginPct} 分` : ''}</div>
+      <div class="alch-near-sub">${near
+        ? (res.line === 'fu' ? '符已成了大半，最后一笔没收住——手记住这一下，再来。' : '炉里已经起了丹香，再稳半息就成了。')
+        : (res.line === 'fu' ? '笔意还差一截；换张符方，或换一档火候再试。' : '火候还差一截；换一档火候，或再稳一稳手。')}</div>
+    </div>` : '';
+  return `<div class="alch-result ${ok ? 'ok' : 'bad'}${ok && res.quality ? ` q-${res.quality}` : ''}${near ? ' near' : ''}">
       <div class="alch-res-seal">${ok ? '成' : '败'}</div>
       <div class="alch-res-title">${ok ? `${cfg.verb}成了` : `${cfg.verb}没成`} · ${res.recipeName}</div>
-      <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}% · 耗 ${res.years} 年</div>
+      <div class="alch-res-sub">${res.heatName} · 成算 ${res.chancePct}%${rollPct != null ? ` · 落在 ${rollPct}%` : ''} · 耗 ${res.years} 年</div>
+      ${ok ? `<div class="alch-res-feel">${feelTxt}${res.marginPct != null ? ` · 稳 ${res.marginPct} 分` : ''}</div>` : ''}
       ${ok ? `<div class="alch-res-get">${iconHtml(alchIconOf(res.itemId), 32)}<b>${res.itemName}</b><span class="alch-q q-${res.quality}">${res.quality}</span><em>×${res.n}</em>${alchSwordMarks(res.itemId)}${res.extra ? '<i>火候多逼出一件</i>' : ''}</div>` : ''}
-      <div class="alch-res-msg">${res.msg}</div>
+      ${nearHtml}
+      <div class="alch-res-msg">${res.msg}${!ok && res.failText && res.failText !== res.msg ? `<br><span class="alch-res-failnote">${res.failText}</span>` : ''}</div>
       <div class="alch-res-lines">
         ${ok ? '' : `<span>材料：${lost || '—'}</span>`}
         ${ok && gotItem ? `<span>可用：${alchWhereText(gotItem.where || ['any'])} · 百宝阁收 ${price} 灵石</span>` : ''}
@@ -4394,7 +5494,17 @@ function alchResultView(line) {
 function alchPanelHtml(line, opts = {}) {
   const ln = line === 'fu' ? 'fu' : 'dan';
   const cfg = alchemy.RECIPE_LINES[ln];
-  const body = ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln));
+  const info = alchHeatInfo(ln);
+  const inFlow = info && ALCH.stage && ALCH.stage !== 'idle' && ALCH.stage !== 'result';
+  const body = inFlow
+    ? (ALCH.stage === 'feed' ? alchFeedView(ln, info)
+      : ALCH.stage === 'heat' ? alchHeatGameView(ln, info)
+      : ALCH.stage === 'stroke' ? alchStrokeView(ln, info)
+      : ALCH.stage === 'miss' ? alchMissView(ln, info)
+      : ALCH.stage === 'fire' ? alchFireView(ln, info)
+      : ALCH.stage === 'firing' ? alchFiringView(ln, info)
+      : alchListView(ln))
+    : (ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln)));
   return `<div class="alch-panel">
     ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
     <div class="panel-title">${opts.title || cfg.panel}<span>${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span></div>
@@ -4406,7 +5516,7 @@ function alchPanelHtml(line, opts = {}) {
 function panelAlchemy(arg) {
   const want = arg === 'fu' || arg === 'dan' ? arg
     : (arg && typeof arg === 'object' && (arg.tab === 'fu' || arg.tab === 'dan') ? arg.tab : null);
-  if (want) { ALCH.tab = want; ALCH.recipeId = null; ALCH.result = null; }
+  if (want) { ALCH.tab = want; alchResetFlow(); ALCH.recipeId = null; }
   const line = ALCH.tab === 'fu' ? 'fu' : 'dan';
   return alchPanelHtml(line);
 }
@@ -4421,7 +5531,274 @@ function panelFu() {
   return alchPanelHtml('fu', { title: '符山 · 制符台', note });
 }
 
+function alchStartFeedDrop() {
+  const info = alchHeatInfo();
+  if (!info || ALCH.stage !== 'feed') return;
+  const { r } = info;
+  const line = r.line;
+  const count = Math.max(1, Object.keys(r.need || {}).length);
+  alchBeat('feedStart');
+  sfx(line === 'fu' ? 'page' : 'click', true);
+  for (let i = 1; i < count; i++) alchLater(() => { if (ALCH.stage === 'feed') sfx('click', true); }, 150 * i);
+  const stageEl = panelRoot.querySelector('.alch-feed-stage');
+  const btn = document.getElementById('alch-feed-btn');
+  const tip = document.getElementById('alch-feed-tip');
+  if (stageEl) stageEl.classList.add('feeding');
+  if (btn) { btn.disabled = true; btn.textContent = line === 'fu' ? '铺纸中…' : '入炉中…'; }
+  if (tip) tip.textContent = line === 'fu' ? '纸铺开了，朱砂在砚里化开……' : '药落进炉心，炉底先亮了一点……';
+  const ms = alchReduceMotion() ? 120 : 380 + 190 * count;
+  alchLater(() => {
+    if (ALCH.stage !== 'feed') return;
+    if (ALCH.feel) ALCH.feel.feed = { count, ms };
+    alchBeat('feedDone');
+    ALCH.stage = line === 'fu' ? 'stroke' : 'heat';
+    alchBeat(ALCH.stage + 'Start');
+    sfx('open', true);
+    alchReopen(line);
+  }, ms);
+}
+
+function bindAlchHeatBar(bar) {
+  const marker = document.getElementById('alch-fire-marker');
+  const fill = document.getElementById('alch-fire-fill');
+  const tip = document.getElementById('alch-fire-tip');
+  const zl = ALCH_FEEL.zoneLeft;
+  const zw = ALCH_FEEL.zoneWidth;
+  let pos = 0;
+  let dir = 1;
+  let holding = false;
+  let raf = 0;
+  let lastT = 0;
+  const paint = () => {
+    if (marker) marker.style.left = pos + '%';
+    if (fill) fill.style.width = pos + '%';
+  };
+  const step = (t) => {
+    if (!holding) { raf = 0; return; }
+    if (!lastT) lastT = t;
+    const dt = Math.min(50, t - lastT);
+    lastT = t;
+    pos += (100 / (alchReduceMotion() ? 260 : 1050)) * dt * dir;
+    if (pos >= 100) { pos = 100; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    paint();
+    raf = requestAnimationFrame(step);
+    ALCH_FEEL.raf = raf;
+  };
+  const down = (e) => {
+    e.preventDefault?.();
+    if (ALCH.stage !== 'heat' || holding) return;
+    holding = true;
+    ALCH_FEEL.holding = true;
+    pos = 0;
+    dir = 1;
+    lastT = 0;
+    bar.classList.add('holding');
+    if (tip) tip.textContent = '火起来了……看准绿区，松手定火。';
+    paint();
+    sfx('click', true);
+    try { bar.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(step);
+    ALCH_FEEL.raf = raf;
+  };
+  const up = () => {
+    if (!holding) return;
+    holding = false;
+    ALCH_FEEL.holding = false;
+    bar.classList.remove('holding');
+    if (raf) { cancelAnimationFrame(raf); raf = 0; ALCH_FEEL.raf = 0; }
+    if (ALCH.stage !== 'heat' || !ALCH.feel) return;
+    const hit = pos >= zl && pos <= zl + zw;
+    const center = zl + zw / 2;
+    const acc = hit ? Math.max(0, 1 - Math.abs(pos - center) / (zw / 2)) : 0;
+    alchBeat('heatStop');
+    if (hit) {
+      const grade = acc >= 0.62 ? '正中' : '正好';
+      ALCH.feel.heat = { hit: true, pos: Math.round(pos), acc: Math.round(acc * 100) / 100, grade };
+      sfx('seal', true);
+      if (tip) tip.textContent = `火候定住 · ${grade}`;
+      bar.classList.add('hit');
+      ALCH_FEEL.cleanup?.();
+      ALCH_FEEL.cleanup = null;
+      alchLater(() => {
+        if (ALCH.stage !== 'heat') return;
+        ALCH.stage = 'fire';
+        alchBeat('fireReady');
+        alchReopen('dan');
+      }, alchReduceMotion() ? 80 : 220);
+    } else {
+      ALCH.feel.heat = { hit: false, pos: Math.round(pos), side: pos < zl ? '早' : '晚' };
+      sfx('bad', true);
+      ALCH.stage = 'miss';
+      alchBeat('heatMiss');
+      ALCH_FEEL.cleanup?.();
+      ALCH_FEEL.cleanup = null;
+      alchReopen('dan');
+    }
+  };
+  bar.addEventListener('pointerdown', down);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  ALCH_FEEL.cleanup = () => {
+    if (raf) cancelAnimationFrame(raf);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+}
+
+function bindAlchStroke(svg) {
+  const path = svg.querySelector('.alch-stroke-guide');
+  const ink = document.getElementById('alch-stroke-ink');
+  const dot = document.getElementById('alch-stroke-dot');
+  const tip = document.getElementById('alch-stroke-tip');
+  if (!path) return;
+  const len = path.getTotalLength ? path.getTotalLength() : 1000;
+  if (ink) {
+    ink.style.strokeDasharray = `${len}`;
+    ink.style.strokeDashoffset = `${len}`;
+  }
+  const N = 100;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    try { pts.push(path.getPointAtLength(len * i / N)); } catch { pts.push({ x: 42, y: 150 }); }
+  }
+  let idx = 0;
+  let tracing = false;
+  let maxOff = 0;
+  let sumOff = 0;
+  let offN = 0;
+  const toSvg = (e) => {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * 420,
+      y: ((e.clientY - rect.top) / rect.height) * 220,
+    };
+  };
+  const paint = () => {
+    const p = pts[idx];
+    if (ink) ink.style.strokeDashoffset = `${len * (1 - idx / N)}`;
+    if (dot && p) { dot.setAttribute('cx', String(Math.round(p.x * 10) / 10)); dot.setAttribute('cy', String(Math.round(p.y * 10) / 10)); }
+    if (tip) tip.textContent = `一笔 · ${Math.round((idx / N) * 100)}%`;
+  };
+  const cleanup = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    ALCH_FEEL.cleanup = null;
+  };
+  const finish = (why) => {
+    if (!tracing) return;
+    tracing = false;
+    ALCH_FEEL.dragging = false;
+    svg.classList.remove('tracing');
+    cleanup();
+    if (!ALCH.feel) return;
+    const pct = Math.round((idx / N) * 100);
+    if (!why && idx >= N - 3) {
+      const avg = offN ? sumOff / offN : 40;
+      const grade = avg <= 9 ? '一笔贯通' : avg <= 20 ? '笔意圆融' : '笔锋略滞';
+      ALCH.feel.stroke = { hit: true, pct: 100, avg: Math.round(avg * 10) / 10, maxOff: Math.round(maxOff * 10) / 10, grade };
+      alchBeat('strokeDone');
+      sfx('seal', true);
+      if (tip) tip.textContent = `一笔收住 · ${grade}`;
+      alchLater(() => {
+        if (ALCH.stage !== 'stroke') return;
+        ALCH.stage = 'fire';
+        alchBeat('fireReady');
+        alchReopen('fu');
+      }, alchReduceMotion() ? 80 : 180);
+      return;
+    }
+    ALCH.feel.stroke = { hit: false, pct, side: why || 'short', avg: Math.round((offN ? sumOff / offN : 40) * 10) / 10 };
+    alchBeat('strokeMiss');
+    sfx('bad', true);
+    ALCH.stage = 'miss';
+    alchReopen('fu');
+  };
+  const move = (e) => {
+    if (!tracing) return;
+    const p = toSvg(e);
+    let best = idx;
+    let bestD = Infinity;
+    for (let i = Math.max(0, idx - 3); i <= N; i++) {
+      const q = pts[i];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    maxOff = Math.max(maxOff, bestD);
+    sumOff += bestD;
+    offN += 1;
+    if (bestD > 66) return finish('off');
+    if (best > idx && best - idx <= 26) {
+      idx = best;
+      paint();
+      if (idx >= N - 3) return finish();
+    }
+  };
+  const up = () => finish('short');
+  const down = (e) => {
+    e.preventDefault?.();
+    if (ALCH.stage !== 'stroke' || tracing) return;
+    const p = toSvg(e);
+    const d0 = Math.hypot(p.x - pts[0].x, p.y - pts[0].y);
+    if (d0 > 56) {
+      if (tip) tip.textContent = '笔要从朱砂线的起点落下。';
+      return;
+    }
+    tracing = true;
+    ALCH_FEEL.dragging = true;
+    idx = 0;
+    maxOff = 0;
+    sumOff = 0;
+    offN = 0;
+    svg.classList.add('tracing');
+    paint();
+    sfx('fu_start', true);
+    alchBeat('strokeStart');
+    try { svg.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
+  };
+  svg.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  ALCH_FEEL.cleanup = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+}
+
+function alchCommit() {
+  const info = alchHeatInfo();
+  if (!info || ALCH.stage !== 'fire') return;
+  const { r } = info;
+  const line = r.line;
+  const gate = alchemy.canCraft(state, r.id, ALCH.heatId);
+  if (!gate.ok) { toast(gate.why || '开不了炉。'); alchResetFlow(); alchReopen(line); return; }
+  ALCH.stage = 'firing';
+  alchBeat('fireStart');
+  const res = alchemy.craft(state, r.id, ALCH.heatId);
+  if (!res.ok) { toast(res.why || '开不了炉。'); alchResetFlow(); alchReopen(line); return; }
+  ALCH.result = res;
+  if (res.success) gain('alchemy', 22, true);
+  save();
+  syncHud();
+  if (life.isDead(state)) { showDeath(); return; }
+  // W7-C3：成丹 / 炸炉只响一条（结果音），不再叠开炉起手音。
+  alchReopen(line);
+  alchLater(() => {
+    if (ALCH.stage !== 'firing') return;
+    sfx(res.success ? 'alchemy_done' : 'alchemy_boom', true);
+    alchBeat('result');
+    ALCH.stage = 'result';
+    if (panelRoot.classList.contains('open') && (panelRoot.dataset.pid === 'alchemy' || panelRoot.dataset.pid === 'fu')) alchReopen(line);
+  }, alchReduceMotion() ? 160 : 620);
+}
+
 function bindAlchemy() {
+  alchCancelFeel();
   const pid = panelRoot.dataset.pid === 'fu' ? 'fu' : 'alchemy';
   const reopen = () => openPanel(pid);
   panelRoot.querySelectorAll('[data-g12-old-craft]').forEach((b) => {
@@ -4453,28 +5830,29 @@ function bindAlchemy() {
     b.addEventListener('click', () => {
       const want = b.dataset.alchTab === 'fu' ? 'fu' : 'dan';
       ALCH.tab = want;
+      alchResetFlow();
       ALCH.recipeId = null;
-      ALCH.result = null;
       if (pid === 'fu' && want === 'dan') { openPanel('alchemy', 'dan'); return; }
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-pick]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       ALCH.recipeId = b.dataset.alchPick;
-      ALCH.result = null;
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-back]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       ALCH.recipeId = null;
-      ALCH.result = null;
       reopen();
     });
   });
   panelRoot.querySelectorAll('[data-alch-gather]').forEach((b) => {
     b.addEventListener('click', () => {
+      alchResetFlow();
       const r = alchemy.gather(state, b.dataset.alchGather);
       save();
       syncHud();
@@ -4486,27 +5864,43 @@ function bindAlchemy() {
   panelRoot.querySelectorAll('[data-alch-craft]').forEach((b) => {
     b.addEventListener('click', () => {
       const recipe = alchemy.RECIPE_BY_ID[ALCH.recipeId] || {};
+      const heatId = b.dataset.alchCraft;
+      const gate = alchemy.canCraft(state, ALCH.recipeId, heatId);
+      if (!gate.ok) return toast(gate.why || '开不了炉。');
       const line = recipe.line || (ALCH.tab === 'fu' ? 'fu' : 'dan');
-      const r = alchemy.craft(state, ALCH.recipeId, b.dataset.alchCraft);
-      if (!r.ok) return toast(r.why || '开不了炉。');
-      sfx(line === 'fu' ? 'fu_start' : 'alchemy_start', true);
-      if (r.success) {
-        gain('alchemy', 22);
-        setTimeout(() => sfx(line === 'fu' ? 'fu_done' : 'alchemy_done', true), line === 'fu' ? 260 : 320);
-      } else {
-        setTimeout(() => sfx('alchemy_boom', true), line === 'fu' ? 240 : 300);
-      }
-      ALCH.result = r;
-      save();
-      syncHud();
-      if (life.isDead(state)) return showDeath();
-      reopen();
+      alchResetFlow();
+      ALCH.heatId = heatId;
+      ALCH.stage = 'feed';
+      ALCH.feel = { line, heatId, t0: performance.now(), beats: { pick: 0 }, feed: null, heat: null, stroke: null };
+      alchReopen(line);
     });
   });
+  const feedBtn = document.getElementById('alch-feed-btn');
+  if (feedBtn) feedBtn.addEventListener('click', () => alchStartFeedDrop());
+  const firebar = document.getElementById('alch-firebar');
+  if (firebar) bindAlchHeatBar(firebar);
+  const strokeSvg = document.getElementById('alch-stroke-svg');
+  if (strokeSvg) bindAlchStroke(strokeSvg);
+  const fireBtn = document.getElementById('alch-fire-btn');
+  if (fireBtn) fireBtn.addEventListener('click', () => alchCommit());
+  const retryFeel = document.getElementById('alch-retry-feel');
+  if (retryFeel) {
+    retryFeel.addEventListener('click', () => {
+      if (!ALCH.feel) return;
+      const info = alchHeatInfo();
+      if (!info) return;
+      const line = info.r.line;
+      alchCancelFeel();
+      if (line === 'fu') ALCH.feel.stroke = null; else ALCH.feel.heat = null;
+      ALCH.stage = line === 'fu' ? 'stroke' : 'heat';
+      alchBeat(ALCH.stage + 'Start');
+      alchReopen(line);
+    });
+  }
   const again = document.getElementById('alch-again');
   if (again) {
     again.addEventListener('click', () => {
-      ALCH.result = null;
+      alchResetFlow();
       ALCH.recipeId = null;
       reopen();
     });
@@ -4514,7 +5908,7 @@ function bindAlchemy() {
   const toBag = document.getElementById('alch-to-bag');
   if (toBag) {
     toBag.addEventListener('click', () => {
-      ALCH.result = null;
+      alchResetFlow();
       ALCH.recipeId = null;
       openPanel('bio', 'bag');
     });
@@ -4594,7 +5988,7 @@ function panelSword() {
     <div class="panel-text" style="opacity:.62">${rankLine}</div>
     ${cards}
     ${picked ? '<button class="btn gold" id="sword-duel">剑冢试剑 · 斗法（一年）</button>' : ''}
-    ${picked ? '<div class="panel-text" style="opacity:.46;font-size:12px">试剑会用卡牌斗法打一场：攻 / 守 / 借势 / 用符 / 服丹 / 退。胜了涨剑意，输了落伤。</div>' : ''}
+    ${picked ? '<div class="panel-text" style="opacity:.46;font-size:12px">试剑会用斗法 2.0 打三回合：每回合在攻 / 守 / 术里二选一，看敌方意图拆招。胜了涨剑意，输了落伤。</div>' : ''}
     <button class="btn ghost" id="sword-mat">在剑冢石缝里翻找（一年）</button>
     ${darkOpen() ? '<button class="btn ghost" id="sword-dark">在碑下刨些不该刨的（一年）</button>' : ''}
     <button class="btn ghost" data-close>收起（Esc）</button>`;
@@ -4628,7 +6022,7 @@ function bindSword() {
     });
   });
   // 论剑：一场一年。赢了涨剑意与名声，输了落一处旧伤。
-  // G-02：走新卡牌斗法（攻/守/借势/用符/服丹/退），对手轮换剑冢剑灵 / 同门 / 守碑人。
+  // G-02 / W7-D1：走斗法 2.0（三回合、每回合攻/守/术二选一），对手轮换剑冢剑灵 / 同门 / 守碑人。
   const duelBtn = document.getElementById('sword-duel');
   if (duelBtn) {
     duelBtn.addEventListener('click', async () => {
@@ -5015,7 +6409,7 @@ function openBackhill(fromScene = false) {
   // 纯代码 3D「后山秘境」（五景）+ 观景录：和舆图、命簿同一份存档。旧的 backhill.html 已不在线上。
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
   if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
-  location.href = './shijing.html?from=scenes';
+  transitionTo('./shijing.html?from=scenes', 'backhill');
 }
 
 /* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
@@ -5031,7 +6425,7 @@ function openYujian(from = 'scenes') {
     try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
     return;
   }
-  location.href = href;
+  transitionTo(href, 'yujian');
 }
 
 /* J-01 · 云游落地归来：读 lingxu.yujian.v1 的待领记录，按新见闻折成奖励，
@@ -5044,9 +6438,11 @@ function tryClaimYujianReturn() {
   let gotLingshi = 0;
   let gotMerit = 0;
   let gotWu = 0;
-  const labels = claim.fresh.map((id) => YUJIAN_LABELS[id] || id);
-  if (claim.fresh.length) {
-    if (claim.lingshi) gotLingshi = life.addLingshi(state, claim.lingshi);
+  const duelFresh = Array.isArray(claim.duelFresh) ? claim.duelFresh : [];
+  const labels = [...claim.fresh, ...duelFresh].map((id) => YUJIAN_LABELS[id] || id);
+  const totalLingshi = (claim.lingshi || 0) + (claim.duelLingshi || 0);
+  if (claim.fresh.length || duelFresh.length) {
+    if (totalLingshi) gotLingshi = life.addLingshi(state, totalLingshi);
     if (claim.merit) gotMerit = life.gainMerit(state, claim.merit);
     if (claim.wu) {
       l.wu = (Number(l.wu) || 0) + claim.wu;
@@ -5056,10 +6452,11 @@ function tryClaimYujianReturn() {
     if (gotLingshi) bits.push(`灵石 +${gotLingshi}`);
     if (gotMerit) bits.push(`道行 +${gotMerit}`);
     if (gotWu) bits.push(`悟 +${gotWu}`);
+    const source = duelFresh.length && claim.fresh.length ? '见闻与斗法见闻' : duelFresh.length ? '斗法见闻' : '见闻';
     life.log(
       state,
       'deed',
-      `第 ${l.year} 年，你御剑云游归来，带回见闻「${labels.join('、')}」（${claim.seenCount}/6）${bits.length ? `，${bits.join('、')}` : ''}。`,
+      `第 ${l.year} 年，你御剑云游归来，带回${source}「${labels.join('、')}」（${claim.seenCount}/6）${bits.length ? `，${bits.join('、')}` : ''}。`,
     );
   }
   const next = commitYujianClaim(yj, claim);
@@ -5311,7 +6708,7 @@ function bindRealm() {
   if (shijingBtn) {
     shijingBtn.addEventListener('click', () => {
       save();
-      location.href = './shijing.html?from=realm';
+      transitionTo('./shijing.html?from=realm', 'backhill');
     });
   }
   // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
@@ -6065,9 +7462,10 @@ function npcSlot(role, tags = []) {
     }
   }
   if (!npc) return '<div class="npc-col"></div>';
+  const npcArt = portraitUrl(npc.file, 256, npc.pid || npc.id || '');
   return `<div class="npc-col">
-      <img class="npc-art${portraitIsH04r(npc.file) ? ' h04r' : ''}"${portraitAttrs(npc.file, 'panel', '(max-width: 640px) 92vw, 320px')} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
-           onerror="__lxPortraitFail(this)">
+      ${npcArt ? `<img class="npc-art${portraitIsH04r(npc.file, npc.pid || npc.id || '') ? ' h04r' : ''}"${portraitAttrs(npc.file, 'panel', '(max-width: 640px) 92vw, 320px', npc.pid || npc.id || '')} alt="${attrEsc(npc.name)}" data-keep-placeholder="1"
+           onerror="__lxPortraitFail(this)">` : ''}
       <div class="npc-name">${npc.name}</div>
     </div>`;
 }
@@ -6249,13 +7647,14 @@ function panelBio(tab) {
     const skillRows = craft.PATH_KEYS.map((p) => {
       const prog = craft.pathProgress(state, p);
       const nm = craft.PATH_NAMES[p] || { name: p };
+      const skillIco = w7SkillIcon(p, 18);
       const learned = craft.hasPath(state, p);
       const teacher = craft.teacherOf(state, p);
       const nRecipes = learned ? craft.recipesFor(state, p).length : 0;
       const isNew = p === 'dan' || p === 'fu';
       if (isNew) {
         return `<div class="craft-row">
-          <div><b>${nm.name}<i class="g12-tag new">新法</i></b>
+          <div><b>${skillIco}${nm.name}<i class="g12-tag new">新法</i></b>
             ${learned
               ? `<em>旧法师承 · ${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''} · 新法成算 +4%</em>`
               : '<em style="opacity:.45">旧法未入门 · 新法不靠师承，随时可开</em>'}
@@ -6267,7 +7666,7 @@ function panelBio(tab) {
         </div>`;
       }
       return `<div class="craft-row">
-        <div><b>${nm.name}<i class="g12-tag old">师承</i></b>${learned
+        <div><b>${skillIco}${nm.name}<i class="g12-tag old">师承</i></b>${learned
           ? `<em>${craft.TIER_NAME[prog.tier]} · 动过 ${prog.tries} 次手${prog.failed ? ` · 坏 ${prog.failed} 次` : ''}</em>`
           : '<em style="opacity:.45">未入门</em>'}
           <span>${learned ? `会 ${nRecipes} 张方子${teacher ? ` · ${teacher.name}` : ''}` : nm.how || '还没有人教过你。'}</span></div>
@@ -6304,7 +7703,7 @@ function panelBio(tab) {
       ${legacyHtml}
       <div class="bio-sec">神功（${arts.owned(state).length}/${arts.ARTS.length}）</div>
       ${arts.owned(state).length
-        ? arts.owned(state).map((a) => `<div class="chron-row"><span class="cy">第${a.year}年</span><span class="ct">《${a.name}》<em style="font-style:normal;opacity:.55"> · ${a.effText}</em></span></div>`).join('')
+        ? arts.owned(state).map((a) => `<div class="chron-row"><span class="cy">第${a.year}年</span><span class="ct">${w7Icon('res-scroll', 14)}《${a.name}》<em style="font-style:normal;opacity:.55"> · ${a.effText}</em></span></div>`).join('')
         : '<div class="chron-row" style="opacity:.4"><span class="ct">还没有。残破卷轴上写着「有缘者得，无缘者偿」。</span></div>'}
       <div class="bio-sec">${craft.ADV_NAME}（${adv.length}）</div>
       ${advHtml}
@@ -6376,8 +7775,8 @@ function panelBio(tab) {
           else if ((pp.active || []).length) badges.push(`<i class="pb-badge task">事${pp.active.length}</i>`);
           if (pp.inParty) badges.push('<i class="pb-badge party">同行</i>');
           if (pp.gone) badges.push('<i class="pb-badge gray">走</i>');
-          const face = pp.art
-            ? `<img${portraitIsH04r(pp.art) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px')} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
+          const face = pp.art && portraitUrl(pp.art, 256, pp.id)
+            ? `<img${portraitIsH04r(pp.art, pp.id) ? ' class="h04r"' : ''}${portraitAttrs(pp.art, 'thumb', '34px', pp.id)} alt="" data-name="${attrEsc(pp.name)}" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.textContent='${pp.name.slice(0, 1)}';}">`
             : pp.name.slice(0, 1);
           const titleNow = pp.gone ? '已不在山上' : (pp.title || pp.role || '');
           return `<button class="bio-person${pp.gone ? ' gone' : ''}" type="button" data-bio-person="${pp.id}">
@@ -6427,7 +7826,7 @@ function panelBio(tab) {
   if (fateNowCard) {
     pathRows.push([
       '命格',
-      `<span style="color:#e8c98a">${fateNowCard.glyph} · ${fateNowCard.name}</span>　<span style="opacity:.7">${fateNowCard.good.title} / ${fateNowCard.bad.title}</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>翻命格</button>`,
+      `<span style="color:#e8c98a">${w7FateIcon(fateNowCard.id, 14)} ${fateNowCard.name}</span>　<span style="opacity:.7">${fateNowCard.good.title} / ${fateNowCard.bad.title}</span> <button class="btn ghost bp-fate-btn" type="button" data-open-fate>翻命格</button>`,
     ]);
   } else {
     pathRows.push([
@@ -6494,12 +7893,12 @@ function panelBio(tab) {
   const pathHtml = pathRows.map(([k, v]) => `<div class="bpath-row"><span class="bp-k">${k}</span><span class="bp-v">${v}</span></div>`).join('');
   return `<div class="panel-title">人物<span>这一世现在的样子，和身上带着的东西</span></div>${tabs}
     <div class="bio-hero">
-      <div class="bh-avatar"><img${heroFaceHasH04r() ? ' class="h04r"' : ''} src="${heroFaceUrl()}"${heroFaceHasH04r() ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" loading="lazy" decoding="async" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
+      <div class="bh-avatar"><img${heroFaceHasH04r(heroExpr) ? ' class="h04r"' : ''} src="${heroFaceUrl(heroExpr)}"${heroFaceHasH04r(heroExpr) ? ` data-fb="./assets/hero/hero_face.png"` : ''} alt="" loading="lazy" decoding="async" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.onerror=null;this.parentNode.style.display='grid';this.parentNode.style.placeItems='center';this.parentNode.style.color='rgba(232,201,138,.5)';this.parentNode.textContent='${(l.name || '无名').slice(0, 1)}';}"></div>
       <div class="bh-main">
         <div class="bh-top">
           <div class="bh-id">
             <div class="bh-name">${l.name || '无名'}</div>
-            <div class="bh-sub">${r.name} · 道行 ${daoNow}${nxtRank ? ` / ${nxtRank.at}` : ''} · 战力 ${powerOf(state)}${l.trial ? `（试炼 +${l.trial}）` : ''}</div>
+            <div class="bh-sub">${w7RealmIcon(r.name, 14)} ${r.name} · 道行 ${daoNow}${nxtRank ? ` / ${nxtRank.at}` : ''} · 战力 ${powerOf(state)}${l.trial ? `（试炼 +${l.trial}）` : ''}</div>
           </div>
           <button class="bh-bag" type="button" data-tab="bag">储物袋 →</button>
         </div>
@@ -6508,6 +7907,7 @@ function panelBio(tab) {
           <div class="bh-bar"><span>寿元</span><i><b style="width:${Math.min(100, (life.yearsLeft(state) / l.span) * 100).toFixed(1)}%;background:linear-gradient(90deg,#c9a86a55,#c9a86a)"></b></i><em>${life.yearsLeft(state)}/${l.span}</em></div>
         </div>
         <div class="bh-line">${life.bioLine(state)}</div>
+        ${w7b3HeroExprBar()}
         <div class="bh-tags">
           <span>${l.gender === 'f' ? '女' : l.gender === 'm' ? '男' : '未定'} · ${l.year} 岁</span>
           <span>${rootTag}</span>
@@ -6528,7 +7928,7 @@ function panelBio(tab) {
       <div class="bs"><b>伤</b><em>${wounds.length + (dungeonInjury ? 1 : 0)} 处</em><span>剑狱 ${l.dungeon.runs || 0} 趟 · 最深 ${l.dungeon.deepest || 0} 层</span></div>
     </div>
     <div class="bio-res">
-      ${resChips.map(([k, v, tip]) => `<span class="br-chip${v ? '' : ' zero'}" title="${tip}"><em>${k}</em><b>${v}</b></span>`).join('')}
+      ${resChips.map(([k, v, tip]) => `<span class="br-chip${v ? '' : ' zero'}" title="${tip}">${w7ResourceIcon(k, 13)}<em>${k}</em><b>${v}</b></span>`).join('')}
     </div>
     ${heartQRecap(state) ? `<div class="bio-sec">心魔三问</div>${heartQRecap(state)}` : ''}
     <div class="bio-sec">命途</div>
@@ -6618,6 +8018,22 @@ function spiritCardMini() {
 
 function bindBio(tab) {
   const l = life.ensure(state);
+  panelRoot.querySelectorAll('[data-hero-expr]').forEach((b) =>
+    b.addEventListener('click', () => {
+      heroExpr = W7B3_PORTRAITS.heroExpr[b.dataset.heroExpr] ? b.dataset.heroExpr : 'jing';
+      const im = panelRoot.querySelector('.bh-avatar img');
+      if (im) {
+        im.removeAttribute('srcset');
+        im.src = heroFaceUrl(heroExpr);
+        im.dataset.fb = './assets/hero/hero_face.png';
+      }
+      panelRoot.querySelectorAll('[data-hero-expr]').forEach((x) => {
+        const on = x.dataset.heroExpr === heroExpr;
+        x.style.background = on ? 'rgba(232,201,138,.18)' : 'transparent';
+        x.style.color = on ? '#f5e7c6' : 'rgba(232,201,138,.72)';
+      });
+    })
+  );
   panelRoot.querySelectorAll('[data-tab]').forEach((b) =>
     b.addEventListener('click', () => openPanel('bio', b.dataset.tab))
   );
@@ -7322,13 +8738,26 @@ function chipHtml(s) {
   return String(s).startsWith('剑意') ? `${iconHtml('sword', 14)}${s}` : s;
 }
 
-/* CG 横幅：assets/cg/<name>.jpg。只在主线/渡劫/结局这些重情绪处挂。
-   图没生成时 onerror 自摘——绝不会破图，也绝不会导致白屏或横向滚动。 */
+/* CG 横幅：assets/cg/<name>.webp（W7-B2 高光事件插画）。只在主线/渡劫/结局/高光事件挂。
+   W7-K1：双份格式只留 WebP；缺图/加载失败时露出统一墨迹纹样底，不留白、不破版、不横向滚动。
+   W7-CLEAN：实际落盘的剧情 CG 只有 W7-B2 的 w7-e1..w7-e30；主线 s01_* / 章节 ch* /
+   E5 建议键 w7-e5-* 没有文件，直接走墨迹兜底（不再发 404 请求），CG 字段与图鉴条目保留。 */
+const CG_SHIPPED = new Set(Array.from({ length: 30 }, (_, i) => `w7-e${i + 1}`));
+const CG_INK_BG = 'background:radial-gradient(60% 80% at 22% 55%,rgba(79,127,120,.30),transparent 70%),radial-gradient(55% 75% at 72% 42%,rgba(232,201,138,.15),transparent 68%),radial-gradient(45% 65% at 50% 85%,rgba(178,59,50,.12),transparent 70%),linear-gradient(160deg,#0b1114,#05070c)';
 function cgBanner(name, h = 200) {
   if (!name) return '';
-  return `<img class="ev-cg" src="./assets/cg/${name}.jpg?v=${ASSET_VER}" alt="" loading="lazy"
-    style="display:block;width:calc(100% + 68px);height:${h}px;object-fit:cover;margin:-34px -34px 16px;border-radius:3px 3px 0 0"
-    onerror="this.remove()">`;
+  const base = String(name).trim().replace(/^.*\//, '').replace(/\.(jpe?g|webp)$/i, '');
+  if (!base) return '';
+  const ink = CG_INK_BG;
+  if (!CG_SHIPPED.has(base)) {
+    return `<div class="ev-cg-wrap ev-cg-fallback" data-cg-fallback="${attrEsc(base)}" aria-hidden="true" style="position:relative;width:calc(100% + 68px);height:${h}px;margin:-34px -34px 16px;border-radius:3px 3px 0 0;overflow:hidden;${ink}"></div>`;
+  }
+  return `<div class="ev-cg-wrap" style="position:relative;width:calc(100% + 68px);height:${h}px;margin:-34px -34px 16px;border-radius:3px 3px 0 0;overflow:hidden;${ink}">
+    <picture style="display:block;width:100%;height:100%">
+      <img class="ev-cg" src="./assets/cg/${base}.webp?v=${ASSET_VER}" alt="" loading="lazy" decoding="async"
+        style="display:block;width:100%;height:100%;object-fit:cover" onerror="this.closest('picture').style.display='none'">
+    </picture>
+  </div>`;
 }
 
 /* 场景头图：同一张地图、同一套图。卡上写了 scene 就用它，
@@ -7450,24 +8879,27 @@ function showEventCard(card, done, onCancel) {
     lNow.flags.hintTime = 1;
     save();
   }
-  // CG 横幅：主线十四幕按 id 自动派生文件名（s01_gate → assets/cg/s01_gate.jpg），
-  // 其余卡若写了 cg 字段也挂；没图自动消失。
-  const cgName = card.cg || (card.id && /^s\d{2}_/.test(card.id) ? card.id : null);
+  // CG 横幅：主线十四幕按 id 自动派生文件名（s01_gate → assets/cg/s01_gate.webp），
+  // 其余卡若写了 cg 或 img 字段（W7-E1/B2）也挂；缺图用统一墨迹纹样兜底。
+  const cgName = card.cg || card.img || (card.id && /^s\d{2}_/.test(card.id) ? card.id : null);
   // 这张 CG 被看到了——记进图鉴，命簿里能回看（不剧透未经历的）
   if (cgName) (lNow.cgSeen || (lNow.cgSeen = {}))[cgName] = 1;
   // 图库里的立绘：卡上写了 art 才出人像，没写的还是纯文字。
   // 缺图不再整块删掉留一片白：先垫「立绘暂缺」的墨色占位，图到了再淡入。
   const shot = card.art
     ? (() => {
-        preloadArt(card.art);
+        const artHint = card.who || card.pid || card.id || '';
+        preloadArt(card.art, artHint);
         const initial = String(card.who || card.title || '？').trim().slice(0, 1);
+        const hasW7 = !!w7b3Key(card.art, artHint);
+        const hasArt = !!portraitUrl(card.art, 256, artHint);
         return `<div style="float:right;width:128px;margin:2px 0 10px 14px;text-align:center">
         <div style="position:relative;width:128px;height:172px;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,rgba(232,201,138,.16),rgba(8,12,20,.92));border:1px solid rgba(232,201,138,.24);box-shadow:0 6px 18px rgba(0,0,0,.5)">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(232,201,138,.55)">
+          ${hasW7 ? '' : `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(232,201,138,.55)">
             <b style="font-family:var(--serif);font-size:36px;font-weight:400;opacity:.8">${initial}</b>
             <em style="font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.7">立绘暂缺</em>
-          </div>
-          <img${portraitIsH04r(card.art) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px')} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">
+          </div>`}
+          ${hasArt ? `<img${portraitIsH04r(card.art, artHint) ? ' class="h04r"' : ''}${portraitAttrs(card.art, 'card', '128px', artHint)} alt="" onload="this.style.opacity=1" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="position:relative;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transition:opacity .18s">` : ''}
         </div>
         ${card.who ? `<div style="font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.18em">${card.who}</div>` : ''}
       </div>`;
@@ -7529,11 +8961,23 @@ function showEventCard(card, done, onCancel) {
   panelRoot.classList.add('open');
   syncHourGuide();
   markScrollable(panelRoot.querySelector('.ev-body'));
-  // 普通奇遇翻一页纸；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
-  sfx(card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
+  // 普通奇遇翻一页纸；回响卡用远钟；换章 / 必见的大卡先落一枚印。两种分量，两种动静。
+  sfx(card.echoYear ? 'echo' : card.ledger ? 'thread' : card.sig || card.chapterIntro ? 'seal' : 'card_in');
+  // W7-A5 事件卡出现：0.62s 水墨 + 题字（换章/债至/命数/事至），任意键立即跳过且不挡键。
+  if (!card.debug) {
+    inkTransition(
+      'cardIn',
+      card.chapterIntro
+        ? { title: '换章', line: '翻过这一页，山门又老了一年。' }
+        : card.ledger
+        ? { title: '债至', line: '躲得过今年，躲不过它的日子。' }
+        : card.sig
+        ? { title: '命数', line: '有些事不是巧合。' }
+        : {}
+    );
+  }
   panelRoot.querySelectorAll('[data-ev]').forEach((b) => {
     b.addEventListener('click', async () => {
-      sfx('card_pick', true);
       if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
       cardCancel = null;
       if (card.id) writeSession({ card: '' });
@@ -7630,6 +9074,7 @@ function showEventCard(card, done, onCancel) {
         };
         if (cardEl) {
           cardEl.classList.add('lx-card-out');
+          if (!card.debug) inkTransition('cardOut'); // W7-A5 事件卡收合：与退场同帧
           setTimeout(finish, 470);
         } else finish();
       };
@@ -7996,7 +9441,7 @@ function endingCastBlock(st) {
   let cast = [];
   try {
     cast = life.personList(st)
-      .filter((p) => p && p.seen && p.art && portraitIsH04r(p.art))
+      .filter((p) => p && p.seen && p.art && portraitIsH04r(p.art, p.id))
       .sort((a, b) => (b.favor || 0) - (a.favor || 0))
       .slice(0, 3);
   } catch { cast = []; }
@@ -8004,7 +9449,7 @@ function endingCastBlock(st) {
   return `<div class="end-cast">
     <div class="end-cast-label">见过的人</div>
     <div class="end-cast-row">${cast
-      .map((p) => `<figure class="end-cast-item"><img class="h04r"${portraitAttrs(p.art, 'list', '72px')} alt="${attrEsc(p.name)}" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)"><figcaption>${attrEsc(p.name)}</figcaption></figure>`)
+      .map((p) => `<figure class="end-cast-item"><img class="h04r"${portraitAttrs(p.art, 'list', '72px', p.id)} alt="${attrEsc(p.name)}" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)"><figcaption>${attrEsc(p.name)}</figcaption></figure>`)
       .join('')}</div>
   </div>`;
 }
@@ -8028,7 +9473,8 @@ function showDeparture() {
     <div class="end-sec" style="--d:0s">
     <div class="ev-body lx-card-body">${e.lines[0]}</div>
     ${e.lines.slice(1).map((x) => `<div class="panel-text" style="opacity:.72;margin-top:10px">${x}</div>`).join('')}</div>
-    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e)}</div>
+    <div class="end-sec" style="--d:.05s">${endingChapterHtml(state, e)}</div>
+    <div class="end-sec" style="--d:.06s">${endingTaleHtml(e, false, true)}</div>
     <div class="end-sec" style="--d:.1s"><div class="bio-line">${life.bioLine(state)}</div></div>
     ${endingCastBlock(state)}
     ${
@@ -8060,15 +9506,24 @@ function showDeparture() {
     <div class="panel-text" style="opacity:.5">门关上了。山还在那里，你不在了。</div></div>
     ${codexLifeBlock(state, '.62s')}
     <div class="end-sec" style="--d:.66s">
+      <button class="btn ghost" id="share-card">生成分享卡</button>
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx('ending_ascend', true); // 门后·出：飞升动机
-  document.getElementById('save-chronicle')?.addEventListener('click', () => {
-    sfx('page', true);
+  sfx('ending_bell', true); // 门后·出：结局钟
+  inkTransition('death', { title: '出', line: '门关上了。山还在那里，你不在了。' }); // W7-A5 大限/离山墨幕
+  const openEndShare = () => {
+    const model = buildShareCardModel(state);
+    openShareCardDialog(model, { notify: toast });
+  };
+  document.getElementById('share-card')?.addEventListener('click', openEndShare);
+  document.getElementById('share-card-chapter')?.addEventListener('click', openEndShare);
+  document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx('brush_write', true);
     downloadChronicle();
   });
   document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
@@ -8254,7 +9709,8 @@ function showDeath() {
       heir || ending
         ? `<div class="end-sec" style="--d:.03s"><div class="panel-title" style="font-size:19px;letter-spacing:.3em;margin:10px 0 6px">${heir ? '传' : ending.title}</div>
             <div class="end-lines">${(heir || ending).lines.map((x) => `<p>${x}</p>`).join('')}</div>
-            ${endingTaleHtml(heir || ending)}</div>`
+            ${endingChapterHtml(state, heir || ending)}
+            ${endingTaleHtml(heir || ending, false, true)}</div>`
         : ''
     }
     ${!ending && (life.actOf(state).n < 4 || !l.story.seen.s13_truth)
@@ -8327,15 +9783,30 @@ function showDeath() {
     })()}</div>
     ${codexLifeBlock(state, '.78s')}
     <div class="end-sec" style="--d:.86s">
+      <button class="btn ghost" id="share-card">生成分享卡</button>
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
   </div>`;
   panelRoot.classList.add('open');
   bgm.playEnding();
-  sfx(!ending ? 'ending_pass' : ending.key === 'thunder' || ending.key === 'demon' ? 'ending_fall' : 'ending_ascend', true);
-  document.getElementById('save-chronicle')?.addEventListener('click', () => {
-    sfx('page', true);
+  sfx('ending_bell', true);
+  // W7-A5 大限：题字用这一世的落款（终/传/飞升/归隐…），题句取四族结局句
+  inkTransition('death', {
+    title: seal,
+    line: heir ? '有人接着活。' : (INK_DEATH_LINE[deathCgFam] || '这一世，到这里。'),
+  });
+  const openDeathShare = () => {
+    const fallbackTitle = heir ? '传' : ending ? ending.title : death.kind === 'unfinished' ? '未竟' : '大限';
+    const fallbackVerdict = heir || ending ? '' : body;
+    const model = buildShareCardModel(state, { fallbackEnding: { title: fallbackTitle, verdict: fallbackVerdict } });
+    openShareCardDialog(model, { notify: toast });
+  };
+  document.getElementById('share-card')?.addEventListener('click', openDeathShare);
+  document.getElementById('share-card-chapter')?.addEventListener('click', openDeathShare);
+  document.getElementById('save-chronicle')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx('brush_write', true);
     downloadChronicle();
   });
   document.getElementById('open-codex-end')?.addEventListener('click', () => openPanel('codex'));
@@ -8398,6 +9869,11 @@ function loop(ts) {
     life.isDead(state) ||
     // 首局身份层 / 第一笔已落：选人起名时沙漏停着，不折寿元（F-05 / A-16 P0-2）。
     document.body.classList.contains('first-run') ||
+    // W7-A7：序章 / 开场三秒 / 首年引导（「回舆图 · 开始第一年」）都是不可操作的读画面，
+    // 沙漏不该在读者眼前偷跑（否则 12.5s 序章吃掉首年 21%，加速/慢机还会越过 START_YEAR 让命格失效）。
+    document.body.classList.contains('prologue-on') ||
+    document.body.classList.contains('opening') ||
+    !!document.getElementById('hour-guide') && document.getElementById('hour-guide').dataset.mode === 'intro' ||
     // 剑狱 iframe 开着时舆图也停：否则剑狱里的这一趟会被 drawEvent 抢先结算掉，回山就不再有 UI。
     !!dungeonFrame ||
     !!panelRoot.querySelector('.ev-panel') ||
@@ -8471,6 +9947,11 @@ const bootScene =
 const panelScene = qsPanelEarly && SCENES[qsPanelEarly] ? qsPanelEarly : 'map';
 const startId = qsStart || (qsPanelEarly ? panelScene : '') || bootScene || location.hash.replace('#', '');
 renderScene(SCENES[startId] ? startId : 'gate', !!qsPanelEarly);
+/* W7-A5 出后山 / 出云游：从子页回到主游戏时补一场入画墨幕（离场时记的 session 标记）。 */
+{
+  const inkBack = readInkReturn();
+  if (inkBack) setTimeout(() => inkTransition(inkBack), 0);
+}
 /* J-01：从云游落地回来（或从后山转回）时，把待领见闻与奖励结进这一世。 */
 setTimeout(() => { claimYujianReturnOnBoot(); }, 0);
 if (bootCard) {
@@ -8529,9 +10010,49 @@ function _openFirstRun() {
 
 /* ------------------------------- G-05 · 命格三选一浮层 -------------------------------
  * 开局（首局 / 重入轮回）先摆三张命格：一长一短，推荐但不强制。
- * 选完或跳过都继续原来的开场；点「先不选」这一世不再自动弹，命簿/图鉴仍可回来定。 */
+ * 选完或跳过都继续原来的开场；点「跳过」这一世不再自动弹，命簿/图鉴仍可回来定。
+ * W7-A4（翻牌演出）：发牌（命/运/劫三张背面）→ 逐张翻面 → 墨迹铺底 + 朱砂「定」落印。
+ * 只动演出层：选择/刷新/跳过/判定与存档 key 均未改。输入锁 1780ms（卡面限值 10s 内），
+ * 减少动效（motionReduced）时跳过整段演出与锁，直接落定。 */
 let fatePickCtx = null;
 let fatePickSel = '';
+const FATE_ROLES = ['命', '运', '劫'];
+const FATE_FLIP = Object.freeze({
+  dealMs: 380,
+  dealStagger: 110,
+  flipDelay: 540,
+  flipMs: 640,
+  flipStagger: 130,
+  sealDelay: 1160,
+  sealMs: 360,
+  explainAt: 1460,
+  lockMs: 1780,
+  limitMs: 10000, // 卡面限值：10 秒内完成
+});
+let fateAnimTimers = [];
+let fateAnimGen = 0;
+let fatePickLocked = false;
+
+function clearFateAnim() {
+  fateAnimGen += 1;
+  for (const t of fateAnimTimers) clearTimeout(t);
+  fateAnimTimers = [];
+  fatePickLocked = false;
+}
+
+function fateSetLocked(el, locked) {
+  fatePickLocked = locked;
+  if (!el) return;
+  el.classList.toggle('fp-locking', locked);
+  const wrap = el.querySelector('.fp-wrap');
+  if (wrap) wrap.setAttribute('aria-busy', locked ? 'true' : 'false');
+  el.querySelectorAll('.fp-grid, .fp-actions').forEach((n) => { n.toggleAttribute('inert', locked); });
+}
+
+function fateExplainOf(offers, id) {
+  const d = (offers || []).find((x) => x.id === id);
+  return d && d.line ? d.line : '';
+}
 
 function fatePromptDue() {
   if (EMBED) return false;
@@ -8547,6 +10068,7 @@ function fatePromptDue() {
 function renderFateOverlay() {
   const el = document.getElementById('fate-pick');
   if (!el) return;
+  clearFateAnim();
   const sum = life.fates.summary(state);
   const offers = life.fates.offers(state);
   const ids = offers.map((f) => f.id);
@@ -8555,42 +10077,111 @@ function renderFateOverlay() {
   }
   const bank = sum.bank || 0;
   const lives = Object.keys(sum.seen || {}).length ? 1 + Object.values(sum.seen || {}).reduce((a, n) => a + n, 0) : 0;
-  el.innerHTML = `<div class="fp-wrap" role="document">
+  const reduced = motionReduced();
+  const gen = fateAnimGen;
+  const explainNow = () => {
+    const p = el.querySelector('.fp-explain');
+    if (p) p.textContent = fateExplainOf(offers, fatePickSel);
+  };
+  el.innerHTML = `<div class="fp-wrap fp-compact fp-flip${reduced ? ' fp-settled' : ''}" role="document" aria-busy="${reduced ? 'false' : 'true'}">
     <div class="fp-head">
-      <div class="fp-kicker">${sum.firstLife ? '第 一 世 · 开 局 命 格' : `轮 回 第 ${lives || 2} 次 · 开 局 命 格`}</div>
+      <div class="fp-kicker">${sum.firstLife ? '开局命格' : `轮回第 ${lives || 2} 次 · 命格`}</div>
       <h2 class="fp-title">命格 · 三选一</h2>
-      <p class="fp-sub">一世一格：一条长处，一条短处。它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择——并接进斗法、丹道、后山寻物、账本与结局。${sum.firstLife ? '第一世推荐「福缘深厚」，不强制。' : ''}</p>
+      <p class="fp-sub">这一世，你打算怎么活</p>
     </div>
-    <div class="fp-grid">${offers.map((d) => fateCardHtml(d, {
-      selected: fatePickSel === d.id,
-      badge: d.id === life.FATE_RECOMMEND && sum.firstLife ? '首世推荐' : '',
-    })).join('')}</div>
+    <div class="fp-board">
+      <div class="fp-deck" aria-hidden="true"></div>
+      <div class="fp-inkwash" aria-hidden="true"></div>
+      <div class="fp-grid">${offers.map((d, i) => `<div class="fp-slot" style="--i:${i};--tilt:${i - 1}deg">
+        <button type="button" class="fate-card fp-card${fatePickSel === d.id ? ' on' : ''}${d.tier === 'rare' ? ' rare' : ''}" data-fate-pick="${d.id}" aria-pressed="${fatePickSel === d.id}">
+          <span class="fc-inner">
+            <span class="fc-face fc-back" aria-hidden="true"><span class="fc-role">${FATE_ROLES[i] || ''}</span></span>
+            <span class="fc-face fc-front" data-role="${FATE_ROLES[i] || ''}">
+              <span class="fc-glyph">${fateEsc(d.glyph)}</span>
+              <span class="fc-head"><b>${fateEsc(d.name)}</b>${d.recommended ? '<i class="fc-rec">推荐</i>' : ''}${d.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${d.id === life.FATE_RECOMMEND && sum.firstLife ? '<i class="fc-badge">首世推荐</i>' : ''}</span>
+              <span class="fc-seal" data-seal="定" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+      </div>`).join('')}</div>
+      <div class="fp-inkline" aria-hidden="true"></div>
+    </div>
+    <p class="fp-explain" aria-live="polite"></p>
+    <details class="fp-more">
+      <summary>细看三张</summary>
+      <div class="fp-more-body">${offers.map((d) => `<div class="fp-more-item">
+        <b>${fateEsc(d.name)}</b>
+        <p>${fateEsc(d.line || '')}</p>
+        <p class="ok">长 · ${fateEsc(d.good?.title || '')}：${fateEsc(d.good?.text || '')}</p>
+        <p class="bad">缺 · ${fateEsc(d.bad?.title || '')}：${fateEsc(d.bad?.text || '')}</p>
+      </div>`).join('')}</div>
+      <p class="fp-more-note">一世一格：它改开局底子、改撞见的事，也在事件里多给你一条只有你走得通的抉择。不选也能玩：没有命格 = 原版数值，往后可在命簿里再定。</p>
+    </details>
     <div class="fp-meta">
-      <span>传承点 ${bank}${bank ? ` · 可换三张（每次 −${life.FATE_RULES.rerollCost}）` : ''}</span>
-      <span>不选也能玩：没有命格 = 原版数值，往后可在命簿里再定</span>
+      ${bank > 0 ? `<span>传承点 ${bank}</span>` : ''}
+      <span class="fp-meta-skip">跳过也能回看</span>
     </div>
     <div class="fp-actions">
-      <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张（−${life.FATE_RULES.rerollCost} 传承点）</button>
-      <button class="btn ghost" type="button" data-fp-skip>先不选，按常人走</button>
+      <button class="btn ghost" type="button" data-fp-reroll ${bank >= life.FATE_RULES.rerollCost ? '' : 'disabled'}>换三张${bank >= life.FATE_RULES.rerollCost ? `（−${life.FATE_RULES.rerollCost}）` : ''}</button>
+      <button class="btn ghost" type="button" data-fp-skip title="先不选，按常人走；跳过之后可在命簿里回看再定">跳过</button>
       <button class="btn gold" type="button" data-fp-confirm ${fatePickSel ? '' : 'disabled'}>就定这个命格</button>
     </div>
   </div>`;
   el.hidden = false;
   syncHourGuide();
-  requestAnimationFrame(() => el.classList.add('on'));
+  const wrap = el.querySelector('.fp-wrap');
+  if (reduced) {
+    explainNow();
+    el.dataset.flip = 'reduced';
+    el.dataset.flipStart = String(Math.round(performance.now()));
+    el.dataset.flipLockMs = '0';
+    requestAnimationFrame(() => el.classList.add('on'));
+  } else {
+    el.dataset.flip = 'playing';
+    el.dataset.flipStart = String(Math.round(performance.now()));
+    fateSetLocked(el, true);
+    const at = (ms, fn) => {
+      fateAnimTimers.push(setTimeout(() => { if (gen === fateAnimGen) fn(); }, ms));
+    };
+    at(140, () => sfx('page'));
+    at(320, () => sfx('page'));
+    at(FATE_FLIP.flipDelay, () => sfx('page'));
+    at(FATE_FLIP.sealDelay, () => sfx('seal'));
+    at(FATE_FLIP.explainAt, explainNow);
+    const lockMs = Math.min(FATE_FLIP.lockMs, FATE_FLIP.limitMs);
+    at(lockMs, () => {
+      fateSetLocked(el, false);
+      wrap?.classList.remove('fp-playing');
+      wrap?.classList.add('fp-settled');
+      el.dataset.flip = 'settled';
+      el.dataset.flipLockMs = String(Math.round(performance.now() - Number(el.dataset.flipStart || 0)));
+      explainNow();
+    });
+    requestAnimationFrame(() => {
+      el.classList.add('on');
+      if (gen === fateAnimGen) wrap?.classList.add('fp-playing');
+    });
+  }
   el.querySelectorAll('[data-fate-pick]').forEach((b) => b.addEventListener('click', () => {
+    if (fatePickLocked) return;
     fatePickSel = b.dataset.fatePick;
-    el.querySelectorAll('[data-fate-pick]').forEach((x) => x.classList.toggle('on', x.dataset.fatePick === fatePickSel));
+    el.querySelectorAll('[data-fate-pick]').forEach((x) => {
+      const on = x.dataset.fatePick === fatePickSel;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    explainNow();
     sfx('click');
   }));
   el.querySelector('[data-fp-confirm]')?.addEventListener('click', () => {
-    if (!fatePickSel) return;
+    if (fatePickLocked || !fatePickSel) return;
     const r = life.fates.chooseFate(state, fatePickSel);
     if (!r.ok) { toast(r.why || '没定下来。'); return; }
     closeFateOverlay(true);
     toast(`命格已定 · ${r.fate.name} · ${r.fate.good.title} / ${r.fate.bad.title}`, 3000);
   });
   el.querySelector('[data-fp-reroll]')?.addEventListener('click', () => {
+    if (fatePickLocked) return;
     const r = life.fates.rollFates(state, { reroll: true });
     if (!r.ok) { toast(r.why || '刷新不了。'); return; }
     fatePickSel = '';
@@ -8600,9 +10191,10 @@ function renderFateOverlay() {
     toast('三张命格换过了。');
   });
   el.querySelector('[data-fp-skip]')?.addEventListener('click', () => {
+    if (fatePickLocked) return;
     life.fates.skipFate(state);
     closeFateOverlay(false);
-    toast('命格未定，往后可在命簿里再选。');
+    toast('命格未定，跳过也可在命簿里回看再定。');
   });
 }
 
@@ -8618,11 +10210,15 @@ function openFatePick(opts = {}) {
 }
 
 function closeFateOverlay(chosen) {
+  clearFateAnim();
   const el = document.getElementById('fate-pick');
   if (el) {
     el.classList.remove('on');
     el.hidden = true;
     el.innerHTML = '';
+    delete el.dataset.flip;
+    delete el.dataset.flipStart;
+    delete el.dataset.flipLockMs;
   }
   const ctx = fatePickCtx;
   fatePickCtx = null;
@@ -8661,19 +10257,28 @@ function _firstRunStart() {
   } catch { /* 隐私模式忽略 */ }
   save();
   syncHud();
-  const begin = () => {
-    let card = null;
-    try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
-    if (!card) { _firstRunNext(); return; }
-    writeSession({ scene: cur, card: card.id });
-    showEventCard(
-      card,
-      () => { save(); syncHud(); _firstRunNext(); },
-      () => { _firstRunRelease(); },
-    );
+  // W7-A2：先把出身卡（首卡）交到玩家手里；命格三选一后置到首卡结算之后，
+  // 不再挡在「新开一世 → 第一张事件卡」之间。
+  const needFate = fatePromptDue();
+  const afterFirstCard = () => {
+    if (needFate && !life.fates.current(state) && !life.ensure(state).fateCardSkipped) {
+      openFatePick({ firstRun: true, onDone: () => { save(); syncHud(); _firstRunNext(); } });
+    } else {
+      _firstRunNext();
+    }
   };
-  if (fatePromptDue()) openFatePick({ firstRun: true, onDone: begin });
-  else begin();
+  let card = null;
+  try { card = life.drawEvent(state, 'gate'); } catch (err) { console.warn('首局第一张卡没发出来。', err); }
+  if (!card) { afterFirstCard(); return; }
+  writeSession({ scene: cur, card: card.id });
+  showEventCard(
+    card,
+    () => { save(); syncHud(); afterFirstCard(); },
+    () => {
+      if (needFate && fatePromptDue()) openFatePick({ firstRun: true, onDone: _firstRunRelease });
+      else _firstRunRelease();
+    },
+  );
 }
 
 function _firstRunNext() {
@@ -8719,7 +10324,7 @@ function _firstRunToPlaza() {
       document.removeEventListener('keydown', onEsc, true);
       _firstRunRelease();
     }, 25000);
-  }, 1420); // 等雾散（fogTo 900 + 420）再开面板，别让白雾把面板冲淡
+  }, 900); // W7-B5：等 0.76s 墨迹换景落定再开面板（旧白雾 900+420 已撤）
 }
 
 function _firstRunRelease() {
@@ -8791,8 +10396,12 @@ if (!openSeen && !panelDeepLink && !FIRST_RUN) {
   document.addEventListener('keydown', endOpening, { once: true });
 }
 
-// 首局直达：标题页「启航」进来时，开场直接由 _openFirstRun 接管（不演旧三秒开场）。
-if (FIRST_RUN) setTimeout(() => _openFirstRun(), 60);
+// 首局直达：标题页「启航」进来时，先播 W7-A1 序章，再交由 _openFirstRun 接管（不演旧三秒开场）。
+if (FIRST_RUN) {
+  const enterFirstRun = () => setTimeout(() => _openFirstRun(), 60);
+  if (EMBED) enterFirstRun();
+  else runPrologue({ onDone: enterFirstRun });
+}
 // ?guide=1：随时把「入门」摊开重看（与「更多 → 入门」同一页）。
 if (openQs.get('guide') === '1') setTimeout(() => openPanel('guide'), 420);
 
@@ -8945,7 +10554,7 @@ claimAbyssReward();
 // initWorld 在 syncHud 里首次跑：难度对寿元的一次性修正、本世种子等必须马上落盘，
 // 否则下次刷新 diffApplied 还是 0，苦修会年年再扣十岁
 save();
-window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state) };
+window.__scene = { duel, cardDuel: openCardDuel, duelStats: () => life.ensure(state).duel, dsl: () => dsl.cur(), render: renderScene, open: openPanel, state: () => state, card: showEventCard, close: closePanel, panel: () => panelRoot.innerHTML, go: fogTo, decade: showDecadeCard, trib: () => TRIB, moment: showMoment, spot: onSpot, scenes: SCENES, death: () => showDeath(), timing: () => ({ fu: FU, zhen: ZHEN }), alch: () => ALCH, events: () => life.EVENTS, foes: () => life.FOE_CARDS, draw: (scene, force) => life.drawEvent(state, scene, force), road: () => life.drawRoadEncounter(state), road2: () => drawRoad(state), way: () => life.wayProgressOf(state), wayPassive: () => life.wayPassiveOf(state), firstRun: _openFirstRun, goals: () => life.actGoalInfo(state), tickGoals: () => life.actGoalsTick(state), goalCard: () => life.actCardFor(state), ink: (key, opts) => inkTransition(key, opts), inkOff: () => { if (inkActive) inkActive.finish(true); }, breakCine: playBreak, tribCine: playTrib, annualCards: () => buildAnnualHand(state), annualConfirm: (a, o) => buildAnnualConfirm(state, a, o), annualEnv: () => annualCardEnv(), openAnnualCards, openAnnualConfirm: openAnnualConfirmForAction };
 window.__guide = {
   state: readGuide,
   steps: () => guideSteps().map((s) => ({ k: s.k, name: s.name, done: s.done })),
@@ -8972,6 +10581,20 @@ window.__hourGuide = {
   sync: syncHourGuide,
   refresh: () => { syncHud(); syncHourGuide(); },
 };
+/* W7-D6：给实机验收/回归读两条入口引导的当前状态（只读，不写存档）。 */
+window.__entryGuides = {
+  backhill: BACKHILL_GUIDE,
+  yujian: YUJIAN_HINT,
+  flags: () => entryGuideFlags(readHour().done),
+  due: () => {
+    const l = life.ensure(state);
+    const h = readHour();
+    return {
+      backhill: backhillGuideDue({ year: l.year, done: h.done, hasSpirit: !!(state.spirit && state.spirit.purity) }),
+      yujian: yujianHintDue({ year: l.year, done: h.done }),
+    };
+  },
+};
 
 /* ==================================================================
  * 命簿 · 存档槽位 / 导出导入 / 设置
@@ -8997,10 +10620,12 @@ function sfx(kind, force = false) {
 /* 立绘按需加载：只在事件卡真正打开时拉这一张（K-14 去掉启动后 1.2s 预取 30 张非首屏立绘）。
    缺图时卡上的墨色占位兜底，不会出现一块空白。 */
 const artPreloadCache = new Map();
-function preloadArt(name) {
+function preloadArt(name, hint = '') {
   if (!name || artPreloadCache.has(name)) return;
+  const url = portraitUrl(name, 256, hint);
+  if (!url) return;
   const img = new Image();
-  img.src = portraitUrl(name, 256);
+  img.src = url;
   artPreloadCache.set(name, img);
 }
 
@@ -9298,13 +10923,13 @@ function panelArchive(tab) {
   const ledgerOverview = `
     <div class="bio-sec">三条出口 · 已录 / 因果 / 心事</div>
     <div class="craft-row"><div>
-      <b>已录 · ${l.chronicle.length} 行</b><span>走过、选过、带回过什么，按年落在这里</span>
+      <b>${w7Icon('res-scroll', 15)} 已录 · ${l.chronicle.length} 行</b><span>走过、选过、带回过什么，按年落在这里</span>
     </div></div>
     <div class="craft-row"><div>
-      <b>因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心 ${ledgerMoodPct >= 0 ? '+' : ''}${ledgerMoodPct}%（计入渡劫）</span>
+      <b>${w7LedgerIcon('debt', 15)} 因果账 · ${ledgerSum.n} 条${ledgerSum.dueN ? ` · 到期 ${ledgerSum.dueN}` : ''}</b><span>欠、恩、仇、约；能提前了结，也能推掉——问心 ${ledgerMoodPct >= 0 ? '+' : ''}${ledgerMoodPct}%（计入渡劫）</span>
     </div><button class="btn ghost" data-ledger-jump="ledger">展开因果</button></div>
     <div class="craft-row"><div>
-      <b>心事 · ${mindOpenN} 件</b><span>答应过、没来得及做、放不下的事</span>
+      <b>${w7FateIcon('danxin', 15)} 心事 · ${mindOpenN} 件</b><span>答应过、没来得及做、放不下的事</span>
     </div><button class="btn ghost" data-ledger-jump="mind">展开心事</button></div>`;
   const threads = life.openThreads(state);
   const threadsHtml = threads.length
@@ -9355,14 +10980,14 @@ function panelArchive(tab) {
   ].map((o) => `<div class="craft-row"><div>
       <b>${o.name}</b><span>${o.note}</span>
     </div><button class="btn ${st[o.k] ? 'gold' : 'ghost'}" data-setting="${o.k}">${st[o.k] ? '开' : '关'}</button></div>`).join('');
-  const PICK_NAMES = ['曲目一', '曲目二', '曲目三', '曲目四', '曲目五', '曲目六'];
-  const pickName = (p) => (p === 'random' || p === undefined ? '随机' : PICK_NAMES[Number(p)] || '随机');
+  const PICK_NAMES = bgm.TRACK_LABELS || ['山门', '案上灯（主游戏）', '后山灯火', '渡劫'];
+  const pickName = (p) => (p === 'random' || p === undefined ? '自动（按场景）' : PICK_NAMES[Number(p)] || '自动');
   const bgmPickHtml = `<div class="craft-row"><div>
-      <b>背景音乐 · ${pickName(st.bgmPick)}</b><span>随机：进场挑一首，播完自动接下一首；斗法与结束语不在此列</span>
+      <b>背景音乐 · ${pickName(st.bgmPick)}</b><span>按场景自动切换（山门/主游戏/后山/渡劫·结局）；「换一首」可临时指定</span>
     </div><button class="btn ghost" data-bgmpick="1">换一首</button></div>`;
   const soundHtml = `
     <div class="craft-row"><div>
-      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；点一下换一档</span>
+      <b>总音量 · ${st.volume}%</b><span>音乐和音效一起调；移动端最高限幅 70%（安全音量）</span>
     </div><button class="btn ghost" data-volume="volume">调总音量</button></div>
     <div class="craft-row"><div>
       <b>音乐音量 · ${st.musicVolume}%</b><span>日常曲、战斗曲与结束语</span>
@@ -9396,8 +11021,11 @@ function panelArchive(tab) {
       <b>高对比度 · ${st.highContrast ? '开' : '关'}</b><span>正文纯白、面板纯黑、按钮描边加亮；只换颜色，不动布局</span>
     </div><button class="btn ${st.highContrast ? 'gold' : 'ghost'}" data-contrast-toggle="1">${st.highContrast ? '开' : '关'}</button></div>`;
   const motionHtml = `<div class="craft-row"><div>
-      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉；只留换图本身</span>
+      <b>减少动效 · ${st.reduceMotion ? '开' : '关'}</b><span>热点浮现、卡片落入、呼吸光、过场淡入全部停掉，仅留换图本身；音效同时压低到 60%</span>
     </div><button class="btn ${st.reduceMotion ? 'gold' : 'ghost'}" data-motion-toggle="1">${st.reduceMotion ? '开' : '关'}</button></div>`;
+  const flashHtml = `<div class="craft-row"><div>
+      <b>破境闪白 · ${st.flash === false ? '关' : '开'}</b><span>关掉后破境演出不再闪白；减少动效 / 低画质也会自动跳过闪白</span>
+    </div><button class="btn ${st.flash === false ? 'ghost' : 'gold'}" data-flash-toggle="1">${st.flash === false ? '关' : '开'}</button></div>`;
   const km = readKeymap();
   const dk = readDigitKeys() || DEFAULT_DIGITS;
   const keymapHtml = `<div class="bio-sec">键位 · 主要操作</div>
@@ -9494,6 +11122,7 @@ function panelArchive(tab) {
     ${textScaleHtml}
     ${contrastHtml}
     ${motionHtml}
+    ${flashHtml}
     ${settingsHtml}
     ${bgmPickHtml}
     ${soundHtml}
@@ -9540,7 +11169,7 @@ function fateCardHtml(def, opts = {}) {
   if (!def) return '';
   const cls = ['fate-card', opts.selected ? 'on' : '', def.tier === 'rare' ? 'rare' : '', opts.compact ? 'compact' : ''].filter(Boolean).join(' ');
   const body = `
-    <span class="fc-glyph">${fateEsc(def.glyph)}</span>
+    <span class="fc-glyph">${w7FateIcon(def.id, 20)}</span>
     <span class="fc-head"><b>${fateEsc(def.name)}</b>${def.recommended ? '<i class="fc-rec">推荐</i>' : ''}${def.tier === 'rare' ? '<i class="fc-rare">传承</i>' : ''}${opts.badge ? `<i class="fc-badge">${fateEsc(opts.badge)}</i>` : ''}</span>
     <span class="fc-line">${fateEsc(def.line || '')}</span>
     <span class="fc-good"><em>长</em><b>${fateEsc(def.good.title)}</b>${fateEsc(def.good.text)}</span>
@@ -9557,7 +11186,7 @@ function fateGalleryHtml(state) {
     const cur = l.fateCard === id;
     const ui = life.fates.unlockInfo(state, id);
     return `<div class="fate-gitem${cur ? ' on' : ''}${ui.rare && !ui.unlocked ? ' locked' : ''}">
-      <span class="fg-glyph">${fateEsc(d.glyph)}</span>
+      <span class="fg-glyph">${w7FateIcon(id, 15)}</span>
       <span class="fg-main"><b>${fateEsc(d.name)}</b><em>${cur ? '这一世' : seen ? `见过 ${seen} 次` : '未见过'}${d.tier === 'rare' ? (ui.unlocked ? ' · 已解锁' : ' · 传承命格') : ''}</em></span>
       ${ui.rare && !ui.unlocked ? `<button class="btn ghost" type="button" data-fate-unlock="${id}" ${ui.can ? '' : 'disabled'}>${ui.can ? `解锁（${ui.cost} 点）` : '传承点不足'}</button>` : ''}
     </div>`;
@@ -9650,7 +11279,7 @@ function fateDetailHtml(id) {
   if (!d) return '';
   const seen = life.fates.seenCount(state, id);
   const ui = life.fates.unlockInfo(state, id);
-  return `<div class="cx-d-head"><b>${fateEsc(d.name)}</b><em>${seen ? `已见 · ${seen} 次` : '未见过'}</em></div>
+  return `<div class="cx-d-head"><b>${w7FateIcon(id, 16)}${fateEsc(d.name)}</b><em>${seen ? `已见 · ${seen} 次` : '未见过'}</em></div>
     <div class="cx-d-sub">${d.tier === 'rare' ? '传承命格' : '常命'} · ${fateEsc(d.line || '')}</div>
     <div class="cx-d-desc"><b>长</b> ${fateEsc(d.good.title)}：${fateEsc(d.good.text)}<br><b>缺</b> ${fateEsc(d.bad.title)}：${fateEsc(d.bad.text)}</div>
     <div class="cx-d-src">来源：G-05 命格 · ${ui.rare ? (ui.unlocked ? '已用传承点解锁' : `传承点 ${ui.cost} 解锁`) : '开局三选一'}${d.endingLine ? `<br>结局落款：${fateEsc(d.endingLine)}` : ''}</div>`;
@@ -9664,11 +11293,11 @@ function fateCodexSection() {
     const d = life.FATES[id];
     const seen = life.fates.seenCount(state, id);
     const cur = l.fateCard === id;
-    return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
+    return `<button type="button" class="cx-item${seen ? ' on' : ''}" data-fate-detail="${id}" title="${fateEsc(d.line)}">${w7FateIcon(id, 13)}${fateEsc(d.name)}${cur ? ' · 今世' : ''}</button>`;
   }).join('');
-  return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 与 G-10 合计 331 / 277</span></div>
+  return `<div class="cx-group-title">命格 · 十四项单列 <span>G-05 · 已见 ${got} / ${life.FATE_ORDER.length} · 不计入旧册 244 / 去重 190</span></div>
     <details class="cx-sec" data-cx-sec="fates" open>
-      <summary><b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
+      <summary>${w7Icon('fate-qingzhong', 16)}<b>命格</b><span>一世一格：一长一短，真改抉择与结算</span><em>${got} / ${life.FATE_ORDER.length}</em></summary>
       <div class="cx-cbar" role="img" aria-label="命格进度 ${got} / ${life.FATE_ORDER.length}"><i style="width:${Math.round((got / life.FATE_ORDER.length) * 100)}%"></i></div>
       <div class="cx-grid">${items}</div>
       <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-open-fate>打开命格页</button></div>
@@ -9695,7 +11324,7 @@ function endingCodexSection() {
       ${seen ? `<span class="end-cx-path">达成：${fateEsc(hint)}</span>` : ''}
     </div>`;
   }).join('');
-  return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
+  return `<div class="cx-group-title">结局 · 十二类 <span>G-07 · 与旧册「结局」同一组 ${life.ENDING_ORDER.length} 项 · 已见 ${got} / ${life.ENDING_ORDER.length}</span></div>
     <div class="end-cx-grid">${cards}</div>`;
 }
 
@@ -9908,6 +11537,7 @@ function bindArchive() {
   }));
   panelRoot.querySelectorAll('[data-ledger-page]').forEach((b) => b.addEventListener('click', () => {
     if (b.disabled) return;
+    sfx('page', true);
     LEDGER_PAGE = Math.max(0, Number(b.dataset.ledgerPage) || 0);
     openPanel('archive', 'save');
   }));
@@ -10092,6 +11722,13 @@ function bindArchive() {
     applyReduceMotion(st.reduceMotion);
     refresh(st.reduceMotion ? '已关掉非必要动效。' : '动效已恢复。');
     panelRoot.querySelector('[data-motion-toggle]')?.focus({ preventScroll: true });
+  });
+  panelRoot.querySelector('[data-flash-toggle]')?.addEventListener('click', () => {
+    const st = readSettings();
+    st.flash = st.flash === false;
+    writeSettings(st);
+    refresh(st.flash === false ? '破境闪白已关。' : '破境闪白已开。');
+    panelRoot.querySelector('[data-flash-toggle]')?.focus({ preventScroll: true });
   });
   panelRoot.querySelectorAll('[data-kbind]').forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.kbind;
@@ -10349,8 +11986,8 @@ function panelFolk() {
     const chk = life.marriageCheck(state, f.id);
     const wait = isDao ? life.shuangWait(state) : 0;
     const shuangGain = 6 + 2 * Math.max(0, life.RANKS.indexOf(life.rankOf(state)));
-    const face = f.file
-      ? `<img${portraitIsH04r(f.file) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px')} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
+    const face = f.file && portraitUrl(f.file, 256, f.id)
+      ? `<img${portraitIsH04r(f.file, f.id) ? ' class="h04r"' : ''}${portraitAttrs(f.file, 'list', '62px', f.id)} alt="" onerror="var f=this.dataset.fb;if(f&&this.getAttribute('src')!==f){this.removeAttribute('srcset');this.dataset.fb='';this.src=f;}else{this.remove();}" style="width:62px;height:84px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;float:left">`
       : '';
     return `<div class="craft-row"><div>
       ${face}<b>${f.name} · ${f.gender}${isDao ? ' · 道侣' : ''}${alive ? '' : ' · ' + f.state}</b>
@@ -10522,8 +12159,15 @@ function panelMind() {
   const memoRow = (l.relicMemo || []).length
     ? `<div class="panel-text" style="opacity:.4">前世带回来的：${l.relicMemo.join('、')}　<span style="opacity:.7">人得重新认识。</span></div>`
     : '';
+  const dueSoon = mins.filter((m) => !life.mindReady(state, m) && life.mindLeft(state, m) <= 2);
+  const dueSoonRow = dueSoon.length
+    ? `<div class="panel-text" style="color:#f0d79a">未了之事：${dueSoon
+      .map((m) => `${(life.mindDef(m.id) || {}).title || '那件事'}（${life.mindLeft(state, m) <= 0 ? '今年到期' : `还剩 ${life.mindLeft(state, m)} 年`}）`)
+      .join('、')}</div>`
+    : '';
   const head = `<div class="panel-title">心事<span>答应过的人，和答应过自己的事</span></div>
     ${viewHtml}
+    ${dueSoonRow}
     <div class="panel-text">这一世了结 <b>${doneN}</b> 件，未了 <b>${unfulfilled.length}</b> 件${shelved.length ? `；另有 <b>${shelved.length}</b> 件随人离开而搁下，不算失约` : ''}。${mins.length ? `心上还挂着 ${mins.length} 件${readyN ? `，其中 ${readyN} 件可以去交差了` : ''}。` : ''}</div>
     ${metRow}
     ${doneRow}
@@ -10720,8 +12364,8 @@ function renderPeopleRail() {
     .filter(([, c]) => c && c.name && (!knownNames.has(c.name) || c.pid))
     .map(([role, c]) => {
       const info = CAST_INFO[role] || CAST_INFO.wander;
-      const face = c.file
-        ? `<img class="pr-face${portraitIsH04r(c.file) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px')} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
+      const face = c.file && portraitUrl(c.file, 256, c.pid || c.id)
+        ? `<img class="pr-face${portraitIsH04r(c.file, c.pid || c.id) ? ' h04r' : ''}"${portraitAttrs(c.file, 'thumb', '30px', c.pid || c.id)} alt="" data-name="${attrEsc(c.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${c.name.slice(0, 1)}</div>`;
       return `<div class="pr-item" data-person="${c.pid || c.id}">${face}
         <div class="pr-txt"><div class="pr-name">${c.name}</div>
@@ -10741,8 +12385,8 @@ function renderPeopleRail() {
         else if (p.inParty) badges.push('<span class="pr-badge party">队</span>');
       }
       const badge = badges.join('');
-      const face = p.art
-        ? `<img class="pr-face${portraitIsH04r(p.art) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+      const face = p.art && portraitUrl(p.art, 256, p.id)
+        ? `<img class="pr-face${portraitIsH04r(p.art, p.id) ? ' h04r' : ''}"${portraitAttrs(p.art, 'thumb', '30px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
         : `<div class="pr-face noart">${p.name.slice(0, 1)}</div>`;
       const cls = ['pr-item', p.gone ? 'gone' : '',
         (p.ready || p.active.length) ? 'hot' : ''].filter(Boolean).join(' ');
@@ -10813,8 +12457,8 @@ function panelPerson(id) {
       : `（亲疏到了「${t ? t.name : '更近一些'}」，他才会说起这一段）`}</p>`;
   }).join('');
   const tags = (d.traits || []).map((t) => `<span>${t}</span>`).join('');
-  const art = d.art
-    ? `<img class="pp-art${portraitIsH04r(d.art) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px')} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
+  const art = d.art && portraitUrl(d.art, 1024, p.id)
+    ? `<img class="pp-art${portraitIsH04r(d.art, p.id) ? ' h04r' : ''}"${portraitAttrs(d.art, 'panel', '116px', p.id)} alt="" data-name="${attrEsc(p.name)}" onerror="__lxPortraitFail(this)">`
     : `<div class="pp-art noart">${p.name.slice(0, 1)}</div>`;
   const tierNote = p.gone ? '他已不在山上' : (next ? `离「${next.name}」还差 ${next.at - p.favor} 分` : '已经不必再近了');
   // 周砚不归固定人物志管：他的近况由 rivalTick 每年写一次，这里只读
@@ -11002,7 +12646,8 @@ function bindPerson(id) {
       else if (a === 'together') r = life.doTogether(state, id);
       if (!r) return;
       PERSON_VIEW = `${r.text}${r.delta ? `　<span style="opacity:.55">亲疏 ${r.delta > 0 ? '+' : ''}${r.delta}</span>` : ''}${crossNote(r)}${r.back ? `<br>${r.back}` : ''}${r.banter ? `<br><span class="pp-banter">${r.banter}</span>` : ''}`;
-      if (r.ok && a === 'invite') sfx('good', true);
+      if (r.ok && a === 'talk') sfx('talk_tick', true);
+      else if (r.ok && a === 'invite') sfx('good', true);
       const inviteToast = `${r.name || '他'}与你同行${r.mood && r.tone !== 'plain' ? ` · ${r.mood}` : ''}`;
       toast(r.ok ? (a === 'invite' ? inviteToast : a === 'together' ? `同他走了一趟：${r.mindTitle || ''}` : r.text.slice(0, 22)) : r.text);
       save();
@@ -11079,7 +12724,7 @@ function ledgerRow(e) {
   // 只置灰不给原因，玩家会以为是坏档，所以行内明写一句。
   const chainLock = off.chainLock ? '<br><span style="color:#d8a35a;opacity:.8">链上的旧事还没找上门：等回响卡来过，或到期之后再了。</span>' : '';
   return `<div class="craft-row ledger-row"><div class="lg-main">
-    <div class="row-head"><b>${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
+    <div class="row-head"><b>${w7LedgerIcon(e.kind, 15)}${e.name}<span style="opacity:.4;margin-left:8px;font-size:11px;font-weight:400">${kd.name || '账'}${e.amount > 1 ? ` ×${e.amount}` : ''}</span></b><span style="color:${due ? '#d8a35a' : 'inherit'};opacity:${due ? 1 : 0.6}">${due ? '到期了' : `还剩 ${left} 年`}</span></div>
     <span style="opacity:.66">${e.note || kd.hint || ''}</span>${chainLock}<br>
     <span style="opacity:.38">第 ${e.opened} 年记下 · 说好第 ${e.due} 年${verb}${rolled}</span>
     ${riskNote}
@@ -11111,7 +12756,7 @@ function panelLedger() {
   const body = LEDGER_SECTIONS.map((sec) => {
     const list = sum.list.filter((e) => e.kind === sec.kind);
     if (!list.length) return '';
-    return `<div class="panel-text" style="margin-top:14px;color:#f2dfb2">${sec.title}<span style="opacity:.45;margin-left:8px">${sec.hint}</span></div>
+    return `<div class="panel-text" style="margin-top:14px;color:#f2dfb2"><span class="lg-sec-head">${w7LedgerIcon(sec.kind, 16)}${sec.title}</span><span style="opacity:.45;margin-left:8px">${sec.hint}</span></div>
       ${list.map(ledgerRow).join('')}`;
   }).join('');
   const summary = `<div class="panel-text">账上还挂着 <b>${sum.n}</b> 条${sum.dueN ? `，其中 <b style="color:#d8a35a">${sum.dueN}</b> 条已经到期` : ''}；这一世了结 <b>${doneN}</b> 条。${sum.n ? '到期的那几条，会先找上你。' : '眼下不欠谁的，也没谁等着你。'}</div>`;
@@ -11147,7 +12792,7 @@ function bindLedger() {
     const r = life.ledgerAct(state, b.dataset.lgId, b.dataset.lgAct);
     save();
     syncHud();
-    sfx(r.check ? (r.check.ok ? 'good' : 'bad') : (r.ok ? 'page' : 'bad'), true);
+    sfx(r.check ? (r.check.ok ? 'good' : 'bad') : (r.ok ? 'ledger_settle' : 'bad'), true);
     toast(r.msg);
     if (r.check) LEDGER_VIEW = checkCardHtml(r.check, r.res);
     if (r.ok) openPanel('ledger');
@@ -11432,64 +13077,19 @@ function panelBreakthrough() {
     <div class="panel-text bt-foot" style="opacity:.42;font-size:12px">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;
 }
-/* 破境那一下：闭关出来，字先浮出来。
-   闭关折掉的年份会先在场景上飘一句「寿元 −N 年」，字卡上来之前收干净。 */
+/* 破境那一下：闭关出来，交给可复用的破境演出层。
+   时长、节拍、天地异象、人物姿态、降级都在 src/break-cine.js；这里只传结果与文案。 */
 function playBreak(opts, done) {
   if (typeof document === 'undefined') return done && done();
   const ok = !!(opts && opts.ok);
-  const gains = (opts && opts.gains) || [];
-  const title = (opts && opts.title) || '';
-  const kicker = (opts && opts.kicker) || (ok ? '出 关' : '出 关 · 未 成');
-  const line = (opts && opts.line) || '';
+  // W7-A5 破境墨幕：盖在字卡上 0.9s 再散，任意键 / 点击同时跳过墨幕与字卡。
+  inkTransition('break', {
+    title: '破境',
+    line: ok ? '骨节里响了一声，像冰河开了一道缝。' : '门没开。你把这一关记在了身上。',
+  });
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
-  document.querySelectorAll('.lifefx-num, .lifefx-vig').forEach((x) => x.remove());
-  document.getElementById('toast')?.classList.remove('show');
-  const el = document.createElement('div');
-  el.id = 'break-cine';
-  if (!ok) el.classList.add('fail');
-  el.innerHTML = `<div class="bc-flash"></div>
-    <div class="bc-kicker">${kicker}</div>
-    <div class="bc-rank">${title}</div>
-    ${line ? `<div class="bc-line">${line}</div>` : ''}
-    <div class="bc-gains">${gains
-      .map((g) => `<div class="bc-gain">${g[0]}<b>${g[1]}</b></div>`)
-      .join('')}</div>
-    <div class="bc-hint">点一下继续</div>`;
-  document.body.appendChild(el);
-  requestAnimationFrame(() => el.classList.add('on'));
-  const flash = el.querySelector('.bc-flash');
-  // 破境是骨节里那一声脆响，不是天雷：雷留给渡劫台，两处不该同一种动静。
-  const bang = () => {
-    flash.classList.remove('on');
-    void flash.offsetWidth;
-    flash.classList.add('on');
-    sfx(ok ? 'break_ok' : 'break_fail', true);
-  };
-  setTimeout(bang, 240);
-  setTimeout(() => {
-    el.querySelector('.bc-rank')?.classList.add('on');
-    if (ok) sfx('ascend', true);
-  }, 420);
-  setTimeout(bang, 700);
-  setTimeout(() => el.querySelector('.bc-line')?.classList.add('on'), 760);
-  setTimeout(() => el.querySelector('.bc-gains')?.classList.add('on'), 980);
-  let closed = false;
-  const shut = () => {
-    if (closed) return;
-    closed = true;
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 520);
-    done && done();
-  };
-  setTimeout(shut, ok ? 3400 : 4400);
-  el.addEventListener('click', shut);
-  document.addEventListener('keydown', function once(e) {
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-      document.removeEventListener('keydown', once);
-      shut();
-    }
-  });
+  return playBreakthroughCine(opts, done);
 }
 
 /* 渡劫那一下：雷云压下来，先闪两下，再落字。
@@ -11511,12 +13111,12 @@ function playCraftMasteryReveal(gift) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('seal', true);
   const flash = el.querySelector('.tc-flash');
   [180, 540].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 280);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 640);
@@ -11555,12 +13155,12 @@ function playDungeonReturn(got, loot, done) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('seal', true);
   const flash = el.querySelector('.tc-flash');
   [200, 560].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 300);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 660);
@@ -11600,12 +13200,12 @@ function playSwordReveal(sw, done) {
     <div class="tc-hint">点一下继续</div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
+  sfx('sword_ring', true);
   const flash = el.querySelector('.tc-flash');
   [160, 520].forEach((d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('seal', true);
   }, d));
   setTimeout(() => el.querySelector('.tc-title')?.classList.add('on'), 260);
   setTimeout(() => el.querySelector('.tc-line')?.classList.add('on'), 620);
@@ -11630,6 +13230,8 @@ function playSwordReveal(sw, done) {
 
 function playTrib(kind, title, line, stats, done) {
   if (typeof document === 'undefined' || !document.body) return done && done();
+  // W7-A5 渡劫墨幕：盖在雷云字卡上 0.9s 再散，任意键 / 点击同时跳过。
+  inkTransition('trib', { title: '渡劫', line: '云压下来，台上只剩你和天。' });
   // 三种旧提示会飘在这张字卡上面：扣寿元的飘字/泛红、右上角的 toast。先收干净。
   clearTimeout(lifeFxTimer);
   lifeFxTotal = 0;
@@ -11651,11 +13253,12 @@ function playTrib(kind, title, line, stats, done) {
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('on'));
   const flash = el.querySelector('.tc-flash');
+  // 一次渡劫只落一条雷：落雷声立刻起，两闪只走天光，不叠第二条雷声。
+  sfx('trib_thunder', true);
   const bang = (d) => setTimeout(() => {
     flash.classList.remove('on');
     void flash.offsetWidth;
     flash.classList.add('on');
-    sfx('trib_thunder', true);
   }, d);
   bang(180);
   bang(620);
@@ -11689,6 +13292,8 @@ function bindBreakthrough() {
         rank: life.rankOf(state).name,
         span: life.ensure(state).span,
         hp: vitals.hpMax(state),
+        realm: life.realmIndex(state),
+        year: life.ensure(state).year,
       };
       const res = life.breakthrough(state, mode);
       if (!res.ok && res.code !== 'failed') {
@@ -11712,7 +13317,20 @@ function bindBreakthrough() {
         if (res.modeName) gains.push(['破法', res.modeName]);
         if (res.pillUsed) gains.push(['服丹', `${res.pillUsed.quality}${res.pillUsed.name}`]);
         if (!gains.length) gains.push(['修为', '又深了一层']);
-        playBreak({ ok: true, title: res.rankAfter || after.rank, kicker: '出 关', gains }, () => openPanel('breakthrough'));
+        playBreak({
+          ok: true,
+          realmBefore: before.realm,
+          year: before.year,
+          mode: res.mode,
+          modeName: res.modeName,
+          successPct: res.successPct,
+          heartDemon: res.heartDemon,
+          title: res.rankAfter || after.rank,
+          kicker: '出 关',
+          line: res.line,
+          gains,
+          settings: readSettings(),
+        }, () => openPanel('breakthrough'));
         return;
       }
       const gains = [];
@@ -11720,7 +13338,20 @@ function bindBreakthrough() {
       if (res.lossYears) gains.push(['寿元', `−${res.lossYears} 年（剩 ${life.yearsLeft(state)} 年）`]);
       if (res.heartDemonGain) gains.push(['心魔', `+${res.heartDemonGain}（共 ${res.heartDemon}）`]);
       if (res.pillUsed) gains.push(['丹', `${res.pillUsed.quality}${res.pillUsed.name} · 已服`]);
-      playBreak({ ok: false, title: '未成', kicker: '出 关 · 未 成', line: res.line, gains }, () => openPanel('breakthrough'));
+      playBreak({
+        ok: false,
+        realmBefore: before.realm,
+        year: before.year,
+        mode: res.mode,
+        modeName: res.modeName,
+        successPct: res.successPct,
+        heartDemon: res.heartDemon,
+        title: '未成',
+        kicker: '出 关 · 未 成',
+        line: res.line,
+        gains,
+        settings: readSettings(),
+      }, () => openPanel('breakthrough'));
     });
   });
   document.querySelectorAll('[data-goto]').forEach((b) => {
@@ -11782,21 +13413,17 @@ function bindMount() {
 if (!FIRST_RUN) setTimeout(maybeOpenFatePrompt, 1200);
 
 /* ------------------------------- 环境背景声 ------------------------------- */
-/* 浏览器要求用户先有一次手势才允许出声，所以第一次点屏幕/按键时才起。 */
-let bgmStarted = false;
+/* 浏览器要求用户先有一次手势才允许出声，所以第一次点屏幕/按键时才起。
+   W7-C2：场景曲由 bgm.js 按页面/场景切换；首次触摸也会起播（移动端）。 */
 function kickBgm() {
-  if (bgmStarted || bgm.playing()) return;
-  const lv = audioLevels();
-  if (lv.music <= 0) return;
+  if (bgm.playing()) return;
+  if (audioLevels().music <= 0) return;
   let st;
   try { st = readSettings(); } catch { return; }
-  bgmStarted = bgm.start({ pick: st.bgmPick || 'random' });
-  if (bgmStarted) {
-    window.removeEventListener('pointerdown', kickBgm);
-    window.removeEventListener('keydown', kickBgm);
-  }
+  bgm.start({ pick: st.bgmPick || 'random' });
 }
 window.addEventListener('pointerdown', kickBgm);
+window.addEventListener('touchstart', kickBgm, { passive: true });
 window.addEventListener('keydown', kickBgm);
 /* 进场时是静音、后来在设置里把音乐音量调上来：同一次点击就是手势，
    立刻把曲子接上，不用等下一次点屏幕。 */

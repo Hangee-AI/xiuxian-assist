@@ -1,0 +1,56 @@
+area	command	exit_code	key_result
+syntax	node --check (all tracked *.js/*.mjs/*.cjs, 774 files)	0	checked=774 fail=0
+build	npm run build:all	0	dist 674 files / 60,537,079 B
+validate	node scripts/validate-content.mjs	0	ERROR 0 / WARN 2; events 717 / minds 265 / openers 42 / chains 46 / people 44
+test-ledger	node scripts/test-ledger.mjs	0	222 PASS / 0 FAIL
+test-first-hour	node scripts/test-first-hour.mjs	0	88 PASS / 0 FAIL / 1 WARN (III-7)
+test-endings	node scripts/test-endings.mjs	0	99 PASS / 0 FAIL
+test-fates	node scripts/test-fates.mjs	0	87 PASS / 0 FAIL
+test-breaking	node scripts/test-breaking.mjs	0	108 PASS / 0 FAIL
+test-breaking-cine	node scripts/test-breaking-cine.mjs	0	135 PASS / 0 FAIL
+test-duel	node scripts/test-duel.mjs	0	199 PASS / 0 FAIL
+test-alchemy	node scripts/test-alchemy.mjs	0	125 PASS / 0 FAIL
+test-alchemy-feel	node scripts/test-alchemy-feel.mjs	0	14 PASS / 0 FAIL
+test-save	node scripts/test-save.mjs	0	15 PASS / 0 FAIL
+test-goals	node scripts/test-goals.mjs	0	41 PASS / 0 FAIL
+test-yujian	node scripts/test-yujian.mjs	0	39 PASS / 0 FAIL
+test-risk	node scripts/test-risk.mjs	0	97 PASS / 0 FAIL
+test-sw-nav	node scripts/test-sw-nav.mjs	0	10 PASS / 0 FAIL
+test-probe-html	node scripts/test-probe-html.mjs	0	6 PASS / 0 FAIL
+test-title-page	node scripts/test-title-page.mjs	0	31 PASS / 0 FAIL
+test-first-card	node scripts/test-first-card.mjs --json ...	0	10 PASS / 0 FAIL; 1440/390 first-card 19.5s
+test-fate-flip	node scripts/test-fate-flip.mjs	0	31 PASS / 0 FAIL
+test-actions	node scripts/test-actions.mjs	0	75 PASS / 0 FAIL
+test-codex	node scripts/test-codex.mjs	0	80 PASS / 0 FAIL
+test-economy	node scripts/test-economy.mjs	0	10 PASS / 0 FAIL
+test-heartdemon	node scripts/test-heartdemon.mjs	0	75 PASS / 0 FAIL
+test-shijing	node scripts/test-shijing.mjs	0	125 PASS / 0 FAIL
+test-way-fallback	node scripts/test-way-fallback.mjs	0	21 PASS / 0 FAIL
+test-a22f	node scripts/test-a22f.mjs	0	3 PASS / 0 FAIL
+check-chain	node scripts/check-chain.mjs	0	OK sword line +1 / runs +1
+verify-rights-ledger	node scripts/verify-rights-ledger.mjs	0	pass=true; 651/651; 100.00%; CLEAR 563 / BLOCKED 88; 11 forbidden audio found=[]
+verify-rights-ledger-strict	node scripts/verify-rights-ledger.mjs --strict	1	pass=true but compliance_pass=false (G-04/G-06/G-08 BLOCKED)
+metrics-gate-baseline	node scripts/metrics-content.mjs --gate (before G2 edits)	1	hard FAIL 21/25; fails events=717!=687, chars=346716!=324488, rare.mean_300=24.6<30, endings=11/12
+metrics-gate-r1808	node scripts/metrics-content.mjs --gate (after R-18-08 edits)	1	hard FAIL 20/24; fails events=717!=687, chars=346716!=322508, rare.mean_300=24.6<30, endings=11/12
+release-check-baseline	node scripts/release-check.mjs (before G2 edits)	0	38 PASS / 0 FAIL
+release-check-g2	node scripts/release-check.mjs (after G2 edits)	1	47 PASS / 5 FAIL (52 checks); fails trailer, cover, gallery>=30(6), endings 11/12, 1920 screenshots 8<10
+sim-pace-40	node scripts/sim-pace.mjs --runs=40 --seed=20261216	0	median 119 cards; pure 66 / incl 82; visible 72/88; repeat 0.21%; blank 0
+sim-pace-300	node scripts/sim-pace.mjs --runs=300 --seed=20261216	0	median 118 cards; repeat 0.29%; blank 0; distinct 463
+density-report	node scripts/density-report.mjs	0	seed7 18-60: 36 cards; 6951 chars; 20.2 min (450 CPM)
+audit-act2	node scripts/audit-act2.mjs	1	FAIL event pool 717 not in R-18-06 687
+sim-events-40	node scripts/sim-events.mjs 40	0	64 cards/life avg; 3 event kinds
+wave2-A6-validate	node scripts/validate-content.mjs (W7-A6 worktree)	0	ERROR 0/WARN 2; events 717/openers 42/chains 46
+wave2-A6-sim-first-hour	node scripts/sim-first-hour.mjs --runs=40 --policy=light	0	PASS 6/0; five items 40/40=100%
+wave2-A6-test-first-hour	node scripts/test-first-hour.mjs --runs=12 --draws=2	0	88 PASS / 0 FAIL / 1 WARN
+wave2-A6-test-endings	node scripts/test-endings.mjs	0	99 PASS / 0 FAIL
+wave2-A6-test-goals	node scripts/test-goals.mjs	0	41 PASS / 0 FAIL
+wave2-E4-validate	node scripts/validate-content.mjs (W7-E4 worktree)	0	ERROR 0/WARN 2; events 701/openers 56/chains 60
+wave2-E4-test-first-hour	node scripts/test-first-hour.mjs	0	88 PASS / 0 FAIL / 1 WARN
+wave2-E4-test-endings	node scripts/test-endings.mjs	0	99 PASS / 0 FAIL
+wave2-E4-test-ledger	node scripts/test-ledger.mjs	0	222 PASS / 0 FAIL
+wave2-E4-check-chain	node scripts/check-chain.mjs	0	OK
+wave2-E5-validate	node scripts/validate-content.mjs (W7-E5 worktree)	0	ERROR 0/WARN 2; events 741/openers 54/chains 58
+wave2-E5-test-first-hour	node scripts/test-first-hour.mjs	0	88 PASS / 0 FAIL / 1 WARN
+wave2-E5-test-endings	node scripts/test-endings.mjs	0	99 PASS / 0 FAIL
+wave2-E5-test-ledger	node scripts/test-ledger.mjs	0	222 PASS / 0 FAIL
+wave2-E5-check-chain	node scripts/check-chain.mjs	0	OK
