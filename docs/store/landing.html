@@ -361,6 +361,33 @@
   }
   .foot-bottom p { margin: 0; max-width: 66em; }
 
+  /* ---------- 预告片位 ---------- */
+  .trailer-slot {
+    position: relative; margin-top: 24px; border: 1px solid var(--line);
+    border-radius: 4px; overflow: hidden; background: #05070b; aspect-ratio: 16 / 9;
+  }
+  .trailer-slot img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; }
+  .trailer-mask {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; text-align: center;
+    padding: 20px; background: linear-gradient(180deg, rgba(4,6,10,0.26), rgba(4,6,10,0.74));
+  }
+  .trailer-mask b { font-family: var(--serif); font-size: clamp(17px, 2.2vw, 24px); color: var(--gold-bright); letter-spacing: 0.08em; }
+  .trailer-mask em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- 发行信息占位 / 合规链接 ---------- */
+  .release-slots {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px; margin-top: 24px;
+  }
+  .release-slot {
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 3px;
+    background: rgba(12, 17, 24, 0.56); min-width: 0;
+  }
+  .release-slot span { display: block; font-size: 11px; letter-spacing: 0.08em; color: var(--faint); }
+  .release-slot b { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text); font-weight: 600; }
+  .release-slot a { color: var(--gold); text-underline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -374,6 +401,7 @@
     .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cta-panel { grid-template-columns: minmax(0, 1fr); }
     .foot-grid { grid-template-columns: minmax(0, 1fr); }
+    .release-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 760px) {
@@ -396,6 +424,7 @@
     .stat-grid { gap: 10px; }
     .stat b { font-size: 23px; }
     .faq-table th, .faq-table td { padding: 6px 7px; font-size: 12px; }
+    .release-slots { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
@@ -412,6 +441,7 @@
     <ul class="nav-links">
       <li><a href="#pillars">三卖点</a></li>
       <li><a href="#gallery">截图 8 张</a></li>
+      <li><a href="#trailer">预告片</a></li>
       <li><a href="#how">玩法 3 步</a></li>
       <li><a href="#play">试玩</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -428,7 +458,7 @@
     <video class="hero-video" id="hero-video" poster="img/keyart-title-16x9.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
       <source src="media/landing-loop-1080p.mp4" type="video/mp4">
     </video>
-    <img class="hero-fallback" src="img/keyart-title-16x9.webp" alt="水墨山门与云海主视觉" width="1920" height="1080">
+    <img class="hero-fallback" src="img/keyart-title-16x9.webp" alt="《灵墟》标题页主视觉（H2 定稿 A 马善政毛笔楷书 + 山门云海背景）" width="1920" height="1080">
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">修仙人生叙事 RPG · 单机 · 离线 · 简体中文 · 12+</p>
@@ -439,16 +469,17 @@
           <a class="btn btn-primary" href="https://xiuxian1-a10.pages.dev/" target="_blank" rel="noopener noreferrer">打开网页试玩 · 1.0.0-rc.2</a>
           <a class="btn btn-ghost" href="#gallery">看 8 张实机截图</a>
         </div>
-        <p class="hero-note">当前可在线试玩 1.0.0-rc.2 网页版。可玩包与下载入口以官方发布为准；Steam 商店页与愿望单入口尚未上线，本页不放虚构链接。</p>
+        <p class="hero-note">当前可在线试玩 1.0.0-rc.2 网页版。可玩包与下载入口以官方发布为准；Steam 商店页与愿望单入口尚未上线，<b>价格 / 发售日 / 运营主体 / Steam Store 链接均为「待用户定」</b>，本页不放虚构链接。</p>
         <ul class="hero-meta" aria-label="游戏要点">
           <li>755 张事件卡</li>
           <li>385,679 中文字（约 38.6 万）</li>
+          <li>单世 129 卡 · 纯读 77–80 分 · 含决策 95–98 分</li>
           <li>12 类终局</li>
           <li>无账号 · 无联机 · 无内购 · 无广告 · 无遥测</li>
           <li>存档只留本机</li>
         </ul>
         <div class="hero-media-bar">
-          <span>首屏为 15–20 秒静音循环：1.0 实机画面静帧剪辑（2026-12-19 线上实拍，非录屏）；主预告片见交付目录 deliver/W7-F1。</span>
+          <span>首屏为 12 秒静音循环：H5 真实构建实机画面（标题页 / 进场 CG 山门全景 / 回旧场景 / 渡劫 / 结局，非预告片）；主预告片位见下方 #trailer，公开播放链接待用户定。</span>
           <button class="motion-btn" id="motion-toggle" type="button" aria-pressed="false">暂停动效</button>
         </div>
       </div>
@@ -488,7 +519,7 @@
           <p>渡劫成或不成，都会进大限页：写这一世停在第几章、账上还剩几笔、判词是什么。</p>
           <ul>
             <li>12 类终局；下一世换一种活法，图鉴、残念与旧物跟着走</li>
-            <li>后山五景 20 处观景点；云游御剑三段路、6 处见闻；12 人立绘、40 枚图标</li>
+            <li>后山五景 20 处观景点；12 人立绘、40 枚图标</li>
             <li>结局页可生成本机分享卡（碑帖 / 命簿 / 山门三版式），不上传存档</li>
           </ul>
         </article>
@@ -504,7 +535,7 @@
           <p class="kicker">内容体量（R-19-01 FINAL 口径）</p>
           <h2>755 张事件卡，385,679 中文字</h2>
         </div>
-        <p class="source">数字来源：R-19-01（2026-12-19 最终口径）+ 1.0-rc2 合流树实测（755 / 385,679 / 开篇 68 / 回响链 72）；截图来源：1.0-rc 线上实拍（W7-F2，2026-12-19）；基线 lingxu/integration@d769fbb。</p>
+        <p class="source">数字来源：R-19-01（2026-12-19 裁决，唯一对外口径）；截图来源：H5 真实构建走查（1.0-rc.3 候选树 1868dd9，走查证据 00ead95；标题定稿 A、场景回旧图）。</p>
       </div>
       <div class="stat-grid">
         <div class="stat"><b>755</b><span>事件卡（含 W7 新增事件）</span></div>
@@ -514,7 +545,32 @@
         <div class="stat"><b>54</b><span>主线节点（4 章）</span></div>
         <div class="stat"><b>244 · 190</b><span>图鉴 244 项（去重 190 项）</span></div>
         <div class="stat"><b>385,679</b><span>中文字（<code>src/data_*.js</code>，约 38.6 万字）</span></div>
-        <div class="stat"><b>12</b><span>类终局</span></div>
+        <div class="stat"><b>12</b><span>类终局（280 世 12/12，合并最高 11.43%）</span></div>
+        <div class="stat"><b>129</b><span>单世中位事件卡（纯读 77–80 分 / 含决策 95–98 分）</span></div>
+        <div class="stat"><b>0.04%</b><span>单世重复率</span></div>
+        <div class="stat"><b>22.5%</b><span>单 seed 最坏结局占比（seed1，随机方差；如实披露）</span></div>
+        <div class="stat"><b>100%</b><span>稀有层 300 世覆盖</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 预告片位 -->
+  <section class="section-pad" id="trailer" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <p class="kicker">预告片位</p>
+          <h2>主预告片 · 新旧混排重剪</h2>
+          <p class="lead">W8-B-MIX 已按 H5 真实构建重剪：16:9 1080p 52s 与 9:16 30s，母版在 <code>docs/store/trailer/</code>（镜头表与哈希同目录）；画面全部取自 H5 构建（标题页 / 进场 CG 山门全景 / 12 场景 / 首卡 / 渡劫 / 结局）。公开播放链接<strong>待用户定</strong>，本页不放虚构地址。</p>
+        </div>
+      </div>
+      <div class="trailer-slot" role="img" aria-label="主预告片海报：W8-B-MIX 重剪">
+        <img src="trailer/cover-16x9.jpg" alt="W8-B-MIX 主预告片封面帧（H5 标题页）" width="1920" height="1080" loading="lazy">
+        <div class="trailer-mask">
+          <span class="btn-tag">母版已入 docs/store/trailer/</span>
+          <b>16:9 1080p 52s · 9:16 30s</b>
+          <em>公开播放链接待用户定；当前不放 404 或虚构地址</em>
+        </div>
       </div>
     </div>
   </section>
@@ -526,72 +582,72 @@
         <div>
           <p class="kicker">实机画面</p>
           <h2>截图画廊 8 张</h2>
-          <p class="lead">1920×1080，1.0 实机画面；由 W7-F2 采集，无调试层、无合成界面。</p>
+          <p class="lead">1920×1080，全部取自 H5 真实构建（1.0-rc.3 候选树 1868dd9，走查证据 00ead95；1.0-rc.2 之后的标题定稿 A 与场景回旧图已生效）；无调试层、无合成界面。</p>
         </div>
       </div>
       <div class="gallery-grid">
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s03-event-1920x1080.png" alt="事件卡炉边那碗药与四个选项" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s01-first-card-1920x1080.png" alt="首卡出身进门四个出身选项" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>选择落账 · 炉边那碗药</b>：选项写明「欠一碗药钱」「摸出灵石付了 −3 灵石」「说不必，我自己熬」「顺路捎一程 −1 年 · 灵石 +12」。</figcaption>
+          <figcaption><b>首卡 · 你从哪儿来</b>：出身·进门，四个出身选项各写清寿元、所得与落籍。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s02-map-1920x1080.png" alt="舆图与六种年度行动底栏" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s02-map-1920x1080.png" alt="舆图与六种年度行动底栏" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>一年一格 · 舆图</b>：宗门广场、藏经阁、炼丹房、剑冢、渡劫台、符山、阵眼、洞府、后山秘境、迷雾森林；底栏为六种年度行动。</figcaption>
+          <figcaption><b>一年一格 · 舆图</b>：回旧水墨舆图（<code>sect-map-hi</code>）；底栏为六种年度行动。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s05-echo-1920x1080.png" alt="到期回响事件卡裴七的一枚旧铜钱" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s03-gate-1920x1080.png" alt="山门回旧图与可交互热点" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>到期回响 · 裴七的一枚旧铜钱</b>：账上的年份到了，旧物与旧话被翻出来重新问一遍。</figcaption>
+          <figcaption><b>山门 · 回旧图</b>：雾中石门与山阶（<code>gate-v2</code>），场景热点可点。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s04-ledger-1920x1080.png" alt="因果账面板与处置选项" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s04-library-1920x1080.png" alt="藏经阁回旧图" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>因果账 · 可处置</b>：欠谁、多少、哪年到期逐笔列出，可了结、以物抵、缓几年、推掉，也能转、托人代还、以命抵、背业清账。</figcaption>
+          <figcaption><b>藏经阁</b>：回旧全景图（<code>pano/library</code>），经卷与藏经阁主体。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s14-trib-1920x1080.png" alt="渡劫三问面板" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s05-sword-1920x1080.png" alt="剑冢回旧图与中央断水剑" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>渡劫三问</b>：你怕死吗、你悔过吗、你还修吗；问题引用这一世写下过的年份和原话。</figcaption>
+          <figcaption><b>剑冢</b>：回旧全景图（<code>pano/sword</code>），万剑与中央剑台。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s06-fate-1920x1080.png" alt="开局命格三选一翻牌界面" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s06-trib-question-1920x1080.png" alt="渡劫三问第一问面板" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>开局命格 · 三选一</b>：命 / 运 / 劫三张牌翻面，每张一句白话解释；可跳过，之后在命簿回看。</figcaption>
+          <figcaption><b>渡劫三问 · 第一问</b>：你怕死吗；回答会改渡劫率与大限判词。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s07-duel-1920x1080.png" alt="试炼斗法三回合界面" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s07-trib-after-1920x1080.png" alt="渡劫台雷散结算面板" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>试炼斗法</b>：3 回合，每回合 2 选 1（攻 / 守 / 术），敌方意图明示；失败不清空进度。</figcaption>
+          <figcaption><b>渡劫台 · 雷散</b>：雷散之后进大限结算，账与旧话都会写进判词。</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot-frame">
-            <img src="img/w7f2-s08-craft-1920x1080.png" alt="丹道制符面板与四档火候" width="1920" height="1080" loading="lazy">
+            <img src="img/h5mix-s08-ending-1920x1080.png" alt="结局大限雷页面" width="1920" height="1080" loading="lazy">
           </div>
-          <figcaption><b>丹道制符</b>：文火 / 武火 / 猛火 / 三煨四档火候；成功率、品质、耗时与失败代价写在同一屏。</figcaption>
+          <figcaption><b>结局 / 大限页</b>：大限·雷；这一世停在哪一章、账上还剩几笔、判词是什么。</figcaption>
         </figure>
       </div>
 
       <div class="mobile-proof" aria-label="移动端实拍">
         <div class="phone-row">
           <div class="phone-frame">
-            <img src="img/w7f2-s03-event-390x844.png" alt="390 宽移动端事件卡实拍" width="390" height="844" loading="lazy">
+            <img src="img/h5mix-m01-first-card-390x844.png" alt="390 宽移动端首卡实拍" width="390" height="844" loading="lazy">
           </div>
           <div class="phone-frame">
-            <img src="img/w7f2-s14-trib-390x844.png" alt="390 宽移动端渡劫三问实拍" width="390" height="844" loading="lazy">
+            <img src="img/h5mix-m02-gate-390x844.png" alt="390 宽移动端山门场景实拍" width="390" height="844" loading="lazy">
           </div>
         </div>
         <div class="mobile-copy">
           <h3>390×844 移动端</h3>
-          <p>事件卡与渡劫三问在 390 宽下无横向滚动，选项与正文一屏可读；触控目标不小于 44px。桌面键鼠是主操作方式，移动端为适配支持；本页同样按 390 宽排版验收。</p>
+          <p>首卡与山门场景在 390 宽下无横向滚动，选项与正文一屏可读；触控目标不小于 44px。桌面键鼠是主操作方式，移动端为适配支持；本页同样按 390 宽排版验收。</p>
         </div>
       </div>
     </div>
@@ -652,9 +708,9 @@
           <div class="cta-actions">
             <a class="btn btn-primary" href="https://xiuxian1-a10.pages.dev/" target="_blank" rel="noopener noreferrer">打开网页试玩 · 1.0.0-rc.2</a>
             <a class="btn btn-ghost" href="/">同站游戏首页（/）</a>
-            <button class="btn btn-ghost" type="button" disabled>Steam 愿望单 <span class="btn-tag">未上线</span></button>
+            <button class="btn btn-ghost" type="button" disabled>Steam 商店页 / 愿望单 <span class="btn-tag">待用户定</span></button>
           </div>
-          <p class="cta-note">可玩包与下载入口以官方发布为准；本页不提供虚构下载地址。真人试玩 <b>0/5</b>，尚无 5 位真人的原始记录。</p>
+          <p class="cta-note">可玩包与下载入口以官方发布为准；本页不提供虚构下载地址。价格、发售日、运营主体与 Steam Store 链接 <b>待用户定</b>。真人试玩 <b>0/5</b>，尚无 5 位真人的原始记录。</p>
         </div>
         <div class="status-side">
           <h3>版本与状态</h3>
@@ -662,7 +718,7 @@
             <li><b>1.0.0-rc.2</b>：线上网页版已可玩（正式版 1.0.0 收口中；入口与指纹以官方线上为准）。</li>
             <li><b>单机 · 离线 · 简体中文 · 12+</b>：无账号、无联机、无内购、无广告、无遥测。</li>
             <li><b>授权未清完</b>：W7 新增 88 条 BLOCKED；真人试玩 0/5；AI 披露与授权细节见 FAQ。</li>
-            <li><b>价格 / 发售日 / 主体 / 发行商</b>：均待用户定，本页不写发行商关系。</li>
+            <li><b>价格 / 发售日 / 运营主体 / 发行商 / Store 链接</b>：均待用户定，本页不写发行商关系、不放虚构 Store 链接。</li>
           </ul>
         </div>
       </div>
@@ -678,21 +734,21 @@
         <details class="faq" open>
           <summary>单世时长？</summary>
           <div class="faq-body">
-            <p>40 世模拟中位 <b>129 张事件卡</b>；单世约 <b>1.5–1.7 小时</b>（含决策实读 ≈<b>98 分钟</b>），纯读约 <b>75–80 分钟</b>（40 世中位：纯读 77 分 / 实读 80 分，含决策 95 分 / 实读 98 分）。</p>
-            <p>这些是 40 世模拟数据（R-19-01），不是真人试玩统计；真人试玩当前 <b>0/5</b>。</p>
+            <p>40 世模拟中位 <b>129 张事件卡</b>；单世约 <b>1.5–1.7 小时</b>（含决策实读 ≈<b>98 分钟</b>），纯读约 <b>75–80 分钟</b>（40 世中位：纯读 77 分 / 实读 80 分，含决策 95 分 / 实读 98 分）；对外写「单世约 1.5–1.7 小时（含决策实读约 98 分钟），纯读约 75–80 分钟」。</p>
+            <p>40 世模拟重复率 <b>0.04%</b>、空档年 0；这些是模拟数据（R-19-01），不是真人试玩统计；真人试玩当前 <b>0/5</b>。</p>
           </div>
         </details>
         <details class="faq">
           <summary>有多少结局？现在都能走到吗？</summary>
           <div class="faq-body">
             <p>12 类终局：<b>碑 / 还 / 推 / 回 / 无名 / 雷 / 出 / 账 / 井 / 灯 / 魔 / 传</b>。大限页写这一世停在哪一章、账上还剩几笔没清，并给出判词；结局页可生成本机分享卡。</p>
-            <p>覆盖事实（R-19-01 FINAL）：<b>280 世（7 seed × 40 世）12/12 类可达，合并最高占比 11.43%</b>；默认 seed 40 世为 10/12（不保底）。单 seed 最坏 22.5% 属随机方差，如实披露；不承诺每个 seed ≤17.5%。</p>
+            <p>覆盖事实（R-19-01 FINAL）：<b>280 世（7 seed × 40 世）12/12 类可达，合并最高占比 11.43%</b>；默认 seed 40 世为 10/12（不保底）。单 seed 最坏 22.5%（seed1）属随机方差，如实披露；不承诺每个 seed ≤17.5%。</p>
           </div>
         </details>
         <details class="faq">
           <summary>AI 生成内容怎么披露？</summary>
           <div class="faq-body">
-            <p>本作在开发中使用生成式 AI 工具，<b>全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型</b>：</p>
+            <p>本作在开发中使用生成式 AI 工具，<b>全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型</b>。总口径：<b>AI 辅助美术（AI 生成 + 人工筛选/修整）+ 程序化音效 + 原创文本</b>。</p>
             <ul>
               <li><b>文本</b>：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。</li>
               <li><b>图像</b>：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。</li>
@@ -700,7 +756,7 @@
               <li><b>视频</b>：开场动画为 AI 生成视频，经剪辑与画幅处理。</li>
               <li><b>3D</b>：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。</li>
             </ul>
-            <p>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘同属预生成 AI 图像，平台条款与生成记录尚未归档，L-02 标 <b>BLOCKED</b>。</p>
+            <p>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘同属预生成 AI 图像，平台条款与生成记录尚未归档，L-02 标 <b>BLOCKED</b>；本页截图取自 H5 真实构建（场景为 H1 回旧图、标题为 H2 定稿 A），其中所呈现的游戏内图像沿用同一 AI 披露口径。</p>
           </div>
         </details>
         <details class="faq">
@@ -718,7 +774,7 @@
         <details class="faq">
           <summary>配置要求是什么？</summary>
           <div class="faq-body">
-            <p>桌面端需求为<b>暂定值</b>，待 K-02 桌面壳实测回填：</p>
+            <p>桌面端需求为<b>暂定值</b>，待桌面壳实测与 W8-A6 可玩包回填；网页版以支持 WebGL2 的桌面浏览器为准：</p>
             <table class="faq-table">
               <thead><tr><th>项目</th><th>最低</th><th>推荐</th></tr></thead>
               <tbody>
@@ -731,6 +787,13 @@
               </tbody>
             </table>
             <p>网页版可在桌面浏览器直接运行；390 宽移动端已做适配，但不是主操作方式，不做多语言承诺。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>多少钱？什么时候发售？Steam 链接在哪里？</summary>
+          <div class="faq-body">
+            <p><span class="status-flag">待用户定</span><b>价格、发售日、上线地区、运营主体 / 发行商、Steam Store 链接</b> 均未确定，本页只留占位，不写虚构日期、价格或链接。</p>
+            <p>当前可玩的是网页试玩 <b>1.0.0-rc.2</b>；Steam 商店页与愿望单入口尚未上线。</p>
           </div>
         </details>
         <details class="faq">
@@ -759,7 +822,7 @@
     <div class="foot-grid">
       <div class="foot-col">
         <h3>AI 生成内容披露（预生成）</h3>
-        <p>本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。</p>
+        <p>本作在开发中使用了生成式 AI 工具，全部内容在发售前生成完毕，游戏运行时不调用任何 AI 模型。总口径：<b>AI 辅助美术（AI 生成 + 人工筛选/修整）+ 程序化音效 + 原创文本</b>。</p>
         <ul>
           <li>文本：事件卡、人物对话与叙述文本由生成式 AI 辅助起草，再由开发者逐条改写、审校。</li>
           <li>图像：场景全景、舆图、事件 CG、人物立绘、部分道具贴图为 AI 生成图像，经人工挑选与后期处理。</li>
@@ -768,7 +831,7 @@
           <li>3D：后山秘境五景的场景、贴图与音效由代码程序化生成（非 AI 模型输出）；后山 hub 与秘境四图的部分 3D 资产由 AI 3D 生成工具产出。</li>
           <li>以上内容不涉及对在世艺术家具体作品的模仿，也不含第三方 IP 角色。</li>
         </ul>
-        <p style="margin-top:10px">W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘为预生成 AI 图像，平台条款与生成记录未归档，L-02 标 <b>BLOCKED</b>；Steam AI 披露回执（G-04）待补。</p>
+        <p style="margin-top:10px">W7-B1 主视觉、W7-B2 高光事件插画、W7-B3 立绘为预生成 AI 图像，平台条款与生成记录未归档，L-02 标 <b>BLOCKED</b>；Steam AI 披露回执（G-04）待补。本页主视觉与截图为 H5 真实构建（H2 标题定稿 A + H1 回旧场景）；<code>*-v3</code> 仅作事件 CG / 画廊 / 商店图候选，未作场景背景。</p>
       </div>
 
       <div class="foot-side">
@@ -777,6 +840,7 @@
           <ul>
             <li><b>基线 L-02</b>：130 条 CLEAR。</li>
             <li><b>W7 新增</b>：88 条 BLOCKED（B1 12 + B2 60 + B3 16）；发布树台账另有 247 条 BLOCKED（历史口径）。</li>
+            <li><b>音频</b>：H4 已回旧 8 首 BGM（<code>bgm-1..6</code> / <code>battle</code> / <code>ending</code>）；授权凭证待用户确认，不宣称 BGM 已清权。</li>
             <li><b>结论</b>：不宣称全部素材已获商用授权，不写 BGM 已清权；待 AI 披露回执与法务签收。</li>
             <li><b>本页</b>：静态页面，图片与视频均为本地文件，不加载第三方字体、图床或统计脚本。</li>
           </ul>
@@ -787,17 +851,26 @@
           <p>本作含打斗、生死与旧伤情节，建议 12 周岁以上玩家游玩。<span class="age-line">12+</span></p>
           <h3>版本与构建</h3>
           <div class="version-block">
-            <p>版本：<b>1.0.0-rc.2</b>（正式版 1.0.0 收口中；口径基线 <code>lingxu/integration@e2de4f80</code>）</p>
-            <p>截图：1.0 实机画面（W7-F2，2026-12-19）</p>
-            <p>首屏循环：15–20 秒静音静帧剪辑（<code>media/landing-loop-1080p.mp4</code>，无音轨）；主预告片见交付目录 deliver/W7-F1</p>
+            <p>版本：<b>1.0 商店页稿（新旧混排）</b>（当前线上 1.0.0-rc.2；本页构建来源 <code>deliver/R21-H5@1868dd9</code>，版本号未改；口径 R-19-01；正式版号待 lead 定）</p>
+            <p>截图：H5 真实构建走查（1920×1080 / 390×844；证据提交 00ead95；标题 H2 定稿 A、12 场景 H1 回旧图、无旧图/纸卡 UI）</p>
+            <p>首屏循环：12 秒静音循环（<code>media/landing-loop-1080p.mp4</code>，无音轨；画面全部取自 H5 实机截图）；主预告片母版见 <code>docs/store/trailer/</code>（<a href="#trailer">#trailer</a>，公开链接待用户定）</p>
+            <p>Steam 胶囊：<code>capsule/capsule_main_616x353.png</code> / <code>capsule_header_460x215.png</code> / <code>capsule_hero_1920x620.png</code>（底图 H5 标题页；keyart 系列 BLOCKED 待闭环）</p>
           </div>
         </div>
       </div>
     </div>
 
+    <div class="release-slots" aria-label="发行信息占位与合规链接">
+      <div class="release-slot"><span>价格</span><b>待用户定</b></div>
+      <div class="release-slot"><span>发售日</span><b>待用户定</b></div>
+      <div class="release-slot"><span>运营主体 / 发行商</span><b>待用户定</b></div>
+      <div class="release-slot"><span>Steam Store 链接</span><b>待用户定（未上架）</b></div>
+      <div class="release-slot"><span>合规文档</span><b><a href="privacy.html">隐私政策</a> · <a href="terms.html">用户协议</a></b></div>
+    </div>
+
     <div class="foot-bottom">
       <p>© 2026 灵墟项目组 · 单机 · 离线 · 简体中文 · 12+</p>
-      <p>本页为发行前展示稿，未上 Steam；价格、折扣、发售日、上线地区、运营主体、发行商与联系邮箱均为「待用户定」，未公布任何发行商或平台合作关系。真人试玩 0/5；W7 新增素材 88 条 BLOCKED。</p>
+      <p>本页为 1.0 商店页展示稿（非正式 Steam 商店页），未上 Steam；价格、折扣、发售日、上线地区、运营主体、发行商、联系方式与 Store 链接均为「待用户定」，未公布任何发行商或平台合作关系。<a href="privacy.html">隐私政策</a> · <a href="terms.html">用户协议</a>。真人试玩 0/5；W7 新增素材 88 条 BLOCKED；旧 8 首 BGM 授权待用户确认。</p>
     </div>
   </div>
 </footer>
