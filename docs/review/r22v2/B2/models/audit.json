@@ -1,0 +1,547 @@
+{
+  "skeleton_reference": "public/assets/models/heromask-lite.glb",
+  "main_bones_expected": 22,
+  "max_rest_diff_vs_reference": 1.4e-05,
+  "models": [
+    {
+      "id": "protagonist",
+      "file": "public/assets/backhill/char/protagonist.glb",
+      "bytes": 2152120,
+      "sha256": "21800ad65d705ba0a6eabfcdaac51ceb11fece2e3b34085c1fa26daa3094bae5",
+      "tris": 10988,
+      "verts": 6808,
+      "budget_tris": 40000,
+      "within_budget": true,
+      "materials": 10,
+      "images": [
+        {
+          "name": "atlas_normal",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_base",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_orm",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        }
+      ],
+      "texture_max_side": 1280,
+      "joints": 22,
+      "joint_names": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "walk",
+          "channels": 23,
+          "dur": 1.33
+        },
+        {
+          "name": "run",
+          "channels": 23,
+          "dur": 0.93
+        },
+        {
+          "name": "sprint",
+          "channels": 23,
+          "dur": 0.67
+        },
+        {
+          "name": "Sword_Regular_A",
+          "channels": 23,
+          "dur": 0.43
+        },
+        {
+          "name": "Sword_Regular_B",
+          "channels": 23,
+          "dur": 0.53
+        },
+        {
+          "name": "Sword_Regular_C",
+          "channels": 23,
+          "dur": 2.0
+        },
+        {
+          "name": "Sword_Heavy_Combo",
+          "channels": 23,
+          "dur": 4.33
+        },
+        {
+          "name": "Sword_Regular_Combo",
+          "channels": 23,
+          "dur": 3.0
+        },
+        {
+          "name": "Sword_Idle",
+          "channels": 23,
+          "dur": 1.67
+        },
+        {
+          "name": "Sword_Block",
+          "channels": 23,
+          "dur": 1.23
+        },
+        {
+          "name": "Sword_Dash",
+          "channels": 23,
+          "dur": 1.57
+        },
+        {
+          "name": "CAST_Q",
+          "channels": 23,
+          "dur": 0.5
+        },
+        {
+          "name": "CAST_E",
+          "channels": 23,
+          "dur": 2.0
+        },
+        {
+          "name": "CAST_R",
+          "channels": 23,
+          "dur": 4.33
+        },
+        {
+          "name": "dodge",
+          "channels": 23,
+          "dur": 1.47
+        },
+        {
+          "name": "Hit_Chest",
+          "channels": 23,
+          "dur": 0.33
+        },
+        {
+          "name": "Hit_Head",
+          "channels": 23,
+          "dur": 0.4
+        },
+        {
+          "name": "Hit_Knockback",
+          "channels": 23,
+          "dur": 0.83
+        },
+        {
+          "name": "Death01",
+          "channels": 23,
+          "dur": 2.37
+        }
+      ],
+      "rest_diff_vs_heromask": 1.4e-05
+    },
+    {
+      "id": "tower-keeper",
+      "file": "public/assets/backhill/char/tower-keeper.glb",
+      "bytes": 1892876,
+      "sha256": "d0da84541f463a8e69195c25521fd9fd626edf2577caa9617685916eb03ad082",
+      "tris": 12002,
+      "verts": 7548,
+      "budget_tris": 20000,
+      "within_budget": true,
+      "materials": 9,
+      "images": [
+        {
+          "name": "atlas_normal",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_base",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_orm",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        }
+      ],
+      "texture_max_side": 1280,
+      "joints": 22,
+      "joint_names": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "look",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "salute",
+          "channels": 23,
+          "dur": 2.37
+        },
+        {
+          "name": "guide",
+          "channels": 23,
+          "dur": 1.33
+        },
+        {
+          "name": "Sword_Regular_A",
+          "channels": 23,
+          "dur": 0.43
+        },
+        {
+          "name": "Sword_Regular_B",
+          "channels": 23,
+          "dur": 0.53
+        },
+        {
+          "name": "Sword_Regular_C",
+          "channels": 23,
+          "dur": 2.0
+        }
+      ],
+      "rest_diff_vs_heromask": 1.4e-05
+    },
+    {
+      "id": "gatekeeper",
+      "file": "public/assets/backhill/char/gatekeeper.glb",
+      "bytes": 1735380,
+      "sha256": "4342b41c53e4273aae3c874d589e67abd937981ab1b9a3e57c487aa5d39f95af",
+      "tris": 8548,
+      "verts": 5410,
+      "budget_tris": 20000,
+      "within_budget": true,
+      "materials": 13,
+      "images": [
+        {
+          "name": "atlas_normal",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_base",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_orm",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        }
+      ],
+      "texture_max_side": 1280,
+      "joints": 22,
+      "joint_names": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "look",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "salute",
+          "channels": 23,
+          "dur": 2.0
+        },
+        {
+          "name": "guide",
+          "channels": 23,
+          "dur": 1.33
+        },
+        {
+          "name": "Sword_Regular_A",
+          "channels": 23,
+          "dur": 0.43
+        },
+        {
+          "name": "Sword_Regular_B",
+          "channels": 23,
+          "dur": 0.53
+        }
+      ],
+      "rest_diff_vs_heromask": 1.4e-05
+    },
+    {
+      "id": "lantern-maiden",
+      "file": "public/assets/backhill/char/lantern-maiden.glb",
+      "bytes": 1728408,
+      "sha256": "6541127620ed7315b0169fec3bcdac5327e04cb0e0307d3d322c327d15b826c0",
+      "tris": 9012,
+      "verts": 5663,
+      "budget_tris": 20000,
+      "within_budget": true,
+      "materials": 10,
+      "images": [
+        {
+          "name": "atlas_normal",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_base",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_orm",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        }
+      ],
+      "texture_max_side": 1280,
+      "joints": 22,
+      "joint_names": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "look",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "salute",
+          "channels": 23,
+          "dur": 2.37
+        },
+        {
+          "name": "guide",
+          "channels": 23,
+          "dur": 1.33
+        }
+      ],
+      "rest_diff_vs_heromask": 1.4e-05
+    },
+    {
+      "id": "ember-keeper",
+      "file": "public/assets/backhill/char/ember-keeper.glb",
+      "bytes": 1780108,
+      "sha256": "9c12dfbaa2925caf4e2c1bbf9f03fa760f86922bdc3f3fd0cbf2ea67853dc57c",
+      "tris": 9804,
+      "verts": 6283,
+      "budget_tris": 20000,
+      "within_budget": true,
+      "materials": 13,
+      "images": [
+        {
+          "name": "atlas_normal",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_base",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        },
+        {
+          "name": "atlas_orm",
+          "mime": "image/png",
+          "size": [
+            1280,
+            1024
+          ]
+        }
+      ],
+      "texture_max_side": 1280,
+      "joints": 22,
+      "joint_names": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "look",
+          "channels": 23,
+          "dur": 2.5
+        },
+        {
+          "name": "salute",
+          "channels": 23,
+          "dur": 2.37
+        },
+        {
+          "name": "guide",
+          "channels": 23,
+          "dur": 1.33
+        },
+        {
+          "name": "Sword_Regular_A",
+          "channels": 23,
+          "dur": 0.43
+        }
+      ],
+      "rest_diff_vs_heromask": 1.4e-05
+    }
+  ]
+}

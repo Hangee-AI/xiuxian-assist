@@ -107,6 +107,8 @@ ensureDir('mega');
 ensureDir('dungeon');
 ensureDir('anim');
 ensureDir('abyss', new Set(['concept']));
+// R-22 v2 · B2：后山五角色新模型（public/assets/backhill/char/*.glb）
+ensureDir('backhill', new Set(['_backup']));
 
 const kb = (f) => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(0);
 console.log(`✓ dist/backhill.html + backhill.js (${kb('backhill.js')} KB)`);
