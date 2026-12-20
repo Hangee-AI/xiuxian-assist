@@ -1,0 +1,726 @@
+{
+  "task": "R-23 D1",
+  "page": "/workspace/repo/docs/review/audio-audition/index.html",
+  "items": 24,
+  "audios": 72,
+  "playable": 72,
+  "played": 72,
+  "errors": [],
+  "external_requests": [],
+  "selection": {
+    "savedCount": 24,
+    "saved": {
+      "01-click-confirm": "A",
+      "02-upgrade": "A",
+      "03-evolve": "B",
+      "04-hit": "A",
+      "05-death": "C",
+      "06-pickup": "C",
+      "07-cannon": "A",
+      "08-impact": "A",
+      "09-boss-phase": "A",
+      "10-wave-combo": "A",
+      "11-page-turn": "A",
+      "12-error": "A",
+      "13-title-enter": "A",
+      "14-card-flip": "A",
+      "15-brush-write": "A",
+      "16-seal-stamp": "A",
+      "17-ledger-settle": "A",
+      "18-thunder": "A",
+      "19-sword-ring": "A",
+      "20-break-fail": "A",
+      "21-skill": "A",
+      "22-echo": "A",
+      "23-annual-action": "A",
+      "24-lamp": "A"
+    },
+    "progress": "已选 24 / 24"
+  },
+  "exports": {
+    "csv": {
+      "ok": true,
+      "bytes": 2060,
+      "lines": 25,
+      "head": [
+        "序号,音效ID,音效名称,选择(A/B/C),候选风格,试听文件,备注",
+        "\"1\",\"01-click-confirm\",\"点击 / 确认\",\"A\",\"木鱼轻点\",\"audio/01-click-confirm-A.mp3\",\"\"",
+        "\"2\",\"02-upgrade\",\"升级\",\"A\",\"木琴上行\",\"audio/02-upgrade-A.mp3\",\"\""
+      ]
+    },
+    "json": {
+      "ok": true,
+      "bytes": 7960,
+      "lines": 294,
+      "head": [
+        "{",
+        "  \"picked\": {",
+        "    \"01-click-confirm\": \"A\","
+      ]
+    },
+    "md_preview": {
+      "ok": true,
+      "lines": 26,
+      "head": [
+        "| 序号 | 音效ID | 音效名称 | 推荐 | 理由 | 选择(A/B/C) | 候选风格 | 备注 |",
+        "|---:|---|---|---|---|---|---|---|",
+        "| 1 | 01-click-confirm | 点击 / 确认 | A | 暖木最稳，连续点击不累耳，也不抢旁白。 | A | 木鱼轻点 |  |"
+      ]
+    }
+  },
+  "play_details": [
+    {
+      "idx": 1,
+      "src": "audio/01-click-confirm-A.mp3",
+      "ok": true,
+      "t": 0.057,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 2,
+      "src": "audio/01-click-confirm-B.mp3",
+      "ok": true,
+      "t": 0.044,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 3,
+      "src": "audio/01-click-confirm-C.mp3",
+      "ok": true,
+      "t": 0.051,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 4,
+      "src": "audio/02-upgrade-A.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 5,
+      "src": "audio/02-upgrade-B.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 6,
+      "src": "audio/02-upgrade-C.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 7,
+      "src": "audio/03-evolve-A.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 8,
+      "src": "audio/03-evolve-B.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 9,
+      "src": "audio/03-evolve-C.mp3",
+      "ok": true,
+      "t": 0.041,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 10,
+      "src": "audio/04-hit-A.mp3",
+      "ok": true,
+      "t": 0.051,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 11,
+      "src": "audio/04-hit-B.mp3",
+      "ok": true,
+      "t": 0.075,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 12,
+      "src": "audio/04-hit-C.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.42,
+      "err": null
+    },
+    {
+      "idx": 13,
+      "src": "audio/05-death-A.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 14,
+      "src": "audio/05-death-B.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 15,
+      "src": "audio/05-death-C.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 16,
+      "src": "audio/06-pickup-A.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 17,
+      "src": "audio/06-pickup-B.mp3",
+      "ok": true,
+      "t": 0.041,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 18,
+      "src": "audio/06-pickup-C.mp3",
+      "ok": true,
+      "t": 0.048,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 19,
+      "src": "audio/07-cannon-A.mp3",
+      "ok": true,
+      "t": 0.072,
+      "ready": 4,
+      "dur": 0.52,
+      "err": null
+    },
+    {
+      "idx": 20,
+      "src": "audio/07-cannon-B.mp3",
+      "ok": true,
+      "t": 0.073,
+      "ready": 4,
+      "dur": 0.52,
+      "err": null
+    },
+    {
+      "idx": 21,
+      "src": "audio/07-cannon-C.mp3",
+      "ok": true,
+      "t": 0.074,
+      "ready": 4,
+      "dur": 0.52,
+      "err": null
+    },
+    {
+      "idx": 22,
+      "src": "audio/08-impact-A.mp3",
+      "ok": true,
+      "t": 0.075,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 23,
+      "src": "audio/08-impact-B.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 24,
+      "src": "audio/08-impact-C.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.4,
+      "err": null
+    },
+    {
+      "idx": 25,
+      "src": "audio/09-boss-phase-A.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 26,
+      "src": "audio/09-boss-phase-B.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 27,
+      "src": "audio/09-boss-phase-C.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 28,
+      "src": "audio/10-wave-combo-A.mp3",
+      "ok": true,
+      "t": 0.04,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 29,
+      "src": "audio/10-wave-combo-B.mp3",
+      "ok": true,
+      "t": 0.047,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 30,
+      "src": "audio/10-wave-combo-C.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.54,
+      "err": null
+    },
+    {
+      "idx": 31,
+      "src": "audio/11-page-turn-A.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.48,
+      "err": null
+    },
+    {
+      "idx": 32,
+      "src": "audio/11-page-turn-B.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.48,
+      "err": null
+    },
+    {
+      "idx": 33,
+      "src": "audio/11-page-turn-C.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.48,
+      "err": null
+    },
+    {
+      "idx": 34,
+      "src": "audio/12-error-A.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 0.44,
+      "err": null
+    },
+    {
+      "idx": 35,
+      "src": "audio/12-error-B.mp3",
+      "ok": true,
+      "t": 0.045,
+      "ready": 4,
+      "dur": 0.44,
+      "err": null
+    },
+    {
+      "idx": 36,
+      "src": "audio/12-error-C.mp3",
+      "ok": true,
+      "t": 0.069,
+      "ready": 4,
+      "dur": 0.44,
+      "err": null
+    },
+    {
+      "idx": 37,
+      "src": "audio/13-title-enter-A.mp3",
+      "ok": true,
+      "t": 0.074,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    },
+    {
+      "idx": 38,
+      "src": "audio/13-title-enter-B.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    },
+    {
+      "idx": 39,
+      "src": "audio/13-title-enter-C.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    },
+    {
+      "idx": 40,
+      "src": "audio/14-card-flip-A.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 41,
+      "src": "audio/14-card-flip-B.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 42,
+      "src": "audio/14-card-flip-C.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 43,
+      "src": "audio/15-brush-write-A.mp3",
+      "ok": true,
+      "t": 0.041,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 44,
+      "src": "audio/15-brush-write-B.mp3",
+      "ok": true,
+      "t": 0.049,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 45,
+      "src": "audio/15-brush-write-C.mp3",
+      "ok": true,
+      "t": 0.072,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 46,
+      "src": "audio/16-seal-stamp-A.mp3",
+      "ok": true,
+      "t": 0.073,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 47,
+      "src": "audio/16-seal-stamp-B.mp3",
+      "ok": true,
+      "t": 0.073,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 48,
+      "src": "audio/16-seal-stamp-C.mp3",
+      "ok": true,
+      "t": 0.074,
+      "ready": 4,
+      "dur": 0.46,
+      "err": null
+    },
+    {
+      "idx": 49,
+      "src": "audio/17-ledger-settle-A.mp3",
+      "ok": true,
+      "t": 0.075,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 50,
+      "src": "audio/17-ledger-settle-B.mp3",
+      "ok": true,
+      "t": 0.075,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 51,
+      "src": "audio/17-ledger-settle-C.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 52,
+      "src": "audio/18-thunder-A.mp3",
+      "ok": true,
+      "t": 0.04,
+      "ready": 4,
+      "dur": 1.2,
+      "err": null
+    },
+    {
+      "idx": 53,
+      "src": "audio/18-thunder-B.mp3",
+      "ok": true,
+      "t": 0.054,
+      "ready": 4,
+      "dur": 1.2,
+      "err": null
+    },
+    {
+      "idx": 54,
+      "src": "audio/18-thunder-C.mp3",
+      "ok": true,
+      "t": 0.08,
+      "ready": 4,
+      "dur": 1.2,
+      "err": null
+    },
+    {
+      "idx": 55,
+      "src": "audio/19-sword-ring-A.mp3",
+      "ok": true,
+      "t": 0.041,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 56,
+      "src": "audio/19-sword-ring-B.mp3",
+      "ok": true,
+      "t": 0.048,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 57,
+      "src": "audio/19-sword-ring-C.mp3",
+      "ok": true,
+      "t": 0.072,
+      "ready": 4,
+      "dur": 0.56,
+      "err": null
+    },
+    {
+      "idx": 58,
+      "src": "audio/20-break-fail-A.mp3",
+      "ok": true,
+      "t": 0.073,
+      "ready": 4,
+      "dur": 0.78,
+      "err": null
+    },
+    {
+      "idx": 59,
+      "src": "audio/20-break-fail-B.mp3",
+      "ok": true,
+      "t": 0.074,
+      "ready": 4,
+      "dur": 0.78,
+      "err": null
+    },
+    {
+      "idx": 60,
+      "src": "audio/20-break-fail-C.mp3",
+      "ok": true,
+      "t": 0.074,
+      "ready": 4,
+      "dur": 0.78,
+      "err": null
+    },
+    {
+      "idx": 61,
+      "src": "audio/21-skill-A.mp3",
+      "ok": true,
+      "t": 0.075,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 62,
+      "src": "audio/21-skill-B.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 63,
+      "src": "audio/21-skill-C.mp3",
+      "ok": true,
+      "t": 0.076,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 64,
+      "src": "audio/22-echo-A.mp3",
+      "ok": true,
+      "t": 0.077,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 65,
+      "src": "audio/22-echo-B.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 66,
+      "src": "audio/22-echo-C.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.6,
+      "err": null
+    },
+    {
+      "idx": 67,
+      "src": "audio/23-annual-action-A.mp3",
+      "ok": true,
+      "t": 0.079,
+      "ready": 4,
+      "dur": 0.5,
+      "err": null
+    },
+    {
+      "idx": 68,
+      "src": "audio/23-annual-action-B.mp3",
+      "ok": true,
+      "t": 0.044,
+      "ready": 4,
+      "dur": 0.5,
+      "err": null
+    },
+    {
+      "idx": 69,
+      "src": "audio/23-annual-action-C.mp3",
+      "ok": true,
+      "t": 0.054,
+      "ready": 4,
+      "dur": 0.5,
+      "err": null
+    },
+    {
+      "idx": 70,
+      "src": "audio/24-lamp-A.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    },
+    {
+      "idx": 71,
+      "src": "audio/24-lamp-B.mp3",
+      "ok": true,
+      "t": 0.078,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    },
+    {
+      "idx": 72,
+      "src": "audio/24-lamp-C.mp3",
+      "ok": true,
+      "t": 0.04,
+      "ready": 4,
+      "dur": 0.58,
+      "err": null
+    }
+  ],
+  "radios": 72,
+  "played_h4": 36,
+  "played_new": 36,
+  "offline_ok": true,
+  "ok": true
+}
