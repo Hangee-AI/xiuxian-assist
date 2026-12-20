@@ -1,0 +1,122 @@
+{
+  "viewports": {
+    "390": {
+      "info": {
+        "shown": true,
+        "title": "谢谢你玩到这里",
+        "tagline": "把这一世讲给朋友听，就是最好的谢礼。",
+        "creditsEntry": "制作名单 · 《灵墟》v1.0.0-rc.2",
+        "skip": "跳过致谢",
+        "boxHeight": 317,
+        "scrollW": 390,
+        "innerW": 390,
+        "pageError": null
+      },
+      "afterSkip": {
+        "hidden": true,
+        "skip": "跳过致谢",
+        "reborn": true
+      },
+      "shot": "/workspace/repo/docs/review/w8/B7/ending-thanks-390.png",
+      "bytes": 196679,
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    "1440": {
+      "info": {
+        "shown": true,
+        "title": "谢谢你玩到这里",
+        "tagline": "把这一世讲给朋友听，就是最好的谢礼。",
+        "creditsEntry": "制作名单 · 《灵墟》v1.0.0-rc.2",
+        "skip": "跳过致谢",
+        "boxHeight": 304,
+        "scrollW": 1440,
+        "innerW": 1440,
+        "pageError": null
+      },
+      "afterSkip": {
+        "hidden": true,
+        "skip": "跳过致谢",
+        "reborn": true
+      },
+      "shot": "/workspace/repo/docs/review/w8/B7/ending-thanks-1440.png",
+      "bytes": 522992,
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  },
+  "pass": 14,
+  "fail": 0,
+  "results": [
+    {
+      "name": "1440 致谢段出现在大限结算页",
+      "ok": true,
+      "note": "title=谢谢你玩到这里"
+    },
+    {
+      "name": "1440 标题/宣传语/制作名单入口/跳过齐全",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 无横向溢出",
+      "ok": true,
+      "note": "1440/1440"
+    },
+    {
+      "name": "1440 截图已落盘",
+      "ok": true,
+      "note": "522992 B"
+    },
+    {
+      "name": "1440 可跳过且不挡重入轮回",
+      "ok": true,
+      "note": "{\"hidden\":true,\"skip\":\"跳过致谢\",\"reborn\":true}"
+    },
+    {
+      "name": "1440 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 关键路径 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 致谢段出现在大限结算页",
+      "ok": true,
+      "note": "title=谢谢你玩到这里"
+    },
+    {
+      "name": "390 标题/宣传语/制作名单入口/跳过齐全",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 无横向溢出",
+      "ok": true,
+      "note": "390/390"
+    },
+    {
+      "name": "390 截图已落盘",
+      "ok": true,
+      "note": "196679 B"
+    },
+    {
+      "name": "390 可跳过且不挡重入轮回",
+      "ok": true,
+      "note": "{\"hidden\":true,\"skip\":\"跳过致谢\",\"reborn\":true}"
+    },
+    {
+      "name": "390 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 关键路径 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    }
+  ]
+}

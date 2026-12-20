@@ -1,4 +1,10 @@
 /* ============================================================================
+ * W8-B7 标注段（2026-12-19 · 碰热文件）：仅在大限 / 离山结算页尾部增加致谢段
+ * endingThanksHtml()（谢谢你玩到这里 + 制作名单入口 + 一句宣传语），可跳过；
+ * 零新机制、不写存档、不改结局判定/路由/存档 key。回滚：删本函数、两处调用、
+ * bindEndingThanks() 与 scenes.html 的 .end-thanks 样式。
+ * ============================================================================ */
+/* ============================================================================
  * W7-CLEAN 标注段（2026-12-19 · 基线 lingxu/integration @ 746dfc6）
  * 本卡只做 404 缺图收口：CG 缺图走墨迹兜底（CG_SHIPPED / cgBanner / 图鉴 CG / 实机掠影占位）、
  * 立绘只请求已落盘的 w7/h04r 映射（缺失走首字 /「立绘暂缺」占位）、portraitFbAttr 不再指向缺失旧图。
@@ -646,6 +652,39 @@ function endingChapterHtml(st, e) {
       <span class="ec-foot-note">这一页可以截图带走</span>
     </div>
   </section>`;
+}
+
+/* W8-B7 终章致谢卡：大限 / 结局结算后的一段收尾（文字 + 制作名单入口 + 一句宣传语）。
+   零新机制、可跳过、不写存档；回滚：删本函数、两处调用、bindEndingThanks 与 .end-thanks 样式。 */
+function endingThanksHtml() {
+  return `<section class="end-thanks" id="ending-thanks" data-ending-thanks="1" aria-label="终章致谢">
+    <div class="et-kicker">终 章 · 致 谢</div>
+    <h3 class="et-title">谢谢你玩到这里</h3>
+    <p class="et-text">从第一张卡，到这一页。你替这个山门活过很多世，也把许多没走完的路留在了命簿里。故事到这里，灯还亮着。</p>
+    <p class="et-tagline">把这一世讲给朋友听，就是最好的谢礼。</p>
+    <details class="et-credits">
+      <summary>制作名单 · 《灵墟》${attrEsc(LEGAL_CONFIG.version)}</summary>
+      <div class="et-credits-body">
+        <div><span>制作</span><b>${attrEsc(LEGAL_CONFIG.maker)}</b></div>
+        <div><span>内容</span><b>755 事件 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡</b></div>
+        <div><span>程序</span><b>命簿 / 因果账本 / 三途 / 渡劫 / 后山五景 / 云游 / 剑狱（附录）</b></div>
+        <div><span>美术</span><b>AI 辅助美术（AI 生成 + 人工筛选修整）</b></div>
+        <div><span>音频</span><b>主题曲《入墟》与音效为项目程序化合成</b></div>
+        <div><span>测试</span><b>脚本回归 + 多视口实机走查 + 真人试玩</b></div>
+        <div><span>字体 / 组件</span><b>Noto Serif SC（OFL 1.1）· three.js（MIT）· pixelfx（MIT）</b></div>
+      </div>
+    </details>
+    <button class="btn ghost et-skip" id="thanks-skip" type="button">跳过致谢</button>
+  </section>`;
+}
+
+function bindEndingThanks() {
+  const box = panelRoot.querySelector('#ending-thanks');
+  if (!box) return;
+  box.querySelector('#thanks-skip')?.addEventListener('click', () => {
+    box.classList.add('is-skipped');
+    box.hidden = true;
+  });
 }
 
 /* ------------------------------- 存档 / 设置 / 槽位 ------------------------------- */
@@ -9510,8 +9549,10 @@ function showDeparture() {
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
+    ${endingThanksHtml()}
   </div>`;
   panelRoot.classList.add('open');
+  bindEndingThanks();
   bgm.playEnding();
   sfx('ending_bell', true); // 门后·出：结局钟
   inkTransition('death', { title: '出', line: '门关上了。山还在那里，你不在了。' }); // W7-A5 大限/离山墨幕
@@ -9787,8 +9828,10 @@ function showDeath() {
       <button class="btn ghost" id="save-chronicle">把这一世抄下来</button>
       <button class="btn gold" id="reborn">重入轮回</button>
     </div>
+    ${endingThanksHtml()}
   </div>`;
   panelRoot.classList.add('open');
+  bindEndingThanks();
   bgm.playEnding();
   sfx('ending_bell', true);
   // W7-A5 大限：题字用这一世的落款（终/传/飞升/归隐…），题句取四族结局句

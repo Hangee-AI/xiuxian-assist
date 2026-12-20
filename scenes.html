@@ -8,6 +8,7 @@
 <!-- W7-D6 标注段（碰热文件）：本页只新增面板内后山引导的按钮样式 .hour-tip-acts/.hour-tip-go；未改路由/存档 key。 -->
 <!-- W7-B5 触碰标注：新增真实进度加载页 #lx-boot（山门主视觉 + 墨迹到站）；移除进场整屏黑幕 stageIn；场景切换改走 src/w7b5.js 的墨迹换景；路由与存档 key 未改。 -->
 <!-- W7-G4F 标注段（碰热文件）：仅扩首局引导/身份层触控命中区（命中区 44px、视觉尺寸不变）；未改路由/存档 key。 -->
+<!-- W8-B7 标注段（碰热文件）：仅新增终章致谢卡 .end-thanks 样式；未改路由/存档 key；可跳过、回滚安全。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -4680,6 +4681,39 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .end-chapter .ec-inscription { font-size: 18px; }
         .end-chapter .end-scene img { height: 104px; }
         .end-chapter .ec-block li { font-size: 12px; }
+      }
+
+      /* W8-B7 终章致谢卡：结算后的收尾段，可跳过，不挡重入轮回 */
+      .end-thanks { margin: 20px 0 6px; padding: 18px 16px 14px; text-align: center;
+        border: 1px solid rgba(232,201,138,.28); border-radius: 6px;
+        background: linear-gradient(180deg, rgba(17,15,12,.72), rgba(8,7,6,.86)); }
+      .end-thanks[hidden] { display: none; }
+      .end-thanks .et-kicker { font-size: 10.5px; letter-spacing: .32em; color: rgba(232,201,138,.66); }
+      .end-thanks .et-title { margin: 8px 0 0; font-family: var(--serif, "Songti SC", serif);
+        font-weight: 400; font-size: 22px; letter-spacing: .22em; text-indent: .22em; color: #f7e3b6; }
+      .end-thanks .et-text { margin: 10px auto 0; max-width: 30em; font-size: 12.5px; line-height: 1.95;
+        letter-spacing: .04em; color: rgba(235,225,205,.76); }
+      .end-thanks .et-tagline { margin: 10px 0 0; font-family: var(--serif, "Songti SC", serif);
+        font-size: 13.5px; letter-spacing: .14em; color: #e8c98a; }
+      .end-thanks .et-credits { margin: 14px auto 0; max-width: 34em; text-align: left; }
+      .end-thanks .et-credits summary { cursor: pointer; list-style: none; padding: 7px 0;
+        border-top: 1px dashed rgba(232,201,138,.18); border-bottom: 1px dashed rgba(232,201,138,.18);
+        font-size: 11.5px; letter-spacing: .18em; color: rgba(232,201,138,.78); text-align: center; }
+      .end-thanks .et-credits summary::-webkit-details-marker { display: none; }
+      .end-thanks .et-credits[open] summary { color: #f2dfb2; border-bottom-color: transparent; }
+      .end-thanks .et-credits-body { padding: 8px 2px 2px; }
+      .end-thanks .et-credits-body > div { display: flex; gap: 12px; justify-content: space-between;
+        padding: 5px 0; border-bottom: 1px solid rgba(232,201,138,.07); }
+      .end-thanks .et-credits-body span { flex: 0 0 auto; font-size: 10.5px; letter-spacing: .2em;
+        color: rgba(217,211,198,.46); }
+      .end-thanks .et-credits-body b { font-weight: 400; font-size: 11.5px; line-height: 1.7;
+        color: rgba(236,226,202,.84); text-align: right; }
+      .end-thanks .et-skip { margin-top: 12px; min-height: 40px; padding: 4px 16px; font-size: 11.5px; }
+      @media (max-width: 640px) {
+        .end-thanks { padding: 14px 11px 12px; }
+        .end-thanks .et-title { font-size: 19px; }
+        .end-thanks .et-credits-body > div { flex-direction: column; gap: 2px; }
+        .end-thanks .et-credits-body b { text-align: left; }
       }
 </style>
     <script>
