@@ -193,7 +193,9 @@ try {
     await send('Emulation.setDeviceMetricsOverride', {
       width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: false,
     });
-    await send('Page.navigate', { url: `${BASE}/` });
+    /* R-21 H3：新开一世默认先过山门全景；本用例只验命格翻牌，用 ?nointro=1 跳过入场视频，
+       再从山门叩门进入 scenes 首局身份层。 */
+    await send('Page.navigate', { url: `${BASE}/?nointro=1` });
     if (!(await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-new')", 20000))) {
       throw new Error(`${vp.id}: 标题页未加载`);
     }
@@ -205,11 +207,12 @@ try {
       }
     }
     await clickSel('#menu-new');
-    // W7-A1 序章在首局身份层之前播放；本用例只验 W7-A4 命格翻牌，先点「跳过序章」。
-    if (await waitFor("!!document.getElementById('lx-pg-skip')", 4000, 50)) {
-      await clickSel('#lx-pg-skip');
+    if (!(await waitFor("location.pathname.includes('panorama.html') && !!window.__pano", 12000, 50))) {
+      throw new Error(`${vp.id}: 未进入山门全景`);
     }
-    if (!(await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 12000))) {
+    await waitFor("!!window.__pano && window.__pano.spots.some((s) => s.id === 'gate')", 8000, 50);
+    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
+    if (!(await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 16000, 50))) {
       throw new Error(`${vp.id}: 首局身份层未出现`);
     }
     await clickSel('[data-fr-gender]');

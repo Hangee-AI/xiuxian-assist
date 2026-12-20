@@ -310,7 +310,9 @@ const main = async () => {
       check('390 三帧挂载', JSON.stringify(m.frames) === JSON.stringify(['gate', 'yun', 'back']), m.frames.join(','));
       check('390 无横向滚动', m.scrollW === m.innerW, `${m.scrollW}/${m.innerW}`);
       check('390 触控目标 ≥44px（副菜单 / 主按钮）', m.minBtnH >= 44 && Math.min(...m.menu) >= 44, `sec>${m.minBtnH} main>${Math.min(...m.menu)}`);
-      check('390 主按钮对比度（深字 + 金底）', /rgb\(27, 20, 10\)/.test(m.primaryTextColor) && /linear-gradient/.test(m.primaryBg), `${m.primaryTextColor}`);
+      check('390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底）',
+        /rgb\(247, 239, 225\)/.test(m.primaryTextColor) && /linear-gradient/.test(m.primaryBg),
+        `${m.primaryTextColor} · ${String(m.primaryBg).slice(0, 64)}`);
       check('390 无 JS 异常', c.pageErrors.length === 0, c.pageErrors.slice(0, 2).join(' | '));
     } finally { await c.close(); }
   }
@@ -353,11 +355,11 @@ const main = async () => {
       check('#auto 旧链接仍自动进入 panorama.html', autoOk, await c.eval(`location.pathname`));
       await c.send('Page.navigate', { url: 'about:blank' });
 
-      /* 云游 / 后山 / 新开一世 路由保持 */
+      /* 云游 / 后山 / 新开一世 入口路由（H3：新开一世先过山门全景 panorama.html?first=1） */
       for (const [id, want, hold] of [
         ['menu-yujian', 'yujian', 240],
         ['menu-shijing', 'shijing', 380],
-        ['menu-new', 'scenes', 200],
+        ['menu-new', 'panorama', 200],
       ]) {
         await c.goto(`${BASE}/`, 150);
         await c.waitFor(`!!document.getElementById('menu-new')`, 5000);
@@ -369,7 +371,7 @@ const main = async () => {
         const suffixOk = id === 'menu-yujian' ? /\?from=index/.test(href || '')
           : id === 'menu-shijing' ? /\?from=index/.test(href || '')
           : /\?first=1/.test(href || '');
-        check(`${id} 路由不变（${want}${id === 'menu-new' ? '?first=1' : '?from=index'}）`, ok && suffixOk, href);
+        check(`${id} 入口路由正确（${want}${id === 'menu-new' ? '?first=1' : '?from=index'}）`, ok && suffixOk, href);
         void hold;
       }
     } finally { await c.close(); }
