@@ -1,0 +1,288 @@
+[
+  {
+    "viewport": "1920x1080",
+    "timesInclLoadSec": {
+      "titleReady": 2.68,
+      "panoramaLoaded": 7.2,
+      "capStart": 7.75,
+      "introA": 13.85,
+      "introB": 22.91,
+      "introEnd": 33.97,
+      "capStop": 35.87,
+      "scenes": 37.98,
+      "identity": 38.6,
+      "firstCard": 41.52,
+      "done": 42.42
+    },
+    "audioCaptureOffsetSec": 7.7,
+    "audioDuringA": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 3.45,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": false,
+          "currentTime": 3.46,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioDuringB": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 12.72,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": false,
+          "currentTime": 1.67,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioAfterIntro": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": true,
+          "currentTime": 23.33,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": true,
+          "currentTime": 11.93,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "bgm-3.mp3",
+          "paused": false,
+          "currentTime": 3.99,
+          "volume": 1,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": "InvalidStateError: Failed to execute 'createMediaElementSource' on 'AudioContext': HTMLMediaElement already connected previously to a different MediaElementSourceNode."
+    },
+    "spot": {
+      "x": 960,
+      "y": 540,
+      "label": "山门 · 叩门入宗"
+    },
+    "cardTitle": "你从哪儿来",
+    "video": "docs/review/r23/accept/h3/videos/h3-flow-1920x1080.mp4",
+    "videoDurationSec": 42.76,
+    "videoStreams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "duration": "42.760000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "27.521333"
+        }
+      ]
+    },
+    "audioCapture": "docs/review/r23/accept/h3/videos/h3-flow-1920x1080-intro-audio.webm",
+    "audioLevels": {
+      "mean_dB": "-37.0",
+      "max_dB": "-14.5"
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "requestFailed": []
+  },
+  {
+    "viewport": "390x844",
+    "timesInclLoadSec": {
+      "titleReady": 1.26,
+      "panoramaLoaded": 3.84,
+      "capStart": 3.93,
+      "introA": 7.77,
+      "introB": 17.23,
+      "introEnd": 28.35,
+      "capStop": 28.93,
+      "scenes": 30.31,
+      "identity": 30.85,
+      "firstCard": 32.88,
+      "done": 33.05
+    },
+    "audioCaptureOffsetSec": 3.88,
+    "audioDuringA": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 2.99,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": false,
+          "currentTime": 2.99,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioDuringB": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": false,
+          "currentTime": 12.49,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": false,
+          "currentTime": 1.96,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": null
+    },
+    "audioAfterIntro": {
+      "audios": [
+        {
+          "src": "intro-amb.mp3",
+          "paused": true,
+          "currentTime": 22.65,
+          "volume": 0.126,
+          "readyState": 4,
+          "loop": true
+        },
+        {
+          "src": "intro-a-full.mp3",
+          "paused": true,
+          "currentTime": 8.57,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "intro-b-full.mp3",
+          "paused": true,
+          "currentTime": 11.93,
+          "volume": 0.294,
+          "readyState": 4,
+          "loop": false
+        },
+        {
+          "src": "bgm-4.mp3",
+          "paused": false,
+          "currentTime": 2.81,
+          "volume": 1,
+          "readyState": 4,
+          "loop": false
+        }
+      ],
+      "acCreated": 1,
+      "capErr": "InvalidStateError: Failed to execute 'createMediaElementSource' on 'AudioContext': HTMLMediaElement already connected previously to a different MediaElementSourceNode."
+    },
+    "spot": {
+      "x": 195,
+      "y": 422,
+      "label": "山门 · 叩门入宗"
+    },
+    "cardTitle": "你从哪儿来",
+    "video": "docs/review/r23/accept/h3/videos/h3-flow-390x844.mp4",
+    "videoDurationSec": 34.0,
+    "videoStreams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 390,
+          "height": 844,
+          "duration": "34.000000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "24.620833"
+        }
+      ]
+    },
+    "audioCapture": "docs/review/r23/accept/h3/videos/h3-flow-390x844-intro-audio.webm",
+    "audioLevels": {
+      "mean_dB": "-36.6",
+      "max_dB": "-15.5"
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "requestFailed": []
+  }
+]

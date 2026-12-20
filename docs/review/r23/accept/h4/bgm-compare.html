@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-23 H4 · BGM 新旧对照与音效试听（rc.3 / fb2852f）</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 26px; background: #12100d; color: #ebe2d2; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  h1 { color: #e8c98a; font-size: 22px; letter-spacing: .08em; margin: 0 0 4px; }
+  h2 { color: #e8c98a; font-size: 17px; margin: 28px 0 10px; border-left: 3px solid #9a7a48; padding-left: 10px; }
+  .sub { color: #a99c86; font-size: 12px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
+  th, td { border: 1px solid #352b20; padding: 7px 9px; text-align: left; vertical-align: middle; }
+  th { background: #1d1812; color: #d8b877; font-weight: 500; }
+  audio { height: 30px; width: 220px; max-width: 100%; }
+  .warn { color: #e07a5f; font-weight: 700; }
+  .ok { color: #8fce8f; }
+  code { color: #e6c9a0; }
+  .card { background: #191510; border: 1px solid #332a1f; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+  a { color: #8fc3ff; }
+  .note { color: #a99c86; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>R-23 H4 · BGM 对照（旧 8 首 vs rc.2）与音效试听</h1>
+<div class="sub">基线：<code>origin/deliver/W8-INT2 @ fb2852f</code> · 构建产物实测：<code>dist/</code> · 证据：<code>docs/review/r23/accept/h4/</code></div>
+
+<div class="card">
+  <b>结论（只读当前树实测）：</b>
+  <ul>
+    <li>rc.3 运行时 BGM 已回旧 8 首 MP3（<code>src/bgm.js:22</code> <code>TRACKS = bgm-1..6</code>、<code>:23</code> <code>battle</code>、<code>:24</code> <code>ending</code>），全部位于 <code>public/assets/voice/bgm/</code>。</li>
+    <li>实测起播：标题 <code>bgm-2.mp3</code>；场景日常 <code>bgm-*.mp3</code>；渡劫/战斗切 <code>battle.mp3</code>；大限/结局切 <code>ending.mp3</code>。详见下方实测表与 <code>bgm-runtime-probe.json</code>。</li>
+    <li><span class="warn">授权待定</span>：旧 8 首与两条 intro 旁白在 <code>docs/packaging/A-21-rights-ledger.md:15-28</code> 仍标红「待用户确认授权」（剪映素材库/导出）。</li>
+    <li>rc.2 的 W7 5 首 <code>.ogg</code> 已下线：运行时引用 0、发布树 0，文件保留在源树留档（下表可试听）。</li>
+  </ul>
+</div>
+
+<h2>1. 旧 8 首（rc.3 = 0.4.0 曲库；可逐首试听）</h2>
+<table>
+  <thead><tr><th>文件</th><th>用途 / 场景</th><th>大小</th><th>时长</th><th>授权</th><th>试听（离线相对路径）</th></tr></thead>
+  <tbody>
+    <tr><td><code>bgm-1.mp3</code></td><td>日常一（主菜单/场景共用随机池）</td><td>1,695,164 B</td><td>121.06 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-1.mp3"></audio></td></tr>
+    <tr><td><code>bgm-2.mp3</code></td><td>日常二（同上）</td><td>2,580,860 B</td><td>184.32 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-2.mp3"></audio></td></tr>
+    <tr><td><code>bgm-3.mp3</code></td><td>日常三（同上）</td><td>2,028,812 B</td><td>144.89 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-3.mp3"></audio></td></tr>
+    <tr><td><code>bgm-4.mp3</code></td><td>日常四（同上）</td><td>1,720,364 B</td><td>122.86 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-4.mp3"></audio></td></tr>
+    <tr><td><code>bgm-5.mp3</code></td><td>日常五（同上）</td><td>867,932 B</td><td>61.97 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-5.mp3"></audio></td></tr>
+    <tr><td><code>bgm-6.mp3</code></td><td>日常六（同上；来源缺失，台账 A-06）</td><td>3,493,345 B</td><td>218.31 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-6.mp3"></audio></td></tr>
+    <tr><td><code>battle.mp3</code></td><td>战斗 / 渡劫（<code>setMode('battle')</code> / <code>setScene('tribulation')</code>）</td><td>1,149,500 B</td><td>82.08 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/battle.mp3"></audio></td></tr>
+    <tr><td><code>ending.mp3</code></td><td>结局 / 大限（<code>playEnding()</code>）</td><td>508,412 B</td><td>36.29 s</td><td class="warn">待用户确认授权</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/ending.mp3"></audio></td></tr>
+  </tbody>
+</table>
+
+<h2>2. rc.2 之前的 W7 5 首 <code>.ogg</code>（已下线，留档对照）</h2>
+<table>
+  <thead><tr><th>文件</th><th>rc.2 映射（git <code>30f50cb3^:src/bgm.js:43-53</code> / <code>title-theme.js</code>）</th><th>大小</th><th>时长</th><th>rc.3 现状</th><th>留档试听</th></tr></thead>
+  <tbody>
+    <tr><td><code>theme-title-01.ogg</code></td><td>标题页主题曲《入墟》（W7-C1，decodeAudioData 整文件循环）</td><td>1,010,858 B</td><td>72.00 s</td><td>运行时引用 0；<code>src/title-theme.js:8</code> <code>TITLE_THEME_URL=''</code>，<code>:14</code> 改走 <code>bgm.start({scene:'title'})</code></td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/theme-title-01.ogg"></audio></td></tr>
+    <tr><td><code>bgm-gate-01.ogg</code></td><td>山门（W7-C2）</td><td>1,588,408 B</td><td>100.00 s</td><td>运行时 0 / 发布树 0</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-gate-01.ogg"></audio></td></tr>
+    <tr><td><code>bgm-main-01.ogg</code></td><td>主游戏（W7-C2）</td><td>1,718,545 B</td><td>108.00 s</td><td>运行时 0 / 发布树 0</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-main-01.ogg"></audio></td></tr>
+    <tr><td><code>bgm-backhill-01.ogg</code></td><td>后山（W7-C2）</td><td>1,509,024 B</td><td>104.00 s</td><td>运行时 0 / 发布树 0</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-backhill-01.ogg"></audio></td></tr>
+    <tr><td><code>bgm-tribulation-01.ogg</code></td><td>渡劫 / 结局（W7-C2）</td><td>1,846,533 B</td><td>116.00 s</td><td>运行时 0 / 发布树 0</td><td><audio controls preload="none" src="../../../../../public/assets/voice/bgm/bgm-tribulation-01.ogg"></audio></td></tr>
+  </tbody>
+</table>
+
+<h2>3. 切换机制：rc.3 怎么换（对照 rc.2）</h2>
+<table>
+  <thead><tr><th>行为</th><th>rc.3（当前树）实现与证据</th><th>rc.2（W7）对照</th></tr></thead>
+  <tbody>
+    <tr><td>页面 → 场景</td><td><code>src/bgm.js:461</code> <code>sceneFromLocation()</code>：index→title、panorama→gate、shijing/backhill→backhill、scenes→main</td><td>同页映射，但曲库为 W7 5 首 ogg</td></tr>
+    <tr><td>日常曲选择</td><td><code>src/bgm.js:22</code> <code>TRACKS=bgm-1..6</code>；<code>:456-458</code> 随机洗牌或 <code>bgmPick</code> 指定；播完 <code>onPeaceEnded</code>（<code>:492</code>）换下一首，交叉淡出 700ms / 淡入 900ms</td><td>固定 4 条场景曲（gate/main/backhill/tribulation），无日常随机池</td></tr>
+    <tr><td>战斗 / 渡劫</td><td><code>src/bgm.js:475-478</code> <code>targetTrack()</code>：<code>mode==='battle' || scene==='tribulation'</code> → <code>battle.mp3</code>；<code>:749</code> <code>setScene()</code>、<code>:765</code> <code>setMode()</code> 交叉淡接（700ms）</td><td>渡劫 → <code>bgm-tribulation-01.ogg</code></td></tr>
+    <tr><td>结局 / 大限</td><td><code>src/bgm.js:778</code> <code>playEnding()</code> → <code>ending.mp3</code>（不循环）；<code>src/scenes.js:9796</code>（showDeath）与 <code>:9518</code>（showDeparture）调用</td><td>结局共用 <code>bgm-tribulation-01.ogg</code></td></tr>
+    <tr><td>跨页续播</td><td><code>src/bgm.js:70</code> <code>SESSION_KEY='lingxu.bgm.v1'</code>；同曲用 sessionStorage 记进度续放（<code>:545-560</code>）</td><td>W7 曲目续播/淡入浮层</td></tr>
+    <tr><td>音量口径</td><td><code>src/bgm.js:32</code> <code>musicLevel() = audioLevels().music × 0.85</code>，默认 <code>level=0.42</code>（0.4.0 原听感）</td><td>W7 音量总线（后来回滚）</td></tr>
+    <tr><td>W7 音效</td><td><code>src/audio.js:817-819</code> <code>FILE_SFX</code> 只剩 CC0 <code>chest_open.mp3</code>；24 条 <code>sfx-*.ogg</code> 全部摘除，走 WebAudio 合成兜底</td><td><code>30f50cb3^:src/audio.js:816+</code> 映射 18 条 <code>sfx-*.ogg</code></td></tr>
+  </tbody>
+</table>
+
+<h2>4. 构建产物实测（同一棵树 fb2852f 的 dist）</h2>
+<table>
+  <thead><tr><th>段落</th><th>激活曲目（实测）</th><th>结果 / 备注</th></tr></thead>
+  <tbody>
+    <tr><td>主菜单 title</td><td><code>bgm-2.mp3</code>（currentTime 2.78s）</td><td class="ok">PASS · 旧日常曲</td></tr>
+    <tr><td>场景 main（scenes.html?scene=map）</td><td><code>bgm-2.mp3</code> + <code>bgm-6.mp3</code> 同刻 playing（另见 <code>bgm-5.mp3</code> paused）</td><td>旧日常曲已起；<b>观测到 2 条同时 playing</b>（同一次手势内疑似两次 startDaily 竞态，见 <code>bgm-runtime-probe.json</code>），待 lead 定是否必修</td></tr>
+    <tr><td>渡劫 tribulation（open panel）</td><td><code>battle.mp3</code>（currentTime 1.60s；`bgm-6` 已 paused）</td><td class="ok">PASS · 旧战斗曲</td></tr>
+    <tr><td>结局 ending（showDeath → .lx-final）</td><td><code>ending.mp3</code>（currentTime 2.11s；finalPanel=true）</td><td class="ok">PASS · 旧结局曲</td></tr>
+  </tbody>
+</table>
+<p class="note">证据：<code>bgm-runtime-probe.json</code>（Playwright + 系统 Chrome 157，--autoplay-policy=no-user-gesture-required）、<code>bgm-assets.json</code>（ffprobe 时长/字节）、<code>src/bgm.js</code> 行号。</p>
+
+<h2>5. 音效试听页（H4 已交，本轮只引用并核验可打开）</h2>
+<div class="card">
+  <b>试听页：</b><a href="../../../audio-audition/index.html">docs/review/audio-audition/index.html</a>（离线 <code>file://</code> 可直接打开）<br>
+  <b>清单与打开方式：</b><a href="audio-audition-manifest.md">audio-audition-manifest.md</a> ·
+  <b>核验结果：</b><code>audition-verify.json</code> ·
+  <b>页面截图：</b><a href="audition-page.png">audition-page.png</a><br>
+  <b>本轮实测（file://）：</b>12 类 / 36 个候选；36 个音频文件全部存在；36/36 元数据加载成功；首条 <code>01-click-confirm-A.mp3</code> 播放 currentTime=0.29s；pageErrors 0 / consoleErrors 0。
+</div>
+<p class="note">未选中的候选不得上线；当前 rc.3 运行时音效仍走旧 WebAudio 合成兜底（<code>src/audio.js:817</code>）。</p>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-23 H1 · 十二场景新旧对照（rc.3 / fb2852f）</title>
+<style>
+:root{color-scheme:dark} body{margin:0;padding:24px;background:#12100d;color:#ebe2d2;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+h1{color:#e8c98a;font-size:22px;margin:0 0 6px} .sub{color:#a99c86;font-size:12px;margin-bottom:18px}
+.note{background:#191510;border:1px solid #332a1f;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.group{border:1px solid #2e261c;border-radius:10px;padding:12px 14px;margin:14px 0;background:#17130f}
+.group h2{font-size:16px;color:#e8c98a;margin:0 0 10px} code{color:#e6c9a0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start}
+figure{margin:0} figcaption{font-size:12px;color:#c9b78f;margin-bottom:6px;font-weight:600}
+img{width:100%;height:auto;border:1px solid #352b20;border-radius:6px;background:#0a0907;display:block}
+.meta dl{margin:0;font-size:12px} .meta dt{color:#a99c86;margin-top:6px} .meta dd{margin:2px 0 0 0;word-break:break-all}
+.ok{color:#8fce8f} a{color:#8fc3ff}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.back{font-size:12px} 
+</style></head><body>
+<h1>R-23 H1 · 十二场景新旧对照（12 组 × 三栏）</h1>
+<div class="sub">基线：<code>origin/deliver/W8-INT2 @ fb2852f</code> · 本轮在同一棵树重拍现版截图 / 重取旧素材 · 证据：<code>h1-verify.json</code>、<code>old/</code>、<code>current/</code>、<code>compare/</code></div>
+<div class="note"><b>口径说明：</b>左栏「旧（0.3.1/0.4.0）」为旧版基线图原素材（从本树 <code>public/assets/{scenes,pano}</code> 原样复制为 <code>old/</code>；仓库无 0.3.1/0.4.0 十二场景实机截图，不伪造）。中栏「现 rc.3」为本轮在 fb2852f 构建产物 <code>dist</code> 上用系统 Chrome 实拍的 1920×1080 画面。右栏为逐场景核验（12/12 实际加载均命中旧图，pageErrors / consoleErrors / HTTP≥400 均为 0）。<br>快速链接：<a href="#scene-map">1 宗门 · 舆图</a> · <a href="#scene-gate">2 山门</a> · <a href="#scene-plaza">3 宗门广场</a> · <a href="#scene-library">4 藏经阁</a> · <a href="#scene-forest">5 迷雾森林</a> · <a href="#scene-alchemy">6 丹房</a> · <a href="#scene-sword">7 剑冢</a> · <a href="#scene-realm">8 秘境</a> · <a href="#scene-tribulation">9 渡劫台</a> · <a href="#scene-fu">10 符山 · 朱砂崖</a> · <a href="#scene-zhen">11 阵眼 · 旧阵窟</a> · <a href="#scene-shop">12 百宝阁</a> · <a class="back" href="../index.html">← 返回总索引</a></div>
+
+<section class="group" id="scene-map">
+  <h2>01 · 宗门 · 舆图 <code>map</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/01-map.jpg" alt="旧 宗门 · 舆图" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/01-map.png" alt="现 宗门 · 舆图" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/scenes/sect-map-hi.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>sect-map-hi.jpg</code> · 2848×1512</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/01-map-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-gate">
+  <h2>02 · 山门 <code>gate</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/02-gate.jpg" alt="旧 山门" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/02-gate.png" alt="现 山门" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/scenes/gate-v2.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>gate-v2.jpg</code> · 2730×1450</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/02-gate-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-plaza">
+  <h2>03 · 宗门广场 <code>plaza</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/03-plaza.jpg" alt="旧 宗门广场" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/03-plaza.png" alt="现 宗门广场" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/scenes/plaza.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>plaza.jpg</code> · 2048×1935</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/03-plaza-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-library">
+  <h2>04 · 藏经阁 <code>library</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/04-library.jpg" alt="旧 藏经阁" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/04-library.png" alt="现 藏经阁" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/library.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>library.jpg</code> · 2880×1440</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/04-library-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-forest">
+  <h2>05 · 迷雾森林 <code>forest</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/05-forest.jpg" alt="旧 迷雾森林" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/05-forest.png" alt="现 迷雾森林" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/forest.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>forest.jpg</code> · 2880×1440</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/05-forest-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-alchemy">
+  <h2>06 · 丹房 <code>alchemy</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/06-alchemy.jpg" alt="旧 丹房" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/06-alchemy.png" alt="现 丹房" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/alchemy.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>alchemy.jpg</code> · 2176×1088</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/06-alchemy-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-sword">
+  <h2>07 · 剑冢 <code>sword</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/07-sword.jpg" alt="旧 剑冢" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/07-sword.png" alt="现 剑冢" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/sword.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>sword.jpg</code> · 2880×1440</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/07-sword-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-realm">
+  <h2>08 · 秘境 <code>realm</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/08-realm.jpg" alt="旧 秘境" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/08-realm.png" alt="现 秘境" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/realm.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>realm.jpg</code> · 2880×1440</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/08-realm-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-tribulation">
+  <h2>09 · 渡劫台 <code>tribulation</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/09-tribulation.jpg" alt="旧 渡劫台" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/09-tribulation.png" alt="现 渡劫台" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/scenes/tribulation.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>tribulation.jpg</code> · 2848×1504</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/09-tribulation-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-fu">
+  <h2>10 · 符山 · 朱砂崖 <code>fu</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/10-fu.jpg" alt="旧 符山 · 朱砂崖" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/10-fu.png" alt="现 符山 · 朱砂崖" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/fu.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>fu.jpg</code> · 2680×1340</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/10-fu-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-zhen">
+  <h2>11 · 阵眼 · 旧阵窟 <code>zhen</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/11-zhen.jpg" alt="旧 阵眼 · 旧阵窟" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/11-zhen.png" alt="现 阵眼 · 旧阵窟" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/zhen.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>zhen.jpg</code> · 2680×1340</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/11-zhen-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="group" id="scene-shop">
+  <h2>12 · 百宝阁 <code>shop</code></h2>
+  <div class="grid">
+    <figure>
+      <figcaption>旧（0.3.1/0.4.0 基线素材）</figcaption>
+      <img src="old/12-shop.jpg" alt="旧 百宝阁" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>现 rc.3（fb2852f 实机 1920×1080）</figcaption>
+      <img src="current/12-shop.png" alt="现 百宝阁" loading="lazy">
+    </figure>
+    <div class="meta">
+      <figcaption>核验 / 说明</figcaption>
+      <dl>
+        <dt>旧素材路径</dt><dd><code>public/assets/pano/shop.jpg</code></dd>
+        <dt>现实际加载</dt><dd><code>shop.jpg</code> · 2680×1340</dd>
+        <dt>是否命中旧图</dt><dd class="ok">是</dd>
+        <dt>pageErrors / consoleErrors / HTTP≥400</dt><dd>0 / 0 / 0</dd>
+        <dt>并排对照图</dt><dd><a href="compare/12-shop-old-vs-now.jpg">old-vs-now.jpg</a></dd>
+        <dt>旧图 ↔ 现图</dt><dd>同源旧图：rc.3 已按 H1 回滚；现图差异仅为 HUD/提示层。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</body></html>

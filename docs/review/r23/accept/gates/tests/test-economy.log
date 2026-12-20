@@ -1,0 +1,12 @@
+PASS ①-1 一次行动跨 3 年（267→270） · year=270 pay=2
+PASS ①-2 只发 1 次月俸（不是 3 次） · lingshi=2 want=2（旧 bug 应为 6）
+PASS ①-3 跨 10 年只发 2 个五年点 · year=275 lingshi=4 want=4
+PASS ②-1 G-03 新法炼过丹后出现卖丹 · errand,teach,sell_dan
+PASS ②-2 G-03 新法能真的卖出丹 · 1颗 下品 +5
+PASS ②-3 旧师承老档仍能卖丹（熟手 2 颗） · count=2
+PASS ②-4 无旧师承且未炼过丹 → 不出现卖丹
+PASS ③-1 维护洞府扣灵石、寿元 +1 · cost=20→30 余980 span=501
+PASS ③-2 越修越贵（递增） · 20→30
+PASS ③-3 灵石不够时不扣不加 · 灵石不够（要 30 枚）。
+
+===== 10 PASS / 0 FAIL =====

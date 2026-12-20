@@ -1,0 +1,38 @@
+=== node --check src/**/*.js ===
+src js: total=238 fail=0
+
+=== node --check scripts (key gate files) ===
+OK scripts/release-check.mjs
+OK scripts/pack.mjs
+OK scripts/validate-content.mjs
+OK scripts/test-a22f.mjs
+OK scripts/test-actions.mjs
+OK scripts/test-alchemy-feel.mjs
+OK scripts/test-alchemy.mjs
+OK scripts/test-annual-cards.mjs
+OK scripts/test-breaking-cine.mjs
+OK scripts/test-breaking.mjs
+OK scripts/test-codex.mjs
+OK scripts/test-duel.mjs
+OK scripts/test-economy.mjs
+OK scripts/test-endings.mjs
+OK scripts/test-entry-guides.mjs
+OK scripts/test-fate-flip.mjs
+OK scripts/test-fates.mjs
+OK scripts/test-first-card.mjs
+OK scripts/test-first-hour.mjs
+OK scripts/test-goals.mjs
+OK scripts/test-heartdemon.mjs
+OK scripts/test-ledger.mjs
+OK scripts/test-probe-html.mjs
+OK scripts/test-risk.mjs
+OK scripts/test-save.mjs
+OK scripts/test-shijing.mjs
+OK scripts/test-sw-nav.mjs
+OK scripts/test-title-page.mjs
+OK scripts/test-w7-b5.mjs
+OK scripts/test-w7-j00.mjs
+OK scripts/test-way-fallback.mjs
+OK scripts/test-yujian-duel.mjs
+OK scripts/test-yujian.mjs
+TOTAL_FAIL=0

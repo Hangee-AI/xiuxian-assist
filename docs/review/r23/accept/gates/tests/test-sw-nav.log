@@ -1,0 +1,12 @@
+PASS 首访标题页加载 + SW ready + controller · title=true ready=true controller=true
+PASS 首访等 SW ready 3 秒后点「启航」经山门全景进入场景页 · click=clicked pano=true href=http://127.0.0.1:35591/scenes.html?first=1 sceneReady=true firstRunOn=true failedDocs=0
+PASS 刷新标题页后点「启航」经山门全景进入场景页 · title=true controller=true click=clicked+confirm pano=true href=http://127.0.0.1:35591/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 核心页缓存存在且非 redirected 响应 · cache=lingxu-shell-v5 entries=59 scenes={"status":200,"redirected":false} index={"status":200,"redirected":false}
+PASS 离线直进标题页 · href=http://127.0.0.1:35591/ title=灵墟 · 仙途 failedDocs=0
+PASS 离线直进核心页 /scenes.html?first=1 · href=http://127.0.0.1:35591/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 离线直进核心页无后缀 /scenes?first=1 · href=http://127.0.0.1:35591/scenes?first=1 sceneReady=true failedDocs=0
+PASS 离线直进后山秘境 /shijing.html?from=index · href=http://127.0.0.1:35591/shijing.html?from=index#back title=灵墟 · 后山秘境 failedDocs=0
+PASS 离线直进云游御剑 /yujian.html?from=index · href=http://127.0.0.1:35591/yujian.html?from=index title=灵墟 · 云游 failedDocs=0
+PASS 离线直进剑狱 /dungeon.html?from=index · href=http://127.0.0.1:35591/dungeon.html?from=index title=秘境 · 剑狱 failedDocs=0
+
+SW 导航回归：10 PASS / 0 FAIL（308 重定向 22 次 · 视口 1440x900）

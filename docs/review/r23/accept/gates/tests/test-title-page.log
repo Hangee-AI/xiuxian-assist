@@ -1,0 +1,35 @@
+PASS 1440 首屏可见 ≤1.5s · FCP 420ms
+PASS 1440 标题「灵墟」可见
+PASS 1440 三帧挂载（gate/yun/back） · gate,yun,back
+PASS 1440 三帧图片均加载
+PASS 1440 首帧为山门且章节指示同步 · 壹 · 山门
+PASS 1440 菜单=继续命途/新开一世 + 八项副菜单 · 继续命途/新开一世 | 云游/后山秘境/命簿/分享卡/存档/设置/说明/制作名单
+PASS 1440 无横向滚动 · 1440/1440
+PASS 1440 标题/副标/帧慢推有动画 · titleBreathH2/titleSubBreath/titleFramePush
+PASS 三帧自动交叉淡入（7.2s 轮换） · gate → yun
+PASS 同一时刻仅一帧 on/active · [{"id":"gate","on":false,"active":false},{"id":"yun","on":true,"active":true},{"id":"back","on":false,"active":false}]
+PASS 第三帧后山可切换且指示同步 · back/叁 · 后山
+PASS hover 菜单触发音效（hoverPlays +1） · 0 → 1
+PASS 命簿面板可开且含「存档 · 三档」入口 · 命簿 → 存档 · 三档 → closed=true
+PASS 设置面板可开 · 设置
+PASS 说明面板可开 · 说明
+PASS 制作名单面板可开 · 制作名单
+PASS 1440 无 JS 异常
+PASS 1440 无资源 404（除已知缺视频）
+PASS 390 首屏可见 ≤1.5s · FCP 56ms
+PASS 390 三帧挂载 · gate,yun,back
+PASS 390 无横向滚动 · 390/390
+PASS 390 触控目标 ≥44px（副菜单 / 主按钮） · sec>44 main>58
+PASS 390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底） · rgb(247, 239, 225) · linear-gradient(90deg, rgba(232, 201, 138, 0.16), rgba(8, 20, 26
+PASS 390 无 JS 异常
+PASS prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸 · {"active":"gate","cyclable":false,"titleAnim":"none","frameAnim":"none","activeLater":"gate"}
+PASS ?from=yujian 兼容：页面正常且记录来源 · data-from=yujian
+PASS ?intro=1 旧链接可打开标题页
+PASS #auto 旧链接仍自动进入 panorama.html · /panorama.html
+PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:42157/yujian.html?from=index
+PASS menu-shijing 入口路由正确（shijing?from=index） · http://127.0.0.1:42157/shijing.html?from=index
+PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:42157/panorama.html?first=1
+
+================ 汇总 ================
+PASS 31 · FAIL 0
+W7-A3 标题页 2.0 验收通过。

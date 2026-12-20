@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灵墟 R-23 · rc.3 验收材料索引（fb2852f）</title>
+<style>
+:root{color-scheme:dark} body{margin:0;padding:24px;background:#12100d;color:#ebe2d2;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.62}
+h1{color:#e8c98a;font-size:23px;margin:0 0 4px;letter-spacing:.06em} h2{color:#e8c98a;font-size:18px;border-left:3px solid #9a7a48;padding-left:10px;margin:28px 0 10px}
+.sub{color:#a99c86;font-size:12px} code{color:#e6c9a0} a{color:#8fc3ff}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px} th,td{border:1px solid #352b20;padding:7px 9px;text-align:left;vertical-align:top} th{background:#1d1812;color:#d8b877}
+.card{background:#191510;border:1px solid #332a1f;border-radius:8px;padding:12px 14px;margin:12px 0}
+img{max-width:100%;border:1px solid #352b20;border-radius:6px} video{max-width:100%;max-height:360px;background:#000;border:1px solid #352b20;border-radius:6px}
+.ok{color:#8fce8f} .warn{color:#e07a5f;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+ul{margin:6px 0 0 18px} li{margin:3px 0}
+</style></head><body>
+<h1>灵墟 R-23 · rc.3 验收材料索引</h1>
+<div class="sub">基线：<code>origin/deliver/W8-INT2 @ fb2852fbedc8c7a0f6f6525c2be71b679984fa83</code> · 交付分支：<code>deliver/R23-ACCEPT</code> · 全部截图/录屏/门禁均在本树 fb2852f 重拍或重取 · 主页与证据均在 <code>docs/review/r23/accept/</code> · 报告：<a href="../../../handoff/REPORT_R23-ACCEPT.md">REPORT_R23-ACCEPT.md</a></div>
+
+<div class="card">
+<b>本批交付一览</b>
+<ul>
+<li><b>H2</b> 标题方案 A（默认无 <code>?title=</code>）三档截图：1920×1080 / 1366×768 / 390×844，含菜单 / 存档条 / 页脚，三档均不裁切，pageErrors/consoleErrors 0。</li>
+<li><b>H1</b> 十二场景新旧对照：12 组三栏 HTML 页（旧 0.3.1/0.4.0 素材 vs 现 rc.3 实机 1920×1080 + 核验），12/12 命中旧图、0 错误。</li>
+<li><b>H3</b> 进场 CG 录屏：1920×1080 42.76s / 390×844 34.00s（30–60s），旁白 + amb 真实混音可闻（max −14.5 / −15.5 dB）。</li>
+<li><b>H4</b> BGM 旧 8 首映射对照 + rc.2 W7 5 首留档 + 音效试听页清单/链接（离线核验 12 类 / 36 候选 / 36 可加载）。</li>
+<li><b>全路径走查</b> 双视口录屏（11 阶段）：1920×1080 119.76s / 390×844 53.84s；两视口 pageErrors 0 / consoleErrors 0 / HTTP≥400 0 / requestFailed 0。</li>
+<li><b>门禁</b> node --check 238/238 OK；validate-content ERROR 0 WARN 2；release-check 66 PASS / 0 FAIL；test-* 30/30 rc=0。</li>
+</ul>
+</div>
+
+<h2>1. H2 标题方案 A（1920×1080 / 1366×768 / 390×844）</h2>
+<table><thead><tr><th>视口</th><th>data-title</th><th>字号</th><th>字体</th><th>横向溢出</th><th>裁切</th><th>page/console err</th><th>截图</th></tr></thead><tbody><tr><td>1920x1080</td><td>A</td><td>112px</td><td>loaded</td><td>no</td><td>no</td><td>0/0</td><td><a href="h2/H2-default-A-1920x1080.png"><img src="h2/H2-default-A-1920x1080.png" alt="1920x1080"></a></td></tr><tr><td>1366x768</td><td>A</td><td>98.352px</td><td>loaded</td><td>no</td><td>no</td><td>0/0</td><td><a href="h2/H2-default-A-1366x768.png"><img src="h2/H2-default-A-1366x768.png" alt="1366x768"></a></td></tr><tr><td>390x844</td><td>A</td><td>58.5px</td><td>loaded</td><td>no</td><td>no</td><td>0/0</td><td><a href="h2/H2-default-A-390x844.png"><img src="h2/H2-default-A-390x844.png" alt="390x844"></a></td></tr></tbody></table>
+<p class="sub">证据 JSON：<a href="h2/h2-check.json">h2/h2-check.json</a>（含 shell/menu/saveBar/foot 边界与子节点越界检查）。</p>
+
+<h2>2. H1 十二场景新旧对照（12 组 × 三栏）</h2>
+<p><a href="h1/index.html"><b>打开三栏离线对照页 → h1/index.html</b></a> · 校验：<a href="h1/h1-verify.json">h1-verify.json</a> · 12/12 命中旧图，pageErrors / consoleErrors / HTTP≥400 = 0。</p>
+<div class="grid"><a href="h1/current/01-map.png"><img src="h1/compare/01-map-old-vs-now.jpg" alt="宗门 · 舆图"></a><a href="h1/current/02-gate.png"><img src="h1/compare/02-gate-old-vs-now.jpg" alt="山门"></a><a href="h1/current/03-plaza.png"><img src="h1/compare/03-plaza-old-vs-now.jpg" alt="宗门广场"></a><a href="h1/current/04-library.png"><img src="h1/compare/04-library-old-vs-now.jpg" alt="藏经阁"></a><a href="h1/current/05-forest.png"><img src="h1/compare/05-forest-old-vs-now.jpg" alt="迷雾森林"></a><a href="h1/current/06-alchemy.png"><img src="h1/compare/06-alchemy-old-vs-now.jpg" alt="丹房"></a><a href="h1/current/07-sword.png"><img src="h1/compare/07-sword-old-vs-now.jpg" alt="剑冢"></a><a href="h1/current/08-realm.png"><img src="h1/compare/08-realm-old-vs-now.jpg" alt="秘境"></a><a href="h1/current/09-tribulation.png"><img src="h1/compare/09-tribulation-old-vs-now.jpg" alt="渡劫台"></a><a href="h1/current/10-fu.png"><img src="h1/compare/10-fu-old-vs-now.jpg" alt="符山 · 朱砂崖"></a><a href="h1/current/11-zhen.png"><img src="h1/compare/11-zhen-old-vs-now.jpg" alt="阵眼 · 旧阵窟"></a><a href="h1/current/12-shop.png"><img src="h1/compare/12-shop-old-vs-now.jpg" alt="百宝阁"></a></div>
+<p class="sub">左旧（0.3.1/0.4.0 基线素材）右现（rc.3 实机）；旧侧为仓库基线原素材（仓库无 0.3.1/0.4.0 实机截图，已在页面注明不伪造）。</p>
+
+<h2>3. H3 进场 CG 录屏（30–60s，含旁白 + amb）</h2>
+<table><thead><tr><th>视口</th><th>时长</th><th>音轨 mean / max</th><th>首卡</th><th>page/console err</th><th>录屏</th></tr></thead><tbody><tr><td>1920x1080</td><td>42.76 s</td><td>-37.0 dB / -14.5 dB</td><td>你从哪儿来</td><td>0/0</td><td><video controls preload="metadata" src="h3/videos/h3-flow-1920x1080.mp4"></video></td></tr><tr><td>390x844</td><td>34.0 s</td><td>-36.6 dB / -15.5 dB</td><td>你从哪儿来</td><td>0/0</td><td><video controls preload="metadata" src="h3/videos/h3-flow-390x844.mp4"></video></td></tr></tbody></table>
+<p class="sub">审计：<a href="h3/h3-flow-audit.json">h3-flow-audit.json</a> · 音频电平：<a href="h3/audio-levels.txt">audio-levels.txt</a> · 分镜截图：<code>h3/shots/</code>。口径：流程为「标题→新开一世→山门全景（intro-a/b 进场 CG + 旁白 + amb）→叩门→身份→首卡」；rc.3 中 12.5s 文字序章默认停用（仅 <code>?prologue=1</code> 回看），进场 CG 即当前实现的序章段（待 lead 定是否需调整口径）。</p>
+
+<h2>4. H4 BGM 对照 + 音效试听页</h2>
+<p><a href="h4/bgm-compare.html"><b>打开 BGM 新旧对照与试听页 → h4/bgm-compare.html</b></a> · <a href="h4/bgm-compare.md">bgm-compare.md</a> · <a href="h4/audio-audition-manifest.md">音效试听清单 audio-audition-manifest.md</a> · 试听页：<a href="../../audio-audition/index.html">docs/review/audio-audition/index.html</a></p>
+<table><thead><tr><th>段落</th><th>实测激活曲目</th></tr></thead><tbody><tr><td>title</td><td>bgm-2.mp3</td></tr><tr><td>main</td><td>bgm-2.mp3, bgm-6.mp3</td></tr><tr><td>tribulation</td><td>bgm-2.mp3, battle.mp3</td></tr><tr><td>ending</td><td>bgm-2.mp3, ending.mp3</td></tr></tbody></table>
+<p class="sub">试听页核验（file://）：12 类 / 36 音频元素 / 文件存在 36/36 / 元数据加载 36/36 / 首条 currentTime=0.29s / errors 0 — <a href="h4/audition-verify.json">audition-verify.json</a>。BGM 授权仍标红「待用户确认授权」。</p>
+
+<h2>5. 全路径走查录屏（双视口 11 阶段）</h2>
+<table><thead><tr><th>视口</th><th>时长</th><th>page / console / HTTP≥400 / requestFailed</th><th>录屏</th></tr></thead><tbody><tr><td>1920x1080</td><td>119.76 s</td><td>0 / 0 / 0 / 0</td><td><video controls preload="metadata" src="walkthrough/walkthrough-rc3-1920x1080.mp4"></video></td></tr><tr><td>390x844</td><td>53.84 s</td><td>0 / 0 / 0 / 0</td><td><video controls preload="metadata" src="walkthrough/walkthrough-rc3-390x844.mp4"></video></td></tr></tbody></table>
+<p class="sub">阶段：标题 → 山门全景 → 叩门 → 首卡 → 舆图 → 12 场景 → 后山 → 斗法 → 渡劫 → 结算 → 图鉴。详情与时间点/截图清单：<a href="walkthrough/walkthrough-stages.json">walkthrough-stages.json</a>；分镜在 <code>walkthrough/shots/</code>。说明：走查中「山门」段用标题页 <code>?nointro=1</code> 跳过进场 CG（完整进场见 H3）；渡劫段以调试口准备渡劫门槛并展示三问/登台；斗法用剑冢试剑真实链路。</p>
+
+<h2>6. 门禁记录（原始输出）</h2>
+<table><thead><tr><th>项</th><th>结果</th><th>原始日志</th></tr></thead><tbody>
+<tr><td>node --check（src 238 个 JS + scripts 门禁/测试）</td><td class="ok">238/238 OK，TOTAL_FAIL=0</td><td><a href="gates/node-check.log">gates/node-check.log</a></td></tr>
+<tr><td>node scripts/validate-content.mjs</td><td class="ok">ERROR 0 · WARN 2 · EXIT=0</td><td><a href="gates/validate-content.log">gates/validate-content.log</a></td></tr>
+<tr><td>node scripts/release-check.mjs</td><td class="ok">66 PASS / 0 FAIL · EXIT=0</td><td><a href="gates/release-check.log">gates/release-check.log</a></td></tr>
+<tr><td>全部 test-*（30 个）</td><td class="ok">30/30 rc=0</td><td><a href="gates/test-summary.txt">gates/test-summary.txt</a> · <code>gates/tests/*.log</code></td></tr>
+<tr><td>npm run build:all</td><td class="ok">EXIT=0</td><td><a href="gates/build-all.log">gates/build-all.log</a></td></tr>
+</tbody></table>
+
+<h2>7. 与 R22v2 B6 的冲突面（摘要）</h2>
+<p>详见报告 <a href="../../../handoff/REPORT_R23-ACCEPT.md">REPORT_R23-ACCEPT.md</a> §7：文本冲突 <code>scripts/publish.sh</code>（1 处）、<code>scripts/test-title-page.mjs</code>、<code>scripts/test-w7-b5.mjs</code>、<code>src/main.js</code>；<code>scripts/pack.mjs</code> / <code>scripts/release-check.mjs</code> 可文本自动合并但有语义冲突（B6 的 backhill 主入口 / 禁 petal 断言与 rc.3 当前 shijing.html 入口、petal/yujian 残留不一致）。</p>
+</body></html>

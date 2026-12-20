@@ -1,0 +1,394 @@
+[
+  {
+    "viewport": "1920x1080",
+    "video": "docs/review/r23/accept/walkthrough/walkthrough-rc3-1920x1080.mp4",
+    "videoDurationSec": 119.76,
+    "stages": [
+      {
+        "name": "标题",
+        "atSec": 1.36,
+        "url": "http://127.0.0.1:8791/?nointro=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/1920x1080-01-title.jpg",
+        "menuNew": 1
+      },
+      {
+        "name": "山门全景",
+        "atSec": 5.89,
+        "url": "http://127.0.0.1:8791/panorama.html?first=1&nointro=1",
+        "title": "灵墟 · 山门",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/1920x1080-02-gate-panorama.jpg"
+      },
+      {
+        "name": "叩门",
+        "atSec": 9.16,
+        "url": "http://127.0.0.1:8791/scenes.html?first=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/1920x1080-03-knock-identity.jpg"
+      },
+      {
+        "name": "首卡",
+        "atSec": 11.3,
+        "url": "http://127.0.0.1:8791/scenes.html?first=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/1920x1080-04-first-card.jpg",
+        "cardTitle": "你从哪儿来"
+      },
+      {
+        "name": "舆图",
+        "atSec": 16.19,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=map",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/1920x1080-05-map.jpg",
+        "fatePromptDismissed": true
+      },
+      {
+        "name": "12场景",
+        "atSec": 35.67,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=shop",
+        "title": "灵墟 · 仙途",
+        "scenes": [
+          {
+            "i": 1,
+            "scene": "map",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-01-map.jpg",
+            "src": "sect-map-hi.jpg",
+            "label": ""
+          },
+          {
+            "i": 2,
+            "scene": "gate",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-02-gate.jpg",
+            "src": "gate-v2.jpg",
+            "label": ""
+          },
+          {
+            "i": 3,
+            "scene": "plaza",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-03-plaza.jpg",
+            "src": "plaza.jpg",
+            "label": ""
+          },
+          {
+            "i": 4,
+            "scene": "library",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-04-library.jpg",
+            "src": "library.jpg",
+            "label": ""
+          },
+          {
+            "i": 5,
+            "scene": "forest",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-05-forest.jpg",
+            "src": "forest.jpg",
+            "label": ""
+          },
+          {
+            "i": 6,
+            "scene": "alchemy",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-06-alchemy.jpg",
+            "src": "alchemy.jpg",
+            "label": ""
+          },
+          {
+            "i": 7,
+            "scene": "sword",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-07-sword.jpg",
+            "src": "sword.jpg",
+            "label": ""
+          },
+          {
+            "i": 8,
+            "scene": "realm",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-08-realm.jpg",
+            "src": "realm.jpg",
+            "label": ""
+          },
+          {
+            "i": 9,
+            "scene": "tribulation",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-09-tribulation.jpg",
+            "src": "tribulation.jpg",
+            "label": ""
+          },
+          {
+            "i": 10,
+            "scene": "fu",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-10-fu.jpg",
+            "src": "fu.jpg",
+            "label": ""
+          },
+          {
+            "i": 11,
+            "scene": "zhen",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-11-zhen.jpg",
+            "src": "zhen.jpg",
+            "label": ""
+          },
+          {
+            "i": 12,
+            "scene": "shop",
+            "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-06-scene-12-shop.jpg",
+            "src": "shop.jpg",
+            "label": ""
+          }
+        ]
+      },
+      {
+        "name": "后山",
+        "atSec": 89.63,
+        "url": "http://127.0.0.1:8791/shijing.html?from=scenes#back",
+        "title": "灵墟 · 后山秘境",
+        "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-07-backhill.jpg",
+        "entryMethod": "#btn-more → #btn-shijing",
+        "pageTitle": "灵墟 · 后山秘境"
+      },
+      {
+        "name": "斗法",
+        "atSec": 113.16,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "duelTitle": "剑冢试剑 · 第 1 / 3 回合 · 出招拆招",
+        "rounds": 3,
+        "outcome": "剑灵散了，碑上的字亮了一瞬，又暗下去。",
+        "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-08-duel.jpg"
+      },
+      {
+        "name": "渡劫",
+        "atSec": 114.8,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "q1Title": "渡劫台 · 第一问",
+        "stageTitle": "渡劫台 · 登台",
+        "shots": [
+          "docs/review/r23/accept/walkthrough/shots/1920x1080-09-tribulation-q1.jpg",
+          "docs/review/r23/accept/walkthrough/shots/1920x1080-09-tribulation-stage.jpg"
+        ]
+      },
+      {
+        "name": "结算",
+        "atSec": 117.87,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "finalTitle": "大限",
+        "finalSub": "第 80 年 · 练气 · 享年 80",
+        "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-10-settlement.jpg"
+      },
+      {
+        "name": "图鉴",
+        "atSec": 118.98,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "codexTitle": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+        "shot": "docs/review/r23/accept/walkthrough/shots/1920x1080-11-codex.jpg"
+      }
+    ],
+    "doneAtSec": 118.98,
+    "counts": {
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "requestFailed": 0
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "requestFailed": []
+  },
+  {
+    "viewport": "390x844",
+    "video": "docs/review/r23/accept/walkthrough/walkthrough-rc3-390x844.mp4",
+    "videoDurationSec": 53.84,
+    "stages": [
+      {
+        "name": "标题",
+        "atSec": 0.94,
+        "url": "http://127.0.0.1:8791/?nointro=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/390x844-01-title.jpg",
+        "menuNew": 1
+      },
+      {
+        "name": "山门全景",
+        "atSec": 4.36,
+        "url": "http://127.0.0.1:8791/panorama.html?first=1&nointro=1",
+        "title": "灵墟 · 山门",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/390x844-02-gate-panorama.jpg"
+      },
+      {
+        "name": "叩门",
+        "atSec": 6.34,
+        "url": "http://127.0.0.1:8791/scenes.html?first=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/390x844-03-knock-identity.jpg"
+      },
+      {
+        "name": "首卡",
+        "atSec": 8.29,
+        "url": "http://127.0.0.1:8791/scenes.html?first=1",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/390x844-04-first-card.jpg",
+        "cardTitle": "你从哪儿来"
+      },
+      {
+        "name": "舆图",
+        "atSec": 12.94,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=map",
+        "title": "灵墟 · 仙途",
+        "screenshot": "docs/review/r23/accept/walkthrough/shots/390x844-05-map.jpg",
+        "fatePromptDismissed": true
+      },
+      {
+        "name": "12场景",
+        "atSec": 29.52,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=shop",
+        "title": "灵墟 · 仙途",
+        "scenes": [
+          {
+            "i": 1,
+            "scene": "map",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-01-map.jpg",
+            "src": "sect-map-hi.jpg",
+            "label": ""
+          },
+          {
+            "i": 2,
+            "scene": "gate",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-02-gate.jpg",
+            "src": "gate-v2.jpg",
+            "label": ""
+          },
+          {
+            "i": 3,
+            "scene": "plaza",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-03-plaza.jpg",
+            "src": "plaza.jpg",
+            "label": ""
+          },
+          {
+            "i": 4,
+            "scene": "library",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-04-library.jpg",
+            "src": "library.jpg",
+            "label": ""
+          },
+          {
+            "i": 5,
+            "scene": "forest",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-05-forest.jpg",
+            "src": "forest.jpg",
+            "label": ""
+          },
+          {
+            "i": 6,
+            "scene": "alchemy",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-06-alchemy.jpg",
+            "src": "alchemy.jpg",
+            "label": ""
+          },
+          {
+            "i": 7,
+            "scene": "sword",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-07-sword.jpg",
+            "src": "sword.jpg",
+            "label": ""
+          },
+          {
+            "i": 8,
+            "scene": "realm",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-08-realm.jpg",
+            "src": "realm.jpg",
+            "label": ""
+          },
+          {
+            "i": 9,
+            "scene": "tribulation",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-09-tribulation.jpg",
+            "src": "tribulation.jpg",
+            "label": ""
+          },
+          {
+            "i": 10,
+            "scene": "fu",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-10-fu.jpg",
+            "src": "fu.jpg",
+            "label": ""
+          },
+          {
+            "i": 11,
+            "scene": "zhen",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-11-zhen.jpg",
+            "src": "zhen.jpg",
+            "label": ""
+          },
+          {
+            "i": 12,
+            "scene": "shop",
+            "shot": "docs/review/r23/accept/walkthrough/shots/390x844-06-scene-12-shop.jpg",
+            "src": "shop.jpg",
+            "label": ""
+          }
+        ]
+      },
+      {
+        "name": "后山",
+        "atSec": 41.02,
+        "url": "http://127.0.0.1:8791/shijing.html?from=scenes#back",
+        "title": "灵墟 · 后山秘境",
+        "shot": "docs/review/r23/accept/walkthrough/shots/390x844-07-backhill.jpg",
+        "entryMethod": "#btn-more → #btn-shijing",
+        "pageTitle": "灵墟 · 后山秘境"
+      },
+      {
+        "name": "斗法",
+        "atSec": 47.86,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "duelTitle": "剑冢试剑 · 第 1 / 3 回合 · 出招拆招",
+        "rounds": 3,
+        "outcome": "剑灵散了，碑上的字亮了一瞬，又暗下去。",
+        "shot": "docs/review/r23/accept/walkthrough/shots/390x844-08-duel.jpg"
+      },
+      {
+        "name": "渡劫",
+        "atSec": 49.2,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "q1Title": "渡劫台 · 第一问",
+        "stageTitle": "渡劫台 · 登台",
+        "shots": [
+          "docs/review/r23/accept/walkthrough/shots/390x844-09-tribulation-q1.jpg",
+          "docs/review/r23/accept/walkthrough/shots/390x844-09-tribulation-stage.jpg"
+        ]
+      },
+      {
+        "name": "结算",
+        "atSec": 52.0,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "finalTitle": "大限",
+        "finalSub": "第 80 年 · 练气 · 享年 80",
+        "shot": "docs/review/r23/accept/walkthrough/shots/390x844-10-settlement.jpg"
+      },
+      {
+        "name": "图鉴",
+        "atSec": 52.97,
+        "url": "http://127.0.0.1:8791/scenes.html?scene=sword",
+        "title": "灵墟 · 仙途",
+        "codexTitle": "百册 · 跨世图鉴\n第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列",
+        "shot": "docs/review/r23/accept/walkthrough/shots/390x844-11-codex.jpg"
+      }
+    ],
+    "doneAtSec": 52.97,
+    "counts": {
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "requestFailed": 0
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "requestFailed": []
+  }
+]
