@@ -1,0 +1,77 @@
+
+== Ⅰ 三区斗法定义 ==
+PASS 三区各 1 个 · got=["backhill","gate","sword"]
+PASS 三个 id 唯一
+PASS 三个见闻 id 唯一
+PASS 每个都有名号/对手/见闻/文案/灵石
+PASS 斗法点落在各自分区坐标
+PASS 见闻册仍为 6 条探索见闻（不破坏 test-yujian / J-01 口径）
+PASS 斗法见闻与桥一一对应 · got=["duel_gate","duel_sword","duel_backhill"]
+PASS 标签表覆盖 6 + 3
+PASS 按分区能查定义
+PASS 总时长在 8–12 秒 · 9600ms
+PASS 三剑 = 3 · got=3
+PASS 每拍 = 凝势 + 破绽
+PASS 遮挡上限口径存在（≤30%） · 0.3
+PASS CSS 面板 max-height 兜底遮挡上限
+
+== Ⅱ 状态机：凝势 → 破绽 → 三剑定胜 ==
+PASS 起手第 1 剑 / prep · got=[0,"prep",0,0,null]
+PASS 凝势期按键判空招 · got=[false,"early",0,1]
+PASS 2000ms 进入破绽窗口 · got=["window",2000]
+PASS 破绽窗口内命中第 1 剑 · got=[true,1,1]
+PASS 同一拍重复按不叠加 · got=[false,"repeat",1]
+PASS 命中后 hitFlash 置 1
+PASS 三剑全中 → 胜 · got=["win",3,0,true]
+PASS 完赛 elapsed = 9600ms（8–12 秒） · got=9600
+PASS 胜场时长落在 8–12 秒 · 9600
+PASS 结果摘要 · got=["result","win",3,3,true]
+PASS 结束后再按不改变结果 · got=[false,"ended",3]
+
+== Ⅲ 失败 / 重试 / 空拍 ==
+PASS 全程不出剑 → 未中 · got=["lose",0,3,true]
+PASS 失败同样走完三拍 8–12 秒 · 9600
+PASS 漏拍结果逐拍记录 · got=["miss","miss","miss"]
+PASS 只中一剑 → 未中 · got=["lose",1,2]
+PASS 重试重置节拍/命中/尝试数 · got=["prep",0,0,0,false,2]
+PASS 重试继承降级位
+PASS 提前命中也在窗口末结算 · got=["win",9600]
+
+== Ⅳ reduceMotion / 低画质：逻辑与时长不变 ==
+PASS reduceMotion 仍三剑可胜且 9600ms · got=["win",3,9600,true]
+PASS 低画质 仍三剑可胜且 9600ms · got=["win",3,9600,true]
+
+== Ⅴ 桥：斗法见闻 / 首次灵石 / 只领一次 / 只写 yujian 键 ==
+PASS duelSeen 正常化并防原型键 · got=["duel_gate","duel_sword"]
+PASS 落地快照含斗法见闻 · got=["duel_gate","duel_sword"]
+PASS 只写 lingxu.yujian.v1
+PASS 主存档哨兵不动 · got="{\"sentinel\":\"keep-me\",\"life\":{\"year\":18}}"
+PASS 探索见闻折算保持原口径 · got=[["gate_arch"],2,1,0]
+PASS 斗法见闻首次灵石 · got=[["duel_gate","duel_sword"],18]
+PASS 斗法标签在主游戏可读
+PASS 领取标记写入 claimedSeen
+PASS 领取后不再待领 · got=null
+PASS 二次落地斗法不重复发奖 · got=[[],0]
+PASS 坏 duelSeen 过滤 · got=["duel_gate"]
+PASS 坏 landing.duel 归一为空数组 · got=[]
+PASS 旧档缺 duelSeen 默认空 · got={}
+PASS 进度 pending 语义不变 · got=true
+
+== Ⅵ 静态接线 / 主循环不变量 ==
+PASS 斗法 DOM 存在且含 空格/左键 提示
+PASS 斗法面板含 3 拍提示与结果重试
+PASS CSS 有 reduceMotion 降级
+PASS CSS 隐藏底部操作但不动页面布局
+PASS world 构建三区斗法点并单独管理
+PASS main 接入三剑状态机与降级偏好
+PASS main 输入：空格/左键出剑、Esc 收势
+PASS main 成功入账斗法见闻并落盘
+PASS main 失败可原地重试
+PASS main 落盘只写 yujian 键
+PASS hot 文件 scenes.js 合入斗法见闻/灵石
+PASS 主游戏未新增存档 key
+PASS updateMovement 主循环未含斗法改动
+PASS cast 技能主循环未含斗法改动
+PASS 调试口暴露斗法状态/传送
+
+W7-D2 云游斗法：PASS 63 · FAIL 0

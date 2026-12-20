@@ -1,6 +1,6 @@
 /* 灵墟山 · 远山巨构剪影（共享一套）
  * 大世界里的后山远景与 backhill.html 远山使用同一份尺寸 / 雾色 / 剪影参数：
- *   - 雾色：0x18363c（暗青，FogExp2 0.0029；B4 重做后回填，B5 侧同步读取）
+ *   - 雾色：0x0a1c20（阴冷幽森，FogExp2 0.0064；B4 二版回填，B5 侧同步读取）
  *   - 远景针叶林：环半径 72–190m、树高 12–26m、禁入 |x|<7 且 z<-20 的塔后缺口
  *   - 中崖：graniteCliff 17/15m、rockFace 9.5/8m，位置 (-28,-86)/(26,-92)/(-4,-74)/(10,-80)
  *   - 崖脚云海：五条横雾片 y≈4.6
@@ -12,8 +12,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { cloudTexture, mistTexture, glowTexture } from './fx.js';
 
 export const BACKHILL_ENV = {
-  fogColor: 0x18363c,
-  fogDensity: 0.0029,
+  fogColor: 0x0a1c20,
+  fogDensity: 0.0064,
   treeline: {
     count: 300,
     rMin: 72,

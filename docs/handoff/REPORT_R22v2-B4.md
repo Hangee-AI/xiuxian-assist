@@ -147,3 +147,90 @@
 5. 录屏：因无 GPU 实时帧率不可用，交付的是**实机帧合成的 30–60s 流程片**（非实时 30fps 录屏）；每个画面都是实际游戏/iframe 截图，未用旧素材替代。
 6. `tower-water` 只有改后图（改前基线没有深潭映池），未做 before 对照；其余 6 组均有 before/after。
 7. B5 联动接口已保留并冒烟：`#btn-yunjian`、`#yj-transition`、`?from=yunjian`（`body.from-yunjian`、`__backhill.fromYunjian()/query()/yunjianOut()`），点击后盖层 `show`、`window.__backhillYunjianLeaveAt` 记录并向 `./yunjian.html?spawn=backhill` 跳转；`backhill.html` 的 B5 CSS/节点未改结构。
+
+---
+
+## 7. 追加返修：阴冷幽森（第二版，2026-12-20）
+
+> 用户看第一版后反馈：「后山秘境怎么搞得和夜市一样，一点也没有秘境那种神秘和阴气缭绕的感觉」。
+> 本轮只重做氛围，保留：三档画质（`?q=high|mid|low` 与默认规则）、三界门/推门/归秘境回路、B5 联动接口（`#btn-yunjian`/`#yj-transition`/`?from=yunjian`）、水面倒影、远山巨构剪影与 `BACKHILL_ENV` 共享口径。
+
+### 7.1 「夜市感」去掉了哪些具体元素
+
+| 第一版（夜市感来源） | 第二版（阴冷幽森） |
+|---|---|
+| 主路 6 道横串 + 引路 4 段木桩灯串 + 石门/烬灯门顶 2 道灯串（共 12 道、约 76 颗灯芯） | **全部撤掉**（`window.__garlands=0`），只留引路石磴 + 两根无灯木桩做雾中指向 |
+| 7 座实例化火盆灯 + 「灯」符环 + 14 强度暖点光 | **7 → 1 座将熄灰烬火盆**（`__embers=1`，2.2 强度、保留一点余温对比） |
+| 34 支散落烛火（8 处烛群） | **全部撤掉**（`__candles=0`；只留雾林灵龛供案两支残烛） |
+| 14 盏石灯暖黄灯箱 + 14 个暖光晕 Sprite + 2 盏 9 强度点光 | **全部改成未点亮冷石色**（无光晕、无点光，`__stoneLanterns=14` 只做石径轮廓） |
+| 4 支火炬 + 4 盏 18 强度暖点光 + 4 片火焰 | **熄灭灯架**，无火无光 |
+| 入口 9 盏排灯 + 牌坊/塔前门灯 + 柱顶暖晕 + 门侧 2 盏 4.2 点光 + 塔前 6.5 点光 + 4 个檐下光晕 | **全部撤掉**，门楼只靠背光剪影和雾中轮廓 |
+| 塔基外环 8 盏暖石灯 + 2 座阶脚火盆 + 全部暖光晕；塔窗/檐灯 `emissiveIntensity 2.1` | 石灯改冷灰微光（0.35），光晕 0.1，塔窗/檐灯改灰绿 0.55；仅塔门保留 **1 处** 6.5 强度的低暖光 |
+| 9 根光柱（5 暖金 + 4 冷青，0.05/0.03） | **3 根冷青**（0.032），全部调冷 |
+| 暖黄萤火 240 只，围着 9 个点团簇 | **22 只冷青绿**，只在雾林西侧一处；新增 110 颗冷灰「怨气/湿尘」贴地颗粒 |
+| 900 颗较亮星点、暖色 mote 420 | 星 520 颗压暗（0.45）；mote 260 冷灰（0.28） |
+| 雾 `0x18363c @0.0029`，雾片 26/9/14 张 | 雾 `0x0a1c20 @0.0064`（同步回填 `BACKHILL_ENV`）；贴地雾片 **24/10/12** 张（更大更厚、透明度提高） |
+| 暖金主光 4.6 + 青色补光 1.55；Bloom 0.36@0.74；饱和 1.16 | 冷背光 2.6（`0x9ab6c8`）+ 冷补光 1.1；Bloom **0.20@0.92**；饱和 **0.86**、暗角 0.86、曝光 1.0；太阳/月亮光斑改冷白缩小到 95 |
+| 两座门内雾门/剑门是亮白/亮蓝大光斑，把远景打成亮块 | 雾门 `uMist/uLamp` 压暗、alpha 上限 0.5→0.4；剑门蓝光压暗、alpha 上限 0.62→0.46；额外三界门光面 opacity 0.72→0.24；远山巨构星灯 0.8→0.28 冷灰 |
+| 水面倒影/水纹偏亮、暖金碎金 0.32 | 水色更深（池塘 `0x183a3c/0x02080a`，深潭 `0x142e34/0x010507`），倒影采样 ×0.46、菲涅尔权重 0.46+0.34→0.30+0.22，碎金改冷灰 0.12 |
+| 牌坊/门楼漆木/金边高自发光偏暖 | 梁/瓦/斗拱/匾额改冷灰绿低自发光；幡面/符纸降透明度；地面石色去暖改冷灰绿 |
+
+**保留的 3 处关键暖光**（做冷暖对比，不再成片）：① 雾林灵龛供案两支残烛（点光 18→4.2）；② 心渊塔门内一点将熄暖光（32→6.5、光斑 0.52→0.26 且缩小）；③ 烬灯门前 1 座余烬火盆（2.2）。其余全部降亮度或去掉。
+
+### 7.2 真塔模型 / 现有素材核查（按用户要求逐项列）
+
+**找塔过程（结论：本克隆镜像与全部 git 历史里没有 `tower.glb`）**
+
+1. 本地目录全量列 `*.glb`：
+   - `find . -path ./.git -prune -o -iname "*.glb" -print` → 仅 20 个路径（`public/assets/abyss/*.glb` 9 个、`public/assets/models/{char1-model,heromask-lite}.glb`、`public/assets/mega/glb/{beech,grass,rocks}.glb`、`public/assets/anim/**.glb` 6 个、`dist/assets` 同步副本）；去重后唯一 GLB 共 12 个：`abyss/{gate,shade,stele,boss,sword,banner,lantern,pillar-a,spider}.glb`、`models/{char1-model,heromask-lite}.glb`、`mega/glb/{beech,grass,rocks}.glb`、`anim/baked*/{run,walk,calm}.glb`。无 `tower*.glb`，也无 `pagoda*.glb`。大小核对：最大的是 `mega/glb/rocks.glb` 6.98MB、`abyss/sword.glb` 5.92MB、`abyss/boss.glb` 5.76MB，没有任何 20m+ 塔级模型。
+   - 检查 `assets/`、`public/assets/`（含 `realm/`、`mega/`）、`dist*/`：`assets/` 仅有 0 个模型文件；`public/assets/` 共 49 个 `.gltf`（`mega/`、`realm/`、`world/`、`scenes/`）用 `grep -rilE 'tower|pagoda|stupa|塔' --include='*.gltf'` 命中 0；`realm` 36 个目录为 `Ancient_Temple_* / Roman_Capital / Granite_* / Stone_Pillar / Old_Gravestone / Dead_Tree / Medieval_Sword / Tundra_Rocky_Ground` 等场景件；GLB 内节点字符串检索无 tower/pagoda/stupa/roof（`tier` 仅命中草叶 LOD 属性）。
+2. 历史提交与全部分支：
+   - 仓库非浅克隆：`git rev-list --all --count = 1020`、`git branch -a | wc -l = 324`；`git rev-list --all --objects | grep -iE 'tower|pagoda|stupa|ta_|塔'` 命中的都是源码/文档（`docs/30-tower-and-realm-prompts.md`、`scripts/gen-tower-low.mjs`、`src/abyss/tower.js`、`docs/art/character-sheets/02-tower-keeper.png` 等），无任何 `tower.glb` 对象。
+   - `git log --all --pretty=format: --name-only | grep -iE 'tower|pagoda|stupa' | sort -u` 同上；`git log --all --full-history --name-only -- "*tower*"` 只有上述文档/脚本/立绘；`git ls-tree -r --name-only` 遍历 `origin/main`、`origin/deliver/R22v2-B1/B4/B5/B6`、`origin/deliver/R21-H4only`、`origin/deliver/W8-INT2` 等远端分支均无 `tower.glb`；无 tags；`git fsck --full --unreachable` 仅 4 个小对象（非模型）。
+   - 其他位置：`/workspace /data /home /opt /tmp /mnt /srv /var` 等目录全量搜索无 `tower*.glb`；`.trae-html-share-packages` zip 内也没有；`/workspace/.uploads` 不存在；`/trae/shared` 各助手目录也没有 `tower*` 文件。
+   - 备注：`docs/30-tower-and-realm-prompts.md:48` 记录塔资产生成后存于 lead 本机 `C:\古风\assets3d\tower-main.glb`（未提交），第 157 行写「塔的概念图 → 图生 3D（tower-main.glb）——地标，缺它整片区域没有规模感」；`docs/handoff/LEAD_NOTES.md:53` 写明「素材全在 lead 完整工作区（public/assets 1.19GB）——镜像 clone 故意不带」；当前 clone 只能拿到公开镜像里约 671MB 资产。尝试访问私有 `Hangee-AI/xiuxian-src.git` 返回 403（无权限），已按约定停手，未重试。若 lead 侧有 `tower-main.glb`，放到 `public/assets/tower.glb`（或 `public/assets/mega/glb/` 后在 `loadTower()` 改路径）即可零改代码自动替换兜底塔，不需要再动本轮代码。
+3. **结论 / 处理**：
+   - 未找到可用的真 `tower.glb`，无法在本环境把默认塔切换为真模型；`loadTower()` 仍**优先**加载 `public/assets/tower.glb`（拿到真模型后零改代码自动生效），程序化九层塔 `buildTowerFallback()` 只保留为「加载失败才走」的兜底；本轮按用户「塔不要暖色块」要求把它压成冷灰剪影。
+   - **本轮未新建任何磁盘美术/模型/贴图资产文件（新增素材 0 项）**。全部复用仓库现成内容：
+     - 「树、石、门楼构件、石阶、地面、火盆/火炬架」：沿用后山原有对 `public/assets/mega/` 的 26 个包加载（`Realistic_Beech_Tree_3D_Vegetation`、`Dead_Tree`、`Dead_Tree_Stump`、`Ancient_Temple_Wall×2/Lintel/Stairs/Jungle_Roots`、`Stone_Pillar`、`Old_Gravestone`、`Granite_Cliff`、`Granite_Rock_Face`、`Cliff_Rock_Boulder_Field`、`Huge_Nordic_Coastal_Cliff`、`Massive_Nordic_Coastal_Cliff`、`Medieval_Torch`、`Medieval_Sword`、`Forest_Floor`、`Tundra_Rocky_Ground`、`Sandstone_Rocky_Ground`、`Autumn_Leaves__free_`、`Grass×2`、`Grass_Clumps`、`Nordic_Forest_Ledge_Moss_Small_02`、`Wild_Grass`），见加载任务里 26 个 `pkg:`。
+     - 「角色/旧影」：`public/assets/models/heromask-lite.glb`、`public/assets/abyss/{shade,boss,spider}.glb` 等既有 GLB + 既有角色模型。
+     - 「灯笼/石灯/牌坊/祭坛/雾片/水面/光晕/火焰/贴图」：沿用后山原有代码内的程序化几何与 `canvasTexture()` 程序贴图（`stoneTexture`、`mistTexture`、`glowTexture`、`flameTex`、水面 shader 等）；第二版的怨气颗粒（110 点）与贴地薄雾直接复用 `glowTexture()` / `mistTexture()`，只改参数与颜色，不新建素材文件。仓库里的 `public/assets/abyss/{lantern,gate,banner,pillar-a}.glb` 是心渊试炼塔场景件，后山原有石灯/牌坊是按后山体量/碰撞写死的程序化件，换用会改变体量与交互，本轮按「只重做氛围、不重做页面」保留现成实现。
+     - 船体：仓库 `public/assets/` 下未找到任何 `*boat*/*ship*` 模型或贴图（`find public/assets -iname '*boat*' -o -iname '*ship*'` 为空），故无法复用；本轮没有新增船体。
+     - 唯一「缺」的塔模型 `tower.glb` 见上，镜像取不到，保留程序化兜底并在 `loadTower()` 保留真模型优先位。
+
+### 7.3 验收证据（`docs/review/r22v2/B4/round2/`）
+
+- `before/`：第一版（夜市感）同机位 1920×1080（hub / lantern-path / mist-grove / jindeng / tower-water）+ 390×844（hub / mist-grove）。
+- `after/`：第二版阴冷幽森，同机位同参数重拍。
+- `compare/`：7 张带「前版（夜市感）BEFORE / 阴冷幽森版 AFTER」标注对照图。
+- `flow390/`、`flow1920/`：第二版 `hub → 推门 → 秘境 → 回 hub` 实机帧。
+- `video/backhill-b4-round2-flow-390x844.mp4`、`video/backhill-b4-round2-flow-1920x1080.mp4`：第二版 36s 流程片（实机帧合成，无 GPU 环境说明同第 3/6 节）。
+- `gates/`：第二版门禁日志（见 7.4）。
+
+### 7.4 第二版门禁与实测
+
+**门禁（全部绿，日志在 `docs/review/r22v2/B4/round2/gates/`）**
+
+| 命令 | 结果 |
+|---|---|
+| `node --check src/backhill/main.js` | exit 0 |
+| `node scripts/validate-content.mjs` | exit 0（全绿） |
+| `node scripts/test-shijing.mjs` | 125 PASS / 0 FAIL |
+| `node scripts/test-entry-guides.mjs` | 30 PASS / 0 FAIL |
+| `node scripts/test-w7-j00.mjs` | 64 PASS / 0 FAIL |
+| `node scripts/test-yujian.mjs` | 39 PASS / 0 FAIL |
+| `node scripts/test-yujian-duel.mjs` | 63 PASS / 0 FAIL |
+| `node scripts/test-yunjian.mjs` | 40 PASS / 0 FAIL |
+| `node scripts/test-w7-b5.mjs` | 25 PASS / 0 FAIL（`SUMMARY viewport=1440x900 pass=25 fail=0`；与 1920 截图并发跑时无 GPU 争抢导致主游戏段超时，单独重跑通过） |
+| `node scripts/release-check.mjs`（先 `node scripts/build-yujian.mjs`） | 60 PASS / 0 FAIL（全部通过） |
+
+**第二版画质实测（`round2/metrics.json`，headless Chrome + SwiftShader，无 GPU 环境，口径同第 3/6 节）**
+
+| 视口 / 档位 | `readyMs` | `firstFrameMs` | 启动等待（wall） | 氛围计数 |
+|---|---|---|---|---|
+| 1920×1080 / `?q=high`（高） | 1825 | 23160 | 58.4s | embers 1 · candles 0 · garlands 0 · stoneLanterns 14 · fireflies 22 · grudge 110 · stars 520 |
+| 390×844 / `?q=mid`（自动中） | 3589 | 21744 | 36.1s | 同上（实例/雾/光柱按中档系数） |
+
+- 两档截图均 0 条 `pageerror`；`firstFrameMs` 仍是 SwiftShader 无 GPU 的着色器编译耗时，不能代表真机帧率（真机 30fps/首帧≤2.5s 仍需 lead 实机确认，见第 6 节）。
+- 对照图 7 张在 `round2/compare/`（1920 五机位 + 390 两机位，标签「前版（夜市感）BEFORE / 阴冷幽森版 AFTER」）；流程片 2 段 36s（1920×1080 与 390×844，h264/yuv420p/30fps）在 `round2/video/`。
+- 代码改动仍只落在：`src/backhill/main.js`、`src/yunjian/farmount.js`（仅雾色/密度与 `farMega` 等远山共享参数）、`docs/handoff/REPORT_R22v2-B4.md`、`docs/review/r22v2/B4/round2/**`；未碰红线文件/版本号。
