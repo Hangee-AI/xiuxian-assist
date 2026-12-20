@@ -1,0 +1,173 @@
+{
+  "page": "title",
+  "autoplay_policy": "default",
+  "trace": [
+    {
+      "at": 314,
+      "type": "new Audio",
+      "src": "./assets/voice/bgm/bgm-1.mp3",
+      "stack": "at xn (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:25716) | at En (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:28494) | at We (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:29573)"
+    },
+    {
+      "at": 315,
+      "type": "audio.play()",
+      "src": "bgm-1.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 1365,
+      "type": "--- click ---"
+    },
+    {
+      "at": 1354,
+      "type": "event",
+      "name": "pointerdown",
+      "target": "IMG"
+    },
+    {
+      "at": 1354,
+      "type": "audio.play()",
+      "src": "bgm-1.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 1383,
+      "type": "event",
+      "name": "mousedown",
+      "target": "IMG"
+    },
+    {
+      "at": 1383,
+      "type": "new Audio",
+      "src": "./assets/voice/bgm/bgm-3.mp3",
+      "stack": "at xn (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:25716) | at En (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:28494) | at We (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:29573)"
+    },
+    {
+      "at": 1384,
+      "type": "audio.play()",
+      "src": "bgm-3.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 1386,
+      "type": "event",
+      "name": "pointerup",
+      "target": "IMG"
+    },
+    {
+      "at": 1386,
+      "type": "event",
+      "name": "mouseup",
+      "target": "IMG"
+    },
+    {
+      "at": 1386,
+      "type": "event",
+      "name": "click",
+      "target": "IMG"
+    },
+    {
+      "at": 1386,
+      "type": "new Audio",
+      "src": "./assets/voice/bgm/bgm-2.mp3",
+      "stack": "at xn (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:25716) | at En (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:28494) | at We (http://127.0.0.1:8768/assets/index-JdC4Cz-i.js:115:29573)"
+    },
+    {
+      "at": 1386,
+      "type": "audio.play()",
+      "src": "bgm-2.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 2160,
+      "type": "audio.pause()",
+      "src": "bgm-3.mp3",
+      "pausedBefore": false
+    }
+  ],
+  "final": {
+    "state": {
+      "running": true,
+      "playing": true,
+      "unlocked": true,
+      "mobile": false,
+      "safeScale": 1,
+      "failedTracks": [
+        "bgm-2"
+      ],
+      "mode": "peace",
+      "ending": false,
+      "scene": "title",
+      "track": "bgm-2",
+      "targetTrack": "bgm-5",
+      "pick": "random",
+      "url": "http://127.0.0.1:8768/assets/voice/bgm/bgm-2.mp3",
+      "loaded": true,
+      "duration": 184.294,
+      "loop": false,
+      "loopStart": 0,
+      "loopEnd": 184.294,
+      "loopDuration": 184.294,
+      "currentTime": 2.48,
+      "contextState": "running",
+      "level": 0.595,
+      "masterGain": 1,
+      "activeGain": 0.595,
+      "rms": 0.0497,
+      "peak": 0.1286,
+      "errors": [
+        {
+          "at": 1797772860051,
+          "error": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        }
+      ],
+      "history": [],
+      "voices": [
+        {
+          "name": "bgm-1",
+          "ended": false,
+          "paused": false,
+          "at": 2.6,
+          "gain": 0.595
+        },
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": false,
+          "at": 2.5,
+          "gain": 0.595
+        }
+      ],
+      "attached": 2,
+      "seekLog": [
+        {
+          "want": 0,
+          "ready": 4,
+          "dur": 184.3,
+          "applied": false
+        }
+      ],
+      "synthFallback": false
+    },
+    "audios": [
+      {
+        "src": "bgm-1.mp3",
+        "paused": false,
+        "currentTime": 2.573333,
+        "volume": 1
+      },
+      {
+        "src": "bgm-3.mp3",
+        "paused": true,
+        "currentTime": 0.752,
+        "volume": 1
+      },
+      {
+        "src": "bgm-2.mp3",
+        "paused": false,
+        "currentTime": 2.48,
+        "volume": 1
+      }
+    ]
+  }
+}

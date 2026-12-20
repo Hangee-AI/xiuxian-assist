@@ -1,0 +1,580 @@
+{
+  "scenario": "regression",
+  "note": "主菜单 title / 舆图 main / 斗法 battle / 渡劫 tribulation / 结局 ending 各停留 10s；进出 5 次；切后台回来",
+  "stages": [
+    {
+      "label": "主菜单 title",
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 10.05,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 10.05,
+          "volume": 1
+        }
+      ],
+      "debug_track": "bgm-3",
+      "debug_target": "bgm-5",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 10,
+          "gain": 0.595
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 1,
+      "rms": 0.057,
+      "peak": 0.1494
+    },
+    {
+      "label": "主菜单重复点击 5 次",
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 12.52,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 12.52,
+          "volume": 1
+        }
+      ],
+      "debug_track": "bgm-3",
+      "debug_target": "bgm-2",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 12.5,
+          "gain": 0.595
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 1,
+      "rms": 0.0498,
+      "peak": 0.1299
+    },
+    {
+      "label": "舆图 main",
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 22.14,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 22.14,
+          "volume": 1
+        }
+      ],
+      "debug_track": "bgm-3",
+      "debug_target": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "main",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 22.1,
+          "gain": 0.595
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 1,
+      "rms": 0.019,
+      "peak": 0.0476
+    },
+    {
+      "label": "斗法 battle",
+      "playing_count": 1,
+      "playing_srcs": [
+        "battle.mp3"
+      ],
+      "playing": [
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 9.28,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": true,
+          "ended": false,
+          "currentTime": 22.87,
+          "volume": 1
+        },
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 9.28,
+          "volume": 1
+        }
+      ],
+      "debug_track": "battle",
+      "debug_target": "battle",
+      "debug_mode": "battle",
+      "debug_scene": "main",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": true,
+          "at": 22.9,
+          "gain": 0
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": false,
+          "at": 9.3,
+          "gain": 0.655
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 2,
+      "rms": 0.0498,
+      "peak": 0.1198
+    },
+    {
+      "label": "渡劫 tribulation",
+      "playing_count": 1,
+      "playing_srcs": [
+        "battle.mp3"
+      ],
+      "playing": [
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 19.29,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": true,
+          "ended": false,
+          "currentTime": 24.69,
+          "volume": 1
+        },
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 19.29,
+          "volume": 1
+        }
+      ],
+      "debug_track": "battle",
+      "debug_target": "battle",
+      "debug_mode": "battle",
+      "debug_scene": "tribulation",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": true,
+          "at": 24.7,
+          "gain": 0
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": false,
+          "at": 19.3,
+          "gain": 0.655
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 2,
+      "rms": 0.0755,
+      "peak": 0.1501
+    },
+    {
+      "label": "结局 ending",
+      "playing_count": 1,
+      "playing_srcs": [
+        "ending.mp3"
+      ],
+      "playing": [
+        {
+          "i": 2,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/ending.mp3",
+          "file": "ending.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 9.11,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": true,
+          "ended": false,
+          "currentTime": 24.69,
+          "volume": 1
+        },
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": true,
+          "ended": false,
+          "currentTime": 20.22,
+          "volume": 1
+        },
+        {
+          "i": 2,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/ending.mp3",
+          "file": "ending.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 9.11,
+          "volume": 1
+        }
+      ],
+      "debug_track": "ending",
+      "debug_target": "ending",
+      "debug_mode": "battle",
+      "debug_scene": "tribulation",
+      "debug_ending": true,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": true,
+          "at": 24.7,
+          "gain": 0
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": true,
+          "at": 20.2,
+          "gain": 0
+        },
+        {
+          "name": "ending",
+          "ended": false,
+          "paused": false,
+          "at": 9.1,
+          "gain": 0.745
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 3,
+      "rms": 0.06,
+      "peak": 0.1812
+    }
+  ],
+  "cycles": [
+    {
+      "label": "连续进出渡劫 5 次后",
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 32.1,
+          "volume": 1
+        }
+      ],
+      "all_audios": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 32.1,
+          "volume": 1
+        },
+        {
+          "i": 1,
+          "src": "http://127.0.0.1:8769/assets/voice/bgm/battle.mp3",
+          "file": "battle.mp3",
+          "paused": true,
+          "ended": false,
+          "currentTime": 4.51,
+          "volume": 1
+        }
+      ],
+      "debug_track": "bgm-3",
+      "debug_target": "bgm-5",
+      "debug_mode": "peace",
+      "debug_scene": "main",
+      "debug_ending": false,
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 32.1,
+          "gain": 0.595
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": true,
+          "at": 4.5,
+          "gain": 0
+        }
+      ],
+      "active_voice_count": 1,
+      "debug_attached": 2,
+      "rms": 0.1045,
+      "peak": 0.2173
+    }
+  ],
+  "visibility": [
+    {
+      "round": 1,
+      "hidden_playing_count": 0,
+      "hidden_playing_srcs": [],
+      "shown_playing_count": 1,
+      "shown_playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "shown_debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 34.1,
+          "gain": 0.595
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": true,
+          "at": 4.5,
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "hidden_playing_count": 0,
+      "hidden_playing_srcs": [],
+      "shown_playing_count": 1,
+      "shown_playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "shown_debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 36.1,
+          "gain": 0.595
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": true,
+          "at": 4.5,
+          "gain": 0
+        }
+      ]
+    }
+  ],
+  "page_errors": [],
+  "checks": [
+    {
+      "name": "主菜单 10s 仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "主菜单 10s BGM 仍在响",
+      "ok": true,
+      "note": "rms=0.057"
+    },
+    {
+      "name": "主菜单重复手势 5 次不叠加",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "舆图 10s 仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "舆图 10s BGM 仍在响",
+      "ok": true,
+      "note": "rms=0.019"
+    },
+    {
+      "name": "斗法 10s 仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['battle.mp3']"
+    },
+    {
+      "name": "斗法 10s 落到 battle.mp3",
+      "ok": true,
+      "note": "['battle.mp3']"
+    },
+    {
+      "name": "斗法 10s BGM 仍在响",
+      "ok": true,
+      "note": "rms=0.0498"
+    },
+    {
+      "name": "渡劫 10s 仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['battle.mp3']"
+    },
+    {
+      "name": "渡劫 10s 落到 battle.mp3",
+      "ok": true,
+      "note": "['battle.mp3']"
+    },
+    {
+      "name": "渡劫 10s BGM 仍在响",
+      "ok": true,
+      "note": "rms=0.0755"
+    },
+    {
+      "name": "结局 10s 仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['ending.mp3']"
+    },
+    {
+      "name": "结局 10s 落到 ending.mp3",
+      "ok": true,
+      "note": "['ending.mp3']"
+    },
+    {
+      "name": "结局 10s BGM 仍在响",
+      "ok": true,
+      "note": "rms=0.06"
+    },
+    {
+      "name": "连续进出渡劫 5 次后仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "连续进出渡劫 5 次后只有 1 条活跃 voice",
+      "ok": true,
+      "note": "[{'name': 'bgm-3', 'ended': False, 'paused': False, 'at': 32.1, 'gain': 0.595}, {'name': 'battle', 'ended': False, 'paused': True, 'at': 4.5, 'gain': 0}]"
+    },
+    {
+      "name": "切后台第 1 轮回来仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "切后台第 1 轮回来只有 1 条活跃 voice",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "切后台第 2 轮回来仅 1 条 BGM 在播",
+      "ok": true,
+      "note": "['bgm-3.mp3']"
+    },
+    {
+      "name": "切后台第 2 轮回来只有 1 条活跃 voice",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "ok": true
+}

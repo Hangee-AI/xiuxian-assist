@@ -1,0 +1,27 @@
+PASS 标题页加载完成
+PASS 标题→云游 到站过场出现且带目的地主视觉/题字 · state={"active":true,"key":"yujian","startedAt":593.0999999996275,"duration":760,"lite":false,"skipped":false,"done":false} dom={"lite":false,"hasImg":true,"title":"御剑穿云"}
+PASS 到站过场时长在卡面上限内（0.6–1.2s） · duration=760
+PASS 到站过场后进入云游页 · elapsed=6983ms
+PASS 云游加载页有主视觉 + 真实进度 UI · {"lite":false,"hasImg":true,"pct":"42%","phase":"立起山门牌坊"}
+PASS 云游加载页真实进度到 100% 且所有任务完成 · pct=100 tasks=12 done=12
+PASS 云游进度单调不倒退 · samples=4
+PASS 云游任务包含真实构建阶段（非假读条） · module,keyart,renderer,world:terrain,world:env,world:gate,world:sword,world:backhill,world:grass,world:batch,world:points,first-frame
+PASS 云游首帧耗时已记录（≤2500ms 目标，无 GPU 环境仅记录） · loadMs=10944
+PASS 云游页无 JS 异常
+PASS 后山加载页有主视觉 + 真实进度 UI · {"hasImg":true,"pct":"19%","phase":"铺开山景 · Ancient_Temple_Lintel-8d54fd6b"}
+PASS 后山加载页真实进度到 100%（含角色旧影/构建阶段，GLB 清单存在时也含 pkg） · pct=100 tasks=manifest,keyart,pkg:Ancient_Temple_Jungle_Roots-b8621abc,pkg:Ancient_Temple_Lintel-8d54fd6b,pkg:Ancient_Temple_Stairs-3b79f3b7,pkg:Ancient_Temple_Wall-b7085ced,pkg:Ancient_Temple_Wall-dd4bde93,pkg:Autumn_Leaves__free_-ffd37eae,pkg:Cliff_Rock_Boulder_Field-31a6384e,pkg:Dead_Tree-32d7481a,pkg:Dead_Tree_Stump-e74682c8,pkg:Forest_Floor-95f47239,pkg:Granite_Cliff-9253e224,pkg:Granite_Rock_Face-6896fe23,pkg:Grass-2f4c8d27,pkg:Grass-5de49921,pkg:Grass_Clumps-e6d0a66a,pkg:Huge_Nordic_Coastal_Cliff-b8f36286,pkg:Massive_Nordic_Coastal_Cliff-fea6c4dd,pkg:Medieval_Sword-c4ebfb22,pkg:Medieval_Torch-bc56af8f,pkg:Nordic_Forest_Ledge_Moss_Small_02-aa3c1bba,pkg:Old_Gravestone-656f0685,pkg:Realistic_Beech_Tree_3D_Vegetation-b9989d64,pkg:Sandstone_Rocky_Ground-0315400f,pkg:Stone_Pillar-15ef9b82,pkg:Tundra_Rocky_Ground-642477e8,pkg:Wild_Grass-50d9a417,hero,heroGear,tower,actor:shade,actor:bone,actor:boss,actor:spider,actor:herov1,actor:heroPrev,actor:heroChar1,build:ground,build:props,build:atmosphere,first-frame done=42
+PASS 后山进度单调不倒退 · samples=8
+PASS 后山页无 JS 异常
+PASS 主游戏首屏加载页真实进度到 100% · pct=100 tasks=module,keyart,font,scene-art,ui
+PASS 首屏加载页收束后主游戏可操作
+PASS 场景切换出现墨迹到站过场（目的地场景图 + 地名题字） · {"title":"藏经阁","lite":false,"hasImg":true}
+PASS 场景过场收束且不超过 1.2s 卡面上限 · real=761ms state={"active":false,"lite":false,"reduced":false,"duration":760,"name":"藏经阁","startedAt":60875,"swapped":true,"skipped":false,"done":true,"endedAt":61635.5}
+PASS 场景过场后已落到目标场景
+PASS 场景过场可按 Esc 立即跳过 · skipMs=25
+PASS 主游戏无 JS 异常
+PASS 真实进度：未 complete 时 480ms 内不前进，complete 后才推进 · {"p1":50,"p2":50,"p3":100,"real":true,"finished":false}
+PASS 轻量版云游：不下载主视觉、真实进度到 100% · state={"lite":true,"pct":100} dom={"lite":true,"hasImg":false}
+PASS 轻量版到站过场：0.32s、无主视觉下载 · state={"active":true,"key":"backhill","startedAt":358.5,"duration":320,"lite":true,"skipped":false,"done":false} dom={"lite":true,"hasImg":false}
+PASS 减少动效：不演过场（0ms、无 overlay） · {"tr":{"active":false,"key":"title","startedAt":7103.700000000186,"duration":0,"lite":true,"skipped":false,"done":true},"overlay":false}
+
+SUMMARY viewport=1440x900 pass=25 fail=0

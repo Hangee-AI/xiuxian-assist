@@ -1,0 +1,117 @@
+{
+  "page": "title",
+  "autoplay_policy": "default",
+  "trace": [
+    {
+      "at": 311,
+      "type": "new Audio",
+      "src": "./assets/voice/bgm/bgm-3.mp3",
+      "stack": "at In (http://127.0.0.1:8768/assets/index-BgIzWUxm.js:115:25766) | at hr (http://127.0.0.1:8768/assets/index-BgIzWUxm.js:115:28828) | at On (http://127.0.0.1:8768/assets/index-BgIzWUxm.js:115:28965)"
+    },
+    {
+      "at": 312,
+      "type": "audio.play()",
+      "src": "bgm-3.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 1378,
+      "type": "--- click ---"
+    },
+    {
+      "at": 1363,
+      "type": "event",
+      "name": "pointerdown",
+      "target": "IMG"
+    },
+    {
+      "at": 1364,
+      "type": "audio.play()",
+      "src": "bgm-3.mp3",
+      "pausedBefore": true
+    },
+    {
+      "at": 1388,
+      "type": "event",
+      "name": "mousedown",
+      "target": "IMG"
+    },
+    {
+      "at": 1391,
+      "type": "event",
+      "name": "pointerup",
+      "target": "IMG"
+    },
+    {
+      "at": 1391,
+      "type": "event",
+      "name": "mouseup",
+      "target": "IMG"
+    },
+    {
+      "at": 1392,
+      "type": "event",
+      "name": "click",
+      "target": "IMG"
+    }
+  ],
+  "final": {
+    "state": {
+      "running": true,
+      "playing": true,
+      "unlocked": true,
+      "mobile": false,
+      "safeScale": 1,
+      "failedTracks": [
+        "bgm-3"
+      ],
+      "mode": "peace",
+      "ending": false,
+      "scene": "title",
+      "track": "bgm-3",
+      "targetTrack": "bgm-5",
+      "pick": "random",
+      "url": "http://127.0.0.1:8768/assets/voice/bgm/bgm-3.mp3",
+      "loaded": true,
+      "duration": 144.849,
+      "loop": false,
+      "loopStart": 0,
+      "loopEnd": 144.849,
+      "loopDuration": 144.849,
+      "currentTime": 2.573,
+      "contextState": "running",
+      "level": 0.595,
+      "masterGain": 1,
+      "activeGain": 0.595,
+      "rms": 0.0456,
+      "peak": 0.0833,
+      "errors": [
+        {
+          "at": 1797773359526,
+          "error": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        }
+      ],
+      "history": [],
+      "voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 2.6,
+          "gain": 0.595
+        }
+      ],
+      "attached": 1,
+      "seekLog": [],
+      "synthFallback": false
+    },
+    "audios": [
+      {
+        "src": "bgm-3.mp3",
+        "paused": false,
+        "currentTime": 2.573333,
+        "volume": 1
+      }
+    ]
+  }
+}

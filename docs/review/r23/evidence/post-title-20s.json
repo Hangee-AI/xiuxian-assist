@@ -1,0 +1,820 @@
+{
+  "scenario": "log",
+  "page": "title",
+  "seconds": 20,
+  "note": "默认自动播放策略；点击空白处触发首次用户手势；每秒采样一次当前在播 audio",
+  "samples": [
+    {
+      "t": 0.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 0.05,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 0.1,
+          "gain": 0.008
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 1.03,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 1.07,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 1.1,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 2.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 2.05,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 2.1,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 3.03,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 3.05,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 3.1,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 4.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 4.03,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 4,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 5.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 5.04,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 5,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 6.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 6.03,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 6,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 7.03,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 7.04,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 7,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 8.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 8.03,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 8,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 9.03,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 9.04,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 9,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 10.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 10.02,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 10,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 11.04,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 11.04,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 11,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 12.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 12.03,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 12,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 13.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 13.01,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 13,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 14.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 14,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 14,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 15.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 14.99,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 15,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 16.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 15.99,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 16,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 17.03,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 17.01,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 17,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 18.01,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 17.99,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 18,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 19.02,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 19.01,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 19,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    },
+    {
+      "t": 20.0,
+      "playing_count": 1,
+      "playing_srcs": [
+        "bgm-3.mp3"
+      ],
+      "playing": [
+        {
+          "i": 0,
+          "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+          "file": "bgm-3.mp3",
+          "paused": false,
+          "ended": false,
+          "currentTime": 19.99,
+          "volume": 1
+        }
+      ],
+      "all_audio_files": [
+        "bgm-3.mp3"
+      ],
+      "debug_track": "bgm-3",
+      "debug_mode": "peace",
+      "debug_scene": "title",
+      "debug_running": true,
+      "debug_voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": false,
+          "at": 20,
+          "gain": 0.595
+        }
+      ],
+      "debug_attached": 1
+    }
+  ],
+  "page_errors": [],
+  "before_gesture": {
+    "debug": {
+      "running": false,
+      "playing": false,
+      "unlocked": false,
+      "mobile": false,
+      "safeScale": 1,
+      "failedTracks": [
+        "bgm-3"
+      ],
+      "mode": "peace",
+      "ending": false,
+      "scene": "title",
+      "track": "bgm-3",
+      "targetTrack": "bgm-2",
+      "pick": "random",
+      "url": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+      "loaded": true,
+      "duration": 144.849,
+      "loop": false,
+      "loopStart": 0,
+      "loopEnd": 144.849,
+      "loopDuration": 144.849,
+      "currentTime": 0,
+      "contextState": "suspended",
+      "level": 0.595,
+      "masterGain": 1,
+      "activeGain": 0,
+      "rms": 0,
+      "peak": 0,
+      "errors": [
+        {
+          "at": 1797773086114,
+          "error": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        }
+      ],
+      "history": [],
+      "voices": [
+        {
+          "name": "bgm-3",
+          "ended": false,
+          "paused": true,
+          "at": 0,
+          "gain": 0
+        }
+      ],
+      "attached": 1,
+      "seekLog": [],
+      "synthFallback": false
+    },
+    "audios": [
+      {
+        "i": 0,
+        "src": "http://127.0.0.1:8766/assets/voice/bgm/bgm-3.mp3",
+        "file": "bgm-3.mp3",
+        "paused": true,
+        "ended": false,
+        "currentTime": 0,
+        "volume": 1
+      }
+    ],
+    "playing": [],
+    "playing_srcs": [],
+    "playing_count": 0
+  },
+  "summary": {
+    "samples": 21,
+    "max_playing_count": 1,
+    "sustained_over_1": false,
+    "final_playing_srcs": [
+      "bgm-3.mp3"
+    ],
+    "distinct_srcs_seen": [
+      "bgm-3.mp3"
+    ]
+  }
+}
