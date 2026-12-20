@@ -1,0 +1,201 @@
+{
+  "task": "R-21 H4",
+  "pages": {
+    "title": {
+      "state": {
+        "playing": true,
+        "track": "bgm-2",
+        "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3",
+        "rms": 0.0425,
+        "peak": 0.1034,
+        "contextState": "running",
+        "level": 0.595,
+        "voices": [
+          {
+            "name": "bgm-2",
+            "ended": false,
+            "paused": false,
+            "at": 2.7,
+            "gain": 0.595
+          }
+        ]
+      },
+      "ok": true
+    },
+    "scenes": {
+      "state": {
+        "playing": true,
+        "track": "bgm-2",
+        "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3",
+        "rms": 0.0435,
+        "peak": 0.0884,
+        "contextState": "running",
+        "level": 0.595,
+        "voices": [
+          {
+            "name": "bgm-2",
+            "ended": false,
+            "paused": false,
+            "at": 4.1,
+            "gain": 0.595
+          }
+        ]
+      },
+      "sfx": {
+        "out": {
+          "click": {
+            "before": null,
+            "fallback": 0
+          },
+          "card_in": {
+            "before": {
+              "kind": "click",
+              "group": "click",
+              "at": 3419
+            },
+            "fallback": 0
+          },
+          "break_ok": {
+            "before": {
+              "kind": "card_in",
+              "group": "flip",
+              "at": 3421
+            },
+            "fallback": 0
+          },
+          "ascend": {
+            "before": {
+              "kind": "break_ok",
+              "group": "settle",
+              "at": 3422
+            },
+            "fallback": 0
+          },
+          "duel_hit": {
+            "before": {
+              "kind": "ascend",
+              "group": "settle",
+              "at": 3423
+            },
+            "fallback": 0
+          },
+          "hurt": {
+            "before": {
+              "kind": "duel_hit",
+              "group": null,
+              "at": 3424
+            },
+            "fallback": 0
+          },
+          "page": {
+            "before": {
+              "kind": "hurt",
+              "group": null,
+              "at": 3426
+            },
+            "fallback": 0
+          },
+          "bad": {
+            "before": {
+              "kind": "page",
+              "group": "flip",
+              "at": 3426
+            },
+            "fallback": 0
+          },
+          "alchemy_done": {
+            "before": {
+              "kind": "bad",
+              "group": "settle",
+              "at": 3426
+            },
+            "fallback": 0
+          },
+          "trib_thunder": {
+            "before": {
+              "kind": "alchemy_done",
+              "group": "settle",
+              "at": 3428
+            },
+            "fallback": 0
+          }
+        },
+        "after": {
+          "peakAmp": 0.088,
+          "filePlays": 0,
+          "fallbackPlays": 0,
+          "files": {
+            "loaded": 1,
+            "loading": 0,
+            "failed": []
+          },
+          "last": [
+            {
+              "kind": "click",
+              "group": "click",
+              "at": 3419
+            },
+            {
+              "kind": "card_in",
+              "group": "flip",
+              "at": 3421
+            },
+            {
+              "kind": "break_ok",
+              "group": "settle",
+              "at": 3422
+            },
+            {
+              "kind": "ascend",
+              "group": "settle",
+              "at": 3423
+            },
+            {
+              "kind": "duel_hit",
+              "group": null,
+              "at": 3424
+            },
+            {
+              "kind": "hurt",
+              "group": null,
+              "at": 3426
+            },
+            {
+              "kind": "page",
+              "group": "flip",
+              "at": 3426
+            },
+            {
+              "kind": "bad",
+              "group": "settle",
+              "at": 3426
+            },
+            {
+              "kind": "alchemy_done",
+              "group": "settle",
+              "at": 3428
+            },
+            {
+              "kind": "trib_thunder",
+              "group": "settle",
+              "at": 3428
+            }
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  "audio_requests": [
+    "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3",
+    "http://127.0.0.1:8127/assets/voice/sfx/chest_open.mp3",
+    "http://127.0.0.1:8127/assets/voice/sfx/chest_open.mp3",
+    "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "page_errors": [],
+  "bad_audio_requests": [],
+  "ok": true
+}

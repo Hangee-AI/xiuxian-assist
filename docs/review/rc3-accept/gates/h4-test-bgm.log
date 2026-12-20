@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "segments": [
+    {
+      "label": "主菜单 title",
+      "track": "bgm-2",
+      "url": "bgm-2.mp3",
+      "rms": 0.0401,
+      "peak": 0.0917,
+      "active": 1,
+      "ok": true
+    },
+    {
+      "label": "场景 main",
+      "track": "bgm-2",
+      "url": "bgm-2.mp3",
+      "rms": 0.0459,
+      "peak": 0.1146,
+      "active": 1,
+      "ok": true
+    },
+    {
+      "label": "战斗/渡劫 tribulation",
+      "track": "battle",
+      "url": "battle.mp3",
+      "rms": 0.0438,
+      "peak": 0.1456,
+      "active": 1,
+      "ok": true
+    },
+    {
+      "label": "结局 ending",
+      "track": "ending",
+      "url": "ending.mp3",
+      "rms": 0.0458,
+      "peak": 0.1349,
+      "active": 1,
+      "ok": true
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}
