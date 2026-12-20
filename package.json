@@ -39,7 +39,8 @@
     "pack": "node scripts/pack.mjs",
     "desktop:dev": "electron .",
     "desktop:build": "node scripts/build-desktop.mjs",
-    "desktop:build:portable": "node scripts/build-desktop.mjs --portable"
+    "desktop:build:portable": "node scripts/build-desktop.mjs --portable",
+    "build:yunjian": "node scripts/build-yunjian.mjs"
   },
   "dependencies": {
     "@manycore/aholo-sdk-asset": "^1.3.0",

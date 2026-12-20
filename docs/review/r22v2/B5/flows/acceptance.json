@@ -1,0 +1,489 @@
+{
+  "desktop1920": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "start": {
+      "visible": true,
+      "startText": "御 剑 起 飞",
+      "mode": "start",
+      "after": "fly"
+    },
+    "migration": {
+      "source": "legacy",
+      "migrated": true,
+      "newKeyExists": true,
+      "oldKeyExactUntouched": true,
+      "oldParsed": {
+        "v": 1,
+        "seen": {
+          "gate_arch": true,
+          "gate_steps": true,
+          "giant_sword": true,
+          "sword_array": true,
+          "three_gates": true,
+          "heart_tower": true
+        },
+        "routes": [
+          "gate",
+          "sword",
+          "backhill"
+        ],
+        "cgShown": true,
+        "trips": 2,
+        "landing": {
+          "id": "yj-old-1",
+          "at": 1700000000000,
+          "seen": [
+            "gate_arch"
+          ],
+          "routes": [
+            "gate"
+          ],
+          "broken": 7,
+          "duel": []
+        }
+      },
+      "newParsed": {
+        "v": 1,
+        "seen": {
+          "gate": true,
+          "sword": true,
+          "tower": true
+        },
+        "destroyed": {
+          "total": 7,
+          "tree": 0,
+          "rock": 0,
+          "post": 0,
+          "sword": 0
+        },
+        "routes": [
+          "gate",
+          "sword",
+          "backhill"
+        ],
+        "best": {},
+        "landing": {
+          "id": "yj-old-1",
+          "at": 1700000000000,
+          "seen": [
+            "gate_arch"
+          ],
+          "routes": [
+            "gate"
+          ],
+          "broken": 7
+        },
+        "cgShown": true,
+        "trips": 2
+      }
+    },
+    "flight": {
+      "base": 28.02,
+      "throttleSpeed": 36.55,
+      "boost": {
+        "speed": 60.46,
+        "boosting": 1,
+        "fov": 84.94749442720085
+      },
+      "ascend": {
+        "dy": 8.0
+      },
+      "descend": {
+        "dy": -6.69
+      },
+      "turn": {
+        "yaw0": 3.142,
+        "afterA": 3.927,
+        "afterD": 2.358
+      },
+      "dive": {
+        "speed": 32.84,
+        "agl": 42.81
+      },
+      "brakeSpeed": 13.04,
+      "dash": {
+        "dashT": 0.35,
+        "dashCd": 1.15,
+        "invuln": 0.35
+      },
+      "dragLook": {
+        "dyaw": -0.403,
+        "dpitch": -0.054
+      }
+    },
+    "skills": {
+      "nine": {
+        "castDelta": 1,
+        "last": "nine",
+        "hits": 2,
+        "cd": 1.4,
+        "active": false
+      },
+      "slash": {
+        "castDelta": 1,
+        "last": "slash",
+        "hits": 2,
+        "cd": 2.3,
+        "active": false
+      },
+      "orbit": {
+        "castDelta": 1,
+        "last": "orbit",
+        "hits": 2,
+        "cd": 9.4,
+        "active": true
+      },
+      "seal": {
+        "castDelta": 1,
+        "last": "seal",
+        "hits": 3,
+        "cd": 6.3,
+        "active": true
+      },
+      "rain": {
+        "castDelta": 1,
+        "last": "rain",
+        "hits": 4,
+        "cd": 22.6,
+        "active": true
+      }
+    },
+    "destruction": {
+      "target": {
+        "x": -3.77796523984934,
+        "y": 29.69741910459601,
+        "z": 178.92681271357142,
+        "id": "post-24",
+        "type": "post"
+      },
+      "worldTotal": 164,
+      "aliveBefore": 164,
+      "destroyedBeforeSkills": 7,
+      "destroyedAfter": 12,
+      "sessionDestroyed": 5,
+      "fragActive": 42,
+      "craters": 5,
+      "saveDestroyed": {
+        "total": 12,
+        "tree": 2,
+        "rock": 2,
+        "post": 1,
+        "sword": 0
+      }
+    },
+    "lore": {
+      "points": {
+        "gate": {
+          "near": "gate",
+          "ok": true,
+          "countAfter": 3
+        },
+        "sword": {
+          "near": "sword",
+          "ok": true,
+          "countAfter": 3
+        },
+        "tower": {
+          "near": "tower",
+          "ok": true,
+          "countAfter": 3
+        },
+        "lamps": {
+          "near": "lamps",
+          "ok": true,
+          "countAfter": 4
+        },
+        "trib": {
+          "near": "trib",
+          "ok": true,
+          "countAfter": 5
+        },
+        "cloud": {
+          "near": "cloud",
+          "ok": true,
+          "countAfter": 6
+        }
+      },
+      "count": 6,
+      "seen": [
+        "gate",
+        "sword",
+        "tower",
+        "lamps",
+        "trib",
+        "cloud"
+      ]
+    },
+    "journal": {
+      "open": true,
+      "rows": 6,
+      "seen": 6,
+      "sum": "6 / 6",
+      "closed": true
+    },
+    "persistence": {
+      "newKeyOnly": true,
+      "oldUntouched": true,
+      "newSeenCount": 6,
+      "newDestroyedTotal": 19,
+      "newChangedFromMigration": true,
+      "reload": {
+        "source": "new",
+        "migrated": false,
+        "seenCount": 6,
+        "destroyed": 19,
+        "rawUnchanged": true,
+        "oldStillUntouched": true
+      },
+      "oldMutationIgnored": {
+        "newUnchanged": true,
+        "seenKept": true,
+        "oldMutationStays": true
+      }
+    },
+    "landing": {
+      "notNear": {
+        "url": "http://127.0.0.1:38363/yunjian.html?debug=1",
+        "toast": "需飞近后山 · 三界门再落风（当前 676m / 150m）",
+        "toastShow": true,
+        "mode": "fly"
+      },
+      "canLand": {
+        "canLand": true,
+        "prompt": "记见闻 · 后山心渊塔（已录）　·　R 落风入后山",
+        "promptShow": true
+      },
+      "url": "http://127.0.0.1:38363/backhill.html?from=yunjian",
+      "requestMs": 0.489,
+      "waitUrlMs": 4.925,
+      "backhill": {
+        "from": true,
+        "query": {
+          "from": "yunjian",
+          "spawn": ""
+        },
+        "bodyClass": "from-yunjian",
+        "btn": {
+          "w": 109.90625,
+          "h": 44,
+          "visible": true
+        },
+        "toast": "自灵墟山御剑而来 · 三界门在望"
+      }
+    },
+    "return": {
+      "url": "http://127.0.0.1:38363/yunjian.html?spawn=backhill",
+      "requestMs": 0.683,
+      "waitUrlMs": 5.092,
+      "mode": "fly",
+      "pos": {
+        "x": 0,
+        "y": 26.2,
+        "z": -235.4
+      },
+      "agl": 13.94,
+      "trips": 3
+    },
+    "errors": [],
+    "consoleErrors": [
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ]
+  },
+  "mobile390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "layout": {
+      "startBtn": [
+        180,
+        46
+      ],
+      "mode": "fly",
+      "boxes": {
+        "inner": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "minTouch": 48,
+        "btnCount": 13,
+        "overlaps": [],
+        "outBtns": [],
+        "rects": [
+          {
+            "id": "minimap-wrap",
+            "w": 86,
+            "h": 62
+          },
+          {
+            "id": "skill:nine",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "id": "skill:slash",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "id": "skill:orbit",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "id": "skill:seal",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "id": "skill:rain",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "id": "touch:lore",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:journal",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:land",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:pause",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:boost",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:up",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:down",
+            "w": 50,
+            "h": 50
+          },
+          {
+            "id": "touch:dash",
+            "w": 50,
+            "h": 50
+          }
+        ]
+      }
+    },
+    "flight": {
+      "ascendDy": 8.2,
+      "descendDy": -6.52,
+      "boost": {
+        "speed": 56.65,
+        "boosting": 1
+      },
+      "dash": {
+        "dashT": 0.35,
+        "dashCd": 1.15,
+        "invuln": 0.35
+      },
+      "dragYawDelta": 0.14
+    },
+    "skills": {
+      "nine": {
+        "castDelta": 1,
+        "hits": 4,
+        "cd": 1.4,
+        "active": true
+      },
+      "slash": {
+        "castDelta": 1,
+        "hits": 4,
+        "cd": 2.3,
+        "active": false
+      },
+      "orbit": {
+        "castDelta": 1,
+        "hits": 4,
+        "cd": 9.4,
+        "active": true
+      },
+      "seal": {
+        "castDelta": 1,
+        "hits": 4,
+        "cd": 6.3,
+        "active": true
+      },
+      "rain": {
+        "castDelta": 1,
+        "hits": 4,
+        "cd": 22.6,
+        "active": true
+      }
+    },
+    "lore": {
+      "near": "gate",
+      "count": 1,
+      "seen": [
+        "gate"
+      ]
+    },
+    "landing": {
+      "canLand": {
+        "canLand": true,
+        "prompt": "记见闻 · 后山心渊塔　·　R 落风入后山"
+      },
+      "url": "http://127.0.0.1:50563/backhill.html?from=yunjian",
+      "requestMsRaw": 1.622,
+      "backhill": {
+        "from": true,
+        "btn": {
+          "w": 109.90625,
+          "h": 44
+        },
+        "bodyClass": "from-yunjian"
+      },
+      "overlayToRequestMs": 493
+    },
+    "return": {
+      "url": "http://127.0.0.1:50563/yunjian.html?spawn=backhill",
+      "requestMsRaw": 1.388,
+      "overlayToRequestMs": 685,
+      "mode": "fly",
+      "pos": {
+        "x": 0,
+        "y": 26.19,
+        "z": -235.87
+      },
+      "agl": 13.92
+    },
+    "errors": [],
+    "destroyedAfterSkills": 4,
+    "consoleErrors": [
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ]
+  }
+}

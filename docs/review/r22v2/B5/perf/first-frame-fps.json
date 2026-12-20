@@ -1,0 +1,269 @@
+{
+  "note": "本机无硬件 GPU：WebGL 渲染器为 SwiftShader；rAF 帧率受无头合成器节流，另给 gl.finish 单帧耗时与 drawCalls/triangles 供参考。",
+  "views": {
+    "1920x1080": {
+      "runs": [
+        {
+          "wallReadyMs": 3859.3,
+          "timings": {
+            "readyAt": 3773,
+            "firstFrameAt": 3773,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true,
+          "raf": {
+            "frames": 2,
+            "ms": 4464.6,
+            "fps": 0.45,
+            "worstFrameMs": 2899.6
+          },
+          "cost": {
+            "updateMs": 0.23,
+            "renderMs": 2.4,
+            "dc": 315,
+            "tri": 141442
+          }
+        },
+        {
+          "wallReadyMs": 3457.9,
+          "timings": {
+            "readyAt": 3378,
+            "firstFrameAt": 3378,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 704
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 704
+            }
+          ],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        },
+        {
+          "wallReadyMs": 3392.9,
+          "timings": {
+            "readyAt": 3324,
+            "firstFrameAt": 3324,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 676
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 676
+            }
+          ],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        }
+      ]
+    },
+    "390x844": {
+      "runs": [
+        {
+          "wallReadyMs": 2013.4,
+          "timings": {
+            "readyAt": 1947,
+            "firstFrameAt": 1947,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 276
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 276
+            }
+          ],
+          "dc": 221,
+          "tri": 139954,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true,
+          "raf": {
+            "frames": 6,
+            "ms": 3067.8,
+            "fps": 1.96,
+            "worstFrameMs": 1028.3
+          },
+          "cost": {
+            "updateMs": 0.11,
+            "renderMs": 1.7,
+            "dc": 205,
+            "tri": 139860
+          }
+        },
+        {
+          "wallReadyMs": 2054.3,
+          "timings": {
+            "readyAt": 1961,
+            "firstFrameAt": 1960,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 244
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 244
+            }
+          ],
+          "dc": 221,
+          "tri": 139954,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        },
+        {
+          "wallReadyMs": 1946.1,
+          "timings": {
+            "readyAt": 1877,
+            "firstFrameAt": 1876,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 252
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 252
+            }
+          ],
+          "dc": 221,
+          "tri": 139954,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        }
+      ]
+    },
+    "960x540": {
+      "runs": [
+        {
+          "wallReadyMs": 2190.9,
+          "timings": {
+            "readyAt": 2116,
+            "firstFrameAt": 2116,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 296
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 296
+            }
+          ],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true,
+          "raf": {
+            "frames": 5,
+            "ms": 3377.7,
+            "fps": 1.48,
+            "worstFrameMs": 1198.8
+          },
+          "cost": {
+            "updateMs": 0.12,
+            "renderMs": 2.4,
+            "dc": 315,
+            "tri": 141442
+          }
+        },
+        {
+          "wallReadyMs": 2225.3,
+          "timings": {
+            "readyAt": 2150,
+            "firstFrameAt": 2150,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 312
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 312
+            }
+          ],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        },
+        {
+          "wallReadyMs": 2164.7,
+          "timings": {
+            "readyAt": 2093,
+            "firstFrameAt": 2093,
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "software": true,
+            "dpr": 1,
+            "transitionMs": 480
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "t": 316
+            },
+            {
+              "name": "first-contentful-paint",
+              "t": 316
+            }
+          ],
+          "dc": 319,
+          "tri": 141450,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "software": true
+        }
+      ]
+    }
+  }
+}

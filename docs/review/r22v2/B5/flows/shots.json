@@ -1,0 +1,224 @@
+{
+  "views": {
+    "1920:gate": {
+      "file": "shots/1920/anchor-gate-1920x1080.png",
+      "pos": {
+        "x": -15.91,
+        "y": 53.31,
+        "z": 371.82
+      },
+      "agl": 21.98,
+      "dc": 315,
+      "tri": 141442,
+      "nearLore": null,
+      "errors": []
+    },
+    "1920:swordtomb": {
+      "file": "shots/1920/anchor-swordtomb-1920x1080.png",
+      "pos": {
+        "x": -29.89,
+        "y": 56.41,
+        "z": 73.83
+      },
+      "agl": 17.99,
+      "dc": 271,
+      "tri": 141040,
+      "nearLore": null,
+      "errors": []
+    },
+    "1920:backhill": {
+      "file": "shots/1920/anchor-backhill-1920x1080.png",
+      "pos": {
+        "x": -51.87,
+        "y": 33.26,
+        "z": -238.16
+      },
+      "agl": 22.01,
+      "dc": 233,
+      "tri": 140246,
+      "nearLore": null,
+      "errors": []
+    },
+    "1920:trib": {
+      "file": "shots/1920/anchor-trib-1920x1080.png",
+      "pos": {
+        "x": 286.1,
+        "y": 260.01,
+        "z": -442.18
+      },
+      "agl": 20.01,
+      "dc": 144,
+      "tri": 138974,
+      "nearLore": "trib",
+      "errors": []
+    },
+    "1920:skill-seal": {
+      "file": "shots/1920/skill-seal-1920x1080.png",
+      "target": {
+        "x": -44.1059684867385,
+        "z": 174.13067918616895,
+        "y": 28.887487630942925,
+        "id": "tree-0"
+      },
+      "destroyed": {
+        "total": 4,
+        "tree": 1,
+        "rock": 0,
+        "post": 3,
+        "sword": 0
+      },
+      "destruction": {
+        "destroyed": 4,
+        "alive": 160,
+        "total": 164,
+        "fragActive": 53,
+        "craterNext": 4,
+        "caps": {
+          "tree": 44,
+          "rock": 40,
+          "post": 40,
+          "sword": 40,
+          "frag": 240,
+          "crater": 48
+        }
+      },
+      "skills": {
+        "cds": {
+          "nine": 0,
+          "slash": 0,
+          "orbit": 0,
+          "seal": 6.45,
+          "rain": 0
+        },
+        "casts": 1,
+        "hits": 4,
+        "last": "seal",
+        "active": {
+          "nine": false,
+          "slash": false,
+          "orbit": false,
+          "seal": true,
+          "rain": false
+        }
+      }
+    },
+    "1920:landing-overlay": {
+      "file": "shots/1920/landing-transition-1920x1080.png"
+    },
+    "1920:console": {
+      "errors": [],
+      "logs": []
+    },
+    "390:gate": {
+      "file": "shots/390/anchor-gate-390x844.png",
+      "pos": {
+        "x": -11.96,
+        "y": 53.87,
+        "z": 385.8
+      },
+      "agl": 23.98,
+      "dc": 306,
+      "tri": 141424,
+      "nearLore": null,
+      "errors": []
+    },
+    "390:swordtomb": {
+      "file": "shots/390/anchor-swordtomb-390x844.png",
+      "pos": {
+        "x": -9.98,
+        "y": 54.57,
+        "z": 111.8
+      },
+      "agl": 19.99,
+      "dc": 240,
+      "tri": 140420,
+      "nearLore": null,
+      "errors": []
+    },
+    "390:backhill": {
+      "file": "shots/390/anchor-backhill-390x844.png",
+      "pos": {
+        "x": -21.96,
+        "y": 33.53,
+        "z": -212.2
+      },
+      "agl": 22.01,
+      "dc": 197,
+      "tri": 139606,
+      "nearLore": null,
+      "errors": []
+    },
+    "390:skill-seal": {
+      "file": "shots/390/skill-seal-390x844.png",
+      "target": {
+        "x": -44.1059684867385,
+        "z": 174.13067918616895,
+        "y": 28.887487630942925,
+        "id": "tree-0"
+      },
+      "destroyed": {
+        "total": 4,
+        "tree": 1,
+        "rock": 0,
+        "post": 3,
+        "sword": 0
+      },
+      "destruction": {
+        "destroyed": 4,
+        "alive": 160,
+        "total": 164,
+        "fragActive": 54,
+        "craterNext": 4,
+        "caps": {
+          "tree": 44,
+          "rock": 40,
+          "post": 40,
+          "sword": 40,
+          "frag": 240,
+          "crater": 48
+        }
+      },
+      "skills": {
+        "cds": {
+          "nine": 0,
+          "slash": 0,
+          "orbit": 0,
+          "seal": 6.45,
+          "rain": 0
+        },
+        "casts": 1,
+        "hits": 4,
+        "last": "seal",
+        "active": {
+          "nine": false,
+          "slash": false,
+          "orbit": false,
+          "seal": true,
+          "rain": false
+        }
+      }
+    },
+    "390:console": {
+      "errors": [],
+      "logs": []
+    }
+  },
+  "backhillPage": {
+    "file": "shots/backhill-from-yunjian-960x540.png",
+    "info": {
+      "from": true,
+      "btn": [
+        109.90625,
+        44
+      ]
+    },
+    "errors": [],
+    "logs": [
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+      "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+    ]
+  }
+}

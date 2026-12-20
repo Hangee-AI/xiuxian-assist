@@ -37,6 +37,7 @@ import {
 import { readAudioSettings, saveAudioSettings } from '../audio-bus.js';
 import * as bgm from '../bgm.js';
 import { createEnvController } from '../render/quality.js';
+import { BACKHILL_ENV } from '../yunjian/farmount.js';
 
 /* ------------------------------ 基础 ------------------------------ */
 
@@ -218,7 +219,7 @@ const MAXANISO = renderer.capabilities.getMaxAnisotropy();
 const scene = new THREE.Scene();
 /* B4：雾从米灰改成暗青，密度压到能看见远山剪影；
  * 不做「灰蒙蒙一片」，层次交给冷天光、暖灯火和远山层次。 */
-scene.fog = new THREE.FogExp2(0x18363c, 0.0029);
+scene.fog = new THREE.FogExp2(BACKHILL_ENV.fogColor, BACKHILL_ENV.fogDensity);
 
 const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.08, 2200);
 const camPos = new THREE.Vector3(0, 26, 64);
@@ -925,8 +926,8 @@ function applyWeather(name, instant = false) {
   weatherMode = name === 'rain' ? 'rain' : 'dawn';
   const night = weatherMode === 'rain';
 
-  scene.fog.color.setHex(night ? 0x0b1620 : 0x18363c);
-  scene.fog.density = night ? 0.0062 : 0.0029;
+  scene.fog.color.setHex(night ? 0x0b1620 : BACKHILL_ENV.fogColor);
+  scene.fog.density = night ? 0.0062 : BACKHILL_ENV.fogDensity;
   renderer.toneMappingExposure = night ? 1.14 : 1.06;
 
   if (night) {
@@ -3861,10 +3862,14 @@ function buildRuins() {
 /* 远景针叶林：用实例化圆锥拼出成片树线，成本低，
  * 雾里只留剪影，专门补地平线。 */
 function buildTreeLine() {
-  const N = 300;
+  /* 远山针叶林线参数与 B5 灵墟山大世界共用 BACKHILL_ENV.treeline。
+   * 这里保留 298 株（共享口径 300）：无 GPU 的 SwiftShader 在 390 竖屏
+   * 特定机位下，300 实例的圆锥层曾触发整屏黑帧，收两株规避，观感无差。 */
+  const TL = BACKHILL_ENV.treeline;
+  const N = Math.min(TL.count, 298);
   const trunkGeo = new THREE.CylinderGeometry(0.5, 0.72, 1, 6);
   const coneGeo = new THREE.ConeGeometry(1, 1, 7, 1);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x3a2f23, roughness: 1 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: TL.trunk, roughness: 1 });
   const leafMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
   const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, N);
   const layers = [0, 1, 2, 3].map(() => new THREE.InstancedMesh(coneGeo, leafMat, N));
@@ -3873,11 +3878,11 @@ function buildTreeLine() {
   let n = 0;
   for (let i = 0; i < N * 4 && n < N; i++) {
     const a = rnd() * Math.PI * 2;
-    const r = 72 + Math.pow(rnd(), 0.72) * 118;
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r - 4;
-    if (Math.abs(x) < 7 && z < -20) continue; // 塔正后方留一线天光
-    const h = 12 + rnd() * 14;
+    const r = TL.rMin + Math.pow(rnd(), 0.72) * (TL.rMax - TL.rMin);
+    const x = TL.center.x + Math.cos(a) * r;
+    const z = TL.center.z + Math.sin(a) * r;
+    if (Math.abs(x - TL.center.x) < TL.gap.halfW && z < TL.gap.zMax) continue; // 塔正后方留一线天光
+    const h = TL.hMin + rnd() * (TL.hMax - TL.hMin);
     const rad = h * (0.13 + rnd() * 0.05);
 
     dummy.rotation.set(0, 0, 0);
@@ -3892,7 +3897,11 @@ function buildTreeLine() {
       dummy.updateMatrix();
       layers[li].setMatrixAt(n, dummy.matrix);
     });
-    col.setHSL(0.27 + rnd() * 0.05, 0.1 + rnd() * 0.1, 0.1 + rnd() * 0.06);
+    col.setHSL(
+      TL.leafHue[0] + rnd() * (TL.leafHue[1] - TL.leafHue[0]),
+      TL.leafSat[0] + rnd() * (TL.leafSat[1] - TL.leafSat[0]),
+      TL.leafLight[0] + rnd() * (TL.leafLight[1] - TL.leafLight[0])
+    );
     layers.forEach((l) => l.setColorAt(n, col));
     n++;
   }
@@ -3911,11 +3920,12 @@ function buildTreeLine() {
  * 右侧挂一道细瀑，塔就有了「近庭院－中崖－远峰」三层。
  * 中崖压低到 20 米上下，不抢塔的轮廓，只把空档填住。 */
 function buildBackdrop() {
-  const bMidA = mountModel(P.graniteCliff, 17, -28, -86, 28);
-  const bMidB = mountModel(P.graniteCliff, 15, 26, -92, -34);
-  mountModel(P.rockFace, 9.5, -4, -74, 12);
-  mountModel(P.rockFace, 8, 10, -80, -20);
-  [bMidA, bMidB].forEach((o) => { if (o) tierDetail.push({ obj: o, min: 0.5 }); });
+  /* 中崖 / 云海 / 细瀑：尺寸与坐标直接读 BACKHILL_ENV（B5 大世界同一套）。 */
+  const S = BACKHILL_ENV;
+  S.cliffs.forEach((c, i) => {
+    const obj = mountModel(c.kind === 'cliff' ? P.graniteCliff : P.rockFace, c.h, c.x, c.z, c.yaw);
+    if (i < 2 && obj) tierDetail.push({ obj, min: 0.5 });
+  });
 
   /* 云海：一排不翻转的竖雾片，贴着中崖的脚。
    * 每片只给 0.16 的透明度，叠在一起才是一条能托住塔基的白带。 */
@@ -3929,12 +3939,11 @@ function buildBackdrop() {
     fog: false,
   });
   /* 云海压在崖脚，不往上翻：太高会变成一条横在塔腰的白带。 */
-  [[-34, -74, 64, 14], [22, -80, 72, 16], [-6, -68, 58, 12], [48, -86, 56, 14], [-54, -82, 52, 12]]
-    .forEach(([x, z, w, h]) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), seaMat);
-      m.position.set(x, 4.6, z);
-      scene.add(m);
-    });
+  S.cloudSeaStrips.forEach(([x, z, w, h]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), seaMat);
+    m.position.set(x, S.cloudStripY, z);
+    scene.add(m);
+  });
 
   /* 细瀑：中崖右侧一道窄水线。远处看不需要动画，
    * 关键是顶部接崖、底部化开，别做成一根发光竖条。 */
@@ -3953,7 +3962,7 @@ function buildBackdrop() {
     }
   }, { w: 64, h: 256 });
   const fall = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.25, 13),
+    new THREE.PlaneGeometry(S.fall.w, S.fall.h),
     new THREE.MeshBasicMaterial({
       map: fallTex,
       transparent: true,
@@ -3963,10 +3972,10 @@ function buildBackdrop() {
       fog: false,
     })
   );
-  fall.position.set(17, 6.8, -83);
+  fall.position.set(S.fall.x, S.fall.y, S.fall.z);
   scene.add(fall);
   const fallMist = new THREE.Mesh(
-    new THREE.PlaneGeometry(11, 6),
+    new THREE.PlaneGeometry(S.fallMist.w, S.fallMist.h),
     new THREE.MeshBasicMaterial({
       map: mistTexture(),
       transparent: true,
@@ -3976,22 +3985,23 @@ function buildBackdrop() {
       fog: false,
     })
   );
-  fallMist.position.set(17, 2.2, -82.4);
+  fallMist.position.set(S.fallMist.x, S.fallMist.y, S.fallMist.z);
   scene.add(fallMist);
 }
 
 /* 远山巨构剪影：后山三界门 14m / 心渊塔 24m / 深潭 / 烬灯四锚点的远景尺度，
- * 与后续大世界共用同一套坐标与体量口径。 */
+ * 与 B5 灵墟山大世界共用 BACKHILL_ENV.farMega 同一套坐标与体量口径。 */
+const FM = BACKHILL_ENV.farMega;
 export const BACKHILL_MEGA_SILHOUETTES = Object.freeze([
-  Object.freeze({ id: 'gate', name: '三界门', baseHeight: 14, x: -118, z: -310, scale: 7.2 }),
-  Object.freeze({ id: 'tower', name: '心渊塔', baseHeight: 24, x: 104, z: -336, scale: 5.4 }),
-  Object.freeze({ id: 'deep-pool', name: '深潭', baseHeight: 0, x: -36, z: -18, scale: 1 }),
-  Object.freeze({ id: 'ember', name: '烬灯', baseHeight: 4, x: 18.5, z: -6.5, scale: 1 }),
+  Object.freeze({ id: 'gate', name: '三界门', baseHeight: FM.gate.baseHeight, x: FM.gate.x, z: FM.gate.z, scale: FM.gate.scale }),
+  Object.freeze({ id: 'tower', name: '心渊塔', baseHeight: FM.tower.baseHeight, x: FM.tower.x, z: FM.tower.z, scale: FM.tower.scale }),
+  Object.freeze({ id: 'deep-pool', name: '深潭', baseHeight: 0, x: FM.deepPool.x, z: FM.deepPool.z, scale: 1 }),
+  Object.freeze({ id: 'ember', name: '烬灯', baseHeight: 4, x: FM.ember.x, z: FM.ember.z, scale: 1 }),
 ]);
 function buildFarMegastructure() {
   let n = 0;
-  const matFar = new THREE.MeshBasicMaterial({ color: 0x0a1b21, fog: false, transparent: true, opacity: 0.9 });
-  const matBack = new THREE.MeshBasicMaterial({ color: 0x102a31, fog: false, transparent: true, opacity: 0.72 });
+  const matFar = new THREE.MeshBasicMaterial({ color: FM.color, fog: false, transparent: true, opacity: FM.opacity });
+  const matBack = new THREE.MeshBasicMaterial({ color: FM.backColor, fog: false, transparent: true, opacity: 0.72 });
   const add = (geo, mat, x, y, z, ry = 0) => {
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
@@ -4001,17 +4011,16 @@ function buildFarMegastructure() {
     return m;
   };
   /* 最远一层山脉：几座巨峰把地平线压出高低错落。 */
-  [[-280, 165, 230, -430], [-150, 120, 190, -470], [10, 150, 210, -450],
-   [150, 135, 200, -470], [290, 180, 240, -440]].forEach(([x, h, r, z], i) => {
+  FM.ridges.forEach(([x, h, r, z], i) => {
     const peak = add(new THREE.ConeGeometry(r, h, 7), matBack, x, h / 2 - 4, z, i * 0.7);
     peak.scale.z = 0.42;
   });
   /* 左侧三界门巨构剪影：整片三孔牌坊 + 重檐，洞口挖空成半圆拱。 */
   {
-    const gx = -132, gz = -334;
+    const gx = FM.gate.x, gz = FM.gate.z;
     const g = new THREE.Group();
     g.position.set(gx, 0, gz);
-    g.scale.setScalar(1.35);
+    g.scale.setScalar(FM.gate.scale);
     scene.add(g);
     const shape = new THREE.Shape();
     shape.moveTo(-62, 0);
@@ -4054,9 +4063,10 @@ function buildFarMegastructure() {
   }
   /* 右侧心渊塔巨构剪影：九层塔身与塔刹。 */
   {
-    const tx = 104, tz = -336;
+    const tx = FM.tower.x, tz = FM.tower.z;
     const g = new THREE.Group();
     g.position.set(tx, 0, tz);
+    g.scale.setScalar(FM.tower.scale / 5.4);
     scene.add(g);
     let y = 0;
     for (let i = 0; i < 9; i++) {
@@ -4087,10 +4097,13 @@ function buildFarMegastructure() {
     m.position.set(x, y, z);
     scene.add(m);
   });
-  /* 巨构上的零星暖灯，远看是山门与塔窗里没熄的灯。 */
+  /* 巨构上的零星暖灯，远看是山门与塔窗里没熄的灯（位置跟随共享远山坐标）。 */
+  const gx = FM.gate.x, gz = FM.gate.z + 2, gs = FM.gate.scale;
+  const tx = FM.tower.x, tz = FM.tower.z + 2, ts = FM.tower.scale / 5.4;
   const pts = [
-    [-160, 66, -308], [-146, 88, -308], [-118, 70, -308], [-90, 88, -308], [-76, 66, -308],
-    [104, 40, -334], [104, 68, -334], [104, 96, -334], [104, 124, -334],
+    [gx - 38 * gs, 62 * gs, gz], [gx - 16 * gs, 86 * gs, gz], [gx, 70 * gs, gz],
+    [gx + 16 * gs, 86 * gs, gz], [gx + 38 * gs, 62 * gs, gz],
+    [tx, 6 * ts, tz], [tx, 12 * ts, tz], [tx, 18 * ts, tz], [tx, 23 * ts, tz],
   ];
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
@@ -11731,6 +11744,26 @@ function toggleSound() {
   }
 }
 
+/* R-22 v2 B5/B6 联动：三界门回大世界出口（query 契约）
+ *   入口：backhill.html?from=yunjian（自大世界后山锚点落风而来）
+ *   出口：回 · 大世界 → yunjian.html?spawn=backhill（盖层 460ms，总转场 ≤1.2s）
+ * 不改后山环境/推门/存档代码；B4 改 backhill 环境时按本 query 契约保留此出口。 */
+const YUNJIAN_TRANSITION_MS = 460;
+const TO_YUNJIAN_URL = './yunjian.html?spawn=backhill';
+let yunjianLeaving = false;
+function goYunjian() {
+  if (yunjianLeaving) return false;
+  yunjianLeaving = true;
+  sfx('click');
+  const tr = document.getElementById('yj-transition');
+  if (tr) tr.classList.add('show');
+  window.__backhillYunjianLeaveAt = performance.now();
+  setTimeout(() => {
+    location.href = TO_YUNJIAN_URL;
+  }, YUNJIAN_TRANSITION_MS);
+  return true;
+}
+
 function goHome() {
   sfx('click');
   /* 嵌在灵墟里：把「归」交还给父页面，由它关闭 iframe 并结算信物。 */
@@ -12298,6 +12331,8 @@ $('#p-close').addEventListener('click', () => {
   setTimeout(updateStatus, 300);
 });
 $('#btn-home').addEventListener('click', goHome);
+const yunjianBtn = document.getElementById('btn-yunjian');
+if (yunjianBtn) yunjianBtn.addEventListener('click', goYunjian);
 const weatherBtn = document.querySelector('#btn-weather');
 if (weatherBtn) {
   weatherBtn.addEventListener('click', () => {
@@ -13613,6 +13648,12 @@ async function boot() {
     ready: true,
     readyMs,
     firstFrameMs: 0,
+    /* R-22 v2 B5/B6：query 契约与回大世界出口（B4 重做环境时原样保留） */
+    fromYunjian: () => FROM_QUERY === 'yunjian',
+    query: () => ({ from: FROM_QUERY, spawn: QUERY.get('spawn') || '' }),
+    yunjianOut: () => goYunjian(),
+    yunjianUrl: TO_YUNJIAN_URL,
+    yunjianTransitionMs: YUNJIAN_TRANSITION_MS,
     scene,
     camera,
     renderer,
@@ -14308,8 +14349,16 @@ async function boot() {
   if (EMBED) {
     const homeBtn = $('#btn-home');
     if (homeBtn) homeBtn.style.display = 'none';
+    const yjBtn = $('#btn-yunjian');
+    if (yjBtn) yjBtn.style.display = 'none';
     const wBtn = document.querySelector('#btn-weather');
     if (wBtn) wBtn.style.display = 'none';
+  }
+
+  /* R-22 v2 B5/B6：?from=yunjian → 自大世界后山锚点落风而来 */
+  if (FROM_QUERY === 'yunjian') {
+    document.body.classList.add('from-yunjian');
+    setTimeout(() => { try { toast('自灵墟山御剑而来 · 三界门在望'); } catch {} }, 900);
   }
 
   /* 从主游戏的某张门径卡直接进来：落到那扇门前并推开它。 */
