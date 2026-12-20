@@ -1,0 +1,206 @@
+{
+  "viewports": {
+    "390": {
+      "info": {
+        "ready": true,
+        "visible": true,
+        "text": "1.0 正式版 新结局 / CG / 音乐 制作名单 更新说明 ×",
+        "tag": "1.0 正式版",
+        "tagline": "新结局 / CG / 音乐",
+        "links": [
+          "制作名单",
+          "更新说明"
+        ],
+        "noticeRect": {
+          "x": 28,
+          "y": 303,
+          "w": 334,
+          "h": 63
+        },
+        "newBtnVisible": true,
+        "newBtnHitOk": true,
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "notes": {
+        "visible": true,
+        "text": "《灵墟》1.0 正式版 · 更新说明 十二结局全收录（280 世 12/12）与结局 CG、终章页。 755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44；单世约 129 卡。 主题曲《入墟》、场景配乐与程序化音效；图鉴 / 成就 / 后山五景 / 云游 · 御剑 / 风回原 / 剑狱。 制作名单 收起",
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "panel": {
+        "title": "制作名单",
+        "open": true
+      },
+      "shot": "/workspace/repo/docs/review/w8/B5/title-notice-390.png",
+      "bytes": 387386,
+      "hiddenNow": true,
+      "hiddenAfter": true,
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    "1440": {
+      "info": {
+        "ready": true,
+        "visible": true,
+        "text": "1.0 正式版 新结局 / CG / 音乐 制作名单 更新说明 ×",
+        "tag": "1.0 正式版",
+        "tagline": "新结局 / CG / 音乐",
+        "links": [
+          "制作名单",
+          "更新说明"
+        ],
+        "noticeRect": {
+          "x": 153,
+          "y": 425,
+          "w": 470,
+          "h": 46
+        },
+        "newBtnVisible": true,
+        "newBtnHitOk": true,
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "notes": {
+        "visible": true,
+        "text": "《灵墟》1.0 正式版 · 更新说明 十二结局全收录（280 世 12/12）与结局 CG、终章页。 755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44；单世约 129 卡。 主题曲《入墟》、场景配乐与程序化音效；图鉴 / 成就 / 后山五景 / 云游 · 御剑 / 风回原 / 剑狱。 制作名单 收起",
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "panel": {
+        "title": "制作名单",
+        "open": true
+      },
+      "shot": "/workspace/repo/docs/review/w8/B5/title-notice-1440.png",
+      "bytes": 1509058,
+      "hiddenNow": true,
+      "hiddenAfter": true,
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  },
+  "pass": 24,
+  "fail": 0,
+  "results": [
+    {
+      "name": "1440 标题页公告条可见",
+      "ok": true,
+      "note": "1.0 正式版"
+    },
+    {
+      "name": "1440 公告文案=1.0 正式版 · 新结局/CG/音乐",
+      "ok": true,
+      "note": "1.0 正式版 | 新结局 / CG / 音乐"
+    },
+    {
+      "name": "1440 制作名单/更新说明入口",
+      "ok": true,
+      "note": "制作名单/更新说明"
+    },
+    {
+      "name": "1440 不挡首卡（新开一世可点）",
+      "ok": true,
+      "note": "hitOk=true"
+    },
+    {
+      "name": "1440 无横向溢出",
+      "ok": true,
+      "note": "1440/1440"
+    },
+    {
+      "name": "1440 截图落盘",
+      "ok": true,
+      "note": "1509058 B"
+    },
+    {
+      "name": "1440 更新说明可展开且含 R-19-01 口径",
+      "ok": true,
+      "note": "《灵墟》1.0 正式版 · 更新说明 十二结局全收录（280 世 12/12）与结局 CG、终章页。 755 张事件卡 "
+    },
+    {
+      "name": "1440 更新说明展开后无横向溢出",
+      "ok": true,
+      "note": "1440/1440"
+    },
+    {
+      "name": "1440 制作名单入口可打开面板",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "1440 可关闭且刷新保持关闭",
+      "ok": true,
+      "note": "now=true after=true"
+    },
+    {
+      "name": "1440 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "1440 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 标题页公告条可见",
+      "ok": true,
+      "note": "1.0 正式版"
+    },
+    {
+      "name": "390 公告文案=1.0 正式版 · 新结局/CG/音乐",
+      "ok": true,
+      "note": "1.0 正式版 | 新结局 / CG / 音乐"
+    },
+    {
+      "name": "390 制作名单/更新说明入口",
+      "ok": true,
+      "note": "制作名单/更新说明"
+    },
+    {
+      "name": "390 不挡首卡（新开一世可点）",
+      "ok": true,
+      "note": "hitOk=true"
+    },
+    {
+      "name": "390 无横向溢出",
+      "ok": true,
+      "note": "390/390"
+    },
+    {
+      "name": "390 截图落盘",
+      "ok": true,
+      "note": "387386 B"
+    },
+    {
+      "name": "390 更新说明可展开且含 R-19-01 口径",
+      "ok": true,
+      "note": "《灵墟》1.0 正式版 · 更新说明 十二结局全收录（280 世 12/12）与结局 CG、终章页。 755 张事件卡 "
+    },
+    {
+      "name": "390 更新说明展开后无横向溢出",
+      "ok": true,
+      "note": "390/390"
+    },
+    {
+      "name": "390 制作名单入口可打开面板",
+      "ok": true,
+      "note": "制作名单"
+    },
+    {
+      "name": "390 可关闭且刷新保持关闭",
+      "ok": true,
+      "note": "now=true after=true"
+    },
+    {
+      "name": "390 JS pageError = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "390 HTTP 4xx/5xx = 0",
+      "ok": true,
+      "note": ""
+    }
+  ]
+}
