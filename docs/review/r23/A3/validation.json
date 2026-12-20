@@ -1,0 +1,74 @@
+{
+  "task": "R23-A3",
+  "trailers": [
+    {
+      "file": "docs/store/trailer/lingxu-1.0-trailer-16x9-1080p.mp4",
+      "bytes": 17751263,
+      "sha256": "9ba3838c8afb2b95bb83ad909fa94df49b27a55241914f6f33b00f206465cec3",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "vcodec": "h264",
+      "pix_fmt": "yuv420p",
+      "acodec": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": 60.0,
+      "blackdetect": {
+        "result": "NO_BLACK",
+        "black_starts": []
+      },
+      "ebur128": {
+        "integrated_lufs": -15.8,
+        "lra_lu": 3.4,
+        "true_peak_dbfs": -1.6
+      },
+      "decode": "DECODE_OK"
+    },
+    {
+      "file": "docs/store/trailer/lingxu-1.0-trailer-9x16-30s.mp4",
+      "bytes": 5716872,
+      "sha256": "d2e32f34614d6ec535350dbd3d567d22e62789961f6b8ea024ad20b057bfb764",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "vcodec": "h264",
+      "pix_fmt": "yuv420p",
+      "acodec": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": 30.0,
+      "blackdetect": {
+        "result": "NO_BLACK",
+        "black_starts": []
+      },
+      "ebur128": {
+        "integrated_lufs": -15.5,
+        "lra_lu": 3.0,
+        "true_peak_dbfs": -1.5
+      },
+      "decode": "DECODE_OK"
+    }
+  ],
+  "shotlists": [
+    {
+      "file": "docs/store/trailer/SHOTLIST-16x9.csv",
+      "rows": 25,
+      "all_source_files_exist": true,
+      "all_rows_have_source_timecode": true,
+      "forbidden_hits": [],
+      "md_bytes": 7355,
+      "csv_bytes": 5697
+    },
+    {
+      "file": "docs/store/trailer/SHOTLIST-9x16.csv",
+      "rows": 21,
+      "all_source_files_exist": true,
+      "all_rows_have_source_timecode": true,
+      "forbidden_hits": [],
+      "md_bytes": 5652,
+      "csv_bytes": 4074
+    }
+  ],
+  "result": "PASS"
+}

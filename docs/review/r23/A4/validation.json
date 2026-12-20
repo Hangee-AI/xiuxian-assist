@@ -1,0 +1,63 @@
+{
+  "task": "R23-A4",
+  "assets_checked": 17,
+  "expected_specs": {
+    "capsules/header_920x430.png": [
+      920,
+      430
+    ],
+    "capsules/small_462x174.png": [
+      462,
+      174
+    ],
+    "capsules/main_1232x706.png": [
+      1232,
+      706
+    ],
+    "capsules/vertical_748x896.png": [
+      748,
+      896
+    ],
+    "capsules/library_capsule_600x900.png": [
+      600,
+      900
+    ],
+    "capsules/library_hero_3840x1240.png": [
+      3840,
+      1240
+    ],
+    "capsules/event_cover_800x450.png": [
+      800,
+      450
+    ],
+    "capsules/event_hero_1920x622.png": [
+      1920,
+      622
+    ],
+    "logo/library_logo_1280x720.png": [
+      1280,
+      720
+    ]
+  },
+  "screenshots": 8,
+  "all_dimensions_exact": true,
+  "all_hashes_match_manifest": true,
+  "all_text_margins_ge_5pct": true,
+  "logo_transparent": true,
+  "no_letterbox": true,
+  "ai_disclosure": {
+    "legal_config_lines": 7,
+    "md_lines": 7,
+    "exact_match": true,
+    "copy_contains_all_lines": true
+  },
+  "placeholders": {
+    "price": "待用户定",
+    "release_date": "待用户定",
+    "operator": "待用户定",
+    "publisher": "待用户定",
+    "platform": "Steam（待定）"
+  },
+  "copy_forbidden_hits": [],
+  "result": "PASS"
+}
