@@ -1,0 +1,107 @@
+{
+  "file": "video/walkthrough-30s.mp4",
+  "durationSec": 30.0,
+  "frames": 180,
+  "sampleFps": 6,
+  "viewport": [
+    960,
+    540
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "software": true,
+  "phases": [
+    {
+      "name": "gate-launch",
+      "fromFrame": 0
+    },
+    {
+      "name": "sword-approach",
+      "fromFrame": 28
+    },
+    {
+      "name": "skill-destruction",
+      "fromFrame": 46,
+      "target": {
+        "x": 13.131376732961053,
+        "y": 40.1837752557449,
+        "z": 66.09270699765439,
+        "id": "tree-9",
+        "type": "tree"
+      }
+    },
+    {
+      "name": "fly-to-backhill",
+      "fromFrame": 62
+    },
+    {
+      "name": "backhill-view",
+      "fromFrame": 106
+    },
+    {
+      "name": "end",
+      "toFrame": 180,
+      "state": {
+        "destroyed": {
+          "total": 5,
+          "tree": 2,
+          "rock": 0,
+          "post": 0,
+          "sword": 3
+        },
+        "skills": {
+          "cds": {
+            "nine": 0,
+            "slash": 0,
+            "orbit": 0,
+            "seal": 0,
+            "rain": 0
+          },
+          "casts": 3,
+          "hits": 5,
+          "last": "seal",
+          "active": {
+            "nine": false,
+            "slash": false,
+            "orbit": false,
+            "seal": false,
+            "rain": false
+          }
+        },
+        "loreCount": 1,
+        "pos": {
+          "x": 27.5,
+          "y": 27.08,
+          "z": -387.91
+        }
+      }
+    }
+  ],
+  "skills": {
+    "cds": {
+      "nine": 0,
+      "slash": 0,
+      "orbit": 0,
+      "seal": 0,
+      "rain": 0
+    },
+    "casts": 3,
+    "hits": 5,
+    "last": "seal",
+    "active": {
+      "nine": false,
+      "slash": false,
+      "orbit": false,
+      "seal": false,
+      "rain": false
+    }
+  },
+  "destroyed": {
+    "total": 5,
+    "tree": 2,
+    "rock": 0,
+    "post": 0,
+    "sword": 3
+  },
+  "note": "SwiftShader 无头下 rAF 合成器节流；录屏为真实渲染帧按 6fps 采样、30fps 封装，非连续真机 60fps。",
+  "errors": []
+}

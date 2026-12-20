@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#060a10" />
+<title>灵墟山 · 云游</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a10'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%B1%B1%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    color-scheme: dark;
+    --night: #060a10;
+    --gold: #e8c98a;
+    --gold2: #f8e9c6;
+    --text: #e6dfd0;
+    --muted: rgba(226, 217, 200, .56);
+    --line: rgba(232, 201, 138, .24);
+    --serif: "Lingxu Serif", "Songti SC", "STSong", "Noto Serif SC", "SimSun", "Source Han Serif SC", serif;
+    --sans: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--night); color: var(--text); font-family: var(--serif); }
+  body { user-select: none; touch-action: none; }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; background: #08101a; touch-action: none; }
+
+  #vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(2,5,9,.34) 84%, rgba(2,5,9,.6) 100%); }
+  #scrim-top { position: fixed; left: 0; right: 0; top: 0; height: 150px; z-index: 4; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(4,8,13,.72), rgba(4,8,13,0)); }
+  #scrim-bottom { position: fixed; left: 0; right: 0; bottom: 0; height: 230px; z-index: 4; pointer-events: none;
+    background: linear-gradient(to top, rgba(3,6,10,.86), rgba(3,6,10,0)); }
+  #flash { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; background: #fff; transition: opacity .22s ease; }
+  #flash.show { opacity: .22; }
+  #flash.strong { opacity: .38; }
+
+  /* ---------- 顶栏 ---------- */
+  #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; transition: opacity .4s ease; }
+  body.at-start #hud { opacity: 0; pointer-events: none; }
+  #hud > * { pointer-events: none; }
+  #topbar { position: absolute; left: 26px; right: 26px; top: 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; flex-direction: column; gap: 4px; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+  .brand .b1 { display: flex; align-items: baseline; gap: 10px; }
+  .brand .b1 b { font-size: 26px; letter-spacing: .28em; color: var(--gold2); font-weight: 600; }
+  .brand .b1 i { font-style: normal; color: var(--line); font-size: 15px; }
+  .brand .b1 span { font-size: 14px; letter-spacing: .32em; color: var(--gold); }
+  .brand small { font-family: var(--sans); font-size: 9.5px; letter-spacing: .4em; color: rgba(232,201,138,.52); padding-left: 2px; }
+  #stats { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+  .st { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+  .st .k { font-family: var(--sans); font-size: 9px; letter-spacing: .22em; color: var(--muted); }
+  .st b { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: .04em; color: var(--gold2); }
+  .st b small { font-size: 9.5px; font-weight: 400; color: var(--gold); opacity: .8; margin-left: 2px; }
+  #minimap-wrap { position: absolute; left: 26px; bottom: 166px; width: 176px; height: 124px; border: 1px solid var(--line);
+    border-radius: 3px; background: rgba(5,9,14,.52); box-shadow: 0 8px 26px rgba(0,0,0,.36); overflow: hidden; backdrop-filter: blur(2px); }
+  #minimap { width: 100%; height: 100%; display: block; }
+  #compass { position: absolute; left: 28px; bottom: 148px; font-family: var(--sans); font-size: 10px; letter-spacing: .12em;
+    color: rgba(232,225,210,.7); text-shadow: 0 2px 10px #000; }
+  #compass b { color: var(--gold); font-weight: 500; }
+
+  #prompt { position: absolute; left: 50%; bottom: 116px; transform: translate(-50%, 8px); display: flex; align-items: center; gap: 10px;
+    padding: 9px 18px 9px 11px; border: 1px solid rgba(232,201,138,.32); border-radius: 3px; background: rgba(7,11,16,.82);
+    box-shadow: 0 10px 34px rgba(0,0,0,.45); opacity: 0; transition: opacity .2s ease, transform .2s ease; z-index: 18; }
+  #prompt.show { opacity: 1; transform: translate(-50%, 0); }
+  #prompt-key { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid rgba(232,201,138,.6); border-radius: 3px;
+    color: var(--gold); font-family: var(--sans); font-size: 11px; background: rgba(232,201,138,.08); }
+  #prompt-text { font-size: 12.5px; letter-spacing: .16em; color: #eee4cd; }
+  #hint { position: absolute; left: 28px; bottom: 24px; max-width: 46vw; font-family: var(--sans); font-size: 10px; line-height: 1.85;
+    letter-spacing: .1em; color: rgba(232,225,210,.46); text-shadow: 0 2px 10px #000; }
+  #hint b { color: rgba(232,201,138,.72); font-weight: 400; }
+
+  /* ---------- 技能条 ---------- */
+  #skillbar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 20; pointer-events: auto; }
+  .skill { position: relative; width: 62px; height: 58px; padding: 5px 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 1px solid rgba(232,201,138,.32); border-radius: 4px; background: linear-gradient(180deg, rgba(16,24,30,.82), rgba(6,10,14,.9));
+    color: #ece2cb; box-shadow: 0 6px 20px rgba(0,0,0,.4); transition: border-color .18s, transform .12s, background .18s; }
+  .skill:hover { border-color: rgba(232,201,138,.66); }
+  .skill.active { transform: translateY(1px) scale(.97); background: rgba(232,201,138,.2); }
+  .skill.cooling { opacity: .58; }
+  .skill .sk-key { font-family: var(--sans); font-size: 9px; letter-spacing: .12em; color: var(--gold); opacity: .9; }
+  .skill .sk-name { font-size: 12px; letter-spacing: .08em; color: #f2e8d2; }
+  .skill .cd-num { position: absolute; right: 4px; top: 2px; font-family: var(--sans); font-size: 9px; color: #ffcf9a; }
+  .skill.cooling .cd-num { color: #ffd6a0; }
+
+  /* ---------- 触控层 ---------- */
+  #touch-pad { display: none; position: fixed; inset: 0; z-index: 16; pointer-events: none; }
+  .tp-left, .tp-right { position: absolute; bottom: 78px; display: grid; grid-template-columns: repeat(2, 50px); gap: 6px; pointer-events: auto; }
+  .tp-left { left: 10px; }
+  .tp-right { right: 10px; }
+  .touch-btn { width: 50px; height: 50px; padding: 0; border: 1px solid rgba(232,201,138,.38); border-radius: 8px;
+    background: rgba(10,16,22,.62); color: var(--gold2); font-size: 11px; letter-spacing: .06em; touch-action: none; backdrop-filter: blur(2px); }
+  .touch-btn:active { background: rgba(232,201,138,.24); }
+  .touch-btn.is-cd { opacity: .5; }
+
+  #feedback { position: absolute; left: 50%; top: 98px; transform: translateX(-50%); padding: 7px 16px; border-radius: 999px;
+    border: 1px solid rgba(232,201,138,.32); background: rgba(8,13,18,.74); color: var(--gold2); font-size: 12px; letter-spacing: .18em;
+    opacity: 0; transition: opacity .2s ease; text-shadow: 0 2px 10px #000; }
+  #feedback.show { opacity: 1; }
+  #feedback.hit { border-color: rgba(255,208,140,.7); color: #fff3d6; }
+
+  #toast { position: absolute; left: 50%; top: 138px; transform: translate(-50%, -6px); padding: 8px 18px; border-radius: 2px;
+    border: 1px solid rgba(232,201,138,.32); background: rgba(7,11,16,.86); color: #efe4cb; font-size: 12.5px; letter-spacing: .14em;
+    opacity: 0; transition: opacity .25s ease, transform .25s ease; z-index: 24; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 开始 / 暂停 / 见闻录 ---------- */
+  #start, #pause, #journal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 42%, rgba(9,16,24,.5), rgba(3,6,10,.9)); }
+  .start-card { width: min(680px, 88vw); padding: 38px 40px 34px; border: 1px solid rgba(232,201,138,.26); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(12,20,28,.84), rgba(6,10,15,.92)); box-shadow: 0 24px 70px rgba(0,0,0,.55); text-align: center; }
+  .start-card .kicker { font-family: var(--sans); font-size: 10px; letter-spacing: .42em; color: rgba(232,201,138,.62); }
+  .start-card h1 { margin: 14px 0 12px; font-size: clamp(38px, 5vw, 60px); font-weight: 600; letter-spacing: .22em; color: #f8edd4; text-indent: .22em; }
+  .start-card .lead { margin: 0 auto 18px; max-width: 520px; font-size: 13px; line-height: 1.9; letter-spacing: .1em; color: rgba(232,225,210,.74); }
+  .start-stats { font-family: var(--sans); font-size: 10.5px; letter-spacing: .14em; color: rgba(232,201,138,.64); margin-bottom: 20px; }
+  #btn-start { min-height: 46px; min-width: 180px; padding: 11px 26px; border: 1px solid rgba(232,201,138,.6); border-radius: 3px;
+    background: linear-gradient(180deg, rgba(232,201,138,.18), rgba(232,201,138,.06)); color: var(--gold2); font-size: 14px; letter-spacing: .26em; }
+  #btn-start:hover { background: rgba(232,201,138,.24); }
+  .start-hint { margin-top: 20px; font-family: var(--sans); font-size: 10px; line-height: 1.9; letter-spacing: .08em; color: rgba(232,225,210,.46); }
+  .pause-card, .j-card { width: min(640px, 90vw); max-height: 84vh; overflow: auto; padding: 30px 34px; border: 1px solid rgba(232,201,138,.28); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(12,20,28,.94), rgba(6,10,15,.96)); box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+  .pause-card h2, .j-title { margin: 0 0 18px; font-size: 26px; letter-spacing: .24em; color: #f8edd4; font-weight: 600; }
+  .pause-card h2 { text-align: center; }
+  .p-btns { display: flex; flex-direction: column; gap: 10px; max-width: 280px; margin: 0 auto; }
+  .p-btns button, .j-card button { min-height: 44px; padding: 9px 16px; border: 1px solid rgba(232,201,138,.38); border-radius: 3px; background: rgba(232,201,138,.07);
+    color: var(--gold2); font-size: 13px; letter-spacing: .2em; }
+  .p-btns button:hover, .j-card button:hover { background: rgba(232,201,138,.16); }
+  .j-kicker { font-family: var(--sans); font-size: 10px; letter-spacing: .34em; color: rgba(232,201,138,.6); margin-bottom: 8px; }
+  .j-title { display: flex; align-items: baseline; justify-content: space-between; }
+  .j-title span { font-family: var(--sans); font-size: 13px; letter-spacing: .14em; color: var(--gold); }
+  #j-list { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 20px; }
+  .j-item { display: flex; align-items: baseline; gap: 12px; padding: 9px 12px; border: 1px solid rgba(232,201,138,.14); border-radius: 3px; background: rgba(255,255,255,.02); }
+  .j-item .j-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(232,201,138,.2); flex: none; }
+  .j-item.seen .j-dot { background: #ffd58e; box-shadow: 0 0 10px rgba(255,213,142,.8); }
+  .j-item .j-name { min-width: 96px; font-size: 14px; letter-spacing: .14em; color: rgba(232,225,210,.5); }
+  .j-item.seen .j-name { color: #f6ead2; }
+  .j-item .j-desc { font-size: 11px; line-height: 1.7; letter-spacing: .06em; color: rgba(232,225,210,.4); }
+  .j-item.seen .j-desc { color: rgba(232,225,210,.68); }
+  .j-card #j-close { display: block; margin: 0 auto; min-width: 160px; }
+
+  /* ---------- 盖层转场 / 启动页 ---------- */
+  #transition { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at 50% 44%, #122130 0%, #070c12 62%, #03060a 100%);
+    opacity: 0; pointer-events: none; transition: opacity .42s ease; }
+  #transition.show { opacity: 1; pointer-events: auto; }
+  .tr-kicker { font-family: var(--sans); font-size: 10px; letter-spacing: .44em; color: rgba(232,201,138,.7); }
+  .tr-title { margin-top: 14px; font-size: clamp(34px, 5vw, 56px); letter-spacing: .3em; color: #f8edd4; text-indent: .3em; }
+  .tr-sub { margin-top: 12px; font-size: 12px; letter-spacing: .3em; color: rgba(232,225,210,.58); }
+
+  #boot { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: radial-gradient(ellipse at 50% 44%, #0f1b28 0%, #070c12 66%, #03060a 100%); transition: opacity .5s ease; }
+  #boot.hide { opacity: 0; pointer-events: none; }
+  #boot .bt { font-size: 38px; letter-spacing: .34em; color: #f6ead2; text-indent: .34em; }
+  #boot .bs { font-family: var(--sans); font-size: 11px; letter-spacing: .22em; color: rgba(232,201,138,.6); }
+  #err { position: fixed; left: 10px; bottom: 10px; z-index: 90; max-width: 80vw; white-space: pre-wrap; font-family: monospace; font-size: 11px; color: #ff9c8a; pointer-events: none; }
+
+  @media (pointer: coarse), (max-width: 900px) {
+    #touch-pad { display: block; }
+    #hint { display: none; }
+    #compass { display: none; }
+    #skillbar { bottom: 14px; gap: 4px; }
+    .skill { width: 48px; height: 48px; padding: 3px 1px; }
+    .skill .sk-key { font-size: 8px; }
+    .skill .sk-name { font-size: 10px; }
+    #minimap-wrap { left: 10px; top: 66px; bottom: auto; width: 100px; height: 72px; }
+    #topbar { left: 12px; right: 12px; top: 12px; }
+    .brand .b1 b { font-size: 19px; }
+    .brand .b1 span { font-size: 11px; letter-spacing: .22em; }
+    .brand small { display: none; }
+    #stats { gap: 8px 12px; max-width: 230px; }
+    .st .k { font-size: 8px; }
+    .st b { font-size: 12.5px; }
+    #prompt { bottom: 186px; max-width: 88vw; padding: 7px 12px 7px 8px; }
+    #prompt-text { font-size: 11px; }
+    #feedback { top: 70px; font-size: 11px; }
+    #toast { top: 104px; font-size: 11px; max-width: 86vw; text-align: center; }
+    .start-card { padding: 26px 20px 22px; }
+    .start-hint { display: none; }
+    #start .start-hint-m { display: block; margin-top: 14px; font-family: var(--sans); font-size: 10px; line-height: 1.8; color: rgba(232,225,210,.5); }
+  }
+  @media (max-width: 600px) {
+    #minimap-wrap { width: 86px; height: 62px; top: 58px; }
+    #stats { max-width: 200px; }
+    #hud #st-fps { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="灵墟山 3D 云游"></canvas>
+<div id="vignette"></div>
+<div id="scrim-top"></div>
+<div id="scrim-bottom"></div>
+<div id="flash"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="brand">
+      <div class="b1"><b>灵墟山</b><i>·</i><span>云游</span></div>
+      <small>YUNJIAN · BEYOND THE CLOUD SEA</small>
+    </div>
+    <div id="stats">
+      <div class="st"><span class="k">速 度</span><b id="st-speed">0<small>m/s</small></b></div>
+      <div class="st"><span class="k">离 地</span><b id="st-alt">0<small>m</small></b></div>
+      <div class="st"><span class="k">已 破</span><b id="st-destroyed">0</b></div>
+      <div class="st"><span class="k">见 闻</span><b id="st-lore">0/6</b></div>
+      <div class="st" id="st-fps-wrap"><span class="k">F P S</span><b id="st-fps">—</b></div>
+    </div>
+  </div>
+  <div id="minimap-wrap"><canvas id="minimap" width="352" height="248"></canvas></div>
+  <div id="compass">最近 · <b id="st-anchor">山门云阶</b> <span id="st-anchor-dist"></span></div>
+  <div id="prompt"><span id="prompt-key">E</span><span id="prompt-text"></span></div>
+  <div id="feedback"></div>
+  <div id="toast"></div>
+  <div id="hint">
+    <b>WASD</b> 御剑（W 加速 / S 收风 / A D 转向）· <b>拖动 / 鼠标</b> 转视角<br />
+    <b>Shift</b> 借风 · <b>空格</b> 升 / <b>C</b> 降 · <b>Q</b> 风雷翅闪<br />
+    <b>1–5 / Z X V B N</b> 九剑 · 斩空诀 · 七十二剑 · 翻天印 · 万剑归一<br />
+    <b>E</b> 记见闻 · <b>R / Enter</b> 后山落风 · <b>J</b> 见闻录 · <b>Esc</b> 停
+  </div>
+  <div id="skillbar" role="group" aria-label="五技能">
+    <button class="skill" type="button" data-skill="nine" aria-label="九剑"><span class="sk-key">Z / 1</span><span class="sk-name">九剑</span><span class="cd-num"></span></button>
+    <button class="skill" type="button" data-skill="slash" aria-label="斩空诀"><span class="sk-key">X / 2</span><span class="sk-name">斩空</span><span class="cd-num"></span></button>
+    <button class="skill" type="button" data-skill="orbit" aria-label="七十二剑"><span class="sk-key">V / 3</span><span class="sk-name">七十二</span><span class="cd-num"></span></button>
+    <button class="skill" type="button" data-skill="seal" aria-label="翻天印"><span class="sk-key">B / 4</span><span class="sk-name">翻印</span><span class="cd-num"></span></button>
+    <button class="skill" type="button" data-skill="rain" aria-label="万剑归一"><span class="sk-key">N / 5</span><span class="sk-name">归一</span><span class="cd-num"></span></button>
+  </div>
+</div>
+
+<div id="touch-pad" aria-hidden="true">
+  <div class="tp-left">
+    <button class="touch-btn" type="button" data-touch="lore">见闻</button>
+    <button class="touch-btn" type="button" data-touch="journal">录</button>
+    <button class="touch-btn" type="button" data-touch="land">落风</button>
+    <button class="touch-btn" type="button" data-touch="pause">停</button>
+  </div>
+  <div class="tp-right">
+    <button class="touch-btn" type="button" data-touch="boost">借风</button>
+    <button class="touch-btn" type="button" data-touch="up">升</button>
+    <button class="touch-btn" type="button" data-touch="down">降</button>
+    <button class="touch-btn" type="button" data-touch="dash">闪</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="start-card">
+    <div class="kicker">灵 墟 山 · 御 剑 云 游</div>
+    <h1>御剑入山</h1>
+    <p class="lead">山门云阶起风，剑冢折剑低鸣，后山三界门与心渊塔隐在深潭雾里，渡劫台孤峰悬于雷云天际。御剑掠过云海，五式剑诀可破树石木桩残剑，六处见闻散在山河之间。</p>
+    <div class="start-stats" id="start-stats">见闻 0 / 6 · 已破 0 处</div>
+    <button id="btn-start" type="button">御 剑 起 飞</button>
+    <div class="start-hint">W A S D 御剑 · 鼠标/拖动 转视角 · Shift 借风 · 空格 升 / C 降 · Q 风雷翅闪 · 1–5 或 Z X V B N 五技能 · E 见闻 · R 落风入后山 · J 见闻录 · Esc 停</div>
+    <div class="start-hint-m" style="display:none">拖动画面转视角 · 右侧借风/升降/闪 · 下方五技能 · 靠近后山按「落风」入三界门</div>
+  </div>
+</div>
+
+<div id="pause" class="hidden">
+  <div class="pause-card">
+    <h2>暂 歇 风 中</h2>
+    <div class="p-btns">
+      <button id="btn-resume" type="button">继续御剑</button>
+      <button id="btn-pause-journal" type="button">见闻录</button>
+      <button id="btn-to-start" type="button">回首屏</button>
+    </div>
+  </div>
+</div>
+
+<div id="journal" class="hidden">
+  <div class="j-card">
+    <div class="j-kicker">灵 墟 山 · 见 闻 录</div>
+    <div class="j-title">山河六记 <span id="j-sum">0 / 6</span></div>
+    <div id="j-list"></div>
+    <button id="j-close" type="button">合 卷</button>
+  </div>
+</div>
+
+<div id="transition" aria-hidden="true">
+  <div class="tr-inner">
+    <div class="tr-kicker">落 风 · 归 后 山</div>
+    <div class="tr-title">三 界 门</div>
+    <div class="tr-sub">心渊 · 剑狱 · 烬灯</div>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="bt">灵墟山</div>
+  <div class="bs">正在铺开云海与四境……</div>
+</div>
+<div id="err"></div>
+
+<script>
+  window.__lxYunjianBootFail = function () {
+    var b = document.getElementById('boot');
+    if (b) { b.classList.remove('hide'); b.querySelector('.bs').textContent = '这一页没有加载出来，请刷新或回主游戏。'; }
+  };
+  window.__yunjianErrors = [];
+  window.addEventListener('error', function (e) { window.__yunjianErrors.push(String((e && e.message) || e)); });
+  window.addEventListener('unhandledrejection', function (e) { window.__yunjianErrors.push(String((e && e.reason) || e)); });
+</script>
+<script type="module">
+  // 先让启动页出一帧，再动态加载 3D 包（node scripts/build-yunjian.mjs 生成 ./yunjian.js）
+  setTimeout(function () {
+    import('./yunjian.js').catch(function (err) {
+      console.error(err);
+      window.__yunjianErrors.push(String(err));
+      if (typeof __lxYunjianBootFail === 'function') __lxYunjianBootFail();
+    });
+  }, 30);
+</script>
+</body>
+</html>

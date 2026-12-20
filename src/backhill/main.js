@@ -10701,6 +10701,26 @@ function toggleSound() {
   }
 }
 
+/* R-22 v2 B5/B6 联动：三界门回大世界出口（query 契约）
+ *   入口：backhill.html?from=yunjian（自大世界后山锚点落风而来）
+ *   出口：回 · 大世界 → yunjian.html?spawn=backhill（盖层 460ms，总转场 ≤1.2s）
+ * 不改后山环境/推门/存档代码；B4 改 backhill 环境时按本 query 契约保留此出口。 */
+const YUNJIAN_TRANSITION_MS = 460;
+const TO_YUNJIAN_URL = './yunjian.html?spawn=backhill';
+let yunjianLeaving = false;
+function goYunjian() {
+  if (yunjianLeaving) return false;
+  yunjianLeaving = true;
+  sfx('click');
+  const tr = document.getElementById('yj-transition');
+  if (tr) tr.classList.add('show');
+  window.__backhillYunjianLeaveAt = performance.now();
+  setTimeout(() => {
+    location.href = TO_YUNJIAN_URL;
+  }, YUNJIAN_TRANSITION_MS);
+  return true;
+}
+
 function goHome() {
   sfx('click');
   /* 嵌在灵墟里：把「归」交还给父页面，由它关闭 iframe 并结算信物。 */
@@ -11268,6 +11288,8 @@ $('#p-close').addEventListener('click', () => {
   setTimeout(updateStatus, 300);
 });
 $('#btn-home').addEventListener('click', goHome);
+const yunjianBtn = document.getElementById('btn-yunjian');
+if (yunjianBtn) yunjianBtn.addEventListener('click', goYunjian);
 const weatherBtn = document.querySelector('#btn-weather');
 if (weatherBtn) {
   weatherBtn.addEventListener('click', () => {
@@ -12552,6 +12574,12 @@ async function boot() {
 
   window.__backhill = {
     ready: true,
+    /* R-22 v2 B5/B6：query 契约与回大世界出口（不改环境代码） */
+    fromYunjian: () => FROM_QUERY === 'yunjian',
+    query: () => ({ from: FROM_QUERY, spawn: QUERY.get('spawn') || '' }),
+    yunjianOut: () => goYunjian(),
+    yunjianUrl: TO_YUNJIAN_URL,
+    yunjianTransitionMs: YUNJIAN_TRANSITION_MS,
     scene,
     camera,
     renderer,
@@ -13221,8 +13249,16 @@ async function boot() {
   if (EMBED) {
     const homeBtn = $('#btn-home');
     if (homeBtn) homeBtn.style.display = 'none';
+    const yjBtn = $('#btn-yunjian');
+    if (yjBtn) yjBtn.style.display = 'none';
     const wBtn = document.querySelector('#btn-weather');
     if (wBtn) wBtn.style.display = 'none';
+  }
+
+  /* R-22 v2 B5/B6：?from=yunjian → 自大世界后山锚点落风而来 */
+  if (FROM_QUERY === 'yunjian') {
+    document.body.classList.add('from-yunjian');
+    setTimeout(() => { try { toast('自灵墟山御剑而来 · 三界门在望'); } catch {} }, 900);
   }
 
   /* 从主游戏的某张门径卡直接进来：落到那扇门前并推开它。 */
