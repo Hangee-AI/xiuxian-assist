@@ -1,0 +1,76 @@
+== local bare rehearsal (no real remote touched) ==
+targets: 0.3.1=26d84c80327e32b1fb6f984ab2ab1d6f07593fa5 1.0-rc1=2917b4aeb491b562bfcc95bafef285e1f6b70bbe 1.0-rc2=e8ad55d626def4b2851c6e5f60e6e046d5632fef 1.0.0=43326848ed4fb241332f567707862826cdc54c63
+-- initial remote main --
+4332684 (HEAD -> main) chore(release): 1.0.0
+e8ad55d chore(release): 1.0.0-rc.2
+2917b4a chore(release): 1.0.0-rc.1
+26d84c8 chore(release): 0.3.1
+
+-- STEP 1: rollback 1.0.0 -> 1.0-rc2 (real push to local bare) --
+rollback 计划（REAL · 将 push 发布仓库 main）
+  发布仓库 : /tmp/w8a7-rehearsal/release.git
+  远端 main: 43326848ed4fb241332f567707862826cdc54c63
+  拉取发布仓库元数据（partial clone，无 blobs，只读）…
+  当前提交 : 43326848ed4fb241332f567707862826cdc54c63
+  目标快照 : e8ad55d626def4b2851c6e5f60e6e046d5632fef
+  恢复后树 : cb59f97cee4d3ab354d07b2aea9de3836d8131ac（与当前树 不同）
+  文件差异 : 6 个路径（不拉取大文件，仅树级统计）
+    D	assets/index-1.0.0.css
+    D	assets/index-1.0.0.js
+    A	assets/index-DaFHhXu4.js
+    M	index.html
+    M	scenes.js
+    D	w7-only-file.txt
+  候选提交 : cd5000f379e3b8229bada2290e0850d59f7b3981
+  推送引用 : cd5000f379e3b8229bada2290e0850d59f7b3981:refs/heads/main（快进，无 force）
+  执行 push（快进到发布仓库 main）…
+  ✅ 已回滚：发布仓库 main = cd5000f379e3b8229bada2290e0850d59f7b3981（树 = 目标快照 e8ad55d626def4b2851c6e5f60e6e046d5632fef）
+  下一步（线上回滚 3 步）：
+    1) 等 Cloudflare Pages 生效约 60s（可每 15s 轮询一次首页资源 hash）
+    2) curl -sSL https://xiuxian1-a10.pages.dev/ | grep -oE "assets/index-[^\"]+"
+    3) node scripts/rollback-publish.mjs probe --url https://xiuxian1-a10.pages.dev/
+step1_exit=0
+-- verify after step1 --
+remote_main=cd5000f379e3b8229bada2290e0850d59f7b3981
+tree_match_rc2=YES
+parent_is_old_100=YES
+index=<!doctype html><title>Lingxu 1.0.0-rc.2</title><script src="assets/index-DaFHhXu4.js"></script><link rel="stylesheet" href="assets/index-B-9Cjs8w.css">
+w7_only_file_present=NO
+
+-- STEP 2: rollback 1.0.0 (tip) -> 0.3.1 (real push to local bare) --
+rollback 计划（REAL · 将 push 发布仓库 main）
+  发布仓库 : /tmp/w8a7-rehearsal/release.git
+  远端 main: cd5000f379e3b8229bada2290e0850d59f7b3981
+  拉取发布仓库元数据（partial clone，无 blobs，只读）…
+  当前提交 : cd5000f379e3b8229bada2290e0850d59f7b3981
+  目标快照 : 26d84c80327e32b1fb6f984ab2ab1d6f07593fa5
+  恢复后树 : 0c36d79649083605add0291317b9055efe815c64（与当前树 不同）
+  文件差异 : 6 个路径（不拉取大文件，仅树级统计）
+    D	THIRD_PARTY_LICENSES.txt
+    D	assets/index-B-9Cjs8w.css
+    A	assets/index-BTZe5bSe.js
+    D	assets/index-DaFHhXu4.js
+    M	index.html
+    M	scenes.js
+  候选提交 : 460f595ab430d727e1154d75c700673a9df693af
+  推送引用 : 460f595ab430d727e1154d75c700673a9df693af:refs/heads/main（快进，无 force）
+  执行 push（快进到发布仓库 main）…
+  ✅ 已回滚：发布仓库 main = 460f595ab430d727e1154d75c700673a9df693af（树 = 目标快照 26d84c80327e32b1fb6f984ab2ab1d6f07593fa5）
+  下一步（线上回滚 3 步）：
+    1) 等 Cloudflare Pages 生效约 60s（可每 15s 轮询一次首页资源 hash）
+    2) curl -sSL https://xiuxian1-a10.pages.dev/ | grep -oE "assets/index-[^\"]+"
+    3) node scripts/rollback-publish.mjs probe --url https://xiuxian1-a10.pages.dev/
+step2_exit=0
+-- verify after step2 --
+remote_main=460f595ab430d727e1154d75c700673a9df693af
+tree_match_031=YES
+parent_is_new1=YES
+index=<!doctype html><title>Lingxu 0.3.1</title><script src="assets/index-BTZe5bSe.js"></script><link rel="stylesheet" href="assets/index-CPny9rXW.css">
+third_party_present=NO
+-- final remote log --
+460f595 (HEAD -> main) rollback(release): restore tree 26d84c80 (was cd5000f3)
+cd5000f rollback(release): restore tree e8ad55d6 (was 43326848)
+4332684 chore(release): 1.0.0
+e8ad55d chore(release): 1.0.0-rc.2
+2917b4a chore(release): 1.0.0-rc.1
+26d84c8 chore(release): 0.3.1
