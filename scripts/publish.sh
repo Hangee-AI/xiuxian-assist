@@ -12,9 +12,18 @@ ROOT="$(pwd)"
 
 MSG="${1:-同步最新构建产物}"
 
-# W6-18 / P0-2：无商用授权凭证的遗留音频（W6-15 判 BLOCKED），不得进入 dist-share 或发布树。
+# W6-18 / P0-2：历史 9 项禁止音频清单（与 scripts/pack.mjs 保持一致；release-check 校验 9 项一致）。
+# R-21 H4（2026-12-19）起本脚本实际口径改为 R21_FORBIDDEN_AUDIO：
+#   - 旧 8 首 BGM（bgm-1..6 / battle / ending）按用户裁决回旧，不再禁止；
+#   - 两条 intro 整段旁白 + intro-amb + intro-a/b.mp4 回补（H3 进场 CG 要用）；
+#   - W7 的 5 首 .ogg 与 24 条 sfx-*.ogg 全部剔除（文件保留在源树，不进发布树）。
+# R-21 H4 追加：intro-a-full.mp3 / intro-b-full.mp3 已从禁音名单移除（H3 旁白要进发布包）。
 # intro-amb.mp3 为项目脚本合成（scripts/make-ambient.py），保留。
-FORBIDDEN_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3 assets/voice/intro-a-full.mp3 assets/voice/intro-b-full.mp3"
+FORBIDDEN_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/music/tiyuan-01.mp3"
+R21_FORBIDDEN_AUDIO="assets/voice/bgm/theme-title-01.ogg assets/voice/bgm/bgm-gate-01.ogg assets/voice/bgm/bgm-main-01.ogg assets/voice/bgm/bgm-backhill-01.ogg assets/voice/bgm/bgm-tribulation-01.ogg assets/music/tiyuan-01.mp3"
+R21_REQUIRED_AUDIO="assets/voice/bgm/bgm-1.mp3 assets/voice/bgm/bgm-2.mp3 assets/voice/bgm/bgm-3.mp3 assets/voice/bgm/bgm-4.mp3 assets/voice/bgm/bgm-5.mp3 assets/voice/bgm/bgm-6.mp3 assets/voice/bgm/battle.mp3 assets/voice/bgm/ending.mp3 assets/voice/intro-a-full.mp3 assets/voice/intro-b-full.mp3 assets/voice/intro-amb.mp3 assets/voice/sfx/chest_open.mp3 assets/video/intro-a.mp4 assets/video/intro-b.mp4"
+# R-21 H2/H4：标题字体 3 套 + 既有 Noto 子集 + 各自 OFL 原文（共 4 woff2 + 4 LICENSE）
+R21_FONT_FILES="NotoSerifSC-subset.woff2 MaShanZheng-subset.woff2 ZCOOLXiaoWei-subset.woff2 LXGWWenKai-subset.woff2 LICENSE-NotoSerifSC.txt LICENSE-MaShanZheng.txt LICENSE-ZCOOLXiaoWei.txt LICENSE-LXGWWenKai.txt"
 
 # 并发保护：两个 AI 不能同时发布，否则会互相覆盖构建产物。
 # 用 mkdir 的原子性做锁；锁超过 10 分钟视为残留，自动清掉。
@@ -73,13 +82,14 @@ done
 if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
   cp -f dist/yujian.html dist/yujian.js dist-share/
 fi
-# 字体子集：shijing.html 与根 fonts.js 都会引用；H-07 起源文件在 public/assets/fonts，兼容旧根路径
+# 字体子集：shijing.html / 根 fonts.js / H2 标题页都会引用；H-07 起源 + H2 标题字体在 public/assets/fonts，兼容旧根路径
 FONT_SRC="$ROOT/public/assets/fonts"
 [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
-if [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ]; then
+if [ -d "$FONT_SRC" ]; then
   mkdir -p "$ROOT/dist-share/assets/fonts"
-  cp -f "$FONT_SRC/NotoSerifSC-subset.woff2" "$ROOT/dist-share/assets/fonts/"
-  [ -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" ] && cp -f "$FONT_SRC/LICENSE-NotoSerifSC.txt" "$ROOT/dist-share/assets/fonts/"
+  for f in $R21_FONT_FILES; do
+    [ -f "$FONT_SRC/$f" ] && cp -f "$FONT_SRC/$f" "$ROOT/dist-share/assets/fonts/$f"
+  done
 fi
 # W6-15：第三方许可全文随发布树分发（根目录 + dist-share）
 [ -f "$ROOT/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/THIRD_PARTY_LICENSES.txt" "$ROOT/dist-share/"
@@ -93,10 +103,10 @@ for d in beasts npc pano scenes cg art video voice hero endings; do
   mkdir -p "$dst"
   # 发布目录不放大图源文件：*-v3.png 与 keyart-v3-*.png 是源图母版，页面只引用 .jpg/.webp（H-03W/H-03）
   (cd "$src" && find . -type f ! -name '*-v3.png' ! -name 'keyart-v3-*.png') | while read -r f; do
-    # W6-18 / P0-2：未授权音频不进入 dist-share（intro-amb 保留）
+    # R-21 H4：W7 的 5 首 .ogg 与 sfx-*.ogg 不进入 dist-share；旧 8 首 + intro-full 回补
     rel="$d/${f#./}"
     case "$rel" in
-      voice/bgm/bgm-[1-6].mp3|voice/bgm/battle.mp3|voice/bgm/ending.mp3|voice/intro-a-full.mp3|voice/intro-b-full.mp3|music/tiyuan-01.mp3)
+      voice/bgm/theme-title-01.ogg|voice/bgm/bgm-gate-01.ogg|voice/bgm/bgm-main-01.ogg|voice/bgm/bgm-backhill-01.ogg|voice/bgm/bgm-tribulation-01.ogg|voice/sfx/sfx-*.ogg|music/tiyuan-01.mp3)
         continue ;;
     esac
     # K-16：scenes 下的 PNG 是源绘稿，运行时只用同名 JPG/WebP，不进发布包
@@ -119,8 +129,16 @@ for d in scenes cg npc endings textures voice; do
 done
 # K-16：清掉旧发布目录里可能残留的未引用场景源图 PNG
 find "$ROOT/dist-share/assets/scenes" -maxdepth 1 -name '*.png' -delete 2>/dev/null || true
-# W6-18 / P0-2：清掉 dist-share 里可能遗留的未授权音频（intro-amb 保留）
-for f in $FORBIDDEN_AUDIO; do rm -f "$ROOT/dist-share/$f"; done
+# R-21 H4：清掉 dist-share 里可能遗留的 W7 ogg / sfx-*.ogg（旧 8 首 + intro-full 回补）
+for f in $R21_FORBIDDEN_AUDIO; do rm -f "$ROOT/dist-share/$f"; done
+find "$ROOT/dist-share/assets/voice/sfx" -maxdepth 1 -name 'sfx-*.ogg' -delete 2>/dev/null || true
+# R-21 H4 / H3：回补旧 8 首 BGM、两条 intro 旁白、intro-amb 与进场 CG 视频（dist-share 必须有）
+for rel in $R21_REQUIRED_AUDIO; do
+  if [ -f "$ROOT/public/$rel" ]; then
+    mkdir -p "$ROOT/dist-share/$(dirname "$rel")"
+    cp -f "$ROOT/public/$rel" "$ROOT/dist-share/$rel"
+  fi
+done
 
 # 首页轻量动态背景是替换过的版本：旧发布目录里已有同名文件，
 # 上面「只补缺失」不会覆盖，必须显式同步，否则线上继续用 388KB 老版。
@@ -253,8 +271,22 @@ mkdir -p "$PORT/assets"
 for d in npc beasts pano scenes cg art video voice music fonts hero endings; do
   [ -d "$ROOT/dist-share/assets/$d" ] && cp -r "$ROOT/dist-share/assets/$d" "$PORT/assets/"
 done
-# W6-18 / P0-2：远端基底可能残留未授权音频，显式删除（intro-amb 保留）
-for f in $FORBIDDEN_AUDIO; do rm -f "$PORT/$f"; done
+# R-21 H4：远端基底可能残留 W7 ogg / sfx-*.ogg，显式删除；旧 8 首 + intro 回补
+for f in $R21_FORBIDDEN_AUDIO; do rm -f "$PORT/$f"; done
+find "$PORT/assets/voice/sfx" -maxdepth 1 -name 'sfx-*.ogg' -delete 2>/dev/null || true
+for rel in $R21_REQUIRED_AUDIO; do
+  if [ -f "$ROOT/public/$rel" ]; then
+    mkdir -p "$PORT/$(dirname "$rel")"
+    cp -f "$ROOT/public/$rel" "$PORT/$rel"
+  fi
+done
+# R-21 H2/H4：标题字体与 OFL 原文必须同步进发布树（4 woff2 + 4 LICENSE）
+for f in $R21_FONT_FILES; do
+  if [ -f "$FONT_SRC/$f" ]; then
+    mkdir -p "$PORT/assets/fonts"
+    cp -f "$FONT_SRC/$f" "$PORT/assets/fonts/$f"
+  fi
+done
 # 剑狱素材从 dist/ 取（build-viewer-test 已同步 public/assets 全部，含重绘的 hero3_graded/hero3_meowa）。
 # dist-share/assets/dungeon 是旧版且缺重绘，不能用。
 if [ -d "$ROOT/dist/assets/dungeon" ]; then
@@ -269,14 +301,33 @@ rm -f "$PORT/assets/cg/PROMPTS.txt"
 # 不随本发布上线（沿用「发布目录不放大件 3D」的策略）。
 find "$PORT/assets/pano" -name 'abyss-*' -delete 2>/dev/null || true
 
-# W6-18 / P0-2：发布树禁止残留未授权音频（release-day-check / verify-rights-ledger --strict 同口径）
+# R-21 H4：发布树不得残留 W7 ogg / sfx-*.ogg；旧 8 首 + intro 必须齐全
 FORBIDDEN_LEFT=""
-for f in $FORBIDDEN_AUDIO; do
+for f in $R21_FORBIDDEN_AUDIO; do
   if [ -e "$PORT/$f" ]; then FORBIDDEN_LEFT="$FORBIDDEN_LEFT $f"; fi
 done
-if [ -n "$FORBIDDEN_LEFT" ]; then
-  echo "  [阻断] 发布树仍含未授权音频（P0-2），已中止：" >&2
-  for f in $FORBIDDEN_LEFT; do echo "    $f" >&2; done
+SFX_LEFT="$(find "$PORT/assets/voice/sfx" -maxdepth 1 -name 'sfx-*.ogg' -print 2>/dev/null | tr '\n' ' ')"
+if [ -n "$FORBIDDEN_LEFT" ] || [ -n "$SFX_LEFT" ]; then
+  echo "  [阻断] 发布树仍含 W7 下线音频（R-21 H4），已中止：" >&2
+  for f in $FORBIDDEN_LEFT $SFX_LEFT; do echo "    $f" >&2; done
+  exit 1
+fi
+REQUIRED_MISSING=""
+for f in $R21_REQUIRED_AUDIO; do
+  if [ ! -e "$PORT/$f" ]; then REQUIRED_MISSING="$REQUIRED_MISSING $f"; fi
+done
+if [ -n "$REQUIRED_MISSING" ]; then
+  echo "  [阻断] 发布树缺少 R-21 H4 回补音频/CG，已中止：" >&2
+  for f in $REQUIRED_MISSING; do echo "    $f" >&2; done
+  exit 1
+fi
+FONT_MISSING=""
+for f in $R21_FONT_FILES; do
+  if [ ! -e "$PORT/assets/fonts/$f" ]; then FONT_MISSING="$FONT_MISSING assets/fonts/$f"; fi
+done
+if [ -n "$FONT_MISSING" ]; then
+  echo "  [阻断] 发布树缺少 R-21 H2/H4 字体或 OFL 许可，已中止：" >&2
+  for f in $FONT_MISSING; do echo "    $f" >&2; done
   exit 1
 fi
 # W6-18 / P0-3：构建断言——dist 存在的 assets/endings/* 必须全部进发布树（W7 起含 webp，至少 8 个文件）

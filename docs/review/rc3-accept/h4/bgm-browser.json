@@ -1,0 +1,254 @@
+{
+  "task": "R-21 H4",
+  "checks": [],
+  "segments": [
+    {
+      "label": "title-unlocked",
+      "state": {
+        "running": true,
+        "playing": true,
+        "unlocked": true,
+        "mobile": false,
+        "safeScale": 1,
+        "failedTracks": [],
+        "mode": "peace",
+        "ending": false,
+        "scene": "title",
+        "track": "bgm-2",
+        "targetTrack": "bgm-1",
+        "pick": "random",
+        "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+        "loaded": true,
+        "duration": 184.294,
+        "loop": false,
+        "loopStart": 0,
+        "loopEnd": 184.294,
+        "loopDuration": 184.294,
+        "currentTime": 1.221,
+        "contextState": "running",
+        "level": 0.595,
+        "masterGain": 1,
+        "activeGain": 0.595,
+        "rms": 0.0382,
+        "peak": 0.0751,
+        "errors": [],
+        "history": [],
+        "voices": [
+          {
+            "name": "bgm-2",
+            "ended": false,
+            "paused": false,
+            "at": 1.2,
+            "gain": 0.595
+          }
+        ],
+        "attached": 1,
+        "seekLog": [
+          {
+            "want": 0,
+            "ready": 4,
+            "dur": 184.3,
+            "applied": false
+          }
+        ],
+        "synthFallback": false
+      }
+    },
+    {
+      "label": "主菜单 title",
+      "action": "title",
+      "expected_url_contains": "bgm-",
+      "track": "bgm-2",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+      "mode": "peace",
+      "ending": false,
+      "scene": "title",
+      "playing": true,
+      "rms": 0.0401,
+      "peak": 0.0917,
+      "level": 0.595,
+      "contextState": "running",
+      "active_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": false,
+          "at": 2.8,
+          "gain": 0.595
+        }
+      ],
+      "all_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": false,
+          "at": 2.8,
+          "gain": 0.595
+        }
+      ],
+      "ok": true,
+      "checks": {
+        "track": true,
+        "playing": true,
+        "rms": true,
+        "peak": true,
+        "no_overlap": true
+      }
+    },
+    {
+      "label": "场景 main",
+      "action": "main",
+      "expected_url_contains": "bgm-",
+      "track": "bgm-2",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+      "mode": "peace",
+      "ending": false,
+      "scene": "main",
+      "playing": true,
+      "rms": 0.0459,
+      "peak": 0.1146,
+      "level": 0.595,
+      "contextState": "running",
+      "active_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": false,
+          "at": 4.3,
+          "gain": 0.595
+        }
+      ],
+      "all_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": false,
+          "at": 4.3,
+          "gain": 0.595
+        }
+      ],
+      "ok": true,
+      "checks": {
+        "track": true,
+        "playing": true,
+        "rms": true,
+        "peak": true,
+        "no_overlap": true
+      }
+    },
+    {
+      "label": "战斗/渡劫 tribulation",
+      "action": "tribulation",
+      "expected_url_contains": "battle.mp3",
+      "track": "battle",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/battle.mp3",
+      "mode": "battle",
+      "ending": false,
+      "scene": "tribulation",
+      "playing": true,
+      "rms": 0.0438,
+      "peak": 0.1456,
+      "level": 0.595,
+      "contextState": "running",
+      "active_voices": [
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": false,
+          "at": 1.5,
+          "gain": 0.655
+        }
+      ],
+      "all_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": true,
+          "at": 5.1,
+          "gain": 0
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": false,
+          "at": 1.5,
+          "gain": 0.655
+        }
+      ],
+      "ok": true,
+      "checks": {
+        "track": true,
+        "playing": true,
+        "rms": true,
+        "peak": true,
+        "no_overlap": true
+      }
+    },
+    {
+      "label": "结局 ending",
+      "action": "ending",
+      "expected_url_contains": "ending.mp3",
+      "track": "ending",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/ending.mp3",
+      "mode": "battle",
+      "ending": true,
+      "scene": "tribulation",
+      "playing": true,
+      "rms": 0.0458,
+      "peak": 0.1349,
+      "level": 0.595,
+      "contextState": "running",
+      "active_voices": [
+        {
+          "name": "ending",
+          "ended": false,
+          "paused": false,
+          "at": 1.5,
+          "gain": 0.745
+        }
+      ],
+      "all_voices": [
+        {
+          "name": "bgm-2",
+          "ended": false,
+          "paused": true,
+          "at": 5.1,
+          "gain": 0
+        },
+        {
+          "name": "battle",
+          "ended": false,
+          "paused": true,
+          "at": 2.5,
+          "gain": 0
+        },
+        {
+          "name": "ending",
+          "ended": false,
+          "paused": false,
+          "at": 1.5,
+          "gain": 0.745
+        }
+      ],
+      "ok": true,
+      "checks": {
+        "track": true,
+        "playing": true,
+        "rms": true,
+        "peak": true,
+        "no_overlap": true
+      }
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "page_errors": [],
+  "requests": [
+    "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+    "http://127.0.0.1:8123/public/assets/voice/bgm/battle.mp3",
+    "http://127.0.0.1:8123/public/assets/voice/bgm/ending.mp3"
+  ],
+  "ok": true
+}

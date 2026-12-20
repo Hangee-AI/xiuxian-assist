@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "title": {
+    "playing": true,
+    "track": "bgm-2",
+    "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3",
+    "rms": 0.0425,
+    "peak": 0.1034,
+    "contextState": "running",
+    "level": 0.595,
+    "voices": [
+      {
+        "name": "bgm-2",
+        "ended": false,
+        "paused": false,
+        "at": 2.7,
+        "gain": 0.595
+      }
+    ]
+  },
+  "scenes": {
+    "playing": true,
+    "track": "bgm-2",
+    "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-2.mp3",
+    "rms": 0.0435,
+    "peak": 0.0884,
+    "contextState": "running",
+    "level": 0.595,
+    "voices": [
+      {
+        "name": "bgm-2",
+        "ended": false,
+        "paused": false,
+        "at": 4.1,
+        "gain": 0.595
+      }
+    ]
+  },
+  "sfx_after": {
+    "peakAmp": 0.088,
+    "filePlays": 0,
+    "fallbackPlays": 0,
+    "files": {
+      "loaded": 1,
+      "loading": 0,
+      "failed": []
+    },
+    "last": [
+      {
+        "kind": "click",
+        "group": "click",
+        "at": 3419
+      },
+      {
+        "kind": "card_in",
+        "group": "flip",
+        "at": 3421
+      },
+      {
+        "kind": "break_ok",
+        "group": "settle",
+        "at": 3422
+      },
+      {
+        "kind": "ascend",
+        "group": "settle",
+        "at": 3423
+      },
+      {
+        "kind": "duel_hit",
+        "group": null,
+        "at": 3424
+      },
+      {
+        "kind": "hurt",
+        "group": null,
+        "at": 3426
+      },
+      {
+        "kind": "page",
+        "group": "flip",
+        "at": 3426
+      },
+      {
+        "kind": "bad",
+        "group": "settle",
+        "at": 3426
+      },
+      {
+        "kind": "alchemy_done",
+        "group": "settle",
+        "at": 3428
+      },
+      {
+        "kind": "trib_thunder",
+        "group": "settle",
+        "at": 3428
+      }
+    ]
+  },
+  "bad_audio_requests": [],
+  "page_errors": [],
+  "console_errors_sample": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}

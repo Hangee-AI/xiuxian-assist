@@ -18,8 +18,9 @@ import {
  *  灵墟 · 标题页（W7-A3 标题页 2.0）
  *  三帧主视觉（山门 / 云游 / 后山）慢推交叉淡入；标题与副标呼吸；八项菜单 + hover 音效。
  *  旧 3D 广场已删：这里只负责「继续命途 / 新开一世」和云游、后山、命簿、设置、说明、名单。
- *  「新开一世」按 K-04 直接进 2D 主游戏首局（不播序章、不经山门全景）；
- *  「继续命途」读旧档进 panorama.html（序章视频与山门全景），叩门入宗后再进 2D 主体。
+ *  R-21 H3 恢复进场 CG：「新开一世 / 继续命途」都先进 panorama.html 山门全景
+ *  （intro-a/b 视频 + 旁白 + intro-amb），叩门入宗 → 身份 → 首卡；12.5s 文字序章默认停用，
+ *  仅在显式带 ?prologue=1 时回看（与 opening-cg 二选一，不重复播）。
  * ------------------------------------------------------------------ */
 
 import {
@@ -707,7 +708,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只存命簿（含槽位与自动备份）、设置、图鉴/成就等本地记录；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世 / 继续命途」都先进山门全景（先播进场视频 intro-a/b + 旁白 + 环境音，可按界面「跳过」或 ?nointro=1 跳过），叩门入宗 → 定身份 → 落第一笔；12.5 秒文字序章默认停用，可用 <code>?prologue=1</code> 回看（也可用 panorama.html?intro=1 重看进场）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
         <div class="set-row"><div><span class="sr-name">制作名单</span><span class="sr-note">内容 / 程序 / 美术 / 音频 / 测试；AI 辅助美术（AI 生成 + 人工筛选修整）、程序化音效、原创文本；字体与第三方许可见「第三方授权」。</span></div><button class="btn ghost" type="button" id="about-credits">制作名单</button></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
@@ -754,8 +755,9 @@ function openCredits() {
         <div class="cr-rows">
           <div><span>内容</span><b>755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡</b></div>
           <div><span>程序</span><b>命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录）</b></div>
+          <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
           <div><span>美术</span><b>AI 辅助美术（AI 生成 + 人工筛选修整）</b></div>
-          <div><span>音频</span><b>主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成）</b></div>
+          <div><span>音频</span><b>主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成；主题曲项目程序化合成）</b></div>
           <div><span>测试</span><b>脚本回归 · 多视口实机走查 · 真人试玩</b></div>
         </div>
         <div class="cr-sec">AI 与素材声明</div>
@@ -763,7 +765,7 @@ function openCredits() {
           <div><span>AI 辅助美术</span><b>场景 / 舆图 / CG / 立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型</b></div>
           <div><span>文本</span><b>原创文本与事件卡；AI 辅助起草后由开发者逐条改写、审校</b></div>
           <div><span>音频</span><b>背景音乐与音效为项目程序化合成；无真人配音、无声音克隆</b></div>
-          <div><span>字体</span><b>Noto Serif SC（SIL OFL 1.1，随包保留许可声明）</b></div>
+          <div><span>字体</span><b>Noto Serif SC（SIL OFL 1.1，随包保留许可声明） · 标题书法：马善政 / 站酷小薇 / 霞鹜文楷（OFL 1.1，本地子集）</b></div>
           <div><span>第三方组件</span><b>three.js（MIT）· pixelfx（MIT）· Vite / esbuild（MIT，仅构建期）</b></div>
         </div>
         <div class="cr-sec">致谢</div>
@@ -792,6 +794,8 @@ function playOpening() {
 
   const qs = new URLSearchParams(location.search);
   const force = qs.get('intro') === '1';
+  /* R-21 H3：文字序章与开场 CG 二选一，显式回看序章时不再叠播 opening-cg。 */
+  if (qs.get('prologue') === '1') return;
   if (!force && (qs.get('nointro') === '1' || readSettings().skipIntro)) return;
 
   const stages = [
@@ -892,16 +896,33 @@ function enter() {
   // W7-B5：到站过场代替旧「推门 + 整页消失」；目的地是山门云阶，盖层不超过 1.2s。
   introEl?.classList.add('gate-open');
   flushSaveFromDisk();
-  transitionTo('./panorama.html', 'title');
+  const q = new URLSearchParams(location.search);
+  const pass = new URLSearchParams();
+  if (q.get('nointro') === '1') pass.set('nointro', '1');
+  if (q.get('intro') === '1') pass.set('intro', '1');
+  transitionTo(`./panorama.html${pass.toString() ? `?${pass}` : ''}`, 'title');
 }
 
 /* ---------------------------- 新开一世 ---------------------------- */
-/* 首屏「新开一世」不再绕全景页：清掉旧命簿（有旧档时先确认），
-   直接进 scenes 的首局漏斗，第一笔由 _openFirstRun 接着落。 */
+/* R-21 H3：恢复旧进场链路——清掉旧命簿（有旧档时先确认）后进山门全景，
+   看 intro-a/b 视频 + 旁白 + intro-amb，再叩门入宗；带 first=1 让全景把首局
+   「身份 → 首卡」交回 scenes 的首局漏斗（不再从标题页直跳 scenes 跳过山门）。
+   ?prologue=1 是显式回看旧 12.5s 文字序章的开关，默认不走。 */
 function startFirstRun() {
   try { sessionStorage.removeItem('lingxu.autostart'); } catch {}
+  try { localStorage.removeItem(KEY); } catch {}
   introEl?.classList.add('gate-open');
-  transitionTo('./scenes.html?first=1', 'scenes');
+  flushSaveFromDisk();
+  const q = new URLSearchParams(location.search);
+  const replayPrologue = q.get('prologue') === '1';
+  if (replayPrologue) {
+    transitionTo('./scenes.html?first=1&prologue=1', 'title');
+    return;
+  }
+  const pass = new URLSearchParams({ first: '1' });
+  if (q.get('nointro') === '1') pass.set('nointro', '1');
+  if (q.get('intro') === '1') pass.set('intro', '1');
+  transitionTo(`./panorama.html?${pass}`, 'title');
 }
 
 /* J-01：标题页主入口「云游 · 御剑」；进云游前记下来源，落地后可回主游戏领奖励。 */
@@ -1185,7 +1206,7 @@ function boot() {
   setupYujianHint();
   /* W7-B5：悬停/聚焦入口时预取目的地主视觉，过场第一帧不空等。 */
   const prewarmPairs = [
-    ['menu-yujian', 'yujian'], ['menu-shijing', 'backhill'], ['menu-new', 'scenes'], ['menu-continue', 'title'],
+    ['menu-yujian', 'yujian'], ['menu-shijing', 'backhill'], ['menu-new', 'title'], ['menu-continue', 'title'],
   ];
   for (const [id, key] of prewarmPairs) {
     const btn = document.getElementById(id);

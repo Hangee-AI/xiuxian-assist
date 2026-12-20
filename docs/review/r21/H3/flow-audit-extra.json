@@ -1,0 +1,36 @@
+{
+  "defaultPrologue": {
+    "prologueEl": 0,
+    "prologueDebug": {
+      "active": false,
+      "disabled": true
+    },
+    "firstRunOn": 1,
+    "errs": []
+  },
+  "prologueOn": {
+    "prologueEl": 1,
+    "text": "序 章 · 入 墟\n灵墟\n\n入此墟者 · 各凭灵根 · 各结因果\n\n墟\n跳过序章 ›\nEsc / 空格 跳过",
+    "prologueAfterSkip": 0,
+    "firstRunOn": 1,
+    "errs": []
+  },
+  "indexPrologue": {
+    "url": "scenes.html?first=1&prologue=1",
+    "prologueEl": 1,
+    "openingCgVisible": false,
+    "errs": []
+  },
+  "nointro": {
+    "url": "scenes.html?first=1",
+    "panoramaIntroDisplay": "none",
+    "firstCardFromNewClickSec": 4.65,
+    "errs": []
+  },
+  "continueSave": {
+    "continueEnabled": true,
+    "genderGateOn": 1,
+    "url": "scenes.html?scene=map",
+    "errs": []
+  }
+}

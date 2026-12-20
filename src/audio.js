@@ -1,3 +1,5 @@
+/* R-21 H4（2026-12-19）：W7-C3 的 24 条文件型音效全部下线（文件保留、不再引用）；
+ * FILE_SFX 只保留既有 CC0 chest_open.mp3，其余关键音效回退到 SOUND 的 WebAudio 合成配方。 */
 /* W7-C4（2026-12-18）：无障碍兜底——首次手势解锁沿用既有 arm；reduceMotion 时音效压低到 60%，
  * 移动端输出上限 70%（安全音量）；文件缺失/解码失败全部回退 SOUND 合成并计数；诊断口补 unlocked/
  * motionScale/safeScale/fallbackPlays。未改路由、存档 key、音量总线与 C1/C2/C3 音频文件。 */
@@ -615,9 +617,8 @@ const SOUND = {
     tone(75, 4.1, 'triangle', v * 0.03, 30, { when: 0.2, atk: 0.16, send: 0.1 });
   },
 
-  /* ================= W7-C3 · 关键音效回退配方 =================
-   * 正常优先播 public/assets/voice/sfx/sfx-*.ogg（统一 −16 LUFS）；
-   * 文件缺失 / 解码失败 / 未加载完时退回这里，保持同一套正弦+三角+滤波噪声语汇。 */
+  /* ================= W7-C3 · 关键音效合成配方（R-21 H4 起为唯一路径） =================
+   * W7 的文件型音效已下线；以下配方直接作为点击/翻牌/破境/结局等关键音效的兜底声。 */
   /* 落笔：笔锋擦过纸面的一点沙声 */
   brush_write(v) {
     noise(0.46, v * 0.038, 520, 1600, 0.8, 'bandpass', { atk: 0.07, send: 0.06 });
@@ -810,28 +811,11 @@ export function ambienceStep(speed = 1, surface = 'stone') {
   if (bed.mode === 'rain') noise(0.035, 0.014 * v, 2600, 1200, 1.1, 'bandpass', { send: 0.05 });
 }
 
-/* W7-C3：关键音效优先用统一响度（−16 LUFS）的 Ogg 文件；
- * 其余仍走程序化配方。文件缺失 / 解码失败 / 尚未加载完时自动退回 SOUND 同名配方，
- * 所以离线、裁剪包或旧浏览器都不会哑掉。 */
+/* R-21 H4：W7-C3 的 24 条文件型音效已全部下线（不在这里映射）；
+ * 仅保留既有 CC0 开箱音 chest_open.mp3。其余所有关键音效直接走 SOUND 合成配方，
+ * 不再请求任何 W7 文件音效，避免包内 0 文件时出现 404 或静音空洞。 */
 const FILE_SFX = {
   chest: './assets/voice/sfx/chest_open.mp3',
-  click: './assets/voice/sfx/sfx-btn-click.ogg',
-  card_in: './assets/voice/sfx/sfx-card-flip.ogg',
-  page: './assets/voice/sfx/sfx-paper-page.ogg',
-  archive: './assets/voice/sfx/sfx-paper-page.ogg',
-  brush_write: './assets/voice/sfx/sfx-brush-write.ogg',
-  seal: './assets/voice/sfx/sfx-seal-stamp.ogg',
-  ledger_settle: './assets/voice/sfx/sfx-ledger-settle.ogg',
-  echo: './assets/voice/sfx/sfx-echo.ogg',
-  break_ok: './assets/voice/sfx/sfx-break-ok.ogg',
-  break_fail: './assets/voice/sfx/sfx-break-fail.ogg',
-  trib_thunder: './assets/voice/sfx/sfx-thunder.ogg',
-  sword_ring: './assets/voice/sfx/sfx-sword-ring.ogg',
-  ending_bell: './assets/voice/sfx/sfx-ending-bell.ogg',
-  talk_tick: './assets/voice/sfx/sfx-talk-tick.ogg',
-  alchemy_done: './assets/voice/sfx/sfx-alchemy-done.ogg',
-  bad: './assets/voice/sfx/sfx-fail.ogg',
-  codex_open: './assets/voice/sfx/sfx-codex-open.ogg',
 };
 const fileBuffers = new Map();
 const fileLoading = new Set();
