@@ -93,10 +93,10 @@ async function initYujian() {
     bar: $('ld-bar'), pct: $('ld-pct'), phaseEl: $('ld-phase'), tipEl: $('ld-tip'),
   });
   yjLoader = loader;
-  loader.register('module', '载入云游卷册', 1);
+  loader.register('module', '载入御剑云游卷册', 1);
   loader.complete('module');
   if (!lite) {
-    loader.register('keyart', '展开云游主视觉', 1);
+    loader.register('keyart', '展开御剑云游主视觉', 1);
     const img = $('ld-img');
     const done = () => loader.complete('keyart');
     if (!img || img.complete) done();
@@ -149,7 +149,7 @@ async function initYujian() {
     if (fail) {
       fail.classList.add('error');
       fail.classList.remove('done');
-      fail.innerHTML = `<div class="ld-error-msg">云游无法呈现：${esc((err && err.message) || err)}</div>`
+      fail.innerHTML = `<div class="ld-error-msg">御剑云游无法呈现：${esc((err && err.message) || err)}</div>`
         + '<div class="ld-links"><a href="./scenes.html?scene=map">回舆图</a><a href="./index.html">回标题</a></div>';
     }
     if (loader) {
@@ -1527,7 +1527,7 @@ function updateInteraction() {
   else if (bestDuel) {
     const d = duelDefById(bestDuel.duel) || bestDuel.duelDef;
     const won = !!(save.duelSeen && d && save.duelSeen[d.insightId]);
-    setPrompt(`云游斗法 · ${d ? d.name : bestDuel.label}${won ? ' · 已胜可再战' : ' · 三剑定胜'}`, () => startDuel(d), '空格');
+    setPrompt(`御剑云游斗法 · ${d ? d.name : bestDuel.label}${won ? ' · 已胜可再战' : ' · 三剑定胜'}`, () => startDuel(d), '空格');
   } else setPrompt(null);
 }
 

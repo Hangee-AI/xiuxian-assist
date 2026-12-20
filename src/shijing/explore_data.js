@@ -59,7 +59,7 @@ export const SCENE_ORDER = ['grove', 'abyss', 'burn', 'deep'];
 export const EXPLORE_SCENES = {
   back: {
     id: 'back',
-    name: '后山 · 山坳',
+    name: '后山秘境 · 山坳',
     short: '山坳',
     token: null,
     tokenName: '',

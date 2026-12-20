@@ -46,7 +46,7 @@
         color: rgba(217, 211, 198, .5); }
       @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
       @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
-      /* J-00E：云游 · 御剑首次提示（只出现一次、可关闭；与主菜单同一套字色，不抢主入口） */
+      /* J-00E：御剑云游首次提示（只出现一次、可关闭；与主菜单同一套字色，不抢主入口） */
       .title-hint { display: flex; align-items: center; gap: 2px; width: min(470px, 100%);
         margin-top: 8px; padding: 0 0 0 12px; border-left: 2px solid rgba(232, 201, 138, .32);
         background: linear-gradient(90deg, rgba(232, 201, 138, .06), transparent 82%);
@@ -57,6 +57,9 @@
         color: rgba(232, 201, 138, .68); font-family: var(--serif); font-size: 11.5px; line-height: 1.5;
         letter-spacing: .12em; text-align: left; cursor: pointer; }
       .title-hint .th-open:hover { color: var(--gold-hi); }
+      .title-hint .th-text { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 0;
+        color: rgba(232, 201, 138, .68); font-family: var(--serif); font-size: 11.5px; line-height: 1.5;
+        letter-spacing: .12em; text-align: left; }
       .title-hint .th-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; border: 0;
         background: none; color: rgba(217, 211, 198, .42); font-size: 16px; line-height: 1; cursor: pointer; }
       .title-hint .th-close:hover { color: var(--gold-hi); }
@@ -95,6 +98,7 @@
       html[data-contrast="high"] .title-item .ti-en,
       html[data-contrast="high"] .title-quick,
       html[data-contrast="high"] .title-hint .th-open,
+      html[data-contrast="high"] .title-hint .th-text,
       html[data-contrast="high"] .title-hint .th-close,
       html[data-contrast="high"] .title-save,
       html[data-contrast="high"] .title-save .ts-text,
@@ -560,7 +564,7 @@
           <p class="title-quick">新开一世 · 先过山门（进场可跳过），再叩门入宗落第一笔；旧命簿从「继续命途」接上</p>
 
           <div class="title-secondary" role="group" aria-label="更多入口">
-            <button type="button" id="menu-yujian">云游</button>
+            <button type="button" id="menu-yujian">御剑云游</button>
             <button type="button" id="menu-shijing">后山秘境</button>
             <button type="button" id="menu-ledger">命簿</button>
             <button type="button" id="menu-share">分享卡</button>
@@ -571,7 +575,7 @@
           </div>
 
           <div class="title-hint" id="title-yujian-hint" hidden role="status" aria-live="polite">
-            <button type="button" class="th-open" id="title-yujian-open">云游 · 御剑已接入主游戏 · 点此御剑入山</button>
+            <span class="th-text" id="title-yujian-text">御剑云游已接入主游戏</span>
             <button type="button" class="th-close" id="title-yujian-close" aria-label="关闭这条提示">×</button>
           </div>
 
@@ -603,8 +607,8 @@
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
         <div class="title-scenes" id="title-scenes" aria-hidden="true">
           <span data-scene="gate" class="on">壹 · 山门</span>
-          <span data-scene="yun">贰 · 云游</span>
-          <span data-scene="back">叁 · 后山</span>
+          <span data-scene="yun">贰 · 御剑云游</span>
+          <span data-scene="back">叁 · 后山秘境</span>
         </div>
 
         <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>

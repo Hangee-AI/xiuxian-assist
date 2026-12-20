@@ -1494,6 +1494,7 @@
         box-shadow: inset 0 0 0 1px rgba(240,214,158,.45); }
       .dock-act.ready small { color: rgba(240,214,158,.72); }
       .dock-act.ready:hover { background: rgba(232,201,138,.22); }
+      #dock-break[hidden] { display: none; }
       .dock-card { display: flex; align-items: center; gap: 12px; padding: 7px 13px; white-space: nowrap;
         border: 1px solid rgba(232,201,138,.18); border-radius: 3px;
         background: linear-gradient(180deg, rgba(10,13,19,.86), rgba(6,8,13,.9));
@@ -4322,6 +4323,29 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         }
       }
       @media (max-width: 640px) {
+        /* R23-C3F：390 舆图 13 个热点避开目标条/引导条；热点压成 6 行安全区 */
+        #spots[data-scene="map"] .spot.plaque { min-height: 40px; }
+        #spots[data-scene="map"] .spot.plaque .lab {
+          min-height: 40px;
+          box-sizing: border-box;
+          padding: 0 8px;
+          font-size: 12px;
+          letter-spacing: 0.04em;
+          text-indent: 0.04em;
+        }
+        #spots[data-scene="map"] .spot.plaque:nth-child(1),
+        #spots[data-scene="map"] .spot.plaque:nth-child(2) { --my: 31.2%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(3),
+        #spots[data-scene="map"] .spot.plaque:nth-child(4) { --my: 36.2%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(5),
+        #spots[data-scene="map"] .spot.plaque:nth-child(6),
+        #spots[data-scene="map"] .spot.plaque:nth-child(13) { --my: 41.2%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(7),
+        #spots[data-scene="map"] .spot.plaque:nth-child(8) { --my: 46.2%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(9),
+        #spots[data-scene="map"] .spot.plaque:nth-child(10) { --my: 51.2%; }
+        #spots[data-scene="map"] .spot.plaque:nth-child(11),
+        #spots[data-scene="map"] .spot.plaque:nth-child(12) { --my: 56.2%; }
         .panel.lx-card { width: calc(100vw - 20px); max-height: 90vh; padding: 22px 16px 18px; }
         .lx-card .ev-title, .lx-card.sig .ev-title { margin: 10px 0; font-size: 23px; }
         .panel.lx-card .ev-body { font-size: calc(17px * var(--fs-k, 1)) !important; line-height: 1.9; }
@@ -4682,6 +4706,17 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         .end-chapter .end-scene img { height: 104px; }
         .end-chapter .ec-block li { font-size: 12px; }
       }
+      /* R23-C3F：390 舆图两条浮层收紧凑，给 13 个热点让出安全区（不压牌、不穿透） */
+      @media (max-width: 640px) {
+        #life-goal { padding: 4px 10px 5px; }
+        #life-goal .lg-meta, #life-goal .lg-bar { display: none; }
+        #life-goal .lg-top { line-height: 1.35; }
+        #life-goal .lg-title { margin-top: 1px; font-size: 12px; line-height: 1.35; }
+        #hour-guide .hg-card { padding: 4px 8px 5px; }
+        #hour-guide .hg-acts { display: none; }
+        #hour-guide .hg-text { margin-top: 1px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #hour-guide .hg-next-row > div { min-width: 0; }
+      }
 </style>
     <script>
       /* K-28：第一帧之前先把字号 / 高对比度 / 减少动效落到 <html>，
@@ -4765,7 +4800,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <button class="dock-act" data-action="work" title="营生 · 灵石 / 材料 / 丹符"><b><i class="w7-slot" data-w7-icon="act-work" data-w7-size="15"></i>营生</b><small>灵石</small></button>
         <button class="dock-act" data-action="explore" title="探秘境 · 后山 / 剑冢 / 后山秘境"><b><i class="w7-slot" data-w7-icon="act-explore" data-w7-size="15"></i>探秘境</b><small>秘境</small></button>
         <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b><i class="w7-slot" data-w7-icon="act-rest" data-w7-size="15"></i>休养</b><small>气血</small></button>
-        <button class="dock-act ready" id="dock-break" hidden title="破境 · 三选一冲关"><b><i class="w7-slot" data-w7-icon="realm-zhuji" data-w7-size="15"></i>破境</b><small>冲关</small></button>
+        <button class="dock-act" id="dock-break" title="破境 · 三选一冲关"><b><i class="w7-slot" data-w7-icon="realm-zhuji" data-w7-size="15"></i>破境</b><small>冲关</small></button>
       </div>
       <button id="dock-guide" hidden>入门</button>
     </div>
@@ -4834,7 +4869,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       <div class="fr-card">
         <div class="fr-kicker">第一世 · 启航</div>
         <h2 class="fr-title">灵墟</h2>
-        <p class="fr-goal">测灵根，择一条路。</p>
+        <p class="fr-goal">先定下你是谁，再入山门。</p>
         <div class="fr-who" id="fr-who">
           <button type="button" data-fr-gender="男">少年</button>
           <button type="button" data-fr-gender="女">少女</button>
@@ -4842,9 +4877,10 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <label class="fr-name" for="fr-name">名字
           <span class="fr-name-box"><input id="fr-name" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="留空则无名" /></span>
         </label>
-        <button class="fr-go" id="first-run-go" type="button" disabled>启航·落第一笔</button>
+        <button class="fr-go" id="first-run-go" type="button" disabled>定下身份 · 入山门</button>
+        <p class="fr-sub" id="first-run-hint">先选性别，才能入山门</p>
         <details class="fr-more">
-          <summary>细看</summary>
+          <summary>看这一步会做什么</summary>
           <div class="fr-more-body">
             <p>这一世：测出灵根，择一条路，活到能自己决定怎么死。</p>
             <p>先定下你是谁，再落第一笔。名字与来处写进这一世 · 选人这会儿沙漏停着，不折寿元 · 存档只留本机。</p>
@@ -4855,7 +4891,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     <div id="first-run-next" hidden role="dialog" aria-modal="true" aria-label="第一笔 · 已落">
       <div class="fr-card">
         <div class="fr-kicker">第 一 笔 · 已 落</div>
-        <p class="fr-goal">你从哪儿来，已经写进命簿了。</p>
+        <p class="fr-goal">第一笔已写下。</p>
         <p class="fr-sub">下一步只做一件事：去宗门广场，把手按在测灵石上。</p>
         <button class="fr-go" id="first-run-next-go" type="button">去广场 · 测灵根</button>
         <p class="fr-note">测出的灵根，决定你往后能走哪条路</p>

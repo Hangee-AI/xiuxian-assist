@@ -1,0 +1,1875 @@
+{
+ "baseline_probe": {
+  "map390": {
+   "overlays": {
+    "hud": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 156,
+     "top": 0,
+     "bottom": 156,
+     "left": 0,
+     "right": 390
+    },
+    "vitalcard": {
+     "x": 18,
+     "y": 158,
+     "w": 236,
+     "h": 83,
+     "top": 158,
+     "bottom": 241,
+     "left": 18,
+     "right": 254
+    },
+    "map-dock": {
+     "x": 8,
+     "y": 613,
+     "w": 374,
+     "h": 221,
+     "top": 613,
+     "bottom": 834,
+     "left": 8,
+     "right": 382
+    },
+    "life-goal": {
+     "x": 12,
+     "y": 502,
+     "w": 366,
+     "h": 103,
+     "top": 502,
+     "bottom": 605,
+     "left": 12,
+     "right": 378
+    },
+    "hour-guide": {
+     "x": 10,
+     "y": 444,
+     "w": 370,
+     "h": 65,
+     "top": 444,
+     "bottom": 509,
+     "left": 10,
+     "right": 380
+    }
+   },
+   "spots": [
+    {
+     "i": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "rect": {
+      "x": 7,
+      "y": 243,
+      "w": 181,
+      "h": 46,
+      "top": 243,
+      "bottom": 289,
+      "left": 7,
+      "right": 188
+     },
+     "spotRect": {
+      "x": 7,
+      "y": 243,
+      "w": 181,
+      "h": 46,
+      "top": 243,
+      "bottom": 289,
+      "left": 7,
+      "right": 188
+     },
+     "act": ""
+    },
+    {
+     "i": 2,
+     "label": "宗门广场 · 测灵根",
+     "rect": {
+      "x": 228,
+      "y": 243,
+      "w": 128,
+      "h": 46,
+      "top": 243,
+      "bottom": 289,
+      "left": 228,
+      "right": 357
+     },
+     "spotRect": {
+      "x": 228,
+      "y": 243,
+      "w": 128,
+      "h": 46,
+      "top": 243,
+      "bottom": 289,
+      "left": 228,
+      "right": 357
+     },
+     "act": ""
+    },
+    {
+     "i": 3,
+     "label": "藏经阁",
+     "rect": {
+      "x": 66,
+      "y": 306,
+      "w": 63,
+      "h": 46,
+      "top": 306,
+      "bottom": 352,
+      "left": 66,
+      "right": 129
+     },
+     "spotRect": {
+      "x": 66,
+      "y": 306,
+      "w": 63,
+      "h": 46,
+      "top": 306,
+      "bottom": 352,
+      "left": 66,
+      "right": 129
+     },
+     "act": ""
+    },
+    {
+     "i": 4,
+     "label": "炼丹房",
+     "rect": {
+      "x": 261,
+      "y": 306,
+      "w": 63,
+      "h": 46,
+      "top": 306,
+      "bottom": 352,
+      "left": 261,
+      "right": 324
+     },
+     "spotRect": {
+      "x": 261,
+      "y": 306,
+      "w": 63,
+      "h": 46,
+      "top": 306,
+      "bottom": 352,
+      "left": 261,
+      "right": 324
+     },
+     "act": ""
+    },
+    {
+     "i": 5,
+     "label": "剑冢",
+     "rect": {
+      "x": 73,
+      "y": 369,
+      "w": 49,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 73,
+      "right": 122
+     },
+     "spotRect": {
+      "x": 73,
+      "y": 369,
+      "w": 49,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 73,
+      "right": 122
+     },
+     "act": ""
+    },
+    {
+     "i": 6,
+     "label": "后山秘境",
+     "rect": {
+      "x": 255,
+      "y": 369,
+      "w": 76,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 255,
+      "right": 330
+     },
+     "spotRect": {
+      "x": 255,
+      "y": 369,
+      "w": 76,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 255,
+      "right": 330
+     },
+     "act": ""
+    },
+    {
+     "i": 7,
+     "label": "渡劫台",
+     "rect": {
+      "x": 66,
+      "y": 433,
+      "w": 63,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 66,
+      "right": 129
+     },
+     "spotRect": {
+      "x": 66,
+      "y": 433,
+      "w": 63,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 66,
+      "right": 129
+     },
+     "act": ""
+    },
+    {
+     "i": 8,
+     "label": "外围迷雾森林",
+     "rect": {
+      "x": 241,
+      "y": 433,
+      "w": 102,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 241,
+      "right": 344
+     },
+     "spotRect": {
+      "x": 241,
+      "y": 433,
+      "w": 102,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 241,
+      "right": 344
+     },
+     "act": ""
+    },
+    {
+     "i": 9,
+     "label": "洞府 · 你的地方",
+     "rect": {
+      "x": 40,
+      "y": 496,
+      "w": 115,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 40,
+      "right": 155
+     },
+     "spotRect": {
+      "x": 40,
+      "y": 496,
+      "w": 115,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 40,
+      "right": 155
+     },
+     "act": ""
+    },
+    {
+     "i": 10,
+     "label": "宗门百宝阁",
+     "rect": {
+      "x": 248,
+      "y": 496,
+      "w": 89,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 248,
+      "right": 337
+     },
+     "spotRect": {
+      "x": 248,
+      "y": 496,
+      "w": 89,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 248,
+      "right": 337
+     },
+     "act": ""
+    },
+    {
+     "i": 11,
+     "label": "符山 · 朱砂崖",
+     "rect": {
+      "x": 47,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 47,
+      "right": 148
+     },
+     "spotRect": {
+      "x": 47,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 47,
+      "right": 148
+     },
+     "act": ""
+    },
+    {
+     "i": 12,
+     "label": "阵眼 · 旧阵窟",
+     "rect": {
+      "x": 242,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 242,
+      "right": 343
+     },
+     "spotRect": {
+      "x": 242,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 242,
+      "right": 343
+     },
+     "act": ""
+    },
+    {
+     "i": 13,
+     "label": "御剑云游",
+     "rect": {
+      "x": 157,
+      "y": 369,
+      "w": 76,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 157,
+      "right": 233
+     },
+     "spotRect": {
+      "x": 157,
+      "y": 369,
+      "w": 76,
+      "h": 46,
+      "top": 369,
+      "bottom": 415,
+      "left": 157,
+      "right": 233
+     },
+     "act": ""
+    }
+   ],
+   "covered": [
+    {
+     "label": "渡劫台",
+     "coveredBy": [
+      "hour-guide"
+     ],
+     "rect": {
+      "x": 66,
+      "y": 433,
+      "w": 63,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 66,
+      "right": 129
+     }
+    },
+    {
+     "label": "外围迷雾森林",
+     "coveredBy": [
+      "hour-guide"
+     ],
+     "rect": {
+      "x": 241,
+      "y": 433,
+      "w": 102,
+      "h": 46,
+      "top": 433,
+      "bottom": 479,
+      "left": 241,
+      "right": 344
+     }
+    },
+    {
+     "label": "洞府 · 你的地方",
+     "coveredBy": [
+      "life-goal",
+      "hour-guide"
+     ],
+     "rect": {
+      "x": 40,
+      "y": 496,
+      "w": 115,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 40,
+      "right": 155
+     }
+    },
+    {
+     "label": "宗门百宝阁",
+     "coveredBy": [
+      "life-goal",
+      "hour-guide"
+     ],
+     "rect": {
+      "x": 248,
+      "y": 496,
+      "w": 89,
+      "h": 46,
+      "top": 496,
+      "bottom": 542,
+      "left": 248,
+      "right": 337
+     }
+    },
+    {
+     "label": "符山 · 朱砂崖",
+     "coveredBy": [
+      "life-goal"
+     ],
+     "rect": {
+      "x": 47,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 47,
+      "right": 148
+     }
+    },
+    {
+     "label": "阵眼 · 旧阵窟",
+     "coveredBy": [
+      "life-goal"
+     ],
+     "rect": {
+      "x": 242,
+      "y": 559,
+      "w": 102,
+      "h": 46,
+      "top": 559,
+      "bottom": 605,
+      "left": 242,
+      "right": 343
+     }
+    }
+   ],
+   "breakInfo": {
+    "hiddenAttr": true,
+    "display": "flex",
+    "vis": true,
+    "cls": "dock-act ready",
+    "x": 289,
+    "y": 735,
+    "w": 88,
+    "h": 44,
+    "onclick": "object",
+    "title": "破境 · 三选一冲关",
+    "text": "破境\n冲关"
+   },
+   "url": "http://127.0.0.1:33919/scenes.html?scene=map&nointro=1"
+  },
+  "map390_errors": [],
+  "map1920_break_before": {
+   "hiddenAttr": true,
+   "display": "flex",
+   "vis": true,
+   "cls": "dock-act ready",
+   "x": 1203,
+   "y": 1021,
+   "w": 72,
+   "h": 44,
+   "onclick": "object",
+   "title": "破境 · 三选一冲关",
+   "text": "破境\n冲关"
+  },
+  "map1920_break_after_click": {
+   "panelOpen": false,
+   "panelTitle": "",
+   "panelText": "",
+   "toast": "云雾散开一线，宗门尽收眼底——这是你往后要走过许多遍的地方。",
+   "toastShow": false
+  },
+  "break_errors": [],
+  "identity_text": "第一世 · 启航 灵墟 测灵根，择一条路。 少年 少女 名字 启航·落第一笔 细看",
+  "identity_html": "<div id=\"first-run\" role=\"dialog\" aria-modal=\"true\" aria-label=\"第一世 · 启航\" class=\"on\">\n      <div class=\"fr-card\">\n        <div class=\"fr-kicker\">第一世 · 启航</div>\n        <h2 class=\"fr-title\">灵墟</h2>\n        <p class=\"fr-goal\">测灵根，择一条路。</p>\n        <div class=\"fr-who\" id=\"fr-who\">\n          <button type=\"button\" data-fr-gender=\"男\">少年</button>\n          <button type=\"button\" data-fr-gender=\"女\">少女</button>\n        </div>\n        <label class=\"fr-name\" for=\"fr-name\">名字\n          <span class=\"fr-name-box\"><input id=\"fr-name\" type=\"text\" maxlength=\"6\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"留空则无名\"></span>\n        </label>\n        <button class=\"fr-go\" id=\"first-run-go\" type=\"button\" disabled=\"\">启航·落第一笔</button>\n        <details class=\"fr-more\">\n          <summary>细看</summary>\n          <div class=\"fr-more-body\">\n            <p>这一世：测出灵根，择一条路，活到能自己决定怎么死。</p>\n            <p>先定下你是谁，再落第一笔。名字与来处写进这一世 · 选人这会儿沙漏停着，不折寿元 · 存档只留本机。</p>\n          </div>\n        </details>\n      </div>\n    </div>",
+  "firstcard_text": "出身 · 进门 十六岁 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 沙漏在底栏一格一年：读卡时它停着，选完才走。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户 3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香 4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿",
+  "firstcard_opts": [
+   {
+    "cls": "btn gold lx-opt",
+    "text": "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿"
+   }
+  ],
+  "title_texts": {
+   "secondary": [
+    "云游",
+    "后山秘境",
+    "命簿",
+    "分享卡",
+    "存档",
+    "设置",
+    "说明",
+    "制作名单"
+   ],
+   "hintHidden": false,
+   "hint": "云游 · 御剑已接入主游戏 · 点此御剑入山 ×"
+  },
+  "shijing_texts": {
+   "title": "灵墟 · 后山秘境",
+   "brand": "后山秘境",
+   "exploreBtn": "寻 入山寻物 入山 0 · 信物 0",
+   "stName": "后山 · 山坳",
+   "stEpi": "三界门径并立在山坳里，风从三道门里各走各的。",
+   "exTitle": "入山寻物"
+  },
+  "yujian_texts": {
+   "title": "灵墟 · 云游",
+   "brand": "云游",
+   "rotateTitle": "请横屏游玩 · 云游",
+   "ldKicker": "云游 · 御剑"
+  }
+ },
+ "after_probe": {
+  "map390": {
+   "overlays": {
+    "hud": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 156,
+     "top": 0,
+     "bottom": 156,
+     "left": 0,
+     "right": 390
+    },
+    "vitalcard": {
+     "x": 18,
+     "y": 158,
+     "w": 236,
+     "h": 83,
+     "top": 158,
+     "bottom": 241,
+     "left": 18,
+     "right": 254
+    },
+    "map-dock": {
+     "x": 8,
+     "y": 613,
+     "w": 374,
+     "h": 221,
+     "top": 613,
+     "bottom": 834,
+     "left": 8,
+     "right": 382
+    },
+    "life-goal": {
+     "x": 12,
+     "y": 561,
+     "w": 366,
+     "h": 44,
+     "top": 561,
+     "bottom": 605,
+     "left": 12,
+     "right": 378
+    },
+    "hour-guide": {
+     "x": 10,
+     "y": 498,
+     "w": 370,
+     "h": 55,
+     "top": 498,
+     "bottom": 553,
+     "left": 10,
+     "right": 380
+    }
+   },
+   "spots": [
+    {
+     "i": 1,
+     "label": "山门 · 出宗门（你在这里）",
+     "rect": {
+      "x": 14,
+      "y": 243,
+      "w": 167,
+      "h": 40,
+      "top": 243,
+      "bottom": 283,
+      "left": 14,
+      "right": 181
+     },
+     "spotRect": {
+      "x": 14,
+      "y": 243,
+      "w": 167,
+      "h": 40,
+      "top": 243,
+      "bottom": 283,
+      "left": 14,
+      "right": 181
+     },
+     "act": ""
+    },
+    {
+     "i": 2,
+     "label": "宗门广场 · 测灵根",
+     "rect": {
+      "x": 234,
+      "y": 243,
+      "w": 117,
+      "h": 40,
+      "top": 243,
+      "bottom": 283,
+      "left": 234,
+      "right": 351
+     },
+     "spotRect": {
+      "x": 234,
+      "y": 243,
+      "w": 117,
+      "h": 40,
+      "top": 243,
+      "bottom": 283,
+      "left": 234,
+      "right": 351
+     },
+     "act": ""
+    },
+    {
+     "i": 3,
+     "label": "藏经阁",
+     "rect": {
+      "x": 70,
+      "y": 286,
+      "w": 56,
+      "h": 40,
+      "top": 286,
+      "bottom": 326,
+      "left": 70,
+      "right": 125
+     },
+     "spotRect": {
+      "x": 70,
+      "y": 286,
+      "w": 56,
+      "h": 40,
+      "top": 286,
+      "bottom": 326,
+      "left": 70,
+      "right": 125
+     },
+     "act": ""
+    },
+    {
+     "i": 4,
+     "label": "炼丹房",
+     "rect": {
+      "x": 265,
+      "y": 286,
+      "w": 56,
+      "h": 40,
+      "top": 286,
+      "bottom": 326,
+      "left": 265,
+      "right": 320
+     },
+     "spotRect": {
+      "x": 265,
+      "y": 286,
+      "w": 56,
+      "h": 40,
+      "top": 286,
+      "bottom": 326,
+      "left": 265,
+      "right": 320
+     },
+     "act": ""
+    },
+    {
+     "i": 5,
+     "label": "剑冢",
+     "rect": {
+      "x": 76,
+      "y": 328,
+      "w": 43,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 76,
+      "right": 119
+     },
+     "spotRect": {
+      "x": 76,
+      "y": 328,
+      "w": 44,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 76,
+      "right": 120
+     },
+     "act": ""
+    },
+    {
+     "i": 6,
+     "label": "后山秘境",
+     "rect": {
+      "x": 258,
+      "y": 328,
+      "w": 68,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 258,
+      "right": 327
+     },
+     "spotRect": {
+      "x": 258,
+      "y": 328,
+      "w": 68,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 258,
+      "right": 327
+     },
+     "act": ""
+    },
+    {
+     "i": 7,
+     "label": "渡劫台",
+     "rect": {
+      "x": 70,
+      "y": 370,
+      "w": 56,
+      "h": 40,
+      "top": 370,
+      "bottom": 410,
+      "left": 70,
+      "right": 125
+     },
+     "spotRect": {
+      "x": 70,
+      "y": 370,
+      "w": 56,
+      "h": 40,
+      "top": 370,
+      "bottom": 410,
+      "left": 70,
+      "right": 125
+     },
+     "act": ""
+    },
+    {
+     "i": 8,
+     "label": "外围迷雾森林",
+     "rect": {
+      "x": 246,
+      "y": 370,
+      "w": 93,
+      "h": 40,
+      "top": 370,
+      "bottom": 410,
+      "left": 246,
+      "right": 339
+     },
+     "spotRect": {
+      "x": 246,
+      "y": 370,
+      "w": 93,
+      "h": 40,
+      "top": 370,
+      "bottom": 410,
+      "left": 246,
+      "right": 339
+     },
+     "act": ""
+    },
+    {
+     "i": 9,
+     "label": "洞府 · 你的地方",
+     "rect": {
+      "x": 45,
+      "y": 412,
+      "w": 105,
+      "h": 40,
+      "top": 412,
+      "bottom": 452,
+      "left": 45,
+      "right": 150
+     },
+     "spotRect": {
+      "x": 45,
+      "y": 412,
+      "w": 105,
+      "h": 40,
+      "top": 412,
+      "bottom": 452,
+      "left": 45,
+      "right": 150
+     },
+     "act": ""
+    },
+    {
+     "i": 10,
+     "label": "宗门百宝阁",
+     "rect": {
+      "x": 252,
+      "y": 412,
+      "w": 81,
+      "h": 40,
+      "top": 412,
+      "bottom": 452,
+      "left": 252,
+      "right": 333
+     },
+     "spotRect": {
+      "x": 252,
+      "y": 412,
+      "w": 81,
+      "h": 40,
+      "top": 412,
+      "bottom": 452,
+      "left": 252,
+      "right": 333
+     },
+     "act": ""
+    },
+    {
+     "i": 11,
+     "label": "符山 · 朱砂崖",
+     "rect": {
+      "x": 51,
+      "y": 454,
+      "w": 92,
+      "h": 40,
+      "top": 454,
+      "bottom": 494,
+      "left": 51,
+      "right": 144
+     },
+     "spotRect": {
+      "x": 51,
+      "y": 454,
+      "w": 92,
+      "h": 40,
+      "top": 454,
+      "bottom": 494,
+      "left": 51,
+      "right": 144
+     },
+     "act": ""
+    },
+    {
+     "i": 12,
+     "label": "阵眼 · 旧阵窟",
+     "rect": {
+      "x": 246,
+      "y": 454,
+      "w": 92,
+      "h": 40,
+      "top": 454,
+      "bottom": 494,
+      "left": 246,
+      "right": 339
+     },
+     "spotRect": {
+      "x": 246,
+      "y": 454,
+      "w": 92,
+      "h": 40,
+      "top": 454,
+      "bottom": 494,
+      "left": 246,
+      "right": 339
+     },
+     "act": ""
+    },
+    {
+     "i": 13,
+     "label": "御剑云游",
+     "rect": {
+      "x": 161,
+      "y": 328,
+      "w": 68,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 161,
+      "right": 229
+     },
+     "spotRect": {
+      "x": 161,
+      "y": 328,
+      "w": 68,
+      "h": 40,
+      "top": 328,
+      "bottom": 368,
+      "left": 161,
+      "right": 229
+     },
+     "act": ""
+    }
+   ],
+   "covered": [],
+   "breakInfo": {
+    "hiddenAttr": false,
+    "display": "flex",
+    "vis": true,
+    "cls": "dock-act",
+    "x": 289,
+    "y": 735,
+    "w": 88,
+    "h": 44,
+    "onclick": "function",
+    "title": "破境 · 根基还差得远。道行不到 80，筑基这一关闭不开。",
+    "text": "破境\n冲关"
+   },
+   "url": "http://127.0.0.1:56221/scenes.html?scene=map&nointro=1"
+  },
+  "map390_errors": [],
+  "map1920_break_before": {
+   "hiddenAttr": false,
+   "display": "flex",
+   "vis": true,
+   "cls": "dock-act",
+   "x": 1203,
+   "y": 1021,
+   "w": 72,
+   "h": 44,
+   "onclick": "function",
+   "title": "破境 · 根基还差得远。道行不到 80，筑基这一关闭不开。",
+   "text": "破境\n冲关"
+  },
+  "map1920_break_after_click": {
+   "panelOpen": true,
+   "panelTitle": "破境 · 练气 → 筑基",
+   "panelText": "破境 · 练气 → 筑基 修为顶到了这一境的边。先选怎么破，闭关 15 年，外面照样在走。 修行路线：还没择路。十八岁以后，路上会有人问你往哪边用力。 眼下 练气 寿元 80 · 剩 64 年 下一境 筑基 寿元延至 200 · 进中层 这一关 15 年 闭关按修行实年算，不叠光阴 心魔 0 还没有，强行失败会添 破入筑基后光阴按 2 倍流逝；到境小劫约 14% 时只长一半寿元。 根基未足：筑基这",
+   "toast": "云雾散开一线，宗门尽收眼底——这是你往后要走过许多遍的地方。",
+   "toastShow": false
+  },
+  "break_errors": [],
+  "identity_text": "第一世 · 启航 灵墟 先定下你是谁，再入山门。 少年 少女 名字 定下身份 · 入山门 先选性别，才能入山门 看这一步会做什么",
+  "identity_html": "<div id=\"first-run\" role=\"dialog\" aria-modal=\"true\" aria-label=\"第一世 · 启航\" class=\"on\">\n      <div class=\"fr-card\">\n        <div class=\"fr-kicker\">第一世 · 启航</div>\n        <h2 class=\"fr-title\">灵墟</h2>\n        <p class=\"fr-goal\">先定下你是谁，再入山门。</p>\n        <div class=\"fr-who\" id=\"fr-who\">\n          <button type=\"button\" data-fr-gender=\"男\">少年</button>\n          <button type=\"button\" data-fr-gender=\"女\">少女</button>\n        </div>\n        <label class=\"fr-name\" for=\"fr-name\">名字\n          <span class=\"fr-name-box\"><input id=\"fr-name\" type=\"text\" maxlength=\"6\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"留空则无名\"></span>\n        </label>\n        <button class=\"fr-go\" id=\"first-run-go\" type=\"button\" disabled=\"\">定下身份 · 入山门</button>\n        <p class=\"fr-sub\" id=\"first-run-hint\">先选性别，才能入山门</p>\n        <details class=\"fr-more\">\n          <summary>看这一步会做什么</summary>\n          <div class=\"fr-more-body\">\n            <p>这一世：测出灵根，择一条路，活到能自己决定怎么死。</p>\n            <p>先定下你是谁，再落第一笔。名字与来处写进这一世 · 选人这会儿沙漏停着，不折寿元 · 存档只留本机。</p>\n          </div>\n        </details>\n      </div>\n    </div>",
+  "firstcard_text": "出身 · 进门 十六岁 你从哪儿来 执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」 他没有催你。窗外有人在扫昨天的落叶。 每过一年，寿元减 1；读这张卡时不扣时间，选完才走。 1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家 2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户 3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香 4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿",
+  "firstcard_opts": [
+   {
+    "cls": "btn gold lx-opt",
+    "text": "1 山里人家 · 种地出身 寿元 +4 年 · 药 ×2 · 落籍山里人家"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "2 镇上商户 · 铺子出身 寿元 −2 年 · 灵石 +30 · 符 ×1 · 落籍镇上商户"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "3 没落的书香 · 读书出身 寿元 −2 年 · 灵石 +6 · 悟 +3 · 闭关 +5% · 落籍没落的书香"
+   },
+   {
+    "cls": "btn ghost lx-opt",
+    "text": "4 无姓孤儿 · 被捡回来的 寿元 −3 年 · 剑意 +4 · 落籍无姓孤儿"
+   }
+  ],
+  "title_texts": {
+   "secondary": [
+    "御剑云游",
+    "后山秘境",
+    "命簿",
+    "分享卡",
+    "存档",
+    "设置",
+    "说明",
+    "制作名单"
+   ],
+   "hintHidden": false,
+   "hint": "御剑云游已接入主游戏 ×"
+  },
+  "shijing_texts": {
+   "title": "灵墟 · 后山秘境",
+   "brand": "后山秘境",
+   "exploreBtn": "寻 开始寻物 入山 0 · 信物 0",
+   "stName": "后山秘境 · 山坳",
+   "stEpi": "三界门径，都在后山秘境这一道山坳里。",
+   "exTitle": "开始寻物"
+  },
+  "yujian_texts": {
+   "title": "灵墟 · 御剑云游",
+   "brand": "御剑云游",
+   "rotateTitle": "请横屏游玩 · 御剑云游",
+   "ldKicker": "御剑云游"
+  }
+ },
+ "map390_verify": {
+  "modes": {
+   "next": {
+    "overlays": {
+     "hud": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 156,
+      "top": 0,
+      "bottom": 156,
+      "left": 0,
+      "right": 390
+     },
+     "vitalcard": {
+      "x": 18,
+      "y": 158,
+      "w": 236,
+      "h": 83,
+      "top": 158,
+      "bottom": 241,
+      "left": 18,
+      "right": 254
+     },
+     "map-dock": {
+      "x": 8,
+      "y": 613,
+      "w": 374,
+      "h": 221,
+      "top": 613,
+      "bottom": 834,
+      "left": 8,
+      "right": 382
+     },
+     "life-goal": {
+      "x": 12,
+      "y": 561,
+      "w": 366,
+      "h": 44,
+      "top": 561,
+      "bottom": 605,
+      "left": 12,
+      "right": 378
+     },
+     "hour-guide": {
+      "x": 10,
+      "y": 498,
+      "w": 370,
+      "h": 55,
+      "top": 498,
+      "bottom": 553,
+      "left": 10,
+      "right": 380
+     }
+    },
+    "covered": [],
+    "guideGoalOverlap": false,
+    "spotCount": 13,
+    "spotRects": [
+     {
+      "i": 1,
+      "label": "山门 · 出宗门（你在这里）",
+      "rect": {
+       "x": 14,
+       "y": 243,
+       "w": 167,
+       "h": 40,
+       "top": 243,
+       "bottom": 283,
+       "left": 14,
+       "right": 181
+      }
+     },
+     {
+      "i": 2,
+      "label": "宗门广场 · 测灵根",
+      "rect": {
+       "x": 234,
+       "y": 243,
+       "w": 117,
+       "h": 40,
+       "top": 243,
+       "bottom": 283,
+       "left": 234,
+       "right": 351
+      }
+     },
+     {
+      "i": 3,
+      "label": "藏经阁",
+      "rect": {
+       "x": 70,
+       "y": 286,
+       "w": 56,
+       "h": 40,
+       "top": 286,
+       "bottom": 326,
+       "left": 70,
+       "right": 125
+      }
+     },
+     {
+      "i": 4,
+      "label": "炼丹房",
+      "rect": {
+       "x": 265,
+       "y": 286,
+       "w": 56,
+       "h": 40,
+       "top": 286,
+       "bottom": 326,
+       "left": 265,
+       "right": 320
+      }
+     },
+     {
+      "i": 5,
+      "label": "剑冢",
+      "rect": {
+       "x": 76,
+       "y": 328,
+       "w": 43,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 76,
+       "right": 119
+      }
+     },
+     {
+      "i": 6,
+      "label": "后山秘境",
+      "rect": {
+       "x": 258,
+       "y": 328,
+       "w": 68,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 258,
+       "right": 327
+      }
+     },
+     {
+      "i": 7,
+      "label": "渡劫台",
+      "rect": {
+       "x": 70,
+       "y": 370,
+       "w": 56,
+       "h": 40,
+       "top": 370,
+       "bottom": 410,
+       "left": 70,
+       "right": 125
+      }
+     },
+     {
+      "i": 8,
+      "label": "外围迷雾森林",
+      "rect": {
+       "x": 246,
+       "y": 370,
+       "w": 93,
+       "h": 40,
+       "top": 370,
+       "bottom": 410,
+       "left": 246,
+       "right": 339
+      }
+     },
+     {
+      "i": 9,
+      "label": "洞府 · 你的地方",
+      "rect": {
+       "x": 45,
+       "y": 412,
+       "w": 105,
+       "h": 40,
+       "top": 412,
+       "bottom": 452,
+       "left": 45,
+       "right": 150
+      }
+     },
+     {
+      "i": 10,
+      "label": "宗门百宝阁",
+      "rect": {
+       "x": 252,
+       "y": 412,
+       "w": 81,
+       "h": 40,
+       "top": 412,
+       "bottom": 452,
+       "left": 252,
+       "right": 333
+      }
+     },
+     {
+      "i": 11,
+      "label": "符山 · 朱砂崖",
+      "rect": {
+       "x": 51,
+       "y": 454,
+       "w": 92,
+       "h": 40,
+       "top": 454,
+       "bottom": 494,
+       "left": 51,
+       "right": 144
+      }
+     },
+     {
+      "i": 12,
+      "label": "阵眼 · 旧阵窟",
+      "rect": {
+       "x": 246,
+       "y": 454,
+       "w": 92,
+       "h": 40,
+       "top": 454,
+       "bottom": 494,
+       "left": 246,
+       "right": 339
+      }
+     },
+     {
+      "i": 13,
+      "label": "御剑云游",
+      "rect": {
+       "x": 161,
+       "y": 328,
+       "w": 68,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 161,
+       "right": 229
+      }
+     }
+    ]
+   },
+   "intro": {
+    "overlays": {
+     "hud": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 156,
+      "top": 0,
+      "bottom": 156,
+      "left": 0,
+      "right": 390
+     },
+     "vitalcard": {
+      "x": 18,
+      "y": 158,
+      "w": 236,
+      "h": 83,
+      "top": 158,
+      "bottom": 241,
+      "left": 18,
+      "right": 254
+     },
+     "map-dock": {
+      "x": 8,
+      "y": 613,
+      "w": 374,
+      "h": 221,
+      "top": 613,
+      "bottom": 834,
+      "left": 8,
+      "right": 382
+     },
+     "life-goal": {
+      "x": 12,
+      "y": 561,
+      "w": 366,
+      "h": 44,
+      "top": 561,
+      "bottom": 605,
+      "left": 12,
+      "right": 378
+     },
+     "hour-guide": {
+      "x": 10,
+      "y": 496,
+      "w": 370,
+      "h": 57,
+      "top": 496,
+      "bottom": 553,
+      "left": 10,
+      "right": 380
+     }
+    },
+    "covered": [],
+    "guideGoalOverlap": false,
+    "spotCount": 13,
+    "spotRects": [
+     {
+      "i": 1,
+      "label": "山门 · 出宗门（你在这里）",
+      "rect": {
+       "x": 14,
+       "y": 243,
+       "w": 167,
+       "h": 40,
+       "top": 243,
+       "bottom": 283,
+       "left": 14,
+       "right": 181
+      }
+     },
+     {
+      "i": 2,
+      "label": "宗门广场 · 测灵根",
+      "rect": {
+       "x": 234,
+       "y": 243,
+       "w": 117,
+       "h": 40,
+       "top": 243,
+       "bottom": 283,
+       "left": 234,
+       "right": 351
+      }
+     },
+     {
+      "i": 3,
+      "label": "藏经阁",
+      "rect": {
+       "x": 70,
+       "y": 286,
+       "w": 56,
+       "h": 40,
+       "top": 286,
+       "bottom": 326,
+       "left": 70,
+       "right": 125
+      }
+     },
+     {
+      "i": 4,
+      "label": "炼丹房",
+      "rect": {
+       "x": 265,
+       "y": 286,
+       "w": 56,
+       "h": 40,
+       "top": 286,
+       "bottom": 326,
+       "left": 265,
+       "right": 320
+      }
+     },
+     {
+      "i": 5,
+      "label": "剑冢",
+      "rect": {
+       "x": 76,
+       "y": 328,
+       "w": 43,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 76,
+       "right": 119
+      }
+     },
+     {
+      "i": 6,
+      "label": "后山秘境",
+      "rect": {
+       "x": 258,
+       "y": 328,
+       "w": 68,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 258,
+       "right": 327
+      }
+     },
+     {
+      "i": 7,
+      "label": "渡劫台",
+      "rect": {
+       "x": 70,
+       "y": 370,
+       "w": 56,
+       "h": 40,
+       "top": 370,
+       "bottom": 410,
+       "left": 70,
+       "right": 125
+      }
+     },
+     {
+      "i": 8,
+      "label": "外围迷雾森林",
+      "rect": {
+       "x": 246,
+       "y": 370,
+       "w": 93,
+       "h": 40,
+       "top": 370,
+       "bottom": 410,
+       "left": 246,
+       "right": 339
+      }
+     },
+     {
+      "i": 9,
+      "label": "洞府 · 你的地方",
+      "rect": {
+       "x": 45,
+       "y": 412,
+       "w": 105,
+       "h": 40,
+       "top": 412,
+       "bottom": 452,
+       "left": 45,
+       "right": 150
+      }
+     },
+     {
+      "i": 10,
+      "label": "宗门百宝阁",
+      "rect": {
+       "x": 252,
+       "y": 412,
+       "w": 81,
+       "h": 40,
+       "top": 412,
+       "bottom": 452,
+       "left": 252,
+       "right": 333
+      }
+     },
+     {
+      "i": 11,
+      "label": "符山 · 朱砂崖",
+      "rect": {
+       "x": 51,
+       "y": 454,
+       "w": 92,
+       "h": 40,
+       "top": 454,
+       "bottom": 494,
+       "left": 51,
+       "right": 144
+      }
+     },
+     {
+      "i": 12,
+      "label": "阵眼 · 旧阵窟",
+      "rect": {
+       "x": 246,
+       "y": 454,
+       "w": 92,
+       "h": 40,
+       "top": 454,
+       "bottom": 494,
+       "left": 246,
+       "right": 339
+      }
+     },
+     {
+      "i": 13,
+      "label": "御剑云游",
+      "rect": {
+       "x": 161,
+       "y": 328,
+       "w": 68,
+       "h": 40,
+       "top": 328,
+       "bottom": 368,
+       "left": 161,
+       "right": 229
+      }
+     }
+    ]
+   }
+  },
+  "clicks": [
+   {
+    "i": 1,
+    "label": "山门 · 出宗门（你在这里）",
+    "center": [
+     97.5,
+     263.3
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "山门 · 出宗门（你在这里）"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=gate&nointro=1",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 2,
+    "label": "宗门广场 · 测灵根",
+    "center": [
+     292.5,
+     263.3
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "宗门广场 · 测灵根"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=plaza",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 3,
+    "label": "藏经阁",
+    "center": [
+     97.5,
+     305.5
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "藏经阁"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=library",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 4,
+    "label": "炼丹房",
+    "center": [
+     292.5,
+     305.5
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "炼丹房"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=alchemy",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 5,
+    "label": "剑冢",
+    "center": [
+     97.5,
+     347.7
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "剑冢"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=sword",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 6,
+    "label": "后山秘境",
+    "center": [
+     292.5,
+     347.7
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "后山秘境"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=realm",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 7,
+    "label": "渡劫台",
+    "center": [
+     97.5,
+     389.9
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "渡劫台"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=tribulation",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 8,
+    "label": "外围迷雾森林",
+    "center": [
+     292.5,
+     389.9
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "外围迷雾森林"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=forest",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 9,
+    "label": "洞府 · 你的地方",
+    "center": [
+     97.5,
+     432.1
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "洞府 · 你的地方"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=cave",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 10,
+    "label": "宗门百宝阁",
+    "center": [
+     292.5,
+     432.1
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "宗门百宝阁"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=shop",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 11,
+    "label": "符山 · 朱砂崖",
+    "center": [
+     97.5,
+     474.3
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "符山 · 朱砂崖"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=fu",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 12,
+    "label": "阵眼 · 旧阵窟",
+    "center": [
+     292.5,
+     474.3
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "阵眼 · 旧阵窟"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/panorama.html?pano=zhen",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   },
+   {
+    "i": 13,
+    "label": "御剑云游",
+    "center": [
+     195.0,
+     347.7
+    ],
+    "hit": {
+     "tag": "SPAN",
+     "cls": "lab",
+     "spotLabel": "御剑云游"
+    },
+    "hitSelf": true,
+    "beforeUrl": "/scenes.html?scene=map&nointro=1",
+    "after": {
+     "url": "/yujian.html?from=scenes",
+     "panelOpen": false,
+     "panelTitle": "",
+     "toast": ""
+    },
+    "errors": []
+   }
+  ]
+ },
+ "p0_verify": {
+  "p0_1920_0dao": {
+   "info": {
+    "cls": "dock-act",
+    "title": "破境 · 根基还差得远。道行不到 80，筑基这一关闭不开。",
+    "hidden": false,
+    "display": "flex",
+    "vis": true,
+    "x": 1239,
+    "y": 1043,
+    "onclick": "function",
+    "text": "破境 冲关"
+   },
+   "after": {
+    "panelOpen": true,
+    "title": "破境 · 练气 → 筑基",
+    "text": "破境 · 练气 → 筑基 修为顶到了这一境的边。先选怎么破，闭关 15 年，外面照样在走。 修行路线：还没择路。十八岁以后，路上会有人问你往哪边用力。 眼下 练气 寿元 80 · 剩 64 年 下一境 筑基 寿元延至 200 · 进中层 这一关 15 年 闭关按修行实年算，不叠光阴 心魔 0 还没有，强行失败会添 破入筑基后光阴按 2 倍流逝；到境小劫约 14% 时只长一半寿元。 根基未足：筑基这一境要道行 80，你现在 0。悟性 ×4、丹/符/玉/剑/信物都能折算进去。 收起（Esc）",
+    "hasGateReason": true,
+    "optionCount": 0
+   }
+  },
+  "p0_390_0dao": {
+   "info": {
+    "cls": "dock-act",
+    "title": "破境 · 根基还差得远。道行不到 80，筑基这一关闭不开。",
+    "hidden": false,
+    "display": "flex",
+    "vis": true,
+    "x": 333,
+    "y": 807,
+    "onclick": "function",
+    "text": "破境 冲关"
+   },
+   "after": {
+    "panelOpen": true,
+    "title": "破境 · 练气 → 筑基",
+    "text": "破境 · 练气 → 筑基 修为顶到了这一境的边。先选怎么破，闭关 15 年，外面照样在走。 眼下 练气 寿元 80 · 剩 64 年 下一境 筑基 寿元延至 200 · 进中层 这一关 15 年 闭关按修行实年算，不叠光阴 心魔 0 还没有，强行失败会添 破入筑基后光阴按 2 倍流逝；到境小劫约 14% 时只长一半寿元。 根基未足：筑基这一境要道行 80，你现在 0。悟性 ×4、丹/符/玉/剑/信物都能折算进去。 收起（Esc）",
+    "hasGateReason": true,
+    "optionCount": 0
+   }
+  },
+  "p0_1920_80dao": {
+   "info": {
+    "cls": "dock-act ready",
+    "title": "破境 · 三选一冲关",
+    "hidden": false,
+    "display": "flex",
+    "vis": true,
+    "x": 1239,
+    "y": 1043,
+    "onclick": "function",
+    "text": "破境 冲关"
+   },
+   "after": {
+    "panelOpen": true,
+    "title": "",
+    "text": "心魔三问 · 破境前 袋子 · 第 16 年 到第 16 年，你袋里有 0 枚灵石、0 颗丹。 认这笔数。 心魔 −1 · 折 1 年 不去算它。 不折寿 · 心魔 +1 把旧账记下来。 业 −1 · 折 1 年 先不理它（跳过） 心魔 0 点 · 每点压破境成算 5%。答对只减 1 点，答错添心魔或折损。",
+    "hasGateReason": false,
+    "optionCount": 0
+   }
+  }
+ }
+}

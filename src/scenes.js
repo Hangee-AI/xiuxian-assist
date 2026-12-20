@@ -240,7 +240,7 @@ const SCENES = {
     spots: [
       { x: 50, y: 58, label: '推门而入', act: 'realm' },
       /* 后山三界门径是另一套 3D 试炼，别让人先绕进秘境面板才找得到入口。 */
-      { x: 74, y: 30, label: '后山 · 三界门径', act: 'backhill' },
+      { x: 74, y: 30, label: '后山秘境 · 三界门径', act: 'backhill' },
       { x: 24, y: 29, label: '门 · 半开着', act: 'look', id: 'realm_door', text: '门半开着，门内没有光，却看得见东西。你伸手试了试风——风是往里吹的。' },
       { x: 77, y: 76, label: '石阶 · 没有落灰', act: 'look', id: 'realm_step', text: '石阶很旧，却一点灰也没有。像每天都有人走，可你没看见人。' },
     ],
@@ -1138,8 +1138,12 @@ function positionHourGuide() {
       let base = dockTop;
       const goal = document.getElementById('life-goal');
       if (goal && !goal.hidden) {
-        const gr = goal.getBoundingClientRect();
-        if (gr.top > vh * 0.45 && gr.top < dockTop) base = gr.top;
+        // 目标条底边固定在底栏上方 8px（见 updateLifeGoalBar）；按同一公式取顶边，
+        // 避免首次布局尚未落定时量到旧的 CSS bottom。
+        const gh = goal.getBoundingClientRect().height || goal.offsetHeight || 0;
+        const goalBottom = vh - Math.max(120, Math.round(vh - dockTop + 8));
+        const goalTop = goalBottom - gh;
+        if (goalTop > vh * 0.45 && goalTop < dockTop) base = goalTop;
       }
       bottom = Math.max(10, Math.round(vh - base + 8));
     }
@@ -1715,6 +1719,7 @@ function updateLifeGoalBar() {
     if (leftEl) leftEl.textContent = '五幕目标都了了。';
     if (rewardEl) rewardEl.textContent = '这一世已无挂账的目标';
     if (fillEl) fillEl.style.width = '100%';
+    positionHourGuide();
     return;
   }
   const it = info.current;
@@ -1725,6 +1730,7 @@ function updateLifeGoalBar() {
   if (leftEl) leftEl.textContent = it.remaining;
   if (rewardEl) rewardEl.textContent = `达成：${it.reward}`;
   if (fillEl) fillEl.style.width = `${it.pct}%`;
+  positionHourGuide();
 }
 
 let actCardCur = null;
@@ -1905,6 +1911,7 @@ function syncHud() {
   updateLifeGoalBar();
   maybeShowActCard();
   syncHourGuide();
+  requestAnimationFrame(positionHourGuide);
   scheduleWayDue();
 }
 
@@ -1957,9 +1964,14 @@ function updateDock() {
   const brk = document.getElementById('dock-break');
   if (brk) {
     const cap = life.daoCap(state);
-    const ready = cap !== Infinity && life.daoOf(state) >= cap - 1;
-    brk.hidden = !ready;
-    brk.onclick = ready ? () => openPanel('breakthrough') : null;
+    const gate = life.breakGate ? life.breakGate(state) : null;
+    const ready = gate ? gate.ok : (cap !== Infinity && life.daoOf(state) >= cap - 1);
+    brk.hidden = false;
+    brk.classList.toggle('ready', ready);
+    brk.title = ready
+      ? '破境 · 三选一冲关'
+      : `破境 · ${gate && gate.line ? gate.line : `道行 ${life.daoOf(state)}/${cap}`}`;
+    brk.onclick = () => openPanel('breakthrough');
   }
   if (nl) nl.textContent = nx.label;
   if (ns) ns.textContent = nx.sub || '';
@@ -3436,6 +3448,13 @@ addEventListener('resize', () => {
   clearTimeout(clampTimer);
   clampTimer = setTimeout(clampSpotLabels, 120);
 });
+if (typeof ResizeObserver === 'function') {
+  const ro = new ResizeObserver(() => positionHourGuide());
+  for (const id of ['life-goal', 'map-dock', 'hour-guide']) {
+    const el = document.getElementById(id);
+    if (el) ro.observe(el);
+  }
+}
 
 /* quiet：只是给 ?panel= 铺一层背景（人是从全景页点案前过来的），
    不算「又去了一次」，别白送心事进度、别重复记机缘、也别弹一遍场景闲笔。 */
@@ -3535,8 +3554,14 @@ function renderScene(id, quiet = false) {
     stage.classList.remove('fading');
     syncHud();
     // 牌子宽度要等字体和布局都落定；先排一帧，再跟着字体加载补一次
-    requestAnimationFrame(clampSpotLabels);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(clampSpotLabels).catch(() => {});
+    requestAnimationFrame(() => {
+      clampSpotLabels();
+      updateLifeGoalBar();
+      syncHourGuide();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { clampSpotLabels(); updateLifeGoalBar(); syncHourGuide(); }).catch(() => {});
+    }
     // 第一眼那三秒里，人物栏和旁白都先让开：画面上只留那一句引子
     if (!quiet && !document.body.classList.contains('opening') && !document.body.classList.contains('first-run')) {
       showMindCall(id);
@@ -6293,8 +6318,8 @@ function panelRealm() {
     </div>
     <div class="realm-links">
       <button class="realm-link risk-link" id="realm-check">秘境探路 · ${realmRiskLine}（耗 1 年）</button>
-      <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
-      <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻（带回奖励）</button>
+      <button class="realm-link" id="realm-shijing">后山秘境 · 寻物试炼</button>
+      <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
       <button class="realm-link" id="realm-duel">后山寻物 · 守灵试炼（斗法）</button>
@@ -6467,7 +6492,7 @@ function showYujianReturn(info) {
   const el = document.getElementById('yujian-return');
   const escHtml = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   if (!el) {
-    if (info.labels.length) toast(`云游归来 · 见闻 ${info.labels.join('、')} · 已入游历账`);
+    if (info.labels.length) toast(`御剑云游归来 · 见闻 ${info.labels.join('、')} · 已入游历账`);
     return;
   }
   const body = document.getElementById('yr-body');
@@ -8946,7 +8971,7 @@ function showEventCard(card, done, onCancel) {
       : ''}
     ${fateOpt ? `<div class="ev-fate-note">命格 · ${fateDef ? fateDef.name : ''}：这一页多出一条只有你走得通的抉择。</div>` : ''}
     ${card.ledger ? '<div class="ev-tail ledger-tail">这一选会写回命簿。红线牵到你面前，躲得过今年，躲不过它的日子。</div>' : ''}
-    ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">沙漏在底栏一格一年：读卡时它停着，选完才走。</div>' : ''}
+    ${firstHint ? '<div class="ev-tail" style="color:#c9a86a">每过一年，寿元减 1；读这张卡时不扣时间，选完才走。</div>' : ''}
     ${voice ? `<div class="ev-tail">${voice.line}</div>` : ''}
     <div class="ev-opts lx-opts">${opts
       .map((o, i) => `<button class="btn ${o.fate ? 'gold' : i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}${o.fate ? ' fate-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
@@ -9996,6 +10021,8 @@ function _openFirstRun() {
   layer.hidden = false;
   requestAnimationFrame(() => layer.classList.add('on'));
   firstRunPicked = '';
+  const hint = document.getElementById('first-run-hint');
+  if (hint) hint.hidden = false;
   layer.querySelectorAll('[data-fr-gender]').forEach((b) => {
     b.classList.remove('on');
     b.onclick = () => {
@@ -10003,6 +10030,7 @@ function _openFirstRun() {
       layer.querySelectorAll('[data-fr-gender]').forEach((x) => x.classList.toggle('on', x === b));
       const go = document.getElementById('first-run-go');
       if (go) go.disabled = !firstRunPicked;
+      if (hint) hint.hidden = !!firstRunPicked;
       sfx('click');
     };
   });

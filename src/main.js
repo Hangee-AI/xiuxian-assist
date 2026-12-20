@@ -708,7 +708,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只存命簿（含槽位与自动备份）、设置、图鉴/成就等本地记录；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世 / 继续命途」都先进山门全景（先播进场视频 intro-a/b + 旁白 + 环境音，可按界面「跳过」或 ?nointro=1 跳过），叩门入宗 → 定身份 → 落第一笔；12.5 秒文字序章默认停用，可用 <code>?prologue=1</code> 回看（也可用 panorama.html?intro=1 重看进场）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世 / 继续命途」都先进山门全景（先播进场视频 intro-a/b + 旁白 + 环境音，可按界面「跳过」或 ?nointro=1 跳过），叩门入宗 → 定身份 → 落第一笔；12.5 秒文字序章默认停用，可用 <code>?prologue=1</code> 回看（也可用 panorama.html?intro=1 重看进场）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「御剑云游」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，御剑云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
         <div class="set-row"><div><span class="sr-name">制作名单</span><span class="sr-note">内容 / 程序 / 美术 / 音频 / 测试；AI 辅助美术（AI 生成 + 人工筛选修整）、程序化音效、原创文本；字体与第三方许可见「第三方授权」。</span></div><button class="btn ghost" type="button" id="about-credits">制作名单</button></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
@@ -722,12 +722,12 @@ function openAbout(opts = {}) {
         </div>
         <div class="set-row" style="display:block">
           <details class="about-appendix"${appendixOpen ? ' open' : ''}>
-            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">云游 · 御剑已接入主游戏；剑狱残卷保留附录直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
+            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">御剑云游已接入主游戏；剑狱残卷保留附录直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
             <div class="about-links">
-              <a class="btn ghost" id="about-yujian" href="./yujian.html?from=index">云游 · 御剑（主游戏入口）</a>
+              <a class="btn ghost" id="about-yujian" href="./yujian.html?from=index">御剑云游（主游戏入口）</a>
               <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
             </div>
-            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可带见闻与奖励回主游戏，也可转入后山秘境；云游进度记在 <code>lingxu.yujian.v1</code>，见闻与奖励落地后按主游戏账本入账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。风回原仅保留直达 <code>./petal2d.html</code>。</p>
+            <p class="sr-note" style="margin:8px 0 0">御剑云游掠过山门 · 云阶、剑冢 · 万剑、后山秘境 · 三界门，落地可带见闻与奖励回主游戏，也可转入后山秘境；御剑云游进度记在 <code>lingxu.yujian.v1</code>，见闻与奖励落地后按主游戏账本入账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。风回原仅保留直达 <code>./petal2d.html</code>。</p>
           </details>
         </div>
       </div>
@@ -754,7 +754,7 @@ function openCredits() {
         <div class="cr-sec">制作分工</div>
         <div class="cr-rows">
           <div><span>内容</span><b>755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡</b></div>
-          <div><span>程序</span><b>命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录）</b></div>
+          <div><span>程序</span><b>命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 御剑云游 · 风回原 · 剑狱（附录）</b></div>
           <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
           <div><span>美术</span><b>AI 辅助美术（AI 生成 + 人工筛选修整）</b></div>
           <div><span>音频</span><b>主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成；主题曲项目程序化合成）</b></div>
@@ -936,7 +936,7 @@ function openYujianFromTitle() {
   transitionTo('./yujian.html?from=index', 'yujian');
 }
 
-/* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */
+/* J-00E/J-01：首次进标题页提示一次「御剑云游」；只作不可点小字，关掉或下次进入都不再出现。 */
 function setupYujianHint() {
   const hint = document.getElementById('title-yujian-hint');
   if (!hint) return;
@@ -945,10 +945,6 @@ function setupYujianHint() {
   if (seen) return;
   hint.hidden = false;
   try { localStorage.setItem(YUJIAN_HINT_KEY, '1'); } catch { /* 写不进就只在本页提示 */ }
-  document.getElementById('title-yujian-open')?.addEventListener('click', () => {
-    hint.hidden = true;
-    openYujianFromTitle();
-  });
   document.getElementById('title-yujian-close')?.addEventListener('click', () => {
     hint.hidden = true;
   });

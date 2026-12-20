@@ -226,7 +226,7 @@ const main = async () => {
       check('1440 首帧为山门且章节指示同步', first.active === 'gate' && /山门/.test(first.sceneOn || ''), first.sceneOn);
       check('1440 菜单=继续命途/新开一世 + 八项副菜单',
         JSON.stringify(first.menu) === JSON.stringify(['继续命途', '新开一世'])
-        && JSON.stringify(first.secondary) === JSON.stringify(['云游', '后山秘境', '命簿', '分享卡', '存档', '设置', '说明', '制作名单']),
+        && JSON.stringify(first.secondary) === JSON.stringify(['御剑云游', '后山秘境', '命簿', '分享卡', '存档', '设置', '说明', '制作名单']),
         `${first.menu.join('/')} | ${first.secondary.join('/')}`);
       check('1440 无横向滚动', first.scrollW === first.innerW, `${first.scrollW}/${first.innerW}`);
       check('1440 标题/副标/帧慢推有动画', /titleBreath/.test(first.titleAnim) && /titleSubBreath/.test(first.subtitleAnim) && /titleFramePush/.test(first.frameAnim),

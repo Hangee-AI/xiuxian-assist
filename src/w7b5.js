@@ -26,7 +26,7 @@ export const W7B5_DESTINATIONS = Object.freeze({
   },
   yujian: {
     key: 'yujian', art: 'yujian', accent: '#f0d79a', ink: '#0b1a24',
-    kicker: '云游 · 御剑', title: '御剑穿云', sub: '山海在脚下，巨构在云中。',
+    kicker: '御剑云游', title: '御剑穿云', sub: '山海在脚下，巨构在云中。',
     tip: '风从剑脊两侧过，别急着落。',
   },
   backhill: {
