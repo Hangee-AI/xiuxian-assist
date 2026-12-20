@@ -1,0 +1,72 @@
+{
+  "round": "B4-round2 cold-mist",
+  "capturedAt": "2026-12-20",
+  "env": "headless Chrome + SwiftShader (no GPU /dev/dri), 执行于 GitHub 公开镜像克隆",
+  "viewports": {
+    "1920x1080": {
+      "q": "high",
+      "tier": 0,
+      "tierName": "高",
+      "pixelRatio": 1,
+      "bloom": 0.2,
+      "shadow": 2048,
+      "reflection": true,
+      "readyMs": 1825,
+      "firstFrameMs": 23160,
+      "dclMs": 427,
+      "marks": { "boot": 419, "assets": 1288, "props": 1646, "atmosphere": 1759, "resize": 1759, "compile": 1825 },
+      "wallToWarmSeconds": 58.4,
+      "atmosphere": { "embers": 1, "candles": 0, "garlands": 0, "stoneLanterns": 14, "fireflies": 22, "grudge": 110, "stars": 520 },
+      "pageErrors": 0
+    },
+    "390x844": {
+      "q": "mid",
+      "tier": 1,
+      "tierName": "中",
+      "pixelRatio": 1,
+      "bloom": 0.176,
+      "shadow": 1024,
+      "reflection": true,
+      "readyMs": 3589,
+      "firstFrameMs": 21744,
+      "dclMs": 1955,
+      "marks": { "boot": 1946, "assets": 3014, "props": 3420, "atmosphere": 3524, "resize": 3525, "compile": 3589 },
+      "wallToWarmSeconds": 36.1,
+      "atmosphere": { "embers": 1, "candles": 0, "garlands": 0, "stoneLanterns": 14, "fireflies": 22, "grudge": 110, "stars": 520 },
+      "pageErrors": 0
+    }
+  },
+  "screenshots": {
+    "after": ["1920-hub", "1920-lantern-path", "1920-mist-grove", "1920-jindeng", "1920-tower-water", "390-hub", "390-mist-grove"],
+    "before": "由首轮 docs/review/r22v2/B4/after/ 同机位原图复制为 round2/before/",
+    "compare": "7 张 before/after 拼图在 round2/compare/"
+  },
+  "videos": [
+    { "path": "round2/video/backhill-b4-round2-flow-1920x1080.mp4", "sizeBytes": 6106418, "seconds": 36, "fps": 30, "format": "h264 yuv420p" },
+    { "path": "round2/video/backhill-b4-round2-flow-390x844.mp4", "sizeBytes": 1606788, "seconds": 36, "fps": 30, "format": "h264 yuv420p" }
+  ],
+  "gates": {
+    "node-check": "exit 0",
+    "validate-content": "exit 0",
+    "release-check": "60 PASS / 0 FAIL",
+    "test-shijing": "125 PASS / 0 FAIL",
+    "test-entry-guides": "30 PASS / 0 FAIL",
+    "test-w7-j00": "64 PASS / 0 FAIL",
+    "test-yujian": "39 PASS / 0 FAIL",
+    "test-yujian-duel": "63 PASS / 0 FAIL",
+    "test-yunjian": "40 PASS / 0 FAIL",
+    "test-w7-b5": "25 PASS / 0 FAIL（单独运行 SUMMARY pass=25 fail=0）"
+  },
+  "towerSearch": {
+    "result": "not-found-in-clone-or-history",
+    "uniqueGlbFilesInRepo": [
+      "public/assets/abyss/{gate,shade,stele,boss,sword,banner,lantern,pillar-a,spider}.glb",
+      "public/assets/models/{char1-model,heromask-lite}.glb",
+      "public/assets/mega/glb/{beech,grass,rocks}.glb",
+      "public/assets/anim/baked*/{run,walk,calm}.glb"
+    ],
+    "gitRevListAllCount": 1020,
+    "gitBranches": 324,
+    "towerGlbFound": false
+  }
+}

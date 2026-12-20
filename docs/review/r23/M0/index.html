@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灵墟 · R-23 M0 概念闸材料汇编</title>
+<style>
+  :root{
+    --bg:#080c12; --panel:#101722; --panel2:#0c131b; --line:#263640;
+    --txt:#d9cba8; --dim:#95a3aa; --gold:#c9a86a; --gold2:#f0d79a;
+    --teal:#5fb3b3; --warn:#d08b5c; --bad:#c25b4a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:"Noto Serif CJK SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    line-height:1.65;font-size:15px}
+  a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted #6b5a3a}
+  a:hover{color:#fff;border-bottom-color:#fff}
+  header{padding:28px 28px 18px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#0e1822 0%,#080c12 100%)}
+  h1{margin:0 0 8px;font-size:26px;letter-spacing:2px;color:var(--gold2);font-weight:600}
+  .sub{color:var(--dim);font-size:13px}
+  .topnote{margin-top:12px;padding:10px 12px;border-left:3px solid var(--gold);
+    background:#0d151d;font-size:13px;color:#c7c0a8}
+  nav{position:sticky;top:0;z-index:5;background:#0a1017ee;border-bottom:1px solid var(--line);
+    padding:8px 28px;font-size:13px;backdrop-filter:blur(4px)}
+  nav a{margin-right:14px;border-bottom:0}
+  main{padding:22px 28px 60px;max-width:1600px;margin:0 auto}
+  section{margin:34px 0 0;padding-top:8px;border-top:1px solid #1b2933}
+  h2{font-size:21px;color:var(--gold2);margin:14px 0 6px;letter-spacing:1px}
+  h3{font-size:16px;color:var(--gold);margin:24px 0 8px}
+  p{margin:8px 0}
+  .verdict{margin:10px 0 16px;padding:11px 14px;background:#0e1820;
+    border:1px solid #2b3f4a;border-left:4px solid var(--teal);border-radius:4px}
+  .verdict b{color:var(--teal)}
+  .badge{display:inline-block;padding:1px 7px;margin:0 4px 2px 0;border-radius:3px;
+    font-size:11px;letter-spacing:.5px;border:1px solid;font-family:ui-monospace,Consolas,monospace;
+    vertical-align:1px}
+  .b-ok{color:#8ed0b0;border-color:#356352;background:#102019}
+  .b-warn{color:#f0c07a;border-color:#6d5229;background:#221a0d}
+  .b-bad{color:#f09684;border-color:#71352c;background:#24110e}
+  .b-info{color:#9fc7d8;border-color:#2e4d5c;background:#0d1a22}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(480px,1fr))}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:10px;display:flex;flex-direction:column;gap:8px}
+  figure img{display:block;width:100%;height:auto;border-radius:2px;background:#05080c}
+  figure.b1 img{max-height:440px;object-fit:contain}
+  figcaption{font-size:12.5px;color:#c9c2ab;display:flex;flex-direction:column;gap:4px}
+  .cap-title{font-size:14px;color:var(--gold2);font-weight:600}
+  .src{font-family:ui-monospace,Consolas,"SFMono-Regular",monospace;font-size:11px;
+    color:#8fa6b3;word-break:break-all;line-height:1.5}
+  .note{font-size:12px;color:#b3a98f}
+  .note.warn{color:#e2b77e}
+  details{margin:14px 0;background:var(--panel2);border:1px solid #1e2d37;border-radius:4px;padding:10px 12px}
+  summary{cursor:pointer;color:var(--gold);font-size:13.5px}
+  .linklist{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#b9b6a4}
+  .linklist li{margin:3px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:12.5px;background:var(--panel2)}
+  th,td{border:1px solid #23333d;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#101b25;color:var(--gold2);font-weight:600}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#a9c6d2;
+    background:#0a1219;padding:1px 4px;border-radius:2px;word-break:break-all}
+  .gap{border:1px solid #4a3329;background:#160f0c;border-left:4px solid var(--bad);
+    padding:12px 16px;border-radius:4px;margin:12px 0}
+  .gap h3{margin-top:14px;color:#f0b08e}
+  .gap h3:first-child{margin-top:0}
+  .gap li{margin:6px 0}
+  .kv{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#93a9b5}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+  video{display:block;width:100%;max-height:560px;background:#000;border-radius:2px}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+  @media (max-width:720px){
+    main,header,nav{padding-left:14px;padding-right:14px}
+    .grid,.grid.wide,.two-col{grid-template-columns:1fr}
+    .topnote{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>灵墟 · R-23 第 1 批 · M0 概念闸材料汇编</h1>
+  <div class="sub">
+    基线：<code>origin/main</code> @ <code>dcdb6285543deb2473fe8b7b074efd267ac21655</code>（2026-12-20）·
+    交付分支：<code>deliver/R23-M0</code> · 汇编日期：2026-12-20
+  </div>
+  <div class="topnote">
+    本页只做材料汇编与索引，不改代码，不改任何既有数值口径。图片/视频均为仓库内相对路径，
+    <b>离线打开即可查看</b>（需在包含本分支完整 <code>docs/</code> 的克隆内）。每张图标注来源分支与 commit。
+    所有「待定 / 未定稿 / 概念稿」标注按来源原样保留，未删除、未改写为已完成。
+  </div>
+</header>
+
+<nav>
+  <a href="#g1">① 人物三视图与建模对照</a>
+  <a href="#g2">② 后山 before/after</a>
+  <a href="#g3">③ 大世界三锚点</a>
+  <a href="#g4">④ 30 秒录屏（后山 + 大世界）</a>
+  <a href="#g5">⑤ 五技能与破坏片段</a>
+  <a href="#gaps">已知缺口</a>
+  <a href="#pending">待定 / 未定稿（保留）</a>
+  <a href="#sources">来源 commit 与取法</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2>0. 来源与阅读顺序</h2>
+  <table>
+    <thead><tr><th>来源分支</th><th>commit</th><th>本次收集的 docs 素材</th><th>对应报告</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>deliver/R22v2-B1</code></td>
+        <td><code>d1a7d28</code><br><span class="kv">d1a7d280153a72dc41affb08388093c05b891046</span></td>
+        <td><code>docs/art/character-sheets/</code>（5 张三视图 + <code>NOTES.md</code>）</td>
+        <td><a href="../../../handoff/REPORT_R22v2-B1.md">REPORT_R22v2-B1.md</a></td>
+      </tr>
+      <tr>
+        <td><code>deliver/R22v2-B2</code></td>
+        <td><code>f219ede</code><br><span class="kv">f219ede15669d9152f06eda6c0923dc57ea2967f</span></td>
+        <td><code>docs/review/r22v2/B2/</code>（5 角色建模预览 + 后山实机图 + <code>audit.json</code>）</td>
+        <td><a href="../../../handoff/REPORT_R22v2-B2.md">REPORT_R22v2-B2.md</a></td>
+      </tr>
+      <tr>
+        <td><code>deliver/R22v2-B3</code></td>
+        <td><code>b230708</code><br><span class="kv">b23070895bb7b28408cfb7a62451703b22bf156c</span></td>
+        <td><code>docs/review/r22v2/B3/</code>（动作绑定实机截图/录屏 + 日志/核对）</td>
+        <td><a href="../../../handoff/REPORT_R22v2-B3.md">REPORT_R22v2-B3.md</a></td>
+      </tr>
+      <tr>
+        <td><code>deliver/R22v2-B4</code></td>
+        <td><code>1cd4bce</code><br><span class="kv">1cd4bce87bfb82640fd3969ac6548527b42b0ad5</span></td>
+        <td><code>docs/review/r22v2/B4/round2/</code>（第二轮阴冷幽森版 before/after、流程片、metrics、gates）</td>
+        <td><a href="../../../handoff/REPORT_R22v2-B4.md">REPORT_R22v2-B4.md</a></td>
+      </tr>
+      <tr>
+        <td><code>deliver/R22v2-B5</code></td>
+        <td><code>e2e7985</code><br><span class="kv">e2e79859e1eb3947824c485ae54b36398a2e67f2</span></td>
+        <td><code>docs/review/r22v2/B5/</code>（三锚点 1920 截图、30s 录屏、技能/破坏证据、acceptance/perf JSON）</td>
+        <td><a href="../../../handoff/REPORT_R22v2-B5.md">REPORT_R22v2-B5.md</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">
+    仅取 <code>docs/</code> 下文档与图片/视频/证据文件，未取任何分支的 <code>src/</code>、入口 HTML、构建脚本或版本号改动；
+    素材按来源原路径收集到同一棵树，未重复复制/改画。取法见文末
+    <a href="#sources">「来源 commit 与取法」</a>。
+  </p>
+</section>
+
+<!-- ===================== ① ===================== -->
+<section id="g1">
+  <h2>① 人物三视图（B1 概念稿）+ 建模/实机对照（B2）</h2>
+  <div class="verdict">
+    <b>这一组证明什么：</b>
+    M0 必需的 3 张三视图（主角 / 守塔人 / 旧影）与同批另 2 张（灯婢 / 守灯人）齐备，
+    且 B2 五角色已按同一套 Mixamo 22 主干骨建模并在后山实机加载；三视图仍是
+    <b>概念稿·未定稿、不得直接进包</b>，B2 低模是三视图的近似还原，不是最终美术。
+  </div>
+  <p>
+    <span class="badge b-bad">概念稿 · 非最终素材（不得直接进包）</span>
+    <span class="badge b-warn">未定稿</span>
+    <span class="badge b-info">M0 必需：01 / 02 / 03</span>
+    <span class="badge b-info">同批附上：04 / 05（优先级低）</span>
+  </p>
+  <p class="note">
+    逐张设计说明（材质 / 光源 / 可绑定骨骼）见
+    <a href="../../../art/character-sheets/NOTES.md">docs/art/character-sheets/NOTES.md</a>；
+    三视图来源：<code>deliver/R22v2-B1 @ d1a7d28</code>。
+  </p>
+
+  <h3>1.1 三视图概念稿（B1，1280×1280，画面内已保留「概念稿 · 非最终素材」页脚）</h3>
+  <div class="grid">
+    <figure class="b1">
+      <a href="../../../art/character-sheets/01-protagonist-swordsman.png"><img src="../../../art/character-sheets/01-protagonist-swordsman.png" alt="01 无名剑修（主角）三视图概念稿" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">01 · 无名剑修（主角）<span class="badge b-ok">M0 必需</span></div>
+        <div class="note">素袍背剑、暗红束带；正/侧/背同图一致。</div>
+        <div class="src">来源：deliver/R22v2-B1 @ d1a7d28（d1a7d280153a72dc41affb08388093c05b891046）<br>路径：docs/art/character-sheets/01-protagonist-swordsman.png · 1280×1280</div>
+      </figcaption>
+    </figure>
+    <figure class="b1">
+      <a href="../../../art/character-sheets/02-tower-keeper.png"><img src="../../../art/character-sheets/02-tower-keeper.png" alt="02 守塔人（心渊塔）三视图概念稿" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">02 · 守塔人（心渊塔）<span class="badge b-ok">M0 必需</span></div>
+        <div class="note">重甲兜帽铁面、圆盾、长杆提灯；正/侧/背一致。</div>
+        <div class="src">来源：deliver/R22v2-B1 @ d1a7d28（d1a7d280153a72dc41affb08388093c05b891046）<br>路径：docs/art/character-sheets/02-tower-keeper.png · 1280×1280</div>
+      </figcaption>
+    </figure>
+    <figure class="b1">
+      <a href="../../../art/character-sheets/03-gatekeeper-old-shadow.png"><img src="../../../art/character-sheets/03-gatekeeper-old-shadow.png" alt="03 旧影（三界门守门）三视图概念稿" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">03 · 旧影（三界门守门）<span class="badge b-ok">M0 必需</span></div>
+        <div class="note">半透明墨烟之躯、眼覆旧布、胸口门形暖光柱、手提小灯。</div>
+        <div class="src">来源：deliver/R22v2-B1 @ d1a7d28（d1a7d280153a72dc41affb08388093c05b891046）<br>路径：docs/art/character-sheets/03-gatekeeper-old-shadow.png · 1280×1280</div>
+      </figcaption>
+    </figure>
+    <figure class="b1">
+      <a href="../../../art/character-sheets/04-mist-lantern-maiden.png"><img src="../../../art/character-sheets/04-mist-lantern-maiden.png" alt="04 石灯人 / 灯婢（雾林）三视图概念稿" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">04 · 石灯人 / 灯婢（雾林）<span class="badge b-warn">同批附上 · 优先级低</span></div>
+        <div class="note">小体量、苔染短袍、双髻蕨叶、双手捧石灯；B1 报告注：仍略偏插画，<b>待 lead 定</b>是否够用。</div>
+        <div class="src">来源：deliver/R22v2-B1 @ d1a7d28（d1a7d280153a72dc41affb08388093c05b891046）<br>路径：docs/art/character-sheets/04-mist-lantern-maiden.png · 1280×1280</div>
+      </figcaption>
+    </figure>
+    <figure class="b1">
+      <a href="../../../art/character-sheets/05-ember-lamp-keeper.png"><img src="../../../art/character-sheets/05-ember-lamp-keeper.png" alt="05 守灯人（烬灯）三视图概念稿" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">05 · 守灯人（烬灯）<span class="badge b-warn">同批附上 · 优先级低</span></div>
+        <div class="note">焦灰破边长袍、佝偻兜帽、余烬火星与烟、长铁灯杆挑火盆。</div>
+        <div class="src">来源：deliver/R22v2-B1 @ d1a7d28（d1a7d280153a72dc41affb08388093c05b891046）<br>路径：docs/art/character-sheets/05-ember-lamp-keeper.png · 1280×1280</div>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="note warn">
+    保留标注：B1 全部为 AI 文生图底图 + 人工挑图/PIL 拼版的概念稿，<b>不是最终素材、不得直接进包、未定稿</b>；
+    对外使用须按 P-04 同口径补 AI 披露与生成记录（<b>待 lead 定</b>）。
+  </p>
+
+  <h3>1.2 B2 五角色建模预览（1920×1080，游戏同款冷暖灯光）</h3>
+  <p class="note">
+    来源：<code>deliver/R22v2-B2 @ f219ede</code>。全部为 Blender 4.2.3 无头程序化建模 + 1280×1024 PBR 图集，
+    同一套 Mixamo 22 主干骨（rest pose 与 <code>heromask-lite.glb</code> 最大矩阵差 1.4e-5，见
+    <code>docs/review/r22v2/B2/models/audit.json</code>）。
+    <span class="badge b-warn">低模为三视图近似还原 · 是否美术细化待 lead 定</span>
+  </p>
+  <div class="grid">
+    <figure>
+      <a href="../../r22v2/B2/models/protagonist-1920.png"><img src="../../r22v2/B2/models/protagonist-1920.png" alt="B2 主角模型预览" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">主角 · protagonist.glb</div>
+        <div class="note">10,988 tris / 预算 40,000 · 22 骨 · 20 clips · 2.15 MB</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/models/protagonist-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/models/tower-keeper-1920.png"><img src="../../r22v2/B2/models/tower-keeper-1920.png" alt="B2 守塔人模型预览" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">守塔人 · tower-keeper.glb</div>
+        <div class="note">12,002 tris / 预算 20,000 · 22 骨 · 7 clips · 1.89 MB</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/models/tower-keeper-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/models/gatekeeper-1920.png"><img src="../../r22v2/B2/models/gatekeeper-1920.png" alt="B2 旧影模型预览" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">旧影 · gatekeeper.glb</div>
+        <div class="note">8,548 tris / 预算 20,000 · 22 骨 · 6 clips · 1.74 MB</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/models/gatekeeper-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/models/lantern-maiden-1920.png"><img src="../../r22v2/B2/models/lantern-maiden-1920.png" alt="B2 灯婢模型预览" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">灯婢 · lantern-maiden.glb</div>
+        <div class="note">9,012 tris / 预算 20,000 · 22 骨 · 4 clips · 1.73 MB</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/models/lantern-maiden-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/models/ember-keeper-1920.png"><img src="../../r22v2/B2/models/ember-keeper-1920.png" alt="B2 守灯人模型预览" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">守灯人 · ember-keeper.glb</div>
+        <div class="note">9,804 tris / 预算 20,000 · 22 骨 · 5 clips · 1.78 MB</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/models/ember-keeper-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h3>1.3 B2 后山实机截图（1920×1080）</h3>
+  <div class="grid">
+    <figure>
+      <a href="../../r22v2/B2/ingame/backhill-spawn-1920.png"><img src="../../r22v2/B2/ingame/backhill-spawn-1920.png" alt="后山出生点实机：主角+旧影+牌坊" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山出生点：主角 + 旧影 + 后山牌坊</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/ingame/backhill-spawn-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/ingame/backhill-tower-keeper-1920.png"><img src="../../r22v2/B2/ingame/backhill-tower-keeper-1920.png" alt="后山实机：守塔人" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山实机：守塔人（兜帽铁面、盾、灯杖）</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/ingame/backhill-tower-keeper-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/ingame/backhill-lantern-maiden-1920.png"><img src="../../r22v2/B2/ingame/backhill-lantern-maiden-1920.png" alt="后山实机：灯婢" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山实机：灯婢（捧石灯）</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/ingame/backhill-lantern-maiden-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/ingame/backhill-ember-keeper-1920.png"><img src="../../r22v2/B2/ingame/backhill-ember-keeper-1920.png" alt="后山实机：守灯人" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山实机：守灯人（长杆火盆 + 守塔人同框）</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/ingame/backhill-ember-keeper-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B2/ingame/backhill-old-shadow-1920.png"><img src="../../r22v2/B2/ingame/backhill-old-shadow-1920.png" alt="后山实机：旧影" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山实机：旧影（覆布、胸口门光、提灯）</div>
+        <div class="src">来源：deliver/R22v2-B2 @ f219ede（f219ede15669d9152f06eda6c0923dc57ea2967f）<br>路径：docs/review/r22v2/B2/ingame/backhill-old-shadow-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>展开：B2 390×844 对应截图（同一来源 commit d1a7d28 / f219ede，仅列路径与链接）</summary>
+    <ul class="linklist">
+      <li>模型 390：<a href="../../r22v2/B2/models/protagonist-390.png">protagonist-390.png</a>、<a href="../../r22v2/B2/models/tower-keeper-390.png">tower-keeper-390.png</a>、<a href="../../r22v2/B2/models/gatekeeper-390.png">gatekeeper-390.png</a>、<a href="../../r22v2/B2/models/lantern-maiden-390.png">lantern-maiden-390.png</a>、<a href="../../r22v2/B2/models/ember-keeper-390.png">ember-keeper-390.png</a></li>
+      <li>实机 390：<a href="../../r22v2/B2/ingame/backhill-spawn-390.png">backhill-spawn-390.png</a>、<a href="../../r22v2/B2/ingame/backhill-tower-keeper-390.png">backhill-tower-keeper-390.png</a>、<a href="../../r22v2/B2/ingame/backhill-lantern-maiden-390.png">backhill-lantern-maiden-390.png</a>、<a href="../../r22v2/B2/ingame/backhill-old-shadow-390.png">backhill-old-shadow-390.png</a>（注：B2 交付中守灯人实机只有 1920 图，无 <code>backhill-ember-keeper-390.png</code>）</li>
+      <li>核对数据：<a href="../../r22v2/B2/models/audit.json">models/audit.json</a> · 设计说明：<a href="../../../art/character-sheets/NOTES.md">character-sheets/NOTES.md</a></li>
+    </ul>
+  </details>
+  <p class="note warn">
+    保留标注（B2 报告「已知残留 / 未做 / 待 lead 定」）：
+    ① 风格是程序化低模写实化近似，不是 1:1 还原三视图线稿；<b>待 lead 定</b>是否要美术在 Blender 里对现骨架 GLB 二次细化；
+    ② 角色 GLB 未加手指骨，后续如需指纹级手指姿势需加 30 根指骨；
+    ③ 软件 WebGL 截图/录屏帧率低，仅用于核对绑定/逻辑/构图，不代表真机性能。
+  </p>
+</section>
+
+<!-- ===================== ② ===================== -->
+<section id="g2">
+  <h2>② 后山 before/after（B4 round2，1920 共 5 组）</h2>
+  <div class="verdict">
+    <b>这一组证明什么：</b>
+    B4 第二轮「阴冷幽森」版相对第一轮「夜市感」版，在 1920×1080 同机位下可见地撤掉暖光灯串/烛火/排灯、
+    改为冷青低照度与更厚雾；这是同机位氛围对照，不是真机 GPU 画质验收。
+  </div>
+  <p class="note">
+    来源：<code>deliver/R22v2-B4 @ 1cd4bce</code>，路径 <code>docs/review/r22v2/B4/round2/</code>。
+    对照图标签为「前版（夜市感）BEFORE / 阴冷幽森版 AFTER」；<code>before/</code> 由首轮
+    <code>docs/review/r22v2/B4/after/</code> 同机位原图复制，<code>after/</code> 为第二轮同机位同参数重拍。
+    五组 1920：hub / jindeng / lantern-path / mist-grove / tower-water（满足「1920 至少 2 组」）。
+  </p>
+  <div class="grid wide">
+    <figure>
+      <a href="../../r22v2/B4/round2/compare/1920-hub-before-after.png"><img src="../../r22v2/B4/round2/compare/1920-hub-before-after.png" alt="后山 hub 三界门前 1920 before/after 对照" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">1920-hub-before-after（三界门 hub）</div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/compare/1920-hub-before-after.png · 1312×1596（两组 1920×1080 上下拼版）</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B4/round2/compare/1920-lantern-path-before-after.png"><img src="../../r22v2/B4/round2/compare/1920-lantern-path-before-after.png" alt="后山雾林石灯道 1920 before/after 对照" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">1920-lantern-path-before-after（雾林石灯道）</div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/compare/1920-lantern-path-before-after.png · 1312×1596</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B4/round2/compare/1920-mist-grove-before-after.png"><img src="../../r22v2/B4/round2/compare/1920-mist-grove-before-after.png" alt="后山雾林石门 1920 before/after 对照" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">1920-mist-grove-before-after（雾林石门）</div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/compare/1920-mist-grove-before-after.png · 1312×1596</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B4/round2/compare/1920-jindeng-before-after.png"><img src="../../r22v2/B4/round2/compare/1920-jindeng-before-after.png" alt="后山烬灯门前 1920 before/after 对照" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">1920-jindeng-before-after（烬灯门前）</div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/compare/1920-jindeng-before-after.png · 1312×1596</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B4/round2/compare/1920-tower-water-before-after.png"><img src="../../r22v2/B4/round2/compare/1920-tower-water-before-after.png" alt="后山心渊塔深潭 1920 before/after 对照" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">1920-tower-water-before-after（心渊塔深潭）</div>
+        <div class="note">before 为首轮 after 同机位图；第二轮对比深潭倒影/水色变化。</div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/compare/1920-tower-water-before-after.png · 1312×1596</div>
+      </figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>展开：B4 round2 其余文件（390 对照、单独 before/after、流程帧、metrics、门禁日志）</summary>
+    <ul class="linklist">
+      <li>390 对照：<a href="../../r22v2/B4/round2/compare/390-hub-before-after.png">390-hub-before-after.png</a>、<a href="../../r22v2/B4/round2/compare/390-mist-grove-before-after.png">390-mist-grove-before-after.png</a></li>
+      <li>1920 单独图：before <code>docs/review/r22v2/B4/round2/before/1920-*.png</code>；after <code>docs/review/r22v2/B4/round2/after/1920-*.png</code>（如 <a href="../../r22v2/B4/round2/after/1920-hub.png">after/1920-hub.png</a>）</li>
+      <li>流程帧：<a href="../../r22v2/B4/round2/flow1920/01-hub.png">flow1920/01-hub.png</a>、<a href="../../r22v2/B4/round2/flow1920/02-walk.png">02-walk.png</a>、<a href="../../r22v2/B4/round2/flow1920/04-portal-open.png">04-portal-open.png</a>、<a href="../../r22v2/B4/round2/flow1920/05-realm.png">05-realm.png</a>、<a href="../../r22v2/B4/round2/flow1920/07-return-hub.png">07-return-hub.png</a></li>
+      <li>实测与门禁：<a href="../../r22v2/B4/round2/metrics.json">metrics.json</a>（1920 high：readyMs 1825 / firstFrameMs 23160 / wallToWarm 58.4s；SwiftShader 无 GPU）· <code>round2/gates/*.log</code>（release-check 60 PASS / 0 FAIL 等，见报告）</li>
+    </ul>
+  </details>
+  <p class="note warn">
+    保留标注：B4 报告 §6 记「克隆缺大件 GLB：无 <code>tower.glb</code>，后山改用程序化九层塔兜底」「无 GPU 环境首帧 14.4–38.6s 不代表真机」
+    「流程片为实机帧合成，非实时 30fps 录屏」「<code>jindeng.html</code> 源页在克隆中缺失」「真机 GPU 复测仍待 lead 确认」。
+  </p>
+</section>
+
+<!-- ===================== ③ ===================== -->
+<section id="g3">
+  <h2>③ 大世界三锚点（B5，1920×1080 各一张）</h2>
+  <div class="verdict">
+    <b>这一组证明什么：</b>
+    灵墟山大世界的山门云阶、剑冢、后山三个锚点均能在 1920×1080 实机渲染并截到对应地标；
+    截图由 SwiftShader 软件渲染拍摄，美术完成度与真机性能仍需复测。
+  </div>
+  <p class="note">
+    来源：<code>deliver/R22v2-B5 @ e2e7985</code>，路径 <code>docs/review/r22v2/B5/shots/1920/</code>。
+    三个锚点均为 1920×1080 实机图，页面错误 <code>[]</code>（见 <code>flows/shots.json</code>）。
+  </p>
+  <div class="grid wide">
+    <figure>
+      <a href="../../r22v2/B5/shots/1920/anchor-gate-1920x1080.png"><img src="../../r22v2/B5/shots/1920/anchor-gate-1920x1080.png" alt="大世界山门云阶锚点 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">锚点 1 · 山门云阶（gate）</div>
+        <div class="note">shots.json 记录：drawCalls 315 · triangles 141,442 · errors []。</div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/shots/1920/anchor-gate-1920x1080.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B5/shots/1920/anchor-swordtomb-1920x1080.png"><img src="../../r22v2/B5/shots/1920/anchor-swordtomb-1920x1080.png" alt="大世界剑冢锚点 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">锚点 2 · 剑冢（swordtomb）</div>
+        <div class="note">shots.json 记录：drawCalls 271 · triangles 141,040 · errors []。</div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/shots/1920/anchor-swordtomb-1920x1080.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B5/shots/1920/anchor-backhill-1920x1080.png"><img src="../../r22v2/B5/shots/1920/anchor-backhill-1920x1080.png" alt="大世界后山锚点 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">锚点 3 · 后山（backhill）</div>
+        <div class="note">shots.json 记录：drawCalls 233 · triangles 140,246 · errors []。</div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/shots/1920/anchor-backhill-1920x1080.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>展开：B5 其他 1920 实机图、390 实机图、后山联动图与状态 JSON</summary>
+    <ul class="linklist">
+      <li>附加 1920：<a href="../../r22v2/B5/shots/1920/anchor-trib-1920x1080.png">anchor-trib-1920x1080.png</a>（渡劫台孤峰，非三锚点必需）· <a href="../../r22v2/B5/shots/1920/landing-transition-1920x1080.png">landing-transition-1920x1080.png</a>（落地盖层）</li>
+      <li>390：<a href="../../r22v2/B5/shots/390/anchor-gate-390x844.png">anchor-gate-390x844.png</a>、<a href="../../r22v2/B5/shots/390/anchor-swordtomb-390x844.png">anchor-swordtomb-390x844.png</a>、<a href="../../r22v2/B5/shots/390/anchor-backhill-390x844.png">anchor-backhill-390x844.png</a></li>
+      <li>后山联动：<a href="../../r22v2/B5/shots/backhill-from-yunjian-960x540.png">backhill-from-yunjian-960x540.png</a>（<code>backhill.html?from=yunjian</code> 含「回 · 大世界」按钮）</li>
+      <li>状态数据：<a href="../../r22v2/B5/flows/shots.json">flows/shots.json</a> · <a href="../../r22v2/B5/flows/acceptance.json">flows/acceptance.json</a> · <a href="../../r22v2/B5/perf/first-frame-fps.json">perf/first-frame-fps.json</a></li>
+    </ul>
+  </details>
+  <p class="note warn">
+    保留标注：B5 报告称截图/录屏均在无硬件 GPU 的 SwiftShader 下实测；1920 墙钟首帧 3.3–3.9s（软件口径）未达 ≤3s；
+    真机 GPU 的 FPS/首帧「<b>BLOCKED（需真机 GPU 复测）</b>」；B6 入口卡未做（<code>index.html</code>/<code>scenes.js</code>/<code>sw.js</code> 待接入）。
+  </p>
+</section>
+
+<!-- ===================== ④ ===================== -->
+<section id="g4">
+  <h2>④ 30 秒录屏（后山 + 大世界）</h2>
+  <div class="verdict">
+    <b>这一组证明什么：</b>
+    后山流程（B4，36s）与大世界御剑/技能/落地后山（B5，30s）都有可播放的实机画面记录；
+    两段均非真机连续 30/60fps 录屏（B4 为实机帧合成，B5 为 6fps 采样封装 30fps），且后山段实际时长为 36s。
+  </div>
+  <div class="two-col">
+    <figure>
+      <video controls preload="metadata" poster="../../r22v2/B4/round2/flow1920/01-hub.png">
+        <source src="../../r22v2/B4/round2/video/backhill-b4-round2-flow-1920x1080.mp4" type="video/mp4">
+        你的浏览器不支持内嵌 mp4，请直接打开 <a href="../../r22v2/B4/round2/video/backhill-b4-round2-flow-1920x1080.mp4">文件</a>。
+      </video>
+      <figcaption>
+        <div class="cap-title">后山流程片（B4 round2）：36.0s · 1920×1080 · h264 / 30fps</div>
+        <div class="note">
+          内容：第二轮阴冷幽森版 <code>hub → 推门 → 秘境 → 回 hub</code> 实机帧合成的 36s 流程片（带步骤字幕与淡入淡出）。
+          无 GPU 环境无法实时 30fps 录屏；每个画面均为实际游戏/iframe 截图，未用旧素材替代。
+        </div>
+        <div class="src">来源：deliver/R22v2-B4 @ 1cd4bce（1cd4bce87bfb82640fd3969ac6548527b42b0ad5）<br>路径：docs/review/r22v2/B4/round2/video/backhill-b4-round2-flow-1920x1080.mp4 · 6,106,418 bytes</div>
+        <div class="note">390×844 版：<a href="../../r22v2/B4/round2/video/backhill-b4-round2-flow-390x844.mp4">backhill-b4-round2-flow-390x844.mp4</a>（36.0s · 390×844 · 1,606,788 bytes，同源同 commit）</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" poster="../../r22v2/B5/shots/1920/anchor-gate-1920x1080.png">
+        <source src="../../r22v2/B5/video/walkthrough-30s.mp4" type="video/mp4">
+        你的浏览器不支持内嵌 mp4，请直接打开 <a href="../../r22v2/B5/video/walkthrough-30s.mp4">文件</a>。
+      </video>
+      <figcaption>
+        <div class="cap-title">大世界 30s 录屏（B5）：30.00s · 960×540 · h264 / 30fps</div>
+        <div class="note">
+          180 个真实渲染帧按 6fps 采样、30fps 封装（非连续真机 60fps）。阶段：
+          <code>gate-launch</code>（frame 0）→ <code>sword-approach</code>（28）→ <code>skill-destruction</code>（46，目标 tree-9）→
+          <code>fly-to-backhill</code>（62）→ <code>backhill-view</code>（106）→ end（180）。
+          录制结束状态：3 次技能施放 / 5 处破坏（树 2、残剑 3）/ 见闻 1。
+        </div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/video/walkthrough-30s.mp4 · 2,337,599 bytes</div>
+        <div class="note">元数据：<a href="../../r22v2/B5/video/walkthrough-30s.json">walkthrough-30s.json</a>（渲染器 SwiftShader，software=true，errors []）</div>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="note warn">
+    保留标注：需求写「30 秒录屏（后山 + 大世界）」，现有材料为 <b>后山 36s 流程片</b>（B4 round2）与 <b>大世界 30s 录屏</b>（B5）；
+    若闸门严格要求后山也是 30s，需补录或剪辑（<b>待 lead 定</b>）。两段均为无 GPU / 软件渲染口径，不代表真机流畅度。
+  </p>
+</section>
+
+<!-- ===================== ⑤ ===================== -->
+<section id="g5">
+  <h2>⑤ 五技能与破坏片段</h2>
+  <div class="verdict">
+    <b>这一组证明什么：</b>
+    B5 大世界五技能与破坏逻辑已在实机中跑通（<code>acceptance.json</code> 记录五技能各成功施放并命中、
+    技能造成破坏计数与碎片/浅坑状态；1920 截图与 30s 录屏直接可见翻天印破坏场景）；
+    现有影像只直接覆盖九剑 / 斩空诀 / 翻天印，未逐一给出五技能独立片段。
+  </div>
+
+  <h3>5.1 B5 翻天印（seal）与破坏实机截图</h3>
+  <div class="grid wide">
+    <figure>
+      <a href="../../r22v2/B5/shots/1920/skill-seal-1920x1080.png"><img src="../../r22v2/B5/shots/1920/skill-seal-1920x1080.png" alt="B5 翻天印破坏实机截图 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">翻天印（seal）破坏实机 · 1920×1080</div>
+        <div class="note">
+          <code>flows/shots.json</code> 记录：目标 tree-0；本次破坏 4（树 1 / 木桩 3）；碎片活跃 53；
+          casts 1 / hits 4；seal 冷却 6.45；页面 errors []。
+        </div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/shots/1920/skill-seal-1920x1080.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B5/shots/390/skill-seal-390x844.png"><img src="../../r22v2/B5/shots/390/skill-seal-390x844.png" alt="B5 翻天印破坏实机截图 390" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">翻天印（seal）破坏实机 · 390×844</div>
+        <div class="note">同状态口径：破坏 4（树 1 / 木桩 3）；碎片活跃 54；casts 1 / hits 4。</div>
+        <div class="src">来源：deliver/R22v2-B5 @ e2e7985（e2e79859e1eb3947824c485ae54b36398a2e67f2）<br>路径：docs/review/r22v2/B5/shots/390/skill-seal-390x844.png · 390×844</div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h3>5.2 五技能验收数据（B5 <code>flows/acceptance.json</code>，1920×1080 桌面口径）</h3>
+  <table>
+    <thead><tr><th>技能</th><th>键位</th><th>castDelta</th><th>hits</th><th>冷却(s)</th><th>active</th></tr></thead>
+    <tbody>
+      <tr><td>九剑（nine）</td><td>Z / 1</td><td>1</td><td>2</td><td>1.4</td><td>false</td></tr>
+      <tr><td>斩空诀（slash）</td><td>X / 2</td><td>1</td><td>2</td><td>2.3</td><td>false</td></tr>
+      <tr><td>七十二剑（orbit）</td><td>V / 3</td><td>1</td><td>2</td><td>9.4</td><td>true</td></tr>
+      <tr><td>翻天印（seal）</td><td>B / 4</td><td>1</td><td>3</td><td>6.3</td><td>true</td></tr>
+      <tr><td>万剑归一（rain）</td><td>N / 5</td><td>1</td><td>4</td><td>22.6</td><td>true</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    同文件记录破坏：worldTotal 164；本次技能破坏 5（destroyedBeforeSkills 7 → destroyedAfter 12，含旧档迁移 7）；
+    fragActive 42；craters 5；saveDestroyed total 12（tree 2 / rock 2 / post 1 / sword 0）。
+    数据来源：<a href="../../r22v2/B5/flows/acceptance.json">docs/review/r22v2/B5/flows/acceptance.json</a>（<code>deliver/R22v2-B5 @ e2e7985</code>）。
+  </p>
+  <p class="note warn">
+    <b>缺口标注（保留）：</b>五技能验收数据齐全，但静态截图只有翻天印；30s 录屏 <code>walkthrough-30s.mp4</code>
+    覆盖 3 次施放（九剑 / 斩空诀 / 翻天印，见 <code>walkthrough-30s.json</code>）与 5 处破坏（树 2 / 残剑 3），
+    <b>七十二剑 / 万剑归一暂无独立截图或片段</b>。技能破坏片段即 ④ 中的 B5 30s 录屏
+    （<code>skill-destruction</code> 阶段 frame 46–62，约 7.7s–10.3s）；本条待补证，<b>待 lead 定</b>是否补录五技能逐一演示。
+  </p>
+
+  <h3>5.3 B3 动作绑定 / 出招·施法·闪避实机证据（人物动作对照，非 B5 五技能）</h3>
+  <p class="note">
+    来源：<code>deliver/R22v2-B3 @ b230708</code>，路径 <code>docs/review/r22v2/B3/</code>。
+    B3 的 <code>abyss-cast-q/e/r</code> 是心渊主角的 Q/E/R 施法（<code>src/abyss/hero.js</code> 既有参数），
+    与 B5 大世界五技能（Z/X/V/B/N）不是同一套，仅作角色绑定与动作反馈对照。运行时测试 55/55 PASS
+    （<a href="../../r22v2/B3/runtime-test.log">runtime-test.log</a>）；出招参数未改证明见
+    <a href="../../r22v2/B3/hero-param-parity.json">hero-param-parity.json</a>。
+  </p>
+  <div class="grid">
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-combo-1920.png"><img src="../../r22v2/B3/shots/abyss-combo-1920.png" alt="B3 心渊连段 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · 轻连段（A→B→C）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-combo-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-heavy-1920.png"><img src="../../r22v2/B3/shots/abyss-heavy-1920.png" alt="B3 心渊重击 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · 重击（Sword_Heavy_Combo）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-heavy-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-cast-q-1920.png"><img src="../../r22v2/B3/shots/abyss-cast-q-1920.png" alt="B3 心渊 CAST_Q 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · CAST_Q（Spell_Simple_Shoot）</div>
+        <div class="note">该帧画面整体偏暗；仅作绑定/参数核对证据。</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-cast-q-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-cast-e-1920.png"><img src="../../r22v2/B3/shots/abyss-cast-e-1920.png" alt="B3 心渊 CAST_E 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · CAST_E（Sword_Regular_C 0.35→0.95）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-cast-e-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-cast-r-1920.png"><img src="../../r22v2/B3/shots/abyss-cast-r-1920.png" alt="B3 心渊 CAST_R 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · CAST_R（Sword_Heavy_Combo 2.05→3.78）</div>
+        <div class="note">该帧画面整体偏暗；仅作绑定/参数核对证据。</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-cast-r-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-dodge-1920.png"><img src="../../r22v2/B3/shots/abyss-dodge-1920.png" alt="B3 心渊闪避 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · 闪避（Roll 0.08→0.85）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-dodge-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/abyss-hit-1920.png"><img src="../../r22v2/B3/shots/abyss-hit-1920.png" alt="B3 心渊受击 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">心渊 · 受击（Hit_Head）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/abyss-hit-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/backhill-trial-combo-1920.png"><img src="../../r22v2/B3/shots/backhill-trial-combo-1920.png" alt="B3 后山试剑坪连段 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山试剑坪 · 连段</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/backhill-trial-combo-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/backhill-trial-dodge-1920.png"><img src="../../r22v2/B3/shots/backhill-trial-dodge-1920.png" alt="B3 后山试剑坪闪避 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山试剑坪 · 闪避</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/backhill-trial-dodge-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../../r22v2/B3/shots/backhill-trial-hit-1920.png"><img src="../../r22v2/B3/shots/backhill-trial-hit-1920.png" alt="B3 后山试剑坪受击 1920" loading="lazy"></a>
+      <figcaption>
+        <div class="cap-title">后山试剑坪 · 受击（识破）</div>
+        <div class="src">来源：deliver/R22v2-B3 @ b230708（b23070895bb7b28408cfb7a62451703b22bf156c）<br>路径：docs/review/r22v2/B3/shots/backhill-trial-hit-1920.png · 1920×1080</div>
+      </figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>展开：B3 录屏（1280×720，57s / 59.97s）与 390 截图</summary>
+    <ul class="linklist">
+      <li><a href="../../r22v2/B3/video/backhill-walk-npc-trial-1280x720.mp4">backhill-walk-npc-trial-1280x720.mp4</a>（57.0s，7.46 MB：出生→走动→故人/旧影动作→试剑坪出招/受击）</li>
+      <li><a href="../../r22v2/B3/video/abyss-walk-combo-cast-dodge-1280x720.mp4">abyss-walk-combo-cast-dodge-1280x720.mp4</a>（59.97s，7.25 MB：走动→A/B/C 连段→重击→Q/E 施法→闪避→受击→缠斗）</li>
+      <li>390 截图：<a href="../../r22v2/B3/shots/abyss-combo-390.png">abyss-combo-390.png</a>、<a href="../../r22v2/B3/shots/abyss-cast-390.png">abyss-cast-390.png</a>、<a href="../../r22v2/B3/shots/backhill-trial-390.png">backhill-trial-390.png</a></li>
+      <li>核对：<a href="../../r22v2/B3/audit.json">audit.json</a>、<a href="../../r22v2/B3/hero-param-parity.json">hero-param-parity.json</a>、<a href="../../r22v2/B3/runtime-test.log">runtime-test.log</a></li>
+    </ul>
+  </details>
+  <p class="note warn">
+    保留标注（B3 报告「已知残留 / 未做 / 待 lead 定」）：
+    ① NPC 动作是 ualanim 基础上二次编排，幅度克制，更丰富表演需额外动捕/手 K；
+    ② 守塔人/旧影试剑坪复用 <code>Sword_*</code> 但 NPC 不参与战斗，是否进实际战斗 AI <b>待 lead 定</b>；
+    ③ 旧影半透明材质在雾/灯火叠加后偏亮、墨烟感弱于概念稿，是否接受或改不透明+烟粒子 <b>待 lead 定</b>；
+    ④ <code>hero-anim.json</code> 手指骨轨道与新 22 骨主角会产生少量 “No target node found” 警告（不影响动作/命中）。
+  </p>
+</section>
+
+<!-- ===================== GAPS ===================== -->
+<section id="gaps">
+  <h2>已知缺口（必须保留，不当作已完成）</h2>
+  <div class="gap">
+    <h3>1. <code>tower.glb</code> 缺（后山跑的是程序化九层塔兜底，需 lead 从本机放）</h3>
+    <ul>
+      <li>B4 报告核查：当前克隆与 1020 个历史提交 / 324 个分支中均未找到 <code>tower.glb</code>（也无 <code>pagoda/stupa</code> 同名模型）；
+        <code>docs/30-tower-and-realm-prompts.md</code> 记录塔素材存于 lead 本机 <code>C:\古风\assets3d\tower-main.glb</code>（未提交）。</li>
+      <li>现状：<code>loadTower()</code> 仍优先加载 <code>public/assets/tower.glb</code>，缺失时走
+        <code>buildTowerFallback()</code> 程序化九层八角塔兜底（第二轮压成冷灰剪影）。
+        <b>因此本页后山相关截图/录屏里的塔是程序化兜底塔，不是真塔模型。</b></li>
+      <li>需 lead 操作：从本机把真模型放到 <code>public/assets/tower.glb</code>（或放 <code>public/assets/mega/glb/</code> 后改 <code>loadTower()</code> 路径），
+        放好后零改代码优先加载真模型；放完需重拍后山对照/录屏。</li>
+      <li>来源：<a href="../../../handoff/REPORT_R22v2-B4.md">REPORT_R22v2-B4.md</a> §7.2；<a href="../../r22v2/B4/round2/metrics.json">round2/metrics.json</a>（<code>towerSearch.towerGlbFound=false</code>）。</li>
+    </ul>
+
+    <h3>2. 无 GPU 环境，只能给软件渲染指标</h3>
+    <ul>
+      <li>B4 round2：headless Chrome + SwiftShader（无 <code>/dev/dri</code>）；1920×1080 <code>?q=high</code>：
+        <code>readyMs=1825</code>、<code>firstFrameMs=23160</code>、<code>wallToWarmSeconds=58.4</code>；
+        390×844 <code>?q=mid</code>：<code>readyMs=3589</code>、<code>firstFrameMs=21744</code>；
+        B4 报告明确「firstFrameMs 主要是 SwiftShader 首次编译着色器耗时，<b>不能代表真实 GPU 首帧</b>」，SwiftShader 下 rAF 约 0.1–1 fps。</li>
+      <li>B5：<code>perf/first-frame-fps.json</code> 实测渲染器
+        <code>ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)</code>，<code>software=true</code>；
+        1920×1080 墙钟首帧 3.3–3.9s、无头 rAF 0.45 fps（2 帧/4.46s）、<code>gl.finish</code> 单帧 2.4ms、drawCalls 315 / triangles 141,442；
+        真机 30/60fps <b>未测，标 BLOCKED（需真机 GPU 复测）</b>。</li>
+      <li>结论：本页所有帧率/首帧数字均为软件渲染口径，<b>不得当作真机性能验收</b>；真机 GPU（独显/核显）复测待 lead/用户安排。</li>
+    </ul>
+
+    <h3>3. B2 低模是三视图的近似还原，需不需要美术细化（待 lead 定）</h3>
+    <ul>
+      <li>B2 用 Blender 4.2.3 无头程序化放样 + 程序化 PBR 图集（基色/法线/ORM）建模，无美术外包/无手绘贴图；
+        目标是可辨识的轮廓/配色/关键道具/甲片衣纹走向，<b>不是 1:1 还原三视图线稿</b>（手部闭环与风格统一已人工挑图复核）。</li>
+      <li>B2 报告原话：「风格是程序化低模写实化近似……<b>待 lead 定：如要更贴概念稿，需要美术在 Blender 里对现骨架 GLB 做二次细化（骨架/clips/接线可直接复用）</b>」。</li>
+      <li>另：角色 GLB 未加法线/手指骨；22 骨与现有 ualanim/hero-anim 够用，指纹级手指姿势需另加 30 根指骨（不影响现有绑定）。</li>
+      <li>来源：<a href="../../../handoff/REPORT_R22v2-B2.md">REPORT_R22v2-B2.md</a>「已知残留 / 未做 / 待 lead 定」；<a href="../../r22v2/B2/models/audit.json">B2/models/audit.json</a>。</li>
+    </ul>
+  </div>
+
+  <h3>其他观察到的缺口（如实列出）</h3>
+  <ul>
+    <li><b>五技能影像不齐：</b>B5 <code>acceptance.json</code> 五技能均 cast 成功并命中，但截图只有翻天印；
+      30s 录屏只覆盖九剑 / 斩空诀 / 翻天印 3 次施放；<b>七十二剑 / 万剑归一暂无独立截图或片段</b>。</li>
+    <li><b>录屏非真机实时：</b>B4 36s 流程片为实机帧合成（无 GPU 无法实时 30fps 录屏）；B5 30s 录屏为 180 个真实渲染帧按 6fps 采样、30fps 封装；
+      两者都<b>不是</b>连续真机 30/60fps 录制。</li>
+    <li><b>后山录屏时长：</b>现有后山流程片为 36s，不是 30s；是否满足 M0「30 秒录屏（后山 + 大世界）」口径，<b>待 lead 定</b>。</li>
+    <li><b>B3 画面可见性：</b><code>abyss-cast-q-1920.png</code> 与 <code>abyss-cast-r-1920.png</code> 整体偏暗，只能作动作/参数核对，不足以证明技能视觉表现。</li>
+    <li><b>B2 390 缺一项：</b>B2 交付中守灯人实机只有 1920 图，没有 <code>backhill-ember-keeper-390.png</code>。</li>
+    <li><b>B4 依赖项：</b>克隆中 <code>jindeng.html</code> 源页缺失（构建脚本既有跳过），推门 <code>court → jindeng.html</code> 需完整发布包含该页后验证；
+      B5 报告记录 <code>backhill.html</code> 基线控制台有 5 条 404（缺 gitignored 根 GLB 的降级加载，非本次改动）。</li>
+    <li><b>B5/B6 入口：</b>B6 入口卡未做（<code>index.html</code> 标题/舆图入口、<code>scenes.js</code>、<code>sw.js</code> 缓存、<code>publish.sh</code>/<code>release-check</code> 纳入 <code>yunjian.html</code> 与 <code>dist/yunjian.*</code>）。</li>
+    <li><b>构建/部署：</b>本卡按要求未跑 <code>build-*</code>、vite、<code>release-check</code>、<code>publish.sh</code>，未部署；本页所有门禁日志均为来源分支交付时记录，不是本次重跑。</li>
+  </ul>
+</section>
+
+<!-- ===================== PENDING ===================== -->
+<section id="pending">
+  <h2>待定 / 未定稿标注（按来源保留，未删除）</h2>
+  <table>
+    <thead><tr><th>来源</th><th>原标注</th><th>状态（保留）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>B1 NOTES / REPORT</td>
+        <td>5 张三视图为「概念稿 · 非最终素材（不得直接进包）」，<b>未写「已定稿」</b>；不得作为最终立绘/贴图/商店素材进包。</td>
+        <td><span class="badge b-bad">概念稿 / 未定稿</span></td>
+      </tr>
+      <tr>
+        <td>B1 REPORT §6</td>
+        <td><b>待 lead 定</b>：① 是否接受当前 AI 底图精度直接进 B2 建模；② 04 灯婢仍略偏插画是否够用 / 05 是否补更佝偻体态；
+          ③ 生图平台条款与生成标识裁剪风险口径；④ M0 闸 3 张（01/02/03）是否过闸。</td>
+        <td><span class="badge b-warn">待 lead 定</span></td>
+      </tr>
+      <tr>
+        <td>B2 REPORT</td>
+        <td><b>待 lead 定</b>：如要更贴概念稿，需美术在 Blender 对现骨架 GLB 二次细化；当前程序化低模是否为可接受终版未定。</td>
+        <td><span class="badge b-warn">待 lead 定</span></td>
+      </tr>
+      <tr>
+        <td>B3 REPORT</td>
+        <td><b>待 lead 定</b>：守塔人/旧影是否进入实际战斗 AI；旧影半透明墨烟方案是否接受（或改不透明+烟粒子）。</td>
+        <td><span class="badge b-warn">待 lead 定</span></td>
+      </tr>
+      <tr>
+        <td>B4 REPORT</td>
+        <td>真机 30fps/首帧 ≤2.5s 需 lead 实机确认；<code>tower.glb</code> 需 lead 从本机放；<code>jindeng.html</code> 源页缺失；流程片为实机帧合成而非实时录屏。</td>
+        <td><span class="badge b-warn">待 lead 定 / 待补</span></td>
+      </tr>
+      <tr>
+        <td>B5 REPORT</td>
+        <td>真机 GPU FPS/首帧 <b>BLOCKED（需真机 GPU 复测）</b>；录屏为 6fps 采样封装；B6 入口卡未做；存档旧键只读迁移口径已留档。</td>
+        <td><span class="badge b-warn">BLOCKED / 待 lead 定</span></td>
+      </tr>
+      <tr>
+        <td>B1 NOTES</td>
+        <td>仓库内依据与 AI 披露口径：对外使用须按 P-04 同口径补 AI 披露与生成记录（<b>待 lead 定</b>）。</td>
+        <td><span class="badge b-warn">待 lead 定</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<section id="sources">
+  <h2>来源 commit 与取法（汇总图/素材怎么取）</h2>
+  <p>
+    本页所需的全部图片、视频、日志与 JSON 已随本分支按来源原路径收集到同一棵树，<b>未重复复制、未做软链</b>，
+    索引页全部用相对路径引用（打开本页即可离线查看）。来源目录与 commit 对照：
+  </p>
+  <table>
+    <thead><tr><th>内容</th><th>分支 @ commit</th><th>仓库内路径</th><th>文件数（主要素材）</th></tr></thead>
+    <tbody>
+      <tr><td>人物三视图概念稿 5 张 + NOTES</td><td><code>deliver/R22v2-B1 @ d1a7d28</code></td><td><code>docs/art/character-sheets/</code></td><td>5 PNG + NOTES.md</td></tr>
+      <tr><td>五角色建模预览 + 后山实机截图 + audit</td><td><code>deliver/R22v2-B2 @ f219ede</code></td><td><code>docs/review/r22v2/B2/</code></td><td>19 PNG + audit.json</td></tr>
+      <tr><td>动作绑定实机截图/录屏/日志</td><td><code>deliver/R22v2-B3 @ b230708</code></td><td><code>docs/review/r22v2/B3/</code></td><td>13 PNG + 2 MP4 + JSON/LOG</td></tr>
+      <tr><td>后山第二轮 before/after/流程片/metrics/gates</td><td><code>deliver/R22v2-B4 @ 1cd4bce</code></td><td><code>docs/review/r22v2/B4/round2/</code></td><td>31 PNG + 2 MP4 + metrics.json + gates</td></tr>
+      <tr><td>大世界三锚点/30s 录屏/技能破坏证据</td><td><code>deliver/R22v2-B5 @ e2e7985</code></td><td><code>docs/review/r22v2/B5/</code></td><td>11 PNG + 1 MP4 + JSON/LOG/tools</td></tr>
+      <tr><td>来源交付报告（供复核标注）</td><td>各分支同上</td><td><code>docs/handoff/REPORT_R22v2-B1..B5.md</code></td><td>5 MD</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    <b>取法：</b>在克隆内执行 <code>git checkout deliver/R23-M0 -- docs/review/r23/M0 docs/art/character-sheets docs/review/r22v2/B2 docs/review/r22v2/B3 docs/review/r22v2/B4/round2 docs/review/r22v2/B5 docs/handoff/REPORT_R22v2-B1.md docs/handoff/REPORT_R22v2-B2.md docs/handoff/REPORT_R22v2-B3.md docs/handoff/REPORT_R22v2-B4.md docs/handoff/REPORT_R22v2-B5.md</code>；
+    或单文件取：<code>git show &lt;commit&gt;:&lt;path&gt; &gt; &lt;file&gt;</code>。浏览器直接打开
+    <code>docs/review/r23/M0/index.html</code> 即可离线查看。视频为浏览器可直接播放的 H.264 MP4。
+  </p>
+  <p class="note">
+    本分支基线：<code>origin/main @ dcdb6285543deb2473fe8b7b074efd267ac21655</code>；
+    本次只新增 <code>docs/review/r23/M0/index.html</code>、<code>docs/handoff/REPORT_R23-M0.md</code> 并收集上述 <code>docs/</code> 素材，未改 <code>src/**</code>、入口 HTML、构建脚本或版本号。
+  </p>
+</section>
+
+<footer>
+  灵墟 · R-23 第 1 批 M0 概念闸材料汇编 · 交付分支 <code>deliver/R23-M0</code> ·
+  素材来源 B1–B5（commit 见上）· 所有「概念稿/未定稿/待 lead 定」标注保留，不视为已完成。
+</footer>
+</main>
+</body>
+</html>
