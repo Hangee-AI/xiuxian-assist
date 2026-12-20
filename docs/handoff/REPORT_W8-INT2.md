@@ -1,24 +1,25 @@
-# 结论：部分 PASS（W8 A/B/C/D/E 主体已整成 `deliver/W8-INT2`；`node --check` / `validate-content` / `release-check` 全绿；**待叠 H4only**）
+# 结论：PASS（W8 A/B/C/D/E 主体 + H1–H4 已叠成 `deliver/W8-INT2`；`node --check` / `validate-content` / `build:all` / `release-check` 全绿，66 PASS / 0 FAIL）
 
 ## 0. 范围与基线
 
 - 仓库：`https://github.com/Hangee-AI/xiuxian-assist.git`
 - 基线：`origin/main` = `0484be026326c7b404e10212865b026d8585c7db`（`main` 最新；`d5fd84d` 已核对为其祖先）
 - 集成分支：`deliver/W8-INT2`（从 `origin/main` 拉出；未 force、未推 `main`、未推 `lingxu/integration`）
-- 合并范围：`git ls-remote` 列出的全部 `deliver/W8-*` 中，排除全部 `W8-J*`、排除旧集成分支 `W8-INT`，纳入 A/B/C/D/E 共 **24 条**分支；旧 `B1/B2/B3` 被 `W8-B-MIX` 取代，未重复合入。
+- 合并范围：`git ls-remote` 列出的全部 `deliver/W8-*` 中，排除全部 `W8-J*`、排除旧集成分支 `W8-INT`，纳入 A/B/C/D/E 共 **24 条**分支；旧 `B1/B2/B3` 被 `W8-B-MIX` 取代，未重复合入；随后在 `deliver/W8-INT2` 上合并 `deliver/R21-H4only`（tip `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`），完成 H1–H4 叠加。
 - 版本号：集成过程未手工改版本号；当前 `package.json` / `app-version.json` / `lock` 的 `1.0.0` 全部由 `deliver/W8-A1` 分支提交 `3a982a7` 带入（如需维持 rc.2 口径，属 lead 裁决项）。
 
 ## 1. 分支清点（ls-remote 证据）
 
 证据：[`docs/review/w8/INT2/ls-remote.txt`](../review/w8/INT2/ls-remote.txt)
 
-### 1.1 已纳入（24 条）
+### 1.1 已纳入（W8 24 条 + H4only 1 条）
 
 `W8-A1`、`W8-A2`、`W8-A3`、`W8-A4`、`W8-A5`、`W8-A7`、
 `W8-B-MIX`（取代 B1/B2/B3）、`W8-B4`、`W8-B5`、`W8-B6`、`W8-B7`、
 `W8-C1`、`W8-C2`、`W8-C3`、`W8-C4`、
 `W8-D1`、`W8-D2`、`W8-D3`、`W8-D4`、`W8-D5`、`W8-D6`、
-`W8-E1`、`W8-E2`、`W8-E4`。
+`W8-E1`、`W8-E2`、`W8-E4`；
+以及 `deliver/R21-H4only`（`3cc6a81`，H1–H4 剥离到最新 main 的交付分支）。
 
 - `W8-C3` 不在最低清单中，但远端实际存在，按「A/B/C/D/E 全部纳入」一并合入。
 - `W8-A6`、`W8-E3`：**远端不存在 / 未交付**（`ls-remote` 中无 `refs/heads/deliver/W8-A6`、`refs/heads/deliver/W8-E3`）。
@@ -64,8 +65,9 @@
 | 22 | `deliver/W8-E1` | `c48a49eb7dd4fe1bc385559640526dc1c126c868` | `a8556d31f9b4f2fe242cc659e5efb4583b282cee` | 无 | — |
 | 23 | `deliver/W8-E2` | `612c9dae1608d549fa9dfc5a91af04dbebf58db4` | `c6ec1335629277f056d99c21d5614ce239b2257f` | 无 | — |
 | 24 | `deliver/W8-E4` | `d506000ded44a5279518f71a35677454b7f1743b` | `431a9a82c67f4de614b26e08b39772ede07f3243` | 无 | — |
+| 25 | `deliver/R21-H4only` | `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996` | `63ed882eb572f0f4edb7d6f3d37793d6b09684ec` | 有 | `src/main.js`：H3 入口流程采用 H4only 侧，保留 W8-A2 制作名单结构并合入 H4only 的标题字体说明；受保护文件一律取 H4only（逐字节一致），见 §3.5 与 §5 |
 
-合计：24 条纳入；冲突 3 条（D6、B-MIX、C1），均按内容语义解决；其余 21 条干净合入。
+合计：W8 24 条 + H4only 1 条 = 25 条纳入；冲突 4 条（D6、B-MIX、C1、H4only），均按语义/保护优先级解决；其余 21 条干净合入。
 
 ## 3. 冲突裁决摘要
 
@@ -76,16 +78,18 @@
 3. **C1 × A4 · `docs/packaging/P-21-playtest-kit.md`（2 个冲突块）**
    - 采用 C1 的 1.0.0 五人试玩执行包骨架与新执行步骤；保留 A4 的 R-19-01 FINAL 数字口径（含默认 seed 10/12）与 0/5、AI 披露等红线。
 4. **四类受保护文件（scenes / bgm / audio / title）**
-   - 本轮 W8 A/B/C/D/E 合入过程中**未发生**这四类文件的冲突。
-   - 当前最终树相对 `main` 仅 `index.html`、`scenes.html`、`src/scenes.js`、`src/main.js`、`scripts/release-check.mjs` 有改动；`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、字体资源保持与 `main` 一致。
-   - H1–H4 待叠状态见 §5。
+   - W8 A/B/C/D/E 合入过程中未发生这四类文件的冲突；叠 `R21-H4only` 时按要求做**整文件覆盖**：`src/scenes.js`、`scenes.html`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`index.html`、`public/assets/fonts/*` 全部取 `deliver/R21-H4only@3cc6a81` 版本。
+   - 覆盖结果：W8 写在这些受保护文件里的改动（如 W8-B7 终章致谢卡的 scenes 段、W8-B5 标题公告条与 A2 的 index noscript）不再留存在这些文件内；W8 其余主体（含 A2 在 `src/main.js` 的制作名单/AI 声明、`src/main.js` 的 H3 入口流程与字体说明合并）保留。
+5. **`R21-H4only` × W8-INT2 · `src/main.js`（2 个冲突块）**
+   - 说明面板「入口」行采用 H4only 侧（H3 进场流程：新开一世/继续命途均先进山门全景，text 序章 `?prologue=1`），同时保留 W8-A2 的「制作名单」入口行。
+   - 制作名单块保留 W8-A2 的分节结构（制作分工 / AI 与素材声明 / 致谢），并入 H4only 侧新增的「引擎」「主题曲」与标题书法字体说明；未丢失任一侧有效内容。
 
 ## 4. 验收结果
 
 ### 4.1 `node --check`
 
 - 范围：`origin/main..HEAD` 变更的 JS/MJS（排除 `deliver/` 素材脚本产物）。
-- 结果：**OK=14 / FAIL=0**（记录见 [`node-check.log`](../review/w8/INT2/node-check.log)）。
+- 结果：**OK=20 / FAIL=0**（记录见 [`node-check.log`](../review/w8/INT2/node-check.log)）。
 
 ### 4.2 `validate-content`
 
@@ -95,34 +99,327 @@
 ### 4.3 `release:check`
 
 - 环境说明：clone 初始无 `node_modules` / `dist`；先 `npm ci --ignore-scripts`，再 `npm run build:all`（exit 0），再 `node scripts/release-check.mjs`。
-- 结果：**exit 0；60 PASS / 0 FAIL；全部通过**（记录见 [`release-check.log`](../review/w8/INT2/release-check.log)；构建尾日志见 [`build-all-tail.log`](../review/w8/INT2/build-all-tail.log)）。
+- 结果：**exit 0；66 PASS / 0 FAIL；全部通过**（记录见 [`release-check.log`](../review/w8/INT2/release-check.log)；构建尾日志见 [`build-all-tail.log`](../review/w8/INT2/build-all-tail.log)）。
+- 版本断言合并说明：`scripts/release-check.mjs` 自动合并后既保留 W8-A1 的 `EXPECTED_VERSION='1.0.0'`，也保留 H4only 新增门禁；输出含 `PASS package.json 版本 = 1.0.0`，66 PASS / 0 FAIL。
 - 构建日志中的 `missing asset` 提示（如已按 D3/D5 下线的 `voice/bgm/bgm-1..4.mp3`、未随仓库克隆的 glb）不导致门禁失败；未伪造产物。
-- **petal3d 口径**：当前最终树的 `scripts/release-check.mjs` 中**不存在 petal3d 相关断言**（仅 `package.json` 保留基线原有 `build:petal3d` 脚本）；最终树未引入 `petal3d.html`，也未改 `src/petal3d/*`（`git diff origin/main..HEAD` 中无 petal3d 变更）。未硬改任何检查脚本。若后续叠 H4only 时带入 petal3d 发布链断言，将按 rc.3 是否含 petal3d 单独说明，不硬改。
+- **petal3d 口径**：当前最终树的 `scripts/release-check.mjs` 中**不存在 petal3d 相关断言**（仅 `package.json` 保留基线原有 `build:petal3d` 脚本）；最终树无 `petal3d.html`，`git diff origin/main..HEAD` 中无 petal3d 变更，`git diff origin/deliver/R21-H4only HEAD` 中也无 petal3d/J 相关差异；`scripts/release-check.mjs` / `pack.mjs` / `publish.sh` / `sw.js` 均无 petal3d 引用（`pack.mjs` 中的 `petal.html` 为基线既有 2D/留档清单，不是 petal3d）。未硬改任何检查脚本。
+
+### 4.4 `build:all`
+
+- 命令：`rm -rf dist abyss.js petal2d.js secret-realm.bundle.js shijing.js walk.js yujian.js && npm run build:all`
+- 结果：**exit 0**（详见 [`build-all-tail.log`](../review/w8/INT2/build-all-tail.log)、[`build-all-status.txt`](../review/w8/INT2/build-all-status.txt)）。
 
 ## 5. 最终树与 `deliver/R21-H4only` 的重叠文件比对
 
-**状态：待叠 H4only（未完成）**
+**状态：已叠 H4only（`3cc6a81`）**
 
-- 收尾查远端（截至 2026-12-20T03:50:35Z）：`deliver/R21-H4only` **尚未推送 / 不存在**（见 [`ls-remote.txt`](../review/w8/INT2/ls-remote.txt)、[`scope-check.log`](../review/w8/INT2/scope-check.log)、[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)；远端当时只有 `deliver/R21-H1`～`deliver/R21-H5`）。
-- 因此**尚无法**对 `deliver/R21-H4only` 做逐字节重叠比对；本报告不声称「最终树 = W8 主体 + H1–H4」已完成。
-- 当前最终树中四类受保护文件的状态（SHA-1 与变更对照见 [`protected-files.txt`](../review/w8/INT2/protected-files.txt)）：
+- 合并前 `git ls-remote` 核对：`origin/deliver/R21-H4only` tip = `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`；合并提交 = `63ed882eb572f0f4edb7d6f3d37793d6b09684ec`。
+- 受保护文件逐字节比对（`git diff --quiet origin/deliver/R21-H4only HEAD -- <paths>` 全为 0，`git diff --stat` 输出为空；证据见 [`protected-overlap.txt`](../review/w8/INT2/protected-overlap.txt)）：
 
-| 文件 | 当前树 blob SHA | 相对 main | H1–H4 覆盖预期 |
-|---|---|---|---|
-| `src/scenes.js` | `e5467db220305a6013102e9427031ced724b9ba2` | 被 W8 链改动 | H1 覆盖 |
-| `scenes.html` | `65a69d0d085bfd608deb4fbf18d5998a2658c378` | 被 W8 链改动 | 待 H4only 比对（H1–H4 胜出） |
-| `src/bgm.js` | `5c5aa5d373b680693bb0521b94753276dd09849a` | 未改 | H4 覆盖 |
-| `src/audio.js` | `431c9dc4de0dfb0f6ce61ee50db7a96a1b582564` | 未改 | H4 覆盖 |
-| `src/title-theme.js` | `cad58a3b8d92da99958a1227b98d6b77af45a95d` | 未改 | H4 覆盖 |
-| `index.html` | `3c95ec428ad18cb0faab834cf20818da9fb681f2` | 被 W8 链改动 | H2/H3 覆盖标题段与字体引用；W8 非标题改动需保留 |
-| `public/assets/fonts/*` | 主分支基线无新增字体 | 未改 | H2/H3/H4 新增 OFL 子集（6 个文件） |
+| 文件 | 最终树 blob SHA | 与 H4only 逐字节一致 |
+|---|---|---|
+| `src/scenes.js` | `ac42bd2417db83e7e1d3db40efafade63bf92dc0` | YES |
+| `scenes.html` | `e559c3f81cde6cfe79fd1dbe5f82f2c3479928f1` | YES |
+| `src/bgm.js` | `2fd00fdf81ec918bd6c462c007b4192077bfa538` | YES |
+| `src/audio.js` | `3d8358854d1ed9fbe5f28b2c85f68c8bb4594746` | YES |
+| `src/title-theme.js` | `c21bb2085850f4dbc316c3ba72ef96311145f28e` | YES |
+| `index.html` | `30b6047403b9c3deb53ad830383dc20adc5a502e` | YES |
+| `public/assets/fonts/*` | 6 个新增文件（3 个 woff2 + 3 个 OFL 许可） | YES |
 
-- 后续动作（待 lead / H4only 卡推送后由本卡收尾）：`git fetch origin deliver/R21-H4only` → 在 `deliver/W8-INT2` 上再 `git merge --no-ff origin/deliver/R21-H4only`，冲突处严格按「H1–H4 胜出」解决四类文件，再重跑三项门禁并逐字节比对四类文件。
+- `git diff --stat origin/deliver/R21-H4only HEAD -- src/scenes.js scenes.html src/bgm.js src/audio.js src/title-theme.js index.html public/assets/fonts`：**空输出（0 差异）**。
+- 两个树的总体 `git diff --stat origin/deliver/R21-H4only HEAD`：**278 files changed, 47093 insertions(+), 9914 deletions(-)**，这是预期的「W8 主体（文档/物料/证据/版本等）+ H4only 的 H1–H4 文件」差异；完整输出见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat)，并全文贴在 §7。
+- 由 H1–H4 覆盖/合并的代码文件清单（相对 main 的 H4only 交集）：受保护整文件 `index.html`、`src/scenes.js`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`scenes.html`、`public/assets/fonts/*`；以及 `src/main.js`（H3 入口流程 + H4 字体说明，与 W8-A2 制作名单合并保留）、`src/pano.js`、`src/prologue.js`、`scripts/pack.mjs`、`scripts/publish.sh`、`scripts/release-check.mjs`（66 项门禁）、`yujian.html`、`panorama.html`。未引入 J/petal3d 入口或改动（见 [`scope-check.log`](../review/w8/INT2/scope-check.log)）。
+- 说明：按「受保护文件与 H4only 逐字节一致」要求，W8 对 `scenes.html`（B7 终章致谢卡样式）、`src/scenes.js`（B7 逻辑等）、`index.html`（B5 标题公告条 / A2 noscript）的改动被 H4only 整文件覆盖；这是本卡「H1–H4 胜出」规则的直接结果，其余 W8 主体交付（报告、证据、文档、物料、A2 的 `src/main.js` 制作名单等）均保留。
 
 ## 6. 推送回执
 
-- 推送目标：`origin deliver/W8-INT2`（新分支，非 force）
-- 已推送报告提交：`2cfa87a2f58a2fa360d150937d9c6431ec14f944`；`git ls-remote --heads origin refs/heads/deliver/W8-INT2` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）。
-- 未推送 `main`、未推送 `lingxu/integration`、未 force。
+- 推送目标：`origin deliver/W8-INT2`（非 force）
+- 待推送后回填 `git ls-remote` 证据与分支 tip SHA。
 - 推送前已清 `credential.helper`；仅用进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`、Password=token），脚本已删除；token 未落盘、未进 remote URL / commit message / 报告 / 日志。
 - 推送回执证据：[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)。
+
+## 7. 附：`git diff --stat origin/deliver/R21-H4only HEAD` 全文
+
+> 包含本报告自身；受保护文件已不在差异列表内（逐字节一致）。完整证据亦见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat)。
+
+```text
+ CHANGELOG.md                                       |    70 +
+ README.md                                          |    13 +-
+ THIRD_PARTY_LICENSES.txt                           |    92 +-
+ app-version.json                                   |     4 +-
+ assets/CREDITS.md                                  |    11 +
+ .../__pycache__/validate_materials.cpython-313.pyc |   Bin 0 -> 17227 bytes
+ deliver/W8-B-MIX/build_store_assets.py             |   280 +
+ deliver/W8-B-MIX/build_trailer.py                  |   543 +
+ deliver/W8-B-MIX/finalize_materials.py             |   249 +
+ deliver/W8-B-MIX/source-manifest.json              |   203 +
+ deliver/W8-B-MIX/validate_materials.py             |   290 +
+ docs/handoff/PressKit.md                           |   114 +
+ docs/handoff/REPORT_W8-A1.md                       |    98 +
+ docs/handoff/REPORT_W8-A2.md                       |   111 +
+ docs/handoff/REPORT_W8-A3.md                       |    71 +
+ docs/handoff/REPORT_W8-A4.md                       |   129 +
+ docs/handoff/REPORT_W8-A5.md                       |    77 +
+ docs/handoff/REPORT_W8-A7.md                       |   157 +
+ docs/handoff/REPORT_W8-B-MIX.md                    |    61 +
+ docs/handoff/REPORT_W8-B1.md                       |    68 +
+ docs/handoff/REPORT_W8-B2.md                       |    97 +
+ docs/handoff/REPORT_W8-B3.md                       |    75 +
+ docs/handoff/REPORT_W8-B4.md                       |   117 +
+ docs/handoff/REPORT_W8-B5.md                       |    83 +
+ docs/handoff/REPORT_W8-B6.md                       |   102 +
+ docs/handoff/REPORT_W8-B7.md                       |    76 +
+ docs/handoff/REPORT_W8-C1.md                       |    89 +
+ docs/handoff/REPORT_W8-C2.md                       |    71 +
+ docs/handoff/REPORT_W8-C3.md                       |   147 +
+ docs/handoff/REPORT_W8-C4.md                       |    80 +
+ docs/handoff/REPORT_W8-D1.md                       |   138 +
+ docs/handoff/REPORT_W8-D2.md                       |   101 +
+ docs/handoff/REPORT_W8-D3.md                       |   155 +
+ docs/handoff/REPORT_W8-D4.md                       |   124 +
+ docs/handoff/REPORT_W8-D5.md                       |   156 +
+ docs/handoff/REPORT_W8-D6.md                       |   141 +
+ docs/handoff/REPORT_W8-E1.md                       |   153 +
+ docs/handoff/REPORT_W8-E2.md                       |    84 +
+ docs/handoff/REPORT_W8-E4.md                       |    82 +
+ docs/handoff/REPORT_W8-INT2.md                     |   128 +
+ docs/handoff/rehearsal/W8-A7/01-probe-rc2.log      |    15 +
+ docs/handoff/rehearsal/W8-A7/02-snapshot-rc2.log   |     8 +
+ .../handoff/rehearsal/W8-A7/03-dryrun-to-0.3.1.log |    26 +
+ .../rehearsal/W8-A7/04-dryrun-to-1.0-rc2.log       |     8 +
+ .../rehearsal/W8-A7/05-dryrun-doc-hash-2d5c76b.log |     6 +
+ .../rehearsal/W8-A7/06-local-bare-rehearsal.log    |    76 +
+ .../handoff/rehearsal/W8-A7/07-ls-remote-after.log |     4 +
+ docs/handoff/rehearsal/W8-D4/k20r-recheck.log      |    53 +
+ .../rehearsal/W8-D4/legal-config-runtime-check.log |    14 +
+ .../rehearsal/W8-D4/legal-placeholder-check.log    |    36 +
+ docs/handoff/rehearsal/W8-E1/check-chain.log       |    14 +
+ docs/handoff/rehearsal/W8-E1/metrics-gate.log      |    25 +
+ .../W8-E1/online-forbidden-audio-cachebust.log     |    14 +
+ .../W8-E1/online-forbidden-audio-probe.log         |    12 +
+ .../rehearsal/W8-E1/online-probe-and-tree.log      |    18 +
+ docs/handoff/rehearsal/W8-E1/test-endings.log      |   122 +
+ docs/handoff/rehearsal/W8-E1/test-fates.log        |   114 +
+ docs/handoff/rehearsal/W8-E1/test-first-hour.log   |   137 +
+ docs/handoff/rehearsal/W8-E1/test-ledger.log       |   247 +
+ docs/handoff/rehearsal/W8-E1/test-save.log         |    17 +
+ docs/handoff/rehearsal/W8-E1/validate-content.log  |   102 +
+ docs/packaging/A-21-rights-ledger.md               |    27 +-
+ docs/packaging/AI-ART-LEDGER-v3.md                 |   299 +
+ docs/packaging/CREDITS.md                          |    51 +
+ docs/packaging/FAQ.md                              |   212 +
+ docs/packaging/K-20R-user-checklist.md             |     2 +
+ docs/packaging/K-26-achievements.md                |   211 +-
+ docs/packaging/K-26-cloud-save.md                  |    67 +
+ docs/packaging/L-02-rights-ledger.json             | 35747 ++++++++++++++-----
+ docs/packaging/L-02-rights-ledger.md               |     3 +-
+ docs/packaging/LAUNCH-SOCIAL-PLAN.md               |   231 +
+ docs/packaging/LEGAL-USER-FILL-1.0.md              |   188 +
+ docs/packaging/P-01-product-truth.md               |    30 +-
+ docs/packaging/P-02-steam-page.md                  |    18 +-
+ docs/packaging/P-05-market-pricing.md              |     8 +-
+ docs/packaging/P-06-audio-voice.md                 |     2 +
+ docs/packaging/P-07-social-devlog.md               |     2 +-
+ docs/packaging/P-08-press-kit.md                   |    10 +-
+ docs/packaging/P-10-community.md                   |     4 +-
+ docs/packaging/P-11-store-copy.md                  |    12 +-
+ docs/packaging/P-15-consistency.md                 |     2 +-
+ docs/packaging/P-16-press-kit.md                   |    18 +-
+ docs/packaging/P-18-demo-and-changelog.md          |    26 +-
+ docs/packaging/P-19-community-execution.md         |    16 +-
+ docs/packaging/P-20-store-assets-v1.md             |    22 +-
+ docs/packaging/P-21-playtest-kit.md                |   586 +-
+ docs/packaging/P-21-w5-playtest-host-kit.md        |     4 +-
+ docs/packaging/P-22-store-final.md                 |     6 +-
+ docs/packaging/P-23-trailer-final.md               |     4 +-
+ docs/packaging/P-25-press-kit.md                   |    24 +-
+ docs/packaging/P-26-community-devlog.md            |    16 +-
+ docs/packaging/P-27-store-page-design.md           |    18 +-
+ docs/packaging/P-28-audio-plan.md                  |     2 +
+ docs/packaging/P-29-launch-checklist.md            |     2 +-
+ docs/packaging/P-30-one-pager.md                   |     4 +-
+ docs/packaging/P-30-store-assets.md                |    14 +-
+ docs/packaging/P-30-store-copy.md                  |     8 +-
+ docs/packaging/RELEASE-CHECKLIST-1.0.md            |   176 +
+ docs/packaging/RELEASE-DAY-CHECKLIST.md            |     6 +-
+ docs/packaging/RELEASE-DAY-QUICK-CARD.md           |   139 +-
+ docs/packaging/RELEASE-NOTES-1.0.0.md              |    45 +
+ docs/packaging/ROADMAP-1.1.md                      |   106 +
+ docs/packaging/STEAM-AI-DISCLOSURE.md              |   125 +
+ docs/packaging/W6-13-trailer-kit.md                |     8 +-
+ docs/packaging/W8-D3-asset-manifest.csv            |  1644 +
+ docs/packaging/playtest-kit-1.0/01-host-script.md  |   152 +
+ .../packaging/playtest-kit-1.0/02-observe-sheet.md |   105 +
+ .../playtest-kit-1.0/03-feedback-survey.md         |   129 +
+ .../playtest-kit-1.0/04-consent-privacy.md         |   152 +
+ .../playtest-kit-1.0/05-summary-template.md        |   188 +
+ docs/packaging/playtest-kit-1.0/PACKING-GUIDE.md   |    92 +
+ .../playtest-kit-1.0/summary-template.csv          |     6 +
+ docs/packaging/playtest/PLAYER-HANDOUT.md          |    40 +
+ docs/packaging/playtest/POST-PLAYTEST-FIX-PLAN.md  |   287 +
+ .../2026-12-19-1.0.0-rc2-live.json                 |   170 +
+ .../release-snapshots/ROLLBACK-TARGETS-1.0.0.json  |    46 +
+ .../release-snapshots/ROLLBACK-TARGETS-1.0.0.md    |    33 +
+ .../store-assets/tools/check-store-assets.mjs      |     8 +-
+ docs/review/w7/CLEAN/SCOPE_TABLE.md                |    36 +
+ docs/review/w8/A1/probe.json                       |     7 +
+ docs/review/w8/A1/probe.mjs                        |    98 +
+ docs/review/w8/A1/release-check.log                |    62 +
+ docs/review/w8/A1/sha256.txt                       |     7 +
+ docs/review/w8/A2/credits-1440-bottom.png          |   Bin 0 -> 425754 bytes
+ docs/review/w8/A2/credits-1440.png                 |   Bin 0 -> 397392 bytes
+ docs/review/w8/A2/credits-390-bottom.png           |   Bin 0 -> 106112 bytes
+ docs/review/w8/A2/credits-390.png                  |   Bin 0 -> 96033 bytes
+ docs/review/w8/A2/links.txt                        |    10 +
+ docs/review/w8/A2/probe.json                       |   208 +
+ docs/review/w8/A2/probe.mjs                        |   206 +
+ docs/review/w8/A3/test-save.log                    |    31 +
+ docs/review/w8/B-MIX/build-trailer.log             |    23 +
+ docs/review/w8/B-MIX/finalize.log                  |     4 +
+ docs/review/w8/B-MIX/frames/16x9-1.6s.jpg          |   Bin 0 -> 112458 bytes
+ docs/review/w8/B-MIX/frames/16x9-22.0s.jpg         |   Bin 0 -> 150130 bytes
+ docs/review/w8/B-MIX/frames/16x9-48.0s.jpg         |   Bin 0 -> 65473 bytes
+ docs/review/w8/B-MIX/frames/9x16-1.4s.jpg          |   Bin 0 -> 68890 bytes
+ docs/review/w8/B-MIX/frames/9x16-28.0s.jpg         |   Bin 0 -> 56185 bytes
+ docs/review/w8/B-MIX/frames/9x16-29.0s.jpg         |   Bin 0 -> 78128 bytes
+ docs/review/w8/B-MIX/landing-1440.png              |   Bin 0 -> 4761068 bytes
+ docs/review/w8/B-MIX/landing-390.png               |   Bin 0 -> 2174404 bytes
+ docs/review/w8/B-MIX/trailer-av-check.txt          |    36 +
+ docs/review/w8/B-MIX/validation-run.log            |    19 +
+ docs/review/w8/B-MIX/validation.json               |   149 +
+ docs/review/w8/B5/probe.json                       |   206 +
+ docs/review/w8/B5/probe.mjs                        |   195 +
+ docs/review/w8/B5/title-notice-1440.png            |   Bin 0 -> 1509058 bytes
+ docs/review/w8/B5/title-notice-390.png             |   Bin 0 -> 387386 bytes
+ docs/review/w8/B7/ending-thanks-1440.png           |   Bin 0 -> 522992 bytes
+ docs/review/w8/B7/ending-thanks-390.png            |   Bin 0 -> 196679 bytes
+ docs/review/w8/B7/probe.json                       |   122 +
+ docs/review/w8/B7/probe.mjs                        |   195 +
+ docs/review/w8/D3/localize-check.json              |   150 +
+ docs/review/w8/D3/verify-rights-ledger.json        |   331 +
+ docs/review/w8/D5/audio-status.json                |   444 +
+ docs/review/w8/D5/verify-rights-ledger.json        |  1261 +
+ docs/review/w8/INT2/build-all-tail.log             |   119 +
+ docs/review/w8/INT2/ls-remote.txt                  |    39 +
+ docs/review/w8/INT2/merge-order.tsv                |    25 +
+ docs/review/w8/INT2/node-check.log                 |    16 +
+ docs/review/w8/INT2/protected-files.txt            |    50 +
+ docs/review/w8/INT2/push-receipt.txt               |     4 +
+ docs/review/w8/INT2/release-check.log              |    62 +
+ docs/review/w8/INT2/scope-check.log                |    15 +
+ docs/review/w8/INT2/validate-content.log           |   102 +
+ docs/review/w8/playtest/README.md                  |    71 +
+ docs/review/w8/playtest/demo-report.md             |    73 +
+ docs/review/w8/playtest/demo.csv                   |     7 +
+ docs/review/w8/playtest/summary-template.csv       |     6 +
+ docs/review/w8/qa/MATRIX.md                        |    76 +
+ docs/review/w8/qa/logs/qa-probe.log                |    99 +
+ docs/review/w8/qa/logs/test-codex.log              |    96 +
+ docs/review/w8/qa/logs/test-endings.log            |   122 +
+ docs/review/w8/qa/logs/test-fates.log              |   114 +
+ docs/review/w8/qa/logs/test-first-card.json        |    56 +
+ docs/review/w8/qa/logs/test-first-card.log         |    16 +
+ docs/review/w8/qa/logs/test-first-hour.log         |   137 +
+ docs/review/w8/qa/logs/test-ledger.log             |   247 +
+ docs/review/w8/qa/logs/test-save.log               |    31 +
+ docs/review/w8/qa/logs/test-shijing.log            |   143 +
+ docs/review/w8/qa/logs/test-title-page.log         |   217 +
+ docs/review/w8/qa/logs/test-w7-b5.json             |   133 +
+ docs/review/w8/qa/logs/test-w7-b5.log              |    27 +
+ docs/review/w8/qa/logs/test-yujian.log             |    49 +
+ docs/review/w8/qa/qa-probe.json                    |   762 +
+ docs/review/w8/qa/qa-probe.mjs                     |   287 +
+ docs/store/capsule/capsule-manifest.json           |    27 +
+ docs/store/capsule/capsule_header_460x215.png      |   Bin 0 -> 160816 bytes
+ docs/store/capsule/capsule_hero_1920x620.png       |   Bin 0 -> 1512732 bytes
+ docs/store/capsule/capsule_main_616x353.png        |   Bin 0 -> 327941 bytes
+ docs/store/copy/01-bilibili-article.md             |    75 +
+ docs/store/copy/02-social-short-posts.md           |    59 +
+ docs/store/copy/03-group-message.md                |    39 +
+ docs/store/copy/04-steam-news.md                   |    67 +
+ docs/store/copy/05-english-short.md                |    64 +
+ docs/store/copy/README.md                          |    67 +
+ docs/store/img/h5mix-m01-first-card-390x844.png    |   Bin 0 -> 280588 bytes
+ docs/store/img/h5mix-m02-gate-390x844.png          |   Bin 0 -> 383623 bytes
+ docs/store/img/h5mix-manifest.json                 |   236 +
+ docs/store/img/h5mix-s01-first-card-1920x1080.png  |   Bin 0 -> 1895722 bytes
+ docs/store/img/h5mix-s02-map-1920x1080.png         |   Bin 0 -> 2961736 bytes
+ docs/store/img/h5mix-s03-gate-1920x1080.png        |   Bin 0 -> 2623289 bytes
+ docs/store/img/h5mix-s04-library-1920x1080.png     |   Bin 0 -> 3069372 bytes
+ docs/store/img/h5mix-s05-sword-1920x1080.png       |   Bin 0 -> 2636554 bytes
+ .../img/h5mix-s06-trib-question-1920x1080.png      |   Bin 0 -> 1329616 bytes
+ docs/store/img/h5mix-s07-trib-after-1920x1080.png  |   Bin 0 -> 1310397 bytes
+ docs/store/img/h5mix-s08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
+ docs/store/img/keyart-title-16x9.jpg               |   Bin 398345 -> 381954 bytes
+ docs/store/img/keyart-title-16x9.webp              |   Bin 148592 -> 251894 bytes
+ docs/store/img/w7f2-s02-map-1920x1080.png          |   Bin 2132583 -> 0 bytes
+ docs/store/img/w7f2-s03-event-1920x1080.png        |   Bin 1307011 -> 0 bytes
+ docs/store/img/w7f2-s03-event-390x844.png          |   Bin 195507 -> 0 bytes
+ docs/store/img/w7f2-s04-ledger-1920x1080.png       |   Bin 1175434 -> 0 bytes
+ docs/store/img/w7f2-s05-echo-1920x1080.png         |   Bin 1458419 -> 0 bytes
+ docs/store/img/w7f2-s06-fate-1920x1080.png         |   Bin 1282550 -> 0 bytes
+ docs/store/img/w7f2-s07-duel-1920x1080.png         |   Bin 747646 -> 0 bytes
+ docs/store/img/w7f2-s08-craft-1920x1080.png        |   Bin 957652 -> 0 bytes
+ docs/store/img/w7f2-s14-trib-1920x1080.png         |   Bin 1245993 -> 0 bytes
+ docs/store/img/w7f2-s14-trib-390x844.png           |   Bin 212353 -> 0 bytes
+ docs/store/landing.html                            |   185 +-
+ docs/store/media/landing-loop-1080p.mp4            |   Bin 0 -> 4325510 bytes
+ docs/store/privacy.html                            |    84 +
+ docs/store/terms.html                              |    88 +
+ docs/store/trailer/README.md                       |    70 +
+ docs/store/trailer/SHOTLIST-16x9.csv               |    14 +
+ docs/store/trailer/SHOTLIST-16x9.md                |    23 +
+ docs/store/trailer/SHOTLIST-9x16.csv               |    11 +
+ docs/store/trailer/SHOTLIST-9x16.md                |    20 +
+ docs/store/trailer/cover-16x9.jpg                  |   Bin 0 -> 384539 bytes
+ docs/store/trailer/cover-9x16.jpg                  |   Bin 0 -> 209070 bytes
+ .../trailer/lingxu-1.0-trailer-16x9-1080p.mp4      |   Bin 0 -> 13835466 bytes
+ docs/store/trailer/lingxu-1.0-trailer-9x16-30s.mp4 |   Bin 0 -> 4805424 bytes
+ docs/store/trailer/sha256sums.txt                  |     9 +
+ package-lock.json                                  |     4 +-
+ package.json                                       |     2 +-
+ press-kit/README.md                                |    48 +
+ press-kit/factsheet/factsheet-zh.md                |   105 +
+ press-kit/keyart/lingxu-keyart-16x9-1920x1080.jpg  |   Bin 0 -> 381954 bytes
+ press-kit/keyart/lingxu-keyart-16x9-1920x1080.webp |   Bin 0 -> 251894 bytes
+ press-kit/keyart/lingxu-keyart-1x1-1080x1080.jpg   |   Bin 0 -> 182875 bytes
+ press-kit/keyart/lingxu-keyart-1x1-1080x1080.webp  |   Bin 0 -> 119362 bytes
+ press-kit/legal/ai-disclosure-en.txt               |     1 +
+ press-kit/legal/ai-disclosure-zh.txt               |     7 +
+ press-kit/legal/rights-notes.md                    |    13 +
+ press-kit/lingxu-press-kit-1.0.0.zip               |   Bin 0 -> 19425540 bytes
+ press-kit/logo/lingxu-icon-184x184.png             |   Bin 0 -> 5172 bytes
+ press-kit/logo/lingxu-logo-1024x576.png            |   Bin 0 -> 33691 bytes
+ press-kit/logo/lingxu-logo-1280x720.png            |   Bin 0 -> 18723 bytes
+ press-kit/manifest.json                            |   127 +
+ .../lingxu-screenshot-01-title-1920x1080.png       |   Bin 0 -> 2535175 bytes
+ .../lingxu-screenshot-02-intro-pano-1920x1080.png  |   Bin 0 -> 1961930 bytes
+ .../lingxu-screenshot-03-first-card-1920x1080.png  |   Bin 0 -> 1895722 bytes
+ .../lingxu-screenshot-04-map-1920x1080.png         |   Bin 0 -> 2961736 bytes
+ .../lingxu-screenshot-05-gate-1920x1080.png        |   Bin 0 -> 2623289 bytes
+ .../lingxu-screenshot-06-alchemy-1920x1080.png     |   Bin 0 -> 2870601 bytes
+ .../lingxu-screenshot-07-tribulation-1920x1080.png |   Bin 0 -> 1329616 bytes
+ .../lingxu-screenshot-08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
+ press-kit/trailer/README.md                        |    10 +
+ .../trailer/lingxu-trailer-cover-1920x1080.jpg     |   Bin 0 -> 384539 bytes
+ public/assets/music/tiyuan-01.mp3                  |   Bin 6984933 -> 0 bytes
+ public/assets/voice/bgm/battle.mp3                 |   Bin 1149500 -> 0 bytes
+ public/assets/voice/bgm/bgm-1.mp3                  |   Bin 1695164 -> 0 bytes
+ public/assets/voice/bgm/bgm-2.mp3                  |   Bin 2580860 -> 0 bytes
+ public/assets/voice/bgm/bgm-3.mp3                  |   Bin 2028812 -> 0 bytes
+ public/assets/voice/bgm/bgm-4.mp3                  |   Bin 1720364 -> 0 bytes
+ public/assets/voice/bgm/bgm-5.mp3                  |   Bin 867932 -> 0 bytes
+ public/assets/voice/bgm/bgm-6.mp3                  |   Bin 3493345 -> 0 bytes
+ public/assets/voice/bgm/ending.mp3                 |   Bin 508412 -> 0 bytes
+ public/assets/voice/intro-a-full.mp3               |   Bin 69371 -> 0 bytes
+ public/assets/voice/intro-b-full.mp3               |   Bin 96251 -> 0 bytes
+ scripts/audit-localize.mjs                         |    48 +
+ scripts/metrics-content.mjs                        |   141 +-
+ scripts/release-check.mjs                          |     4 +-
+ scripts/summarize-playtest.mjs                     |   435 +
+ scripts/test-save.mjs                              |   254 +-
+ scripts/verify-ai-art-ledger.mjs                   |   165 +
+ src/main.js                                        |    32 +-
+ src/style.css                                      |    11 +-
+ 278 files changed, 47093 insertions(+), 9914 deletions(-)
+```

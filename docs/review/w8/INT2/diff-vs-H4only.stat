@@ -1,0 +1,279 @@
+ CHANGELOG.md                                       |    70 +
+ README.md                                          |    13 +-
+ THIRD_PARTY_LICENSES.txt                           |    92 +-
+ app-version.json                                   |     4 +-
+ assets/CREDITS.md                                  |    11 +
+ .../__pycache__/validate_materials.cpython-313.pyc |   Bin 0 -> 17227 bytes
+ deliver/W8-B-MIX/build_store_assets.py             |   280 +
+ deliver/W8-B-MIX/build_trailer.py                  |   543 +
+ deliver/W8-B-MIX/finalize_materials.py             |   249 +
+ deliver/W8-B-MIX/source-manifest.json              |   203 +
+ deliver/W8-B-MIX/validate_materials.py             |   290 +
+ docs/handoff/PressKit.md                           |   114 +
+ docs/handoff/REPORT_W8-A1.md                       |    98 +
+ docs/handoff/REPORT_W8-A2.md                       |   111 +
+ docs/handoff/REPORT_W8-A3.md                       |    71 +
+ docs/handoff/REPORT_W8-A4.md                       |   129 +
+ docs/handoff/REPORT_W8-A5.md                       |    77 +
+ docs/handoff/REPORT_W8-A7.md                       |   157 +
+ docs/handoff/REPORT_W8-B-MIX.md                    |    61 +
+ docs/handoff/REPORT_W8-B1.md                       |    68 +
+ docs/handoff/REPORT_W8-B2.md                       |    97 +
+ docs/handoff/REPORT_W8-B3.md                       |    75 +
+ docs/handoff/REPORT_W8-B4.md                       |   117 +
+ docs/handoff/REPORT_W8-B5.md                       |    83 +
+ docs/handoff/REPORT_W8-B6.md                       |   102 +
+ docs/handoff/REPORT_W8-B7.md                       |    76 +
+ docs/handoff/REPORT_W8-C1.md                       |    89 +
+ docs/handoff/REPORT_W8-C2.md                       |    71 +
+ docs/handoff/REPORT_W8-C3.md                       |   147 +
+ docs/handoff/REPORT_W8-C4.md                       |    80 +
+ docs/handoff/REPORT_W8-D1.md                       |   138 +
+ docs/handoff/REPORT_W8-D2.md                       |   101 +
+ docs/handoff/REPORT_W8-D3.md                       |   155 +
+ docs/handoff/REPORT_W8-D4.md                       |   124 +
+ docs/handoff/REPORT_W8-D5.md                       |   156 +
+ docs/handoff/REPORT_W8-D6.md                       |   141 +
+ docs/handoff/REPORT_W8-E1.md                       |   153 +
+ docs/handoff/REPORT_W8-E2.md                       |    84 +
+ docs/handoff/REPORT_W8-E4.md                       |    82 +
+ docs/handoff/REPORT_W8-INT2.md                     |   128 +
+ docs/handoff/rehearsal/W8-A7/01-probe-rc2.log      |    15 +
+ docs/handoff/rehearsal/W8-A7/02-snapshot-rc2.log   |     8 +
+ .../handoff/rehearsal/W8-A7/03-dryrun-to-0.3.1.log |    26 +
+ .../rehearsal/W8-A7/04-dryrun-to-1.0-rc2.log       |     8 +
+ .../rehearsal/W8-A7/05-dryrun-doc-hash-2d5c76b.log |     6 +
+ .../rehearsal/W8-A7/06-local-bare-rehearsal.log    |    76 +
+ .../handoff/rehearsal/W8-A7/07-ls-remote-after.log |     4 +
+ docs/handoff/rehearsal/W8-D4/k20r-recheck.log      |    53 +
+ .../rehearsal/W8-D4/legal-config-runtime-check.log |    14 +
+ .../rehearsal/W8-D4/legal-placeholder-check.log    |    36 +
+ docs/handoff/rehearsal/W8-E1/check-chain.log       |    14 +
+ docs/handoff/rehearsal/W8-E1/metrics-gate.log      |    25 +
+ .../W8-E1/online-forbidden-audio-cachebust.log     |    14 +
+ .../W8-E1/online-forbidden-audio-probe.log         |    12 +
+ .../rehearsal/W8-E1/online-probe-and-tree.log      |    18 +
+ docs/handoff/rehearsal/W8-E1/test-endings.log      |   122 +
+ docs/handoff/rehearsal/W8-E1/test-fates.log        |   114 +
+ docs/handoff/rehearsal/W8-E1/test-first-hour.log   |   137 +
+ docs/handoff/rehearsal/W8-E1/test-ledger.log       |   247 +
+ docs/handoff/rehearsal/W8-E1/test-save.log         |    17 +
+ docs/handoff/rehearsal/W8-E1/validate-content.log  |   102 +
+ docs/packaging/A-21-rights-ledger.md               |    27 +-
+ docs/packaging/AI-ART-LEDGER-v3.md                 |   299 +
+ docs/packaging/CREDITS.md                          |    51 +
+ docs/packaging/FAQ.md                              |   212 +
+ docs/packaging/K-20R-user-checklist.md             |     2 +
+ docs/packaging/K-26-achievements.md                |   211 +-
+ docs/packaging/K-26-cloud-save.md                  |    67 +
+ docs/packaging/L-02-rights-ledger.json             | 35747 ++++++++++++++-----
+ docs/packaging/L-02-rights-ledger.md               |     3 +-
+ docs/packaging/LAUNCH-SOCIAL-PLAN.md               |   231 +
+ docs/packaging/LEGAL-USER-FILL-1.0.md              |   188 +
+ docs/packaging/P-01-product-truth.md               |    30 +-
+ docs/packaging/P-02-steam-page.md                  |    18 +-
+ docs/packaging/P-05-market-pricing.md              |     8 +-
+ docs/packaging/P-06-audio-voice.md                 |     2 +
+ docs/packaging/P-07-social-devlog.md               |     2 +-
+ docs/packaging/P-08-press-kit.md                   |    10 +-
+ docs/packaging/P-10-community.md                   |     4 +-
+ docs/packaging/P-11-store-copy.md                  |    12 +-
+ docs/packaging/P-15-consistency.md                 |     2 +-
+ docs/packaging/P-16-press-kit.md                   |    18 +-
+ docs/packaging/P-18-demo-and-changelog.md          |    26 +-
+ docs/packaging/P-19-community-execution.md         |    16 +-
+ docs/packaging/P-20-store-assets-v1.md             |    22 +-
+ docs/packaging/P-21-playtest-kit.md                |   586 +-
+ docs/packaging/P-21-w5-playtest-host-kit.md        |     4 +-
+ docs/packaging/P-22-store-final.md                 |     6 +-
+ docs/packaging/P-23-trailer-final.md               |     4 +-
+ docs/packaging/P-25-press-kit.md                   |    24 +-
+ docs/packaging/P-26-community-devlog.md            |    16 +-
+ docs/packaging/P-27-store-page-design.md           |    18 +-
+ docs/packaging/P-28-audio-plan.md                  |     2 +
+ docs/packaging/P-29-launch-checklist.md            |     2 +-
+ docs/packaging/P-30-one-pager.md                   |     4 +-
+ docs/packaging/P-30-store-assets.md                |    14 +-
+ docs/packaging/P-30-store-copy.md                  |     8 +-
+ docs/packaging/RELEASE-CHECKLIST-1.0.md            |   176 +
+ docs/packaging/RELEASE-DAY-CHECKLIST.md            |     6 +-
+ docs/packaging/RELEASE-DAY-QUICK-CARD.md           |   139 +-
+ docs/packaging/RELEASE-NOTES-1.0.0.md              |    45 +
+ docs/packaging/ROADMAP-1.1.md                      |   106 +
+ docs/packaging/STEAM-AI-DISCLOSURE.md              |   125 +
+ docs/packaging/W6-13-trailer-kit.md                |     8 +-
+ docs/packaging/W8-D3-asset-manifest.csv            |  1644 +
+ docs/packaging/playtest-kit-1.0/01-host-script.md  |   152 +
+ .../packaging/playtest-kit-1.0/02-observe-sheet.md |   105 +
+ .../playtest-kit-1.0/03-feedback-survey.md         |   129 +
+ .../playtest-kit-1.0/04-consent-privacy.md         |   152 +
+ .../playtest-kit-1.0/05-summary-template.md        |   188 +
+ docs/packaging/playtest-kit-1.0/PACKING-GUIDE.md   |    92 +
+ .../playtest-kit-1.0/summary-template.csv          |     6 +
+ docs/packaging/playtest/PLAYER-HANDOUT.md          |    40 +
+ docs/packaging/playtest/POST-PLAYTEST-FIX-PLAN.md  |   287 +
+ .../2026-12-19-1.0.0-rc2-live.json                 |   170 +
+ .../release-snapshots/ROLLBACK-TARGETS-1.0.0.json  |    46 +
+ .../release-snapshots/ROLLBACK-TARGETS-1.0.0.md    |    33 +
+ .../store-assets/tools/check-store-assets.mjs      |     8 +-
+ docs/review/w7/CLEAN/SCOPE_TABLE.md                |    36 +
+ docs/review/w8/A1/probe.json                       |     7 +
+ docs/review/w8/A1/probe.mjs                        |    98 +
+ docs/review/w8/A1/release-check.log                |    62 +
+ docs/review/w8/A1/sha256.txt                       |     7 +
+ docs/review/w8/A2/credits-1440-bottom.png          |   Bin 0 -> 425754 bytes
+ docs/review/w8/A2/credits-1440.png                 |   Bin 0 -> 397392 bytes
+ docs/review/w8/A2/credits-390-bottom.png           |   Bin 0 -> 106112 bytes
+ docs/review/w8/A2/credits-390.png                  |   Bin 0 -> 96033 bytes
+ docs/review/w8/A2/links.txt                        |    10 +
+ docs/review/w8/A2/probe.json                       |   208 +
+ docs/review/w8/A2/probe.mjs                        |   206 +
+ docs/review/w8/A3/test-save.log                    |    31 +
+ docs/review/w8/B-MIX/build-trailer.log             |    23 +
+ docs/review/w8/B-MIX/finalize.log                  |     4 +
+ docs/review/w8/B-MIX/frames/16x9-1.6s.jpg          |   Bin 0 -> 112458 bytes
+ docs/review/w8/B-MIX/frames/16x9-22.0s.jpg         |   Bin 0 -> 150130 bytes
+ docs/review/w8/B-MIX/frames/16x9-48.0s.jpg         |   Bin 0 -> 65473 bytes
+ docs/review/w8/B-MIX/frames/9x16-1.4s.jpg          |   Bin 0 -> 68890 bytes
+ docs/review/w8/B-MIX/frames/9x16-28.0s.jpg         |   Bin 0 -> 56185 bytes
+ docs/review/w8/B-MIX/frames/9x16-29.0s.jpg         |   Bin 0 -> 78128 bytes
+ docs/review/w8/B-MIX/landing-1440.png              |   Bin 0 -> 4761068 bytes
+ docs/review/w8/B-MIX/landing-390.png               |   Bin 0 -> 2174404 bytes
+ docs/review/w8/B-MIX/trailer-av-check.txt          |    36 +
+ docs/review/w8/B-MIX/validation-run.log            |    19 +
+ docs/review/w8/B-MIX/validation.json               |   149 +
+ docs/review/w8/B5/probe.json                       |   206 +
+ docs/review/w8/B5/probe.mjs                        |   195 +
+ docs/review/w8/B5/title-notice-1440.png            |   Bin 0 -> 1509058 bytes
+ docs/review/w8/B5/title-notice-390.png             |   Bin 0 -> 387386 bytes
+ docs/review/w8/B7/ending-thanks-1440.png           |   Bin 0 -> 522992 bytes
+ docs/review/w8/B7/ending-thanks-390.png            |   Bin 0 -> 196679 bytes
+ docs/review/w8/B7/probe.json                       |   122 +
+ docs/review/w8/B7/probe.mjs                        |   195 +
+ docs/review/w8/D3/localize-check.json              |   150 +
+ docs/review/w8/D3/verify-rights-ledger.json        |   331 +
+ docs/review/w8/D5/audio-status.json                |   444 +
+ docs/review/w8/D5/verify-rights-ledger.json        |  1261 +
+ docs/review/w8/INT2/build-all-tail.log             |   119 +
+ docs/review/w8/INT2/ls-remote.txt                  |    39 +
+ docs/review/w8/INT2/merge-order.tsv                |    25 +
+ docs/review/w8/INT2/node-check.log                 |    16 +
+ docs/review/w8/INT2/protected-files.txt            |    50 +
+ docs/review/w8/INT2/push-receipt.txt               |     4 +
+ docs/review/w8/INT2/release-check.log              |    62 +
+ docs/review/w8/INT2/scope-check.log                |    15 +
+ docs/review/w8/INT2/validate-content.log           |   102 +
+ docs/review/w8/playtest/README.md                  |    71 +
+ docs/review/w8/playtest/demo-report.md             |    73 +
+ docs/review/w8/playtest/demo.csv                   |     7 +
+ docs/review/w8/playtest/summary-template.csv       |     6 +
+ docs/review/w8/qa/MATRIX.md                        |    76 +
+ docs/review/w8/qa/logs/qa-probe.log                |    99 +
+ docs/review/w8/qa/logs/test-codex.log              |    96 +
+ docs/review/w8/qa/logs/test-endings.log            |   122 +
+ docs/review/w8/qa/logs/test-fates.log              |   114 +
+ docs/review/w8/qa/logs/test-first-card.json        |    56 +
+ docs/review/w8/qa/logs/test-first-card.log         |    16 +
+ docs/review/w8/qa/logs/test-first-hour.log         |   137 +
+ docs/review/w8/qa/logs/test-ledger.log             |   247 +
+ docs/review/w8/qa/logs/test-save.log               |    31 +
+ docs/review/w8/qa/logs/test-shijing.log            |   143 +
+ docs/review/w8/qa/logs/test-title-page.log         |   217 +
+ docs/review/w8/qa/logs/test-w7-b5.json             |   133 +
+ docs/review/w8/qa/logs/test-w7-b5.log              |    27 +
+ docs/review/w8/qa/logs/test-yujian.log             |    49 +
+ docs/review/w8/qa/qa-probe.json                    |   762 +
+ docs/review/w8/qa/qa-probe.mjs                     |   287 +
+ docs/store/capsule/capsule-manifest.json           |    27 +
+ docs/store/capsule/capsule_header_460x215.png      |   Bin 0 -> 160816 bytes
+ docs/store/capsule/capsule_hero_1920x620.png       |   Bin 0 -> 1512732 bytes
+ docs/store/capsule/capsule_main_616x353.png        |   Bin 0 -> 327941 bytes
+ docs/store/copy/01-bilibili-article.md             |    75 +
+ docs/store/copy/02-social-short-posts.md           |    59 +
+ docs/store/copy/03-group-message.md                |    39 +
+ docs/store/copy/04-steam-news.md                   |    67 +
+ docs/store/copy/05-english-short.md                |    64 +
+ docs/store/copy/README.md                          |    67 +
+ docs/store/img/h5mix-m01-first-card-390x844.png    |   Bin 0 -> 280588 bytes
+ docs/store/img/h5mix-m02-gate-390x844.png          |   Bin 0 -> 383623 bytes
+ docs/store/img/h5mix-manifest.json                 |   236 +
+ docs/store/img/h5mix-s01-first-card-1920x1080.png  |   Bin 0 -> 1895722 bytes
+ docs/store/img/h5mix-s02-map-1920x1080.png         |   Bin 0 -> 2961736 bytes
+ docs/store/img/h5mix-s03-gate-1920x1080.png        |   Bin 0 -> 2623289 bytes
+ docs/store/img/h5mix-s04-library-1920x1080.png     |   Bin 0 -> 3069372 bytes
+ docs/store/img/h5mix-s05-sword-1920x1080.png       |   Bin 0 -> 2636554 bytes
+ .../img/h5mix-s06-trib-question-1920x1080.png      |   Bin 0 -> 1329616 bytes
+ docs/store/img/h5mix-s07-trib-after-1920x1080.png  |   Bin 0 -> 1310397 bytes
+ docs/store/img/h5mix-s08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
+ docs/store/img/keyart-title-16x9.jpg               |   Bin 398345 -> 381954 bytes
+ docs/store/img/keyart-title-16x9.webp              |   Bin 148592 -> 251894 bytes
+ docs/store/img/w7f2-s02-map-1920x1080.png          |   Bin 2132583 -> 0 bytes
+ docs/store/img/w7f2-s03-event-1920x1080.png        |   Bin 1307011 -> 0 bytes
+ docs/store/img/w7f2-s03-event-390x844.png          |   Bin 195507 -> 0 bytes
+ docs/store/img/w7f2-s04-ledger-1920x1080.png       |   Bin 1175434 -> 0 bytes
+ docs/store/img/w7f2-s05-echo-1920x1080.png         |   Bin 1458419 -> 0 bytes
+ docs/store/img/w7f2-s06-fate-1920x1080.png         |   Bin 1282550 -> 0 bytes
+ docs/store/img/w7f2-s07-duel-1920x1080.png         |   Bin 747646 -> 0 bytes
+ docs/store/img/w7f2-s08-craft-1920x1080.png        |   Bin 957652 -> 0 bytes
+ docs/store/img/w7f2-s14-trib-1920x1080.png         |   Bin 1245993 -> 0 bytes
+ docs/store/img/w7f2-s14-trib-390x844.png           |   Bin 212353 -> 0 bytes
+ docs/store/landing.html                            |   185 +-
+ docs/store/media/landing-loop-1080p.mp4            |   Bin 0 -> 4325510 bytes
+ docs/store/privacy.html                            |    84 +
+ docs/store/terms.html                              |    88 +
+ docs/store/trailer/README.md                       |    70 +
+ docs/store/trailer/SHOTLIST-16x9.csv               |    14 +
+ docs/store/trailer/SHOTLIST-16x9.md                |    23 +
+ docs/store/trailer/SHOTLIST-9x16.csv               |    11 +
+ docs/store/trailer/SHOTLIST-9x16.md                |    20 +
+ docs/store/trailer/cover-16x9.jpg                  |   Bin 0 -> 384539 bytes
+ docs/store/trailer/cover-9x16.jpg                  |   Bin 0 -> 209070 bytes
+ .../trailer/lingxu-1.0-trailer-16x9-1080p.mp4      |   Bin 0 -> 13835466 bytes
+ docs/store/trailer/lingxu-1.0-trailer-9x16-30s.mp4 |   Bin 0 -> 4805424 bytes
+ docs/store/trailer/sha256sums.txt                  |     9 +
+ package-lock.json                                  |     4 +-
+ package.json                                       |     2 +-
+ press-kit/README.md                                |    48 +
+ press-kit/factsheet/factsheet-zh.md                |   105 +
+ press-kit/keyart/lingxu-keyart-16x9-1920x1080.jpg  |   Bin 0 -> 381954 bytes
+ press-kit/keyart/lingxu-keyart-16x9-1920x1080.webp |   Bin 0 -> 251894 bytes
+ press-kit/keyart/lingxu-keyart-1x1-1080x1080.jpg   |   Bin 0 -> 182875 bytes
+ press-kit/keyart/lingxu-keyart-1x1-1080x1080.webp  |   Bin 0 -> 119362 bytes
+ press-kit/legal/ai-disclosure-en.txt               |     1 +
+ press-kit/legal/ai-disclosure-zh.txt               |     7 +
+ press-kit/legal/rights-notes.md                    |    13 +
+ press-kit/lingxu-press-kit-1.0.0.zip               |   Bin 0 -> 19425540 bytes
+ press-kit/logo/lingxu-icon-184x184.png             |   Bin 0 -> 5172 bytes
+ press-kit/logo/lingxu-logo-1024x576.png            |   Bin 0 -> 33691 bytes
+ press-kit/logo/lingxu-logo-1280x720.png            |   Bin 0 -> 18723 bytes
+ press-kit/manifest.json                            |   127 +
+ .../lingxu-screenshot-01-title-1920x1080.png       |   Bin 0 -> 2535175 bytes
+ .../lingxu-screenshot-02-intro-pano-1920x1080.png  |   Bin 0 -> 1961930 bytes
+ .../lingxu-screenshot-03-first-card-1920x1080.png  |   Bin 0 -> 1895722 bytes
+ .../lingxu-screenshot-04-map-1920x1080.png         |   Bin 0 -> 2961736 bytes
+ .../lingxu-screenshot-05-gate-1920x1080.png        |   Bin 0 -> 2623289 bytes
+ .../lingxu-screenshot-06-alchemy-1920x1080.png     |   Bin 0 -> 2870601 bytes
+ .../lingxu-screenshot-07-tribulation-1920x1080.png |   Bin 0 -> 1329616 bytes
+ .../lingxu-screenshot-08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
+ press-kit/trailer/README.md                        |    10 +
+ .../trailer/lingxu-trailer-cover-1920x1080.jpg     |   Bin 0 -> 384539 bytes
+ public/assets/music/tiyuan-01.mp3                  |   Bin 6984933 -> 0 bytes
+ public/assets/voice/bgm/battle.mp3                 |   Bin 1149500 -> 0 bytes
+ public/assets/voice/bgm/bgm-1.mp3                  |   Bin 1695164 -> 0 bytes
+ public/assets/voice/bgm/bgm-2.mp3                  |   Bin 2580860 -> 0 bytes
+ public/assets/voice/bgm/bgm-3.mp3                  |   Bin 2028812 -> 0 bytes
+ public/assets/voice/bgm/bgm-4.mp3                  |   Bin 1720364 -> 0 bytes
+ public/assets/voice/bgm/bgm-5.mp3                  |   Bin 867932 -> 0 bytes
+ public/assets/voice/bgm/bgm-6.mp3                  |   Bin 3493345 -> 0 bytes
+ public/assets/voice/bgm/ending.mp3                 |   Bin 508412 -> 0 bytes
+ public/assets/voice/intro-a-full.mp3               |   Bin 69371 -> 0 bytes
+ public/assets/voice/intro-b-full.mp3               |   Bin 96251 -> 0 bytes
+ scripts/audit-localize.mjs                         |    48 +
+ scripts/metrics-content.mjs                        |   141 +-
+ scripts/release-check.mjs                          |     4 +-
+ scripts/summarize-playtest.mjs                     |   435 +
+ scripts/test-save.mjs                              |   254 +-
+ scripts/verify-ai-art-ledger.mjs                   |   165 +
+ src/main.js                                        |    32 +-
+ src/style.css                                      |    11 +-
+ 278 files changed, 47093 insertions(+), 9914 deletions(-)

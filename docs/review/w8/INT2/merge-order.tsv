@@ -23,3 +23,4 @@ order	branch	branch_tip_full	applied_commit_full	result	conflict_files_and_ratio
 22	deliver/W8-E1	c48a49eb7dd4fe1bc385559640526dc1c126c868	a8556d31f9b4f2fe242cc659e5efb4583b282cee	clean	
 23	deliver/W8-E2	612c9dae1608d549fa9dfc5a91af04dbebf58db4	c6ec1335629277f056d99c21d5614ce239b2257f	clean	
 24	deliver/W8-E4	d506000ded44a5279518f71a35677454b7f1743b	431a9a82c67f4de614b26e08b39772ede07f3243	clean	
+25	deliver/R21-H4only	3cc6a818c2a7c1c6229b35f3efaaafa3eb186996	63ed882eb572f0f4edb7d6f3d37793d6b09684ec	conflict	src/main.js — 语义合并（H3 入口流程取 H4only + 保留 W8-A2 制作名单并合入 H4 字体说明）；受保护文件整文件取 H4only 且逐字节一致
