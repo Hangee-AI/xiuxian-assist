@@ -1,0 +1,1766 @@
+{
+  "base": "http://127.0.0.1:34669",
+  "runsPerViewport": 3,
+  "capturedAt": "2026-12-20 23:39:55",
+  "viewports": {
+    "1920x1080": {
+      "runs": [
+        {
+          "mode": "full",
+          "viewport": "1920x1080",
+          "events": {
+            "titleReady": 0.84,
+            "newClick": 1.19,
+            "panoramaTapGate": 4.22,
+            "introStart": 4.26,
+            "introBStart": 15.78,
+            "introHidden": 29.9,
+            "spotClick": 31.15,
+            "scenes": 32.41,
+            "identity": 32.47,
+            "firstCard": 32.88
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.74,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.74,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 2346
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.28,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 2.03,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 2346
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 13870
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 13870
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 13870
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 22.77,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-5.mp3",
+                "paused": false,
+                "currentTime": 2.44,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 2346
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 2347
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 13870
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 13870
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 13870
+              },
+              {
+                "src": "bgm-5.mp3",
+                "at": 26458
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-5.mp3",
+                "paused": false,
+                "currentTime": 4.87,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 2,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-5.mp3",
+                "at": 681
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 960,
+            "y": 540,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [],
+          "firstCardFromNewClickSec": 31.69,
+          "firstCardAfterIntroStartSec": 28.62,
+          "firstCardInclLoadSec": 32.88,
+          "introVideoDurationSec": 25.64,
+          "panoDwellSec": 0.04
+        },
+        {
+          "mode": "full",
+          "viewport": "1920x1080",
+          "events": {
+            "titleReady": 0.52,
+            "newClick": 1.07,
+            "panoramaTapGate": 5.04,
+            "introStart": 5.07,
+            "introBStart": 16.92,
+            "introHidden": 31.55,
+            "spotClick": 32.6,
+            "scenes": 33.67,
+            "identity": 33.71,
+            "firstCard": 33.97
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.71,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.71,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.57,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 1.1,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 15101
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 15101
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 15101
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 23.62,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 2.67,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3246
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 15101
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 15101
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 15101
+              },
+              {
+                "src": "bgm-3.mp3",
+                "at": 28204
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 4.49,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 1,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-3.mp3",
+                "at": 467
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 960,
+            "y": 540,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [],
+          "firstCardFromNewClickSec": 32.9,
+          "firstCardAfterIntroStartSec": 28.9,
+          "firstCardInclLoadSec": 33.97,
+          "introVideoDurationSec": 26.48,
+          "panoDwellSec": 0.03
+        },
+        {
+          "mode": "full",
+          "viewport": "1920x1080",
+          "events": {
+            "titleReady": 0.54,
+            "newClick": 1.06,
+            "panoramaTapGate": 4.89,
+            "introStart": 4.93,
+            "introBStart": 16.56,
+            "introHidden": 30.64,
+            "spotClick": 30.9,
+            "scenes": 32.2,
+            "identity": 32.31,
+            "firstCard": 32.52
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.96,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.96,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3103
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.62,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 1.61,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3103
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 14743
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 14744
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 14744
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 23.14,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 2.32,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 3103
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 3104
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 14743
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 14744
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 14744
+              },
+              {
+                "src": "bgm-3.mp3",
+                "at": 27317
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 3.58,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 2,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-3.mp3",
+                "at": 710
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 960,
+            "y": 540,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [],
+          "firstCardFromNewClickSec": 31.46,
+          "firstCardAfterIntroStartSec": 27.59,
+          "firstCardInclLoadSec": 32.52,
+          "introVideoDurationSec": 25.71,
+          "panoDwellSec": 0.04
+        }
+      ],
+      "median": {
+        "firstCardFromNewClickSec": 31.69,
+        "firstCardAfterIntroStartSec": 28.62,
+        "firstCardInclLoadSec": 32.88,
+        "introVideoDurationSec": 25.71
+      },
+      "allFirstCardFromNewClick": [
+        31.69,
+        32.9,
+        31.46
+      ]
+    },
+    "390x844": {
+      "runs": [
+        {
+          "mode": "full",
+          "viewport": "390x844",
+          "events": {
+            "titleReady": 0.83,
+            "newClick": 0.97,
+            "panoramaTapGate": 3.1,
+            "introStart": 3.22,
+            "introBStart": 13.86,
+            "introHidden": 27.56,
+            "spotClick": 28.11,
+            "scenes": 29.22,
+            "identity": 29.29,
+            "firstCard": 29.54
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.63,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.64,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.26,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 1.67,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12144
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12144
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12144
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 22.63,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-1.mp3",
+                "paused": false,
+                "currentTime": 2.09,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1492
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12144
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12144
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12144
+              },
+              {
+                "src": "bgm-1.mp3",
+                "at": 24472
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-1.mp3",
+                "paused": false,
+                "currentTime": 3.67,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 1,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-1.mp3",
+                "at": 470
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 195,
+            "y": 422,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [],
+          "firstCardFromNewClickSec": 28.57,
+          "firstCardAfterIntroStartSec": 26.32,
+          "firstCardInclLoadSec": 29.54,
+          "introVideoDurationSec": 24.34,
+          "panoDwellSec": 0.12
+        },
+        {
+          "mode": "full",
+          "viewport": "390x844",
+          "events": {
+            "titleReady": 0.54,
+            "newClick": 0.89,
+            "panoramaTapGate": 2.93,
+            "introStart": 3.1,
+            "introBStart": 13.72,
+            "introHidden": 27.29,
+            "spotClick": 27.84,
+            "scenes": 29.0,
+            "identity": 29.06,
+            "firstCard": 29.29
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.64,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.65,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.23,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 1.68,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12075
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12076
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12077
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 22.5,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 2.16,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1398
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12075
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12076
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12077
+              },
+              {
+                "src": "bgm-3.mp3",
+                "at": 24297
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-3.mp3",
+                "paused": false,
+                "currentTime": 3.81,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 1,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-3.mp3",
+                "at": 461
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 195,
+            "y": 422,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [],
+          "firstCardFromNewClickSec": 28.4,
+          "firstCardAfterIntroStartSec": 26.19,
+          "firstCardInclLoadSec": 29.29,
+          "introVideoDurationSec": 24.19,
+          "panoDwellSec": 0.17
+        },
+        {
+          "mode": "full",
+          "viewport": "390x844",
+          "events": {
+            "titleReady": 0.54,
+            "newClick": 0.89,
+            "panoramaTapGate": 2.96,
+            "introStart": 3.17,
+            "introBStart": 13.87,
+            "introHidden": 27.61,
+            "spotClick": 28.14,
+            "scenes": 29.23,
+            "identity": 29.3,
+            "firstCard": 29.51
+          },
+          "audioDuringA": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 2.6,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": false,
+                "currentTime": 2.6,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1476
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              }
+            ]
+          },
+          "audioDuringB": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": false,
+                "currentTime": 12.29,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": false,
+                "currentTime": 1.62,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 1,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1476
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12237
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12238
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12238
+              }
+            ]
+          },
+          "audioAfterIntro": {
+            "audios": [
+              {
+                "src": "intro-amb.mp3",
+                "paused": true,
+                "currentTime": 22.7,
+                "volume": 0.126,
+                "readyState": 4,
+                "loop": true
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "paused": true,
+                "currentTime": 8.57,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "paused": true,
+                "currentTime": 11.93,
+                "volume": 0.294,
+                "readyState": 4,
+                "loop": false
+              },
+              {
+                "src": "bgm-6.mp3",
+                "paused": false,
+                "currentTime": 2.21,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 0,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "intro-a.mp4",
+                "at": 1476
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-a-full.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 1477
+              },
+              {
+                "src": "intro-a.mp4",
+                "at": 12237
+              },
+              {
+                "src": "intro-amb.mp3",
+                "at": 12238
+              },
+              {
+                "src": "intro-b-full.mp3",
+                "at": 12238
+              },
+              {
+                "src": "bgm-6.mp3",
+                "at": 24603
+              }
+            ]
+          },
+          "audioAtFirstCard": {
+            "audios": [
+              {
+                "src": "bgm-6.mp3",
+                "paused": false,
+                "currentTime": 3.78,
+                "volume": 1,
+                "readyState": 4,
+                "loop": false
+              }
+            ],
+            "absStarts": 2,
+            "acCreated": 2,
+            "playLog": [
+              {
+                "src": "bgm-6.mp3",
+                "at": 426
+              }
+            ]
+          },
+          "tapGatePresent": true,
+          "spot": {
+            "x": 195,
+            "y": 422,
+            "label": "山门 · 叩门入宗"
+          },
+          "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+          "pageErrors": [],
+          "requestFailed": [
+            "http://127.0.0.1:34669/assets/voice/bgm/bgm-6.mp3",
+            "http://127.0.0.1:34669/assets/voice/bgm/bgm-6.mp3"
+          ],
+          "firstCardFromNewClickSec": 28.62,
+          "firstCardAfterIntroStartSec": 26.34,
+          "firstCardInclLoadSec": 29.51,
+          "introVideoDurationSec": 24.44,
+          "panoDwellSec": 0.21
+        }
+      ],
+      "median": {
+        "firstCardFromNewClickSec": 28.57,
+        "firstCardAfterIntroStartSec": 26.32,
+        "firstCardInclLoadSec": 29.51,
+        "introVideoDurationSec": 24.34
+      },
+      "allFirstCardFromNewClick": [
+        28.57,
+        28.4,
+        28.62
+      ]
+    }
+  },
+  "skip": {
+    "1920x1080:tap-skip": {
+      "mode": "tap-skip",
+      "viewport": "1920x1080",
+      "events": {
+        "titleReady": 0.57,
+        "newClick": 1.09,
+        "panoramaTapGate": 4.96,
+        "skipClick": 7.41,
+        "introGone": 7.89,
+        "spotClick": 8.46,
+        "scenes": 9.57,
+        "identity": 9.63,
+        "firstCard": 9.88
+      },
+      "audioAfterSkip": {
+        "audios": [
+          {
+            "src": "intro-amb.mp3",
+            "paused": true,
+            "currentTime": 0,
+            "volume": 0.126,
+            "readyState": 4,
+            "loop": true
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "paused": true,
+            "currentTime": 0,
+            "volume": 0.294,
+            "readyState": 4,
+            "loop": false
+          },
+          {
+            "src": "bgm-2.mp3",
+            "paused": false,
+            "currentTime": 0.51,
+            "volume": 1,
+            "readyState": 4,
+            "loop": false
+          }
+        ],
+        "absStarts": 0,
+        "acCreated": 2,
+        "playLog": [
+          {
+            "src": "intro-a.mp4",
+            "at": 5061
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 5061
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "at": 5061
+          },
+          {
+            "src": "bgm-2.mp3",
+            "at": 5559
+          }
+        ]
+      },
+      "spot": {
+        "x": 960,
+        "y": 540,
+        "label": "山门 · 叩门入宗"
+      },
+      "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "pageErrors": [],
+      "requestFailed": [],
+      "firstCardFromNewClickSec": 8.79,
+      "firstCardAfterSkipClickSec": 2.47
+    },
+    "1920x1080:video-skip": {
+      "mode": "video-skip",
+      "viewport": "1920x1080",
+      "events": {
+        "titleReady": 0.55,
+        "newClick": 1.07,
+        "panoramaTapGate": 4.81,
+        "introStart": 4.85,
+        "skipClick": 8.52,
+        "introGone": 8.83,
+        "spotClick": 9.49,
+        "scenes": 10.64,
+        "identity": 10.74,
+        "firstCard": 11.05
+      },
+      "audioAfterSkip": {
+        "audios": [
+          {
+            "src": "intro-amb.mp3",
+            "paused": true,
+            "currentTime": 2.33,
+            "volume": 0.126,
+            "readyState": 4,
+            "loop": true
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "paused": true,
+            "currentTime": 2.33,
+            "volume": 0.294,
+            "readyState": 4,
+            "loop": false
+          },
+          {
+            "src": "bgm-2.mp3",
+            "paused": false,
+            "currentTime": 0.62,
+            "volume": 1,
+            "readyState": 4,
+            "loop": false
+          }
+        ],
+        "absStarts": 0,
+        "acCreated": 2,
+        "playLog": [
+          {
+            "src": "intro-a.mp4",
+            "at": 3023
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 3024
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "at": 3024
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 3024
+          },
+          {
+            "src": "bgm-2.mp3",
+            "at": 6706
+          }
+        ]
+      },
+      "spot": {
+        "x": 960,
+        "y": 540,
+        "label": "山门 · 叩门入宗"
+      },
+      "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "pageErrors": [],
+      "requestFailed": [],
+      "firstCardFromNewClickSec": 9.98,
+      "firstCardAfterSkipClickSec": 2.53
+    },
+    "390x844:tap-skip": {
+      "mode": "tap-skip",
+      "viewport": "390x844",
+      "events": {
+        "titleReady": 0.54,
+        "newClick": 0.88,
+        "panoramaTapGate": 3.01,
+        "skipClick": 3.6,
+        "introGone": 3.71,
+        "spotClick": 4.75,
+        "scenes": 5.9,
+        "identity": 5.94,
+        "firstCard": 6.16
+      },
+      "audioAfterSkip": {
+        "audios": [
+          {
+            "src": "intro-amb.mp3",
+            "paused": true,
+            "currentTime": 0,
+            "volume": 0.126,
+            "readyState": 4,
+            "loop": true
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "paused": true,
+            "currentTime": 0,
+            "volume": 0.294,
+            "readyState": 4,
+            "loop": false
+          },
+          {
+            "src": "bgm-5.mp3",
+            "paused": false,
+            "currentTime": 0.32,
+            "volume": 1,
+            "readyState": 4,
+            "loop": false
+          }
+        ],
+        "absStarts": 0,
+        "acCreated": 2,
+        "playLog": [
+          {
+            "src": "intro-a.mp4",
+            "at": 1857
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 1857
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "at": 1858
+          },
+          {
+            "src": "bgm-5.mp3",
+            "at": 2022
+          }
+        ]
+      },
+      "spot": {
+        "x": 195,
+        "y": 422,
+        "label": "山门 · 叩门入宗"
+      },
+      "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "pageErrors": [],
+      "requestFailed": [],
+      "firstCardFromNewClickSec": 5.28,
+      "firstCardAfterSkipClickSec": 2.56
+    },
+    "390x844:video-skip": {
+      "mode": "video-skip",
+      "viewport": "390x844",
+      "events": {
+        "titleReady": 0.52,
+        "newClick": 0.87,
+        "panoramaTapGate": 2.86,
+        "introStart": 3.04,
+        "skipClick": 5.54,
+        "introGone": 5.66,
+        "spotClick": 6.7,
+        "scenes": 7.88,
+        "identity": 7.95,
+        "firstCard": 8.21
+      },
+      "audioAfterSkip": {
+        "audios": [
+          {
+            "src": "intro-amb.mp3",
+            "paused": true,
+            "currentTime": 2.11,
+            "volume": 0.126,
+            "readyState": 4,
+            "loop": true
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "paused": true,
+            "currentTime": 2.12,
+            "volume": 0.294,
+            "readyState": 4,
+            "loop": false
+          },
+          {
+            "src": "bgm-3.mp3",
+            "paused": false,
+            "currentTime": 0.43,
+            "volume": 1,
+            "readyState": 4,
+            "loop": false
+          }
+        ],
+        "absStarts": 0,
+        "acCreated": 2,
+        "playLog": [
+          {
+            "src": "intro-a.mp4",
+            "at": 1352
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 1352
+          },
+          {
+            "src": "intro-a-full.mp3",
+            "at": 1352
+          },
+          {
+            "src": "intro-amb.mp3",
+            "at": 1352
+          },
+          {
+            "src": "bgm-3.mp3",
+            "at": 3870
+          }
+        ]
+      },
+      "spot": {
+        "x": 195,
+        "y": 422,
+        "label": "山门 · 叩门入宗"
+      },
+      "cardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "pageErrors": [],
+      "requestFailed": [],
+      "firstCardFromNewClickSec": 7.34,
+      "firstCardAfterSkipClickSec": 2.67
+    }
+  },
+  "secondRun": {
+    "1920x1080": {
+      "viewport": "1920x1080",
+      "firstRunFirstCardFromNewClickSec": 31.24,
+      "secondRunTapGatePresent": true,
+      "secondRunEvents": {
+        "newClick": 0.69,
+        "panoramaLoaded": 2.93,
+        "introStart": 3.19,
+        "introBStart": 15.04,
+        "introHidden": 29.24,
+        "spotClick": 30.01,
+        "scenes": 31.03,
+        "identity": 31.08,
+        "firstCard": 31.37
+      },
+      "secondRunFirstCardFromNewClickSec": 30.68,
+      "secondRunCardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "saveBeforeSecond": {
+        "save": true,
+        "keys": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.guide.v2",
+          "lingxu.hint.yujian.v1",
+          "lingxu.legal.health.v1",
+          "lingxu.opened",
+          "lingxu.save.v1",
+          "lingxu.session.v1",
+          "lingxu.trial.marks.v1"
+        ]
+      },
+      "keysAfterSecond": [
+        "lingxu.ach.v1",
+        "lingxu.codex.v1",
+        "lingxu.guide.v2",
+        "lingxu.hint.yujian.v1",
+        "lingxu.legal.health.v1",
+        "lingxu.opened",
+        "lingxu.save.v1",
+        "lingxu.session.v1",
+        "lingxu.trial.marks.v1"
+      ],
+      "autoShortened": false
+    },
+    "390x844": {
+      "viewport": "390x844",
+      "firstRunFirstCardFromNewClickSec": 28.51,
+      "secondRunTapGatePresent": true,
+      "secondRunEvents": {
+        "newClick": 0.55,
+        "panoramaLoaded": 2.32,
+        "introStart": 2.52,
+        "introBStart": 13.18,
+        "introHidden": 26.77,
+        "spotClick": 27.42,
+        "scenes": 28.5,
+        "identity": 28.55,
+        "firstCard": 28.72
+      },
+      "secondRunFirstCardFromNewClickSec": 28.17,
+      "secondRunCardTitle": "出身 · 进门\n十六岁\n你从哪儿来\n执事把册子摊在桌上，笔尖悬在「籍贯」那一栏。 「山门不问出身，」他说，「可册子要问。你写下去，往后一百年，这一笔都跟着你。」",
+      "saveBeforeSecond": {
+        "save": true,
+        "keys": [
+          "lingxu.ach.v1",
+          "lingxu.codex.v1",
+          "lingxu.guide.v2",
+          "lingxu.hint.yujian.v1",
+          "lingxu.legal.health.v1",
+          "lingxu.opened",
+          "lingxu.save.v1",
+          "lingxu.session.v1",
+          "lingxu.trial.marks.v1"
+        ]
+      },
+      "keysAfterSecond": [
+        "lingxu.ach.v1",
+        "lingxu.codex.v1",
+        "lingxu.guide.v2",
+        "lingxu.hint.yujian.v1",
+        "lingxu.legal.health.v1",
+        "lingxu.opened",
+        "lingxu.save.v1",
+        "lingxu.session.v1",
+        "lingxu.trial.marks.v1"
+      ],
+      "autoShortened": false
+    }
+  }
+}

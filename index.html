@@ -365,6 +365,19 @@
       html { --title-display: "Lingxu Title A", var(--serif); }
       html[data-title="B"] { --title-display: "Lingxu Title B", var(--serif); }
       html[data-title="C"] { --title-display: "Lingxu Title C", var(--serif); }
+      /* R-23 A1 定稿：标题页全部小字/按钮/页脚统一 Lingxu Serif（按钮显式继承，避免回落系统 Arial），
+         行高逐项锁定，三档视口数值见 docs/handoff/REPORT_R23-A1.md。 */
+      body.title-mode #intro,
+      body.title-mode #intro button { font-family: var(--serif); }
+      body.title-mode #intro .intro-title { line-height: 1.05; }
+      body.title-mode #intro .title-en { line-height: 1.42; }
+      body.title-mode #intro .intro-sub { line-height: 1.48; }
+      body.title-mode #intro .title-quick { line-height: 1.42; }
+      body.title-mode #intro .title-item .ti-cn { line-height: 1.4; }
+      body.title-mode #intro .title-item .ti-en { line-height: 1.2; }
+      body.title-mode #intro .title-keys,
+      body.title-mode #intro .title-meta { line-height: 1.4; }
+      body.title-mode #intro .title-legal button { line-height: 1.2; }
       body.title-mode #intro .title-shade {
         background:
           linear-gradient(96deg, rgba(4,12,17,.86) 0%, rgba(4,12,17,.68) 26%, rgba(4,10,14,.32) 52%, rgba(4,8,12,.10) 78%, rgba(4,8,12,.28) 100%),

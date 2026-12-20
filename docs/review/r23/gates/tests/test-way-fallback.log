@@ -1,0 +1,33 @@
+
+== Ⅰ. 40 世只走主动年度行动：way 必须在 18–20 岁内设上（40/40） ==
+PASS Ⅰ-1 40/40 世 way 在 18–20 岁内设上 · 命中 40/40 · 年龄分布 [18,19,20]
+PASS Ⅰ-2 玩家已择路后不再重复触发 w_pick · 40 世后续年度行动均未再出 w_pick
+
+== Ⅱ. 折年路径（≥3 个用例）：折年后补择路，且不打断当前卡 ==
+PASS Ⅱ-1 lg_night_open 折 1 年 · year 17→18 · wayDue=true · wayAt=18
+PASS Ⅱ-2 e_cliff 折 2 年 · year 17→19 · wayDue=true · wayAt=19
+PASS Ⅱ-3 游历·替人捎信失败折年 · year 16→18 · wayDue=true · wayAt=18 · 寿元 -2 年
+PASS Ⅱ-4 探秘境·后山采药失败折年 · year 16→19 · wayDue=true · wayAt=19 · 寿元 -3 年 · 受伤：后山擦伤
+PASS Ⅱ-5 斗法退避折 1 年 · year 17→18 · wayDue=true · wayAt=18 · 寿元 -1 年
+PASS Ⅱ-6 折年用例 ≥3 · 5 个
+
+== Ⅲ. 挂机路径（≥3 个用例）：沙漏翻年 / 旧档补择路 ==
+PASS Ⅲ-1 沙漏挂机 seed=101 · year 16→18 · wayAt=18
+PASS Ⅲ-2 沙漏挂机 seed=202 · year 16→18 · wayAt=18
+PASS Ⅲ-3 沙漏挂机 seed=303 · year 16→18 · wayAt=18
+PASS Ⅲ-4 旧档 52 岁未择路（drawEvent 优先槽） · year 52→52 · wayAt=52 · draw=w_pick
+PASS Ⅲ-5 挂机用例 ≥3 · 4 个
+
+== Ⅳ. 接线：统一兜底入口 · 引导跳过不再取消保底 ==
+PASS Ⅳ-1 guideWayDue 统一读 life.wayPickDue · function guideWayDue() {   // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「年岁推进后补择路卡」的规则保底。   // 口径统一在 life.wayPickDue()：十八岁后、还没择路。   return life.wayPickDue(state);
+PASS Ⅳ-2 guideWayDue 不读 guide.skipped（跳过引导仍保底） · 无 skipped / readGuide
+PASS Ⅳ-3 单一兜底入口 settleWayDue / scheduleWayDue 存在 · settleWayDue + scheduleWayDue + wayUiBusy
+PASS Ⅳ-4 年岁推进收尾已接同一道兜底（沙漏/年度行动/卡片/面板） · loop / annual / showEventCard / closePanel
+PASS Ⅳ-5 不打断正在进行的卡：busy 检查面板/斗法/开场/命格/演出 · wayUiBusy 守卫齐全
+PASS Ⅳ-6 同一时间只弹一张择路卡（wayCardOpen） · guideWayCard 防重入
+PASS Ⅳ-7 引擎唯一口径 WAY_DUE_YEAR=18 / wayPickDue · life.wayPickDue
+PASS Ⅳ-8 drawEvent 的 WAY_PICK 已前移到立愿之后、其它必见卡之前 · WAY_PICK 优先槽
+
+================ 汇总 ================
+PASS 21 · FAIL 0
+W6-06F 择路保底验收通过。
