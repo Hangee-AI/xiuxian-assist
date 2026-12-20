@@ -180,8 +180,9 @@ test-yujian rc=0
 ## 6. 推送回执
 
 - 推送目标：`origin deliver/W8-INT2`（非 force）
-- 合并 H4only 后的报告提交：`8f0d162138506d98d5b7088e81a2738e3f6478ec`；`git ls-remote --heads origin refs/heads/deliver/W8-INT2` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）。
-- 合并前/推送后核对 `origin/deliver/R21-H4only` tip 仍为 `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`（2026-12-20T04:11:17Z）；`main` 仍 `0484be026326c7b404e10212865b026d8585c7db`、`lingxu/integration` 仍 `e2de4f8090b1b3f441562fe4d7a863bc219b97c3`。
+- 叠 H4only 终版 `ec7f832` 后的报告提交：`7fe747d65cff8a7478ebb1048f703e1513295817`；`git ls-remote --heads origin refs/heads/deliver/W8-INT2` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）。
+- 合并前/推送后核对 `origin/deliver/R21-H4only` tip 为 `ec7f8323c3658bc723475c755b95d795d4ad128e`（`ls-remote` 时间 2026-12-20T04:39:40Z）；`main` 仍 `0484be026326c7b404e10212865b026d8585c7db`、`lingxu/integration` 仍 `e2de4f8090b1b3f441562fe4d7a863bc219b97c3`。
+- 本次相关提交链：`946e684`（merge ec7f832）→ `27c9b0c`（恢复 H4only 音频）→ `5709c56`（清构建根产物）→ `7fe747d`（报告与证据）。
 - 未推送 `main`、未推送 `lingxu/integration`、未 force。
 - 推送前已清 `credential.helper`；仅用进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`、Password=token），脚本已删除；token 未落盘、未进 remote URL / commit message / 报告 / 日志。
 - 推送回执证据：[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)。
