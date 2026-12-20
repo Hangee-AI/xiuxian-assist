@@ -3,6 +3,8 @@
 <!-- W7-B8F 标注段（碰热文件）：标题页首帧主视觉由 H-03 keyart-v3-a 换为 B1 keyart-title-16x9（只换引用，未改三帧时序/路由/存档 key）。 -->
 <!-- W8-B5 标注段（碰热文件）：仅新增标题页「1.0 正式版」公告条（可关、不挡操作、不新增教程/不改首卡流程）；
      公告条 + 更新说明为纯静态 DOM/样式/脚本，制作名单入口复用既有 #menu-credits；回滚：删 .title-notice/.title-notes 段与脚本。 -->
+<!-- W8-A2 标注段（碰热文件）：制作名单/说明面板正文在 src/main.js（openCredits/openAbout）更新；本页仅补
+     无脚本时可见的 <noscript> 制作名单/AI 声明摘要，未改路由/存档 key。 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -410,6 +412,16 @@
     </script>
     </head>
   <body class="title-mode">
+    <noscript>
+      <div style="margin:24px auto;max-width:720px;padding:16px 18px;border:1px solid rgba(232,201,138,.35);background:#070a10;color:#e9dcc2;font-family:serif;line-height:1.9">
+        <b>《灵墟》制作名单</b><br />
+        制作分工：内容（755 事件 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡）/ 程序 / 美术 / 音频 / 测试。<br />
+        AI 辅助美术声明：场景、舆图、CG、立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型。<br />
+        音频：主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成）；无真人配音、无声音克隆。<br />
+        字体与第三方许可：Noto Serif SC（SIL OFL 1.1）、three.js（MIT）、pixelfx（MIT）；随包见 THIRD_PARTY_LICENSES.txt。<br />
+        致谢：每一个入墟的人。把这一世讲给朋友听，就是最好的谢礼。
+      </div>
+    </noscript>
     <div id="app">
       <div id="vignette"></div>
 

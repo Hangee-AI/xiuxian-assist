@@ -1,3 +1,5 @@
+/* W8-A2 标注段（碰热文件）：制作名单 / 说明面板补齐制作分工、AI 辅助美术声明（AI 生成 + 人工筛选修整）、
+ * 程序化音效、字体与第三方许可、致谢；对外数字按 R-19-01；未改路由/存档 key。 */
 /* W7-D5 标注段（碰热文件）：仅标题页设置新增「破境闪白」开关（沿用 lingxu.settings.v1），未改路由/存档 key。 */
 /* W7-B5 触碰标注：标题页离页改走 src/w7b5.js 的到站过场（目的地主视觉 + 墨迹题字，
  * 0.76s / 轻量 0.32s / 减少动效 0ms，可点击或按键立即跳过）；路由与存档 key 未改。 */
@@ -706,6 +708,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">制作名单</span><span class="sr-note">内容 / 程序 / 美术 / 音频 / 测试；AI 辅助美术（AI 生成 + 人工筛选修整）、程序化音效、原创文本；字体与第三方许可见「第三方授权」。</span></div><button class="btn ghost" type="button" id="about-credits">制作名单</button></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
           <div class="legal-btn-row">
@@ -728,6 +731,9 @@ function openAbout(opts = {}) {
         </div>
       </div>
       <p class="set-note">页面打不开、图不出来，先按 Ctrl+F5 强刷一次；多数是浏览器留了旧缓存。</p>`,
+    mount(body) {
+      body.querySelector('#about-credits')?.addEventListener('click', openCredits);
+    },
   });
 }
 
@@ -739,15 +745,30 @@ function openCredits() {
     body: `
       <div class="credits">
         <div class="cr-mark">灵墟</div>
-        <p class="cr-sub">一世一簿 · 因果自记</p>
+        <p class="cr-sub">一世一簿 · 因果自记 · ${escapeLegalHtml(LEGAL_CONFIG.version)}</p>
         <div class="cr-rows">
           <div><span>制作</span><b>${escapeLegalHtml(LEGAL_CONFIG.maker)}</b></div>
           <div><span>发行 / 运营</span><b>${legalField(op.name)}</b></div>
-          <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
-          <div><span>主题曲</span><b>《入墟》· 项目程序化合成（W7-C1）</b></div>
-          <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
-          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
-          <div><span>鸣谢</span><b>每一个入墟的人</b></div>
+        </div>
+        <div class="cr-sec">制作分工</div>
+        <div class="cr-rows">
+          <div><span>内容</span><b>755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡</b></div>
+          <div><span>程序</span><b>命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录）</b></div>
+          <div><span>美术</span><b>AI 辅助美术（AI 生成 + 人工筛选修整）</b></div>
+          <div><span>音频</span><b>主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成）</b></div>
+          <div><span>测试</span><b>脚本回归 · 多视口实机走查 · 真人试玩</b></div>
+        </div>
+        <div class="cr-sec">AI 与素材声明</div>
+        <div class="cr-rows">
+          <div><span>AI 辅助美术</span><b>场景 / 舆图 / CG / 立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型</b></div>
+          <div><span>文本</span><b>原创文本与事件卡；AI 辅助起草后由开发者逐条改写、审校</b></div>
+          <div><span>音频</span><b>背景音乐与音效为项目程序化合成；无真人配音、无声音克隆</b></div>
+          <div><span>字体</span><b>Noto Serif SC（SIL OFL 1.1，随包保留许可声明）</b></div>
+          <div><span>第三方组件</span><b>three.js（MIT）· pixelfx（MIT）· Vite / esbuild（MIT，仅构建期）</b></div>
+        </div>
+        <div class="cr-sec">致谢</div>
+        <div class="cr-rows">
+          <div><span>致谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
         <div class="legal-btn-row">
