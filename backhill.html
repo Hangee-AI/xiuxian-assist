@@ -155,7 +155,7 @@
   }
   #hint b { color: rgba(230, 201, 141, .66); font-weight: 400; }
 
-  #btn-home, #btn-weather, #btn-sound, #btn-codex, #portal .p-bar button, #dialogue .dlg-foot button {
+  #btn-home, #btn-yunjian, #btn-weather, #btn-sound, #btn-codex, #portal .p-bar button, #dialogue .dlg-foot button {
     min-height: 44px; box-sizing: border-box;
   }
   #btn-home {
@@ -169,6 +169,29 @@
     text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
   }
   #btn-home:hover { background: rgba(230, 201, 141, .14); border-color: rgba(230, 201, 141, .58); }
+
+  /* R-22 v2 B5/B6：三界门回大世界出口（yunjian.html?spawn=backhill） */
+  #btn-yunjian {
+    position: fixed; right: 26px; bottom: 232px; z-index: 16;
+    appearance: none; cursor: pointer;
+    background: rgba(143, 232, 207, .06);
+    border: 1px solid rgba(143, 232, 207, .34);
+    color: #b9ecdc; font-family: "Songti SC", serif;
+    font-size: 11.5px; letter-spacing: .24em; padding: 8px 15px 8px 18px;
+    border-radius: 2px; transition: background .2s, border-color .2s;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+  }
+  #btn-yunjian:hover { background: rgba(143, 232, 207, .16); border-color: rgba(143, 232, 207, .66); }
+  body.from-yunjian #btn-yunjian { background: rgba(143, 232, 207, .16); border-color: rgba(143, 232, 207, .72); box-shadow: 0 0 22px rgba(143, 232, 207, .16); }
+  #yj-transition {
+    position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at 50% 44%, #122130 0%, #070c12 62%, #03060a 100%);
+    opacity: 0; pointer-events: none; transition: opacity .42s ease;
+  }
+  #yj-transition.show { opacity: 1; pointer-events: auto; }
+  #yj-transition .yj-tr-kicker { font-family: "PingFang SC", sans-serif; font-size: 10px; letter-spacing: .44em; color: rgba(143, 232, 207, .72); }
+  #yj-transition .yj-tr-title { margin-top: 14px; font-size: clamp(32px, 5vw, 54px); letter-spacing: .3em; color: #f8edd4; text-indent: .3em; }
+  #yj-transition .yj-tr-sub { margin-top: 12px; font-size: 12px; letter-spacing: .3em; color: rgba(232, 225, 210, .58); }
 
   #btn-weather {
     position: fixed; right: 26px; bottom: 76px; z-index: 16;
@@ -1036,6 +1059,7 @@
     #status .st-row { font-size: 10px; margin: 4px 0; }
     #hint { display: none; }
     #btn-home { right: 16px; bottom: 16px; }
+    #btn-yunjian { right: 16px; bottom: 256px; }
     #btn-weather { right: 16px; bottom: 76px; }
     #btn-sound { right: 16px; bottom: 136px; }
     #btn-codex { right: 16px; bottom: 196px; }
@@ -1071,8 +1095,9 @@
     #prompt { display: none; }
     #skill-bar { bottom: 150px; }
     #player-vitals { bottom: 170px; }
-    #btn-home, #btn-weather, #btn-sound, #btn-codex { right: 10px; bottom: auto; }
+    #btn-home, #btn-yunjian, #btn-weather, #btn-sound, #btn-codex { right: 10px; bottom: auto; }
     #btn-home { top: 58px; }
+    #btn-yunjian { top: 266px; }
     #btn-weather { top: 110px; }
     #btn-sound { top: 162px; }
     #btn-codex { top: 214px; }
@@ -1126,6 +1151,7 @@
   </div>
 </div>
 <button id="btn-home" type="button">归 · 灵墟</button>
+<button id="btn-yunjian" type="button">回 · 大世界</button>
 <button id="btn-weather" type="button">夜 · 雨</button>
 <button id="btn-sound" type="button">声 · 开</button>
 <button id="btn-codex" type="button">剑 · 谱</button>
@@ -1348,6 +1374,14 @@
   <div id="combat-tip"></div>
   <div id="perfect-chip">识 破<span class="pc-bar"><i id="perfect-fill"></i></span></div>
   <div id="intent-chip">剑 意<b id="intent-n">0</b></div>
+</div>
+
+<div id="yj-transition" aria-hidden="true">
+  <div class="yj-tr-inner">
+    <div class="yj-tr-kicker">御 剑 · 回 灵 墟 山</div>
+    <div class="yj-tr-title">云 游 · 大 世 界</div>
+    <div class="yj-tr-sub">后山三界门 · 落风处</div>
+  </div>
 </div>
 
 <div id="err"></div>

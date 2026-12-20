@@ -1,0 +1,371 @@
+{
+  "env": "headless Chrome / SwiftShader (no /dev/dri GPU)",
+  "url_base": "/backhill.html",
+  "cases": {
+    "1920x1080-high": {
+      "ff": {
+        "readyMs": 4824,
+        "firstFrameMs": 38644,
+        "sinceBootMs": 79553,
+        "dclMs": 1522,
+        "marks": {
+          "boot": 1490,
+          "assets": 3499,
+          "props": 4293,
+          "atmosphere": 4692,
+          "resize": 4692,
+          "compile": 4824
+        }
+      },
+      "quality": {
+        "tier": 0,
+        "name": "高",
+        "q": "high",
+        "mobile": false,
+        "auto": false,
+        "pixel": 1,
+        "bloom": 0.36,
+        "shadow": 2048,
+        "rain": 1,
+        "env": 0.55,
+        "grass": 1,
+        "mist": 1,
+        "shafts": 1,
+        "reflect": 1,
+        "petals": 1,
+        "fireflies": 1,
+        "stars": 1,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "look": {
+        "env": true,
+        "envIntensity": 0.55,
+        "envReady": true,
+        "rimMats": 1,
+        "rimAll": 1,
+        "contactShadows": 1,
+        "groundAo": 15,
+        "groundAoAll": 15,
+        "tier": 0,
+        "tierName": "高",
+        "exposure": 1.06,
+        "waterMeshes": 4,
+        "reflection": true,
+        "reflectionRt": 640,
+        "megastructure": 7,
+        "candles": 34,
+        "stars": 900,
+        "petals": 840,
+        "grass": 31514,
+        "activeInstances": 33774
+      },
+      "state": {
+        "towers": true,
+        "hero": true,
+        "anim": "abyss+ual+hero-anim",
+        "grass": 31514,
+        "spots": 7,
+        "portal": false
+      },
+      "visible": {
+        "visibleMeshes": 964,
+        "visibleTriangles": 3708679
+      },
+      "wallReadyMs": 4898
+    },
+    "390x844-mid": {
+      "ff": {
+        "readyMs": 3281,
+        "firstFrameMs": 19617,
+        "sinceBootMs": 35791,
+        "dclMs": 1762,
+        "marks": {
+          "boot": 1755,
+          "assets": 2739,
+          "props": 3106,
+          "atmosphere": 3210,
+          "resize": 3211,
+          "compile": 3281
+        }
+      },
+      "quality": {
+        "tier": 1,
+        "name": "中",
+        "q": "mid",
+        "mobile": true,
+        "auto": false,
+        "pixel": 1,
+        "bloom": 0.317,
+        "shadow": 1024,
+        "rain": 0.72,
+        "env": 0.35,
+        "grass": 0.52,
+        "mist": 0.72,
+        "shafts": 0.7,
+        "reflect": 0.55,
+        "petals": 0.68,
+        "fireflies": 0.68,
+        "stars": 0.75,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "look": {
+        "env": true,
+        "envIntensity": 0.35,
+        "envReady": true,
+        "rimMats": 1,
+        "rimAll": 1,
+        "contactShadows": 1,
+        "groundAo": 15,
+        "groundAoAll": 15,
+        "tier": 1,
+        "tierName": "中",
+        "exposure": 1.06,
+        "waterMeshes": 4,
+        "reflection": true,
+        "reflectionRt": 448,
+        "megastructure": 7,
+        "candles": 34,
+        "stars": 900,
+        "petals": 840,
+        "grass": 31514,
+        "activeInstances": 17935
+      },
+      "state": {
+        "towers": true,
+        "hero": true,
+        "anim": "glb",
+        "grass": 31514,
+        "spots": 7,
+        "portal": false
+      },
+      "visible": {
+        "visibleMeshes": 945,
+        "visibleTriangles": 3012098
+      },
+      "wallReadyMs": 3314
+    },
+    "390x844-low": {
+      "ff": {
+        "readyMs": 1838,
+        "firstFrameMs": 14414,
+        "sinceBootMs": 14357,
+        "dclMs": 341,
+        "marks": {
+          "boot": 333,
+          "assets": 1284,
+          "props": 1654,
+          "atmosphere": 1768,
+          "resize": 1768,
+          "compile": 1838
+        }
+      },
+      "quality": {
+        "tier": 2,
+        "name": "低",
+        "q": "low",
+        "mobile": true,
+        "auto": false,
+        "pixel": 0.78,
+        "bloom": 0.252,
+        "shadow": 512,
+        "rain": 0.5,
+        "env": 0,
+        "grass": 0.22,
+        "mist": 0.4,
+        "shafts": 0.35,
+        "reflect": 0,
+        "petals": 0.38,
+        "fireflies": 0.4,
+        "stars": 0.5,
+        "reflection": false,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "look": {
+        "env": false,
+        "envIntensity": 0,
+        "envReady": false,
+        "rimMats": 1,
+        "rimAll": 1,
+        "contactShadows": 1,
+        "groundAo": 15,
+        "groundAoAll": 15,
+        "tier": 2,
+        "tierName": "低",
+        "exposure": 1.06,
+        "waterMeshes": 4,
+        "reflection": false,
+        "reflectionRt": 0,
+        "megastructure": 7,
+        "candles": 34,
+        "stars": 900,
+        "petals": 840,
+        "grass": 31514,
+        "activeInstances": 7802
+      },
+      "state": {
+        "towers": true,
+        "hero": true,
+        "anim": "abyss+ual+hero-anim",
+        "grass": 31514,
+        "spots": 7,
+        "portal": false
+      },
+      "visible": {
+        "visibleMeshes": 896,
+        "visibleTriangles": 1547002
+      },
+      "wallReadyMs": 3213
+    },
+    "390x844-default": {
+      "ff": {
+        "readyMs": 3300,
+        "firstFrameMs": 20742,
+        "sinceBootMs": 20693,
+        "dclMs": 1588,
+        "marks": {
+          "boot": 1580,
+          "assets": 2715,
+          "props": 3106,
+          "atmosphere": 3223,
+          "resize": 3223,
+          "compile": 3300
+        }
+      },
+      "quality": {
+        "tier": 1,
+        "name": "中",
+        "q": "auto",
+        "mobile": true,
+        "auto": true,
+        "pixel": 1,
+        "bloom": 0.317,
+        "shadow": 1024,
+        "rain": 0.72,
+        "env": 0.35,
+        "grass": 0.52,
+        "mist": 0.72,
+        "shafts": 0.7,
+        "reflect": 0.55,
+        "petals": 0.68,
+        "fireflies": 0.68,
+        "stars": 0.75,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "look": {
+        "env": true,
+        "envIntensity": 0.35,
+        "envReady": true,
+        "rimMats": 1,
+        "rimAll": 1,
+        "contactShadows": 1,
+        "groundAo": 15,
+        "groundAoAll": 15,
+        "tier": 1,
+        "tierName": "中",
+        "exposure": 1.06,
+        "waterMeshes": 4,
+        "reflection": true,
+        "reflectionRt": 448,
+        "megastructure": 7,
+        "candles": 34,
+        "stars": 900,
+        "petals": 840,
+        "grass": 31514,
+        "activeInstances": 17935
+      },
+      "state": {
+        "towers": true,
+        "hero": true,
+        "anim": "glb",
+        "grass": 31514,
+        "spots": 7,
+        "portal": false
+      },
+      "visible": {
+        "visibleMeshes": 945,
+        "visibleTriangles": 3012098
+      },
+      "wallReadyMs": 3319
+    },
+    "1920x1080-default": {
+      "ff": {
+        "readyMs": 9446,
+        "firstFrameMs": 26665,
+        "sinceBootMs": 26587,
+        "dclMs": 7851,
+        "marks": {
+          "boot": 7843,
+          "assets": 8909,
+          "props": 9278,
+          "atmosphere": 9376,
+          "resize": 9376,
+          "compile": 9446
+        }
+      },
+      "quality": {
+        "tier": 0,
+        "name": "高",
+        "q": "auto",
+        "mobile": false,
+        "auto": true,
+        "pixel": 1,
+        "bloom": 0.36,
+        "shadow": 2048,
+        "rain": 1,
+        "env": 0.55,
+        "grass": 1,
+        "mist": 1,
+        "shafts": 1,
+        "reflect": 1,
+        "petals": 1,
+        "fireflies": 1,
+        "stars": 1,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "look": {
+        "env": true,
+        "envIntensity": 0.55,
+        "envReady": true,
+        "rimMats": 1,
+        "rimAll": 1,
+        "contactShadows": 1,
+        "groundAo": 15,
+        "groundAoAll": 15,
+        "tier": 0,
+        "tierName": "高",
+        "exposure": 1.06,
+        "waterMeshes": 4,
+        "reflection": true,
+        "reflectionRt": 640,
+        "megastructure": 7,
+        "candles": 34,
+        "stars": 900,
+        "petals": 840,
+        "grass": 31514,
+        "activeInstances": 33774
+      },
+      "state": {
+        "towers": true,
+        "hero": true,
+        "anim": "abyss+ual+hero-anim",
+        "grass": 31514,
+        "spots": 7,
+        "portal": false
+      },
+      "visible": {
+        "visibleMeshes": 964,
+        "visibleTriangles": 3708679
+      },
+      "wallReadyMs": 9888
+    }
+  }
+}

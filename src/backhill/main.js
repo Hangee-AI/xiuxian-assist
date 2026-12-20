@@ -36,7 +36,8 @@ import {
 } from '../audio.js';
 import { readAudioSettings, saveAudioSettings } from '../audio-bus.js';
 import * as bgm from '../bgm.js';
-import { QUALITY_TIERS, createEnvController } from '../render/quality.js';
+import { createEnvController } from '../render/quality.js';
+import { BACKHILL_ENV } from '../yunjian/farmount.js';
 
 /* ------------------------------ 基础 ------------------------------ */
 
@@ -56,6 +57,24 @@ const EMBED = (() => {
 })();
 const FROM_QUERY = QUERY.get('from') || '';
 const START_GATE = QUERY.get('gate') || '';
+const BOOT_T0 = performance.now();
+let readyMs = 0;
+const bootMarks = {};
+const markBoot = (k) => { bootMarks[k] = Math.round(performance.now()); };
+
+/* R-22 v2 B4 · 画质档：?q=high|mid|low 显式指定并锁定；
+ * 未指定时桌面默认高、移动端默认中，帧率过低再自动降档兜底。
+ * 档位只改像素比/泛光/阴影/雾与散布密度/倒影，不重建场景。 */
+const Q_NAME = String(QUERY.get('q') || '').toLowerCase();
+const Q_INDEX = Q_NAME === 'high' ? 0 : Q_NAME === 'mid' ? 1 : Q_NAME === 'low' ? 2 : -1;
+const MOBILE_VIEW = innerWidth <= 720 || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+const INITIAL_TIER = Q_INDEX >= 0 ? Q_INDEX : (MOBILE_VIEW ? 1 : 0);
+const BH_TIERS = Object.freeze([
+  Object.freeze({ name: '高', pixel: 1.6, bloom: 1, shadow: 2048, rain: 1, env: 0.55, grass: 1, mist: 1, shafts: 1, reflect: 1, petals: 1, fireflies: 1, stars: 1, flowers: 1, detail: 1 }),
+  Object.freeze({ name: '中', pixel: 1.15, bloom: 0.88, shadow: 1024, rain: 0.72, env: 0.35, grass: 0.52, mist: 0.72, shafts: 0.7, reflect: 0.55, petals: 0.68, fireflies: 0.68, stars: 0.75, flowers: 0.7, detail: 0.7 }),
+  Object.freeze({ name: '低', pixel: 0.78, bloom: 0.7, shadow: 512, rain: 0.5, env: 0, grass: 0.22, mist: 0.4, shafts: 0.35, reflect: 0, petals: 0.38, fireflies: 0.4, stars: 0.5, flowers: 0.4, detail: 0.4 }),
+]);
+const tierConf = (i) => BH_TIERS[clamp(Math.round(i ?? 0), 0, BH_TIERS.length - 1)];
 
 const stage = $('#stage');
 const labelLayer = $('#labels');
@@ -181,14 +200,14 @@ const ASSET = assetBase() + 'assets/';
 /* ------------------------------ 渲染器 ------------------------------ */
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tierConf(INITIAL_TIER).pixel));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 /* 清晨这一版把曝光抬回 1.04：低角度主光大部分被山挡住，
  * 石坪落在长阴影里，原来 1.0 的曝光把地面压成一片发黑的棕。
  * 只抬一点点，靠冷天光维持暗部的色相，不把明暗关系冲掉。 */
-renderer.toneMappingExposure = 1.04;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.domElement.style.width = '100%';
@@ -198,9 +217,8 @@ stage.appendChild(renderer.domElement);
 const MAXANISO = renderer.capabilities.getMaxAnisotropy();
 
 const scene = new THREE.Scene();
-/* 雾色往青灰挪、密度再收一档：上一版的 0.0059 把塔、山、石坪一起糊成一张灰纸，
- * 层次不是靠雾做的，是靠光比和物体轮廓。 */
-scene.fog = new THREE.FogExp2(0xc8c1aa, 0.0038);
+/* B4 二版：阴冷幽森。雾更重、更低，远处只剩轮廓，雾色压到近黑的冷青。 */
+scene.fog = new THREE.FogExp2(BACKHILL_ENV.fogColor, BACKHILL_ENV.fogDensity);
 
 const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.08, 2200);
 const camPos = new THREE.Vector3(0, 26, 64);
@@ -209,9 +227,9 @@ camera.lookAt(new THREE.Vector3(0, 8, -22));
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-/* 泛光收窄：原来阈值 0.92 连石灯灯罩都算高光，整块糊成白方片。
- * 抬高阈值、稍微加大半径，只让日轮、灯芯和刀光起晕。 */
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.23, 0.74, 0.96);
+/* 泛光：二版把阈值抬高、强度压低，只让极少数关键灯火和刀锋微微起晕，
+ * 不再把暖光晕成整片夜市。 */
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.2, 0.62, 0.92);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -221,8 +239,8 @@ const grade = new ShaderPass({
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uVignette: { value: 0.55 },
-    uGrain: { value: 0.028 },
+    uVignette: { value: 0.86 },
+    uGrain: { value: 0.032 },
   },
   vertexShader:
     'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -236,13 +254,16 @@ const grade = new ShaderPass({
     'void main(){',
     '  vec4 c = texture2D(tDiffuse, vUv);',
     '  vec3 col = c.rgb;',
-    '  col = mix(col, col * col * (3.0 - 2.0 * col), 0.14);',
+    '  col = mix(col, col * col * (3.0 - 2.0 * col), 0.26);',
     '  float l = dot(col, vec3(0.299, 0.587, 0.114));',
-    '  col += vec3(-0.012, 0.004, 0.020) * (1.0 - smoothstep(0.12, 0.72, l));',
-    '  col += vec3(0.032, 0.012, -0.016) * smoothstep(0.52, 1.0, l);',
-    '  col = mix(vec3(l), col, 1.07);',
+    '  /* 阴冷幽森：暗部压冷青，高光去暖降饱和，整体再收一点亮度。 */',
+    '  col += vec3(-0.032, 0.008, 0.036) * (1.0 - smoothstep(0.08, 0.62, l));',
+    '  col += vec3(0.018, 0.010, -0.004) * smoothstep(0.56, 1.0, l);',
+    '  col = mix(vec3(l), col, 0.86);',
+    '  col *= 0.93;',
+    '  col = clamp(col, 0.0, 1.0);',
     '  vec2 d = vUv - 0.5;',
-    '  col *= 1.0 - dot(d, d) * 0.9 * uVignette;',
+    '  col *= 1.0 - dot(d, d) * 1.55 * uVignette;',
     '  float gr = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 97.0);',
     '  col += (gr - 0.5) * uGrain;',
     '  gl_FragColor = vec4(col, c.a);',
@@ -256,8 +277,8 @@ composer.addPass(grade);
 /* 太阳往左前压：原来几乎在塔的正后方，整座庭院都是逆光平剪影。
  * 仰角从 0.32 压到 0.27：既让影子更长，也把日轮拉回超广角取景框内——
  * 上一版太阳在宽景里顶出了画幅，暖光只剩天边一抹。 */
-/* 清晨低角度：仰角压到 11° 左右，影子拉长，斜射光扫过石坪。 */
-const SUN_DIR = new THREE.Vector3(-0.62, 0.19, -0.76).normalize();
+/* 主光：阴冷天光从塔后斜切进来，只做背光剪影与冷轮廓，不把建筑打成暖色块。 */
+const SUN_DIR = new THREE.Vector3(-0.62, 0.30, -0.76).normalize();
 /* 夜雨没有日轮，天色靠云层散射。月光放在右后上方，
  * 让塔和牌坊的轮廓有一条从背后来的冷边。 */
 const MOON_DIR = new THREE.Vector3(0.34, 0.52, -0.78).normalize();
@@ -266,15 +287,15 @@ const MOON_DIR = new THREE.Vector3(0.34, 0.52, -0.78).normalize();
  * 晴晨和夜雨共用一套 shader，切天气只改参数，不重建材质。 */
 const skyUniforms = {
   sunDir: { value: SUN_DIR },
-  uLow: { value: new THREE.Color(0.97, 0.81, 0.58) },
-  uMid: { value: new THREE.Color(0.56, 0.64, 0.72) },
-  uHigh: { value: new THREE.Color(0.19, 0.32, 0.50) },
-  uHorizon: { value: new THREE.Color(0.99, 0.74, 0.45) },
-  uHorizonAmt: { value: 0.40 },
-  uGlow: { value: new THREE.Color(1.0, 0.68, 0.36) },
-  uGlowAmt: { value: 0.38 },
-  uSunTint: { value: new THREE.Color(1.0, 0.90, 0.68) },
-  uSunDisc: { value: 2.1 },
+  uLow: { value: new THREE.Color(0.018, 0.052, 0.064) },
+  uMid: { value: new THREE.Color(0.010, 0.030, 0.044) },
+  uHigh: { value: new THREE.Color(0.003, 0.010, 0.020) },
+  uHorizon: { value: new THREE.Color(0.055, 0.115, 0.13) },
+  uHorizonAmt: { value: 0.18 },
+  uGlow: { value: new THREE.Color(0.45, 0.62, 0.68) },
+  uGlowAmt: { value: 0.12 },
+  uSunTint: { value: new THREE.Color(0.62, 0.74, 0.82) },
+  uSunDisc: { value: 1.0 },
 };
 
 /* 天空材质单独留个引用：主场景和 PMREM 探针共用同一套 uniform，
@@ -301,8 +322,9 @@ let skyMat = null;
         '  float horizon = pow(1.0 - clamp(abs(h), 0.0, 1.0), 6.0);',
         '  col = mix(col, uHorizon, horizon * uHorizonAmt);',
         '  col += uSunTint * pow(d, 700.0) * uSunDisc;',
-        '  col += uGlow * pow(d, 9.0) * uGlowAmt;',
-        '  col += uGlow * pow(d, 2.2) * uGlowAmt * 0.45;',
+        '  col += uGlow * pow(d, 9.0) * uGlowAmt * 0.5;',
+        '  /* 只在贴近地平线处铺一层暖雾霭，别把整片天冲成灰。 */',
+        '  col += uGlow * pow(d, 3.0) * uGlowAmt * 0.10 * (1.0 - smoothstep(0.0, 0.32, h));',
         '  gl_FragColor = vec4(col, 1.0);',
         '}',
       ].join('\n'),
@@ -338,7 +360,7 @@ function ensureEnv(night) {
     }
     const dir = night ? MOON_DIR : SUN_DIR;
     envSun.position.copy(dir).multiplyScalar(34);
-    envSun.material.color.setRGB(...(night ? [0.5, 0.62, 0.9] : [3.2, 2.6, 1.85]));
+    envSun.material.color.setRGB(...(night ? [0.5, 0.62, 0.9] : [0.9, 1.12, 1.3]));
     envCache[key] = pmrem.fromScene(envScene, 0.015, 0.1, 200);
   } catch (e) {
     envBroken = true;
@@ -354,7 +376,11 @@ const envController = createEnvController({
   ensureEnv,
   isNight: () => weatherK >= 0.5,
 });
+/* 环境探针（PMREM）放到首帧之后生成：软件渲染/低配机上它会把启动
+ * 卡住好几秒；先让场景可进、可走，下一帧再补环境反射。 */
+let envDeferred = true;
 function applyEnv() {
+  if (envDeferred) return;
   envController.apply(perf.tier);
 }
 
@@ -365,10 +391,10 @@ let sunSprite = null;
   c.width = c.height = 256;
   const g = c.getContext('2d');
   const gr = g.createRadialGradient(128, 128, 4, 128, 128, 126);
-  gr.addColorStop(0, 'rgba(255,246,218,1)');
-  gr.addColorStop(0.16, 'rgba(255,226,168,0.95)');
-  gr.addColorStop(0.4, 'rgba(255,196,122,0.34)');
-  gr.addColorStop(1, 'rgba(255,172,96,0)');
+  gr.addColorStop(0, 'rgba(225,238,244,0.9)');
+  gr.addColorStop(0.16, 'rgba(190,214,224,0.62)');
+  gr.addColorStop(0.4, 'rgba(130,164,178,0.18)');
+  gr.addColorStop(1, 'rgba(80,110,124,0)');
   g.fillStyle = gr;
   g.fillRect(0, 0, 256, 256);
   const tex = new THREE.CanvasTexture(c);
@@ -380,16 +406,16 @@ let sunSprite = null;
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       fog: false,
-      opacity: 0.8,
+      opacity: 0.34,
     })
   );
-  sunSprite.scale.set(210, 210, 1);
-  sunSprite.material.opacity = 0.95;
+  sunSprite.scale.set(95, 95, 1);
+  sunSprite.material.opacity = 0.34;
   sunSprite.position.copy(SUN_DIR).multiplyScalar(900);
   scene.add(sunSprite);
 }
 
-const sun = new THREE.DirectionalLight(0xffc98c, 5.0);
+const sun = new THREE.DirectionalLight(0x9ab6c8, 2.6);
 sun.position.copy(SUN_DIR).multiplyScalar(180);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -406,15 +432,15 @@ scene.add(sun);
 /* 主光是左后方 11° 的暖阳，庭院大半在崖壁的长影里。
  * 这盏冷天光负责把暗部从「脏棕」拉回「清晨的青灰」：
  * 亮度 1.45 刚好托住石坪和牌坊正面，色温仍明显偏冷。 */
-const fill = new THREE.DirectionalLight(0xa8c4de, 1.45);
+const fill = new THREE.DirectionalLight(0x5f95a8, 1.1);
 fill.position.set(30, 34, 72);
 scene.add(fill);
 
 /* 半球光给一点地面反弹，但压住强度——阴影里要能看清砖缝，
  * 又不能把灯笼和窗洞的亮压平。地面色从土棕往灰褐收，少一点脏黄。 */
-const hemi = new THREE.HemisphereLight(0xb8cde0, 0x463a28, 0.72);
+const hemi = new THREE.HemisphereLight(0x4f8795, 0x0a1513, 0.5);
 scene.add(hemi);
-const amb = new THREE.AmbientLight(0x5f7085, 0.22);
+const amb = new THREE.AmbientLight(0x0d222c, 0.28);
 scene.add(amb);
 
 /* ------------------------------ 天气 ------------------------------ */
@@ -601,19 +627,21 @@ function buildPuddles() {
  * 自动升降带滞回：降档看 42 fps 以下持续 1.8 秒，升档看 55 fps 以上持续 7 秒，
  * 中间留出锁定期，避免在阈值附近来回抖。 */
 const perf = {
-  tier: 0,
-  auto: true,
+  /* ?q= 指定时锁档；未指定时桌面高、移动中，并保留自动降档兜底。 */
+  tier: INITIAL_TIER,
+  auto: Q_INDEX < 0,
   ema: 1 / 60,
   badT: 0,
   goodT: 0,
   lockT: 3,
   changes: 0,
 };
-let bloomBase = 0.23;
+let bloomBase = 0.36;
 let rainDraw = 1;
+let firstFrameMs = 0;
 
 function applyBloom() {
-  bloom.strength = bloomBase * QUALITY_TIERS[perf.tier].bloom;
+  bloom.strength = bloomBase * tierConf(perf.tier).bloom;
 }
 
 function applyShadowSize(size) {
@@ -631,14 +659,16 @@ function applyRainDraw(k) {
 }
 
 function applyQualityTier(i) {
-  perf.tier = clamp(Math.round(i), 0, QUALITY_TIERS.length - 1);
-  const q = QUALITY_TIERS[perf.tier];
+  perf.tier = clamp(Math.round(i), 0, BH_TIERS.length - 1);
+  const q = tierConf(perf.tier);
   const ratio = Math.min(window.devicePixelRatio || 1, q.pixel);
   if (Math.abs(renderer.getPixelRatio() - ratio) > 0.001) renderer.setPixelRatio(ratio);
   applyBloom();
   applyShadowSize(q.shadow);
   applyRainDraw(q.rain);
   applyEnv();
+  applyTierExtras();
+  shadowDirty = true;
   resize();
 }
 
@@ -673,7 +703,7 @@ function samplePerf(rawDt) {
     perf.badT = Math.max(0, perf.badT - rawDt);
     perf.goodT = Math.max(0, perf.goodT - rawDt);
   }
-  if (perf.badT > 1.8 && perf.tier < QUALITY_TIERS.length - 1) setQualityIndex(perf.tier + 1);
+  if (perf.badT > 1.8 && perf.tier < BH_TIERS.length - 1) setQualityIndex(perf.tier + 1);
   else if (perf.goodT > 7 && perf.tier > 0) setQualityIndex(perf.tier - 1);
 }
 
@@ -707,10 +737,10 @@ function collectWeatherTargets() {
 }
 
 const DAWN_SKY = {
-  low: [0.97, 0.81, 0.58], mid: [0.56, 0.64, 0.72], high: [0.19, 0.32, 0.50],
-  horizon: [0.99, 0.74, 0.45], horizonAmt: 0.40,
-  glow: [1.0, 0.68, 0.36], glowAmt: 0.38,
-  sunTint: [1.0, 0.90, 0.68], sunDisc: 2.1,
+  low: [0.018, 0.052, 0.064], mid: [0.010, 0.030, 0.044], high: [0.003, 0.010, 0.020],
+  horizon: [0.055, 0.115, 0.13], horizonAmt: 0.18,
+  glow: [0.45, 0.62, 0.68], glowAmt: 0.12,
+  sunTint: [0.62, 0.74, 0.82], sunDisc: 1.0,
 };
 const RAIN_SKY = {
   low: [0.042, 0.056, 0.080], mid: [0.018, 0.026, 0.042], high: [0.008, 0.012, 0.022],
@@ -895,44 +925,44 @@ function applyWeather(name, instant = false) {
   weatherMode = name === 'rain' ? 'rain' : 'dawn';
   const night = weatherMode === 'rain';
 
-  scene.fog.color.setHex(night ? 0x0c141d : 0xc8c1aa);
-  scene.fog.density = night ? 0.0062 : 0.0038;
-  renderer.toneMappingExposure = night ? 1.14 : 1.04;
+  scene.fog.color.setHex(night ? 0x0b1620 : BACKHILL_ENV.fogColor);
+  scene.fog.density = night ? 0.0062 : BACKHILL_ENV.fogDensity;
+  renderer.toneMappingExposure = night ? 1.04 : 1.0;
 
   if (night) {
     sun.color.setHex(0x93a9cc);
-    sun.intensity = 0.76;
+    sun.intensity = 0.72;
     sun.position.copy(MOON_DIR).multiplyScalar(180);
-    fill.color.setHex(0x6f89ad);
-    fill.intensity = 0.85;
-    hemi.color.setHex(0x4a6178);
-    hemi.groundColor.setHex(0x1b1a17);
-    hemi.intensity = 0.64;
-    amb.color.setHex(0x2a3b52);
-    amb.intensity = 0.22;
-    bloomBase = 0.28;
+    fill.color.setHex(0x5f7fa0);
+    fill.intensity = 0.7;
+    hemi.color.setHex(0x3d5267);
+    hemi.groundColor.setHex(0x0d1214);
+    hemi.intensity = 0.42;
+    amb.color.setHex(0x1b2a3c);
+    amb.intensity = 0.18;
+    bloomBase = 0.22;
     applyBloom();
-    bloom.radius = 0.82;
-    bloom.threshold = 0.9;
-    grade.uniforms.uVignette.value = 0.68;
+    bloom.radius = 0.7;
+    bloom.threshold = 0.92;
+    grade.uniforms.uVignette.value = 0.88;
     grade.uniforms.uGrain.value = 0.04;
   } else {
-    sun.color.setHex(0xffc98c);
-    sun.intensity = 5.0;
+    sun.color.setHex(0x9ab6c8);
+    sun.intensity = 2.6;
     sun.position.copy(SUN_DIR).multiplyScalar(180);
-    fill.color.setHex(0xa8c4de);
-    fill.intensity = 1.45;
-    hemi.color.setHex(0xb8cde0);
-    hemi.groundColor.setHex(0x463a28);
-    hemi.intensity = 0.72;
-    amb.color.setHex(0x5f7085);
-    amb.intensity = 0.22;
-    bloomBase = 0.23;
+    fill.color.setHex(0x5f95a8);
+    fill.intensity = 1.1;
+    hemi.color.setHex(0x4f8795);
+    hemi.groundColor.setHex(0x0a1513);
+    hemi.intensity = 0.5;
+    amb.color.setHex(0x0d222c);
+    amb.intensity = 0.28;
+    bloomBase = 0.20;
     applyBloom();
-    bloom.radius = 0.74;
-    bloom.threshold = 0.96;
-    grade.uniforms.uVignette.value = 0.55;
-    grade.uniforms.uGrain.value = 0.028;
+    bloom.radius = 0.62;
+    bloom.threshold = 0.92;
+    grade.uniforms.uVignette.value = 0.86;
+    grade.uniforms.uGrain.value = 0.032;
   }
 
   const s = night ? RAIN_SKY : DAWN_SKY;
@@ -981,14 +1011,15 @@ function applyWeather(name, instant = false) {
   flashLight.intensity = 0;
   flashT = 0;
   nextFlash = performance.now() / 1000 + 6 + Math.random() * 10;
+  shadowDirty = true;
 
-  /* 人物边缘光跟天候换色：清晨暖白，夜雨冷蓝。 */
-  heroRimFx.color.value.setHex(night ? 0x9fc6ff : 0xffd2a1);
-  heroRimFx.strength.value = night ? 0.52 : 0.42;
-  foeRimFx.color.value.setHex(night ? 0x9fc0ff : 0xff7a5c);
-  foeRimFx.strength.value = night ? 0.58 : 0.5;
-  bossRimFx.color.value.setHex(night ? 0xb8a0ff : 0xff6a4a);
-  npcRimFx.color.value.setHex(night ? 0xa8c8ff : 0xffc79a);
+  /* 人物边缘光跟天候换色：二版白天也走冷青轮廓，不再给暖边。 */
+  heroRimFx.color.value.setHex(night ? 0x9fc6ff : 0xbfe0ea);
+  heroRimFx.strength.value = night ? 0.52 : 0.36;
+  foeRimFx.color.value.setHex(night ? 0x9fc0ff : 0xd07a6a);
+  foeRimFx.strength.value = night ? 0.58 : 0.4;
+  bossRimFx.color.value.setHex(night ? 0xb8a0ff : 0xc06a5a);
+  npcRimFx.color.value.setHex(night ? 0xa8c8ff : 0x9fc0c8);
 
   updateWeatherButton();
   /* 声音跟天气走：雨声在切换时慢慢推上来，不硬切。 */
@@ -2260,23 +2291,23 @@ const CAM_LOOK_Y = 1.38;
 const CAM_FOV = 52;
 
 // 一盏跟着主角的柔光，避免黑红袍在背光处糊成一团黑
-const heroFill = new THREE.PointLight(0xffe4bf, 5.2, 6.5, 2);
+const heroFill = new THREE.PointLight(0xcfe0dc, 3.4, 6.0, 2);
 heroFill.position.set(0, 2.5, 0);
 player.add(heroFill);
 
 // 正面柔光，专门照脸和胸前的红衣，背光时也不至于只剩剪影
-const heroFaceFill = new THREE.PointLight(0xffd6bd, 2.2, 4.0, 2);
+const heroFaceFill = new THREE.PointLight(0xd6d8cc, 1.3, 3.6, 2);
 heroFaceFill.position.set(0, 1.55, 1.15);
 player.add(heroFaceFill);
 
 // 相机侧补光：黑红袍在逆光里容易糊成剪影，按镜头方向给一层柔光。
-const heroKey = new THREE.PointLight(0xffe9cf, 13, 8, 2);
+const heroKey = new THREE.PointLight(0xd6e4e0, 7.5, 7.5, 2);
 heroKey.position.set(0, 2.3, 8);
 scene.add(heroKey);
 
 // 背侧冷轮廓光：从人物斜后方打一道冷边，
 // 把玄衣从暗色石板和深色树影里剥出来（每帧跟随镜头方向）。
-const heroRim = new THREE.PointLight(0xbcd8ff, 5.5, 4.0, 2);
+const heroRim = new THREE.PointLight(0xa8c8e0, 4.2, 4.0, 2);
 scene.add(heroRim);
 
 const colliders = [];
@@ -2291,6 +2322,20 @@ const koiFish = [];
 const smokePuffs = [];
 const mistPlanes = [];
 const birds = [];
+/* B4 档位联动：散布实例、雾/光柱材质、萤火/星/花、水倒影都登记在这里，
+ * 切档只改 count / opacity / 倒影开关，不重建几何。 */
+const tierScaled = [];
+const tierMistMats = [];
+const tierShaftMats = [];
+const tierPoints = [];
+const tierDetail = [];
+const optionalLights = [];
+const waterMeshes = [];
+/* 装饰性点光登记：低档关掉，只留人物/塔门/尼阶等核心光。 */
+function markOptionalLight(light, min = 0.5) {
+  optionalLights.push({ light, min });
+  return light;
+}
 let petalMesh = null;
 let petalData = [];
 let leafMesh = null;
@@ -2305,6 +2350,19 @@ const heroClothMats = [];
 const clothTimeU = { value: 0 };
 const clothSpeedU = { value: 0 };
 let waterMats = [];
+/* 水面共用一套倒影矩阵（水平面 y=0.06），只渲染一次镜像场景，
+ * 所有水池/塔基映池共用。高/中档开，低档退回纯水面。 */
+const REFLECT_Y = 0.06;
+const waterReflection = {
+  rt: null,
+  cam: null,
+  matrix: new THREE.Matrix4(),
+  enabled: false,
+  frame: 0,
+  lastAt: 0,
+  size: 0,
+};
+let waterShaderUniforms = null;
 /* 风场：草、幡、花叶、薄雾、竹、衣摆、风铎都从这一份 gust 取强度与方向。
  * t 只负责相位，真正让它们同时“伏一下”的是 windField.gust。 */
 const windUniform = { value: 0 };
@@ -3032,6 +3090,137 @@ function addTowerBells(tower) {
   });
 }
 
+/* 塔模型缺失兜底：不少克隆/发布包把 public/assets/*.glb 当大件忽略，
+ * tower.glb 不在时不能只剩一块空台。用九层八角塔剪影 + 暖窗/檐灯补回
+ * 22.5m 的心渊塔锚点；模型在时仍优先用 tower.glb，不删任何旧资源。 */
+function buildTowerFallback() {
+  const g = new THREE.Group();
+  g.position.set(0, 1.72, -30);
+  g.rotation.y = 0.22;
+  const stoneTex = stoneTexture(2);
+  stoneTex.repeat.set(2, 3);
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: stoneTex, color: 0x3d5154, roughness: 0.9, metalness: 0.05,
+    emissive: 0x07161a, emissiveIntensity: 0.4,
+  });
+  const roofMat = new THREE.MeshStandardMaterial({
+    color: 0x112327, roughness: 0.74, metalness: 0.28,
+    emissive: 0x061216, emissiveIntensity: 0.35,
+  });
+  const trimMat = new THREE.MeshStandardMaterial({
+    color: 0x9c7a44, roughness: 0.46, metalness: 0.55,
+    emissive: 0x2c1c08, emissiveIntensity: 0.5,
+  });
+  /* 阴冷版：塔窗/檐灯压成灰绿微光，不再把整座塔照成暖色。 */
+  const warmMat = new THREE.MeshStandardMaterial({
+    color: 0x879993, emissive: 0x6a5638, emissiveIntensity: 0.55, roughness: 0.65,
+  });
+  const tiers = [
+    { r0: 5.0, r1: 4.5, h: 3.1 },
+    { r0: 4.5, r1: 4.0, h: 2.7 },
+    { r0: 4.0, r1: 3.55, h: 2.5 },
+    { r0: 3.55, r1: 3.15, h: 2.3 },
+    { r0: 3.15, r1: 2.8, h: 2.1 },
+    { r0: 2.8, r1: 2.45, h: 1.9 },
+    { r0: 2.45, r1: 2.1, h: 1.75 },
+    { r0: 2.1, r1: 1.72, h: 1.55 },
+    { r0: 1.72, r1: 1.2, h: 1.4 },
+  ];
+  /* 批量实例化：塔身/檐/窗/檐灯各一个 InstancedMesh，把 180 个 draw call
+   * 压到 10 个出头，低配与移动端也能稳住。 */
+  const bodyInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.9, 1.0, 1, 8), wallMat, tiers.length);
+  const eaveInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.88, 1.1, 1, 8), roofMat, tiers.length);
+  const lipInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.0, 1.01, 1, 8), trimMat, tiers.length);
+  let winN = 0;
+  const winInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), warmMat, tiers.length * 4);
+  let lampN = 0;
+  const lampInst = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 5), warmMat, 4 * 8);
+  const glowPos = [];
+  const d = new THREE.Object3D();
+  let y = 0;
+  tiers.forEach((t, i) => {
+    const avgR = (t.r0 + t.r1) * 0.5;
+    d.rotation.set(0, 0, 0);
+    d.position.set(0, y + t.h / 2, 0);
+    d.scale.set(avgR, t.h, avgR);
+    d.updateMatrix();
+    bodyInst.setMatrixAt(i, d.matrix);
+    const ew = (t.r0 + t.r1) * 0.5 + 0.85;
+    d.position.set(0, y + t.h + 0.02, 0);
+    d.scale.set(ew, 0.24, ew);
+    d.updateMatrix();
+    eaveInst.setMatrixAt(i, d.matrix);
+    d.position.set(0, y + t.h - 0.1, 0);
+    d.scale.set(ew * 1.005, 0.07, ew * 1.005);
+    d.updateMatrix();
+    lipInst.setMatrixAt(i, d.matrix);
+    /* 暖窗：四面各一扇。 */
+    const ww = Math.max(0.42, t.r1 * 0.34);
+    const wh = Math.min(0.62, t.h * 0.34);
+    const off = t.r1 * 0.78;
+    [[0, off, 0], [0, -off, 0], [off, 0, Math.PI / 2], [-off, 0, Math.PI / 2]].forEach(([wx, wz, ry]) => {
+      d.position.set(wx, y + t.h * 0.56, wz);
+      d.rotation.set(0, ry, 0);
+      d.scale.set(ww, wh, 0.08);
+      d.updateMatrix();
+      winInst.setMatrixAt(winN++, d.matrix);
+    });
+    /* 下四层檐角挂红灯，每层 8 盏；隔一盏进光晕点列。 */
+    if (i < 4) {
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+        const rr = t.r0 + 1.02;
+        const lx = Math.cos(a) * rr;
+        const lz = Math.sin(a) * rr;
+        d.position.set(lx, y + t.h - 0.24, lz);
+        d.rotation.set(0, 0, 0);
+        d.scale.setScalar(0.085);
+        d.updateMatrix();
+        lampInst.setMatrixAt(lampN++, d.matrix);
+        if (k % 2 === 0) glowPos.push(lx, y + t.h - 0.24, lz);
+      }
+    }
+    y += t.h + 0.14;
+  });
+  [bodyInst, eaveInst, lipInst, winInst, lampInst].forEach((m) => {
+    m.count = m === winInst ? winN : m === lampInst ? lampN : tiers.length;
+    m.instanceMatrix.needsUpdate = true;
+    m.castShadow = m === bodyInst || m === eaveInst;
+    m.receiveShadow = m === bodyInst;
+    g.add(m);
+  });
+  if (glowPos.length) {
+    const gg = new THREE.BufferGeometry();
+    gg.setAttribute('position', new THREE.Float32BufferAttribute(glowPos, 3));
+    const gp = new THREE.Points(gg, new THREE.PointsMaterial({
+      map: glowTexture(), color: 0x9fb6b2, size: 0.48, transparent: true, opacity: 0.22,
+      depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
+    }));
+    g.add(gp);
+    weatherHide.push(gp);
+  }
+  /* 塔刹 */
+  const spireBase = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.15, 0.5, 8), roofMat);
+  spireBase.position.y = y + 0.25;
+  g.add(spireBase);
+  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.3, 2.3, 8), trimMat);
+  spire.position.y = y + 1.65;
+  g.add(spire);
+  for (let i = 0; i < 3; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24 - i * 0.05, 0.035, 6, 16), trimMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = y + 0.95 + i * 0.42;
+    g.add(ring);
+  }
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), warmMat);
+  orb.position.y = y + 2.8;
+  g.add(orb);
+  const spOrb = glowSprite(0xa8c4c2, 0.24, 2.2, 2.2);
+  spOrb.position.set(0, y + 2.8, 0);
+  g.add(spOrb);
+  return g;
+}
+
 function loadTower() {
   bhStart('tower');
   return new Promise((res) => {
@@ -3074,8 +3263,12 @@ function loadTower() {
       },
       undefined,
       (err) => {
-        errBox.textContent += 'TOWER ' + String(err?.message || err) + '\n';
-        bhDone('tower', true);
+        /* tower.glb 缺失时落回程序化九层塔，保住心渊塔锚点与塔基倒影。 */
+        const obj = buildTowerFallback();
+        towerGroup = obj;
+        scene.add(obj);
+        colliders.push({ x: 0, z: -30, r: 12.1 });
+        bhDone('tower', false);
         res(null);
       }
     );
@@ -3089,7 +3282,7 @@ function buildGround() {
   // 远处交给山雾，近处靠草叶实例撑层次。
   const meadow = new THREE.MeshStandardMaterial({
     map: meadowTexture(180),
-    color: 0xe4ead2,
+    color: 0x9fb4a4,
     roughness: 1,
     metalness: 0,
   });
@@ -3115,7 +3308,7 @@ function buildGround() {
     aoMap: plazaAOTexture(),
     aoMapIntensity: 0.82,
     metalness: 0,
-    color: 0xcdc9b4,
+    color: 0x87978f,
   });
   registerWet(plazaMat, 0.4, 0.2, 0.7);
   const plazaGeo = new THREE.CircleGeometry(24, 96);
@@ -3187,7 +3380,7 @@ function buildGround() {
       roughnessMap: roughTex,
       roughness: 1,
       metalness: 0,
-      color: 0xd6d2bd,
+      color: 0x8d9b92,
     });
     registerWet(mat, 0.4, 0.2, 0.68);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, len), mat);
@@ -3214,7 +3407,7 @@ function buildGround() {
     roughnessMap: spiritRough,
     roughness: 1,
     metalness: 0,
-    color: 0xcfcbb8,
+    color: 0x85948d,
   });
   registerWet(spiritMat, 0.4, 0.2, 0.7);
   const spirit = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 49.0), spiritMat);
@@ -3226,7 +3419,7 @@ function buildGround() {
   /* 神道两侧的石牙子：一条实线，把路面从石坪上“切”出来。 */
   const kerbMat = new THREE.MeshStandardMaterial({
     map: stoneTexture(1),
-    color: 0x9d9b88,
+    color: 0x6f7f78,
     roughness: 0.96,
     metalness: 0,
   });
@@ -3418,11 +3611,10 @@ function buildTowerDais() {
     step.receiveShadow = true;
     scene.add(step);
   }
-  /* 踏面前沿一盏贴地的暖光：台面在塔影里，靠它把最下一级从黑里提出来。 */
-  const stepLight = new THREE.PointLight(0xffd2a0, 8, 14, 2);
+  /* 阴冷版：台阶只留很弱的冷青补光，靠雾和轮廓读台阶。 */
+  const stepLight = new THREE.PointLight(0x8fb0b8, 2.4, 12, 2);
   stepLight.position.set(0, 2.8, -15.6);
-  /* 这盏贴塔基的补光本来就近，夜雨再乘 1.5 会把台阶烧成白斑。 */
-  registerNightLight(stepLight, 2.2);
+  registerNightLight(stepLight, 1.4);
   scene.add(stepLight);
 
   // 塔基法阵
@@ -3442,10 +3634,10 @@ function buildTowerDais() {
   scene.add(ring);
   glowNodes.push({ mesh: ring, spin: 0.02, pulse: 0.06 });
 
-  // 塔门暖光
-  const doorLight = new THREE.PointLight(0xff7a45, 32, 28, 2);
+  // 塔门只保留一点将熄的暖色对比光（从 32 压到 6.5）
+  const doorLight = new THREE.PointLight(0xff8a55, 6.5, 12, 2);
   doorLight.position.set(0, 4.2, -23.4);
-  registerNightLight(doorLight, 15);
+  registerNightLight(doorLight, 3.2);
   scene.add(doorLight);
 
   const doorGlow = new THREE.Sprite(
@@ -3461,20 +3653,20 @@ function buildTowerDais() {
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.7,
+      opacity: 0.26,
     })
   );
-  doorGlow.scale.set(5, 6.6, 1);
-  doorGlow.position.set(0, 4.6, -23.2);
+  doorGlow.scale.set(2.8, 3.6, 1);
+  doorGlow.position.set(0, 4.4, -23.2);
   registerNightTint(doorGlow.material, 0x8a8a8a);
   scene.add(doorGlow);
   glowNodes.push({ mesh: doorGlow, pulse: 0.12 });
 
   // 塔身向上的光柱，远处也能看见
   const beamMat = new THREE.MeshBasicMaterial({
-    color: 0xffd9a0,
+    color: 0x8fb4c2,
     transparent: true,
-    opacity: 0.055,
+    opacity: 0.032,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
@@ -3497,8 +3689,8 @@ function buildTowerDais() {
     dotsGeo,
     new THREE.PointsMaterial({
       map: sparkSprite(),
-      color: 0xffc98a,
-      size: 0.14,
+      color: 0xb8d0d4,
+      size: 0.11,
       transparent: true,
       opacity: 0.65,
       depthWrite: false,
@@ -3509,6 +3701,48 @@ function buildTowerDais() {
   scene.add(dots);
   glowNodes.push({ mesh: dots, drift: 0.002 });
   weatherHide.push(dots);
+
+  /* 塔基细部：外环八盏矮石灯 + 阶脚一对火盆，暖光压在石阶边缘，
+   * 低角度对着水面时还能在塔基映池里留下一串灯影。 */
+  const lampStone = new THREE.MeshStandardMaterial({ map: stoneTexture(2), color: 0x6d7268, roughness: 0.95 });
+  const lampCore = new THREE.MeshStandardMaterial({
+    color: 0x7c908c, emissive: 0x47554c, emissiveIntensity: 0.35, roughness: 0.75,
+  });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const x = Math.cos(a) * 11.85;
+    const z = -30 + Math.sin(a) * 11.85;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.52, 6), lampStone);
+    post.position.set(x, 1.258 + 0.26, z);
+    post.castShadow = true;
+    scene.add(post);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.26, 0.3), lampCore);
+    box.position.set(x, 1.258 + 0.66, z);
+    scene.add(box);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.18, 4), lampStone);
+    cap.position.set(x, 1.258 + 0.89, z);
+    cap.rotation.y = Math.PI / 4;
+    scene.add(cap);
+    const sp = glowSprite(0x9fb8b8, 0.1, 0.8, 0.8);
+    sp.position.set(x, 1.258 + 0.67, z);
+    scene.add(sp);
+  }
+  [-4.4, 4.4].forEach((x) => {
+    const brazier = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.18, 0.62, 8), lampStone);
+    brazier.position.set(x, 0.42, -15.2);
+    brazier.castShadow = true;
+    scene.add(brazier);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.2, 0.16, 10), lampStone);
+    bowl.position.set(x, 0.8, -15.2);
+    scene.add(bowl);
+    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), lampCore);
+    ember.position.set(x, 0.92, -15.2);
+    scene.add(ember);
+    const sp = glowSprite(0x8fb0b0, 0.12, 1.0, 1.0);
+    sp.position.set(x, 0.96, -15.2);
+    scene.add(sp);
+    colliders.push({ x, z: -15.2, r: 0.32, low: true });
+  });
 }
 
 function buildRuins() {
@@ -3548,9 +3782,10 @@ function buildRuins() {
   mountModel(P.rockFace, 13, 28, -27, -112);
   mountModel(P.graniteCliff, 34, -46, -52, 68);
   mountModel(P.graniteCliff, 38, 48, -56, -62);
-  mountModel(P.coastalCliff, 62, -86, -92, 38);
-  mountModel(P.coastalCliff, 68, 90, -98, -34);
-  mountModel(P.massiveCliff, 96, 0, -150, 0);
+  const coastL = mountModel(P.coastalCliff, 62, -86, -92, 38);
+  const coastR = mountModel(P.coastalCliff, 68, 90, -98, -34);
+  const massif = mountModel(P.massiveCliff, 96, 0, -150, 0);
+  [coastL, coastR, massif].forEach((o) => { if (o) tierDetail.push({ obj: o, min: 0.5 }); });
   /* 这块岩石模型偏冷蓝，往暖灰里拉一点，别在暖光庭院旁边像一块冰。 */
   mountModel(P.boulders, 7.5, 25, 10, 200, { tint: 0xd6c6a6 });
   mountModel(P.boulders, 6.2, -26, 11, 30, { tint: 0xd6c6a6 });
@@ -3560,28 +3795,30 @@ function buildRuins() {
  * 近看全是纸片。往外挪到牌坊外侧，只留作画框，不挡庭院。 */
 /* 最前面两棵压近镜头，给宽景一个前景框；其余留在林缘。
  * 只做画框，不抢主体：高度收在 13m 上下，位置再往外让一步。 */
-[[-27, 35], [28, 37], [-34, -1], [35, 3], [-38, -24], [39, -26], [-40, 33], [40, 32]].forEach((p) => {
+[[-27, 35], [28, 37], [-34, -1], [35, 3], [-38, -24], [39, -26], [-40, 33], [40, 32]].forEach((p, ti) => {
     /* 最前排两棵原来是阔叶团块，逆光下就是一坨黑叶子，压住半边天。
      * 换成枯枝剪影：枝干清楚，晨光从枝缝里透过来，前景才有骨相。 */
     const near = p[1] >= 35;
     /* 门前水池两侧那两棵也一起换掉：这是平视时最先糊到脸上的两团叶子。 */
     const flank = Math.abs(p[0]) > 30 && Math.abs(p[1]) < 6;
-    if (near || flank) {
-      mountModel(P.deadTree, (flank ? 17 : 15) + rnd() * 3, p[0], p[1], rnd() * 360, { lift: 0x3f3527, liftI: 0.5 });
-    } else {
-      mountModel(P.beech, 12 + rnd() * 3, p[0], p[1], rnd() * 360, { lift: 0x1f2d15, liftI: 0.4 });
-    }
+    const obj = near || flank
+      ? mountModel(P.deadTree, (flank ? 17 : 15) + rnd() * 3, p[0], p[1], rnd() * 360, { lift: 0x3f3527, liftI: 0.5 })
+      : mountModel(P.beech, 12 + rnd() * 3, p[0], p[1], rnd() * 360, { lift: 0x1f2d15, liftI: 0.4 });
+    if (obj && ti >= 4) tierDetail.push({ obj, min: 0.5 });
     colliders.push({ x: p[0], z: p[1], r: 1.3 });
   });
   /* 枯树在中景是剪影，但不能黑成一块墨。抬一点暖灰自发光、压一点高度。 */
-  [[-22, 8], [22, 10], [-31, 22], [31, 22], [-17, -34], [17, -35]].forEach((p) => {
-    mountModel(P.deadTree, 7.5 + rnd() * 2.5, p[0], p[1], rnd() * 360, { lift: 0x3c3526, liftI: 0.55 });
+  [[-22, 8], [22, 10], [-31, 22], [31, 22], [-17, -34], [17, -35]].forEach((p, ti) => {
+    const obj = mountModel(P.deadTree, 7.5 + rnd() * 2.5, p[0], p[1], rnd() * 360, { lift: 0x3c3526, liftI: 0.55 });
+    if (obj && ti >= 1) tierDetail.push({ obj, min: 0.5 });
     colliders.push({ x: p[0], z: p[1], r: 0.8 });
   });
   [[-15, 14], [16, 15], [-26, 2]].forEach((p) => mountModel(P.stump, 1.2, p[0], p[1], rnd() * 90));
 
-  // 外圈杂树：中景一圈高矮错落的阔叶/枯树，把地平线压住
-  for (let i = 0; i < 46; i++) {
+  // 外圈杂树：中景一圈高矮错落的阔叶/枯树，把地平线压住。
+  // B4 性能：远层树只在高/中档显示，低档交给实例化针叶林兜住地平线。
+  let outerTree = 0;
+  for (let i = 0; i < 64 && outerTree < 22; i++) {
     const a = rnd() * Math.PI * 2;
     const r = 38 + rnd() * 26;
     const x = Math.cos(a) * r;
@@ -3593,13 +3830,19 @@ function buildRuins() {
     if (Math.hypot(x + 17.5, z + 4.5) < 10 || Math.hypot(x - 18.5, z + 6.5) < 10) continue;
     const beech = rnd() > 0.38;
     const h = (beech ? 11 : 8) + rnd() * (beech ? 9 : 6);
-    mountModel(beech ? P.beech : P.deadTree, h, x, z, rnd() * 360,
+    const obj = mountModel(beech ? P.beech : P.deadTree, h, x, z, rnd() * 360,
       beech ? { lift: 0x1f2d15, liftI: 0.4 } : { lift: 0x2a2216, liftI: 0.28 });
+    if (obj) {
+      if (outerTree >= 2) tierDetail.push({ obj, min: 0.5 });
+      if (outerTree >= 15) tierDetail.push({ obj, min: 0.75 });
+    }
+    outerTree++;
     if (r < 54) colliders.push({ x, z, r: beech ? 1.4 : 0.85 });
   }
 
   // 再往外一层真树，接住远景针叶林，别让两种树之间出现断带
-  for (let i = 0; i < 42; i++) {
+  let farTree = 0;
+  for (let i = 0; i < 44 && farTree < 14; i++) {
     const a = rnd() * Math.PI * 2;
     const r = 56 + rnd() * 34;
     const x = Math.cos(a) * r;
@@ -3607,8 +3850,13 @@ function buildRuins() {
     if (Math.abs(x) < 13 && z < -6) continue;
     const beech = rnd() > 0.45;
     const h = (beech ? 13 : 9) + rnd() * (beech ? 8 : 7);
-    mountModel(beech ? P.beech : P.deadTree, h, x, z, rnd() * 360,
+    const obj = mountModel(beech ? P.beech : P.deadTree, h, x, z, rnd() * 360,
       beech ? { lift: 0x1f2d15, liftI: 0.4 } : { lift: 0x2a2216, liftI: 0.28 });
+    if (obj) {
+      if (farTree >= 1) tierDetail.push({ obj, min: 0.5 });
+      if (farTree >= 9) tierDetail.push({ obj, min: 0.75 });
+    }
+    farTree++;
   }
 
   // 草间的旧剑
@@ -3620,23 +3868,27 @@ function buildRuins() {
 /* 远景针叶林：用实例化圆锥拼出成片树线，成本低，
  * 雾里只留剪影，专门补地平线。 */
 function buildTreeLine() {
-  const N = 300;
+  /* 远山针叶林线参数与 B5 灵墟山大世界共用 BACKHILL_ENV.treeline。
+   * 这里保留 298 株（共享口径 300）：无 GPU 的 SwiftShader 在 390 竖屏
+   * 特定机位下，300 实例的圆锥层曾触发整屏黑帧，收两株规避，观感无差。 */
+  const TL = BACKHILL_ENV.treeline;
+  const N = Math.min(TL.count, 298);
   const trunkGeo = new THREE.CylinderGeometry(0.5, 0.72, 1, 6);
   const coneGeo = new THREE.ConeGeometry(1, 1, 7, 1);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x3a2f23, roughness: 1 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: TL.trunk, roughness: 1 });
   const leafMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
   const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, N);
   const layers = [0, 1, 2, 3].map(() => new THREE.InstancedMesh(coneGeo, leafMat, N));
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
   let n = 0;
-  for (let i = 0; i < N * 3 && n < N; i++) {
+  for (let i = 0; i < N * 4 && n < N; i++) {
     const a = rnd() * Math.PI * 2;
-    const r = 130 + Math.pow(rnd(), 0.72) * 100;
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r - 4;
-    if (Math.abs(x) < 7 && z < -20) continue; // 塔正后方留一线天光
-    const h = 12 + rnd() * 14;
+    const r = TL.rMin + Math.pow(rnd(), 0.72) * (TL.rMax - TL.rMin);
+    const x = TL.center.x + Math.cos(a) * r;
+    const z = TL.center.z + Math.sin(a) * r;
+    if (Math.abs(x - TL.center.x) < TL.gap.halfW && z < TL.gap.zMax) continue; // 塔正后方留一线天光
+    const h = TL.hMin + rnd() * (TL.hMax - TL.hMin);
     const rad = h * (0.13 + rnd() * 0.05);
 
     dummy.rotation.set(0, 0, 0);
@@ -3651,7 +3903,11 @@ function buildTreeLine() {
       dummy.updateMatrix();
       layers[li].setMatrixAt(n, dummy.matrix);
     });
-    col.setHSL(0.27 + rnd() * 0.05, 0.1 + rnd() * 0.1, 0.1 + rnd() * 0.06);
+    col.setHSL(
+      TL.leafHue[0] + rnd() * (TL.leafHue[1] - TL.leafHue[0]),
+      TL.leafSat[0] + rnd() * (TL.leafSat[1] - TL.leafSat[0]),
+      TL.leafLight[0] + rnd() * (TL.leafLight[1] - TL.leafLight[0])
+    );
     layers.forEach((l) => l.setColorAt(n, col));
     n++;
   }
@@ -3670,10 +3926,12 @@ function buildTreeLine() {
  * 右侧挂一道细瀑，塔就有了「近庭院－中崖－远峰」三层。
  * 中崖压低到 20 米上下，不抢塔的轮廓，只把空档填住。 */
 function buildBackdrop() {
-  mountModel(P.graniteCliff, 17, -28, -86, 28);
-  mountModel(P.graniteCliff, 15, 26, -92, -34);
-  mountModel(P.rockFace, 9.5, -4, -74, 12);
-  mountModel(P.rockFace, 8, 10, -80, -20);
+  /* 中崖 / 云海 / 细瀑：尺寸与坐标直接读 BACKHILL_ENV（B5 大世界同一套）。 */
+  const S = BACKHILL_ENV;
+  S.cliffs.forEach((c, i) => {
+    const obj = mountModel(c.kind === 'cliff' ? P.graniteCliff : P.rockFace, c.h, c.x, c.z, c.yaw);
+    if (i < 2 && obj) tierDetail.push({ obj, min: 0.5 });
+  });
 
   /* 云海：一排不翻转的竖雾片，贴着中崖的脚。
    * 每片只给 0.16 的透明度，叠在一起才是一条能托住塔基的白带。 */
@@ -3687,12 +3945,11 @@ function buildBackdrop() {
     fog: false,
   });
   /* 云海压在崖脚，不往上翻：太高会变成一条横在塔腰的白带。 */
-  [[-34, -74, 64, 14], [22, -80, 72, 16], [-6, -68, 58, 12], [48, -86, 56, 14], [-54, -82, 52, 12]]
-    .forEach(([x, z, w, h]) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), seaMat);
-      m.position.set(x, 4.6, z);
-      scene.add(m);
-    });
+  S.cloudSeaStrips.forEach(([x, z, w, h]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), seaMat);
+    m.position.set(x, S.cloudStripY, z);
+    scene.add(m);
+  });
 
   /* 细瀑：中崖右侧一道窄水线。远处看不需要动画，
    * 关键是顶部接崖、底部化开，别做成一根发光竖条。 */
@@ -3711,7 +3968,7 @@ function buildBackdrop() {
     }
   }, { w: 64, h: 256 });
   const fall = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.25, 13),
+    new THREE.PlaneGeometry(S.fall.w, S.fall.h),
     new THREE.MeshBasicMaterial({
       map: fallTex,
       transparent: true,
@@ -3721,10 +3978,10 @@ function buildBackdrop() {
       fog: false,
     })
   );
-  fall.position.set(17, 6.8, -83);
+  fall.position.set(S.fall.x, S.fall.y, S.fall.z);
   scene.add(fall);
   const fallMist = new THREE.Mesh(
-    new THREE.PlaneGeometry(11, 6),
+    new THREE.PlaneGeometry(S.fallMist.w, S.fallMist.h),
     new THREE.MeshBasicMaterial({
       map: mistTexture(),
       transparent: true,
@@ -3734,8 +3991,134 @@ function buildBackdrop() {
       fog: false,
     })
   );
-  fallMist.position.set(17, 2.2, -82.4);
+  fallMist.position.set(S.fallMist.x, S.fallMist.y, S.fallMist.z);
   scene.add(fallMist);
+}
+
+/* 远山巨构剪影：后山三界门 14m / 心渊塔 24m / 深潭 / 烬灯四锚点的远景尺度，
+ * 与 B5 灵墟山大世界共用 BACKHILL_ENV.farMega 同一套坐标与体量口径。 */
+const FM = BACKHILL_ENV.farMega;
+export const BACKHILL_MEGA_SILHOUETTES = Object.freeze([
+  Object.freeze({ id: 'gate', name: '三界门', baseHeight: FM.gate.baseHeight, x: FM.gate.x, z: FM.gate.z, scale: FM.gate.scale }),
+  Object.freeze({ id: 'tower', name: '心渊塔', baseHeight: FM.tower.baseHeight, x: FM.tower.x, z: FM.tower.z, scale: FM.tower.scale }),
+  Object.freeze({ id: 'deep-pool', name: '深潭', baseHeight: 0, x: FM.deepPool.x, z: FM.deepPool.z, scale: 1 }),
+  Object.freeze({ id: 'ember', name: '烬灯', baseHeight: 4, x: FM.ember.x, z: FM.ember.z, scale: 1 }),
+]);
+function buildFarMegastructure() {
+  let n = 0;
+  const matFar = new THREE.MeshBasicMaterial({ color: FM.color, fog: false, transparent: true, opacity: FM.opacity });
+  const matBack = new THREE.MeshBasicMaterial({ color: FM.backColor, fog: false, transparent: true, opacity: 0.72 });
+  const add = (geo, mat, x, y, z, ry = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    scene.add(m);
+    n++;
+    return m;
+  };
+  /* 最远一层山脉：几座巨峰把地平线压出高低错落。 */
+  FM.ridges.forEach(([x, h, r, z], i) => {
+    const peak = add(new THREE.ConeGeometry(r, h, 7), matBack, x, h / 2 - 4, z, i * 0.7);
+    peak.scale.z = 0.42;
+  });
+  /* 左侧三界门巨构剪影：整片三孔牌坊 + 重檐，洞口挖空成半圆拱。 */
+  {
+    const gx = FM.gate.x, gz = FM.gate.z;
+    const g = new THREE.Group();
+    g.position.set(gx, 0, gz);
+    g.scale.setScalar(FM.gate.scale);
+    scene.add(g);
+    const shape = new THREE.Shape();
+    shape.moveTo(-62, 0);
+    shape.lineTo(62, 0);
+    shape.lineTo(62, 66);
+    shape.lineTo(72, 70);
+    shape.lineTo(72, 78);
+    shape.lineTo(-72, 78);
+    shape.lineTo(-72, 70);
+    shape.lineTo(-62, 66);
+    shape.closePath();
+    [-32, 0, 32].forEach((cx) => {
+      const hole = new THREE.Path();
+      hole.moveTo(cx - 11, 0);
+      hole.lineTo(cx - 11, 36);
+      hole.absarc(cx, 36, 11, Math.PI, 0, true);
+      hole.lineTo(cx + 11, 0);
+      hole.closePath();
+      shape.holes.push(hole);
+    });
+    const gate = new THREE.Mesh(new THREE.ShapeGeometry(shape, 10), matFar);
+    gate.material.side = THREE.DoubleSide;
+    g.add(gate);
+    /* 上层重檐与翘角，压出牌坊的横向轮廓。 */
+    [[80, 150, 10], [94, 126, 8]].forEach(([py, span, h]) => {
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(span, h, 14), matFar);
+      roof.position.set(0, py, 0);
+      g.add(roof);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(span * 0.72, 8, 12), matFar);
+      body.position.set(0, py - 8, 0);
+      g.add(body);
+      [-1, 1].forEach((s) => {
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(30, 5, 14), matFar);
+        tip.position.set(s * (span / 2 + 10), py + 6, 0);
+        tip.rotation.z = -s * 0.24;
+        g.add(tip);
+      });
+    });
+    n++;
+  }
+  /* 右侧心渊塔巨构剪影：九层塔身与塔刹。 */
+  {
+    const tx = FM.tower.x, tz = FM.tower.z;
+    const g = new THREE.Group();
+    g.position.set(tx, 0, tz);
+    g.scale.setScalar(FM.tower.scale / 5.4);
+    scene.add(g);
+    let y = 0;
+    for (let i = 0; i < 9; i++) {
+      const rt = 17 - i * 1.45;
+      const rb = rt + 1.3;
+      const h = 12 - i * 0.55;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 8), matFar);
+      body.position.y = y + h / 2;
+      g.add(body);
+      const eave = new THREE.Mesh(new THREE.CylinderGeometry(rt + 3.8, rt + 4.6, 2.2, 8), matFar);
+      eave.position.y = y + h + 0.4;
+      g.add(eave);
+      y += h + 2.4;
+    }
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 2.6, 26, 6), matFar);
+    spire.position.y = y + 13;
+    g.add(spire);
+    n++;
+  }
+  /* 剪影脚下压一层青色云带，让巨构像从雾里长出来。 */
+  const bandMat = new THREE.MeshBasicMaterial({
+    map: mistTexture(), color: 0x6f9fa2, transparent: true, opacity: 0.2,
+    depthWrite: false, fog: false, side: THREE.DoubleSide,
+  });
+  tierMistMats.push({ mat: bandMat, base: 0.2 });
+  [[-110, 18, -300, 330, 70], [100, 22, -326, 280, 60], [0, 14, -360, 520, 80]].forEach(([x, y, z, w, h]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), bandMat);
+    m.position.set(x, y, z);
+    scene.add(m);
+  });
+  /* 巨构上的零星暖灯，远看是山门与塔窗里没熄的灯（位置跟随共享远山坐标）。 */
+  const gx = FM.gate.x, gz = FM.gate.z + 2, gs = FM.gate.scale;
+  const tx = FM.tower.x, tz = FM.tower.z + 2, ts = FM.tower.scale / 5.4;
+  const pts = [
+    [gx - 38 * gs, 62 * gs, gz], [gx - 16 * gs, 86 * gs, gz], [gx, 70 * gs, gz],
+    [gx + 16 * gs, 86 * gs, gz], [gx + 38 * gs, 62 * gs, gz],
+    [tx, 6 * ts, tz], [tx, 12 * ts, tz], [tx, 18 * ts, tz], [tx, 23 * ts, tz],
+  ];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
+  const starLamps = new THREE.Points(geo, new THREE.PointsMaterial({
+    map: glowTexture(), color: 0x8fb0b8, size: 3.6, sizeAttenuation: false,
+    transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  }));
+  scene.add(starLamps);
+  window.__megastructure = n;
 }
 
 /* ------------------------------ 地面的生活痕迹 ------------------------------ */
@@ -3973,7 +4356,7 @@ function buildGroveShrine() {
   mountModelLocal(group, P.pillar, 4.9, 3.5, 0, 0);
   mountModelLocal(group, P.lintel, 1.1, 0, 0, 0, { y: 4.78, stand: true });
 
-  // 雾门：石柱之间一片流动的雾，雾心透着灯的暖金
+  // 雾门：石柱之间一片流动的冷雾，雾心只留一点将熄的灯色（关键暖光 1/3）
   mistGateMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -3981,8 +4364,8 @@ function buildGroveShrine() {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uT: { value: 0 },
-      uMist: { value: new THREE.Color(0xbcd6cf) },
-      uLamp: { value: new THREE.Color(0xffca7e) },
+      uMist: { value: new THREE.Color(0x4f6f6c) },
+      uLamp: { value: new THREE.Color(0x9a6a3a) },
     },
     vertexShader:
       'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -3997,12 +4380,12 @@ function buildGroveShrine() {
       '  float n = noise(vec2(vUv.x * 3.0 + uT * 0.08, vUv.y * 2.4 - uT * 0.05));',
       '  n += 0.5 * noise(vec2(vUv.x * 7.0 - uT * 0.06, vUv.y * 5.2 + uT * 0.04));',
       '  float drift = noise(vec2(uT * 0.05, vUv.y * 1.6));',
-      '  float body = smoothstep(1.05, 0.1, r) * (0.14 + 0.30 * n);',
-      '  float edge = smoothstep(0.0, 0.3, r) * smoothstep(1.05, 0.6, r) * 0.34;',
+      '  float body = smoothstep(1.05, 0.1, r) * (0.10 + 0.22 * n);',
+      '  float edge = smoothstep(0.0, 0.3, r) * smoothstep(1.05, 0.6, r) * 0.22;',
       '  float lamp = pow(max(0.0, 1.0 - length(p * vec2(1.35, 2.0))), 3.0) * (0.5 + 0.3 * sin(uT * 1.4));',
-      '  vec3 col = mix(uMist * 0.5, vec3(0.9, 0.96, 0.94), n * 0.6 + 0.15);',
-      '  col += uLamp * lamp * 0.75;',
-      '  float alpha = clamp(body + edge + lamp * 0.4 + drift * 0.05, 0.0, 0.8);',
+      '  vec3 col = mix(uMist * 0.5, vec3(0.28, 0.38, 0.39), n * 0.45 + 0.10);',
+      '  col += uLamp * lamp * 0.14;',
+      '  float alpha = clamp(body + edge + lamp * 0.12 + drift * 0.05, 0.0, 0.4);',
       '  gl_FragColor = vec4(col, alpha);',
       '}',
     ].join('\n'),
@@ -4017,16 +4400,16 @@ function buildGroveShrine() {
     new THREE.MeshBasicMaterial({
       map: canvasTexture(512, (g, w, h) => {
         const gr = g.createRadialGradient(w / 2, h / 2 + 40, 20, w / 2, h / 2 + 40, w / 2);
-        gr.addColorStop(0, 'rgba(255,205,130,.34)');
-        gr.addColorStop(0.62, 'rgba(190,160,100,.08)');
-        gr.addColorStop(1, 'rgba(120,100,60,0)');
+        gr.addColorStop(0, 'rgba(190,170,140,.14)');
+        gr.addColorStop(0.62, 'rgba(120,120,100,.04)');
+        gr.addColorStop(1, 'rgba(70,80,70,0)');
         g.fillStyle = gr;
         g.fillRect(0, 0, w, h);
       }),
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.55,
+      opacity: 0.16,
     })
   );
   lampGlow.position.set(0, 2.6, -0.14);
@@ -4059,14 +4442,15 @@ function buildGroveShrine() {
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        opacity: 0.9,
+        opacity: 0.55,
       })
     );
     f.position.set(x, 0.92, 2.15);
     group.add(f);
     flames.push(f);
   });
-  const light = new THREE.PointLight(0xffa35a, 18, 14, 2);
+  /* 关键暖光 1/3：雾林灵龛两支残烛，18 → 4.2。 */
+  const light = markOptionalLight(new THREE.PointLight(0xffa35a, 4.2, 10, 2));
   light.position.set(0, 1.4, 2.2);
   group.add(light);
 
@@ -4081,7 +4465,7 @@ function buildGroveShrine() {
         transparent: true,
         side: THREE.DoubleSide,
         depthWrite: false,
-        opacity: 0.86,
+        opacity: 0.55,
       })
     );
     const a = (i / 6) * Math.PI * 2;
@@ -4123,7 +4507,7 @@ function buildStoneCourt() {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uT: { value: 0 },
-      uColor: { value: new THREE.Color(0x8fc8ff) },
+      uColor: { value: new THREE.Color(0x5f8fa8) },
     },
     vertexShader:
       'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -4140,9 +4524,9 @@ function buildStoneCourt() {
       '  float swirl = sin(a * 6.0 + uT * 1.1 + r * 10.0 + n * 2.2) * 0.5 + 0.5;',
       '  float body = smoothstep(1.02, 0.12, r);',
       '  float edge = smoothstep(0.05, 0.35, r) * smoothstep(1.02, 0.62, r);',
-      '  float alpha = body * (0.18 + 0.34 * swirl) + edge * 0.4 + pow(1.0 - r, 6.0) * 0.35;',
-      '  vec3 col = mix(uColor * 0.45, vec3(0.85,0.94,1.0), swirl * 0.55 + 0.2);',
-      '  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.82));',
+      '  float alpha = body * (0.09 + 0.18 * swirl) + edge * 0.2 + pow(1.0 - r, 6.0) * 0.12;',
+      '  vec3 col = mix(uColor * 0.4, vec3(0.3,0.42,0.5), swirl * 0.45 + 0.1);',
+      '  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.46));',
       '}',
     ].join('\n'),
   });
@@ -4180,7 +4564,7 @@ function buildStoneCourt() {
   tablet.rotation.x = -0.06;
   group.add(tablet);
 
-  const pl = new THREE.PointLight(0x8fc8ff, 28, 18, 2);
+  const pl = markOptionalLight(new THREE.PointLight(0x6f9fb8, 5.5, 14, 2));
   pl.position.set(0, 2.8, 0.8);
   group.add(pl);
 
@@ -4244,7 +4628,7 @@ function buildExtraGate(id, name, sub, glyph, x, z, yaw, color) {
   ctx.fillRect(0, 0, 128, 128);
   const tex = new THREE.CanvasTexture(canvas);
   const mat = new THREE.MeshBasicMaterial({
-    map: tex, color: new THREE.Color(color), transparent: true, opacity: .72,
+    map: tex, color: new THREE.Color(color), transparent: true, opacity: .24,
     side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
   });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 4.1), mat);
@@ -4267,25 +4651,9 @@ function buildLanterns() {
     [-10.6, 4.2],
     [10.6, 4.2],
   ];
-  positions.forEach((p, i) => {
+  positions.forEach((p) => {
+    /* 阴冷版：四支火炬只保留熄灭的暗色灯架，不再点 18 强度的暖光。 */
     mountModel(P.torch, 2.35, p[0], p[1], 0);
-    const light = new THREE.PointLight(0xff9a3c, 18, 16, 2);
-    light.position.set(p[0], 2.5, p[1]);
-    scene.add(light);
-    const flame = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.4, 0.68),
-      new THREE.MeshBasicMaterial({
-        color: 0xffb347,
-        transparent: true,
-        opacity: 0.9,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      })
-    );
-    flame.position.set(p[0], 2.52, p[1] + 0.12);
-    scene.add(flame);
-    flames.push(flame);
   });
 }
 
@@ -4316,11 +4684,12 @@ function buildStoneLanterns() {
     roughness: 0.95,
     metalness: 0,
   });
+  /* 阴冷版：石灯全部改成未点亮的冷石色，只做雾中石径的轮廓。 */
   const light = new THREE.MeshStandardMaterial({
-    color: 0xffcf95,
-    emissive: 0xff9a3a,
-    emissiveIntensity: 1.0,
-    roughness: 0.55,
+    color: 0x667a74,
+    emissive: 0x0a1412,
+    emissiveIntensity: 0.25,
+    roughness: 0.9,
     metalness: 0,
   });
   const pos = [];
@@ -4350,17 +4719,162 @@ function buildStoneLanterns() {
     inst.receiveShadow = true;
     scene.add(inst);
   });
-  pos.forEach(([x, z, s]) => {
-    const sp = glowSprite(0xffb46a, 0.45, 1.05 * s, 1.05 * s);
-    sp.position.set(x, 1.05 * s, z);
-    scene.add(sp);
+  pos.forEach(([x, z]) => {
     colliders.push({ x, z, r: 0.3 });
   });
-  [[0, 7.5], [0, -11.5]].forEach(([x, z]) => {
-    const pl = new THREE.PointLight(0xffb066, 9, 12, 2);
-    pl.position.set(x, 1.8, z);
-    scene.add(pl);
+  window.__stoneLanterns = pos.length;
+}
+
+/* 灯串：两点之间一根下垂的绳，串上若干暖灯芯 + 一圈加法光晕。
+ * 所有灯串最后合并成 1 组线 + 2 个实例化灯芯 + 1 组光晕点，减少 draw call。 */
+const garlandData = { segs: [], bulbs: [], glows: [] };
+function addLanternGarland(ax, ay, az, bx, by, bz, sag, count, opts = {}) {
+  const seg = 14;
+  let prev = null;
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg;
+    const p = [
+      lerp(ax, bx, t),
+      lerp(ay, by, t) - Math.sin(t * Math.PI) * sag,
+      lerp(az, bz, t),
+    ];
+    if (prev) garlandData.segs.push(prev[0], prev[1], prev[2], p[0], p[1], p[2]);
+    prev = p;
+  }
+  const size = opts.bulb ?? 0.085;
+  const red = opts.emissive === 0xff5a24;
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const x = lerp(ax, bx, t);
+    const y = lerp(ay, by, t) - Math.sin(t * Math.PI) * sag - 0.07;
+    const z = lerp(az, bz, t);
+    garlandData.bulbs.push({ x, y, z, size, red });
+    garlandData.glows.push(x, y, z, opts.glow ?? 0xffb066, opts.glowSize ?? 0.55);
+  }
+}
+function flushLanternGarlands() {
+  if (!garlandData.segs.length) return;
+  const lgeo = new THREE.BufferGeometry();
+  lgeo.setAttribute('position', new THREE.Float32BufferAttribute(garlandData.segs, 3));
+  scene.add(new THREE.LineSegments(
+    lgeo,
+    new THREE.LineBasicMaterial({ color: 0x1a1410, transparent: true, opacity: 0.82 })
+  ));
+  const warmMat = new THREE.MeshStandardMaterial({
+    color: 0xffd39a, emissive: 0xff8a32, emissiveIntensity: 2.5, roughness: 0.5,
   });
+  const redMat = new THREE.MeshStandardMaterial({
+    color: 0xffa06a, emissive: 0xff4a1c, emissiveIntensity: 2.5, roughness: 0.5,
+  });
+  const warm = garlandData.bulbs.filter((b) => !b.red);
+  const reds = garlandData.bulbs.filter((b) => b.red);
+  const unit = new THREE.SphereGeometry(1, 8, 6);
+  const d = new THREE.Object3D();
+  [[warm, warmMat], [reds, redMat]].forEach(([list, mat]) => {
+    if (!list.length) return;
+    const inst = new THREE.InstancedMesh(unit, mat, list.length);
+    list.forEach((b, i) => {
+      d.position.set(b.x, b.y, b.z);
+      d.scale.setScalar(b.size);
+      d.updateMatrix();
+      inst.setMatrixAt(i, d.matrix);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    scene.add(inst);
+  });
+  const pos = [];
+  const col = [];
+  const c = new THREE.Color();
+  for (let i = 0; i < garlandData.glows.length; i += 5) {
+    pos.push(garlandData.glows[i], garlandData.glows[i + 1], garlandData.glows[i + 2]);
+    c.setHex(garlandData.glows[i + 3]);
+    col.push(c.r, c.g, c.b);
+  }
+  const gGeo = new THREE.BufferGeometry();
+  gGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  gGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const gp = new THREE.Points(gGeo, new THREE.PointsMaterial({
+    map: glowTexture(), vertexColors: true, size: 0.55, transparent: true, opacity: 0.78,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
+  }));
+  scene.add(gp);
+  weatherHide.push(gp);
+  tierPoints.push({ points: gp, base: 0.78, kind: 'mist' });
+}
+
+/* 雾林石灯道：从石坪西缘拐向雾林石门的引路石磴 + 木桩灯串，
+ * 再加主路石灯之间的横串灯，让雾里一眼能看见「灯亮到哪里，路就到哪里」。 */
+function buildMistLanternPath() {
+  /* 阴冷版：不再沿路铺灯串。只留引路石磴 + 两根无灯木桩做雾中指向。 */
+  const path = [
+    [-5.6, 2.4], [-7.8, 1.4], [-10.0, 0.2], [-12.1, -1.2], [-14.0, -2.5], [-15.6, -3.5],
+  ];
+  const stepMat = new THREE.MeshStandardMaterial({
+    map: stoneTexture(2), color: 0x6d7c74, roughness: 0.94, metalness: 0,
+    emissive: 0x071310, emissiveIntensity: 0.25,
+  });
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x0, z0] = path[i];
+    const [x1, z1] = path[i + 1];
+    const mx = (x0 + x1) / 2;
+    const mz = (z0 + z1) / 2;
+    const len = Math.hypot(x1 - x0, z1 - z0);
+    const rot = Math.atan2(x1 - x0, z1 - z0);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.055, len + 0.18), stepMat);
+    slab.position.set(mx, 0.04, mz);
+    slab.rotation.y = rot;
+    slab.receiveShadow = true;
+    scene.add(slab);
+  }
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x1c2520, roughness: 0.9, metalness: 0.03 });
+  [[-7.7, 0.75, 2.45], [-12.1, -1.75, 2.6]].forEach(([x, z, h]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.095, h, 7), woodMat);
+    post.position.set(x, h / 2, z);
+    post.castShadow = true;
+    scene.add(post);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.3), woodMat);
+    cap.position.set(x, h + 0.035, z);
+    scene.add(cap);
+    colliders.push({ x, z, r: 0.18 });
+  });
+  window.__garlands = 0;
+}
+
+/* 烬灯阵：二版只保留门前 1 座将熄的灰烬火盆作冷暗里的一点余温。 */
+function buildEmberArray() {
+  const cx = 18.5;
+  const cz = -6.5;
+  const gateDir = Math.atan2(-3.0 - cz, 15.4 - cx);
+  const x = cx + Math.cos(gateDir + 1.45) * 4.4;
+  const z = cz + Math.sin(gateDir + 1.45) * 4.4;
+  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTexture(2), color: 0x3b4640, roughness: 0.95 });
+  const bronzeMat = new THREE.MeshStandardMaterial({ color: 0x3f3a2c, metalness: 0.5, roughness: 0.55, emissive: 0x120c06, emissiveIntensity: 0.35 });
+  const emberMat = new THREE.MeshStandardMaterial({ color: 0x8a5a36, emissive: 0x7a2e10, emissiveIntensity: 0.85, roughness: 0.7 });
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, 0.92, 6), stoneMat);
+  post.position.set(x, 0.46, z);
+  post.castShadow = true;
+  post.receiveShadow = true;
+  scene.add(post);
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.18, 0.26, 10), bronzeMat);
+  bowl.position.set(x, 1.03, z);
+  scene.add(bowl);
+  const coal = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), emberMat);
+  coal.scale.set(1.1, 0.7, 1.1);
+  coal.position.set(x, 1.17, z);
+  scene.add(coal);
+  const sp = glowSprite(0xff8a50, 0.18, 0.9, 0.9);
+  sp.position.set(x, 1.22, z);
+  scene.add(sp);
+  const pl = markOptionalLight(new THREE.PointLight(0xff8a50, 2.2, 6.5, 2));
+  pl.position.set(x, 1.3, z);
+  scene.add(pl);
+  colliders.push({ x, z, r: 0.32, low: true });
+  window.__embers = 1;
+}
+
+/* 散落烛火：二版全部撤掉（原先 34 支烛火是夜市感来源之一）。 */
+function buildCandles() {
+  window.__candles = 0;
 }
 
 /* 幡旗：布面逐帧轻摆，给中景一条条竖线。 */
@@ -4509,36 +5023,234 @@ function buildBambooGroves() {
   });
 }
 
-/* 两泓浅水 + 荷叶、锦鲤、石沿。 */
-function buildPonds() {
-  const waterTex = waterTexture();
-  /* 水面用不受光的贴图材质：相机压得很低时，Standard 材质的掠射菲涅尔
-   * 会把天光整片反射成一块米白，没法靠调粗糙度救。直接让水纹贴图定色，
-   * 再由外圈 depth 环压出“深水”的层次。 */
-  const waterMat = new THREE.MeshBasicMaterial({
-    map: waterTex,
-    color: 0xcfe2da,
+/* ------------------------------ 水面与倒影 ------------------------------ */
+/* 所有水面共用同一张平面倒影 RT：镜像相机只渲染一次，
+ * 通过斜截投影裁掉水下几何，水池/深潭/塔基映池都能看到塔、灯与天光。 */
+
+function makeWaterMaterial(opts = {}) {
+  if (!waterShaderUniforms) {
+    const dummy = new THREE.DataTexture(new Uint8Array([4, 10, 12, 255]), 1, 1);
+    dummy.needsUpdate = true;
+    waterShaderUniforms = {
+      tWater: { value: waterTexture() },
+      tReflect: { value: dummy },
+      uTexMatrix: { value: waterReflection.matrix },
+      uTime: { value: 0 },
+      uReflect: { value: 0 },
+    };
+  }
+  const mat = new THREE.ShaderMaterial({
+    transparent: false,
+    depthWrite: true,
     side: THREE.DoubleSide,
+    uniforms: {
+      tWater: waterShaderUniforms.tWater,
+      tReflect: waterShaderUniforms.tReflect,
+      uTexMatrix: waterShaderUniforms.uTexMatrix,
+      uTime: waterShaderUniforms.uTime,
+      uReflect: waterShaderUniforms.uReflect,
+      uTint: { value: new THREE.Color(opts.tint ?? 0x2b625c) },
+      uDeep: { value: new THREE.Color(opts.deep ?? 0x041014) },
+      uOpacity: { value: opts.opacity ?? 1 },
+    },
+    vertexShader: [
+      'uniform mat4 uTexMatrix;',
+      'varying vec2 vUv;',
+      'varying vec4 vRefl;',
+      'varying vec3 vWorld;',
+      'void main(){',
+      '  vUv = uv;',
+      '  vec4 wp = modelMatrix * vec4(position, 1.0);',
+      '  vWorld = wp.xyz;',
+      '  vRefl = uTexMatrix * wp;',
+      '  gl_Position = projectionMatrix * viewMatrix * wp;',
+      '}',
+    ].join('\n'),
+    fragmentShader: [
+      'uniform sampler2D tWater;',
+      'uniform sampler2D tReflect;',
+      'uniform vec3 uTint;',
+      'uniform vec3 uDeep;',
+      'uniform float uTime;',
+      'uniform float uReflect;',
+      'uniform float uOpacity;',
+      'varying vec2 vUv;',
+      'varying vec4 vRefl;',
+      'varying vec3 vWorld;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
+      'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);',
+      '  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }',
+      'void main(){',
+      '  vec2 p = vUv * 2.0 - 1.0;',
+      '  float n1 = noise(vec2(vUv.x * 14.0, vUv.y * 10.0) + vec2(uTime * 0.12, uTime * 0.07));',
+      '  float n2 = noise(vec2(vUv.x * 33.0, vUv.y * 25.0) - vec2(uTime * 0.17, uTime * 0.05));',
+      '  vec2 dist = vec2(n1 - 0.5, n2 - 0.5) * 0.018;',
+      '  vec3 tex = texture2D(tWater, vUv * vec2(1.7, 1.3) + vec2(uTime * 0.007, uTime * 0.004)).rgb;',
+      '  vec3 base = mix(uDeep, uTint, 0.32 + n1 * 0.34);',
+      '  base *= 0.32 + tex.g * 0.52;',
+      '  vec2 rUv = vRefl.xy / max(0.0001, vRefl.w);',
+      '  rUv += dist;',
+      '  float rAmt = clamp(uReflect, 0.0, 1.0);',
+      '  vec3 refl = rAmt > 0.001 ? texture2D(tReflect, clamp(rUv, vec2(0.002), vec2(0.998))).rgb * 0.46 : vec3(0.0);',
+      '  vec3 V = normalize(cameraPosition - vWorld);',
+      '  float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.0);',
+      '  vec3 col = mix(base, refl, rAmt * (0.30 + 0.22 * fres));',
+      '  float glint = pow(max(0.0, noise(vUv * 38.0 + uTime * 0.28) - 0.72) * 3.0, 2.0);',
+      '  col += vec3(0.55, 0.65, 0.68) * glint * 0.12;',
+      '  gl_FragColor = vec4(col, uOpacity);',
+      '}',
+    ].join('\n'),
   });
-  waterMats.push(waterMat);
-  const rimMat = new THREE.MeshStandardMaterial({ map: stoneTexture(3), color: 0x62625a, roughness: 0.95 });
+  waterMats.push(mat);
+  return mat;
+}
+
+/* 水平面镜像相机 + 斜截近平面（同 Three Reflector 的做法），全场景只渲一次。 */
+function updatePlanarReflection(force = false) {
+  const q = tierConf(perf.tier);
+  if (waterShaderUniforms) waterShaderUniforms.uReflect.value = q.reflect;
+  if (!(q.reflect > 0)) {
+    waterReflection.enabled = false;
+    return;
+  }
+  const wantSize = perf.tier === 0 ? 640 : 448;
+  if (!waterReflection.rt) {
+    waterReflection.rt = new THREE.WebGLRenderTarget(wantSize, wantSize, {
+      type: THREE.HalfFloatType,
+      depthBuffer: true,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    waterReflection.rt.texture.generateMipmaps = false;
+    waterReflection.size = wantSize;
+    waterReflection.cam = new THREE.PerspectiveCamera();
+    if (waterShaderUniforms) waterShaderUniforms.tReflect.value = waterReflection.rt.texture;
+  } else if (waterReflection.size !== wantSize) {
+    waterReflection.rt.setSize(wantSize, wantSize);
+    waterReflection.size = wantSize;
+  }
+  const now = performance.now();
+  if (!force && now - waterReflection.lastAt < (perf.tier === 0 ? 33 : 66)) return;
+  waterReflection.lastAt = now;
+
+  const normal = _reflNormal.set(0, 1, 0);
+  const rp = _reflPos.set(0, REFLECT_Y, 0);
+  const camPos = _reflCamPos.setFromMatrixPosition(camera.matrixWorld);
+  const view = _reflView.copy(rp).sub(camPos).reflect(normal).negate().add(rp);
+  const rot = _reflRot.extractRotation(camera.matrixWorld);
+  const look = _reflLook.set(0, 0, -1).applyMatrix4(rot).add(camPos);
+  const target = _reflTarget.copy(rp).sub(look).reflect(normal).negate().add(rp);
+  const vc = waterReflection.cam;
+  vc.position.copy(view);
+  vc.up.set(0, 1, 0).applyMatrix4(rot).reflect(normal);
+  vc.lookAt(target);
+  vc.near = camera.near;
+  vc.far = camera.far;
+  vc.updateMatrixWorld();
+  vc.projectionMatrix.copy(camera.projectionMatrix);
+
+  waterReflection.matrix.set(
+    0.5, 0.0, 0.0, 0.5,
+    0.0, 0.5, 0.0, 0.5,
+    0.0, 0.0, 0.5, 0.5,
+    0.0, 0.0, 0.0, 1.0
+  );
+  waterReflection.matrix.multiply(vc.projectionMatrix);
+  waterReflection.matrix.multiply(vc.matrixWorldInverse);
+
+  const plane = _reflPlane.setFromNormalAndCoplanarPoint(normal, rp);
+  plane.applyMatrix4(vc.matrixWorldInverse);
+  const clip = _reflClip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+  const pm = vc.projectionMatrix;
+  const qv = _reflQ.set(
+    (Math.sign(clip.x) + pm.elements[8]) / pm.elements[0],
+    (Math.sign(clip.y) + pm.elements[9]) / pm.elements[5],
+    -1.0,
+    (1.0 + pm.elements[10]) / pm.elements[14]
+  );
+  clip.multiplyScalar(2.0 / clip.dot(qv));
+  pm.elements[2] = clip.x;
+  pm.elements[6] = clip.y;
+  pm.elements[10] = clip.z + 1.0 - 0.003;
+  pm.elements[14] = clip.w;
+
+  const vis = waterMeshes.map((m) => m.visible);
+  waterMeshes.forEach((m) => { m.visible = false; });
+  const prevRT = renderer.getRenderTarget();
+  const prevShadow = renderer.shadowMap.autoUpdate;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.setRenderTarget(waterReflection.rt);
+  renderer.state.buffers.depth.setMask(true);
+  if (renderer.autoClear === false) renderer.clear();
+  renderer.render(scene, vc);
+  renderer.setRenderTarget(prevRT);
+  renderer.shadowMap.autoUpdate = prevShadow;
+  waterMeshes.forEach((m, i) => { m.visible = vis[i]; });
+  waterReflection.enabled = true;
+  waterReflection.frame++;
+}
+const _reflNormal = new THREE.Vector3();
+const _reflPos = new THREE.Vector3();
+const _reflCamPos = new THREE.Vector3();
+const _reflView = new THREE.Vector3();
+const _reflRot = new THREE.Matrix4();
+const _reflLook = new THREE.Vector3();
+const _reflTarget = new THREE.Vector3();
+const _reflPlane = new THREE.Plane();
+const _reflClip = new THREE.Vector4();
+const _reflQ = new THREE.Vector4();
+
+/* 档位切换：只改实例 count、雾/光柱透明度、倒影开关与细节可见性。 */
+function applyTierExtras() {
+  const q = tierConf(perf.tier);
+  for (const r of tierScaled) {
+    const k = q[r.kind] ?? 1;
+    r.mesh.count = Math.max(r.min ?? 0, Math.floor(r.base * k));
+  }
+  for (const m of tierMistMats) m.mat.opacity = m.base * q.mist;
+  for (const s of tierShaftMats) s.mat.uniforms.uOpacity.value = s.base * q.shafts;
+  for (const p of tierPoints) p.points.material.opacity = p.base * (q[p.kind] ?? 1);
+  for (const d of tierDetail) d.obj.visible = q.detail >= d.min;
+  for (const l of optionalLights) l.light.visible = q.detail >= l.min;
+  if (waterShaderUniforms) waterShaderUniforms.uReflect.value = q.reflect;
+  if (!(q.reflect > 0)) waterReflection.enabled = false;
+}
+
+/* 场景统一出口：先更新倒影再走 composer（调色/泛光在最后）。
+ * 中/低档把阴影图当静态缓存，只在切档/换天候时重烘一次，
+ * 省掉每帧上千个投影体的重绘；人物脚下仍有接触影跟随。 */
+let shadowDirty = true;
+function renderFrame(forceReflect = false) {
+  const staticShadow = perf.tier >= 1;
+  renderer.shadowMap.autoUpdate = !staticShadow;
+  if (staticShadow && shadowDirty) renderer.shadowMap.needsUpdate = true;
+  updatePlanarReflection(forceReflect);
+  composer.render();
+  if (staticShadow) shadowDirty = false;
+}
+
+/* 两泓浅水 + 荷叶、锦鲤、石沿；水面接入平面倒影。 */
+function buildPonds() {
+  const waterMat = makeWaterMaterial({ tint: 0x183a3c, deep: 0x02080a, opacity: 1 });
+  const rimMat = new THREE.MeshStandardMaterial({ map: stoneTexture(3), color: 0x5c635c, roughness: 0.95 });
   const depthMat = new THREE.MeshBasicMaterial({
-    color: 0x081613,
+    color: 0x041214,
     transparent: true,
     opacity: 0.46,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
-  const padMat = new THREE.MeshStandardMaterial({ color: 0x3f6b3e, roughness: 0.9, side: THREE.DoubleSide });
-  const lotusMat = new THREE.MeshStandardMaterial({ color: 0xe6a0b4, roughness: 0.8, emissive: 0x4a1220, emissiveIntensity: 0.25 });
-  const centerMat = new THREE.MeshStandardMaterial({ color: 0xe8c86a, emissive: 0x6a4a10, emissiveIntensity: 0.4, roughness: 0.6 });
+  const padMat = new THREE.MeshStandardMaterial({ color: 0x35623a, roughness: 0.9, side: THREE.DoubleSide });
+  const lotusMat = new THREE.MeshStandardMaterial({ color: 0xaeb8b8, roughness: 0.85, emissive: 0x222c2a, emissiveIntensity: 0.2 });
+  const centerMat = new THREE.MeshStandardMaterial({ color: 0x9aa29a, roughness: 0.8, emissive: 0x20261f, emissiveIntensity: 0.25 });
   const mistMat = new THREE.MeshBasicMaterial({
     map: mistTexture(),
     transparent: true,
     depthWrite: false,
-    opacity: 0.05,
+    opacity: 0.055,
     side: THREE.DoubleSide,
   });
+  tierMistMats.push({ mat: mistMat, base: 0.055 });
   [[-11.7, 14.2], [11.7, 14.2]].forEach(([cx, cz], pi) => {
     const g = new THREE.Group();
     g.position.set(cx, 0, cz);
@@ -4549,14 +5261,16 @@ function buildPonds() {
     const water = new THREE.Mesh(new THREE.CircleGeometry(1, 64), waterMat);
     water.rotation.x = -Math.PI / 2;
     water.scale.set(rx, rz, 1);
-    water.position.y = 0.055;
+    water.position.y = REFLECT_Y;
+    water.renderOrder = 1;
     g.add(water);
+    waterMeshes.push(water);
 
     /* 水沿一圈压暗，中心留亮，平面才有“往下沉”的错觉。 */
     const depth = new THREE.Mesh(new THREE.RingGeometry(0.66, 0.96, 64), depthMat);
     depth.rotation.x = -Math.PI / 2;
     depth.scale.set(rx, rz, 1);
-    depth.position.y = 0.061;
+    depth.position.y = 0.064;
     g.add(depth);
 
     const rim = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.14, 64), rimMat);
@@ -4604,7 +5318,7 @@ function buildPonds() {
     for (let i = 0; i < 3; i++) {
       const koi = new THREE.Group();
       const bodyMat = new THREE.MeshStandardMaterial({
-        color: i === 1 ? 0xf2e6d0 : 0xd97234,
+        color: i === 1 ? 0xaeb8ae : 0x6f5a48,
         roughness: 0.55,
         metalness: 0,
         emissive: 0x3a1206,
@@ -4639,6 +5353,95 @@ function buildPonds() {
     }
 
     colliders.push({ x: cx, z: cz, r: Math.max(rx, rz) + 0.15 });
+  });
+}
+
+/* 心渊塔基映池（深潭）：塔阶两侧两泓深水，倒映塔身与暖灯。
+ * 低档自动关掉倒影采样，只留暗青水面与暖光边。 */
+function buildTowerPools() {
+  const waterMat = makeWaterMaterial({ tint: 0x142e34, deep: 0x010507, opacity: 1 });
+  const rimMat = new THREE.MeshStandardMaterial({ map: stoneTexture(2), color: 0x58635f, roughness: 0.94 });
+  const lampMat = new THREE.MeshStandardMaterial({
+    color: 0x7f908c,
+    emissive: 0x5a4a32,
+    emissiveIntensity: 0.35,
+    roughness: 0.75,
+  });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTexture(2), color: 0x72776c, roughness: 0.96 });
+  [[-12.4, -19.8], [12.4, -19.8]].forEach(([cx, cz], pi) => {
+    const g = new THREE.Group();
+    g.position.set(cx, 0, cz);
+    scene.add(g);
+    const rx = 3.25;
+    const rz = 4.55;
+    const water = new THREE.Mesh(new THREE.CircleGeometry(1, 56), waterMat);
+    water.rotation.x = -Math.PI / 2;
+    water.scale.set(rx, rz, 1);
+    water.position.y = REFLECT_Y;
+    water.renderOrder = 1;
+    g.add(water);
+    waterMeshes.push(water);
+
+    const rim = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.12, 56), rimMat);
+    rim.rotation.x = -Math.PI / 2;
+    rim.scale.set(rx, rz, 1);
+    rim.position.y = 0.068;
+    rim.receiveShadow = true;
+    g.add(rim);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.04, 8, 56), rimMat);
+    lip.rotation.x = -Math.PI / 2;
+    lip.scale.set(rx, rz, 1.15);
+    lip.position.y = 0.105;
+    g.add(lip);
+
+    /* 池沿四盏小石灯：暖光点在水面，倒影里也有一串灯。 */
+    const corners = [
+      [-rx * 0.86, -rz * 0.42], [rx * 0.86, -rz * 0.42],
+      [-rx * 0.86, rz * 0.46], [rx * 0.86, rz * 0.46],
+    ];
+    corners.forEach(([lx, lz], ci) => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 0.72, 7), stoneMat);
+      post.position.set(lx, 0.36, lz);
+      post.castShadow = true;
+      g.add(post);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.28), stoneMat);
+      cap.position.set(lx, 0.75, lz);
+      g.add(cap);
+      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 0.18), lampMat);
+      lamp.position.set(lx, 0.89, lz);
+      g.add(lamp);
+      const sp = glowSprite(0x9fb8b8, 0.15, 0.7, 0.7);
+      sp.position.set(lx, 0.9, lz);
+      g.add(sp);
+      tierDetail.push({ obj: sp, min: 0.65 });
+      if (ci === 0 && pi === 0) {
+        const pl = markOptionalLight(new THREE.PointLight(0x8fb4b8, 1.4, 7, 2));
+        pl.position.set(lx, 1.2, lz);
+        scene.add(pl);
+      }
+    });
+
+    /* 水面浮灯：几点暖金，给深潭一个近景焦点。 */
+    for (let i = 0; i < 4; i++) {
+      const a = rnd() * Math.PI * 2;
+      const r = 0.18 + rnd() * 0.48;
+      const fx = Math.cos(a) * rx * r;
+      const fz = Math.sin(a) * rz * r;
+      const float = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), lampMat);
+      float.position.set(fx, 0.09, fz);
+      g.add(float);
+      const sp = glowSprite(0x9fb8b8, 0.12, 0.4, 0.4);
+      sp.position.set(fx, 0.16, fz);
+      g.add(sp);
+    }
+    /* 池边两丛水草 */
+    for (let i = 0; i < 2; i++) {
+      const a = Math.PI * (0.15 + i * 0.7);
+      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.55, 5), new THREE.MeshStandardMaterial({ color: 0x2c4a30, roughness: 1 }));
+      tuft.position.set(Math.cos(a) * rx * 0.9, 0.26, Math.sin(a) * rz * 0.9);
+      g.add(tuft);
+    }
+    colliders.push({ x: cx, z: cz, r: Math.max(rx, rz) + 0.2, low: true });
   });
 }
 
@@ -4697,7 +5500,7 @@ function buildCensers() {
     emissiveIntensity: 0.3,
   });
   const dark = new THREE.MeshStandardMaterial({ color: 0x352a1d, roughness: 0.9 });
-  const emberMat = new THREE.MeshBasicMaterial({ color: 0xffb060 });
+  const emberMat = new THREE.MeshBasicMaterial({ color: 0xb8865a });
   const smokeMat = new THREE.MeshBasicMaterial({
     map: mistTexture(),
     transparent: true,
@@ -4737,7 +5540,7 @@ function buildCensers() {
       ember.position.set(stick.position.x, 1.43, stick.position.z);
       g.add(ember);
     }
-    const glow = glowSprite(0xffa860, 0.7, 0.9, 0.9);
+    const glow = glowSprite(0x9fb8b8, 0.12, 0.55, 0.55);
     glow.position.set(0, 1.35, 0);
     g.add(glow);
     for (let i = 0; i < 4; i++) {
@@ -4755,7 +5558,7 @@ function buildCensers() {
       g.add(sp);
       smokePuffs.push({ sprite: sp, baseY: sp.position.y, phase: ci * 1.4 + i * 0.9, x: sp.position.x, z: sp.position.z });
     }
-    const pl = new THREE.PointLight(0xffa050, 6.5, 6.5, 2);
+    const pl = markOptionalLight(new THREE.PointLight(0x8fb0b0, 0.9, 5, 2));
     pl.position.set(0, 1.3, 0);
     g.add(pl);
     colliders.push({ x, z, r: 0.55 });
@@ -4808,7 +5611,7 @@ function buildSwordMound() {
     shards.add(sh);
   }
   spinGroups.push({ group: shards, speed: 0.16 });
-  const pl = new THREE.PointLight(0x8fc8ff, 8, 7, 2);
+  const pl = markOptionalLight(new THREE.PointLight(0x8fc8ff, 8, 7, 2));
   pl.position.set(cx, 1.8, cz);
   scene.add(pl);
   colliders.push({ x: cx, z: cz, r: 2.1 });
@@ -4844,8 +5647,8 @@ function buildArches() {
     bumpScale: 0.075,
     roughness: 0.5,
     metalness: 0.18,
-    emissive: 0x1f1008,
-    emissiveIntensity: 0.5,
+    emissive: 0x162024,
+    emissiveIntensity: 0.32,
     side: THREE.DoubleSide,
   });
   const plaqueMat2 = new THREE.MeshStandardMaterial({
@@ -4854,64 +5657,63 @@ function buildArches() {
     bumpScale: 0.075,
     roughness: 0.5,
     metalness: 0.18,
-    emissive: 0x1f1008,
-    emissiveIntensity: 0.5,
+    emissive: 0x162024,
+    emissiveIntensity: 0.32,
     side: THREE.DoubleSide,
   });
   const stringMat = new THREE.MeshStandardMaterial({
-    color: 0xffc27a,
-    emissive: 0xff9a42,
-    emissiveIntensity: 1.8,
-    roughness: 0.5,
+    color: 0x8fa4a4,
+    emissive: 0x3a4c4c,
+    emissiveIntensity: 0.4,
+    roughness: 0.7,
   });
   const beamMat = new THREE.MeshStandardMaterial({
     map: paintedBeamTexture(),
-    color: 0xffffff,
-    roughness: 0.72,
+    color: 0x9fb0aa,
+    roughness: 0.78,
     metalness: 0.04,
-    emissive: 0x223a40,
-    emissiveIntensity: 0.8,
+    emissive: 0x14282c,
+    emissiveIntensity: 0.5,
   });
   const trimMat = new THREE.MeshStandardMaterial({
-    color: 0xb99154,
-    roughness: 0.42,
-    metalness: 0.5,
-    emissive: 0x2a1c08,
-    emissiveIntensity: 0.4,
+    color: 0x7c8a82,
+    roughness: 0.55,
+    metalness: 0.4,
+    emissive: 0x151f1c,
+    emissiveIntensity: 0.3,
   });
   const frameMat = new THREE.MeshStandardMaterial({
-    color: 0x2a1a10,
-    roughness: 0.84,
+    color: 0x1c2420,
+    roughness: 0.88,
     metalness: 0.05,
   });
   const bracketMat = new THREE.MeshStandardMaterial({
     map: stoneTexture(1),
-    color: 0x8f7f63,
-    roughness: 0.9,
+    color: 0x6a766c,
+    roughness: 0.92,
     metalness: 0,
-    /* 梁底和斗拱朝下，环境光压低后容易死黑。给一点自发光托底，
-     * 不影响受光面，只让仰视时不至于是一块黑板。 */
-    emissive: 0x3a3020,
-    emissiveIntensity: 1.05,
+    /* 梁底和斗拱朝下，冷暗环境里只留一点冷灰托底，不发光。 */
+    emissive: 0x18221f,
+    emissiveIntensity: 0.55,
   });
   const roofMat = new THREE.MeshStandardMaterial({
     map: roofTileTexture(),
-    color: 0xffffff,
-    roughness: 0.92,
+    color: 0xa4b0aa,
+    roughness: 0.94,
     metalness: 0,
-    /* 檐底是逆光面，纯黑会像一块悬空的板；抬一点瓦木的暖灰。 */
-    emissive: 0x2b251c,
-    emissiveIntensity: 1.05,
+    /* 檐底逆光靠冷灰托底，改成阴湿的深灰绿。 */
+    emissive: 0x141e1c,
+    emissiveIntensity: 0.6,
   });
   const plinthMat = new THREE.MeshStandardMaterial({
     map: stoneTexture(2),
-    color: 0x86846f,
+    color: 0x71807a,
     roughness: 0.97,
     metalness: 0,
   });
   const bandMat = new THREE.MeshStandardMaterial({
     map: stoneTexture(1),
-    color: 0x9b9687,
+    color: 0x708079,
     roughness: 0.94,
     metalness: 0,
     emissive: 0x0f0e0a,
@@ -5150,9 +5952,7 @@ function buildArches() {
     const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.22, 6), trimMat);
     tassel.position.set(x, y - 0.36, z);
     scene.add(tassel);
-    const sp = glowSprite(0xffb46a, 0.4, 0.7, 0.7);
-    sp.position.set(x, y, z + 0.02);
-    scene.add(sp);
+    /* 阴冷版：门楼檐下不再挂暖光晕。 */
   }
 
   // 入口
@@ -5193,20 +5993,17 @@ function buildArches() {
   mountPlaque(2.3, 0.72, 4.02, 17.3 + 0.31, plaqueMat1);
   hangBanner('心', -3.3, b1 - 0.2, 17.66, 0.46, 1.16, 2.2);
   hangBanner('静', 3.3, b1 - 0.2, 17.66, 0.46, 1.16, 3.3);
-  const stringLanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), stringMat, 9);
-  const d = new THREE.Object3D();
-  for (let i = 0; i < 9; i++) {
-    const x = -5 + (i / 8) * 10;
-    const sag = Math.sin((i / 8) * Math.PI) * 0.35;
-    d.position.set(x, 3.42 - sag, 17.7);
-    d.updateMatrix();
-    stringLanterns.setMatrixAt(i, d.matrix);
-    const sp = glowSprite(0xffb46a, 0.55, 0.72, 0.72);
-    sp.position.set(x, 3.42 - sag, 17.7);
-    scene.add(sp);
-  }
-  stringLanterns.instanceMatrix.needsUpdate = true;
-  scene.add(stringLanterns);
+  /* 门楼前三级宽石阶：低矮不出台阶感，但给牌坊正面压出「进门」的层次。 */
+  [[18.15, 13.6, 0.07], [18.85, 14.4, 0.045], [19.55, 15.2, 0.028]].forEach(([z, w, h]) => {
+    const tread = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.62), plinthMat);
+    tread.position.set(0, h / 2, z);
+    tread.receiveShadow = true;
+    scene.add(tread);
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.025, 0.07), trimMat);
+    edge.position.set(0, h + 0.008, z + 0.32);
+    scene.add(edge);
+  });
+  /* 阴冷版：撤掉入口 9 盏排灯与两盏门灯、柱顶暖晕，门楼只用剪影立住。 */
   /* 柱脚外一对石鼓，给牌坊正面添一层低处的横向节奏。 */
   [-7.35, 7.35].forEach((x) => {
     const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.44, 0.7, 18), bandMat);
@@ -5219,12 +6016,6 @@ function buildArches() {
     hoop.position.set(x, 0.52, 17.95);
     scene.add(hoop);
   });
-  /* 柱面受光少，给两盏小暖光把内侧石缝和门槛提出来。 */
-  [-4.6, 4.6].forEach((x) => {
-    const pl = new THREE.PointLight(0xffb070, 2.4, 6, 2);
-    pl.position.set(x, 2.4, 18.2);
-    scene.add(pl);
-  });
   colliders.push({ x: -6.0, z: 17.3, r: 0.6 }, { x: 6.0, z: 17.3, r: 0.6 });
 
   // 塔前
@@ -5235,12 +6026,7 @@ function buildArches() {
   mountPlaque(1.7, 0.62, 3.9, -10.3 + 0.29, plaqueMat2);
   hangBanner('云', -2.9, b2 - 0.2, -9.99, 0.46, 1.16, 4.4);
   hangBanner('风', 2.9, b2 - 0.2, -9.99, 0.46, 1.16, 5.3);
-  hangLantern(-1.5, b2 - 0.62, -9.96, b2);
-  hangLantern(1.5, b2 - 0.62, -9.96, b2);
-  // 门下一盏暖光，主要给梁底和幡面补一层不让它们死黑的光。
-  const gateLight = new THREE.PointLight(0xffa864, 6.5, 9, 2);
-  gateLight.position.set(0, 2.9, -9.2);
-  scene.add(gateLight);
+  /* 阴冷版：塔前门楼不挂暖门灯，交给背光与雾中轮廓。 */
   colliders.push({ x: -5.2, z: -10.3, r: 0.55 }, { x: 5.2, z: -10.3, r: 0.55 });
 }
 
@@ -5280,7 +6066,7 @@ function buildTalismans() {
 
 /* 落花与落叶：用实例化面片，成本低，但能把“空”填起来。 */
 function buildPetalField() {
-  const count = 640;
+  const count = 840;
   /* 花瓣贴着镜头飞过来时会有巴掌大，像飘纸片；缩小一号、压一点透明度。 */
   const geo = new THREE.PlaneGeometry(0.06, 0.115);
   const mat = new THREE.MeshBasicMaterial({
@@ -5311,11 +6097,12 @@ function buildPetalField() {
   }
   if (petalMesh.instanceColor) petalMesh.instanceColor.needsUpdate = true;
   scene.add(petalMesh);
+  tierScaled.push({ mesh: petalMesh, base: count, kind: 'petals' });
   window.__petals = count;
 }
 
 function buildLeafField() {
-  const count = 360;
+  const count = 520;
   const geo = new THREE.PlaneGeometry(0.13, 0.24);
   const mat = new THREE.MeshBasicMaterial({
     map: leafTexture(),
@@ -5344,6 +6131,7 @@ function buildLeafField() {
   }
   if (leafMesh.instanceColor) leafMesh.instanceColor.needsUpdate = true;
   scene.add(leafMesh);
+  tierScaled.push({ mesh: leafMesh, base: count, kind: 'petals' });
 }
 
 /* 主角脚边的灵气与绕身花瓣；衣服交给 hero-char1 自带的布料。 */
@@ -5484,9 +6272,13 @@ function buildHeroFlow() {
 
 function buildCourtyardDetail() {
   buildStoneLanterns();
+  buildMistLanternPath();
+  buildEmberArray();
+  buildCandles();
   buildBanners();
   buildBambooGroves();
   buildPonds();
+  buildTowerPools();
   buildPlanters();
   buildCensers();
   buildSwordMound();
@@ -5608,16 +6400,18 @@ function buildGrass() {
     inst.instanceMatrix.needsUpdate = true;
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
     scene.add(inst);
+    tierScaled.push({ mesh: inst, base: n, kind: 'grass' });
     return n;
   }
 
-  // 近处铺满短草，中景接一层略高的，远处再点缀高草；石坪外不留空泥地
-  const near = scatter(30000, 23.9, 52, 0.32, 0.62, 0.74, 0.98);
-  const carpet = scatter(11000, 24.8, 50, 0.12, 0.26, 0.68, 0.92);
-  const far = scatter(15000, 40, 72, 0.32, 0.66, 0.66, 0.92);
-  const tall = scatter(3000, 27, 62, 0.58, 0.95, 0.62, 0.86);
+  /* B4：高档约 3.1 万丛，中档 0.55、低档 0.28；近景仍然密，
+   * 远层减量优先，保证移动端 30fps 与低配兜底。 */
+  const near = scatter(14000, 23.9, 52, 0.32, 0.62, 0.74, 0.98);
+  const carpet = scatter(6000, 24.8, 50, 0.12, 0.26, 0.68, 0.92);
+  const far = scatter(6500, 40, 72, 0.32, 0.66, 0.66, 0.92);
+  const tall = scatter(1500, 27, 62, 0.58, 0.95, 0.62, 0.86);
   /* 外围一圈渐远的草，把草地和雾里的树林接上，不留一圈生硬的地平线。 */
-  const outer = scatter(7000, 66, 118, 0.24, 0.52, 0.58, 0.82);
+  const outer = scatter(3200, 66, 118, 0.24, 0.52, 0.58, 0.82);
 
   /* 石坪外沿的几丛高草：给出生点附近一点前景遮挡，避免脚下只剩光石板。 */
   const clumpDefs = [
@@ -5654,6 +6448,7 @@ function buildGrass() {
     inst.instanceMatrix.needsUpdate = true;
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
     scene.add(inst);
+    tierScaled.push({ mesh: inst, base: n, kind: 'grass' });
     clumpCount += n;
   }
   /* 草间小花：远看只是碎色点，近看能让草地不只剩一种绿。 */
@@ -5665,7 +6460,7 @@ function buildGrass() {
     side: THREE.DoubleSide,
     depthWrite: false,
   });
-  const flowerCount = 420;
+  const flowerCount = 900;
   const flowers = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerCount);
   let fn = 0;
   for (let i = 0; i < flowerCount * 3 && fn < flowerCount; i++) {
@@ -5691,6 +6486,7 @@ function buildGrass() {
   flowers.instanceMatrix.needsUpdate = true;
   if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
   scene.add(flowers);
+  tierScaled.push({ mesh: flowers, base: fn, kind: 'flowers' });
 
   window.__grassCount = near + carpet + far + tall + outer + clumpCount;
 }
@@ -5724,84 +6520,132 @@ function buildBirds() {
 }
 
 function buildAtmosphere() {
-  // 雾片：贴地一层 + 稍高一层的薄雾，边缘不着痕迹地吃掉草地。
+  /* 体积雾：贴地大雾片 + 低雾带 + 中景竖向雾幕三层。
+   * 颜色统一偏青灰绿而不是米白，避免把庭院糊成一张灰纸。 */
   const mistTex = mistTexture();
+  /* 阴冷版：雾更重、更低，颜色压到灰绿冷青。贴地雾片改为 24 张更大更厚。 */
   const mistMat = new THREE.MeshBasicMaterial({
     map: mistTex,
+    color: 0x3f625f,
     transparent: true,
     depthWrite: false,
-    /* 22 张不参与雾计算的大雾片叠在一起，会把中景直接糊成白墙。
-     * 只留薄薄一层空气感，剩下的层次交给光比和地形。 */
-    opacity: 0.11,
+    opacity: 0.28,
     fog: false,
   });
-  for (let i = 0; i < 22; i++) {
-    const s = 30 + rnd() * 34;
+  tierMistMats.push({ mat: mistMat, base: 0.28 });
+  for (let i = 0; i < 24; i++) {
+    const s = 34 + rnd() * 38;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s * (0.7 + rnd() * 0.5)), mistMat);
     m.rotation.x = -Math.PI / 2;
     m.rotation.z = rnd() * Math.PI * 2;
-    m.position.set((rnd() - 0.5) * 96, 0.4 + rnd() * 1.4, -12 - rnd() * 70);
+    m.position.set((rnd() - 0.5) * 100, 0.25 + rnd() * 0.95, -12 - rnd() * 76);
     scene.add(m);
     mistPlanes.push({ mesh: m, baseX: m.position.x, baseZ: m.position.z, phase: rnd() * Math.PI * 2, amp: 0.8 + rnd() * 1.6 });
   }
-  // 近地薄雾带：从石坪边缘向外铺，视角压低时能明显感到湿气。
   const lowMat = new THREE.MeshBasicMaterial({
     map: mistTex,
+    color: 0x567571,
     transparent: true,
     depthWrite: false,
-    opacity: 0.12,
-    color: 0xdde5db,
+    opacity: 0.32,
     fog: false,
   });
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 + rnd() * 0.5;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(30 + rnd() * 16, 16 + rnd() * 10), lowMat);
+  tierMistMats.push({ mat: lowMat, base: 0.32 });
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + rnd() * 0.5;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(34 + rnd() * 16, 18 + rnd() * 10), lowMat);
     m.rotation.x = -Math.PI / 2;
     m.rotation.z = a;
-    m.position.set(Math.cos(a) * (30 + rnd() * 8), 0.22 + rnd() * 0.3, Math.sin(a) * (30 + rnd() * 8) - 2);
+    m.position.set(Math.cos(a) * (30 + rnd() * 8), 0.16 + rnd() * 0.24, Math.sin(a) * (30 + rnd() * 8) - 2);
     scene.add(m);
     mistPlanes.push({ mesh: m, baseX: m.position.x, baseZ: m.position.z, phase: rnd() * Math.PI * 2, amp: 0.35 + rnd() * 0.5 });
   }
-
-  // 光柱
-  const shaftGeo = new THREE.CylinderGeometry(0.8, 5.6, 38, 16, 1, true);
-  const shaftMat = new THREE.ShaderMaterial({
+  /* 竖向雾幕：压得更低、更冷，远处建筑只从雾里露轮廓。 */
+  const curtainMat = new THREE.MeshBasicMaterial({
+    map: mistTex,
+    color: 0x33504f,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    opacity: 0.26,
     fog: false,
-    uniforms: { uColor: { value: new THREE.Color(0xffe2b0) } },
-    vertexShader:
-      'varying float vY; varying vec2 vUv; void main(){ vY = uv.y; vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader:
-      'varying float vY; varying vec2 vUv; uniform vec3 uColor; void main(){ float edge = smoothstep(0.0, 0.32, vUv.x) * smoothstep(1.0, 0.68, vUv.x); float a = smoothstep(0.02, 0.26, vY) * smoothstep(0.92, 0.42, vY) * edge * 0.062; gl_FragColor = vec4(uColor, a); }',
+    side: THREE.DoubleSide,
   });
-  /* 光柱留在山谷和林缘深处：靠近镜头的两根会变成舞台追光，反而假。 */
-  [[-12, -18, 0.18], [13, -22, -0.14], [-24, -32, 0.24], [22, -36, -0.2], [-3, -48, 0.1]].forEach((p) => {
-    const shaft = new THREE.Mesh(shaftGeo, shaftMat);
-    shaft.position.set(p[0], 19, p[1]);
-    shaft.rotation.z = p[2];
-    shaft.rotation.x = 0.09;
-    scene.add(shaft);
-    weatherHide.push(shaft);
+  tierMistMats.push({ mat: curtainMat, base: 0.26 });
+  for (let i = 0; i < 12; i++) {
+    const w = 18 + rnd() * 22;
+    const h = 4 + rnd() * 5.5;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), curtainMat);
+    const a = rnd() * Math.PI * 2;
+    const r = 24 + rnd() * 32;
+    m.position.set(Math.cos(a) * r, h * 0.34, Math.sin(a) * r - 8);
+    m.rotation.y = -a + Math.PI / 2 + (rnd() - 0.5) * 0.7;
+    scene.add(m);
+    mistPlanes.push({ mesh: m, baseX: m.position.x, baseZ: m.position.z, phase: rnd() * Math.PI * 2, amp: 0.25 + rnd() * 0.6 });
+  }
+
+  /* 体积光柱：低角度暖阳穿过树冠与塔檐，叠一层流动噪声和上下渐变。 */
+  const shaftGeo = new THREE.CylinderGeometry(0.7, 5.2, 42, 18, 1, true);
+  const makeShaftMat = (color, base) => {
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      fog: false,
+      uniforms: {
+        uColor: { value: new THREE.Color(color) },
+        uTime: { value: 0 },
+        uOpacity: { value: base },
+      },
+      vertexShader:
+        'varying float vY; varying vec2 vUv; void main(){ vY = uv.y; vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: [
+        'varying float vY; varying vec2 vUv;',
+        'uniform vec3 uColor; uniform float uTime; uniform float uOpacity;',
+        'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
+        'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);',
+        '  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }',
+        'void main(){',
+        '  float edge = smoothstep(0.0, 0.44, vUv.x) * smoothstep(1.0, 0.56, vUv.x);',
+        '  float streak = 0.65 + 0.55 * noise(vec2(vUv.x * 8.0 + uTime * 0.05, vUv.y * 2.0 - uTime * 0.03));',
+        '  float a = smoothstep(0.02, 0.24, vY) * smoothstep(0.94, 0.38, vY) * edge * streak * uOpacity;',
+        '  gl_FragColor = vec4(uColor, a);',
+        '}',
+      ].join('\n'),
+    });
+    tierShaftMats.push({ mat, base });
+    return mat;
+  };
+  /* 阴冷版：9 根暖光柱砍到 3 根，全部调冷，只从雾里透一点天光。 */
+  const shaft = makeShaftMat(0x7fa6b4, 0.032);
+  const shaftDefs = [
+    [-13, -26, 0.18], [10, -34, -0.15], [-4, -48, 0.08],
+  ];
+  shaftDefs.forEach(([x, z, rz]) => {
+    const m = new THREE.Mesh(shaftGeo, shaft);
+    m.position.set(x, 20, z);
+    m.rotation.z = rz;
+    m.rotation.x = 0.08;
+    m.scale.setScalar(0.7 + (Math.abs(rz) % 0.2) * 1.8);
+    scene.add(m);
+    weatherHide.push(m);
   });
 
-  // 浮尘
+  /* 浮尘 */
   const motesGeo = new THREE.BufferGeometry();
   const arr = [];
-  for (let i = 0; i < 420; i++) {
-    arr.push((rnd() - 0.5) * 80, 0.5 + rnd() * 14, (rnd() - 0.5) * 80 - 4);
+  for (let i = 0; i < 260; i++) {
+    arr.push((rnd() - 0.5) * 80, 0.5 + rnd() * 15, (rnd() - 0.5) * 80 - 4);
   }
   motesGeo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
   const motes = new THREE.Points(
     motesGeo,
     new THREE.PointsMaterial({
       map: glowTexture(),
-      color: 0xffe2ae,
-      size: 0.062,
+      color: 0xa8c2c6,
+      size: 0.058,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.28,
       alphaTest: 0.02,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -5811,24 +6655,54 @@ function buildAtmosphere() {
   scene.add(motes);
   glowNodes.push({ mesh: motes, drift: 0.006 });
   weatherHide.push(motes);
+  tierPoints.push({ points: motes, base: 0.28, kind: 'fireflies' });
 
-  // 萤火
+  /* 阴气颗粒：贴着低处缓慢游走的冷灰怨气/湿尘，一两百点就够。 */
+  const grudgeGeo = new THREE.BufferGeometry();
+  const garr = [];
+  for (let i = 0; i < 110; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 8 + Math.pow(rnd(), 0.7) * 34;
+    garr.push(Math.cos(a) * r, 0.5 + Math.pow(rnd(), 1.6) * 4.2, Math.sin(a) * r - 6);
+  }
+  grudgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(garr, 3));
+  const grudge = new THREE.Points(
+    grudgeGeo,
+    new THREE.PointsMaterial({
+      map: glowTexture(),
+      color: 0x6f9298,
+      size: 0.12,
+      transparent: true,
+      opacity: 0.24,
+      alphaTest: 0.02,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+    })
+  );
+  scene.add(grudge);
+  glowNodes.push({ mesh: grudge, drift: 0.004 });
+  weatherHide.push(grudge);
+  tierPoints.push({ points: grudge, base: 0.24, kind: 'mist' });
+  window.__grudge = 110;
+
+  /* 萤火：240 只砍到 22 只，只留在雾林西侧一处，颜色改冷青绿。 */
   const fireGeo = new THREE.BufferGeometry();
   const farr = [];
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 22; i++) {
     const a = rnd() * Math.PI * 2;
-    const r = 6 + rnd() * 40;
-    farr.push(Math.cos(a) * r, 0.3 + rnd() * 2.4, Math.sin(a) * r - 8);
+    const r = Math.pow(rnd(), 0.6) * 5.5;
+    farr.push(-13 + Math.cos(a) * r, 0.3 + rnd() * 2.0, -1 + Math.sin(a) * r);
   }
   fireGeo.setAttribute('position', new THREE.Float32BufferAttribute(farr, 3));
   const fireflies = new THREE.Points(
     fireGeo,
     new THREE.PointsMaterial({
       map: glowTexture(),
-      color: 0xd8f0a0,
-      size: 0.1,
+      color: 0x9fd8c0,
+      size: 0.09,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.42,
       alphaTest: 0.02,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -5838,6 +6712,37 @@ function buildAtmosphere() {
   scene.add(fireflies);
   glowNodes.push({ mesh: fireflies, flicker: true });
   weatherHide.push(fireflies);
+  tierPoints.push({ points: fireflies, base: 0.42, kind: 'fireflies' });
+  window.__fireflies = 22;
+
+  /* 星：阴云天幕只留一点很淡的冷星，低档减量。 */
+  const starGeo = new THREE.BufferGeometry();
+  const sarr = [];
+  for (let i = 0; i < 520; i++) {
+    const az = rnd() * Math.PI * 2;
+    const el = 0.12 + Math.pow(rnd(), 0.7) * 1.35;
+    const r = 1150;
+    sarr.push(Math.cos(az) * Math.cos(el) * r, Math.sin(el) * r, Math.sin(az) * Math.cos(el) * r);
+  }
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sarr, 3));
+  const stars = new THREE.Points(
+    starGeo,
+    new THREE.PointsMaterial({
+      map: glowTexture(),
+      color: 0xa8c0c8,
+      size: 1.5,
+      sizeAttenuation: false,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      fog: false,
+    })
+  );
+  scene.add(stars);
+  weatherHide.push(stars);
+  tierPoints.push({ points: stars, base: 0.45, kind: 'stars' });
+  window.__stars = 520;
 }
 
 function buildSpots() {
@@ -6210,9 +7115,9 @@ function makeNpcProp(kindId) {
     cap.position.y = 1.21;
     g.add(cap);
     const flameMat = new THREE.MeshBasicMaterial({
-      color: 0xffca7e,
+      color: 0x9fb8b0,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.5,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -6828,7 +7733,7 @@ function buildTrialGround() {
   scene.add(rune);
 
   trial.boundaryMat = new THREE.MeshBasicMaterial({
-    color: 0xffd9a0,
+    color: 0x9fc4cc,
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
@@ -7243,7 +8148,7 @@ function buildStele() {
     steleLamps.push({ mat, halo });
   });
 
-  steleLampLight = new THREE.PointLight(0xffc47a, 0, 7, 2);
+  steleLampLight = new THREE.PointLight(0x9fb8c0, 0, 6, 2);
   steleLampLight.position.set(0, 1.35, 0.55);
   group.add(steleLampLight);
 
@@ -7337,10 +8242,10 @@ function refreshStele() {
   const info = steleInfo();
   steleLamps.forEach((l, i) => {
     const on = i < info.marks;
-    l.mat.color.setHex(on ? 0xffd27a : 0x2b2d29);
-    l.mat.emissive.setHex(on ? 0xffb347 : 0x000000);
-    l.mat.emissiveIntensity = on ? 2.4 : 0;
-    l.halo.material.opacity = on ? 0.5 : 0.05;
+    l.mat.color.setHex(on ? 0xa8c8cc : 0x232a28);
+    l.mat.emissive.setHex(on ? 0x5f9aa8 : 0x000000);
+    l.mat.emissiveIntensity = on ? 1.0 : 0;
+    l.halo.material.opacity = on ? 0.22 : 0.04;
   });
   if (steleLampLight) steleLampLight.intensity = info.marks * 0.9;
   if (stDiffEl) stDiffEl.textContent = (DIFFS[difficulty] || DIFFS[1]).name;
@@ -10866,6 +11771,26 @@ function toggleSound() {
   }
 }
 
+/* R-22 v2 B5/B6 联动：三界门回大世界出口（query 契约）
+ *   入口：backhill.html?from=yunjian（自大世界后山锚点落风而来）
+ *   出口：回 · 大世界 → yunjian.html?spawn=backhill（盖层 460ms，总转场 ≤1.2s）
+ * 不改后山环境/推门/存档代码；B4 改 backhill 环境时按本 query 契约保留此出口。 */
+const YUNJIAN_TRANSITION_MS = 460;
+const TO_YUNJIAN_URL = './yunjian.html?spawn=backhill';
+let yunjianLeaving = false;
+function goYunjian() {
+  if (yunjianLeaving) return false;
+  yunjianLeaving = true;
+  sfx('click');
+  const tr = document.getElementById('yj-transition');
+  if (tr) tr.classList.add('show');
+  window.__backhillYunjianLeaveAt = performance.now();
+  setTimeout(() => {
+    location.href = TO_YUNJIAN_URL;
+  }, YUNJIAN_TRANSITION_MS);
+  return true;
+}
+
 function goHome() {
   sfx('click');
   /* 嵌在灵墟里：把「归」交还给父页面，由它关闭 iframe 并结算信物。 */
@@ -11433,6 +12358,8 @@ $('#p-close').addEventListener('click', () => {
   setTimeout(updateStatus, 300);
 });
 $('#btn-home').addEventListener('click', goHome);
+const yunjianBtn = document.getElementById('btn-yunjian');
+if (yunjianBtn) yunjianBtn.addEventListener('click', goYunjian);
 const weatherBtn = document.querySelector('#btn-weather');
 if (weatherBtn) {
   weatherBtn.addEventListener('click', () => {
@@ -11680,7 +12607,8 @@ function updatePetalFields(t, dt) {
   const wx = windField.dx * (0.08 + gust * 1.35);
   const wz = windField.dz * (0.08 + gust * 1.35);
   if (petalMesh) {
-    for (let i = 0; i < petalData.length; i++) {
+    const pn = Math.min(petalData.length, petalMesh.count || petalData.length);
+    for (let i = 0; i < pn; i++) {
       const p = petalData[i];
       p.y -= p.vy * dt * (1 + gust * 0.35);
       p.x += (Math.sin(t * 0.9 + p.phase) * 0.42 * (0.7 + gust * 0.6) + wx) * dt;
@@ -11704,7 +12632,8 @@ function updatePetalFields(t, dt) {
     petalMesh.instanceMatrix.needsUpdate = true;
   }
   if (leafMesh) {
-    for (let i = 0; i < leafData.length; i++) {
+    const ln = Math.min(leafData.length, leafMesh.count || leafData.length);
+    for (let i = 0; i < ln; i++) {
       const p = leafData[i];
       p.y -= p.vy * dt * (1 + gust * 0.3);
       p.x += (Math.sin(t * 0.6 + p.phase) * 0.5 * (0.7 + gust * 0.6) + wx * 0.85) * dt;
@@ -12567,7 +13496,13 @@ function tick(now) {
     if (m.map) {
       m.map.offset.x = t * 0.012;
       m.map.offset.y = t * 0.008;
+    } else if (m.uniforms?.uTime) {
+      m.uniforms.uTime.value = t;
     }
+  }
+  if (waterShaderUniforms) waterShaderUniforms.uTime.value = t;
+  for (const s of tierShaftMats) {
+    if (s.mat.uniforms?.uTime) s.mat.uniforms.uTime.value = t;
   }
   for (const s of spinGroups) s.group.rotation.y += s.speed * dt;
 
@@ -12621,12 +13556,22 @@ function tick(now) {
   updateWeatherBlend(dt);
   updateWeather(t, dt);
   grade.uniforms.uTime.value = t;
-  composer.render();
+  renderFrame();
+  if (!firstFrameMs) {
+    firstFrameMs = performance.now();
+    if (window.__backhill) window.__backhill.firstFrameMs = Math.round(firstFrameMs);
+  }
+  if (envDeferred) {
+    envDeferred = false;
+    applyEnv();
+    shadowDirty = true;
+  }
 }
 
 /* ------------------------------ 启动 ------------------------------ */
 
 async function boot() {
+  markBoot('boot');
   updateStatus();
   if (bhLoader) {
     bhLoader.register('manifest', '读取后山山志', 1);
@@ -12665,12 +13610,14 @@ async function boot() {
     loadActorModel('lanternMaiden'),
     loadActorModel('emberKeeper'),
   ]);
+  markBoot('assets');
 
   if (bhLoader) bhLoader.start('build:ground');
   buildGround();
   buildTowerDais();
   buildRuins();
   buildBackdrop();
+  buildFarMegastructure();
   buildTreeLine();
   buildUndergrowth();
   buildBirds();
@@ -12679,13 +13626,14 @@ async function boot() {
   if (bhLoader) bhLoader.start('build:props');
   buildGroveShrine();
   buildStoneCourt();
-  buildExtraGate('dungeon', '剑 冢', '白骨剑冢 · 剑意未散', '剑', 24, 9, -.55, 0xffb36b);
-  buildExtraGate('yaogu', '药 谷', '瘴气封门 · 采灵草净化', '药', -24, 12, .55, 0xa8e8b0);
+  buildExtraGate('dungeon', '剑 冢', '白骨剑冢 · 剑意未散', '剑', 24, 9, -.55, 0x9fb8c8);
+  buildExtraGate('yaogu', '药 谷', '瘴气封门 · 采灵草净化', '药', -24, 12, .55, 0x7fb8a8);
   buildExtraGate('leize', '雷 泽', '雨幕与断雷 · 机关后的残像', '雷', 24, 16, -.35, 0x8fb8ff);
   buildExtraGate('scenes', '仙 途', '山海旧梦 · 云上钓台', '云', 0, 24, Math.PI, 0x9fd8ff);
   buildLanterns();
   buildCourtyardDetail();
   buildGroundStory();
+  markBoot('props');
   if (bhLoader) bhLoader.complete('build:props');
   await new Promise((r) => setTimeout(r, 0));
   if (bhLoader) bhLoader.start('build:atmosphere');
@@ -12705,9 +13653,10 @@ async function boot() {
   buildRain();
   buildPuddles();
   collectWeatherTargets();
-  applyQualityTier(0);
+  applyQualityTier(INITIAL_TIER);
   /* 首帧直接落到目标天候，不从清晨慢慢转过去。 */
   applyWeather(QUERY.get('weather') === 'rain' ? 'rain' : 'dawn', true);
+  markBoot('atmosphere');
   if (bhLoader) bhLoader.complete('build:atmosphere');
 
   // 把主角放到光里。试剑石剑退到坪口的四个角，路心空出来，
@@ -12716,16 +13665,31 @@ async function boot() {
   player.rotation.y = Math.PI;
 
   resize();
+  markBoot('resize');
   renderer.compile(scene, camera);
+  markBoot('compile');
+  readyMs = Math.round(performance.now());
+  window.__bhReadyMs = readyMs;
+  if (bhLoader) bhLoader.complete('first-frame');
+  if (bhLoader) bhLoader.finish();
+  setTimeout(() => veil.classList.add('gone'), 200);
 
   window.__backhill = {
     ready: true,
+    readyMs,
+    firstFrameMs: 0,
+    /* R-22 v2 B5/B6：query 契约与回大世界出口（B4 重做环境时原样保留） */
+    fromYunjian: () => FROM_QUERY === 'yunjian',
+    query: () => ({ from: FROM_QUERY, spawn: QUERY.get('spawn') || '' }),
+    yunjianOut: () => goYunjian(),
+    yunjianUrl: TO_YUNJIAN_URL,
+    yunjianTransitionMs: YUNJIAN_TRANSITION_MS,
     scene,
     camera,
     renderer,
     composer,
     player,
-    render: () => composer.render(),
+    render: () => renderFrame(true),
     spots: () => spots.map((s) => ({ id: s.id, name: s.name, x: s.pos.x, z: s.pos.z })),
     teleport(x, z, yaw) {
       player.position.set(x, 0, z);
@@ -12789,7 +13753,7 @@ async function boot() {
         updateNpcs(tt, dt);
         updateGateShadow(tt, dt);
       }
-      composer.render();
+      renderFrame(true);
       return JSON.stringify(npcs.map((n) => ({ id: n.id, action: n.actionName, head: +n.headYaw.toFixed(2) })));
     },
     /* R-22 v2 · B3：五角色新模 / 动作核对 + 动作触发 */
@@ -12981,7 +13945,7 @@ async function boot() {
       updateWindField(tt, dt);
       updateWindScene(tt, dt);
       updateHeroFlow(tt, dt, 0);
-      composer.render();
+      renderFrame(true);
       return {
         t: +windField.t.toFixed(2),
         gust: +windField.gust.toFixed(3),
@@ -13081,7 +14045,7 @@ async function boot() {
       applyCombatPose(1 / 60);
       if (heroAnim.mixer) heroAnim.mixer.update(1 / 60);
       updateBladeTrail(now, 1 / 60);
-      composer.render();
+      renderFrame(true);
       return JSON.stringify(this.swordInfo());
     },
     resume: () => {
@@ -13219,7 +14183,7 @@ async function boot() {
       lookTarget.set(tx, ty, tz);
       camera.lookAt(lookTarget);
       syncRain();
-      composer.render();
+      renderFrame(true);
       return camera.position.toArray().map((v) => +v.toFixed(2));
     },
     /* 截图/调试用：跳过入场缓动，直接把相机放到目标位。 */
@@ -13243,7 +14207,7 @@ async function boot() {
       camera.lookAt(lookTarget);
       updateLabels(performance.now() / 1000);
       syncRain();
-      composer.render();
+      renderFrame(true);
       return camera.position.toArray().map((v) => +v.toFixed(2));
     },
     state: () => ({
@@ -13297,7 +14261,7 @@ async function boot() {
     camKick: () => ({ k: +camKick.k.toFixed(4), x: +camKick.x.toFixed(3), z: +camKick.z.toFixed(3) }),
     camKickStep: (dt = 1 / 60, n = 1) => {
       for (let i = 0; i < n; i++) stepCamKick(dt);
-      composer.render();
+      renderFrame(true);
       return { k: +camKick.k.toFixed(4), x: +camKick.x.toFixed(3), z: +camKick.z.toFixed(3) };
     },
     aimInfo: () => ({ yaw: +playerYaw.toFixed(3), t: +trial.aimT.toFixed(3) }),
@@ -13313,17 +14277,31 @@ async function boot() {
       live: trial.vfx.filter((v) => v.kind === 'splash' || v.kind === 'ripple').length,
     }),
     /* 画质档位：手动切档会关掉自动；autoQuality(true) 重新交给帧时决定。 */
-    quality: () => ({
-      tier: perf.tier,
-      name: QUALITY_TIERS[perf.tier].name,
-      auto: perf.auto,
-      pixel: +renderer.getPixelRatio().toFixed(2),
-      bloom: +bloom.strength.toFixed(3),
-      shadow: sun.shadow.mapSize.x,
-      rain: rainDraw,
-      ema: +perf.ema.toFixed(4),
-      changes: perf.changes,
-    }),
+    quality: () => {
+      const q = tierConf(perf.tier);
+      return {
+        tier: perf.tier,
+        name: q.name,
+        q: Q_NAME || 'auto',
+        mobile: MOBILE_VIEW,
+        auto: perf.auto,
+        pixel: +renderer.getPixelRatio().toFixed(2),
+        bloom: +bloom.strength.toFixed(3),
+        shadow: sun.shadow.mapSize.x,
+        rain: rainDraw,
+        env: q.env,
+        grass: q.grass,
+        mist: q.mist,
+        shafts: q.shafts,
+        reflect: q.reflect,
+        petals: q.petals,
+        fireflies: q.fireflies,
+        stars: q.stars,
+        reflection: !!waterReflection.enabled,
+        ema: +perf.ema.toFixed(4),
+        changes: perf.changes,
+      };
+    },
     setQuality: (i) => setQualityIndex(i, { manual: true }),
     autoQuality: (on) => {
       perf.auto = !!on;
@@ -13344,7 +14322,7 @@ async function boot() {
     setWeather: (m, instant = true) => {
       applyWeather(m, instant);
       syncRain();
-      composer.render();
+      renderFrame(true);
       return weatherMode;
     },
     weather: () => weatherMode,
@@ -13359,7 +14337,7 @@ async function boot() {
     weatherStep: (dt = 1 / 60, n = 1) => {
       for (let i = 0; i < n; i++) updateWeatherBlend(dt);
       syncRain();
-      composer.render();
+      renderFrame(true);
       return { k: +weatherK.toFixed(3), fading: weatherFading };
     },
     weatherAnim: (m) => {
@@ -13388,7 +14366,26 @@ async function boot() {
         groundAo,
         groundAoAll: groundAOCount,
         tier: perf.tier,
+        tierName: tierConf(perf.tier).name,
         exposure: +renderer.toneMappingExposure.toFixed(2),
+        waterMeshes: waterMeshes.length,
+        reflection: !!waterReflection.enabled,
+        reflectionRt: waterReflection.size,
+        megastructure: window.__megastructure || 0,
+        candles: window.__candles || 0,
+        stars: window.__stars || 0,
+        petals: window.__petals || 0,
+        grass: window.__grassCount || 0,
+        activeInstances: tierScaled.reduce((s, r) => s + r.mesh.count, 0),
+        atmosphere: {
+          embers: window.__embers || 0,
+          candles: window.__candles || 0,
+          garlands: window.__garlands || 0,
+          stoneLanterns: window.__stoneLanterns || 0,
+          fireflies: window.__fireflies || 0,
+          grudge: window.__grudge || 0,
+          stars: window.__stars || 0,
+        },
       };
     },
     combatFx: () => {
@@ -13422,16 +14419,18 @@ async function boot() {
     poseCheck: () => {
       if (heroAnim.mixer) heroAnim.mixer.update(0);
       applyHeroPoseFix();
-      composer.render();
+      renderFrame(true);
       return heroFingerBones.length;
     },
+    firstFrame: () => ({
+      readyMs: Math.round(readyMs),
+      firstFrameMs: Math.round(firstFrameMs || 0),
+      sinceBootMs: Math.round(performance.now() - BOOT_T0),
+      dclMs: Math.round(performance.timing ? performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart : 0),
+      marks: { ...bootMarks },
+    }),
   };
 
-  if (bhLoader) {
-    bhLoader.complete('first-frame');
-    bhLoader.finish();
-  }
-  setTimeout(() => veil.classList.add('gone'), 200);
   setTimeout(() => {
     entered = true;
     titleCard.classList.add('show');
@@ -13447,8 +14446,16 @@ async function boot() {
   if (EMBED) {
     const homeBtn = $('#btn-home');
     if (homeBtn) homeBtn.style.display = 'none';
+    const yjBtn = $('#btn-yunjian');
+    if (yjBtn) yjBtn.style.display = 'none';
     const wBtn = document.querySelector('#btn-weather');
     if (wBtn) wBtn.style.display = 'none';
+  }
+
+  /* R-22 v2 B5/B6：?from=yunjian → 自大世界后山锚点落风而来 */
+  if (FROM_QUERY === 'yunjian') {
+    document.body.classList.add('from-yunjian');
+    setTimeout(() => { try { toast('自灵墟山御剑而来 · 三界门在望'); } catch {} }, 900);
   }
 
   /* 从主游戏的某张门径卡直接进来：落到那扇门前并推开它。 */
