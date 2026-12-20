@@ -1,6 +1,7 @@
 # L-02 · 授权台账收口（包内素材逐项核对 + 上架前必补清单）
 
 > 2026-12-18 · L 轨（L-01/L-02 授权台账）· 基线 `lingxu/integration @ 8f0f71f` · 分支 `deliver/L-02`
+> **W8-D3 更新（2026-12-19）**：基线 `origin/main @ 5908541` · 分支 `deliver/W8-D3`。合并后 `public/assets/**` 实际为 1654 个文件，而原台账仅 651 条；本轮补齐 992 条逐文件登记（元数据继承 `L-02-publish-tree-ledger.json`，未知项按源文档标 `BLOCKED`、不编造许可），并删除 11 个遗留禁音频（8 首剪映遗留 BGM + tiyuan-01 + 2 段 TTS 整段旁白，记入 `record_only` / `REMOVED`）。现包内 **1643 文件 / 677,698,342 B**，`verify-rights-ledger` **1643/1643 · 100.00% · 0 missing · 0 extra · pass=true**；`clearance=CLEAR 939 / BLOCKED 704`（音频 31 文件全部 CLEAR；704 条 BLOCKED 为旧 AI/平台/3D/Fab 素材，清单与补法见 `docs/handoff/REPORT_W8-D3.md`）。`THIRD_PARTY_LICENSES.txt` 已复核增补 CC0/Fab/AI/aholo/Electron 段并同步 sha256 到 JSON。下文历史数字（651 条等）保留作过程凭证。
 > **W7-B2 增补（2026-12-19）**：新增 `public/assets/cg/**` 60 个文件（30 张高光事件插画 × JPG/WebP，共 9,466,258 B），逐项已计入 JSON（190 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，60 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B2.md` 与 JSON `w7_b2` 段。
 > **W7-B3 增补（2026-12-19）**：新增 `public/assets/npc/w7/**` 16 个文件（12 人 + 阿蘅 4 表情，透明底 PNG8，共 2,677,888 B，单张最大 192,196 B ≤200KB）；逐项已计入 JSON（146 条）；因平台生图模型/条款未归档、raw 右下角「AI生成」标识按卡面裁除，16 条按 B1 同口径暂标 `clearance=BLOCKED`，待 lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B3.md` 与 JSON `w7_b3` 段。
 > **W7-C1 更新（2026-12-18）**：新增项目原创程序化主题曲 `public/assets/voice/bgm/theme-title-01.ogg`（1,010,858 B，72.0 s，Vorbis q5，`clearance=CLEAR`，无第三方采样/曲库/AI 音乐素材）；包内素材 **131 文件 / 37,250,257 B**，`verify-rights-ledger` 一致率 100%。工具与条款、实测与许可说明见 §16、`docs/review/w7/C1/LICENSE.md`、`docs/handoff/REPORT_W7-C1.md`。
@@ -9,7 +10,7 @@
 > **W7-B4 更新（2026-12-19）**：新增 `public/assets/icons/w7/**` 404 个文件（40 枚项目原创程序化矢量图标 × 深色/高对比双主题 × SVG + 16/32/48/64 PNG，另含 sprite/合图，共 581,772 B，`clearance=CLEAR`）。合流时补齐 L-02 逐项登记，使 `public/assets/**` 台账 651 条、`verify-rights-ledger` 100% 一致；详见 `docs/handoff/REPORT_W7-B4.md` 与 JSON `w7_b4` 段。
 > **W6-15 复核更新（2026-12-18）**：基线 `origin/main @ df151f0`（代码 `d73fd8c`）· 分支 `deliver/W6-15`。新增发布树逐文件台账 [L-02-publish-tree-ledger.json](./L-02-publish-tree-ledger.json)（发布树 `efbdd46` 全部 751 文件，100% 有状态）；3 个原 BLOCKED 的处置、P0 遗留 BGM 风险与残余项见本文件 §11–§15 与 `docs/handoff/REPORT_W6-15.md`。
 > **W7-B1 增补（2026-12-18）**：新增 `public/assets/art/w7/**` 12 个文件（6 张主视觉 × JPG/WebP，共 3,263,982 B），逐项已计入 JSON（142 条）；因平台生图模型/条款未归档、raw 带「AI生成」标识按卡面裁除，12 条暂标 `clearance=BLOCKED`，待 W7-G5/lead 补条款与 Steam AI 披露回执。详见 `docs/handoff/REPORT_W7-B1.md` 与 JSON `w7_b1` 段。
-> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 651 条，含路径/字节/sha256/全部授权字段；每条新增 `clearance` 字段）
+> 机器可读台账：[L-02-rights-ledger.json](./L-02-rights-ledger.json)（逐文件 **1643 条**（W8-D3 起），含路径/字节/sha256/全部授权字段；每条含 `clearance` 字段）
 > 自动校验脚本：`node scripts/verify-rights-ledger.mjs [--publish-tree <发布树目录>] [--strict]`（输出 JSON；W6-15 结果 `docs/handoff/artifacts/W6-15/verify-rights-ledger.json`）
 > 口径：**只写仓库/发布树里能核对的事实**；不做法律结论；未确认项标 `BLOCKED`，不编造授权；状态统一 `CLEAR` / `BLOCKED+处置` / `REMOVED`。
 
