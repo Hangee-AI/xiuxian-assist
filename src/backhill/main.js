@@ -2676,14 +2676,15 @@ function addDissolve(m, fx) {
 function loadHero() {
   bhStart('hero');
   return new Promise((res) => {
-    loader.load(
-      /* 用 lingxu-alt / index.html 里那个玄衣红绦的 hero-ink：
-       * 同一套 54 节点 Mixamo 骨架，35 万面，比例和握剑手型都比后山旧版好。
-       * 自带待机/行走两段动画，UAL 的剑术/步态片段按骨骼名重定向后同样能用。 */
-      /* 黑面具角色（减面版）：同一套 Mixamo 54+ 节点骨架，
-       * 自带待机/行走，长袍下摆另有 Skirt 三层骨可供程序化摆动。 */
-      new URL(ASSET + 'models/heromask-lite.glb', document.baseURI).href,
-      (gltf) => {
+    const onHeroErr = (err) => {
+      errBox.textContent += 'HERO ' + String(err?.message || err) + '\n';
+      bhDone('hero', true);
+      res(null);
+    };
+    /* R-22 v2 · B2/B3 主角新模：public/assets/backhill/char/protagonist.glb
+     * （同一套 Mixamo 22 主干骨 / 同一 rest pose，重定向 ualanim 与 hero-anim 均可直接绑定）。
+     * 若新模加载失败，回退到旧 heromask-lite.glb（旧文件保留，不删）。 */
+    const onHeroGltf = (gltf) => {
         const model = gltf.scene;
         heroGltf = gltf;
         const box = new THREE.Box3().setFromObject(model);
@@ -2821,12 +2822,18 @@ function loadHero() {
         attachSwordToHand();
         bhDone('hero', false);
         res(gltf);
-      },
+    };
+    loader.load(
+      new URL(ASSET + 'backhill/char/protagonist.glb', document.baseURI).href,
+      onHeroGltf,
       undefined,
-      (err) => {
-        errBox.textContent += 'HERO ' + String(err?.message || err) + '\n';
-        bhDone('hero', true);
-        res(null);
+      () => {
+        loader.load(
+          new URL(ASSET + 'models/heromask-lite.glb', document.baseURI).href,
+          onHeroGltf,
+          undefined,
+          onHeroErr
+        );
       }
     );
   });
@@ -5950,9 +5957,11 @@ const ACTORS = {
   bone: { path: 'beast-bone.glb', h: 2.16 },
   boss: { path: 'abyss/boss.glb', h: 2.48 },
   spider: { path: 'abyss/spider.glb', h: 1.5 },
-  herov1: { path: 'hero-v1.glb', h: 1.86 },
-  heroPrev: { path: 'hero.prev.glb', h: 1.84 },
-  heroChar1: { path: 'hero-char1.glb', h: 1.84 },
+  /* R-22 v2 · B2/B3 后山五角色新模（同骨架，带 idle/look/salute/guide 等片段） */
+  towerKeeper: { path: 'backhill/char/tower-keeper.glb', h: 2.16 },
+  oldShadow: { path: 'backhill/char/gatekeeper.glb', h: 2.14 },
+  lanternMaiden: { path: 'backhill/char/lantern-maiden.glb', h: 1.38 },
+  emberKeeper: { path: 'backhill/char/ember-keeper.glb', h: 2.56 },
 };
 const actorCache = new Map();
 const actorLoading = new Map();
@@ -6036,17 +6045,57 @@ function cloneActor(key, opts = {}) {
     });
     o.material = Array.isArray(o.material) ? out : out[0];
   });
-  /* 人形素材自带一段待机；给克隆体单独建 mixer，站位时不是木头人。 */
+  /* 人形素材自带待机；给克隆体单独建 mixer，站位时不是木头人。 */
   const anims = rec.anims || [];
   const mixer = new THREE.AnimationMixer(root);
+  const actions = {};
+  for (const c of anims) {
+    if (!c || !c.name) continue;
+    actions[c.name] = mixer.clipAction(c);
+  }
+  const idleClip = anims.find((c) => c && c.name === 'idle') || anims[0];
   let idle = null;
-  if (anims[0]) {
-    idle = mixer.clipAction(anims[0]);
+  if (idleClip) {
+    idle = mixer.clipAction(idleClip);
     idle.setLoop(THREE.LoopRepeat, Infinity);
     idle.play();
-    idle.time = Math.random() * Math.max(0.01, anims[0].duration || 1);
+    idle.time = Math.random() * Math.max(0.01, idleClip.duration || 1);
+    if (idleClip.name) actions[idleClip.name] = idle;
   }
-  return { root, height: rec.height, mixer, idle };
+  return { root, height: rec.height, mixer, idle, actions, actionName: idleClip && idleClip.name || 'idle', currentAction: idle, actionT: 0 };
+}
+
+/* R-22 v2 · B3：按 clip 名切换人物动作（idle / look / salute / guide / Sword_*）。 */
+function figPlay(fig, name, { once = false, fade = 0.22 } = {}) {
+  if (!fig || !fig.actions) return false;
+  const act = fig.actions[name];
+  if (!act) return false;
+  if (fig.actionName === name && fig.currentAction === act) return true;
+  const prev = fig.currentAction;
+  act.reset();
+  act.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
+  act.clampWhenFinished = once;
+  act.enabled = true;
+  act.setEffectiveTimeScale(1);
+  act.setEffectiveWeight(1);
+  act.play();
+  if (prev && prev !== act) prev.crossFadeTo(act, fade, false);
+  fig.currentAction = act;
+  fig.actionName = name;
+  fig.actionT = 0;
+  return true;
+}
+
+function npcSalute(n) {
+  if (!n || !n.fig) return false;
+  if (figPlay(n.fig, 'salute', { once: true, fade: 0.16 })) {
+    n.actionName = 'salute';
+    n.actionT = 0;
+    n.saluteDur = 1.9;
+    n.actionHold = 1.9;
+    return true;
+  }
+  return false;
 }
 
 /* 画一张带描边的字，用作人物头顶名牌。 */
@@ -6204,8 +6253,10 @@ const NPC_DEFS = [
     id: 'abyss',
     name: '无 相',
     title: '心渊 · 守塔人',
-    actor: 'herov1',
-    tint: 0xdfe8f4,
+    actor: 'towerKeeper',
+    tint: 0xffffff,
+    noProp: true,
+    noBlade: true,
     pos: [5.8, -8.6],
     yaw: -0.2,
     kind: 'abyss',
@@ -6224,8 +6275,10 @@ const NPC_DEFS = [
     id: 'grove',
     name: '柳无咎',
     title: '雾林 · 引灯人',
-    actor: 'heroPrev',
-    tint: 0xf2e6d4,
+    actor: 'lanternMaiden',
+    tint: 0xffffff,
+    noProp: true,
+    noBlade: true,
     pos: [-9.6, -6.4],
     yaw: 0.65,
     kind: 'grove',
@@ -6244,8 +6297,10 @@ const NPC_DEFS = [
     id: 'court',
     name: '照 微',
     title: '烬灯 · 守灯人',
-    actor: 'heroChar1',
-    tint: 0xdcefe9,
+    actor: 'emberKeeper',
+    tint: 0xffffff,
+    noProp: true,
+    noBlade: true,
     pos: [9.8, -7.2],
     yaw: -0.8,
     kind: 'court',
@@ -6351,12 +6406,12 @@ function spawnNpcs() {
     const blade = makeSpiritBlade(kind.spirit, 1.22);
     blade.position.set(0.62, 0.8, -0.34);
     blade.rotation.z = -0.52;
-    holder.add(blade);
+    if (!def.noBlade) holder.add(blade);
 
-    holder.add(makeNpcProp(def.kind));
+    if (!def.noProp) holder.add(makeNpcProp(def.kind));
 
     const label = makeTextSprite(def.name, def.title, '#e6c98d');
-    label.position.set(0, Math.max(2.16, fig.height + 0.28), 0);
+    label.position.set(0, Math.max(def.noProp ? 1.7 : 2.16, fig.height + (def.noProp ? 0.2 : 0.28)), 0);
     holder.add(label);
     colliders.push({ x: def.pos[0], z: def.pos[1], r: 0.55 });
 
@@ -6378,11 +6433,107 @@ function spawnNpcs() {
       label,
       dist: 1e9,
       talked: talked.includes(def.id),
+      actionName: 'idle',
+      actionT: 0,
+      saluteDur: 0,
+      actionHold: 0,
     });
   });
   window.__npcs = npcs;
   trial.empowered = npcs.length === NPC_DEFS.length && npcs.every((n) => n.talked);
   updateStatus();
+}
+
+/* ---- R-22 v2 · B3 三界门守门「旧影」：独立站位 + idle/look/salute/guide 动作 ---- */
+let gateShadow = null;
+
+function spawnGateShadow() {
+  const fig = cloneActor('oldShadow', { tint: 0xffffff, castShadow: true });
+  if (!fig) return;
+  const holder = new THREE.Group();
+  const gx = -4.0, gz = 20.8;
+  holder.position.set(gx, 0, gz);
+  holder.rotation.y = 0.35;
+  scene.add(holder);
+  holder.add(fig.root);
+  fig.root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) addRim(m, npcRimFx, 'lx-rim-foe');
+  });
+  const groundShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 1.5),
+    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.34, color: 0x000000 })
+  );
+  groundShadow.rotation.x = -Math.PI / 2;
+  groundShadow.position.y = 0.055;
+  groundShadow.userData.contact = true;
+  holder.add(groundShadow);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.72, 0.9, 40),
+    new THREE.MeshBasicMaterial({
+      map: sigilTexture('门'), color: 0xbcd8d6, transparent: true, opacity: 0.32,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.045;
+  holder.add(ring);
+  const label = makeTextSprite('旧 影', '三界门 · 守门残影', '#cfd9d7');
+  label.position.set(0, Math.max(1.95, fig.height + 0.24), 0);
+  holder.add(label);
+  colliders.push({ x: gx, z: gz, r: 0.5 });
+  gateShadow = {
+    fig, holder, baseY: fig.root.position.y, phase: 0.6, dist: 1e9,
+    actionName: 'idle', actionT: 0, saluteCd: 0, actionDur: 0, actionHold: 0, label, ring,
+    x: gx, z: gz,
+  };
+  if (fig.actions && fig.actions.idle) {
+    fig.actionName = 'idle';
+    fig.currentAction = fig.actions.idle;
+  }
+  window.__gateShadow = gateShadow;
+}
+
+function playGateAction(name, once = false, dur = 1.9) {
+  if (!gateShadow) return false;
+  const ok = figPlay(gateShadow.fig, name, { once, fade: 0.2 });
+  if (ok) {
+    gateShadow.actionName = name;
+    gateShadow.actionT = 0;
+    gateShadow.actionDur = dur;
+    gateShadow.actionHold = dur;
+  }
+  return ok;
+}
+
+function updateGateShadow(t, dt) {
+  const gs = gateShadow;
+  if (!gs) return;
+  const d = Math.hypot(player.position.x - gs.holder.position.x, player.position.z - gs.holder.position.z);
+  gs.dist = d;
+  if (gs.fig && gs.fig.mixer) gs.fig.mixer.update(dt);
+  /* 漂浮而非重步：身体随呼吸上下轻浮，贴地影仍留在地面。 */
+  gs.holder.position.y = Math.sin(t * 0.72 + gs.phase) * 0.028;
+  const faceYaw = Math.atan2(player.position.x - gs.holder.position.x, player.position.z - gs.holder.position.z);
+  const close = d < 6.2;
+  let dy = (close ? faceYaw : 0.35) - gs.holder.rotation.y;
+  dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+  gs.holder.rotation.y += dy * (1 - Math.exp(-(close ? 2.2 : 0.8) * dt));
+  gs.actionT += dt;
+  gs.saluteCd = Math.max(0, gs.saluteCd - dt);
+  gs.actionHold = Math.max(0, (gs.actionHold || 0) - dt);
+  gs.ring.material.opacity = 0.24 + Math.sin(t * 1.3 + gs.phase) * 0.08;
+  if (gs.actionName !== 'idle' && gs.actionName !== 'look') {
+    if (gs.actionT < Math.max(gs.actionHold || 0, gs.actionDur || 1.9)) return;
+  }
+  if (d < 2.7 && gs.saluteCd <= 0 && gs.actionName !== 'salute') {
+    playGateAction('salute', true, 2.0);
+    gs.saluteCd = 9;
+    return;
+  }
+  const want = d < 6.2 ? 'look' : 'idle';
+  if (want !== gs.actionName) playGateAction(want, false);
 }
 
 function updateNpcs(t, dt) {
@@ -6392,6 +6543,18 @@ function updateNpcs(t, dt) {
     const d = Math.hypot(player.position.x - n.holder.position.x, player.position.z - n.holder.position.z);
     n.dist = d;
     if (n.fig && n.fig.mixer) n.fig.mixer.update(dt);
+    /* R-22 v2 · B3：NPC 动作状态机（idle / look 注目 / salute 行礼 / guide 引路） */
+    n.actionT = (n.actionT || 0) + dt;
+    n.actionHold = Math.max(0, (n.actionHold || 0) - dt);
+    if (n.fig && n.fig.actions) {
+      const custom = n.actionName !== 'idle' && n.actionName !== 'look';
+      const holding = custom && (n.actionHold > 0 || (n.actionName === 'salute' && n.actionT < (n.saluteDur || 1.9)));
+      const want = holding ? n.actionName : d < 6.5 ? 'look' : 'idle';
+      if (want !== n.actionName) {
+        const ok = figPlay(n.fig, want, { fade: want === 'salute' ? 0.16 : 0.28 });
+        if (ok) { n.actionName = want; n.actionT = 0; }
+      }
+    }
     if (n.body) {
       /* 已经有人物自带的待机呼吸，这里只留一丝重心浮动。 */
       n.body.position.y = n.baseY + Math.sin(t * 1.05 + n.phase) * 0.008;
@@ -6414,8 +6577,9 @@ function updateNpcs(t, dt) {
       rel = Math.atan2(Math.sin(rel), Math.cos(rel));
       const want = clamp(rel, -0.8, 0.8);
       n.headYaw += (want - n.headYaw) * (1 - Math.exp(-5.2 * dt));
-      if (n.neckBone) n.neckBone.rotation.y += n.headYaw * 0.55;
-      if (n.headBone) n.headBone.rotation.y += n.headYaw * 0.45;
+      const hs = n.actionName === 'look' ? 0.22 : 1;
+      if (n.neckBone) n.neckBone.rotation.y += n.headYaw * 0.55 * hs;
+      if (n.headBone) n.headBone.rotation.y += n.headYaw * 0.45 * hs;
     }
     n.label.material.opacity = clamp(1.25 - d / 12, 0.42, 0.96);
     n.ring.material.opacity = 0.24 + Math.sin(t * 1.5 + n.phase) * 0.07;
@@ -6443,6 +6607,7 @@ function npcLines(n) {
 
 function openDialogue(n) {
   if (!n || dialogueOpen || trial.active) return;
+  npcSalute(n);
   sfx('page');
   dialogueOpen = true;
   dlgNpc = n;
@@ -12449,6 +12614,7 @@ function tick(now) {
   });
 
   updateNpcs(t, dt);
+  updateGateShadow(t, dt);
   updateScars(t);
   updateTrial(dt, t);
   updateLabels(t);
@@ -12494,9 +12660,10 @@ async function boot() {
     loadActorModel('bone'),
     loadActorModel('boss'),
     loadActorModel('spider'),
-    loadActorModel('herov1'),
-    loadActorModel('heroPrev'),
-    loadActorModel('heroChar1'),
+    loadActorModel('towerKeeper'),
+    loadActorModel('oldShadow'),
+    loadActorModel('lanternMaiden'),
+    loadActorModel('emberKeeper'),
   ]);
 
   if (bhLoader) bhLoader.start('build:ground');
@@ -12531,6 +12698,7 @@ async function boot() {
   buildGroundAO();
   buildScars();
   spawnNpcs();
+  spawnGateShadow();
   initBladeTrail();
 
   /* 气象层：雨幕、水洼、灯光/材质名录都在场景建完之后收集。 */
@@ -12603,12 +12771,70 @@ async function boot() {
         yaw: +n.holder.rotation.y.toFixed(2),
         head: +(n.headYaw || 0).toFixed(2),
       })),
+    /* 调试/截图：headless 里 rAF 不稳，手动推试剑坪战斗逻辑。 */
+    trialTick: (dt = 1 / 30, steps = 30) => {
+      for (let i = 0; i < steps; i++) updateTrial(dt, performance.now() / 1000 + i * dt);
+      composer.render();
+      return JSON.stringify({
+        active: trial.active, hp: Math.round(trial.hp), hpMax: trial.hpMax,
+        hitsTaken: trial.hitsTaken, kills: trial.kills,
+        pose: trial.pose ? { kind: trial.pose.kind, t: +trial.pose.t.toFixed(2), dur: trial.pose.dur } : null,
+        enemies: trial.enemies.filter((e) => e.alive).length,
+      });
+    },
     /* 调试/截图：headless 里 rAF 不稳，手动推几步转头逻辑。 */
     npcTick: (dt = 1 / 30, steps = 30) => {
-      for (let i = 0; i < steps; i++) updateNpcs(performance.now() / 1000 + i * dt, dt);
+      for (let i = 0; i < steps; i++) {
+        const tt = performance.now() / 1000 + i * dt;
+        updateNpcs(tt, dt);
+        updateGateShadow(tt, dt);
+      }
       composer.render();
-      return JSON.stringify(npcs.map((n) => ({ id: n.id, head: +n.headYaw.toFixed(2) })));
+      return JSON.stringify(npcs.map((n) => ({ id: n.id, action: n.actionName, head: +n.headYaw.toFixed(2) })));
     },
+    /* R-22 v2 · B3：五角色新模 / 动作核对 + 动作触发 */
+    characters: () => {
+      const heroActs = Object.keys(heroAnim.sword || {});
+      const glbClips = (heroGltf && heroGltf.animations || []).map((c) => c.name);
+      const bones = [];
+      if (heroModel) heroModel.traverse((o) => { if (o.isBone) bones.push(o.name.replace(/^mixamorig:?/i, '')); });
+      return {
+        hero: {
+          model: heroModel ? (heroModel.userData && heroModel.userData.src || 'backhill/char/protagonist.glb') : null,
+          bones: bones.length,
+          boneNames: bones.slice(0, 22),
+          glbClips,
+          actionKeys: heroActs,
+          animSrc: heroAnim.src || null,
+        },
+        npcs: npcs.map((n) => ({
+          id: n.id, actor: n.actor, height: n.fig ? n.fig.height : null,
+          clips: n.fig ? Object.keys(n.fig.actions || {}) : [],
+          action: n.fig ? n.fig.actionName : null,
+          bones: (() => { let c = 0; if (n.fig) n.fig.root.traverse((o) => { if (o.isBone) c++; }); return c; })(),
+        })),
+        gateShadow: gateShadow ? {
+          actor: 'oldShadow', height: gateShadow.fig ? gateShadow.fig.height : null,
+          clips: Object.keys(gateShadow.fig.actions || {}),
+          action: gateShadow.actionName,
+          x: gateShadow.x, z: gateShadow.z,
+          bones: (() => { let c = 0; gateShadow.fig.root.traverse((o) => { if (o.isBone) c++; }); return c; })(),
+        } : null,
+      };
+    },
+    playNpcAction: (i = 0, name = 'salute', dur = 1.9) => {
+      const n = npcs[i];
+      if (!n || !n.fig) return false;
+      const once = name === 'salute';
+      const ok = figPlay(n.fig, name, { once, fade: 0.18 });
+      if (ok) { n.actionName = name; n.actionT = 0; n.saluteDur = dur; n.actionHold = dur; }
+      return ok;
+    },
+    playGateAction: (name = 'salute', dur = 1.9) => playGateAction(name, name === 'salute', dur),
+    gateState: () => gateShadow ? {
+      action: gateShadow.actionName, dist: +gateShadow.dist.toFixed(2),
+      x: gateShadow.x, z: gateShadow.z,
+    } : null,
     talk: (i = 0) => openDialogue(npcs[i] || nearNpc),
     dialog: () => ({
       open: dialogueOpen,

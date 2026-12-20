@@ -1,0 +1,9 @@
+{
+  "baseline": "main 0484be026326c7b404e10212865b026d8585c7db",
+  "hero_js_changed_after_normalizing_hero_url": false,
+  "only_hero_url_changed": true,
+  "diff_hunks": [
+    "@@ -2,7 +2,8 @@ import * as THREE from 'three';"
+  ],
+  "diff": "diff --git a/src/abyss/hero.js b/src/abyss/hero.js\nindex f264192..45cb240 100644\n--- a/src/abyss/hero.js\n+++ b/src/abyss/hero.js\n@@ -2,7 +2,8 @@ import * as THREE from 'three';\n import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';\n import { ARENA_R } from './world.js';\n \n-const HERO_URL = new URL('./assets/hero.glb', location.href).href;\n+// R-22 v2 · B2/B3：主角换用后山新模（同一套 Mixamo 22 主干骨 + rest pose），旧 assets/hero.glb 保留备份\n+const HERO_URL = new URL('./assets/backhill/char/protagonist.glb', location.href).href;\n // Quaternius UAL（CC0）重定向到 Mixamo 骨架后烘出的局部旋转轨道。\n // 只有 22 根主干骨，手指保留原骨架姿势。\n const ANIM_URL = new URL('./assets/anim/ualanim.json', location.href).href;\n"
+}

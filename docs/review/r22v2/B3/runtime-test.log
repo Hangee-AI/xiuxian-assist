@@ -1,0 +1,60 @@
+PASS backhill 加载完成
+PASS backhill 主角新模 · backhill/char/protagonist.glb
+PASS backhill 主角 22 主干骨 · 22
+PASS backhill 主角 clips 齐备 · []
+PASS backhill hero-anim 四段步态绑定 · ['idle', 'A', 'B', 'C', 'attack', 'heavy', 'combo', 'rm', 'dash', 'roll']
+PASS NPC abyss 模型 towerKeeper clips>=4 · ['idle', 'look', 'salute', 'guide', 'Sword_Regular_A', 'Sword_Regular_B', 'Sword_Regular_C'] bones=22 h=2.16
+PASS NPC grove 模型 lanternMaiden clips>=4 · ['idle', 'look', 'salute', 'guide'] bones=22 h=1.38
+PASS NPC court 模型 emberKeeper clips>=4 · ['idle', 'look', 'salute', 'guide', 'Sword_Regular_A'] bones=22 h=2.56
+PASS 旧影新模 clips>=4 · {'actor': 'oldShadow', 'height': 2.14, 'clips': ['idle', 'look', 'salute', 'guide', 'Sword_Regular_A', 'Sword_Regular_B'], 'action': 'look', 'x': -4, 'z': 20.8, 'bones': 22}
+PASS backhill 主角能走动 · moved=1.24m from {'x': -1.1, 'z': 23.6} to {'x': -2.155864531798771, 'z': 22.945368253591774}
+PASS backhill 主角能疾行 · run moved=1.28m
+PASS NPC abyss 走近→look · look
+PASS NPC abyss 行礼 salute · salute
+PASS NPC abyss 行礼后回落 · look
+PASS NPC abyss 引路 guide · guide
+PASS NPC abyss 远离→idle · idle
+PASS NPC grove 走近→look · look
+PASS NPC grove 行礼 salute · salute
+PASS NPC grove 行礼后回落 · look
+PASS NPC grove 引路 guide · guide
+PASS NPC grove 远离→idle · idle
+PASS NPC court 走近→look · look
+PASS NPC court 行礼 salute · salute
+PASS NPC court 行礼后回落 · look
+PASS NPC court 引路 guide · guide
+PASS NPC court 远离→idle · idle
+PASS 旧影 近身→look/salute · {'action': 'salute', 'dist': 1.17, 'x': -4, 'z': 20.8}
+PASS 旧影 行礼 · {'action': 'salute', 'dist': 1.17, 'x': -4, 'z': 20.8}
+PASS 旧影 引路 · {'action': 'guide', 'dist': 1.17, 'x': -4, 'z': 20.8}
+PASS 旧影 复用 Sword_Regular_B · {'action': 'Sword_Regular_B', 'dist': 1.17, 'x': -4, 'z': 20.8}
+PASS backhill 试剑坪可开战 · {'active': True, 'enemies': 2, 'pactOpen': True}
+PASS backhill 出招有 pose/命中窗口 · [(0, 'J', 0.17), (2, 'J', 0.17), (3, 'J', 0.33)]
+PASS backhill 连段能接上（J 三段 buffered） · [(0, 'J', 0.17), (2, 'J', 0.17), (3, 'J', 0.33)]
+PASS backhill 出招命中敌人（掉血） · hp 170->140
+PASS backhill 闪避触发 · {'kind': 'D', 't': 0.1, 'dur': 0.34}
+PASS backhill 受击有反馈（掉血/受击计数） · {'active': True, 'hp': 83, 'hpMax': 94, 'hitsTaken': 1, 'kills': 0, 'pose': None, 'enemies': 2}
+PASS abyss 加载到菜单 · menu
+PASS abyss 主角新模加载
+PASS abyss 新模替换成功（非 fallback） · {'meshes': 15, 'tris': 11160, 'mats': ['M_cloth_ink', 'M_cloth_teal', 'M_bandage', 'M_sash_red', 'M_leather_dark', 'M_metal_bronze', 'M_skin_pale', 'M_eye_dark', 'M_hair_ink', 'M_iron_dark', ''], 'bones': 22, 'clips': 48, 'armLen': 0.22, 'foreLen': 0.236, 'scale': 0.962, 'state': 'playing'}
+PASS abyss 22 骨与手腕 IK 骨找到 · {'meshes': 15, 'tris': 11160, 'mats': ['M_cloth_ink', 'M_cloth_teal', 'M_bandage', 'M_sash_red', 'M_leather_dark', 'M_metal_bronze', 'M_skin_pale', 'M_eye_dark', 'M_hair_ink', 'M_iron_dark', ''], 'bones': 22, 'clips': 48, 'armLen': 0.22, 'foreLen': 0.236, 'scale': 0.962, 'state': 'playing'}
+PASS abyss 主角能走动 · moved=5.38m
+PASS abyss 轻连段 1 参数不变 · {'type': 'light1', 'dur': 0.43, 'hitAt': 0.2, 'dmg': 16, 'range': 3, 'arc': 2, 'kb': 2.4, 'lunge': 1.6, 'clip': 'Sword_Regular_A', 'clipFrom': 0, 'clipTo': 0.43, 'clipSpeed': 1, 'skill': None, 't': 0.04}
+PASS abyss 轻连段 2 参数不变 · {'type': 'light2', 'dur': 0.53, 'hitAt': 0.28, 'dmg': 18, 'range': 3.05, 'arc': 2.1, 'kb': 2.6, 'lunge': 1.7, 'clip': 'Sword_Regular_B', 'clipFrom': 0, 'clipTo': 0.53, 'clipSpeed': 1, 'skill': None, 't': 0.04}
+PASS abyss 轻连段 3 参数不变 · {'type': 'light3', 'dur': 0.77, 'hitAt': 0.5, 'dmg': 32, 'range': 3.35, 'arc': 2.5, 'kb': 6.2, 'lunge': 2.4, 'clip': 'Sword_Regular_C', 'clipFrom': 0, 'clipTo': 1.17, 'clipSpeed': 1.5, 'skill': None, 't': 0.02}
+PASS abyss 连段能接上（comboStep 推进到 3 段） · ['light1', 'light2', 'light3', 'light3_mid']
+PASS abyss 手腕双骨 IK 目标与骨长就绪 · {'hand': True, 'blade': True, 'arm': 0.22, 'fore': 0.236}
+PASS abyss 动捕片段 clip 被驱动 · ['Sword_Regular_A', 'Sword_Regular_B', 'Sword_Regular_C']
+PASS abyss 重击参数不变 · {'type': 'heavy', 'dur': 1.02, 'hitAt': 0.51, 'dmg': 52, 'range': 3.9, 'arc': 2.7, 'kb': 8.5, 'lunge': 1.2, 'clip': 'Sword_Heavy_Combo', 'clipFrom': 2.05, 'clipTo': 3.78, 'clipSpeed': 1.2, 'skill': None, 't': 0.04}
+PASS abyss CAST_Q 参数不变 · {'type': 'cast', 'dur': 0.38, 'hitAt': 0.15, 'dmg': None, 'range': None, 'arc': None, 'kb': None, 'lunge': 0, 'clip': 'Spell_Simple_Shoot', 'clipFrom': 0, 'clipTo': 0.5, 'clipSpeed': 1.32, 'skill': 'q', 't': 0.12}
+PASS abyss CAST_E 参数不变 · {'type': 'cast', 'dur': 0.72, 'hitAt': 0.28, 'dmg': None, 'range': None, 'arc': None, 'kb': None, 'lunge': 0, 'clip': 'Sword_Regular_C', 'clipFrom': 0.35, 'clipTo': 0.95, 'clipSpeed': 0.83, 'skill': 'e', 't': 0.04}
+PASS abyss CAST_R 参数不变 · {'type': 'cast', 'dur': 1.05, 'hitAt': 0.38, 'dmg': None, 'range': None, 'arc': None, 'kb': None, 'lunge': 0, 'clip': 'Sword_Heavy_Combo', 'clipFrom': 2.05, 'clipTo': 3.78, 'clipSpeed': 1.72, 'skill': 'r', 't': 0.08}
+PASS abyss 闪避触发（Roll 片段 + clip 参数） · {'type': 'dodge', 'dur': 0.4, 'hitAt': 99, 'dmg': None, 'range': None, 'arc': None, 'kb': None, 'lunge': None, 'clip': 'Roll', 'clipFrom': 0.08, 'clipTo': 0.85, 'clipSpeed': 1.7, 'skill': None, 't': 0.11}
+PASS abyss 受击有反馈（掉血 + 受击片段） · {'hp': 100, 'clip': 'Hit_Head', 'clipW': 0.71}
+PASS abyss 手腕双骨 IK 轨迹可在新骨架生效 · {'ik': True, 'w': 1, 'target': [-0.16, 1.14, 0.22], 'hand': [-0.22, 1.12, 1.57]}
+PASS abyss 出招命中敌人（hitAt 命中时刻） · {'enemies': [{'type': 'sword', 'elite': False, 'hp': 10, 'maxHp': 78, 'alive': True, 'x': 11.27, 'z': 11.63, 'boss': False, 'state': 'chase', 'zones': 0}, {'type': 'sword', 'elite': False, 'hp': 44, 'maxHp': 78, 'alive': True, 'x': 12.41, 'z': 11.68, 'boss': False, 'state': 'chase', 'zones': 0}], 'enemy': 'sword', 'hp': [10, 0]}
+BACKHILL pageerrors []
+ABYSS pageerrors []
+
+SUMMARY 55/55 passed
+EXIT:0

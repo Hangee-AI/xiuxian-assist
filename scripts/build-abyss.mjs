@@ -40,8 +40,8 @@ function copyDir(src, dst, skip = new Set()) {
   }
 }
 
-const heroSrc = path.join(root, 'public/assets/hero.glb');
-const heroDst = path.join(dist, 'assets/hero.glb');
+const heroSrc = path.join(root, 'public/assets/backhill/char/protagonist.glb');
+const heroDst = path.join(dist, 'assets/backhill/char/protagonist.glb');
 if (fs.existsSync(heroSrc)) {
   const need =
     !fs.existsSync(heroDst) ||
