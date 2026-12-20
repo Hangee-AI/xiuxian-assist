@@ -103,7 +103,7 @@
 
 **状态：待叠 H4only（未完成）**
 
-- 收尾查远端：`deliver/R21-H4only` **尚未推送 / 不存在**（见 [`ls-remote.txt`](../review/w8/INT2/ls-remote.txt) 与 [`scope-check.log`](../review/w8/INT2/scope-check.log)；远端当时只有 `deliver/R21-H1`～`deliver/R21-H5`）。
+- 收尾查远端（截至 2026-12-20T03:50:35Z）：`deliver/R21-H4only` **尚未推送 / 不存在**（见 [`ls-remote.txt`](../review/w8/INT2/ls-remote.txt)、[`scope-check.log`](../review/w8/INT2/scope-check.log)、[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)；远端当时只有 `deliver/R21-H1`～`deliver/R21-H5`）。
 - 因此**尚无法**对 `deliver/R21-H4only` 做逐字节重叠比对；本报告不声称「最终树 = W8 主体 + H1–H4」已完成。
 - 当前最终树中四类受保护文件的状态（SHA-1 与变更对照见 [`protected-files.txt`](../review/w8/INT2/protected-files.txt)）：
 
@@ -122,5 +122,7 @@
 ## 6. 推送回执
 
 - 推送目标：`origin deliver/W8-INT2`（新分支，非 force）
-- 待推送后回填 `git ls-remote` 证据与分支 tip SHA。
+- 已推送报告提交：`2cfa87a2f58a2fa360d150937d9c6431ec14f944`；`git ls-remote --heads origin refs/heads/deliver/W8-INT2` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）。
+- 未推送 `main`、未推送 `lingxu/integration`、未 force。
 - 推送前已清 `credential.helper`；仅用进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`、Password=token），脚本已删除；token 未落盘、未进 remote URL / commit message / 报告 / 日志。
+- 推送回执证据：[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)。
