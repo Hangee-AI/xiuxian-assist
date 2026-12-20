@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>灵墟 R-23 E1 · 本地汇总模板（1.1 / 1.2 判定表）</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 28px 20px 60px; background: #0a0e14; color: #e7dfd0; font: 15px/1.65 -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  main { max-width: 1020px; margin: 0 auto; }
+  h1 { font-size: 22px; letter-spacing: .06em; color: #f0d9a8; margin: 0 0 6px; }
+  h2 { font-size: 17px; color: #e8c98a; margin: 28px 0 10px; border-bottom: 1px solid rgba(232,201,138,.22); padding-bottom: 6px; }
+  .sub { color: rgba(231,223,208,.62); font-size: 13px; }
+  .box { margin: 16px 0; padding: 14px 16px; border: 1px solid rgba(232,201,138,.28); border-radius: 10px; background: rgba(255,255,255,.025); }
+  input[type=file] { color: #e7dfd0; max-width: 100%; }
+  .status { margin-top: 10px; font-size: 13.5px; color: #f0d9a8; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 13.5px; }
+  th, td { border: 1px solid rgba(232,201,138,.18); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: rgba(232,201,138,.10); color: #f0d9a8; font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .ok { color: #9fc3a8; } .bad { color: #e0907e; } .blocked { color: #e8c98a; }
+  .note { color: rgba(231,223,208,.6); font-size: 12.5px; }
+  ul.notes { margin: 8px 0; padding-left: 20px; }
+  @media print { body { background: #fff; color: #111; } th { background: #eee; color: #111; } .box { border-color: #999; } .sub, .note { color: #555; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>《灵墟》R-23 E1 · 5 人试玩汇总（1.1 / 1.2 判定表）</h1>
+  <p class="sub">完全本地运行：选择 <code>03-记录表.csv</code> 即可出表；不上传、不联网、不补数据、不猜。当前状态：<b>真人 0/5，待用户组织</b>。</p>
+  <div class="box">
+    <label>选择已填写的记录表 CSV：<input id="file" type="file" accept=".csv,text/csv" /></label>
+    <div id="status" class="status"></div>
+  </div>
+  <div id="out"></div>
+  <p class="note">口径对齐 DISPATCH_R23 §1 玩家面 / E1 卡：有效样本=5；未看过旧版≥3/5；正向≥4/5；愿意推荐/购买≥3/5；首卡中位≤20s；小样本只做方向判断，不外推。原始录屏/同意书只留主持人本机。</p>
+</main>
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+  var outEl = document.getElementById('out');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function f(r, k) { return String(r[k] == null ? '' : r[k]).trim(); }
+  function parseCsv(text) {
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    var rows = [], row = [], field = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\r') { if (text[i + 1] === '\n') i++; row.push(field); field = ''; rows.push(row); row = []; }
+      else if (c === '\n') { row.push(field); field = ''; rows.push(row); row = []; }
+      else field += c;
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  }
+  function median(arr) { if (!arr.length) return null; var a = arr.slice().sort(function (x, y) { return x - y; }); var m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+  function verdict(ok) { return ok ? '<span class="ok">满足</span>' : '<span class="bad">不满足</span>'; }
+  var CHECK_KEYS = ['开玩前_想点开','开玩前_像完成品','开玩前_能说出一句印象','开玩前_新旧二选一','开玩前_可读性','无帮助完成首局','想再来一局','换流派','说出两种流派','记得的瞬间_能说出','好玩1_10','像不像完整游戏'];
+  function renderBlocked(rows) {
+    statusEl.textContent = '状态：BLOCKED（0/5 待用户组织）——有效真人记录 0 份；不计算通过率、不编造结论。';
+    var h = '<h2>1.1 玩家面总判定</h2><table><thead><tr><th>判定项</th><th>通过线</th><th class="num">实测</th><th>结论</th></tr></thead><tbody>' +
+      '<tr><td>有效样本</td><td>5/5</td><td class="num">0/5</td><td>待用户组织</td></tr>' +
+      '<tr><td>未看过旧版</td><td>≥3/5</td><td class="num">—</td><td class="blocked">BLOCKED</td></tr>' +
+      '<tr><td>正向（好玩≥7 且像完整 且想再来）</td><td>≥4/5</td><td class="num">—</td><td class="blocked">BLOCKED</td></tr>' +
+      '<tr><td>愿意推荐/购买</td><td>≥3/5</td><td class="num">—</td><td class="blocked">BLOCKED</td></tr>' +
+      '<tr><th>1.1 总判定</th><th>以上全满足</th><th class="num">—</th><th class="blocked">BLOCKED（0/5 待用户组织）</th></tr>' +
+      '</tbody></table>';
+    h += '<h2>1.2 分项判定表</h2><table><thead><tr><th>#</th><th>分项</th><th>通过线</th><th class="num">实测</th><th>结论</th></tr></thead><tbody>';
+    var items = [
+      ['1','A1 想不想点开（很想/有点想）','≥4/5'],['2','A2 像不像完成品（像做完/有点像）','≥4/5'],
+      ['3','A3 能说出一句印象','≥4/5'],['4','A4 新旧二选一','≥3/5 未看过旧版'],
+      ['5','A5 可读性（一眼看清/勉强看清）','≥4/5'],['6','首卡 ≤20s','中位 ≤20s'],
+      ['7','B1 无帮助完成首局','≥4/5'],['8','B2 想再来一局（想，马上/想，过会儿）','≥4/5'],
+      ['9','B3 换流派（会/可能）','≥3/5'],['10','B4 能说出两种流派','≥4/5'],
+      ['11','B5 记得的瞬间','≥4/5'],['12','B6 好玩 1–10（均分）','均分 ≥7.0'],
+      ['13','B7 像不像完整游戏（像完整/基本像）','≥4/5'],['14','主动想再玩','仅记录']
+    ];
+    items.forEach(function (it) { h += '<tr><td>' + it[0] + '</td><td>' + it[1] + '</td><td>' + it[2] + '</td><td class="num">—</td><td>待回收</td></tr>'; });
+    h += '</tbody></table>';
+    outEl.innerHTML = h;
+  }
+  function render(rows) {
+    if (!rows.length) { renderBlocked(rows); return; }
+    var headers = rows[0].map(function (h) { return String(h).trim(); });
+    var records = rows.slice(1).map(function (r) { var o = {}; headers.forEach(function (h, i) { o[h] = r[i] == null ? '' : r[i]; }); return o; });
+    var pending = [], invalid = [], valid = [];
+    records.forEach(function (r) {
+      var sid = f(r, '编号') || '?';
+      var st = f(r, '状态');
+      var answered = CHECK_KEYS.some(function (k) { return f(r, k) !== ''; });
+      if (/无效/.test(st)) invalid.push(sid);
+      else if (!st || /待填|未填|BLOCKED/i.test(st) || !answered) pending.push(sid);
+      else valid.push([sid, r]);
+    });
+    statusEl.textContent = '总行数 ' + records.length + '；有效 ' + valid.length + '；无效 ' + invalid.length + '；待填/BLOCKED ' + pending.length + '。';
+    if (!valid.length) { renderBlocked(rows); return; }
+    var vals = valid.map(function (x) { return x[1]; });
+    function cnt(fn) { return vals.filter(fn).length; }
+    var n = vals.length;
+    var unseen = cnt(function (r) { return f(r, '是否看过旧版') === '否'; });
+    var seenOld = vals.filter(function (r) { return f(r, '是否看过旧版') === '是'; });
+    var newerBetter = seenOld.filter(function (r) { return f(r, '开玩前_新旧二选一') === '新版更好'; }).length;
+    var wantOpen = cnt(function (r) { return ['很想点', '有点想'].indexOf(f(r, '开玩前_想点开')) >= 0; });
+    var finished = cnt(function (r) { return ['像做完的', '有点像'].indexOf(f(r, '开玩前_像完成品')) >= 0; });
+    var imp = cnt(function (r) { return f(r, '开玩前_能说出一句印象') === '能'; });
+    var readable = cnt(function (r) { return ['一眼看清', '勉强看清'].indexOf(f(r, '开玩前_可读性')) >= 0; });
+    var nohelp = cnt(function (r) { return f(r, '无帮助完成首局') === '是'; });
+    var replay = cnt(function (r) { return ['想，马上', '想，过会儿'].indexOf(f(r, '想再来一局')) >= 0; });
+    var sw = cnt(function (r) { return ['会', '可能会', '会，想试别的'].indexOf(f(r, '换流派')) >= 0; });
+    var two = cnt(function (r) { return f(r, '说出两种流派') === '能'; });
+    var moment = cnt(function (r) { return f(r, '记得的瞬间_能说出') === '能'; });
+    var complete = cnt(function (r) { return ['像完整游戏', '基本像'].indexOf(f(r, '像不像完整游戏')) >= 0; });
+    function fun(r) { var v = parseFloat(f(r, '好玩1_10')); return isFinite(v) ? v : null; }
+    var funs = vals.map(fun).filter(function (v) { return v !== null; });
+    var meanFun = funs.length ? funs.reduce(function (a, b) { return a + b; }, 0) / funs.length : null;
+    var medFun = median(funs);
+    var positive = cnt(function (r) { var v = fun(r); return v !== null && v >= 7 && ['像完整游戏', '基本像'].indexOf(f(r, '像不像完整游戏')) >= 0 && ['想，马上', '想，过会儿'].indexOf(f(r, '想再来一局')) >= 0; });
+    var willing = cnt(function (r) { return f(r, '推荐意愿') === '会' || ['会买', '等折扣'].indexOf(f(r, '购买意愿')) >= 0; });
+    var secs = vals.map(function (r) { var v = parseFloat(f(r, '首卡秒数')); return isFinite(v) ? v : null; }).filter(function (v) { return v !== null; });
+    var medSec = median(secs), maxSec = secs.length ? Math.max.apply(null, secs) : null;
+    var active = { '是': 0, '问了才说': 0, '否': 0 };
+    vals.forEach(function (r) { var k = f(r, '主动想再玩'); if (active[k] != null) active[k]++; });
+    var full = n === 5;
+    var overall = full ? ((unseen >= 3 && positive >= 4 && willing >= 3) ? '通过' : '不通过') : ('待补样本（有效 ' + n + '/5）');
+    var h = '';
+    h += '<h2>1.1 玩家面总判定</h2><table><thead><tr><th>判定项</th><th>通过线</th><th class="num">实测</th><th>结论</th></tr></thead><tbody>';
+    h += '<tr><td>有效样本</td><td>5/5</td><td class="num">' + n + '/5</td><td>' + (full ? '满足' : '不足') + '</td></tr>';
+    h += '<tr><td>未看过旧版</td><td>≥3/5</td><td class="num">' + unseen + '/' + n + '</td><td>' + verdict(unseen >= 3) + '</td></tr>';
+    h += '<tr><td>正向（好玩≥7 且像完整 且想再来）</td><td>≥4/5</td><td class="num">' + positive + '/' + n + '</td><td>' + verdict(positive >= 4) + '</td></tr>';
+    h += '<tr><td>愿意推荐/购买</td><td>≥3/5</td><td class="num">' + willing + '/' + n + '</td><td>' + verdict(willing >= 3) + '</td></tr>';
+    h += '<tr><th>1.1 总判定</th><th>以上全满足</th><th class="num">—</th><th>' + esc(overall) + '</th></tr></tbody></table>';
+    function row(no, name, rule, actual, ok) {
+      h += '<tr><td>' + no + '</td><td>' + esc(name) + '</td><td>' + esc(rule) + '</td><td class="num">' + esc(actual) + '</td><td>' + (ok === null ? '—' : verdict(ok)) + '</td></tr>';
+    }
+    h += '<h2>1.2 分项判定表</h2><table><thead><tr><th>#</th><th>分项</th><th>通过线</th><th class="num">实测</th><th>结论</th></tr></thead><tbody>';
+    row('1', 'A1 想不想点开（很想/有点想）', '≥4/5', wantOpen + '/' + n, wantOpen >= 4);
+    row('2', 'A2 像不像完成品（像做完/有点像）', '≥4/5', finished + '/' + n, finished >= 4);
+    row('3', 'A3 能说出一句印象', '≥4/5', imp + '/' + n, imp >= 4);
+    row('4', 'A4 新旧二选一', '未看过旧版 ≥3/5；看过的里新版更好', '未看过 ' + unseen + '/' + n + '；看过的 ' + seenOld.length + ' 人中新版更好 ' + newerBetter, unseen >= 3);
+    row('5', 'A5 可读性（一眼看清/勉强看清）', '≥4/5', readable + '/' + n, readable >= 4);
+    row('6', '首卡 ≤20s', '中位 ≤20s', secs.length ? ('中位 ' + medSec.toFixed(1) + 's／最大 ' + maxSec.toFixed(1) + 's（n=' + secs.length + '）') : '未填', secs.length ? (medSec <= 20) : null);
+    row('7', 'B1 无帮助完成首局', '≥4/5', nohelp + '/' + n, nohelp >= 4);
+    row('8', 'B2 想再来一局（想，马上/想，过会儿）', '≥4/5', replay + '/' + n, replay >= 4);
+    row('9', 'B3 换流派（会/可能）', '≥3/5', sw + '/' + n, sw >= 3);
+    row('10', 'B4 能说出两种流派', '≥4/5', two + '/' + n, two >= 4);
+    row('11', 'B5 记得的瞬间', '≥4/5', moment + '/' + n, moment >= 4);
+    row('12', 'B6 好玩 1–10（均分）', '均分 ≥7.0', funs.length ? ('均分 ' + meanFun.toFixed(2) + '／中位 ' + medFun + '（n=' + funs.length + '）') : '未填', funs.length ? (meanFun >= 7.0) : null);
+    row('13', 'B7 像不像完整游戏（像完整/基本像）', '≥4/5', complete + '/' + n, complete >= 4);
+    h += '<tr><td>14</td><td>主动想再玩</td><td>仅记录</td><td>是 ' + active['是'] + '／问了才说 ' + active['问了才说'] + '／否 ' + active['否'] + '</td><td>—</td></tr>';
+    h += '</tbody></table>';
+    h += '<h2>2. 卡点与记得的瞬间（去标识）</h2><ul class="notes">';
+    valid.forEach(function (pair) {
+      var sid = pair[0], r = pair[1], notes = [];
+      ['卡点1', '卡点2', '卡点3'].forEach(function (k) { if (f(r, k)) notes.push(k + '：' + f(r, k)); });
+      if (f(r, '记得的瞬间_原话')) notes.push('记得的瞬间：' + f(r, '记得的瞬间_原话'));
+      if (f(r, '原话/备注')) notes.push('备注：' + f(r, '原话/备注'));
+      h += '<li><b>' + esc(sid) + '</b>：' + esc(notes.length ? notes.join('；') : '（未填）') + '</li>';
+    });
+    h += '</ul><p class="note">小样本（n≤5）只做方向判断，不外推；缺失项不补不猜。</p>';
+    outEl.innerHTML = h;
+  }
+  document.getElementById('file').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var rows = parseCsv(String(fr.result || ''));
+        render(rows);
+      } catch (e) {
+        statusEl.textContent = '读取失败：' + e.message;
+      }
+    };
+    fr.readAsText(file, 'utf-8');
+  });
+  renderBlocked([]);
+})();
+</script>
+</body>
+</html>
