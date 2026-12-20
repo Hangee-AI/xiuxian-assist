@@ -134,7 +134,9 @@
 ## 6. 推送回执
 
 - 推送目标：`origin deliver/W8-INT2`（非 force）
-- 待推送后回填 `git ls-remote` 证据与分支 tip SHA。
+- 合并 H4only 后的报告提交：`8f0d162138506d98d5b7088e81a2738e3f6478ec`；`git ls-remote --heads origin refs/heads/deliver/W8-INT2` 返回同一 SHA（回执回填后的跟进提交将在此基础上 fast-forward）。
+- 合并前/推送后核对 `origin/deliver/R21-H4only` tip 仍为 `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`（2026-12-20T04:11:17Z）；`main` 仍 `0484be026326c7b404e10212865b026d8585c7db`、`lingxu/integration` 仍 `e2de4f8090b1b3f441562fe4d7a863bc219b97c3`。
+- 未推送 `main`、未推送 `lingxu/integration`、未 force。
 - 推送前已清 `credential.helper`；仅用进程环境变量 + 临时 `GIT_ASKPASS`（Username=`x-access-token`、Password=token），脚本已删除；token 未落盘、未进 remote URL / commit message / 报告 / 日志。
 - 推送回执证据：[`push-receipt.txt`](../review/w8/INT2/push-receipt.txt)。
 
