@@ -182,5 +182,8 @@ PASS BGM 授权登记（主题曲 1 + 场景 BGM 4 全 CLEAR） · ledger=5 / CL
 
 - 分支：`deliver/R23-FIX-BGM`（基于 `origin/deliver/W8-INT2` @ `fb2852f`）
 - 改动文件：`src/bgm.js`、`docs/handoff/REPORT_R23-FIX-BGM.md`、`docs/review/r23/tools/bgm-audit.py`、`docs/review/r23/evidence/**`
-- 推送：非 force 推 `origin deliver/R23-FIX-BGM`；token 仅在进程环境变量 + 临时 `GIT_ASKPASS`，用后删除脚本，未落盘、未进 remote URL / commit message / 报告 / 日志。
-- 提交哈希与推送回执：见推送后的回填提交（本报告随分支提交）。
+- 修复提交：`05a9af70cac36da5802ea87d00207a23aa065ce6`
+- 推送：非 force 推 `origin deliver/R23-FIX-BGM` 成功（`* [new branch] deliver/R23-FIX-BGM -> deliver/R23-FIX-BGM`）；`git ls-remote --heads origin refs/heads/deliver/R23-FIX-BGM` 回执 = 上述 SHA。
+- 回执证据：`docs/review/r23/evidence/push-receipt.txt`。
+- token 仅在进程环境变量 + 临时 `GIT_ASKPASS`，用后删除脚本，未落盘、未进 remote URL / commit message / 报告 / 日志。
+- 本段为推送后的报告回填提交（紧随修复提交，非 force）。
