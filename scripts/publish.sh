@@ -40,20 +40,15 @@ echo "[2/5] 打包"
 # 剑狱首屏 pfx-lite.js：缺失时线上会被 SPA 回退成 200 text/html，先产出再打进 dist
 node scripts/build-pixelfx.mjs
 node scripts/build-viewer-test.mjs
-# 后山秘境（纯代码 3D 五景）：独立构建脚本，产物落 根 shijing.js / dist/shijing.js / dist/shijing.html
+# 后山秘境主入口：backhill.html + backhill.js（三界门 hub，R-22 v2 起必须进发布包）
+if [ -f scripts/build-backhill.mjs ]; then
+  echo "  构建后山秘境（backhill 三界门）"
+  node scripts/build-backhill.mjs
+fi
+# 五景归档页（图鉴 / ?raw=1 直达，不再作为后山入口）：产物落 根 shijing.js / dist/shijing.js / dist/shijing.html
 if [ -f scripts/build-shijing.mjs ]; then
-  echo "  构建后山秘境（纯代码五景）"
+  echo "  构建后山五景（归档）"
   node scripts/build-shijing.mjs
-fi
-# 云游（3D 御剑外景）：独立构建脚本，产物落 根 yujian.js / dist/yujian.js / dist/yujian.html
-if [ -f scripts/build-yujian.mjs ]; then
-  echo "  构建云游（3D 御剑外景）"
-  node scripts/build-yujian.mjs
-fi
-# 风回原（2D 御风长卷）：独立构建脚本，产物落 根 petal2d.js / dist/petal2d.js / dist/petal2d.html
-if [ -f scripts/build-petal2d.mjs ]; then
-  echo "  构建风回原（御风长卷 2D）"
-  node scripts/build-petal2d.mjs
 fi
 
 echo "[3/5] 同步 dist-share（页面 + 素材）"
@@ -65,14 +60,12 @@ cp dist-share/panorama.html dist-share/index.html
 for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
 done
-# 后山秘境页：shijing.html + shijing.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
-for f in shijing.html shijing.js petal2d.html petal2d.js; do
+# 后山秘境主入口：backhill.html + backhill.js（R-22 v2 必须进包）
+for f in backhill.html backhill.js shijing.html shijing.js; do
   [ -f "dist/$f" ] && cp -f "dist/$f" dist-share/
 done
-# 云游页：yujian.html + yujian.js 一起进发布目录（未交付时可缺席，不阻塞原有发布）
-if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
-  cp -f dist/yujian.html dist/yujian.js dist-share/
-fi
+# 风回原（petal*）与旧云游页已下线：清掉 dist-share 里可能残留的旧文件
+find "$ROOT/dist-share" -maxdepth 1 \( -name 'petal*' -o -name 'yujian.*' \) -delete 2>/dev/null || true
 # 字体子集：shijing.html 与根 fonts.js 都会引用；H-07 起源文件在 public/assets/fonts，兼容旧根路径
 FONT_SRC="$ROOT/public/assets/fonts"
 [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
@@ -227,10 +220,9 @@ for f in scenes-mobile-fix.css sw.js pfx-lite.js; do
     if [ -f "$d/$f" ]; then cp -f "$d/$f" "$PORT/$f"; break; fi
   done
 done
-# 后山秘境页（可选：交付后才有）
-# 后山秘境 / 风回原（可选：交付后才有）
-# 云游页 yujian.html/yujian.js 同样要在根目录（此前遗漏，线上 /yujian.html 会落到 SPA 回退页）
-for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js; do
+# R-22 v2：发布树只带 backhill（后山主入口）与 shijing（图鉴归档）；旧风回原/旧云游页一律不进包
+find "$PORT" -maxdepth 1 \( -name 'petal*' -o -name 'yujian.*' \) -delete 2>/dev/null || true
+for f in backhill.html backhill.js shijing.html shijing.js; do
   [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
 done
 # 只同步 Vite index.html 真正引用的 assets。
@@ -293,6 +285,18 @@ if [ -d "$ROOT/dist/assets/endings" ]; then
     echo "  [阻断] 结局 CG 拷贝不完整（dist=$ENDING_TOTAL，至少 8，缺失：${ENDING_MISSING:-无}）" >&2
     exit 1
   fi
+fi
+# R-22 v2 硬断言：发布树不得包含风回原旧页/产物（petal2d / petal3d / petal*），且后山主入口必须进包
+for f in backhill.html backhill.js; do
+  if [ ! -s "$PORT/$f" ]; then
+    echo "  [阻断] 发布树缺少后山主入口文件：$f" >&2
+    exit 1
+  fi
+done
+PETAL_LEFT="$(find "$PORT" -maxdepth 1 -name 'petal*' -print 2>/dev/null | tr '\n' ' ')"
+if [ -n "$PETAL_LEFT" ]; then
+  echo "  [阻断] 发布树仍含已下线的风回原文件（petal2d / petal3d / petal*）：$PETAL_LEFT" >&2
+  exit 1
 fi
 du -sh "$PORT"
 git add -A

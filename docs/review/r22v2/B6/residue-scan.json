@@ -1,0 +1,70 @@
+{
+  "baseline": "d5fd84d",
+  "generatedAt": "2026-12-20T04:40:54.250Z",
+  "rows": [
+    {
+      "file": "index.html",
+      "label": "标题页 HTML",
+      "petalBefore": 0,
+      "petalAfter": 0,
+      "yujianHtmlBefore": 0,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "src/main.js",
+      "label": "标题页路由/文案",
+      "petalBefore": 1,
+      "petalAfter": 0,
+      "yujianHtmlBefore": 2,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "scenes.html",
+      "label": "舆图/主游戏 HTML",
+      "petalBefore": 4,
+      "petalAfter": 0,
+      "yujianHtmlBefore": 0,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "src/scenes.js",
+      "label": "舆图逻辑",
+      "petalBefore": 48,
+      "petalAfter": 0,
+      "yujianHtmlBefore": 1,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "sw.js",
+      "label": "Service Worker",
+      "petalBefore": 3,
+      "petalAfter": 0,
+      "yujianHtmlBefore": 1,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "scripts/publish.sh",
+      "label": "发布脚本 publish.sh",
+      "petalBefore": 9,
+      "petalAfter": 13,
+      "yujianHtmlBefore": 7,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "scripts/pack.mjs",
+      "label": "发布脚本 pack.mjs",
+      "petalBefore": 2,
+      "petalAfter": 11,
+      "yujianHtmlBefore": 0,
+      "yujianHtmlAfter": 0
+    },
+    {
+      "file": "scripts/release-check.mjs",
+      "label": "门禁脚本 release-check.mjs",
+      "petalBefore": 0,
+      "petalAfter": 41,
+      "yujianHtmlBefore": 2,
+      "yujianHtmlAfter": 4
+    }
+  ]
+}

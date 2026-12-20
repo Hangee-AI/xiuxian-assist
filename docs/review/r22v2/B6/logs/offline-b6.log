@@ -1,0 +1,7 @@
+PASS SW 预缓存核心页（含 backhill / shijing） · {"keys":["lingxu-shell-v7"],"entries":42,"has":["/index.html","/scenes.html","/backhill.html","/shijing.html","/dungeon.html"]}
+PASS 离线：标题页点「后山秘境」进入 backhill 且不空白 · {"href":"http://127.0.0.1:44179/backhill.html?from=lingxu2d","title":"灵墟 · 后山秘境","ready":true,"canvas":true} · shot=09-offline-title-to-backhill.png · std=27.94
+PASS 离线：五景归档 shijing.html?raw=1 就绪且不空白 · {"title":"灵墟 · 后山秘境","ready":true,"canvas":true} · std=43.21
+PASS 离线：舆图点「后山秘境」进入 backhill 且不空白 · labels=后山秘境,御剑云游 · href=http://127.0.0.1:44179/backhill.html?from=lingxu2d
+PASS 离线：已下线旧页不回落标题页（返回 503 提示而非标题页） · {"title":"","body":"离线：该页面未随本版交付。"}
+
+离线汇总：PASS 5 / FAIL 0

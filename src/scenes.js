@@ -105,7 +105,6 @@ import { openBattle, battleActive } from './realm_battle.js';
 import { GALLERY } from './gallery-data.js';
 import { BOSS } from './realm_content.js';
 import { claimOuterReward, readOuterReward, WEEKLY_CAP } from './reward/index.js';
-import { claimPetalReward, petalRewardSummary, petalEggProgress } from './petalReward.js';
 import { LEGAL_CONFIG } from './legal-config.js';
 import { legalSettingsHtml } from './legal.js';
 import {
@@ -217,7 +216,7 @@ const SCENES = {
       { x: 69, y: 54.5, label: '藏经阁', act: 'library', plaque: true },
       { x: 28.5, y: 52, label: '炼丹房', act: 'alchemy', plaque: true },
       { x: 48.7, y: 41.8, label: '剑冢', act: 'sword', plaque: true },
-      { x: 57.5, y: 22, label: '后山秘境', act: 'realm', plaque: true },
+      { x: 57.5, y: 22, label: '后山秘境', act: 'backhill', plaque: true },
       { x: 78, y: 18, label: '渡劫台', act: 'tribulation', plaque: true },
       { x: 9, y: 84, label: '外围迷雾森林', act: 'forest', plaque: true },
       { x: 88, y: 77, label: '洞府 · 你的地方', act: 'cave', plaque: true },
@@ -1458,7 +1457,7 @@ document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
   save();
-  transitionTo('./shijing.html?from=scenes', 'backhill');
+  openBackhill(true);
 });
 document.getElementById('btn-yujian')?.addEventListener('click', () => {
   sfx('click');
@@ -6192,10 +6191,8 @@ function gateProgress() {
 function syncRealmAppendix() {
   const dg = document.getElementById('realm-dungeon');
   if (dg) dg.hidden = dungeonReady === false;
-  const pt = document.getElementById('realm-petal');
-  if (pt) pt.hidden = petalReady === false;
   const box = document.getElementById('realm-appendix');
-  if (box) box.hidden = dungeonReady === false && petalReady === false;
+  if (box) box.hidden = dungeonReady === false;
 }
 
 let REALM_CHECK_VIEW = null;
@@ -6205,8 +6202,6 @@ function panelRealm() {
   if (run) return realmMap.panel(state);
   const l = life.ensure(state);
   const aw = readOuterReward();
-  const pw = petalRewardSummary();
-  const pe = petalEggProgress();
   const gates = gateProgress();
   const gateLine = `三处门径：心渊 ${gates.abyss ? '已破' : '未破'} · 剑狱 ${gates.dungeon ? '已破' : '未破'} · 烬灯 ${gates.jindeng ? '已访' : '未访'}`;
   /* 后山枢纽自己的两笔账也读出来：试剑坪成绩、已交谈的故人。
@@ -6296,7 +6291,7 @@ function panelRealm() {
     </div>
     <div class="realm-links">
       <button class="realm-link risk-link" id="realm-check">秘境探路 · ${realmRiskLine}（耗 1 年）</button>
-      <button class="realm-link" id="realm-shijing">入后山秘境 · 寻物试炼</button>
+      <button class="realm-link" id="realm-shijing">入后山秘境 · 三界门</button>
       <button class="realm-link" id="realm-yujian">御剑云游 · 三区见闻（带回奖励）</button>
       ${(l.bag.tally || 0) >= 3 ? '<button class="realm-link" id="realm-tribute">三信物换宝（后山宝匣）</button>' : ''}
       ${craft.hasPath(state, 'zhen') ? '<button class="realm-link" id="realm-array">看阵图</button>' : ''}
@@ -6308,18 +6303,14 @@ function panelRealm() {
     <div class="panel-text" style="opacity:.5;font-size:12px">${shjLine}</div>
     <div class="panel-text" style="opacity:.5;font-size:12px">${yjLine}</div>
     <div class="panel-text" style="opacity:.4;font-size:12px">每周最多带回灵石 ${WEEKLY_CAP.lingshi} · 悟 ${WEEKLY_CAP.wu}；本周已带回 灵石 ${aw.earnedLingshi} · 悟 ${aw.earnedWu}。</div>
-    ${dungeonReady === false && petalReady === false ? '' : `<details class="bio-fold realm-appendix" id="realm-appendix">
-      <summary><b>附录</b><span>剑狱残卷 · 风回原 2D（不在主线）</span><i>展开</i></summary>
+    ${dungeonReady === false ? '' : `<details class="bio-fold realm-appendix" id="realm-appendix">
+      <summary><b>附录</b><span>剑狱残卷（不在主线）</span><i>展开</i></summary>
       <div class="ap-body">
-        <div class="panel-text" style="opacity:.56;font-size:12px">两个独立实验小游戏，不进主线流程：风回原 2D 已冻结；剑狱为独立附录，一趟一年、回山落账。</div>
+        <div class="panel-text" style="opacity:.56;font-size:12px">剑狱为独立附录，不进主线流程，一趟一年、回山落账。</div>
         <div class="realm-links">
           <button class="realm-link" id="realm-dungeon"${dungeonReady === false ? ' hidden' : ''}>剑狱残卷 · 独立附录</button>
-          <button class="realm-link" id="realm-petal"${petalReady === false ? ' hidden' : ''}>风回原 2D · 冻结实验</button>
         </div>
         <div class="panel-text" style="opacity:.46;font-size:12px">${gateLine2}</div>
-        <div class="panel-text" style="opacity:.42;font-size:12px">风回原：不耗寿元，只为松一口气。本周已带回 灵石 ${pw.earned.lingshi}/${pw.cap.lingshi} · 悟 ${pw.earned.wu}/${pw.cap.wu} · 见闻 ${pe.found}/${pe.total}${
-          pw.pending.lingshi + pw.pending.wu + pw.pending.herb + pw.pending.charm > 0 ? '（有一趟还没领）' : ''
-        }。</div>
       </div>
     </details>`}
   `;
@@ -6406,26 +6397,17 @@ function openBackhill(fromScene = false) {
     return;
   }
   save();
-  // 纯代码 3D「后山秘境」（五景）+ 观景录：和舆图、命簿同一份存档。旧的 backhill.html 已不在线上。
+  // R-22 v2：后山主入口回到 backhill.html（三界门：心渊塔 / 雾林石门 / 烬灯）。
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
-  if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
-  transitionTo('./shijing.html?from=scenes', 'backhill');
+  const href = './backhill.html?from=lingxu2d';
+  if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ } return; }
+  transitionTo(href, 'backhill');
 }
 
-/* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
- * 只写 sessionStorage 与 lingxu.yujian.v1（云游页写），不碰主存档字段。 */
+/* R-22 v2：云游大世界未建好前保留入口占位，不指向已停用的旧云游页。 */
 function openYujian(from = 'scenes') {
-  save();
-  try {
-    sessionStorage.setItem('lingxu.yujian.from', from);
-    sessionStorage.setItem('lingxu.yujian.return', location.pathname + location.search + location.hash);
-  } catch { /* 隐私模式忽略 */ }
-  const href = `./yujian.html?from=${encodeURIComponent(from)}`;
-  if (EMBED) {
-    try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ }
-    return;
-  }
-  transitionTo(href, 'yujian');
+  void from;
+  toast('云游 · 大世界整备中，暂未开放。');
 }
 
 /* J-01 · 云游落地归来：读 lingxu.yujian.v1 的待领记录，按新见闻折成奖励，
@@ -6583,62 +6565,6 @@ function openDungeon() {
   wrap.querySelector('#dungeon-embed-close').addEventListener('click', closeDungeonFrame);
 }
 
-/* 风回原：秘境里的一趟闲飞。和剑狱一样同页铺开，不耗寿元，不动主存档。
-   关窗时先让里面把这一趟结掉，再回话把挂账领出来；900ms 没回话就直接收。 */
-let petalFrame = null;
-let petalClosing = false;
-
-function closePetalFrame() {
-  if (!petalFrame) return;
-  const wrap = petalFrame;
-  petalFrame = null;
-  petalClosing = false;
-  wrap.remove();
-  const got = claimPetalReward(state);
-  if (got) {
-    const said = [...got.bits, ...(got.news.length ? [`见闻 ${got.news.length}`] : [])];
-    if (said.length) toast(`风回原带回 · ${said.join(' · ')}`);
-  }
-  syncHud();
-  save();
-  if (panelRoot.dataset.pid === 'realm') openPanel('realm', { _raw: 1 });
-}
-
-function requestPetalClose() {
-  if (!petalFrame || petalClosing) return;
-  petalClosing = true;
-  try {
-    petalFrame.querySelector('iframe')?.contentWindow?.postMessage({ type: 'lingxu:petal-end' }, '*');
-  } catch {
-    /* 里面没接住就靠下面的兜底 */
-  }
-  setTimeout(() => {
-    if (petalFrame) closePetalFrame();
-  }, 900);
-}
-
-function openPetal() {
-  if (petalReady === false) {
-    toast('风回原未随这一版发布 · 已回主线');
-    openPanel('realm');
-    return;
-  }
-  if (petalFrame) return;
-  save();
-  const wrap = document.createElement('div');
-  wrap.id = 'petal-embed';
-  wrap.innerHTML = `
-    <iframe src="./petal2d.html?from=lingxu2d&embed=1" title="风回原" allow="fullscreen; autoplay"></iframe>
-    <button id="petal-embed-close" type="button">归 · 风回原</button>`;
-  document.body.appendChild(wrap);
-  petalFrame = wrap;
-  const frame = wrap.querySelector('iframe');
-  frame.addEventListener('load', () => {
-    try { frame.contentWindow.focus(); } catch { /* 跨域就不抢焦点 */ }
-  });
-  wrap.querySelector('#petal-embed-close').addEventListener('click', requestPetalClose);
-}
-
 function bindRealm() {
   const run = realmMap.runOf(state);
   if (run) {
@@ -6703,12 +6629,12 @@ function bindRealm() {
       openPanel('realm');
     });
   }
-  // G-04：从秘境面板直接入 3D 后山秘境寻物；三件信物带回主账本换宝。
+  // R-22 v2：秘境面板的「入后山秘境」也统一走 backhill.html 三界门。
   const shijingBtn = document.getElementById('realm-shijing');
   if (shijingBtn) {
     shijingBtn.addEventListener('click', () => {
       save();
-      transitionTo('./shijing.html?from=realm', 'backhill');
+      transitionTo('./backhill.html?from=lingxu2d', 'backhill');
     });
   }
   // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
@@ -6731,11 +6657,9 @@ function bindRealm() {
       openPanel('realm', { _raw: 1 });
     });
   }
-  // 附录里的剑狱 / 风回原：同页 iframe 铺开，关窗回到秘境面板（主线）。
+  // 附录里的剑狱：同页 iframe 铺开，关窗回到秘境面板（主线）。
   const dungeonBtn = document.getElementById('realm-dungeon');
   if (dungeonBtn) dungeonBtn.addEventListener('click', openDungeon);
-  const petalBtn = document.getElementById('realm-petal');
-  if (petalBtn) petalBtn.addEventListener('click', openPetal);
   const abyssBtn = document.getElementById('realm-abyss');
   if (abyssBtn) {
     abyssBtn.addEventListener('click', () => {
@@ -10472,7 +10396,6 @@ const CAST_INFO = {
 let backhillReady = PORTAL_2D ? false : null;
 let abyssReady = PORTAL_2D ? false : null;
 let dungeonReady = null;
-let petalReady = null;
 /* K-14/A-26F：页面存在性只认 <head> 里的 <title>，不必把 1.4 MB 的 dungeon.html 整页拉下来。
    首块可能被切得很碎（实测 60B），所以要累积读到 </head> / 64KB 上限 / 1.5s 超时；
    探测失败（断网、超时、读流异常）按「已发布」处理，宁可点了再试也不藏掉入口。
@@ -10528,9 +10451,9 @@ function afterFirstPaint(fn) {
 }
 afterFirstPaint(() => {
   if (!PORTAL_2D) {
-    // 后山秘境页（shijing.html）是否随这一版发布：CF Pages 对不存在的路径会回退到 index，
+    // 后山秘境主入口是 backhill.html：CF Pages 对不存在的路径会回退到 index，
     // 只看状态码会被骗，得认页面标题。
-    probeHtmlHead('./shijing.html', /后山秘境<\/title>/).then((ok) => { backhillReady = ok; });
+    probeHtmlHead('./backhill.html', /后山秘境<\/title>/).then((ok) => { backhillReady = ok; });
     /* Pages 的 SPA 回退会让 HEAD 对未发布的页面也回 200（实际是 index.html），必须看内容标题。 */
     probeHtmlHead('./abyss.html', /灵墟 · 心渊/).then((ok) => {
       abyssReady = ok;
@@ -10540,10 +10463,6 @@ afterFirstPaint(() => {
   }
   probeHtmlHead('./dungeon.html', /秘境 · 剑狱/).then((ok) => {
     dungeonReady = ok;
-    syncRealmAppendix();
-  });
-  probeHtmlHead('./petal2d.html', /风回原<\/title>/).then((ok) => {
-    petalReady = ok;
     syncRealmAppendix();
   });
 });
@@ -11330,7 +11249,9 @@ function endingCodexSection() {
 
 function panelCodex() {
   codex.observe(state);
-  return `${codex.panelHtml(state)}${endingCodexSection()}${fateCodexSection()}`;
+  /* R-22 v2：五景不再作后山入口，但保留图鉴归档直达（?raw=1，不影响主流程）。 */
+  const shijingArchive = '<div class="panel-text" style="margin-top:10px"><a class="btn ghost" href="./shijing.html?raw=1">后山五景 · 图鉴归档直达</a></div>';
+  return `${codex.panelHtml(state)}${endingCodexSection()}${fateCodexSection()}${shijingArchive}`;
 }
 
 /* 诊断面板（K-15）：只读本机内存里的错误缓冲，不写存档。 */
@@ -13469,13 +13390,8 @@ window.addEventListener('message', (ev) => {
   if (
     type !== 'lingxu:backhill-return' &&
     type !== 'lingxu:abyss-return' &&
-    type !== 'lingxu:dungeon-return' &&
-    type !== 'lingxu:petal-return'
+    type !== 'lingxu:dungeon-return'
   ) return;
-  if (type === 'lingxu:petal-return') {
-    closePetalFrame();
-    return;
-  }
   if (type === 'lingxu:dungeon-return') {
     /* 剑狱在里面盖了试炼印记，回来先读一次，免得战力还停在进场那一刻。 */
     syncLifeTrial(state);

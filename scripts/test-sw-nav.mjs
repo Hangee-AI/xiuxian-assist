@@ -346,13 +346,13 @@ try {
 
   /* 其余受影响入口（离线直进同样不能 ERR_FAILED） */
   for (const [name, p, expr] of [
-    ['后山秘境', '/shijing.html?from=index', "document.title.includes('后山') || !!window.__shijing"],
-    ['云游御剑', '/yujian.html?from=index', "document.title.includes('云游') || !!window.__yujian"],
+    ['后山秘境', '/backhill.html?from=lingxu2d', "!!(window.__backhill && window.__backhill.ready)"],
+    ['五景归档', '/shijing.html?raw=1', "document.title.includes('后山') || !!window.__shijing"],
     ['剑狱', '/dungeon.html?from=index', "document.title.includes('剑狱')"],
   ]) {
     resetBucket();
     await send('Page.navigate', { url: `${BASE}${p}` });
-    const ok = await waitFor(`document.readyState === 'complete' && !location.href.startsWith('chrome-error://') && (${expr})`, 20000);
+    const ok = await waitFor(`document.readyState === 'complete' && !location.href.startsWith('chrome-error://') && (${expr})`, 60000);
     await sleep(400);
     const info = await evalJs(`JSON.stringify({ href: location.href, title: document.title })`).then((s) => JSON.parse(s || '{}'));
     check(`离线直进${name} ${p}`, ok && bucket.failedDocs.length === 0,

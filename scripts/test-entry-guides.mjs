@@ -70,23 +70,25 @@ section('Ⅱ 接线与既有入口');
   ok('云游提示文案指向舆图与「更多」两处入口',
     /舆图东边「御剑云游」/.test(YUJIAN_HINT.text) && /更多 → 御剑云游/.test(YUJIAN_HINT.text));
 
-  ok('「更多」抽屉常驻后山入口（无隐藏/年龄门槛）',
+  ok('「更多」抽屉常驻后山入口（无隐藏/年龄门槛，指向 backhill）',
     /id="hud-more"[\s\S]{0,900}id="btn-shijing"/.test(scenesHtml) &&
-    /btn-shijing'\)\?\.addEventListener\('click', \(\) => \{[\s\S]{0,180}shijing\.html\?from=scenes/.test(scenesJs) &&
+    /btn-shijing'\)\?\.addEventListener\('click', \(\) => \{[\s\S]{0,180}openBackhill\(true\)/.test(scenesJs) &&
+    /'\.\/backhill\.html\?from=lingxu2d'/.test(scenesJs) &&
     !/btn-shijing[\s\S]{0,80}\.style\.display\s*=/.test(scenesJs) &&
     !/btn-shijing[\s\S]{0,80}\.hidden\s*=/.test(scenesJs));
-  ok('「更多」抽屉常驻云游入口（无隐藏/年龄门槛）',
+  ok('「更多」抽屉常驻云游入口占位（不指向 yujian.html）',
     /id="hud-more"[\s\S]{0,900}id="btn-yujian"/.test(scenesHtml) &&
     /btn-yujian'\)\?\.addEventListener\('click', \(\) => \{[\s\S]{0,120}openYujian\('more'\)/.test(scenesJs) &&
+    !/yujian\.html/.test(scenesJs) &&
     !/btn-yujian[\s\S]{0,80}\.style\.display\s*=/.test(scenesJs) &&
     !/btn-yujian[\s\S]{0,80}\.hidden\s*=/.test(scenesJs));
 
-  ok('不新增独立入口页（复用既有 openBackhill/openYujian）',
+  ok('不新增独立入口页（复用既有 openBackhill/openYujian 占位）',
     !/location\.href\s*=\s*['"]\.\/[^'"]*(backhill|entry|guide)[^'"]*\.html/.test(guideMod) &&
     !/src\/entry-guides\.js[\s\S]*location\.href/.test(guideMod) &&
-    (/location\.href = '\.\/shijing\.html\?from=scenes'/.test(scenesJs) ||
-      /transitionTo\('\.\/shijing\.html\?from=scenes', 'backhill'\)/.test(scenesJs)) &&
-    /yujian\.html\?from=\$\{encodeURIComponent\(from\)\}/.test(scenesJs));
+    /transitionTo\(href, 'backhill'\)/.test(scenesJs) &&
+    /'\.\/backhill\.html\?from=lingxu2d'/.test(scenesJs) &&
+    !/yujian\.html/.test(scenesJs));
   ok('不新增/不改存档 key（模块不读写存储，沿用 lingxu.hour.v1）',
     !/localStorage|sessionStorage/.test(guideMod) &&
     !/\blocalStorage\.setItem\b/.test(guideMod) &&

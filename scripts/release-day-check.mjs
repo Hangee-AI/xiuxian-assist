@@ -86,7 +86,7 @@ const MANUAL_ITEMS = [
   // 发布前 24h
   { id: '24-01', phase: 'pre-24h', ref: 'P-29 24-01', blocking: true, title: '代码冻结：除 P0 外无新提交，终版 commit 已记录', owner: 'R-LEAD', verify: '`git log -1 --oneline`；冻结记录写入发布记录表', onFail: '回退到冻结 commit 或延期' },
   { id: '24-02', phase: 'pre-24h', ref: 'P-29 24-02', blocking: true, title: '终版构建重跑并记录产物 hash/大小（由 lead 在完整工作区执行）', owner: 'R-BUILD', verify: '`npm run build:all && npm run clean:dist && npm run release:check`（本卡不代跑；退出码 0）', onFail: '失败不发布；回退上次成功构建' },
-  { id: '24-03', phase: 'pre-24h', ref: 'P-29 24-03', blocking: false, title: '产物核对：主入口/子页/字体/许可齐全，资源无 404，标题版本与 package.json 一致', owner: 'R-BUILD', verify: '`ls dist/index.html dist/scenes.html dist/shijing.html dist/yujian.html dist/petal2d.html dist/dungeon.html dist/panorama.html` + `npm run release:check`', onFail: '缺文件修复或回退；修不好延期' },
+  { id: '24-03', phase: 'pre-24h', ref: 'P-29 24-03', blocking: false, title: '产物核对：主入口/子页/字体/许可齐全，资源无 404，标题版本与 package.json 一致', owner: 'R-BUILD', verify: '`ls dist/index.html dist/scenes.html dist/backhill.html dist/backhill.js dist/shijing.html dist/dungeon.html dist/panorama.html` + `npm run release:check`', onFail: '缺文件修复或回退；修不好延期' },
   { id: '24-04', phase: 'pre-24h', ref: 'P-29 24-04', blocking: true, title: '全流程预览：首局路线 15 分钟 + V1/V2 关键项', owner: 'R-CONTENT', verify: '浏览器 1440×900 / 390×844：开场→首张卡→账本→大限入口；console error=0', onFail: 'P0 阻断；P1 记录由 lead 决定是否延期' },
   { id: '24-05', phase: 'pre-24h', ref: 'P-29 24-05 / 72-09', blocking: true, title: '存档回归：新/旧/坏档、多槽、备份、刷新续玩；SAVE_VERSION 不降低', owner: 'R-TECH', verify: '`node scripts/test-save.mjs` + 手测三档/导出导入；`grep SAVE_VERSION src/*.js`', onFail: '修复并重测；不能降版本；修不好延期' },
   { id: '24-06', phase: 'pre-24h', ref: 'P-29 24-06', blocking: false, title: '弱网/离线/移动：弱网不白屏、断网有提示、390×844 5 分钟', owner: 'R-TECH', verify: 'DevTools Network Offline / Slow 3G 各一次；390×844 观察无横向滚动', onFail: 'P0 修复或延期' },
@@ -622,9 +622,10 @@ async function main() {
         'dist/scenes.html',
         'dist/shijing.js',
         'dist/shijing.html',
+        'dist/backhill.html',
+        'dist/backhill.js',
         'dist/yujian.js',
         'dist/yujian.html',
-        'dist/petal2d.html',
         'dist/dungeon.html',
         'dist/panorama.html',
       ]) {

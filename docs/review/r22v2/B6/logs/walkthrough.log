@@ -1,0 +1,19 @@
+STEP 标题页 · /
+PASS 标题页无 petal / yujian.html 链接 · {"petalLinks":0,"yujianHtmlLinks":0,"shijingBtn":true}
+PASS 标题页「云游」保持占位、不进入 yujian 旧页 · {"path":"/","toast":"云游 · 大世界整备中，暂未开放。"}
+STEP 后山秘境 backhill 三界门 · http://127.0.0.1:45887/backhill.html?from=lingxu2d
+PASS 标题 → 后山秘境进入 backhill.html · http://127.0.0.1:45887/backhill.html?from=lingxu2d · spots=7
+STEP 三界门推门进秘境 · door=grove · portal=true · realmReady=true
+PASS 三界门推门可进入秘境（secret-realm iframe 就绪） · door=grove
+PASS 推门后「归·秘境」可回三界门
+STEP 归灵墟回 2D 场景 · http://127.0.0.1:45887/scenes.html?scene=realm
+STEP 回舆图 · map
+PASS 秘境归来可回舆图 · openingMapBtn=true · scene=map
+PASS 舆图无 petal / yujian.html 链接 · spots=后山秘境,御剑云游
+PASS 舆图「御剑云游」保持占位、不进入 yujian 旧页 · {"path":"/scenes.html","toast":"云游 · 大世界整备中，暂未开放。"}
+PASS 舆图「后山秘境」进入 backhill.html · http://127.0.0.1:45887/backhill.html?from=lingxu2d
+PASS 「说明」面板无 petal / yujian.html 入口 · {"oldLinks":0,"hasYujian":false,"hasPetal":false}
+PASS dist 无 petal* 页面/产物（离线包不带风回原） · 0
+
+汇总：PASS 11 / FAIL 0 · 录屏帧 427
+录屏已生成：docs/review/r22v2/B6/recording/r22v2-b6-walkthrough.mp4

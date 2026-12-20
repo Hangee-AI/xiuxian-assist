@@ -705,7 +705,7 @@ function openAbout(opts = {}) {
         <div class="set-row"><div><span class="sr-name">隐私</span><span class="sr-note">没有账号，不采集个人信息，不投放广告。本机只存命簿（含槽位与自动备份）、设置、图鉴/成就等本地记录；完整说明见「隐私政策」。</span></div></div>
         <div class="set-row"><div><span class="sr-name">适龄</span><span class="sr-note">${escapeLegalHtml(age.label)} ${escapeLegalHtml(age.badge)} · ${escapeLegalHtml(age.summary)}</span></div></div>
         <div class="set-row"><div><span class="sr-name">运营主体</span><span class="sr-note">${legalField(op.name)} · 联系邮箱：${legalField(op.contactEmail)}</span></div></div>
-        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」是纯代码实景扩展（山坳 · 心渊 · 雾林 · 烬灯 · 深处石阵），和命簿共用同一份存档；「云游 · 御剑」已接入主游戏（标题页 / 舆图 / 秘境面板 / 更多均可进），落地回主游戏会把见闻与奖励记进本世命簿，云游进度单独存 <code>lingxu.yujian.v1</code>；「剑狱残卷」仍为附录。</span></div></div>
+        <div class="set-row"><div><span class="sr-name">入口</span><span class="sr-note">主线是 2D 账本主游戏：「新开一世」直接落第一笔（定身份 → 出身卡 → 测灵根），不播序章、不经山门全景；旧命簿从「继续命途」进山门全景（先播序章视频 intro-a/b，可跳过；再叩门入宗进 2D 主游戏，序章也可用 panorama.html?intro=1 重看）。标题页「后山秘境」与游戏内「更多 → 后山秘境」进入后山三界门（心渊塔 · 雾林石门 · 烬灯），和命簿共用同一份存档；五景（shijing）留作图鉴/直达归档；「云游」入口整备中，暂未开放；「剑狱残卷」仍为附录。</span></div></div>
         <div class="set-row" style="display:block">
           <div><span class="sr-name">合规与授权</span><span class="sr-note">用户协议、隐私政策、第三方素材与字体授权、健康游戏忠告；可随时关闭并再次打开。</span></div>
           <div class="legal-btn-row">
@@ -718,12 +718,11 @@ function openAbout(opts = {}) {
         </div>
         <div class="set-row" style="display:block">
           <details class="about-appendix"${appendixOpen ? ' open' : ''}>
-            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">云游 · 御剑已接入主游戏；剑狱残卷保留附录直达；风回原 2D 已冻结、主入口隐藏。</span></summary>
+            <summary><span class="sr-name">独立小游戏与直达</span><span class="sr-note">云游入口整备中；剑狱残卷保留附录直达；风回原已下线。</span></summary>
             <div class="about-links">
-              <a class="btn ghost" id="about-yujian" href="./yujian.html?from=index">云游 · 御剑（主游戏入口）</a>
               <a class="btn ghost" href="./dungeon.html?from=index">入剑狱残卷（附录）</a>
             </div>
-            <p class="sr-note" style="margin:8px 0 0">云游 · 御剑掠过山门 · 云阶、剑冢 · 万剑、后山 · 三界门，落地可带见闻与奖励回主游戏，也可转入后山秘境；云游进度记在 <code>lingxu.yujian.v1</code>，见闻与奖励落地后按主游戏账本入账。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。风回原仅保留直达 <code>./petal2d.html</code>。</p>
+            <p class="sr-note" style="margin:8px 0 0">云游大世界整备中，暂未开放；后山秘境以三界门为主入口，和命簿共用同一份存档。剑狱一趟一年、回山落账（剑意 / 旧伤 / 回声）。</p>
           </details>
         </div>
       </div>
@@ -746,7 +745,7 @@ function openCredits() {
           <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
           <div><span>主题曲</span><b>《入墟》· 项目程序化合成（W7-C1）</b></div>
           <div><span>字体</span><b>Noto Serif SC（OFL 1.1）</b></div>
-          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（五景）· 云游 · 御剑 · 剑狱（附录）</b></div>
+          <div><span>场景</span><b>山门 · 舆图 · 后山秘境（三界门）· 剑狱（附录）</b></div>
           <div><span>鸣谢</span><b>每一个入墟的人</b></div>
         </div>
         <p class="cr-note">存档只写在本机浏览器，不上传服务器。<br />把这一世讲给朋友听，就是最好的谢礼。</p>
@@ -883,15 +882,9 @@ function startFirstRun() {
   transitionTo('./scenes.html?first=1', 'scenes');
 }
 
-/* J-01：标题页主入口「云游 · 御剑」；进云游前记下来源，落地后可回主游戏领奖励。 */
+/* R-22 v2：云游大世界未建好前保留入口占位，不指向已停用的旧云游页。 */
 function openYujianFromTitle() {
-  try {
-    sessionStorage.setItem('lingxu.yujian.from', 'index');
-    sessionStorage.removeItem('lingxu.yujian.return');
-  } catch { /* 隐私模式忽略 */ }
-  introEl?.classList.add('gate-open');
-  flushSaveFromDisk();
-  transitionTo('./yujian.html?from=index', 'yujian');
+  toast('云游 · 大世界整备中，暂未开放。');
 }
 
 /* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */
@@ -1143,7 +1136,7 @@ function boot() {
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
     introEl?.classList.add('gate-open');
     flushSaveFromDisk();
-    transitionTo('./shijing.html?from=index', 'backhill');
+    transitionTo('./backhill.html?from=lingxu2d', 'backhill');
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
   document.getElementById('menu-share')?.addEventListener('click', openShareCardFromTitle);

@@ -239,7 +239,8 @@ try {
   const titleOk = await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-yujian')", 20000);
   check('标题页加载完成', titleOk);
   const t0 = Date.now();
-  await evalJs("document.getElementById('menu-yujian').click()");
+  /* R-22 v2：标题「云游」改为占位，不指向旧 yujian 页；这里直接验证云游加载页过场链。 */
+  await evalJs("window.__lxW7B5.transitionTo('./yujian.html?from=index', 'yujian')");
   await sleep(180);
   const tr = await evalJs('JSON.stringify(window.__lxTransition || null)').then((s) => JSON.parse(s || 'null'));
   const trDom = await evalJs(`(() => { const el = document.querySelector('.lx-tr'); return !!el && { lite: el.classList.contains('lite'), hasImg: !!el.querySelector('.lx-tr-art img'), title: el.querySelector('.lx-tr-title')?.textContent || '' }; })()`);

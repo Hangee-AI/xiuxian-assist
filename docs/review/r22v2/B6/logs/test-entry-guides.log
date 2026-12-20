@@ -1,0 +1,36 @@
+
+== Ⅰ 年龄门槛与一次性规则 ==
+PASS 后山门槛 16 岁 · got=16 want=16
+PASS 云游门槛 18 岁 · got=18 want=18
+PASS 15 岁不显示后山引导
+PASS 16 岁未测灵根不显示（先测灵根）
+PASS 16 岁测过灵根显示后山引导
+PASS 18 岁仍可能显示（老档/未看过）
+PASS 看过 done.backhill 后不再显示
+PASS 其他提示已读不影响后山引导
+PASS 17 岁不显示云游提示
+PASS 18 岁显示云游提示
+PASS 20 岁未看过仍补一次（老档）
+PASS 看过 done.yujian 后不再显示
+PASS 其他提示已读不影响云游提示
+PASS 已读标志归一 · got={"backhillSeen":true,"yujianSeen":false} want={"backhillSeen":true,"yujianSeen":false}
+PASS 坏 done 表安全回退 · got={"backhillSeen":false,"yujianSeen":false} want={"backhillSeen":false,"yujianSeen":false}
+PASS 坏年份不误触发 · got=[false,false] want=[false,false]
+
+== Ⅱ 接线与既有入口 ==
+PASS scenes.js 引入 entry-guides 规则与文案
+PASS 宗门广场面板按 16 岁+灵根+未读挂后山引导（排在灵根卡前，390 首屏可见）
+PASS 后山引导可关（沿用 hour-tip × 标记已读）
+PASS 后山引导带「去后山」行动并走既有入口
+PASS 云游提示 18 岁触发（走既有日期判断）
+PASS 云游提示沿用 HOUR_TIPS.yujian 与 14 秒自收
+PASS 后山引导文案指向舆图与「更多」两处入口
+PASS 云游提示文案指向舆图与「更多」两处入口
+PASS 「更多」抽屉常驻后山入口（无隐藏/年龄门槛，指向 backhill）
+PASS 「更多」抽屉常驻云游入口占位（不指向 yujian.html）
+PASS 不新增独立入口页（复用既有 openBackhill/openYujian 占位）
+PASS 不新增/不改存档 key（模块不读写存储，沿用 lingxu.hour.v1）
+PASS 面板内按钮样式与 390 触控 ≥44px
+PASS 减少动效/低画质沿用全局降级（引导本身无动画）
+
+W7-D6 入口引导：PASS 30 · FAIL 0

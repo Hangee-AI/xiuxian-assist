@@ -1,0 +1,92 @@
+{
+  "steps": [
+    {
+      "t": "2026-12-20T04:27:43.658Z",
+      "name": "标题页",
+      "detail": "/"
+    },
+    {
+      "t": "2026-12-20T04:29:06.362Z",
+      "name": "后山秘境 backhill 三界门",
+      "detail": "http://127.0.0.1:45887/backhill.html?from=lingxu2d"
+    },
+    {
+      "t": "2026-12-20T04:30:58.183Z",
+      "name": "三界门推门进秘境",
+      "detail": "door=grove · portal=true · realmReady=true"
+    },
+    {
+      "t": "2026-12-20T04:31:02.143Z",
+      "name": "归灵墟回 2D 场景",
+      "detail": "http://127.0.0.1:45887/scenes.html?scene=realm"
+    },
+    {
+      "t": "2026-12-20T04:31:08.687Z",
+      "name": "回舆图",
+      "detail": "map"
+    }
+  ],
+  "checks": [
+    {
+      "name": "标题页无 petal / yujian.html 链接",
+      "ok": true,
+      "detail": "{\"petalLinks\":0,\"yujianHtmlLinks\":0,\"shijingBtn\":true}"
+    },
+    {
+      "name": "标题页「云游」保持占位、不进入 yujian 旧页",
+      "ok": true,
+      "detail": "{\"path\":\"/\",\"toast\":\"云游 · 大世界整备中，暂未开放。\"}"
+    },
+    {
+      "name": "标题 → 后山秘境进入 backhill.html",
+      "ok": true,
+      "detail": "http://127.0.0.1:45887/backhill.html?from=lingxu2d · spots=7"
+    },
+    {
+      "name": "三界门推门可进入秘境（secret-realm iframe 就绪）",
+      "ok": true,
+      "detail": "door=grove"
+    },
+    {
+      "name": "推门后「归·秘境」可回三界门",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "秘境归来可回舆图",
+      "ok": true,
+      "detail": "openingMapBtn=true · scene=map"
+    },
+    {
+      "name": "舆图无 petal / yujian.html 链接",
+      "ok": true,
+      "detail": "spots=后山秘境,御剑云游"
+    },
+    {
+      "name": "舆图「御剑云游」保持占位、不进入 yujian 旧页",
+      "ok": true,
+      "detail": "{\"path\":\"/scenes.html\",\"toast\":\"云游 · 大世界整备中，暂未开放。\"}"
+    },
+    {
+      "name": "舆图「后山秘境」进入 backhill.html",
+      "ok": true,
+      "detail": "http://127.0.0.1:45887/backhill.html?from=lingxu2d"
+    },
+    {
+      "name": "「说明」面板无 petal / yujian.html 入口",
+      "ok": true,
+      "detail": "{\"oldLinks\":0,\"hasYujian\":false,\"hasPetal\":false}"
+    },
+    {
+      "name": "dist 无 petal* 页面/产物（离线包不带风回原）",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "consoleErrors": [],
+  "startedAt": "2026-12-20T04:27:40.645Z",
+  "checksSummary": {
+    "pass": 11,
+    "fail": 0
+  }
+}

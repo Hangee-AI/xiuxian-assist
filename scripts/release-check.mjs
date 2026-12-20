@@ -32,6 +32,89 @@ if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
 if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
+/* ===================== R-22 v2 · 入口收口与发布包硬断言 ===================== */
+{
+  const mainSrc = read('src/main.js');
+  const scenesSrc = read('src/scenes.js');
+  const indexHtml = read('index.html');
+  const scenesHtml = read('scenes.html');
+  const pubSrc = read('scripts/publish.sh');
+  const packNow = read('scripts/pack.mjs');
+
+  check('标题页「后山秘境」入口指向 backhill.html',
+    /transitionTo\('\.\/backhill\.html\?from=lingxu2d'/.test(mainSrc));
+  check('舆图/秘境「后山秘境」入口指向 backhill.html',
+    /label: '后山秘境', act: 'backhill'/.test(scenesSrc) &&
+    /'\.\/backhill\.html\?from=lingxu2d'/.test(scenesSrc) &&
+    /'\.\/backhill\.html\?from=lingxu2d'/.test(scenesSrc));
+  const oldEntryLeaks = [];
+  for (const [name, txt] of [['index.html', indexHtml], ['scenes.html', scenesHtml], ['src/main.js', mainSrc], ['src/scenes.js', scenesSrc]]) {
+    if (/petal/i.test(txt)) oldEntryLeaks.push(`${name}: petal`);
+    if (/yujian\.html/.test(txt)) oldEntryLeaks.push(`${name}: yujian.html`);
+  }
+  check('主流程页面/入口不再引用 petal 或 yujian.html',
+    oldEntryLeaks.length === 0, oldEntryLeaks.length ? oldEntryLeaks.join(' | ') : '4 个文件均 0 处');
+  check('shijing.html 五景不再是后山入口（仅图鉴 / ?raw=1 直达）',
+    /href="\.\/shijing\.html\?raw=1"/.test(scenesSrc) &&
+    !/transitionTo\('\.\/shijing\.html/.test(scenesSrc) &&
+    !/shijing\.html\?from=/.test(scenesSrc + mainSrc));
+
+  const swSrc = read('sw.js');
+  const corePages = (/const CORE_PAGES = \[([\s\S]*?)\];/.exec(swSrc) || [null, ''])[1];
+  const coreAssets = (/const CORE_ASSETS = \[([\s\S]*?)\];/.exec(swSrc) || [null, ''])[1];
+  check('sw.js CORE_PAGES 含 backhill.html、清掉 yujian/petal 旧页',
+    /'\.\/backhill\.html'/.test(corePages) && !/yujian/.test(corePages) && !/petal/i.test(corePages));
+  check('sw.js CORE_ASSETS 含 backhill.js、清掉 yujian/petal 旧产物',
+    /'\.\/backhill\.js'/.test(coreAssets) && !/yujian/.test(coreAssets) && !/petal/i.test(coreAssets));
+  check('sw.js 未缓存旧页不再回落标题页冒充',
+    /离线：该页面未随本版交付/.test(swSrc) && !/petal2d/.test(swSrc) && !/yujian\.html/.test(swSrc));
+
+  check('publish.sh 强制 backhill.html/backhill.js 进发布包',
+    /for f in backhill\.html backhill\.js/.test(pubSrc) &&
+    /\[ ! -s "\$PORT\/\$f" \]/.test(pubSrc) &&
+    /for f in backhill\.html backhill\.js shijing\.html shijing\.js/.test(pubSrc));
+  check('publish.sh 硬断言禁止发布包含 petal2d/petal3d/petal*',
+    /find "\$PORT" -maxdepth 1 -name 'petal\*'/.test(pubSrc) &&
+    /发布树仍含已下线的风回原文件（petal2d \/ petal3d \/ petal\*）/.test(pubSrc));
+  check('publish.sh 不再构建/拷贝 petal 与 yujian 页面',
+    !/build-petal2d\.mjs/.test(pubSrc) && !/build-petal3d\.mjs/.test(pubSrc) &&
+    !/build-yujian\.mjs/.test(pubSrc) && !/petal2d\.html/.test(pubSrc) && !/yujian\.html/.test(pubSrc));
+  check('pack.mjs 必带 backhill.html/backhill.js 且无 petal 拷贝',
+    /'backhill\.html', 'backhill\.js'/.test(packNow) &&
+    /发布包不得包含 petal2d \/ petal3d \/ petal\*/.test(packNow) &&
+    !/['"]petal\.(?:html|js)['"]/.test(packNow) &&
+    !/['"]petal2d['"]/.test(packNow));
+
+  const listAll = (rel) => {
+    const abs = path.join(root, rel);
+    if (!fs.existsSync(abs)) return [];
+    const out = [];
+    const rec = (d) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) rec(p);
+        else out.push(path.relative(abs, p).split(path.sep).join('/'));
+      }
+    };
+    rec(abs);
+    return out;
+  };
+  const distPetal = listAll('dist').filter((f) => /(^|\/)petal/i.test(f));
+  check('dist 构建包不得包含 petal2d/petal3d/petal*',
+    distPetal.length === 0, distPetal.length ? `违规：${distPetal.slice(0, 12).join(', ')}` : '0 个');
+  check('dist 包含 backhill.html 与 backhill.js（非空）',
+    exists('dist/backhill.html') && fs.statSync(path.join(root, 'dist/backhill.html')).size > 0 &&
+    exists('dist/backhill.js') && fs.statSync(path.join(root, 'dist/backhill.js')).size > 0,
+    `html=${exists('dist/backhill.html') ? fs.statSync(path.join(root, 'dist/backhill.html')).size : 0} B / js=${exists('dist/backhill.js') ? fs.statSync(path.join(root, 'dist/backhill.js')).size : 0} B`);
+  if (exists('dist-share')) {
+    const sharePetal = listAll('dist-share').filter((f) => /(^|\/)petal/i.test(f));
+    check('发布目录 dist-share 不得包含 petal2d/petal3d/petal*',
+      sharePetal.length === 0, sharePetal.length ? `违规：${sharePetal.slice(0, 12).join(', ')}` : '0 个');
+    check('发布目录 dist-share 包含 backhill.html 与 backhill.js',
+      exists('dist-share/backhill.html') && exists('dist-share/backhill.js'));
+  }
+}
+
 // W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
 // 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
 const EXPECTED_VERSION = '1.0.0-rc.2';

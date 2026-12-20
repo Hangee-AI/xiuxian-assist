@@ -135,7 +135,8 @@ section('Ⅳ 主游戏 / 云游接线静态检查');
   ok('舆图热点能进云游', /if \(s\.act === 'yujian'\)[\s\S]{0,80}openYujian\('scenes'\)/.test(scenesJs));
   ok('更多面板有御剑云游', /id="btn-yujian"/.test(scenesHtml) && /btn-yujian[\s\S]{0,160}openYujian\('more'\)/.test(scenesJs));
   ok('秘境面板有御剑云游', /id="realm-yujian"/.test(scenesJs) && /realm-yujian[\s\S]{0,220}openYujian\('realm'\)/.test(scenesJs));
-  ok('进云游带 from=scenes', /yujian\.html\?from=\$\{encodeURIComponent\(from\)\}/.test(scenesJs));
+  ok('R-22 v2：旧云游页去入口（入口保留占位，不指向 yujian.html）',
+    !/yujian\.html/.test(scenesJs) && /function openYujian\([^)]*\)[\s\S]{0,160}云游 · 大世界整备中/.test(scenesJs));
   ok('云游落地可回主游戏', /id="cg-return"/.test(yujianHtml) && /goMainReturn/.test(yujianMain));
   ok('云游落地可进后山（保留）', /id="cg-shijing"/.test(yujianHtml) && /shijing\.html\?from=yujian/.test(yujianMain));
   ok('云游只写 yujian 键', /writeYujianSave\(save\)/.test(yujianMain) && !/setItem\([^)]*lingxu\.save\.v1/.test(yujianMain));

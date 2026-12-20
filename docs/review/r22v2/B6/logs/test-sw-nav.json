@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-20T04:39:04.254Z",
+  "dist": "/workspace/repo/dist",
+  "viewport": "1440x900",
+  "redirects": [
+    {
+      "from": "/index.html",
+      "to": "/"
+    },
+    {
+      "from": "/scenes.html",
+      "to": "/scenes"
+    },
+    {
+      "from": "/panorama.html",
+      "to": "/panorama"
+    },
+    {
+      "from": "/shijing.html",
+      "to": "/shijing"
+    },
+    {
+      "from": "/dungeon.html",
+      "to": "/dungeon"
+    },
+    {
+      "from": "/backhill.html",
+      "to": "/backhill"
+    },
+    {
+      "from": "/abyss.html",
+      "to": "/abyss"
+    },
+    {
+      "from": "/secret-realm.html",
+      "to": "/secret-realm"
+    },
+    {
+      "from": "/scenes.html?first=1",
+      "to": "/scenes?first=1"
+    },
+    {
+      "from": "/backhill.html",
+      "to": "/backhill"
+    },
+    {
+      "from": "/abyss.html",
+      "to": "/abyss"
+    },
+    {
+      "from": "/dungeon.html",
+      "to": "/dungeon"
+    },
+    {
+      "from": "/scenes.html?first=1",
+      "to": "/scenes?first=1"
+    },
+    {
+      "from": "/backhill.html",
+      "to": "/backhill"
+    },
+    {
+      "from": "/abyss.html",
+      "to": "/abyss"
+    },
+    {
+      "from": "/dungeon.html",
+      "to": "/dungeon"
+    }
+  ],
+  "redirectCount": 16,
+  "pass": 10,
+  "fail": 0,
+  "results": [
+    {
+      "name": "首访标题页加载 + SW ready + controller",
+      "ok": true,
+      "detail": "title=true ready=true controller=true"
+    },
+    {
+      "name": "首访等 SW ready 3 秒后点「启航」进入场景页",
+      "ok": true,
+      "detail": "click=clicked href=http://127.0.0.1:42643/scenes.html?first=1 sceneReady=true firstRunOn=false failedDocs=0"
+    },
+    {
+      "name": "刷新标题页后点「启航」进入场景页",
+      "ok": true,
+      "detail": "title=true controller=true click=clicked+confirm href=http://127.0.0.1:42643/scenes.html?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "核心页缓存存在且非 redirected 响应",
+      "ok": true,
+      "detail": "cache=lingxu-shell-v7 entries=69 scenes={\"status\":200,\"redirected\":false} index={\"status\":200,\"redirected\":false}"
+    },
+    {
+      "name": "离线直进标题页",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/ title=灵墟 · 仙途 failedDocs=0"
+    },
+    {
+      "name": "离线直进核心页 /scenes.html?first=1",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/scenes.html?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "离线直进核心页无后缀 /scenes?first=1",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/scenes?first=1 sceneReady=true failedDocs=0"
+    },
+    {
+      "name": "离线直进后山秘境 /backhill.html?from=lingxu2d",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/backhill.html?from=lingxu2d title=灵墟 · 后山秘境 failedDocs=0"
+    },
+    {
+      "name": "离线直进五景归档 /shijing.html?raw=1",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/shijing.html?raw=1#back title=灵墟 · 后山秘境 failedDocs=0"
+    },
+    {
+      "name": "离线直进剑狱 /dungeon.html?from=index",
+      "ok": true,
+      "detail": "href=http://127.0.0.1:42643/dungeon.html?from=index title=秘境 · 剑狱 failedDocs=0"
+    }
+  ]
+}

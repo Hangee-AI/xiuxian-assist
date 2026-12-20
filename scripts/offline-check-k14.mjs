@@ -1,9 +1,9 @@
 /**
- * 灵墟 · 断网三入口探针（K-14 / K-16 回归用）
+ * 灵墟 · 断网入口探针（K-14 / K-16 回归用）
  * ------------------------------------------------------------
- * 流程：在线首访 → 等服务安装完成（lingxu-shell-v3）→ 服务端真断网（socket destroy）
- *      → 依次打开 标题 / 后山秘境 / 云游（可选 scenes），记录标题、console error、
- *        未捕获异常、失败请求与关键视觉是否落位。
+ * 流程：在线首访 → 等服务安装完成 → 服务端真断网（socket destroy）
+ *      → 依次打开 标题 / 后山秘境(backhill) / 五景归档(shijing?raw=1) / scenes，
+ *        记录标题、console error、未捕获异常、失败请求与关键视觉是否落位。
  *
  * 用法：node scripts/offline-check-k14.mjs [--dist <dir>] [--json]
  */
@@ -167,7 +167,7 @@ try {
       const reqs = await c.keys();
       out.entries = reqs.length;
       const urls = reqs.map((r) => new URL(r.url).pathname);
-      for (const p of ['/index.html', '/scenes.html', '/shijing.html', '/yujian.html', '/dungeon.html', '/backhill.html']) {
+      for (const p of ['/index.html', '/scenes.html', '/shijing.html', '/dungeon.html', '/backhill.html']) {
         out.hasPages[p] = urls.includes(p);
       }
       out.hasKeyImage = urls.some((u) => /keyart-v3-a-1600\.webp$/.test(u));
@@ -190,14 +190,14 @@ try {
         art: img ? { complete: img.complete, w: img.naturalWidth, h: img.naturalHeight } : null,
       });
     })()`],
-    ['shijing', '/shijing.html', "!!window.__shijing", `(() => JSON.stringify({
+    ['backhill', '/backhill.html?from=lingxu2d', "!!(window.__backhill && window.__backhill.ready)", `(() => JSON.stringify({
       title: document.title,
-      ready: !!window.__shijing,
+      ready: !!(window.__backhill && window.__backhill.ready),
       canvas: !!document.querySelector('canvas'),
     }))()`],
-    ['yujian', '/yujian.html', "!!window.__yujian", `(() => JSON.stringify({
+    ['shijing', '/shijing.html?raw=1', "!!window.__shijing", `(() => JSON.stringify({
       title: document.title,
-      ready: !!window.__yujian,
+      ready: !!window.__shijing,
       canvas: !!document.querySelector('canvas'),
     }))()`],
     ['scenes', '/scenes.html', "!!window.__scene", `(() => JSON.stringify({
@@ -237,7 +237,7 @@ if (AS_JSON) {
   console.log(JSON.stringify({ generatedAt: new Date().toISOString(), dist: DIST, results }, null, 2));
 } else {
   console.log('\n断网三入口探针（SW ' + (results._sw?.keys?.[0] || '—') + ' · 缓存 ' + (results._sw?.entries ?? '?') + ' 条 · controller=' + results._sw?.controller + '）');
-  for (const k of ['title', 'shijing', 'yujian', 'scenes']) {
+  for (const k of ['title', 'backhill', 'shijing', 'scenes']) {
     const v = results[k];
     if (!v) continue;
     console.log(`${k.padEnd(8)} ok=${v.ok} title="${v.title || ''}" console=${v.consoleErrors} uncaught=${v.uncaught} failed=${v.failedRequests} ${v.failedUrls?.length ? '(' + v.failedUrls.slice(0, 3).join(', ') + ')' : ''}`);

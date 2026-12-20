@@ -50,6 +50,11 @@ execFileSync(process.execPath, [path.join(root, 'scripts', 'build-standalone.mjs
   cwd: root,
   stdio: 'inherit',
 });
+// R-22 v2：后山主入口必须随包，补打 dist/backhill.html + dist/backhill.js
+execFileSync(process.execPath, [path.join(root, 'scripts', 'build-backhill.mjs')], {
+  cwd: root,
+  stdio: 'inherit',
+});
 
 /* ------------------------------------------------------------------ *
  * 2. 组包
@@ -89,8 +94,8 @@ function copyDir(rel) {
   }
 }
 
-// 页面：3D 主场景 + 2D 命簿
-for (const f of ['灵墟.html', 'scenes.html', 'scenes.js']) copyFile(f);
+// 页面：3D 主场景 + 2D 命簿 + 后山主入口（R-22 v2 起必须进包）
+for (const f of ['灵墟.html', 'scenes.html', 'scenes.js', 'backhill.html', 'backhill.js']) copyFile(f);
 
 // GLB：heromanifest.js 里登场的每个节点
 for (const f of ['hero.glb', 'gate.glb', 'alchemy.glb', 'sword.glb', 'realm.glb', 'tribulation.glb']) {
@@ -107,8 +112,7 @@ if (FULL) {
   for (const d of ['abyss', 'beasts', 'dungeon', 'mega', 'realm', 'models', 'views', 'slice', 'anim']) {
     copyDir(`assets/${d}`);
   }
-  for (const f of ['backhill.html', 'backhill.js', 'abyss.html', 'abyss.js',
-    'dungeon.html', 'petal.html', 'petal.js']) {
+  for (const f of ['abyss.html', 'abyss.js', 'dungeon.html']) {
     copyFile(f);
   }
 }
@@ -117,6 +121,30 @@ if (missing.length) {
   console.error('\x1b[31m组包失败：以下资源在 dist 里不存在\x1b[0m');
   for (const m of missing) console.error('  - ' + m);
   process.exit(1);
+}
+// R-22 v2 硬断言：本地发布包不得包含风回原旧页/产物（petal2d / petal3d / petal*）
+const petalLeaks = [];
+{
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p);
+      else if (/^petal/i.test(ent.name)) petalLeaks.push(path.relative(STAGE, p).split(path.sep).join('/'));
+    }
+  };
+  walk(STAGE);
+}
+if (petalLeaks.length) {
+  console.error('\x1b[31m组包失败：发布包不得包含 petal2d / petal3d / petal* 旧文件\x1b[0m');
+  for (const f of petalLeaks) console.error('  - ' + f);
+  process.exit(1);
+}
+for (const f of ['backhill.html', 'backhill.js']) {
+  const p = path.join(STAGE, 'dist', f);
+  if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
+    console.error(`\x1b[31m组包失败：发布包缺少后山主入口 ${f}\x1b[0m`);
+    process.exit(1);
+  }
 }
 console.log(`  ✓ ${stat.files} 个文件 · ${mb(stat.bytes)}`);
 
@@ -172,7 +200,8 @@ const README = `灵墟 · 本地预览包（${DAY}）
   灵墟.html                3D 主场景（单文件）
   scenes.html / scenes.js  2D 命簿
   assets/                  GLB、天空全景、场景插画、立绘、序章视频
-${FULL ? '  含后山 / 心渊等完整场景资源。' : '  未含：后山秘境、心渊塔的大型场景资源（mega / realm 等），需要完整仓库另行分发。'}
+${FULL ? '  含心渊等完整场景资源。' : '  未含：后山/心渊塔的大型场景资源（mega / realm 等），需要完整仓库另行分发。'}
+  backhill.html / backhill.js  后山秘境主入口（三界门）
 
 四、其它
   端口固定 5291；想换端口可设环境变量 PORT 后再启动。

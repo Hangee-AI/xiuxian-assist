@@ -353,23 +353,25 @@ const main = async () => {
       check('#auto 旧链接仍自动进入 panorama.html', autoOk, await c.eval(`location.pathname`));
       await c.send('Page.navigate', { url: 'about:blank' });
 
-      /* 云游 / 后山 / 新开一世 路由保持 */
+      /* R-22 v2：后山秘境 → backhill；云游保持入口占位（不指向旧 yujian 页）；新开一世 → scenes */
       for (const [id, want, hold] of [
-        ['menu-yujian', 'yujian', 240],
-        ['menu-shijing', 'shijing', 380],
+        ['menu-yujian', '', 240],
+        ['menu-shijing', 'backhill', 380],
         ['menu-new', 'scenes', 200],
       ]) {
         await c.goto(`${BASE}/`, 150);
         await c.waitFor(`!!document.getElementById('menu-new')`, 5000);
         await c.eval(`document.getElementById('${id}').click()`);
-        const ok = await c.waitFor(`location.pathname.includes('/${want}')`, 8000);
+        const ok = want
+          ? await c.waitFor(`location.pathname.includes('/${want}')`, 8000)
+          : await c.waitFor(`/云游/.test(document.querySelector('#app .toast')?.textContent || '')`, 3000);
         const href = await c.eval(`location.href`);
         await c.send('Page.navigate', { url: 'about:blank' });
         await sleep(80);
-        const suffixOk = id === 'menu-yujian' ? /\?from=index/.test(href || '')
-          : id === 'menu-shijing' ? /\?from=index/.test(href || '')
-          : /\?first=1/.test(href || '');
-        check(`${id} 路由不变（${want}${id === 'menu-new' ? '?first=1' : '?from=index'}）`, ok && suffixOk, href);
+        const suffixOk = id === 'menu-shijing' ? /\?from=lingxu2d/.test(href || '')
+          : id === 'menu-new' ? /\?first=1/.test(href || '')
+          : true;
+        check(`${id} 路由（${want || '占位提示'}${id === 'menu-new' ? '?first=1' : id === 'menu-shijing' ? '?from=lingxu2d' : ''}）`, ok && suffixOk, href);
         void hold;
       }
     } finally { await c.close(); }

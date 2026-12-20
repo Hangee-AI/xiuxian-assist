@@ -1,23 +1,21 @@
 /* A-18F / K-19S · 《灵墟》网页版 Service Worker
  *   1) 首访即预缓存核心页面 + 主 JS/CSS（含 vite hash 产物）+ 字体子集（存在时）
- *   2) 断网时 shijing / yujian / dungeon / backhill 等核心页可直接离线进入，
+ *   2) 断网时 shijing / dungeon / backhill 等随包核心页可直接离线进入，
  *      不再统一回退标题页
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v5';
+const CACHE_VERSION = 'lingxu-shell-v7';
 
-/* 核心页面：断网可直达 */
+/* 核心页面：只列随发布包一起交付的页面；已下线旧页不进缓存 */
 const CORE_PAGES = [
   './',
   './index.html',
   './scenes.html',
   './panorama.html',
   './shijing.html',
-  './yujian.html',
   './dungeon.html',
   './backhill.html',
-  './petal2d.html',
   './abyss.html',
   './secret-realm.html',
 ];
@@ -28,8 +26,6 @@ const CORE_ASSETS = [
   './scenes-mobile-fix.css',
   './pano.js',
   './shijing.js',
-  './yujian.js',
-  './petal2d.js',
   './backhill.js',
   './abyss.js',
   './secret-realm.js',
@@ -193,15 +189,23 @@ async function navigationFallback(req) {
     const known = await cachedPage(cache, p);
     if (known) return known;
   }
-  for (const prefix of ['scenes', 'shijing', 'yujian', 'dungeon', 'backhill', 'petal2d', 'abyss', 'secret-realm', 'panorama']) {
+  for (const prefix of ['scenes', 'shijing', 'dungeon', 'backhill', 'abyss', 'secret-realm', 'panorama']) {
     if (url.pathname.startsWith('/' + prefix)) {
       const page = await cachedPage(cache, prefix + '.html');
       if (page) return page;
     }
   }
-  return (await cachedPage(cache, 'index.html'))
-    || cleanResponse(await cache.match('./'))
-    || Response.error();
+  /* 首页/首页无后缀才回退标题；其它未缓存路径不冒充标题页（防旧页 404 点开成标题页）。 */
+  if (!p || p === 'index.html' || p === 'index') {
+    return (await cachedPage(cache, 'index.html'))
+      || cleanResponse(await cache.match('./'))
+      || Response.error();
+  }
+  return new Response('离线：该页面未随本版交付。', {
+    status: 503,
+    statusText: 'Offline',
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
 }
 
 self.addEventListener('fetch', (event) => {
