@@ -1,0 +1,15 @@
+# H4only presence check
+local_ref=ABSENT
+# J branches must not be ancestors of HEAD
+W8-J1 ancestor=no
+W8-J2 ancestor=no
+W8-J3 ancestor=no
+W8-J4 ancestor=no
+# old B1/B2/B3 branches not ancestors (B-MIX supersedes)
+W8-B1 ancestor=no
+W8-B2 ancestor=no
+W8-B3 ancestor=no
+# B-MIX branch tip ancestor=no
+B-MIX commit 08463ce applied as cherry-pick tree: 57e8472 merge: deliver/W8-B-MIX B materials (commit 08463ce) into deliver/W8-INT2; exclude H5/J/petal3d base
+# petal3d changes vs main:
+NONE

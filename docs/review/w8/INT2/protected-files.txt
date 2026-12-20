@@ -1,0 +1,50 @@
+# Final tree protected-category files changed vs main
+M	index.html
+M	scenes.html
+M	scripts/release-check.mjs
+M	src/main.js
+M	src/scenes.js
+
+# Protected files presence in final tree
+src/scenes.js          e5467db220305a6013102e9427031ced724b9ba2
+scenes.html            65a69d0d085bfd608deb4fbf18d5998a2658c378
+src/bgm.js             5c5aa5d373b680693bb0521b94753276dd09849a
+src/audio.js           431c9dc4de0dfb0f6ce61ee50db7a96a1b582564
+src/title-theme.js     cad58a3b8d92da99958a1227b98d6b77af45a95d
+index.html             3c95ec428ad18cb0faab834cf20818da9fb681f2
+
+# H1-H4 branches protected-category files (for later H4only overlay reference)
+-- R21-H1
+   scripts/release-check.mjs
+   src/scenes.js
+-- R21-H2
+   index.html
+   public/assets/fonts/LICENSE-LXGWWenKai.txt
+   public/assets/fonts/LICENSE-MaShanZheng.txt
+   public/assets/fonts/LICENSE-ZCOOLXiaoWei.txt
+   public/assets/fonts/LXGWWenKai-subset.woff2
+   public/assets/fonts/MaShanZheng-subset.woff2
+   public/assets/fonts/ZCOOLXiaoWei-subset.woff2
+   src/main.js
+-- R21-H3
+   index.html
+   public/assets/fonts/LICENSE-LXGWWenKai.txt
+   public/assets/fonts/LICENSE-MaShanZheng.txt
+   public/assets/fonts/LICENSE-ZCOOLXiaoWei.txt
+   public/assets/fonts/LXGWWenKai-subset.woff2
+   public/assets/fonts/MaShanZheng-subset.woff2
+   public/assets/fonts/ZCOOLXiaoWei-subset.woff2
+   src/main.js
+   src/pano.js
+   src/prologue.js
+-- R21-H4
+   public/assets/fonts/LICENSE-LXGWWenKai.txt
+   public/assets/fonts/LICENSE-MaShanZheng.txt
+   public/assets/fonts/LICENSE-ZCOOLXiaoWei.txt
+   public/assets/fonts/LXGWWenKai-subset.woff2
+   public/assets/fonts/MaShanZheng-subset.woff2
+   public/assets/fonts/ZCOOLXiaoWei-subset.woff2
+   scripts/release-check.mjs
+   src/audio.js
+   src/bgm.js
+   src/title-theme.js
