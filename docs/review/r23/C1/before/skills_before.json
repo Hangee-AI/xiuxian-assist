@@ -1,0 +1,208 @@
+{
+  "nine": {
+    "ok": true,
+    "inputLatencyMs": 36.1,
+    "firstActive": {
+      "t": 0,
+      "active": true
+    },
+    "firstHit": null,
+    "maxHits": 0,
+    "cdAfter2s": 0,
+    "activeAfter12s": false,
+    "feedback": "九剑",
+    "buttons": [
+      {
+        "id": "nine",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "slash",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "orbit",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "seal",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "rain",
+        "cls": "skill",
+        "cd": ""
+      }
+    ]
+  },
+  "slash": {
+    "ok": true,
+    "inputLatencyMs": 27.1,
+    "firstActive": {
+      "t": 0,
+      "active": true
+    },
+    "firstHit": null,
+    "maxHits": 0,
+    "cdAfter2s": 0,
+    "activeAfter12s": false,
+    "feedback": "斩空诀",
+    "buttons": [
+      {
+        "id": "nine",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "slash",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "orbit",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "seal",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "rain",
+        "cls": "skill",
+        "cd": ""
+      }
+    ]
+  },
+  "orbit": {
+    "ok": true,
+    "inputLatencyMs": 33.3,
+    "firstActive": {
+      "t": 0,
+      "active": true
+    },
+    "firstHit": {
+      "t": 1.95,
+      "hits": 1
+    },
+    "maxHits": 3,
+    "cdAfter2s": 0,
+    "activeAfter12s": false,
+    "feedback": "七十二剑 · 命中 1",
+    "buttons": [
+      {
+        "id": "nine",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "slash",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "orbit",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "seal",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "rain",
+        "cls": "skill",
+        "cd": ""
+      }
+    ]
+  },
+  "seal": {
+    "ok": true,
+    "inputLatencyMs": 27.9,
+    "firstActive": {
+      "t": 0,
+      "active": true
+    },
+    "firstHit": null,
+    "maxHits": 0,
+    "cdAfter2s": 0,
+    "activeAfter12s": false,
+    "feedback": "翻天印",
+    "buttons": [
+      {
+        "id": "nine",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "slash",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "orbit",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "seal",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "rain",
+        "cls": "skill",
+        "cd": ""
+      }
+    ]
+  },
+  "rain": {
+    "ok": true,
+    "inputLatencyMs": 32,
+    "firstActive": {
+      "t": 0,
+      "active": true
+    },
+    "firstHit": {
+      "t": 2.45,
+      "hits": 4
+    },
+    "maxHits": 4,
+    "cdAfter2s": 11.95,
+    "activeAfter12s": false,
+    "feedback": "万剑归一 · 命中 4",
+    "buttons": [
+      {
+        "id": "nine",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "slash",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "orbit",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "seal",
+        "cls": "skill",
+        "cd": ""
+      },
+      {
+        "id": "rain",
+        "cls": "skill cooling",
+        "cd": "12"
+      }
+    ]
+  }
+}

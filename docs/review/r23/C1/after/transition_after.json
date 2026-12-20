@@ -1,0 +1,16 @@
+{
+  "canLand": true,
+  "landOk": true,
+  "overlayClass": "show",
+  "overlayStyle": "opacity 0.16s cubic-bezier(0.2, 0.7, 0.3, 1)",
+  "leave": {
+    "leaving": true,
+    "leaveJumped": false,
+    "transitionMs": 420
+  },
+  "transitionMs": 420,
+  "tuningTransition": {
+    "ms": 420,
+    "skipMs": 60
+  }
+}

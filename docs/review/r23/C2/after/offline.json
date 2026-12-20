@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "hop": "offline-title",
+      "ok": true,
+      "title": "灵墟 · 仙途"
+    },
+    {
+      "hop": "offline-title->map",
+      "ok": true,
+      "url": "http://127.0.0.1:59901/scenes.html?scene=map"
+    },
+    {
+      "hop": "offline-map->backhill",
+      "ok": true,
+      "ff": {
+        "readyMs": 1760,
+        "firstFrameMs": 6296,
+        "sinceBootMs": 62338,
+        "dclMs": 62,
+        "marks": {
+          "boot": 61,
+          "assets": 1080,
+          "props": 1496,
+          "atmosphere": 1692,
+          "resize": 1692,
+          "compile": 1760
+        }
+      }
+    },
+    {
+      "hop": "offline-backhill->yunjian",
+      "ok": true,
+      "timings": {
+        "readyAt": 885,
+        "firstFrameAt": 885,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "software": true,
+        "dpr": 1,
+        "transitionMs": 420
+      }
+    },
+    {
+      "hop": "offline-yunjian->backhill",
+      "ok": true,
+      "navMs": 422
+    },
+    {
+      "hop": "offline-backhill->map",
+      "ok": true,
+      "url": "http://127.0.0.1:59901/scenes.html?scene=map"
+    }
+  ],
+  "errors": [],
+  "swController": true,
+  "pageErrors": []
+}

@@ -1,0 +1,1257 @@
+{
+  "nine": {
+    "ok": true,
+    "blockedAt05": false,
+    "blockFeedback": "九剑 · 冷却 1.8s",
+    "inputLatencyMs": 28.6,
+    "firstCast": {
+      "t": 0.02
+    },
+    "firstActive": {
+      "t": 0.14
+    },
+    "firstHit": {
+      "t": 0.22,
+      "hits": 1
+    },
+    "maxHits": 2,
+    "target": {
+      "x": 40.91980209577714,
+      "y": 29.329472053858993,
+      "z": 223.09799040716092,
+      "type": "rock",
+      "faceDist": 12,
+      "yaw": 0.759,
+      "px": 32.7,
+      "pz": 214.4
+    },
+    "cdAfter5s": 0,
+    "activeAfter5s": false,
+    "tuning": {
+      "windup": 0.1,
+      "effectDur": 1.15,
+      "cd": 2.2,
+      "impactDelay": 0
+    },
+    "button": {
+      "cls": "skill ready",
+      "cd": "",
+      "fill": "0%",
+      "cdVar": "0.000"
+    },
+    "samples": [
+      {
+        "t": 0.02,
+        "cd": 2.18,
+        "windup": 0.083,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.22,
+        "cd": 2.02,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.42,
+        "cd": 1.85,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.62,
+        "cd": 1.68,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.82,
+        "cd": 1.52,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.02,
+        "cd": 1.35,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.22,
+        "cd": 1.18,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.42,
+        "cd": 1.02,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 1.62,
+        "cd": 0.85,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 1.82,
+        "cd": 0.68,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 2.02,
+        "cd": 0.52,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 2.22,
+        "cd": 0.35,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 2.42,
+        "cd": 0.18,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 2.62,
+        "cd": 0.02,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 2.82,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 3.02,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 3.22,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 3.42,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 3.62,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 3.82,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 4.02,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 4.22,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 4.42,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 4.62,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 4.82,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      },
+      {
+        "t": 5.02,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 2
+      }
+    ]
+  },
+  "slash": {
+    "ok": true,
+    "blockedAt05": false,
+    "blockFeedback": "斩空诀 · 冷却 2.6s",
+    "inputLatencyMs": 15.4,
+    "firstCast": {
+      "t": 0.02
+    },
+    "firstActive": {
+      "t": 0.16
+    },
+    "firstHit": {
+      "t": 0.16,
+      "hits": 1
+    },
+    "maxHits": 1,
+    "target": {
+      "x": -36.88623547317592,
+      "y": 29.364609279444725,
+      "z": 161.979422884315,
+      "type": "post",
+      "faceDist": 12,
+      "yaw": -2.025,
+      "px": -26.1,
+      "pz": 167.2
+    },
+    "cdAfter5s": 0,
+    "activeAfter5s": false,
+    "tuning": {
+      "windup": 0.12,
+      "effectDur": 0.36,
+      "cd": 3,
+      "impactDelay": 0
+    },
+    "button": {
+      "cls": "skill ready",
+      "cd": "",
+      "fill": "0%",
+      "cdVar": "0.000"
+    },
+    "samples": [
+      {
+        "t": 0.02,
+        "cd": 2.98,
+        "windup": 0.103,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.22,
+        "cd": 2.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.42,
+        "cd": 2.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.62,
+        "cd": 2.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.82,
+        "cd": 2.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.02,
+        "cd": 2.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.22,
+        "cd": 1.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.42,
+        "cd": 1.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.62,
+        "cd": 1.65,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.82,
+        "cd": 1.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.02,
+        "cd": 1.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.22,
+        "cd": 1.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.42,
+        "cd": 0.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.62,
+        "cd": 0.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.82,
+        "cd": 0.65,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.02,
+        "cd": 0.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.22,
+        "cd": 0.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.42,
+        "cd": 0.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.62,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.82,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.02,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.22,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.42,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.62,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.82,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 5.02,
+        "cd": 0,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      }
+    ]
+  },
+  "orbit": {
+    "ok": true,
+    "blockedAt05": false,
+    "blockFeedback": "七十二剑 · 冷却 9.6s",
+    "inputLatencyMs": 19.6,
+    "firstCast": {
+      "t": 0.02
+    },
+    "firstActive": {
+      "t": 0.22
+    },
+    "firstHit": {
+      "t": 0.5,
+      "hits": 1
+    },
+    "maxHits": 1,
+    "target": {
+      "x": 4.3344493677463,
+      "y": 28.508058631143406,
+      "z": 232.7066094502759,
+      "type": "post",
+      "faceDist": 8,
+      "yaw": 0.082,
+      "px": 3.7,
+      "pz": 224.7
+    },
+    "cdAfter5s": 5.82,
+    "activeAfter5s": true,
+    "tuning": {
+      "windup": 0.18,
+      "effectDur": 6,
+      "cd": 10,
+      "impactDelay": 0
+    },
+    "button": {
+      "cls": "skill cooling",
+      "cd": "5.8",
+      "fill": "58.2%",
+      "cdVar": "0.582"
+    },
+    "samples": [
+      {
+        "t": 0.02,
+        "cd": 9.98,
+        "windup": 0.163,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.22,
+        "cd": 9.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.42,
+        "cd": 9.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.62,
+        "cd": 9.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.82,
+        "cd": 9.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.02,
+        "cd": 9.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.22,
+        "cd": 8.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.42,
+        "cd": 8.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.62,
+        "cd": 8.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.82,
+        "cd": 8.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.02,
+        "cd": 8.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.22,
+        "cd": 8.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.42,
+        "cd": 7.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.62,
+        "cd": 7.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.82,
+        "cd": 7.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.02,
+        "cd": 7.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.22,
+        "cd": 7.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.42,
+        "cd": 7.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.62,
+        "cd": 6.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.82,
+        "cd": 6.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.02,
+        "cd": 6.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.22,
+        "cd": 6.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.42,
+        "cd": 6.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.62,
+        "cd": 6.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.82,
+        "cd": 5.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 5.02,
+        "cd": 5.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      }
+    ]
+  },
+  "seal": {
+    "ok": true,
+    "blockedAt05": false,
+    "blockFeedback": "翻天印 · 冷却 6.6s",
+    "inputLatencyMs": 13.6,
+    "firstCast": {
+      "t": 0.02
+    },
+    "firstActive": {
+      "t": 0.18
+    },
+    "firstHit": {
+      "t": 0.6,
+      "hits": 1
+    },
+    "maxHits": 1,
+    "target": {
+      "x": 30.737884995638,
+      "y": 30.878906439804208,
+      "z": 156.22873066441716,
+      "type": "post",
+      "faceDist": 20,
+      "yaw": 2.229,
+      "px": 14.9,
+      "pz": 168.5
+    },
+    "cdAfter5s": 2.82,
+    "activeAfter5s": false,
+    "tuning": {
+      "windup": 0.14,
+      "effectDur": 1.8,
+      "cd": 7,
+      "impactDelay": 0.36
+    },
+    "button": {
+      "cls": "skill cooling",
+      "cd": "2.8",
+      "fill": "40.2%",
+      "cdVar": "0.402"
+    },
+    "samples": [
+      {
+        "t": 0.02,
+        "cd": 6.98,
+        "windup": 0.123,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.22,
+        "cd": 6.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.42,
+        "cd": 6.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.62,
+        "cd": 6.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 0.82,
+        "cd": 6.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.02,
+        "cd": 6.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.22,
+        "cd": 5.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.42,
+        "cd": 5.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.62,
+        "cd": 5.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.82,
+        "cd": 5.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.02,
+        "cd": 5.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.22,
+        "cd": 5.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.42,
+        "cd": 4.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.62,
+        "cd": 4.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.82,
+        "cd": 4.65,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.02,
+        "cd": 4.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.22,
+        "cd": 4.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.42,
+        "cd": 4.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.62,
+        "cd": 3.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.82,
+        "cd": 3.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.02,
+        "cd": 3.65,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.22,
+        "cd": 3.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.42,
+        "cd": 3.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.62,
+        "cd": 3.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 4.82,
+        "cd": 2.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 5.02,
+        "cd": 2.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 1
+      }
+    ]
+  },
+  "rain": {
+    "ok": true,
+    "blockedAt05": false,
+    "blockFeedback": "万剑归一 · 冷却 24s",
+    "inputLatencyMs": 21.1,
+    "firstCast": {
+      "t": 0.02
+    },
+    "firstActive": {
+      "t": 0.36
+    },
+    "firstHit": {
+      "t": 1.48,
+      "hits": 1
+    },
+    "maxHits": 3,
+    "target": {
+      "x": 35.841712129346924,
+      "y": 32.431894837691836,
+      "z": 128.87503425035126,
+      "type": "post",
+      "faceDist": 16,
+      "yaw": 2.53,
+      "px": 26.7,
+      "pz": 142
+    },
+    "cdAfter5s": 19.82,
+    "activeAfter5s": false,
+    "tuning": {
+      "windup": 0.3,
+      "effectDur": 3.1,
+      "cd": 24,
+      "impactDelay": 0.95
+    },
+    "button": {
+      "cls": "skill cooling",
+      "cd": "20",
+      "fill": "82.6%",
+      "cdVar": "0.826"
+    },
+    "samples": [
+      {
+        "t": 0.02,
+        "cd": 23.98,
+        "windup": 0.283,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.22,
+        "cd": 23.82,
+        "windup": 0.117,
+        "active": false,
+        "casting": true,
+        "hits": 0
+      },
+      {
+        "t": 0.42,
+        "cd": 23.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.62,
+        "cd": 23.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 0.82,
+        "cd": 23.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 1.02,
+        "cd": 23.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 1.22,
+        "cd": 22.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 1.42,
+        "cd": 22.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 0
+      },
+      {
+        "t": 1.62,
+        "cd": 22.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 1.82,
+        "cd": 22.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.02,
+        "cd": 22.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.22,
+        "cd": 22.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.42,
+        "cd": 21.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.62,
+        "cd": 21.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 2.82,
+        "cd": 21.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.02,
+        "cd": 21.48,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.22,
+        "cd": 21.32,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 1
+      },
+      {
+        "t": 3.42,
+        "cd": 21.15,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 3.62,
+        "cd": 20.98,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 3.82,
+        "cd": 20.82,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 4.02,
+        "cd": 20.65,
+        "windup": 0,
+        "active": true,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 4.22,
+        "cd": 20.48,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 4.42,
+        "cd": 20.32,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 4.62,
+        "cd": 20.15,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 4.82,
+        "cd": 19.98,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 3
+      },
+      {
+        "t": 5.02,
+        "cd": 19.82,
+        "windup": 0,
+        "active": false,
+        "casting": false,
+        "hits": 3
+      }
+    ]
+  }
+}

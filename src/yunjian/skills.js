@@ -16,12 +16,14 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 const easeIn = (t) => Math.pow(clamp(t, 0, 1), 2.4);
 
+/* R-23 C1：逐技能前摇（windup，秒）+ 持续/冷却口径。
+ * 前摇期间只出「起手」聚气与按钮高亮，到点才真正出招；五技能均给可见反馈。 */
 export const SKILLS = [
-  { id: 'nine', name: '九剑', key: 'KeyZ', keyLabel: 'Z', digit: 'Digit1', cd: 2.2, color: 0xffe2a0, touch: 'nine' },
-  { id: 'slash', name: '斩空诀', key: 'KeyX', keyLabel: 'X', digit: 'Digit2', cd: 3.0, color: 0xa9e2ff, touch: 'slash' },
-  { id: 'orbit', name: '七十二剑', key: 'KeyV', keyLabel: 'V', digit: 'Digit3', cd: 10.0, color: 0x9fe8d8, touch: 'orbit' },
-  { id: 'seal', name: '翻天印', key: 'KeyB', keyLabel: 'B', digit: 'Digit4', cd: 7.0, color: 0xffb066, touch: 'seal' },
-  { id: 'rain', name: '万剑归一', key: 'KeyN', keyLabel: 'N', digit: 'Digit5', cd: 24.0, color: 0xffd0e0, touch: 'rain' },
+  { id: 'nine', name: '九剑', key: 'KeyZ', keyLabel: 'Z', digit: 'Digit1', cd: 2.2, windup: 0.10, effectDur: 1.15, color: 0xffe2a0, touch: 'nine' },
+  { id: 'slash', name: '斩空诀', key: 'KeyX', keyLabel: 'X', digit: 'Digit2', cd: 3.0, windup: 0.12, effectDur: 0.36, color: 0xa9e2ff, touch: 'slash' },
+  { id: 'orbit', name: '七十二剑', key: 'KeyV', keyLabel: 'V', digit: 'Digit3', cd: 10.0, windup: 0.18, effectDur: 6.0, color: 0x9fe8d8, touch: 'orbit' },
+  { id: 'seal', name: '翻天印', key: 'KeyB', keyLabel: 'B', digit: 'Digit4', cd: 7.0, windup: 0.14, effectDur: 1.8, impactDelay: 0.36, color: 0xffb066, touch: 'seal' },
+  { id: 'rain', name: '万剑归一', key: 'KeyN', keyLabel: 'N', digit: 'Digit5', cd: 24.0, windup: 0.30, effectDur: 3.1, impactDelay: 0.95, color: 0xffd0e0, touch: 'rain' },
 ];
 
 function swordGeometry() {
@@ -38,14 +40,26 @@ export class Skills {
     this.surfaceAt = opts.surfaceAt;
     this.onCast = opts.onCast || (() => {});
     this.onHit = opts.onHit || (() => {});
+    this.onBlocked = opts.onBlocked || (() => {});
     this.low = !!opts.low;
     this.time = 0;
     this.casts = 0;
     this.hits = 0;
     this.lastSkill = '';
+    this.lastBlocked = null;
+    this.lastHitAt = 0;
 
     this.cds = {};
-    for (const s of SKILLS) this.cds[s.id] = 0;
+    this.windups = {};
+    this.pending = new Map();
+    this.readyAt = {};
+    this.wasCooling = {};
+    this.readyTimers = {};
+    for (const s of SKILLS) {
+      this.cds[s.id] = 0;
+      this.windups[s.id] = 0;
+      this.wasCooling[s.id] = false;
+    }
 
     this.root = new THREE.Group();
     scene.add(this.root);
@@ -91,6 +105,19 @@ export class Skills {
     this.root.add(this.rainMesh);
     this.rainFx = { active: false, t: 0, dur: 3.1, x: 0, z: 0, gy: 0, wave: 0, items: [] };
     this.buildRainFx();
+
+    /* 起手聚气环：前摇期间在身前亮起，给「按到了/正在起手」的明确视觉反馈。 */
+    this.chargeRing = new THREE.Mesh(
+      new THREE.RingGeometry(1.0, 1.22, 40).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })
+    );
+    this.chargeRing.visible = false;
+    this.root.add(this.chargeRing);
+    this.chargeGlow = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: this.glowTex, color: 0xffe2a0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+    );
+    this.chargeGlow.visible = false;
+    this.root.add(this.chargeGlow);
 
     this.dummy = new THREE.Object3D();
     this.qTmp = new THREE.Quaternion();
@@ -185,9 +212,13 @@ export class Skills {
   }
 
   trigger(id, flightIn) {
-    if (this.cds[id] > 0) return false;
     const def = SKILLS.find((s) => s.id === id);
     if (!def) return false;
+    if (this.cds[id] > 0 || this.pending.has(id)) {
+      this.lastBlocked = { id, cd: +this.cds[id].toFixed(2), windup: this.pending.has(id) };
+      this.onBlocked(def, this.cds[id], this.pending.has(id));
+      return false;
+    }
     const flight = flightIn || this.flight;
     if (!flight) return false;
     this.flight = flight;
@@ -195,12 +226,65 @@ export class Skills {
     this.casts++;
     this.lastSkill = id;
     this.onCast(def);
+    const w = Math.max(0, Number(def.windup) || 0);
+    if (w > 0) {
+      this.pending.set(id, { t: 0, dur: w });
+      this.windups[id] = w;
+    } else {
+      this.launch(id, flight);
+    }
+    return true;
+  }
+
+  launch(id, flight) {
+    this.windups[id] = 0;
     if (id === 'nine') this.castNine(flight);
     else if (id === 'slash') this.castSlash(flight);
     else if (id === 'orbit') this.castOrbit(flight);
     else if (id === 'seal') this.castSeal(flight);
     else if (id === 'rain') this.castRain(flight);
-    return true;
+  }
+
+  updateCharge(dt, flight) {
+    let any = false;
+    let nextId = null;
+    for (const [id, p] of this.pending) {
+      p.t += dt;
+      this.windups[id] = Math.max(0, p.dur - p.t);
+      if (p.t >= p.dur) {
+        this.pending.delete(id);
+        this.launch(id, flight);
+      } else {
+        any = true;
+        if (!nextId) nextId = id;
+      }
+    }
+    const ring = this.chargeRing;
+    const glow = this.chargeGlow;
+    if (!any) {
+      ring.visible = false;
+      glow.visible = false;
+      ring.material.opacity = 0;
+      glow.material.opacity = 0;
+      return;
+    }
+    const def = SKILLS.find((s) => s.id === nextId);
+    const w = this.windups[nextId] || 0;
+    const total = Math.max(0.05, def?.windup || 0.1);
+    const k = 1 - clamp(w / total, 0, 1);
+    const wx = flight.pos.x + flight.fwd.x * 3.4;
+    const wy = flight.pos.y + flight.fwd.y * 3.4;
+    const wz = flight.pos.z + flight.fwd.z * 3.4;
+    ring.visible = true;
+    glow.visible = true;
+    ring.position.set(wx, wy, wz);
+    ring.scale.setScalar(1.0 + k * 2.6);
+    ring.material.color.setHex(def?.color || 0xffe2a0);
+    ring.material.opacity = 0.25 + 0.65 * k;
+    glow.position.set(wx, wy, wz);
+    glow.material.color.setHex(def?.color || 0xffe2a0);
+    glow.material.opacity = 0.25 + 0.55 * k;
+    glow.scale.setScalar(6 + k * 8);
   }
 
   castNine(flight) {
@@ -322,6 +406,7 @@ export class Skills {
   reportHit(def, hits, point) {
     if (!hits || !hits.length) return;
     this.hits += hits.length;
+    this.lastHitAt = this.time;
     this.onHit({ def, hits, x: point?.x ?? hits[0].x, y: point?.y ?? hits[0].y, z: point?.z ?? hits[0].z });
   }
 
@@ -331,6 +416,7 @@ export class Skills {
     for (const s of SKILLS) {
       if (this.cds[s.id] > 0) this.cds[s.id] = Math.max(0, this.cds[s.id] - dt);
     }
+    this.updateCharge(dt, flight);
     this.updateNine(dt, flight);
     this.updateSlash(dt, flight);
     this.updateOrbit(dt, flight, time);
@@ -564,14 +650,41 @@ export class Skills {
       if (!el) continue;
       const cd = this.cds[s.id];
       const cooling = cd > 0.05;
+      if (cooling !== this.wasCooling[s.id]) {
+        if (!cooling && this.wasCooling[s.id]) {
+          el.classList.remove('ready');
+          void el.offsetWidth;
+          el.classList.add('ready');
+          clearTimeout(this.readyTimers[s.id]);
+          this.readyTimers[s.id] = setTimeout(() => el.classList.remove('ready'), 340);
+          this.readyAt[s.id] = this.time;
+        }
+        this.wasCooling[s.id] = cooling;
+      }
       el.classList.toggle('cooling', cooling);
+      el.classList.toggle('casting', this.pending.has(s.id));
+      const ratio = cooling ? clamp(cd / s.cd, 0, 1) : 0;
+      el.style.setProperty('--cd', ratio.toFixed(3));
+      const fill = el.querySelector('.cd-fill');
+      if (fill) fill.style.width = `${(ratio * 100).toFixed(1)}%`;
       const num = el.querySelector('.cd-num');
       if (num) num.textContent = cooling ? (cd >= 10 ? Math.ceil(cd) : cd.toFixed(1)) : '';
     }
   }
 
   reset() {
-    for (const s of SKILLS) this.cds[s.id] = 0;
+    for (const s of SKILLS) {
+      this.cds[s.id] = 0;
+      this.windups[s.id] = 0;
+      this.wasCooling[s.id] = false;
+      clearTimeout(this.readyTimers[s.id]);
+      const el = this.buttons.get(s.id);
+      if (el) el.classList.remove('cooling', 'casting', 'ready');
+    }
+    this.pending.clear();
+    this.chargeRing.visible = false;
+    this.chargeGlow.visible = false;
+    this.lastBlocked = null;
     for (const s of this.nine) s.active = false;
     this.nineMesh.visible = false;
     this.orbit.active = false;
@@ -597,9 +710,14 @@ export class Skills {
   state() {
     return {
       cds: Object.fromEntries(SKILLS.map((s) => [s.id, +this.cds[s.id].toFixed(2)])),
+      windup: Object.fromEntries(SKILLS.map((s) => [s.id, +(this.windups[s.id] || 0).toFixed(3)])),
+      casting: Object.fromEntries(SKILLS.map((s) => [s.id, this.pending.has(s.id)])),
       casts: this.casts,
       hits: this.hits,
       last: this.lastSkill,
+      lastBlocked: this.lastBlocked,
+      lastHitAt: +Number(this.lastHitAt || 0).toFixed(2),
+      readyAt: Object.fromEntries(SKILLS.map((s) => [s.id, this.readyAt[s.id] == null ? null : +this.readyAt[s.id].toFixed(2)])),
       active: {
         nine: this.nine.some((s) => s.active),
         slash: this.slashFx.active || this.dash.active,
@@ -607,6 +725,9 @@ export class Skills {
         seal: this.sealFx.active,
         rain: this.rainFx.active,
       },
+      tuning: Object.fromEntries(SKILLS.map((s) => [s.id, {
+        windup: s.windup, effectDur: s.effectDur, cd: s.cd, impactDelay: s.impactDelay || 0,
+      }])),
     };
   }
 }

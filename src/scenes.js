@@ -188,7 +188,7 @@ const SCENES = {
       { x: 69, y: 54.5, label: '藏经阁', act: 'library', plaque: true },
       { x: 28.5, y: 52, label: '炼丹房', act: 'alchemy', plaque: true },
       { x: 48.7, y: 41.8, label: '剑冢', act: 'sword', plaque: true },
-      { x: 57.5, y: 22, label: '后山秘境', act: 'realm', plaque: true },
+      { x: 57.5, y: 22, label: '后山秘境', act: 'backhill', plaque: true },
       { x: 78, y: 18, label: '渡劫台', act: 'tribulation', plaque: true },
       { x: 9, y: 84, label: '外围迷雾森林', act: 'forest', plaque: true },
       { x: 88, y: 77, label: '洞府 · 你的地方', act: 'cave', plaque: true },
@@ -1419,8 +1419,7 @@ document.getElementById('btn-bag')?.addEventListener('click', () => openPanel('b
 document.getElementById('btn-sect')?.addEventListener('click', () => openPanel('sect'));
 document.getElementById('btn-shijing')?.addEventListener('click', () => {
   sfx('click');
-  save();
-  transitionTo('./shijing.html?from=scenes', 'backhill');
+  openBackhill(true);
 });
 document.getElementById('btn-yujian')?.addEventListener('click', () => {
   sfx('click');
@@ -6403,10 +6402,11 @@ function openBackhill(fromScene = false) {
     return;
   }
   save();
-  // 纯代码 3D「后山秘境」（五景）+ 观景录：和舆图、命簿同一份存档。旧的 backhill.html 已不在线上。
+  // R-23 C2：后山主入口回到 backhill.html（三界门 hub），与灵墟山大世界双向联动。
   // 嵌在全景里的时候（账本 iframe）：交给父页整页跳，别把后山秘境塞进覆盖层里。
-  if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href: './shijing.html?from=scenes' }, '*'); } catch { /* ignore */ } return; }
-  transitionTo('./shijing.html?from=scenes', 'backhill');
+  const href = './backhill.html?from=lingxu2d';
+  if (EMBED) { try { parent.postMessage({ type: 'lx-goto', href }, '*'); } catch { /* ignore */ } return; }
+  transitionTo(href, 'backhill');
 }
 
 /* J-01 · 御剑云游入口：记住进云游前的位置，回来仍落原处。
@@ -6705,7 +6705,7 @@ function bindRealm() {
   if (shijingBtn) {
     shijingBtn.addEventListener('click', () => {
       save();
-      transitionTo('./shijing.html?from=realm', 'backhill');
+      openBackhill(true);
     });
   }
   // J-01：秘境面板的御剑云游入口；落地回主游戏后结算见闻与奖励。
@@ -10535,9 +10535,9 @@ function afterFirstPaint(fn) {
 }
 afterFirstPaint(() => {
   if (!PORTAL_2D) {
-    // 后山秘境页（shijing.html）是否随这一版发布：CF Pages 对不存在的路径会回退到 index，
+    // 后山秘境页（backhill.html）是否随这一版发布：CF Pages 对不存在的路径会回退到 index，
     // 只看状态码会被骗，得认页面标题。
-    probeHtmlHead('./shijing.html', /后山秘境<\/title>/).then((ok) => { backhillReady = ok; });
+    probeHtmlHead('./backhill.html', /后山秘境<\/title>/).then((ok) => { backhillReady = ok; });
     /* Pages 的 SPA 回退会让 HEAD 对未发布的页面也回 200（实际是 index.html），必须看内容标题。 */
     probeHtmlHead('./abyss.html', /灵墟 · 心渊/).then((ok) => {
       abyssReady = ok;

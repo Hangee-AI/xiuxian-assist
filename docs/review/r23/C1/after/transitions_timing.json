@@ -1,0 +1,45 @@
+{
+  "env": "headless Chrome / SwiftShader",
+  "cases": {
+    "yunjian_land_normal": {
+      "navMs": 430,
+      "target": "backhill.html?from=yunjian"
+    },
+    "yunjian_land_skip100ms": {
+      "navMs": 102,
+      "skipKey": "Escape@100ms"
+    },
+    "backhill_to_yunjian_normal": {
+      "navMs": 575
+    },
+    "backhill_to_yunjian_skip80ms": {
+      "navMs": 102,
+      "skipKey": "Enter@80ms"
+    },
+    "backhill_to_map_normal": {
+      "navMs": 407,
+      "url": "scenes.html?scene=map"
+    },
+    "backhill_to_map_skip80ms": {
+      "navMs": 97,
+      "skipKey": "Escape@80ms"
+    },
+    "portal_open_skip": {
+      "openClsMs": 0,
+      "cls": "open",
+      "disp": "block",
+      "skipRevealMs": 61,
+      "closeMs": 6499,
+      "timing": {
+        "openAt": 17155,
+        "revealAt": 17191,
+        "revealMs": 36,
+        "closedAt": 0,
+        "closeMs": null,
+        "revealDelay": 60,
+        "revealFallback": 1200,
+        "closeAnimMs": 300
+      }
+    }
+  }
+}

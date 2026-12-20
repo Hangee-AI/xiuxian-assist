@@ -24,18 +24,56 @@ const qs = new URLSearchParams(location.search);
 const LOW_Q = qs.get('q') === 'low' || qs.get('lowq') === '1';
 const DEG = Math.PI / 180;
 
-/* 飞得起来的数 */
-const CRUISE = 28;
-const THRUST = 44;
-const BOOST = 66;
-const SLOW = 9;
-const VMIN = 6;
-const VMAX = 88;
-const CLEAR = 2.5;
-const DASH_SPEED = 84;
-const DASH_TIME = 0.4;
-const DASH_CD = 1.2;
-const TRANSITION_MS = 480;
+/* 飞得起来的数（R-23 C1 手感重调：线性加速度 + 阻尼跟随，不瞬满/不急停）
+ * 对照基线 fb2852f：只有指数 rate（0.72/1.9/1.35）、无显式加速度上限、转向跟随 7.5、爬升 15m/s。 */
+const FLIGHT = Object.freeze({
+  CRUISE: 28,
+  THRUST: 46,
+  BOOST: 68,
+  SLOW: 8,
+  VMIN: 5,
+  VMAX: 86,
+  CLEAR: 2.4,
+  DASH_SPEED: 82,
+  DASH_TIME: 0.34,
+  DASH_CD: 1.05,
+  /* m/s²：W 推 / 借风 / 松手回落 / S 收风 / 冲刺 */
+  ACCEL_THRUST: 12,
+  ACCEL_BOOST: 26,
+  ACCEL_RETURN: 7.5,
+  ACCEL_CRUISE: 9,
+  DECEL_BRAKE: 24,
+  ACCEL_DASH: 150,
+  /* 转向 / 俯仰：held 键角速度 rad/s + 阻尼跟随 rate */
+  TURN_HELD: 1.45,
+  YAW_FOLLOW: 6.0,
+  PITCH_FOLLOW: 5.2,
+  ROLL_DAMP: 4.8,
+  ROLL_MAX: 0.56,
+  TURN_ROLL_DIV: 1.55,
+  /* 爬升 / 下降 m/s + 阻尼 rate */
+  CLIMB_SPEED: 10.5,
+  CLIMB_DAMP: 3.4,
+  /* 贴地：离地 < HUG_ALT 时轻柔回平 + 软垫上推 */
+  HUG_ALT: 5.2,
+  HUG_LEVEL_RATE: 3.6,
+  FLOOR_DAMP: 9.0,
+  FLOOR_PUSH: 10.0,
+  GRAV_SCALE: 0.62,
+});
+const CRUISE = FLIGHT.CRUISE;
+const THRUST = FLIGHT.THRUST;
+const BOOST = FLIGHT.BOOST;
+const SLOW = FLIGHT.SLOW;
+const VMIN = FLIGHT.VMIN;
+const VMAX = FLIGHT.VMAX;
+const CLEAR = FLIGHT.CLEAR;
+const DASH_SPEED = FLIGHT.DASH_SPEED;
+const DASH_TIME = FLIGHT.DASH_TIME;
+const DASH_CD = FLIGHT.DASH_CD;
+/* R-23 C1 转场：盖层 160ms 入 + 120ms 停 + 140ms 余量 = 420ms；任意键/点击可立即跳。 */
+const TRANSITION_MS = 420;
+const TRANSITION_SKIP_MS = 60;
 const LAND_RADIUS = 150;
 
 const damp = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
@@ -246,9 +284,12 @@ const skills = new Skills(scene, {
   low: LOW_Q,
   canCast: () => mode === 'fly' && !journalOpen,
   onCast: (def) => {
-    setFeedback(def.name, false);
-    flight.bump = Math.max(flight.bump, def.id === 'seal' || def.id === 'rain' ? 0.34 : 0.14);
-    if (def.id === 'rain' || def.id === 'seal') flashScreen(def.id === 'rain');
+    setFeedback(def.windup > 0 ? `${def.name} · 起手` : def.name, false);
+    flight.bump = Math.max(flight.bump, def.id === 'seal' || def.id === 'rain' ? 0.2 : 0.1);
+    if (def.id === 'rain' || def.id === 'seal') flashScreen(false);
+  },
+  onBlocked: (def, cd, winding) => {
+    setFeedback(winding ? `${def.name} · 起手中` : `${def.name} · 冷却 ${cd >= 10 ? Math.ceil(cd) : cd.toFixed(1)}s`, false);
   },
   onHit: ({ def, hits, x, y, z }) => {
     setFeedback(`${def.name} · 命中 ${hits.length}`, true);
@@ -260,6 +301,7 @@ const skills = new Skills(scene, {
       particles.burst(h.x, h.y + 1.4, h.z, [cc.r, cc.g, cc.b], LOW_Q ? 8 : 14, 4.2);
     }
     if (def.id === 'rain' || def.id === 'seal') flashScreen(def.id === 'rain');
+    else flashScreen(false);
   },
 });
 
@@ -452,6 +494,16 @@ function setPaused(on) {
   }
 }
 
+let leaveJumped = false;
+function leaveToBackhillNow() {
+  if (leaveJumped) return false;
+  leaveJumped = true;
+  clearTimeout(leaveTimer);
+  // 保持盖层，直到后山页自己的 #veil 接手；不出现两页之间无反馈的空窗。
+  window.location.href = './backhill.html?from=yunjian';
+  return true;
+}
+
 function landToBackhill() {
   if (mode !== 'fly' || journalOpen) return false;
   if (!canLandNow()) {
@@ -460,16 +512,20 @@ function landToBackhill() {
     return false;
   }
   leaving = true;
+  leaveJumped = false;
   mode = 'leaving';
   document.exitPointerLock?.();
   save = markLanding(save, { now: Date.now() });
   persist();
-  if (transitionEl) transitionEl.classList.add('show');
+  if (transitionEl) {
+    transitionEl.classList.add('show');
+    transitionEl.setAttribute('aria-hidden', 'false');
+  }
   if (promptEl) promptEl.classList.remove('show');
+  setFeedback('落风 · 三界门（任意键跳过）', false);
+  window.__yunjianLeaveAt = performance.now();
   clearTimeout(leaveTimer);
-  leaveTimer = setTimeout(() => {
-    window.location.href = './backhill.html?from=yunjian';
-  }, TRANSITION_MS);
+  leaveTimer = setTimeout(leaveToBackhillNow, TRANSITION_MS);
   return true;
 }
 
@@ -544,6 +600,11 @@ function skillByKey(code) {
 
 window.addEventListener('keydown', (e) => {
   const k = e.code;
+  if (mode === 'leaving') {
+    e.preventDefault();
+    if (!e.repeat) leaveToBackhillNow();
+    return;
+  }
   if (e.repeat && !/^(KeyW|KeyS|KeyA|KeyD|Arrow|Shift|Space|KeyC)/.test(k)) return;
   if (k === 'KeyJ') {
     e.preventDefault();
@@ -642,6 +703,12 @@ $('#btn-pause-journal')?.addEventListener('click', () => {
 });
 $('#btn-to-start')?.addEventListener('click', backToStart);
 $('#j-close')?.addEventListener('click', () => toggleJournal(false));
+/* R-23 C1：落地盖层可点击跳过（键盘同样可跳）。 */
+transitionEl?.addEventListener('pointerdown', (e) => {
+  if (mode !== 'leaving') return;
+  e.preventDefault();
+  leaveToBackhillNow();
+});
 
 /* ------------------------------ 镜头 ------------------------------ */
 
@@ -708,20 +775,20 @@ function updateFly(dt) {
   const yawPrev = flight.yaw;
   const pitchPrev = flight.pitch;
 
-  if (keys.left) { lookYaw += 1.65 * dt; lookIdle = 0; }
-  if (keys.right) { lookYaw -= 1.65 * dt; lookIdle = 0; }
+  if (keys.left) { lookYaw += FLIGHT.TURN_HELD * dt; lookIdle = 0; }
+  if (keys.right) { lookYaw -= FLIGHT.TURN_HELD * dt; lookIdle = 0; }
   const anyLook = !!drag || locked || keys.left || keys.right || keys.up || keys.down || touchState.up || touchState.down;
   if (anyLook) lookIdle = 0;
   else lookIdle += dt;
   if (lookIdle > 2.8) lookPitch = damp(lookPitch, -0.02, 0.35, dt);
 
-  flight.yaw = dampAngle(flight.yaw, lookYaw, 7.5, dt);
-  flight.pitch = damp(flight.pitch, lookPitch, 6, dt);
+  flight.yaw = dampAngle(flight.yaw, lookYaw, FLIGHT.YAW_FOLLOW, dt);
+  flight.pitch = damp(flight.pitch, lookPitch, FLIGHT.PITCH_FOLLOW, dt);
   let dy = flight.yaw - yawPrev;
   dy = Math.atan2(Math.sin(dy), Math.cos(dy));
   flight.turnRate = damp(flight.turnRate, dy / Math.max(dt, 1e-4), 8, dt);
   flight.pitchRate = damp(flight.pitchRate, (flight.pitch - pitchPrev) / Math.max(dt, 1e-4), 8, dt);
-  flight.roll = damp(flight.roll, clamp(flight.turnRate / 1.7, -1, 1) * 0.62, 5.2, dt);
+  flight.roll = damp(flight.roll, clamp(flight.turnRate / FLIGHT.TURN_ROLL_DIV, -1, 1) * FLIGHT.ROLL_MAX, FLIGHT.ROLL_DAMP, dt);
 
   // 借风 / 冲刺 / 冷却
   if (flight.dashCd > 0) flight.dashCd = Math.max(0, flight.dashCd - dt);
@@ -734,19 +801,24 @@ function updateFly(dt) {
   flight.boosting = damp(flight.boosting, wantBoost ? 1 : 0, wantBoost ? 5.5 : 2.6, dt);
 
   // 速度：自动巡航 + W 推/S 收 + Shift 借风 + 俯冲换速
+  // R-23 C1：按目标速度与实际差用「加速度上限」逼近；起速/回落/刹停各有独立加速度。
   let target = CRUISE;
   if (keys.brake) target = SLOW;
   else if (keys.throttle) target = THRUST;
   if (flight.boosting > 0.02) target = lerp(target, BOOST, flight.boosting);
   if (flight.dashT > 0) target = Math.max(target, DASH_SPEED);
-  const grav = -Math.sin(flight.pitch) * 16 * (flight.boosting > 0.3 ? 1.08 : 0.86);
-  const rate = flight.boosting > 0.3 ? 1.35 : keys.brake ? 1.9 : 0.72;
-  flight.speed += ((target - flight.speed) * rate + grav) * dt;
-  flight.speed = clamp(flight.speed, VMIN, VMAX);
+  const grav = -Math.sin(flight.pitch) * 16 * FLIGHT.GRAV_SCALE * (flight.boosting > 0.3 ? 1.08 : 1);
+  const diff = target - flight.speed;
+  let accel;
+  if (flight.dashT > 0 && diff > 0) accel = FLIGHT.ACCEL_DASH;
+  else if (diff > 0) accel = flight.boosting > 0.3 ? FLIGHT.ACCEL_BOOST : keys.throttle ? FLIGHT.ACCEL_THRUST : FLIGHT.ACCEL_CRUISE;
+  else accel = keys.brake ? FLIGHT.DECEL_BRAKE : FLIGHT.ACCEL_RETURN;
+  const dv = clamp(diff, -accel * dt, accel * dt);
+  flight.speed = clamp(flight.speed + dv + grav * dt, VMIN, VMAX);
 
-  // 升 / 降
+  // 升 / 降：不改「一按就弹」，用低阻尼跟随给爬升一段柔和起步。
   const climbIn = ((keys.up || touchState.up) ? 1 : 0) - ((keys.down || touchState.down) ? 1 : 0);
-  flight.vy = damp(flight.vy, climbIn * 15, 4.5, dt);
+  flight.vy = damp(flight.vy, climbIn * FLIGHT.CLIMB_SPEED, FLIGHT.CLIMB_DAMP, dt);
 
   const cp = Math.cos(flight.pitch);
   flight.fwd.set(Math.sin(flight.yaw) * cp, Math.sin(flight.pitch), Math.cos(flight.yaw) * cp);
@@ -771,15 +843,26 @@ function updateFly(dt) {
     }
   }
 
-  // 地表 / 水面软垫
+  // 地表 / 水面软垫（R-23 C1：贴地柔垫 + 自动回平，俯冲不会一头砸死）
   let floor = surfaceAt(flight.pos.x, flight.pos.z) + CLEAR;
   const dpool = Math.hypot(flight.pos.x - POOL_CENTER.x, flight.pos.z - POOL_CENTER.z);
   if (dpool < POOL_CENTER.r && flight.pos.y < WORLD.waterY + 1.4) floor = Math.max(floor, WORLD.waterY + 1.4);
+  const hug = flight.pos.y - surfaceAt(flight.pos.x, flight.pos.z);
+  if (hug < CLEAR + FLIGHT.HUG_ALT) {
+    // 贴地气流：接近地面时逐渐把俯仰/侧倾托回平，保留手动抬头/低头操作权。
+    const near = clamp(1 - (hug - CLEAR) / FLIGHT.HUG_ALT, 0, 1);
+    if (!keys.up && !keys.down && !touchState.up && !touchState.down && flight.pitch < 0.02) {
+      flight.pitch = damp(flight.pitch, 0.02, FLIGHT.HUG_LEVEL_RATE * near, dt);
+    }
+    flight.roll = damp(flight.roll, 0, 2.6 * near, dt);
+  }
   if (flight.pos.y < floor) {
-    flight.pos.y = damp(flight.pos.y, floor, 12, dt);
+    const depth = floor - flight.pos.y;
+    flight.vy = Math.max(flight.vy, depth * FLIGHT.FLOOR_PUSH);
+    flight.pos.y = damp(flight.pos.y, floor, FLIGHT.FLOOR_DAMP, dt);
     if (flight.pos.y < floor - 1.6) flight.pos.y = floor - 1.6;
-    flight.bump = Math.max(flight.bump, 0.1);
-    if (flight.pitch < 0) flight.pitch = damp(flight.pitch, 0, 7, dt);
+    flight.bump = Math.max(flight.bump, 0.08);
+    if (flight.pitch < 0.02) flight.pitch = damp(flight.pitch, 0.02, 6, dt);
   }
   if (flight.pos.y > 360) {
     flight.pos.y = damp(flight.pos.y, 360, 4, dt);
@@ -975,6 +1058,11 @@ function loop(now) {
     last = now;
     return;
   }
+  /* R-23 C1：落地盖层期间不重渲染，避免软件渲染把 420ms 跳转定时器拖长。 */
+  if (mode === 'leaving') {
+    last = now;
+    return;
+  }
   let rawDt = (now - last) / 1000;
   last = now;
   if (!Number.isFinite(rawDt) || rawDt < 0) rawDt = 0;
@@ -1035,8 +1123,18 @@ requestAnimationFrame(loop);
 
 if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs.has('mode')) {
   const debugApi = {
-    version: 'R22v2-B5',
+    version: 'R23-C1',
     key: YUNJIAN_KEY,
+    tuning: () => ({ ...FLIGHT, TRANSITION_MS, TRANSITION_SKIP_MS }),
+    /* 自动化测试：直接驱动按键状态（避免无头键盘事件节流）。 */
+    setInput: (patch = {}) => {
+      for (const k of Object.keys(keys)) if (k in patch) keys[k] = !!patch[k];
+      if ('boost' in patch) touchState.boost = !!patch.boost;
+      if ('up' in patch) touchState.up = !!patch.up;
+      if ('down' in patch) touchState.down = !!patch.down;
+      return { ...keys };
+    },
+    leave: () => ({ leaving, leaveJumped, transitionMs: TRANSITION_MS }),
     legacyKey: LEGACY_YUJIAN_KEY,
     ready: () => !!window.__yunjianReady,
     timings: () => ({

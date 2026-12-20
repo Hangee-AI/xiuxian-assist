@@ -11775,23 +11775,66 @@ function toggleSound() {
  *   入口：backhill.html?from=yunjian（自大世界后山锚点落风而来）
  *   出口：回 · 大世界 → yunjian.html?spawn=backhill（盖层 460ms，总转场 ≤1.2s）
  * 不改后山环境/推门/存档代码；B4 改 backhill 环境时按本 query 契约保留此出口。 */
-const YUNJIAN_TRANSITION_MS = 460;
+const YUNJIAN_TRANSITION_MS = 380;
+const YUNJIAN_TRANSITION_SKIP_MS = 60;
+const HOME_TRANSITION_MS = 380;
 const TO_YUNJIAN_URL = './yunjian.html?spawn=backhill';
 let yunjianLeaving = false;
+let homeLeaving = false;
+let leaveJumped = false;
+let leaveTimer = 0;
+let leaveTarget = '';
+
+/* R-23 C1/C2：盖层转场统一入口（时长/缓动在 backhill.html #yj-transition，
+ * 160ms 淡入；任意键或点击可立即跳；页内不发黑屏等待）。 */
+function showCoverAndGo(target, kicker, title, sub, marker) {
+  leaveTarget = target;
+  leaveJumped = false;
+  const tr = document.getElementById('yj-transition');
+  if (tr) {
+    const k = tr.querySelector('.yj-tr-kicker');
+    const t = tr.querySelector('.yj-tr-title');
+    const s = tr.querySelector('.yj-tr-sub');
+    if (k && kicker) k.textContent = kicker;
+    if (t && title) t.textContent = title;
+    if (s && sub) s.textContent = sub;
+    tr.classList.add('show');
+    tr.setAttribute('aria-hidden', 'false');
+  }
+  window[marker] = performance.now();
+  clearTimeout(leaveTimer);
+  leaveTimer = setTimeout(jumpLeave, HOME_TRANSITION_MS);
+}
+function jumpLeave() {
+  if (leaveJumped || !leaveTarget) return false;
+  leaveJumped = true;
+  clearTimeout(leaveTimer);
+  location.href = leaveTarget;
+  return true;
+}
+window.addEventListener('keydown', (e) => {
+  if (!leaveTarget || leaveJumped) return;
+  if (e.repeat) return;
+  if (!['Escape', 'Enter', 'Space', 'KeyE', 'KeyR'].includes(e.code)) return;
+  e.preventDefault();
+  jumpLeave();
+}, { capture: true });
+document.getElementById('yj-transition')?.addEventListener('pointerdown', (e) => {
+  if (!leaveTarget || leaveJumped) return;
+  e.preventDefault();
+  jumpLeave();
+});
+
 function goYunjian() {
-  if (yunjianLeaving) return false;
+  if (yunjianLeaving || homeLeaving) return false;
   yunjianLeaving = true;
   sfx('click');
-  const tr = document.getElementById('yj-transition');
-  if (tr) tr.classList.add('show');
-  window.__backhillYunjianLeaveAt = performance.now();
-  setTimeout(() => {
-    location.href = TO_YUNJIAN_URL;
-  }, YUNJIAN_TRANSITION_MS);
+  showCoverAndGo(TO_YUNJIAN_URL, '御 剑 · 回 灵 墟 山', '云 游 · 大 世 界', '后山三界门 · 落风处 · 任意键跳过', '__backhillYunjianLeaveAt');
   return true;
 }
 
 function goHome() {
+  if (homeLeaving) return false;
   sfx('click');
   /* 嵌在灵墟里：把「归」交还给父页面，由它关闭 iframe 并结算信物。 */
   if (EMBED) {
@@ -11800,28 +11843,35 @@ function goHome() {
     } catch {}
     return;
   }
-  /* 从 2D 灵墟秘境面板另开一页进来：回到秘境面板，不走 3D 主城。 */
-  if (QUERY.get('from') === 'lingxu2d') {
-    try {
-      if (window.opener && !window.opener.closed) {
-        window.opener.postMessage({ type: 'lingxu:backhill-return' }, location.origin);
-        window.close();
-        setTimeout(() => {
-          location.href = './scenes.html?scene=realm';
-        }, 120);
-        return;
-      }
-    } catch {}
-    location.href = './scenes.html?scene=realm';
-    return;
-  }
   /* 另开一页时也通知一声，原来的灵墟页签能立刻刷新状态。 */
   try {
     if (window.opener && !window.opener.closed) {
       window.opener.postMessage({ type: 'lingxu:backhill-return' }, location.origin);
     }
   } catch {}
-  location.href = './index.html?from=backhill#auto';
+  const from = QUERY.get('from') || '';
+  /* R-23 C2：自舆图 / 大世界落风而来 → 回舆图（scenes.html?scene=map），带盖层不黑屏。 */
+  if (from === 'lingxu2d' || from === 'yunjian') {
+    homeLeaving = true;
+    /* 若是从 2D 另开页进来的，原页还在；通知后在本页回舆图，避免 window.close 后空窗。 */
+    if (from === 'lingxu2d') {
+      try {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage({ type: 'lingxu:backhill-return' }, location.origin);
+        }
+      } catch {}
+    }
+    showCoverAndGo('./scenes.html?scene=map', '归 · 灵 墟', '舆 图', '山门风歇 · 任意键跳过', '__backhillHomeLeaveAt');
+    return true;
+  }
+  if (from === 'realm') {
+    homeLeaving = true;
+    showCoverAndGo('./scenes.html?scene=realm', '归 · 灵 墟', '后 山', '秘境灯还亮着 · 任意键跳过', '__backhillHomeLeaveAt');
+    return true;
+  }
+  homeLeaving = true;
+  showCoverAndGo('./index.html?from=backhill#auto', '归 · 灵 墟', '山 门', '风把你送回山门外 · 任意键跳过', '__backhillHomeLeaveAt');
+  return true;
 }
 
 function onKeyDown(e) {
@@ -11863,7 +11913,11 @@ function onKeyDown(e) {
     return;
   }
   if (portalOpen) {
-    if (e.key === 'Escape') closePortal();
+    if (e.key === 'Escape') { closePortal(); e.preventDefault(); }
+    else if (e.key === 'Enter' || e.key === ' ' || e.key === 'e' || e.key === 'E') {
+      const skip = portal.__skipReveal;
+      if (skip && !portal.classList.contains('reveal')) { skip(); e.preventDefault(); }
+    }
     return;
   }
   if (dialogueOpen) {
@@ -12176,6 +12230,12 @@ const PORTALS = {
 let portalOpen = false;
 let currentGame = null;
 let closeTimer = null;
+let portalOpenAt = 0;
+let portalRevealAt = 0;
+let portalCloseAt = 0;
+const PORTAL_REVEAL_DELAY = 60;
+const PORTAL_REVEAL_FALLBACK = 1200;
+const PORTAL_CLOSE_MS = 300;
 
 function setHubActive(on) {
   hubActive = on;
@@ -12192,8 +12252,11 @@ function openPortal(id) {
   const spot = spots.find((s) => s.id === id);
   portalOpen = true;
   currentGame = id;
+  portalOpenAt = performance.now();
+  portalRevealAt = 0;
   setHubActive(false);
   setPrompt('');
+  window.__backhillPortalAt = portalOpenAt;
 
   // 从入口在屏幕上的位置展开
   if (spot) {
@@ -12209,7 +12272,7 @@ function openPortal(id) {
 
   pvKicker.textContent = def.kicker;
   pvTitle.textContent = def.title;
-  pvSub.textContent = def.sub;
+  pvSub.textContent = `${def.sub} · 点击跳过`;
   pbKicker.textContent = def.barKicker;
   pbName.textContent = def.name;
   pbNote.textContent = def.note;
@@ -12218,32 +12281,48 @@ function openPortal(id) {
   portal.classList.add('open');
   portal.setAttribute('aria-hidden', 'false');
   clearTimeout(closeTimer);
+  window.__backhillPortalOpenClsMs = Math.round(performance.now() - portalOpenAt);
 
   frameWrap.innerHTML = '';
-  const iframe = document.createElement('iframe');
-  iframe.title = def.name;
-  iframe.allow = 'fullscreen; autoplay; gamepad; pointer-lock; accelerometer; gyroscope';
-  iframe.setAttribute('allowfullscreen', '');
-  iframe.src = def.url;
-  frameWrap.appendChild(iframe);
-
+  let iframe = null;
   let revealed = false;
   const reveal = () => {
     if (revealed || !portalOpen) return;
     revealed = true;
+    portalRevealAt = performance.now();
+    window.__backhillPortalRevealAt = portalRevealAt;
+    portal.dataset.revealMs = String(Math.round(portalRevealAt - portalOpenAt));
     portal.classList.add('reveal');
     try {
-      iframe.focus();
+      iframe?.focus?.();
     } catch {}
   };
-  iframe.addEventListener('load', () => setTimeout(reveal, 260));
-  setTimeout(reveal, 7000);
+  /* 推门可跳过点：等待 iframe 时点盖层/按 Enter/Space 立即揭开；Esc 取消关闭。 */
+  const skipOnce = () => {
+    if (portalOpen && !revealed) reveal();
+  };
+  portal.__skipReveal = skipOnce;
+  /* 先让推门盖层落一帧（有按下去的即时反馈），再挂 iframe；
+   * 兜底 1.2s 从挂 iframe 之前就开始计时，子页慢也不会一直卡在「正在推门」。 */
+  setTimeout(reveal, PORTAL_REVEAL_FALLBACK);
+  setTimeout(() => {
+    if (!portalOpen) return;
+    iframe = document.createElement('iframe');
+    iframe.title = def.name;
+    iframe.allow = 'fullscreen; autoplay; gamepad; pointer-lock; accelerometer; gyroscope';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.src = def.url;
+    frameWrap.appendChild(iframe);
+    iframe.addEventListener('load', () => setTimeout(reveal, PORTAL_REVEAL_DELAY));
+  }, 60);
 }
 
 function closePortal() {
   if (!portalOpen) return;
   sfx('click');
   portalOpen = false;
+  portalCloseAt = performance.now();
+  portal.__skipReveal = null;
   /* 烬灯是独立的整包小游戏，不写后山存档；只记一笔"进去过"。 */
   if (currentGame === 'court') {
     try {
@@ -12253,18 +12332,20 @@ function closePortal() {
   portal.classList.remove('reveal');
   clearTimeout(closeTimer);
   const frameEl = frameWrap.firstElementChild;
+  /* R-23 C1：先把子页卸下，别让重 iframe 拖住归秘境的盖层定时器。 */
+  if (frameEl) {
+    try {
+      frameEl.src = 'about:blank';
+    } catch {}
+  }
+  frameWrap.innerHTML = '';
   closeTimer = setTimeout(() => {
-    if (frameEl) {
-      try {
-        frameEl.src = 'about:blank';
-      } catch {}
-      frameWrap.innerHTML = '';
-    }
     portal.classList.remove('open');
     portal.setAttribute('aria-hidden', 'true');
+    window.__backhillPortalClosedAt = performance.now();
     setHubActive(true);
     updateStatus();
-  }, 760);
+  }, PORTAL_CLOSE_MS);
   currentGame = null;
 }
 
@@ -12356,6 +12437,13 @@ window.addEventListener('message', (e) => {
 $('#p-close').addEventListener('click', () => {
   closePortal();
   setTimeout(updateStatus, 300);
+});
+/* R-23 C1：推门盖层可点击跳过等待（只在尚未揭开时生效）。 */
+document.querySelector('#portal .p-veil')?.addEventListener('pointerdown', (e) => {
+  if (!portalOpen || portal.classList.contains('reveal')) return;
+  e.preventDefault();
+  const skip = portal.__skipReveal;
+  if (skip) skip();
 });
 $('#btn-home').addEventListener('click', goHome);
 const yunjianBtn = document.getElementById('btn-yunjian');
@@ -13145,6 +13233,8 @@ window.addEventListener('resize', resize);
 
 function tick(now) {
   requestAnimationFrame(tick);
+  /* R-23 C1/C2：盖层已落下，停止重渲染，让 380ms 跳转定时器不被软件渲染卡住。 */
+  if (leaveTarget) return;
   if (!hubActive || paused) return;
   const rawDt = (now - prev) / 1000;
   const dt = Math.min(rawDt, 0.08);
@@ -13684,6 +13774,22 @@ async function boot() {
     yunjianOut: () => goYunjian(),
     yunjianUrl: TO_YUNJIAN_URL,
     yunjianTransitionMs: YUNJIAN_TRANSITION_MS,
+    homeOut: () => goHome(),
+    portalTiming: () => ({
+      openAt: Math.round(portalOpenAt),
+      revealAt: Math.round(portalRevealAt),
+      revealMs: portalRevealAt ? Math.round(portalRevealAt - portalOpenAt) : null,
+      closedAt: Math.round(portalCloseAt),
+      closeMs: portalCloseAt && window.__backhillPortalClosedAt ? Math.round(window.__backhillPortalClosedAt - portalCloseAt) : null,
+      revealDelay: PORTAL_REVEAL_DELAY,
+      revealFallback: PORTAL_REVEAL_FALLBACK,
+      closeAnimMs: PORTAL_CLOSE_MS,
+    }),
+    transitionTiming: () => ({
+      yunjianMs: YUNJIAN_TRANSITION_MS,
+      homeMs: HOME_TRANSITION_MS,
+      skipMs: YUNJIAN_TRANSITION_SKIP_MS,
+    }),
     scene,
     camera,
     renderer,
@@ -14480,7 +14586,7 @@ async function boot() {
 
 boot().catch((e) => {
   errBox.textContent += 'BOOT ' + (e?.message || e) + '\n';
-  vnote.textContent = '秘境未能展开：' + (e?.message || e);
+  vnote.innerHTML = `秘境未能展开：${String(e?.message || e).replace(/[<>&]/g, '')}　<a href="./scenes.html?scene=map" style="color:#e8c98a">回舆图</a> · <a href="./index.html" style="color:#e8c98a">回标题</a>`;
   if (bhLoader) {
     bhLoader.state.error = String((e && e.message) || e);
     window.__lxLoading = bhLoader.state;

@@ -1,0 +1,211 @@
+{
+  "fps": 15,
+  "durationSec": 30,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "frames": 490,
+  "phases": [
+    {
+      "name": "skill-nine",
+      "fromFrame": 165,
+      "toFrame": 220
+    },
+    {
+      "name": "skill-slash",
+      "fromFrame": 220,
+      "toFrame": 275
+    },
+    {
+      "name": "skill-orbit",
+      "fromFrame": 275,
+      "toFrame": 335
+    },
+    {
+      "name": "skill-seal",
+      "fromFrame": 335,
+      "toFrame": 395
+    },
+    {
+      "name": "skill-rain",
+      "fromFrame": 395,
+      "toFrame": 460
+    }
+  ],
+  "skills": {
+    "nine": {
+      "setup": {
+        "ok": true,
+        "px": 32.657280618221606,
+        "pz": 214.39564940988132,
+        "py": 33.70636992125518,
+        "yaw": 0.7594786475398602,
+        "target": {
+          "x": 40.91980209577714,
+          "y": 29.329472053858993,
+          "z": 223.09799040716092,
+          "type": "rock"
+        }
+      },
+      "frames": 55,
+      "firstHit": 0.13,
+      "maxHits": 2,
+      "firstActive": 0.07,
+      "windup": true,
+      "cdAfter": 0,
+      "hits": 2
+    },
+    "slash": {
+      "setup": {
+        "ok": true,
+        "px": -26.10415950766715,
+        "pz": 167.24694961647288,
+        "py": 33.70564538644904,
+        "yaw": -2.0252378206786306,
+        "target": {
+          "x": -36.88623547317592,
+          "y": 29.364609279444725,
+          "z": 161.979422884315,
+          "type": "post"
+        }
+      },
+      "frames": 55,
+      "firstHit": 0.07,
+      "maxHits": 1,
+      "firstActive": 0.07,
+      "windup": true,
+      "cdAfter": 0,
+      "hits": 1
+    },
+    "orbit": {
+      "setup": {
+        "ok": true,
+        "px": 3.6787644044415253,
+        "pz": 224.73352490106308,
+        "py": 35.70044873519937,
+        "yaw": 0.08205266125126424,
+        "target": {
+          "x": 4.3344493677463,
+          "y": 28.508058631143406,
+          "z": 232.7066094502759,
+          "type": "post"
+        }
+      },
+      "frames": 60,
+      "firstHit": 0.4,
+      "maxHits": 1,
+      "firstActive": 0.13,
+      "windup": true,
+      "cdAfter": 6,
+      "hits": 1
+    },
+    "seal": {
+      "setup": {
+        "ok": true,
+        "px": 14.916984294209012,
+        "pz": 168.46388906124733,
+        "py": 36.32282166167277,
+        "yaw": 2.2290772885078014,
+        "target": {
+          "x": 30.737884995638,
+          "y": 30.878906439804208,
+          "z": 156.22873066441716,
+          "type": "post"
+        }
+      },
+      "frames": 60,
+      "firstHit": 0.47,
+      "maxHits": 1,
+      "firstActive": 0.13,
+      "windup": true,
+      "cdAfter": 3,
+      "hits": 1
+    },
+    "rain": {
+      "setup": {
+        "ok": true,
+        "px": 26.656989136130832,
+        "pz": 141.9762121950205,
+        "py": 37.378965021267746,
+        "yaw": 2.5301550616969806,
+        "target": {
+          "x": 35.841712129346924,
+          "y": 32.431894837691836,
+          "z": 128.87503425035126,
+          "type": "post"
+        }
+      },
+      "frames": 65,
+      "firstHit": 1.2,
+      "maxHits": 3,
+      "firstActive": 0.27,
+      "windup": true,
+      "cdAfter": 19.67,
+      "hits": 3
+    }
+  },
+  "renderer": {
+    "readyAt": 775,
+    "firstFrameAt": 775,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "software": true,
+    "dpr": 1,
+    "transitionMs": 420
+  },
+  "turn_climb": [
+    {
+      "t": 4.0,
+      "yaw": 2.721,
+      "y": 58.47,
+      "speed": 46
+    },
+    {
+      "t": 5.33,
+      "yaw": 4.5,
+      "y": 70.44,
+      "speed": 46
+    },
+    {
+      "t": 6.67,
+      "yaw": 6.434,
+      "y": 84.74,
+      "speed": 46
+    },
+    {
+      "t": 7.93,
+      "yaw": 8.27,
+      "y": 98.36,
+      "speed": 46
+    }
+  ],
+  "lowskim": [
+    {
+      "t": 8.0,
+      "agl": 68.71,
+      "pitch": -0.3,
+      "speed": 46.05
+    },
+    {
+      "t": 8.67,
+      "agl": 60.95,
+      "pitch": -0.3,
+      "speed": 46.05
+    },
+    {
+      "t": 9.67,
+      "agl": 46.4,
+      "pitch": -0.3,
+      "speed": 46.05
+    },
+    {
+      "t": 10.93,
+      "agl": 27.85,
+      "pitch": -0.292,
+      "speed": 46.05
+    }
+  ],
+  "video": "yunjian_r23c1_highlight_1920x1080.mp4",
+  "framesRecorded": 490,
+  "errors": []
+}

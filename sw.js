@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v5';
+const CACHE_VERSION = 'lingxu-shell-v8';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [
@@ -17,6 +17,7 @@ const CORE_PAGES = [
   './yujian.html',
   './dungeon.html',
   './backhill.html',
+  './yunjian.html',
   './petal2d.html',
   './abyss.html',
   './secret-realm.html',
@@ -31,6 +32,7 @@ const CORE_ASSETS = [
   './yujian.js',
   './petal2d.js',
   './backhill.js',
+  './yunjian.js',
   './abyss.js',
   './secret-realm.js',
   './sfx.js',
@@ -193,7 +195,7 @@ async function navigationFallback(req) {
     const known = await cachedPage(cache, p);
     if (known) return known;
   }
-  for (const prefix of ['scenes', 'shijing', 'yujian', 'dungeon', 'backhill', 'petal2d', 'abyss', 'secret-realm', 'panorama']) {
+  for (const prefix of ['scenes', 'shijing', 'yujian', 'yunjian', 'dungeon', 'backhill', 'petal2d', 'abyss', 'secret-realm', 'panorama']) {
     if (url.pathname.startsWith('/' + prefix)) {
       const page = await cachedPage(cache, prefix + '.html');
       if (page) return page;

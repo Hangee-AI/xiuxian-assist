@@ -1,0 +1,2547 @@
+===== test-a22f
+PASS A 缺侧键：夹具 ⑤ 的 trial 6 / grants.sword 2 / grants.abyss 1 原值保留并补写侧键
+PASS B 导出升版带四侧键；导入合并而非覆盖；旧导出仍可导入；槽位/备份带侧键
+PASS C worldReady=1 且 folk=[] 不崩；TypeError 等关键错误不被 worldTick 吞成 warn
+
+===== 3 PASS / 0 FAIL =====
+===== test-actions
+
+== Ⅰ. 结构：六种年度行动 · 最多三选一 · 每个选项写清结果 ==
+PASS Ⅰ-1 行动顺序 · got=["seclude","travel","visit","work","explore","rest"]
+PASS Ⅰ-2 seclude 名称 · 静修
+PASS Ⅰ-2 travel 名称 · 游历
+PASS Ⅰ-2 visit 名称 · 访友
+PASS Ⅰ-2 work 名称 · 营生
+PASS Ⅰ-2 explore 名称 · 探秘境
+PASS Ⅰ-2 rest 名称 · 休养
+PASS Ⅰ-3 actionList 返回六种 · got=6
+PASS Ⅰ-4 每种行动都有消耗/收益/风险/事件池 · seclude:1 年寿元/静修池（闭关 / 抄经 / 修器） | travel:1 年寿元/游历池（山道见闻 / 坊市 / 路上事件） | visit:1 年寿元/访友池（人物走访 / 心事同行 / 巡山） | work:1 年寿元/营生池（宗门差事 / 教课 / 坊市 / 守夜 / 卖丹） | explore:1 年寿元（小玩法入口另计）/秘境池（后山 / 剑冢 / 后山秘境） | rest:1 年寿元/休养池（睡眠 / 养伤 / 服丹 / 调息）
+PASS Ⅰ-5 任意行动最多三选一 · got=3
+PASS Ⅰ-6 每个选项都有名称与结果预览
+PASS Ⅰ-7 预览写清消耗或入口（“耗 N 年”/“进入”）
+PASS Ⅰ-8 每项行动都至少三个可选项 · seclude:3 travel:3 visit:3 work:3 explore:3 rest:3
+
+== Ⅰ-b. 条件选项：心事 / 同行 / 剑 / 丹 / 教课 ==
+PASS Ⅰ-b1 访友出现「同某人了结心事 / 与同行巡山」且仍 ≤3 · visit,patrol,chat
+PASS Ⅰ-b2 探秘境有剑时出现「剑冢练剑」 · herb,sword_drill,realm_gate
+PASS Ⅰ-b3 有丹方与丹时营生出现「卖丹」 · errand,teach,sell_dan
+PASS Ⅰ-b4 有丹时休养出现「服丹养身」 · sleep,recover,pill
+PASS Ⅰ-b5 条件变多后每项仍 ≤3 · seclude:3 travel:3 visit:3 work:3 explore:3 rest:3
+
+== Ⅱ. 结算：一年一结 · 做了什么/得到什么/付了什么 · 资源准确 ==
+PASS Ⅱ-1 seclude 结算成功 · seclude · 你在洞里坐了一年。
+PASS Ⅱ-2 seclude 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 seclude 结构齐全
+PASS Ⅱ-4 seclude 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 seclude 无 NaN/负数 · 
+PASS Ⅱ-1 travel 结算成功 · wander · 你空着手走了一圈，什么也没遇上。
+PASS Ⅱ-2 travel 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 travel 结构齐全
+PASS Ⅱ-4 travel 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 travel 无 NaN/负数 · 
+PASS Ⅱ-1 visit 结算成功 · visit · 你去看了一次阿芜。
+PASS Ⅱ-2 visit 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 visit 结构齐全
+PASS Ⅱ-4 visit 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 visit 无 NaN/负数 · 
+PASS Ⅱ-1 work 结算成功 · errand · 你替宗门跑了一年腿。
+PASS Ⅱ-2 work 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 work 结构齐全
+PASS Ⅱ-4 work 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 work 无 NaN/负数 · 
+PASS Ⅱ-1 explore 结算成功 · herb · 你在后山采了两株药。
+PASS Ⅱ-2 explore 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 explore 结构齐全
+PASS Ⅱ-4 explore 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 explore 无 NaN/负数 · 
+PASS Ⅱ-1 rest 结算成功 · sleep · 你睡了一年。
+PASS Ⅱ-2 rest 至少耗一年（风险另计） · year 16→17
+PASS Ⅱ-3 rest 结构齐全
+PASS Ⅱ-4 rest 付出写明寿元 · 寿元 -1 年
+PASS Ⅱ-5 rest 无 NaN/负数 · 
+PASS Ⅱ-6 抄经落在账上（悟变化与结算一致） · wu 0→2 · got=悟 +2
+PASS Ⅱ-7 修器扣灵石并加悟 · lingshi=14 · got=悟 +2 · paid=寿元 -1 年 · 灵石 -6
+PASS Ⅱ-8 跑腿道行 +8 · 灵石 +6 · 道行 +8 · 灵石 +6 · got=道行 +8 · 灵石 +6
+PASS Ⅱ-9 睡一年：heal=true 且写明气血回满 · heal=true · got=气血回满
+PASS Ⅱ-10 服丹：寿元上限增加、丹减少 · span 80→86 · 丹=0 · got=寿元上限 +6 年
+PASS Ⅱ-11 探秘境有秘境小玩法入口 · sword_pick->sword,realm_gate->realm
+PASS Ⅱ-12 小玩法入口不占本年（另计） · entry={"panel":"sword","label":"剑冢"} year=16→16
+PASS Ⅱ-13 高阶行动按光阴倍数结算 · flow=2 · year+2 · preview=耗 2 年 · 悟 +4 · 22% 抄岔（悟 -1）
+PASS Ⅱ-14 游历带路上事件池 · eventPool=map
+PASS Ⅱ-15 非法行动/选项返回失败且不改档
+
+== Ⅲ. 失败不清空进度：只损资源 / 伤 / 光阴，不重置这一世 ==
+PASS Ⅲ-1 后山遇袭仍有药、受伤、折寿但不重置 · did=你在后山石缝里撞见一双眼睛，连滚带爬下了山。 · got=灵石 +2 · 药 +1 · paid=寿元 -3 年 · 受伤：后山擦伤
+PASS Ⅲ-2 抄岔只折悟，不清进度 · paid=寿元 -1 年 · got=悟 +2
+PASS Ⅲ-3 守夜出事：只折光阴、空手，不清进度 · year 22→24 · paid=寿元 -2 年
+PASS Ⅲ-4 打杂被扣一半仍拿到工钱且不重置 · lingshi=40→42 · got=灵石 +2
+
+== Ⅳ. 首年默认推荐「测灵根 / 游历」与老档兼容 ==
+PASS Ⅳ-1 首年无灵根推荐游历/测灵根 · travel · 测灵根 / 游历 · 先去广场测灵根；也可以先出门游历一年。
+PASS Ⅳ-2 底栏把推荐行动标出来
+PASS Ⅳ-3 老档可直接用年度行动 · year=32 · 你睡了一年。
+PASS Ⅳ-4 旧 yearChoices / pickYear 未破坏 · choices=sleep,watch,errand
+
+== Ⅴ. 多种子：每种行动 ≥3 种结果，全程无 NaN / 负数 / 越界 ==
+PASS Ⅴ-1 seclude 至少 3 种结果 · 8 种 · 你在洞里坐了2 年。 / 你抄了一夜经，天亮前把最后一卷压好了。 / 你修了一年的家伙，指节磨出了新茧。
+PASS Ⅴ-1 travel 至少 3 种结果 · 9 种 · 你走到半山腰，听一个过路人讲了一下午旧事。 / 你下山换了一趟东西，捎回两株药。 / 你替人捎了一趟信。
+PASS Ⅴ-1 visit 至少 3 种结果 · 23 种 · 你去看了一次石翁。 / 你在广场听陈执事说了半晌话。 / 你替人递了一趟话。
+PASS Ⅴ-1 work 至少 3 种结果 · 4 种 · 你替宗门跑了一年腿。 / 你替人守了一夜。 / 你在坊市打了一年杂。
+PASS Ⅴ-1 explore 至少 3 种结果 · 3 种 · 你在后山采了两株药。 / 你在后山石缝里撞见一双眼睛，连滚带爬下了山。 / 你在后山转了半日，只找到一株药。
+PASS Ⅴ-1 rest 至少 3 种结果 · 5 种 · 你睡了2 年。 / 你静坐调息了一年。 / 你在窗前静坐了一年。
+PASS Ⅴ-2 多种子全程状态合法 · 640 次结算全部合法
+
+== Ⅵ. 可复现（同 seed 同结果） ==
+PASS Ⅵ-1 同 seed 两次结果一致 · got={"did":"你在后山采了两株药。","got":["药 +2"],"paid":["寿元 -1 年"],"year":17,"lingshi":30}
+PASS Ⅵ-2 换 seed 结果会变（随机确实生效） · 2 种结果
+
+================ 汇总 ================
+===== 75 PASS / 0 FAIL =====
+年度行动验收通过。
+===== test-alchemy-feel
+PASS Ⅰ-1 成功仍按 roll < 成算 判定 · roll=0.01 total=0.91
+PASS Ⅰ-2 成功返回 roll/rollPct/marginPct/nearMiss · got=[0.01,1,90,false]
+PASS Ⅰ-3 成功仍抬成色、不计 nearMiss · got=["中品",true,1]
+PASS Ⅰ-4 成才只多调一次 extraOutChance · got=2
+PASS Ⅱ-1 失败仍按 roll >= 成算 判定 · chance=86% roll=90%
+PASS Ⅱ-2 差一点：marginPct / nearMiss 精确 · got=[4,true]
+PASS Ⅱ-3 失败文案与代价仍走既有字段 · 火没压住，炉盖自己弹开了。
+PASS Ⅱ-4 武火失败两次随机（成败 + 炸炉） · got=2
+PASS Ⅱ-5 失败仍记 failed / 炉次 · got=[1,1]
+PASS Ⅱ-6 文火失败只调一次随机（不炸炉） · got=1
+PASS Ⅱ-7 远失不标「差一点」但仍给出差多少 · chance=80% roll=99.9% margin=19.9
+PASS Ⅲ-1 32×4 抽样：roll 原样保留、成败仍取决于原成算 · got=0
+PASS Ⅲ-2 抽样覆盖 ≥100 次开炉 · 128 次
+PASS Ⅳ-1 符失败仍有差多少与差一点 · chance=84% roll=90% margin=6
+
+===== 14 PASS / 0 FAIL =====
+===== test-alchemy
+
+== Ⅰ. 数据：方子 / 产物 / 火候 / 物品注册 ==
+PASS Ⅰ-1 方子数 ≥10 · got=true
+PASS Ⅰ-1b 方子数 · 16 张
+PASS Ⅰ-2 产物 ≥12 种 · 16 种
+PASS Ⅰ-3 两条线都有 · got=["dan","fu"]
+PASS Ⅰ-4 丹道 ≥6 张 · got=true
+PASS Ⅰ-5 制符 ≥6 张 · got=true
+PASS Ⅰ-6 火候四档 · got=["文火","武火","猛火","三煨"]
+PASS Ⅰ-7 每张方子的 need 都能对上现有材料键
+PASS Ⅰ-8 每档火候都写清成算/品质/耗时/失败字段
+PASS Ⅰ-9 产物 id 全部有中文名 · p_liaoshang,p_huiqi,p_juling,p_xisui,p_ranxue,p_jianyi,p_pozhang,p_dujie,p_xuming,t_hushen,t_quhan,t_jianyi,t_huanshi,t_zhenhun,t_yindun,t_tishen
+PASS Ⅰ-10 新增 7 件产物已注册进 items（储物袋/百宝阁能看见） · p_liaoshang,p_juling,p_jianyi,p_dujie,t_hushen,t_jianyi,t_huanshi
+PASS Ⅰ-11 每世开炉上限 16 · got=16
+PASS Ⅰ-12 文火/三煨失败只损一半，武火/猛火全损
+PASS Ⅰ-13 猛火必炸炉伤且折寿 4 年
+PASS Ⅰ-14 制符产物带「换灵石符」「护身符」「剑意符」
+PASS Ⅰ-15 丹道产物带「疗伤丹」「聚灵丹」「渡劫丹」
+
+== Ⅱ. 开炉成功：投料 / 耗年 / 产出 / 记账 ==
+PASS Ⅱ-1 成炉 ok & success · 回气丹 ×1
+PASS Ⅱ-2 材料扣光 · got=0
+PASS Ⅱ-3 耗 1 年 · got=17
+PASS Ⅱ-4 产出回气丹 1 件 · got=1
+PASS Ⅱ-5 品质下品写入 itemQ · got=下品
+PASS Ⅱ-6 炉次 +1 · got=1
+PASS Ⅱ-7 丹道炉次 +1 · got=1
+PASS Ⅱ-8 心事 brew 计数 +1 · got=1
+PASS Ⅱ-9 日志记了第 17 年成丹 · 第 17 年，你开炉成了回气丹（下品）×1。
+PASS Ⅱ-10 面板剩余炉次 15 · got=15
+PASS Ⅱ-11 同种子同结果 · got=[true,"下品"]
+PASS Ⅱ-12 制符成符
+PASS Ⅱ-13 符耗材清空 · got=[0,0]
+PASS Ⅱ-14 符心事计数 craft_fu +1 · got=1
+PASS Ⅱ-15 制符炉次 +1 · got=1
+PASS Ⅱ-16 猛火成功可多出一件 · n=2 q=中品
+PASS Ⅱ-17 猛火品质抬一档（下品→中品） · got=中品
+PASS Ⅱ-18 多出的件数真的进袋 · got=2
+PASS Ⅱ-19 三煨耗时 = 方 2 年 + 1 年 · got=3
+PASS Ⅱ-20 三煨品质 +1（中品→上品） · got=上品
+
+== Ⅲ. 失败代价：损料 / 炸炉伤 / 折寿 ==
+PASS Ⅲ-1 文火失败 · 火太软，药性没提起来。
+PASS Ⅲ-2 文火失败退一半（2→收回1） · got=[1,1]
+PASS Ⅲ-3 文火失败不炸炉伤 · got=[null,0]
+PASS Ⅲ-4 文火失败不折寿 · got=0
+PASS Ⅲ-5 失败仍记炉次 · got=1
+PASS Ⅲ-6 失败记 failed · got=1
+PASS Ⅲ-7 1 份材料失败不退（仍有损耗） · got=[0,0]
+PASS Ⅲ-8 武火失败材料全损 · got=[0,0]
+PASS Ⅲ-9 武火 20% 未掷中→不炸炉 · got=null
+PASS Ⅲ-10 武火掷中→炸炉伤 · 炸炉烫伤
+PASS Ⅲ-11 炸炉伤真的挂上 wounds · got=1
+PASS Ⅲ-12 猛火失败必炸炉伤 · 炸炉烫伤
+PASS Ⅲ-13 猛火失败折寿 4 年 · got=[4,76]
+PASS Ⅲ-14 猛火失败材料全损 · got=0
+PASS Ⅲ-15 三煨失败退一半 · got=[1,1]
+PASS Ⅲ-16 三煨失败不炸炉 · got=null
+PASS Ⅲ-17 三煨失败仍多耗 1 年 · got=2
+PASS Ⅲ-18 失败不产出成品 · got=0
+PASS Ⅲ-19 失败不增加 made · got=0
+PASS Ⅲ-20 失败日志写清损失 · 第 17 年，你开炉没成：回气丹（文火）。药 −1（收回 1） · 耗 1 年。
+
+== Ⅳ. 成算与品质：拆项可追、火候有取舍 ==
+PASS Ⅳ-1 文火成算比武火高 8% · 94% / 86%
+PASS Ⅳ-2 猛火成算比武火低 15% · 86% / 71%
+PASS Ⅳ-3 三煨成算比武火高 5% · 86% / 91%
+PASS Ⅳ-4 火灵根 +4% · 0.04
+PASS Ⅳ-5 金灵根对丹道无加成 · got=0
+PASS Ⅳ-6 金灵根对制符 +3% · got=0.03
+PASS Ⅳ-7 丹心天赋 +4% · got=0.04
+PASS Ⅳ-8 业力扣成算（2 业 → −3%） · -0.03
+PASS Ⅳ-9 同方成过 3 次 → 熟手 +6% · got=0.06
+PASS Ⅳ-10 学过丹途 → 师承 +4% · got=0.04
+PASS Ⅳ-11 上品方：文火→中品 · got=中品
+PASS Ⅳ-12 上品方：武火→上品 · got=上品
+PASS Ⅳ-13 上品方：猛火→极品 · got=极品
+PASS Ⅳ-14 上品方：三煨→极品 · got=极品
+PASS Ⅳ-15 同方成 5 次后手熟抬一档（武火 上品→极品） · got=极品
+PASS Ⅳ-16 成算封顶 95%
+PASS Ⅳ-17 成算保底 5%
+
+== Ⅴ. 次数上限 / 缺料不扣料 / 取材 ==
+PASS Ⅴ-1 有料可开 · ok
+PASS Ⅴ-2 满 16 炉→不可开 · got=[false,"limit"]
+PASS Ⅴ-3 上限拦截时不开炉不扣料 · 此生开炉已满 16 炉。炉子该歇了，丹方还在。
+PASS Ⅴ-4 上限提示写明 16 · got=true
+PASS Ⅴ-5 缺料不扣年不开炉 · 还差：药×2
+PASS Ⅴ-6 缺料详情给出差多少 · got=true
+PASS Ⅴ-7 缺料/上限都不计炉次 · got=0
+PASS Ⅴ-8 丹房取材耗 1 年 · got=17
+PASS Ⅴ-9 丹房取材得药 2 + 丹材 1 · 药×2、云雾草×1
+PASS Ⅴ-10 符山取材：药1/皮1/血1/符料1 · got=[1,1,1,true]
+PASS Ⅴ-11 符山取材耗 1 年 · got=17
+PASS Ⅴ-12 取材日志可读 · 第 17 年，你在符山取了药×1、兽皮×1、兽血×1、黄纸×1。
+PASS Ⅴ-13 老档无 alchemy → 补白 · got=[0,0,0]
+PASS Ⅴ-14 坏值收回合法值 · got=[0,0,2,0]
+
+== Ⅵ. 用途联动：储物袋 / 渡劫 / 斗法 / 还债 / 送礼 / 百宝阁 / 行动 ==
+PASS Ⅵ-1 疗伤丹能服，伤口好了 · 寿元 +1 年 / 旧伤好了
+PASS Ⅵ-2 聚灵丹服下 悟 +1 · 悟 0→1
+PASS Ⅵ-3 剑意符用后 剑意 +1 · 剑意 0→1
+PASS Ⅵ-4 渡劫丹在渡劫台上用 → tribBoost 上涨 · 0→0.2
+PASS Ⅵ-5 渡劫丹用掉 · got=0
+PASS Ⅵ-6 用过渡劫丹 → 渡劫成算上涨 · 30%→50%
+PASS Ⅵ-6b 有名丹也能在休养里当丹吞（成色生效） · 寿元 +29 · 成色 极品
+PASS Ⅵ-7 斗法档案计入有名丹与有名符 · got=[1,2]
+PASS Ⅵ-8 斗法收场真有符/丹被扣 · 符2 丹1
+PASS Ⅵ-9 有名丹符从 items 扣净 · got=[0,0,0]
+PASS Ⅵ-10 剑意符在斗法里烧掉 → 剑意 +1 · 1
+PASS Ⅵ-11 护身符替你挡下败阵的伤 · got=0
+PASS Ⅵ-12 有一颗炼好的丹 → 账本「以物抵」可点 · 拿一味药、一张符，或一颗炼好的丹顶了这一笔
+PASS Ⅵ-13 拿丹抵账 → 两清 · 以物抵账，两清。
+PASS Ⅵ-14 三样都没有 → 仍是旧文案 · got=[false,"袋里没有可抵账的东西（草药 / 符 各 1 件）。"]
+PASS Ⅵ-15 护身符能送出，亲疏上涨 · 0→6 delta=6
+PASS Ⅵ-16 丹送给喜欢丹的人 → 大涨（喜）
+PASS Ⅵ-17 百宝阁收换灵石符 · 价 14
+PASS Ⅵ-18 卖进百宝阁得 14 灵石 · 灵石 0→14
+PASS Ⅵ-19 山下卖丹把有名丹算进库存 · got=1
+PASS Ⅵ-20 卖丹得灵石且丹扣掉 · 1颗 上品 +8（压价）
+PASS Ⅵ-21 有炼好的丹 → 休养出现「服丹养身」 · sleep,recover,pill
+PASS Ⅵ-22 有炼好的丹 → 营生出现「卖丹」 · errand,teach,sell_dan
+PASS Ⅵ-23 休养服丹消耗了有名丹并治好旧伤 · 药力散开，身上暖了一阵。
+
+== Ⅶ. 首世模拟：5 个种子都能炼 ≥2 次 ==
+PASS Ⅶ seed 9001 首世可炼 ≥2 次 · seed 9001 · 开炉 3 次（成 2）· 年 21 · 丹道 3 制符 0
+PASS Ⅶ seed 9001 数值健康 · got=[]
+PASS Ⅶ seed 9138 首世可炼 ≥2 次 · seed 9138 · 开炉 3 次（成 3）· 年 24 · 丹道 3 制符 0
+PASS Ⅶ seed 9138 数值健康 · got=[]
+PASS Ⅶ seed 9275 首世可炼 ≥2 次 · seed 9275 · 开炉 3 次（成 3）· 年 23 · 丹道 3 制符 0
+PASS Ⅶ seed 9275 数值健康 · got=[]
+PASS Ⅶ seed 9412 首世可炼 ≥2 次 · seed 9412 · 开炉 3 次（成 3）· 年 26 · 丹道 3 制符 0
+PASS Ⅶ seed 9412 数值健康 · got=[]
+PASS Ⅶ seed 9549 首世可炼 ≥2 次 · seed 9549 · 开炉 3 次（成 3）· 年 23 · 丹道 3 制符 0
+PASS Ⅶ seed 9549 数值健康 · got=[]
+PASS Ⅶ-1 五个种子全都 ≥2 次 · 3/3/3/3/3
+PASS Ⅶ-2 首世有炼成（不是全炸） · 2/3/3/3/3
+PASS Ⅶ-3 首世炉次区间 · 最少 3 · 最多 3
+PASS Ⅶ-4 第 16 炉后第 17 炉被拦 · got=[16,0]
+
+===== 125 PASS / 0 FAIL =====
+===== test-annual-cards
+
+== Ⅰ. 结构：六类标签 · 每年三张唯一卡 · 收益/风险/耗时写全 ==
+PASS Ⅰ-1 六类行动标签 · got={"seclude":"修炼","travel":"历练","visit":"访友","work":"营生","explore":"探后山","rest":"休养"}
+PASS Ⅰ-2 每年恰好三张 · got=3
+PASS Ⅰ-3 三张卡不重复 · visit/visit | rest/sleep | explore/herb
+PASS Ⅰ-4 三张卡都在六种行动内 · visit,rest,explore
+PASS Ⅰ-5 每张卡都有 收益/风险/耗时 三个非空字段 · 访友:2/1/耗 1 年 · 寿元 -1 年 | 休养:1/1/耗 1 年 · 寿元 -1 年 | 探后山:1/4/耗 1 年 · 寿元 -1 年
+PASS Ⅰ-6 非入口卡耗时写清「耗 N 年 · 寿元 -N 年」 · 耗 1 年 · 寿元 -1 年 | 耗 1 年 · 寿元 -1 年 | 耗 1 年 · 寿元 -1 年
+PASS Ⅰ-7 每张卡的 optionId 都是 life.actionOptions 当前可选项
+PASS Ⅰ-8 同年同档同牌（可复现） · got=visit:visit|rest:sleep|explore:herb
+PASS Ⅰ-9 换年会换手牌（10 年 ≥ 3 种组合） · 6 种
+
+== Ⅱ. 按境界 / 状态：六类行动都能按处境浮上来 ==
+PASS Ⅱ-1 无灵根 / 首年 → 历练（游历）在手里 · travel,visit,rest
+PASS Ⅱ-2 有旧伤 → 休养在手里且默认「养伤调息」 · rest:recover,visit:visit,travel:wander
+PASS Ⅱ-3 有牵挂 → 访友在手里且默认「同某人了结心事」 · visit:together,rest:sleep,work:errand
+PASS Ⅱ-4 缺灵石（0）→ 营生在手里 · visit,work,rest
+PASS Ⅱ-5 高境（元婴）→ 修炼（静修）在手里 · visit,seclude,explore
+PASS Ⅱ-6 有剑 + 中境 → 探后山（探秘境）在手里 · visit,explore,travel
+PASS Ⅱ-7 道行顶到境界边 → 修炼（静修）在手里 · seclude,visit,explore
+PASS Ⅱ-8 境 0 仍恰好三张唯一卡 · visit,rest,work
+PASS Ⅱ-8 境 1 仍恰好三张唯一卡 · visit,travel,explore
+PASS Ⅱ-8 境 2 仍恰好三张唯一卡 · visit,explore,seclude
+PASS Ⅱ-8 境 3 仍恰好三张唯一卡 · visit,seclude,explore
+PASS Ⅱ-9 不同境界手牌不同（≥ 2 种组合） · 4 种
+
+== Ⅲ. 确认页：这一年会失去什么（只展示，不结算） ==
+PASS Ⅲ-1 标题就是「这一年会失去什么」 · 这一年会失去什么
+PASS Ⅲ-2 失去清单含寿元与光阴机会 · 寿元:-1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 光阴:这一年只做这一件事，别的行动都要往后推
+PASS Ⅲ-3 年岁与余寿算对（22→23，余寿 58→57） · got=[22,23,58,57]
+PASS Ⅲ-4 写清换来的与仍要担的 · 悟 +1 · 6% 得残章 / 不伤身、不致死；只是少一年
+PASS Ⅲ-5 高境按光阴倍率 3 年计（60→63，余寿 260→257） · got=[3,60,63,260,257]
+PASS Ⅲ-6 高境确认文案写 寿元 -3 年 · -3 年（第 60 年 → 第 63 年；余寿 260 → 257） || 这一年只做这一件事，别的行动都要往后推
+PASS Ⅲ-7 探后山有入口类选项 · sword_pick,realm_gate
+PASS Ⅲ-8 入口确认不占本年（年岁/余寿不变） · 本年:不占本年寿元；进入小玩法后按玩法规则结算
+PASS Ⅲ-9 修器确认写清必付 灵石 -6 · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 灵石 -6
+PASS Ⅲ-10 灵石不足 6 时按现有 2 写（不虚报） · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 灵石 -2
+PASS Ⅲ-11 服丹确认写清 丹 -1 · -1 年（第 22 年 → 第 23 年；余寿 58 → 57） || 这一年只做这一件事，别的行动都要往后推 || 丹 -1（服 1 颗丹）
+PASS Ⅲ-12 采药确认写清风险（检定/受伤/再折年） · 检定 成算 80% · 败：药 +1 · 受伤 · 再折 2 年
+PASS Ⅲ-13 非法行动/选项不崩、返回 null
+
+== Ⅳ. 耗时与降级路径（reduceMotion / 低画质） ==
+PASS Ⅳ-1 正常动效预算 · got={"revealMs":340,"cardInMs":220,"staggerMs":60,"confirmMs":180,"blockMs":500}
+PASS Ⅳ-2 正常遮挡/阻塞上限 ≤ 500ms · block=500 reveal=340
+PASS Ⅳ-3 reduceMotion → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-4 低画质 → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-5 系统 prefers-reduced-motion → 动效 0ms · got={"revealMs":0,"cardInMs":0,"staggerMs":0,"confirmMs":0,"blockMs":0}
+PASS Ⅳ-6 降级判定
+
+== Ⅴ. 只读：不改 state、不调用 resolveAction、40 世抽样合法 ==
+PASS Ⅴ-1 展示层不调用 resolveAction / spend / save
+PASS Ⅴ-2 buildAnnualHand / buildAnnualConfirm 不改 state · 5 组状态前后 JSON 完全一致
+PASS Ⅴ-3 40 世抽样手牌/确认全部合法 · 40 组全部 3 张唯一卡、余寿非负
+
+================ 汇总 ================
+===== 43 PASS / 0 FAIL =====
+W7-D4 年度行动卡展示层验收通过。
+===== test-breaking-cine
+
+== Ⅰ. 四境编排表 ==
+PASS Ⅰ-1 四段 · got=4
+PASS Ⅰ-2 练气→筑基 目标境界 · got=1
+PASS Ⅰ-3 练气→筑基 天地异象母题 · got=dawn
+PASS Ⅰ-4 练气→筑基 有天地异象文案 · 云开见山，晨光落阶
+PASS Ⅰ-5 练气→筑基 有人物姿态（成功/失败） · rise/kneel
+PASS Ⅰ-6 练气→筑基 有文案落款与印 · 灵墟 · 岁在{year} · 筑基初成 · 筑基/未成
+PASS Ⅰ-7 练气→筑基 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"ascend","impact":"break_ok","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 练气→筑基 破境背景引用本地既有素材（事件 CG，允许 v3） · ./assets/scenes/cave-v3.webp + ./assets/scenes/keyart-v3-a.jpg
+PASS Ⅰ-2 筑基→金丹 目标境界 · got=2
+PASS Ⅰ-3 筑基→金丹 天地异象母题 · got=thunder
+PASS Ⅰ-4 筑基→金丹 有天地异象文案 · 雷云聚顶，丹光冲霄
+PASS Ⅰ-5 筑基→金丹 有人物姿态（成功/失败） · point/kneel
+PASS Ⅰ-6 筑基→金丹 有文案落款与印 · 灵墟 · 岁在{year} · 金丹初结 · 金丹/未成
+PASS Ⅰ-7 筑基→金丹 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"trib_thunder","impact":"break_ok","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 筑基→金丹 破境背景引用本地既有素材（事件 CG，允许 v3） · ./assets/scenes/tribulation-v3.webp + ./assets/scenes/keyart-v3-c.webp
+PASS Ⅰ-2 金丹→元婴 目标境界 · got=3
+PASS Ⅰ-3 金丹→元婴 天地异象母题 · got=demon
+PASS Ⅰ-4 金丹→元婴 有天地异象文案 · 心魔叩关，婴火照夜
+PASS Ⅰ-5 金丹→元婴 有人物姿态（成功/失败） · stand/kneel
+PASS Ⅰ-6 金丹→元婴 有文案落款与印 · 灵墟 · 岁在{year} · 元婴出窍 · 元婴/未成
+PASS Ⅰ-7 金丹→元婴 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"heart","impact":"trib_thunder","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 金丹→元婴 破境背景引用本地既有素材（事件 CG，允许 v3） · ./assets/scenes/realm-v3.webp + ./assets/scenes/keyart-v3-c.webp
+PASS Ⅰ-2 元婴→化神 目标境界 · got=4
+PASS Ⅰ-3 元婴→化神 天地异象母题 · got=sword
+PASS Ⅰ-4 元婴→化神 有天地异象文案 · 剑光裂云，神与道合
+PASS Ⅰ-5 元婴→化神 有人物姿态（成功/失败） · ascend/kneel
+PASS Ⅰ-6 元婴→化神 有文案落款与印 · 灵墟 · 岁在{year} · 化神合道 · 化神/未成
+PASS Ⅰ-7 元婴→化神 有音效编排（intro/omen/impact/seal） · {"intro":"fog","omen":"slash","impact":"ascend","failImpact":"break_fail","seal":"seal"}
+PASS Ⅰ-8 元婴→化神 破境背景引用本地既有素材（事件 CG，允许 v3） · ./assets/scenes/keyart-v3-a.jpg + ./assets/scenes/keyart-v3-c.webp
+PASS Ⅰ-9 场景背景（src/scenes.js img）不使用被禁的 v3 场景图 · 25 处 img 均为旧图/非场景图
+
+== Ⅱ. 时长与遮挡上限 ==
+PASS Ⅱ-1 硬上限 5 秒 · got=5000
+PASS Ⅱ-2 可跳过
+PASS Ⅱ-3 练气→筑基 成功 时长 3–5 秒 · 4000ms
+PASS Ⅱ-4 练气→筑基 成功 遮挡不超过上限 · 4000ms
+PASS Ⅱ-5 练气→筑基 成功 可跳过 · got=true
+PASS Ⅱ-6 练气→筑基 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 练气→筑基 成功 末拍时间 = 总时长 · got=4000
+PASS Ⅱ-8 练气→筑基 成功 节拍有序且不超总时长 · enter@0 omen@200 impact@720 title@1200 line@1840 gains@2400 seal@2960 close@4000
+PASS Ⅱ-9 练气→筑基 成功 落款含年份 · 灵墟 · 岁在37 · 筑基初成
+PASS Ⅱ-3 练气→筑基 失败 时长 3–5 秒 · 4400ms
+PASS Ⅱ-4 练气→筑基 失败 遮挡不超过上限 · 4400ms
+PASS Ⅱ-5 练气→筑基 失败 可跳过 · got=true
+PASS Ⅱ-6 练气→筑基 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 练气→筑基 失败 末拍时间 = 总时长 · got=4400
+PASS Ⅱ-8 练气→筑基 失败 节拍有序且不超总时长 · enter@0 omen@220 impact@792 title@1320 line@2024 gains@2640 seal@3256 close@4400
+PASS Ⅱ-9 练气→筑基 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 筑基→金丹 成功 时长 3–5 秒 · 4300ms
+PASS Ⅱ-4 筑基→金丹 成功 遮挡不超过上限 · 4300ms
+PASS Ⅱ-5 筑基→金丹 成功 可跳过 · got=true
+PASS Ⅱ-6 筑基→金丹 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 筑基→金丹 成功 末拍时间 = 总时长 · got=4300
+PASS Ⅱ-8 筑基→金丹 成功 节拍有序且不超总时长 · enter@0 omen@215 impact@774 title@1290 line@1978 gains@2580 seal@3182 close@4300
+PASS Ⅱ-9 筑基→金丹 成功 落款含年份 · 灵墟 · 岁在37 · 金丹初结
+PASS Ⅱ-3 筑基→金丹 失败 时长 3–5 秒 · 4700ms
+PASS Ⅱ-4 筑基→金丹 失败 遮挡不超过上限 · 4700ms
+PASS Ⅱ-5 筑基→金丹 失败 可跳过 · got=true
+PASS Ⅱ-6 筑基→金丹 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 筑基→金丹 失败 末拍时间 = 总时长 · got=4700
+PASS Ⅱ-8 筑基→金丹 失败 节拍有序且不超总时长 · enter@0 omen@235 impact@846 title@1410 line@2162 gains@2820 seal@3478 close@4700
+PASS Ⅱ-9 筑基→金丹 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 金丹→元婴 成功 时长 3–5 秒 · 4500ms
+PASS Ⅱ-4 金丹→元婴 成功 遮挡不超过上限 · 4500ms
+PASS Ⅱ-5 金丹→元婴 成功 可跳过 · got=true
+PASS Ⅱ-6 金丹→元婴 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 金丹→元婴 成功 末拍时间 = 总时长 · got=4500
+PASS Ⅱ-8 金丹→元婴 成功 节拍有序且不超总时长 · enter@0 omen@225 impact@810 title@1350 line@2070 gains@2700 seal@3330 close@4500
+PASS Ⅱ-9 金丹→元婴 成功 落款含年份 · 灵墟 · 岁在37 · 元婴出窍
+PASS Ⅱ-3 金丹→元婴 失败 时长 3–5 秒 · 4800ms
+PASS Ⅱ-4 金丹→元婴 失败 遮挡不超过上限 · 4800ms
+PASS Ⅱ-5 金丹→元婴 失败 可跳过 · got=true
+PASS Ⅱ-6 金丹→元婴 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 金丹→元婴 失败 末拍时间 = 总时长 · got=4800
+PASS Ⅱ-8 金丹→元婴 失败 节拍有序且不超总时长 · enter@0 omen@240 impact@864 title@1440 line@2208 gains@2880 seal@3552 close@4800
+PASS Ⅱ-9 金丹→元婴 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+PASS Ⅱ-3 元婴→化神 成功 时长 3–5 秒 · 4600ms
+PASS Ⅱ-4 元婴→化神 成功 遮挡不超过上限 · 4600ms
+PASS Ⅱ-5 元婴→化神 成功 可跳过 · got=true
+PASS Ⅱ-6 元婴→化神 成功 末拍即关闭 · got=close
+PASS Ⅱ-7 元婴→化神 成功 末拍时间 = 总时长 · got=4600
+PASS Ⅱ-8 元婴→化神 成功 节拍有序且不超总时长 · enter@0 omen@230 impact@828 title@1380 line@2116 gains@2760 seal@3404 close@4600
+PASS Ⅱ-9 元婴→化神 成功 落款含年份 · 灵墟 · 岁在37 · 化神合道
+PASS Ⅱ-3 元婴→化神 失败 时长 3–5 秒 · 4800ms
+PASS Ⅱ-4 元婴→化神 失败 遮挡不超过上限 · 4800ms
+PASS Ⅱ-5 元婴→化神 失败 可跳过 · got=true
+PASS Ⅱ-6 元婴→化神 失败 末拍即关闭 · got=close
+PASS Ⅱ-7 元婴→化神 失败 末拍时间 = 总时长 · got=4800
+PASS Ⅱ-8 元婴→化神 失败 节拍有序且不超总时长 · enter@0 omen@240 impact@864 title@1440 line@2208 gains@2880 seal@3552 close@4800
+PASS Ⅱ-9 元婴→化神 失败 落款含年份 · 灵墟 · 岁在37 · 此关未开
+
+== Ⅲ. reduceMotion / 低画质降级 ==
+PASS Ⅲ-1 练气→筑基 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 练气→筑基 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 练气→筑基 reduceMotion 仍在 3–5 秒内 · 3000ms
+PASS Ⅲ-4 练气→筑基 reduceMotion 信息等效（异象/落款/印/姿态都在） · 云开见山，晨光落阶 · 灵墟 · 岁在50 · 筑基初成 · 筑基 · rise
+PASS Ⅲ-5 练气→筑基 reduceMotion 只留轻音与停顿 · enter@0 impact@180 seal@900 close@3000
+PASS Ⅲ-1 练气→筑基 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 练气→筑基 低画质 不闪白 · flash=false
+PASS Ⅲ-3 练气→筑基 低画质 仍在 3–5 秒内 · 3000ms
+PASS Ⅲ-4 练气→筑基 低画质 信息等效（异象/落款/印/姿态都在） · 云开见山，晨光落阶 · 灵墟 · 岁在50 · 筑基初成 · 筑基 · rise
+PASS Ⅲ-5 练气→筑基 低画质 只留轻音与停顿 · enter@0 impact@180 seal@900 close@3000
+PASS Ⅲ-1 筑基→金丹 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 筑基→金丹 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 筑基→金丹 reduceMotion 仍在 3–5 秒内 · 3100ms
+PASS Ⅲ-4 筑基→金丹 reduceMotion 信息等效（异象/落款/印/姿态都在） · 雷云聚顶，丹光冲霄 · 灵墟 · 岁在50 · 金丹初结 · 金丹 · point
+PASS Ⅲ-5 筑基→金丹 reduceMotion 只留轻音与停顿 · enter@0 impact@186 seal@930 close@3100
+PASS Ⅲ-1 筑基→金丹 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 筑基→金丹 低画质 不闪白 · flash=false
+PASS Ⅲ-3 筑基→金丹 低画质 仍在 3–5 秒内 · 3100ms
+PASS Ⅲ-4 筑基→金丹 低画质 信息等效（异象/落款/印/姿态都在） · 雷云聚顶，丹光冲霄 · 灵墟 · 岁在50 · 金丹初结 · 金丹 · point
+PASS Ⅲ-5 筑基→金丹 低画质 只留轻音与停顿 · enter@0 impact@186 seal@930 close@3100
+PASS Ⅲ-1 金丹→元婴 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 金丹→元婴 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 金丹→元婴 reduceMotion 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 金丹→元婴 reduceMotion 信息等效（异象/落款/印/姿态都在） · 心魔叩关，婴火照夜 · 灵墟 · 岁在50 · 元婴出窍 · 元婴 · stand
+PASS Ⅲ-5 金丹→元婴 reduceMotion 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 金丹→元婴 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 金丹→元婴 低画质 不闪白 · flash=false
+PASS Ⅲ-3 金丹→元婴 低画质 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 金丹→元婴 低画质 信息等效（异象/落款/印/姿态都在） · 心魔叩关，婴火照夜 · 灵墟 · 岁在50 · 元婴出窍 · 元婴 · stand
+PASS Ⅲ-5 金丹→元婴 低画质 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 元婴→化神 reduceMotion 走克制版本 · restrained=true
+PASS Ⅲ-2 元婴→化神 reduceMotion 不闪白 · flash=false
+PASS Ⅲ-3 元婴→化神 reduceMotion 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 元婴→化神 reduceMotion 信息等效（异象/落款/印/姿态都在） · 剑光裂云，神与道合 · 灵墟 · 岁在50 · 化神合道 · 化神 · ascend
+PASS Ⅲ-5 元婴→化神 reduceMotion 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+PASS Ⅲ-1 元婴→化神 低画质 走克制版本 · restrained=true
+PASS Ⅲ-2 元婴→化神 低画质 不闪白 · flash=false
+PASS Ⅲ-3 元婴→化神 低画质 仍在 3–5 秒内 · 3200ms
+PASS Ⅲ-4 元婴→化神 低画质 信息等效（异象/落款/印/姿态都在） · 剑光裂云，神与道合 · 灵墟 · 岁在50 · 化神合道 · 化神 · ascend
+PASS Ⅲ-5 元婴→化神 低画质 只留轻音与停顿 · enter@0 impact@192 seal@960 close@3200
+
+== Ⅳ. 闪白开关 ==
+PASS Ⅳ-1 flash=false 时 plan.flash=false · got=false
+PASS Ⅳ-2 flash=false 仍走正常演出时长 · 4300ms
+PASS Ⅳ-3 设置默认开闪白 · got=true
+PASS Ⅳ-4 读到默认设置 flash=true · got=true
+
+== Ⅴ. 调用点不写死时长 ==
+PASS Ⅴ-1 playBreak 调用点存在
+PASS Ⅴ-2 playBreak 不含 setTimeout / 写死时长 · function playBreak(opts, done) { if (typeof document === 'undefined') return done && done(); const ok = !!(opts && opts.ok); // W7-A5 破境墨幕：盖
+PASS Ⅴ-3 playBreak 委托演出层
+PASS Ⅴ-4 演出层硬上限常量存在
+
+===== 136 PASS / 0 FAIL =====
+===== test-breaking
+
+== Ⅰ. 结构：四境 × 三选一 · 基础成功率 80/60/45/30% ==
+PASS Ⅰ-1 基础成功率表 · got=[0.8,0.6,0.45,0.3]
+PASS Ⅰ-2 三选项顺序 · got=["steady","pill","force"]
+PASS Ⅰ-3 练气→筑基 三个选项 · got=["steady","pill","force"]
+PASS Ⅰ-4 练气→筑基 名称 · got=["稳破","以药助","强行"]
+PASS Ⅰ-5 练气→筑基 稳破成功率 · got=80
+PASS Ⅰ-6 练气→筑基 强行 +10% · got=90
+PASS Ⅰ-7 练气→筑基 每个选项都写清失败代价 · 失败损 1 年寿元，不降境界、不清空 | 需要一颗丹 | 失败损 3 年寿元，心魔 +1
+PASS Ⅰ-3 筑基→金丹 三个选项 · got=["steady","pill","force"]
+PASS Ⅰ-4 筑基→金丹 名称 · got=["稳破","以药助","强行"]
+PASS Ⅰ-5 筑基→金丹 稳破成功率 · got=60
+PASS Ⅰ-6 筑基→金丹 强行 +10% · got=70
+PASS Ⅰ-7 筑基→金丹 每个选项都写清失败代价 · 失败损 1 年寿元，不降境界、不清空 | 需要一颗丹 | 失败损 3 年寿元，心魔 +1
+PASS Ⅰ-3 金丹→元婴 三个选项 · got=["steady","pill","force"]
+PASS Ⅰ-4 金丹→元婴 名称 · got=["稳破","以药助","强行"]
+PASS Ⅰ-5 金丹→元婴 稳破成功率 · got=45
+PASS Ⅰ-6 金丹→元婴 强行 +10% · got=55
+PASS Ⅰ-7 金丹→元婴 每个选项都写清失败代价 · 失败损 2 年寿元，不降境界、不清空 | 需要一颗丹 | 失败损 3 年寿元，心魔 +1
+PASS Ⅰ-3 元婴→化神 三个选项 · got=["steady","pill","force"]
+PASS Ⅰ-4 元婴→化神 名称 · got=["稳破","以药助","强行"]
+PASS Ⅰ-5 元婴→化神 稳破成功率 · got=30
+PASS Ⅰ-6 元婴→化神 强行 +10% · got=40
+PASS Ⅰ-7 元婴→化神 每个选项都写清失败代价 · 失败损 2 年寿元，不降境界、不清空 | 需要一颗丹 | 失败损 3 年寿元，心魔 +1
+PASS Ⅰ-8 以药助消耗丹且 +15–20% · bonus=0.16 success=96%
+PASS Ⅰ-9 没丹时以药助置灰
+
+== Ⅱ. 四境：成功 / 失败 / 三选项路径 ==
+PASS Ⅱ-1a 练气 稳破成功 · ok=true realm=1 span=80→140 year=30→45
+PASS Ⅱ-1b 练气 成功入账/日志 · 第 45 年，你以稳破破入筑基，小劫只挨了一半，寿元延至 140。
+PASS Ⅱ-1c 练气 成功寿元上涨 · 80→140
+PASS Ⅱ-1d 练气 成功返回新境界 · got=筑基
+PASS Ⅱ-1e 练气 稳破失败不降境界 · ok=false code=failed realm=0
+PASS Ⅱ-1f 练气 稳破失败损 1 年寿元 · got=1
+PASS Ⅱ-1g 练气 稳破失败不清空（悟/业/道行不动） · wu=5/5 karma=1/1 merit=120/120
+PASS Ⅱ-1h 练气 失败记录 + 可重来 · canRetry=true · 第 45 年，破境未成（稳破）。折了 1 年寿元。境界仍是练气。
+PASS Ⅱ-1i 练气 失败仍花掉闭关年数 · year 30→45
+PASS Ⅱ-1j 练气 以药助成功且耗丹 · ok=true pill=0 used=上品无名丹
+PASS Ⅱ-1k 练气 以药助日志写破法
+PASS Ⅱ-1l 练气 以药助失败仍耗丹、不降境 · ok=false pill=0 realm=0
+PASS Ⅱ-1m 练气 以药助失败损 1 年寿元 · got=1
+PASS Ⅱ-1n 练气 强行成功 · ok=true realm=1
+PASS Ⅱ-1o 练气 强行失败损 3 年寿元 + 心魔 +1 · loss=3 demon=1 realm=0
+PASS Ⅱ-1p 练气 强行失败日志写心魔 · 第 45 年，破境未成（强行）。折了 3 年寿元，心魔 +1。境界仍是练气。
+PASS Ⅱ-2a 筑基 稳破成功 · ok=true realm=2 span=200→260 year=30→60
+PASS Ⅱ-2b 筑基 成功入账/日志 · 第 60 年，你以稳破破入金丹，小劫只挨了一半，寿元延至 260。
+PASS Ⅱ-2c 筑基 成功寿元上涨 · 200→260
+PASS Ⅱ-2d 筑基 成功返回新境界 · got=金丹
+PASS Ⅱ-2e 筑基 稳破失败不降境界 · ok=false code=failed realm=1
+PASS Ⅱ-2f 筑基 稳破失败损 1 年寿元 · got=1
+PASS Ⅱ-2g 筑基 稳破失败不清空（悟/业/道行不动） · wu=5/5 karma=1/1 merit=220/220
+PASS Ⅱ-2h 筑基 失败记录 + 可重来 · canRetry=true · 第 60 年，破境未成（稳破）。折了 1 年寿元。境界仍是筑基。
+PASS Ⅱ-2i 筑基 失败仍花掉闭关年数 · year 30→60
+PASS Ⅱ-2j 筑基 以药助成功且耗丹 · ok=true pill=0 used=上品无名丹
+PASS Ⅱ-2k 筑基 以药助日志写破法
+PASS Ⅱ-2l 筑基 以药助失败仍耗丹、不降境 · ok=false pill=0 realm=1
+PASS Ⅱ-2m 筑基 以药助失败损 1 年寿元 · got=1
+PASS Ⅱ-2n 筑基 强行成功 · ok=true realm=2
+PASS Ⅱ-2o 筑基 强行失败损 3 年寿元 + 心魔 +1 · loss=3 demon=1 realm=1
+PASS Ⅱ-2p 筑基 强行失败日志写心魔 · 第 60 年，破境未成（强行）。折了 3 年寿元，心魔 +1。境界仍是筑基。
+PASS Ⅱ-3a 金丹 稳破成功 · ok=true realm=3 span=320→380 year=30→80
+PASS Ⅱ-3b 金丹 成功入账/日志 · 第 80 年，你以稳破破入元婴，小劫只挨了一半，寿元延至 380。
+PASS Ⅱ-3c 金丹 成功寿元上涨 · 320→380
+PASS Ⅱ-3d 金丹 成功返回新境界 · got=元婴
+PASS Ⅱ-3e 金丹 稳破失败不降境界 · ok=false code=failed realm=2
+PASS Ⅱ-3f 金丹 稳破失败损 2 年寿元 · got=2
+PASS Ⅱ-3g 金丹 稳破失败不清空（悟/业/道行不动） · wu=5/5 karma=1/1 merit=410/410
+PASS Ⅱ-3h 金丹 失败记录 + 可重来 · canRetry=true · 第 80 年，破境未成（稳破）。折了 2 年寿元。境界仍是金丹。
+PASS Ⅱ-3i 金丹 失败仍花掉闭关年数 · year 30→80
+PASS Ⅱ-3j 金丹 以药助成功且耗丹 · ok=true pill=0 used=上品无名丹
+PASS Ⅱ-3k 金丹 以药助日志写破法
+PASS Ⅱ-3l 金丹 以药助失败仍耗丹、不降境 · ok=false pill=0 realm=2
+PASS Ⅱ-3m 金丹 以药助失败损 1 年寿元 · got=1
+PASS Ⅱ-3n 金丹 强行成功 · ok=true realm=3
+PASS Ⅱ-3o 金丹 强行失败损 3 年寿元 + 心魔 +1 · loss=3 demon=1 realm=2
+PASS Ⅱ-3p 金丹 强行失败日志写心魔 · 第 80 年，破境未成（强行）。折了 3 年寿元，心魔 +1。境界仍是金丹。
+PASS Ⅱ-4a 元婴 稳破成功 · ok=true realm=4 span=440→500 year=30→110
+PASS Ⅱ-4b 元婴 成功入账/日志 · 第 110 年，你以稳破破入化神，小劫只挨了一半，寿元延至 500。
+PASS Ⅱ-4c 元婴 成功寿元上涨 · 440→500
+PASS Ⅱ-4d 元婴 成功返回新境界 · got=化神
+PASS Ⅱ-4e 元婴 稳破失败不降境界 · ok=false code=failed realm=3
+PASS Ⅱ-4f 元婴 稳破失败损 2 年寿元 · got=2
+PASS Ⅱ-4g 元婴 稳破失败不清空（悟/业/道行不动） · wu=7/7 karma=1/1 merit=590/590
+PASS Ⅱ-4h 元婴 失败记录 + 可重来 · canRetry=true · 第 110 年，破境未成（稳破）。折了 2 年寿元。境界仍是元婴。
+PASS Ⅱ-4i 元婴 失败仍花掉闭关年数 · year 30→110
+PASS Ⅱ-4j 元婴 以药助成功且耗丹 · ok=true pill=0 used=上品无名丹
+PASS Ⅱ-4k 元婴 以药助日志写破法
+PASS Ⅱ-4l 元婴 以药助失败仍耗丹、不降境 · ok=false pill=0 realm=3
+PASS Ⅱ-4m 元婴 以药助失败损 1 年寿元 · got=1
+PASS Ⅱ-4n 元婴 强行成功 · ok=true realm=4
+PASS Ⅱ-4o 元婴 强行失败损 3 年寿元 + 心魔 +1 · loss=3 demon=1 realm=3
+PASS Ⅱ-4p 元婴 强行失败日志写心魔 · 第 110 年，破境未成（强行）。折了 3 年寿元，心魔 +1。境界仍是元婴。
+
+== Ⅲ. 前置 / 边界 / 心魔叠加 ==
+PASS Ⅲ-1 金丹前必须先上大比 · 宗门不肯替你递这一关的帖子。金丹之前要先上过一次大比的台——执事房认的不是道行，是你站过台。
+PASS Ⅲ-2 元婴前必须渡劫 · 金丹的顶不在洞里。先去渡劫台站一次——那道雷不应，元婴出不来。
+PASS Ⅲ-3 道行不足关不上门 · 根基还差得远。道行不到 80，筑基这一关闭不开。
+PASS Ⅲ-4 余寿不够闭关 · 余寿不够闭这一关。
+PASS Ⅲ-5 顶境无路 · 已至顶境。再往上，没有路了。
+PASS Ⅲ-6 无丹走以药助不扣年、不扣寿 · code=no_pill
+PASS Ⅲ-7 心魔每点 −5%（2 点 −10%） · steady=70%
+PASS Ⅲ-8 心魔折扣封顶 −20% · 60%
+PASS Ⅲ-9 破境丹给到 +20% 且被选中 · bonus=0.2 pill=p_pojing
+PASS Ⅲ-10 破境丹用掉后从 items 删除 · {}
+PASS Ⅲ-11 心魔在闭关时自己找上来 · demon/inner_demon
+
+== Ⅳ. 旧档兼容 / 字段边界 ==
+PASS Ⅳ-1 旧档缺 heartDemon 按 0 读 · got=0
+PASS Ⅳ-2 旧档可开三选一
+PASS Ⅳ-3 坏值收回 0 · got=0
+PASS Ⅳ-4 负值收回 0 · got=0
+PASS Ⅳ-5 超上限收回 9 · got=9
+PASS Ⅳ-6 没有新增货币字段（只多一个心魔计数）
+
+== Ⅴ. 40 世模拟：真实 pickYear/spend/breakthrough ==
+PASS Ⅴ-1 40 世里至少 3 次成功破境 · 尝试 231 · 成功 128 · 失败 103 · 分布 0/1/6/17/16
+PASS Ⅴ-2 模拟中三种破法都能走通 · {"steady":73,"pill":32,"force":23}
+PASS Ⅴ-3 40 世均未产生 NaN / 负寿元 · 终年 197–441
+  模拟摘要：40 世 · 尝试 231 · 成功 128 · 失败 103 · 终境分布 练气/筑基/金丹/元婴/化神 = 0/1/6/17/16
+
+===== 108 PASS / 0 FAIL =====
+===== test-codex
+
+== Ⅰ. 条目数与去重（旧册不动，新玩法单列） ==
+PASS Ⅰ-1 旧册分类数 = 10 · got=10
+PASS Ⅰ-2 旧册总数 = 244 · got=244
+PASS Ⅰ-3 旧册分项 · got={"people":27,"close":27,"sworn":27,"beasts":10,"recipes":36,"adv":5,"paths":4,"mounts":3,"endings":12,"minds":93}
+PASS Ⅰ-4 旧册去重后 = 190 · got=190
+PASS Ⅰ-5 totals().all 仍是旧册 244（不悄悄改总数） · got=[244,0]
+PASS Ⅰ-6 新玩法分类数 = 6 · got=6
+PASS Ⅰ-7 新玩法分项 · got={"duel":16,"g3_recipe":16,"g3_product":16,"scenery":20,"relics":4,"treasure":1}
+PASS Ⅰ-8 新玩法总数 = 73 · got=73
+PASS Ⅰ-9 totals 不再提供旧册+新玩法合计/去重混算字段
+PASS Ⅰ-10 退役/未知 id 与未知分类不计入在用计数 · got=[3,244,2,190,73]
+PASS Ⅰ-11 旧册去重 + 新玩法 = 独立统计（不再混算） · got=[190,73]
+
+== Ⅱ. 分类：名称 / 说明 / 提示 / 条目字段 ==
+PASS Ⅱ-1 每个分类都有 label / note / items
+PASS Ⅱ-2 新玩法每个分类都有解锁提示 hint
+PASS Ⅱ-3 新玩法每条条目有 id / name / hint / source
+PASS Ⅱ-4 每个分类内条目 id 不重复 · 分类数=16
+PASS Ⅱ-5 面板显示旧册 10 类口径
+PASS Ⅱ-6 面板显示新玩法 6 类 73 项单列
+PASS Ⅱ-7 面板分组标题：旧册 / 新玩法
+PASS Ⅱ-8 面板不再显示 317/263 合计，且写清去重口径
+PASS Ⅱ-9 面板列出新玩法分类
+PASS Ⅱ-10 条目是可点击按钮且未解锁显示 ???
+
+== Ⅲ. ID 对齐：G-02 / G-03 / G-04 ==
+PASS Ⅲ-1 斗法对手 id 与 data_duel 一致 · got=["sect_mate","sword_spirit","sword_elder","grudge_avenger","robber","bounty_hunter","wandering_swordsman","blood_cultivator","beast_ape","mountain_wolf","realm_guardian","tower_keeper","inner_demon","tribulation_guardian","mirror_self","bone_puppet"]
+PASS Ⅲ-2 丹符方 id 与 data_recipes 一致 · got=["r_liaoshang","r_huiqi","r_juling","r_xisui","r_ranxue","r_jianyi_dan","r_pozhang","r_dujie","r_xuming","r_hushen","r_quhan","r_jianyi_fu","r_huanshi","r_zhenhun","r_yindun","r_tishen"]
+PASS Ⅲ-3 丹符产物 id 与 data_recipes 输出一致 · got=["p_liaoshang","p_huiqi","p_juling","p_xisui","p_ranxue","p_jianyi","p_pozhang","p_dujie","p_xuming","t_hushen","t_quhan","t_jianyi","t_huanshi","t_zhenhun","t_yindun","t_tishen"]
+PASS Ⅲ-4 丹符产物名称与 OUTPUT_NAMES 一致 · 16 种
+PASS Ⅲ-5 后山观景 id 与 shijing/data ALL_POINTS 一致 · got=["sj_back_1","sj_back_2","sj_back_3","sj_back_4","sj_abyss_1","sj_abyss_2","sj_abyss_3","sj_abyss_4","sj_grove_1","sj_grove_2","sj_grove_3","sj_grove_4","sj_burn_1","sj_burn_2","sj_burn_3","sj_burn_4","sj_deep_1","sj_deep_2","sj_deep_3","sj_deep_4"]
+PASS Ⅲ-6 后山信物 id 与 explore_data 四信物一致 · got=["t_grove","t_abyss","t_burn","t_deep"]
+PASS Ⅲ-7 信物名称一致 · got=["听雾铃","铁索扣","长明灯花","无字碑拓"]
+PASS Ⅲ-8 后山宝匣名称与 TREASURE_BOX.name 一致 · got=后山宝匣
+PASS Ⅲ-9 旧册结局 id 与 achievements ENDING_KEYS 一致 · got=["stele","return","push","back","nameless","thunder","out","bound","well","lamp","demon","heir"]
+PASS Ⅲ-10 新玩法各分类内 id 唯一（与旧册可复用同名方/丹，如 r_huiqi / p_huiqi） · 新玩法条目=73
+
+== Ⅳ. 解锁条件：从 G-02/03/04 既有账本反推，幂等 ==
+PASS Ⅳ-1 斗法对手解锁 2 位 · got=2
+PASS Ⅳ-2 丹符方解锁 2 张 · got=2
+PASS Ⅳ-3 丹符产物解锁 2 种 · got=2
+PASS Ⅳ-4 后山观景解锁 2 处 · got=2
+PASS Ⅳ-5 后山信物解锁 1 件（听雾铃） · got=1
+PASS Ⅳ-6 后山宝匣解锁 1 只 · got=1
+PASS Ⅳ-7 playGot = 10 · got=10
+PASS Ⅳ-8 未碰过的对手/观景/信物仍未解锁
+PASS Ⅳ-9 observe 幂等：第二次返回 0 · got=0
+PASS Ⅳ-10 observe 幂等：存档不变 · got={"v":2,"cats":{"duel":{"sect_mate":1,"inner_demon":1},"g3_recipe":{"r_liaoshang":1,"r_hushen":1},"g3_product":{"p_liaoshang":1,"t_hushen":1},"scenery":{"sj_back_1":1,"sj_grove_3":1},"relics":{"t_grove":1},"treasure":{"shijing_box":1}},"seeds":{"101":1},"lifeNew":{"101":{"duel:sect_mate":1,"duel:inner_demon":1,"g3_recipe:r_liaoshang":1,"g3_product:p_liaoshang":1,"g3_recipe:r_hushen":1,"g3_product:t_hushen":1,"scenery:sj_back_1":1,"scenery:sj_grove_3":1,"relics:t_grove":1,"treasure:shijing_box":1}}}
+PASS Ⅳ-11 新玩法条目计数不随 observe 膨胀 · got=[1,1]
+PASS Ⅳ-12 observe 不修改这一世主档
+PASS Ⅳ-13 老档手里有产物也登记产物（不重复配方）
+PASS Ⅳ-14 进行中的后山趟也能认信物
+
+== Ⅴ. 回看与提示：已解锁可回看，未解锁给来路 ==
+PASS Ⅴ-1 未解锁详情写???与未解锁
+PASS Ⅴ-2 未解锁详情给出怎么遇到（提示）
+PASS Ⅴ-3 未解锁详情带来源分类
+PASS Ⅴ-4 已解锁详情回看名字/次数/描述/出处
+PASS Ⅴ-5 已解锁详情不再显示未解锁
+PASS Ⅴ-6 后山观景已解锁可回看观景笺
+PASS Ⅴ-7 后山观景未解锁给出去处
+PASS Ⅴ-8 信物未解锁写清取得方式
+PASS Ⅴ-9 宝匣未解锁写清三信物换宝
+PASS Ⅴ-10 面板有详情栏提示可点条目
+PASS Ⅴ-11 面板节点可点（data-cx-cat / id）
+
+== Ⅵ. 余泽 / 老档迁移 / 本世新收集 ==
+PASS Ⅵ-1 新玩法 12 项不影响旧册 got · got=[12,0]
+PASS Ⅵ-2 前世余泽只按旧册算：新玩法 12 项不可领 · got=0
+PASS Ⅵ-3 旧册 12 条后可领 1 点悟 · got=1
+PASS Ⅵ-4 领取余泽 +1 点悟 · got=[1,1,1]
+PASS Ⅵ-5 同一世领完不可再领 · got=0
+PASS Ⅵ-6 老档迁移：旧册结局仍计 1 · got=1
+PASS Ⅵ-7 老档上 observe 不崩且新玩法正常读
+PASS Ⅵ-8 坏档回到空册 · got=[0,0]
+PASS Ⅵ-9 本世新收集记到当前 seed · 同门试剑
+PASS Ⅵ-10 新开一世新收集从 0 起 · got=0
+PASS Ⅵ-11 旧世新收集仍可回看 · got=1
+PASS Ⅵ-12 record 记本世新收集 · 扫阶的人
+PASS Ⅵ-13 recordBond 越过交心返回 close · got=close
+PASS Ⅵ-14 亲疏新档也进本世新收集
+
+== Ⅶ. 成就：新玩法解锁 / 面板 / 不回归 K-26 ==
+PASS Ⅶ-1 成就总数含原 K-26 + 新玩法 · total=60
+PASS Ⅶ-2 解锁初试斗法 / 剑下站住 / 六种对手 · root,duel_first,duel_win,duel_six,alch_first,alch_fu,alch_eight,sj_enter,sj_clear,sj_scene,sj_demon,sj_box,codex_play30
+PASS Ⅶ-3 解锁新方一炉 / 落笔成符 / 八方在手
+PASS Ⅶ-4 解锁入后山 / 三信物齐 / 一景看全 / 心魔破 / 后山宝匣
+PASS Ⅶ-5 未达成的不抢跑（十六对手 / 十六方全）
+PASS Ⅶ-6 成就页含「历练」分组与新成就
+PASS Ⅶ-7 成就页有翻百册入口
+PASS Ⅶ-8 已达成数与 summary 一致 · got=true
+PASS Ⅶ-9 成就 observe 二次不重复提示 · got=0
+PASS Ⅶ-10 K-26 既有成就未回归（root / first_year / age20） · root,first_year,age20
+
+===== 80 PASS / 0 FAIL =====
+===== test-duel
+
+== Ⅰ. 数据 / 结构 ==
+PASS Ⅰ-1 对手 ≥12 个 · 16 个
+PASS Ⅰ-2 对手 id 唯一 · got=16
+PASS Ⅰ-3 卡面点名的对手都在表里 · 全在
+PASS Ⅰ-4 每个对手都有名字 / 副题 / 气血 / 攻击 / 套路 / 台词 / 胜负台词 · sect_mate sword_spirit sword_elder grudge_avenger robber bounty_hunter wandering_swordsman blood_cultivator beast_ape mountain_wolf realm_guardian tower_keeper inner_demon tribulation_guardian mirror_self bone_puppet
+PASS Ⅰ-5 每个对手套路都是合法动向
+PASS Ⅰ-6 六种招式 · got=["attack","guard","borrow","charm","pill","retreat"]
+PASS Ⅰ-7 六种招式都有名 / 副题 / 说明
+PASS Ⅰ-8 卡面五类触发点都有对手池
+PASS Ⅰ-9 五行用符都有定义
+PASS Ⅰ-10 回合上限 5 · got=5
+
+== Ⅱ. 状态机：六式 / 回合 / 胜率 / 可复现 ==
+PASS Ⅱ-1 开局第 1 回合 · got=1
+PASS Ⅱ-2 开局双方势 0 · got=0/0
+PASS Ⅱ-3 双方气血满值且 >0
+PASS Ⅱ-4 给出六个招式 · got=6
+PASS Ⅱ-5 符/丹带数量且可用
+PASS Ⅱ-6 拒招提示不含未定义字段
+PASS Ⅱ-7 攻命中扣敌气血 · 137→125
+PASS Ⅱ-8 攻后自己势 +8 · 8
+PASS Ⅱ-9 攻后进入下一回合（或已分胜负）
+PASS Ⅱ-10 返回日志句子
+PASS Ⅱ-11 守加护体 · shield=5
+PASS Ⅱ-12 守后势 +10 · 10
+PASS Ⅱ-13 守有日志
+PASS Ⅱ-14 借势涨势 · 21
+PASS Ⅱ-15 借势后下一剑有标记
+PASS Ⅱ-16 借势后的攻更重 · 18 > 12
+PASS Ⅱ-17 借势后标记被消耗
+PASS Ⅱ-18 用符消耗 1 张
+PASS Ⅱ-19 火符伤敌并点燃 · hp 152→134 burn=true
+PASS Ⅱ-20 没符时用符被拒 · 袋里没有符了。
+PASS Ⅱ-21 没符时按钮不可用
+PASS Ⅱ-22 服丹回血 · 40→69
+PASS Ⅱ-23 服丹消耗 1 颗
+PASS Ⅱ-24 没丹时按钮不可用
+PASS Ⅱ-25 退成功收盘 · flee
+PASS Ⅱ-26 已结束不能再出招
+PASS Ⅱ-27 退失败仍留在场
+PASS Ⅱ-28 退失败散 8 点势 · 0
+PASS Ⅱ-29 打空敌气血判胜 · win
+PASS Ⅱ-30 自己气血见底判负 · lose
+PASS Ⅱ-31 五回合封顶必分胜负 · win after 5 rounds
+PASS Ⅱ-32 不超过 5 回合 · rounds=5
+PASS Ⅱ-33 收场记结束回合 · 5
+PASS Ⅱ-34 胜率在 0–100 · 54
+PASS Ⅱ-35 敌血下降胜率上升 · 54%→75%
+PASS Ⅱ-36 已胜显示 100%
+PASS Ⅱ-37 已负显示 0%
+PASS Ⅱ-38 同种子同结果 · got={"over":"win","hp":85,"foe":0,"round":5,"log":14}
+PASS Ⅱ-39 一局能收场 · win
+
+== Ⅲ. 16 个对手都能打完（无卡死 / 无 NaN） ==
+PASS Ⅲ-1 16 个对手全部收场 · 平均 4.9 回合 · {"win":16,"lose":0,"flee":0}
+PASS Ⅲ-2 认真打（带符丹）大体能稳住 · {"win":16,"lose":0,"flee":0}
+PASS Ⅲ-3 单场回合数在 1–5 · 4.9
+PASS Ⅲ-4 40 场随机对打无卡死 / 无 NaN · 平均 3.3 回合
+PASS Ⅲ-5 乱打会有输有退，不是必胜 · {"win":14,"lose":4,"flee":22}
+
+== Ⅳ. life 落账：奖励 / 伤寿债仇 / 资源扣除 / 老档兼容 ==
+PASS Ⅳ-1 老档无 duel 字段自动补白纸 · {"runs":0,"wins":0,"losses":0,"fled":0,"lastAt":0,"lastFoe":"","seen":{}}
+PASS Ⅳ-2 坏值收回 0 / 对象 · {"runs":0,"wins":0,"losses":0,"fled":0,"lastAt":0,"seen":{},"lastFoe":""}
+PASS Ⅳ-3 档案读到名字 / 灵根 / 天赋
+PASS Ⅳ-4 档案读到符 / 丹（袋 + 有名丹） · 符2 丹3
+PASS Ⅳ-5 档案读到道行 / 剑意 / 境界序号 · dao=5 si=5 r=0
+PASS Ⅳ-6 按 id 开斗法 · got=sword_spirit
+PASS Ⅳ-7 触发点从对手 kind 推出 · got=sword
+PASS Ⅳ-8 按触发点开斗法 · got=tribulation_guardian
+PASS Ⅳ-9 旧事件 foe 翻成新对手 · got=robber/两个劫修
+PASS Ⅳ-10 斗法服丹入账前先扣在 duel 里
+PASS Ⅳ-11 打空收场 · win
+PASS Ⅳ-12 胜场战绩 +1
+PASS Ⅳ-13 胜场进 battle 战绩
+PASS Ⅳ-14 胜场奖励灵石 / 剑意 / 道行 · 灵石3 剑意1 道行5
+PASS Ⅳ-15 服丹扣掉 1 颗 · 0
+PASS Ⅳ-16 一年成本扣到年岁 · 17
+PASS Ⅳ-17 结算返回可读清单 · 丹 −1 / 灵石 +3 / 剑意 +1 / 道行 +5 / 寿元 -1 年
+PASS Ⅳ-18 写进命簿
+PASS Ⅳ-19 同一场重复结账不翻倍 · runs=1 灵石=3
+PASS Ⅳ-20 负场收场 · lose
+PASS Ⅳ-21 负场战绩 +1
+PASS Ⅳ-22 负场落旧伤 · 仇家留下的伤
+PASS Ⅳ-23 负场折寿元年 · 30→31
+PASS Ⅳ-24 负场挂上一笔仇账 · {"id":"duel_grudge_avenger_31_2","kind":"grudge"}
+PASS Ⅳ-25 负场清单有伤与寿元 · 寿元 -1 年 / 仇家留下的伤 / 账本多了一笔
+PASS Ⅳ-26 退场收场 · flee
+PASS Ⅳ-27 退场记 fled 且不记胜负 · {"runs":1,"wins":0,"losses":0,"fled":1,"lastAt":25,"lastFoe":"劫修","seen":{"robber":1}}
+PASS Ⅳ-28 退场按对手收退场费 · 寿元 -1 年
+PASS Ⅳ-29 嵌入事件只记战绩 + 剑意 · 胜1 意1
+PASS Ⅳ-30 嵌入事件不重复发对手奖励 · 灵石0 道行0
+PASS Ⅳ-31 嵌入事件仍返回清单
+PASS Ⅳ-32 有名丹计入可用丹 · 1
+PASS Ⅳ-33 收场后符与有名丹从袋里扣掉 · 符0 丹{}
+PASS Ⅳ-34 仇账回响仍能出卡 · lg_lg_test_grudge_0
+PASS Ⅳ-35 仇账卡多一条斗法选项 · 拔剑了断（斗法）
+PASS Ⅳ-36 斗法选项带胜/负/退三分支
+PASS Ⅳ-37 仇账斗法胜 → 账清 + 业减 · 账0 业1
+PASS Ⅳ-38 仇账斗法负 → 账仍挂着 + 落伤 · 账1 伤1
+
+== Ⅴ. 年度行动触发节拍 ==
+PASS Ⅴ-1 十九岁前不安排斗法 · got=null
+PASS Ⅴ-2 二十岁首世自然触发一次节拍 · {"trigger":"sect","opponentId":"mirror_self","name":"镜中我","title":"旧路 · 镜中人","text":"你照着水，镜里的人比你慢半拍。"}
+PASS Ⅴ-3 剑冢练剑优先给试剑 · {"trigger":"sword","opponentId":"sword_spirit","name":"剑冢剑灵","title":"剑冢试剑","text":"你在剑冢练到日落，碑后有人把剑横过来。"}
+PASS Ⅴ-4 刚打过四年内不再触发 · got=null
+PASS Ⅴ-5 间隔十年后再触发 · {"trigger":"road","opponentId":"robber","name":"劫修","title":"山道 · 拦路","text":"山道窄处，前面那个蹲下系鞋带，后面那个停在你半步之外。"}
+PASS Ⅴ-6 小玩法入口不占本年、不塞斗法
+PASS Ⅴ-7 noDuel 关掉斗法触发
+PASS Ⅴ-8 真实行动结算会带出 duel 触发 · mirror_self
+PASS Ⅴ-9 触发文案写清场合 · 旧路 · 镜中人：你照着水，镜里的人比你慢半拍。
+
+== Ⅵ. 首世自然模拟（只用 G-01 年度行动 + drawEvent） ==
+PASS Ⅵ 首世 seed 9001 自然遇到 ≥2 次斗法 · 7 场 · 对手 robber、sect_mate、beast_ape、inner_demon · 年岁 20,30,36,46,56,66,76 · 结局 {"win":7,"lose":0,"flee":0}
+PASS Ⅵ 首世 seed 9001 无异常 · clean
+PASS Ⅵ 首世 seed 9138 自然遇到 ≥2 次斗法 · 6 场 · 对手 mirror_self、robber、inner_demon、beast_ape · 年岁 20,29,40,50,60,70 · 结局 {"win":4,"lose":2,"flee":0}
+PASS Ⅵ 首世 seed 9138 无异常 · clean
+PASS Ⅵ 首世 seed 9275 自然遇到 ≥2 次斗法 · 7 场 · 对手 sect_mate、beast_ape、bounty_hunter、robber · 年岁 20,26,33,43,52,62,72 · 结局 {"win":7,"lose":0,"flee":0}
+PASS Ⅵ 首世 seed 9275 无异常 · clean
+PASS Ⅵ 首世 seed 9412 自然遇到 ≥2 次斗法 · 8 场 · 对手 sect_mate、robber、beast_ape、inner_demon、bounty_hunter · 年岁 20,25,35,47,57,65,76,86 · 结局 {"win":6,"lose":2,"flee":0}
+PASS Ⅵ 首世 seed 9412 无异常 · clean
+PASS Ⅵ 首世 seed 9549 自然遇到 ≥2 次斗法 · 7 场 · 对手 beast_ape、robber、inner_demon、sect_mate · 年岁 21,31,41,51,61,69,79 · 结局 {"win":7,"lose":0,"flee":0}
+PASS Ⅵ 首世 seed 9549 无异常 · clean
+PASS Ⅵ-1 五个种子都 ≥2 场 · 最少 6 场
+PASS Ⅵ-2 单场回合数在 1–5 · 均 4.7 回合（35 场）
+PASS Ⅵ-3 首世斗法有胜有负或能收场 · 胜31 负4
+PASS Ⅵ-4 首世见过的对手种类 ≥2 · robber、sect_mate、beast_ape、inner_demon、mirror_self、bounty_hunter
+
+== Ⅶ. 斗法 2.0：3 回合 × 每回合 2 选 1（攻/守/术） ==
+PASS Ⅶ-1 2.0 回合上限 3 · got=3
+PASS Ⅶ-2 2.0 标记与旧版可区分 · v=2
+PASS Ⅶ-3 2.0 开局第 1 回合 · got=1
+PASS Ⅶ-4 2.0 开局意图取套路第一式 · got=strike
+PASS Ⅶ-5 2.0 常量回合数 3 · got=3
+PASS Ⅶ-6 2.0 三式齐备 · got=["attack","guard","skill"]
+PASS Ⅶ-7 2.0 每回合固定二选一 · got=[2,2,2]
+PASS Ⅶ-8 2.0 三回合覆盖攻/守/术 · got=["attack","guard","skill"]
+PASS Ⅶ-9.1 第 1 回合恰好 2 个不同选项 · attack/guard
+PASS Ⅶ-9.2 第 2 回合恰好 2 个不同选项 · attack/skill
+PASS Ⅶ-9.3 第 3 回合恰好 2 个不同选项 · guard/skill
+PASS Ⅶ-10 2.0 每回合都是两选一
+PASS Ⅶ-11 2.0 选项全在攻/守/术内 · attack,guard,skill
+PASS Ⅶ-12 2.0 明示敌方意图（名/提示/拆招） · 出招 · 守 · 卸招反击
+PASS Ⅶ-13 2.0 意图带预计伤害 · 16
+PASS Ⅶ-14 2.0 三回合意图按套路推进 · got=["strike","guard","heavy"]
+PASS Ⅶ-15 攻克蓄势：判为拆招
+PASS Ⅶ-16 攻克蓄势：打断蓄势 · charged=false mom=0
+PASS Ⅶ-17 攻克蓄势：照常伤敌 · hp=136
+PASS Ⅶ-18 守克重击：判为拆招
+PASS Ⅶ-19 守克重击：比硬吃更省血 · 守掉0 / 攻掉33
+PASS Ⅶ-20 守克重击：顺手反击 · foe=375/379
+PASS Ⅶ-21 守克重击：护体先挡 · hp=120 shield=2
+PASS Ⅶ-22 术克守势：判为拆招
+PASS Ⅶ-23 术克守势：照常伤敌 · hp=135
+PASS Ⅶ-24 术克守势：对方没能再护体 · 0
+PASS Ⅶ-25 术克虚招：判为拆招
+PASS Ⅶ-26 术克虚招：势不被削 · 5
+PASS Ⅶ-27 攻克汲血：判为拆招
+PASS Ⅶ-28 攻克汲血：对方没回上气 · foe=136
+PASS Ⅶ-29.metal 五行术式定义
+PASS Ⅶ-29.wood 五行术式定义
+PASS Ⅶ-29.water 五行术式定义
+PASS Ⅶ-29.fire 五行术式定义
+PASS Ⅶ-29.earth 五行术式定义
+PASS Ⅶ-30 金术破护体 · shield=12 hp=138
+PASS Ⅶ-31 木术回气血 · 48
+PASS Ⅶ-32 水术凝护体 · 12
+PASS Ⅶ-33 火术留灼烧 · 1
+PASS Ⅶ-34 土术厚护体 · 16
+PASS Ⅶ-35 2.0 三回合封顶必分胜负 · win after 3
+PASS Ⅶ-36 2.0 不超过 3 回合 · rounds=3
+PASS Ⅶ-37 2.0 收场记结束回合 · 3
+PASS Ⅶ-38 2.0 打空敌气血判胜 · win
+PASS Ⅶ-39 2.0 自己气血见底判负 · lose
+PASS Ⅶ-40 2.0 未提供的招式被拒 · 这一回合只能二选一。
+PASS Ⅶ-41 2.0 被拒后仍留场
+PASS Ⅶ-42 2.0 退场仍可用 · flee
+PASS Ⅶ-43 2.0 退失败仍留在场 · null
+PASS Ⅶ-44 2.0 无符无丹也永远两式可选（保底）
+PASS Ⅶ-45 2.0 同种子同结果 · got={"over":"win","hp":77,"foe":19,"round":3,"log":12}
+PASS Ⅶ-46 2.0 一局能收场 · win
+PASS Ⅶ-47 2.0 十六对手三回合内全部收场 · 均 3.0 回合 · {"win":16,"lose":0,"flee":0}
+PASS Ⅶ-48 2.0 认真拆招大体能稳住 · {"win":16,"lose":0,"flee":0}
+PASS Ⅶ-49 2.0 单场回合数 1–3 · 3.0
+PASS Ⅶ-50 2.0 四十场随机无卡死 / 无 NaN · 均 3.0 回合
+PASS Ⅶ-51 2.0 乱打会有输有赢 · {"win":29,"lose":11,"flee":0}
+
+== Ⅷ. 斗法 2.0 接线：模式 / 落账 / 首世 17–19 岁可遇 ==
+PASS Ⅷ-1 默认仍是旧 5 回合六式（兼容既有 115） · maxRounds=5 acts=6
+PASS Ⅷ-2 mode=v2 开三回合二选一 · maxRounds=3 acts=2
+PASS Ⅷ-3 2.0 意图视图走 v2 · 守 · 卸招反击
+PASS Ⅷ-4 2.0 打空收场 · win
+PASS Ⅷ-5 2.0 胜场奖励照旧 · 灵石3 剑意1 道行5
+PASS Ⅷ-6 2.0 胜场清单可读 · 灵石 +3 / 剑意 +1 / 道行 +5 / 寿元 -1 年
+PASS Ⅷ-7 2.0 负场收场 · lose
+PASS Ⅷ-8 2.0 负场落旧伤 / 折寿 / 挂账 · 伤1 年30→31 账1
+PASS Ⅷ-9 2.0 失败不清空已有进度 · 灵石7 剑意3 草2
+PASS Ⅷ-10 2.0 十六岁不触发 · got=null
+PASS Ⅷ-11 2.0 十七岁可遇 · road/robber
+PASS Ⅷ-12 2.0 十八、十九岁可遇 · sect/sect
+PASS Ⅷ-13 旧口径十八岁仍不触发（默认路径不变） · got=null
+PASS Ⅷ-14 2.0 首次年度行动十七岁自然遇到 · year=17 duel=mirror_self
+PASS Ⅷ 2.0 首世 seed 9001 17–19 岁遇到斗法 · 年岁 19,25,35,45,55,65,70,76 · 8 场 · 对手 beast_ape、robber、inner_demon、bounty_hunter
+PASS Ⅷ 2.0 首世 seed 9001 无异常 · clean
+PASS Ⅷ 2.0 首世 seed 9138 17–19 岁遇到斗法 · 年岁 17,27,37,47,57,67,74,81 · 8 场 · 对手 sect_mate、bounty_hunter、beast_ape、inner_demon、robber
+PASS Ⅷ 2.0 首世 seed 9138 无异常 · clean
+PASS Ⅷ 2.0 首世 seed 9275 17–19 岁遇到斗法 · 年岁 18,30,41,51,59,69 · 6 场 · 对手 bounty_hunter、beast_ape、robber、mirror_self
+PASS Ⅷ 2.0 首世 seed 9275 无异常 · clean
+PASS Ⅷ 2.0 首世 seed 9412 17–19 岁遇到斗法 · 年岁 17,25,35,45,54,64,82,92 · 9 场 · 对手 mirror_self、robber、bounty_hunter、sect_mate、inner_demon、grudge_avenger
+PASS Ⅷ 2.0 首世 seed 9412 无异常 · clean
+PASS Ⅷ 2.0 首世 seed 9549 17–19 岁遇到斗法 · 年岁 17,26,31,41,51,61,67,73 · 8 场 · 对手 sect_mate、robber、beast_ape、bounty_hunter、inner_demon
+PASS Ⅷ 2.0 首世 seed 9549 无异常 · clean
+PASS Ⅷ-15 2.0 首世五个种子都 ≥2 场 · 最少 6 场
+PASS Ⅷ-16 2.0 首世单场回合数 1–3 · 均 3.0 回合（39 场）
+PASS Ⅷ-17 2.0 首世能收场
+
+===== 199 PASS / 0 FAIL =====
+===== test-economy
+PASS ①-1 一次行动跨 3 年（267→270） · year=270 pay=2
+PASS ①-2 只发 1 次月俸（不是 3 次） · lingshi=2 want=2（旧 bug 应为 6）
+PASS ①-3 跨 10 年只发 2 个五年点 · year=275 lingshi=4 want=4
+PASS ②-1 G-03 新法炼过丹后出现卖丹 · errand,teach,sell_dan
+PASS ②-2 G-03 新法能真的卖出丹 · 1颗 下品 +5
+PASS ②-3 旧师承老档仍能卖丹（熟手 2 颗） · count=2
+PASS ②-4 无旧师承且未炼过丹 → 不出现卖丹
+PASS ③-1 维护洞府扣灵石、寿元 +1 · cost=20→30 余980 span=501
+PASS ③-2 越修越贵（递增） · 20→30
+PASS ③-3 灵石不够时不扣不加 · 灵石不够（要 30 枚）。
+
+===== 10 PASS / 0 FAIL =====
+===== test-endings
+== D1. 井 / 灯在 T3（死亡）可达 ==
+PASS D1a 52 岁成功页预览（未死） · got=stele want=stele
+PASS D1a 图鉴不在成功瞬间记账 · got=[] want=[]
+PASS D1b s17「守下去」写入 well_guard · got=1 want=1
+PASS D1b 80 岁大限落「井」 · got=well want=well
+PASS D1b 图鉴记到 well · got=["well"] want=["well"]
+PASS D1b 同一世只记一条 · got=1 want=1
+PASS D1c q2_73「送到孤峰下」写入 lamp_keeper · got=1 want=1
+PASS D1c 80 岁大限落「灯」 · got=lamp want=lamp
+PASS D1c 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+PASS D1d s18_last「接灯」在 80 岁落「灯」 · got=lamp want=lamp
+PASS D1d 图鉴记到 lamp · got=["lamp"] want=["lamp"]
+
+== D2. 井 / 灯都可达、顺序不互吃 ==
+PASS D2a 只守井 → 井 · got=well want=well
+PASS D2b 只接灯 → 灯 · got=lamp want=lamp
+PASS D2c 69 岁先守井 · got=1 want=1
+PASS D2c 75 岁接灯后清掉井旗标 · got=undefined want=undefined
+PASS D2c 75 岁接灯后 lamp_keeper=1 · got=1 want=1
+PASS D2c 井后接灯 → 灯（不互吃） · got=lamp want=lamp
+PASS D2c 图鉴只记 lamp · got=["lamp"] want=["lamp"]
+PASS D2d 只守井时 s18「接灯」可见 · got=true want=true
+PASS D2d 已接灯时 s18「接灯」不再给出 · got=false want=false
+PASS D2e 旧档双旗标 → 灯优先 · got=lamp want=lamp
+
+== D3. 「传」误判与重复图鉴 ==
+PASS D3a 三问仍是 3 条 · got=3 want=3
+PASS D3a Q3「修」折 1 年 · got=1 want=1
+PASS D3b 没上过台 + heir → 传 · got=heir want=heir
+PASS D3b 图鉴记 heir · got=["heir"] want=["heir"]
+PASS D3c 答完三问未引雷 → 不算传 · got=unfinished want=unfinished
+PASS D3c 不写 heir 图鉴 · got=[] want=[]
+PASS D3d 同一世重复结算仍只记一条 · got=1 want=1
+PASS D3d 图鉴只有一个结局 key · got=["stele"] want=["stele"]
+PASS D3e 失败瞬间不写「雷」 · got=[] want=[]
+PASS D3e 重试成功只落最终结局 · got=stele want=stele
+PASS D3e 图鉴没有 thunder · got=undefined want=undefined
+PASS D3e 图鉴只记 stele · got=["stele"] want=["stele"]
+PASS D3f 失败分支已移除 codex.record(thunder)
+PASS D3f 成功分支已移除 codex.record(endingOf(...))
+PASS D3f 大限页走 settleDeath
+
+== E. G-07 十二结局逐条实卡可达 ==
+PASS E01 碑 · 实卡可达 · got=stele want=stele
+PASS E01 碑写入图鉴 · got=["stele"] want=["stele"]
+PASS E02 还 · 三线索齐备后选项出现 · got=true want=true
+PASS E02 还 · 实卡可达 · got=return want=return
+PASS E02 还写入图鉴 · got=["return"] want=["return"]
+PASS E03 推 · 见过赵阈 · got=true want=true
+PASS E03 推 · 选项出现 · got=true want=true
+PASS E03 推 · 实卡可达 · got=push want=push
+PASS E03 推写入图鉴 · got=["push"] want=["push"]
+PASS E04 回 · 实卡可达 · got=back want=back
+PASS E04 回写入图鉴 · got=["back"] want=["back"]
+PASS E05 无名 · 实卡可达 · got=nameless want=nameless
+PASS E05 无名写入图鉴 · got=["nameless"] want=["nameless"]
+PASS E06 雷 · 实卡可达 · got=thunder want=thunder
+PASS E06 雷写入图鉴 · got=["thunder"] want=["thunder"]
+PASS E07 账 · 实卡可达 · got=bound want=bound
+PASS E07 账写入图鉴 · got=["bound"] want=["bound"]
+PASS E08 井 · well_guard 写入 · got=1 want=1
+PASS E08 井 · 实卡可达 · got=well want=well
+PASS E08 井写入图鉴 · got=["well"] want=["well"]
+PASS E09 灯 · lamp_keeper 写入 · got=1 want=1
+PASS E09 灯 · 实卡可达 · got=lamp want=lamp
+PASS E09 灯写入图鉴 · got=["lamp"] want=["lamp"]
+PASS E10 魔 · 邪门机缘卡出现 · got=d_dan want=d_dan
+PASS E10 魔 · 丹道走邪门 · got=dark want=dark
+PASS E10 魔 · 业力达到门槛 · got=true want=true
+PASS E10 魔 · 实卡可达 · got=demon want=demon
+PASS E10 魔写入图鉴 · got=["demon"] want=["demon"]
+PASS E11 传 · heir 写入 · got=1 want=1
+PASS E11 传 · 实卡可达 · got=heir want=heir
+PASS E11 传 · 结局 key · got=heir want=heir
+PASS E11 传写入图鉴 · got=["heir"] want=["heir"]
+PASS E12 出 · 图鉴达到门槛 · got=true want=true
+PASS E12 出 · gateInner 成立 · got=true want=true
+PASS E12 出 · gateReady 成立 · got=true want=true
+PASS E12 出 · 走出去 departed · got=1 want=1
+PASS E12 出 · 这一世到此为止 · got=true want=true
+PASS E12 出 · settleDeath 可达 · got=out want=out
+PASS E12 出写入图鉴 · got=["out"] want=["out"]
+PASS E13 结局 key 十二类 · got=12 want=12
+PASS E13 每类都有达成路径 · got=true want=true
+PASS E13 图鉴结局十二项与判定一致 · got=["back","bound","demon","heir","lamp","nameless","out","push","return","stele","thunder","well"] want=["back","bound","demon","heir","lamp","nameless","out","push","return","stele","thunder","well"]
+
+== F. G-07 结局前可读（预判 / 选项提示 / 图鉴已见未见）==
+PASS F01 未登台预判：雷散 → 碑 · got=stele want=stele
+PASS F01 未登台预判：雷落 → 雷 · got=thunder want=thunder
+PASS F02 已登台预判：当前 → 碑 · got=stele want=stele
+PASS F03 已答三问未引雷：预判为未竟 · got=unfinished want=unfinished
+PASS F04 s13「我上去」选项提示 → stele · got=stele want=stele
+PASS F04 s13「换一个人」选项提示 → push · got=push want=push
+PASS F04 s13「我不去」选项提示 → back · got=back want=back
+PASS F04 s13「地脉」选项提示 → return · got=return want=return
+PASS F05 s17「守下去」选项提示 → 井 · got=well want=well
+PASS F05 s18「接灯」选项提示 → 灯 · got=lamp want=lamp
+PASS F05 s19「写下来」选项提示 → 传 · got=heir want=heir
+PASS F05 门后「走出去」选项提示 → 出 · got=out want=out
+PASS F06 渡劫台/卡片显示结局预判
+PASS F06 选项带结局提示
+PASS F06 图鉴有十二结局已见/未见
+PASS F06 结局线索提示（还/井/灯/传/出）
+
+== G. W7-E2 终章页：十二结局「这一世留下了什么」 ==
+PASS G01 十二结局终章静态落款齐全 · got=[] want=[]
+PASS G02 十二结局终章页字段完整（题字/判词/底图/留世/回响） · got=[] want=[]
+PASS G03 终章页未知 key 返回空 · got=null want=null
+PASS G04 终章页接受已结算结局对象并保留判词 · got=测试判词 want=测试判词
+PASS G05 终章页十二类都有独立题字句 · got=12 want=12
+PASS G06 结局页接入 endingChapterHtml
+PASS G07 终章页含题字/判词/留世/回响/分享卡
+PASS G08 终章页样式与移动端断点存在
+
+== 旧档兼容 ==
+PASS O1 旧档无新字段 + heir → 传 · got=heir want=heir
+PASS O2 旧档渡过劫、无井灯 → 仍按 resolve 兜底 · got=ending want=ending
+PASS O2 兜底为无名 · got=nameless want=nameless
+PASS O3 旧档双旗标（灯更晚）→ 灯 · got=lamp want=lamp
+PASS O4 遗泽不把「答完三问未引雷」写成传 · got=null want=null
+
+===== 107 PASS / 0 FAIL =====
+===== test-entry-guides
+
+== Ⅰ 年龄门槛与一次性规则 ==
+PASS 后山门槛 16 岁 · got=16 want=16
+PASS 云游门槛 18 岁 · got=18 want=18
+PASS 15 岁不显示后山引导
+PASS 16 岁未测灵根不显示（先测灵根）
+PASS 16 岁测过灵根显示后山引导
+PASS 18 岁仍可能显示（老档/未看过）
+PASS 看过 done.backhill 后不再显示
+PASS 其他提示已读不影响后山引导
+PASS 17 岁不显示云游提示
+PASS 18 岁显示云游提示
+PASS 20 岁未看过仍补一次（老档）
+PASS 看过 done.yujian 后不再显示
+PASS 其他提示已读不影响云游提示
+PASS 已读标志归一 · got={"backhillSeen":true,"yujianSeen":false} want={"backhillSeen":true,"yujianSeen":false}
+PASS 坏 done 表安全回退 · got={"backhillSeen":false,"yujianSeen":false} want={"backhillSeen":false,"yujianSeen":false}
+PASS 坏年份不误触发 · got=[false,false] want=[false,false]
+
+== Ⅱ 接线与既有入口 ==
+PASS scenes.js 引入 entry-guides 规则与文案
+PASS 宗门广场面板按 16 岁+灵根+未读挂后山引导（排在灵根卡前，390 首屏可见）
+PASS 后山引导可关（沿用 hour-tip × 标记已读）
+PASS 后山引导带「去后山」行动并走既有入口
+PASS 云游提示 18 岁触发（走既有日期判断）
+PASS 云游提示沿用 HOUR_TIPS.yujian 与 14 秒自收
+PASS 后山引导文案指向舆图与「更多」两处入口
+PASS 云游提示文案指向舆图与「更多」两处入口
+PASS 「更多」抽屉常驻后山入口（无隐藏/年龄门槛）
+PASS 「更多」抽屉常驻云游入口（无隐藏/年龄门槛）
+PASS 不新增独立入口页（复用既有 openBackhill/openYujian）
+PASS 不新增/不改存档 key（模块不读写存储，沿用 lingxu.hour.v1）
+PASS 面板内按钮样式与 390 触控 ≥44px
+PASS 减少动效/低画质沿用全局降级（引导本身无动画）
+
+W7-D6 入口引导：PASS 30 · FAIL 0
+===== test-fate-flip
+PASS 1440x900 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 1440x900 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 1440x900 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 1440x900 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 1440x900 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 1440x900 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 1440x900 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 1440x900 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 1440x900 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1780（上限 10000ms）
+PASS 1440x900 落定后首屏可見文字 ≤80 字 · 77字
+PASS 1440x900 点选另一张牌：朱砂印与解释随之切换 · on=qingzhong explain=你记人记得太牢，别人一句话能留很多年。
+PASS 1440x900 10 秒内完成一次选择并落定 · chooseMs=8638ms（含截图/校验；上限 10000ms）fateCard=qingzhong
+PASS 1440x900 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 390x844 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 390x844 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 390x844 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 390x844 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 390x844 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 390x844 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 390x844 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 390x844 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 390x844 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1781（上限 10000ms）
+PASS 390x844 落定后首屏可見文字 ≤80 字 · 79字
+PASS 390x844 点选另一张牌：朱砂印与解释随之切换 · on=wancheng explain=前二十年什么都不显，像一把要烧很久的柴。
+PASS 390x844 10 秒内完成一次选择并落定 · chooseMs=6260ms（含截图/校验；上限 10000ms）fateCard=wancheng
+PASS 390x844 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 1440x900 reduced 减少动效：跳过翻牌动画且不锁输入 · motion=reduce flip=reduced lockMs=0 busy=false inert=false/false
+PASS 1440x900 reduced 立即落定：解释到手、无运行中动画、立即可点确认 · running>10ms=0 animNames=none explain=你从小运气不坏。山里人也这么说。 chosen=zaohui
+PASS 1440x900 reduced 无 JS pageError · 0
+PASS 1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看三张并定下 · gate=true skip=true reviewCards=3 picked=fuyuan
+PASS 1440x900 跳过回看无 JS pageError · 0
+================ 汇总 ================
+PASS 31 · FAIL 0
+===== test-fates
+
+== Ⅰ. 命格数据 ==
+PASS Ⅰ-1 命格数 ≥12（14 个） · got=14 · jiangu/yaoren/tiansha/fuyuan/shoucai/canjuan/zaohui/wancheng/qingzhong/danxin/jianghu/kuxiu/wuzi/chengye
+PASS Ⅰ-2 id 与 FATES 键一一对应且无重名
+PASS Ⅰ-3 每个命格都有一优一缺（标题与文案不为空且不同）
+PASS Ⅰ-4 每个命格都有真实机制（bias / start / mods / combat / trait 至少两项）
+PASS Ⅰ-5 首世推荐存在且是常命 · fuyuan
+PASS Ⅰ-6 有传承命格（多周目解锁） · wuzi/chengye
+PASS Ⅰ-7 每个命格都有结局落款
+
+== Ⅱ. 老档兼容与无命格 no-op ==
+PASS Ⅱ-1 老档没有命格字段 → fateCard=null，不追认 · null
+PASS Ⅱ-2 老档无命格时 fates.sync 是 no-op
+PASS Ⅱ-3 坏档坏值被收回 · jiangu
+PASS Ⅱ-4 无命格：亲疏 / 灵石 / 道行与原版一致 · 6/10/10
+
+== Ⅲ. 开局三选一、刷新、传承点与解锁 ==
+PASS Ⅲ-1 第一世摇三张，含推荐「福缘深厚」且不重复 · fuyuan/jianghu/tiansha
+PASS Ⅲ-2 只能从三张里选（不在候选里被拦） · 只能从这一世的三张命格里选。
+PASS Ⅲ-3 定下命格：写入 fateCard / 见过 1 次 / 第二次拦 · fuyuan
+PASS Ⅲ-4 先不选（不强制）：标记跳过，仍可从三张里后补 · jianghu
+PASS Ⅲ-5 无传承点时不能刷新 · 传承点不够（刷新要 1 点）。
+PASS Ⅲ-6 有传承点：刷新扣 1 点并重出三张 · yaoren/zaohui/wancheng bank=0
+PASS Ⅲ-7 用 1 点传承点解锁传承命格 · bank=0
+PASS Ⅲ-8 解锁后的传承命格可被选中并生效 · span=76
+PASS Ⅲ-9 未解锁的传承命格即使 force 也不能选 · 这是传承命格，得先在命格页用 1 点传承点解锁。
+
+== Ⅳ. 14 命格开局差异（属性 / 规则钩子） ==
+PASS Ⅳ-1 剑骨：寿元 -2、剑意 +2、得 jiangu 天赋
+PASS Ⅳ-2 剑骨：丹药续命打七五折
+PASS Ⅳ-3 药人之体：起手药 +3、得丹心类天赋（自定义名）
+PASS Ⅳ-4 天煞孤星：+6 亲疏只到 +4（六五折） · 4
+PASS Ⅳ-4c 天煞孤星：独行道行高于同行 · 12 vs 11
+PASS Ⅳ-5 福缘深厚：起手灵石 +8、渡劫 +6%
+PASS Ⅳ-6 守财奴：起手 12 灵石、进项 +40% · 26/14
+PASS Ⅳ-7 残卷命格：悟 +2、寿元 -5、门后命簿门槛 0.25
+PASS Ⅳ-8 早慧：早段道行 +15%、晚段 -10% · 12/9
+PASS Ⅳ-9 晚成：寿元 +8、早段 -15%、晚段 +20% · 9/12
+PASS Ⅳ-10 情种：亲疏 +40%、可由生死之交续「传」 · favor+7
+PASS Ⅳ-11 丹心：丹心天赋 + 服丹衰减减半
+PASS Ⅳ-12 江湖客：灵石 +10、历练省 1 年、得神识天赋、道行 -10%
+PASS Ⅳ-13 苦修者：闭关/静修 +25%、亲疏 -30%
+PASS Ⅳ-14 无字命：寿元 -4、亲疏 -40%、传不可达、门后门槛 0.3
+PASS Ⅳ-15 承业：开局自带前世旧账、清账 +2 道行
+
+== Ⅴ. 事件权重与「同一张卡不同命格不同选择」 ==
+PASS Ⅴ-1 权重：剑骨更常遇剑冢/斗法，药人更常遇丹炉，天煞压低人情
+PASS Ⅴ-2 同种子 200 次加权抽卡：剑骨偏剑（>120）、药人偏药（<80） · 剑骨=175 药人=28
+PASS Ⅴ-3 同一张卡：剑骨/药人/守财奴多出三条不同的命格抉择 · 以骨试剑（−1 年 · 剑意 +2） | 以血养药（−1 年 · 药 +2 · 养好一处旧伤） | 先算利钱（灵石 +8 · 亲疏 −2）
+PASS Ⅴ-4 主线幕与换章卡不注入命格选项
+PASS Ⅴ-5 剑骨抉择：−1 年、剑意 +2、记命格抉择 1 次 · 以骨试剑（−1 年 · 剑意 +2）
+PASS Ⅴ-6 药人抉择：−1 年、药 +2、顺带养好一处旧伤 · 以血养药（−1 年 · 药 +2 · 养好一处旧伤）
+PASS Ⅴ-7 天煞抉择（人情卡）：断这一缘（亲疏 −10、剑意 +2） · 断这一缘（亲疏 −10 · 剑意 +2）
+PASS Ⅴ-8 福缘抉择：−1 年、灵石 +12、悟 +1 · 顺福缘走（−1 年 · 灵石 +12 · 悟 +1）
+PASS Ⅴ-9 守财奴抉择：灵石 +11（+8×1.4 取整）、亲疏 −2 · 23/18
+PASS Ⅴ-10 残卷抉择：−1 年、悟 +2、道行 +4 · 翻到残卷背面（−1 年 · 悟 +2 · 道行 +4）
+PASS Ⅴ-11 早慧抉择：道行 +5（4×1.15 取整）、悟 +1 · 5/4
+PASS Ⅴ-12 晚成抉择：−2 年、寿元 +4、道行 +7（6×1.2） · 47/92/7
+PASS Ⅴ-13 情种抉择：−1 年、亲疏 +14（10×1.4） · 把话说透（亲疏 +10 · −1 年）
+PASS Ⅴ-14 丹心抉择：−1 年、悟 +2、道行 +3 · 守这一炉火（−1 年 · 悟 +2 · 道行 +3）
+PASS Ⅴ-15 江湖客抉择：灵石 +6、亲疏 −2 · 16/18
+PASS Ⅴ-16 苦修者抉择：−2 年、道行 +10、悟 +1 · 闭死关（−2 年 · 道行 +10 · 悟 +1）
+PASS Ⅴ-17 无字命抉择：业 −1、亲疏 −4 · 0/16
+PASS Ⅴ-18 承业抉择：接一笔账（账 +1，道行 +8） · 2/8
+
+== Ⅵ. 斗法联动 ==
+PASS Ⅵ-1 剑骨：斗法攻击 +18%、暴击 +6%、duel 带命格标识 · atk 10→13
+PASS Ⅵ-2 天煞孤星：独行攻击高于原版、带同行者低于原版 · 12 / 9 vs 10
+PASS Ⅵ-3 天煞孤星：独行胜场另得剑意 · 灵石 +3，剑意 +1，道行 +6，孤星 · 剑意 +1
+PASS Ⅵ-4 福缘深厚：斗法落败 35% 化险为夷（免罚则 / 免伤） · 福缘化险
+PASS Ⅵ-5 江湖客：败退少折 1 年（3→2） · 19 vs 18
+
+== Ⅶ. 丹道联动 ==
+PASS Ⅶ-1 丹心/药人之体：丹道成算高于原版（+4%） · 0.900→0.940
+PASS Ⅶ-2 药人之体：炸炉烫伤年数 -1、惩罚更轻 · 0.14→0.08
+PASS Ⅶ-3 丹心服丹衰减减半（三颗续命更多）、剑骨丹药难化（更少） · base=25 danxin=28 jiangu=19
+PASS Ⅶ-4 药人之体：服丹顺带养好一处旧伤
+
+== Ⅷ. 后山寻物联动 ==
+PASS Ⅷ-1 江湖客：入山自带「神识」自动点破一件信物 · grove
+PASS Ⅷ-2 剑骨：后山可拔「无锋」；无命格不可
+PASS Ⅷ-3 守财奴：三信物换宝灵石更多 · 28→59
+
+== Ⅸ. 账本联动 ==
+PASS Ⅸ-1 守财奴：账本多「加收利钱」动作，普通收债灵石 ×1.5 · base=2 sc=16 · 加收利钱（灵石 +6 · 亲疏 −4）
+PASS Ⅸ-2 守财奴：命格动作「加收利钱」清账并多拿灵石、亲疏 −4 · 利钱加收：灵石 +6，账清。亲疏 −4。
+PASS Ⅸ-3 残卷命格：翻旧账背面（−1 年、悟 +1、道行 +3，账还挂着） · 翻到旧账背面：悟 +1，道行 +3。账还挂着。
+PASS Ⅸ-4 福缘深厚：账本可先帮一把（灵石 −2、亲疏 +5、道行 +2） · 先帮了一把：亲疏 +5，道行 +2。账还挂着。
+PASS Ⅸ-5 情种：账本可把话说开（−1 年、亲疏 +10） · 把话说开：亲疏 +10。账还挂着。
+PASS Ⅸ-6 天煞孤星：仇账可一刀两断（剑意 +2、业 +1、账清） · 一刀两断：剑意 +2，业 +1，账清。
+PASS Ⅸ-7 福缘深厚：推掉账多背 1 业（合计 2）、多伤 4 亲疏 · 推掉了。业多背了一分，亲疏大伤。
+PASS Ⅸ-8 无字命：推掉账记作「散了」，不增业、不计问心 · 推掉了。命里无名，这一笔没留下痕迹。
+PASS Ⅸ-9 承业：清账额外道行 +2、问心加成 ×1.5 · merit 0→4
+PASS Ⅸ-10 承业：问心 up 高于基准 0.01/笔 · up=0.03
+
+== Ⅹ. 结局可达联动 ==
+PASS Ⅹ-1 基准：有徒弟可走「传」
+PASS Ⅹ-2 天煞孤星 / 无字命：走不到「传」
+PASS Ⅹ-3 情种：没有徒弟，生死之交接续「传」 · 你死在腊月。沈三把你留下的东西收在一处，没让旁人碰。
+PASS Ⅹ-4 命格落款写进结局判词 · 你走的时候，剑还在鞘里响。
+PASS Ⅹ-5 门后命簿门槛：基准 0.4 / 残卷 0.25 / 无字 0.3
+
+== Ⅺ. K-09 遗泽（传承点 / 跨世见过 / 解锁） ==
+PASS Ⅺ-1 relicOf 写入 fates：key/seen/unlocked/bank/earned · {"key":"jiangu","seen":{"jiangu":1,"wuzi":1},"unlocked":{"wuzi":1},"bank":4,"earned":3,"last":"jiangu"}
+PASS Ⅺ-2 writeRelic 落到 lingxu.relic.v1
+PASS Ⅺ-3 applyLineage 把传承点/旧命格/解锁带进下一世 · bank=4 seen=jiangu/wuzi
+PASS Ⅺ-4 第一世（无遗泽）不算多周目
+
+== Ⅻ. 14 命格整世模拟 ==
+PASS Ⅻ-1 14 个命格各开一世（60 岁）均无异常、数值有限、有事件 · jiangu(27卡/61岁) yaoren(26卡/61岁) tiansha(40卡/60岁) fuyuan(25卡/60岁) shoucai(44卡/60岁) canjuan(29卡/61岁) zaohui(44卡/60岁) wancheng(40卡/60岁) qingzhong(38卡/60岁) danxin(26卡/60岁) jianghu(44卡/60岁) kuxiu(44卡/60岁) wuzi(44卡/60岁) chengye(44卡/60岁)
+PASS Ⅻ-2 同种子下不同命格撞见的事件序列不同 · 首个差异 @7：剑骨=a2e8_tofu_rope / 药人=rv_meet · 前 6 张：剑骨=o_pick>goal_pick>w_pick>wx_sword_1>lg_lend_open>fate_pick / 药人=o_pick>goal_pick>w_pick>wx_sword_1>lg_lend_open>fate_pick
+
+===== 87 PASS / 0 FAIL =====
+命格验收通过。
+===== test-first-card
+PASS 1440x900 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 1440x900 开局每屏 ≤80 字 · identity=32字 · fate=65字(首卡后)
+PASS 1440x900 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=65字 展开后+366字
+PASS 1440x900 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 1440x900 无 JS pageError · 0
+[1440x900] first-card playerSec = 19.5s
+[1440x900] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+PASS 390x844 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 390x844 开局每屏 ≤80 字 · identity=32字 · fate=63字(首卡后)
+PASS 390x844 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=63字 展开后+353字
+PASS 390x844 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 390x844 无 JS pageError · 0
+[390x844] first-card playerSec = 19.5s
+[390x844] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+================ 汇总 ================
+PASS 10 · FAIL 0
+===== test-first-hour
+
+== Ⅰ. 结构接线（三个记忆点 / 回响表 / 开场状态） ==
+PASS Ⅰ-1 开局年岁 16 · got=16
+PASS Ⅰ-2 开局寿元上限 80 · got=80
+PASS Ⅰ-3 开局寿元剩 64 · got=64
+PASS Ⅰ-4 开局境界练气 · got=练气
+PASS Ⅰ-5 开局道行 0 · got=0
+PASS Ⅰ-6 开局灵石 0 · got=0
+PASS Ⅰ-7 开局因果为空 · got=0
+PASS Ⅰ-8 开局心事 1 条（先立住脚） · got=1
+PASS Ⅰ-9 开局 HUD 文案无 NaN/undefined · 
+PASS Ⅰ-10 19 岁一定摆出 ch1_coal · ch1_coal
+PASS Ⅰ-11 ch1_coal 三个选项 · got=3
+PASS Ⅰ-12 ch1_coal 第一项带真实 fx（会写账） · got=function
+PASS Ⅰ-13 ch1_coal 选项 0 是「把炭留给他」 · 把炭留给他
+PASS Ⅰ-14 lg_med_open 在 LEDGER_OPENERS 里 · ageMin=18 ageMax=60
+PASS Ⅰ-15 lg_med_open 丹房可开（scenes 含 alchemy） · alchemy/map/gate
+PASS Ⅰ-16 lg_med_open 选项 0 记账 · 端起来喝了（欠一碗药钱）
+PASS Ⅰ-17 med 回响表有两幕 · 2
+PASS Ⅰ-18 med 第一幕标题是「陈执事把账本翻到那一页」 · 陈执事把账本翻到那一页
+PASS Ⅰ-19 lg_night_open 在 LEDGER_OPENERS 里 · ageMin=20
+PASS Ⅰ-20 lg_night_open 林子可开（scenes 含 forest） · forest/map/gate
+PASS Ⅰ-21 night 回响表两幕：来还 / 旧铜钱 · 裴七来还那一夜 → 裴七的一枚旧铜钱
+PASS Ⅰ-22 炭房回响按 give/promise/take 分岔 · 三段正文互不相同
+PASS Ⅰ-23 give 支正文写「一包炭」与「老孙」 · 十二年过去，炭房的老孙让人捎来一包炭，旧布裹着。「他说那年冬至，您把最后一块让给
+PASS Ⅰ-24 主线第一幕是 s01_gate · s01_gate@16
+PASS Ⅰ-25 主线第一幕在 16 岁 · got=16
+PASS Ⅰ-26 首张卡先问出身（o_pick） · got=o_pick
+PASS Ⅰ-27 o_pick 至少一个可点选项 · 山里人家 · 种地出身
+PASS Ⅰ-28 选完出身，下一年是主线入口 · s01_gate
+PASS Ⅰ-29 出身已定（origin 非空） · mountain
+
+== Ⅱ-1. 主线入口（真实 drawEvent 顺序） ==
+PASS Ⅱ-1 头几次抽卡内出现主线幕 · o_pick@16 → s01_gate@16
+PASS Ⅱ-2 s01_gate 已记入 story.seen · s01_gate
+PASS Ⅱ-3 主线入口在 16–18 岁之间 · 首幕@16
+PASS Ⅱ-4 换章卡按境界推进（练气仍是第 1 章） · 章号 0
+
+== Ⅱ-2. 记忆点一：第一章炭房回响（ch1_coal → lg_coal_sun_give → 一包炭） ==
+PASS Ⅱ-5 19 岁拿到 ch1_coal · Y19 ch1_coal
+PASS Ⅱ-6 选项 0 写下 lg_coal_sun_give · kind=favor amount=1
+PASS Ⅱ-7 账期 12 年（19 → 31） · got=31
+PASS Ⅱ-8 炭账挂在山门（gate） · got=gate
+PASS Ⅱ-9 31 岁账本回响是 lg_lg_coal_sun_give_0 · got=lg_lg_coal_sun_give_0
+PASS Ⅱ-10 回响正文是「一包炭」这一支 · 十二年过去，炭房的老孙让人捎来一包炭，旧布裹着。「他说那年冬至，您把最后一块让给了他。」捎话…
+PASS Ⅱ-11 回响卡带因果样式与账主名 · 炭房老孙 / 恩
+PASS Ⅱ-12 了结后离账 · 剩 0 条
+PASS Ⅱ-13 ledgerDone 记下 lg_coal_sun_give · Y31
+PASS Ⅱ-14 功德按真账累加（开头 +8、收炭 +4） · merit=12
+
+== Ⅱ-3. 记忆点二：陈执事的一碗药（lg_med_open → lg_med_chen → 账本/旧药盒） ==
+PASS Ⅱ-15 22 岁丹房开出 lg_med_open · Y22 lg_med_open
+PASS Ⅱ-16 开头卡挂丹房头图 · got=alchemy
+PASS Ⅱ-17 开头卡三个选项 · 3
+PASS Ⅱ-18 付灵石那一项：没钱不可点（cond 真实生效） · got=false
+PASS Ⅱ-19 选项 0 写下 lg_med_chen（约 · 欠陈执事一碗药） · kind=pact stage=0
+PASS Ⅱ-20 账期 8 年（22 → 30） · got=30
+PASS Ⅱ-21 药账挂在丹房（alchemy） · got=alchemy
+PASS Ⅱ-22 30 岁陈执事还在山上（41 岁才离场） · chen_new=false
+PASS Ⅱ-23 30 岁账本回响是 lg_lg_med_chen_0 · got=lg_lg_med_chen_0
+PASS Ⅱ-24 回响卡标题与 med 第一幕一致 · 陈执事把账本翻到那一页
+PASS Ⅱ-25 持丹前「递上一炉丹」不可点 · got=false
+PASS Ⅱ-26 持丹后同一选项可点 · got=true
+PASS Ⅱ-27 第一幕结清，续账 lg_med_chen_2 挂上 · done=30
+PASS Ⅱ-28 第二幕回响仍在 41 岁之前 · Y40
+PASS Ⅱ-29 第二幕是「陈执事留下一只旧药盒」 · 陈执事留下一只旧药盒
+PASS Ⅱ-30 陈执事这条链在离山前走完（没被搁账） · lost=无
+
+== Ⅱ-4. 记忆点三：裴七替他守一夜（lg_night_open → 来还 → 旧铜钱） ==
+PASS Ⅱ-31 22 岁林子开出 lg_night_open · Y22 lg_night_open
+PASS Ⅱ-32 开头卡挂林子头图 · got=forest
+PASS Ⅱ-33 选项 0 写下 lg_night_peiqi（恩 · 他说回来还） · kind=favor amount=1
+PASS Ⅱ-34 守夜花掉 1 年（选项里的 spend 真的走） · got=23
+PASS Ⅱ-35 账期 6 年（23 → 29） · got=29
+PASS Ⅱ-36 恩账挂在林子（forest） · got=forest
+PASS Ⅱ-37 第一幕「裴七来还那一夜」 · got=lg_lg_night_peiqi_0
+PASS Ⅱ-38 标题对得上夜链第一幕 · 裴七来还那一夜
+PASS Ⅱ-39 第一幕结清 + 续账 lg_night_peiqi_2 挂上 · done=29 / 续账 due=39
+PASS Ⅱ-40 续账再等 10 年 · got=10
+PASS Ⅱ-41 没有误接裴七的仇账（grudge） · night ≠ grudge
+PASS Ⅱ-42 第二幕是「裴七的一枚旧铜钱」 · 裴七的一枚旧铜钱
+PASS Ⅱ-43 夜链两笔都了结 · done=lg_night_peiqi,lg_night_peiqi_2
+PASS Ⅱ-44 推回铜钱得功德 +12 · merit=20
+
+== Ⅱ-5. 跳岁合法性（S-12 §5.2：不能只把 year 改成 31） ==
+PASS Ⅱ-45 跳岁后年岁按真年推进 · 16 → 41
+PASS Ⅱ-46 41 岁陈执事离场被世界钟记下 · world.chen_new=true
+PASS Ⅱ-47 离场后 namesGone 拦掉写着他名字的卡 · namesGone=true
+PASS Ⅱ-48 人走了的账被搁账（ledgerLost.shelved） · shelved@41
+PASS Ⅱ-49 章结算跟着跳岁跑（章号/进度是数） · 章号 0 · 自 16 年
+
+== Ⅲ. 自然首世切片（12 个种子 × 2 次抽卡/年，上限 60 年 = 前 60 分钟纯沙漏） ==
+口径：每年 1 次沙漏抽卡 + 每年 DRAWS−1 次转场/静修抽卡；选卡策略＝有记账选项就接账，否则第一个可点项。
+PASS Ⅲ-1 全程 HUD 关键状态合法（无 NaN / 越界 / 账目不一致） · 12 世逐拍校验通过
+PASS Ⅲ-2 每世都撞上主线入口 · 首幕 17–17 岁
+PASS Ⅲ-3 首次回响 ≥90% 世间面（100%） · 首次 26–31 岁
+PASS Ⅲ-4 每世至少开出一笔账 · 账面 22–36 笔
+PASS Ⅲ-5 单世见过 ≥20 张不同事件卡（D-3 目标是 45） · distinct 62–80 · 中位 71
+
+逐世观测：seed | 年岁 | 卡数/不同 | 主线首幕 | 首次回响 | ch1_coal | med | night | 账(开/了/失)
+9001 | 16→76 | 80/80 | s01_gate@17 | 账本回响@30 | 28 | 31 | 32 | 36/31/2
+9138 | 16→76 | 74/74 | s01_gate@17 | 账本回响@30 | 28 | 33 | 35 | 28/23/3
+9275 | 16→76 | 62/62 | s01_gate@17 | 账本回响@31 | 29 | 37 | 21 | 22/14/3
+9412 | 16→78 | 66/66 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 29/21/2
+9549 | 16→76 | 70/69 | s01_gate@17 | 账本回响@31 | 28 | 21 | 35 | 26/18/4
+9686 | 16→77 | 66/66 | s01_gate@17 | 账本回响@30 | 28 | 31 | 32 | 26/18/3
+9823 | 16→76 | 68/68 | s01_gate@17 | 账本回响@26 | 31 | 38 | 39 | 30/26/1
+9960 | 16→77 | 72/72 | s01_gate@17 | 账本回响@30 | 28 | 31 | 32 | 29/21/3
+10097 | 16→76 | 74/74 | s01_gate@17 | 账本回响@30 | 28 | 31 | 32 | 29/21/4
+10234 | 16→76 | 80/80 | s01_gate@17 | 账本回响@29 | 27 | 27 | 31 | 35/28/2
+10371 | 16→77 | 62/62 | s01_gate@17 | 账本回响@31 | 29 | 34 | 21 | 24/19/2
+10508 | 16→76 | 72/72 | s01_gate@17 | 账本回响@30 | 28 | 33 | 34 | 28/21/2
+
+三个记忆点命中：ch1_coal 12/12（100%，首见 27–31 岁）；lg_med_open 12/12（100%，首见 21–38 岁，中位 31）；lg_night_open 12/12（100%，首见 21–39 岁，中位 32）
+med 账在 41 岁陈执事离山后被搁账：12/12 世；开链晚于 33 岁（注定赶不上 41 岁前的回响）：3/12 世
+PASS Ⅲ-6 炭房记忆点 ≥80% 世界面（100%） · 首见 27–31 岁
+WARN Ⅲ-7 陈执事记忆点在自然排期里不可靠 · 100% 世见到开头，其中 12 世在 41 岁离山后被搁账；开场年岁 21–38
+PASS Ⅲ-8 裴七记忆点 ≥80% 世界面（100%） · 首见 21–39 岁
+首次回响类型：账本回响 12
+
+抽卡次数/年 | ch1_coal | med 首见(中位) | night 首见(中位) | 首次回响中位 | med 搁账
+1 次 | 6/6 | 6/6 (47) | 6/6 (58) | 30 岁 | 6 世
+2 次 | 6/6 | 6/6 (31) | 6/6 (32) | 30 岁 | 6 世
+3 次 | 6/6 | 6/6 (31) | 6/6 (35) | 28 岁 | 6 世
+
+结论：ch1_coal 在 1–3 次抽卡/年都见得到（首见 27–31 岁）；lg_med_open / lg_night_open 只在抽卡次数最多的口径下才稳定（1 次/年：med 6/6、night 6/6，首见中位 47 / 58 岁）。
+按 S-12 §8.2：自然首世切片里三个记忆点不能同时落在前 20–30 分钟；Demo 需 K-18 的导演跳岁，正式版要不要提排期属 D-1/D-3，交 lead 定（本脚本只报不改）。
+
+== Ⅳ. 可复现性（同 seed 两次跑必须一模一样） ==
+PASS Ⅳ-1 同 seed 两次结果一致 · 76|78|78|28|31|32|lg_lg_lend_shen_0@30|29|lg_med_chen:shelved,lg_e5zhao_zhao:shelved
+PASS Ⅳ-2 换 seed 结果不同（随机数真的在起作用） · 777 ≠ 778
+PASS Ⅳ-3 跑完 Math.random 已还原 · function random() { [native code] }
+
+================ 汇总 ================
+PASS 88 · FAIL 0 · WARN 1
+WARN 项：Ⅲ-7 陈执事记忆点在自然排期里不可靠
+首小时脚本化验收通过（WARN 项按报告口径交 lead 定，不算 FAIL）。
+===== test-goals
+
+== Ⅰ. 五幕定义 / 既有字段推导 / 进度与还差什么 ==
+PASS Ⅰ-1 五幕齐全 · 山门/内门/山底/井口/台上
+PASS Ⅰ-2 五幕顺序与名称 · got=["山门","内门","山底","井口","台上"]
+PASS Ⅰ-3 五个既有钩子 · got=["境","人情","账","图鉴","结局线"]
+PASS Ⅰ-4 每一幕都有标题 / 条件说明 / 奖励 / 达成字卡
+PASS Ⅰ-5 开局当前幕 = 第一幕 · 山门 · got=第一幕 · 山门
+PASS Ⅰ-6 开局进度 道行 0/80 · got=[0,80]
+PASS Ⅰ-7 开局「还差什么」有具体数字 · 还差 80 道行：闭关、跑腿或奇遇都能攒，攒够 80 去洞府破境。
+PASS Ⅰ-8 开局「达成给什么」非空 · 寿元 +3 · 道行 +12
+PASS Ⅰ-9 山门进度跟道行走 · got=41
+PASS Ⅰ-10 境：筑基后第一幕达成
+PASS Ⅰ-11 人情：亲疏 59 还没到 60
+PASS Ⅰ-13 人情「还差什么」指向具体的人和差额 · 陈执事 亲疏 59/60，还差 1 点：点「访友」，或送他爱惜的东西。
+PASS Ⅰ-12 人情：亲疏 60 达成
+PASS Ⅰ-14 账：1 笔未成
+PASS Ⅰ-15 账：2 笔达成
+PASS Ⅰ-16 账进度 2/2 · got=[2,2]
+PASS Ⅰ-17 图鉴：19 张奇遇未成
+PASS Ⅰ-18 图鉴：20 张奇遇达成
+PASS Ⅰ-19 图鉴只数 EVENTS，不数标记键 · got=20
+PASS Ⅰ-20 结局线：未答话未成
+PASS Ⅰ-21 结局线：resolve 写入即达成
+PASS Ⅰ-22 结局线「还差什么」在 52 岁前给年数 · 还差 36 年：52 岁后山那场问话，掌门会问你上不上去。
+
+== Ⅱ. 顺序结算 / 一次性奖励 / 一次性字卡 / 不新增字段 ==
+PASS Ⅱ-1 第一幕未成时，第二幕条件到了也不越级结算 · got=[]
+PASS Ⅱ-2 当前幕仍是第一幕 · got=第一幕 · 山门
+PASS Ⅱ-3 第一幕先结算，第二幕条件已满足随后补上 · got=["gate","inner"]
+PASS Ⅱ-4 山门奖励：寿元 +3 · got=3
+PASS Ⅱ-5 山门奖励：道行 +12 · 0→24
+PASS Ⅱ-6 当前幕切到第三幕 · 山底 · got=第三幕 · 山底
+PASS Ⅱ-7 再次结算不重复发奖 · got=[]
+PASS Ⅱ-8 第一张字卡是山门 · got=gate
+PASS Ⅱ-9 字卡有标题/正文/奖励 · 门里换了一块匾
+PASS Ⅱ-10 看过山门字卡，下一张是内门 · got=inner
+PASS Ⅱ-11 两张都看过就翻页 · got=null
+PASS Ⅱ-12 余下三幕按顺序补齐 · got=["abyss","well","stage"]
+PASS Ⅱ-13 全五幕结算完成
+PASS Ⅱ-14 没有新增 life 顶层字段 · got=["alchemy","bag","battle","bornAt","caveKeep","chapter","choices","chronicle","clues","daoLv","debts","decade","diffApplied","difficulty","disciple","dsl","duel","dungeon","echoNext","echoTopics","elder","evCount","exp","expSave","fate","fateActs","fateBank","fateBaseBank","fateCard","fateCardSkipped","fateLast","fateOffers","fateOthers","fatePickedAt","fateSeen","fateSkipped","fateSpent","fateUnlocked","flags","folk","gender","grants","guard","heartDemon","heartDemonQ","hunt","injury","items","jiaziKnown","jiaziLog","jiaziOffset","karma","keepsakes","lastEv","lastRoad","lastTrialCardN","ledger","ledgerDone","ledgerLost","lingshi","met","mind","mindCalled","mindCount","mindDone","mindLast","mindLock","mindLost","mindSeen","mindSnooze","mount","mountain","npc","origin","originAt","pairEase","party","pathEchoAt","people","pillGrade","pillsEaten","realm","realmAt","relicMemo","rival","rumorYear","rumors","run","secBonus","secRisk","secludeCount","seed","seen","seenCount","shijing","sideN","sideTurn","sideYear","span","story","swordEcho","swordIntent","tickYear","touched","trial","trialAt","tribBoost","way","wayAt","world","worldReady","wounds","wu","year"]
+PASS Ⅱ-15 一次性标记只落在既有 l.seen 里 · actgoal_done_gate,actgoal_done_inner,actgoal_shown_gate,actgoal_shown_inner,actgoal_done_abyss,actgoal_done_well
+
+== Ⅲ. 40 世模拟（每世按目标条行动：提示什么就做什么） ==
+逐世：seed | 走到第几幕 | 达成岁数（1/2/3/4/5） | 年岁/寿元 | 境界 | 奇遇/账/最高亲疏 | 结局线 | 字卡
+9001 | 5/5 | 1@40 2@54 3@54 4@61 5@81 | 197/195 | 筑基 | 65/39/55 | swap | 5
+9138 | 5/5 | 1@40 2@71 3@71 4@71 5@95 | 194/193 | 筑基 | 77/55/100 | swap | 5
+9275 | 5/5 | 1@40 2@68 3@68 4@68 5@71 | 148/148 | 筑基 | 54/26/81 | swap | 5
+9412 | 5/5 | 1@41 2@90 3@90 4@90 5@92 | 198/198 | 筑基 | 78/54/94 | flee | 5
+9549 | 5/5 | 1@42 2@99 3@99 4@99 5@112 | 210/209 | 筑基 | 87/62/96 | swap | 5
+9686 | 5/5 | 1@39 2@86 3@86 4@86 5@86 | 209/208 | 筑基 | 65/56/93 | cut | 5
+9823 | 5/5 | 1@41 2@99 3@99 4@99 5@104 | 210/210 | 筑基 | 74/63/95 | flee | 5
+9960 | 5/5 | 1@38 2@90 3@90 4@90 5@170 | 204/204 | 筑基 | 66/66/98 | flee | 5
+10097 | 5/5 | 1@57 2@83 3@83 4@85 5@97 | 209/209 | 筑基 | 81/72/100 | up | 5
+10234 | 5/5 | 1@39 2@55 3@55 4@75 5@101 | 201/201 | 筑基 | 73/59/100 | up | 5
+10371 | 5/5 | 1@39 2@60 3@60 4@63 5@71 | 200/200 | 筑基 | 77/66/100 | up | 5
+10508 | 5/5 | 1@43 2@73 3@73 4@73 5@90 | 201/201 | 筑基 | 69/61/72 | up | 5
+10645 | 5/5 | 1@38 2@71 3@71 4@71 5@74 | 202/202 | 筑基 | 76/54/95 | up | 5
+10782 | 5/5 | 1@42 2@56 3@56 4@56 5@89 | 209/208 | 筑基 | 76/62/100 | up | 5
+10919 | 5/5 | 1@38 2@71 3@71 4@72 5@78 | 144/143 | 筑基 | 43/36/71 | swap | 5
+11056 | 5/5 | 1@75 2@100 3@100 4@106 5@107 | 204/203 | 筑基 | 47/46/60 | up | 5
+11193 | 5/5 | 1@42 2@44 3@64 4@66 5@85 | 205/205 | 筑基 | 81/58/100 | up | 5
+11330 | 5/5 | 1@43 2@48 3@48 4@70 5@76 | 210/209 | 筑基 | 76/63/97 | flee | 5
+11467 | 5/5 | 1@42 2@54 3@57 4@65 5@114 | 204/204 | 筑基 | 79/69/90 | up | 5
+11604 | 5/5 | 1@42 2@92 3@92 4@92 5@92 | 144/144 | 筑基 | 54/40/72 | swap | 5
+11741 | 5/5 | 1@71 2@109 3@109 4@109 5@109 | 150/150 | 筑基 | 38/17/55 | swap | 5
+11878 | 5/5 | 1@39 2@74 3@74 4@79 5@127 | 204/204 | 筑基 | 66/74/100 | up | 5
+12015 | 5/5 | 1@40 2@67 3@67 4@67 5@140 | 215/214 | 筑基 | 81/65/90 | flee | 5
+12152 | 5/5 | 1@39 2@68 3@68 4@68 5@68 | 197/196 | 筑基 | 63/55/81 | swap | 5
+12289 | 5/5 | 1@56 2@84 3@84 4@93 5@130 | 207/207 | 筑基 | 68/61/100 | up | 5
+12426 | 5/5 | 1@39 2@57 3@57 4@57 5@71 | 207/207 | 筑基 | 78/68/83 | up | 5
+12563 | 5/5 | 1@40 2@55 3@55 4@55 5@72 | 207/207 | 筑基 | 71/67/100 | up | 5
+12700 | 5/5 | 1@38 2@66 3@66 4@66 5@85 | 208/208 | 筑基 | 72/58/100 | swap | 5
+12837 | 5/5 | 1@40 2@87 3@87 4@87 5@87 | 195/194 | 筑基 | 77/65/100 | flee | 5
+12974 | 5/5 | 1@56 2@80 3@80 4@80 5@83 | 203/202 | 筑基 | 76/46/88 | swap | 5
+13111 | 5/5 | 1@41 2@63 3@63 4@66 5@69 | 202/202 | 筑基 | 75/65/70 | flee | 5
+13248 | 5/5 | 1@40 2@74 3@74 4@74 5@74 | 200/200 | 筑基 | 72/46/100 | swap | 5
+13385 | 5/5 | 1@39 2@46 3@57 4@57 5@74 | 149/149 | 筑基 | 57/47/100 | flee | 5
+13522 | 5/5 | 1@40 2@73 3@73 4@73 5@75 | 197/197 | 筑基 | 84/58/100 | flee | 5
+13659 | 5/5 | 1@40 2@68 3@68 4@68 5@80 | 202/202 | 筑基 | 77/53/100 | swap | 5
+13796 | 5/5 | 1@39 2@70 3@70 4@73 5@93 | 208/208 | 筑基 | 70/53/87 | cut | 5
+13933 | 5/5 | 1@39 2@73 3@73 4@73 5@122 | 197/197 | 筑基 | 81/48/100 | flee | 5
+14070 | 5/5 | 1@40 2@62 3@62 4@62 5@73 | 208/208 | 筑基 | 77/57/92 | swap | 5
+14207 | 5/5 | 1@54 2@95 3@95 4@95 5@104 | 208/205 | 筑基 | 72/56/82 | up | 5
+14344 | 5/5 | 1@39 2@55 3@55 4@67 5@83 | 203/203 | 筑基 | 68/61/100 | flee | 5
+
+分布（每世走到第几幕）：
+  第1幕：0 世
+  第2幕：0 世
+  第3幕：0 世
+  第4幕：0 世
+  第5幕：40 世
+  未过第一幕：0 世
+  第1幕达成：40/40 世 · 最早 38 岁 · 中位 40 岁 · 最晚 75 岁
+  第2幕达成：40/40 世 · 最早 44 岁 · 中位 71 岁 · 最晚 109 岁
+  第3幕达成：40/40 世 · 最早 48 岁 · 中位 71 岁 · 最晚 109 岁
+  第4幕达成：40/40 世 · 最早 55 岁 · 中位 73 岁 · 最晚 109 岁
+  第5幕达成：40/40 世 · 最早 68 岁 · 中位 87 岁 · 最晚 170 岁
+PASS Ⅲ-1 40 世里五幕全部可达
+PASS Ⅲ-2 40 世全部走到第五幕
+PASS Ⅲ-3 每世五张达成字卡都发全 · min=5
+PASS Ⅲ-4 没有「永远差一格」：每世各幕进度都到满值
+
+================ 汇总 ================
+PASS 41 · FAIL 0
+五幕目标验收通过。
+===== test-heartdemon
+
+== Ⅰ. 结构：3 落点 × 12 组题池 × 3 选 1 ==
+PASS Ⅰ-1 三个落点 · got=["break","death","leave"]
+PASS Ⅰ-2 落点名称 · got={"break":"破境前","death":"大限前","leave":"离山前"}
+PASS Ⅰ-3 破境前 出题 · break_fail · 你身上攒着 3 点心魔，最早是强行破境失败留下的。
+PASS Ⅰ-4 破境前 三选一 · got=["a","b","c"]
+PASS Ⅰ-5 破境前 每项都有代价与收益 · 心魔 −1 · 折 1 年 | 心魔不变 · 折 1 年 · 业 +1 | 悟 +1 · 折 1 年
+PASS Ⅰ-6 破境前 恰有一项答对（心魔 −1） · {"heartDemon":-1,"span":-1}
+PASS Ⅰ-7 破境前 恰有一项答错（加心魔或折损） · {"span":-1,"karma":1}
+PASS Ⅰ-8 破境前 恰有一项另一答
+PASS Ⅰ-9 破境前 没有任何一项一次减超过 1 点心魔 · -1/0/0
+PASS Ⅰ-3 大限前 出题 · bag_count · 到第 30 年，你袋里有 12 枚灵石、0 颗丹。
+PASS Ⅰ-4 大限前 三选一 · got=["a","b","c"]
+PASS Ⅰ-5 大限前 每项都有代价与收益 · 心魔 −1 · 悟 −1 | 不折寿 · 心魔 +1 | 业 −1 · 灵石 −4
+PASS Ⅰ-6 大限前 恰有一项答对（心魔 −1） · {"heartDemon":-1,"wu":-1}
+PASS Ⅰ-7 大限前 恰有一项答错（加心魔或折损） · {"heartDemon":1}
+PASS Ⅰ-8 大限前 恰有一项另一答
+PASS Ⅰ-9 大限前 没有任何一项一次减超过 1 点心魔 · -1/1/0
+PASS Ⅰ-3 离山前 出题 · mind_promise · 第 16 年你应下「先立住脚」，自己记着。说好第 24 年，今年第 30 年。
+PASS Ⅰ-4 离山前 三选一 · got=["a","b","c"]
+PASS Ⅰ-5 离山前 每项都有代价与收益 · 心魔 −1 · 折 1 年 | 不折寿 · 心魔 +1 | 业 −1 · 折 1 年
+PASS Ⅰ-6 离山前 恰有一项答对（心魔 −1） · {"heartDemon":-1,"span":-1}
+PASS Ⅰ-7 离山前 恰有一项答错（加心魔或折损） · {"heartDemon":1}
+PASS Ⅰ-8 离山前 恰有一项另一答
+PASS Ⅰ-9 离山前 没有任何一项一次减超过 1 点心魔 · -1/1/0
+PASS Ⅰ-10 题池可摇出 ≥8 组不同题目 · 12 组 · bag_count / break_fail / mind_promise / gone_sendoff / evil_deed / rival_year / home_year / ledger_due / ledger_lost / disciple / seclude_years / loan_ten
+PASS Ⅰ-11 题池不超过 12 组 · 12 组
+
+== Ⅱ. 三问 × 三种结果：答对 / 答错 / 另一答 ==
+PASS Ⅱ-1 破境前 答对成功且心魔 −1 · 心魔 4→3
+PASS Ⅱ-2 破境前 答对也有折损 · 寿元 120→119
+PASS Ⅱ-3 破境前 答案写入账本一行 · 第 30 年，心魔三问（破境前）问「到第 30 年，你袋里有 12 枚灵石、0 颗丹。」，你答「认这笔数。」。心魔 -1（现 3），寿元 -1（现 119）。
+PASS Ⅱ-4 破境前 答完记入 history 且不再追问
+PASS Ⅱ-5 破境前 答完写入 done
+PASS Ⅱ-6 破境前 答错加心魔或折损 · 心魔 4→5 · 寿元 120→120 · 悟 5→5 · 业 2→2
+PASS Ⅱ-7 破境前 答错也入账 · 第 30 年，心魔三问（破境前）问「到第 30 年，你袋里有 12 枚灵石、0 颗丹。」，你答「不去算它。」。心魔 +1（现 5）。
+PASS Ⅱ-8 破境前 另一答有代价也有收益 · 业 −1 · 灵石 −4 · 实际 寿元0 悟0 业-1 灵石-4
+PASS Ⅱ-1 大限前 答对成功且心魔 −1 · 心魔 4→3
+PASS Ⅱ-2 大限前 答对也有折损 · 悟 5→4
+PASS Ⅱ-3 大限前 答案写入账本一行 · 第 30 年，心魔三问（大限前）问「第 16 年你应下「先立住脚」，自己记着。说好第 24 年，今年第 30 年。」，你答「认。我去办。」。心魔 -1（现 3），悟 -1（现 4）。
+PASS Ⅱ-4 大限前 答完记入 history 且不再追问
+PASS Ⅱ-5 大限前 答完写入 done
+PASS Ⅱ-6 大限前 答错加心魔或折损 · 心魔 4→5 · 寿元 120→120 · 悟 5→5 · 业 2→2
+PASS Ⅱ-7 大限前 答错也入账 · 第 30 年，心魔三问（大限前）问「第 16 年你应下「先立住脚」，自己记着。说好第 24 年，今年第 30 年。」，你答「不认。做不成了。」。心魔 +1（现 5）。
+PASS Ⅱ-8 大限前 另一答有代价也有收益 · 业 −1 · 悟 −1 · 实际 寿元0 悟-1 业-1 灵石0
+PASS Ⅱ-1 离山前 答对成功且心魔 −1 · 心魔 4→3
+PASS Ⅱ-2 离山前 答对也有折损 · 寿元 120→119
+PASS Ⅱ-3 离山前 答案写入账本一行 · 第 30 年，心魔三问（离山前）问「你身上攒着 4 点心魔，最早是强行破境失败留下的。」，你答「认那次贪快。」。心魔 -1（现 3），寿元 -1（现 119）。
+PASS Ⅱ-4 离山前 答完记入 history 且不再追问
+PASS Ⅱ-5 离山前 答完写入 done
+PASS Ⅱ-6 离山前 答错加心魔或折损 · 心魔 4→4 · 寿元 120→119 · 悟 5→5 · 业 2→3
+PASS Ⅱ-7 离山前 答错也入账 · 第 30 年，心魔三问（离山前）问「你身上攒着 4 点心魔，最早是强行破境失败留下的。」，你答「怪运气。」。寿元 -1（现 119），业 +1（现 3）。
+PASS Ⅱ-8 离山前 另一答有代价也有收益 · 悟 +1 · 折 1 年 · 实际 寿元-1 悟1 业0 灵石0
+
+== Ⅲ. 问题咬住这一世的具体事 ==
+PASS Ⅲ-1 出现死去/离开的人名与年份 · 你身上背着 2 分业，最早那笔没写明年份。 第 49 年，守台老人死了。那年你在山上，没去送。 第 16 年你上的山。到第 30 年，中间没回去过。
+PASS Ⅲ-2 欠了谁：点名 + 到期年 + 事由 · 第 36 年，陈执事那笔约到期：答应替他看炉（2 条）。 因果账 · 第 30 年记下 · 约 你身上背着 2 分业，最早那笔没写明年份。 业力 · 2 分 第 16 年你和周砚同年进山。今年他 16 岁，你 30 岁。 命簿 · 周砚 · 第 16 年同上山
+PASS Ⅲ-3 哪年没回家：年份 + 家信 · 第 22 年家里来信，你压在箱底。到第 30 年，没回去。 命簿 · 家里来信，你压在箱底，没有回。
+PASS Ⅲ-4 没有家信时用上山年（第 16 年） · 你身上背着 2 分业，最早那笔没写明年份。 第 16 年你上的山。到第 30 年，中间没回去过。 第 16 年你和周砚同年进山。今年他 16 岁，你 30 岁。
+PASS Ⅲ-5 三问都带年份/人名/数目 · 第 16 年你应下「先立住脚」，自己记着。说好第 24 年，今年第 30 年。 | 到第 30 年，你袋里有 12 枚灵石、0 颗丹。 | 第 16 年你和周砚同年进山。今年他 16 岁，你 30 岁。
+
+== Ⅳ. 可跳过 / 不一键清 0 / 旧档兼容 / −5% 不变 ==
+PASS Ⅳ-1 可跳过，不罚不奖 · q=mind_promise skip={"ok":true,"skipped":true,"point":"break","pointName":"破境前"}
+PASS Ⅳ-2 跳过后不再追问，不阻塞
+PASS Ⅳ-3 破境前 9 点心魔时仍可出题
+PASS Ⅳ-3 大限前 9 点心魔时仍可出题
+PASS Ⅳ-3 离山前 9 点心魔时仍可出题
+PASS Ⅳ-4 三问全对也清不到 0 · 9 → 6
+PASS Ⅳ-5 心魔为 0 时答对不越界 · got=0
+PASS Ⅳ-6 旧档缺 heartDemon 按 0 读 · got=0
+PASS Ⅳ-7 旧档缺 heartDemonQ 自动补空
+PASS Ⅳ-8 旧档可直接进心魔三问 · 第 16 年你和周砚同年进山。今年他 16 岁，你 40 岁。
+PASS Ⅳ-9 旧档答问不崩
+PASS Ⅳ-10 坏 heartDemon 收回 0、坏 heartDemonQ 收回空账
+PASS Ⅳ-11 负 heartDemon 收回 0 · got=0
+PASS Ⅳ-12 超上限 heartDemon 收回 9 · got=9
+PASS Ⅳ-13 每点心魔使破境成算 −5% · 0=0.8 1=0.75 2=0.7
+PASS Ⅳ-14 心魔折扣仍封顶 −20% · 0=0.8 9=0.6
+PASS Ⅳ-15 答对减 1 点心魔 → 破境成算 +5% · 心魔 2→1 · 成算 0.7→0.75
+
+== Ⅴ. 40 世模拟：三问出现率与落账 ==
+PASS Ⅴ-1 三问各落点出现率 ≥60%/世 · 破境前 100% · 大限前 100% · 离山前 100%
+PASS Ⅴ-2 答对/答错/跳过三种走法都跑到 · 答对 39 · 答错 40 · 跳过 41
+PASS Ⅴ-3 答案都落进账本一行 · 落账 79 行 / 作答 79
+PASS Ⅴ-4 40 世无 NaN / 越界心魔 · 终局心魔 1–4
+  模拟摘要：40 世 · 出现率 破境前 40/40 · 大限前 40/40 · 离山前 40/40 · 作答 79 · 跳过 41
+
+===== 75 PASS / 0 FAIL =====
+===== test-ledger
+== A. ledgerAdd 边界 ==
+PASS A1 amount<=0 → 1 · got=1 want=1
+PASS A2 stage 缺省 → 0 · got=0 want=0
+PASS A3 opened=year · got=20 want=20
+PASS A4 同 id 不重复挂 · got=1 want=1
+PASS A5 无 id → null · got=null want=null
+PASS A6 due 在过去 → 钳到今年 · got=20 want=20
+PASS A7 due 超过余寿视野 → 钳 horizon · got=56 want=56
+PASS A7b due 不越过寿元 · got=true want=true
+PASS A8 非法 kind → favor · got=favor want=favor
+PASS A9 NaN amount → 1 · got=1 want=1
+PASS A10 NaN due → year+8 · got=28 want=28
+PASS A11 负 stage → 0 · got=0 want=0
+
+== B. ledgerOffers ==
+PASS B1 debt 未到期 催还 +2 · got=true want=true
+PASS B2 debt 到期 本息 +3 · got=true want=true
+PASS B3 debt 未到期可缓 · got=true want=true
+PASS B4 favor 收下 灵石 +6 · got=true want=true
+PASS B5 grudge 没钱→赔礼不可点 · got=false want=false
+PASS B6 grudge 赔礼价 4 · got=true want=true
+PASS B7 grudge 有钱→可赔礼 · got=true want=true
+PASS B8 pact 践约价 2 · got=true want=true
+PASS B9 pact 可践约 · got=true want=true
+PASS B10 袋里无药符→以物抵不可点 · got=false want=false
+PASS B11 有药→以物抵可点 · got=true want=true
+PASS B12 缓几年两次上限 · got=false want=false
+PASS B13 已到期不能缓 · got=false want=false
+PASS B14 推掉永远可点 · got=true want=true
+PASS B15 空账 → null · got=null want=null
+
+== C. ledgerAct ==
+PASS C1 debt 提前催 ok · got=收回了 2 块灵石。 want=收回了 2 块灵石。
+PASS C2 debt 提前催 灵石 +2 · got=2 want=2
+PASS C3 debt 提前催 好感 −1 · got=29 want=29
+PASS C4 debt 了结后离账 · got=0 want=0
+PASS C5 debt 了结写 ledgerDone · got=20 want=20
+PASS C6 已了结的 id 不再挂 · got=null want=null
+PASS C7 debt 到期本息 +3 · got=3 want=3
+PASS C8 到期不扣好感 · got=30 want=30
+PASS C9 favor 换灵石 +6 · got=6 want=6
+PASS C10 favor 给功德 +2 · got=2 want=2
+PASS C11 favor 好感 +1 · got=31 want=31
+PASS C12 grudge 钱不够 → ok:false 且不删账 · got=赔礼要 4 块灵石，你袋里不够。 want=赔礼要 4 块灵石，你袋里不够。
+PASS C13 钱不够不动灵石 · got=3 want=3
+PASS C14 grudge 赔礼 ok · got=赔了 4 块灵石，仇揭过去了。 want=赔了 4 块灵石，仇揭过去了。
+PASS C15 赔礼 −4 灵石 · got=6 want=6
+PASS C16 赔礼 业 −1 · got=1 want=1
+PASS C17 pact 践约 −2 灵石 · got=3 want=3
+PASS C18 以物抵（药）ok · got=以物抵账，两清。 want=以物抵账，两清。
+PASS C19 药 −1 · got=0 want=0
+PASS C20 无药有符 → 用符 · got=0 want=0
+PASS C21 药符都没有 → ok:false · got=袋里没有可抵账的东西（草药 / 符 各 1 件）。 want=袋里没有可抵账的东西（草药 / 符 各 1 件）。
+PASS C22 抵不了账不消失 · got=1 want=1
+PASS C23 缓几年 ok · got=往后推了四年（第 34 年到期）。 want=往后推了四年（第 34 年到期）。
+PASS C24 due +4 · got=34 want=34
+PASS C25 rolled=1 · got=1 want=1
+PASS C26 shown 重置 · got=-99 want=-99
+PASS C27 缓账好感 −1 · got=29 want=29
+PASS C28 第三次不能缓 · got=这条账已经缓过两回了，再缓就成赖了。 want=这条账已经缓过两回了，再缓就成赖了。
+PASS C29 到期后不能缓 · got=已经到期了，缓不了。 want=已经到期了，缓不了。
+PASS C30 推掉 ok · got=推掉了。业 +1，亲疏 −8，问心损了一分。 want=推掉了。业 +1，亲疏 −8，问心损了一分。
+PASS C31 推掉 业 +1 · got=1 want=1
+PASS C32 推掉 好感 −8 且不为负 · got=0 want=0
+PASS C33 推掉记 refused · got=refused want=refused
+PASS C34 推掉后不再挂 · got=0 want=0
+PASS C35 账不存在 → ok:false · got=这条账已经不在了。 want=这条账已经不在了。
+PASS C36 未知动作 → ok:false · got=不认得这个动作。 want=不认得这个动作。
+PASS C37 未知动作不删账 · got=1 want=1
+
+== D. 到期与过期 ==
+PASS D1 到期计数 0 · got=0 want=0
+PASS D2 到期计数 1 · got=1 want=1
+PASS D3 ledgerLeft 归零 · got=0 want=0
+PASS D4 宽限最后一年不散 · got=1 want=1
+PASS D5 三次抽卡后散账 · got=0 want=0
+PASS D6 散账记 lapsed · got=lapsed want=lapsed
+PASS D7 散账日志有字 · 那个人借的那笔灵石，到最后一回也没还上。
+PASS D8 同一次抽卡里连走三次结算不算三次过期 · got=1 want=1
+PASS D9 人走了 → shelved · got=shelved want=shelved
+PASS D10 shelved 不算过期 · got=0 want=0
+PASS D11 到期弹出第一幕 · got=lg_lg_night_peiqi_0 want=lg_lg_night_peiqi_0
+PASS D12 第一幕收账 · 剩余 1 条
+PASS D13 挂上第二笔 stage1 · got={"id":"lg_night_peiqi_2","stage":1,"due":31} want={"id":"lg_night_peiqi_2","stage":1,"due":31}
+PASS D14 第二笔 due 十年后 · got=31 want=31
+PASS D15 第二幕能弹 · got=lg_lg_night_peiqi_2_1 want=lg_lg_night_peiqi_2_1
+PASS D16 第二幕收束不再挂账 · got=0 want=0
+PASS D17 第二幕记 ledgerDone · got=31 want=31
+
+== E. ledgerMood ==
+PASS E1 空账 0 · got=0 want=0
+PASS E2 清 3 笔 +3% · got=0.03 want=0.03
+PASS E3 清账加成封顶 +5% · got=0.05 want=0.05
+PASS E4 推 2 笔 −4% · got=0.04 want=0.04
+PASS E5 推+过期封底 −6% · got=0.06 want=0.06
+PASS E6 总 delta = up − down · got=-0.06 want=-0.06
+PASS E7 老档数值型 lost 记在过期 · got=1 want=1
+PASS E8 清 2 推 1 = +2% −2% = 0 · got=0 want=0
+PASS E9 shelved 不计问心 · got=0.01 want=0.01
+
+== F. tribScore ==
+PASS F1 业 5 → −0.2 · got=-0.2 want=-0.2
+PASS F2 下限 0.05 不被击穿 · got=0.05 want=0.05
+PASS F3 清账进了渡劫率 +5% · got=0.55 want=0.55
+PASS F4 推掉进了渡劫率 −6% · got=0.44 want=0.44
+PASS F5 上限 0.75 · got=0.75 want=0.75
+
+== G. endingOf ==
+PASS G1 渡劫失败 → 雷 · got=thunder want=thunder
+PASS G2 门后走出 → 出 · got=out want=out
+PASS G3 还剑 → 还 · got=return want=return
+PASS G4 换命 → 推 · got=push want=push
+PASS G5 回头 → 回 · got=back want=back
+PASS G6 登台 → 碑 · got=stele want=stele
+PASS G7 默认 → 无名 · got=nameless want=nameless
+PASS G8 二次登台有专句 · 雷散了。山上的碑多了一块，最上面那一行刻得很深。后来有人来拓字，拓下来才发现：那一行底下，还压着六个名字。你是第七个。你没有白上来——碑比去年高了一寸。这道雷，你站了两次才站住。第二次，没有人替你数。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G9 到期账进判词 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。2 笔账到了日子没清。你带着它们上的台。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G10 推掉账进判词 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。你亲手推掉过 1 笔账。山不催，雷记得。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS G11 空 state 不抛错 · got=thunder want=thunder
+PASS G12 判词都是非空数组 · got=0 want=0
+
+== H. ledgerEventFor ==
+PASS H1 未到 due+2 不跨场景 · got=null want=null
+PASS H2 没弹过不写 shown · got=-99 want=-99
+PASS H3 对的场景弹出 · got=lg_h_1_0 want=lg_h_1_0
+PASS H4 弹过写 shown=今年 · got=23 want=23
+PASS H5 同年不重复弹 · got=null want=null
+PASS H6 迟到两年→哪儿都算数 · got=lg_h_1_0 want=lg_h_1_0
+PASS H7 stage1 取第二条回响 · got=lg_h_2_1 want=lg_h_2_1
+PASS H8 stage1 标题是第二条 · got=H·第二幕 want=H·第二幕
+PASS H9 stage 越界钳到最后一幕 · got=H·第三幕 want=H·第三幕
+PASS H10 没有回响的链 → null 不抛错 · got=null want=null
+PASS H11 老档缺 amount/stage 仍能弹 · got=lg_h_5_0 want=lg_h_5_0
+PASS H12 老档 stage 归一为 0 · got=0 want=0
+PASS H13 分岔链取对应支 · got=剑还回来了 want=剑还回来了
+
+== I. 汇总与多账 ==
+PASS I1 总数 3 · got=3 want=3
+PASS I2 到期 1 · got=1 want=1
+PASS I3 三年内 1 · got=1 want=1
+PASS I4 下一条取最早到期 · got=i_1 want=i_1
+PASS I5 排序按 due · got=["i_1","i_3","i_2"] want=["i_1","i_3","i_2"]
+PASS I6 多账时只弹最早一笔 · got=lg_i_1_0 want=lg_i_1_0
+PASS I7 弹出卡带账本样式字段 · got=恩 want=恩
+PASS I8 卡上选项数与数据一致 · got=3 want=3
+
+== J. 老档迁移 ==
+PASS J1 坏行被丢掉 · got=1 want=1
+PASS J2 stage 补 0 · got=0 want=0
+PASS J3 amount 补 1 · got=1 want=1
+PASS J4 opened 不晚于 due · got=28 want=28
+PASS J5 字符串 due 收回数字 · got=40 want=40
+PASS J6 字符串 amount 收回数字 · got=2 want=2
+PASS J7 未知 kind 收回 favor · got=favor want=favor
+PASS J8 chain 缺省用 id · got=j8 want=j8
+PASS J9 scene 缺省 any · got=any want=any
+PASS J10 due 为空回落今年 · got=30 want=30
+PASS J11 opened 坏值回落 · got=30 want=30
+PASS J12 shown 补 -99 · got=-99 want=-99
+PASS J13 老档那笔到期能弹 · got=lg_j_old1_0 want=lg_j_old1_0
+PASS J14 老档账能出按钮组 · got=true want=true
+PASS J15 老档账能了结不抛错 · got=人情换成了 4 块灵石。 want=人情换成了 4 块灵石。
+PASS J16 合法账逐字段不变 · got={"id":"j_keep","chain":"med","kind":"pact","who":"chen","name":"陈执事","amount":3,"opened":18,"due":28,"scene":"alchemy","note":"n","stage":1,"branch":"b","shown":19} want={"id":"j_keep","chain":"med","kind":"pact","who":"chen","name":"陈执事","amount":3,"opened":18,"due":28,"scene":"alchemy","note":"n","stage":1,"branch":"b","shown":19}
+PASS J17 悟为坏值时 tribScore 不出 NaN · got=0.05 want=0.05
+PASS J18 信物为坏值时 tribScore 不出 NaN · got=0.05 want=0.05
+PASS J19 出结局仍是 出 · got=out want=out
+PASS J20 出结局不写上台/雷记得 · 门里没有路，也没有光。你回头看了一眼：井、碑、墙角的扫帚。 / 都在。都没动。 / 你走出去的时候，山门外的雾往两边让了让。 / 碑上没有你的名字——走出去的人，不算死在这座山上。 / 他这辈子没做成什么大事，欠的几笔账倒是都还了。
+PASS J21 渡劫结局仍写上台 · 雷散了。你站在台上，听见山下有人在数你欠过谁。碑上刻了你的名字，旁边留了一块空。空处不刻字，留给还没还的账。后来很多年，你每年腊月都下山一趟。去了谁家，你不说。2 笔账到了日子没清。你带着它们上的台。他这辈子没做成什么大事，欠的几笔账倒是都还了。
+
+== K. K-01R：Q6 推掉 −8 / Q7 链账保护 ==
+PASS K1 Q6 推掉 好感 50 → 42 · got=42 want=42
+PASS K2 Q6 推掉 note 写亲疏 −8 · 赖账：业 +1、亲疏 −8、问心 −2%
+PASS K3 Q6 推掉 toast 写亲疏 −8 · 推掉了。业 +1，亲疏 −8，问心损了一分。
+PASS K4 Q7 链账未露面 了结置灰 · got=false want=false
+PASS K5 Q7 链账未露面 以物抵置灰 · got=false want=false
+PASS K6 Q7 缓/推仍可用 · got=true/true want=true/true
+PASS K7 Q7 绕过按钮了结被拦 · got=false want=false
+PASS K7b Q7 拦下后账还在 · got=1 want=1
+PASS K7c Q7 拦下后好感不动 · got=50 want=50
+PASS K8 Q7 绕过按钮以物抵被拦 · got=false want=false
+PASS K8b Q7 拦下后药还在 · got=1 want=1
+PASS K9 Q7 到期后按常规可结 · got=true want=true
+PASS K10 Q7 回响露过面可结 · got=true want=true
+PASS K11 Q7 chainSeen 标记可结 · got=true want=true
+PASS K12 Q7 缓过之后不再锁回去 · got=true/-99 want=true/-99
+PASS K13 Q7 非链账不受影响 · got=true want=true
+PASS K14 Q7 老档缺 shown/stage 仍受保护 · got=false want=false
+PASS K14b Q7 老档到期仍能弹回响 · got=lg_lg_night_peiqi_0 want=lg_lg_night_peiqi_0
+PASS K14c Q7 露面后老档解锁 · got=true want=true
+PASS K15 Q7 第二笔链账不再锁 · got=true want=true
+
+== L. K-17 账本二阶段：转 / 替还 / 以命抵 / 背业清账 ==
+PASS L1 债可转成情 · got=转成情 want=转成情
+PASS L1b 转成情后 kind=favor · got=true/favor want=true/favor
+PASS L1c 转成情对象亲疏 +2 · got=2 want=2
+PASS L1d 转类不算清账 · got=0 want=0
+PASS L1e 账仍在账上 · got=1 want=1
+PASS L2 仇转成约 · got=true/pact want=true/pact
+PASS L2b 转成约对象亲疏 +1 · got=1 want=1
+PASS L3 情没有转类 · got=null want=null
+PASS L3b 直接调 turn 被拒 · got=false want=false
+PASS L4 链账无转类/转手 · got=null/null want=null/null
+PASS L4b 链账 turn 被拒 · got=false want=false
+PASS L4c 链账 transfer 被拒 · got=false want=false
+PASS L5 债可转给青梧 · got=转给青梧 want=转给青梧
+PASS L5b 转手成功 · got=true/qingwu/青梧 want=true/qingwu/青梧
+PASS L5c 接手人亲疏 +2 · got=42 want=42
+PASS L5d 转手不算清账 · got=0 want=0
+PASS L5e 只有账主熟人时不转手 · got=null want=null
+PASS L5f 无接手人直接调被拒 · got=false want=false
+PASS L6 仇不能转手 · got=null want=null
+PASS L6b 仇 transfer 被拒 · got=false want=false
+PASS L7 亲疏 10 不算信得过 · got=null want=null
+PASS L7b 无代还人直接调被拒 · got=false want=false
+PASS L8 自己没钱了结置灰 · got=false want=false
+PASS L8b 替还可点 · got=true want=true
+PASS L8c 替还成功且账清 · got=true/0 want=true/0
+PASS L8d 对方亲疏 +3 · got=3 want=3
+PASS L8e 代还人亲疏 +4 · got=44 want=44
+PASS L8f 自己灵石不动 · got=0 want=0
+PASS L8g 替还算清账 · got=1 want=1
+PASS L9 债替还收益 3−2=1 · got=11 want=11
+PASS L9b 代还人亲疏 +4 · got=44 want=44
+PASS L9c 成功 · got=true want=true
+PASS L10 链账未露面 替还置灰 · got=false want=false
+PASS L10b 链账未露面 以命抵/背业置灰 · got=false/false want=false/false
+PASS L10c 链账 standin 被拒 · got=false want=false
+PASS L10d 露面后替还可点 · got=true want=true
+PASS L11 以命抵价 = 2+amount · got=以命抵（寿 −4 年） want=以命抵（寿 −4 年）
+PASS L11b 折寿 4 年 · got=76 want=76
+PASS L11c 账两清 · got=0 want=0
+PASS L11d 清账 +1% 问心 · got=0.01 want=0.01
+PASS L11e 成功 · got=true want=true
+PASS L12 余寿 4 年不够折 4 年 · got=false want=false
+PASS L12b 直接调被拒 · got=false want=false
+PASS L12c 寿元不动 · got=34 want=34
+PASS L13 背业按钮 · got=背业清账（业 +2） want=背业清账（业 +2）
+PASS L13b 业 +2 · got=2 want=2
+PASS L13c 账两清 · got=0 want=0
+PASS L13d 成功 · got=true want=true
+PASS L14 老档拿得到新动作 · got=true want=true
+PASS L14b 老档未露面 新动作置灰 · got=false want=false
+PASS L14c 老档原四动作不变 · got=false/false/true/true want=false/false/true/true
+PASS L15 情转手后 who=青梧 · got=qingwu want=qingwu
+PASS L15b 转手不算清账 · got=0 want=0
+
+===== 222 PASS / 0 FAIL =====
+===== test-probe-html
+PASS  dungeon.html 60B 切块 → 识别已发布  got=true want=true
+      fixture: bytes=1472953 titleAt=202 firstChunkHasTitle=false
+PASS  无目标标题（60B 切块）→ 判未发布  got=false want=false
+PASS  404 → 判未发布  got=false want=false
+PASS  网络失败 → 按已发布  got=true want=true
+PASS  超过 64KB 无 </head> → 按已发布  got=true want=true
+PASS  流卡住超时 → 按已发布  got=true want=true
+
+6 PASS / 0 FAIL
+===== test-r22v2-chars
+PASS protagonist GLB 存在 · /workspace/lingxu/public/assets/backhill/char/protagonist.glb
+PASS protagonist 面数预算 ≤40000 · 10988 tris / 6808 verts
+PASS protagonist Mixamo 22 主干骨一致 · 22 joints
+PASS protagonist rest pose 与 heromask 一致 · maxDiff=1.37e-5
+PASS protagonist 贴图 ≤2K · 1280px · 3 maps
+PASS 主角必备 clips 齐备 · 缺: 
+PASS 主角首 clip 为 idle（实机默认可播）
+PASS tower-keeper GLB 存在 · /workspace/lingxu/public/assets/backhill/char/tower-keeper.glb
+PASS tower-keeper 面数预算 ≤20000 · 12002 tris / 7548 verts
+PASS tower-keeper Mixamo 22 主干骨一致 · 22 joints
+PASS tower-keeper rest pose 与 heromask 一致 · maxDiff=1.37e-5
+PASS tower-keeper 贴图 ≤2K · 1280px · 3 maps
+PASS tower-keeper NPC 动作 ≥4 · idle,look,salute,guide,Sword_Regular_A,Sword_Regular_B,Sword_Regular_C
+PASS tower-keeper NPC 动作齐备 · 缺: 
+PASS tower-keeper 首 clip 为 idle
+PASS gatekeeper GLB 存在 · /workspace/lingxu/public/assets/backhill/char/gatekeeper.glb
+PASS gatekeeper 面数预算 ≤20000 · 8548 tris / 5410 verts
+PASS gatekeeper Mixamo 22 主干骨一致 · 22 joints
+PASS gatekeeper rest pose 与 heromask 一致 · maxDiff=1.37e-5
+PASS gatekeeper 贴图 ≤2K · 1280px · 3 maps
+PASS gatekeeper NPC 动作 ≥4 · idle,look,salute,guide,Sword_Regular_A,Sword_Regular_B
+PASS gatekeeper NPC 动作齐备 · 缺: 
+PASS gatekeeper 首 clip 为 idle
+PASS lantern-maiden GLB 存在 · /workspace/lingxu/public/assets/backhill/char/lantern-maiden.glb
+PASS lantern-maiden 面数预算 ≤20000 · 9012 tris / 5663 verts
+PASS lantern-maiden Mixamo 22 主干骨一致 · 22 joints
+PASS lantern-maiden rest pose 与 heromask 一致 · maxDiff=1.37e-5
+PASS lantern-maiden 贴图 ≤2K · 1280px · 3 maps
+PASS lantern-maiden NPC 动作 ≥4 · idle,look,salute,guide
+PASS lantern-maiden NPC 动作齐备 · 缺: 
+PASS lantern-maiden 首 clip 为 idle
+PASS ember-keeper GLB 存在 · /workspace/lingxu/public/assets/backhill/char/ember-keeper.glb
+PASS ember-keeper 面数预算 ≤20000 · 9804 tris / 6283 verts
+PASS ember-keeper Mixamo 22 主干骨一致 · 22 joints
+PASS ember-keeper rest pose 与 heromask 一致 · maxDiff=1.37e-5
+PASS ember-keeper 贴图 ≤2K · 1280px · 3 maps
+PASS ember-keeper NPC 动作 ≥4 · idle,look,salute,guide,Sword_Regular_A
+PASS ember-keeper NPC 动作齐备 · 缺: 
+PASS ember-keeper 首 clip 为 idle
+PASS 旧主角模型已备份
+PASS 旧影旧模型已备份
+PASS 旧模型原文件未删除
+PASS hero.js 指向新主角 GLB
+PASS hero.js 出招参数保留（A/B/C/重击）
+PASS hero.js 施法参数保留（Q/E/R）
+PASS hero.js 闪避 Roll 段与双骨 IK 保留
+PASS backhill 接线新主角与 4 个 NPC 模型
+PASS backhill NPC 动作状态机与旧影接入
+
+R22V2-CHARS ALL PASS
+===== test-risk
+
+== Ⅰ. 结构：四类检定、既有属性推导、不新增字段与物品 ==
+PASS Ⅰ-1 四类检定 · got=["realm","action","favor","ledger"]
+PASS Ⅰ-2 realm 成算由五类既有属性推导 · 57% · 底+52% · 境+5% · 道行+2% · 悟+5% · 人情+2% · 心魔−10%
+PASS Ⅰ-3 realm 成算在 5%..95% · 0.566
+PASS Ⅰ-2 action 成算由五类既有属性推导 · 79% · 底+80% · 境+3% · 道行+1% · 悟+4% · 人情+1% · 心魔−10%
+PASS Ⅰ-3 action 成算在 5%..95% · 0.792
+PASS Ⅰ-2 favor 成算由五类既有属性推导 · 45% · 底+32% · 境+2% · 道行+1% · 悟+4% · 人情+16% · 心魔−10%
+PASS Ⅰ-3 favor 成算在 5%..95% · 0.45
+PASS Ⅰ-2 ledger 成算由五类既有属性推导 · 49% · 底+42% · 境+3% · 道行+2% · 悟+6% · 人情+6% · 心魔−10%
+PASS Ⅰ-3 ledger 成算在 5%..95% · 0.485
+PASS Ⅰ-4 境越高成算越高 · 0.52→0.67
+PASS Ⅰ-5 道行越高成算越高 · 0.52→0.587
+PASS Ⅰ-6 悟越高成算越高 · 0.52→0.607
+PASS Ⅰ-7 人情越厚成算越高 · 0.52→0.568
+PASS Ⅰ-8 心魔越高成算越低 · 0.52→0.32
+PASS Ⅰ-9 心魔惩罚沿用 breakDemonPenalty 封顶 20% · got=20
+PASS Ⅰ-10 心魔因子与 breakDemonPenalty 同值 · got=20
+PASS Ⅰ-11 1 点心魔 −5% · got=5
+PASS Ⅰ-12 人情豪赌：亲疏 80 比 10 成算高出一截 · 0.36→0.64
+PASS Ⅰ-13 账本抵偿：账主亲疏也进成算 · 0.514→0.612
+PASS Ⅰ-14 newLife 没有新增 risk/check 系统字段 · 无
+PASS Ⅰ-15 老档 ensure 不补新字段 · secRisk
+PASS Ⅰ-16 物品表未新增 · got=["herb","blood","hide","bone","pill","charm","tally","jade","yaogu_core","leize_core"]
+PASS Ⅰ-17 人物数未新增（PEOPLE 44 / ORDER 27） · got=[44,27]
+PASS Ⅰ-18 检定结果带成算/因子/掷点 · 成算 65%（底+52% · 境+5% · 道行+1% · 悟+3% · 人情+3% · 心魔+0%）· 掷 1
+PASS Ⅰ-19 统一结果行含【检定·成】与原因 · 【检定·成】成了（成算 65%：底+52% · 境+5% · 道行+1% · 悟+3% · 人情+3% · 心魔+0% · 掷 1）
+
+== Ⅱ. 15 张现有事件卡：每条风险选项 + 成/败真后果 ==
+PASS Ⅱ-1 风险事件恰为 15 张 · got=15
+PASS Ⅱ-2 15 张均为原 2 选 + 1 条风险选项（旧语义不动）
+PASS Ⅱ-3 每条风险选项的牌面都写成算与败果 · e_mirror:检定 成算 66% · 败：折 1 年 · 心魔 +1 | e_oldgate:检定 成算 66% · 败：折 1 年 · 心魔 +1 | e_hc3:检定 成算 66% · 败：折 2 年 · 添旧伤
+PASS Ⅱ-4 e_mirror 成功分支 · 【检定·成】镜面起了一层雾，雾里映出的那个人朝你先点了一下头。你把那道笑纹记下了。
+PASS Ⅱ-5 e_mirror 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_oldgate 成功分支 · 【检定·成】院墙后还有一进院子。井台边压着半块旧匾，你拓下那半行字，认得两个。
+PASS Ⅱ-5 e_oldgate 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_hc3 成功分支 · 【检定·成】雾还没合上，你把门里那面墙的字看全了。出来时，雾退开半步给你让路。
+PASS Ⅱ-5 e_hc3 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅱ-4 e_sword_stone 成功分支 · 【检定·成】石缝里响了一声。剑没有出来，可你听见了它下一句要说什么。
+PASS Ⅱ-5 e_sword_stone 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_cliff 成功分支 · 【检定·成】你把旧绳在石上绕了两圈，够到了那株药，根须比看上去粗。
+PASS Ⅱ-5 e_cliff 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅱ-4 e_flood 成功分支 · 【检定·成】水只到你胸口。你把药包举过头顶，踩着河心的石头到了对岸。
+PASS Ⅱ-5 e_flood 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":6,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_nameless 成功分支 · 【检定·成】剑出土时没有声音。你听见剑身里那声闷响，像有人把一口气咽了回去。
+PASS Ⅱ-5 e_nameless 失败分支真扣 · {"extraYears":3,"span":0,"lingshi":2,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_daoke 成功分支 · 【检定·成】刀背停在你肩上时，你没有退。刀客笑了一声，把刀鞘上的旧麻绳解下来丢给你。
+PASS Ⅱ-5 e_daoke 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":7,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_wager 成功分支 · 【检定·成】沈三把灵石推过来，顺手在你肩上拍了一下：「你这个人，我认。」
+PASS Ⅱ-5 e_wager 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_loan 成功分支 · 【检定·成】你替谢无咎在执事房说了半炷香的话。字据立下了，他按期还了，还多记你一份情。
+PASS Ⅱ-5 e_loan 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":3,"favor":10,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_betray 成功分支 · 【检定·成】你把药借给了他。第二天门槛边多了一只药罐，罐口压着一张字条：还你。
+PASS Ⅱ-5 e_betray 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_beggar_2 成功分支 · 【检定·成】他把你认下了。剑鞘上的新布还没旧，他说下回换他请你。
+PASS Ⅱ-5 e_beggar_2 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 m_creditor 成功分支 · 【检定·成】你把当年那件事从头说了一遍，一句没躲。他听完，把木匣留在了石阶上。
+PASS Ⅱ-5 m_creditor 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":1,"ledger":0,"wounds":0}
+PASS Ⅱ-4 m_stall 成功分支 · 【检定·成】摊主打着瞌睡点了头。你放下四块灵石，把那枚玉收进袖里。
+PASS Ⅱ-5 m_stall 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":1,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_borrow 成功分支 · 【检定·成】他写了三年之约，把玉押在你手里。第四年开春，他果然回来了。
+PASS Ⅱ-5 e_borrow 失败分支真扣 · {"extraYears":6,"span":0,"lingshi":2,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-6 15 张事件全部成/败双通 · 成 15/15 · 败 15/15
+
+== Ⅲ. 5 个破境外高风险行动：牌面写清成算与败果 ==
+PASS Ⅲ-1 explore/herb 牌面写成算与败果 · 耗 1 年 · 药 +1~2 · 检定 成算 85% · 败：药 +1 · 受伤 · 再折 2 年
+PASS Ⅲ-2 explore/herb 成：有检定反馈且无额外失败 · 雾很重，石缝里的草比去年少。 / 【检定·成】成算 84%（底+80% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 explore/herb 败：走原替代分支且有真实代价 · 你在后山石缝里撞见一双眼睛，连滚带爬下了山。 · {"extraYears":2,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅲ-1 work/watch 牌面写成算与败果 · 耗 1 年 · 灵石 +12 · 悟 +1 · 检定 成算 93% · 败：空手 · 再折 1 年
+PASS Ⅲ-2 work/watch 成：有检定反馈且无额外失败 · 天亮的时候你手里还是热的。 / 【检定·成】成算 92%（底+88% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 work/watch 败：走原替代分支且有真实代价 · 你替人守了一夜，夜里有人来过。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅲ-1 work/oddjob 牌面写成算与败果 · 耗 1 年 · 灵石 +2~5 · 检定 成算 90% · 败：只拿一半工钱 · 添旧伤 · 悟 −1
+PASS Ⅲ-2 work/oddjob 成：有检定反馈且无额外失败 · 搬了一年的货，手上多了几道口子，钱倒是实在。 / 【检定·成】成算 89%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 work/oddjob 败：走原替代分支且有真实代价 · 你在坊市打了一年杂。 · {"extraYears":0,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅲ-1 travel/courier 牌面写成算与败果 · 耗 1 年 · 灵石 +3~8 · 20% 亲疏 +2 · 检定 成算 90% · 败：只拿一半脚钱 · 再折 1 年
+PASS Ⅲ-2 travel/courier 成：有检定反馈且无额外失败 · 信不重，情分倒记下了。 / 【检定·成】成算 89%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 travel/courier 败：走原替代分支且有真实代价 · 你替人捎了一趟信，半路被雨截住。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅲ-1 explore/sword_drill 牌面写成算与败果 · 耗 1 年 · 剑意 +2 · 检定 成算 93% · 败：受伤 · 再折 1 年（剑意仍涨） · 剑阶「无名」
+PASS Ⅲ-2 explore/sword_drill 成：有检定反馈且无额外失败 · 剑比去年顺手了。风从剑脊上过去，声音不一样。 / 【检定·成】成算 92%（底+88% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 explore/sword_drill 败：走原替代分支且有真实代价 · 你在剑冢练了一年剑，练到天黑。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+
+== Ⅳ. 秘境探路 / 人情豪赌 / 账本抵偿 ==
+PASS Ⅳ-1 秘境探路·成：道行/灵石/悟入账 + 成算可见 · 道行 +6 · 灵石 +4 · 悟 +1 · 成算 63%（底+52% · 境+5% · 道行+1% · 悟+2% · 人情+3% · 心魔+0%）· 掷 0
+PASS Ⅳ-2 秘境探路·败：再折 1 年 + 心魔 +1，入账写清 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅳ-3 人情豪赌·成：亲疏 +6 · 道行 +5 · 灵石 +4 · 悟 +1 · 【检定·成】你把话说开了。沈三没有躲，反把话接了下去。
+PASS Ⅳ-4 人情豪赌·败：亲疏 −10 · 灵石 −4 · 结仇一笔 · 【检定·败】你把话说重了。沈三没有接，只把这一笔记在了心里。 · favor=40 lingshi=16 grudge=true
+PASS Ⅳ-5 账本抵偿牌面：写成算/代价/败果 · 抵偿检定（成算 57%） · 成：不耗物两清 · 败：灵石 −2、亲疏 −6、结仇：沈三另记一笔仇账 · 成算 57%（底+42% · 境+3% · 道行+1% · 悟+4% · 人情+7% · 心魔+0%）
+PASS Ⅳ-6 账本抵偿·成：不耗物两清 + 成算可见 · 【检定·成】你把这笔账说成了另一件事。沈三点了头，账两清。
+PASS Ⅳ-7 账本抵偿·败：账还在 · 灵石 −2 · 亲疏 −6 · 另记仇账 · 【检定·败】话没说到点上。沈三把账本合上，说这笔还在。 灵石 −2，亲疏 −6，结仇：沈三另记一笔账。 · lingshi=18 favor=44 grudge=true
+PASS Ⅳ-8 链账未露面：抵偿检定置灰且拒绝 · 链上的旧事还没找上门。等回响卡来过，或到期之后再抵。
+
+== Ⅴ. 40 世模拟：各类检定成/败分布与失败代价统计 ==
+  模拟摘要：40 世 · 检定 1800 次 · 无死锁=true · 非法状态=0
+  realm  尝试 552 · 成 290 / 败 262（成率 53%）· 失败有代价 262/262 · 败果累计 {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+  action 尝试 552 · 成 408 / 败 144（成率 74%）· 失败有代价 144/144 · 败果累计 {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+  favor  尝试 552 · 成 263 / 败 289（成率 48%）· 失败有代价 289/289 · 败果累计 {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+  ledger 尝试 144 · 成  72 / 败  72（成率 50%）· 失败有代价 72/72 · 败果累计 {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-1 realm 检定 40 世有成有败 · 尝试 552 · 成 290 · 败 262
+PASS Ⅴ-2 realm 每次失败都有真实代价 · 262/262 · 累计 {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+PASS Ⅴ-3 realm 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+PASS Ⅴ-1 action 检定 40 世有成有败 · 尝试 552 · 成 408 · 败 144
+PASS Ⅴ-2 action 每次失败都有真实代价 · 144/144 · 累计 {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+PASS Ⅴ-3 action 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+PASS Ⅴ-1 favor 检定 40 世有成有败 · 尝试 552 · 成 263 · 败 289
+PASS Ⅴ-2 favor 每次失败都有真实代价 · 289/289 · 累计 {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+PASS Ⅴ-3 favor 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+PASS Ⅴ-1 ledger 检定 40 世有成有败 · 尝试 144 · 成 72 · 败 72
+PASS Ⅴ-2 ledger 每次失败都有真实代价 · 72/72 · 累计 {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-3 ledger 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-4 40 世模拟无死锁 · 死锁 0
+PASS Ⅴ-5 40 世模拟无 NaN / 负值 · 非法状态 0
+PASS Ⅴ-6 40 世都跑到了年岁区间内 · 95–138
+
+================ 汇总 ================
+===== 97 PASS / 0 FAIL =====
+===== test-save
+PASS A1 坏数据 migrateSave 返回 null
+PASS A2 跨版本：v1 升到 v2，v99 保留
+PASS A3 缺 life 但有 spirit 仍算可读；life 不是对象则拒绝
+PASS A4 导入 JSON：BOM/坏 JSON/缺字段
+PASS A5 自动备份上限 3 份，新的在前
+PASS A6 坏主档 + 有效备份：自动恢复、留底、未知字段不丢
+PASS A7 没有备份时从槽位恢复
+PASS A8 坏档且无可恢复：主键移除、留底、返回 corrupt
+PASS A9 配额满：先清自动备份再写主档
+PASS A10 配额仍不够：返回失败，旧主档不被破坏
+PASS A11 导出后再导入：年岁与未知字段保留
+PASS A12 外部写入同步：flushSaveFromDisk 只补版本，不吞外部数据
+PASS A13 槽位清洗：最多 9 个，坏项变空，合法项保留
+PASS A14 单份存档超过备份上限时只留 1 份，不无限长
+PASS A15 损坏留底可清掉；备份可单删
+PASS B-0.3.1 命簿 / 账本 / 心事 / 后山 / 剑狱 / 设置 旧档迁移
+PASS B-0.3.1 图鉴 / 成就 / 多档 / 云游 / 风回原 / 后山侧键 旧档读取
+PASS B-0.3.1 导出/导入封套：主档 + 侧键完整带走
+PASS B-0.4.0 命簿 / 账本 / 心事 / 后山 / 剑狱 / 设置 旧档迁移
+PASS B-0.4.0 图鉴 / 成就 / 多档 / 云游 / 风回原 / 后山侧键 旧档读取
+PASS B-0.4.0 导出/导入封套：主档 + 侧键完整带走
+PASS B-1.0-rc1 命簿 / 账本 / 心事 / 后山 / 剑狱 / 设置 旧档迁移
+PASS B-1.0-rc1 图鉴 / 成就 / 多档 / 云游 / 风回原 / 后山侧键 旧档读取
+PASS B-1.0-rc1 导出/导入封套：主档 + 侧键完整带走
+PASS B-1.0-rc2 命簿 / 账本 / 心事 / 后山 / 剑狱 / 设置 旧档迁移
+PASS B-1.0-rc2 图鉴 / 成就 / 多档 / 云游 / 风回原 / 后山侧键 旧档读取
+PASS B-1.0-rc2 导出/导入封套：主档 + 侧键完整带走
+PASS B-损坏档 安全降级：主档损坏逐级恢复/留底，各侧键坏值不崩
+PASS B-未来版本档 安全降级：不降级版本、不丢字段、可读可用
+
+===== 29 PASS / 0 FAIL =====
+===== test-shijing
+
+== Ⅰ. 数据：五景 / 四路 / 20 观景点 / 四信物 / 三剑 / 宝匣 ==
+PASS Ⅰ-1 五景 · got=["back","abyss","grove","burn","deep"]
+PASS Ⅰ-2 20 观景点 · got=20
+PASS Ⅰ-3 20 个点都有线索短句 · 20 条
+PASS Ⅰ-4 山坳可走四路 · got=["grove","abyss","burn","deep"]
+PASS Ⅰ-5 四路各有信物与线索
+PASS Ⅰ-6 山坳自身无信物
+PASS Ⅰ-7 气力上限 / 入山寿元 / 信物门槛 · got=[10,1,3]
+PASS Ⅰ-8 烬灯三盏封顶 · got=[3,true]
+PASS Ⅰ-9 三柄剑 · got=["duanshui","fenxin","wufeng"]
+PASS Ⅰ-10 无锋需剑骨
+PASS Ⅰ-11 概率都在 0..1
+PASS Ⅰ-12 三信物换宝成本 · got=3
+PASS Ⅰ-13 宝匣有灵石/道行/悟/药/有名物
+PASS Ⅰ-14 四景入景小意外池齐全
+PASS Ⅰ-15 深处旧物池有效
+
+== Ⅱ. 入山与选路：气力 / 四路 / 休整 / 出山 / 存档续行 ==
+PASS Ⅱ-1 入山起点在山坳 · got=back
+PASS Ⅱ-2 开局气力 · got=[10,10]
+PASS Ⅱ-3 今日风顺是四条路之一 · grove
+PASS Ⅱ-4 开局山坳有 4 路 + 出山
+PASS Ⅱ-5 满气力时休整不可用 · got=true
+PASS Ⅱ-6 入景成功并扣 1 气力 · stamina=9
+PASS Ⅱ-7 雾林有观景/信物/采药/回山/出山
+PASS Ⅱ-8 转回山坳不耗气力 · got=["back",9]
+PASS Ⅱ-9 气力不满时休整可用
+PASS Ⅱ-10 休整 +2 气力 / +1 额外年 · got=[true,7,1]
+PASS Ⅱ-11 休整每趟只能一次
+PASS Ⅱ-12 出山结束
+PASS Ⅱ-13 未收束的趟可续行（同一对象）
+PASS Ⅱ-14 存档往返保留进行中的趟 · got=["burn",9]
+PASS Ⅱ-15 fresh 重开新趟
+PASS Ⅱ-16 神识开局自动一件信物 · got=1
+PASS Ⅱ-17 体魄气力上限 +1 · got=11
+PASS Ⅱ-18 观景录看全一景 → 下趟自带线索
+PASS Ⅱ-19 已到寿元尽头不能入山 · got=null
+PASS Ⅱ-20 气血过低被视作虚弱 · 0.05
+PASS Ⅱ-21 山坳观景会指出今日风顺 · grove / known=true
+
+== Ⅲ. 观景与线索：观景录入账 / 全景观全 / 线索加概率 ==
+PASS Ⅲ-1 观景成功得线索
+PASS Ⅲ-2 观景写入命簿 obs · got=1
+PASS Ⅲ-3 观景也给既有的道行/物品入账 · merit 0->2
+PASS Ⅲ-4 观景后记下观景所得供结算展示 · 道行 +2 / 药 +1
+PASS Ⅲ-5 线索让信物成算更高 · 95% > 60%
+PASS Ⅲ-6 看全一景给一次悟奖励 · run.wu 0->1
+PASS Ⅲ-7 四处旧景全入观景录
+PASS Ⅲ-8 看全后本趟不再出现观景选项（除非没线索）
+PASS Ⅲ-9 结算列出观景所得 · 观景所得：道行 +2 · 药 +1 · 道行 +3
+
+== Ⅳ. 产出与上限：信物 / 药 / 灯 / 石阵 / 剑冢拾剑 ==
+PASS Ⅳ-1 雾林信物到手
+PASS Ⅳ-2 采药一次（有线索 +1 药，另有信物附赠 1 药） · 3
+PASS Ⅳ-3 采药每趟封顶 2 次 · got=[2,5]
+PASS Ⅳ-4 采满后不再出采药选项
+PASS Ⅳ-5 有线索不触发兽袭 · got=[0,0]
+PASS Ⅳ-6 无线索采药可遇袭受伤 · hurt=8
+PASS Ⅳ-7 无线索信物会失手（受伤/可能落伤） · hurt=6 wounds=1
+PASS Ⅳ-8 长明灯点满 3 盏 · got=[3,true]
+PASS Ⅳ-9 灯花带出引雷加成与悟 · trib=0.03 wu=1
+PASS Ⅳ-10 灯花到手后不再出现点灯选项
+PASS Ⅳ-11 结算把引雷写进主账本 · tribBoost=0.03
+PASS Ⅳ-12 长明灯入本世统计 · 3
+PASS Ⅳ-13 石阵成功给悟与灵石 · wu=1 lingshi=3
+PASS Ⅳ-14 石阵每趟只解一次
+PASS Ⅳ-15 石阵失手受创 · hurt=8
+PASS Ⅳ-16 剑冢拾剑先看三柄剑
+PASS Ⅳ-17 无剑骨时无锋被锁
+PASS Ⅳ-18 灵根相合拔剑成功
+PASS Ⅳ-19 拔剑后本趟不再出现拾剑
+PASS Ⅳ-20 结算把剑写进主账本 · got=fenxin
+PASS Ⅳ-21 主游戏认得这柄剑
+PASS Ⅳ-22 剑冢得剑给剑意与道行 · intent=1 merit=12
+PASS Ⅳ-23 拔剑失手受伤落伤、剑未得
+PASS Ⅳ-24 失手后本趟不能重试（仅剩锁定项）
+PASS Ⅳ-25 无锋剑骨可解锁
+PASS Ⅳ-26 同一景信物只取一次
+
+== Ⅴ. 心魔/剑灵斗法联动：G-02 状态机 / 符阵镇心 / 无锋焚心 ==
+PASS Ⅴ-1 下潭触发心魔斗法
+PASS Ⅴ-2 G-02 斗法真的打完了 · outcome=win rounds=5
+PASS Ⅴ-3 心魔胜回填信物与剑意 · 心魔散了。铁索扣从潭底浮上来，落在你掌心。 / 得信物「铁索扣」，悟 +1，剑意 +1，道行 +4。
+PASS Ⅴ-4 斗法计入本世斗法账 · {"runs":1,"wins":1,"losses":0,"fled":0,"lastAt":20,"lastFoe":"心魔","seen":{"inner_demon":1}}
+PASS Ⅴ-5 待了结斗法已清
+PASS Ⅴ-6 心魔负落伤受创
+PASS Ⅴ-7 心魔未破本趟不可再试
+PASS Ⅴ-8 第二处伤触发伤重退出 · fail=wound
+PASS Ⅴ-9 有符时出现镇心选项
+PASS Ⅴ-10 镇心耗符免斗法得信物
+PASS Ⅴ-11 镇魂符也能镇心并被消耗
+PASS Ⅴ-12 心渊线索给斗法开场护体 · {"shield":12,"momentum":12}
+PASS Ⅴ-13 无锋直入深潭免斗法
+PASS Ⅴ-14 焚心斩魔折寿 2 年
+PASS Ⅴ-15 有剑时深处出现剑冢试剑
+PASS Ⅴ-16 试剑触发剑灵斗法
+PASS Ⅴ-17 试剑收场回填 · outcome=win lines=剑灵退开半步，把碑后的路让出来。 / 剑冢试剑胜，剑意 +1，道行 +4。
+PASS Ⅴ-18 后山剑意直接抬高斗法攻击 · 10 -> 14.5
+
+== Ⅵ. 失败代价：力竭 / 伤重丢信物 / 气血保底 ==
+PASS Ⅵ-1 气力耗尽被迫出山
+PASS Ⅵ-2 力竭多折 1 年（入山 1 + 力竭 1） · got=["stamina",2,2]
+PASS Ⅵ-3 力竭仍保住所取信物
+PASS Ⅵ-4 第二处伤触发伤重退出 · fail=wound
+PASS Ⅵ-5 伤重掉一枚信物并多折 1 年 · lost=听雾铃 years=2
+PASS Ⅵ-6 掉落的信物不会进袋 · 0
+PASS Ⅵ-7 伤重落伤进主账本 · 2 处 / 0.22
+PASS Ⅵ-8 气血结算保底至少 1 · hp=1 hurt=106
+PASS Ⅵ-9 资源不出负数、无 NaN · 
+PASS Ⅵ-10 结算跨过寿元尽头会标记 dead · year=80 span=80
+
+== Ⅶ. 主账本联动：老档 / 换宝 / 炼丹 / 道行 / 渡劫 / 存档 ==
+PASS Ⅶ-1 老档补出 shijing 白纸
+PASS Ⅶ-2 老档原有年份/观景录不动 · got=[33,22,1]
+PASS Ⅶ-3 坏 shijing 字段收回合法值 · {"runs":0,"tokens":0,"lamps":3,"history":[],"run":null,"cleared":0,"demons":0,"swords":0,"arrays":0,"extras":0,"best":0,"lastAt":0}
+PASS Ⅶ-4 不足 3 信物换不了且不扣
+PASS Ⅶ-5 3 信物换宝成功 · {"ok":true,"box":"后山宝匣","lingshi":28,"merit":12,"wu":2,"herb":2,"namedId":"p_xisui","namedName":"洗髓丹","tallyLeft":2}
+PASS Ⅶ-6 宝匣资源到账
+PASS Ⅶ-7 宝匣有名物进 items 且主系统认得 · p_xisui ×1
+PASS Ⅶ-8 余 2 件不能再换
+PASS Ⅶ-9 后山采的药能直接进炼丹房开炉 · herb=5 can=true 
+PASS Ⅶ-10 信物折进主账本道行 · 0 -> 12
+PASS Ⅶ-11 信物进渡劫成功率
+PASS Ⅶ-12 后山落伤拖慢主账本 · 0 -> 0.15
+PASS Ⅶ-13 读档恢复进行中的趟 · got=["grove",8]
+PASS Ⅶ-14 读档后能直接出山结算
+PASS Ⅶ-15 shijingSummary 给主面板只读数据
+
+== Ⅷ. 模拟：多种子整局 / 可复现 / 三信物可达 ==
+PASS Ⅷ seed 901 整局可跑完 · 信物 3 · 步 16 · 年 2 · 道行 +12 · 灵石 +4 · fail=无
+PASS Ⅷ seed 1777 整局可跑完 · 信物 3 · 步 16 · 年 2 · 道行 +12 · 灵石 +2 · fail=无
+PASS Ⅷ seed 4093 整局可跑完 · 信物 3 · 步 16 · 年 2 · 道行 +12 · 灵石 +4 · fail=无
+PASS Ⅷ seed 8017 整局可跑完 · 信物 3 · 步 16 · 年 2 · 道行 +12 · 灵石 +0 · fail=无
+PASS Ⅷ seed 12011 整局可跑完 · 信物 3 · 步 16 · 年 2 · 道行 +12 · 灵石 +2 · fail=无
+PASS Ⅷ-1 五个种子都结算成功 · 3/3/3/3/3
+PASS Ⅷ-2 至少两个种子凑齐 3 信物 · 3/3/3/3/3
+PASS Ⅷ-3 结算数值健康（无 NaN/负数）
+PASS Ⅷ-4 入山次数统计正确
+PASS Ⅷ-5 同种子结果可复现 · got=[3,null,12,4]
+PASS Ⅷ-6 今日风顺不是写死一条路 · abyss/deep/burn
+
+===== 125 PASS / 0 FAIL =====
+===== test-sw-nav
+PASS 首访标题页加载 + SW ready + controller · title=true ready=true controller=true
+PASS 首访等 SW ready 3 秒后点「启航」经山门全景进入场景页 · click=clicked pano=true href=http://127.0.0.1:33193/scenes.html?first=1 sceneReady=true firstRunOn=true failedDocs=0
+PASS 刷新标题页后点「启航」经山门全景进入场景页 · title=true controller=true click=clicked+confirm pano=true href=http://127.0.0.1:33193/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 核心页缓存存在且非 redirected 响应 · cache=lingxu-shell-v8 entries=61 scenes={"status":200,"redirected":false} index={"status":200,"redirected":false}
+PASS 离线直进标题页 · href=http://127.0.0.1:33193/ title=灵墟 · 仙途 failedDocs=0
+PASS 离线直进核心页 /scenes.html?first=1 · href=http://127.0.0.1:33193/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 离线直进核心页无后缀 /scenes?first=1 · href=http://127.0.0.1:33193/scenes?first=1 sceneReady=true failedDocs=0
+PASS 离线直进后山秘境 /shijing.html?from=index · href=http://127.0.0.1:33193/shijing.html?from=index#back title=灵墟 · 后山秘境 failedDocs=0
+PASS 离线直进云游御剑 /yujian.html?from=index · href=http://127.0.0.1:33193/yujian.html?from=index title=灵墟 · 云游 failedDocs=0
+PASS 离线直进剑狱 /dungeon.html?from=index · href=http://127.0.0.1:33193/dungeon.html?from=index title=秘境 · 剑狱 failedDocs=0
+
+SW 导航回归：10 PASS / 0 FAIL（308 重定向 23 次 · 视口 1440x900）
+===== test-title-page
+PASS 1440 首屏可见 ≤1.5s · FCP 428ms
+PASS 1440 标题「灵墟」可见
+PASS 1440 三帧挂载（gate/yun/back） · gate,yun,back
+PASS 1440 三帧图片均加载
+PASS 1440 首帧为山门且章节指示同步 · 壹 · 山门
+PASS 1440 菜单=继续命途/新开一世 + 八项副菜单 · 继续命途/新开一世 | 云游/后山秘境/命簿/分享卡/存档/设置/说明/制作名单
+PASS 1440 无横向滚动 · 1440/1440
+PASS 1440 标题/副标/帧慢推有动画 · titleBreathH2/titleSubBreath/titleFramePush
+PASS 三帧自动交叉淡入（7.2s 轮换） · gate → yun
+PASS 同一时刻仅一帧 on/active · [{"id":"gate","on":false,"active":false},{"id":"yun","on":true,"active":true},{"id":"back","on":false,"active":false}]
+PASS 第三帧后山可切换且指示同步 · back/叁 · 后山
+PASS hover 菜单触发音效（hoverPlays +1） · 0 → 1
+PASS 命簿面板可开且含「存档 · 三档」入口 · 命簿 → 存档 · 三档 → closed=true
+PASS 设置面板可开 · 设置
+PASS 说明面板可开 · 说明
+PASS 制作名单面板可开 · 制作名单
+PASS 1440 无 JS 异常
+PASS 1440 无资源 404（除已知缺视频）
+PASS 390 首屏可见 ≤1.5s · FCP 60ms
+PASS 390 三帧挂载 · gate,yun,back
+PASS 390 无横向滚动 · 390/390
+PASS 390 触控目标 ≥44px（副菜单 / 主按钮） · sec>44 main>58
+PASS 390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底） · rgb(247, 239, 225) · linear-gradient(90deg, rgba(232, 201, 138, 0.16), rgba(8, 20, 26
+PASS 390 无 JS 异常
+PASS prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸 · {"active":"gate","cyclable":false,"titleAnim":"none","frameAnim":"none","activeLater":"gate"}
+PASS ?from=yujian 兼容：页面正常且记录来源 · data-from=yujian
+PASS ?intro=1 旧链接可打开标题页
+PASS #auto 旧链接仍自动进入 panorama.html · /panorama.html
+PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:33269/yujian.html?from=index
+PASS menu-shijing 入口路由正确（backhill?from=lingxu2d） · http://127.0.0.1:33269/backhill.html?from=lingxu2d
+PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:33269/panorama.html?first=1
+
+================ 汇总 ================
+PASS 31 · FAIL 0
+W7-A3 标题页 2.0 验收通过。
+===== test-w7-b5
+PASS 标题页加载完成
+PASS 标题→云游 到站过场出现且带目的地主视觉/题字 · state={"active":true,"key":"yujian","startedAt":549.8999999985099,"duration":760,"lite":false,"skipped":false,"done":false} dom={"lite":false,"hasImg":true,"title":"御剑穿云"}
+PASS 到站过场时长在卡面上限内（0.6–1.2s） · duration=760
+PASS 到站过场后进入云游页 · elapsed=7751ms
+PASS 云游加载页有主视觉 + 真实进度 UI · {"lite":false,"hasImg":true,"pct":"33%","phase":"点亮云海天光"}
+PASS 云游加载页真实进度到 100% 且所有任务完成 · pct=100 tasks=12 done=12
+PASS 云游进度单调不倒退 · samples=5
+PASS 云游任务包含真实构建阶段（非假读条） · module,keyart,renderer,world:terrain,world:env,world:gate,world:sword,world:backhill,world:grass,world:batch,world:points,first-frame
+PASS 云游首帧耗时已记录（≤2500ms 目标，无 GPU 环境仅记录） · loadMs=12415
+PASS 云游页无 JS 异常
+PASS 后山加载页有主视觉 + 真实进度 UI · {"hasImg":true,"pct":"0%","phase":"读取后山山志"}
+PASS 后山加载页真实进度到 100%（含角色旧影/构建阶段，GLB 清单存在时也含 pkg） · pct=100 tasks=manifest,keyart,pkg:Ancient_Temple_Jungle_Roots-b8621abc,pkg:Ancient_Temple_Lintel-8d54fd6b,pkg:Ancient_Temple_Stairs-3b79f3b7,pkg:Ancient_Temple_Wall-b7085ced,pkg:Ancient_Temple_Wall-dd4bde93,pkg:Autumn_Leaves__free_-ffd37eae,pkg:Cliff_Rock_Boulder_Field-31a6384e,pkg:Dead_Tree-32d7481a,pkg:Dead_Tree_Stump-e74682c8,pkg:Forest_Floor-95f47239,pkg:Granite_Cliff-9253e224,pkg:Granite_Rock_Face-6896fe23,pkg:Grass-2f4c8d27,pkg:Grass-5de49921,pkg:Grass_Clumps-e6d0a66a,pkg:Huge_Nordic_Coastal_Cliff-b8f36286,pkg:Massive_Nordic_Coastal_Cliff-fea6c4dd,pkg:Medieval_Sword-c4ebfb22,pkg:Medieval_Torch-bc56af8f,pkg:Nordic_Forest_Ledge_Moss_Small_02-aa3c1bba,pkg:Old_Gravestone-656f0685,pkg:Realistic_Beech_Tree_3D_Vegetation-b9989d64,pkg:Sandstone_Rocky_Ground-0315400f,pkg:Stone_Pillar-15ef9b82,pkg:Tundra_Rocky_Ground-642477e8,pkg:Wild_Grass-50d9a417,hero,heroGear,tower,actor:shade,actor:bone,actor:boss,actor:spider,actor:towerKeeper,actor:oldShadow,actor:lanternMaiden,actor:emberKeeper,build:ground,build:props,build:atmosphere,first-frame done=43
+PASS 后山进度单调不倒退 · samples=11
+PASS 后山页无 JS 异常
+PASS 主游戏首屏加载页真实进度到 100% · pct=100 tasks=module,keyart,font,scene-art,ui
+PASS 首屏加载页收束后主游戏可操作
+PASS 场景切换出现墨迹到站过场（目的地场景图 + 地名题字） · {"title":"藏经阁","lite":false,"hasImg":true}
+PASS 场景过场收束且不超过 1.2s 卡面上限 · real=760ms state={"active":false,"lite":false,"reduced":false,"duration":760,"name":"藏经阁","startedAt":66547.69999999925,"swapped":true,"skipped":false,"done":true,"endedAt":67308.09999999963}
+PASS 场景过场后已落到目标场景
+PASS 场景过场可按 Esc 立即跳过 · skipMs=33
+PASS 主游戏无 JS 异常
+PASS 真实进度：未 complete 时 480ms 内不前进，complete 后才推进 · {"p1":50,"p2":50,"p3":100,"real":true,"finished":false}
+PASS 轻量版云游：不下载主视觉、真实进度到 100% · state={"lite":true,"pct":100} dom={"lite":true,"hasImg":false}
+PASS 轻量版到站过场：0.32s、无主视觉下载 · state={"active":true,"key":"backhill","startedAt":255,"duration":320,"lite":true,"skipped":false,"done":false} dom={"lite":true,"hasImg":false}
+PASS 减少动效：不演过场（0ms、无 overlay） · {"tr":{"active":false,"key":"title","startedAt":7751.4000000003725,"duration":0,"lite":true,"skipped":false,"done":true},"overlay":false}
+
+SUMMARY viewport=1440x900 pass=25 fail=0
+===== test-w7-j00
+
+== Ⅰ 三机位定义与镜头参数 ==
+PASS 三机位 id 顺序 · got=["gate","sword","backhill"]
+PASS 三机位中文标题 · got=["山门 · 云阶","剑冢 · 万剑","后山 · 三界门"]
+PASS gate 有专属机位说明
+PASS gate 有相机位/目标/fov · fov=48
+PASS gate 有 390 竖屏机位 · fov=60
+PASS gate 相机在场景边界内
+PASS gate 镜头目标与机位不同
+PASS sword 有专属机位说明
+PASS sword 有相机位/目标/fov · fov=55
+PASS sword 有 390 竖屏机位 · fov=60
+PASS sword 相机在场景边界内
+PASS sword 镜头目标与机位不同
+PASS backhill 有专属机位说明
+PASS backhill 有相机位/目标/fov · fov=52
+PASS backhill 有 390 竖屏机位 · fov=77
+PASS backhill 相机在场景边界内
+PASS backhill 镜头目标与机位不同
+PASS 三机位镜头互不重复
+PASS 三机位构图焦段有区分（48 / 55 / 52） · 48/55/52
+
+== Ⅱ 逐机位光照 / 雾 / 粒子 / 色调 ==
+PASS gate 有曝光/雾/色调
+PASS gate 有日光/半球光
+PASS gate 有天空配色
+PASS gate 有专属雾层
+PASS gate 有专属粒子
+PASS gate 有灯位焦点（阴影跟随机位）
+PASS sword 有曝光/雾/色调
+PASS sword 有日光/半球光
+PASS sword 有天空配色
+PASS sword 有专属雾层
+PASS sword 有专属粒子
+PASS sword 有灯位焦点（阴影跟随机位）
+PASS backhill 有曝光/雾/色调
+PASS backhill 有日光/半球光
+PASS backhill 有天空配色
+PASS backhill 有专属雾层
+PASS backhill 有专属粒子
+PASS backhill 有灯位焦点（阴影跟随机位）
+PASS 三机位雾浓度各不同（山门薄/剑冢中/后山厚） · 0.0044 < 0.0062 < 0.0072
+PASS 三机位曝光基准不同 · 1.16/1.06/1.08
+PASS 后山整体最暗（曝光/雾色）
+
+== Ⅲ 入口接线与调试口 ==
+PASS 顶栏有「机位 P」按钮
+PASS 机位 UI 与三机位按钮存在
+PASS 提示栏含 P 机位
+PASS main.js 引入三机位模块
+PASS 支持 ?shot=gate|sword|backhill 与 ?ui=0
+PASS P 键/方向键/退出键接线
+PASS 进入机位清空移动输入/拖拽
+PASS 调试 API 暴露 shots/shot/shotExit
+PASS 三机位不改画质/主循环结构（仅 shotMode 分支）
+
+== Ⅳ 与既有操控 / 落点 / 回山不冲突 ==
+PASS 云游落地回主游戏保留
+PASS 云游落地进后山保留
+PASS 落地 CG 开始会先退出机位
+PASS 重置/传送/技能会先退出机位
+PASS 机位中输入任意移动键交还操控
+PASS 回舆图/回标题路由未改
+PASS 只写云游存档 key（未改主存档）
+PASS 未改落点/见闻/技能常量
+PASS 机位模式不改移动/技能主循环（只在 frame 分支）
+
+== Ⅴ 热点文件标注与边界 ==
+PASS main.js 顶部 W7-J00 标注
+PASS yujian.html 顶部 W7-J00 标注
+PASS shots.js 顶部 W7-J00 标注
+PASS 未新增路由/未改 service worker
+PASS 三机位数据可从 getShot 查询
+PASS shots.js 不改存档/不写 localStorage
+
+W7-J00 三机位：PASS 64 · FAIL 0
+===== test-way-fallback
+
+== Ⅰ. 40 世只走主动年度行动：way 必须在 18–20 岁内设上（40/40） ==
+PASS Ⅰ-1 40/40 世 way 在 18–20 岁内设上 · 命中 40/40 · 年龄分布 [18,19,20]
+PASS Ⅰ-2 玩家已择路后不再重复触发 w_pick · 40 世后续年度行动均未再出 w_pick
+
+== Ⅱ. 折年路径（≥3 个用例）：折年后补择路，且不打断当前卡 ==
+PASS Ⅱ-1 lg_night_open 折 1 年 · year 17→18 · wayDue=true · wayAt=18
+PASS Ⅱ-2 e_cliff 折 2 年 · year 17→19 · wayDue=true · wayAt=19
+PASS Ⅱ-3 游历·替人捎信失败折年 · year 16→18 · wayDue=true · wayAt=18 · 寿元 -2 年
+PASS Ⅱ-4 探秘境·后山采药失败折年 · year 16→19 · wayDue=true · wayAt=19 · 寿元 -3 年 · 受伤：后山擦伤
+PASS Ⅱ-5 斗法退避折 1 年 · year 17→18 · wayDue=true · wayAt=18 · 寿元 -1 年
+PASS Ⅱ-6 折年用例 ≥3 · 5 个
+
+== Ⅲ. 挂机路径（≥3 个用例）：沙漏翻年 / 旧档补择路 ==
+PASS Ⅲ-1 沙漏挂机 seed=101 · year 16→18 · wayAt=18
+PASS Ⅲ-2 沙漏挂机 seed=202 · year 16→18 · wayAt=18
+PASS Ⅲ-3 沙漏挂机 seed=303 · year 16→18 · wayAt=18
+PASS Ⅲ-4 旧档 52 岁未择路（drawEvent 优先槽） · year 52→52 · wayAt=52 · draw=w_pick
+PASS Ⅲ-5 挂机用例 ≥3 · 4 个
+
+== Ⅳ. 接线：统一兜底入口 · 引导跳过不再取消保底 ==
+PASS Ⅳ-1 guideWayDue 统一读 life.wayPickDue · function guideWayDue() {   // F-05 / A-16 P0-1：跳过引导只收起提示，不取消「年岁推进后补择路卡」的规则保底。   // 口径统一在 life.wayPickDue()：十八岁后、还没择路。   return life.wayPickDue(state);
+PASS Ⅳ-2 guideWayDue 不读 guide.skipped（跳过引导仍保底） · 无 skipped / readGuide
+PASS Ⅳ-3 单一兜底入口 settleWayDue / scheduleWayDue 存在 · settleWayDue + scheduleWayDue + wayUiBusy
+PASS Ⅳ-4 年岁推进收尾已接同一道兜底（沙漏/年度行动/卡片/面板） · loop / annual / showEventCard / closePanel
+PASS Ⅳ-5 不打断正在进行的卡：busy 检查面板/斗法/开场/命格/演出 · wayUiBusy 守卫齐全
+PASS Ⅳ-6 同一时间只弹一张择路卡（wayCardOpen） · guideWayCard 防重入
+PASS Ⅳ-7 引擎唯一口径 WAY_DUE_YEAR=18 / wayPickDue · life.wayPickDue
+PASS Ⅳ-8 drawEvent 的 WAY_PICK 已前移到立愿之后、其它必见卡之前 · WAY_PICK 优先槽
+
+================ 汇总 ================
+PASS 21 · FAIL 0
+W6-06F 择路保底验收通过。
+===== test-yujian-duel
+
+== Ⅰ 三区斗法定义 ==
+PASS 三区各 1 个 · got=["backhill","gate","sword"]
+PASS 三个 id 唯一
+PASS 三个见闻 id 唯一
+PASS 每个都有名号/对手/见闻/文案/灵石
+PASS 斗法点落在各自分区坐标
+PASS 见闻册仍为 6 条探索见闻（不破坏 test-yujian / J-01 口径）
+PASS 斗法见闻与桥一一对应 · got=["duel_gate","duel_sword","duel_backhill"]
+PASS 标签表覆盖 6 + 3
+PASS 按分区能查定义
+PASS 总时长在 8–12 秒 · 9600ms
+PASS 三剑 = 3 · got=3
+PASS 每拍 = 凝势 + 破绽
+PASS 遮挡上限口径存在（≤30%） · 0.3
+PASS CSS 面板 max-height 兜底遮挡上限
+
+== Ⅱ 状态机：凝势 → 破绽 → 三剑定胜 ==
+PASS 起手第 1 剑 / prep · got=[0,"prep",0,0,null]
+PASS 凝势期按键判空招 · got=[false,"early",0,1]
+PASS 2000ms 进入破绽窗口 · got=["window",2000]
+PASS 破绽窗口内命中第 1 剑 · got=[true,1,1]
+PASS 同一拍重复按不叠加 · got=[false,"repeat",1]
+PASS 命中后 hitFlash 置 1
+PASS 三剑全中 → 胜 · got=["win",3,0,true]
+PASS 完赛 elapsed = 9600ms（8–12 秒） · got=9600
+PASS 胜场时长落在 8–12 秒 · 9600
+PASS 结果摘要 · got=["result","win",3,3,true]
+PASS 结束后再按不改变结果 · got=[false,"ended",3]
+
+== Ⅲ 失败 / 重试 / 空拍 ==
+PASS 全程不出剑 → 未中 · got=["lose",0,3,true]
+PASS 失败同样走完三拍 8–12 秒 · 9600
+PASS 漏拍结果逐拍记录 · got=["miss","miss","miss"]
+PASS 只中一剑 → 未中 · got=["lose",1,2]
+PASS 重试重置节拍/命中/尝试数 · got=["prep",0,0,0,false,2]
+PASS 重试继承降级位
+PASS 提前命中也在窗口末结算 · got=["win",9600]
+
+== Ⅳ reduceMotion / 低画质：逻辑与时长不变 ==
+PASS reduceMotion 仍三剑可胜且 9600ms · got=["win",3,9600,true]
+PASS 低画质 仍三剑可胜且 9600ms · got=["win",3,9600,true]
+
+== Ⅴ 桥：斗法见闻 / 首次灵石 / 只领一次 / 只写 yujian 键 ==
+PASS duelSeen 正常化并防原型键 · got=["duel_gate","duel_sword"]
+PASS 落地快照含斗法见闻 · got=["duel_gate","duel_sword"]
+PASS 只写 lingxu.yujian.v1
+PASS 主存档哨兵不动 · got="{\"sentinel\":\"keep-me\",\"life\":{\"year\":18}}"
+PASS 探索见闻折算保持原口径 · got=[["gate_arch"],2,1,0]
+PASS 斗法见闻首次灵石 · got=[["duel_gate","duel_sword"],18]
+PASS 斗法标签在主游戏可读
+PASS 领取标记写入 claimedSeen
+PASS 领取后不再待领 · got=null
+PASS 二次落地斗法不重复发奖 · got=[[],0]
+PASS 坏 duelSeen 过滤 · got=["duel_gate"]
+PASS 坏 landing.duel 归一为空数组 · got=[]
+PASS 旧档缺 duelSeen 默认空 · got={}
+PASS 进度 pending 语义不变 · got=true
+
+== Ⅵ 静态接线 / 主循环不变量 ==
+PASS 斗法 DOM 存在且含 空格/左键 提示
+PASS 斗法面板含 3 拍提示与结果重试
+PASS CSS 有 reduceMotion 降级
+PASS CSS 隐藏底部操作但不动页面布局
+PASS world 构建三区斗法点并单独管理
+PASS main 接入三剑状态机与降级偏好
+PASS main 输入：空格/左键出剑、Esc 收势
+PASS main 成功入账斗法见闻并落盘
+PASS main 失败可原地重试
+PASS main 落盘只写 yujian 键
+PASS hot 文件 scenes.js 合入斗法见闻/灵石
+PASS 主游戏未新增存档 key
+PASS updateMovement 主循环未含斗法改动
+PASS cast 技能主循环未含斗法改动
+PASS 调试口暴露斗法状态/传送
+
+W7-D2 云游斗法：PASS 63 · FAIL 0
+===== test-yujian
+
+== Ⅰ 存档隔离与结构 ==
+PASS 只写 lingxu.yujian.v1
+PASS 主存档原样不动 · got="{\"sentinel\":\"keep-me\",\"life\":{\"year\":18}}"
+PASS 云游键存在
+PASS 见闻保留
+PASS 坏 JSON 回退默认
+PASS 缺字段归一
+
+== Ⅱ 落地 → 主游戏结算（见闻 + 奖励） ==
+PASS 落地后有待领
+PASS 新见闻 3 条 · got=["gate_arch","giant_sword","three_gates"]
+PASS 奖励折算 · got=[6,3,1]
+PASS 主存档哨兵仍在
+PASS 编年史记了游历一行
+PASS 灵石到账 · lingshi=11
+PASS 悟到账 · wu=1
+PASS 领取标记写入云游键
+PASS 领取后不再重复待领
+PASS 重复进入不重复发奖
+PASS 云游键外主存档哨兵仍在
+PASS 二次落地待领存在
+PASS 二次落地无新见闻不发奖 · got=[0,0,0,0]
+PASS 只发新增见闻 · got=["gate_steps"]
+PASS 新增见闻奖励 · got=[2,1,0]
+
+== Ⅲ 返回原处 ==
+PASS 无来源回舆图 · got="./scenes.html?scene=map&yujian=return"
+PASS 舆图回原处 · got="./scenes.html?scene=map&yujian=return"
+PASS 秘境面板回原处 · got="./scenes.html?panel=realm&yujian=return"
+PASS 非 scenes 来源回舆图
+PASS 重复标记不叠加
+
+== Ⅳ 主游戏 / 云游接线静态检查 ==
+PASS 标题页有云游入口
+PASS 舆图有御剑云游热点
+PASS 舆图热点能进云游
+PASS 更多面板有御剑云游
+PASS 秘境面板有御剑云游
+PASS 进云游带 from=scenes
+PASS 云游落地可回主游戏
+PASS 云游落地可进后山（保留）
+PASS 云游只写 yujian 键
+PASS 主游戏有归来结算与面板
+PASS 390 触控前进存在
+PASS 首屏/返回兜底链接
+PASS 见闻定义与桥一致
+
+J-01 云游接入：PASS 39 · FAIL 0
+===== test-yunjian
+
+== Ⅰ 首次进页：旧档只读一次 → 写新键 → 旧键不动 ==
+PASS 识别为迁移来源
+PASS 旧 6 见闻映射到新 3 条 · got=["gate","sword","tower"]
+PASS 旧 routes/trips/cgShown 保留 · got=[["gate","sword","backhill"],2,true]
+PASS 旧 landing.broken 迁到 destroyed · got={"total":7,"tree":0,"rock":0,"post":0,"sword":0}
+PASS 只读旧键一次 · ["lingxu.yunjian.v1","lingxu.yujian.v1"]
+PASS 只写新键一次 · ["lingxu.yunjian.v1"]
+PASS 不写旧键
+PASS 旧键字节原样保留 · got="{\"v\":1,\"seen\":{\"gate_arch\":true,\"gate_steps\":true,\"giant_sword\":true,\"sword_array\":true,\"three_gates\":true,\"heart_tower\":true},\"routes\":[\"gate\",\"sword\",\"backhill\"],\"cgShown\":true,\"trips\":2,\"landing\":{\"id\":\"yj-old-1\",\"at\":1700000000000,\"seen\":[\"gate_arch\"],\"routes\":[\"gate\"],\"broken\":7,\"duel\":[]},\"claimed\":\"yj-old-0\",\"claimedSeen\":{\"gate_arch\":true}}"
+PASS 新键已落盘
+
+== Ⅱ 二次进入/刷新：只认新键，不再读旧键、不回退、不重复写 ==
+PASS 二次读不读写旧键 · ["lingxu.yunjian.v1"]
+PASS 二次读不写新键（无副作用） · []
+PASS 二次读来源为新键
+PASS 二次读内容不回退 · got=["gate","sword","tower"]
+PASS 新档追加见闻后刷新不回退
+
+== Ⅲ 不双写：保存只写 lingxu.yunjian.v1 ==
+PASS writeYunjianSave 成功
+PASS 写入键集合仅新键 · got=["lingxu.yunjian.v1"]
+PASS 旧键未被写 · got="{\"v\":1,\"seen\":{\"gate_arch\":true,\"gate_steps\":true,\"giant_sword\":true,\"sword_array\":true,\"three_gates\":true,\"heart_tower\":true},\"routes\":[\"gate\",\"sword\",\"backhill\"],\"cgShown\":true,\"trips\":2,\"landing\":{\"id\":\"yj-old-1\",\"at\":1700000000000,\"seen\":[\"gate_arch\"],\"routes\":[\"gate\"],\"broken\":7,\"duel\":[]},\"claimed\":\"yj-old-0\",\"claimedSeen\":{\"gate_arch\":true}}"
+PASS 新见闻持久化
+PASS 破坏计数持久化 · got={"total":9,"tree":2,"rock":0,"post":0,"sword":0}
+PASS 落地记录写入 · got="yj-test-1"
+PASS 见闻计数 · got=4
+
+== Ⅳ 新键存在但损坏：不回退旧键、不双写 ==
+PASS 标记 invalid-new
+PASS 未读旧键 · ["lingxu.yunjian.v1"]
+PASS 未写任何键 · []
+PASS 新档回默认结构 · got=[1,{},0]
+
+== Ⅴ 两键皆无 / 坏旧键 ==
+PASS 空存储不写键
+PASS 坏旧键归一为默认并只写新键一次
+PASS 旧键坏数据保留不删
+PASS 归一过滤未知见闻与原型污染 · got=[["gate"],{"total":5,"tree":3,"rock":0,"post":0,"sword":0}]
+
+== Ⅵ 页面与联动契约静态检查 ==
+PASS yunjian.html 存在
+PASS 新页引用 yunjian 包
+PASS 五技能触控按钮齐全
+PASS 新页落地转场目标 backhill.html?from=yunjian
+PASS 新页只认新键 module
+PASS backhill 有回大世界出口
+PASS backhill 识别 from=yunjian
+PASS 大世界见闻 6 条
+PASS 旧 petal3d / yujian 文件未删
+PASS 破坏总数 ≥12 处（普通档 4 类实例化）
+PASS yunjian 入口含 1920/390 响应式与触控按钮
+
+R22v2-B5 灵墟山存档/契约：PASS 40 · FAIL 0

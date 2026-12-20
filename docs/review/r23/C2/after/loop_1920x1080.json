@@ -1,0 +1,206 @@
+{
+  "tag": "1920x1080",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "mobile": false,
+  "hops": [
+    {
+      "hop": "load-title",
+      "wallMs": 755
+    },
+    {
+      "hop": "title->pano",
+      "wallMs": 1402,
+      "navMs": 803
+    },
+    {
+      "hop": "pano->map",
+      "wallMs": 1404,
+      "navMs": 1221
+    },
+    {
+      "hop": "map->backhill",
+      "wallMs": 43158,
+      "navMs": 796,
+      "firstFrame": {
+        "readyMs": 2784,
+        "firstFrameMs": 9022,
+        "sinceBootMs": 42282,
+        "dclMs": 149,
+        "marks": {
+          "boot": 138,
+          "assets": 1977,
+          "props": 2410,
+          "atmosphere": 2706,
+          "resize": 2706,
+          "compile": 2784
+        }
+      },
+      "from": {
+        "from": "lingxu2d",
+        "spawn": ""
+      }
+    },
+    {
+      "hop": "backhill->yunjian",
+      "wallMs": 44073,
+      "navMs": 421,
+      "timings": {
+        "readyAt": 1324,
+        "firstFrameAt": 1324,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "software": true,
+        "dpr": 1,
+        "transitionMs": 420
+      },
+      "url": "http://127.0.0.1:60037/yunjian.html?spawn=backhill"
+    },
+    {
+      "hop": "yunjian->backhill",
+      "wallMs": 43210,
+      "navMs": 424,
+      "firstFrame": {
+        "readyMs": 2862,
+        "firstFrameMs": 6943,
+        "sinceBootMs": 41285,
+        "dclMs": 122,
+        "marks": {
+          "boot": 121,
+          "assets": 2163,
+          "props": 2592,
+          "atmosphere": 2785,
+          "resize": 2785,
+          "compile": 2862
+        }
+      },
+      "from": {
+        "from": "yunjian",
+        "spawn": ""
+      },
+      "fromYunjian": true,
+      "transition": {
+        "yunjianMs": 380,
+        "homeMs": 380,
+        "skipMs": 60
+      }
+    },
+    {
+      "hop": "backhill->map",
+      "wallMs": 39170,
+      "navMs": 406,
+      "url": "http://127.0.0.1:60037/scenes.html?scene=map"
+    },
+    {
+      "hop": "map->title",
+      "wallMs": 5481
+    }
+  ],
+  "checks": {
+    "mapSpots": 13,
+    "backhillFromYunjianFlag": true,
+    "saveBeforeLen": 8101,
+    "saveAfterLen": 8101,
+    "saveStableBefore": {
+      "name": null,
+      "gender": "未定",
+      "year": 16,
+      "realm": 0,
+      "age": null,
+      "hp": 106,
+      "origin": null,
+      "chronicle_len": 0,
+      "bag": {
+        "herb": 3,
+        "blood": 0,
+        "hide": 0,
+        "bone": 0,
+        "pill": 0,
+        "charm": 0,
+        "tally": 0,
+        "jade": 0,
+        "sword": null
+      },
+      "spirit": null,
+      "merit": 0,
+      "done_keys": []
+    },
+    "saveStableAfter": {
+      "name": null,
+      "gender": "未定",
+      "year": 16,
+      "realm": 0,
+      "age": null,
+      "hp": 106,
+      "origin": null,
+      "chronicle_len": 0,
+      "bag": {
+        "herb": 3,
+        "blood": 0,
+        "hide": 0,
+        "bone": 0,
+        "pill": 0,
+        "charm": 0,
+        "tally": 0,
+        "jade": 0,
+        "sword": null
+      },
+      "spirit": null,
+      "merit": 0,
+      "done_keys": []
+    },
+    "saveStableEqual": true,
+    "savePresent": true,
+    "titleAudioSamples": [
+      [
+        {
+          "src": "bgm-6.mp3",
+          "paused": false,
+          "ended": false
+        }
+      ],
+      [
+        {
+          "src": "bgm-6.mp3",
+          "paused": false,
+          "ended": false
+        }
+      ],
+      [
+        {
+          "src": "bgm-6.mp3",
+          "paused": false,
+          "ended": false
+        }
+      ],
+      [
+        {
+          "src": "bgm-6.mp3",
+          "paused": false,
+          "ended": false
+        }
+      ],
+      [
+        {
+          "src": "bgm-6.mp3",
+          "paused": false,
+          "ended": false
+        }
+      ]
+    ],
+    "titleMaxPlaying": 1,
+    "titleSustainedMulti": false,
+    "videoParts": [
+      "page@a78697fe22081c9841c29d123df4f2e9.webm"
+    ]
+  },
+  "errors": [],
+  "seedSaveLen": 8101,
+  "video": "docs/review/r23/C2/after/loop_1920x1080.mp4",
+  "videoMeta": {
+    "width": 1920,
+    "height": 1080,
+    "duration": "183.920000"
+  }
+}

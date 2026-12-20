@@ -43,13 +43,21 @@ let battleA = null;
 let endingA = null;
 let level = 0.42;        // 当前音乐通道目标音量（来自统一设置，0..1）
 let ending = false;      // 结束语期间别切歌
-let switching = false;   // 换曲进行中，防止 ended 重入
 let parked = null;       // 切后台时被暂停的那条音轨，回前台原样接上
 let wanted = false;
 let pendingKick = false; // 自动播放被拦：等首次真实手势再续播
 let gestureSeen = false;
 let bound = false;
 let synthOn = false;
+/* R-23：同一次手势会连续触发 pointerdown/mousedown/click（bgm.js 的 onGesture 与页面
+   kickBgm 也会同时进来）。用一个全局操作代号 + 在途任务做单飞防护：旧回调作废、
+   切曲先淡出停旧再起新，任何时刻只允许一条 BGM 在播。 */
+let opSeq = 0;
+let dailyJob = null;     // { name, token } 正在起/切日常曲
+let battleJob = null;    // 斗法曲在途 token
+let endingJob = null;    // 结束语在途 token
+let peaceTrack = null;   // peaceA 对应的日常曲名（track 进斗法后会变成 battle）
+let hiddenTask = null;   // 切后台期间被推迟的起播回调，回前台再执行
 
 /* —— 文件曲的 WebAudio 总线 ——
  * 每条 <audio> 只挂一次 MediaElementSource，经自己的增益节点汇入 musicBus，
@@ -354,6 +362,31 @@ function fadeTo(a, target, ms, done) {
 
 function pauseIt(a) { try { if (a) a.pause(); } catch { /* ignore */ } }
 
+function isHidden() {
+  return typeof document !== 'undefined' && !!document.hidden;
+}
+
+/** 新操作开始：旧操作的淡出/play 回调凭 token 作废，日常曲在途标记一并清掉。 */
+function bumpOp() {
+  opSeq += 1;
+  dailyJob = null;
+  return opSeq;
+}
+
+function clearDailyJob(token) {
+  if (dailyJob && dailyJob.token === token) dailyJob = null;
+}
+
+/** 起新曲前的硬保险：除 keep 外所有还在响的文件音轨立刻暂停（淡出流程已在前面做完）。 */
+function pauseOthers(keep) {
+  for (const { el } of pool) {
+    if (el !== keep && !el.paused) pauseIt(el);
+  }
+  [peaceA, battleA, endingA].forEach((el) => {
+    if (el && el !== keep && !el.paused) pauseIt(el);
+  });
+}
+
 /** 淡出结束的旧曲：断掉总线并移出池子，免得越换越多条停在 destination 上。 */
 function retire(a) {
   if (!a || a === peaceA) return;
@@ -394,12 +427,13 @@ function readSession() {
 }
 
 function saveSession() {
-  if (!running || !track) return;
+  if (!wanted || !running || ending || mode !== 'peace') return;
   const a = peaceA;
-  if (!a) return;
+  const name = peaceTrack || track;
+  if (!a || !TRACKS.includes(name)) return;
   try {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-      track,
+      track: name,
       pos: Number(a.currentTime) || 0,
       pick,
     }));
@@ -489,51 +523,104 @@ function createPeace(name) {
   return a;
 }
 
+/** 起一条新日常曲：旧曲必须已经淡出并暂停；成功后才把旧元素 retire 掉。 */
+function launchDaily(name, resumeAt, token, old, oldName) {
+  let a;
+  try {
+    a = createPeace(name);
+  } catch (e) {
+    saveError(e);
+    clearDailyJob(token);
+    return;
+  }
+  peaceA = a;
+  peaceTrack = name;
+  track = name;
+  silent(a);
+  pauseOthers(a);
+  const fail = (e) => {
+    saveError(e);
+    if (token !== opSeq || peaceA !== a) {
+      pauseIt(a);
+      retire(a);
+      clearDailyJob(token);
+      return;
+    }
+    clearDailyJob(token);
+    if (!gestureSeen) { pendingKick = true; return; } // 等首次真实手势再续播
+    if (old && old !== a) {
+      // 新曲放不出来（缺文件/被拦）：把刚才淡出的旧曲接回去
+      peaceA = old;
+      peaceTrack = oldName || null;
+      track = oldName || track;
+      pauseIt(a);
+      retire(a);
+      try {
+        if (old.ended) old.currentTime = 0;
+        const q = old.play();
+        if (q && q.catch) q.catch(() => {});
+      } catch { /* ignore */ }
+      fadeTo(old, level, 600);
+      return;
+    }
+    peaceA = null;
+    peaceTrack = null;
+    running = false;
+    startSynth();
+  };
+  const ok = () => {
+    if (token !== opSeq || peaceA !== a || !wanted || ending || mode !== 'peace') {
+      clearDailyJob(token);
+      pauseIt(a);
+      retire(a);
+      return;
+    }
+    clearDailyJob(token);
+    running = true;
+    pendingKick = false;
+    if (old && old !== a) retire(old);
+    seekTo(a, resumeAt);           // 接上进度（同曲不重放）
+    fadeTo(a, level, 900);
+    saveSession();
+  };
+  try {
+    const p = a.play();
+    if (p && p.then) p.then(ok).catch(fail); else ok();
+  } catch (e) {
+    fail(e);
+  }
+}
+
 function onPeaceEnded(e) {
   if (!running || ending || mode !== 'peace') return;
   if (e && e.target && e.target !== peaceA) return;   // 换掉之后旧曲才停的，别理它
   const a = peaceA;
   if (!a) return;
+  if (dailyJob && dailyJob.token === opSeq) return;
   if (pick !== 'random') {
     // 指定曲目：重头再放，等价于原来的单曲循环
     try { a.currentTime = 0; const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } catch { /* ignore */ }
     return;
   }
-  if (switching) return;
-  switching = true;
-  const old = peaceA;
+  const oldName = peaceTrack || track;
   const name = pickTrack();                            // 洗牌袋：一轮里每首都放到
-  let next;
-  try { next = createPeace(name); } catch { switching = false; return; }
-  peaceA = next;
-  const pr = next.play();
-  const ok = () => {
-    switching = false;
-    track = name;
-    // 换曲交叉 0.7s 出 / 0.9s 入：在 0.5–1s 之间，两首有一段重叠
-    fadeTo(old, 0, 700, () => retire(old));
-    fadeTo(next, level, 900);
+  const token = bumpOp();
+  dailyJob = { name, token };
+  pauseIt(a);
+  const launch = () => {
+    if (token !== opSeq) return;
+    if (isHidden()) { hiddenTask = launch; return; }
+    launchDaily(name, 0, token, a, oldName);
   };
-  const fail = () => {
-    // 下一首放不出来（缺文件/被拦）：别让场面静下来，把原来那首接回去
-    switching = false;
-    peaceA = old;
-    pauseIt(next);
-    try {
-      old.currentTime = 0;
-      const q = old.play();
-      if (q && q.catch) q.catch(() => {});
-      fadeTo(old, level, 600);
-    } catch { /* ignore */ }
-  };
-  if (pr && pr.then) pr.then(ok).catch(fail); else ok();
+  launch();
 }
 
-/* 看门狗：ended 被吞、switching 卡死、后台标签页把换曲 promise 弄丢——
-   不管哪种原因，只要日常曲该放却停着，就把它接上（随机模式播完即换下一首） */
+/* 看门狗：ended 被吞、换曲 promise 弄丢——只要日常曲该放却停着，就把它接上。
+   只续播当前这一条（或等当前换曲完成），不新开第二条音轨。 */
 setInterval(() => {
-  if (!running || ending || switching || mode !== 'peace') return;
-  if (typeof document !== 'undefined' && document.hidden) return;
+  if (!wanted || !running || ending || mode !== 'peace') return;
+  if (isHidden()) return;
+  if (dailyJob && dailyJob.token === opSeq) return;
   const a = peaceA;
   if (!a) return;
   if (a.ended) { onPeaceEnded({ target: a }); return; }
@@ -547,46 +634,96 @@ function startDaily(opts = {}) {
   ensureGraph();
   if (!actx) return startSynth();
   try {
-    /* 整页跳场景回来：同一首从上次的位置接着放，不要从头重来。
-       指定曲目时以设置为准；随机模式沿用上一页那首。 */
-    const saved = readSession();
     const fixed = pick === 'random' ? null : TRACKS[Number(pick) % TRACKS.length];
-    const same = saved && TRACKS.includes(saved.track) && (!fixed || fixed === saved.track);
-    const name = fixed || (same ? saved.track : pickTrack());
-    const resumeAt = same ? Math.max(0, Number(saved.pos) || 0) : 0;
+    // 单飞：同一次手势里被多个入口重复调用时，同一目标直接返回，不再建第二个 Audio
+    if (dailyJob && dailyJob.token === opSeq) {
+      if (!fixed || fixed === dailyJob.name) return true;
+    }
 
+    /* 整页跳场景回来：同一首从上次的位置接着放，不要从头重来。
+       指定曲目时以设置为准；随机模式沿用上一页那首/当前这条。 */
+    const saved = readSession();
     const old = peaceA;
-    if (old && track === name && !old.paused) {
-      running = true;
-      pendingKick = false;
-      fadeTo(old, level, 300);
+    const oldName = old && TRACKS.includes(peaceTrack || track)
+      ? (peaceTrack || track)
+      : (TRACKS.includes(track) ? track : null);
+
+    let name;
+    let resumeAt = 0;
+    if (old && oldName && (!fixed || fixed === oldName)) {
+      name = oldName;                    // 已有日常曲：沿用当前，不新挑、不叠第二条
+    } else {
+      const savedSame = saved && TRACKS.includes(saved.track) && (!fixed || fixed === saved.track);
+      if (old && oldName && fixed && fixed !== oldName) name = fixed;
+      else name = fixed || (savedSame ? saved.track : pickTrack());
+      resumeAt = !old && savedSame ? Math.max(0, Number(saved.pos) || 0) : 0;
+    }
+
+    if (old && oldName === name) {
+      // 同曲：不新建元素；已在播就只把音量拉到位，没起声就续播同一条
+      if (!old.paused && running) {
+        pendingKick = false;
+        fadeTo(old, level, 300);
+        return true;
+      }
+      const token = bumpOp();
+      dailyJob = { name, token };
+      peaceTrack = name;
+      track = name;
+      if (old.ended) old.currentTime = 0;
+      pauseOthers(old);
+      const ok = () => {
+        if (token !== opSeq || peaceA !== old || !wanted || ending || mode !== 'peace') {
+          clearDailyJob(token);
+          return;
+        }
+        clearDailyJob(token);
+        running = true;
+        pendingKick = false;
+        fadeTo(old, level, 900);
+        saveSession();
+      };
+      const fail = (e) => {
+        saveError(e);
+        if (token !== opSeq || peaceA !== old) { clearDailyJob(token); return; }
+        clearDailyJob(token);
+        if (!gestureSeen) { pendingKick = true; return; }
+        startSynth();
+      };
+      try {
+        const p = old.play();
+        if (p && p.then) p.then(ok).catch(fail); else ok();
+      } catch (e) { fail(e); }
       return true;
     }
 
-    const a = createPeace(name);
-    peaceA = a;
-    track = name;
-    silent(a);
-    const p = a.play();
-    const ok = () => {
-      if (peaceA !== a) return;
-      running = true;
-      pendingKick = false;
-      if (old && old !== a) fadeTo(old, 0, 700, () => retire(old));
-      seekTo(a, resumeAt);         // 接上进度（同曲不重放）
-      fadeTo(a, level, 900);
-      saveSession();
+    // 需要切曲或首次起播
+    const token = bumpOp();
+    dailyJob = { name, token };
+    const launch = () => {
+      if (token !== opSeq) return;
+      if (isHidden()) { hiddenTask = launch; return; }
+      launchDaily(name, resumeAt, token, old, oldName);
     };
-    const fail = (e) => {
-      saveError(e);
-      if (!gestureSeen) { pendingKick = true; return; } // 等首次真实手势再续播
-      peaceA = old || null;
-      if (!peaceA) startSynth();
-    };
-    if (p && p.then) p.then(ok).catch(fail); else ok();
+    if (old && oldName) {
+      // 先淡出并停掉旧曲，确认停了之后再起新曲（切曲期间绝不同时两条在播）
+      if (!old.paused) {
+        fadeTo(old, 0, 700, () => {
+          if (token !== opSeq) return;
+          pauseIt(old);
+          launch();
+        });
+      } else {
+        pauseIt(old);
+        launch();
+      }
+    } else {
+      launch();
+    }
     return true;
   } catch (e) {
     saveError(e);
+    dailyJob = null;
     peaceA = null;
   }
   return startSynth();
@@ -595,47 +732,105 @@ function startDaily(opts = {}) {
 function switchToBattle() {
   if (!wanted) return false;
   if (ending) return true;
+  if (mode === 'battle' && running && battleA && !battleA.paused && track === BATTLE) {
+    fadeTo(battleA, Math.min(1, level * 1.1), 300);   // 重复调用幂等
+    return true;
+  }
   mode = 'battle';
   ensureGraph();
   if (!actx) return startSynth();
-  try {
-    if (!battleA) battleA = mkAudio(BATTLE, true);
+  const token = bumpOp();
+  battleJob = token;
+  if (!battleA) battleA = mkAudio(BATTLE, true);
+  const old = peaceA;
+  const start = () => {
+    if (token !== opSeq || !wanted || ending || mode !== 'battle') return;
+    if (isHidden()) { hiddenTask = start; return; }
+    pauseOthers(battleA);
     silent(battleA);
-    const p = battleA.play();
+    if (battleA.ended) battleA.currentTime = 0;
     const ok = () => {
+      if (battleJob === token) battleJob = null;
+      if (token !== opSeq || !wanted || ending || mode !== 'battle') { pauseIt(battleA); return; }
       pendingKick = false;
       running = true;
       track = BATTLE;
-      fadeTo(peaceA, 0, 700, () => pauseIt(peaceA));
       fadeTo(battleA, Math.min(1, level * 1.1), 700);
     };
     const fail = (e) => {
       saveError(e);
+      if (battleJob === token) battleJob = null;
+      if (token !== opSeq) return;
       if (!gestureSeen) { pendingKick = true; return; }
       startSynth();
     };
-    if (p && p.then) p.then(ok).catch(fail); else ok();
-    return true;
-  } catch (e) {
-    saveError(e);
-    return startSynth();
+    try {
+      const p = battleA.play();
+      if (p && p.then) p.then(ok).catch(fail); else ok();
+    } catch (e) { fail(e); }
+  };
+  if (old && old !== battleA && !old.paused) {
+    // 先淡出停旧日常曲，再起斗法曲
+    fadeTo(old, 0, 700, () => {
+      if (token !== opSeq) return;
+      pauseIt(old);
+      start();
+    });
+  } else {
+    if (old && old !== battleA) pauseIt(old);
+    start();
   }
+  return true;
 }
 
 function switchToPeace() {
   mode = 'peace';
   if (ending || !wanted) return true;
   if (!running && !peaceA && !battleA) return startDaily();
-  fadeTo(battleA, 0, 700, () => pauseIt(battleA));
-  if (peaceA) {
-    if (peaceA.ended) peaceA.currentTime = 0;
-    try {
-      const p = peaceA.play();
-      if (p && p.catch) p.catch(() => {});
-    } catch { /* ignore */ }
-    fadeTo(peaceA, level, 700);
+  const token = bumpOp();
+  const oldBattle = battleA;
+  const resume = () => {
+    if (token !== opSeq || !wanted || ending || mode !== 'peace') return;
+    if (isHidden()) { hiddenTask = resume; return; }
+    if (peaceA && peaceTrack && TRACKS.includes(peaceTrack)) {
+      const a = peaceA;
+      dailyJob = { name: peaceTrack, token };
+      track = peaceTrack;
+      if (a.ended) a.currentTime = 0;
+      pauseOthers(a);
+      const ok = () => {
+        if (dailyJob && dailyJob.token === token) dailyJob = null;
+        if (token !== opSeq || peaceA !== a || !wanted || ending || mode !== 'peace') return;
+        pendingKick = false;
+        running = true;
+        track = peaceTrack;
+        fadeTo(a, level, 700);
+        saveSession();
+      };
+      const fail = (e) => {
+        saveError(e);
+        if (dailyJob && dailyJob.token === token) dailyJob = null;
+        if (token !== opSeq) return;
+        if (!gestureSeen) pendingKick = true;
+      };
+      try {
+        const p = a.play();
+        if (p && p.then) p.then(ok).catch(fail); else ok();
+      } catch (e) { fail(e); }
+    } else {
+      startDaily();
+    }
+  };
+  if (oldBattle && oldBattle !== peaceA && !oldBattle.paused) {
+    // 先淡出停斗法曲，再恢复日常曲
+    fadeTo(oldBattle, 0, 700, () => {
+      if (token !== opSeq) return;
+      pauseIt(oldBattle);
+      resume();
+    });
   } else {
-    return startDaily();
+    if (oldBattle) pauseIt(oldBattle);
+    resume();
   }
   return true;
 }
@@ -643,46 +838,30 @@ function switchToPeace() {
 /* —— 首次真实手势解锁 / 自动播放被拦后续播 —— */
 function retryPending() {
   if (!wanted) return;
+  if (dailyJob && dailyJob.token === opSeq) return;
+  if (battleJob === opSeq || endingJob === opSeq) return;
   if (ending) {
-    if (endingA && endingA.paused) {
-      const p = endingA.play();
-      if (p && p.then) p.then(() => {
-        pendingKick = false;
-        running = true;
-        track = ENDING;
-        fadeTo(endingA, Math.min(1, level + 0.15), 900);
-      }).catch((e) => saveError(e));
-      else { pendingKick = false; running = true; fadeTo(endingA, Math.min(1, level + 0.15), 900); }
-    }
+    if (!endingA || endingA.paused) playEnding();
+    else if (!running) { pendingKick = false; running = true; track = ENDING; }
     return;
   }
   if (mode === 'battle' || scene === 'tribulation') {
-    if (battleA && battleA.paused) {
-      const p = battleA.play();
-      if (p && p.then) p.then(() => {
-        pendingKick = false;
-        running = true;
-        track = BATTLE;
-        fadeTo(peaceA, 0, 700, () => pauseIt(peaceA));
-        fadeTo(battleA, Math.min(1, level * 1.1), 700);
-      }).catch((e) => saveError(e));
-      else { pendingKick = false; running = true; track = BATTLE; fadeTo(battleA, Math.min(1, level * 1.1), 700); }
-    } else if (!running) {
+    if (!battleA || battleA.paused) switchToBattle();
+    else if (!running) {
       pendingKick = false;
-      switchToBattle();
+      running = true;
+      track = BATTLE;
+      fadeTo(battleA, Math.min(1, level * 1.1), 300);
     }
     return;
   }
-  if (peaceA && peaceA.paused) {
-    const a = peaceA;
-    const p = a.play();
-    const ok = () => {
+  if (peaceA) {
+    if (peaceA.paused) { startDaily(); return; }
+    if (!running) {
       pendingKick = false;
       running = true;
-      fadeTo(a, level, 900);
-      saveSession();
-    };
-    if (p && p.then) p.then(ok).catch((e) => { saveError(e); pendingKick = true; }); else ok();
+      fadeTo(peaceA, level, 300);
+    }
     return;
   }
   if (!running) {
@@ -697,11 +876,11 @@ function onGesture() {
     try { actx.resume().catch(() => {}); } catch { /* ignore */ }
   }
   if (!wanted) return;
+  if (isHidden()) return;
   if (pendingKick || !running) {
     retryPending();
     return;
   }
-  if (typeof document !== 'undefined' && document.hidden) return;
   const active = ending ? endingA : (mode === 'battle' ? battleA : peaceA);
   if (active && active.paused) {
     try { const p = active.play(); if (p && p.catch) p.catch(() => {}); } catch { /* ignore */ }
@@ -727,7 +906,14 @@ function bindEvents() {
 export function start(opts = {}) {
   if (typeof window === 'undefined') return false;
   wanted = true;
+  const wasEnding = ending;
   ending = false;
+  if (wasEnding) {
+    bumpOp();
+    endingJob = null;
+    if (endingA) { pauseIt(endingA); fadeTo(endingA, 0, 300); }
+    running = false;
+  }
   if (opts.pick !== undefined) pick = opts.pick;
   const sc = normalizeScene(opts.scene);
   if (sc) scene = sc;
@@ -777,59 +963,95 @@ export function setMode(m) {
 /** 大限/结局：切到旧 ending.mp3（放一遍，不循环） */
 export function playEnding() {
   wanted = true;
+  if (ending && endingJob === opSeq) return true;
+  if (ending && endingA && !endingA.paused && track === ENDING) {
+    fadeTo(endingA, Math.min(1, level + 0.15), 300);
+    return true;
+  }
   ending = true;
   mode = 'battle';
   bindEvents();
   ensureGraph();
   if (!actx) return startSynth();
-  fadeTo(peaceA, 0, 900, () => pauseIt(peaceA));
-  fadeTo(battleA, 0, 900, () => pauseIt(battleA));
-  try {
-    if (!endingA) { endingA = mkAudio(ENDING, false); silent(endingA); }
-    endingA.currentTime = 0;
-    const p = endingA.play();
-    if (p && p.then) {
-      p.then(() => {
-        if (!ending) return;
-        pendingKick = false;
-        running = true;
-        track = ENDING;
-        fadeTo(endingA, Math.min(1, level + 0.15), 900);
-      }).catch((e) => {
-        saveError(e);
-        if (!gestureSeen) { pendingKick = true; return; }
-        startSynth();
-      });
-    } else {
+  const token = bumpOp();
+  endingJob = token;
+  if (!endingA) endingA = mkAudio(ENDING, false);
+  const start = () => {
+    if (token !== opSeq || !wanted || !ending) {
+      if (endingJob === token) endingJob = null;
+      return;
+    }
+    if (isHidden()) { hiddenTask = start; return; }
+    pauseOthers(endingA);
+    const ok = () => {
+      if (endingJob === token) endingJob = null;
+      if (token !== opSeq || !wanted || !ending) { pauseIt(endingA); return; }
       pendingKick = false;
       running = true;
       track = ENDING;
       fadeTo(endingA, Math.min(1, level + 0.15), 900);
-    }
-  } catch (e) {
-    saveError(e);
-    return startSynth();
+    };
+    const fail = (e) => {
+      saveError(e);
+      if (endingJob === token) endingJob = null;
+      if (token !== opSeq) return;
+      if (!gestureSeen) { pendingKick = true; return; }
+      startSynth();
+    };
+    try {
+      endingA.currentTime = 0;
+      silent(endingA);
+      const p = endingA.play();
+      if (p && p.then) p.then(ok).catch(fail); else ok();
+    } catch (e) { fail(e); }
+  };
+  const oldVoices = [peaceA, battleA].filter((a) => a && a !== endingA);
+  const playingOld = oldVoices.filter((a) => !a.paused);
+  if (playingOld.length) {
+    // 先淡出停掉在播的旧曲，再起结束语
+    let left = playingOld.length;
+    playingOld.forEach((a) => {
+      fadeTo(a, 0, 900, () => {
+        if (token !== opSeq) return;
+        pauseIt(a);
+        left -= 1;
+        if (left === 0) start();
+      });
+    });
+  } else {
+    oldVoices.forEach(pauseIt);
+    start();
   }
   return true;
 }
 
-/** 设置里换曲目（随机或指定），正在放就交叉换过去 */
+/** 设置里换曲目（随机或指定），先淡出旧曲再起新曲 */
 export function setPick(p) {
   pick = p;
   if (!wanted || !running || ending || mode !== 'peace' || scene === 'tribulation') return;
+  if (dailyJob && dailyJob.token === opSeq) return;
   const name = pickTrack();
-  if (name === track && peaceA) return;
-  try {
-    const old = peaceA;
-    peaceA = createPeace(name);
-    track = name;
-    silent(peaceA);
-    const pr = peaceA.play();
-    if (pr && pr.catch) pr.catch(() => { /* ignore */ });
-    if (old) fadeTo(old, 0, 700, () => retire(old));
-    fadeTo(peaceA, level, 900);
-    saveSession();
-  } catch (e) { saveError(e); }
+  const curName = peaceTrack || track;
+  if (name === curName && peaceA) return;
+  const old = peaceA;
+  const oldName = curName;
+  const token = bumpOp();
+  dailyJob = { name, token };
+  const launch = () => {
+    if (token !== opSeq) return;
+    if (isHidden()) { hiddenTask = launch; return; }
+    launchDaily(name, 0, token, old, oldName);
+  };
+  if (old && !old.paused) {
+    fadeTo(old, 0, 700, () => {
+      if (token !== opSeq) return;
+      pauseIt(old);
+      launch();
+    });
+  } else {
+    if (old) pauseIt(old);
+    launch();
+  }
 }
 
 /** 音量档位改了：把正在放的那条立刻拉到新音量，不用等换曲 */
@@ -846,17 +1068,28 @@ export function setLevel(l = musicLevel()) {
 }
 
 export function stop() {
+  bumpOp();
+  endingJob = null;
+  battleJob = null;
+  hiddenTask = null;
+  parked = null;
   wanted = false;
   running = false;
   mode = 'peace';
   ending = false;
-  switching = false;
   pendingKick = false;
-  const all = [peaceA, battleA, endingA];
+  const all = [];
+  for (const a of [peaceA, battleA, endingA]) if (a && !all.includes(a)) all.push(a);
+  for (const { el } of pool) if (!all.includes(el)) all.push(el);
   peaceA = null;
   battleA = null;
   endingA = null;
-  all.forEach((a) => { if (a) fadeTo(a, 0, 700, () => retire(a)); });
+  peaceTrack = null;
+  track = null;
+  all.forEach((a) => {
+    if (a.paused) { retire(a); return; }
+    fadeTo(a, 0, 700, () => retire(a));
+  });
   stopSynth();
 }
 
@@ -871,14 +1104,25 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       saveSession();
-      const a = ending ? endingA : (mode === 'battle' ? battleA : peaceA);
-      if (a && !a.paused) { parked = a; pauseIt(a); }
+      const active = ending ? endingA : (mode === 'battle' ? battleA : peaceA);
+      if (active && !active.paused) parked = active;
+      for (const { el } of pool) if (el !== active && !el.paused) pauseIt(el);
+      if (active && !active.paused) pauseIt(active);
+      return;
+    }
+    if (hiddenTask) {
+      const fn = hiddenTask;
+      hiddenTask = null;
+      parked = null;
+      fn();
       return;
     }
     if (!parked) return;
     const a = parked;
     parked = null;
-    if (!wanted || ending) return;
+    if (!wanted) return;
+    const active = ending ? endingA : (mode === 'battle' ? battleA : peaceA);
+    if (a !== active) return;
     try {
       const p = a.play();
       if (p && p.catch) p.catch(() => { /* 等下一次交互 */ });

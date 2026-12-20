@@ -186,7 +186,7 @@
   #yj-transition {
     position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; text-align: center;
     background: radial-gradient(ellipse at 50% 44%, #122130 0%, #070c12 62%, #03060a 100%);
-    opacity: 0; pointer-events: none; transition: opacity .42s ease;
+    opacity: 0; pointer-events: none; transition: opacity .16s cubic-bezier(.2,.7,.3,1);
   }
   #yj-transition.show { opacity: 1; pointer-events: auto; }
   #yj-transition .yj-tr-kicker { font-family: "PingFang SC", sans-serif; font-size: 10px; letter-spacing: .44em; color: rgba(143, 232, 207, .72); }
@@ -338,12 +338,12 @@
   #portal .p-frame { position: absolute; inset: 0; background: #04060a; }
   #portal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #04060a; }
   #portal .p-veil {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    position: absolute; inset: 0; z-index: 3; pointer-events: auto; cursor: pointer;
     background:
       radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(20, 42, 48, .96), rgba(4, 6, 10, .99) 68%),
       #04060a;
     clip-path: circle(0px at var(--px, 50%) var(--py, 50%));
-    transition: clip-path .72s cubic-bezier(.45, .05, .2, 1), opacity .42s ease;
+    transition: clip-path .42s cubic-bezier(.22, .61, .36, 1), opacity .22s ease;
     display: grid; place-items: center;
   }
   #portal .p-veil::before {
@@ -355,7 +355,7 @@
   #portal.open .p-veil {
     clip-path: circle(160vmax at var(--px, 50%) var(--py, 50%));
   }
-  #portal.reveal .p-veil { opacity: 0; }
+  #portal.reveal .p-veil { opacity: 0; pointer-events: none; }
   #portal .p-veil .pv-inner { text-align: center; transition: opacity .3s ease; }
   #portal.reveal .p-veil .pv-inner { opacity: 0; }
   #portal .pv-kicker {
@@ -1208,7 +1208,7 @@
       <div class="pv-kicker" id="pv-kicker">ABYSS</div>
       <div class="pv-title" id="pv-title">心 渊</div>
       <div class="pv-ink"></div>
-      <div class="pv-sub" id="pv-sub">正在推门</div>
+      <div class="pv-sub" id="pv-sub">正在推门 · 点击跳过</div>
     </div>
   </div>
   <div class="p-bar">

@@ -1,0 +1,161 @@
+{
+  "env": {
+    "rendererExpected": "SwiftShader (no hardware GPU)",
+    "note": "headless Chrome SwiftShader; fps 不代表真机"
+  },
+  "cases": {
+    "1920x1080_default": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "q": "default",
+      "wallReadyMs": 41888,
+      "firstFrame": {
+        "readyMs": 1986,
+        "firstFrameMs": 6625,
+        "sinceBootMs": 122768,
+        "dclMs": 196,
+        "marks": {
+          "boot": 188,
+          "assets": 1238,
+          "props": 1686,
+          "atmosphere": 1907,
+          "resize": 1907,
+          "compile": 1986
+        }
+      },
+      "quality": {
+        "tier": 0,
+        "name": "高",
+        "q": "auto",
+        "mobile": false,
+        "auto": true,
+        "pixel": 1,
+        "bloom": 0.2,
+        "shadow": 2048,
+        "rain": 1,
+        "env": 0.55,
+        "grass": 1,
+        "mist": 1,
+        "shafts": 1,
+        "reflect": 1,
+        "petals": 1,
+        "fireflies": 1,
+        "stars": 1,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "walk4s": {
+        "frames": 2,
+        "ms": 16997.3,
+        "fps": 0.12,
+        "worstFrameMs": 17016
+      },
+      "pageErrors": []
+    },
+    "1920x1080_q_low": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "q": "&q=low",
+      "wallReadyMs": 33955,
+      "firstFrame": {
+        "readyMs": 19165,
+        "firstFrameMs": 22010,
+        "sinceBootMs": 49381,
+        "dclMs": 17485,
+        "marks": {
+          "boot": 17475,
+          "assets": 18440,
+          "props": 18897,
+          "atmosphere": 19092,
+          "resize": 19093,
+          "compile": 19165
+        }
+      },
+      "quality": {
+        "tier": 2,
+        "name": "低",
+        "q": "low",
+        "mobile": false,
+        "auto": false,
+        "pixel": 0.78,
+        "bloom": 0.14,
+        "shadow": 512,
+        "rain": 0.5,
+        "env": 0,
+        "grass": 0.22,
+        "mist": 0.4,
+        "shafts": 0.35,
+        "reflect": 0,
+        "petals": 0.38,
+        "fireflies": 0.4,
+        "stars": 0.5,
+        "reflection": false,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "walk4s": {
+        "frames": 2,
+        "ms": 4181.3,
+        "fps": 0.48,
+        "worstFrameMs": 4199.8
+      },
+      "pageErrors": []
+    },
+    "390x844_default": {
+      "viewport": [
+        390,
+        844
+      ],
+      "q": "default",
+      "wallReadyMs": 23154,
+      "firstFrame": {
+        "readyMs": 5664,
+        "firstFrameMs": 8452,
+        "sinceBootMs": 44188,
+        "dclMs": 4054,
+        "marks": {
+          "boot": 4046,
+          "assets": 4971,
+          "props": 5394,
+          "atmosphere": 5595,
+          "resize": 5596,
+          "compile": 5664
+        }
+      },
+      "quality": {
+        "tier": 1,
+        "name": "中",
+        "q": "auto",
+        "mobile": true,
+        "auto": true,
+        "pixel": 1,
+        "bloom": 0.176,
+        "shadow": 1024,
+        "rain": 0.72,
+        "env": 0.35,
+        "grass": 0.52,
+        "mist": 0.72,
+        "shafts": 0.7,
+        "reflect": 0.55,
+        "petals": 0.68,
+        "fireflies": 0.68,
+        "stars": 0.75,
+        "reflection": true,
+        "ema": 0.0167,
+        "changes": 0
+      },
+      "walk4s": {
+        "frames": 3,
+        "ms": 6401.5,
+        "fps": 0.47,
+        "worstFrameMs": 3266.5
+      },
+      "pageErrors": []
+    }
+  }
+}

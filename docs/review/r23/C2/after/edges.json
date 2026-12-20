@@ -1,0 +1,61 @@
+{
+  "checks": {},
+  "scenarios": {
+    "refresh_backhill": {
+      "url": "http://127.0.0.1:58939/backhill.html?from=lingxu2d&q=low",
+      "ready": true,
+      "reloadWallMs": 20022,
+      "saveStableEqual": true,
+      "savePresent": true,
+      "errors": [],
+      "firstFrame": {
+        "readyMs": 4349,
+        "firstFrameMs": 6499,
+        "sinceBootMs": 19859,
+        "dclMs": 2943,
+        "marks": {
+          "boot": 2942,
+          "assets": 3701,
+          "props": 4083,
+          "atmosphere": 4283,
+          "resize": 4283,
+          "compile": 4349
+        }
+      }
+    },
+    "back_key": {
+      "returnedUrl": "http://127.0.0.1:58939/scenes.html?scene=map",
+      "mapSpots": 13,
+      "backWallMs": 29963,
+      "saveStableEqual": true,
+      "savePresent": true,
+      "errors": []
+    },
+    "fallback_backhill_404": {
+      "url": "http://127.0.0.1:58939/scenes.html?scene=map",
+      "toast": "后山秘境在完整版里；这一版先走门后的石室。",
+      "panelOpen": "秘境 · 雨廊之钟楼\n    \n    门后是一整座会变的石室。雾只散开你身边三格，野物在雾里走动，奇遇藏在转角，内殿最深处还有东西在等你。\n    气血 10",
+      "errors": []
+    },
+    "fallback_land_far": {
+      "landResult": {
+        "r": false,
+        "leave": {
+          "leaving": false,
+          "leaveJumped": false,
+          "transitionMs": 420
+        },
+        "feedback": "",
+        "toast": "需飞近后山 · 三界门再落风（当前 676m / 150m）",
+        "canLand": false
+      },
+      "url": "http://127.0.0.1:58939/yunjian.html?debug=1&auto=1&q=low",
+      "errors": []
+    },
+    "fallback_backhill_no_from": {
+      "url": "http://127.0.0.1:58939/index.html?from=backhill#auto",
+      "hasTitle": true
+    }
+  },
+  "note": "断网场景见 offline.json（test_offline.py）"
+}

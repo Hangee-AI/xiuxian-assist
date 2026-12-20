@@ -358,7 +358,7 @@ const main = async () => {
       /* 云游 / 后山 / 新开一世 入口路由（H3：新开一世先过山门全景 panorama.html?first=1） */
       for (const [id, want, hold] of [
         ['menu-yujian', 'yujian', 240],
-        ['menu-shijing', 'shijing', 380],
+        ['menu-shijing', 'backhill', 380],
         ['menu-new', 'panorama', 200],
       ]) {
         await c.goto(`${BASE}/`, 150);
@@ -369,9 +369,9 @@ const main = async () => {
         await c.send('Page.navigate', { url: 'about:blank' });
         await sleep(80);
         const suffixOk = id === 'menu-yujian' ? /\?from=index/.test(href || '')
-          : id === 'menu-shijing' ? /\?from=index/.test(href || '')
+          : id === 'menu-shijing' ? /\?from=lingxu2d/.test(href || '')
           : /\?first=1/.test(href || '');
-        check(`${id} 入口路由正确（${want}${id === 'menu-new' ? '?first=1' : '?from=index'}）`, ok && suffixOk, href);
+        check(`${id} 入口路由正确（${want}${id === 'menu-new' ? '?first=1' : id === 'menu-shijing' ? '?from=lingxu2d' : '?from=index'}）`, ok && suffixOk, href);
         void hold;
       }
     } finally { await c.close(); }

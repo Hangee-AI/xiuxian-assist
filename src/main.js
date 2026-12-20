@@ -1185,7 +1185,8 @@ function boot() {
   document.getElementById('menu-shijing')?.addEventListener('click', () => {
     introEl?.classList.add('gate-open');
     flushSaveFromDisk();
-    transitionTo('./shijing.html?from=index', 'backhill');
+    /* R-23 C2：后山主入口回到 backhill.html 三界门 hub（离开时回舆图）。 */
+    transitionTo('./backhill.html?from=lingxu2d', 'backhill');
   });
   document.getElementById('menu-ledger')?.addEventListener('click', openLedger);
   document.getElementById('menu-share')?.addEventListener('click', openShareCardFromTitle);
