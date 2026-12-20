@@ -4387,7 +4387,8 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       #life-goal.lg-done .lg-title { color: #a8d8a0; }
       body.on-map #life-goal:not(.goal-ev) { top: 84px; }
       #life-goal.goal-ev { top: 8px; }
-      body.opening #life-goal, body.first-run #life-goal { opacity: 0 !important; pointer-events: none !important; }
+      body.opening #life-goal, body.first-run #life-goal,
+      body:has(#panel-root.open .lx-final) #life-goal { opacity: 0 !important; pointer-events: none !important; }
       @media (max-width: 820px) {
         body.on-map #life-goal:not(.goal-ev) { top: auto; bottom: calc(224px + env(safe-area-inset-bottom, 0px)); }
         #life-goal.goal-ev { top: 6px; }
