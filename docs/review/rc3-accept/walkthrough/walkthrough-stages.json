@@ -2,78 +2,80 @@
   "stages": [
     {
       "stage": "title",
-      "t": 3.3
+      "t": 3.4
     },
     {
       "stage": "pano-tap",
-      "t": 5.64
+      "t": 6.01
     },
     {
       "stage": "pano",
-      "t": 10.99
+      "t": 10.95
     },
     {
       "stage": "identity",
-      "t": 13.68
+      "t": 13.7
     },
     {
       "stage": "first-card",
-      "t": 15.88
+      "t": 15.51
     },
     {
       "stage": "scene:map",
-      "t": 17.74
+      "t": 17.44
     },
     {
       "stage": "scene:gate",
-      "t": 18.99
+      "t": 18.86
     },
     {
       "stage": "scene:plaza",
-      "t": 20.15
+      "t": 20.18
     },
     {
       "stage": "scene:library",
-      "t": 21.3
+      "t": 21.58
     },
     {
       "stage": "scene:forest",
-      "t": 22.48
+      "t": 22.96
     },
     {
       "stage": "scene:alchemy",
-      "t": 23.64
+      "t": 24.28
     },
     {
       "stage": "scene:sword",
-      "t": 24.84
+      "t": 25.6
     },
     {
       "stage": "scene:realm",
-      "t": 26.01
+      "t": 26.95
     },
     {
       "stage": "scene:tribulation",
-      "t": 27.2
+      "t": 28.32
     },
     {
       "stage": "scene:fu",
-      "t": 28.36
+      "t": 29.68
     },
     {
       "stage": "scene:zhen",
-      "t": 29.59
+      "t": 31.0
     },
     {
       "stage": "scene:shop",
-      "t": 30.8
+      "t": 32.42
     },
     {
       "stage": "end",
-      "t": 30.8
+      "t": 32.42
     }
   ],
-  "durationSeconds": 30.52,
+  "durationSeconds": 32.0,
   "pageErrors": [],
-  "route": "标题 → 山门全景（界面跳过进场）→ 叩门 → 身份 → 首卡 → 舆图 → 十二场景"
+  "consoleErrors": [],
+  "httpErrors": [],
+  "route": "标题 → 山门全景 → 叩门 → 首卡 → 舆图 → 十二场景"
 }

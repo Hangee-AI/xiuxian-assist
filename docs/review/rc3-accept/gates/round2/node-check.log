@@ -1,0 +1,7 @@
+=== node --check src/**/*.js ===
+src js: total=238 fail=0
+
+=== node --check scripts/release-check.mjs scripts/pack.mjs scripts/test-w7-j00.mjs ===
+OK scripts/release-check.mjs
+OK scripts/pack.mjs
+OK scripts/test-w7-j00.mjs

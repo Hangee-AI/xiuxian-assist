@@ -214,6 +214,17 @@ try {
     return file;
   };
   const resetBucket = () => { bucket = { failed: [], failedDocs: [], console: [], uncaught: [] }; };
+  /* R-21 H3：新开一世先到山门全景（?first=1），叩门后才进 scenes 首局页。 */
+  const enterFromPano = async () => {
+    const pano = await waitFor(
+      "document.readyState === 'complete' && location.pathname.includes('panorama') && !!window.__pano && !location.href.startsWith('chrome-error://')",
+      25000,
+    );
+    if (!pano) return false;
+    await waitFor("!!window.__pano && window.__pano.spots.some((s) => s.id === 'gate')", 8000);
+    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
+    return true;
+  };
   const clickStart = async () => {
     const clicked = await evalJs(`(() => {
       const btn = document.getElementById('menu-new');
@@ -261,15 +272,16 @@ try {
     titleLoaded && swReady && controlled,
     `title=${titleLoaded} ready=${swReady} controller=${controlled}`);
   const click1 = await clickStart();
+  const pano1 = await enterFromPano();
   const nav1 = await waitFor(
     "document.readyState === 'complete' && !!window.__scene && location.pathname.includes('scenes') && !location.href.startsWith('chrome-error://')",
     25000,
   );
   await sleep(600);
   const st1 = await sceneState();
-  check('首访等 SW ready 3 秒后点「启航」进入场景页',
-    nav1 && st1.sceneReady && !st1.errPage && bucket.failedDocs.length === 0,
-    `click=${click1} href=${st1.href || '?'} sceneReady=${st1.sceneReady} firstRunOn=${st1.firstRunOn} failedDocs=${bucket.failedDocs.map((f) => `${f.url} ${f.error}`).join(' | ') || '0'}`);
+  check('首访等 SW ready 3 秒后点「启航」经山门全景进入场景页',
+    nav1 && pano1 && st1.sceneReady && !st1.errPage && bucket.failedDocs.length === 0,
+    `click=${click1} pano=${pano1} href=${st1.href || '?'} sceneReady=${st1.sceneReady} firstRunOn=${st1.firstRunOn} failedDocs=${bucket.failedDocs.map((f) => `${f.url} ${f.error}`).join(' | ') || '0'}`);
   await snap(`01-first-visit-3s-click-${VIEWPORT}.png`);
 
   /* 2. 刷新标题页后再点「启航」 */
@@ -279,15 +291,16 @@ try {
   const controlled2 = await waitFor("!!navigator.serviceWorker.controller", 8000);
   await sleep(500);
   const click2 = await clickStart();
+  const pano2 = await enterFromPano();
   const nav2 = await waitFor(
     "document.readyState === 'complete' && !!window.__scene && location.pathname.includes('scenes') && !location.href.startsWith('chrome-error://')",
     25000,
   );
   await sleep(600);
   const st2 = await sceneState();
-  check('刷新标题页后点「启航」进入场景页',
-    title2 && controlled2 && nav2 && st2.sceneReady && !st2.errPage && bucket.failedDocs.length === 0,
-    `title=${title2} controller=${controlled2} click=${click2} href=${st2.href || '?'} sceneReady=${st2.sceneReady} failedDocs=${bucket.failedDocs.map((f) => `${f.url} ${f.error}`).join(' | ') || '0'}`);
+  check('刷新标题页后点「启航」经山门全景进入场景页',
+    title2 && controlled2 && pano2 && nav2 && st2.sceneReady && !st2.errPage && bucket.failedDocs.length === 0,
+    `title=${title2} controller=${controlled2} click=${click2} pano=${pano2} href=${st2.href || '?'} sceneReady=${st2.sceneReady} failedDocs=${bucket.failedDocs.map((f) => `${f.url} ${f.error}`).join(' | ') || '0'}`);
   await snap(`02-refresh-click-${VIEWPORT}.png`);
 
   /* 缓存诊断：核心页缓存不应是 redirected 响应 */

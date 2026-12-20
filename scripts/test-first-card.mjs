@@ -221,19 +221,21 @@ try {
       steps.push({ t: Math.round(playerSec * 10) / 10, sec: Math.round(sec * 10) / 10, kind, label, ...extra });
     };
 
-    await send('Page.navigate', { url: `${BASE}/` });
+    /* R-21 H3：新开一世默认先过山门全景（intro-a/b + 旁白 + 叩门），再进 scenes 首局身份层。
+       本用例只验首卡节奏，用标题页支持的 ?nointro=1 跳过入场视频，再从山门叩门进入。 */
+    await send('Page.navigate', { url: `${BASE}/?nointro=1` });
     const titleOk = await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-new')", 20000);
     if (!titleOk) throw new Error(`${vp.id}: 标题页未加载`);
     addTime(5, 'title', '标题页阅读与点启航');
     await snap(`${vp.id}-01-title.png`);
 
     await click('#menu-new');
-    // W7-A1 序章在首局身份层之前播放；本用例只验 W7-A2 首卡节奏，先点「跳过序章」。
-    if (await waitFor("!!document.getElementById('lx-pg-skip')", 4000)) {
-      await click('#lx-pg-skip');
-    }
-    await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 12000);
-    addTime(1.2, 'transition', '标题→首局身份层');
+    const panoOk = await waitFor("location.pathname.includes('panorama.html') && !!window.__pano", 12000);
+    if (!panoOk) throw new Error(`${vp.id}: 未进入山门全景`);
+    await waitFor("!!window.__pano && window.__pano.spots.some((s) => s.id === 'gate')", 8000);
+    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
+    await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 16000);
+    addTime(1.2, 'transition', '标题→山门全景→首局身份层');
     const identityText = await visibleText('#first-run');
     const identityChars = nchars(identityText);
     addTime(identityChars / CPS + 2, 'identity_read', '首局身份层阅读', { chars: identityChars });

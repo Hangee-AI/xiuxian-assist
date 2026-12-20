@@ -34,6 +34,16 @@ KEEP_JPG = {
     "assets/scenes/resp/keyart-v3-a-1600.jpg",
 }
 
+# R-21 H5 收敛：这 4 张旧图仍是 SCENES[*].img / 尾景 / 面板头图的 primary 路径；
+# slim-dist 转 WebP 后若删掉原 JPG，dist 首次进场景会先 404 再走 oldImg 兜底。
+# 保留原 JPG（同时产出 WebP 供 oldImg 兜底），把主图 404 清到 0。
+KEEP_ORIG_SCENE_JPG = {
+    "gate-v2.jpg",
+    "plaza.jpg",
+    "sect-map-hi.jpg",
+    "tribulation.jpg",
+}
+
 # 3DGS 调参/画质对比页：非默认可玩入口，可按需用 npm run build:viewer 再产出
 DEBUG_3DGS = [
     "walk.js", "walk.html",
@@ -179,7 +189,7 @@ def main():
 
     # 4) JPG / PNG → WebP（同分辨率，从 public 源文件重编码，保证重复构建幂等）
     def convert_group(gid, dist_rel_dir, src_rel_dir, patterns, ext_in, ext_out,
-                      quality, lossless, skip_names, note):
+                      quality, lossless, skip_names, note, keep_orig=()):
         ddir = dist / dist_rel_dir
         sdir = pub / src_rel_dir
         files = 0
@@ -200,13 +210,13 @@ def main():
                 after += size
                 files += 1
                 old = dist / dist_rel_dir / rel
-                if old != dst and old.exists():
+                if old != dst and old.exists() and src.name not in keep_orig:
                     old.unlink()
         add_group(gid, "webp", before, after, files, note)
 
     q = args.quality
     convert_group("scenes_root_webp", "assets/scenes", "assets/scenes", ["*.jpg"], ".jpg", ".webp",
-                  q, False, {"keyart-v3-a.jpg"}, "场景 1920 原图 → WebP")
+                  q, False, {"keyart-v3-a.jpg"}, "场景 1920 原图 → WebP", keep_orig=KEEP_ORIG_SCENE_JPG)
     convert_group("scenes_resp_webp", "assets/scenes/resp", "assets/scenes/resp", ["*.jpg"], ".jpg", ".webp",
                   q, False, {"keyart-v3-a-960.jpg", "keyart-v3-a-1600.jpg"}, "场景响应式派生 → WebP")
     convert_group("endings_webp", "assets/endings", "assets/endings", ["*.jpg"], ".jpg", ".webp",

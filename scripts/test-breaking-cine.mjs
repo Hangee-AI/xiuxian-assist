@@ -57,8 +57,21 @@ for (let i = 0; i < 4; i++) {
   ok(`Ⅰ-7 ${NAMES[i]} 有音效编排（intro/omen/impact/seal）`,
     ['intro', 'omen', 'impact', 'failImpact', 'seal'].every((k) => typeof s.sfx[k] === 'string' && s.sfx[k].length > 0),
     JSON.stringify(s.sfx));
-  ok(`Ⅰ-8 ${NAMES[i]} 背景复用既有场景素材`, /^\.\/assets\/scenes\/.+\.jpg$/.test(s.bg) && /^\.\/assets\/scenes\/.+\.jpg$/.test(s.omenBg),
+  /* R-21 H5 收敛：用户裁决 H-03 v3 可作事件 CG / 画廊 / 商店图，仅「场景背景」禁用；
+     破境演出属事件 CG 用途，引用 v3 是允许行为。 */
+  const LOCAL_ART = /^\.\/assets\/(?:scenes|pano)\/.+\.(?:jpe?g|png|webp)$/i;
+  ok(`Ⅰ-8 ${NAMES[i]} 破境背景引用本地既有素材（事件 CG，允许 v3）`,
+    LOCAL_ART.test(s.bg) && LOCAL_ART.test(s.omenBg),
     `${s.bg} + ${s.omenBg}`);
+}
+{
+  /* 场景背景仍不得使用 v3：只查 src/scenes.js 的 img 声明（画廊 V3_GALLERY 不在此列，属允许用途）。 */
+  const scenesSrc = fs.readFileSync(path.join(ROOT, 'src/scenes.js'), 'utf8');
+  const sceneImgs = [...scenesSrc.matchAll(/\bimg:\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  const v3SceneImgs = sceneImgs.filter((v) => /-v3\.(?:webp|jpe?g|png)(?:[?#]|$)/i.test(v));
+  ok('Ⅰ-9 场景背景（src/scenes.js img）不使用被禁的 v3 场景图',
+    sceneImgs.length >= 12 && v3SceneImgs.length === 0,
+    v3SceneImgs.length ? `违规：${v3SceneImgs.join(', ')}` : `${sceneImgs.length} 处 img 均为旧图/非场景图`);
 }
 
 section('Ⅱ. 时长与遮挡上限');

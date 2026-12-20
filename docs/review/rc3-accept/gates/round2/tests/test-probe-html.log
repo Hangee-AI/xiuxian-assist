@@ -1,0 +1,9 @@
+PASS  dungeon.html 60B 切块 → 识别已发布  got=true want=true
+      fixture: bytes=1472953 titleAt=202 firstChunkHasTitle=false
+PASS  无目标标题（60B 切块）→ 判未发布  got=false want=false
+PASS  404 → 判未发布  got=false want=false
+PASS  网络失败 → 按已发布  got=true want=true
+PASS  超过 64KB 无 </head> → 按已发布  got=true want=true
+PASS  流卡住超时 → 按已发布  got=true want=true
+
+6 PASS / 0 FAIL

@@ -1,0 +1,200 @@
+{
+  "route": "标题 → 山门全景 → 叩门 → 身份 → 首卡 → 舆图 → 十二场景（进场段用界面「跳过 ›」，完整进场见 H3 录屏）",
+  "1920x1080": {
+    "viewport": "1920x1080",
+    "stages": [
+      {
+        "stage": "title",
+        "t": 3.4
+      },
+      {
+        "stage": "pano-tap",
+        "t": 6.01
+      },
+      {
+        "stage": "pano",
+        "t": 10.95
+      },
+      {
+        "stage": "identity",
+        "t": 13.7
+      },
+      {
+        "stage": "first-card",
+        "t": 15.51
+      },
+      {
+        "stage": "scene:map",
+        "t": 17.44
+      },
+      {
+        "stage": "scene:gate",
+        "t": 18.86
+      },
+      {
+        "stage": "scene:plaza",
+        "t": 20.18
+      },
+      {
+        "stage": "scene:library",
+        "t": 21.58
+      },
+      {
+        "stage": "scene:forest",
+        "t": 22.96
+      },
+      {
+        "stage": "scene:alchemy",
+        "t": 24.28
+      },
+      {
+        "stage": "scene:sword",
+        "t": 25.6
+      },
+      {
+        "stage": "scene:realm",
+        "t": 26.95
+      },
+      {
+        "stage": "scene:tribulation",
+        "t": 28.32
+      },
+      {
+        "stage": "scene:fu",
+        "t": 29.68
+      },
+      {
+        "stage": "scene:zhen",
+        "t": 31.0
+      },
+      {
+        "stage": "scene:shop",
+        "t": 32.42
+      },
+      {
+        "stage": "end",
+        "t": 32.42
+      }
+    ],
+    "firstCardUI": {
+      "toastClass": "",
+      "toastVisible": false,
+      "cardTop": 243,
+      "toastRect": {
+        "top": 224,
+        "bottom": 267
+      },
+      "overlap": false
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "requestFailed": [
+      {
+        "url": "http://127.0.0.1:5199/assets/voice/intro-amb.mp3",
+        "failure": "net::ERR_ABORTED"
+      }
+    ],
+    "video": {
+      "path": "walkthrough/walkthrough-rc3-1920x1080.mp4",
+      "durationSeconds": 32.0
+    }
+  },
+  "390x844": {
+    "viewport": "390x844",
+    "stages": [
+      {
+        "stage": "title",
+        "t": 3.38
+      },
+      {
+        "stage": "pano-tap",
+        "t": 5.53
+      },
+      {
+        "stage": "pano",
+        "t": 7.57
+      },
+      {
+        "stage": "identity",
+        "t": 9.93
+      },
+      {
+        "stage": "first-card",
+        "t": 11.71
+      },
+      {
+        "stage": "scene:map",
+        "t": 13.58
+      },
+      {
+        "stage": "scene:gate",
+        "t": 14.86
+      },
+      {
+        "stage": "scene:plaza",
+        "t": 16.16
+      },
+      {
+        "stage": "scene:library",
+        "t": 17.46
+      },
+      {
+        "stage": "scene:forest",
+        "t": 18.74
+      },
+      {
+        "stage": "scene:alchemy",
+        "t": 20.01
+      },
+      {
+        "stage": "scene:sword",
+        "t": 21.3
+      },
+      {
+        "stage": "scene:realm",
+        "t": 22.6
+      },
+      {
+        "stage": "scene:tribulation",
+        "t": 23.87
+      },
+      {
+        "stage": "scene:fu",
+        "t": 25.17
+      },
+      {
+        "stage": "scene:zhen",
+        "t": 26.46
+      },
+      {
+        "stage": "scene:shop",
+        "t": 27.73
+      },
+      {
+        "stage": "end",
+        "t": 27.73
+      }
+    ],
+    "firstCardUI": {
+      "toastClass": "",
+      "toastVisible": false,
+      "cardTop": 79,
+      "toastRect": {
+        "top": 177,
+        "bottom": 267
+      },
+      "overlap": false
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "requestFailed": [
+      {
+        "url": "http://127.0.0.1:5199/assets/voice/intro-amb.mp3",
+        "failure": "net::ERR_ABORTED"
+      }
+    ],
+    "video": null
+  }
+}

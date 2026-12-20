@@ -2,12 +2,15 @@
 
 > 日期：2026-12-20 · 分支：`deliver/R21-H4only` · 基线：`origin/main` @ `0484be026326c7b404e10212865b026d8585c7db`（先 `git fetch` 核对；`d5fd84d` 之后为 R22 文档两提交）
 > 未 force；未推 `main` / `lingxu/integration`；**未改版本号**（`package.json` 仍 `1.0.0-rc.2`，由 lead 改）。
+>
+> **2026-12-20 收尾轮**：§5 的 6 个红灯已在本轮补带 H5 收敛修复后清零，最终数字与最终 tip 见文末 **§8**。
 
 ## 0. 结论
 
 - 已按 H1 → H2 → H3 → H4 顺序剥离到最新 main，保留 H1–H4 代码/证据/报告；J1–J4、petal3d / petal.html / yujian* 改动、H5 收敛轮均未带。
 - `test-w7-j00` 已修绿（仅调整 `yujian.html` 顶部两行注释顺序，未改用例、未降断言）：修前 `PASS 63 · FAIL 1`，修后 `PASS 64 · FAIL 0`。
-- 门禁：`node --check` 全绿（src 238 个 JS，0 FAIL）；`validate-content` ERROR 0 / WARN 2（exit 0）；`release-check` 66 PASS / 0 FAIL；`build:all` exit 0；30 个 `test-*` 中 24 通过、6 失败（失败均由 H5 收敛轮的「旧用例口径」未带或基线既有口径导致，详见 §5.5，未改测试用例）。
+- 门禁（首轮，详见 §5）：`node --check` 全绿（src 238 个 JS，0 FAIL）；`validate-content` ERROR 0 / WARN 2（exit 0）；`release-check` 66 PASS / 0 FAIL；`build:all` exit 0；首轮 30 个 `test-*` 中 24 通过、6 失败（§5.5）。
+- **2026-12-20 收尾轮**已补带 H5 的 6 个测试口径与 3 处显示修复（§8）：30/30 `test-*` 全绿、1920/390 走查 consoleErrors 与 404 均为 0、`release:check` 仍 66/0。
 - 验收材料已落在 `docs/review/rc3-accept/`（H2 双视口、H1 十二场景新旧对照、H3 1920 进场录屏带旁白+amb、H4 八首 BGM 对照 + 试听清单 + 24 条音效试听、test-w7-j00 前后记录、30.52s 全流程走查录屏）。
 
 ## 1. 基线与分支
@@ -640,4 +643,90 @@ DONE
 4. **授权**：旧 8 首 BGM 与两条 intro 旁白仍标红「待用户确认授权」；`L-02-rights-ledger.json` 仍是旧口径（`release-check` 的 BGM 授权项因 5 首 W7 `.ogg` 台账条目仍在而通过），需 lead 统一更新。
 5. **H4 录屏采集说明**：H4 原卡四段 16s 录屏沿用 `docs/review/r21/H4/recordings/`（无头环境无音轨，音轨为同曲旧 mp3 mux）；本轮 H3 录屏已用页面内 MediaRecorder 真实捕获旁白+amb；走查录屏为无声画面（30.52s）。
 6. **未做**：未改版本号；未推 `main` / `lingxu/integration`；未 force；未跑 `publish.sh` 做线上发布/部署；dist 不入库；未修改 `src/data_ledger*.js`。
+
+## 8. 收尾补丁（2026-12-20 第二轮）：红灯清零
+
+### 8.1 补带了哪几处、为什么
+
+| 项 | 来源（`deliver/R21-H5` `00ead95`） | 补带内容 | 为什么非带不可 / 不带会坏在哪 |
+|---|---|---|---|
+| 6 个测试口径 | `scripts/test-breaking-cine.mjs`、`test-fate-flip.mjs`、`test-first-card.mjs`、`test-sw-nav.mjs`、`test-title-page.mjs`、`test-w7-b5.mjs` | 取 **`00ead95` 版本**（不是 H5 tip）：H3 新开场链路（先山门全景再叩门/首局）、H2 定稿 A 主按钮字色、破境事件 CG 允许 v3 口径、无头防节流与事件原子采样。**已核对 6 个文件均无 `petal3d` / `raw=1` / `风回原` 等 J2 入口改动**（H5 tip 中 `6a9fb8a` 混入的 J2/petal3d 入口改动未取） | 不带则 6 个 `test-*` 红灯（修前 24/30 通过）；它们是 H2/H3 合法行为变化后的正当代口径，不是放宽断言 |
+| 旧图 JPG 404 | `scripts/slim-dist.py` | `KEEP_ORIG_SCENE_JPG = {gate-v2.jpg, plaza.jpg, sect-map-hi.jpg, tribulation.jpg}`，`slim-dist` 转 WebP 后保留这 4 张原 JPG（同时仍产出 WebP 供 `oldImg` 兜底） | 不带则 4 个场景主图 `img` 先 404 再回落 WebP（修前 H1 审计 4 个 HTTP 404、H3 录屏 1 条 console 404）；画面虽能兜底，但网络面板 404 与首进闪烁属于明显缺陷 |
+| 390 首卡 toast 压住卡头 | `src/scenes.js`（`showEventCard` + `_openFirstRun`） | 首局首卡出现/进首局时 `clearTimeout(toast._t); toastEl.classList.remove('show')` | 不带则 390×844 首卡卡头被遗留场景引子 toast 压住（H5 收敛证据 `first-card-390-before/after.png`）；修后实测两视口 `toastVisible=false`、`overlap=false` |
+| 结算页残留本世目标 HUD | `scenes.html`（`body:has(#panel-root.open .lx-final) #life-goal`）+ `src/scenes.js`（`updateLifeGoalBar` 的 `finalOpen` 排除，`showDeparture` / `showDeath` 后刷新） | 结算/大限 `.lx-final` 时隐藏并刷新本世目标条 | 不带则大限/结算页「本世目标」条仍压在结算内容上方（H5 证据 `ending-1920-before/after.png`）；修后浏览器探针实测 `hasFinal=true`、`#life-goal` `hidden=true`、`display=none`、`opacity=0` |
+
+**明确未带**：`bb39dca` 的 petal3d 发布链与断言（`grep -n 'petal3d' scripts/release-check.mjs scripts/pack.mjs scripts/publish.sh sw.js` 仍 0 命中）、J1–J4 入口改动、H5 tip `6a9fb8a` 在 3 个测试文件里混入的 J2/petal3d 入口；版本号仍 `1.0.0-rc.2`。
+
+### 8.2 修前 / 修后数字
+
+| 项 | 修前（§5） | 修后（本轮） |
+|---|---|---|
+| 30 个 `test-*` | 24 通过 / 6 失败 | **30 / 30 全绿**（全部 rc=0；`test-w7-j00` 仍 PASS 64 / FAIL 0） |
+| `release:check` | 66 PASS / 0 FAIL | **66 PASS / 0 FAIL**（未改断言；仍无 petal3d 断言） |
+| `build:all` | exit 0 | **exit 0**（4 张旧图 JPG 保留在 dist） |
+| `node --check` | 238 src JS 0 FAIL | **238 src JS 0 FAIL** + 3 scripts OK |
+| `validate-content` | ERROR 0 / WARN 2 | **ERROR 0 / WARN 2**（exit 0） |
+| H1 十二场景审计 | `httpErrors` 4（map/gate/plaza/tribulation 各 1 次 404）；实际加载 `.webp` 兜底 | **12/12 主路径直接命中旧图 `.jpg`（`gate-v2.jpg`/`sect-map-hi.jpg`/`plaza.jpg`/`tribulation.jpg` + 其余 8 张旧图），`httpErrors=0`、`pageErrors=0`** |
+| H3 1920 进场录屏 | 43.28s；`pageErrors` 1（console 404）；音频 mean −36.9 / max −15.2 dB | **41.48s；`pageErrors=[]`、`requestFailed=[]`；音频 mean −36.7 / max −15.4 dB**（旁白 + amb 实测） |
+| 新走查录屏 1920 | 上一版 30.52s | **32.0s**（标题→山门全景→叩门→身份→首卡→舆图→12 场景；`consoleErrors=0`、`pageErrors=0`、`httpErrors=0`） |
+| 390×844 走查 | 上一版未做 console/404 审计 | **`consoleErrors=0`、`pageErrors=0`、`httpErrors=0`**；首卡 `toastVisible=false` / `overlap=false`；全程走完 12 场景 |
+| 首卡 toast（390/1920） | 390 卡头可能被 toast 压住 | 两视口实测 `toastVisible=false`、`overlap=false` |
+| 结算页目标条 | 结算页 `.lx-final` 时仍可能显示 | 浏览器探针：`.lx-final` 打开后 `#life-goal` `hidden=true`、`display=none`、`opacity=0` |
+
+补充说明：走查中 `requestFailed` 仅有切换页面时正在播放的 `bgm-*.mp3` / `intro-amb.mp3` 被浏览器 `net::ERR_ABORTED`（整页跳转主动中止媒体请求），**404 / HTTP≥400 为 0、consoleErrors 为 0**；H4 `test_bgm.py` 工具本身因测试页无 favicon 会打 1–2 条 favicon 404 console，但 `pages-browser.json`（构建产物页）`console_errors_sample=[]`、`bad_audio_requests=[]`。
+
+本轮收尾门禁完整日志：`docs/review/rc3-accept/gates/round2/`（含 `tests/` 30 个全量日志、`shots_h1_h2.log`、`h3-record.log`、`walkthrough.log`）。收官 `test-summary`：
+
+```text
+test-a22f rc=0
+test-actions rc=0
+test-alchemy-feel rc=0
+test-alchemy rc=0
+test-annual-cards rc=0
+test-breaking-cine rc=0
+test-breaking rc=0
+test-codex rc=0
+test-duel rc=0
+test-economy rc=0
+test-endings rc=0
+test-entry-guides rc=0
+test-fate-flip rc=0
+test-fates rc=0
+test-first-card rc=0
+test-first-hour rc=0
+test-goals rc=0
+test-heartdemon rc=0
+test-ledger rc=0
+test-probe-html rc=0
+test-risk rc=0
+test-save rc=0
+test-shijing rc=0
+test-sw-nav rc=0
+test-title-page rc=0
+test-w7-b5 rc=0
+test-w7-j00 rc=0
+test-way-fallback rc=0
+test-yujian-duel rc=0
+test-yujian rc=0
+DONE
+```
+
+`node --check`：
+
+```text
+=== node --check src/**/*.js ===
+src js: total=238 fail=0
+
+=== node --check scripts/release-check.mjs scripts/pack.mjs scripts/test-w7-j00.mjs ===
+OK scripts/release-check.mjs
+OK scripts/pack.mjs
+OK scripts/test-w7-j00.mjs
+```
+
+### 8.3 本轮提交与最终 tip
+
+- 补带显示修复：`7922dd2`（`scenes.html`、`scripts/slim-dist.py`、`src/scenes.js`）
+- 补带 6 个测试口径：`811f7b9`（仅 H3/H2 相关口径，不含 J2/petal3d）
+- 验收材料与报告更新：本轮最终 docs 提交（其父提交为 `811f7b9`）
+- **最终 tip**：`deliver/R21-H4only` 远端分支 tip（本次推送后的最终提交，交付回复同步给出；以 `git rev-parse origin/deliver/R21-H4only` 为准）
 
