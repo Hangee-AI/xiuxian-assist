@@ -138,15 +138,15 @@ else {
   }
   for (const line of t.split(/\r?\n/)) {
     if (line.includes('作废')) continue;
-    for (const badTok of ['637', '588', '261,185', '21,876', '113 张', '纯读 49', '含决策 64']) {
+    for (const badTok of ['637', '588', '261,185', '21,876', '113 张', '纯读 49', '含决策 64', '687', '324,488', '118 卡', '纯读 65', '含决策 81', '0.13%']) {
       if (line.includes(badTok)) fail(`P-27 stale number "${badTok}": ${line.trim().slice(0, 100)}`);
     }
   }
-  const required = ['687', '265', '44（栏 27 / NPCS 11）', '42', '46', '54', '244', '190', '324,488', '118 卡', '纯读 65', '含决策 81', '实读 71 / 87', '0.13%'];
+  const required = ['755', '265', '44（栏 27 / NPCS 11）', '68', '72', '54', '244', '190', '385,679', '129 卡', '纯读 77', '含决策 95', '实读 80 / 98', '0.04%'];
   for (const r of required) {
-    if (!t.includes(r)) fail(`P-27 missing R-18-06 token: ${r}`);
+    if (!t.includes(r)) fail(`P-27 missing R-19-01 token: ${r}`);
   }
-  pass('P-27 R-18-06 + no stale v0.3.0 links');
+  pass('P-27 R-19-01 + no stale v0.3.0 links');
 }
 
 // 4) capsule spec + brief
