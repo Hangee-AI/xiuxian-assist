@@ -136,4 +136,6 @@ $ unzip -Z1 ... | wc -l
 ## 8. 推送回执
 
 - 交付分支：`deliver/R23-E1`（基于 `origin/deliver/W8-INT2 @ fb2852fbedc8c7a0f6f6525c2be71b679984fa83`）
-- 远端核对：待推送后回填
+- 功能提交：`c528449651968a5eca7bb14a5342629372869c0f`（`feat(R23-E1): rc.3 候选树试玩包 + 主持脚本/问卷/记录表/隐私/汇总 + 离线自测`）
+- 远端核对：`git ls-remote origin refs/heads/deliver/R23-E1` → `c528449651968a5eca7bb14a5342629372869c0f`（一致；push 输出 `[new branch] deliver/R23-E1 -> deliver/R23-E1`）
+- 未 push `main` / `lingxu/integration`；未 force；凭据只经临时 `GIT_ASKPASS`（进程环境变量），脚本用后删除，未写入 remote URL / 报告 / 日志。
