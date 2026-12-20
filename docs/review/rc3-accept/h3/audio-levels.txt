@@ -1,4 +1,4 @@
-H3 1920x1080 flow 录屏音频核对
+H3 1920x1080 flow 录屏音频核对（收尾轮重录）
 {
     "programs": [
 
@@ -21,11 +21,11 @@ H3 1920x1080 flow 录屏音频核对
         }
     ],
     "format": {
-        "duration": "43.280000"
+        "duration": "41.480000"
     }
 }
 
-[Parsed_volumedetect_0 @ 0x7f4f48002400] mean_volume: -36.9 dB
-[Parsed_volumedetect_0 @ 0x7f4f48002400] max_volume: -15.2 dB
+[Parsed_volumedetect_0 @ 0x7f9980002400] mean_volume: -36.7 dB
+[Parsed_volumedetect_0 @ 0x7f9980002400] max_volume: -15.4 dB
 
 采集方式：Playwright 录屏（H.264）+ 页面内 MediaRecorder 对 intro-a-full/intro-b-full 旁白与 intro-amb 环境音的真实混音捕获（AAC 48k 立体声 mux）。

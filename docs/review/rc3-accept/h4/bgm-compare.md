@@ -22,10 +22,10 @@
 
 | 段落 | 实际曲目 | rms | peak | 活跃音轨 | 结果 |
 |---|---|---:|---:|---:|---|
-| 主菜单 title | `bgm-2.mp3` | 0.0401 | 0.0917 | 1 | PASS |
-| 场景 main | `bgm-2.mp3` | 0.0459 | 0.1146 | 1 | PASS |
-| 战斗/渡劫 tribulation | `battle.mp3` | 0.0438 | 0.1456 | 1 | PASS |
-| 结局 ending | `ending.mp3` | 0.0458 | 0.1349 | 1 | PASS |
+| 主菜单 title | `bgm-1.mp3` | 0.0116 | 0.0307 | 1 | PASS |
+| 场景 main | `bgm-1.mp3` | 0.0432 | 0.1213 | 1 | PASS |
+| 战斗/渡劫 tribulation | `battle.mp3` | 0.044 | 0.1437 | 1 | PASS |
+| 结局 ending | `ending.mp3` | 0.0437 | 0.1254 | 1 | PASS |
 
 - 四段均 `playing=true`、`rms>0`、`peak<1.0`、活跃音轨 ≤1（无叠音）、无 page error。
 - 构建产物页面实测（`pages-browser.json`）：标题页与主游戏均起播旧 `bgm-*.mp3`；未请求任何 `.ogg` / `sfx-*` / `theme-title`（`bad_audio_requests=[]`，`page_errors=[]`）。

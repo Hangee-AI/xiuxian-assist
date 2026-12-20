@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "title": {
+    "playing": true,
+    "track": "bgm-3",
+    "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-3.mp3",
+    "rms": 0.0297,
+    "peak": 0.0606,
+    "contextState": "running",
+    "level": 0.595,
+    "voices": [
+      {
+        "name": "bgm-3",
+        "ended": false,
+        "paused": false,
+        "at": 2.7,
+        "gain": 0.595
+      }
+    ]
+  },
+  "scenes": {
+    "playing": true,
+    "track": "bgm-3",
+    "url": "http://127.0.0.1:8127/assets/voice/bgm/bgm-3.mp3",
+    "rms": 0.0263,
+    "peak": 0.071,
+    "contextState": "running",
+    "level": 0.595,
+    "voices": [
+      {
+        "name": "bgm-3",
+        "ended": false,
+        "paused": false,
+        "at": 4.1,
+        "gain": 0.595
+      }
+    ]
+  },
+  "sfx_after": {
+    "peakAmp": 0.14,
+    "filePlays": 0,
+    "fallbackPlays": 0,
+    "files": {
+      "loaded": 1,
+      "loading": 0,
+      "failed": []
+    },
+    "last": [
+      {
+        "kind": "click",
+        "group": "click",
+        "at": 3398
+      },
+      {
+        "kind": "card_in",
+        "group": "flip",
+        "at": 3400
+      },
+      {
+        "kind": "break_ok",
+        "group": "settle",
+        "at": 3401
+      },
+      {
+        "kind": "ascend",
+        "group": "settle",
+        "at": 3402
+      },
+      {
+        "kind": "duel_hit",
+        "group": null,
+        "at": 3402
+      },
+      {
+        "kind": "hurt",
+        "group": null,
+        "at": 3403
+      },
+      {
+        "kind": "page",
+        "group": "flip",
+        "at": 3403
+      },
+      {
+        "kind": "bad",
+        "group": "settle",
+        "at": 3404
+      },
+      {
+        "kind": "alchemy_done",
+        "group": "settle",
+        "at": 3405
+      },
+      {
+        "kind": "trib_thunder",
+        "group": "settle",
+        "at": 3405
+      }
+    ]
+  },
+  "bad_audio_requests": [],
+  "page_errors": [],
+  "console_errors_sample": []
+}

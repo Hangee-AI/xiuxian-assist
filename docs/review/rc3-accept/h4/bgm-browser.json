@@ -14,28 +14,28 @@
         "mode": "peace",
         "ending": false,
         "scene": "title",
-        "track": "bgm-2",
-        "targetTrack": "bgm-1",
+        "track": "bgm-1",
+        "targetTrack": "bgm-3",
         "pick": "random",
-        "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+        "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-1.mp3",
         "loaded": true,
-        "duration": 184.294,
+        "duration": 121.025,
         "loop": false,
         "loopStart": 0,
-        "loopEnd": 184.294,
-        "loopDuration": 184.294,
-        "currentTime": 1.221,
+        "loopEnd": 121.025,
+        "loopDuration": 121.025,
+        "currentTime": 1.209,
         "contextState": "running",
         "level": 0.595,
         "masterGain": 1,
         "activeGain": 0.595,
-        "rms": 0.0382,
-        "peak": 0.0751,
+        "rms": 0.0443,
+        "peak": 0.1059,
         "errors": [],
         "history": [],
         "voices": [
           {
-            "name": "bgm-2",
+            "name": "bgm-1",
             "ended": false,
             "paused": false,
             "at": 1.2,
@@ -47,7 +47,7 @@
           {
             "want": 0,
             "ready": 4,
-            "dur": 184.3,
+            "dur": 121,
             "applied": false
           }
         ],
@@ -58,31 +58,31 @@
       "label": "主菜单 title",
       "action": "title",
       "expected_url_contains": "bgm-",
-      "track": "bgm-2",
-      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+      "track": "bgm-1",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-1.mp3",
       "mode": "peace",
       "ending": false,
       "scene": "title",
       "playing": true,
-      "rms": 0.0401,
-      "peak": 0.0917,
+      "rms": 0.0116,
+      "peak": 0.0307,
       "level": 0.595,
       "contextState": "running",
       "active_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": false,
-          "at": 2.8,
+          "at": 2.7,
           "gain": 0.595
         }
       ],
       "all_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": false,
-          "at": 2.8,
+          "at": 2.7,
           "gain": 0.595
         }
       ],
@@ -99,19 +99,19 @@
       "label": "场景 main",
       "action": "main",
       "expected_url_contains": "bgm-",
-      "track": "bgm-2",
-      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+      "track": "bgm-1",
+      "url": "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-1.mp3",
       "mode": "peace",
       "ending": false,
       "scene": "main",
       "playing": true,
-      "rms": 0.0459,
-      "peak": 0.1146,
+      "rms": 0.0432,
+      "peak": 0.1213,
       "level": 0.595,
       "contextState": "running",
       "active_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": false,
           "at": 4.3,
@@ -120,7 +120,7 @@
       ],
       "all_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": false,
           "at": 4.3,
@@ -146,8 +146,8 @@
       "ending": false,
       "scene": "tribulation",
       "playing": true,
-      "rms": 0.0438,
-      "peak": 0.1456,
+      "rms": 0.044,
+      "peak": 0.1437,
       "level": 0.595,
       "contextState": "running",
       "active_voices": [
@@ -161,7 +161,7 @@
       ],
       "all_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": true,
           "at": 5.1,
@@ -194,8 +194,8 @@
       "ending": true,
       "scene": "tribulation",
       "playing": true,
-      "rms": 0.0458,
-      "peak": 0.1349,
+      "rms": 0.0437,
+      "peak": 0.1254,
       "level": 0.595,
       "contextState": "running",
       "active_voices": [
@@ -209,7 +209,7 @@
       ],
       "all_voices": [
         {
-          "name": "bgm-2",
+          "name": "bgm-1",
           "ended": false,
           "paused": true,
           "at": 5.1,
@@ -246,7 +246,7 @@
   ],
   "page_errors": [],
   "requests": [
-    "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-2.mp3",
+    "http://127.0.0.1:8123/public/assets/voice/bgm/bgm-1.mp3",
     "http://127.0.0.1:8123/public/assets/voice/bgm/battle.mp3",
     "http://127.0.0.1:8123/public/assets/voice/bgm/ending.mp3"
   ],

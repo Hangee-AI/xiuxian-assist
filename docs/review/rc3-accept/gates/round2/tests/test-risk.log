@@ -1,0 +1,115 @@
+
+== Ⅰ. 结构：四类检定、既有属性推导、不新增字段与物品 ==
+PASS Ⅰ-1 四类检定 · got=["realm","action","favor","ledger"]
+PASS Ⅰ-2 realm 成算由五类既有属性推导 · 57% · 底+52% · 境+5% · 道行+2% · 悟+5% · 人情+2% · 心魔−10%
+PASS Ⅰ-3 realm 成算在 5%..95% · 0.566
+PASS Ⅰ-2 action 成算由五类既有属性推导 · 79% · 底+80% · 境+3% · 道行+1% · 悟+4% · 人情+1% · 心魔−10%
+PASS Ⅰ-3 action 成算在 5%..95% · 0.792
+PASS Ⅰ-2 favor 成算由五类既有属性推导 · 45% · 底+32% · 境+2% · 道行+1% · 悟+4% · 人情+16% · 心魔−10%
+PASS Ⅰ-3 favor 成算在 5%..95% · 0.45
+PASS Ⅰ-2 ledger 成算由五类既有属性推导 · 49% · 底+42% · 境+3% · 道行+2% · 悟+6% · 人情+6% · 心魔−10%
+PASS Ⅰ-3 ledger 成算在 5%..95% · 0.485
+PASS Ⅰ-4 境越高成算越高 · 0.52→0.67
+PASS Ⅰ-5 道行越高成算越高 · 0.52→0.587
+PASS Ⅰ-6 悟越高成算越高 · 0.52→0.607
+PASS Ⅰ-7 人情越厚成算越高 · 0.52→0.568
+PASS Ⅰ-8 心魔越高成算越低 · 0.52→0.32
+PASS Ⅰ-9 心魔惩罚沿用 breakDemonPenalty 封顶 20% · got=20
+PASS Ⅰ-10 心魔因子与 breakDemonPenalty 同值 · got=20
+PASS Ⅰ-11 1 点心魔 −5% · got=5
+PASS Ⅰ-12 人情豪赌：亲疏 80 比 10 成算高出一截 · 0.36→0.64
+PASS Ⅰ-13 账本抵偿：账主亲疏也进成算 · 0.514→0.612
+PASS Ⅰ-14 newLife 没有新增 risk/check 系统字段 · 无
+PASS Ⅰ-15 老档 ensure 不补新字段 · secRisk
+PASS Ⅰ-16 物品表未新增 · got=["herb","blood","hide","bone","pill","charm","tally","jade","yaogu_core","leize_core"]
+PASS Ⅰ-17 人物数未新增（PEOPLE 44 / ORDER 27） · got=[44,27]
+PASS Ⅰ-18 检定结果带成算/因子/掷点 · 成算 65%（底+52% · 境+5% · 道行+1% · 悟+3% · 人情+3% · 心魔+0%）· 掷 1
+PASS Ⅰ-19 统一结果行含【检定·成】与原因 · 【检定·成】成了（成算 65%：底+52% · 境+5% · 道行+1% · 悟+3% · 人情+3% · 心魔+0% · 掷 1）
+
+== Ⅱ. 15 张现有事件卡：每条风险选项 + 成/败真后果 ==
+PASS Ⅱ-1 风险事件恰为 15 张 · got=15
+PASS Ⅱ-2 15 张均为原 2 选 + 1 条风险选项（旧语义不动）
+PASS Ⅱ-3 每条风险选项的牌面都写成算与败果 · e_mirror:检定 成算 66% · 败：折 1 年 · 心魔 +1 | e_oldgate:检定 成算 66% · 败：折 1 年 · 心魔 +1 | e_hc3:检定 成算 66% · 败：折 2 年 · 添旧伤
+PASS Ⅱ-4 e_mirror 成功分支 · 【检定·成】镜面起了一层雾，雾里映出的那个人朝你先点了一下头。你把那道笑纹记下了。
+PASS Ⅱ-5 e_mirror 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_oldgate 成功分支 · 【检定·成】院墙后还有一进院子。井台边压着半块旧匾，你拓下那半行字，认得两个。
+PASS Ⅱ-5 e_oldgate 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_hc3 成功分支 · 【检定·成】雾还没合上，你把门里那面墙的字看全了。出来时，雾退开半步给你让路。
+PASS Ⅱ-5 e_hc3 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅱ-4 e_sword_stone 成功分支 · 【检定·成】石缝里响了一声。剑没有出来，可你听见了它下一句要说什么。
+PASS Ⅱ-5 e_sword_stone 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":4,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_cliff 成功分支 · 【检定·成】你把旧绳在石上绕了两圈，够到了那株药，根须比看上去粗。
+PASS Ⅱ-5 e_cliff 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅱ-4 e_flood 成功分支 · 【检定·成】水只到你胸口。你把药包举过头顶，踩着河心的石头到了对岸。
+PASS Ⅱ-5 e_flood 失败分支真扣 · {"extraYears":2,"span":0,"lingshi":6,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_nameless 成功分支 · 【检定·成】剑出土时没有声音。你听见剑身里那声闷响，像有人把一口气咽了回去。
+PASS Ⅱ-5 e_nameless 失败分支真扣 · {"extraYears":3,"span":0,"lingshi":2,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_daoke 成功分支 · 【检定·成】刀背停在你肩上时，你没有退。刀客笑了一声，把刀鞘上的旧麻绳解下来丢给你。
+PASS Ⅱ-5 e_daoke 失败分支真扣 · {"extraYears":1,"span":0,"lingshi":7,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_wager 成功分支 · 【检定·成】沈三把灵石推过来，顺手在你肩上拍了一下：「你这个人，我认。」
+PASS Ⅱ-5 e_wager 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_loan 成功分支 · 【检定·成】你替谢无咎在执事房说了半炷香的话。字据立下了，他按期还了，还多记你一份情。
+PASS Ⅱ-5 e_loan 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":3,"favor":10,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_betray 成功分支 · 【检定·成】你把药借给了他。第二天门槛边多了一只药罐，罐口压着一张字条：还你。
+PASS Ⅱ-5 e_betray 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 e_beggar_2 成功分支 · 【检定·成】他把你认下了。剑鞘上的新布还没旧，他说下回换他请你。
+PASS Ⅱ-5 e_beggar_2 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":2,"favor":8,"heartDemon":0,"karma":0,"ledger":1,"wounds":0}
+PASS Ⅱ-4 m_creditor 成功分支 · 【检定·成】你把当年那件事从头说了一遍，一句没躲。他听完，把木匣留在了石阶上。
+PASS Ⅱ-5 m_creditor 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":1,"ledger":0,"wounds":0}
+PASS Ⅱ-4 m_stall 成功分支 · 【检定·成】摊主打着瞌睡点了头。你放下四块灵石，把那枚玉收进袖里。
+PASS Ⅱ-5 m_stall 失败分支真扣 · {"extraYears":0,"span":0,"lingshi":4,"favor":0,"heartDemon":0,"karma":1,"ledger":0,"wounds":0}
+PASS Ⅱ-4 e_borrow 成功分支 · 【检定·成】他写了三年之约，把玉押在你手里。第四年开春，他果然回来了。
+PASS Ⅱ-5 e_borrow 失败分支真扣 · {"extraYears":6,"span":0,"lingshi":2,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅱ-6 15 张事件全部成/败双通 · 成 15/15 · 败 15/15
+
+== Ⅲ. 5 个破境外高风险行动：牌面写清成算与败果 ==
+PASS Ⅲ-1 explore/herb 牌面写成算与败果 · 耗 1 年 · 药 +1~2 · 检定 成算 85% · 败：药 +1 · 受伤 · 再折 2 年
+PASS Ⅲ-2 explore/herb 成：有检定反馈且无额外失败 · 雾很重，石缝里的草比去年少。 / 【检定·成】成算 84%（底+80% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 explore/herb 败：走原替代分支且有真实代价 · 你在后山石缝里撞见一双眼睛，连滚带爬下了山。 · {"extraYears":2,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅲ-1 work/watch 牌面写成算与败果 · 耗 1 年 · 灵石 +12 · 悟 +1 · 检定 成算 93% · 败：空手 · 再折 1 年
+PASS Ⅲ-2 work/watch 成：有检定反馈且无额外失败 · 天亮的时候你手里还是热的。 / 【检定·成】成算 92%（底+88% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 work/watch 败：走原替代分支且有真实代价 · 你替人守了一夜，夜里有人来过。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅲ-1 work/oddjob 牌面写成算与败果 · 耗 1 年 · 灵石 +2~5 · 检定 成算 90% · 败：只拿一半工钱 · 添旧伤 · 悟 −1
+PASS Ⅲ-2 work/oddjob 成：有检定反馈且无额外失败 · 搬了一年的货，手上多了几道口子，钱倒是实在。 / 【检定·成】成算 89%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 work/oddjob 败：走原替代分支且有真实代价 · 你在坊市打了一年杂。 · {"extraYears":0,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+PASS Ⅲ-1 travel/courier 牌面写成算与败果 · 耗 1 年 · 灵石 +3~8 · 20% 亲疏 +2 · 检定 成算 90% · 败：只拿一半脚钱 · 再折 1 年
+PASS Ⅲ-2 travel/courier 成：有检定反馈且无额外失败 · 信不重，情分倒记下了。 / 【检定·成】成算 89%（底+85% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 travel/courier 败：走原替代分支且有真实代价 · 你替人捎了一趟信，半路被雨截住。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅲ-1 explore/sword_drill 牌面写成算与败果 · 耗 1 年 · 剑意 +2 · 检定 成算 93% · 败：受伤 · 再折 1 年（剑意仍涨） · 剑阶「无名」
+PASS Ⅲ-2 explore/sword_drill 成：有检定反馈且无额外失败 · 剑比去年顺手了。风从剑脊上过去，声音不一样。 / 【检定·成】成算 92%（底+88% · 境+0% · 道行+0% · 悟+2% · 人情+2% · 心魔+0%）· 掷 0
+PASS Ⅲ-3 explore/sword_drill 败：走原替代分支且有真实代价 · 你在剑冢练了一年剑，练到天黑。 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":0,"karma":0,"ledger":0,"wounds":1}
+
+== Ⅳ. 秘境探路 / 人情豪赌 / 账本抵偿 ==
+PASS Ⅳ-1 秘境探路·成：道行/灵石/悟入账 + 成算可见 · 道行 +6 · 灵石 +4 · 悟 +1 · 成算 63%（底+52% · 境+5% · 道行+1% · 悟+2% · 人情+3% · 心魔+0%）· 掷 0
+PASS Ⅳ-2 秘境探路·败：再折 1 年 + 心魔 +1，入账写清 · {"extraYears":1,"span":0,"lingshi":0,"favor":0,"heartDemon":1,"karma":0,"ledger":0,"wounds":0}
+PASS Ⅳ-3 人情豪赌·成：亲疏 +6 · 道行 +5 · 灵石 +4 · 悟 +1 · 【检定·成】你把话说开了。沈三没有躲，反把话接了下去。
+PASS Ⅳ-4 人情豪赌·败：亲疏 −10 · 灵石 −4 · 结仇一笔 · 【检定·败】你把话说重了。沈三没有接，只把这一笔记在了心里。 · favor=40 lingshi=16 grudge=true
+PASS Ⅳ-5 账本抵偿牌面：写成算/代价/败果 · 抵偿检定（成算 57%） · 成：不耗物两清 · 败：灵石 −2、亲疏 −6、结仇：沈三另记一笔仇账 · 成算 57%（底+42% · 境+3% · 道行+1% · 悟+4% · 人情+7% · 心魔+0%）
+PASS Ⅳ-6 账本抵偿·成：不耗物两清 + 成算可见 · 【检定·成】你把这笔账说成了另一件事。沈三点了头，账两清。
+PASS Ⅳ-7 账本抵偿·败：账还在 · 灵石 −2 · 亲疏 −6 · 另记仇账 · 【检定·败】话没说到点上。沈三把账本合上，说这笔还在。 灵石 −2，亲疏 −6，结仇：沈三另记一笔账。 · lingshi=18 favor=44 grudge=true
+PASS Ⅳ-8 链账未露面：抵偿检定置灰且拒绝 · 链上的旧事还没找上门。等回响卡来过，或到期之后再抵。
+
+== Ⅴ. 40 世模拟：各类检定成/败分布与失败代价统计 ==
+  模拟摘要：40 世 · 检定 1800 次 · 无死锁=true · 非法状态=0
+  realm  尝试 552 · 成 290 / 败 262（成率 53%）· 失败有代价 262/262 · 败果累计 {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+  action 尝试 552 · 成 408 / 败 144（成率 74%）· 失败有代价 144/144 · 败果累计 {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+  favor  尝试 552 · 成 263 / 败 289（成率 48%）· 失败有代价 289/289 · 败果累计 {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+  ledger 尝试 144 · 成  72 / 败  72（成率 50%）· 失败有代价 72/72 · 败果累计 {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-1 realm 检定 40 世有成有败 · 尝试 552 · 成 290 · 败 262
+PASS Ⅴ-2 realm 每次失败都有真实代价 · 262/262 · 累计 {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+PASS Ⅴ-3 realm 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":286,"span":0,"lingshi":0,"favor":0,"heartDemon":212,"karma":0,"ledger":0,"wounds":21}
+PASS Ⅴ-1 action 检定 40 世有成有败 · 尝试 552 · 成 408 · 败 144
+PASS Ⅴ-2 action 每次失败都有真实代价 · 144/144 · 累计 {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+PASS Ⅴ-3 action 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":338,"span":0,"lingshi":78,"favor":0,"heartDemon":15,"karma":0,"ledger":0,"wounds":47}
+PASS Ⅴ-1 favor 检定 40 世有成有败 · 尝试 552 · 成 263 · 败 289
+PASS Ⅴ-2 favor 每次失败都有真实代价 · 289/289 · 累计 {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+PASS Ⅴ-3 favor 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":0,"span":0,"lingshi":987,"favor":2610,"heartDemon":0,"karma":0,"ledger":64,"wounds":0}
+PASS Ⅴ-1 ledger 检定 40 世有成有败 · 尝试 144 · 成 72 · 败 72
+PASS Ⅴ-2 ledger 每次失败都有真实代价 · 72/72 · 累计 {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-3 ledger 失败代价类型可读（寿元/灵石/亲疏/心魔/业/结仇/伤） · {"extraYears":150,"span":0,"lingshi":188,"favor":0,"heartDemon":23,"karma":47,"ledger":0,"wounds":0}
+PASS Ⅴ-4 40 世模拟无死锁 · 死锁 0
+PASS Ⅴ-5 40 世模拟无 NaN / 负值 · 非法状态 0
+PASS Ⅴ-6 40 世都跑到了年岁区间内 · 95–138
+
+================ 汇总 ================
+===== 97 PASS / 0 FAIL =====
