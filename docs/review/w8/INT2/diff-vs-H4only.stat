@@ -37,7 +37,7 @@
  docs/handoff/REPORT_W8-E1.md                       |   153 +
  docs/handoff/REPORT_W8-E2.md                       |    84 +
  docs/handoff/REPORT_W8-E4.md                       |    82 +
- docs/handoff/REPORT_W8-INT2.md                     |   128 +
+ docs/handoff/REPORT_W8-INT2.md                     |   427 +
  docs/handoff/rehearsal/W8-A7/01-probe-rc2.log      |    15 +
  docs/handoff/rehearsal/W8-A7/02-snapshot-rc2.log   |     8 +
  .../handoff/rehearsal/W8-A7/03-dryrun-to-0.3.1.log |    26 +
@@ -154,14 +154,17 @@
  docs/review/w8/D3/verify-rights-ledger.json        |   331 +
  docs/review/w8/D5/audio-status.json                |   444 +
  docs/review/w8/D5/verify-rights-ledger.json        |  1261 +
- docs/review/w8/INT2/build-all-tail.log             |   119 +
- docs/review/w8/INT2/ls-remote.txt                  |    39 +
- docs/review/w8/INT2/merge-order.tsv                |    25 +
- docs/review/w8/INT2/node-check.log                 |    16 +
- docs/review/w8/INT2/protected-files.txt            |    50 +
- docs/review/w8/INT2/push-receipt.txt               |     4 +
- docs/review/w8/INT2/release-check.log              |    62 +
- docs/review/w8/INT2/scope-check.log                |    15 +
+ docs/review/w8/INT2/build-all-status.txt           |     6 +
+ docs/review/w8/INT2/build-all-tail.log             |   125 +
+ docs/review/w8/INT2/diff-vs-H4only.stat            |   279 +
+ docs/review/w8/INT2/ls-remote.txt                  |    36 +
+ docs/review/w8/INT2/merge-order.tsv                |    26 +
+ docs/review/w8/INT2/node-check.log                 |     2 +
+ docs/review/w8/INT2/protected-files.txt            |     8 +
+ docs/review/w8/INT2/protected-overlap.txt          |    10 +
+ docs/review/w8/INT2/push-receipt.txt               |     5 +
+ docs/review/w8/INT2/release-check.log              |    68 +
+ docs/review/w8/INT2/scope-check.log                |    16 +
  docs/review/w8/INT2/validate-content.log           |   102 +
  docs/review/w8/playtest/README.md                  |    71 +
  docs/review/w8/playtest/demo-report.md             |    73 +
@@ -257,17 +260,6 @@
  .../lingxu-screenshot-08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
  press-kit/trailer/README.md                        |    10 +
  .../trailer/lingxu-trailer-cover-1920x1080.jpg     |   Bin 0 -> 384539 bytes
- public/assets/music/tiyuan-01.mp3                  |   Bin 6984933 -> 0 bytes
- public/assets/voice/bgm/battle.mp3                 |   Bin 1149500 -> 0 bytes
- public/assets/voice/bgm/bgm-1.mp3                  |   Bin 1695164 -> 0 bytes
- public/assets/voice/bgm/bgm-2.mp3                  |   Bin 2580860 -> 0 bytes
- public/assets/voice/bgm/bgm-3.mp3                  |   Bin 2028812 -> 0 bytes
- public/assets/voice/bgm/bgm-4.mp3                  |   Bin 1720364 -> 0 bytes
- public/assets/voice/bgm/bgm-5.mp3                  |   Bin 867932 -> 0 bytes
- public/assets/voice/bgm/bgm-6.mp3                  |   Bin 3493345 -> 0 bytes
- public/assets/voice/bgm/ending.mp3                 |   Bin 508412 -> 0 bytes
- public/assets/voice/intro-a-full.mp3               |   Bin 69371 -> 0 bytes
- public/assets/voice/intro-b-full.mp3               |   Bin 96251 -> 0 bytes
  scripts/audit-localize.mjs                         |    48 +
  scripts/metrics-content.mjs                        |   141 +-
  scripts/release-check.mjs                          |     4 +-
@@ -276,4 +268,4 @@
  scripts/verify-ai-art-ledger.mjs                   |   165 +
  src/main.js                                        |    32 +-
  src/style.css                                      |    11 +-
- 278 files changed, 47093 insertions(+), 9914 deletions(-)
+ 270 files changed, 47643 insertions(+), 9914 deletions(-)

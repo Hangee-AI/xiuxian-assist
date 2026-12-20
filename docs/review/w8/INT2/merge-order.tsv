@@ -24,3 +24,4 @@ order	branch	branch_tip_full	applied_commit_full	result	conflict_files_and_ratio
 23	deliver/W8-E2	612c9dae1608d549fa9dfc5a91af04dbebf58db4	c6ec1335629277f056d99c21d5614ce239b2257f	clean	
 24	deliver/W8-E4	d506000ded44a5279518f71a35677454b7f1743b	431a9a82c67f4de614b26e08b39772ede07f3243	clean	
 25	deliver/R21-H4only	3cc6a818c2a7c1c6229b35f3efaaafa3eb186996	63ed882eb572f0f4edb7d6f3d37793d6b09684ec	conflict	src/main.js — 语义合并（H3 入口流程取 H4only + 保留 W8-A2 制作名单并合入 H4 字体说明）；受保护文件整文件取 H4only 且逐字节一致
+26	deliver/R21-H4only (final)	ec7f8323c3658bc723475c755b95d795d4ad128e	946e68410b606909ad0d9ddf27ef93a9628d9641	clean(git merge) + follow-up	git merge 干净；受保护文件整文件取 H4only（逐字节一致）；follow-up 27c9b0c 恢复 H4only 音频资源（bgm-1..6/battle/ending/tiyuan/intro 旁白），5709c56 清理误提交构建根产物

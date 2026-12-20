@@ -1,11 +1,11 @@
-# 结论：PASS（W8 A/B/C/D/E 主体 + H1–H4 已叠成 `deliver/W8-INT2`；`node --check` / `validate-content` / `build:all` / `release-check` 全绿，66 PASS / 0 FAIL）
+# 结论：PASS（W8 A/B/C/D/E 主体 + H1–H4 终版 `ec7f832` 已叠成 `deliver/W8-INT2`；`node --check` / `validate-content` / `build:all` / `release-check` 66 PASS / 0 FAIL / 30 个 `test-*` 30/30 全绿）
 
 ## 0. 范围与基线
 
 - 仓库：`https://github.com/Hangee-AI/xiuxian-assist.git`
 - 基线：`origin/main` = `0484be026326c7b404e10212865b026d8585c7db`（`main` 最新；`d5fd84d` 已核对为其祖先）
 - 集成分支：`deliver/W8-INT2`（从 `origin/main` 拉出；未 force、未推 `main`、未推 `lingxu/integration`）
-- 合并范围：`git ls-remote` 列出的全部 `deliver/W8-*` 中，排除全部 `W8-J*`、排除旧集成分支 `W8-INT`，纳入 A/B/C/D/E 共 **24 条**分支；旧 `B1/B2/B3` 被 `W8-B-MIX` 取代，未重复合入；随后在 `deliver/W8-INT2` 上合并 `deliver/R21-H4only`（tip `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`），完成 H1–H4 叠加。
+- 合并范围：`git ls-remote` 列出的全部 `deliver/W8-*` 中，排除全部 `W8-J*`、排除旧集成分支 `W8-INT`，纳入 A/B/C/D/E 共 **24 条**分支；旧 `B1/B2/B3` 被 `W8-B-MIX` 取代，未重复合入；随后在 `deliver/W8-INT2` 上合并 `deliver/R21-H4only` 两次：先 `3cc6a81`，再叠终版 **`ec7f8323c3658bc723475c755b95d795d4ad128e`**。
 - 版本号：集成过程未手工改版本号；当前 `package.json` / `app-version.json` / `lock` 的 `1.0.0` 全部由 `deliver/W8-A1` 分支提交 `3a982a7` 带入（如需维持 rc.2 口径，属 lead 裁决项）。
 
 ## 1. 分支清点（ls-remote 证据）
@@ -19,7 +19,7 @@
 `W8-C1`、`W8-C2`、`W8-C3`、`W8-C4`、
 `W8-D1`、`W8-D2`、`W8-D3`、`W8-D4`、`W8-D5`、`W8-D6`、
 `W8-E1`、`W8-E2`、`W8-E4`；
-以及 `deliver/R21-H4only`（`3cc6a81`，H1–H4 剥离到最新 main 的交付分支）。
+以及 `deliver/R21-H4only`（首版 `3cc6a81`，终版 **`ec7f832`**；H1–H4 剥离到最新 main 的交付分支）。
 
 - `W8-C3` 不在最低清单中，但远端实际存在，按「A/B/C/D/E 全部纳入」一并合入。
 - `W8-A6`、`W8-E3`：**远端不存在 / 未交付**（`ls-remote` 中无 `refs/heads/deliver/W8-A6`、`refs/heads/deliver/W8-E3`）。
@@ -65,9 +65,10 @@
 | 22 | `deliver/W8-E1` | `c48a49eb7dd4fe1bc385559640526dc1c126c868` | `a8556d31f9b4f2fe242cc659e5efb4583b282cee` | 无 | — |
 | 23 | `deliver/W8-E2` | `612c9dae1608d549fa9dfc5a91af04dbebf58db4` | `c6ec1335629277f056d99c21d5614ce239b2257f` | 无 | — |
 | 24 | `deliver/W8-E4` | `d506000ded44a5279518f71a35677454b7f1743b` | `431a9a82c67f4de614b26e08b39772ede07f3243` | 无 | — |
-| 25 | `deliver/R21-H4only` | `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996` | `63ed882eb572f0f4edb7d6f3d37793d6b09684ec` | 有 | `src/main.js`：H3 入口流程采用 H4only 侧，保留 W8-A2 制作名单结构并合入 H4only 的标题字体说明；受保护文件一律取 H4only（逐字节一致），见 §3.5 与 §5 |
+| 25 | `deliver/R21-H4only`（首版） | `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996` | `63ed882eb572f0f4edb7d6f3d37793d6b09684ec` | 有 | `src/main.js`：H3 入口流程采用 H4only 侧，保留 W8-A2 制作名单结构并合入 H4only 的标题字体说明；受保护文件一律取 H4only（逐字节一致），见 §3.5 与 §5 |
+| 26 | `deliver/R21-H4only`（终版） | `ec7f8323c3658bc723475c755b95d795d4ad128e` | `946e68410b606909ad0d9ddf27ef93a9628d9641` | 无（git merge 干净） | 受保护文件仍强制取 H4only 版本；follow-up `27c9b0c` 恢复被 W8-D3/D5 删除的 H4only 音频资源，`5709c56` 清掉误提交的 6 个构建根产物 |
 
-合计：W8 24 条 + H4only 1 条 = 25 条纳入；冲突 4 条（D6、B-MIX、C1、H4only），均按语义/保护优先级解决；其余 21 条干净合入。
+合计：W8 24 条 + H4only 2 次合并（首版 `3cc6a81` → 终版 `ec7f832`）= 26 次并入；冲突 4 条（D6、B-MIX、C1、H4only 首合）；终版合入 git merge 干净。
 
 ## 3. 冲突裁决摘要
 
@@ -78,18 +79,22 @@
 3. **C1 × A4 · `docs/packaging/P-21-playtest-kit.md`（2 个冲突块）**
    - 采用 C1 的 1.0.0 五人试玩执行包骨架与新执行步骤；保留 A4 的 R-19-01 FINAL 数字口径（含默认 seed 10/12）与 0/5、AI 披露等红线。
 4. **四类受保护文件（scenes / bgm / audio / title）**
-   - W8 A/B/C/D/E 合入过程中未发生这四类文件的冲突；叠 `R21-H4only` 时按要求做**整文件覆盖**：`src/scenes.js`、`scenes.html`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`index.html`、`public/assets/fonts/*` 全部取 `deliver/R21-H4only@3cc6a81` 版本。
+   - W8 A/B/C/D/E 合入过程中未发生这四类文件的冲突；叠 `R21-H4only` 时按要求做**整文件覆盖**：`src/scenes.js`、`scenes.html`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`index.html`、`public/assets/fonts/*` 全部取 `deliver/R21-H4only@ec7f832` 版本（首合 `3cc6a81` 时已取一次，终版 `ec7f832` 再覆盖）。
    - 覆盖结果：W8 写在这些受保护文件里的改动（如 W8-B7 终章致谢卡的 scenes 段、W8-B5 标题公告条与 A2 的 index noscript）不再留存在这些文件内；W8 其余主体（含 A2 在 `src/main.js` 的制作名单/AI 声明、`src/main.js` 的 H3 入口流程与字体说明合并）保留。
 5. **`R21-H4only` × W8-INT2 · `src/main.js`（2 个冲突块）**
    - 说明面板「入口」行采用 H4only 侧（H3 进场流程：新开一世/继续命途均先进山门全景，text 序章 `?prologue=1`），同时保留 W8-A2 的「制作名单」入口行。
    - 制作名单块保留 W8-A2 的分节结构（制作分工 / AI 与素材声明 / 致谢），并入 H4only 侧新增的「引擎」「主题曲」与标题书法字体说明；未丢失任一侧有效内容。
+6. **终版 `R21-H4only@ec7f832` · 音频资源与构建产物**
+   - git merge 本身干净；按保护规则仍对受保护文件整文件取 H4only。
+   - 语义修复：W8-D3/D5 曾删除 11 个音频（`bgm-1..6/battle/ending`、`tiyuan-01`、`intro-a-full`、`intro-b-full`），而 H1–H4 的 `src/bgm.js` 已回旧 8 首并依赖这些文件；按「audio 以 H1–H4 为准」从 H4only 恢复 11 个音频（提交 `27c9b0c`），否则 `test-title-page` 会报 `bgm-5.mp3` 404。恢复后音频资源与 H4only 逐字节一致。
+   - 清理：移除了误提交到分支里的 6 个根目录构建产物（`abyss.js`、`petal2d.js`、`secret-realm.bundle.js`、`shijing.js`、`walk.js`、`yujian.js`），提交 `5709c56`；它们由 `build:all` 可再生、不应入库。
 
 ## 4. 验收结果
 
 ### 4.1 `node --check`
 
 - 范围：`origin/main..HEAD` 变更的 JS/MJS（排除 `deliver/` 素材脚本产物）。
-- 结果：**OK=20 / FAIL=0**（记录见 [`node-check.log`](../review/w8/INT2/node-check.log)）。
+- 结果：**OK=26 / FAIL=0**（记录见 [`node-check.log`](../review/w8/INT2/node-check.log)）。
 
 ### 4.2 `validate-content`
 
@@ -101,7 +106,7 @@
 - 环境说明：clone 初始无 `node_modules` / `dist`；先 `npm ci --ignore-scripts`，再 `npm run build:all`（exit 0），再 `node scripts/release-check.mjs`。
 - 结果：**exit 0；66 PASS / 0 FAIL；全部通过**（记录见 [`release-check.log`](../review/w8/INT2/release-check.log)；构建尾日志见 [`build-all-tail.log`](../review/w8/INT2/build-all-tail.log)）。
 - 版本断言合并说明：`scripts/release-check.mjs` 自动合并后既保留 W8-A1 的 `EXPECTED_VERSION='1.0.0'`，也保留 H4only 新增门禁；输出含 `PASS package.json 版本 = 1.0.0`，66 PASS / 0 FAIL。
-- 构建日志中的 `missing asset` 提示（如已按 D3/D5 下线的 `voice/bgm/bgm-1..4.mp3`、未随仓库克隆的 glb）不导致门禁失败；未伪造产物。
+- 构建日志中的 `missing asset` 提示（未随仓库克隆的 glb 等）不导致门禁失败；H4only 音频已恢复，`dist/assets/voice/bgm` 现含 `bgm-1..6/battle/ending` 与主题曲/场景 ogg。未伪造产物。
 - **petal3d 口径**：当前最终树的 `scripts/release-check.mjs` 中**不存在 petal3d 相关断言**（仅 `package.json` 保留基线原有 `build:petal3d` 脚本）；最终树无 `petal3d.html`，`git diff origin/main..HEAD` 中无 petal3d 变更，`git diff origin/deliver/R21-H4only HEAD` 中也无 petal3d/J 相关差异；`scripts/release-check.mjs` / `pack.mjs` / `publish.sh` / `sw.js` 均无 petal3d 引用（`pack.mjs` 中的 `petal.html` 为基线既有 2D/留档清单，不是 petal3d）。未硬改任何检查脚本。
 
 ### 4.4 `build:all`
@@ -109,27 +114,68 @@
 - 命令：`rm -rf dist abyss.js petal2d.js secret-realm.bundle.js shijing.js walk.js yujian.js && npm run build:all`
 - 结果：**exit 0**（详见 [`build-all-tail.log`](../review/w8/INT2/build-all-tail.log)、[`build-all-status.txt`](../review/w8/INT2/build-all-status.txt)）。
 
+### 4.5 30 个 `test-*` 全量
+
+- 命令：逐个 `node scripts/test-*.mjs`（共 30 个，180s 超时/个）；日志在 [`tests/`](../review/w8/INT2/tests/)，汇总在 [`tests/summary.txt`](../review/w8/INT2/tests/summary.txt)。
+- 结果：**30/30 全绿（rc=0）**。
+- 过程备注：首次全跑为 29/30，唯一失败 `test-title-page` 报 `404 /assets/voice/bgm/bgm-5.mp3`；原因是 W8-D3/D5 删除的旧 8 首 BGM 与 H1–H4 的 `src/bgm.js` 回旧冲突。按「audio 以 H1–H4 为准」恢复 H4only 的 11 个音频（`27c9b0c`）并重建后，`test-title-page` rc=0，全量复跑 **30/30**。
+
+```text
+test-a22f rc=0
+test-actions rc=0
+test-alchemy-feel rc=0
+test-alchemy rc=0
+test-annual-cards rc=0
+test-breaking-cine rc=0
+test-breaking rc=0
+test-codex rc=0
+test-duel rc=0
+test-economy rc=0
+test-endings rc=0
+test-entry-guides rc=0
+test-fate-flip rc=0
+test-fates rc=0
+test-first-card rc=0
+test-first-hour rc=0
+test-goals rc=0
+test-heartdemon rc=0
+test-ledger rc=0
+test-probe-html rc=0
+test-risk rc=0
+test-save rc=0
+test-shijing rc=0
+test-sw-nav rc=0
+test-title-page rc=0
+test-w7-b5 rc=0
+test-w7-j00 rc=0
+test-way-fallback rc=0
+test-yujian-duel rc=0
+test-yujian rc=0
+```
+
 ## 5. 最终树与 `deliver/R21-H4only` 的重叠文件比对
 
-**状态：已叠 H4only（`3cc6a81`）**
+**状态：已叠 H4only 终版（`ec7f832`；此前已叠 `3cc6a81`）**
 
-- 合并前 `git ls-remote` 核对：`origin/deliver/R21-H4only` tip = `3cc6a818c2a7c1c6229b35f3efaaafa3eb186996`；合并提交 = `63ed882eb572f0f4edb7d6f3d37793d6b09684ec`。
+- 合并前 `git ls-remote` 核对：`origin/deliver/R21-H4only` tip = `ec7f8323c3658bc723475c755b95d795d4ad128e`。
+- 终版合入：git merge 提交 = `946e68410b606909ad0d9ddf27ef93a9628d9641`（干净）；随后 `27c9b0c` 恢复 H4only 音频资源、`5709c56` 清理误提交的 6 个构建根产物。
 - 受保护文件逐字节比对（`git diff --quiet origin/deliver/R21-H4only HEAD -- <paths>` 全为 0，`git diff --stat` 输出为空；证据见 [`protected-overlap.txt`](../review/w8/INT2/protected-overlap.txt)）：
 
-| 文件 | 最终树 blob SHA | 与 H4only 逐字节一致 |
+| 文件 | 最终树 blob SHA | 与 H4only@ec7f832 逐字节一致 |
 |---|---|---|
-| `src/scenes.js` | `ac42bd2417db83e7e1d3db40efafade63bf92dc0` | YES |
-| `scenes.html` | `e559c3f81cde6cfe79fd1dbe5f82f2c3479928f1` | YES |
+| `src/scenes.js` | `1505871f814a72c43f96ff59bb4548b137ea084b` | YES |
+| `scenes.html` | `419d4084ef28c4df4baeaca273a79b1754b9740f` | YES |
 | `src/bgm.js` | `2fd00fdf81ec918bd6c462c007b4192077bfa538` | YES |
 | `src/audio.js` | `3d8358854d1ed9fbe5f28b2c85f68c8bb4594746` | YES |
 | `src/title-theme.js` | `c21bb2085850f4dbc316c3ba72ef96311145f28e` | YES |
 | `index.html` | `30b6047403b9c3deb53ad830383dc20adc5a502e` | YES |
 | `public/assets/fonts/*` | 6 个新增文件（3 个 woff2 + 3 个 OFL 许可） | YES |
+| 音频资源（`voice/bgm/*`、`intro-a/b-full.mp3`、`tiyuan-01.mp3`） | 与 H4only 相同 | YES |
 
-- `git diff --stat origin/deliver/R21-H4only HEAD -- src/scenes.js scenes.html src/bgm.js src/audio.js src/title-theme.js index.html public/assets/fonts`：**空输出（0 差异）**。
-- 两个树的总体 `git diff --stat origin/deliver/R21-H4only HEAD`：**278 files changed, 47093 insertions(+), 9914 deletions(-)**，这是预期的「W8 主体（文档/物料/证据/版本等）+ H4only 的 H1–H4 文件」差异；完整输出见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat)，并全文贴在 §7。
-- 由 H1–H4 覆盖/合并的代码文件清单（相对 main 的 H4only 交集）：受保护整文件 `index.html`、`src/scenes.js`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`scenes.html`、`public/assets/fonts/*`；以及 `src/main.js`（H3 入口流程 + H4 字体说明，与 W8-A2 制作名单合并保留）、`src/pano.js`、`src/prologue.js`、`scripts/pack.mjs`、`scripts/publish.sh`、`scripts/release-check.mjs`（66 项门禁）、`yujian.html`、`panorama.html`。未引入 J/petal3d 入口或改动（见 [`scope-check.log`](../review/w8/INT2/scope-check.log)）。
-- 说明：按「受保护文件与 H4only 逐字节一致」要求，W8 对 `scenes.html`（B7 终章致谢卡样式）、`src/scenes.js`（B7 逻辑等）、`index.html`（B5 标题公告条 / A2 noscript）的改动被 H4only 整文件覆盖；这是本卡「H1–H4 胜出」规则的直接结果，其余 W8 主体交付（报告、证据、文档、物料、A2 的 `src/main.js` 制作名单等）均保留。
+- `git diff --stat origin/deliver/R21-H4only HEAD -- src/scenes.js scenes.html src/bgm.js src/audio.js src/title-theme.js index.html public/assets/fonts`：**空输出（0 差异）**；音频资源比对同样为空。
+- 两个树的总体 `git diff --stat origin/deliver/R21-H4only HEAD`：**270 files changed, 47643 insertions(+), 9914 deletions(-)**（报告回填前统计；最终完整输出见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat) 与 §7），这是预期的「W8 主体（文档/物料/证据/版本等）+ H4only 的 H1–H4 文件」差异。
+- 由 H1–H4 覆盖/合并的文件清单（相对 main 的 H4only 交集）：受保护整文件 `index.html`、`src/scenes.js`、`src/bgm.js`、`src/audio.js`、`src/title-theme.js`、`scenes.html`、`public/assets/fonts/*` 与 11 个音频资源；以及 `src/main.js`（H3 入口流程 + H4 字体说明，与 W8-A2 制作名单合并保留）、`src/pano.js`、`src/prologue.js`、`scripts/pack.mjs`、`scripts/publish.sh`、`scripts/release-check.mjs`（66 项门禁）、`yujian.html`、`panorama.html`。未引入 J/petal3d 入口或改动（见 [`scope-check.log`](../review/w8/INT2/scope-check.log)）。
+- 说明：按「受保护文件与 H4only 逐字节一致」要求，W8 对 `scenes.html`（B7 终章致谢卡样式）、`src/scenes.js`（B7 逻辑等）、`index.html`（B5 标题公告条 / A2 noscript）的改动被 H4only 整文件覆盖；W8-D3/D5 删除的 11 个音频也被 H4only 覆盖恢复。这是本卡「H1–H4 胜出」规则的直接结果，其余 W8 主体交付（报告、证据、文档、物料、A2 的 `src/main.js` 制作名单等）均保留。
 
 ## 6. 推送回执
 
@@ -142,7 +188,7 @@
 
 ## 7. 附：`git diff --stat origin/deliver/R21-H4only HEAD` 全文
 
-> 包含本报告自身；受保护文件已不在差异列表内（逐字节一致）。完整证据亦见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat)。
+> 包含本报告自身；受保护文件与音频资源已不在差异列表内（逐字节一致）。完整证据亦见 [`diff-vs-H4only.stat`](../review/w8/INT2/diff-vs-H4only.stat)。
 
 ```text
  CHANGELOG.md                                       |    70 +
@@ -184,7 +230,7 @@
  docs/handoff/REPORT_W8-E1.md                       |   153 +
  docs/handoff/REPORT_W8-E2.md                       |    84 +
  docs/handoff/REPORT_W8-E4.md                       |    82 +
- docs/handoff/REPORT_W8-INT2.md                     |   128 +
+ docs/handoff/REPORT_W8-INT2.md                     |   427 +
  docs/handoff/rehearsal/W8-A7/01-probe-rc2.log      |    15 +
  docs/handoff/rehearsal/W8-A7/02-snapshot-rc2.log   |     8 +
  .../handoff/rehearsal/W8-A7/03-dryrun-to-0.3.1.log |    26 +
@@ -301,14 +347,17 @@
  docs/review/w8/D3/verify-rights-ledger.json        |   331 +
  docs/review/w8/D5/audio-status.json                |   444 +
  docs/review/w8/D5/verify-rights-ledger.json        |  1261 +
- docs/review/w8/INT2/build-all-tail.log             |   119 +
- docs/review/w8/INT2/ls-remote.txt                  |    39 +
- docs/review/w8/INT2/merge-order.tsv                |    25 +
- docs/review/w8/INT2/node-check.log                 |    16 +
- docs/review/w8/INT2/protected-files.txt            |    50 +
- docs/review/w8/INT2/push-receipt.txt               |     4 +
- docs/review/w8/INT2/release-check.log              |    62 +
- docs/review/w8/INT2/scope-check.log                |    15 +
+ docs/review/w8/INT2/build-all-status.txt           |     6 +
+ docs/review/w8/INT2/build-all-tail.log             |   125 +
+ docs/review/w8/INT2/diff-vs-H4only.stat            |   279 +
+ docs/review/w8/INT2/ls-remote.txt                  |    36 +
+ docs/review/w8/INT2/merge-order.tsv                |    26 +
+ docs/review/w8/INT2/node-check.log                 |     2 +
+ docs/review/w8/INT2/protected-files.txt            |     8 +
+ docs/review/w8/INT2/protected-overlap.txt          |    10 +
+ docs/review/w8/INT2/push-receipt.txt               |     5 +
+ docs/review/w8/INT2/release-check.log              |    68 +
+ docs/review/w8/INT2/scope-check.log                |    16 +
  docs/review/w8/INT2/validate-content.log           |   102 +
  docs/review/w8/playtest/README.md                  |    71 +
  docs/review/w8/playtest/demo-report.md             |    73 +
@@ -404,17 +453,6 @@
  .../lingxu-screenshot-08-ending-1920x1080.png      |   Bin 0 -> 1863121 bytes
  press-kit/trailer/README.md                        |    10 +
  .../trailer/lingxu-trailer-cover-1920x1080.jpg     |   Bin 0 -> 384539 bytes
- public/assets/music/tiyuan-01.mp3                  |   Bin 6984933 -> 0 bytes
- public/assets/voice/bgm/battle.mp3                 |   Bin 1149500 -> 0 bytes
- public/assets/voice/bgm/bgm-1.mp3                  |   Bin 1695164 -> 0 bytes
- public/assets/voice/bgm/bgm-2.mp3                  |   Bin 2580860 -> 0 bytes
- public/assets/voice/bgm/bgm-3.mp3                  |   Bin 2028812 -> 0 bytes
- public/assets/voice/bgm/bgm-4.mp3                  |   Bin 1720364 -> 0 bytes
- public/assets/voice/bgm/bgm-5.mp3                  |   Bin 867932 -> 0 bytes
- public/assets/voice/bgm/bgm-6.mp3                  |   Bin 3493345 -> 0 bytes
- public/assets/voice/bgm/ending.mp3                 |   Bin 508412 -> 0 bytes
- public/assets/voice/intro-a-full.mp3               |   Bin 69371 -> 0 bytes
- public/assets/voice/intro-b-full.mp3               |   Bin 96251 -> 0 bytes
  scripts/audit-localize.mjs                         |    48 +
  scripts/metrics-content.mjs                        |   141 +-
  scripts/release-check.mjs                          |     4 +-
@@ -423,5 +461,5 @@
  scripts/verify-ai-art-ledger.mjs                   |   165 +
  src/main.js                                        |    32 +-
  src/style.css                                      |    11 +-
- 278 files changed, 47093 insertions(+), 9914 deletions(-)
+ 270 files changed, 47643 insertions(+), 9914 deletions(-)
 ```

@@ -28,7 +28,7 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 4.87s[39m
+[32m✓ built in 6.19s[39m
 ✓ pfx-lite.js 打包完成：244 个特效 / 21 个分类
 ✓ dist/abyss.html + dist/abyss.js (846 KB)
 ! 跳过烬灯（jindeng.html）：根 jindeng.html 缺失，烬灯页面不在本次发布包内
@@ -48,10 +48,6 @@ missing asset: wall-niche.glb
 missing asset: wall.glb
 missing asset: banner.glb
 missing asset: statue-hand.glb
-missing asset: voice/bgm/bgm-1.mp3
-missing asset: voice/bgm/bgm-2.mp3
-missing asset: voice/bgm/bgm-3.mp3
-missing asset: voice/bgm/bgm-4.mp3
 ✓ dist/secret-realm.html + secret-realm.js (0.93 MB)
 - assets/scenes/alchemy-v3.png (1345 KB)
 - assets/scenes/cave-v3.png (1231 KB)
