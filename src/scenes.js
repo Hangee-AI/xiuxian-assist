@@ -1028,6 +1028,10 @@ let hourForceTip = '';
 function hourModalOpen() {
   if (!panelRoot || panelRoot.classList.contains('open')) return true;
   if (document.body.classList.contains('first-run') || document.body.classList.contains('opening')) return true;
+  // R-28：人物叫住卡与引导浮层都停在底栏正上方，会叠在同一处（#hour-guide z14 会压住叫住卡）；
+  // 叫住卡开着时引导浮层先让位，收起后 syncHourGuide 再摆回来。
+  const mcEl = document.getElementById('mind-call');
+  if (mcEl && mcEl.classList.contains('show')) return true;
   for (const id of ['fate-pick', 'act-card', 'yujian-return']) {
     const el = document.getElementById(id);
     if (el && !el.hidden) return true;
@@ -3051,7 +3055,9 @@ function toast(msg, ms = 1800) {
 let mindCallKey = '';
 function hideMindCall() {
   const el = document.getElementById('mind-call');
+  const wasShown = !!(el && el.classList.contains('show'));
   if (el) el.classList.remove('show');
+  if (wasShown && typeof syncHourGuide === 'function') syncHourGuide();
 }
 function showMindCall(scene) {
   const el = document.getElementById('mind-call');
@@ -3105,6 +3111,7 @@ function showMindCall(scene) {
     el.style.bottom = Math.max(96, lift) + 'px';
   } catch (_) { /* 保持 CSS 默认 */ }
   el.classList.add('show');
+  if (typeof syncHourGuide === 'function') syncHourGuide();
   clearTimeout(showMindCall._t);
   showMindCall._t = setTimeout(() => { if (mindCallKey === key) hideMindCall(); }, 15000);
 }
@@ -4638,7 +4645,6 @@ function bindDsl() {
         openPanel('dsl');
       }
     });
-    return;
   }
   const yy = document.getElementById('dsl-yield');
   if (yy) {
@@ -10452,34 +10458,10 @@ if (qsNpc) {
   }), 520);
 }
 /* 岗位上的路人：名字和立绘是抽的，来历按岗位写死，性情按标签接一句。
-   这样每个人都不一样，又不至于为一张脸编一整本传记。 */
-const CAST_INFO = {
-  dan: {
-    title: '丹房 · 守炉的人',
-    story: ['你在丹房门口第一次见他。他正把一筐药往里挪，怕你踩到。',
-      '他添柴不用眼睛看，听火声就知道该添几根。炸过一回炉，那以后没让人替他点过火。'],
-  },
-  sword: {
-    title: '剑冢 · 看剑的人',
-    story: ['剑冢风大。你上去那天，他正把一柄剑插回土里，风把话撕碎了，你只听清半句。',
-      '碑上的名字被磨平过一片，他不肯说是谁磨的。你若问，他就转过去看剑。'],
-  },
-  library: {
-    title: '藏经阁 · 抄经的人',
-    story: ['藏经阁的窗朝北，光一直不够。他抄经抄了半辈子，指尖是墨色。',
-      '他说抄错的字不要涂，留着，让人知道这里出过错。'],
-  },
-  elder: {
-    title: '宗门 · 长老',
-    story: ['他在广场上主持过很多回事。你测灵根那天，他念你的名字念得很快。',
-      '他记得山上每一个下去没上来的人，册子不离身。'],
-  },
-  wander: {
-    title: '山外 · 路上的人',
-    story: ['你是在山道拐角撞见他的。他背着个破了口的包袱，说山上的雾比山下白。',
-      '他不问你去哪儿，只说自己是路过的。'],
-  },
-};
+   这样每个人都不一样，又不至于为一张脸编一整本传记。
+   注：这张表放在 renderPeopleRail 里（不再是模块顶层 const）——rollup 会把「只在函数里用」
+   的顶层字面量延后初始化，而首屏 syncHud→renderPeopleRail 在模块初始化阶段就会跑，
+   存档里已有 state.cast（开过宗门/剑冢/藏经阁/迷雾森林面板）时会读成 undefined 崩在首屏。 */
 
 /* 后山秘境是否随这一版一起发布：轻量版没有 backhill.html，
    页面加载时先探一次，点「入后山秘境」时才不至于开出一个 404 空页。 */
@@ -12375,6 +12357,34 @@ function renderPeopleRail() {
     ? `<b>${readyN}</b> 件可交差　<b>${taskN}</b> 人托了事`
     : '眼下没人等你') + moodRow;
   // 岗位上的那些人：奇遇里露过一次面，就该在栏里有个位置，也有自己的来历
+  // （CAST_INFO 必须留在函数内初始化，见上方说明：顶层 const 会被 rollup 延后，首屏 syncHud 会踩空）
+  const CAST_INFO = {
+    dan: {
+      title: '丹房 · 守炉的人',
+      story: ['你在丹房门口第一次见他。他正把一筐药往里挪，怕你踩到。',
+        '他添柴不用眼睛看，听火声就知道该添几根。炸过一回炉，那以后没让人替他点过火。'],
+    },
+    sword: {
+      title: '剑冢 · 看剑的人',
+      story: ['剑冢风大。你上去那天，他正把一柄剑插回土里，风把话撕碎了，你只听清半句。',
+        '碑上的名字被磨平过一片，他不肯说是谁磨的。你若问，他就转过去看剑。'],
+    },
+    library: {
+      title: '藏经阁 · 抄经的人',
+      story: ['藏经阁的窗朝北，光一直不够。他抄经抄了半辈子，指尖是墨色。',
+        '他说抄错的字不要涂，留着，让人知道这里出过错。'],
+    },
+    elder: {
+      title: '宗门 · 长老',
+      story: ['他在广场上主持过很多回事。你测灵根那天，他念你的名字念得很快。',
+        '他记得山上每一个下去没上来的人，册子不离身。'],
+    },
+    wander: {
+      title: '山外 · 路上的人',
+      story: ['你是在山道拐角撞见他的。他背着个破了口的包袱，说山上的雾比山下白。',
+        '他不问你去哪儿，只说自己是路过的。'],
+    },
+  };
   const knownNames = new Set(people.map((p) => p.name));
   const castRows = Object.entries(state.cast || {})
     .filter(([, c]) => c && c.name && (!knownNames.has(c.name) || c.pid))
