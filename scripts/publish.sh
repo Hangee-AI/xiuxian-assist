@@ -90,6 +90,15 @@ mkdir -p "$ROOT/dist-share/src"
 for f in ui-r25.css ui-r25.js ui-r25-routes.js; do
   [ -f "$ROOT/src/$f" ] && cp -f "$ROOT/src/$f" "$ROOT/dist-share/src/$f"
 done
+# R23-D1 音效试听页（24 类 × 3 候选；只作试听，不接入主流程）
+if [ -f "$ROOT/docs/review/audio-audition/index.html" ] && [ -d "$ROOT/docs/review/audio-audition/audio" ]; then
+  rm -rf "$ROOT/dist-share/audio-audition"
+  mkdir -p "$ROOT/dist-share/audio-audition"
+  for f in index.html MANIFEST.md choices.md; do
+    [ -f "$ROOT/docs/review/audio-audition/$f" ] && cp -f "$ROOT/docs/review/audio-audition/$f" "$ROOT/dist-share/audio-audition/$f"
+  done
+  cp -Rf "$ROOT/docs/review/audio-audition/audio" "$ROOT/dist-share/audio-audition/audio"
+fi
 # 字体子集：shijing.html / 根 fonts.js / H2 标题页都会引用；H-07 起源 + H2 标题字体在 public/assets/fonts，兼容旧根路径
 FONT_SRC="$ROOT/public/assets/fonts"
 [ -f "$FONT_SRC/NotoSerifSC-subset.woff2" ] || FONT_SRC="$ROOT/assets/fonts"
@@ -264,6 +273,10 @@ done
 if [ -d "$ROOT/dist-share/src" ]; then
   mkdir -p "$PORT/src"
   cp -f "$ROOT/dist-share/src/"* "$PORT/src/"
+fi
+if [ -d "$ROOT/dist-share/audio-audition" ]; then
+  rm -rf "$PORT/audio-audition"
+  cp -Rf "$ROOT/dist-share/audio-audition" "$PORT/audio-audition"
 fi
 # 只同步 Vite index.html 真正引用的 assets。
 # 不能用 index-*.js 通配：dist/assets 里堆着多轮构建的历史 hash，

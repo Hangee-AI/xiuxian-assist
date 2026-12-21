@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灵墟 · 24 条关键音效试听页（R-23 D1）</title>
+<style>
+  :root { --bg:#16130f; --panel:#221c16; --panel2:#2b231b; --line:#4a3a2a; --gold:#e8c98a; --text:#efe6d6; --muted:#b9a98f; --red:#ff8a7a; --green:#9fd08a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:linear-gradient(180deg,#17130f,#100d0a); color:var(--text); font-family:"Noto Serif SC","Songti SC",serif; line-height:1.6; }
+  header { position:sticky; top:0; z-index:5; background:rgba(22,19,15,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:14px 20px; }
+  h1 { margin:0 0 4px; font-size:20px; color:var(--gold); letter-spacing:.04em; }
+  .sub { color:var(--muted); font-size:13px; }
+  .warn { color:var(--red); font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:18px 18px 80px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 18px; padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+  button { background:#3a2c1f; color:var(--text); border:1px solid #6a5137; border-radius:8px; padding:8px 12px; font:inherit; cursor:pointer; }
+  button:hover { background:#4a3827; }
+  .progress { color:var(--muted); font-size:13px; margin-left:auto; }
+  .item { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 14px; }
+  .item-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .item-title { font-size:17px; color:var(--gold); font-weight:700; }
+  .item-id { color:var(--muted); font-size:12px; font-family:ui-monospace,monospace; }
+  .badge { font-size:11px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+  .badge.key { color:var(--gold); border-color:#8a6a3d; }
+  .badge.rec { color:var(--green); border-color:#4f6b3d; }
+  .item-trigger { color:var(--muted); font-size:12.5px; }
+  .item-brief { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .rec-line { color:var(--green); font-size:12.5px; margin:0 0 10px; }
+  .cands { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; }
+  .cand { background:var(--panel2); border:1px solid #3c2f22; border-radius:10px; padding:10px 12px; }
+  .cand.picked { border-color:var(--gold); box-shadow:0 0 0 1px rgba(232,201,138,.35) inset; }
+  .cand.recommended { border-color:#4f6b3d; }
+  .cand-top { display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap; }
+  .letter { display:inline-flex; width:24px; height:24px; align-items:center; justify-content:center; border-radius:50%; background:#4a3827; color:var(--gold); font-weight:700; font-size:13px; }
+  .style { font-weight:600; }
+  .meta { color:var(--muted); font-size:12px; margin:4px 0 6px; }
+  audio { width:100%; height:34px; }
+  label.pick { display:flex; align-items:center; gap:6px; margin-top:8px; cursor:pointer; font-size:13px; color:var(--text); }
+  label.pick input { accent-color:var(--gold); }
+  .desc { color:var(--muted); font-size:12.5px; }
+  textarea#out { width:100%; min-height:220px; background:#120f0c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:12px; }
+  .foot { color:var(--muted); font-size:12px; margin-top:18px; }
+  .foot a { color:var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>灵墟 · 24 条关键音效试听页（R-23 D1）</h1>
+  <div class="sub">H4 12 类 / 36 条原样保留 + 新增 12 类 / 36 条 = 24 类 / 72 条候选；每条 A/B/C 单选（2–3 个候选）；<span class="warn">未选中的音效不得上线</span>；当前线上仍用旧 WebAudio 合成兜底。★ = R-23 关键 8 条；选择后导出 <code>choices.csv</code> / Markdown / JSON 交给 lead。</div>
+</header>
+<main>
+  <div class="toolbar">
+    <button id="export-csv" type="button">导出选择表 CSV</button>
+    <button id="copy-md" type="button">复制 Markdown 表</button>
+    <button id="export-json" type="button">导出 JSON</button>
+    <button id="clear" type="button">清空选择</button>
+    <span class="progress" id="progress">已选 0 / 24</span>
+  </div>
+  <div id="items"></div>
+  <div class="item">
+    <div class="item-head"><span class="item-title">导出预览</span></div>
+    <textarea id="out" readonly></textarea>
+  </div>
+  <div class="foot">
+    生成：<code>docs/review/audio-audition/tools/make_candidates.py</code> · 说明：<a href="audio/README.md">audio/README.md</a> · 清单：<a href="MANIFEST.md">MANIFEST.md</a> · 空表：<a href="choices.md">choices.md</a><br>
+    试听文件为项目原创程序化合成（MP3 128 kbps / 44.1 kHz / 单声道），无外部采样/录音/曲库；全部离线可用（无外链 / 无 CDN）；时长、响度见每条标注。
+  </div>
+</main>
+<script>
+const DATA = {"generated_at": "2026-12-20", "task": "R-23 D1", "generator": "docs/review/audio-audition/tools/make_candidates.py", "format": "MP3 128 kbps / 44.1 kHz / mono", "license": "项目原创程序化合成（numpy），无外部采样/录音/曲库", "loudness_target_lufs": -18.0, "before": "R-21 H4 12 类 / 36 候选（文件原样保留，不覆盖）", "items": [{"id": "01-click-confirm", "name": "点击 / 确认", "trigger": "菜单点击、返回、选项确认、按钮反馈", "brief": "短、暖、不抢旁白；木质 / 竹片 / 小铜磬三种手感。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "暖木最稳，连续点击不累耳，也不抢旁白。", "candidates": [{"duration": 0.47, "lufs": -18.0, "rms_db": -17.6, "peak_db": -1.4, "bytes": 7984, "id": "A", "style": "木鱼轻点", "desc": "暖木 + 一点纸气，圆润短促", "file": "audio/01-click-confirm-A.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -17.6, "peak_db": -1.2, "bytes": 7984, "id": "B", "style": "竹片 + 纸", "desc": "更轻更干，适合高频连点", "file": "audio/01-click-confirm-B.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -17.8, "peak_db": -3.0, "bytes": 7984, "id": "C", "style": "小铜磬", "desc": "短促暖铜，确认感更强", "file": "audio/01-click-confirm-C.mp3"}]}, {"id": "02-upgrade", "name": "升级", "trigger": "属性提升、技能升级、年度成长结算", "brief": "上行二音，木琴 / 铜磬 / 石磬，有“抬升”感但不刺耳。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "木琴上行最温和，成长感清楚且不刺耳。", "candidates": [{"duration": 0.575, "lufs": -18.0, "rms_db": -17.8, "peak_db": -6.8, "bytes": 9656, "id": "A", "style": "木琴上行", "desc": "木琴二音，温和上扬", "file": "audio/02-upgrade-A.mp3"}, {"duration": 0.575, "lufs": -18.0, "rms_db": -18.0, "peak_db": -7.2, "bytes": 9656, "id": "B", "style": "铜磬上行", "desc": "小铜磬二音，明亮但不刺", "file": "audio/02-upgrade-B.mp3"}, {"duration": 0.575, "lufs": -18.0, "rms_db": -17.8, "peak_db": -8.0, "bytes": 9656, "id": "C", "style": "石磬 + 竹", "desc": "低一点、更稳的石磬二音", "file": "audio/02-upgrade-C.mp3"}]}, {"id": "03-evolve", "name": "进化 / 破境成功", "trigger": "突破形态、进阶、破境成功、重大蜕变", "brief": "三连上行，比升级更长更庄重；竹木 / 铜磬 / 石磬。", "origin": "H4", "key": true, "recommend": "B", "recommend_reason": "铜磬三连带轻风，仪式感最强，收束干净。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -18.0, "peak_db": -7.7, "bytes": 10492, "id": "A", "style": "竹木三连", "desc": "三连上行，清润", "file": "audio/03-evolve-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.1, "peak_db": -8.3, "bytes": 10492, "id": "B", "style": "铜磬三连 + 风", "desc": "铜磬三连带轻风，仪式感", "file": "audio/03-evolve-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.0, "peak_db": -7.4, "bytes": 10492, "id": "C", "style": "石磬三连", "desc": "更沉更厚，适合大进阶", "file": "audio/03-evolve-C.mp3"}]}, {"id": "04-hit", "name": "受击", "trigger": "战斗命中、角色受伤、被命中、斗法吃招", "brief": "低频闷响 + 短促材质声；木 / 石 / 木铜，无电子尖啸。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "木声闷而短，无尖啸，连续受击不累耳。", "candidates": [{"duration": 0.47, "lufs": -18.0, "rms_db": -17.1, "peak_db": -3.1, "bytes": 7984, "id": "A", "style": "木头闷响", "desc": "木质感受击，闷而短", "file": "audio/04-hit-A.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -16.6, "peak_db": -4.8, "bytes": 7984, "id": "B", "style": "石头闷撞", "desc": "更沉的石质受击", "file": "audio/04-hit-B.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -17.2, "peak_db": -3.9, "bytes": 7984, "id": "C", "style": "木 + 铜混合", "desc": "带一点铜边的受击", "file": "audio/04-hit-C.mp3"}]}, {"id": "05-death", "name": "死亡", "trigger": "大限、身死、斗法败北", "brief": "低音下行收束，短尾；石 / 木 / 低铜钟。", "origin": "H4", "key": false, "recommend": "C", "recommend_reason": "低铜钟一记最庄重，收尾有分量且不拖长尾。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -15.2, "peak_db": -4.2, "bytes": 10492, "id": "A", "style": "低沉石音", "desc": "下行石音 + 短风", "file": "audio/05-death-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -16.0, "peak_db": -4.8, "bytes": 10492, "id": "B", "style": "木音下行", "desc": "木质感下行，克制", "file": "audio/05-death-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -16.4, "peak_db": -7.1, "bytes": 10492, "id": "C", "style": "低铜钟收束", "desc": "低铜钟一记，庄重", "file": "audio/05-death-C.mp3"}]}, {"id": "06-pickup", "name": "拾取", "trigger": "拾取道具、铜钱/灵石入袋、残页、战利品", "brief": "轻快两响，暖木 / 竹 / 暖铜，短促不啰嗦。", "origin": "H4", "key": false, "recommend": "C", "recommend_reason": "暖铜两响最像铜钱/灵石入袋，收获感明确。", "candidates": [{"duration": 0.444, "lufs": -18.0, "rms_db": -17.6, "peak_db": -6.3, "bytes": 7566, "id": "A", "style": "木片轻挑", "desc": "木片两响，轻巧", "file": "audio/06-pickup-A.mp3"}, {"duration": 0.444, "lufs": -18.0, "rms_db": -17.4, "peak_db": -6.0, "bytes": 7566, "id": "B", "style": "竹筒两响", "desc": "竹筒两响，干爽", "file": "audio/06-pickup-B.mp3"}, {"duration": 0.444, "lufs": -18.0, "rms_db": -17.7, "peak_db": -6.6, "bytes": 7566, "id": "C", "style": "铜钱入袋", "desc": "暖铜两响，有收获感", "file": "audio/06-pickup-C.mp3"}]}, {"id": "07-cannon", "name": "炮击", "trigger": "炮击、重法术、远程爆发", "brief": "低频炮膛 + 短气浪；石 / 木纸 / 铜，短尾不轰头。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "低频石炮有冲击但不轰头，重量感最合适。", "candidates": [{"duration": 0.549, "lufs": -18.0, "rms_db": -14.9, "peak_db": -3.6, "bytes": 9238, "id": "A", "style": "石炮闷响", "desc": "低频石炮 + 气浪", "file": "audio/07-cannon-A.mp3"}, {"duration": 0.549, "lufs": -18.0, "rms_db": -15.3, "peak_db": -2.6, "bytes": 9238, "id": "B", "style": "木纸炮", "desc": "木纸质感短噗，轻一点", "file": "audio/07-cannon-B.mp3"}, {"duration": 0.549, "lufs": -18.0, "rms_db": -14.8, "peak_db": -3.6, "bytes": 9238, "id": "C", "style": "铜炮膛音", "desc": "低铜膛音，厚重", "file": "audio/07-cannon-C.mp3"}]}, {"id": "08-impact", "name": "撞击 / 破坏", "trigger": "物体碰撞、落地、命中障碍、云游破坏（碎木/碎岩）", "brief": "中低频撞击 + 短裂纹噪声；木 / 石 / 纸木。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "木质撞击带短裂声，清楚且不喧宾夺主。", "candidates": [{"duration": 0.444, "lufs": -18.0, "rms_db": -17.1, "peak_db": -3.2, "bytes": 7566, "id": "A", "style": "木头撞击", "desc": "木质撞击带短裂声", "file": "audio/08-impact-A.mp3"}, {"duration": 0.444, "lufs": -18.0, "rms_db": -16.8, "peak_db": -4.3, "bytes": 7566, "id": "B", "style": "石块撞击", "desc": "石质撞击带砂砾", "file": "audio/08-impact-B.mp3"}, {"duration": 0.444, "lufs": -18.0, "rms_db": -17.1, "peak_db": -2.7, "bytes": 7566, "id": "C", "style": "纸木闷撞", "desc": "纸木混合，偏轻", "file": "audio/08-impact-C.mp3"}]}, {"id": "09-boss-phase", "name": "Boss 转阶段 / 遇敌", "trigger": "Boss 阶段切换、强敌登场、遇敌/斗法开始", "brief": "低鸣 + 两记重音，石鼓 / 铜钟 / 木风，庄重短促。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "石鼓两记 + 低鸣，转阶段压迫感足又短促。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -15.3, "peak_db": -6.8, "bytes": 10492, "id": "A", "style": "石鼓 + 低鸣", "desc": "石鼓两记 + 低鸣", "file": "audio/09-boss-phase-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -15.7, "peak_db": -6.7, "bytes": 10492, "id": "B", "style": "铜钟转阶段", "desc": "铜钟两记，仪式感", "file": "audio/09-boss-phase-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -14.9, "peak_db": -6.3, "bytes": 10492, "id": "C", "style": "木风低鸣", "desc": "木风低鸣，内敛", "file": "audio/09-boss-phase-C.mp3"}]}, {"id": "10-wave-combo", "name": "潮涌 / 连杀", "trigger": "连续击杀、潮涌波次、连击累积", "brief": "四连渐强短音，木片 / 竹筒 / 铜铃，节奏清楚。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "木片四连渐强，节奏清楚又不像电子提示音。", "candidates": [{"duration": 0.575, "lufs": -18.0, "rms_db": -18.3, "peak_db": -7.5, "bytes": 9656, "id": "A", "style": "木片四连", "desc": "木片四连渐强", "file": "audio/10-wave-combo-A.mp3"}, {"duration": 0.575, "lufs": -18.0, "rms_db": -18.2, "peak_db": -5.7, "bytes": 9656, "id": "B", "style": "竹筒四连", "desc": "竹筒四连，更干", "file": "audio/10-wave-combo-B.mp3"}, {"duration": 0.575, "lufs": -18.0, "rms_db": -18.6, "peak_db": -7.5, "bytes": 9656, "id": "C", "style": "铜铃四连 + 风", "desc": "铜铃四连带轻风", "file": "audio/10-wave-combo-C.mp3"}]}, {"id": "11-page-turn", "name": "翻页", "trigger": "命簿翻页、事件卡翻面、纸页翻动、卷页展开", "brief": "纸页摩擦为主，短、干、无长尾；单页 / 双页 / 厚纸木案。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "单页纸最干净，无长尾，翻页时不抢戏。", "candidates": [{"duration": 0.522, "lufs": -17.9, "rms_db": -20.6, "peak_db": -5.2, "bytes": 8820, "id": "A", "style": "单页纸", "desc": "单页翻动，干净", "file": "audio/11-page-turn-A.mp3"}, {"duration": 0.522, "lufs": -18.0, "rms_db": -20.9, "peak_db": -7.0, "bytes": 8820, "id": "B", "style": "双页翻动", "desc": "双页连续翻动", "file": "audio/11-page-turn-B.mp3"}, {"duration": 0.522, "lufs": -18.0, "rms_db": -18.7, "peak_db": -2.7, "bytes": 8820, "id": "C", "style": "厚纸 + 木案", "desc": "厚纸翻动带木案轻碰", "file": "audio/11-page-turn-C.mp3"}]}, {"id": "12-error", "name": "错误", "trigger": "操作失败、不可用、校验不通过", "brief": "两下低闷木/石，非蜂鸣、不刺耳；木鱼 / 石木 / 纸木。", "origin": "H4", "key": false, "recommend": "A", "recommend_reason": "木鱼两下是温和提醒，明确不是电子蜂鸣。", "candidates": [{"duration": 0.47, "lufs": -18.0, "rms_db": -17.4, "peak_db": -7.2, "bytes": 7984, "id": "A", "style": "木鱼两下", "desc": "木鱼两下，温和提醒", "file": "audio/12-error-A.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -17.3, "peak_db": -7.6, "bytes": 7984, "id": "B", "style": "石木两下", "desc": "石木两下，更沉", "file": "audio/12-error-B.mp3"}, {"duration": 0.47, "lufs": -18.0, "rms_db": -17.5, "peak_db": -5.8, "bytes": 7984, "id": "C", "style": "纸木两下", "desc": "纸木两下，偏轻", "file": "audio/12-error-C.mp3"}]}, {"id": "13-title-enter", "name": "标题进入", "trigger": "标题进入、开场入世、首次进入灵墟", "brief": "暖木/石低起，短而不拖；晨钟 / 竹木小调 / 石门卷页。", "origin": "R23-D1", "key": false, "recommend": "A", "recommend_reason": "低木暖场 + 轻风，一耳朵像推开山门。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -17.6, "peak_db": -7.3, "bytes": 10492, "id": "A", "style": "晨钟木磬", "desc": "低木磬 + 轻风，暖场", "file": "audio/13-title-enter-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -17.8, "peak_db": -8.5, "bytes": 10492, "id": "B", "style": "竹木小调", "desc": "两音入世，清润", "file": "audio/13-title-enter-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -16.9, "peak_db": -6.3, "bytes": 10492, "id": "C", "style": "石门卷页", "desc": "石质低推 + 纸卷", "file": "audio/13-title-enter-C.mp3"}]}, {"id": "14-card-flip", "name": "翻牌", "trigger": "事件卡/年度行动卡翻入、翻牌", "brief": "纸 + 木的短促翻面声；纸牌 / 竹片 / 厚纸落案。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "纸擦 + 木案轻碰最像翻牌，短促不拖。", "candidates": [{"duration": 0.496, "lufs": -18.0, "rms_db": -19.6, "peak_db": -4.8, "bytes": 8402, "id": "A", "style": "纸牌翻面", "desc": "纸擦 + 木案轻碰", "file": "audio/14-card-flip-A.mp3"}, {"duration": 0.496, "lufs": -18.0, "rms_db": -18.0, "peak_db": -1.9, "bytes": 8402, "id": "B", "style": "竹片弹卡", "desc": "竹响 + 纸尾，更脆", "file": "audio/14-card-flip-B.mp3"}, {"duration": 0.496, "lufs": -18.0, "rms_db": -18.3, "peak_db": -3.6, "bytes": 8402, "id": "C", "style": "厚纸落案", "desc": "厚纸翻 + 木案落定", "file": "audio/14-card-flip-C.mp3"}]}, {"id": "15-brush-write", "name": "落笔", "trigger": "落笔抄录、把这一世抄下来、结局落笔", "brief": "软笔扫纸，短、干、无电子感；软毫 / 枯笔 / 笔搁木案。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "两笔轻扫有书写感，圆润不刺耳。", "candidates": [{"duration": 0.601, "lufs": -18.0, "rms_db": -19.4, "peak_db": -3.1, "bytes": 10074, "id": "A", "style": "软毫落纸", "desc": "两笔轻扫 + 纸气", "file": "audio/15-brush-write-A.mp3"}, {"duration": 0.601, "lufs": -18.0, "rms_db": -20.2, "peak_db": -2.4, "bytes": 10074, "id": "B", "style": "枯笔轻扫", "desc": "更干更细的三笔", "file": "audio/15-brush-write-B.mp3"}, {"duration": 0.601, "lufs": -18.0, "rms_db": -18.5, "peak_db": -4.4, "bytes": 10074, "id": "C", "style": "笔搁木案", "desc": "一笔 + 木案轻碰", "file": "audio/15-brush-write-C.mp3"}]}, {"id": "16-seal-stamp", "name": "盖印 / 回执", "trigger": "盖印、换章、回执、必见卡落章", "brief": "落印闷响 + 短纸气；石印 / 木印 / 铜印。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "石印落纸稳重，回执/落章感最明确。", "candidates": [{"duration": 0.496, "lufs": -18.0, "rms_db": -17.3, "peak_db": -4.8, "bytes": 8402, "id": "A", "style": "石印落纸", "desc": "石质闷落 + 纸气", "file": "audio/16-seal-stamp-A.mp3"}, {"duration": 0.496, "lufs": -18.0, "rms_db": -17.5, "peak_db": -2.7, "bytes": 8402, "id": "B", "style": "木印落案", "desc": "木响 + 低铜边", "file": "audio/16-seal-stamp-B.mp3"}, {"duration": 0.496, "lufs": -18.0, "rms_db": -17.2, "peak_db": -6.2, "bytes": 8402, "id": "C", "style": "铜印落定", "desc": "低铜钟 + 纸尾", "file": "audio/16-seal-stamp-C.mp3"}]}, {"id": "17-ledger-settle", "name": "收账 / 账本结算", "trigger": "收账、账本结算、因果账动作成功", "brief": "木牌 + 铜钱 + 低音收束，短促有层次；木牌 / 铜钱 / 算盘。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "木牌合账 + 铜钱 + 低音，收账层次最清楚。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -17.2, "peak_db": -5.9, "bytes": 10492, "id": "A", "style": "木牌合账", "desc": "木牌两响 + 铜钱 + 低音", "file": "audio/17-ledger-settle-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -17.6, "peak_db": -7.7, "bytes": 10492, "id": "B", "style": "铜钱入匣", "desc": "三枚铜钱 + 低铜收束", "file": "audio/17-ledger-settle-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -17.6, "peak_db": -6.6, "bytes": 10492, "id": "C", "style": "算盘木珠", "desc": "四记短木 + 低木落定", "file": "audio/17-ledger-settle-C.mp3"}]}, {"id": "18-thunder", "name": "雷劫落雷", "trigger": "雷劫落雷、渡劫天雷、天象", "brief": "低频滚雷为主，暖石/铜垫底；闷雷 / 裂木雷 / 铜钟应雷。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "低频滚动有威压，无刺耳裂响，耳机也不炸。", "candidates": [{"duration": 1.228, "lufs": -18.0, "rms_db": -15.1, "peak_db": -1.9, "bytes": 20105, "id": "A", "style": "闷雷滚过", "desc": "低频滚动 + 短裂", "file": "audio/18-thunder-A.mp3"}, {"duration": 1.228, "lufs": -18.0, "rms_db": -16.3, "peak_db": -4.8, "bytes": 20105, "id": "B", "style": "裂木惊雷", "desc": "一记短裂 + 闷底", "file": "audio/18-thunder-B.mp3"}, {"duration": 1.228, "lufs": -18.0, "rms_db": -14.6, "peak_db": -3.8, "bytes": 20105, "id": "C", "style": "铜钟应雷", "desc": "低铜钟 + 远滚雷", "file": "audio/18-thunder-C.mp3"}]}, {"id": "19-sword-ring", "name": "剑鸣 / 出剑", "trigger": "剑鸣、出剑、剑冢拔剑", "brief": "暖铜泛音为主，短尾不刺；轻鸣 / 出鞘 / 石上磨剑。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "暖铜泛音干净，剑鸣记忆点强且不刺耳。", "candidates": [{"duration": 0.601, "lufs": -18.0, "rms_db": -17.9, "peak_db": -6.8, "bytes": 10074, "id": "A", "style": "铜剑轻鸣", "desc": "暖铜泛音一记", "file": "audio/19-sword-ring-A.mp3"}, {"duration": 0.601, "lufs": -18.0, "rms_db": -19.3, "peak_db": -7.1, "bytes": 10074, "id": "B", "style": "剑出鞘", "desc": "短风 + 后起剑鸣", "file": "audio/19-sword-ring-B.mp3"}, {"duration": 0.601, "lufs": -18.0, "rms_db": -19.5, "peak_db": -8.2, "bytes": 10074, "id": "C", "style": "石上磨剑", "desc": "短擦 + 剑鸣", "file": "audio/19-sword-ring-C.mp3"}]}, {"id": "20-break-fail", "name": "破境失败", "trigger": "破境失败、冲关失手", "brief": "下沉收束，短尾不颓；闷石 / 木琴断音 / 哑铜钟。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "闷石下沉克制，失败反馈明确但不刺耳。", "candidates": [{"duration": 0.81, "lufs": -18.0, "rms_db": -16.2, "peak_db": -5.1, "bytes": 13417, "id": "A", "style": "闷石下沉", "desc": "下行石音 + 短风", "file": "audio/20-break-fail-A.mp3"}, {"duration": 0.81, "lufs": -18.0, "rms_db": -17.6, "peak_db": -6.6, "bytes": 13417, "id": "B", "style": "木琴断音", "desc": "三音下行，失落感", "file": "audio/20-break-fail-B.mp3"}, {"duration": 0.81, "lufs": -18.0, "rms_db": -15.9, "peak_db": -5.1, "bytes": 13417, "id": "C", "style": "低铜哑钟", "desc": "一记闷钟，庄重", "file": "audio/20-break-fail-C.mp3"}]}, {"id": "21-skill", "name": "云游技能", "trigger": "云游五技（九剑/斩空诀/七十二剑/翻天印/万剑归一）", "brief": "短风 + 木/铜击点；九剑连鸣 / 斩空长锋 / 万剑齐落。", "origin": "R23-D1", "key": true, "recommend": "A", "recommend_reason": "三记快剑节奏清楚，五个技能共用也不单调。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -18.0, "peak_db": -6.9, "bytes": 10492, "id": "A", "style": "九剑连鸣", "desc": "三记快剑 + 短风", "file": "audio/21-skill-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -15.6, "peak_db": -3.2, "bytes": 10492, "id": "B", "style": "斩空长锋", "desc": "宽风 + 低木", "file": "audio/21-skill-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.0, "peak_db": -6.4, "bytes": 10492, "id": "C", "style": "万剑齐落", "desc": "密集短音 + 低铜", "file": "audio/21-skill-C.mp3"}]}, {"id": "22-echo", "name": "回响 / 残页浮现", "trigger": "回响、旧事回响、残页浮现", "brief": "软钟/纸页，有余韵但无长混响；远钟 / 残页 / 木磬。", "origin": "R23-D1", "key": false, "recommend": "A", "recommend_reason": "远钟双叠有余韵但不拖尾，回响感最准。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -17.5, "peak_db": -8.9, "bytes": 10492, "id": "A", "style": "远钟双叠", "desc": "两次软钟 + 轻风", "file": "audio/22-echo-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.1, "peak_db": -6.6, "bytes": 10492, "id": "B", "style": "残页轻浮", "desc": "纸页 + 软铃", "file": "audio/22-echo-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -16.4, "peak_db": -5.0, "bytes": 10492, "id": "C", "style": "空谷木磬", "desc": "木磬 + 轻风", "file": "audio/22-echo-C.mp3"}]}, {"id": "23-annual-action", "name": "年度行动反馈", "trigger": "年度行动（静修/游历/访友/营生/探秘境/休养/破境）", "brief": "短暖确认音，不抢阅读；木鱼 / 竹片 / 石磬。", "origin": "R23-D1", "key": false, "recommend": "A", "recommend_reason": "木鱼轻应两音短暖，不抢年度行动的阅读。", "candidates": [{"duration": 0.549, "lufs": -18.0, "rms_db": -17.2, "peak_db": -5.6, "bytes": 9238, "id": "A", "style": "木鱼轻应", "desc": "两记温和木音", "file": "audio/23-annual-action-A.mp3"}, {"duration": 0.549, "lufs": -18.1, "rms_db": -16.5, "peak_db": -1.0, "bytes": 9238, "id": "B", "style": "竹片扫过", "desc": "竹擦 + 轻响", "file": "audio/23-annual-action-B.mp3"}, {"duration": 0.549, "lufs": -18.0, "rms_db": -16.3, "peak_db": -3.9, "bytes": 9238, "id": "C", "style": "石磬一记", "desc": "石质暖磬", "file": "audio/23-annual-action-C.mp3"}]}, {"id": "24-lamp", "name": "后山观景 / 点灯", "trigger": "后山观景、点灯、灯火初亮", "brief": "暖磬 + 纸气/轻风，安静短促；灯火 / 纸灯笼 / 石灯。", "origin": "R23-D1", "key": false, "recommend": "A", "recommend_reason": "灯火初亮暖磬轻亮，点灯氛围到位且不喧闹。", "candidates": [{"duration": 0.627, "lufs": -18.0, "rms_db": -17.2, "peak_db": -5.1, "bytes": 10492, "id": "A", "style": "灯火初亮", "desc": "暖磬 + 轻气", "file": "audio/24-lamp-A.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.9, "peak_db": -7.6, "bytes": 10492, "id": "B", "style": "纸灯笼", "desc": "纸响 + 软铃", "file": "audio/24-lamp-B.mp3"}, {"duration": 0.627, "lufs": -18.0, "rms_db": -18.3, "peak_db": -7.6, "bytes": 10492, "id": "C", "style": "石灯点亮", "desc": "石轻碰 + 暖铃", "file": "audio/24-lamp-C.mp3"}]}]};
+const KEY = 'lingxu.audio-audition.choices.v1';
+const picked = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } })();
+const itemsEl = document.getElementById('items');
+const outEl = document.getElementById('out');
+const progressEl = document.getElementById('progress');
+
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(c) { return c.lufs != null ? `${c.lufs} LUFS` : (c.rms_db != null ? `RMS ${c.rms_db} dBFS` : '—'); }
+
+function render() {
+  itemsEl.innerHTML = DATA.items.map((it, idx) => {
+    const chosen = picked[it.id] || '';
+    const rec = (it.candidates.find((c) => c.id === it.recommend) || {});
+    const cands = it.candidates.map((c) => `
+      <div class="cand ${chosen === c.id ? 'picked' : ''} ${it.recommend === c.id ? 'recommended' : ''}" data-item="${esc(it.id)}" data-cand="${esc(c.id)}">
+        <div class="cand-top"><span class="letter">${esc(c.id)}</span><span class="style">${esc(c.style)}</span>${it.recommend === c.id ? '<span class="badge rec">推荐</span>' : ''}</div>
+        <div class="desc">${esc(c.desc)}</div>
+        <div class="meta">时长 ${c.duration}s · 响度 ${fmt(c)} · 峰值 ${c.peak_db != null ? c.peak_db + ' dBFS' : '—'} · ${(c.bytes/1024).toFixed(1)} KB</div>
+        <audio controls preload="metadata" src="${esc(c.file)}"></audio>
+        <label class="pick"><input type="radio" name="pick-${esc(it.id)}" value="${esc(c.id)}" ${chosen === c.id ? 'checked' : ''}> 选 ${esc(c.id)} · ${esc(c.style)}</label>
+      </div>`).join('');
+    return `<section class="item" id="item-${idx+1}" data-item="${esc(it.id)}">
+      <div class="item-head"><span class="item-title">${idx+1}. ${esc(it.name)}</span><span class="item-id">${esc(it.id)}</span><span class="badge">${esc(it.origin)}</span>${it.key ? '<span class="badge key">★ 关键</span>' : ''}</div>
+      <div class="item-trigger">触发：${esc(it.trigger)}</div>
+      <p class="item-brief">${esc(it.brief)}</p>
+      <div class="rec-line">推荐：${esc(it.recommend)} ${esc(rec.style || '')} — ${esc(it.recommend_reason || '')}</div>
+      <div class="cands">${cands}</div>
+    </section>`;
+  }).join('');
+  bind();
+  updateOut();
+}
+function bind() {
+  itemsEl.querySelectorAll('input[type=radio]').forEach((r) => {
+    r.addEventListener('change', () => {
+      const sec = r.closest('.item');
+      const itemId = sec.dataset.item || sec.querySelector('.cand').dataset.item;
+      picked[itemId] = r.value;
+      try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch {}
+      sec.querySelectorAll('.cand').forEach((c) => c.classList.toggle('picked', c.dataset.cand === r.value));
+      updateOut();
+    });
+  });
+  itemsEl.querySelectorAll('audio').forEach((a) => {
+    a.addEventListener('play', () => {
+      itemsEl.querySelectorAll('audio').forEach((b) => { if (b !== a) b.pause(); });
+    });
+  });
+}
+function rows() {
+  return DATA.items.map((it, idx) => {
+    const c = it.candidates.find((x) => x.id === picked[it.id]);
+    return { no: idx + 1, id: it.id, name: it.name, recommend: it.recommend || '', recommend_reason: it.recommend_reason || '', choice: picked[it.id] || '', style: c ? c.style : '', file: c ? c.file : '', note: '' };
+  });
+}
+function csv() {
+  const lines = ['序号,音效ID,音效名称,选择(A/B/C),候选风格,试听文件,备注'];
+  for (const r of rows()) lines.push([r.no, r.id, r.name, r.choice, r.style, r.file, r.note].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+  return lines.join('\n') + '\n';
+}
+function md() {
+  const lines = ['| 序号 | 音效ID | 音效名称 | 推荐 | 理由 | 选择(A/B/C) | 候选风格 | 备注 |', '|---:|---|---|---|---|---|---|---|'];
+  for (const r of rows()) lines.push(`| ${r.no} | ${r.id} | ${r.name} | ${r.recommend} | ${r.recommend_reason} | ${r.choice || ''} | ${r.style || ''} |  |`);
+  return lines.join('\n') + '\n';
+}
+function updateOut() {
+  const done = rows().filter((r) => r.choice).length;
+  progressEl.textContent = `已选 ${done} / ${DATA.items.length}`;
+  outEl.value = md();
+}
+function download(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById('export-csv').addEventListener('click', () => download('choices.csv', csv(), 'text/csv;charset=utf-8'));
+document.getElementById('export-json').addEventListener('click', () => download('choices.json', JSON.stringify({ picked, rows: rows() }, null, 2), 'application/json'));
+document.getElementById('copy-md').addEventListener('click', async () => {
+  const text = md();
+  try { await navigator.clipboard.writeText(text); } catch { outEl.select(); document.execCommand('copy'); }
+});
+document.getElementById('clear').addEventListener('click', () => {
+  for (const k of Object.keys(picked)) delete picked[k];
+  try { localStorage.removeItem(KEY); } catch {}
+  render();
+});
+render();
+</script>
+</body>
+</html>
