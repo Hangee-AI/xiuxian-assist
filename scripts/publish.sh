@@ -101,6 +101,8 @@ if [ -d "$FONT_SRC" ]; then
 fi
 # W6-15：第三方许可全文随发布树分发（根目录 + dist-share）
 [ -f "$ROOT/THIRD_PARTY_LICENSES.txt" ] && cp -f "$ROOT/THIRD_PARTY_LICENSES.txt" "$ROOT/dist-share/"
+# app-version.json 以根为准（含 webVersion；此前 dist-share 里的旧副本缺少 webVersion 导致线上口径不一致）
+[ -f "$ROOT/app-version.json" ] && cp -f "$ROOT/app-version.json" "$ROOT/dist-share/"
 # 只补发布目录里缺的：里面的图是压到显示尺寸的（pano 294KB vs 源码 1.2MB），
 # 用 cp -r 整目录覆盖会把线上体积撑大四倍
 # W6-15：补 endings（H-04X 8 张结局 CG；此前白名单遗漏导致发布树/线上缺失）
