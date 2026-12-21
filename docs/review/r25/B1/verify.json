@@ -1,0 +1,424 @@
+{
+ "screens": {
+  "a-title-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/art/w7/keyart-title-16x9.webp",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 108,
+     "y": 445,
+     "w": 380,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "a-title-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/art/w7/keyart-title-9x16.webp",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 20,
+     "y": 613,
+     "w": 350,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "a-event-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/gate-v3.jpg",
+      "ok": true
+     }
+    ],
+    "primary": null,
+    "opts": {
+     "x": 287,
+     "y": 393,
+     "w": 706,
+     "h": 212,
+     "inView": true
+    },
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "a-event-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/gate-v3.jpg",
+      "ok": true
+     }
+    ],
+    "primary": null,
+    "opts": {
+     "x": 27,
+     "y": 403,
+     "w": 336,
+     "h": 209,
+     "inView": true
+    },
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "a-map-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/sect-map-hi.jpg",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 925,
+     "y": 150,
+     "w": 210,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": {
+     "x": 124,
+     "y": 120,
+     "w": 1032,
+     "h": 125,
+     "inView": true
+    },
+    "sheet": null
+   }
+  },
+  "a-map-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/sect-map-hi.jpg",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 31,
+     "y": 248,
+     "w": 330,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": {
+     "x": 14,
+     "y": 139,
+     "w": 362,
+     "h": 189,
+     "inView": true
+    },
+    "sheet": null
+   }
+  },
+  "a-notes-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [],
+    "primary": null,
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "a-notes-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [],
+    "primary": null,
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-title-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/art/w7/keyart-title-16x9.webp",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 320,
+     "y": 713,
+     "w": 454,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-title-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/art/w7/keyart-title-9x16.webp",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 16,
+     "y": 767,
+     "w": 242,
+     "h": 61,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-event-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/gate-v3.jpg",
+      "ok": true
+     },
+     {
+      "src": "./public/assets/npc/a_02.png",
+      "ok": true
+     }
+    ],
+    "primary": null,
+    "opts": {
+     "x": 295,
+     "y": 613,
+     "w": 860,
+     "h": 118,
+     "inView": true
+    },
+    "mapNext": null,
+    "sheet": {
+     "x": 100,
+     "y": 468,
+     "w": 1080,
+     "h": 310,
+     "inView": true
+    }
+   }
+  },
+  "b-event-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/gate-v3.jpg",
+      "ok": true
+     },
+     {
+      "src": "./public/assets/npc/a_02.png",
+      "ok": true
+     }
+    ],
+    "primary": null,
+    "opts": {
+     "x": 25,
+     "y": 554,
+     "w": 340,
+     "h": 277,
+     "inView": true
+    },
+    "mapNext": null,
+    "sheet": {
+     "x": 10,
+     "y": 277,
+     "w": 370,
+     "h": 557,
+     "inView": true
+    }
+   }
+  },
+  "b-map-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/sect-map-hi.jpg",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 90,
+     "y": 451,
+     "w": 380,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-map-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [
+     {
+      "src": "./public/assets/scenes/sect-map-hi.jpg",
+      "ok": true
+     }
+    ],
+    "primary": {
+     "x": 18,
+     "y": 271,
+     "w": 354,
+     "h": 65,
+     "inView": true
+    },
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-notes-1280": {
+   "errors": [],
+   "metrics": {
+    "sw": 1280,
+    "cw": 1280,
+    "sh": 800,
+    "ch": 800,
+    "imgs": [],
+    "primary": null,
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  },
+  "b-notes-390": {
+   "errors": [],
+   "metrics": {
+    "sw": 390,
+    "cw": 390,
+    "sh": 844,
+    "ch": 844,
+    "imgs": [],
+    "primary": null,
+    "opts": null,
+    "mapNext": null,
+    "sheet": null
+   }
+  }
+ },
+ "interactions": {
+  "menu_route_note_b6": "原型路由 · 当前配置：B6 · backhill / yunjian\n后山秘境 → ./backhill.html?from=lingxu2d\n御剑云游 → ./yunjian.html?from=scenes",
+  "toast_backhill_b6": "原型：将前往 ./backhill.html?from=lingxu2d（B6 · backhill / yunjian）",
+  "title_primary_to": "event",
+  "a_result_stamp": "已清",
+  "event_next_to": "map",
+  "map_a_extra_visible": true,
+  "place_route_main": "原型路由 · 当前配置：main · shijing / yujian\n后山秘境 → ./shijing.html",
+  "place_route_b6": "原型路由 · 当前配置：B6 · backhill / yunjian\n后山秘境 → ./backhill.html?from=lingxu2d",
+  "b_result_visible": 1,
+  "errors": []
+ },
+ "lab": {
+  "1440": {
+   "errors": [],
+   "shell": {
+    "x": 104.796875,
+    "y": 113,
+    "width": 1230.390625,
+    "height": 769
+   }
+  },
+  "390": {
+   "errors": [],
+   "shell": {
+    "x": 38.015625,
+    "y": 171,
+    "width": 313.96875,
+    "height": 655
+   }
+  }
+ }
+}
