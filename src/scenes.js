@@ -2204,7 +2204,7 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
       <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
     </div>
     <div class="d4-conf-acts">
-      <button class="btn ghost" data-d4-back>再想想 · 返回三张卡</button>
+      <button class="btn ghost" data-d4-back>再想想 · ${opts.fromHand ? '返回三张卡' : '返回'}</button>
       ${altBtn}
       <button class="btn gold" data-d4-confirm>${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</button>
     </div>
