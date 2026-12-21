@@ -15,7 +15,7 @@ export const BACKHILL_GUIDE = Object.freeze({
 export const YUJIAN_HINT = Object.freeze({
   key: 'yujian',
   year: 18,
-  title: '云游',
+  title: '御剑云游',
   text: '舆图东边「御剑云游」（或右上「更多 → 御剑云游」）能飞三区，共 6 条见闻：每条带回灵石 +2、道行 +1，落地记一行游历账，不折本世年份。',
 });
 

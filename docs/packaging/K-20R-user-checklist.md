@@ -2,6 +2,8 @@
 
 > 2026-12-17 · 基线 `deliver/H-03W` @ `7000261` → `deliver/K-20R`
 > 原则：主体名、备案号、版号、联系方式、生效日期一律不编造；配置里统一留 `TODO(用户填写)`，界面会以橙色下划线显示，填完 `src/legal-config.js` 一处即可全站生效。
+>
+> **W8-D4 复核注记（2026-12-19）**：占位字段仍为 7 个（`effectiveDate` + `operator.6 字段`），未变；最新字段说明/示例/验法见 `docs/packaging/LEGAL-USER-FILL-1.0.md`。**填完后不要删除 `LEGAL_PLACEHOLDER` 常量**（`src/legal.js`/`src/main.js` 有 import）；验收用字段计数 = 0，而不是要求 `grep TODO(用户填写)` = 0（注释 `:5` 与常量 `:15` 保留属正常）。另：`publisher`/`address` 当前只在配置中、不渲染界面（待 lead 定）；K-20R 审计文档部分行号已漂移，以 `LEGAL-USER-FILL-1.0.md §1.2` 当前行号为准。
 
 ---
 

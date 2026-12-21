@@ -1,0 +1,46 @@
+{
+  "schema": "lingxu.rollback-targets.v1",
+  "recorded_at": "2026-12-19T03:31:53.890Z",
+  "recorded_at_cst": "2026-12-19T11:31:53+08:00",
+  "baseline_source": {
+    "repo": "Hangee-AI/xiuxian-assist",
+    "origin_main": "59085412ee594f1f2d7f6980fa23aa772ee6d027",
+    "package_version": "1.0.0-rc.2"
+  },
+  "release_repo": "https://github.com/Hangee-AI/xiuxian-little-game-.git",
+  "release_branch": "main",
+  "targets": {
+    "0.3.1": {
+      "release_tree_commit": "fb93cd5b14ede29edd3092c0d501c61a6dde8429",
+      "online_index_js": "index-BTZe5bSe.js",
+      "online_index_css": "index-CPny9rXW.css",
+      "source": "ROLLBACK-PLAYBOOK.md / release-snapshots/2026-12-18-0.4.0-live.json / release repo history"
+    },
+    "1.0-rc1": {
+      "release_tree_commit": "2a80d3d4ccf5fa39e6a6a0bdb9bc6792ca1b80da",
+      "online_index_js": "index-zR0I_6LY.js",
+      "online_index_css": "index-C8bpnKBU.css",
+      "online_scenes_sha1_10": "d3b60f4370",
+      "source": "docs/handoff/LEAD_NOTES.md 1.0-rc 上线回执 / release repo history"
+    },
+    "1.0-rc2": {
+      "release_tree_commit_documented": "2d5c76b",
+      "release_tree_commit_actual": "b0a83c94a816d6a41aee7f33d56d11e493ceecc6",
+      "discrepancy": "R-19/派单写发布树 2d5c76b；实测 2d5c76bcdaa89ed0751fae258d0be52f5dca1f25 是 assist 仓库 lingxu/integration 源码提交（REPORT_INT28），发布仓库 xiuxian-little-game- 无此对象；发布仓库 main rc2 提交为 b0a83c9（ls-remote + snapshot 实测，与 LEAD_NOTES 一致）。可执行回滚用 b0a83c9；2d5c76b 口径待 lead 定。",
+      "online_index_js": "index-DaFHhXu4.js",
+      "online_index_css": "index-B-9Cjs8w.css",
+      "online_scenes_sha1_10": "2485502b59",
+      "online_shijing_sha1_10": "3c25e8965b",
+      "online_yujian_sha1_10": "d568df0c4a",
+      "source": "release-snapshots/2026-12-19-1.0.0-rc2-live.json"
+    }
+  },
+  "next_release": {
+    "version": "1.0.0",
+    "release_tree_commit": "TODO(lead 发布时回填)",
+    "index_js": "TODO(lead 发布时回填)",
+    "index_css": "TODO(lead 发布时回填)",
+    "artifacts_sha256": "TODO(lead 发布时回填)",
+    "note": "1.0.0 实际构建与发布由 lead 执行；发布后立刻运行 rollback-publish.mjs snapshot 写入 release-snapshots/2026-12-19-1.0.0-live.json"
+  }
+}

@@ -11,6 +11,57 @@ const check = (name, ok, note = '') => {
   if (!ok) bad += 1;
 };
 
+/* ===================== R-21 H1 · 被否资产门禁 ===================== */
+// ① 主场景背景不得再出现被用户否决的 H-03 *-v3 场景图（含 12 场景 / 结局尾景 / 面板头图）。
+{
+  const scenesSrc = read('src/scenes.js');
+  const imgVals = [...scenesSrc.matchAll(/img:\s*['"]([^'"]*)['"]/g)].map((m) => m[1]);
+  const badSceneImg = imgVals.filter((v) => /-v3\.(?:webp|jpe?g|png)(?:[?#]|$)/i.test(v));
+  check('scenes.js 场景 img 不再引用 -v3 场景图', badSceneImg.length === 0,
+    badSceneImg.length ? `违规：${badSceneImg.join(', ')}` : `${imgVals.length} 处 img 均为旧图/非场景图`);
+
+  const EXPECT_OLD = {
+    gate: './assets/scenes/gate-v2.jpg',
+    map: './assets/scenes/sect-map-hi.jpg',
+    plaza: './assets/scenes/plaza.jpg',
+    library: './assets/pano/library.jpg',
+    forest: './assets/pano/forest.jpg',
+    alchemy: './assets/pano/alchemy.jpg',
+    sword: './assets/pano/sword.jpg',
+    realm: './assets/pano/realm.jpg',
+    tribulation: './assets/scenes/tribulation.jpg',
+    fu: './assets/pano/fu.jpg',
+    zhen: './assets/pano/zhen.jpg',
+    shop: './assets/pano/shop.jpg',
+  };
+  const missingOld = Object.entries(EXPECT_OLD)
+    .filter(([key, rel]) => {
+      const block = new RegExp(`\\n  ${key}: \\{[\\s\\S]*?\\n  \\},`).exec(scenesSrc);
+      return !block || !block[0].includes(`img: '${rel}'`);
+    })
+    .map(([key]) => key);
+  check('scenes.js 12 场景 img 一一指向旧图', missingOld.length === 0,
+    missingOld.length ? `未指向旧图：${missingOld.join(', ')}` : '12/12 旧图');
+}
+
+// ② 被否音频（W7 24 条 sfx-*.ogg + 5 首 ogg BGM）不得被主流程引用。
+//    仅查主流程页面/脚本（src/scenes.js、scenes.html 及构建后的 dist 对应文件）；
+//    src/audio.js / src/bgm.js / src/title-theme.js / src/yujian/* 的 W7 音频回滚由 H3/H4 卡处理。
+{
+  const VETO_AUDIO = /(?:sfx-[a-z0-9-]+\.ogg|(?:theme-title-01|bgm-(?:gate|main|backhill|tribulation)-01)\.ogg)/gi;
+  // dist/scenes.js 是整包（含 audio.js/bgm.js 共享 chunk），其中 W7 音频映射由 H3/H4 回滚；
+  // 这里先卡主流程源码与页面，构建产物侧的音频回滚随 H3/H4 合入后再扩断言。
+  const audioTargets = ['src/scenes.js', 'scenes.html', 'dist/scenes.html'].filter(exists);
+  const hits = [];
+  for (const rel of audioTargets) {
+    const txt = read(rel);
+    const found = [...new Set([...txt.matchAll(VETO_AUDIO)].map((m) => m[0]))];
+    if (found.length) hits.push(`${rel}: ${found.join(', ')}`);
+  }
+  check('被否 W7 音频未被主流程引用', hits.length === 0,
+    hits.length ? hits.join(' | ') : `${audioTargets.length} 个主流程文件均无 sfx-* / W7 ogg 引用`);
+}
+
 // 云游（3D 御剑外景）：独立页面与打包产物存在性
 check('yujian.html 存在', exists('yujian.html'));
 check('yujian.js 存在', exists('yujian.js'), exists('yujian.js') ? `${(fs.statSync(path.join(root, 'yujian.js')).size / 1024).toFixed(0)} KB` : '先跑 node scripts/build-yujian.mjs');
@@ -34,9 +85,9 @@ if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
 // W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
 // 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
-const EXPECTED_VERSION = '1.0.0-rc.2';
+const EXPECTED_VERSION = '1.0.0-rc.3';
 const pkgVersion = JSON.parse(read('package.json')).version;
-check('package.json 版本 = 1.0.0-rc.2', pkgVersion === EXPECTED_VERSION, pkgVersion);
+check('package.json 版本 = 1.0.0-rc.3', pkgVersion === EXPECTED_VERSION, pkgVersion);
 const legalSrc = read('src/legal-config.js');
 check('legal-config 版本读取 package.json',
   /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
@@ -212,7 +263,7 @@ const packSrc = read('scripts/pack.mjs');
 const packDirs = packSrc.match(/for \(const d of \[([^\]]+)\]\) \{\s*\n\s*copyDir\(`assets\/\$\{d\}`\)/);
 check('pack.mjs 打包目录包含 endings', !!packDirs && /'endings'/.test(packDirs[1]));
 
-// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（11 个路径）
+// W6-21 / P0-2：pack.mjs 与 publish.sh 的禁止音频清单必须一致（9 个路径；R-21 H3/H4 已放行两条 intro 旁白）
 const publishForbiddenMatch = publish.match(/^FORBIDDEN_AUDIO="([^"]+)"/m);
 const publishForbidden = publishForbiddenMatch
   ? publishForbiddenMatch[1].trim().split(/\s+/).sort()
@@ -223,11 +274,41 @@ const packForbidden = packForbiddenMatch
   : [];
 const forbiddenDiff = [...new Set([...publishForbidden, ...packForbidden])]
   .filter((f) => !publishForbidden.includes(f) || !packForbidden.includes(f));
-check('pack.mjs 与 publish.sh 禁止音频清单一致（11 个）',
-  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0,
-  publishForbidden.length === 11 && packForbidden.length === 11 && forbiddenDiff.length === 0
-    ? '11 个路径一致'
-    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+const introNarrAllowed = !publishForbidden.includes('assets/voice/intro-a-full.mp3')
+  && !publishForbidden.includes('assets/voice/intro-b-full.mp3')
+  && !packForbidden.includes('assets/voice/intro-a-full.mp3')
+  && !packForbidden.includes('assets/voice/intro-b-full.mp3');
+check('pack.mjs 与 publish.sh 禁止音频清单一致（9 个，intro 旁白已放行）',
+  publishForbidden.length === 9 && packForbidden.length === 9 && forbiddenDiff.length === 0 && introNarrAllowed,
+  publishForbidden.length === 9 && packForbidden.length === 9 && forbiddenDiff.length === 0 && introNarrAllowed
+    ? '9 个路径一致；intro-a-full.mp3 / intro-b-full.mp3 不在禁音名单'
+    : `publish.sh=${publishForbidden.length} / pack.mjs=${packForbidden.length} / introAllowed=${introNarrAllowed}${forbiddenDiff.length ? `，差异：${forbiddenDiff.join(', ')}` : ''}`);
+
+// R-21 H2/H4：标题字体与 OFL 许可随发布树同步（4 woff2 + 4 LICENSE）
+const FONT_FILES = [
+  'NotoSerifSC-subset.woff2', 'MaShanZheng-subset.woff2', 'ZCOOLXiaoWei-subset.woff2', 'LXGWWenKai-subset.woff2',
+  'LICENSE-NotoSerifSC.txt', 'LICENSE-MaShanZheng.txt', 'LICENSE-ZCOOLXiaoWei.txt', 'LICENSE-LXGWWenKai.txt',
+];
+const fontMissing = FONT_FILES.filter((f) => !exists(`public/assets/fonts/${f}`));
+const fontBytes = FONT_FILES.reduce((s, f) => s + (exists(`public/assets/fonts/${f}`) ? fs.statSync(path.join(root, 'public/assets/fonts', f)).size : 0), 0);
+check('public 字体与 OFL 许可齐全（4 woff2 + 4 LICENSE）',
+  fontMissing.length === 0,
+  fontMissing.length ? `缺：${fontMissing.join(', ')}` : `${FONT_FILES.length} 个文件 / ${fontBytes} B`);
+const fontSyncOk = FONT_FILES.every((f) => publish.includes(f)) && /R21_FONT_FILES/.test(publish);
+check('publish.sh 同步全部标题字体与 OFL 许可到 dist-share 与发布树',
+  fontSyncOk && /dist-share\/assets\/fonts/.test(publish) && /PORT\/assets\/fonts/.test(publish),
+  fontSyncOk ? 'R21_FONT_FILES 覆盖 4 woff2 + 4 LICENSE' : 'publish.sh 字体同步清单不完整');
+if (exists('dist-share/assets/fonts')) {
+  const shareFonts = fs.readdirSync(path.join(root, 'dist-share/assets/fonts'));
+  const miss = FONT_FILES.filter((f) => !shareFonts.includes(f));
+  const shareBytes = FONT_FILES.reduce((s, f) => s + (shareFonts.includes(f) ? fs.statSync(path.join(root, 'dist-share/assets/fonts', f)).size : 0), 0);
+  check('发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积）',
+    miss.length === 0,
+    miss.length ? `缺少：${miss.join(', ')}` : `${shareFonts.length} 个 / ${shareBytes} B`);
+} else {
+  check('发布目录字体与 OFL 覆盖 public 清单（文件数 / 体积）', fontMissing.length === 0,
+    'dist-share 未生成（发布阶段显式同步）');
+}
 
 // 玩法逻辑在 scenes.js（W7-K1 起共享代码在 dist/chunks/*.js），灵根金光层等样式在 scenes.html，合并检查。
 const chunkDir = path.join(root, 'dist/chunks');

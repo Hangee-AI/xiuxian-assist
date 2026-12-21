@@ -1,10 +1,42 @@
 # A-21 · 授权 / 合规 / 资产台账（100% 代码引用口径）
 
+> **W8-D1 同步（2026-12-19 · 分支 `deliver/W8-D1` · 基线 `origin/main @ 5908541`）**：W7 新增的 **88 条 BLOCKED** AI 美术（W7-B1 12 / W7-B2 60 / W7-B3 16，15,408,128 B）已逐条处置并产出 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（详见 §3.4 / §11）。处置分布：**可发布 0 · 需标注 76 · 替换 0 · 留待用户提交 12**；L-02 状态全部保持 `clearance=BLOCKED`（不改成 CLEAR）；88 条仍需用户提交 Steamworks AI 披露回执（G-04）与平台条款确认（G-08）。
+>
 > **v2 · 2026-12-16 · F-07 补证版**：基线更新到 `origin/main` @ `e9d7e94`；本轮只做「仓库内还能确认的来源补录 + 待提供缺口清单」，完整台账仍由 P-24 卡负责（`P-24-rights-ledger.md`），两边不是同一份。
 > 审校对象：`Hangee-AI/xiuxian-assist`，基线 `e9d7e94`（2026-12-16 clone）；v1 基线为 `432bc85`。
 > 范围：`docs/packaging/`、`README.md`、`src/`、`scripts/`、根目录 HTML、字体 / 音频 / 图片 / 3D / 视频引用、`package.json`、`package-lock.json`、`pnpm-lock.yaml`、LICENSE 类文件、`scripts/slim-manifest.json`。
 > 性质：只读审计，**不改源码**；本文只出账与风险，不做法律结论。查不到就写「未确认」。
 > 待用户 / lead 提供的材料单独成单：[A-21-user-provided-list.md](./A-21-user-provided-list.md)（26 条）。
+
+---
+
+## R-21 H4 热修补注（2026-12-19）· 授权待确认（标红）
+
+> 用户裁决：1.0-rc.3 先把 BGM 回旧 8 首、恢复两条进场旁白；以下 10 个文件 **均来自剪映素材库 / 剪映体系导出**，商用授权 **<span style="color:#c00;font-weight:700">待用户确认授权</span>**，本表不替用户拍板。
+
+| 编号 | 文件 | 用途（R-21 H4） | 来源 | 授权状态 | 若不确认，替代方案（二选一，不替用户拍板） |
+|---|---|---|---|---|---|
+| A-01 | `public/assets/voice/bgm/bgm-1.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出（`scripts/make-bgm-library.py` 记录） | <span style="color:#c00;font-weight:700">待用户确认授权</span> | ① CC0 曲库替换（见下方清单）；② 项目原创程序化重做（沿用 `scripts/lingxu_synth.py` 合成链路，按 0.4.0 听感重写 6 首日常曲） |
+| A-02 | `public/assets/voice/bgm/bgm-2.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-03 | `public/assets/voice/bgm/bgm-3.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-04 | `public/assets/voice/bgm/bgm-4.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-05 | `public/assets/voice/bgm/bgm-5.mp3` | 主菜单 / 场景日常曲 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-06 | `public/assets/voice/bgm/bgm-6.mp3` | 主菜单 / 场景日常曲 | `JOBS` 无第 6 首映射；疑与 `tiyuan-01.mp3` 同源 | <span style="color:#c00;font-weight:700">待用户确认授权</span>（且来源缺失） | 优先查明来源；查不到按 CC0 / 原创重做替换，或从曲库删去该曲 |
+| A-07 | `public/assets/voice/bgm/battle.mp3` | 战斗 / 渡劫 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | CC0 战斗曲替换，或原创程序化重做（短循环、鼓点/低弦） |
+| A-08 | `public/assets/voice/bgm/ending.mp3` | 大限 / 结局 | 剪映素材库导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | CC0 收束曲替换，或原创程序化重做（低钟 + 余韵） |
+| A-12 | `public/assets/voice/intro-a-full.mp3` | H3 进场 CG 旁白 A | 剪映 / TTS 体系导出；无 `-full` 生成脚本记录 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 改为「字幕 + `intro-amb.mp3` 环境音」（`intro-amb` 为项目脚本合成，可商用）；或原创真人重录 / 可商用 TTS 重做并留条款 |
+| A-13 | `public/assets/voice/intro-b-full.mp3` | H3 进场 CG 旁白 B | 同上 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+
+### 若不确认：CC0 / 原创重做候选来源清单（只列来源，不替用户选）
+
+| 用途 | 路径 ①：CC0 / 公共领域曲库（需逐条保存许可页与下载凭证） | 路径 ②：项目原创重做（无第三方权利负担） |
+|---|---|---|
+| 6 首日常 BGM | [OpenGameArt（CC0 筛选）](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=12&field_art_licenses_tid%5B%5D=4) · [FreePD（Public Domain）](https://freepd.com/) · [Kenney Audio（CC0）](https://kenney.nl/assets/category:Audio) | 用 `scripts/lingxu_synth.py` 的环形合成/混响/响度校准链路重写 6 首（D 宫五声 / 古琴 / 箫 / 远钟，60 BPM，96–120 s 无缝循环）；生成脚本与参数入库作凭证 |
+| 战斗 BGM | 同上（选 CC0 战斗/紧张循环，逐首登记） | 原创合成：低弦脉冲 + 鼓点 + 雷云噪声，90–120 s 循环 |
+| 结局 BGM | 同上（选 CC0 收束/静谧曲） | 原创合成：低钟 + 长余韵 + 主题回归 |
+| 两条进场旁白 | [Freesound（CC0 筛选）](https://freesound.org/search/?f=license%3A%22Creative+Commons+0%22) 仅作音效/环境素材，中文旁白仍建议自录 | ① 字幕 + `intro-amb.mp3`（现成、自有脚本合成）；② 原创真人重录并保存授权书；③ 使用有明确商用条款的 TTS 并归档账号/条款快照 |
+
+> 口径：以上 10 个文件在 rc.3 按用户裁决先回旧/回补，**但授权未确认前不得对外宣称「已授权 / 可商用」**；若用户最终不能确认剪映商用授权，按上表替换。详见 `docs/handoff/REPORT_R21-H4.md`。
 
 ---
 
@@ -89,19 +121,19 @@
 
 | 编号 | 文件 | 代码出处 | 是否随包 | 来源 / 生成方式 | 许可 | 可否商用 | 署名 | 时长 | 试听 | 状态 | 修复动作 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| A-01 | `assets/voice/bgm/bgm-1.mp3` | `src/bgm.js:16-17` | 是（意图） | 本机 `Music/11月9日(1).mp3` → 剪映导出 → `make-bgm-library.py` 转码 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 找剪映会员商用条款、导出记录、购买凭证；补不到就换曲 |
-| A-02 | `bgm-2.mp3` | 同上 | 是（意图） | `11月9日(2).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-03 | `bgm-3.mp3` | 同上 | 是（意图） | `11月9日(3).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-04 | `bgm-4.mp3` | 同上 | 是（意图） | `11月9日(5).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-05 | `bgm-5.mp3` | 同上 | 是（意图） | `11月9日(6).mp3` | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
-| A-06 | `bgm-6.mp3` | `src/bgm.js:17` | 是（意图） | **`JOBS` 没有第 6 首的映射；来源完全未知**。`scripts/slim-manifest.json` 记 `bgm-6.mp3` 与 `assets/music/tiyuan-01.mp3` 的 out 同为 **2,620,021 字节**，疑同一文件 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 先查明文件从哪来（是否为心渊曲副本）；查不到就替换或删除该曲目 |
-| A-07 | `assets/voice/bgm/battle.mp3` | `src/bgm.js:18`；`setMode` 在 `src/bgm.js:544` | 是（意图） | 本机 `战斗.mp3` → 剪映导出 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-01；另确认 `setMode` 是否接上（当前 `src/` 无调用，曲目实际不播） |
-| A-08 | `assets/voice/bgm/ending.mp3` | `src/bgm.js:19`；`playEnding` 在 `src/bgm.js:573` | 是（意图） | 本机 `结束语.mp3` → 剪映导出 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-01 |
+| A-01 | `assets/voice/bgm/bgm-1.mp3` | `src/bgm.js`（R-21 H4 回 0.4.0 曲库） | 是（R-21 H4 回补） | 本机 `Music/11月9日(1).mp3` → 剪映导出 → `make-bgm-library.py` 转码 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 找剪映会员商用条款、导出记录、购买凭证；不能确认则按 R-21 H4 替代清单换 CC0 / 原创重做 |
+| A-02 | `bgm-2.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(2).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-03 | `bgm-3.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(3).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-04 | `bgm-4.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(5).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-05 | `bgm-5.mp3` | 同上 | 是（R-21 H4 回补） | `11月9日(6).mp3` | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
+| A-06 | `bgm-6.mp3` | `src/bgm.js`（R-21 H4 回 0.4.0 曲库） | 是（R-21 H4 回补） | **`JOBS` 没有第 6 首的映射；来源完全未知**。`scripts/slim-manifest.json` 记 `bgm-6.mp3` 与 `assets/music/tiyuan-01.mp3` 的 out 同为 **2,620,021 字节**，疑同一文件 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span>（来源缺失） | 先查明文件从哪来（是否为心渊曲副本）；不能确认则替换为 CC0 / 原创重做，或删除该曲目 |
+| A-07 | `assets/voice/bgm/battle.mp3` | `src/bgm.js`（R-21 H4 战斗/渡劫映射） | 是（R-21 H4 回补） | 本机 `战斗.mp3` → 剪映导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同 A-01；R-21 H4 已把 `setScene('tribulation')` / `setMode('battle')` 接到该曲 |
+| A-08 | `assets/voice/bgm/ending.mp3` | `src/bgm.js`（R-21 H4 `playEnding` 映射） | 是（R-21 H4 回补） | 本机 `结束语.mp3` → 剪映导出 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同 A-01 |
 | A-09 | `assets/music/tiyuan-01.mp3` | `src/abyss/audio.js:103` | 是（意图） | 心渊自建层；仓库无生成脚本、无来源记录 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 补来源；补不到就换曲 |
 | A-10 | `assets/music/battle.mp3` | `src/abyss/audio.js:104` | 是（意图） | 心渊战斗层；与主曲库同名不同目录；来源未注明 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同 A-09 |
 | A-11 | `assets/voice/intro-amb.mp3` | `src/pano.js:1799` | 是（意图） | **项目内合成**：山风 + 松涛 + 远钟（`scripts/make-ambient.py`，numpy 合成） | 自有代码生成 | 是 | 否 | **64 秒**（脚本 `DUR=66`，首尾交叉淡化后 64s 循环） | 未试听 | 部分确认 | 保留生成脚本与参数作为凭证；文件入包后实际听一遍 |
-| A-12 | `assets/voice/intro-a-full.mp3` | `src/pano.js:1879` | 是（代码期望） | 代码找整段文件；`make-narration.py` 只产出分句 `intro-a-1..3`，**没有生成 `-full` 的脚本**；`slim-manifest` 的 `dist-share/assets/voice/` 无该条目 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 确认文件是否存在；不存在则改代码找分句，或重生成整段并保留条款 |
-| A-13 | `assets/voice/intro-b-full.mp3` | `src/pano.js:1891` | 是（代码期望） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
+| A-12 | `assets/voice/intro-a-full.mp3` | `src/pano.js:1879`；R-21 H4 `publish.sh` 回补 | 是（R-21 H4 回补，H3 进场 CG 用） | 代码找整段文件；`make-narration.py` 只产出分句 `intro-a-1..3`，**没有生成 `-full` 的脚本**；来源归入剪映 / TTS 体系 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 不能确认则改「字幕 + `intro-amb.mp3`」或重录 / 可商用 TTS 重做并留条款 |
+| A-13 | `assets/voice/intro-b-full.mp3` | `src/pano.js:1891`；R-21 H4 `publish.sh` 回补 | 是（R-21 H4 回补，H3 进场 CG 用） | 同上 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 未确认 | 未确认 | 未试听 | <span style="color:#c00;font-weight:700">待用户确认授权</span> | 同上 |
 | A-14 | `assets/voice/intro-a-1.mp3` | `scripts/make-narration.py` 输出 | 是（若生成） | edge-tts `zh-CN-YunjianNeural`，`rate -18%`、`pitch -22Hz`，再 asetrate / atempo / 混响 / loudnorm | 未确认（TTS 服务条款与音色商用权未归档） | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 确认实际用的是 edge-tts 免费接口还是 Azure 正式订阅；保存账号、音色、条款快照 |
 | A-15 | `intro-a-2.mp3` | 同上 | 是（若生成） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
 | A-16 | `intro-a-3.mp3` | 同上 | 是（若生成） | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 未试听 | 未确认 | 同上 |
@@ -181,6 +213,17 @@
 | I-12 | `docs/` 截图 / 交接产物 | 106 个受版本控制的二进制 | `docs/assist-input/`、`docs/handoff/artifacts/` 等 | 文档证据，不是发行素材 | 否 | 已确认 | 不参与商店包授权，但对外发 press kit 时仍需确认截图内无第三方素材 |
 
 **AI 小结**：2D 151 张 + 剑狱内嵌 40 张全部是「AI 生成 + 人工挑选 / 后处理」；3D 40 个具体路径、视频 2 段也含 AI 生成（另有 3 个 Fab 烘焙 GLB 不属于 AI）。**没有任何一组有完整的生成记录 / 平台商用条款 / 原始母版归档**。最危险的是 I-02（pano 去水印）与 I-10（视频去水印）；I-13 是 v2 新发现，风险等级与 I-02 同级（同样是无记录 + 可能免费档）。
+
+### 3.4 W7 新增 88 条 BLOCKED（W8-D1 同步 · 2026-12-19）
+
+> 逐条 88 行（资产路径 / 来源 / 当前状态 / 处置 / 依据 / 剩余风险 / 用途 / 字节 / sha256）见 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)；本节只同步分组与口径。A-21 v2 的 §3.1 仍为 2026-12-16 基线统计，不含 W7 增量。
+
+| 编号 | 资产组 | 数量 | 字节 | 代码/证据出处 | 生成工具 | 生成记录 | 随包 | 许可/商用 | 平台披露 | 状态 | 处置 | 剩余风险 |
+|---|---|---:|---:|---|---|---|---|---|---|---|---|---|
+| I-15 | W7-B1 主视觉 Key Art（3 张 × 16:9/9:16 × JPG/WebP） | 12 | 3,263,982 | `public/assets/art/w7/**`；`docs/packaging/W7-gallery/manifest.json`；`deliver/W7-B1/prompts.json`、`process_w7_b1.py`（`origin/deliver/W7-B1` / `origin/lingxu/integration`） | 平台 `GenerateImage` 文生图（2026-12-18） | prompt/原始尺寸/raw sha256 有；**模型/权重/版本/seed 未返回**；raw 带「AI生成」角标，后处理裁底 9%（raw 不入库） | 是（已接线标题/云游/后山/landing） | **未确认**（平台商用条款/模型权重未归档） | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **留待用户提交** | 高：平台条款与去角标合规待用户/平台确认；G-04/G-08 未闭环；若不允许则转替换 |
+| I-16 | W7-B2 高光事件插画（30 张 × JPG/WebP） | 60 | 9,466,258 | `public/assets/cg/w7-e*.{jpg,webp}`；`deliver/W7-B2/prompts.json`、`process_w7_b2.py`、`output-manifest.json`；`docs/review/w7/B2/integration-check.json` | 平台 `GenerateImage` 文生图（2026-12-19） | 同上；30/30 人工检视 PASS（e13/e23/e26 重生去伪字） | 是（已接线 `src/data_events_ext15.js` 事件卡） | **未确认** | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **需标注** | 高：平台条款/去角标待确认；已接线玩家可见路径；G-04/G-08 未闭环 |
+| I-17 | W7-B3 立绘（12 人 + 阿蘅 4 表情，透明底 PNG8） | 16 | 2,677,888 | `public/assets/npc/w7/**`；`deliver/W7-B3/prompts.json`、`process_w7_b3.py`、`output-manifest.json`；`docs/review/w7/B3/verify-report.json` | 平台 `GenerateImage` 文生图（2026-12-19） | 同上；16/16 透明底 PNG8 ≤200KB；4 张弃稿未入库 | 是（已接线 `src/scenes.js` / `src/data_events_ext16.js`） | **未确认** | Steam 预生成 AI 披露：是 | `in_package` / **BLOCKED** | **需标注** | 高：平台条款/去角标待确认；已接线玩家可见面板/事件卡；未见第三方 IP/真人肖像（内部审阅）；G-04/G-08 未闭环 |
+| **合计** | — | **88** | **15,408,128** | — | — | — | — | — | — | **0 CLEAR / 88 BLOCKED** | **可发布 0 / 需标注 76 / 替换 0 / 留待用户提交 12** | 88 条共用用户侧 Steamworks 回执 + 平台条款确认 |
 
 ---
 
@@ -295,6 +338,7 @@
 - 「全部美术 / 音频 / 视频素材已获商用授权」——**不成立**：2D 六组、3D 三组、视频一组、BGM 10 首、旁白 6 句均未确认。
 - 「BGM 已清理版权 / 可商用」——**不成立**：主曲库来自剪映导出，`bgm-6` 来源缺失，心渊两首来源未注明。
 - 「AI 图片 / 视频版权已清」——**不成立**：无生成记录、无平台商用条款、存在去水印事实。
+- 「W7-B1/B2/B3 88 条 AI 图已清权 / 已可商用」——**不成立**：平台 `GenerateImage` 模型/权重/商用条款未归档，去「AI生成」角标待确认，L-02 仍全部 `BLOCKED`；逐条处置见 [AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（可发布 0 / 需标注 76 / 替换 0 / 留待用户提交 12）。
 - 「3D 资产均为原创 / 已授权」——**不成立**：Aholo 条款未归档，20 个 `textured (n).glb` 仅记「从 Downloads 下的一批」，心渊 9 个 GLB 无来源；另有 15 个 Fab/Megascans 包在用，其中 3 个已烘成 `beech/rocks/grass.glb`。
 - 「3D 资产全部由 AI 生成」——**也不成立**：Fab 扫描件不是 AI，`petal3d` 的 3 个 glb 是 Fab 烘焙件；Steam AI 披露应按「AI 与非 AI 混合」写。
 - 「所有 AI 图都是豆包 / 即梦出的」——**不成立**：仓库还有 Aholo `multimodalToImage`（`scripts/gen-image.mjs`、`gen-art.mjs`）与 Meowa（`scripts/build-meowa-manifest.py`）两条管线。
@@ -412,4 +456,15 @@
 
 ---
 
-*A-21 v2（F-07 补证）· 2026-12-16 · 只读审计，未改源码；完整台账见 P-24。*
+## 11. W8-D1 同步：88 条 BLOCKED 逐条处置索引（2026-12-19）
+
+- **台账**：[AI-ART-LEDGER-v3.md](./AI-ART-LEDGER-v3.md)（88 行逐条：资产路径 / 来源 / 当前状态 / 处置 / 依据 / 剩余风险 + 用途 + 字节/sha256 附录）。
+- **范围**：`docs/packaging/L-02-rights-ledger.json` 中 `clearance=BLOCKED` 的 88 条：W7-B1 12 / W7-B2 60 / W7-B3 16，合计 15,408,128 B。
+- **处置分布**：**可发布 0 · 需标注 76（B2 60 + B3 16）· 替换 0 · 留待用户提交 12（B1 12）**；88 条 L-02 状态全部保持 `BLOCKED`（不改成 CLEAR）。
+- **用户侧剩余**：88 条共用 1 份 Steamworks AI 披露回执（G-04，`docs/packaging/asset-receipts/steamworks-ai-receipt.*`）+ 平台 `GenerateImage` 商用/去标识条款确认（G-08）；配套可粘贴稿见 `docs/packaging/STEAM-AI-DISCLOSURE.md`（W8-D2 分支）。
+- **复核命令**：`node scripts/verify-ai-art-ledger.mjs`（核对 v3 逐条表 ↔ L-02 88 条、处置分布、附录与源文件 sha256、A-21 同步标记）。
+- **对外表述红线**：制作名单与 README 如实写「AI 辅助美术（人工筛选/修整）+ 程序化音效 + 原创文本」，**不写「全手绘」「零 AI」**。
+
+---
+
+*A-21 v2（F-07 补证）· 2026-12-16 · 只读审计，未改源码；完整台账见 P-24。W8-D1 增量同步见文首与 §3.4/§11（2026-12-19）。*

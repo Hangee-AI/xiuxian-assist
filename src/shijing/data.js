@@ -7,8 +7,8 @@ export const SCENES = [
     id: 'back',
     no: '壹',
     name: '后山',
-    title: '后山 · 山坳',
-    sub: '三界门径并立在山坳里，风从三道门里各走各的。',
+    title: '后山秘境 · 山坳',
+    sub: '三界门径，都在后山秘境这一道山坳里。',
     points: [
       {
         id: 'sj_back_1',

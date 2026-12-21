@@ -1,6 +1,8 @@
 /* W7-A1 · 序章 30 秒「入墟」
  * ------------------------------------------------------------------
- * 点「启航 / 新开一世」进 scenes.html?first=1 后，先走这一段：
+ * R-21 H3：12.5s 文字序章默认停用（进场 CG 回旧版：标题 → 山门全景 intro-a/b + 旁白 + amb
+ *   → 叩门入宗 → 身份 → 首卡）；保留 ?prologue=1 开关可回看，且与 opening-cg 二选一。
+ * 点「启航 / 新开一世」进 scenes.html?first=1&prologue=1 时才走这一段：
  *   水墨卷轴展开 → 山门主视觉 → 旁白字幕（纯字幕 + WebAudio 合成音，不依赖被禁音频）
  *   → 交回既有首局「你是谁」面板（第一个可点选择）。
  * 可随时跳过；尊重 skipIntro / reduceMotion / ?nointro=1。
@@ -250,6 +252,12 @@ export function runPrologue({ onDone } = {}) {
   const qs = new URLSearchParams(location.search);
   const st = readSettings();
   if (qs.get('nointro') === '1' || st.skipIntro) {
+    setTimeout(done, 0);
+    return null;
+  }
+  /* R-21 H3：默认停用；只有显式 ?prologue=1 才回看这段文字序章。 */
+  if (qs.get('prologue') !== '1') {
+    window.__prologue = { active: false, disabled: true };
     setTimeout(done, 0);
     return null;
   }

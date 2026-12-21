@@ -1,0 +1,27 @@
+{
+  "task": "W8-B-MIX",
+  "title": "Steam 胶囊图（新旧混排：H2 标题定稿 A + keyart-title-16x9）",
+  "source": "docs/review/r21/H5/shots/1920x1080/01-title.png",
+  "source_commit": "00ead95（H5 真实构建走查）；基线 1868dd9",
+  "note": "616×353 / 460×215 为整幅标题页等比缩放；1920×620 取标题页 y=90..710 保留标题与山门。清权/授权状态沿用 L-02（标题背景 keyart-title 系列 BLOCKED 待闭环），不宣称已清权。",
+  "items": [
+    {
+      "file": "capsule_main_616x353.png",
+      "dimensions": "616×353",
+      "bytes": 327941,
+      "sha256": "bafcccd3f01ffe06b070bd09a705f0d3e47b645951069e689ffe0fb734c66c43"
+    },
+    {
+      "file": "capsule_header_460x215.png",
+      "dimensions": "460×215",
+      "bytes": 160816,
+      "sha256": "eefcaf9200e46439f3bbeeab007d43a51bac1c554d06dd858f7604d46733f7fa"
+    },
+    {
+      "file": "capsule_hero_1920x620.png",
+      "dimensions": "1920×620",
+      "bytes": 1512732,
+      "sha256": "0dd8afcbbef896a1ee4c1c80ca839165a4ef9b53a79a557953aef3c1cb585119"
+    }
+  ]
+}

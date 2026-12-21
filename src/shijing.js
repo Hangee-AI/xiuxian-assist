@@ -875,7 +875,7 @@ function renderExploreIntro() {
   const dead = life.isDead(saveState);
   const weak = vitals.hpRatio(saveState) < 0.25;
   if (exKicker) exKicker.textContent = '后山秘境 · 寻物试炼';
-  if (exTitle) exTitle.textContent = '入山寻物';
+  if (exTitle) exTitle.textContent = '开始寻物';
   if (exStatus) {
     exStatus.innerHTML = `<span class="ex-stat">入山 <b>${st.runs}</b> 次</span>`
       + `<span class="ex-stat">信物累计 <b>${st.tokens}</b> · 身上 <b>${st.tally}</b>/3</span>`
@@ -894,14 +894,14 @@ function renderExploreIntro() {
         · 已看全一景 4 处观景点，下一趟入山自带该景线索；观景录与旧观景笺照旧保留。
       </div>
       <p>${ready.length ? `观景录已看全：${esc(ready.join('、'))}——今日入山自带这些景的线索。` : '观景录还没看全哪一景；进去先循光看一处，能少走弯路。'}</p>
-      ${st.active ? '<p style="color:#7b3227">上一趟入山还没收束，点「入山寻物」继续。</p>' : ''}
+      ${st.active ? '<p style="color:#7b3227">上一趟入山还没收束，点「开始寻物」继续。</p>' : ''}
     </div>`;
   }
   if (exLog) exLog.innerHTML = '';
   const note = dead ? '这一世已到头，不能再入山。' : weak ? '气血太虚（不足两成半），先从主账本养伤再来。' : '进度会写进命簿；中途合上，下次回来可接着走。';
   if (exFoot) {
     exFoot.innerHTML = `<span class="ex-note">${esc(note)}</span><div class="ex-btns">`
-      + `<button class="p-btn" type="button" data-ex-action="start" ${dead || weak ? 'disabled' : ''}>${st.active ? '继续入山寻物' : '入山 · 寻物（1 年寿元）'}</button>`
+      + `<button class="p-btn" type="button" data-ex-action="start" ${dead || weak ? 'disabled' : ''}>${st.active ? '继续寻物' : '开始寻物（1 年寿元）'}</button>`
       + '<button class="p-btn" type="button" data-ex-action="journal">翻观景录</button>'
       + '<button class="p-btn" type="button" data-close="explore">合上</button></div>';
   }
@@ -1022,7 +1022,7 @@ function startNewExploreRun() {
   updateHud();
   if (curId !== 'back') go('back');
   renderExplore();
-  toast('入山寻物 · 气力 ' + run.stamina + ' 点');
+  toast('开始寻物 · 气力 ' + run.stamina + ' 点');
 }
 
 function actExplore(id) {
@@ -1781,7 +1781,7 @@ async function init() {
   setTimeout(() => { if (openingEl && openingEl.parentNode) openingEl.parentNode.removeChild(openingEl); }, 950);
   setTimeout(() => { if (hintEl) hintEl.classList.add('dim'); }, 15000);
   try {
-    if (saveState && life.ensure(saveState).shijing.run) toast('上一趟后山寻物还没收束，可从「入山寻物」接着走。');
+    if (saveState && life.ensure(saveState).shijing.run) toast('上一趟后山寻物还没收束，可从「开始寻物」接着走。');
   } catch { /* ignore */ }
   window.__shijing.scene = () => curId;
   window.__shijing.quality = QUALITY.name;

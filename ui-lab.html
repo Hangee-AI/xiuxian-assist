@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵墟 R25 · UI 方向实验室</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --lab-bg: #0b0d12;
+      --lab-panel: #12161f;
+      --lab-line: rgba(232, 201, 138, .18);
+      --lab-ink: #ece2cc;
+      --lab-dim: rgba(236, 226, 204, .52);
+      --lab-gold: #e8c98a;
+      --lab-gold-hi: #f7e3b6;
+      --lab-red: #c96555;
+      --serif: "Lingxu Serif", "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--lab-bg); color: var(--lab-ink); font-family: var(--sans); }
+    body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+    .lab-bar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap;
+      padding: 10px 18px; border-bottom: 1px solid var(--lab-line);
+      background: rgba(11, 13, 18, .94); backdrop-filter: blur(12px);
+    }
+    .lab-brand { display: flex; align-items: baseline; gap: 10px; margin-right: 4px; white-space: nowrap; }
+    .lab-brand b { font-family: var(--serif); font-weight: 400; font-size: 18px; letter-spacing: .18em; color: var(--lab-gold-hi); }
+    .lab-brand span { font-size: 10.5px; letter-spacing: .2em; color: var(--lab-dim); }
+    .lab-group { display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--lab-line); border-radius: 6px; background: rgba(6, 9, 14, .6); }
+    .lab-group > span { padding: 0 7px; font-size: 10px; letter-spacing: .16em; color: var(--lab-dim); white-space: nowrap; }
+    .lab-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--lab-dim);
+      min-height: 34px; padding: 5px 11px; border-radius: 4px; cursor: pointer;
+      font-family: var(--sans); font-size: 12px; letter-spacing: .04em; white-space: nowrap;
+    }
+    .lab-btn:hover { color: var(--lab-ink); background: rgba(232, 201, 138, .08); }
+    .lab-btn[aria-pressed="true"], .lab-btn.on {
+      color: #1a1408; background: linear-gradient(180deg, #f3dcac, #d9b678); border-color: rgba(255, 238, 200, .5);
+    }
+    .lab-btn.small { min-height: 30px; padding: 4px 9px; font-size: 11px; }
+    .lab-spacer { flex: 1 1 auto; }
+    .lab-hint { font-size: 11px; color: var(--lab-dim); letter-spacing: .04em; }
+    .lab-open { color: var(--lab-gold); text-decoration: none; font-size: 12px; border-bottom: 1px dashed rgba(232, 201, 138, .35); }
+    .lab-open:hover { color: var(--lab-gold-hi); }
+
+    .lab-stage-wrap { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; align-items: flex-start; padding: 18px 14px 28px; overflow: auto; }
+    .lab-frame-shell { position: relative; transform-origin: top left; }
+    .lab-frame-shell.phone {
+      padding: 14px; border-radius: 28px; border: 1px solid rgba(232, 201, 138, .28);
+      background: #05070b; box-shadow: 0 24px 70px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .03);
+    }
+    .lab-frame-shell.phone::before {
+      content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+      width: 54px; height: 4px; border-radius: 99px; background: rgba(232, 201, 138, .22);
+    }
+    .lab-frame {
+      display: block; border: 0; background: #05070b; transform-origin: top left;
+    }
+    .lab-frame-shell.phone .lab-frame { border-radius: 16px; }
+    .lab-scale-note { position: absolute; left: 0; bottom: -20px; font-size: 10px; color: var(--lab-dim); letter-spacing: .08em; }
+
+    @media (max-width: 720px) {
+      .lab-bar { padding: 8px 10px; gap: 8px; }
+      .lab-brand span { display: none; }
+      .lab-group > span { display: none; }
+      .lab-btn { min-height: 32px; padding: 4px 8px; font-size: 11px; }
+      .lab-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="lab-bar">
+    <div class="lab-brand"><b>灵墟</b><span>R25 · B-1 UI 方向实验室</span></div>
+
+    <div class="lab-group" role="group" aria-label="方向">
+      <span>方向</span>
+      <button class="lab-btn" data-set="dir" data-val="A" type="button">A · 一页命簿</button>
+      <button class="lab-btn" data-set="dir" data-val="B" type="button">B · 山门一景</button>
+    </div>
+
+    <div class="lab-group" role="group" aria-label="屏幕">
+      <span>屏幕</span>
+      <button class="lab-btn" data-set="screen" data-val="title" type="button">标题</button>
+      <button class="lab-btn" data-set="screen" data-val="event" type="button">事件卡</button>
+      <button class="lab-btn" data-set="screen" data-val="map" type="button">舆图</button>
+      <button class="lab-btn" data-set="screen" data-val="notes" type="button">说明</button>
+    </div>
+
+    <div class="lab-group" role="group" aria-label="宽度">
+      <span>宽度</span>
+      <button class="lab-btn" data-set="width" data-val="1280" type="button">1280</button>
+      <button class="lab-btn" data-set="width" data-val="390" type="button">390</button>
+    </div>
+
+    <div class="lab-group" role="group" aria-label="入口配置">
+      <span>入口</span>
+      <button class="lab-btn" data-set="routes" data-val="b6" type="button">B6 · backhill / yunjian</button>
+      <button class="lab-btn" data-set="routes" data-val="main" type="button">main · shijing / yujian</button>
+    </div>
+
+    <div class="lab-spacer"></div>
+    <span class="lab-hint">原型只读：点「新开一世 / 卷册 / 选项 / 舆图去处」都能走</span>
+    <a class="lab-open" id="lab-open-standalone" href="./ui-r25.html" target="_blank" rel="noopener">独立页 ↗</a>
+  </header>
+
+  <main class="lab-stage-wrap">
+    <div class="lab-frame-shell" id="frame-shell">
+      <iframe class="lab-frame" id="lab-frame" title="灵墟 R25 UI 原型" src="./ui-r25.html"></iframe>
+      <div class="lab-scale-note" id="lab-scale-note"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var state = { dir: 'A', screen: 'title', width: '1280', routes: 'b6' };
+      var frame = document.getElementById('lab-frame');
+      var shell = document.getElementById('frame-shell');
+      var note = document.getElementById('lab-scale-note');
+      var standalone = document.getElementById('lab-open-standalone');
+
+      try {
+        var qs = new URLSearchParams(location.search);
+        if (qs.get('dir') === 'B' || qs.get('dir') === 'A') state.dir = qs.get('dir');
+        if (['title', 'event', 'map', 'notes'].indexOf(qs.get('screen')) >= 0) state.screen = qs.get('screen');
+        if (qs.get('w') === '390' || qs.get('width') === '390') state.width = '390';
+        if (!qs.has('w') && !qs.has('width') && window.innerWidth <= 720) state.width = '390';
+        if (qs.get('routes') === 'main') state.routes = 'main';
+      } catch (e) { /* ignore */ }
+
+      function srcForFrame() {
+        return './ui-r25.html?dir=' + encodeURIComponent(state.dir) +
+          '&screen=' + encodeURIComponent(state.screen) +
+          '&routes=' + encodeURIComponent(state.routes) +
+          '&embed=1';
+      }
+
+      function syncButtons() {
+        document.querySelectorAll('[data-set]').forEach(function (btn) {
+          var key = btn.dataset.set;
+          var val = btn.dataset.val;
+          var on = state[key] === val;
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.classList.toggle('on', on);
+        });
+      }
+
+      function fit() {
+        var isPhone = state.width === '390';
+        var w = isPhone ? 390 : 1280;
+        var h = isPhone ? 844 : 800;
+        frame.style.width = w + 'px';
+        frame.style.height = h + 'px';
+        shell.classList.toggle('phone', isPhone);
+
+        var wrap = document.querySelector('.lab-stage-wrap');
+        var availW = Math.max(280, wrap.clientWidth - 28);
+        var availH = Math.max(320, wrap.clientHeight - 36);
+        var pad = isPhone ? 28 : 0;
+        var scale = Math.min(1, availW / (w + pad), availH / (h + pad));
+        if (isPhone) scale = Math.min(1, scale);
+        frame.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        shell.style.width = ((w + pad) * scale) + 'px';
+        shell.style.height = ((h + pad) * scale) + 'px';
+        note.textContent = isPhone ? '390 × 844 · 手机视口' : '1280 × 800 · 桌面视口';
+        note.style.bottom = isPhone ? '-18px' : '-18px';
+      }
+
+      function apply(updateFrame) {
+        syncButtons();
+        standalone.href = srcForFrame();
+        if (updateFrame) frame.src = srcForFrame();
+        try {
+          var url = new URL(location.href);
+          url.searchParams.set('dir', state.dir);
+          url.searchParams.set('screen', state.screen);
+          url.searchParams.set('w', state.width);
+          url.searchParams.set('routes', state.routes);
+          history.replaceState(null, '', url.toString());
+        } catch (e) { /* ignore */ }
+        fit();
+      }
+
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-set]');
+        if (!btn) return;
+        var key = btn.dataset.set;
+        var val = btn.dataset.val;
+        if (state[key] === val) return;
+        state[key] = val;
+        apply(true);
+      });
+
+      window.addEventListener('message', function (ev) {
+        var data = ev.data || {};
+        if (data.type === 'r25-screen' && ['title', 'event', 'map', 'notes'].indexOf(data.screen) >= 0) {
+          state.screen = data.screen;
+          syncButtons();
+          standalone.href = srcForFrame();
+        }
+      });
+
+      window.addEventListener('resize', fit);
+
+      apply(false);
+      frame.addEventListener('load', fit);
+    })();
+  </script>
+</body>
+</html>
