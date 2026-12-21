@@ -1,0 +1,183 @@
+{
+  "viewport": {
+    "1920x1080": {
+      "cards": 3,
+      "scrollW": 1920,
+      "innerW": 1920,
+      "scrollH": 1080,
+      "innerH": 1080,
+      "lastCardBottom": 815,
+      "footBottom": 869,
+      "shellTop": 192,
+      "shellBottom": 885,
+      "title": "择一事，过一年",
+      "destiny": "守财",
+      "year": "第 1 年",
+      "cardsText": [
+        "断念",
+        "陈执事的药钱",
+        "服丹"
+      ],
+      "overlay": "overlay hidden",
+      "endingTitle": null
+    },
+    "390x844": {
+      "cards": 3,
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 844,
+      "innerH": 844,
+      "lastCardBottom": 733,
+      "footBottom": 782,
+      "shellTop": 46,
+      "shellBottom": 794,
+      "title": "择一事，过一年",
+      "destiny": "丹心",
+      "year": "第 1 年",
+      "cardsText": [
+        "替沈三还账",
+        "赊一炉炭",
+        "服丹"
+      ],
+      "overlay": "overlay hidden",
+      "endingTitle": null
+    },
+    "1366x768": {
+      "cards": 3,
+      "scrollW": 1366,
+      "innerW": 1366,
+      "scrollH": 768,
+      "innerH": 768,
+      "lastCardBottom": 659,
+      "footBottom": 713,
+      "shellTop": 36,
+      "shellBottom": 729,
+      "title": "择一事，过一年",
+      "destiny": "守财",
+      "year": "第 1 年",
+      "cardsText": [
+        "画符换钱",
+        "顿悟",
+        "拾雷击木"
+      ],
+      "overlay": "overlay hidden",
+      "endingTitle": null
+    }
+  },
+  "runs": [
+    {
+      "viewport": "1920x1080",
+      "reachedEnding": true,
+      "state": {
+        "cards": 3,
+        "scrollW": 1920,
+        "innerW": 1920,
+        "scrollH": 1080,
+        "innerH": 1080,
+        "lastCardBottom": 815,
+        "footBottom": 869,
+        "shellTop": 192,
+        "shellBottom": 885,
+        "title": "择一事，过一年",
+        "destiny": "守财",
+        "year": "第 7 年",
+        "cardsText": [
+          "替小满顶班",
+          "画符换钱",
+          "静坐"
+        ],
+        "overlay": "overlay flash",
+        "endingTitle": "劫灰"
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "restarted": {
+        "cards": 3,
+        "scrollW": 1920,
+        "innerW": 1920,
+        "scrollH": 1080,
+        "innerH": 1080,
+        "lastCardBottom": 819,
+        "footBottom": 869,
+        "shellTop": 192,
+        "shellBottom": 885,
+        "title": "择一事，过一年",
+        "destiny": "福缘",
+        "year": "第 1 年",
+        "cardsText": [
+          "卖一张旧符",
+          "剑冢试剑",
+          "丹房守炉"
+        ],
+        "overlay": "overlay hidden",
+        "endingTitle": null
+      }
+    },
+    {
+      "viewport": "390x844",
+      "reachedEnding": true,
+      "state": {
+        "cards": 3,
+        "scrollW": 390,
+        "innerW": 390,
+        "scrollH": 844,
+        "innerH": 844,
+        "lastCardBottom": 717,
+        "footBottom": 766,
+        "shellTop": 62,
+        "shellBottom": 778,
+        "title": "雷落",
+        "destiny": "丹心",
+        "year": "第 7 年",
+        "cardsText": [
+          "欠一顿酒",
+          "断念",
+          "辟谷"
+        ],
+        "overlay": "overlay flash",
+        "endingTitle": "劫灰"
+      }
+    }
+  ],
+  "storage": [
+    "lingxu.r25.play.v1"
+  ],
+  "errors": [],
+  "reroll": {
+    "before": {
+      "stone": 3,
+      "cards": [
+        "断念",
+        "陈执事的药钱",
+        "服丹"
+      ]
+    },
+    "after": {
+      "stone": 1,
+      "cards": [
+        "炼一炉丹",
+        "晨课不辍",
+        "卖一张旧符"
+      ],
+      "btn": "本年已换"
+    }
+  },
+  "metaAfterRestart": {
+    "best": 122,
+    "runs": 2,
+    "finished": 1,
+    "restarts": 1,
+    "sessions": 1,
+    "totalMs": 9685,
+    "endings": {
+      "fail": true
+    },
+    "lastAt": 1797828600885,
+    "debtPay": 2,
+    "debtRefuse": 0,
+    "rerolls": 1,
+    "sound": true
+  },
+  "errorsMobile": []
+}

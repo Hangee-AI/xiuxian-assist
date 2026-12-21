@@ -1,0 +1,41 @@
+PASS 卡池 35 张（≥28）
+PASS 卡池数据完整
+PASS 命格 6 种
+PASS 结局 6 种
+PASS 含因果债牌
+PASS 含条件牌
+PASS 含赌牌
+PASS 未引用主存档 key（lingxu.save / slot / relic）
+PASS 无外链依赖（可离线直开）
+PASS 核心与 UI 分离，核心可离线测试
+PASS 剑骨开局 寿9 道0 石3 魔0
+PASS 福缘开局灵石 6、换批 1 石
+PASS 苦修开局道行 2、寿元 8
+PASS 守财：还 3 石变 2 石
+PASS 浑不吝：赖账心魔 1
+PASS 剑骨：晨课不辍 道行 2 → 3
+PASS 寿元归零 → 早夭
+PASS 心魔 ≥6 → 走火入魔
+PASS 还清两笔债、心无魔、过劫 → 一世清账
+PASS 仅一笔债还清 → 按道行给飞升，不给清账
+
+=== 策略模拟（各 4000 局） ===
+random    pass   7.8% score  144.5 dao 12.5 year  7.9 endings {"early":7.8,"demon":1.2,"fail":83.2,"pass":6,"ascend":1.4,"clean":0.4}
+greedyDao pass  36.5% score  227.3 dao 21.2 year  7.5 endings {"early":55.3,"demon":0.2,"fail":8.1,"pass":20.3,"ascend":13.6,"clean":2.6}
+balanced  pass  44.2% score  209.2 dao   18 year  7.9 endings {"early":13.5,"demon":0.2,"fail":42.1,"pass":27.7,"ascend":12.7,"clean":3.8}
+reckless  pass  24.3% score  217.3 dao 21.2 year  7.4 endings {"early":63.2,"demon":1.1,"fail":11.3,"pass":15.6,"ascend":8.4,"clean":0.3}
+hoarder   pass   7.5% score  147.8 dao  9.9 year    8 endings {"early":2.9,"demon":0,"fail":89.6,"pass":2.5,"ascend":0.8,"clean":4.2}
+PASS 策略差异 ≥10 个百分点（7.5% ~ 44.2%）
+PASS 平衡策略胜率在 20–80%（44.2%）
+PASS 贪道行策略胜率在 20–85%（36.5%）
+PASS 常见策略能触达全部 6 种结局
+PASS 平衡策略实际选到 34 种牌（≥25）
+
+平衡策略选牌 Top 8： dunwu 7.0% · duannian 6.5% · fuyue 6.4% · yizhanyangzhan 6.0% · zhejian 5.9% · jiejian 5.7% · biguan 4.4% · zouhuo 4.4%
+最低 5： bigu 0.7% · xiashan 0.7% · shouye 0.7% · huafu 0.5% · duguo 0.3%
+PASS 没有单一必选牌（最高 7.0% < 12%）
+PASS 平衡策略实际选到 34 种牌（≥28）
+PASS 5 种策略合计覆盖全部 35 张牌（实际 35）
+PASS 同 seed 同策略结果可复现
+
+结果：全部 PASS
