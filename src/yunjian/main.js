@@ -11,6 +11,7 @@ import { Destruction } from './destruction.js';
 import { Skills, SKILLS } from './skills.js';
 import { Hero } from './hero.js';
 import { Particles } from './fx.js';
+import { resolveQuality, getQuality } from './env.js';
 import {
   SPAWN, terrainH, surfaceAt, clamp, lerp, POOL_CENTER, WORLD, ANCHOR_POINTS,
 } from './terrain.js';
@@ -21,7 +22,9 @@ import {
 
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
-const LOW_Q = qs.get('q') === 'low' || qs.get('lowq') === '1';
+const QUALITY_NAME = resolveQuality(qs);
+const Q = getQuality(QUALITY_NAME);
+const LOW_Q = QUALITY_NAME === 'low';
 const DEG = Math.PI / 180;
 
 /* 飞得起来的数（R-23 C1 手感重调：线性加速度 + 阻尼跟随，不瞬满/不急停）
@@ -193,19 +196,19 @@ try {
   rendererName = String((dbg && gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
 } catch { /* ignore */ }
 const isSoftware = /swiftshader|llvmpipe|software/i.test(rendererName);
-const dprCap = Math.min(window.devicePixelRatio || 1, LOW_Q || isSoftware ? 1 : 1.5);
+const dprCap = Math.min(window.devicePixelRatio || 1, LOW_Q || isSoftware ? 1 : Q.dprCap);
 renderer.setPixelRatio(dprCap);
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.28;
+renderer.toneMappingExposure = Q.exposure;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.12, 5200);
 
-const world = new World(scene, { low: LOW_Q });
-const anchors = new Anchors(scene, { low: LOW_Q });
-const particles = new Particles(scene, LOW_Q ? 240 : 420);
+const world = new World(scene, { quality: QUALITY_NAME });
+const anchors = new Anchors(scene, { low: LOW_Q, quality: QUALITY_NAME });
+const particles = new Particles(scene, Q.particles);
 const hero = new Hero(scene);
 
 /* ------------------------------ 状态 ------------------------------ */
@@ -869,12 +872,15 @@ function updateFly(dt) {
     if (flight.pitch > 0) flight.pitch = damp(flight.pitch, 0, 4, dt);
   }
 
-  // 边界云海回卷
+  // 边界云海回卷（R-23 B5：外缘放到海面之上，可贴海飞）
   let out = false;
-  if (flight.pos.x > 575) { flight.pos.x = damp(flight.pos.x, 575, 1.4, dt); out = true; }
-  if (flight.pos.x < -575) { flight.pos.x = damp(flight.pos.x, -575, 1.4, dt); out = true; }
-  if (flight.pos.z > 392) { flight.pos.z = damp(flight.pos.z, 392, 1.4, dt); out = true; }
-  if (flight.pos.z < -510) { flight.pos.z = damp(flight.pos.z, -510, 1.4, dt); out = true; }
+  const bx = WORLD.xMax - 5;
+  const bzMax = WORLD.zMax - 5;
+  const bzMin = WORLD.zMin + 5;
+  if (flight.pos.x > bx) { flight.pos.x = damp(flight.pos.x, bx, 1.4, dt); out = true; }
+  if (flight.pos.x < -bx) { flight.pos.x = damp(flight.pos.x, -bx, 1.4, dt); out = true; }
+  if (flight.pos.z > bzMax) { flight.pos.z = damp(flight.pos.z, bzMax, 1.4, dt); out = true; }
+  if (flight.pos.z < bzMin) { flight.pos.z = damp(flight.pos.z, bzMin, 1.4, dt); out = true; }
   if (out && !boundaryNoted) {
     boundaryNoted = true;
     showToast('云海无路，风把你送回山界');
@@ -936,10 +942,10 @@ function drawMinimap() {
   if (!mmCtx) return;
   const W = miniEl.width;
   const H = miniEl.height;
-  const sx = W / 1200;
-  const sz = H / 920;
-  const tx = (x) => (x + 600) * sx;
-  const tz = (z) => (z + 520) * sz;
+  const sx = W / (WORLD.xMax - WORLD.xMin);
+  const sz = H / (WORLD.zMax - WORLD.zMin);
+  const tx = (x) => (x - WORLD.xMin) * sx;
+  const tz = (z) => (z - WORLD.zMin) * sz;
   mmCtx.clearRect(0, 0, W, H);
   const bg = mmCtx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, 'rgba(10,20,28,.92)');
@@ -1044,7 +1050,8 @@ function hideBoot() {
   window.__yunjianReady = true;
 }
 
-function renderOnce() {
+function renderOnce(forceReflect = false) {
+  world.renderReflection(renderer, scene, camera, forceReflect);
   renderer.render(scene, camera);
   if (!window.__yunjianFirstFrameAt) {
     window.__yunjianFirstFrameAt = Math.round(performance.now());
@@ -1123,8 +1130,19 @@ requestAnimationFrame(loop);
 
 if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs.has('mode')) {
   const debugApi = {
-    version: 'R23-C1',
+    version: 'R23-B5',
     key: YUNJIAN_KEY,
+    quality: () => QUALITY_NAME,
+    qualityPreset: () => ({ ...Q }),
+    perf: () => ({
+      quality: QUALITY_NAME,
+      ...world.stats(),
+      drawCalls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      points: renderer.info.render.points,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+    }),
     tuning: () => ({ ...FLIGHT, TRANSITION_MS, TRANSITION_SKIP_MS }),
     /* 自动化测试：直接驱动按键状态（避免无头键盘事件节流）。 */
     setInput: (patch = {}) => {
@@ -1143,6 +1161,7 @@ if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs
       renderer: rendererName,
       software: isSoftware,
       dpr: renderer.getPixelRatio(),
+      quality: QUALITY_NAME,
       transitionMs: TRANSITION_MS,
     }),
     start: (opts) => startFlight(opts || {}),
@@ -1195,6 +1214,7 @@ if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs
         backhillFog: +world.backhillK.toFixed(2),
       },
       fps: fpsShown,
+      quality: QUALITY_NAME,
       renderer: rendererName,
       software: isSoftware,
       drawCalls: renderer.info.render.calls,
@@ -1212,14 +1232,14 @@ if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs
       flight.vy = 0;
       trailHist.length = 0;
       updateCamera(1 / 60, true);
-      renderOnce();
+      renderOnce(true);
       return debugApi.state();
     },
     setView: (yaw, pitch) => {
       if (Number.isFinite(yaw)) { flight.yaw = lookYaw = yaw; }
       if (Number.isFinite(pitch)) { flight.pitch = lookPitch = clamp(pitch, -0.95, 0.86); }
       updateCamera(1 / 60, true);
-      renderOnce();
+      renderOnce(true);
       return debugApi.state();
     },
     lookAt: (x, z) => {
@@ -1233,10 +1253,10 @@ if (qs.has('debug') || qs.has('auto') || qs.has('spawn') || qs.has('from') || qs
       const step = 1 / 60;
       const n = Math.max(1, Math.round(sec / step));
       for (let i = 0; i < n; i++) update(step);
-      if (render) renderOnce();
+      if (render) renderOnce(true);
       return debugApi.state();
     },
-    render: () => { renderOnce(); },
+    render: () => { renderOnce(true); },
     freeze: (on = true) => { debugFreeze = !!on; last = performance.now(); },
     destroyAt: (x, z, radius = 8, power = 2) => destruction.hitSphere(x, (terrainH(x, z) || surfaceAt(x, z)) + 2, z, radius, power, { max: 14, vertical: 14 }),
     get flight() { return flight; },

@@ -1,0 +1,54 @@
+
+== Ⅰ 首次进页：旧档只读一次 → 写新键 → 旧键不动 ==
+PASS 识别为迁移来源
+PASS 旧 6 见闻映射到新 3 条 · got=["gate","sword","tower"]
+PASS 旧 routes/trips/cgShown 保留 · got=[["gate","sword","backhill"],2,true]
+PASS 旧 landing.broken 迁到 destroyed · got={"total":7,"tree":0,"rock":0,"post":0,"sword":0}
+PASS 只读旧键一次 · ["lingxu.yunjian.v1","lingxu.yujian.v1"]
+PASS 只写新键一次 · ["lingxu.yunjian.v1"]
+PASS 不写旧键
+PASS 旧键字节原样保留 · got="{\"v\":1,\"seen\":{\"gate_arch\":true,\"gate_steps\":true,\"giant_sword\":true,\"sword_array\":true,\"three_gates\":true,\"heart_tower\":true},\"routes\":[\"gate\",\"sword\",\"backhill\"],\"cgShown\":true,\"trips\":2,\"landing\":{\"id\":\"yj-old-1\",\"at\":1700000000000,\"seen\":[\"gate_arch\"],\"routes\":[\"gate\"],\"broken\":7,\"duel\":[]},\"claimed\":\"yj-old-0\",\"claimedSeen\":{\"gate_arch\":true}}"
+PASS 新键已落盘
+
+== Ⅱ 二次进入/刷新：只认新键，不再读旧键、不回退、不重复写 ==
+PASS 二次读不读写旧键 · ["lingxu.yunjian.v1"]
+PASS 二次读不写新键（无副作用） · []
+PASS 二次读来源为新键
+PASS 二次读内容不回退 · got=["gate","sword","tower"]
+PASS 新档追加见闻后刷新不回退
+
+== Ⅲ 不双写：保存只写 lingxu.yunjian.v1 ==
+PASS writeYunjianSave 成功
+PASS 写入键集合仅新键 · got=["lingxu.yunjian.v1"]
+PASS 旧键未被写 · got="{\"v\":1,\"seen\":{\"gate_arch\":true,\"gate_steps\":true,\"giant_sword\":true,\"sword_array\":true,\"three_gates\":true,\"heart_tower\":true},\"routes\":[\"gate\",\"sword\",\"backhill\"],\"cgShown\":true,\"trips\":2,\"landing\":{\"id\":\"yj-old-1\",\"at\":1700000000000,\"seen\":[\"gate_arch\"],\"routes\":[\"gate\"],\"broken\":7,\"duel\":[]},\"claimed\":\"yj-old-0\",\"claimedSeen\":{\"gate_arch\":true}}"
+PASS 新见闻持久化
+PASS 破坏计数持久化 · got={"total":9,"tree":2,"rock":0,"post":0,"sword":0}
+PASS 落地记录写入 · got="yj-test-1"
+PASS 见闻计数 · got=4
+
+== Ⅳ 新键存在但损坏：不回退旧键、不双写 ==
+PASS 标记 invalid-new
+PASS 未读旧键 · ["lingxu.yunjian.v1"]
+PASS 未写任何键 · []
+PASS 新档回默认结构 · got=[1,{},0]
+
+== Ⅴ 两键皆无 / 坏旧键 ==
+PASS 空存储不写键
+PASS 坏旧键归一为默认并只写新键一次
+PASS 旧键坏数据保留不删
+PASS 归一过滤未知见闻与原型污染 · got=[["gate"],{"total":5,"tree":3,"rock":0,"post":0,"sword":0}]
+
+== Ⅵ 页面与联动契约静态检查 ==
+PASS yunjian.html 存在
+PASS 新页引用 yunjian 包
+PASS 五技能触控按钮齐全
+PASS 新页落地转场目标 backhill.html?from=yunjian
+PASS 新页只认新键 module
+PASS backhill 有回大世界出口
+PASS backhill 识别 from=yunjian
+PASS 大世界见闻 6 条
+PASS 旧 petal3d / yujian 文件未删
+PASS 破坏总数 ≥12 处（普通档 4 类实例化）
+PASS yunjian 入口含 1920/390 响应式与触控按钮
+
+R22v2-B5 灵墟山存档/契约：PASS 40 · FAIL 0

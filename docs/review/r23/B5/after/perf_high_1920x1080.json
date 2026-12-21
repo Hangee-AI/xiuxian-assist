@@ -1,0 +1,59 @@
+{
+  "quality": "high",
+  "meshes": 237,
+  "instanced": 43,
+  "sprites": 144,
+  "points": 5,
+  "lines": 1,
+  "lights": 4,
+  "staticTris": 147317,
+  "instancedTris": 105506,
+  "drawCalls": 363,
+  "triangles": 144454,
+  "pointsRendered": 1248,
+  "geometries": 208,
+  "textures": 75,
+  "programs": 65,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "software": true,
+  "world": {
+    "quality": "high",
+    "farLayers": 3,
+    "farMega": true,
+    "fogBands": 12,
+    "fogWalls": 9,
+    "fogSprites": 5,
+    "shafts": 8,
+    "beacons": 18,
+    "lampPoints": 1,
+    "seaReflect": true,
+    "seaDetail": 2,
+    "skyDetail": 2,
+    "lights": 4
+  },
+  "timings": {
+    "readyAt": 773,
+    "firstFrameAt": 773,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "software": true,
+    "dpr": 1,
+    "quality": "high",
+    "transitionMs": 420
+  },
+  "fpsSample": {
+    "frames": 3,
+    "ms": 3350.2,
+    "fps": 0.9
+  },
+  "frameMs": [
+    7.3,
+    8.9,
+    6
+  ],
+  "errors": [],
+  "viewport": [
+    1920,
+    1080
+  ],
+  "tier": "high"
+}

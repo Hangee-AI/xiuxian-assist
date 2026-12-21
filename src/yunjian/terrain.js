@@ -12,10 +12,11 @@ export const smoothstep = (a, b, x) => {
 };
 
 export const WORLD = {
-  xMin: -600,
-  xMax: 600,
-  zMin: -520,
-  zMax: 400,
+  /* R-23 B5：南/东/西外缘放到海面之上，御剑可贴海飞行；岛心/锚点/存档不变 */
+  xMin: -680,
+  xMax: 680,
+  zMin: -570,
+  zMax: 520,
   cloudY: -20,
   waterY: 8.8,
 };

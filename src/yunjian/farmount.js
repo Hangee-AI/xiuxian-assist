@@ -248,39 +248,227 @@ export function buildBackhillBackdrop(parent, baseY = 12, opts = {}) {
   return { group: g, sprites, treeline: n, env: S };
 }
 
-/** 大世界远景剪影：一圈远山，按夜色压深，FogExp2 吃掉边缘。 */
+/** 大世界远景剪影：远/中/近三层远山，按夜色压深并做大气透视。
+ *  每层 3 个明暗桶合并为 1 个网格（低档 2 层 × 2 桶），控制 draw call。 */
 export function buildFarRing(scene, opts = {}) {
-  const low = !!opts.low;
+  const quality = opts.quality || (opts.low ? 'low' : 'high');
+  const conf = quality === 'low'
+    ? { layers: 2, perLayer: 4 }
+    : quality === 'mid'
+      ? { layers: 3, perLayer: 6 }
+      : { layers: 3, perLayer: 9 };
   const g = new THREE.Group();
+  g.name = 'farRing';
   scene.add(g);
-  // 远山环常年压夜色剪影：不参与后山暖雾，免得近后山时整圈变成亮色三角
-  const matA = new THREE.MeshBasicMaterial({ color: 0x132838, fog: false });
-  const matB = new THREE.MeshBasicMaterial({ color: 0x173044, fog: false });
-  const matC = new THREE.MeshBasicMaterial({ color: 0x1b3a50, fog: false });
-  const mats = [matA, matB, matC];
+  const layerDefs = [
+    {
+      name: 'far', rMin: 2250, rMax: 2750, hMin: 360, hMax: 740, wMin: 520, wMax: 980,
+      colors: [0x244c62, 0x28556c, 0x2c5d76], zScale: 0.60,
+    },
+    {
+      name: 'mid', rMin: 1650, rMax: 2150, hMin: 230, hMax: 500, wMin: 380, wMax: 700,
+      colors: [0x1a3d50, 0x1e4458, 0x224b60], zScale: 0.70,
+    },
+    {
+      name: 'near', rMin: 1120, rMax: 1520, hMin: 130, hMax: 300, wMin: 280, wMax: 520,
+      colors: [0x12303f, 0x153646, 0x183c4e], zScale: 0.80,
+    },
+  ];
+  const layers = [];
   const rnd = seeded(0xf00d);
-  const n = low ? 12 : 24;
-  const buckets = [[], [], []];
   const q = new THREE.Quaternion();
   const sc = new THREE.Vector3();
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + rnd() * 0.16;
-    const r = 920 + rnd() * 520;
-    const h = 190 + rnd() * 460;
-    const w = 260 + rnd() * 360;
-    const geo = new THREE.ConeGeometry(w * 0.5, h, 5, 1);
-    q.setFromEuler(new THREE.Euler(0, rnd() * 6.28, 0));
-    sc.set(1, 1, 0.7 + rnd() * 0.5);
-    geo.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a) * r, -32 + h * 0.5, Math.sin(a) * r - 40), q, sc));
-    buckets[i % 3].push(geo);
+  for (let li = 0; li < conf.layers; li++) {
+    const def = layerDefs[li];
+    const bucketN = quality === 'low' ? 2 : 3;
+    const buckets = Array.from({ length: bucketN }, () => []);
+    const n = conf.perLayer;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rnd() * 0.22 + li * 0.37;
+      const r = def.rMin + rnd() * (def.rMax - def.rMin);
+      const h = def.hMin + Math.pow(rnd(), 0.85) * (def.hMax - def.hMin);
+      const w = def.wMin + rnd() * (def.wMax - def.wMin);
+      const geo = new THREE.ConeGeometry(w * 0.5, h, 5 + (i % 2), 1);
+      q.setFromEuler(new THREE.Euler(0, rnd() * 6.28, 0));
+      sc.set(1, 1, def.zScale + rnd() * 0.22);
+      geo.applyMatrix4(new THREE.Matrix4().compose(
+        new THREE.Vector3(Math.cos(a) * r, -42 + h * 0.5, Math.sin(a) * r - 40), q, sc
+      ));
+      buckets[i % bucketN].push(geo);
+    }
+    const meshes = [];
+    for (let k = 0; k < bucketN; k++) {
+      if (!buckets[k].length) continue;
+      const mat = new THREE.MeshBasicMaterial({ color: def.colors[k], fog: true });
+      const mesh = new THREE.Mesh(mergeGeometries(buckets[k]), mat);
+      mesh.frustumCulled = false;
+      mesh.name = `farRing-${def.name}-${k}`;
+      g.add(mesh);
+      meshes.push(mesh);
+    }
+    layers.push({ name: def.name, count: n, meshes: meshes.length });
   }
-  for (let k = 0; k < 3; k++) {
-    if (!buckets[k].length) continue;
-    const mesh = new THREE.Mesh(mergeGeometries(buckets[k]), mats[k]);
-    mesh.frustumCulled = false;
-    g.add(mesh);
-  }
+  g.userData.layers = layers;
   return g;
+}
+
+/** 大世界远景巨构：读 BACKHILL_ENV.farMega（与 backhill 共享同一套坐标/体量），
+ *  把三界门/心渊塔/远山脊线合并成 2 个网格 + 1 组暖灯点，远处可辨认。 */
+export function buildFarMega(scene, opts = {}) {
+  const quality = opts.quality || (opts.low ? 'low' : 'high');
+  const FM = BACKHILL_ENV.farMega;
+  const g = new THREE.Group();
+  g.name = 'farMega';
+  scene.add(g);
+  const farGeos = [];
+  const backGeos = [];
+  const mat4 = new THREE.Matrix4();
+  const quat = new THREE.Quaternion();
+
+  /* 巨构在灵墟山尺度下放到更远的北面地平线（沿用 farMega 的形状/体量，不占后山正后方） */
+  const MX = 3.8;
+  const MZ = 3.2;
+  const gateX = FM.gate.x * MX;
+  const gateZ = FM.gate.z * MZ;
+  const towerX = FM.tower.x * MX;
+  const towerZ = FM.tower.z * MZ;
+
+  if (quality !== 'low') {
+    for (let i = 0; i < FM.ridges.length; i++) {
+      const [x, h, r, z] = FM.ridges[i];
+      const peak = new THREE.ConeGeometry(r * 1.8, h * 2.2, 7, 1);
+      quat.setFromEuler(new THREE.Euler(0, i * 0.7, 0));
+      mat4.compose(new THREE.Vector3(x * 2.8, h * 1.1 - 8, z * 2.9), quat, new THREE.Vector3(1, 1, 0.42));
+      peak.applyMatrix4(mat4);
+      backGeos.push(peak);
+    }
+  }
+
+  /* 左侧三界门剪影 */
+  {
+    const shape = new THREE.Shape();
+    shape.moveTo(-62, 0);
+    shape.lineTo(62, 0);
+    shape.lineTo(62, 66);
+    shape.lineTo(72, 70);
+    shape.lineTo(72, 78);
+    shape.lineTo(-72, 78);
+    shape.lineTo(-72, 70);
+    shape.lineTo(-62, 66);
+    shape.closePath();
+    [-32, 0, 32].forEach((cx) => {
+      const hole = new THREE.Path();
+      hole.moveTo(cx - 11, 0);
+      hole.lineTo(cx - 11, 36);
+      hole.absarc(cx, 36, 11, Math.PI, 0, true);
+      hole.lineTo(cx + 11, 0);
+      hole.closePath();
+      shape.holes.push(hole);
+    });
+    const gs = FM.gate.scale;
+    quat.identity();
+    mat4.compose(new THREE.Vector3(gateX, 0, gateZ), quat, new THREE.Vector3(gs, gs, gs));
+    const gate = new THREE.ShapeGeometry(shape, 10);
+    gate.applyMatrix4(mat4);
+    farGeos.push(gate);
+    [[80, 150, 10], [94, 126, 8]].forEach(([py, span, h]) => {
+      const roof = new THREE.BoxGeometry(span, h, 14);
+      roof.translate(0, py, 0);
+      roof.applyMatrix4(mat4);
+      farGeos.push(roof);
+      const body = new THREE.BoxGeometry(span * 0.72, 8, 12);
+      body.translate(0, py - 8, 0);
+      body.applyMatrix4(mat4);
+      farGeos.push(body);
+      [-1, 1].forEach((s) => {
+        const tip = new THREE.BoxGeometry(30, 5, 14);
+        tip.translate(s * (span / 2 + 10), py + 6, 0);
+        tip.rotateZ(-s * 0.24);
+        tip.applyMatrix4(mat4);
+        farGeos.push(tip);
+      });
+    });
+  }
+
+  /* 右侧心渊塔剪影 */
+  {
+    const ts = FM.tower.scale / 5.4;
+    quat.identity();
+    mat4.compose(new THREE.Vector3(towerX, 0, towerZ), quat, new THREE.Vector3(ts, ts, ts));
+    let y = 0;
+    for (let i = 0; i < 9; i++) {
+      const rt = 17 - i * 1.45;
+      const rb = rt + 1.3;
+      const h = 12 - i * 0.55;
+      const body = new THREE.CylinderGeometry(rt, rb, h, 8);
+      body.translate(0, y + h / 2, 0);
+      body.applyMatrix4(mat4);
+      farGeos.push(body);
+      const eave = new THREE.CylinderGeometry(rt + 3.8, rt + 4.6, 2.2, 8);
+      eave.translate(0, y + h + 0.4, 0);
+      eave.applyMatrix4(mat4);
+      farGeos.push(eave);
+      y += h + 2.4;
+    }
+    const spire = new THREE.CylinderGeometry(0.7, 2.6, 26, 6);
+    spire.translate(0, y + 13, 0);
+    spire.applyMatrix4(mat4);
+    farGeos.push(spire);
+  }
+
+  const matFar = new THREE.MeshBasicMaterial({
+    color: 0x1b3d4c, fog: true, transparent: true, opacity: 0.9, side: THREE.DoubleSide,
+  });
+  const matBack = new THREE.MeshBasicMaterial({
+    color: 0x234a5c, fog: true, transparent: true, opacity: 0.7, side: THREE.DoubleSide,
+  });
+  if (farGeos.length) {
+    const m = new THREE.Mesh(mergeGeometries(farGeos), matFar);
+    m.frustumCulled = false;
+    m.name = 'farMega-far';
+    g.add(m);
+  }
+  if (backGeos.length) {
+    const m = new THREE.Mesh(mergeGeometries(backGeos), matBack);
+    m.frustumCulled = false;
+    m.name = 'farMega-back';
+    g.add(m);
+  }
+
+  /* 剪影脚下云带（合并为 1 个网格） */
+  const bandGeos = [];
+  [[gateX + 20, 46, gateZ + 30, 620, 130], [towerX - 10, 50, towerZ + 28, 540, 110], [0, 40, gateZ - 70, 980, 150]].forEach(([x, y, z, w, h]) => {
+    const p = new THREE.PlaneGeometry(w, h);
+    p.translate(x, y, z);
+    bandGeos.push(p);
+  });
+  const bandMat = new THREE.MeshBasicMaterial({
+    map: mistTexture(), color: 0x6f9fa2, transparent: true, opacity: 0.18,
+    depthWrite: false, fog: false, side: THREE.DoubleSide,
+  });
+  const mists = new THREE.Mesh(mergeGeometries(bandGeos), bandMat);
+  mists.frustumCulled = false;
+  mists.renderOrder = 1;
+  g.add(mists);
+
+  /* 巨构上的零星暖灯：远看是山门与塔窗里没熄的灯 */
+  const gx = gateX, gz = gateZ + 2, gs = FM.gate.scale;
+  const tx = towerX, tz = towerZ + 2, ts = FM.tower.scale / 5.4;
+  const pts = [
+    [gx - 38 * gs, 62 * gs, gz], [gx - 16 * gs, 86 * gs, gz], [gx, 70 * gs, gz],
+    [gx + 16 * gs, 86 * gs, gz], [gx + 38 * gs, 62 * gs, gz],
+    [tx, 6 * ts, tz], [tx, 12 * ts, tz], [tx, 18 * ts, tz], [tx, 23 * ts, tz],
+  ];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
+  const lamps = new THREE.Points(geo, new THREE.PointsMaterial({
+    map: glowTexture(), color: 0xffc27a, size: quality === 'low' ? 3.4 : 4.2, sizeAttenuation: false,
+    transparent: true, opacity: 0.58, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  }));
+  lamps.frustumCulled = false;
+  g.add(lamps);
+
+  return { group: g, mists, lamps, env: FM };
 }
 
 export { glowTexture };
