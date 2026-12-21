@@ -1,4 +1,17 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 1.0.0-rc.3 预览版上线 + R25 样张入包（2026-12-21 21:10，lead）
+
+- **团队已停用**（用户 m13433「行 接下来团队不用做了 之后都是你开工」）：本轮起全部由 lead 亲自实现，不再向团队派单；R22/R22v2 后山/云游派单作废（保留为 idea 参考，不执行）。
+- **1.0.0-rc.3 预览版已上线**：`https://xiuxian1-a10.pages.dev`（标题 v1.0.0-rc.3；`index-CPqrVzT5.js` / `index-DSYPYhXB.css`；`/scenes.js` 3,102,337B、`/shijing.js` 2,594,300B、`/yujian.js` 705,638B；发布树 `b0a83c9..45880ab`；源 `a68dda25`）。基线 = `W8-INT2@fb2852f` + `R23-A1@c6d76cbc`（标题 A 定稿）+ `R23-C3F@2cd75c6e`（C3 交互修复）+ `R23-FIX-BGM@0e543664`（双 BGM 叠播修复）+ `R25-A/B/C/D` 样张；**不含** R23-C1（R22v2 资产）、R21-H5（旧分支，已被 W8-INT2 吸收 H1–H4 后取代）。
+- **本版含**：H1 场景回旧 12/12、H2 标题方案 A（马善政字标 4 字体 + OFL）、H3 进场 CG 回旧（入场→山门全景，`startFirstRun()`→`panorama.html?first=1`，`?prologue=1` 才回看文字序章）、H4 旧 8 首 BGM 回滚 + W7 音频下线 + 试听页（`docs/review/audio-audition`）、首卡 19.5s（1440/390 双视口）、`metrics:gate` 按 R-18-08（322,508 字/实读门槛）、`release-check` 60 PASS（发布树 71 项口径见 W8-INT2）等。
+- **R25 样张（预览入口，CF 会 308 到干净路径）**：
+  - 七载命簿（D）：`https://xiuxian1-a10.pages.dev/r25-play`（45–75s 一局，6 命格×35 牌×6 结局，独立存档 `lingxu.r25.play.v1`）
+  - UI 原型（B）：`https://xiuxian1-a10.pages.dev/ui-r25` / `https://xiuxian1-a10.pages.dev/ui-lab`
+  - 美术样张（C）：`https://xiuxian1-a10.pages.dev/assets/r25/...`（标题/白棠立绘/丹房事件三张，2560×1440/1680×2240）
+  - A 蓝图（内容重排）：`docs/handoff/R25-A-1-BLUEPRINT.md`（不入线上，文档）
+- **待用户拍板**（R-25 后续）：A 蓝图 4 项（life.js 抽卡优先级 / 旧 54 STORY 降旧幕 / 新角色仅叙事人物 / validator 接线）；B 选向（一页命簿 vs 山门一景 vs 融合）；C 三张样张方向；D 七载命簿接入（作为「少年七载」可选段）；音效 24 类/72 条试听挑选（剪映素材库旧 BGM 授权确认）；真人 5 人试玩；Steam 主体/定价/语言/日期。
+- **风险/待办（lead 自做）**：`test-w7-j00` 基线红（注释顺序）待修；云游 1920 SwiftShader 首帧 19–21s（待真机 GPU 复测）；`docs/store/img/w7f2-*` 10 张旧截图保留；根目录 700+ 未跟踪遗留文件（团队/旧会话产物）未清理，打包时按白名单，不进发布树。
+
 ## 1.0-rc.2 上线 + 第八轮派单「1.0.0 发售收口」（2026-12-19 11:55，lead）
 
 - **1.0-rc.2 已上线**：`https://xiuxian1-a10.pages.dev` 标题 `v1.0.0-rc.2`（`legal-config` 读 package.json 注入），`index-DaFHhXu4.js` / `index-B-9Cjs8w.css`；`/scenes.js` 与本地 dist 一致（sha1 `2485502b59`）；发布树 `2a80d3d..b0a83c9`；源 `assist`/`main` = `ed32e10d`（合入 integration@e2de4f80 非证据文件 + 证据/画廊/预告片 + 版本 1.0.0-rc.2 + W8 派单/R-19 裁决）；`release-check` 全部通过（endings 允许 8 webp + 8 jpg 源图并存；`publish.sh` 结局 CG 断言放宽到 ≥8 文件）。
