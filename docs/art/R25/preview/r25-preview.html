@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>灵墟 R25 · 美术方向预览与对比</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  @font-face {
+    font-family: "Lingxu Title A";
+    src: url("./fonts/MaShanZheng-subset.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Lingxu Serif";
+    src: url("../../../../public/assets/fonts/NotoSerifSC-subset.woff2") format("woff2");
+    font-display: swap;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--r25-ink-950); color: var(--r25-text-hi); font-family: var(--r25-font-serif); }
+  img { display: block; }
+  .board {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    background: var(--r25-ink-950);
+    padding: 40px 48px;
+  }
+  .board + .board { border-top: 1px solid var(--r25-line); }
+  .eyebrow { font-size: 12px; letter-spacing: .28em; color: var(--r25-gold); text-transform: uppercase; }
+  h1, h2, h3 { margin: 0; font-weight: 500; }
+  .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; height: 78px; margin-bottom: 18px; }
+  .board-head h2 { font-size: 34px; letter-spacing: .04em; color: var(--r25-text-hi); }
+  .board-head .sub { font-size: 14px; color: var(--r25-text-mid); text-align: right; max-width: 720px; line-height: 1.6; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--r25-line-strong); border-radius: var(--r25-radius-pill); font-size: 12px; color: var(--r25-gold); background: rgba(5,7,12,.55); }
+  .tag.ok { color: var(--r25-jade-500); border-color: rgba(143,208,168,.5); }
+  .tag.warn { color: var(--r25-amber-400); border-color: rgba(224,179,106,.55); }
+  .tag.red { color: var(--r25-cinnabar-500); border-color: rgba(211,87,74,.55); }
+
+  /* 01 samples */
+  .samples .grid { display: grid; grid-template-columns: 1.38fr 1fr; gap: 18px; height: calc(100% - 78px - 18px - 92px); }
+  .sample-card { position: relative; overflow: hidden; border-radius: var(--r25-radius-md); border: 1px solid var(--r25-line); background: var(--r25-ink-900); }
+  .sample-card img { width: 100%; height: 100%; object-fit: cover; }
+  .sample-card.portrait img { object-position: center 18%; }
+  .sample-card .cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px;
+    background: linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(5,7,12,.88) 100%);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  }
+  .cap .name { font-size: 19px; color: var(--r25-paper-100); letter-spacing: .04em; }
+  .cap .meta { font-size: 12px; color: var(--r25-text-mid); margin-top: 4px; }
+  .sample-side { display: grid; grid-template-rows: 1.08fr .92fr; gap: 18px; min-height: 0; }
+  .palette { height: 92px; margin-top: 18px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .swatch { border-radius: var(--r25-radius-sm); border: 1px solid rgba(242,232,213,.14); padding: 8px 8px 6px; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+  .swatch b { font-size: 11.5px; letter-spacing: .02em; }
+  .swatch span { font-size: 10px; opacity: .78; font-variant-numeric: tabular-nums; }
+
+  /* 02 title context */
+  .title-context { padding: 0; background: #05070c; }
+  .title-context .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .title-context .scrim { position: absolute; inset: 0; background: var(--r25-scrim-left), var(--r25-scrim-bottom); }
+  .title-context .content { position: absolute; inset: 0; padding: 8vh 6vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 52vw; }
+  .title-context .wordmark { font-family: "Lingxu Title A", "Ma Shan Zheng", "STKaiti", "KaiTi", serif; font-size: var(--r25-fs-title-1920); line-height: .95; color: var(--r25-gold); letter-spacing: var(--r25-title-tracking); text-shadow: 0 10px 34px rgba(0,0,0,.62); }
+  .title-context .sub { margin-top: 14px; font-size: 16px; letter-spacing: .32em; color: var(--r25-text-mid); }
+  .title-context .menu { margin-top: 44px; display: flex; flex-direction: column; gap: 12px; width: 320px; }
+  .title-context .mi { padding: 12px 16px; border: 1px solid var(--r25-line); background: rgba(5,7,12,.46); color: var(--r25-text-hi); font-size: 16px; display: flex; justify-content: space-between; }
+  .title-context .mi.primary { border-color: var(--r25-line-strong); color: var(--r25-gold-hi); background: rgba(11,27,31,.62); }
+  .title-context .note { position: absolute; right: 4vw; bottom: 4vh; font-size: 12px; color: var(--r25-text-mid); text-align: right; line-height: 1.6; }
+  .title-context .badge { position: absolute; left: 6vw; top: 4vh; }
+
+  /* 03 bridge */
+  .bridge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; height: calc(100% - 96px); }
+  .bridge-card { position: relative; overflow: hidden; border-radius: var(--r25-radius-md); border: 1px solid var(--r25-line); background: var(--r25-ink-900); display: flex; flex-direction: column; }
+  .bridge-card .img { position: relative; flex: 1; min-height: 0; }
+  .bridge-card .img img { width: 100%; height: 100%; object-fit: cover; }
+  .bridge-card .body { padding: 14px 14px 16px; background: rgba(5,7,12,.72); border-top: 1px solid var(--r25-line); }
+  .bridge-card .body h3 { font-size: 17px; color: var(--r25-paper-100); }
+  .bridge-card .body p { margin: 7px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--r25-text-mid); }
+  .bridge-card .tag { position: absolute; left: 12px; top: 12px; }
+  .bridge-foot { margin-top: 14px; font-size: 12.5px; color: var(--r25-text-mid); line-height: 1.6; }
+
+  /* 04/05 before-after */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: calc(100% - 96px - 56px); }
+  .ba-card { position: relative; overflow: hidden; border-radius: var(--r25-radius-md); border: 1px solid var(--r25-line); background: var(--r25-ink-900); }
+  .ba-card img { width: 100%; height: 100%; object-fit: cover; }
+  .ba-card.contain img { object-fit: contain; background: radial-gradient(ellipse at 50% 40%, #12292d 0%, #05070c 78%); }
+  .ba-card .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 42px 18px 16px; background: linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(5,7,12,.9) 100%); }
+  .ba-card .cap h3 { font-size: 20px; color: var(--r25-paper-100); }
+  .ba-card .cap p { margin: 5px 0 0; font-size: 12.5px; color: var(--r25-text-mid); line-height: 1.55; }
+  .ba-foot { height: 56px; padding-top: 14px; font-size: 12.5px; color: var(--r25-text-mid); line-height: 1.6; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+  /* 06 asset map */
+  .asset-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12px; height: calc(100% - 84px); }
+  .asset-cell { position: relative; overflow: hidden; border-radius: var(--r25-radius-sm); border: 1px solid var(--r25-line); background: var(--r25-ink-900); min-height: 0; }
+  .asset-cell img { width: 100%; height: 100%; object-fit: cover; opacity: .94; }
+  .asset-cell .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(5,7,12,.94) 100%); display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .asset-cell .cap b { font-size: 14px; color: var(--r25-paper-100); font-weight: 500; }
+  .asset-cell .cap span { font-size: 11px; color: var(--r25-text-mid); }
+  .asset-cell .verdict { position: absolute; left: 8px; top: 8px; font-size: 10.5px; padding: 3px 7px; border-radius: 999px; border: 1px solid currentColor; background: rgba(5,7,12,.72); }
+  .v-keep { color: var(--r25-jade-500); }
+  .v-grade { color: var(--r25-amber-400); }
+  .v-remake { color: #f0a36a; }
+  .v-yield { color: var(--r25-cinnabar-500); }
+
+  /* 07 one page */
+  .onepage .head { height: 86px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+  .onepage .head h2 { font-family: "Lingxu Title A", "Ma Shan Zheng", "STKaiti", "KaiTi", serif; font-size: 54px; color: var(--r25-gold); letter-spacing: .03em; font-weight: 400; }
+  .onepage .head .dir { font-size: 16px; color: var(--r25-text-mid); letter-spacing: .12em; }
+  .onepage .cols { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 18px; height: calc(100% - 102px); }
+  .op-box { border: 1px solid var(--r25-line); border-radius: var(--r25-radius-md); background: rgba(11,17,25,.72); padding: 16px 16px 14px; }
+  .op-box h3 { font-size: 15px; color: var(--r25-gold); letter-spacing: .08em; margin-bottom: 10px; }
+  .op-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .op-palette { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .op-swatch { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: var(--r25-radius-sm); border: 1px solid rgba(242,232,213,.12); background: rgba(5,7,12,.35); }
+  .op-swatch i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(242,232,213,.22); flex: none; }
+  .op-swatch b { display: block; font-size: 12px; font-weight: 500; }
+  .op-swatch span { display: block; font-size: 10px; color: var(--r25-text-mid); font-variant-numeric: tabular-nums; }
+  .op-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.72; color: var(--r25-text-mid); }
+  .op-list li { margin-bottom: 4px; }
+  .op-list li b { color: var(--r25-paper-100); font-weight: 500; }
+  .op-samples { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .op-samples figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--r25-radius-sm); border: 1px solid var(--r25-line); background: var(--r25-ink-900); }
+  .op-samples img { width: 100%; height: 100%; object-fit: cover; }
+  .op-samples .wide { grid-column: 1 / -1; height: 178px; }
+  .op-samples .tall { height: 160px; }
+  .op-samples figcaption { position: absolute; left: 6px; bottom: 5px; font-size: 10.5px; color: var(--r25-paper-100); text-shadow: 0 2px 6px #000; }
+  .op-note { font-size: 11px; line-height: 1.55; color: var(--r25-text-mid); }
+  .op-note b { color: var(--r25-paper-100); font-weight: 500; }
+
+  /* mobile */
+  @media (max-width: 500px) {
+    .board { padding: 18px 16px; }
+    .board-head { height: 64px; margin-bottom: 12px; }
+    .board-head h2 { font-size: 22px; }
+    .board-head .sub { display: none; }
+    .samples .grid { grid-template-columns: 1fr; height: calc(100% - 64px - 12px - 120px); grid-template-rows: 1.15fr 1fr; }
+    .sample-side { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 10px; }
+    .palette { height: 120px; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .swatch { padding: 5px 5px 4px; }
+    .swatch b { font-size: 10px; }
+    .swatch span { font-size: 9px; }
+    .cap .name { font-size: 14px; }
+    .cap .meta { font-size: 10px; }
+    .title-context .content { max-width: 100vw; padding: 9vh 7vw; justify-content: flex-start; }
+    .title-context .wordmark { font-size: var(--r25-fs-title-390); }
+    .title-context .sub { font-size: 11px; letter-spacing: .2em; margin-top: 10px; }
+    .title-context .menu { width: 72vw; margin-top: 26px; gap: 8px; }
+    .title-context .mi { padding: 9px 11px; font-size: 13px; }
+    .title-context .note { display: none; }
+    .title-context .badge { left: 7vw; top: 3vh; }
+    .title-context .bg { object-position: 68% center; }
+    .title-context .scrim { background: linear-gradient(180deg, rgba(5,7,12,.82) 0%, rgba(5,7,12,.5) 45%, rgba(5,7,12,.78) 100%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 三张样张同屏 -->
+<section class="board samples" id="samples">
+  <div class="board-head">
+    <div>
+      <div class="eyebrow">R25 · Art Direction Samples</div>
+      <h2>三张风格样张 · 同一个世界</h2>
+    </div>
+    <div class="sub">同一套色温：夜墨青绿 / 暖灯旧纸 / 一点朱砂。<br>标题 key art、人物立绘、事件插画共用纸纹、干笔、单暖源与朱砂 ≤3%。</div>
+  </div>
+  <div class="grid">
+    <figure class="sample-card title" style="margin:0">
+      <img src="../../../../public/assets/r25/keyart/r25-title-keyart-16x9.webp" alt="R25 标题 key art" />
+      <figcaption class="cap">
+        <div><div class="name">标题 key art</div><div class="meta">2560×1440 · 左 40% 深墨留白给标题/菜单 · 右侧山门/石阶/孤影/朱砂红带</div></div>
+        <span class="tag">AI 样张</span>
+      </figcaption>
+    </figure>
+    <div class="sample-side">
+      <figure class="sample-card portrait" style="margin:0">
+        <img src="../../../../public/assets/r25/portraits/r25-portrait-baitang-3x4.webp" alt="R25 人物立绘 白棠" />
+        <figcaption class="cap">
+          <div><div class="name">人物立绘 · 白棠</div><div class="meta">1680×2240 · 纸本设色 / 干笔墨线 / 朱砂流苏</div></div>
+        </figcaption>
+      </figure>
+      <figure class="sample-card event" style="margin:0">
+        <img src="../../../../public/assets/r25/events/r25-event-alchemy-16x9.webp" alt="R25 事件插画 丹房药账" />
+        <figcaption class="cap">
+          <div><div class="name">事件插画 · 丹房药账</div><div class="meta">2560×1440 · 单盏暖灯 / 账册朱砂红线 / 陈执事左手烧伤疤</div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="palette">
+    <div class="swatch" style="background:#05070c;color:#f2e8d5"><b>夜墨 #05070c</b><span>--r25-ink-950</span></div>
+    <div class="swatch" style="background:#0b1b1f;color:#f2e8d5"><b>青墨 #0b1b1f</b><span>--r25-ink-800</span></div>
+    <div class="swatch" style="background:#1b3a3d;color:#f2e8d5"><b>中景青 #1b3a3d</b><span>--r25-ink-600</span></div>
+    <div class="swatch" style="background:#9fb0a8;color:#0b1b1f"><b>雾青 #9fb0a8</b><span>--r25-mist-400</span></div>
+    <div class="swatch" style="background:#d9cba8;color:#0b1b1f"><b>旧纸 #d9cba8</b><span>--r25-paper-300</span></div>
+    <div class="swatch" style="background:#e0b36a;color:#0b1b1f"><b>暖灯 #e0b36a</b><span>--r25-amber-500</span></div>
+    <div class="swatch" style="background:#b23b32;color:#f2e8d5"><b>朱砂 #b23b32</b><span>--r25-cinnabar-600</span></div>
+    <div class="swatch" style="background:#8fd0a8;color:#0b1b1f"><b>灵玉 #8fd0a8</b><span>--r25-jade-500</span></div>
+  </div>
+</section>
+
+<!-- 02 标题页上下文（方案 A 字体） -->
+<section class="board title-context" id="title-context">
+  <img class="bg" src="../../../../public/assets/r25/keyart/r25-title-keyart-16x9.webp" alt="" />
+  <div class="scrim"></div>
+  <div class="content">
+    <div class="eyebrow">修仙人生 roguelike</div>
+    <div class="wordmark">灵墟</div>
+    <div class="sub">入 山 门 · 落 第 一 笔</div>
+    <div class="menu">
+      <div class="mi primary"><span>入墟</span><span>›</span></div>
+      <div class="mi"><span>续前缘</span><span>›</span></div>
+      <div class="mi"><span>图鉴 · 命簿</span><span>›</span></div>
+      <div class="mi"><span>设置</span><span>›</span></div>
+    </div>
+  </div>
+  <span class="tag badge">标题方案 A · Ma Shan Zheng · 112px @1920 / 58.5px @390</span>
+  <div class="note">左侧深墨留白托住金色字标；右侧山门/暖灯/红带完整露出。<br>字体未替换；本页只验证新 key art 与方案 A 的适配。</div>
+</section>
+
+<!-- 03 旧图 / v3 / R25 / 3D 桥接 -->
+<section class="board" id="bridge">
+  <div class="board-head">
+    <div>
+      <div class="eyebrow">Style Bridge</div>
+      <h2>旧水墨 · v3 · R25 · 3D 后山：怎么是一家人</h2>
+    </div>
+    <div class="sub">不是把四种质感混在一起，而是各守其位：旧水墨管场景，v3 管事件/画廊/商店，R25 定色温笔触，3D 保留切面但共用雾/光/饱和。</div>
+  </div>
+  <div class="bridge-grid">
+    <figure class="bridge-card" style="margin:0">
+      <div class="img"><img src="../../../../public/assets/scenes/gate-v2.jpg" alt="旧水墨山门" /><span class="tag ok">场景背景 · 保留</span></div>
+      <figcaption class="body"><h3>旧水墨 · 山门</h3><p>场景背景唯一来源。青绿山雾 + 石阶 + 远山，和 R25 标题 key art 同母题；12 张逐张判定见 ASSET-MAP。</p></figcaption>
+    </figure>
+    <figure class="bridge-card" style="margin:0">
+      <div class="img"><img src="../../../../public/assets/scenes/gate-v3.jpg" alt="v3 山门" /><span class="tag red">仅事件 CG / 画廊 / 商店图</span></div>
+      <figcaption class="body"><h3>v3 · 暗潮绘本</h3><p>质感不认旧场景，禁止回到场景背景；可留作事件 CG、画廊、商店图。main 仍指 v3，合并需带 H1 归位。</p></figcaption>
+    </figure>
+    <figure class="bridge-card" style="margin:0">
+      <div class="img"><img src="../../../../public/assets/r25/keyart/r25-title-keyart-16x9.webp" alt="R25 标题 key art" /><span class="tag warn">R25 基准</span></div>
+      <figcaption class="body"><h3>R25 · 夜墨暖灯</h3><p>干笔飞白 + 旧宣纸 + 单盏暖灯 + 朱砂小面积。三张样张同色温，后续重绘/新图按此基准。</p></figcaption>
+    </figure>
+    <figure class="bridge-card" style="margin:0">
+      <div class="img"><img src="../../../../docs/review/shijing/hs-01-back.png" alt="3D 后山低模" /><span class="tag">3D 后山 · 桥接</span></div>
+      <figcaption class="body"><h3>3D · 后山低模</h3><p>保留 flatShading 切面；雾 #9fb0a8/#aebfbb、曝光 1.0–1.1、饱和 0.85、暖阳 #ffd8a4、冷半球 #bfd8e2、粗糙度 0.86–0.96。</p></figcaption>
+    </figure>
+  </div>
+  <div class="bridge-foot">共同点：低饱和冷青主导（旧图/3D/样张均值都在同一区间）；暖色只来自一盏灯/低角度暖阳；朱砂只做点；暗部不用纯黑。3D 的“切面”对应 2D 的“皴法”，不追求写实贴图。</div>
+</section>
+
+<!-- 04 立绘前后 -->
+<section class="board" id="portrait-before-after">
+  <div class="board-head">
+    <div>
+      <div class="eyebrow">Portrait · Before / After</div>
+      <h2>人物立绘：W7 旧稿保留，R25 定新基准</h2>
+    </div>
+    <div class="sub">旧 16 张 W7 立绘一张不删；R25 立绘样张用于后续重绘/统一口径，不覆盖旧图。</div>
+  </div>
+  <div class="ba-grid">
+    <figure class="ba-card contain" style="margin:0">
+      <img src="../../../../public/assets/npc/w7/baitang.png" alt="W7 白棠立绘" />
+      <figcaption class="cap"><h3>W7 旧立绘 · 白棠（保留）</h3><p>干净墨线 + 透明底；底色与暗夜场景割裂，衣料偏新、朱砂面积偏大。</p></figcaption>
+    </figure>
+    <figure class="ba-card" style="margin:0">
+      <img src="../../../../public/assets/r25/portraits/r25-portrait-baitang-3x4.webp" alt="R25 白棠立绘" />
+      <figcaption class="cap"><h3>R25 样张 · 白棠</h3><p>纸本设色 / 干笔墨线 / 深青夜雾底 / 单侧暖光轮廓 / 朱砂只留流苏。</p></figcaption>
+    </figure>
+  </div>
+  <div class="ba-foot">
+    <span class="chips">
+      <span class="tag">旧白袍 #d9cba8</span><span class="tag">青带 #1b3a3d</span><span class="tag">朱砂流苏 #b23b32</span><span class="tag">暖灯轮廓 #e0b36a</span><span class="tag">夜墨底 #0b1b1f</span>
+    </span>
+  </div>
+</section>
+
+<!-- 05 事件插画前后 -->
+<section class="board" id="event-before-after">
+  <div class="board-head">
+    <div>
+      <div class="eyebrow">Event CG · Before / After</div>
+      <h2>事件插画：从既有 CG 到 R25 统一口径</h2>
+    </div>
+    <div class="sub">旧 CG 全部保留；R25 事件样张示范“一图一事 + 一盏暖灯 + 一个朱砂母题（红线/账册）”。</div>
+  </div>
+  <div class="ba-grid">
+    <figure class="ba-card" style="margin:0">
+      <img src="../../../../public/assets/cg/s01_gate.jpg" alt="既有事件 CG 山门" />
+      <figcaption class="cap"><h3>既有 CG · s01_gate（保留）</h3><p>半写实厚涂夜景，已有暖灯与青雾；笔触偏数字绘画，纸纹弱。</p></figcaption>
+    </figure>
+    <figure class="ba-card" style="margin:0">
+      <img src="../../../../public/assets/r25/events/r25-event-alchemy-16x9.webp" alt="R25 事件插画 丹房药账" />
+      <figcaption class="cap"><h3>R25 样张 · 丹房药账</h3><p>干笔 + 旧纸 + 矿物水洗；一盏油灯唯一暖源；账册红线为唯一朱砂；陈执事左手烧伤疤与空账页都按设定。</p></figcaption>
+    </figure>
+  </div>
+  <div class="ba-foot">
+    <span class="chips">
+      <span class="tag">唯一暖源 #e0b36a</span><span class="tag">青墨梁柱 #0b1b1f</span><span class="tag">旧纸账册 #d9cba8</span><span class="tag">朱砂红线 #b23b32</span><span class="tag">无文字/无印章</span>
+    </span>
+  </div>
+</section>
+
+<!-- 06 12 旧场景判定 -->
+<section class="board" id="asset-map">
+  <div class="board-head">
+    <div>
+      <div class="eyebrow">ASSET-MAP · 12 Old Ink Scenes</div>
+      <h2>12 张旧水墨场景 · 逐张判定（零删除）</h2>
+    </div>
+    <div class="sub">保留 8 · 保留+轻调色 2 · 计划重制 1 · 让位给新图 1（让位给 R25 新水墨，不是 v3）；场景背景只回旧水墨。</div>
+  </div>
+  <div class="asset-grid">
+    <div class="asset-cell"><img src="../../../../public/assets/scenes/sect-map.jpg" alt="宗门舆图" /><span class="verdict v-keep">保留</span><div class="cap"><b>01 宗门舆图</b><span>旧纸地图</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/scenes/gate-v2.jpg" alt="山门" /><span class="verdict v-keep">保留</span><div class="cap"><b>02 山门</b><span>青绿山雾</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/scenes/plaza.jpg" alt="宗门广场" /><span class="verdict v-grade">保留+轻调色</span><div class="cap"><b>03 宗门广场</b><span>压高光/加雾</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/library.jpg" alt="藏经阁" /><span class="verdict v-keep">保留</span><div class="cap"><b>04 藏经阁</b><span>暖夕照</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/forest.jpg" alt="迷雾森林" /><span class="verdict v-grade">保留+轻调色</span><div class="cap"><b>05 迷雾森林</b><span>降饱和/加青雾</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/alchemy.jpg" alt="丹房" /><span class="verdict v-remake">计划重制</span><div class="cap"><b>06 丹房</b><span>去紫/单暖源</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/sword.jpg" alt="剑冢" /><span class="verdict v-keep">保留</span><div class="cap"><b>07 剑冢</b><span>荒剑冷雾</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/realm.jpg" alt="秘境" /><span class="verdict v-yield">让位给新图</span><div class="cap"><b>08 秘境</b><span>R25 新水墨</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/scenes/tribulation.jpg" alt="渡劫台" /><span class="verdict v-keep">保留</span><div class="cap"><b>09 渡劫台</b><span>暗青雷云</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/fu.jpg" alt="符山朱砂崖" /><span class="verdict v-keep">保留</span><div class="cap"><b>10 符山 · 朱砂崖</b><span>朱砂点睛</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/zhen.jpg" alt="阵眼旧阵窟" /><span class="verdict v-keep">保留</span><div class="cap"><b>11 阵眼 · 旧阵窟</b><span>冷青石窟</span></div></div>
+    <div class="asset-cell"><img src="../../../../public/assets/pano/shop.jpg" alt="百宝阁" /><span class="verdict v-keep">保留</span><div class="cap"><b>12 百宝阁</b><span>暖木内景</span></div></div>
+  </div>
+</section>
+
+<!-- 07 一页 Style Bible 视觉版 -->
+<section class="board onepage" id="bible-1p">
+  <div class="head">
+    <div>
+      <div class="eyebrow">灵墟 R25 · Style Bible 一页摘要</div>
+      <h2>夜墨青绿 · 暖灯旧纸 · 一点朱砂</h2>
+    </div>
+    <div class="dir">2026-12-21 · 卡 R25-C-1 · 完整版 docs/art/R25/STYLE-BIBLE.md</div>
+  </div>
+  <div class="cols">
+    <div class="op-col">
+      <div class="op-box">
+        <h3>色板 · 同一套色温</h3>
+        <div class="op-palette">
+          <div class="op-swatch"><i style="background:#05070c"></i><div><b>夜墨</b><span>#05070c · 暗部底</span></div></div>
+          <div class="op-swatch"><i style="background:#0b1b1f"></i><div><b>青墨</b><span>#0b1b1f · 55–65%</span></div></div>
+          <div class="op-swatch"><i style="background:#1b3a3d"></i><div><b>中景青</b><span>#1b3a3d · 中景</span></div></div>
+          <div class="op-swatch"><i style="background:#9fb0a8"></i><div><b>雾青</b><span>#9fb0a8 · 15–25%</span></div></div>
+          <div class="op-swatch"><i style="background:#d9cba8"></i><div><b>旧纸</b><span>#d9cba8 · 10–20%</span></div></div>
+          <div class="op-swatch"><i style="background:#e0b36a"></i><div><b>暖灯</b><span>#e0b36a · 5–10%</span></div></div>
+          <div class="op-swatch"><i style="background:#b23b32"></i><div><b>朱砂</b><span>#b23b32 · ≤3%</span></div></div>
+          <div class="op-swatch"><i style="background:#8fd0a8"></i><div><b>灵玉</b><span>#8fd0a8 · ≤2%</span></div></div>
+        </div>
+      </div>
+      <div class="op-box">
+        <h3>光的方向</h3>
+        <ul class="op-list">
+          <li><b>冷雾主光</b> 左上/远处来，色 #9fb0a8，负责体积与雾。</li>
+          <li><b>暖灯点光</b> 画面内单灯，色 #e0b36a/#ffe8c0，只照一小片。</li>
+          <li><b>轮廓光</b> 人物侧后 #ffd8a4；3D 冷 #bcd8ff / 暖 #ffb070。</li>
+          <li><b>禁止</b> 正面平光、无源霓虹、多色补光、暖灯大面积。</li>
+        </ul>
+      </div>
+      <div class="op-box">
+        <h3>笔触 / 材质</h3>
+        <ul class="op-list">
+          <li><b>纸</b> 旧宣纸/绢本肌理，细颗粒、微黄边、不反光。</li>
+          <li><b>墨线</b> 干笔、飞白、断线，随结构走，不等粗描边。</li>
+          <li><b>设色</b> 矿物水洗 2–3 层，暗部青墨叠，不用纯黑糊死。</li>
+          <li><b>留白/雾</b> 至少 30% 安静留白/雾，近实远虚。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="op-col">
+      <div class="op-box">
+        <h3>必须有</h3>
+        <ul class="op-list">
+          <li>旧纸/绢本肌理、干笔飞白</li>
+          <li>青墨暗部 + 雾青远山 + 留白</li>
+          <li>一盏暖灯作唯一暖源</li>
+          <li>朱砂小面积点睛（≤3%）</li>
+          <li>门/阶/山/松/灯/册/剑/符等东方母题</li>
+        </ul>
+      </div>
+      <div class="op-box">
+        <h3>绝对不许</h3>
+        <ul class="op-list">
+          <li>纯黑死黑大面积、荧光青/紫、赛博霓虹</li>
+          <li>3D 塑料/玻璃质感进 2D、二次元赛璐璐厚涂</li>
+          <li>多色光、正面平光、无源发光</li>
+          <li>大面积红/金、把朱砂当主色</li>
+          <li>西式奇幻/日式鸟居/欧式书架/现代物件</li>
+          <li>画面内文字/印章/水印；把 v3 放回场景背景；删除旧素材</li>
+        </ul>
+      </div>
+      <div class="op-box">
+        <h3>字体（标题方案 A 不动）</h3>
+        <ul class="op-list">
+          <li><b>标题/字标</b> Ma Shan Zheng（方案 A），不替换；112/98.35/58.5px @1920/1366/390。</li>
+          <li><b>正文/对白</b> Noto Serif SC 16px / 1.75。</li>
+          <li><b>题记</b> LXGW WenKai 可选，不用于长正文。</li>
+          <li><b>Token</b> docs/art/R25/tokens.css（镜像 public/assets/r25/tokens.css）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="op-col">
+      <div class="op-box">
+        <h3>三张样张 · 同一个世界</h3>
+        <div class="op-samples">
+          <figure class="wide"><img src="../../../../public/assets/r25/keyart/r25-title-keyart-16x9.webp" alt="标题 key art" /><figcaption>标题 key art · 2560×1440</figcaption></figure>
+          <figure class="tall"><img src="../../../../public/assets/r25/portraits/r25-portrait-baitang-3x4.webp" alt="人物立绘" /><figcaption>人物立绘 · 白棠</figcaption></figure>
+          <figure class="tall"><img src="../../../../public/assets/r25/events/r25-event-alchemy-16x9.webp" alt="事件插画" /><figcaption>事件插画 · 丹房药账</figcaption></figure>
+        </div>
+      </div>
+      <div class="op-box">
+        <h3>与旧素材 / 3D 的关系</h3>
+        <ul class="op-list">
+          <li><b>12 旧场景</b> 零删除：保留 8 / 保留+轻调色 2 / 计划重制 1 / 让位新水墨 1。</li>
+          <li><b>v3 12 张</b> 只做事件 CG/画廊/商店图，禁止回到场景背景。</li>
+          <li><b>3D 后山/云游</b> 保留低模切面；雾 #9fb0a8/#aebfbb、曝光 1.0–1.1、饱和 0.85、暖阳 #ffd8a4、冷半球 #bfd8e2、粗糙度 0.86–0.96；切面即皴法。</li>
+        </ul>
+      </div>
+      <div class="op-box">
+        <h3>AI 披露</h3>
+        <p class="op-note"><b>3 张样张为 AI 文生图</b>（Trae GenerateImage，2026-12-21），非人工手绘；未用第三方艺术家姓名或受版权保护的具体作品/角色。提示词与候选见 <b>docs/art/R25/gen/prompts.md</b>；对外物料按 P-01/P-02/P-04 口径标注“AI 辅助生成”。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

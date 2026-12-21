@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "project": "灵墟",
+    "round": "R25",
+    "card": "R25-C-1",
+    "date": "2026-12-21",
+    "direction": "夜墨青绿 · 暖灯旧纸 · 一点朱砂",
+    "status": "48h 样张门（3 张风格样张 + 1 页 style bible 摘要）",
+    "aiDisclosure": "本目录下 3 张样张为 AI 文生图生成（Trae GenerateImage，2026-12-21），用于风格确认与后续生产基准；非人工手绘。",
+    "generationPromptRef": "docs/art/R25/gen/prompts.md"
+  },
+  "tokens": [
+    {
+      "path": "public/assets/r25/tokens.css",
+      "mirror": "docs/art/R25/tokens.css",
+      "purpose": "B 卡可直接引用的 CSS 变量（色板/字体/光/3D 桥接）"
+    },
+    {
+      "path": "public/assets/r25/tokens.json",
+      "mirror": "docs/art/R25/tokens.json",
+      "purpose": "机器可读 token 与旧变量别名"
+    }
+  ],
+  "assets": [
+    {
+      "id": "r25-title-keyart",
+      "role": "标题 key art 风格样张",
+      "files": [
+        {
+          "path": "public/assets/r25/keyart/r25-title-keyart-16x9.webp",
+          "format": "webp",
+          "width": 2560,
+          "height": 1440,
+          "sha256": "0daaf9fadc803c9c30f728d97e9c86e3a46a51abee238700d78c6ed38cf46f3c"
+        },
+        {
+          "path": "public/assets/r25/keyart/r25-title-keyart-16x9.jpg",
+          "format": "jpeg",
+          "width": 2560,
+          "height": 1440,
+          "sha256": "01a9e597aed6bdabc6f04556789b82e3300e8ef5c9129ca008a6bcec395ef715"
+        }
+      ],
+      "composition": "左侧 40% 深青墨留白给标题/菜单；右侧 60% 山门、石阶、孤影、朱砂红带、一盏暖灯",
+      "intendedUse": "标题页主视觉候选（替换前由 lead 定）；商店页/宣传图母版；风格基准",
+      "restrictions": ["不得改字加字", "不得把左侧留白裁掉", "不得当场景背景"],
+      "aiGenerated": true,
+      "rawRef": "docs/art/R25/gen/raw/title-keyart-r25-b.jpg"
+    },
+    {
+      "id": "r25-portrait-baitang",
+      "role": "人物立绘风格样张（白棠）",
+      "files": [
+        {
+          "path": "public/assets/r25/portraits/r25-portrait-baitang-3x4.webp",
+          "format": "webp",
+          "width": 1680,
+          "height": 2240,
+          "sha256": "5b0958c14d8fbe3b6cbafcdd3fd1fb571a4a939c8609dca87ae08880e6b7be73"
+        },
+        {
+          "path": "public/assets/r25/portraits/r25-portrait-baitang-3x4.jpg",
+          "format": "jpeg",
+          "width": 1680,
+          "height": 2240,
+          "sha256": "175f56bd66b1ebcc0dc6d62ad6e8ac42130b62b6b906755468957b5e6e297e93"
+        }
+      ],
+      "composition": "白棠 3/4 身，高马尾青带、旧白交领袍、铜线缠鞘剑、朱砂流苏；深青墨夜雾底",
+      "intendedUse": "人物立绘风格基准；白棠重绘/新立绘候选；B 的卡片/对话/图鉴可作占位参考",
+      "restrictions": ["不得当场景背景", "不得覆盖现有 w7 立绘（未删旧素材）", "不得改人物性别/武器设定"],
+      "aiGenerated": true,
+      "rawRef": "docs/art/R25/gen/raw/portrait-baitang-r25-b.jpg"
+    },
+    {
+      "id": "r25-event-alchemy",
+      "role": "事件插画风格样张（丹房 · 陈执事的药账）",
+      "files": [
+        {
+          "path": "public/assets/r25/events/r25-event-alchemy-16x9.webp",
+          "format": "webp",
+          "width": 2560,
+          "height": 1440,
+          "sha256": "ea9cef0d86f0a795037251c962eeeabfcb84a5abb53da3c0a50540b057ceb6dd"
+        },
+        {
+          "path": "public/assets/r25/events/r25-event-alchemy-16x9.jpg",
+          "format": "jpeg",
+          "width": 2560,
+          "height": 1440,
+          "sha256": "4cc913e929024861ce3b4a5cafaf6d13b41b5f9f652fa1bb9f3d7bc6bd0ff415"
+        }
+      ],
+      "composition": "丹房夜景：陈执事递药碗（左手烧伤疤）、年轻弟子、桌上账册与朱砂红线、三足铜炉、一盏暖灯、窗外青雾山影",
+      "intendedUse": "事件插画/CG 风格基准；可作 R25 事件卡或商店页截图素材",
+      "restrictions": ["不得当场景背景", "画面内无文字/印章/水印", "不得把朱砂红线扩大成大面积红"],
+      "aiGenerated": true,
+      "rawRef": "docs/art/R25/gen/raw/event-alchemy-r25.jpg"
+    }
+  ]
+}

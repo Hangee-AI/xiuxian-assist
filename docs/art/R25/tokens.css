@@ -1,0 +1,148 @@
+/* 灵墟 R25 · 美术方向 token（卡 C / deliver/R25-C-1）
+ * 方向：夜墨青绿 · 暖灯旧纸 · 一点朱砂
+ * 用法：B 卡可直接复制本文件到 src/r25-tokens.css 并在全局引入；
+ *       不要改既有 --lx-* 变量名，本文件通过别名把旧变量指到同一套色板。
+ * 约束：标题字仍用方案 A（Ma Shan Zheng），本文件不替换字体文件。
+ * 证据：docs/art/R25/STYLE-BIBLE.md / docs/art/R25/ASSET-MAP.md
+ */
+:root {
+  /* ── 墨 / 青绿暗部（画面 55–65%） ── */
+  --r25-ink-950: #05070c;
+  --r25-ink-900: #080c12;
+  --r25-ink-800: #0b1b1f;
+  --r25-ink-700: #12292d;
+  --r25-ink-600: #1b3a3d;
+  --r25-ink-500: #2a4a4c;
+
+  /* ── 雾青 / 远山（画面 15–25%） ── */
+  --r25-mist-500: #7f9894;
+  --r25-mist-400: #9fb0a8;
+  --r25-mist-300: #b8c6bd;
+  --r25-mist-200: #c9d4c8;
+
+  /* ── 旧纸 / 亮部（画面 10–20%，只做纸面与高光，不做大面积纯白） ── */
+  --r25-paper-400: #c9b994;
+  --r25-paper-300: #d9cba8;
+  --r25-paper-200: #e7dcc0;
+  --r25-paper-100: #f2e8d5;
+
+  /* ── 暖灯 / 琥珀（唯一暖光源，画面 5–10%） ── */
+  --r25-amber-600: #c08a45;
+  --r25-amber-500: #e0b36a;
+  --r25-amber-400: #f2d39a;
+  --r25-amber-300: #ffe8c0;
+
+  /* ── 朱砂（小面积点睛，全画面 ≤ 3%；只给红线/流苏/符/门匾） ── */
+  --r25-cinnabar-700: #8f2d26;
+  --r25-cinnabar-600: #b23b32;
+  --r25-cinnabar-500: #d3574a;
+
+  /* ── 灵玉 / 状态色（保留旧口径，不扩大使用面积） ── */
+  --r25-jade-600: #5f9e7a;
+  --r25-jade-500: #8fd0a8;
+  --r25-danger: #d9736a;
+  --r25-good: #8fd0a8;
+
+  /* ── 文字 / 面板 / 线（与既有 --lx-* 同一色温） ── */
+  --r25-text-hi: #f2e8d5;
+  --r25-text-mid: rgba(242, 232, 213, 0.72);
+  --r25-text-low: rgba(242, 232, 213, 0.46);
+  --r25-text-inverse: #0b1b1f;
+  --r25-gold: #e8c98a;
+  --r25-gold-hi: #f9e8c0;
+  --r25-gold-soft: rgba(232, 201, 138, 0.16);
+  --r25-line: rgba(232, 201, 138, 0.18);
+  --r25-line-strong: rgba(232, 201, 138, 0.44);
+  --r25-panel: rgba(11, 17, 25, 0.88);
+  --r25-panel-2: rgba(20, 27, 38, 0.94);
+  --r25-panel-ink: rgba(5, 7, 12, 0.78);
+  --r25-scrim-left: linear-gradient(90deg, rgba(5, 7, 12, 0.92) 0%, rgba(5, 7, 12, 0.72) 34%, rgba(5, 7, 12, 0) 68%);
+  --r25-scrim-bottom: linear-gradient(180deg, rgba(5, 7, 12, 0) 0%, rgba(5, 7, 12, 0.78) 100%);
+  --r25-shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.58);
+  --r25-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.34);
+
+  /* ── 字体（标题方案 A 不动；正文/题记/UI 用既有字体族） ── */
+  --r25-font-display: "Lingxu Title A", "Ma Shan Zheng", "STKaiti", "KaiTi", "Songti SC", serif;
+  --r25-font-serif: "Lingxu Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --r25-font-kai: "LXGW WenKai", "Noto Serif SC", "Songti SC", serif;
+  --r25-font-ui: var(--r25-font-serif);
+
+  /* 标题方案 A 三档字号（沿用 R23-ACCEPT H2 实测值） */
+  --r25-fs-title-1920: 112px;
+  --r25-fs-title-1366: 98.35px;
+  --r25-fs-title-390: 58.5px;
+  --r25-title-tracking: 0.02em;
+  --r25-fs-body: 16px;
+  --r25-lh-body: 1.75;
+  --r25-fs-caption: 12px;
+  --r25-fs-meta: 11.5px;
+
+  /* ── 光：冷雾从左上/远处来，暖灯从画面内单灯来 ── */
+  --r25-light-key: #e0b36a;
+  --r25-light-key-hi: #ffe8c0;
+  --r25-light-fill: #9fb0a8;
+  --r25-light-rim: #ffd8a4;
+  --r25-light-shadow: #05070c;
+
+  /* ── 笔触/材质（给 UI 的纸纹/墨纹叠层，不替代真实素材） ── */
+  --r25-paper-texture-opacity: 0.08;
+  --r25-ink-texture-opacity: 0.06;
+  --r25-vignette: radial-gradient(ellipse at 50% 45%, rgba(5, 7, 12, 0) 48%, rgba(5, 7, 12, 0.62) 100%);
+  --r25-radius-sm: 4px;
+  --r25-radius-md: 8px;
+  --r25-radius-lg: 14px;
+  --r25-radius-pill: 999px;
+
+  /* ── 3D 后山/云游桥接：低模保持切面，但色温/雾/光向 2D 看齐 ── */
+  --r25-3d-clear: #080c12;
+  --r25-3d-fog: #9fb0a8;
+  --r25-3d-fog-alt: #aebfbb;
+  --r25-3d-fog-density: 0.0055;
+  --r25-3d-sky-top: #162a3a;
+  --r25-3d-sky-horizon: #dcc8a2;
+  --r25-3d-hemi-sky: #bfd8e2;
+  --r25-3d-hemi-ground: #3a4034;
+  --r25-3d-sun: #ffd8a4;
+  --r25-3d-sun-warm: #ffd0a0;
+  --r25-3d-rim-cool: #bcd8ff;
+  --r25-3d-rim-warm: #ffb070;
+  --r25-3d-exposure: 1.05;
+  --r25-3d-exposure-min: 1.0;
+  --r25-3d-exposure-max: 1.1;
+  --r25-3d-saturation: 0.85;
+
+  /* ── 旧变量别名：让 B 的现有组件不改名也能吃新色板 ── */
+  --bg: var(--r25-ink-950);
+  --ink: var(--r25-text-hi);
+  --ink-dim: var(--r25-text-mid);
+  --gold: var(--r25-gold);
+  --gold-hi: var(--r25-gold-hi);
+  --gold-soft: var(--r25-gold-soft);
+  --line: var(--r25-line);
+  --panel: var(--r25-panel);
+  --danger: var(--r25-danger);
+  --good: var(--r25-good);
+  --serif: var(--r25-font-serif);
+  --sans: var(--r25-font-ui);
+  --lx-paper: #17130e;
+  --lx-paper-2: #0d0a07;
+  --lx-ink: var(--r25-text-hi);
+  --lx-ink-soft: var(--r25-text-mid);
+  --lx-ink-faint: var(--r25-text-low);
+  --lx-kit-gold: var(--r25-gold);
+  --lx-kit-gold-hi: var(--r25-gold-hi);
+  --lx-rule: var(--r25-line);
+  --lx-cinnabar: var(--r25-cinnabar-600);
+  --lx-cinnabar-hi: var(--r25-cinnabar-500);
+  --lx-jade: var(--r25-jade-500);
+  --lx-bg-0: var(--r25-ink-950);
+  --lx-bg-1: var(--r25-ink-900);
+  --lx-surface-1: var(--r25-panel);
+  --lx-surface-2: var(--r25-panel-2);
+  --lx-gold: var(--r25-gold);
+  --lx-gold-hi: var(--r25-gold-hi);
+  --lx-gold-dim: rgba(232, 201, 138, 0.56);
+  --lx-red: var(--r25-cinnabar-500);
+  --lx-amber: var(--r25-amber-500);
+  --lx-line-strong: var(--r25-line-strong);
+}
