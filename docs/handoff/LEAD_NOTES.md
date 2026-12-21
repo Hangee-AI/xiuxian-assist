@@ -1,4 +1,23 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+## 1.0.0-rc.4 稳定化（构建/门禁/回归已过，发布被 token 权限卡在最后一步）（2026-12-22 01:25，lead·云端 VM）
+
+- **本轮范围**：用户 12-21 晚「逻辑和 Bug 好多」→ 只做稳定化：整局玩家路径双视口回归 + 修 P0/P1，不堆新功能。
+- **修了什么**（都已在 `src/scenes.js`，assist 分支 commit `057d9cf`，已推远端 assist）：
+  - **P0** `CAST_INFO` 从模块顶层 `const` 移进 `renderPeopleRail()`：rollup 会把只在函数里用的顶层字面量延后初始化，存档 `state.cast` 非空（开过 宗门/剑冢/藏经阁/迷雾森林 面板）再进 `scenes.html` 首屏 `syncHud` 直接 TypeError 崩。
+  - **P1** `bindDsl()` 删掉 `if (ff) {…return;}` 的早返回：宗门大比斗法面板「认输下台 `#dsl-yield`」之前没绑上监听、点了没反应。
+  - **P1 / R-28** `hourModalOpen()` 加 `#mind-call.show`、`showMindCall()/hideMindCall()` 各调一次 `syncHourGuide()`：新手引导浮层（z14）不再压住人物叫住卡（z8）的按钮。
+  - **P2** 年度行动确认页返回键文案按来源区分「再想想 · 返回三张卡 / 再想想 · 返回」（commit `f242164`）。
+- **版本**：package.json / scripts/release-check.mjs / app-version.json / THIRD_PARTY_LICENSES.txt → `1.0.0-rc.4`（构建 `index-B7x0kEkA.js` / `index-DSYPYhXB.css`；slim 后 `dist/scenes.js` 732,383B、sha1 `dbc315b505…`）。
+- **门禁**：`npm run release:check` 66 PASS / 0 FAIL（rc.4 最终构建）。
+- **回归**：新增 `scripts/qa-walk.mjs`（CDP 真鼠标事件 + 截图 + console/uncaught/HTTP 收集），`docs/review/rc4-qa/`（VM 上，未入 git：sparse-checkout 不含 docs/review）。rc.4 候选构建（R-28 之前那份，`scenes.js` sha1 `6b7a3ce7ac…`）双视口跑完整局：
+  - 1440×900：97 项断言全过（含加速沙漏到 大限 → 重入轮回 → 新一世）。
+  - 390×844：97 项过 1 项 FAIL —— 「入口 yujian 可返回标题」：竖屏进云游先弹「请横屏游玩」提示层（设计如此），脚本没点「仍要竖屏游玩」→ 已修脚本（`#rotate-hint-dismiss`），非游戏 bug。
+  - ⚠️ R-28 是双视口回归跑完之后补的（只给 `hourModalOpen` 加一个条件 + 两处 `syncHourGuide()` 调用；`hourModalOpen` 全仓只有 `syncHourGuide` 一个调用点），**未再跑整局回归**；下轮开跑先补一遍。
+  - 详见 `docs/handoff/QA_2026-12-22.md`。
+- **发布（卡住）**：`bash scripts/publish.sh` 走完本地全部步骤（打包→dist-share→发布树 `../.publish-tree` 已提交 `8871f9b`，含 rc.4 全部文件），**push 被 GitHub 403 拒**：`Permission to Hangee-AI/xiuxian-little-game-.git denied to Hangee-AI`。自查：`.publish-token` 就是用户给的 fine-grained PAT（可读该库、可写 `xiuxian-assist`，本轮 assist push 成功）；VM 上没有 SSH key（ssh.github.com 不通）。**线上仍是 1.0.0-rc.3**。
+- **需要用户**：给该 PAT 勾上 `Hangee-AI/xiuxian-little-game-` 的 **Contents: Read and write**（或换一把有写权限的 token / 给 VM 配 deploy key）。之后在 `/home/user/lingxu` 跑 `bash scripts/publish.sh "…"`（或直接 `cd /home/user/.publish-tree && git push -f origin HEAD:main`），约 1 分钟 CF 生效，再核 index hash / app-version.json / scenes.js sha1。
+- **红线照旧**：token 不入库；未 git add -A；未删旧素材；release-check 全绿后才走到 push。
+
 ## 1.0.0-rc.3 预览版上线 + R25 样张入包（2026-12-21 21:10，lead）
 
 - **团队已停用**（用户 m13433「行 接下来团队不用做了 之后都是你开工」）：本轮起全部由 lead 亲自实现，不再向团队派单；R22/R22v2 后山/云游派单作废（保留为 idea 参考，不执行）。
