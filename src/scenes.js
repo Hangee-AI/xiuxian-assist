@@ -2287,11 +2287,13 @@ function openAnnualAction(actionId, opts = {}) {
       </button>`;
       })
       .join('')}</div>
+    <div style="display:flex;justify-content:center;margin-top:10px"><button class="btn ghost" data-close>返回 · 收起（Esc）</button></div>
     <div class="ev-keyhint">数字键 1–${optsList.length} 选择 · ↑↓ 移动 · Esc 返回</div>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
   sfx('card_in');
+  panelRoot.querySelector('[data-close]')?.addEventListener('click', closePanel);
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
   btns.forEach((b) => b.addEventListener('click', () => openAnnualConfirmForAction(actionId, b.dataset.aopt, {
     onBack: () => openAnnualAction(actionId, { keepOpen: true }),
@@ -3095,6 +3097,13 @@ function showMindCall(scene) {
       hideMindCall();
     });
   });
+  // R-27：人物叫住卡不要被两行底栏（目标条 + 年度行动）压住——按底栏实际高度往上让
+  try {
+    const dock = document.getElementById('map-dock');
+    const dr = dock && !dock.hidden ? dock.getBoundingClientRect() : null;
+    const lift = dr && dr.height > 0 ? Math.ceil(window.innerHeight - dr.top + 14) : 108;
+    el.style.bottom = Math.max(96, lift) + 'px';
+  } catch (_) { /* 保持 CSS 默认 */ }
   el.classList.add('show');
   clearTimeout(showMindCall._t);
   showMindCall._t = setTimeout(() => { if (mindCallKey === key) hideMindCall(); }, 15000);

@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v5';
+const CACHE_VERSION = 'lingxu-shell-v6';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [
@@ -170,6 +170,22 @@ async function cacheFirst(req) {
   return res || Response.error();
 }
 
+/* R-27：JS/CSS/JSON 走网络优先，断网再回缓存。
+   旧版 cacheFirst 会让发版后的第一屏继续用上一版 scenes.js（用户曾看到旧场景图），
+   也因此把新版本迟迟挡在缓存后面。图片/字体/音频仍走 cacheFirst。 */
+async function networkFirst(req) {
+  const cache = await caches.open(CACHE_VERSION);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) {
+      try { cache.put(req, res.clone()).catch(() => { /* ignore */ }); } catch (_) { /* ignore */ }
+      return res;
+    }
+  } catch (_) { /* offline */ }
+  const cached = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
+  return cached || Response.error();
+}
+
 async function cachedPage(cache, name) {
   const res = (await cache.match('./' + name)) || (await cache.match('/' + name)) || null;
   return cleanResponse(res);
@@ -214,6 +230,10 @@ self.addEventListener('fetch', (event) => {
   if (req.cache === 'no-store') return;
   if (req.mode === 'navigate') {
     event.respondWith(navigationFallback(req));
+    return;
+  }
+  if (/\.(?:js|css|json)$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
     return;
   }
   event.respondWith(cacheFirst(req));
