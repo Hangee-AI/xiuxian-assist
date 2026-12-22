@@ -1,7 +1,7 @@
 {
   "name": "lingxu-xianxia",
   "private": true,
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.6",
   "description": "《灵墟》修仙人生 roguelike · 桌面版",
   "author": "Hangee-AI",
   "type": "module",
@@ -43,7 +43,8 @@
     "tests:browser": "node scripts/regress-browser.mjs",
     "regress:all": "node scripts/regress.mjs && node scripts/regress-browser.mjs",
     "qa:state": "node scripts/qa-state.mjs",
-    "qa:audit": "node scripts/qa-audit.mjs"
+    "qa:audit": "node scripts/qa-audit.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "@manycore/aholo-sdk-asset": "^1.3.0",

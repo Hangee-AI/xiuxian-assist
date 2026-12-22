@@ -10,7 +10,11 @@ export GIT_TERMINAL_PROMPT=0
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 
-MSG="${1:-同步最新构建产物}"
+# R-27 A-04：支持 `bash scripts/publish.sh "msg" --verify-live`（或把 --verify-live 放第一个参数）：
+# 推送成功后自动跑 scripts/verify-live.mjs 等 CF 生效并核对 index hash / webVersion / scenes.js sha1 / 关键页。
+VERIFY_LIVE=0
+for a in "$@"; do [ "$a" = "--verify-live" ] && VERIFY_LIVE=1; done
+if [ "$1" = "--verify-live" ]; then MSG="${2:-同步最新构建产物}"; else MSG="${1:-同步最新构建产物}"; fi
 
 # W6-18 / P0-2：历史 9 项禁止音频清单（与 scripts/pack.mjs 保持一致；release-check 校验 9 项一致）。
 # R-21 H4（2026-12-19）起本脚本实际口径改为 R21_FORBIDDEN_AUDIO：
@@ -392,6 +396,10 @@ if [ "$PUSHED" = "0" ]; then
 fi
 if [ "$PUSHED" = "1" ]; then
   echo "完成。Cloudflare Pages 约 1 分钟后生效：https://xiuxian1-a10.pages.dev/"
+  if [ "$VERIFY_LIVE" = "1" ]; then
+    echo "[verify-live] 等待 CF 生效并核对线上版本（最多 240s）…"
+    node scripts/verify-live.mjs --wait 240 || { echo "  [verify-live] 线上核对未通过，请看上面的 FAIL 行"; exit 1; }
+  fi
 else
   echo "  推送失败：github.com:443 与 ssh.github.com:443 都不通，稍后重试"
   exit 1

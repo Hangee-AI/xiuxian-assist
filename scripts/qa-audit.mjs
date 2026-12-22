@@ -60,20 +60,31 @@ async function auditLinks() {
     const live = [];
     for (const p of PAGES) {
       try {
-        const r = await fetch(LIVE + p, { redirect: 'manual' });
+        // CF Pages「Pretty URLs」会把 *.html 308 跳到无后缀地址（/scenes.html → /scenes → 200）；
+        // 同源 3xx 最多跟 3 跳，仍要求最终 200 且非 index 回退（口径不变，只做跳转跟随）。
+        let r = await fetch(LIVE + p, { redirect: 'manual' });
+        const hops = [];
+        for (let h = 0; h < 3 && [301, 302, 303, 307, 308].includes(r.status); h++) {
+          const loc = r.headers.get('location') || '';
+          if (!loc) break;
+          const next = new URL(loc, LIVE + p).toString();
+          if (!next.startsWith(LIVE)) break;
+          hops.push(next.slice(LIVE.length) || '/');
+          r = await fetch(next, { redirect: 'manual' });
+        }
         const ct = r.headers.get('content-type') || '';
         const body = await r.text();
         const isHtml = /text\/html/.test(ct);
-        const isIndexFallback = isHtml && /<div id="app">/.test(body) && /assets\/index-[A-Za-z0-9_-]+\.js/.test(body) && p !== '/' && p !== '/index.html';
-        live.push({ path: p, status: r.status, ct: ct.split(';')[0], bytes: body.length, fallbackToIndex: isIndexFallback });
+        const isIndexFallback = isHtml && /<div id="app">/.test(body) && /assets\/index-[A-Za-z0-9_-]+\.js/.test(body) && p !== '/' && p !== '/index.html' && !hops.length;
+        live.push({ path: p, status: hops.length ? 200 : r.status, rawStatus: hops.length ? '3xx' : r.status, finalStatus: r.status, hops, ct: ct.split(';')[0], bytes: body.length, fallbackToIndex: isIndexFallback });
       } catch (e) { live.push({ path: p, status: 0, err: String(e.message || e) }); }
     }
     fs.writeFileSync(path.join(OUT, 'a07-live.json'), JSON.stringify(live, null, 2));
-    for (const r of live) console.log(`  ${r.status} ${r.fallbackToIndex ? 'FALLBACK→index' : ''} ${r.ct || r.err || ''} ${r.bytes || ''} ${r.path}`);
+    for (const r of live) console.log(`  ${r.finalStatus ?? r.status}${r.hops && r.hops.length ? ' (via ' + r.hops.join(' → ') + ')' : ''} ${r.fallbackToIndex ? 'FALLBACK→index' : ''} ${r.ct || r.err || ''} ${r.bytes || ''} ${r.path}`);
     check('A-07 线上关键页 / /scenes.html /panorama.html /shijing.html /yujian.html /petal2d.html /dungeon.html /r25-play.html /ui-r25.html /ui-lab.html /audio-audition/ 全 200 且非回退',
       ['/', '/scenes.html', '/panorama.html', '/shijing.html', '/yujian.html', '/petal2d.html', '/dungeon.html', '/r25-play.html', '/ui-r25.html', '/ui-lab.html', '/audio-audition/'].every((p) => {
-        const r = live.find((x) => x.path === p); return r && r.status === 200 && !r.fallbackToIndex;
-      }), live.filter((r) => r.status !== 200 || r.fallbackToIndex).map((r) => `${r.path}:${r.status}${r.fallbackToIndex ? ':fb' : ''}`).join(' '));
+        const r = live.find((x) => x.path === p); return r && (r.finalStatus ?? r.status) === 200 && !r.fallbackToIndex;
+      }), live.filter((r) => (r.finalStatus ?? r.status) !== 200 || r.fallbackToIndex).map((r) => `${r.path}:${r.finalStatus ?? r.status}${r.fallbackToIndex ? ':fb' : ''}`).join(' '));
   }
 }
 

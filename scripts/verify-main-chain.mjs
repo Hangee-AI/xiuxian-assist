@@ -56,6 +56,7 @@ notePill(st, '中品');
 gain(st, 'alchemy', 22);
 assert.ok(st.done.alchemy && (st.life.bag.pill || 0) >= 1);
 step('炼丹', '一炉中品丹 · 丹房点亮');
+log(st, 'deed', `第 ${st.life.year} 年，丹房开炉，你炼成一炉中品丹。`);
 
 // 3) 择剑：按真实成功率门槛取一柄，剑冢只开一次。
 const realRandom = Math.random;
@@ -67,6 +68,7 @@ gain(st, 'sword', 20);
 Math.random = realRandom;
 assert.ok(st.done.sword && st.life.bag.sword);
 step('择剑', '断水 · 剑冢点亮');
+log(st, 'deed', `第 ${st.life.year} 年，你在剑冢拔出断水。`);
 
 // 4) 秘境：九格翻出信物，带回后秘境这一处点亮。
 spend(st, 5);
@@ -74,6 +76,7 @@ addItem(st, 'tally', 1);
 gain(st, 'realm', 28);
 assert.ok(alive(st) && st.done.realm && (st.life.bag.tally || 0) >= 1);
 step('后山秘境', '带回信物 · 秘境点亮');
+log(st, 'deed', `第 ${st.life.year} 年，你从后山秘境带回信物。`);
 
 // 5) 渡劫前置：四处已走，道行达到 scenes.js 的真实门槛。
 st.life.wu += 30;

@@ -1,0 +1,304 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/index.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/"
+    ],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/scenes.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/scenes"
+    ],
+    "ct": "text/html",
+    "bytes": 325415,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/panorama.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/panorama"
+    ],
+    "ct": "text/html",
+    "bytes": 48730,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/shijing.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/shijing"
+    ],
+    "ct": "text/html",
+    "bytes": 52104,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/yujian.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/yujian"
+    ],
+    "ct": "text/html",
+    "bytes": 48549,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/petal2d.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/petal2d"
+    ],
+    "ct": "text/html",
+    "bytes": 26216,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/dungeon.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/dungeon"
+    ],
+    "ct": "text/html",
+    "bytes": 1330138,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/abyss.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/backhill.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/secret-realm.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/walk.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/viewer.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/model.html",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 39601,
+    "fallbackToIndex": true
+  },
+  {
+    "path": "/r25-play.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/r25-play"
+    ],
+    "ct": "text/html",
+    "bytes": 66223,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/ui-r25.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/ui-r25"
+    ],
+    "ct": "text/html",
+    "bytes": 629,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/ui-lab.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/ui-lab"
+    ],
+    "ct": "text/html",
+    "bytes": 9736,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/audio-audition/",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/html",
+    "bytes": 27425,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/audio-audition/index.html",
+    "status": 200,
+    "rawStatus": "3xx",
+    "finalStatus": 200,
+    "hops": [
+      "/audio-audition/"
+    ],
+    "ct": "text/html",
+    "bytes": 27425,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/app-version.json",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/json",
+    "bytes": 273,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/sw.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 7265,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/pfx-lite.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 1143325,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/scenes-mobile-fix.css",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "text/css",
+    "bytes": 9917,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/scenes.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 2070899,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/pano.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 1722093,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/shijing.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 1739729,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/yujian.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 702934,
+    "fallbackToIndex": false
+  },
+  {
+    "path": "/petal2d.js",
+    "status": 200,
+    "rawStatus": 200,
+    "finalStatus": 200,
+    "hops": [],
+    "ct": "application/javascript",
+    "bytes": 73929,
+    "fallbackToIndex": false
+  }
+]
