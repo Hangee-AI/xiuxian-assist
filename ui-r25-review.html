@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:," />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>灵墟 · R25 方向评审页（一页命簿 vs 山门一景）</title>
+<style>
+  :root { --bg:#0b0f14; --panel:#111820; --line:rgba(216,184,119,.28); --gold:#d8b877; --ink:#e6dece; --mut:#9aa39a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: "Noto Serif SC", "Songti SC", serif; line-height:1.7; }
+  header { padding: 28px 24px 14px; max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 26px; color: var(--gold); margin: 0 0 6px; letter-spacing:.06em; }
+  .sub { color: var(--mut); font-size: 14px; margin: 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { font-size:18px; margin:0 0 6px; color:var(--gold); }
+  .card p { margin:6px 0; font-size:14px; color:#cfc9bb; }
+  .rec { border-color: rgba(216,184,119,.55); background: rgba(216,184,119,.06); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 10px; align-items:center; }
+  .bar span { color:var(--mut); font-size:13px; margin-right:4px; }
+  button { font: inherit; font-size:13px; color:var(--ink); background:#151d26; border:1px solid var(--line); padding:7px 12px; border-radius:6px; cursor:pointer; }
+  button.on { background: rgba(216,184,119,.2); border-color: var(--gold); color:#fff3da; }
+  button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .stage { background:#06090e; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  iframe { display:block; width:100%; height:720px; border:0; background:#06090e; }
+  .links a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(216,184,119,.35); margin-right:14px; font-size:13px; }
+  .note { color:var(--mut); font-size:12.5px; margin-top:10px; }
+  @media (max-width: 760px) { .cols { grid-template-columns:1fr; } iframe { height:520px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>R25 方向评审 · 一页命簿（A） vs 山门一景（B）</h1>
+  <p class="sub">只做对比评审，不接主流程；当前主流程仍走 rc.7。原型：<code>ui-r25.html</code>，路由：main = shijing/yujian。</p>
+</header>
+<main class="wrap">
+  <div class="cols">
+    <section class="card rec">
+      <h2>方案 A · 一页命簿（推荐作骨架）</h2>
+      <p>把游戏当成一本会记账的旧命簿：一屏只翻一页，主操作只有一个，其余收进「卷册」。舆图从 13 个热点改成「下一步 + 目录」。</p>
+      <p><b>优点：</b>单列阅读、单一主按钮、目录式舆图，390 最稳、最可扩展。</p>
+    </section>
+    <section class="card">
+      <h2>方案 B · 山门一景</h2>
+      <p>把每一屏当成一处实景：全幅画面打底，信息收进底部「案台」；舆图只突出「你在这里」和近处四处，远行收进抽屉。</p>
+      <p><b>优点：</b>氛围更足，适合作为标题/关键场景的演出层；信息密度与 390 适配弱于 A。</p>
+    </section>
+  </div>
+
+  <div class="bar" id="dir-bar"><span>方向</span>
+    <button type="button" data-dir="A" class="on">A · 一页命簿</button>
+    <button type="button" data-dir="B">B · 山门一景</button>
+  </div>
+  <div class="bar" id="scr-bar"><span>屏</span>
+    <button type="button" data-screen="title" class="on">标题</button>
+    <button type="button" data-screen="event">事件卡</button>
+    <button type="button" data-screen="map">舆图</button>
+    <button type="button" data-screen="notes">说明 / 对照</button>
+  </div>
+  <div class="stage">
+    <iframe id="frame" title="R25 方向原型实时预览" src="./ui-r25.html?dir=A&screen=title&embed=1" loading="lazy"></iframe>
+  </div>
+  <p class="links" style="margin-top:14px">
+    <a href="./ui-r25.html?dir=A&screen=title" target="_blank" rel="noopener">新窗口打开 A</a>
+    <a href="./ui-r25.html?dir=B&screen=title" target="_blank" rel="noopener">新窗口打开 B</a>
+    <a href="./ui-r25.html?screen=notes" target="_blank" rel="noopener">完整对照说明</a>
+    <a href="./r25-play.html" target="_blank" rel="noopener">七载命簿原型</a>
+  </p>
+  <p class="note">评审用：A/B 两套方向尚未接入主流程；<b>是否采用、采用哪套由用户拍板</b>（见 docs/handoff/R25-A_DECISION_SHEET.md）。</p>
+</main>
+<script>
+(function () {
+  var dir = 'A', screen = 'title';
+  var frame = document.getElementById('frame');
+  function update() {
+    frame.src = './ui-r25.html?dir=' + dir + '&screen=' + screen + '&embed=1';
+    document.querySelectorAll('#dir-bar button').forEach(function (b) { b.classList.toggle('on', b.dataset.dir === dir); });
+    document.querySelectorAll('#scr-bar button').forEach(function (b) { b.classList.toggle('on', b.dataset.screen === screen); });
+  }
+  document.getElementById('dir-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-dir]'); if (!b) return; dir = b.dataset.dir; update();
+  });
+  document.getElementById('scr-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-screen]'); if (!b) return; screen = b.dataset.screen; update();
+  });
+})();
+</script>
+</body>
+</html>
