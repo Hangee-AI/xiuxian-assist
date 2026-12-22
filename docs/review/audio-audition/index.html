@@ -52,6 +52,8 @@
 <main>
   <div class="toolbar">
     <button id="export-csv" type="button">导出选择表 CSV</button>
+    <button id="copy-codes" type="button">复制编号文本</button>
+    <button id="fill-rec" type="button">填入推荐（仍可改）</button>
     <button id="copy-md" type="button">复制 Markdown 表</button>
     <button id="export-json" type="button">导出 JSON</button>
     <button id="clear" type="button">清空选择</button>
@@ -60,11 +62,13 @@
   <div id="items"></div>
   <div class="item">
     <div class="item-head"><span class="item-title">导出预览</span></div>
+    <div class="item-trigger">编号文本：每条只列已勾选，格式「序号+候选字母」，如「14B 15A 16C」；未勾选的不写。推荐列只是建议，仍可改选。</div>
+    <textarea id="codes" readonly placeholder="02A 03B ..."></textarea>
     <textarea id="out" readonly></textarea>
   </div>
   <div class="foot">
     生成：<code>docs/review/audio-audition/tools/make_candidates.py</code> · 说明：<a href="audio/README.md">audio/README.md</a> · 清单：<a href="MANIFEST.md">MANIFEST.md</a> · 空表：<a href="choices.md">choices.md</a><br>
-    试听文件为项目原创程序化合成（MP3 128 kbps / 44.1 kHz / 单声道），无外部采样/录音/曲库；全部离线可用（无外链 / 无 CDN）；时长、响度见每条标注。
+    推荐列只是建议，未勾选不得上线；勾选保存在本机浏览器（localStorage），可导出 CSV / 编号文本 / Markdown / JSON。试听文件为项目原创程序化合成（MP3 128 kbps / 44.1 kHz / 单声道），无外部采样/录音/曲库；全部离线可用（无外链 / 无 CDN）；时长、响度见每条标注。
   </div>
 </main>
 <script>
@@ -73,6 +77,7 @@ const KEY = 'lingxu.audio-audition.choices.v1';
 const picked = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } })();
 const itemsEl = document.getElementById('items');
 const outEl = document.getElementById('out');
+const codesEl = document.getElementById('codes');
 const progressEl = document.getElementById('progress');
 
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -134,9 +139,13 @@ function md() {
   for (const r of rows()) lines.push(`| ${r.no} | ${r.id} | ${r.name} | ${r.recommend} | ${r.recommend_reason} | ${r.choice || ''} | ${r.style || ''} |  |`);
   return lines.join('\n') + '\n';
 }
+function codes() {
+  return rows().filter((r) => r.choice).map((r) => `${r.no}${r.choice}`).join(' ');
+}
 function updateOut() {
   const done = rows().filter((r) => r.choice).length;
   progressEl.textContent = `已选 ${done} / ${DATA.items.length}`;
+  if (codesEl) codesEl.value = codes();
   outEl.value = md();
 }
 function download(name, text, type) {
@@ -147,6 +156,16 @@ function download(name, text, type) {
 }
 document.getElementById('export-csv').addEventListener('click', () => download('choices.csv', csv(), 'text/csv;charset=utf-8'));
 document.getElementById('export-json').addEventListener('click', () => download('choices.json', JSON.stringify({ picked, rows: rows() }, null, 2), 'application/json'));
+document.getElementById('copy-codes').addEventListener('click', async () => {
+  const text = codes();
+  if (codesEl) codesEl.value = text;
+  try { await navigator.clipboard.writeText(text); } catch { if (codesEl) { codesEl.select(); document.execCommand('copy'); } }
+});
+document.getElementById('fill-rec').addEventListener('click', () => {
+  for (const it of DATA.items) if (!picked[it.id] && it.recommend) picked[it.id] = it.recommend;
+  try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch {}
+  render();
+});
 document.getElementById('copy-md').addEventListener('click', async () => {
   const text = md();
   try { await navigator.clipboard.writeText(text); } catch { outEl.select(); document.execCommand('copy'); }

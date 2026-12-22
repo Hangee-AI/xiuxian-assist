@@ -75,7 +75,7 @@ export const ACT_GOALS = [
     name: '山门',
     hook: '境',
     title: '踏入筑基',
-    line: '道行到 80，在洞府按一次「破境」。',
+    line: '把道行攒到 80，回道观洞府点「破境」。',
     reward: '寿元 +3 · 道行 +12',
     progress(state) {
       const l = ensure(state);
@@ -87,8 +87,8 @@ export const ACT_GOALS = [
       const l = ensure(state);
       if (realmIndex(state) >= 1) return '已踏入筑基。';
       const dao = daoOf(state);
-      if (dao >= 80) return '道行已够，去洞府按「破境」（闭关 15 年）。';
-      return `还差 ${80 - dao} 道行：闭关、跑腿或奇遇都能攒，攒够 80 去洞府破境。`;
+      if (dao >= 80) return '道行够了：现在去舆图「洞府」点「破境」（闭关 15 年）。';
+      return `还差 ${80 - dao} 道行：闭关、跑腿或奇遇都能攒；攒到 80 再回洞府破境。`;
     },
     rewardFx(state) {
       const span = addSpanYears(state, 3);
@@ -106,7 +106,7 @@ export const ACT_GOALS = [
     name: '内门',
     hook: '人情',
     title: '处成一位交心的人',
-    line: '把一位在册人物的亲疏处到 60。',
+    line: '把一位在册人物的亲疏处到 60（点「人物」看进度）。',
     reward: '道行 +12 · 悟 +1',
     progress(state) {
       const best = topFavor(state);
@@ -116,8 +116,8 @@ export const ACT_GOALS = [
     remaining(state) {
       const best = topFavor(state);
       if (best.favor >= 60) return '已有一位交心的人。';
-      if (!best.id || best.favor <= 0) return '还没和谁说过话：在场景里遇见人，或点「访友」说两句。';
-      return `${best.name} 亲疏 ${best.favor}/60，还差 ${60 - best.favor} 点：点「访友」，或送他爱惜的东西。`;
+      if (!best.id || best.favor <= 0) return '还没和谁说过话：去舆图热点见人，或在「人物」页点「访友」。';
+      return `${best.name} 亲疏 ${best.favor}/60，还差 ${60 - best.favor} 点：去「人物」访友，或送他爱惜的东西。`;
     },
     rewardFx(state) {
       const merit = gainMerit(state, 12);
@@ -138,7 +138,7 @@ export const ACT_GOALS = [
     name: '山底',
     hook: '账',
     title: '了结两笔因果账',
-    line: '把账上的事划掉两笔（欠、恩、仇、约都算）。',
+    line: '在「因果」页把到期的账划掉两笔（欠、恩、仇、约都算）。',
     reward: '灵石 +15 · 道行 +15',
     progress(state) {
       const l = ensure(state);
@@ -149,8 +149,8 @@ export const ACT_GOALS = [
       const l = ensure(state);
       const n = Object.keys(l.ledgerDone || {}).length;
       if (n >= 2) return '账页已经划掉两笔。';
-      if (n <= 0) return '还没划掉一笔：等账到期，去「因果」页当面了结。';
-      return '还差一笔：账到期时去「因果」页，或到场景里撞见那个人。';
+      if (n <= 0) return '还没划掉一笔：点顶部「因果」翻账，到期后当面了结第一笔。';
+      return `已了结 ${n}/2 笔，还差 ${2 - n} 笔：去「因果」页，或到场景里撞见那个人。`;
     },
     rewardFx(state) {
       const lingshi = addLingshi(state, 15);
@@ -168,7 +168,7 @@ export const ACT_GOALS = [
     name: '井口',
     hook: '图鉴',
     title: '命簿里记下二十张奇遇',
-    line: '去各处走走，把奇遇图鉴集到 20 张。',
+    line: '去各处热点走走或「游历」，把奇遇图鉴集到 20 张。',
     reward: '悟 +1 · 灵石 +12',
     progress(state) {
       const n = seenEventCount(state);
@@ -177,7 +177,7 @@ export const ACT_GOALS = [
     remaining(state) {
       const n = seenEventCount(state);
       if (n >= 20) return '奇遇图鉴已经记够二十张。';
-      return `还差 ${20 - n} 张奇遇：出门游历、点场景里的热点，见过的事会记进命簿「奇遇图鉴」。`;
+      return `已记 ${n}/20 张，还差 ${20 - n} 张：点场景热点，或点「游历」换一处走走。`;
     },
     rewardFx(state) {
       const l = ensure(state);
@@ -196,7 +196,7 @@ export const ACT_GOALS = [
     name: '台上',
     hook: '结局线',
     title: '在后山问话里定下去路',
-    line: '走到 52 岁后的后山问话，答一句「上、退、换、封」。',
+    line: '活到 52 岁后，去「游历」推主线到后山问话，答上、退、换、封。',
     reward: '寿元 +4 · 道行 +20',
     progress(state) {
       const done = !!resolveOf(state);
@@ -205,11 +205,11 @@ export const ACT_GOALS = [
     remaining(state) {
       const l = ensure(state);
       if (resolveOf(state)) return '这一世的去路已经定了。';
-      if (l.year < 52) return `还差 ${52 - l.year} 年：52 岁后山那场问话，掌门会问你上不上去。`;
+      if (l.year < 52) return `还差 ${52 - l.year} 年：先照常过日子，52 岁后山那场问话会来。`;
       if (!(l.story && l.story.seen && l.story.seen.s13_truth)) {
-        return '去「游历」推主线：走到后山那场问话（52 岁起）。';
+        return '下一步：点「游历」推主线，一直走到后山那场问话。';
       }
-      return '后山那场问话已摆在面前：答一句上、退、换、封。';
+      return '下一步：在后山问话里答一句上、退、换、封。';
     },
     rewardFx(state) {
       const span = addSpanYears(state, 4);

@@ -1,6 +1,6 @@
 # 灵墟 · 24 条关键音效选择表（R-23 D1）
 
-> 用法：打开 [index.html](./index.html) 逐条试听 A/B/C，勾选后导出 CSV / Markdown / JSON，或直接把下表「选择」列填成 A/B/C。
+> 用法：打开 [index.html](./index.html) 逐条试听 A/B/C，勾选（保存在本机）后导出**编号文本**（如「14B 15A 16C」）/ CSV / Markdown / JSON，或直接把下表「选择」列填成 A/B/C。推荐列只是建议，可改选；未勾选保持空白。
 > **未选中的音效不得上线**；当前线上继续使用旧 WebAudio 合成兜底（`src/audio.js` 的 `SOUND` 配方）。
 > H4 的 12 类 / 36 条原样保留（来源标记 `H4`），新增 12 类 / 36 条（来源标记 `R23-D1`）；★ = R-23 关键 8 条。
 > 每条候选的时长 / 响度 / 峰值 / 字节见 `index.html`、`MANIFEST.md` 与 `audio/metadata.json`。

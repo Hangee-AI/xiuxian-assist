@@ -762,18 +762,18 @@ function openCredits() {
         </div>
         <div class="cr-sec">制作分工</div>
         <div class="cr-rows">
-          <div><span>内容</span><b>755 张事件卡 · 约 38.6 万字 · 开篇 68 · 回响链 72 · 人物 44 · 单世 129 卡</b></div>
+          <div><span>内容</span><b>829 张事件卡 · 约 41.4 万字 · 开篇 72 · 回响链 76 · 心事 275 · 人物 44</b></div>
           <div><span>程序</span><b>命簿 · 因果账本 · 三途 · 渡劫 · 后山五景 · 云游 · 御剑 · 风回原 · 剑狱（附录）</b></div>
           <div><span>引擎</span><b>原生 JS · three.js（MIT，后山秘境）</b></div>
           <div><span>美术</span><b>AI 辅助美术（AI 生成 + 人工筛选修整）</b></div>
-          <div><span>音频</span><b>主题曲《入墟》与场景配乐、程序化音效（WebAudio 合成；主题曲项目程序化合成）</b></div>
+          <div><span>音频</span><b>旧 8 首 BGM（bgm-1..6 / battle / ending，来源剪映素材库，商用授权待确认）· 其余音效为 WebAudio 程序化合成</b></div>
           <div><span>测试</span><b>脚本回归 · 多视口实机走查 · 真人试玩</b></div>
         </div>
         <div class="cr-sec">AI 与素材声明</div>
         <div class="cr-rows">
           <div><span>AI 辅助美术</span><b>场景 / 舆图 / CG / 立绘等图像为 AI 生成 + 人工筛选修整；游戏运行时不调用任何 AI 模型</b></div>
           <div><span>文本</span><b>原创文本与事件卡；AI 辅助起草后由开发者逐条改写、审校</b></div>
-          <div><span>音频</span><b>背景音乐与音效为项目程序化合成；无真人配音、无声音克隆</b></div>
+          <div><span>音频</span><b>旧 8 首 BGM 来自剪映素材库，商用授权待确认；未确认前不改用现状，确认后按结论替换或保留；音效为程序化合成，72 条候选音效未接入；无真人配音、无声音克隆</b></div>
           <div><span>字体</span><b>Noto Serif SC（SIL OFL 1.1，随包保留许可声明） · 标题书法：马善政 / 站酷小薇 / 霞鹜文楷（OFL 1.1，本地子集）</b></div>
           <div><span>第三方组件</span><b>three.js（MIT）· pixelfx（MIT）· Vite / esbuild（MIT，仅构建期）</b></div>
         </div>

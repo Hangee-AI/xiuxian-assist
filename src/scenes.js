@@ -840,18 +840,18 @@ function guideSteps() {
   const paths = Object.keys((l.craft || {}).paths || {});
   const didCraft = !!(state.done && state.done.alchemy) || !!(l.alchemy && l.alchemy.crafts > 0);
   return [
-    { k: 'who', name: '定下身份', hint: '性别与名字', done: !!(l.gender && l.gender !== '未定'),
+    { k: 'who', name: '定下身份', hint: '点这里填性别与名字，后面称呼都按它来', done: !!(l.gender && l.gender !== '未定'),
       act: () => openPanel('bio', 'self') },
-    { k: 'spirit', name: '测灵根', hint: '灵根定五行，后面的路都看它', done: !!state.spirit,
+    { k: 'spirit', name: '测灵根', hint: '去广场点测灵石：五行灵根决定后面学什么、走哪条路', done: !!state.spirit,
       act: () => openPanel('gate') },
-    { k: 'goal', name: '立下这一世的愿', hint: '十八岁那年，在结丹 / 报仇 / 护山 / 寻人里选一项', done: !!(l.run && l.run.key), act: null },
-    { k: 'craft', name: '学一门手艺', hint: '丹道 / 制符在炼丹房：选方、投料、看火候（旧法师承仍保留）',
+    { k: 'goal', name: '立下这一世的愿', hint: '长到 18 岁会弹出四愿，选一项（结丹 / 报仇 / 护山 / 寻人）', done: !!(l.run && l.run.key), act: null },
+    { k: 'craft', name: '学一门手艺', hint: '去炼丹房选丹道 / 制符：选方、投料、看火候，一炉一炉练',
       done: paths.length > 0 || didCraft,
       act: () => openPanel('alchemy') },
-    { k: 'ledger', name: '记下第一笔因果', hint: '欠与还都会写回命簿；点「因果」能翻，第一笔多从别人开口开始', done: (l.ledger || []).length > 0,
+    { k: 'ledger', name: '记下第一笔因果', hint: '别人开口求你时答应或拒绝都会入账；点顶部「因果」能翻，到期记得了结', done: (l.ledger || []).length > 0,
       act: () => openPanel('ledger') },
-    { k: 'fate', name: '遇见命里人', hint: '二十二岁后，有个人会来', done: !!l.fate, act: null },
-    { k: 'way', name: '择一条路', hint: '剑 / 丹 / 符 / 体，拿命换一个方向', done: !!l.way,
+    { k: 'fate', name: '遇见命里人', hint: '22 岁后会弹出命里人卡，选一个把这一世牵连起来', done: !!l.fate, act: null },
+    { k: 'way', name: '择一条路', hint: '18 岁后教习会问你：剑 / 丹 / 符 / 体，选一条走到底（点这里可再听一次）', done: !!l.way,
       act: () => {
         if (life.ensure(state).year < 18) { toast('再长两岁，教习会问你。'); return; }
         if (life.ensure(state).way) return;
@@ -1104,14 +1104,14 @@ function hourFloatHtml(des) {
     }
     return `<div class="hg-card">
       <div class="hg-head"><span class="hg-kicker">第一世 · 第一年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
-      <div class="hg-text">这是一世的账本，点卡做选择：卡上写「−1 年」就扣一年寿元，寿元走完这一世收场。</div>
+      <div class="hg-text">这是一世的账本：点卡上的选项做选择，写「−1 年」就扣一年寿元；寿元走完，这一世收场。先点下面按钮或去广场测灵根。</div>
       <div class="hg-acts">${cta ? `<button class="hg-cta" id="hg-cta" type="button">${esc(cta)}</button>` : ''}<button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
     </div>`;
   }
   if (des.mode === 'early3') {
     return `<div class="hg-card">
       <div class="hg-head"><span class="hg-kicker">第一段 · 前三年</span><button class="hg-x" id="hg-x" type="button" aria-label="关掉这条提示">×</button></div>
-      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，去洞府按「破境」。账本第一笔多从别人开口开始——借药、托事、守夜，点顶部「因果」能看见，到期后宽限 12 年；丹房陈执事端来的那碗药若喝下，也会记成一笔。</div>
+      <div class="hg-text">第一幕「踏入筑基」：道行攒到 80，回洞府点「破境」。第一笔因果多从别人开口开始——借药、托事、守夜；点顶部「因果」能翻，到期后宽限 12 年；丹房陈执事端来的那碗药若喝下，也会记成一笔。</div>
       <div class="hg-acts"><button class="hg-cta" id="hg-cta" type="button">看因果</button><button class="hg-ok" id="hg-ok" type="button">知道了</button></div>
     </div>`;
   }
@@ -10108,7 +10108,7 @@ function renderFateOverlay() {
   el.innerHTML = `<div class="fp-wrap fp-compact fp-flip${reduced ? ' fp-settled' : ''}" role="document" aria-busy="${reduced ? 'false' : 'true'}">
     <div class="fp-head">
       <div class="fp-kicker">${sum.firstLife ? '开局命格' : `轮回第 ${lives || 2} 次 · 命格`}</div>
-      <h2 class="fp-title">命格 · 三选一</h2>
+      <h2 class="fp-title">命格</h2>
       <p class="fp-sub">这一世，你打算怎么活</p>
     </div>
     <div class="fp-board">
