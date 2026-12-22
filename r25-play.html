@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>七载命簿 · 灵墟玩法原型</title>
+<meta name="theme-color" content="#05070c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
+<style>
+  @font-face {
+    font-family: "Lingxu Serif";
+    src: url("public/assets/fonts/NotoSerifSC-subset.woff2") format("woff2");
+    font-display: swap;
+  }
+  :root {
+    --bg: #05070c;
+    --bg-2: #0a1017;
+    --ink: #f2e6c9;
+    --ink-dim: #b9ad93;
+    --ink-faint: rgba(242, 230, 201, .48);
+    --paper: #d9cba8;
+    --paper-2: #c4b389;
+    --paper-ink: #211c15;
+    --paper-dim: #5c5140;
+    --gold: #c9a86a;
+    --gold-hi: #f0d79a;
+    --red: #be5242;
+    --red-hi: #e08a78;
+    --green: #8fbfa8;
+    --violet: #9a92b8;
+    --line: rgba(201, 168, 106, .24);
+    --serif: "Lingxu Serif", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  body { overflow-x: hidden; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+  /* ---------------- 背景 ---------------- */
+  .bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(5,7,12,.72), rgba(5,7,12,.86) 48%, rgba(5,7,12,.96)),
+      url("public/assets/art/w7/keyart-title-16x9.jpg") center 38% / cover no-repeat,
+      radial-gradient(ellipse at 58% 42%, #12202a 0%, #080d14 58%, #05070c 100%);
+    filter: saturate(.82) contrast(1.04);
+  }
+  .bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 42%, transparent 26%, rgba(3,4,8,.62) 78%, rgba(2,3,6,.94) 100%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .22;
+    background: url("public/assets/textures/paper.jpg") center / 620px auto repeat;
+    mix-blend-mode: soft-light;
+  }
+
+  /* ---------------- 框架 ---------------- */
+  .app {
+    position: relative; z-index: 1; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px clamp(14px, 3vw, 40px) 22px;
+  }
+  .shell { width: min(1180px, 100%); display: flex; flex-direction: column; gap: 14px; flex: 0 1 auto; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .seal {
+    width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center;
+    border: 1px solid rgba(190,82,66,.8); border-radius: 3px;
+    color: #f3d9cf; background: linear-gradient(150deg, rgba(190,82,66,.92), rgba(120,38,30,.92));
+    font-family: var(--serif); font-size: 20px; letter-spacing: 0;
+    box-shadow: inset 0 0 0 2px rgba(255,230,210,.12), 0 6px 18px rgba(0,0,0,.4);
+  }
+  .brand h1 {
+    margin: 0; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(19px, 2.2vw, 27px); letter-spacing: .2em; color: var(--gold-hi);
+    text-shadow: 0 0 22px rgba(232,201,138,.14); white-space: nowrap;
+  }
+  .brand p { margin: 3px 0 0; font-size: 10px; letter-spacing: .3em; color: var(--ink-faint); }
+  .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .best {
+    display: flex; align-items: baseline; gap: 7px; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 3px; background: rgba(8,12,18,.58);
+    font-size: 11px; letter-spacing: .12em; color: var(--ink-faint); white-space: nowrap;
+  }
+  .best b { font-family: var(--serif); font-size: 16px; color: var(--gold-hi); letter-spacing: .04em; }
+  .icon-btn {
+    min-width: 40px; height: 36px; padding: 0 11px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 3px; background: rgba(8,12,18,.58);
+    color: var(--ink-dim); font-size: 11px; letter-spacing: .12em;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+  }
+  .icon-btn:hover { border-color: rgba(232,201,138,.55); color: var(--gold-hi); background: rgba(232,201,138,.06); }
+
+  /* ---------------- 命格 / 年岁 ---------------- */
+  .ledger-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(12,17,25,.78), rgba(7,10,16,.66));
+    box-shadow: 0 12px 34px rgba(0,0,0,.28);
+  }
+  .destiny { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .eyebrow { font-size: 10px; letter-spacing: .3em; color: var(--ink-faint); text-transform: uppercase; }
+  .destiny b { font-family: var(--serif); font-size: 20px; letter-spacing: .14em; color: var(--gold-hi); font-weight: 500; }
+  .destiny span:last-child { font-size: 12px; color: var(--ink-dim); line-height: 1.5; }
+  .years { display: flex; align-items: center; gap: 7px; }
+  .year-knot {
+    width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(201,168,106,.25); color: rgba(242,230,201,.32);
+    font-family: var(--serif); font-size: 11px; position: relative;
+    transition: all 240ms ease;
+  }
+  .year-knot.done { border-color: rgba(190,82,66,.62); color: rgba(240,215,154,.78); background: rgba(190,82,66,.12); }
+  .year-knot.now {
+    border-color: var(--gold); color: #1c160e; background: linear-gradient(150deg, var(--gold-hi), var(--gold));
+    box-shadow: 0 0 0 3px rgba(201,168,106,.14), 0 0 18px rgba(240,215,154,.22);
+  }
+  .year-knot.now::after {
+    content: ""; position: absolute; inset: -5px; border: 1px solid rgba(240,215,154,.28); border-radius: 50%;
+  }
+
+  /* ---------------- 资源 ---------------- */
+  .meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .meter {
+    position: relative; overflow: hidden; padding: 10px 13px 11px; border: 1px solid var(--line);
+    border-radius: 4px; background: rgba(8,12,18,.64);
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+  .meter.flash { border-color: rgba(240,215,154,.62); transform: translateY(-1px); }
+  .meter .m-label { display: block; font-size: 10px; letter-spacing: .26em; color: var(--ink-faint); margin-bottom: 3px; }
+  .meter .m-val { font-family: var(--serif); font-size: 25px; line-height: 1; color: var(--ink); letter-spacing: .02em; }
+  .meter[data-r="dao"] .m-val { color: var(--gold-hi); }
+  .meter[data-r="stone"] .m-val { color: var(--gold); }
+  .meter[data-r="demon"] .m-val { color: var(--red-hi); }
+  .meter .m-sub { margin-top: 4px; font-size: 10px; color: var(--ink-faint); letter-spacing: .04em; white-space: nowrap; }
+  .meter .m-bar { margin-top: 7px; height: 4px; border-radius: 2px; background: rgba(242,230,201,.1); overflow: hidden; }
+  .meter .m-bar i { display: block; height: 100%; width: 0%; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(201,168,106,.65), var(--gold-hi)); transition: width 420ms cubic-bezier(.2,.7,.3,1); }
+  .meter .m-bar.over i { background: linear-gradient(90deg, var(--gold), #fff0c9); box-shadow: 0 0 12px rgba(240,215,154,.5); }
+  .meter[data-r="demon"] .m-bar i { background: linear-gradient(90deg, rgba(190,82,66,.7), var(--red-hi)); }
+  .life-pips { display: flex; gap: 3px; margin-top: 7px; height: 7px; align-items: center; }
+  .life-pips i { width: 5px; height: 7px; border-radius: 1px; background: rgba(242,230,201,.14); transition: background 200ms ease; }
+  .life-pips i.on { background: rgba(143,191,168,.82); box-shadow: 0 0 6px rgba(143,191,168,.22); }
+  .life-pips i.low { background: var(--red); }
+
+  /* ---------------- 牌桌 ---------------- */
+  .table {
+    flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    padding: 14px 16px 15px; border: 1px solid var(--line); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(9,13,20,.72), rgba(6,9,14,.8));
+    box-shadow: 0 20px 48px rgba(0,0,0,.32);
+  }
+  .prompt { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .prompt .p-left { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .prompt h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .14em; color: var(--ink); }
+  .prompt .p-eyebrow { font-size: 11px; letter-spacing: .28em; color: var(--red-hi); }
+  .prompt p { margin: 0; font-size: 12px; color: var(--ink-dim); letter-spacing: .04em; }
+  .prompt p b { color: var(--gold-hi); font-weight: 500; }
+  .prompt p .warn { color: var(--red-hi); }
+
+  .hand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  .card {
+    position: relative; text-align: left; cursor: pointer; overflow: hidden;
+    display: flex; flex-direction: column; gap: 9px; min-height: 300px;
+    padding: 16px 15px 14px; border: 1px solid rgba(70,52,24,.55); border-radius: 4px;
+    color: var(--paper-ink);
+    background:
+      linear-gradient(158deg, rgba(238,228,204,.97), rgba(217,203,168,.97) 46%, rgba(190,174,138,.97)),
+      url("public/assets/textures/paper.jpg") center / cover;
+    box-shadow: 0 12px 26px rgba(0,0,0,.34), inset 0 0 0 1px rgba(255,248,224,.28);
+    transition: transform 180ms cubic-bezier(.2,.7,.3,1), box-shadow 180ms ease, border-color 180ms ease;
+    animation: cardIn 520ms cubic-bezier(.2,.7,.3,1) both;
+  }
+  .card:nth-child(2) { animation-delay: 70ms; }
+  .card:nth-child(3) { animation-delay: 140ms; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(14px) rotate(.4deg); } to { opacity: 1; transform: none; } }
+  .card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 92% 6%, rgba(120,86,36,.16), transparent 36%),
+      linear-gradient(90deg, transparent 0 96%, rgba(90,70,38,.1) 96% 100%);
+    mix-blend-mode: multiply;
+  }
+  .card-glyph {
+    position: absolute; right: 10px; bottom: 42px; z-index: 0; pointer-events: none;
+    font-family: var(--serif); font-size: 104px; line-height: 1; color: rgba(70,52,24,.075);
+    user-select: none;
+  }
+  .card:hover:not([disabled]) { transform: translateY(-5px); border-color: rgba(201,168,106,.95); box-shadow: 0 20px 38px rgba(0,0,0,.46), 0 0 0 1px rgba(240,215,154,.35), inset 0 0 0 1px rgba(255,248,224,.4); }
+  .card:active:not([disabled]) { transform: translateY(-1px) scale(.995); }
+  .card[disabled] { cursor: default; opacity: .72; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+  .tag {
+    width: 26px; height: 26px; display: grid; place-items: center; border-radius: 2px;
+    background: linear-gradient(150deg, #9d4033, #752a22); color: #f8e8dc;
+    font-family: var(--serif); font-size: 14px; box-shadow: inset 0 0 0 1px rgba(255,230,210,.18);
+  }
+  .card-idx { font-size: 10px; letter-spacing: .18em; color: rgba(60,48,30,.55); }
+  .card h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: .08em; line-height: 1.25; position: relative; z-index: 1; }
+  .card .flavor { margin: 0; font-family: var(--serif); font-size: 12.5px; line-height: 1.7; color: #5a4f3d; min-height: 2.6em; position: relative; z-index: 1; }
+  .fx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; position: relative; z-index: 1; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 3px; padding: 4px 7px; border-radius: 2px;
+    font-size: 11px; letter-spacing: .04em; white-space: nowrap; border: 1px solid transparent;
+  }
+  .chip.good { color: #234a3a; background: rgba(143,191,168,.22); border-color: rgba(47,93,74,.35); }
+  .chip.bad { color: #7c2d22; background: rgba(190,82,66,.14); border-color: rgba(140,58,46,.35); }
+  .chip.gold { color: #6b4d16; background: rgba(201,168,106,.24); border-color: rgba(122,90,34,.35); }
+  .chip.dim { color: #5c5140; background: rgba(92,81,64,.08); border-color: rgba(92,81,64,.25); }
+  .cond {
+    font-size: 11px; line-height: 1.5; color: #5b4a2e; padding: 4px 7px;
+    border-left: 2px solid rgba(201,168,106,.9); background: rgba(201,168,106,.14); position: relative; z-index: 1;
+  }
+  .cond.met { color: #234a3a; border-left-color: #2f5d4a; background: rgba(143,191,168,.2); }
+  .card .debt {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 5px 7px; border-radius: 2px; background: rgba(190,82,66,.13);
+    border: 1px dashed rgba(140,58,46,.48); color: #7c2d22;
+    font-size: 10.5px; line-height: 1.4; position: relative; z-index: 1;
+  }
+  .card .debt b { font-weight: 600; }
+  .card .debt em { font-style: normal; opacity: .82; white-space: nowrap; }
+
+  .table-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
+  .debts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 26px; }
+  .debts .d-label { font-size: 10px; letter-spacing: .24em; color: var(--ink-faint); }
+  .debt-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 2px;
+    border: 1px solid rgba(190,82,66,.42); background: rgba(190,82,66,.1); color: var(--red-hi);
+    font-size: 10.5px; letter-spacing: .03em;
+  }
+  .debt-pill b { font-weight: 500; color: #f0c3b6; }
+  .debt-pill em { font-style: normal; color: var(--ink-faint); }
+  .btn {
+    cursor: pointer; min-height: 40px; padding: 8px 15px; border-radius: 3px;
+    border: 1px solid var(--line); background: rgba(8,12,18,.6); color: var(--ink);
+    font-family: var(--serif); font-size: 13px; letter-spacing: .12em;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease, transform 160ms ease;
+  }
+  .btn:hover:not([disabled]) { border-color: rgba(240,215,154,.65); color: var(--gold-hi); background: rgba(232,201,138,.07); }
+  .btn:active:not([disabled]) { transform: translateY(1px); }
+  .btn[disabled] { opacity: .42; cursor: default; }
+  .btn.ghost { font-family: var(--sans); font-size: 11px; letter-spacing: .08em; color: var(--ink-dim); }
+  .btn.ghost span { color: var(--gold); }
+  .btn.primary {
+    border-color: rgba(201,168,106,.8); color: #1a140a;
+    background: linear-gradient(155deg, var(--gold-hi), var(--gold));
+    box-shadow: 0 10px 24px rgba(201,168,106,.16);
+  }
+  .btn.primary:hover { color: #120d05; background: linear-gradient(155deg, #fff0c9, var(--gold-hi)); }
+  .btn.pay { border-color: rgba(143,191,168,.5); color: var(--green); background: rgba(143,191,168,.08); }
+  .btn.pay:hover:not([disabled]) { border-color: var(--green); color: #d6f1e4; background: rgba(143,191,168,.16); }
+  .btn.refuse { border-color: rgba(190,82,66,.55); color: var(--red-hi); background: rgba(190,82,66,.1); }
+  .btn.refuse:hover:not([disabled]) { border-color: var(--red-hi); color: #ffd3c8; background: rgba(190,82,66,.18); }
+  .hint { font-size: 10px; letter-spacing: .12em; color: rgba(242,230,201,.32); }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 15; transform: translate(-50%, 12px);
+    padding: 9px 16px; border-radius: 3px; border: 1px solid rgba(201,168,106,.42);
+    background: rgba(8,12,18,.92); color: var(--ink); font-family: var(--serif);
+    font-size: 13px; letter-spacing: .08em; box-shadow: 0 12px 34px rgba(0,0,0,.45);
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 180ms ease;
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.red { border-color: rgba(190,82,66,.6); color: #f0c3b6; }
+  .toast.gold { border-color: rgba(240,215,154,.6); color: var(--gold-hi); }
+
+  /* ---------------- 浮层 ---------------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+    padding: 18px; background: rgba(3,5,9,.72); backdrop-filter: blur(5px);
+    opacity: 1; transition: opacity 220ms ease;
+  }
+  .overlay.hidden { display: none; }
+  .overlay.flash::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 20%, rgba(255,246,220,.85), rgba(255,246,220,0) 58%);
+    animation: flash 620ms ease-out both;
+  }
+  @keyframes flash { 0% { opacity: 0; } 14% { opacity: .9; } 100% { opacity: 0; } }
+
+  .letter {
+    position: relative; width: min(560px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto;
+    padding: 24px 24px 20px;
+    color: var(--paper-ink); border-radius: 4px;
+    border: 1px solid rgba(70,52,24,.6);
+    background:
+      linear-gradient(158deg, rgba(238,228,204,.98), rgba(217,203,168,.98) 50%, rgba(194,178,142,.98)),
+      url("public/assets/textures/paper.jpg") center / cover;
+    box-shadow: 0 28px 70px rgba(0,0,0,.56), inset 0 0 0 1px rgba(255,248,224,.35);
+    animation: letterIn 300ms cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes letterIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+  .letter::before {
+    content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px;
+    background: linear-gradient(180deg, transparent, var(--red), transparent);
+  }
+  .letter .l-eyebrow { font-size: 10px; letter-spacing: .32em; color: #8c3a2e; }
+  .letter h2 { margin: 7px 0 9px; font-family: var(--serif); font-weight: 600; font-size: clamp(21px, 3vw, 27px); letter-spacing: .08em; line-height: 1.3; }
+  .letter .l-line { margin: 0 0 15px; font-family: var(--serif); font-size: 14px; line-height: 1.85; color: #4c4232; }
+  .letter .l-pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 15px; }
+  .letter .l-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .letter .l-actions .btn { flex: 1 1 180px; min-height: 46px; font-family: var(--serif); font-size: 14px; }
+  .letter .btn.pay { color: #1f4434; background: rgba(143,191,168,.4); border-color: rgba(47,93,74,.65); }
+  .letter .btn.pay:hover:not([disabled]) { color: #143327; background: rgba(143,191,168,.58); border-color: #2f5d4a; }
+  .letter .btn.refuse { color: #7c2d22; background: rgba(190,82,66,.2); border-color: rgba(140,58,46,.55); }
+  .letter .btn.refuse:hover:not([disabled]) { color: #5c1f17; background: rgba(190,82,66,.34); border-color: #8c3a2e; }
+  .letter .btn[disabled] { opacity: .45; }
+  .letter .l-note { margin: 11px 0 0; font-size: 11px; color: #7a6c54; line-height: 1.6; }
+
+  /* ---------------- 结局 ---------------- */
+  .ending {
+    position: relative; width: min(720px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto;
+    padding: 26px clamp(18px, 3vw, 34px) 22px;
+    color: var(--ink); border-radius: 4px; border: 1px solid rgba(201,168,106,.36);
+    background:
+      linear-gradient(180deg, rgba(15,20,29,.97), rgba(7,10,16,.98)),
+      url("public/assets/textures/paper.jpg") center / cover;
+    box-shadow: 0 30px 80px rgba(0,0,0,.64), inset 0 0 0 1px rgba(255,248,224,.06);
+    animation: letterIn 420ms cubic-bezier(.2,.7,.3,1) both;
+  }
+  .ending::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16;
+    background: url("public/assets/textures/paper.jpg") center / cover; mix-blend-mode: overlay;
+  }
+  .ending .e-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+  .ending .e-eyebrow { font-size: 10px; letter-spacing: .34em; color: var(--red-hi); }
+  .ending .e-stamp {
+    width: 46px; height: 46px; display: grid; place-items: center; border-radius: 3px;
+    border: 1px solid rgba(190,82,66,.7); color: #f3d9cf; background: rgba(190,82,66,.2);
+    font-family: var(--serif); font-size: 15px; letter-spacing: .05em;
+  }
+  .ending h2 { position: relative; margin: 12px 0 8px; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 5vw, 48px); letter-spacing: .16em; color: var(--gold-hi); line-height: 1.2; }
+  .ending .e-line { position: relative; margin: 0 0 18px; font-family: var(--serif); font-size: 14px; line-height: 1.9; color: var(--ink-dim); max-width: 56ch; }
+  .ending .e-stats { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .e-stat { padding: 9px 8px; border: 1px solid rgba(201,168,106,.18); border-radius: 3px; background: rgba(5,8,13,.45); text-align: center; }
+  .e-stat span { display: block; font-size: 9.5px; letter-spacing: .2em; color: var(--ink-faint); }
+  .e-stat b { display: block; margin-top: 4px; font-family: var(--serif); font-size: 19px; color: var(--ink); }
+  .e-stat.gold b { color: var(--gold-hi); }
+  .e-stat.red b { color: var(--red-hi); }
+  .ending .e-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ending .e-meta { font-size: 12px; color: var(--ink-faint); line-height: 1.7; }
+  .ending .e-meta b { color: var(--gold-hi); font-weight: 500; }
+  .ending .e-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ending .btn.primary { min-height: 46px; padding: 10px 24px; font-size: 15px; }
+  .ending .e-log {
+    position: relative; margin: 0 0 14px; padding: 9px 11px;
+    border-left: 2px solid rgba(190,82,66,.5); background: rgba(190,82,66,.06);
+    font-family: var(--serif); font-size: 12.5px; line-height: 1.8; color: var(--ink-dim);
+  }
+  .ending .e-log b { color: var(--gold-hi); font-weight: 500; }
+  .ending .e-endings { position: relative; display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 15px; }
+  .e-dot { padding: 3px 7px; border-radius: 2px; border: 1px solid rgba(201,168,106,.16); font-size: 10px; color: rgba(242,230,201,.3); }
+  .e-dot.on { border-color: rgba(201,168,106,.5); color: var(--gold-hi); background: rgba(201,168,106,.08); }
+  .e-dot.now { border-color: rgba(190,82,66,.6); color: #f0c3b6; background: rgba(190,82,66,.14); }
+
+  /* ---------------- 响应式 ---------------- */
+  @media (max-width: 900px) {
+    .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hand { grid-template-columns: 1fr; gap: 10px; }
+    .card { min-height: 0; padding: 12px 13px; gap: 6px; }
+    .card .flavor { min-height: 0; font-size: 12px; }
+    .card h3 { font-size: 18px; }
+    .prompt p { font-size: 11px; }
+  }
+  @media (max-width: 560px) {
+    .app { padding: 10px 10px 14px; }
+    .shell { gap: 9px; }
+    .topbar { min-height: 40px; }
+    .seal { width: 32px; height: 32px; font-size: 17px; }
+    .brand h1 { font-size: 18px; letter-spacing: .14em; }
+    .brand p { font-size: 8.5px; letter-spacing: .22em; }
+    .best { padding: 5px 8px; font-size: 9.5px; }
+    .best b { font-size: 13px; }
+    .icon-btn { min-width: 36px; height: 32px; padding: 0 8px; font-size: 10px; }
+    .ledger-head { padding: 9px 10px; gap: 8px; grid-template-columns: 1fr; }
+    .destiny b { font-size: 17px; }
+    .destiny span:last-child { font-size: 10.5px; }
+    .years { gap: 5px; }
+    .year-knot { width: 21px; height: 21px; font-size: 10px; }
+    .meters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .meter { padding: 6px 7px 7px; }
+    .meter .m-label { font-size: 8.5px; letter-spacing: .14em; margin-bottom: 2px; }
+    .meter .m-val { font-size: 19px; }
+    .meter .m-sub { font-size: 7.5px; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+    .meter .m-bar { margin-top: 5px; }
+    .life-pips { gap: 2px; height: 5px; margin-top: 5px; }
+    .life-pips i { width: 3px; height: 5px; }
+    .table { padding: 10px 10px 11px; gap: 9px; }
+    .prompt h2 { font-size: 18px; }
+    .prompt p { font-size: 10.5px; }
+    .card { padding: 8px 10px; gap: 4px; min-height: 0; }
+    .card-glyph { font-size: 64px; bottom: 26px; right: 6px; }
+    .card h3 { font-size: 16px; }
+    .card .flavor { font-size: 10.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .chip { font-size: 10px; padding: 3px 6px; }
+    .cond { font-size: 10px; padding: 3px 6px; }
+    .card .debt { font-size: 9.5px; padding: 4px 6px; }
+    .table-foot { gap: 8px; }
+    .btn { min-height: 38px; padding: 7px 11px; font-size: 12px; }
+    .hint { display: none; }
+    .ending .e-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .ending .e-stat { padding: 7px 3px; }
+    .ending .e-stat span { font-size: 8px; letter-spacing: .08em; }
+    .ending .e-stat b { font-size: 16px; }
+    .ending .e-foot { align-items: stretch; }
+    .ending .e-actions { width: 100%; }
+    .ending .e-actions .btn.primary { flex: 1; }
+    .letter { padding: 19px 17px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="app">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">墟</div>
+        <div>
+          <h1>七载命簿</h1>
+          <p>灵墟 · 玩法原型</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="best">最佳 <b id="bestScore">—</b></div>
+        <button class="icon-btn" id="btnSound" type="button" aria-pressed="true">音 开</button>
+      </div>
+    </header>
+
+    <section class="ledger-head" aria-label="命格与年岁">
+      <div class="destiny">
+        <span class="eyebrow">本世命格</span>
+        <b id="destinyName">—</b>
+        <span id="destinyDesc"></span>
+      </div>
+      <div class="years" id="years" aria-label="七年年岁"></div>
+    </section>
+
+    <section class="meters" aria-label="资源">
+      <div class="meter" data-r="life">
+        <span class="m-label">寿元</span>
+        <span class="m-val" id="vLife">9</span>
+        <div class="life-pips" id="lifePips"></div>
+        <div class="m-sub" id="lifeSub">每年 -1</div>
+      </div>
+      <div class="meter" data-r="dao">
+        <span class="m-label">道行</span>
+        <span class="m-val" id="vDao">0</span>
+        <div class="m-bar" id="daoBarWrap"><i id="daoBar"></i></div>
+        <div class="m-sub" id="daoSub">雷劫线 16</div>
+      </div>
+      <div class="meter" data-r="stone">
+        <span class="m-label">灵石</span>
+        <span class="m-val" id="vStone">3</span>
+        <div class="m-sub">换一批 / 还债</div>
+      </div>
+      <div class="meter" data-r="demon">
+        <span class="m-label">心魔</span>
+        <span class="m-val" id="vDemon">0</span>
+        <div class="m-bar"><i id="demonBar"></i></div>
+        <div class="m-sub" id="demonSub">≥6 走火入魔</div>
+      </div>
+    </section>
+
+    <main class="table">
+      <div class="prompt">
+        <div class="p-left">
+          <span class="p-eyebrow" id="pEyebrow">第 1 年</span>
+          <h2 id="pTitle">择一事，过一年</h2>
+        </div>
+        <p id="pSub">七年后雷落，道行须压过劫数。</p>
+      </div>
+      <div class="hand" id="hand" aria-live="polite"></div>
+      <div class="table-foot">
+        <div class="debts" id="debts"></div>
+        <button class="btn ghost" id="btnReroll" type="button">换一批 <span id="rerollCost">· 2 灵石</span></button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script id="r25-core">
+(function (root) {
+  'use strict';
+
+  var YEARS = 7;
+  var TRIB_BASE = 16;
+  var DEMON_LIMIT = 6;
+  var META_KEY = 'lingxu.r25.play.v1';
+  var BASE = { life: 9, dao: 0, stone: 3, demon: 0 };
+
+  var DESTINIES = [
+    { id: 'sword', name: '剑骨', desc: '凡带「道行 +」的牌，再 +1 道行。', mods: { daoCardBonus: 1 } },
+    { id: 'dan', name: '丹心', desc: '开局寿元 +2。', mods: { lifeStart: 2 } },
+    { id: 'luck', name: '福缘', desc: '开局灵石 +3；换一批只需 1 灵石。', mods: { stoneStart: 3, rerollCost: 1 } },
+    { id: 'austere', name: '苦修', desc: '开局道行 +2，寿元 -1。', mods: { daoStart: 2, lifeStart: -1 } },
+    { id: 'rogue', name: '浑不吝', desc: '赖账只生 1 点心魔。', mods: { refuseDemon: 1 } },
+    { id: 'miser', name: '守财', desc: '还债所需灵石 -1（至少 0）。', mods: { payStoneDiscount: 1 } }
+  ];
+
+  /* 每张牌都只写眼前看得见的结果；条件、欠债全部明牌。 */
+  var CARD_POOL = [
+    { id: 'jianzhong', name: '剑冢试剑', tag: '剑', flavor: '碑后那柄剑，只认肯流血的人。',
+      fx: [{ r: 'dao', n: 3 }, { r: 'life', n: -1 }] },
+    { id: 'shouye', name: '替人守夜', tag: '世', flavor: '他发着热，说只借你一夜。',
+      fx: [{ r: 'dao', n: 1 }, { r: 'stone', n: 2 }],
+      debt: { id: 'd_peiqi', name: '裴七的一夜', who: '裴七', due: 2, pay: { life: 1 },
+        line: '裴七站在门口，手里攥着那枚旧铜钱：“那一夜，我还你。”' } },
+    { id: 'biguan', name: '闭死关', tag: '剑', flavor: '洞门一合，外头过了几年，你不知道。',
+      fx: [{ r: 'dao', n: 4 }, { r: 'life', n: -2 }] },
+    { id: 'chenke', name: '晨课不辍', tag: '剑', flavor: '扫阶、挑水、吐纳，日日如此。',
+      fx: [{ r: 'dao', n: 2 }] },
+    { id: 'yizhanyangzhan', name: '以战养战', tag: '剑', flavor: '打赢的人，才有灵石买下一场。',
+      fx: [{ r: 'dao', n: 2 }],
+      cond: { r: 'stone', min: 3, fx: [{ r: 'dao', n: 2 }], text: '若灵石 ≥ 3：道行 +2' } },
+    { id: 'jiejian', name: '借剑', tag: '剑', flavor: '她说剑借你三天，三天后她来取。',
+      fx: [{ r: 'dao', n: 3 }],
+      debt: { id: 'd_baitang', name: '白棠的剑', who: '白棠', due: 2, pay: { stone: 3 },
+        line: '白棠把剑鞘往桌上一放：“三天到了。”' } },
+    { id: 'zouhuo', name: '走火', tag: '剑', flavor: '那一瞬你觉得自己什么都能斩。',
+      fx: [{ r: 'dao', n: 5 }, { r: 'demon', n: 2 }] },
+    { id: 'dunwu', name: '顿悟', tag: '世', flavor: '越想不通的，越在夜里通了。',
+      fx: [{ r: 'dao', n: 3 }],
+      cond: { r: 'demon', min: 2, fx: [{ r: 'dao', n: 2 }], text: '若心魔 ≥ 2：道行 +2' } },
+    { id: 'zhejian', name: '折剑', tag: '剑', flavor: '把师门发的剑折了，换一口气。',
+      fx: [{ r: 'dao', n: 4 }, { r: 'stone', n: -2 }] },
+    { id: 'shoulu', name: '丹房守炉', tag: '丹', flavor: '替陈执事看一夜火，炉边暖，人也困。',
+      fx: [{ r: 'stone', n: 2 }, { r: 'life', n: -1 }] },
+    { id: 'liandan', name: '炼一炉丹', tag: '丹', flavor: '三副药下去，总算成了半炉。',
+      fx: [{ r: 'life', n: 2 }, { r: 'stone', n: -1 }] },
+    { id: 'caiyao', name: '采药后山', tag: '丹', flavor: '云雾草长在崖边，伸手要快。',
+      fx: [{ r: 'life', n: 1 }, { r: 'stone', n: 2 }] },
+    { id: 'yaodian', name: '陈执事的药钱', tag: '丹', flavor: '他先赊给你，说年底再算。',
+      fx: [{ r: 'life', n: 1 }, { r: 'stone', n: 3 }],
+      debt: { id: 'd_chen', name: '陈执事的药钱', who: '陈执事', due: 2, pay: { stone: 3 },
+        line: '陈执事把账本翻到那一页，指尖在“药钱”两个字上停了停。' } },
+    { id: 'dingban', name: '替小满顶班', tag: '丹', flavor: '那孩子说，回头还你。',
+      fx: [{ r: 'stone', n: 2 }, { r: 'life', n: 1 }],
+      cond: { r: 'stone', min: 4, fx: [{ r: 'stone', n: 1 }], text: '若灵石 ≥ 4：灵石 +1' } },
+    { id: 'bigu', name: '辟谷', tag: '丹', flavor: '少吃一年饭，多活一年命。',
+      fx: [{ r: 'life', n: 2 }, { r: 'dao', n: -1 }] },
+    { id: 'fudan', name: '服丹', tag: '丹', flavor: '苦得舌根发麻，热气却直冲丹田。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'life', n: 1 }, { r: 'stone', n: -2 }] },
+    { id: 'huafu', name: '画符换钱', tag: '符', flavor: '画废的符纸堆了一桌，总算卖出去几张。',
+      fx: [{ r: 'stone', n: 4 }, { r: 'dao', n: 1 }, { r: 'life', n: -1 }] },
+    { id: 'maifu', name: '卖一张旧符', tag: '符', flavor: '买主不识货，你也没说破。',
+      fx: [{ r: 'stone', n: 2 }, { r: 'dao', n: 1 }] },
+    { id: 'buxiaozhen', name: '布小阵', tag: '符', flavor: '三块石头摆对了，风都绕着走。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'stone', n: -1 }] },
+    { id: 'jieshi', name: '借势', tag: '符', flavor: '有钱能使鬼推磨，也能使阵眼亮。',
+      fx: [{ r: 'dao', n: 2 }],
+      cond: { r: 'stone', min: 5, fx: [{ r: 'dao', n: 3 }], text: '若灵石 ≥ 5：道行 +3' } },
+    { id: 'shetan', name: '赊一炉炭', tag: '世', flavor: '烧炭的老人说，开春再给。',
+      fx: [{ r: 'life', n: 1 }, { r: 'stone', n: 2 }],
+      debt: { id: 'd_tan', name: '一包炭', who: '烧炭老人', due: 2, pay: { stone: 2 },
+        line: '烧炭的老人拄着杖来了：“开春了。”' } },
+    { id: 'huanshen', name: '替沈三还账', tag: '世', flavor: '他欠了六块灵石，你替他还了三块。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'stone', n: -2 }] },
+    { id: 'fuyue', name: '赴一场约', tag: '世', flavor: '溪边有人等你，你没失约。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'stone', n: 1 }],
+      cond: { r: 'demon', max: 1, fx: [{ r: 'life', n: 1 }], text: '若心魔 ≤ 1：寿元 +1' } },
+    { id: 'xiashan', name: '下山换药', tag: '世', flavor: '山下的药铺还认你的脸。',
+      fx: [{ r: 'life', n: 2 }, { r: 'stone', n: -2 }] },
+    { id: 'chaojing', name: '抄经', tag: '世', flavor: '抄到第三卷，心里的火才小下去。',
+      fx: [{ r: 'dao', n: 1 }, { r: 'demon', n: -1 }] },
+    { id: 'jingzuo', name: '静坐', tag: '世', flavor: '什么都不做，也是一种过法。',
+      fx: [{ r: 'demon', n: -1 }, { r: 'life', n: 1 }] },
+    { id: 'duannian', name: '断念', tag: '世', flavor: '把一件挂心的事，从命簿上划掉。',
+      fx: [{ r: 'dao', n: 3 }, { r: 'demon', n: -1 }, { r: 'life', n: -1 }] },
+    { id: 'duguo', name: '赌一场', tag: '世', flavor: '山道边的骰子，转得比剑快。',
+      fx: [],
+      gamble: { win: { r: 'dao', n: 3 }, lose: { r: 'stone', n: -3 }, p: 0.5, text: '赌：道行 +3 或 灵石 -3' } },
+    { id: 'jiuyue', name: '欠一顿酒', tag: '世', flavor: '沈三说，先记账上。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'stone', n: 2 }],
+      debt: { id: 'd_jiu', name: '一顿酒', who: '沈三', due: 1, pay: { stone: 2 },
+        line: '沈三拎着空酒壶来敲门：“你欠我的那顿。”' } },
+    { id: 'touxue', name: '偷学', tag: '剑', flavor: '藏经阁的灯灭了，你还没走。',
+      fx: [{ r: 'dao', n: 3 }, { r: 'demon', n: 1 }, { r: 'stone', n: 1 }] },
+    { id: 'dangzai', name: '替人挡灾', tag: '世', flavor: '雷落偏了半寸，落在你肩上。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'life', n: -1 }, { r: 'stone', n: 1 }],
+      cond: { r: 'demon', max: 1, fx: [{ r: 'dao', n: 1 }], text: '若心魔 ≤ 1：道行 +1' } },
+    { id: 'huanyuan', name: '还愿', tag: '丹', flavor: '香火钱放下，心里松了一截。',
+      fx: [{ r: 'life', n: 2 }, { r: 'dao', n: 1 }, { r: 'stone', n: -1 }] },
+    { id: 'sangong', name: '散功', tag: '世', flavor: '把一身修为散回山里，换几年清净。',
+      fx: [{ r: 'life', n: 3 }, { r: 'dao', n: -2 }, { r: 'demon', n: -1 }] },
+    { id: 'leijimu', name: '拾雷击木', tag: '符', flavor: '雷劈过的木头，还带着焦味。',
+      fx: [{ r: 'dao', n: 2 }, { r: 'stone', n: 1 }],
+      cond: { r: 'life', max: 3, fx: [{ r: 'dao', n: 2 }], text: '若寿元 ≤ 3：道行 +2' } },
+    { id: 'zhenhun', name: '镇魂符', tag: '符', flavor: '朱砂点在符心，屋里的风停了。',
+      fx: [{ r: 'demon', n: -1 }, { r: 'dao', n: 1 }, { r: 'stone', n: -1 }] }
+  ];
+
+  var CARD_BY_ID = {};
+  CARD_POOL.forEach(function (c) { CARD_BY_ID[c.id] = c; });
+
+  var ENDINGS = {
+    early: { id: 'early', title: '早夭', stamp: '寿尽', line: '你没能走到雷落那天。命簿合上时，墨迹还没干。' },
+    demon: { id: 'demon', title: '走火入魔', stamp: '心魔', line: '雷还没落，你心里的火先烧了起来。' },
+    fail: { id: 'fail', title: '劫灰', stamp: '未渡', line: '雷落下来，你差了一口气。' },
+    pass: { id: 'pass', title: '险渡', stamp: '渡劫', line: '雷散了。你还在，衣角焦黑，脚下是新的路。' },
+    ascend: { id: 'ascend', title: '飞升', stamp: '飞升', line: '这一世，你把天也走成了路。' },
+    clean: { id: 'clean', title: '一世清账', stamp: '清账', line: '债债有回响。雷落下来时，没有一句问你。' }
+  };
+  var ENDING_ORDER = ['early', 'demon', 'fail', 'pass', 'ascend', 'clean'];
+
+  var RES_LABEL = { life: '寿元', dao: '道行', stone: '灵石', demon: '心魔' };
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function thresholdOf(state) { return TRIB_BASE + state.demon * 2; }
+
+  function payCost(state, debt) {
+    var cost = {};
+    var discount = (state.destiny && state.destiny.mods && state.destiny.mods.payStoneDiscount) || 0;
+    Object.keys(debt.pay).forEach(function (k) {
+      var n = debt.pay[k];
+      if (k === 'stone') n = Math.max(0, n - discount);
+      cost[k] = n;
+    });
+    return cost;
+  }
+
+  function canPay(state, debt) {
+    var cost = payCost(state, debt);
+    return Object.keys(cost).every(function (k) { return state[k] >= cost[k]; });
+  }
+
+  function payWouldKill(state, debt) {
+    var cost = payCost(state, debt);
+    return (cost.life || 0) > 0 && state.life - cost.life <= 0;
+  }
+
+  function debtPayText(state, debt) {
+    var cost = payCost(state, debt);
+    return Object.keys(cost).map(function (k) { return RES_LABEL[k] + ' -' + cost[k]; }).join(' · ') || '不必还';
+  }
+
+  function cardDeltas(state, card) {
+    var before = { life: state.life, dao: state.dao, stone: state.stone, demon: state.demon };
+    var deltas = { life: 0, dao: 0, stone: 0, demon: 0 };
+    var condMet = false;
+    (card.fx || []).forEach(function (f) { deltas[f.r] += f.n; });
+    if (card.cond) {
+      var v = before[card.cond.r];
+      condMet = (card.cond.min != null && v >= card.cond.min) || (card.cond.max != null && v <= card.cond.max);
+      if (condMet) (card.cond.fx || []).forEach(function (f) { deltas[f.r] += f.n; });
+    }
+    if (card.gamble) {
+      // 期望值只用于可行性判断（最坏情况不把灵石花成负数）
+      var lose = card.gamble.lose;
+      if (lose.r === 'stone' && state.stone + lose.n < 0) deltas.stone += lose.n;
+    }
+    if (state.destiny && state.destiny.mods && state.destiny.mods.daoCardBonus) {
+      var hasDao = (card.fx || []).some(function (f) { return f.r === 'dao' && f.n > 0; });
+      if (hasDao) deltas.dao += state.destiny.mods.daoCardBonus;
+    }
+    return { deltas: deltas, condMet: condMet };
+  }
+
+  function canPlayCard(state, card) {
+    if (!card) return false;
+    var d = cardDeltas(state, card).deltas;
+    if (d.dao < 0 && state.dao + d.dao < 0) return false;
+    if (d.stone < 0 && state.stone + d.stone < 0) return false;
+    return true;
+  }
+
+  function drawHand(state) {
+    var hand = [];
+    var exclude = {};
+    var guard = 0;
+    while (hand.length < 3 && guard < 300) {
+      guard++;
+      if (!state.deck.length) {
+        state.deck = shuffle(CARD_POOL.map(function (c) { return c.id; }), state.rng);
+      }
+      var id = state.deck.pop();
+      if (!id || exclude[id]) continue;
+      var card = CARD_BY_ID[id];
+      if (!card) continue;
+      if (hand.indexOf(id) >= 0) { exclude[id] = true; continue; }
+      if (card.debt && state.debts.some(function (d) { return d.id === card.debt.id; })) {
+        exclude[id] = true; continue;
+      }
+      if (!canPlayCard(state, card)) { exclude[id] = true; continue; }
+      hand.push(id);
+    }
+    state.hand = hand;
+  }
+
+  function newRun(opts) {
+    opts = opts || {};
+    var rng = opts.rng || (opts.seed != null ? mulberry32(opts.seed) : Math.random);
+    var destiny;
+    if (opts.destinyId) {
+      destiny = DESTINIES.filter(function (d) { return d.id === opts.destinyId; })[0] || DESTINIES[0];
+    } else {
+      destiny = DESTINIES[Math.floor(rng() * DESTINIES.length)];
+    }
+    var mods = destiny.mods || {};
+    var state = {
+      rng: rng,
+      destiny: destiny,
+      year: 1,
+      life: BASE.life + (mods.lifeStart || 0),
+      dao: BASE.dao + (mods.daoStart || 0),
+      stone: BASE.stone + (mods.stoneStart || 0),
+      demon: BASE.demon,
+      deck: shuffle(CARD_POOL.map(function (c) { return c.id; }), rng),
+      hand: [],
+      debts: [],
+      pendingDebts: [],
+      currentDebt: null,
+      debtsTaken: 0,
+      debtsPaid: 0,
+      debtsRefused: 0,
+      picked: [],
+      log: [],
+      rerolled: false,
+      phase: 'hand',
+      ending: null,
+      score: 0,
+      lastEvent: null
+    };
+    drawHand(state);
+    return state;
+  }
+
+  function applyCard(state, card) {
+    var before = { life: state.life, dao: state.dao, stone: state.stone, demon: state.demon };
+    var deltas = { life: 0, dao: 0, stone: 0, demon: 0 };
+    var condMet = false;
+    var gambleResult = null;
+
+    (card.fx || []).forEach(function (f) { deltas[f.r] += f.n; });
+
+    if (card.cond) {
+      var v = before[card.cond.r];
+      condMet = (card.cond.min != null && v >= card.cond.min) || (card.cond.max != null && v <= card.cond.max);
+      if (condMet) (card.cond.fx || []).forEach(function (f) { deltas[f.r] += f.n; });
+    }
+
+    if (card.gamble) {
+      var win = state.rng() < card.gamble.p;
+      var g = win ? card.gamble.win : card.gamble.lose;
+      deltas[g.r] += g.n;
+      gambleResult = { win: win, fx: g };
+    }
+
+    if (state.destiny && state.destiny.mods && state.destiny.mods.daoCardBonus) {
+      var hasDao = (card.fx || []).some(function (f) { return f.r === 'dao' && f.n > 0; });
+      if (hasDao) deltas.dao += state.destiny.mods.daoCardBonus;
+    }
+
+    state.life += deltas.life;
+    state.dao += deltas.dao;
+    state.stone += deltas.stone;
+    state.demon = Math.max(0, state.demon + deltas.demon);
+
+    var addedDebt = null;
+    if (card.debt && !state.debts.some(function (d) { return d.id === card.debt.id; })) {
+      var d = {
+        id: card.debt.id,
+        name: card.debt.name,
+        who: card.debt.who,
+        dueYear: Math.min(state.year + card.debt.due, YEARS + 1),
+        pay: Object.assign({}, card.debt.pay),
+        line: card.debt.line,
+        fromCard: card.id,
+        takenYear: state.year
+      };
+      state.debts.push(d);
+      state.debtsTaken += 1;
+      addedDebt = d;
+    }
+
+    state.picked.push(card.id);
+    state.log.push({ year: state.year, card: card.id, deltas: deltas });
+    state.lastEvent = {
+      type: 'card', cardId: card.id, deltas: deltas, condMet: condMet,
+      gamble: gambleResult, debt: addedDebt
+    };
+  }
+
+  function scoreOf(state, endingId) {
+    var pass = endingId === 'pass' || endingId === 'ascend' || endingId === 'clean';
+    var s = state.dao * 10 + state.stone * 2 + state.life * 4 - state.demon * 6
+      + (pass ? 30 : 0) + (endingId === 'clean' ? 20 : 0)
+      + state.debtsPaid * 4 - state.debtsRefused * 8;
+    return Math.max(0, Math.round(s));
+  }
+
+  function endRun(state, endingId, reason) {
+    state.phase = 'end';
+    state.currentDebt = null;
+    state.pendingDebts = [];
+    var def = ENDINGS[endingId] || ENDINGS.fail;
+    state.ending = {
+      id: def.id,
+      title: def.title,
+      stamp: def.stamp,
+      line: def.line,
+      reason: reason || '',
+      threshold: thresholdOf(state),
+      gap: Math.max(0, thresholdOf(state) - state.dao),
+      pass: endingId === 'pass' || endingId === 'ascend' || endingId === 'clean'
+    };
+    state.score = scoreOf(state, endingId);
+    return state;
+  }
+
+  function nextDueDebt(state) {
+    if (state.pendingDebts.length) {
+      state.currentDebt = state.pendingDebts.shift();
+      state.phase = 'debt';
+      return true;
+    }
+    if (state.year > YEARS) {
+      // 雷落之前，没到期的债也一并来问。
+      var rest = state.debts.slice();
+      if (rest.length) {
+        state.pendingDebts = rest.slice(1);
+        state.currentDebt = rest[0];
+        state.phase = 'debt';
+        return true;
+      }
+      resolveTribulation(state);
+      return false;
+    }
+    state.phase = 'hand';
+    drawHand(state);
+    return false;
+  }
+
+  function resolveTribulation(state) {
+    var threshold = thresholdOf(state);
+    var pass = state.dao >= threshold;
+    var id;
+    if (pass) {
+      if (state.debtsTaken >= 2 && state.debtsRefused === 0 && state.debtsPaid === state.debtsTaken && state.demon === 0) id = 'clean';
+      else if (state.dao >= threshold + 4) id = 'ascend';
+      else id = 'pass';
+    } else {
+      id = 'fail';
+    }
+    return endRun(state, id, 'tribulation');
+  }
+
+  function chooseCard(state, index) {
+    if (state.phase !== 'hand') return state;
+    var id = state.hand[index];
+    var card = id ? CARD_BY_ID[id] : null;
+    if (!card || !canPlayCard(state, card)) return state;
+    state.hand = [];
+    applyCard(state, card);
+
+    if (state.life <= 0) return endRun(state, 'early', 'card');
+    if (state.demon >= DEMON_LIMIT) return endRun(state, 'demon', 'card');
+
+    state.year += 1;
+    state.life -= 1;
+    state.rerolled = false;
+    if (state.life <= 0) return endRun(state, 'early', 'year');
+
+    var due = state.debts.filter(function (d) { return d.dueYear <= state.year; });
+    if (due.length) {
+      state.pendingDebts = due.slice(1);
+      state.currentDebt = due[0];
+      state.phase = 'debt';
+      return state;
+    }
+    if (state.year > YEARS) {
+      return nextDueDebt(state);
+    }
+    state.phase = 'hand';
+    drawHand(state);
+    return state;
+  }
+
+  function resolveDebt(state, choice) {
+    if (state.phase !== 'debt' || !state.currentDebt) return state;
+    var d = state.currentDebt;
+    if (choice === 'pay') {
+      if (!canPay(state, d)) return state;
+      var cost = payCost(state, d);
+      Object.keys(cost).forEach(function (k) { state[k] -= cost[k]; });
+      state.demon = Math.max(0, state.demon);
+      state.debtsPaid += 1;
+      state.debts = state.debts.filter(function (x) { return x.id !== d.id; });
+      state.lastEvent = { type: 'paid', debt: d, cost: cost };
+      state.currentDebt = null;
+      if (state.life <= 0) return endRun(state, 'early', 'debt');
+    } else {
+      var inc = (state.destiny && state.destiny.mods && state.destiny.mods.refuseDemon) || 2;
+      state.demon += inc;
+      state.debtsRefused += 1;
+      state.debts = state.debts.filter(function (x) { return x.id !== d.id; });
+      state.lastEvent = { type: 'refused', debt: d, demon: inc };
+      state.currentDebt = null;
+      if (state.demon >= DEMON_LIMIT) return endRun(state, 'demon', 'debt');
+    }
+    return nextDueDebt(state);
+  }
+
+  function reroll(state) {
+    if (state.phase !== 'hand') return state;
+    if (state.rerolled) return state;
+    var cost = (state.destiny && state.destiny.mods && state.destiny.mods.rerollCost) || 2;
+    if (state.stone < cost) return state;
+    state.stone -= cost;
+    state.rerolled = true;
+    state.hand = [];
+    drawHand(state);
+    state.lastEvent = { type: 'reroll', cost: cost };
+    return state;
+  }
+
+  function handCards(state) {
+    return state.hand.map(function (id) { return CARD_BY_ID[id]; });
+  }
+
+  function rerollCost(state) {
+    return (state.destiny && state.destiny.mods && state.destiny.mods.rerollCost) || 2;
+  }
+
+  function cardSummary(card) {
+    var out = [];
+    (card.fx || []).forEach(function (f) { out.push(RES_LABEL[f.r] + (f.n > 0 ? ' +' + f.n : ' ' + f.n)); });
+    if (card.gamble) out.push(card.gamble.text);
+    return out.join(' · ');
+  }
+
+  var api = {
+    YEARS: YEARS,
+    TRIB_BASE: TRIB_BASE,
+    DEMON_LIMIT: DEMON_LIMIT,
+    META_KEY: META_KEY,
+    BASE: BASE,
+    DESTINIES: DESTINIES,
+    CARD_POOL: CARD_POOL,
+    CARD_BY_ID: CARD_BY_ID,
+    ENDINGS: ENDINGS,
+    ENDING_ORDER: ENDING_ORDER,
+    RES_LABEL: RES_LABEL,
+    mulberry32: mulberry32,
+    shuffle: shuffle,
+    newRun: newRun,
+    chooseCard: chooseCard,
+    resolveDebt: resolveDebt,
+    reroll: reroll,
+    rerollCost: rerollCost,
+    canPay: canPay,
+    payCost: payCost,
+    payWouldKill: payWouldKill,
+    debtPayText: debtPayText,
+    canPlayCard: canPlayCard,
+    handCards: handCards,
+    thresholdOf: thresholdOf,
+    scoreOf: scoreOf,
+    cardSummary: cardSummary
+  };
+
+  root.R25Core = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="r25-ui">
+(function () {
+  'use strict';
+  var C = window.R25Core;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    best: $('bestScore'), sound: $('btnSound'), destinyName: $('destinyName'), destinyDesc: $('destinyDesc'),
+    years: $('years'), vLife: $('vLife'), vDao: $('vDao'), vStone: $('vStone'), vDemon: $('vDemon'),
+    lifePips: $('lifePips'), lifeSub: $('lifeSub'), daoBar: $('daoBar'), daoBarWrap: $('daoBarWrap'), daoSub: $('daoSub'),
+    demonBar: $('demonBar'), demonSub: $('demonSub'), pEyebrow: $('pEyebrow'), pTitle: $('pTitle'), pSub: $('pSub'),
+    hand: $('hand'), debts: $('debts'), reroll: $('btnReroll'), overlay: $('overlay'), toast: $('toast')
+  };
+
+  var state = null;
+  var meta = loadMeta();
+  var runStart = 0;
+  var lastDeltas = null;
+  var audioCtx = null;
+  var soundOn = meta.sound !== false;
+  var toastTimer = null;
+
+  function showToast(text, tone) {
+    if (!text) return;
+    el.toast.textContent = text;
+    el.toast.className = 'toast on' + (tone ? ' ' + tone : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.className = 'toast'; }, 1600);
+  }
+
+  function loadMeta() {
+    var base = { best: 0, runs: 0, finished: 0, restarts: 0, sessions: 0, totalMs: 0, endings: {}, lastAt: 0, debtPay: 0, debtRefuse: 0, rerolls: 0, sound: true };
+    try {
+      var raw = localStorage.getItem(C.META_KEY);
+      if (!raw) return base;
+      var m = JSON.parse(raw);
+      return Object.assign(base, m || {});
+    } catch (e) { return base; }
+  }
+  function saveMeta() {
+    try { localStorage.setItem(C.META_KEY, JSON.stringify(meta)); } catch (e) { /* 隐私模式下只在本页生效 */ }
+  }
+  function seenCount() {
+    return C.ENDING_ORDER.filter(function (id) { return meta.endings && meta.endings[id]; }).length;
+  }
+
+  function sfx(kind) {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var t = audioCtx.currentTime;
+      if (kind === 'pick') {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(310, t + 0.16);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.055, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.22);
+      } else if (kind === 'coin') {
+        [660, 880].forEach(function (f, i) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.035, t + i * 0.07 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.16);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.18);
+        });
+      } else if (kind === 'debt') {
+        var o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(150, t); o2.frequency.exponentialRampToValueAtTime(72, t + 0.32);
+        g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        o2.connect(g2); g2.connect(audioCtx.destination); o2.start(t); o2.stop(t + 0.4);
+      } else if (kind === 'thunder') {
+        var dur = 1.05, buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < data.length; i++) {
+          var k = 1 - i / data.length;
+          data[i] = (Math.random() * 2 - 1) * k * k;
+        }
+        var src = audioCtx.createBufferSource(), filt = audioCtx.createBiquadFilter(), g3 = audioCtx.createGain();
+        src.buffer = buf; filt.type = 'lowpass'; filt.frequency.setValueAtTime(900, t); filt.frequency.exponentialRampToValueAtTime(120, t + dur);
+        g3.gain.setValueAtTime(0.13, t); g3.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(filt); filt.connect(g3); g3.connect(audioCtx.destination); src.start(t);
+      } else if (kind === 'win') {
+        [392, 523, 659].forEach(function (f, i) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.045, t + i * 0.1 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.1 + 0.55);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t + i * 0.1); o.stop(t + i * 0.1 + 0.58);
+        });
+      }
+    } catch (e) { /* 静默 */ }
+  }
+
+  function flashMeter(r) {
+    var node = document.querySelector('.meter[data-r="' + r + '"]');
+    if (!node) return;
+    node.classList.remove('flash');
+    void node.offsetWidth;
+    node.classList.add('flash');
+    setTimeout(function () { node.classList.remove('flash'); }, 260);
+  }
+
+  function renderMeters() {
+    var threshold = C.thresholdOf(state);
+    el.vLife.textContent = state.life;
+    el.vDao.textContent = state.dao;
+    el.vStone.textContent = state.stone;
+    el.vDemon.textContent = state.demon;
+    el.daoSub.textContent = '雷劫线 ' + threshold + (state.dao >= threshold ? ' · 可渡劫' : ' · 差 ' + (threshold - state.dao));
+    var pct = Math.max(0, Math.min(100, threshold ? (state.dao / threshold) * 100 : 0));
+    el.daoBar.style.width = pct + '%';
+    el.daoBarWrap.classList.toggle('over', state.dao >= threshold);
+    el.demonBar.style.width = Math.max(0, Math.min(100, (state.demon / C.DEMON_LIMIT) * 100)) + '%';
+    el.demonSub.textContent = state.demon >= C.DEMON_LIMIT ? '心魔已满' : '≥6 走火入魔';
+    el.lifeSub.textContent = state.life <= 3 ? '寿元将尽' : '每年 -1';
+    var pips = '';
+    var maxPips = Math.max(9, state.life);
+    for (var i = 0; i < maxPips; i++) {
+      var on = i < state.life;
+      var low = state.life <= 3 && on;
+      pips += '<i class="' + (on ? 'on' : '') + (low ? ' low' : '') + '"></i>';
+    }
+    el.lifePips.innerHTML = pips;
+  }
+
+  function renderHead() {
+    el.destinyName.textContent = state.destiny.name;
+    el.destinyDesc.textContent = state.destiny.desc;
+    var html = '';
+    for (var i = 1; i <= C.YEARS; i++) {
+      var cls = i < state.year ? 'done' : i === state.year ? 'now' : '';
+      html += '<span class="year-knot ' + cls + '" title="第 ' + i + ' 年">' + i + '</span>';
+    }
+    el.years.innerHTML = html;
+    el.pEyebrow.textContent = '第 ' + Math.min(state.year, C.YEARS) + ' 年';
+  }
+
+  function fxChip(f) {
+    var cls = f.r === 'demon' ? 'bad' : f.n < 0 ? 'bad' : (f.r === 'stone' ? 'gold' : 'good');
+    var label = C.RES_LABEL[f.r] + (f.n > 0 ? ' +' + f.n : ' ' + f.n);
+    return '<span class="chip ' + cls + '">' + label + '</span>';
+  }
+
+  function renderHand() {
+    var cards = C.handCards(state);
+    var idxLabel = ['甲', '乙', '丙'];
+    var html = '';
+    cards.forEach(function (card, i) {
+      var chips = (card.fx || []).map(fxChip).join('');
+      if (card.gamble) chips += '<span class="chip dim">' + card.gamble.text + '</span>';
+      var cond = '';
+      if (card.cond) {
+        var v = state[card.cond.r];
+        var met = (card.cond.min != null && v >= card.cond.min) || (card.cond.max != null && v <= card.cond.max);
+        cond = '<div class="cond ' + (met ? 'met' : '') + '">' + card.cond.text + (met ? ' · 已满足' : '') + '</div>';
+      }
+      var debt = '';
+      if (card.debt) {
+        var pay = Object.keys(card.debt.pay).map(function (k) { return C.RES_LABEL[k] + ' ' + card.debt.pay[k]; }).join(' / ');
+        debt = '<div class="debt"><span>债 · <b>' + card.debt.name + '</b></span><em>' + card.debt.due + ' 年后 · 还 ' + pay + '</em></div>';
+      }
+      html += '<button class="card" type="button" data-i="' + i + '" aria-label="' + card.name + '：' + C.cardSummary(card) + '">'
+        + '<span class="card-glyph" aria-hidden="true">' + card.tag + '</span>'
+        + '<div class="card-top"><span class="tag">' + card.tag + '</span><span class="card-idx">' + idxLabel[i] + ' · ' + (i + 1) + '</span></div>'
+        + '<h3>' + card.name + '</h3>'
+        + '<p class="flavor">' + card.flavor + '</p>'
+        + '<div class="fx">' + chips + '</div>'
+        + cond + debt
+        + '</button>';
+    });
+    el.hand.innerHTML = html;
+    Array.prototype.forEach.call(el.hand.querySelectorAll('.card'), function (btn) {
+      btn.addEventListener('click', function () { pick(parseInt(btn.getAttribute('data-i'), 10)); });
+    });
+  }
+
+  function renderDebts() {
+    if (!state.debts.length) {
+      el.debts.innerHTML = '<span class="d-label">因果账</span><span class="hint">眼下无债</span>';
+    } else {
+      el.debts.innerHTML = '<span class="d-label">因果账</span>' + state.debts.map(function (d) {
+        return '<span class="debt-pill"><b>' + d.name + '</b><em>第 ' + d.dueYear + ' 年到期</em></span>';
+      }).join('');
+    }
+  }
+
+  function renderTable() {
+    renderMeters();
+    renderHead();
+    renderDebts();
+    var cost = C.rerollCost(state);
+    var canReroll = state.phase === 'hand' && !state.rerolled && state.stone >= cost;
+    el.reroll.disabled = !canReroll;
+    if (state.rerolled) el.reroll.textContent = '本年已换';
+    else el.reroll.innerHTML = '换一批 <span>· ' + cost + ' 灵石</span>';
+    el.pTitle.textContent = state.year > C.YEARS ? '雷落' : '择一事，过一年';
+    el.pSub.innerHTML = '七年后雷落，道行须压过劫数。' + (state.demon > 0 ? ' <span class="warn">心魔 ' + state.demon + ' → 劫线 +' + (state.demon * 2) + '</span>' : '');
+    if (state.phase === 'hand') renderHand();
+  }
+
+  function renderAll() {
+    renderTable();
+    el.best.textContent = meta.best || '—';
+    el.sound.textContent = soundOn ? '音 开' : '音 关';
+    el.sound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  }
+
+  function pick(index) {
+    if (!state || state.phase !== 'hand') return;
+    sfx('pick');
+    C.chooseCard(state, index);
+    var ev = state.lastEvent && state.lastEvent.type === 'card' ? state.lastEvent : null;
+    lastDeltas = ev ? ev.deltas : null;
+    if (ev) {
+      if (ev.gamble) {
+        showToast('骰子落定 · ' + C.RES_LABEL[ev.gamble.fx.r] + (ev.gamble.fx.n > 0 ? ' +' : ' ') + ev.gamble.fx.n, ev.gamble.win ? 'gold' : 'red');
+      } else if (ev.debt) {
+        showToast('欠下一笔 · ' + ev.debt.name + '（第 ' + ev.debt.dueYear + ' 年到期）', 'red');
+      } else if (ev.condMet) {
+        const card = C.CARD_BY_ID[ev.cardId];
+        showToast('条件已成 · ' + card.name, 'gold');
+      }
+    }
+    afterStep();
+  }
+
+  function afterStep() {
+    if (state.phase === 'end') {
+      finishRun();
+      return;
+    }
+    if (state.phase === 'debt') {
+      renderTable();
+      renderDebtModal();
+      return;
+    }
+    // hand
+    renderTable();
+    if (lastDeltas) {
+      Object.keys(lastDeltas).forEach(function (r) { if (lastDeltas[r] !== 0) flashMeter(r); });
+      lastDeltas = null;
+    }
+  }
+
+  function renderDebtModal() {
+    var d = state.currentDebt;
+    if (!d) return;
+    sfx('debt');
+    var costText = C.debtPayText(state, d);
+    var canPay = C.canPay(state, d);
+    var kills = C.payWouldKill(state, d);
+    var refuseDemon = (state.destiny.mods && state.destiny.mods.refuseDemon) || 2;
+    var payLabel = '还 · ' + costText + (kills ? '（寿尽）' : '');
+    var refuseLabel = '赖 · 心魔 +' + refuseDemon;
+    el.overlay.className = 'overlay';
+    el.overlay.innerHTML =
+      '<div class="letter" role="document">'
+      + '<div class="l-eyebrow">到期回响 · 第 ' + Math.min(state.year, C.YEARS) + ' 年</div>'
+      + '<h2>' + d.who + '来了</h2>'
+      + '<p class="l-line">' + d.line + '</p>'
+      + '<div class="l-pay">'
+      + '<span class="chip ' + (canPay ? 'bad' : 'dim') + '">' + d.name + '：' + costText + '</span>'
+      + '<span class="chip ' + (kills ? 'bad' : 'dim') + '">赖账：心魔 +' + refuseDemon + '</span>'
+      + '</div>'
+      + '<div class="l-actions">'
+      + '<button class="btn pay" id="btnPay" type="button"' + (canPay ? '' : ' disabled') + '>' + payLabel + '</button>'
+      + '<button class="btn refuse" id="btnRefuse" type="button">' + refuseLabel + '</button>'
+      + '</div>'
+      + '<p class="l-note">' + (canPay ? '还了，这笔账从命簿上划掉；赖了，它会变成你渡劫时多出来的那一道雷。' : '手上的东西不够还。只能赖，或者等它变成雷。') + '</p>'
+      + '</div>';
+    var payBtn = document.getElementById('btnPay');
+    var refuseBtn = document.getElementById('btnRefuse');
+    if (payBtn) payBtn.addEventListener('click', function () { settleDebt('pay'); });
+    if (refuseBtn) refuseBtn.addEventListener('click', function () { settleDebt('refuse'); });
+  }
+
+  function settleDebt(choice) {
+    if (!state || state.phase !== 'debt') return;
+    var before = { life: state.life, dao: state.dao, stone: state.stone, demon: state.demon };
+    C.resolveDebt(state, choice);
+    if (choice === 'pay') {
+      sfx('coin'); meta.debtPay++;
+      showToast('账划掉了 · ' + state.lastEvent.debt.name, 'gold');
+    } else {
+      sfx('debt'); meta.debtRefuse++;
+      showToast('赖了账 · 心魔 +' + state.lastEvent.demon, 'red');
+    }
+    saveMeta();
+    el.overlay.className = 'overlay hidden';
+    el.overlay.innerHTML = '';
+    var changed = { life: state.life - before.life, dao: state.dao - before.dao, stone: state.stone - before.stone, demon: state.demon - before.demon };
+    lastDeltas = changed;
+    afterStep();
+  }
+
+  function finishRun() {
+    var e = state.ending;
+    var pass = e.pass;
+    if (pass) sfx('win'); else sfx('thunder');
+    meta.finished = (meta.finished || 0) + 1;
+    meta.endings = meta.endings || {};
+    meta.endings[e.id] = true;
+    meta.totalMs = (meta.totalMs || 0) + Math.max(0, Math.round(performance.now() - runStart));
+    var prevBest = meta.best || 0;
+    if (state.score > prevBest) meta.best = state.score;
+    meta.lastAt = Date.now();
+    saveMeta();
+    el.best.textContent = meta.best;
+    renderMeters();
+    var gapLine = '';
+    if (e.id === 'fail') gapLine = '差 ' + e.gap + ' 道行。';
+    else if (e.id === 'early') gapLine = '止步第 ' + Math.min(state.year, C.YEARS) + ' 年。';
+    else if (e.id === 'demon') gapLine = '心魔 ' + state.demon + '。';
+    else if (e.id === 'clean') gapLine = '欠下的，全还了。';
+    else if (e.id === 'ascend') gapLine = '雷劫线之上，还多走了 ' + (state.dao - e.threshold) + ' 步。';
+    else gapLine = '雷劫线 ' + e.threshold + '，你走了 ' + state.dao + '。';
+
+    var dots = C.ENDING_ORDER.map(function (id) {
+      var on = meta.endings && meta.endings[id];
+      var now = id === e.id;
+      return '<span class="e-dot ' + (on ? 'on' : '') + (now ? ' now' : '') + '">' + C.ENDINGS[id].title + '</span>';
+    }).join('');
+
+    var isBest = state.score > prevBest && state.score > 0;
+    var pickedNames = state.picked.map(function (id) { return C.CARD_BY_ID[id] ? C.CARD_BY_ID[id].name : id; }).join(' · ');
+    var debtLine = state.debtsTaken
+      ? '欠 ' + state.debtsTaken + ' 笔 · 还 ' + state.debtsPaid + ' 笔' + (state.debtsRefused ? ' · 赖 ' + state.debtsRefused + ' 笔' : '')
+      : '无债';
+    el.overlay.className = 'overlay flash';
+    el.overlay.innerHTML =
+      '<div class="ending" role="document">'
+      + '<div class="e-top"><span class="e-eyebrow">第 ' + Math.min(state.year, C.YEARS) + ' 年 · 雷落</span><span class="e-stamp">' + e.stamp + '</span></div>'
+      + '<h2>' + e.title + '</h2>'
+      + '<p class="e-line">' + e.line + ' ' + gapLine + '</p>'
+      + '<div class="e-stats">'
+      + '<div class="e-stat gold"><span>道行</span><b>' + state.dao + '</b></div>'
+      + '<div class="e-stat"><span>寿元</span><b>' + Math.max(0, state.life) + '</b></div>'
+      + '<div class="e-stat"><span>灵石</span><b>' + state.stone + '</b></div>'
+      + '<div class="e-stat red"><span>心魔</span><b>' + state.demon + '</b></div>'
+      + '<div class="e-stat gold"><span>命格分</span><b>' + state.score + '</b></div>'
+      + '</div>'
+      + '<div class="e-log"><b>命格 · ' + state.destiny.name + '</b><br>这一世：' + (pickedNames || '未及落笔') + '<br>因果：' + debtLine + '</div>'
+      + '<div class="e-endings">' + dots + '</div>'
+      + '<div class="e-foot">'
+      + '<div class="e-meta">本机最佳 <b>' + meta.best + '</b> · 已开 <b>' + meta.runs + '</b> 世 · 已见结局 <b>' + seenCount() + '/' + C.ENDING_ORDER.length + '</b>'
+      + (isBest ? '<br>这一世，刷新了你的最好成绩。' : '') + '</div>'
+      + '<div class="e-actions"><button class="btn primary" id="btnAgain" type="button">再开一世</button></div>'
+      + '</div>'
+      + '</div>';
+    var again = document.getElementById('btnAgain');
+    if (again) {
+      again.addEventListener('click', function () {
+        meta.restarts = (meta.restarts || 0) + 1;
+        saveMeta();
+        startRun();
+      });
+      setTimeout(function () { try { again.focus(); } catch (err) {} }, 60);
+    }
+  }
+
+  function startRun() {
+    state = C.newRun();
+    lastDeltas = null;
+    runStart = performance.now();
+    meta.runs = (meta.runs || 0) + 1;
+    var now = Date.now();
+    if (!meta.lastAt || now - meta.lastAt > 30 * 60 * 1000) meta.sessions = (meta.sessions || 0) + 1;
+    meta.lastAt = now;
+    saveMeta();
+    el.overlay.className = 'overlay hidden';
+    el.overlay.innerHTML = '';
+    renderAll();
+  }
+
+  el.reroll.addEventListener('click', function () {
+    if (!state || state.phase !== 'hand') return;
+    var beforeStone = state.stone;
+    C.reroll(state);
+    if (state.stone !== beforeStone) {
+      meta.rerolls = (meta.rerolls || 0) + 1;
+      saveMeta();
+      sfx('coin');
+      lastDeltas = { stone: state.stone - beforeStone };
+      renderTable();
+      flashMeter('stone');
+    }
+  });
+
+  el.sound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    meta.sound = soundOn;
+    saveMeta();
+    el.sound.textContent = soundOn ? '音 开' : '音 关';
+    el.sound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    if (soundOn) sfx('coin');
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!state) return;
+    if (state.phase === 'hand') {
+      if (ev.key === '1' || ev.key === '2' || ev.key === '3') {
+        ev.preventDefault();
+        pick(parseInt(ev.key, 10) - 1);
+      } else if (ev.key === 'r' || ev.key === 'R') {
+        ev.preventDefault();
+        if (!el.reroll.disabled) el.reroll.click();
+      }
+    } else if (state.phase === 'end') {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        if (ev.target && ev.target.id === 'btnAgain') return;
+        ev.preventDefault();
+        var again = document.getElementById('btnAgain');
+        if (again) again.click();
+      }
+    }
+  });
+
+  window.R25Play = {
+    getState: function () { return state; },
+    getMeta: function () { return meta; },
+    restart: function () { meta.restarts = (meta.restarts || 0) + 1; saveMeta(); startRun(); }
+  };
+
+  startRun();
+})();
+</script>
+</body>
+</html>
