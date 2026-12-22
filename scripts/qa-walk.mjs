@@ -34,7 +34,9 @@ const VIEWPORTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('缺少 dist/index.html，请先 build:all'); process.exit(1); }
+// --live <url>：不本地起静态服务，直接对线上跑（线上复验用）；默认读本地 dist/
+const LIVE = (argValue('--live', '') || '').replace(/\/+$/, '');
+if (!LIVE && !fs.existsSync(path.join(DIST, 'index.html'))) { console.error('缺少 dist/index.html，请先 build:all'); process.exit(1); }
 fs.mkdirSync(OUT, { recursive: true });
 
 const MIME = {
@@ -45,7 +47,7 @@ const MIME = {
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8',
   '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream',
 };
-const server = http.createServer((req, res) => {
+const server = LIVE ? null : http.createServer((req, res) => {
   const parsed = new URL(req.url || '/', 'http://127.0.0.1');
   let rel = decodeURIComponent(parsed.pathname);
   if (rel === '/') rel = '/index.html';
@@ -60,8 +62,9 @@ const server = http.createServer((req, res) => {
     fs.createReadStream(abs).pipe(res);
   });
 });
-const PORT = await new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port)));
-const BASE = `http://127.0.0.1:${PORT}`;
+const PORT = server ? await new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port))) : 0;
+const BASE = LIVE || `http://127.0.0.1:${PORT}`;
+if (LIVE) console.log(`线上复验：${LIVE}（不起本地静态服务）`);
 
 const CDP_PORT = 9300 + Math.floor(Math.random() * 300);
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lx-qa-walk-'));
@@ -79,7 +82,7 @@ const cleanup = () => {
   try { ws?.close(); } catch { /* */ }
   try { chrome.kill('SIGKILL'); } catch { /* */ }
   try { fs.rmSync(userDir, { recursive: true, force: true }); } catch { /* */ }
-  try { server.closeAllConnections?.(); server.close(); } catch { /* */ }
+  try { if (server) { server.closeAllConnections?.(); server.close(); } } catch { /* */ }
 };
 
 let ws = null;

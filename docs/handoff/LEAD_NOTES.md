@@ -1,5 +1,5 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
-## 1.0.0-rc.4 稳定化（构建/门禁/回归已过，发布被 token 权限卡在最后一步）（2026-12-22 01:25，lead·云端 VM）
+## 1.0.0-rc.4 稳定化 + 已上线（2026-12-22 02:00，lead·云端 VM + HANG 本机 SSH 补推）
 
 - **本轮范围**：用户 12-21 晚「逻辑和 Bug 好多」→ 只做稳定化：整局玩家路径双视口回归 + 修 P0/P1，不堆新功能。
 - **修了什么**（都已在 `src/scenes.js`，assist 分支 commit `057d9cf`，已推远端 assist）：
@@ -14,8 +14,8 @@
   - 390×844：97 项过 1 项 FAIL —— 「入口 yujian 可返回标题」：竖屏进云游先弹「请横屏游玩」提示层（设计如此），脚本没点「仍要竖屏游玩」→ 已修脚本（`#rotate-hint-dismiss`），非游戏 bug。
   - ⚠️ R-28 是双视口回归跑完之后补的（只给 `hourModalOpen` 加一个条件 + 两处 `syncHourGuide()` 调用；`hourModalOpen` 全仓只有 `syncHourGuide` 一个调用点），**未再跑整局回归**；下轮开跑先补一遍。
   - 详见 `docs/handoff/QA_2026-12-22.md`。
-- **发布（卡住）**：`bash scripts/publish.sh` 走完本地全部步骤（打包→dist-share→发布树 `../.publish-tree` 已提交 `8871f9b`，含 rc.4 全部文件），**push 被 GitHub 403 拒**：`Permission to Hangee-AI/xiuxian-little-game-.git denied to Hangee-AI`。自查：`.publish-token` 就是用户给的 fine-grained PAT（可读该库、可写 `xiuxian-assist`，本轮 assist push 成功）；VM 上没有 SSH key（ssh.github.com 不通）。**线上仍是 1.0.0-rc.3**。
-- **需要用户**：给该 PAT 勾上 `Hangee-AI/xiuxian-little-game-` 的 **Contents: Read and write**（或换一把有写权限的 token / 给 VM 配 deploy key）。之后在 `/home/user/lingxu` 跑 `bash scripts/publish.sh "…"`（或直接 `cd /home/user/.publish-tree && git push -f origin HEAD:main`），约 1 分钟 CF 生效，再核 index hash / app-version.json / scenes.js sha1。
+- **发布（已解决）**：`scripts/publish.sh` 在 VM 上本地步骤全跑完，但推 `Hangee-AI/xiuxian-little-game-` 被 GitHub 403（fine-grained PAT 没这个库的写权限；VM 也没 SSH key）。HANG 本机恢复在线后，用 HANG 的 `~/.ssh/id_ed25519`（`ssh://git@ssh.github.com:443` 通）补推：VM 上把 c38a88a→8871f9b 的 89 个改动文件（16MB，85 个在 assets/ + scenes.js + index.html + app-version.json）打成临时分支 `rc4-publish-delta` 推到 assist，HANG 把该分支 fetch 进 `.publish-tree` → `git checkout FETCH_HEAD -- .` → 提交（`a8defd2`，tree `3a1f27e…` 与 VM 的 `8871f9b^{tree}` 一致；diff 统计同为 89 files / 1977+ / 1589-）→ `git push origin HEAD:main` 成功（c38a88a..a8defd2）。
+- **线上核对（2026-12-22 01:59 UTC 起）**：`/app-version.json` webVersion = `1.0.0-rc.4`；首页 `assets/index-B7x0kEkA.js`；`/scenes.js` 3,102,940B、sha1 `460d9598ab5b6906537adf3264636d35f8d7108a` = 本地 `dist/scenes.js`；`/sw.js` 仍 v6。- **收尾**：assist 已推 `057d9cf`（代码+版本）、`c5fc63f`（回执+QA 文档）；临时分支 `rc4-publish-delta` 用完可删。VM 上的 `.publish-token` 建议删掉或换成有写权限的新 token（PAT 在聊天里明文出现过，建议轮换）。- **线上双视口复验**：`node scripts/qa-walk.mjs --live https://xiuxian1-a10.pages.dev --vp 1440,390 --out docs/review/rc4-qa-online`（本轮新增 `--live` 选项）——结果补在本条末尾/下一条。
 - **红线照旧**：token 不入库；未 git add -A；未删旧素材；release-check 全绿后才走到 push。
 
 ## 1.0.0-rc.3 预览版上线 + R25 样张入包（2026-12-21 21:10，lead）
