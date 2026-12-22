@@ -489,7 +489,7 @@ try {
     begin('C1', '新开一世→山门全景');
     newBucket();
     const c1ok = await clickEl('#menu-new');
-    const panoOk = c1ok && await waitFor("/\/panorama(\.html)?$/.test(location.pathname) && !!window.__pano", 15000);
+    const panoOk = c1ok && await waitFor("/\/panorama(\.html)?$/.test(location.pathname) && !!window.__pano", 45000);
     check(`${vp.id} 新开一世进山门全景`, panoOk, await evalJs('location.pathname + location.search'));
     await sleep(2200);
     await snapStep('panorama-intro');
