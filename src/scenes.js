@@ -2709,6 +2709,11 @@ function doYear() {
     return;
   }
   showSideBeat('map', () => {
+    if (maybeShowH01Side('map', () => {
+      toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
+      dslNudge();
+      scheduleWayDue();
+    })) return;
     toast(healed > 0 ? `静修一年：气血 +${healed}，道行 +1` : '静修一年：气血本已充盈，道行 +1');
     dslNudge();
     scheduleWayDue();
@@ -8833,7 +8838,22 @@ function markScrollable(el) {
   sync();
 }
 
+function maybeShowH01Side(sceneId, done) {
+  let side = null;
+  try { side = life.drawH01Side ? life.drawH01Side(state, sceneId || cur || 'map') : null; } catch { side = null; }
+  if (!side) return false;
+  save(); syncHud();
+  showEventCard(side, () => { if (done) done(); });
+  return true;
+}
+
 function showEventCard(card, done, onCancel) {
+  // R-29 V-01：主卡走完后给 17–22 岁补一张 H-01 副卡（不替换主卡、不推后骨架卡）。
+  const afterCardDone = typeof done === 'function' ? done : null;
+  done = () => {
+    if (maybeShowH01Side(cur || 'map', afterCardDone)) return;
+    if (afterCardDone) afterCardDone();
+  };
   // R-21 H5 收敛：首局首卡出现时清掉遗留 toast，窄屏下不压住卡头标题。
   if (document.body.classList.contains('first-run')) {
     clearTimeout(toast._t);

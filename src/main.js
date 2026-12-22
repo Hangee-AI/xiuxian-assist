@@ -5,6 +5,7 @@
  * 0.76s / 轻量 0.32s / 减少动效 0ms，可点击或按键立即跳过）；路由与存档 key 未改。 */
 /* W7-B8F 标注段（碰热文件）：标题页云游/后山两帧主视觉由旧 H-03 keyart-v3-c / forest-v3 换为 B1 keyart-yujian-16x9 / keyart-backhill-16x9（只换引用，未改 7.2s 交叉淡入/9.2s 慢推/路由/存档 key）。 */
 import './style.css';
+import { NEWS } from './site_news.js';
 import { ensureSerifFont } from './fonts.js';
 ensureSerifFont();
 import { installDiag } from './diag.js';
@@ -702,6 +703,19 @@ function openLegal(tab = 'age') {
   });
 }
 
+/* ---------------------------- 本版新事（V-07） ---------------------------- */
+function openNews() {
+  const rows = NEWS.sections.map((sec) => `
+    <section style="margin:0 0 16px">
+      <div class="sr-name" style="color:var(--gold,#d8b877);margin-bottom:6px">${escapeLegalHtml(sec.tag)}</div>
+      ${sec.items.map((it) => `<div class="set-row" style="display:block"><div><span class="sr-name">${escapeLegalHtml(it.title)}</span><span class="sr-note">${escapeLegalHtml(it.text)}</span></div></div>`).join('')}
+    </section>`).join('');
+  showPanel({
+    title: '本版新事',
+    body: `<p class="set-note" style="margin-top:0">版本 ${escapeLegalHtml(NEWS.version)} · 更新于 ${escapeLegalHtml(NEWS.updated)} · 只列已经上线的改动。</p>${rows}`,
+  });
+}
+
 /* ---------------------------- 说明 ---------------------------- */
 /* 买断制网页游戏，说明书只讲三件常被问的事：存哪里、会不会上传、多大的孩子能玩。 */
 function openAbout(opts = {}) {
@@ -1201,6 +1215,7 @@ function boot() {
   document.getElementById('menu-saves')?.addEventListener('click', openSaves);
   document.getElementById('menu-settings')?.addEventListener('click', openSettings);
   document.getElementById('menu-about')?.addEventListener('click', () => openAbout());
+  document.getElementById('menu-news')?.addEventListener('click', openNews);
   document.getElementById('menu-credits')?.addEventListener('click', openCredits);
   /* H-06：标题页按钮轻点；首次真实手势才由 audio.js 建 AudioContext */
   document.addEventListener('click', (e) => {

@@ -4565,7 +4565,7 @@ function firstHourLedgerCard(state, sceneId) {
 
 function firstHourEchoCard(state) {
   const l = ensure(state);
-  if (l.year < 17 || l.year > 22) return null;
+  if (l.year < 16 || l.year > 22) return null;
   if (l.flags.fhEchoDone || Number(l.echoAt) === l.year) return null;
   if (!Array.isArray(l.chronicle) || !l.chronicle.length) return null;
   const fresh = (c) => c && !c.echoed && c.year < l.year;
@@ -5990,6 +5990,43 @@ const pickRareWith = (state, arr, p = 0.6) => {
   if (rare.length && Math.random() < p) return fates.weightedPick(state, rare);
   return fates.weightedPick(state, arr);
 };
+
+// R-29 V-01：首三年副卡位——17–22 岁每年在主卡之外补 1 张 H-01（不占首卡/骨架位，不替换主卡，不改旧卡数据）。
+// 主卡走完后由 scenes.js 调用；同年已出过 H-01 则跳过（l.h01At）。均匀抽样避免命格权重把某些钩子压到 0。
+export function drawH01Side(state, sceneId) {
+  const l = ensure(state);
+  if (!l.origin) return null;
+  if (l.year < 16 || l.year > 22) return null;
+  if (l.year === (l.h01At || 0)) return null;
+  l.seenYear = l.seenYear || {};
+  l.seenCount = l.seenCount || {};
+  const h01SeenN = EVENTS.reduce((n, e) => n + (e.id.startsWith('r27_h01_') && l.seen[e.id] ? 1 : 0), 0);
+  if (h01SeenN >= 8) return null;
+  const pool = EVENTS.filter((e) => {
+    if (!e.id.startsWith('r27_h01_')) return false;
+    if (e.scenes && !e.scenes.includes('any') && sceneId && !e.scenes.includes(sceneId)) return false;
+    if (e.cond) { try { if (!e.cond(state)) return false; } catch { return false; } }
+    if (e.once && l.seen[e.id]) return false;
+    if (e.origin && e.origin !== l.origin) return false;
+    if (e.spirit && !(state.spirit && e.spirit === state.spirit.element)) return false;
+    if (e.goal && !(l.run && l.run.key === e.goal && !l.run.resolved)) return false;
+    if ((l.seenCount[e.id] || 0) >= 2) return false;
+    if (l.seen[e.id] && l.year - (l.seenYear[e.id] || 0) < 18) return false;
+    if (e.ageMin && l.year < e.ageMin) return false;
+    if (e.ageMax && l.year > e.ageMax) return false;
+    return !namesGone(l, e);
+  });
+  if (!pool.length) return null;
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  if (!c) return null;
+  l.seen[c.id] = 1;
+  l.seenYear[c.id] = l.year;
+  l.seenCount[c.id] = (l.seenCount[c.id] || 0) + 1;
+  l.h01At = l.year;
+  l.evCount += 1;
+  l.lastEv = l.year;
+  return sceneId && c.scenes.includes('any') ? Object.assign({}, c, { scene: sceneId }) : c;
+}
 
 export function drawEvent(state, sceneId, force = false) {
   const l = ensure(state);

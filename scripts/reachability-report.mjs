@@ -598,6 +598,25 @@ function oneLife() {
       const opt = chooseOpt(st, card);
       if (opt) { try { life.applyOption(st, opt, card); } catch (e) { if (VERBOSE) console.warn('opt failed', e.message); } }
     }
+    // R-29 V-01：首三年副卡位（独立于主卡；同一模拟年补 1 张 H-01）
+    try {
+      const side = life.drawH01Side ? life.drawH01Side(st, scene) : null;
+      if (side) {
+        const sid = side.id;
+        acc.cards += 1;
+        STAT.drawTotal += 1;
+        if (!seenThisLife.has(sid)) { seenThisLife.add(sid); acc.unique.add(sid); }
+        STAT.seenLives.set(sid, (STAT.seenLives.get(sid) || 0) + 1);
+        if (sid.startsWith('r27_h01_')) {
+          acc.h01 = (acc.h01 || 0) + 1;
+          const hy = life.ensure(st).year;
+          if (hy >= 16 && hy <= 22) acc.h01Young = (acc.h01Young || 0) + 1;
+          if (TRACE && STAT.lives === 0) console.error(`[side-trace] y=${hy} scene=${scene} card=${sid}`);
+        }
+        const opt2 = chooseOpt(st, side);
+        if (opt2) { try { life.applyOption(st, opt2, side); } catch { /* ignore */ } }
+      }
+    } catch { /* ignore */ }
 
     acc.maxDao = Math.max(acc.maxDao, life.daoOf(st));
     // 年轮
