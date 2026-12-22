@@ -1,0 +1,689 @@
+<!doctype html>
+<!-- W7-B5 触碰标注：标题页离页过场改走 src/w7b5.js（到站主视觉 + 墨迹题字，0.76s/轻量 0.32s/减少动效 0ms，可跳过）；未改路由与存档 key。 -->
+<!-- W7-B8F 标注段（碰热文件）：标题页首帧主视觉由 H-03 keyart-v3-a 换为 B1 keyart-title-16x9（只换引用，未改三帧时序/路由/存档 key）。 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>灵墟 · 仙途</title>
+    <meta name="description" content="修仙人生模拟：测灵根、看命簿、结因果、回山落账，一世一世地走。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c98a'%3E%E5%A2%9F%3C/text%3E%3C/svg%3E" />
+      <meta property="og:type" content="website" />
+    <meta property="og:title" content="灵墟 · 仙途" />
+    <meta property="og:description" content="修仙人生模拟：测灵根、看命簿、结因果、回山落账，一世一世地走。" />
+    <meta property="og:image" content="https://xiuxian1-a10.pages.dev/assets/gate-v2-CywcbLcl.jpg" />
+    <meta name="theme-color" content="#05060a" />
+    <style>
+      /* 手机横屏（矮屏）压缩排版，避免标题与页脚被裁切 */
+      @media (max-height: 520px) and (orientation: landscape) {
+        .title-shell { padding: calc(10px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px)
+          calc(10px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px); justify-content: center; }
+        .title-crest { gap: 12px; }
+        .intro-seal { width: 40px; height: 40px; font-size: 19px; animation: none; }
+        .intro-title { font-size: clamp(32px, 5vw, 46px); letter-spacing: .22em; text-indent: .22em; }
+        .title-en { margin-top: 4px; font-size: 8.5px; }
+        .intro-sub { margin: 10px 0 12px; font-size: 11px; letter-spacing: .2em; }
+        .title-menu { gap: 0; }
+        .title-item { padding: 7px 2px 6px; }
+        .title-item .ti-cn { font-size: 17px; }
+        .title-item .ti-en { font-size: 8px; }
+        .title-secondary { margin-top: 10px; }
+        .title-secondary button { font-size: 11px; }
+        .title-save { margin-top: 10px; padding: 6px 10px; }
+        .title-save .ts-text { font-size: 11px; line-height: 1.5; }
+        .title-foot { margin-top: 10px; }
+        .title-keys { display: none; }
+        .title-meta { margin-top: 6px; padding-top: 6px; font-size: 9px; }
+        .title-rail { display: none; }
+      }
+      /* W7-B8F：标题主视觉已接 B1 keyart-title-16x9（1920×1080 WebP）；图未到先垫暗青渐变 */
+      .title-bg { background: radial-gradient(ellipse at 58% 46%, #12202a 0%, #0a1017 52%, #05070b 100%); }
+      .title-bg img { opacity: 0; transition: opacity 520ms ease; }
+      .title-bg img.ready { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { .title-bg-motion { display: none; } }
+      /* 启航：首屏只留一个主入口，一句话说清它去哪儿 */
+      .title-quick { margin: 10px 0 0; font-size: 11px; letter-spacing: .16em;
+        color: rgba(217, 211, 198, .5); }
+      @media (max-width: 700px) { .title-quick { font-size: 10.5px; letter-spacing: .1em; } }
+      @media (max-height: 520px) and (orientation: landscape) { .title-quick { display: none; } }
+      /* J-00E：云游 · 御剑首次提示（只出现一次、可关闭；与主菜单同一套字色，不抢主入口） */
+      .title-hint { display: flex; align-items: center; gap: 2px; width: min(470px, 100%);
+        margin-top: 8px; padding: 0 0 0 12px; border-left: 2px solid rgba(232, 201, 138, .32);
+        background: linear-gradient(90deg, rgba(232, 201, 138, .06), transparent 82%);
+        animation: titleHintIn 520ms ease both; }
+      .title-hint[hidden] { display: none; }
+      @keyframes titleHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      .title-hint .th-open { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none;
+        color: rgba(232, 201, 138, .68); font-family: var(--serif); font-size: 11.5px; line-height: 1.5;
+        letter-spacing: .12em; text-align: left; cursor: pointer; }
+      .title-hint .th-open:hover { color: var(--gold-hi); }
+      .title-hint .th-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; border: 0;
+        background: none; color: rgba(217, 211, 198, .42); font-size: 16px; line-height: 1; cursor: pointer; }
+      .title-hint .th-close:hover { color: var(--gold-hi); }
+      /* 说明 → 附录：云游 · 御剑与剑狱并排，和既有按钮同款 */
+      .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .about-links .btn { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center;
+        text-align: center; text-decoration: none; }
+      .about-appendix summary { cursor: pointer; padding: 6px 0; }
+      @media (max-width: 640px) {
+        .title-hint { width: 100%; }
+        .about-links .btn { flex: 1 1 100%; }
+        .about-appendix summary { min-height: 44px; }
+      }
+      /* K-11：标题页面板正文抬到 16px 起（style.css 里是 14px×系数，这里用更高特异性覆盖） */
+      #panel-root .panel-body { font-size: calc(16px * var(--panel-fs, 1)); line-height: 1.85; }
+      /* K-28：字号三档（标准 / 大 / 特大）；实际值由 settings.js 写成 --panel-fs */
+      html[data-fs="standard"], html[data-fs="small"], html[data-fs="normal"] { --panel-fs: 1; }
+      html[data-fs="large"] { --panel-fs: 1.15; }
+      html[data-fs="xlarge"] { --panel-fs: 1.32; }
+      /* 键位重绑：两列小格子，窄屏一行一项 */
+      .set-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+      .set-key { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 6px 10px; border: 1px solid rgba(232, 201, 138, .18); border-radius: 3px;
+        font-size: 13px; color: rgba(233, 220, 194, .82); }
+      .set-key .btn { min-width: 64px; min-height: 40px; }
+      #set-kreset, #set-dreset { grid-column: 1 / -1; min-height: 40px; }
+      @media (max-width: 560px) { .set-keys { grid-template-columns: minmax(0, 1fr); } }
+      /* K-28：高对比度——正文纯白、面板纯黑、描边加亮；布局不动 */
+      html[data-contrast="high"] body { background: #000 !important; }
+      html[data-contrast="high"] .title-shade { background: rgba(0, 0, 0, .78) !important; }
+      html[data-contrast="high"] .intro-title,
+      html[data-contrast="high"] .intro-sub,
+      html[data-contrast="high"] .title-en,
+      html[data-contrast="high"] .title-item,
+      html[data-contrast="high"] .title-item .ti-cn,
+      html[data-contrast="high"] .title-item .ti-en,
+      html[data-contrast="high"] .title-quick,
+      html[data-contrast="high"] .title-hint .th-open,
+      html[data-contrast="high"] .title-hint .th-close,
+      html[data-contrast="high"] .title-save,
+      html[data-contrast="high"] .title-save .ts-text,
+      html[data-contrast="high"] .title-keys,
+      html[data-contrast="high"] .title-meta,
+      html[data-contrast="high"] .title-rail,
+      html[data-contrast="high"] #panel-root .panel-title,
+      html[data-contrast="high"] #panel-root .sr-name,
+      html[data-contrast="high"] #panel-root .sr-note,
+      html[data-contrast="high"] #panel-root .set-key,
+      html[data-contrast="high"] #panel-root .set-note,
+      html[data-contrast="high"] #panel-root .panel-text,
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .legal-age-badge span,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] .hn-label,
+      html[data-contrast="high"] .hn-text,
+      html[data-contrast="high"] .hn-more,
+      html[data-contrast="high"] .hn-close,
+      html[data-contrast="high"] .title-legal button,
+      html[data-contrast="high"] #panel-root .legal-lead,
+      html[data-contrast="high"] #panel-root .legal-h,
+      html[data-contrast="high"] #panel-root .legal-p,
+      html[data-contrast="high"] #panel-root .legal-list,
+      html[data-contrast="high"] #panel-root .legal-tab,
+      html[data-contrast="high"] #panel-root .legal-age-mark,
+      html[data-contrast="high"] #panel-root .legal-meta,
+      html[data-contrast="high"] #panel-root .legal-todo { color: #fff8e8 !important; }
+      html[data-contrast="high"] .legal-age-badge,
+      html[data-contrast="high"] .health-notice,
+      html[data-contrast="high"] #panel-root .legal-age-card,
+      html[data-contrast="high"] #panel-root .legal-tab.on {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .panel {
+        background: #000 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.ghost {
+        background: #0a0a0a !important;
+        color: #fff8e8 !important;
+        border-color: #ffe7a6 !important;
+      }
+      html[data-contrast="high"] #panel-root .btn.gold { background: #ffe7a6 !important; color: #000 !important; }
+      html[data-contrast="high"] .title-item { border-color: #ffe7a6 !important; }
+      html[data-contrast="high"] :focus-visible { outline: 2px solid #fff200 !important; outline-offset: 2px; }
+      /* K-11：减少动效——真的停，不只存一个值 */
+      html[data-motion="reduce"] *,
+      html[data-motion="reduce"] *::before,
+      html[data-motion="reduce"] *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+      }
+      html[data-motion="reduce"] .leaf,
+      html[data-motion="reduce"] .title-bg-motion { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 1ms !important;
+          animation-delay: 0ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 1ms !important;
+          transition-delay: 0ms !important;
+        }
+        .leaf, .title-bg-motion { display: none !important; }
+      }
+      /* K-27：存档台（标题页与主体设置共用一份 markup/样式口径） */
+      .sv-sec { margin: 18px 0 8px; font-size: 12px; letter-spacing: .28em;
+        color: rgba(232, 201, 138, .78); border-bottom: 1px solid rgba(232, 201, 138, .14);
+        padding-bottom: 6px; }
+      .sv-text { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.8;
+        color: rgba(226, 217, 200, .68); }
+      .sv-dim { opacity: .5; }
+      .sv-slot { display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(232, 201, 138, .12); }
+      .sv-slot > div:first-child { min-width: 0; }
+      .sv-slot b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: .08em;
+        color: #f2dfb2; }
+      .sv-slot span { display: block; margin-top: 3px; font-size: 11.5px;
+        color: rgba(226, 217, 200, .45); }
+      .sv-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .sv-acts .btn { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+      .sv-note { margin: 8px 0; padding: 8px 10px; border-left: 2px solid rgba(232, 201, 138, .5);
+        background: rgba(232, 201, 138, .06); font-size: 12.5px; line-height: 1.7;
+        color: #f2dfb2; }
+      .sv-confirm { margin: 10px 0; padding: 12px; border: 1px solid rgba(232, 201, 138, .38);
+        background: rgba(6, 9, 14, .5); }
+      .sv-confirm b { display: block; font-weight: 400; font-size: 13.5px; color: #f2dfb2; }
+      .sv-confirm span { display: block; margin: 5px 0 10px; font-size: 11.5px;
+        line-height: 1.7; color: rgba(226, 217, 200, .6); }
+      .sv-textarea { width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 8px;
+        padding: 10px; border: 1px solid rgba(216, 184, 119, .3); border-radius: 2px;
+        background: rgba(4, 7, 12, .6); color: #f2e6c9; font-family: inherit;
+        font-size: 12px; line-height: 1.6; resize: vertical; }
+
+      /* ================= W7-A3 标题页 2.0 =================
+         三帧主视觉（山门 / 云游 / 后山）慢推 + 交叉淡入；标题与副标呼吸；
+         开放式排版（去箱体）+ 八项菜单 + 三幕章节指示；全部用 #intro 提权覆盖 style.css。 */
+      #intro .title-bg { inset: -56px; animation: none; transform: none;
+        filter: brightness(.8) saturate(.98) contrast(1.06); }
+      #intro .title-bg .title-bg-motion { position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 44%; opacity: .5;
+        animation: titleBreeze 16s ease-in-out infinite alternate; }
+      #intro .tb-frame { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        transition: opacity 1900ms cubic-bezier(.4, 0, .2, 1); will-change: opacity, transform; }
+      #intro .tb-frame.on { opacity: 1; }
+      #intro .tb-frame.on.active { animation: titleFramePush 9.2s ease-out both; }
+      #intro .tb-frame img { opacity: 1 !important; transition: none; object-fit: cover; object-position: center 46%; }
+      #intro .tb-frame[data-frame="gate"] img { object-position: center 42%; }
+      #intro .tb-frame[data-frame="yun"] img { object-position: center 48%; }
+      #intro .tb-frame[data-frame="back"] img { object-position: center 54%; }
+      @keyframes titleFramePush {
+        from { transform: scale(1.045) translate3d(0, 0, 0); }
+        to { transform: scale(1.135) translate3d(-1.2%, -0.8%, 0); }
+      }
+      #intro .title-shade {
+        background:
+          linear-gradient(96deg, rgba(3, 5, 9, .95) 0%, rgba(3, 5, 9, .84) 28%, rgba(3, 5, 9, .5) 54%, rgba(4, 6, 10, .16) 80%, rgba(4, 6, 10, .38) 100%),
+          linear-gradient(180deg, rgba(3, 4, 8, .46), transparent 24%, transparent 58%, rgba(2, 3, 6, .84));
+      }
+      #intro .title-shell {
+        width: min(560px, calc(100vw - 56px));
+        margin-left: calc(clamp(28px, 8.2vw, 136px) + env(safe-area-inset-left, 0px));
+        padding-top: calc(26px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        animation: titleRise 680ms cubic-bezier(.2, .9, .25, 1) both;
+      }
+      #intro .title-shell::before { display: none; }
+      #intro .title-shell::after { left: -26px; top: 34px; bottom: 40px; }
+      #intro .title-crest { gap: 22px; }
+      #intro .intro-seal { width: 58px; height: 58px; font-size: 27px; }
+      #intro .intro-title {
+        font-size: clamp(62px, 6.8vw, 104px); letter-spacing: .28em; text-indent: .28em;
+        color: #f5e2b8;
+        animation: titleBreath 5.6s ease-in-out infinite;
+      }
+      @keyframes titleBreath {
+        0%, 100% { text-shadow: 0 0 28px rgba(232, 201, 138, .22), 0 2px 0 rgba(0, 0, 0, .38); }
+        50% { text-shadow: 0 0 58px rgba(246, 222, 170, .52), 0 2px 0 rgba(0, 0, 0, .38); }
+      }
+      #intro .title-en { margin-top: 8px; letter-spacing: .58em; color: rgba(232, 201, 138, .48); }
+      #intro .intro-sub {
+        margin: 18px 0 26px; font-size: 13.5px; letter-spacing: .3em;
+        color: rgba(232, 222, 202, .66);
+        animation: titleSubBreath 5.6s ease-in-out infinite;
+      }
+      @keyframes titleSubBreath {
+        0%, 100% { opacity: .62; }
+        50% { opacity: 1; }
+      }
+      #intro .title-menu { width: min(400px, 100%); gap: 0; }
+      #intro .title-item {
+        padding: 15px 16px 14px; border-bottom-color: rgba(232, 201, 138, .14);
+        background: linear-gradient(90deg, rgba(6, 9, 14, .34), transparent 88%);
+      }
+      #intro .title-item {
+        min-height: 58px; border-color: rgba(232, 201, 138, .26);
+        border-left: 2px solid rgba(214, 116, 90, .55);
+        border-radius: 3px;
+      }
+      #intro .title-item.primary {
+        min-height: 64px; border-color: rgba(255, 238, 200, .85);
+        background: linear-gradient(180deg, #f7e3b6, #d7b475);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .32), 0 0 30px rgba(232, 201, 138, .16);
+      }
+      #intro .title-item.primary .ti-cn { color: #1b140a; text-shadow: none; }
+      #intro .title-item.primary .ti-en { color: rgba(27, 20, 10, .62); }
+      #intro .title-item:hover,
+      #intro .title-item:focus-visible {
+        background: linear-gradient(90deg, rgba(232, 201, 138, .16), rgba(232, 201, 138, .04));
+        border-color: rgba(232, 201, 138, .5);
+      }
+      #intro .title-item.primary:hover,
+      #intro .title-item.primary:focus-visible {
+        background: linear-gradient(180deg, #fff0c9, #e8c98a);
+        border-color: #fff2d4;
+      }
+      #intro .title-item.primary:hover .ti-cn,
+      #intro .title-item.primary:focus-visible .ti-cn { color: #171108; }
+      #intro .title-item::after {
+        content: "›"; margin-left: auto; padding-left: 10px; font-family: var(--serif);
+        font-size: 17px; line-height: 1; color: var(--gold-hi);
+        opacity: 0; transform: translateX(-6px); transition: opacity 220ms ease, transform 220ms ease;
+      }
+      #intro .title-item.primary::after { color: #2a1f10; }
+      #intro .title-item:hover::after,
+      #intro .title-item:focus-visible::after { opacity: .9; transform: none; }
+      #intro .title-item[disabled]::after { display: none; }
+      #intro .title-quick { margin-top: 8px; }
+      #intro .title-secondary {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 4px; width: min(400px, 100%); margin-top: 14px; opacity: 1;
+        border-top: 1px solid rgba(232, 201, 138, .08);
+      }
+      #intro .title-secondary button {
+        justify-content: flex-start; min-width: 0; min-height: 44px; padding: 0 8px;
+        font-size: 12px; letter-spacing: .18em; color: rgba(217, 211, 198, .56);
+        border-bottom: 1px solid rgba(232, 201, 138, .06);
+        transition: color 200ms ease, background 200ms ease;
+      }
+      #intro .title-secondary button + button::before { content: none; }
+      #intro .title-secondary button:hover,
+      #intro .title-secondary button:focus-visible {
+        color: var(--gold-hi); outline: none;
+        background: linear-gradient(90deg, rgba(232, 201, 138, .08), transparent 90%);
+      }
+      #intro .title-save { margin-top: 16px; }
+      #intro .title-foot { margin-top: 22px; }
+      #intro .title-scenes {
+        position: absolute; right: clamp(24px, 5vw, 84px); bottom: clamp(26px, 5vh, 54px);
+        z-index: 2; display: flex; align-items: center; gap: 18px; pointer-events: none;
+        font-family: var(--serif); font-size: 10px; letter-spacing: .24em;
+        color: rgba(217, 211, 198, .34);
+      }
+      #intro .title-scenes span { position: relative; padding-top: 10px; transition: color 700ms ease; }
+      #intro .title-scenes span::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+        background: rgba(232, 201, 138, .2); transition: background 700ms ease, box-shadow 700ms ease;
+      }
+      #intro .title-scenes span.on { color: rgba(246, 230, 192, .92); }
+      #intro .title-scenes span.on::before { background: var(--gold); box-shadow: 0 0 12px rgba(232, 201, 138, .75); }
+      @media (max-width: 700px) {
+        #intro .title-bg { inset: -28px; }
+        #intro .title-shell { width: calc(100vw - 44px); margin-left: 22px;
+          padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+        #intro .title-crest { gap: 14px; }
+        #intro .intro-seal { width: 46px; height: 46px; font-size: 22px; }
+        #intro .intro-title { font-size: clamp(48px, 15vw, 62px); }
+        #intro .intro-sub { margin: 14px 0 20px; font-size: 12px; letter-spacing: .22em; }
+        #intro .title-item { padding: 12px 12px 11px; }
+        #intro .title-item .ti-cn { font-size: 19px; }
+        #intro .title-secondary button { justify-content: center; padding: 0 2px;
+          font-size: 11.5px; letter-spacing: .08em; }
+        #intro .title-save { margin-top: 14px; padding: 8px 10px; }
+        #intro .title-foot { margin-top: 18px; }
+        #intro .title-keys { display: none; }
+        #intro .title-meta { font-size: 9.5px; }
+        #intro .title-scenes { display: none; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        #intro .title-shell { padding-top: 10px; padding-bottom: 10px; }
+        #intro .intro-title { font-size: clamp(32px, 5vw, 46px); }
+        #intro .intro-sub { margin: 8px 0 10px; }
+        #intro .title-item { padding: 7px 10px 6px; }
+        #intro .title-secondary button { min-height: 36px; }
+        #intro .title-foot { margin-top: 10px; }
+        #intro .title-scenes { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #intro .tb-frame, #intro .tb-frame.on.active { animation: none !important; transform: none !important; }
+        #intro .intro-title, #intro .intro-sub { animation: none !important; }
+      }
+      html[data-motion="reduce"] #intro .tb-frame,
+      html[data-motion="reduce"] #intro .tb-frame.on.active { animation: none !important; transform: none !important; }
+      html[data-motion="reduce"] #intro .intro-title,
+      html[data-motion="reduce"] #intro .intro-sub { animation: none !important; opacity: 1 !important; }
+
+      /* ================= R-21 H2 · 标题文字系统（保留新主视觉，只改字） =================
+         三套 OFL 标题字体本地子集（public/assets/fonts → ./assets/fonts），不引外链：
+         A 马善政毛笔楷书（默认）/ B 站酷小薇 / C 霞鹜文楷；?title=A|B|C 一行切换。
+         小字 / 副标 / 菜单正文仍用 Lingxu Serif（NotoSerifSC-subset）。 */
+      @font-face { font-family: "Lingxu Title A"; src: url("./assets/fonts/MaShanZheng-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Lingxu Title B"; src: url("./assets/fonts/ZCOOLXiaoWei-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Lingxu Title C"; src: url("./assets/fonts/LXGWWenKai-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      html { --title-display: "Lingxu Title A", var(--serif); }
+      html[data-title="B"] { --title-display: "Lingxu Title B", var(--serif); }
+      html[data-title="C"] { --title-display: "Lingxu Title C", var(--serif); }
+      body.title-mode #intro .title-shade {
+        background:
+          linear-gradient(96deg, rgba(4,12,17,.86) 0%, rgba(4,12,17,.68) 26%, rgba(4,10,14,.32) 52%, rgba(4,8,12,.10) 78%, rgba(4,8,12,.28) 100%),
+          linear-gradient(180deg, rgba(3,8,12,.38), transparent 24%, transparent 60%, rgba(2,5,8,.78));
+      }
+      /* 左侧内容极淡暗青渐变压底：只托可读性，不画箱体/硬边 */
+      body.title-mode #intro .title-shell::before {
+        display: block; content: ""; position: absolute; inset: -40px -84px -32px -64px; z-index: -1;
+        border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+        background: radial-gradient(120% 110% at 0% 50%, rgba(6,20,27,.50) 0%, rgba(6,20,27,.28) 40%, rgba(6,20,27,.08) 68%, transparent 86%);
+        pointer-events: none;
+      }
+      body.title-mode #intro .title-shell::after { display: none; }
+      body.title-mode #intro .intro-seal {
+        border: 1px solid rgba(232,201,138,.36); border-radius: 4px;
+        background: linear-gradient(155deg, rgba(12,25,31,.86), rgba(6,12,17,.82));
+        color: #e8c98a; box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 0 14px rgba(232,201,138,.08);
+      }
+      body.title-mode #intro .intro-title {
+        font-family: var(--title-display); font-weight: 400; color: #e8c98a;
+        text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 12px rgba(3,7,10,.62), 0 0 30px rgba(232,201,138,.16);
+        animation: titleBreathH2 5.6s ease-in-out infinite;
+      }
+      @keyframes titleBreathH2 {
+        0%, 100% { text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 12px rgba(3,7,10,.62), 0 0 26px rgba(232,201,138,.14); }
+        50% { text-shadow: 0 1px 0 rgba(24,14,7,.55), 0 2px 14px rgba(3,7,10,.66), 0 0 42px rgba(232,201,138,.26); }
+      }
+      html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(64px, 7.2vw, 112px); letter-spacing: .16em; text-indent: .16em; }
+      html[data-title="B"] body.title-mode #intro .intro-title { font-size: clamp(60px, 6.8vw, 104px); letter-spacing: .26em; text-indent: .26em; }
+      html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(60px, 6.8vw, 104px); letter-spacing: .24em; text-indent: .24em; }
+      body.title-mode #intro .title-en { color: rgba(199,181,148,.72); letter-spacing: .56em; text-shadow: 0 1px 8px rgba(3,7,10,.6); }
+      body.title-mode #intro .intro-sub { color: rgba(224,209,184,.78); text-shadow: 0 1px 10px rgba(3,4,8,.4); }
+      body.title-mode #intro .intro-sub::before { background: linear-gradient(90deg, rgba(232,201,138,.72), transparent); }
+      body.title-mode #intro .title-menu { width: min(400px, 100%); gap: 0; }
+      body.title-mode #intro .title-item {
+        padding: 13px 14px 12px; border: 0; border-left: 1px solid rgba(232,201,138,.26);
+        border-bottom: 1px solid rgba(232,201,138,.10); border-radius: 0;
+        background: linear-gradient(90deg, rgba(6,18,24,.34), rgba(6,18,24,.08) 72%, transparent 92%);
+        box-shadow: none;
+      }
+      body.title-mode #intro .title-item.primary {
+        min-height: 60px; border: 0; border-left: 2px solid rgba(232,201,138,.70);
+        border-bottom: 1px solid rgba(232,201,138,.16); border-radius: 0;
+        background: linear-gradient(90deg, rgba(232,201,138,.16), rgba(8,20,26,.28) 70%, transparent 94%);
+        box-shadow: none;
+      }
+      body.title-mode #intro .title-item .ti-cn { color: #f3eadb; font-family: var(--serif); text-shadow: 0 1px 8px rgba(2,4,8,.45); }
+      body.title-mode #intro .title-item .ti-en { color: rgba(202,184,154,.48); }
+      body.title-mode #intro .title-item.primary .ti-cn { color: #f7efe1; text-shadow: 0 1px 10px rgba(2,4,8,.5), 0 0 18px rgba(232,201,138,.18); }
+      body.title-mode #intro .title-item.primary .ti-en { color: rgba(208,187,150,.66); }
+      body.title-mode #intro .title-item:hover,
+      body.title-mode #intro .title-item:focus-visible {
+        background: linear-gradient(90deg, rgba(232,201,138,.18), rgba(232,201,138,.03) 76%, transparent);
+        border-left-color: rgba(232,201,138,.72); border-bottom-color: rgba(232,201,138,.26);
+      }
+      body.title-mode #intro .title-item.primary:hover,
+      body.title-mode #intro .title-item.primary:focus-visible {
+        background: linear-gradient(90deg, rgba(232,201,138,.24), rgba(10,24,30,.26) 72%, transparent);
+        border-left-color: #e8c98a;
+      }
+      body.title-mode #intro .title-item:hover .ti-cn,
+      body.title-mode #intro .title-item:focus-visible .ti-cn,
+      body.title-mode #intro .title-item.primary:hover .ti-cn,
+      body.title-mode #intro .title-item.primary:focus-visible .ti-cn { color: #fff8ea; }
+      body.title-mode #intro .title-item::after { color: rgba(232,201,138,.78); font-size: 16px; }
+      body.title-mode #intro .title-item.primary::after { color: rgba(232,201,138,.86); }
+      body.title-mode #intro .title-secondary { border-top-color: rgba(232,201,138,.10); }
+      body.title-mode #intro .title-secondary button { color: rgba(224,214,196,.62); }
+      body.title-mode #intro .title-secondary button:hover,
+      body.title-mode #intro .title-secondary button:focus-visible { color: #f3e9d6; }
+      body.title-mode #intro .title-save { border-left: 1px solid rgba(232,201,138,.28); background: linear-gradient(90deg, rgba(5,16,22,.34), transparent 82%); }
+      body.title-mode #intro .title-quick { color: rgba(205,194,174,.56); }
+      body.title-mode #intro .title-keys, body.title-mode #intro .title-meta { color: rgba(200,189,170,.46); }
+      @media (max-width: 700px) {
+        html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(50px, 15vw, 64px); letter-spacing: .12em; text-indent: .12em; }
+        html[data-title="B"] body.title-mode #intro .intro-title,
+        html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(48px, 14vw, 62px); letter-spacing: .2em; text-indent: .2em; }
+        body.title-mode #intro .title-shell::before { inset: -20px -24px -18px -22px; }
+        body.title-mode #intro .title-item { padding: 11px 12px 10px; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        html[data-title="A"] body.title-mode #intro .intro-title { font-size: clamp(32px, 5vw, 46px); }
+        html[data-title="B"] body.title-mode #intro .intro-title,
+        html[data-title="C"] body.title-mode #intro .intro-title { font-size: clamp(32px, 5vw, 44px); }
+        body.title-mode #intro .title-item { padding: 6px 10px 5px; }
+        body.title-mode #intro .title-shell::before { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { body.title-mode #intro .intro-title { animation: none !important; } }
+      html[data-motion="reduce"] body.title-mode #intro .intro-title { animation: none !important; }
+    </style>
+    <script>
+      /* K-28：标题页第一帧之前先应用本机设置，避免字号 / 对比度闪一下。
+         读写口径与 src/settings.js 一致，老档 small/normal 折算为 standard。 */
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('lingxu.settings.v1') || '{}') || {};
+          var f = s.textScale;
+          if (f === 'small' || f === 'normal') f = 'standard';
+          if (f !== 'large' && f !== 'xlarge') f = 'standard';
+          var k = f === 'xlarge' ? 1.32 : f === 'large' ? 1.15 : 1;
+          var root = document.documentElement;
+          root.dataset.fs = f;
+          root.style.setProperty('--panel-fs', String(k));
+          root.style.setProperty('--fs-k', String(k));
+          if (s.highContrast) root.dataset.contrast = 'high';
+          if (s.reduceMotion) root.dataset.motion = 'reduce';
+          var tq = new URLSearchParams(location.search).get('title');
+          var tf = String(tq || '').toUpperCase();
+          if (tf !== 'B' && tf !== 'C') tf = 'A';
+          root.dataset.title = tf;
+        } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
+      })();
+    </script>
+      <script type="module" crossorigin src="./assets/index-dPdFpsp0.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-DSYPYhXB.css">
+    </head>
+  <body class="title-mode">
+    <div id="app">
+      <div id="vignette"></div>
+
+      <div id="opening-cg" hidden>
+        <video id="opening-video" muted playsinline preload="auto" poster="./assets/art/w7/keyart-title-16x9.webp"></video>
+        <div class="opening-shade" aria-hidden="true"></div>
+        <div class="opening-heading" id="opening-heading" aria-hidden="true">
+          <h1>灵墟</h1>
+          <p>入此墟者 · 各凭灵根 · 各结因果</p>
+        </div>
+        <div id="opening-narration" aria-live="polite"></div>
+        <button id="opening-start" type="button"><span>灵 墟</span><small>点 击 · 入 墟</small></button>
+        <button id="opening-skip" type="button">跳过 ›</button>
+      </div>
+
+      <div id="intro">
+        <div class="title-bg" id="title-bg" aria-hidden="true">
+          <img class="title-bg-motion ready" src="./assets/gate-lite-CvrmtZB1.webp" alt="" />
+          <script>
+            /* W7-A3 标题页 2.0：第一帧「山门」在解析到这里时立刻挂载，不等 load / 字体 / 模块脚本，
+               保证首屏 ≤1.5 秒可见；云游 / 后山两帧由 main.js 稍后挂载并开始慢推交叉淡入。
+               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
+            (function () {
+              var host = document.getElementById('title-bg');
+              if (!host) return;
+              var frame = document.createElement('div');
+              frame.className = 'tb-frame on active';
+              frame.id = 'tb-gate';
+              frame.dataset.frame = 'gate';
+              var pic = document.createElement('picture');
+              var portraitWebp = document.createElement('source');
+              portraitWebp.media = '(orientation: portrait)';
+              portraitWebp.type = 'image/webp';
+              portraitWebp.sizes = '100vw';
+              portraitWebp.srcset = './assets/art/w7/keyart-title-9x16.webp 1080w';
+              var webp = document.createElement('source');
+              webp.type = 'image/webp';
+              webp.sizes = '100vw';
+              webp.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
+              var img = document.createElement('img');
+              img.width = 1920;
+              img.height = 1080;
+              img.alt = '';
+              img.decoding = 'async';
+              img.fetchPriority = 'high';
+              img.sizes = '100vw';
+              img.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
+              img.src = './assets/art/w7/keyart-title-16x9.webp';
+              pic.appendChild(portraitWebp);
+              pic.appendChild(webp);
+              pic.appendChild(img);
+              frame.appendChild(pic);
+              host.appendChild(frame);
+            })();
+          </script>
+        </div>
+        <div class="title-shade" aria-hidden="true"></div>
+        <div class="title-shell">
+          <div class="title-crest">
+            <div class="intro-seal">墟</div>
+            <div class="title-word">
+              <h1 class="intro-title">灵墟</h1>
+              <p class="title-en">LINGXU · 仙途</p>
+            </div>
+          </div>
+          <p class="intro-sub">入此墟者，各凭灵根，各结因果</p>
+
+          <nav class="title-menu" aria-label="主菜单">
+            <button class="title-item" id="menu-continue" type="button">
+              <span class="ti-cn">继续命途</span>
+              <span class="ti-en">CONTINUE</span>
+            </button>
+            <button class="title-item primary" id="menu-new" type="button">
+              <span class="ti-cn">新开一世</span>
+              <span class="ti-en">NEW LIFE</span>
+            </button>
+          </nav>
+          <p class="title-quick">新开一世 · 先过山门（进场可跳过），再叩门入宗落第一笔；旧命簿从「继续命途」接上</p>
+          <button type="button" id="menu-news" style="margin:2px auto 10px;display:block;background:none;border:0;color:var(--gold,#d8b877);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;text-decoration:underline;text-underline-offset:4px">本版新事 · 1.0.0-rc.9 更新了什么</button>
+
+          <div class="title-secondary" role="group" aria-label="更多入口">
+            <button type="button" id="menu-yujian">云游</button>
+            <button type="button" id="menu-shijing">后山秘境</button>
+            <button type="button" id="menu-ledger">命簿</button>
+            <button type="button" id="menu-share">分享卡</button>
+            <button type="button" id="menu-saves">存档</button>
+            <button type="button" id="menu-settings">设置</button>
+            <button type="button" id="menu-about">说明</button>
+            <button type="button" id="menu-credits">制作名单</button>
+          </div>
+
+          <div class="title-hint" id="title-yujian-hint" hidden role="status" aria-live="polite">
+            <button type="button" class="th-open" id="title-yujian-open">云游 · 御剑已接入主游戏 · 点此御剑入山</button>
+            <button type="button" class="th-close" id="title-yujian-close" aria-label="关闭这条提示">×</button>
+          </div>
+
+          <div class="title-save">
+            <span class="ts-label">命簿</span>
+            <span class="ts-text" id="title-save-text">此簿尚白 · 新开一世，第一笔由你落</span>
+          </div>
+
+          <footer class="title-foot">
+            <div class="title-keys">
+              <span><b>点按 / 空格</b> 推进</span>
+              <span><b>数字键</b> 选卡</span>
+              <span><b>Esc</b> 收面板</span>
+            </div>
+            <div class="title-meta">
+              <span>建议全屏 · 键鼠 / 触屏</span>
+              <span id="title-version"></span>
+            </div>
+            <div class="title-legal" aria-label="合规与授权">
+              <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>
+              <button type="button" data-legal-open="health">健康游戏忠告</button>
+              <button type="button" data-legal-open="agreement">用户协议</button>
+              <button type="button" data-legal-open="privacy">隐私政策</button>
+              <button type="button" data-legal-open="thirdParty">第三方授权</button>
+            </div>
+          </footer>
+        </div>
+
+        <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
+        <div class="title-scenes" id="title-scenes" aria-hidden="true">
+          <span data-scene="gate" class="on">壹 · 山门</span>
+          <span data-scene="yun">贰 · 云游</span>
+          <span data-scene="back">叁 · 后山</span>
+        </div>
+
+        <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
+        <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>
+
+        <div class="title-confirm" id="title-confirm" hidden role="dialog" aria-modal="true" aria-label="要另起一世吗？">
+          <div class="confirm-card">
+            <p class="confirm-kicker">旧 命 簿</p>
+            <h2 class="confirm-title">要另起一世吗？</h2>
+            <p class="confirm-text" id="confirm-text"></p>
+            <div class="confirm-actions">
+              <button class="btn gold" id="confirm-new" type="button">确定 · 从头起笔</button>
+              <button class="btn ghost" id="confirm-cancel" type="button">留下这一世</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-root"></div>
+    </div>
+    <div id="offline-tip" hidden role="status" aria-live="polite">当前已离线 · 已加载本机缓存</div>
+    <script>
+      (function () {
+        var layer = document.getElementById('leaf-layer');
+        if (!layer) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var narrow = window.innerWidth < 640;
+        var n = narrow ? 10 : 18;
+        var colors = ['#e8c98a', '#dcb168', '#c08a45', '#9c6a34', '#b89a5a'];
+        var frag = document.createDocumentFragment();
+        for (var k = 0; k < n; k++) {
+          var leaf = document.createElement('span');
+          leaf.className = 'leaf';
+          var near = k % 6 === 2;
+          var size = near ? 34 + Math.random() * 14 : (narrow ? 10 : 11) + Math.random() * 13;
+          var dur = near ? 14 + Math.random() * 8 : 10 + Math.random() * 11;
+          leaf.style.left = (Math.random() * 106 - 3) + '%';
+          leaf.style.width = size.toFixed(1) + 'px';
+          leaf.style.height = (size * 1.18).toFixed(1) + 'px';
+          leaf.style.opacity = near ? (0.26 + Math.random() * 0.14).toFixed(2) : (0.22 + Math.random() * 0.5).toFixed(2);
+          leaf.style.animationDuration = dur.toFixed(1) + 's';
+          leaf.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
+          leaf.style.setProperty('--dx', (Math.random() * 150 - 75).toFixed(0) + 'px');
+          var inner = document.createElement('i');
+          inner.style.background = 'linear-gradient(90deg,rgba(60,35,15,0) 47%,rgba(60,35,15,.5) 50%,rgba(60,35,15,0) 53%),linear-gradient(135deg,' + colors[k % colors.length] + ',#5a3517)';
+          inner.style.animationDuration = (2.6 + Math.random() * 3.4).toFixed(1) + 's';
+          inner.style.animationDelay = (-Math.random() * 4).toFixed(1) + 's';
+          if (near) inner.style.filter = 'blur(0.6px)';
+          else if (Math.random() < 0.35) inner.style.filter = 'blur(0.8px)';
+          leaf.appendChild(inner);
+          frag.appendChild(leaf);
+        }
+        layer.appendChild(frag);
+      })();
+    </script>
+    <script>
+      /* A-18F：网页版离线（仅标题页注册 Service Worker，不碰 scenes.html） */
+      (function () {
+        var tip = document.getElementById('offline-tip');
+        function syncOffline(forceOffline) {
+          if (!tip) return;
+          var offline = forceOffline === true || navigator.onLine === false;
+          tip.hidden = !offline;
+        }
+        syncOffline();
+        addEventListener('online', function () { syncOffline(); });
+        addEventListener('offline', function () { syncOffline(true); });
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            if (ev.data && ev.data.type === 'offline-fallback') syncOffline(true);
+          });
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
