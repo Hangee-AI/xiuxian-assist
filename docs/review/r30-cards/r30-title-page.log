@@ -1,4 +1,4 @@
-FAIL 1440 首屏可见 ≤1.5s · FCP 1564ms
+FAIL 1440 首屏可见 ≤1.5s · FCP 2032ms
 PASS 1440 标题「灵墟」可见
 PASS 1440 三帧挂载（gate/yun/back） · gate,yun,back
 PASS 1440 三帧图片均加载
@@ -16,7 +16,7 @@ PASS 说明面板可开 · 说明
 PASS 制作名单面板可开 · 制作名单
 PASS 1440 无 JS 异常
 PASS 1440 无资源 404（除已知缺视频）
-PASS 390 首屏可见 ≤1.5s · FCP 540ms
+PASS 390 首屏可见 ≤1.5s · FCP 1260ms
 PASS 390 三帧挂载 · gate,yun,back
 PASS 390 无横向滚动 · 390/390
 PASS 390 触控目标 ≥44px（副菜单 / 主按钮） · sec>44 main>58
@@ -26,9 +26,9 @@ PASS prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸 · {"active":"ga
 PASS ?from=yujian 兼容：页面正常且记录来源 · data-from=yujian
 PASS ?intro=1 旧链接可打开标题页
 PASS #auto 旧链接仍自动进入 panorama.html · /panorama.html
-PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:33743/yujian.html?from=index
-PASS menu-shijing 入口路由正确（shijing?from=index） · http://127.0.0.1:33743/shijing.html?from=index
-PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:33743/panorama.html?first=1
+PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:46549/yujian.html?from=index
+PASS menu-shijing 入口路由正确（shijing?from=index） · http://127.0.0.1:46549/shijing.html?from=index
+PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:46549/panorama.html?first=1
 
 ================ 汇总 ================
 PASS 30 · FAIL 1

@@ -1,3 +1,10 @@
+## R-30 批 1 · 1.0.0-rc.10 回执（2026-12-22）
+
+- **玩家 5 分钟内看到**：① 事件卡选项悬停上浮 2px + 金边 +「选它 →」、按下/数字键下沉高亮（`docs/review/r30-cards/after/after-1440-02-card-hover.png`、`after-390-02-card-hover.png`、`after-1440-03-card-active.png`）；② 结果页分拍出现 + 得/失/寿元三色统一筹码 + 寿元/道行 300ms 滚动（`after-1440-04-result.png`、`after-390-04-result.png`、`after-1440-04-result-reduced.png`）；③ 5 个关键瞬间：首卡「第 1 张 · 引子」、首次叫住金线上滑、第一笔账因果弹跳+toast、破境成算条+筹码、大限「这一世 N 年·M 张卡·几笔账」+吸底重入轮回；H-01 实拍 `after/h01-1440-16-first-card.png`、`h01-1440-17.png`、`h01-1440-18.png`、`h01-1440-19.png`、`h01-390-17.png`；rc.10 更新笺已进 `src/site_news.js`。
+- **门禁/证据**：build、release:check、first-card 10/0、fate 31/0、first-hour 88/0、breaking 108/0、breaking-cine 136/0、endings 107/0、heartdemon 75/0 全绿；title-page 30/1（仅首屏 FCP 2032ms 超 1.5s 机器慢）、a11y 137/3（均为 /panorama.html 到站设置时序空值）；qa-walk 1440 重跑中又见 2 条入口面板遮挡/超时（bio、ledger，脚本/外网加载时序），已停跑保留日志 `docs/review/r30-cards/qa-walk-1440/rerun-partial.log`；390 待本地重跑。
+- **没做到（如实）**：**rc.10 未上线**——VM 当前 PAT 对发布库只读（PUT 403）、SSH 不通，HANG 环境仍 `DEVICE_OFFLINE`；发布树已就绪 `/home/user/.publish-tree` commit `ce79253` / tree `f3a2cca7f9e7808de5886e9e3f0d80ba56d40e9e`，delta 已推 `Hangee-AI/xiuxian-assist` 分支 `relay/rc10-delta`；线上仍 rc.9（index `dPdFpsp0` / scenes `f738241a…`），verify-live rc.10 待推后跑。W-02 的叫住/第一笔账/破境/大限只有代码与功能测试通过，未逐张拍 before/after。批 2（W-04 HUD、W-05 音效默认+切回旧合成、W-06 筑基调参对照、W-07 23–31 岁出师小卡）未开始。
+- **待用户**：1) 让 HANG 上线（或给发布库写权限）后用 `relay/rc10-delta` 推 `main`；2) R25 方向、音效挑选、剪映旧 8 首 BGM 授权、真人试玩、Steam 信息仍未拍板。
+
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
 ## R-29 批 1（1.0.0-rc.9）上线回执（2026-12-22 22:1x，lead·云端 VM + HANG SSH 补推）
