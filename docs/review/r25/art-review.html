@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>灵墟 · R25-C 美术样张评审</title>
+<style>
+body{margin:0;background:#0b0f14;color:#e6dece;font-family:"Noto Serif SC","Songti SC",serif;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 48px}
+h1{color:#d8b877;font-size:25px;margin:0 0 6px}h2{color:#d8b877;font-size:18px;margin:26px 0 10px}
+.sub{color:#9aa39a;font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#111820;border:1px solid rgba(216,184,119,.28);border-radius:10px;padding:12px}
+.card img{width:100%;height:auto;display:block;border-radius:6px;background:#06090e}
+.card b{display:block;margin:8px 0 2px;color:#f0e4cb}.card span{font-size:12.5px;color:#9aa39a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{border:1px solid rgba(216,184,119,.22);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:#d8b877;background:rgba(216,184,119,.06)}
+.note{color:#9aa39a;font-size:12.5px}.wide{grid-column:1/-1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>R25-C 美术样张评审（只评审，不覆盖旧图）</h1>
+<p class="sub">方向：夜墨青绿 · 暖灯旧纸 · 一点朱砂。样张来自 <code>public/assets/r25/</code>；旧素材零删除，当前主流程仍用既有美术。</p>
+<div class="grid">
+  <div class="card"><img src="../../../public/assets/r25/keyart/r25-title-keyart-16x9.webp" alt="R25 标题 key art 样张" /><b>① 标题 key art（16:9）</b><span>左侧 40% 深青墨留白给标题/菜单；右侧山门、石阶、孤影、朱砂红带、一盏暖灯。</span></div>
+  <div class="card"><img src="../../../public/assets/r25/portraits/r25-portrait-baitang-3x4.webp" alt="R25 白棠立绘样张" /><b>② 人物立绘 · 白棠（3:4）</b><span>高马尾青带、旧白交领袍、铜线缠鞘剑、朱砂流苏；深青夜雾底。</span></div>
+  <div class="card wide"><img src="../../../public/assets/r25/events/r25-event-alchemy-16x9.webp" alt="R25 丹房药账事件插画样张" /><b>③ 事件插画 · 丹房药账（16:9）</b><span>陈执事递药、左手烧伤疤、年轻弟子、空账册 + 朱砂红线、三足铜炉、单盏暖灯。</span></div>
+</div>
+<h2>9 项对照（C 组 REPORT_R25-C-1 清单）</h2>
+<table>
+<tr><th>#</th><th>对比项</th><th>说明</th></tr>
+<tr><td>1</td><td>三张样张同屏</td><td>标题 key art / 白棠立绘 / 丹房事件插画，同一色温与干笔旧纸质感</td></tr>
+<tr><td>2</td><td>旧标题 vs R25 标题</td><td>只对照不替换，旧标题仍在线上</td></tr>
+<tr><td>3</td><td>旧人物立绘 vs R25 白棠</td><td>旧立绘保留；不删旧图</td></tr>
+<tr><td>4</td><td>旧事件插画 vs R25 丹房</td><td>旧事件图保留</td></tr>
+<tr><td>5</td><td>390 竖屏适配</td><td>key art 竖版裁切与人物 3:4 裁切</td></tr>
+<tr><td>6</td><td>ASSET-MAP（12 旧场景去留）</td><td>见 <code>docs/art/R25/ASSET-MAP.md</code>；v3 不进场景背景</td></tr>
+<tr><td>7</td><td>STYLE-BIBLE 一页版</td><td>见 <code>docs/art/R25/STYLE-BIBLE-1P.md</code></td></tr>
+<tr><td>8</td><td>token 色板</td><td>见下表 <code>docs/art/R25/tokens.css</code></td></tr>
+<tr><td>9</td><td>字体方案 A</td><td><code>tokens.css</code> 仍指向 "Lingxu Title A","Ma Shan Zheng"；未替换字体文件</td></tr>
+</table>
+<p class="note">原始 9 张对比图未随当前 trunk sparse checkout 拉入，本页用 3 张样张 + 对照清单 + token 表构成评审最小闭环；需要原图可看 <code>REPORT_R25-C-1.md</code> 清单或向 C 组取回。</p>
+<h2>Tokens（摘要）</h2>
+<table id="tokens"><tr><th>Token</th><th>值</th></tr><tr><td>palette.ink.950</td><td>#05070c</td></tr><tr><td>palette.paper.200</td><td>#e7dcc0</td></tr><tr><td>palette.amber.500</td><td>#e0b36a</td></tr><tr><td>palette.cinnabar.600</td><td>#b23b32</td></tr></table>
+<p class="note">全部 token 原文：<code>docs/art/R25/tokens.css</code> / <code>tokens.json</code>。评审结论：<b>是否采用该方向由用户拍板</b>，未拍板前不改线上美术。</p>
+</div>
+<script>
+fetch('../../../docs/art/R25/tokens.json').then(r => r.json()).then(j => {
+  const flat = (o, p) => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object') ? flat(v, p + k + '.') : [[p + k, String(v)]]);
+  const rows = flat(j, '').slice(0, 40);
+  document.getElementById('tokens').innerHTML += rows.map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('');
+}).catch(() => {});
+</script></body></html>

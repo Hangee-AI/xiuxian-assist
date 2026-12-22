@@ -1,5 +1,14 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## R-27 批 2/3 收口（1.0.0-rc.7）+ 批 3 评审页（1.0.0-rc.8 本地构建）+ 合并 R-28 派单（2026-12-22 20:4x，lead·云端 VM）
+
+- **1.0.0-rc.7 上线（已复验）**：`webVersion=1.0.0-rc.7`，`assets/index-CybwwtI1.js` / `index-DSYPYhXB.css`，`/scenes.js` 3,221,721B sha1 `45117fb26966ccc3080cf8871c1f19117650799f`（与本地 dist 一致），`sw.js` v6；`verify-live` **6 PASS / 0 FAIL**（`docs/review/rc7-qa/online/verify-live.json`）；线上 1440×900 `qa-walk` **99 PASS / 0 FAIL**（`docs/review/rc7-qa/online/qa-walk-1440.json/qa-walk-result.json`；首次 420s 预算耗尽被截断，加预算 780s 重跑取得完整汇总，未改断言）；390 线上整局留待 rc.8 一并复验。
+- **rc.7 内容/体验**：H-03 25 张（15 暮年 70–90 + 10 回响 40–55 起）、H-04 3 链 9 卡 + 10 心事、H-01 21 张独立小池可达（300 世 21/21、384 世次；`ageMax=60`、去两处前置 cond）、`metrics:gate` 24/24（829 事件 / 413,994 字 / 72 开篇 / 76 回响链；旧→新 `755/385,679/68/72 → 801/402,327/69/73 → 829/413,994/72/76`）、`release:check` 67/0、`qa-state` 66/0、`qa-a11y` 140/0、`qa-audit` 13/0、单测复跑 first-card 10/0、first-hour 88/0、fate-flip 31/0、w7-b5 25/0。
+- **rc.8 本地（D/E/H-05 批 3）**：`ui-r25-review.html` 评审页（A/B × 四屏 iframe + 两向说明，已入 publish.sh 白名单）；`docs/handoff/R25-A_DECISION_SHEET.md`（4 项 2 选 1 + 推荐，不拍板）；`docs/review/r25/art-review.html`（3 样张 + 9 对照清单 + tokens，不覆盖旧图）；`docs/handoff/R25-D_INTEGRATION_PLAN.md`（七载命簿设计，未接代码）；`docs/handoff/E-02_AUDIO_INTEGRATION_PLAN.md`（等用户挑编号，未接音频）；`docs/handoff/H-05_FIRST_LIFE_HINTS.md`（五幕 + 首世 10 节点文案表）；`docs/handoff/QA_R27_BATCH3_2026-12-22.md`。评审页冒烟 `scripts/qa-r25-review.mjs` **16/0**（补 data favicon 后；`docs/review/rc8-qa/r25-review.json`）。版本 1.0.0-rc.8；build:all 通过、`release:check` 67/0、`validate-content` ERROR 0/WARN 2、`metrics:gate` 24/24、`verify-main-chain` 9 步、`audit-gated-cards` 16/16；本地 dist `assets/index-DuGrbr2l.js`、`scenes.js` sha1 `04f686948ed8a96c6abde52eedbe7a72014dba63`、`index.html` sha1 `e7310eae082649b95fe8ccc356c0ed7a747e6c93`。**rc.8 尚未推发布库/线上复验。**
+- **R-28 派单已合并**：`origin/dispatch/R-28` (f023a72f) → assist/main merge commit `5b54ff8`，派单 `docs/handoff/DISPATCH_R28_DEEP_EXPERIENCE.md` 已读。R-28 A-01（H-01 可达性）/H-03/H-04/H-06R 已在 rc.7 完成（后续按 R-28 口径补 120/300 世命中表与旧→新表述）。
+- **待用户拍板**：R25-A 4 项、R25-B UI 方向、R25-C 美术方向、七载命簿是否接入、音效 24 类×72 条、剪映旧 8 首 BGM 授权、G-01 真人试玩、G-01/G-02 Steam 信息、B-03 筑基调参。
+- **红线照旧**：token 未入库/未打印；未 git add -A；未删旧素材/旧图/旧 BGM；R-19 常量未改；新增内容写旧→新；R21_FORBIDDEN_AUDIO 未进发布树；未选音效未接入；未重开 R22/R22v2；未靠改断言抹 FAIL。
+
 ## R-27 批 1 收口 + 1.0.0-rc.6 上线（2026-12-22 18:0x，lead·云端 VM + HANG SSH 补推）
 
 - **1.0.0-rc.5 上线回执（补记）**：线上 `webVersion=1.0.0-rc.5`，`assets/index-CZq51SBR.js` / `assets/index-DSYPYhXB.css`，`/scenes.js` 3,103,156B sha1 `d13a4a97cb3abcdd22f53e51d47a1ae33f025880`，`sw.js` `lingxu-shell-v6`；`verify-live` 6 PASS/0 FAIL（`docs/review/rc5-qa/audit/verify-live.json`）；`qa-audit --only links --live` 修 CF 308 Pretty-URL 跟随后 1 PASS/0 FAIL（`a07-live.json`）；线上 `qa-walk --live` 1440×900 99/0、390×844 99/0，证据 `docs/review/rc5-qa-online/`（结果 JSON 副本入 `docs/review/rc5-qa/online-rc5/`）；发布库 main `e1e3fe9`。

@@ -1,0 +1,1050 @@
+{
+  "at": "2026-12-22T11:56:23.417Z",
+  "base": "https://xiuxian1-a10.pages.dev",
+  "live": "https://xiuxian1-a10.pages.dev",
+  "yearms": 900,
+  "build": {
+    "live": "https://xiuxian1-a10.pages.dev"
+  },
+  "pass": 99,
+  "fail": 0,
+  "failed": [],
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "at": "2026-12-22T11:56:23.416Z",
+      "checks": [
+        {
+          "name": "1440x900 标题页加载",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 标题页无横向溢出",
+          "ok": true,
+          "detail": "scrollW=1440 innerW=1440"
+        },
+        {
+          "name": "1440x900 标题页版本号显示",
+          "ok": true,
+          "detail": "v1.0.0-rc.7 · 存档只留本机"
+        },
+        {
+          "name": "1440x900 无存档时 继续命途 禁用、新开一世 可见",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 标题 menu-settings 打开面板",
+          "ok": true,
+          "detail": "title=设置 w=560/1440"
+        },
+        {
+          "name": "1440x900 标题 menu-settings 面板标题",
+          "ok": true,
+          "detail": "设置"
+        },
+        {
+          "name": "1440x900 标题 menu-settings 可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 标题 menu-saves 打开面板",
+          "ok": true,
+          "detail": "title=存档 · 三档 w=680/1440"
+        },
+        {
+          "name": "1440x900 标题 menu-saves 面板标题",
+          "ok": true,
+          "detail": "存档 · 三档"
+        },
+        {
+          "name": "1440x900 标题 menu-saves 可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 标题 menu-about 打开面板",
+          "ok": true,
+          "detail": "title=说明 w=560/1440"
+        },
+        {
+          "name": "1440x900 标题 menu-about 面板标题",
+          "ok": true,
+          "detail": "说明"
+        },
+        {
+          "name": "1440x900 标题 menu-about 可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 标题 menu-credits 打开面板",
+          "ok": true,
+          "detail": "title=制作名单 w=560/1440"
+        },
+        {
+          "name": "1440x900 标题 menu-credits 面板标题",
+          "ok": true,
+          "detail": "制作名单"
+        },
+        {
+          "name": "1440x900 标题 menu-credits 可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 白簿点分享卡给提示（不弹空面板）",
+          "ok": true,
+          "detail": "此簿尚白，还没有可分享的结局。"
+        },
+        {
+          "name": "1440x900 标题 menu-ledger 打开面板",
+          "ok": true,
+          "detail": "title=命簿 w=560/1440"
+        },
+        {
+          "name": "1440x900 标题 menu-ledger 面板标题",
+          "ok": true,
+          "detail": "命簿"
+        },
+        {
+          "name": "1440x900 标题 menu-ledger 可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 新开一世进山门全景",
+          "ok": true,
+          "detail": "/panorama.html?first=1"
+        },
+        {
+          "name": "1440x900 跳过开场后到山门全景热点",
+          "ok": true,
+          "detail": "skip=#intro-tap-skip"
+        },
+        {
+          "name": "1440x900 叩门进入主游戏 scenes",
+          "ok": true,
+          "detail": "/scenes.html?first=1"
+        },
+        {
+          "name": "1440x900 主游戏 __scene 就绪",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 首局身份层出现",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 选身份+起名后 启航 可点",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 第一张卡 o_pick 出现",
+          "ok": true,
+          "detail": "{\"cardId\":\"o_pick\",\"title\":\"你从哪儿来\",\"opts\":4}"
+        },
+        {
+          "name": "1440x900 首卡选后出结算卡",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 命格三选一浮层弹出",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 命格三张卡",
+          "ok": true,
+          "detail": "cards=3"
+        },
+        {
+          "name": "1440x900 命格落定→第一笔已落",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 进入舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 新一世状态（姓名/性别/年岁）",
+          "ok": true,
+          "detail": "{\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[\"hintTime\"],\"no\":null,\"lives\":null}"
+        },
+        {
+          "name": "1440x900 测灵石→测灵根面板",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 测灵根出结果（有灵根）",
+          "ok": true,
+          "detail": "宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图"
+        },
+        {
+          "name": "1440x900 灵根面板可关闭",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 回舆图→舆图已就绪（底栏或剧情卡在）",
+          "ok": true,
+          "detail": "{\"dock\":false,\"ev\":true,\"evTitle\":\"山门只收三个人\",\"scene\":\"ok\"}"
+        },
+        {
+          "name": "1440x900 舆图底栏可见",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 舆图无横向溢出",
+          "ok": true,
+          "detail": "scrollW=1440 innerW=1440"
+        },
+        {
+          "name": "1440x900 入口 bio 打开",
+          "ok": true,
+          "detail": "title=人物 这一世现在的样子，和身上带着的东西"
+        },
+        {
+          "name": "1440x900 入口 bio 标题",
+          "ok": true,
+          "detail": "人物 这一世现在的样子，和身上带着的东西"
+        },
+        {
+          "name": "1440x900 入口 bio 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 mind 打开",
+          "ok": true,
+          "detail": "title=心事 答应过的人，和答应过自己的事"
+        },
+        {
+          "name": "1440x900 入口 mind 标题",
+          "ok": true,
+          "detail": "心事 答应过的人，和答应过自己的事"
+        },
+        {
+          "name": "1440x900 入口 mind 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 ledger 打开",
+          "ok": true,
+          "detail": "title=因果 欠、恩、仇、约——到了日子，人和事自己会来"
+        },
+        {
+          "name": "1440x900 入口 ledger 标题",
+          "ok": true,
+          "detail": "因果 欠、恩、仇、约——到了日子，人和事自己会来"
+        },
+        {
+          "name": "1440x900 入口 ledger 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 bag 打开",
+          "ok": true,
+          "detail": "title=储物袋 · 灵石 8 枚"
+        },
+        {
+          "name": "1440x900 入口 bag 标题",
+          "ok": true,
+          "detail": "储物袋 · 灵石 8 枚"
+        },
+        {
+          "name": "1440x900 入口 bag 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 break 打开",
+          "ok": true,
+          "detail": "title=破境 · 练气 → 筑基"
+        },
+        {
+          "name": "1440x900 入口 break 标题",
+          "ok": true,
+          "detail": "破境 · 练气 → 筑基"
+        },
+        {
+          "name": "1440x900 入口 break 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 guide 打开",
+          "ok": true,
+          "detail": "title=入门 · 这一世怎么走"
+        },
+        {
+          "name": "1440x900 入口 guide 标题",
+          "ok": true,
+          "detail": "入门 · 这一世怎么走"
+        },
+        {
+          "name": "1440x900 入口 guide 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 world 打开",
+          "ok": true,
+          "detail": "title=天时 · 第 18 年"
+        },
+        {
+          "name": "1440x900 入口 world 标题",
+          "ok": true,
+          "detail": "天时 · 第 18 年"
+        },
+        {
+          "name": "1440x900 入口 world 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 folk 打开",
+          "ok": true,
+          "detail": "title=这一世的人"
+        },
+        {
+          "name": "1440x900 入口 folk 标题",
+          "ok": true,
+          "detail": "这一世的人"
+        },
+        {
+          "name": "1440x900 入口 folk 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 sect 打开",
+          "ok": true,
+          "detail": "title=宗门"
+        },
+        {
+          "name": "1440x900 入口 sect 标题",
+          "ok": true,
+          "detail": "宗门"
+        },
+        {
+          "name": "1440x900 入口 sect 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 mount 打开",
+          "ok": true,
+          "detail": "title=坐骑"
+        },
+        {
+          "name": "1440x900 入口 mount 标题",
+          "ok": true,
+          "detail": "坐骑"
+        },
+        {
+          "name": "1440x900 入口 mount 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 codex 打开",
+          "ok": true,
+          "detail": "title=百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列"
+        },
+        {
+          "name": "1440x900 入口 codex 标题",
+          "ok": true,
+          "detail": "百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列"
+        },
+        {
+          "name": "1440x900 入口 codex 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 achievements 打开",
+          "ok": true,
+          "detail": "title=成就 已达成 5 / 60 · 本机记录 · 换世不丢"
+        },
+        {
+          "name": "1440x900 入口 achievements 标题",
+          "ok": true,
+          "detail": "成就 已达成 5 / 60 · 本机记录 · 换世不丢"
+        },
+        {
+          "name": "1440x900 入口 achievements 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 archive 打开",
+          "ok": true,
+          "detail": "title=命簿 · 第 22 年"
+        },
+        {
+          "name": "1440x900 入口 archive 标题",
+          "ok": true,
+          "detail": "命簿 · 第 22 年"
+        },
+        {
+          "name": "1440x900 入口 archive 可关闭返回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 命簿→设置页签",
+          "ok": true,
+          "detail": "命簿 · 设置"
+        },
+        {
+          "name": "1440x900 设置→命簿页签切回",
+          "ok": true,
+          "detail": "命簿 · 第 22 年"
+        },
+        {
+          "name": "1440x900 入口 shijing 打开页面",
+          "ok": true,
+          "detail": "/shijing.html"
+        },
+        {
+          "name": "1440x900 入口 shijing 可返回标题",
+          "ok": true,
+          "detail": "/index.html"
+        },
+        {
+          "name": "1440x900 从标题回到主游戏（shijing 往返）",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 入口 yujian 打开页面",
+          "ok": true,
+          "detail": "/yujian.html"
+        },
+        {
+          "name": "1440x900 入口 yujian 可返回标题",
+          "ok": true,
+          "detail": "/index.html"
+        },
+        {
+          "name": "1440x900 从标题回到主游戏（yujian 往返）",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 全景页（宗门广场）加载",
+          "ok": true,
+          "detail": "/panorama.html?pano=plaza"
+        },
+        {
+          "name": "1440x900 全景页有「回舆图」入口",
+          "ok": true,
+          "detail": "{\"t\":\"‹ 回舆图\",\"w\":92.53125,\"h\":44,\"x\":70.265625,\"y\":100}"
+        },
+        {
+          "name": "1440x900 全景→回舆图",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 三张行动卡面板出现",
+          "ok": true,
+          "detail": "{\"n\":3,\"title\":\"今年怎么过\"}"
+        },
+        {
+          "name": "1440x900 三张卡→确认页 返回键文案=返回三张卡",
+          "ok": true,
+          "detail": "再想想 · 返回三张卡"
+        },
+        {
+          "name": "1440x900 确认页 返回三张卡 回到手牌",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 底栏行动选项页",
+          "ok": true,
+          "detail": "seclude"
+        },
+        {
+          "name": "1440x900 直入行动→确认页 返回键文案=返回",
+          "ok": true,
+          "detail": "再想想 · 返回"
+        },
+        {
+          "name": "1440x900 确认页 返回 回到选项页",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "1440x900 大限→重入轮回",
+          "ok": true,
+          "detail": "/scenes.html?scene=gate&newlife=1"
+        },
+        {
+          "name": "1440x900 轮回后新一世开局（年岁重置）",
+          "ok": true,
+          "detail": "{\"year\":16,\"span\":80,\"merit\":0,\"realm\":0,\"gender\":\"未定\",\"name\":\"\",\"flags\":[],\"no\":null,\"lives\":null}"
+        },
+        {
+          "name": "1440x900 连续游玩无未知面板",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "1440x900 连续游玩推进了年份",
+          "ok": true,
+          "detail": "{\"iters\":1199,\"clicks\":295,\"deaths\":1,\"events\":65,\"yearChoices\":31,\"annualCards\":0,\"sideBeats\":0,\"duels\":0,\"unknown\":[],\"snapShots\":0,\"startYear\":null,\"endYear\":null,\"endState\":{\"year\":16,\"span\":80,\"merit\":0,\"realm\":0,\"gender\":\"未定\",\"name\":\"\",\"flags\":[],\"no\":null,\"lives\":null},\"ageMs\":170823}"
+        }
+      ],
+      "results": [
+        {
+          "id": "A1",
+          "name": "标题页加载",
+          "ok": true,
+          "notes": [
+            "{\"version\":\"v1.0.0-rc.7 · 存档只留本机\",\"continueDisabled\":true,\"introHidden\":false,\"bgOn\":true,\"menuVisible\":true}"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/01-title.png"
+          ]
+        },
+        {
+          "id": "B-menu-settings",
+          "name": "标题 menu-settings",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/02-title-menu-settings.png"
+          ]
+        },
+        {
+          "id": "B-menu-saves",
+          "name": "标题 menu-saves",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/03-title-menu-saves.png"
+          ]
+        },
+        {
+          "id": "B-menu-about",
+          "name": "标题 menu-about",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/04-title-menu-about.png"
+          ]
+        },
+        {
+          "id": "B-menu-credits",
+          "name": "标题 menu-credits",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/05-title-menu-credits.png"
+          ]
+        },
+        {
+          "id": "B-menu-share",
+          "name": "标题 menu-share",
+          "ok": true,
+          "notes": [
+            "share@180ms toast=\"此簿尚白，还没有可分享的结局。\" panelOpen=false active=menu-share"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/06-title-menu-share.png"
+          ]
+        },
+        {
+          "id": "B-menu-ledger",
+          "name": "标题 menu-ledger",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/07-title-menu-ledger.png"
+          ]
+        },
+        {
+          "id": "C1",
+          "name": "新开一世→山门全景",
+          "ok": true,
+          "notes": [
+            "山门热点真实点击 (720,450) 148x57"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/08-panorama-intro.png",
+            "vp-1440/09-panorama-gate.png"
+          ]
+        },
+        {
+          "id": "D1",
+          "name": "首局身份",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/10-first-run-identity.png",
+            "vp-1440/11-first-card.png"
+          ]
+        },
+        {
+          "id": "D2",
+          "name": "首卡→命格→落第一笔",
+          "ok": true,
+          "notes": [
+            "state={\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[\"hintTime\"],\"no\":null,\"lives\":null}"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/12-first-card-done.png",
+            "vp-1440/13-fate-pick.png",
+            "vp-1440/14-first-run-next.png",
+            "vp-1440/15-map-after-first-run.png"
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "广场测灵石→测灵根→回舆图",
+          "ok": true,
+          "notes": [
+            "spirit={\"txt\":\"宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图北边「后山秘境」，或右上「更多 → 后山秘境 · 寻物」。里头能寻信物、采药、点灯，带回的印记会折进这一世。 去后山 木\",\"hasClose\":true}",
+            "back-map={\"w\":133.09375,\"h\":46,\"hidden\":false}",
+            "map-back={\"dock\":false,\"ev\":true,\"evTitle\":\"山门只收三个人\",\"scene\":\"ok\"}"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/16-spirit-panel.png",
+            "vp-1440/17-spirit-result.png",
+            "vp-1440/18-map-dock.png"
+          ]
+        },
+        {
+          "id": "E0",
+          "name": "清理开场浮层",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/19-map-clean.png"
+          ]
+        },
+        {
+          "id": "F-bio",
+          "name": "入口 bio",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/20-entry-bio.png"
+          ]
+        },
+        {
+          "id": "F-mind",
+          "name": "入口 mind",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/21-entry-mind.png"
+          ]
+        },
+        {
+          "id": "F-ledger",
+          "name": "入口 ledger",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/22-entry-ledger.png"
+          ]
+        },
+        {
+          "id": "F-bag",
+          "name": "入口 bag",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/23-entry-bag.png"
+          ]
+        },
+        {
+          "id": "F-break",
+          "name": "入口 break",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/24-entry-break.png"
+          ]
+        },
+        {
+          "id": "F-guide",
+          "name": "入口 guide",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/25-entry-guide.png"
+          ]
+        },
+        {
+          "id": "F-world",
+          "name": "入口 world",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/26-entry-world.png"
+          ]
+        },
+        {
+          "id": "F-folk",
+          "name": "入口 folk",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/27-entry-folk.png"
+          ]
+        },
+        {
+          "id": "F-sect",
+          "name": "入口 sect",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/28-entry-sect.png"
+          ]
+        },
+        {
+          "id": "F-mount",
+          "name": "入口 mount",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/29-entry-mount.png"
+          ]
+        },
+        {
+          "id": "F-codex",
+          "name": "入口 codex",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/30-entry-codex.png"
+          ]
+        },
+        {
+          "id": "F-achievements",
+          "name": "入口 achievements",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/31-entry-achievements.png"
+          ]
+        },
+        {
+          "id": "F-archive",
+          "name": "入口 archive",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/32-entry-archive.png"
+          ]
+        },
+        {
+          "id": "F-archive-tabs",
+          "name": "命簿内设置/存档页签",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/33-archive-settings.png"
+          ]
+        },
+        {
+          "id": "F-shijing-page",
+          "name": "入口 shijing 页面",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/34-shijing-page.png"
+          ]
+        },
+        {
+          "id": "F-shijing-back",
+          "name": "从标题回主游戏（shijing）",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": []
+        },
+        {
+          "id": "F-yujian-page",
+          "name": "入口 yujian 页面",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/35-yujian-page.png"
+          ]
+        },
+        {
+          "id": "F-yujian-back",
+          "name": "从标题回主游戏（yujian）",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": []
+        },
+        {
+          "id": "F-panorama",
+          "name": "全景往返",
+          "ok": true,
+          "notes": [
+            "点舆图热点 宗门广场 · 测灵根（你在这里） @(688,558)"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/36-panorama-plaza.png"
+          ]
+        },
+        {
+          "id": "G1",
+          "name": "年度行动卡（三张卡）往返",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/37-annual-hand.png",
+            "vp-1440/38-annual-confirm-from-hand.png"
+          ]
+        },
+        {
+          "id": "G2",
+          "name": "年度行动（底栏直入）确认页返回",
+          "ok": true,
+          "notes": [
+            "settle=timeout"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": [
+            "vp-1440/39-annual-action-options.png",
+            "vp-1440/40-annual-confirm-from-action.png",
+            "vp-1440/41-annual-action-result.png"
+          ]
+        },
+        {
+          "id": "H1",
+          "name": "加速沙漏连续游玩",
+          "ok": true,
+          "notes": [],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": []
+        },
+        {
+          "id": "H2",
+          "name": "轮回后继续新一世",
+          "ok": true,
+          "notes": [
+            "reborn state={\"year\":16,\"span\":80,\"merit\":0,\"realm\":0,\"gender\":\"未定\",\"name\":\"\",\"flags\":[],\"no\":null,\"lives\":null}"
+          ],
+          "console": [],
+          "uncaught": [],
+          "http": [],
+          "netfail": [],
+          "shots": []
+        }
+      ],
+      "ageStats": {
+        "iters": 1199,
+        "clicks": 295,
+        "deaths": 1,
+        "events": 65,
+        "yearChoices": 31,
+        "annualCards": 0,
+        "sideBeats": 0,
+        "duels": 0,
+        "unknown": [],
+        "snapShots": 0,
+        "startYear": null,
+        "endYear": null
+      },
+      "endState": {
+        "year": 16,
+        "span": 80,
+        "merit": 0,
+        "realm": 0,
+        "gender": "未定",
+        "name": "",
+        "flags": [],
+        "no": null,
+        "lives": null
+      },
+      "ageMs": 170823
+    }
+  ]
+}

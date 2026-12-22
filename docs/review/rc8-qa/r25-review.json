@@ -1,0 +1,88 @@
+{
+  "base": "http://127.0.0.1:4199",
+  "at": "2026-12-22T12:37:32.317Z",
+  "pass": 16,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "1440 评审页 200",
+      "ok": true,
+      "info": "200"
+    },
+    {
+      "name": "1440 切 B 方向 iframe 更新",
+      "ok": true,
+      "info": "./ui-r25.html?dir=B&screen=title&embed=1"
+    },
+    {
+      "name": "1440 切舆图 iframe 更新",
+      "ok": true,
+      "info": "./ui-r25.html?dir=B&screen=map&embed=1"
+    },
+    {
+      "name": "1440 原型 iframe 渲染非空",
+      "ok": true,
+      "info": "舆图 · 宗门 你在这里 · 山门 年 16 寿元 80 练气 回标题 此刻"
+    },
+    {
+      "name": "1440 无横向溢出",
+      "ok": true,
+      "info": "overflow=0"
+    },
+    {
+      "name": "1440 原型说明屏 200",
+      "ok": true,
+      "info": "200"
+    },
+    {
+      "name": "1440 原型说明屏有内容",
+      "ok": true,
+      "info": "len=1055"
+    },
+    {
+      "name": "1440 无 console/HTTP/页面错误",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "390 评审页 200",
+      "ok": true,
+      "info": "200"
+    },
+    {
+      "name": "390 切 B 方向 iframe 更新",
+      "ok": true,
+      "info": "./ui-r25.html?dir=B&screen=title&embed=1"
+    },
+    {
+      "name": "390 切舆图 iframe 更新",
+      "ok": true,
+      "info": "./ui-r25.html?dir=B&screen=map&embed=1"
+    },
+    {
+      "name": "390 原型 iframe 渲染非空",
+      "ok": true,
+      "info": "舆图 · 宗门 你在这里 · 山门 年 16 寿元 80 练气 回标题 此刻"
+    },
+    {
+      "name": "390 无横向溢出",
+      "ok": true,
+      "info": "overflow=0"
+    },
+    {
+      "name": "390 原型说明屏 200",
+      "ok": true,
+      "info": "200"
+    },
+    {
+      "name": "390 原型说明屏有内容",
+      "ok": true,
+      "info": "len=1028"
+    },
+    {
+      "name": "390 无 console/HTTP/页面错误",
+      "ok": true,
+      "info": ""
+    }
+  ]
+}

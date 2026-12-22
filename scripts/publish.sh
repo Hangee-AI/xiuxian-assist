@@ -87,7 +87,7 @@ if [ -f dist/yujian.html ] && [ -f dist/yujian.js ]; then
   cp -f dist/yujian.html dist/yujian.js dist-share/
 fi
 # R25 样张（预览）：七载命簿独立页 + UI 原型两页 + 它们引用的 ./src/ui-r25* 样式/脚本
-for f in r25-play.html ui-r25.html ui-lab.html; do
+for f in r25-play.html ui-r25.html ui-lab.html ui-r25-review.html; do
   [ -f "$ROOT/$f" ] && cp -f "$ROOT/$f" "$ROOT/dist-share/$f"
 done
 mkdir -p "$ROOT/dist-share/src"
@@ -271,7 +271,7 @@ done
 # 后山秘境页（可选：交付后才有）
 # 后山秘境 / 风回原（可选：交付后才有）
 # 云游页 yujian.html/yujian.js 同样要在根目录（此前遗漏，线上 /yujian.html 会落到 SPA 回退页）
-for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js r25-play.html ui-r25.html ui-lab.html; do
+for f in shijing.html shijing.js petal2d.html petal2d.js yujian.html yujian.js r25-play.html ui-r25.html ui-lab.html ui-r25-review.html; do
   [ -f "$ROOT/dist-share/$f" ] && cp -f "$ROOT/dist-share/$f" "$PORT/"
 done
 if [ -d "$ROOT/dist-share/src" ]; then
