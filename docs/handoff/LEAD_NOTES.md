@@ -1,5 +1,13 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
+## R-29 批 1（1.0.0-rc.9）上线回执（2026-12-22 22:1x，lead·云端 VM + HANG SSH 补推）
+
+- **rc.9 已上线（verify-live 6/0）**：`webVersion=1.0.0-rc.9`，`assets/index-dPdFpsp0.js` / `index-DSYPYhXB.css`，`/scenes.js` 3,223,090B sha1 `f738241a8fab9bb4f6464e63ce59ee6af83fe20c`（与本地 dist、发布树一致）；源码/证据 `e3ff032`（assist），发布库 main `af5c035`（tree `7e958b74…`，HANG SSH 推上；VM publish.sh 仍遇 token 403/SSH 不通，按 relay delta 流程）。
+- **看得见**：① 16–22 岁每年走完主卡后接 1 张 H-01 钩子（首三年副卡位，不抢骨架位）；120 世 **120/120=100%**、21/21 命中、448 世次（rc.8 同口径 0/120、20/21）；② 标题页「本版新事 · 1.0.0-rc.9」入口 + 面板（rc.5–rc.9 已上线改动，1440/390 实拍）；③ `docs/review/r29-timeline/` 16–24 岁时间线（17–22 每年有 H-01、16 首卡后也有、0 空白年）。
+- **验证**：build:all + release:check 全绿；validate-content 0 ERROR；metrics:gate PASS（280 世 12/12、合并最高 ≤13.2%，未改 R-19 常量）；first-card 10/0、fate-flip 31/0、title-page 31/0、first-hour 88/0、save 29/0；线上 before/after 截图在 `docs/review/r29-batch1/`（before 为 rc.8 线上实拍）。
+- **如实说**：本批只有 2 个肉眼可见变化；H-01 实际卡面截图未单独拿到（标题页无 `__scene`，下批补进游戏实拍）；线上 390 整局 qa-walk 未重跑；旧内容 Gate 6 项为已知基线；待用户项未动。
+- **红线照旧**：无新增事件内容（829 事件未动；`site_news.js` 不在 content 统计口径），旧图/旧 8 首 BGM/音效默认/标题方案 A 未动，未删旧素材，R21_FORBIDDEN_AUDIO 未进发布树，token 未入库未打印。
+
 ## R-27 批 2/3 收口（1.0.0-rc.7）+ 批 3 评审页（1.0.0-rc.8 本地构建）+ 合并 R-28 派单（2026-12-22 20:4x，lead·云端 VM）
 
 - **1.0.0-rc.7 上线（已复验）**：`webVersion=1.0.0-rc.7`，`assets/index-CybwwtI1.js` / `index-DSYPYhXB.css`，`/scenes.js` 3,221,721B sha1 `45117fb26966ccc3080cf8871c1f19117650799f`（与本地 dist 一致），`sw.js` v6；`verify-live` **6 PASS / 0 FAIL**（`docs/review/rc7-qa/online/verify-live.json`）；线上 1440×900 `qa-walk` **99 PASS / 0 FAIL**（`docs/review/rc7-qa/online/qa-walk-1440.json/qa-walk-result.json`；首次 420s 预算耗尽被截断，加预算 780s 重跑取得完整汇总，未改断言）；390 线上整局留待 rc.8 一并复验。
