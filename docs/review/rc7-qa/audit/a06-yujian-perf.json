@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-22T11:00:52.466Z",
+  "note": "headless Chromium + SwiftShader 软件渲染（--disable-gpu --enable-unsafe-swiftshader），非真机 GPU 数据",
+  "rows": [
+    {
+      "id": "1920x1080-default",
+      "w": 1920,
+      "h": 1080,
+      "q": "",
+      "ready": true,
+      "wallMs": 5942,
+      "loadMs": 1650,
+      "fps": 0.4,
+      "phases": {
+        "done": 12,
+        "total": 12,
+        "pct": 0,
+        "phase": "落下第一帧云海"
+      }
+    },
+    {
+      "id": "1440x900-default",
+      "w": 1440,
+      "h": 900,
+      "q": "",
+      "ready": true,
+      "wallMs": 6511,
+      "loadMs": 1356,
+      "fps": 0.6,
+      "phases": {
+        "done": 12,
+        "total": 12,
+        "pct": 0,
+        "phase": "落下第一帧云海"
+      }
+    },
+    {
+      "id": "1920x1080-lowq",
+      "w": 1920,
+      "h": 1080,
+      "q": "?lowq=1",
+      "ready": true,
+      "wallMs": 8248,
+      "loadMs": 1377,
+      "fps": 0.4,
+      "phases": {
+        "done": 11,
+        "total": 11,
+        "pct": 0,
+        "phase": "落下第一帧云海"
+      }
+    }
+  ]
+}
