@@ -287,7 +287,7 @@ function renderHtml(plan, opts) {
       <div class="bc-kicker">${esc(kicker)}</div>
       <div class="bc-rank">${esc(title)}</div>
       <div class="bc-line">${esc(line)}</div>
-      <div class="bc-gains">${gains.map((g) => `<div class="bc-gain">${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>
+      <div class="bc-gains">${gains.map((g, gi) => `<div class="bc-gain" style="--gi:${gi}">${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>
       <div class="bc-meta">${esc(meta.join(' · '))}</div>
     </div>
     <div class="bc-inscription">

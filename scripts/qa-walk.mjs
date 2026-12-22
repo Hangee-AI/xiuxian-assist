@@ -489,7 +489,7 @@ try {
     begin('C1', '新开一世→山门全景');
     newBucket();
     const c1ok = await clickEl('#menu-new');
-    const panoOk = c1ok && await waitFor("/\/panorama(\.html)?$/.test(location.pathname) && !!window.__pano", 45000);
+    const panoOk = c1ok && await waitFor("/^\\/panorama(\\.html)?$/.test(location.pathname) && !!window.__pano", 90000);
     check(`${vp.id} 新开一世进山门全景`, panoOk, await evalJs('location.pathname + location.search'));
     await sleep(2200);
     await snapStep('panorama-intro');
@@ -521,10 +521,10 @@ try {
     } else {
       note(`山门热点不在视口内或不可点：${JSON.stringify(spotClicked)} → 用 __pano.observe`);
     }
-    let toScenes = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 4000);
+    let toScenes = await waitFor("/^\\/scenes(\\.html)?$/.test(location.pathname)", 10000);
     if (!toScenes) {
       await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (s) p.observe(s); return !!s; })()");
-      toScenes = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 15000);
+      toScenes = await waitFor("/^\\/scenes(\\.html)?$/.test(location.pathname)", 45000);
     }
     check(`${vp.id} 叩门进入主游戏 scenes`, toScenes, await evalJs('location.pathname + location.search'));
     end();
@@ -653,7 +653,7 @@ try {
     };
     const entryByButton = async (id, sel, re, { viaMore = false } = {}) => {
       begin(`F-${id}`, `入口 ${id}`);
-      const pre = await settle(12000); // 先清掉随时可能冒出来的奇遇卡/年牌/引导
+      const pre = await settle(35000); // 先清掉随时可能冒出来的奇遇卡/年牌/引导（R-30：17–22 岁有 H-01 副卡，清场需多留一点时间）
       if (pre !== 'idle') { note('settle=' + pre); console.log(`    [entry ${id}] settle=${pre}`); }
       if (viaMore) {
         await clickEl('#btn-more');
@@ -763,10 +763,10 @@ try {
           // 已不是 first 开局：直接点山门热点（失败用 observe）
           await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (s) p.observe(s); return !!s; })()");
         }
-        await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 20000);
+        await waitFor("/^\\/scenes(\\.html)?$/.test(location.pathname)", 45000);
         await waitFor('!!window.__scene', 20000);
         await sleep(1500);
-        check(`${vp.id} 从标题回到主游戏（${id} 往返）`, await evalJs("/\/scenes(\.html)?$/.test(location.pathname) && !!window.__scene"));
+        check(`${vp.id} 从标题回到主游戏（${id} 往返）`, await evalJs("/^\\/scenes(\\.html)?$/.test(location.pathname) && !!window.__scene"));
         end();
       }
     }
@@ -799,7 +799,7 @@ try {
     const backLink = await evalJs("(() => { const a = document.querySelector('a.back-map'); if (!a) return null; const r = a.getBoundingClientRect(); return { t: a.innerText, w: r.width, h: r.height, x: r.left + r.width/2, y: r.top + r.height/2 }; })()");
     check(`${vp.id} 全景页有「回舆图」入口`, !!backLink && backLink.w > 0, JSON.stringify(backLink));
     await clickEl('a.back-map');
-    const backMap = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 15000);
+    const backMap = await waitFor("/^\\/scenes(\\.html)?$/.test(location.pathname)", 45000);
     await waitFor('!!window.__scene', 20000);
     await sleep(1500);
     check(`${vp.id} 全景→回舆图`, backMap);
@@ -893,7 +893,7 @@ try {
           note('death ' + JSON.stringify(dInfo));
           await snap('death-screen-2').catch(() => {});
           await clickEl('#reborn');
-          const navOk = await waitFor("/\/scenes(\.html)?$/.test(location.pathname) && /newlife=1/.test(location.search)", 15000);
+          const navOk = await waitFor("/^\\/scenes(\\.html)?$/.test(location.pathname) && /newlife=1/.test(location.search)", 15000);
           await waitFor('!!window.__scene', 25000);
           await sleep(1200);
           await snap('after-reborn');

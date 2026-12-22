@@ -1832,7 +1832,14 @@ function syncHud() {
     const lg = life.ledgerSummary(state);
     if (syncHud._lgN !== undefined && lg.n > syncHud._lgN) {
       const last = lg.list[lg.list.length - 1];
-      if (last) toast(`账上多了一条：${last.name}的事。`);
+      const firstLedger = syncHud._lgN === 0 && lg.n === 1;
+      if (last) toast(firstLedger ? `第一笔账记下了：${last.name}的事。` : `账上多了一条：${last.name}的事。`);
+      if (firstLedger) {
+        ledgerBtn.classList.remove('hud-pulse');
+        void ledgerBtn.offsetWidth;
+        ledgerBtn.classList.add('hud-pulse');
+        setTimeout(() => ledgerBtn.classList.remove('hud-pulse'), 720);
+      }
     }
     syncHud._lgN = lg.n;
     if (syncHud._lgDue !== undefined && lg.dueN > syncHud._lgDue) toast('有旧账到期了。去「因果」看看。');
@@ -3115,6 +3122,15 @@ function showMindCall(scene) {
     const lift = dr && dr.height > 0 ? Math.ceil(window.innerHeight - dr.top + 14) : 108;
     el.style.bottom = Math.max(96, lift) + 'px';
   } catch (_) { /* 保持 CSS 默认 */ }
+  const lMind = life.ensure(state);
+  const firstMindCall = !lMind.flags.r30MindFirst;
+  if (firstMindCall) { lMind.flags.r30MindFirst = 1; save(); }
+  if (firstMindCall) {
+    el.classList.remove('mind-first');
+    void el.offsetWidth;
+    el.classList.add('mind-first');
+    setTimeout(() => el.classList.remove('mind-first'), 2400);
+  }
   el.classList.add('show');
   if (typeof syncHourGuide === 'function') syncHourGuide();
   clearTimeout(showMindCall._t);
@@ -8843,15 +8859,43 @@ function maybeShowH01Side(sceneId, done) {
   try { side = life.drawH01Side ? life.drawH01Side(state, sceneId || cur || 'map') : null; } catch { side = null; }
   if (!side) return false;
   save(); syncHud();
-  showEventCard(side, () => { if (done) done(); });
+  // 副卡自身走完不再接下一张副卡（选项折年时也不会连出两三年 H-01）
+  showEventCard(Object.assign({}, side, { _r29Side: true }), () => { if (done) done(); });
   return true;
+}
+
+// R-30 W-01：结果页寿元/道行等数字 300ms 轻滚动；reduced-motion 直接落定。
+function animateResultNums(root) {
+  try {
+    if (!root || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    root.querySelectorAll('.ev-diff-i[data-r30-num]').forEach((el) => {
+      const raw = el.getAttribute('data-r30-num') || '';
+      const m = raw.match(/([+\u2212-]\s*)(\d+)/);
+      if (!m) return;
+      const sign = m[1].trim() === '+' ? '+' : m[1].trim();
+      const to = Number(m[2]);
+      if (!Number.isFinite(to) || to === 0 || to > 999) return;
+      const t0 = performance.now();
+      const step = (now) => {
+        if (!el.isConnected) return;
+        const k = Math.min(1, (now - t0) / 300);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = raw.replace(m[0], `${sign}${Math.round(to * eased)}`);
+        if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+      };
+      el.textContent = raw.replace(m[0], `${sign}0`);
+      requestAnimationFrame(step);
+    });
+  } catch (_) { /* 动画失败不影响结果页 */ }
 }
 
 function showEventCard(card, done, onCancel) {
   // R-29 V-01：主卡走完后给 17–22 岁补一张 H-01 副卡（不替换主卡、不推后骨架卡）。
+  // R-30：16 岁首卡（o_pick）后紧接命格三选一，先让首次命格流程走完，副卡从 17 岁起接。
+  const skipSideAfter = card.id === 'o_pick' || !!card._r29Side;
   const afterCardDone = typeof done === 'function' ? done : null;
   done = () => {
-    if (maybeShowH01Side(cur || 'map', afterCardDone)) return;
+    if (!skipSideAfter && maybeShowH01Side(cur || 'map', afterCardDone)) return;
     if (afterCardDone) afterCardDone();
   };
   // R-21 H5 收敛：首局首卡出现时清掉遗留 toast，窄屏下不压住卡头标题。
@@ -8895,7 +8939,7 @@ function showEventCard(card, done, onCancel) {
     if (onCancel) onCancel();
   };
   const act = card.act ? life.ACTS[card.act - 1] : null;
-  const kicker =
+  let kicker =
     card.card === 'path'
       ? card.path === 'shu'
         ? '路上 · 有人肯往下说'
@@ -8903,6 +8947,9 @@ function showEventCard(card, done, onCancel) {
       : act
       ? `第${'一二三四'[card.act - 1]}幕 · ${act.name}`
       : card.kicker || '路上';
+  // R-30 W-02 首卡：第 1 张 · 引子（入场轻微上浮 + 微倾，不抢流程）
+  const isFirstCard = !card.debug && (card.id === 'o_pick' || (lNow.evCount === 0 && lNow.year === life.START_YEAR && !card.act && !card.sig));
+  if (isFirstCard) kicker = '第 1 张 · 引子';
   // 同一张卡，不同年纪说不同的话：主线与机缘卡有自己的语气，不加尾巴
   const voice = card.debug || card.act || card.noVoice || card.card === 'path' ? null : life.voiceOf(state, card);
   // 岁数不是注脚，是这一局最重要的数字：它该出现在标题之前
@@ -8964,7 +9011,7 @@ function showEventCard(card, done, onCancel) {
   });
   // 落章之后还要把这张卡的原文留在纸上；先把正文算好，别拿结算后的 state 再跑一遍
   const bodyHtml = typeof card.body === 'function' ? card.body(state) : (card.body || '');
-  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card${card.sig ? ' sig' : ''}${card.chapterIntro ? ' chapter' : ''}${card.ledger ? ' ledger' : ''}">
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card${isFirstCard ? ' first-card' : ''}${card.sig ? ' sig' : ''}${card.chapterIntro ? ' chapter' : ''}${card.ledger ? ' ledger' : ''}">
     ${cgName ? cgBanner(cgName, 200) : sceneHead(card)}
     ${evHead}
     ${card.chapterIntro ? ageLine : ''}
@@ -9055,32 +9102,33 @@ function showEventCard(card, done, onCancel) {
       const toneColor = { g: '#9fc3a8', r: '#d98d8d', y: '#c9a86a', n: 'rgba(226,217,200,.66)' };
       // 一条一条浮上来；动得大的（两位数）再重一点。别让 +16 和 +1 长得一样。
       const diffLine = bits.length
-        ? `<div class="ev-diff">${bits
+        ? `<div class="ev-diff rv-chips lx-chips">${bits
             .map((b, i) => {
               const n = Number((String(b.t).match(/[+−-]\s*(\d+)/) || [])[1] || 0);
-              const cls = `ev-diff-i${['g', 'r', 'y'].includes(b.tone) ? ` ${b.tone}` : ''}${n >= 10 ? ' big' : ''}`;
-              return `<span class="${cls}" style="color:${toneColor[b.tone] || toneColor.n};--d:${(i * 0.09).toFixed(2)}s">${String(b.t).startsWith('剑意') ? iconHtml('sword', 14) : ''}${b.t}</span>`;
+              const cls = `ev-diff-i lx-chip${['g', 'r', 'y'].includes(b.tone) ? ` ${b.tone}` : ''}${n >= 10 ? ' big' : ''}`;
+              return `<span class="${cls}" data-r30-num="${String(b.t).replace(/"/g, '&quot;')}" style="color:${toneColor[b.tone] || toneColor.n};--i:${i};--d:${(i * 0.09).toFixed(2)}s">${String(b.t).startsWith('剑意') ? iconHtml('sword', 14) : ''}${b.t}</span>`;
             })
-            .join('<span style="opacity:.35"> · </span>')}</div>`
+            .join('')}</div>`
         : '';
       // 落章：同一张纸不换版，只盖印、留青玉结果条。玩家看得见自己刚选的那一条。
-      panelRoot.innerHTML = `<div class="panel ev-panel lx-card lx-card-done${card.ledger ? ' ledger-done' : ''}">
-        <div class="lx-stamp">已录</div>
-        <div class="ev-kicker lx-kicker">${kicker}</div>
-        <div class="ev-title">${card.title}</div>
-        <div class="ev-body lx-card-body">${shot}${bodyHtml}</div>
-        <div class="lx-opts"><div class="lx-opt on${o.fate ? ' fate-opt' : ''}">
+      panelRoot.innerHTML = `<div class="panel ev-panel lx-card lx-card-done r30-result${card.ledger ? ' ledger-done' : ''}">
+        <div class="lx-stamp rv-stamp">已录</div>
+        <div class="ev-kicker lx-kicker rv-kicker">${kicker}</div>
+        <div class="ev-title rv-title">${card.title}</div>
+        <div class="ev-body lx-card-body rv-body">${shot}${bodyHtml}</div>
+        <div class="lx-opts rv-choice"><div class="lx-opt on${o.fate ? ' fate-opt' : ''}">
           ${opts.length > 1 ? `<i class="ev-num lx-k">${pickIdx + 1}</i>` : ''}
           <span class="lx-opt-t">${o.t || '继续'}</span>
           ${chips[pickIdx] && chips[pickIdx].length ? `<i class="ev-chip">${chips[pickIdx].map(chipHtml).join(' · ')}</i>` : ''}
         </div></div>
-        ${checkCardHtml(chk)}
-        <div class="lx-result"><b>已录 · ${life.numCn(lNow.year)}岁</b>　${res}</div>
-        ${card.ledger ? '<div class="ledger-close">红线在这里打了一个结。这一笔，从此写回命簿。</div>' : ''}
+        <div class="rv-checks">${checkCardHtml(chk)}</div>
+        <div class="lx-result rv-result"><b>已录 · ${life.numCn(lNow.year)}岁</b>　${res}</div>
+        ${card.ledger ? '<div class="ledger-close rv-result">红线在这里打了一个结。这一笔，从此写回命簿。</div>' : ''}
         ${diffLine}
-        <button class="btn gold lx-next" id="ev-next">继续</button>
-        <div class="ev-years ev-keyhint" style="opacity:.35">按 回车 / 空格 也行</div>
+        <button class="btn gold lx-next rv-next" id="ev-next">继续</button>
+        <div class="ev-years ev-keyhint rv-next" style="opacity:.35">按 回车 / 空格 也行</div>
       </div>`;
+      animateResultNums(panelRoot);
       markScrollable(panelRoot.querySelector('.ev-body'));
       let moved = false;
       let onKey = null;
@@ -9155,7 +9203,8 @@ function showEventCard(card, done, onCancel) {
       const n = digitIndexOf(e);
       if (n >= 0 && n < btns.length) {
         e.preventDefault();
-        btns[n].click();
+        btns[n].classList.add('key-pick');
+        setTimeout(() => { if (btns[n].isConnected) btns[n].click(); }, 110);
         return;
       }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -9733,7 +9782,7 @@ function showDeath() {
     : `第 ${l.year} 年。腊月。你死在山上，没有渡劫。`);
   const r = life.rankOf(state);
   const cheer = life.EPITAPH_POOL[Math.floor(Math.random() * life.EPITAPH_POOL.length)];
-  panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final">
+  panelRoot.innerHTML = `<div class="panel ev-panel lx-sheet lx-final r30-final">
     ${endingBanner(deathCgFam)}
     <div class="lx-sheet-head">
       <div>
@@ -9742,6 +9791,7 @@ function showDeath() {
       </div>
       <div class="lx-seal">${seal}</div>
     </div>
+    <div class="lx-life-summary">这一世：${l.year} 年 · ${l.evCount || 0} 张卡 · ${(l.ledger || []).length} 笔账</div>
     <div class="ev-body lx-card-body">${body}</div>
     ${
       heir || ending
@@ -10029,7 +10079,10 @@ function _openFirstRun() {
   toastEl.classList.remove('show');
   syncHourGuide();
   layer.hidden = false;
-  requestAnimationFrame(() => layer.classList.add('on'));
+  // R-30：加载页若还盖着，先收掉；同步挂 .on，避免刚显示时点击落空（首局身份层优先于到站页）。
+  document.getElementById('lx-boot')?.classList.add('done');
+  void layer.offsetWidth;
+  layer.classList.add('on');
   firstRunPicked = '';
   layer.querySelectorAll('[data-fr-gender]').forEach((b) => {
     b.classList.remove('on');
@@ -13075,7 +13128,7 @@ function panelBreakthrough() {
         <span>${BREAK_VIEW.line}</span>
       </div>`
     : '';
-  const head = `<div class="panel-title">破境 · ${now.name} → ${next.name}</div>
+  const head = `<div class="panel-title r30-break-title">破境 · ${now.name} → ${next.name}</div>
     ${hourTipHtml('break')}
     <div class="panel-text">修为顶到了这一境的边。先选怎么破，闭关 ${next.cost} 年，外面照样在走。</div>
     <div class="panel-text bt-way" style="opacity:.55;font-size:12px">${wayBreak}</div>
@@ -13118,7 +13171,9 @@ function panelBreakthrough() {
       <span class="bt-opt-line">耗 ${o.costYears} 年 · ${o.effectText}</span>
       <span class="bt-opt-cost">${o.failText}</span>
     </button>`).join('');
+  const bestRate = Math.round(Math.max(...options.map((o) => Number(o.success) || 0)) * 100);
   return `${head}
+    <div class="bt-ratebar" aria-label="最高成算 ${bestRate}%"><i style="--p:${bestRate}%"></i><span>最高成算 <b>${bestRate}%</b></span></div>
     <div class="bt-opts">${cards}</div>
     <div class="panel-text bt-foot" style="opacity:.42;font-size:12px">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>
     <button class="btn ghost" data-close>收起（Esc）</button>`;

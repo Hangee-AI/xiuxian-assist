@@ -4702,6 +4702,201 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
       })();
     </script>
+  <style id="r30-card-style">
+/* ===== R-30 W-01/W-02：事件卡 / 结果页 / 关键瞬间（只改呈现，不动数据与结算） ===== */
+:root { --sc-paper: rgba(255, 245, 220, 0.035); }
+.lx-card.panel {
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--sc-paper) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 64%, rgba(255, 245, 220, 0.026) 0 1px, transparent 1.6px),
+    radial-gradient(120% 70% at 50% -10%, rgba(232, 201, 138, 0.12), transparent 60%),
+    linear-gradient(168deg, rgba(24, 20, 15, 0.97), rgba(10, 8, 6, 0.98));
+  background-size: 13px 13px, 19px 19px, auto, auto;
+}
+.lx-card .ev-title { font-size: 23px; line-height: 1.32; }
+.lx-card .ev-body { font-size: 15.5px; line-height: 1.9; }
+.lx-card .lx-opt.btn {
+  position: relative;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+.lx-card .lx-opt.btn::after {
+  content: '选它 →';
+  margin-left: auto;
+  padding-left: 10px;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: rgba(242, 223, 178, .88);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.lx-card .lx-opt.btn:hover,
+.lx-card .lx-opt.btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(232, 201, 138, .82);
+  background: rgba(232, 201, 138, .13);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .34), inset 0 0 0 1px rgba(232, 201, 138, .18);
+}
+.lx-card .lx-opt.btn:hover::after,
+.lx-card .lx-opt.btn:focus-visible::after,
+.lx-card .lx-opt.btn.key-pick::after { opacity: 1; transform: none; }
+.lx-card .lx-opt.btn:active,
+.lx-card .lx-opt.btn.key-pick {
+  transform: translateY(1px);
+  border-color: #f2dfb2;
+  background: rgba(232, 201, 138, .2);
+}
+.lx-card .lx-opt.btn:focus-visible { outline: 2px solid #f2dfb2; outline-offset: 2px; }
+.ev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid rgba(232, 201, 138, .2);
+  border-radius: 999px;
+  background: rgba(232, 201, 138, .07);
+  font-style: normal;
+  line-height: 1.65;
+}
+.lx-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.lx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border: 1px solid rgba(232, 201, 138, .24);
+  border-radius: 999px;
+  background: rgba(232, 201, 138, .08);
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.lx-chip.g { border-color: rgba(143, 208, 168, .46); background: rgba(143, 208, 168, .13); }
+.lx-chip.r { border-color: rgba(217, 141, 141, .46); background: rgba(217, 141, 141, .13); }
+.lx-chip.y { border-color: rgba(232, 201, 138, .5); background: rgba(232, 201, 138, .14); }
+.lx-chip.big { font-size: 13.5px; font-weight: 600; }
+
+/* W-01 结果页分拍揭示：标题 200ms → 正文 240ms → chips 每 60ms → 按钮 */
+.r30-result > * { animation: r30Rise .22s cubic-bezier(.2, .7, .2, 1) both; }
+.r30-result .rv-stamp { animation-delay: .02s; }
+.r30-result .rv-kicker { animation-delay: .04s; }
+.r30-result .rv-title { animation-delay: .06s; animation-duration: .2s; }
+.r30-result .rv-body { animation-delay: .24s; }
+.r30-result .rv-choice { animation-delay: .3s; }
+.r30-result .rv-checks, .r30-result .rv-result { animation-delay: .36s; }
+.r30-result .rv-chips { animation: none; }
+.r30-result .rv-chips .lx-chip {
+  animation: r30Chip .22s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(.42s + var(--i, 0) * 60ms);
+}
+.r30-result .rv-next { animation-name: r30Fade; animation-delay: .42s; animation-duration: .18s; }
+@keyframes r30Fade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes r30Rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes r30Chip { from { opacity: 0; transform: translateY(5px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* W-02 首卡 */
+.lx-card.first-card { animation: r30FirstCard .22s cubic-bezier(.2, .7, .2, 1) both; }
+.lx-card.first-card .ev-kicker { color: #f0d79a; letter-spacing: .22em; }
+@keyframes r30FirstCard { from { opacity: .72; transform: translateY(14px) rotate(-.55deg); } to { opacity: 1; transform: none; } }
+
+/* W-02 首次叫住 */
+#mind-call.mind-first { animation: r30Mind .22s cubic-bezier(.2, .7, .2, 1) both; box-shadow: -3px 0 0 rgba(232, 201, 138, .85), 0 0 22px rgba(232, 201, 138, .22); }
+#mind-call .btn { transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
+#mind-call .btn:hover, #mind-call .btn:focus-visible { transform: translateY(-2px); border-color: rgba(232, 201, 138, .82); box-shadow: 0 5px 14px rgba(0, 0, 0, .32); }
+@keyframes r30Mind { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* W-02 第一笔账：HUD 因果 badge 弹一下 */
+#btn-ledger.hud-pulse { animation: r30Pulse .7s ease; }
+@keyframes r30Pulse {
+  0% { transform: scale(1); box-shadow: none; }
+  28% { transform: scale(1.16); box-shadow: 0 0 0 5px rgba(232, 201, 138, .22); border-color: rgba(232, 201, 138, .8); }
+  62% { transform: scale(.98); }
+  100% { transform: scale(1); box-shadow: none; }
+}
+
+/* W-02 破境：标题入场 + 成算条 0→目标 400ms */
+.r30-break-title { animation: r30Rise .24s ease both; }
+.bt-ratebar {
+  position: relative;
+  height: 22px;
+  margin: 10px 0 12px;
+  border: 1px solid rgba(232, 201, 138, .22);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .26);
+  overflow: hidden;
+}
+.bt-ratebar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, rgba(143, 208, 168, .32), rgba(232, 201, 138, .5));
+  animation: r30Rate .4s cubic-bezier(.2, .7, .2, 1) both;
+}
+.bt-ratebar span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: #f2dfb2;
+}
+.bt-ratebar b { font-weight: 600; }
+@keyframes r30Rate { from { width: 0; } to { width: var(--p, 0%); } }
+#break-cine.on .bc-rank { animation: r30Rise .26s ease both; }
+#break-cine.on .bc-gain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid rgba(232, 201, 138, .3);
+  border-radius: 999px;
+  background: rgba(232, 201, 138, .08);
+  animation: r30Chip .22s ease both;
+  animation-delay: calc(.35s + var(--gi, 0) * 60ms);
+}
+#break-cine.fail.on .bc-gain { border-color: rgba(217, 141, 141, .42); background: rgba(217, 141, 141, .1); }
+
+/* W-02 大限 / 结局页 */
+.r30-final .lx-sheet-head { padding-bottom: 10px; border-bottom: 1px solid rgba(232, 201, 138, .16); }
+.lx-life-summary {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(232, 201, 138, .55);
+  background: rgba(232, 201, 138, .06);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  letter-spacing: .05em;
+  color: #f2dfb2;
+}
+.r30-final .end-sec { animation: r30Rise .24s ease both; animation-delay: var(--d, 0s); }
+.r30-final #reborn { position: sticky; bottom: 8px; z-index: 3; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+
+@media (max-width: 640px) {
+  .lx-card .ev-title, .lx-card.sig .ev-title { font-size: 22px; }
+  .lx-card .ev-body, .lx-card-body { font-size: 16px; line-height: 1.86; }
+  .lx-card .lx-opt.btn { min-height: 48px; padding: 12px; }
+  .lx-card .lx-opt.btn::after { content: '→'; font-size: 14px; }
+  .lx-chips { gap: 5px; }
+  .lx-chip { font-size: 12px; white-space: normal; }
+  .r30-result .lx-result { overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r30-result > *, .r30-result .rv-chips .lx-chip, .lx-card.first-card, #mind-call.mind-first,
+  #btn-ledger.hud-pulse, .r30-break-title, .bt-ratebar i, #break-cine.on .bc-gain, #break-cine.on .bc-rank,
+  .r30-final .end-sec {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
   </head>
   <body>
     <!-- W7-B5：到站加载页（真实进度由 src/scenes.js 的 createLoader 驱动，不假读条） -->
