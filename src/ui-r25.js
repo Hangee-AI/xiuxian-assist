@@ -15,7 +15,8 @@
   var state = {
     dir: qs.get('dir') === 'B' ? 'B' : 'A',
     screen: ['title', 'event', 'map', 'notes'].indexOf(qs.get('screen')) >= 0 ? qs.get('screen') : 'title',
-    routes: qs.get('routes') === 'main' ? 'main' : 'b6',
+    // R-26 A-07：默认走 main（shijing/yujian 已发布）；b6（backhill）线上未发布，只在评审时显式 ?routes=b6 切过去
+    routes: qs.get('routes') === 'b6' ? 'b6' : 'main',
     embed: qs.get('embed') === '1',
     choice: null,
     place: null,

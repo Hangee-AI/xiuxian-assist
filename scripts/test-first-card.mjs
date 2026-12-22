@@ -28,8 +28,9 @@ const argValue = (flag, def = '') => {
 const DIST = path.resolve(argValue('--dist', '') || path.join(root, 'dist'));
 const SHOTS = argValue('--shots', '');
 const JSON_OUT = argValue('--json', '');
-const BROWSER = argValue('--browser') || process.env.LX_BROWSER || process.env.CHROME_PATH
-  || '/opt/google/chrome/chrome';
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
+const BROWSER = resolveBrowser(argValue('--browser') || '');
+if (!BROWSER) { console.error(BROWSER_HINT); process.exit(1); }
 const VIEWPORTS = [
   { id: '1440x900', width: 1440, height: 900 },
   { id: '390x844', width: 390, height: 844 },

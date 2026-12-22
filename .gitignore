@@ -71,3 +71,14 @@ debug/
 concepts/
 .writing/
 docs/.writing/
+
+# 根目录单页构建产物（npm run build:all 从 src/ 重新生成，不进版本库；R-26 F-03）
+/abyss.js
+/backhill.js
+/petal2d.js
+/shijing.js
+/yujian.js
+/walk.js
+/secret-realm.bundle.js
+/dist-share/
+/.tmpbuild/

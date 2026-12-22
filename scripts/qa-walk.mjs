@@ -16,13 +16,16 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const argValue = (flag, def = '') => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : def; };
 const DIST = path.resolve(argValue('--dist', '') || path.join(root, 'dist'));
 const OUT = path.resolve(argValue('--out', '') || path.join(root, 'docs/review/rc4-qa'));
-const BROWSER = argValue('--browser') || process.env.LX_BROWSER || '/usr/local/bin/chromium';
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
+const BROWSER = resolveBrowser(argValue('--browser') || '');
+if (!BROWSER) { console.error(BROWSER_HINT); process.exit(1); }
 const VP_IDS = (argValue('--vp', '1440,390')).split(',').map((s) => s.trim()).filter(Boolean);
 const YEARMS = Number(argValue('--yearms', '900')) || 900;
 const MAXITER = Number(argValue('--maxiter', '600')) || 600;
@@ -65,6 +68,20 @@ const server = LIVE ? null : http.createServer((req, res) => {
 const PORT = server ? await new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port))) : 0;
 const BASE = LIVE || `http://127.0.0.1:${PORT}`;
 if (LIVE) console.log(`线上复验：${LIVE}（不起本地静态服务）`);
+const sha1File = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex'); } catch { return ''; } };
+const BUILD = (() => {
+  try {
+    if (LIVE) return { live: LIVE };
+    const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+    const mj = html.match(/assets\/index-[A-Za-z0-9_-]+\.js/);
+    const mc = html.match(/assets\/index-[A-Za-z0-9_-]+\.css/);
+    let av = {};
+    try { av = JSON.parse(fs.readFileSync(path.join(DIST, 'app-version.json'), 'utf8')); } catch { /* */ }
+    const sj = path.join(DIST, 'scenes.js');
+    return { indexJs: mj ? mj[0] : '', indexCss: mc ? mc[0] : '', webVersion: av.webVersion || '', scenesSha1: sha1File(sj), scenesBytes: fs.existsSync(sj) ? fs.statSync(sj).size : 0 };
+  } catch { return {}; }
+})();
+console.log('构建：' + JSON.stringify(BUILD));
 
 const CDP_PORT = 9300 + Math.floor(Math.random() * 300);
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lx-qa-walk-'));
@@ -306,6 +323,8 @@ try {
     }
     const yr = q('#year-result');
     if (yr && yr.classList.contains('show')) return Object.assign(base, { kind: 'click', sel: '#year-result', why: 'year-result' });
+    const rtd = q('#rotate-hint-dismiss');
+    if (rtd && vis(rtd)) return Object.assign(base, { kind: 'click', sel: '#rotate-hint-dismiss', why: 'rotate-hint' });
     const hg = q('#hour-guide');
     if (hg && !hg.hidden && vis(hg)) {
       for (const s of ['#hg-x', '#hg-ok', '#hg-cta']) { const b = q(s); if (b && vis(b)) return Object.assign(base, { kind: 'click', sel: s, why: 'hour-guide' }); }
@@ -326,17 +345,25 @@ try {
      返回 'idle' | 'death' | 'unknown-panel' | 'timeout'。 */
   const settle = async (maxMs = 15000) => {
     const t0 = Date.now();
-    let idle = 0;
+    let idleSince = 0;
     let guideLast = '';
     let guideLoops = 0;
+    let lastCk = '';
+    let sameCk = 0;
+    // 空闲要连续保持 IDLE_MS 才收工：年底余事/年牌/余事卡之间隔了几百毫秒才弹下一层，不能一看空就走
+    const IDLE_MS = 800;
     while (Date.now() - t0 < maxMs) {
       let a;
       try { a = await evalJs(PROBE); } catch { await sleep(150); continue; }
       if (!a) { await sleep(150); continue; }
-      if (a.kind === 'idle') { if (++idle >= 3) return 'idle'; await sleep(150); continue; }
-      idle = 0;
-      if (a.kind === 'death') return 'death';
-      if (a.kind === 'unknown-panel') return 'unknown-panel';
+      if (a.kind === 'idle') {
+        if (!idleSince) idleSince = Date.now();
+        if (Date.now() - idleSince >= IDLE_MS) { return 'idle'; }
+        await sleep(120); continue;
+      }
+      idleSince = 0;
+      if (a.kind === 'death') { console.log(`    [settle] exit=death (${Date.now() - t0}ms)`); return 'death'; }
+      if (a.kind === 'unknown-panel') { console.log(`    [settle] exit=unknown-panel title=${a.title || ''}`); return 'unknown-panel'; }
       if (a.kind === 'busy') { await sleep(180); continue; }
       if (a.kind === 'click-body') {
         await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: vp.width / 2, y: vp.height / 2, button: 'left', clickCount: 1 });
@@ -366,12 +393,17 @@ try {
             continue;
           }
         }
+        // A-02 稳定化：同一种点击连点 5 次还弹回来（例如 #hour-guide 引导条关了又起），继续点只是空转 → 记 stuck 退出
+        const ck = `${a.why || a.kind}|${a.sel}`;
+        if (ck === lastCk) sameCk += 1; else { lastCk = ck; sameCk = 1; }
+        if (sameCk >= 5) { console.log(`    [settle] exit=stuck (${Date.now() - t0}ms) 连点 ${sameCk} 次仍是 ${ck}`); return 'stuck'; }
         console.log(`    [settle] ${a.why || a.kind} → ${a.sel}${a.text ? ` (${a.text})` : ''}`);
         await clickEl(a.sel);
         await sleep(120); continue;
       }
       await sleep(150);
     }
+    console.log(`    [settle] exit=timeout (${Date.now() - t0}ms)`);
     return 'timeout';
   };
 
@@ -619,7 +651,7 @@ try {
     const entryByButton = async (id, sel, re, { viaMore = false } = {}) => {
       begin(`F-${id}`, `入口 ${id}`);
       const pre = await settle(12000); // 先清掉随时可能冒出来的奇遇卡/年牌/引导
-      if (pre !== 'idle') note('settle=' + pre);
+      if (pre !== 'idle') { note('settle=' + pre); console.log(`    [entry ${id}] settle=${pre}`); }
       if (viaMore) {
         await clickEl('#btn-more');
         await sleep(250);
@@ -940,8 +972,8 @@ try {
     if (rebornAt) { await sleep(1000); if (step) end(); }
 
     return {
-      viewport: vp.id, at: new Date().toISOString(),
-      checks, results, ageStats, endState, ageMs,
+      viewport: vp.id, width: vp.width, height: vp.height, at: new Date().toISOString(),
+      checks: [...checks], results: [...results], ageStats, endState, ageMs,
     };
   }
 
@@ -953,7 +985,7 @@ try {
   }
   const summary = {
     at: new Date().toISOString(),
-    base: BASE, yearms: YEARMS,
+    base: BASE, live: LIVE || null, yearms: YEARMS, build: BUILD,
     pass: all.reduce((n, r) => n + r.checks.filter((c) => c.ok).length, 0),
     fail: all.reduce((n, r) => n + r.checks.filter((c) => !c.ok).length, 0),
     failed: all.flatMap((r) => r.checks.filter((c) => !c.ok).map((c) => `${r.viewport} · ${c.name}${c.detail ? ' · ' + c.detail : ''}`)),
@@ -965,7 +997,7 @@ try {
   for (const f of summary.failed) console.log('FAIL ' + f);
   console.log('写入 ' + jsonFile);
   cleanup();
-  process.exit(summary.fail ? 1 : 0);
+  process.exit(Math.min(summary.fail, 250));
 } catch (err) {
   console.error('qa-walk 异常：', err?.stack || err);
   cleanup();

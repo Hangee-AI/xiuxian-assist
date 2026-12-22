@@ -1,0 +1,141 @@
+
+===== [first-card] node scripts/test-first-card.mjs
+PASS 1440x900 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 1440x900 开局每屏 ≤80 字 · identity=32字 · fate=63字(首卡后)
+PASS 1440x900 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=63字 展开后+345字
+PASS 1440x900 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 1440x900 无 JS pageError · 0
+[1440x900] first-card playerSec = 19.5s
+[1440x900] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+PASS 390x844 首卡 ≤30s · 19.5s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 390x844 开局每屏 ≤80 字 · identity=32字 · fate=61字(首卡后)
+PASS 390x844 命格浮层在首卡之后且「细看」可展开 · fateAfterCard=true fate=61字 展开后+336字
+PASS 390x844 第一张事件卡是出身卡 o_pick · card=o_pick title=你从哪儿来
+PASS 390x844 无 JS pageError · 0
+[390x844] first-card playerSec = 19.5s
+[390x844] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→首局身份层"},{"t":12.5,"sec":6.3,"kind":"identity_read","label":"首局身份层阅读","chars":32},{"t":18.5,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":19.5,"sec":1,"kind":"transition","label":"落第一笔→第一张卡"}]
+================ 汇总 ================
+PASS 10 · FAIL 0
+
+===== [title-page] node scripts/test-title-page.mjs
+PASS 1440 首屏可见 ≤1.5s · FCP 652ms
+PASS 1440 标题「灵墟」可见
+PASS 1440 三帧挂载（gate/yun/back） · gate,yun,back
+PASS 1440 三帧图片均加载
+PASS 1440 首帧为山门且章节指示同步 · 壹 · 山门
+PASS 1440 菜单=继续命途/新开一世 + 八项副菜单 · 继续命途/新开一世 | 云游/后山秘境/命簿/分享卡/存档/设置/说明/制作名单
+PASS 1440 无横向滚动 · 1440/1440
+PASS 1440 标题/副标/帧慢推有动画 · titleBreathH2/titleSubBreath/titleFramePush
+PASS 三帧自动交叉淡入（7.2s 轮换） · gate → yun
+PASS 同一时刻仅一帧 on/active · [{"id":"gate","on":false,"active":false},{"id":"yun","on":true,"active":true},{"id":"back","on":false,"active":false}]
+PASS 第三帧后山可切换且指示同步 · back/叁 · 后山
+PASS hover 菜单触发音效（hoverPlays +1） · 0 → 1
+PASS 命簿面板可开且含「存档 · 三档」入口 · 命簿 → 存档 · 三档 → closed=true
+PASS 设置面板可开 · 设置
+PASS 说明面板可开 · 说明
+PASS 制作名单面板可开 · 制作名单
+PASS 1440 无 JS 异常
+PASS 1440 无资源 404（除已知缺视频）
+PASS 390 首屏可见 ≤1.5s · FCP 248ms
+PASS 390 三帧挂载 · gate,yun,back
+PASS 390 无横向滚动 · 390/390
+PASS 390 触控目标 ≥44px（副菜单 / 主按钮） · sec>44 main>58
+PASS 390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底） · rgb(247, 239, 225) · linear-gradient(90deg, rgba(232, 201, 138, 0.16), rgba(8, 20, 26
+PASS 390 无 JS 异常
+PASS prefers-reduced-motion：不轮换 / 无慢推 / 无呼吸 · {"active":"gate","cyclable":false,"titleAnim":"none","frameAnim":"none","activeLater":"gate"}
+PASS ?from=yujian 兼容：页面正常且记录来源 · data-from=yujian
+PASS ?intro=1 旧链接可打开标题页
+PASS #auto 旧链接仍自动进入 panorama.html · /panorama.html
+PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:43729/yujian.html?from=index
+PASS menu-shijing 入口路由正确（shijing?from=index） · http://127.0.0.1:43729/shijing.html?from=index
+PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:43729/panorama.html?first=1
+
+================ 汇总 ================
+PASS 31 · FAIL 0
+W7-A3 标题页 2.0 验收通过。
+
+===== [fate-flip] node scripts/test-fate-flip.mjs
+PASS 1440x900 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 1440x900 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 1440x900 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 1440x900 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 1440x900 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 1440x900 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 1440x900 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 1440x900 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 1440x900 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1780（上限 10000ms）
+PASS 1440x900 落定后首屏可見文字 ≤80 字 · 78字
+PASS 1440x900 点选另一张牌：朱砂印与解释随之切换 · on=jianghu explain=山门是后来才进的，在那之前你已经走过很多野路。
+FAIL 1440x900 10 秒内完成一次选择并落定 · chooseMs=10098ms（含截图/校验；上限 10000ms）fateCard=jianghu
+PASS 1440x900 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 390x844 首卡仍是 o_pick 且命格翻牌在首卡之后 · card=o_pick fateBeforeCard=false
+PASS 390x844 翻牌三张为 命/运/劫 · roles=命/运/劫 cards=3
+PASS 390x844 翻面有 3D 旋转终态 · transform=matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1
+PASS 390x844 发牌后进入翻牌演出（非纯淡入） · flip=playing→settled class=true
+PASS 390x844 翻牌期间输入锁生效且拍住误点 · busy=true inert=true/true click=fuyuan→fuyuan
+PASS 390x844 落定后解锁且朱砂印可见 · busy=false sealOpacity=1
+PASS 390x844 一句白话解释来自选中命格 · on=fuyuan explain=你从小运气不坏。山里人也这么说。
+PASS 390x844 题眼「这一世，你打算怎么活」在屏 · 这一世，你打算怎么活
+PASS 390x844 输入锁按卡面限值（≤10s）且实测有重量 · lockMs=1781（上限 10000ms）
+PASS 390x844 落定后首屏可見文字 ≤80 字 · 79字
+PASS 390x844 点选另一张牌：朱砂印与解释随之切换 · on=zaohui explain=别人还在认字，你已经会替先生改错。
+PASS 390x844 10 秒内完成一次选择并落定 · chooseMs=8087ms（含截图/校验；上限 10000ms）fateCard=zaohui
+PASS 390x844 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 1440x900 reduced 减少动效：跳过翻牌动画且不锁输入 · motion=reduce flip=reduced lockMs=0 busy=false inert=false/false
+PASS 1440x900 reduced 立即落定：解释到手、无运行中动画、立即可点确认 · running>10ms=0 animNames=none explain=你从小运气不坏。山里人也这么说。 chosen=tiansha
+PASS 1440x900 reduced 无 JS pageError · 0
+PASS 1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看三张并定下 · gate=true skip=true reviewCards=3 picked=fuyuan
+PASS 1440x900 跳过回看无 JS pageError · 0
+================ 汇总 ================
+PASS 30 · FAIL 1
+
+===== [sw-nav] node scripts/test-sw-nav.mjs
+PASS 首访标题页加载 + SW ready + controller · title=true ready=true controller=true
+PASS 首访等 SW ready 3 秒后点「启航」经山门全景进入场景页 · click=clicked pano=true href=http://127.0.0.1:36723/scenes.html?first=1 sceneReady=true firstRunOn=true failedDocs=0
+PASS 刷新标题页后点「启航」经山门全景进入场景页 · title=true controller=true click=clicked+confirm pano=true href=http://127.0.0.1:36723/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 核心页缓存存在且非 redirected 响应 · cache=lingxu-shell-v6 entries=59 scenes={"status":200,"redirected":false} index={"status":200,"redirected":false}
+PASS 离线直进标题页 · href=http://127.0.0.1:36723/ title=灵墟 · 仙途 failedDocs=0
+PASS 离线直进核心页 /scenes.html?first=1 · href=http://127.0.0.1:36723/scenes.html?first=1 sceneReady=true failedDocs=0
+PASS 离线直进核心页无后缀 /scenes?first=1 · href=http://127.0.0.1:36723/scenes?first=1 sceneReady=true failedDocs=0
+PASS 离线直进后山秘境 /shijing.html?from=index · href=http://127.0.0.1:36723/shijing.html?from=index#back title=灵墟 · 后山秘境 failedDocs=0
+PASS 离线直进云游御剑 /yujian.html?from=index · href=http://127.0.0.1:36723/yujian.html?from=index title=灵墟 · 云游 failedDocs=0
+PASS 离线直进剑狱 /dungeon.html?from=index · href=http://127.0.0.1:36723/dungeon.html?from=index title=秘境 · 剑狱 failedDocs=0
+
+SW 导航回归：10 PASS / 0 FAIL（308 重定向 22 次 · 视口 1440x900）
+
+===== [w7-b5] node scripts/test-w7-b5.mjs
+PASS 标题页加载完成
+PASS 标题→云游 到站过场出现且带目的地主视觉/题字 · state={"active":true,"key":"yujian","startedAt":720.5,"duration":760,"lite":false,"skipped":false,"done":false} dom={"lite":false,"hasImg":true,"title":"御剑穿云"}
+PASS 到站过场时长在卡面上限内（0.6–1.2s） · duration=760
+PASS 到站过场后进入云游页 · elapsed=2599ms
+PASS 云游加载页有主视觉 + 真实进度 UI · {"lite":false,"hasImg":true,"pct":"25%","phase":"铺开山门地形"}
+PASS 云游加载页真实进度到 100% 且所有任务完成 · pct=100 tasks=12 done=12
+PASS 云游进度单调不倒退 · samples=7
+PASS 云游任务包含真实构建阶段（非假读条） · module,keyart,renderer,world:terrain,world:env,world:gate,world:sword,world:backhill,world:grass,world:batch,world:points,first-frame
+PASS 云游首帧耗时已记录（≤2500ms 目标，无 GPU 环境仅记录） · loadMs=9065
+PASS 云游页无 JS 异常
+PASS 后山加载页有主视觉 + 真实进度 UI · {"hasImg":true,"pct":"0%","phase":"读取后山山志"}
+PASS 后山加载页真实进度到 100%（含角色旧影/构建阶段，GLB 清单存在时也含 pkg） · pct=100 tasks=manifest,keyart,pkg:Ancient_Temple_Jungle_Roots-b8621abc,pkg:Ancient_Temple_Lintel-8d54fd6b,pkg:Ancient_Temple_Stairs-3b79f3b7,pkg:Ancient_Temple_Wall-b7085ced,pkg:Ancient_Temple_Wall-dd4bde93,pkg:Autumn_Leaves__free_-ffd37eae,pkg:Cliff_Rock_Boulder_Field-31a6384e,pkg:Dead_Tree-32d7481a,pkg:Dead_Tree_Stump-e74682c8,pkg:Forest_Floor-95f47239,pkg:Granite_Cliff-9253e224,pkg:Granite_Rock_Face-6896fe23,pkg:Grass-2f4c8d27,pkg:Grass-5de49921,pkg:Grass_Clumps-e6d0a66a,pkg:Huge_Nordic_Coastal_Cliff-b8f36286,pkg:Massive_Nordic_Coastal_Cliff-fea6c4dd,pkg:Medieval_Sword-c4ebfb22,pkg:Medieval_Torch-bc56af8f,pkg:Nordic_Forest_Ledge_Moss_Small_02-aa3c1bba,pkg:Old_Gravestone-656f0685,pkg:Realistic_Beech_Tree_3D_Vegetation-b9989d64,pkg:Sandstone_Rocky_Ground-0315400f,pkg:Stone_Pillar-15ef9b82,pkg:Tundra_Rocky_Ground-642477e8,pkg:Wild_Grass-50d9a417,hero,heroGear,tower,actor:shade,actor:bone,actor:boss,actor:spider,actor:herov1,actor:heroPrev,actor:heroChar1,build:ground,build:props,build:atmosphere,first-frame done=42
+PASS 后山进度单调不倒退 · samples=19
+PASS 后山页无 JS 异常
+PASS 主游戏首屏加载页真实进度到 100% · pct=100 tasks=module,keyart,font,scene-art,ui
+PASS 首屏加载页收束后主游戏可操作
+PASS 场景切换出现墨迹到站过场（目的地场景图 + 地名题字） · {"title":"藏经阁","lite":false,"hasImg":true}
+PASS 场景过场收束且不超过 1.2s 卡面上限 · real=762ms state={"active":false,"lite":false,"reduced":false,"duration":760,"name":"藏经阁","startedAt":33080.799999999814,"swapped":true,"skipped":false,"done":true,"endedAt":33843}
+PASS 场景过场后已落到目标场景
+PASS 场景过场可按 Esc 立即跳过 · skipMs=46
+PASS 主游戏无 JS 异常
+PASS 真实进度：未 complete 时 480ms 内不前进，complete 后才推进 · {"p1":50,"p2":50,"p3":100,"real":true,"finished":false}
+PASS 轻量版云游：不下载主视觉、真实进度到 100% · state={"lite":true,"pct":100} dom={"lite":true,"hasImg":false}
+PASS 轻量版到站过场：0.32s、无主视觉下载 · state={"active":true,"key":"backhill","startedAt":479.39999999990687,"duration":320,"lite":true,"skipped":false,"done":false} dom={"lite":true,"hasImg":false}
+PASS 减少动效：不演过场（0ms、无 overlay） · {"tr":{"active":false,"key":"title","startedAt":369.29999999981374,"duration":0,"lite":true,"skipped":false,"done":true},"overlay":false}
+
+SUMMARY viewport=1440x900 pass=25 fail=0
+
+===== regress-browser 汇总 =====
+PASS first-card (0, 14.4s)
+PASS title-page (0, 22.3s)
+FAIL fate-flip (1, 33.8s)
+PASS sw-nav (0, 39.1s)
+PASS w7-b5 (0, 112.2s)
+合计 4/5 PASS，失败 1

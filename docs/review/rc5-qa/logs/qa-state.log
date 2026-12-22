@@ -1,0 +1,80 @@
+== S1 富档注入：首屏/舆图加载 ==
+PASS S1 scenes.html?scene=map 就绪
+PASS S1 富档首屏 无 console/uncaught/HTTP≥400/网络失败
+PASS S1 读回进度：年/人物/因果账/心事/回响/见闻 完整 · {"year":26,"span":80,"name":"沈青","gender":"男","wu":32,"karma":4,"lingshi":120,"chronicle":6,"choices":1,"ledger":["lg_a05_1","lg_a05_2"],"ledgerDone":0,"mind":["newbie_start","newbie_start"],"echoNext
+PASS S1 首屏出现年份且无 TypeError 文案 · 练气 寿元 54 渡劫四事 0/4 赶在期限内：先立住脚 还差 去宗门广场测一次灵根 · 今年到期 去 行动卡 三张 静修 道行 游历 机缘 访友 人物 营生 灵石 探秘境 秘境 休养 气血 破境 冲关 山门 · 出宗门（你在这里） 宗门广
+== S2 切页：人物/因果/心事/袋子/破境 + 跨页往返 ==
+PASS S2 切换面板 bio 打开且无错 · 人物 这一世现在的样子，和身上带着的东西 人物 储物袋 本事 沈青 练气 · 道行 120 / 80 · 战力 80（试炼 +4） 储物袋 → 气血 100/1
+PASS S2 人物页与人物栏列出 cast 人物 · 练气 寿元 54 渡劫四事 0/4 赶在期限内：先立住脚 还差 去宗门广场测一次灵根 · 今年到期 去 行动卡 三张 静修 道行 游历 机缘 访友 人物 营生 灵石 探秘境 秘境 休养 气血 破境 冲
+PASS S2 面板 bio 往返 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 切换面板 ledger 打开且无错 · 因果 欠、恩、仇、约——到了日子，人和事自己会来 新手指引 · 因果账 × 账上每条都写着哪年到期：点「了结」拿问心，点「缓几年」往后推，点「推掉」业 +1、问
+PASS S2 因果账列出两笔账 · 因果 欠、恩、仇、约——到了日子，人和事自己会来 新手指引 · 因果账 × 账上每条都写着哪年到期：点「了结」拿问心，点「缓几年」往后推，点「推掉」业 +1、问心 −2%。到期后还有 12 年宽限。 
+PASS S2 面板 ledger 往返 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 切换面板 mind 打开且无错 · 心事 答应过的人，和答应过自己的事 未了之事：先立住脚（今年到期）、先立住脚（还剩 2 年） 这一世了结 0 件，未了 0 件。心上还挂着 2 件。 自己 · 
+PASS S2 心事面板列出心事 · 心事 答应过的人，和答应过自己的事 未了之事：先立住脚（今年到期）、先立住脚（还剩 2 年） 这一世了结 0 件，未了 0 件。心上还挂着 2 件。 自己 · 答应过自己的事 先立住脚 今年到期 「签
+PASS S2 面板 mind 往返 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 切换面板 bag 打开且无错 · 储物袋 · 灵石 120 枚 人物 储物袋 本事 药 ×3 晒干的草药。炼丹要两株。 兽血 空 兽皮 空 兽骨 空 信物 空 玉 空 药王瘴核 空 雷祠雷核 空
+PASS S2 面板 bag 往返 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 切换面板 break 打开且无错 · 心魔三问 · 破境前 袋子 · 第 26 年 到第 26 年，你袋里有 120 枚灵石、0 颗丹。 认这笔数。 心魔 −1 · 折 1 年 不去算它。 不折寿 
+PASS S2 面板 break 往返 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 去全景页 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 全景往返后舆图就绪
+PASS S2 从全景回舆图 无 console/uncaught/HTTP≥400/网络失败
+PASS S2 跨页往返后进度不丢（账/人物/心事/回响） · {"year":26,"span":80,"name":"沈青","gender":"男","wu":32,"karma":4,"lingshi":120,"chronicle":6,"choices":1,"ledger":["lg_a05_1","lg_a05_2"],"ledgerDone":0,"mind":["newbie_start","newbie_start"],"echoNext
+== S3 刷新（Page.reload）后进度不丢、不重复 ==
+PASS S3 刷新 无 console/uncaught/HTTP≥400/网络失败
+PASS S3 刷新后年/道行/灵石不变（不重复发奖） · {"year":26,"wu":32,"lingshi":120,"karma":4}
+PASS S3 刷新后 cast/账本/心事/回响/见闻 原样 · {"year":26,"span":80,"name":"沈青","gender":"男","wu":32,"karma":4,"lingshi":120,"chronicle":6,"choices":1,"ledger":["lg_a05_1","lg_a05_2"],"ledgerDone":0,"mind":["newbie_start","newbie_start"],"echoNext
+PASS S3 磁盘主档 saveVersion=2 且账/人物在盘上 · v=2 ledger=2 cast=4
+== S4 旧档 v1 / v2：缺版本、缺新字段也能读 ==
+PASS S4 旧档 v1（无 saveVersion、缺新字段）加载就绪
+PASS S4 旧档 v1 无 console/uncaught/HTTP≥400/网络失败
+PASS S4 旧档 v1 进度保留且补全（34 岁/账/人物/心事） · {"year":34,"name":"苏晚","ledger":2,"cast":4,"mind":2}
+PASS S4 旧档 v1 迁移后 saveVersion=2 且保留了后续补写 · v=2
+== S5 坏档回退：主档坏 JSON → 自动备份恢复 ==
+PASS S5 坏主档 + 有自动备份 → 页面仍就绪
+PASS S5 坏档回退 无 console/uncaught/HTTP≥400/网络失败
+PASS S5 已从自动备份恢复到 41 岁样档 · {"year":41,"name":"顾长宁"}
+PASS S5 坏档原文留底（lingxu.save.corrupt.v1） · {"at":1797919347128,"bytes":12,"raw":"{这不是 JSON 坏档"}
+PASS S5 主档已被恢复成合法 JSON · {"merit":12,"done":{"ch1":1},"spirit":nu
+== S5b 坏档无备份：不白屏，按新一世起步 ==
+PASS S5b 坏主档无备份 → 页面仍就绪（不白屏）
+PASS S5b 坏档无备份 无 console/uncaught/HTTP≥400/网络失败
+PASS S5b 坏档无备份 → 新一世 16 岁可玩 · {"year":16,"ledger":0}
+== S6 3 档 + 3 备份（存档台 UI） ==
+PASS S6 存第 1 档 无 console/uncaught/HTTP≥400/网络失败
+PASS S6 存第 2 档 无 console/uncaught/HTTP≥400/网络失败
+PASS S6 存第 3 档 无 console/uncaught/HTTP≥400/网络失败
+PASS S6 三个档位都能存入且各自独立（年 21/33/47） · saved=3
+PASS S6 重开存档台仍见 3 个档位 · loads=3
+PASS S6 读档位 2 → 主档切到 33 岁「档二」原样（含 cast/账） · {"year":33,"name":"档二"}
+PASS S6 读档位 无 console/uncaught/HTTP≥400/网络失败
+PASS S6 连续 6 次换档读档全部生效（主档年份逐一核对） · miss=0
+PASS S6 多次读档后自动备份存在且封顶 3 份（BACKUP_MAX=3） · backups=3
+PASS S6 存档台列出备份恢复按钮 · bakBtns=3
+PASS S6 存档台有与当前不同的可恢复备份 · before=21 backups=[47,33,21]
+DBG-S6 {"dbg1":{"yes":true,"yesText":"确定","confirm":"用备份 1 覆盖？ 当前这一世会先留一份自动备份；覆盖后回到游戏，旧的一世要找回就只能从备份里翻。 确定 取消","active":"BODY:"},"dbg2":{"note":"","toast":"","panelOpen":false,"confirmLeft":false},"beforeRestore":21,"afterRestore":47,"bakYears":[47,33,21],"baksAfter":[21,47,33]}
+PASS S6 恢复备份 → 主档回到备份年份 · before=21 restored=47 expect=47 bakIdx=0 dbg1={"yes":true,"yesText":"确定","confirm":"用备份 1 覆盖？ 当前这一世会先留一份自动备份；覆盖后回到游戏，旧的一世要找回就只能从备份里翻。 确定 取消","active":"BODY:"} dbg2={"note":"","toast":"","panelOpen":fa
+== S7 JSON 导出 / 导入 ==
+PASS S7 复制/导出 JSON 有反馈（不报错） · 命簿 JSON 已复制。
+PASS S7 导入 JSON 成功 → 主档变成 52 岁「导入郎」 · {"year":52,"name":"导入郎","ledger":2,"cast":4}
+PASS S7 导入后 cast/账本随档带入 · {"year":52,"name":"导入郎","ledger":2,"cast":4}
+PASS S7 导入 无 console/uncaught/HTTP≥400/网络失败
+PASS S7 导入坏 JSON → 提示错误且主档不动（仍 52 岁） · 不是有效的 JSON。 / year=52
+== S8 清档 / 新开 ==
+PASS S8 清档 无 console/uncaught/HTTP≥400/网络失败
+PASS S8 清档后主档重置为新一世（16 岁、无旧账、无旧名） · {"year":16,"ledger":0,"name":""}
+PASS S8 清档前已自动留一份备份（before-wipe） · ["before-wipe","auto"]
+== S9 大限 → 轮回 → 继续 ==
+PASS S9 死档进舆图 无 console/uncaught/HTTP≥400/网络失败
+PASS S9 大限可达（寿元耗尽 → 心魔三问/大限页 → #reborn 轮回入口） · reborn=yes 寿尽 · 坐化 灯还亮着，油只剩一夜。 大限 第 80 年 · 练气 · 享年 80 终 第 80 年。腊月。你死在山上，没有渡劫。 故事停在第四幕。台上，你终究没有上去。 你今年八十岁，道行未成，走的是剑修，手里没有剑
+PASS S9 大限页 无 console/uncaught/HTTP≥400/网络失败
+PASS S9 轮回到新一世 无 console/uncaught/HTTP≥400/网络失败
+PASS S9 大限→重入轮回→新一世开局（年岁重置、旧账不串档） · {"year":16,"ledger":[],"lives":null,"no":null,"cast":[]}
+PASS S9 轮回后刷新 无 console/uncaught/HTTP≥400/网络失败
+PASS S9 轮回后刷新仍是新一世（不弹回上一世的大限） · {"year":16,"ledger":[],"lives":null}
+== S10 存档一致性：重载 3 次循环比对 ==
+PASS S10 连续 3 次加载同一富档：年/道行/灵石/业/账/人物/心事/回响/年表 零漂移 · 38|32|120|4|lg_a05_1,lg_a05_2|dan,sword,library,elder|2|1|6
+PASS S10 末次刷新 无 console/uncaught/HTTP≥400/网络失败
+
+==== qa-state: 66 PASS / 0 FAIL ====

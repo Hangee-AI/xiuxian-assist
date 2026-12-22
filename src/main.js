@@ -59,6 +59,11 @@ function focusablesIn(root) {
 function showPanel({ title, body, mount, wide, cls }) {
   const active = document.activeElement;
   if (active && active !== document.body && !panelRoot.contains(active)) panelOpener = active;
+  /* R-26 A-03：上一轮 closePanel 排的 320ms 清空定时器必须先取消。
+     否则「Esc 关掉旧面板 → 320ms 内再点开新面板」时，新面板的 rAF 还没加上 .open，
+     旧定时器就把刚写进去的 innerHTML 清空（随后 rAF 里 querySelector('.panel') 为 null 抛 TypeError）。 */
+  clearTimeout(closingTimer);
+  closingTimer = null;
   closePanelInstant();
   panelRoot.innerHTML = `
     <div class="backdrop"></div>
@@ -68,8 +73,11 @@ function showPanel({ title, body, mount, wide, cls }) {
       <div class="panel-body">${body}</div>
     </section>`;
   requestAnimationFrame(() => {
+    /* 面板可能在等这一帧期间被关掉/替换（快速开关、切页）：拿不到就安静退出，不抛异常。 */
+    const panel = panelRoot.querySelector('.panel');
+    if (!panel) return;
     panelRoot.classList.add('open');
-    const first = focusablesIn(panelRoot.querySelector('.panel'));
+    const first = focusablesIn(panel);
     if (first.length) {
       try { first[0].focus({ preventScroll: true }); } catch { /* ignore */ }
     }
@@ -104,6 +112,7 @@ function closePanel() {
   }
   clearTimeout(closingTimer);
   closingTimer = setTimeout(() => {
+    closingTimer = null;
     if (!panelRoot.classList.contains('open')) panelRoot.innerHTML = '';
   }, 320);
 }

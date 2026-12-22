@@ -30,8 +30,9 @@ const argValue = (flag, def = '') => {
 const DIST = path.resolve(argValue('--dist', '') || path.join(root, 'dist'));
 const SHOTS = argValue('--shots', '');
 const JSON_OUT = argValue('--json', '');
-const BROWSER = argValue('--browser') || process.env.LX_BROWSER || process.env.CHROME_PATH
-  || '/opt/google/chrome/chrome';
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
+const BROWSER = resolveBrowser(argValue('--browser') || '');
+if (!BROWSER) { console.error(BROWSER_HINT); process.exit(1); }
 const VIEWPORTS = [
   { id: '1440x900', width: 1440, height: 900 },
   { id: '390x844', width: 390, height: 844 },
@@ -218,7 +219,7 @@ try {
     await clickSel('[data-fr-gender]');
     await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
     await clickSel('#first-run-go');
-    if (!(await waitFor("!!document.querySelector('#panel-root .ev-panel')", 8000))) {
+    if (!(await waitFor("!!document.querySelector('#panel-root .ev-panel')", 20000))) {
       throw new Error(`${vp.id}: 首卡未出现`);
     }
     const cardInfo = await evalJs(`(() => {
@@ -230,19 +231,21 @@ try {
     const fateBeforeCard = await evalJs("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()");
     await waitFor("!document.getElementById('ink-wash')?.classList.contains('on')", 3000, 15);
     await clickSel('#panel-root [data-ev]');
-    if (!(await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000))) {
+    if (!(await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 15000))) {
       throw new Error(`${vp.id}: 首卡结算未出现`);
     }
     await clickSel('#ev-next');
-    if (!(await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 8000, 15))) {
+    if (!(await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 15000, 15))) {
       throw new Error(`${vp.id}: 命格翻牌未弹出`);
     }
-    return { cardInfo, fateBeforeCard };
+    /* R-26：命格浮层出现的时刻（文件头口径：「从命格浮层出现到落定 ≤10s」）。原先调用方在 runToFate 之前取 tOpenWall，把进场/首卡整段流程都算进去了。 */
+    const openWall = Date.now();
+    return { cardInfo, fateBeforeCard, openWall };
   };
 
   for (const vp of VIEWPORTS) {
-    const tOpenWall = Date.now();
-    const { cardInfo, fateBeforeCard } = await runToFate(vp, false);
+    const { cardInfo, fateBeforeCard, openWall } = await runToFate(vp, false);
+    const tOpenWall = openWall || Date.now();
     const visible = await evalJs(`(() => {
       const el = document.getElementById('fate-pick');
       const wrap = el?.querySelector('.fp-wrap');

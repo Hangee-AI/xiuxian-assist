@@ -1,0 +1,508 @@
+{
+  "table": [
+    {
+      "id": "bio",
+      "opened": true,
+      "pid": "bio",
+      "title": "人物 这一世现在的样子，和身上带着的东西",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "mind",
+      "opened": true,
+      "pid": "mind",
+      "title": "心事 答应过的人，和答应过自己的事",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "ledger",
+      "opened": true,
+      "pid": "ledger",
+      "title": "因果 欠、恩、仇、约——到了日子，人和事自己会来",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "bag",
+      "opened": true,
+      "pid": "bag",
+      "title": "此处还在修",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "breakthrough",
+      "opened": true,
+      "pid": "heartq",
+      "title": "",
+      "escSteps": [
+        {
+          "open": true,
+          "pid": "breakthrough",
+          "hq": false,
+          "close": true,
+          "title": "破境 · 练气 → 筑基"
+        },
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "codex",
+      "opened": true,
+      "pid": "codex",
+      "title": "百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 ",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "achievements",
+      "opened": true,
+      "pid": "achievements",
+      "title": "成就 已达成 3 / 60 · 本机记录 · 换世不丢",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "archive",
+      "opened": true,
+      "pid": "archive",
+      "title": "命簿 · 第 26 年",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "world",
+      "opened": true,
+      "pid": "world",
+      "title": "天时 · 第 26 年",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "folk",
+      "opened": true,
+      "pid": "folk",
+      "title": "这一世的人",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "sect",
+      "opened": true,
+      "pid": "sect",
+      "title": "宗门",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "mount",
+      "opened": true,
+      "pid": "mount",
+      "title": "坐骑",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "guide",
+      "opened": true,
+      "pid": "guide",
+      "title": "入门 · 这一世怎么走",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "alchemy",
+      "opened": true,
+      "pid": "alchemy",
+      "title": "炼丹房 · 丹道 选方 · 投料 · 看火候 · 成丹或炸炉",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "sword",
+      "opened": true,
+      "pid": "sword",
+      "title": "剑冢 · 择一柄剑",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "realm",
+      "opened": true,
+      "pid": "realm",
+      "title": "秘境 · 长阶之暗河",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "tribulation",
+      "opened": true,
+      "pid": "tribulation",
+      "title": "山门只收三个人",
+      "escSteps": [
+        {
+          "open": true,
+          "pid": "tribulation",
+          "hq": false,
+          "close": true,
+          "title": "渡劫台 · 还差一点"
+        },
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "library",
+      "opened": true,
+      "pid": "library",
+      "title": "藏经阁 · 抄一卷经",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "forest",
+      "opened": true,
+      "pid": "forest",
+      "title": "迷雾森林 · 循声深入",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "seclude",
+      "opened": true,
+      "pid": "seclude",
+      "title": "闭关",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "craft",
+      "opened": true,
+      "pid": "craft",
+      "title": "旧法 · 炼丹",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "person",
+      "opened": true,
+      "pid": "person",
+      "title": "",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "jiazi",
+      "opened": true,
+      "pid": "jiazi",
+      "title": "后山 · 甲子潮汐",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "diag",
+      "opened": true,
+      "pid": "diag",
+      "title": "诊断 本机错误缓冲 · 不写存档 · 最多 80 条",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "shop",
+      "opened": true,
+      "pid": "shop",
+      "title": "百宝阁 · 柜台",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "fu",
+      "opened": true,
+      "pid": "fu",
+      "title": "符山 · 制符台 选符方 · 投料 · 看火候 · 成符或烧",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "zhen",
+      "opened": true,
+      "pid": "zhen",
+      "title": "阵眼 · 窟心",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    },
+    {
+      "id": "dsl",
+      "opened": true,
+      "pid": "dsl",
+      "title": "宗门大比 · 名册",
+      "escSteps": [
+        {
+          "open": false,
+          "pid": "",
+          "hq": false,
+          "close": false,
+          "title": ""
+        }
+      ],
+      "escClosed": true,
+      "curAfter": null
+    }
+  ],
+  "chain": {
+    "confirmOpen": true,
+    "afterEsc1": {
+      "open": true,
+      "pid": "action",
+      "d4": true,
+      "confirm": false,
+      "back": false
+    },
+    "afterEsc2": {
+      "open": false,
+      "pid": ""
+    }
+  }
+}

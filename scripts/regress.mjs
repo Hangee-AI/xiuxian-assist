@@ -18,6 +18,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(root, 'dist');
@@ -27,8 +28,8 @@ const argValue = (flag) => {
   return i >= 0 ? argv[i + 1] : null;
 };
 const REMOTE_BASE = argValue('--base') || process.env.QA_BASE || '';
-const EDGE = argValue('--browser') || process.env.LX_BROWSER
-  || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const EDGE = resolveBrowser(argValue('--browser') || '') || (argValue('--browser') || process.env.LX_BROWSER || '');
+if (!EDGE) { console.error(BROWSER_HINT); process.exit(1); }
 
 const now = new Date();
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -100,6 +101,11 @@ const edge = spawn(
     '--headless=new',
     '--disable-gpu',
     '--enable-unsafe-swiftshader',
+    /* R-26：容器里 /dev/shm 只有 ~225MB，1440×900 软渲染大贴图页会把它用爆（net::ERR_INSUFFICIENT_RESOURCES / 截图无响应）；
+       改用 /tmp 共享内存 + 关沙箱，与 qa-walk / qa-state 等脚本一致。 */
+    '--disable-dev-shm-usage',
+    '--no-sandbox',
+    '--mute-audio',
     '--hide-scrollbars',
     '--no-first-run',
     '--no-default-browser-check',
@@ -297,8 +303,8 @@ console.log('');
 console.log(`五张基准图回归 · ${DAY}`);
 console.log('');
 
-/* 1. 标题页 */
-await stage('标题页', '01-title.png', `${BASE}/灵墟.html`, {
+/* 1. 标题页（R-26：W7 标题页 2.0 起入口改名 index.html；旧 灵墟.html 只在 standalone 构建里才有，dist 里没有 → 之前拍到的是 404 空页） */
+await stage('标题页', '01-title.png', `${BASE}/index.html`, {
   settle: 2000,
   act: async () => {
     await waitFor("!!(document.getElementById('menu-new') || document.getElementById('menu-continue'))", 8000);
@@ -322,6 +328,8 @@ await stage('命簿', '03-ledger.png', `${BASE}/scenes.html?panel=archive&tab=sa
 await stage('事件卡', '04-event-card.png', `${BASE}/scenes.html?scene=gate`, {
   settle: 2200,
   act: async () => {
+    /* R-26：先等主场景挂载（window.__scene 就绪）再调 API，别在脚本还没加载完时调出 undefined */
+    await waitFor('!!window.__scene', 10000);
     const r = await evaluate(`(() => {
       const ev = window.__scene?.draw('gate', true);
       if (!ev) return 'no-event';
@@ -441,7 +449,7 @@ if (!corrupt.ok) failures.push('存档损坏回退');
 /* 8. 入墟（放最后：GLB 最吃内存，真崩了也不连累前五张基准图）
    调试时可用 SKIP_HEAVY=1 跳过这一张，跑得快些。
    不绑死具体按钮 id：有档点「继续命途」，无档点「新开一世」；标题页改版也不受影响。 */
-if (process.env.SKIP_HEAVY !== '1') await stage('入墟', '02-enter.png', `${BASE}/灵墟.html`, {
+if (process.env.SKIP_HEAVY !== '1') await stage('入墟', '02-enter.png', `${BASE}/index.html`, {
   settle: 2000,
   act: async () => {
     await waitFor("!!(document.getElementById('menu-new') || document.getElementById('menu-continue'))", 8000);

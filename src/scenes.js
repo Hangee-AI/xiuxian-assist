@@ -7743,7 +7743,7 @@ function panelBio(tab) {
           .map(
             (c) => `<div class="lx-entry lx-entry-in">
           <span class="lx-entry-year">${life.numCn(c.year)}岁</span>
-          <p>${c.text}<span class="lx-tag${tagOf(c.kind)}">${life.KIND[c.kind].name}</span></p>
+          <p>${c.text}<span class="lx-tag${tagOf(c.kind)}">${(life.KIND[c.kind] || {}).name || ''}</span></p>
         </div>`
           )
           .join('')}

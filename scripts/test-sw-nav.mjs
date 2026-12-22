@@ -28,8 +28,9 @@ const SHOTS = argValue('--shots', '');
 const JSON_OUT = argValue('--json', '');
 const VIEWPORT = argValue('--viewport', '1440x900');
 const [VW, VH] = VIEWPORT.split('x').map((n) => Number.parseInt(n, 10));
-const BROWSER = argValue('--browser') || process.env.LX_BROWSER || process.env.CHROME_PATH
-  || '/opt/google/chrome/chrome';
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
+const BROWSER = resolveBrowser(argValue('--browser') || '');
+if (!BROWSER) { console.error(BROWSER_HINT); process.exit(1); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (!fs.existsSync(path.join(DIST, 'index.html')) || !fs.existsSync(path.join(DIST, 'sw.js'))) {

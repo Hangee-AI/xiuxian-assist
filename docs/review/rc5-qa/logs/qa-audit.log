@@ -1,0 +1,46 @@
+== A-07 旧页/入口清单 ==
+SHIP dist /
+SHIP dist /index.html
+SHIP dist /scenes.html
+SHIP dist /panorama.html
+SHIP dist /shijing.html
+SHIP dist /yujian.html
+SHIP dist /petal2d.html
+SHIP dist /dungeon.html
+---- dist /abyss.html
+---- dist /backhill.html
+---- dist /secret-realm.html
+----      /walk.html
+----      /viewer.html
+----      /model.html
+SHIP      /r25-play.html
+SHIP      /ui-r25.html
+SHIP      /ui-lab.html
+SHIP      /audio-audition/
+SHIP      /audio-audition/index.html
+SHIP      /app-version.json
+SHIP dist /sw.js
+SHIP dist /pfx-lite.js
+SHIP dist /scenes-mobile-fix.css
+SHIP dist /scenes.js
+SHIP dist /pano.js
+SHIP dist /shijing.js
+SHIP dist /yujian.js
+SHIP dist /petal2d.js
+== A-04 返回 / Esc 层级（1440×900，逐面板） ==
+PASS A-04 场景加载就绪
+PASS A-04 可打开的面板 Esc 一次全部关闭 · opened=28 closed=28 未关=无
+PASS A-04 年度三张牌可打开
+PASS A-04 年度三张牌：确认页 Esc 一次回到三张牌（或直接收起）且再 Esc 收干净 · {"confirmOpen":true,"afterEsc1":{"open":true,"pid":"action","d4":true,"confirm":false,"back":false},"afterEsc2":{"open":false,"pid":""}}
+PASS A-04 面板全关后 Esc 不把舆图带离场 · cur=null
+PASS A-04 Esc 审计无 console/uncaught
+== A-03 390×844 竖屏审计 ==
+PASS A-03 390×844 场景加载就绪
+PASS A-03 390 竖屏各面板无横向溢出 / 不超出视口 · opened=28 bad=无
+PASS A-03 390 竖屏面板按钮触控区 ≥30px（记录超标项） · ledger:1/9 alchemy:1/14 person:1/7
+PASS A-03 390 年度三张牌全部在视口内可点 · {"sw":390,"iw":390,"cards":[{"x":41,"r":349,"y":327,"b":453,"w":309,"h":126},{"x":41,"r":349,"y":462,"b":606,"w":309,"h":144},{"x":41,"r":349,"y":615,"b":741,"w":309,"h":126}],"allVisible":true}
+PASS A-03 390 年度行动确认页不溢出、返回键可点 · {"sw":390,"iw":390,"left":12,"right":378,"backH":44,"inView":true}
+PASS A-03 390 云游竖屏提示层出现且「继续」可关 · {"hint":{"has":true,"vis":true,"w":125,"h":44},"dismissed":true}
+PASS A-03 390 审计无 console/uncaught
+
+==== qa-audit: 13 PASS / 0 FAIL ====

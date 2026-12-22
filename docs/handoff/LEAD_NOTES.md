@@ -1,4 +1,22 @@
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
+
+## R-26 批 1（A 稳定化 + F 并行）→ 1.0.0-rc.5（2026-12-22 14:20，lead·云端 VM）
+
+- **状态（重要）**：rc.5 已构建 / 门禁 / 全量回归完毕；发布树已在 HANG 本机 `.publish-tree` 提交 `e1e3fe9`（tree `dd53277e6c312fde6d1ab2156637be74a4458e36` == VM `.publish-tree`，基底 `a8defd2` rc.4）。**但 HANG 向发布库 `HEAD:main` 的 SSH push 超时未完成**（ls-remote 仍 `a8defd2`；VM 侧 SSH 无 key、HTTPS token 仅 metadata:read → 403）→ **线上仍是 rc.4，rc.5 未生效**。HANG 恢复后在 `C:\Users\18007\Documents\deepseek-harness\default-workspace\.publish-tree` 直接 `git push origin HEAD:main` 即可（已 commit，勿重跑 publish.sh，勿 reset）；之后按 PUBLISH_RUNBOOK §4 核对并跑线上复验。
+- **本轮范围**：R-26 派单批 1（`docs/handoff/DISPATCH_R26_STABILIZE_TO_1_0.md`）A-01..A-07 + F-01..F-03。不堆新系统、不替用户拍板、未换美术、未接未选音频。
+- **rc.5 构建**：`assets/index-CZq51SBR.js` / `index-DSYPYhXB.css`；`dist/scenes.js` 3,103,156B sha1 `d13a4a97cb3abcdd22f53e51d47a1ae33f025880`（与 `.publish-tree/scenes.js` 一致）；`yujian.js` 114,710B sha1 `07b27c696349f44c9744046bcd4270f23e839459`；sw.js `lingxu-shell-v6`；4 处版本号 → 1.0.0-rc.5。
+- **修了什么（4 条 P1，均根因+同类排查）**：
+  - P1-1 `src/main.js showPanel`：上一轮 `closePanel` 的 320ms `closingTimer` 未取消 → 新面板 rAF 跑之前 innerHTML 被旧定时器清空 + `focusablesIn(null)` TypeError（test-title-page 偶发 FAIL 真因）。修：showPanel 开头 clearTimeout+置 null、rAF 内 panel 判空、closingTimer 回调置 null；同类排查 pano.js / scenes.js 均同步加 .open、无此组合。
+  - P1-2 `scripts/regress.mjs`：dist 无 `灵墟.html` → 改 `/index.html`；事件卡 stage 先等 `window.__scene`；spawn 补 `--disable-dev-shm-usage --no-sandbox --mute-audio`（容器 /dev/shm 225MB 被 1440×900 软渲染打爆 → ERR_INSUFFICIENT_RESOURCES/截图超时）。
+  - P1-3 `scripts/qa-state.mjs`：新增 waitPanelOpen（等 `#panel-root.open .panel` + 过渡落定）后再真鼠标点存档台（5 处 `#menu-saves` 打开点 + S8），修 S6 偶发 saved=2/miss/恢复没生效（点击打在 320ms 开场过渡）。
+  - P1-4 `scripts/test-fate-flip.mjs`：tOpenWall 改从命格浮层出现时刻起算（原来取在 runToFate 之前把进场整段算进 10s）；首卡/结算/翻牌等待 8s→20s/15s/15s；阈值断言不变。
+  - A-07：`src/ui-r25.js` 默认 routes 改 `qs.get('routes')==='b6'?'b6':'main'`（b6 指向未发布的 backhill.html）、`ui-lab.html` 默认 routes main。F-03：`.gitignore` 加根构建产物 + dist-share + .tmpbuild。
+  - 带入 rc.4 未提交的 `src/scenes.js`（确认页返回文案按来源区分「返回三张卡」/「返回」+ 7746 行 KIND 兜底）。
+- **回归**：release:check 67 PASS/0 FAIL；31 个 test 全过（test-w7-j00 实跑 64/0，旧「基线红」不再复现）；`npm run regress` 全绿（5 基准图+旧档兼容+坏档回退+入墟）；tests:browser 5/5（fate-flip 修后两连 PASS 31/0，chooseMs 2381/2354）；qa-walk rc.4 最终构建补跑 390 99/0 + 1440 99/0（A-01 缺口补齐）；rc.5 本地双视口 99/0 ×2（console/uncaught/HTTP/网络 全 0；1440 命中 1 次 stuck 检测重试后继续）；qa-state 66/0 ×2；qa-audit 13/0（A-04：28/28 面板 Esc ≤3 次全关；A-03：390 无横向溢出/年度三张牌可点/确认页返回键 44px；A-07 本地清单）；A-06 云游 SwiftShader：1920 wall 8.96s / 1440 wall 9.94s、loadMs 2.1–2.3s、12 阶段进度层（真机 GPU 首帧与 lowq 对比仍未验）。
+- **证据**：`docs/review/rc5-qa/`（rc4-final/ walk-390/ walk-1440/ state/ audit/ logs/）；报告 `docs/handoff/QA_R26_2026-12-22.md`；环境与发布手册 `TEST_ENV.md` / `PUBLISH_RUNBOOK.md`。
+- **待用户拍板（未替用户决定）**：R25 方向（A/B/C/D）、音效 24 类×72 条挑选、剪映旧 8 首 BGM 商用授权、真人试玩 G-01、Steam 主体/定价/语言/日期 G-02。批 2（B/C）、批 3（D/E/F 余项）未开始。
+- **红线**：token 未入库；未 git add -A；未删旧素材；R-19 口径未改（755 / 385,679 / 68 / 72 / 129 / 77–80 / 12/12）；R21_FORBIDDEN_AUDIO 未进发布树；未重开 R22/R22v2。
+
 ## R-26 派单（2026-12-22 10:40，旧 lead 只派单不写代码）
 
 - 下一轮任务：`docs/handoff/DISPATCH_R26_STABILIZE_TO_1_0.md` —— rc.4 收口 + 体验补齐（稳定化第二轮 → rc.5）。A 稳定化（先补 R-28 后整局回归/带状态回归/390/返回层级/入口旧页）；B 体验；C UI 收口；D R25 评审与决策单（不替用户拍板）；E 试听页清单；F 工程/发布 runbook；G 试玩（待用户）。

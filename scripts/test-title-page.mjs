@@ -25,8 +25,9 @@ const argValue = (flag, def = '') => {
 };
 const AS_JSON = argv.includes('--json');
 const DIST = path.resolve(argValue('--dist', '') || path.join(root, 'dist'));
-const BROWSER = argValue('--browser') || process.env.LX_BROWSER || process.env.CHROME_PATH
-  || (fs.existsSync('/opt/google/chrome/chrome') ? '/opt/google/chrome/chrome' : 'google-chrome');
+import { resolveBrowser, BROWSER_HINT } from './lib/browser-env.mjs';
+const BROWSER = resolveBrowser(argValue('--browser') || '');
+if (!BROWSER) { console.error(BROWSER_HINT); process.exit(1); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const MIME = {
@@ -170,6 +171,14 @@ class Cdp {
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
   }
+  async waitPaint(timeout = 3000) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      try { if (await this.eval(`performance.getEntriesByType('paint').some(p => p.name === 'first-contentful-paint')`)) return true; } catch { /* 跳转中 */ }
+      await sleep(80);
+    }
+    return false;
+  }
   async hoverAt(x, y) {
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x - 2, y: y - 2 });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
@@ -195,6 +204,8 @@ const main = async () => {
       await c.goto(`${BASE}/`, 300);
       await c.waitFor(`!!document.getElementById('menu-new')`, 8000);
       await c.waitFor(`window.__titleA3 && window.__titleA3.frames.length === 3`, 5000);
+      /* R-26：first-contentful-paint 条目要等首帧真正画完才由浏览器异步派发；frames 就绪时可能还没派发（读到 0ms 误判）。等条目出现再读，阈值不变。 */
+      await c.waitPaint();
       const first = await c.json(`(() => {
         const fcp = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint');
         const t = document.querySelector('.intro-title');
@@ -289,6 +300,7 @@ const main = async () => {
     try {
       await c.goto(`${BASE}/`, 300);
       await c.waitFor(`window.__titleA3 && window.__titleA3.frames.length === 3`, 5000);
+      await c.waitPaint();
       const m = await c.json(`(() => {
         const fcp = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint');
         const btns = [...document.querySelectorAll('.title-secondary button')].map(b => { const r=b.getBoundingClientRect(); return {id:b.id, w:Math.round(r.width), h:Math.round(r.height)}; });
