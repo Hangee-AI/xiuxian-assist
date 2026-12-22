@@ -7,7 +7,7 @@
   - **P1** `bindDsl()` 删掉 `if (ff) {…return;}` 的早返回：宗门大比斗法面板「认输下台 `#dsl-yield`」之前没绑上监听、点了没反应。
   - **P1 / R-28** `hourModalOpen()` 加 `#mind-call.show`、`showMindCall()/hideMindCall()` 各调一次 `syncHourGuide()`：新手引导浮层（z14）不再压住人物叫住卡（z8）的按钮。
   - **P2** 年度行动确认页返回键文案按来源区分「再想想 · 返回三张卡 / 再想想 · 返回」（commit `f242164`）。
-- **版本**：package.json / scripts/release-check.mjs / app-version.json / THIRD_PARTY_LICENSES.txt → `1.0.0-rc.4`（构建 `index-B7x0kEkA.js` / `index-DSYPYhXB.css`；slim 后 `dist/scenes.js` 732,383B、sha1 `dbc315b505…`）。
+- **版本**：package.json / scripts/release-check.mjs / app-version.json / THIRD_PARTY_LICENSES.txt → `1.0.0-rc.4`（构建 `index-B7x0kEkA.js` / `index-DSYPYhXB.css`；slim 后 `dist/scenes.js` 732,383B、sha1 `460d9598ab5b…`）。
 - **门禁**：`npm run release:check` 66 PASS / 0 FAIL（rc.4 最终构建）。
 - **回归**：新增 `scripts/qa-walk.mjs`（CDP 真鼠标事件 + 截图 + console/uncaught/HTTP 收集），`docs/review/rc4-qa/`（VM 上，未入 git：sparse-checkout 不含 docs/review）。rc.4 候选构建（R-28 之前那份，`scenes.js` sha1 `6b7a3ce7ac…`）双视口跑完整局：
   - 1440×900：97 项断言全过（含加速沙漏到 大限 → 重入轮回 → 新一世）。
@@ -15,7 +15,9 @@
   - ⚠️ R-28 是双视口回归跑完之后补的（只给 `hourModalOpen` 加一个条件 + 两处 `syncHourGuide()` 调用；`hourModalOpen` 全仓只有 `syncHourGuide` 一个调用点），**未再跑整局回归**；下轮开跑先补一遍。
   - 详见 `docs/handoff/QA_2026-12-22.md`。
 - **发布（已解决）**：`scripts/publish.sh` 在 VM 上本地步骤全跑完，但推 `Hangee-AI/xiuxian-little-game-` 被 GitHub 403（fine-grained PAT 没这个库的写权限；VM 也没 SSH key）。HANG 本机恢复在线后，用 HANG 的 `~/.ssh/id_ed25519`（`ssh://git@ssh.github.com:443` 通）补推：VM 上把 c38a88a→8871f9b 的 89 个改动文件（16MB，85 个在 assets/ + scenes.js + index.html + app-version.json）打成临时分支 `rc4-publish-delta` 推到 assist，HANG 把该分支 fetch 进 `.publish-tree` → `git checkout FETCH_HEAD -- .` → 提交（`a8defd2`，tree `3a1f27e…` 与 VM 的 `8871f9b^{tree}` 一致；diff 统计同为 89 files / 1977+ / 1589-）→ `git push origin HEAD:main` 成功（c38a88a..a8defd2）。
-- **线上核对（2026-12-22 01:59 UTC 起）**：`/app-version.json` webVersion = `1.0.0-rc.4`；首页 `assets/index-B7x0kEkA.js`；`/scenes.js` 3,102,940B、sha1 `460d9598ab5b6906537adf3264636d35f8d7108a` = 本地 `dist/scenes.js`；`/sw.js` 仍 v6。- **收尾**：assist 已推 `057d9cf`（代码+版本）、`c5fc63f`（回执+QA 文档）；临时分支 `rc4-publish-delta` 用完可删。VM 上的 `.publish-token` 建议删掉或换成有写权限的新 token（PAT 在聊天里明文出现过，建议轮换）。- **线上双视口复验**：`node scripts/qa-walk.mjs --live https://xiuxian1-a10.pages.dev --vp 1440,390 --out docs/review/rc4-qa-online`（本轮新增 `--live` 选项）——结果补在本条末尾/下一条。
+- **线上核对（2026-12-22 01:59 UTC 起）**：`/app-version.json` webVersion = `1.0.0-rc.4`；首页 `assets/index-B7x0kEkA.js`；`/scenes.js` 3,102,940B、sha1 `460d9598ab5b6906537adf3264636d35f8d7108a` = 本地 `dist/scenes.js`；`/sw.js` 仍 v6。
+- **收尾**：assist 已推 `057d9cf`（代码+版本）、`c5fc63f`（回执+QA 文档）；临时分支 `rc4-publish-delta` 用完可删。VM 上的 `.publish-token` 建议删掉或换成有写权限的新 token（PAT 在聊天里明文出现过，建议轮换）。
+- **线上双视口复验（含 R-28 的最终包）**：`qa-walk --live https://xiuxian1-a10.pages.dev --vp 1440,390` → **1440×900 全过（98/98）；390×844 98 过 / 1 条 FAIL**，两视口 console error / uncaught / HTTP≥400 / 网络失败 **全 0**，均跑到 大限→重入轮回（deaths=1）。390 那条 FAIL 是脚本时序：年翻到 22 岁时游戏自己弹「这一年做什么·三张牌」（`32-entry-archive.png`），脚本去点命簿入口被年度手牌挡了——非游戏 bug（脚本待补 drain）。线上 `/scenes.js` sha1 `460d9598ab5b…` = 本地 dist；`app-version.json` rc.4；`sw.js` v6。
 - **红线照旧**：token 不入库；未 git add -A；未删旧素材；release-check 全绿后才走到 push。
 
 ## 1.0.0-rc.3 预览版上线 + R25 样张入包（2026-12-21 21:10，lead）
