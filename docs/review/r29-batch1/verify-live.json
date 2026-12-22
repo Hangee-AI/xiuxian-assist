@@ -1,0 +1,158 @@
+{
+  "live": "https://xiuxian1-a10.pages.dev",
+  "at": "2026-12-22T13:59:15.572Z",
+  "local": {
+    "indexJs": "assets/index-dPdFpsp0.js",
+    "indexCss": "assets/index-DSYPYhXB.css",
+    "version": "1.0.0-rc.9",
+    "scenesSha1": "f738241a8fab9bb4f6464e63ce59ee6af83fe20c",
+    "scenesBytes": 3223090
+  },
+  "liveIndexJs": [
+    "assets/index-dPdFpsp0.js"
+  ],
+  "liveIndexCss": [
+    "assets/index-DSYPYhXB.css"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "hops": [],
+      "ct": "text/html",
+      "bytes": 41919,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/scenes.html",
+      "status": 200,
+      "hops": [
+        "/scenes"
+      ],
+      "ct": "text/html",
+      "bytes": 338658,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/panorama.html",
+      "status": 200,
+      "hops": [
+        "/panorama"
+      ],
+      "ct": "text/html",
+      "bytes": 50404,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/shijing.html",
+      "status": 200,
+      "hops": [
+        "/shijing"
+      ],
+      "ct": "text/html",
+      "bytes": 53247,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/yujian.html",
+      "status": 200,
+      "hops": [
+        "/yujian"
+      ],
+      "ct": "text/html",
+      "bytes": 50196,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/petal2d.html",
+      "status": 200,
+      "hops": [
+        "/petal2d"
+      ],
+      "ct": "text/html",
+      "bytes": 27370,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/dungeon.html",
+      "status": 200,
+      "hops": [
+        "/dungeon"
+      ],
+      "ct": "text/html",
+      "bytes": 1472953,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/r25-play.html",
+      "status": 200,
+      "hops": [
+        "/r25-play"
+      ],
+      "ct": "text/html",
+      "bytes": 69316,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/ui-r25.html",
+      "status": 200,
+      "hops": [
+        "/ui-r25"
+      ],
+      "ct": "text/html",
+      "bytes": 676,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/ui-lab.html",
+      "status": 200,
+      "hops": [
+        "/ui-lab"
+      ],
+      "ct": "text/html",
+      "bytes": 9956,
+      "fallbackToIndex": false
+    },
+    {
+      "path": "/audio-audition/",
+      "status": 200,
+      "hops": [],
+      "ct": "text/html",
+      "bytes": 33581,
+      "fallbackToIndex": false
+    }
+  ],
+  "results": [
+    {
+      "name": "线上 / 引用 assets/index-*.js 与本地 dist 一致",
+      "ok": true,
+      "detail": "live=assets/index-dPdFpsp0.js local=assets/index-dPdFpsp0.js"
+    },
+    {
+      "name": "线上 / 引用 assets/index-*.css 与本地 dist 一致",
+      "ok": true,
+      "detail": "live=assets/index-DSYPYhXB.css local=assets/index-DSYPYhXB.css"
+    },
+    {
+      "name": "线上 /app-version.json webVersion == package.json version",
+      "ok": true,
+      "detail": "live=1.0.0-rc.9 local=1.0.0-rc.9"
+    },
+    {
+      "name": "线上 /scenes.js sha1 == 本地 dist/scenes.js",
+      "ok": true,
+      "detail": "live=3223090B f738241a8fab9bb4f6464e63ce59ee6af83fe20c local=3223090B f738241a8fab9bb4f6464e63ce59ee6af83fe20c"
+    },
+    {
+      "name": "线上 /sw.js 与本地 dist/sw.js 一致",
+      "ok": true,
+      "detail": "live=lingxu-shell-v6 8234B local=lingxu-shell-v6 8234B"
+    },
+    {
+      "name": "关键页 11 个最终 200 且非 SPA 回退",
+      "ok": true,
+      "detail": "via 3xx: /scenes.html→/scenes /panorama.html→/panorama /shijing.html→/shijing /yujian.html→/yujian /petal2d.html→/petal2d /dungeon.html→/dungeon /r25-play.html→/r25-play /ui-r25.html→/ui-r25 /ui-lab.html→/ui-lab"
+    }
+  ],
+  "fail": 0
+}
