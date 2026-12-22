@@ -489,7 +489,7 @@ try {
     begin('C1', '新开一世→山门全景');
     newBucket();
     const c1ok = await clickEl('#menu-new');
-    const panoOk = c1ok && await waitFor("location.pathname.includes('panorama.html') && !!window.__pano", 15000);
+    const panoOk = c1ok && await waitFor("/\/panorama(\.html)?$/.test(location.pathname) && !!window.__pano", 15000);
     check(`${vp.id} 新开一世进山门全景`, panoOk, await evalJs('location.pathname + location.search'));
     await sleep(2200);
     await snapStep('panorama-intro');
@@ -521,10 +521,10 @@ try {
     } else {
       note(`山门热点不在视口内或不可点：${JSON.stringify(spotClicked)} → 用 __pano.observe`);
     }
-    let toScenes = await waitFor("location.pathname.includes('scenes.html')", 4000);
+    let toScenes = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 4000);
     if (!toScenes) {
       await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (s) p.observe(s); return !!s; })()");
-      toScenes = await waitFor("location.pathname.includes('scenes.html')", 15000);
+      toScenes = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 15000);
     }
     check(`${vp.id} 叩门进入主游戏 scenes`, toScenes, await evalJs('location.pathname + location.search'));
     end();
@@ -534,6 +534,9 @@ try {
     const sceneReady = await waitFor('!!window.__scene', 25000);
     check(`${vp.id} 主游戏 __scene 就绪`, sceneReady);
     const frReady = await waitFor("(() => { const el = document.getElementById('first-run'); return el && !el.hidden; })()", 15000);
+    // 网慢时 #lx-boot 的 keyart/font 未完成会继续拦截点击；等它真正 done 再操作首局层。
+    const bootGone = await waitFor("(() => { const b = document.getElementById('lx-boot'); return !b || b.classList.contains('done'); })()", 90000);
+    if (!bootGone) note('boot overlay 90s 未 done');
     await sleep(450);
     await snapStep('first-run-identity');
     check(`${vp.id} 首局身份层出现`, frReady);
@@ -749,21 +752,21 @@ try {
         let nowPath = '';
         for (let i = 0; i < 60; i++) {
           nowPath = await evalJs('location.pathname');
-          if (nowPath.includes('scenes.html') || nowPath.includes('panorama.html')) break;
+          if (/\/scenes(\.html)?$/.test(nowPath) || /\/panorama(\.html)?$/.test(nowPath)) break;
           const confirmVis = await evalJs("(() => { const m = document.getElementById('title-confirm'); return !!m && !m.hidden; })()");
           if (confirmVis) { await clickEl('#confirm-new'); }
           await sleep(250);
         }
-        if (nowPath.includes('panorama.html')) {
+        if (/\/panorama(\.html)?$/.test(nowPath)) {
           await waitFor('!!window.__pano', 15000);
           await sleep(800);
           // 已不是 first 开局：直接点山门热点（失败用 observe）
           await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (s) p.observe(s); return !!s; })()");
         }
-        await waitFor("location.pathname.includes('scenes.html')", 20000);
+        await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 20000);
         await waitFor('!!window.__scene', 20000);
         await sleep(1500);
-        check(`${vp.id} 从标题回到主游戏（${id} 往返）`, await evalJs("location.pathname.includes('scenes.html') && !!window.__scene"));
+        check(`${vp.id} 从标题回到主游戏（${id} 往返）`, await evalJs("/\/scenes(\.html)?$/.test(location.pathname) && !!window.__scene"));
         end();
       }
     }
@@ -783,7 +786,7 @@ try {
       await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: spotRect.x, y: spotRect.y, button: 'left', clickCount: 1 });
       await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: spotRect.x, y: spotRect.y, button: 'left', clickCount: 1 });
       note(`点舆图热点 ${spotRect.txt} @(${Math.round(spotRect.x)},${Math.round(spotRect.y)})`);
-      panoOk2 = await waitFor("location.pathname.includes('panorama.html')", 8000);
+      panoOk2 = await waitFor("/\/panorama(\.html)?$/.test(location.pathname)", 8000);
     } else note(`舆图广场热点不在视口内：${JSON.stringify(spotRect)}`);
     if (!panoOk2) {
       note('改用直接导航 panorama.html?pano=plaza&nointro=1');
@@ -796,7 +799,7 @@ try {
     const backLink = await evalJs("(() => { const a = document.querySelector('a.back-map'); if (!a) return null; const r = a.getBoundingClientRect(); return { t: a.innerText, w: r.width, h: r.height, x: r.left + r.width/2, y: r.top + r.height/2 }; })()");
     check(`${vp.id} 全景页有「回舆图」入口`, !!backLink && backLink.w > 0, JSON.stringify(backLink));
     await clickEl('a.back-map');
-    const backMap = await waitFor("location.pathname.includes('scenes.html')", 15000);
+    const backMap = await waitFor("/\/scenes(\.html)?$/.test(location.pathname)", 15000);
     await waitFor('!!window.__scene', 20000);
     await sleep(1500);
     check(`${vp.id} 全景→回舆图`, backMap);
@@ -890,7 +893,7 @@ try {
           note('death ' + JSON.stringify(dInfo));
           await snap('death-screen-2').catch(() => {});
           await clickEl('#reborn');
-          const navOk = await waitFor("location.pathname.includes('scenes.html') && /newlife=1/.test(location.search)", 15000);
+          const navOk = await waitFor("/\/scenes(\.html)?$/.test(location.pathname) && /newlife=1/.test(location.search)", 15000);
           await waitFor('!!window.__scene', 25000);
           await sleep(1200);
           await snap('after-reborn');

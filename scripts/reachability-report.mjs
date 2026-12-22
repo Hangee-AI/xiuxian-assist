@@ -63,6 +63,8 @@ const STAT = {
   lives: 0,
   // 可达性
   seenLives: new Map(),      // event id -> 见过的世数
+  h01PerLife: [],            // 每世 H-01 张数
+  h01YoungPerLife: [],       // 每世 16–22 岁 H-01 张数
   firstYear: new Map(),      // event id -> [year...]
   seenCategory: new Map(),   // id -> {id, kind}
   // 单世
@@ -571,6 +573,11 @@ function oneLife() {
     if (card) {
       const id = card.id;
       acc.cards += 1;
+      if (id.startsWith('r27_h01_')) {
+        acc.h01 = (acc.h01 || 0) + 1;
+        const hy = life.ensure(st).year;
+        if (hy >= 16 && hy <= 22) acc.h01Young = (acc.h01Young || 0) + 1;
+      }
       STAT.drawTotal += 1;
       if (!seenThisLife.has(id)) { seenThisLife.add(id); acc.unique.add(id); }
       else STAT.repeatDraws += 1;
@@ -630,6 +637,8 @@ function oneLife() {
   STAT.medLives.push({ year: lEnd.year, med: seenThisLife.has('lg_med_open') });
   STAT.lives += 1;
   STAT.cardsPerLife.push(acc.cards);
+  STAT.h01PerLife.push(acc.h01 || 0);
+  STAT.h01YoungPerLife.push(acc.h01Young || 0);
   STAT.uniquePerLife.push(acc.unique.size);
   STAT.yearsPerLife.push(lEnd.year);
   STAT.blankYears.push(acc.blank);
@@ -700,6 +709,8 @@ const checks = [
   ['链开头首见 max ≤60 岁', openerFirst.length ? Math.max(...openerFirst) : NaN, 60, '≤', openerFirst.length > 0 && Math.max(...openerFirst) <= 60],
   ['不可达心事 ≤15', neverMinds.length, 15, '≤', neverMinds.length <= 15],
   ['单世卡 p50 ≥45', cardsP50, 45, '≥', cardsP50 >= 45],
+  ['H-01 命中 ≥18/21', allEventIds.filter((id) => String(id).startsWith('r27_h01_')).length - allEventIds.filter((id) => String(id).startsWith('r27_h01_') && neverEvents.includes(id)).length, 18, '≥', allEventIds.filter((id) => String(id).startsWith('r27_h01_')).length - allEventIds.filter((id) => String(id).startsWith('r27_h01_') && neverEvents.includes(id)).length >= 18],
+  ['H-01 每世 16–22 见到', pct(STAT.h01YoungPerLife.filter((n) => n > 0).length, RUNS), 100, '≥', STAT.h01YoungPerLife.filter((n) => n > 0).length === RUNS],
   [`${MODE === 'cover' ? '练气流' : '未破境'} med 开链 ≥35%`, medRate, 35, '≥', medRate >= 35],
   ['回响世 ≥65%', echoRate, 65, '≥', echoRate >= 65],
 ];
@@ -722,6 +733,7 @@ L(`事件未出现 ${neverEvents.length} 张（非排他 ${neverNonexcl.length} 
 const h01All = allEventIds.filter((id) => String(id).startsWith('r27_h01_'));
 const h01Miss = h01All.filter((id) => neverEvents.includes(id));
 L(`H-01 首三年钩子：${h01All.length - h01Miss.length}/${h01All.length} 可达${h01Miss.length ? ' · 缺失 ' + h01Miss.join(' ') : ''} · 累计露面 ${h01All.reduce((n, id) => n + (STAT.seenLives.get(id) || 0), 0)} 世次`);
+L(`H-01 每世张数 p50=${q(STAT.h01PerLife, 0.5)} max=${Math.max(...STAT.h01PerLife)}；16–22 岁至少 1 张世 ${STAT.h01YoungPerLife.filter((n) => n > 0).length}/${RUNS} = ${f1(pct(STAT.h01YoungPerLife.filter((n) => n > 0).length, RUNS))}%`);
 L(`链开头未出现 ${neverOpeners.length} 条：${neverOpeners.join(' ') || '（无）'}`);
 L(`链开头首见 岁 p50=${openerFirst.length ? q50(openerFirst) : '—'} max=${openerFirst.length ? Math.max(...openerFirst) : '—'}`);
 L(`lg_med_open 命中 ${medSeen}/${RUNS} = ${f1(pct(medSeen, RUNS))}%`);
