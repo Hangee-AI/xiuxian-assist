@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "frameSize": {
+    "w": 96,
+    "h": 96
+  },
+  "fps": 15,
+  "anchor": {
+    "x": 48,
+    "y": 94
+  },
+  "states": {
+    "idle": {
+      "frames": 6,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 576,
+      "sheetH": 96,
+      "loop": true
+    },
+    "run": {
+      "frames": 8,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 768,
+      "sheetH": 96,
+      "loop": true
+    },
+    "jump": {
+      "frames": 4,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 384,
+      "sheetH": 96,
+      "loop": false
+    },
+    "fall": {
+      "frames": 4,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 384,
+      "sheetH": 96,
+      "loop": false
+    },
+    "atk1": {
+      "frames": 12,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 1152,
+      "sheetH": 96,
+      "loop": false
+    },
+    "atk2": {
+      "frames": 12,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 1152,
+      "sheetH": 96,
+      "loop": false
+    },
+    "atk3": {
+      "frames": 14,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 1344,
+      "sheetH": 96,
+      "loop": false
+    },
+    "dodge": {
+      "frames": 16,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 1536,
+      "sheetH": 96,
+      "loop": false
+    },
+    "block": {
+      "frames": 2,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 192,
+      "sheetH": 96,
+      "loop": true
+    },
+    "cast": {
+      "frames": 6,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 576,
+      "sheetH": 96,
+      "loop": false
+    },
+    "hurt": {
+      "frames": 4,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 384,
+      "sheetH": 96,
+      "loop": false
+    },
+    "dead": {
+      "frames": 12,
+      "frameW": 96,
+      "frameH": 96,
+      "sheetW": 1152,
+      "sheetH": 96,
+      "loop": false
+    }
+  }
+}
