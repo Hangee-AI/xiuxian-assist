@@ -916,7 +916,7 @@ function playOpening() {
 /* ---------------------------- 入墟 ---------------------------- */
 function enter() {
   document.body.classList.remove('title-mode');
-  // W7-B5：到站过场代替旧「推门 + 整页消失」；目的地是山门云阶，盖层不超过 1.2s。
+  // W7-B5：到站过场代替旧「推门 + 整页消失」；目的地是山门，盖层不超过 1.2s。
   introEl?.classList.add('gate-open');
   flushSaveFromDisk();
   const q = new URLSearchParams(location.search);
@@ -962,7 +962,7 @@ function openYujianFromTitle() {
 /* J-00E/J-01：首次进标题页提示一次「云游 · 御剑」；关掉或下次进入都不再出现。 */
 function setupYujianHint() {
   const hint = document.getElementById('title-yujian-hint');
-  if (!hint) return;
+  if (!hint) return; // R-31 A-05：常驻云游 toast 已撤，入口收进「更多」
   let seen = false;
   try { seen = !!localStorage.getItem(YUJIAN_HINT_KEY); } catch { /* 隐私模式按首次处理 */ }
   if (seen) return;
@@ -977,145 +977,28 @@ function setupYujianHint() {
   });
 }
 
-/* ---------------------------- 标题页 2.0（W7-A3） ----------------------------
-   首帧「山门」已由 index.html 内联脚本立刻挂载；这里延迟挂载「云游 / 后山」两帧，
-   每 7.2 秒交叉淡入并重新起慢推（9.2s ease-out），全程不碰路由与存档 key。
-   W7-B8F：云游/后山两帧已接 B1 主视觉（public/assets/art/w7/，横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
-const TITLE_EXTRA_FRAMES = [
-  {
-    id: 'yun',
-    portraitWebp: './assets/art/w7/keyart-yujian-9x16.webp 1080w',
-    webpSrcset: './assets/art/w7/keyart-yujian-16x9.webp 1920w',
-    src: './assets/art/w7/keyart-yujian-16x9.webp',
-  },
-  {
-    id: 'back',
-    portraitWebp: './assets/art/w7/keyart-backhill-9x16.webp 1080w',
-    webpSrcset: './assets/art/w7/keyart-backhill-16x9.webp 1920w',
-    src: './assets/art/w7/keyart-backhill-16x9.webp',
-  },
-];
-
+/* ---------------------------- 标题页（R-31 A-01） ----------------------------
+   首页恢复旧版动态背景：keyart-v3-a 主视觉 + gate-lite 动效层（不再三帧轮换）。
+   三张 B1 keyart 已挪去等待页（src/wait-screen.js）；不碰路由与存档 key。 */
 let titleHoverPlays = 0;
-
-function buildTitleFrame(def) {
-  const frame = document.createElement('div');
-  frame.className = 'tb-frame';
-  frame.id = `tb-${def.id}`;
-  frame.dataset.frame = def.id;
-  const pic = document.createElement('picture');
-  if (def.portraitWebp) {
-    const pw = document.createElement('source');
-    pw.media = '(orientation: portrait)';
-    pw.type = 'image/webp';
-    pw.sizes = '100vw';
-    pw.srcset = def.portraitWebp;
-    pic.appendChild(pw);
-  }
-  if (def.portraitJpg) {
-    const pj = document.createElement('source');
-    pj.media = '(orientation: portrait)';
-    pj.sizes = '100vw';
-    pj.srcset = def.portraitJpg;
-    pic.appendChild(pj);
-  }
-  if (def.webpSrcset) {
-    const webp = document.createElement('source');
-    webp.type = 'image/webp';
-    webp.sizes = '100vw';
-    webp.srcset = def.webpSrcset;
-    pic.appendChild(webp);
-  }
-  const img = document.createElement('img');
-  img.width = 1920;
-  img.height = 1080;
-  img.alt = '';
-  img.decoding = 'async';
-  img.sizes = '100vw';
-  if (def.jpgSrcset) img.srcset = def.jpgSrcset;
-  img.src = def.src;
-  pic.appendChild(img);
-  frame.appendChild(pic);
-  return frame;
-}
 
 function setupTitleBackdrop() {
   const bg = document.getElementById('title-bg');
   if (!bg) return;
-  const frameList = () => [...bg.querySelectorAll('.tb-frame')];
-  const dots = [...document.querySelectorAll('#title-scenes span')];
-  const prefersReduce = () =>
-    document.documentElement.dataset.motion === 'reduce' ||
-    !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let idx = 0;
-  let timer = null;
-  let mounted = false;
-
-  const setScene = (i) => {
-    const list = frameList();
-    if (!list.length) return;
-    idx = ((i % list.length) + list.length) % list.length;
-    list.forEach((f, k) => {
-      if (k === idx) {
-        f.classList.remove('active');
-        void f.offsetWidth; /* 重起慢推 */
-        f.classList.add('on', 'active');
-      } else {
-        f.classList.remove('on', 'active');
-      }
-    });
-    const id = list[idx].dataset.frame;
-    dots.forEach((d) => d.classList.toggle('on', d.dataset.scene === id));
-  };
-
-  const canCycle = () =>
-    frameList().length > 1 && !prefersReduce() && !document.hidden &&
-    !introEl?.classList.contains('gate-open') && !introEl?.classList.contains('gone');
-
-  const schedule = () => {
-    clearTimeout(timer);
-    if (!canCycle()) return;
-    const ms = readSettings().quality === 'low' ? 9000 : 7200;
-    timer = window.setTimeout(() => {
-      if (canCycle()) setScene(idx + 1);
-      schedule();
-    }, ms);
-  };
-
-  const mountRest = () => {
-    if (mounted) return;
-    mounted = true;
-    for (const def of TITLE_EXTRA_FRAMES) {
-      if (!bg.querySelector(`.tb-frame[data-frame="${def.id}"]`)) bg.appendChild(buildTitleFrame(def));
-    }
-    if (!prefersReduce()) {
-      setScene(0);
-      schedule();
-    }
-  };
-
-  /* 等首帧落定（或 1.2 秒兜底）再拉第二、三帧，不和首屏抢带宽。 */
-  const gateImg = bg.querySelector('.tb-frame[data-frame="gate"] img');
-  if (gateImg) {
-    const kick = () => window.setTimeout(mountRest, 260);
-    if (gateImg.complete && gateImg.naturalWidth) kick();
-    else {
-      gateImg.addEventListener('load', kick, { once: true });
-      gateImg.addEventListener('error', kick, { once: true });
-      window.setTimeout(kick, 1200);
-    }
-  } else {
-    window.setTimeout(mountRest, 300);
+  const art = bg.querySelector('.title-v3-art');
+  const mark = () => { if (art) art.classList.add('ready'); };
+  if (art && art.complete && art.naturalWidth) mark();
+  else if (art) {
+    art.addEventListener('load', mark, { once: true });
+    art.addEventListener('error', mark, { once: true });
   }
-  document.addEventListener('visibilitychange', schedule);
-
-  /* 诊断口：给验收脚本读当前帧与切换次数（不参与玩法 / 存档）。 */
+  /* 诊断口：给验收脚本读当前背景与切换次数（不参与玩法 / 存档）。 */
   window.__titleA3 = {
-    version: '2.0',
-    get frames() { return frameList().map((f) => f.dataset.frame); },
-    get active() { return frameList()[idx]?.dataset.frame || 'gate'; },
-    get cyclable() { return canCycle(); },
-    next() { setScene(idx + 1); schedule(); },
+    version: '3.0-old-v3a',
+    get frames() { return ['v3a']; },
+    get active() { return 'v3a'; },
+    get cyclable() { return false; },
+    next() {},
     hoverPlays() { return titleHoverPlays; },
   };
 }
@@ -1225,9 +1108,20 @@ function boot() {
   });
   setupMenuHoverSfx();
   setupTitleBackdrop();
+  /* R-31 A-05：更多 ▾ 展开二级入口；更新笺文案跟 site_news 版本走，不再硬编码 rc.9。 */
+  const moreBtn = document.getElementById('menu-more');
+  const morePanel = document.getElementById('title-secondary');
+  moreBtn?.addEventListener('click', () => {
+    if (!morePanel) return;
+    const open = morePanel.hidden;
+    morePanel.hidden = !open;
+    moreBtn.setAttribute('aria-expanded', String(open));
+    moreBtn.textContent = open ? '收起 ▴' : '更多 ▾';
+  });
+  const newsBtn = document.getElementById('menu-news');
+  if (newsBtn) newsBtn.textContent = `本版新事 · ${NEWS.version || '1.0.0-rc.11'} 更新了什么`;
   /* W7-C1：标题页主题曲《入墟》（72 s 无缝循环，跟随音量/静音设置） */
   startTitleTheme();
-  setupYujianHint();
   /* W7-B5：悬停/聚焦入口时预取目的地主视觉，过场第一帧不空等。 */
   const prewarmPairs = [
     ['menu-yujian', 'yujian'], ['menu-shijing', 'backhill'], ['menu-new', 'title'], ['menu-continue', 'title'],

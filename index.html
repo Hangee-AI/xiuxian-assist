@@ -478,7 +478,23 @@
         } catch (e) { /* 隐私模式或坏设置：按默认档 */ }
       })();
     </script>
-    </head>
+      <style id="r31-title-style">
+    .title-v3-art { position:absolute; inset:0; }
+    #title-bg .title-bg-motion { opacity:.55; mix-blend-mode:screen; }
+    .title-more-row { margin-top: 10px; display:flex; justify-content:center; }
+    .title-more-btn { min-height:44px; padding:0 22px; border:1px solid rgba(232,201,138,.34); border-radius:999px; background:rgba(8,12,18,.46); color:rgba(242,230,201,.86); font:inherit; font-size:13px; letter-spacing:.2em; cursor:pointer; }
+    .title-more-btn:hover,.title-more-btn:focus-visible { border-color:var(--gold-hi,#f0d79a); color:#fff8e6; }
+    .title-secondary[hidden] { display:none !important; }
+    .title-secondary { max-width: 470px; margin: 12px auto 0; }
+    .title-foot-line { margin: 10px 0 4px; text-align:center; }
+    #menu-news { background:none; border:0; color:var(--gold,#d8b877); font:inherit; font-size:12px; letter-spacing:.08em; cursor:pointer; text-decoration:underline; text-underline-offset:4px; min-height:44px; }
+    .title-foot .title-keys { display:none; }
+    @media (max-width:640px) {
+      .title-secondary { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .title-foot { padding-bottom: 8px; }
+    }
+  </style>
+</head>
   <body class="title-mode">
     <div id="app">
       <div id="vignette"></div>
@@ -497,44 +513,10 @@
 
       <div id="intro">
         <div class="title-bg" id="title-bg" aria-hidden="true">
+          <img class="title-v3-art" src="./assets/scenes/keyart-v3-a.jpg"
+               srcset="./assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w"
+               sizes="100vw" alt="" fetchpriority="high" decoding="async" />
           <img class="title-bg-motion ready" src="./assets/scenes/gate-lite.webp" alt="" />
-          <script>
-            /* W7-A3 标题页 2.0：第一帧「山门」在解析到这里时立刻挂载，不等 load / 字体 / 模块脚本，
-               保证首屏 ≤1.5 秒可见；云游 / 后山两帧由 main.js 稍后挂载并开始慢推交叉淡入。
-               W7-B8F：首帧已接 B1 keyart-title（横 1920×1080 / 竖 1080×1920）；按 W7-K1 瘦身口径只留 WebP。 */
-            (function () {
-              var host = document.getElementById('title-bg');
-              if (!host) return;
-              var frame = document.createElement('div');
-              frame.className = 'tb-frame on active';
-              frame.id = 'tb-gate';
-              frame.dataset.frame = 'gate';
-              var pic = document.createElement('picture');
-              var portraitWebp = document.createElement('source');
-              portraitWebp.media = '(orientation: portrait)';
-              portraitWebp.type = 'image/webp';
-              portraitWebp.sizes = '100vw';
-              portraitWebp.srcset = './assets/art/w7/keyart-title-9x16.webp 1080w';
-              var webp = document.createElement('source');
-              webp.type = 'image/webp';
-              webp.sizes = '100vw';
-              webp.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
-              var img = document.createElement('img');
-              img.width = 1920;
-              img.height = 1080;
-              img.alt = '';
-              img.decoding = 'async';
-              img.fetchPriority = 'high';
-              img.sizes = '100vw';
-              img.srcset = './assets/art/w7/keyart-title-16x9.webp 1920w';
-              img.src = './assets/art/w7/keyart-title-16x9.webp';
-              pic.appendChild(portraitWebp);
-              pic.appendChild(webp);
-              pic.appendChild(img);
-              frame.appendChild(pic);
-              host.appendChild(frame);
-            })();
-          </script>
         </div>
         <div class="title-shade" aria-hidden="true"></div>
         <div class="title-shell">
@@ -557,23 +539,18 @@
               <span class="ti-en">NEW LIFE</span>
             </button>
           </nav>
-          <p class="title-quick">新开一世 · 先过山门（进场可跳过），再叩门入宗落第一笔；旧命簿从「继续命途」接上</p>
-          <button type="button" id="menu-news" style="margin:2px auto 10px;display:block;background:none;border:0;color:var(--gold,#d8b877);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;text-decoration:underline;text-underline-offset:4px">本版新事 · 1.0.0-rc.9 更新了什么</button>
-
-          <div class="title-secondary" role="group" aria-label="更多入口">
-            <button type="button" id="menu-yujian">云游</button>
-            <button type="button" id="menu-shijing">后山秘境</button>
-            <button type="button" id="menu-ledger">命簿</button>
-            <button type="button" id="menu-share">分享卡</button>
+          <div class="title-more-row">
+            <button type="button" id="menu-more" class="title-more-btn" aria-expanded="false" aria-controls="title-secondary">更多 ▾</button>
+          </div>
+          <div class="title-secondary" id="title-secondary" role="group" aria-label="更多入口" hidden>
             <button type="button" id="menu-saves">存档</button>
             <button type="button" id="menu-settings">设置</button>
             <button type="button" id="menu-about">说明</button>
             <button type="button" id="menu-credits">制作名单</button>
-          </div>
-
-          <div class="title-hint" id="title-yujian-hint" hidden role="status" aria-live="polite">
-            <button type="button" class="th-open" id="title-yujian-open">云游 · 御剑已接入主游戏 · 点此御剑入山</button>
-            <button type="button" class="th-close" id="title-yujian-close" aria-label="关闭这条提示">×</button>
+            <button type="button" id="menu-share">分享卡</button>
+            <button type="button" id="menu-ledger">命簿</button>
+            <button type="button" id="menu-yujian">云游 · 御剑</button>
+            <button type="button" id="menu-shijing">后山秘境</button>
           </div>
 
           <div class="title-save">
@@ -591,6 +568,9 @@
               <span>建议全屏 · 键鼠 / 触屏</span>
               <span id="title-version"></span>
             </div>
+            <div class="title-foot-line">
+              <button type="button" id="menu-news">本版新事 · 1.0.0-rc.11 更新了什么</button>
+            </div>
             <div class="title-legal" aria-label="合规与授权">
               <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>
               <button type="button" data-legal-open="health">健康游戏忠告</button>
@@ -602,11 +582,6 @@
         </div>
 
         <div class="title-rail" aria-hidden="true">残卷命簿 · 因果自记</div>
-        <div class="title-scenes" id="title-scenes" aria-hidden="true">
-          <span data-scene="gate" class="on">壹 · 山门</span>
-          <span data-scene="yun">贰 · 云游</span>
-          <span data-scene="back">叁 · 后山</span>
-        </div>
 
         <button type="button" id="legal-age-badge" class="legal-age-badge" aria-label="适龄提示 12+"></button>
         <div id="health-notice" class="health-notice" role="region" aria-label="健康游戏忠告" hidden></div>

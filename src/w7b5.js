@@ -11,17 +11,19 @@
  * 轻量版判定：设置 quality=low / reduceMotion / ?lite=1 / Save-Data / 2G-3G。
  * 轻量版不拉目的地主视觉、不跑模糊与大幅动画，只留短墨迹 + 题字。
  * ------------------------------------------------------------------ */
-export const W7B5_VERSION = 'w7-b5.1';
+import { showWait } from './wait-screen.js';
+export const W7B5_VERSION = 'w7-b5.2-wait';
+
 
 export const W7B5_DESTINATIONS = Object.freeze({
   title: {
     key: 'title', art: 'title', accent: '#e8c98a', ink: '#10202a',
-    kicker: '灵墟 · 山门', title: '山门云阶', sub: '石阶自云里下来，人自石阶上进去。',
+    kicker: '灵墟 · 山门', title: '山门', sub: '风从石阶上来，云在脚下慢慢散。',
     tip: '沿石阶往上，宗门在云海尽头。',
   },
   scenes: {
     key: 'scenes', art: 'title', accent: '#e8c98a', ink: '#10202a',
-    kicker: '灵墟 · 仙途', title: '山门云阶', sub: '第一笔落在这里，往后各凭灵根。',
+    kicker: '灵墟 · 仙途', title: '山门', sub: '第一笔落在这里，往后各凭灵根。',
     tip: '先看画，再落第一笔。',
   },
   yujian: {
@@ -211,6 +213,19 @@ export function transitionTo(href, key, opts = {}) {
     return;
   }
   if (trState.active) return;
+  /* R-31 A-02：离页转场统一走新等待页（三张 keyart + 进度条 + 跑步小人 + 小提示，≥2.4s，可跳过）。
+     诊断预览（previewTransition）仍保留旧的墨迹/静帧实现。 */
+  if (!opts.preview && !opts.hold) {
+    const startedAt = performance.now();
+    trState = { active: true, key: dest.key, startedAt, duration: Math.max(2400, Number(opts.minMs) || 2400), lite: mode.lite, skipped: false, done: false, wait: true };
+    window.__lxTransition = trState;
+    try { document.dispatchEvent(new CustomEvent('lx:transition-start', { detail: { ...trState } })); } catch { /* ignore */ }
+    showWait({
+      href, replace: opts.replace, minMs: Number(opts.minMs) || 2400,
+      kicker: dest.kicker, title: dest.title, phase: `前往 · ${dest.title}`,
+    });
+    return;
+  }
   ensureTransitionStyle();
   const lite = mode.lite || !!opts.lite;
   const preview = !!opts.preview;
@@ -378,92 +393,31 @@ export function cancelTransition() {
 export function playSceneTransition(opts = {}) {
   if (typeof document === 'undefined') { opts.onSwap?.(); opts.onDone?.(); return; }
   const mode = detectMode(opts);
-  const lite = mode.lite || !!opts.lite;
   const reduced = mode.reduced || !!opts.reduced;
   if (reduced) {
     opts.onSwap?.();
     opts.onDone?.();
-    window.__lxSceneTransition = { active: false, lite: true, reduced: true, duration: 0, skipped: false };
+    window.__lxSceneTransition = { active: false, lite: true, reduced: true, duration: 0, skipped: false, done: true };
     return;
   }
-  ensureTransitionStyle();
-  const dur = lite ? 300 : 760;
-  const swapAt = lite ? 150 : 500;
-  const name = opts.name || '';
-  const sub = opts.sub || '';
-  const kicker = opts.kicker || '灵墟 · 仙途';
-  const root = document.createElement('div');
-  root.className = 'lx-tr scene-tr' + (lite ? ' lite' : '') + (opts.still ? ' still' : '');
-  root.setAttribute('role', 'status');
-  root.setAttribute('aria-live', 'polite');
-  root.setAttribute('aria-label', `前往 ${name || kicker}`);
-  root.style.setProperty('--lx-accent', opts.accent || '#e8c98a');
-  root.style.setProperty('--x', opts.x != null ? `${Math.round(opts.x)}px` : '50%');
-  root.style.setProperty('--y', opts.y != null ? `${Math.round(opts.y)}px` : '50%');
-  let artHtml = '';
-  if (!lite) {
-    const src = opts.img || '';
-    const srcset = opts.srcset || '';
-    const img = src
-      ? `<img src="${src}"${srcset ? ` srcset="${srcset}" sizes="100vw"` : ''} alt="" decoding="async">`
-      : '';
-    artHtml = `<div class="lx-tr-art" style="background:radial-gradient(ellipse at 50% 44%, ${opts.ink || '#10202a'}, #04060a 72%)">${img}</div>`;
-  } else {
-    artHtml = `<div class="lx-tr-art" style="background:radial-gradient(ellipse at 50% 44%, ${opts.ink || '#10202a'}, #04060a 72%)"></div>`;
-  }
-  root.innerHTML = `
-    ${artHtml}
-    <div class="lx-tr-wash"></div>
-    <div class="lx-tr-shade"></div>
-    <div class="lx-tr-card">
-      <div class="lx-tr-kicker">${kicker}</div>
-      <div class="lx-tr-title">${name}</div>
-      <div class="lx-tr-ink"></div>
-      <div class="lx-tr-sub">${sub}</div>
-      <div class="lx-tr-hint">${lite ? '轻量过场 · 轻点即达' : '轻点任意处 · 立即抵达'}</div>
-    </div>`;
-  document.body.appendChild(root);
-  const startedAt = performance.now();
-  const st = { active: true, lite, reduced: false, duration: dur, name, startedAt, swapped: false, skipped: false, done: false };
+  /* R-31 A-02：站内换景也走新等待页（舆图切场景 / 进后山 / 剑冢 / 渡劫台 / 云游）。 */
+  const st = { active: true, lite: mode.lite, reduced: false, duration: Math.max(2400, Number(opts.minMs) || 2400), name: opts.name || '', startedAt: performance.now(), swapped: false, skipped: false, done: false };
   window.__lxSceneTransition = st;
   try { document.dispatchEvent(new CustomEvent('lx:scene-transition-start', { detail: { ...st } })); } catch { /* ignore */ }
-  let finished = false;
-  let swapped = false;
-  let swapTimer = 0;
-  let endTimer = 0;
-  const doSwap = () => {
-    if (swapped) return;
-    swapped = true;
-    st.swapped = true;
-    try { opts.onSwap?.(); } catch (e) { console.error('[w7b5] onSwap', e); }
-  };
-  const cleanup = () => {
-    window.removeEventListener('keydown', onKey, true);
-    root.removeEventListener('pointerdown', onSkip, true);
-    clearTimeout(swapTimer);
-    clearTimeout(endTimer);
-  };
-  const finish = (skipped) => {
-    if (finished) return;
-    finished = true;
-    st.skipped = !!skipped;
-    st.done = true;
-    st.active = false;
-    st.endedAt = performance.now();
-    cleanup();
-    doSwap();
-    try { root.remove(); } catch { /* ignore */ }
-    try { document.dispatchEvent(new CustomEvent('lx:scene-transition-end', { detail: { ...st } })); } catch { /* ignore */ }
-    try { opts.onDone?.(); } catch (e) { console.error('[w7b5] onDone', e); }
-  };
-  const onSkip = (e) => { if (e && e.preventDefault) e.preventDefault(); finish(true); };
-  const onKey = (e) => { if (e.key !== 'Tab') finish(true); };
-  root.addEventListener('pointerdown', onSkip, true);
-  window.addEventListener('keydown', onKey, true);
-  swapTimer = setTimeout(doSwap, swapAt);
-  if (!opts.hold && !(typeof window !== 'undefined' && window.__lxSceneHold)) {
-    endTimer = setTimeout(() => finish(false), dur);
-  }
+  showWait({
+    minMs: Number(opts.minMs) || 2400,
+    kicker: opts.kicker || '灵墟 · 换景',
+    title: opts.name || '云深不知处',
+    phase: opts.sub || '正在铺开眼前此景',
+    skipEscape: true,
+    onDone() {
+      if (st.done) return;
+      st.swapped = true; st.done = true; st.active = false; st.endedAt = performance.now();
+      try { opts.onSwap?.(); } catch (e) { console.error('[w7b5] onSwap', e); }
+      try { document.dispatchEvent(new CustomEvent('lx:scene-transition-end', { detail: { ...st } })); } catch { /* ignore */ }
+      try { opts.onDone?.(); } catch (e) { console.error('[w7b5] onDone', e); }
+    },
+  });
 }
 
 /* 只读诊断口：验收脚本与证据采集用，不改变业务行为。 */

@@ -2120,8 +2120,9 @@ function setNameGender(name, g) {
 }
 
 function needGender() {
-  /* 新开一世（?first=1）的身份/首卡统一在叩门后的 scenes 首局漏斗里问，不在全景页重复问。 */
-  if (!IS_GATE || FIRST || qs.get('nointro') === '1' || !genderGate) return false;
+  /* R-31 A-04：性别+昵称提前到进宗之前——新开一世（?first=1）也在全景页的入场之后问，
+     写完存进命簿再叩门入宗；scenes 首局漏斗看到已有性别/名字就不再弹身份层。 */
+  if (!IS_GATE || !genderGate) return false;
   const lf = saved && saved.life;
   const g = lf && lf.gender;
   return g !== '男' && g !== '女';
@@ -2262,7 +2263,7 @@ if (skipVideo) {
 } else {
   /* 看过入场就翻一次命簿：没有名字就写，有名字就预填着让你确认或改。
      新开一世（FIRST）不在全景页问身份，而是叩门后交给 scenes 首局漏斗。 */
-  gateAfterIntro = !FIRST;
+  gateAfterIntro = true; // R-31 A-04：身份在进宗前问
   introTapGate(startIntro);
 }
 

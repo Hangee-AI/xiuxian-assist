@@ -1,0 +1,89 @@
+vite v5.4.21 building for production...
+transforming...
+
+./assets/fonts/MaShanZheng-subset.woff2 referenced in ./assets/fonts/MaShanZheng-subset.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/ZCOOLXiaoWei-subset.woff2 referenced in ./assets/fonts/ZCOOLXiaoWei-subset.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/LXGWWenKai-subset.woff2 referenced in ./assets/fonts/LXGWWenKai-subset.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 129 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              39.06 kB │ gzip:  10.82 kB
+dist/assets/gate-lite-CvrmtZB1.webp         163.73 kB
+dist/assets/index-ZGnJuis7.css               62.58 kB │ gzip:  13.14 kB
+dist/assets/share-card-DKqUF-0a.js           22.18 kB │ gzip:   8.33 kB
+dist/assets/index-DhbXvhUI.js               121.87 kB │ gzip:  48.29 kB
+dist/assets/share-card-model-D215VGg1.js  1,054.19 kB │ gzip: 703.07 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 28.65s
+✓ pfx-lite.js 打包完成：244 个特效 / 21 个分类
+✓ dist/abyss.html + dist/abyss.js (846 KB)
+! 跳过烬灯（jindeng.html）：根 jindeng.html 缺失，烬灯页面不在本次发布包内
+✓ dist/backhill.html + backhill.js (883 KB)
+✓ dist/dungeon.html
+· dist/jindeng.html 未生成（已知不含：缺根 jindeng.html）
+missing asset: lantern-stone.glb
+missing asset: tower-low.glb
+missing asset: wolf.glb
+missing asset: gate-ruin.glb
+missing asset: stele.glb
+missing asset: pillar-broken.glb
+missing asset: pillar-fallen.glb
+missing asset: pillar-tall.glb
+missing asset: rubble-pile.glb
+missing asset: wall-niche.glb
+missing asset: wall.glb
+missing asset: banner.glb
+missing asset: statue-hand.glb
+✓ dist/secret-realm.html + secret-realm.js (0.93 MB)
+- assets/scenes/alchemy-v3.png (1345 KB)
+- assets/scenes/cave-v3.png (1231 KB)
+- assets/scenes/forest-v3.png (1336 KB)
+- assets/scenes/fu-v3.png (951 KB)
+- assets/scenes/gate-v3.png (1285 KB)
+- assets/scenes/keyart-v3-a.png (2116 KB)
+- assets/scenes/keyart-v3-b.png (2105 KB)
+- assets/scenes/keyart-v3-c.png (2071 KB)
+- assets/scenes/library-v3.png (1452 KB)
+- assets/scenes/plaza-v3.png (1210 KB)
+- assets/scenes/realm-v3.png (1364 KB)
+- assets/scenes/sect-map-v3.png (1269 KB)
+- assets/scenes/shop-v3.png (1439 KB)
+- assets/scenes/tribulation-v3.png (1182 KB)
+- assets/scenes/zhen-v3.png (1533 KB)
+清理未引用场景 PNG：15 个 · 21.38 MB
+清理历史 hash 产物：0 个 · 0.0 KB
+✓ 后山秘境构建完成：shijing.js(3956 KB) · dist/shijing.js(2646 KB) · dist/shijing.html(52 KB)
+✓ dist/petal-2d.js (121 KB) · 2D 版仅保留 JS，入口跳 3D
+✓ dist/petal2d.html + dist/petal2d.js (74 KB) · 根 petal2d.js (118 KB)
+✓ 云游构建完成：yujian.js(1.23 MB) · dist/yujian.js(697 KB) · dist/yujian.html(49 KB)
+✓ 清理未引用场景 PNG 15 个 · 21.38 MB
+✓ dist/viewer.html(1888 KB) + dist/walk.html(1912 KB) + dist/model.js(565 KB) + workers
+✓ 共享 chunk 构建：7 入口 + 15 chunk · 共 4.90 MB
+    2299 KB  chunks/chunk-HAYW3YCZ.js
+     724 KB  scenes.js
+     689 KB  chunks/chunk-CPQGRCOT.js
+     236 KB  abyss.js
+     235 KB  backhill.js
+     216 KB  secret-realm.js
+     119 KB  shijing.js
+     112 KB  yujian.js
+W7-K1 slim-dist：
+  dist = /home/user/lingxu/dist
+  cg_dedupe                  58    12.58 ->    0.00 MiB  (- 12.58)
+  art_w7_dedupe               6     2.26 ->    0.00 MiB  (-  2.26)
+  icons_runtime             404     0.55 ->    0.00 MiB  (-  0.55)
+  unused_derivatives         21     6.61 ->    0.00 MiB  (-  6.61)
+  scenes_root_webp           22    10.01 ->    4.30 MiB  (-  5.71)
+  scenes_resp_webp           52     3.22 ->    1.67 MiB  (-  1.55)
+  endings_webp                8     2.43 ->    0.51 MiB  (-  1.91)
+  h04r_webp                  15     0.49 ->    0.20 MiB  (-  0.29)
+  npc_w7_webp                16     2.55 ->    2.25 MiB  (-  0.30)
+  stale_hash_assets           0     0.00 ->    0.00 MiB  (-  0.00)
+  bgm_reencode                5     7.32 ->    3.99 MiB  (-  3.33)
+  合计 -35.10 MiB（48.04 -> 12.93 MiB）

@@ -685,8 +685,9 @@ export const yearsLeft = (state) => Math.max(0, ensure(state).span - ensure(stat
    口径只在这里算一次——UI 的 guideWayDue / 兜底卡都读它，别再各自写年份条件。 */
 export const WAY_DUE_YEAR = 18;
 export function wayPickDue(state) {
-  const l = ensure(state);
-  return !l.way && l.year >= WAY_DUE_YEAR;
+  // R-31 A-06：删「修行路线·择路」四选一——不再强制抽 w_pick；玩法倾向由玩家行为自然形成。
+  // 老档里的 l.way 保留读入（旧卡/旧天赋兼容），新档不再写「择定剑修」类 flag。
+  return false;
 }
 
 /* 这段时间一共过了几年：UI 层取走做「寿元 −N」特效。
@@ -6083,7 +6084,7 @@ export function drawEvent(state, sceneId, force = false) {
   //        旧卡一张不改、骨架相对顺序不变，主线/首账最多顺延一拍照常补上。
   if (l.origin && l.story && l.story.lastBeatAt > 0 &&
       ((l.year >= 16 && l.year <= 18) || (l.year >= 22 && l.year <= 60) || (l.year > 60 && (l.drawN || 0) <= 50)) &&
-      (l.year < 18 || (l.run && l.way)) &&
+      true && // R-31 A-06：不再等择路，H-01 副卡照常从 17 岁接
       l.year - (l.h01At || 0) >= 1) {
     const h01SeenN = EVENTS.reduce((n, e) => n + (e.id.startsWith('r27_h01_') && l.seen[e.id] ? 1 : 0), 0);
     if (h01SeenN < 8) {

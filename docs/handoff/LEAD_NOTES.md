@@ -1,3 +1,11 @@
+## R-31 A 批（12 卡）· 1.0.0-rc.11 重建回执（2026-12-23）
+
+- **交付**：A-01..A-12 全做，源码+报告+对照截图包在 `relay/r31-a`；对照包 `docs/review/r31-a/R31-A-before-after-screenshots.zip`（before rc.10 线上 10 张 / after rc.11 dist 18 张，1440+390）。
+- **玩家可见变化**：① 首页回旧 `keyart-v3-a` + `gate-lite` 动态背景，菜单收成 继续/新开/更多，更新笺在页脚且显示 `1.0.0-rc.11`；② 转场是新的三图轮换等待页（进度条+跑步小人+小提示，≥2.4s 可跳过）；③ 身份前置到山门全景（山门图压暗+轻雾，「启航」）；④ 命格改签筒抽一支，出身改 6 槽位摇签（含锁定项）；⑤ 事件卡成视觉小说：场景大背景+左侧旧立绘+底对话逐句+右下小选项；⑥ 测灵根不再自动弹窗，6.4s 仪式由玩家亲手按石触发；⑦ 立绘默认全回 `assets/npc` 旧库，W7B3/H04R 开关关。
+- **验证**：build、release:check、validate-content 0 ERROR、metrics:gate 硬门槛 24/24、test-fates 87/0、test-endings 107/0、test-first-hour 88/0(WARN1) 通过；`scripts/r31-shots.mjs` 双视口新流程 0 pageerror。
+- **没做到**：`test-fate-flip`（仍按旧流程点首卡可见 `[data-ev]`）、qa-walk、test-first-card、test-title-page 未适配新 UI 流程，均如实写在 REPORT_R31_A.md，未删/放宽断言；未推发布、未跑线上 verify-live（线上仍 rc.10）。A-06 行为倾向面板未新建（旧 `l.way` 兼容读入）。
+- **待 lead**：审 `relay/r31-a` 与截图包后决定是否推发布；旧流程测试脚本需按新交互统一适配（或允许本轮保留旧选择器兼容层）；R25 方向/音效挑选/剪映授权/真人试玩/Steam 信息仍待用户。
+
 ## R-30 批 1 · 1.0.0-rc.10 回执（2026-12-22）
 
 - **玩家 5 分钟内看到**：① 事件卡选项悬停上浮 2px + 金边 +「选它 →」、按下/数字键下沉高亮（`docs/review/r30-cards/after/after-1440-02-card-hover.png`、`after-390-02-card-hover.png`、`after-1440-03-card-active.png`）；② 结果页分拍出现 + 得/失/寿元三色统一筹码 + 寿元/道行 300ms 滚动（`after-1440-04-result.png`、`after-390-04-result.png`、`after-1440-04-result-reduced.png`）；③ 5 个关键瞬间：首卡「第 1 张 · 引子」、首次叫住金线上滑、第一笔账因果弹跳+toast、破境成算条+筹码、大限「这一世 N 年·M 张卡·几笔账」+吸底重入轮回；H-01 实拍 `after/h01-1440-16-first-card.png`、`h01-1440-17.png`、`h01-1440-18.png`、`h01-1440-19.png`、`h01-390-17.png`；rc.10 更新笺已进 `src/site_news.js`。

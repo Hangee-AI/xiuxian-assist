@@ -1,0 +1,12 @@
+TITLE 1440 after {"ver":"3.0-old-v3a","frames":["v3a"],"bg":"./assets/scenes/keyart-v3-a.jpg","motion":"./assets/gate-lite-CvrmtZB1.webp","mored":false,"news":"本版新事 · 1.0.0-rc.11 更新了什么","buttons":4}
+WAIT 1440 after {"v2":true,"wait":true,"path":"/","pano":false,"img":"./assets/art/w7/keyart-title-16x9.jpg","tip":"闭关闭的是门，不是心；心不静，坐十年也白坐。"}
+CARD 1440 after {"title":"你从哪儿来","hasVN":true,"portrait":false,"shake":true,"slots":6,"locked":4}
+RESULT 1440 after { title: '你从哪儿来', hasVN: true }
+FATE 1440 after { cards: 1, drawn: 'fuyuan', confirm: true }
+DONE 1440 after errs=0 
+TITLE 390 after {"ver":"3.0-old-v3a","frames":["v3a"],"bg":"./assets/scenes/keyart-v3-a.jpg","motion":"./assets/gate-lite-CvrmtZB1.webp","mored":false,"news":"本版新事 · 1.0.0-rc.11 更新了什么","buttons":4}
+WAIT 390 after {"v2":true,"wait":true,"path":"/","pano":false,"img":"./assets/art/w7/keyart-title-16x9.jpg","tip":"灵根只定起点，走多远看你怎么用这一世。"}
+CARD 390 after {"title":"你从哪儿来","hasVN":true,"portrait":false,"shake":true,"slots":6,"locked":4}
+RESULT 390 after { title: '你从哪儿来', hasVN: true }
+FATE 390 after { cards: 1, drawn: 'fuyuan', confirm: true }
+DONE 390 after errs=0 
