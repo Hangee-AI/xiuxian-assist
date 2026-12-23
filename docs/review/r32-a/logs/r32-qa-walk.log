@@ -1,0 +1,204 @@
+构建：{"indexJs":"assets/index-DojgHIni.js","indexCss":"assets/index-ZGnJuis7.css","webVersion":"","scenesSha1":"d2139bdd3a3d7f3878cc7cb82b5326c67732cf03","scenesBytes":749737}
+
+========== 视口 1440x900 ==========
+PASS 1440x900 标题页加载
+PASS 1440x900 标题页无横向溢出 · scrollW=1440 innerW=1440
+PASS 1440x900 标题页版本号显示 · v1.0.0-rc.12 · 存档只留本机
+PASS 1440x900 无存档时 继续命途 禁用、新开一世 可见
+PASS 1440x900 标题 menu-settings 打开面板 · title=设置 w=560/1440
+PASS 1440x900 标题 menu-settings 面板标题 · 设置
+PASS 1440x900 标题 menu-settings 可关闭
+PASS 1440x900 标题 menu-saves 打开面板 · title=存档 · 三档 w=680/1440
+PASS 1440x900 标题 menu-saves 面板标题 · 存档 · 三档
+PASS 1440x900 标题 menu-saves 可关闭
+PASS 1440x900 标题 menu-about 打开面板 · title=说明 w=560/1440
+PASS 1440x900 标题 menu-about 面板标题 · 说明
+PASS 1440x900 标题 menu-about 可关闭
+PASS 1440x900 标题 menu-credits 打开面板 · title=制作名单 w=560/1440
+PASS 1440x900 标题 menu-credits 面板标题 · 制作名单
+PASS 1440x900 标题 menu-credits 可关闭
+PASS 1440x900 白簿点分享卡给提示（不弹空面板） · 此簿尚白，还没有可分享的结局。
+PASS 1440x900 标题 menu-ledger 打开面板 · title=命簿 w=560/1440
+PASS 1440x900 标题 menu-ledger 面板标题 · 命簿
+PASS 1440x900 标题 menu-ledger 可关闭
+PASS 1440x900 新开一世进山门全景 · /panorama.html?first=1
+PASS 1440x900 跳过开场后到山门全景热点 · skip=#intro-tap-skip
+PASS 1440x900 山门全景问身份（性别+昵称） · gender-gate.on
+PASS 1440x900 叩门进入主游戏 scenes · /scenes.html?first=1
+PASS 1440x900 主游戏 __scene 就绪
+PASS 1440x900 第一张卡 o_pick 以 VN 出身卡出现 · {"cardId":"o_pick","title":"你从哪儿来","vn":true,"origin":true,"opts":4}
+PASS 1440x900 出身卡摇签→选后出结算卡
+PASS 1440x900 命格签筒浮层弹出（单支签）
+PASS 1440x900 摇一签后单支落定 · {"slip":1,"id":"fuyuan"}
+PASS 1440x900 命格落定→第一笔已落
+PASS 1440x900 进入舆图
+PASS 1440x900 新一世状态（姓名/性别/年岁） · {"year":16,"span":78,"merit":0,"realm":0,"gender":"男","name":"阿青","flags":[],"no":null,"lives":null}
+PASS 1440x900 点击舆图热点先出信息纸页（当前位置/可做/谁在/待办） · 宗门广场 · 测灵根 · rows=4 · badge=2
+PASS 1440x900 测灵石→测灵根面板
+PASS 1440x900 测灵根出结果（有灵根） · 宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图
+PASS 1440x900 灵根面板可关闭
+PASS 1440x900 回舆图→舆图已就绪（底栏或剧情卡在） · {"dock":true,"ev":false,"evTitle":"","scene":"ok"}
+PASS 1440x900 舆图底栏可见
+PASS 1440x900 舆图无横向溢出 · scrollW=1440 innerW=1440
+PASS 1440x900 入口 bio 打开 · title=人物 这一世现在的样子，和身上带着的东西
+PASS 1440x900 入口 bio 标题 · 人物 这一世现在的样子，和身上带着的东西
+PASS 1440x900 入口 bio 可关闭返回舆图
+PASS 1440x900 入口 mind 打开 · title=心事 答应过的人，和答应过自己的事
+PASS 1440x900 入口 mind 标题 · 心事 答应过的人，和答应过自己的事
+PASS 1440x900 入口 mind 可关闭返回舆图
+PASS 1440x900 入口 ledger 打开 · title=因果 欠、恩、仇、约——到了日子，人和事自己会来
+PASS 1440x900 入口 ledger 标题 · 因果 欠、恩、仇、约——到了日子，人和事自己会来
+PASS 1440x900 入口 ledger 可关闭返回舆图
+PASS 1440x900 入口 bag 打开 · title=储物袋 · 灵石 38 枚
+PASS 1440x900 入口 bag 标题 · 储物袋 · 灵石 38 枚
+PASS 1440x900 入口 bag 可关闭返回舆图
+PASS 1440x900 入口 break 打开 · title=破境 · 练气 → 筑基
+PASS 1440x900 入口 break 标题 · 破境 · 练气 → 筑基
+PASS 1440x900 入口 break 可关闭返回舆图
+PASS 1440x900 入口 guide 打开 · title=入门 · 这一世怎么走
+PASS 1440x900 入口 guide 标题 · 入门 · 这一世怎么走
+PASS 1440x900 入口 guide 可关闭返回舆图
+PASS 1440x900 入口 world 打开 · title=天时 · 第 16 年
+PASS 1440x900 入口 world 标题 · 天时 · 第 16 年
+PASS 1440x900 入口 world 可关闭返回舆图
+PASS 1440x900 入口 folk 打开 · title=这一世的人
+PASS 1440x900 入口 folk 标题 · 这一世的人
+PASS 1440x900 入口 folk 可关闭返回舆图
+PASS 1440x900 入口 sect 打开 · title=宗门
+PASS 1440x900 入口 sect 标题 · 宗门
+PASS 1440x900 入口 sect 可关闭返回舆图
+PASS 1440x900 入口 mount 打开 · title=坐骑
+PASS 1440x900 入口 mount 标题 · 坐骑
+PASS 1440x900 入口 mount 可关闭返回舆图
+PASS 1440x900 入口 codex 打开 · title=百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+PASS 1440x900 入口 codex 标题 · 百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+PASS 1440x900 入口 codex 可关闭返回舆图
+PASS 1440x900 入口 achievements 打开 · title=成就 已达成 2 / 60 · 本机记录 · 换世不丢
+PASS 1440x900 入口 achievements 标题 · 成就 已达成 2 / 60 · 本机记录 · 换世不丢
+PASS 1440x900 入口 achievements 可关闭返回舆图
+PASS 1440x900 入口 archive 打开 · title=命簿 · 第 16 年
+PASS 1440x900 入口 archive 标题 · 命簿 · 第 16 年
+PASS 1440x900 入口 archive 可关闭返回舆图
+PASS 1440x900 命簿→设置页签 · 命簿 · 设置
+PASS 1440x900 设置→命簿页签切回 · 命簿 · 第 16 年
+PASS 1440x900 入口 shijing 打开页面 · /shijing.html
+PASS 1440x900 入口 shijing 可返回标题 · /index.html
+PASS 1440x900 从标题回到主游戏（shijing 往返）
+PASS 1440x900 入口 yujian 打开页面 · /yujian.html
+PASS 1440x900 入口 yujian 可返回标题 · /index.html
+PASS 1440x900 从标题回到主游戏（yujian 往返）
+PASS 1440x900 全景页（宗门广场）加载 · /panorama.html?pano=plaza&nointro=1
+PASS 1440x900 全景页有「回舆图」入口 · {"t":"‹ 回舆图","w":92.53125,"h":44,"x":70.265625,"y":100}
+PASS 1440x900 全景→回舆图
+PASS 1440x900 三张行动卡面板出现 · {"n":3,"title":"今年怎么过"}
+PASS 1440x900 三张卡→确认页 返回键文案=返回三张卡 · 再想想 · 返回三张卡
+PASS 1440x900 确认页 返回三张卡 回到手牌
+PASS 1440x900 底栏行动选项页 · seclude
+PASS 1440x900 直入行动→确认页 返回键文案=返回 · 再想想 · 返回
+PASS 1440x900 确认页 返回 回到选项页
+PASS 1440x900 大限→重入轮回 · /scenes.html?scene=gate&newlife=1
+PASS 1440x900 轮回后新一世开局（年岁重置） · {"year":16,"span":80,"merit":0,"realm":0,"gender":"未定","name":"","flags":["r30MindFirst"],"no":null,"lives":null}
+PASS 1440x900 连续游玩无未知面板 · []
+PASS 1440x900 连续游玩推进了年份 · {"iters":600,"clicks":476,"deaths":1,"events":307,"yearChoices":33,"annualCards":3,"sideBeats":0,"duels":0,"unknown":[],"snapShots":0,"startYear":null,"endYear":null,"endState":{"year":17,"span":80,"merit":0,"realm":0,"gender":"未定","name":"","flags":["r30MindFirst"],"no":null,"lives":null},"ageMs":143367}
+
+========== 视口 390x844 ==========
+PASS 390x844 标题页加载
+PASS 390x844 标题页无横向溢出 · scrollW=390 innerW=390
+PASS 390x844 标题页版本号显示 · v1.0.0-rc.12 · 存档只留本机
+PASS 390x844 无存档时 继续命途 禁用、新开一世 可见
+PASS 390x844 标题 menu-settings 打开面板 · title=设置 w=366/390
+PASS 390x844 标题 menu-settings 面板标题 · 设置
+PASS 390x844 标题 menu-settings 可关闭
+PASS 390x844 标题 menu-saves 打开面板 · title=存档 · 三档 w=366/390
+PASS 390x844 标题 menu-saves 面板标题 · 存档 · 三档
+PASS 390x844 标题 menu-saves 可关闭
+PASS 390x844 标题 menu-about 打开面板 · title=说明 w=366/390
+PASS 390x844 标题 menu-about 面板标题 · 说明
+PASS 390x844 标题 menu-about 可关闭
+PASS 390x844 标题 menu-credits 打开面板 · title=制作名单 w=366/390
+PASS 390x844 标题 menu-credits 面板标题 · 制作名单
+PASS 390x844 标题 menu-credits 可关闭
+PASS 390x844 白簿点分享卡给提示（不弹空面板） · 此簿尚白，还没有可分享的结局。
+PASS 390x844 标题 menu-ledger 打开面板 · title=命簿 w=366/390
+PASS 390x844 标题 menu-ledger 面板标题 · 命簿
+PASS 390x844 标题 menu-ledger 可关闭
+PASS 390x844 新开一世进山门全景 · /panorama.html?first=1
+PASS 390x844 跳过开场后到山门全景热点 · skip=#intro-tap-skip
+PASS 390x844 山门全景问身份（性别+昵称） · gender-gate.on
+PASS 390x844 叩门进入主游戏 scenes · /scenes.html?first=1
+PASS 390x844 主游戏 __scene 就绪
+PASS 390x844 第一张卡 o_pick 以 VN 出身卡出现 · {"cardId":"o_pick","title":"你从哪儿来","vn":true,"origin":true,"opts":4}
+PASS 390x844 出身卡摇签→选后出结算卡
+PASS 390x844 命格签筒浮层弹出（单支签）
+PASS 390x844 摇一签后单支落定 · {"slip":1,"id":"fuyuan"}
+PASS 390x844 命格落定→第一笔已落
+PASS 390x844 进入舆图
+PASS 390x844 新一世状态（姓名/性别/年岁） · {"year":16,"span":78,"merit":0,"realm":0,"gender":"男","name":"阿青","flags":[],"no":null,"lives":null}
+PASS 390x844 点击舆图热点先出信息纸页（当前位置/可做/谁在/待办） · 宗门广场 · 测灵根 · rows=4 · badge=2
+PASS 390x844 测灵石→测灵根面板
+PASS 390x844 测灵根出结果（有灵根） · 宗门广场 · 测灵根 石上余温未散，你的根骨已刻在册上。 新手指引 · 后山 × 宗门广场往北，后山秘境的门开着：点舆图
+PASS 390x844 灵根面板可关闭
+PASS 390x844 回舆图→舆图已就绪（底栏或剧情卡在） · {"dock":true,"ev":false,"evTitle":"","scene":"ok"}
+PASS 390x844 舆图底栏可见
+PASS 390x844 舆图无横向溢出 · scrollW=390 innerW=390
+PASS 390x844 入口 bio 打开 · title=人物 这一世现在的样子，和身上带着的东西
+PASS 390x844 入口 bio 标题 · 人物 这一世现在的样子，和身上带着的东西
+PASS 390x844 入口 bio 可关闭返回舆图
+PASS 390x844 入口 mind 打开 · title=心事 答应过的人，和答应过自己的事
+PASS 390x844 入口 mind 标题 · 心事 答应过的人，和答应过自己的事
+PASS 390x844 入口 mind 可关闭返回舆图
+PASS 390x844 入口 ledger 打开 · title=因果 欠、恩、仇、约——到了日子，人和事自己会来
+PASS 390x844 入口 ledger 标题 · 因果 欠、恩、仇、约——到了日子，人和事自己会来
+PASS 390x844 入口 ledger 可关闭返回舆图
+PASS 390x844 入口 bag 打开 · title=储物袋 · 灵石 38 枚
+PASS 390x844 入口 bag 标题 · 储物袋 · 灵石 38 枚
+PASS 390x844 入口 bag 可关闭返回舆图
+PASS 390x844 入口 break 打开 · title=破境 · 练气 → 筑基
+PASS 390x844 入口 break 标题 · 破境 · 练气 → 筑基
+PASS 390x844 入口 break 可关闭返回舆图
+PASS 390x844 入口 guide 打开 · title=入门 · 这一世怎么走
+PASS 390x844 入口 guide 标题 · 入门 · 这一世怎么走
+PASS 390x844 入口 guide 可关闭返回舆图
+PASS 390x844 入口 world 打开 · title=天时 · 第 16 年
+PASS 390x844 入口 world 标题 · 天时 · 第 16 年
+PASS 390x844 入口 world 可关闭返回舆图
+PASS 390x844 入口 folk 打开 · title=这一世的人
+PASS 390x844 入口 folk 标题 · 这一世的人
+PASS 390x844 入口 folk 可关闭返回舆图
+PASS 390x844 入口 sect 打开 · title=宗门
+PASS 390x844 入口 sect 标题 · 宗门
+PASS 390x844 入口 sect 可关闭返回舆图
+PASS 390x844 入口 mount 打开 · title=坐骑
+PASS 390x844 入口 mount 标题 · 坐骑
+PASS 390x844 入口 mount 可关闭返回舆图
+PASS 390x844 入口 codex 打开 · title=百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+PASS 390x844 入口 codex 标题 · 百册 · 跨世图鉴 第 1 世 · 旧册 10 类 244 项（去重 190）· 新玩法 6 类 73 项单列
+PASS 390x844 入口 codex 可关闭返回舆图
+PASS 390x844 入口 achievements 打开 · title=成就 已达成 2 / 60 · 本机记录 · 换世不丢
+PASS 390x844 入口 achievements 标题 · 成就 已达成 2 / 60 · 本机记录 · 换世不丢
+PASS 390x844 入口 achievements 可关闭返回舆图
+PASS 390x844 入口 archive 打开 · title=命簿 · 第 16 年
+PASS 390x844 入口 archive 标题 · 命簿 · 第 16 年
+PASS 390x844 入口 archive 可关闭返回舆图
+PASS 390x844 命簿→设置页签 · 命簿 · 设置
+PASS 390x844 设置→命簿页签切回 · 命簿 · 第 16 年
+PASS 390x844 入口 shijing 打开页面 · /shijing.html
+PASS 390x844 入口 shijing 可返回标题 · /index.html
+PASS 390x844 从标题回到主游戏（shijing 往返）
+PASS 390x844 入口 yujian 打开页面 · /yujian.html
+PASS 390x844 入口 yujian 可返回标题 · /index.html
+PASS 390x844 从标题回到主游戏（yujian 往返）
+PASS 390x844 全景页（宗门广场）加载 · /panorama.html?pano=plaza&nointro=1
+PASS 390x844 全景页有「回舆图」入口 · {"t":"‹ 回舆图","w":92.53125,"h":44,"x":70.265625,"y":100}
+PASS 390x844 全景→回舆图
+PASS 390x844 三张行动卡面板出现 · {"n":3,"title":"今年怎么过"}
+PASS 390x844 三张卡→确认页 返回键文案=返回三张卡 · 再想想 · 返回三张卡
+PASS 390x844 确认页 返回三张卡 回到手牌
+PASS 390x844 底栏行动选项页 · seclude
+PASS 390x844 直入行动→确认页 返回键文案=返回 · 再想想 · 返回
+PASS 390x844 确认页 返回 回到选项页
+PASS 390x844 连续游玩无未知面板 · []
+PASS 390x844 连续游玩推进了年份 · {"iters":600,"clicks":454,"deaths":0,"events":317,"yearChoices":31,"annualCards":0,"sideBeats":0,"duels":0,"unknown":[],"snapShots":0,"startYear":null,"endYear":null,"endState":{"year":73,"span":78,"merit":80,"realm":0,"gender":"男","name":"阿青","flags":["fhGuideAt","fhGuideNYear","fhEchoDone","fhGuideN","fhGuide_echo","fhGuide_ledger","lastChoices","fhReunionDone","fhReunionVia","fhGuide_reunion","fhGuide_highlight","fhTrialAt"],"no":null,"lives":null},"ageMs":90819}
+
+==== 汇总 PASS 196 / FAIL 0 ====
+写入 /tmp/r32-qa-final2/qa-walk-result.json

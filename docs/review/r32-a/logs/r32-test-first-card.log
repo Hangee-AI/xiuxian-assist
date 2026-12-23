@@ -1,0 +1,16 @@
+PASS 1440x900 首卡 ≤30s · 23.2s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 1440x900 开局每屏 ≤80 字 · identity=60字 · fate=59字(首卡后)
+PASS 1440x900 命格在首卡之后：单支签摇出并落定 · fateAfterCard=true fate=59字 摇签=true
+PASS 1440x900 第一张事件卡是出身卡 o_pick（VN + 六槽摇签） · card=o_pick title=你从哪儿来 slots=6 vn=true shake=true
+PASS 1440x900 无 JS pageError · 0
+[1440x900] first-card playerSec = 23.2s
+[1440x900] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→你是谁"},{"t":16.2,"sec":10,"kind":"identity_read","label":"你是谁（身份卡）阅读","chars":60},{"t":22.2,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":23.2,"sec":1,"kind":"transition","label":"叩门→落第一笔（出身卡）"}]
+PASS 390x844 首卡 ≤30s · 23.2s（o_pick · 你从哪儿来）· 目标 ≤20s
+PASS 390x844 开局每屏 ≤80 字 · identity=60字 · fate=59字(首卡后)
+PASS 390x844 命格在首卡之后：单支签摇出并落定 · fateAfterCard=true fate=59字 摇签=true
+PASS 390x844 第一张事件卡是出身卡 o_pick（VN + 六槽摇签） · card=o_pick title=你从哪儿来 slots=6 vn=true shake=true
+PASS 390x844 无 JS pageError · 0
+[390x844] first-card playerSec = 23.2s
+[390x844] steps = [{"t":5,"sec":5,"kind":"title","label":"标题页阅读与点启航"},{"t":6.2,"sec":1.2,"kind":"transition","label":"标题→山门全景→你是谁"},{"t":16.2,"sec":10,"kind":"identity_read","label":"你是谁（身份卡）阅读","chars":60},{"t":22.2,"sec":6,"kind":"identity_input","label":"选身份与起名"},{"t":23.2,"sec":1,"kind":"transition","label":"叩门→落第一笔（出身卡）"}]
+================ 汇总 ================
+PASS 10 · FAIL 0

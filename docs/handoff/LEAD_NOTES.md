@@ -1,3 +1,10 @@
+## R-32 P0 · 1.0.0-rc.12 回执（2026-12-24，源码已交 / 线上待推）
+
+- **交付**：`relay/r32-a`（`7500ca3`，基于 rc.11 `ea0ea4e`）；报告 `docs/handoff/REPORT_R32_A.md`；对照截图包 `docs/review/r32-a/R32-A-before-after-screenshots.zip`（before 20 + after 20 = 10 主题 × 1440/390）。
+- **玩家可见**：①「门在雾里」等修行路线卡改 VN：剑冢全屏场景 + 守剑人旧立绘 + 底部逐句「下一句」+ 右下三条小签条（文字+一行代价/收益；390 三签全入屏）；② 首页回旧版 `assets/scenes/gate-v2.jpg` 雾林石山门 + 马善政「灵墟」字标 + `gate-lite.webp` 动态层（`__titleA3=0.x-gate-v2`）；③ 舆图 13 热点全带待办徽标 + 四行详情纸页（当前位置/可做之事/谁在/待办计数），底部 dock 七项（人物/心事/因果/袋子/命簿/大限/更多），全景「更多」八入口；④ 立绘按 `art` 优先/`who` 兜底全量接回（宗主、守剑人等），W7/H04R 仍关；⑤ 首局从身份→出身摇签→命格单签→上舆图→测灵根全流程可走，390 出身六槽改 2 列可读。
+- **验证**：build:all、release:check 通过；validate-content 0 ERROR/WARN2；metrics:gate 24/24（829 事件/413,994 字/72 开篇/76 回响链，280 世 12/12 未改）；fates 87/0、endings 107/0、first-hour 88/0(WARN1)、title-page 30/0、first-card 10/0、fate-flip 21/0、qa-walk 双视口 **196 PASS/0 FAIL**；before/after 实拍 0 pageerror。
+- **没做到 / 卡点**：**rc.12 未上线**（线上仍 rc.11 `index-DhbXvhUI.js`）——VM token 对发布库只读，`publish.sh` SSH 无 key + HTTPS 403，API 写也 403；本地发布树已提交 `/home/user/.publish-tree` `b9d08a7`（== 远端 `8f57498` + 9 个 rc.12 差分文件，未动 assets），源码差分另推 `relay/rc12-delta`。需 HANG/有写权限终端推发布树 `main` 后跑 `verify-live` 6/6。P1（心事/试炼/破境/大限/结果/年度行动统一 VN、工具纸页化、EVENT_AUDIT、首 30 分钟重写、出场节流）未做；`.yc-card` 年度行动确认框保留；`#lx-boot` 仍引旧 W7 keyart（首页不引用）；未删旧素材/未开 W7/H04R/未做 3D/未改 22.5% 口径。
+
 ## R-31 A 批（12 卡）· 1.0.0-rc.11 重建回执（2026-12-23）
 
 - **交付**：A-01..A-12 全做，源码+报告+对照截图包在 `relay/r31-a`；对照包 `docs/review/r31-a/R31-A-before-after-screenshots.zip`（before rc.10 线上 10 张 / after rc.11 dist 18 张，1440+390）。
