@@ -5013,11 +5013,12 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     .ev-vn-scene { position:absolute; left:18px; top:14px; padding:4px 10px; border:1px solid rgba(232,201,138,.32); border-radius:999px; background:rgba(5,8,13,.45); font-size:11px; letter-spacing:.2em; color:rgba(244,235,216,.86); backdrop-filter:blur(4px); }
     @keyframes vnBg { from { transform:scale(1.02); } to { transform:scale(1.08); } }
     .ev-vn-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background: linear-gradient(180deg, rgba(3,6,10,.06) 0%, rgba(3,6,10,.18) 36%, rgba(3,6,10,.88) 78%), linear-gradient(90deg, rgba(3,6,10,.36) 0%, transparent 46%); }
-    .ev-vn-portrait { position:absolute; left:4%; bottom:0; width:40%; height:88%; z-index:2; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
-    .ev-vn-portrait img { position:relative; max-height:100%; max-width:100%; object-fit:contain; object-position:bottom center; opacity:0; transition:opacity .42s ease; filter: drop-shadow(0 10px 26px rgba(0,0,0,.55)); }
+    .ev-vn-portrait { position:absolute; left:3%; bottom:0; width:38%; height:90%; z-index:2; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
+    .ev-vn-portrait::before { content:''; position:absolute; left:-4%; right:-4%; bottom:-6%; height:88%; background:radial-gradient(ellipse at 50% 64%, rgba(255,240,206,.42), rgba(255,240,206,.14) 46%, transparent 72%); mix-blend-mode:screen; pointer-events:none; }
+    .ev-vn-portrait img { position:relative; max-height:100%; max-width:100%; object-fit:contain; object-position:bottom center; opacity:0; transition:opacity .42s ease; mix-blend-mode:multiply; filter:contrast(1.03) brightness(1.06) drop-shadow(0 10px 24px rgba(0,0,0,.42)); }
     .ev-vn-ph { position:absolute; bottom:2%; width:min(260px,80%); aspect-ratio:3/4; border-radius:46% 46% 14% 14%; background:linear-gradient(160deg, rgba(232,201,138,.16), rgba(8,12,20,.6)); border:1px solid rgba(232,201,138,.18); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:64px; color:rgba(232,201,138,.4); }
     .ev-vn-who { position:absolute; left:12px; top:12%; writing-mode:vertical-rl; letter-spacing:.22em; font-family:var(--serif); font-size:14px; color:#f4e2b8; padding:10px 6px; border-left:2px solid rgba(232,201,138,.5); background:linear-gradient(180deg, rgba(5,8,13,.5), transparent); text-shadow:0 2px 10px #000; }
-    .ev-vn-dialog { position:absolute; left:3.5%; right:3.5%; bottom:3.5%; z-index:3; max-height:62%; overflow:auto; padding:16px 36% 14px 22px; border-radius:9px; background:linear-gradient(180deg, rgba(7,11,17,.82), rgba(5,8,13,.95)); border:1px solid rgba(232,201,138,.26); box-shadow:0 14px 40px rgba(0,0,0,.45); backdrop-filter:blur(5px); cursor:pointer; }
+    .ev-vn-dialog { position:absolute; left:3.5%; right:3.5%; bottom:3.5%; z-index:3; max-height:62%; overflow:auto; padding:16px 37% 14px 22px; border-radius:9px; background:linear-gradient(180deg, rgba(7,11,17,.82), rgba(5,8,13,.95)); border:1px solid rgba(232,201,138,.26); box-shadow:0 14px 40px rgba(0,0,0,.45); backdrop-filter:blur(5px); cursor:pointer; }
     .ev-vn-dialog .ev-kicker { color:rgba(232,201,138,.86); font-size:11.5px; letter-spacing:.2em; }
     .ev-vn-dialog .ev-age { display:inline-block; margin:4px 0 0; font-size:11.5px; color:rgba(232,201,138,.65); letter-spacing:.1em; }
     .ev-vn-dialog .ev-title { margin:4px 0 8px; font-family:var(--serif); font-size: clamp(21px, 2.2vw, 27px); line-height:1.3; font-weight:400; color:#fbf1d8; letter-spacing:.06em; text-shadow:0 2px 16px rgba(0,0,0,.5); }
@@ -5028,15 +5029,18 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     .vn-pager { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:6px; font-size:11px; letter-spacing:.12em; color:rgba(232,201,138,.62); }
     .vn-pager button { min-height:32px; padding:0 10px; border:1px solid rgba(232,201,138,.28); border-radius:999px; background:rgba(8,12,18,.4); color:#f2e6c9; font:inherit; font-size:11px; cursor:pointer; }
     .ev-vn-dialog .ev-tail, .ev-vn-dialog .ev-fate-note, .ev-vn-dialog .ev-legacy-note { margin-top:6px; font-size:12px; line-height:1.65; color:rgba(238,228,206,.68); }
-    .ev-vn-opts { position:absolute; right:3.5%; bottom:3.5%; z-index:4; width:min(330px, 35%); max-height:62%; overflow-y:auto; display:flex; flex-direction:column; gap:7px; scrollbar-width:thin; }
+    /* R-32：右下选项签条——逐条小签，文字 + 一行代价/收益，不再是大框按钮阵 */
+    .ev-vn-opts { position:absolute; right:3.2%; bottom:3.5%; z-index:4; width:min(380px, 35%); max-height:60%; overflow-y:auto; display:flex; flex-direction:column; gap:6px; align-items:flex-end; scrollbar-width:thin; }
     .ev-vn-opts .ev-keyhint { display:none; }
-    .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { display:flex; flex-direction:column; gap:7px; }
-    .ev-vn-opts .lx-opt { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:10px 12px; border:1px solid rgba(232,201,138,.34); border-radius:8px; background:rgba(8,12,18,.86); color:#f4e8cf; font-family:"PingFang SC","Microsoft YaHei",serif; font-size:13.5px; line-height:1.45; text-align:left; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease; }
-    .ev-vn-opts .lx-opt:hover, .ev-vn-opts .lx-opt:focus-visible { transform:translateY(-2px); border-color:#f0d79a; background:rgba(24,22,18,.94); box-shadow:0 8px 22px rgba(0,0,0,.45), 0 0 0 1px rgba(240,215,154,.28); outline:none; }
-    .ev-vn-opts .lx-opt .ev-num { flex:0 0 auto; width:22px; height:22px; border-radius:50%; border:1px solid rgba(232,201,138,.42); display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:11px; color:#f4dfae; }
-    .ev-vn-opts .lx-opt .lx-opt-t { flex:1 1 auto; }
-    .ev-vn-opts .lx-opt .ev-chip { display:block; margin-top:4px; font-style:normal; font-size:10.5px; line-height:1.5; color:rgba(232,201,138,.7); }
-    .ev-vn-opts .lx-opt.gold { border-color:rgba(240,215,154,.62); background:linear-gradient(180deg, rgba(38,31,20,.92), rgba(12,15,20,.92)); }
+    .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { display:flex; flex-direction:column; align-items:flex-end; gap:6px; width:100%; }
+    .ev-vn-opts .lx-opt { position:relative; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; width:auto; max-width:100%; min-height:34px; padding:7px 12px 7px 13px; border:1px solid rgba(232,201,138,.16); border-left:2px solid rgba(232,201,138,.58); border-radius:2px; background:linear-gradient(90deg, rgba(8,11,16,.86), rgba(8,11,16,.58)); color:#f4e8cf; font-family:"PingFang SC","Microsoft YaHei",serif; font-size:13px; line-height:1.5; text-align:left; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.28); transition:transform 140ms ease, border-color 140ms ease, background 140ms ease; }
+    .ev-vn-opts .lx-opt::after { content:'›'; margin-left:auto; color:rgba(232,201,138,.7); font-size:15px; line-height:1; }
+    .ev-vn-opts .lx-opt:hover, .ev-vn-opts .lx-opt:focus-visible { transform:translateX(-3px); border-color:rgba(232,201,138,.46); border-left-color:#f0d79a; background:linear-gradient(90deg, rgba(46,36,20,.94), rgba(14,16,20,.78)); outline:none; }
+    .ev-vn-opts .lx-opt .ev-num { flex:0 0 auto; width:auto; height:auto; border:0; border-radius:0; display:inline; font-style:normal; font-size:10px; opacity:.52; color:#f4dfae; }
+    .ev-vn-opts .lx-opt .lx-opt-t { flex:0 1 auto; }
+    .ev-vn-opts .lx-opt .ev-chip { flex:0 1 auto; margin:0; font-style:normal; font-size:10.5px; line-height:1.5; color:rgba(232,201,138,.72); white-space:nowrap; }
+    .ev-vn-opts .lx-opt .ev-chip::before { content:'· '; opacity:.55; }
+    .ev-vn-opts .lx-opt.gold { border-left-color:#f0d79a; background:linear-gradient(90deg, rgba(50,39,21,.92), rgba(14,16,20,.72)); }
     /* 出身卡：签筒与槽位在右下小抽屉里，不挡立绘与景 */
     .ev-vn-origin .ev-vn-dialog { padding-right:22px; max-height:44%; bottom:auto; top:3%; left:3.5%; right:3.5%; background:linear-gradient(180deg, rgba(7,11,17,.72), rgba(5,8,13,.9)); }
     .ev-vn-origin .ev-vn-portrait { left:2%; width:34%; height:82%; }
@@ -5054,7 +5058,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .ev-panel.ev-vn { display:flex; flex-direction:column; width:100vw; height:100dvh; max-height:100dvh; border-radius:0; border:0; margin:0; }
       .ev-vn-bg img { filter:brightness(.62) saturate(.92); }
       .ev-vn-shade { background: linear-gradient(180deg, rgba(3,6,10,.1) 0%, rgba(3,6,10,.2) 40%, rgba(3,6,10,.94) 72%); }
-      .ev-vn-portrait { position:relative; left:auto; bottom:auto; order:1; width:88%; height:38%; min-height:180px; margin:22px auto 0; flex:0 0 auto; }
+      .ev-vn-portrait { position:relative; left:auto; bottom:auto; order:1; width:88%; height:31%; min-height:160px; margin:14px auto 0; flex:0 0 auto; }
       .ev-vn-portrait img { max-height:100%; }
       .ev-vn-ph { width:130px; font-size:42px; }
       .ev-vn-who { top:6%; left:2%; font-size:12px; }
@@ -5062,8 +5066,13 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .ev-vn-dialog .ev-title { font-size:21px; }
       .ev-vn-dialog .ev-body.lx-card-body { font-size:14.5px; line-height:1.8; }
       .ev-vn-opts { position:relative; left:auto; right:auto; bottom:auto; order:3; width:auto; max-height:none; flex:1 1 auto; min-height:0; margin:8px 10px 12px; overflow-y:auto; }
-      .ev-vn-opts .lx-opt { min-height:48px; padding:11px 12px; font-size:14px; }
-      .ev-vn-opts .lx-opt::after { content:'→'; margin-left:auto; color:#f0d79a; }
+      .ev-vn-opts { align-items:stretch; }
+      .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { align-items:stretch; }
+      .ev-vn-opts { gap:4px; }
+      .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { gap:4px; }
+      .ev-vn-opts .lx-opt { width:100%; min-height:36px; padding:6px 9px; font-size:12px; line-height:1.35; gap:1px 6px; }
+      .ev-vn-opts .lx-opt .ev-chip { font-size:9.5px; line-height:1.35; }
+      .ev-vn-opts .lx-opt::after { content:'›'; margin-left:auto; color:#f0d79a; }
       .ev-vn-origin .ev-vn-dialog { order:2; margin:0 10px; max-height:23%; padding:10px 12px; }
       .ev-vn-origin .ev-vn-portrait { display:none; }
       .ev-vn-origin .ev-vn-opts { margin:8px 10px 12px; padding:0; background:none; border:0; }
@@ -5090,11 +5099,11 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .ev-vn-dialog { max-height:30%; overflow-y:auto; }
       .ev-vn-opts { min-height:0; flex:1 1 0; }
       .ev-vn-origin .ev-vn-dialog { max-height:22%; margin:0 10px; }
-      .ev-vn-origin .ev-vn-opts { flex:1 1 0; min-height:0; overflow-y:auto; padding-bottom:8px; }
-      .ev-vn-origin .op-slots { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-      .ev-vn-origin .op-slot { padding:6px 7px; }
-      .ev-vn-origin .op-slot b { font-size:12px; }
-      .ev-vn-origin .op-slot span { font-size:9px; line-height:1.35; }
+      .ev-vn-origin .ev-vn-opts { flex:1 1 0; min-height:0; overflow-y:auto; padding-bottom:8px; width:auto; max-height:none; }
+      .ev-vn-origin .op-slots { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .ev-vn-origin .op-slot { padding:8px 10px; }
+      .ev-vn-origin .op-slot b { font-size:13px; }
+      .ev-vn-origin .op-slot span { font-size:10px; line-height:1.45; }
       .ev-vn-origin .op-stage { gap:6px; }
       .ev-vn-origin .op-tube { height:52px; }
       .ev-vn-origin .op-tube span { width:32px; height:40px; font-size:16px; }
@@ -5108,6 +5117,65 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       #fate-pick .fp-slip .fc-front { padding:16px 16px 14px; }
       #fate-pick .fp-slip .fc-glyph { font-size:30px; }
       #fate-pick .fp-slip-line { font-size:13.5px; line-height:1.7; }
+    }
+
+    /* R-32 舆图：热点徽标/提示、热点信息纸页、底部随身 dock */
+    #spots[data-scene="map"] { z-index: 6; }
+    #spots[data-scene="map"] .spot.plaque .lab { display:inline-flex; align-items:center; gap:6px; }
+    .spot-badge { display:inline-flex; align-items:center; justify-content:center; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:rgba(232,201,138,.18); border:1px solid rgba(232,201,138,.42); font-size:10px; line-height:1; letter-spacing:0; text-indent:0; color:#ffe9b8; font-family:var(--sans); }
+    .spot.sel .lab { border-color:#f0d79a; box-shadow:0 0 0 2px rgba(240,215,154,.2), 0 6px 18px rgba(0,0,0,.45); }
+    .spot-tip { display:none; position:absolute; left:50%; top:calc(100% + 8px); transform:translateX(-50%); width:244px; z-index:12; padding:10px 12px; text-align:left; border:1px solid rgba(232,201,138,.36); border-radius:4px; background:linear-gradient(180deg, rgba(19,17,14,.96), rgba(8,10,14,.96)); box-shadow:0 12px 30px rgba(0,0,0,.55); pointer-events:none; white-space:normal; }
+    .spot-tip b { display:block; margin-bottom:5px; font-family:var(--serif); font-size:12px; font-weight:400; letter-spacing:.12em; color:#f3dfae; }
+    .spot-tip i { display:block; margin-top:3px; font-style:normal; font-size:11px; line-height:1.55; color:rgba(238,228,206,.82); }
+    .spot:not(.plaque):hover .spot-tip, .spot:not(.plaque):focus-visible .spot-tip { display:block; }
+    #map-spot-card { display:none; position:fixed; right:18px; bottom:188px; z-index:15; width:min(348px, calc(100vw - 24px)); padding:16px 17px 14px; border:1px solid rgba(232,201,138,.42); border-radius:6px; background:linear-gradient(180deg, rgba(21,19,15,.97), rgba(8,10,14,.97)); box-shadow:0 22px 58px rgba(0,0,0,.62); color:#f3ead6; }
+    #map-spot-card.on { display:block; animation:mscIn 180ms ease both; }
+    @keyframes mscIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    #map-spot-card .msc-close { position:absolute; right:8px; top:8px; width:32px; height:32px; border:0; background:none; color:rgba(232,201,138,.7); font-size:20px; cursor:pointer; }
+    #map-spot-card .msc-area { padding-right:26px; font-size:10.5px; letter-spacing:.22em; color:rgba(232,201,138,.66); }
+    #map-spot-card .msc-title { margin:4px 0 10px; font-family:var(--serif); font-size:21px; letter-spacing:.1em; color:#fbf1d8; }
+    #map-spot-card .msc-rows { display:flex; flex-direction:column; gap:7px; padding-top:10px; border-top:1px solid rgba(232,201,138,.18); }
+    #map-spot-card .msc-row { display:flex; gap:9px; align-items:baseline; font-size:12px; line-height:1.55; }
+    #map-spot-card .msc-row b { flex:0 0 62px; font-weight:400; letter-spacing:.1em; color:rgba(232,201,138,.78); }
+    #map-spot-card .msc-row span { flex:1; color:rgba(244,236,219,.9); }
+    #map-spot-card .msc-count { display:inline-flex; align-items:center; justify-content:center; min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:rgba(232,201,138,.2); border:1px solid rgba(232,201,138,.45); font-style:normal; font-size:11px; color:#ffe9b8; }
+    #map-spot-card .msc-acts { margin-top:11px; display:flex; justify-content:flex-end; }
+    #map-spot-card .msc-acts .btn { min-height:36px; padding:0 18px; font-size:12px; letter-spacing:.12em; }
+    #dock-tools { order:5; flex:1 1 100%; display:flex; justify-content:center; align-items:center; gap:4px; padding:3px; border:1px solid rgba(232,201,138,.16); border-radius:4px; background:linear-gradient(180deg, rgba(10,13,19,.86), rgba(6,8,13,.92)); }
+    .dock-tool { min-height:30px; padding:2px 10px; border:0; border-right:1px solid rgba(232,201,138,.14); background:none; color:rgba(239,224,190,.86); font:inherit; font-size:11.5px; letter-spacing:.1em; cursor:pointer; white-space:nowrap; }
+    .dock-tool:last-child { border-right:0; }
+    .dock-tool:hover, .dock-tool:focus-visible { color:#ffe9b8; background:rgba(232,201,138,.12); outline:none; }
+    .dock-tool .dt-n { margin-left:3px; font-size:9.5px; color:#f0d79a; }
+    /* 大限：只读寿元纸页，不提前结算 */
+    .death-sheet { width:min(520px, 92vw); }
+    .death-sheet .ds-kicker { font-size:11px; letter-spacing:.28em; color:rgba(232,201,138,.64); }
+    .death-sheet h2 { margin:8px 0 4px; font-family:var(--serif); font-weight:400; font-size:30px; letter-spacing:.12em; color:#f8ecd2; }
+    .death-sheet .ds-lede { margin:0 0 14px; font-size:13px; line-height:1.8; color:rgba(238,228,206,.74); }
+    .death-sheet .ds-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; padding:12px 0; border-top:1px solid rgba(232,201,138,.18); border-bottom:1px solid rgba(232,201,138,.18); }
+    .death-sheet .ds-grid div { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; }
+    .death-sheet .ds-grid b { font-weight:400; color:rgba(232,201,138,.7); }
+    .death-sheet .ds-foot { margin:12px 0 0; font-size:12px; line-height:1.7; color:rgba(238,228,206,.58); }
+    body.on-map #hour-guide { display:none !important; }
+    body.on-map #hour-guide .hg-card { padding:9px 12px; }
+    @media (max-width:820px) {
+      .spot-tip { display:none !important; }
+      #map-spot-card { left:10px; right:10px; bottom:calc(218px + env(safe-area-inset-bottom, 0px)); width:auto; max-height:42vh; overflow-y:auto; padding:13px 14px 12px; }
+      #map-spot-card .msc-title { font-size:18px; margin-bottom:7px; }
+      #dock-tools { gap:0; overflow-x:auto; justify-content:flex-start; }
+      .dock-tool { flex:1 0 auto; padding:2px 8px; font-size:11px; }
+
+    }
+    @media (max-width:820px) {
+      body.on-map #life-goal, body.on-map #vitalcard, body.on-map #people-rail, body.on-map #people-toggle, body.on-map #dock-guide { display:none !important; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(1), #spots[data-scene="map"] .spot.plaque:nth-child(2) { --my:25.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(3), #spots[data-scene="map"] .spot.plaque:nth-child(4) { --my:34.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(5), #spots[data-scene="map"] .spot.plaque:nth-child(6) { --my:43.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(7), #spots[data-scene="map"] .spot.plaque:nth-child(8) { --my:52.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(9), #spots[data-scene="map"] .spot.plaque:nth-child(10) { --my:61.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(11), #spots[data-scene="map"] .spot.plaque:nth-child(12) { --my:70.5%; }
+      #spots[data-scene="map"] .spot.plaque:nth-child(13) { --mx:50%; --my:47.5%; }
+      #spots[data-scene="map"] .spot.plaque .lab { min-height:38px; font-size:11.5px; padding:0 7px; gap:4px; }
+      .spot-badge { min-width:15px; height:15px; font-size:9px; }
     }
   </style>
 </head>
@@ -5175,8 +5243,18 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
         <button class="dock-act" data-action="rest" title="休养 · 气血 / 伤 / 寿元"><b><i class="w7-slot" data-w7-icon="act-rest" data-w7-size="15"></i>休养</b><small>气血</small></button>
         <button class="dock-act ready" id="dock-break" hidden title="破境 · 三选一冲关"><b><i class="w7-slot" data-w7-icon="realm-zhuji" data-w7-size="15"></i>破境</b><small>冲关</small></button>
       </div>
+      <div id="dock-tools" role="group" aria-label="随身入口">
+        <button type="button" class="dock-tool" data-dock-tool="people">人物</button>
+        <button type="button" class="dock-tool" data-dock-tool="mind">心事</button>
+        <button type="button" class="dock-tool" data-dock-tool="ledger">因果</button>
+        <button type="button" class="dock-tool" data-dock-tool="bag">袋子</button>
+        <button type="button" class="dock-tool" data-dock-tool="archive">命簿</button>
+        <button type="button" class="dock-tool" data-dock-tool="death">大限</button>
+        <button type="button" class="dock-tool" data-dock-tool="more">更多</button>
+      </div>
       <button id="dock-guide" hidden>入门</button>
     </div>
+    <div id="map-spot-card" role="dialog" aria-label="舆图热点信息"></div>
 
     <div id="stage"><div id="bg" class="empty" aria-hidden="true"><img id="bg-img" alt="" decoding="async" /></div><div id="atmos" aria-hidden="true"><i></i><i class="b"></i></div><div id="spots"></div></div>
     <div id="you-layer" aria-hidden="true"></div>
@@ -5264,9 +5342,9 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       <div class="fr-card">
         <div class="fr-kicker">第 一 笔 · 已 落</div>
         <p class="fr-goal">你从哪儿来，已经写进命簿了。</p>
-        <p class="fr-sub">下一步只做一件事：去宗门广场，把手按在测灵石上。</p>
-        <button class="fr-go" id="first-run-next-go" type="button">去广场 · 测灵根</button>
-        <p class="fr-note">测出的灵根，决定你往后能走哪条路</p>
+        <p class="fr-sub">下一步先认清宗门舆图：七大区、洞府与秘境都在图上；测灵根去中轴宗门广场。</p>
+        <button class="fr-go" id="first-run-next-go" type="button">上舆图 · 认宗门</button>
+        <p class="fr-note">图上牌子可点；待办计数会告诉你哪里还有事</p>
       </div>
     </div>
     <!-- G-05 命格 · 开局三选一浮层（内容由 scenes.js 按当前三张现画） -->

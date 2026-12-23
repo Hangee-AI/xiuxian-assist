@@ -1981,8 +1981,10 @@ const stallGuard = setInterval(() => {
   const ct = video.currentTime;
   // 慢网还没有可播放数据时继续等，不把“加载中”误判成卡帧。
   if (video.readyState < 3) {
-    stallTicks = 0;
+    stallTicks += 1;
     lastCT = ct;
+    // 弱网/解码失败也不能永远黑屏：约 10 秒还没可播数据就跳到问名，别把人堵在开场遮罩里
+    if (stallTicks >= 12) { stallTicks = 0; endIntro(); }
     return;
   }
   if (Math.abs(ct - lastCT) < 0.02) {
@@ -2229,33 +2231,53 @@ function finishIntroAll() {
 /* 第一下点击再起：带声音的自动播放会被浏览器拦，别人打开就是一片黑 */
 function introTapGate(start) {
   const tap = document.createElement('div');
-  tap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,rgba(8,12,18,.84),rgba(2,3,6,.97));cursor:pointer;opacity:1;transition:opacity .8s ease';
+  tap.id = 'intro-tap-gate';
+  tap.setAttribute('role', 'button');
+  tap.setAttribute('tabindex', '0');
+  tap.setAttribute('aria-label', '灵墟 · 点击入墟');
+  tap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,rgba(8,12,18,.84),rgba(2,3,6,.97));cursor:pointer;opacity:1;transition:opacity .55s ease';
   tap.innerHTML = '<div style="font-size:30px;letter-spacing:.62em;color:#f2dfb2;text-indent:.62em">灵 墟</div>' +
     '<div style="margin-top:22px;font-size:12.5px;letter-spacing:.42em;color:rgba(226,217,200,.55);text-indent:.42em">点 击 · 入 墟</div>' +
+    '<div style="margin-top:12px;font-size:10.5px;letter-spacing:.2em;color:rgba(226,217,200,.32)">点按任意处开始</div>' +
     '<button type="button" id="intro-tap-skip" style="position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));min-width:44px;min-height:44px;padding:10px 18px;border:1px solid rgba(232,201,138,.36);border-radius:999px;background:rgba(4,7,12,.52);color:rgba(240,231,212,.82);font-family:var(--serif);font-size:12.5px;letter-spacing:.18em;cursor:pointer">跳过 ›</button>';
   document.body.appendChild(tap);
-  const go = () => {
-    tap.removeEventListener('pointerdown', go);
+  let gone = false;
+  const dismissTap = (skip) => {
+    if (gone) return; gone = true;
+    tap.removeEventListener('pointerdown', onDown);
+    tap.removeEventListener('click', onClick);
+    tap.removeEventListener('keydown', onKey);
     tap.style.opacity = '0';
+    tap.style.pointerEvents = 'none';
     ambArmed = true;   // 这一下点击已经算手势了，环境音直接起
     start();
-    setTimeout(() => tap.remove(), 900);
+    setTimeout(() => { if (skip && !ended) endIntro(); tap.remove(); }, skip ? 80 : 260);
   };
-  tap.addEventListener('pointerdown', go);
-  /* R-21 H3：界面「跳过」在点击门槛上也可用，不必先起播再按跳过。 */
+  const onDown = (e) => {
+    if (e.target && e.target.closest && e.target.closest('#intro-tap-skip')) return;
+    dismissTap(false);
+  };
+  const onClick = (e) => {
+    if (e.target && e.target.closest && e.target.closest('#intro-tap-skip')) return;
+    dismissTap(false);
+  };
+  const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismissTap(false); } };
+  tap.addEventListener('pointerdown', onDown);
+  tap.addEventListener('click', onClick);
+  tap.addEventListener('keydown', onKey);
+  /* 跳过按钮：pointerdown / click 都接，避免某些触屏合成事件只来一种 */
   const skipTap = tap.querySelector('#intro-tap-skip');
   if (skipTap) {
-    skipTap.addEventListener('pointerdown', (e) => {
+    const skipNow = (e) => {
       e.stopPropagation();
       e.preventDefault();
-      tap.removeEventListener('pointerdown', go);
-      tap.style.opacity = '0';
-      ambArmed = true;
-      start();
-      setTimeout(() => { if (!ended) endIntro(); tap.remove(); }, 80);
-    });
+      dismissTap(true);
+    };
+    skipTap.addEventListener('pointerdown', skipNow);
+    skipTap.addEventListener('click', skipNow);
   }
 }
+
 if (skipVideo) {
   introEl.style.display = 'none';
   ended = true;
@@ -2755,3 +2777,36 @@ document.getElementById('btn-mind')?.addEventListener('click', () => {
   if (document.body.classList.contains('modal-lock')) return;
   location.href = './scenes.html?panel=mind';
 });
+
+/* R-32：全景「更多」八项可见文字入口 —— 云游御剑 / 后山秘境 / 命簿 / 存档 / 设置 / 说明 / 制作名单 / 分享卡 */
+function openPanoSheet(title, bodyHtml) {
+  document.getElementById('pano-sheet')?.remove();
+  const el = document.createElement('div');
+  el.id = 'pano-sheet';
+  el.innerHTML = `<div class="ps-card" role="dialog" aria-modal="true" aria-label="${title}"><h3>${title}</h3>${bodyHtml}<div style="margin-top:12px;text-align:right"><button class="btn ghost" type="button" data-ps-close>收起</button></div></div>`;
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-ps-close]')) el.remove(); });
+  document.body.appendChild(el);
+}
+const panoMore = document.getElementById('pano-more');
+const panoMoreBtn = document.getElementById('btn-more');
+function setPanoMore(open) {
+  if (!panoMore) return;
+  panoMore.hidden = !open;
+  if (panoMoreBtn) panoMoreBtn.setAttribute('aria-expanded', String(open));
+}
+panoMoreBtn?.addEventListener('click', (e) => { e.stopPropagation(); setPanoMore(panoMore.hidden); });
+panoMore?.querySelectorAll('button').forEach((b) => b.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setPanoMore(false);
+  const k = b.dataset.pm;
+  if (k === 'yujian') location.href = './yujian.html?from=pano';
+  else if (k === 'shijing') location.href = './shijing.html?from=pano';
+  else if (k === 'ledger') { bookConfirm = ''; openBook(); }
+  else if (k === 'saves') { bookConfirm = ''; openBook('存档槽位在下面：可下载「带走命簿」，也可导入 JSON 接回。'); }
+  else if (k === 'settings') { bookConfirm = ''; openBook('音乐与音量设置都在下面。'); }
+  else if (k === 'about') openPanoSheet('说明', '<p>灵墟 · 一世一簿，因果自记。主线从山门入宗，先定「你是谁」，落第一笔后落到宗门舆图；七大区热点可点，显示当前位置、可做之事、谁在与待办计数。</p><p>存档只写在本机浏览器，不上传服务器；换设备前可在「命簿 → 存档」带走 JSON。适龄提示 12+。</p>');
+  else if (k === 'credits') openPanoSheet('制作名单', '<p>制作：灵墟小组 · 内容 / 程序 / 美术 / 音频 / 测试。</p><p>美术为 AI 辅助生成 + 人工筛选修整；程序化音效与原创文本；标题书法：马善政（OFL 1.1 本地子集）。</p><p>字体：Noto Serif SC（SIL OFL 1.1）；第三方组件：three.js（MIT）等。</p>');
+  else if (k === 'share') openPanoSheet('分享卡', '<p>这一世还没收场。走到结局页时，那里会生成这一世的分享卡；也可以先在「命簿 → 存档」带走这一世。</p>');
+}));
+document.addEventListener('click', (e) => { if (panoMore && !panoMore.hidden && !e.target.closest('#hud')) setPanoMore(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setPanoMore(false); document.getElementById('pano-sheet')?.remove(); } });

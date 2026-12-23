@@ -479,8 +479,18 @@
       })();
     </script>
       <style id="r31-title-style">
-    .title-v3-art { position:absolute; inset:0; }
-    #title-bg .title-bg-motion { opacity:.55; mix-blend-mode:screen; }
+    /* R-32：首页回到 0.x 旧版 gate-v2 雾林石山门 + 马善政字标 + gate-lite 动态雾层 */
+    .title-v2-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 44%; }
+    .title-word { position:relative; }
+    .title-signature { position:absolute; right:-20px; top:50%; transform:translateY(-42%); writing-mode:vertical-rl; font-size:11px; letter-spacing:.24em; color:rgba(232,201,138,.62); text-shadow:0 1px 8px rgba(0,0,0,.5); pointer-events:none; }
+    #title-bg { filter:brightness(.94) saturate(.94) contrast(1.02); }
+    #title-bg .title-bg-motion { opacity:.5; mix-blend-mode:screen; }
+    body.title-mode #intro .title-shade {
+      background:
+        linear-gradient(94deg, rgba(4,12,17,.82) 0%, rgba(4,12,17,.58) 30%, rgba(4,10,14,.22) 56%, rgba(4,8,12,.04) 80%, rgba(4,8,12,.18) 100%),
+        linear-gradient(180deg, rgba(3,8,12,.26), transparent 26%, transparent 62%, rgba(2,5,8,.68));
+    }
+    @media (max-width:700px) { .title-signature { right:-12px; font-size:9px; } }
     .title-more-row { margin-top: 10px; display:flex; justify-content:center; }
     .title-more-btn { min-height:44px; padding:0 22px; border:1px solid rgba(232,201,138,.34); border-radius:999px; background:rgba(8,12,18,.46); color:rgba(242,230,201,.86); font:inherit; font-size:13px; letter-spacing:.2em; cursor:pointer; }
     .title-more-btn:hover,.title-more-btn:focus-visible { border-color:var(--gold-hi,#f0d79a); color:#fff8e6; }
@@ -500,7 +510,7 @@
       <div id="vignette"></div>
 
       <div id="opening-cg" hidden>
-        <video id="opening-video" muted playsinline preload="auto" poster="./assets/art/w7/keyart-title-16x9.webp"></video>
+        <video id="opening-video" muted playsinline preload="auto" poster="./assets/scenes/gate-v2.jpg"></video>
         <div class="opening-shade" aria-hidden="true"></div>
         <div class="opening-heading" id="opening-heading" aria-hidden="true">
           <h1>灵墟</h1>
@@ -513,9 +523,8 @@
 
       <div id="intro">
         <div class="title-bg" id="title-bg" aria-hidden="true">
-          <img class="title-v3-art" src="./assets/scenes/keyart-v3-a.jpg"
-               srcset="./assets/scenes/resp/keyart-v3-a-960.webp 960w, ./assets/scenes/resp/keyart-v3-a-1600.webp 1600w, ./assets/scenes/keyart-v3-a.jpg 2560w"
-               sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+          <img class="title-v2-art" src="./assets/scenes/gate-v2.jpg" data-art="gate-v2"
+               alt="" fetchpriority="high" decoding="async" />
           <img class="title-bg-motion ready" src="./assets/scenes/gate-lite.webp" alt="" />
         </div>
         <div class="title-shade" aria-hidden="true"></div>
@@ -523,7 +532,8 @@
           <div class="title-crest">
             <div class="intro-seal">墟</div>
             <div class="title-word">
-              <h1 class="intro-title">灵墟</h1>
+              <h1 class="intro-title" data-wordmark="MaShanZheng">灵墟</h1>
+              <span class="title-signature" aria-label="马善政题字">马善政 题</span>
               <p class="title-en">LINGXU · 仙途</p>
             </div>
           </div>
@@ -569,7 +579,7 @@
               <span id="title-version"></span>
             </div>
             <div class="title-foot-line">
-              <button type="button" id="menu-news">本版新事 · 1.0.0-rc.11 更新了什么</button>
+              <button type="button" id="menu-news">本版新事 · 1.0.0-rc.12 更新了什么</button>
             </div>
             <div class="title-legal" aria-label="合规与授权">
               <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>

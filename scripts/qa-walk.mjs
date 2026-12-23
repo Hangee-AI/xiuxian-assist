@@ -282,22 +282,25 @@ try {
       if (cds.length) return Object.assign(base, { kind: 'duel-act', sel: '#card-duel [data-cd]:not([disabled])' });
       return Object.assign(base, { kind: 'busy' });
     }
+    const fpTop = q('#fate-pick');
+    if (fpTop && !fpTop.hidden && vis(fpTop)) {
+      if (fpTop.dataset.mode === 'drawn' && vis(q('#fate-pick [data-fp-confirm]'))) return Object.assign(base, { kind: 'click', sel: '#fate-pick [data-fp-confirm]', why: 'fate-confirm' });
+      if (vis(q('#fate-pick [data-fp-draw]'))) return Object.assign(base, { kind: 'click', sel: '#fate-pick [data-fp-draw]', why: 'fate-draw' });
+      return Object.assign(base, { kind: 'busy', why: 'fate-settling' });
+    }
+    const msc = q('#map-spot-card.on');
+    if (msc && vis(msc)) return Object.assign(base, { kind: 'click', sel: '#map-spot-card [data-map-close]', why: 'map-spot-close' });
     if (open) {
       if (vis(q('#hq-continue'))) return Object.assign(base, { kind: 'click', sel: '#hq-continue', why: 'heartq-continue' });
       if (vis(q('#hq-skip'))) return Object.assign(base, { kind: 'click', sel: '#hq-skip', why: 'heartq-skip' });
       if (vis(q('[data-hq-opt]'))) return Object.assign(base, { kind: 'click', sel: '[data-hq-opt]', why: 'heartq-opt' });
       if (panel.classList.contains('lx-card-done') && vis(q('#ev-next'))) return Object.assign(base, { kind: 'click', sel: '#ev-next', why: 'card-done-next' });
       if (vis(q('#ev-next'))) return Object.assign(base, { kind: 'click', sel: '#ev-next', why: 'ev-next' });
-      const evBtns = [...panel.querySelectorAll('[data-ev]')].filter((b) => vis(b) && !b.disabled);
+      if (vis(q('#panel-root [data-op-shake]'))) return Object.assign(base, { kind: 'click', sel: '#panel-root [data-op-shake]', why: 'origin-shake' });
+      if (vis(q('#panel-root [data-op-go]'))) return Object.assign(base, { kind: 'click', sel: '#panel-root [data-op-go]', why: 'origin-go' });
+      const evBtns = [...panel.querySelectorAll('[data-ev]')].filter((b) => vis(b) && !b.disabled && !b.closest('.op-pool') && !b.closest('[hidden]'));
       if (evBtns.length) return Object.assign(base, { kind: 'click', sel: '#panel-root [data-ev]', why: 'ev-opt', n: evBtns.length });
-      const fp = q('#fate-pick');
-      if (fp && !fp.hidden && document.contains(fp)) {
-        if (!(fp.querySelector('.fp-wrap') && fp.querySelector('.fp-wrap').classList.contains('fp-settled'))) return Object.assign(base, { kind: 'busy', why: 'fate-settling' });
-        const cf = q('[data-fp-confirm]');
-        if (cf && !cf.disabled && vis(cf)) return Object.assign(base, { kind: 'click', sel: '[data-fp-confirm]', why: 'fate-confirm' });
-        const other = [...fp.querySelectorAll('.fate-card')].find((c) => !c.classList.contains('on') && vis(c));
-        if (other) return Object.assign(base, { kind: 'click', sel: '#fate-pick .fate-card:not(.on)', why: 'fate-pick' });
-      }
+      if (vis(q('#panel-root [data-vn-next]'))) return Object.assign(base, { kind: 'click', sel: '#panel-root [data-vn-next]', why: 'vn-next' });
       if (vis(q('[data-d4-card]'))) return Object.assign(base, { kind: 'click', sel: '[data-d4-card]', why: 'd4-card' });
       if (vis(q('[data-y]'))) return Object.assign(base, { kind: 'click', sel: '[data-y]', why: 'year-choice' });
       if (vis(q('[data-aopt]'))) return Object.assign(base, { kind: 'click', sel: '[data-aopt]', why: 'action-opt' });
@@ -331,7 +334,7 @@ try {
       return Object.assign(base, { kind: 'click', sel: '#hour-guide', why: 'hour-guide-any' });
     }
     const op = q('#opening');
-    if (op && vis(op)) return Object.assign(base, { kind: 'click-body', why: 'opening' });
+    if (op && document.body.classList.contains('opening') && vis(op)) return Object.assign(base, { kind: 'click-body', why: 'opening' });
     const fr = q('#first-run');
     if (fr && !fr.hidden) return Object.assign(base, { kind: 'first-run' });
     const fnext = q('#first-run-next');
@@ -371,10 +374,12 @@ try {
         await sleep(200); continue;
       }
       if (a.kind === 'first-run') {
-        await clickEl('[data-fr-gender]');
-        await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
-        await sleep(120);
-        await clickEl('#first-run-go');
+        if (await evalJs("!document.querySelector('#first-run')?.hidden")) {
+          await clickEl('[data-fr-gender]');
+          await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+          await sleep(120);
+          await clickEl('#first-run-go');
+        } else { await evalJs("window.__firstRun && window.__firstRun.start && window.__firstRun.start()"); }
         await sleep(350); continue;
       }
       if (a.kind === 'click' || a.kind === 'duel-close' || a.kind === 'duel-act') {
@@ -448,6 +453,9 @@ try {
     ];
     for (const [id, re] of titleEntries) {
       begin(`B-${id}`, `标题 ${id}`);
+      // R-31/R-32：二级入口收在「更多 ▾」里，先展开。
+      const needMore = await evalJs("(() => { const s = document.getElementById('title-secondary'); return !!s && s.hidden; })()");
+      if (needMore) { await clickEl('#menu-more'); await sleep(250); }
       const clicked = await clickEl(`#${id}`);
       let earlyToast = '';
       if (id === 'menu-share') {
@@ -504,6 +512,15 @@ try {
     const gateReady = await waitFor("document.getElementById('spots') && document.querySelectorAll('#spots .spot').length > 0", 25000);
     await sleep(700);
     check(`${vp.id} 跳过开场后到山门全景热点`, gateReady, skipSel ? `skip=${skipSel}` : 'Esc');
+    const ggOn = await waitFor("!!document.getElementById('gender-gate') && document.getElementById('gender-gate').classList.contains('on')", 6000, 40);
+    if (ggOn) {
+      await clickEl('[data-gender="男"]');
+      await evalJs(`(() => { const inp = document.getElementById('gg-input'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+      await clickEl('#gg-go');
+      await waitFor("!document.getElementById('gender-gate')?.classList.contains('on')", 5000, 40);
+      await sleep(350);
+    }
+    check(`${vp.id} 山门全景问身份（性别+昵称）`, ggOn, 'gender-gate.on');
     await snapStep('panorama-gate');
     // 点山门热点（真实点击；点不到再用 __pano.observe）
     let spotClicked = await evalJs(`(() => {
@@ -529,55 +546,51 @@ try {
     check(`${vp.id} 叩门进入主游戏 scenes`, toScenes, await evalJs('location.pathname + location.search'));
     end();
 
-    /* --- D. 首局：身份 → 首卡 → 命格 → 落第一笔 --- */
-    begin('D1', '首局身份');
+    /* --- D. 首局：出身卡（VN 摇签）→ 命格单支签 → 落第一笔 --- */
+    begin('D1', '首局出身卡');
     const sceneReady = await waitFor('!!window.__scene', 25000);
     check(`${vp.id} 主游戏 __scene 就绪`, sceneReady);
-    const frReady = await waitFor("(() => { const el = document.getElementById('first-run'); return el && !el.hidden; })()", 15000);
-    // 网慢时 #lx-boot 的 keyart/font 未完成会继续拦截点击；等它真正 done 再操作首局层。
+    const originOk = await waitFor("!!document.querySelector('#panel-root .ev-panel.ev-vn.ev-vn-origin')", 15000);
     const bootGone = await waitFor("(() => { const b = document.getElementById('lx-boot'); return !b || b.classList.contains('done'); })()", 90000);
     if (!bootGone) note('boot overlay 90s 未 done');
-    await sleep(450);
-    await snapStep('first-run-identity');
-    check(`${vp.id} 首局身份层出现`, frReady);
-    await clickEl('[data-fr-gender]');
-    await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } })()`);
-    const goEnabled = await evalJs("(() => { const b = document.getElementById('first-run-go'); return !!b && !b.disabled; })()");
-    check(`${vp.id} 选身份+起名后 启航 可点`, goEnabled);
-    await clickEl('#first-run-go');
-    const cardOk = await waitFor("!!document.querySelector('#panel-root .ev-panel')", 10000);
     await sleep(650);
     await snapStep('first-card');
     const cardInfo = await evalJs(`(() => {
       let session = null; try { session = JSON.parse(localStorage.getItem('lingxu.session.v1') || 'null'); } catch {}
-      const el = document.querySelector('#panel-root .ev-panel');
+      const el = document.querySelector('#panel-root .ev-vn');
       return { cardId: session && session.card || '', title: el?.querySelector('.ev-title')?.innerText?.trim() || '',
-        opts: el ? el.querySelectorAll('[data-ev]').length : 0 };
+        vn: !!el, origin: !!el?.classList.contains('ev-vn-origin'), opts: el ? el.querySelectorAll('[data-ev]').length : 0 };
     })()`);
-    check(`${vp.id} 第一张卡 o_pick 出现`, cardOk && cardInfo.cardId === 'o_pick' && cardInfo.opts > 0, JSON.stringify(cardInfo));
+    check(`${vp.id} 第一张卡 o_pick 以 VN 出身卡出现`, originOk && cardInfo.cardId === 'o_pick' && cardInfo.vn && cardInfo.origin && cardInfo.opts > 0, JSON.stringify(cardInfo));
     end();
 
-    begin('D2', '首卡→命格→落第一笔');
-    await clickEl('#panel-root [data-ev]');
+    begin('D2', '出身卡→命格单支签→落第一笔');
+    await clickEl('#panel-root [data-op-shake]');
+    const opGoOk = await waitFor("!!document.querySelector('#panel-root [data-op-go]')", 4000);
+    await snapStep('origin-drawn');
+    await clickEl('#panel-root [data-op-go]');
     const doneOk = await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000);
     await sleep(350);
     await snapStep('first-card-done');
-    check(`${vp.id} 首卡选后出结算卡`, doneOk);
+    check(`${vp.id} 出身卡摇签→选后出结算卡`, opGoOk && doneOk);
     await clickEl('#ev-next');
-    const fateOk = await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 8000);
-    const fateSettled = await waitFor("!!document.querySelector('#fate-pick .fp-wrap')?.classList.contains('fp-settled')", 7000, 80);
+    const fateOk = await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden && el.dataset.mode === 'tube'); })()", 8000);
     await sleep(350);
     await snapStep('fate-pick');
-    check(`${vp.id} 命格三选一浮层弹出`, fateOk && fateSettled);
-    const fc = await evalJs("document.querySelectorAll('#fate-pick .fate-card').length");
-    check(`${vp.id} 命格三张卡`, fc === 3, `cards=${fc}`);
+    check(`${vp.id} 命格签筒浮层弹出（单支签）`, fateOk);
+    await clickEl('#fate-pick [data-fp-draw]');
+    const fateDrawnOk = await waitFor("document.getElementById('fate-pick')?.dataset.mode === 'drawn' && !!document.querySelector('#fate-pick [data-fp-confirm]')", 5000);
+    await sleep(350);
+    await snapStep('fate-drawn');
+    const fc = await evalJs("({ slip: document.querySelectorAll('#fate-pick .fp-slip').length, id: document.querySelector('#fate-pick .fp-slip')?.dataset.fatePick || '' })");
+    check(`${vp.id} 摇一签后单支落定`, fateDrawnOk && fc.slip === 1 && !!fc.id, JSON.stringify(fc));
     await clickEl('#fate-pick [data-fp-confirm]');
     const nextOk = await waitFor("(() => { const el = document.getElementById('first-run-next'); return !!(el && !el.hidden); })()", 6000);
     await sleep(300);
     await snapStep('first-run-next');
     check(`${vp.id} 命格落定→第一笔已落`, nextOk);
     await clickEl('#first-run-next-go');
-    const mapOk = await waitFor("(() => { const el = document.getElementById('first-run'); return !el || el.hidden; })()", 6000);
+    const mapOk = await waitFor("document.getElementById('spots')?.dataset.scene === 'map' && (() => { const d = document.getElementById('map-dock'); const r = d?.getBoundingClientRect(); return !!d && !d.hidden && r.width > 0 && r.height > 0; })()", 10000);
     await sleep(1800);
     await snapStep('map-after-first-run');
     check(`${vp.id} 进入舆图`, mapOk);
@@ -588,27 +601,40 @@ try {
 
     /* --- D3. 宗门广场：测灵石 → 测灵根 → 回舆图 --- */
     begin('D3', '广场测灵石→测灵根→回舆图');
-    const stone = await evalJs(`(() => {
-      const els = [...document.querySelectorAll('#spots .spot')];
-      const el = els.find((x) => /测灵石/.test(x.innerText || ''));
+    const plazaSpot = await evalJs(`(() => {
+      const el = document.querySelector('#spots .spot[data-act="plaza"]') || [...document.querySelectorAll('#spots .spot')].find((x) => /广场/.test(x.innerText || ''));
       if (!el) return null;
       const r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, txt: (el.innerText || '').trim() };
     })()`);
-    let spiritOpen = false;
-    if (stone && stone.w > 0) {
-      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: stone.x, y: stone.y });
-      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: stone.x, y: stone.y, button: 'left', clickCount: 1 });
-      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: stone.x, y: stone.y, button: 'left', clickCount: 1 });
-      spiritOpen = await waitFor("!!document.querySelector('#panel-root.open #roll')", 6000);
+    let mapCardInfo = null;
+    if (plazaSpot && plazaSpot.w > 0) {
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: plazaSpot.x, y: plazaSpot.y });
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: plazaSpot.x, y: plazaSpot.y, button: 'left', clickCount: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: plazaSpot.x, y: plazaSpot.y, button: 'left', clickCount: 1 });
+      const cardOn = await waitFor("!!document.querySelector('#map-spot-card.on [data-map-go]')", 3000, 30);
+      if (cardOn) {
+        mapCardInfo = await evalJs(`(() => { const c = document.getElementById('map-spot-card'); return { txt: (c.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 160), rows: c.querySelectorAll('.msc-row').length, badge: c.querySelector('.msc-count')?.innerText || '', title: c.querySelector('.msc-title')?.innerText?.trim() || '' }; })()`);
+        await snapStep('map-spot-card');
+        await clickEl('#map-spot-card [data-map-close]');
+        await waitFor("!document.getElementById('map-spot-card')?.classList.contains('on')", 2000, 30);
+      }
     }
-    if (!spiritOpen) { note('测灵石热点点击未进面板 → 直接 openPanel gate'); await evalJs("window.__scene && window.__scene.open('gate')"); spiritOpen = await waitFor("!!document.querySelector('#panel-root.open #roll')", 5000); }
+    check(`${vp.id} 点击舆图热点先出信息纸页（当前位置/可做/谁在/待办）`, !!mapCardInfo && mapCardInfo.rows === 4 && /当前位置/.test(mapCardInfo.txt) && /可做之事/.test(mapCardInfo.txt) && /谁在/.test(mapCardInfo.txt) && /待办计数/.test(mapCardInfo.txt) && /\d+ 件/.test(mapCardInfo.txt), mapCardInfo ? `${mapCardInfo.title} · rows=${mapCardInfo.rows} · badge=${mapCardInfo.badge}` : 'no card');
+    await evalJs("window.__scene && window.__scene.open('gate')");
+    const spiritOpen = await waitFor("!!document.querySelector('#panel-root.open #roll')", 5000);
     await sleep(450);
     await snapStep('spirit-panel');
     check(`${vp.id} 测灵石→测灵根面板`, spiritOpen);
     if (spiritOpen) {
       await clickEl('#roll');
       await sleep(700);
+      // R-31 A-12 测灵根仪式 6.4s；测试用玩家也能点的「跳过仪式」，避免遮罩压着后续按钮。
+      if (await evalJs("!!document.getElementById('spirit-cine')")) {
+        await clickEl('#spirit-cine-skip');
+        await waitFor("!document.getElementById('spirit-cine')", 4000, 40);
+        await sleep(250);
+      }
       await snapStep('spirit-result');
       const sp = await evalJs("(() => { const p = document.querySelector('#panel-root .panel, #panel-root'); return { txt: (p?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120), hasClose: !!document.querySelector('#panel-root [data-close]') }; })()");
       const stS = await stateInfo();
@@ -786,6 +812,8 @@ try {
       await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: spotRect.x, y: spotRect.y, button: 'left', clickCount: 1 });
       await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: spotRect.x, y: spotRect.y, button: 'left', clickCount: 1 });
       note(`点舆图热点 ${spotRect.txt} @(${Math.round(spotRect.x)},${Math.round(spotRect.y)})`);
+      const cardOn2 = await waitFor("!!document.querySelector('#map-spot-card.on [data-map-go]')", 3000, 30);
+      if (cardOn2) await clickEl('#map-spot-card [data-map-go]');
       panoOk2 = await waitFor("/\/panorama(\.html)?$/.test(location.pathname)", 8000);
     } else note(`舆图广场热点不在视口内：${JSON.stringify(spotRect)}`);
     if (!panoOk2) {
@@ -941,11 +969,13 @@ try {
         continue;
       }
       if (a.kind === 'first-run') {
-        // 新一世首局身份层
-        await clickEl('[data-fr-gender]');
-        await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
-        await sleep(150);
-        await clickEl('#first-run-go');
+        // 新一世首局身份层（若渲染；R-31 后身份多半已在山门写下）
+        if (await evalJs("!document.querySelector('#first-run')?.hidden")) {
+          await clickEl('[data-fr-gender]');
+          await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+          await sleep(150);
+          await clickEl('#first-run-go');
+        } else { await evalJs("window.__firstRun && window.__firstRun.start && window.__firstRun.start()"); }
         await sleep(400);
         continue;
       }

@@ -985,7 +985,7 @@ let titleHoverPlays = 0;
 function setupTitleBackdrop() {
   const bg = document.getElementById('title-bg');
   if (!bg) return;
-  const art = bg.querySelector('.title-v3-art');
+  const art = bg.querySelector('.title-v2-art, .title-v3-art');
   const mark = () => { if (art) art.classList.add('ready'); };
   if (art && art.complete && art.naturalWidth) mark();
   else if (art) {
@@ -994,9 +994,10 @@ function setupTitleBackdrop() {
   }
   /* 诊断口：给验收脚本读当前背景与切换次数（不参与玩法 / 存档）。 */
   window.__titleA3 = {
-    version: '3.0-old-v3a',
-    get frames() { return ['v3a']; },
-    get active() { return 'v3a'; },
+    version: '0.x-gate-v2',
+    bgId: 'gate-v2',
+    get frames() { return ['gate-v2']; },
+    get active() { return 'gate-v2'; },
     get cyclable() { return false; },
     next() {},
     hoverPlays() { return titleHoverPlays; },
@@ -1119,7 +1120,7 @@ function boot() {
     moreBtn.textContent = open ? '收起 ▴' : '更多 ▾';
   });
   const newsBtn = document.getElementById('menu-news');
-  if (newsBtn) newsBtn.textContent = `本版新事 · ${NEWS.version || '1.0.0-rc.11'} 更新了什么`;
+  if (newsBtn) newsBtn.textContent = `本版新事 · ${NEWS.version || '1.0.0-rc.12'} 更新了什么`;
   /* W7-C1：标题页主题曲《入墟》（72 s 无缝循环，跟随音量/静音设置） */
   startTitleTheme();
   /* W7-B5：悬停/聚焦入口时预取目的地主视觉，过场第一帧不空等。 */

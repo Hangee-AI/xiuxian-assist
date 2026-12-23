@@ -82,6 +82,7 @@ import { runPrologue } from './prologue.js';
 import { drawRoad } from './data_road.js';
 import { WAY_FLAVOR } from './data_wayflavor.js';
 import { NPC_POOL, pickNpc } from './npc_pool.js';
+import { PEOPLE } from './data_people.js';
 import * as vitals from './vitals.js';
 import * as craft from './craft.js';
 import * as alchemy from './alchemy.js';
@@ -3166,6 +3167,97 @@ function showMindCall(scene) {
  * 走到哪儿，标记跟到哪儿；位置写进存档，刷新、从全景页回来都还记得。 */
 const MAP_SPOTS = SCENES.map.spots;
 const placeName = (s) => String(s.label || '宗门').split(' · ')[0];
+/* R-32：11-08 设定里的七大区域 + 洞府/百宝阁/符山/阵眼 的舆图信息层。
+ * 只描述已有场景的“可做 / 谁在 / 待办”，不新增玩法或数值。 */
+const MAP_INFO = {
+  backgate: { area: '中轴 · 山门', can: '出宗门 · 回望石阶 · 观匾额', who: '扫阶童阿拾 · 守门石狮' },
+  plaza: { area: '中轴 · 宗门广场', can: '测灵根 · 看大比名册 · 观石栏', who: '教习 · 候测弟子 · 测灵长老' },
+  library: { area: '右侧高地 · 藏经阁', can: '取卷抄经 · 观玉简 · 听檐铃', who: '老执事 · 抄书人' },
+  alchemy: { area: '左侧院落 · 炼丹房', can: '炼丹 · 制符 · 药圃采药 · 看丹炉', who: '陈执事 · 小满 · 姜蘅' },
+  sword: { area: '后山石阵 · 剑冢', can: '插剑台拔剑 · 磨剑 · 观剑碑', who: '守剑人 · 守剑婢 · 石大壮' },
+  realm: { area: '后山更深处 · 秘境', can: '推门寻三信物 · 走三界门径', who: '守门人 · 雾中人影' },
+  tribulation: { area: '高处孤峰 · 渡劫台', can: '引雷渡劫 · 观劫云 · 看断柱', who: '守台老人' },
+  forest: { area: '山脚峡谷外围 · 迷雾森林', can: '采药 · 循声深入 · 观界石', who: '采药丫头 · 说书人 · 裴七' },
+  cave: { area: '山腰静处 · 洞府', can: '闭关 · 整理遗物 · 看洞天', who: '你自己' },
+  shop: { area: '坊市 · 百宝阁', can: '买卖灵石丹药 · 看柜台', who: '掌柜 · 跑堂' },
+  fu: { area: '西侧 · 符山朱砂崖', can: '制符 · 临崖观前人笔意 · 看纸堆', who: '卖符的人 · 画师顾青' },
+  zhen: { area: '东侧 · 阵眼旧阵窟', can: '踏位落眼 · 看残阵 · 听磁石', who: '阵修师姐 · 守窟人' },
+  yujian: { area: '云上 · 御剑云游', can: '御剑出游 · 看山河见闻', who: '云上无人' },
+};
+function mapTodos(spot) {
+  const act = spot && spot.act;
+  const l = life.ensure(state);
+  const done = state.done || {};
+  const out = [];
+  if (act === 'backgate') out.push('出宗门走一趟');
+  if (act === 'plaza') {
+    if (!state.spirit) out.push('测灵根');
+    if (!done.plaza) out.push('看大比名册');
+  }
+  if (act === 'library') {
+    if (!done.library) out.push('抄一卷经');
+    if (!Object.keys((l.craft && l.craft.paths) || {}).length) out.push('问一门旧法');
+  }
+  if (act === 'alchemy') {
+    if (!Object.keys((l.craft && l.craft.paths) || {}).length) out.push('选丹道或制符');
+    if (!done.alchemy) out.push('开一炉');
+  }
+  if (act === 'sword') {
+    if (!done.sword) out.push('插剑台拔剑');
+    if (!l.way) out.push('看剑修这条路');
+  }
+  if (act === 'realm' && !done.realm) out.push('寻三信物');
+  if (act === 'tribulation') {
+    if (!done.tribulation) out.push('登台试炼');
+    if (life.daoCap(state) !== Infinity && life.daoOf(state) >= life.daoCap(state) - 1) out.push('可破境');
+  }
+  if (act === 'forest' && !done.forest) out.push('入林采药');
+  if (act === 'cave' && !done.cave) out.push('回洞府看看');
+  if (act === 'shop' && !done.shop) out.push('上百宝阁');
+  if (act === 'fu' && !done.fu) out.push('上符山制符');
+  if (act === 'zhen' && !done.zhen) out.push('入阵眼踏位');
+  if (act === 'yujian' && !(l.flags && l.flags.r32YujianHint)) out.push('御剑云游');
+  if (!out.length && !done[act]) out.push('到此一游');
+  return out;
+}
+function mapSpotFacts(spot) {
+  const info = MAP_INFO[spot.act] || { area: placeName(spot), can: '观景 · 进入', who: '—' };
+  const todos = mapTodos(spot);
+  const here = hereOf();
+  const hereName = String(here && here.label || '').replace(/^你在这里 · /, '');
+  return { ...info, todos, hereName, hereIs: Math.abs((here.x || 0) - spot.x) < 9 && Math.abs((here.y || 0) - spot.y) < 9 };
+}
+let lastMapSpotKey = '';
+function closeMapSpotCard() {
+  const card = document.getElementById('map-spot-card');
+  if (card) card.classList.remove('on');
+  spotsLayer?.querySelectorAll('.spot.sel').forEach((e) => e.classList.remove('sel'));
+  lastMapSpotKey = '';
+}
+function openMapSpotCard(spot, el) {
+  const card = document.getElementById('map-spot-card');
+  if (!card) return;
+  const f = mapSpotFacts(spot);
+  const key = spot.act + '@' + spot.label;
+  if (lastMapSpotKey === key && card.classList.contains('on')) { onSpot(spot); return; }
+  lastMapSpotKey = key;
+  spotsLayer.querySelectorAll('.spot.sel').forEach((e) => e.classList.remove('sel'));
+  if (el) el.classList.add('sel');
+  card.dataset.act = spot.act || '';
+  card.innerHTML = `<button type="button" class="msc-close" data-map-close aria-label="收起">×</button>
+    <div class="msc-area">${f.area}</div>
+    <div class="msc-title">${spot.label}</div>
+    <div class="msc-rows">
+      <div class="msc-row"><b>当前位置</b><span>${f.hereIs ? '就在此处 · ' : ''}${f.hereName || '宗门'}</span></div>
+      <div class="msc-row"><b>可做之事</b><span>${f.can}</span></div>
+      <div class="msc-row"><b>谁在</b><span>${f.who}</span></div>
+      <div class="msc-row"><b>待办计数</b><span><em class="msc-count">${f.todos.length}</em> 件${f.todos.length ? ` · ${f.todos.slice(0, 2).join(' / ')}` : ''}</span></div>
+    </div>
+    <div class="msc-acts"><button type="button" class="btn gold" data-map-go>进入 · ${placeName(spot)}</button></div>`;
+  card.classList.add('on');
+  card.querySelector('[data-map-go]')?.addEventListener('click', (e) => { e.stopPropagation(); closeMapSpotCard(); onSpot(spot); });
+  card.querySelector('[data-map-close]')?.addEventListener('click', (e) => { e.stopPropagation(); closeMapSpotCard(); });
+}
 function hereOf() {
   const h = state.here;
   if (h && Number.isFinite(h.x) && Number.isFinite(h.y) && typeof h.label === 'string' && h.label) {
@@ -3255,7 +3347,7 @@ const CG_LIST = [
 const V3_SUFFIX = '-v3';
 const V3_GALLERY = [
   { key: 'gate', title: '山门 · 星夜孤亭' },
-  { key: 'sect-map', title: '舆图 · 黑山天梯' },
+  { key: 'sect-map', title: '宗门舆图 · 旧画稿' },
   { key: 'plaza', title: '宗门广场 · 新稿' },
   { key: 'library', title: '藏经阁 · 新稿' },
   { key: 'forest', title: '迷雾森林 · 新稿' },
@@ -3498,6 +3590,11 @@ addEventListener('resize', () => {
   clearTimeout(clampTimer);
   clampTimer = setTimeout(clampSpotLabels, 120);
 });
+stage?.addEventListener('click', (e) => {
+  if (cur !== 'map') return;
+  if (e.target.closest && e.target.closest('.spot,#map-spot-card')) return;
+  closeMapSpotCard();
+});
 
 /* quiet：只是给 ?panel= 铺一层背景（人是从全景页点案前过来的），
    不算「又去了一次」，别白送心事进度、别重复记机缘、也别弹一遍场景闲笔。 */
@@ -3510,6 +3607,8 @@ function renderScene(id, quiet = false) {
   if (!quiet) writeSession({ scene: id, card: '' });
   // 舆图上多一层会走的雾：热点才像从画里浮出来，不是贴在画上
   document.body.classList.toggle('on-map', id === 'map');
+  if (id === 'map') document.body.classList.remove('opening'); // R-32：舆图入口不再被开场遮罩把热点一并压黑
+  if (id !== 'map') closeMapSpotCard();
   setHereByScene(id);
   if (!quiet) {
     // 去过哪儿都算数：心事里"再去一次某处"靠这条记账
@@ -3557,11 +3656,23 @@ function renderScene(id, quiet = false) {
       el.style.top = s.y + '%';
       // 一个一个亮起来，别让整张图同时闪一片光
       el.style.animationDelay = `${Math.min(spotEls.length * 90, 480)}ms`;
-      el.innerHTML = `<span class="dot"></span><span class="lab">${s.label}</span>`;
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        onSpot(s);
-      });
+      if (id === 'map') {
+        const f = mapSpotFacts(s);
+        el.dataset.act = s.act || '';
+        el.dataset.region = f.area;
+        el.setAttribute('aria-label', `${s.label}：${f.area}；可做：${f.can}；谁在：${f.who}；待办 ${f.todos.length} 件`);
+        el.innerHTML = `<span class="dot"></span><span class="lab">${s.label}<span class="spot-badge" title="待办">${f.todos.length}</span></span><span class="spot-tip" aria-hidden="true"><b>${f.area}</b><i>可做：${f.can}</i><i>谁在：${f.who}</i><i>待办：${f.todos.length} 件</i></span>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openMapSpotCard(s, el);
+        });
+      } else {
+        el.innerHTML = `<span class="dot"></span><span class="lab">${s.label}</span>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onSpot(s);
+        });
+      }
       el.addEventListener('mouseenter', () => promptEl.classList.add('show'));
       el.addEventListener('mouseleave', () => promptEl.classList.remove('show'));
       spotsLayer.appendChild(el);
@@ -3583,7 +3694,13 @@ function renderScene(id, quiet = false) {
         const el = sitting.el;
         el.classList.add('here');
         const lab = el.querySelector('.lab');
-        if (lab) lab.textContent = `${sitting.sp.label}（你在这里）`;
+        if (lab) {
+          if (id === 'map') {
+            const n = mapTodos(sitting.sp).length;
+            lab.innerHTML = `${sitting.sp.label}<span class="spot-badge" title="待办">${n}</span>`;
+            el.title = '你在这里';
+          } else lab.textContent = `${sitting.sp.label}（你在这里）`;
+        }
       } else {
         const me = document.createElement('div');
         me.className = 'you';
@@ -4142,6 +4259,26 @@ const lieOdds = () => (danLevel() ? 0.12 : 0.25);
 
 const WEAK_BLOCK = { alchemy: '气血亏空，手抖得握不住药。', realm: '气血不足，踏不进那座阵。', tribulation: '这个样子上去，是一道雷的事。' };
 
+function panelDeathInfo() {
+  const l = life.ensure(state);
+  const left = Math.max(0, life.yearsLeft(state));
+  const age = Number.isFinite(state.age) ? state.age : l.year + 15;
+  const realmN = Number.isFinite(state.realm) ? state.realm : 0;
+  const ready = typeof life.daoCap === 'function' && life.daoOf(state) >= life.daoCap(state) - 1;
+  return `<div class="death-sheet">
+    <div class="ds-kicker">命簿 · 大限</div>
+    <h2>寿元还有 ${left} 年</h2>
+    <p class="ds-lede">这不是结算，只是一页只读的寿元账。${left <= 3 ? '油尽灯枯就在眼前，剩下的日子别再空过。' : '路还长，先把眼前这一世走稳。'}</p>
+    <div class="ds-grid">
+      <div><b>如今岁数</b><span>${age} 岁</span></div>
+      <div><b>此世年轮</b><span>第 ${l.year} 年</span></div>
+      <div><b>境界</b><span>${['凡人', '炼气', '筑基', '金丹', '元婴'][Math.max(0, Math.min(4, realmN))] || '凡人'}</span></div>
+      <div><b>破境关口</b><span>${ready ? '道心已满，可往渡劫台' : '尚需积累'}</span></div>
+    </div>
+    <p class="ds-foot">大限一到，这一世便写入命簿；后辈会从你留下的东西里接着走。</p>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn ghost" data-close>收起</button></div>
+  </div>`;
+}
 function openPanel(id, arg) {
   if (id !== 'alchemy' && id !== 'fu') alchCancelFeel(); // W7-D3：切去别处就收掉丹符手感计时
   hourFlushPanelTips();
@@ -4224,6 +4361,7 @@ function openPanel(id, arg) {
     zhen: panelZhen,
     dsl: panelDsl,
     guide: panelGuide,
+    deathinfo: panelDeathInfo,
   };
   const fn = fns[id];
   if (typeof fn !== 'function') {
@@ -8959,19 +9097,67 @@ function animateResultNums(root) {
   } catch (_) { /* 动画失败不影响结果页 */ }
 }
 
-/* R-31 A-11 · 视觉小说事件卡外壳：场景大背景 + 左侧立绘 + 底部对话框 + 右下选项。 */
-const VN_WHO_ART = {
-  '陈执事': 'elder_danfeng.png', '守剑人': 'sword_keeper.png', '宗主': 'zongzhu.png',
-  '青梧': 'c_01.png', '白棠': 'c_03.png', '沈三': 'b_01.png', '周砚': 'a_01.png',
-  '小满': 'w_herb_girl.png', '赵阈': 'a_01.png', '阿蘅': 'aheng.png',
-};
+/* R-31 A-11 / R-32：视觉小说事件卡外壳：场景大背景 + 左侧旧立绘 + 底部对话框 + 右下选项签条。
+ * R-32 立绘接回：W7 / H04R 保持关闭，所有 who 有旧立绘的卡（含 data_way 路线卡）自动出图；
+ * art 优先（仅当它确实是 assets/npc 里的旧立绘文件），who / pid 兜底，id 与姓名两种写法都认。 */
+const LEGACY_WHO_ART = (() => {
+  const m = {};
+  const put = (k, v) => { k = String(k || '').trim(); if (k && v && !m[k]) m[k] = v; };
+  // 姓名/ID 冲突时以老立绘库与旧卡口径为准
+  put('守剑人', 'sword_keeper.png'); put('宗主', 'zongzhu.png'); put('掌门', 'zongzhu.png');
+  put('陈执事', 'elder_danfeng.png'); put('青梧', 'c_01.png'); put('白棠', 'c_03.png');
+  put('沈三', 'b_01.png'); put('赵阈', 'a_01.png'); put('小满', 'w_herb_girl.png');
+  put('周砚', ''); put('阿蘅', '');
+  for (const [id, p] of Object.entries(PEOPLE || {})) {
+    if (!p || !p.art) continue;
+    put(id, p.art); put(p.name, p.art);
+  }
+  for (const n of NPC_POOL || []) {
+    if (!n || !n.file) continue;
+    put(n.id, n.file); put(n.pid, n.file); put(n.name, n.file);
+  }
+  return m;
+})();
+const LEGACY_NPC_FILES = new Set([
+  ...Object.values(LEGACY_WHO_ART).filter(Boolean),
+  'sword_keeper.png', 'zongzhu.png', 'elder_danfeng.png', 'sword_girl.png',
+  'dao_lv_elder_sister.png', 'dao_lv_mingyan.png', 'dao_lv_swordgirl.png', 'dao_lv_wenrou.png',
+  'aheng.png', 'aheng-jing.png', 'aheng-xiao.png', 'aheng-shang.png', 'aheng-jue.png',
+]);
+function legacyPortraitFor(card) {
+  if (card && card.id === 'wx_sword_3') return 'sword_keeper.png'; // 门在雾里：旧资料未记 who，沿用守剑人旧立绘
+  const art = String(card && card.art || '').trim();
+  if (art) {
+    if (/^(\.\/|\/|https?:)/.test(art)) return art;
+    if (LEGACY_NPC_FILES.has(art)) return art;
+  }
+  for (const raw of [card && card.pid, card && card.who]) {
+    const key = String(raw || '').trim();
+    if (!key) continue;
+    if (key === 'me') return './assets/hero/hero_face.png';
+    if (LEGACY_WHO_ART[key]) return LEGACY_WHO_ART[key];
+    // 「守剑人 · 剑冢」/「陈执事、某人」这类复合 who：取能认出的第一段
+    for (const part of key.split(/[\s·、,，/]+/).filter(Boolean)) {
+      if (LEGACY_WHO_ART[part]) return LEGACY_WHO_ART[part];
+    }
+  }
+  return '';
+}
 function vnBackdrop(card, cgName) {
   if (cgName) {
     const base = `./assets/cg/${cgName}`;
     return { scene: `${base}.webp`, fallback: `${base}.jpg`, name: card.title || '' };
   }
-  const key = (card.scene && SCENES[card.scene] ? card.scene : '') ||
+  let key = (card.scene && SCENES[card.scene] ? card.scene : '') ||
     (card.scenes || []).find((s) => s !== 'any' && SCENES[s]) || '';
+  // R-32：data_way 路线卡没有 scene 字段，按路线落到对应场景，保证与丹房 VN 卡同款全屏场景底
+  if (!key) {
+    const k = `${card.kicker || ''} ${card.way || ''}`;
+    if (/剑修|\bsword\b/.test(k)) key = 'sword';
+    else if (/丹修|\bdan\b/.test(k)) key = 'alchemy';
+    else if (/符修|\bfu\b/.test(k)) key = 'fu';
+    else if (/体修|\bbody\b/.test(k)) key = 'plaza';
+  }
   if (key) {
     const m = sceneArtMeta(SCENES[key]);
     return { scene: m.thumb, fallback: m.fallback || m.thumb, name: SCENES[key].name };
@@ -8980,7 +9166,7 @@ function vnBackdrop(card, cgName) {
   return { scene: m.thumb, fallback: m.fallback || m.thumb, name: '山门' };
 }
 function vnPortraitHtml(card) {
-  const art = card.art || VN_WHO_ART[card.who] || '';
+  const art = legacyPortraitFor(card);
   if (!art) return '';
   const hint = card.who || card.pid || card.id || '';
   const url = portraitUrl(art, 1024, hint);
@@ -9216,7 +9402,8 @@ function showEventCard(card, done, onCancel) {
         : ''
     }</div>`;
   const vnBody = vnPages(bodyHtml);
-  const cardCls = `panel ev-panel ev-enter lx-card r30-card ev-vn${isFirstCard ? ' first-card' : ''}${card.sig ? ' sig' : ''}${card.chapterIntro ? ' chapter' : ''}${card.ledger ? ' ledger' : ''}${card.originPick ? ' ev-vn-origin' : ''}`;
+  const isWayCard = !!(card.way || card.wayPick || /修行路线/.test(String(card.kicker || '')));
+  const cardCls = `panel ev-panel ev-enter lx-card r30-card ev-vn${isWayCard ? ' way-vn' : ''}${isFirstCard ? ' first-card' : ''}${card.sig ? ' sig' : ''}${card.chapterIntro ? ' chapter' : ''}${card.ledger ? ' ledger' : ''}${card.originPick ? ' ev-vn-origin' : ''}`;
   const ledgerMark = card.ledger ? `<div class="ledger-mark">
       <span class="lm-kicker">债 找 上 门 · ${card.ledgerKindName || '账'}</span>
       <div class="lm-row"><b>谁来了</b><span>${card.ledgerWho || '那个人'}</span></div>
@@ -10569,7 +10756,7 @@ function _firstRunNext() {
   const go = document.getElementById('first-run-next-go');
   if (go) {
     go.onclick = _firstRunToPlaza;
-    setTimeout(() => go.focus({ preventScroll: true }), 220); // 键盘接着走：Tab 落在「去广场」
+    setTimeout(() => go.focus({ preventScroll: true }), 220); // 键盘接着走：Tab 落在「上舆图」
   }
 }
 
@@ -10580,11 +10767,12 @@ function _firstRunToPlaza() {
     setTimeout(() => { layer.hidden = true; }, 260);
   }
   // skipEvent=true：首局这一步不被路遇/十年回望截胡，保证「一次一件事」。
-  fogTo('plaza', '宗门广场 · 测灵根', true);
-  // R-31 A-09：只送到广场，绝不自动弹测灵根面板；玩家自己点测灵石。
+  // R-32：首局落到舆图——七大区、热点、人物、入口一次性看见；不自动弹面板，玩家自己点。
+  _firstRunRelease();
+  fogTo('map', '宗门 · 舆图', true);
   setTimeout(() => {
     _firstRunRelease();
-    toast('你到了宗门广场。走到测灵石前，亲手按下去。', 3600);
+    toast('你到了宗门舆图。想去哪儿，点图上牌子；广场在中间。', 3600);
     updateLifeGoalBar();
   }, 800);
 }
@@ -12135,6 +12323,20 @@ document.getElementById('btn-world')?.addEventListener('click', () => openPanel(
 document.getElementById('btn-folk')?.addEventListener('click', () => openPanel('folk'));
 document.getElementById('btn-mind')?.addEventListener('click', () => { MIND_VIEW = null; openPanel('mind'); });
 document.getElementById('btn-ledger')?.addEventListener('click', () => { LEDGER_VIEW = null; openPanel('ledger'); });
+/* R-32：底部 dock 随身入口（与顶栏同一套面板，不藏旧入口） */
+document.querySelectorAll('#dock-tools [data-dock-tool]').forEach((b) => {
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const k = b.dataset.dockTool;
+    if (k === 'people') openPanel('bio', 'self');
+    else if (k === 'mind') { MIND_VIEW = null; openPanel('mind'); }
+    else if (k === 'ledger') { LEDGER_VIEW = null; openPanel('ledger'); }
+    else if (k === 'bag') openPanel('bio', 'bag');
+    else if (k === 'archive') openPanel('archive');
+    else if (k === 'death') openPanel('deathinfo');
+    else if (k === 'more') { if (hudMore) { setHudMore(hudMore.hidden); hudMore.scrollIntoView({ block: 'nearest' }); } if (hudMoreBtn) hudMoreBtn.focus(); }
+  });
+});
 document.getElementById('btn-break')?.addEventListener('click', () => openPanel('breakthrough'));
 document.getElementById('btn-mount')?.addEventListener('click', () => openPanel('mount'));
 

@@ -171,6 +171,8 @@ try {
     return false;
   };
   const click = async (sel) => {
+    await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (el) el.scrollIntoView({block:'center',inline:'center'}); })()`);
+    await sleep(80);
     let rect = await evalJs(`(() => {
       const el = document.querySelector(${JSON.stringify(sel)});
       if (!el) return null;
@@ -179,7 +181,8 @@ try {
         vis: r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none' };
     })()`);
     if (!rect || !rect.vis) throw new Error('not visible: ' + sel + ' ' + JSON.stringify(rect));
-    if (rect.y < 2 || rect.y > 892) {
+    const vh = await evalJs('innerHeight');
+    if (rect.y < 2 || rect.y > vh - 8) {
       await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (el) el.scrollIntoView({block:'center',inline:'center'}); })()`);
       await sleep(120);
       rect = await evalJs(`(() => {
@@ -234,67 +237,60 @@ try {
     const panoOk = await waitFor("location.pathname.includes('panorama.html') && !!window.__pano", 12000);
     if (!panoOk) throw new Error(`${vp.id}: 未进入山门全景`);
     await waitFor("!!window.__pano && window.__pano.spots.some((s) => s.id === 'gate')", 8000);
-    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
-    await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 16000);
-    addTime(1.2, 'transition', '标题→山门全景→首局身份层');
-    const identityText = await visibleText('#first-run');
+    await waitFor("!!document.getElementById('gender-gate') && document.getElementById('gender-gate').classList.contains('on')", 8000);
+    addTime(1.2, 'transition', '标题→山门全景→你是谁');
+    const identityText = await visibleText('#gender-gate');
     const identityChars = nchars(identityText);
-    addTime(identityChars / CPS + 2, 'identity_read', '首局身份层阅读', { chars: identityChars });
+    addTime(identityChars / CPS + 2, 'identity_read', '你是谁（身份卡）阅读', { chars: identityChars });
     await snap(`${vp.id}-02-identity.png`);
 
-    await click('[data-fr-gender]');
-    await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+    await click('[data-gender="女"]');
+    await evalJs(`(() => { const inp = document.getElementById('gg-input'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
     addTime(6, 'identity_input', '选身份与起名');
-
-    await click('#first-run-go');
-    await waitFor("(!document.getElementById('fate-pick')?.hidden) || !!document.querySelector('#panel-root .ev-panel')", 8000);
-    const fateVisible = await evalJs("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()");
-    let fateChars = 0;
-    if (fateVisible) {
-      const fateText = await visibleText('#fate-pick');
-      fateChars = nchars(fateText);
-      addTime(fateChars / CPS + 6, 'fate_read', '命格三选一阅读与决定', { chars: fateChars });
-      await snap(`${vp.id}-03-fate.png`);
-      await click('[data-fp-confirm]');
-      await sleep(300);
-      await waitFor("!!document.querySelector('#panel-root .ev-panel')", 6000);
-    }
-    addTime(1.0, 'transition', '落第一笔→第一张卡');
-    const cardOk = await waitFor("!!document.querySelector('#panel-root .ev-panel')", 6000);
+    await click('#gg-go');
+    await sleep(500);
+    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
+    addTime(1.0, 'transition', '叩门→落第一笔（出身卡）');
+    const cardOk = await waitFor("!!document.querySelector('#panel-root .ev-panel.ev-vn')", 12000);
     const cardInfo = await evalJs(`(() => {
-      const el = document.querySelector('#panel-root .ev-panel');
+      const el = document.querySelector('#panel-root .ev-vn');
       const t = el?.querySelector('.ev-title')?.innerText?.trim() || '';
       let session = null;
       try { session = JSON.parse(localStorage.getItem('lingxu.session.v1') || 'null'); } catch {}
       let save = null;
       try { save = JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null'); } catch {}
-      return { title: t, cardId: session && session.card || '', year: save?.life?.year ?? null };
+      return { title: t, cardId: session && session.card || '', year: save?.life?.year ?? null,
+        vn: !!el, way: !!el?.classList.contains('way-vn'), opts: el?.querySelectorAll('.ev-vn-opts .lx-opt').length || 0,
+        origin: !!el?.classList.contains('ev-vn-origin'), slots: el?.querySelectorAll('.op-slot').length || 0,
+        shake: !!el?.querySelector('[data-op-shake]') };
     })()`);
     const firstCardTime = Math.round(playerSec * 10) / 10;
-    await sleep(650); // 等卡面入场动画落完再截图（计时仍按卡面可见即止）
+    await sleep(650);
     await snap(`${vp.id}-04-first-card.png`);
 
-    // 首卡之后：命格浮层（若已后置）仍要压到 ≤80 字；并验证「细看」可展开。
-    let fateAfterCard = false;
-    let fateExpandDelta = 0;
-    if (!fateVisible) {
-      await waitFor("!document.getElementById('ink-wash')?.classList.contains('on')", 3000);
-      await click('[data-ev]');
-      await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000);
-      await click('#ev-next');
-      fateAfterCard = await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 8000);
-      if (fateAfterCard) {
-        const fateText = await visibleText('#fate-pick');
-        fateChars = nchars(fateText);
-        await sleep(350);
-        await snap(`${vp.id}-05-fate-after-card.png`);
-        const before = fateChars;
-        await evalJs("(() => { const s = document.querySelector('#fate-pick details summary'); if (s) s.click(); return !!s; })()");
-        await sleep(150);
-        const afterText = await visibleText('#fate-pick');
-        fateExpandDelta = nchars(afterText) - before;
-        await snap(`${vp.id}-06-fate-expanded.png`);
-      }
+    /* 新流程（R-31/R-32）：出身卡六槽+摇签 → 结果页 → 命格单支签 */
+    await click('[data-op-shake]');
+    await sleep(250);
+    await waitFor("!!document.querySelector('[data-op-go]')", 4000);
+    await click('[data-op-go]');
+    await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000);
+    await click('#ev-next');
+    const fateAfterCard = await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 8000);
+    let fateChars = 0;
+    let fateDrawn = false;
+    if (fateAfterCard) {
+      const fateText = await visibleText('#fate-pick');
+      fateChars = nchars(fateText);
+      await sleep(300);
+      await snap(`${vp.id}-05-fate.png`);
+      await click('[data-fp-draw]');
+      await sleep(350);
+      await snap(`${vp.id}-06-fate-slip.png`);
+      fateDrawn = await evalJs("!!document.querySelector('[data-fp-confirm]')");
+      await click('[data-fp-confirm]');
+      await sleep(350);
+      await snap(`${vp.id}-07-after-fate.png`);
+      await waitFor("document.getElementById('spots')?.dataset.scene === 'map'", 12000);
     }
 
     const screens = [
@@ -306,11 +302,11 @@ try {
       `${firstCardTime}s（${cardInfo.cardId || '?'} · ${cardInfo.title || '?'}）· 目标 ≤20s`);
     check(`${vp.id} 开局每屏 ≤80 字`, over80.length === 0,
       screens.map((s) => `${s.id}=${s.chars}字${s.note || ''}`).join(' · '));
-    check(`${vp.id} 命格浮层在首卡之后且「细看」可展开`,
-      fateAfterCard && fateChars > 0 && fateChars <= 80 && fateExpandDelta > 0,
-      `fateAfterCard=${fateAfterCard} fate=${fateChars}字 展开后+${fateExpandDelta}字`);
-    check(`${vp.id} 第一张事件卡是出身卡 o_pick`, cardOk && cardInfo.cardId === 'o_pick',
-      `card=${cardInfo.cardId || '?'} title=${cardInfo.title || '?'}`);
+    check(`${vp.id} 命格在首卡之后：单支签摇出并落定`,
+      fateAfterCard && fateChars > 0 && fateChars <= 80 && fateDrawn === true,
+      `fateAfterCard=${fateAfterCard} fate=${fateChars}字 摇签=${fateDrawn}`);
+    check(`${vp.id} 第一张事件卡是出身卡 o_pick（VN + 六槽摇签）`, cardOk && cardInfo.cardId === 'o_pick' && cardInfo.vn && cardInfo.origin && cardInfo.slots >= 6 && cardInfo.shake,
+      `card=${cardInfo.cardId || '?'} title=${cardInfo.title || '?'} slots=${cardInfo.slots} vn=${cardInfo.vn} shake=${cardInfo.shake}`);
     check(`${vp.id} 无 JS pageError`, errors.length === 0, errors.slice(0, 2).join(' | ') || '0');
 
     results[results.length - 1].detail += ` · steps=${JSON.stringify(steps)}`;

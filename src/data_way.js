@@ -1043,6 +1043,7 @@ export const WAY_CARDS = [
     id: 'wx_sword_3',
     once: true,
     scenes: EVERY,
+    scene: 'sword',
     kicker: '修行路线 · 剑修 · 门前',
     cond: (s) => since(s, 'wx_sword_2') > 0,
     title: '门在雾里',

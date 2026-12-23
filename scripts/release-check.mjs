@@ -85,9 +85,9 @@ if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
 // W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
 // 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
-const EXPECTED_VERSION = '1.0.0-rc.11';
+const EXPECTED_VERSION = '1.0.0-rc.12';
 const pkgVersion = JSON.parse(read('package.json')).version;
-check('package.json 版本 = 1.0.0-rc.11', pkgVersion === EXPECTED_VERSION, pkgVersion);
+check('package.json 版本 = 1.0.0-rc.12', pkgVersion === EXPECTED_VERSION, pkgVersion);
 const legalSrc = read('src/legal-config.js');
 check('legal-config 版本读取 package.json',
   /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
@@ -134,15 +134,16 @@ if (fs.existsSync(shareLite)) {
 // W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/）；
 // W7-K1 包体瘦身只留 WebP（JPG 双份不进 dist），兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
 // 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
-const keyartRefs = [...new Set(
-  [...index.matchAll(/\.\/assets\/(?:art\/w7\/|scenes\/(?:resp\/)?)keyart-[a-z0-9-]+\.(?:webp|jpg)/gi)]
+// R-32：首页主视觉回到 0.x 旧版 gate-v2（雾林石山门）+ 马善政字标 + gate-lite 动态雾层。
+// 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
+const homeArtRefs = [...new Set(
+  [...index.matchAll(/\.\/assets\/scenes\/gate-v2\.(?:webp|jpg)/gi)]
     .map((m) => m[0]),
 )];
-const keyartWebp = keyartRefs.filter((p) => /\.webp$/i.test(p)).length;
-const keyartJpg = keyartRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
-check('dist 首页引用主视觉 keyart',
-  keyartRefs.length > 0 && keyartWebp > 0,
-  keyartRefs.length ? `${keyartRefs.length} 项（WebP ${keyartWebp} / JPG ${keyartJpg}）` : '未找到');
+const homeArtJpg = homeArtRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
+check('dist 首页引用旧版山门主视觉 gate-v2',
+  homeArtRefs.length > 0,
+  homeArtRefs.length ? `${homeArtRefs.length} 项（JPG ${homeArtJpg}）` : '未找到');
 
 const imageOk = (p) => {
   if (!exists(p)) return false;
@@ -152,10 +153,10 @@ const imageOk = (p) => {
   if (/\.jpe?g$/i.test(p)) return buf[0] === 0xff && buf[1] === 0xd8;
   return true;
 };
-const missingKeyart = keyartRefs.filter((ref) => !imageOk('dist/' + ref.replace(/^\.\//, '')));
+const missingHomeArt = homeArtRefs.filter((ref) => !imageOk('dist/' + ref.replace(/^\.\//, '')));
 check('首页主视觉文件存在（防 404）',
-  keyartRefs.length > 0 && missingKeyart.length === 0,
-  keyartRefs.length ? (missingKeyart.length ? `缺失/坏图：${missingKeyart.join(', ')}` : `${keyartRefs.length} 项均在 dist 落盘`) : '无引用');
+  homeArtRefs.length > 0 && missingHomeArt.length === 0,
+  homeArtRefs.length ? (missingHomeArt.length ? `缺失/坏图：${missingHomeArt.join(', ')}` : `${homeArtRefs.length} 项均在 dist 落盘`) : '无引用');
 
 // 标题主视觉源文件（publish.sh 显式覆盖 + 发布目录同步校验共用）
 // W7-B8F：标题页三帧已接 B1 keyart；旧 H-03 keyart-v3-a 仍被序章/破境演出引用，保留校验。

@@ -168,10 +168,12 @@ try {
       vis: r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none' };
   })()`);
   const mouseClick = async (sel, idx = 0) => {
+    await evalJs(`(() => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${idx}]; if (el) el.scrollIntoView({block:'center',inline:'center'}); })()`);
+    await sleep(80);
     let rect = await rectOf(sel, idx);
     if (!rect || !rect.vis) throw new Error('not visible: ' + sel + '#' + idx + ' ' + JSON.stringify(rect));
-    if (rect.y < 2 || rect.y > 892) {
-      await evalJs(`(() => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${idx}]; if (el) el.scrollIntoView({block:'center',inline:'center'}); })()`);
+    const vh = await evalJs('innerHeight');
+    if (rect.y < 2 || rect.y > vh - 8) {
       await sleep(120);
       rect = await rectOf(sel, idx);
       if (!rect || !rect.vis) throw new Error('not visible after scroll: ' + sel + '#' + idx);
@@ -194,16 +196,16 @@ try {
     await send('Emulation.setDeviceMetricsOverride', {
       width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: false,
     });
-    /* R-21 H3：新开一世默认先过山门全景；本用例只验命格翻牌，用 ?nointro=1 跳过入场视频，
-       再从山门叩门进入 scenes 首局身份层。 */
+    /* R-32：新开一世 → 山门全景 → 你是谁 → 启航 → 叩门 → 第一笔（出身卡）→ 命格单支签 */
     await send('Page.navigate', { url: `${BASE}/?nointro=1` });
     if (!(await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-new')", 20000))) {
       throw new Error(`${vp.id}: 标题页未加载`);
     }
     if (reduced) {
       await evalJs("localStorage.setItem('lingxu.settings.v1', JSON.stringify({ reduceMotion: true }))");
-      await send('Page.reload');
-      if (!(await waitFor("document.readyState === 'complete' && !!document.getElementById('menu-new')", 20000))) {
+      await send('Page.navigate', { url: `${BASE}/?nointro=1` });
+      await sleep(350);
+      if (!(await waitFor("document.readyState === 'complete' && document.documentElement.dataset.motion === 'reduce' && !!window.__titleA3 && !!document.getElementById('menu-new')", 20000))) {
         throw new Error(`${vp.id}: 标题页重载失败`);
       }
     }
@@ -212,251 +214,153 @@ try {
       throw new Error(`${vp.id}: 未进入山门全景`);
     }
     await waitFor("!!window.__pano && window.__pano.spots.some((s) => s.id === 'gate')", 8000, 50);
-    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
-    if (!(await waitFor("!!document.getElementById('first-run') && !document.getElementById('first-run').hidden && document.body.classList.contains('first-run')", 16000, 50))) {
-      throw new Error(`${vp.id}: 首局身份层未出现`);
+    if (!(await waitFor("!!document.getElementById('gender-gate') && document.getElementById('gender-gate').classList.contains('on')", 8000, 40))) {
+      throw new Error(`${vp.id}: 你是谁身份卡未出现`);
     }
-    await clickSel('[data-fr-gender]');
-    await evalJs(`(() => { const inp = document.getElementById('fr-name'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
-    await clickSel('#first-run-go');
-    if (!(await waitFor("!!document.querySelector('#panel-root .ev-panel')", 20000))) {
-      throw new Error(`${vp.id}: 首卡未出现`);
+    await clickSel('[data-gender="女"]');
+    await evalJs(`(() => { const inp = document.getElementById('gg-input'); if (inp) { inp.focus(); inp.value = '阿青'; inp.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+    await clickSel('#gg-go');
+    await sleep(450);
+    await evalJs("(() => { const p = window.__pano; const s = p && p.spots.find((x) => x.id === 'gate'); if (!s) return false; p.observe(s); return true; })()");
+    if (!(await waitFor("!!document.querySelector('#panel-root .ev-vn.ev-vn-origin')", 12000))) {
+      throw new Error(`${vp.id}: 出身卡未出现`);
     }
     const cardInfo = await evalJs(`(() => {
-      const el = document.querySelector('#panel-root .ev-panel');
+      const el = document.querySelector('#panel-root .ev-vn');
       let session = null;
       try { session = JSON.parse(localStorage.getItem('lingxu.session.v1') || 'null'); } catch {}
       return { cardId: session && session.card || '', title: el?.querySelector('.ev-title')?.innerText?.trim() || '' };
     })()`);
-    const fateBeforeCard = await evalJs("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()");
-    await waitFor("!document.getElementById('ink-wash')?.classList.contains('on')", 3000, 15);
-    await clickSel('#panel-root [data-ev]');
+    await clickSel('[data-op-shake]');
+    if (!(await waitFor("!!document.querySelector('[data-op-go]')", 4000))) throw new Error(`${vp.id}: 摇签后无入宗按钮`);
+    await clickSel('[data-op-go]');
     if (!(await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 15000))) {
-      throw new Error(`${vp.id}: 首卡结算未出现`);
+      throw new Error(`${vp.id}: 首卡结果页未出现`);
     }
     await clickSel('#ev-next');
     if (!(await waitFor("(() => { const el = document.getElementById('fate-pick'); return !!(el && !el.hidden); })()", 15000, 15))) {
-      throw new Error(`${vp.id}: 命格翻牌未弹出`);
+      throw new Error(`${vp.id}: 命格抽签未弹出`);
     }
-    /* R-26：命格浮层出现的时刻（文件头口径：「从命格浮层出现到落定 ≤10s」）。原先调用方在 runToFate 之前取 tOpenWall，把进场/首卡整段流程都算进去了。 */
     const openWall = Date.now();
-    return { cardInfo, fateBeforeCard, openWall };
+    return { cardInfo, openWall };
   };
 
   for (const vp of VIEWPORTS) {
-    const { cardInfo, fateBeforeCard, openWall } = await runToFate(vp, false);
-    const tOpenWall = openWall || Date.now();
+    const { cardInfo, openWall } = await runToFate(vp, false);
     const visible = await evalJs(`(() => {
       const el = document.getElementById('fate-pick');
       const wrap = el?.querySelector('.fp-wrap');
-      const grid = el?.querySelector('.fp-grid');
-      const acts = el?.querySelector('.fp-actions');
       return {
-        now: Math.round(performance.now()),
-        flip: el?.dataset.flip || '',
-        lockClass: !!el?.classList.contains('fp-locking'),
-        busy: wrap?.getAttribute('aria-busy') || '',
-        gridInert: !!grid?.hasAttribute('inert'),
-        actsInert: !!acts?.hasAttribute('inert'),
-        cards: el?.querySelectorAll('[data-fate-pick]').length || 0,
-        roles: [...(el?.querySelectorAll('.fc-role') || [])].map((x) => x.textContent.trim()),
-        onId: el?.querySelector('.fate-card.on')?.dataset.fatePick || '',
+        mode: el?.dataset.mode || '',
+        wrapClass: wrap?.className || '',
+        hasTube: !!el?.querySelector('.fp-tube'),
+        drawBtn: !!el?.querySelector('[data-fp-draw]'),
+        confirm: !!el?.querySelector('[data-fp-confirm]'),
+        onlyOneSlip: el?.querySelectorAll('.fp-slip').length || 0,
+        cards: el?.querySelectorAll('.fate-card').length || 0,
+        text: (el?.innerText || '').replace(/\s+/g, ' ').trim(),
+        chars: [...((el?.innerText || '').replace(/\s+/g, ''))].length,
       };
     })()`);
-    const lockStart = Date.now();
+    await snap(`${vp.id}-01-tube.png`);
+    check(`${vp.id} 命格在首卡（o_pick）之后弹出`, cardInfo.cardId === 'o_pick' && visible.mode === 'tube', `card=${cardInfo.cardId} mode=${visible.mode}`);
+    check(`${vp.id} 签筒态：不摆三张牌池子，只留「摇一签」`, visible.hasTube && visible.drawBtn && !visible.confirm && visible.cards === 0 && visible.onlyOneSlip === 0, JSON.stringify({ hasTube: visible.hasTube, draw: visible.drawBtn, confirm: visible.confirm, cards: visible.cards }));
+    check(`${vp.id} 签筒首屏文字 ≤80 字`, visible.chars > 0 && visible.chars <= 80, `${visible.chars}字`);
 
-    // 输入锁：翻牌期间点第二张牌，不应改变选中；同时拍发牌/翻面过程。
-    await sleep(160);
-    await snap(`${vp.id}-01-deal.png`);
-    const lockedClick = await evalJs(`(() => {
+    const tDraw = Date.now();
+    await clickSel('[data-fp-draw]');
+    if (!(await waitFor("!!document.querySelector('#fate-pick [data-fp-confirm]')", 4000))) {
+      throw new Error(`${vp.id}: 摇签后未出现确认按钮`);
+    }
+    const drawnInfo = await evalJs(`(() => {
       const el = document.getElementById('fate-pick');
-      const card = el?.querySelectorAll('.fate-card')[1];
-      const before = el?.querySelector('.fate-card.on')?.dataset.fatePick || '';
-      if (card) card.click(); // 程序点击也必须被守卫拦住
-      return { before, after: el?.querySelector('.fate-card.on')?.dataset.fatePick || '' };
-    })()`);
-    await sleep(360);
-    await snap(`${vp.id}-02-flip.png`);
-
-    const settled = await waitFor("document.querySelector('#fate-pick .fp-wrap')?.classList.contains('fp-settled')", 6000, 20);
-    const tSettleWall = Date.now();
-    const settleInfo = await evalJs(`(() => {
-      const el = document.getElementById('fate-pick');
+      const slip = el?.querySelector('.fp-slip');
       const wrap = el?.querySelector('.fp-wrap');
-      const on = el?.querySelector('.fate-card.on');
-      const inner = on?.querySelector('.fc-inner');
-      const seal = on?.querySelector('.fc-seal');
-      const explain = el?.querySelector('.fp-explain');
       return {
-        flip: el?.dataset.flip || '',
-        lockMs: Number(el?.dataset.flipLockMs || -1),
-        start: Number(el?.dataset.flipStart || 0),
-        lockClass: !!el?.classList.contains('fp-locking'),
-        busy: wrap?.getAttribute('aria-busy') || '',
-        gridInert: !!el?.querySelector('.fp-grid')?.hasAttribute('inert'),
-        actsInert: !!el?.querySelector('.fp-actions')?.hasAttribute('inert'),
-        onId: on?.dataset.fatePick || '',
-        innerTransform: inner ? getComputedStyle(inner).transform : '',
-        sealOpacity: seal ? getComputedStyle(seal).opacity : '',
-        explain: explain?.textContent?.trim() || '',
-        visibleText: (el?.innerText || '').replace(/\\s+/g, ' ').trim(),
-        visibleChars: [...((el?.innerText || '').replace(/\\s+/g, ''))].length,
-        roles: [...(el?.querySelectorAll('.fc-role') || [])].map((x) => x.textContent.trim()),
-        prompt: el?.querySelector('.fp-sub')?.textContent?.trim() || '',
+        mode: el?.dataset.mode || '',
+        slipId: slip?.dataset.fatePick || el?.dataset.fatePick || '',
+        one: el?.querySelectorAll('.fp-slip').length || 0,
+        wrapSettled: !!wrap?.classList.contains('fp-settled'),
+        confirm: !!el?.querySelector('[data-fp-confirm]'),
+        reroll: !!el?.querySelector('[data-fp-reroll]'),
+        seal: !!slip?.querySelector('.fc-seal'),
+        text: (el?.innerText || '').replace(/\s+/g, ' ').trim(),
       };
     })()`);
-    await sleep(340); // 等落定印最后一拍收住再截图
-    await snap(`${vp.id}-03-settled.png`);
-    const settledWallMs = tSettleWall - lockStart + 160;
-    const lockPassed = lockedClick.after === lockedClick.before && settleInfo.onId === lockedClick.before;
-    const expectedLine = FATES[settleInfo.onId]?.line || '';
-    const limitMs = LIMIT_SEC * 1000;
+    await sleep(250);
+    await snap(`${vp.id}-02-drawn.png`);
+    const drawMs = Date.now() - tDraw;
+    check(`${vp.id} 摇出一支签：单支落定，不再展示牌池`, drawnInfo.mode === 'drawn' && drawnInfo.one === 1 && !!drawnInfo.slipId && drawnInfo.wrapSettled && drawnInfo.confirm && drawnInfo.reroll, JSON.stringify({ mode: drawnInfo.mode, one: drawnInfo.one, id: drawnInfo.slipId, settled: drawnInfo.wrapSettled, confirm: drawnInfo.confirm, reroll: drawnInfo.reroll }));
+    check(`${vp.id} 签面有朱砂印与命格解释`, drawnInfo.seal && /长 ·|缺 ·/.test(drawnInfo.text), `seal=${drawnInfo.seal}`);
 
-    check(`${vp.id} 首卡仍是 o_pick 且命格翻牌在首卡之后`,
-      !fateBeforeCard && cardInfo.cardId === 'o_pick' && settled,
-      `card=${cardInfo.cardId || '?'} fateBeforeCard=${fateBeforeCard}`);
-    check(`${vp.id} 翻牌三张为 命/运/劫`,
-      settleInfo.roles.join('') === '命运劫' && visible.cards === 3,
-      `roles=${settleInfo.roles.join('/')} cards=${visible.cards}`);
-    check(`${vp.id} 翻面有 3D 旋转终态`,
-      /matrix3d/.test(settleInfo.innerTransform) || settleInfo.innerTransform !== 'none',
-      `transform=${settleInfo.innerTransform.slice(0, 42)}`);
-    check(`${vp.id} 发牌后进入翻牌演出（非纯淡入）`,
-      visible.flip === 'playing' && settleInfo.flip === 'settled' && visible.lockClass,
-      `flip=${visible.flip}→${settleInfo.flip} class=${visible.lockClass}`);
-    check(`${vp.id} 翻牌期间输入锁生效且拍住误点`,
-      visible.busy === 'true' && visible.gridInert && visible.actsInert
-        && lockedClick.after === lockedClick.before && lockPassed,
-      `busy=${visible.busy} inert=${visible.gridInert}/${visible.actsInert} click=${lockedClick.before}→${lockedClick.after}`);
-    check(`${vp.id} 落定后解锁且朱砂印可见`,
-      settleInfo.busy === 'false' && !settleInfo.gridInert && !settleInfo.actsInert
-        && !settleInfo.lockClass && Number(settleInfo.sealOpacity) > 0.9,
-      `busy=${settleInfo.busy} sealOpacity=${settleInfo.sealOpacity}`);
-    check(`${vp.id} 一句白话解释来自选中命格`,
-      settleInfo.explain === expectedLine && expectedLine.length > 0,
-      `on=${settleInfo.onId} explain=${settleInfo.explain}`);
-    check(`${vp.id} 题眼「这一世，你打算怎么活」在屏`,
-      settleInfo.prompt === '这一世，你打算怎么活',
-      settleInfo.prompt);
-    check(`${vp.id} 输入锁按卡面限值（≤10s）且实测有重量`,
-      settleInfo.lockMs > 0 && settleInfo.lockMs <= limitMs,
-      `lockMs=${settleInfo.lockMs}（上限 ${limitMs}ms）`);
-    check(`${vp.id} 落定后首屏可見文字 ≤80 字`,
-      settleInfo.visibleChars > 0 && settleInfo.visibleChars <= 80,
-      `${settleInfo.visibleChars}字`);
-
-    // 选另一张牌：解释文案跟着换，再定下命格，测「10 秒内完成」。
-    const secondId = await evalJs("(() => { const el = document.getElementById('fate-pick'); return [...el.querySelectorAll('.fate-card')].map((b) => b.dataset.fatePick).find((x) => x !== el.querySelector('.fate-card.on')?.dataset.fatePick) || ''; })()");
-    await clickSel('#fate-pick .fate-card', 1);
-    await sleep(160);
-    const afterPick = await evalJs(`(() => {
+    // 再摇一次：签必须换一支，且最多只能再摇一次
+    const firstId = drawnInfo.slipId;
+    await clickSel('[data-fp-reroll]');
+    await sleep(220);
+    const rerolled = await evalJs(`(() => {
       const el = document.getElementById('fate-pick');
       return {
-        onId: el?.querySelector('.fate-card.on')?.dataset.fatePick || '',
-        explain: el?.querySelector('.fp-explain')?.textContent?.trim() || '',
+        id: el?.querySelector('.fp-slip')?.dataset.fatePick || '',
+        reroll: !!el?.querySelector('[data-fp-reroll]'),
+        count: Number(el?.dataset.drawCount || 0),
       };
     })()`);
-    check(`${vp.id} 点选另一张牌：朱砂印与解释随之切换`,
-      afterPick.onId === secondId && afterPick.explain === (FATES[secondId]?.line || ''),
-      `on=${afterPick.onId} explain=${afterPick.explain}`);
+    check(`${vp.id} 再摇一次换一支签，最多两次`, !!rerolled.id && rerolled.id !== firstId && rerolled.count === 2 && rerolled.reroll === false, `${firstId} → ${rerolled.id} · count=${rerolled.count} rerollBtn=${rerolled.reroll}`);
+    const chosenId = rerolled.id || firstId;
+    await snap(`${vp.id}-03-settled.png`);
     await clickSel('#fate-pick [data-fp-confirm]');
     const chosen = await waitFor("document.getElementById('fate-pick')?.hidden === true", 4000, 20);
-    const chooseMs = Date.now() - tOpenWall;
+    const chooseMs = Date.now() - openWall;
     const saved = await evalJs(`(() => {
       let s = null;
       try { s = JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null'); } catch {}
       return { fateCard: s?.life?.fateCard || '', nextVisible: !document.getElementById('first-run-next')?.hidden };
     })()`);
-    check(`${vp.id} 10 秒内完成一次选择并落定`,
-      chosen && saved.fateCard === secondId && chooseMs <= limitMs,
-      `chooseMs=${chooseMs}ms（含截图/校验；上限 ${limitMs}ms）fateCard=${saved.fateCard}`);
-    check(`${vp.id} 命格后进入「第一笔已落」且无 JS pageError`,
-      saved.nextVisible && errors.length === 0,
-      `next=${saved.nextVisible} errors=${errors.length}${errors.length ? ' · ' + errors.slice(0, 2).join(' | ') : ''}`);
-
-    timings.push({
-      viewport: vp.id, reduced: false,
-      flipStartPerfMs: settleInfo.start,
-      lockMs: settleInfo.lockMs,
-      settleWallMs: settledWallMs,
-      totalToChooseMs: chooseMs,
-      visibleTextChars: settleInfo.visibleChars,
-      chosenFate: saved.fateCard,
-      prompt: settleInfo.prompt,
-      explain: settleInfo.explain,
-      roles: settleInfo.roles,
-    });
+    check(`${vp.id} 10 秒内落定命格`, chosen && saved.fateCard === chosenId && chooseMs <= LIMIT_SEC * 1000, `chooseMs=${chooseMs}ms fateCard=${saved.fateCard} want=${chosenId} drawMs=${drawMs}`);
+    check(`${vp.id} 命格后进入「第一笔已落」且无 JS pageError`, saved.nextVisible && errors.length === 0, `next=${saved.nextVisible} errors=${errors.length}${errors.length ? ' · ' + errors.slice(0, 2).join(' | ') : ''}`);
+    timings.push({ viewport: vp.id, reduced: false, totalToChooseMs: chooseMs, drawMs, chosenFate: saved.fateCard });
   }
 
-  // 减少动效：1440 视口，立即可点、无动画、不锁。
+  // 减少动效：1440 视口，立即可点，不播长动画
   {
     const vp = VIEWPORTS[0];
-    const { cardInfo, fateBeforeCard } = await runToFate(vp, true);
-    await sleep(60); // 让全局 1ms 过渡收尾，再验「无持续动画」
+    await runToFate(vp, true);
     const reducedInfo = await evalJs(`(() => {
       const el = document.getElementById('fate-pick');
       const wrap = el?.querySelector('.fp-wrap');
-      const on = el?.querySelector('.fate-card.on');
       return {
         motion: document.documentElement.dataset.motion || '',
-        flip: el?.dataset.flip || '',
-        lockMs: Number(el?.dataset.flipLockMs || -1),
-        lockClass: !!el?.classList.contains('fp-locking'),
+        mode: el?.dataset.mode || '',
         busy: wrap?.getAttribute('aria-busy') || '',
-        settled: !!wrap?.classList.contains('fp-settled'),
-        gridInert: !!el?.querySelector('.fp-grid')?.hasAttribute('inert'),
-        actsInert: !!el?.querySelector('.fp-actions')?.hasAttribute('inert'),
         running: document.getAnimations().filter((a) => a.playState === 'running'
           && a.effect && a.effect.target && (a.effect.target === el || el?.contains(a.effect.target))
           && Number(a.effect.getTiming().duration) > 10).length,
-        runningList: document.getAnimations().filter((a) => a.playState === 'running'
-          && a.effect && a.effect.target && (a.effect.target === el || el?.contains(a.effect.target)))
-          .map((a) => ({ cls: String(a.effect.target.className || a.effect.target.tagName), name: a.animationName || a.transitionProperty || '', dur: a.effect.getTiming().duration })),
-        animNames: [...(el?.querySelectorAll('.fp-slot, .fc-inner, .fp-deck, .fp-inkwash, .fp-inkline, .fc-seal') || [])]
-          .map((n) => getComputedStyle(n).animationName).filter((n) => n && n !== 'none'),
-        allRunning: document.getAnimations().filter((a) => a.playState === 'running').length,
-        onId: on?.dataset.fatePick || '',
-        explain: el?.querySelector('.fp-explain')?.textContent?.trim() || '',
-        innerTransform: on ? getComputedStyle(on.querySelector('.fc-inner')).transform : '',
-        sealOpacity: on ? getComputedStyle(on.querySelector('.fc-seal')).opacity : '',
       };
     })()`);
+    await clickSel('[data-fp-draw]');
+    const drawnNow = await waitFor("!!document.querySelector('#fate-pick [data-fp-confirm]')", 1500, 15);
+    const reducedDrawn = await evalJs(`(() => {
+      const el = document.getElementById('fate-pick');
+      return { id: el?.querySelector('.fp-slip')?.dataset.fatePick || '', running: document.getAnimations().filter((a) => a.playState === 'running'
+        && a.effect && a.effect.target && (a.effect.target === el || el?.contains(a.effect.target))
+        && Number(a.effect.getTiming().duration) > 10).length };
+    })()`);
     await snap(`${vp.id}-04-reduced.png`);
-    // 立即点第二张 + 确认，验证不被输入锁挡。
-    const secondId = await evalJs("(() => { const el = document.getElementById('fate-pick'); return [...el.querySelectorAll('.fate-card')].map((b) => b.dataset.fatePick).find((x) => x !== el.querySelector('.fate-card.on')?.dataset.fatePick) || ''; })()");
-    await clickSel('#fate-pick .fate-card', 1);
     await clickSel('#fate-pick [data-fp-confirm]');
     const chosen = await waitFor("document.getElementById('fate-pick')?.hidden === true", 3000, 20);
-    const saved = await evalJs(`(() => {
-      let s = null;
-      try { s = JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null'); } catch {}
-      return s?.life?.fateCard || '';
-    })()`);
-    const expected = FATES[reducedInfo.onId]?.line || '';
-    check('1440x900 reduced 减少动效：跳过翻牌动画且不锁输入',
-      reducedInfo.motion === 'reduce' && reducedInfo.flip === 'reduced'
-        && reducedInfo.settled && reducedInfo.busy === 'false' && !reducedInfo.lockClass
-        && !reducedInfo.gridInert && !reducedInfo.actsInert && reducedInfo.lockMs === 0,
-      `motion=${reducedInfo.motion} flip=${reducedInfo.flip} lockMs=${reducedInfo.lockMs} busy=${reducedInfo.busy} inert=${reducedInfo.gridInert}/${reducedInfo.actsInert}`);
-    check('1440x900 reduced 立即落定：解释到手、无运行中动画、立即可点确认',
-      reducedInfo.explain === expected && reducedInfo.running === 0 && reducedInfo.animNames.length === 0
-        && /matrix3d/.test(reducedInfo.innerTransform) && Number(reducedInfo.sealOpacity) > 0.9
-        && chosen && saved === secondId,
-      `running>10ms=${reducedInfo.running} animNames=${reducedInfo.animNames.join('/') || 'none'} explain=${reducedInfo.explain} chosen=${saved}`);
-    check('1440x900 reduced 无 JS pageError',
-      errors.length === 0, errors.slice(0, 2).join(' | ') || '0');
-    timings.push({
-      viewport: vp.id, reduced: true,
-      flip: reducedInfo.flip, lockMs: reducedInfo.lockMs,
-      runningAnimations: reducedInfo.running, chosenFate: saved,
-    });
+    const saved = await evalJs(`(() => { try { return JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null')?.life?.fateCard || ''; } catch { return ''; } })()`);
+    check('1440x900 reduced 减少动效：立即可摇、无长动画/不锁输入', reducedInfo.motion === 'reduce' && reducedInfo.mode === 'tube' && reducedInfo.busy === 'false' && reducedInfo.running === 0 && drawnNow, JSON.stringify(reducedInfo));
+    check('1440x900 reduced 立即可确认并落定', reducedDrawn.running === 0 && chosen && saved === reducedDrawn.id, `running=${reducedDrawn.running} chosen=${saved}`);
+    check('1440x900 reduced 无 JS pageError', errors.length === 0, errors.slice(0, 2).join(' | ') || '0');
+    timings.push({ viewport: vp.id, reduced: true, chosenFate: saved });
   }
 
-  // 跳过可回看：1440 视口，跳过后从人物面板回看并定下命格。
+  // 跳过可回看：先摇一签，点「先不定，照常人走」，再从人物面板回看定命
   {
     const vp = VIEWPORTS[0];
     await runToFate(vp, false);
-    const settled = await waitFor("document.querySelector('#fate-pick .fp-wrap')?.classList.contains('fp-settled')", 6000, 20);
+    await clickSel('[data-fp-draw]');
+    await waitFor("!!document.querySelector('#fate-pick [data-fp-skip]')", 3000);
     await clickSel('#fate-pick [data-fp-skip]');
     const skipped = await waitFor("document.getElementById('fate-pick')?.hidden === true", 3000, 20);
     const skipState = await evalJs(`(() => {
@@ -465,9 +369,7 @@ try {
       return { skipped: !!s?.life?.fateCardSkipped, fateCard: s?.life?.fateCard || '', nextVisible: !document.getElementById('first-run-next')?.hidden };
     })()`);
     await evalJs("document.getElementById('first-run-next-go')?.click()");
-    const gateOpened = await waitFor("document.querySelector('#panel-root.open') && /测灵根/.test(document.getElementById('panel-root')?.innerText || '')", 8000, 50);
-    await evalJs("document.querySelector('#panel-root [data-close]')?.click()");
-    await sleep(450);
+    await waitFor("document.getElementById('spots')?.dataset.scene === 'map'", 8000, 50);
     const bioOk = await waitFor("!!document.querySelector('#btn-bio')", 4000, 40);
     if (bioOk) await evalJs("document.getElementById('btn-bio')?.click()");
     const fateBtn = await waitFor("!!document.querySelector('#panel-root [data-open-fate]')", 5000, 40);
@@ -475,29 +377,16 @@ try {
     const review = await waitFor("!!document.querySelector('#panel-root .fate-grid .fate-card')", 5000, 40);
     const reviewInfo = await evalJs(`(() => {
       const cards = [...document.querySelectorAll('#panel-root .fate-grid .fate-card')];
-      return {
-        count: cards.length,
-        ids: cards.map((c) => c.dataset.fatePick || ''),
-        hasConfirm: !!document.querySelector('#panel-root [data-fate-confirm]'),
-        title: document.querySelector('#panel-root .panel-title')?.innerText?.trim() || '',
-      };
+      return { count: cards.length, hasConfirm: !!document.querySelector('#panel-root [data-fate-confirm]') };
     })()`);
-    if (reviewInfo.hasConfirm) {
-      await evalJs("document.querySelector('#panel-root [data-fate-confirm]')?.click()");
-      await sleep(250);
-    }
-    const afterReview = await evalJs(`(() => {
-      let s = null;
-      try { s = JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null'); } catch {}
-      return s?.life?.fateCard || '';
-    })()`);
-    check('1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看三张并定下',
-      settled && skipped && skipState.skipped && skipState.fateCard === ''
-        && gateOpened && fateBtn && review && reviewInfo.count === 3
-        && reviewInfo.hasConfirm && !!afterReview,
-      `gate=${gateOpened} skip=${skipState.skipped} reviewCards=${reviewInfo.count} picked=${afterReview}`);
-    check('1440x900 跳过回看无 JS pageError',
-      errors.length === 0, errors.slice(0, 2).join(' | ') || '0');
+    if (reviewInfo.count) await evalJs("document.querySelector('#panel-root .fate-grid .fate-card')?.click()");
+    await sleep(120);
+    if (reviewInfo.hasConfirm) { await evalJs("document.querySelector('#panel-root [data-fate-confirm]')?.click()"); await sleep(250); }
+    const afterReview = await evalJs(`(() => { try { return JSON.parse(localStorage.getItem('lingxu.save.v1') || 'null')?.life?.fateCard || ''; } catch { return ''; } })()`);
+    check('1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看并定下',
+      skipped && skipState.skipped && skipState.fateCard === '' && skipState.nextVisible && bioOk && fateBtn && review && reviewInfo.count >= 1 && !!afterReview,
+      `skip=${skipState.skipped} next=${skipState.nextVisible} bio=${bioOk} fateBtn=${fateBtn} review=${reviewInfo.count} picked=${afterReview}`);
+    check('1440x900 跳过回看无 JS pageError', errors.length === 0, errors.slice(0, 2).join(' | ') || '0');
   }
 
   console.log('================ 汇总 ================');
