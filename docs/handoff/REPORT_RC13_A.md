@@ -46,3 +46,9 @@
 - 对照图：`docs/review/rc13-a/rc13-before-after-390.png`（人物弹窗→整页 / 出身卡框选→整页舞台）、`docs/review/rc13-a/rc13-new-pages-390.png`（热点/更多/命格/设置整页）
 - 1440/390 全套：`docs/review/rc13-a/before/`（rc.12 基线 20 张 + 旧工具弹窗拼图）、`docs/review/rc13-a/after/`（rc.13 20 主题 + 工具页/热点/更多/命格/标题设置实拍）
 - 日志：`docs/review/rc13-a/logs/`（release-check、validate-content、metrics-gate、test-*、qa-walk、r32-shots、probe-*）
+
+## 发布与线上复验
+
+- 源码提交：`c0f2192`（relay/r32-a）；发布库 `xiuxian-little-game-` main `a33ade7`；线上 `https://xiuxian1-a10.pages.dev`
+- `verify-live.mjs`：**6 PASS / 0 FAIL**（/ 引用新 `assets/index-DXBPQjbr.js`、`app-version.json=1.0.0-rc.13`、`scenes.js` 3,249,529B sha1 `683484927836550ec7342e4ffcd102e36b59456f`、`sw.js` `lingxu-shell-v7`、11 个关键页 200）
+- 线上实拍（1440/390，0 pageerror）：`docs/review/rc13-a/after-live/`（live-390-first-card、live-390-door-fog、live-1440-first-card、live-1440-door-fog），日志 `docs/review/rc13-a/logs/verify-live.log`、`r32-shots-live.log`

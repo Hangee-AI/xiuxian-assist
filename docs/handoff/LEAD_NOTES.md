@@ -1,3 +1,10 @@
+## 2026-12-24 · 1.0.0-rc.13 已上线（全界面整页化，回应「所有界面都是一个新界面、不要弹窗选择」）
+
+- 改了什么：所有工具面板（人物/心事/因果/袋子/命簿/大限/图鉴/成就/宗门/坐骑/破境/更多等）改为 100vw×100dvh 整页新页面 + 左上「‹ 返回」；热点详情、更多入口、命格抽签、问名启航、达成字卡、标题页设置/存档/说明、全景面板全部整页化；出身卡 390 改为石阶山门整屏 + 顶部引子 + 左下签筒 + 右下六条签条；事件/路线卡整屏时收起 HUD/底栏。
+- 线上：`https://xiuxian1-a10.pages.dev` rc.13；发布库 main `a33ade7`；源码 `relay/r32-a` `c0f2192`；verify-live 6/6。
+- 回归：release:check 通过；validate-content 0 ERROR/2 WARN；metrics:gate 24/24（280 世 12/12）；title 30/0、first-card 10/0、fate 21/0；qa-walk 1440/390 194 PASS/0 FAIL；线上实拍 0 pageerror。
+- 证据：`docs/review/rc13-a/`（before/after 20+20、工具/热点/更多/命格/设置实拍、对照拼图、after-live、logs）；报告 `docs/handoff/REPORT_RC13_A.md`。
+
 ## R-32 P0 · 1.0.0-rc.12 上线回执（2026-12-24）
 
 - **交付**：`relay/r32-a`（`4e20dd5`，基于 rc.11 `ea0ea4e`）；报告 `docs/handoff/REPORT_R32_A.md`；对照截图包 `docs/review/r32-a/R32-A-before-after-screenshots.zip`（before 20 + after 20 = 10 主题 × 1440/390，含 390 手机版新构图实拍）。
