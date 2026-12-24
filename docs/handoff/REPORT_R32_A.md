@@ -1,7 +1,7 @@
 # R-32 P0 · 1.0.0-rc.12 回执（2026-12-24）
 
 > 范围：R-32 P0 三件事（修行路线卡 VN + 右下签条；首页回 gate-v2；舆图热点/入口/立绘）+ 首局全流程走查。
-> 源码分支：`relay/r32-a`（`7500ca3`，基于 `ea0ea4e` rc.11）。红线：不加新内容、不动数值口径、不删旧图/旧立绘/旧音频、W7B3/H04R 保持关闭、280 世 12/12 未改。
+> 源码分支：`relay/r32-a`（`4e20dd5`，基于 `ea0ea4e` rc.11）。红线：不加新内容、不动数值口径、不删旧图/旧立绘/旧音频、W7B3/H04R 保持关闭、280 世 12/12 未改。
 
 ## 改了什么
 
@@ -31,10 +31,10 @@
 - `src/pano.js`：`introTapGate` 整屏 pointerdown+click+Enter/Space 可点，跳过按钮双接，`dismissTap` 防重入；`stallGuard` 视频 readyState<3 约 10s 自动 `endIntro()`。
 - 首局：首页新开→全景（开场遮罩/跳过可点）→「你是谁」身份卡→启航→第一笔出身摇签→命格单签→「上舆图」→宗门舆图（13 热点 + dock）→广场测灵根→事件/试炼/账本/大限/结局全部双视口实拍，0 pageerror。
 
-### 6. 390 实拍中发现并修复的布局问题
-- 390「门在雾里」第三签越出视口：移动端立绘高度改 31% / min-height 160px，签条行高/内距收紧，三签全入首屏。
-- 390 出身六槽被桌面宽度压成 3 列窄条：修正 `.ev-vn-origin .ev-vn-opts` 宽度 `auto`，390 槽位改 2 列（每格约 181px），已入终版实拍。
-- `before` 舆图旧引导浮层遮挡：截图脚本按序关掉 intro/early3 两层引导后再拍（基线图干净）。
+### 6. 390 手机版 VN 构图修复（对应用户「你这个是什么鬼 手机版吗」反馈）
+- 根因：旧 390 `@media` 把 VN 改成 flex 竖排（立绘大居中、对话与选项全宽纵排），看起来像手机表单而非视觉小说；另有 `.panel.lx-card .ev-body` / `.ev-panel .lx-opt` 的 `!important` 覆盖移动字号。
+- 现在 390 与桌面同构图：`.ev-panel.ev-vn` 全屏 `display:block`；对应所在地场景全屏打底（剑冢 `object-position:44% 58%`，巨剑在立绘右侧可见，不再被压黑）；守剑人旧立绘绝对定位在左侧（宽 66%、bottom 92px，头部/上半身露在对话上方）；对话条绝对定位在底部（左右 2.5%、bottom 2.5%、最大高 44%、正文 13px）；选项统一为右下 36% 宽的逐条小签条（11px、左金线、文字+代价/收益 chip，不再大框纵排）。三签 bottom=823 全入 390×844 首屏；4 个选项时选项盒 `max-height:47%`，四条完整入屏（446–824），不溢出。
+- 390 出身六槽 2 列（每格约 181px）保留；`before` 舆图旧引导浮层遮挡按序关掉 intro/early3 两层引导后再拍。新实拍：`docs/review/r32-a/after/after-390-05-door-fog.png`、`after-390-06-event.png` 与线上复核 `after-390-05-door-fog-live.png`（补丁后实测 opts font=11px / body=13px / boxBottom=823）。
 
 ### 7. 版本 / 更新笺 / 测试适配
 - 版本 5 处 rc.11→rc.12：`package.json`、`app-version.json`、`THIRD_PARTY_LICENSES.txt`、`scripts/release-check.mjs`、`src/site_news.js`（+ 首页静态 `#menu-news`、`main.js` fallback）。
@@ -61,13 +61,15 @@
 | `test-fate-flip.mjs` | 21 PASS / 0 FAIL（1440/390） | `docs/review/r32-a/logs/r32-test-fate-flip.log` |
 | `qa-walk.mjs`（1440+390，终版 dist） | **196 PASS / 0 FAIL**；结果 JSON `docs/review/r32-a/logs/r32-qa-walk-result.json` | `docs/review/r32-a/logs/r32-qa-walk.log` |
 | `scripts/r32-shots.mjs` | before 20 + after 20 全部生成，0 pageerror | `logs/r32-before-shots.log` / `logs/r32-after-shots.log` |
+| `verify-live.mjs --live` | **6 PASS / 0 FAIL**（rc.12 已上线） | `logs/r32-verify-live.json` / `logs/r32-verify-live.log` |
 
-## 发布状态（如实）
+## 发布状态（已上线）
 
-- 源码已推送 `Hangee-AI/xiuxian-assist` 分支 `relay/r32-a`（`7500ca3`）。
-- 发布树本地提交已就绪：`/home/user/.publish-tree` `b9d08a7`（基于远端 `8f57498` rc.11，差分 9 文件：`index.html`、`assets/index-DojgHIni.js`、`scenes.html`、`scenes.js`、`pano.js`、`panorama.html`、`shijing.js`、`app-version.json`、`THIRD_PARTY_LICENSES.txt`；未动任何 `assets` 图片）。
-- **线上仍是 rc.11**：VM 上 `git push` 到 `Hangee-AI/xiuxian-little-game-` 被 GitHub 403 拒绝（token 无内容写权限，`publish.sh` SSH 无 key + HTTPS 403；API 写也返回 403 `Resource not accessible by personal access token`），因此 **未上线、未跑线上 verify-live 6/6**。需 HANG/有写权限的终端推 `.publish-tree` `main`，或把 `relay/rc12-delta` 应用到发布树后推 `main`。
-- 发布尝试日志：`docs/review/r32-a/logs/r32-publish.log`。
+- 源码已推送 `Hangee-AI/xiuxian-assist` 分支 `relay/r32-a`（`4e20dd5`，含手机 390 VN 构图修复与重拍证据）；差分分支 `relay/rc12-delta` 已更新为 `db1ec6e`（9 个发布文件 root commit，未动任何 `assets` 图片/音频）。
+- 发布库 `Hangee-AI/xiuxian-little-game-` `main` 已由 HANG SSH 推上：`610a8d7`（基于 rc.11 `8f57498`，9 文件差分；VM `.publish-tree` 同步提交 `5759c04`）。
+- 线上已生效：`webVersion=1.0.0-rc.12`，`assets/index-DojgHIni.js` / `assets/index-ZGnJuis7.css`，`/scenes.js` 3,248,889B sha1 `ab40e2aef08573065db3f039900f3cca807a7e0f`，`/sw.js` 8234B `lingxu-shell-v6`。`verify-live --wait 240` **6 PASS / 0 FAIL**（`docs/review/r32-a/logs/r32-verify-live.json`）。
+- 线上 390 复核：`scenes.html` 实机 390×844 打开「门在雾里」得 font=11px / padding 5px 7px / body=13px / opts box bottom=823，三签全入屏；截图 `docs/review/r32-a/after/after-390-05-door-fog-live.png`。
+- 如实记录：首轮 `verify-live` 因本地 `dist` 是 `build:split` 拆包版（749KB）与发布树非拆包版（3,248,889B）不一致报 2 FAIL；用 `build-viewer-test.mjs` 重建标准发布产物后字节/sha1 对齐，6/0 通过。未改测试断言。
 
 ## 没做（按 R-32 范围留 P1）
 

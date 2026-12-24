@@ -1,0 +1,10 @@
+== verify-live round 1 · https://xiuxian1-a10.pages.dev ==
+PASS 线上 / 引用 assets/index-*.js 与本地 dist 一致 · live=assets/index-DojgHIni.js local=assets/index-DojgHIni.js
+PASS 线上 / 引用 assets/index-*.css 与本地 dist 一致 · live=assets/index-ZGnJuis7.css local=assets/index-ZGnJuis7.css
+PASS 线上 /app-version.json webVersion == package.json version · live=1.0.0-rc.12 local=1.0.0-rc.12
+PASS 线上 /scenes.js sha1 == 本地 dist/scenes.js · live=3248889B ab40e2aef08573065db3f039900f3cca807a7e0f local=3248889B ab40e2aef08573065db3f039900f3cca807a7e0f
+PASS 线上 /sw.js 与本地 dist/sw.js 一致 · live=lingxu-shell-v6 8234B local=lingxu-shell-v6 8234B
+PASS 关键页 11 个最终 200 且非 SPA 回退 · via 3xx: /scenes.html→/scenes /panorama.html→/panorama /shijing.html→/shijing /yujian.html→/yujian /petal2d.html→/petal2d /dungeon.html→/dungeon /r25-play.html→/r25-play /ui-r25.html→/ui-r25 /ui-lab.html→/ui-lab
+
+==== verify-live: 6 PASS / 0 FAIL ====
+结果已写：/home/user/lingxu/docs/review/r32-a/logs/r32-verify-live.json
