@@ -5055,29 +5055,33 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     .ev-vn-result .lx-result { margin:8px 0 4px; }
     .ev-vn-result .rv-next { margin-top:10px; }
     @media (max-width: 820px) {
-      .ev-panel.ev-vn { display:flex; flex-direction:column; width:100vw; height:100dvh; max-height:100dvh; border-radius:0; border:0; margin:0; }
-      .ev-vn-bg img { filter:brightness(.62) saturate(.92); }
-      .ev-vn-shade { background: linear-gradient(180deg, rgba(3,6,10,.1) 0%, rgba(3,6,10,.2) 40%, rgba(3,6,10,.94) 72%); }
-      .ev-vn-portrait { position:relative; left:auto; bottom:auto; order:1; width:88%; height:31%; min-height:160px; margin:14px auto 0; flex:0 0 auto; }
-      .ev-vn-portrait img { max-height:100%; }
+      /* R-32 手机版也保持 VN 构图：场景全屏打底、立绘在左、对话在底、签条在右下 */
+      .ev-panel.ev-vn { display:block; width:100vw; height:100dvh; max-height:100dvh; border-radius:0; border:0; margin:0; padding:0; }
+      .ev-vn-bg img { filter:brightness(.86) saturate(1); object-position:44% 58%; }
+      .ev-vn-shade { background: linear-gradient(180deg, rgba(3,6,10,.02) 0%, rgba(3,6,10,.1) 42%, rgba(3,6,10,.55) 66%, rgba(3,6,10,.92) 100%), linear-gradient(90deg, rgba(3,6,10,.18) 0%, transparent 46%); }
+      .ev-vn-scene { top:64px; left:10px; padding:3px 8px; font-size:10px; letter-spacing:.14em; }
+      .ev-vn-portrait { position:absolute; left:-2%; bottom:92px; width:66%; height:76%; min-height:0; margin:0; flex:none; }
+      .ev-vn-portrait img { max-height:100%; max-width:100%; }
       .ev-vn-ph { width:130px; font-size:42px; }
-      .ev-vn-who { top:6%; left:2%; font-size:12px; }
-      .ev-vn-dialog { position:relative; left:auto; right:auto; bottom:auto; order:2; flex:0 0 auto; margin:0 10px; max-height:30%; padding:12px 14px; border-radius:8px; cursor:pointer; }
-      .ev-vn-dialog .ev-title { font-size:21px; }
-      .ev-vn-dialog .ev-body.lx-card-body { font-size:14.5px; line-height:1.8; }
-      .ev-vn-opts { position:relative; left:auto; right:auto; bottom:auto; order:3; width:auto; max-height:none; flex:1 1 auto; min-height:0; margin:8px 10px 12px; overflow-y:auto; }
-      .ev-vn-opts { align-items:stretch; }
-      .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { align-items:stretch; }
-      .ev-vn-opts { gap:4px; }
-      .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { gap:4px; }
-      .ev-vn-opts .lx-opt { width:100%; min-height:36px; padding:6px 9px; font-size:12px; line-height:1.35; gap:1px 6px; }
-      .ev-vn-opts .lx-opt .ev-chip { font-size:9.5px; line-height:1.35; }
-      .ev-vn-opts .lx-opt::after { content:'›'; margin-left:auto; color:#f0d79a; }
-      .ev-vn-origin .ev-vn-dialog { order:2; margin:0 10px; max-height:23%; padding:10px 12px; }
-      .ev-vn-origin .ev-vn-portrait { display:none; }
-      .ev-vn-origin .ev-vn-opts { margin:8px 10px 12px; padding:0; background:none; border:0; }
-      .ev-vn-result .ev-vn-portrait { display:none; }
-      .ev-vn-result .ev-vn-dialog { order:1; margin:10px; max-height:none; flex:1 1 auto; overflow-y:auto; }
+      .ev-vn-who { top:16%; left:8px; font-size:11px; }
+      .ev-vn-dialog { position:absolute; left:2.5%; right:2.5%; bottom:2.5%; max-height:44%; margin:0; padding:11px 40% 10px 13px; border-radius:8px; overflow-y:auto; }
+      .ev-vn-dialog .ev-kicker { font-size:10px; letter-spacing:.14em; }
+      .ev-vn-dialog .ev-age { font-size:10px; }
+      .ev-panel.ev-vn .ev-vn-dialog .ev-title { font-size:18px !important; margin:2px 0 4px !important; line-height:1.25 !important; }
+      .ev-panel.ev-vn .ev-vn-dialog .ev-body.lx-card-body { font-size:13px !important; line-height:1.72 !important; }
+      .vn-pager { margin-top:2px; gap:6px; font-size:10px; }
+      .vn-pager button { min-height:28px; padding:0 8px; font-size:10px; }
+      .ev-vn-opts { position:absolute; left:auto; right:2.5%; bottom:2.5%; width:36%; max-width:36%; max-height:47%; margin:0; gap:5px; overflow-y:auto; align-items:stretch; }
+      .ev-vn-opts .lx-opts, .ev-vn-opts .ev-opts { align-items:stretch; gap:5px; }
+      .ev-panel.ev-vn .ev-vn-opts .lx-opt { width:100% !important; min-height:34px !important; padding:5px 7px 5px 8px !important; font-size:11px !important; line-height:1.35 !important; gap:1px 4px; box-sizing:border-box; }
+      .ev-panel.ev-vn .ev-vn-opts .lx-opt .ev-num { font-size:9px !important; }
+      .ev-panel.ev-vn .ev-vn-opts .lx-opt .ev-chip { flex:0 1 auto; margin:0; padding-left:0; font-size:8.8px !important; line-height:1.35; white-space:normal; }
+      .ev-vn-opts .lx-opt::after { content:'›'; margin-left:auto; color:#f0d79a; font-size:13px; }
+      .ev-panel.ev-vn.ev-vn-origin, .ev-panel.ev-vn.ev-vn-result { display:flex; flex-direction:column; padding-top:74px; padding-bottom:8px; box-sizing:border-box; }
+      .ev-vn-origin .ev-vn-portrait, .ev-vn-result .ev-vn-portrait { display:none; }
+      .ev-vn-origin .ev-vn-dialog { position:relative; left:auto; right:auto; bottom:auto; order:2; margin:0 10px; max-height:23%; padding:10px 12px; overflow-y:auto; }
+      .ev-vn-origin .ev-vn-opts { position:relative; left:auto; right:auto; bottom:auto; order:3; width:auto; max-width:none; max-height:none; flex:1 1 0; min-height:0; margin:8px 10px 12px; padding:0; background:none; border:0; overflow-y:auto; }
+      .ev-vn-result .ev-vn-dialog { position:relative; left:auto; right:auto; bottom:auto; order:1; margin:10px; max-height:none; flex:1 1 auto; padding:14px 14px 16px; overflow-y:auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ev-panel.ev-vn.ev-enter, .ev-vn-bg img, .vn-page.on { animation:none !important; }
@@ -5095,11 +5099,9 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     #fate-pick .fp-draw .fp-actions .btn { width:100%; flex:0 0 auto; min-height:48px; }
     #fate-pick .fp-draw .fp-skip-link { min-height:36px; }
     @media (max-width:820px) {
-      .ev-panel.ev-vn { padding-top:74px; padding-bottom:8px; box-sizing:border-box; height:100dvh; }
-      .ev-vn-dialog { max-height:30%; overflow-y:auto; }
-      .ev-vn-opts { min-height:0; flex:1 1 0; }
+      .ev-panel.ev-vn.ev-vn-origin, .ev-panel.ev-vn.ev-vn-result { padding-top:74px; padding-bottom:8px; box-sizing:border-box; height:100dvh; }
       .ev-vn-origin .ev-vn-dialog { max-height:22%; margin:0 10px; }
-      .ev-vn-origin .ev-vn-opts { flex:1 1 0; min-height:0; overflow-y:auto; padding-bottom:8px; width:auto; max-height:none; }
+      .ev-vn-origin .ev-vn-opts { flex:1 1 0; min-height:0; overflow-y:auto; padding-bottom:8px; width:auto; max-width:none; max-height:none; }
       .ev-vn-origin .op-slots { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .ev-vn-origin .op-slot { padding:8px 10px; }
       .ev-vn-origin .op-slot b { font-size:13px; }
@@ -5110,7 +5112,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
       .ev-vn-origin .op-tube i { bottom:34px; height:22px; width:5px; }
       .ev-vn-origin .op-tip { font-size:11px; line-height:1.45; }
       .ev-vn-origin .op-chip { min-height:36px; font-size:11px; padding:0 9px; }
-      .ev-vn-result .ev-vn-dialog { order:1; margin:0 10px 10px; padding:14px 14px 16px; max-height:none; flex:1 1 0; overflow-y:auto; }
+      .ev-vn-result .ev-vn-dialog { position:relative; left:auto; right:auto; bottom:auto; order:1; margin:0 10px 10px; padding:14px 14px 16px; max-height:none; flex:1 1 0; overflow-y:auto; }
       .ev-vn-result .lx-stamp { display:none; }
       .ev-vn-result .ev-title { margin-top:2px; }
       #fate-pick .fp-wrap.fp-draw { padding:18px 14px 12px; max-height:92dvh; overflow-y:auto; }

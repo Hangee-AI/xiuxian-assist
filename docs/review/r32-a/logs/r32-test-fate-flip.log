@@ -3,16 +3,16 @@ PASS 1440x900 签筒态：不摆三张牌池子，只留「摇一签」 · {"has
 PASS 1440x900 签筒首屏文字 ≤80 字 · 73字
 PASS 1440x900 摇出一支签：单支落定，不再展示牌池 · {"mode":"drawn","one":1,"id":"fuyuan","settled":true,"confirm":true,"reroll":true}
 PASS 1440x900 签面有朱砂印与命格解释 · seal=true
-PASS 1440x900 再摇一次换一支签，最多两次 · fuyuan → yaoren · count=2 rerollBtn=false
-PASS 1440x900 10 秒内落定命格 · chooseMs=880ms fateCard=yaoren want=yaoren drawMs=396
+PASS 1440x900 再摇一次换一支签，最多两次 · fuyuan → zaohui · count=2 rerollBtn=false
+PASS 1440x900 10 秒内落定命格 · chooseMs=902ms fateCard=zaohui want=zaohui drawMs=407
 PASS 1440x900 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
 PASS 390x844 命格在首卡（o_pick）之后弹出 · card=o_pick mode=tube
 PASS 390x844 签筒态：不摆三张牌池子，只留「摇一签」 · {"hasTube":true,"draw":true,"confirm":false,"cards":0}
 PASS 390x844 签筒首屏文字 ≤80 字 · 73字
 PASS 390x844 摇出一支签：单支落定，不再展示牌池 · {"mode":"drawn","one":1,"id":"fuyuan","settled":true,"confirm":true,"reroll":true}
 PASS 390x844 签面有朱砂印与命格解释 · seal=true
-PASS 390x844 再摇一次换一支签，最多两次 · fuyuan → jianghu · count=2 rerollBtn=false
-PASS 390x844 10 秒内落定命格 · chooseMs=818ms fateCard=jianghu want=jianghu drawMs=360
+PASS 390x844 再摇一次换一支签，最多两次 · fuyuan → yaoren · count=2 rerollBtn=false
+PASS 390x844 10 秒内落定命格 · chooseMs=918ms fateCard=yaoren want=yaoren drawMs=371
 PASS 390x844 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
 PASS 1440x900 reduced 减少动效：立即可摇、无长动画/不锁输入 · {"motion":"reduce","mode":"tube","busy":"false","running":0}
 PASS 1440x900 reduced 立即可确认并落定 · running=0 chosen=fuyuan

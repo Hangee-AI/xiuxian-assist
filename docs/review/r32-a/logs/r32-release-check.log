@@ -1,3 +1,7 @@
+
+> lingxu-xianxia@1.0.0-rc.12 release:check
+> node scripts/release-check.mjs
+
 PASS scenes.js 场景 img 不再引用 -v3 场景图 · 25 处 img 均为旧图/非场景图
 PASS scenes.js 12 场景 img 一一指向旧图 · 12/12 旧图
 PASS 被否 W7 音频未被主流程引用 · 3 个主流程文件均无 sfx-* / W7 ogg 引用

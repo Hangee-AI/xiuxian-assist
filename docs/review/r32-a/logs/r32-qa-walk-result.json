@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-23T17:22:24.204Z",
-  "base": "http://127.0.0.1:43399",
+  "at": "2026-12-24T03:21:29.412Z",
+  "base": "http://127.0.0.1:43409",
   "live": null,
   "yearms": 900,
   "build": {
@@ -18,7 +18,7 @@
       "viewport": "1440x900",
       "width": 1440,
       "height": 900,
-      "at": "2026-12-23T17:18:38.683Z",
+      "at": "2026-12-24T03:17:35.999Z",
       "checks": [
         {
           "name": "1440x900 标题页加载",
@@ -178,7 +178,7 @@
         {
           "name": "1440x900 新一世状态（姓名/性别/年岁）",
           "ok": true,
-          "detail": "{\"year\":16,\"span\":78,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
+          "detail": "{\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
         },
         {
           "name": "1440x900 点击舆图热点先出信息纸页（当前位置/可做/谁在/待办）",
@@ -263,12 +263,12 @@
         {
           "name": "1440x900 入口 bag 打开",
           "ok": true,
-          "detail": "title=储物袋 · 灵石 38 枚"
+          "detail": "title=储物袋 · 灵石 8 枚"
         },
         {
           "name": "1440x900 入口 bag 标题",
           "ok": true,
-          "detail": "储物袋 · 灵石 38 枚"
+          "detail": "储物袋 · 灵石 8 枚"
         },
         {
           "name": "1440x900 入口 bag 可关闭返回舆图",
@@ -513,7 +513,7 @@
         {
           "name": "1440x900 连续游玩推进了年份",
           "ok": true,
-          "detail": "{\"iters\":600,\"clicks\":476,\"deaths\":1,\"events\":307,\"yearChoices\":33,\"annualCards\":3,\"sideBeats\":0,\"duels\":0,\"unknown\":[],\"snapShots\":0,\"startYear\":null,\"endYear\":null,\"endState\":{\"year\":17,\"span\":80,\"merit\":0,\"realm\":0,\"gender\":\"未定\",\"name\":\"\",\"flags\":[\"r30MindFirst\"],\"no\":null,\"lives\":null},\"ageMs\":143367}"
+          "detail": "{\"iters\":600,\"clicks\":485,\"deaths\":1,\"events\":310,\"yearChoices\":34,\"annualCards\":3,\"sideBeats\":0,\"duels\":0,\"unknown\":[],\"snapShots\":0,\"startYear\":null,\"endYear\":null,\"endState\":{\"year\":17,\"span\":80,\"merit\":0,\"realm\":0,\"gender\":\"未定\",\"name\":\"\",\"flags\":[\"r30MindFirst\"],\"no\":null,\"lives\":null},\"ageMs\":149974}"
         }
       ],
       "results": [
@@ -646,7 +646,7 @@
           "name": "出身卡→命格单支签→落第一笔",
           "ok": true,
           "notes": [
-            "state={\"year\":16,\"span\":78,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
+            "state={\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
           ],
           "console": [],
           "uncaught": [],
@@ -672,7 +672,7 @@
             "step 有 console/HTTP 错误"
           ],
           "console": [
-            "[log] Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:43399/assets/scenes/plaza-v3.jpg"
+            "[log] Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:43409/assets/scenes/plaza-v3.jpg"
           ],
           "uncaught": [],
           "http": [
@@ -1003,10 +1003,10 @@
       ],
       "ageStats": {
         "iters": 600,
-        "clicks": 476,
+        "clicks": 485,
         "deaths": 1,
-        "events": 307,
-        "yearChoices": 33,
+        "events": 310,
+        "yearChoices": 34,
         "annualCards": 3,
         "sideBeats": 0,
         "duels": 0,
@@ -1028,13 +1028,13 @@
         "no": null,
         "lives": null
       },
-      "ageMs": 143367
+      "ageMs": 149974
     },
     {
       "viewport": "390x844",
       "width": 390,
       "height": 844,
-      "at": "2026-12-23T17:22:24.204Z",
+      "at": "2026-12-24T03:21:29.412Z",
       "checks": [
         {
           "name": "390x844 标题页加载",
@@ -1194,7 +1194,7 @@
         {
           "name": "390x844 新一世状态（姓名/性别/年岁）",
           "ok": true,
-          "detail": "{\"year\":16,\"span\":78,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
+          "detail": "{\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
         },
         {
           "name": "390x844 点击舆图热点先出信息纸页（当前位置/可做/谁在/待办）",
@@ -1279,12 +1279,12 @@
         {
           "name": "390x844 入口 bag 打开",
           "ok": true,
-          "detail": "title=储物袋 · 灵石 38 枚"
+          "detail": "title=储物袋 · 灵石 8 枚"
         },
         {
           "name": "390x844 入口 bag 标题",
           "ok": true,
-          "detail": "储物袋 · 灵石 38 枚"
+          "detail": "储物袋 · 灵石 8 枚"
         },
         {
           "name": "390x844 入口 bag 可关闭返回舆图",
@@ -1519,7 +1519,7 @@
         {
           "name": "390x844 连续游玩推进了年份",
           "ok": true,
-          "detail": "{\"iters\":600,\"clicks\":454,\"deaths\":0,\"events\":317,\"yearChoices\":31,\"annualCards\":0,\"sideBeats\":0,\"duels\":0,\"unknown\":[],\"snapShots\":0,\"startYear\":null,\"endYear\":null,\"endState\":{\"year\":73,\"span\":78,\"merit\":80,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[\"fhGuideAt\",\"fhGuideNYear\",\"fhEchoDone\",\"fhGuideN\",\"fhGuide_echo\",\"fhGuide_ledger\",\"lastChoices\",\"fhReunionDone\",\"fhReunionVia\",\"fhGuide_reunion\",\"fhGuide_highlight\",\"fhTrialAt\"],\"no\":null,\"lives\":null},\"ageMs\":90819}"
+          "detail": "{\"iters\":600,\"clicks\":454,\"deaths\":0,\"events\":314,\"yearChoices\":32,\"annualCards\":0,\"sideBeats\":0,\"duels\":0,\"unknown\":[],\"snapShots\":0,\"startYear\":null,\"endYear\":null,\"endState\":{\"year\":70,\"span\":86,\"merit\":85,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[\"fhGuideAt\",\"fhGuideNYear\",\"fhEchoDone\",\"fhGuideN\",\"fhGuide_echo\",\"fhGuide_ledger\",\"lastChoices\",\"fhReunionDone\",\"fhReunionVia\",\"fhGuide_reunion\",\"fhGuide_highlight\",\"fhTrialAt\"],\"no\":null,\"lives\":null},\"ageMs\":97002}"
         }
       ],
       "results": [
@@ -1652,7 +1652,7 @@
           "name": "出身卡→命格单支签→落第一笔",
           "ok": true,
           "notes": [
-            "state={\"year\":16,\"span\":78,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
+            "state={\"year\":16,\"span\":84,\"merit\":0,\"realm\":0,\"gender\":\"男\",\"name\":\"阿青\",\"flags\":[],\"no\":null,\"lives\":null}"
           ],
           "console": [],
           "uncaught": [],
@@ -1678,7 +1678,7 @@
             "step 有 console/HTTP 错误"
           ],
           "console": [
-            "[log] Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:43399/assets/scenes/plaza-v3.jpg"
+            "[log] Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:43409/assets/scenes/plaza-v3.jpg"
           ],
           "uncaught": [],
           "http": [
@@ -1998,8 +1998,8 @@
         "iters": 600,
         "clicks": 454,
         "deaths": 0,
-        "events": 317,
-        "yearChoices": 31,
+        "events": 314,
+        "yearChoices": 32,
         "annualCards": 0,
         "sideBeats": 0,
         "duels": 0,
@@ -2009,9 +2009,9 @@
         "endYear": null
       },
       "endState": {
-        "year": 73,
-        "span": 78,
-        "merit": 80,
+        "year": 70,
+        "span": 86,
+        "merit": 85,
         "realm": 0,
         "gender": "男",
         "name": "阿青",
@@ -2032,7 +2032,7 @@
         "no": null,
         "lives": null
       },
-      "ageMs": 90819
+      "ageMs": 97002
     }
   ]
 }

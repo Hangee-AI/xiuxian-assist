@@ -31,8 +31,12 @@ for (const vp of [{ id:'1440', w:1440, h:900 }, { id:'390', w:390, h:844 }]) {
   check(`${vp.id} 切 B 方向 iframe 更新`, f1.includes('dir=B'), f1);
   check(`${vp.id} 切舆图 iframe 更新`, f2.includes('screen=map') && f2.includes('dir=B'), f2);
   const frame = await (await page.locator('#frame').elementHandle()).contentFrame();
-  await frame.waitForTimeout(400);
-  const frText = await frame.locator('body').innerText().catch(() => '');
+  let frText = '';
+  for (let i = 0; i < 40; i++) {
+    frText = await frame.locator('body').innerText().catch(() => '');
+    if (frText.trim().length > 10) break;
+    await page.waitForTimeout(400);
+  }
   check(`${vp.id} 原型 iframe 渲染非空`, frText.trim().length > 10, frText.slice(0, 40).replace(/\s+/g, ' '));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${vp.id} 无横向溢出`, overflow <= 2, 'overflow=' + overflow);
