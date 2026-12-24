@@ -1,0 +1,34 @@
+PASS 1440 首屏可见 ≤1.5s · FCP 504ms
+PASS 1440 标题「灵墟」可见
+PASS 1440 单帧旧版山门挂载（gate-v2） · gate-v2 · ./assets/scenes/gate-v2.jpg · tb=0
+PASS 1440 山门主视觉 + gate-lite 动态层均加载 · {"complete":true,"nw":2730,"ready":true} / ./assets/gate-lite-CvrmtZB1.webp
+PASS 1440 标题用马善政字标，旁注「马善政 题」 · "Lingxu Title A", "Lingxu Serif", "Songti SC", STSong, "Noto Serif SC", "Source Han Serif SC", SimSun, serif / 马善政 题
+PASS 1440 菜单=继续命途/新开一世 + 八项副菜单（含云游/后山/命簿/存档/设置/说明/制作名单/分享卡） · 继续命途/新开一世 | 存档/设置/说明/制作名单/分享卡/命簿/云游 · 御剑/后山秘境
+PASS 1440 无横向滚动 · 1440/1440
+PASS 1440 标题/副标呼吸 + gate-lite 雾层动画 · titleBreathH2/titleSubBreath/titleBreeze
+PASS 首页固定旧版山门，不再多帧轮换 · gate-v2 → gate-v2
+PASS 首页背景不再引用 keyart-v3-a / art/w7/keyart-title-*
+PASS hover 菜单触发音效（hoverPlays +1） · 0 → 1
+PASS 命簿面板可开且含「存档 · 三档」入口 · 命簿 → 存档 · 三档 → closed=true
+PASS 设置面板可开 · 设置
+PASS 说明面板可开 · 说明
+PASS 制作名单面板可开 · 制作名单
+PASS 1440 无 JS 异常
+PASS 1440 无资源 404（除已知缺视频）
+PASS 390 首屏可见 ≤1.5s · FCP 208ms
+PASS 390 旧版山门挂载（gate-v2） · gate-v2 · ./assets/scenes/gate-v2.jpg
+PASS 390 无横向滚动 · 390/390
+PASS 390 触控目标 ≥44px（副菜单 / 主按钮） · sec>44 main>58
+PASS 390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底） · rgb(247, 239, 225) · linear-gradient(90deg, rgba(232, 201, 138, 0.16), rgba(8, 20, 26
+PASS 390 无 JS 异常
+PASS prefers-reduced-motion：不轮换 / 雾层停动 / 无呼吸 · {"active":"gate-v2","cyclable":false,"titleAnim":"none","motionAnim":"titleBreeze","motionDisplay":"none","activeLater":"gate-v2"}
+PASS ?from=yujian 兼容：页面正常且记录来源 · data-from=yujian
+PASS ?intro=1 旧链接可打开标题页
+PASS #auto 旧链接仍自动进入 panorama.html · /panorama.html
+PASS menu-yujian 入口路由正确（yujian?from=index） · http://127.0.0.1:42733/yujian.html?from=index
+PASS menu-shijing 入口路由正确（shijing?from=index） · http://127.0.0.1:42733/shijing.html?from=index
+PASS menu-new 入口路由正确（panorama?first=1） · http://127.0.0.1:42733/panorama.html?first=1
+
+================ 汇总 ================
+PASS 30 · FAIL 0
+W7-A3 标题页 2.0 验收通过。

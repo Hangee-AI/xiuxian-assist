@@ -1,0 +1,23 @@
+PASS 1440x900 命格在首卡（o_pick）之后弹出 · card=o_pick mode=tube
+PASS 1440x900 签筒态：不摆三张牌池子，只留「摇一签」 · {"hasTube":true,"draw":true,"confirm":false,"cards":0}
+PASS 1440x900 签筒首屏文字 ≤80 字 · 73字
+PASS 1440x900 摇出一支签：单支落定，不再展示牌池 · {"mode":"drawn","one":1,"id":"fuyuan","settled":true,"confirm":true,"reroll":true}
+PASS 1440x900 签面有朱砂印与命格解释 · seal=true
+PASS 1440x900 再摇一次换一支签，最多两次 · fuyuan → zaohui · count=2 rerollBtn=false
+PASS 1440x900 10 秒内落定命格 · chooseMs=913ms fateCard=zaohui want=zaohui drawMs=404
+PASS 1440x900 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 390x844 命格在首卡（o_pick）之后弹出 · card=o_pick mode=tube
+PASS 390x844 签筒态：不摆三张牌池子，只留「摇一签」 · {"hasTube":true,"draw":true,"confirm":false,"cards":0}
+PASS 390x844 签筒首屏文字 ≤80 字 · 73字
+PASS 390x844 摇出一支签：单支落定，不再展示牌池 · {"mode":"drawn","one":1,"id":"fuyuan","settled":true,"confirm":true,"reroll":true}
+PASS 390x844 签面有朱砂印与命格解释 · seal=true
+PASS 390x844 再摇一次换一支签，最多两次 · fuyuan → qingzhong · count=2 rerollBtn=false
+PASS 390x844 10 秒内落定命格 · chooseMs=878ms fateCard=qingzhong want=qingzhong drawMs=368
+PASS 390x844 命格后进入「第一笔已落」且无 JS pageError · next=true errors=0
+PASS 1440x900 reduced 减少动效：立即可摇、无长动画/不锁输入 · {"motion":"reduce","mode":"tube","busy":"false","running":0}
+PASS 1440x900 reduced 立即可确认并落定 · running=0 chosen=fuyuan
+PASS 1440x900 reduced 无 JS pageError · 0
+PASS 1440x900 跳过可回看：跳过不锁命，人物→去定命格仍可回看并定下 · skip=true next=true bio=true fateBtn=true review=3 picked=fuyuan
+PASS 1440x900 跳过回看无 JS pageError · 0
+================ 汇总 ================
+PASS 21 · FAIL 0

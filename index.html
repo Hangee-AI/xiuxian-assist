@@ -504,6 +504,18 @@
       .title-foot { padding-bottom: 8px; }
     }
   </style>
+
+  <style id="r32-fullpage-title">
+    /* R-32 用户定稿：标题页次级界面也为整页新页面 */
+    #panel-root.open .backdrop { display:none; }
+    #panel-root.open .panel { position:fixed; inset:0; left:0; top:0; width:100vw; max-width:none; height:100dvh; max-height:100dvh;
+      transform:none !important; opacity:1; border:0; border-radius:0; box-shadow:none; padding:76px 24px 32px; box-sizing:border-box; overflow-y:auto;
+      background: radial-gradient(120% 75% at 50% 0%, rgba(232,201,138,.10), transparent 55%), linear-gradient(180deg,#10151e 0%,#090c12 100%); }
+    #panel-root.open .panel::before { display:none; }
+    #panel-root.open .panel-close { top:14px; right:auto; left:16px; width:auto; height:38px; padding:0 15px; border:1px solid rgba(232,201,138,.36); border-radius:999px; background:rgba(8,11,16,.84); font-size:0; line-height:1; display:flex; align-items:center; }
+    #panel-root.open .panel-close::after { content:"‹ 返回"; font:12px/1 "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:.14em; color:#f2e3bd; }
+    @media (max-width:820px) { #panel-root.open .panel { padding:64px 18px 26px; } }
+  </style>
 </head>
   <body class="title-mode">
     <div id="app">
@@ -579,7 +591,7 @@
               <span id="title-version"></span>
             </div>
             <div class="title-foot-line">
-              <button type="button" id="menu-news">本版新事 · 1.0.0-rc.12 更新了什么</button>
+              <button type="button" id="menu-news">本版新事 · 1.0.0-rc.13 更新了什么</button>
             </div>
             <div class="title-legal" aria-label="合规与授权">
               <button type="button" id="title-legal-age" data-legal-open="age">适龄提示 12+</button>

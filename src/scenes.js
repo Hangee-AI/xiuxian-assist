@@ -1311,6 +1311,20 @@ const promptEl = document.getElementById('prompt');
 const toastEl = document.getElementById('toast');
 const panelRoot = document.getElementById('panel-root');
 if (EMBED) panelRoot.addEventListener('click', (e) => { if (e.target === panelRoot) notifyEmbedClose(); });
+/* R-32 用户定稿：所有非 VN 面板都是整页新界面，统一左上返回 */
+const PAGE_BACK_HTML = '<button type="button" class="page-back" data-page-back aria-label="返回">‹ 返回</button>';
+panelRoot.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest && e.target.closest('[data-page-back]');
+  if (b) { e.preventDefault(); e.stopPropagation(); closePanel(); }
+});
+function syncPageBack() {
+  if (!panelRoot.classList.contains('open')) return;
+  const need = !!panelRoot.querySelector('.panel:not(.ev-vn):not(.lx-final)');
+  const has = !!panelRoot.querySelector(':scope > .page-back');
+  if (need && !has) panelRoot.insertAdjacentHTML('afterbegin', PAGE_BACK_HTML);
+  if (!need && has) panelRoot.querySelector(':scope > .page-back')?.remove();
+}
+new MutationObserver(syncPageBack).observe(panelRoot, { childList: true, attributes: true, attributeFilter: ['class'] });
 
 /* ---------------- K-11 读屏：面板就是对话框，焦点有来有回 ----------------
    面板的 HTML 由十几处各自 innerHTML 拼出来，逐个改容易漏；这里用一个
@@ -3244,7 +3258,7 @@ function openMapSpotCard(spot, el) {
   spotsLayer.querySelectorAll('.spot.sel').forEach((e) => e.classList.remove('sel'));
   if (el) el.classList.add('sel');
   card.dataset.act = spot.act || '';
-  card.innerHTML = `<button type="button" class="msc-close" data-map-close aria-label="收起">×</button>
+  card.innerHTML = `<button type="button" class="msc-close" data-map-close aria-label="返回舆图">‹ 返回舆图</button>
     <div class="msc-area">${f.area}</div>
     <div class="msc-title">${spot.label}</div>
     <div class="msc-rows">

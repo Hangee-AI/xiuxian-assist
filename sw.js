@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v6';
+const CACHE_VERSION = 'lingxu-shell-v7';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [

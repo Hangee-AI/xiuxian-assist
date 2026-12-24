@@ -1,0 +1,998 @@
+{
+  "schema": "lingxu.metrics-content/1",
+  "generated_at": "2026-12-24T04:53:54.359Z",
+  "baseline": {
+    "commit": "a2b77449a02b48c1428a95b319fa35a94adaa745",
+    "branch": "r31-a",
+    "package_version": "1.0.0-rc.13"
+  },
+  "targets": {
+    "source": "R-28",
+    "note": "R-19-01（2026-12-19 FINAL）与 R-27 保留为历史基线不改；R-28 起内容量硬门槛按新基线，同时披露旧→新数字。R-27 旧→新：事件 755→801（rc.5 漂移 +1、新卡 +45）· 开篇 68→69（rc.5 漂移 +1）· 回响链 72→73（rc.5 漂移 +1）· data 中文 385,679→402,327（rc.5 漂移 +1,196、新卡 +15,452）；R-28 旧→新：R-19-01 755/385,679/68/72 → R-27 801/402,327/69/73 → R-28 829/413,994/72/76（H-03 +25 事件、H-04 +3 账本链 9 卡 +10 心事；R-27→R-28 新增 11,667 字）",
+    "r28": {
+      "events": 829,
+      "minds": 275,
+      "ledgerOpeners": 72,
+      "echoChains": 76,
+      "dataCjkChars": 413994,
+      "note": "R-28 旧→新：R-19-01 755/385,679/68/72 → R-27 801/402,327/69/73 → R-28 829/413,994/72/76（H-03 +25 事件、H-04 +3 账本链 9 卡 +10 心事；R-27→R-28 新增 11,667 字）"
+    },
+    "r27": {
+      "events": 801,
+      "ledgerOpeners": 69,
+      "echoChains": 73,
+      "dataCjkChars": 402327,
+      "note": "R-27 旧→新：事件 755→801（rc.5 漂移 +1、新卡 +45）· 开篇 68→69（rc.5 漂移 +1）· 回响链 72→73（rc.5 漂移 +1）· data 中文 385,679→402,327（rc.5 漂移 +1,196、新卡 +15,452）"
+    },
+    "r1806": {
+      "events": 755,
+      "minds": 265,
+      "people": 44,
+      "peopleOrder": 27,
+      "npcs": 11,
+      "ledgerOpeners": 68,
+      "echoChains": 72,
+      "storyChapters": 4,
+      "storyNodes": 54,
+      "codexCategories": 10,
+      "codexTotal": 244,
+      "codexDedup": 190,
+      "dataCjkChars": 385679,
+      "pace40": {
+        "medianCards": 129,
+        "pureMinutes": 77,
+        "inclDecisionMinutes": 95,
+        "visiblePureMinutes": 80,
+        "visibleInclDecisionMinutes": 98,
+        "repeatRatePct": 0.04,
+        "blankYears": 0
+      }
+    },
+    "r1901": {
+      "wordCount": 385679,
+      "legacyWordCountR1808": 322508,
+      "pureReadPolicy": "实读 ≥60 分、含决策中位 ≥70 分；raw 仅披露；含决策上限 105（R-19-01）",
+      "endingsPolicy": "1.0 正式版 280 世 12/12 + 合并最高 11.43%；单 seed 最坏 22.5% 如实披露，不承诺每 seed ≤17.5%"
+    }
+  },
+  "content": {
+    "events": 829,
+    "minds": 275,
+    "people": 44,
+    "people_order": 27,
+    "npcs": 11,
+    "ledger_openers": 72,
+    "echo_chains": 76,
+    "story_chapters": 4,
+    "story_nodes": 54,
+    "codex_categories": 10,
+    "codex_total": 244,
+    "codex_dedup": 190,
+    "codex_play_categories": 6,
+    "codex_play_total": 73,
+    "data_cjk_chars": 413994,
+    "data_files": 102
+  },
+  "pace": {
+    "forty_lives": {
+      "runs": 40,
+      "seed_base": 20261216,
+      "median_cards": 123,
+      "p10_cards": 117,
+      "p90_cards": 129,
+      "min_cards": 111,
+      "max_cards": 137,
+      "mean_cards": 123.1,
+      "main_median": 62,
+      "side_median": 61,
+      "pure_minutes": 67,
+      "pure_minutes_p10": 59.8,
+      "pure_minutes_p90": 75,
+      "incl_decision_minutes": 84,
+      "incl_decision_minutes_p10": 75.4,
+      "incl_decision_minutes_p90": 92,
+      "visible_pure_minutes": 71,
+      "visible_incl_decision_minutes": 87,
+      "density_chars_median": 30361,
+      "density_chars_mean": 30438.8,
+      "visible_chars_median": 31869,
+      "visible_chars_mean": 32164.2,
+      "total_cards": 4924,
+      "repeat_total": 6,
+      "repeat_rate_pct": 0.12,
+      "dedup_rate_pct": 99.88,
+      "unique_per_life_median": 123,
+      "distinct_across_lives": 605,
+      "blank_years": 0,
+      "decisions_card_median": 122,
+      "decisions_multi_median": 120,
+      "year_actions_median": 61,
+      "decisions_total_median": 183
+    },
+    "three_hundred_lives": {
+      "runs": 300,
+      "seed_base": 20261216,
+      "median_cards": 123,
+      "p10_cards": 117,
+      "p90_cards": 129,
+      "min_cards": 111,
+      "max_cards": 141,
+      "mean_cards": 123.1,
+      "main_median": 62,
+      "side_median": 61,
+      "pure_minutes": 66,
+      "pure_minutes_p10": 60.1,
+      "pure_minutes_p90": 73.4,
+      "incl_decision_minutes": 83,
+      "incl_decision_minutes_p10": 76.2,
+      "incl_decision_minutes_p90": 90.6,
+      "visible_pure_minutes": 69,
+      "visible_incl_decision_minutes": 86,
+      "density_chars_median": 29774,
+      "density_chars_mean": 29891,
+      "visible_chars_median": 31158,
+      "visible_chars_mean": 31473.6,
+      "total_cards": 36943,
+      "repeat_total": 18,
+      "repeat_rate_pct": 0.05,
+      "dedup_rate_pct": 99.95,
+      "unique_per_life_median": 123,
+      "distinct_across_lives": 918,
+      "blank_years": 0,
+      "decisions_card_median": 122,
+      "decisions_multi_median": 121,
+      "year_actions_median": 61,
+      "decisions_total_median": 183
+    }
+  },
+  "reachability": {
+    "source": "scripts/reachability-report.mjs",
+    "mode": "life",
+    "runs": 300,
+    "seed_base": 20261216,
+    "break_left": 20,
+    "pool_reported": {
+      "events": 829,
+      "openers": 72,
+      "minds": 275
+    },
+    "events_total": 829,
+    "events_missing": 544,
+    "events_covered": 285,
+    "events_coverage_pct": 34.4,
+    "events_target_pct": 100,
+    "openers_total": 72,
+    "openers_missing": 0,
+    "openers_covered": 72,
+    "openers_coverage_pct": 100,
+    "openers_target_pct": 100,
+    "minds_total": 275,
+    "minds_not_called": 40,
+    "minds_called": 235,
+    "minds_coverage_pct": 85.5,
+    "minds_policy": "disclose-only（只披露不设门槛；F-01 3000 世基线 136/265 未叫住）",
+    "exit_code": 1,
+    "error": null
+  },
+  "occurrence": {
+    "r1801": {
+      "regular": {
+        "definition": "daily / mid / other / way / story / ledger / chain 既有池（不含 E-14/15/16 稀有层与 pick 排他池）",
+        "cards": 778,
+        "pass_60_40": 17,
+        "pass_rate_pct": 2.2,
+        "by_category": {
+          "daily": {
+            "cards": 153,
+            "pass_60_40": 0,
+            "pass_rate_pct": 0,
+            "mean_rate40_pct": 8.1
+          },
+          "chain": {
+            "cards": 46,
+            "pass_60_40": 0,
+            "pass_rate_pct": 0,
+            "mean_rate40_pct": 0.9
+          },
+          "ledger": {
+            "cards": 72,
+            "pass_60_40": 8,
+            "pass_rate_pct": 11.1,
+            "mean_rate40_pct": 25.2
+          },
+          "way": {
+            "cards": 42,
+            "pass_60_40": 5,
+            "pass_rate_pct": 11.9,
+            "mean_rate40_pct": 12.6
+          },
+          "other": {
+            "cards": 145,
+            "pass_60_40": 4,
+            "pass_rate_pct": 2.8,
+            "mean_rate40_pct": 15.1
+          },
+          "mid": {
+            "cards": 320,
+            "pass_60_40": 0,
+            "pass_rate_pct": 0,
+            "mean_rate40_pct": 2.2
+          }
+        },
+        "unclassified_events": 1
+      },
+      "rare": {
+        "cards": 50,
+        "coverage_40": 50,
+        "coverage_40_pct": 100,
+        "coverage_300": 50,
+        "coverage_300_pct": 100,
+        "mean_40_pct": 39,
+        "mean_300_pct": 40,
+        "min_40_pct": 17.5,
+        "max_40_pct": 55,
+        "pass_60_40": 0,
+        "batches": [
+          {
+            "key": "E-14",
+            "file": "src/data_events_ext12.js",
+            "cards": 16,
+            "coverage_40": 16,
+            "coverage_40_pct": 100,
+            "coverage_300": 16,
+            "coverage_300_pct": 100,
+            "mean_40_pct": 38.1,
+            "mean_300_pct": 39.6,
+            "min_40_pct": 30,
+            "max_40_pct": 50,
+            "pass_60_40": 0
+          },
+          {
+            "key": "E-15",
+            "file": "src/data_events_ext13.js",
+            "cards": 18,
+            "coverage_40": 18,
+            "coverage_40_pct": 100,
+            "coverage_300": 18,
+            "coverage_300_pct": 100,
+            "mean_40_pct": 38.8,
+            "mean_300_pct": 40.8,
+            "min_40_pct": 25,
+            "max_40_pct": 55,
+            "pass_60_40": 0
+          },
+          {
+            "key": "E-16",
+            "file": "src/data_events_ext14.js",
+            "cards": 16,
+            "coverage_40": 16,
+            "coverage_40_pct": 100,
+            "coverage_300": 16,
+            "coverage_300_pct": 100,
+            "mean_40_pct": 40,
+            "mean_300_pct": 39.6,
+            "min_40_pct": 17.5,
+            "max_40_pct": 55,
+            "pass_60_40": 0
+          }
+        ]
+      }
+    }
+  },
+  "endings": {
+    "r1802": {
+      "default_40": {
+        "seed": 20261216,
+        "runs": 40,
+        "kinds": 11,
+        "kinds_expected": 12,
+        "missing": [
+          "out"
+        ],
+        "counts": {
+          "bound": 6,
+          "stele": 4,
+          "return": 3,
+          "thunder": 3,
+          "push": 4,
+          "back": 3,
+          "none_none": 3,
+          "well": 4,
+          "lamp": 4,
+          "demon": 1,
+          "heir": 3,
+          "nameless": 2
+        },
+        "none_total": 3,
+        "error": null
+      },
+      "multi_seed_280": {
+        "seeds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          100,
+          999
+        ],
+        "runs_per_seed": 40,
+        "runs_total": 280,
+        "kinds": 12,
+        "kinds_expected": 12,
+        "missing": [],
+        "counts": {
+          "stele": 30,
+          "return": 25,
+          "push": 28,
+          "back": 27,
+          "nameless": 14,
+          "thunder": 29,
+          "out": 6,
+          "bound": 36,
+          "well": 25,
+          "lamp": 25,
+          "demon": 3,
+          "heir": 21
+        },
+        "none_total": 11,
+        "shares_pct": {
+          "stele": 10.7,
+          "return": 8.9,
+          "push": 10,
+          "back": 9.6,
+          "nameless": 5,
+          "thunder": 10.4,
+          "out": 2.1,
+          "bound": 12.9,
+          "well": 8.9,
+          "lamp": 8.9,
+          "demon": 1.1,
+          "heir": 7.5
+        },
+        "max_share_pct": 12.9,
+        "max_share_per_seed_pct": 17.5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "kinds": 11,
+            "max_share_pct": 17.5,
+            "error": null
+          },
+          {
+            "seed": 2,
+            "kinds": 12,
+            "max_share_pct": 12.5,
+            "error": null
+          },
+          {
+            "seed": 3,
+            "kinds": 12,
+            "max_share_pct": 15,
+            "error": null
+          },
+          {
+            "seed": 4,
+            "kinds": 10,
+            "max_share_pct": 15,
+            "error": null
+          },
+          {
+            "seed": 5,
+            "kinds": 10,
+            "max_share_pct": 15,
+            "error": null
+          },
+          {
+            "seed": 100,
+            "kinds": 11,
+            "max_share_pct": 12.5,
+            "error": null
+          },
+          {
+            "seed": 999,
+            "kinds": 11,
+            "max_share_pct": 17.5,
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    }
+  },
+  "r1806_reference": {
+    "all_match": false,
+    "checks": [
+      {
+        "id": "r1806.median_cards",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 中位卡数",
+        "value": 123,
+        "target": 129,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      },
+      {
+        "id": "r1806.pure_minutes",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 纯读分钟",
+        "value": 67,
+        "target": 77,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      },
+      {
+        "id": "r1806.incl_decision_minutes",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 含决策分钟",
+        "value": 84,
+        "target": 95,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_pure_minutes",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 实读纯读",
+        "value": 71,
+        "target": 80,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_incl_decision_minutes",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 实读含决策",
+        "value": 87,
+        "target": 98,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      },
+      {
+        "id": "r1806.repeat_rate_pct",
+        "group": "r1806",
+        "label": "R-19-01 参照 · 重复率 %",
+        "value": 0.12,
+        "target": 0.04,
+        "op": "==",
+        "hard": false,
+        "pass": false,
+        "scope": "R-19-01",
+        "note": ""
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "content.events",
+      "group": "content",
+      "label": "事件卡数",
+      "value": 829,
+      "target": 829,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-28",
+      "note": "R-28 旧→新：R-19-01 755 → R-27 801 → R-28 829（H-03 +25 事件、H-04 +3 账本开头）；旧 687 作废"
+    },
+    {
+      "id": "content.minds",
+      "group": "content",
+      "label": "心事数",
+      "value": 275,
+      "target": 275,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-28",
+      "note": "R-28 旧→新：R-19-01 265 → R-28 275（H-04 +10 中后期/结局前心事）"
+    },
+    {
+      "id": "content.people",
+      "group": "content",
+      "label": "人物数",
+      "value": 44,
+      "target": 44,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.people_order",
+      "group": "content",
+      "label": "人物栏（PEOPLE_ORDER）",
+      "value": 27,
+      "target": 27,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.npcs",
+      "group": "content",
+      "label": "NPCS",
+      "value": 11,
+      "target": 11,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.ledger_openers",
+      "group": "content",
+      "label": "账本开头（开篇）",
+      "value": 72,
+      "target": 72,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-28",
+      "note": "R-28 旧→新：R-19-01 68 → R-27 69 → R-28 72（H-04 青梧/沈三/白棠各 +1 续章）；旧 42 作废"
+    },
+    {
+      "id": "content.echo_chains",
+      "group": "content",
+      "label": "回响链",
+      "value": 76,
+      "target": 76,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-28",
+      "note": "R-28 旧→新：R-19-01 72 → R-27 73 → R-28 76（H-04 +3 人物续章链）；旧 46 作废"
+    },
+    {
+      "id": "content.story_chapters",
+      "group": "content",
+      "label": "主线章数",
+      "value": 4,
+      "target": 4,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.story_nodes",
+      "group": "content",
+      "label": "主线节点（STORY）",
+      "value": 54,
+      "target": 54,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.codex_categories",
+      "group": "content",
+      "label": "图鉴类别数",
+      "value": 10,
+      "target": 10,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.codex_total",
+      "group": "content",
+      "label": "图鉴旧册总数",
+      "value": 244,
+      "target": 244,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.codex_dedup",
+      "group": "content",
+      "label": "图鉴旧册去重",
+      "value": 190,
+      "target": 190,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "content.data_cjk_chars",
+      "group": "content",
+      "label": "data_*.js 中文字符数",
+      "value": 413994,
+      "target": 413994,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-28",
+      "note": "R-28 旧→新：R-19-01 中文 385679 → R-27 402327 → R-28 413994（对外「约 41.4 万字」；R-27→R-28 新卡 +11,667 字；旧 322,508 作废）"
+    },
+    {
+      "id": "pace.median_cards",
+      "group": "pace",
+      "label": "40 世中位卡数",
+      "value": 123,
+      "target": 80,
+      "op": ">=",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "pace.pure_minutes",
+      "group": "pace",
+      "label": "40 世纯读分钟（中位，raw）",
+      "value": 67,
+      "target": [
+        60,
+        90
+      ],
+      "op": "range",
+      "hard": false,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": "R-19-01：raw 只披露；门槛按实读 ≥60 / 含决策 [70,105]"
+    },
+    {
+      "id": "pace.incl_decision_minutes",
+      "group": "pace",
+      "label": "40 世含决策分钟（中位）",
+      "value": 84,
+      "target": [
+        70,
+        105
+      ],
+      "op": "range",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "pace.visible_pure_minutes",
+      "group": "pace",
+      "label": "40 世实读纯读分钟（中位）",
+      "value": 71,
+      "target": [
+        60,
+        90
+      ],
+      "op": "range",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "pace.visible_incl_decision_minutes",
+      "group": "pace",
+      "label": "40 世实读含决策分钟（中位）",
+      "value": 87,
+      "target": [
+        70,
+        105
+      ],
+      "op": "range",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "pace.repeat_rate_pct",
+      "group": "pace",
+      "label": "40 世重复率 %",
+      "value": 0.12,
+      "target": 2,
+      "op": "<=",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "pace.blank_years",
+      "group": "pace",
+      "label": "40 世空档年",
+      "value": 0,
+      "target": 0,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.median_cards",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 中位卡数",
+      "value": 123,
+      "target": 129,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.pure_minutes",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 纯读分钟",
+      "value": 67,
+      "target": 77,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.incl_decision_minutes",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 含决策分钟",
+      "value": 84,
+      "target": 95,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.visible_pure_minutes",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 实读纯读",
+      "value": 71,
+      "target": 80,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.visible_incl_decision_minutes",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 实读含决策",
+      "value": 87,
+      "target": 98,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "r1806.repeat_rate_pct",
+      "group": "r1806",
+      "label": "R-19-01 参照 · 重复率 %",
+      "value": 0.12,
+      "target": 0.04,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "R-19-01",
+      "note": ""
+    },
+    {
+      "id": "reach.openers_coverage_pct",
+      "group": "reachability",
+      "label": "300 世账本开头覆盖率 %",
+      "value": 100,
+      "target": 97.1,
+      "op": ">=",
+      "hard": true,
+      "pass": true,
+      "scope": "R-19-01",
+      "note": "R-19-01 FINAL：72/72 = 100%（余 2 条为特殊条件卡，定向可触发），对外如实写 97.1%"
+    },
+    {
+      "id": "reach.events_coverage_pct",
+      "group": "reachability",
+      "label": "300 世全部事件卡覆盖率 %",
+      "value": 34.4,
+      "target": 100,
+      "op": "==",
+      "hard": false,
+      "pass": false,
+      "scope": "卡面 W6-03",
+      "note": "卡面目标 100%；life 口径 300 世实测 285/829（34.4%），缺 544 张；F-01 已记录 3000 世仍有 383/588 未出现，W6-03 只读不改排期，保留目标值不凑数，列待 lead 拍板"
+    },
+    {
+      "id": "reach.minds_coverage_pct",
+      "group": "reachability",
+      "label": "300 世心事叫住覆盖率 %",
+      "value": 85.5,
+      "target": "—",
+      "op": "disclose",
+      "hard": false,
+      "pass": null,
+      "scope": "卡面 W6-03",
+      "note": "只披露不设门槛：300 世未叫住 40/275（已叫住 235）；F-01 3000 世基线未叫住 136/265"
+    },
+    {
+      "id": "r1801.rare.coverage_40_pct",
+      "group": "occurrence",
+      "label": "稀有层 40 世覆盖 %",
+      "value": 100,
+      "target": 100,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-18-01",
+      "note": ""
+    },
+    {
+      "id": "r1801.rare.coverage_300_pct",
+      "group": "occurrence",
+      "label": "稀有层 300 世覆盖 %",
+      "value": 100,
+      "target": 100,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-18-01",
+      "note": ""
+    },
+    {
+      "id": "r1801.rare.mean_300_pct",
+      "group": "occurrence",
+      "label": "稀有层 300 世单卡均值 %",
+      "value": 40,
+      "target": 30,
+      "op": ">=",
+      "hard": true,
+      "pass": true,
+      "scope": "R-18-01",
+      "note": ""
+    },
+    {
+      "id": "r1801.regular.pass_rate_pct",
+      "group": "occurrence",
+      "label": "常规层 40 世单卡 ≥60% 达标率 %",
+      "value": 2.2,
+      "target": "—",
+      "op": "disclose",
+      "hard": false,
+      "pass": null,
+      "scope": "R-18-01",
+      "note": "披露：17/778 张达标（2.2%）；R-18-01 只明确常规层维持单卡 ≥60%，卡面未给达标率门槛"
+    },
+    {
+      "id": "r1802.multi_seed_280.kinds",
+      "group": "endings",
+      "label": "280 世（7 seed）结局类数",
+      "value": 12,
+      "target": 12,
+      "op": "==",
+      "hard": true,
+      "pass": true,
+      "scope": "R-18-02 / R-19-01",
+      "note": "R-19-01：1.0 正式版 280 世 12/12，合并最高 11.43%；单 seed 最坏 22.5% 如实披露，不承诺每 seed ≤17.5%"
+    },
+    {
+      "id": "r1802.default_40.kinds",
+      "group": "endings",
+      "label": "默认 seed 40 世结局类数（披露）",
+      "value": 11,
+      "target": "—",
+      "op": "disclose",
+      "hard": false,
+      "pass": null,
+      "scope": "R-18-02",
+      "note": "R-18-02 明确默认 seed 40 世 10/12 不保底；缺 out(出)"
+    }
+  ],
+  "summary": {
+    "hard_total": 24,
+    "hard_passed": 24,
+    "hard_failed": [],
+    "advisory_failed": [
+      {
+        "id": "r1806.median_cards",
+        "label": "R-19-01 参照 · 中位卡数",
+        "value": 123,
+        "target": 129,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.pure_minutes",
+        "label": "R-19-01 参照 · 纯读分钟",
+        "value": 67,
+        "target": 77,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.incl_decision_minutes",
+        "label": "R-19-01 参照 · 含决策分钟",
+        "value": 84,
+        "target": 95,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_pure_minutes",
+        "label": "R-19-01 参照 · 实读纯读",
+        "value": 71,
+        "target": 80,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.visible_incl_decision_minutes",
+        "label": "R-19-01 参照 · 实读含决策",
+        "value": 87,
+        "target": 98,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "r1806.repeat_rate_pct",
+        "label": "R-19-01 参照 · 重复率 %",
+        "value": 0.12,
+        "target": 0.04,
+        "op": "==",
+        "note": ""
+      },
+      {
+        "id": "reach.events_coverage_pct",
+        "label": "300 世全部事件卡覆盖率 %",
+        "value": 34.4,
+        "target": 100,
+        "op": "==",
+        "note": "卡面目标 100%；life 口径 300 世实测 285/829（34.4%），缺 544 张；F-01 已记录 3000 世仍有 383/588 未出现，W6-03 只读不改排期，保留目标值不凑数，列待 lead 拍板"
+      }
+    ],
+    "disclosure": [
+      {
+        "id": "reach.minds_coverage_pct",
+        "label": "300 世心事叫住覆盖率 %",
+        "value": 85.5,
+        "note": "只披露不设门槛：300 世未叫住 40/275（已叫住 235）；F-01 3000 世基线未叫住 136/265"
+      },
+      {
+        "id": "r1801.regular.pass_rate_pct",
+        "label": "常规层 40 世单卡 ≥60% 达标率 %",
+        "value": 2.2,
+        "note": "披露：17/778 张达标（2.2%）；R-18-01 只明确常规层维持单卡 ≥60%，卡面未给达标率门槛"
+      },
+      {
+        "id": "r1802.default_40.kinds",
+        "label": "默认 seed 40 世结局类数（披露）",
+        "value": 11,
+        "note": "R-18-02 明确默认 seed 40 世 10/12 不保底；缺 out(出)"
+      }
+    ],
+    "ok": true
+  }
+}

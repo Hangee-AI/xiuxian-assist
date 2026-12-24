@@ -745,6 +745,23 @@
   #pano-sheet p { margin: 8px 0; font-size: 13px; line-height: 1.8; color: rgba(238,228,206,.84); }
   @media (max-width: 700px) { #pano-more { right: 10px; top: 112px; } #btn-more { min-height: 44px; } }
 </style>
+
+  <style id="r32-fullpage-pano">
+    /* R-32 用户定稿：全景页也全用整页界面 */
+    #panel-root { align-items:stretch; justify-content:stretch; background:#070a0f; }
+    #panel-root.open { display:block; }
+    #panel-root .panel { position:fixed; inset:0; width:100vw !important; max-width:none; height:100dvh; max-height:100dvh; border:0; border-radius:0; box-shadow:none; padding:72px 22px 30px; box-sizing:border-box; overflow-y:auto;
+      background: radial-gradient(120% 75% at 50% 0%, rgba(232,201,138,.10), transparent 55%), linear-gradient(180deg,#10151e 0%,#090c12 100%); }
+    #pano-sheet { padding:0; align-items:stretch; justify-content:stretch; background:rgba(3,6,10,.45); }
+    #pano-sheet .ps-card { width:100vw; max-width:none; height:100dvh; max-height:100dvh; padding:72px 22px 30px; box-sizing:border-box; border:0; border-radius:0; box-shadow:none;
+      background: radial-gradient(120% 75% at 50% 0%, rgba(232,201,138,.10), transparent 55%), linear-gradient(180deg,#10151e 0%,#090c12 100%); }
+    #gender-gate::before { background:linear-gradient(180deg, rgba(2,4,8,.12), rgba(2,4,8,.76)); }
+    #gender-gate .gg-inner { max-width:none; width:100vw; height:100dvh; box-sizing:border-box; padding:74px 22px 32px; border:0; border-radius:0; background:transparent; backdrop-filter:none; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    @media (max-width:700px) {
+      #panel-root .panel, #pano-sheet .ps-card { padding:62px 18px 26px; }
+      #gender-gate .gg-inner { padding:66px 18px 28px; }
+    }
+  </style>
 </head>
 <body>
   <div id="low-hp"></div>

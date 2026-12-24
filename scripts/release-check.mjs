@@ -85,9 +85,9 @@ if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
 
 // W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
 // 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
-const EXPECTED_VERSION = '1.0.0-rc.12';
+const EXPECTED_VERSION = '1.0.0-rc.13';
 const pkgVersion = JSON.parse(read('package.json')).version;
-check('package.json 版本 = 1.0.0-rc.12', pkgVersion === EXPECTED_VERSION, pkgVersion);
+check('package.json 版本 = 1.0.0-rc.13', pkgVersion === EXPECTED_VERSION, pkgVersion);
 const legalSrc = read('src/legal-config.js');
 check('legal-config 版本读取 package.json',
   /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
