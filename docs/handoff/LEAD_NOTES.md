@@ -1,3 +1,16 @@
+## R-34 批 1 · 1.0.0-rc.15 回执（2026-12-26，lead·云端 VM）
+
+- **构建/门禁就绪，未推线上**：VM 对发布库 HTTPS push 403、SSH 不通；发布树 `/home/user/.publish-tree` 已备好 commit `08df9ee`（基于线上 rc.14 main `0c912ba`，tree 与线上 rc.14 对齐后叠加），delta 分支 `relay/rc15-delta`（assist 仓库）可由 HANG/lead 直接叠加推 main；线上仍 `1.0.0-rc.14`（`0c912ba`），`verify-live 6/6` 待推后跑。
+- **玩家 5 分钟可见**：① 年度行动「今年怎么过」/确认、心魔三问、渡劫三问、破境全改全屏 VN + 右下签条，事件选项改签条列表，`src/scenes.js` 旧 `.yc-card/.yc-panel/.d4-opt-card/.ev-opts/[data-opt]` grep=0；② 事件 829→740（删 89 张短填充，稀有层/链/骨架/结局/H 轨全保留），首 30 分钟 16–24 岁时间线 0 空窗；③ 立绘 `art` 优先/`who` 兜底，周砚/沈三/守剑婢/姜蘅回旧 W7 独立立绘 + 8 位新人物（换色图）抽检 10/10 `naturalWidth>0`、缺图 0；④ 设置页新增「音效试听 · 当前合成音」6 个试听 + 72 候选未拍板说明；⑤ 首页 rc.14 新视角 390 无溢出、旧图请求 0、6s 录屏 1440/390。
+- **验证**：build:all、release:check **67/0**；validate-content 0 ERROR/2 WARN；metrics:gate **24/24**（740 事件/380,378 字；280 世 12/12）；verify-main-chain 9 步；test-title-page 32/0、first-card 10/0、fate-flip 21/0、first-hour 88/0(WARN1)、qa-a11y 140/0；qa-walk 双视口 **194 PASS/0 FAIL**（600 步/视口 events 310、yearChoices 33、unknown=[]）；r33-shots 18/0（FCP 312ms、reduced 全停、两帧可动）、r34-shots 21 张/视口 0 pageerror、oldReq 0。
+- **证据**：`docs/review/r34-batch1/`（before/after/motion/gates/logs），截图包 `docs/review/r34-batch1/R34-batch1-before-after-screenshots.zip`（60MB）；报告 `docs/handoff/REPORT_R34_BATCH1.md`、`EVENT_AUDIT_R34.md`、`R34_FIRST30_TIMELINE.md`、`R34_MIDGAME_STATS.md`、`R34_PORTRAIT_MAP.md`、`REPORT_R33_TITLE_BG.md`、`metrics-1.0.0-rc.15.{json,md}`；源码/文档 `relay/r34-a`。
+- **如实说**：rc.15 未上线；X-01 grep 0 不含 R25 原型 `ui-r25.*`（未接主流程）；`08-year-choice` 截图未自动触发（qa-walk yearChoices 33 覆盖）；X-03 先误删 50 张稀有层已回滚恢复、最终删 89；X-05 未逐张重写 >160 字卡，只做分页 + 19 张 H-02 折页压缩；X-06 候选未接、旧 8 首 BGM 未动；B 类 24 张合并留批 2；未删旧素材/旧图/旧 BGM，未做 3D/R25/新玩法。
+- **待用户**：8 位新人物独立新立绘（苏持/姜蘅/阿拾/石大壮/洛清/宋绫/顾青/阿九，当前换色可区分）；音效 72 条候选拍板；R25 方向/剪映授权/真人试玩/Steam 信息仍未定。
+
+## R-33 · 1.0.0-rc.14 已上线（补记，2026-12-26）
+
+- 线上 `1.0.0-rc.14`，发布库 main `0c912ba`：首页换新视角双图 `title-r33-landscape/portrait.webp` + 2.5D 分层动效（云海雾带/暖光/缓推），旧首页图 `keyart-v3-a` / `gate-lite` / `art/w7/keyart-*` 引用清零但不删文件；报告 `docs/handoff/REPORT_R33_TITLE_BG.md`，证据 `docs/review/r33-title/`；390 验收/动效录屏/旧图请求=0 已在 R-34 X-07 复核通过。
+
 ## 2026-12-24 · 1.0.0-rc.13 已上线（全界面整页化，回应「所有界面都是一个新界面、不要弹窗选择」）
 
 - 改了什么：所有工具面板（人物/心事/因果/袋子/命簿/大限/图鉴/成就/宗门/坐骑/破境/更多等）改为 100vw×100dvh 整页新页面 + 左上「‹ 返回」；热点详情、更多入口、命格抽签、问名启航、达成字卡、标题页设置/存档/说明、全景面板全部整页化；出身卡 390 改为石阶山门整屏 + 顶部引子 + 左下签筒 + 右下六条签条；事件/路线卡整屏时收起 HUD/底栏。

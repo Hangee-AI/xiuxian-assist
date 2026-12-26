@@ -2,10 +2,10 @@
  *
  * 导出：PEOPLE_EXT4 = { <id>: { ...人物档案... } }；PEOPLE_ORDER_EXT4 = ['<id>', ...]（顺序 = 人物栏/图鉴 CAST 顺序）。
  * 本卡 id 与立绘已由 lead 指定（勿改 id / art / 姓名口径；角色设定见 docs/lore/ 与 TASKS_WAVE4.md）：
- *   noble_lady     外宗来客·洛清（白衣华服的别宗贵客，来意不明）  art: 'c_06.png'
- *   red_blade      红刀·宋绫（红褐短打、提刀大笑的走镖女侠）  art: 'c_07.png'
- *   painter        画师·顾青（青衫执笔，替人画舆图与遗像）  art: 'c_08.png'
- *   night_walker   夜行·阿九（黑纱蒙面，夜里替人送东西）  art: 'c_09.png'
+ *   noble_lady     外宗来客·洛清（白衣华服的别宗贵客，来意不明）  art: 'r34/noble_lady.png'
+ *   red_blade      红刀·宋绫（红褐短打、提刀大笑的走镖女侠）  art: 'r34/red_blade.png'
+ *   painter        画师·顾青（青衫执笔，替人画舆图与遗像）  art: 'r34/painter.png'
+ *   night_walker   夜行·阿九（黑纱蒙面，夜里替人送东西）  art: 'r34/night_walker.png'
  * 档案字段（缺一不可）：name,title,role,scene,art,intro,meet,bio,traits,like,hate,lines,gift,invite,join,combat,dsl（可选）
  *   bio = [{at:0,text},{at:15,text},{at:35,text},{at:60,text},{at:85,text}]（5 段）；lines = {0..4} 五档；
  *   gift = {like,ok,hate}；invite = {need,accept,refuse}；join 一句；combat = {role,power,atk,win,cover}；scene 用 gate/map/plaza/library/alchemy/sword/realm/forest/tribulation。
@@ -17,7 +17,7 @@
 export const PEOPLE_EXT4 = {
   noble_lady: {
     name: '洛清', title: '外宗 · 来客', role: '外宗来客',
-    scene: 'gate', art: 'c_06.png',
+    scene: 'gate', art: 'r34/noble_lady.png',
     intro: '外宗来的客，拜帖上只有宗名，没有来意。她在山门外站得比门房还久，问的多，答的少。',
     meet: '你头回见她，是在山门石阶下。她把拜帖递进门房，双手递，双手收回，然后问：「贵宗今年收几人？」门房答不上来，她就站着等，没催。',
     bio: [
@@ -48,7 +48,7 @@ export const PEOPLE_EXT4 = {
 
   red_blade: {
     name: '宋绫', title: '镖路 · 红刀', role: '走镖人',
-    scene: 'map', art: 'c_07.png',
+    scene: 'map', art: 'r34/red_blade.png',
     intro: '红刀架在车辕上，人坐在货箱上啃饼。走镖的，嗓门比刀先到。',
     meet: '你头回在山道上遇见她，她正把刀横在膝上啃饼。看见你，掰了一半递过来：「押镖的。前头有劫道的，你跟不跟？」',
     bio: [
@@ -79,7 +79,7 @@ export const PEOPLE_EXT4 = {
 
   painter: {
     name: '顾青', title: '山门外 · 画师', role: '画师',
-    scene: 'plaza', art: 'c_08.png',
+    scene: 'plaza', art: 'r34/painter.png',
     intro: '青衫上总有洗不掉的墨。替人画舆图，也画遗像；活人坐不住，他就等着。',
     meet: '山门外支着一张矮桌，青衫的人正给路人画像。轮到你，他抬眼看了很久，才说：「坐。别笑。」',
     bio: [
@@ -110,7 +110,7 @@ export const PEOPLE_EXT4 = {
 
   night_walker: {
     name: '阿九', title: '夜行 · 送货人', role: '送货人',
-    scene: 'gate', art: 'c_09.png',
+    scene: 'gate', art: 'r34/night_walker.png',
     intro: '黑纱蒙到鼻梁，鞋底一边厚一边薄。夜里替人送东西，只问送到哪儿，不问包里是什么。',
     meet: '山门快关时，她从墙影里出来，把一只布包递到你手上：「劳驾，捎进门房。」你还没问是谁托的，她已经退回暗处。',
     bio: [

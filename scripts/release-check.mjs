@@ -75,19 +75,22 @@ if (!exists('dist/index.html')) {
 const index = read('dist/index.html');
 const js = index.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
 const css = index.match(/assets\/(index-[A-Za-z0-9_-]+\.css)/);
-const lite = index.match(/assets\/(gate-lite-[A-Za-z0-9_-]+\.webp)/);
 check('dist 首页使用 hash JS', !!js, js ? js[1] : '未找到');
 check('dist 首页使用 hash CSS', !!css, css ? css[1] : '未找到');
-check('dist 首页引用轻量动态背景', !!lite, lite ? lite[1] : '未找到');
 if (js) check('hash JS 文件存在', exists(`dist/assets/${js[1]}`));
 if (css) check('hash CSS 文件存在', exists(`dist/assets/${css[1]}`));
-if (lite) check('hash WebP 文件存在', exists(`dist/assets/${lite[1]}`));
+// R-33：首页主视觉换为全新视角「洞天回望」横/竖图 + 2.5D 雾带；旧首页/启动屏图全部退出引用。
+const titleLandRef = /assets\/scenes\/title-r33-landscape\.webp/.test(index);
+const titlePortRef = /assets\/scenes\/title-r33-portrait\.webp/.test(index);
+check('dist 首页引用 R-33 新主视觉（横版 + 竖版）', titleLandRef && titlePortRef, `横=${titleLandRef} 竖=${titlePortRef}`);
+const mistRefs = [...new Set([...index.matchAll(/assets\/scenes\/(title-r33-mist-[a-z0-9-]+\.webp)/g)].map((m) => m[1]))].sort();
+check('dist 首页引用 R-33 雾带贴图（桌面 3 层 + 竖版 3 层）', mistRefs.length === 6, mistRefs.join(', ') || '未找到');
 
 // W7-V1 版本一致性：package.json 是唯一真源 → legal-config 读取 → 构建入口内嵌；
 // 对外随包的 THIRD_PARTY_LICENSES / app-version.json Web 口径必须同版本。
-const EXPECTED_VERSION = '1.0.0-rc.13';
+const EXPECTED_VERSION = '1.0.0-rc.15';
 const pkgVersion = JSON.parse(read('package.json')).version;
-check('package.json 版本 = 1.0.0-rc.13', pkgVersion === EXPECTED_VERSION, pkgVersion);
+check('package.json 版本 = 1.0.0-rc.15', pkgVersion === EXPECTED_VERSION, pkgVersion);
 const legalSrc = read('src/legal-config.js');
 check('legal-config 版本读取 package.json',
   /from\s+['"]\.\.\/package\.json['"]/.test(legalSrc) && /version:\s*`v\$\{pkg\.version\}`/.test(legalSrc));
@@ -109,42 +112,6 @@ if (exists('dist/scenes.js')) {
   check('主游戏 scenes.js 无旧版本 0.4.0 残留', !scenesJs.includes('0.4.0'));
 }
 
-// 轻量动态背景源文件：必须存在且是真 WebP（防 publish.sh 的 cp 中止、防首页第二层破图）。
-const pubLite = path.join(root, 'public/assets/scenes/gate-lite.webp');
-const pubBuf = fs.existsSync(pubLite) ? fs.readFileSync(pubLite) : null;
-const pubSize = pubBuf ? pubBuf.length : 0;
-const pubIsWebp = !!pubBuf && pubBuf.length > 12 &&
-  pubBuf.toString('ascii', 0, 4) === 'RIFF' && pubBuf.toString('ascii', 8, 12) === 'WEBP';
-check('public gate-lite 存在且为 WebP', pubIsWebp, pubSize ? `${pubSize} B` : '缺失');
-const publish = read('scripts/publish.sh');
-const shareSyncLine = 'cp -f "$ROOT/public/assets/scenes/gate-lite.webp" "$ROOT/dist-share/assets/scenes/gate-lite.webp"';
-check('publish.sh 显式覆盖同步 gate-lite', publish.includes(shareSyncLine));
-// dist-share 是 publish.sh 阶段的目录，build:all / 干净 clone 里本来就没有；
-// 若尚未生成，只校验源文件有效（发布阶段会由上面的 cp -f 覆盖同步）；
-// 若已存在，仍逐字节比对，防止残留旧的 388KB 版被一起推上线。
-const shareLite = path.join(root, 'dist-share/assets/scenes/gate-lite.webp');
-if (fs.existsSync(shareLite)) {
-  const shareBuf = fs.readFileSync(shareLite);
-  check('发布目录 gate-lite 与 public 同步', !!pubBuf && pubBuf.equals(shareBuf),
-    `${pubSize} / ${shareBuf.length}`);
-} else {
-  check('发布目录 gate-lite 与 public 同步', pubIsWebp, 'dist-share 未生成（发布阶段显式覆盖同步）');
-}
-
-// W7-B8F 起标题页主视觉接 B1 keyart（public/assets/art/w7/）；
-// W7-K1 包体瘦身只留 WebP（JPG 双份不进 dist），兼容旧 H-03 keyart-v3 路径（若页面仍引用也必须真实落盘）。
-// 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
-// R-32：首页主视觉回到 0.x 旧版 gate-v2（雾林石山门）+ 马善政字标 + gate-lite 动态雾层。
-// 检查口径跟着当前页面走：引用必须存在，且每个被引用文件必须真实落盘（防 404）。
-const homeArtRefs = [...new Set(
-  [...index.matchAll(/\.\/assets\/scenes\/gate-v2\.(?:webp|jpg)/gi)]
-    .map((m) => m[0]),
-)];
-const homeArtJpg = homeArtRefs.filter((p) => /\.jpe?g$/i.test(p)).length;
-check('dist 首页引用旧版山门主视觉 gate-v2',
-  homeArtRefs.length > 0,
-  homeArtRefs.length ? `${homeArtRefs.length} 项（JPG ${homeArtJpg}）` : '未找到');
-
 const imageOk = (p) => {
   if (!exists(p)) return false;
   const buf = fs.readFileSync(path.join(root, p));
@@ -153,11 +120,43 @@ const imageOk = (p) => {
   if (/\.jpe?g$/i.test(p)) return buf[0] === 0xff && buf[1] === 0xd8;
   return true;
 };
+// R-33 新首页素材源文件（横/竖主视觉 + 桌面/竖版各 3 层雾带 + 启动屏/OG 用 JPG）
+const TITLE_R33_FILES = [
+  'assets/scenes/title-r33-landscape.webp',
+  'assets/scenes/title-r33-portrait.webp',
+  'assets/scenes/title-r33-mist-far.webp',
+  'assets/scenes/title-r33-mist-mid.webp',
+  'assets/scenes/title-r33-mist-near.webp',
+  'assets/scenes/title-r33-mist-far-v.webp',
+  'assets/scenes/title-r33-mist-mid-v.webp',
+  'assets/scenes/title-r33-mist-near-v.webp',
+];
+const badTitleR33 = TITLE_R33_FILES.filter((rel) => !imageOk('public/' + rel));
+check('R-33 新首页素材源文件完整且为有效图片', badTitleR33.length === 0,
+  badTitleR33.length ? `缺失/坏图：${badTitleR33.join(', ')}` : `${TITLE_R33_FILES.length} 项`);
+const r33Bytes = TITLE_R33_FILES.reduce((n, rel) => n + (exists('public/' + rel) ? fs.statSync(path.join(root, 'public', rel)).size : 0), 0);
+check('R-33 新首页素材总大小 ≤ 1.5MB', r33Bytes > 0 && r33Bytes <= 1.5 * 1024 * 1024, `${(r33Bytes / 1024).toFixed(0)} KB`);
+
+// R-33：首页主视觉为全新视角「洞天回望」横/竖图；首页与启动屏不得再出现旧首页/启动屏图。
+const homeArtRefs = [...new Set(
+  [...index.matchAll(/\.\/assets\/scenes\/(title-r33-[a-z0-9-]+\.(?:webp|jpg))/gi)].map((m) => m[0]),
+)].sort();
+const homeHasNew = homeArtRefs.some((p) => /title-r33-landscape\.webp$/.test(p))
+  && homeArtRefs.some((p) => /title-r33-portrait\.webp$/.test(p));
+const OLD_HOME_RE = /gate-v2|gate-lite|keyart-v3-a|keyart-title/i;
+check('dist 首页引用 R-33 新视角主视觉且 0 处旧首页图引用',
+  homeHasNew && !OLD_HOME_RE.test(index),
+  homeArtRefs.length ? `${homeArtRefs.length} 项；旧图=${OLD_HOME_RE.test(index) ? '有残留' : '0'}` : '未找到');
+const scenesHtml = exists('dist/scenes.html') ? read('dist/scenes.html') : '';
+check('dist 启动加载页 #lx-boot 换用 R-33 新图、不引用旧 W7 主视觉',
+  /title-r33-(?:portrait|landscape)\.webp/.test(scenesHtml) && !/assets\/art\/w7\/keyart-title/i.test(scenesHtml),
+  scenesHtml ? `${scenesHtml.length}B` : 'dist/scenes.html 缺失');
 const missingHomeArt = homeArtRefs.filter((ref) => !imageOk('dist/' + ref.replace(/^\.\//, '')));
 check('首页主视觉文件存在（防 404）',
   homeArtRefs.length > 0 && missingHomeArt.length === 0,
   homeArtRefs.length ? (missingHomeArt.length ? `缺失/坏图：${missingHomeArt.join(', ')}` : `${homeArtRefs.length} 项均在 dist 落盘`) : '无引用');
 
+const publish = read('scripts/publish.sh');
 // 标题主视觉源文件（publish.sh 显式覆盖 + 发布目录同步校验共用）
 // W7-B8F：标题页三帧已接 B1 keyart；旧 H-03 keyart-v3-a 仍被序章/破境演出引用，保留校验。
 const KEYART_SOURCES = [

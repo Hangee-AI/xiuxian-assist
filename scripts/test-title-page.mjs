@@ -203,7 +203,7 @@ const main = async () => {
     try {
       await c.goto(`${BASE}/`, 300);
       await c.waitFor(`!!document.getElementById('menu-new')`, 8000);
-      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'gate-v2'`, 5000);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'title-r33'`, 5000);
       /* R-26：first-contentful-paint 条目要等首帧真正画完才由浏览器异步派发；frames 就绪时可能还没派发（读到 0ms 误判）。等条目出现再读，阈值不变。 */
       await c.waitPaint();
       const first = await c.json(`(() => {
@@ -211,6 +211,11 @@ const main = async () => {
         const t = document.querySelector('.intro-title');
         const rect = t?.getBoundingClientRect();
         const cs = t ? getComputedStyle(t) : null;
+        const art = document.querySelector('#title-r33-art');
+        const stage = document.querySelector('.title-r33-stage');
+        const mists = [...document.querySelectorAll('#title-bg .title-r33-mist')];
+        const glow = document.querySelector('#title-bg .title-r33-glow');
+        const bgHtml = document.getElementById('title-bg')?.innerHTML || '';
         return {
           fcp: Math.round(fcp?.startTime || 0),
           titleVisible: !!t && !!rect && rect.width > 0 && rect.height > 0 && cs.visibility !== 'hidden' && Number(cs.opacity || 1) > 0,
@@ -219,45 +224,54 @@ const main = async () => {
           secondary: [...document.querySelectorAll('.title-secondary button')].map(x => x.textContent.trim()),
           frames: window.__titleA3.frames,
           active: window.__titleA3.active,
-          bgSrc: document.querySelector('#title-bg .title-v2-art')?.getAttribute('src') || '',
-          motionSrc: document.querySelector('#title-bg .title-bg-motion')?.getAttribute('src') || '',
-          bgState: (() => { const i = document.querySelector('#title-bg .title-v2-art'); return i ? {complete:i.complete,nw:i.naturalWidth,ready:i.classList.contains('ready')} : null; })(),
-          motionState: (() => { const i = document.querySelector('#title-bg .title-bg-motion'); return i ? {complete:i.complete,nw:i.naturalWidth} : null; })(),
+          bgSrc: art?.currentSrc || art?.getAttribute('src') || '',
+          bgState: art ? {complete:art.complete,nw:art.naturalWidth,ready:art.classList.contains('ready')} : null,
+          pictures: document.querySelectorAll('#title-bg picture.title-r33-pic').length,
+          tbFrames: document.querySelectorAll('.tb-frame').length,
+          mistCount: mists.length,
+          mistsLoaded: mists.every(e => (getComputedStyle(e).backgroundImage || '').includes('title-r33-mist')),
+          mistAnims: mists.map(e => getComputedStyle(e).animationName),
+          mistDurs: mists.map(e => getComputedStyle(e).animationDuration),
+          stageAnim: stage ? getComputedStyle(stage).animationName : '',
+          stageDur: stage ? getComputedStyle(stage).animationDuration : '',
+          glowAnim: glow ? getComputedStyle(glow).animationName : '',
+          hasLqip: (stage ? getComputedStyle(stage).backgroundImage : '').includes('data:image/webp;base64,'),
+          oldInBg: /gate-v2|gate-lite|keyart-v3-a|keyart-title/.test(bgHtml),
+          oldInPage: /gate-v2|gate-lite|keyart-v3-a|keyart-title/.test(document.documentElement.innerHTML),
           titleFont: cs?.fontFamily || '',
           signature: document.querySelector('.title-signature')?.textContent.trim() || '',
-          tbFrames: document.querySelectorAll('.tb-frame').length,
           wordmark: t?.dataset.wordmark || '',
           scrollW: document.documentElement.scrollWidth,
           innerW: innerWidth,
           hasSavesMenu: !!document.getElementById('menu-saves'),
           titleAnim: getComputedStyle(t).animationName,
-          motionAnim: getComputedStyle(document.querySelector('#title-bg .title-bg-motion')).animationName,
-        motionDisplay: getComputedStyle(document.querySelector('#title-bg .title-bg-motion')).display,
           subtitleAnim: getComputedStyle(document.querySelector('.intro-sub')).animationName,
-          bgReady: !!document.querySelector('#title-bg .title-v2-art')?.complete && document.querySelector('#title-bg .title-v2-art')?.naturalWidth > 0 && !!document.querySelector('#title-bg .title-bg-motion')?.complete && document.querySelector('#title-bg .title-bg-motion')?.naturalWidth > 0,
         };
       })()`);
       summary.desktop = first;
       check('1440 首屏可见 ≤1.5s', first.fcp > 0 && first.fcp <= 1500, `FCP ${first.fcp}ms`);
       check('1440 标题「灵墟」可见', first.titleVisible && first.titleText === '灵墟');
-      check('1440 单帧旧版山门挂载（gate-v2）', JSON.stringify(first.frames) === JSON.stringify(['gate-v2']) && /gate-v2\.jpg/.test(first.bgSrc) && first.tbFrames === 0, `${first.frames.join(',')} · ${first.bgSrc} · tb=${first.tbFrames}`);
-      check('1440 山门主视觉 + gate-lite 动态层均加载', first.bgReady === true && /gate-lite/.test(first.motionSrc) && first.bgState?.ready === true, `${JSON.stringify(first.bgState)} / ${first.motionSrc}`);
+      check('1440 新视角主视觉挂载（title-r33 横版）', JSON.stringify(first.frames) === JSON.stringify(['title-r33']) && /title-r33-landscape\.webp/.test(first.bgSrc) && first.pictures === 1 && first.tbFrames === 0, `${first.frames.join(',')} · ${first.bgSrc}`);
+      check('1440 新主视觉加载完成（LQIP 首帧 + 静图 ready）', first.bgState?.complete === true && first.bgState?.nw > 1000 && first.bgState?.ready === true && first.hasLqip === true, `${JSON.stringify(first.bgState)} / lqip=${first.hasLqip}`);
+      check('1440 2.5D 动效：镜头缓推 15s + 3 层雾带漂移 + 暖灯呼吸',
+        first.stageAnim === 'r33Push' && /^15s$/.test(first.stageDur) && first.mistCount === 3 && first.mistsLoaded === true
+        && JSON.stringify(first.mistAnims) === JSON.stringify(['r33DriftL', 'r33DriftR', 'r33DriftL'])
+        && first.glowAnim === 'r33Glow',
+        `push=${first.stageAnim}/${first.stageDur} mist=${first.mistAnims.join(',')}/${first.mistDurs.join(',')} glow=${first.glowAnim}`);
+      check('1440 首页无旧图引用（gate-v2 / gate-lite / keyart-v3-a / keyart-title）', first.oldInBg === false && first.oldInPage === false);
       check('1440 标题用马善政字标，旁注「马善政 题」', /Lingxu Title A|Ma Shan Zheng/i.test(first.titleFont) && first.signature === '马善政 题' && first.wordmark === 'MaShanZheng', `${first.titleFont} / ${first.signature}`);
       check('1440 菜单=继续命途/新开一世 + 八项副菜单（含云游/后山/命簿/存档/设置/说明/制作名单/分享卡）',
         JSON.stringify(first.menu) === JSON.stringify(['继续命途', '新开一世'])
         && JSON.stringify(first.secondary) === JSON.stringify(['存档', '设置', '说明', '制作名单', '分享卡', '命簿', '云游 · 御剑', '后山秘境']),
         `${first.menu.join('/')} | ${first.secondary.join('/')}`);
       check('1440 无横向滚动', first.scrollW === first.innerW, `${first.scrollW}/${first.innerW}`);
-      check('1440 标题/副标呼吸 + gate-lite 雾层动画', /titleBreath/.test(first.titleAnim) && /titleSubBreath/.test(first.subtitleAnim) && /titleBreeze/.test(first.motionAnim),
-        `${first.titleAnim}/${first.subtitleAnim}/${first.motionAnim}`);
+      check('1440 标题/副标入场动画仍在', /titleBreath/.test(first.titleAnim) && /titleSubBreath/.test(first.subtitleAnim), `${first.titleAnim}/${first.subtitleAnim}`);
 
-      /* 旧版首页固定 gate-v2：等一秒仍不换图、不轮换 */
+      /* R-33 首页固定单张新主视觉：等一秒仍不换图、不轮换 */
       const before = await c.eval(`window.__titleA3.active`);
       await sleep(1200);
       const after = await c.eval(`window.__titleA3.active`);
-      check('首页固定旧版山门，不再多帧轮换', before === 'gate-v2' && after === 'gate-v2' && await c.eval(`window.__titleA3.cyclable === false`), `${before} → ${after}`);
-      const noKeyart = await c.eval(`!document.querySelector('#title-bg .title-v3-art') && !/keyart-v3-a|keyart-title/.test(document.querySelector('#title-bg')?.innerHTML || '')`);
-      check('首页背景不再引用 keyart-v3-a / art/w7/keyart-title-*', noKeyart === true);
+      check('首页固定 R-33 新主视觉，不轮换', before === 'title-r33' && after === 'title-r33' && await c.eval(`window.__titleA3.cyclable === false`), `${before} → ${after}`);
 
       /* hover 音效：先手势解锁音频，再悬停菜单按钮 */
       await c.clickAt(16, 16);
@@ -302,17 +316,22 @@ const main = async () => {
     const c = await Cdp.launch({ width: 390, height: 844, mobile: true });
     try {
       await c.goto(`${BASE}/`, 300);
-      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'gate-v2'`, 5000);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'title-r33'`, 5000);
       await c.eval(`document.getElementById('menu-more')?.click()`);
       await sleep(220);
       await c.waitPaint();
       const m = await c.json(`(() => {
         const fcp = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint');
         const btns = [...document.querySelectorAll('.title-secondary button')].map(b => { const r=b.getBoundingClientRect(); return {id:b.id, w:Math.round(r.width), h:Math.round(r.height)}; });
+        const art = document.querySelector('#title-r33-art');
+        const mists = [...document.querySelectorAll('#title-bg .title-r33-mist')];
         return {
           fcp: Math.round(fcp?.startTime || 0),
           frames: window.__titleA3.frames,
-          bgSrc: document.querySelector('#title-bg .title-v2-art')?.getAttribute('src') || '',
+          bgSrc: art?.currentSrc || art?.getAttribute('src') || '',
+          artReady: !!art?.classList.contains('ready'),
+          mistsV: mists.every(e => /-v\.webp/.test(getComputedStyle(e).backgroundImage)),
+          mistAnims: mists.map(e => getComputedStyle(e).animationName),
           scrollW: document.documentElement.scrollWidth,
           innerW: innerWidth,
           minBtnH: Math.min(...btns.map(b => b.h)),
@@ -324,7 +343,8 @@ const main = async () => {
       })()`);
       summary.mobile = m;
       check('390 首屏可见 ≤1.5s', m.fcp > 0 && m.fcp <= 1500, `FCP ${m.fcp}ms`);
-      check('390 旧版山门挂载（gate-v2）', JSON.stringify(m.frames) === JSON.stringify(['gate-v2']) && /gate-v2\.jpg/.test(m.bgSrc), `${m.frames.join(',')} · ${m.bgSrc}`);
+      check('390 新视角竖版主视觉挂载（title-r33-portrait）', JSON.stringify(m.frames) === JSON.stringify(['title-r33']) && /title-r33-portrait\.webp/.test(m.bgSrc) && m.artReady === true, `${m.frames.join(',')} · ${m.bgSrc}`);
+      check('390 三层雾带用竖版贴图且仍在漂移', m.mistsV === true && JSON.stringify(m.mistAnims) === JSON.stringify(['r33DriftL', 'r33DriftR', 'r33DriftL']), `${m.mistsV} / ${m.mistAnims.join(',')}`);
       check('390 无横向滚动', m.scrollW === m.innerW, `${m.scrollW}/${m.innerW}`);
       check('390 触控目标 ≥44px（副菜单 / 主按钮）', m.minBtnH >= 44 && Math.min(...m.menu) >= 44, `sec>${m.minBtnH} main>${Math.min(...m.menu)}`);
       check('390 主按钮字色/底（H2 定稿 A：暖白字 + 暗金渐层底）',
@@ -339,17 +359,27 @@ const main = async () => {
     const c = await Cdp.launch({ width: 1440, height: 900, reducedMotion: true });
     try {
       await c.goto(`${BASE}/`, 300);
-      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'gate-v2'`, 5000);
-      const r = await c.json(`({
-        active: window.__titleA3.active,
-        cyclable: window.__titleA3.cyclable,
-        titleAnim: getComputedStyle(document.querySelector('.intro-title')).animationName,
-        motionAnim: getComputedStyle(document.querySelector('#title-bg .title-bg-motion')).animationName,
-        motionDisplay: getComputedStyle(document.querySelector('#title-bg .title-bg-motion')).display,
-      })`);
+      await c.waitFor(`window.__titleA3 && window.__titleA3.bgId === 'title-r33'`, 5000);
+      const r = await c.json(`(() => {
+        const stage = document.querySelector('.title-r33-stage');
+        const mists = [...document.querySelectorAll('#title-bg .title-r33-mist')];
+        const glow = document.querySelector('#title-bg .title-r33-glow');
+        return {
+          active: window.__titleA3.active,
+          cyclable: window.__titleA3.cyclable,
+          titleAnim: getComputedStyle(document.querySelector('.intro-title')).animationName,
+          stageAnim: getComputedStyle(stage).animationName,
+          stageTransform: getComputedStyle(stage).transform,
+          mistAnims: mists.map(e => getComputedStyle(e).animationName),
+          glowAnim: getComputedStyle(glow).animationName,
+        };
+      })()`);
       await sleep(600);
       const activeLater = await c.eval(`window.__titleA3.active`);
-      check('prefers-reduced-motion：不轮换 / 雾层停动 / 无呼吸', r.active === 'gate-v2' && activeLater === 'gate-v2' && r.cyclable === false && r.motionDisplay === 'none' && r.titleAnim === 'none',
+      check('prefers-reduced-motion：镜头/雾带/暖光/标题全部停动，保持静图 scale 1.03',
+        r.active === 'title-r33' && activeLater === 'title-r33' && r.cyclable === false && r.titleAnim === 'none'
+        && r.stageAnim === 'none' && r.glowAnim === 'none' && r.mistAnims.every(a => a === 'none')
+        && String(r.stageTransform || '').startsWith('matrix(1.03, 0, 0, 1.03'),
         JSON.stringify({ ...r, activeLater }));
     } finally { await c.close(); }
   }

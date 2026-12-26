@@ -7,7 +7,7 @@
  *   dist/assets/     （运行期资产：GLB / 全景 / 标题图 / 序章视频）
  *   dist/scenes.html + dist/scenes.js （2D 命簿子页，灵墟.html 的后山入口会开它）
  *
- * 资源清单校验：gate-v2.jpg、scenes.html 依赖的 css/js、序章视频、manifest.js
+ * 资源清单校验：R-33 首页新视角主视觉（title-r33-*）、scenes.html 依赖的 css/js、序章视频、manifest.js
  * 里列出的每个 GLB、主场景 hero.glb、全景图，缺任何一个都报红并以非 0 退出，
  * 不再像以前那样 try/catch 静默跳过。
  *
@@ -217,7 +217,8 @@ function need(rel, { min = 1, kind = '', label = '' } = {}) {
 }
 
 // 3.2 标题页背景
-need('assets/scenes/gate-v2.jpg', { min: 10 * 1024, kind: 'jpg', label: '标题背景 assets/scenes/gate-v2.jpg' });
+need('assets/scenes/title-r33-landscape.webp', { min: 50 * 1024, kind: 'webp', label: 'R-33 标题横版主视觉 assets/scenes/title-r33-landscape.webp' });
+need('assets/scenes/title-r33-portrait.webp', { min: 30 * 1024, kind: 'webp', label: 'R-33 标题竖版主视觉 assets/scenes/title-r33-portrait.webp' });
 
 // 3.3 序章视频
 need('assets/video/intro-a.mp4', { min: 100 * 1024, kind: 'mp4', label: '序章视频 intro-a.mp4' });

@@ -86,6 +86,17 @@ const R28 = {
   note: 'R-28 旧→新：R-19-01 755/385,679/68/72 → R-27 801/402,327/69/73 → R-28 829/413,994/72/76（H-03 +25 事件、H-04 +3 账本链 9 卡 +10 心事；R-27→R-28 新增 11,667 字）',
 };
 
+/* R-34（2026-12-26）内容减法基线：删 89 张 A 类短填充（EVENT_AUDIT_R34.md）+ H-02 19 张折页文案压缩。
+   历史基线 R1901 / R27 / R28 / R1806 原样保留不改；对外披露「R-19-01 → R-27 → R-28 → R-34」旧→新。 */
+const R34 = {
+  events: 740,
+  minds: 275,
+  ledgerOpeners: 72,
+  echoChains: 76,
+  dataCjkChars: 380378,
+  note: 'R-34 旧→新：事件 829→740（A 删 89：a2e3 29 / a2e9 18 / a2e6 24 / a2e2 18；稀有层 E-14/15/16 50 张、链/骨架/结局/H 轨 0 删）· 心事 275 / 开篇 72 / 回响链 76 不变 · data 中文 413,994→380,378（删卡 + H-02 19 张折页文案压缩）',
+};
+
 const R1806 = {
   events: 755,
   minds: 265,
@@ -637,19 +648,19 @@ function addGate(id, group, label, value, target, op, hard, scope, note = '') {
 }
 
 /* 6.1 R-19-01 内容量（±0） */
-addGate('content.events', 'content', '事件卡数', content.events, R28.events, '==', true, 'R-28', 'R-28 旧→新：R-19-01 755 → R-27 801 → R-28 829（H-03 +25 事件、H-04 +3 账本开头）；旧 687 作废');
-addGate('content.minds', 'content', '心事数', content.minds, R28.minds, '==', true, 'R-28', 'R-28 旧→新：R-19-01 265 → R-28 275（H-04 +10 中后期/结局前心事）');
+addGate('content.events', 'content', '事件卡数', content.events, R34.events, '==', true, 'R-34', 'R-34 旧→新：R-19-01 755 → R-27 801 → R-28 829 → R-34 740（EVENT_AUDIT_R34.md：A 删 89，稀有层/链/骨架/结局/H 轨 0 删）；旧 687 作废');
+addGate('content.minds', 'content', '心事数', content.minds, R34.minds, '==', true, 'R-34', 'R-34 沿用 R-28：R-19-01 265 → R-28 275 → R-34 275（R-34 未删心事）');
 addGate('content.people', 'content', '人物数', content.people, R1806.people, '==', true, 'R-19-01');
 addGate('content.people_order', 'content', '人物栏（PEOPLE_ORDER）', content.people_order, R1806.peopleOrder, '==', true, 'R-19-01');
 addGate('content.npcs', 'content', 'NPCS', content.npcs, R1806.npcs, '==', true, 'R-19-01');
-addGate('content.ledger_openers', 'content', '账本开头（开篇）', content.ledger_openers, R28.ledgerOpeners, '==', true, 'R-28', 'R-28 旧→新：R-19-01 68 → R-27 69 → R-28 72（H-04 青梧/沈三/白棠各 +1 续章）；旧 42 作废');
-addGate('content.echo_chains', 'content', '回响链', content.echo_chains, R28.echoChains, '==', true, 'R-28', 'R-28 旧→新：R-19-01 72 → R-27 73 → R-28 76（H-04 +3 人物续章链）；旧 46 作废');
+addGate('content.ledger_openers', 'content', '账本开头（开篇）', content.ledger_openers, R34.ledgerOpeners, '==', true, 'R-34', 'R-34 沿用 R-28：R-19-01 68 → R-27 69 → R-28 72 → R-34 72（未删开篇）；旧 42 作废');
+addGate('content.echo_chains', 'content', '回响链', content.echo_chains, R34.echoChains, '==', true, 'R-34', 'R-34 沿用 R-28：R-19-01 72 → R-27 73 → R-28 76 → R-34 76（未删回响链）；旧 46 作废');
 addGate('content.story_chapters', 'content', '主线章数', content.story_chapters, R1806.storyChapters, '==', true, 'R-19-01');
 addGate('content.story_nodes', 'content', '主线节点（STORY）', content.story_nodes, R1806.storyNodes, '==', true, 'R-19-01');
 addGate('content.codex_categories', 'content', '图鉴类别数', content.codex_categories, R1806.codexCategories, '==', true, 'R-19-01');
 addGate('content.codex_total', 'content', '图鉴旧册总数', content.codex_total, R1806.codexTotal, '==', true, 'R-19-01');
 addGate('content.codex_dedup', 'content', '图鉴旧册去重', content.codex_dedup, R1806.codexDedup, '==', true, 'R-19-01');
-addGate('content.data_cjk_chars', 'content', 'data_*.js 中文字符数', content.data_cjk_chars, R28.dataCjkChars, '==', true, 'R-28', `R-28 旧→新：R-19-01 中文 ${R1901.wordCount} → R-27 ${R27.dataCjkChars} → R-28 ${R28.dataCjkChars}（对外「约 41.4 万字」；R-27→R-28 新卡 +11,667 字；旧 322,508 作废）`);
+addGate('content.data_cjk_chars', 'content', 'data_*.js 中文字符数', content.data_cjk_chars, R34.dataCjkChars, '==', true, 'R-34', `R-34 旧→新：R-19-01 中文 ${R1901.wordCount} → R-27 ${R27.dataCjkChars} → R-28 ${R28.dataCjkChars} → R-34 ${R34.dataCjkChars}（删 89 卡 + H-02 19 张折页压缩；旧 322,508 作废）`);
 
 /* 6.2 节奏（卡面硬门槛 + R-19-01 参照） */
 addGate('pace.median_cards', 'pace', '40 世中位卡数', pace40.median_cards, PACE_LIMITS.medianCardsMin, '>=', true, 'R-19-01');
@@ -707,7 +718,7 @@ const report = {
   schema: 'lingxu.metrics-content/1',
   generated_at: new Date().toISOString(),
   baseline: { ...gitInfo(), package_version: pkg.version },
-  targets: { source: 'R-28', note: 'R-19-01（2026-12-19 FINAL）与 R-27 保留为历史基线不改；R-28 起内容量硬门槛按新基线，同时披露旧→新数字。' + R27.note + '；' + R28.note, r28: R28, r27: R27, r1806: R1806, r1901: R1901 },
+  targets: { source: 'R-34', note: 'R-19-01（2026-12-19 FINAL）、R-27、R-28 保留为历史基线不改；R-34 起内容量硬门槛按新基线，同时披露旧→新数字。' + R27.note + '；' + R28.note + '；' + R34.note, r34: R34, r28: R28, r27: R27, r1806: R1806, r1901: R1901 },
   content,
   pace: { forty_lives: pace40, three_hundred_lives: pace300 },
   reachability: reach,
@@ -770,24 +781,24 @@ function renderMd(rep) {
   L.push('');
   L.push('## 1. 内容量（R-28 口径，硬门槛 ±0；R-19-01 → R-27 → R-28 对照）');
   L.push('');
-  L.push(`> ${R27.note}；${R28.note}`);
+  L.push(`> ${R27.note}；${R28.note}；${R34.note}`);
   L.push('');
   L.push('| 指标 | 实测 | 目标 | 差 | 状态 |');
   L.push('|---|---:|---:|---:|---|');
   const contentRows = [
-    ['事件卡数（R-19-01 755 → R-27 801 → R-28 829）', rep.content.events, R28.events],
-    ['心事数（R-19-01 265 → R-28 275）', rep.content.minds, R28.minds],
+    ['事件卡数（R-19-01 755 → R-27 801 → R-28 829 → R-34 740）', rep.content.events, R34.events],
+    ['心事数（R-19-01 265 → R-28 275 → R-34 275）', rep.content.minds, R34.minds],
     ['人物数', rep.content.people, R1806.people],
     ['人物栏（PEOPLE_ORDER）', rep.content.people_order, R1806.peopleOrder],
     ['NPCS', rep.content.npcs, R1806.npcs],
-    ['账本开头（开篇，68 → 69 → 72）', rep.content.ledger_openers, R28.ledgerOpeners],
-    ['回响链（72 → 73 → 76）', rep.content.echo_chains, R28.echoChains],
+    ['账本开头（开篇，68 → 69 → 72 → 72）', rep.content.ledger_openers, R34.ledgerOpeners],
+    ['回响链（72 → 73 → 76 → 76）', rep.content.echo_chains, R34.echoChains],
     ['主线章数', rep.content.story_chapters, R1806.storyChapters],
     ['主线节点（STORY）', rep.content.story_nodes, R1806.storyNodes],
     ['图鉴类别数', rep.content.codex_categories, R1806.codexCategories],
     ['图鉴旧册总数', rep.content.codex_total, R1806.codexTotal],
     ['图鉴旧册去重', rep.content.codex_dedup, R1806.codexDedup],
-    ['data_*.js 中文字符数（385,679 → 402,327 → 413,994）', rep.content.data_cjk_chars, R28.dataCjkChars],
+    ['data_*.js 中文字符数（385,679 → 402,327 → 413,994 → 380,378）', rep.content.data_cjk_chars, R34.dataCjkChars],
   ];
   for (const [label, val, tgt] of contentRows) {
     L.push(`| ${label} | ${val} | ${tgt} | ${val - tgt >= 0 ? '+' : ''}${val - tgt} | ${val === tgt ? 'PASS' : 'FAIL'} |`);
@@ -868,7 +879,7 @@ fs.writeFileSync(mdPath, md);
 console.log('== 灵墟 1.0 内容指标门禁（W6-03 / R-19-01 FINAL）==');
 console.log(`基线：${report.baseline.branch} @ ${report.baseline.commit} · package ${report.baseline.package_version}`);
 console.log(`内容量：事件 ${content.events} · 心事 ${content.minds} · 人物 ${content.people}（栏 ${content.people_order}/NPCS ${content.npcs}）· 开篇 ${content.ledger_openers} · 回响链 ${content.echo_chains} · 主线 ${content.story_chapters} 章 ${content.story_nodes} 节点 · 图鉴 ${content.codex_categories} 类 ${content.codex_total}/去重 ${content.codex_dedup} · data 中文 ${content.data_cjk_chars}`);
-console.log(`口径旧→新：R-19-01 事件 755 / 中文 385,679 / 开篇 68 / 回响链 72 → R-27 事件 ${R27.events} / 中文 ${R27.dataCjkChars} / 开篇 ${R27.ledgerOpeners} / 回响链 ${R27.echoChains} → R-28 事件 ${R28.events} / 中文 ${R28.dataCjkChars} / 开篇 ${R28.ledgerOpeners} / 回响链 ${R28.echoChains}`);
+console.log(`口径旧→新：R-19-01 事件 755 / 中文 385,679 / 开篇 68 / 回响链 72 → R-27 事件 ${R27.events} / 中文 ${R27.dataCjkChars} / 开篇 ${R27.ledgerOpeners} / 回响链 ${R27.echoChains} → R-28 事件 ${R28.events} / 中文 ${R28.dataCjkChars} / 开篇 ${R28.ledgerOpeners} / 回响链 ${R28.echoChains} → R-34 事件 ${R34.events} / 中文 ${R34.dataCjkChars} / 开篇 ${R34.ledgerOpeners} / 回响链 ${R34.echoChains}`);
 console.log(`节奏 40 世：中位 ${pace40.median_cards} 卡 · 纯读 ${pace40.pure_minutes} 分 · 含决策 ${pace40.incl_decision_minutes} 分（实读 ${pace40.visible_pure_minutes}/${pace40.visible_incl_decision_minutes}）· 重复 ${pace40.repeat_rate_pct}% · 空档年 ${pace40.blank_years}`);
 console.log(`可达性 300 世：事件 ${reach.events_covered}/${reach.events_total}（${reach.events_coverage_pct}%，目标 100%${reach.events_coverage_pct === 100 ? '' : ' 未达/披露'}）· 开篇 ${reach.openers_covered}/${reach.openers_total}（${reach.openers_coverage_pct}%）· 心事叫住 ${reach.minds_called}/${reach.minds_total}（未叫住 ${reach.minds_not_called}，披露）`);
 console.log(`出现率 R-18-01：常规层 ${regularSummary.pass_60_40}/${regularSummary.cards}（${regularSummary.pass_rate_pct}%，披露）· 稀有层 40 世覆盖 ${rareSummary.coverage_40_pct}% / 300 世覆盖 ${rareSummary.coverage_300_pct}% / 300 世均值 ${rareSummary.mean_300_pct}%`);

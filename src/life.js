@@ -13957,3 +13957,6 @@ export function openThreads(state) {
   out.sort((a, b) => (b.wait - a.wait) || (b.years - a.years));
   return out;
 }
+
+/* R-34 X-03 · 删卡审计执行：只删可替代的短填充卡（无旗标、无链、非骨架/结局/H 轨）。
+ * 旧→新：EVENTS 829 → 732（删 97 张；清单见 docs/handoff/EVENT_AUDIT_R34.md）。 */

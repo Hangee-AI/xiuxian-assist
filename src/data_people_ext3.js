@@ -2,10 +2,10 @@
  *
  * 导出：PEOPLE_EXT3 = { <id>: { ...人物档案... } }；PEOPLE_ORDER_EXT3 = ['<id>', ...]（顺序 = 人物栏/图鉴 CAST 顺序）。
  * 本卡 id 与立绘已由 lead 指定（勿改 id / art / 姓名口径；角色设定见 docs/lore/ 与 TASKS_WAVE4.md）：
- *   elder_su       戒律堂首座·苏持（冷面执尺，管规矩也管人情）  art: 'a_02.png'
- *   herb_keeper    灵植师·姜蘅（药圃里手托灵草的女修）  art: 'a_10.png'
- *   sweeper        扫阶童·阿拾（拿竹帚的小童，什么都听得见）  art: 'b_08.png'
- *   smith          铁匠·石大壮（光膀子抡锤的壮汉，剑冢修剑靠他）  art: 'b_09.png'
+ *   elder_su       戒律堂首座·苏持（冷面执尺，管规矩也管人情）  art: 'r34/elder_su.png'
+ *   herb_keeper    灵植师·姜蘅（药圃里手托灵草的女修）  art: 'r34/herb_keeper.png'
+ *   sweeper        扫阶童·阿拾（拿竹帚的小童，什么都听得见）  art: 'r34/sweeper.png'
+ *   smith          铁匠·石大壮（光膀子抡锤的壮汉，剑冢修剑靠他）  art: 'r34/smith.png'
  * 档案字段（缺一不可）：name,title,role,scene,art,intro,meet,bio,traits,like,hate,lines,gift,invite,join,combat,dsl（可选）
  *   bio = [{at:0,text},{at:15,text},{at:35,text},{at:60,text},{at:85,text}]（5 段）；lines = {0..4} 五档；
  *   gift = {like,ok,hate}；invite = {need,accept,refuse}；join 一句；combat = {role,power,atk,win,cover}；scene 用 gate/map/plaza/library/alchemy/sword/realm/forest/tribulation。
@@ -15,7 +15,7 @@
 export const PEOPLE_EXT3 = {
   elder_su: {
     name: '苏持', title: '戒律堂 · 首座', role: '戒律堂首座',
-    scene: 'plaza', art: 'a_02.png',
+    scene: 'plaza', art: 'r34/elder_su.png',
     intro: '案上压着半尺厚的供词。罚单一笔一划，罚完会去看被罚的人有没有饭吃。',
     meet: '你头回进戒律堂，是为一桩各说各话的争执。她没有立刻问罪，先把两张供词并排摊开，推到你面前：「把你刚才咽回去的那句，补上。」',
     bio: [
@@ -46,7 +46,7 @@ export const PEOPLE_EXT3 = {
 
   herb_keeper: {
     name: '姜蘅', title: '药圃 · 灵植师', role: '灵植师',
-    scene: 'alchemy', art: 'a_10.png',
+    scene: 'alchemy', art: 'r34/herb_keeper.png',
     intro: '守着药圃九畦地，看叶子卷不卷，就知道谁浇多了水。指甲缝里总有泥。',
     meet: '你头回进药圃领料，她先看你的鞋，再看你手里的牌子：「东边那畦别踩。鞋底有泥，就站沟边等。」',
     bio: [
@@ -77,7 +77,7 @@ export const PEOPLE_EXT3 = {
 
   sweeper: {
     name: '阿拾', title: '山门 · 扫阶童', role: '扫阶童',
-    scene: 'gate', art: 'b_08.png',
+    scene: 'gate', art: 'r34/sweeper.png',
     intro: '山门石阶归她扫。竹帚比她高，人站在阶上，谁也不多看一眼——所以阶上说过的话，她都听得见。',
     meet: '你头回上山，她在阶上扫落叶，没抬头，只说「脚抬一下」。你抬了，她把帚从你鞋边贴过去，扫得干干净净，又往前扫了一级。',
     bio: [
@@ -108,7 +108,7 @@ export const PEOPLE_EXT3 = {
 
   smith: {
     name: '石大壮', title: '剑冢 · 铁棚', role: '铁匠',
-    scene: 'sword', art: 'b_09.png',
+    scene: 'sword', art: 'r34/smith.png',
     intro: '剑冢风口下搭了个铁棚，砧子是四个人抬上来的。他看火色就知道一柄剑还救不救得回来。',
     meet: '你头回把剑递过去，他没接，下巴朝砧上一抬：「放那儿。剑离了手，人才说得清话。」他翻过刃口看了一眼，只说两个字：「卷了。」',
     bio: [

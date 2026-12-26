@@ -407,6 +407,7 @@ function portraitUrl(art, size = 1024, hint = '') {
   // R-31 A-10：恢复旧立绘库兜底——85 张旧图全在 public/assets/npc/，不删不撤。
   const a = String(art).trim();
   if (!a) return '';
+  if (/^w7\/[A-Za-z0-9._-]+\.png$/i.test(a)) return './assets/npc/' + a.replace(/\.png$/i, '.webp');
   return /^(\.\/|\/|https?:)/.test(a) ? a : './assets/npc/' + a;
 }
 function portraitSrcset(art, hint = '') {
@@ -2051,19 +2052,21 @@ function showYearChoice(done) {
   const left = life.yearsLeft(state);
   const flow = life.yearFlowOf(state);
   const titles = Object.fromEntries(opts.map((o) => [o.id, o.t]));
+  const strips = opts.map((o, i) => `<button class="lx-opt${o.live ? ' gold' : ''}" data-y="${o.id}" aria-keyshortcuts="${i + 1}">
+      <i class="ev-num" aria-hidden="true">${i + 1}</i>
+      <span class="lx-opt-t"><b>${o.t}</b>${o.note ? ` <em class="vn-opt-note">${o.note}</em>` : ''}</span>
+      <i class="ev-chip">${o.s}</i>
+    </button>`).join('');
   panelRoot.dataset.pid = 'year';
-  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel">
-    <div class="ev-kicker">第 ${l.year} 年 · 沙漏翻过了一格${flow > 1 ? ` · 此境一晃 ${flow} 年` : ''}</div>
-    <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-    <div class="ev-title" style="margin-top:10px">这一年做什么</div>
-    <div class="yc-sub">三张牌，选一张。${flow > 1 ? `修为至此，静坐与奇遇的一格便是 ${flow} 年；` : ''}主动去做事也折寿元，这里只是沙漏替你翻过去的那${flow > 1 ? '几' : '一'}年。</div>
-    <div class="ev-opts yc-opts">${opts
-      .map((o, i) => `<button class="yc-card${o.live ? ' live' : ''}" data-y="${o.id}">
-        <span class="yc-no">${'一二三'[i] || i + 1}</span>
-        <span class="yc-main"><b>${o.t}</b>${o.note ? `<em>${o.note}</em>` : ''}</span>
-        <i class="ev-chip">${o.s}</i>
-      </button>`)
-      .join('')}</div>
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn year-vn">
+    ${vnShell({ title: '这一年做什么', scene: 'map' }, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">第 ${l.year} 年 · 沙漏翻过了一格${flow > 1 ? ` · 此境一晃 ${flow} 年` : ''}</div>
+        <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
+        <div class="ev-title lx-card-title">这一年做什么</div>`,
+      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">三张牌，选一张。${flow > 1 ? `修为至此，静坐与奇遇的一格便是 ${flow} 年；` : ''}主动去做事也折寿元，这里只是沙漏替你翻过去的那${flow > 1 ? '几' : '一'}年。</p></div></div>`,
+      dialogFoot: '',
+      opts: `<div class="ev-vn-optlist">${strips}</div>`,
+    })}
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -2072,11 +2075,8 @@ function showYearChoice(done) {
     b.addEventListener('click', () => {
       const mark = outcomeMark();
       const flow = life.yearFlowOf(state);
-      // 年份已在沙漏那一格按此境光阴倍数流逝（loop 的 life.spend）；这里结算「这一年做了什么」，
-      // 把 flow 交给年度牌：静坐 / 抄经 / 跑腿 / 访人这类修行按这几年一并结，效率不缩水；
-      // 只有采药这种「出门撞运」的奇遇只结算一回——境界越高，一晃几年却只撞上一回，越往后越亏。
       const r = life.pickYear(state, b.dataset.y, flow);
-      if (r.heal) vitals.heal(state, 999); // 「睡一年」说的气血回满，得真回满
+      if (r.heal) vitals.heal(state, 999);
       outcomeSfx(mark);
       save();
       syncHud();
@@ -2087,8 +2087,6 @@ function showYearChoice(done) {
       }
       if (done) done();
       scheduleWayDue();
-      // W7-A6：年牌收起后再点名一次——原先 dslNudge() 紧跟在 showYearChoice() 后，
-      // 年牌还开着，大比到期会被面板判成「手上正开着别的东西」而吞掉；这里补一次。
       dslNudge();
     });
   });
@@ -2122,6 +2120,11 @@ function d4MiniRowsHtml(card) {
   </span>`;
 }
 
+function d4MiniText(card) {
+  if (!card) return '';
+  return `收益 ${attrEsc((card.gain || []).join(' · '))}；风险 ${attrEsc((card.risk || []).join(' · '))}；耗时 ${attrEsc(card.timeLabel || '')}`;
+}
+
 function d4CardHtml(card, i) {
   const rec = card.recommended
     ? `<i class="d4-rec-chip" title="${attrEsc(card.recommendHint || '按眼下境界与处境推荐')}">推荐</i>`
@@ -2149,17 +2152,21 @@ function openAnnualCards(opts = {}) {
   if (!hand.cards.length) return toast('这一年没有可选的行动卡。');
   const env = annualCardEnv();
   const degradeCls = env.degraded ? ' d4-degraded' : '';
-  const l = life.ensure(state);
-  const left = hand.left;
+  const strips = hand.cards.map((card, i) => `<button class="lx-opt${card.recommended ? ' gold' : ''}" data-d4-card="${i}" aria-keyshortcuts="${i + 1}">
+      <i class="ev-num" aria-hidden="true">${i + 1}</i>
+      <span class="lx-opt-t"><b>${attrEsc(card.name)} · ${attrEsc(card.optionLabel)}</b><em class="vn-opt-note">${attrEsc(card.tag)}${card.recommended ? ' · 推荐' : ''} · 耗时${attrEsc(card.timeLabel || '')}${card.desc ? ` · ${attrEsc(card.desc)}` : ''}</em></span>
+      <i class="ev-chip">${attrEsc((card.gain || []).slice(0, 2).join(' / ') || '看详情')}</i>
+    </button>`).join('');
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
-    <div class="ev-kicker">第 ${hand.year} 年 · 年度行动 2.0 · 三张行动卡</div>
-    <div class="ev-age">${life.numCn(hand.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon('seclude', 22)}</span>今年怎么过</div>
-    <div class="yc-sub">按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。</div>
-    <div class="d4-cards" role="group" aria-label="三张年度行动卡">${hand.cards.map((c, i) => d4CardHtml(c, i)).join('')}</div>
-    <div class="d4-foot">底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。</div>
-    <div class="ev-keyhint">数字键 1–3 选卡 · ↑↓ 移动 · Esc 返回</div>
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel act-panel${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
+    ${vnShell({ title: '今年怎么过', scene: 'map' }, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">第 ${hand.year} 年 · 年度行动 2.0 · 三张行动卡</div>
+        <div class="ev-age">${life.numCn(hand.year)}岁${hand.left <= 15 ? `<b>只剩 ${hand.left} 年</b>` : ''}</div>
+        <div class="ev-title lx-card-title"><span class="act-title-ico">${w7ActionIcon('seclude', 22)}</span>今年怎么过</div>`,
+      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。</p><p class="vn-page on">底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。</p></div></div>`,
+      dialogFoot: '',
+      opts: `<div class="ev-vn-optlist">${strips}</div>`,
+    })}
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -2178,31 +2185,19 @@ function openAnnualCards(opts = {}) {
     const tag = (e.target && e.target.tagName) || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
     const actKey = keyActionOf(e);
-    if (actKey === 'cancel') {
-      e.preventDefault();
-      closePanel();
-      return;
-    }
+    if (actKey === 'cancel') { e.preventDefault(); closePanel(); return; }
     if (actKey === 'confirm' || actKey === 'interact') {
       e.preventDefault();
-      const focused = document.activeElement && document.activeElement.closest
-        ? document.activeElement.closest('[data-d4-card]')
-        : null;
+      const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-d4-card]') : null;
       (focused || btns[0]).click();
       return;
     }
     const n = digitIndexOf(e);
-    if (n >= 0 && n < btns.length) {
-      e.preventDefault();
-      btns[n].click();
-      return;
-    }
+    if (n >= 0 && n < btns.length) { e.preventDefault(); btns[n].click(); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const i = btns.indexOf(document.activeElement);
-      const next = e.key === 'ArrowDown'
-        ? (i < 0 ? 0 : (i + 1) % btns.length)
-        : (i <= 0 ? btns.length - 1 : i - 1);
+      const next = e.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % btns.length) : (i <= 0 ? btns.length - 1 : i - 1);
       btns[next].focus();
     }
   };
@@ -2222,34 +2217,30 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const env = annualCardEnv();
   const degradeCls = env.degraded ? ' d4-degraded' : '';
-  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}">
-    <b>${attrEsc(x.label)}</b><span>${attrEsc(x.text)}</span>
-  </li>`).join('');
+  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}"><b>${attrEsc(x.label)}</b> <span>${attrEsc(x.text)}</span></li>`).join('');
   const altBtn = opts.fromHand && conf.optionsCount > 1
-    ? '<button class="btn ghost" data-d4-alt>换一种做法</button>'
+    ? '<button class="lx-opt" data-d4-alt><span class="lx-opt-t">换一种做法</span></button>'
     : '';
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel d4-panel d4-confirm-panel${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
-    <div class="ev-kicker">${attrEsc(conf.kicker)}</div>
-    <div class="ev-title">${attrEsc(conf.title)}</div>
-    <div class="d4-conf-head">
-      <span class="d4-tag">${attrEsc(conf.tag)}</span>
-      <b>${attrEsc(conf.name)} · ${attrEsc(conf.optionLabel)}</b>
-    </div>
-    <div class="d4-loss-box">
-      <div class="d4-box-title">失了</div>
-      <ul class="d4-loss-list">${loseHtml}</ul>
-    </div>
-    <div class="d4-trade">
-      <div class="d4-keep-box"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
-      <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
-    </div>
-    <div class="d4-conf-acts">
-      <button class="btn ghost" data-d4-back>再想想 · ${opts.fromHand ? '返回三张卡' : '返回'}</button>
-      ${altBtn}
-      <button class="btn gold" data-d4-confirm>${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</button>
-    </div>
-    <div class="ev-keyhint">Enter 确认 · Esc 返回</div>
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel d4-confirm-panel act-panel${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
+    ${vnShell({ title: conf.title, scene: 'map' }, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">${attrEsc(conf.kicker)}</div>
+        <div class="ev-title lx-card-title">${attrEsc(conf.title)}</div>`,
+      dialogBody: `<div class="ev-body lx-card-body d4-conf-body">
+        <div class="d4-conf-head"><span class="d4-tag">${attrEsc(conf.tag)}</span> <b>${attrEsc(conf.name)} · ${attrEsc(conf.optionLabel)}</b></div>
+        <ul class="d4-loss-list">${loseHtml}</ul>
+        <div class="d4-trade">
+          <div class="d4-keep-box"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
+          <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
+        </div>
+      </div>`,
+      dialogFoot: '',
+      opts: `<div class="ev-vn-optlist">
+        <button class="lx-opt" data-d4-back><span class="lx-opt-t">再想想 · ${opts.fromHand ? '返回三张卡' : '返回'}</span></button>
+        ${altBtn}
+        <button class="lx-opt gold" data-d4-confirm><span class="lx-opt-t">${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</span></button>
+      </div>`,
+    })}
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -2257,10 +2248,7 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
   const backBtn = panelRoot.querySelector('[data-d4-back]');
   const altBtnEl = panelRoot.querySelector('[data-d4-alt]');
   const confirmBtn = panelRoot.querySelector('[data-d4-confirm]');
-  const back = () => {
-    if (opts.onBack) opts.onBack();
-    else closePanel();
-  };
+  const back = () => { if (opts.onBack) opts.onBack(); else closePanel(); };
   backBtn?.addEventListener('click', back);
   altBtnEl?.addEventListener('click', () => openAnnualAction(actionId, { keepOpen: true }));
   confirmBtn?.addEventListener('click', () => resolveAnnualOption(actionId, optionId));
@@ -2270,25 +2258,17 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
     const tag = (e.target && e.target.tagName) || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
     const actKey = keyActionOf(e);
-    if (actKey === 'cancel') {
-      e.preventDefault();
-      back();
-      return;
-    }
+    if (actKey === 'cancel') { e.preventDefault(); back(); return; }
     if (actKey === 'confirm' || actKey === 'interact') {
       e.preventDefault();
-      const focused = document.activeElement && document.activeElement.closest
-        ? document.activeElement.closest('.d4-conf-acts button')
-        : null;
+      const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.ev-vn-optlist button') : null;
       (focused || confirmBtn || btns[0])?.click();
       return;
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const i = btns.indexOf(document.activeElement);
-      const next = e.key === 'ArrowDown'
-        ? (i < 0 ? 0 : (i + 1) % btns.length)
-        : (i <= 0 ? btns.length - 1 : i - 1);
+      const next = e.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % btns.length) : (i <= 0 ? btns.length - 1 : i - 1);
       btns[next]?.focus();
     }
   };
@@ -2308,33 +2288,29 @@ function openAnnualAction(actionId, opts = {}) {
   const left = life.yearsLeft(state);
   const flow = life.yearFlowOf(state);
   const rec = life.recommendedAction(state);
-  const hint = rec && rec.id === actionId
-    ? `<div class="act-rec">推荐：${rec.hint}</div>`
-    : (!state.spirit ? '<div class="act-rec">首年可先去宗门广场测灵根，再回来做事。</div>' : '');
+  const hint = rec && rec.id === actionId ? `推荐：${rec.hint}` : (!state.spirit ? '首年可先去宗门广场测灵根，再回来做事。' : '');
+  const strips = optsList.map((o, i) => {
+    const d = describeAnnualOption(state, actionId, o.id);
+    return `<button class="lx-opt${o.entry ? ' gold' : ''}" data-aopt="${o.id}" aria-keyshortcuts="${i + 1}">
+      <i class="ev-num" aria-hidden="true">${i + 1}</i>
+      <span class="lx-opt-t"><b>${attrEsc(o.label)}</b><em class="vn-opt-note">${d ? d4MiniText(d) : attrEsc(o.preview || '')}</em></span>
+      <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
+    </button>`;
+  }).join('');
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel yc-panel act-panel">
-    <div class="ev-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
-    <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-    <div class="ev-title" style="margin-top:10px"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>
-    <div class="yc-sub">${act.desc}<br>耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}</div>
-    ${hint}
-    <div class="ev-opts yc-opts">${optsList
-      .map((o, i) => {
-        const d = describeAnnualOption(state, actionId, o.id);
-        return `<button class="yc-card d4-opt-card${o.entry ? ' live' : ''}" data-aopt="${o.id}">
-        <span class="yc-no">${'一二三'[i] || i + 1}</span>
-        <span class="yc-main"><b>${attrEsc(o.label)}</b>${d ? d4MiniRowsHtml(d) : `<em>${attrEsc(o.preview)}</em>`}</span>
-        <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
-      </button>`;
-      })
-      .join('')}</div>
-    <div style="display:flex;justify-content:center;margin-top:10px"><button class="btn ghost" data-close>返回 · 收起（Esc）</button></div>
-    <div class="ev-keyhint">数字键 1–${optsList.length} 选择 · ↑↓ 移动 · Esc 返回</div>
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel act-panel" data-d4-mode="action">
+    ${vnShell({ title: act.name, scene: 'map' }, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
+        <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
+        <div class="ev-title lx-card-title"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>`,
+      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">${act.desc}</p><p class="vn-page on">耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}${hint ? `<br>${hint}` : ''}</p></div></div>`,
+      dialogFoot: '',
+      opts: `<div class="ev-vn-optlist">${strips}<button class="lx-opt" data-close><span class="lx-opt-t">返回 · 收起（Esc）</span></button></div>`,
+    })}
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
   sfx('card_in');
-  panelRoot.querySelector('[data-close]')?.addEventListener('click', closePanel);
   const btns = [...panelRoot.querySelectorAll('[data-aopt]')];
   btns.forEach((b) => b.addEventListener('click', () => openAnnualConfirmForAction(actionId, b.dataset.aopt, {
     onBack: () => openAnnualAction(actionId, { keepOpen: true }),
@@ -2344,31 +2320,19 @@ function openAnnualAction(actionId, opts = {}) {
     const tag = (e.target && e.target.tagName) || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
     const actKey = keyActionOf(e);
-    if (actKey === 'cancel') {
-      e.preventDefault();
-      closePanel();
-      return;
-    }
+    if (actKey === 'cancel') { e.preventDefault(); closePanel(); return; }
     if (actKey === 'confirm' || actKey === 'interact') {
       e.preventDefault();
-      const focused = document.activeElement && document.activeElement.closest
-        ? document.activeElement.closest('[data-aopt]')
-        : null;
+      const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-aopt]') : null;
       (focused || btns[0]).click();
       return;
     }
     const n = digitIndexOf(e);
-    if (n >= 0 && n < btns.length) {
-      e.preventDefault();
-      btns[n].click();
-      return;
-    }
+    if (n >= 0 && n < btns.length) { e.preventDefault(); btns[n].click(); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const i = btns.indexOf(document.activeElement);
-      const next = e.key === 'ArrowDown'
-        ? (i < 0 ? 0 : (i + 1) % btns.length)
-        : (i <= 0 ? btns.length - 1 : i - 1);
+      const next = e.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % btns.length) : (i <= 0 ? btns.length - 1 : i - 1);
       btns[next].focus();
     }
   };
@@ -4389,7 +4353,8 @@ function openPanel(id, arg) {
   lastPanel = { id, arg };
   const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
-  panelRoot.innerHTML = `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
+  const isRawVn = /^<div class="panel ev-panel ev-enter lx-card r30-card ev-vn/.test(html);
+  panelRoot.innerHTML = isRawVn ? html : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
   document.addEventListener('keydown', onEsc);
   bindPanel(id, arg);
@@ -7194,26 +7159,30 @@ function panelTribulation() {
       <button class="btn ghost" id="share">复制分享文案</button>
       <button class="btn ghost" id="again">重入轮回</button>`;
   }
-  // 三问
+  // 三问：全屏 VN 场景 + 底部问句 + 右下签条（R-34 X-01）
   if (TRIB.step < 3) {
     const qs = life.questions(state);
     const q = qs[TRIB.step];
-    return `${cgBanner('trib_q', 170)}
-    <div class="panel-title">渡劫台 · 第${'一二三'[TRIB.step]}问</div>
-      <div class="ask-from">${q.from}</div>
-      <div class="ask-q">${q.q}</div>
-      ${TRIB.step === 0 && l.lineage && (l.lineage.ending || l.lineage.ledger)
-        ? `<div class="panel-text" style="opacity:.5;margin-top:10px">上一世${l.lineage.ending ? `以「${l.lineage.ending.title}」收场` : '没有留下收场'}${l.lineage.ledger ? `，带走 ${l.lineage.ledger.due || 0} 笔账` : ''}。它不计这一世的问心，只在你答第一问时响一声。</div>`
-        : ''}
-      ${TRIB.step === 0 && !l.flags.tribStarted
-        ? '<div class="ev-ending-note">答下第一问就算「上过台」：此后寿终不再落「传」结局；未答完三问离开，只会停在未竟。若想留传承，先按 Esc 收起。</div>'
-        : ''}
-      <div class="ask-opts">${q.opts
-        .map((o, i) => `<button class="btn ${i === 0 ? 'gold' : 'ghost'}" data-ans="${i}">${o.t}${
-          o.cost ? `<span style="opacity:.5;font-size:11px;margin-left:10px">${o.cost}</span>` : ''
-        }</button>`)
-        .join('')}</div>
-      <div class="panel-text" style="opacity:.42;margin-top:16px">你今年 ${l.year} 岁，余寿 ${life.yearsLeft(state)} 年。</div>`;
+    const strips = q.opts.map((o, i) => `<button class="lx-opt" data-ans="${i}" aria-keyshortcuts="${i + 1}">
+        <i class="ev-num" aria-hidden="true">${i + 1}</i>
+        <span class="lx-opt-t">${o.t}</span>${o.cost ? `<i class="ev-chip">${o.cost}</i>` : ''}
+      </button>`).join('');
+    const extra = [];
+    if (TRIB.step === 0 && l.lineage && (l.lineage.ending || l.lineage.ledger)) {
+      extra.push(`上一世${l.lineage.ending ? `以「${l.lineage.ending.title}」收场` : '没有留下收场'}${l.lineage.ledger ? `，带走 ${l.lineage.ledger.due || 0} 笔账` : ''}。它不计这一世的问心，只在你答第一问时响一声。`);
+    }
+    if (TRIB.step === 0 && !l.flags.tribStarted) {
+      extra.push('答下第一问就算「上过台」：此后寿终不再落「传」结局；未答完三问离开，只会停在未竟。若想留传承，先按 Esc 收起。');
+    }
+    const body = extra.map((t) => `<p class="vn-page on">${t}</p>`).join('') || '<p class="vn-page on">雷云压得很低，风里带着焦味。</p>';
+    return `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn trib-vn">
+      ${vnShell({ title: `渡劫台 · 第${'一二三'[TRIB.step]}问`, scene: 'tribulation' }, null, {
+        dialogTop: `<div class="ev-kicker lx-kicker">渡劫台 · 第${'一二三'[TRIB.step]}问</div><div class="ev-title lx-card-title">${q.q}</div>`,
+        dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">${q.from}</p>${body}</div></div>`,
+        dialogFoot: `<div class="ev-tail">你今年 ${l.year} 岁，余寿 ${life.yearsLeft(state)} 年。</div>`,
+        opts: `<div class="ev-vn-optlist">${strips}<button class="lx-opt" data-close><span class="lx-opt-t">收起（Esc）</span></button></div>`,
+      })}
+    </div>`;
   }
   const rate = tribulationChance();
   const mood = life.ledgerMood(state);
@@ -9119,9 +9088,9 @@ const LEGACY_WHO_ART = (() => {
   const put = (k, v) => { k = String(k || '').trim(); if (k && v && !m[k]) m[k] = v; };
   // 姓名/ID 冲突时以老立绘库与旧卡口径为准
   put('守剑人', 'sword_keeper.png'); put('宗主', 'zongzhu.png'); put('掌门', 'zongzhu.png');
+  put('周砚', 'w7/zhouyan.webp'); put('zhouyan', 'w7/zhouyan.webp'); put('沈三', 'w7/shen.webp'); put('shen', 'w7/shen.webp'); put('守剑婢', 'w7/swordmaid.webp'); put('swordmaid', 'w7/swordmaid.webp'); put('姜蘅', 'w7/aheng-jue.webp'); put('阿蘅', 'w7/aheng-jue.webp'); put('jiangheng', 'w7/aheng-jue.webp'); put('herb_keeper', 'r34/herb_keeper.png');
   put('陈执事', 'elder_danfeng.png'); put('青梧', 'c_01.png'); put('白棠', 'c_03.png');
-  put('沈三', 'b_01.png'); put('赵阈', 'a_01.png'); put('小满', 'w_herb_girl.png');
-  put('周砚', ''); put('阿蘅', '');
+  put('赵阈', 'a_01.png'); put('小满', 'w_herb_girl.png');
   for (const [id, p] of Object.entries(PEOPLE || {})) {
     if (!p || !p.art) continue;
     put(id, p.art); put(p.name, p.art);
@@ -9132,6 +9101,7 @@ const LEGACY_WHO_ART = (() => {
   }
   return m;
 })();
+const LEGACY_PATH_RE = /^(w7|r34)\/[A-Za-z0-9._-]+\.(png|webp|jpg)$/i;
 const LEGACY_NPC_FILES = new Set([
   ...Object.values(LEGACY_WHO_ART).filter(Boolean),
   'sword_keeper.png', 'zongzhu.png', 'elder_danfeng.png', 'sword_girl.png',
@@ -9143,7 +9113,14 @@ function legacyPortraitFor(card) {
   const art = String(card && card.art || '').trim();
   if (art) {
     if (/^(\.\/|\/|https?:)/.test(art)) return art;
-    if (LEGACY_NPC_FILES.has(art)) return art;
+    if (LEGACY_NPC_FILES.has(art) || LEGACY_PATH_RE.test(art)) return art;
+  }
+  // R-34 X-04：周砚/沈三/守剑婢有旧 W7 独立立绘，优先于同脸旧 png。
+  {
+    const wk = `${(card && card.who) || ''} ${(card && card.pid) || ''}`;
+    if (/周砚|zhouyan/.test(wk)) return 'w7/zhouyan.webp';
+    if (/沈三|swordmaid|守剑婢|(^|\s)shen(\s|$)/.test(wk)) return /守剑婢|swordmaid/.test(wk) ? 'w7/swordmaid.webp' : 'w7/shen.webp';
+    if (/姜蘅|阿蘅|jiangheng|herb_keeper/.test(wk)) return 'w7/aheng-jue.webp';
   }
   for (const raw of [card && card.pid, card && card.who]) {
     const key = String(raw || '').trim();
@@ -9392,7 +9369,7 @@ function showEventCard(card, done, onCancel) {
       const locked = locks[key] && doneLives < 1;
       return `<button class="btn ${i === 0 ? 'gold' : 'ghost'} lx-opt" data-ev="${i}" ${locked ? 'disabled' : ''}><span class="lx-opt-t">${o.t || '继续'}</span></button>`;
     }).join('');
-    originPick = { html: `<div class="ev-opts lx-opts op-wrap" data-origin-pick>
+    originPick = { html: `<div class="ev-vn-optlist op-wrap" data-origin-pick>
       <div class="op-slots">${slots}</div>
       <div class="op-stage">
         <div class="op-tube" aria-hidden="true"><i></i><i></i><i></i><span>命</span></div>
@@ -9404,7 +9381,7 @@ function showEventCard(card, done, onCancel) {
       <div class="op-pool" hidden>${real}</div>
     </div>`, bind: null };
   }
-  const evOptsHtml = originPick ? originPick.html : `<div class="ev-opts lx-opts">${opts
+  const evOptsHtml = originPick ? originPick.html : `<div class="ev-vn-optlist">${opts
       .map((o, i) => `<button class="btn ${o.fate ? 'gold' : i === 0 ? 'gold' : 'ghost'} lx-opt${card.ledger ? ' ledger-opt' : ''}${o.fate ? ' fate-opt' : ''}" data-ev="${i}" aria-keyshortcuts="${i + 1}">${
         opts.length > 1 ? `<i class="ev-num lx-k" aria-hidden="true">${i + 1}</i>` : ''
       }<span class="lx-opt-t">${o.t || '继续'}</span>${
@@ -13361,6 +13338,7 @@ function heartQRecap(st) {
   return `<div class="panel-text" style="opacity:.62;font-size:12px;line-height:1.8">心魔三问 · ${rows}${l.heartDemon ? ` · 心魔 ${l.heartDemon}` : ''}</div>`;
 }
 function heartQHtml(q, result) {
+  const pseudo = { title: `心魔三问 · ${q.pointName}`, scene: 'map' };
   if (result) {
     const cls = result.verdict === 'right' ? 'right' : result.verdict === 'wrong' ? 'wrong' : 'other';
     const label = result.verdict === 'right' ? '答对了' : result.verdict === 'wrong' ? '答错了' : '另一答';
@@ -13370,30 +13348,24 @@ function heartQHtml(q, result) {
     if (result.karmaAfter !== result.karmaBefore) bits.push(`业 ${result.karmaBefore} → ${result.karmaAfter}`);
     if (result.wuAfter !== result.wuBefore) bits.push(`悟 ${result.wuBefore} → ${result.wuAfter}`);
     if (result.lingshiAfter !== result.lingshiBefore) bits.push(`灵石 ${result.lingshiBefore} → ${result.lingshiAfter}`);
-    return `<div class="hq">
-      <div class="hq-kicker">心魔三问 · ${attrEsc(q.pointName)}</div>
-      <div class="hq-result ${cls}">
-        <div class="hq-verdict">${label}</div>
-        <div class="hq-q hq-q-sm">${attrEsc(q.q)}</div>
-        <div class="hq-res-line">${attrEsc(result.res)}</div>
-        <div class="hq-effect">${attrEsc(result.effectText)}</div>
-        <div class="hq-after">${bits.join(' · ') || '没有变化'}</div>
-      </div>
-      <button class="btn gold" id="hq-continue">继续</button>
-    </div>`;
+    return vnShell(pseudo, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">心魔三问 · ${attrEsc(q.pointName)}</div><div class="ev-title lx-card-title">${attrEsc(q.q)}</div>`,
+      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on hq-verdict ${cls}">${label}</p><p class="vn-page on">${attrEsc(result.res)}</p><p class="vn-page on">${attrEsc(result.effectText)}<br><span style="opacity:.62">${bits.join(' · ') || '没有变化'}</span></p></div></div>`,
+      dialogFoot: '',
+      opts: `<div class="ev-vn-optlist"><button class="lx-opt gold" id="hq-continue"><span class="lx-opt-t">继续</span></button></div>`,
+    });
   }
-  const opts = q.opts.map((o) => `<button class="hq-opt" data-hq-opt="${attrEsc(o.id)}">
-      <span class="hq-opt-t">${attrEsc(o.t)}</span>
-      <span class="hq-opt-effect">${attrEsc(o.effectText)}</span>
-    </button>`).join('');
-  return `<div class="hq">
-    <div class="hq-kicker">心魔三问 · ${attrEsc(q.pointName)}</div>
-    <div class="hq-from">${attrEsc(q.from)}</div>
-    <div class="hq-q">${attrEsc(q.q)}</div>
-    <div class="hq-opts">${opts}</div>
-    <div class="hq-foot"><button class="btn ghost" id="hq-skip">先不理它（跳过）</button></div>
-    <div class="hq-note">心魔 ${q.heartDemon || 0} 点 · 每点压破境成算 5%。答对只减 1 点，答错添心魔或折损。</div>
-  </div>`;
+  const strips = q.opts.map((o, i) => `<button class="lx-opt" data-hq-opt="${attrEsc(o.id)}" aria-keyshortcuts="${i + 1}">
+      <i class="ev-num" aria-hidden="true">${i + 1}</i>
+      <span class="lx-opt-t">${attrEsc(o.t)}</span>
+      <i class="ev-chip">${attrEsc(o.effectText)}</i>
+    </button>`).join('') + '<button class="lx-opt" id="hq-skip"><span class="lx-opt-t">先不理它（跳过）</span></button>';
+  return vnShell(pseudo, null, {
+    dialogTop: `<div class="ev-kicker lx-kicker">心魔三问 · ${attrEsc(q.pointName)}</div><div class="ev-title lx-card-title">${attrEsc(q.q)}</div>`,
+    dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">${attrEsc(q.from)}</p></div></div>`,
+    dialogFoot: `<div class="ev-tail">心魔 ${q.heartDemon || 0} 点 · 每点压破境成算 5%。答对只减 1 点，答错添心魔或折损。</div>`,
+    opts: `<div class="ev-vn-optlist">${strips}</div>`,
+  });
 }
 function bindHeartQ(q, result, onDone, paint) {
   if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
@@ -13460,7 +13432,7 @@ function openHeartQuestion(point, onDone) {
     if (heartQKeyOff) { heartQKeyOff(); heartQKeyOff = null; }
     sfx('open');
     panelRoot.dataset.pid = 'heartq';
-    panelRoot.innerHTML = `<div class="panel wide hq-panel">${heartQHtml(q, result)}</div>`;
+    panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn hq-panel">${heartQHtml(q, result)}</div>`;
     panelRoot.classList.add('open');
     syncHourGuide();
     bindHeartQ(q, result, onDone, paint);
@@ -13548,18 +13520,32 @@ function panelBreakthrough() {
     return `${head}${body}<button class="btn ghost" data-close>收起（Esc）</button>`;
   }
 
-  const cards = options.map((o) => `<button class="bt-opt" data-break-mode="${o.id}" ${o.available ? '' : 'disabled'}>
-      <span class="bt-opt-h"><b>${o.name}</b><em>${Math.round(o.success * 100)}%</em></span>
-      <span class="bt-opt-note">${o.note}</span>
-      <span class="bt-opt-line">耗 ${o.costYears} 年 · ${o.effectText}</span>
-      <span class="bt-opt-cost">${o.failText}</span>
+  const strips = options.map((o, i) => `<button class="lx-opt${o.available ? ' gold' : ''}" data-break-mode="${o.id}" ${o.available ? '' : 'disabled'} aria-keyshortcuts="${i + 1}">
+      <i class="ev-num" aria-hidden="true">${i + 1}</i>
+      <span class="lx-opt-t"><b>${o.name}</b><em class="vn-opt-note">${o.note} · 耗 ${o.costYears} 年 · ${o.effectText} · ${o.failText}</em></span>
+      <i class="ev-chip">${Math.round(o.success * 100)}%</i>
     </button>`).join('');
   const bestRate = Math.round(Math.max(...options.map((o) => Number(o.success) || 0)) * 100);
-  return `${head}
-    <div class="bt-ratebar" aria-label="最高成算 ${bestRate}%"><i style="--p:${bestRate}%"></i><span>最高成算 <b>${bestRate}%</b></span></div>
-    <div class="bt-opts">${cards}</div>
-    <div class="panel-text bt-foot" style="opacity:.42;font-size:12px">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+  return `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn break-vn">
+    ${vnShell({ title: `破境 · ${now.name} → ${next.name}`, scene: 'plaza' }, null, {
+      dialogTop: `<div class="ev-kicker lx-kicker">破境 · ${now.name} → ${next.name}</div><div class="ev-title lx-card-title">破境 · ${now.name} → ${next.name}</div>`,
+      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text">
+        ${hourTipHtml('break')}
+        <p class="vn-page on">修为顶到了这一境的边。先选怎么破，闭关 ${next.cost} 年，外面照样在走。</p>
+        <p class="vn-page on">${wayBreak}</p>
+        <div class="four" style="grid-template-columns:repeat(2,1fr)">
+          <div class="f4"><b>眼下</b><em>${now.name}</em><span>寿元 ${l.span} · 剩 ${left} 年</span></div>
+          <div class="f4"><b>下一境</b><em>${next.name}</em><span>寿元延至 ${next.span} · 进${next.tier}</span></div>
+          <div class="f4"><b>这一关</b><em>${next.cost} 年</em><span>闭关按修行实年算，不叠光阴</span></div>
+          <div class="f4"><b>心魔</b><em>${demon}</em><span>${demon ? `每次破境 −${Math.min(20, demon * 5)}% 成算` : '还没有，强行失败会添'}</span></div>
+        </div>
+        <p class="vn-page on" style="opacity:.62">破入${next.name}后光阴按 ${life.YEAR_FLOW[cur + 1] || 1} 倍流逝；到境小劫约 ${Math.round(life.minorTribRisk(state) * 100)}% 时只长一半寿元。</p>
+        ${failBanner}
+      </div></div>`,
+      dialogFoot: `<div class="bt-ratebar" aria-label="最高成算 ${bestRate}%"><i style="--p:${bestRate}%"></i><span>最高成算 <b>${bestRate}%</b></span></div><div class="ev-tail">三张牌都先花掉闭关 ${next.cost} 年；失败只损牌面所写，不降境界、不清空。</div>`,
+      opts: `<div class="ev-vn-optlist">${strips}<button class="lx-opt" data-close><span class="lx-opt-t">收起（Esc）</span></button></div>`,
+    })}
+  </div>`;
 }
 /* 破境那一下：闭关出来，交给可复用的破境演出层。
    时长、节拍、天地异象、人物姿态、降级都在 src/break-cine.js；这里只传结果与文案。 */

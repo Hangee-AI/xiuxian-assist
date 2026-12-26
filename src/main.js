@@ -460,6 +460,21 @@ function openSettings() {
           <div><span class="sr-name">静音 · ${ap.muted ? '开' : '关'}</span><span class="sr-note">一键收掉全部合成音</span></div>
           <button class="btn ${ap.muted ? 'gold' : 'ghost'} set-toggle" data-audio-mute type="button">${ap.muted ? '开' : '关'}</button>
         </div>
+        <div class="set-row" style="display:block">
+          <div><span class="sr-name">音效试听 · 当前合成音</span><span class="sr-note">候选 72 条音效尚未拍板、未接入；这里只试听当前默认合成音，旧 8 首 BGM 与默认音效均未改。</span></div>
+          <div class="audio-preview-row">
+            <button class="btn ghost" type="button" data-sfx-preview="card_in">落卡</button>
+            <button class="btn ghost" type="button" data-sfx-preview="card_pick">选卡</button>
+            <button class="btn ghost" type="button" data-sfx-preview="good">成事</button>
+            <button class="btn ghost" type="button" data-sfx-preview="bad">失手</button>
+            <button class="btn ghost" type="button" data-sfx-preview="page">翻页</button>
+            <button class="btn ghost" type="button" data-sfx-preview="thunder">雷劫</button>
+          </div>
+          <details class="audio-cand">
+            <summary>候选音效清单（24 类 · 72 条，待用户拍板）</summary>
+            <p>候选文件保留在评审包，不进发布树、不改默认音效。当前游戏内仍使用上方这套程序化合成音；你选定编号后再接。</p>
+          </details>
+        </div>
         <div class="set-row">
           <div><span class="sr-name">字号 · ${textScaleName(st.textScale)}</span><span class="sr-note">标准 17px / 大 19.6px / 特大 22.4px；只换字，不动布局</span></div>
           <div class="seg" id="set-scale">
@@ -546,6 +561,7 @@ function openSettings() {
         if (label) label.textContent = `音效音量 · ${p.volume}%`;
       });
       sfxRange?.addEventListener('change', () => playSfx('card_pick', true));
+      body.querySelectorAll('[data-sfx-preview]').forEach((b) => b.addEventListener('click', () => playSfx(b.dataset.sfxPreview || 'card_pick', true)));
       body.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
         const p = readAudioPrefs();
         const next = saveAudioPrefs({ muted: !p.muted });
@@ -820,6 +836,11 @@ function playOpening() {
   /* R-21 H3：文字序章与开场 CG 二选一，显式回看序章时不再叠播 opening-cg。 */
   if (qs.get('prologue') === '1') return;
   if (!force && (qs.get('nointro') === '1' || readSettings().skipIntro)) return;
+  /* R-33：开场 CG 的垫底帧按横/竖屏取新视角图；首页不预载，避免手机首屏多拉横版大图。 */
+  if (!video.getAttribute('poster')) {
+    video.setAttribute('poster', window.matchMedia && window.matchMedia('(max-width: 700px)').matches
+      ? './assets/scenes/title-r33-portrait.webp' : './assets/scenes/title-r33-landscape.webp');
+  }
 
   const stages = [
     {
@@ -977,27 +998,28 @@ function setupYujianHint() {
   });
 }
 
-/* ---------------------------- 标题页（R-31 A-01） ----------------------------
-   首页恢复旧版动态背景：keyart-v3-a 主视觉 + gate-lite 动效层（不再三帧轮换）。
-   三张 B1 keyart 已挪去等待页（src/wait-screen.js）；不碰路由与存档 key。 */
+/* ---------------------------- 标题页（R-33 rc.14） ----------------------------
+   首页主视觉：全新视角「洞天回望」横/竖静图 + 3 层雾带漂移 + 暖灯呼吸 + 镜头缓推（纯 CSS 2.5D）。
+   旧首页图全部停止引用（文件保留不删）；不碰路由与存档 key。 */
 let titleHoverPlays = 0;
 
 function setupTitleBackdrop() {
   const bg = document.getElementById('title-bg');
   if (!bg) return;
-  const art = bg.querySelector('.title-v2-art, .title-v3-art');
+  const art = bg.querySelector('.title-r33-pic img');
   const mark = () => { if (art) art.classList.add('ready'); };
   if (art && art.complete && art.naturalWidth) mark();
   else if (art) {
     art.addEventListener('load', mark, { once: true });
     art.addEventListener('error', mark, { once: true });
+    if (typeof art.decode === 'function') art.decode().then(mark, () => {});
   }
   /* 诊断口：给验收脚本读当前背景与切换次数（不参与玩法 / 存档）。 */
   window.__titleA3 = {
-    version: '0.x-gate-v2',
-    bgId: 'gate-v2',
-    get frames() { return ['gate-v2']; },
-    get active() { return 'gate-v2'; },
+    version: 'r33-dongtian',
+    bgId: 'title-r33',
+    get frames() { return ['title-r33']; },
+    get active() { return 'title-r33'; },
     get cyclable() { return false; },
     next() {},
     hoverPlays() { return titleHoverPlays; },

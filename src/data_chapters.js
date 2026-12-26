@@ -68,7 +68,7 @@ export const RIVAL_DEF = {
   name: '周砚',
   title: '同期 · 剑冢',
   role: '同年入山的那个',
-  scene: 'sword', art: 'b_01.png',
+  scene: 'sword', art: 'w7/zhouyan.webp',
   intro: '和你同一年进山门。话不多，剑总比人先到。你们谁也没先开口。',
   meet: '山门口数名字那天，他排在你前面。执事念到他，他应了一声，回头看了你一眼，像在数你还能站多久。',
   bio: [
@@ -108,7 +108,7 @@ const ANY = 'any';
 
 export const RIVAL_CARDS = [
   {
-    id: 'rv_meet', once: true, sig: true, art: 'b_01.png', who: '周砚', scenes: [ANY], ageMin: 16, ageMax: 30,
+    id: 'rv_meet', once: true, sig: true, art: 'w7/zhouyan.webp', who: '周砚', scenes: [ANY], ageMin: 16, ageMax: 30,
     cond: (s) => { const r = ensure(s).rival; return !!r && !r.dead && !r.met; },
     title: '同一年进山的人',
     body: '山道边站着个和你差不多大的，手里一柄没出鞘的剑。他看见你，把脚边让开半尺，算是打过招呼。后来你知道他叫周砚，和你同一年进山。他剑鞘上缠着旧布，鞋边沾着新泥，脚边草叶还挂着露水。他把剑换到左手，右手在衣摆上擦了擦，眼睛一直看着山下。云从谷底慢慢压上来，他没再说话。',
@@ -120,7 +120,7 @@ export const RIVAL_CARDS = [
     ],
   },
   {
-    id: 'rv_meet_2', once: true, sig: true, art: 'b_01.png', who: '周砚', scenes: [ANY], ageMin: 26, ageMax: 44,
+    id: 'rv_meet_2', once: true, sig: true, art: 'w7/zhouyan.webp', who: '周砚', scenes: [ANY], ageMin: 26, ageMax: 44,
     cond: (s) => { const r = ensure(s).rival; return !!r && !r.dead && r.met; },
     title: '他先开了口',
     body: '周砚在半道上等你，剑横在膝上。「这些年，你走了条什么路？」他问得很轻，像怕被风听见。他膝上的剑横得很正，剑穗垂在石阶边，风把它拨了一下。他问完，手在剑鞘上按了按，抬眼看你，没有催。他把剑穗上的结解开又系上，指节很稳。半道的树叶落了一片。',
@@ -134,7 +134,7 @@ export const RIVAL_CARDS = [
     ],
   },
   {
-    id: 'rv_meet_3', once: true, sig: true, art: 'b_01.png', who: '周砚', scenes: [ANY], ageMin: 44, ageMax: 64,
+    id: 'rv_meet_3', once: true, sig: true, art: 'w7/zhouyan.webp', who: '周砚', scenes: [ANY], ageMin: 44, ageMax: 64,
     cond: (s) => { const r = ensure(s).rival; return !!r && !r.dead && (r.stage || 0) >= 1; },
     title: '他伤了',
     body: '周砚靠在路边的山石上，袖子破了一道，血已经凝住。他看见你，先是想站起来，又坐回去了。「别声张。让执事房知道，我这届就上不了台。」山石上蹭着他的血，袖子裂口处已经发硬，他额角有一层细汗。他说话时喘了一下，手撑着石头，指节绷得发白。他从怀里摸出一小块干饼，掰了一半放在石头上。山道上没有人。',
@@ -148,7 +148,7 @@ export const RIVAL_CARDS = [
     ],
   },
   {
-    id: 'rv_meet_4', once: true, sig: true, art: 'b_01.png', who: '周砚', scenes: [ANY], ageMin: 62, ageMax: 999,
+    id: 'rv_meet_4', once: true, sig: true, art: 'w7/zhouyan.webp', who: '周砚', scenes: [ANY], ageMin: 62, ageMax: 999,
     cond: (s) => { const r = ensure(s).rival; return !!r && !r.dead; },
     title: '最后一回',
     body: '周砚老得比你快。他把剑放在石头上，自己坐在旁边，看着山下的雾。「这些年，我一直在追你。」他说，「追到后来，也不知道追的是你，还是自己。」他脚边搁着半只旧水囊，剑鞘上的布已经换过，颜色深了一块。雾从他身后漫过来，他咳了两声，把膝上的手收进袖里。他伸手把剑鞘上的布抚平，指尖停了很久。山雾顺着石阶漫上来。',

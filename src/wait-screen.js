@@ -21,7 +21,8 @@ export const WAIT_TIPS = [
   '灵根只定起点，走多远看你怎么用这一世。',
 ];
 const WAIT_ART = [
-  { w: './assets/art/w7/keyart-title-16x9.webp', p: './assets/art/w7/keyart-title-9x16.webp', f: './assets/art/w7/keyart-title-16x9.jpg' },
+  /* R-33：首帧换成首页新视角「洞天回望」，过场等待页不再请求 W7 标题旧图 */
+  { w: './assets/scenes/title-r33-landscape.webp', p: './assets/scenes/title-r33-portrait.webp', f: './assets/scenes/title-r33-landscape.jpg' },
   { w: './assets/art/w7/keyart-yujian-16x9.webp', p: './assets/art/w7/keyart-yujian-9x16.webp', f: './assets/art/w7/keyart-yujian-16x9.jpg' },
   { w: './assets/art/w7/keyart-backhill-16x9.webp', p: './assets/art/w7/keyart-backhill-9x16.webp', f: './assets/art/w7/keyart-backhill-16x9.jpg' },
 ];
@@ -197,7 +198,7 @@ if (typeof window !== 'undefined') {
   window.__lxWaitApi = { showWait, hideWait, WAIT_TIPS };
 }
 
-/* 把已有 #lx-boot（scenes 加载页）装扮成同款等待页：轮换三张 keyart、跑步小人、小提示。
+/* 把已有 #lx-boot（scenes 加载页）装扮成同款等待页：进度条与跑步小人、小提示；主视觉保持 R-33 新视角图。
  * 不改 #lx-boot 的 ID / 进度账本（createLoader 仍走 #lx-boot-bar/#lx-boot-pct）。 */
 export function decorateBoot(el) {
   if (typeof document === 'undefined' || !el) return;
@@ -205,9 +206,8 @@ export function decorateBoot(el) {
   el.classList.add('wx-boot');
   const art = el.querySelector('.lb-art');
   if (art && !art.dataset.wx) {
+    /* R-33：启动屏保持 HTML 里的新视角横/竖主视觉，不再改写成 W7 keyart */
     art.dataset.wx = '1';
-    const im = art.querySelector('img');
-    if (im) { im.src = WAIT_ART[0].f; im.removeAttribute('srcset'); }
   }
   const barWrap = el.querySelector('.lb-bar');
   if (barWrap && !el.querySelector('.wx-runner')) {
@@ -237,21 +237,5 @@ export function decorateBoot(el) {
     const pct = el.querySelector('#lx-boot-pct');
     if (pct) pct.style.position = 'relative';
   }
-  const artEl = el.querySelector('.lb-art');
-  const reduced = isWaitReduced();
-  if (artEl && !reduced) {
-    let bi = 0, bt = 0;
-    el.__wxCycle = setInterval(() => {
-      if (!document.body.contains(el) || el.classList.contains('done')) { clearInterval(el.__wxCycle); return; }
-      bi = (bi + 1) % WAIT_ART.length;
-      const a = WAIT_ART[bi];
-      const im = artEl.querySelector('img');
-      if (!im) return;
-      im.src = a.f;
-      im.style.transition = 'opacity 360ms ease';
-      im.style.opacity = '0.4';
-      setTimeout(() => { im.style.opacity = '1'; }, 180);
-      bt += 1;
-    }, 1800);
-  }
+  /* R-33：启动屏（#lx-boot）现在固定用新视角图，不再轮换旧 W7 keyart；过场等待页 showWait 仍用 WAIT_ART。 */
 }

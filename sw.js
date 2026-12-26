@@ -5,7 +5,7 @@
  *   3) 运行时同源 GET 成功响应继续补进缓存
  * 版本变更时递增 CACHE_VERSION，激活阶段清理旧缓存。
  */
-const CACHE_VERSION = 'lingxu-shell-v7';
+const CACHE_VERSION = 'lingxu-shell-v9';
 
 /* 核心页面：断网可直达 */
 const CORE_PAGES = [
@@ -40,11 +40,15 @@ const CORE_ASSETS = [
 
 /* 首屏与标题关键图：只缓存关键几张，不全量图片，保证断网时首页/后山/云游主视觉不塌 */
 const KEY_IMAGES = [
-  './assets/scenes/resp/keyart-v3-a-960.webp',
-  './assets/scenes/resp/keyart-v3-a-1600.webp',
-  './assets/scenes/resp/keyart-v3-a-960.jpg',
-  './assets/scenes/resp/keyart-v3-a-1600.jpg',
-  './assets/scenes/keyart-v3-a.jpg',
+  /* R-33：首页新视角主视觉与 2.5D 雾带（横/竖 + 桌面/竖版雾层），离线也不塌 */
+  './assets/scenes/title-r33-landscape.webp',
+  './assets/scenes/title-r33-portrait.webp',
+  './assets/scenes/title-r33-mist-far.webp',
+  './assets/scenes/title-r33-mist-mid.webp',
+  './assets/scenes/title-r33-mist-near.webp',
+  './assets/scenes/title-r33-mist-far-v.webp',
+  './assets/scenes/title-r33-mist-mid-v.webp',
+  './assets/scenes/title-r33-mist-near-v.webp',
   './assets/scenes/resp/realm-v3-960.webp',
 ];
 

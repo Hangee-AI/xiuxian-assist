@@ -60,7 +60,7 @@ export const PEOPLE = {
   },
   shen: {
     name: '沈三', title: '同期外门', role: '外门弟子',
-    scene: 'plaza', art: 'b_01.png',
+    scene: 'plaza', art: 'w7/shen.webp',
     intro: '和你同年入的山门。剑背了十几年，鞘口磨白，一次没拔过。',
     meet: "入门第一天，他在广场石栏那边冲你抬了下下巴，把自己的位置让了半边。那以后石栏上，总有一处留给你。",
     bio: [

@@ -38,8 +38,8 @@
   }
 
   var ART = {
-    titleLand: cssUrl('--r25-art-title-land', './public/assets/art/w7/keyart-title-16x9.webp'),
-    titlePort: cssUrl('--r25-art-title-port', './public/assets/art/w7/keyart-title-9x16.webp'),
+    titleLand: cssUrl('--r25-art-title-land', './assets/scenes/title-r33-landscape.webp'),
+    titlePort: cssUrl('--r25-art-title-port', './assets/scenes/title-r33-portrait.webp'),
     map: cssUrl('--r25-art-map', './public/assets/scenes/sect-map-hi.jpg'),
     event: cssUrl('--r25-art-event', './public/assets/scenes/gate-v3.jpg'),
     npc: cssUrl('--r25-art-npc', './public/assets/npc/a_01.png')

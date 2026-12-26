@@ -18,7 +18,7 @@
 export const PEOPLE_EXT2 = {
   swordmaid: {
     name: '守剑婢', title: '守冢', role: '剑冢守婢',
-    scene: 'sword', art: 'sword_girl.png',
+    scene: 'sword', art: 'w7/swordmaid.webp',
     intro: '抱着别人的剑立在风口。剑鞘上的灰她一天擦两遍，插剑的土一天踩平一回。',
     meet: '剑冢风口，她抱着一柄不知是谁的剑站着，见你进来只抬了下眼：「插回去的剑，别拔。拔了要记名。」说话时手一直没离开剑鞘。',
     bio: [

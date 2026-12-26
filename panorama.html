@@ -227,8 +227,11 @@
   #gender-gate {
     position: absolute; inset: 0; z-index: 45; display: none;
     align-items: center; justify-content: center; padding: 24px;
-    background: linear-gradient(180deg, rgba(4,7,12,.56), rgba(4,7,12,.68)), url('./assets/scenes/keyart-v3-a.jpg') center/cover no-repeat;
+    background: linear-gradient(180deg, rgba(4,7,12,.56), rgba(4,7,12,.68)), url('./assets/scenes/title-r33-landscape.webp') center/cover no-repeat;
     backdrop-filter: blur(2px);
+  }
+  @media (max-aspect-ratio: 3/4) {
+    #gender-gate { background-image: linear-gradient(180deg, rgba(4,7,12,.56), rgba(4,7,12,.68)), url('./assets/scenes/title-r33-portrait.webp'); }
   }
   #gender-gate::before { content:''; position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse at 50% 42%, transparent 20%, rgba(2,4,8,.62) 100%); }
   #gender-gate.on { display: flex; }
