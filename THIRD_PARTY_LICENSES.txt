@@ -1,0 +1,342 @@
+灵墟 · 第三方组件与许可声明（THIRD_PARTY_LICENSES）
+============================================================
+版本：1.0.0-rc.15（2026-12-26）
+适用范围：当前仓库与发布树中随游戏运行/分发的第三方代码与字体。
+说明：
+- 本文件是 MIT / OFL 等许可要求的“随副本保留版权声明与许可全文”的随包文本；
+- 模型许可（CreativeML OpenRAIL-M / OpenRAIL++-M）全文与权重取证见
+  docs/packaging/asset-receipts/openrail/；本项目只交付生成图，不分发模型权重；
+- 桌面版（Electron/Chromium）尚未进入当前发布树；若发行桌面版，须另附
+  Electron（MIT）与 Chromium（BSD 等）声明；
+- @manycore/aholo-* 在 package-lock.json 中标 MIT，仅用于资产生成脚本与独立
+  技术演示页（walk/viewer），当前发布树未包含这些页面；若后续随包，须补其
+  上游许可全文与版权行。
+
+目录
+----
+1. three.js 0.170.0 — MIT（运行期 3D 渲染，已打包进 scenes.js / pano.js / shijing.js / yujian.js 等）
+2. pixelfx — MIT（运行期，已打包进 pfx-lite.js / dungeon.html）
+3. Noto Serif SC 子集 — SIL Open Font License 1.1（随包字体与许可全文）
+4. Vite 5.4.21 — MIT（仅构建期，不进入运行包）
+5. esbuild 0.28.2 — MIT（仅构建期，不进入运行包）
+6. CC0 1.0 素材（贴图 4、开箱音效 1、Xianxia Pixel Pack 2.1 像素素材；来源与许可见 §6 与 assets/CREDITS.md）
+7. Fab / Megascans 资产（public/assets/mega 35 个包 + realm 12 个包目录；Fab EULA，订单/档位未归档，见 §7）
+8. AI 生成/平台素材与 OpenRAIL 模型许可（模型权重不随包；平台条款/生成记录缺口见 §8）
+9. 开发期 @manycore/aholo-* SDK（package-lock 标 MIT；仅开发脚本/技术演示页，当前发布树未含）
+10. Electron / Chromium（当前发布树不含桌面壳；若发行桌面版须另附，见 §10）
+
+
+====================================================================
+1. three.js 0.170.0 — MIT License
+====================================================================
+Source: https://github.com/mrdoob/three.js (tag r170)
+License file: https://raw.githubusercontent.com/mrdoob/three.js/r170/LICENSE
+sha256: 4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454
+
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+====================================================================
+2. pixelfx — MIT License
+====================================================================
+Source: https://github.com/patch-gg/pixelfx
+License file: vendor/pixelfx/LICENSE (sha256 0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e)
+
+MIT License
+
+Copyright (c) 2026 Patch
+Copyright (c) 2026 Hugo Duprez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================
+3. Noto Serif SC 子集 — SIL Open Font License 1.1
+====================================================================
+Source: https://github.com/google/fonts/tree/main/ofl/notoserifsc
+Upstream file: NotoSerifSC[wght].ttf (sha256 050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9)
+Package font: public/assets/fonts/NotoSerifSC-subset.woff2 (sha256 6f4494c4f9677e8a1ce4370ab0f350be530b33071314b99d56fc1ed8ae6e8761)
+License file: public/assets/fonts/LICENSE-NotoSerifSC.txt (sha256 5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6)
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+====================================================================
+4. Vite 5.4.21 — MIT License (build-time only)
+====================================================================
+Source: https://github.com/vitejs/vite (tag v5.4.21)
+License file: https://raw.githubusercontent.com/vitejs/vite/v5.4.21/LICENSE
+sha256: 692057af3d664cbb79ac38293eb50aa3c4987f8182e2a440136e59e08f1b4a54
+
+MIT License
+
+Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================
+5. esbuild 0.28.2 — MIT License (build-time only)
+====================================================================
+Source: https://github.com/evanw/esbuild (tag v0.28.2)
+License file: https://raw.githubusercontent.com/evanw/esbuild/v0.28.2/LICENSE.md
+sha256: b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681
+
+MIT License
+
+Copyright (c) 2020 Evan Wallace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================
+6. CC0 1.0 素材（随包）
+====================================================================
+说明：CC0 1.0 不要求署名，也不要求随副本保留许可文本；下列来源与许可类型
+核对记录见 assets/CREDITS.md 与 docs/art/LICENSE_VERIFY.md。
+
+6.1 Xianxia Pixel Pack 2.1（剑狱像素素材，298 个派生/原素材文件）
+- 来源：Xianxia Pixel Pack 2.1（public/assets/dungeon/xianxia/manifest.json 声明）
+- 许可：CC0 1.0 Universal
+- 许可文件（随包）：public/assets/dungeon/xianxia/LICENSE.txt
+  sha256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+- 是否随包分发：是（public/assets/dungeon/xianxia/**，按 CC0 保留了 LICENSE.txt）
+
+6.2 贴图 4 张（public/assets/textures/{stone,wood,paper,cloud}.jpg）
+- 来源：Poly Haven（stone/wood/cloud）与 ambientCG（paper），具体作者与 URL
+  见 assets/CREDITS.md 与 docs/art/LICENSE_LEDGER_H07.md §4
+- 许可：CC0 1.0 Universal
+- 许可文件路径：未随包单独保存许可全文（CC0 不要求保留；来源/原文链接已在上列文档）
+- 是否随包分发：是
+
+6.3 开箱音效 1 条（public/assets/voice/sfx/chest_open.mp3）
+- 来源：OpenGameArt "open chest SFX" by Oiboo，https://opengameart.org/content/open-chest-sfx
+- 许可：CC0 1.0 Universal
+- 许可文件路径：未随包单独保存许可全文（CC0 不要求保留；核验见 docs/art/LICENSE_VERIFY.md §4）
+- 是否随包分发：是
+
+6.4 项目自产环境音 intro-amb.mp3（public/assets/voice/intro-amb.mp3）
+- 来源：项目脚本合成（scripts/make-ambient.py，numpy 棕噪声/松涛/远钟）
+- 许可：项目自有代码生成（可商用，无需第三方署名）
+- 许可文件路径：不适用（项目自有；生成脚本即来源凭证）
+- 是否随包分发：是
+
+====================================================================
+7. Fab / Megascans 资产（第三方 3D 扫描/材质包）
+====================================================================
+说明：public/assets/mega 下 35 个包目录（另有 public/assets/mega/glb 下 3 个由
+Fab 包烘焙的 GLB）+ public/assets/realm 下 12 个包目录，均来自 Fab / Megascans
+（scripts/copy-mega.py 从 FabLibrary 复制；包清单见 public/assets/mega/manifest.json
+与 public/assets/realm/manifest.json）。其中 15 个包在
+docs/packaging/A-21-rights-ledger.md §6 已确认被代码引用。
+- 许可类型：Fab Standard EULA（https://www.fab.com/eula；允许作为 Project 依赖
+  随包分发，禁止单独分发 Content；分 Personal / Professional 档）
+- 许可文件路径：缺失。仓库内未保存 Fab EULA 快照、逐包订单/许可档位记录
+- 是否随包分发：是（public/assets/mega/**、public/assets/realm/**；若最终发行树
+  不携带 raw gltf/bin，以发布树台账为准）
+- 缺失补法：
+  1) 从 Fab 账号导出每包订单/领取记录与许可档位（Personal/Professional），
+     归档到 docs/packaging/asset-receipts/fab/；
+  2) 保存 Fab EULA 官方快照（含版本日期）到同一目录；
+  3) 确认各包无额外「禁止游戏内使用/禁止再分发」限制；发行包按 EULA 限制
+     终端用户提取（只保留烘焙后的 glb 或必要运行文件，移除可提取 raw gltf/bin），
+     并在发布树逐文件台账中记录。
+
+====================================================================
+8. AI 生成 / 平台素材与模型许可
+====================================================================
+- 本地模型许可全文（不随游戏包分发权重）：
+  CreativeML OpenRAIL-M（DreamShaper-8）与 CreativeML OpenRAIL++-M（LCM LoRA）
+  全文/模型卡/权重 sha256 取证归档于 docs/packaging/asset-receipts/openrail/。
+- 平台生成素材（豆包/即梦图像与视频、Aholo Lux3D/World、Meowa 像素素材等）：
+  仓库未归档平台商用条款/账号/生成批次凭证；对应资产在 L-02 台账中按
+  clearance=BLOCKED 登记。许可文件路径：缺失。
+- 缺失补法：逐平台导出账号/套餐条款快照与生成记录（任务号/日期/提示词/原图），
+  归档 docs/packaging/asset-receipts/；无法补齐的资产替换或移出发布树。
+- SDXL-turbo（H-04 草稿）为非商用许可，已列为 prohibited，不得随包。
+
+====================================================================
+9. 开发期依赖 @manycore/aholo-*
+====================================================================
+- 版本：package.json 声明 @manycore/aholo-sdk-asset ^1.3.0 / sdk-lux3d ^1.9.0 /
+  sdk-world ^1.4.0 / viewer ^1.12.0；package-lock 解析版本分别为 1.4.0 / 1.10.0 / 1.5.0 / 1.16.0
+- 来源：https://www.npmjs.com/org/manycore
+- 许可类型：MIT（package-lock.json 元数据记录；上游许可全文未归档，许可文件路径缺失）
+- 是否随包分发：否（仅资产生成脚本与独立技术演示页 walk/viewer；当前发布树不含）
+- 缺失补法：若后续随包或分发桌面版，先归档对应版本 npm 包内 LICENSE 全文与版权行。
+
+====================================================================
+10. Electron / Chromium（桌面壳，当前发布树不含）
+====================================================================
+- Electron 33.0.0（MIT）、electron-builder 25.1.8（MIT）为 devDependencies；
+  Chromium 随 Electron 分发时适用其 BSD 等第三方声明。
+- 许可文件路径：缺失（当前发布树未含桌面壳）。
+- 缺失补法：若发行桌面版，补充 Electron LICENSE、electron-builder LICENSE 与
+  Chromium/Electron 生成的 LICENSES.chromium.html 随安装包分发。
+
+
+====================================================================
+11. 背景音乐（旧 8 首 BGM）与候选音效
+====================================================================
+- 旧 8 首 BGM：bgm-1..6 / battle / ending（public/assets 下既有 mp3），来源为剪映素材库；
+  商用授权状态：待用户确认（剪映素材库授权范围核验中）。确认前保持现状、不新增使用；
+  确认后按结论保留或替换。清单与核验记录见 docs/packaging/P-04-assets-ai-legal.md。
+- 程序化音效：src/audio.js 的 WebAudio 合成兜底为项目自有代码；无外部采样。
+- 候选音效：docs/review/audio-audition/ 下 24 类 × 72 条为项目原创程序化合成（numpy），
+  当前仅为候选、未接入发布树；用户勾选并确认授权前不得上线。
