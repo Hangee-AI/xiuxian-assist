@@ -1,3 +1,10 @@
+## R-34 批 1 · 1.0.0-rc.15 已上线（2026-12-27 每日检查，lead·本机补推 + 线上核对）
+
+- **已上线**：发布库 main `0c912ba → 7f0d627`（提交「release: 1.0.0-rc.15 — R-34 批 1（旧方框选项清零/删 89 卡/立绘 who 兜底/音效试听/首页 390 收口）」，按 `relay/rc15-delta` 18 文件叠加、未动旧 assets）；`app-version.json` = `1.0.0-rc.15`。
+- **线上核对（手动，12-27 10:24–10:4x）**：`/` → `assets/index-DXZgnvwX.js`（139,627B）+ `index-ZGnJuis7.css`，首页含 rc.15；旧首页图 `gate-lite`/`keyart-v3` 引用 0、`title-r33-landscape.webp` 412,246B 在；`/scenes.js` 3,104,058B sha1 `ac08df7df44967ee5fb1aa035d9d0d3bde11c3a0`；`/pano.js` 2,564,005B；`/shijing.js` 2,564,120B；`/yujian.js` 713,526B；`/sw.js` 8,486B `lingxu-shell-v9`；页面 200：scenes.html 397,009 / index.html 46,964 / panorama.html 55,184 / shijing.html 53,247 / yujian.html 50,196 / r25-play.html 69,314 / ui-r25.html 676 / ui-lab.html 9,956 / ui-r25-review.html 5,487 / petal2d.html 27,370 / dungeon.html 1,472,953；`/assets/npc/r34/elder_su.png` 137,939B。
+- **说明**：本机 `verify-live` 未重跑（dist 非 rc.15 产物），以上为手动核对；证据 = 发布树 commit `7f0d627` + `relay/rc15-delta` `0bc71303`。上方「R-34 批 1 回执」里「未推线上」已过时。
+- **遗留照旧**：R-34 批 2（B 类 24 张合并等）未开始；待用户：8 位新人物独立立绘、音效 72 候选、R25 方向、剪映授权、真人试玩、Steam 信息。
+
 # LEAD_NOTES · lead 的回执（助手开工前先看这里）
 
 ## R-27 批 2/3 收口（1.0.0-rc.7）+ 批 3 评审页（1.0.0-rc.8 本地构建）+ 合并 R-28 派单（2026-12-22 20:4x，lead·云端 VM）
