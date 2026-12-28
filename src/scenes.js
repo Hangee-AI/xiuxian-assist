@@ -8982,10 +8982,13 @@ function optChips(o, st, card) {
     for (const it of p.bag) push(`${nameOf(it.id)} ${count(it)}`);
     for (const it of p.items) push(`${nameOf(it.id)} ${count(it)}`);
     for (const it of p.favor) {
+      const fk = it.id && st && st.life && Array.isArray(st.life.folk)
+        ? st.life.folk.find((x) => x.id === it.id) : null;
       const nm =
         it.id === '*' ? it.name
           : (life.PEOPLE[it.id] && life.PEOPLE[it.id].name) ||
-            (life.NPCS[it.id] && life.NPCS[it.id].name) || it.id;
+            (life.NPCS[it.id] && life.NPCS[it.id].name) ||
+            (fk && fk.name) || it.id;
       // 亲疏是 0..100 的数，和人物卡上那一条对得上；不写成光秃秃的 +8
       push(`${nm} 亲疏 ${fmt(it)}`);
     }

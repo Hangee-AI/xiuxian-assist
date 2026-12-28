@@ -3953,6 +3953,184 @@ function freeFolk(state) {
   return l.folk.filter((f) => f.state === '在山里' && f.age >= 18 && f.id !== l.daoLv);
 }
 
+/* ---------- 人物主动来访（停在地图上过日子时，每两年至少有人来找你一次） ----------
+ * 不再只靠随机池：来的人、为什么来，都从你这一世的本事与人缘里长出来。
+ *   道行 / 剑意 / 境界高 → 同门、后辈登门请教
+ *   灵根品相好、人缘高    → 有人示好、邀你同行（可慢慢走到结契）
+ *   有熟人在山里         → 熟人顺路来坐
+ * 只在地图年份推进时触发；同一世不会连着两年反复来同一类。 */
+function visitorKnown(l, f) {
+  const p = l.people && l.people[f.id];
+  return !!(l.met[f.id] || (p && p.favor > 0) || (f.bond || 0) > 0);
+}
+function visitorRel(l, f) {
+  const v = ((l.people && l.people[f.id] && l.people[f.id].favor) || 0);
+  if (v > 0) return `${favorTier(v).name}（亲疏 ${Math.round(v)}）`;
+  return visitorKnown(l, f) ? '见过面的人' : '山门里的生面孔';
+}
+export function socialVisitFor(state, sceneId) {
+  if (sceneId !== 'map') return null;
+  const l = ensure(state);
+  if (l.year < 19 || isDead(state)) return null;
+  if (l.visitAt != null && l.year - Number(l.visitAt) < 2) return null;
+  const w = initWorld(state);
+  const alive = (w.folk || []).filter((f) => f.state === '在山里' && f.age >= 18);
+  if (!alive.length) return null;
+  const known = alive.filter((f) => visitorKnown(l, f))
+    .sort((a, b) => (((l.people[b.id] || {}).favor || 0) - ((l.people[a.id] || {}).favor || 0)));
+  const dao = daoOf(state);
+  const sword = l.swordIntent || 0;
+  const sp = state.spirit || {};
+  const grade = sp.gradeName || '';
+  const charmHigh = (sp.purity || 0) >= 80 || ['极品', '天灵根'].includes(grade);
+  const mightHigh = dao >= 35 || sword >= 3 || realmIndex(state) >= 1;
+  const wants = [];
+  if (mightHigh) {
+    const asker = known.find((f) => !l.fate || f.id !== l.fate.id) || alive.find((f) => f.id !== l.daoLv) || alive[0];
+    if (asker) wants.push({ kind: 'ask', f: asker });
+  }
+  if (charmHigh && !l.daoLv && l.gender !== '未定') {
+    const want = l.gender === '男' ? '女' : '男';
+    const pool = alive.filter((f) => f.gender === want && f.id !== l.fate?.id);
+    const court = pool.find((f) => visitorKnown(l, f) && f.arch === 'admirer')
+      || pool.find((f) => visitorKnown(l, f))
+      || pool.find((f) => f.arch === 'admirer') || pool[0];
+    if (court) wants.push({ kind: 'court', f: court });
+  }
+  if (known.length) {
+    const drop = known.find((f) => f.id !== l.daoLv) || known[0];
+    if (drop) wants.push({ kind: 'drop', f: drop });
+  }
+  if (!wants.length) return null;
+  const lastKind = l.visitKind || '';
+  const ordered = wants.slice().sort((a, b) => (a.kind === lastKind ? 1 : 0) - (b.kind === lastKind ? 1 : 0));
+  const turn = (Number(l.visitTurn) || 0);
+  const pickVisit = ordered.find((x) => x.kind !== lastKind) || ordered[turn % ordered.length];
+  const { kind, f } = pickVisit;
+  l.visitAt = l.year;
+  l.visitKind = kind;
+  l.visitTurn = turn + 1;
+  const rel = visitorRel(l, f);
+  const P = f.gender === '女' ? '她' : '他';
+  if (kind === 'ask') {
+    const why = sword >= 3 ? `你近来剑意逼人，山门里都在传` : dao >= 35 ? `你如今道行到了 ${Math.round(dao)}，同门都看在眼里` : `你已入${realmIndex(state) >= 1 ? '筑基' : '修途'}，后辈都来打听`;
+    return {
+      id: 'visit_ask',
+      sig: true,
+      noVoice: true,
+      scenes: ['map'],
+      scene: 'map',
+      kicker: '人物 · 登门请教',
+      title: '有人来问',
+      body: `${f.name}（${f.archName} · ${rel}）在舆图石阶下等了你半晌，手里攥着一卷翻毛的册子。${why}，${P}想把卡住的那一处关窍问明白：「耽误你半日，行不行？」<br><br>石阶旁的风把册页吹得哗哗响，${f.name}用手指压住纸角，等你答话。`,
+      opts: [
+        {
+          t: '认真指点一番（−1 年 · 道行 +5 · 亲疏 +8）',
+          res: `${f.name}听得极认真，临走时把册子抱在怀里，朝你郑重行了一礼。你讲到最后，自己也把那处关窍重新理顺了一遍。`,
+          fx: (s) => {
+            spend(s, 1);
+            gainMerit(s, 5);
+            addFavor(s, f.id, 8);
+            log(s, 'bond', `${f.name}登门请教，你认真指点了一番。`, f.id);
+          },
+        },
+        {
+          t: '只说两句，让他自己悟（道行 +2 · 亲疏 +2）',
+          res: `你只点了两句。${f.name}愣了愣，忽然笑了一下，像是摸到了门。`,
+          fx: (s) => {
+            gainMerit(s, 2);
+            addFavor(s, f.id, 2);
+            log(s, 'bond', `${f.name}登门请教，你只点了两句。`, f.id);
+          },
+        },
+        {
+          t: '推说自己也在忙',
+          res: `${f.name}把册子收回去，说了句「打扰了」，转身走下石阶。`,
+          fx: (s) => {
+            addFavor(s, f.id, -2);
+            log(s, 'bond', `${f.name}来请教，你推说自己在忙。`, f.id);
+          },
+        },
+      ],
+    };
+  }
+  if (kind === 'court') {
+    const courtRel = rel === '山门里的生面孔' ? '同在山门里' : rel;
+    const praise = grade === '天灵根' || grade === '极品'
+      ? `你的灵根品相是这一辈里最打眼的，人又稳`
+      : `你灵根清亮，性子又不冷，山里有眼睛的人都看得见`;
+    return {
+      id: 'visit_court',
+      sig: true,
+      noVoice: true,
+      scenes: ['map'],
+      scene: 'map',
+      kicker: '人物 · 路上有人',
+      title: '有人同行',
+      body: `${f.name}（${f.archName} · ${courtRel}）在回洞府的路上等着，手里拎着两盏没点的灯。<br><br>「${praise}。我留意你很久了——这一段路，肯不肯一起走？」${P}说完没有催，只把其中一盏灯往你这边递了递。`,
+      opts: [
+        {
+          t: '应下这一程（−1 年 · 亲疏 +10）',
+          res: `你接过灯。${f.name}走在你半步之前，话不多，路却比平时亮。到洞口时，${P}说：「下回我还来。」`,
+          fx: (s) => {
+            spend(s, 1);
+            addFavor(s, f.id, 10);
+            log(s, 'bond', `你在回洞府的路上应下了${f.name}同行的一段路。`, f.id);
+          },
+        },
+        {
+          t: '送一件随身小物（灵石 −2 · 亲疏 +6）',
+          cond: (s) => (ensure(s).lingshi || 0) >= 2,
+          res: `${f.name}接过东西，低头看了看，收进袖里，笑意没藏住。`,
+          fx: (s) => {
+            spendLingshi(s, 2);
+            addFavor(s, f.id, 6);
+            log(s, 'bond', `你送了${f.name}一件小物。`, f.id);
+          },
+        },
+        {
+          t: '说明白：只做同道',
+          res: `你把话说得很软。${f.name}听完点了点头，把灯收了回去：「好。那就不耽误你赶路。」`,
+          fx: (s) => {
+            addFavor(s, f.id, -2);
+            log(s, 'bond', `${f.name}在路上等你，你把话说清楚，只做同道。`, f.id);
+          },
+        },
+      ],
+    };
+  }
+  // 熟人顺路来坐
+  return {
+    id: 'visit_drop',
+    sig: true,
+    noVoice: true,
+    scenes: ['map'],
+    scene: 'map',
+    kicker: '人物 · 顺路来访',
+    title: '有人来坐',
+    body: `${f.name}（${f.archName} · ${rel}）提着一壶热水路过洞府，见门开着，就在门槛外停了停：「顺路来看看你。讨口水喝，成不成？」<br><br>壶嘴还冒着一点白气，${P}把两只粗碗摆在门边，等你让不让进门。`,
+    opts: [
+      {
+        t: '留他坐一会儿（−1 年 · 亲疏 +6）',
+        res: `你们在门口坐了大半年。水喝完了，话没说完。${f.name}走的时候说：「下回我带茶叶来。」`,
+        fx: (s) => {
+          spend(s, 1);
+          addFavor(s, f.id, 6);
+          log(s, 'bond', `${f.name}顺路来坐，你留他喝了半年茶。`, f.id);
+        },
+      },
+      {
+        t: '改日再叙（亲疏 +1）',
+        res: `${f.name}把壶提起来，笑了笑：「行，你忙。」`,
+        fx: (s) => {
+          addFavor(s, f.id, 1);
+          log(s, 'bond', `${f.name}顺路来访，你改日再叙。`, f.id);
+        },
+      },
+    ],
+  };
+}
+
 EVENTS.push(
   {
     id: 'e_pursuit',
@@ -6073,6 +6251,16 @@ export function drawEvent(state, sceneId, force = false) {
   if (l.year >= 21 && !wayPickDue(state) && !LEDGER_OPENERS.some((e) => l.seen[e.id])) {
     const firstOpen = ledgerOpenerFor(state, sceneId);
     if (firstOpen) return firstOpen;
+  }
+
+  // 0.0047) 人物主动来访：只在地图上，按本事与人缘来，不靠随机池。
+  //         主线和日常几乎年年占满槽位，不给独立卡位的话人物系统就像不存在。
+  //         两年一次；排在 H-01 之前，只在 19 岁后生效，不挡开门序列。
+  const visitor = socialVisitFor(state, sceneId);
+  if (visitor) {
+    l.evCount += 1;
+    l.lastEv = l.year;
+    return sceneId ? { ...visitor, scene: sceneId } : visitor;
   }
 
   // 0.0048) R-27 B-02：H-01 首三年钩子独立卡位（r27_h01_*）。

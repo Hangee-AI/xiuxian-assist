@@ -15,6 +15,7 @@ import {
   ensure,
   initWorld,
   addFavor,
+  favorTier,
   addLingshi,
   addSpanYears,
   addIntent,
@@ -102,10 +103,9 @@ function candidates(state) {
   const w = initWorld(state);
   const fav = (f) => (l.people[f.id] && l.people[f.id].favor) || 0;
   const seen = (f) => !!(l.met[f.id] || fav(f) > 0 || (f.bond || 0) > 0);
-  const alive = (w.folk || []).filter((f) => f.state === '在山里');
-  alive.sort((a, b) => (seen(b) ? 1 : 0) - (seen(a) ? 1 : 0)
-    || fav(b) - fav(a)
-    || (b.bond || 0) - (a.bond || 0));
+  // 命里人只能从「这一世真正打过交道的人」里选：没见过、没说过话的不配上这张卡。
+  const alive = (w.folk || []).filter((f) => f.state === '在山里' && seen(f));
+  alive.sort((a, b) => fav(b) - fav(a) || (b.bond || 0) - (a.bond || 0));
   return alive.slice(0, 3);
 }
 
@@ -131,6 +131,14 @@ export function fatePick(state) {
   if (l.year < 22 || l.year > 40) return null;
   const list = candidates(state);
   if (!list.length) return null;
+  const favOf = (f) => (l.people[f.id] && l.people[f.id].favor) || 0;
+  const relChip = (f) => {
+    const v = favOf(f);
+    return v > 0 ? `${favorTier(v).name} · 亲疏 ${Math.round(v)}` : '见过面';
+  };
+  const knownLine = list.length === 1
+    ? `这些年，真正和你有过往来的，只有${list[0].name}。`
+    : `这些年，真正和你有过往来的，是${list.map((f) => f.name).join('、')}。`;
   return {
     id: 'fate_pick',
     sig: true,
@@ -140,12 +148,12 @@ export function fatePick(state) {
     kicker: '命里人 · 立命',
     title: '这一世，谁与你有关',
     body:
-      '山里有七个人。你能叫出名字的，未必有几个。<br><br>' +
+      `${knownLine}<br><br>` +
       '但总有一个，会在你往后的几十年里反复出现——不是巧合，是你自己一步一步走过去的。<br><br>' +
       '你这一世，愿意把谁记在心里？<br><br>廊下的灯芯爆了一下，执事翻页的手停在半空，风从窗缝进来，把纸角吹起又落下，等你开口。窗外山风把檐下的铜铃吹得轻响，窗纸又响了一声。',
     opts: [
       ...list.map((f) => ({
-        t: `${f.name} · ${f.archName}<i class="ev-chip">${f.want}</i>`,
+        t: `${f.name} · ${f.archName}<i class="ev-chip">${relChip(f)}</i>`,
         res: (s) => {
           const out = startFate(s, f.id, f);
           // 没被认下的那几个人，留给大限页那句「没走的那条路」。一世最多记两个。
