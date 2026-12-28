@@ -2572,6 +2572,19 @@ function duel3dFoeKind(duel) {
   return 'human';
 }
 
+function duel3dApplyIntent(api, duel) {
+  if (!api || !api.setIntent) return;
+  try {
+    const intent = life.duelIntentView(duel);
+    api.setIntent({ type: (intent && intent.type) || 'strike', name: intent && intent.name });
+  } catch (e) { /* 意图提示失败不影响斗法 */ }
+}
+function duel3dMaybeIntro(api) {
+  if (!api || !api.intro || !cardDuelCtx || cardDuelCtx.intro3d) return;
+  cardDuelCtx.intro3d = true;
+  try { api.intro(); } catch (e) { /* 开场入景失败不拦斗法 */ }
+}
+
 function ensureDuel3d(duel) {
   const layer = ensureCardDuelLayer();
   const host = layer.querySelector('#duel3d-host');
@@ -2590,6 +2603,8 @@ function ensureDuel3d(duel) {
       layer.classList.remove('cd-loading3d');
       layer.classList.add('cd-mode-3d');
       detachDuelStage();
+      duel3dApplyIntent(cached, duel);
+      duel3dMaybeIntro(cached);
       return Promise.resolve(true);
     }
     return DUEL3D.loading;
@@ -2628,6 +2643,8 @@ function ensureDuel3d(duel) {
           layer.classList.remove('cd-loading3d');
           layer.classList.add('cd-mode-3d');
           detachDuelStage();
+          duel3dApplyIntent(api, duel);
+          duel3dMaybeIntro(api);
           // 清掉 2D 舞台可能留在人物上的内联位移
           layer.querySelectorAll('.cd-fighter, .cd-art-wrap, .cd-fig-art, .cd-foe-art, .cd-sil').forEach((n) => {
             n.style.transform = '';
@@ -2692,6 +2709,7 @@ function renderCardDuel(duel, settle, hit) {
   const chance = life.duelWinChance(duel);
   const acts = life.duelActions(duel);
   const intent = life.duelIntentView(duel);
+  const intentType = ['strike', 'heavy', 'guard', 'charge', 'drain', 'feint'].includes(intent && intent.type) ? intent.type : 'strike';
   const pPct = Math.max(0, Math.min(100, (p.hp / p.hpMax) * 100));
   const fPct = Math.max(0, Math.min(100, (f.hp / f.hpMax) * 100));
   const bg = duelBgFor(duel);
@@ -2705,7 +2723,7 @@ function renderCardDuel(duel, settle, hit) {
     </div>` : '';
   const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
   const intentBlock = v2
-    ? `<div class="cd-intent-box">
+    ? `<div class="cd-intent-box intent-${intentType}">
         <div class="cd-intent-title">动向 · ${duelEsc(intent.name)}${intent.power ? ` <span>约 ${intent.power}</span>` : ''}</div>
         <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
       </div>`
@@ -2733,7 +2751,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-who"><b>${duelEsc(p.name)}</b><span>${duelEsc(p.rankName || '')}</span></div>
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${pPct}%"></i></div><em>${Math.max(0, Math.round(p.hp))}/${p.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, p.momentum))}%"></i></div><em>${Math.round(p.momentum)}</em></div>
-          <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}${duel.fate ? `<span class="cd-tag fate">命格 · ${duelEsc(duel.fate.name)}</span>` : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
+          <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}${duel.fate ? `<span class="cd-tag fate">命格 · ${duelEsc(duel.fate.name)}</span>` : ''}${p.charm > 0 ? `<span class="cd-tag">符 ${p.charm}</span>` : ''}${p.pill > 0 ? `<span class="cd-tag">丹 ${p.pill}</span>` : ''}</div>
           <div class="cd-stat mini"><span>${iconHtml('sword', 12)}剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
         </div>
         <div class="cd-fig-art" aria-hidden="true"><div class="cd-art-wrap"></div></div>
@@ -2743,7 +2761,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-who"><b>${duelEsc(f.name)}</b><span>${duelEsc(f.sub || '')}</span></div>
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
           <div class="cd-stat"><span>势</span><div class="cd-bar mom"><i style="width:${Math.max(0, Math.min(100, f.momentum))}%"></i></div><em>${Math.round(f.momentum)}</em></div>
-          <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent">动向 · ${duelEsc(intent.name)}</span></div>
+          <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent intent-${intentType}">动向 · ${duelEsc(intent.name)}</span></div>
           ${intentBlock}
         </div>
         <div class="cd-fig-art" aria-hidden="true"><div class="cd-art-wrap"><img class="cd-foe-art" src="${foeArt.src}" alt="${duelEsc(f.name)}" draggable="false"></div></div>

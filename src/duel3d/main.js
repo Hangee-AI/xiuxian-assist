@@ -129,9 +129,9 @@ function layoutStage() {
   const w = innerWidth || 1440;
   const h = innerHeight || 900;
   portrait = w / h < 0.82;
-  home.me.set(portrait ? -0.66 : -1.25, 0, portrait ? 0.22 : 0);
-  home.foe.set(portrait ? 0.62 : 1.18, 0, portrait ? -0.22 : 0);
-  cam.baseDist = portrait ? 9.6 : 7.3;
+  home.me.set(portrait ? -0.72 : -1.25, 0, portrait ? 0.22 : 0);
+  home.foe.set(portrait ? 0.54 : 1.18, 0, portrait ? -0.22 : 0);
+  cam.baseDist = portrait ? 10.8 : 7.3;
   cam.y = portrait ? 1.48 : 1.48;
   cam.lookY = portrait ? 1.06 : 1.08;
   applyHomeIfIdle();
@@ -219,7 +219,66 @@ const glowTex = makeGlowTex();
 const slashTex = makeSlashTex();
 const shadowTex = makeShadowTex();
 
+/* 林间氛围：贴地薄雾 + 浮尘，给 3D 舞台纵深与呼吸感 */
+const mistLayer = [];
+const motes = (() => {
+  const count = 64;
+  const geo = new THREE.BufferGeometry();
+  const arr = new Float32Array(count * 3);
+  const seeds = [];
+  for (let i = 0; i < count; i++) {
+    arr[i * 3] = (Math.random() - 0.5) * 8.5;
+    arr[i * 3 + 1] = 0.25 + Math.random() * 2.7;
+    arr[i * 3 + 2] = -1.8 + Math.random() * 3.4;
+    seeds.push({ x: arr[i * 3], y: arr[i * 3 + 1], z: arr[i * 3 + 2], p: Math.random() * 6.28, s: 0.4 + Math.random() * 0.6 });
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const mat = new THREE.PointsMaterial({
+    size: 0.05, map: glowTex, color: 0xdceccf, transparent: true, opacity: 0.42,
+    depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  pts.renderOrder = 8;
+  scene.add(pts);
+  return { pts, arr, seeds, count };
+})();
+for (let i = 0; i < 8; i++) {
+  const mat = new THREE.SpriteMaterial({
+    map: glowTex, color: 0x9fb8ad, transparent: true, opacity: 0.055 + Math.random() * 0.04,
+    depthWrite: false, depthTest: true,
+  });
+  const sp = new THREE.Sprite(mat);
+  const sc = 2.6 + Math.random() * 2.8;
+  sp.scale.set(sc * 1.9, sc * 0.55, 1);
+  const x = (Math.random() - 0.5) * 8;
+  sp.position.set(x, 0.3 + Math.random() * 0.45, -2.9 + Math.random() * 2.1);
+  sp.renderOrder = 6;
+  scene.add(sp);
+  mistLayer.push({ sp, x, v: 0.05 + Math.random() * 0.07, ph: Math.random() * 6.28 });
+}
+function updateAtmosphere(dt) {
+  if (!dt) return;
+  const t = performance.now() / 1000;
+  for (const m of mistLayer) {
+    m.x += m.v * dt;
+    if (m.x > 4.8) m.x = -4.8;
+    m.sp.position.x = m.x;
+    m.sp.position.y = 0.38 + Math.sin(t * 0.18 + m.ph) * 0.07;
+  }
+  const p = motes.pts.geometry.attributes.position;
+  for (let i = 0; i < motes.count; i++) {
+    const s = motes.seeds[i];
+    let y = s.y + ((t * 0.13 * s.s) % 2.6);
+    if (y > 3.0) y -= 2.7;
+    motes.arr[i * 3 + 1] = Math.max(0.2, y - 0.25 + 0.25);
+    motes.arr[i * 3] = s.x + Math.sin(t * 0.35 + s.p) * 0.28;
+  }
+  p.needsUpdate = true;
+}
+
 const fxList = [];
+let impactCount = 0;
 function addFx(mesh, life, update) {
   scene.add(mesh);
   fxList.push({ mesh, t: 0, life, update });
@@ -257,6 +316,46 @@ function spawnSlash(pos, dir = 1, color = 0xdff0ff, big = false) {
     o.mesh.material.opacity = (1 - e) * 0.8;
   });
 }
+function spawnClaw(pos, dir = -1, color = 0xff7a5c, big = false) {
+  for (let i = 0; i < 3; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      map: slashTex, color, transparent: true, opacity: 0.9, depthWrite: false,
+      depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    m.position.set(pos.x + (i - 1) * 0.09, pos.y + (i - 1) * 0.17, pos.z + 0.58 + i * 0.04);
+    const d = dir * (i === 1 ? 1 : -1);
+    const bw = big ? 2.15 : 1.55;
+    const bh = big ? 1.9 : 1.35;
+    m.scale.set(bw * d, bh, 1);
+    m.rotation.z = (dir < 0 ? 0.42 : -0.42) + (i - 1) * 0.18;
+    m.renderOrder = 33;
+    addFx(m, big ? 0.36 : 0.28, (k, o) => {
+      const e = easeOut(k);
+      o.mesh.scale.set(bw * d * (0.76 + e * 0.42), bh * (0.76 + e * 0.42), 1);
+      o.mesh.material.opacity = (1 - e) * 0.85;
+    });
+  }
+}
+function spawnDashStreaks(x0, dir = 1, color = 0xcfeaff) {
+  for (let i = 0; i < 4; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.3, depthWrite: false, depthTest: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.012), mat);
+    const x = x0 - dir * (0.05 + i * 0.07 + Math.random() * 0.06);
+    const y = 0.56 + i * 0.22 + Math.random() * 0.05;
+    const z = 0.36 + Math.random() * 0.12;
+    m.position.set(x, y, z);
+    m.renderOrder = 28;
+    addFx(m, 0.16 + Math.random() * 0.04, (k, o) => {
+      const e = easeOut(k);
+      o.mesh.position.x = x - dir * (0.36 * e + i * 0.06);
+      o.mesh.material.opacity = (1 - e) * 0.3;
+    });
+  }
+}
 function spawnDamageNum(text, pos, color = '#ffe9c4', crit = false) {
   if (!text) return;
   const c = document.createElement('canvas');
@@ -276,7 +375,7 @@ function spawnDamageNum(text, pos, color = '#ffe9c4', crit = false) {
   const sp = new THREE.Sprite(mat);
   sp.position.copy(pos);
   sp.renderOrder = 40;
-  const base = crit ? 0.70 : 0.56;
+  const base = crit ? 0.60 : 0.54;
   sp.scale.set(base * 2.2, base, 1);
   const y0 = pos.y;
   addFx(sp, crit ? 1.1 : 0.95, (k, o) => {
@@ -620,10 +719,12 @@ async function setupFoe(kind) {
   if (foeActor) {
     scene.remove(foeActor.holder);
     foeActor = null;
+    foeTell.owner = null; foeTell.group = null; foeTell.ring = null; foeTell.glow = null;
   }
   foeKind = nextKind;
   foeActor = await makeFoeActor(foeKind);
   foeActor.holder.position.copy(home.foe);
+  ensureFoeTell();
 }
 
 /* ------------------------------ 剑光拖尾 ------------------------------ */
@@ -682,6 +783,87 @@ const ELEMENT_COLOR = {
   metal: 0xdce9f4, wood: 0x8fe0a0, water: 0x82bff0, fire: 0xff8e5a, earth: 0xd9b77c,
 };
 
+/* 敌方读招提示：脚下意图环 + 头部灵光，颜色与父层动向一致 */
+const INTENT_COLOR = {
+  strike: 0xff7a5c, heavy: 0xffb04a, charge: 0xffd36b,
+  guard: 0x86bfe8, feint: 0xb890ff, drain: 0xd86a8a,
+};
+let foeIntent = 'strike';
+const foeTell = { group: null, ring: null, glow: null, owner: null, t: 0, scale: 1 };
+function applyTellColor() {
+  const c = INTENT_COLOR[foeIntent] || INTENT_COLOR.strike;
+  if (foeTell.ring) foeTell.ring.material.color.setHex(c);
+  if (foeTell.glow) foeTell.glow.material.color.setHex(c);
+}
+function ensureFoeTell() {
+  if (!foeActor) return;
+  if (foeTell.group && foeTell.owner === foeActor) return;
+  if (foeTell.group && foeTell.group.parent) foeTell.group.parent.remove(foeTell.group);
+  const sc = clamp(foeActor.height / 1.85, 0.82, 1.32);
+  const group = new THREE.Group();
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: INTENT_COLOR[foeIntent] || INTENT_COLOR.strike, transparent: true, opacity: 0.55,
+    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.52, 44), ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.05;
+  ring.renderOrder = 11;
+  ring.scale.setScalar(sc);
+  const glowMat = new THREE.SpriteMaterial({
+    map: glowTex, color: INTENT_COLOR[foeIntent] || INTENT_COLOR.strike, transparent: true, opacity: 0.72,
+    depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+  });
+  const glow = new THREE.Sprite(glowMat);
+  glow.position.set(-0.08, foeActor.height * 0.72, 0.06);
+  glow.scale.setScalar(0.42 * sc);
+  glow.renderOrder = 28;
+  group.add(ring, glow);
+  foeActor.holder.add(group);
+  foeTell.group = group; foeTell.ring = ring; foeTell.glow = glow; foeTell.owner = foeActor; foeTell.t = 0; foeTell.scale = sc;
+  applyTellColor();
+}
+function setFoeIntent(intent) {
+  const type = typeof intent === 'string' ? intent : (intent && (intent.type || intent.id)) || 'strike';
+  const next = INTENT_COLOR[type] ? type : 'strike';
+  const changed = next !== foeIntent;
+  foeIntent = next;
+  ensureFoeTell();
+  applyTellColor();
+  if (changed && foeActor && !foeActor.dead) {
+    const c = INTENT_COLOR[foeIntent];
+    spawnRing(new THREE.Vector3(foeActor.holder.position.x, 0, 0.2), c, 1.25, 0.34);
+    spawnBurst(new THREE.Vector3(foeActor.holder.position.x - 0.05, foeActor.height * 0.7, 0.3), c, 0.55, 0.3);
+  }
+}
+function updateFoeTell(dt) {
+  if (!foeTell.group || !foeTell.ring || foeTell.owner !== foeActor) return;
+  if (!foeActor) return;
+  foeTell.group.visible = !foeActor.dead;
+  foeTell.t += dt;
+  const t = foeTell.t;
+  const heavy = foeIntent === 'heavy' || foeIntent === 'charge';
+  const feint = foeIntent === 'feint';
+  foeTell.ring.rotation.z = t * (heavy ? 0.9 : 0.42);
+  const base = foeTell.scale;
+  foeTell.ring.scale.setScalar(base * (1 + (heavy ? 0.12 : 0.055) * Math.sin(t * (heavy ? 5.0 : 3.0))));
+  foeTell.ring.material.opacity = feint ? 0.28 + 0.3 * Math.abs(Math.sin(t * 7.2)) : 0.55;
+  foeTell.glow.scale.setScalar(0.42 * base * (1 + 0.16 * Math.sin(t * (heavy ? 5.4 : 2.6))));
+  foeTell.glow.material.opacity = feint ? 0.35 + 0.4 * Math.abs(Math.sin(t * 7.2)) : 0.72;
+  foeTell.glow.position.y = foeActor.height * 0.72 + Math.sin(t * 1.6) * 0.03;
+}
+
+/* 开场入景：镜头拉近 + 主角横剑戒备 + 敌方脚下威势环 */
+let introT = 0;
+function playIntro() {
+  if (!heroActor || !foeActor || busy) return;
+  introT = 1.4;
+  const c = INTENT_COLOR[foeIntent] || INTENT_COLOR.strike;
+  spawnRing(new THREE.Vector3(home.me.x, 0, 0.2), 0xbfe0ff, 1.25, 0.46);
+  spawnRing(new THREE.Vector3(home.foe.x, 0, 0.2), c, 1.9, 0.5);
+  spawnBurst(new THREE.Vector3(home.foe.x - 0.1, foeActor.height * 0.62, 0.3), c, 0.7, 0.42);
+}
+
 async function moveX(actor, toX, dur, ease = easeOut) {
   const from = actor.holder.position.x;
   await tween(dur, (k) => {
@@ -714,6 +896,7 @@ async function hitFoeReaction(actor, power = 1, big = false) {
 }
 function impactFx(pos, color = 0xffe6c0, opts = {}) {
   const big = !!opts.big;
+  impactCount++;
   spawnSlash(new THREE.Vector3(pos.x, 1.14, 0.2), opts.dir || 1, color, big);
   spawnSparks(new THREE.Vector3(pos.x, 1.16, 0.35), color, big ? 34 : 20, big ? 1.3 : 0.9);
   spawnBurst(new THREE.Vector3(pos.x, 1.18, 0.45), color, big ? 0.85 : 0.4, big ? 0.3 : 0.2);
@@ -728,6 +911,8 @@ function impactFx(pos, color = 0xffe6c0, opts = {}) {
 
 async function resetActors() {
   resetTrail();
+  ensureFoeTell();
+  if (foeTell.group) foeTell.group.visible = true;
   for (const a of [heroActor, foeActor]) {
     if (!a) continue;
     a.holder.position.copy(a.isHero ? home.me : home.foe);
@@ -764,6 +949,8 @@ async function attackExchange(opts) {
   let numShown = false;
 
   spawnBurst(new THREE.Vector3(home.me.x + 0.2, 0.14, 0.25), 0x9db3a8, 0.5, 0.36);
+  spawnDashStreaks(home.me.x, 1, col);
+  trailMat.color.setHex(col);
   await moveX(hero, closeX, 0.16, easeOut);
   trailOn = true;
   playClip(hero, 'Sword_Regular_A', { dur: 0.36, fade: 0.02, restart: true });
@@ -794,6 +981,7 @@ async function attackExchange(opts) {
     await wait(0.08);
   }
   trailOn = false;
+  trailMat.color.setHex(0xcfeaff);
   playClip(hero, 'Sword_Idle', { loop: true, fade: 0.14 });
   await moveX(hero, home.me.x, 0.24, easeIO);
 }
@@ -813,27 +1001,40 @@ async function guardExchange(opts) {
     playClip(hero, 'Sword_Idle', { loop: true, fade: 0.14 });
     return;
   }
-  const closeX = home.me.x + (foe.height > 2.1 ? 1.02 : 1.14);
-  await moveX(foe, closeX, 0.2, easeIn);
+  const gcol = INTENT_COLOR[foeIntent] || 0xff7a5c;
+  const closeX = home.me.x + (foe.height > 2.1 ? 1.24 : 1.14);
+  if (!foe.isHuman) {
+    await tween(0.16, (k) => { const e = easeOut(k); foe.body.position.x = 0.2 * e; foe.body.rotation.z = -0.09 * e; });
+    tween(0.19, (k) => { const e = k; foe.body.position.x = 0.2 - 0.42 * e; foe.body.rotation.z = -0.09 + 0.31 * e; });
+  }
+  await moveX(foe, closeX, foe.isHuman ? 0.2 : 0.19, easeIn);
   if (foe.isHuman) playClip(foe, 'Sword_Regular_B', { dur: 0.36, fade: 0.03, restart: true });
   await wait(0.17);
+  if (!foe.isHuman) spawnClaw(new THREE.Vector3(home.me.x + 0.3, 1.14, 0.24), -1, gcol, false);
   impactFx(new THREE.Vector3(home.me.x + 0.42, 1.18, 0.28), 0xffe2a8, { dir: -1, big: false });
   flashActor(hero, 0xfff4d8, 0.16);
+  if (!foe.isHuman) tween(0.16, (k) => { foe.body.position.x -= 0.14 * Math.sin(k * Math.PI); });
   spawnRing(new THREE.Vector3(home.me.x + 0.2, 0, 0.2), 0xbfe8d0, 2.0, 0.35);
   shakeCamera(0.04);
   if (counter) {
     if (foe.isHuman) playClip(foe, 'Hit_Knockback', { dur: 0.5, fade: 0.03 });
+    else tween(0.14, (k) => { const e = easeOut(k); foe.body.position.x = -0.24 * (1 - e); foe.body.rotation.z = 0.22 * (1 - e); });
     spawnBurst(new THREE.Vector3(home.me.x + 0.5, 1.2, 0.35), 0xbfe8d0, 1.05, 0.3);
     spawnDamageNum('拆招', new THREE.Vector3(home.me.x + 0.25, 1.8, 0.58), '#c8f1d8', true);
     await wait(0.16);
     trailOn = true;
+    const ccol = ELEMENT_COLOR[opts.element] || 0xd8f4e4;
+    trailMat.color.setHex(ccol);
+    spawnDashStreaks(home.me.x + 0.1, 1, ccol);
+    const hitX = foe.holder.position.x - (foe.height > 2.1 ? 1.06 : 0.92);
     playClip(hero, 'Sword_Regular_A', { dur: 0.34, fade: 0.02, restart: true });
-    await moveX(hero, home.me.x + 0.62, 0.1, easeOut);
-    await wait(0.07);
+    await moveX(hero, hitX, 0.12, easeOut);
+    await wait(0.08);
     impactFx(new THREE.Vector3(foe.holder.position.x - 0.45, 1.12, 0.2), 0xffe6b0, { big: true });
     hitFoeReaction(foe, 1.2, false);
     if (foeDmg > 0) spawnDamageNum(`−${foeDmg}`, new THREE.Vector3(foe.holder.position.x - 0.42, 1.72, 0.58), '#ffd27a', true);
     trailOn = false;
+    trailMat.color.setHex(0xcfeaff);
     await wait(0.22);
     await moveX(hero, home.me.x, 0.22, easeIO);
   } else {
@@ -847,6 +1048,10 @@ async function guardExchange(opts) {
       spawnDamageNum('格挡', new THREE.Vector3(home.me.x + 0.2, 1.72, 0.58), '#c8f1d8', false);
       await wait(0.18);
     }
+  }
+  if (!foe.isHuman) {
+    const rz = foe.body.rotation.z, px = foe.body.position.x;
+    tween(0.22, (k) => { const e = easeIO(k); foe.body.rotation.z = rz * (1 - e); foe.body.position.x = px * (1 - e); });
   }
   await moveX(foe, home.foe.x, 0.24, easeIO);
   if (foe.isHuman && !foe.dead) playClip(foe, 'Sword_Idle', { loop: true, fade: 0.16 });
@@ -895,33 +1100,57 @@ async function enemyExchange(opts) {
   const hero = heroActor;
   const foe = foeActor;
   if (foe.dead) return;
-  spawnRing(new THREE.Vector3(home.foe.x, 0, 0.2), 0xd85a44, 1.6, 0.32);
-  spawnBurst(new THREE.Vector3(foe.holder.position.x - 0.45, 1.15, 0.35), 0xff6b52, 0.85, 0.3);
-  await wait(0.18);
-  const closeX = home.me.x + (foe.height > 2.1 ? 1.02 : 1.14);
-  if (!foe.isHuman) tween(0.18, (k) => { foe.body.rotation.z = -0.14 * Math.sin(k * Math.PI); });
-  await moveX(foe, closeX, 0.18, easeIn);
-  if (foe.isHuman) playClip(foe, 'Sword_Regular_B', { dur: 0.36, fade: 0.03, restart: true });
-  await wait(0.17);
+  const col = INTENT_COLOR[foeIntent] || 0xff7a5c;
+  const heavy = foeIntent === 'heavy' || foeIntent === 'charge';
+  spawnRing(new THREE.Vector3(home.foe.x, 0, 0.2), col, heavy ? 2.1 : 1.6, 0.36);
+  spawnBurst(new THREE.Vector3(foe.holder.position.x - 0.45, 1.15, 0.35), col, heavy ? 1.0 : 0.85, 0.3);
+  if (!foe.isHuman) {
+    // 妖兽无骨骼：起手后坐蓄力，再压低前扑，靠身位与倾角演足一扑
+    await tween(0.2, (k) => { const e = easeOut(k); foe.body.position.x = 0.26 * e; foe.body.rotation.z = -0.11 * e; });
+    await wait(0.06);
+  } else {
+    await wait(0.16);
+  }
+  const closeX = home.me.x + (foe.height > 2.1 ? 1.24 : 1.14);
+  if (!foe.isHuman) {
+    tween(0.17, (k) => { foe.body.position.x = 0.26 - 0.5 * k; foe.body.rotation.z = -0.11 + 0.37 * k; });
+    await moveX(foe, closeX, 0.17, easeIn);
+  } else {
+    playClip(foe, 'Sword_Regular_B', { dur: 0.36, fade: 0.03, restart: true });
+    await moveX(foe, closeX, 0.18, easeIn);
+    await wait(0.17);
+  }
   const hurt = opts.hit && opts.hit.meDmg > 0;
+  if (!foe.isHuman) {
+    spawnClaw(new THREE.Vector3(home.me.x + 0.26, 1.15, 0.22), -1, col, heavy);
+    if (heavy) spawnRing(new THREE.Vector3(home.me.x + 0.1, 0, 0.2), col, 2.2, 0.36);
+  }
   if (hurt) {
     impactFx(new THREE.Vector3(home.me.x + 0.34, 1.12, 0.25), 0xff8a68, { dir: -1, big: false });
     flashActor(hero, 0xff8e70, 0.24);
     if (hero.isHuman) playClip(hero, 'Hit_Chest', { dur: 0.36, fade: 0.03, restart: true });
     tween(0.28, (k) => { hero.holder.position.x = home.me.x - 0.34 * Math.sin(k * Math.PI); });
     spawnDamageNum(`−${Math.round(opts.hit.meDmg)}`, new THREE.Vector3(home.me.x + 0.16, 1.72, 0.58), '#ff9c84', false);
-    shakeCamera(0.055);
+    shakeCamera(heavy ? 0.065 : 0.055);
+    if (heavy) pushCamera(0.16, 0.1, 0.22);
     await wait(0.26);
   } else {
     spawnSparks(new THREE.Vector3(home.me.x + 0.4, 1.14, 0.3), 0xffe2a8, 16, 0.9);
     spawnBurst(new THREE.Vector3(home.me.x + 0.4, 1.14, 0.3), 0xffe2a8, 0.75, 0.22);
+    spawnRing(new THREE.Vector3(home.me.x + 0.2, 0, 0.2), 0xbfe8d0, 1.8, 0.32);
     spawnDamageNum('格挡', new THREE.Vector3(home.me.x + 0.16, 1.72, 0.58), '#c8f1d8', false);
     shakeCamera(0.028);
+    if (!foe.isHuman) tween(0.16, (k) => { foe.body.position.x -= 0.14 * Math.sin(k * Math.PI); });
     await wait(0.2);
   }
-  await moveX(foe, home.foe.x, 0.22, easeIO);
+  if (!foe.isHuman) {
+    const rz = foe.body.rotation.z, px = foe.body.position.x;
+    tween(0.24, (k) => { const e = easeIO(k); foe.body.rotation.z = rz * (1 - e); foe.body.position.x = px * (1 - e); });
+  }
+  await moveX(foe, home.foe.x, 0.24, easeIO);
   if (foe.isHuman) playClip(foe, 'Sword_Idle', { loop: true, fade: 0.14 });
   if (hero.isHuman) playClip(hero, 'Sword_Idle', { loop: true, fade: 0.16 });
+  await wait(0.08);
 }
 
 async function finishWin() {
@@ -943,6 +1172,7 @@ async function finishWin() {
     spawnBurst(new THREE.Vector3(home.foe.x, 1.0, 0.3), 0xffd9a0, 1.4, 0.5);
   }
   playClip(hero, 'Sword_Idle', { loop: true, fade: 0.14 });
+  pushCamera(0.16, 0.18, 0.28);
   await wait(1.15);
 }
 async function finishLose() {
@@ -990,13 +1220,16 @@ const api = {
   ready: false,
   setSpeed(v) { timeSpeed = Math.max(0, Math.min(4, Number(v) || 0)); return timeSpeed; },
   pause(on = true) { timeSpeed = on ? 0 : 1; },
+  setIntent(intent) { setFoeIntent(intent); return foeIntent; },
+  intro() { playIntro(); return true; },
   state() {
     return {
-      ready: api.ready, busy, foeKind, element, portrait,
+      ready: api.ready, busy, foeKind, element, portrait, intent: foeIntent,
+      introT: +introT.toFixed(2),
       meX: heroActor ? +heroActor.holder.position.x.toFixed(2) : null,
       foeX: foeActor ? +foeActor.holder.position.x.toFixed(2) : null,
       foeKindNow: foeActor ? foeActor.kind : null,
-      fx: fxList.length, trail: trailOn,
+      fx: fxList.length, trail: trailOn, impacts: impactCount,
     };
   },
   async setup(o = {}) {
@@ -1036,8 +1269,11 @@ function frame() {
   if (foeActor && !foeActor.isHuman && !foeActor.dead) {
     const tt = performance.now() / 1000;
     foeActor.root.rotation.z = Math.sin(tt * 1.15) * 0.016;
+    foeActor.root.rotation.y = Math.sin(tt * 0.55) * 0.035;
     foeActor.root.position.y = foeActor.baseRootY + Math.sin(tt * 1.7) * 0.012;
   }
+  updateFoeTell(dt);
+  updateAtmosphere(dt);
 
   // 受击闪白衰减
   for (const a of [heroActor, foeActor]) {
@@ -1073,11 +1309,13 @@ function frame() {
 
   updateTrail(dt);
 
+  if (introT > 0) introT = Math.max(0, introT - dt);
+  const introE = easeOut(clamp(introT / 1.4, 0, 1));
   cam.shake *= Math.exp(-dt * 11);
   const jx = (Math.random() - 0.5) * cam.shake * 2;
   const jy = (Math.random() - 0.5) * cam.shake * 2;
-  camera.position.set(jx, cam.y + jy, cam.baseDist - cam.push);
-  camera.lookAt(0, cam.lookY, 0);
+  camera.position.set(jx, cam.y + jy + introE * 0.22, cam.baseDist - cam.push + introE * (portrait ? 1.25 : 1.75));
+  camera.lookAt(0, cam.lookY + introE * 0.05, 0);
 
   renderer.render(scene, camera);
 }
@@ -1098,6 +1336,7 @@ async function boot() {
     foeActor = await makeFoeActor(foeKind);
     foeActor.homeX = home.foe.x;
     foeActor.holder.position.copy(home.foe);
+    ensureFoeTell();
     api.ready = true;
     frame();
   } catch (e) {

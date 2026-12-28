@@ -3047,6 +3047,19 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
 .cd-intent-box .cd-intent-hint { margin-top: 2px; font-size: 10.5px; color: rgba(226, 217, 200, .62); }
 .cd-intent-box .cd-intent-counter { margin-top: 2px; font-size: 10.5px; color: #a9dcb4; }
 .cd-intent-box .cd-intent-counter b { font-weight: 400; color: #f0d59a; }
+/* 动向配色：脚下告诉玩家对方要出什么招，和 3D 意图环同色 */
+.cd-intent-box.intent-strike, .cd-intent-box.intent-drain { border-color: rgba(255, 122, 92, .48); background: rgba(255, 122, 92, .09); }
+.cd-intent-box.intent-strike .cd-intent-title, .cd-intent-box.intent-drain .cd-intent-title { color: #ff9c85; }
+.cd-intent-box.intent-heavy, .cd-intent-box.intent-charge { border-color: rgba(255, 176, 74, .52); background: rgba(255, 176, 74, .1); }
+.cd-intent-box.intent-heavy .cd-intent-title, .cd-intent-box.intent-charge .cd-intent-title { color: #ffd089; }
+.cd-intent-box.intent-guard { border-color: rgba(134, 191, 232, .48); background: rgba(134, 191, 232, .09); }
+.cd-intent-box.intent-guard .cd-intent-title { color: #a8d0ee; }
+.cd-intent-box.intent-feint { border-color: rgba(184, 144, 255, .48); background: rgba(184, 144, 255, .09); }
+.cd-intent-box.intent-feint .cd-intent-title { color: #cbb0ff; }
+.cd-tag.intent.intent-strike, .cd-tag.intent.intent-drain { border-color: rgba(255, 122, 92, .45); color: #ff9c85; }
+.cd-tag.intent.intent-heavy, .cd-tag.intent.intent-charge { border-color: rgba(255, 176, 74, .5); color: #ffd089; }
+.cd-tag.intent.intent-guard { border-color: rgba(134, 191, 232, .45); color: #a8d0ee; }
+.cd-tag.intent.intent-feint { border-color: rgba(184, 144, 255, .45); color: #cbb0ff; }
 
 /* 底部：左边一句一句的战斗记录，右边出招；像视觉小说底栏，不是弹窗 */
 .cd-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
@@ -3223,7 +3236,7 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
 #card-duel.cd-mode-3d .cd-who span { color: rgba(226, 217, 200, .56); }
 #card-duel.cd-mode-3d .cd-stat { grid-template-columns: 28px minmax(86px, 150px) auto; gap: 6px; margin-top: 5px; }
 #card-duel.cd-mode-3d .cd-bar { background: rgba(0, 0, 0, .58); box-shadow: inset 0 0 0 1px rgba(232, 201, 138, .16); }
-#card-duel.cd-mode-3d .cd-stat.mini { border-top: 0; padding-top: 0; opacity: .8; }
+#card-duel.cd-mode-3d .cd-stat.mini { display: none; }
 #card-duel.cd-mode-3d .cd-foe-fig .cd-intent-box { max-width: 220px; margin-left: auto; background: rgba(7, 9, 12, .44);
   border-color: rgba(214, 150, 108, .28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 #card-duel.cd-mode-3d .cd-bottom { display: flex; flex-direction: column; align-items: center; gap: 6px;
