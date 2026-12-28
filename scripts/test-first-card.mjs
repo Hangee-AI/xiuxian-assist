@@ -272,6 +272,8 @@ try {
     await click('[data-op-shake]');
     await sleep(250);
     await waitFor("!!document.querySelector('[data-op-go]')", 4000);
+    await sleep(700);
+    await snap(`${vp.id}-04b-origin-drawn.png`);
     await click('[data-op-go]');
     await waitFor("!!document.querySelector('#panel-root .lx-card-done')", 8000);
     await click('#ev-next');

@@ -5300,6 +5300,10 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-chip { min-height:30px; padding:0 8px; font-size:10.5px; }
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn { position:fixed; inset:0; z-index:20; width:auto; height:100dvh; box-sizing:border-box; padding:84px 24px 40px; background:rgba(4,7,11,.82); backdrop-filter:blur(8px); justify-content:center; }
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip { max-width:420px; width:100%; padding:18px 20px; border:1px solid rgba(232,201,138,.3); border-left:2px solid #e8c98a; background:linear-gradient(180deg, rgba(20,18,15,.96), rgba(8,10,14,.96)); }
+    /* R-35 hotfix：深色出身签条上正文曾沿用浅底深字（#2d1e0e/#42301c）几乎看不清，统一改亮字。 */
+    #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip b { color:#fff3da; font-size:20px; }
+    #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip p { color:#f4ead4; font-size:15px; line-height:1.75; }
+    @media (max-width: 900px) { #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip b { color:#fff3da; font-size:20px; } #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip p { color:rgba(243,232,208,.9); } }
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-drawn-acts { justify-content:center; }
     @media (max-width:820px) {
       #panel-root .ev-panel.ev-vn.ev-vn-origin { padding-top:26px !important; }
