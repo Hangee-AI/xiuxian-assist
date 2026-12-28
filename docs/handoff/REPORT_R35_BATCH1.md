@@ -14,6 +14,8 @@
    - 结算不再弹方框：全宽渐隐字幕式「胜/败」+ 收益筹码 +「收起」，血条 HUD 留在场上；
    - 1440 与 390 同构图，390 隐藏中间「对」字、伤害飘字避开 HUD，无横向溢出。
 
+4. **斗法敌方不再用黑影、出手过程换成森林遇兽同套（2.9）**：敌方按对手自动取 `assets/beasts/*.png` 真实妖兽模型（雾中狼王→白额虎 `beast_04.cut.png`、雷猿→青面獠 `beast_01.png`、劫云雷将→青鳞蛟 `beast_05.cut.png` 等）或 `assets/npc/*` 全身立绘（血煞邪修→`w_demon_woman.png`、守碑人→`w_old_priest.png`、守塔人→`w_monk.png` 等）；玩家保留迷雾森林同款夜行人影但去掉压黑滤镜；冲步残影、刀光、火星爆闪、尘土、顿帧、震屏、飘字/暴击、受击后仰/流血、蓄势前兆、敌方反击拍、倒地均与 `src/arena.js` 遇兽过程一致。
+
 ## 1. 人物逻辑两处修正（`9280e05`）
 
 - **`src/data_fate.js`**：`candidates()` 只取 `l.met` / `favor>0` / `bond>0` 的活人，过滤 `state==='在山里'`；无人可列时 `fatePick()` 返回 `null`，不再硬塞三名陌生人；卡面文案先列真实往来的人，选项 chip 用 `favorTier(v).name` 或「见过面」。
@@ -76,6 +78,28 @@
 - `scenes.html` `#r36-shop-ui` 整块替换成柜台样式：`.sh-counter` 木纹台面（桌面 `left:clamp(486px,37vw,540px)`，手机 `top:202px` 铺满下部）、4 列/3 列货位、`.sh-pick` 详情条；桌面左侧执事立绘 + 左下 480px 对话/拿货区，手机执事右上、对话左上（不压柜台）。
 - 验证：新探针 `/tmp/shop-counter-probe.mjs` 1440×900 / 390×844 **38 PASS / 0 FAIL**：20 件货 4/3 列、默认拿起药材、点起玉后左下换成「玉 一块旧玉… 灵 12 枚 拿走」、拿走 30→18、切袋里换钱 2 样并默认拿起药材、卖一件 18→19、残卷单件摆台（桌面 16 枚可买 19→3；手机 24 枚显示「灵石不足」禁用且不扣款）、无横向溢出、0 pageError、`shop.jpg` 无 4xx/5xx；截图 `docs/review/r36-shop-counter/{1440x900,390x844}-{01-counter,02-picked,03-sell,04-juan}.png`。
 - 回归：build29、`release:check` 全通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。旧版卡片截图留在 `docs/review/r36-shop-ui/` 作 before。
+
+## 2.9 斗法改真实妖兽/立绘 + 森林遇兽同套打斗过程（追加反馈）
+
+- 用户反馈原话：「打斗的这个黑影还有打斗过程也太垃圾了 不是有外面森林的里面打怪的那个模型吗 一样的过程 优化一下」。
+- **新增 `src/duel_stage.js`**（不改 `src/arena.js`，避免影响全景迷雾森林兽战）：复刻 `arena.js` 的补间 + 粒子时钟（`slide`/顿帧 `freezeUntil`/震屏 `kick`/残影 `ghostOf`/刀光 `slash`/火星 `spark`/爆闪 `burst`/尘土 `dust`/法阵 `ring`/术法波 `wave`/符纸/火弹 `projectile`/雷 `bolt`/灵光 `motes`）；`performDuelAction()` 串起「入场雾中现身 → 玩家出手 → 命中反馈 → 敌方蓄势+反击 → 倒地」。
+- **敌方真实模型**：`src/scenes.js` 新增 `duelFoeArt(duel)`，16 个 v2 对手逐一映射（`sect_mate→w_mute_swordsman`、`sword_elder→w_old_priest`、`tower_keeper→w_monk`、`blood_cultivator→w_demon_woman`、`inner_demon/mirror_self→w_mask_man/w_mute_swordsman`、`mountain_wolf→beast_04.cut.png`、`beast_ape→beast_01.png`、`realm_guardian→beast_02.png`、`tribulation_guardian→beast_05.cut.png`、`bone_puppet→beast_10.cut.png` 等），另有 `kind` 兜底与按名字关键词（狼/虎、猿/獠、蛟/龙、鸦、龟、狐、蟾、鹿/骨、魈、影/灵）兜底；29 条映射文件全部实测存在。敌方 DOM 为 `<img class="cd-foe-art">`，不再生成 `.cd-sil.foe`；玩家仍由 `attachDuelStage` 追加 `silhouette()` 画布，CSS 去掉 `brightness(.22) contrast(1.7)` 压黑，改成与全景兽战一致的浅蓝描边 + 落影。
+- **出手过程**（`src/duel_stage.js`）：
+  - 普攻：蓄势后撤 → 冲步（残影）→ 临身刀光弧 + 斜切亮线 + 火星/爆闪/尘土 → 顿帧 + 震屏 → 飘字（暴击带「暴」）→ 敌方后仰/闪白/流血；暴击换重斩、二/三回合轮换突刺；
+  - 术法按 `duel.player.element` 分五行：金三连突刺、火符火弹爆燃、水术法波+护体环、木灵光回血+木波、土阵纹+沉坠印；
+  - 守势：护体环 + 「护体 +N」；敌方前冲撞盾/受击，拆招时玩家回剑再击；符/丹/借势/退走各有符纸、灵光、金环、退场演出；
+  - 敌方反击拍：`.cd-foe-fig.cd-telegraph` 红环+蓄势抖动 → 冲步（残影）→ 命中/挡下（受击飘字/红晕 `#cd-vig`）→ 收步；
+  - 出手者动态置于前层（`.cd-fighter.style.zIndex=3`），玩家冲到虎身/立绘前不再被挡住；
+  - 结算收场保留 `fall()` 倒地（敌方旋转下沉/玩家侧倒）。
+- **保留不变**：HUD 血/势/意图/拆招提示、日志、15 秒限时与超时自动护体、`[data-cd]`/`[data-cd-close]` 选择器、背景按 `duelBgFor()` 取景点、结算字幕带、无弹窗。动画期间按钮仍禁用，`finishUp()` 调 `detachDuelStage()` 清 rAF/粒子/Canvas。
+- **顺手修一个真 bug**：`scenes.html` 旧 `.cd-counter-flash .cd-wrap` / `.cd-timeout-flash .cd-wrap` 会覆盖 `.cd-wrap` 的 `cdFade` 动画，类移除后重播淡入，导致「拆招！」后接术法时整屏变黑一下（探针实测 `wrapOp:0`）；改为在 `#card-duel::after` 上打绿/红径向辉光，`.cd-wrap` 的淡入不再被覆盖。
+- **验证**：探针 `/tmp/duel-probe2.mjs` 覆盖 1440×900 雾中狼王、390×844 雾中狼王、1440×900 血煞邪修（人类立绘）共 **41 PASS / 0 FAIL**：
+  - 真实素材 `complete/naturalWidth`（720/1025、629/1100）、`foeCanvas=0`（无 `.cd-sil.foe`）、玩家 `silFilter` 无 `brightness(0.22)`、`canvas#cd-fx` 就位、无横向溢出、按钮在视口内、HUD 不越舞台顶；
+  - 冻结命中帧：玩家 `zIndex=3 > foe`、`translate3d` 冲到敌方身前（1440 `1004.7px` / 390 `229.7px`）、飘字 `−10/−11/−13` 在画面中；
+  - 普攻/术法/守势各一拍；冻结帧截图 `impact/fen-beat` 可见刀光弧、火星、爆闪、敌方闪白/后仰；`guard` 显示「护体 +8」；0 pageerror / 0 console.error。
+- 截图（`docs/review/r36-duel-stage/`，未入 git）：`1440x900-{01-enter,02-attack-impact,03-attack-rest,04-skill-a,06-skill-rest,07-guard-cast,08-guard-rest}.png`、`390x844-*` 同套、`1440-human-*` 人类对手套图；before：`before-{1440,390}-old-shadow.png`、`before-1440-old-clash.png`（复制自 `r35-duel-full`）。
+- 回归：build（build6 后最终 build）、`release:check` 全部通过；`test-duel` 199/0、`test-actions` 75/0、`test-alchemy` 125/0、`test-first-card` 10/0；未改断言/未放宽阈值；`arena.js`/`panorama.html` 未动。
+- 如实说：未接 3D 后山 `backhill` 的 GLB 怪（仓库缺多个大 GLB，且用户要的「森林打怪模型」在现有可玩链路里就是全景遇兽这套 2D 妖兽图 + arena 演出）；16 个对手只逐张实拍了雾中狼王与血煞邪修，其余靠映射表 + 文件存在性静态核对；线上仍 `rc.15`，本批 `rc.16` 未推线上。
 
 ## 3. 验证（2026-12-28）
 

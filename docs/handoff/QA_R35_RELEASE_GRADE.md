@@ -69,6 +69,16 @@
 - 截图：`docs/review/r36-shop-counter/{1440x900,390x844}-{01-counter,02-picked,03-sell,04-juan}.png`。
 - 回归：build29 + `release:check` 通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
 
+### 2.9 斗法真实模型 + 森林遇兽同套演出（追加反馈）
+- 代码：新增 `src/duel_stage.js`（不修改 `src/arena.js`）；`src/scenes.js` 新增 `duelFoeArt()`（16 对手 + kind/名字兜底，29 条映射文件均已逐一核对存在）、`renderCardDuel()` 改输出 `.cd-art-wrap` + `<img class="cd-foe-art">`、`attachDuelStage/detachDuelStage/performDuelAction` 接管演出；`scenes.html` 重写 `.cd-arena/.cd-fighter/.cd-fig-art/.cd-foe-art/.cd-fx` 及受击/蓄势/飘字/红晕 CSS，修掉 `.cd-counter-flash`/`.cd-timeout-flash` 覆盖 `.cd-wrap` 动画导致拆招后淡入黑屏的 bug。
+- 探针：`/tmp/duel-probe2.mjs` **41 PASS / 0 FAIL**（1440×900 / 390×844 雾中狼王 + 1440×900 血煞邪修）：
+  - 素材：`beast_04.cut.png` 720×1025、`w_demon_woman.png` 629×1100 均 `complete=true, naturalWidth>0`；`.cd-sil.foe` 0 个；玩家 sil 保留 1 枚、filter 无 `brightness(0.22)`；`canvas#cd-fx` 1440×585 / 390×480；无横向溢出；按钮在视口内；HUD 不越舞台顶。
+  - 命中帧（冻结）：玩家 `zIndex=3`、`foeZ=1`；`meTransform translate3d(1004.7px…)` / `(229.7px…)`；`−10/−11/−13` 飘字；敌方 `cd-hit/cd-bleed` 或闪白；`#cd-vig` 命中红晕 `opacity 0` 常态；`wrapOp=1` 无淡入遮挡；0 pageerror/console.error。
+  - 演出覆盖：普攻（attack）、金属性术法（skill）、守势（guard，显示「护体 +8」）、人类对手（血煞邪修普攻+术法+守势）；抓拍命中帧与敌方反击帧。
+- 截图：`docs/review/r36-duel-stage/`（28 张含 before 对照 `before-1440-old-shadow.png` / `before-390-old-shadow.png` / `before-1440-old-clash.png`）。
+- 回归：`npm run build:all && cp -f sw.js dist/sw.js` 通过；`npm run release:check` 全部通过；`test-duel` 199/0；`test-actions` 75/0；`test-alchemy` 125/0；`test-first-card` 10/0。
+- 限制：3D 后山 GLB 怪未接（缺多个模型，且本轮对齐的是全景迷雾森林 `arena.js` 遇兽演出）；其余 14 个对手仅静态核对素材存在性未逐张实拍；线上未发布（rc.15）。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。

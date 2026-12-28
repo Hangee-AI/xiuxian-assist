@@ -77,7 +77,7 @@ import {
   timingFor as annualCardTiming, isDegradedEnv as annualCardDegraded,
 } from './annual-cards.js';
 import { duel } from './duel.js';
-import { silhouette } from './arena.js';
+import { attachDuelStage, detachDuelStage, performDuelAction } from './duel_stage.js';
 import { sfx as playSfx, sfxClass } from './audio.js';
 import { runPrologue } from './prologue.js';
 import { drawRoad } from './data_road.js';
@@ -2497,104 +2497,64 @@ function duelBgFor(duel) {
   return './assets/scenes/plaza-v3.webp';
 }
 
+const DUEL_FOE_ART = {
+  sect_mate: ['w_mute_swordsman.png', 0],
+  sword_spirit: ['beast_02.png', 1],
+  sword_elder: ['w_old_priest.png', 0],
+  grudge_avenger: ['w_mask_man.png', 0],
+  robber: ['w_rogue_cultivator.png', 0],
+  bounty_hunter: ['w_demon_boy.png', 0],
+  wandering_swordsman: ['w_demon_boy.png', 0],
+  blood_cultivator: ['w_demon_woman.png', 0],
+  beast_ape: ['beast_01.png', 1],
+  mountain_wolf: ['beast_04.cut.png', 1],
+  realm_guardian: ['beast_02.png', 1],
+  tower_keeper: ['w_monk.png', 0],
+  inner_demon: ['w_mask_man.png', 0],
+  tribulation_guardian: ['beast_05.cut.png', 1],
+  mirror_self: ['w_mute_swordsman.png', 0],
+  bone_puppet: ['beast_10.cut.png', 1],
+};
+const DUEL_FOE_KIND_ART = {
+  beast: ['beast_01.png', 1], sword: ['w_old_priest.png', 0], tower: ['w_monk.png', 0],
+  sect: ['w_mute_swordsman.png', 0], mirror: ['w_mute_swordsman.png', 0],
+  road: ['w_demon_boy.png', 0], bounty: ['w_demon_boy.png', 0], grudge: ['w_mask_man.png', 0],
+  evil: ['w_demon_woman.png', 0], realm: ['beast_02.png', 1], undead: ['beast_10.cut.png', 1],
+  tribulation: ['beast_05.cut.png', 1], demon: ['w_mask_man.png', 0],
+};
+
+/* 斗法里的敌方不再用黑影：妖兽用迷雾森林那套真实模型，人形对手用人物立绘。 */
+function duelFoeArt(duel) {
+  const f = (duel && duel.foe) || {};
+  const name = String(f.name || '');
+  let picked = DUEL_FOE_ART[f.id];
+  if (!picked) {
+    if (/狼|虎/.test(name)) picked = ['beast_04.cut.png', 1];
+    else if (/猿|獠/.test(name)) picked = ['beast_01.png', 1];
+    else if (/蛟|龙/.test(name)) picked = ['beast_05.cut.png', 1];
+    else if (/鸦|鸟/.test(name)) picked = ['beast_09.png', 1];
+    else if (/龟/.test(name)) picked = ['beast_08.png', 1];
+    else if (/狐/.test(name)) picked = ['beast_07.cut.png', 1];
+    else if (/蟾/.test(name)) picked = ['beast_06.cut.png', 1];
+    else if (/鹿|骨/.test(name)) picked = ['beast_10.cut.png', 1];
+    else if (/独眼|魈/.test(name)) picked = ['beast_03.png', 1];
+    else if (/影|灵/.test(name)) picked = ['beast_02.png', 1];
+    else picked = DUEL_FOE_KIND_ART[f.kind] || ['w_mute_swordsman.png', 0];
+  }
+  const isBeast = !!picked[1];
+  return { src: `./assets/${isBeast ? 'beasts' : 'npc'}/${picked[0]}`, isBeast };
+}
+
 function cdMotionReduced() {
   try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 }
 
-/* 黑影打斗：全屏舞台上的两道人影。出招、受击、倒地都发生在画面上，不是弹窗里换行数字。 */
+/* 斗法舞台：沿用后山遇兽那套出手过程（冲步/残影/刀光/震屏/顿帧/飘字/倒地），
+ * 真实演出在 src/duel_stage.js，这里只把本回合的结果递进去。 */
 async function playCardDuelAnim(actionId, r, hit, duel) {
   const layer = document.getElementById('card-duel');
   if (!layer || cdMotionReduced()) return;
-  const wait = (ms) => new Promise((res) => setTimeout(res, ms));
-  const me = layer.querySelector('.cd-me-fig');
-  const foe = layer.querySelector('.cd-foe-fig');
-  const meArt = layer.querySelector('.cd-me-fig .cd-fig-art');
-  const foeArt = layer.querySelector('.cd-foe-fig .cd-fig-art');
-  const addCls = (el, cls, ms) => {
-    if (!el) return;
-    el.classList.remove(cls);
-    void el.offsetWidth;
-    el.classList.add(cls);
-    if (ms) setTimeout(() => el.classList.remove(cls), ms);
-  };
-  const anchorOf = (el, side) => {
-    if (!el) return { x: window.innerWidth * (side === 'foe' ? 0.78 : 0.22), y: window.innerHeight * 0.44 };
-    const b = el.getBoundingClientRect();
-    return { x: b.left + b.width * 0.5, y: b.top + b.height * 0.44 };
-  };
-  const float = (side, text, cls = '') => {
-    const el = side === 'foe' ? foe : me;
-    const pos = anchorOf(el, side);
-    const n = document.createElement('div');
-    n.className = `cd-float ${cls}`;
-    n.textContent = text;
-    n.style.left = `${pos.x}px`;
-    n.style.top = `${pos.y}px`;
-    layer.appendChild(n);
-    setTimeout(() => n.remove(), 1050);
-  };
-  const impact = (side, shield = false) => {
-    const el = side === 'foe' ? foe : me;
-    const pos = anchorOf(el, side);
-    const n = document.createElement('div');
-    n.className = `cd-impact${shield ? ' shield' : ''}`;
-    n.style.left = `${pos.x}px`;
-    n.style.top = `${pos.y}px`;
-    layer.appendChild(n);
-    setTimeout(() => n.remove(), 430);
-  };
-  const slash = () => {
-    const n = document.createElement('div');
-    n.className = 'cd-slash';
-    layer.appendChild(n);
-    setTimeout(() => n.remove(), 620);
-  };
-  const foeWasAlive = duel.foe.hp > 0;
-
-  if (actionId === 'attack' || actionId === 'skill') {
-    if (actionId === 'skill') addCls(meArt, 'cast', 520);
-    addCls(meArt, 'lunge', 720);
-    await wait(actionId === 'skill' ? 260 : 230);
-    slash();
-    if (hit.foeDmg > 0) { impact('foe', false); float('foe', `−${hit.foeDmg}`, 'hit'); }
-    addCls(foeArt, 'reel', 500);
-    await wait(390);
-    if (duel.over === 'win' && !foeWasAlive) addCls(foeArt, 'down', 900);
-  } else if (actionId === 'guard') {
-    addCls(meArt, 'brace', 520);
-    await wait(160);
-    addCls(foeArt, 'lunge-left', 560);
-    await wait(260);
-    impact('me', true);
-    if (hit.meDmg > 0) { addCls(meArt, 'reel', 440); float('me', `−${hit.meDmg}`, 'hit'); }
-    else float('me', '挡下', 'shield');
-    await wait(330);
-    foeArt && foeArt.classList.remove('lunge-left');
-  } else if (actionId === 'pill' || actionId === 'charm') {
-    addCls(meArt, 'cast', 460);
-    float('me', actionId === 'pill' ? '服丹' : '符起', 'heal');
-    await wait(330);
-    if (hit.foeDmg > 0) { slash(); impact('foe', false); addCls(foeArt, 'reel', 460); float('foe', `−${hit.foeDmg}`, 'hit'); await wait(300); }
-  } else if (actionId === 'retreat') {
-    addCls(meArt, 'retreat', 500);
-    await wait(340);
-  }
-
-  // 对手还活着、这一回合也打到了你：接一拍反手，不能只有你一个人挥剑。
-  if (hit.meDmg > 0 && actionId !== 'guard' && duel.foe.hp > 0) {
-    await wait(60);
-    addCls(foeArt, 'lunge-left', 560);
-    await wait(240);
-    slash();
-    impact('me', false);
-    addCls(meArt, 'reel', 460);
-    float('me', `−${hit.meDmg}`, 'hit');
-    await wait(340);
-    foeArt && foeArt.classList.remove('lunge-left');
-  }
-  if (duel.over === 'win' && duel.foe.hp <= 0) addCls(foeArt, 'down', 1000);
-  if (duel.over === 'lose' && duel.player.hp <= 0) addCls(meArt, 'down', 1000);
-  await wait(90);
+  await performDuelAction({ actionId, hit, duel, r });
 }
 
 function renderCardDuel(duel, settle, hit) {
@@ -2610,6 +2570,7 @@ function renderCardDuel(duel, settle, hit) {
   const pPct = Math.max(0, Math.min(100, (p.hp / p.hpMax) * 100));
   const fPct = Math.max(0, Math.min(100, (f.hp / f.hpMax) * 100));
   const bg = duelBgFor(duel);
+  const foeArt = duelFoeArt(duel);
   const logHTML = duel.log.slice(-12).map((row) => `<div class="cd-line ${row.side || ''} ${row.tone || ''}">${`<i>${row.round || '·'}</i>`}${duelEsc(row.text)}</div>`).join('');
   const resultBlock = settle ? `<div class="cd-result ${settle.outcome}">
       <div class="cd-res-kicker">${settle.outcome === 'win' ? '胜' : settle.outcome === 'lose' ? '负' : '退'}</div>
@@ -2628,6 +2589,7 @@ function renderCardDuel(duel, settle, hit) {
   layer.innerHTML = `<div class="cd-wrap">
     <div class="cd-bg" style="background-image:url('${bg}')"></div>
     <div class="cd-shade"></div>
+    <div class="cd-vig" id="cd-vig" aria-hidden="true"></div>
     <div class="cd-topbar">
       <div class="cd-head">
         <div class="cd-kicker">${duelEsc(duel.title || '斗法')} · 第 ${Math.min(roundNow, duel.maxRounds)} / ${duel.maxRounds} 回合${v2 ? ' · 出招拆招' : ''}</div>
@@ -2647,9 +2609,9 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-tags">${p.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(p.shield)}</span>` : ''}${p.charged ? '<span class="cd-tag warn">借势</span>' : ''}${p.qiyun ? '<span class="cd-tag qi">气运</span>' : ''}${duel.fate ? `<span class="cd-tag fate">命格 · ${duelEsc(duel.fate.name)}</span>` : ''}<span class="cd-tag">符 ${p.charm}</span><span class="cd-tag">丹 ${p.pill}</span></div>
           <div class="cd-stat mini"><span>${iconHtml('sword', 12)}剑意</span><em>${Math.round(p.swordIntent)}</em><span>道行</span><em>${Math.round(p.dao)}</em><span>灵根</span><em>${Math.round(p.purity)}</em></div>
         </div>
-        <div class="cd-fig-art" aria-hidden="true"></div>
+        <div class="cd-fig-art" aria-hidden="true"><div class="cd-art-wrap"></div></div>
       </div>
-      <div class="cd-fighter cd-foe-fig${hitFoeCls}">
+      <div class="cd-fighter cd-foe-fig${hitFoeCls}${foeArt.isBeast ? ' is-beast' : ''}">
         <div class="cd-fig-hud">
           <div class="cd-who"><b>${duelEsc(f.name)}</b><span>${duelEsc(f.sub || '')}</span></div>
           <div class="cd-stat"><span>气血</span><div class="cd-bar hp"><i style="width:${fPct}%"></i></div><em>${Math.max(0, Math.round(f.hp))}/${f.hpMax}</em></div>
@@ -2657,7 +2619,7 @@ function renderCardDuel(duel, settle, hit) {
           <div class="cd-tags">${f.shield > 0 ? `<span class="cd-tag shield">护体 ${Math.round(f.shield)}</span>` : ''}${f.burn ? `<span class="cd-tag burn">符火 ${f.burn.turns}</span>` : ''}${f.charged ? '<span class="cd-tag warn">蓄势</span>' : ''}<span class="cd-tag intent">动向 · ${duelEsc(intent.name)}</span></div>
           ${intentBlock}
         </div>
-        <div class="cd-fig-art" aria-hidden="true"></div>
+        <div class="cd-fig-art" aria-hidden="true"><div class="cd-art-wrap"><img class="cd-foe-art" src="${foeArt.src}" alt="${duelEsc(f.name)}" draggable="false"></div></div>
       </div>
     </div>
     ${resultBlock}
@@ -2676,12 +2638,12 @@ function renderCardDuel(duel, settle, hit) {
       <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? `${DUEL_TURN_SECS} 秒不出招自动护体 · 数字键 1–2 出招 · Esc 退` : `限时 ${DUEL_TURN_SECS} 秒 · 数字键 1–6 出招 · Esc 退`)}</div>
     </div>
   </div>`;
-  // 黑影剪影：左你右敌，站在场景里；不靠立绘/头像，也不弹居中面板。
-  const arts = layer.querySelectorAll('.cd-fig-art');
-  if (arts[0]) { const cv = silhouette(); cv.classList.add('cd-sil'); arts[0].appendChild(cv); }
-  if (arts[1]) { const cv = silhouette(); cv.classList.add('cd-sil', 'foe'); arts[1].appendChild(cv); }
   layer.classList.add('on');
   document.body.classList.add('in-card-duel');
+  const firstLook = !!(cardDuelCtx && !cardDuelCtx.entered);
+  if (cardDuelCtx) cardDuelCtx.entered = true;
+  // 挂舞台：左你（同一枚夜行人影）右敌（迷雾森林妖兽 / 人物立绘），粒子与补间都在这层。
+  attachDuelStage(layer, { entrance: firstLook && !cdMotionReduced() });
   const logEl = layer.querySelector('#cd-log');
   if (logEl) logEl.scrollTop = logEl.scrollHeight;
 }
@@ -2754,6 +2716,7 @@ function openCardDuel(opts = {}) {
       cardDuelCtx = null;
       busyAct = false;
       window.removeEventListener('keydown', onKey, true);
+      detachDuelStage();
       layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash', 'cd-timeout-flash');
       layer.innerHTML = '';
       document.body.classList.remove('in-card-duel');
@@ -2769,6 +2732,8 @@ function openCardDuel(opts = {}) {
         if (!cardDuelCtx || cardDuelCtx.duel.over) { busyAct = false; return; }
         const meBefore = duel.player.hp;
         const foeBefore = duel.foe.hp;
+        const meShieldBefore = duel.player.shield || 0;
+        const foeShieldBefore = duel.foe.shield || 0;
         const r = life.duelStep(state, duel, actionId);
         if (!r || !r.ok) {
           busyAct = false;
@@ -2777,10 +2742,27 @@ function openCardDuel(opts = {}) {
           startTurnClock();
           return;
         }
+        const rows = Array.isArray(r.lines) ? r.lines : [];
+        const meHeal = rows.filter((l) => l.side === 'me').reduce((n, l) => {
+          const mm = String(l.text || '').match(/气血 \+(\d+)/);
+          return n + (mm ? Number(mm[1]) : 0);
+        }, 0);
+        const meGuardGain = rows.filter((l) => l.side === 'me').reduce((n, l) => {
+          const mm = String(l.text || '').match(/护体 \+(\d+)/);
+          return n + (mm ? Number(mm[1]) : 0);
+        }, 0);
+        const foeWent = rows.some((l) => l.side === 'foe' && (l.tone === 'bad' || /护体|挡|接住/.test(String(l.text || ''))));
         const hit = {
           me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore,
           meDmg: Math.max(0, Math.round(meBefore - duel.player.hp)),
           foeDmg: Math.max(0, Math.round(foeBefore - duel.foe.hp)),
+          meShieldLoss: Math.max(0, Math.round(meShieldBefore - (duel.player.shield || 0))),
+          foeShieldLoss: Math.max(0, Math.round(foeShieldBefore - (duel.foe.shield || 0))),
+          meHeal,
+          meGuardGain,
+          crit: rows.some((l) => l.side === 'me' && l.tone === 'crit'),
+          foeActed: foeWent,
+          blocked: foeWent && duel.player.hp >= meBefore,
         };
         if (r.counter) {
           layer.classList.remove('cd-counter-flash');
