@@ -785,6 +785,7 @@ export function fateOptionFor(state, card) {
   if (!Array.isArray(card.opts) || card.opts.length < 1) return null;
   if (card.opts.some((o) => o && o.fate)) return null;
   if (card.id === 'fate_pick') return null;
+  if (card.id === 'goal_pick') return null; // 立愿卡保持干净的四愿，不塞命格选项
   // 命格抉择是稀客：同一年只给一张卡，两次之间至少隔 3 年；同一张卡刷新续玩仍可看到。
   const l = L(state);
   const year = Number(l.year) || 0;

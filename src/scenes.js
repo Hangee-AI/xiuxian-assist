@@ -2010,13 +2010,15 @@ function updateDock() {
   // 想直达就明确点这个小按钮。没有可去之处（如等门开）时它自己收起。
   const goBtn = document.getElementById('dock-next-go');
   if (goBtn) {
-    const to = nx && (nx.scene || nx.person || nx.panel) ? nx : null;
+    const to = nx && (nx.scene || nx.person || nx.panel || nx.card) ? nx : null;
     goBtn.hidden = !to;
     goBtn.onclick = to
       ? (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (to.scene) fogTo(to.scene, (SCENES[to.scene] && SCENES[to.scene].name) || '');
+        if (to.card === 'goal_pick' && life.GOAL_PICK) {
+          showEventCard(life.GOAL_PICK, () => { save(); syncHud(); });
+        } else if (to.scene) fogTo(to.scene, (SCENES[to.scene] && SCENES[to.scene].name) || '');
         else if (to.person) openPanel('person', to.person);
         else if (to.panel) openPanel(to.panel);
       }
