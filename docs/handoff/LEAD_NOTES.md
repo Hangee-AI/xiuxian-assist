@@ -1,3 +1,12 @@
+## R-35 批 1 · 1.0.0-rc.16 回执（2026-12-28，云端 VM）
+
+- **本地就绪，未推线上**：分支 `relay/r35-a`（`9280e05` + 全屏斗法提交）；线上仍 `1.0.0-rc.15`。VM 对发布库 HTTPS 仍 403、SSH 不通，rc.16 的 `verify-live 6/6`、`.publish-tree` 更新与 `relay/rc16-delta` 待 HANG/lead 补推。
+- **玩家可见**：① 「命里人 · 立命」只在真有往来（见过/亲疏/羁绊）的活人里选，没熟人时不弹卡，25 岁不再空降周衍/陈执事/药罗；② 舆图 19 岁后每 2 年一次来访卡：道行/剑意/境界→登门请教；灵根纯度/品相→有人同行示好；熟人→顺路来坐，选项带真实代价；③ 斗法改全屏：`洞府外·有人递剑` 铺洞府 `cave-v3.webp`，左右黑影剪影真实前冲/刀光/受击/飘字/倒地，HUD 固定，结算为全宽渐隐字幕带无弹窗；390 同步适配。
+- **验证**：build:all + release:check 全通过；first-card 10/0、fate-flip 21/0、actions 75/0、heartdemon 75/0；`qa-walk` 双视口 **198 PASS/0 FAIL**（1440 329 步/165 事件，390 420 步/196 事件，unknown=[]）；斗法探针 1440/390 0 pageerror、`panel:false`、`meCanvas/foeCanvas=1`、`bg=cave-v3.webp`、`overflow:false`、结算可收起；探针冻结动画进度 0.4545 验证剪影位移 345.6px/93.6px。
+- **证据**：`docs/review/r35-duel-full/`（8 张：1440/390 × 起始/命中/回合2/结算）、`docs/review/r35-visit-probe/`（4 张）、`docs/review/r35-qa-final/qa-walk-result.json`；报告 `docs/handoff/REPORT_R35_BATCH1.md`、`QA_R35_RELEASE_GRADE.md`。
+- **如实说**：`qa-walk` 本次随机 `duels:0`，斗法由独立探针覆盖；`r32-shots` 斗法段按旧 260ms 等待未重跑；人物系统没有独立魅力/武力字段，本轮用已有属性换算，追求道侣长期链未做；旧素材/旧 8 首 BGM 未删未动，R-19 常量未改。
+- **待用户**：8 位新人物是否另供独立立绘；音效候选编号是否调整；剪映旧 BGM 商用授权、R25 方向、真人试玩、Steam 信息仍待拍板。
+
 ## R-34 批 1 · 1.0.0-rc.15 回执（2026-12-26，lead·云端 VM）
 
 - **构建/门禁就绪，未推线上**：VM 对发布库 HTTPS push 403、SSH 不通；发布树 `/home/user/.publish-tree` 已备好 commit `08df9ee`（基于线上 rc.14 main `0c912ba`，tree 与线上 rc.14 对齐后叠加），delta 分支 `relay/rc15-delta`（assist 仓库）可由 HANG/lead 直接叠加推 main；线上仍 `1.0.0-rc.14`（`0c912ba`），`verify-live 6/6` 待推后跑。

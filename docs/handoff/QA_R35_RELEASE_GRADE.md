@@ -1,0 +1,46 @@
+# QA_R35_RELEASE_GRADE · 1.0.0-rc.16（R-35 批 1 发布级验收）
+
+日期：2026-12-28 · 分支 `relay/r35-a` · 基线 `9280e05` + 全屏斗法改动 · 版本 `1.0.0-rc.16`
+结论：**本地发布级门禁通过；线上未发布（rc.15），待 HANG/lead 补推。**
+
+## 1. 门禁矩阵
+
+| 门禁 | 命令 | 结果 | 说明 |
+|---|---|---|---|
+| 构建 | `npm run build:all && cp -f sw.js dist/sw.js` | PASS | build18；dist 含全屏斗法 |
+| 发布检查 | `npm run release:check` | PASS | 全部通过（含首卡 ≤30s、12 结局、D1/D3/D5 等） |
+| 首卡 | `node scripts/test-first-card.mjs` | 10/0 | 390 首卡 23.2s |
+| 命格 | `node scripts/test-fate-flip.mjs` | 21/0 | 1440/390 × normal/reduced |
+| 年度行动 | `node scripts/test-actions.mjs` | 75/0 | 同 seed 一致、换 seed 变 |
+| 心魔 | `node scripts/test-heartdemon.mjs` | 75/0 | 40 世 12/12 |
+| 双视口整局 | `node scripts/qa-walk.mjs --out docs/review/r35-qa-final --maxiter 420 --maxms 360000` | **198 PASS / 0 FAIL** | 1440：329 步 165 事件 26 年选；390：420 步 196 事件 25 年选；unknown=[]；1 次轮回 |
+
+## 2. 本轮三处改动与验收对应
+
+### 2.1 命里人冷启动（`9280e05`）
+- 代码：`src/data_fate.js` `candidates()` 只取 `met/favor>0/bond>0` 的活人；无人则 `fatePick()` 返回 `null`。
+- 验收：`test-fate-flip` 21/0；`qa-walk` 双视口推进 26/25 个年选节点无未知面板；此前 25 岁陌生人截图场景不再出现（无熟人时不弹卡）。
+
+### 2.2 舆图人物来访（`9280e05`）
+- 代码：`src/life.js` `socialVisitFor()`：仅地图、`year>=19`、2 年冷却，0.0047 优先级；`visit_ask`/`visit_court`/`visit_drop` 三路按道行/剑意/境界、灵根纯度/品相、熟人亲疏触发。
+- 验收：探针 12 PASS / 0 FAIL；截图 `docs/review/r35-visit-probe/{1440x900-court,1440x900-ask,390x844-court,390x844-ask}.png`；`optChips()` 的人物名字兜底生效。
+
+### 2.3 全屏洞府斗法（本轮）
+- 结构：`#card-duel.on` 为 `.cd-wrap` 100vw×100dvh 全屏舞台；背景按 `duelBgFor()` 选 `cave-v3.webp`（洞府/洞门）等；`.cd-panel` 为 0。
+- 演出：`playCardDuelAnim()` 驱动剪影 `.cd-fig-art` 前冲/受击/倒地、刀光 `.cd-slash`、命中 `.cd-impact`、飘字 `.cd-float`；HUD 固定；`busyAct` 锁住重复出招。
+- 结算：全宽渐隐字幕带，无矩形弹窗边；`[data-cd-close]` 回舆图。
+- 探针（`/tmp/duel-shot.mjs`）：
+  - 1440×900：`bg=cave-v3.webp`、`panel:false`、`meCanvas:1`、`foeCanvas:1`、`opts:2`、`overflow:false`；胜局 `[data-cd-close]` 出现；`pageerror 0`。
+  - 390×844：同上；`overflow:false`；胜局 `[data-cd-close]` 出现；`pageerror 0`。
+  - 关键帧：`a.pause(); a.currentTime=300` 后 progress=0.4545，剪影 transform 位移 345.6px（1440）/93.6px（390），证明 `cdLungeRight` 生效（headless 默认时间轴冻结，不是动画失效）。
+- 截图（8 张）：`docs/review/r35-duel-full/{1440x900,390x844}-{01-start,02-clash,03-round2,04-result}.png`。
+
+## 3. 证据与限制
+
+- 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。
+- 如实说：
+  1. `qa-walk` 两次随机游玩 `duels:0`，斗法由独立探针逐拍覆盖，不是整局随机抽到。
+  2. `r32-shots.mjs` 斗法段按旧 260ms 等待节奏未重跑；交互选择器兼容，但该脚本自身等待时间可能偏短。
+  3. 线上仍 `1.0.0-rc.15`；`verify-live` 6/6 待发布后跑。
+  4. 人物系统没有独立「魅力/武力」数值字段，本轮用已有灵根品相/道行/剑意/境界/亲疏换算；追求道侣的长期链未做。
+  5. 未删旧素材/旧图/旧 8 首 BGM；未接未选音效；未改 R-19 历史常量；未改测试断言。
