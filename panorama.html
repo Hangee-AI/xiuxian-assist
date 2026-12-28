@@ -765,6 +765,73 @@
       #gender-gate .gg-inner { padding:66px 18px 28px; }
     }
   </style>
+
+  <style id="r35-wander-vn">
+    /* 全景页奇遇：RPG 视觉小说层，全景场景留底，不再是无背景文字面板 */
+    #panel-root.open.wander { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    #panel-root.wander .panel { padding: 0 !important; overflow: hidden !important; background: transparent !important; }
+    body.in-wander #hud, body.in-wander #spots, body.in-wander #hint, body.in-wander .back-map { visibility: hidden !important; pointer-events: none !important; }
+    .wd-vn { position: absolute; inset: 0; overflow: hidden; color: #f4ead6; font-family: var(--serif), "Songti SC", "STSong", serif; }
+    .wd-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(3,6,10,.14) 0%, rgba(3,6,10,.2) 32%, rgba(3,6,10,.86) 74%, rgba(2,4,7,.97) 100%),
+                  linear-gradient(90deg, rgba(3,6,10,.5) 0%, transparent 48%); }
+    .wd-tag { position: absolute; left: clamp(16px, 3.2vw, 44px); top: clamp(16px, 3vh, 28px); z-index: 3;
+      font-size: 11px; letter-spacing: .22em; color: rgba(232,201,138,.88); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+    .wd-portrait { position: absolute; left: 4%; bottom: 9%; width: 34%; height: 80%; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; pointer-events: none; }
+    .wd-portrait::before { content: ""; position: absolute; left: -4%; right: -4%; bottom: -4%; height: 84%;
+      background: radial-gradient(ellipse at 50% 64%, rgba(255,240,206,.34), rgba(255,240,206,.12) 46%, transparent 72%);
+      mix-blend-mode: screen; }
+    .wd-portrait img { position: relative; max-height: 88%; max-width: 100%; object-fit: contain; object-position: bottom center;
+      filter: drop-shadow(0 12px 26px rgba(0,0,0,.58)) contrast(1.03); }
+    .wd-pname { position: relative; margin-top: 6px; font-size: 13px; letter-spacing: .18em; color: #f0dfb6;
+      text-shadow: 0 2px 10px rgba(0,0,0,.95); }
+    .wd-dialog { position: absolute; left: 3.5%; right: 3.5%; bottom: 3.5%; z-index: 3; max-height: 48%; overflow-y: auto;
+      padding: 18px 36% 16px 22px; border-radius: 9px;
+      background: linear-gradient(180deg, rgba(7,11,17,.84), rgba(5,8,13,.96));
+      border: 1px solid rgba(232,201,138,.26); box-shadow: 0 14px 44px rgba(0,0,0,.52);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+    .wd-kicker { font-size: 11.5px; letter-spacing: .2em; color: rgba(232,201,138,.86); }
+    .wd-body { margin-top: 8px; font-family: "PingFang SC", "Microsoft YaHei", "Songti SC", serif;
+      font-size: clamp(15px, 1.16vw, 17px); line-height: 1.9; color: rgba(244,236,219,.96); letter-spacing: .015em; }
+    .wd-age { margin-top: 8px; font-size: 11.5px; letter-spacing: .1em; color: rgba(232,201,138,.62); }
+    .wd-out { margin-top: 10px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; line-height: 1.8;
+      color: #e8c98a; }
+    .wd-out:empty { display: none; }
+    .wd-opts { position: absolute; right: 3.2%; bottom: 3.5%; z-index: 4; width: min(360px, 32%);
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .wd-opt { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+      width: auto; max-width: 100%; min-height: 40px; padding: 9px 14px 9px 13px; cursor: pointer;
+      border: 1px solid rgba(232,201,138,.18); border-left: 2px solid rgba(232,201,138,.58); border-radius: 2px;
+      background: linear-gradient(90deg, rgba(8,11,16,.9), rgba(8,11,16,.66)); color: #f4e8cf;
+      font-family: "PingFang SC", "Microsoft YaHei", serif; font-size: 13.5px; line-height: 1.5; text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3); transition: transform .14s ease, border-color .14s ease, background .14s ease; }
+    .wd-opt::after { content: "›"; margin-left: auto; color: rgba(232,201,138,.72); font-size: 15px; line-height: 1; }
+    .wd-opt i { font-style: normal; font-size: 10px; opacity: .52; color: #f4dfae; }
+    .wd-opt b { font-weight: 400; }
+    .wd-opt span { font-size: 11px; color: rgba(232,201,138,.68); }
+    .wd-opt:hover, .wd-opt:focus-visible { transform: translateX(-3px); border-color: rgba(232,201,138,.48);
+      border-left-color: #f0d79a; background: linear-gradient(90deg, rgba(46,36,20,.95), rgba(14,16,20,.8)); outline: none; }
+    .wd-opt.gold { border-left-color: #f0d79a; background: linear-gradient(90deg, rgba(50,39,21,.94), rgba(14,16,20,.74)); }
+    @media (max-width: 760px) {
+      .wd-tag { left: 16px; top: 14px; font-size: 10px; }
+      .wd-shade { background: linear-gradient(180deg, rgba(3,6,10,.14) 0%, rgba(3,6,10,.2) 36%, rgba(3,6,10,.7) 62%, rgba(2,4,7,.96) 100%); }
+      .wd-portrait { left: 0; bottom: 30%; width: 64%; height: 56%; }
+      .wd-portrait img { max-height: 100%; }
+      .wd-pname { font-size: 11px; margin-top: 2px; }
+      .wd-dialog { left: 2.5%; right: 2.5%; bottom: 2.5%; max-height: 44%; padding: 11px 40% 10px 13px; border-radius: 8px; }
+      .wd-kicker { font-size: 10px; letter-spacing: .14em; }
+      .wd-body { margin-top: 4px; font-size: 13px; line-height: 1.7; }
+      .wd-age { margin-top: 4px; font-size: 10px; }
+      .wd-out { margin-top: 6px; font-size: 11.5px; line-height: 1.6; }
+      .wd-opts { right: 2.5%; bottom: 2.5%; width: 36%; max-width: 36%; gap: 5px; align-items: stretch; }
+      .wd-opt { width: 100%; min-height: 34px; padding: 5px 7px 5px 8px; font-size: 11px; line-height: 1.35; gap: 1px 4px; }
+      .wd-opt i { font-size: 9px; }
+      .wd-opt span { font-size: 8.8px; line-height: 1.35; }
+      .wd-opt::after { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wd-opt { transition: none; } }
+  </style>
 </head>
 <body>
   <div id="low-hp"></div>

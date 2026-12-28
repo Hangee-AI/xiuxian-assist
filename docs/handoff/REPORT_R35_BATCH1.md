@@ -42,6 +42,14 @@
 - **验证**：`/tmp/duel-timer-probe.mjs` 双视口 **14 PASS / 0 FAIL**（1440/390）：先打开背景人物卡再进斗法，`panelVis:hidden`、`panelPE:none`、屏幕中央 `elementFromPoint` 命中 `#card-duel`；`#cd-turnbar` 可见、初始 15；1.4s 后读秒在走；15 秒归零后自动护体进入第 2/3 回合（日志含「你收势护体」「护体替你挡了」）；无溢出、0 pageError。截图 `docs/review/r35-duel-timer/{1440x900,390x844}-01-timer-start.png`、`1440x900-02-timeout-auto.png`。
 - **回归**：build20、`release:check` 通过；`test-duel` **199 PASS / 0 FAIL**；`test-actions` 75/0；全屏斗法探针 1440/390 0 pageerror（`docs/review/r35-duel-full/` 截图已带倒计时条）。
 
+## 2.5 全景页「奇遇」改 RPG 视觉小说层（第三轮反馈）
+
+- 用户截图是 `panorama.html` 的全景奇遇（`openWander`：洒扫女童 / 「你也走这条道？」），不是 `scenes.html` 事件卡；旧实现把 `<h2>地点·奇遇</h2>`、立绘、正文和两个按钮塞进左上角文本面板，且 r32 的整页样式把 `#panel-root` 刷成不透明 `#070a0f`，背景全被盖掉。
+- `src/pano.js` `openWander()` 重写为 `.wd-vn` 全屏 VN 层：全景 3D 场景留底（`#panel-root.wander` 透明无模糊，`body.in-wander` 把 HUD/光点/提示/回舆图按钮让位）；左侧立绘 + 名字（`assets/npc` 原图），左下 `.wd-dialog` 显示地点·奇遇、对白、年龄与结果，右下 `.wd-opts` 两条签条（「与她/他多待一会儿 · 折一年」「点头走开」）；交互后结果写回对话，右下降级为「收起」；`closePanel()` 清 `wander/in-wander` 并恢复全景 HUD。
+- `panorama.html` 新增 `#r35-wander-vn` 样式：桌面立绘左、对话底部、签条右下；≤760px 同为左立绘 + 底部对话 + 右下签条（390 无横向溢出，立绘 `left:0` 不裁边）。
+- 验证：`/tmp/wander-vn-probe.mjs` 1440/390 **19 PASS / 0 FAIL**：`#panel-root` 背景 `rgba(0,0,0,0)`/`backdrop-filter:none`、HUD 与回舆图隐藏、立绘 `naturalWidth>0` 在左 58px（1440）/0px（390）、对话在底部、选项在右下（right 1394/380、bottom 869/823）、点「多待一会儿」后结果入对话且右下只剩「收起」、收起后 HUD 恢复、0 pageError；截图 `docs/review/r35-wander-vn/{1440x900,390x844}-{01-wander,02-wander-done}.png`。
+- 回归：build22、`release:check` 全部通过；未改 `openHerb`/`openBeast` 等其他全景面板。
+
 ## 3. 验证（2026-12-28）
 
 | 项 | 结果 | 证据 |
@@ -58,6 +66,7 @@
 | 人物来访探针 | 此前 12 PASS / 0 FAIL | `docs/review/r35-visit-probe/{1440x900-court,1440x900-ask,390x844-court,390x844-ask}.png` |
 | 斗法限时/背景隐藏探针（1440/390） | **14 PASS / 0 FAIL**；背景人物卡 `hidden`、中央命中斗法层、读秒 15→走秒、归零自动护体进第 2 回合 | `docs/review/r35-duel-timer/{1440x900-01-timer-start,1440x900-02-timeout-auto,390x844-01-timer-start}.png` |
 | `test-duel.mjs`（计时改动后） | **199 PASS / 0 FAIL**，含 5 种子首世均 ≥2 场斗法 | `/tmp` 输出 |
+| 全景奇遇 RPG VN 探针（1440/390） | **19 PASS / 0 FAIL**：透明全景留底、HUD 让位、左立绘、底部对话、右下签条、交互/收起/恢复 HUD、0 pageError | `docs/review/r35-wander-vn/{1440x900,390x844}-{01-wander,02-wander-done}.png` |
 
 - `docs/review/*` 均未入 git（按红线不 `git add -A`）。
 - 未推线上：`https://xiuxian1-a10.pages.dev` 仍为 `1.0.0-rc.15`；发布库/线上复验待 HANG/lead 用 `relay/rc16-delta` 或补推权限完成。

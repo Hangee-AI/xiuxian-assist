@@ -43,6 +43,13 @@
 - 证据：`docs/review/r35-duel-timer/{1440x900-01-timer-start,1440x900-02-timeout-auto,390x844-01-timer-start}.png`、`docs/review/r35-duel-full/`。
 - 注：`qa-walk 198/0` 是上一轮（加计时器前）整局结果；本轮计时改动后已跑 `test-duel`/`test-actions`/`release:check` 与专门探针，`qa-walk` 随机未抽到斗法（duels=0），未改断言。
 
+### 2.5 全景页奇遇 RPG VN（第三轮反馈）
+- 对象：`panorama.html` 的 `openWander()`（截图中的洒扫女童/山道/广场等奇遇），不是 `scenes.html` 事件卡。
+- 实现：`#panel-root.open.wander` 透明无模糊，全景 3D 留底；`body.in-wander` 隐藏 HUD/光点/提示/回舆图；`.wd-vn` 左立绘 + 左下对白（地点·奇遇/年龄/结果）+ 右下两条签条；交互后右下降级为「收起」，`closePanel()` 恢复全景。
+- 探针：`/tmp/wander-vn-probe.mjs` **19 PASS / 0 FAIL**（1440 forest / 390 plaza）：`prBg=rgba(0,0,0,0)`、`prBlur=none`、HUD 与回舆图 hidden、立绘真实加载且左侧不裁边、对话底部、选项右下、点「多待一会儿」结果进对话且只剩收起、收起后 HUD 恢复、无溢出、0 pageError。
+- 证据：`docs/review/r35-wander-vn/{1440x900,390x844}-{01-wander,02-wander-done}.png`；build22 + `release:check` 通过。
+- 未做：`openHerb`（采药）、`openBeast`（遇兽）等其余全景面板仍用原面板布局，未在本轮改。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。

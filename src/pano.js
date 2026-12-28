@@ -1102,17 +1102,25 @@ function openWander(place) {
   const img = npc
     ? `<img class="npc-art" src="./assets/npc/${npc.file}" alt="${npc.name}" onerror="this.style.display='none'">`
     : '';
-  panelBody.innerHTML = `<h2>${cfg.name}<span>奇 遇</span></h2>
-    <div class="npc-col" style="float:right;width:220px;margin:0 0 8px 16px">${img}
-      <div class="npc-name">${npc ? npc.name : '看不清的人'}</div></div>
-    <p class="lede">${line}</p>
-    <p class="lede" style="opacity:.6">你今年 ${lf.year} 岁。</p>
-    <div class="row">
-      <button class="btn gold" id="w-talk">与${pr}多待一会儿（折一年）</button>
-      <button class="btn" id="w-go">点头走开</button>
+  // R-35：全景里的奇遇也走 RPG 视觉小说层：全屏场景（全景留底）+ 立绘 + 左下对话 + 右下签条，
+  // 不再是左上角一块无背景文字面板。
+  panelBody.innerHTML = `<div class="wd-vn">
+    <div class="wd-shade"></div>
+    <div class="wd-tag">${cfg.name} · 奇 遇</div>
+    <div class="wd-portrait">${img}<div class="wd-pname">${npc ? npc.name : '看不清的人'}</div></div>
+    <div class="wd-dialog">
+      <div class="wd-kicker">${cfg.name} · 路上有人</div>
+      <div class="wd-body" id="w-body">${line}</div>
+      <div class="wd-age">你今年 ${lf.year} 岁。</div>
+      <div id="w-out" class="wd-out"></div>
     </div>
-    <div id="w-out" class="lede" style="color:#e8c98a"></div>`;
-  panelRoot.classList.add('open');
+    <div class="wd-opts" id="w-opts">
+      <button class="wd-opt gold" id="w-talk"><i>1</i><b>与${pr}多待一会儿</b><span>折一年 · 听一段话</span></button>
+      <button class="wd-opt" id="w-go"><i>2</i><b>点头走开</b></button>
+    </div>
+  </div>`;
+  panelRoot.classList.add('open', 'wander');
+  document.body.classList.add('in-wander');
   let talked = false;
   panelBody.querySelector('#w-go').addEventListener('click', closePanel);
   panelBody.querySelector('#w-talk').addEventListener('click', () => {
@@ -1133,10 +1141,10 @@ function openWander(place) {
     const out = document.getElementById('w-out');
     if (out) out.innerHTML = `${msg}<br>今年 ${l2.year} 岁，悟 ${l2.wu || 0}，功德 ${c2.merit || 0}。`;
     // 这段路走完了：把两个选项收掉，只留一个「收起」，避免一直点一直加
-    const row = panelBody.querySelector('.row');
-    if (row) {
-      row.innerHTML = '<button class="btn gold" data-w-close>收起</button>';
-      row.querySelector('[data-w-close]').addEventListener('click', closePanel);
+    const optsBox = panelBody.querySelector('#w-opts');
+    if (optsBox) {
+      optsBox.innerHTML = '<button class="wd-opt gold" data-w-close><b>收起</b></button>';
+      optsBox.querySelector('[data-w-close]').addEventListener('click', closePanel);
     }
     syncMerit();
     updateYearHud();
@@ -1648,9 +1656,9 @@ function fogTo(fn) {
 const panelRoot = document.getElementById('panel-root');
 const panelBody = document.getElementById('panel-body');
 function closePanel() {
-  panelRoot.classList.remove('open');
+  panelRoot.classList.remove('open', 'wander');
   panelBody.className = 'panel'; // 命簿会把面板改宽，关掉时还原
-  document.body.classList.remove('in-battle', 'in-beast', 'modal-lock');
+  document.body.classList.remove('in-battle', 'in-beast', 'modal-lock', 'in-wander');
   arena.unmount();
 }
 document.addEventListener('keydown', (e) => {
