@@ -50,6 +50,13 @@
 - 证据：`docs/review/r35-wander-vn/{1440x900,390x844}-{01-wander,02-wander-done}.png`；build22 + `release:check` 通过。
 - 未做：`openHerb`（采药）、`openBeast`（遇兽）等其余全景面板仍用原面板布局，未在本轮改。
 
+### 2.6 百宝阁全景重绘（追加反馈）
+- 新图：`public/assets/pano/shop.jpg` 2688×1344（2:1），货架/柜台/山水窗全部重绘，旧图备份 `docs/art/pano-archive/shop-before-r36.jpg`。
+- 热点：`src/pano.js` shop 四点按新图重校；`ASSET_VER` 13→14。
+- 随机奇遇门禁：`scheduleMeet()` 加 `WANDER_PLACES[PANO]` 判断，百宝阁等无配置场景不再兜底成「迷雾森林」。
+- 探针：`/tmp/shop-pano-probe.mjs` **12 PASS / 0 FAIL**（1440×900 / 390×844），截图 `docs/review/r36-shop-pano/`。
+- 回归：build23、`release:check` 通过、`test-duel` 199/0。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。

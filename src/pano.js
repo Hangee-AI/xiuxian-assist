@@ -141,7 +141,7 @@ scene.add(sphere);
 
 /* 通用全景页：?pano=<名字> 读 ./assets/pano/<名字>.jpg（2:1 等距圆柱图） */
 /* 与 src/scenes.js 的 ASSET_VER 保持一致：换全景图时两个文件一起 +1 */
-const ASSET_VER = 13;
+const ASSET_VER = 14;
 const PANO = (qs.get('pano') || 'gate').replace(/[^\w-]/g, '');
 const IS_GATE = PANO === 'gate';
 /* R-21 H3：恢复「标题 → 山门全景 → 叩门入宗 → 身份 → 首卡」。
@@ -377,7 +377,7 @@ const SPOT_BY_PANO = {
   /* 符山 / 阵眼 / 百宝阁：这三张也是 2:1 全景，进来先环视。
      第一个点是功能案前——点了才回 scenes.html 开面板，玩法不会被环视挤掉。 */
   /* 坐标按实图里的物件标（uvSpotImg 已处理贴图镜像）：符山左半是朱砂崖与黄纸、
-     右半是笔架朱砂罐；阵眼正中一道天光、地面是阵纹；百宝阁左货架、右柜台、两盏灯。
+     右半是笔架朱砂罐；阵眼正中一道天光、地面是阵纹；百宝阁左多宝阁货架、中窗、右柜台与檐灯。
      主热点的 v 都留在 0.56 附近——球面贴图下这样才是平视入场，不会一进来就低头看地。 */
   fu: [
     { id: 'pano-fu-desk', ...uvSpotImg(0.75, 0.56), label: '石案 · 制符台', act: 'panel', to: 'fu' },
@@ -392,10 +392,10 @@ const SPOT_BY_PANO = {
     { id: 'pano-zhen-roof', ...uvSpotImg(0.50, 0.12), label: '窟顶 · 一线天', act: 'say', text: '窟顶裂开一道，光落下来正好照在阵心。阵是人布的，这道缝不是。' },
   ],
   shop: [
-    { id: 'pano-shop-counter', ...uvSpotImg(0.74, 0.56), label: '柜台 · 买卖', act: 'panel', to: 'shop' },
-    { id: 'pano-shop-box', ...uvSpotImg(0.22, 0.30), label: '架顶 · 落灰的匣子', act: 'say', text: '最上层一只匣子落了灰，灰里有一圈干净的指痕——有人最近碰过，又放回去了。' },
-    { id: 'pano-shop-scratch', ...uvSpotImg(0.86, 0.80), label: '柜脚 · 一道刀痕', act: 'say', text: '柜脚上一道刀痕，痕里嵌着一点朱砂。开柜的人手很稳，只划了一下。' },
-    { id: 'pano-shop-lamp', ...uvSpotImg(0.60, 0.50), label: '檐灯 · 长夜不熄', act: 'say', text: '百宝阁的灯整夜不灭。掌柜说不是为了照货，是为了让人看清自己掏出多少灵石。' },
+    { id: 'pano-shop-counter', ...uvSpotImg(0.82, 0.61), label: '柜台 · 买卖', act: 'panel', to: 'shop' },
+    { id: 'pano-shop-box', ...uvSpotImg(0.25, 0.38), label: '架顶 · 落灰的匣子', act: 'say', text: '最上层一只匣子落了灰，灰里有一圈干净的指痕——有人最近碰过，又放回去了。' },
+    { id: 'pano-shop-scratch', ...uvSpotImg(0.80, 0.84), label: '柜脚 · 一道刀痕', act: 'say', text: '柜脚上一道刀痕，痕里嵌着一点朱砂。开柜的人手很稳，只划了一下。' },
+    { id: 'pano-shop-lamp', ...uvSpotImg(0.79, 0.37), label: '檐灯 · 长夜不熄', act: 'say', text: '百宝阁的灯整夜不灭。掌柜说不是为了照货，是为了让人看清自己掏出多少灵石。' },
   ],
 };
 /* 森林七张图各自的彩蛋。u/v 是图上的位置（0–1，u 向右、v 向下），换算成经纬；
@@ -2056,6 +2056,9 @@ function scheduleMeet() {
   meetDone = true;
   const delay = 2600 + Math.random() * 4200;
   setTimeout(() => {
+    // 没有独立奇遇口袋的地点（百宝阁/符山/阵眼等）不刷随机路人：
+    // 否则 openWander 会兜底成「迷雾森林」，在店里弹出森林奇遇
+    if (!WANDER_PLACES[PANO]) return;
     if (document.getElementById('panel-root')?.classList.contains('open')) { meetDone = false; return; }
     if (Math.random() > 0.5) return;            // 约一半概率
     openWander(PANO);

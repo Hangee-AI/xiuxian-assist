@@ -1,5 +1,6 @@
 ## R-35 批 1 · 1.0.0-rc.16 回执（2026-12-28，云端 VM）
 
+- **追加（同日第四轮反馈）**：百宝阁全景重绘：`public/assets/pano/shop.jpg` 换新（2688×1344，507KB；旧图存 `docs/art/pano-archive/shop-before-r36.jpg`），从空台面雨窗改为满墙多宝阁（玉器/古剑/玉简/符箓/宝匣）、算盘账册银钱柜台、山水瀑布花格窗与两盏暖灯；`src/pano.js` 重校四热点并 `ASSET_VER` 13→14；`scheduleMeet()` 加 `WANDER_PLACES[PANO]` 门禁，顺手堵住百宝阁弹「迷雾森林」错位奇遇。探针 `/tmp/shop-pano-probe.mjs` 1440/390 **12/0**，截图 `docs/review/r36-shop-pano/`，`release:check` 通过、`test-duel` 199/0；build23。
 - **追加（同日第三轮反馈）**：全景页 `openWander()` 奇遇（截图洒扫女童）改 RPG 视觉小说层：`#panel-root.open.wander` 透明留 3D 全景、`body.in-wander` 隐藏 HUD/回舆图，左立绘 + 左下对白 + 右下签条（「多待一会儿 · 折一年」「点头走开」），交互后结果入对话且右下降级「收起」，关闭恢复 HUD；`/tmp/wander-vn-probe.mjs` 1440/390 **19/0**（0 pageerror、无溢出），截图 `docs/review/r35-wander-vn/`，build22 + `release:check` 通过；`src/pano.js` + `panorama.html`。
 - **追加（同日第二轮反馈）**：斗法期间 `body.in-card-duel` 把 `#panel-root/#map-dock/#mind-call/#hour-guide/#act-card/#fate-pick/.moment` 全部 `visibility:hidden; pointer-events:none`，事件选项进斗法时底层人物卡不再透出，收起后原状态恢复；新增 `DUEL_TURN_SECS=15` 每回合出招倒计时条（按钮上方「出招限时 15 秒」+ 递减条，读秒≤5 变红，归零自动护体并进入下一回合，动画/结算/关闭清表）。验证：`/tmp/duel-timer-probe.mjs` 14 PASS/0 FAIL（1440/390，背景卡 hidden、中央命中斗法层、15→走秒、超时自动护体到第2回合、0 pageerror）；`test-duel` 199/0、`test-actions` 75/0、`release:check` 全通过；证据 `docs/review/r35-duel-timer/`、`docs/review/r35-duel-full/`。
 

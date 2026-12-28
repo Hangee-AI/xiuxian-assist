@@ -50,6 +50,14 @@
 - 验证：`/tmp/wander-vn-probe.mjs` 1440/390 **19 PASS / 0 FAIL**：`#panel-root` 背景 `rgba(0,0,0,0)`/`backdrop-filter:none`、HUD 与回舆图隐藏、立绘 `naturalWidth>0` 在左 58px（1440）/0px（390）、对话在底部、选项在右下（right 1394/380、bottom 869/823）、点「多待一会儿」后结果入对话且右下只剩「收起」、收起后 HUD 恢复、0 pageError；截图 `docs/review/r35-wander-vn/{1440x900,390x844}-{01-wander,02-wander-done}.png`。
 - 回归：build22、`release:check` 全部通过；未改 `openHerb`/`openBeast` 等其他全景面板。
 
+## 2.6 百宝阁全景重绘（追加反馈）
+
+- 用户截图是 `panorama.html?pano=shop` 的百宝阁：旧图进入时正对雨窗和几乎空着的台面，只有两支笔、一只罐，确实寒酸。
+- 重绘 `public/assets/pano/shop.jpg`（2688×1344，2:1 等距圆柱，507 KB，旧图备份 `docs/art/pano-archive/shop-before-r36.jpg`）：整面通顶多宝阁货架摆满青玉器皿、白玉葫芦、古剑与剑匣、玉简卷轴、朱砂符箓、鎏金铜瓶、丹药瓶、锦盒与钱币；右侧雕花柜台摆金算盘、账册、成堆银钱与灯烛；中景花格窗外雨雾瀑布、松树与远山，檐下两盏暖灯；保留国风水墨低饱和青绿+暖金，不出现文字/人物。
+- `src/pano.js`：按新图重校 `shop` 四个热点（柜台 `0.82,0.61`、架顶匣子 `0.25,0.38`、柜脚 `0.80,0.84`、檐灯 `0.79,0.37`）；`pano.js` 的 `ASSET_VER` 13→14（与 scenes 的 14 对齐）让新图绕缓存。
+- 顺手修复：`scheduleMeet()` 仅在 `WANDER_PLACES[PANO]` 存在时触发随机奇遇，避免百宝阁/符山/阵眼等无独立奇遇配置的场景在约 50% 概率下 `openWander` 兜底成「迷雾森林」，在店里弹出森林奇遇。
+- 验证：`/tmp/shop-pano-probe.mjs` 1440/390 **12 PASS / 0 FAIL**：全景画布与 4 个热点渲染、柜台热点在初始视线中部、等待 7 秒不弹错位奇遇、无横向溢出、`shop.jpg` 无 4xx/5xx、0 pageError；截图 `docs/review/r36-shop-pano/{1440x900,390x844}-{01-counter,02-shelves,03-counter-right}.png`。`release:check` 全通过；`test-duel` 199/0。
+
 ## 3. 验证（2026-12-28）
 
 | 项 | 结果 | 证据 |
