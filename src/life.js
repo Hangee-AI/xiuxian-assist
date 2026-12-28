@@ -12466,7 +12466,9 @@ export function mindTick(state) {
     const cand = MINDS.filter((d) => !d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
       && !l.mind.some((m) => m.id === d.id)
       && (!d.when || d.when(l, state))
-      && (!d.npc || !isGone(l, d.npc)))
+      && (!d.npc || !isGone(l, d.npc))
+      && mindChainReady(l, d)
+      && mindNpcKnown(l, d))
       .sort((a, b) => (b.weight || 0) - (a.weight || 0));
     // 优先给还没做完的；全都做完了就给剩下那条
     const pick = cand.find((d) => !mindReady(state, { id: d.id, due: l.year + (d.due || 8) })) || cand[0];
@@ -12583,6 +12585,18 @@ function mindAfterSatisfied(l, d) {
   return false;
 }
 function mindAfterOk() { return true; }
+/** R-35 修复：人物事件必须是你已经认识的人；链式事件还必须前一件已了结/已搁下，
+ *  不能跳过前几幕直接掉到第四幕（旧逻辑 after 只算权重，step 4 会在开局随机出现）。 */
+function mindNpcKnown(l, d) {
+  if (!d || !d.npc) return true;
+  if (l.met && l.met[d.npc]) return true;
+  const p = l.people && l.people[d.npc];
+  return !!(p && (p.met || (p.favor || 0) > 0));
+}
+function mindChainReady(l, d) {
+  if (!d || !d.after) return true;
+  return !!(l.mindDone && l.mindDone[d.after]) || !!(l.mindLost && l.mindLost[d.after]);
+}
 function mindCatServed(l) {
   const out = { daily: 0, chain: 0, late: 0, path: 0 };
   const bump = (id) => {
@@ -12624,7 +12638,8 @@ export function mindSceneCall(state, scene) {
   const cand = MINDS.filter((d) => d.scene === scene
     && !l.mindDone[d.id] && !l.mindLost[d.id]
     && !l.mind.some((m) => m.id === d.id)
-    && mindAfterOk(l, d)
+    && mindChainReady(l, d) // R-35：前一件没了结/没搁下，不跨幕叫住
+    && mindNpcKnown(l, d)   // R-35：不认识的人不会一进来就跟你说话
     && (!d.when || d.when(l, state))
     && (!d.npc || !isGone(l, d.npc))
     && !(l.mindSnooze[d.id] > l.year) // 说了「先记着」的，先放几年
@@ -12693,7 +12708,8 @@ export function mindOffer(state, id) {
   const d = mindDef(id);
   if (!d || l.mindDone[id] || l.mindLost[id] || l.mind.some((m) => m.id === id)) return false;
   if (l.mind.length >= MIND_MAX) return false;
-  if (d.after && !mindAfterOk(l, d)) return false;
+  if (!mindChainReady(l, d)) return false;
+  if (!mindNpcKnown(l, d)) return false;
   if (!partyReady(state, d)) return false; // 人没齐，这话接不下来
   l.mind.push({ id, got: l.year, due: l.year + (d.due || 8) });
   const who = d.npc ? (NPCS[d.npc] || {}).name : '你自己';
@@ -13878,7 +13894,8 @@ export function nextStep(state) {
   if (minds.length < MIND_MAX) {
     const offer = MINDS.filter((d) => d.scene && !l.mindDone[d.id] && !l.mindLost[d.id]
       && !minds.some((m) => m.id === d.id)
-      && mindAfterOk(l, d)
+      && mindChainReady(l, d)
+      && mindNpcKnown(l, d)
       && (!d.when || d.when(l, state))
       && (!d.npc || !isGone(l, d.npc))
       && partyReady(state, d))

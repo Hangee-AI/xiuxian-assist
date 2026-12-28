@@ -3068,6 +3068,7 @@ function toast(msg, ms = 1800) {
 /* ------------------------------- 场景里被人叫住 -------------------------------
    不是弹窗，也不拦路：走到人家地界上，他抬眼说一句。 */
 let mindCallKey = '';
+let suppressMindCallBoot = false; // R-35：首次进页面只铺场景，不立刻弹「被人叫住」；换场景/回舆图后才开口
 function hideMindCall() {
   const el = document.getElementById('mind-call');
   const wasShown = !!(el && el.classList.contains('show'));
@@ -3077,6 +3078,7 @@ function hideMindCall() {
 function showMindCall(scene) {
   const el = document.getElementById('mind-call');
   if (!el) return;
+  if (suppressMindCallBoot) return; // R-35：一进来先不弹，等玩家真的走动/回舆图
   if (introQuietActive()) return; // R-31 A-12：开局安静窗口不弹「被人叫住」
   const c = life.mindSceneCall(state, scene);
   if (!c) { hideMindCall(); return; }
@@ -3089,10 +3091,10 @@ function showMindCall(scene) {
   const line = document.getElementById('mc-line');
   const acts = document.getElementById('mc-acts');
   if (!who || !line || !acts) return;
-  who.innerHTML = `${c.who.name}<i>${c.who.role || ''} · ${c.title}</i>`;
+  who.innerHTML = `${c.who.name}<i>${c.who.role || ''} · 心事：${c.title}</i>`;
   line.textContent = c.line;
   if (c.kind === 'offer') {
-    acts.innerHTML = '<button class="btn ghost" data-mc="later">先记着</button><button class="btn gold" data-mc="yes">应下</button>';
+    acts.innerHTML = '<button class="btn ghost" data-mc="later">先不接</button><button class="btn gold" data-mc="yes">接下这件事</button>';
   } else if (c.kind === 'ready') {
     acts.innerHTML = '<button class="btn ghost" data-mc="later">稍后</button><button class="btn gold" data-mc="settle">现在交差</button>';
   } else {
@@ -3111,7 +3113,7 @@ function showMindCall(scene) {
         // 先记着：不是拒绝，只是放几年；别让下一次刷新又撞上同一张
         if (life.mindSnooze(state, c.id, 3)) {
           save();
-          toast('记下了。过几年他再开口。');
+          toast('这次先不接。过几年他还会再提。');
         }
       } else if (a === 'settle' || a === 'open') {
         openPanel('mind');
@@ -10475,7 +10477,9 @@ const bootScene =
 // panel 不是场景名（craft / codex 等）才退回舆图。
 const panelScene = qsPanelEarly && SCENES[qsPanelEarly] ? qsPanelEarly : 'map';
 const startId = qsStart || (qsPanelEarly ? panelScene : '') || bootScene || location.hash.replace('#', '');
+suppressMindCallBoot = true;
 renderScene(SCENES[startId] ? startId : 'gate', !!qsPanelEarly);
+suppressMindCallBoot = false;
 /* W7-A5 出后山 / 出云游：从子页回到主游戏时补一场入画墨幕（离场时记的 session 标记）。 */
 {
   const inkBack = readInkReturn();
