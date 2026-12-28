@@ -433,11 +433,11 @@ const RX = {
   solo: /独|一人|孤|自己|独自/,
 };
 
-export function cardTags(card) {
+export function cardTags(card, titleOnly = false) {
   const tags = new Set();
   if (!card) return tags;
   const id = String(card.id || '');
-  const text = `${card.title || ''} ${typeof card.body === 'string' ? card.body : ''}`;
+  const text = titleOnly ? String(card.title || '') : `${card.title || ''} ${typeof card.body === 'string' ? card.body : ''}`;
   if (/^lg_/.test(id)) { tags.add('ledger'); tags.add('event'); }
   if (/^o_/.test(id)) { tags.add('event'); }
   if (/^sp_/.test(id)) { tags.add('spirit'); }
@@ -460,6 +460,7 @@ export function cardTags(card) {
   if (card.scenes && card.scenes.includes('sword')) tags.add('sword');
   if (card.scenes && card.scenes.includes('alchemy')) tags.add('alchemy');
   if (card.scenes && card.scenes.includes('tribulation')) tags.add('trib');
+  if (card.duel) tags.add('duel');
   for (const [k, rx] of Object.entries(RX)) {
     if (rx.test(text)) tags.add(k);
   }
@@ -517,7 +518,8 @@ function tagPick(tags) {
 }
 
 function fateOption(state, card, def) {
-  const tags = cardTags(card);
+  // 命格抉择只看卡的明面主题（标题/结构化字段/场景），不因正文提了一嘴「剑」「药」就硬塞选项。
+  const tags = cardTags(card, true);
   const t = tagPick(tags);
   const id = def.id;
   const addChoice = (s) => bump(s, 'choice');
@@ -783,7 +785,21 @@ export function fateOptionFor(state, card) {
   if (!Array.isArray(card.opts) || card.opts.length < 1) return null;
   if (card.opts.some((o) => o && o.fate)) return null;
   if (card.id === 'fate_pick') return null;
-  return fateOption(state, card, def);
+  // 命格抉择是稀客：同一年只给一张卡，两次之间至少隔 3 年；同一张卡刷新续玩仍可看到。
+  const l = L(state);
+  const year = Number(l.year) || 0;
+  const sameCard = l.fateOptYear === year && l.fateOptCardId === card.id;
+  if (!sameCard) {
+    if (l.fateOptLast != null && year - Number(l.fateOptLast) < 3) return null;
+    if (l.fateOptYear === year) return null;
+  }
+  const opt = fateOption(state, card, def);
+  if (opt) {
+    l.fateOptYear = year;
+    l.fateOptLast = year;
+    l.fateOptCardId = card.id || '';
+  }
+  return opt;
 }
 
 /* ------------------------------ 账本联动 ------------------------------ */

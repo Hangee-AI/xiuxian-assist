@@ -9531,6 +9531,11 @@ function showEventCard(card, done, onCancel) {
         panelRoot.classList.add('open');
       } else {
         res = life.applyOption(state, o, card);
+        if (o.fate) {
+          const lF = life.ensure(state);
+          lF.fateOptLast = Number(lF.year) || lF.fateOptLast;
+          lF.fateOptCardId = '';
+        }
         chk = life.lastCheckResult();
         save();
         syncHud();
