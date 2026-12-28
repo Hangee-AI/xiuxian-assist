@@ -4356,7 +4356,23 @@ function openPanel(id, arg) {
   const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   const isRawVn = /^<div class="panel ev-panel ev-enter lx-card r30-card ev-vn/.test(html);
-  panelRoot.innerHTML = isRawVn ? html : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
+  const isRawGate = /^<div class="panel gate-page/.test(html);
+  // R-35 交互升级：地点交互页不再是一整块裸黑面板，统一铺对应地点的场景图，操作纸页收在右下角。
+  const PANEL_SCENE_BG = {
+    alchemy: './assets/scenes/alchemy-v3.webp', fu: './assets/scenes/fu-v3.webp',
+    sword: './assets/pano/sword.jpg', realm: './assets/scenes/realm-v3.webp',
+    tribulation: './assets/scenes/tribulation-v3.webp', library: './assets/scenes/library-v3.webp',
+    forest: './assets/scenes/forest-v3.webp', sect: './assets/scenes/sect-map-v3.webp',
+    shop: './assets/scenes/shop-v3.webp', zhen: './assets/scenes/zhen-v3.webp',
+    cave: './assets/scenes/cave-v3.webp', craft: './assets/scenes/shop-v3.webp',
+    seclude: './assets/scenes/cave-v3.webp', mount: './assets/scenes/sect-map-v3.webp',
+    breakthrough: './assets/scenes/tribulation-v3.webp',
+  };
+  const sceneBg = !isRawVn && !isRawGate ? PANEL_SCENE_BG[id] : '';
+  panelRoot.innerHTML = (isRawVn || isRawGate) ? html
+    : sceneBg
+      ? `<div class="scene-stage" data-scene="${id}"><div class="scene-stage-bg" style="background-image:url('${sceneBg}')"></div><div class="scene-stage-shade"></div><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} scene-sheet">${html}</div></div>`
+      : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
   document.addEventListener('keydown', onEsc);
   bindPanel(id, arg);
@@ -4487,28 +4503,52 @@ function panelGate() {
       : '';
   if (state.spirit && state.spirit.purity) {
     const s = state.spirit;
-    return `<div class="panel-title">宗门广场 · 测灵根</div>
-      <div class="panel-text">石上余温未散，你的根骨已刻在册上。</div>
-      ${backhillGuideDue({ year: l.year, done: readHour().done, hasSpirit: !!(state.spirit && state.spirit.purity) }) ? hourTipHtml(BACKHILL_GUIDE.key) : ''}
-      ${spiritCard(s)}
-      <div class="panel-text" style="opacity:.7">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
-      <div class="panel-text" style="opacity:.62">${gateNextLine()}</div>
-      ${relicLine}
-      <div class="gate-acts">
-        <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
-        ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
-        <button class="btn ghost" data-close>收起（Esc）</button>
-      </div>`;
-  }
-  return `<div class="panel-title">宗门广场 · 测灵根</div>
-    <div class="panel-text">广场正中一方测灵石，无人看守。将手按上去，探一探你的根骨。</div>
-    <div class="panel-text" style="opacity:.62">测出的灵根会成为你的底子：它决定你炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住。</div>
-    <div class="panel-text" style="opacity:.5">你今年 ${l.year} 岁。寿元八十。山上的人都以为还有很多年。</div>
-    ${relicLine}
-    <div class="gate-acts">
-      <button class="btn gold" id="roll">按手于石上</button>
-      <button class="btn ghost" data-close>收起（Esc）</button>
+    return `<div class="panel gate-page">
+      <div class="gp-bg" aria-hidden="true"></div>
+      <div class="gp-shade" aria-hidden="true"></div>
+      <div class="gp-top">
+        <button type="button" class="gp-back" data-close>‹ 回舆图</button>
+        <span class="gp-crumb">宗门广场 · 测灵根</span>
+      </div>
+      <div class="gp-result">
+        <div class="gp-result-kicker">测灵石 · 灵根已显</div>
+        <div class="gp-result-scroll">
+          ${backhillGuideDue({ year: l.year, done: readHour().done, hasSpirit: !!(state.spirit && state.spirit.purity) }) ? hourTipHtml(BACKHILL_GUIDE.key) : ''}
+          ${spiritCard(s)}
+          <div class="panel-text gp-verdict">${s.verdict || ''}</div>
+          <div class="panel-text gp-faction">你被分去了${FACTIONS[s.element] || '外门'}。签上有你的名字，和一句「试修三载」。</div>
+          <div class="panel-text gp-next">${gateNextLine()}</div>
+          ${relicLine}
+        </div>
+        <div class="gate-acts gp-result-acts">
+          <button class="btn ghost" id="gate-mat">在山门前捡些东西（一年）</button>
+          ${darkOpen() ? '<button class="btn ghost" id="gate-dark">在山门根下刨些不该刨的（一年）</button>' : ''}
+          <button class="btn ghost" data-close>收起（Esc）</button>
+        </div>
+      </div>
     </div>`;
+  }
+  return `<div class="panel gate-page">
+    <div class="gp-bg" aria-hidden="true"></div>
+    <div class="gp-shade" aria-hidden="true"></div>
+    <div class="gp-top">
+      <button type="button" class="gp-back" data-close>‹ 回舆图</button>
+      <span class="gp-crumb">宗门广场 · 测灵根</span>
+    </div>
+    <div class="gp-copy">
+      <div class="gp-eyebrow">宗门广场 · 中轴</div>
+      <h1>测灵根</h1>
+      <p>广场正中一方测灵石，无人看守。<br>将手按上去，探一探你的根骨。</p>
+      <p class="gp-dim">测出的灵根会成为你的底子：炼丹的火候、能拔哪柄剑、秘境里看得见什么、渡劫能不能扛住，都系于这一按。</p>
+      <p class="gp-dim">你今年 ${l.year} 岁。寿元八十。山上的人都以为还有很多年。</p>
+      ${relicLine}
+    </div>
+    <div class="gp-marker" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div class="gp-actions">
+      <button type="button" class="gp-esc" data-close>收起 · Esc</button>
+      <button class="btn gold gp-cta" id="roll">按手于石上</button>
+    </div>
+  </div>`;
 }
 function playSpiritRitual(onDone) {
   const old = document.getElementById('spirit-cine');
