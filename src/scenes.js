@@ -875,7 +875,10 @@ function syncGuide() {
   if (btn) {
     const show = !!cur && !g.skipped;
     btn.hidden = !show;
-    if (show) btn.textContent = `入门 ${doneN}/${steps.length} · ${cur.name}`;
+    if (show) {
+      btn.textContent = `入门 ${doneN}/${steps.length} · ${cur.name}`;
+      btn.title = `入门 ${doneN}/${steps.length} · ${cur.name}`;
+    }
   }
   // 窄屏 HUD 放不下，入门移到舆图底栏，和「静修一年」并排。
   const dockBtn = document.getElementById('dock-guide');
@@ -1644,8 +1647,11 @@ function renderVitals() {
       ['草药', l.bag.herb || 0],
       ['信物', l.bag.tally || 0],
       ['材料', mats],
-    ];
-    resEl.innerHTML = chips.map(([k, v]) => `<span class="vcr${v ? '' : ' zero'}">${w7ResourceIcon(k, 12)}<em>${k}</em><b>${v}</b></span>`).join('');
+    ].filter(([, v]) => v > 0);
+    // R-39：资源条只说「身上有什么」，零值收进袋子明细，不再占一条长串
+    resEl.innerHTML = chips.length
+      ? chips.map(([k, v]) => `<span class="vcr">${w7ResourceIcon(k, 12)}<em>${k}</em><b>${v}</b></span>`).join('')
+      : '<span class="vcr vc-empty">囊中空</span>';
   }
 }
 /* 扣寿元的提示：左上角人物小卡红一下，再飘一个「寿元 −N 年」，屏幕边缘泛红。
@@ -1833,7 +1839,8 @@ function syncHud() {
   // 潮汐不再挤在这行里——它跟大比、上台、破境一起，去侧栏「近事」看
   const wayNow = life.wayOf(state);
   const demonNow = Math.max(0, l.heartDemon || 0);
-  meritEl.textContent = `道行 ${life.daoOf(state)} · ${life.rankOf(state).name}${wayNow ? ' · ' + wayNow.name : ''}${atCap ? ' · 可破境' : ''}${demonNow ? ` · 心魔 ${demonNow}` : ''} · 灵石 ${l.lingshi || 0}`;
+  // R-39：灵石已在随身资源条单列；这里包一层，舆图上用 CSS 收掉，避免同一枚灵石说两遍
+  meritEl.innerHTML = `道行 ${life.daoOf(state)} · ${life.rankOf(state).name}${wayNow ? ' · ' + wayNow.name : ''}${atCap ? ' · 可破境' : ''}${demonNow ? ` · 心魔 ${demonNow}` : ''}<span class="merit-lingshi"> · 灵石 ${l.lingshi || 0}</span>`;
   renderUpcoming();
   renderVitals();
   if (ageEl) {

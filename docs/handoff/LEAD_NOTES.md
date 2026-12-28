@@ -1,3 +1,12 @@
+## R-39 · 1.0.0-rc.16 舆图顶栏重排（2026-12-28，云端 VM）
+
+- **背景**：用户明确叫停斗法（「还是优化别的吧」），本轮只改舆图第一屏 HUD；斗法代码保留在 `35ee648`，未继续动。
+- **玩家可见**：① 1440/1280/1024 下「本世目标」卡不再压住右上「人物/心事/因果/袋子/破境/入门/更多」按钮与资源条（改前 1440 有 5 处、1024 有 14 处重叠，改后 7 个视口全部 `overlaps=[]`）；② 右上收成三行（状态 / 小号文字按钮 / 非零资源），1024–1439 按钮两行右对齐，1440 起一行；③ 资源条只留 >0（灵石38 / 护身符1 / 草药3），零值收进袋子；`#merit` 文案不再重复灵石；④ 左侧人物卡下移到 `top:80px`，不遮「LINGXU·仙途」；舆图藏掉重复的左侧人物竖签/人物轨（底栏/顶栏「人物」仍可进）。
+- **验证**：`release:check` 全过；`test-first-hour` 87 PASS/0 FAIL（WARN2 既有）；`validate-content` 0 ERROR；`qa-walk` 双视口 **198 PASS / 0 FAIL**；几何探针 1440/1366/1280/1024/900/820/390 无重叠、无横向溢出、0 pageerror；真实鼠标点击顶栏 6 项 + 底栏 6 项全部打开。
+- **证据**：`docs/review/r39-map-hud/`（`1440-before-map.png`/`1440-after-clean.png`、`390-before-map.png`/`390-after-clean.png`、1280/1366/1024/900/820 实拍、`verify-geometry.json`、`logs/`、`qa-walk/`）；报告 `docs/handoff/REPORT_R39_MAP_HUD.md`。`docs/review/` 不入 git。
+- **如实说**：rc.16 仍未发布，线上仍 rc.15，未跑 verify-live；821–1023 舆图不显示本世目标条（与手机同构）；1440 入门按钮步骤名截断到「入门 2/7 · …」。
+- **待用户**：rc.16 是否上线；下一步优先优化哪一块。
+
 ## R-35 批 1 · 1.0.0-rc.16 回执（2026-12-28，云端 VM）
 
 - **追加（同日第七轮反馈）**：斗法从「左右黑影 + CSS 斜线」改成后山迷雾森林遇兽同套：新增 `src/duel_stage.js`（canvas 粒子刀光/火星/爆闪/尘土/法阵/术法波/符纸、冲步残影、顿帧、震屏、飘字暴击、受击后仰/流血/红晕、敌方蓄势+反击拍、倒地；不改 `arena.js`）；`src/scenes.js` `duelFoeArt()` 让敌方用真实模型（雾中狼王→`beast_04.cut.png`、血煞邪修→`w_demon_woman.png` 等 16 对手 + kind/名字兜底，29 条文件均存在），玩家保留 `silhouette()` 但去掉 `brightness(.22)` 压黑；`scenes.html` 重写舞台材质/大小与受击/蓄势/飘字样式，并修 `.cd-counter-flash .cd-wrap` 覆盖淡入导致拆招后黑屏的 bug（改 `#card-duel::after` 辉光）。探针 `/tmp/duel-probe2.mjs` 1440/390+人类对手 **41/0**（0 pageerror、无溢出、HUD 不越界、命中帧玩家前冲 `translate3d 1004.7/229.7px`、飘字/护体+8/红晕），截图 `docs/review/r36-duel-stage/`（含 before 黑影对照）；`release:check` 通过、`test-duel` 199/0、`test-actions` 75/0、`test-alchemy` 125/0、`test-first-card` 10/0；线上仍 rc.15，rc.16 未推。
