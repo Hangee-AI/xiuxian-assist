@@ -69,6 +69,14 @@
 - 验证：`/tmp/shop-ui-probe.mjs` 1440/390 **30 PASS / 0 FAIL**：`.shop-stage`/立绘 469×1100 加载/货架右侧 830px（桌面）或 374px（手机）/20 张货卡 3 列（桌面）或 1 列（手机）/背景为 `shop.jpg`/买下 30→28、卖出 28→29 且留在换钱页/切残卷页/0 pageError；截图 `docs/review/r36-shop-ui/{1440x900,390x844}-{01-shelf,02-sell,03-juan}.png`。
 - 回归：build27/`release:check` 全通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
 
+## 2.8 百宝阁柜台改「柜台上拿货」（追加反馈）
+
+- 用户否定了 2.7 的大面板+货卡网格目录，要求「要那种柜台上拿的」：货直接摆在柜台台面上，点起一件再拿。
+- `src/scenes.js` `panelShop()`/`bindShop()` 改成柜台拾取结构：`shopTab` + `shopPick` + `shopGoodsCache`；货品是 `.sh-counter` 老木台面上的 `.sh-obj` 器物牌（药/血/皮/骨/丹/符/信/玉/材/阵/卷），点选给 `.sh-goods.on` + 「拿在手里」浮签；左下 `.sh-talk` 对话下方新增 `.sh-pick-slot`，随手显示拿起那件的名称/描述/数量/价格，并把「拿走 / 卖一件 / 灵石不足」按钮放在这里；换页签或交易后保留选中（`openPanel('shop')` 重绘）；拿货按钮用 `.sh-pick-slot` 事件委托，修掉点选换货重写 innerHTML 后新按钮无监听的 bug。
+- `scenes.html` `#r36-shop-ui` 整块替换成柜台样式：`.sh-counter` 木纹台面（桌面 `left:clamp(486px,37vw,540px)`，手机 `top:202px` 铺满下部）、4 列/3 列货位、`.sh-pick` 详情条；桌面左侧执事立绘 + 左下 480px 对话/拿货区，手机执事右上、对话左上（不压柜台）。
+- 验证：新探针 `/tmp/shop-counter-probe.mjs` 1440×900 / 390×844 **38 PASS / 0 FAIL**：20 件货 4/3 列、默认拿起药材、点起玉后左下换成「玉 一块旧玉… 灵 12 枚 拿走」、拿走 30→18、切袋里换钱 2 样并默认拿起药材、卖一件 18→19、残卷单件摆台（桌面 16 枚可买 19→3；手机 24 枚显示「灵石不足」禁用且不扣款）、无横向溢出、0 pageError、`shop.jpg` 无 4xx/5xx；截图 `docs/review/r36-shop-counter/{1440x900,390x844}-{01-counter,02-picked,03-sell,04-juan}.png`。
+- 回归：build29、`release:check` 全通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。旧版卡片截图留在 `docs/review/r36-shop-ui/` 作 before。
+
 ## 3. 验证（2026-12-28）
 
 | 项 | 结果 | 证据 |

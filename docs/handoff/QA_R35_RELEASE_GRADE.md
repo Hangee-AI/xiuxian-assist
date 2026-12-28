@@ -62,6 +62,13 @@
 - 探针：`/tmp/shop-ui-probe.mjs` **30 PASS / 0 FAIL**（1440×900 / 390×844；买 30→28、卖 28→29、页签保持、0 pageError），截图 `docs/review/r36-shop-ui/`。
 - 回归：`release:check` 通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
 
+### 2.8 百宝阁柜台「拿货」版（追加反馈）
+- 结构：`panelShop()` 输出 `.sh-counter` 木柜台（20 件货 4/3 列）+ 左下 `.sh-talk` 内 `.sh-pick-slot` 拿起详情；`.sh-goods.on` 标「拿在手里」。
+- 交互：`[data-pick]` 只切换选中和 `.sh-pick-slot`（不重绘，保留滚动）；`.sh-pick-slot` 事件委托处理 `data-buy/data-juan/data-sell`；买/卖/残卷/换页签后 `openPanel('shop')`。
+- 探针：`/tmp/shop-counter-probe.mjs` **38 PASS / 0 FAIL**（1440×900 / 390×844）：20 件货 4/3 列、默认拿起药材、点玉→详情跟随、买玉 30→18、卖药材 18→19、残卷桌面 19→3 / 手机「灵石不足」禁用不扣款、无溢出、0 pageError。
+- 截图：`docs/review/r36-shop-counter/{1440x900,390x844}-{01-counter,02-picked,03-sell,04-juan}.png`。
+- 回归：build29 + `release:check` 通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。
