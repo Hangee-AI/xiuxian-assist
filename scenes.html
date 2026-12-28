@@ -5305,6 +5305,17 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip p { color:#f4ead4; font-size:15px; line-height:1.75; }
     @media (max-width: 900px) { #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip b { color:#fff3da; font-size:20px; } #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-slip p { color:rgba(243,232,208,.9); } }
     #panel-root .ev-panel.ev-vn.ev-vn-origin .op-drawn .op-drawn-acts { justify-content:center; }
+    /* R-35 热修 2：结算条原占满整行且底色太深；改为按内容宽度、浅纸底、小一号。 */
+    #panel-root .ev-panel.ev-vn-result .lx-result.rv-result {
+      display: block; width: fit-content; max-width: min(560px, 78%); margin: 10px 0 4px; padding: 8px 13px;
+      font-size: 12.5px; line-height: 1.7; border-radius: 4px;
+      background: linear-gradient(165deg, rgba(246,235,210,.93), rgba(222,200,160,.87));
+      color: #332412; border-left: 3px solid rgba(98,156,118,.78); box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    #panel-root .ev-panel.ev-vn-result .lx-result.rv-result b { color: #2a1c0d; }
+    @media (max-width: 820px) {
+      #panel-root .ev-panel.ev-vn-result .lx-result.rv-result { max-width: 92%; font-size: 12px; padding: 8px 11px; }
+    }
     @media (max-width:820px) {
       #panel-root .ev-panel.ev-vn.ev-vn-origin { padding-top:26px !important; }
       #panel-root .ev-panel.ev-vn.ev-vn-origin .ev-vn-dialog { max-height:none; flex:0 0 auto; margin:0 16px; padding:0; overflow:visible; }
