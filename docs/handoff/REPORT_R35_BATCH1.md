@@ -58,6 +58,17 @@
 - 顺手修复：`scheduleMeet()` 仅在 `WANDER_PLACES[PANO]` 存在时触发随机奇遇，避免百宝阁/符山/阵眼等无独立奇遇配置的场景在约 50% 概率下 `openWander` 兜底成「迷雾森林」，在店里弹出森林奇遇。
 - 验证：`/tmp/shop-pano-probe.mjs` 1440/390 **12 PASS / 0 FAIL**：全景画布与 4 个热点渲染、柜台热点在初始视线中部、等待 7 秒不弹错位奇遇、无横向溢出、`shop.jpg` 无 4xx/5xx、0 pageError；截图 `docs/review/r36-shop-pano/{1440x900,390x844}-{01-counter,02-shelves,03-counter-right}.png`。`release:check` 全通过；`test-duel` 199/0。
 
+## 2.7 百宝阁柜台改全屏 RPG 商店（追加反馈）
+
+- 用户截图是 rc.15 上点「柜台 · 买卖」后的整页黑底列表「百宝阁 · 柜台」：左对齐长列表 + 右侧圆形「买」按钮，几乎全黑。根因是 R-32 的整页面板只铺了暗色底，R-35 的 `.scene-stage` 场景页也仍是右下 500px 文本长单，且线上尚未到 rc.16。
+- `src/scenes.js` `panelShop()` 重写并加 `shopTab`：输出 `.shop-stage` 全屏层（`openPanel` 识别 raw 直出不套 `.panel`），`scenes.html` 新增 `#r36-shop-ui` 样式：
+  - 背景用新百宝阁全景 `assets/pano/shop.jpg`（左侧多宝阁货架/窗，桌面暗角留景）；
+  - 左侧守柜执事立绘 `assets/npc/lib_old_clerk.png` + 左下对话签（守柜台词、收货说明、宗门地位/折扣 chips），顶部灵石余额；
+  - 右侧/下部木质货架：三页签「架上奇货（20 件）/ 柜底残卷 / 袋里换钱」，每件商品为带印章（药/血/皮/骨/丹/符/信/玉/材/阵/卷）、名称、说明、价格、买下按钮的卡片；换钱页附「阁上收货 · 都按六折」价目条，残卷页附规则注记；保留 `data-buy/data-sell/data-juan` 与 `[data-close]`/Esc，买卖后 `openPanel('shop')` 保持当前页签；
+  - 390 竖屏：执事小像右上、对话左上、货架铺满下部单列卡片，无横向溢出。
+- 验证：`/tmp/shop-ui-probe.mjs` 1440/390 **30 PASS / 0 FAIL**：`.shop-stage`/立绘 469×1100 加载/货架右侧 830px（桌面）或 374px（手机）/20 张货卡 3 列（桌面）或 1 列（手机）/背景为 `shop.jpg`/买下 30→28、卖出 28→29 且留在换钱页/切残卷页/0 pageError；截图 `docs/review/r36-shop-ui/{1440x900,390x844}-{01-shelf,02-sell,03-juan}.png`。
+- 回归：build27/`release:check` 全通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
+
 ## 3. 验证（2026-12-28）
 
 | 项 | 结果 | 证据 |

@@ -57,6 +57,11 @@
 - 探针：`/tmp/shop-pano-probe.mjs` **12 PASS / 0 FAIL**（1440×900 / 390×844），截图 `docs/review/r36-shop-pano/`。
 - 回归：build23、`release:check` 通过、`test-duel` 199/0。
 
+### 2.7 百宝阁柜台全屏 RPG 商店（追加反馈）
+- 实现：`src/scenes.js` `panelShop()` → `.shop-stage` raw 全屏层；`scenes.html` `#r36-shop-ui`；背景 `assets/pano/shop.jpg`；立绘 `assets/npc/lib_old_clerk.png`；三页签货卡（架上 20 件 / 柜底残卷 / 袋里换钱 + 六折价目条），保留 `data-buy/data-sell/data-juan/data-close` 与 Esc。
+- 探针：`/tmp/shop-ui-probe.mjs` **30 PASS / 0 FAIL**（1440×900 / 390×844；买 30→28、卖 28→29、页签保持、0 pageError），截图 `docs/review/r36-shop-ui/`。
+- 回归：`release:check` 通过；`test-alchemy` 125/0；`test-actions` 75/0；`test-duel` 199/0。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。

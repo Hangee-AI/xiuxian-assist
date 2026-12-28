@@ -4562,19 +4562,20 @@ function openPanel(id, arg) {
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   const isRawVn = /^<div class="panel ev-panel ev-enter lx-card r30-card ev-vn/.test(html);
   const isRawGate = /^<div class="panel gate-page/.test(html);
+  const isRawShop = /^<div class="shop-stage"/.test(html);
   // R-35 交互升级：地点交互页不再是一整块裸黑面板，统一铺对应地点的场景图，操作纸页收在右下角。
   const PANEL_SCENE_BG = {
     alchemy: './assets/scenes/alchemy-v3.webp', fu: './assets/scenes/fu-v3.webp',
     sword: './assets/pano/sword.jpg', realm: './assets/scenes/realm-v3.webp',
     tribulation: './assets/scenes/tribulation-v3.webp', library: './assets/scenes/library-v3.webp',
     forest: './assets/scenes/forest-v3.webp', sect: './assets/scenes/sect-map-v3.webp',
-    shop: './assets/scenes/shop-v3.webp', zhen: './assets/scenes/zhen-v3.webp',
+    shop: './assets/pano/shop.jpg', zhen: './assets/scenes/zhen-v3.webp',
     cave: './assets/scenes/cave-v3.webp', craft: './assets/scenes/shop-v3.webp',
     seclude: './assets/scenes/cave-v3.webp', mount: './assets/scenes/sect-map-v3.webp',
     breakthrough: './assets/scenes/tribulation-v3.webp',
   };
-  const sceneBg = !isRawVn && !isRawGate ? PANEL_SCENE_BG[id] : '';
-  panelRoot.innerHTML = (isRawVn || isRawGate) ? html
+  const sceneBg = !isRawVn && !isRawGate && !isRawShop ? PANEL_SCENE_BG[id] : '';
+  panelRoot.innerHTML = (isRawVn || isRawGate || isRawShop) ? html
     : sceneBg
       ? `<div class="scene-stage" data-scene="${id}"><div class="scene-stage-bg" style="background-image:url('${sceneBg}')"></div><div class="scene-stage-shade"></div><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} scene-sheet">${html}</div></div>`
       : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
@@ -4894,59 +4895,129 @@ function bindPanel(id, arg) {
   if (ar) { npcSlot(ar); syncHud(); }
 }
 
-/* 百宝阁 · 灵石买卖（买按全价，卖折六成；稀罕货每六年一换） */
+/* 百宝阁 · 灵石买卖（买按全价，卖折六成；稀罕货每六年一换）——R-36 全屏柜台 */
+let shopTab = 'shelf';
+const SHOP_BAG_DESC = {
+  herb: '寻常灵草，炼丹打底用得上。',
+  blood: '兽血，画符或入药都要。',
+  hide: '兽皮，收着能换灵石。',
+  bone: '兽骨，硬，阁上照收。',
+  pill: '一粒不成形的丹，看不出照着哪张方子炼的。',
+  charm: '黄纸上一笔朱砂，看不出画的是什么符。',
+  tally: '信物，阁上认这个。',
+  jade: '一块旧玉，水色一般。',
+};
+const SHOP_SEAL = { herb: '药', blood: '血', hide: '皮', bone: '骨', pill: '丹', charm: '符', tally: '信', jade: '玉' };
+function shopToneOf(id) {
+  if (id.startsWith('m_')) return 'mat';
+  if (id.startsWith('p_') || id === 'pill') return 'pill';
+  if (id.startsWith('t_') || id === 'charm') return 'charm';
+  if (id.startsWith('a_') || id.startsWith('x_')) return 'array';
+  if (id === 'jade') return 'jade';
+  if (id === 'tally') return 'relic';
+  return 'mat';
+}
+function shopGlyphOf(id) {
+  if (id.startsWith('m_')) return '材';
+  const it = items.BY_ID[id];
+  if (it) return it.kind === 'pill' ? '丹' : it.kind === 'charm' ? '符' : '阵';
+  return SHOP_SEAL[id] || '宝';
+}
+function shopCard({ id, name, desc, price, glyph, tone, actAttr, label, disabled, rare, count }) {
+  return `<article class="sh-card${disabled ? ' lack' : ''}">
+    <div class="sh-seal ${tone}">${glyph}</div>
+    <div class="sh-info">
+      <div class="sh-name">${name}${rare ? '<em class="sh-rare">稀货</em>' : ''}${count ? `<span class="sh-count">×${count}</span>` : ''}</div>
+      <div class="sh-desc">${desc || ''}</div>
+      <div class="sh-buyrow">
+        <span class="sh-price"><i>灵</i>${price}</span>
+        <button class="sh-btn${actAttr.includes('data-sell') ? ' sell' : ''}" ${actAttr}${disabled ? ' disabled' : ''}>${label}</button>
+      </div>
+    </div>
+  </article>`;
+}
 function panelShop() {
   const l = life.ensure(state);
   const purse = l.lingshi || 0;
   const stand = life.sectStandingOf(state);
-  const shelf = shop.shelfOf(l.year).map((id) => {
+  const shelfIds = shop.shelfOf(l.year);
+  const shelfHtml = shelfIds.map((id) => {
     const price = shop.buyPrice(id, state);
     const it = items.BY_ID[id];
+    const mat = craft.MAT[id];
+    const desc = (it && it.desc) || (mat && mat.text) || SHOP_BAG_DESC[id] || '';
     const ok = purse >= price;
-    return `<div class="craft-row">
-      <div><b>${shop.itemName(id)}</b><em>${price} 枚${it && it.desc ? ` · ${it.desc}` : ''}</em></div>
-      <button class="btn ${ok ? 'gold' : 'ghost'}" data-buy="${id}" ${ok ? '' : 'disabled'}>${ok ? '买' : '钱不够'}</button>
-    </div>`;
+    return shopCard({
+      id, name: shop.itemName(id), desc, price: `${price} 枚`, glyph: shopGlyphOf(id), tone: shopToneOf(id),
+      actAttr: `data-buy="${id}"`, label: ok ? '买下' : '灵石不足', disabled: !ok,
+      rare: shop.RARE.includes(id),
+    });
   }).join('');
   const sells = shop.sellList(state);
+  const sellHtml = sells.length
+    ? sells.map((x) => shopCard({
+        id: x.id, name: x.name, desc: SHOP_BAG_DESC[x.id] || '', price: `折 ${x.price} 枚`, glyph: shopGlyphOf(x.id),
+        tone: shopToneOf(x.id), actAttr: `data-sell="${x.id}"`, label: '卖一件', disabled: false, count: x.n,
+      })).join('')
+    : '<div class="sh-empty"><b>袋里没有阁上收的东西。</b><span>后山试炼带回来的药材、兽血、兽皮、兽骨、符、丹，阁子都收；折成灵石，再换修行要用的东西。</span></div>';
   const jp = shop.juanPrice(state);
   const jok = purse >= jp;
-  const juanHtml = `<div class="craft-row">
-      <div><b>功法残卷</b><em>一卷一悟 · ${jp} 枚${l.juan ? ` · 已读 ${l.juan} 卷` : ''}。残本不标价，问一句执事才从柜底拿。</em></div>
-      <button class="btn ${jok ? 'gold' : 'ghost'}" data-juan ${jok ? '' : 'disabled'}>${jok ? '买一卷' : '钱不够'}</button>
-    </div>`;
-  const sellHtml = sells.length
-    ? sells.map((x) => `<div class="craft-row">
-        <div><b>${x.name}</b><em>×${x.n} · 折 ${x.price} 枚</em></div>
-        <button class="btn" data-sell="${x.id}">卖一件</button>
-      </div>`).join('')
-    : '<div class="chron-row" style="opacity:.4"><span class="ct">袋里没有阁上收的东西。</span></div>';
-  return `<div class="panel-title">百宝阁 · 柜台</div>
-    <div class="panel-text">守柜的执事抬了下眼皮：「${purse ? `身上 ${purse} 枚灵石，` : ''}买还是卖？卖东西折六成，阁子也要吃饭。」</div>
-    <div class="panel-text" style="opacity:.5">后山试炼带回来的药材、兽血、兽皮、兽骨、符、丹，阁子都收；折成灵石，再换修行要用的东西。</div>
-    <div class="panel-text" style="opacity:.5">宗门地位：${stand.name}${
-      stand.cut
-        ? ` · 买价减 ${Math.round(stand.cut * 100)}%`
-        : ' · 大比打上内门，买价能少一成'
-    }</div>
-    ${
-      stand.cut
-        ? `<div class="panel-text" style="opacity:.4;line-height:1.6">
-            ${stand.baseCut ? `地位 −${Math.round(stand.baseCut * 100)}% · ` : ''}${
-              stand.bondCut ? `人情 −${Math.round(stand.bondCut * 100)}%（${stand.folk} 点）· ` : ''
-            }${stand.tallyCut ? `信物 −${Math.round(stand.tallyCut * 100)}%（${stand.tally} 枚）` : ''}
-          </div>`
-        : ''
-    }
-    <div class="bio-sec">架上（买）</div>
-    <div class="craft">${shelf}</div>
-    <div class="bio-sec">柜底（残本 · 一卷一悟）</div>
-    <div class="craft">${juanHtml}</div>
-    <div class="bio-sec">袋里（卖 · 折六成）</div>
-    <div class="craft">${sellHtml}</div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+  const juanHtml = shopCard({
+    id: 'juan', name: '功法残卷', desc: `一卷一悟${l.juan ? ` · 已读 ${l.juan} 卷` : ''}。残本不标价，问一句执事才从柜底拿。`,
+    price: `${jp} 枚`, glyph: '卷', tone: 'juan', actAttr: 'data-juan="1"', label: jok ? '买一卷' : '灵石不足', disabled: !jok,
+  });
+  const cutBits = [];
+  if (stand.cut) {
+    if (stand.baseCut) cutBits.push(`地位 −${Math.round(stand.baseCut * 100)}%`);
+    if (stand.bondCut) cutBits.push(`人情 −${Math.round(stand.bondCut * 100)}%（${stand.folk} 点）`);
+    if (stand.tallyCut) cutBits.push(`信物 −${Math.round(stand.tallyCut * 100)}%（${stand.tally} 枚）`);
+  }
+  const tariffHtml = Object.keys(shop.BAG_NAME).map((k) => `<span><b>${shop.BAG_NAME[k]}</b><i>${shop.sellPrice(k)}</i></span>`).join('');
+  const talk = `守柜的执事抬了下眼皮：「${purse ? `身上 ${purse} 枚灵石，` : ''}买还是卖？卖东西折六成，阁子也要吃饭。」`;
+  return `<div class="shop-stage">
+    <div class="sh-bg"></div><div class="sh-shade"></div>
+    <button type="button" class="sh-back" data-page-back data-close aria-label="返回">‹ 返回</button>
+    <div class="sh-place"><b>百宝阁</b><span>柜台 · 买卖</span></div>
+    <div class="sh-purse"><span>灵石</span><b>${purse}</b><i>枚</i></div>
+    <div class="sh-keeper">
+      <img class="sh-portrait" src="./assets/npc/lib_old_clerk.png" alt="守柜执事" draggable="false">
+      <div class="sh-kmeta"><b>守柜执事</b><span>百宝阁</span></div>
+    </div>
+    <div class="sh-talk">
+      <div class="sh-speech">${talk}</div>
+      <div class="sh-sub">后山试炼带回来的药材、兽血、兽皮、兽骨、符、丹，阁子都收；折成灵石，再换修行要用的东西。</div>
+      <div class="sh-chips">
+        <span class="sh-chip">宗门地位 · ${stand.name}</span>
+        <span class="sh-chip${stand.cut ? ' good' : ''}">${stand.cut ? `买价 −${Math.round(stand.cut * 100)}%` : '内门 · 买价可减一成'}</span>
+        ${cutBits.length ? `<span class="sh-chip dim">${cutBits.join(' · ')}</span>` : ''}
+      </div>
+    </div>
+    <section class="sh-board" aria-label="百宝阁货架">
+      <div class="sh-head">
+        <div><h2>百宝阁 · 柜上</h2><p>买按全价 · 卖折六成 · 稀罕货每六年换一件</p></div>
+        <span class="sh-stand">${stand.name}</span>
+      </div>
+      <div class="sh-tabs" role="tablist">
+        <button type="button" class="sh-tab${shopTab === 'shelf' ? ' on' : ''}" data-shtab="shelf" role="tab"><b>架上奇货</b><span>${shelfIds.length} 件</span></button>
+        <button type="button" class="sh-tab${shopTab === 'juan' ? ' on' : ''}" data-shtab="juan" role="tab"><b>柜底残卷</b><span>一卷一悟</span></button>
+        <button type="button" class="sh-tab${shopTab === 'sell' ? ' on' : ''}" data-shtab="sell" role="tab"><b>袋里换钱</b><span>${sells.length} 样</span></button>
+      </div>
+      <div class="sh-panes">
+        <div class="sh-pane${shopTab === 'shelf' ? ' on' : ''}" data-shpane="shelf"><div class="sh-grid">${shelfHtml}</div></div>
+        <div class="sh-pane${shopTab === 'juan' ? ' on' : ''}" data-shpane="juan"><div class="sh-grid">${juanHtml}</div><div class="sh-note">柜底残卷不摆上架，一卷只换一悟；每读过一卷，下一卷价加 8 枚。</div></div>
+        <div class="sh-pane${shopTab === 'sell' ? ' on' : ''}" data-shpane="sell"><div class="sh-grid">${sellHtml}</div><div class="sh-tariff"><div class="sh-tariff-h">阁上收货 · 都按六折</div><div class="sh-tariff-grid">${tariffHtml}</div></div></div>
+      </div>
+    </section>
+  </div>`;
 }
 function bindShop() {
+  panelRoot.querySelectorAll('[data-shtab]').forEach((b) => {
+    b.addEventListener('click', () => {
+      shopTab = b.dataset.shtab || 'shelf';
+      panelRoot.querySelectorAll('[data-shtab]').forEach((x) => x.classList.toggle('on', x === b));
+      panelRoot.querySelectorAll('[data-shpane]').forEach((p) => p.classList.toggle('on', p.dataset.shpane === shopTab));
+    });
+  });
   panelRoot.querySelectorAll('[data-buy]').forEach((b) => {
     b.addEventListener('click', () => {
       const r = shop.buy(state, b.dataset.buy);
