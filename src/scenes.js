@@ -4115,10 +4115,11 @@ function fogTo(targetId, tip, skipEvent) {
   const sc = SCENES[targetId] || {};
   const meta = sceneArtMeta(sc);
   const mode = detectMode();
+  const destName = sc.name || tip || '';
   playSceneTransition({
-    name: sc.name || tip || '',
+    name: destName,
     sub: sc.sub || '',
-    kicker: tip || '灵墟 · 仙途',
+    kicker: (tip && tip !== destName) ? tip : '灵墟 · 换景',
     img: meta.src || '',
     srcset: meta.srcset || '',
     ink: '#10202a',
