@@ -71,7 +71,7 @@ export const MINDS = [
     title: '先立住脚',
     say: '签上写着「试修三载」。三年之内，你得让人记住你的名字。',
     need: [
-      { key: 'visit_gate', n: 1, text: '去宗门广场测一次灵根' },
+      { key: 'visit_gate', n: 1, text: '去宗门广场测一次灵根', check: (s) => !!(s.spirit && s.spirit.purity) },
       { key: 'visit_forest', n: 1, text: '去迷雾森林走一趟' },
       { key: 'herb', n: 1, text: '亲手采一株药' },
     ],

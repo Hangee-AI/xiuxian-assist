@@ -12377,7 +12377,11 @@ export function mindNeed(state, m) {
   const l = ensure(state);
   if (!def || !def.need) return [];
   return def.need.map((n) => {
-    const have = Math.min(n.n, l.mindCount[n.key] || 0);
+    let autoOk = false;
+    if (typeof n.check === 'function') {
+      try { autoOk = !!n.check(state); } catch { autoOk = false; }
+    }
+    const have = autoOk ? n.n : Math.min(n.n, l.mindCount[n.key] || 0);
     return { key: n.key, text: n.text, need: n.n, have, ok: have >= n.n };
   });
 }
