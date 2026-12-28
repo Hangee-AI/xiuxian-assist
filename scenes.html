@@ -3188,6 +3188,64 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
   border: 1px solid rgba(232, 201, 138, .24); background: rgba(0, 0, 0, .32); }
 .cd-close { margin-top: 12px; min-width: 118px; }
 
+/* ---------- 斗法 3D 舞台（复用后山试剑模型） ---------- */
+#cd-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#cd-ui .cd-act, #cd-ui .cd-close, #cd-ui .cd-log { pointer-events: auto; }
+#duel3d-host { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: block; }
+#duel3d-host iframe { width: 100%; height: 100%; border: 0; display: block; background: #05070b;
+  pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+#duel3d-host.ready iframe { opacity: 1; }
+.cd3d-loading { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none;
+  opacity: 0; transition: opacity .25s ease; }
+#card-duel.cd-loading3d .cd3d-loading { opacity: 1; }
+#duel3d-host.ready .cd3d-loading { opacity: 0; }
+.cd3d-loading span { font-family: var(--serif), serif; font-size: 14px; letter-spacing: .5em; padding-left: .5em;
+  color: rgba(236, 220, 188, .86); text-shadow: 0 2px 14px rgba(0, 0, 0, .95); }
+.cd3d-loading i { width: 150px; height: 2px; background: rgba(232, 201, 138, .18); position: relative; overflow: hidden; }
+.cd3d-loading i::after { content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, #e8c98a, transparent); animation: cd3dLoad 1.2s ease-in-out infinite; }
+@keyframes cd3dLoad { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+
+#card-duel.cd-mode-3d { background: #05070b; }
+/* 3D 舞台自带林间背景与暗角，父层底图/遮罩不再叠一层 */
+#card-duel.cd-mode-3d .cd-bg, #card-duel.cd-mode-3d .cd-shade { display: none; }
+#card-duel.cd-mode-3d .cd-vs, #card-duel.cd-mode-3d .cd-chance, #card-duel.cd-mode-3d .cd-fig-art { display: none; }
+#card-duel.cd-mode-3d .cd-arena { top: 0; bottom: 0; pointer-events: none; }
+#card-duel.cd-mode-3d .cd-fighter { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 86px); bottom: auto;
+  width: min(270px, 27vw); gap: 0; }
+#card-duel.cd-mode-3d .cd-me-fig { left: clamp(16px, 3vw, 44px); align-items: flex-start; }
+#card-duel.cd-mode-3d .cd-foe-fig { right: clamp(16px, 3vw, 44px); align-items: flex-end; }
+#card-duel.cd-mode-3d .cd-fig-hud { width: 100%; padding: 0; border: 0; background: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .85)); }
+#card-duel.cd-mode-3d .cd-who { margin-bottom: 4px; }
+#card-duel.cd-mode-3d .cd-who b { font-size: 20px; color: #f6ead0; text-shadow: 0 2px 10px rgba(0, 0, 0, .9); }
+#card-duel.cd-mode-3d .cd-who span { color: rgba(226, 217, 200, .56); }
+#card-duel.cd-mode-3d .cd-stat { grid-template-columns: 28px minmax(86px, 150px) auto; gap: 6px; margin-top: 5px; }
+#card-duel.cd-mode-3d .cd-bar { background: rgba(0, 0, 0, .58); box-shadow: inset 0 0 0 1px rgba(232, 201, 138, .16); }
+#card-duel.cd-mode-3d .cd-stat.mini { border-top: 0; padding-top: 0; opacity: .8; }
+#card-duel.cd-mode-3d .cd-foe-fig .cd-intent-box { max-width: 220px; margin-left: auto; background: rgba(7, 9, 12, .44);
+  border-color: rgba(214, 150, 108, .28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#card-duel.cd-mode-3d .cd-bottom { display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 30px clamp(14px, 4vw, 48px) clamp(12px, 2.4vh, 24px); pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 6, 10, .46) 32%, rgba(3, 5, 8, .94) 100%); }
+#card-duel.cd-mode-3d .cd-log { position: absolute; left: clamp(16px, 3vw, 44px); bottom: clamp(16px, 3vh, 30px);
+  width: min(300px, 26vw); max-height: 108px; min-height: 0; padding-left: 10px; border-left-color: rgba(232, 201, 138, .2);
+  font-size: 11.5px; line-height: 1.65; color: rgba(236, 228, 214, .68); opacity: .9;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%); }
+#card-duel.cd-mode-3d .cd-actions { width: min(560px, 92vw); margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#card-duel.cd-mode-3d .cd-turnbar { justify-content: center; margin-bottom: 2px; }
+#card-duel.cd-mode-3d .cd-act { min-height: 64px; background: rgba(8, 11, 15, .7); border-color: rgba(232, 201, 138, .24);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+#card-duel.cd-mode-3d .cd-hint { text-align: center; }
+#card-duel.cd-mode-3d .cd3d-num { top: 34%; left: 64%; z-index: 8; }
+#card-duel.cd-mode-3d .cd3d-num.at-me { top: 40%; left: 34%; }
+#card-duel.cd-mode-3d .cd3d-num.soft { color: #cfe4f0; }
+#card-duel.cd-mode-3d .cd-res-close .cd-close { pointer-events: auto; }
+#card-duel.cd-mode-3d .cd-result { pointer-events: none; }
+#card-duel.cd-mode-3d .cd-result .cd-close { pointer-events: auto; }
+
 @media (max-width: 760px) {
   .cd-topbar { padding: 12px 12px 8px; gap: 8px; }
   .cd-kicker { font-size: 10px; letter-spacing: .1em; }
@@ -3235,6 +3293,38 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
   .cd-vs { display: none; }
   .cd-res-kicker { font-size: 42px; }
   .cd-res-line { font-size: 12px; }
+
+  /* 3D 舞台在竖屏上：血条收在顶角，人物占中间，底部只留两式 */
+  #card-duel.cd-mode-3d .cd-topbar { padding: 10px 12px 6px; }
+  #card-duel.cd-mode-3d .cd-kicker { font-size: 9.5px; letter-spacing: .08em; }
+  #card-duel.cd-mode-3d .cd-sub { font-size: 10.5px; line-height: 1.45; max-width: 100%; margin-top: 3px; }
+  #card-duel.cd-mode-3d .cd-fighter { top: calc(env(safe-area-inset-top, 0px) + 76px); width: 43vw; }
+  #card-duel.cd-mode-3d .cd-me-fig { left: 12px; }
+  #card-duel.cd-mode-3d .cd-foe-fig { right: 12px; }
+  #card-duel.cd-mode-3d .cd-who { gap: 4px; margin-bottom: 3px; }
+  #card-duel.cd-mode-3d .cd-who b { font-size: 15px; }
+  #card-duel.cd-mode-3d .cd-who span { font-size: 8.5px; }
+  #card-duel.cd-mode-3d .cd-stat { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px; margin-top: 4px; font-size: 9px; }
+  #card-duel.cd-mode-3d .cd-stat em { min-width: 32px; font-size: 9px; }
+  #card-duel.cd-mode-3d .cd-stat.mini { display: none; }
+  #card-duel.cd-mode-3d .cd-tags { margin-top: 4px; }
+  #card-duel.cd-mode-3d .cd-tag { font-size: 8.5px; padding: 0 4px; }
+  #card-duel.cd-mode-3d .cd-foe-fig .cd-intent-box { max-width: 168px; margin-top: 4px; padding: 4px 6px; background: rgba(7, 9, 12, .5); }
+  #card-duel.cd-mode-3d .cd-intent-box .cd-intent-title { font-size: 9.5px; }
+  #card-duel.cd-mode-3d .cd-intent-box .cd-intent-hint { font-size: 8.5px; line-height: 1.4; }
+  #card-duel.cd-mode-3d .cd-bottom { padding: 22px 12px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 5px; }
+  #card-duel.cd-mode-3d .cd-log { display: none; }
+  #card-duel.cd-mode-3d .cd-actions { width: 100%; gap: 7px; }
+  #card-duel.cd-mode-3d .cd-act { min-height: 56px; padding: 6px 7px 6px 23px; background: rgba(8, 11, 15, .8); }
+  #card-duel.cd-mode-3d .cd-act b { font-size: 13.5px; }
+  #card-duel.cd-mode-3d .cd-act span { font-size: 9.5px; }
+  #card-duel.cd-mode-3d .cd-act small { font-size: 9px; line-height: 1.38; }
+  #card-duel.cd-mode-3d .cd3d-num { top: 31%; left: 69%; font-size: 28px; }
+  #card-duel.cd-mode-3d .cd3d-num.at-me { top: 39%; left: 29%; }
+  #card-duel.cd-mode-3d .cd3d-num.crit { font-size: 34px; }
+  #card-duel.cd-mode-3d .cd3d-num.soft { font-size: 16px; }
+  #card-duel.cd-mode-3d .cd-result { top: 37%; }
+  #card-duel.cd-mode-3d .cd3d-loading { top: 48%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cd-wrap, .cd-line, .cd-fig-art, .cd-art-wrap, .cd-sil, .cd-foe-art,

@@ -38,6 +38,7 @@ const entries = {
   backhill: path.join(root, 'src/backhill/main.js'),
   abyss: path.join(root, 'src/abyss/main.js'),
   'secret-realm': path.join(root, 'src/secret-realm/main.js'),
+  duel3d: path.join(root, 'src/duel3d/main.js'),
 };
 
 const chunksDir = path.join(dist, 'chunks');
@@ -88,6 +89,10 @@ const moduleHtml = {
   'shijing.html': ensureModuleScript('shijing.html', 'shijing.js'),
   'yujian.html': ensureModuleScript('yujian.html', 'yujian.js'),
 };
+const duel3dHtml = path.join(root, 'duel3d.html');
+if (fs.existsSync(duel3dHtml)) {
+  fs.copyFileSync(duel3dHtml, path.join(dist, 'duel3d.html'));
+}
 
 /* Service Worker 预缓存共享 chunk */
 let swInjected = 0;

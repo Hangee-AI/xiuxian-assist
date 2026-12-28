@@ -2459,6 +2459,12 @@ function ensureCardDuelLayer() {
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', '斗法');
+    el.innerHTML = `<div class="cd-bg" id="cd-bg" aria-hidden="true"></div>
+      <div id="duel3d-host" aria-hidden="true">
+        <iframe title="斗法 3D 舞台" tabindex="-1"></iframe>
+        <div class="cd3d-loading"><i></i><span>召 敌 入 景</span></div>
+      </div>
+      <div id="cd-ui"></div>`;
     document.body.appendChild(el);
   }
   return el;
@@ -2549,11 +2555,130 @@ function cdMotionReduced() {
   try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 }
 
-/* 斗法舞台：沿用后山遇兽那套出手过程（冲步/残影/刀光/震屏/顿帧/飘字/倒地），
- * 真实演出在 src/duel_stage.js，这里只把本回合的结果递进去。 */
+/* 斗法 3D 舞台：复用后山试剑的 3D 主角 / 妖兽模型与剑术动作。
+ * 独立 iframe 挂在 #card-duel 里常驻复用，避免每回合重建模型。 */
+const DUEL3D = { loading: null, key: '', token: 0, fail: false };
+
+function duel3dFoeKind(duel) {
+  const f = (duel && duel.foe) || {};
+  const id = String(f.id || '');
+  const name = String(f.name || '') + String(f.sub || '');
+  if (['beast_ape', 'mountain_wolf', 'realm_guardian', 'tribulation_guardian'].includes(id)) return 'boss';
+  if (['bone_puppet', 'sword_spirit'].includes(id)) return 'spider';
+  if (['sword_elder', 'tower_keeper', 'inner_demon'].includes(id)) return 'shade';
+  if (/狼|虎|猿|獠|蛟|龙|守灵|雷将/.test(name)) return 'boss';
+  if (/骨|傀|蛛|蟾|龟/.test(name)) return 'spider';
+  if (/剑灵|心魔|影|魈/.test(name)) return 'shade';
+  return 'human';
+}
+
+function ensureDuel3d(duel) {
+  const layer = ensureCardDuelLayer();
+  const host = layer.querySelector('#duel3d-host');
+  const frame = host && host.querySelector('iframe');
+  if (!host || !frame) return Promise.resolve(false);
+  const kind = duel3dFoeKind(duel);
+  const elName = (duel && duel.player && duel.player.element) || 'fire';
+  const bgUrl = duelBgFor(duel);
+  const key = `${kind}|${elName}|${bgUrl}`;
+  if (DUEL3D.loading && DUEL3D.key === key) {
+    // 同一套模型/背景再次开打：iframe 还在，直接把舞台重新亮出来，不重复加载
+    const cached = frame.contentWindow && frame.contentWindow.__duel3d;
+    if (cached && cached.ready) {
+      if (cached.pause) cached.pause(false);
+      host.classList.add('on', 'ready');
+      layer.classList.remove('cd-loading3d');
+      layer.classList.add('cd-mode-3d');
+      detachDuelStage();
+      return Promise.resolve(true);
+    }
+    return DUEL3D.loading;
+  }
+  DUEL3D.key = key;
+  DUEL3D.fail = false;
+  const token = ++DUEL3D.token;
+  host.classList.remove('on', 'ready');
+  layer.classList.remove('cd-mode-3d');
+  layer.classList.add('cd-loading3d');
+  if (frame.dataset.srcKey !== key) {
+    frame.dataset.srcKey = key;
+    frame.src = `./duel3d.html?foe=${encodeURIComponent(kind)}&element=${encodeURIComponent(elName)}&bg=${encodeURIComponent(bgUrl)}`;
+  }
+  DUEL3D.loading = new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+    const t0 = performance.now();
+    const poll = async () => {
+      if (settled) return;
+      if (token !== DUEL3D.token) { finish(false); return; }
+      if (performance.now() - t0 > 14000) { finish(false); return; }
+      try {
+        const api = frame.contentWindow && frame.contentWindow.__duel3d;
+        if (api && api.ready) {
+          if (!api.state || api.state().foeKind !== kind || api.state().element !== elName) {
+            if (api.setup) await api.setup({ foe: kind, element: elName });
+          }
+          if (token !== DUEL3D.token) { finish(false); return; }
+          if (api.pause) api.pause(false);
+          host.classList.add('on', 'ready');
+          layer.classList.remove('cd-loading3d');
+          layer.classList.add('cd-mode-3d');
+          detachDuelStage();
+          // 清掉 2D 舞台可能留在人物上的内联位移
+          layer.querySelectorAll('.cd-fighter, .cd-art-wrap, .cd-fig-art, .cd-foe-art, .cd-sil').forEach((n) => {
+            n.style.transform = '';
+            n.style.opacity = '';
+          });
+          finish(true);
+          return;
+        }
+      } catch (e) { /* iframe 还没就绪，继续等 */ }
+      setTimeout(poll, 160);
+    };
+    poll();
+  });
+  return DUEL3D.loading;
+}
+
+function duelFloat(text, cls, side) {
+  const wrap = document.querySelector('#card-duel #cd-ui .cd-wrap');
+  if (!wrap || !text) return;
+  const n = document.createElement('div');
+  n.className = `cd-num-fly cd3d-num ${cls || ''} ${side === 'me' ? 'at-me' : 'at-foe'}`;
+  n.textContent = text;
+  wrap.appendChild(n);
+  setTimeout(() => { try { n.remove(); } catch (e) {} }, 1100);
+}
+
+/* 斗法舞台：优先用 3D 试剑舞台（同后山模型与动作），失败/降级时回退 2D 舞台。 */
 async function playCardDuelAnim(actionId, r, hit, duel) {
   const layer = document.getElementById('card-duel');
   if (!layer || cdMotionReduced()) return;
+  if (DUEL3D.loading) await DUEL3D.loading;
+  const frame = layer.querySelector('#duel3d-host iframe');
+  const api = frame && frame.contentWindow && frame.contentWindow.__duel3d;
+  if (layer.classList.contains('cd-mode-3d') && api && api.ready) {
+    // 伤害数字由 3D 舞台在命中帧贴到目标身上，这里只保留回血/护体飘字
+    if (hit && hit.meHeal) duelFloat(`+${hit.meHeal}`, 'heal', 'me');
+    if (hit && hit.meGuardGain) duelFloat(`护体 +${hit.meGuardGain}`, 'soft', 'me');
+    try {
+      await api.play({
+        action: actionId,
+        counter: !!(r && r.counter),
+        element: (duel && duel.player && duel.player.element) || 'fire',
+        hit: hit || {},
+        foeActed: !!(hit && hit.foeSwung),
+        outcome: (duel && duel.over) || null,
+      });
+      return;
+    } catch (e) { /* 3D 演出失败，退回 2D，不卡住结算 */ }
+  }
+  if (hit && hit.foeDmg) duelFloat(`−${hit.foeDmg}`, hit.crit ? 'crit' : '', 'foe');
+  if (hit && hit.meDmg) duelFloat(`−${hit.meDmg}`, 'hurt', 'me');
   await performDuelAction({ actionId, hit, duel, r });
 }
 
@@ -2581,13 +2706,15 @@ function renderCardDuel(duel, settle, hit) {
   const roundNow = duel.over ? (duel.endedRound || duel.round) : duel.round;
   const intentBlock = v2
     ? `<div class="cd-intent-box">
-        <div class="cd-intent-title">敌方意图 · ${duelEsc(intent.name)}${intent.power ? ` <span>约 ${intent.power}</span>` : ''}</div>
+        <div class="cd-intent-title">动向 · ${duelEsc(intent.name)}${intent.power ? ` <span>约 ${intent.power}</span>` : ''}</div>
         <div class="cd-intent-hint">${duelEsc(intent.hint)}</div>
-        <div class="cd-intent-counter">拆招：<b>${duelEsc(intent.counterName)}</b> ${duelEsc(intent.counterHint || '')}</div>
       </div>`
     : `<div class="cd-intent-hint">${duelEsc(intent.hint)}</div>`;
-  layer.innerHTML = `<div class="cd-wrap">
-    <div class="cd-bg" style="background-image:url('${bg}')"></div>
+  const bgEl = layer.querySelector('#cd-bg');
+  if (bgEl) bgEl.style.backgroundImage = `url('${bg}')`;
+  const ui = layer.querySelector('#cd-ui');
+  if (!ui) return;
+  ui.innerHTML = `<div class="cd-wrap">
     <div class="cd-shade"></div>
     <div class="cd-vig" id="cd-vig" aria-hidden="true"></div>
     <div class="cd-topbar">
@@ -2630,10 +2757,10 @@ function renderCardDuel(duel, settle, hit) {
           <span>出招限时</span><b id="cd-clock-num">${DUEL_TURN_SECS}</b><small>秒</small>
           <i><em id="cd-clock-bar" style="width:100%"></em></i>
         </div>
-        ${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}${a.counter ? ' counter' : ''}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
+        ${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
         <i>${i + 1}</i><b>${a.id === 'attack' ? iconHtml('sword', 18) : ''}${duelEsc(a.name)}</b><span>${a.id === 'attack' ? `${iconHtml('sword', 12)}${duelEsc(a.sub)}` : duelEsc(a.sub)}</span>
         <small>${duelEsc(a.detail)}</small>
-        ${a.count != null ? `<em>×${a.count}</em>` : ''}${a.counter ? '<em class="cd-counter">拆招</em>' : ''}
+        ${a.count != null ? `<em>×${a.count}</em>` : ''}
       </button>`).join('')}</div>`}
       <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? `${DUEL_TURN_SECS} 秒不出招自动护体 · 数字键 1–2 出招 · Esc 退` : `限时 ${DUEL_TURN_SECS} 秒 · 数字键 1–6 出招 · Esc 退`)}</div>
     </div>
@@ -2642,10 +2769,25 @@ function renderCardDuel(duel, settle, hit) {
   document.body.classList.add('in-card-duel');
   const firstLook = !!(cardDuelCtx && !cardDuelCtx.entered);
   if (cardDuelCtx) cardDuelCtx.entered = true;
-  // 挂舞台：左你（同一枚夜行人影）右敌（迷雾森林妖兽 / 人物立绘），粒子与补间都在这层。
-  attachDuelStage(layer, { entrance: firstLook && !cdMotionReduced() });
+  if (layer.classList.contains('cd-mode-3d')) {
+    detachDuelStage();
+  } else {
+    // 2D 兜底舞台：3D 模型未就绪/不可用时仍可完整打完。
+    attachDuelStage(layer, { entrance: firstLook && !cdMotionReduced() });
+  }
   const logEl = layer.querySelector('#cd-log');
   if (logEl) logEl.scrollTop = logEl.scrollHeight;
+  // 起 3D 试剑舞台：同一份后山模型与剑术动作；加载中先保留 2D 兜底。
+  ensureDuel3d(duel).then((ok) => {
+    if (!cardDuelCtx) return;
+    if (ok) {
+      // 3D 模型首次加载期间不计时，入景后再开始出招读秒
+      if (cardDuelCtx.restartClock && !cardDuelCtx.actedOnce && !cardDuelCtx.duel.over) cardDuelCtx.restartClock();
+      return;
+    }
+    const cur = document.getElementById('card-duel');
+    if (cur) cur.classList.remove('cd-loading3d');
+  });
 }
 
 function openCardDuel(opts = {}) {
@@ -2669,7 +2811,7 @@ function openCardDuel(opts = {}) {
   const settleMeta = { ...meta };
   if (trigger && !settleMeta.trigger) settleMeta.trigger = trigger;
   return new Promise((resolve) => {
-    cardDuelCtx = { duel, resolve, settle: null };
+    cardDuelCtx = { duel, resolve, settle: null, restartClock: null, actedOnce: false };
     let escArmed = false;
     let busyAct = false;
     let turnTimer = 0;
@@ -2717,8 +2859,13 @@ function openCardDuel(opts = {}) {
       busyAct = false;
       window.removeEventListener('keydown', onKey, true);
       detachDuelStage();
-      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash', 'cd-timeout-flash');
-      layer.innerHTML = '';
+      const frame = layer.querySelector('#duel3d-host iframe');
+      try { frame && frame.contentWindow && frame.contentWindow.__duel3d && frame.contentWindow.__duel3d.pause(true); } catch (e) {}
+      const host = layer.querySelector('#duel3d-host');
+      if (host) host.classList.remove('on', 'ready');
+      const ui = layer.querySelector('#cd-ui');
+      if (ui) ui.innerHTML = '';
+      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash', 'cd-timeout-flash', 'cd-mode-3d', 'cd-loading3d');
       document.body.classList.remove('in-card-duel');
       save();
       syncHud();
@@ -2726,6 +2873,7 @@ function openCardDuel(opts = {}) {
     };
     const act = (actionId, actOpts = {}) => {
       if (!cardDuelCtx || cardDuelCtx.duel.over || busyAct) return;
+      cardDuelCtx.actedOnce = true;
       stopTurnClock();
       escArmed = false;
       const run = async () => {
@@ -2752,6 +2900,7 @@ function openCardDuel(opts = {}) {
           return n + (mm ? Number(mm[1]) : 0);
         }, 0);
         const foeWent = rows.some((l) => l.side === 'foe' && (l.tone === 'bad' || /护体|挡|接住/.test(String(l.text || ''))));
+        const foeSwung = rows.some((l) => l.side === 'foe' && /你气血|护体替你挡|被护体全接住/.test(String(l.text || '')));
         const hit = {
           me: duel.player.hp < meBefore, foe: duel.foe.hp < foeBefore,
           meDmg: Math.max(0, Math.round(meBefore - duel.player.hp)),
@@ -2762,6 +2911,7 @@ function openCardDuel(opts = {}) {
           meGuardGain,
           crit: rows.some((l) => l.side === 'me' && l.tone === 'crit'),
           foeActed: foeWent,
+          foeSwung,
           blocked: foeWent && duel.player.hp >= meBefore,
         };
         if (r.counter) {
@@ -2792,7 +2942,7 @@ function openCardDuel(opts = {}) {
         }
       };
       if (duel.v === 2) {
-        // 2.0 出招留一拍：先压住按钮，再让黑影真的打起来，手感不抢话。
+        // 出招后立刻开演；3D 动作本身有起手，不再额外空等 360ms。
         busyAct = true;
         layer.querySelectorAll('[data-cd]').forEach((b) => { b.disabled = true; });
         layer.classList.add('cd-resolving');
@@ -2800,7 +2950,7 @@ function openCardDuel(opts = {}) {
         setTimeout(() => {
           layer.classList.remove('cd-resolving');
           run();
-        }, 360);
+        }, 110);
         return;
       }
       busyAct = true;
@@ -2864,6 +3014,7 @@ function openCardDuel(opts = {}) {
       const btn = e.target.closest && e.target.closest('[data-cd]');
       if (btn && !btn.disabled) act(btn.dataset.cd);
     };
+    cardDuelCtx.restartClock = startTurnClock;
     window.addEventListener('keydown', onKey, true);
     renderCardDuel(duel, null);
     startTurnClock();

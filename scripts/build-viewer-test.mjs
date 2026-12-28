@@ -74,7 +74,7 @@ for (const f of ['splat-worker.js', 'splat-sort-worker.js', 'transcoder-worker.j
 // panorama.html 内联脚本里有 `import './sfx.js'`（没走打包），原样拷过去，别让浏览器 404
 const sfxSrc = path.join(root, 'src/sfx.js');
 if (fs.existsSync(sfxSrc)) fs.copyFileSync(sfxSrc, path.join(dist, 'sfx.js'));
-for (const page of ['viewer.html', 'walk.html', 'scenes.html', 'panorama.html', 'model.html', 'dungeon.html']) {
+for (const page of ['viewer.html', 'walk.html', 'scenes.html', 'panorama.html', 'model.html', 'dungeon.html', 'duel3d.html']) {
   fs.copyFileSync(path.join(root, page), path.join(dist, page));
 }
 // A-18F：scenes.html 由 G-04 并行改，本卡不动源文件；只在构建产物注入移动端补丁样式与 viewport-fit=cover。
