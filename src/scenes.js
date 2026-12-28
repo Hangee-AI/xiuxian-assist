@@ -2447,6 +2447,7 @@ function resolveAnnualOption(actionId, optionId) {
  * 和旧 #duel 浮层（宗门大比 / 旧心魔）并存；这一层只接 G-02 的触发：
  * 年度行动、剑冢试剑、后山寻物、渡劫试炼、仇账到期与路上高光事件。 */
 let cardDuelCtx = null;
+const DUEL_TURN_SECS = 15; // 每回合玩家出招限时；读秒归零自动护体
 const cardDuelOpen = () => !!cardDuelCtx;
 const duelEsc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -2662,12 +2663,17 @@ function renderCardDuel(duel, settle, hit) {
     ${resultBlock}
     <div class="cd-bottom${settle ? ' cd-settled' : ''}">
       <div class="cd-log" id="cd-log">${logHTML}</div>
-      ${settle ? '' : `<div class="cd-actions${v2 ? ' v2' : ''}">${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}${a.counter ? ' counter' : ''}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
+      ${settle ? '' : `<div class="cd-actions${v2 ? ' v2' : ''}">
+        <div class="cd-turnbar" id="cd-turnbar" aria-live="off">
+          <span>出招限时</span><b id="cd-clock-num">${DUEL_TURN_SECS}</b><small>秒</small>
+          <i><em id="cd-clock-bar" style="width:100%"></em></i>
+        </div>
+        ${acts.map((a, i) => `<button class="cd-act${a.available ? '' : ' off'}${a.counter ? ' counter' : ''}" data-cd="${a.id}" ${a.available ? '' : 'disabled'} title="${duelEsc(a.reason || a.desc)}">
         <i>${i + 1}</i><b>${a.id === 'attack' ? iconHtml('sword', 18) : ''}${duelEsc(a.name)}</b><span>${a.id === 'attack' ? `${iconHtml('sword', 12)}${duelEsc(a.sub)}` : duelEsc(a.sub)}</span>
         <small>${duelEsc(a.detail)}</small>
         ${a.count != null ? `<em>×${a.count}</em>` : ''}${a.counter ? '<em class="cd-counter">拆招</em>' : ''}
       </button>`).join('')}</div>`}
-      <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? '数字键 1–2 出招 · 每回合二选一 · Esc 退' : '数字键 1–6 出招 · Esc 退')}</div>
+      <div class="cd-hint">${settle ? '这一场已经收场。' : (v2 ? `${DUEL_TURN_SECS} 秒不出招自动护体 · 数字键 1–2 出招 · Esc 退` : `限时 ${DUEL_TURN_SECS} 秒 · 数字键 1–6 出招 · Esc 退`)}</div>
     </div>
   </div>`;
   // 黑影剪影：左你右敌，站在场景里；不靠立绘/头像，也不弹居中面板。
@@ -2704,20 +2710,60 @@ function openCardDuel(opts = {}) {
     cardDuelCtx = { duel, resolve, settle: null };
     let escArmed = false;
     let busyAct = false;
+    let turnTimer = 0;
+    let turnSeq = 0;
+    const stopTurnClock = () => {
+      if (turnTimer) { clearInterval(turnTimer); turnTimer = 0; }
+      turnSeq += 1;
+      return turnSeq;
+    };
+    const updateTurnClock = (seq, deadline) => {
+      if (!cardDuelCtx || seq !== turnSeq) return;
+      const left = Math.max(0, deadline - Date.now());
+      const sec = Math.ceil(left / 1000);
+      const num = layer.querySelector('#cd-clock-num');
+      const bar = layer.querySelector('#cd-clock-bar');
+      const box = layer.querySelector('#cd-turnbar');
+      if (num) num.textContent = String(sec);
+      if (bar) bar.style.width = `${Math.max(0, Math.min(100, (left / (DUEL_TURN_SECS * 1000)) * 100))}%`;
+      if (box) box.classList.toggle('low', sec <= 5);
+      if (left <= 0) {
+        stopTurnClock();
+        const nowActs = life.duelActions(duel);
+        const auto = nowActs.find((a) => a.available && a.id === 'guard') || nowActs.find((a) => a.available);
+        if (auto) {
+          layer.classList.remove('cd-timeout-flash');
+          void layer.offsetWidth;
+          layer.classList.add('cd-timeout-flash');
+          setTimeout(() => layer.classList.remove('cd-timeout-flash'), 460);
+          toast('读秒耗尽，自动护体。');
+          act(auto.id, { auto: true });
+        }
+      }
+    };
+    const startTurnClock = () => {
+      const seq = stopTurnClock();
+      if (!cardDuelCtx || duel.over) return;
+      const deadline = Date.now() + DUEL_TURN_SECS * 1000;
+      updateTurnClock(seq, deadline);
+      turnTimer = setInterval(() => updateTurnClock(seq, deadline), 100);
+    };
     const finishUp = () => {
       const ctx = cardDuelCtx;
+      stopTurnClock();
       cardDuelCtx = null;
       busyAct = false;
       window.removeEventListener('keydown', onKey, true);
-      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash');
+      layer.classList.remove('on', 'cd-resolving', 'cd-counter-flash', 'cd-timeout-flash');
       layer.innerHTML = '';
       document.body.classList.remove('in-card-duel');
       save();
       syncHud();
       resolve(ctx ? { outcome: ctx.duel.over, duel: ctx.duel, settle: ctx.settle } : null);
     };
-    const act = (actionId) => {
+    const act = (actionId, actOpts = {}) => {
       if (!cardDuelCtx || cardDuelCtx.duel.over || busyAct) return;
+      stopTurnClock();
       escArmed = false;
       const run = async () => {
         if (!cardDuelCtx || cardDuelCtx.duel.over) { busyAct = false; return; }
@@ -2728,6 +2774,7 @@ function openCardDuel(opts = {}) {
           busyAct = false;
           toast((r && r.error) || '这一式使不出来。');
           renderCardDuel(duel, null, {});
+          startTurnClock();
           return;
         }
         const hit = {
@@ -2759,6 +2806,7 @@ function openCardDuel(opts = {}) {
           renderCardDuel(duel, settle, hit);
         } else {
           renderCardDuel(duel, null, hit);
+          startTurnClock();
         }
       };
       if (duel.v === 2) {
@@ -2836,6 +2884,7 @@ function openCardDuel(opts = {}) {
     };
     window.addEventListener('keydown', onKey, true);
     renderCardDuel(duel, null);
+    startTurnClock();
     sfx('open');
   });
 }

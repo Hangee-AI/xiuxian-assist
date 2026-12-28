@@ -35,6 +35,14 @@
   - 关键帧：`a.pause(); a.currentTime=300` 后 progress=0.4545，剪影 transform 位移 345.6px（1440）/93.6px（390），证明 `cdLungeRight` 生效（headless 默认时间轴冻结，不是动画失效）。
 - 截图（8 张）：`docs/review/r35-duel-full/{1440x900,390x844}-{01-start,02-clash,03-round2,04-result}.png`。
 
+### 2.4 背景交互清除 + 15 秒出招倒计时（本轮第二轮）
+- `body.in-card-duel` 下 `#panel-root/#map-dock/#mind-call/#hour-guide/#act-card/#fate-pick/.moment` 全部 `visibility:hidden; pointer-events:none`，`finishUp()` 后恢复；事件选项进斗法时底层人物卡不再透出。
+- `DUEL_TURN_SECS=15`：`#cd-turnbar` 在出招按钮上方显示「出招限时 15 秒」+ 递减条；每回合重置、动画/结算停表、读秒≤5 变红；归零自动 `guard`（否则第一个可用招式）并提示，随后进入下一回合。
+- 探针：`/tmp/duel-timer-probe.mjs` **14 PASS / 0 FAIL**（1440/390）：背景人物卡 `panelVis:hidden`、`panelPE:none`、`elementFromPoint` 在 `#card-duel` 内；初始 `clock=15`；1.4s 后读秒递减；15s 归零后日志出现「你收势护体」并进入「第 2 / 3 回合」；0 pageError；无溢出。
+- 回归：`test-duel` **199/0**、`test-actions` **75/0**、`release:check` 全通过；`/tmp/duel-shot.mjs` 1440/390 0 pageerror，截图已带倒计时条。
+- 证据：`docs/review/r35-duel-timer/{1440x900-01-timer-start,1440x900-02-timeout-auto,390x844-01-timer-start}.png`、`docs/review/r35-duel-full/`。
+- 注：`qa-walk 198/0` 是上一轮（加计时器前）整局结果；本轮计时改动后已跑 `test-duel`/`test-actions`/`release:check` 与专门探针，`qa-walk` 随机未抽到斗法（duels=0），未改断言。
+
 ## 3. 证据与限制
 
 - 证据目录（未入 git）：`docs/review/r35-duel-full/`、`docs/review/r35-visit-probe/`、`docs/review/r35-qa-final/`。

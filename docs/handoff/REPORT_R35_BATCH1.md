@@ -35,6 +35,13 @@
 - **兼容**：保留 `#card-duel.on`、`[data-cd]`、`[data-cd-close]`、`data-cd-close` 等测试选择器；`qa-fullpath`/`qa-walk`/`r32-shots` 现有交互路径仍可用。
 - **如实说**：`r32-shots.mjs` 斗法段仍按 260ms 等待旧弹窗节奏，未在本轮重跑；本轮用独立探针 `/tmp/duel-shot.mjs` 对 1440/390 逐拍验证，`qa-walk` 双视口 198 PASS 覆盖整局路径但本次随机未抽到斗法（`duels:0`）。
 
+## 2.4 斗法期间背景交互清理 + 每回合 15 秒出招倒计时（第二轮反馈）
+
+- **背景不再有人来搭话**：`body.in-card-duel` 期间将 `#panel-root`、`#map-dock`、`#mind-call`、`#hour-guide`、`#act-card`、`#fate-pick`、`.moment` 全部 `visibility:hidden; pointer-events:none`；`finishUp()` 移除 `in-card-duel` 后原事件卡/面板状态原样恢复。此前从事件选项「动手」进斗法时，底下事件卡没有真正藏掉，旧弹窗时代会透出人物立绘/交互文案；现在斗法层铺满全屏且底下整层不可见不可点。
+- **每回合出招限时 15 秒**：`DUEL_TURN_SECS = 15`；出招按钮上方新增 `#cd-turnbar`（「出招限时 15 秒」+ 递减条），每回合渲染后重置读秒；出招动画/结算期间停表不误触；读秒 ≤5 秒变红；归零后自动选择 `guard`（无守则选第一个可用招式），提示「读秒耗尽，自动护体。」并闪一下红光后正常推进回合；`finishUp()` 清定时器，Esc/关闭不会留后台计时器。
+- **验证**：`/tmp/duel-timer-probe.mjs` 双视口 **14 PASS / 0 FAIL**（1440/390）：先打开背景人物卡再进斗法，`panelVis:hidden`、`panelPE:none`、屏幕中央 `elementFromPoint` 命中 `#card-duel`；`#cd-turnbar` 可见、初始 15；1.4s 后读秒在走；15 秒归零后自动护体进入第 2/3 回合（日志含「你收势护体」「护体替你挡了」）；无溢出、0 pageError。截图 `docs/review/r35-duel-timer/{1440x900,390x844}-01-timer-start.png`、`1440x900-02-timeout-auto.png`。
+- **回归**：build20、`release:check` 通过；`test-duel` **199 PASS / 0 FAIL**；`test-actions` 75/0；全屏斗法探针 1440/390 0 pageerror（`docs/review/r35-duel-full/` 截图已带倒计时条）。
+
 ## 3. 验证（2026-12-28）
 
 | 项 | 结果 | 证据 |
@@ -49,6 +56,8 @@
 | 斗法全屏探针（1440×900 / 390×844） | **0 pageerror**；`panel:false`、`meCanvas:1`、`foeCanvas:1`、`bg:cave-v3.webp`、`overflow:false`；胜负均出现 `[data-cd-close]` | `docs/review/r35-duel-full/` 8 张：`{1440x900,390x844}-{01-start,02-clash,03-round2,04-result}.png` |
 | 动画关键帧验证 | headless 时间轴冻结；探针 `a.pause(); a.currentTime=300` 后 `effect.getComputedTiming().progress=0.4545`，剪影 `matrix(...,345.6,0)`（1440）/`matrix(...,93.6,0)`（390），位移真实生效 | `/tmp/duel-shot.mjs` 输出 |
 | 人物来访探针 | 此前 12 PASS / 0 FAIL | `docs/review/r35-visit-probe/{1440x900-court,1440x900-ask,390x844-court,390x844-ask}.png` |
+| 斗法限时/背景隐藏探针（1440/390） | **14 PASS / 0 FAIL**；背景人物卡 `hidden`、中央命中斗法层、读秒 15→走秒、归零自动护体进第 2 回合 | `docs/review/r35-duel-timer/{1440x900-01-timer-start,1440x900-02-timeout-auto,390x844-01-timer-start}.png` |
+| `test-duel.mjs`（计时改动后） | **199 PASS / 0 FAIL**，含 5 种子首世均 ≥2 场斗法 | `/tmp` 输出 |
 
 - `docs/review/*` 均未入 git（按红线不 `git add -A`）。
 - 未推线上：`https://xiuxian1-a10.pages.dev` 仍为 `1.0.0-rc.15`；发布库/线上复验待 HANG/lead 用 `relay/rc16-delta` 或补推权限完成。

@@ -2949,7 +2949,10 @@
   background: #05070b; font-family: var(--serif), "Songti SC", serif; color: #e8e2d6; }
 #card-duel.on { display: block; }
 body.in-card-duel { overflow: hidden; }
-body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: none; }
+/* 斗法期间把底下的事件卡/人物交互/引导整层藏掉：不能一边打一边背景有人来搭话 */
+body.in-card-duel #panel-root, body.in-card-duel #map-dock, body.in-card-duel #mind-call,
+body.in-card-duel #hour-guide, body.in-card-duel #act-card, body.in-card-duel #fate-pick,
+body.in-card-duel .moment { visibility: hidden !important; pointer-events: none !important; }
 .cd-wrap { position: absolute; inset: 0; overflow: hidden; animation: cdFade .22s ease both; }
 @keyframes cdFade { from { opacity: 0; } to { opacity: 1; } }
 .cd-bg { position: absolute; inset: -2%; background-size: cover; background-position: 50% 52%;
@@ -3048,6 +3051,23 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
 .cd-line.sys { color: rgba(226, 217, 200, .52); }
 .cd-line.warn { color: #d8bd86; }
 .cd-actions { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; }
+.cd-turnbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; margin: 0 0 1px;
+  font-size: 11.5px; letter-spacing: .1em; color: rgba(232, 223, 205, .7); text-shadow: 0 1px 8px rgba(0, 0, 0, .95); }
+.cd-turnbar b { font-family: var(--serif), serif; font-size: 24px; font-weight: 400; line-height: 1;
+  color: #f2dfb2; font-variant-numeric: tabular-nums; }
+.cd-turnbar small { font-size: 11px; color: rgba(226, 217, 200, .5); }
+.cd-turnbar > i { flex: 1; height: 4px; margin-left: 4px; border-radius: 999px; overflow: hidden;
+  background: rgba(232, 201, 138, .18); }
+.cd-turnbar > i em { display: block; height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #dd8c78, #e8c98a); }
+.cd-turnbar.low span, .cd-turnbar.low b, .cd-turnbar.low small { color: #ff9d86; }
+.cd-turnbar.low > i em { background: #dd8c78; }
+@keyframes cdTimeoutFlash {
+  0% { filter: brightness(1); }
+  30% { filter: brightness(1.12) drop-shadow(0 0 26px rgba(221, 140, 120, .55)); }
+  100% { filter: brightness(1); }
+}
+.cd-timeout-flash .cd-wrap { animation: cdTimeoutFlash .44s ease; }
 .cd-act { position: relative; text-align: left; padding: 8px 10px 8px 30px; min-height: 66px;
   border: 1px solid rgba(232, 201, 138, .22); border-radius: 4px; cursor: pointer;
   background: rgba(10, 13, 18, .7); backdrop-filter: blur(6px); color: inherit; font: inherit;
@@ -3204,6 +3224,10 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
   .cd-bottom { grid-template-columns: 1fr; gap: 6px; padding: 6px 10px 10px; }
   .cd-log { grid-column: 1; grid-row: 1; max-height: 62px; min-height: 42px; font-size: 10.5px; line-height: 1.55; padding-left: 8px; }
   .cd-actions { grid-column: 1; grid-row: 2; gap: 6px; }
+  .cd-turnbar { font-size: 10px; gap: 5px; }
+  .cd-turnbar b { font-size: 20px; }
+  .cd-turnbar small { font-size: 10px; }
+  .cd-turnbar > i { height: 3px; margin-left: 2px; }
   .cd-act { min-height: 54px; padding: 6px 7px 6px 24px; background: rgba(10, 13, 18, .84); }
   .cd-act > i { left: 7px; top: 7px; }
   .cd-act b { font-size: 13.5px; }
@@ -3220,6 +3244,7 @@ body.in-card-duel #panel-root, body.in-card-duel #map-dock { pointer-events: non
   .cd-wrap, .cd-line, .cd-fig-art, .cd-fig-art canvas, .cd-slash::before, .cd-slash::after,
   .cd-impact, .cd-float { animation: none !important; }
   .cd-act, .cd-bar i, .cd-chance i em { transition: none; }
+  .cd-timeout-flash .cd-wrap { animation: none !important; }
 }
 
       /* ================= G-03 · 丹道 / 制符（炼丹房面板） ================= */
