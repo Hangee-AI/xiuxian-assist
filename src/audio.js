@@ -19,7 +19,8 @@
  *   - 金属与钟声走一条轻混响，空间感一致。
  */
 
-import { audioLevels, createAudioBus, subscribeAudioSettings } from './audio-bus.js';
+import { audioLevels, createAudioBus, subscribeAudioSettings, readAudioPrefs } from './audio-bus.js';
+import { AUDIO_CLASSES, audioClassFor, AUDIO_KEY_TO_CLASS } from './audio_map.js';
 
 let ctx = null;
 let bus = null;
@@ -816,6 +817,8 @@ export function ambienceStep(speed = 1, surface = 'stone') {
  * 不再请求任何 W7 文件音效，避免包内 0 文件时出现 404 或静音空洞。 */
 const FILE_SFX = {
   chest: './assets/voice/sfx/chest_open.mp3',
+  /* R-35 T1：24 类真音效（class:<id>）；普通 kind 经 audio_map.js 映射到 class:<id> */
+  ...Object.fromEntries(AUDIO_CLASSES.map((c) => ['class:' + c.id, c.file])),
 };
 const fileBuffers = new Map();
 const fileLoading = new Set();
@@ -895,14 +898,19 @@ export function sfx(kind, force = false, pan = 0) {
   const now = performance.now();
   if (!force && now - lastAt < 110) return;
   lastAt = now;
-  const recipe = SOUND[kind] || SOUND.click;
   if (!ensure()) return;
   const group = GROUP_OF[kind] || null;
   recent.push({ kind, group, at: Math.round(now) });
   if (recent.length > 40) recent.shift();
   const p = Number.isFinite(pan) ? Math.max(-1, Math.min(1, pan)) : 0;
-  if (FILE_SFX[kind] && playFileSfx(kind, p, group)) return;
-  if (FILE_SFX[kind]) fallbackPlays += 1;
+  /* R-35 T1：默认播放 24 类真音效；设置里切「经典合成」则走旧 SOUND 配方；文件未就绪/失败回退合成并计数。 */
+  const isClassPreview = String(kind).startsWith('class:');
+  const fileKey = isClassPreview ? kind : (audioClassFor(kind) ? 'class:' + audioClassFor(kind) : (FILE_SFX[kind] ? kind : ''));
+  const useFile = !!fileKey && (isClassPreview || readAudioPrefs().mode !== 'classic');
+  if (useFile && playFileSfx(fileKey, p, group)) return;
+  if (useFile) fallbackPlays += 1;
+  const recipeKind = isClassPreview ? 'click' : kind;
+  const recipe = SOUND[recipeKind] || SOUND.click;
   pendingPan = p;
   curVoice = group ? { end: 0, stops: [] } : null;
   try {
@@ -982,6 +990,11 @@ export function combatSfx(kind, gain = 1) {
 }
 
 /** 首次用户手势后调用；sfx.js 的旧 unlock() 也指向这里。 */
+/** R-35 T1：设置页 24 类试听入口（不受经典合成开关影响，总播放 24 类默认真音效）。 */
+export function sfxClass(classId) {
+  return sfx('class:' + classId, true, 0);
+}
+
 export function unlock() {
   gestureSeen = true;
   ensure();
@@ -996,6 +1009,9 @@ if (typeof window !== 'undefined') {
   /* 诊断口：页面可直接读文件加载/并发/峰值状态（W7-C3/C4 实测用）。 */
   window.__lxAudioDebug = audioDebug;
   window.__lxAudioDebug.sfx = (kind, force = true, pan = 0) => { sfx(kind, force, pan); return audioDebug(); };
+  window.__lxAudioDebug.previewClass = (id) => { sfx('class:' + id, true, 0); return audioDebug(); };
+  window.__lxAudioDebug.classes = () => AUDIO_CLASSES.map((c) => ({ id: c.id, name: c.name, choice: c.choice, loaded: fileBuffers.has('class:' + c.id), failed: fileFailed.has('class:' + c.id) }));
+  window.__lxAudioDebug.keyMap = () => AUDIO_KEY_TO_CLASS;
   window.__lxAudioDebug.unlock = unlock;
   const arm = () => {
     gestureSeen = true;

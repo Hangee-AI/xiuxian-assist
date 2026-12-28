@@ -16,7 +16,8 @@ export const AUDIO_DEFAULTS = Object.freeze({
 });
 /* H-06：音效音量与静音独立存一个键，不碰 lingxu.save.v1，也不混进 settings。 */
 export const AUDIO_PREFS_KEY = 'lingxu.audio.v1';
-export const AUDIO_PREFS_DEFAULT = Object.freeze({ volume: 60, muted: false });
+export const AUDIO_PREFS_DEFAULT = Object.freeze({ volume: 60, muted: false, mode: 'real' });
+/* R-35 T1：mode = 'real'（24 类真音效，默认）| 'classic'（旧 WebAudio 合成）*/
 
 export function readAudioPrefs() {
   let raw = {};
@@ -27,6 +28,7 @@ export function readAudioPrefs() {
   return {
     volume: pct(raw.volume ?? AUDIO_PREFS_DEFAULT.volume, AUDIO_PREFS_DEFAULT.volume),
     muted: raw.muted === true,
+    mode: raw.mode === 'classic' ? 'classic' : 'real',
   };
 }
 
@@ -35,6 +37,7 @@ export function saveAudioPrefs(next = {}) {
   const merged = {
     volume: pct(next.volume ?? cur.volume, cur.volume),
     muted: next.muted == null ? cur.muted : next.muted === true,
+    mode: next.mode == null ? cur.mode : (next.mode === 'classic' ? 'classic' : 'real'),
   };
   try { localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(merged)); } catch { /* 隐私模式仍让本次会话生效 */ }
   emitChange();

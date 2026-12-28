@@ -77,7 +77,7 @@ import {
   timingFor as annualCardTiming, isDegradedEnv as annualCardDegraded,
 } from './annual-cards.js';
 import { duel } from './duel.js';
-import { sfx as playSfx } from './audio.js';
+import { sfx as playSfx, sfxClass } from './audio.js';
 import { runPrologue } from './prologue.js';
 import { drawRoad } from './data_road.js';
 import { WAY_FLAVOR } from './data_wayflavor.js';
@@ -4005,6 +4005,8 @@ document.addEventListener('click', async (e) => {
   if (cardsBtn) {
     e.preventDefault();
     if (panelRoot.classList.contains('open')) return;
+    /* R-35 T3：首次点「今年怎么过」只飘一句提示，不弹窗、不拦路。 */
+    try { if (!localStorage.getItem('lingxu.r35.annualHint.v1')) { localStorage.setItem('lingxu.r35.annualHint.v1', '1'); toast('今年怎么过：点一张行动卡，右下签条确认；拿不准就点「再想想」。', 3200); } } catch { /* 隐私模式忽略 */ }
     openAnnualCards();
     return;
   }
@@ -9088,7 +9090,11 @@ const LEGACY_WHO_ART = (() => {
   const put = (k, v) => { k = String(k || '').trim(); if (k && v && !m[k]) m[k] = v; };
   // 姓名/ID 冲突时以老立绘库与旧卡口径为准
   put('守剑人', 'sword_keeper.png'); put('宗主', 'zongzhu.png'); put('掌门', 'zongzhu.png');
-  put('周砚', 'w7/zhouyan.webp'); put('zhouyan', 'w7/zhouyan.webp'); put('沈三', 'w7/shen.webp'); put('shen', 'w7/shen.webp'); put('守剑婢', 'w7/swordmaid.webp'); put('swordmaid', 'w7/swordmaid.webp'); put('姜蘅', 'w7/aheng-jue.webp'); put('阿蘅', 'w7/aheng-jue.webp'); put('jiangheng', 'w7/aheng-jue.webp'); put('herb_keeper', 'r34/herb_keeper.png');
+  put('周砚', 'w7/zhouyan.webp'); put('zhouyan', 'w7/zhouyan.webp'); put('沈三', 'w7/shen.webp'); put('shen', 'w7/shen.webp'); put('守剑婢', 'w7/swordmaid.webp'); put('swordmaid', 'w7/swordmaid.webp'); put('姜蘅', 'r35/herb_keeper.png'); put('阿蘅', 'r35/herb_keeper.png'); put('jiangheng', 'r35/herb_keeper.png'); put('herb_keeper', 'r35/herb_keeper.png');
+  put('苏持', 'r35/elder_su.png'); put('elder_su', 'r35/elder_su.png'); put('阿拾', 'r35/sweeper.png'); put('sweeper', 'r35/sweeper.png');
+  put('石大壮', 'r35/smith.png'); put('smith', 'r35/smith.png'); put('洛清', 'r35/noble_lady.png'); put('noble_lady', 'r35/noble_lady.png');
+  put('宋绫', 'r35/red_blade.png'); put('red_blade', 'r35/red_blade.png'); put('顾青', 'r35/painter.png'); put('painter', 'r35/painter.png');
+  put('阿九', 'r35/night_walker.png'); put('night_walker', 'r35/night_walker.png');
   put('陈执事', 'elder_danfeng.png'); put('青梧', 'c_01.png'); put('白棠', 'c_03.png');
   put('赵阈', 'a_01.png'); put('小满', 'w_herb_girl.png');
   for (const [id, p] of Object.entries(PEOPLE || {})) {
@@ -9101,7 +9107,7 @@ const LEGACY_WHO_ART = (() => {
   }
   return m;
 })();
-const LEGACY_PATH_RE = /^(w7|r34)\/[A-Za-z0-9._-]+\.(png|webp|jpg)$/i;
+const LEGACY_PATH_RE = /^(w7|r34|r35)\/[A-Za-z0-9._-]+\.(png|webp|jpg)$/i;
 const LEGACY_NPC_FILES = new Set([
   ...Object.values(LEGACY_WHO_ART).filter(Boolean),
   'sword_keeper.png', 'zongzhu.png', 'elder_danfeng.png', 'sword_girl.png',
@@ -11410,11 +11416,12 @@ function panelArchive(tab) {
       <b>音乐音量 · ${st.musicVolume}%</b><span>日常曲、战斗曲与结束语</span>
     </div><button class="btn ghost" data-volume="musicVolume">调音乐</button></div>
     <div class="craft-row" style="display:block">
-      <div><b>音效音量 · <span id="ar-sfx-val">${ap.volume}%</span></b><span>程序化音景；独立存 lingxu.audio.v1，默认 60</span></div>
+      <div><b>音效音量 · <span id="ar-sfx-val">${ap.volume}%</span></b><span>真音效（24 类，默认）/ 经典合成可切；独立存 lingxu.audio.v1，默认 60</span></div>
       <div class="ar-audio-row">
         <input class="set-range" id="ar-sfx-volume" type="range" min="0" max="100" step="1" value="${ap.volume}" />
         <div class="ar-audio-btns">
           <button class="btn ${ap.muted ? 'gold' : 'ghost'}" data-audio-mute="1">静音 · ${ap.muted ? '开' : '关'}</button>
+          <button class="btn ${ap.mode === 'classic' ? 'ghost' : 'gold'}" data-audio-mode="1">${ap.mode === 'classic' ? '音效：经典合成' : '音效：真音效'}</button>
           <button class="btn ghost" id="ar-test">试听</button>
         </div>
       </div>
@@ -12070,7 +12077,18 @@ function bindArchive() {
     if (b.dataset.setting === 'bgm') { if (st.bgm && st.sound) bgm.start({ pick: st.bgmPick }); else bgm.stop(); }
     refresh('设置已保存，下一次进场生效。');
   }));
-  document.getElementById('ar-test')?.addEventListener('click', () => sfx('card_pick', true));
+  document.getElementById('ar-test')?.addEventListener('click', () => sfxClass('14-card-flip'));
+  panelRoot.querySelector('[data-audio-mode]')?.addEventListener('click', (ev) => {
+    const p = readAudioPrefs();
+    const next = saveAudioPrefs({ mode: p.mode === 'classic' ? 'real' : 'classic' });
+    const btn = ev.currentTarget;
+    if (btn) {
+      btn.textContent = next.mode === 'classic' ? '音效：经典合成' : '音效：真音效';
+      btn.classList.toggle('gold', next.mode !== 'classic');
+      btn.classList.toggle('ghost', next.mode === 'classic');
+    }
+    sfx('card_pick', true);
+  });
   /* H-06：音效音量滑杆 / 静音，只写 lingxu.audio.v1，不碰命簿与设置。 */
   const arSfx = document.getElementById('ar-sfx-volume');
   arSfx?.addEventListener('input', () => {

@@ -30,7 +30,8 @@ import {
 } from './save-keys.js';
 import { createSaveDesk } from './saves.js';
 import { readAudioPrefs, saveAudioPrefs } from './audio-bus.js';
-import { sfx as playSfx } from './audio.js';
+import { sfx as playSfx, sfxClass } from './audio.js';
+import { AUDIO_CLASSES } from './audio_map.js';
 import { startTitleTheme } from './title-theme.js';
 /* K-28：设置与无障碍统一到 src/settings.js（标题页 / 全景页 / 主体共用一份）。 */
 import { transitionTo, prewarmDestination } from './w7b5.js';
@@ -453,26 +454,25 @@ function openSettings() {
           <input class="set-range" type="range" min="0" max="100" step="5" value="${Number(st.musicVolume) || 0}" id="set-music-volume" />
         </div>
         <div class="set-row">
-          <div><span class="sr-name">音效音量 · ${ap.volume}%</span><span class="sr-note">程序化音景；独立存 lingxu.audio.v1，默认 60</span></div>
+          <div><span class="sr-name">音效音量 · ${ap.volume}%</span><span class="sr-note">真音效（24 类，默认可切经典合成）；独立存 lingxu.audio.v1，默认 60</span></div>
           <input class="set-range" type="range" min="0" max="100" step="1" value="${ap.volume}" id="set-sfx-volume" />
         </div>
         <div class="set-row">
-          <div><span class="sr-name">静音 · ${ap.muted ? '开' : '关'}</span><span class="sr-note">一键收掉全部合成音</span></div>
+          <div><span class="sr-name">静音 · ${ap.muted ? '开' : '关'}</span><span class="sr-note">一键收掉全部音效</span></div>
           <button class="btn ${ap.muted ? 'gold' : 'ghost'} set-toggle" data-audio-mute type="button">${ap.muted ? '开' : '关'}</button>
         </div>
+        <div class="set-row">
+          <div><span class="sr-name">音效版本 · ${ap.mode === 'classic' ? '经典合成' : '真音效（24 类）'}</span><span class="sr-note">默认 24 类真音效；可随时切回旧 WebAudio 合成，设置存 lingxu.audio.v1</span></div>
+          <button class="btn ${ap.mode === 'classic' ? 'ghost' : 'gold'} set-toggle" data-audio-mode type="button">${ap.mode === 'classic' ? '切回真音效' : '切经典合成'}</button>
+        </div>
         <div class="set-row" style="display:block">
-          <div><span class="sr-name">音效试听 · 当前合成音</span><span class="sr-note">候选 72 条音效尚未拍板、未接入；这里只试听当前默认合成音，旧 8 首 BGM 与默认音效均未改。</span></div>
+          <div><span class="sr-name">音效试听 · 已接入 24 类</span><span class="sr-note">按 choices.md 推荐默认接入（★ 全用推荐项）；点击试听对应真音效，映射表在 src/audio_map.js，可随时换编号；未选 48 条不进包。</span></div>
           <div class="audio-preview-row">
-            <button class="btn ghost" type="button" data-sfx-preview="card_in">落卡</button>
-            <button class="btn ghost" type="button" data-sfx-preview="card_pick">选卡</button>
-            <button class="btn ghost" type="button" data-sfx-preview="good">成事</button>
-            <button class="btn ghost" type="button" data-sfx-preview="bad">失手</button>
-            <button class="btn ghost" type="button" data-sfx-preview="page">翻页</button>
-            <button class="btn ghost" type="button" data-sfx-preview="thunder">雷劫</button>
+            ${AUDIO_CLASSES.map((c) => `<button class="btn ghost" type="button" data-sfx-class="${c.id}" title="${c.choice} 候选">${c.name}</button>`).join('')}
           </div>
           <details class="audio-cand">
-            <summary>候选音效清单（24 类 · 72 条，待用户拍板）</summary>
-            <p>候选文件保留在评审包，不进发布树、不改默认音效。当前游戏内仍使用上方这套程序化合成音；你选定编号后再接。</p>
+            <summary>已接入映射（24 类 · 推荐编号）</summary>
+            <p>${AUDIO_CLASSES.map((c) => `${c.name} → ${c.choice}`).join(' · ')}。旧 8 首 BGM 与「经典合成」未动；未拍板只是换编号（例：14 用 B、3 用 C）。</p>
           </details>
         </div>
         <div class="set-row">
@@ -562,6 +562,21 @@ function openSettings() {
       });
       sfxRange?.addEventListener('change', () => playSfx('card_pick', true));
       body.querySelectorAll('[data-sfx-preview]').forEach((b) => b.addEventListener('click', () => playSfx(b.dataset.sfxPreview || 'card_pick', true)));
+      body.querySelectorAll('[data-sfx-class]').forEach((b) => b.addEventListener('click', () => sfxClass(b.dataset.sfxClass)));
+      body.querySelector('[data-audio-mode]')?.addEventListener('click', (ev) => {
+        const p = readAudioPrefs();
+        const next = saveAudioPrefs({ mode: p.mode === 'classic' ? 'real' : 'classic' });
+        const btn = ev.currentTarget;
+        if (btn) {
+          btn.textContent = next.mode === 'classic' ? '切回真音效' : '切经典合成';
+          btn.classList.toggle('gold', next.mode !== 'classic');
+          btn.classList.toggle('ghost', next.mode === 'classic');
+        }
+        const row = btn?.closest('.set-row');
+        const label = row?.querySelector('.sr-name');
+        if (label) label.textContent = `音效版本 · ${next.mode === 'classic' ? '经典合成' : '真音效（24 类）'}`;
+        playSfx('card_pick', true);
+      });
       body.querySelector('[data-audio-mute]')?.addEventListener('click', () => {
         const p = readAudioPrefs();
         const next = saveAudioPrefs({ muted: !p.muted });
