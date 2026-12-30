@@ -2154,6 +2154,52 @@ function d4CardHtml(card, i) {
   </button>`;
 }
 
+function annualTopHtml(o) {
+  return `<header class="annual-top">
+    <div class="annual-id">
+      <span class="annual-seal" aria-hidden="true">${attrEsc(o.seal || '年')}</span>
+      <div class="annual-id-t">
+        <div class="annual-kicker">${o.kicker}</div>
+        <h1 class="ev-title annual-title">${o.title}</h1>
+      </div>
+    </div>
+    <div class="annual-top-r">
+      ${o.meta ? `<span class="annual-age">${o.meta}</span>` : ''}
+      ${o.right || ''}
+    </div>
+  </header>`;
+}
+
+function annualTimeText(card) {
+  const t = String((card && card.timeLabel) || '').trim();
+  return t ? t.replace(/^耗\s*/, '') : '';
+}
+
+function annualRowsHtml(card, cls = '') {
+  const gains = ((card && card.gain) || []).join(' · ') || '看当时情形';
+  const risks = ((card && card.risk) || []).join(' · ') || '看当时情形';
+  return `<span class="annual-card-rows${cls ? ` ${cls}` : ''}">
+    <span class="annual-row gain"><i>收益</i><em>${attrEsc(gains)}</em></span>
+    <span class="annual-row risk"><i>风险</i><em>${attrEsc(risks)}</em></span>
+    <span class="annual-row time"><i>耗时</i><em>${attrEsc(annualTimeText(card))}</em></span>
+  </span>`;
+}
+
+function annualCardHtml(card, i) {
+  const rec = card.recommended
+    ? `<span class="annual-rec" title="${attrEsc(card.recommendHint || '按眼下境界与处境推荐')}">推荐</span>`
+    : '';
+  const extra = card.optionsCount > 1 ? ` · ${card.optionsCount} 种做法` : '';
+  return `<button type="button" class="annual-card${card.recommended ? ' is-rec' : ''}" data-d4-card="${i}" aria-keyshortcuts="${i + 1}" style="--i:${i}">
+    <span class="annual-card-no" aria-hidden="true">0${i + 1}</span>
+    <span class="annual-card-top"><span class="annual-tag">${attrEsc(card.tag)}</span>${rec}</span>
+    <span class="annual-card-name">${attrEsc(card.name)}<em>· ${attrEsc(card.optionLabel)}</em></span>
+    <span class="annual-card-desc">${attrEsc(card.desc || '')}</span>
+    ${annualRowsHtml(card)}
+    <span class="annual-card-go"><span>选这张${extra}</span><i aria-hidden="true">→</i></span>
+  </button>`;
+}
+
 function openAnnualCards(opts = {}) {
   if (life.isDead(state)) return showDeath();
   if (!opts.keepOpen && panelRoot.classList.contains('open')) return;
@@ -2162,21 +2208,25 @@ function openAnnualCards(opts = {}) {
   if (!hand.cards.length) return toast('这一年没有可选的行动卡。');
   const env = annualCardEnv();
   const degradeCls = env.degraded ? ' d4-degraded' : '';
-  const strips = hand.cards.map((card, i) => `<button class="lx-opt${card.recommended ? ' gold' : ''}" data-d4-card="${i}" aria-keyshortcuts="${i + 1}">
-      <i class="ev-num" aria-hidden="true">${i + 1}</i>
-      <span class="lx-opt-t"><b>${attrEsc(card.name)} · ${attrEsc(card.optionLabel)}</b><em class="vn-opt-note">${attrEsc(card.tag)}${card.recommended ? ' · 推荐' : ''} · 耗时${attrEsc(card.timeLabel || '')}${card.desc ? ` · ${attrEsc(card.desc)}` : ''}</em></span>
-      <i class="ev-chip">${attrEsc((card.gain || []).slice(0, 2).join(' / ') || '看详情')}</i>
-    </button>`).join('');
+  const ageText = hand.left <= 15
+    ? `<b class="annual-urgent">只剩 ${hand.left} 年</b>`
+    : `余 ${hand.left} 年`;
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel act-panel${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
-    ${vnShell({ title: '今年怎么过', scene: 'map' }, null, {
-      dialogTop: `<div class="ev-kicker lx-kicker">第 ${hand.year} 年 · 年度行动 2.0 · 三张行动卡</div>
-        <div class="ev-age">${life.numCn(hand.year)}岁${hand.left <= 15 ? `<b>只剩 ${hand.left} 年</b>` : ''}</div>
-        <div class="ev-title lx-card-title"><span class="act-title-ico">${w7ActionIcon('seclude', 22)}</span>今年怎么过</div>`,
-      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">按境界与眼下处境，从六种行动里挑出三张：每张写清「收益 · 风险 · 耗时」。点选后再确认「这一年会失去什么」。</p><p class="vn-page on">底栏六种行动仍可直接点开；每张卡点选后可在确认页「换一种做法」。</p></div></div>`,
-      dialogFoot: '',
-      opts: `<div class="ev-vn-optlist">${strips}</div>`,
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter d4-panel act-panel annual-page annual-hand-page${degradeCls}" data-d4-mode="hand" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.revealMs}">
+    ${annualTopHtml({
+      seal: '年',
+      kicker: `第 ${hand.year} 年 · ${attrEsc(life.numCn(hand.year))}岁<span class="annual-kicker-extra"> · 年度行动</span>`,
+      title: '今年怎么过',
+      meta: ageText,
+      right: '<button type="button" class="annual-close" data-close>返回舆图<kbd>Esc</kbd></button>',
     })}
+    <main class="annual-main annual-hand">
+      <div class="annual-lead">
+        <p>按境界与处境，挑出三张行动牌。</p>
+        <span>每张写明收益、风险与耗时；点选后先看这一年会失去什么。</span>
+      </div>
+      <div class="annual-cards">${hand.cards.map(annualCardHtml).join('')}</div>
+    </main>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -2204,10 +2254,12 @@ function openAnnualCards(opts = {}) {
     }
     const n = digitIndexOf(e);
     if (n >= 0 && n < btns.length) { e.preventDefault(); btns[n].click(); return; }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       const i = btns.indexOf(document.activeElement);
-      const next = e.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % btns.length) : (i <= 0 ? btns.length - 1 : i - 1);
+      let next;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = i < 0 ? 0 : (i + 1) % btns.length;
+      else next = i <= 0 ? btns.length - 1 : i - 1;
       btns[next].focus();
     }
   };
@@ -2227,30 +2279,45 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
   if (cardKeysOff) { cardKeysOff(); cardKeysOff = null; }
   const env = annualCardEnv();
   const degradeCls = env.degraded ? ' d4-degraded' : '';
-  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}"><b>${attrEsc(x.label)}</b> <span>${attrEsc(x.text)}</span></li>`).join('');
+  const card = describeAnnualOption(state, actionId, optionId);
+  const loseHtml = conf.loses.map((x) => `<li class="d4-lose-${attrEsc(x.kind)}"><b>${attrEsc(x.label)}</b><span>${attrEsc(x.text)}</span></li>`).join('');
   const altBtn = opts.fromHand && conf.optionsCount > 1
-    ? '<button class="lx-opt" data-d4-alt><span class="lx-opt-t">换一种做法</span></button>'
+    ? '<button type="button" class="annual-btn ghost" data-d4-alt>换一种做法</button>'
     : '';
+  const backLabel = `再想想 · ${opts.fromHand ? '返回三张卡' : '返回'}`;
+  const confirmLabel = conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`;
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel d4-confirm-panel act-panel${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
-    ${vnShell({ title: conf.title, scene: 'map' }, null, {
-      dialogTop: `<div class="ev-kicker lx-kicker">${attrEsc(conf.kicker)}</div>
-        <div class="ev-title lx-card-title">${attrEsc(conf.title)}</div>`,
-      dialogBody: `<div class="ev-body lx-card-body d4-conf-body">
-        <div class="d4-conf-head"><span class="d4-tag">${attrEsc(conf.tag)}</span> <b>${attrEsc(conf.name)} · ${attrEsc(conf.optionLabel)}</b></div>
-        <ul class="d4-loss-list">${loseHtml}</ul>
-        <div class="d4-trade">
-          <div class="d4-keep-box"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
-          <div class="d4-risk-box"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
-        </div>
-      </div>`,
-      dialogFoot: '',
-      opts: `<div class="ev-vn-optlist">
-        <button class="lx-opt" data-d4-back><span class="lx-opt-t">再想想 · ${opts.fromHand ? '返回三张卡' : '返回'}</span></button>
-        ${altBtn}
-        <button class="lx-opt gold" data-d4-confirm><span class="lx-opt-t">${conf.entry ? '进这一处' : `就这一年，去做（寿元 -${conf.flow} 年）`}</span></button>
-      </div>`,
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter d4-panel d4-confirm-panel act-panel annual-page annual-conf-page${degradeCls}" data-d4-mode="confirm" data-d4-degrade="${env.degraded ? '1' : '0'}" data-d4-ready-ms="${env.timing.confirmMs}">
+    ${annualTopHtml({
+      seal: '决',
+      kicker: `第 ${conf.yearFrom} 年 · 年度行动 · 确认`,
+      title: attrEsc(conf.title),
+      meta: conf.entry ? '不占本年寿元' : `第 ${conf.yearFrom} 年 → 第 ${conf.yearTo} 年`,
+      right: `<span class="annual-chip">${attrEsc(conf.tag)}</span>`,
     })}
+    <main class="annual-main annual-confirm">
+      <section class="annual-dec">
+        <div class="annual-dec-title">
+          <span class="annual-tag">${attrEsc(conf.tag)}</span>
+          <h2>${attrEsc(conf.name)}<em>· ${attrEsc(conf.optionLabel)}</em></h2>
+        </div>
+        ${card && card.desc ? `<p class="annual-dec-desc">${attrEsc(card.desc)}</p>` : ''}
+        <div class="annual-sec-label">要付出去的</div>
+        <ul class="annual-loss-list">${loseHtml}</ul>
+      </section>
+      <aside class="annual-trade">
+        <div class="annual-trade-box gain"><span>换来的</span><em>${attrEsc(conf.gainSummary)}</em></div>
+        <div class="annual-trade-box risk"><span>仍要担的</span><em>${attrEsc(conf.riskSummary)}</em></div>
+      </aside>
+    </main>
+    <footer class="annual-foot">
+      <div class="annual-foot-note">点下去，这一年就定了。</div>
+      <div class="annual-btns">
+        <button type="button" class="annual-btn ghost" data-d4-back>${backLabel}</button>
+        ${altBtn}
+        <button type="button" class="annual-btn gold" data-d4-confirm>${confirmLabel}</button>
+      </div>
+    </footer>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -2271,19 +2338,33 @@ function openAnnualConfirmForAction(actionId, optionId, opts = {}) {
     if (actKey === 'cancel') { e.preventDefault(); back(); return; }
     if (actKey === 'confirm' || actKey === 'interact') {
       e.preventDefault();
-      const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.ev-vn-optlist button') : null;
+      const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.annual-btns button') : null;
       (focused || confirmBtn || btns[0])?.click();
       return;
     }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       const i = btns.indexOf(document.activeElement);
-      const next = e.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % btns.length) : (i <= 0 ? btns.length - 1 : i - 1);
+      let next;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = i < 0 ? 0 : (i + 1) % btns.length;
+      else next = i <= 0 ? btns.length - 1 : i - 1;
       btns[next]?.focus();
     }
   };
   cardKeysOff = () => document.removeEventListener('keydown', onPick);
   document.addEventListener('keydown', onPick);
+}
+
+function annualOptionHtml(o, i, state, actionId) {
+  const d = describeAnnualOption(state, actionId, o.id);
+  return `<button type="button" class="annual-opt${o.entry ? ' is-entry' : ''}" data-aopt="${attrEsc(o.id)}" aria-keyshortcuts="${i + 1}">
+    <span class="annual-opt-no" aria-hidden="true">0${i + 1}</span>
+    <span class="annual-opt-main">
+      <span class="annual-opt-name">${attrEsc(o.label)}</span>
+      ${d ? `<span class="annual-opt-desc">${attrEsc(d.desc || '')}</span>${annualRowsHtml(d, 'compact')}` : `<span class="annual-opt-desc">${attrEsc(o.preview || '')}</span>`}
+    </span>
+    <span class="annual-opt-go">${o.entry ? '进入' : '选它'}<i aria-hidden="true">→</i></span>
+  </button>`;
 }
 
 function openAnnualAction(actionId, opts = {}) {
@@ -2299,24 +2380,28 @@ function openAnnualAction(actionId, opts = {}) {
   const flow = life.yearFlowOf(state);
   const rec = life.recommendedAction(state);
   const hint = rec && rec.id === actionId ? `推荐：${rec.hint}` : (!state.spirit ? '首年可先去宗门广场测灵根，再回来做事。' : '');
-  const strips = optsList.map((o, i) => {
-    const d = describeAnnualOption(state, actionId, o.id);
-    return `<button class="lx-opt${o.entry ? ' gold' : ''}" data-aopt="${o.id}" aria-keyshortcuts="${i + 1}">
-      <i class="ev-num" aria-hidden="true">${i + 1}</i>
-      <span class="lx-opt-t"><b>${attrEsc(o.label)}</b><em class="vn-opt-note">${d ? d4MiniText(d) : attrEsc(o.preview || '')}</em></span>
-      <i class="ev-chip">${o.entry ? '进入' : '选它'}</i>
-    </button>`;
-  }).join('');
+  const ageText = left <= 15 ? `<b class="annual-urgent">只剩 ${left} 年</b>` : `余 ${left} 年`;
   panelRoot.dataset.pid = 'action';
-  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter lx-card r30-card ev-vn d4-panel act-panel" data-d4-mode="action">
-    ${vnShell({ title: act.name, scene: 'map' }, null, {
-      dialogTop: `<div class="ev-kicker lx-kicker">第 ${l.year} 年 · 年度行动 · ${act.sub}</div>
-        <div class="ev-age">${life.numCn(l.year)}岁${left <= 15 ? `<b>只剩 ${left} 年</b>` : ''}</div>
-        <div class="ev-title lx-card-title"><span class="act-title-ico">${w7ActionIcon(actionId, 22)}</span>${act.name}</div>`,
-      dialogBody: `<div class="ev-body lx-card-body"><div class="vn-body-text"><p class="vn-page on">${act.desc}</p><p class="vn-page on">耗 ${flow > 1 ? `${flow} 年` : '1 年'} · 得：${act.reward} · 险：${act.risk}${hint ? `<br>${hint}` : ''}</p></div></div>`,
-      dialogFoot: '',
-      opts: `<div class="ev-vn-optlist">${strips}<button class="lx-opt" data-close><span class="lx-opt-t">返回 · 收起（Esc）</span></button></div>`,
+  panelRoot.innerHTML = `<div class="panel ev-panel ev-enter d4-panel act-panel annual-page annual-pick-page" data-d4-mode="action">
+    ${annualTopHtml({
+      seal: '行',
+      kicker: `第 ${l.year} 年 · ${attrEsc(life.numCn(l.year))}岁<span class="annual-kicker-extra"> · 年度行动 · ${attrEsc(act.sub)}</span>`,
+      title: `<span class="annual-title-ico">${w7ActionIcon(actionId, 22)}</span><span>${attrEsc(act.name)}</span>`,
+      meta: ageText,
+      right: '<button type="button" class="annual-close" data-close>返回 · 收起<kbd>Esc</kbd></button>',
     })}
+    <main class="annual-main annual-pick-main">
+      <section class="annual-pick-intro">
+        <p class="annual-pick-desc">${attrEsc(act.desc)}</p>
+        <div class="annual-pick-facts">
+          <div class="annual-pick-fact"><i>耗</i><span>${flow > 1 ? `${flow} 年` : '1 年'}</span></div>
+          <div class="annual-pick-fact gain"><i>得</i><span>${attrEsc(act.reward)}</span></div>
+          <div class="annual-pick-fact risk"><i>险</i><span>${attrEsc(act.risk)}</span></div>
+        </div>
+        ${hint ? `<p class="annual-pick-hint">${attrEsc(hint)}</p>` : ''}
+      </section>
+      <div class="annual-opts">${optsList.map((o, i) => annualOptionHtml(o, i, state, actionId)).join('')}</div>
+    </main>
   </div>`;
   panelRoot.classList.add('open');
   syncHourGuide();
@@ -4725,6 +4810,8 @@ function openPanel(id, arg) {
   const isRawGate = /^<div class="panel gate-page/.test(html);
   const isRawShop = /^<div class="shop-stage"/.test(html);
   // R-35 交互升级：地点交互页不再是一整块裸黑面板，统一铺对应地点的场景图，操作纸页收在右下角。
+  // R-40 修订：用户明确要求撤掉宗门的山景背景，宗门改为无场景图的墨色整页（其余批 1 页不动）。
+  const BARE_PAGE_IDS = ['sect'];
   const PANEL_SCENE_BG = {
     alchemy: './assets/scenes/alchemy-v3.webp', fu: './assets/scenes/fu-v3.webp',
     sword: './assets/pano/sword.jpg', realm: './assets/scenes/realm-v3.webp',
@@ -4735,11 +4822,14 @@ function openPanel(id, arg) {
     seclude: './assets/scenes/cave-v3.webp', mount: './assets/scenes/sect-map-v3.webp',
     breakthrough: './assets/scenes/tribulation-v3.webp',
   };
-  const sceneBg = !isRawVn && !isRawGate && !isRawShop ? PANEL_SCENE_BG[id] : '';
+  const isBarePage = isPage && BARE_PAGE_IDS.includes(id);
+  const sceneBg = !isRawVn && !isRawGate && !isRawShop && !isBarePage ? PANEL_SCENE_BG[id] : '';
   panelRoot.innerHTML = (isRawVn || isRawGate || isRawShop) ? html
     : sceneBg
       ? `<div class="scene-stage${isPage ? ' scene-stage-page' : ''}" data-scene="${id}"><div class="scene-stage-bg" style="background-image:url('${sceneBg}')"></div><div class="scene-stage-shade"></div><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} ${isPage ? 'scene-page' : 'scene-sheet'}">${html}</div></div>`
-      : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
+      : isBarePage
+        ? `<div class="scene-stage scene-stage-page scene-stage-bare" data-scene="${id}"><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} scene-page">${html}</div></div>`
+        : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
   document.addEventListener('keydown', onEsc);
   bindPanel(id, arg);
@@ -9284,7 +9374,6 @@ function panelSect() {
           }</div>
           ${cards ? `<div class="sect-cards">${cards}</div>` : ''}
         </div>
-        <div class="sect-center" aria-hidden="true"><span>灵墟山门</span></div>
         <div class="sect-rail sect-right">
           ${mountainPanelSection()}
           ${trip}
@@ -9348,7 +9437,6 @@ function panelSect() {
         <div class="bio-sec">徒弟</div>
         ${discInner}
       </div>
-      <div class="sect-center" aria-hidden="true"><span>灵墟山门</span></div>
       <div class="sect-rail sect-right">
         ${mountainPanelSection()}
         ${trip}

@@ -5920,6 +5920,12 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
 <style id="r40-scene-pages">
   /* ===== R-40 批 1：炼丹房 / 制符台 / 宗门 —— 整屏原生场景页（不再套右下浮层纸页） ===== */
   .scene-stage.scene-stage-page { display: block; padding: 0; }
+  .scene-stage.scene-stage-page.scene-stage-bare {
+    background:
+      radial-gradient(ellipse 68% 46% at 50% -10%, rgba(46,64,74,.52), transparent 68%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, #0a1017 0%, #080c13 48%, #05080d 100%);
+  }
   .scene-stage > .panel.scene-page {
     position: absolute; inset: 0; z-index: 2; display: block; box-sizing: border-box;
     width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
@@ -6085,21 +6091,17 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
 
   /* ================= 宗门 ================= */
   .sect-page { position: relative; min-height: 100dvh; box-sizing: border-box; }
-  .sect-body { box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto;
-    padding: 6px clamp(20px,3.2vw,46px) 40px; }
+  .sect-body { box-sizing: border-box; width: 100%; max-width: 1380px; margin: 0 auto;
+    padding: 16px clamp(20px,3.2vw,46px) 48px; }
   .sect-page .panel-text { font-size: calc(13px * var(--fs-k, 1)); line-height: 1.8; color: rgba(240,230,212,.84); margin: 6px 0; }
   .sect-page .sect-lead { font-size: calc(13.5px * var(--fs-k, 1)); line-height: 1.85; }
   .sect-page .bio-sec { margin: 22px 0 9px; padding-bottom: 7px; font-size: calc(12px * var(--fs-k, 1));
     letter-spacing: .24em; color: rgba(232,201,138,.76); border-bottom: 1px solid rgba(232,201,138,.18); }
   .sect-rail > .bio-sec:first-child { margin-top: 0; }
-  .sect-rail { position: relative; min-width: 0; box-sizing: border-box; padding: 18px 20px 22px;
-    background: linear-gradient(90deg, rgba(4,8,12,.72), rgba(4,8,12,.44) 72%, rgba(4,8,12,.16));
-    border-right: 2px solid rgba(232,201,138,.34); backdrop-filter: blur(5px); }
-  .sect-rail.sect-right { border-right: 0; border-left: 2px solid rgba(232,201,138,.34);
-    background: linear-gradient(270deg, rgba(4,8,12,.72), rgba(4,8,12,.44) 72%, rgba(4,8,12,.16)); }
-  .sect-rail.sect-left::after { content: "山门"; position: absolute; left: 20px; bottom: 34px; writing-mode: vertical-rl;
-    font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 82px; line-height: 1; letter-spacing: .18em;
-    color: rgba(232,201,138,.075); pointer-events: none; user-select: none; }
+  .sect-rail { position: relative; min-width: 0; box-sizing: border-box; padding: 8px 0 24px;
+    background: transparent; border: 0; backdrop-filter: none; }
+  .sect-rail.sect-right { padding: 8px 0 24px clamp(24px,3vw,44px);
+    border-left: 1px solid rgba(232,201,138,.16); }
   .sect-center { display: none; }
   .sect-page .craft-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 11px 0; border-bottom: 1px dashed rgba(232,201,138,.14); }
@@ -6129,24 +6131,18 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
     color: rgba(232,220,198,.58); letter-spacing: .06em; }
 
   @media (min-width: 1000px) {
-    .sect-body { display: grid; grid-template-columns: minmax(290px, 350px) minmax(60px, 1fr) minmax(290px, 350px);
-      gap: clamp(22px, 2.6vw, 44px); align-items: stretch; min-height: calc(100dvh - 78px); }
-    .sect-left { grid-column: 1; align-self: stretch; }
-    .sect-right { grid-column: 3; align-self: stretch; }
-    .sect-center { display: flex; grid-column: 2; align-self: end; justify-content: center; padding-bottom: 22px; }
-    .sect-center span { display: inline-block; writing-mode: vertical-rl; padding: 14px 7px;
-      border-left: 1px solid rgba(232,201,138,.38); border-right: 1px solid rgba(232,201,138,.38);
-      font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 15px; letter-spacing: .38em;
-      color: rgba(255,242,214,.78); text-shadow: 0 2px 18px rgba(0,0,0,.92); background: rgba(4,8,12,.26); }
+    .sect-body { display: grid; grid-template-columns: minmax(280px, .64fr) minmax(0, 1.36fr);
+      gap: clamp(26px, 3.6vw, 56px); align-items: start; min-height: calc(100dvh - 86px); }
+    .sect-left { grid-column: 1; align-self: start; }
+    .sect-right { grid-column: 2; align-self: start; }
   }
 
   @media (max-width: 999px) {
     .sect-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 14px 40px; }
     .sect-center { display: none; }
-    .sect-rail.sect-left::after { display: none; }
     .sect-rail, .sect-rail.sect-right { padding: 15px 16px 18px;
-      background: linear-gradient(100deg, rgba(4,8,12,.78), rgba(4,8,12,.5));
-      border: 0; border-left: 2px solid rgba(232,201,138,.44); backdrop-filter: blur(6px); }
+      background: linear-gradient(100deg, rgba(13,20,29,.76), rgba(8,13,20,.56));
+      border: 0; border-left: 2px solid rgba(232,201,138,.44); }
   }
 
   @media (max-width: 900px) {
@@ -6191,6 +6187,268 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
     .scene-stage-page .scene-stage-bg { animation: none !important; }
   }
 </style>
+
+<style id="r41-annual-page">
+/* R-41 年度行动：整屏「岁计」页（三张行动卡 / 确认 / 单项做法），不再用底部对话框 + 右下窄签条 */
+.panel.annual-page {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column;
+  flex: 1 1 100%; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0; border-radius: 0; overflow-x: hidden; overflow-y: auto;
+  text-align: left; color: #f1eadc;
+  font-family: "MiSans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  background:
+    radial-gradient(ellipse 70% 42% at 14% -8%, rgba(99,78,42,.26), transparent 66%),
+    radial-gradient(ellipse 54% 36% at 88% 4%, rgba(45,64,72,.28), transparent 68%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #0a1017 0%, #080c13 52%, #05080d 100%);
+  scrollbar-width: thin; scrollbar-color: rgba(232,201,138,.36) transparent;
+  animation: annualFade .26s ease both;
+}
+/* 盖过全局移动端 .panel padding !important 与半透明背景（整屏页要自己的墨色底，不要露出后面的舆图） */
+#panel-root > .panel.annual-page {
+  position: fixed; inset: 0; z-index: 2; flex: none; display: flex; flex-direction: column;
+  width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0;
+  padding: 0 !important; border: 0; border-radius: 0; overflow-x: hidden; overflow-y: auto;
+  background:
+    radial-gradient(ellipse 70% 42% at 14% -8%, rgba(99,78,42,.26), transparent 66%),
+    radial-gradient(ellipse 54% 36% at 88% 4%, rgba(45,64,72,.28), transparent 68%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #0a1017 0%, #080c13 52%, #05080d 100%) !important;
+  backdrop-filter: none !important;
+}
+.panel.annual-page * { box-sizing: border-box; }
+.annual-kicker-extra { display: inline; }
+.panel.annual-page::-webkit-scrollbar { width: 8px; }
+.panel.annual-page::-webkit-scrollbar-track { background: transparent; }
+.panel.annual-page::-webkit-scrollbar-thumb { background: rgba(232,201,138,.28); border-radius: 8px; }
+@keyframes annualFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes annualRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.annual-top { position: sticky; top: 0; z-index: 6; flex: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 15px clamp(18px,3.4vw,52px); background: rgba(7,11,17,.9);
+  backdrop-filter: blur(8px); border-bottom: 1px solid rgba(232,201,138,.13); }
+.annual-id { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.annual-seal { flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid rgba(232,201,138,.56); background: rgba(232,201,138,.06);
+  color: #f1d69a; font-family: var(--serif), "Songti SC", "STSong", serif; font-size: 23px; line-height: 1;
+  box-shadow: inset 0 0 0 3px rgba(7,11,17,.72), inset 0 0 0 4px rgba(232,201,138,.16); }
+.annual-id-t { min-width: 0; }
+.annual-kicker { margin: 0 0 3px; font-size: 11.5px; letter-spacing: .16em; line-height: 1.4;
+  color: rgba(232,201,138,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.annual-title { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--serif), "Songti SC", "STSong", serif;
+  font-size: clamp(22px, 2.1vw, 30px); line-height: 1.18; font-weight: 500; letter-spacing: .07em; color: #fbf1d8; }
+.annual-title-ico { display: inline-flex; align-items: center; color: #e8c98a; }
+.annual-top-r { flex: none; display: flex; align-items: center; gap: 12px; }
+.annual-age { font-size: 12.5px; letter-spacing: .05em; color: rgba(232,222,202,.78); white-space: nowrap; }
+.annual-age b, .annual-urgent { color: #f0c77a; font-weight: 500; }
+.annual-close { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 14px;
+  border: 1px solid rgba(232,201,138,.28); border-radius: 999px; background: rgba(8,12,19,.62);
+  color: #f2e6cd; font-family: inherit; font-size: 12.5px; letter-spacing: .03em; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease; }
+.annual-close:hover, .annual-close:focus-visible { border-color: rgba(232,201,138,.56); background: rgba(34,28,19,.8); outline: none; }
+.annual-close kbd { font-family: ui-monospace, monospace; font-size: 10px; line-height: 1; padding: 2px 5px;
+  border: 1px solid rgba(232,201,138,.26); border-radius: 3px; color: rgba(240,228,204,.72); background: rgba(238,223,190,.06); }
+.annual-chip { padding: 4px 11px; border: 1px solid rgba(232,201,138,.26); border-radius: 999px;
+  font-size: 12px; letter-spacing: .08em; color: #ecd7ab; background: rgba(232,201,138,.07); white-space: nowrap; }
+
+.annual-main { flex: 1 0 auto; width: 100%; max-width: 1320px; margin: 0 auto;
+  padding: clamp(18px,3vh,32px) clamp(18px,3.4vw,52px) 36px; }
+.annual-lead { margin: 0 0 clamp(16px,2.4vh,22px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.annual-lead p { margin: 0; font-family: var(--serif), "Songti SC", "STSong", serif; font-size: clamp(17px,1.5vw,20px);
+  letter-spacing: .04em; color: #f2e6cd; }
+.annual-lead span { font-size: 12.5px; color: rgba(206,198,182,.68); }
+
+.annual-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px,1.6vw,22px); align-items: stretch; }
+.annual-card { position: relative; appearance: none; display: flex; flex-direction: column; width: 100%; min-height: 380px;
+  padding: 24px 22px 17px; text-align: left; border: 1px solid rgba(232,201,138,.2); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(17,24,34,.9), rgba(9,13,20,.96)); color: inherit; font-family: inherit;
+  cursor: pointer; overflow: hidden;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  animation: annualRise .36s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 70ms); }
+.annual-card:hover, .annual-card:focus-visible { transform: translateY(-3px); outline: none;
+  border-color: rgba(232,201,138,.56);
+  background: linear-gradient(180deg, rgba(25,31,39,.96), rgba(11,15,22,.98));
+  box-shadow: 0 18px 46px rgba(0,0,0,.42), inset 0 0 0 1px rgba(232,201,138,.12); }
+.annual-card.is-rec { border-color: rgba(232,201,138,.46); }
+.annual-card.is-rec::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #e8c98a 25%, #e8c98a 75%, transparent); }
+.annual-card-no { position: absolute; right: 16px; top: 8px; font-family: var(--serif), "Songti SC", serif;
+  font-size: 66px; line-height: 1; letter-spacing: -.02em; color: rgba(232,201,138,.085); pointer-events: none; user-select: none; }
+.annual-card-top { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 24px; margin-bottom: 15px; }
+.annual-tag { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid rgba(232,201,138,.34); border-radius: 2px;
+  background: rgba(232,201,138,.08); color: #edd39d; font-size: 11.5px; letter-spacing: .12em; white-space: nowrap; }
+.annual-rec { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 2px;
+  background: linear-gradient(180deg, #f0d493, #d2ab63); color: #241a0c; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.annual-opt-count { margin-left: auto; position: relative; z-index: 1; font-size: 11.5px; color: rgba(205,197,181,.64); white-space: nowrap; }
+.annual-card-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-bottom: 9px;
+  font-family: var(--serif), "Songti SC", "STSong", serif; font-size: clamp(21px,1.75vw,25px); line-height: 1.25;
+  color: #faf0d8; letter-spacing: .03em; }
+.annual-card-name em { font-style: normal; font-size: .74em; color: #d9c39a; letter-spacing: .02em; }
+.annual-card-desc { display: block; min-height: 45px; margin: 0 0 15px; font-size: 13.5px; line-height: 1.7; color: rgba(226,218,201,.8); }
+.annual-card-rows { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px;
+  border-top: 1px solid rgba(232,201,138,.12); }
+.annual-row { display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 8px; align-items: baseline; font-size: 13.5px; line-height: 1.62; }
+.annual-row i { font-style: normal; font-size: 11.5px; letter-spacing: .1em; color: rgba(210,202,186,.52); }
+.annual-row em { font-style: normal; }
+.annual-row.gain em { color: #ead4a2; }
+.annual-row.risk em { color: #d8b3a1; }
+.annual-row.time em { color: rgba(224,216,202,.84); }
+.annual-card-go { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; padding-top: 11px;
+  border-top: 1px solid rgba(232,201,138,.12); font-size: 12.5px; letter-spacing: .14em; color: rgba(232,201,138,.9); }
+.annual-card-go i { font-style: normal; font-size: 16px; line-height: 1; transition: transform .16s ease; }
+.annual-card:hover .annual-card-go i, .annual-card:focus-visible .annual-card-go i { transform: translateX(4px); }
+.d4-degraded .annual-card { animation: none; }
+
+/* 确认页 */
+.annual-conf-page .annual-main { max-width: 1180px; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(290px,.88fr);
+  gap: clamp(16px,2.4vw,30px); align-items: start; align-content: center; padding-top: clamp(18px,3.2vh,30px); padding-bottom: 20px; }
+.annual-dec { padding: 22px 24px; border: 1px solid rgba(232,201,138,.18); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(16,22,31,.86), rgba(8,12,19,.94)); }
+.annual-dec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 9px; }
+.annual-dec-title h2 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px;
+  font-family: var(--serif), "Songti SC", "STSong", serif; font-size: clamp(21px,1.8vw,25px); line-height: 1.3;
+  font-weight: 500; letter-spacing: .03em; color: #faf0d8; }
+.annual-dec-title h2 em { font-style: normal; font-size: .76em; color: #d9c39a; }
+.annual-dec-desc { margin: 0 0 16px; font-size: 13.5px; line-height: 1.72; color: rgba(226,218,201,.8); }
+.annual-sec-label { padding-bottom: 8px; margin-bottom: 11px; border-bottom: 1px solid rgba(232,201,138,.14);
+  font-size: 11.5px; letter-spacing: .16em; color: rgba(232,201,138,.78); }
+.annual-loss-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.annual-loss-list li { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: baseline;
+  font-size: 14px; line-height: 1.65; }
+.annual-loss-list li b { padding: 1px 7px; border: 1px solid rgba(232,201,138,.28); border-radius: 2px;
+  background: rgba(232,201,138,.06); font-weight: 500; font-size: 11.5px; letter-spacing: .1em; color: #e6cf9f; white-space: nowrap; }
+.annual-loss-list li span { color: rgba(240,233,219,.9); }
+.annual-trade { display: flex; flex-direction: column; gap: 13px; }
+.annual-trade-box { padding: 17px 19px; border: 1px solid rgba(232,201,138,.18); border-left: 2px solid rgba(232,201,138,.52);
+  border-radius: 2px; background: rgba(12,17,25,.74); }
+.annual-trade-box.risk { border-left-color: rgba(190,120,96,.64); }
+.annual-trade-box span { display: block; margin-bottom: 6px; font-size: 11.5px; letter-spacing: .16em; color: rgba(212,203,184,.58); }
+.annual-trade-box em { display: block; font-style: normal; font-size: 15px; line-height: 1.72; color: #f1e5cc; }
+.annual-foot { position: sticky; bottom: 0; z-index: 5; flex: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 13px clamp(18px,3.4vw,52px) calc(13px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(232,201,138,.14);
+  background: linear-gradient(180deg, rgba(7,11,17,.78), rgba(6,10,16,.97) 48%); backdrop-filter: blur(8px); }
+.annual-foot-note { font-size: 12px; letter-spacing: .06em; color: rgba(206,198,182,.55); white-space: nowrap; }
+.annual-btns { flex: 1; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.annual-btn { appearance: none; min-height: 44px; padding: 10px 20px; border-radius: 2px; font-family: inherit;
+  font-size: 13.5px; line-height: 1.35; letter-spacing: .03em; cursor: pointer; text-align: center;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.annual-btn.ghost { border: 1px solid rgba(232,201,138,.22); background: rgba(12,17,25,.72); color: #eadcc0; }
+.annual-btn.ghost:hover, .annual-btn.ghost:focus-visible { border-color: rgba(232,201,138,.56); background: rgba(30,26,20,.85); outline: none; }
+.annual-btn.gold { min-height: 46px; padding: 10px 26px; border: 1px solid rgba(255,236,190,.62);
+  background: linear-gradient(180deg, #f0d79a, #d4ad64); color: #23190a; font-weight: 700; font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.annual-btn.gold:hover, .annual-btn.gold:focus-visible { background: linear-gradient(180deg, #f6e1ab, #dcb66e); outline: none; }
+.annual-btn:active { transform: translateY(1px); }
+
+/* 底栏直入：单项行动做法页 */
+.annual-pick-page .annual-main { max-width: 1180px; display: grid; grid-template-columns: minmax(260px,.74fr) minmax(0,1.26fr);
+  gap: clamp(18px,2.6vw,36px); align-items: start; padding-top: clamp(18px,3.2vh,30px); }
+.annual-pick-intro { position: sticky; top: 86px; padding: 20px 22px; border: 1px solid rgba(232,201,138,.18); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(16,22,31,.86), rgba(8,12,19,.94)); }
+.annual-pick-desc { margin: 0 0 16px; font-family: var(--serif), "Songti SC", "STSong", serif; font-size: 17px; line-height: 1.8;
+  color: #f3e8d1; letter-spacing: .02em; }
+.annual-pick-facts { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(232,201,138,.14); }
+.annual-pick-fact { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; align-items: baseline; font-size: 13.5px; line-height: 1.65; color: rgba(232,224,209,.86); }
+.annual-pick-fact i { font-style: normal; width: 24px; height: 24px; display: inline-grid; place-items: center; border: 1px solid rgba(232,201,138,.3);
+  border-radius: 2px; font-size: 11.5px; color: #e6cf9f; background: rgba(232,201,138,.06); }
+.annual-pick-fact.gain span { color: #ead4a2; }
+.annual-pick-fact.risk span { color: #d8b3a1; }
+.annual-pick-hint { margin: 14px 0 0; padding-left: 10px; border-left: 2px solid rgba(232,201,138,.42);
+  font-size: 12.5px; line-height: 1.65; color: rgba(232,215,180,.78); }
+.annual-opts { display: flex; flex-direction: column; gap: 12px; }
+.annual-opt { position: relative; appearance: none; display: grid; grid-template-columns: 42px minmax(0,1fr) auto; gap: 4px 12px;
+  align-items: start; width: 100%; padding: 18px 18px 16px; text-align: left; border: 1px solid rgba(232,201,138,.2); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(17,24,34,.9), rgba(9,13,20,.96)); color: inherit; font-family: inherit; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.annual-opt:hover, .annual-opt:focus-visible { border-color: rgba(232,201,138,.56); transform: translateX(3px); outline: none;
+  background: linear-gradient(180deg, rgba(25,31,39,.96), rgba(11,15,22,.98)); }
+.annual-opt.is-entry { border-left: 2px solid rgba(232,201,138,.65); }
+.annual-opt-no { font-family: var(--serif), "Songti SC", serif; font-size: 26px; line-height: 1.1; color: rgba(232,201,138,.46); }
+.annual-opt-main { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.annual-opt-name { font-family: var(--serif), "Songti SC", "STSong", serif; font-size: 20px; line-height: 1.3; color: #faf0d8; letter-spacing: .03em; }
+.annual-opt-desc { font-size: 13px; line-height: 1.65; color: rgba(224,216,200,.76); }
+.annual-card-rows.compact { gap: 4px; padding-top: 8px; border-top-color: rgba(232,201,138,.1); }
+.annual-card-rows.compact .annual-row { font-size: 13px; line-height: 1.55; grid-template-columns: 36px minmax(0,1fr); gap: 6px; }
+.annual-opt-go { align-self: center; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; letter-spacing: .08em;
+  color: rgba(232,201,138,.88); white-space: nowrap; }
+.annual-opt-go i { font-style: normal; font-size: 15px; line-height: 1; }
+.annual-opt:hover .annual-opt-go i { transform: translateX(3px); }
+
+@media (min-width: 761px) {
+  .annual-hand-page .annual-hand { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .annual-kicker-extra { display: none; }
+  .annual-conf-page .annual-top-r, .annual-pick-page .annual-age { display: none; }
+  .annual-top { gap: 10px; padding: 11px 14px; }
+  .annual-id { gap: 10px; }
+  .annual-seal { width: 38px; height: 38px; font-size: 20px; }
+  .annual-kicker { margin-bottom: 2px; font-size: 10px; letter-spacing: .08em; }
+  .annual-title { gap: 6px; font-size: 21px; letter-spacing: .04em; }
+  .annual-title-ico svg { width: 19px; height: 19px; }
+  .annual-age { font-size: 11px; }
+  .annual-close { min-height: 34px; padding: 6px 11px; gap: 6px; font-size: 11.5px; }
+  .annual-close kbd { display: none; }
+  .annual-chip { padding: 3px 8px; font-size: 11px; }
+  .annual-main { padding: 14px 14px 26px; }
+  .annual-lead { margin-bottom: 12px; gap: 2px 10px; }
+  .annual-lead p { font-size: 16px; }
+  .annual-lead span { font-size: 11.5px; line-height: 1.55; }
+  .annual-card-go span { letter-spacing: .08em; }
+  .annual-cards { grid-template-columns: 1fr; gap: 10px; }
+  .annual-card { min-height: 0; padding: 15px 15px 12px; }
+  .annual-card:hover, .annual-card:focus-visible { transform: none; }
+  .annual-card-no { right: 12px; top: 5px; font-size: 44px; }
+  .annual-card-top { min-height: 22px; margin-bottom: 9px; gap: 6px; }
+  .annual-card-name { font-size: 21px; margin-bottom: 5px; }
+  .annual-card-desc { min-height: 0; margin-bottom: 9px; font-size: 13px; line-height: 1.6; }
+  .annual-card-rows { gap: 5px; padding-top: 9px; }
+  .annual-row { grid-template-columns: 34px minmax(0,1fr); gap: 6px; font-size: 13px; line-height: 1.55; }
+  .annual-row i { font-size: 11px; }
+  .annual-card-go { margin-top: 9px; padding-top: 8px; font-size: 12px; }
+
+  .annual-conf-page .annual-main { flex: 1 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 11px; padding: 12px 14px 14px; }
+  .annual-dec { padding: 14px 15px 13px; }
+  .annual-dec-title { margin-bottom: 6px; gap: 6px 8px; }
+  .annual-dec-title h2 { font-size: 20px; }
+  .annual-dec-desc { margin-bottom: 11px; font-size: 13px; line-height: 1.62; }
+  .annual-sec-label { padding-bottom: 6px; margin-bottom: 8px; font-size: 11px; }
+  .annual-loss-list { gap: 6px; }
+  .annual-loss-list li { font-size: 13px; line-height: 1.58; gap: 7px; grid-template-columns: auto minmax(0,1fr); }
+  .annual-loss-list li b { font-size: 11px; padding: 0 6px; }
+  .annual-trade { gap: 9px; }
+  .annual-trade-box { padding: 11px 14px; }
+  .annual-trade-box span { margin-bottom: 4px; font-size: 11px; }
+  .annual-trade-box em { font-size: 14px; line-height: 1.6; }
+  .annual-conf-page .annual-foot { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .annual-foot-note { display: none; }
+  .annual-btns { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .annual-btn { width: 100%; min-height: 42px; padding: 9px 14px; font-size: 13.5px; }
+  .annual-btn.gold { min-height: 46px; font-size: 14px; }
+
+  .annual-pick-page .annual-main { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px 26px; }
+  .annual-pick-intro { position: static; padding: 15px 15px 14px; }
+  .annual-pick-desc { margin-bottom: 11px; font-size: 15.5px; line-height: 1.72; }
+  .annual-pick-facts { gap: 8px; padding-top: 10px; }
+  .annual-pick-fact { font-size: 13px; grid-template-columns: 26px minmax(0,1fr); gap: 7px; }
+  .annual-pick-hint { margin-top: 10px; font-size: 12px; }
+  .annual-opts { gap: 10px; }
+  .annual-opt { grid-template-columns: 32px minmax(0,1fr); padding: 14px 14px 12px; gap: 4px 8px; }
+  .annual-opt:hover, .annual-opt:focus-visible { transform: none; }
+  .annual-opt-no { font-size: 22px; }
+  .annual-opt-name { font-size: 19px; }
+  .annual-opt-go { grid-column: 2; justify-self: start; margin-top: 3px; font-size: 12px; }
+}
+html[data-motion="reduce"] .panel.annual-page,
+html[data-motion="reduce"] .annual-card,
+html[data-quality="low"] .panel.annual-page,
+html[data-quality="low"] .annual-card { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .panel.annual-page, .annual-card { animation: none !important; transition: none !important; }
+}
+</style>
+
 </head>
   <body>
     <!-- R-33：到站加载页（真实进度由 src/scenes.js 的 createLoader 驱动，不假读条）；主视觉同用首页新视角图 -->
