@@ -4717,6 +4717,9 @@ function openPanel(id, arg) {
   const html = fn(arg);
   lastPanel = { id, arg };
   const wide = ['realm', 'tribulation', 'bio', 'fate', 'seclude', 'craft', 'alchemy', 'fu', 'world', 'folk', 'mind', 'ledger', 'person', 'jiazi', 'breakthrough', 'mount', 'archive', 'sect', 'cave', 'codex', 'shop', 'dsl', 'guide', 'diag', 'achievements'].includes(id);
+  // R-40：炼丹房 / 制符台 / 宗门改成整屏原生页面（场景作底，不再套右下/居中的浮层纸页）
+  const PAGE_IDS = ['alchemy', 'fu', 'sect'];
+  const isPage = PAGE_IDS.includes(id);
   const realmIn = id === 'realm' && !!realmMap.runOf(state);
   const isRawVn = /^<div class="panel ev-panel ev-enter lx-card r30-card ev-vn/.test(html);
   const isRawGate = /^<div class="panel gate-page/.test(html);
@@ -4735,7 +4738,7 @@ function openPanel(id, arg) {
   const sceneBg = !isRawVn && !isRawGate && !isRawShop ? PANEL_SCENE_BG[id] : '';
   panelRoot.innerHTML = (isRawVn || isRawGate || isRawShop) ? html
     : sceneBg
-      ? `<div class="scene-stage" data-scene="${id}"><div class="scene-stage-bg" style="background-image:url('${sceneBg}')"></div><div class="scene-stage-shade"></div><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} scene-sheet">${html}</div></div>`
+      ? `<div class="scene-stage${isPage ? ' scene-stage-page' : ''}" data-scene="${id}"><div class="scene-stage-bg" style="background-image:url('${sceneBg}')"></div><div class="scene-stage-shade"></div><div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''} ${isPage ? 'scene-page' : 'scene-sheet'}">${html}</div></div>`
       : `<div class="panel ${wide ? 'wide' : ''}${realmIn ? ' realm-panel' : ''}">${html}</div>`;
   panelRoot.classList.add('open');
   document.addEventListener('keydown', onEsc);
@@ -5945,22 +5948,28 @@ function alchListView(line) {
       <span>此生开炉 <b>${lim.used}/${lim.max}</b> · 丹道 ${lim.byLine.dan} 炉 · 制符 ${lim.byLine.fu} 炉</span>
       <span class="alch-cap">${lim.left > 0 ? `还能开 ${lim.left} 炉` : '炉次已满'}</span>
     </div>
-    <div class="alch-mats">
-      <div class="alch-mat-head">手上的料</div>
-      <div class="alch-mat-list">${matsHtml || '<span class="alch-dim">空</span>'}</div>
-      <button class="btn ghost alch-gather" data-alch-gather="${line}">${cfg.gatherLabel}（一年）</button>
-      <div class="alch-gather-hint">${cfg.gatherHint.replace('耗 1 年', `耗 ${alchYears(1)} 年`)}</div>
-    </div>
-    ${products.length ? `<div class="bio-sec">丹匣 · 符囊（${products.reduce((a, b) => a + b.n, 0)} 件）</div>
-    <div class="alch-items">${productsHtml}</div>` : ''}
-    <div class="bio-sec">${cfg.name}方子（${recipes.length} 张）</div>
-    <div class="alch-grid">${rows}</div>
-    ${life.pillStock(state) > 0
-      ? `<button class="btn ghost" id="alch-sell">把丹卖给山下（${life.pillStock(state)} 颗 · ${life.bestPillQuality(state)}）</button>`
-      : ''}
-    <div class="alch-tip">做出来的丹符：储物袋里「用」；渡劫台、闭关洞府、斗法里各按时候用；也能拿来还账、送礼、卖百宝阁。</div>
-    ${alchLegacyHtml(line)}
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    <div class="alch-list-layout">
+      <div class="alch-main">
+        <div class="bio-sec">${cfg.name}方子（${recipes.length} 张）</div>
+        <div class="alch-grid">${rows}</div>
+        ${alchLegacyHtml(line)}
+      </div>
+      <aside class="alch-side">
+        <div class="alch-mats">
+          <div class="alch-mat-head">手上的料</div>
+          <div class="alch-mat-list">${matsHtml || '<span class="alch-dim">空</span>'}</div>
+          <button class="btn ghost alch-gather" data-alch-gather="${line}">${cfg.gatherLabel}（一年）</button>
+          <div class="alch-gather-hint">${cfg.gatherHint.replace('耗 1 年', `耗 ${alchYears(1)} 年`)}</div>
+        </div>
+        ${products.length ? `<div class="alch-cabinet"><div class="bio-sec">丹匣 · 符囊（${products.reduce((a, b) => a + b.n, 0)} 件）</div>
+        <div class="alch-items">${productsHtml}</div></div>`
+          : '<div class="alch-cabinet"><div class="bio-sec">丹匣 · 符囊</div><div class="alch-empty">匣子还空着。选一张方子，开第一炉。</div></div>'}
+        ${life.pillStock(state) > 0
+          ? `<button class="btn ghost alch-sell" id="alch-sell">把丹卖给山下（${life.pillStock(state)} 颗 · ${life.bestPillQuality(state)}）</button>`
+          : ''}
+        <div class="alch-tip">做出来的丹符：储物袋里「用」；渡劫台、闭关洞府、斗法里各按时候用；也能拿来还账、送礼、卖百宝阁。</div>
+      </aside>
+    </div>`;
 }
 
 function alchHeatView(line) {
@@ -6001,8 +6010,7 @@ function alchHeatView(line) {
       ? '选一档火候起步：入料后按住石案，顺朱砂轨迹一笔画到底，再落笔成符。'
       : '选一档火候起步：入料后按住炉门蓄火，停在绿区松手定火，再开炉。'}</div>
     <div class="bio-sec alch-heat-title">选火候（一炉只走一档）</div>
-    <div class="alch-heat-grid">${heatCards}</div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    <div class="alch-heat-grid">${heatCards}</div>`;
 }
 
 /* W7-D3：投料 / 火候 / 一笔 / 开炉各占一段，节奏、停顿与音效分开。 */
@@ -6024,8 +6032,7 @@ function alchFeedView(line, info) {
       </div>
       <div class="alch-stage-line" id="alch-feed-tip">${r.line === 'fu' ? '纸铺平了，朱砂在砚里慢慢化开。' : '药摆上炉沿，炉底还冷着。'}</div>
       <button class="btn gold alch-stage-btn" id="alch-feed-btn">${r.line === 'fu' ? '铺纸 · 投料' : '投料入炉'}</button>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchHeatGameView(line, info) {
@@ -6049,8 +6056,7 @@ function alchHeatGameView(line, info) {
         <div class="alch-fire-tip" id="alch-fire-tip">按住炉门蓄火，指针进绿区后松手定火。</div>
       </div>
       <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchStrokeView(line, info) {
@@ -6073,8 +6079,7 @@ function alchStrokeView(line, info) {
         <div class="alch-stroke-tip" id="alch-stroke-tip">按住笔锋起点，顺着墨线拖到终点；松早了会断笔。</div>
       </div>
       <div class="alch-stage-line">品质 → ${q} · 失败：${alchFailLine(h)}</div>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchMissView(line, info) {
@@ -6109,8 +6114,7 @@ function alchMissView(line, info) {
     <div class="alch-res-acts">
       <button class="btn gold" id="alch-retry-feel">${line === 'fu' ? '再落一笔' : '再蓄一次'}</button>
       <button class="btn ghost" data-alch-back>换一张方子</button>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchFireView(line, info) {
@@ -6130,8 +6134,7 @@ function alchFireView(line, info) {
       <div class="alch-fire-ready${line === 'fu' ? ' fu' : ''}" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="alch-stage-line">点下去才掷成算：失败按「${alchFailLine(h)}」收代价。</div>
       <button class="btn gold alch-stage-btn" id="alch-fire-btn">${line === 'fu' ? `${cfg.verb}成符` : '开炉'}</button>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchFiringView(line, info) {
@@ -6141,8 +6144,7 @@ function alchFiringView(line, info) {
       <div class="alch-sel-title"><b>${line === 'fu' ? '落笔 · ' : '开炉 · '}${r.name}</b><span class="alch-tier">${h.name}</span><em>${years} 年</em></div>
       <div class="alch-firing-art" aria-hidden="true"><i></i><i></i><i></i><b>${line === 'fu' ? '符' : '丹'}</b></div>
       <div class="alch-stage-line">${line === 'fu' ? '笔锋落纸，朱砂顺着纹路走……' : '炉火转旺，炉盖轻轻响了一声……'}</div>
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchResultView(line) {
@@ -6196,8 +6198,7 @@ function alchResultView(line) {
     <div class="alch-res-acts">
       <button class="btn gold" id="alch-again">再开一炉</button>
       ${ok ? '<button class="btn ghost" id="alch-to-bag">去储物袋用</button>' : ''}
-    </div>
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+    </div>`;
 }
 
 function alchPanelHtml(line, opts = {}) {
@@ -6214,11 +6215,23 @@ function alchPanelHtml(line, opts = {}) {
       : ALCH.stage === 'firing' ? alchFiringView(ln, info)
       : alchListView(ln))
     : (ALCH.result ? alchResultView(ln) : (ALCH.recipeId ? alchHeatView(ln) : alchListView(ln)));
-  return `<div class="alch-panel">
-    ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
-    <div class="panel-title">${opts.title || cfg.panel}<span>${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span></div>
-    ${hourTipHtml('alchemy')}
-    ${body}
+  const mode = inFlow ? 'play' : (ALCH.result ? 'result' : (ALCH.recipeId ? 'heat' : 'list'));
+  return `<div class="alch-page" data-line="${ln}">
+    <header class="alch-top">
+      <div class="alch-brand">
+        <span class="alch-seal" aria-hidden="true">${ln === 'fu' ? '符' : '丹'}</span>
+        <div class="alch-brand-text">
+          <div class="panel-title">${opts.title || cfg.panel}</div>
+          <span class="alch-sub">${opts.sub || (ln === 'dan' ? '选方 · 投料 · 看火候 · 成丹或炸炉' : '选符方 · 投料 · 看火候 · 成符或烧纸')}</span>
+        </div>
+      </div>
+      <button class="btn ghost alch-top-close" data-close>返回舆图<span class="r40-kbd">Esc</span></button>
+    </header>
+    <main class="alch-body alch-mode-${mode}">
+      ${opts.note ? `<div class="alch-migrate">${opts.note}</div>` : ''}
+      ${hourTipHtml('alchemy')}
+      ${body}
+    </main>
   </div>`;
 }
 
@@ -9215,12 +9228,12 @@ function mountainPanelSection() {
 function panelSect() {
   const l = life.ensure(state);
   const board = `<div class="bio-sec">执事房的差事</div>
-    <div class="panel-text" style="opacity:.62">墙上的活四年一换。接一张，先按上头写的年头从寿元里扣——活着回来，才有灵石。</div>
-    ${chores
+    <div class="panel-text" style="opacity:.68">墙上的活四年一换。接一张，先按上头写的年头从寿元里扣——活着回来，才有灵石。</div>
+    <div class="sect-rows">${chores
       .choresOf(state)
       .map((c) => {
         const st = chores.choreState(state, c.id);
-        return `<div class="craft-row" style="margin:8px 0">
+        return `<div class="craft-row">
           <div><b>${c.name}</b>${
             c.byName ? `<span style="opacity:.55"> · 替 ${c.byName} 跑</span>` : ''
           }<em>${c.line}</em></div>
@@ -9229,37 +9242,56 @@ function panelSect() {
           }>${st.ok ? st.tag : st.tag || '接不了'}</button>
         </div>`;
       })
-      .join('')}`;
+      .join('')}</div>`;
   const tg = sect.canTravel(state);
   const trip = `<div class="bio-sec">出门历练</div>
-    <div class="panel-text" style="opacity:.62">${sect.travelForecast(state)}</div>
-    <div class="panel-text" style="opacity:.5">${tg.ok ? '手上的事都了了，走一趟吧。' : tg.why.join('；')}</div>
-    <button class="btn" data-travel${tg.ok ? '' : ' disabled'}>出门走一趟</button>`;
+    <div class="panel-text" style="opacity:.74">${sect.travelForecast(state)}</div>
+    <div class="panel-text" style="opacity:.58">${tg.ok ? '手上的事都了了，走一趟吧。' : tg.why.join('；')}</div>
+    <button class="btn gold" data-travel${tg.ok ? '' : ' disabled'}>出门走一趟</button>`;
+  const top = `<header class="sect-top">
+      <div class="sect-brand">
+        <span class="sect-seal" aria-hidden="true">宗</span>
+        <div class="sect-brand-text">
+          <div class="panel-title">${l.elder ? l.elder.name : '宗门'}</div>
+          <span class="sect-sub">${l.elder ? '宗门 · 执事房' : '山门 · 执事房'}</span>
+        </div>
+      </div>
+      <button class="btn ghost sect-top-close" data-close>返回舆图<span class="r40-kbd">Esc</span></button>
+    </header>`;
   if (!l.elder) {
     const open = sect.elderOpen(state);
     const cards = open
       ? sect
           .elderOptions()
           .map(
-            (t) => `<div class="craft-row" style="margin:10px 0">
-        <div><b>${t.name}</b> <span style="opacity:.5;font-size:11.5px">${t.duty || ''}</span></div>
-        <div class="panel-text" style="opacity:.7;margin:4px 0 6px">${t.line || ''}</div>
+            (t) => `<div class="sect-card">
+        <div class="sect-card-head"><b>${t.name}</b><span>${t.duty || ''}</span></div>
+        <div class="panel-text" style="opacity:.72">${t.line || ''}</div>
         <button class="btn ghost" data-elder="${t.id}">接这个位子</button>
       </div>`
           )
           .join('')
       : '';
-    return `<div class="panel-title">宗门</div>
-      <div class="panel-text">${
-        open
-          ? '你结了丹。山门里几个位子空着，管事的问过你一次，你没有当场答。'
-          : sect.elderWhy(state)
-      }</div>
-      ${cards}
-      ${mountainPanelSection()}
-      ${trip}
-      ${board}
-      <button class="btn ghost" data-close>算了（Esc）</button>`;
+    return `<div class="sect-page">
+      ${top}
+      <div class="sect-body">
+        <div class="sect-rail sect-left">
+          <div class="bio-sec">山门位子</div>
+          <div class="panel-text sect-lead">${
+            open
+              ? '你结了丹。山门里几个位子空着，管事的问过你一次，你没有当场答。'
+              : sect.elderWhy(state)
+          }</div>
+          ${cards ? `<div class="sect-cards">${cards}</div>` : ''}
+        </div>
+        <div class="sect-center" aria-hidden="true"><span>灵墟山门</span></div>
+        <div class="sect-rail sect-right">
+          ${mountainPanelSection()}
+          ${trip}
+          ${board}
+        </div>
+      </div>
+    </div>`;
   }
   const d = l.disciple;
   const gate = sect.canTakeDisciple(state);
@@ -9267,9 +9299,9 @@ function panelSect() {
     ? sect
         .disciplePool(state)
         .map(
-          (c) => `<div class="craft-row" style="margin:10px 0">
-      <div><b>${c.name}</b> <span style="opacity:.5;font-size:11.5px">${c.gender || ''} · ${c.born || ''}</span></div>
-      <div class="panel-text" style="opacity:.7;margin:4px 0 6px">${c.line || ''}</div>
+          (c) => `<div class="sect-card">
+      <div class="sect-card-head"><b>${c.name}</b><span>${c.gender || ''}${c.born ? ` · ${Array.isArray(c.born) ? `${c.born[0]}–${c.born[1]} 岁` : c.born}` : ''}</span></div>
+      <div class="panel-text" style="opacity:.72">${c.line || ''}</div>
       <button class="btn ghost" data-disc="${c.id}">收下</button>
     </div>`
         )
@@ -9277,42 +9309,53 @@ function panelSect() {
     : '';
   const jindan = life.RANKS.indexOf(life.rankOf(state)) >= 2;
   const mis = d && d.mission ? life.MISSIONS[d.mission.kind] : null;
-  const dline = d
-    ? `<div class="bio-sec">徒弟</div>
-      <div class="panel-text">${d.name} · ${(d.stageNames || [])[d.stage || 0] || ''} · ${
-        l.year - d.at
-      } 年前磕的头${d.alive ? '' : '（已经不在了）'}</div>
+  const discInner = d
+    ? `<div class="sect-disc-head">
+        <b>${d.name}</b>
+        <span>${(d.stageNames || [])[d.stage || 0] || ''} · ${l.year - d.at} 年前磕的头${d.alive ? '' : '（已经不在了）'}</span>
+      </div>
       ${d.alive && mis
         ? `<div class="panel-text" style="opacity:.75">他下山办${mis.name}的差事去了，第 ${d.mission.due} 年交账。</div>`
         : ''}
       ${d.alive && !mis && jindan
         ? `<div class="bio-sec">派遣下山（金丹之后）</div>
-          ${Object.entries(life.MISSIONS)
+          <div class="sect-rows">${Object.entries(life.MISSIONS)
             .map(
               ([k, m]) => `<div class="craft-row">
                 <div><b>${m.name}</b><em>${m.yrs} 年 · ${m.line}</em></div>
                 <button class="btn" data-mis="${k}">遣他去</button>
               </div>`,
             )
-            .join('')}`
+            .join('')}</div>`
         : ''}
-      ${d.alive && !mis && !jindan ? '<div class="panel-text" style="opacity:.55">执事房的规矩：金丹之前，你自己都是被人遣的。</div>' : ''}`
-    : '';
-  return `<div class="panel-title">${l.elder.name}</div>
-    <div class="panel-text">你坐的这个位子管着${l.elder.duty || '山门里的一些事'}。${
-      l.elder.bonus
-        ? `每年 ${l.elder.bonus.dao ? `道行 +${l.elder.bonus.dao} · ` : ''}${
-            l.elder.bonus.lingshi ? `年俸 ${l.elder.bonus.lingshi} 灵石` : ''
-          }${l.elder.bonus.karma ? ` · 业 +${l.elder.bonus.karma}` : ''}。`
-        : ''
-    }</div>
-    ${dline}
-    ${!d && gate.ok ? '<div class="bio-sec">可以收的徒弟</div>' : ''}
-    ${d ? '' : gate.ok ? pool : `<div class="panel-text" style="opacity:.6">${gate.why}</div>`}
-    ${mountainPanelSection()}
-    ${trip}
-    ${board}
-    <button class="btn ghost" data-close>收起（Esc）</button>`;
+      ${d.alive && !mis && !jindan ? '<div class="panel-text" style="opacity:.58">执事房的规矩：金丹之前，你自己都是被人遣的。</div>' : ''}`
+    : gate.ok
+      ? `<div class="panel-text" style="opacity:.66">山门里还没人磕头。下面这些孩子愿意跟你，挑一个收下。</div>
+        <div class="sect-cards">${pool}</div>`
+      : `<div class="panel-text" style="opacity:.62">${gate.why}</div>`;
+  return `<div class="sect-page">
+    ${top}
+    <div class="sect-body">
+      <div class="sect-rail sect-left">
+        <div class="bio-sec">${l.elder.name}</div>
+        <div class="panel-text sect-lead">你坐的这个位子管着${/。$/.test(l.elder.duty || '') ? l.elder.duty : `${l.elder.duty || '山门里的一些事'}。`}${
+          l.elder.bonus
+            ? `每年 ${l.elder.bonus.dao ? `道行 +${l.elder.bonus.dao} · ` : ''}${
+                l.elder.bonus.lingshi ? `年俸 ${l.elder.bonus.lingshi} 灵石` : ''
+              }${l.elder.bonus.karma ? ` · 业 +${l.elder.bonus.karma}` : ''}。`
+            : ''
+        }</div>
+        <div class="bio-sec">徒弟</div>
+        ${discInner}
+      </div>
+      <div class="sect-center" aria-hidden="true"><span>灵墟山门</span></div>
+      <div class="sect-rail sect-right">
+        ${mountainPanelSection()}
+        ${trip}
+        ${board}
+      </div>
+    </div>
+  </div>`;
 }
 
 function bindSect() {

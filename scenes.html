@@ -5916,6 +5916,281 @@ body.in-card-duel .moment { visibility: hidden !important; pointer-events: none 
     body.on-map #vitalcard, body.on-map #life-goal:not(.goal-ev) { display: none !important; }
   }
 </style>
+
+<style id="r40-scene-pages">
+  /* ===== R-40 批 1：炼丹房 / 制符台 / 宗门 —— 整屏原生场景页（不再套右下浮层纸页） ===== */
+  .scene-stage.scene-stage-page { display: block; padding: 0; }
+  .scene-stage > .panel.scene-page {
+    position: absolute; inset: 0; z-index: 2; display: block; box-sizing: border-box;
+    width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
+    border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important;
+    backdrop-filter: none !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    color: #f0e6d2; -webkit-overflow-scrolling: touch;
+  }
+  .scene-stage.scene-stage-page .scene-stage-shade { pointer-events: none; }
+  .scene-stage-page[data-scene="alchemy"] .scene-stage-bg,
+  .scene-stage-page[data-scene="fu"] .scene-stage-bg { background-position: center 58%; filter: brightness(.72) saturate(.94); }
+  .scene-stage-page[data-scene="fu"] .scene-stage-bg { background-position: center 48%; }
+  .scene-stage-page[data-scene="alchemy"] .scene-stage-shade,
+  .scene-stage-page[data-scene="fu"] .scene-stage-shade {
+    background:
+      linear-gradient(180deg, rgba(3,6,10,.74) 0%, rgba(3,6,10,.24) 24%, rgba(3,6,10,.4) 62%, rgba(3,6,10,.82) 100%),
+      linear-gradient(90deg, rgba(3,6,10,.58) 0%, rgba(3,6,10,.16) 50%, rgba(3,6,10,.44) 100%);
+  }
+  .scene-stage-page[data-scene="sect"] .scene-stage-bg { background-position: center 48%; filter: brightness(.72) saturate(.94); }
+  .scene-stage-page[data-scene="sect"] .scene-stage-shade {
+    background: linear-gradient(180deg, rgba(3,6,10,.68) 0%, rgba(3,6,10,.12) 24%, rgba(3,6,10,.12) 64%, rgba(3,6,10,.76) 100%);
+  }
+  .r40-kbd { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid rgba(232,201,138,.34);
+    border-radius: 3px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.45;
+    letter-spacing: .06em; color: rgba(232,201,138,.76); vertical-align: middle; }
+
+  /* ---------- 通用顶栏（品牌 + 返回） ---------- */
+  .alch-top, .sect-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+    justify-content: space-between; gap: 18px; padding: 16px clamp(20px,3.2vw,46px) 14px;
+    background: linear-gradient(180deg, rgba(3,6,10,.82) 0%, rgba(3,6,10,.52) 64%, transparent 100%); }
+  .alch-brand, .sect-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .alch-seal, .sect-seal { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center;
+    box-sizing: border-box; border: 1px solid rgba(232,201,138,.58); border-radius: 2px;
+    font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 23px; line-height: 1; color: #f7e6bd;
+    background: linear-gradient(180deg, rgba(28,22,15,.62), rgba(8,10,13,.58));
+    box-shadow: inset 0 0 18px rgba(232,201,138,.14), 0 4px 18px rgba(0,0,0,.35); }
+  .alch-brand-text, .sect-brand-text { min-width: 0; }
+  .alch-page .panel-title, .sect-page .panel-title { margin: 0; padding: 0; border: 0; text-align: left;
+    display: block; font-family: var(--serif), "STKaiti", "KaiTi", serif; font-weight: 400;
+    font-size: clamp(21px, 2vw, 27px); line-height: 1.18; letter-spacing: .18em; color: #fff1d1;
+    text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+  .alch-sub, .sect-sub { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.45;
+    letter-spacing: .16em; color: rgba(232,201,138,.64); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alch-top-close, .sect-top-close { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(232,201,138,.28); background: rgba(8,12,17,.46); color: #f0e2c4;
+    font-size: 12px; letter-spacing: .1em; backdrop-filter: blur(8px); }
+  .alch-top-close:hover, .sect-top-close:hover { border-color: rgba(232,201,138,.62); color: #fff2cf; }
+
+  /* ================= 炼丹房 / 制符台 ================= */
+  .alch-page { position: relative; min-height: 100dvh; box-sizing: border-box; }
+  .alch-body { box-sizing: border-box; width: 100%; max-width: 1380px; margin: 0 auto; padding: 8px clamp(20px,3.2vw,46px) 54px; }
+  .alch-body.alch-mode-heat { max-width: 1180px; }
+  .alch-body.alch-mode-result { max-width: 800px; }
+  .alch-body.alch-mode-play { max-width: none; min-height: calc(100dvh - 74px); padding: 0 clamp(20px,3.2vw,46px) 28px;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+  .alch-body.alch-mode-play > * { box-sizing: border-box; width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; }
+  .alch-page .hour-tip { margin: 4px 0 10px; padding: 8px 12px 9px; border: 0; border-left: 2px solid rgba(232,201,138,.62);
+    border-radius: 0; background: linear-gradient(90deg, rgba(8,12,17,.66), rgba(8,12,17,.12)); }
+  .alch-page .alch-tabs { display: flex; gap: 30px; margin: 2px 0 6px; border-bottom: 1px solid rgba(232,201,138,.2); }
+  .alch-page .alch-tab { flex: 0 0 auto; min-height: 44px; margin-bottom: -1px; padding: 4px 2px 10px; cursor: pointer;
+    border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none;
+    font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 17px; letter-spacing: .14em;
+    color: rgba(232,220,198,.56); transition: color .15s ease, border-color .15s ease; }
+  .alch-page .alch-tab:hover { color: #f2dfb2; }
+  .alch-page .alch-tab.on { color: #fff0cb; border-bottom-color: #e8c98a; background: transparent; box-shadow: none; }
+  .alch-page .alch-status { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    margin: 10px 0 14px; font-size: calc(12px * var(--fs-k, 1)); letter-spacing: .06em; color: rgba(232,220,198,.64); }
+  .alch-page .alch-status b { color: #e8c98a; font-weight: 400; }
+  .alch-page .alch-cap { color: #dcb980; font-size: calc(12px * var(--fs-k, 1)); letter-spacing: .08em; }
+
+  .alch-list-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: clamp(22px, 3vw, 42px); align-items: start; }
+  .alch-main { min-width: 0; }
+  .alch-side { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-left: clamp(18px, 2vw, 26px);
+    border-left: 1px solid rgba(232,201,138,.18); box-sizing: border-box; }
+  .alch-page .bio-sec { margin: 4px 0 12px; padding-bottom: 7px; font-size: calc(12.5px * var(--fs-k, 1));
+    letter-spacing: .24em; color: rgba(232,201,138,.72); border-bottom: 1px solid rgba(232,201,138,.16); }
+  .alch-page .alch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+  .alch-page .alch-recipe { display: flex; flex-direction: column; gap: 7px; box-sizing: border-box; padding: 15px 16px 13px;
+    border: 1px solid rgba(232,201,138,.16); border-left: 2px solid rgba(232,201,138,.46); border-radius: 2px;
+    background: linear-gradient(100deg, rgba(7,11,16,.7), rgba(7,11,16,.36)); backdrop-filter: blur(6px);
+    transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+  .alch-page .alch-recipe:hover { border-color: rgba(232,201,138,.4); border-left-color: #e8c98a; transform: translateY(-1px); }
+  .alch-page .alch-recipe.lack { opacity: .62; }
+  .alch-page .alch-recipe.lack:hover { transform: none; border-color: rgba(232,201,138,.16); border-left-color: rgba(232,201,138,.46); }
+  .alch-page .alch-rec-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .alch-page .alch-rec-head b { font-family: var(--serif), "STKaiti", "KaiTi", serif; font-weight: 400;
+    font-size: calc(18px * var(--fs-k, 1)); letter-spacing: .1em; color: #f7e8c7; }
+  .alch-page .alch-out { font-size: calc(12px * var(--fs-k, 1)); color: #cfad6f; margin-left: auto; letter-spacing: .04em; }
+  .alch-page .alch-need { font-size: calc(12px * var(--fs-k, 1)); gap: 5px 7px; }
+  .alch-page .alch-need i { padding: 2px 6px; }
+  .alch-page .alch-years, .alch-page .alch-base { font-size: calc(11px * var(--fs-k, 1)); }
+  .alch-page .alch-flavor { font-size: calc(13px * var(--fs-k, 1)); line-height: 1.7; color: rgba(238,228,208,.72); }
+  .alch-page .alch-lack { font-size: calc(11px * var(--fs-k, 1)); line-height: 1.6; }
+  .alch-page .alch-rec-foot { margin-top: auto; padding-top: 3px; display: flex; justify-content: flex-end; }
+  .alch-page .alch-rec-foot .btn { min-height: 40px; padding: 6px 15px; font-size: calc(12.5px * var(--fs-k, 1)); }
+  .alch-page .alch-mats { padding: 14px 16px; margin: 0; box-sizing: border-box;
+    border: 1px solid rgba(232,201,138,.15); background: linear-gradient(160deg, rgba(7,11,16,.64), rgba(7,11,16,.36)); }
+  .alch-page .alch-mat-head { font-size: 11px; letter-spacing: .26em; color: rgba(232,201,138,.64); margin-bottom: 8px; }
+  .alch-page .alch-mat-list { gap: 6px 7px; margin-bottom: 10px; }
+  .alch-page .alch-mat { padding: 3px 8px; }
+  .alch-page .alch-mat b { font-size: calc(12.5px * var(--fs-k, 1)); }
+  .alch-page .alch-mat em { font-size: calc(11px * var(--fs-k, 1)); }
+  .alch-page .alch-gather { width: 100%; min-height: 42px; padding: 6px 12px; font-size: calc(12.5px * var(--fs-k, 1)); }
+  .alch-page .alch-gather-hint { margin-top: 7px; font-size: calc(11.5px * var(--fs-k, 1)); line-height: 1.6;
+    color: rgba(232,220,198,.56); }
+  .alch-page .alch-items { display: grid; grid-template-columns: 1fr; gap: 7px; margin: 0; }
+  .alch-page .alch-item { padding: 9px 11px; border: 1px solid rgba(232,201,138,.12); border-radius: 2px;
+    background: rgba(6,10,14,.42); }
+  .alch-page .alch-item-main b { font-size: calc(13.5px * var(--fs-k, 1)); }
+  .alch-page .alch-item-main span { font-size: calc(11px * var(--fs-k, 1)); color: rgba(232,220,198,.52); }
+  .alch-page .alch-item-main i { font-size: calc(10.5px * var(--fs-k, 1)); color: rgba(232,220,198,.4); }
+  .alch-page .alch-empty { font-size: calc(12px * var(--fs-k, 1)); color: rgba(232,220,198,.48); padding: 6px 0; }
+  .alch-page .alch-sell { width: 100%; min-height: 42px; }
+  .alch-page .alch-tip { margin: 0; font-size: calc(12px * var(--fs-k, 1)); line-height: 1.75;
+    color: rgba(232,220,198,.52); }
+  .alch-page .alch-legacy-old, .alch-page .g12-old-box { margin: 18px 0 0; }
+  .alch-page .alch-migrate { margin: 4px 0 12px; }
+
+  /* 选火候 / 投料 / 看火 / 开炉 / 结果 —— 整页里的操作台，不再套浮层大卡 */
+  .alch-page .alch-head-row { box-sizing: border-box; margin: 4px 0 14px; }
+  .alch-page .alch-head-row .alch-cap { font-size: calc(12.5px * var(--fs-k, 1)); color: rgba(232,201,138,.82); }
+  .alch-page .alch-head-row .btn { min-height: 38px; padding: 6px 14px; font-size: 12px; border-radius: 999px; }
+  .alch-page .alch-selected { box-sizing: border-box; padding: 16px 20px; border: 1px solid rgba(232,201,138,.2);
+    border-left: 2px solid rgba(232,201,138,.62); border-radius: 2px;
+    background: linear-gradient(105deg, rgba(7,11,16,.7), rgba(7,11,16,.34)); backdrop-filter: blur(8px); }
+  .alch-body.alch-mode-play .alch-selected { padding: 18px clamp(18px,2.4vw,32px); border: 0;
+    border-top: 1px solid rgba(232,201,138,.3); border-bottom: 1px solid rgba(232,201,138,.3); border-radius: 0;
+    background: linear-gradient(180deg, rgba(5,9,14,.68), rgba(5,9,14,.38)); backdrop-filter: blur(8px); }
+  .alch-body.alch-mode-play .alch-furnace { width: 96px; height: 96px; flex-basis: 96px; }
+  .alch-body.alch-mode-play .alch-furnace b { font-size: 28px; }
+  .alch-body.alch-mode-play .alch-firebar { height: 56px; }
+  .alch-body.alch-mode-play .alch-stroke-svg { max-width: 760px; }
+  .alch-body.alch-mode-play .alch-stage-btn { width: min(100%, 360px); }
+  .alch-page .alch-sel-title b { font-size: calc(20px * var(--fs-k, 1)); }
+  .alch-page .alch-sel-title em { font-size: calc(12px * var(--fs-k, 1)); }
+  .alch-page .alch-flavor { font-size: calc(12.5px * var(--fs-k, 1)); }
+  .alch-page .alch-formula { font-size: calc(11px * var(--fs-k, 1)); line-height: 1.7; color: rgba(232,220,198,.54); }
+  .alch-page .alch-heat-hint { margin: 12px 0 4px; font-size: calc(12px * var(--fs-k, 1)); line-height: 1.7;
+    color: rgba(232,220,198,.58); }
+  .alch-page .alch-heat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .alch-page .alch-heat { padding: 15px 14px 13px; gap: 8px; border: 1px solid rgba(232,201,138,.18); border-radius: 2px;
+    background: linear-gradient(180deg, rgba(8,12,17,.7), rgba(8,12,17,.42)); backdrop-filter: blur(6px); }
+  .alch-page .alch-heat-head b { font-size: calc(17px * var(--fs-k, 1)); }
+  .alch-page .alch-heat-rate b { font-size: calc(26px * var(--fs-k, 1)); }
+  .alch-page .alch-heat-facts { font-size: calc(12px * var(--fs-k, 1)); gap: 4px; color: rgba(232,220,198,.68); }
+  .alch-page .alch-heat-desc { font-size: calc(11.5px * var(--fs-k, 1)); line-height: 1.65; color: rgba(232,220,198,.5); }
+  .alch-page .alch-craft-btn { min-height: 44px; font-size: calc(12.5px * var(--fs-k, 1)); }
+  .alch-page .alch-steps { margin: 2px 0 12px; font-size: calc(12px * var(--fs-k, 1)); color: rgba(232,220,198,.54); }
+  .alch-page .alch-step.done { color: rgba(232,201,138,.78); }
+  .alch-page .alch-step.on { color: #fff2d0; }
+  .alch-page .alch-stage-line { font-size: calc(12px * var(--fs-k, 1)); line-height: 1.7; color: rgba(232,220,198,.62); }
+  .alch-page .alch-stage-btn { min-height: 48px; font-size: calc(14px * var(--fs-k, 1)); }
+  .alch-page .alch-fire-tip, .alch-page .alch-stroke-tip { font-size: calc(12px * var(--fs-k, 1)); }
+  .alch-page .alch-result { margin: 6px 0 14px; padding: 18px 20px 16px; border: 1px solid rgba(232,201,138,.22);
+    border-left: 2px solid rgba(232,201,138,.62); border-radius: 2px;
+    background: linear-gradient(105deg, rgba(7,11,16,.72), rgba(7,11,16,.38)); backdrop-filter: blur(8px); }
+  .alch-page .alch-result.ok { border-color: rgba(143,201,160,.42); border-left-color: #8fc9a0; }
+  .alch-page .alch-result.bad { border-color: rgba(201,112,92,.46); border-left-color: #c9705c; }
+  .alch-page .alch-res-title { font-size: calc(21px * var(--fs-k, 1)); }
+  .alch-page .alch-res-msg { font-size: calc(14px * var(--fs-k, 1)); }
+  .alch-page .alch-res-sub, .alch-page .alch-res-lines { font-size: calc(12px * var(--fs-k, 1)); }
+  .alch-page .alch-res-acts .btn { min-height: 44px; }
+
+  /* ================= 宗门 ================= */
+  .sect-page { position: relative; min-height: 100dvh; box-sizing: border-box; }
+  .sect-body { box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto;
+    padding: 6px clamp(20px,3.2vw,46px) 40px; }
+  .sect-page .panel-text { font-size: calc(13px * var(--fs-k, 1)); line-height: 1.8; color: rgba(240,230,212,.84); margin: 6px 0; }
+  .sect-page .sect-lead { font-size: calc(13.5px * var(--fs-k, 1)); line-height: 1.85; }
+  .sect-page .bio-sec { margin: 22px 0 9px; padding-bottom: 7px; font-size: calc(12px * var(--fs-k, 1));
+    letter-spacing: .24em; color: rgba(232,201,138,.76); border-bottom: 1px solid rgba(232,201,138,.18); }
+  .sect-rail > .bio-sec:first-child { margin-top: 0; }
+  .sect-rail { position: relative; min-width: 0; box-sizing: border-box; padding: 18px 20px 22px;
+    background: linear-gradient(90deg, rgba(4,8,12,.72), rgba(4,8,12,.44) 72%, rgba(4,8,12,.16));
+    border-right: 2px solid rgba(232,201,138,.34); backdrop-filter: blur(5px); }
+  .sect-rail.sect-right { border-right: 0; border-left: 2px solid rgba(232,201,138,.34);
+    background: linear-gradient(270deg, rgba(4,8,12,.72), rgba(4,8,12,.44) 72%, rgba(4,8,12,.16)); }
+  .sect-rail.sect-left::after { content: "山门"; position: absolute; left: 20px; bottom: 34px; writing-mode: vertical-rl;
+    font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 82px; line-height: 1; letter-spacing: .18em;
+    color: rgba(232,201,138,.075); pointer-events: none; user-select: none; }
+  .sect-center { display: none; }
+  .sect-page .craft-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 0; border-bottom: 1px dashed rgba(232,201,138,.14); }
+  .sect-page .craft-row:last-child { border-bottom: 0; }
+  .sect-page .craft-row b { display: block; color: #f3e3c2; font-weight: 400; font-size: calc(15px * var(--fs-k, 1)); letter-spacing: .08em; }
+  .sect-page .craft-row em { font-style: normal; font-size: calc(11.5px * var(--fs-k, 1)); color: #8fc09a; margin-left: 8px; }
+  .sect-page .craft-row .btn { min-height: 40px; margin-top: 0; padding: 6px 14px; font-size: calc(12px * var(--fs-k, 1));
+    white-space: nowrap; border-radius: 999px; }
+  .sect-page .craft-row .btn:not(.ghost):not([disabled]),
+  .sect-page [data-travel]:not([disabled]) { background: linear-gradient(180deg, #f3dcac, #ddba7c); color: #14181f; }
+  .sect-page .craft-row .btn:not(.ghost):not([disabled]):hover,
+  .sect-page [data-travel]:not([disabled]):hover { filter: brightness(1.06); }
+  .sect-page [data-travel] { width: 100%; min-height: 44px; margin-top: 10px; font-size: calc(13px * var(--fs-k, 1));
+    letter-spacing: .12em; }
+  .sect-page .sect-card { padding: 14px 0 15px; border-bottom: 1px dashed rgba(232,201,138,.16); }
+  .sect-page .sect-card:last-child { border-bottom: 0; }
+  .sect-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sect-card-head b { font-family: var(--serif), "STKaiti", "KaiTi", serif; font-weight: 400;
+    font-size: calc(18px * var(--fs-k, 1)); letter-spacing: .1em; color: #f7e8c7; }
+  .sect-card-head span { font-size: calc(11.5px * var(--fs-k, 1)); color: rgba(232,201,138,.62); letter-spacing: .08em; }
+  .sect-page .sect-card .panel-text { margin: 5px 0 10px; }
+  .sect-page .sect-card .btn { min-height: 40px; margin: 0; padding: 6px 16px; border-radius: 999px; font-size: calc(12.5px * var(--fs-k, 1)); }
+  .sect-disc-head { padding: 4px 0 8px; }
+  .sect-disc-head b { display: block; font-family: var(--serif), "STKaiti", "KaiTi", serif; font-weight: 400;
+    font-size: calc(21px * var(--fs-k, 1)); letter-spacing: .1em; color: #fff0cb; }
+  .sect-disc-head span { display: block; margin-top: 4px; font-size: calc(12px * var(--fs-k, 1));
+    color: rgba(232,220,198,.58); letter-spacing: .06em; }
+
+  @media (min-width: 1000px) {
+    .sect-body { display: grid; grid-template-columns: minmax(290px, 350px) minmax(60px, 1fr) minmax(290px, 350px);
+      gap: clamp(22px, 2.6vw, 44px); align-items: stretch; min-height: calc(100dvh - 78px); }
+    .sect-left { grid-column: 1; align-self: stretch; }
+    .sect-right { grid-column: 3; align-self: stretch; }
+    .sect-center { display: flex; grid-column: 2; align-self: end; justify-content: center; padding-bottom: 22px; }
+    .sect-center span { display: inline-block; writing-mode: vertical-rl; padding: 14px 7px;
+      border-left: 1px solid rgba(232,201,138,.38); border-right: 1px solid rgba(232,201,138,.38);
+      font-family: var(--serif), "STKaiti", "KaiTi", serif; font-size: 15px; letter-spacing: .38em;
+      color: rgba(255,242,214,.78); text-shadow: 0 2px 18px rgba(0,0,0,.92); background: rgba(4,8,12,.26); }
+  }
+
+  @media (max-width: 999px) {
+    .sect-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 14px 40px; }
+    .sect-center { display: none; }
+    .sect-rail.sect-left::after { display: none; }
+    .sect-rail, .sect-rail.sect-right { padding: 15px 16px 18px;
+      background: linear-gradient(100deg, rgba(4,8,12,.78), rgba(4,8,12,.5));
+      border: 0; border-left: 2px solid rgba(232,201,138,.44); backdrop-filter: blur(6px); }
+  }
+
+  @media (max-width: 900px) {
+    .alch-page .alch-heat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 820px) {
+    .alch-top, .sect-top { padding: 12px 14px 10px; gap: 10px; }
+    .alch-seal, .sect-seal { flex-basis: 36px; width: 36px; height: 36px; font-size: 19px; }
+    .alch-brand, .sect-brand { gap: 10px; }
+    .alch-page .panel-title, .sect-page .panel-title { font-size: 19px; letter-spacing: .12em; }
+    .alch-sub, .sect-sub { font-size: 10px; letter-spacing: .1em; margin-top: 2px; }
+    .alch-top-close, .sect-top-close { min-height: 36px; padding: 0 11px; font-size: 11px; letter-spacing: .06em; }
+    .r40-kbd { display: none; }
+    .alch-body { padding: 6px 14px 40px; }
+    .alch-body.alch-mode-play { min-height: calc(100dvh - 61px); padding: 0 14px 18px; }
+    .alch-list-layout { grid-template-columns: 1fr; gap: 18px; }
+    .alch-side { padding-left: 0; padding-top: 16px; border-left: 0; border-top: 1px solid rgba(232,201,138,.18); }
+    .alch-page .alch-grid { grid-template-columns: 1fr; gap: 10px; }
+    .alch-page .alch-out { margin-left: 0; }
+    .alch-page .alch-recipe { padding: 13px 14px 12px; }
+    .alch-page .alch-tab { font-size: 16px; }
+    .alch-page .alch-selected { padding: 14px 15px; }
+    .alch-page .alch-result { padding: 15px 15px 14px; }
+    .alch-page .alch-heat { padding: 13px 12px 12px; }
+  }
+
+  @media (max-width: 560px) {
+    .alch-page .alch-heat-grid { grid-template-columns: 1fr; gap: 9px; }
+    .alch-page .alch-heat { position: relative; padding: 13px 13px 12px; gap: 6px; }
+    .alch-page .alch-heat-head { padding-right: 62px; min-height: 24px; }
+    .alch-page .alch-heat-rate { position: absolute; right: 12px; top: 12px; }
+    .alch-page .alch-heat-desc { display: block; font-size: 11.5px; }
+    .alch-page .alch-heat-title { display: block; }
+    .alch-page .alch-heat-facts { display: flex; flex-direction: column; gap: 2px; }
+    .alch-page .alch-tabs { gap: 22px; }
+    .alch-page .alch-sel-title b { font-size: 18px; }
+    .alch-page .alch-res-title { font-size: 19px; }
+    .sect-page .craft-row { align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-stage-page .scene-stage-bg { animation: none !important; }
+  }
+</style>
 </head>
   <body>
     <!-- R-33：到站加载页（真实进度由 src/scenes.js 的 createLoader 驱动，不假读条）；主视觉同用首页新视角图 -->
